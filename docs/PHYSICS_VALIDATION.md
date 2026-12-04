@@ -20,6 +20,8 @@ uv run python tests/physics/generate_stage2_scenarios.py tests/physics/scenarios
 
 Scenario variants: a scenario with `"variants": ["solo", "empty", "laden40"]` expands to `<id>@solo`, `<id>@empty` and `<id>@laden40`. `laden40` is GCW = 40.0 t exactly (25.5 t cargo, CoG 2.3 m). A check can be limited to one variant.
 
+Scenario events (`events[]`) use nondecreasing times in seconds. Events at the same time execute in array order before the physics step, followed by driver input. With the file's `dt` and `duration`, step starts run from 0 to `(Math.Round(duration / dt) - 1) * dt`. Each event must have a finite time in `[0, duration)` and fit on that grid. It executes at the first step whose start time plus the existing 1 ns tolerance reaches the event time. The loader rejects invalid schedules. The CLI reports the file, scenario ID and zero-based index for an invalid entry and exits with code 2. A diagnostic run that changes the step size or shortens the run can leave later events unapplied, as can an early stop.
+
 ## 2. Architecture (ADR 0004, extended)
 
 ```

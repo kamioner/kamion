@@ -392,7 +392,8 @@ namespace PhysicsRunner.Sim
                 double t = 0;
                 for (int i = 0; i < steps; i++)
                 {
-                    while (nextEvent < events.Length && events[nextEvent].t <= t + 1e-9) ApplyEvent(s, events[nextEvent++]);
+                    while (nextEvent < events.Length && events[nextEvent].t <= i * dt + Scenario.EventTimeTolerance)
+                        ApplyEvent(s, events[nextEvent++]);
                     DriverInput inp = driver.Update(t, dt, s);
                     sw.Restart();
                     tractorState = s.Body.State;

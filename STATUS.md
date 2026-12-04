@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - CLI zwróciło 0 we wszystkich czterech próbach. Odwrócony harmonogram obniżył ciśnienie dopiero w próbce 0,21 s. Wpis na 0,31 s przy próbie 0,30 s został pominięty. Równoczesne wpisy zależą od kolejności tablicy, zgodnie z oczekiwaniem.
 - Następny krok. `dotnet test tools/physics-runner/Tests -c Release --filter FullyQualifiedName~ScenarioEventTests` po wdrożeniu walidacji.
+
+## codex-b279-s25 · walidacja harmonogramu
+
+- Loader odrzuca malejący i nieosiągalny czas, podając plik, ID i indeks. CLI zwraca 2 przed utworzeniem wyników. Remisy zachowują kolejność tablicy. Testy celowane 8/8.
+- Następny krok. `dotnet test tools/physics-runner/Tests -c Release --no-build` oraz ponowna próba `pwsh -NoProfile -File artifacts/codex-b279-s25/proby.ps1 -Etap po` po kompilacji CLI.

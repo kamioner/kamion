@@ -120,6 +120,17 @@ namespace PhysicsRunner
             for (int i = 0; i < args.Length; i++)
                 if (args[i] == "--touch-evidence")
                     return TouchEvidence.WriteAll(Path.GetFullPath(i + 1 < args.Length ? args[i + 1] : Path.Combine(RepoPaths.Root, "artifacts", "steer-r2", "evidence"), RepoPaths.Root));
+            List<Scenario> scenarios;
+            try
+            {
+                scenarios = Scenario.LoadAll(scenDir);
+            }
+            catch (FormatException e)
+            {
+                Console.Error.WriteLine(e.Message);
+                return 2;
+            }
+
             string commit = GitSha();
             outDir ??= Path.Combine(RepoPaths.ArtifactsDir, DateTime.Now.ToString("yyyyMMdd-HHmmss"));
             outDir = Path.GetFullPath(outDir, RepoPaths.Root);
@@ -137,7 +148,7 @@ namespace PhysicsRunner
             md.AppendLine("| scenario | metric | value | min | max | status | source |");
             md.AppendLine("|---|---|---|---|---|---|---|");
             int failed = 0, run = 0, checks = 0;
-            foreach (var sc in Scenario.LoadAll(scenDir))
+            foreach (var sc in scenarios)
             {
                 if (only != null && sc.id != only && sc.baseId != only) continue;
                 var sw = Stopwatch.StartNew();
