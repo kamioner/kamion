@@ -2265,3 +2265,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Strażnik uruchamia skrypt obok siebie. Wznowiono także zgodność z historycznym układem kopii w katalogu serii. Ścieżka repozytorium i archiwizacja nadal przechodzą regresję PowerShell.
 - Następny krok: git diff --check ac4bb7c1b..HEAD i zapis WYNIKI.md z wynikiem trwającej próby G3.
 
+
+- Porównanie bez filtra zachowuje kolejność losowania bootstrapu poprzedniego analizatora. Pełne narzędzia 400/400, aktualna migawka G3 14/14, końcowa regresja PC zaliczona.
+- Następny krok: git diff --check ac4bb7c1b..HEAD, publikacja lokalnego raportu i weryfikacja gałęzi.

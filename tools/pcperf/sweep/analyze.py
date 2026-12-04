@@ -240,15 +240,16 @@ def main(root, contention_windows=None):
         writer.writerows(rows)
 
     fit = {}
+    rng = np.random.default_rng(83)
     for tier in TIERS:
         candidates = [row for row in rows if row["cfg"] == f"unc-{tier}"]
-        result = fit_tier(candidates, np.random.default_rng(83))
+        comparison = [
+            dict(row, fit_exclusion=None) if row["fit_exclusion"] in ("contended", "unknown_contention") else row
+            for row in candidates
+        ]
+        baseline = fit_tier(comparison, rng)
+        result = fit_tier(candidates, np.random.default_rng(83)) if candidates != comparison else baseline.copy()
         if contention_windows is not None:
-            comparison = [
-                dict(row, fit_exclusion=None) if row["fit_exclusion"] in ("contended", "unknown_contention") else row
-                for row in candidates
-            ]
-            baseline = fit_tier(comparison, np.random.default_rng(83)) if candidates != comparison else result.copy()
             after, before = result["frame_ms"], baseline["frame_ms"]
             result["without_contention_filter"] = baseline
             result["coefficient_delta"] = (
