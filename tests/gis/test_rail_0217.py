@@ -254,11 +254,61 @@ def test_sign_g3_vs_g4(tracks, code):
     assert p.report["clearance"]["min_marker_distance_m"] > RL.CLEARANCE_HALF
 
 
-def test_two_ways_make_g4():
-    second = {"osm_way": 11, "part": 0, "tags": {"railway": "rail"}, "coords": [[0.0, 504.0], [1000.0, 504.0]]}
-    p, _ = _plan(extra_ways=[second])
-    assert p.crossings[0]["n_tracks"] == 2
-    assert {m["code"] for m in p.report["markers"] if m["kind"] == "sign"} == {"G-4"}
+@pytest.mark.parametrize("node_count", [0, 1, 2])
+def test_two_ways_share_panels_and_g4(node_count):
+    from roads.meshing import MeshBuf
+    from streetscape import rail as RL
+
+    second = {"osm_way": 11, "part": 0, "tags": {"railway": "rail"}, "coords": [[1000.0, 504.0], [0.0, 504.0]]}
+    src = _src(node=node_count > 0, extra_ways=[second])
+    if node_count == 2:
+        src["osm"]["nodes"].append({"osm_node": 3, "tags": {"railway": "level_crossing"}, "xy": [500.0, 504.0]})
+    road = LineString([(500, 0), (500, 1000)])
+    p = RL.Plan(src, (0, 0), road_poly=road.buffer(3.5, cap_style=2), road_lines=[road])
+    buf = MeshBuf()
+    p.build(buf, ground_at, road_z_at, log=lambda *a: None)
+    assert len(p.crossings) == 1
+    assert [len(t.zones) for t in p.tracks] == [1, 1]
+    c, = p.report["crossings"]
+    assert c["tracks"] == 2 and len(c["panel_zones"]) == 2
+    signs = [m for m in p.report["markers"] if m["kind"] == "sign"]
+    assert [(m["approach"], m["code"]) for m in signs] == [(1, "G-4"), (-1, "G-4")]
+    outer_head = RL.GAUGE_DEFAULT_MM / 2000 + RL.RAIL_HEAD_W
+    assert 500 - outer_head - signs[0]["n"] >= RL.DEVICE_MIN_FROM_OUTER_RAIL_M - 0.01
+    assert signs[1]["n"] - 504 - outer_head >= RL.DEVICE_MIN_FROM_OUTER_RAIL_M - 0.01
+
+    panels = [q for q in buf.parts if q.layer == "rail_crossing"]
+    assert _ntris(buf, "rail_crossing") == 2 * RL.tri_per_crossing(7.0)
+    seam = [q.V[np.isclose(q.V[:, 1], 502.0)] for q in panels]
+    left, right = [v for v in seam if len(v)]
+    np.testing.assert_array_equal(left, right[::-1])
+    for q in panels:
+        a, b, d = q.V[q.T].transpose(1, 0, 2)
+        assert np.all(np.cross(b - a, d - a)[:, 2] > 0)
+    for lod in (0, 1):
+        rails = [q for q in buf.parts if q.layer == f"rail_lod{lod}" and q.src.endswith(":rail")]
+        assert len(rails) == 4
+        for q in rails:
+            assert len(q.T) == 6 * (len(q.V) // 4 - 1)
+            stations = q.V.reshape(-1, 4, 3)
+            heads = stations[np.abs(stations[:, 0, 0] - 500) <= 4, 1:3].reshape(-1, 3)
+            assert len(heads) == 2 * len(left)
+            np.testing.assert_allclose(heads[:, 2], RL._deck_z(road_z_at, heads[:, 0], heads[:, 1]) + RL.PANEL_LIFT)
+        for q in buf.parts:
+            if q.layer == f"rail_lod{lod}" and not q.src.endswith(":rail"):
+                assert not np.any(abs(q.V[q.T].mean(1)[:, 0] - 500.0) < 3.5)
+
+
+@pytest.mark.parametrize("level", [{"bridge": "yes"}, {"layer": "1"}, {"layer": "-1"}])
+def test_grade_separated_axis_is_not_in_crossing(level):
+    second = {"osm_way": 11, "part": 0, "tags": {"railway": "rail", "electrified": "contact_line", **level},
+              "coords": [[0.0, 504.0], [1000.0, 504.0]]}
+    p, buf = _plan(extra_ways=[second])
+    assert [len(t.zones) for t in p.tracks] == [1, 0]
+    c, = p.report["crossings"]
+    assert c["tracks"] == 1 and not c["electrified"]
+    assert [m["code"] for m in p.report["markers"]] == ["G-3", "G-3"]
+    assert [q for q in buf.parts if q.layer == "rail_lod0" and q.src == "rail:osm:way/11:0:rail"]
 
 
 @pytest.mark.parametrize("barrier,n_booms,sign", [("no", 0, True), (None, 0, True), ("half", 2, False),

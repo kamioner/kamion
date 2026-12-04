@@ -75,6 +75,7 @@ PANEL_LIFT = 0.015          # panels / rail heads this much above the sampled ro
 FLANGEWAY = 0.07            # WORKING_VALUE: groove next to the rail head inside the panel field
 CROSS_SNAP_M = 8.0          # an OSM level_crossing node within this distance of a rail axis belongs to that track
 CROSS_DEDUP_M = 10.0        # a geometric road x rail intersection this close to an OSM node is that node
+CROSS_PARALLEL_COS = math.cos(math.radians(30))  # WORKING_VALUE: bundle axes should follow the same direction
 ROAD_SNAP_M = 15.0          # the road centre line of a crossing must pass within this distance
 SIGN_SETBACK = 3.0          # WORKING_VALUE: sign / signal post at least this far (along the road) before the panel edge
 SIGN_LATERAL = 1.0          # WORKING_VALUE: post this far outside the road footprint edge
@@ -526,10 +527,22 @@ class Track:
         self.id = f"osm:way/{src['osm_way']}:{src['part']}"
         self.line = LineString(np.asarray(src["coords"], float) - np.asarray(origin, float))
         self.a = attrs
+        self.at_grade = not attrs["bridge"] and str(src["tags"].get("layer", "0")) == "0"
         n = attrs["tracks"]
         self.offsets = [(k - (n - 1) / 2.0) * TRACK_SPACING for k in range(n)]
         self.gauge = attrs["gauge_mm"] / 1000.0
         self.zones = []          # [(s_a, s_b, crossing index)]
+        self.shared_stations = {}
+
+    def frame(self, s):
+        if not self.shared_stations:
+            return _frame(self.line, s)
+        # Rails and adjacent panel strips share frames even when their other stations differ across LoDs.
+        p, a, b = [shapely.get_coordinates(shapely.line_interpolate_point(self.line, np.clip(s + d, 0, self.line.length)))
+                   for d in (0, -PANEL_STEP / 2, PANEL_STEP / 2)]
+        tangent = b - a
+        tangent /= np.maximum(np.linalg.norm(tangent, axis=1, keepdims=True), 1e-9)
+        return p, tangent, np.column_stack([-tangent[:, 1], tangent[:, 0]])
 
     @property
     def half_top(self):
@@ -599,7 +612,7 @@ class Plan:
             hit = False
             if tg.get("osm_node") is not None:
                 ids = tg["osm_node"] if isinstance(tg["osm_node"], list) else [tg["osm_node"]]
-                hit = c["src"] in {f"osm:node/{i}" for i in ids}
+                hit = bool(set(c.get("osm_nodes", [c["src"]])) & {f"osm:node/{i}" for i in ids})
             elif tg.get("near_epsg2180") is not None:
                 q = np.asarray(tg["near_epsg2180"], float) - self.origin
                 hit = float(np.linalg.norm(q - np.asarray(c["p"], float))) <= float(tg.get("radius_m", 15.0))
@@ -622,93 +635,136 @@ class Plan:
         return c
 
     # -------------------------------------------------------------------------------------------- crossings
+    @staticmethod
+    def _crossing_axis(t, point):
+        s = t.line.project(Point(point))
+        p = np.asarray(t.line.interpolate(s).coords[0])
+        a = np.asarray(t.line.interpolate(max(0, s - 1)).coords[0])
+        b = np.asarray(t.line.interpolate(min(t.line.length, s + 1)).coords[0])
+        return s, p, (b - a) / np.linalg.norm(b - a)
+
+    @staticmethod
+    def _sin_crossing(tdir, rdir):
+        return max(abs(float(tdir[0] * rdir[1] - tdir[1] * rdir[0])), 0.2)
+
+    @staticmethod
+    def _panel_zone(t, s, p, footprint, sin_t):
+        pieces = [q for q in _parts(t.line.intersection(footprint)) if q.geom_type == "LineString"]
+        if pieces:
+            point = Point(p)
+            q = min(pieces, key=lambda q: q.distance(point))
+            if q.distance(point) < 2.0:
+                ss = [t.line.project(Point(xy)) for xy in q.coords]
+                return min(ss), max(ss)
+        # WORKING_VALUE: 7 m road + margins when the footprint is unavailable.
+        return max(0.0, s - 4.0 / sin_t), min(t.line.length, s + 4.0 / sin_t)
+
     def _find_crossings(self):
-        out = []
-        used = set()
+        seeds = []
+        at_grade = [(ti, t) for ti, t in enumerate(self.tracks) if t.at_grade and t.line.length > 0]
         for nd in self.nodes:
-            best = None
-            for ti, t in enumerate(self.tracks):
-                d = t.line.distance(Point(nd["p"]))
-                if d <= CROSS_SNAP_M and (best is None or d < best[0]):
-                    best = (d, ti)
-            if best is None:
-                self.report["warnings"].append({"src": nd["src"], "why": "level_crossing node far from any rail"})
+            pt = Point(nd["p"])
+            best = min(((t.line.distance(pt), ti) for ti, t in enumerate(self.tracks) if t.line.length > 0),
+                       default=(math.inf, None))
+            if best[0] > CROSS_SNAP_M:
+                self.report["warnings"].append({"src": nd["src"], "why": "level_crossing node far from any at-grade rail"})
                 continue
-            out.append({**nd, "track": best[1], "source": "osm"})
-        # geometric intersections of the rail axis with ground road centre lines without an OSM node
-        for ti, t in enumerate(self.tracks):
-            if t.a["bridge"]:
+            if not self.tracks[best[1]].at_grade:
+                self.report["warnings"].append({"src": nd["src"], "why": "level_crossing node on a grade-separated rail"})
                 continue
-            for rl in self.road_lines:
+            seeds.append({**nd, "track": best[1], "source": "osm"})
+        # Keep road contacts for every at-grade axis, even when OSM already describes the crossing.
+        contacts = [[] for _ in self.road_lines]
+        for ti, t in at_grade:
+            for ri, rl in enumerate(self.road_lines):
                 for q in _parts(t.line.intersection(rl)):
                     pts = [q] if q.geom_type == "Point" else [Point(c) for c in getattr(q, "coords", [])]
                     for pt in pts:
                         p = np.asarray(pt.coords[0], float)
-                        if any(np.linalg.norm(c["p"] - p) < CROSS_DEDUP_M for c in out):
-                            continue
-                        key = (ti, round(p[0], 1), round(p[1], 1))
-                        if key in used:
-                            continue
-                        used.add(key)
-                        out.append({"src": "geometry", "p": p, "track": ti, "source": "geometry", "barrier": None,
-                                    "light": False, "bell": False, "saltire": None, "supervision": None,
-                                    **crossing_equipment(None, None)})
-                        self.report["warnings"].append({"src": f"geometry {p.round(1).tolist()}",
-                                                        "why": "road x rail without OSM level_crossing node: "
-                                                               "barrier unknown, signed as category D"})
-        out.sort(key=lambda c: (round(float(c["p"][0]), 1), round(float(c["p"][1]), 1)))
+                        contacts[ri].append((ti, p))
+                        seeds.append({"src": "geometry", "p": p, "track": ti, "source": "geometry", "barrier": None,
+                                      "light": False, "bell": False, "saltire": None, "supervision": None,
+                                      "_road": ri, **crossing_equipment(None, None)})
         res = []
-        for c in out:
-            c = self._apply_override(c)
-            pm = float(c.get("panel_margin_m", PANEL_MARGIN))
+        assigned = {}
+        for c in seeds:  # authoritative OSM equipment wins over a geometric contact
             t = self.tracks[c["track"]]
-            s_c = t.line.project(Point(c["p"]))
-            pc = np.asarray(t.line.interpolate(s_c).coords[0])
-            _, T, _ = _frame(t.line, [max(0, s_c - 1), min(t.line.length, s_c + 1)])
-            tdir = T.mean(0)
-            tdir /= np.linalg.norm(tdir)
-            # road at the crossing: nearest ground road centre line
-            rdir, rl_best = None, None
-            for rl in self.road_lines:
-                d = rl.distance(Point(pc))
-                if d <= ROAD_SNAP_M and (rl_best is None or d < rl_best[0]):
-                    rl_best = (d, rl)
-            if rl_best is not None:
-                rl = rl_best[1]
+            s_c, pc, tdir = self._crossing_axis(t, c["p"])
+            if any(np.linalg.norm(p - pc) < CROSS_DEDUP_M
+                   for p, anchor in assigned.get(c["track"], ()) if c["source"] == "geometry" or anchor != c["track"]):
+                continue
+            ri = c.get("_road")
+            if ri is None:
+                point = Point(pc)
+                distance, ri = min(((rl.distance(point), i) for i, rl in enumerate(self.road_lines)),
+                                   default=(math.inf, None))
+                if distance > ROAD_SNAP_M:
+                    ri = None
+            members = {c["track"]: (s_c, pc, tdir)}
+            normal = np.array([-tdir[1], tdir[0]])
+            if ri is not None:
+                rl = self.road_lines[ri]
                 sr = rl.project(Point(pc))
                 a_ = np.asarray(rl.interpolate(max(0, sr - 2)).coords[0])
                 b_ = np.asarray(rl.interpolate(min(rl.length, sr + 2)).coords[0])
                 rdir = (b_ - a_) / max(np.linalg.norm(b_ - a_), 1e-9)
+                # Only axes crossing this road nearby and running parallel to the anchor belong to this crossing.
+                for ti, p in sorted(contacts[ri], key=lambda hit: np.linalg.norm(hit[1] - pc)):
+                    if ti in members or np.linalg.norm(p - pc) > CROSS_SNAP_M:
+                        continue
+                    if any(np.linalg.norm(p - other) < CROSS_DEDUP_M for other, _ in assigned.get(ti, ())):
+                        continue
+                    axis = self._crossing_axis(self.tracks[ti], p)
+                    if abs(np.dot(tdir, axis[2])) < CROSS_PARALLEL_COS:
+                        continue
+                    # Two ways that meet end to end are one axis. Leave room for both rail heads and grooves.
+                    new_edge = max(map(abs, self.tracks[ti].rail_lats())) + RAIL_HEAD_W / 2 + FLANGEWAY
+                    if all(abs(np.dot(p - other, normal)) > new_edge + max(map(abs, self.tracks[j].rail_lats()))
+                           + RAIL_HEAD_W / 2 + FLANGEWAY for j, (_, other, _) in members.items()):
+                        members[ti] = axis
             else:
                 rdir = np.array([-tdir[1], tdir[0]])        # no road line: assume square crossing
                 self.report["warnings"].append({"src": c["src"], "why": "no road centre line near the crossing"})
-            sin_t = max(abs(float(tdir[0] * rdir[1] - tdir[1] * rdir[0])), 0.2)    # >= ~11.5 deg (very skew crossings clamped)
-            # panel zone along the track = the road footprint (+ margin) on the track axis around the crossing
-            zone = None
-            if not self.road_poly.is_empty:
-                pieces = _parts(t.line.intersection(self.road_poly.buffer(pm)))
-                pieces = [q for q in pieces if q.geom_type == "LineString"]
-                if pieces:
-                    q = min(pieces, key=lambda q: q.distance(Point(pc)))
-                    if q.distance(Point(pc)) < 2.0:
-                        ss = sorted(t.line.project(Point(xy)) for xy in q.coords)
-                        zone = (ss[0], ss[-1])
-            if zone is None:
-                zone = (s_c - 4.0 / sin_t, s_c + 4.0 / sin_t)    # WORKING_VALUE: 7 m road + margins
-            zone = (max(0.0, zone[0]), min(t.line.length, zone[1]))
+            if c["source"] == "geometry":
+                self.report["warnings"].append({"src": f"geometry {pc.round(1).tolist()}",
+                                                "why": "road x rail without OSM level_crossing node: "
+                                                       "barrier unknown, signed as category D"})
+            if len(members) > 1:
+                c["osm_nodes"] = sorted({nd["src"] for nd in seeds if nd["source"] == "osm" and nd["track"] in members
+                                         and np.linalg.norm(nd["p"] - members[nd["track"]][1]) < CROSS_DEDUP_M})
+            c = self._apply_override(c)
+            pm = float(c.get("panel_margin_m", PANEL_MARGIN))
+            footprint = self.road_poly.buffer(pm)
+            sin_t = self._sin_crossing(tdir, rdir)
+            zones = {ti: self._panel_zone(self.tracks[ti], s, p, footprint, self._sin_crossing(td, rdir))
+                     for ti, (s, p, td) in members.items()}
+            zone = zones[c["track"]]
             road_w = max((zone[1] - zone[0] - 2 * pm) * sin_t, 3.0)
-            # the whole bundle crossing this road: tracks of all rail ways whose axis passes the crossing
-            n_tracks = sum(tt.a["tracks"] for tt in self.tracks if tt.line.distance(Point(pc)) <= CROSS_SNAP_M
-                           + TRACK_SPACING * (tt.a["tracks"] - 1) / 2)
-            electrified = any(tt.a.get("electrified") not in (None, "no") for tt in self.tracks
-                              if tt.line.distance(Point(pc)) <= CROSS_SNAP_M + TRACK_SPACING * (tt.a["tracks"] - 1) / 2)
-            ci = len(res)
-            t.zones.append((zone[0], zone[1], ci))
+            if len(members) > 1:
+                stations = [rl.project(Point(p)) for _, p, _ in members.values()]
+                pc = np.asarray(rl.interpolate((min(stations) + max(stations)) / 2).coords[0])
+            ordered = sorted(members, key=lambda ti: np.dot(members[ti][1] - pc, normal))
+            lateral = {ti: abs(float(np.dot(members[ti][1] - pc, normal))) for ti in members}
+            for ti, (_, p, _) in members.items():
+                assigned.setdefault(ti, []).append((p, c["track"]))
             res.append({**c, "p": pc, "s": s_c, "tdir": tdir, "rdir": rdir, "sin": sin_t, "zone": zone,
-                        "road_w": road_w, "n_tracks": int(max(n_tracks, t.a["tracks"])), "electrified": electrified,
-                        "half_track": max(abs(o) for o in t.offsets) + PANEL_HALF,
+                        "sections": [(ti, *zones[ti], np.dot(tdir, members[ti][2]) < 0) for ti in ordered],
+                        "road_w": road_w, "n_tracks": sum(self.tracks[ti].a["tracks"] for ti in members),
+                        "electrified": any(self.tracks[ti].a["electrified"] not in (None, "no") for ti in members),
+                        "half_track": max(lateral[ti] + max(map(abs, self.tracks[ti].offsets)) for ti in members)
+                        + PANEL_HALF,
                         # ADR 0279: track axis -> outer edge of the outer rail head (perpendicular to the track)
-                        "outer_rail_lat": max(abs(r) for r in t.rail_lats()) + RAIL_HEAD_W / 2})
+                        "outer_rail_lat": max(lateral[ti] + max(map(abs, self.tracks[ti].rail_lats())) for ti in members)
+                        + RAIL_HEAD_W / 2})
+        res.sort(key=lambda c: (round(float(c["p"][0]), 1), round(float(c["p"][1]), 1)))
+        for ci, c in enumerate(res):
+            sections = c["sections"]
+            if len(sections) > 1:
+                steps = _stations(max(sb - sa for _, sa, sb, _ in sections), PANEL_STEP)
+            for ti, sa, sb, _ in sections:
+                self.tracks[ti].zones.append((sa, sb, ci))
+                if len(sections) > 1:
+                    self.tracks[ti].shared_stations[ci] = np.linspace(sa, sb, len(steps))
         return res
 
     def sign_code(self, c) -> str | None:
@@ -728,7 +784,12 @@ class Plan:
             z = np.interp(s, [s[0], s[-1]], [z[0], z[-1]])
         for (sa, sb, ci) in t.zones:
             c = self.crossings[ci]
-            zr = float(road_z_at(np.array([c["p"][0]]), np.array([c["p"][1]]))[0]) + PANEL_LIFT
+            if ci in t.shared_stations:
+                ends = shapely.get_coordinates(shapely.line_interpolate_point(t.line, [sa, sb]))
+                edge_z = _deck_z(road_z_at, ends[:, 0], ends[:, 1]) + PANEL_LIFT
+                zr = np.where(s < sa, edge_z[0], edge_z[1])
+            else:
+                zr = float(road_z_at(np.array([c["p"][0]]), np.array([c["p"][1]]))[0]) + PANEL_LIFT
             d = np.maximum(np.maximum(sa - s, s - sb), 0.0)
             wgt = np.clip(1.0 - d / CROSS_BLEND_M, 0.0, 1.0)
             z = (1 - wgt) * z + wgt * zr
@@ -746,10 +807,14 @@ class Plan:
             L = t.line.length
             for lod in (0, 1, 2):
                 extra = []
-                for (sa, sb, _) in t.zones:
-                    extra += [sa, sb] + list(np.arange(sa, sb, PANEL_STEP))
+                for (sa, sb, ci) in t.zones:
+                    if ci not in t.shared_stations:
+                        extra += [sa, sb] + list(np.arange(sa, sb, PANEL_STEP))
                 s = _stations(L, LOD_STEP[lod], extra)
-                P, _, Nl = _frame(t.line, s)
+                for shared in t.shared_stations.values():
+                    outside = (s < shared[0] - 1e-6) | (s > shared[-1] + 1e-6)
+                    s = np.union1d(s[outside], shared)
+                P, _, Nl = t.frame(s)
                 tor = self._tor(t, P, s, ground_at, road_z_at)
                 mid = 0.5 * (s[:-1] + s[1:])
                 in_zone = np.zeros(len(mid), bool)
@@ -777,6 +842,10 @@ class Plan:
                 "electrified": c.get("electrified", False),
                 "sign": code, "road_width_m": round(c["road_w"], 2),
                 "panel_zone_m": [round(c["zone"][0], 2), round(c["zone"][1], 2)], "panel_triangles": n})
+            if len(c["sections"]) > 1:
+                self.report["crossings"][-1]["panel_zones"] = [
+                    {"track": self.tracks[ti].id, "zone_m": [round(sa, 2), round(sb, 2)]}
+                    for ti, sa, sb, _ in c["sections"]]
             self.report["markers"] += self.markers(ci, c, road_z_at, self.report.setdefault("markers_outside_tile", []))
             if any(m["crossing"] == ci for m in self.report.get("markers_outside_tile", [])):
                 self.report["warnings"].append({"src": c["src"], "why": "crossing on the tile edge: markers of the "
@@ -889,10 +958,31 @@ class Plan:
 
     def _panels(self, buf, ci, c, road_z_at):
         """Crossing panels across the whole bundle, split at every rail head (head + flangeway gap)."""
-        t = self.tracks[c["track"]]
-        sa, sb = c["zone"]
-        s = _stations(sb - sa, PANEL_STEP) + sa
-        P, _, Nl = _frame(t.line, s)
+        sections = []
+        for ti, sa, sb, reverse in c["sections"]:
+            t = self.tracks[ti]
+            s = t.shared_stations.get(ci)
+            if s is None:
+                s = _stations(sb - sa, PANEL_STEP) + sa
+            strips = self._panel_strips(t, s)
+            # Views of the edges in the common direction, even for an OSM way digitised in reverse.
+            left = strips[-1][0][1::2]
+            right = strips[0][0][::2]
+            sections.append((strips, left, right) if not reverse else (strips, right[::-1], left[::-1]))
+        for (_, left, _), (_, _, right) in zip(sections, sections[1:]):
+            seam = (left + right) / 2
+            left[:] = right[:] = seam
+        n = 0
+        for strips, _, _ in sections:
+            for V, T in strips:
+                V[:, 2] = _deck_z(road_z_at, V[:, 0], V[:, 1]) + PANEL_LIFT
+                UV = V[:, :2].copy()
+                buf.add("rail_crossing", "rail_crossing_panel", V, UV, T, src=f"rail:crossing:{ci}")
+                n += len(T)
+        return int(n)
+
+    def _panel_strips(self, t, s):
+        P, _, Nl = t.frame(s)
         W = max(abs(o) for o in t.offsets) + PANEL_HALF
         cuts = []
         for r in t.rail_lats():
@@ -901,17 +991,14 @@ class Plan:
         for a, b in cuts:
             edges += [a, b]
         edges.append(W)
-        n = 0
+        strips = []
         for k in range(0, len(edges), 2):
             l0, l1 = edges[k], edges[k + 1]
             if l1 - l0 < 0.05:
                 continue
-            V, UV, T = _ribbon(P, Nl, np.zeros(len(s)), [l0, l1], [0.0, 0.0])
-            V[:, 2] = _deck_z(road_z_at, V[:, 0], V[:, 1]) + PANEL_LIFT
-            UV = V[:, :2].copy()
-            buf.add("rail_crossing", "rail_crossing_panel", V, UV, T, src=f"rail:crossing:{ci}")
-            n += len(T)
-        return int(n)
+            V, _, T = _ribbon(P, Nl, np.zeros(len(s)), [l0, l1], [0.0, 0.0])
+            strips.append((V, T))
+        return strips
 
     # -------------------------------------------------------------------------------------------- markers
     def markers(self, ci, c, road_z_at, outside=None):

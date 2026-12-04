@@ -2079,3 +2079,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zapisano geometrię LoD0, markery i sumy kontrolne z syntetyków oraz z przypiętych grafów dróg. Dwa tory naziemne: strefy płyt `[1, 0]`. Tor na moście również został doliczony do oznakowania.
 - Następny krok po poprawce. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_rail_0217.py`
+
+## codex-b267-s25 · generator płyt
+
+- Każda oś naziemna przecinająca tę samą drogę dostaje własny przedział i szyny zlicowane z płytami. Sąsiednie paski dzielą wspólną krawędź. Jeden przejazd emituje zestaw urządzeń za skrajnymi szynami.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_rail_0217.py -k 'two_ways_share or grade_separated'`
