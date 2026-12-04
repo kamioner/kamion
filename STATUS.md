@@ -2244,3 +2244,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b315-s25 — ścisły log #12
 - Porównanie ścieżek Low, Low Tile, High i High Tile zgłasza każdy brak i nadmiar. Testy bramki i zgodności z poprzednim CLI: 33 PASS.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b315-s25 — odbiór offline
+- 236 PASS łącznie, w tym 20 regresji B-315 i cztery zestawy budżetowe GIS. Obejrzane PNG i wyniki w artifacts/codex-b315-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log` z danymi właściwej paczki.
