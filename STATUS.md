@@ -2826,3 +2826,19 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z wierszem B-449 dla lidera. Obejrzano 2 plansze z tych samych atrap przed i po poprawce. Sprawdzono 8/8 sum SHA-256 i 8/8 odsyłaczy. Unity i generowanie świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b449-s25/WYNIKI.md'` i wykonać ścisły odbiór logu, przejazd ze streamingiem High i kontrolę kadrów.
+
+### codex-backlog-r35-s25 — przegląd
+- Sprawdzono instrukcje, raport rundy 34, wcześniejsze kolejki i aktualne pliki. B-449–B-451 są już scalone w bazie tej gałęzi. Do odtworzenia wybrano trzy osobne pliki narzędzi odbiorowych.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r35-s25/proby.py`.
+
+- Odtworzono trzy luki. Streaming zmienia kod 1 na 0 po pominięciu CSV, oba eksporty Gate 3 zawierają 153 tokeny NaN przy braku R16, a kadr przewodów 96 × 1 daje pozorne 100% pokrycia.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tests/scripts/test_wire_gaps.py tests/gis/test_effective_graph_readers.py`.
+
+- Pytest przez wgpy.cmd: 162/162 w 71,39 s, w tym cztery wymagane bramki budżetowe GIS. Obejrzano dwie plansze prób i dwa archiwalne kadry High kamery G3-B.
+- Następny krok po zapisie raportu: `Get-Content -Encoding utf8 artifacts/codex-backlog-r35-s25/WYNIKI.md` oraz porównanie kopii dowodów.
+
+- Opublikowano WYNIKI.md z B-452–B-454, kryteriami offline i wierszem dla ODBIOR-12. W kopii dowodów sprawdzono 25/25 sum SHA-256 i 21/21 odsyłaczy. Unity, player, import i build_world: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r35-s25/WYNIKI.md'` i zlecić B-452 jako pierwsze.
+
+- Zweryfikowano eksport nazwy kamery w kodzie i użyto g3b_eye_s1482 dla nowych PNG. Polecenia PowerShell w WYNIKI.md przechodzą parsowanie, a kopia raportu ponownie przeszła kontrolę sum i odsyłaczy.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r35-s25/WYNIKI.md'`.
