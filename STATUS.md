@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `f6acd79f1`. Raport rundy 13, HANDOVER i kod potwierdzają otwarte B-282. `Run` przechodzi do pomiaru czasu i GC nawet przy `routes: []`, bez błędu wzorca.
 - Następny krok. `dotnet build -c Release tools/nav-runner/Runner/Runner.csproj` i odtworzenie kryterium offline na kopiach wzorców.
+
+## codex-b282-s25 · próba przed zmianą
+
+- CLI Release zwrócił `0 / passed=true / planned=0` dla `routes: []`, `2 / passed=false` dla braku listy i pliku 0 B oraz `0` dla 1 i 36 tras. Każda próba miała 0 B GC. Dowody w `artifacts/codex-b282-s25/przed.json`.
+- Następny krok po walidacji listy. `dotnet test -c Release tools/nav-runner/NavRunner.sln --filter FullyQualifiedName~RunnerReportTests`.
