@@ -2393,3 +2393,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-backlog-r19-s25
 - Krok 1. Potwierdzono czystą gałąź na bazie c930a33e3. Przeczytano reguły projektu, opis zlecenia i raport rundy 18. Zebrano propozycje rund 10–18 do kontroli duplikatów.
 - Następny krok: rg -n '^def |^function ' tools/pcperf tools/licenses scripts -g '*.py' -g '*.ps1'
+
+- Krok 2. Porównano kandydatów z raportami wdrożeń B-249, B-252, B-284, B-285, B-317, B-322, B-359 i visual QA. Dobrano próby odczytu dowodów, granic kontenera GLB i publikacji szkicu do katalogu roboczego.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r19-s25/proby.py
