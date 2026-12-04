@@ -102,3 +102,10 @@ Odświeżenie `turn_restrictions.json` zapisuje opcjonalne `parking_aisle_ways` 
 - KRTG v3 dopisuje za sekcją pasów `u32` liczby wpisów oraz dla każdego wpisu `u8 kind, u16 length, length × u32 directedEdge` w little endian. `kind=0` oznacza zakaz, `kind=1` nakaz. Skierowany indeks to `2 * indeks krawędzi + kierunek` (0 w przód, 1 wstecz). Minimalna długość to trzy krawędzie. Generator emituje v3, gdy zmapował przynajmniej jedną sekwencję. Czytniki akceptują v1–v3.
 - A* pamięta najdłuższy sufiks dotychczasowej trasy będący prefiksem reguły. Rozważa też jego krótsze pasujące sufiksy. `no_*` blokuje dokończenie sekwencji. `only_*` dopuszcza wyłącznie zapisane kontynuacje od pierwszej krawędzi. Nakazy z tym samym prefiksem mogą podać alternatywne kontynuacje. Nakazy z różnych pasujących prefiksów obowiązują równocześnie. Bufory A* i ścieżki są rezerwowane przy tworzeniu planera.
 - Start planu od bieżącej pozycji zna tylko skierowaną krawędź startową. Wjazd na `via` sprzed rozpoczęcia planu oraz historia poprzedniego kafla nie są dostępne. Wskaźniki osiągalności pozostają topologiczne i nie uwzględniają zakazów skrętu.
+
+## Region w raporcie offline nav-runnera (B-301)
+
+Region grafu wynika z domyślnego zasobu C albo z nazwy `<region>_route.bytes` zgodnej z ADR 0229.
+Dla kopii o zmienionej nazwie operator podaje `--krtg-region`. Format KRTG nie zawiera identyfikatora
+regionu. Runner wymaga zgodności regionu wzorca przed planowaniem i raportuje źródło identyfikatora
+oraz SHA-256 odczytanych bajtów. Szczegóły są w [instrukcji nav-runnera](../../tools/nav-runner/README.md).

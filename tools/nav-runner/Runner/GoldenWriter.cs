@@ -13,13 +13,23 @@ namespace NavRunner
 {
     public static class GoldenWriter
     {
-        public static int Write(RouteGraph g, string file)
+        public static int Write(RouteGraph g, string file, string region)
         {
             file = Path.GetFullPath(file);
             var root = JsonNode.Parse(File.ReadAllText(file)).AsObject();
             if (root["routes"] is not JsonArray { Count: > 0 } routes)
             {
                 Console.Error.WriteLine("Golden file 'routes' array must contain at least one route.");
+                return 2;
+            }
+            try
+            {
+                string goldenRegion = root["region"] is JsonValue value && value.TryGetValue<string>(out string id) ? id : null;
+                GoldenRegion.RequireMatch(goldenRegion, region);
+            }
+            catch (FormatException ex)
+            {
+                Console.Error.WriteLine(ex.Message);
                 return 2;
             }
             root["note"] = "Golden routes for tools/nav-runner (M35). Source of truth: the region KRTG graph (OSM ODbL), NOT Google. " +

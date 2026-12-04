@@ -2210,3 +2210,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-301 brak w aktualnym runnerze i raportach wykonawczych. Kopia wzorca z podmienionym regionem nadal daje kod 0 i 36 zaplanowanych tras. ADR 0150 opisuje format bez pola regionu, ADR 0229 definiuje nazewnictwo zasobów.
 - Następny krok po wdrożeniu walidacji wejścia: dotnet test tools/nav-runner -c Release.
+
+## codex-b301-s25 · walidacja regionu
+
+- Domyślny zasób, nazwa KRTG i jawny region kopii mają odrębne źródła w raporcie. Niezgodny wzorzec nie uruchamia planowania ani zapisu wzorców. Pierwsza seria .NET PASS 168/168.
+- Następny krok: dotnet run -c Release --project tools/nav-runner/Runner -- artifacts/codex-b301-s25/wzorzec-inny-region.json --report artifacts/codex-b301-s25/po-inny.json

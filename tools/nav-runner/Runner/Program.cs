@@ -13,7 +13,7 @@ namespace NavRunner
 {
     public static class Program
     {
-        const string Region = "bialystok-industrial-c";
+        const string DefaultRegion = "bialystok-industrial-c";
         const string DefaultGoldenFile = "tools/nav-runner/Golden/golden_routes.json";
 
         sealed record Maneuver(string Type, float TurnDeg, int Exit, float AtM, string Street);
@@ -23,12 +23,17 @@ namespace NavRunner
             // Re-record only after a graph regeneration. Review the diff before committing.
             if (args.Length > 0 && args[0] == "--write-golden")
             {
-                var graph = RouteGraph.Load(Region);
+                if (args.Length > 2 || (args.Length == 2 && args[1].StartsWith("--", StringComparison.Ordinal)))
+                {
+                    Console.Error.WriteLine("Usage: nav-runner --write-golden [golden.json]");
+                    return 1;
+                }
+                var graph = RouteGraph.Load(DefaultRegion);
                 if (graph == null) { Console.WriteLine("FAIL: region graph not loaded"); return 1; }
-                return GoldenWriter.Write(graph, args.Length > 1 ? args[1] : DefaultGoldenFile);
+                return GoldenWriter.Write(graph, args.Length > 1 ? args[1] : DefaultGoldenFile, DefaultRegion);
             }
 
-            string goldenFile = null, reportFile = null, graphFile = null;
+            string goldenFile = null, reportFile = null, graphFile = null, graphRegion = null;
             for (int i = 0; i < args.Length; i++)
             {
                 string arg = args[i];
@@ -37,11 +42,13 @@ namespace NavRunner
                     reportFile = args[++i];
                 else if (arg == "--krtg" && graphFile == null && hasValue)
                     graphFile = args[++i];
+                else if (arg == "--krtg-region" && graphRegion == null && hasValue)
+                    graphRegion = args[++i];
                 else if (!arg.StartsWith("--", StringComparison.Ordinal) && goldenFile == null)
                     goldenFile = arg;
                 else
                 {
-                    Console.Error.WriteLine("Usage: nav-runner [golden.json] [--krtg region_route.bytes] [--report report.json]");
+                    Console.Error.WriteLine("Usage: nav-runner [golden.json] [--krtg graph.bytes [--krtg-region region]] [--report report.json]");
                     return 1;
                 }
             }
@@ -49,7 +56,8 @@ namespace NavRunner
 
             try
             {
-                return Run(goldenFile, graphFile, reportFile);
+                var (region, regionSource, graphInput) = IdentifyGraph(graphFile, graphRegion);
+                return Run(goldenFile, graphFile, reportFile, region, regionSource, graphInput);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException or ArgumentException)
             {
@@ -58,25 +66,54 @@ namespace NavRunner
             }
         }
 
-        static int Run(string goldenFile, string graphFile, string reportFile)
+        static (string Region, string Source, string Input) IdentifyGraph(string graphFile, string graphRegion)
+        {
+            if (graphFile == null)
+            {
+                if (graphRegion != null)
+                    throw new ArgumentException("--krtg-region requires --krtg.");
+                return (DefaultRegion, "resource", RouteGraph.ResourceFolder + DefaultRegion + RouteGraph.ResourceSuffix);
+            }
+
+            if (graphRegion != null && (string.IsNullOrWhiteSpace(graphRegion) || graphRegion != graphRegion.Trim()))
+                throw new ArgumentException("--krtg-region requires a non-empty region ID without surrounding whitespace.");
+
+            string name = Path.GetFileName(graphFile);
+            string suffix = RouteGraph.ResourceSuffix + ".bytes";
+            if (name.Length > suffix.Length && name.EndsWith(suffix, StringComparison.Ordinal))
+            {
+                string region = name[..^suffix.Length];
+                if (graphRegion != null && graphRegion != region)
+                    throw new ArgumentException($"--krtg-region '{graphRegion}' conflicts with region '{region}' in KRTG filename '{name}'.");
+                return (region, "filename", graphFile);
+            }
+            if (graphRegion == null)
+                throw new ArgumentException($"Cannot determine region from KRTG filename '{name}'. Supply --krtg-region or use '<region>{suffix}'.");
+            return (graphRegion, "argument", graphFile);
+        }
+
+        static int Run(string goldenFile, string graphFile, string reportFile, string region, string regionSource, string graphInput)
         {
             // Hash the same bytes that the planner uses, including when a frozen graph is supplied.
             byte[] graphBytes = graphFile == null
-                ? Resources.Load<TextAsset>(RouteGraph.ResourceFolder + Region + RouteGraph.ResourceSuffix)?.bytes
+                ? Resources.Load<TextAsset>(graphInput)?.bytes
                 : File.ReadAllBytes(graphFile);
             if (graphBytes == null) { Console.WriteLine("FAIL: region graph not loaded"); return 1; }
             var g = RouteGraph.Parse(graphBytes);
-            Console.WriteLine($"region {Region}: v{g.Version}, {g.NodeCount} nodes, {g.EdgeCount} edges, {g.RestrFrom.Length} restrictions");
+            Console.WriteLine($"region {region} ({regionSource}: {graphInput}): v{g.Version}, {g.NodeCount} nodes, {g.EdgeCount} edges, {g.RestrFrom.Length} restrictions");
 
             Console.WriteLine("--- graph quality report ---");
             var graphQuality = GraphReport.Scan(g);
             Console.Write(graphQuality.ToText(g));
 
             Console.WriteLine("--- golden routes (dump for review) ---");
-            var planner = new RoutePlanner(g);
-            var p = RoutePath.For(g);
+            RoutePlanner planner = null;
+            RoutePath p = null;
+            (Vector2 From, Vector2 To)? timingProbe = region == DefaultRegion
+                ? (new Vector2(-1.7f, -897.8f), new Vector2(-172f, -298f))
+                : null;
             var routes = new List<object>();
-            string goldenSha256 = null, goldenError = null;
+            string goldenSha256 = null, goldenRegion = null, goldenError = null;
             int checkedRoutes = 0, failed = 0;
             try
             {
@@ -90,8 +127,15 @@ namespace NavRunner
                 if (goldenRoutes.GetArrayLength() == 0)
                     throw new FormatException("Golden file 'routes' array must contain at least one route.");
 
+                if (doc.RootElement.TryGetProperty("region", out var regionValue) &&
+                    regionValue.ValueKind == JsonValueKind.String)
+                    goldenRegion = regionValue.GetString();
+                GoldenRegion.RequireMatch(goldenRegion, region);
+
                 double lenTol = doc.RootElement.GetProperty("lengthTolM").GetDouble();
                 double turnTol = doc.RootElement.GetProperty("turnTolDeg").GetDouble();
+                planner = new RoutePlanner(g);
+                p = RoutePath.For(g);
                 foreach (var r in goldenRoutes.EnumerateArray())
                 {
                     var from = r.GetProperty("from");
@@ -110,6 +154,7 @@ namespace NavRunner
                     }
 
                     checkedRoutes++;
+                    timingProbe ??= (a, b);
                     double expectedLengthM = r.GetProperty("lengthM").GetDouble();
                     var expectedManeuvers = r.GetProperty("maneuvers");
                     bool lengthMatches = Math.Abs(p.Length - expectedLengthM) <= lenTol;
@@ -160,8 +205,10 @@ namespace NavRunner
             Console.WriteLine($"golden: {checkedRoutes} planned, {failed} mismatches");
 
             Console.WriteLine("--- timing / GC ---");
-            var timing = Measure(planner, p);
-            bool passed = failed == 0 && goldenError == null && timing.AllocatedBytes == 0;
+            var timing = planner != null && timingProbe is { } probe
+                ? Measure(planner, p, probe.From, probe.To)
+                : null;
+            bool passed = failed == 0 && goldenError == null && timing?.AllocatedBytes == 0;
 
             if (reportFile != null)
             {
@@ -170,9 +217,9 @@ namespace NavRunner
                 JsonSerializer.Serialize(output, new
                 {
                     schemaVersion = 1,
-                    graph = new { region = Region, version = g.Version, sha256 = Sha256(graphBytes), g.NodeCount, g.EdgeCount },
+                    graph = new { region, regionSource, input = graphInput, version = g.Version, sha256 = Sha256(graphBytes), g.NodeCount, g.EdgeCount },
                     graphQuality,
-                    golden = new { sha256 = goldenSha256, planned = checkedRoutes, mismatches = failed, error = goldenError, routes },
+                    golden = new { region = goldenRegion, sha256 = goldenSha256, planned = checkedRoutes, mismatches = failed, error = goldenError, routes },
                     timing,
                     passed
                 }, new JsonSerializerOptions
@@ -190,13 +237,11 @@ namespace NavRunner
 
         sealed record Timing(string ForwardStatus, string ReverseStatus, double? MsPerPlan, int? Expanded, long? AllocatedBytes);
 
-        static Timing Measure(RoutePlanner planner, RoutePath p)
+        static Timing Measure(RoutePlanner planner, RoutePath p, Vector2 a, Vector2 b)
         {
             const int plans = 20, updates = 2000;
             var tr = new RouteTracker();
             var gd = new NavGuidance();
-            var a = new Vector2(-1.7f, -897.8f);
-            var b = new Vector2(-172f, -298f);
             var reverse = planner.Plan(b, float.NaN, a, p);
             bool reverseUsable = reverse == PlanStatus.Ok && p.Count >= 2;
             var forward = planner.Plan(a, float.NaN, b, p);
