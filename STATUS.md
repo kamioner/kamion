@@ -2205,3 +2205,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 12/12 gałęzi w wymaganej kolejności, potwierdzono drugich rodziców. .NET fizyka 396/396 i nawigacja 157/157. Katalog runnera fizyki 170 przebiegów / 1057 kontroli, w tym B-244 i B-245. Pytest PC 124, dist 101, Blender 10, skrypty 6, bramki GIS 77, wszystko PASS.
 - PowerShell: 81 oczekiwanych odmów CLI i jedno poprawne wywołanie, Gate 3 i syntetyczny worktree PASS. Blender: 2 poprawne FBX PASS i 4 oczekiwane odmowy. Obejrzano PNG offline przed i po oraz archiwalne High clear/overcast. Kafle do odświeżenia: 0. Unity i player do odbioru po #12.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 04048f6ac..codex-tools-merge-s25. Procedura Unity i dowody w artifacts/codex-tools-merge-s25/WYNIKI.md.
+
+## codex-b302-s25 · rozpoznanie
+
+- ADR 0328/0329 i raport rundy 14 przeczytane. Kod nadal zapisuje WAV i manifest przed zwróceniem błędu. W HANDOVER i raportach brak dowodu zamknięcia B-302.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/audio/test_gps_process_pack.py
+
+- Próba przed zmianą: 4/4 przypadki naruszyły SHA banku po odmowie. Pokrycie obejmuje liczbę segmentów i tempo dla pełnego przebiegu oraz --only.
+- Następny krok: git diff -- tools/audio/gps/process_pack.py
+
+- Generator zapisuje w katalogu roboczym, zamyka odmowę przed publikacją, podmienia manifest na końcu i przywraca WAV przy błędzie podmiany. Regresje GPS 6/6 PASS.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- Odbiór offline: GPS 6/6, GIS 77/77. Cztery odmowy zachowują SHA banku, cztery poprawione ponowienia publikują 4/4 wpisów. Obejrzano oba spektrogramy. Bank wydania 100/100 zgodnych SHA w odczycie.
+- Następny krok dla lidera po #12: git log --first-parent --reverse --oneline 027bf9722..codex-b302-s25
+- Dowody i procedura importu Unity: artifacts/codex-b302-s25/WYNIKI.md. Kafle do odświeżenia: 0.
