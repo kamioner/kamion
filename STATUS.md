@@ -2367,3 +2367,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0241 i raporty rundy 17 oraz B-113/B-118. Kod i HANDOVER nie potwierdzają wcześniejszej poprawki B-371. Sonda offline odtworzyła 3 pary z 1 bloku i zmianę decyzji po przestawieniu baz (−19 ms → −9 ms).
 - Następny krok po wdrożeniu i dodaniu przypadków regresji: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/perf/tests/test_gpuab.py`.
+
+- Krok 2. Parowanie ogranicza krotność do 1+1 w bloku dla odcinka i wariantu. CSV i raport pokazują duplikaty z nazwami. Testy GPU A/B 21/21, w tym 120 permutacji i odbiór CLI z trzema jednoznacznymi parami. Dopisano regułę w ADR 0241.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/perf/tests` oraz oddzielnie cztery bramki budżetowe GIS.

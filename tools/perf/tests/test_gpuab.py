@@ -9,6 +9,7 @@ import csv
 import json
 import random
 import zlib
+from itertools import permutations
 from pathlib import Path
 
 import pytest
@@ -238,6 +239,62 @@ def test_block_pairs_a_variant_with_the_baseline_measured_next_to_it(tmp_path):
     assert rows["baseline"].runs == 6
     assert rows["far-720"].pairs == 3
     assert rows["far-720"].d_gpu_p50_ms == pytest.approx(-0.7, abs=0.15)
+
+
+def test_ambiguous_block_never_forms_pairs_regardless_of_input_order():
+    runs = [
+        gpuab.RunResult(name, variant, "G3-A", i, True, block="x", gpu_p50_ms=ms, gpu_p95_ms=ms + 1)
+        for i, (name, variant, ms) in enumerate((
+            ("base-20", "base", 20), ("base-30", "base", 30),
+            ("variant-10", "variant", 10), ("variant-11", "variant", 11), ("variant-12", "variant", 12),
+        ))
+    ]
+    for order in permutations(runs):
+        rows = {r.variant: r for r in gpuab.summarise(list(order), baseline="base")}
+        base, variant = rows["base"], rows["variant"]
+        assert base.duplicate_blocks == {"x": ["base-20", "base-30"]}
+        assert variant.duplicate_blocks == {"x": ["variant-10", "variant-11", "variant-12"]}
+        assert variant.pairs == 0 and variant.significant == "ZA MAŁO PAR"
+        assert variant.d_gpu_p50_ms is None and variant.d_gpu_p95_ms is None
+
+
+def test_duplicate_blocks_are_excluded_only_from_affected_comparisons(tmp_path):
+    s = tmp_path / "s"
+    # Różne warianty mogą użyć tej samej bazy. Identyfikator bloku jest lokalny dla odcinka.
+    for rep in (1, 2, 3, 4):
+        make_run(s, "baseline", "G3-A", rep, 32, jitter=0)
+        make_run(s, "scale-070", "G3-A", rep, 29, jitter=0)
+        make_run(s, "msaa-1", "G3-A", rep, 32, jitter=0)
+    duplicate = make_run(s, "scale-070", "G3-A", 5, 15, gpu_zero=True)
+    rejected = make_run(s, "baseline", "G3-A", 5, 30, valid=False, reason="keyguard")
+    make_run(s, "baseline", "G3-A", 6, 32, jitter=0)
+    duplicate_base = make_run(s, "baseline", "G3-A", 7, 33, jitter=0)
+    make_run(s, "scale-070", "G3-A", 6, 10, jitter=0)
+    make_run(s, "msaa-1", "G3-A", 6, 10, jitter=0)
+    for d, block in ((duplicate, "4"), (rejected, "1"), (duplicate_base, "6")):
+        meta = json.loads((d / "run.json").read_text(encoding="utf-8"))
+        (d / "run.json").write_text(json.dumps({**meta, "block": block}), encoding="utf-8")
+    make_run(s, "scale-070", "G3-B", 4, 27, jitter=0)
+    make_run(s, "baseline", "G3-B", 5, 31, jitter=0)  # baza z innego bloku pozostaje bez pary
+
+    assert gpuab.main(["report", str(s)]) == 0
+    with (s / "summary.csv").open(encoding="utf-8") as f:
+        rows = {(r["variant"], r["segment"]): r for r in csv.DictReader(f)}
+    scale, msaa = rows["scale-070", "G3-A"], rows["msaa-1", "G3-A"]
+    assert (scale["runs"], scale["pairs"], scale["significant"]) == ("6", "3", "TAK")
+    assert scale["d_gpu_p50_ms"] == scale["d_gpu_p95_ms"] == "-3"
+    assert json.loads(scale["duplicate_blocks"]) == {"4": ["r4-scale-070-G3-A", duplicate.name]}
+    assert (msaa["pairs"], msaa["significant"]) == ("4", "NIE (szum)")
+    assert rows["baseline", "G3-A"]["rejected"] == "1"
+    assert rows["baseline", "G3-A"]["baseline_spread_gpu_p50"] == "1"
+    assert json.loads(rows["baseline", "G3-A"]["duplicate_blocks"]) == {
+        "6": ["r6-baseline-G3-A", duplicate_base.name],
+    }
+    assert rows["scale-070", "G3-B"]["pairs"] == "0"
+    md = (s / "REPORT.md").read_text(encoding="utf-8")
+    assert "## Bloki z duplikatami" in md
+    assert "`scale-070` (G3-A), blok `4`: `r4-scale-070-G3-A`, `r5-scale-070-G3-A`" in md
+    assert f"`{rejected.name}` (baseline, G3-A, powt. 5): keyguard" in md
 
 
 def test_report_writes_csv_and_markdown(session):
