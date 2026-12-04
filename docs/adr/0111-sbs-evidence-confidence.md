@@ -68,3 +68,9 @@ Rundy mieszane lub niezweryfikowane pozostają dostępne do przeglądu arkuszy. 
 ## Kolizje identyfikatorów publikacji (B-417)
 
 Raport sprawdza wynikowe identyfikatory wszystkich przebiegów przed utworzeniem katalogu docelowego, kopiowaniem lub usuwaniem plansz. Porównanie pomija wielkość liter, aby katalogi plansz pozostały rozłączne także na Windows. Komunikat o kolizji wskazuje obie ścieżki wejściowe, a istniejąca publikacja zachowuje dotychczasowe pliki.
+
+## Wykluczenia przed resamplingiem (B-418)
+
+Metryka `srgb-luma-v3-width1280-gradient640-mask-aware` rasteruje `exclude` w obrazie źródłowym przed zmianą skali do analizy. Przy skalowaniu z wykluczeniami filtr biliniowy uśrednia wyłącznie ważne piksele i normalizuje ich wagi. W rozdzielczości analizy ponownie obowiązuje raster maski i wymagane jest wsparcie ważnych pikseli źródłowych. Przy skalowaniu do gradientu używana jest ta sama metoda z maską analizy. Gradient liczy tylko pary sąsiadujących ważnych pikseli. Obrazy w całości ważne na danym etapie zachowują filtr Lanczosa.
+
+Próg 32 pikseli dla każdej próbki nadal obowiązuje w rozdzielczości analizy. Trend v2 → v3 otrzymuje `METRIC_DEFINITION_CHANGED`. Wspólną kohortę można odtworzyć, przeliczając źródłowe PNG oraz zapisane maski obu przebiegów metodą v3.
