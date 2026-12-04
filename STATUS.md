@@ -2084,3 +2084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - WARP wykonał funkcję HLSL przed i po dla 393 216 kotew w 17 stanach. Maksymalny błąd udziału 4,40 → 0,27 pp. Obejrzano obie plansze masek emisji.
 - Następny krok. `Get-Content artifacts/codex-b269-s25/pytest.log`
+
+## codex-b269-s25 · odbiór offline
+
+- Cztery zestawy GIS zaliczone przez `wgpy.cmd` (77/77). WYNIKI.md zawiera dowody i procedurę odbioru Win64 po publikacji #12. Kafle do odświeżenia: brak.
+- Dla lidera po publikacji #12. `git log --oneline 18edbd96a..codex-b269-s25`
