@@ -2356,3 +2356,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: pełny odbiór skryptów i bramek GIS 334/334 przed, 458/458 po. Kod wyjścia 0 w obu przebiegach.
 - Następny krok: `& "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1" -PythonArgs @("-B", "-m", "pytest", "-q", "tools/audio/tests", "tests/audio")`
+
+- r16: oba katalogi audio 227/227 przez wgpy z pakietami z cache uv. Audyt potwierdził 48 funkcji testowych i 0 zmian w katalogach chronionych. Wygenerowano PNG z logów pytest przed i po.
+- Następny krok: `git diff --check 1586800e2..HEAD` i odbiór PNG oraz WYNIKI.md.
