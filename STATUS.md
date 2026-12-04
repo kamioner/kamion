@@ -2496,3 +2496,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba z 901 próbkami czasu klatki odtworzyła brak report.md dla 0 próbek kamery po rozgrzewce, 0,0% dla 1 i 2 oraz 100,0% dla 3. Zapisano log i PNG przed zmianą.
 - Następny krok. Wprowadzić obsługę braku wartości, następnie `pwsh -NoProfile -File artifacts/codex-b412-s25/proba.ps1 -Stan po`.
+
+- Krok 3. Parser zwraca None dla rozpoznanych kolumn przy mniej niż trzech próbkach po rozgrzewce. Raport pokazuje n/a. Próby po zmianie utworzyły cztery raporty, z wynikiem 100,0% dla 0 → 4 → 0 mm. Perfgate 97/97, w tym pełne ślady ADR 0152.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

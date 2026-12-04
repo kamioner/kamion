@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from perfgate.cli import main
+from perfgate.metrics import campose_alternation
 from perfgate.report import generate_report
 
 from conftest import diag_line, make_rows, write_run_dir
@@ -30,6 +31,29 @@ def test_report_end_to_end(tmp_path):
     assert "throttling: nie wykryto" in md
     for png in ("frametimes.png", "windows.png", "thermal_pss.png"):
         assert (out / png).exists() and (out / png).stat().st_size > 1000
+
+
+@pytest.mark.parametrize("samples,fraction,percentage", [
+    ([], None, "n/a"),
+    ([(0, 0), (24, 4)], None, "n/a"),
+    ([(0, 0), (25, 4)], None, "n/a"),
+    ([(0, 0), (25, 0), (26, 4)], None, "n/a"),
+    ([(0, 0), (25, 0), (26, 4), (27, 0)], 1.0, "100.0 %"),
+])
+def test_report_with_short_camera_trace(tmp_path, samples, fraction, percentage):
+    run = write_run_dir(tmp_path / "run", make_rows([33.333] * 901))
+    trace = run / "diag" / "campose.csv"
+    trace.parent.mkdir()
+    trace.write_text(
+        "t_s,head_x_mm\n" + "".join(f"{time},{offset}\n" for time, offset in samples),
+        encoding="utf-8",
+    )
+
+    assert campose_alternation(trace) == {"head_x_mm": fraction}
+    report = generate_report(run).read_text(encoding="utf-8")
+    assert "Raport bramki wydajności" in report
+    assert "| frame p95 |" in report
+    assert f"| head_x_mm | {percentage} |" in report
 
 
 def test_report_keeps_requested_fps_and_displays_active_fallback(tmp_path):

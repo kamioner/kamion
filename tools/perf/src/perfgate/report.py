@@ -272,7 +272,10 @@ def generate_report(run_dir: Path, out_dir: Path | None = None, warmup_s: float 
         if cp.exists():
             alt = campose_alternation(cp)
             head = "\n## Naprzemienność pozy kamery (ADR 0152, campose.csv)\n\n| kolumna | naprzemienne klatki |\n|---|---|\n"
-            md += head + "".join(f"| {c} | {100 * v:.1f} % |\n" for c, v in alt.items())
+            md += head
+            for column, fraction in alt.items():
+                value = "n/a" if fraction is None else f"{100 * fraction:.1f} %"
+                md += f"| {column} | {value} |\n"
             break
     rp = out_dir / "report.md"
     rp.write_text(md, encoding="utf-8")
