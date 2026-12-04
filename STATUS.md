@@ -2244,3 +2244,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/licenses/tests/test_stage_sources.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. GIS 77/77, licencje 37/38 (pozostał B-335). Próba DW678 potwierdziła 26 wierszy w etapie 2 i 100 zgodnych metadanych przypięć.
 - Następny krok: `git diff --stat d8e750e81` i odbiór PNG oraz `artifacts/codex-b334-s25/WYNIKI.md`.
+- Krok 4. Obejrzano PNG indeksu przed/po i archiwum High w obu pogodach. WYNIKI.md i dowody skopiowano do nadrzędnego `artifacts/codex-b334-s25/` i sprawdzono ich SHA-256. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `git show 5a8d6589f`, integracja oraz `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/licenses/tests/test_stage_sources.py`.
