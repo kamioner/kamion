@@ -2362,3 +2362,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+- B-364: w bazie 67afc2883 i raportach brak poprawki. Sonda CLI odtworzyła 0/5 trafień z wynikiem PASS i kodem 0; zapisano trzy raporty bazowe.
+- Następny krok: `git diff -- scripts/gate3_evidence.py tests/gate3/test_ground_coverage.py` po wprowadzeniu kontroli pokrycia.
