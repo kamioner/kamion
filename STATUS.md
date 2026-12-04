@@ -2678,3 +2678,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 29 i ADR 0328. Kod i HANDOVER nie wykazują wdrożenia B-435. Odtworzono błąd na bazie: cisza daje kod 0, 40 zn./s oraz dwie stałe NaN. Poprawny klip GPS i ton 220 Hz zapisano jako próby kontrolne.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
+- Krok 2. Kontrola energii widma odrzuca ciszę przed liczeniem tempa i zapisem PNG. CLI wypisuje nazwę na stderr, zachowuje poprawne wiersze i wymusza ścisły JSON. Dodano regresje dla pojedynczej ciszy i katalogu mieszanego.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
