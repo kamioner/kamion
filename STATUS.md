@@ -2386,3 +2386,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 18 i kod potwierdzają otwarte B-378. Kontrakt M38 i README wyznaczają próg > 36,0 °C. Skrypt `device-metrics.ps1` zapisuje baterię po pomiarze, więc pozostaje źródłem awaryjnym.
 - Następny krok. Z `tools/perf`: `$env:PYTHONPATH='src'; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B ../../artifacts/codex-b378-s25/proba.py przed`
+- Krok 2. Próby CLI na danych syntetycznych odtworzyły odrzucenie dla DIAG 34 °C i `battery.txt` 37 °C. Bazowy pytest `tools/perf`: 66/66.
+- Następny krok po wdrożeniu. Z `tools/perf`: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider`
