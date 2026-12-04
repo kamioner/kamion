@@ -58,13 +58,17 @@ def band_levels(x: np.ndarray, fs: int) -> np.ndarray:
 
 def timbre_steps(man: dict, root: Path) -> dict:
     """Spectral-shape distance between adjacent rpm cells of each row (mean |delta| of normalised 1/3-octave levels, dB).
+    Use each WAV's native sample rate for the shared frequency bands in Hz.
     Cells from different recordings jump; one source keeps it low (ADR 0138: ext/on row cut from one sweep)."""
     out = {}
     for persp in ("ext", "cab"):
         for layer in ("off", "on"):
             cells = sorted([c for c in man["clips"] if c["kind"] == "engine" and c["perspective"] == persp and c["layer"] == layer],
                            key=lambda c: c["rpm"])
-            bl = [band_levels(sf.read(root / c["file"])[0], 48000) for c in cells]
+            bl = []
+            for cell in cells:
+                samples, fs = sf.read(root / cell["file"])
+                bl.append(band_levels(samples, fs))
             steps = [float(np.mean(np.abs(bl[i + 1] - bl[i]))) for i in range(len(bl) - 1)]
             out[f"{persp}_{layer}"] = {"steps_db": [round(v, 2) for v in steps], "mean_db": round(float(np.mean(steps)), 2),
                                        "sources": len({c["source"] for c in cells})}

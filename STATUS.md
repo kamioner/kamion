@@ -2301,3 +2301,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Reprodukcja przed zmianą: kontrola 48/48 kHz przechodzi, para 48/44,1 kHz daje 1 FAIL. Maksimum WAV 44,1 kHz trafia na 1174,80 Hz i do pasma 1259,92 Hz. Dowody w `artifacts/codex-b344-s25/dowody`.
 - Następny krok po przekazaniu do `band_levels` częstotliwości odczytanej z WAV: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/audio/test_el_verify.py`.
+
+- `timbre_steps` przekazuje do Welch częstotliwość z każdego odczytanego WAV. Porównanie korzysta ze wspólnych pasm w Hz i dotychczasowej normalizacji.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/audio/test_el_verify.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
