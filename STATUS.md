@@ -2759,3 +2759,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b445-s25 — audyt uciętego klipu GPS
 - W bazie 8e9877087 nadal występuje redukcja pustej tablicy RMS. HANDOVER i raporty potwierdzają B-435 i B-306 oraz otwarte B-445 z rundy 32. Przeczytano ADR 0328.
 - Następny krok po przygotowaniu próbek: `pwsh -NoProfile -File artifacts/codex-b445-s25/proba.ps1 -Stan przed`.
+
+- Próba CLI w bazie potwierdziła traceback i brak JSON dla katalogu 441 próbek + ton oraz dla 881 próbek. Sam ton i 882 próbki dały kod 0. Cisza dała kod 1 z dotychczasową diagnostyką.
+- Następny krok po wdrożeniu kontroli RMS: `pwsh -NoProfile -File artifacts/codex-b445-s25/proba.ps1 -Stan po`.
