@@ -2297,3 +2297,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b342-s25 — rozpoznanie
 - ADR 0137/0138, HANDOVER i raport rundy 16 potwierdzają 24 wymagane komórki i brak wdrożenia B-342. Sonda przed zmianą: pusty bank exit 0 i 4 NaN, niepełny exit 0 i 1 NaN, kompletny exit 0 i 20 porównań.
 - Następny krok po wdrożeniu walidacji: pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1
+
+- Wdrożono kontrolę wymaganych obrotów według siatki generatora i jawny stan wierszy w JSON. Dodano regresje dla pustej, niepełnej, podwójnej i pełnej siatki. Pełny tryb odmawia przed zapisaniem raportów dla niepełnej siatki.
+- Następny krok: pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1
