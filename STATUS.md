@@ -2762,3 +2762,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba CLI w bazie potwierdziła traceback i brak JSON dla katalogu 441 próbek + ton oraz dla 881 próbek. Sam ton i 882 próbki dały kod 0. Cisza dała kod 1 z dotychczasową diagnostyką.
 - Następny krok po wdrożeniu kontroli RMS: `pwsh -NoProfile -File artifacts/codex-b445-s25/proba.ps1 -Stan po`.
+
+- Audyt pomija plik bez kompletnej ramki RMS, raportuje nazwę i kontynuuje katalog z kodem 1. Dodano regresje 441/881/882 i kontrolę poprawnego rekordu z PNG.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b445-s25/proba.ps1 -Stan po`.

@@ -3,7 +3,7 @@
 usage: uv run --project tools/audio python tools/audio/gps/voice_qa.py <file-or-dir> [--png <dir>] [--chars-json <json>] [--out-json <file>]
 Decodes anything ffmpeg reads (mp3/wav) to 44.1 kHz mono float. No network, no third-party audio.
 With --png, each row includes the absolute spectrogram_png path to <input filename>.png.
-Files without measurable signal are reported on stderr and omitted from the results (exit 1).
+Files without measurable signal or a full RMS frame are reported on stderr and omitted (exit 1).
 """
 from __future__ import annotations
 
@@ -20,6 +20,10 @@ SR = 44100
 
 class NoMeasurableSignal(ValueError):
     """The decoded signal has no power in the measured spectrum."""
+
+
+class IncompleteRmsFrame(ValueError):
+    """The decoded signal is shorter than one RMS analysis window."""
 
 
 def decode(path: Path, sr: int = SR) -> np.ndarray:
@@ -95,6 +99,9 @@ def analyse(path: Path, chars: int | None = None) -> dict:
     x = decode(path)
     if not np.any(x):
         raise NoMeasurableSignal("no measurable signal")
+    db = frame_rms_db(x)
+    if not db.size:
+        raise IncompleteRmsFrame("no complete RMS frame (20 ms)")
     from scipy.signal import welch
     fr, p = welch(x, SR, nperseg=4096)
     power = np.sum(p)
@@ -102,7 +109,6 @@ def analyse(path: Path, chars: int | None = None) -> dict:
         raise NoMeasurableSignal("no measurable signal")
     centroid = float(np.sum(fr * p) / power)
     hf = float(10 * np.log10(np.sum(p[fr > 8000]) / power + 1e-12))
-    db = frame_rms_db(x)
     voiced = db > (np.max(db) - 35)
     idx = np.where(voiced)[0]
     lead = idx[0] * 0.02 if len(idx) else 0.0
@@ -164,7 +170,7 @@ def main() -> int:
     for f in files:
         try:
             r = analyse(f, chars.get(f.name))
-        except NoMeasurableSignal as exc:
+        except (NoMeasurableSignal, IncompleteRmsFrame) as exc:
             print(f"{f.name}: {exc}", file=sys.stderr)
             exit_code = 1
             continue
