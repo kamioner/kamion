@@ -2563,3 +2563,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r25-s25 — zakres audytu
 - Baza `52bbdafe8` zawiera scalenia B-417–B-419. Przeczytano reguły, anti-slop, raport rundy 24 i sekcję s25 w HANDOVER. Audyt obejmuje propozycje dla narzędzi offline.
 - Następny krok: `rg -n '^def |^function ' scripts/check-build-scenes.py scripts/build12-scope.py scripts/gate3_evidence.py tools/licenses/stage_sources.py`.
+
+- Odtworzono cztery luki na danych syntetycznych. Zapisano skrypt, pomiary i dwie plansze przed/po w katalogu dowodów worktree. Przeszukano 703 dostępne raporty WYNIKI według nazw narzędzi i objawów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
