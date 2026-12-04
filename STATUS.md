@@ -2386,3 +2386,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i ADR 0060. B-393 jest otwarte. Próba 128×64 / 128×32 zwraca `IndexError`, kod 1 i brak JSON. Zgodne pary zmierzono osobno. Dowody w `artifacts/codex-b393-s25/przed.*`.
 - Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b393-s25/proba.py po`
+- Krok 2. Skrypt zwraca `dimension_mismatch` z wymiarami źródłowymi i kontynuuje serię (kod 0, zapis JSON). Zgodne pary clear i overcast dały JSON identyczny bajtowo z bazą. Dodano test regresyjny.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
