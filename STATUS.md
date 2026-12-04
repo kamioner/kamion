@@ -2215,3 +2215,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - voice_qa zapisuje pełną nazwę wejścia z dopiskiem .png i zwraca bezwzględną ścieżkę spektrogramu w obu wyjściach JSON. Test regresji przed zmianą: 2 FAIL, 1 PASS. Po zmianie: 3 PASS.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py.
+
+## codex-b306-s25 · dowody FFmpeg
+
+- Obejrzano PNG przed/po. Katalog z MP3 i WAV daje 2 rekordy / 2 PNG zamiast 2 rekordów / 1 PNG. Metryki i SHA-256 PNG potwierdzają przypisanie również po odwróceniu kolejności.
+- Następny krok po zakończeniu pytest: Get-Content artifacts/codex-b306-s25/pytest-odbior.txt, artifacts/codex-b306-s25/pytest-audio.txt -Tail 10.
