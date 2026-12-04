@@ -2368,3 +2368,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-365: w bazie 2/5 prób zaliczone. Poprawne bufory z odstępem kończą się wyjątkiem. Za krótki `bufferView` może zostać odczytany, gdy dalsze bajty są w całym BIN.
 - Następny krok po poprawce dekodera: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/rendering/test_thin_shadow_audit.py`.
+
+- B-365: odczyt rekordów z odstępem używa widoku NumPy ograniczonego do `bufferView`. Regresja 5/5, w tym brak dopełnienia, oba przesunięcia i dwa rodzaje skrócenia danych.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/rendering/thin_shadow_audit.py --normal-bias 0.3 --check --out artifacts/codex-b365-s25/audit-after.json`.
