@@ -2077,3 +2077,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b254-s25 — implementacja
 - Wpis JRG2 wskazuje kotwę BDOT po ID. Spec zapisuje kotwę jako pierwszy obrys i kanonizuje kolejność aneksów. Dodano regresje dla różnych wysokości, permutacji i błędnych konfiguracji.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_hero_building.py tests/gis/test_fire_station_r7.py`.
+
+## codex-b254-s25 — przekazanie
+- PASS offline, 97 testów. Obejrzano przekroje LOD0 obu wejść. Zmiana posadzki przy permutacji na lokalnym NMT 0,274 → 0,000 m, na podłożu syntetycznym 3,000 → 0,000 m. Raport i dowody w `artifacts/codex-b254-s25/`.
+- Następny krok lidera po publikacji #12: `git log --first-parent --oneline 7e82ae72d^..codex-b254-s25`. Następnie odświeżyć wyłącznie `bialystok-industrial-c` i wykonać kontrolę Unity według `WYNIKI.md`.

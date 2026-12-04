@@ -136,11 +136,13 @@ def test_dims_fit_the_bdot_footprint(buildings_fc):
     m = d["middle"]
     blocks = shapely.union_all([rect(d["garage"]["u"], d["garage"]["v"]), rect(m["u"], [m["v_sw"], m["v_ne"]]),
                                 rect(d["hall"]["u"], d["hall"]["v"])]).buffer(0.05).buffer(-0.05)      # dissolve the shared edges
-    foot = shapely.Polygon(rings[o["buildings"][0]])
+    main = o["anchor_building"]
+    annex, = (bid for bid in o["buildings"] if bid != main)
+    foot = shapely.Polygon(rings[main])
     assert blocks.symmetric_difference(foot).area < 0.08 * foot.area
     assert shapely.hausdorff_distance(blocks.exterior, foot.exterior, densify=0.02) < 2.0
     out = shapely.Polygon([A + U * a + V * b for a, b in d["outbuilding"]["ring_uv"]])
-    assert out.symmetric_difference(shapely.Polygon(rings[o["buildings"][1]])).area < 0.05 * out.area
+    assert out.symmetric_difference(shapely.Polygon(rings[annex])).area < 0.05 * out.area
 
 
 def test_atlas_layout_rects_inside_tile_and_disjoint():
