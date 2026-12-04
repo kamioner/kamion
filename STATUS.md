@@ -2468,3 +2468,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt bazy 3b88f46d9, HANDOVER, raportów rundy 21 i D3D12 oraz ADR 0291 potwierdził otwarte B-410. Wrapper wywołuje `-Acquire` bez sprawdzenia kodu wyjścia.
 - Następny krok. `pwsh -NoProfile -File tests/scripts/test-crash-repro-slot.ps1` po przygotowaniu atrap do próby przed i po zmianie.
+
+- Krok 2. Test z osobnym procesem PowerShell dla atrapy slotu przed poprawką przeszedł 3/4. Odmowa z kodem 7 wywołała Start i Release bez błędu wrappera.
+- Następny krok. Sprawdzić kod `-Acquire` w `scripts/crash-repro.ps1`, następnie `pwsh -NoProfile -File tests/scripts/test-crash-repro-slot.ps1`.
