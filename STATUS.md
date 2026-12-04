@@ -2727,3 +2727,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b440-s25 — integralność logów po anonimizacji
 - Sprawdzono HANDOVER, raporty i kolektor oraz ADR 0271 i 0276. B-440 pozostaje otwarte: kolektor zastępuje dowolny podciąg loginu, także w metrykach i identyfikatorach buildu.
 - Następny krok: dodać próbę z izolowanym LocalLow, następnie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_collect_logs.py -k anonymization`.
+
+- Dodano sześć prób ZIP na izolowanym LocalLow. Baza zaliczyła 2, a 4 próby z kolizją loginu i skrótu zakończyły się błędem asercji na obu silnikach przy kodzie 0 kolektora.
+- Następny krok: poprawić anonimizację i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_collect_logs.py`.

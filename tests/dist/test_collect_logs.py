@@ -1,5 +1,6 @@
 """Exercise the shipped PowerShell collector on two builds and an isolated LocalLow."""
 
+import json
 import os
 import shutil
 import subprocess
@@ -56,8 +57,9 @@ def boot_line(identity):
             " unity=6000.3.28f1 platform=Windows\n")
 
 
-def run_collector(root, shell, build, current, previous, fault=None):
-    env = dict(os.environ, USERNAME="fixture-user", COMPUTERNAME="fixture-pc")
+def run_collector(root, shell, build, current, previous, fault=None, *,
+                  username="fixture-user", computername="fixture-pc", diagnostics=None):
+    env = dict(os.environ, USERNAME=username, COMPUTERNAME=computername)
     # Each engine initializes its own module path (the caller may be another PowerShell version).
     env.pop("PSMODULEPATH", None)
     env.pop("PSModulePath", None)
@@ -67,7 +69,8 @@ def run_collector(root, shell, build, current, previous, fault=None):
         env[name] = str(folder)
     low = Path(env["USERPROFILE"]) / "AppData" / "LocalLow" / "woogitsugames" / "Kamion"
     (low / "diag").mkdir(parents=True)
-    (low / "diag" / "summary.json").write_text("{}", encoding="utf-8")
+    for name, content in (diagnostics or {"summary.json": "{}"}).items():
+        (low / "diag" / name).write_bytes(content.encode("utf-8"))
     for name, log in (("Player.log", current), ("Player-prev.log", previous)):
         if log is not None:
             (low / name).write_bytes(log.encode("utf-8"))
@@ -155,3 +158,44 @@ def test_log_bundle_staging(tmp_path, shell, fault):
             assert "system.txt" in archive.namelist()
             for name in ("Player.log", "Player-prev.log"):
                 assert archive.read(f"logs/{name}") == b"<user> on <pc>\n"
+
+
+@pytest.mark.parametrize("shell", SHELLS, ids=lambda shell: Path(shell).stem)
+@pytest.mark.parametrize("username,computername", [
+    ("fixture-user", "fixture-pc"),
+    ("12345", "fixture-pc"),
+    ("abc12345def0", "frames"),
+])
+def test_log_bundle_anonymization_preserves_telemetry(tmp_path, shell, username, computername):
+    build = make_build(tmp_path / "build")
+    sha, content = "abc12345def00fedcba", "abc12345def0"
+    identity = {"schema": "kamion/build-id/1", "gitSha": sha, "contentHash": content}
+    (build / pb.BUILD_ID).write_text(json.dumps(identity), encoding="utf-8")
+    boot = boot_line(identity)
+    path = rf"C:\Users\{username.upper()}\AppData\LocalLow\Kamion"
+    unc = rf"\\{computername.upper()}\share"
+    log = f"{boot}open {path} on {unc}\n"
+    summary = {"frames": 12345, "path": path, "share": unc}
+    frametimes = "frame,t_s,frame_ms,cpu_main_ms,gpu_ms,render_scale,mirror_n,ab\n12345,123.4500,10.000,5.000,8.000,1.00,2,\n"
+    session = tmp_path / "session"
+    result = run_collector(
+        session, shell, build, log, log, username=username, computername=computername,
+        diagnostics={"summary.json": json.dumps(summary), "frametimes.csv": frametimes},
+    )
+    assert result.returncode == 0, (result.stdout, result.stderr)
+    assert not list((session / "TEMP").glob("kamion-logs-*"))
+    [bundle] = (session / "out").glob("*.zip")
+    with ZipFile(bundle) as archive:
+        assert archive.testzip() is None
+        masked_path = path.replace(username.upper(), "<user>")
+        masked_unc = unc.replace(computername.upper(), "<pc>")
+        for name in ("Player.log", "Player-prev.log"):
+            assert archive.read(f"logs/{name}").decode("utf-8") == f"{boot}open {masked_path} on {masked_unc}\n"
+        report = archive.read("system.txt").decode("utf-8-sig").splitlines()
+        assert f"COLLECTOR_BUILD git {sha} content {content}" in report
+        for name in ("Player.log", "Player-prev.log"):
+            assert f"FILE_BUILD logs/{name} : git {sha} content {content} (matches collector)" in report
+        assert json.loads(archive.read("logs/diag/summary.json")) == {
+            "frames": 12345, "path": masked_path, "share": masked_unc,
+        }
+        assert archive.read("logs/diag/frametimes.csv").decode("utf-8") == frametimes
