@@ -2362,3 +2362,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+## codex-b369-s25 — B-369, raport symulacji ADPCM
+
+- Krok 1. Sprawdzono HANDOVER, raporty i ADR 0286. Test PCM16 na bazie `67afc2883` odtworzył trzy literały `-Infinity` w raporcie i dwa ostrzeżenia `log10`. Zapisano JSON i widma przed zmianą.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_adpcm_sim.py')`
