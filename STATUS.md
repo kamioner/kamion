@@ -2654,3 +2654,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `frames --only` rozlicza listę osobno dla każdego katalogu. Brak lub błąd odczytu daje kod 2 i diagnostykę z ID, a pomiary dostępnych kadrów trafiają do stdout. Próba syntetyczna i 27 testów CLI przeszły, w tym B-395 i skan zdjęć.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline zakończony: 27 CLI i 77 GIS zaliczonych. Pełne raporty archiwalne High clear/overcast przed i po są identyczne, a brak kadru w obu pogodach daje kod 2. Obejrzano cztery PNG, sprawdzono 11 kopii dowodów i 10 odsyłaczy. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b432-s25/WYNIKI.md' -Encoding utf8`.
