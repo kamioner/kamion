@@ -2446,3 +2446,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Agregator dopasowuje każdy wymagany klucz i wpisuje braki, dodatkowe PNG oraz kolizje do JSON i Markdown. Dodano regresje CLI z dwoma tierami i dwiema pogodami.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Powtórzono cztery próby CLI i obejrzano sześć PNG. Po poprawce kody to kolejno 0, 1, 0, 1. Ujednolicono kolejność nazw w diagnostyce kolizji między systemami. Testy G3: 67 zdanych, 6 warunkowo pominiętych w Windows. Specyfikacja trasy C ma 37 różnych kluczy kamer, czyli 74 wymagane ujęcia High clear/overcast.
+- Następny krok. Sprawdzić wynik `Get-Content artifacts/codex-b404-s25/pytest-gis.log`, zamknąć WYNIKI.md i opublikować dowody w katalogu zadania.

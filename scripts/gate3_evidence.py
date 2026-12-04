@@ -358,7 +358,7 @@ def collect_editor_renders(out: Path, cams, tiers, lights):
     for tier, light in combinations:
         folder = render_root / f"{tier}-{light}"
         files = {}
-        for path in sorted(folder.glob("*.png")):
+        for path in sorted(folder.glob("*.png"), key=lambda path: path.name):
             if path.is_file():
                 files.setdefault(norm(path.stem), []).append(path)
         for camera, ids in camera_ids.items():
