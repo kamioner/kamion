@@ -2644,3 +2644,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano 5 PNG, w tym archiwum High clear i overcast z B-395 oraz wykresy po podmianie stuku. Foreground pytest przez wgpy.cmd: 77 GIS i 41 narzędziowych zaliczonych.
 - Następny krok: `Get-Content 'artifacts/codex-backlog-r28-s25/WYNIKI.md' -Encoding utf8`, zweryfikować odsyłacze i skopiować dowody do centralnych artifacts.
+
+- Opublikowano WYNIKI.md z B-431–B-433, TOP-20 oraz proponowanym wierszem ODBIOR-12. Sprawdzono sumy 15 kopii i cele odsyłaczy w raporcie. Odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r28-s25/WYNIKI.md' -Encoding utf8`.
