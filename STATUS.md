@@ -2559,3 +2559,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dowód na syntetycznych PNG High clear i High overcast: po odrzuceniu kolizji zmienia się 2/4 plików na bazie i 0/4 po poprawce. Obejrzano obie plansze, sprawdzono 10 kopii i 9 odsyłaczy. Odbiór Unity #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b417-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-backlog-r25-s25 — zakres audytu
+- Baza `52bbdafe8` zawiera scalenia B-417–B-419. Przeczytano reguły, anti-slop, raport rundy 24 i sekcję s25 w HANDOVER. Audyt obejmuje propozycje dla narzędzi offline.
+- Następny krok: `rg -n '^def |^function ' scripts/check-build-scenes.py scripts/build12-scope.py scripts/gate3_evidence.py tools/licenses/stage_sources.py`.
+
+- Odtworzono cztery luki na danych syntetycznych. Zapisano skrypt, pomiary i dwie plansze przed/po w katalogu dowodów worktree. Przeszukano 703 dostępne raporty WYNIKI według nazw narzędzi i objawów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Obejrzano cztery PNG: dwie próby syntetyczne i archiwalne pary High clear oraz High overcast. Testy: 77 GIS zaliczonych, 201 narzędziowych zaliczonych, 6 warunkowo pominiętych na Windows.
+- Następny krok: `Get-Content 'artifacts/codex-backlog-r25-s25/proby.json' -Raw -Encoding utf8 | ConvertFrom-Json`, następnie dopisać kryteria odbioru i zweryfikować kopię dowodów.
+
+- Opublikowano WYNIKI.md z B-420–B-423, czterema kryteriami odbioru offline i proponowanym wierszem do ODBIOR-12. W obu katalogach potwierdzono zgodność 11 plików dowodowych. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r25-s25/WYNIKI.md' -Encoding utf8`.
