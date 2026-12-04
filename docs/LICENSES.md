@@ -931,3 +931,6 @@ Obrysy BDOT10k i dane wysokościowe GUGiK, powierzchnie LoD2 na CC BY 4.0 oraz d
 ### Kościół św. Piotra i Pawła i Łuk Papieski w Suchowoli (dw670-20)
 
 Źródło danych GUGiK (geoportal.gov.pl), BDOT10k, NMT, NMPT i ortofoto oraz LoD1 i LoD2 na CC BY 4.0. Oś łuku i pozycja głazu pochodzą z OSM, © OpenStreetMap contributors, ODbL 1.0. Geometria modeli jest autorska i używa współdzielonych materiałów świata. Autorów zdjęć porównawczych, ich licencje i identyfikatory źródeł zawiera [rejestr Suchowoli](../art-source/world/landmarks/suchowola_church/REFERENCJE.md).
+
+### B-268 · pilotaż sieci trakcyjnej DW671 × linia 38
+Autorska geometria i materiały bezteksturalne sieci należą do projektu. Pozycje czterech podstaw odczytano z ortofotomapy GUGiK 27.05.2025, 0,10 m/px, z arkuszy wskazanych w `art-source/world/rail/dw671-line38/supports.authored.json`. Źródło danych GUGiK (geoportal.gov.pl), warunki według `Data/SourceManifests/gugik-orto-2025-rgb-0p10-dw671-tykocin-01.json`. Ortofotomapa służy wyłącznie do pomiaru i planszy QA. Oś toru pochodzi z lokalnej migawki OSM, © OpenStreetMap contributors, ODbL 1.0. Zdjęcia Mapillary wskazane w pliku źródłowym służą wyłącznie do porównania sylwetki. Kontekst ujęć offline pochodzi z istniejących danych świata i korzysta z istniejącej tekstury `rail_bed` opisanej w ADR 0217.
