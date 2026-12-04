@@ -2124,3 +2124,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77, xUnit 360/360. Obejrzano PNG z logami CLI. Dla tej samej literówki kod wyjścia zmienił się z 0 na 2, liczba scenariuszy z 1 na 0, liczba plików z 2 na 0.
 - Następny krok. Sprawdzić zakończenie prób trybów przez `Get-Content artifacts/codex-b275-s25/smoke-*.log -Tail 1` i skopiować raport do katalogu zadania.
+
+## codex-b275-s25 · przekazanie
+
+- Tryby scenariusza, bench, PC, dotyk i robustness zaliczone. Sprawdzono jawne oraz domyślne katalogi trybów dowodowych. Raport i obejrzane PNG skopiowano do głównego `artifacts/codex-b275-s25/`.
+- Następny krok dla lidera po publikacji #12. `git log --first-parent --oneline f6acd79f1..codex-b275-s25`, po integracji `pwsh tests/scripts/test-physics-runner-cli.ps1`. Kafle do odświeżenia: brak.
