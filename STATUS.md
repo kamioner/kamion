@@ -2660,3 +2660,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano 4 PNG: porównanie CLI przed/po i archiwum High clear/overcast. Opublikowano WYNIKI.md z logami oraz wejściami. Player i świeże VQA #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b431-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-backlog-r29-s25 — nowe luki offline
+- Baza `d54fcafa1` zawiera B-431–B-433. Przeczytano reguły, BACKLOG, HANDOVER, raport rundy 28 i porównano rundy 10–28. Wybrano do prób trzy różne narzędzia: dowody G3, pomiar klipów GPS i kalibrację kabiny.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r29-s25/proby.py` po przygotowaniu wejść.
+
+- Odtworzono trzy luki. Dwa różne SHA-256 APK pod jedną nazwą dają 1 rekord i 0 ostrzeżeń. Cisza GPS daje 40 zn./s i dwie stałe NaN w JSON przy kodzie 0. Kalibracja akceptuje gain +99 dB przy wyliczonym -17,90 LUFS i -14,89 dBTP.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Pełny CLI G3 zwraca PASS także przy konflikcie SHA, przy 2/2 renderach i 2 unikalnych kadrach. Obejrzano 6 PNG. Pytest przez wgpy.cmd: 77 GIS i 43 narzędziowe zaliczone.
+- Następny krok: `Get-Content 'artifacts/codex-backlog-r29-s25/WYNIKI.md' -Encoding utf8` i publikacja zweryfikowanej kopii dowodów.
+
+- Opublikowano WYNIKI.md z B-434–B-436, TOP-20 oraz wierszem ODBIOR-12. Zweryfikowano SHA-256 40 kopii dowodów i cele 19 odsyłaczy. Odbiór świeżych kadrów i playera #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r29-s25/WYNIKI.md' -Encoding utf8`.
