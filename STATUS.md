@@ -2710,3 +2710,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline: 27/27 Visual QA i 77/77 GIS. Obejrzano pięć PNG, w tym archiwalne High clear i overcast. Opublikowano WYNIKI.md i sprawdzono odsyłacze oraz SHA-256 dowodów. Świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b437-s25/WYNIKI.md'` i wykonać opisaną kontrolę High clear/overcast przed i po integracji.
+
+### codex-backlog-r31-s25 — nowe luki offline
+- Baza da452775f zawiera B-437–B-439. Przejrzano reguły, ADR 0051/0080/0260/0271/0276/0333, HANDOVER, BACKLOG i raporty rund 10–30. Wytypowano trzy przypadki w osobnych narzędziach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r31-s25/proby.py` po przygotowaniu sond CLI.
+
+- Odtworzono trzy luki. Poza oknem obciążenie zmienia 0/2 na 2/4, duplikat kamery zmienia medianę asfaltu 110→80, a anonimizacja liczbowego loginu psuje JSON i skrót treści przy kodzie 0 w obu PowerShellach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tools/pcperf/tests/test_pacing_attribution.py tests/dist/test_collect_logs.py` i obejrzenie PNG.
+
+- Weryfikacja offline: 147/147 w 103,45 s, w tym wszystkie cztery testy budżetowe GIS. Obejrzano cztery PNG: dwie plansze sond i archiwalne High clear/overcast z B-395. WYNIKI.md zawiera propozycje B-440–B-442, TOP-20 i kryteria odbioru.
+- Następny krok: `Copy-Item -Path 'artifacts/codex-backlog-r31-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r31-s25' -Recurse -Force` i weryfikacja SHA-256 oraz odsyłaczy raportu.
+
+- Opublikowano WYNIKI.md z B-440–B-442 i wierszem ODBIOR-12. W kopii dowodów potwierdzono zgodność 44/44 plików po SHA-256, 25/25 odsyłaczy i 4/4 ZIP-y kolektora. Artefakty #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r31-s25/WYNIKI.md'` i zlecić B-440 → B-441 → B-442 według kryteriów.
