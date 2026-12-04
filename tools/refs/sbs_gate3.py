@@ -515,17 +515,16 @@ def compose(render_dir, outdir, strict=True, include_rejected=False, historical=
         observed_photo_sha=hashlib.sha256((ROOT/r.get('comparison_photo',r['photo'])).read_bytes()).hexdigest()
         lighting=matching[0].get('lighting') if captures else None
         tier=matching[0].get('tier') if captures else None
-        photo_samples=paired_photometry(photometry_annotations,{**r,'comparison_sha256':observed_photo_sha},render_digest,lighting)
-        masks=photo_samples['masks'] or r.get('authored_overrides',{}).get('masks',{})
+        photo_samples, panels = paired_photometry(
+            photometry_annotations, {**r,'comparison_sha256':observed_photo_sha}, render_digest, lighting,
+            photo=left, render=right,
+        )
         m={'camera':r['camera'],'pose_status':r['pose_status'],
            'pose_confidence':r.get('pose_confidence','C'), 'photometric_use':photo_samples['use'],
            'photometry':{k:v for k,v in photo_samples.items() if k!='masks'},'mask_signature':photo_samples['mask_signature'],
            'pose_signature':camera_signature(cameras_by_id.get(r['camera'])),'tier':tier,'lighting':lighting,'metric_definition':DEFINITION,'photo_sha256':r.get('sha256'),
            'render_sha256':hashlib.sha256(render.read_bytes()).hexdigest(), 'comparison_sha256':r.get('comparison_sha256'),
-           'photo':measurements(left,r['horizon_y_fraction'],masks.get('photo')),
-           'render':measurements(right,r['horizon_y_fraction'],masks.get('render'))}
-        if m['photometric_use'] and any(m[panel][region+'_samples']['pixels']<32 for panel in ('photo','render') for region in ('sky','asphalt')):
-            m['photometric_use']=False;m['photometry']['status']='INSUFFICIENT_SAMPLE_PIXELS'
+           **panels}
         ph=np.array(m['photo']['histogram_32'],dtype=float); ph/=ph.sum()
         rh=np.array(m['render']['histogram_32'],dtype=float); rh/=rh.sum()
         m['landmarks']=landmark_report(annotations,{**r,'comparison_sha256':hashlib.sha256((ROOT/r.get('comparison_photo',r['photo'])).read_bytes()).hexdigest()},m['render_sha256'],right.size)

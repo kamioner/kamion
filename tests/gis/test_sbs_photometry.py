@@ -16,6 +16,14 @@ def annotation():
             'masks':{side:{'sky':[top],'asphalt':[bottom]} for side in ('photo','render')}}
 
 
+def measure_pair(records, ref, render_sha='b'*64, lighting='clear', size=(100, 100)):
+    photo = Image.new('RGB', size, 'gray')
+    render = Image.new('RGB', size, 'silver')
+    return photometry.paired_photometry(
+        records, {**ref, 'horizon_y_fraction': 0.5}, render_sha, lighting, photo=photo, render=render,
+    )
+
+
 def test_uniform_frame_has_no_contrast_or_gradient():
     result=photometry.image_measurements(Image.new('RGB',(100,100),(128,128,128)),0.5)
     assert result['luma_mean_srgb']==128 and result['rms_contrast_srgb']==0
@@ -53,10 +61,48 @@ def test_large_input_uses_declared_common_analysis_resolution():
 
 def test_reviewed_matching_samples_are_diagnostics_not_pose_approval():
     ref={'camera':'sbs-test','comparison_sha256':'a'*64,'pose_confidence':'B','photometric_use':False}
-    result=photometry.paired_photometry([annotation()],ref,'b'*64,'clear')
+    result, panels = measure_pair([annotation()], ref)
     assert result['status']=='REVIEWED_SAMPLES' and result['use']
     assert len(result['mask_signature'])==64
     assert ref['pose_confidence']=='B' and ref['photometric_use'] is False
+    for panel in panels.values():
+        assert panel['sky_samples']['pixels'] == 3000
+        assert panel['asphalt_samples']['pixels'] == 3100
+
+
+@pytest.mark.parametrize('side', ['photo', 'render'])
+@pytest.mark.parametrize('failure', ['empty', 'excluded'])
+def test_reviewed_samples_require_coverage_in_each_panel(side, failure):
+    ref = {'camera': 'sbs-test', 'comparison_sha256': 'a'*64, 'pose_confidence': 'B'}
+    record = annotation()
+    masks = record['masks'][side]
+    if failure == 'empty':
+        masks['sky'] = []
+        masks['asphalt'] = []
+    else:
+        masks['exclude'] = masks['asphalt']
+    result, panels = measure_pair([record], ref)
+    assert result['status'] == 'INSUFFICIENT_SAMPLE_PIXELS'
+    assert result['use'] is False
+    assert panels[side]['asphalt_samples']['pixels'] == 0
+    assert panels[side]['sky_samples']['pixels'] == (0 if failure == 'empty' else 3000)
+    other_side = 'render' if side == 'photo' else 'photo'
+    assert panels[other_side]['asphalt_samples']['pixels'] == 3100
+
+
+@pytest.mark.parametrize('coverage, eligible', [(31, False), (32, True)])
+def test_reviewed_sample_threshold_uses_resized_analysis_pixels(coverage, eligible):
+    ref = {'camera': 'sbs-test', 'comparison_sha256': 'a'*64, 'pose_confidence': 'B'}
+    record = annotation()
+    # This rectangle spans exactly one raster row at 1280 × 72.
+    x0, x1 = 0.25 / 1279, (coverage - 0.75) / 1279
+    y0, y1 = 0.25 / 71, 0.75 / 71
+    record['masks']['photo']['sky'] = [[[x0,y0], [x1,y0], [x1,y1], [x0,y1]]]
+    result, panels = measure_pair([record], ref, size=(2560, 144))
+    assert panels['photo']['analysis_size_px'] == [1280, 72]
+    assert panels['photo']['sky_samples']['pixels'] == coverage
+    assert result['use'] is eligible
+    assert result['status'] == ('REVIEWED_SAMPLES' if eligible else 'INSUFFICIENT_SAMPLE_PIXELS')
 
 
 @pytest.mark.parametrize('condition,expected',[('pose','EXCLUDED_POSE'),('lighting','LIGHTING_MISMATCH'),('review','UNREVIEWED'),('note','MISSING_REVIEW_NOTE'),('pixels','STALE')])
@@ -67,14 +113,14 @@ def test_ineligible_samples_do_not_enter_photometric_trends(condition,expected):
     if condition=='review':record['reviewed']=False
     if condition=='note':record['review_note']=''
     if condition=='pixels':render='c'*64
-    result=photometry.paired_photometry([record],ref,render,lighting)
+    result, _ = measure_pair([record], ref, render, lighting)
     assert result['status']==expected and not result['use']
 
 
 def test_duplicate_samples_are_rejected():
     ref={'camera':'sbs-test','comparison_sha256':'a'*64,'pose_confidence':'B'}
     with pytest.raises(ValueError,match='duplicate'):
-        photometry.paired_photometry([annotation(),annotation()],ref,'b'*64,'clear')
+        measure_pair([annotation(), annotation()], ref)
 
 
 def test_camera_fingerprint_tracks_geometry_not_labels():

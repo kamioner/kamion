@@ -32,6 +32,8 @@ Formalna recenzja świata po r1, REVIEW-2026-11-11-s11-sbs-r1-D51.md, zmieniła 
 
 Metryki v2 dodają kontrast RMS, kontrast percentylowy, gradient przy szerokości do 640 px i maski próbek z wyłączeniami. Domyślne heurystyki nieba/asfaltu pozostają orientacyjne. Ręczna kwalifikacja wymaga obu SHA, notatki kontroli i zgodnego światła; nie zmienia klasy pozy ani D51. Małe próbki trzech Low-clear r1 sprawdzono na nakładkach. Różny kierunek słońca i cienie ograniczają interpretację; to diagnostyka obrazu, nie pomiar albedo.
 
+Kwalifikacja B-360 wymaga co najmniej 32 pikseli nieba i 32 pikseli asfaltu osobno na zdjęciu i na renderze, po rasteryzacji masek w rozdzielczości analizy i odjęciu wykluczeń. Mniejsza liczność daje `INSUFFICIENT_SAMPLE_PIXELS` i wyłącza parę z trendu. Raport zachowuje zmierzone liczności do diagnostyki.
+
 Trend wymaga identycznego zdjęcia, pozy, masek, definicji metryk, tieru, światła oraz rozdzielczości źródła, analizy i gradientu. Próbki niesprawdzone lub C są wykluczone. Brak zgodnych danych jest jawnym brakiem trendu, a nie zerową różnicą. Ocenę D51 można przypisać bieżącej parze tylko po zgodności poprawnych SHA zdjęcia i renderu. Brak jawnie wskazanego pliku recenzji jest błędem; domyślnym źródłem jest repozytoryjny sbs_recognition.json.
 
 Raport HTML jest lokalny, bez zasobów sieciowych; zawiera źródła, licencje, epokę, wybór rundy i stanu oraz osobny przełącznik diagnostyki C. Diagnostyka musi zgadzać się z epoką pomiarów i nie może awansować wykluczonego kadru. Końcowy raport r1/r2 sprawdzono przy 1280×960 i 390×844, łącznie z historią, przełącznikami i 42 kartami C. Naprawiono zawijanie długich opisów; szerokość dokumentu 390 px przy viewport 390 px. Konsola bez błędów i ostrzeżeń.
