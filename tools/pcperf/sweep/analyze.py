@@ -3,10 +3,12 @@
 usage: uv run --no-project --with numpy python tools/pcperf/sweep/analyze.py <artifacts/pc-budget-s23>
 writes contention annotations from <dir>/contention.json or --contention-file PATH.
 writes <dir>/summary.csv and <dir>/fit.json; prints a markdown table.
+Runs with unreadable or invalid metadata are marked invalid_metadata and excluded from fits.
 """
 import argparse
 import csv
 import json
+import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from math import isfinite
@@ -119,14 +121,26 @@ def read_rows(root, contention_windows=None):
         report_file = folder / "pc-report.json"
         if not report_file.is_file():
             continue
+        point, cfg = folder.name.split("__")
+        meta_file = folder / "pc-metrics-meta.json"
+        try:
+            meta = json.loads(meta_file.read_text(encoding="utf-8-sig"))
+            if not isinstance(meta, dict):
+                raise ValueError("expected a JSON object")
+            timestamp = meta.get("timestamp")
+            if not isinstance(timestamp, str):
+                raise ValueError("expected a timestamp string (YYYYMMDD-HHMMSS)")
+            ts = datetime.strptime(timestamp, "%Y%m%d-%H%M%S")
+        except (OSError, ValueError) as error:
+            print(f"Excluded run: {meta_file}: {type(error).__name__}: {error}", file=sys.stderr)
+            rows.append(dict(point=point, cfg=cfg, fit_exclusion="invalid_metadata"))
+            continue
+
         report = json.loads(report_file.read_text(encoding="utf-8"))
-        meta = json.loads((folder / "pc-metrics-meta.json").read_text(encoding="utf-8-sig"))
         metrics = report.get("metrics") or {}
         display = report.get("display") or {}
         process = metrics.get("process") or {}
         vram = process.get("gpu_dedicated_mb") if isinstance(process, dict) else None
-        point, cfg = folder.name.split("__")
-        ts = datetime.strptime(meta["timestamp"], "%Y%m%d-%H%M%S")
         contended, sources, basis = classify_contention(folder, meta, metrics, ts, contention_windows)
 
         def metric(name, key="p50"):
@@ -222,13 +236,13 @@ def print_summary(rows):
     print("| punkt | cfg | start | obc. | p50 | p95 | p99 | CPU p50 | GPU p50 | draws p50/p95 | tris p50/p95 [M] | werdykt |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for row in rows:
-        times = [display_number(row[key], ".2f") for key in
+        times = [display_number(row.get(key), ".2f") for key in
                  ("frame_p50", "frame_p95", "frame_p99", "cpu_p50", "gpu_p50")]
-        draws = "/".join(display_number(row[key], ".0f") for key in ("draws_p50", "draws_p95"))
-        tris = "/".join(display_number(row[key], ".2f", 1e6) for key in ("tris_p50", "tris_p95"))
-        contention_mark = {1: "T", 0: "", None: "?"}[row["contended"]]
-        cells = [row["point"], row["cfg"], row["start"], contention_mark,
-                 *times, draws, tris, str(row["verdict"])]
+        draws = "/".join(display_number(row.get(key), ".0f") for key in ("draws_p50", "draws_p95"))
+        tris = "/".join(display_number(row.get(key), ".2f", 1e6) for key in ("tris_p50", "tris_p95"))
+        contention_mark = {1: "T", 0: "", None: "?"}[row.get("contended")]
+        cells = [row["point"], row["cfg"], row.get("start", "—"), contention_mark,
+                 *times, draws, tris, str(row.get("verdict", row["fit_exclusion"]))]
         print("| " + " | ".join(cells) + " |")
 
 
