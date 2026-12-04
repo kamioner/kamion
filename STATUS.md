@@ -2014,3 +2014,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `dotnet run -c Release --project tools/physics-runner/Runner -- --out artifacts/codex-b247-s25/before/runner`
 - Krok 2. Baza runnera 161/161 przebiegów, 999 kontroli PASS. Nowy test odtworzył błąd w 9 z 11 przypadków, w tym wybór drugiego manewru i ucięte okno.
 - Następny krok `code tools/physics-runner/Sim/Metrics.cs`
+- Krok 3. Obie metryki wymagają początku i zatrzymania w oknie. Przebieg z kolejnym naciśnięciem przed postojem daje brak wyniku dla pierwszego zdarzenia. Kontrakt zapisano w PHYSICS_VALIDATION.
+- Następny krok `dotnet test tools/physics-runner -c Release`
