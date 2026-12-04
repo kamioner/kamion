@@ -13,7 +13,8 @@ from wave_inputs import regional_inputs, rows
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_full_wave_offline(tmp_path):
+@pytest.fixture
+def offline_inventory(tmp_path):
     """Use the tracked sheet assignments and source metadata with tiny synthetic cache files."""
     plan = tmp_path / "plan"
     shutil.copytree(ROOT / "Data/Plans/d67-etap1", plan)
@@ -40,6 +41,11 @@ def test_full_wave_offline(tmp_path):
         writer = csv.DictWriter(stream, fieldnames=pins[0])
         writer.writeheader()
         writer.writerows(pins)
+    return plan, directory, pins
+
+
+def test_full_wave_offline(tmp_path, offline_inventory):
+    plan, directory, pins = offline_inventory
     with pytest.raises(ValueError, match="indeks"):
         regional_inputs(tmp_path, plan)
     regional_inputs(tmp_path, plan, write=True)
@@ -52,6 +58,42 @@ def test_full_wave_offline(tmp_path):
     (tmp_path / pins[0]["local_path"]).write_bytes(b"damage")
     with pytest.raises(ValueError, match="cache"):
         regional_inputs(tmp_path, plan, write=True)
+
+
+@pytest.mark.parametrize("selection", ["all", "queue", "refresh"])
+def test_regional_inputs_valid_selection(tmp_path, offline_inventory, selection):
+    plan, directory, _ = offline_inventory
+    queued = rows(plan / "queue.csv")
+    pilot, refreshed = queued[0]["tile"], queued[-1]["tile"]
+    with (plan / "queue.csv").open("w", encoding="utf8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=queued[0])
+        writer.writeheader()
+        writer.writerows(queued[:-1])
+    (plan / "odswiezane.csv").write_text(f"tile\n{refreshed}\n", encoding="utf8")
+    tiles, expected = {
+        "all": ([], {row["tile"] for row in queued}),
+        "queue": ([pilot], {pilot}),
+        "refresh": ([refreshed], {refreshed}),
+    }[selection]
+    regional_inputs(tmp_path, plan, write=True, tiles=tiles)
+    regional_inputs(tmp_path, plan, tiles=tiles)
+    assert {path.name for path in directory.glob("*.gugik-availability.json")} == {
+        f"{tile}.gugik-availability.json" for tile in expected
+    }
+
+
+@pytest.mark.parametrize("mixed", [False, True], ids=["typo", "mixed"])
+def test_regional_inputs_rejects_unknown_selection(tmp_path, offline_inventory, mixed):
+    plan, directory, _ = offline_inventory
+    pilot = rows(plan / "queue.csv")[0]["tile"]
+    tiles = [pilot, "z-unknown", "pliot"] if mixed else ["pliot"]
+    message = "Nieznane ID kafli: pliot, z-unknown" if mixed else "Nieznane ID kafli: pliot"
+    before = {path.name: path.read_bytes() for path in directory.iterdir()}
+    with pytest.raises(ValueError, match=message):
+        regional_inputs(tmp_path, plan, write=True, tiles=tiles)
+    assert {path.name: path.read_bytes() for path in directory.iterdir()} == before
+    with pytest.raises(ValueError, match=message):
+        regional_inputs(tmp_path, plan, tiles=tiles, check_indexes=False)
 
 
 @pytest.mark.parametrize(("hole", "road", "error"), [

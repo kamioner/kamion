@@ -10,7 +10,7 @@ from . import fetch_osm, powiaty
 from .navgraph import build_route_graph as krtg
 from .roads import seam_taper
 from .sources import REPO_ROOT as ROOT, sha256_of, sha256_text_lf
-from .wave_inputs import regional_inputs, rows
+from .wave_inputs import regional_entries, regional_inputs, rows
 
 REGIONS = ROOT / "Data/Regions"
 MANIFESTS = ROOT / "Data/SourceManifests"
@@ -202,6 +202,7 @@ def main():
     parser.add_argument("--kind", choices=("prepare", "pilot", "anchor", "world", "tile"))
     args = parser.parse_args()
     if args.action == "inputs":
+        regional_entries(args.plan, args.tiles)
         if fetch_osm.cached_pbf() is None:
             raise ValueError("Brak lokalnego PBF z SHA zgodnym z manifestem")
         counties(args.tiles)

@@ -15,6 +15,15 @@ from tools.worldgen.regions import get
 from tools.worldgen.wave_corridors import matches
 
 
+def test_regional_inputs_preflight_reports_unknown_ids_before_source_checks(tmp_path, monkeypatch):
+    (tmp_path / "queue.csv").write_text("tile\npilot\n", encoding="utf8")
+    monkeypatch.setattr("sys.argv", ["wave_preflight", "inputs", str(tmp_path),
+                                     "--tiles", "pilot", "pliot", "--write"])
+    monkeypatch.setattr(wave.fetch_osm, "cached_pbf", lambda: None)
+    with pytest.raises(ValueError, match="Nieznane ID kafli: pliot"):
+        wave.main()
+
+
 @pytest.fixture
 def wave_files(tmp_path, monkeypatch):
     root = tmp_path
