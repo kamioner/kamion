@@ -1,6 +1,6 @@
 # Integracja po buildzie #12 · partia 3
 
-Gałąź `codex-post12-integ3-s25` startowała z `5a5577bb9` (partia 2). Najpierw scalono `main` z `c6d5e5f1e`, następnie 36 gałęzi w podanej kolejności. B-180, B-215, B-217, B-218, B-221, B-224, B-227 i B-230 były już w historii tego `main`. W `main` była też poprawka P2 B-180 z `94f596adf`, która sprawdza kanoniczny PNG grime przy braku wpisu w manifeście. B-195 i B-199 weszły przez swoje gałęzie `fix`, obejmujące źródłowe commity. [Kolejność z hashami i rodzicami](scalenia.txt) · [Przypięte źródła](refs.txt) · [Gałęzie obecne w main](juz-w-main.txt)
+Gałąź `codex-post12-integ3-s25` startowała z `5a5577bb9` (partia 2). Najpierw scalono `main` z `c6d5e5f1e`, następnie 36 gałęzi w podanej kolejności. B-180, B-215, B-217, B-218, B-221, B-224, B-227 i B-230 były już w historii tego `main`. W `main` była też poprawka P2 B-180 z `94f596adf`, która sprawdza kanoniczny PNG grime przy braku wpisu w manifeście. B-195 i B-199 weszły przez swoje gałęzie `fix`, obejmujące źródłowe commity. [Kolejność z hashami i rodzicami](scalenia.txt) · [Przypięte źródła](refs.txt) · [Gałęzie obecne w main](juz-w-main.txt) · [Kontrola historii](kontrola-historii.txt)
 
 ## Konflikty
 
@@ -28,12 +28,22 @@ Gałąź `codex-post12-integ3-s25` startowała z `5a5577bb9` (partia 2). Najpier
 [Dystrybucja](dist.log) · [Bramki](gis-budzet.log) · [Fizyka](physics-runner.log) · [Nawigacja](nav-runner-po.log) · [Sterowanie](controls-runner-po.log) · [Recorder](recorder-runner.log) · [PC](pcperf.log) · [Blender](blender-kabina.log)
 
 - GIS z partii 2: 166 zaliczeń i 1 pominięcie. Próby zmian partii 3: 481 zaliczeń i 1 znane niepowodzenie `test_terrain_fallback_supplies_only_missing_nodes`. Test oczekuje metadanych NMT bez `margin_samples`, które zwraca dotychczasowy generator. Worldgen i B-186 37/37, doctor offline 6/6. [GIS z partii 2](gis-zmiany.log) · [GIS z partii 3](gis-partia3.log) · [Worldgen](worldgen-offline.log)
-- About 30/30, Loop 30/30, Settings 33/33, Spawn 53/53, PC Settings 4/4, streaming 6/6, LampCheck 190/190, rebinding 9/9, monity 2/2 i culling bez błędów. Plan B-092, plan GPU A/B i próby skryptów telefonu zakończone. Blender 4.2.16 odtworzył B-141, maksymalny błąd końcówki w próbie 64,86 → 13,04 mm lewa i 14,65 → 6,06 mm prawa. [Rebinding](rebinding.log) · [Wycieraczki Blender](blender-b141.log) · [Kody wyjścia](exit-codes.txt)
+- About 30/30, Loop 30/30, Settings 33/33, Spawn 53/53, PC Settings 4/4, streaming 6/6, LampCheck 190/190, rebinding 9/9, monity 2/2 i culling bez błędów. Plan B-092, plan GPU A/B i próby skryptów telefonu zakończone. Blender 4.2.16 odtworzył B-141, maksymalny błąd końcówki w próbie 64,86 → 13,04 mm lewa i 14,65 → 6,06 mm prawa. [Rebinding](rebinding.log) · [Wycieraczki Blender](blender-b141.log) · [Pomiary CSV](b141-sweep.csv) · [Kody wyjścia](exit-codes.txt)
 - Pierwsze próby sterowania i nawigacji ujawniły brak odczytu złożonego JSON w atrapie i brak `CargoPreset` w projekcie testowym. Po przywróceniu tych elementów oba runnery przechodzą.
 
-- Audio po dołączeniu lokalnych zależności z cache **119/119**. Początkowa kolekcja zatrzymała się na brakujących modułach. Powtórka B-177 odtwarza 0/96 rozbieżności postoju i masek lustra po zmianie. Zaliczono także test izolowanej atrapy worktree i próbę czasu cyklu wycieraczek. [Audio](audio-koncowe.log) · [Lusterka](b177-mirrors.log) · [Worktree](test-agent-worktree.log)
+- Audio po dołączeniu lokalnych zależności z cache **119/119**. Początkowa kolekcja zatrzymała się na brakujących modułach. Powtórka B-177 odtwarza 0/96 rozbieżności postoju i masek lustra po zmianie. Zaliczono także test izolowanej atrapy worktree i próbę czasu cyklu wycieraczek. [Audio](audio-koncowe.log) · [Lusterka](b177-mirrors.log) · [CSV przed](b177-przed.csv) · [CSV po](b177-po.csv) · [Worktree](test-agent-worktree.log)
 
-Pełny GIS w toku.
+### Pełny przebieg GIS
+
+| Wynik | Partia 1 | Partia 2 | Partia 3 |
+| --- | ---: | ---: | ---: |
+| Zaliczono | 4242 | 4267 | **4346** |
+| Niepowodzenia | 18 | 15 | **15** |
+| Pominięto / xfail / wyłączono | 6 / 1 / 12 | 6 / 1 / 12 | **6 / 1 / 12** |
+| Czas | 1:23:36 | 1:21:48 | **1:29:20** |
+
+- Wszystkie 15 identyfikatorów jest wspólnych z obiema poprzednimi partiami. **0 nowych niepowodzeń** względem listy 18 znanych przypadków. Kod wyjścia pytest wynosi 1. Trzy przekroczenia budżetu miejskiego mają te same wartości co poprzednio: Starosielce Low 1 588 805 / 1 550 000, `dw671-jezewo-02` High 2 102 182 / 2 000 000, `dw678-01` High 2 112 856 / 2 000 000. Testy połączeń nadal zgłaszają 0,12 m różnicy długości i 2,452 m różnicy rzędnych na szwie. [Log pełny](gis.log) · [Porównanie po identyfikatorach](porownanie-gis.json)
+- Zakres jak w partii 2. Wyłączono `test_build_twice_same_hashes` i 11 przypadków `test_world_roads.py` zależnych od fixtury uruchamiającej generator. Pytest ponownie zapisał CRLF w metadanych iglaków JRG nr 2. Przywrócono LF i sprawdzono identyczność bajtów z HEAD. PhysicsRunner zgłosił znane z partii 2 ostrzeżenie xUnit1031. [Powtórzenie prób](testy.ps1) · [Kontrola końców linii](skutek-uboczny-gis.txt)
 
 ## Liczby i PNG przed i po
 
@@ -57,6 +67,8 @@ Obejrzano archiwalne pary Starosielce ze zmianami pobocza i skarpy. Pochodzą z 
 ## Przekazanie
 
 Zmiany obejmują generator świata, nawigację, wejście, telemetrykę PC, dystrybucję, testy, plany fal i dane autorskie. [Lista plików względem partii 2](zmienione-pliki.txt) · [Kontrola ścieżek chronionych](chronione-sciezki.txt)
+
+Przy zapisie dowodów zbyt szeroki wzorzec Git chwilowo objął lokalne PNG poza katalogiem zadania. Zastąpiłem własny commit zapisem z jawną listą plików. Kontrola historii partii 3 potwierdza brak tego commita na gałęzi i puste różnice ścieżek chronionych. Pliki źródłowe PNG pozostały na dysku.
 
 Przebudowy i importu kafli, Unity, playera Windows, telefonu i pakowania produkcyjnego #12 nie wykonywano. Zmiany pozostają w gałęzi integracyjnej. Lider po publikacji #12 wykonuje [odbiór Unity i odświeżenie kafli](ODBIOR.md).
 

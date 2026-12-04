@@ -85,8 +85,10 @@ M	docs/adr/0345-nagranie-przejazdu-dzwiek-gry-wav.md
 M	docs/adr/DRAFT-etap1-zlecenia.md
 A	docs/owner/B-226.md
 A	docs/owner/B184-DLUGA-JAZDA.md
+M	docs/owner/BACKLOG-S21.md
 M	docs/owner/JAK-GRAC-PC.md
 A	docs/owner/ODBIOR-12-PROFILE.md
+M	docs/owner/ODBIOR-12.md
 A	docs/reports/B-183-POGODA-I-PRZYCZEPNOSC.md
 A	docs/reports/B-230-HUD.md
 A	docs/reports/b186-dane-ruchu-ai.md
@@ -162,7 +164,7 @@ A	tools/clock-runner/UnityShim.cs
 A	tools/clock-runner/plot.py
 A	tools/controls-runner/RebindTests/RebindPromptTests.cs
 A	tools/controls-runner/RebindTests/RebindTests.csproj
-M	tools/controls-runner/Tests/ControlsTests.csproj
+M	tools/controls-runner/Tests/UnityShim.cs
 A	tools/controls-runner/Tests/WheelCalibrationTests.cs
 A	tools/hud-runner/Tests/DesktopTelltalesB230Tests.cs
 M	tools/hud-runner/Tests/HudRunnerTests.cs
@@ -175,6 +177,7 @@ M	tools/nav-runner/Tests/NavRoutingTests.cs
 A	tools/nav-runner/Tests/NavStreetNameTests.cs
 M	tools/nav-runner/Tests/NavTruckLimitsTests.cs
 A	tools/nav-runner/Tests/NavVoicePackTests.cs
+M	tools/nav-runner/Tests/Tests.csproj
 M	tools/pcperf/README.md
 A	tools/pcperf/boot_memory.py
 M	tools/pcperf/pacing_attribution.py
