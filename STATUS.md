@@ -2365,3 +2365,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-368: sprawdzono raport rundy 17, HANDOVER i ADR 0080. `sky_sigma` usuwa średnią każdego wiersza, więc poziome pasy wymagają osobnego pomiaru.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_static_audit_cli.py` po dodaniu próby pasów i zgodności `sky_sigma`.
+
+- B-368: próba regresji na płaskim niebie, gradiencie i pasach (także po skalowaniu) oraz na jednym wierszu odtworzyła brak pola `sky_band_sigma`: 2 oczekiwane błędy, 1 test zielony.
+- Następny krok: wdrożyć obliczenie i ponowić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py`.
