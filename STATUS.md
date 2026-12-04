@@ -2370,3 +2370,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport źródeł i rozbicie na punkty korzystają z `coverage_row`. CLI pobiera mianownik z aktywnej listy. Zestaw `tests/refs` plus cztery bramki budżetowe GIS: 129/129.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b373-s25/plansze.py` i sprawdzić PNG oraz raport przekazania.
+
+- Odbiór B-373 offline zakończony. Obejrzano obie plansze z JSON. Dowody i propozycja statusu w `artifacts/codex-b373-s25/WYNIKI.md`. Unity odłożone do odbioru #12. Lista kafli do odświeżenia jest pusta.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b373-s25`.
