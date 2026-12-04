@@ -2242,3 +2242,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór po scaleniach: 77/77 budżetów, 210 zaliczonych w GIS ukierunkowanym i jeden znany przypadek listy regionów kolejowych. Dwie dodatkowe próby szwów wody i terenu przeszły. Na DK65-04/05 rastrowy audyt CHM dał 13→1 i 40→10 części luk. Poprawiono odczyt Player.log w połączonym parserze.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests tests/dist.
+
+- Po korekcie telemetrii 294/294 w pakietach PC i dystrybucji. Obejrzano PNG CHM i porównania źródłowe. Kolejka odbioru zawiera 43 kafle do odświeżenia, w tym zakres poprzedniej partii.
+- Następne kroki: pwsh -NoProfile -File artifacts/codex-post12-integ4-s25/testy.ps1, następnie pwsh -NoProfile -File artifacts/codex-post12-integ4-s25/testy.ps1 -PelnyGis.

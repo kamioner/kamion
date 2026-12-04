@@ -17,7 +17,7 @@ ROOT = OUT.parents[1]
 sys.path.insert(0, str(ROOT / "tools/worldgen"))
 from roads import pipeline
 from roads.profile import load_heightfield
-from streetscape import forest_chm, paved, sources, vegetation, water
+from streetscape import forest_chm, paved, sources, vegetation, water, water_banks
 
 BASE = "62e2d696d"
 
@@ -133,17 +133,29 @@ def water_snapshot(region, old_water):
 
         plan = OutlinePlan(src, (0, 0), None, tile, shapely.Polygon())
         result[name] = plan
-    after = result["after"]
-    flow, still, _, _ = water.water_outlines(src, (0, 0), for_banks=True)
-    bank_polygon = shapely.union_all(flow + still)
+    before, after = result["before"], result["after"]
+    bank_polygon = water_banks._water_local(region, (0, 0))
     sheet = shapely.union_all([after.flow, after.still])
-    return {
-        "flow_before_m2": result["before"].flow.intersection(tile).area,
+    result = {
+        "flow_before_m2": before.flow.intersection(tile).area,
         "flow_after_m2": after.flow.intersection(tile).area,
         "sheet_without_bank_coverage_m2": sheet.difference(bank_polygon).intersection(tile).area,
         "bank_without_sheet_coverage_m2": bank_polygon.difference(sheet).intersection(tile).area,
         "axis_fallback_count": sum(b.get("representation") == "centerline_buffer" for b in after.report["bodies"]),
     }
+    bank_product = ROOT / f"Data/Regions/{region}/water_banks.json"
+    if bank_product.exists():
+        doc = json.loads(bank_product.read_bytes())
+        origin = np.array([reg["origin"]["x"], reg["origin"]["y"]])
+        centres = np.asarray([sample[:2] for run in doc["runs"] for sample in run]).reshape(-1, 2) + origin
+        inside = shapely.contains_xy(tile, centres)
+        used = centres[inside]
+        overlap_before = shapely.contains_xy(shapely.union_all([before.flow, before.still]), used)
+        overlap_after = shapely.contains_xy(sheet, used)
+        result["archived_reed_centres_in_tile"] = int(inside.sum())
+        result["archived_reed_centres_inside_sheet_before"] = int(overlap_before.sum())
+        result["archived_reed_centres_inside_sheet_after"] = int(overlap_after.sum())
+    return result
 
 
 def main():
