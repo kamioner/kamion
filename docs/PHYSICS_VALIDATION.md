@@ -92,6 +92,10 @@ nothing here ran in Unity/PhysX or a Windows player). Values are solo / empty / 
 expectation as written in the scenario check: SOURCED = regulation point read in the text, DERIVED = formula / extrapolation,
 WORKING = plausibility band. The Polish summary table is `docs/04_FIZYKA.md` §6a.
 
+Since B-246, `rollback_m` measures the greatest backward displacement from the first position in the check window,
+projected onto the tractor's forward axis at that same sample. The HSA limit remains 0.05 m (`WORKING_VALUE`).
+The table below records the historical runs.
+
 | docs/04 §6 | Scenario | Key result | Expected / tolerance | Status of expectation |
 |---|---|---|---|---|
 | 1 | park_12pct_down/up_comb (300 s, tractor spring brakes + trailer through the hand control valve) | creep 0.26 / 0.20 mm down, 0.21 / 0.06 mm up (empty / 40 t); trailer creep 0.69 / 0.65 mm down, **0.69 / 0.29 mm up** (was 4.97 mm empty uphill before ADR 0280 §10.3); max speed ≤ 0.32 mm/s | ≤ 5 mm; ≤ 1 mm/s | **SOURCED** 12 % (S5 2.3.2) + WORKING no-creep ✅ |

@@ -42,10 +42,10 @@ namespace PhysicsRunner.Sim
                 case "rollback_m":
                 {
                     Vec3 p0 = s[i0].Pos;
-                    Vec3 dir = (s[i1].Pos - p0).Normalized;
-                    if (dir.SqrMagnitude < 0.5) return 0;
+                    // Measure backwards along the tractor's forward axis at the start of the check window.
+                    Vec3 forward = s[i0].Fwd;
                     double worst = 0;
-                    for (int i = i0; i <= i1; i++) worst = Math.Max(worst, -Vec3.Dot(s[i].Pos - p0, dir));
+                    for (int i = i0; i <= i1; i++) worst = Math.Max(worst, -Vec3.Dot(s[i].Pos - p0, forward));
                     return worst;
                 }
                 case "launch_rollback_m":
