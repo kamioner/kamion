@@ -6,7 +6,8 @@ Uruchomienie z katalogu glownego repo:
     uv run --no-project python tools/docs/adr_index.py --check  # audyt i kontrola aktualności
 
 Bez zaleznosci ( sama biblioteka standardowa ). Indeks: numer, tytul, status,
-data, link. Audyt: duplikaty numerow, luki w numeracji, ADR bez statusu,
+data, link. Audyt: duplikaty numerow, brakujace rodziny numerow, rodziny
+bez dokumentu bazowego, ADR bez statusu,
 odwolania "ADR NNNN" (md/py/cs/ps1) wskazujace nieistniejace ADR-y.
 """
 
@@ -78,20 +79,23 @@ def collect_adrs():
 def numbering(adrs):
     counts = Counter(a["number"] for a in adrs if a["number"])
     dupes = sorted(number for number, count in counts.items() if count > 1)
-    base_numbers = sorted({number[:4] for number in counts})
-    span = f"{base_numbers[0]}–{base_numbers[-1]}" if base_numbers else "—"
+    families = {number[:4] for number in counts}
+    suffix_only = sorted(families.difference(counts))
+    span = "—"
     gaps = []
-    if base_numbers:
+    if families:
+        first, last = min(families), max(families)
+        span = f"{first}–{last}"
         gaps = [
             f"{n:04d}"
-            for n in range(int(base_numbers[0]), int(base_numbers[-1]) + 1)
-            if f"{n:04d}" not in counts
+            for n in range(int(first), int(last) + 1)
+            if f"{n:04d}" not in families
         ]
-    return dupes, gaps, span
+    return dupes, gaps, suffix_only, span
 
 
 def audit(adrs):
-    dupes, gaps, _ = numbering(adrs)
+    dupes, gaps, suffix_only, _ = numbering(adrs)
     existing = {a["number"] for a in adrs}
     no_status = [a for a in adrs if a["status"] is None]
 
@@ -113,7 +117,7 @@ def audit(adrs):
                 n = m.group(1)
                 if n not in existing:
                     dangling[n].add(rel)
-    return dupes, gaps, no_status, dict(dangling)
+    return dupes, gaps, suffix_only, no_status, dict(dangling)
 
 
 def esc(text):
@@ -121,7 +125,7 @@ def esc(text):
 
 
 def render_readme(adrs):
-    dupes, gaps, span = numbering(adrs)
+    dupes, gaps, suffix_only, span = numbering(adrs)
     drafts = sum(a["number"] is None for a in adrs)
     lines = [
         "# Indeks ADR",
@@ -131,7 +135,8 @@ def render_readme(adrs):
         "Opcja `--check` sprawdza aktualność indeksu i wyświetla audyt.",
         "",
         f"Liczba dokumentów ADR: **{len(adrs)}**. Zakres numerów: **{span}**. Szkice bez numeru: **{drafts}**.",
-        f"Brakujące numery w zakresie: **{len(gaps)}**. Powtórzone numery: **{', '.join(dupes) or 'brak'}**.",
+        f"Brakujące rodziny numerów w zakresie: **{len(gaps)}**. Powtórzone numery: **{', '.join(dupes) or 'brak'}**.",
+        f"Rodziny z dokumentami tylko z sufiksem ({len(suffix_only)}): **{', '.join(suffix_only) or 'brak'}**.",
         "Kolumna Status przytacza deklaracje z dokumentów źródłowych.",
         "",
         "| Numer | Tytuł | Status | Data | Link |",
@@ -155,11 +160,12 @@ def render_readme(adrs):
 def main():
     check_only = "--check" in sys.argv
     adrs = collect_adrs()
-    dupes, gaps, no_status, dangling = audit(adrs)
+    dupes, gaps, suffix_only, no_status, dangling = audit(adrs)
 
     print(f"ADR: {len(adrs)} plików")
     print(f"Duplikaty numerów: {dupes if dupes else 'brak'}")
-    print(f"Luki w numeracji ({len(gaps)}): {', '.join(gaps) if gaps else 'brak'}")
+    print(f"Brakujące rodziny numerów ({len(gaps)}): {', '.join(gaps) or 'brak'}")
+    print(f"Rodziny z dokumentami tylko z sufiksem ({len(suffix_only)}): {', '.join(suffix_only) or 'brak'}")
     print(f"ADR bez statusu ({len(no_status)}):")
     for a in no_status:
         print(f"  - {a['file']}")

@@ -2365,3 +2365,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-361: sprawdzono HANDOVER i raporty rundy 17 oraz B-133. Próba `0001, 0002b, 0003` reprodukuje jedną lukę, chociaż wszystkie rodziny są reprezentowane.
 - Następny krok: `git diff -- tools/docs/adr_index.py docs/adr/README.md tests/scripts/test_adr_index.py` po wprowadzeniu i regeneracji obu podsumowań.
+
+- B-361: generator i indeks osobno pokazują brak rodziny i rodzinę z samymi sufiksami. Dodano dwie próby CLI/README obejmujące rodziny mieszane, duplikat i dokładne odwołania.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_adr_index.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
