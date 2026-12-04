@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-292 otwarte w bazie f6acd79f1. Runda 13 potwierdziła PASS dla eksportu z pustą tabelą (24 → 0 wierszy). Walidator nadal ufa zapisanemu `match`.
 - Następny krok. Ponowić próby na kopiach manifestu przez `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/check_export.py -- --manifest <kopia>`.
+
+## codex-b292-s25 · próby przed zmianą
+
+- Blender 4.2.16 zwrócił exit 0 w 4/4 prób: wzorzec, 0 wierszy, zmiana podłogi w fizyce 1,30 → 1,40 m, podmienione wartości w wierszu z `match=true`. Log w `artifacts/codex-b292-s25/przed.log`.
+- Następny krok. Po podłączeniu wspólnej reguły wykonać `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b292-s25/proba.py -- po`.
