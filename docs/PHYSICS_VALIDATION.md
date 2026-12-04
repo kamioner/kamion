@@ -20,6 +20,14 @@ uv run python tests/physics/generate_stage2_scenarios.py tests/physics/scenarios
 
 Scenario variants: a scenario with `"variants": ["solo", "empty", "laden40"]` expands to `<id>@solo`, `<id>@empty` and `<id>@laden40`. `laden40` is GCW = 40.0 t exactly (25.5 t cargo, CoG 2.3 m). A check can be limited to one variant.
 
+For `stop_distance_m` and `mfdd_ms2` (B-247), the check selects the first service-pedal rising edge
+inside the inclusive `from`/`to` sample window. A nonpositive `to` extends the window to the end of
+the trace. The sample before the edge supplies the initial speed and position and may precede `from`.
+Both checks require a stop below 0.05 m/s inside the window and before the next rising edge.
+Missing or incomplete events return `NaN`. MFDD continues to use the sampled 80% and 10% speed
+thresholds from Annex 4. A whole-run check with no observed rising edge can use the first applied
+sample for a recording that begins with the pedal already applied.
+
 ## 2. Architecture (ADR 0004, extended)
 
 ```

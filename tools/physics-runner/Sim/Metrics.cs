@@ -109,32 +109,39 @@ namespace PhysicsRunner.Sim
                     return name == "brake_start_speed_kmh" ? Math.Abs(s[ib - 1].SpeedFwd) * 3.6 : s[ib].ClutchCmd;
                 }
                 case "stop_distance_m":
-                {
-                    int ib = FirstBrake(s);
-                    if (ib < 0) return double.NaN;
-                    Vec3 pb = ib > 0 ? s[ib - 1].Pos : s[ib].Pos;
-                    for (int i = ib; i < s.Count; i++)
-                        if (Math.Abs(s[i].SpeedFwd) < 0.05) return (s[i].Pos - pb).Magnitude;
-                    return double.NaN;
-                }
                 case "mfdd_ms2":
                 {
-                    // Mean fully developed deceleration, UN R13 Annex 4 definition: between 0.8 v0 and 0.1 v0.
-                    int ib = FirstBrake(s);
+                    // IndexAt rounds up. Brake windows may use only onset and stop samples inside their bounds.
+                    if (s[i0].T < from - 1e-9) return double.NaN;
+                    if (to > 0 && s[i1].T > to + 1e-9) i1--;
+                    int ib = from == 0 && to <= 0 ? FirstBrake(s) : FirstBrakeOnset(s, i0, i1);
                     if (ib < 0) return double.NaN;
-                    double v0 = Math.Abs(s[Math.Max(ib - 1, 0)].SpeedFwd);
+                    var beforeBrake = s[Math.Max(ib - 1, 0)]; // Telemetry is post-step.
+                    double v0 = Math.Abs(beforeBrake.SpeedFwd);
+                    if (v0 < 0.05) return double.NaN;
+
+                    int stop = -1;
+                    for (int i = ib; i <= i1; i++)
+                    {
+                        if (i > ib && IsBrakeOnset(s, i)) break;
+                        if (Math.Abs(s[i].SpeedFwd) < 0.05) { stop = i; break; }
+                    }
+                    if (stop < 0) return double.NaN;
+                    if (name == "stop_distance_m") return (s[stop].Pos - beforeBrake.Pos).Magnitude;
+
+                    // Mean fully developed deceleration, UN R13 Annex 4 definition: between 0.8 v0 and 0.1 v0.
                     double vb = 0.8 * v0, ve = 0.1 * v0;
                     int ia = -1, ie = -1;
-                    for (int i = ib; i < s.Count; i++)
+                    for (int i = ib; i <= stop; i++)
                     {
                         double v = Math.Abs(s[i].SpeedFwd);
                         if (ia < 0 && v <= vb) ia = i;
-                        if (ie < 0 && v <= ve) { ie = i; break; }
+                        if (v <= ve) { ie = i; break; }
                     }
-                    if (ia < 0 || ie < 0) return double.NaN;
+                    if (ia < 0 || ie <= ia) return double.NaN;
                     double sd = (s[ie].Pos - s[ia].Pos).Magnitude;
                     double va = Math.Abs(s[ia].SpeedFwd), vE = Math.Abs(s[ie].SpeedFwd);
-                    return (va * va - vE * vE) / (2 * sd);
+                    return sd > 0 ? (va * va - vE * vE) / (2 * sd) : double.NaN;
                 }
                 case "max_lateral_deviation_m":
                 {
@@ -633,10 +640,20 @@ namespace PhysicsRunner.Sim
         /// </summary>
         static int FirstBrake(List<Sample> s)
         {
-            for (int i = 1; i < s.Count; i++) if (s[i].BrakeIn > 0.05 && s[i - 1].BrakeIn <= 0.05) return i;
+            int onset = FirstBrakeOnset(s, 1, s.Count - 1);
+            if (onset >= 0) return onset;
             for (int i = 0; i < s.Count; i++) if (s[i].BrakeIn > 0.05) return i;
             return -1;
         }
+
+        static int FirstBrakeOnset(List<Sample> s, int first, int last)
+        {
+            for (int i = Math.Max(first, 1); i <= last; i++)
+                if (IsBrakeOnset(s, i)) return i;
+            return -1;
+        }
+
+        static bool IsBrakeOnset(List<Sample> s, int i) => s[i].BrakeIn > 0.05 && s[i - 1].BrakeIn <= 0.05;
 
         static int IndexAt(RunResult r, double t)
         {
