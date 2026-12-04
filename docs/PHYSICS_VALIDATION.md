@@ -19,6 +19,7 @@ uv run python tests/physics/generate_stage2_scenarios.py tests/physics/scenarios
 ```
 
 Scenario variants: a scenario with `"variants": ["solo", "empty", "laden40"]` expands to `<id>@solo`, `<id>@empty` and `<id>@laden40`. `laden40` is GCW = 40.0 t exactly (25.5 t cargo, CoG 2.3 m). A check can be limited to one variant.
+Final run IDs must be unique across the scenario directory because each ID names a telemetry CSV. IDs are compared case-insensitively for Windows compatibility. The runner reports both source files and variant positions where applicable, then exits with code 2 before creating output. This validation also applies when using `--only`.
 
 The runner reports the number of scenario runs and checks on success. A `--only` selector that matches no scenario or an empty scenario directory is an input error (exit 2). The error goes to stderr before the runner creates the output directory or writes telemetry, a summary, or golden files.
 Invalid CLI syntax exits with code 2 and a diagnostic on stderr before running a simulation or writing output.

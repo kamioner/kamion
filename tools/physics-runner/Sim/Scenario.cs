@@ -55,28 +55,43 @@ namespace PhysicsRunner.Sim
             return s;
         }
 
-        /// <summary>Loads all scenario files and expands variants.</summary>
+        /// <summary>Loads all scenarios and checks that expanded IDs can name distinct CSVs on Windows.</summary>
         public static List<Scenario> LoadAll(string dir)
         {
             var list = new List<Scenario>();
+            var sources = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             var files = Directory.GetFiles(dir, "*.json");
             Array.Sort(files, StringComparer.Ordinal);
             foreach (var f in files)
             {
                 var s = Load(f);
                 s.baseId = s.id;
-                if (s.variants.Length == 0) { s.variant = s.combination; list.Add(s); continue; }
-                foreach (var v in s.variants)
+                if (s.variants.Length == 0)
                 {
+                    s.variant = s.combination;
+                    Add(s, $"'{f}' (id)");
+                    continue;
+                }
+                for (int i = 0; i < s.variants.Length; i++)
+                {
+                    var v = s.variants[i];
                     var c = Load(f);
                     c.baseId = c.id;
                     c.id = c.id + "@" + v;
                     c.combination = v;
                     c.variant = v;
-                    list.Add(c);
+                    Add(c, $"'{f}' (variants[{i}])");
                 }
             }
             return list;
+
+            void Add(Scenario scenario, string source)
+            {
+                if (sources.TryGetValue(scenario.id, out var first))
+                    throw new FormatException($"Duplicate run ID '{scenario.id}': {first} and {source}.");
+                sources.Add(scenario.id, source);
+                list.Add(scenario);
+            }
         }
 
         public bool HasTrailer => combination != "solo";

@@ -2144,3 +2144,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Jeden parser CLI, z zachowaną odmową wykonania pustej selekcji B-274 i walidacją nadpisań diagnostycznych.
 - Następny krok: git merge --no-ff --no-commit codex-b276-s25.
+
+## codex-tools-merge-s25 · codex-b276-s25
+
+- Walidacja tożsamości CSV i duplikatów zwraca kod 2 przed utworzeniem wyjścia, z zachowaniem obsługi CLI.
+- Następny krok: git merge --no-ff --no-commit codex-b277-s25.

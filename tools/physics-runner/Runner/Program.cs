@@ -182,7 +182,16 @@ namespace PhysicsRunner
                 return TouchEvidence.WriteAll(Path.GetFullPath(touchEvidenceDir, RepoPaths.Root));
 
             scenDir ??= RepoPaths.ScenariosDir;
-            var scenarios = Scenario.LoadAll(scenDir);
+            List<Scenario> scenarios;
+            try
+            {
+                scenarios = Scenario.LoadAll(scenDir);
+            }
+            catch (FormatException error)
+            {
+                Console.Error.WriteLine(error.Message);
+                return 2;
+            }
             if (only != null)
                 scenarios = scenarios.Where(sc => sc.id == only || sc.baseId == only).ToList();
             if (scenarios.Count == 0)
