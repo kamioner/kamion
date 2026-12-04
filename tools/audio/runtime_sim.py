@@ -157,6 +157,10 @@ class LoopVoice:
         self.data, self.pos, self.gain = data, 0.0, 0.0
 
     def render(self, n: int, pitch: float, gain: float, fs: int) -> np.ndarray:
+        """Render n samples. An empty block leaves playback state unchanged."""
+        if n == 0:
+            return np.empty(0, dtype=np.result_type(self.data.dtype, np.float64))
+
         idx = self.pos + pitch * np.arange(n)
         L = len(self.data)
         i0 = np.floor(idx).astype(np.int64)
