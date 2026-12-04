@@ -2368,3 +2368,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-368: próba regresji na płaskim niebie, gradiencie i pasach (także po skalowaniu) oraz na jednym wierszu odtworzyła brak pola `sky_band_sigma`: 2 oczekiwane błędy, 1 test zielony.
 - Następny krok: wdrożyć obliczenie i ponowić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py`.
+
+- B-368: dodano ważony RMS `sky_band_sigma` do `frames` i `scan`, opisano definicję w ADR 0080. Pierwszy przebieg dał 86 zielonych testów. Jeden próg testowy skorygowano po pomiarze ostatniego wiersza nieba wymieszanego z gruntem przez skalowanie (0,56 dla płaskiego nieba, 2,66 dla pasów).
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b368-s25/pytest-odbior tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

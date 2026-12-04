@@ -3,7 +3,8 @@
 Per image (Rec.709 luma on sRGB values, %):
   p10 / p50 / p90      whole frame
   sky_top / sky_hor    mean luma of the sky pixels in the upper and the lowest third of the sky region
-  sky_sigma            luma std-dev of the sky after removing the vertical gradient (cloud structure; 0 = flat dome)
+  sky_sigma            luma std-dev after subtracting each sky row's mean (historical cloud structure measure)
+  sky_band_sigma       RMS departure of sky row means from a fitted straight line, weighted by sky pixel count
   sky_sat              median HSV saturation of the sky (%)
   grass_sat / grass_sigma   green-hue pixels below the horizon: median saturation, luma std-dev at 16 px blocks (patches)
 Sky mask: pixels connected to the top edge that are bright and low-chroma or blue (simple flood by rows; good enough for
@@ -60,6 +61,20 @@ def sky_mask(a):
     return m
 
 
+def sky_band_sigma(y, mask):
+    counts = mask.sum(axis=1)
+    rows = np.flatnonzero(counts)
+    if rows.size < 3:
+        return 0.0
+    weights = counts[rows]
+    means = y.sum(axis=1, where=mask, dtype=np.float64)[rows] / weights
+    height = rows - np.average(rows, weights=weights)
+    centered = means - np.average(means, weights=weights)
+    slope = np.sum(weights * height * centered) / np.sum(weights * height**2)
+    residual = centered - slope * height
+    return float(np.sqrt(np.average(residual**2, weights=weights)))
+
+
 def stats(p: Path):
     a = load(p)
     y = luma(a)
@@ -77,14 +92,14 @@ def stats(p: Path):
         bottom = slice(max(r0, r1 - third), r1 + 1)
         hor = y[bottom][m[bottom]]
         out["sky_top"], out["sky_hor"] = float(top.mean()), float(hor.mean())
-        # structure: residual after the per-row mean (vertical gradient) is removed
+        # Historical structure metric: within-row variation.
         res = []
         for r in range(r0, r1 + 1):
             if m[r].sum() > 20:
                 v = y[r][m[r]]
                 res.append(v - v.mean())
-        # plus the row-mean curve's departure from a straight line (banded layers)
         out["sky_sigma"] = float(np.concatenate(res).std()) if res else 0.0
+        out["sky_band_sigma"] = sky_band_sigma(y, m)
         out["sky_sat"] = float(np.median(sat[m]))
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
     hue = (np.degrees(np.arctan2(np.sqrt(3) * (g - b), 2 * r - g - b)) + 360) % 360
@@ -106,7 +121,8 @@ def stats(p: Path):
 
 def frames(dirs, out_json):
     res = []
-    keys = ["p10", "p50", "p90", "clip", "sky_top", "sky_hor", "sky_sigma", "sky_sat", "grass_sat", "grass_sigma"]
+    keys = ["p10", "p50", "p90", "clip", "sky_top", "sky_hor", "sky_sigma", "sky_band_sigma",
+            "sky_sat", "grass_sat", "grass_sigma"]
     for d in dirs:
         d = Path(d)
         fr = {}
@@ -148,9 +164,10 @@ def scan(dirs, top):
     print(f"overcast candidates: {len(rows)}")
     for sg, p, s in rows[:top]:
         print(f"{p} sky_px={s['sky_px']:.0f} top={s['sky_top']:.0f} hor={s['sky_hor']:.0f} sigma={sg:.1f} sat={s['sky_sat']:.1f} "
-              f"p10={s['p10']:.0f} p50={s['p50']:.0f} p90={s['p90']:.0f} grass_sat={s.get('grass_sat', float('nan')):.0f}")
+              f"p10={s['p10']:.0f} p50={s['p50']:.0f} p90={s['p90']:.0f} grass_sat={s.get('grass_sat', float('nan')):.0f} "
+              f"sky_band_sigma={s['sky_band_sigma']:.1f}")
     if rows:
-        for k in ("p10", "p50", "p90", "sky_top", "sky_hor", "sky_sigma", "sky_sat"):
+        for k in ("p10", "p50", "p90", "sky_top", "sky_hor", "sky_sigma", "sky_band_sigma", "sky_sat"):
             print(f"  median {k} = {np.median([r[2][k] for r in rows]):.1f}")
         gs = [r[2]["grass_sat"] for r in rows if "grass_sat" in r[2] and r[2]["grass_px"] > 3]
         gg = [r[2]["grass_sigma"] for r in rows if r[2].get("grass_sigma") == r[2].get("grass_sigma") and "grass_sigma" in r[2]]

@@ -15,6 +15,15 @@ Overcast w r9 wyglądał „mlecznie”: płaska kopuła nieba, brak ciemnych to
 | zdjęcia, powtórny skan `Data/raw/refs` (106 kandydatów; zawiera też kafle orto, co zawyża p10) | 19,7 | 52,3 | 93,1 | 88,5 | 77,0 | 8,3 | 33,3 | 3,8 |
 | main przed r10, High overcast (19 kamer) | 36,2 | 52,1 | 90,5 | 90,3 | 83,1 | 5,6 | 23,5 | 2,0 |
 
+### B-368 — pomiar poziomej struktury nieba
+
+`sky_sigma` mierzy zmienność luminancji wewnątrz wierszy nieba. Zachowuje dotychczasową definicję i kolejność
+kandydatów w `scan`, więc można go porównywać z tabelami tego ADR. Dodatkowe pole `sky_band_sigma`
+w `frames` i `scan` mierzy w punktach procentowych luminancji RMS reszt średnich wierszy od dopasowanej
+prostej pionowego gradientu. Dopasowanie i RMS ważą każdy wiersz liczbą pikseli maski nieba.
+Dla jednego lub dwóch wierszy wynik to zero, ponieważ prosta może przejść przez wszystkie obserwacje.
+Powyżej zera wynik może wskazywać zarówno pasy, jak i gładką krzywiznę profilu jasności.
+
 ## Decyzje
 1. **Pokład chmur w `Kamion/Sky`** (tekstura szumu; 2 / 3 / 5 próbek na piksel nieba wg `cloudQuality` 0/1/2 = Low /
    Medium i High / Ultra; `cloudsOff`, `rq_clouds=-1` = płaska kopuła). `cloudContrast` 0,21 (0,30 → 0,26 → 0,21: zdjęcia
