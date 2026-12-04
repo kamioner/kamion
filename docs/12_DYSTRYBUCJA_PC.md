@@ -239,6 +239,9 @@ DejaVu tylko jako raster w teksturach; `LegacyRuntime.ttf` = zasób Unity. Brak 
   `-dirty`. Przy pełnej tożsamości podaje zgodność z paczką kolektora albo brak danych do porównania.
   Brak pliku daje `missing`, a brak pełnego identyfikatora lub sprzeczne wpisy dają `unknown`.
   Pliki z `diag`, raporty awarii i zrzuty pamięci mają `unknown` do czasu potwierdzenia ich związku z konkretnym logiem.
+  Anonimizacja (B-440) dopasowuje całe nazwy także w ścieżkach i chroni pola tożsamości buildu przed kolizją z nazwą.
+  W JSON-ie maskuje tekstowe wartości, zachowując klucze i wartości liczbowe. Telemetria liczbowa
+  `diag/frametimes.csv` trafia do paczki w oryginalnej postaci.
 - **Unity Cloud Diagnostics**: wg strony planów Unity jest w planie Personal (źródło wtórne w wyszukiwarce; limity
   `UNVERIFIED`). Wymaga konta Unity Cloud i wysyła dane graczy do Unity → nie włączamy bez decyzji właściciela i
   informacji o prywatności dla graczy (RODO). Zostajemy przy ręcznym zip.

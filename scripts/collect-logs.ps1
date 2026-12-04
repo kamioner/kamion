@@ -13,7 +13,8 @@
       LocalDumps, off by default; larger / older ones are only listed in system.txt)
     system.txt: Windows version, CPU, RAM, GPU name/driver/VRAM, displays, free disk space, game folder + exe SHA256
     dxdiag.txt only with -DxDiag (slow, ~30 s; contains more hardware detail)
-  Privacy: the Windows user name and the computer name are replaced by <user> / <pc> in every text file;
+  Privacy: the Windows user and computer names are masked as <user> / <pc> in text, including paths.
+  Anonymization preserves build identity fields, JSON keys and literals, and the numeric frame timing CSV.
   nothing is uploaded anywhere — the tester sends the zip manually. Crash dumps (*.dmp) are binary and are NOT
   anonymized (they can contain the Windows user name in paths); -NoCrashes leaves them out (review #134 P2-2).
   system.txt identifies the collector package separately from each Player log's own [BOOT] build identity (ADR 0276).
@@ -42,6 +43,7 @@ $ts = Get-Date -Format 'yyyyMMdd-HHmmss'
 if (-not $OutDir) { $OutDir = [Environment]::GetFolderPath('Desktop') }
 if (-not (Test-Path $OutDir)) { $OutDir = $env:TEMP }
 $stage = Join-Path $env:TEMP "kamion-logs-$ts-$([guid]::NewGuid().ToString('N'))"
+$bootIdentityPattern = '^\[BOOT\] Kamion \S+ \(([0-9a-f]{7,40})(?:-dirty)?\) content=([0-9a-f]{12})(?=\s|$)'
 
 function Copy-IfExists([string]$src, [string]$dst) {
     if (Test-Path -LiteralPath $src) {
@@ -61,7 +63,7 @@ function Get-PlayerLogIdentity([string]$path) {
         $reader = [IO.File]::OpenText($path)
         while ($null -ne ($line = $reader.ReadLine())) {
             if ($line -cnotmatch '^\[BOOT\] Kamion(?:\s|$)') { continue }
-            if ($line -notmatch '^\[BOOT\] Kamion \S+ \(([0-9a-f]{7,40})(?:-dirty)?\) content=([0-9a-f]{12})(?:\s|$)') {
+            if ($line -notmatch $bootIdentityPattern) {
                 return 'unknown (incomplete or invalid [BOOT] identity)'
             }
             $candidate = "git $($Matches[1].ToLowerInvariant()) content $($Matches[2].ToLowerInvariant())"
@@ -196,12 +198,48 @@ try {
 
     # ---------------------------------------------------------------- anonymize text files
     $failureMessage = "Nie udało się zanonimizować logów"
-    if (-not $NoAnonymize) {
-        $pairs = @(@(@($env:USERNAME, '<user>'), @($env:COMPUTERNAME, '<pc>')) | Where-Object { $_[0] -and $_[0].Length -ge 2 })
+    $names = [ordered]@{ user = $env:USERNAME; pc = $env:COMPUTERNAME }
+    $namePatterns = foreach ($label in $names.Keys) {
+        $name = $names[$label]
+        if ($name -and $name.Length -ge 2) { "(?<${label}>$([regex]::Escape($name)))" }
+    }
+    if (-not $NoAnonymize -and $namePatterns) {
+        # Match complete names in prose and path components. Protect identity fields even
+        # when a complete name happens to equal a hash, but still scrub the rest of the line.
+        $namePattern = '(?<![\p{L}\p{N}_-])(?:' + ($namePatterns -join '|') + ')(?![\p{L}\p{N}_-])'
+        $options = 'IgnoreCase, CultureInvariant, Multiline'
+        $reportIdentityPattern = '^(?:(?:COLLECTOR_BUILD|FILE_BUILD logs/Player(?:-prev)?\.log :) git [0-9a-f]{7,40} content [0-9a-f]{12}|COLLECTOR_EXE\s+SHA256 [0-9a-f]{64})(?=\s|$)'
+        $replaceName = [Text.RegularExpressions.MatchEvaluator]{
+            param($match)
+            if ($match.Groups['user'].Success) { return '<user>' }
+            if ($match.Groups['pc'].Success) { return '<pc>' }
+            return $match.Value
+        }
+        # Tokenize JSON strings in place to preserve the spelling of numbers, keys and whitespace.
+        $jsonString = '"(?:[^"\\]|\\.)*"(?<property>\s*:)?'
+        $systemReport = Join-Path $stage 'system.txt'
+        $frameTimings = Join-Path $logOut 'diag\frametimes.csv'
         Get-ChildItem -LiteralPath $stage -Recurse -File | Where-Object { $_.Extension -in '.log', '.txt', '.json', '.csv', '.xml' } | ForEach-Object {
-            $text = [IO.File]::ReadAllText($_.FullName)
-            foreach ($p in $pairs) { $text = [regex]::Replace($text, [regex]::Escape($p[0]), $p[1], 'IgnoreCase') }
-            [IO.File]::WriteAllText($_.FullName, $text, (New-Object Text.UTF8Encoding($false)))
+            $path = $_.FullName
+            if ($path -eq $frameTimings) { return }
+            $text = [IO.File]::ReadAllText($path)
+            if ($_.Extension -eq '.json') {
+                $text = [regex]::Replace($text, $jsonString, [Text.RegularExpressions.MatchEvaluator]{
+                    param($match)
+                    if ($match.Groups['property'].Success) { return $match.Value }
+                    $value = (ConvertFrom-Json -InputObject "{`"value`":$($match.Value)}").value
+                    # Some PowerShell versions convert ISO timestamps to DateTime.
+                    if ($value -isnot [string]) { return $match.Value }
+                    $masked = [regex]::Replace($value, $namePattern, $replaceName, $options)
+                    if ($value -ceq $masked) { return $match.Value }
+                    return (ConvertTo-Json -InputObject $masked -Compress)
+                })
+            } else {
+                $pattern = "$bootIdentityPattern|$namePattern"
+                if ($path -eq $systemReport) { $pattern = "$reportIdentityPattern|$pattern" }
+                $text = [regex]::Replace($text, $pattern, $replaceName, $options)
+            }
+            [IO.File]::WriteAllText($path, $text, (New-Object Text.UTF8Encoding($false)))
         }
     }
 
