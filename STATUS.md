@@ -2405,3 +2405,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na .NET 8.0.34 współbieżny GC dał 14/1024 wskazań 8112 B w pustym oknie, po wyłączeniu 0/1024. Kontrola 88 B: 1024/1024 w obu fazach. GIS 77/77. Obejrzano PNG przed i po, skopiowano i zweryfikowano raport oraz dowody w artifacts/codex-navflaky-s25. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git show d165c3ca3 -- tools/nav-runner`, następnie kontrola Unity opisana w WYNIKI.md po zajęciu slotu heavy.
+
+## 2026-12-04 · codex-b400-s25
+- Krok 1. Raport rundy 19, HANDOVER, wcześniejszy odbiór ODbL i historia skryptu potwierdzają, że B-400 jest otwarte. Przejrzano ADR 0230, 0271, 0276 i 0356 oraz procedurę odbioru.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b400-s25/proba.py przed`.
