@@ -2069,3 +2069,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG raportu przed i po dla High-clear i High-overcast oraz wykaz rewizji i trendy. W próbce z konfliktem liczba porównanych par spadła z 14 do 8, a w obu stanach High opublikowano 1 z 3 plansz. Powtórny pytest SBS po korekcie HTML: 49/49.
 - Dla lidera po publikacji #12. `git log --first-parent --oneline c6d5e5f1e..codex-sbs-merge-s25`. Dowody i komendy odbioru są w `artifacts/codex-sbs-merge-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+
+## codex-b254-s25 — rozpoznanie B-254
+- ADR 0070 i BDOT wskazują remizę jako główny obrys oraz budynek gospodarczy jako drugi. `build_spec` nadal pobiera podporę z pierwszej pozycji listy. HANDOVER i raporty nie potwierdzają wcześniejszej naprawy.
+- Następny krok po wdrożeniu kontraktu kotwy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_hero_building.py -k anchor`.
