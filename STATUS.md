@@ -2386,3 +2386,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Zweryfikowano HANDOVER, raporty i ADR 0177/0260. B-380 jest otwarte. Odtworzono błąd z rundy 18 dla 0/3 czasów GPU oraz zapisano wyniki porównawcze 2/3 i 3/3 w `artifacts/codex-b380-s25/przed.txt`.
 - Następny krok po wdrożeniu. `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B ../../artifacts/codex-b380-s25/proba.py po; Pop-Location`
+- Krok 2. Próbki 0/3 dają komunikat o braku pomiaru, p50 CPU 7,0 ms i p95 8,8 ms. Próby 2/3 i 3/3 zachowują wcześniejsze percentyle oraz odsetki. Dodano testy regresji, rozgrzewki i identyfikatora Gate 3.
+- Następny krok. `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider; Pop-Location`
