@@ -26,6 +26,33 @@ def run_report(monkeypatch, output, *directories):
     return json.loads(output.read_text(encoding="utf-8"))
 
 
+def test_wrong_size_alias_does_not_hide_valid_camera(tmp_path, monkeypatch):
+    frames = tmp_path / "frames"
+    write_frame(frames, "g3a_eye_s0262", 90)
+    write_frame(frames, "g3a-eye-s0262", 60)
+    Image.new("RGB", (99, 100)).save(frames / "g3a-eye-s0262_mask.png")
+
+    report = run_report(monkeypatch, tmp_path / "metrics.json", frames)[str(frames)]
+
+    assert set(report) == {"g3a_eye_s0262", "_summary"}
+    frame = report["g3a_eye_s0262"]
+    assert (frame["paint_px"], frame["asphalt_px"]) == (650, 1520)
+    assert frame["ratio_display"] == 2.0
+    assert report["_summary"]["frames"] == 1
+
+
+def test_first_measured_alias_wins_in_sorted_order(tmp_path, monkeypatch):
+    frames = tmp_path / "frames"
+    write_frame(frames, "g3a_eye_s0262", 90)
+    write_frame(frames, "g3a-eye-s0262", 60)
+
+    report = run_report(monkeypatch, tmp_path / "metrics.json", frames)[str(frames)]
+
+    assert set(report) == {"g3a-eye-s0262", "_summary"}
+    assert report["_summary"]["frames"] == 1
+    assert report["_summary"]["ratio_display_median"] == 3.0
+
+
 def test_zero_asphalt_keeps_valid_frame_and_next_weather(tmp_path, monkeypatch, capsys):
     clear = tmp_path / "clear"
     overcast = tmp_path / "overcast"
