@@ -2297,3 +2297,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b338-s25
 - Krok 1. Przeczytano zasady, ADR 0273 i backlog r16, sprawdzono HANDOVER oraz raporty. Próba syntetyczna potwierdziła 5 fałszywych zaliczeń `--gate` i 2 poprawne przebiegi kontrolne. Surowy wynik w `artifacts/codex-b338-s25/before.txt`.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_stream_report_0273.py` po dodaniu walidacji wejść i regresji.
+- Krok 2. CLI dołącza błędy odczytu do raportu i blokuje `--gate` przy limicie bez próbek working set. Porównanie `before.txt` i `after.txt` dało zmianę kodu z 0 na 1 w 5 próbach, oba przebiegi kontrolne zwróciły 0. Dodano regresje do testów ADR 0273.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

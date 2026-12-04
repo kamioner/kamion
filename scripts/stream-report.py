@@ -7,7 +7,8 @@
 Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS] ..." (a future region-pack source, ADR 0273 §10 - none in the base game),
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
 with columns t_s,working_set_mb[,private_mb] (PowerShell sampler in ADR 0273). Works for a Windows player log and for a
-logcat dump (Android). --gate: exit 1 when a criterion of ADR 0273 §7 fails (resets, late tiles, spikes, memory).
+logcat dump (Android). --gate: exit 1 when an input is missing or a criterion of ADR 0273 §7 fails
+(resets, late tiles, spikes, memory). A memory limit requires --memory with working-set samples.
 No third-party packages.
 """
 from __future__ import annotations
@@ -107,7 +108,7 @@ def gate(log: dict, frames: dict | None, mem: dict | None, max_spikes: int, memo
         fails.append(f"tile(s) ready only with the vehicle already inside: {', '.join(late)}")
     if frames is not None and frames["over_threshold"] > max_spikes:
         fails.append(f"{frames['over_threshold']} frames > {frames['threshold_ms']} ms (limit {max_spikes})")
-    if mem is not None and memory_limit_mb and mem["peak_working_set_mb"] > memory_limit_mb:
+    if mem is not None and memory_limit_mb is not None and mem["peak_working_set_mb"] > memory_limit_mb:
         fails.append(f"peak working set {mem['peak_working_set_mb']:.0f} MB > {memory_limit_mb:.0f} MB")
     return fails
 
@@ -119,14 +120,29 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--memory", type=Path)
     ap.add_argument("--threshold-ms", type=float, default=33.3)
     ap.add_argument("--max-spikes", type=int, default=12)
-    ap.add_argument("--memory-limit-mb", type=float)
+    ap.add_argument("--memory-limit-mb", type=float, help="working-set limit in MB, requires --memory with samples")
     ap.add_argument("--gate", action="store_true")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     log = parse_log(a.log.read_text(encoding="utf-8", errors="replace"))
-    frames = parse_frames(a.frames, a.threshold_ms) if a.frames and a.frames.exists() else None
-    mem = parse_memory(a.memory) if a.memory and a.memory.exists() else None
-    fails = gate(log, frames, mem, a.max_spikes, a.memory_limit_mb)
+    frames = mem = None
+    input_failures = []
+    if a.frames is not None:
+        try:
+            frames = parse_frames(a.frames, a.threshold_ms)
+        except (OSError, UnicodeError) as exc:
+            input_failures.append(f"cannot read --frames {a.frames}: {exc}")
+    if a.memory is not None:
+        try:
+            mem = parse_memory(a.memory)
+        except (OSError, UnicodeError) as exc:
+            input_failures.append(f"cannot read --memory {a.memory}: {exc}")
+        else:
+            if a.memory_limit_mb is not None and mem["samples"] == 0:
+                input_failures.append(f"--memory {a.memory}: no working_set_mb samples for --memory-limit-mb")
+    elif a.memory_limit_mb is not None:
+        input_failures.append("--memory-limit-mb requires --memory with working_set_mb samples")
+    fails = input_failures + gate(log, frames, mem, a.max_spikes, a.memory_limit_mb)
     if a.json:
         print(json.dumps({"log": log, "frames": frames, "memory": mem, "gate_failures": fails}, indent=1))
     else:
