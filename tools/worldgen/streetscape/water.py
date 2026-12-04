@@ -430,7 +430,9 @@ class Plan:
         from its own stations (median window and the downstream running minimum start at its own end of the line), so
         two neighbours differed by ~3 cm on the shared edge (dk65-02 | dk65-03). The edge column / row of the NMT is
         shared by both tiles, so the 30th percentile of the NMT on the crossing nodes is a value both compute alike:
-        the level there is set to it exactly and the correction fades linearly over SEAM_BLEND_M inside the tile."""
+        the level there is set to it exactly and the correction fades linearly over SEAM_BLEND_M inside the tile.
+        At wet corners the shared NMT node anchors both edges. Each edge tapers to it using only its own crossing
+        samples, so the two tiles agree along the edge even if their perpendicular crossings have different targets."""
         from scipy.spatial import cKDTree
         z = self.hf.z
         H, W_ = z.shape
@@ -438,24 +440,53 @@ class Plan:
         jj, ii = np.nonzero(wmask)
         if not len(jj):
             return rep
-        corr = np.zeros(len(jj))
+        wet_xy = np.column_stack([ii, jj])
+        target_sum = np.zeros(len(jj))
+        weight_sum = np.zeros(len(jj))
+        strength = np.zeros(len(jj))
+        edge_level = np.full(len(jj), np.nan)
         for name, j_, i_ in (("W", np.arange(H), np.zeros(H, int)), ("E", np.arange(H), np.full(H, W_ - 1)),
                              ("N", np.zeros(W_, int), np.arange(W_)), ("S", np.full(W_, H - 1), np.arange(W_))):
             m = wmask[j_, i_]
             lab, n = ndimage.label(m)
             for k in range(1, n + 1):
                 sel = lab == k
-                if sel.sum() < 3:
+                touches_start, touches_end = sel[0], sel[-1]
+                count = int(sel.sum())
+                if count < 3 and not (touches_start or touches_end):
                     continue
                 cj, ci = j_[sel], i_[sel]
-                target = float(np.percentile(z[cj, ci], LEVEL_PCT))
+                samples = z[cj, ci]
+                target = float(np.percentile(samples, LEVEL_PCT))
                 own = level[cj, ci]
-                d, q = cKDTree(np.column_stack([ci, cj])).query(np.column_stack([ii, jj]))
-                wgt = np.clip(1.0 - d / SEAM_BLEND_M, 0.0, 1.0)
-                corr += wgt * (target - own[q])
-                rep.append({"edge": name, "nodes": int(sel.sum()), "level_m": round(target, 3),
+                anchors = np.full(count, target)
+                along = np.arange(count)
+                # Leave the opposite end at the percentile. If both ends are corners, their ramps meet at mid-edge.
+                reach = min(SEAM_BLEND_M, max(1.0, (count - 1) / (2 if touches_start and touches_end else 1)))
+                if touches_start:
+                    anchors += np.maximum(1.0 - along / reach, 0.0) * (samples[0] - target)
+                    anchors[0] = samples[0]
+                if touches_end:
+                    anchors += np.maximum(1.0 - along[::-1] / reach, 0.0) * (samples[-1] - target)
+                    anchors[-1] = samples[-1]
+                d, q = cKDTree(np.column_stack([ci, cj])).query(wet_xy)
+                taper = np.maximum(1.0 - d / SEAM_BLEND_M, 0.0)
+                on_edge = d == 0.0
+                edge_level[on_edge] = anchors[q[on_edge]]
+                # Nearer crossings dominate. Blend absolute targets, with the strongest taper setting their total
+                # influence, so overlap stays within the envelope of the original level and the contributing targets.
+                weight = np.divide(taper, d, out=np.zeros_like(d), where=~on_edge)
+                weight_sum += weight
+                target_sum += weight * anchors[q]
+                np.maximum(strength, taper, out=strength)
+                rep.append({"edge": name, "nodes": count, "level_m": round(target, 3),
                             "own_m": [round(float(np.nanmin(own)), 3), round(float(np.nanmax(own)), 3)]})
-        level[jj, ii] = level[jj, ii] + corr
+        interior = (weight_sum > 0) & ~np.isfinite(edge_level)
+        j, i = jj[interior], ii[interior]
+        mean = target_sum[interior] / weight_sum[interior]
+        level[j, i] += strength[interior] * (mean - level[j, i])
+        on_edge = np.isfinite(edge_level)
+        level[jj[on_edge], ii[on_edge]] = edge_level[on_edge]
         return rep
 
     # -------------------------------------------------------------------------------------------- terrain

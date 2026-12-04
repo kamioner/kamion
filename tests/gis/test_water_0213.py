@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 
 import numpy as np
+import pytest
 import shapely
 
 from conftest import REPO
@@ -56,6 +57,61 @@ def test_seam_levels_equal_on_shared_edge():
     assert any(s["edge"] == "E" for s in pw.report["seams"]) and any(s["edge"] == "W" for s in pe.report["seams"])
     # away from the edge (> SEAM_BLEND_M) a tile keeps its own levels
     assert np.isfinite(pw.level[100, 40])
+
+
+@pytest.mark.parametrize("targets", [(12.0, 12.0, 12.0, 12.0), (12.0, 16.0, 9.0, 13.0)])
+def test_four_tiles_share_wet_corner_and_edge_levels(targets):
+    from streetscape import water as WT
+
+    radius = 150
+    axis = np.arange(-radius, radius + 1)
+    northing = axis[::-1, None]
+    west, east, south, northward = targets
+    z = np.full((len(axis), len(axis)), 10.0)
+    z[radius, :radius] = west
+    z[radius, radius + 1:] = east
+    z[radius + 1:, radius] = south
+    z[:radius, radius] = northward
+    z[radius, radius] = 12.0
+    wet = (np.abs(axis) <= 135) & (np.abs(northing) <= 135)
+    first, last = slice(0, radius + 1), slice(radius, None)
+    grids = []
+    for rows, cols, baseline in ((first, first, 10.0), (first, last, 11.0),
+                                  (last, first, 10.5), (last, last, 10.25)):
+        plan = WT.Plan.__new__(WT.Plan)
+        plan.hf = _HF(z[rows, cols])
+        mask = wet[rows, cols]
+        level = np.where(mask, baseline, np.nan)
+        plan._seam_levels(level, mask)
+        assert np.array_equal(np.isfinite(level), mask)
+        assert level[mask].min() >= min(baseline, 12.0, *targets) - 1e-12
+        assert level[mask].max() <= max(baseline, 12.0, *targets) + 1e-12
+        grids.append(level)
+    nw, ne, sw, se = grids
+    for a, b, goal, end in ((nw[:, -1], ne[:, 0], northward, 0),
+                            (sw[:, -1], se[:, 0], south, -1),
+                            (nw[-1], sw[0], west, 0),
+                            (ne[-1], se[0], east, -1)):
+        np.testing.assert_array_equal(a, b)
+        assert a[np.isfinite(a)][end] == goal
+    assert nw[-1, -1] == ne[-1, 0] == sw[0, -1] == se[0, 0] == 12.0
+    assert ne[20, 130] == 11.0  # 130 m from each crossing.
+
+
+def test_short_edge_run_at_wet_corner():
+    from streetscape import water as WT
+
+    plan = WT.Plan.__new__(WT.Plan)
+    z = np.full((int(WT.SEAM_BLEND_M) + 2, 8), 10.0)
+    z[0, :2] = [12.0, 14.0]
+    plan.hf = _HF(z)
+    wet = np.zeros_like(z, dtype=bool)
+    wet[0, :2] = True
+    wet[-1, 3:5] = True  # Non-corner short runs still do not define a seam.
+    level = np.where(wet, 10.0, np.nan)
+    plan._seam_levels(level, wet)
+    np.testing.assert_allclose(level[0, :2], [12.0, 12.6])
+    np.testing.assert_array_equal(level[-1, 3:5], [10.0, 10.0])
 
 
 def _doc():

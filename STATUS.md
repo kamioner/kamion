@@ -2073,3 +2073,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b261-s25
 - Krok 1. Sprawdzono instrukcje, ADR 0213, HANDOVER i raporty. `Plan._seam_levels` nadal sumuje korekty, a próba rundy 12 daje 14 m przy celu 12 m. Istniejący test obejmuje prosty szew Supraśli.
 - Następny krok: `git diff -- tools/worldgen/streetscape/water.py tests/gis/test_water_0213.py docs/adr/0213-woda-dk65-03.md`
+- Krok 2. Zakotwiczono mokry narożnik do wspólnego NMT i zastąpiono sumę korekt ograniczonym mieszaniem celów. Dopisano regułę do ADR 0213 oraz regresję czterech kafli i krótkiego przecięcia.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_water_0210.py tests/gis/test_water_0213.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
