@@ -2069,3 +2069,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG raportu przed i po dla High-clear i High-overcast oraz wykaz rewizji i trendy. W próbce z konfliktem liczba porównanych par spadła z 14 do 8, a w obu stanach High opublikowano 1 z 3 plansz. Powtórny pytest SBS po korekcie HTML: 49/49.
 - Dla lidera po publikacji #12. `git log --first-parent --oneline c6d5e5f1e..codex-sbs-merge-s25`. Dowody i komendy odbioru są w `artifacts/codex-sbs-merge-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+
+## codex-b265-s25 · rozpoznanie
+
+- B-265 otwarte. Poprawki Bokin i Osowca zmieniły wygląd podstaw, a generator nadal pobiera trzy próbki z jednej stacji i eksportuje jeden uproszczony obrys kolizji na podporę.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_beam_bridge_dw678.py` po wdrożeniu osadzenia i regresji.
+
+## codex-b265-s25 · generator i regresje
+
+- Osadzono korpusy, skrzydła, stopy i grodzice według ich obrysu. Podstawy High, Low i kolizji mają wspólne rzędne. Pięć zestawów pytest: 83/83.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b265-s25/audyt.py C:/Users/matma/Documents/Claude/kamion/artifacts`.
+
+## codex-b265-s25 · przekroje offline
+
+- Obejrzano cztery PNG. W syntetycznej próbie prześwit pod stopą 1,25 m przeszedł w zagłębienie 0,57 m, a pod skrzydłem 1,60 m w zagłębienie 0,27 m. Bokiny: High 10 059 i Low 3 271, kolizja 80 → 240 trójkątów.
+- Następny krok. `git diff --check 18edbd96a` i skopiowanie dowodów do katalogu zadania w głównym artifacts.
+
+## codex-b265-s25 · przekazanie
+
+- Odbiór offline zaliczony. Raport i dowody w artifacts/codex-b265-s25. Kontrola Unity oraz odświeżenie dw678-09 i dk65-grajewo-09 po #12 należą do lidera.
+- Następny krok dla lidera. `git log --first-parent --oneline 18edbd96a..codex-b265-s25` i odbiór zgodnie z WYNIKI.md.

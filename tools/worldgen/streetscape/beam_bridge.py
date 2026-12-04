@@ -17,6 +17,9 @@ UP = np.array([0.0, 0.0, 1.0])
 # WORKING_VALUE: cross-section of the rebuilt steel superstructure.
 GIRDER_DEPTH = 1.18
 GIRDER_OFFSETS = (-2.85, 0.0, 2.85)
+# WORKING_VALUE: sample the conformed 1 m terrain on a finer grid and retain embedment.
+FOUNDATION_STEP_M = 0.25
+FOUNDATION_EMBEDMENT_M = 0.65
 
 
 def plan(net, overrides):
@@ -80,6 +83,14 @@ def _level_box(acc, layer, material, center, along, north, half_l, half_w, botto
     acc.box(layer, material, p, along * half_l, north * half_w, UP * (top - bottom) / 2)
 
 
+def _ground_min(zground, center, along, north, half_l, half_w):
+    # Include the corners and all four edges, as well as depressions inside the footprint.
+    longitudinal = np.linspace(-half_l, half_l, int(np.ceil(2 * half_l / FOUNDATION_STEP_M)) + 1)
+    lateral = np.linspace(-half_w, half_w, int(np.ceil(2 * half_w / FOUNDATION_STEP_M)) + 1)
+    return min(float(zground(*(center[:2] + u * along[:2] + v * north[:2])))
+               for u in longitudinal for v in lateral)
+
+
 def _supports(acc, buf, deck, joints, depth, zground, src, style):
     concrete = style.get("support_material", CONCRETE)
     rows = []
@@ -91,32 +102,45 @@ def _supports(acc, buf, deck, joints, depth, zground, src, style):
         mid = (south + edge) / 2 if abutment else center
         half_w = np.linalg.norm(edge[:2] - south[:2]) / 2 if abutment else style.get("pier_half_width_m", 3.32)
         half_l = 0.82 if abutment else 0.72
-        ground = min(float(zground(*p[:2])) for p in (mid, mid - half_w * north, mid + half_w * north))
-        bottom = min(ground - 0.65, bearing - 0.65)
-        for layer in LAYERS:
-            if abutment:
-                _level_box(acc, layer, concrete, mid, along, north, half_l, half_w, bottom, slab + 0.04)
-                outward = -along if i == 0 else along
-                for side in (-1, 1):
-                    wing = mid + outward * 1.65 + north * side * (half_w - 0.18)
-                    _level_box(acc, layer, concrete, wing, along, north, 1.50, 0.22, bottom, slab + 0.04)
-            elif "wall_pier" in style:
-                # WORKING_VALUE: wall stem, cantilevered head and a sheet-pile collar at water level.
-                wall = style["wall_pier"]
-                footing_top = min(wall["footing_top_m"], bearing - 0.70)
-                footing_bottom = min(bottom, footing_top - 0.95)
-                _level_box(acc, layer, "bridge_steel_oxide", mid, along, north, 1.18, 3.12,
-                           footing_bottom, footing_top)
-                if layer == "buildings":
-                    # WORKING_VALUE: raised vertical ribs on the two long faces.
-                    for side in (-1, 1):
-                        for offset in np.linspace(-2.95, 2.95, 17):
-                            rib = mid + along * side * 1.18 + north * offset
-                            _level_box(acc, layer, "bridge_steel_oxide", rib, along, north,
-                                       .085, .075, footing_bottom, footing_top - .035)
-                _level_box(acc, layer, concrete, mid, along, north, 1.06, 3.0, footing_top - 0.08, footing_top + 0.06)
-                _level_box(acc, layer, concrete, mid, along, north, half_l, wall["stem_half_width_m"],
-                           bottom, bearing - 0.48)
+        foundations = []
+
+        def part(material, center, length, width, bottom, top, collision_top=None):
+            for layer in LAYERS:
+                _level_box(acc, layer, material, center, along, north, length, width, bottom, top)
+            M.box(buf, "collision", "collision_building", center[:2], along[:2], length, width,
+                  bottom, top if collision_top is None else collision_top, src + ":support")
+
+        def seat(name, ground, max_bottom):
+            bottom = min(ground - FOUNDATION_EMBEDMENT_M, max_bottom)
+            foundations.append({"part": name, "ground_m": round(ground, 2), "bottom_m": round(bottom, 2)})
+            return bottom
+
+        if abutment:
+            ground = _ground_min(zground, mid, along, north, half_l, half_w)
+            bottom = seat("body", ground, bearing - FOUNDATION_EMBEDMENT_M)
+            part(concrete, mid, half_l, half_w, bottom, slab + 0.04, collision_top=slab)
+            outward = -along if i == 0 else along
+            for side, name in ((-1, "south_wing"), (1, "north_wing")):
+                wing = mid + outward * 1.65 + north * side * (half_w - 0.18)
+                ground = _ground_min(zground, wing, along, north, 1.50, 0.22)
+                bottom = seat(name, ground, bearing - FOUNDATION_EMBEDMENT_M)
+                part(concrete, wing, 1.50, 0.22, bottom, slab + 0.04, collision_top=slab)
+        elif "wall_pier" in style:
+            # WORKING_VALUE: wall stem, cantilevered head and a sheet-pile collar at water level.
+            wall = style["wall_pier"]
+            footing_top = min(wall["footing_top_m"], bearing - 0.70)
+            # Include the High ribs in the seated envelope, which also sets the Low/collision base.
+            ground = _ground_min(zground, mid, along, north, 1.18 + .085, 3.12)
+            footing_bottom = seat("collar", ground, footing_top - 0.95)
+            part("bridge_steel_oxide", mid, 1.18, 3.12, footing_bottom, footing_top)
+            for side in (-1, 1):
+                for offset in np.linspace(-2.95, 2.95, 17):
+                    rib = mid + along * side * 1.18 + north * offset
+                    _level_box(acc, "buildings", "bridge_steel_oxide", rib, along, north,
+                               .085, .075, footing_bottom, footing_top - .035)
+            part(concrete, mid, 1.06, 3.0, footing_top - 0.08, footing_top + 0.06)
+            part(concrete, mid, half_l, wall["stem_half_width_m"], footing_top, bearing - 0.18)
+            for layer in LAYERS:
                 # A shallow taper under the head makes the wall pier legible from the bank.
                 for sign in (-1, 1):
                     inner = mid + north * sign * (wall["stem_half_width_m"] - 0.08)
@@ -129,25 +153,25 @@ def _supports(acc, buf, deck, joints, depth, zground, src, style):
                     acc.add(layer, concrete, front, [[0, 1, 2]])
                     acc.add(layer, concrete, back, [[2, 1, 0]])
                     acc.quad(layer, concrete, front[0], front[2], back[2], back[0])
-                _level_box(acc, layer, concrete, mid, along, north, half_l, half_w,
-                           bearing - 0.18, bearing + 0.02)
+            part(concrete, mid, half_l, half_w, bearing - 0.18, bearing + 0.02, collision_top=bearing)
+        else:
+            footing = style.get("pier_footing")
+            if footing:
+                ground = _ground_min(zground, mid, along, north, .81, 2.68)
+                stem_base = min(max(ground, footing["water_level_m"]) + footing["rise_m"], bearing - .55)
+                bottom = seat("footing", ground, stem_base - FOUNDATION_EMBEDMENT_M)
+                part("bridge_concrete_damp", mid, .81, 2.68, bottom, stem_base)
             else:
-                footing = style.get("pier_footing")
-                stem_base = bottom
-                if footing:
-                    stem_base = min(max(ground, footing["water_level_m"]) + footing["rise_m"], bearing - .55)
-                    _level_box(acc, layer, "bridge_concrete_damp", mid, along, north,
-                               .81, 2.68, bottom, stem_base)
-                _level_box(acc, layer, concrete, mid, along, north, 0.59, 2.42, stem_base, bearing - 0.46)
-                _level_box(acc, layer, concrete, mid, along, north, half_l, half_w, bearing - 0.46, bearing + 0.02)
-                if layer == "buildings":
-                    for offset in GIRDER_OFFSETS:
-                        pad = mid + north * offset
-                        _level_box(acc, layer, GIRDER, pad, along, north, 0.38, 0.42, bearing, bearing + 0.11)
-        M.box(buf, "collision", "collision_building", mid[:2], along[:2], half_l, half_w,
-              bottom, slab if abutment else bearing, src + ":support")
+                ground = _ground_min(zground, mid, along, north, .59, 2.42)
+                stem_base = seat("stem", ground, bearing - FOUNDATION_EMBEDMENT_M)
+            part(concrete, mid, .59, 2.42, stem_base, bearing - 0.46)
+            part(concrete, mid, half_l, half_w, bearing - 0.46, bearing + 0.02, collision_top=bearing)
+            for offset in GIRDER_OFFSETS:
+                pad = mid + north * offset
+                _level_box(acc, "buildings", GIRDER, pad, along, north, 0.38, 0.42, bearing, bearing + 0.11)
         rows.append({"kind": "abutment" if abutment else "pier", "station_m": round(float(x), 2),
-                     "ground_m": round(ground, 2), "bottom_m": round(bottom, 2)})
+                     "ground_m": min(p["ground_m"] for p in foundations),
+                     "bottom_m": min(p["bottom_m"] for p in foundations), "foundations": foundations})
     return rows
 
 
