@@ -2371,3 +2371,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-359: obejrzano plansze PNG High clear/overcast. Przy 2340×1080 wszystkie 9 wyników mają ten sam SHA-256 przed i po; 960×540 zapisuje 9 wyników zamiast 1. Regresja 9/9 obejmuje także 1170×540.
 - Następny krok: `Get-Content artifacts/codex-b359-s25/pytest.log -Tail 8` po ukończeniu bramek GIS, potem zapisać WYNIKI.md.
+
+- B-359: 9/9 regresji i 77/77 bramek GIS. Raport i oglądnięte plansze High clear/overcast w artifacts/codex-b359-s25. Natywne ujęcia #12 pozostają do potwierdzenia. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b359-s25`.
