@@ -73,8 +73,8 @@ namespace NavRunner
             Console.Write(graphQuality.ToText(g));
 
             Console.WriteLine("--- golden routes (dump for review) ---");
-            var planner = new RoutePlanner(g);
-            var p = RoutePath.For(g);
+            RoutePlanner planner = null;
+            RoutePath p = null;
             var routes = new List<object>();
             string goldenSha256 = null, goldenError = null;
             int checkedRoutes = 0, failed = 0;
@@ -90,8 +90,11 @@ namespace NavRunner
                 if (goldenRoutes.GetArrayLength() == 0)
                     throw new FormatException("Golden file 'routes' array must contain at least one route.");
 
+                ValidateRouteIds(goldenRoutes);
                 double lenTol = doc.RootElement.GetProperty("lengthTolM").GetDouble();
                 double turnTol = doc.RootElement.GetProperty("turnTolDeg").GetDouble();
+                planner = new RoutePlanner(g);
+                p = RoutePath.For(g);
                 foreach (var r in goldenRoutes.EnumerateArray())
                 {
                     var from = r.GetProperty("from");
@@ -159,8 +162,12 @@ namespace NavRunner
             }
             Console.WriteLine($"golden: {checkedRoutes} planned, {failed} mismatches");
 
-            Console.WriteLine("--- timing / GC ---");
-            var timing = Measure(planner, p);
+            var timing = new Timing(null, null, null, null, null);
+            if (planner != null)
+            {
+                Console.WriteLine("--- timing / GC ---");
+                timing = Measure(planner, p);
+            }
             bool passed = failed == 0 && goldenError == null && timing.AllocatedBytes == 0;
 
             if (reportFile != null)
@@ -184,6 +191,23 @@ namespace NavRunner
             }
             Console.WriteLine(passed ? "ALL OK" : "FAILURES PRESENT");
             return passed ? 0 : 2;
+        }
+
+        static void ValidateRouteIds(JsonElement routes)
+        {
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            int position = 0;
+            foreach (var route in routes.EnumerateArray())
+            {
+                position++;
+                string id = route.ValueKind == JsonValueKind.Object &&
+                    route.TryGetProperty("id", out var value) && value.ValueKind == JsonValueKind.String
+                    ? value.GetString() : null;
+                if (string.IsNullOrWhiteSpace(id))
+                    throw new FormatException($"Golden route #{position} must have a non-blank string 'id'.");
+                if (!ids.Add(id))
+                    throw new FormatException($"Golden route #{position} has duplicate 'id' {JsonSerializer.Serialize(id)}.");
+            }
         }
 
         static string Sha256(byte[] input) => Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant();
