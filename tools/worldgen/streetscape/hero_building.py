@@ -144,7 +144,7 @@ def _asset_meta(asset, sha):
     return m, "ok"
 
 
-def _terrain_independent_meta(asset, spec, *, is_prop=False):
+def _terrain_independent_meta(asset, spec, *, is_prop=False, defer_plinth=False):
     """Validate an authored shell whose absolute height follows the terrain at placement time."""
     import shapely
 
@@ -167,7 +167,7 @@ def _terrain_independent_meta(asset, spec, *, is_prop=False):
         if not (current.is_valid and surveyed.is_valid and
                 current.buffer(0.02).covers(surveyed) and surveyed.buffer(0.02).covers(current)):
             return None, "footprint_changed"
-    if spec["anchor"][2] - spec["ground"]["footprint_min"] > spec["dims"]["min_plinth_depth_m"]:
+    if (is_prop or not defer_plinth) and spec["anchor"][2] - spec["ground"]["footprint_min"] > spec["dims"]["min_plinth_depth_m"]:
         return None, "terrain_below_plinth"
     if m.get("glb_sha256") != hashlib.sha256(glb.read_bytes()).hexdigest():
         return None, "glb_changed"
@@ -212,9 +212,10 @@ def prebuilt_rebuild(asset):
             f"(inputs: {dims}, art-source/world/landmarks/{source})")
 
 
-def plan(region_id, overrides, fc, origin, zground, report, log=lambda *a: None) -> list:
+def plan(region_id, overrides, fc, origin, zground, report, log=lambda *a: None, *, defer_plinth=False) -> list:
     """[{override, spec, meta, sha}] of the hero buildings whose asset matches the current spec.
-    fc = buildings.geojson feature collection (EPSG:2180), origin = region origin."""
+    fc = buildings.geojson feature collection (EPSG:2180), origin = region origin.
+    With defer_plinth, finish shell validation on the conformed grid with fit_plinths."""
     from .buildings_mesh import target_sets
 
     out = []
@@ -250,7 +251,7 @@ def plan(region_id, overrides, fc, origin, zground, report, log=lambda *a: None)
             continue
         sha = _sha(spec)
         if prebuilt:
-            meta, why = _terrain_independent_meta(o["asset"], spec, is_prop=is_prop)
+            meta, why = _terrain_independent_meta(o["asset"], spec, is_prop=is_prop, defer_plinth=defer_plinth)
             if meta is None:
                 rebuild = prebuilt_rebuild(o["asset"])
                 rep["stale"].append({"id": o["id"], "why": f"asset {why}", "rebuild": rebuild})
@@ -295,6 +296,46 @@ def foundation_grade(e, n, z, footprint, floor, grading):
     weight = np.clip(1.0 - shapely.distance(shapely.points(e, n), footprint) / grading["shoulder_m"], 0, 1)
     cut = np.clip(z - (floor - grading["reveal_m"]), 0, grading["max_cut_m"])
     return z - cut * weight**2 * (3 - 2*weight)
+
+
+def plinth_contact(ring, grid, e0, n0, plinth_bottom):
+    """Measure the least overlap of the plinth with the fine terrain along a closed contour."""
+    from terrain_mesh.chunks import fine_surface_profile
+
+    vertices = np.asarray(ring, dtype=float)
+    if not np.array_equal(vertices[0], vertices[-1]):
+        vertices = np.vstack((vertices, vertices[0]))
+    minimum = None
+    for start, end in zip(vertices[:-1], vertices[1:]):
+        fractions, heights = fine_surface_profile(grid, e0, n0, start, end)
+        i = int(np.argmin(heights))
+        if minimum is None or heights[i] < minimum[2]:
+            e, n = start + fractions[i] * (end - start)
+            minimum = float(e), float(n), float(heights[i])
+    e, n, ground = minimum
+    return {"local_en": [e, n], "ground_m": ground, "plinth_bottom_m": plinth_bottom,
+            "clearance_m": ground - plinth_bottom}
+
+
+def fit_plinths(heroes, grid, e0, n0, report, log=lambda *a: None):
+    """Keep approved shells whose foundation reaches the conformed fine terrain."""
+    fitted = []
+    for hero in heroes:
+        override, spec = hero["override"], hero["spec"]
+        if override.get("kind") == KIND and override.get("terrain_independent"):
+            ring = next(iter(spec["footprints"].values()))
+            bottom = spec["anchor"][2] - spec["dims"]["min_plinth_depth_m"]
+            contact = plinth_contact(ring, grid, e0, n0, bottom)
+            # Ignore floating-point noise at exact contact (grid heights and spec coordinates have mm precision).
+            if round(contact["clearance_m"], 9) < 0:
+                report["hero_buildings"]["stale"].append({
+                    "id": override["id"], "why": "asset terrain_below_plinth",
+                    "plinth_contact": contact, "rebuild": prebuilt_rebuild(spec["asset"]),
+                })
+                log("hero building", override["id"], "STALE: terrain_below_plinth", contact)
+                continue
+        fitted.append(hero)
+    return fitted
 
 
 def keepout(heroes) -> list:

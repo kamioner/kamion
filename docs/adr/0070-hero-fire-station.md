@@ -186,3 +186,9 @@ Generator akceptuje zastąpienie pierwszej składowej BDOT po walidacji jej obry
 Manifest kafla zapisuje prototypy hero, pliki GLB, SHA-256 i oczekiwaną liczbę LOD. Unity weryfikuje je przed zapisem zasobów kafla. Starsze manifesty korzystają z listy instancji, nazw węzłów i polityki rodziny. Nieczytelny GLB z innego kafla nie blokuje importu. Wspólny plik `art-source/world/landmarks/lod_policy.json` zasila progi LOD w estymatorze GIS i importerze Unity oraz maskę cieni w Unity.
 
 Profil Grajewa używa obwiedni podmurówki (0,40 m) i filarów (0,56 m), próbkowanych razem z geometrią ogrodzenia. Kolizja przęseł nad podmurówką zachowuje grubość 0,10 m. Otwór bramy pozostaje przejezdny w badanym przekroju. Kolizja otwartych skrzydeł względem strefy ruchu pozostaje `UNVERIFIED`.
+
+### Kontakt cokołu z gruntem (B-255)
+
+Kotwica gotowej bryły nadal wynika z mediany wygładzonego gruntu w narożnikach. Odbiór cokołu porównuje jego dół z profilem zamkniętego obrysu na ukształtowanej siatce 1 m etapu ulicznego. Profil przechodzi przez granice komórek i obie możliwe przekątne trójkątów terenu bliskiego. Na każdym takim odcinku wysokość płaszczyzny zmienia się liniowo, więc wystarczy sprawdzić końce odcinka. Wybrana jest niższa wysokość z wariantów triangulacji.
+
+Ujemna różnica `ground_m − plinth_bottom_m` odrzuca gotową bryłę i przywraca regułową bryłę oraz kolizję. Raport `hero_buildings.stale` zapisuje najniższe lokalne E/N oraz obie rzędne i ich różnicę. Próba dotyczy terenu bliskiego. Odbiór dalszych LOD-ów i kadru z drogi pozostaje częścią kontroli wizualnej.

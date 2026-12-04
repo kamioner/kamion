@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-255 odtworzony w kodzie startowym: `build_spec` wyznacza minimum wyłącznie w narożnikach, a `s8-09` ma osobny etap profilowania. Raporty rund 12, Supraśla i Radul nie zawierają odbioru B-255.
 - Następny krok. `rg -n 'fine_surface_profile|foundation_grading|terrain_below_plinth' tools/worldgen`
+
+## codex-b255-s25 · próbnik i regresje
+
+- Próbnik sprawdza zamknięty obrys na 1 m siatce po profilowaniu. Odrzucenie zapisuje E/N, rzędne i prześwit, a zastąpienie wraca do regułowej bryły i kolizji. Pierwszy przebieg pytest: 84/84, w tym 77 testów budżetowych.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b255-s25/pomiar.py`

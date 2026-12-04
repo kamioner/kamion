@@ -117,6 +117,40 @@ def test_radule_foundation_grade_preserves_low_and_distant_ground(site):
     assert graded == pytest.approx(ground - np.array([0, .55, .275, 0]))
 
 
+@pytest.mark.parametrize("cut_m", [0.0, 2.0])
+def test_radule_plinth_is_checked_between_corners_after_grading(site, cut_m):
+    override, origin, fc, _, _ = site
+    report, instances = {}, []
+    heroes = HB.plan(REGION, [override], fc, origin, lambda e, n: 100.0, report, defer_plinth=True)
+    assert len(heroes) == 1
+
+    # Test the closing edge with a 1 m terrain node between its two corners.
+    heroes[0]["spec"]["footprints"][override["buildings"][0]] = [[1, 3], [3, 3], [3, 1], [1, 1]]
+    grid = np.full((5, 5), 100.0)
+    grid[2, 1] -= cut_m
+    grid = HB.foundation_grade(*np.meshgrid(np.arange(5), np.arange(4, -1, -1)), grid,
+                               shapely.box(1, 1, 3, 3), 100, override["foundation_grading"])
+    fitted = HB.fit_plinths(heroes, grid, 0, 4, report)
+    HB.apply(MeshBuf(), fitted, instances, report)
+    assert len(instances) == int(cut_m == 0)
+    stale = report["hero_buildings"]["stale"]
+    if cut_m == 0:
+        assert not stale
+    else:
+        assert not HB.targets(fitted)
+        assert stale[0]["why"] == "asset terrain_below_plinth"
+        assert stale[0]["plinth_contact"] == {
+            "local_en": [1.0, 2.0], "ground_m": 98.0, "plinth_bottom_m": 98.5, "clearance_m": -0.5,
+        }
+
+
+def test_plinth_contact_includes_a_diagonal_break_inside_a_cell():
+    grid = np.array([[98., 100.], [100., 98.]])
+    contact = HB.plinth_contact([[0.1, 0.5], [0.9, 0.5], [0.5, 0.9]], grid, 0, 1, 98.5)
+    assert contact["local_en"] == pytest.approx([0.5, 0.5])
+    assert contact["clearance_m"] == pytest.approx(-0.5)
+
+
 def test_radule_lantern_has_six_raised_corners_and_lancets_clear_the_cornice(site):
     _, _, _, glb, _ = site
     dims = json.loads((glb.parent / "dims.json").read_text())["authored_overrides"]
