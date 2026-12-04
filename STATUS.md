@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0217/0223, raport rundy 12 i kod potwierdzają rozjazd między liczbą torów w oznakowaniu a jedną strefą płyt. W HANDOVER i raportach brak odbioru B-267. Pilot DW671 wg przypiętych źródeł ma jeden tor.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b267-s25/proba.py przed`
+
+## codex-b267-s25 · próba przed zmianą
+
+- Zapisano geometrię LoD0, markery i sumy kontrolne z syntetyków oraz z przypiętych grafów dróg. Dwa tory naziemne: strefy płyt `[1, 0]`. Tor na moście również został doliczony do oznakowania.
+- Następny krok po poprawce. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_rail_0217.py`
