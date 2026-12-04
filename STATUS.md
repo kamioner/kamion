@@ -2303,3 +2303,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odświeżenie i rejestracja etapu blokują zapis przy niespójnych odwołaniach. Sonda zachowała SHA obu wadliwych kopii, a poprawne odświeżenie nadal zakończyło się kodem 0.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- PASS offline. Pytest 85/85, cztery bramki budżetowe zielone. Sprawdzono dwie plansze PNG z sondy, a raport i artefakty skopiowano do wspólnego katalogu z porównaniem SHA-256. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git diff 1586800e2..codex-b348-s25 -- scripts/export-region-catalog.py tests/gis/test_region_catalog_0267.py docs/adr/0229-wybor-regionu-w-buildzie-i-menu.md`.
