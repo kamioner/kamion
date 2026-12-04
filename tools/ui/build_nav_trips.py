@@ -57,10 +57,18 @@ def link(links: dict, lid: str) -> dict:
 def joins_of(c: dict, tiles: list[str]) -> list[dict]:
     out = []
     for a, b in zip(tiles, tiles[1:]):
-        j = next((j for j in c["joins"] if j["from"] == a and j["to"] == b), None)
-        if j is None:
+        # Compare seam geometry before rounding coordinates for the output.
+        matches = {
+            (j["side"], j["x"], j["y"])
+            for j in c["joins"]
+            if j["from"] == a and j["to"] == b
+        }
+        if not matches:
             raise SystemExit(f"no join {a} -> {b} in corridor {c['id']}")
-        out.append({"from": a, "to": b, "side": j["side"], "x": round(j["x"], 3), "y": round(j["y"], 3)})
+        if len(matches) > 1:
+            raise SystemExit(f"conflicting joins {a} -> {b} in corridor {c['id']}")
+        ((side, x, y),) = matches
+        out.append({"from": a, "to": b, "side": side, "x": round(x, 3), "y": round(y, 3)})
     return out
 
 

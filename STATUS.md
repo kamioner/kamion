@@ -2386,3 +2386,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raport rundy 18, ADR 0285/0302/0303 i historię generatora. Potwierdzono otwarte B-383: dwie kolejności dają x=1 i x=9. Bazowy generator zwraca 4 trasy i 71 złączy. Bazowe `--check` zgłasza nieaktualny JSON.
 - Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_build_nav_trips.py`
+- Krok 2. Walidacja odrzuca rozbieżne geometrie skierowanego złącza przed zaokrągleniem. 4 testy regresji zaliczone. Przed/po 4 trasy i 71 złączy, identyczny SHA-256 wyniku. Oba `--check` zgłaszają tę samą rozbieżność z zapisanym zasobem.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
