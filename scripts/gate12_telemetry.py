@@ -7,7 +7,9 @@ Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKIN
               speed hold after reaching the target: std <= 1.5 km/h, mean within +/-1.5 km/h of the target
   c50_solo_N  repeatability of time 0->30 km/h and 0->38 km/h over the three runs: max deviation from the mean <= 3 %
               (circle50 is a PROXY for the straight 0->80 km/h gate)
-  c50_40t     max |articulation| in steady state, fifth wheel error max <= 5 mm (runner limit)
+  c50_empty, c50_40t
+              coupled throughout the steady window, max |articulation| there,
+              fifth wheel error max across the trace <= 5 mm (runner limit)
   s080_*      autopilot straight080 (ADR 0195): time 0->60 / 0->80 km/h from the throttle step, distance to 80, hold speed,
               stop distance 80->0 from the brake onset (first rising edge of brake_in), MFDD (UN R13 Annex 4, 0.8 v0..0.1 v0),
               max deceleration (0.1 s window), max |wheel slip| and wheel-lock time during the stop, lateral deviation in
@@ -33,6 +35,7 @@ REPEAT_LIMIT = 0.03
 REPEAT_RUN_COUNT = 3
 SPEED_STD_LIMIT = 1.5
 FW_ERR_LIMIT = 5.0
+CIRCLE_COMBINATION_RUNS = {'c50_empty', 'c50_40t'}
 
 
 def load_csv(path):
@@ -109,12 +112,28 @@ def analyse_run(name, d, target_kmh):
                 out['path_radius_m'] = {'fit': r, 'std': float(np.std(rr)), 'min': float(rr.min()), 'max': float(rr.max())}
                 checks.append(('speed_std_kmh', out['speed_std_kmh'], f'<= {SPEED_STD_LIMIT}', out['speed_std_kmh'] <= SPEED_STD_LIMIT))
                 checks.append(('speed_mean_kmh', out['speed_mean_kmh'], f'{target_kmh} +/- 1.5', abs(out['speed_mean_kmh'] - target_kmh) <= 1.5))
-                if 'articulation_deg' in d and 'coupled' in d and np.nanmax(d['coupled']) > 0.5:
-                    a = d['articulation_deg'][m]
-                    out['articulation_deg'] = {'mean': float(np.nanmean(a)), 'std': float(np.nanstd(a)), 'max_abs': float(np.nanmax(np.abs(a)))}
-                    fw = d['fifth_wheel_err_mm']
-                    out['fifth_wheel_err_mm_max'] = float(np.nanmax(np.abs(fw)))
-                    checks.append(('fifth_wheel_err_mm_max', out['fifth_wheel_err_mm_max'], f'<= {FW_ERR_LIMIT}', out['fifth_wheel_err_mm_max'] <= FW_ERR_LIMIT))
+                coupled = d.get('coupled')
+                coupling_required = name in CIRCLE_COMBINATION_RUNS
+                if coupling_required:
+                    steady_samples = int(m.sum())
+                    confirmed = int(np.count_nonzero(coupled[m] == 1)) if coupled is not None else 0
+                    check_fifth_wheel = confirmed == steady_samples
+                    checks.append(('coupling_confirmed', confirmed, f'== {steady_samples} steady samples (coupled=1)',
+                                   check_fifth_wheel))
+                else:
+                    check_fifth_wheel = 'articulation_deg' in d and coupled is not None and np.any(coupled > 0.5)
+                if check_fifth_wheel:
+                    if 'articulation_deg' in d:
+                        a = d['articulation_deg'][m]
+                        a = a[np.isfinite(a)]
+                        if a.size:
+                            out['articulation_deg'] = {
+                                'mean': float(np.mean(a)), 'std': float(np.std(a)), 'max_abs': float(np.max(np.abs(a))),
+                            }
+                    fw = d.get('fifth_wheel_err_mm')
+                    fw_max = float(np.max(np.abs(fw))) if fw is not None and np.isfinite(fw).all() else None
+                    out['fifth_wheel_err_mm_max'] = fw_max
+                    checks.append(('fifth_wheel_err_mm_max', fw_max, f'<= {FW_ERR_LIMIT}', fw_max is not None and fw_max <= FW_ERR_LIMIT))
             else:
                 checks.append(('steady_window', int(m.sum()), '> 100 samples', False))
         else:
