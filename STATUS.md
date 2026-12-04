@@ -2468,3 +2468,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź i bazę 3b88f46d9, zasady repozytorium, HANDOVER, ADR 0175 oraz raporty rundy 21 i B-062. B-409 pozostaje otwarte: `lamp_checks` używa jednej skrajnej współrzędnej dla obu stron.
 - Następny krok. Odtworzyć trzy warianty audytu przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b409-s25/proba-lamp.py przed`.
+
+- Krok 2. Na kopiach zrzutu przesunięcie lewej lub prawej lampy dało rzeczywiste 315 mm po tej stronie, ale oba audyty zgłosiły błędnie 115 mm i kod 0. Zrzut bazowy naczepy 101/101, zestaw 171/171.
+- Następny krok. Rozdzielić pomiary w `tools/blender/truck/regs_check.py` i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b409-s25/proba-lamp.py po`.
