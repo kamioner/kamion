@@ -1,6 +1,10 @@
 """Compare before/after visual-qa PNGs from the ADR 0341 cab control cameras.
 
 uv run --no-project --with numpy --with pillow python tools/rendering/windscreen_measure.py <before_dir> <after_dir> <out_dir>
+For acceptance, append --tier High --lighting clear overcast --cameras cab-driver cab-dash.
+With these options every selected weather must have both PNGs for every selected
+camera. Without the options, the tool discovers available pairs, including a
+single pair stored under matching <Tier>-<lighting> directories.
 Each dir holds <Tier>-<lighting>/<camera>.png. A pair must have identical
 dimensions, camera pose and framing. Supported frame aspects are exactly
 13:6 (e.g. 2340x1080) and 16:9 (e.g. 1920x1080 or 960x540), with height
@@ -66,28 +70,36 @@ def png_size(path):
         raise ValueError(f"{path}: cannot read PNG ({error})") from error
 
 
-def validated_pairs(before, after):
-    cases = {path.name for root in (before, after) for path in root.iterdir() if path.is_dir()}
+def validated_pairs(before, after, *, expected_cases=None, cameras=REGIONS):
+    discover = expected_cases is None
+    cases = (
+        {path.name for root in (before, after) for path in root.iterdir() if path.is_dir()}
+        if discover else expected_cases
+    )
     pairs = []
+    missing = []
     for case in sorted(cases):
-        for cam in REGIONS:
+        for cam in cameras:
             pb, pa = (root / case / f"{cam}.png" for root in (before, after))
-            if not (pb.exists() or pa.exists()):
+            if discover and not (pb.exists() or pa.exists()):
                 continue
-            for path in (pb, pa):
+            for side, path in (("before", pb), ("after", pa)):
                 if not path.is_file():
-                    raise ValueError(f"{case}/{cam}: missing paired PNG: {path}")
-            bw, bh = png_size(pb)
-            aw, ah = png_size(pa)
-            if (bw, bh) != (aw, ah):
-                raise ValueError(f"{case}/{cam}: size mismatch (before {bw}x{bh}, after {aw}x{ah})")
-            if bw * 6 != bh * 13 and bw * 9 != bh * 16:
-                raise ValueError(f"{case}/{cam}: unsupported aspect ratio ({bw}x{bh}); expected 13:6 or 16:9")
-            if bh < 10:
-                raise ValueError(f"{case}/{cam}: image too small ({bw}x{bh}); expected height >= 10 px")
+                    missing.append(f"{case}/{cam}: missing paired PNG ({side}): {path}")
             pairs.append((case, cam, pb, pa))
+    if missing:
+        raise ValueError("\n".join(missing))
     if not pairs:
         raise ValueError(f"no cab-driver or cab-dash PNG pairs in {before} and {after}")
+    for case, cam, pb, pa in pairs:
+        bw, bh = png_size(pb)
+        aw, ah = png_size(pa)
+        if (bw, bh) != (aw, ah):
+            raise ValueError(f"{case}/{cam}: size mismatch (before {bw}x{bh}, after {aw}x{ah})")
+        if bw * 6 != bh * 13 and bw * 9 != bh * 16:
+            raise ValueError(f"{case}/{cam}: unsupported aspect ratio ({bw}x{bh}); expected 13:6 or 16:9")
+        if bh < 10:
+            raise ValueError(f"{case}/{cam}: image too small ({bw}x{bh}); expected height >= 10 px")
     return pairs
 
 
@@ -96,9 +108,20 @@ def main():
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--tier", choices=("Low", "Medium", "High", "Ultra"),
+                        help="quality tier for acceptance")
+    parser.add_argument("--lighting", nargs="+", choices=("clear", "overcast", "lowsun", "dusk", "night"),
+                        help="required lighting presets for acceptance")
+    parser.add_argument("--cameras", nargs="+", choices=tuple(REGIONS),
+                        help="required cameras for every selected lighting preset")
     args = parser.parse_args()
+    acceptance = (args.tier, args.lighting, args.cameras)
+    if any(acceptance) and not all(acceptance):
+        parser.error("acceptance requires --tier, --lighting and --cameras together")
+    expected_cases = {f"{args.tier}-{light}" for light in args.lighting} if args.lighting else None
+    cameras = tuple(cam for cam in REGIONS if args.cameras is None or cam in args.cameras)
     try:
-        pairs = validated_pairs(args.before, args.after)
+        pairs = validated_pairs(args.before, args.after, expected_cases=expected_cases, cameras=cameras)
     except (OSError, ValueError) as error:
         parser.error(str(error))
 
