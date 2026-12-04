@@ -2194,3 +2194,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Partia 3: po pierwszych próbach dołączono CargoPreset do NavRunner i zachowano odczyt złożonego JSON w atrapie ControlsRunner. Następny krok: `dotnet test tools/controls-runner/Tests/ControlsTests.csproj`.
 
 - Partia 3: PhysicsRunner 406/406, w GIS ukierunkowanym 481 PASS i 1 znane niepowodzenie odczytu metadanych NMT. Następny krok: `pwsh -NoProfile -File artifacts/codex-post12-integ3-s25/testy.ps1 -Powtorka`.
+
+- Partia 3: po powtórkach NavRunner 209/209, ControlsRunner 26/26, audio 119/119, Blender kabina 9/9. Następny krok: `pwsh -NoProfile -File artifacts/codex-post12-integ3-s25/testy.ps1 -SzerokiGis`.

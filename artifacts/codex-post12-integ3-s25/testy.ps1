@@ -30,9 +30,11 @@ function Invoke-Audio([string]$name = 'audio') {
     }
 }
 if ($Powtorka) {
-    Invoke-Audio 'audio-po'
+    Invoke-Audio 'audio-koncowe'
     Invoke-Check 'controls-runner-po' { dotnet test tools/controls-runner/Tests/ControlsTests.csproj @restore }
     Invoke-Check 'nav-runner-po' { dotnet test tools/nav-runner/NavRunner.sln @restore }
+    Invoke-Check 'test-agent-worktree' { pwsh -NoProfile -File tests/scripts/test-agent-worktree.ps1 -Local }
+    Invoke-Check 'b177-mirrors' { pwsh -NoProfile -File (Join-Path $root 'b177-proba/odbior.ps1') -Base b96fcfbfe }
     exit
 }
 Invoke-Check 'dist' { cmd /c $wg -m pytest -q -ra --tb=short tests/dist }

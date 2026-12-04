@@ -12,7 +12,28 @@ Gałąź `codex-post12-integ3-s25` startowała z `5a5577bb9` (partia 2). Najpier
 
 ## Testy offline
 
-Zakończono dystrybucję Windows **147/147** (partia 2: 131/131) i cztery bramki budżetowe GIS **77/77** (partia 2: 77/77). Pozostałe przebiegi w toku. [Dystrybucja](dist.log) · [Bramki](gis-budzet.log)
+| Próba | Partia 2 | Partia 3 |
+| --- | ---: | ---: |
+| Cztery bramki budżetowe GIS | 77/77 | **77/77** |
+| Dystrybucja Windows | 131/131 | **147/147** |
+| PhysicsRunner | 375/375 | **406/406** |
+| NavRunner | 182/182 | **209/209** |
+| ControlsRunner | 16/16 | **26/26** |
+| HUD | 15/15 | **20/20** |
+| Recorder .NET | 12/12 | **13/13** |
+| GPU A/B pytest | 22/22 | **22/22** |
+| Wydajność PC pytest | — | **106/106** |
+| Blender, walidator kabiny | — | **9/9** |
+
+[Dystrybucja](dist.log) · [Bramki](gis-budzet.log) · [Fizyka](physics-runner.log) · [Nawigacja](nav-runner-po.log) · [Sterowanie](controls-runner-po.log) · [Recorder](recorder-runner.log) · [PC](pcperf.log) · [Blender](blender-kabina.log)
+
+- GIS z partii 2: 166 zaliczeń i 1 pominięcie. Próby zmian partii 3: 481 zaliczeń i 1 znane niepowodzenie `test_terrain_fallback_supplies_only_missing_nodes`. Test oczekuje metadanych NMT bez `margin_samples`, które zwraca dotychczasowy generator. Worldgen i B-186 37/37, doctor offline 6/6. [GIS z partii 2](gis-zmiany.log) · [GIS z partii 3](gis-partia3.log) · [Worldgen](worldgen-offline.log)
+- About 30/30, Loop 30/30, Settings 33/33, Spawn 53/53, PC Settings 4/4, streaming 6/6, LampCheck 190/190, rebinding 9/9, monity 2/2 i culling bez błędów. Plan B-092, plan GPU A/B i próby skryptów telefonu zakończone. Blender 4.2.16 odtworzył B-141, maksymalny błąd końcówki w próbie 64,86 → 13,04 mm lewa i 14,65 → 6,06 mm prawa. [Rebinding](rebinding.log) · [Wycieraczki Blender](blender-b141.log) · [Kody wyjścia](exit-codes.txt)
+- Pierwsze próby sterowania i nawigacji ujawniły brak odczytu złożonego JSON w atrapie i brak `CargoPreset` w projekcie testowym. Po przywróceniu tych elementów oba runnery przechodzą.
+
+- Audio po dołączeniu lokalnych zależności z cache **119/119**. Początkowa kolekcja zatrzymała się na brakujących modułach. Powtórka B-177 odtwarza 0/96 rozbieżności postoju i masek lustra po zmianie. Zaliczono także test izolowanej atrapy worktree i próbę czasu cyklu wycieraczek. [Audio](audio-koncowe.log) · [Lusterka](b177-mirrors.log) · [Worktree](test-agent-worktree.log)
+
+Pełny GIS w toku.
 
 ## Liczby i PNG przed i po
 
