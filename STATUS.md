@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-289 otwarte w kodzie i raportach. `clip_audit` zamienia znacznik −99 na puste `lufs_i` dopiero po obliczeniu różnicy i flagi. Potwierdzono kontekst ADR 0007, 0232, 0286 i 0328.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/audio/tests/test_clip_audit.py` po dodaniu prób PCM i udostępnieniu zależności audio.
+
+## codex-b289-s25 · odtworzenie PCM
+
+- Próba CLI w PCM16 mono i stereo potwierdziła 4 błędy: cisza uzyskuje `below_gate`, a cisza i ton pod bramką dostają `delta_lu=-83` i `lufs_low`. Cztery mierzalne próby przeszły. `soundfile` dołączono z lokalnego katalogu pakietów, bez venv.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/audio/tests/test_clip_audit.py` po naprawie klasyfikacji.
