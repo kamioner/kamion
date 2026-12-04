@@ -2547,3 +2547,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b419-s25 — rozpoznanie
 - Baza `77389938e`. Raport rundy 24, HANDOVER, ADR 0333 i kod potwierdzają otwarte B-419.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b419-s25/proba.py przed`.
+
+- Przed zmianą oba formaty zwracają kod 0 i 0 klatek dla odwróconych granic i pustego okna. Próby kontrolne zwracają po 2 czyste skoki oraz kod 0 dla jednej szybkiej klatki.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py`.
