@@ -10,6 +10,58 @@ from PIL import Image, ImageDraw
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "runoff_ab.py"
 
 
+def test_runoff_top_share_is_invariant_when_disjoint_streaks_share_columns(tmp_path):
+    on, off = tmp_path / "on", tmp_path / "off"
+    on.mkdir()
+    off.mkdir()
+    base = Image.new("RGB", (48, 36), (140, 140, 140))
+    for camera, lower_x in [("offset", 29), ("aligned", 12)]:
+        base.save(off / f"{camera}.png")
+        frame = base.copy()
+        draw = ImageDraw.Draw(frame)
+        draw.rectangle((12, 6, 14, 7), fill=(120, 120, 120))
+        draw.rectangle((lower_x, 20, lower_x + 2, 25), fill=(120, 120, 120))
+        frame.save(on / f"{camera}.png")
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off)],
+        capture_output=True, text=True, check=True,
+    )
+    expected = {"px_ge3": 24, "p99_dark": 20.0, "vert_ratio": 1.33, "top_share": 0.50}
+    assert result.stderr == ""
+    assert [line.split(" ", 1)[0] for line in result.stdout.splitlines()] == ["aligned", "offset"]
+    for line in result.stdout.splitlines():
+        assert json.loads(line.split(" ", 1)[1]) == expected
+
+
+@pytest.mark.parametrize(
+    ("darkening", "expected_top_share"),
+    [
+        ([3, 9, 18], 0.40),
+        ([3, 9, 18, 2, 6], 0.50),
+    ],
+    ids=["odd-length-includes-middle", "subthreshold-gap-isolates-single-pixel"],
+)
+def test_runoff_top_share_weights_each_run_by_darkening(tmp_path, darkening, expected_top_share):
+    on, off = tmp_path / "on", tmp_path / "off"
+    on.mkdir()
+    off.mkdir()
+    base = Image.new("L", (3, len(darkening)), 140)
+    base.save(off / "probe.png")
+    for y, level in enumerate(darkening):
+        base.putpixel((1, y), 140 - level)
+    base.save(on / "probe.png")
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off), "probe"],
+        capture_output=True, text=True, check=True,
+    )
+    assert result.stderr == ""
+    metrics = json.loads(result.stdout.split(" ", 1)[1])
+    assert metrics["px_ge3"] == sum(level >= 3 for level in darkening)
+    assert metrics["top_share"] == expected_top_share
+
+
 @pytest.mark.parametrize("explicit", [True, False], ids=["explicit", "auto"])
 def test_runoff_cli_reports_missing_sides_and_keeps_valid_metrics(tmp_path, explicit):
     on, off = tmp_path / "on", tmp_path / "off"

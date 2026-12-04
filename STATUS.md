@@ -2791,3 +2791,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b448-s25 — górna połowa rozłącznych zacieków
 - Runda 33 i historia kodu potwierdzają otwarte B-448. B-394 i B-429 obejmują wymiary i kompletność par. W obecnym kodzie środek obejmuje całą kolumnę.
 - Następny krok po dodaniu próby regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
+
+- Próba przed zmianą: 4 zaliczone, 2 niepowodzenia. Wyrównanie smug daje 0,25 zamiast 0,50, a przerwa poniżej progu daje 0,83 zamiast 0,50. Pojedynczy nieparzysty odcinek już obejmuje środek.
+- Następny krok po wdrożeniu podziału: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
