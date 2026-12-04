@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-291 pozostaje otwarte: raport rundy 13 i kod ADR 0061 potwierdzają test środka wielokąta. Zidentyfikowano istniejący wyjątek dla obiektów WHEEL_/STEER_.
 - Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/exterior/check_export.py`.
+
+## codex-b291-s25 · punkt odniesienia
+
+- Blender 4.2.16: walidator bazowy zwrócił PASS dla 107193 / 43000 / 17787 trójkątów LOD0–2. Log w artifacts/codex-b291-s25.
+- Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/exterior/check_export.py` po wdrożeniu pola przecięcia.
