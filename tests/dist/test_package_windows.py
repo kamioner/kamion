@@ -264,6 +264,47 @@ def test_dry_run_writes_nothing(tmp_path):
     assert not out.exists()
 
 
+@pytest.mark.parametrize(("metadata", "field"), [
+    ([], "object"),
+    (None, "object"),
+    ({"sha": 123}, "sha"),
+    ({"sha": False}, "sha"),
+    ({"version": ["0.1.0"]}, "version"),
+    ({"version": None}, "version"),
+])
+@pytest.mark.parametrize("mode", [[], ["--dry-run"]], ids=["package", "dry-run"])
+def test_build_json_rejects_wrong_types(tmp_path, capsys, metadata, field, mode):
+    b = make_build(tmp_path)
+    (b / "build.json").write_text(json.dumps(metadata), encoding="utf-8-sig")
+    out = tmp_path / "dist"
+
+    assert pw.main([str(b), "--out-dir", str(out), *mode]) == 2
+    result = capsys.readouterr()
+    assert result.out == ""
+    assert "build.json" in result.err and field in result.err
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("has_metadata", [True, False], ids=["object", "missing"])
+def test_build_json_identity_and_folder_fallback(tmp_path, capsys, has_metadata):
+    b = make_build(tmp_path, build_json={"version": "0.2.0", "sha": "abcdef1"})
+    if not has_metadata:
+        (b / "build.json").unlink()
+    out = tmp_path / "dist"
+    expected = f"kamion-0.2.0-abcdef1-regions-{content(b)}-win64" if has_metadata else zname(b)
+
+    assert pw.main([str(b), "--out-dir", str(out), "--dry-run"]) == 0
+    result = capsys.readouterr()
+    assert f"package  {expected}.zip" in result.out
+    assert result.err == ""
+    assert not out.exists()
+
+    assert pw.main([str(b), "--out-dir", str(out)]) == 0
+    assert {p.name for p in out.iterdir()} == {
+        f"{expected}.zip", f"{expected}.zip.sha256", f"{expected}.json",
+    }
+
+
 def test_notices_from_attributions(tmp_path):
     res = tmp_path / "Resources"
     (res / "About").mkdir(parents=True)
