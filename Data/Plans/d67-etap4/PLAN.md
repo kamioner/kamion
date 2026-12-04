@@ -16,7 +16,28 @@ Pomiar szwów offline z PBF 08.11.2026 i grafu kotwicy:
 
 ## Dane do pozyskania
 
-[Arkusze 1:5000](arkusze.csv) obejmują rdzeń i margines 32 m (WORKING_VALUE). Lokalnie dostępne są wszystkie 18 godeł każdego produktu. Ze skorowidza GUGiK pobrano 14 arkuszy NMT 1 m PL-EVRF2007-NH z 2025 r. i 14 arkuszy ortofoto RGB 0,25 m z 2024 r. Zasięgi rastrów pokrywają 100% bbox każdego z ośmiu kafli. Wybrać zgodne roczniki po obu stronach szwu. [Pokrycie](pokrycie.csv) mierzy zasięg plików, a maski NoData wymagają kontroli. Wszystkie potrzebne paczki BDOT10k, LoD1 2024 i LoD2 2017 dla rdzeni i dalszego otoczenia (2002, 2061) są lokalnie. [Inwentarz paczek](paczki-powiatowe.csv)
+[Arkusze 1:5000](arkusze.csv) obejmują rdzeń i margines 32 m (WORKING_VALUE). [Przypięty cache](cache.csv) zawiera 18 arkuszy NMT 1 m PL-EVRF2007-NH z 2025 r. i 18 arkuszy ortofoto RGB 0,25 m GUGiK. W ORTO 17 arkuszy jest z 2024 r., a arkusz `N-34-107-A-d-4-3` z 2022 r. [Pokrycie bbox](pokrycie.csv) wynosi 100% dla każdego z ośmiu kafli. Wszystkie potrzebne paczki BDOT10k, LoD1 2024 i LoD2 2017 dla rdzeni i dalszego otoczenia (2002, 2061) są lokalnie. [Inwentarz paczek](paczki-powiatowe.csv)
+
+### Granice roczników ORTO · B-208
+
+Zweryfikowano SHA-256 18 GeoTIFF-ów i lokalnego PBF. Maski RGB deklarują `all_valid` na pełnym prostokącie obrazu. Po złożeniu masek pas ±300 m (WORKING_VALUE) wokół badanych osi, ograniczony do rdzeni fali i Wygody, ma **0 m² NoData**. Na osiach strefa obu roczników ma długość ok. 194 m od strony Wygody i 161 m od strony Supraśla. Odcinek z wyłącznym pokryciem 2022 ma 803,20 m do Supraśla i 808,17 m do Wygody. [Przedziały osi i oba brzegi nakładki](orto-roczniki-osie.csv)
+
+Oś wyjazdowa to pilot `676_suprasl` od punktu (780881,2; 597140,5). Oś powrotna jest złożona z połączonych jednokierunkowych ways PBF od węzła 5693593652 do węzła 11880926658 na Wygodzie. Obejmuje całą strefę mieszaną. Kilometraż biegnie od początku każdej z tych osi w kierunku jazdy. Rastry pochodzą z GUGiK (geoportal.gov.pl), a geometria dróg z © OpenStreetMap contributors, ODbL 1.0.
+
+W strefie pokrytej podwójnie `build_ortho` wybiera pierwszy dostępny arkusz według posortowanych pełnych ścieżek. W kaflach 01/02 katalog `gugik-orto-2022-…` jest pierwszy. Przy tej kolejności **P04 i P05** to dwa przejścia źródła na osiach fali, oba w `dw676-suprasl-02`. P01 i P08 pokazują brzeg arkusza na Wygodzie, gdzie osobny manifest zawiera wyłącznie ORTO 2022 i utrzymuje rocznik po obu stronach tego brzegu. Przy odbiorze fali obejrzeć także przejście Wygoda→01 w obu kierunkach w punktach z [szwy.csv](szwy.csv). P02, P03, P06 i P07 dotyczą wariantu z pierwszeństwem 2024.
+
+| Przekrój | Kierunek | way OSM | Pierwszeństwo | Środek E, N [m, EPSG:2180] |
+|---|---|---:|---:|---|
+| P01 | Supraśl | 1225165147 | 2022 | 780990,16 · 597232,50 |
+| P02 | Supraśl | 1216802048 | 2024 | 781133,59 · 597355,50 |
+| P03 | Supraśl | 513377584 | 2024 | 781737,25 · 597850,25 |
+| **P04** | Supraśl | 513377584 | 2022 | 781874,25 · 597934,53 |
+| **P05** | Wygoda | 513377581 | 2022 | 781874,25 · 597946,87 |
+| P06 | Wygoda | 513377581 | 2024 | 781737,25 · 597862,52 |
+| P07 | Wygoda | 1328547584 | 2024 | 781117,35 · 597355,50 |
+| P08 | Wygoda | 249686131 | 2022 | 780971,92 · 597232,50 |
+
+Przy każdym P01–P08 zaplanowano przekrój ±15 m, kadr z kabiny 35 m przed przecięciem i kadr pionowo w dół na jego środek. Pozycje i końce przekrojów są w `artifacts/codex-b208-s25/pomiar.json`. Odległości kamer i wysokości 2,5 m nad jezdnią oraz 60 m nad punktem w kadrze z góry to WORKING_VALUE. Dla P04, P05 i szwu Wygoda→01 w High clear i overcast porównać obie jezdnie i sprawdzić ciągłość asfaltu, oznakowania, pobocza i zieleni. Różnicę barwy widoczną w referencji zestawić z granicą maski przed korektą materiałów. Kafle do kontroli podczas przejazdu to `bialystok-wygoda`, `dw676-suprasl-01` i `dw676-suprasl-02`. Audyt nie wymaga odświeżenia produktów. Przy zmianie przypięcia arkusza `N-34-107-A-d-4-3` w fali przeliczyć 01 i 02, a Wygodę tylko przy zmianie jej osobnego manifestu.
 
 ## Zlecenia i odbiór
 
