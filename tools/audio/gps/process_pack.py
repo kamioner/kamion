@@ -15,8 +15,10 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import shutil
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import soundfile as sf
@@ -112,14 +114,7 @@ def sha256(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--raw", default=str(MAIN_RAW))
-    ap.add_argument("--demo")
-    ap.add_argument("--only", type=int, nargs="*", help="process only these blocks and merge them into the existing manifest")
-    a = ap.parse_args()
-    raw = Path(a.raw)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+def stage_clips(raw: Path, only: list[int] | None, staging: Path) -> tuple[list[dict], list[str]]:
     cache: dict[str, tuple[np.ndarray, list]] = {}
 
     def segments(fname: str):
@@ -130,7 +125,7 @@ def main() -> int:
 
     clips, errors = [], []
     for b in sorted(PACK):
-        if a.only and b not in a.only:
+        if only and b not in only:
             continue
         if b in TAKES:
             fname, gen = TAKES[b]
@@ -157,13 +152,15 @@ def main() -> int:
             rate = syllables(text) / speech_s
             if rate > MAX_SYL_PER_S:
                 errors.append(f"{k}: {rate:.1f} syl/s > {MAX_SYL_PER_S} (swallowed words?) '{text}'")
+                continue
             lufs = integrated_lufs(y, SR)
             gain_db = TARGET_LUFS - lufs
             y = y * 10 ** (gain_db / 20)
             y, gr_db = limit(y, PEAK_CEIL_DBFS)
             if gr_db > MAX_LIMIT_DB:
                 errors.append(f"{k}: limiter {gr_db:.1f} dB > {MAX_LIMIT_DB}")
-            out = OUT_DIR / f"{k}.wav"
+                continue
+            out = staging / f"{k}.wav"
             sf.write(out, y, SR, subtype="PCM_16")
             clips.append({
                 "key": k, "block": b, "index": idx, "text": text, "file": f"Gps/{k}.wav", "sha256": sha256(out),
@@ -172,19 +169,77 @@ def main() -> int:
                 "syllables_per_s": round(rate, 2), "source_take": src, "source_segment": si,
                 "elevenlabs_generation_id": sgen,
             })
-    if errors:
-        print("ERRORS:\n  " + "\n  ".join(errors))
-    if a.only:
+    return clips, errors
+
+
+def publish_bank(staging: Path, clips: list[dict], only: list[int] | None) -> int:
+    # Keep the partial manifest merge and the file replacements under the same lock.
+    lock = MANIFEST.parent / ".gps-pack-publishing"
+    lock.mkdir()
+    try:
+        return replace_bank_files(staging, clips, only)
+    finally:
+        lock.rmdir()
+
+
+def replace_bank_files(staging: Path, clips: list[dict], only: list[int] | None) -> int:
+    wav_names = [f"{c['key']}.wav" for c in clips]
+    if only:
         old = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        keep = [c for c in old["clips"] if c["block"] not in a.only]
+        keep = [c for c in old["clips"] if c["block"] not in only]
         clips = sorted(keep + clips, key=lambda c: (c["block"], c["index"]))
     manifest = {
         "generator": "tools/audio/gps/process_pack.py (ADR 0328)", "pack": "docs/owner/ELEVENLABS-GPS-VOICE.md",
         "voice": VOICE, "target_lufs": TARGET_LUFS, "peak_ceiling_dbfs": PEAK_CEIL_DBFS, "sample_rate": SR,
         "processed": dt.date.today().isoformat(), "clip_count": len(clips), "clips": clips,
     }
-    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(clips)} clips -> {OUT_DIR}; manifest {MANIFEST}")
+    staged_manifest = staging / MANIFEST.name
+    staged_manifest.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    # Back up only the files being replaced, then publish the manifest last.
+    pairs = [(staging / name, OUT_DIR / name) for name in wav_names]
+    pairs.append((staged_manifest, MANIFEST))
+    backups = staging / "previous"
+    backups.mkdir()
+    for source, target in pairs:
+        if target.exists():
+            shutil.copy2(target, backups / source.name)
+    replaced = []
+    try:
+        for source, target in pairs:
+            source.replace(target)
+            replaced.append((source, target))
+    except OSError:
+        for source, target in reversed(replaced):
+            backup = backups / source.name
+            if backup.exists():
+                backup.replace(target)
+            else:
+                target.unlink()
+        raise
+    return len(clips)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw", default=str(MAIN_RAW))
+    ap.add_argument("--demo")
+    ap.add_argument("--only", type=int, nargs="*", help="process only these blocks and merge them into the existing manifest")
+    a = ap.parse_args()
+    try:
+        MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(prefix=".gps-pack-", dir=MANIFEST.parent) as tmp:
+            staging = Path(tmp)
+            clips, errors = stage_clips(Path(a.raw), a.only, staging)
+            if errors:
+                print("ERRORS:\n  " + "\n  ".join(errors))
+                return 1
+            clip_count = publish_bank(staging, clips, a.only)
+    except OSError as exc:
+        print(f"GPS bank: {exc}", file=sys.stderr)
+        return 1
+
+    print(f"{clip_count} clips -> {OUT_DIR}; manifest {MANIFEST}")
     if a.demo:
         d = Path(a.demo)
         d.mkdir(parents=True, exist_ok=True)
@@ -197,7 +252,7 @@ def main() -> int:
             sf.write(d / f"{name}.wav", np.concatenate([np.zeros(int(0.2 * SR))] + parts[:-1] + [np.zeros(int(0.3 * SR))]),
                      SR, subtype="PCM_16")
         print(f"{len(DEMOS)} demo sentences -> {d}")
-    return 1 if errors else 0
+    return 0
 
 
 if __name__ == "__main__":

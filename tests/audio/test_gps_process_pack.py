@@ -1,6 +1,7 @@
 """Offline GPS bank publication tests using generated takes and an isolated bank."""
 import json
 import sys
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -83,3 +84,51 @@ def test_rejected_take_keeps_bank_and_retry_publishes(bank, selection, bad_take,
     assert after["Gps/GPS_B01_01.wav.meta"] == before["Gps/GPS_B01_01.wav.meta"]
     assert after["gps_manifest.json"] != before["gps_manifest.json"]
     assert snapshot(demo) != demo_before
+
+
+def test_publish_error_restores_existing_files_and_removes_new_ones(bank, monkeypatch, capsys):
+    directory, raw, demo, run = bank
+    gps.PACK[1].append((2, "W lewo."))
+    write_take(raw / "b1.wav", (480, 1), (500, 1))
+    before = snapshot(directory)
+    demo_before = snapshot(demo)
+    replace = Path.replace
+
+    def fail_manifest_replace(source, target):
+        if target == gps.MANIFEST:
+            raise PermissionError("test: manifest locked")
+        return replace(source, target)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "replace", fail_manifest_replace)
+        assert run("--only", "1") == 1
+    assert "test: manifest locked" in capsys.readouterr().err
+    assert snapshot(directory) == before
+    assert snapshot(demo) == demo_before
+    assert sorted(p.name for p in directory.iterdir()) == ["Gps", "gps_manifest.json"]
+
+    assert run("--only", "1") == 0
+    clips = json.loads(gps.MANIFEST.read_text(encoding="utf-8"))["clips"]
+    assert len(clips) == 5
+    assert {c["file"]: c["sha256"] for c in clips} == {
+        p: digest for p, digest in snapshot(directory).items() if p.endswith(".wav")
+    }
+
+
+def test_active_publisher_blocks_second_publish(bank, capsys):
+    directory, raw, demo, run = bank
+    write_take(raw / "b1.wav", (480, 1))
+    lock = directory / ".gps-pack-publishing"
+    lock.mkdir()
+    before = snapshot(directory)
+    demo_before = snapshot(demo)
+
+    assert run("--only", "1") == 1
+    assert lock.is_dir()
+    assert ".gps-pack-publishing" in capsys.readouterr().err
+    assert snapshot(directory) == before
+    assert snapshot(demo) == demo_before
+
+    lock.rmdir()
+    assert run("--only", "1") == 0
+    assert snapshot(directory)["Gps/GPS_B01_01.wav"] != before["Gps/GPS_B01_01.wav"]

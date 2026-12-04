@@ -55,3 +55,16 @@ Narzędzie używa stałego wzmocnienia lub limitera z wyprzedzeniem 3 ms oraz po
 Celem dla GPS pozostaje −16 LUFS ±0,5 LU. Korekta zachowuje liczbę próbek i aktualizuje SHA-256,
 LUFS oraz szczyty zmienionych klipów w manifeście. Pola `gain_db` i `limiter_gr_db` opisują pierwotny etap
 `process_pack.py`.
+
+## Publikacja banku (B-302)
+
+`process_pack.py` przygotowuje WAV w tymczasowym katalogu obok manifestu. Pełny przebieg oraz
+`--only` publikują wynik dopiero po przejściu wszystkich kontroli wybranych partii. Błąd liczby segmentów,
+tempa lub redukcji limitera zwraca kod 1 i zachowuje opublikowane WAV, manifest oraz dema.
+`--only` scala aktualizację z bieżącym manifestem pod blokadą publikacji. Klipy zachowują stałe ścieżki
+dla importera, manifest jest podmieniany jako ostatni, a błąd podmiany przywraca wcześniej podmienione
+pliki z kopii. Dema powstają po publikacji banku.
+
+Import uruchamiaj po zakończeniu generatora. Po wymuszonym przerwaniu procesu w trakcie publikacji sprawdź
+SHA klipów względem manifestu i zachowaj katalog roboczy `.gps-pack-*` z kopiami w `previous/`.
+Pozostałą blokadę `.gps-pack-publishing` usuń po potwierdzeniu, że generator już nie działa.
