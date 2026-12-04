@@ -2443,3 +2443,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przechwytywanie zapisuje zegar procesu i dokładny czas pierwszej klatki w `capture-clock.json`. Remuks wybiera zegar z wejścia nagrania i kończy kodem 3 przed zapisem MP4, gdy nie ma poprawnego znacznika.
 - Następny krok. `pwsh -NoProfile -File artifacts/codex-b405-s25/proba-mux.ps1`, następnie cztery bramki budżetowe GIS, testy audio i `tools/perf`.
+
+- Krok 3. Próby remuksu i syntetycznego przechwytywania przeszły. Po utracie logu zachowany zegar dał −0,250 s i −21,1 dB, a bez zegara kod 3 zachował MP4 i `sync.json` według SHA-256. Obejrzano dwa PNG przebiegu. GIS 77/77, audio 258/258, `tools/perf` 92/92.
+- Następny krok. `Get-Content artifacts/codex-b405-s25/WYNIKI.md` po zapisaniu raportu, potem kopia dowodów do wspólnego katalogu artefaktów i weryfikacja SHA-256.

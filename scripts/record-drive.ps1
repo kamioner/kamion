@@ -295,11 +295,13 @@ foreach ($l in (Read-NewLog)) { if ($l -match '^\[RECORD\]|\[AUDIO-PC\] capture'
 # ---------------------------------------------------------------- sync
 $vStart = $null
 if (Test-Path -LiteralPath $ffLog) {
-    $m = Select-String -LiteralPath $ffLog -Pattern '^\s*Duration: N/A, start: (\d+\.\d+),' | Select-Object -First 1
-    if ($m) {
-        $value = [double]::Parse($m.Matches[0].Groups[1].Value, $ci)
-        if (Test-UnixTime $value) { $vStart = $value }
-    }
+    try {
+        $m = Select-String -LiteralPath $ffLog -Pattern '^\s*Duration: N/A, start: (\d+\.\d+),' | Select-Object -First 1
+        if ($m) {
+            $value = [double]::Parse($m.Matches[0].Groups[1].Value, $ci)
+            if (Test-UnixTime $value) { $vStart = $value }
+        }
+    } catch { Log "WARNING: could not read ffmpeg clock at ${ffLog}: $_" }
 }
 if ($MuxOnly -and (Test-Path -LiteralPath $captureClockPath)) {
     try { $captureClock = Get-Content -LiteralPath $captureClockPath -Raw | ConvertFrom-Json }
