@@ -2134,3 +2134,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Połączono dwa materiały B-244 z nachyleniem poprzecznym B-245 i warunkiem płaskiego terenu dla przeszkód.
 - Następny krok: git merge --no-ff --no-commit codex-b251-s25.
+
+## codex-tools-merge-s25 · codex-b251-s25
+
+- Zachowano kontrolę sceny B-251, pokrycia B-224 i kodu wyjścia B-284. Dodano próbę prawidłowej sceny z uciętym oknem.
+- Następny krok: git merge --no-ff --no-commit codex-b275-s25.
