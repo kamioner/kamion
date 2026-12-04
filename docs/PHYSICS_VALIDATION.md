@@ -304,7 +304,11 @@ Visual notes (not failures):
 - empty: wet stop without ABS; EBS-fault jackknife;
 - solo: dry stop; 0–80.
 
-Each file has 17 columns: speed, rpm, gear, accelerations, yaw, articulation, kingpin load, air pressures, retarder and engine-brake torque, two chamber pressures and two wheel loads. Sampling is 10 Hz, or 2 Hz for runs longer than 40 s; total 190 KB.
+The CSV schema requires 18 case-sensitive headers in both the fresh trace and the golden file:
+`t,speed_kmh,rpm,gear,a_long,a_lat,yaw_rate_dps,articulation_deg,kingpin_fz,air_front_bar,air_rear_bar,air_trailer_res_bar,retarder_torque,engine_brake_torque,front_L_p_bar,rear_L_p_bar,front_L_fz,rear_L_fz`.
+Input order may vary and extra unique headers are accepted. A missing required header or any duplicate header raises
+`InvalidDataException` with the affected file and the column name. Golden updates validate the fresh header before writing
+the target. Comparison evaluates 17 signal columns. Sampling is 10 Hz, or 2 Hz for runs longer than 40 s.
 
 Tolerances are in `tests/golden/tolerances.json` as per-column absolute + relative values. A column may have up to 3 % outlier samples. Test: `Stage2Tests.GoldenTelemetry_Matches`. After an intended physics change, run `--update-golden` and review the CSV diff in the PR.
 

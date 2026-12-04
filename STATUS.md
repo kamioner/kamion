@@ -2210,3 +2210,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - HANDOVER i raport rundy 14 dokumentują zgłoszenie. Kod bazowy przepuszcza brak `a_lat` w świeżym śladzie (17/17), brak we wzorcu (16/16) i duplikat (17/17).
 - Następny krok: dotnet run --project artifacts/codex-b294-s25/proba -c Release
+
+## codex-b294-s25 · walidacja nagłówka
+
+- Porównanie sprawdza oba CSV, zapis sprawdza świeży ślad. Kontrakt 18 nazw i 17 porównań jest w dokumentacji fizyki.
+- Następny krok: dotnet test tools/physics-runner -c Release --filter 'FullyQualifiedName~Golden'
