@@ -410,6 +410,19 @@ Po ponownym uruchomieniu gry na tym samym profilu Windows preferencje są odczyt
 
 Ostatni region w menu oraz zapisane cele GPS pomagają zacząć nową jazdę. Docelowy format zapisu pozycji opisuje [architektura gry, §2](../10_ARCHITEKTURA_I_DLC.md#2-zasady-architektury).
 
+#### Anulowanie celu GPS
+
+Tabela B-222 opisuje start na tym samym profilu Windows, w tym samym regionie, bez `-route_to`. Zakłada wcześniej zapisany cel i użycie przycisku **Wyczyść** albo **Wyczyść trasę** na pełnej mapie. Zwykłe zamknięcie obejmuje automatyczny zapis preferencji przy wyjściu z gry. Przy wymuszonym zakończeniu bez późniejszego zapisu wynik na dysku pozostaje `UNVERIFIED` w playerze Win64.
+
+| Aktywny cel | Co robi przycisk | Po zwykłym zamknięciu | Gdy proces zostanie przerwany przed zapisem danej zmiany |
+|---|---|---|---|
+| Lokalna pinezka | `ClearRoute` usuwa drogę i pinezkę, po czym wywołuje `DeleteKey` dla `nav.dest.<region>`. Udane planowanie wcześniej zapisało współrzędne przez `SaveDestination` i `Save`. | `nav.dest.<region>` jest usunięty. `nav.trip` zachowuje poprzednią wartość, więc streaming nadal może uruchomić zapamiętaną albo domyślną trasę. | Jeżeli usunięcie nie zostało utrwalone, `TryLoadDestination` może odczytać stare `x;y`. Lokalna pinezka może wrócić, jeśli przy starcie nie ruszy trasa międzykaflowa. |
+| Zwykła trasa międzykaflowa | `ClearRoute` najpierw wywołuje `EndTrip(true)`. Ta metoda ustawia `nav.trip` na `-` i wywołuje `Save`. Dopiero potem `ClearRoute` wywołuje `DeleteKey` dla `nav.dest.<region>`. | `ChooseTrip` odczytuje `-` i pomija automatyczny start trasy międzykaflowej. `nav.dest.<region>` jest usunięty. | Jeśli przerwanie nastąpi przed utrwaleniem `nav.trip=-`, może wrócić poprzednie ID. Po ukończeniu tego zapisu `ChooseTrip` odczyta `-`, lecz starsza pinezka bieżącego regionu może wrócić, jeśli jej usunięcie nie zostało utrwalone. |
+
+Każde późniejsze `PlayerPrefs.Save()` może utrwalić usunięcie lokalnego klucza. Czyszczenie dotyczy tylko klucza bieżącego regionu, więc wcześniej zapisana pinezka innego regionu może wrócić przy starcie w tamtym regionie. `-route_to` ma pierwszeństwo przed `nav.trip`, także przed `-`. Wybranie braku celu w selektorze tras wywołuje samo `EndTrip(true)`, więc omija usunięcie lokalnego klucza. Ścisła trasa przewozu zachowuje wcześniejszy wybór zwykłej trasy przez warunek `!m_Trip.Strict`.
+
+Źródła zachowania przycisku, zapisu i odczytu. [Pełna mapa i selektor](../../game/Assets/_Project/UI/Navigation/FullMapView.cs#L291) · [ClearRoute, SaveDestination i TryLoadDestination](../../game/Assets/_Project/UI/Navigation/NavigationService.cs#L432) · [EndTrip](../../game/Assets/_Project/UI/Navigation/NavigationService.cs#L515) · [AutoStartTrip](../../game/Assets/_Project/Gameplay/NavStreamFollower.cs#L129) · [ChooseTrip](../../game/Assets/_Project/Gameplay/NavStreamFollower.cs#L236) · [ADR 0302](../adr/0302-gps-trasa-przez-wiele-kafli.md#wybór-celu) · [Unity 6.3 DeleteKey](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/playerprefs/deletekey) · [Unity 6.3 Save](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/playerprefs/save).
+
 ---
 
 ## 6. Jak zgłosić błąd
