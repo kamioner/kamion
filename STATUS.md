@@ -2370,3 +2370,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Gotowy klucz SHA-256 HDR, wymiarów i argumentów konwersji. ImageMagick dostaje zweryfikowane bajty, a plik przejściowy jest publikowany po sprawdzeniu RGB. Trzy regresje z ImageMagick przeszły.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline zakończony. 125/125 testów, łącznie z czterema bramkami GIS. Sekwencja A/A/B/B: konwersje 1 → 2 i RGB B (4, 2, 1) → (1, 2, 4). Obejrzano PNG sondy i dwie archiwalne plansze High. Raport i dowody skopiowane do artifacts/codex-b367-s25 w katalogu głównym. Odbiór Unity po #12, 0 kafli.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b367-s25` i kontrola według WYNIKI.md.
