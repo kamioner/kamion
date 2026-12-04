@@ -2104,3 +2104,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - WYNIKI.md zawiera B-274–B-293 i TOP-20. Testy ukończone: GIS 77/77, PC 92/92, nawigacja 147/147, fizyka 360/360. Blender potwierdził luki B-290–B-292. Zweryfikowano kopię 17 plików dowodowych; SHA-256 WYNIKI.md: 5b6427d92a58f2949ffabf37798c1607eb529aa2fccadc77b0856fe71d33709b.
 - Następny krok dla lidera po #12. git log --first-parent --oneline 7cd23052c..codex-backlog-r13-s25 i przegląd tabel w artifacts/codex-backlog-r13-s25/WYNIKI.md. Kafle do odświeżenia: brak.
+
+## codex-b285-s25 · rozpoznanie
+
+- B-285 otwarte. Wrapper przyjmuje zajęty `-OutDir`, a dwa wywołania seryjne zakładają plik przechwytywania stdout w katalogu pomiaru przed startem.
+- Następny krok. Dodać próbę atrapową i uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist/test_pc_metrics_outdir.py` na obecnym kodzie.
