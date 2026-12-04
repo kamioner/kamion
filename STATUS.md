@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt rundy 12 odnotował 16 m² przy minimum 64 m². W `Chm.gaps` nadal jest tylko filtr powierzchni przed przecięciem. `HANDOVER.md` i raporty zawierają wdrożenie CHM, bez wcześniejszego odbioru B-258.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_forest_chm_0339.py -k gaps`
+
+## codex-b258-s25 · reprodukcja
+
+- Dwie nowe regresje odtwarzają błąd: pas 16 m² przechodzi próg 64 m², a po rozcięciu jednego obrysu wynik ma części 64, 32 i 32 m² oraz styki liniowe. Przed poprawką 2 niepowodzenia, 1 zaliczony test wyboru `-k gaps`.
+- Następny krok po wdrożeniu filtra. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_forest_chm_0339.py -k gaps`
