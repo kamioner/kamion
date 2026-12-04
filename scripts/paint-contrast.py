@@ -75,9 +75,9 @@ def main():
             img = m.with_name(m.name.replace("_mask.png", ".png"))
             key = img.stem.replace("-", "_")          # control camera and gate3 camera of the same id
             if img.exists() and key not in seen:
-                seen.add(key)
                 r = measure(img, m)
-                if r:
+                if r is not None:
+                    seen.add(key)
                     per[img.stem] = r
         if per:
             frames = per.values()

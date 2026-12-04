@@ -2628,3 +2628,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano regresje CLI dla maski 99×100 i dwóch poprawnych aliasów. Na bazie test wadliwej maski odtworzył pusty wynik, 3 pozostałe testy przeszły.
 - Następny krok: przenieść `seen.add(key)` po udanym pomiarze i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`.
+
+- Klucz aliasu jest zajmowany dopiero po uzyskaniu wyniku. Na identycznych wejściach z wadliwą maską odzyskano 1 kamerę, 650/1520 pikseli i kontrast 2,0. Dwie poprawne pary oraz odczyty czarnego asfaltu dały identyczne raporty jak baza. Obejrzano 2 plansze i 2 archiwalne kadry High.
+- Następny krok: sprawdzić wynik `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i opublikować WYNIKI.md.
