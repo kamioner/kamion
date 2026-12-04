@@ -2300,3 +2300,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/export-region-catalog.py tests/gis/test_region_catalog_0267.py docs/adr/0229-wybor-regionu-w-buildzie-i-menu.md`
 - Walidacja przed zapisem we wszystkich trybach. Test katalogu 17/17, sonda .NET 8/8. Oba konflikty kończą się kodem 1 i zachowują SHA w 6/6 prób.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Odbiór offline PASS. Testy katalogu i czterech budżetów GIS przed 81/81, po 94/94. Obejrzano PNG z prób CLI przed i po. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b349-s25`
