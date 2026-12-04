@@ -2023,3 +2023,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport rozlicza oba SHA dla każdego przechwycenia, pokazuje źródło rozbieżności w HTML i wstrzymuje trendy dla rundy mieszanej lub bez pełnych metadanych. Testy SBS 97/97, w tym przypadki między stanami, wewnątrz stanu i archiwalna ocena D51.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Następnie zapisać i obejrzeć PNG z raportu.
+
+## codex-b236-s25 · odbiór i przekazanie
+
+- B-236 PASS offline. Budżety GIS 77/77, SBS 97/97, obejrzano 5 PNG Clear/Overcast z raportu. Raport i dowody skopiowane do artifacts/codex-b236-s25 w katalogu kamion. Kafle do odświeżenia: brak. Odbiór Unity High po #12 pozostaje UNVERIFIED.
+- Następny krok lidera po publikacji #12. `git show f5fe07924`. Po integracji i rezerwacji slotu heavy: `pwsh scripts/sbs-gate3.ps1 -Tiers High -RenderOnly -SlotOwner b236-integracja -OutputRoot artifacts/sbs-b236-12`.
