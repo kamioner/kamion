@@ -2647,3 +2647,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-431–B-433, TOP-20 oraz proponowanym wierszem ODBIOR-12. Sprawdzono sumy 15 kopii i cele odsyłaczy w raporcie. Odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r28-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b432-s25 — pokrycie listy kadrów asfaltu
+- Sprawdzono HANDOVER, raporty i historię skryptu. Na bazie `d1a859ade` odtworzono brak `route-b`: kod 0, pusty stderr, `n=1`, RGB 80/80/80. Pełny zestaw daje `n=2`, RGB 110/110/110. Uszkodzony plik również daje kod 0 mimo ostrzeżenia.
+- Następny krok po wdrożeniu kontroli per katalog: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py`.
