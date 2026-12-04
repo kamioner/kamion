@@ -2749,3 +2749,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono trzy luki przez CLI. Cofnięcie licznika GC zmienia FAIL na PASS, zgubiona maska podnosi medianę kontrastu 2,5→3,0 przy kodzie 0, a 10 ms tonu zrywa raport GPS bez JSON.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_pc_metrics.py tests/scripts/test_paint_contrast.py tools/audio/tests/test_voice_qa.py` i obejrzenie czterech PNG.
+
+- Odbiór offline: 183/183 GIS, PC i oznakowanie oraz 5/5 audyt głosu w osobnym procesie. Obejrzano cztery PNG. WYNIKI.md zawiera B-443–B-445, TOP-20, wiersz ODBIOR-12 i procedurę Unity dla lidera.
+- Następny krok: `Copy-Item -Path 'artifacts/codex-backlog-r32-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r32-s25' -Recurse -Force` i porównać SHA-256 oraz odsyłacze.
