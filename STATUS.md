@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza 27b19e610. Runda 11 poz. 14 wymaga prób HSA 0 i lustrzanych spadków poprzecznych. Kod, HANDOVER i raporty nie wykazują wcześniejszego odbioru B-245. Zakres: wyłącznie runner .NET, fixtures i dowody offline.
 - Następny krok po dodaniu pola i telemetrii. dotnet test tools/physics-runner/Tests -c Release --filter FullyQualifiedName~HillStartCrossSlopeTests
+
+## codex-b245-s25 · fixture i telemetria
+
+- Przed zmianą: istniejący wariant 40 t 11/11, 0–15 km/h w 5,0582 s. Dodano spadek w osi X, trzy fixtures HSA i pomiar rzeczywistego zwolnienia. Skupiona próba .NET 9/9 (trzy fixtures i sześć kontroli jednostkowych).
+- Następny krok. dotnet test tools/physics-runner/Tests -c Release --no-build. Następnie dotnet run -c Release --project tools/physics-runner/Runner -- --only launch_6pct_cross_slope_zero --no-multi --out artifacts/codex-b245-s25/po/zero i warianty rise_right/rise_left.

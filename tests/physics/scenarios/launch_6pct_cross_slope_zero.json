@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "launch_6pct_cross_slope_zero",
+  "description": "B-245: WORKING_VALUE 40 t HSA launch on +6% longitudinal and 0% world-X grade; heading +Z, dry asphalt",
+  "spec": "docs/04 s6.2; docs/PHYSICS_VALIDATION.md §3 (B-245)",
+  "combination": "laden40",
+  "ground": {
+    "gradePercent": 6,
+    "crossGradePercent": 0,
+    "surface": "dry_asphalt"
+  },
+  "initial": {
+    "headingDeg": 0
+  },
+  "duration": 10,
+  "driver": {
+    "type": "timeline",
+    "keys": [
+      {
+        "t": 0,
+        "brake": 1
+      },
+      {
+        "t": 2,
+        "throttle": 1
+      }
+    ]
+  },
+  "checks": [
+    {
+      "metric": "launch_rollback_m",
+      "from": 2,
+      "to": 10,
+      "max": 0.05,
+      "status": "WORKING_VALUE",
+      "source": "5 cm compliance allowance from launch_6pct_uphill_comb; longitudinal plan-view displacement from brake release"
+    },
+    {
+      "metric": "hsa_release_time_s",
+      "from": 2,
+      "to": 4.02,
+      "min": 2.01,
+      "max": 4.02,
+      "status": "WORKING_VALUE",
+      "source": "Post-step active-to-inactive HSA with pedal released; 2 s hold limit and 10 ms telemetry step"
+    },
+    {
+      "metric": "hsa_release_speed_kmh",
+      "from": 2,
+      "to": 4.02,
+      "min": -0.5,
+      "max": 3.7,
+      "status": "WORKING_VALUE",
+      "source": "Signed forward speed; modest reverse-speed allowance and 1 m/s moving release plus one step"
+    },
+    {
+      "metric": "hsa_release_left_kn",
+      "from": 2,
+      "to": 4.02,
+      "min": 1,
+      "status": "WORKING_VALUE",
+      "source": "Loaded wheel contact on the left of the combination at HSA release"
+    },
+    {
+      "metric": "hsa_release_right_kn",
+      "from": 2,
+      "to": 4.02,
+      "min": 1,
+      "status": "WORKING_VALUE",
+      "source": "Loaded wheel contact on the right of the combination at HSA release"
+    },
+    {
+      "metric": "hsa_release_left_minus_right_kn",
+      "from": 2,
+      "to": 4.02,
+      "min": -1,
+      "max": 1,
+      "status": "WORKING_VALUE",
+      "source": "Symmetric baseline within 1 kN"
+    },
+    {
+      "metric": "min_speed_kmh",
+      "from": 8,
+      "to": 10,
+      "min": 10,
+      "status": "WORKING_VALUE",
+      "source": "Positive climb after the transition; 10 km/h as in launch_6pct_uphill_comb"
+    },
+    {
+      "metric": "stalled",
+      "from": 0,
+      "to": 10,
+      "max": 0,
+      "status": "WORKING_VALUE",
+      "source": "Engine must not stall"
+    }
+  ]
+}

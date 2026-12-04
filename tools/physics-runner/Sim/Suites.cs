@@ -120,6 +120,7 @@ namespace PhysicsRunner.Sim
             D(s.T); V(s.Pos); V(s.ComPos); V(s.Vel); V(s.Fwd); V(s.Right);
             D(s.SpeedFwd); D(s.YawRate); D(s.Rpm); D(s.SteerAngle); D(s.Pitch); D(s.Roll); D(s.LatAccel); D(s.LongAccel);
             sb.Append(s.Gear); D(s.ThrottleIn); D(s.BrakeIn); sb.Append(s.Stalled ? 1 : 0);
+            sb.Append(s.HillHoldActive ? 1 : 0); D(s.LeftFz); D(s.RightFz);
             D(s.MaxFzRatio); D(s.SumFz); D(s.MinFz); sb.Append(s.WheelsOffGround); sb.Append(s.OffMask.ToString("X16")); sb.Append(s.TractorWheelCount);
             D(s.KineticEnergy); D(s.PotentialEnergy); D(s.MaxFrictionRatio);
             sb.Append(s.HasTrailer ? 1 : 0); sb.Append(s.Coupled ? 1 : 0);
