@@ -39,6 +39,65 @@ def test_compare_reproducible_same_seed():
     assert [c.ci95_lo for c in c1] == [c.ci95_lo for c in c2]
 
 
+def test_compare_jumps_distinguishes_blocks_from_full_alternation():
+    blocks = np.repeat([10, 30], 50)
+    alternating = np.tile([10, 30], 50)
+    kwargs = dict(target_ms=20, boot=2000, seed=42, metrics=("alternation_pct",))
+
+    forward, = compare_runs(blocks, alternating, **kwargs)
+    reverse, = compare_runs(alternating, blocks, **kwargs)
+    identical, = compare_runs(blocks, blocks.copy(), **kwargs)
+
+    assert (forward.a, forward.b) == pytest.approx((100 / 99, 100))
+    assert 0 < forward.ci95_lo <= forward.diff <= forward.ci95_hi
+    assert forward.verdict == "regression"
+    assert reverse.ci95_hi < 0
+    assert reverse.verdict == "improvement"
+    assert identical.diff == 0
+    assert identical.ci95_lo < 0 < identical.ci95_hi
+    assert identical.verdict == "no-significant-difference"
+    assert compare_runs(blocks, alternating, **kwargs) == [forward]
+
+
+def test_compare_jumps_ci_depends_on_clustering_at_equal_jump_rates():
+    clustered_jumps = np.arange(99) < 12
+    dispersed_jumps = np.arange(99) % 8 == 3
+    clustered = 10 + 20 * (np.r_[0, clustered_jumps.cumsum()] % 2)
+    dispersed = 10 + 20 * (np.r_[0, dispersed_jumps.cumsum()] % 2)
+    constant = np.full(100, 10)
+    kwargs = dict(target_ms=20, boot=2000, seed=42, metrics=("alternation_pct",))
+
+    clustered_result, = compare_runs(constant, clustered, **kwargs)
+    dispersed_result, = compare_runs(constant, dispersed, **kwargs)
+
+    assert clustered_result.diff == dispersed_result.diff == pytest.approx(100 * 12 / 99)
+    assert clustered_result.ci95_lo < dispersed_result.ci95_lo
+    assert clustered_result.ci95_hi > dispersed_result.ci95_hi
+
+
+@pytest.mark.parametrize(
+    "short, expected",
+    [([], None), ([10], None), ([10, 20], 100), ([10, 20, 20, 20], 100 / 3)],
+)
+def test_compare_jumps_reports_short_series_without_ci(short, expected):
+    enough = [10, 10, 10, 10, 10]
+    comparison = compare_runs(short, enough, target_ms=20, boot=10)
+    result = next(c for c in comparison if c.name == "alternation_pct")
+
+    assert result.b == 0
+    if expected is None:
+        assert result.a is None
+        assert result.diff is None
+    else:
+        assert result.a == pytest.approx(expected)
+        assert result.diff == pytest.approx(-expected)
+    assert result.ci95_lo is None and result.ci95_hi is None
+    assert result.verdict == "no-data"
+    at_minimum, = compare_runs(enough, enough, 20, boot=10, metrics=("alternation_pct",))
+    assert at_minimum.ci95_lo == at_minimum.ci95_hi == 0
+    assert at_minimum.verdict == "no-significant-difference"
+
+
 def test_quality_battery_too_low(tmp_path):
     d = write_run_dir(
         tmp_path / "r",
