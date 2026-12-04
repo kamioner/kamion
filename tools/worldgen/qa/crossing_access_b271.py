@@ -186,7 +186,8 @@ def measure(row):
     for side, sign in (("L", 1), ("R", -1)):
         outer = max(ink, key=lambda r: r[4]) if sign == 1 else min(ink, key=lambda r: r[2])
         edge, z = (outer[4], outer[5]) if sign == 1 else (-outer[2], outer[3])
-        row[side] = approach(section, sign, edge, z - standards.MARKING_LIFT)
+        row[side] = (approach(section, sign, edge, z - standards.MARKING_LIFT)
+                     if edge > EPS else {"result": "no_paint_on_side"})
 
 
 def export_sections(out, region, states):

@@ -2079,3 +2079,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano opcjonalne śledzenie P-10 i decyzji o obniżeniu oraz skrypt odczytujący przekroje z trójkątów jezdni, krawężnika, chodnika i wyspy. Dodano syntetyczną próbę zwykłego przejścia, trymu i wyspy. Pierwszy pomiar obu kafli trwa.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_crossing_access_b271.py tests/gis/test_pavements_0237.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-b271-s25 · próba syntetyczna
+
+- Pytest oddzielnie: 1/1. Przekroje obu stron wykazują 13 cm w płycie i przy trymie oraz 2 cm na zwykłym przejściu. Obydwa pasy dotykowe leżą na odpowiadających chodnikach, za krawężnikami. P-10 omija wyspę.
+- Następny krok po pomiarze. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/qa/crossing_access_b271.py artifacts/codex-b271-s25 --render-only`
