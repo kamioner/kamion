@@ -2651,3 +2651,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b432-s25 — pokrycie listy kadrów asfaltu
 - Sprawdzono HANDOVER, raporty i historię skryptu. Na bazie `d1a859ade` odtworzono brak `route-b`: kod 0, pusty stderr, `n=1`, RGB 80/80/80. Pełny zestaw daje `n=2`, RGB 110/110/110. Uszkodzony plik również daje kod 0 mimo ostrzeżenia.
 - Następny krok po wdrożeniu kontroli per katalog: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py`.
+
+- `frames --only` rozlicza listę osobno dla każdego katalogu. Brak lub błąd odczytu daje kod 2 i diagnostykę z ID, a pomiary dostępnych kadrów trafiają do stdout. Próba syntetyczna i 27 testów CLI przeszły, w tym B-395 i skan zdjęć.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

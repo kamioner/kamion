@@ -162,3 +162,48 @@ def test_road_sky_reports_empty_box_and_continues_batch(tmp_path, monkeypatch, c
     assert "b-normal.png" not in result.err
     assert f"{tmp_path}: n=2" in result.out
     assert "median road RGB 80/80/80 (mean 80, B-R +0, n=1)" in result.out
+
+
+@pytest.mark.parametrize("problem", ["missing", "corrupt", "oversized", "missing directory"])
+def test_road_sky_requires_requested_frames_in_each_directory(problem, tmp_path, monkeypatch, capsys):
+    complete = tmp_path / "complete"
+    complete.mkdir()
+    Image.new("RGB", (160, 90), (80, 80, 80)).save(complete / "route-a.png")
+    Image.new("RGB", (160, 90), (140, 140, 140)).save(complete / "route-b.png")
+    Image.new("RGB", (160, 90), (180, 180, 180)).save(complete / "unrequested.png")
+
+    script = SCRIPTS / "road-sky-metrics.py"
+    selection = ["--only", "route-a,route-b"]
+    monkeypatch.setattr(sys, "argv", [str(script), "frames", str(complete), *selection])
+    runpy.run_path(str(script), run_name="__main__")
+    full = capsys.readouterr()
+    assert f"{complete}: n=2" in full.out
+    assert "median road RGB 110/110/110" in full.out
+    assert not full.err
+
+    partial = tmp_path / "partial"
+    if problem != "missing directory":
+        partial.mkdir()
+        Image.new("RGB", (160, 90), (80, 80, 80)).save(partial / "route-a.png")
+    if problem == "corrupt":
+        (partial / "route-b.png").write_bytes(b"not an image")
+    if problem == "oversized":
+        Image.new("RGB", (320, 180), (140, 140, 140)).save(partial / "route-b.png")
+        monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 160 * 90)
+
+    monkeypatch.setattr(sys, "argv", [str(script), "frames", str(partial), str(complete), *selection])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert str(complete) not in result.err
+    assert f"{complete}: n=2" in result.out
+    assert "median road RGB 110/110/110" in result.out
+    if problem == "missing directory":
+        assert f"{partial}: could not list frames (route-a, route-b)" in result.err
+        assert f"{partial}: n=0" in result.out
+    else:
+        reason = "missing" if problem == "missing" else "could not read route-b.png"
+        assert f"{partial}: frame 'route-b': {reason}" in result.err
+        assert f"{partial}: n=1" in result.out
+        assert "median road RGB 80/80/80" in result.out
