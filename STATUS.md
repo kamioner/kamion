@@ -2566,3 +2566,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono cztery luki na danych syntetycznych. Zapisano skrypt, pomiary i dwie plansze przed/po w katalogu dowodów worktree. Przeszukano 703 dostępne raporty WYNIKI według nazw narzędzi i objawów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Obejrzano cztery PNG: dwie próby syntetyczne i archiwalne pary High clear oraz High overcast. Testy: 77 GIS zaliczonych, 201 narzędziowych zaliczonych, 6 warunkowo pominiętych na Windows.
+- Następny krok: `Get-Content 'artifacts/codex-backlog-r25-s25/proby.json' -Raw -Encoding utf8 | ConvertFrom-Json`, następnie dopisać kryteria odbioru i zweryfikować kopię dowodów.
