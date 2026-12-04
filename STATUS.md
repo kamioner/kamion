@@ -2287,3 +2287,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-320: walidator i postbuild współdzielą parser scen i kanoniczne ścieżki Low. Zachowane funkcje zasilające pakowacz.
 - Następny krok: git merge --no-ff --no-commit codex-b323-s25
+
+- B-323: walidacja grafu i powiązań tras działa obok kontroli zgodności rosteru KNAV/KRTG. Zintegrowano pięć gałęzi z zachowaniem własnego STATUS.md.
+- Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tests/scripts tools/pcperf/tests
