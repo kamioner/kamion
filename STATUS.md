@@ -2205,3 +2205,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 12/12 gałęzi w wymaganej kolejności, potwierdzono drugich rodziców. .NET fizyka 396/396 i nawigacja 157/157. Katalog runnera fizyki 170 przebiegów / 1057 kontroli, w tym B-244 i B-245. Pytest PC 124, dist 101, Blender 10, skrypty 6, bramki GIS 77, wszystko PASS.
 - PowerShell: 81 oczekiwanych odmów CLI i jedno poprawne wywołanie, Gate 3 i syntetyczny worktree PASS. Blender: 2 poprawne FBX PASS i 4 oczekiwane odmowy. Obejrzano PNG offline przed i po oraz archiwalne High clear/overcast. Kafle do odświeżenia: 0. Unity i player do odbioru po #12.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 04048f6ac..codex-tools-merge-s25. Procedura Unity i dowody w artifacts/codex-tools-merge-s25/WYNIKI.md.
+
+## codex-b303-s25 · rozpoznanie
+
+- B-303 jest otwarte. Historia `process_pack.py` i raporty potwierdzają selektor oparty na pustej liście oraz brak walidacji względem `PACK`.
+- Następny krok po dodaniu próby regresji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests/test_gps_process_pack.py`.
