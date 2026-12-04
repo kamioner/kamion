@@ -6,6 +6,7 @@ Data/Regions/bialystok-industrial-c/generated/fidelity_qa.json."""
 import json
 import random
 import sys
+import zipfile
 from collections import defaultdict
 from pathlib import Path
 from types import SimpleNamespace
@@ -232,25 +233,32 @@ def test_merge_layers_keeps_first_and_adds_new_ids():
 
 
 def _fake_bdot(root, t, layers):
-    for layer in layers:
-        f = root / "Data/raw/gugik" / f"bdot10k-{t}" / "gpkg" / f"PL.PZGiK.{t}.BDOT10k.{t}__{layer}.gpkg"
-        f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_bytes(b"fixture")
+    f = root / "Data/raw/gugik" / f"bdot10k-{t}" / "bdot.zip"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(f, "w") as archive:
+        for layer in layers:
+            archive.writestr(f"PL.PZGiK.{t}.BDOT10k.{t}__{layer}.gpkg", b"fixture")
+    manifest = root / "Data/SourceManifests" / f"gugik-bdot10k-{t}.json"
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    manifest.write_text(json.dumps({"files": [{"local_path": f.relative_to(root).as_posix()}]}), encoding="utf-8")
 
 
 def test_far_field_ring_reads_every_ring_powiat(tmp_path, monkeypatch):
+    import sources
     from streetscape import far_field as FF
     _fake_bdot(tmp_path, "2061", FF.BDOT_LAYERS)
     _fake_bdot(tmp_path, "2002", ("OT_PTLZ_A", "OT_BUBD_A"))
-    monkeypatch.setattr(FF, "REPO", tmp_path)
+    monkeypatch.setattr(sources, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(sources, "RAW_ROOT", tmp_path / "Data/raw")
+    monkeypatch.setattr(sources, "MANIFEST_DIR", tmp_path / "Data/SourceManifests")
     monkeypatch.setattr(PW, "package_files", lambda product, t: None)
     src = FF.ring_sources(*regions.get(C).origin)
     assert src["powiaty"] == ["2061", "2002"]
-    assert [p.parent.parent.name for p in src["bdot"]["OT_BUBD_A"]] == ["bdot10k-2061", "bdot10k-2002"]
-    assert [p.parent.parent.name for p in src["bdot"]["OT_SULN_L"]] == ["bdot10k-2061"]
+    assert [p.parents[2].name for p in src["bdot"]["OT_BUBD_A"]] == ["bdot10k-2061", "bdot10k-2002"]
+    assert [p.parents[2].name for p in src["bdot"]["OT_SULN_L"]] == ["bdot10k-2061"]
     assert src["missing"] == ["lod1-2024-2061", "lod1-2024-2002"]
     src = FF.ring_sources(*regions.get("knyszyn").origin)      # was: only 2061 files -> 0 buildings, 0 forests
-    assert src["powiaty"] == ["2008", "2002"] and src["bdot"]["OT_BUBD_A"][0].parent.parent.name == "bdot10k-2002"
+    assert src["powiaty"] == ["2008", "2002"] and src["bdot"]["OT_BUBD_A"][0].parents[2].name == "bdot10k-2002"
     assert "bdot10k-2008" in src["missing"]
 
 
