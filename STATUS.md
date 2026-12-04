@@ -2297,3 +2297,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b350-s25 — rozpoznanie
 - ADR 0229/0262 oraz runda 16 potwierdzają kontrakt katalogu. Eksporter w HEAD przyjmuje NaN przez float(), a raporty i HANDOVER nie dokumentują naprawy B-350.
 - Następny krok po dodaniu próby regresji: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_region_catalog_0267.py -k route_length
+
+- Próba CLI na kopii potwierdziła zapis NaN i Infinity oraz akceptację zera i liczby ujemnej. Test regresji przed poprawką: 24 niezaliczone odmowy, 1 zaliczony poprawny eksport.
+- Następny krok po wdrożeniu walidacji: pwsh -NoProfile -File artifacts/codex-b350-s25/proba.ps1 -Stan po
