@@ -11,6 +11,8 @@ Photos: only overcast candidates are kept (sky share >= 12 %, sky saturation < 9
 usage:
   uv run --project tools/worldgen python scripts/road-sky-metrics.py photos <dir> [...]
   uv run --project tools/worldgen python scripts/road-sky-metrics.py frames <dir> [...] [--only id,id]
+  With frames --only, each directory must supply every requested ID. Missing or unreadable
+  frames produce exit code 2, and measurements from readable frames are still printed.
   Either mode accepts --box x0,y0,x1,y1 (normalized bounds in [0, 1], increasing on both axes).
   Pixel bounds are truncated after scaling. An empty road ROI is reported per image.
 """
@@ -19,6 +21,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from PIL.Image import DecompressionBombError
 
 spec = importlib.util.spec_from_file_location("lm", Path(__file__).with_name("light-metrics.py"))
 lm = importlib.util.module_from_spec(spec)
@@ -91,9 +94,14 @@ def report(rows, title):
 if __name__ == "__main__":
     args = sys.argv[1:]
     mode, args = args[0], args[1:]
-    only = None
+    requested = set()
     if "--only" in args:
-        i = args.index("--only"); only = args[i + 1].split(","); args = args[:i] + args[i + 2:]
+        i = args.index("--only")
+        if i + 1 == len(args):
+            sys.exit("--only: expected a comma-separated list of frame IDs")
+        if mode == "frames":
+            requested = set(args[i + 1].split(","))
+        args = args[:i] + args[i + 2:]
     if "--box" in args:
         i = args.index("--box")
         try:
@@ -106,18 +114,35 @@ if __name__ == "__main__":
             sys.exit(2)
         BOX = (x0, y0, x1, y1)
         args = args[:i] + args[i + 2:]
+    if requested and not args:
+        sys.exit("frames --only: expected at least one frame directory")
+    incomplete = False
     for d in args:
         rows = []
-        files = sorted(Path(d).rglob("*")) if mode == "photos" else sorted(Path(d).iterdir())
+        missing = requested.copy()
+        try:
+            files = sorted(Path(d).rglob("*")) if mode == "photos" else sorted(Path(d).iterdir())
+        except OSError as exc:
+            if not requested:
+                raise
+            print(f"{d}: could not list frames ({', '.join(sorted(requested))}): {exc}", file=sys.stderr)
+            report(rows, d)
+            incomplete = True
+            continue
         for p in files:
             if p.suffix.lower() not in lm.EXT or p.stem.endswith("_mask") or "envcube" in p.stem:
                 continue
-            if mode == "frames" and (p.name.startswith(lm.SKIP) or (only and p.stem not in only)):
+            if mode == "frames" and (p.name.startswith(lm.SKIP) or (requested and p.stem not in requested)):
                 continue
+            missing.discard(p.stem)
             try:
                 s = measure(p)
-            except OSError as exc:
-                print(f"Skipping {p}: {exc}", file=sys.stderr)
+            except (OSError, DecompressionBombError) as exc:
+                if requested:
+                    print(f"{d}: frame {p.stem!r}: could not read {p.name}: {exc}", file=sys.stderr)
+                    incomplete = True
+                else:
+                    print(f"Skipping {p}: {exc}", file=sys.stderr)
                 continue
             if "road_status" in s:
                 print(f"{p}: road: {s['road_status']}", file=sys.stderr)
@@ -127,4 +152,9 @@ if __name__ == "__main__":
             if mode == "frames":
                 print(f"  {p.stem[:30]:30s} sky {fmt(s['sky']) if 'sky' in s else '-':12s} road {fmt(s['road']) if 'road' in s else '-':12s} "
                       f"lt16 {s['lt16']:.1f} lt24 {s['lt24']:.1f} veg {s.get('veg_p10', float('nan')):.0f}/{s.get('veg_p50', float('nan')):.0f}")
+        for frame_id in sorted(missing):
+            print(f"{d}: frame {frame_id!r}: missing", file=sys.stderr)
+        incomplete |= bool(missing)
         report(rows, d)
+    if incomplete:
+        sys.exit(2)
