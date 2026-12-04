@@ -2468,3 +2468,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt bazy 3b88f46d9, HANDOVER, raportów i ADR 0296 potwierdził otwarte B-407. Lokalny eksport binarny ma 17 644 652 B i wersję 7400. Skrypt sprawdza jedynie istnienie ścieżki.
 - Następny krok. Odtworzyć przypadki na kopii za pomocą `pwsh -NoProfile -File tests/scripts/test-cab-lod0.ps1 -Observe`.
+
+- Krok 2. Próby na kopiach wejść przed zmianą: 5/15. Kontrola akceptowała katalog, puste, obcięte i zablokowane wejście, a tryb Build skopiował FBX obcięty o 1 B.
+- Następny krok. Wspólna kontrola binarnego FBX w `scripts/cab-lod0.ps1`, potem `pwsh -NoProfile -File tests/scripts/test-cab-lod0.ps1`.
