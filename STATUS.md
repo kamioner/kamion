@@ -2559,3 +2559,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Archiwum E2 ma pierwszą klatkę z t_s = -0,0002 s względem początku zapisu. Sprawdzanie znaku przeniesiono za korektę zegara i dodano regresję.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
+
+- Końcowy odbiór: PC 178/178, perf 97/97, audio 262/262, GIS 77/77. Zgodne JSON dla poprawnych okien E2, kod 2 dla pustego. Obejrzano trzy PNG. Raport i dowody skopiowano, 28/28 kopii zgodnych w SHA-256. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b419-s25/WYNIKI.md' -Encoding utf8`.
