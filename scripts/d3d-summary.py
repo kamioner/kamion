@@ -1,26 +1,76 @@
-"""Tabela D3D11 vs D3D12 z artifacts/full-build-s23/d3d-ab/*/pc-report.json + cykle wyjścia z d3d-ab.log."""
-import json, sys
+"""Zestawienie A/B z */pc-report.json oraz cykle wyjścia z d3d-ab.log."""
+
+import argparse
+import json
+import re
 from pathlib import Path
 
-root = Path(sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-s23\d3d-ab")
-rows = []
-for rep in sorted(root.glob("*/pc-report.json")):
-    r = json.loads(rep.read_text(encoding="utf-8"))
-    m = r["metrics"]; ft = m.get("frame_ms") or {}
-    api = (r.get("system") or {}).get("graphicsApi")
-    over = m.get("frames_over") or {}
-    pr = m.get("process") or {}
-    rows.append((rep.parent.name, api, r["verdict"], m.get("frames_window"), ft.get("p50"), ft.get("p95"), ft.get("p99"), ft.get("max"),
-                 (over.get("100") or {}).get("count"), (pr.get("private_mb") or {}).get("peak"), (pr.get("gpu_dedicated_mb") or {}).get("peak"),
-                 (m.get("cpu_main_ms") or {}).get("p50"), (m.get("gpu_ms") or {}).get("p50")))
-print("| run | API (run.json) | werdykt | klatki | p50 | p95 | p99 | max | >100ms | private MB | VRAM MB | CPU p50 | GPU p50 |")
-print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
-f = lambda v: "-" if v is None else (f"{v:.2f}" if isinstance(v, float) else str(v))
-for row in rows:
-    print("| " + " | ".join(f(v) for v in row) + " |")
-log = root / "d3d-ab.log"
-if log.exists():
+
+DEFAULT_ROOT = Path(r"C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-s23\d3d-ab")
+REQUIRED_APIS = ("Direct3D11", "Direct3D12")
+
+
+def format_cell(value):
+    if value is None:
+        return "-"
+    if isinstance(value, float):
+        return f"{value:.2f}"
+    return str(value)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Kod 0: obecne oba API w metadanych. Kod 2: brak przynajmniej jednego API.",
+    )
+    parser.add_argument("root", nargs="?", type=Path, default=DEFAULT_ROOT,
+                        help="katalog zestawu A/B zawierający podkatalogi przebiegów")
+    root = parser.parse_args().root
+
+    counts = dict.fromkeys(REQUIRED_APIS, 0)
+    rows = []
+    for report_path in sorted(root.glob("*/pc-report.json")):
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        api = (report.get("system") or {}).get("graphicsApi")
+        if isinstance(api, str):
+            # Unity zapisuje np. "Direct3D 11.0 [level 11.1]" i "Direct3D 12 [level 12.1]".
+            match = re.match(r"Direct3D\s*(11|12)(?=$|[\s.])", api.strip(), re.IGNORECASE)
+            if match:
+                counts[f"Direct3D{match[1]}"] += 1
+
+        metrics = report["metrics"]
+        frame = metrics.get("frame_ms") or {}
+        over = metrics.get("frames_over") or {}
+        process = metrics.get("process") or {}
+        rows.append((
+            report_path.parent.name, api, report["verdict"], metrics.get("frames_window"),
+            frame.get("p50"), frame.get("p95"), frame.get("p99"), frame.get("max"),
+            (over.get("100") or {}).get("count"), (process.get("private_mb") or {}).get("peak"),
+            (process.get("gpu_dedicated_mb") or {}).get("peak"),
+            (metrics.get("cpu_main_ms") or {}).get("p50"),
+            (metrics.get("gpu_ms") or {}).get("p50"),
+        ))
+
+    print("| run | API (run.json) | werdykt | klatki | p50 | p95 | p99 | max | >100ms | private MB | VRAM MB | CPU p50 | GPU p50 |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for row in rows:
+        print("| " + " | ".join(map(format_cell, row)) + " |")
+    log = root / "d3d-ab.log"
+    if log.exists():
+        print()
+        for line in log.read_text(encoding="utf-8-sig").splitlines():
+            if "-quit" in line:
+                print("- " + line)
+
     print()
-    for line in log.read_text(encoding="utf-8-sig").splitlines():
-        if "-quit" in line:
-            print("- " + line)
+    print("Pokrycie A/B: " + ", ".join(f"{api}={count}" for api, count in counts.items()))
+    missing = [api for api, count in counts.items() if count == 0]
+    if missing:
+        print("Zestaw A/B niekompletny. Brak w metadanych: " + ", ".join(missing))
+        return 2
+    print("Zestaw A/B kompletny.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

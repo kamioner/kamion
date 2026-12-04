@@ -2385,3 +2385,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-b381-s25
 - Krok 1. Przeczytano zasady, raport rundy 18 oraz ADR 0261, 0266, 0269 i 0291. W kodzie, HANDOVER i raportach nie znaleziono wdrożenia B-381. Jeden archiwalny raport D3D11 pod mylącą nazwą katalogu kończy się kodem 0, pełne archiwum ma po 4 raporty obu API. Wyniki w artifacts/codex-b381-s25/przed.txt.
 - Następny krok po wdrożeniu. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B scripts/d3d-summary.py artifacts/codex-b381-s25/wejscie-jedno-api
+- Krok 2. CLI jawnie rozlicza oba API z metadanych. Pojedynczy raport: exit 0 → 2. Pełne archiwum: exit 0 → 0, po 4 raporty obu API. Porównano wiersze tabeli i logu, 6/6 testów regresji zaliczonych. Kontrakt opisano w ADR 0291.
+- Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

@@ -1,0 +1,63 @@
+import json
+import runpy
+import sys
+from pathlib import Path
+
+import pytest
+
+
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts/d3d-summary.py"
+
+
+def write_report(root, run, api, p99, verdict="PASS"):
+    directory = root / run
+    directory.mkdir()
+    report = {
+        "system": {} if api is None else {"graphicsApi": api},
+        "metrics": {"frames_window": 100, "frame_ms": {"p99": p99}},
+        "verdict": verdict,
+    }
+    (directory / "pc-report.json").write_text(json.dumps(report), encoding="utf-8")
+
+
+def run_summary(root, monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(root)])
+    with pytest.raises(SystemExit) as result:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+    return result.value.code, capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("api", "counts", "missing"), [
+    ("Direct3D11", "Direct3D11=1, Direct3D12=0", "Direct3D12"),
+    ("Direct3D 12 [level 12.1]", "Direct3D11=0, Direct3D12=1", "Direct3D11"),
+    (None, "Direct3D11=0, Direct3D12=0", "Direct3D11, Direct3D12"),
+    ("Vulkan 1.3", "Direct3D11=0, Direct3D12=0", "Direct3D11, Direct3D12"),
+])
+def test_missing_api_is_reported_from_metadata(tmp_path, monkeypatch, capsys, api, counts, missing):
+    write_report(tmp_path, "nominally-d3d11-and-d3d12", api, 17.5)
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 2
+    assert counts in output
+    assert f"Brak w metadanych: {missing}\n" in output
+    assert "| nominally-d3d11-and-d3d12 |" in output
+    assert "| 17.50 |" in output
+
+
+def test_empty_directory_is_incomplete(tmp_path, monkeypatch, capsys):
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 2
+    assert "Direct3D11=0, Direct3D12=0" in output
+    assert "Brak w metadanych: Direct3D11, Direct3D12" in output
+
+
+def test_complete_pair_keeps_metrics_verdicts_and_quit_log(tmp_path, monkeypatch, capsys):
+    write_report(tmp_path, "d3d12-label", "Direct3D 11.0 [level 11.1]", 16.67)
+    write_report(tmp_path, "d3d11-label", "Direct3D 12 [level 12.1]", 26.08, "FAIL")
+    (tmp_path / "d3d-ab.log").write_text("d3d12-quit1 exit=0\n", encoding="utf-8-sig")
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 0
+    assert "Direct3D11=1, Direct3D12=1" in output
+    assert "Zestaw A/B kompletny." in output
+    assert "| d3d12-label | Direct3D 11.0 [level 11.1] | PASS | 100 | - | - | 16.67 |" in output
+    assert "| d3d11-label | Direct3D 12 [level 12.1] | FAIL | 100 | - | - | 26.08 |" in output
+    assert "- d3d12-quit1 exit=0" in output
