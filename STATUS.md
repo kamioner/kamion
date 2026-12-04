@@ -2604,3 +2604,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-426: baza perfgate 97/97. Nowa próba CLI potwierdza 1 oczekiwaną porażkę (ostatnie t_s=1,0 s daje VALID przy granicy 5 s) i 3 poprawne przypadki kontrolne.
 - Następny krok: `rg -n 'kept|warm-up' tools/perf/src/perfgate/quality.py`, poprawić predykat i uruchomić cały pytest z tools/perf.
+
+- B-426: perfgate odrzuca obecny CSV, gdy brak t_s >= warmup_s. CLI zwraca 1, wskazuje granicę, 0 klatek w oknie i 3 próbki w pliku. Zestaw tools/perf 101/101, w tym regresje temperatury i baterii.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

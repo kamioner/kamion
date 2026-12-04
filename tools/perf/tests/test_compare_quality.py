@@ -103,7 +103,7 @@ def test_compare_jumps_reports_short_series_without_ci(short, expected):
 def test_quality_battery_too_low(tmp_path):
     d = write_run_dir(
         tmp_path / "r",
-        make_rows([33.333] * 100),
+        make_rows([33.333] * 100, start_t=5.0),
         battery="  level: 30\n  temperature: 280\n",
     )
     q = check_run_quality(load_run_dir(d))
@@ -127,7 +127,7 @@ def test_quality_battery_too_low(tmp_path):
 def test_quality_start_temp_source(tmp_path, diag_temps, battery_temp, valid, evidence):
     d = write_run_dir(
         tmp_path / "r",
-        make_rows([33.333] * 100),
+        make_rows([33.333] * 100, start_t=5.0),
         diag_lines=[diag_line(i, temp=temp) for i, temp in enumerate(diag_temps)] or None,
         battery=f"  level: 80\n  temperature: {battery_temp}\n" if battery_temp is not None else None,
     )
@@ -141,7 +141,7 @@ def test_quality_screen_off_or_locked(tmp_path):
     lines = [diag_line(t, fps=0.0) for t in range(0, 61, 5)]
     d = write_run_dir(
         tmp_path / "r",
-        make_rows([33.333] * 100),
+        make_rows([33.333] * 100, start_t=5.0),
         diag_lines=lines,
         battery="  level: 80\n  temperature: 280\n",
     )
@@ -154,7 +154,7 @@ def test_quality_severe_thermal(tmp_path):
     lines = [diag_line(0, thermal=0), diag_line(50, thermal=3)]
     d = write_run_dir(
         tmp_path / "r",
-        make_rows([33.333] * 100),
+        make_rows([33.333] * 100, start_t=5.0),
         diag_lines=lines,
         battery="  level: 80\n  temperature: 280\n",
     )
@@ -196,5 +196,6 @@ def test_cli_check_requires_frames_after_warmup_when_csv_exists(tmp_path, capsys
     if exit_code == 1:
         assert output.startswith("DO ODRZUCENIA:")
         assert "t_s >= 5 s: 0 klatek" in output
+        assert "liczba wszystkich próbek = 3" in output
     else:
         assert output.startswith("VALID:")

@@ -86,8 +86,9 @@ w przybliżeniu stacjonarny przebieg. CI opisuje zmienność wewnątrz podanych
 Progi ze zadania M38 i HANDOVER.md („telefon właściciela: ≥ 40 %, < 36 °C”):
 bateria `< 40 %` (battery.txt), temperatura startowa `> 36.0 °C` (pierwszy
 prawidłowy odczyt `temp=` z `[DIAG]`, a w razie jego braku `battery.txt`), ekran wyłączony / telefon zablokowany
-(utrzymane `fps < 1.0` przy rosnącym `t` przez ≥ 30 s w `[DIAG]`, lub 0 klatek po
-warm-up), `thermal >= 3` (SEVERE) w którejkolwiek próbce. Każdy werdykt ma dowód
+(utrzymane `fps < 1.0` przy rosnącym `t` przez ≥ 30 s w `[DIAG]` lub obecny
+`frametimes.csv` z 0 klatek spełniających `t_s >= warmup_s`), `thermal >= 3` (SEVERE)
+w którejkolwiek próbce. Każdy werdykt ma dowód
 (konkretny wiersz). `perfgate report` podaje źródło i wartość temperatury użytej
 do decyzji także przy `VALID`. Brak danych = brak werdyktu dla danego kryterium.
 
