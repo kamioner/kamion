@@ -2122,3 +2122,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Partia 3: scalono codex-b186-s25. Następny krok: `git merge --no-ff codex-b189fix-s25`.
 
 - Partia 3: scalono codex-b189fix-s25. Następny krok: `git merge --no-ff codex-b191-s25`.
+
+- Partia 3: scalono codex-b191-s25. Następny krok: `git merge --no-ff codex-b192-s25`.
