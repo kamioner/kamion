@@ -2572,3 +2572,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-420–B-423, czterema kryteriami odbioru offline i proponowanym wierszem do ODBIOR-12. W obu katalogach potwierdzono zgodność 11 plików dowodowych. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r25-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b423-s25 — metryki światła
+- Sprawdzono cel B-423 w rundzie 25, HANDOVER, raportach i ADR 0080. W bazie `9a04ec2fd` klucz `p.stem` nadal pozwala nadpisać wynik klatki w `frames`.
+- Następny krok: `git diff -- scripts/light-metrics.py tests/gis/test_light_metrics_b423.py` po dodaniu walidacji wejść i testów regresji.
