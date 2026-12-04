@@ -125,4 +125,5 @@ pokrycia lub pomyłka w nazwie kończą się błędem konfiguracji przed zapisan
 
 `diagnosticOnly` deklaruje przebieg do zebrania telemetrii z pustą listą kontroli. Raport zapisuje go ze statusem
 diagnostycznym poza licznikiem walidacji. Scenariusze swept-path używają tego trybu, a właściwą ocenę przejazdu
-wykonuje ich skrypt na wyeksportowanych danych. Szczegóły uruchomienia opisuje sekcja 1 [walidacji fizyki](../PHYSICS_VALIDATION.md).
+wykonuje ich skrypt na wyeksportowanych danych. Scenariusze odsłuchu A/B z ADR 0232 używają tego trybu do zebrania
+telemetrii dla syntezy dźwięku. Szczegóły uruchomienia opisuje sekcja 1 [walidacji fizyki](../PHYSICS_VALIDATION.md).
