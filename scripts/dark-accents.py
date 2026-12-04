@@ -2,6 +2,8 @@
 WorldC control-camera set, mean over the world cameras (cab-* / truck-* excluded, as in the review's 41-camera set).
 
 usage: uv run --project tools/worldgen python scripts/dark-accents.py <render dir> [<render dir> ...] [--json out.json]
+
+Sets without world frames report n=0 and null for unavailable aggregate values.
 """
 import json
 import sys
@@ -42,6 +44,13 @@ def set_stats(d: Path):
             continue
         frames[p.stem] = frame_stats(p)
     keys = ["p05", "p10", "p50", "lt28", "sat50"]
+    if not frames:
+        return {
+            "dir": str(d), "n": 0,
+            "mean": dict.fromkeys([*keys, "grass_sat"]) | {"grass_frames": 0},
+            "p50_min": None, "p50_max": None, "frames": {},
+        }
+
     mean = {k: round(float(np.mean([f[k] for f in frames.values()])), 2) for k in keys}
     gs = [f["grass_sat"] for f in frames.values() if f["grass_sat"] == f["grass_sat"] and f["grass_px"] > 2.0]
     mean["grass_sat"] = round(float(np.mean(gs)), 2) if gs else None
@@ -61,6 +70,9 @@ if __name__ == "__main__":
         args = args[:i] + args[i + 2:]
     res = [set_stats(Path(a)) for a in args]
     for r in res:
-        print(f"{r['dir']}: n={r['n']} mean {r['mean']} p50 {r['p50_min']}-{r['p50_max']}")
+        if r["n"] == 0:
+            print(f"{r['dir']}: n=0 (no eligible world camera frames)")
+        else:
+            print(f"{r['dir']}: n={r['n']} mean {r['mean']} p50 {r['p50_min']}-{r['p50_max']}")
     if out:
         Path(out).write_text(json.dumps(res, indent=1))
