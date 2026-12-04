@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Analizator serii odczytuje okna z pełnymi datami i dowodem źródłowym, daje jawny brak danych i odrzuca błędny opis. Dodano opis D83 oraz testy regresji CLI.
 - Pytest PC i cztery bramki GIS: 174/174. Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b286-s25/proba-offline.py`.
+
+## codex-b286-s25 · przekazanie
+
+- Odtworzenie D83 potwierdziło 66/66 klasyfikacji i 51 flag przed/po. W próbie High 6 → 2 flagi, przy braku opisu 28/28 pustych adnotacji. Obejrzano PNG i zweryfikowano kopię 9 plików dowodowych. Raport: artifacts/codex-b286-s25/WYNIKI.md.
+- Następny krok dla lidera po #12. `git log --first-parent --oneline f6acd79f1..codex-b286-s25`. Bez dedykowanej kontroli Unity i bez kafli do odświeżenia.
