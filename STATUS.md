@@ -2281,3 +2281,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-316: licznik ścieżek i diagnostyka duplikatów działają wspólnie z kontrolą brakujących i nadmiarowych scen.
 - Następny krok: git merge --no-ff --no-commit codex-b318-s25
+
+- B-318: postbuild odrzuca zły log przed haszowaniem i zapisem. Zachowane testy liczników `--check`. Dodano przypadek listy uciętej przed kolejnym wierszem.
+- Następny krok: git merge --no-ff --no-commit codex-b320-s25
