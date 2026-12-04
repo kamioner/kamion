@@ -2245,3 +2245,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Wznowienie serii sprawdza raport, wynik playera, tożsamość buildu, klasę i pełne argumenty. Próba PowerShell na 11 katalogach: 2 wznowienia, 9 archiwizacji przed próbą, 1/1 PASS. Bazowe testy kodowania 3/5, nav 187/187 w pojedynczej próbie.
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/pcperf/tests/test_sweep_contention.py tools/pcperf/tests/test_sweep_analyze.py
 
+
+- Analiza przecina okno po rozgrzewce z przedziałami obciążenia, zachowuje konserwatywny przedział wrappera dla starszych playerów i porównuje modele z filtrem i bez filtra. Kodowanie wyjścia podprocesu UTF-8. Próby analizy i wrappera 20/20.
+- Następny krok: dotnet test tools/nav-runner/NavRunner.sln -c Release
+

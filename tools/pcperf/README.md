@@ -68,15 +68,24 @@ plik spoza tego katalogu, np. przy analizie archiwum D83 z listopada 2026.
 uv run --no-project --with numpy python tools/pcperf/sweep/analyze.py <katalog-serii> --contention-file docs/reports/data/pc-budget-s23/contention.json
 ```
 
-Plik zawiera obiekt z listą `windows`. Każde okno ma `start` i `end` w formacie `YYYY-MM-DDTHH:MM:SS` oraz pole
-`source` ze wskazaniem dowodu dla tego okna w danej serii. Używaj lokalnego czasu maszyny pomiarowej, tego samego
-co `timestamp` w `pc-metrics-meta.json`. Klasyfikacja uwzględnia start przebiegu, wlicza lewą granicę przedziału
-i pomija prawą. Dane bez pliku opisu mają puste `contended` w CSV i `?` w tabeli. Przy dostępnym opisie `0` oznacza
-brak dopasowania do udokumentowanych okien, również przy jawnej pustej liście `windows`. Dla `1` kolumna
-`contention_sources` podaje źródła wszystkich dopasowanych okien. Błędny opis lub brak jawnie wskazanego pliku
-kończy analizę kodem 2 przed zapisem wyników.
+Plik zawiera obiekt z listą `windows`. Każde okno ma `start` i `end` w formacie ISO 8601 oraz `source`
+ze wskazaniem dowodu. W nowych opisach podaj offset UTC na obu końcach. Opisy bez offsetu, takie jak D83,
+analizuj w strefie czasowej maszyny pomiarowej. Przedziały są lewostronnie domknięte.
+`contention_basis` wskazuje źródło czasu. `measurement_window` obejmuje zapis od końca rozgrzewki do ostatniej
+klatki. Dla wcześniejszych playerów `process_bounds` obejmuje szerszy przedział od zlecenia startu do stwierdzenia
+wyjścia procesu, więc może objąć obciążenie podczas rozruchu. `legacy_timestamp` pozwala oznaczyć historyczny start
+wewnątrz znanego okna. Pozostałe historyczne starty mają stan nieznany.
+
+`contended=1` oznacza przecięcie z udokumentowanym oknem, a `contention_sources` podaje jego źródła.
+`0` oznacza brak przecięcia lub jawną pustą listę `windows`. Stan nieznany ma puste pole w CSV i `?` w tabeli.
+Błędny opis lub brak jawnie wskazanego pliku kończy analizę kodem 2 przed zapisem wyników.
 
 ## Sweep D83 i dopasowanie kosztu klatki (B-287)
+
+`sweep/run.ps1 -Exe <Kamion.exe> -OutDir <katalog-serii>` wznawia pomiary na podstawie raportu JSON,
+metadanych procesu i zgodności buildu, klasy oraz pełnej listy argumentów. Ważny wynik ponad budżetem
+pozostaje ukończonym pomiarem. Odrzucony katalog trafia do `previous-attempts/` przed uruchomieniem nowej próby.
+`-DryRun` pokazuje decyzje bez zapisu.
 
 `sweep/analyze.py <katalog-serii>` czyta raporty z `runs/<punkt>__<cfg>/`. Na każdej maszynie, dla jednego
 buildu, API grafiki, rozdzielczości i procedury pomiaru przechowuj osobną serię. `summary.csv` zawiera
@@ -85,8 +94,11 @@ Do modelu danego tieru wchodzą kandydaci `unc-<tier>` z rzeczywistym `qualityNa
 `targetFrameRate=1000` i `vSyncCount=0`, dodatnim skończonym p50 klatki i skończonymi,
 nieujemnymi p50 trójkątów i draw calls. Przebiegi `NO_BUDGET`, `PASS` i `FAIL` bez
 `invalid_reasons` są poprawnymi obserwacjami. `FAIL` oznacza przekroczony budżet, więc jego usunięcie
-preferowałoby szybsze przebiegi. Flaga historyczna `contended` pozostaje adnotacją D83 (okno zakłóceń jest
-zadaniem B-286). Brak opcjonalnego pomiaru CPU lub GPU pozwala użyć p50 klatki i liczników renderu.
+preferowałoby szybsze przebiegi. Brak opcjonalnego pomiaru CPU lub GPU pozwala użyć p50 klatki i liczników renderu.
+Bez opisu obciążenia analizator używa wszystkich kwalifikujących się prób, z obciążeniem nieznanym.
+Gdy jest opis, główne dopasowanie pomija obciążone i nieznane próby. `without_contention_filter` zawiera
+porównawcze dopasowanie dla wszystkich kwalifikujących się prób, a `coefficient_delta` różnicę między modelami
+(główny minus porównawczy), jeśli oba mają pełną rangę.
 
 `fit.json` zawiera dla każdego tieru liczby kandydatów, użytych i wykluczonych prób (według powodu), rangę
 oraz liczbę parametrów. Macierz MNK ma kolumny `[1, mln trójkątów, tys. draw calls]`. Ranga pochodzi z

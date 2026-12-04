@@ -37,6 +37,7 @@ namespace Game.Telemetry
         PcMetricsOptions m_Opt;
         bool m_Recording, m_Done;
         double m_RecStart;          // realtimeSinceStartupAsDouble at the start of the window
+        DateTime m_RecStartUtc;
         double m_LastUpdate;        // time of the latest Update (start-of-frame approximation for an unmarked load)
         double m_NextMemory;
         int m_FocusLost;
@@ -134,6 +135,7 @@ namespace Game.Telemetry
         {
             m_Recording = true;
             m_RecStart = now;
+            m_RecStartUtc = DateTime.UtcNow;
             m_NextMemory = m_RecStart;
             m_GcAtStart = GC.CollectionCount(0);
             Debug.Log($"[PCMET] window start t={m_RecStart:F2}s scene={SceneManager.GetActiveScene().name}");
@@ -380,6 +382,8 @@ namespace Game.Telemetry
             j.recording = new RecordingJson
             {
                 windowStartRealtime_s = m_RecStart,
+                windowStartUtc = m_RecStartUtc == default ? null : m_RecStartUtc.ToString("O", CultureInfo.InvariantCulture),
+                windowElapsed_s = m_Count > 0 ? m_T[m_Count - 1] : 0f,
                 frames = m_Count,
                 droppedFrames = m_Dropped,
                 focusLost = m_FocusLost,
@@ -450,6 +454,8 @@ namespace Game.Telemetry
         [Serializable] public sealed class RecordingJson
         {
             public double windowStartRealtime_s, drivingReadyRealtime_s;
+            public string windowStartUtc;
+            public float windowElapsed_s;
             public int frames, droppedFrames, focusLost, gcAtStart, gcAtEnd, memorySamples;
             public bool countersAvailable;
         }

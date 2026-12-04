@@ -8,7 +8,7 @@ import argparse
 import csv
 import json
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from math import isfinite
 from pathlib import Path
 
@@ -23,9 +23,11 @@ def load_contention_windows(path):
     windows = []
     for index, window in enumerate(data["windows"], start=1):
         try:
-            start = datetime.strptime(window["start"], "%Y-%m-%dT%H:%M:%S")
-            end = datetime.strptime(window["end"], "%Y-%m-%dT%H:%M:%S")
+            start = datetime.fromisoformat(window["start"])
+            end = datetime.fromisoformat(window["end"])
             source = window["source"].strip()
+            if (start.tzinfo is None) != (end.tzinfo is None):
+                raise ValueError("start and end must both specify an offset or both use local time")
         except (KeyError, TypeError, ValueError, AttributeError) as error:
             raise ValueError(f"window {index}: expected start, end and source") from error
         if start >= end or not source:
@@ -33,14 +35,12 @@ def load_contention_windows(path):
         windows.append((start, end, source))
     return windows
 
-
-
 TIERS = ("Low", "Medium", "High", "Ultra")
 UNCAPPED_CONFIGS = {f"unc-{tier}" for tier in TIERS}
 COEFFICIENTS = ("a", "b", "c")
 BOOTSTRAP_DRAWS = 2000
 SUMMARY_FIELDS = (
-    "point", "cfg", "tier", "start", "contended", "contention_sources", "frame_p50", "frame_p95", "frame_p99",
+    "point", "cfg", "tier", "start", "contended", "contention_sources", "contention_basis", "frame_p50", "frame_p95", "frame_p99",
     "cpu_p50", "gpu_p50", "gpu_samples", "frames", "draws_p50", "draws_p95", "setpass_p50",
     "tris_p50", "tris_p95", "vram_peak", "verdict", "target_fps", "vsync", "fit_exclusion",
 )
@@ -48,6 +48,51 @@ SUMMARY_FIELDS = (
 
 def finite_number(value):
     return type(value) in (float, int) and isfinite(value)
+
+
+def parse_instant(value):
+    try:
+        instant = datetime.fromisoformat(value)
+        return instant.astimezone(timezone.utc) if instant.tzinfo is not None else None
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def classify_contention(folder, meta, metrics, ts, windows):
+    if windows is None:
+        return None, [], "no_description"
+    if not windows:
+        return 0, [], "empty_description"
+
+    start = end = None
+    run_file = folder / "run.json"
+    try:
+        run = json.loads(run_file.read_text(encoding="utf-8-sig"))
+        recording = run.get("recording") or {}
+        origin = parse_instant(recording.get("windowStartUtc"))
+        warmup = metrics.get("warmup_s", (run.get("options") or {}).get("warmupSeconds"))
+        elapsed = recording.get("windowElapsed_s")
+        if origin is not None and finite_number(warmup) and finite_number(elapsed) and 0 <= warmup < elapsed:
+            start = origin + timedelta(seconds=warmup)
+            end = origin + timedelta(seconds=elapsed)
+    except (OSError, ValueError, AttributeError, OverflowError):
+        start = end = None
+    basis = "measurement_window"
+    if start is None:
+        start = parse_instant(meta.get("playerLaunchUtc"))
+        end = parse_instant(meta.get("playerExitObservedUtc"))
+        basis = "process_bounds"
+    if start is not None and end is not None and start < end:
+        # Naive entries are local times on the measuring machine (historical D83 format).
+        sources = [source for left, right, source in windows
+                   if left.astimezone(timezone.utc) < end and start < right.astimezone(timezone.utc)]
+        return int(bool(sources)), sources, basis
+
+    # Historical wrapper timestamps are only a marker, and cannot establish a clean run.
+    legacy_utc = ts.astimezone(timezone.utc)
+    sources = [source for left, right, source in windows
+               if left <= (ts if left.tzinfo is None else legacy_utc) < right]
+    return (1 if sources else None), sources, "legacy_timestamp"
 
 
 def fit_exclusion(row, invalid_reasons):
@@ -82,11 +127,7 @@ def read_rows(root, contention_windows=None):
         vram = process.get("gpu_dedicated_mb") if isinstance(process, dict) else None
         point, cfg = folder.name.split("__")
         ts = datetime.strptime(meta["timestamp"], "%Y%m%d-%H%M%S")
-        sources = []
-        contended = None
-        if contention_windows is not None:
-            sources = [source for start, end, source in contention_windows if start <= ts < end]
-            contended = int(bool(sources))
+        contended, sources, basis = classify_contention(folder, meta, metrics, ts, contention_windows)
 
         def metric(name, key="p50"):
             return (metrics.get(name) or {}).get(key)
@@ -94,6 +135,7 @@ def read_rows(root, contention_windows=None):
         row = dict(
             point=point, cfg=cfg, tier=display.get("qualityName"), start=ts.isoformat(sep=" "),
             contended=contended, contention_sources=" | ".join(dict.fromkeys(sources)),
+            contention_basis=basis,
             frame_p50=metric("frame_ms"), frame_p95=metric("frame_ms", "p95"),
             frame_p99=metric("frame_ms", "p99"), cpu_p50=metric("cpu_main_ms"),
             gpu_p50=metric("gpu_ms"), gpu_samples=metric("gpu_ms", "samples"),
@@ -105,6 +147,8 @@ def read_rows(root, contention_windows=None):
             vsync=display.get("vSyncCount"),
         )
         row["fit_exclusion"] = fit_exclusion(row, report.get("invalid_reasons"))
+        if contention_windows is not None and row["fit_exclusion"] is None:
+            row["fit_exclusion"] = {1: "contended", 0: None, None: "unknown_contention"}[contended]
         rows.append(row)
     return rows
 
@@ -195,8 +239,23 @@ def main(root, contention_windows=None):
         writer.writeheader()
         writer.writerows(rows)
 
-    rng = np.random.default_rng(83)
-    fit = {tier: fit_tier([row for row in rows if row["cfg"] == f"unc-{tier}"], rng) for tier in TIERS}
+    fit = {}
+    for tier in TIERS:
+        candidates = [row for row in rows if row["cfg"] == f"unc-{tier}"]
+        result = fit_tier(candidates, np.random.default_rng(83))
+        if contention_windows is not None:
+            comparison = [
+                dict(row, fit_exclusion=None) if row["fit_exclusion"] in ("contended", "unknown_contention") else row
+                for row in candidates
+            ]
+            baseline = fit_tier(comparison, np.random.default_rng(83)) if candidates != comparison else result.copy()
+            after, before = result["frame_ms"], baseline["frame_ms"]
+            result["without_contention_filter"] = baseline
+            result["coefficient_delta"] = (
+                {key: after[key] - before[key] for key in ("a", "b_per_Mtris", "c_per_kdraws")}
+                if after is not None and before is not None else None
+            )
+        fit[tier] = result
     fit_json = json.dumps(fit, indent=2, allow_nan=False)
     (root / "fit.json").write_text(fit_json, encoding="utf-8")
     print_summary(rows)
