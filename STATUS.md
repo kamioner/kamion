@@ -2240,3 +2240,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b332-s25 — rozpoznanie
 - Baza d8e750e81. Przeczytano zasady, ADR 0328 i rundę 15. HANDOVER i raporty nie potwierdzają naprawy. Korektor rozlicza każdy wiersz osobno, lecz zapisuje WAV według rozwiązanej ścieżki.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/audio/test_limit_clip_peaks.py
+
+- Reprodukcja: 2 FAIL dla duplikatu dosłownego i aliasu, 1 PASS dla unikalnych celów. Pomiar pojedynczego WAV z powtórzonym wierszem dał kod 0 i dwa wpisy korekty.
+- Następny krok: git diff -- tools/audio/limit_clip_peaks.py
