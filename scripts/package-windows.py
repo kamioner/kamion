@@ -103,6 +103,7 @@ class Plan:
     content: str = ""                                      # 12 hex digits (ADR 0276)
     build_id: dict | None = None                           # build-id.json to ship when the build had none
     recorded_id: dict | None = None                       # build identity and snapshot digest from postbuild
+    logged_scenes: list[str] | None = None                # actual scene paths from the Unity build log
     files: list[Path] = field(default_factory=list)       # relative to build_dir, shipped
     excluded: list[str] = field(default_factory=list)     # relative posix paths (dirs end with '/')
     warnings: list[str] = field(default_factory=list)
@@ -220,21 +221,23 @@ def _base_scenes(path: Path = EDITOR_BUILD_SETTINGS) -> list[str]:
     return scenes
 
 
-def build_scenes(build_dir: Path, info: dict, warnings: list[str]) -> list[str] | None:
-    """Scene paths in this player build, None when they cannot be told (then every scene launcher stays out).
-
-    1. the "[BUILD] Windows x64 ... scenes=[...]" line of the build log named in build.json "log" (the real list, also
-       with -RegionsAllowMissing); 2. else build.json "regions" / "regionsFile" resolved with the region catalog on top of
-       EditorBuildSettings (as RegionBuildList does; a region skipped by -RegionsAllowMissing is not visible here).
-    """
+def logged_build_scenes(info: dict) -> list[str] | None:
+    """Read the scene list emitted by BuildCommands after resolving -RegionsAllowMissing."""
     log = info.get("log")
-    if log:
+    if isinstance(log, str) and log:
         try:
             hits = BUILD_LOG_SCENES_RE.findall(Path(log).read_text(encoding="utf-8-sig", errors="replace"))
             if hits:
                 return [x.strip() for x in hits[-1].split(",") if x.strip()]
-        except OSError:
+        except (OSError, ValueError):
             pass
+    return None
+
+
+def build_scenes(info: dict, warnings: list[str], logged_scenes: list[str] | None) -> list[str] | None:
+    """Scene paths for launchers, estimated from requested regions and EditorBuildSettings if the log is unavailable."""
+    if logged_scenes is not None:
+        return logged_scenes
     if not info:
         warnings.append("no build.json: scenes of the build unknown, scene launchers (-scene) left out")
         return None
@@ -377,7 +380,8 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
             raise PackageError(f"build.json: {key} does not match {postbuild.DATA_DIR}/")
     plan.content = current["contentHash"]
     plan.recorded_id = recorded
-    scenes = build_scenes(build_dir, info, plan.warnings)
+    plan.logged_scenes = logged_build_scenes(info)
+    scenes = build_scenes(info, plan.warnings, plan.logged_scenes)
 
     for p in sorted(build_dir.rglob("*")):
         rel = p.relative_to(build_dir)
@@ -450,6 +454,28 @@ def licence_blockers(attributions: Path = ATTRIBUTIONS) -> list[str]:
     return found
 
 
+def navigation_region_roster(scenes: list[str] | None) -> set[str]:
+    """One ID per built region across standalone and streamed Low/High scenes (RegionScenes.cs)."""
+    source = "cannot verify ODbL region roster from the original Unity log (build.json 'log')"
+    if not scenes:
+        raise ValueError(f"{source}: missing readable '[BUILD] Windows x64 ... scenes=[...]' line")
+    regions: set[str] = set()
+    for path in scenes:
+        if not path.startswith(WORLD_ROOT):
+            continue
+        match = re.fullmatch(r"([a-z0-9-]+)/([^/]+)\.unity", path.removeprefix(WORLD_ROOT))
+        if match:
+            region, name = match.groups()
+            base = "WorldC" if region == "bialystok-industrial-c" else f"World_{region}"
+            if name in (base, base + "_High", base + "_Tile", base + "_High_Tile"):
+                regions.add(region)
+                continue
+        raise ValueError(f"{source}: invalid region scene path {path!r}")
+    if not regions:
+        raise ValueError(f"{source}: no region scenes")
+    return regions
+
+
 def navigation_offer(plan: Plan) -> tuple[bytes, str]:
     root = plan.build_dir / postbuild.ODBL_ASSETS
     recorded = plan.recorded_id or {}
@@ -477,7 +503,7 @@ def navigation_offer(plan: Plan) -> tuple[bytes, str]:
     if blockers:
         raise ValueError("; ".join(blockers))
     archive = io.BytesIO()
-    odbl.write_archive(assets, archive)
+    odbl.write_archive(assets, archive, expected_regions=navigation_region_roster(plan.logged_scenes))
     return archive.getvalue(), notices
 
 

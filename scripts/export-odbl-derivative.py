@@ -165,7 +165,7 @@ def export_knav(data):
                       "input_sha256": hashlib.sha256(data).hexdigest()}
 
 
-def collect_assets(assets_root):
+def collect_assets(assets_root, *, expected_regions=None):
     assets = {}
     regions = {"KNAV": set(), "KRTG": set()}
     for source in sorted((assets_root / NAV_DIR).iterdir()):
@@ -188,6 +188,12 @@ def collect_assets(assets_root):
                 raise ValueError(f"{source.name}: {exc}") from exc
         regions[kind].add(source.stem.removesuffix("_route") if is_route else source.stem)
         assets[NAV_DIR / source.name] = (data, kind, version)
+    if expected_regions is not None:
+        missing = expected_regions - (regions["KNAV"] & regions["KRTG"])
+        extra = (regions["KNAV"] | regions["KRTG"]) - expected_regions
+        if missing or extra:
+            raise ValueError(f"KNAV/KRTG roster differs from built scenes: "
+                             f"missing region IDs: {sorted(missing)}; extra region IDs: {sorted(extra)}")
     if not regions["KNAV"] or regions["KNAV"] != regions["KRTG"]:
         unpaired = sorted(regions["KNAV"] ^ regions["KRTG"])
         raise ValueError(f"expected complete KNAV/KRTG pairs; unmatched regions: {unpaired}")
@@ -201,14 +207,14 @@ def collect_assets(assets_root):
     return assets
 
 
-def write_archive(assets_root, target):
+def write_archive(assets_root, target, *, expected_regions=None):
     entries = {
         "FORMAT.txt": FORMAT.encode("utf-8"),
         LICENSE_NAME: (SCRIPT_DIR / "licenses" / LICENSE_NAME).read_text(encoding="utf-8").encode("utf-8"),
         "README.txt": README.encode("utf-8"),
     }
     files = []
-    for path, (data, kind, version) in sorted(collect_assets(assets_root).items()):
+    for path, (data, kind, version) in sorted(collect_assets(assets_root, expected_regions=expected_regions).items()):
         metadata = {}
         if kind == "KNAV":
             try:

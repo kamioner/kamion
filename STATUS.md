@@ -2244,3 +2244,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b322-s25 — próby przed poprawką
 - 1 PASS, 10 FAIL na syntetycznych buildach. Oba poprawne zakresy przechodzą w istniejącym teście, a niepoprawne oferty i niewiarygodne listy scen błędnie dają kod 0.
 - Następny krok po wdrożeniu kontroli: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k "b322 or build12_packages"`.
+
+### codex-b322-s25 — kontrola zestawu par
+- Paker porównuje pary z listą scen z logu Unity i podaje brakujące oraz nadmiarowe ID. Próby B-322 i pełnego pakowania 11/11. Łącznie 149 testów dystrybucji i 77 GIS, wszystkie zielone. Sześć SHA-256 obu poprawnych wariantów identycznych przed i po.
+- Następny krok: `git diff --check d8e750e81..HEAD`, obejrzenie PNG z prób i opublikowanie raportu `artifacts/codex-b322-s25/WYNIKI.md`.

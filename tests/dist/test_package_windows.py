@@ -484,7 +484,11 @@ def test_postbuild_does_not_rebind_old_snapshot_to_changed_player(tmp_path, asse
 
 
 def test_variant_b_binds_offer_to_player_snapshot_and_release_review(tmp_path, assets):
-    b = make_build(tmp_path)
+    log = tmp_path / "unity-build.log"
+    log.write_text(f"[BUILD] Windows x64 → C:/player/Kamion.exe (development=False, worldHigh=True) "
+                   f"scenes=[{pw.WORLD_ROOT}tile/World_tile_High_Tile.unity]\n", encoding="utf-8")
+    b = make_build(tmp_path, build_json={"version": "0.1.0", "sha": SHA, "log": str(log),
+                                        "regionIds": ["knyszyn"]})
     (b / pw.ODBL_ZIP).write_bytes(b"old export")
     snapshot = b / pw.postbuild.ODBL_ASSETS / "Assets"
     shutil.copytree(assets[0], snapshot)
