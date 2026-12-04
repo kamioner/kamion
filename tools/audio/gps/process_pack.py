@@ -1,6 +1,6 @@
 """GPS voice pack processing (ADR 0328): ElevenLabs takes -> one normalised WAV per sentence + manifest + demo sentences.
 
-    uv run --project tools/audio python tools/audio/gps/process_pack.py [--raw <dir>] [--demo <dir>]
+    uv run --project tools/audio python tools/audio/gps/process_pack.py [--raw <dir>] [--demo <dir>] [--only BLOCK [BLOCK ...]]
 
 Input: art-source/audio/elevenlabs/gps/raw (gitignored; files "<take> (n).mp3" as downloaded from the owner's ElevenLabs
 account). Batch takes are split per sentence (split_take.py), the sentence count must match pack.py. Clips whose batch take
@@ -116,8 +116,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default=str(MAIN_RAW))
     ap.add_argument("--demo")
-    ap.add_argument("--only", type=int, nargs="*", help="process only these blocks and merge them into the existing manifest")
+    ap.add_argument("--only", type=int, nargs="+", action="extend", metavar="BLOCK",
+                    help="process only these blocks and merge them into the existing manifest (repeatable)")
     a = ap.parse_args()
+    selected = None if a.only is None else set(a.only)
+    if selected is not None:
+        unknown = sorted(selected - PACK.keys())
+        if unknown:
+            ap.error(f"--only: unknown GPS block(s): {', '.join(map(str, unknown))}")
+
     raw = Path(a.raw)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     cache: dict[str, tuple[np.ndarray, list]] = {}
@@ -129,9 +136,7 @@ def main() -> int:
         return cache[fname]
 
     clips, errors = [], []
-    for b in sorted(PACK):
-        if a.only and b not in a.only:
-            continue
+    for b in sorted(PACK if selected is None else selected):
         if b in TAKES:
             fname, gen = TAKES[b]
             x, segs = segments(fname)
@@ -174,9 +179,9 @@ def main() -> int:
             })
     if errors:
         print("ERRORS:\n  " + "\n  ".join(errors))
-    if a.only:
+    if selected is not None:
         old = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        keep = [c for c in old["clips"] if c["block"] not in a.only]
+        keep = [c for c in old["clips"] if c["block"] not in selected]
         clips = sorted(keep + clips, key=lambda c: (c["block"], c["index"]))
     manifest = {
         "generator": "tools/audio/gps/process_pack.py (ADR 0328)", "pack": "docs/owner/ELEVENLABS-GPS-VOICE.md",

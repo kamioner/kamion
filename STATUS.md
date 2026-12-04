@@ -2215,3 +2215,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - W syntetycznym banku 5 prób wadliwych selektorów oblało, 2 poprawne przeszły. `--only 99` przepisało manifest, `--only 1 99` dodatkowo WAV B01, a samo `--only` oba WAV. Poprawny B15 z pojedynczego nagrania zaktualizował 1 z 2 klipów.
 - Następny krok po zmianie selektora: po ustawieniu `$env:PYTHONPATH = Join-Path (Get-Location) 'artifacts/codex-b303-s25/deps-py312'` uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -vv tools/audio/tests/test_gps_process_pack.py`.
+
+## codex-b303-s25 · walidacja selektora
+
+- `--only` wymaga argumentu. Wszystkie podane bloki są sprawdzane względem `PACK` przed odczytem audio i utworzeniem wyjścia. Próba B-303 po zmianie: 7/7 PASS.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
