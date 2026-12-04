@@ -2012,3 +2012,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b240-s25
 - Krok 1. Przeczytano zasady, ADR 0307 i audyt rundy 11. B-240 nadal otwarte w kodzie: stacja może zostać przycięta za wjazdem, a raport zapisuje moduł odległości.
 - Następny krok: `rg -n 'raw_spans|def _place|CHUNK_M' tools/worldgen`
+- Krok 2. Próby regresyjne na starej regule: 8 FAIL, 5 PASS. Pokrycie obejmuje obie granice, krótki dojazd, `oneway=-1`, przycięcie łańcucha i zajęte miejsce.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_limit_signs_0307.py` po korekcie reguły.

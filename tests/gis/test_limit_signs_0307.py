@@ -16,17 +16,18 @@ REPO = Path(__file__).resolve().parents[2]
 ORIGIN = (750000.0, 600000.0)
 
 
-def _net(bridge_attrs, oneway="no"):
-    """Straight east-west road 0..600 m in three edges; the middle one (200..400 m) is the bridge."""
+def _net(bridge_attrs, oneway="no", stations=(0, 200, 400, 600), bridge_edges=(1,)):
+    """Straight east-west road with configurable approach lengths and restricted edges."""
     from roads import network
     ox, oy = ORIGIN
-    nodes = [{"id": f"n{i}", "x": ox + 200.0 * i, "y": oy} for i in range(4)]
+    nodes = [{"id": f"n{i}", "x": ox + s, "y": oy} for i, s in enumerate(stations)]
 
     def edge(i, extra):
         return {"id": f"e{i}", "from": f"n{i}", "to": f"n{i + 1}",
-                "geometry": [[ox + 200.0 * i, oy], [ox + 200.0 * (i + 1), oy]],
+                "geometry": [[ox + stations[i], oy], [ox + stations[i + 1], oy]],
                 "attrs": {"highway": {"v": "secondary"}, "oneway": {"v": oneway}, "lanes": {"v": 2}, **extra}}
-    g = {"nodes": nodes, "edges": [edge(0, {}), edge(1, bridge_attrs), edge(2, {})]}
+    g = {"nodes": nodes, "edges": [edge(i, bridge_attrs if i in bridge_edges else {})
+                                  for i in range(len(nodes) - 1)]}
     net = network.load(g, ORIGIN)
     for c in net.chains:
         n = len(c.line.s)
@@ -97,6 +98,66 @@ def test_oneway_bridge_gets_one_entry_and_no_limit_no_sign():
     pl, rep, codes = _placer(), {}, set()
     LS.limit_signs(pl, net, attrs, rep, codes)
     assert rep["limit_signs"]["structures"] == [] and not codes and not pl.items
+
+
+@pytest.mark.parametrize(("bridge_edge", "blocked_direction"), [(0, "forward"), (1, "backward")])
+def test_chain_boundary_skips_only_the_entry_without_approach(bridge_edge, blocked_direction):
+    net, attrs = _net(TYKOCIN, stations=(0, 30, 60), bridge_edges=(bridge_edge,))
+    pl = _placer()
+    result = LS.limit_signs(pl, net, attrs, {}, set())
+    (structure,) = result["structures"]
+    blocked, = (entry for entry in structure["entries"] if entry["dir"] == blocked_direction)
+    placed, = (entry for entry in structure["entries"] if entry["dir"] != blocked_direction)
+    assert not blocked["placed"] and blocked["reason"] == "no_upstream_space"
+    assert blocked["before_m"] is None
+    assert placed["placed"] and placed["before_m"] == pytest.approx(15)
+    assert len(pl.pts["sign"]) == 1
+
+
+@pytest.mark.parametrize(("trim", "distance"), [(0, 4.25), (4.25, None), (6, None)])
+def test_short_approach_respects_the_exact_entry_and_trim(trim, distance):
+    net, attrs = _net(TYKOCIN, stations=(0, 5.25, 30.75, 60))
+    net.chains[0].t_a = trim
+    result = LS.limit_signs(_placer(), net, attrs, {}, set())
+    fwd = result["structures"][0]["entries"][0]
+    assert fwd["dir"] == "forward" and fwd["entry_s"] == pytest.approx(5.25)
+    if distance is None:
+        assert not fwd["placed"] and fwd["reason"] == "no_upstream_space"
+    else:
+        assert fwd["placed"] and fwd["before_m"] == pytest.approx(distance)
+        assert fwd["entry_s"] - fwd["s"] == pytest.approx(distance)
+
+
+def test_reversed_oneway_signs_the_east_entry_of_the_entire_run():
+    net, attrs = _net(TYKOCIN, oneway="-1", stations=(0, 20, 40, 60, 80), bridge_edges=(1, 2))
+    pl = _placer()
+    result = LS.limit_signs(pl, net, attrs, {}, set())
+    (structure,) = result["structures"]
+    (entry,) = structure["entries"]
+    assert entry["dir"] == "backward" and entry["edge"] == "e2"
+    assert entry["placed"] and entry["before_m"] == pytest.approx(15)
+    assert entry["e"] == pytest.approx(75) and entry["n"] > 0
+    assert len(pl.pts["sign"]) == 1
+
+
+def test_full_trim_interval_produces_no_posts():
+    net, attrs = _net(TYKOCIN, stations=(0, 20, 40, 60))
+    net.chains[0].t_a = net.chains[0].t_b = 30
+    pl = _placer()
+    result = LS.limit_signs(pl, net, attrs, {}, set())
+    assert [entry["reason"] for entry in result["structures"][0]["entries"]] == ["no_upstream_space"] * 2
+    assert not pl.items
+
+
+def test_occupied_approach_retries_only_upstream_and_reports_exhaustion():
+    net, attrs = _net(TYKOCIN)
+    pl = _placer()
+    LS.limit_signs(pl, net, attrs, {}, set())
+    rep = LS.limit_signs(pl, net, attrs, {}, set())
+    assert all(entry["before_m"] == pytest.approx(19) for entry in rep["structures"][0]["entries"])
+    LS.limit_signs(pl, net, attrs, {}, set())
+    rep = LS.limit_signs(pl, net, attrs, {}, set())
+    assert [entry["reason"] for entry in rep["structures"][0]["entries"]] == ["near_sign"] * 2
 
 
 def test_tykocin_bridge_edge_in_the_graph():
