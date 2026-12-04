@@ -78,8 +78,11 @@ def analyze(process_csv, events_csv):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Kod 0: komplet danych obu liczników. Kod 2: niepełne lub błędne dane.",
+    )
     parser.add_argument("process_csv", type=Path)
     parser.add_argument("events_csv", type=Path)
     args = parser.parse_args()
@@ -89,14 +92,19 @@ def main():
         parser.exit(2, f"{error}\n")
     print(f"Limit WORKING_VALUE: {THRESHOLD_MIB} MiB")
     print("Licznik | Boot 0 | Boot 1 | Boot 2 | Boot 3 | Zmiana 0-1 | Zmiana 1-2 | Zmiana 2-3 | Wzorzec")
+    exit_code = 0
     for key, levels in levels_by_metric.items():
         deltas = [
             right - left if left is not None and right is not None else None
             for left, right in zip(levels, levels[1:])
         ]
         values = ["-" if value is None else f"{value:g}" for value in levels + deltas]
-        print(" | ".join([key, *values, classify(levels)]))
+        pattern = classify(levels)
+        print(" | ".join([key, *values, pattern]))
+        if pattern == "INCOMPLETE":
+            exit_code = 2
+    return exit_code
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
