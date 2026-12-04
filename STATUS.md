@@ -2471,3 +2471,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Regresja odtworzyła po 2 kandydatów w APK i PNG przy obu ustawieniach `core.quotePath`, wobec po 1 oczekiwanego. Odtworzenie zatrzymało się na planie.
 - Następny krok. Odczytać indeks przez `git ls-files -z -- artifacts`, a potem powtórzyć `& $wg -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b408-s25/pytest-after tests/scripts/test_cleanup_artifacts.py`.
+
+- Krok 3. Wspólna ochrona PNG i APK czyta pełne nazwy z indeksu Git jako UTF-8 z separatorami NUL. Regresja i cztery bramki GIS przeszły 79/79.
+- Następny krok. Sprawdzić SHA-256 obrazów przed i po sprzątaniu kopii testowych, obejrzeć archiwalne PNG i zapisać `artifacts/codex-b408-s25/WYNIKI.md`.
