@@ -2733,3 +2733,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Bramki GIS 77/77. Sondy CLI dały 0→2 przy kolizji z filtrem i bez filtra. Pomiary 3→1, odrzucono oba pliki route-a. Kontrola 2 i 110/110/110. Pełne logi archiwalne przed i po mają zgodne SHA-256.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b442-s25/WYNIKI.md` po przygotowaniu i obejrzeniu plansz oraz zapisaniu raportu.
+
+- Obejrzano plansze PNG przed/po z syntetyczną kolizją i archiwalnymi klatkami High clear/overcast. Opublikowano WYNIKI.md, sprawdzono SHA-256 kopii i odsyłacze. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b442-s25/WYNIKI.md'` i wykonać opisaną kontrolę High clear/overcast przy integracji.
