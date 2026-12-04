@@ -2089,3 +2089,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest przez `wgpy.cmd`: 173 zaliczone, w tym cztery wymagane pliki budżetowe. Test listy regionów zgłasza pięć dodatkowych kafli w rejestrze. Próba ukośna sprawdza wspólną krawędź i użycie nadpisania z drugiego węzła OSM.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b267-s25/proba.py po`
+
+## codex-b267-s25 · przekazanie
+
+- Obejrzano PNG przed/po z góry i pod kątem dla dwóch torów oraz próby z mostem. Strefy płyt dwóch torów: `[1, 0] → [1, 1]`, G-4: dwa markery na jeden przejazd. Siatki i markery w 5 przypiętych migawkach identyczne. Raport i dowody skopiowano do artifacts/codex-b267-s25.
+- Powtórzenie błędu testu listy regionów na bazie potwierdzone. Kafle do odświeżenia: brak potwierdzonych. Odbiór Unity High clear/overcast po publikacji #12.
+- Następny krok lidera. `git log --oneline 18edbd96a..codex-b267-s25`
