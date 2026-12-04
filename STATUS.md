@@ -2755,3 +2755,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-443–B-445 oraz dowody. Zgodność 43/43 plików po SHA-256 i 25/25 odsyłaczy. Świeże kadry #12 UNVERIFIED. Unity, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r32-s25/WYNIKI.md'` i zlecić B-443, B-444, B-445 według kryteriów.
+
+### codex-b445-s25 — audyt uciętego klipu GPS
+- W bazie 8e9877087 nadal występuje redukcja pustej tablicy RMS. HANDOVER i raporty potwierdzają B-435 i B-306 oraz otwarte B-445 z rundy 32. Przeczytano ADR 0328.
+- Następny krok po przygotowaniu próbek: `pwsh -NoProfile -File artifacts/codex-b445-s25/proba.ps1 -Stan przed`.
