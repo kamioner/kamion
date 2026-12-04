@@ -2816,3 +2816,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-449–B-451, kolejką, kryteriami offline i wierszem ODBIOR-12. Sprawdzono 50/50 sum SHA-256 i 23/23 odsyłacze w kopii raportu. Unity, player, import i build_world: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r34-s25/WYNIKI.md'` i zlecić B-449 jako pierwsze.
+
+## codex-b451-s25
+- Krok 1. Sprawdzono HANDOVER, raport rundy 34, B-393, ADR 0060 i historię skryptu. Na wejściu referencyjnym 2 poprawne pary dają 2 pomiary, a maska ucięta do 48 B zatrzymuje CLI z kodem 1 bez JSON.
+- Następny krok po wdrożeniu diagnostyki: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_hedge_metrics.py
