@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0192/0199, raport rundy 12 i HANDOVER potwierdzają kalibrację CPU. Bieżący shader nadal liczy próg grupy ze stałym `stray`, a próg pojedynczego pokoju z wartością modulowaną.
 - Następny krok. `git diff -- game/Assets/_Project/Rendering/Shaders/KamionNightWindows.hlsl game/Assets/_Project/Rendering/Runtime/Sky/NightWindows.cs`
+
+## codex-b269-s25 · korekta progów
+
+- Shader liczy próg grupy ze zmodyfikowaną szansą pojedynczego pokoju. Komentarze CPU i ADR 0199 opisują `p` jako docelowy udział okien.
+- Następny krok. `uv run --no-project python artifacts/codex-b269-s25/proba.py`
