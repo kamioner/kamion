@@ -20,6 +20,8 @@ Porównanie granic prostokątów w EPSG:2180 daje co najmniej 20 480 m między n
 
 ## Zlecenia i odbiór
 
+Dwa warianty katalogowe magazyn ↔ gastronomia mają pomiary i protokół odbioru w [karcie B-209](B-209-HGV.md). Obie oferty czekają na odbiór.
+
 Propozycja zlecenia paletowego prowadzi od doków hali w bialystok-industrial-c (istniejący wpis hero_depot w overrides.yaml) do magazynu OSM way 1246216306, E 772653 N 616221 w dk8-korycin-10, rozpoznanego w polu poi syntezy. Drugi kandydat to dostawa zaopatrzenia na zaplecze gastronomii OSM node 12544025166 obok km 2,948, około 90 m od osi. Lokalizacja bramy, zgoda na wjazd, promienie manewru, nośność placu i możliwość powrotu zestawu są UNVERIFIED. Wyznaczyć dok na podstawie geometrii placu przed aktywacją oferty.
 
 Weryfikację wizualną i jazdę wykonać po dostarczeniu danych i pomiarach buildu #11. Po zajęciu slotu heavy zbudować najpierw pilota 02–03. Porównać PNG High clear i overcast przed/po z tych samych kamer na szwie, potem sprawdzić mosty nad Brzozówką (km 14,28), koło Popiołówki (km 19,80) i nad Kumiałką (km 26,89), bramę magazynu oraz rozjazd DW671. Sprawdzić graf i przejazd w obu kierunkach, następnie budżet w playerze. Po odbiorze scen użyć zestawu Data/build_regions.d67-etap5.json.
