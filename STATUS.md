@@ -2228,3 +2228,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r15-s25 · próby
 - Odtworzono 20 przypadków B-314–B-333. Śledzone zakresy #12 rozwiązują się do 68 i 81 regionów. Dwie archiwalne plansze High obejrzane.
 - Następny krok: Get-Content artifacts/codex-backlog-r15-s25/proby.log,artifacts/codex-backlog-r15-s25/proby-logi.log
+
+## codex-backlog-r15-s25 · przekazanie
+- WYNIKI.md zawiera 22 propozycje B-314–B-335, TOP-20 oraz wiersz odbioru #12. GIS 77/77, dystrybucja 124/124, licencje 36/38. Dwie zastane luki to 26 nieujętych manifestów DW678 i 6 ilustracji bez wpisu.
+- Przekazano raport, logi i trzy obejrzane plansze do C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r15-s25/. Świeży odbiór #12 pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok dla lidera: git log --first-parent --oneline a2d29d219..codex-backlog-r15-s25
