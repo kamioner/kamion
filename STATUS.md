@@ -2244,3 +2244,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Reprodukcja na kopiach CSV: brak drugiego pliku i błędny nagłówek zmieniają 1/4 SHA, a stara ścieżka zapisu pomija punkt podmiany używany w próbie regresji. Wszystkie 4 testy przed poprawką czerwone.
 - Następny krok: git diff -- tools/audio/telemetry0232.py
+
+- Odświeżanie przygotowuje i sprawdza komplet w katalogu na woluminie docelowym, zapisuje kopie i cofa udane podmiany po błędzie. Próby 4/4 PASS, każda odmowa zmienia 0/4 SHA, każde ponowienie publikuje 4/4 CSV.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

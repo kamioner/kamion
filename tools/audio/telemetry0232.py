@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import math
 import os
 import shutil
 import subprocess
@@ -70,25 +71,89 @@ def scene(name: str) -> Scene:
 
 
 # --------------------------------------------------------------------------- refresh (physics runner)
+def stage_csv(source: Path, target: Path) -> int:
+    with source.open(newline="", encoding="utf-8") as src, target.open("w", newline="\n", encoding="utf-8") as dst:
+        rows = csv.reader(src, strict=True)
+        header = next(rows, [])
+        for column in COLUMNS:
+            if header.count(column) != 1:
+                raise ValueError(f"{source}: expected exactly one {column!r} column")
+        indices = [header.index(column) for column in COLUMNS]
+        dst.write(",".join(COLUMNS) + "\n")
+        count = 0
+        for row in rows:
+            if len(row) != len(header):
+                raise ValueError(f"{source}:{rows.line_num}: expected {len(header)} fields, got {len(row)}")
+            fields = []
+            for column, index in zip(COLUMNS, indices):
+                try:
+                    value = float(row[index])
+                except ValueError as error:
+                    raise ValueError(f"{source}:{rows.line_num}: invalid number in {column!r}") from error
+                if not math.isfinite(value):
+                    raise ValueError(f"{source}:{rows.line_num}: non-finite number in {column!r}")
+                fields.append(f"{value:.6g}")
+            dst.write(",".join(fields) + "\n")
+            count += 1
+        if not count:
+            raise ValueError(f"{source}: no telemetry rows")
+        return count
+
+
 def refresh() -> None:
     dotnet = os.environ.get("DOTNET") or shutil.which("dotnet")
     if not dotnet:
         raise SystemExit("dotnet (.NET 8 SDK) not found: set DOTNET=<path to dotnet> or use the committed telemetry")
     TELE_DIR.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        cmd = [dotnet, "run", "--project", str(ROOT / "tools" / "physics-runner" / "Runner"), "-c", "Release", "--",
-               "--scenarios", str(SCEN_DIR), "--no-multi", "--out", tmp]
-        subprocess.run(cmd, check=True, env={**os.environ, "DOTNET_CLI_TELEMETRY_OPTOUT": "1"})
-        for sc in SCENES:
-            with open(Path(tmp) / f"{sc.scenario}.csv", newline="", encoding="utf-8") as f:
-                rows = list(csv.reader(f))
-            idx = [rows[0].index(c) for c in COLUMNS]
-            out = TELE_DIR / f"{sc.scenario.replace('@', '_')}.csv"
-            with open(out, "w", newline="\n", encoding="utf-8") as f:
-                f.write(",".join(COLUMNS) + "\n")
-                for r in rows[1:]:
-                    f.write(",".join(f"{float(r[i]):.6g}" for i in idx) + "\n")
-            print(f"{out.relative_to(ROOT)}: {len(rows) - 1} rows")
+    # Stay on the destination volume and reserve the set for this refresh.
+    work = TELE_DIR / ".refresh"
+    work.mkdir()
+    cleanup = True
+    try:
+        staged = work / "staged"
+        staged.mkdir()
+        published_counts = {}
+        with tempfile.TemporaryDirectory(dir=work) as tmp:
+            cmd = [dotnet, "run", "--project", str(ROOT / "tools" / "physics-runner" / "Runner"), "-c", "Release", "--",
+                   "--scenarios", str(SCEN_DIR), "--no-multi", "--out", tmp]
+            subprocess.run(cmd, check=True, env={**os.environ, "DOTNET_CLI_TELEMETRY_OPTOUT": "1"})
+            for sc in SCENES:
+                name = f"{sc.scenario.replace('@', '_')}.csv"
+                published_counts[name] = stage_csv(Path(tmp) / f"{sc.scenario}.csv", staged / name)
+
+        backups = work / "backups"
+        backups.mkdir()
+        for name in published_counts:
+            target = TELE_DIR / name
+            if target.exists():
+                shutil.copyfile(target, backups / name)
+
+        published = []
+        try:
+            for name in published_counts:
+                os.replace(staged / name, TELE_DIR / name)
+                published.append(name)
+        except (OSError, KeyboardInterrupt) as error:
+            for name in reversed(published):
+                target = TELE_DIR / name
+                backup = backups / name
+                try:
+                    if backup.exists():
+                        os.replace(backup, target)
+                    else:
+                        target.unlink()
+                except OSError as rollback_error:
+                    cleanup = False
+                    error.add_note(f"Could not restore {target}: {rollback_error}")
+            if not cleanup:
+                error.add_note(f"Refresh blocked pending recovery. Recovery files kept at {work}")
+            raise
+
+        for name, count in published_counts.items():
+            print(f"{TELE_DIR / name}: {count} rows")
+    finally:
+        if cleanup:
+            shutil.rmtree(work)
 
 
 # --------------------------------------------------------------------------- audio inputs
