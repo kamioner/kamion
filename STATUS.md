@@ -2727,3 +2727,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b442-s25 — kolizja ID w pomiarze asfaltu
 - Sprawdzono HANDOVER, raport rundy 31, B-395, B-423, B-432 i ADR 0080. B-442 jest otwarte. Sonda bazowa z kolizją zwróciła kod 0, 3 pomiary i medianę 80/80/80, a kontrola 2 pomiary i 110/110/110. Zapisano punkt odniesienia High clear/overcast.
 - Następny krok po wdrożeniu kontroli ID: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py`.
+
+- Dodano sprawdzanie ID po filtracji wejść. Kolizja wyklucza wszystkie pliki tego ID, wskazuje ich ścieżki i daje kod 2. Próby CLI 30/30, w tym bez filtra, z filtrem i dla dwóch katalogów pogodowych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

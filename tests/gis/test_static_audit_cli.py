@@ -120,6 +120,19 @@ def test_photo_scan_reports_unreadable_image_and_keeps_good_photo(script_name, m
     assert ("overcast candidates: 1" if mode == "scan" else f"{tmp_path}: n=1") in result.out
 
 
+def test_road_sky_photos_accept_same_stem(tmp_path, monkeypatch, capsys):
+    image = Image.new("RGB", (64, 64), (192, 192, 192))
+    for suffix in ("png", "jpg"):
+        image.save(tmp_path / f"reference.{suffix}")
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [str(script), "photos", str(tmp_path)])
+    runpy.run_path(str(script), run_name="__main__")
+
+    result = capsys.readouterr()
+    assert f"{tmp_path}: n=2" in result.out
+    assert not result.err
+
+
 @pytest.mark.parametrize("box_args", [
     ["0.7,0.62,0.3,0.92"], ["0.3,0.92,0.7,0.62"], ["0.3,0.62,0.3,0.92"],
     ["nan,0.62,0.7,0.92"], ["0.3,0.62,0.7,inf"], ["-inf,0.62,0.7,0.92"],
@@ -207,3 +220,46 @@ def test_road_sky_requires_requested_frames_in_each_directory(problem, tmp_path,
         assert f"{partial}: frame 'route-b': {reason}" in result.err
         assert f"{partial}: n=1" in result.out
         assert "median road RGB 80/80/80" in result.out
+
+
+@pytest.mark.parametrize("selection", [[], ["--only", "route-a,route-b"]], ids=["all", "only"])
+def test_road_sky_excludes_duplicate_frame_inputs_per_directory(selection, tmp_path, monkeypatch, capsys):
+    clear = tmp_path / "clear"
+    overcast = tmp_path / "overcast"
+    for directory in (clear, overcast):
+        directory.mkdir()
+        Image.new("RGB", (160, 90), (80, 80, 80)).save(directory / "route-a.png")
+        Image.new("RGB", (160, 90), (140, 140, 140)).save(directory / "route-b.JPG")
+        for stem in ("route-a_mask", "route-a-envcube", "cab-front"):
+            for suffix in ("png", "jpg"):
+                (directory / f"{stem}.{suffix}").write_bytes(b"ignored auxiliary image")
+        (directory / "route-a.txt").write_text("ignored extension", encoding="utf-8")
+        if selection:
+            for suffix in ("png", "jpg"):
+                (directory / f"unrequested.{suffix}").write_bytes(b"ignored by --only")
+
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [str(script), "frames", str(clear), str(overcast), *selection])
+    runpy.run_path(str(script), run_name="__main__")
+    control = capsys.readouterr()
+    assert not control.err
+    assert f"{clear}: n=2" in control.out
+    assert f"{overcast}: n=2" in control.out
+    assert control.out.count("median road RGB 110/110/110") == 2
+
+    duplicate = clear / "route-a.jpg"
+    Image.new("RGB", (160, 90), (40, 40, 40)).save(duplicate)
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert "frame 'route-a': duplicate inputs" in result.err
+    assert str(duplicate) in result.err and str(clear / "route-a.png") in result.err
+    assert "missing" not in result.err
+    assert str(overcast) not in result.err
+    assert f"{clear}: n=1" in result.out
+    assert f"{overcast}: n=2" in result.out
+    assert "median road RGB 140/140/140" in result.out
+    assert result.out.count("median road RGB 110/110/110") == 1
+    assert sum(line.startswith("  route-a ") for line in result.out.splitlines()) == 1
