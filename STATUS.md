@@ -2119,3 +2119,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `clip_audit` rozróżnia `silence` i `below_gate`, raportuje puste `lufs_i` i `delta_lu` w obu przypadkach oraz zachowuje klasyfikację klipów mierzalnych. Obejrzano PNG przed/po. Bank 398 klipów dał identyczne CSV, GIS 77/77.
 - Następny krok. `git diff --check f6acd79f1` po zakończeniu pełnej serii audio i porównać kopie dowodów przez `Get-FileHash`.
+
+## codex-b289-s25 · przekazanie
+
+- Odbiór offline zaliczony. Regresja 8/8, pełna seria audio 126/126, GIS 77/77. Raport i obejrzane PNG przed/po w `artifacts/codex-b289-s25/`. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12. `git log --first-parent --oneline f6acd79f1..codex-b289-s25`, potem audyt CSV źródeł wydania zgodnie z WYNIKI.md.
