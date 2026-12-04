@@ -2582,3 +2582,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pakowacz sprawdza format i zgodność zapisanych sum EXE, a przy tworzeniu tymczasowego ZIP-a weryfikuje bajty względem planu. Starsze buildy otrzymują ostrzeżenie w konsoli i manifeście. Odbiór B-420: 13/13 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist` oraz cztery bramki GIS.
+
+- Odbiór offline: 266/266 testów dystrybucji i 77/77 bramek GIS. Obejrzano obie plansze PNG. Podmiana EXE 15 → 15 B po planie zmienia kod 0 → 2 i zachowanie produktów 0/3 → 3/3. Zweryfikowano 9 kopii i 10 odsyłaczy raportu. Odbiór #12 i Unity UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b420-s25/WYNIKI.md' -Encoding utf8`.
