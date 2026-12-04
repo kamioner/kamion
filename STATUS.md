@@ -2621,3 +2621,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-428–B-430, TOP-20 rundy 27 i propozycją wiersza do ODBIOR-12. Potwierdzono sumy 11 kopii i istnienie celów 18 odsyłaczy. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r27-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b428-s25 — alias maski oznakowania
+- Sprawdzono zasady, ADR 0049, HANDOVER i raporty. W bazie `e1a425aa6` klucz jest zajmowany przed `measure`, a B-357 obsługuje czarny asfalt. B-428 pozostaje otwarte.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py` po dodaniu prób aliasów.
