@@ -14,7 +14,25 @@ def test_plan_raises_quiet_mix_to_target():
 
 
 def test_plan_within_tolerance_keeps_gain():
-    assert lufs_calibrate.plan(-18.4, -4.0, 2.5, -18.0, 1.0, -1.0)["code"] == 0
+    p = lufs_calibrate.plan(-18.4, -1.2, 2.5, -18.0, 1.0, -1.0)
+    assert p == {"delta_db": 0.0, "new_gain_db": 2.5, "predicted_lufs": -18.4,
+                 "predicted_true_peak_dbtp": -1.2, "code": 0}
+
+
+def test_plan_within_tolerance_accepts_true_peak_at_ceiling():
+    assert lufs_calibrate.plan(-18.0, -1.0, 0.0, -18.0, 1.0, -1.0)["code"] == 0
+
+
+def test_plan_at_target_refuses_true_peak_above_ceiling():
+    p = lufs_calibrate.plan(-18.0, 0.0, 0.0, -18.0, 1.0, -1.0)
+    assert p["code"] == 2
+    assert p["predicted_true_peak_dbtp"] == 0.0
+
+
+def test_plan_checks_measured_peak_before_any_within_tolerance_attenuation():
+    p = lufs_calibrate.plan(-17.5, -0.8, 2.5, -18.0, 1.0, -1.0)
+    assert p["code"] == 2
+    assert p["predicted_true_peak_dbtp"] == -0.8
 
 
 def test_plan_refuses_gain_that_breaks_true_peak_ceiling():
