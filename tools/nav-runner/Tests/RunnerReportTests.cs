@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -11,24 +12,30 @@ namespace NavRunner.Tests
 {
     public sealed class RunnerReportTests : IDisposable
     {
+        const string Region = "bialystok-industrial-c";
         readonly string directory = Directory.CreateTempSubdirectory("nav-runner-").FullName;
         readonly string golden = Path.Combine(AppContext.BaseDirectory, "golden_routes.json");
 
         [Fact]
-        public void RepeatedRunsMatchApartFromElapsedTime()
+        public void DefaultAndExplicitSnapshotAgreeOnGraphAndRoutes()
         {
-            const string region = "bialystok-industrial-c";
-            var bytes = Resources.Load<TextAsset>(RouteGraph.ResourceFolder + region + RouteGraph.ResourceSuffix).bytes;
+            var bytes = DefaultGraphBytes();
             string frozenGraph = Path.Combine(directory, "frozen.bytes");
             File.WriteAllBytes(frozenGraph, bytes);
             string first = Path.Combine(directory, "first.json");
             string second = Path.Combine(directory, "second.json");
             Assert.Equal(0, Program.Main(new[] { golden, "--report", first }));
-            Assert.Equal(0, Program.Main(new[] { "--krtg", frozenGraph, "--report", second, golden }));
+            Assert.Equal(0, Program.Main(new[] { "--krtg", frozenGraph, "--krtg-region", Region, "--report", second, golden }));
 
             var a = Read(first);
             var b = Read(second);
             Assert.Equal(1, (int)a["schemaVersion"]);
+            Assert.Equal(Region, (string)a["graph"]["region"]);
+            Assert.Equal(Region, (string)a["golden"]["region"]);
+            Assert.Equal("resource", (string)a["graph"]["regionSource"]);
+            Assert.Equal(RouteGraph.ResourceFolder + Region + RouteGraph.ResourceSuffix, (string)a["graph"]["input"]);
+            Assert.Equal("argument", (string)b["graph"]["regionSource"]);
+            Assert.Equal(frozenGraph, (string)b["graph"]["input"]);
             Assert.Equal(RouteGraph.Parse(bytes).Version, (int)a["graph"]["version"]);
             Assert.Equal(Hash(bytes), (string)a["graph"]["sha256"]);
             Assert.Equal(Hash(File.ReadAllBytes(golden)), (string)a["golden"]["sha256"]);
@@ -45,8 +52,96 @@ namespace NavRunner.Tests
                 var timing = report["timing"].AsObject();
                 Assert.True((double)timing["msPerPlan"] >= 0);
                 timing.Remove("msPerPlan");
+                report["graph"].AsObject().Remove("regionSource");
+                report["graph"].AsObject().Remove("input");
             }
             Assert.True(JsonNode.DeepEquals(a, b));
+        }
+
+        [Theory]
+        [InlineData(false, "\"synthetic-other-region\"", "does not match")]
+        [InlineData(true, "\"synthetic-other-region\"", "does not match")]
+        [InlineData(false, null, "non-empty string 'region'")]
+        [InlineData(false, "null", "non-empty string 'region'")]
+        [InlineData(false, "123", "non-empty string 'region'")]
+        [InlineData(false, "\" \"", "non-empty string 'region'")]
+        public void InvalidGoldenRegionFailsBeforePlanning(bool useKrtg, string regionJson, string expectedError)
+        {
+            var doc = Read(golden);
+            if (regionJson == null)
+                doc.AsObject().Remove("region");
+            else
+                doc["region"] = JsonNode.Parse(regionJson);
+            string input = Path.Combine(directory, "invalid-region.json");
+            File.WriteAllText(input, doc.ToJsonString());
+            string output = Path.Combine(directory, "report.json");
+            var args = new List<string> { input, "--report", output };
+            byte[] graph = DefaultGraphBytes();
+            if (useKrtg)
+            {
+                string path = Path.Combine(directory, Region + "_route.bytes");
+                File.WriteAllBytes(path, graph);
+                args.AddRange(new[] { "--krtg", path });
+            }
+
+            Assert.Equal(2, Program.Main(args.ToArray()));
+
+            var report = Read(output);
+            Assert.False((bool)report["passed"]);
+            Assert.Equal(Region, (string)report["graph"]["region"]);
+            Assert.Equal(useKrtg ? "filename" : "resource", (string)report["graph"]["regionSource"]);
+            Assert.Equal(Hash(graph), (string)report["graph"]["sha256"]);
+            Assert.Contains(expectedError, (string)report["golden"]["error"]);
+            Assert.Equal(0, (int)report["golden"]["planned"]);
+            Assert.Empty(report["golden"]["routes"].AsArray());
+            Assert.Null(report["timing"]);
+        }
+
+        [Fact]
+        public void CanonicalKrtgFilenameSuppliesTheRegion()
+        {
+            const string region = "synthetic-other-region";
+            string path = Path.Combine(directory, region + "_route.bytes");
+            byte[] graph = DefaultGraphBytes();
+            File.WriteAllBytes(path, graph);
+            var doc = Read(golden);
+            doc["region"] = region;
+            string input = Path.Combine(directory, "matching-region.json");
+            File.WriteAllText(input, doc.ToJsonString());
+            string output = Path.Combine(directory, "report.json");
+
+            Assert.Equal(0, Program.Main(new[] { input, "--krtg", path, "--report", output }));
+
+            var report = Read(output);
+            Assert.Equal(region, (string)report["graph"]["region"]);
+            Assert.Equal("filename", (string)report["graph"]["regionSource"]);
+            Assert.Equal(path, (string)report["graph"]["input"]);
+            Assert.Equal(Hash(graph), (string)report["graph"]["sha256"]);
+            Assert.Equal(region, (string)report["golden"]["region"]);
+            Assert.Equal(doc["routes"].AsArray().Count, (int)report["golden"]["planned"]);
+            Assert.True((bool)report["passed"]);
+        }
+
+        [Theory]
+        [InlineData("frozen.bytes", null)]
+        [InlineData("bialystok-industrial-c_route.bytes", "synthetic-other-region")]
+        [InlineData(null, "bialystok-industrial-c")]
+        public void MissingOrConflictingGraphIdentityIsAUsageError(string filename, string region)
+        {
+            var args = new List<string> { golden };
+            if (filename != null)
+            {
+                string path = Path.Combine(directory, filename);
+                File.WriteAllBytes(path, DefaultGraphBytes());
+                args.AddRange(new[] { "--krtg", path });
+            }
+            if (region != null)
+                args.AddRange(new[] { "--krtg-region", region });
+            string output = Path.Combine(directory, "report.json");
+            args.AddRange(new[] { "--report", output });
+
+            Assert.Equal(1, Program.Main(args.ToArray()));
+            Assert.False(File.Exists(output));
         }
 
         [Fact]
@@ -334,8 +429,7 @@ namespace NavRunner.Tests
             Assert.Equal(Hash(File.ReadAllBytes(input)), (string)goldenResult["sha256"]);
             Assert.Equal(0, (int)goldenResult["planned"]);
             Assert.Empty(goldenResult["routes"].AsArray());
-            Assert.Null(report["timing"]["forwardStatus"]);
-            Assert.Null(report["timing"]["reverseStatus"]);
+            Assert.Null(report["timing"]);
         }
 
         [Fact]
@@ -386,6 +480,20 @@ namespace NavRunner.Tests
         }
 
         [Fact]
+        public void GoldenWritePreservesInputForADifferentRegion()
+        {
+            var doc = Read(golden);
+            doc["region"] = "synthetic-other-region";
+            string input = Path.Combine(directory, "wrong-region.json");
+            File.WriteAllText(input, doc.ToJsonString());
+            byte[] before = File.ReadAllBytes(input);
+
+            Assert.Equal(2, Program.Main(new[] { "--write-golden", input }));
+            Assert.Equal(before, File.ReadAllBytes(input));
+            Assert.Equal(new[] { input }, Directory.GetFiles(directory));
+        }
+
+        [Fact]
         public void GoldenWritePublishesAllRoutesAndTheResultPassesComparison()
         {
             var doc = Read(golden);
@@ -406,6 +514,9 @@ namespace NavRunner.Tests
             Assert.Equal(0, (int)report["golden"]["mismatches"]);
             Assert.True((bool)report["golden"]["routes"][0]["costMatches"]);
         }
+
+        static byte[] DefaultGraphBytes() =>
+            Resources.Load<TextAsset>(RouteGraph.ResourceFolder + Region + RouteGraph.ResourceSuffix).bytes;
 
         static JsonNode Read(string file) => JsonNode.Parse(File.ReadAllText(file));
         static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
