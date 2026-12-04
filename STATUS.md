@@ -2293,3 +2293,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25
+
+## codex-b343-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty rundy 16 i ADR 0137/0138. `--root` wybiera manifest i odczyty barwy, a dwie ścieżki w `el_verify.main` wciąż wskazują domyślny bank (metryki pętli i siatki widm).
+- Następny krok: `git diff -- tools/audio/tests/test_el_verify.py` po dodaniu próby dwóch banków przed poprawką.
