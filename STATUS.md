@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport rundy 13 i kod potwierdzają otwarte B-279. `Scenario.Load` sprawdza wersję formatu, a kursor runnera czeka na pierwszy przyszły wpis. Przejrzano HANDOVER i ADR 0004.
 - Następny krok. `dotnet build tools/physics-runner/Runner -c Release` i próba trzech harmonogramów przez `--scenarios`.
+
+## codex-b279-s25 · reprodukcja
+
+- CLI zwróciło 0 we wszystkich czterech próbach. Odwrócony harmonogram obniżył ciśnienie dopiero w próbce 0,21 s. Wpis na 0,31 s przy próbie 0,30 s został pominięty. Równoczesne wpisy zależą od kolejności tablicy, zgodnie z oczekiwaniem.
+- Następny krok. `dotnet test tools/physics-runner/Tests -c Release --filter FullyQualifiedName~ScenarioEventTests` po wdrożeniu walidacji.
