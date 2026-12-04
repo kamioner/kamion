@@ -1,0 +1,91 @@
+{
+  "chm": {
+    "dk65-04": {
+      "snapshot_mask": "BDOT10k OT_PTLZ_A + 40 m",
+      "bdot_source_sha256": "ab2db6e183cf047e9e11eb6f878a254567e8c96605a225cbc8c4f8a01ca399c7",
+      "authored_tree_stands": 0,
+      "same_rgb_as_merged_product": true,
+      "coverage": {
+        "status": "measured",
+        "full_cells": 22004,
+        "partial_cells": 0,
+        "missing_cells": 0,
+        "valid_sample_share": 1.0
+      },
+      "cells_changed_height_or_cover": 0,
+      "gaps_before": 13,
+      "gaps_after": 1,
+      "area_before_m2": 2389.514165932049,
+      "area_after_m2": 1947.0075070498442
+    },
+    "dk65-05": {
+      "snapshot_mask": "BDOT10k OT_PTLZ_A + 40 m",
+      "bdot_source_sha256": "b0f6a65e118f3c886e67786463eba332c025dfa000d1b05f4f34bd52d6195c88",
+      "authored_tree_stands": 0,
+      "same_rgb_as_merged_product": true,
+      "coverage": {
+        "status": "measured",
+        "full_cells": 110726,
+        "partial_cells": 0,
+        "missing_cells": 0,
+        "valid_sample_share": 1.0
+      },
+      "cells_changed_height_or_cover": 0,
+      "gaps_before": 40,
+      "gaps_after": 10,
+      "area_before_m2": 41857.12645760934,
+      "area_after_m2": 40254.359600290976
+    }
+  },
+  "water": {
+    "dk65-02": {
+      "flow_before_m2": 67155.99968934072,
+      "flow_after_m2": 66400.06956419875,
+      "sheet_without_bank_coverage_m2": 0.0,
+      "bank_without_sheet_coverage_m2": 0.0,
+      "axis_fallback_count": 0
+    },
+    "dk65-03": {
+      "flow_before_m2": 52426.313886577285,
+      "flow_after_m2": 53137.11757166109,
+      "sheet_without_bank_coverage_m2": 1223.8030445271606,
+      "bank_without_sheet_coverage_m2": 1.6673835089038551,
+      "axis_fallback_count": 1
+    },
+    "dw671-tykocin-01": {
+      "flow_before_m2": 13809.42446420714,
+      "flow_after_m2": 13809.42446420714,
+      "sheet_without_bank_coverage_m2": 13809.424464207124,
+      "bank_without_sheet_coverage_m2": 0.0,
+      "axis_fallback_count": 0
+    },
+    "dw671-tykocin-08": {
+      "flow_before_m2": 44740.73125187805,
+      "flow_after_m2": 45923.181210400704,
+      "sheet_without_bank_coverage_m2": 20250.300188571437,
+      "bank_without_sheet_coverage_m2": 195.65057764197851,
+      "axis_fallback_count": 5
+    },
+    "dw671-tykocin-09": {
+      "flow_before_m2": 24886.160767514546,
+      "flow_after_m2": 24951.10924460492,
+      "sheet_without_bank_coverage_m2": 1428.6345451957422,
+      "bank_without_sheet_coverage_m2": 0.0,
+      "axis_fallback_count": 1
+    },
+    "knyszyn-s": {
+      "flow_before_m2": 9600.059142120672,
+      "flow_after_m2": 9600.059142120672,
+      "sheet_without_bank_coverage_m2": 905.817013422212,
+      "bank_without_sheet_coverage_m2": 0.0,
+      "axis_fallback_count": 0
+    },
+    "tykocin": {
+      "flow_before_m2": 148472.75391269397,
+      "flow_after_m2": 155257.10010587433,
+      "sheet_without_bank_coverage_m2": 11007.12261179291,
+      "bank_without_sheet_coverage_m2": 125.2694608506359,
+      "axis_fallback_count": 13
+    }
+  }
+}

@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from tools.worldgen.qa.seam_section import acc
-from tools.worldgen.terrain_mesh import chunks, edge_lighting
+from tools.worldgen.terrain_mesh import chunks, edge_lighting, seams
 from tools.worldgen.terrain_mesh.gltf import GLB
 
 
@@ -121,6 +121,32 @@ def test_corner_and_stale_plan():
         edge_lighting.profiles(plan, "nw", tiles["nw"])
     assert edge_lighting.chunk_mask({"north": 1, "west": 1}, 0, 0, 8) == 9
     assert edge_lighting.chunk_mask({"north": 1, "west": 1}, 6, 6, 8) == 0
+
+
+def test_normal_plan_uses_reconciled_geometry():
+    pair, sides = _tiles("east")
+    pair["b"][1][:] += 2
+    grids = {name: chunks.lod_grids(z.copy(), z < 0) for name, (_, z) in pair.items()}
+    original = {name: edge_lighting.snapshot(bounds, grids[name][1])
+                for name, (bounds, _) in pair.items()}
+    old_lighting = edge_lighting.make_plan(original)
+    geometry = {name: seams.snapshot(bounds, grids[name]) for name, (bounds, _) in pair.items()}
+    plan = seams.make_plan(geometry)
+    for name in pair:
+        seams.apply(plan, name, geometry[name], grids[name])
+    adjusted = {name: edge_lighting.snapshot(bounds, grids[name][1])
+                for name, (bounds, _) in pair.items()}
+    with pytest.raises(ValueError, match="inputs changed"):
+        edge_lighting.profiles(old_lighting, "b", adjusted["b"])
+
+    lighting = edge_lighting.make_plan(adjusted)
+    exports = [chunks.build_chunks(z, z < 0, xmin, ymax, SIZE, grids=grids[name],
+                                   edge_normals=edge_lighting.profiles(lighting, name, adjusted[name]))
+               for name, ((xmin, _, _, ymax), z) in pair.items()]
+    for lod in range(len(chunks.LODS)):
+        west, east = [_read_edge(tile, side, lod) for tile, side in zip(exports, sides)]
+        np.testing.assert_array_equal(west[0], east[0])
+        np.testing.assert_array_equal(west[1], east[1])
 
 
 def test_smooth_quadratic_uses_two_sided_gradient():

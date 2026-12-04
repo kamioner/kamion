@@ -36,6 +36,31 @@ def test_partial_coverage_from_backlog_probe():
     assert p.report["skipped"][0]["area_m2"] == 3
 
 
+def test_partial_outline_and_bdot_axis_keep_the_same_wet_seam(monkeypatch):
+    survey = shapely.box(2, 8, 16, 14)
+    osm = shapely.box(12, 8, 32, 14)
+    src = sources(survey, osm)
+    src["bdot10k"]["OT_SWRS_L"] = [
+        {"id": "axis:0", "props": {"szerokosc": 4.0},
+         "geometry": mapping(shapely.LineString([(28, 11), (42, 11)]))}
+    ]
+    west_height, east_height = np.full((21, 21), 100.0), np.full((21, 21), 103.0)
+    west_height[:, -1] = east_height[:, 0] = 101.0
+    west_hf, east_hf = _HF(west_height), _HF(east_height)
+    east_hf.x0 = 20
+    west = water.Plan(src, (0, 0), west_hf, shapely.box(0, 0, 20, 20), shapely.Polygon())
+    east = water.Plan(src, (0, 0), east_hf, shapely.box(20, 0, 40, 20), shapely.Polygon())
+    np.testing.assert_array_equal(west.mask[:, -1], east.mask[:, 0])
+    np.testing.assert_array_equal(west.level[:, -1], east.level[:, 0])
+    assert west.mask[:, -1].sum() == 7
+    assert east.flow.covers(shapely.box(32, 9, 40, 13))
+    assert east.report["bodies"][-1]["representation"] == "centerline_buffer"
+    monkeypatch.setattr(water, "load", lambda _: src)
+    banks = water_banks._water_local("fixture", (0, 0))
+    seam = shapely.LineString([(20, 0), (20, 20)])
+    assert banks.intersection(seam).equals(east.flow.intersection(seam))
+
+
 @pytest.mark.parametrize("reverse", [False, True])
 def test_side_branch_and_competing_bank_in_one_polygon(monkeypatch, reverse):
     survey = shapely.box(0, 0, 30, 8)

@@ -2239,3 +2239,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Scalono codex-b271-s25. Następny krok: git merge --no-ff --no-commit codex-b272-s25.
 
 - Scalono codex-b272-s25. Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py.
+
+- Odbiór po scaleniach: 77/77 budżetów, 210 zaliczonych w GIS ukierunkowanym i jeden znany przypadek listy regionów kolejowych. Dwie dodatkowe próby szwów wody i terenu przeszły. Na DK65-04/05 rastrowy audyt CHM dał 13→1 i 40→10 części luk. Poprawiono odczyt Player.log w połączonym parserze.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests tests/dist.

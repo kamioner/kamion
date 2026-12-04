@@ -243,8 +243,7 @@ def load_run(directory: Path, expected_scene: str | None = None,
     log_path = directory / "Player.log"
     if log_path.is_file():
         with log_path.open(encoding="utf-8-sig", errors="replace") as log:
-            window_start = _process_window_start(directory, run.get("recording") or {}) if process else None
-    stream_events = tuple(line.strip() for line in log if line.startswith("[STREAM] route continued "))
+            stream_events = tuple(line.strip() for line in log if line.startswith("[STREAM] route continued "))
     return Run(run, frames, memory, process, player_exit_code, player_timed_out,
                expected_scene, tuple(transition_scenes or ()), stream_events, window_start)
 
