@@ -2388,3 +2388,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `code tools/perf/src/perfgate/formats.py tools/perf/tests/test_formats.py`.
 - Krok 2. Parser zwraca oba czujniki z kompletem pól i zgłasza ParseError dla uszkodzonego rekordu. Testy parserów: 15 zaliczonych. Wynik wszystkich 62 archiwalnych plików ma identyczny SHA-256 przed i po.
 - Następny krok: `Push-Location tools/perf; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider; Pop-Location`. Następnie bramki GIS z katalogu worktree.
+- Krok 3. perfgate 71/71, GIS 77/77. Obejrzano PNG przed i po. Raport i dowody skopiowano do wspólnego katalogu artefaktów i sprawdzono hashe. B-377 zaliczone offline, 0 kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12: `git diff 0f936a396..codex-b377-s25`.
