@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
+
+import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location("stream_report", REPO / "scripts" / "stream-report.py")
@@ -53,3 +56,45 @@ def test_gate_flags_reset_late_tile_spikes_and_memory(tmp_path):
 
 def test_gate_off_when_streaming_was_not_on():
     assert sr.gate(sr.parse_log("[STREAM] off: no neighbour tile scene"), None, None, 12, None)[0].startswith("streaming was not on")
+
+
+PACK_SCENE = "World_bialystok-kleeberga_High_Tile"
+BOUNDARY_SCENE = "World_dk65-01_High_Tile"
+PACK_REASON = "pack not usable (verify / load / no tile scene)"
+BOUNDARY_REASON = "not in the build"
+PACK_CLOSURE = f"[STREAM] {PACK_SCENE}: {PACK_REASON}: seam stays closed"
+BOUNDARY_CLOSURE = f"W Unity: [STREAM] {BOUNDARY_SCENE} {BOUNDARY_REASON}: seam stays closed"
+
+
+@pytest.mark.parametrize(("closures", "required", "blocking"), [
+    ((PACK_CLOSURE,), (), ((PACK_SCENE, PACK_REASON),)),
+    ((BOUNDARY_CLOSURE,), (), ()),
+    ((PACK_CLOSURE, BOUNDARY_CLOSURE), (PACK_SCENE,), ((PACK_SCENE, PACK_REASON),)),
+    ((PACK_CLOSURE, BOUNDARY_CLOSURE), (BOUNDARY_SCENE,), ((BOUNDARY_SCENE, BOUNDARY_REASON),)),
+    ((PACK_CLOSURE, BOUNDARY_CLOSURE), (PACK_SCENE, BOUNDARY_SCENE),
+     ((PACK_SCENE, PACK_REASON), (BOUNDARY_SCENE, BOUNDARY_REASON))),
+    ((PACK_CLOSURE, BOUNDARY_CLOSURE), ("World_bialystok-maczka_High_Tile",), ()),
+])
+def test_gate_distinguishes_closed_seams(tmp_path, capsys, closures, required, blocking):
+    log = tmp_path / "player.log"
+    timely = "\n".join(line for line in LOG.splitlines() if "[STREAM] on:" in line or "vehicle 212 m" in line)
+    log.write_text(timely + "\n" + "\n".join(closures), encoding="utf-8")
+    args = ["--log", str(log)]
+    for scene in required:
+        args.extend(["--required-scene", scene])
+    assert sr.main(args + ["--gate", "--json"]) == int(bool(blocking))
+    report = json.loads(capsys.readouterr().out)
+    details = []
+    if PACK_CLOSURE in closures:
+        details.append({"scene": PACK_SCENE, "kind": "pack_not_usable", "reason": PACK_REASON})
+    if BOUNDARY_CLOSURE in closures:
+        details.append({"scene": BOUNDARY_SCENE, "kind": "not_in_build", "reason": BOUNDARY_REASON})
+    assert report["log"]["closed_seams"] == len(closures)
+    assert report["log"]["closed_seam_details"] == details
+    assert report["gate_failures"] == [f"closed seam to {scene}: {reason}" for scene, reason in blocking]
+
+    assert sr.main(args) == 0
+    summary = capsys.readouterr().out
+    for detail in details:
+        assert f"seam    {detail['scene']}: {detail['reason']}" in summary
+    assert ("GATE    FAIL" if blocking else "GATE    PASS") in summary

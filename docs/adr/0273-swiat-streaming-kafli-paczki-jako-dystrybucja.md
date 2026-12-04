@@ -311,3 +311,12 @@ referencja): High korytarz VRAM dedykowany 1,07–1,87 GB z 8 GB, pamięć prywa
 szczyt 1964–2074 MB; górne wartości z `artifacts/d3d-ab`). Zapas: Low 850 − 796,2 = 53,8 MB, High 2000 − 1935,2 = 64,8 MB
 (bez +10 % z §6 — margines świadomie mniejszy). Kod: `StreamingSettings.BudgetForTier` (`StreamingPolicy.cs`), testy
 `StreamingContentChoiceTests`, `WorldStreamingPolicyTests`. Uwaga: Medium (800) jest teraz niższe od Low (850) — do decyzji.
+
+## Odbiór zamknięć szwów w logu playera (B-341)
+
+`scripts/stream-report.py` podaje nazwę sceny i przyczynę dla komunikatów `pack not usable` oraz `not in the build`.
+JSON zachowuje licznik `log.closed_seams` i dodaje `log.closed_seam_details` z polami `scene`, `kind` i `reason`.
+Przy `--gate` domyślnie blokuje zaobserwowaną awarię pakietu. Brak sceny w buildzie na granicy zakresu jest dopuszczalny.
+Powtarzalne `--required-scene World_<id>_High_Tile` ogranicza ocenę zamknięć do wskazanych scen trasy.
+Zamknięcie wymaganej sceny blokuje odbiór w obu przypadkach. Lista służy wyłącznie do oceny komunikatów
+o zamknięciu, a gotowość oceniają osobne wpisy `[STREAM] ready`.

@@ -2296,3 +2296,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-341: sprawdzono ADR 0273, WorldStreamer, HANDOVER i raporty. W aktualnej bazie oba komunikaty dają licznik 1 i exit 0 przy terminowym kaflu. Dowód w artifacts/codex-b341-s25/przed.txt.
 - Następny krok po wdrożeniu parsera: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py
+
+- B-341: parser dopisuje nazwę sceny i przyczynę do tekstu i JSON, zachowuje licznik. Bramka odróżnia awarię pakietu od granicy i obsługuje listę scen trasy. Testy parsera i CLI 9/9 PASS.
+- Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
