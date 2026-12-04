@@ -2477,3 +2477,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Cztery bramki GIS przeszły 77/77 w 65,60 s. Wygenerowano dwie plansze z logów rzeczywistych prób offline.
 - Następny krok. Obejrzeć `artifacts/codex-b410-s25/slot-before.png` i `slot-after.png`, opublikować WYNIKI.md z dowodami i sprawdzić sumy SHA-256 kopii.
+
+- Krok 5. Obejrzano PNG przed i po, opublikowano WYNIKI.md i zweryfikowano 6/6 sum SHA-256 po skopiowaniu dowodów. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline 3b88f46d9..codex-b410-s25`, następnie `pwsh -NoProfile -File tests/scripts/test-crash-repro-slot.ps1` po integracji.
