@@ -2774,3 +2774,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z wierszem do ODBIOR-12 i kopiami dowodów. Zweryfikowano 47/47 sum SHA-256 i 11/11 odsyłaczy. Odbiór playera #12 oraz świeże kadry pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b443-s25/WYNIKI.md'` i przeliczyć pełny zapis oraz dwie kopie z cofniętym licznikiem.
+
+### codex-backlog-r33-s25 — nowe luki offline
+- Baza 1c319090a zawiera scalenia B-443–B-445. Sprawdzono instrukcje, BACKLOG, HANDOVER i wykaz raportów rund 10–32. Do reprodukcji wybrano parametr bramki pamięci, skok prędkości z błędną próbką i obliczanie górnej połowy rozłącznych zacieków.
+- Następny krok po zapisaniu sond: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r33-s25/proby.py`.
