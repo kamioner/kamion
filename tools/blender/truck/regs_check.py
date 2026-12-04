@@ -55,7 +55,7 @@ class Report:
 
 
 def lamp_checks(r, veh, half_w, bb, name, src, edge=None, h=(None, None), n=2, sep=None):
-    """Symmetric pair: count, distance of the outer edge from the vehicle side, height band (lowest/highest point)."""
+    """Check count, distance from each vehicle side, height band and inner separation."""
     if not bb:
         r.add(veh, name, f"{n} szt.", "brak", False, src)
         return
@@ -63,8 +63,10 @@ def lamp_checks(r, veh, half_w, bb, name, src, edge=None, h=(None, None), n=2, s
     cnt = len({(b[0] + b[1]) > 0 for b in bb.values()}) if n == 2 else len(bb)
     r.add(veh, f"{name}: liczba", f">= {n}", str(cnt), cnt >= n, src)
     if edge is not None:
-        r.rng(veh, f"{name}: od krawędzi bocznej", f"<= {edge} mm", src, (half_w - max(abs(u[0]), abs(u[1]))) * MM,
-              hi=edge)
+        for side, sign, outer_index in (("L", -1, 0), ("P", 1, 1)):
+            outer = max((sign * b[outer_index] for b in bb.values() if sign * (b[0] + b[1]) > 0), default=None)
+            distance = (half_w - outer) * MM if outer is not None else None
+            r.rng(veh, f"{name}: od krawędzi bocznej {side}", f"<= {edge} mm", src, distance, hi=edge)
     if h[0] is not None:
         r.rng(veh, f"{name}: dolna krawędź", f">= {h[0]} mm", src, u[4] * MM, lo=h[0])
     if h[1] is not None:
