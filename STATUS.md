@@ -2730,3 +2730,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano sześć prób ZIP na izolowanym LocalLow. Baza zaliczyła 2, a 4 próby z kolizją loginu i skrótu zakończyły się błędem asercji na obu silnikach przy kodzie 0 kolektora.
 - Następny krok: poprawić anonimizację i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_collect_logs.py`.
+
+- Kolektor maskuje całe nazwy, zachowuje tożsamość w [BOOT] i system.txt, ogranicza anonimizację JSON do wartości tekstowych i kopiuje liczbowy CSV bez przetwarzania. Pierwsze próby poprawki: 6/6.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
