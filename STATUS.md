@@ -2446,3 +2446,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Próby remuksu i syntetycznego przechwytywania przeszły. Po utracie logu zachowany zegar dał −0,250 s i −21,1 dB, a bez zegara kod 3 zachował MP4 i `sync.json` według SHA-256. Obejrzano dwa PNG przebiegu. GIS 77/77, audio 258/258, `tools/perf` 92/92.
 - Następny krok. `Get-Content artifacts/codex-b405-s25/WYNIKI.md` po zapisaniu raportu, potem kopia dowodów do wspólnego katalogu artefaktów i weryfikacja SHA-256.
+
+- Krok 4. Opublikowano WYNIKI.md i siedem plików dowodowych w `artifacts/codex-b405-s25` oraz w głównym katalogu artefaktów. Wszystkie osiem kopii potwierdzono sumą SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git diff 6a8ea3ecd..codex-b405-s25`, potem kontrola krótkiego nagrania playera i remuksu na kopii według WYNIKI.md.
