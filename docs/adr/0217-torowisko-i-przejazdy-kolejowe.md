@@ -106,6 +106,18 @@ Przy ustalaniu liczby torów przejazdu sąsiednie fragmenty tej samej części �
    (`min_marker_distance_m` > 2,20 m — test) oraz jako obrys: `Plan.footprint()` = oś ± max(korona + 1 m, skrajnia)
    blokuje drzewa (hook w `streetscape/stage.py`).
 
+## B-267 — przejazd na osobnych osiach OSM
+
+Jeśli pobliskie, prawie równoległe osie przecinają tę samą naziemną linię jezdni, jeden przejazd obejmuje
+wszystkie rozpoznane tory. Mosty i osie z niezerowym `layer` są wyłączone z doboru. Próg podobieństwa kierunku
+30° to `WORKING_VALUE`. Gdy kilka węzłów OSM opisuje przejazd, pierwszy rozpoznany węzeł daje wyposażenie,
+a nadpisanie może wskazać dowolny z powiązanych węzłów.
+
+Każda oś otrzymuje własne przecięcie z obrysem jezdni i marginesem. Pasy płyt między torami mają wspólną
+krawędź, a główki szyn w LoD0 i LoD1 korzystają z tych samych stacji co płyty. Urządzenia są rozmieszczone
+względem obwiedni skrajnych torów. Raport `rail.json` podaje `panel_zones` dla poszczególnych osi,
+z zachowaniem `panel_zone_m` osi kotwiącej.
+
 ## Budżet trójkątów
 Wzór (tor bez przejazdów, n torów pod jedną podsypką, Δs = krok stacji LoD, a = 0,60 m rozstaw podkładów):
 - LoD0 = (1000/5)·(4 + 2n + 6·2n) + (1000/a)·6n → **13 600 / km** (n = 1), 26 400 / km (n = 2)

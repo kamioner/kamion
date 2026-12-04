@@ -346,3 +346,4 @@ def test_xml_extract_matches_schema(tmp_path):
     assert abs(min(xs) - 499900.0) < 0.05 and abs(max(xs) - 501100.0) < 0.05
     assert [n["osm_node"] for n in out["nodes"]] == [2]
     assert out["nodes"][0]["tags"] == {"railway": "level_crossing", "crossing:light": "no"}
+    assert out["nodes"][0]["osm_ways"] == [7]
