@@ -2628,3 +2628,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono błąd na CSV z dwiema klatkami: 16 → 80 ms, check 0/VALID i compare 0 z p95 80 ms. Przed poprawką 4 regresje wykazały błąd, a kontrola pustego ab przeszła.
 - Następny krok: `rg -n 'header =|idx =|def parse_frametimes_csv' tools/perf/src/perfgate/formats.py`.
+
+- Parser sprawdza powtórzenia przy tworzeniu indeksu po strip(). check i compare zwracają kod 2 bez standardowego wyjścia dla duplikatu, a poprawny CSV z pustym ab nadal przechodzi.
+- Następny krok: `Set-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests`.
