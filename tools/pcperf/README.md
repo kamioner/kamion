@@ -42,6 +42,18 @@ Nieznane kolumny → błąd (exit 2), bez cichego pomijania. Kody wyjścia parse
 
 Pomiar jest **nieważny** (INVALID): edytor, < `minFramesAfterWarmup` klatek, utrata fokusu, przepełniony bufor, koniec
 inny niż `duration`, warunki inne niż w klasie (rozdzielczość / tier / limit FPS; `--allow-context-mismatch` = tylko informacyjnie).
+
+Kontrola krzyżowa B-249 porównuje `inGame.samples` i p50/p95/p99 z CSV w oknie zapisanym przez playera w
+`options.warmupSeconds`. Rozbieżność liczby próbek lub percentyla powyżej dotychczasowej tolerancji 0,01 ms
+daje `INVALID`, exit 2 i `gate_eligible=false`. Powody trafiają do raportu JSON i Markdown.
+Przy granicy rozgrzewki zapis CSV z czterema miejscami po przecinku może przesunąć klatkę między oknami.
+Liczba z rejestratora może wyznaczyć granicę tylko w obrębie pół kroku zapisu (0,00005 s).
+W JSON `cross_check.samples_parser` to liczba z zaokrąglonym czasem, a `samples_compared` to liczba użyta w porównaniu.
+
+`--warmup` wybiera okno statystyk i budżetu. Kontrola krzyżowa nadal używa okna rejestratora i może unieważnić
+próbę. Historyczne zapisy bez podsumowania, z pustym podsumowaniem lub bez zadeklarowanego czasu rozgrzewki zachowują
+dotychczasową kwalifikację. Raport wskazuje pominięcie kontroli (`cross_check.ok=null`) i jego powód.
+
 Rodzaj pomiaru (`measurement_kind`, ADR 0266 „Uzupełnienie s23 (D76)”): `reference` (prawdziwy sprzęt klasy — `reference`
 w `pc-machines.json` albo stare `referenceMachines` w budżecie; dziś obie listy puste), `emulation` (maszyna deweloperska
 RTX 5070 dla klas min/zalecany przy zgodnej konfiguracji: 1920×1080 pełny ekran, tier Low/High, limit 30/60 FPS, VSync 0),

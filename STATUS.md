@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `27b19e610`. Raport rundy 11, HANDOVER i kod potwierdzają otwarte B-249. Rejestrator stosuje `options.warmupSeconds` do czasu float, CSV zapisuje `t_s` jako F4 i `frame_ms` jako F3. Znaleziono sześć archiwalnych zapisów PC z kompletem obu źródeł.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b249-s25/proba.py przed` po przygotowaniu próby na istniejącym fixture.
+
+## codex-b249-s25 · implementacja i regresja
+
+- Kontrola rozbieżności percentyli i liczby próbek ustawia INVALID i blokuje bramkę. Porównanie korzysta z okna rejestratora także po `--warmup`. W dotychczasowym parserze obie mutacje dawały PASS i gate=true. Pytest PC, resume i cztery testy GIS: 162/162 w 118,74 s.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b249-s25/proba.py po C:/Users/matma/Documents/Claude/kamion/artifacts/pc/DOM`.

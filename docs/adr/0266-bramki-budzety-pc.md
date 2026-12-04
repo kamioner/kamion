@@ -166,3 +166,11 @@ cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools
 W drugim poleceniu oczekiwany jest kod 2 ze względu na celowo urwany przebieg. Dla kompletnych prób oczekiwane czasy
 skrót → menu wynoszą syntetycznie 2870 i 1730 ms, a wybór → jazda 1230 i 830 ms. Trzecia próba zwraca
 `INCOMPLETE`, `missing=["driving_ready"]` i `selection_to_driving_ms=null`.
+
+## Uzupełnienie s25 (B-249) — zgodność podsumowania z CSV
+
+Rozbieżność liczby próbek lub p50/p95/p99 pomiędzy `run.json.inGame` i CSV unieważnia pomiar (exit 2).
+Kontrola korzysta z okna rejestratora i dotychczasowej tolerancji percentyli 0,01 ms. Przy granicy okna
+uwzględnia dokładność zapisu czasu w CSV. `--warmup` zmienia okno statystyk budżetu, a wynik weryfikacji
+okna źródłowego obowiązuje w obu przypadkach. Raport podaje powód rozbieżności lub pominięcia kontroli dla zapisu
+historycznego. Szczegóły pól i warunków pominięcia są w [README parsera](../../tools/pcperf/README.md).
