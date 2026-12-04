@@ -9,3 +9,16 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+  - id: osowiec-footway-339432158
+    kind: rail_pedestrian_crossing
+    osm_nodes: [3466222943, 3466222944]
+    axis_epsg2180:
+      - [742695.096, 629232.928]
+      - [742704.69, 629244.03]
+    width_m: 3.0
+    reason: >-
+      B-272. Oś w339432158 od n3466269507, z północnym dojściem wydłużonym o ok. 2,7 m poza n3466269506
+      w migawce osm-geofabrik-podlaskie. Ortofoto GUGiK 2024 N-34-94-C-b-1-4
+      potwierdza płyty i dojścia. Szerokość 3.0 m to WORKING_VALUE.
+    verify: visual-qa High clear + overcast from both approaches and above
+

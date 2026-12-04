@@ -2079,3 +2079,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sprawdzono 12 kafli z aktywnym etapem kolei. Wybrano w339432158 w Osowcu na `dk65-grajewo-07`, dwa węzły na dwóch czynnych torach. Lokalne ortofoto i NMT zgodne z SHA manifestów, ortofoto pokazuje płyty i oba dojścia.
 - Następny krok. `git diff -- tools/worldgen/streetscape/rail.py tools/worldgen/streetscape/rail_pedestrian.py Data/Regions/dk65-grajewo-07/overrides.yaml`
+
+## codex-b272-s25 · generator
+
+- Dodano opt-in dla w339432158. W próbie na przypiętym NMT po wydłużeniu dojścia zmierzono ok. 8,8% maksymalnego spadku w osi. Rozbieżność krawędzi główki High/Low miała do 1,8 mm w planie i 3,2 mm w pionie.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_rail_pedestrian.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
