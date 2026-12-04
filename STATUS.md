@@ -2359,3 +2359,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: oba katalogi audio 227/227 przez wgpy z pakietami z cache uv. Audyt potwierdził 48 funkcji testowych i 0 zmian w katalogach chronionych. Wygenerowano PNG z logów pytest przed i po.
 - Następny krok: `git diff --check 1586800e2..HEAD` i odbiór PNG oraz WYNIKI.md.
+
+- r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
