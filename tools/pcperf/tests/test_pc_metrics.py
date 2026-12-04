@@ -63,6 +63,7 @@ def make_run(tmp: Path, frame_ms: list[float], *, fps_dt: float | None = None, w
         "inGame": {"samples": 0, "over33Ms": 0, "over50Ms": 0, "over100Ms": 0, "meanFps": 0, "p50Ms": 0, "p95Ms": 0, "p99Ms": 0, "maxMs": 0},
     }
     (d / "run.json").write_text(json.dumps(run), encoding="utf-8")
+    (d / pm.PROCESS_META_NAME).write_text('{"playerExitCode": 0}', encoding="utf-8")
     return d
 
 
@@ -464,6 +465,53 @@ def test_cross_check_with_in_game_percentiles(tmp_path):
 DEV_GPU = dict(gpu="NVIDIA GeForce RTX 5070", gpu_vendor="NVIDIA", cpu="Intel(R) Core(TM) Ultra 7 270K Plus")
 MIN_EMU = dict(width=1920, height=1080, tier="Low", target_fps=30, vram_peak=1500.0)   # VRAM min <= 1792 MB
 REC_EMU = dict(width=1920, height=1080, tier="High", target_fps=60)
+
+
+@pytest.mark.parametrize(
+    "meta, verdict, gate, code, reason",
+    [
+        ({"playerExitCode": 0, "playerTimedOut": False}, "PASS", True, 0, None),
+        ({"playerExitCode": 3}, "INVALID", False, 2, "timeout ładowania regionu"),
+        ({"playerExitCode": -1, "playerTimedOut": False}, "INVALID", False, 2, "playerExitCode=-1"),
+        ({"playerExitCode": -1, "playerTimedOut": True}, "INVALID", False, 2, "timeout wrappera"),
+        ({"playerExitCode": -1}, "INVALID", False, 2, "timeout wrappera"),
+        ({"playerExitCode": 0, "playerTimedOut": True}, "INVALID", False, 2, "timeout wrappera"),
+        (None, "PASS", False, 0, "brak pc-metrics-meta.json"),
+    ],
+)
+def test_cli_checks_player_exit(tmp_path, meta, verdict, gate, code, reason):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
+    run_path = d / "run.json"
+    run = json.loads(run_path.read_text(encoding="utf-8"))
+    n = pm.analyze(pm.load_run(d))["frames_window"]
+    run["inGame"].update(samples=n, p50Ms=15.0, p95Ms=15.0, p99Ms=15.0)
+    run_path.write_text(json.dumps(run), encoding="utf-8")
+    meta_path = d / pm.PROCESS_META_NAME
+    if meta is None:
+        meta_path.unlink()
+    else:
+        meta_path.write_text(json.dumps(meta), encoding="utf-8")
+
+    assert pm.main([str(d), "--class", "zalecany"]) == code
+    report = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    assert report["verdict"] == verdict
+    assert report["gate_eligible"] is gate
+    assert report["cross_check"]["ok"] is True
+    if reason:
+        reasons = report["invalid_reasons"] if code else report["measurement"]["reasons"]
+        assert any(reason in item for item in reasons)
+        assert reason in (d / "pc-report.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("metadata", ['{', '[]', '{}', '{"playerExitCode": false}', '{"playerExitCode": "0"}',
+                                      '{"playerExitCode": 0, "playerTimedOut": "false"}'])
+def test_cli_rejects_bad_player_metadata(tmp_path, capsys, metadata):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
+    (d / pm.PROCESS_META_NAME).write_text(metadata, encoding="utf-8")
+
+    assert pm.main([str(d), "--class", "zalecany"]) == 2
+    assert pm.PROCESS_META_NAME in capsys.readouterr().err
+    assert not (d / "pc-report.json").exists()
 
 
 def _eval(d, cls, machines=None, **kw):
