@@ -2381,3 +2381,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-hud-p3-s25','C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25' -Filter WYNIKI.md
 - Krok 4. Obejrzano cztery archiwalne plansze przed/po oraz wykres B-376. Raport z TOP-20, proponowanym wierszem ODBIOR-12, logami i obrazami przekazano do wspólnego artifacts/codex-backlog-r18-s25/. Zweryfikowano 20 unikalnych plików i zgodność kopii. Uruchomienia Unity i redo: 0.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 9294618e4..codex-backlog-r18-s25
+
+## codex-b392-s25
+
+- Krok 1. Przeczytano ADR 0060 i odbiór rundy 18. W kodzie, HANDOVER i raportach nie znaleziono wdrożenia B-392. Pusty folder i sama kabina odtwarzają ValueError przy n=0. Zapisano bazowe logi i JSON dla obu pogód.
+- Następny krok po wdrożeniu. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py
