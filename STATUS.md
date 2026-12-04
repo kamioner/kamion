@@ -2039,3 +2039,33 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Pytest przez wgpy.cmd: 270/270 (dystrybucja 92, PC perf 92, Blender 9, budżety GIS 77). HUD .NET 16/16, walidacja eksportu kabiny CHECK PASS, składnia pc-metrics.ps1 poprawna.
 - Zweryfikowano 233 → 253 unikalne ID oraz 40 wierszy rundy 11 względem raportu źródłowego. Obejrzano archiwalne PNG dla High clear i overcast oraz prób B-180. Kafle do odświeżenia: brak. Odbiór Unity i playera #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12. git log --first-parent --oneline e542311bc..codex-docs-merge3-s25. Procedury odbioru i dowody są w artifacts/codex-docs-merge3-s25/WYNIKI.md.
+
+## codex-sbs-merge-s25 · rozpoznanie
+
+- B-235 i B-237 są w historii gałęzi startowej `c6d5e5f1e`. B-236 i B-238 mają osobne odbiory offline, ale ich gałęzie nie są przodkami HEAD. Nie odnaleziono wspólnego odbioru.
+- Następny krok. `git merge --no-ff --no-commit codex-b236-s25`
+
+## codex-sbs-merge-s25 · B-236
+
+- Połączono kompletność rundy B-235, kwalifikację po SHA B-236 i liczebności median B-237. W raporcie pozostaje historia D51.
+- Następny krok. `git merge --no-ff --no-commit codex-b238-s25`
+
+## codex-sbs-merge-s25 · B-238
+
+- Dołączono blokady publikacji według atrybucji zdjęć oraz opis źródeł. Testy obu gałęzi Git połączył automatycznie.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-sbs-merge-s25 · testy offline
+
+- Pytest przez `wgpy.cmd` zaliczył 126 testów, w tym 49 raportu SBS i 77 budżetowych GIS.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-sbs-merge-s25/make-evidence.py`
+
+## codex-sbs-merge-s25 · komunikat o rewizji
+
+- Przegląd HTML pokazał, że komunikat o konflikcie deklarował dostępność arkuszy także przy blokadach atrybucji. Komunikat wskazuje teraz wstrzymanie trendu i dostępność zapisanych ocen D51.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py` i ponowna kontrola HTML przed/po.
+
+## codex-sbs-merge-s25 · przekazanie
+
+- Obejrzano PNG raportu przed i po dla High-clear i High-overcast oraz wykaz rewizji i trendy. W próbce z konfliktem liczba porównanych par spadła z 14 do 8, a w obu stanach High opublikowano 1 z 3 plansz. Powtórny pytest SBS po korekcie HTML: 49/49.
+- Dla lidera po publikacji #12. `git log --first-parent --oneline c6d5e5f1e..codex-sbs-merge-s25`. Dowody i komendy odbioru są w `artifacts/codex-sbs-merge-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
