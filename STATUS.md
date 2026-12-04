@@ -2710,3 +2710,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline: 27/27 Visual QA i 77/77 GIS. Obejrzano pięć PNG, w tym archiwalne High clear i overcast. Opublikowano WYNIKI.md i sprawdzono odsyłacze oraz SHA-256 dowodów. Świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b437-s25/WYNIKI.md'` i wykonać opisaną kontrolę High clear/overcast przed i po integracji.
+
+### codex-backlog-r31-s25 — nowe luki offline
+- Baza da452775f zawiera B-437–B-439. Przejrzano reguły, ADR 0051/0080/0260/0271/0276/0333, HANDOVER, BACKLOG i raporty rund 10–30. Wytypowano trzy przypadki w osobnych narzędziach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r31-s25/proby.py` po przygotowaniu sond CLI.
