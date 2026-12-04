@@ -2488,3 +2488,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. GIS 77/77 w 59,97 s i perfgate 11/11 w 2,47 s. Obejrzano trzy PNG, w tym archiwalne ujęcia przed i po w High clear/overcast. Opublikowano WYNIKI.md z B-411–B-413. Sprawdzono 10 sum SHA-256 i 17 odsyłaczy. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline 556fcc411..codex-backlog-r22-s25`, potem zlecenie trzech zadań i odbiór według WYNIKI.md.
+
+## codex-b413-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 22 oraz ADR 0007 i 0176. W bazie 5298c8eb3 obie ścieżki audytu obliczają jedną z dwóch drugich różnic na szwie. Raporty i HANDOVER nie wskazują wdrożenia B-413.
+- Następny krok. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` po wprowadzeniu regresji i wspólnego obliczenia.
