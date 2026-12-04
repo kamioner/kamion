@@ -6,7 +6,7 @@ rises and falls every few seconds, heard at idle and while driving, in both soun
 For every loop of the procedural set (main art-source/audio/generated) and the ElevenLabs set (el_manifest.json):
   - tonal salience track: per 50 ms frame the strongest peak 150-4000 Hz over the median spectrum (dB) and its frequency
   - pitch sweep: (p95 - p5) of that frequency in semitones where the peak is salient (> 12 dB)
-  - periodicity of the tonal level envelope: max autocorrelation for lags 1.5-8 s (the loop wraps, circular ACF)
+  - periodicity of the tonal level envelope: max circular autocorrelation for lags in [1.5, 8] s, up to half the track
 A loop is flagged when it carries a salient tone (> 12 dB in > 30 % of frames) whose level envelope repeats with
 ACF > 0.45 at a period >= 1.5 s (the sweep is reported, not used: in noisy loops the peak jumps between partials). Output: artifacts/audio-fx/siren_scan.txt
 """
@@ -29,7 +29,8 @@ FS = 48000
 
 def scan(x: np.ndarray) -> dict:
     nper = 4096
-    f, t, Z = signal.stft(x, FS, nperseg=nper, noverlap=nper - 2400)
+    hop_samples = 2400
+    f, _, Z = signal.stft(x, FS, nperseg=nper, noverlap=nper - hop_samples)
     m = 20 * np.log10(np.abs(Z) + 1e-12)
     band = (f > 150) & (f < 4000)
     mb = m[band]
@@ -51,16 +52,16 @@ def scan(x: np.ndarray) -> dict:
         sweep = 12 * math.log2(np.percentile(ft, 95) / max(np.percentile(ft, 5), 1.0))
     env = np.where(tonal, lvl, np.min(lvl))
     env = env - env.mean()
-    hop = (nper - 2400) / FS
     acf_best, lag_best = 0.0, 0.0
     if np.std(env) > 1e-6:
         F = np.fft.rfft(env)
         ac = np.fft.irfft(F * np.conj(F), len(env))
         ac /= ac[0]
-        lo, hi = int(1.5 / hop), min(int(8.0 / hop), len(env) // 2)
-        if hi > lo:
-            j = lo + int(np.argmax(ac[lo:hi]))
-            acf_best, lag_best = float(ac[j]), j * hop
+        lo = math.ceil(1.5 * FS / hop_samples)
+        hi = min(math.floor(8.0 * FS / hop_samples), len(env) // 2)
+        if lo <= hi:
+            j = lo + int(np.argmax(ac[lo:hi + 1]))
+            acf_best, lag_best = float(ac[j]), j * hop_samples / FS
     return {"tonal_share": share, "sweep_st": sweep, "env_acf": acf_best, "env_period_s": lag_best,
             "f_median": float(np.median(fr[tonal])) if tonal.any() else 0.0}
 
