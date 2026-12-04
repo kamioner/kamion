@@ -2008,3 +2008,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 147/147, GIS 77/77. Obejrzano PNG przed mutacją i po dwóch mutacjach kopii. Raport i dowody w artifacts/codex-b233-s25. Import i odsłuch #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12. `git show f3318ddf3 -- tools/nav-runner/Tests/NavVoicePackTests.cs`. Po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavVoicePlayer0328Tests`.
+
+## codex-b240-s25
+- Krok 1. Przeczytano zasady, ADR 0307 i audyt rundy 11. B-240 nadal otwarte w kodzie: stacja może zostać przycięta za wjazdem, a raport zapisuje moduł odległości.
+- Następny krok: `rg -n 'raw_spans|def _place|CHUNK_M' tools/worldgen`
