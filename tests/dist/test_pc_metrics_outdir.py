@@ -68,7 +68,7 @@ exit $LASTEXITCODE
             argv.append("-LegacyBytes")
         if extra:
             argv.extend(["-Extra", extra])
-        return subprocess.run(argv, capture_output=True, text=True, encoding="utf-8", timeout=30)
+        return subprocess.run(argv, capture_output=True, encoding="utf-8", errors="replace", timeout=30)
 
     return run, exe
 

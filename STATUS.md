@@ -2228,3 +2228,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresja przed poprawką: 2/2 prób odtwarza `UnicodeDecodeError` na bajcie 0xBD (CP852 na wejściu skryptu i surowy bajt potomka w obu strumieniach).
 - Następny krok po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist/test_pc_metrics_outdir.py -k missing_player_output
+
+- `pc-metrics.ps1` wysyła przechwytywaną diagnostykę w UTF-8. Testy tekstowe tolerują pojedyncze obce bajty, test wznowienia przekazuje bajty wprost do `json.loads`. Próba bazowa bez wymuszania CP852: 130/130. Po poprawce wymuszona regresja: 2/2.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist

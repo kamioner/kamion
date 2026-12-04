@@ -48,7 +48,7 @@ try {
 """, encoding="utf-8")
     result = subprocess.run(
         [PWSH, "-NoProfile", "-File", str(script), str(REPO), str(build / "Kamion.exe"), str(tmp_path / "run")],
-        capture_output=True, text=True, encoding="utf-8", timeout=60,
+        capture_output=True, timeout=60,
     )
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout) == {"before": "PASS", "after": "REJECTED"}

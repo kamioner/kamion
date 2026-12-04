@@ -54,6 +54,10 @@ param(
     [string[]]$TransitionScenes = @()
 )
 $ErrorActionPreference = 'Stop'
+if ([Console]::IsOutputRedirected -or [Console]::IsErrorRedirected) {
+    # Keep captured diagnostics in UTF-8 even on a legacy Windows console code page.
+    [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+}
 . "$PSScriptRoot/env.ps1"
 
 $exePath = (Resolve-Path -LiteralPath $Exe).Path
