@@ -2556,3 +2556,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki budżetowe GIS: 77/77 w 62,59 s. Testy SBS: 148/148 w 4,60 s. Próby wykonano offline.
 - Następny krok po zapisie skryptu dowodowego: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b417-s25/proba.py`.
+
+- Dowód na syntetycznych PNG High clear i High overcast: po odrzuceniu kolizji zmienia się 2/4 plików na bazie i 0/4 po poprawce. Obejrzano obie plansze, sprawdzono 10 kopii i 9 odsyłaczy. Odbiór Unity #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b417-s25/WYNIKI.md' -Encoding utf8`.
