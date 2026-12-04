@@ -2301,3 +2301,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Parser liczy tylko dodatnie skończone czasy, pokazuje odrzuty i zwraca FAIL dla pustego śladu. Test ukierunkowany 9/9.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline 86/86. Obejrzano PNG przed/po. WYNIKI.md z dowodami w katalogu zadania. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git show 0818d153e`; kontrola raportu na telemetrii przejazdu High z `-stream 1`.
