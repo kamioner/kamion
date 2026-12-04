@@ -56,6 +56,9 @@ Celem dla GPS pozostaje −16 LUFS ±0,5 LU. Korekta zachowuje liczbę próbek i
 LUFS oraz szczyty zmienionych klipów w manifeście. Pola `gain_db` i `limiter_gr_db` opisują pierwotny etap
 `process_pack.py`.
 
+Każdy WAV powyżej progu może wystąpić tylko raz na liście celów audytu (B-332). Korektor porównuje
+rozwiązane ścieżki. Duplikat kończy przebieg kodem 2 przed obróbką i zapisem WAV lub manifestu.
+
 ## Publikacja banku (B-302)
 
 `process_pack.py` przygotowuje WAV w tymczasowym katalogu obok manifestu. Pełny przebieg oraz
