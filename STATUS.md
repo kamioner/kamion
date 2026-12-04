@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Synteza na odizolowanej kopii przez `wgpy.cmd`: po pełnym renderze i `--quick --no-previews` został próbny manifest o 133 wpisach obok 209 WAV. SHA-256 manifestu pełnego zmienił się z `40fa6841…` na `51d68dd4…`.
 - Następny krok. `git diff -- tools/audio/render_all.py docs/AUDIO_DESIGN.md` i zapis poprawki izolującej bank próbny. Zależności audio dla CPython 3.12 są w `artifacts/codex-b288-s25/deps312/`.
+
+## codex-b288-s25 · izolacja generatora
+
+- `--quick` domyślnie zapisuje do `artifacts/audio-quick/` i pomija OGG. Jawna ścieżka próbna jest odrzucana w drzewie banku pełnego oraz przy istniejącym manifeście o innej siatce. Dodano regresję dla obu przypadków.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-b288-s25/uruchom-po.ps1` porówna izolowane banki po zmianie oraz uruchomi bramki przez `wgpy.cmd`.

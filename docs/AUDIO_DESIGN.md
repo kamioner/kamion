@@ -99,6 +99,7 @@ Stałe ziarno `ENGINE_SEED`: odchyłki amplitudy cylindrów (σ 8%), wyprzedzeni
 
 ### Import do Unity (historia — wykonane w Etapie 2)
 1. `cd tools/audio && uv run python render_all.py` → `art-source/audio/generated/` (≈47 MB WAV, gitignored).
+   `render_all.py --quick` zapisuje próbną siatkę WAV i jej manifest w `artifacts/audio-quick/` oraz pomija podglądy OGG. Do prób można wskazać własny katalog przez `--out`.
 2. Skopiować WAV do `game/Assets/_Project/Audio/Clips/` (lub dodać Editor-importer czytający `manifest.json` i tworzący 4 `EngineSoundBank`).
 3. Ustawienia importu klipów silnika: **Load Type = Compressed In Memory, Compression = ADPCM**, Preload, sample rate 48 kHz (opcja: override 44,1 kHz dla Low).
 4. Banki `cab` / `ebrake_cab`: `spatialBlend = 0`; `ext`: `1`.
