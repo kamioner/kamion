@@ -304,7 +304,9 @@ Visual notes (not failures):
 - empty: wet stop without ABS; EBS-fault jackknife;
 - solo: dry stop; 0–80.
 
-Each file has 17 columns: speed, rpm, gear, accelerations, yaw, articulation, kingpin load, air pressures, retarder and engine-brake torque, two chamber pressures and two wheel loads. Sampling is 10 Hz, or 2 Hz for runs longer than 40 s; total 190 KB.
+Each file has a time column (`t`, seconds) and 17 telemetry channels: speed, rpm, gear, accelerations, yaw, articulation, kingpin load, air pressures, retarder and engine-brake torque, two chamber pressures and two wheel loads. Golden samples start at 0.1 s and repeat every 0.1 s, or start at 0.5 s and repeat every 0.5 s for runs longer than 40 s. They are taken after every 10th or 50th step of the 100 Hz runner.
+
+Comparison validates each timestamp against the expected grid in both CSVs before pairing samples. Golden updates apply the same check to the 100 Hz source, whose first sample is at 0.01 s. Times must be finite and strictly increasing. The allowed absolute error is half the last decimal place of the six significant digits written by the CSV format (`G6`), for example 0.00005 s at 10 s and 0.0005 s at 100 s. A time error identifies the CSV and sample and stops the comparison before channel tolerances are applied.
 
 Tolerances are in `tests/golden/tolerances.json` as per-column absolute + relative values. A column may have up to 3 % outlier samples. Test: `Stage2Tests.GoldenTelemetry_Matches`. After an intended physics change, run `--update-golden` and review the CSV diff in the PR.
 

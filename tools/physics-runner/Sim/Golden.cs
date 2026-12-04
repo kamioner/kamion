@@ -9,7 +9,7 @@ using System.Text.Json;
 namespace PhysicsRunner.Sim
 {
     /// <summary>
-    /// Golden telemetry (tests/golden/): small CSV subsets (10 Hz, selected columns) of key scenarios, compared
+    /// Golden telemetry (tests/golden/): small CSV subsets (10 Hz or 2 Hz) of key scenarios, compared
     /// with per-column tolerances from tests/golden/tolerances.json. A column passes when at most
     /// maxOutlierFraction of the samples differ by more than abs + rel * |golden| (shift timing can move a
     /// single step). Regenerate with `physics-runner --update-golden` and review the diff.
@@ -38,13 +38,15 @@ namespace PhysicsRunner.Sim
 
         public static string Dir => Path.Combine(RepoPaths.Root, "tests", "golden");
         static string FileFor(string id) => Path.Combine(Dir, id.Replace('@', '_') + ".csv");
-        /// <summary>Decimation: 10 Hz for short runs, 2 Hz for runs longer than 40 s (keeps the files small).</summary>
-        static int EveryFor(string id) => Suites.Find(id).duration > 40 ? 50 : 10;
+        const int TelemetryHz = 100;
+        /// <summary>Decimation: 10 Hz for short runs, 2 Hz for runs longer than 40 s.</summary>
+        static int EveryFor(string id) => TelemetryHz / (Suites.Find(id).duration > 40 ? 2 : 10);
         static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
         public static void Write(string id, string telemetryCsv)
         {
             var (header, rows) = Read(telemetryCsv);
+            ValidateTimeline(telemetryCsv, header, rows, 1);
             int Every = EveryFor(id);
             var idx = Columns.Select(c => Array.IndexOf(header, c)).ToArray();
             var sb = new StringBuilder();
@@ -68,13 +70,17 @@ namespace PhysicsRunner.Sim
         }
 
         /// <summary>Compares a fresh telemetry CSV with the golden file. Returns per-column results.</summary>
+        /// <exception cref="InvalidDataException">Either CSV has an invalid time axis.</exception>
         public static List<ColumnResult> Compare(string id, string telemetryCsv)
         {
             var tol = LoadTolerances();
-            var (gh, grows) = Read(FileFor(id));
+            string goldenCsv = FileFor(id);
+            var (gh, grows) = Read(goldenCsv);
             var (h, rows) = Read(telemetryCsv);
             var res = new List<ColumnResult>();
             int Every = EveryFor(id);
+            ValidateTimeline(goldenCsv, gh, grows, Every);
+            ValidateTimeline(telemetryCsv, h, rows, 1);
             int n = Math.Min(grows.Count, rows.Count / Every);
             foreach (var col in Columns)
             {
@@ -95,6 +101,30 @@ namespace PhysicsRunner.Sim
                 res.Add(new ColumnResult { Column = col, MaxDiff = maxd, OutlierFraction = frac, Passed = frac <= tol.MaxOutlierFraction && grows.Count * Every <= rows.Count + Every });
             }
             return res;
+        }
+
+        static void ValidateTimeline(string path, string[] header, List<string[]> rows, int stride)
+        {
+            int timeColumn = Array.IndexOf(header, "t");
+            if (timeColumn < 0 || timeColumn != Array.LastIndexOf(header, "t"))
+                throw new InvalidDataException($"{path}: expected exactly one 't' column in the CSV header.");
+            if (rows.Count == 0)
+                throw new InvalidDataException($"{path}: 't' has no samples.");
+
+            double previous = 0;
+            for (int i = 0; i < rows.Count; i++)
+            {
+                string value = timeColumn < rows[i].Length ? rows[i][timeColumn] : "";
+                double expected = (i + 1.0) * stride / TelemetryHz;
+                // Both writers use G6. Accept up to half of the last retained decimal place.
+                double tolerance = 5 * Math.Pow(10, Math.Floor(Math.Log10(expected)) - 6);
+                if (!double.TryParse(value, NumberStyles.Float, Inv, out double time)
+                    || !double.IsFinite(time) || time <= previous
+                    || time < expected - tolerance || time > expected + tolerance)
+                    throw new InvalidDataException(FormattableString.Invariant(
+                        $"{path}: 't' sample {i + 1}: got '{value}', expected {expected:G6} s ± {tolerance:G6} s after {previous:G6} s."));
+                previous = time;
+            }
         }
 
         sealed class Tolerances
@@ -122,7 +152,7 @@ namespace PhysicsRunner.Sim
         static (string[] header, List<string[]> rows) Read(string path)
         {
             var lines = File.ReadAllLines(path);
-            var header = lines[0].Split(',');
+            var header = lines.Length == 0 ? Array.Empty<string>() : lines[0].Split(',');
             var rows = new List<string[]>(lines.Length);
             for (int i = 1; i < lines.Length; i++) if (lines[i].Length > 0) rows.Add(lines[i].Split(','));
             return (header, rows);
