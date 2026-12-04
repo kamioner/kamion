@@ -33,3 +33,15 @@ Kod wyjścia 0 oznacza zaliczone sprawdzenia. Kod 2 oznacza problem ze
 wzorcami tras lub niezaliczoną próbę czasu i alokacji. W obu przypadkach
 `--report` zapisuje wynik. Kod 1 oznacza błąd użycia albo odczytu grafu
 lub zapisu raportu.
+
+Po regeneracji grafu odśwież wzorce na kopii roboczej. Polecenie podmienia
+cały plik po poprawnym zaplanowaniu wszystkich tras. Gdy planowanie dowolnej
+trasy się nie powiedzie, zwraca kod 2 i zachowuje wejściowy plik bajt w bajt.
+Przed zatwierdzeniem przejrzyj różnice i uruchom porównanie na zaktualizowanej
+kopii.
+
+```powershell
+Copy-Item tools/nav-runner/Golden/golden_routes.json golden.json
+dotnet run -c Release --project tools/nav-runner/Runner -- --write-golden golden.json
+dotnet run -c Release --project tools/nav-runner/Runner -- golden.json
+```

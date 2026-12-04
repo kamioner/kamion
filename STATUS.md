@@ -2109,3 +2109,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-283 nadal występuje w GoldenWriter. Próba na kopii z G02 poza grafem zwróciła kod 2 i zmieniła SHA oraz długość G01 z 123 na 1645,4 m. Pełny zestaw dał 36 tras i 0 rozbieżności.
 - Następny krok. Po zmianie zapisu uruchomić `dotnet test -c Release tools/nav-runner/Tests`.
+
+## codex-b283-s25 · poprawka i testy
+
+- Zapis odrzuca częściowy wynik przed utworzeniem pliku tymczasowego. Komplet podmienia wzorce przez przeniesienie pliku z tego samego katalogu. Dodano dwie regresje CLI.
+- Odbiór offline. Błędna G02 dała kod 2 i identyczny SHA, komplet dał kod 0 i porównanie 36 tras bez rozbieżności. Testy .NET 149/149, GIS 77/77.
+- Następny krok. Sprawdzić dowody na podstawie `Get-Content artifacts/codex-b283-s25/przed.log,artifacts/codex-b283-s25/po.log` i przekazać WYNIKI.md.
