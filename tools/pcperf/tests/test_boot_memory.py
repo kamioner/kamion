@@ -91,3 +91,57 @@ def test_cli_checks_completeness_and_keeps_table(
         ("private_mb", ram_pattern),
         ("gpu_dedicated_mb", vram_pattern),
     ]
+
+
+def append_csv_column(source, target, field):
+    with source.open(newline="", encoding="utf-8-sig") as original:
+        rows = csv.reader(original)
+        header = next(rows)
+        with target.open("w", newline="", encoding="utf-8-sig") as modified:
+            writer = csv.writer(modified)
+            writer.writerow([*header, field])
+            if field in header:
+                index = header.index(field)
+                writer.writerows([*row, row[index]] for row in rows)
+            else:
+                writer.writerows([*row, "synthetic"] for row in rows)
+
+
+@pytest.mark.parametrize(
+    "filename,field",
+    [
+        ("wzrost.csv", "t_s"),
+        ("wzrost.csv", "private_mb"),
+        ("wzrost.csv", "gpu_dedicated_mb"),
+        ("events.csv", "cycle"),
+        ("events.csv", "enter_s"),
+        ("events.csv", "lab_ready_s"),
+        ("events.csv", "return_s"),
+        ("events.csv", "boot_ready_s"),
+    ],
+)
+def test_cli_rejects_duplicate_measurement_header(filename, field, tmp_path, monkeypatch, capsys):
+    modified = tmp_path / filename
+    append_csv_column(FIXTURES / filename, modified, field)
+    if filename == "events.csv":
+        process, events = FIXTURES / "wzrost.csv", modified
+    else:
+        process, events = modified, EVENTS
+    monkeypatch.setattr(sys, "argv", ["boot_memory.py", str(process), str(events)])
+
+    with pytest.raises(SystemExit) as error:
+        boot_memory.main()
+    assert error.value.code == 2
+    output = capsys.readouterr()
+    assert not output.out
+    assert str(modified) in output.err
+    assert repr(field) in output.err
+
+
+def test_analyze_accepts_extra_columns_in_both_csvs(tmp_path):
+    process = tmp_path / "process.csv"
+    events = tmp_path / "events.csv"
+    append_csv_column(FIXTURES / "wzrost.csv", process, "source")
+    append_csv_column(EVENTS, events, "source")
+
+    assert boot_memory.analyze(process, events) == boot_memory.analyze(FIXTURES / "wzrost.csv", EVENTS)

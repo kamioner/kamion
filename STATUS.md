@@ -2443,3 +2443,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby bazowe CLI odtworzyły trzy akceptowane duplikaty. Drugi private_mb obniżył mediany 800/912/1008/1104 do 800/800/800/800 MiB i zmienił PERSISTENT_GROWTH na STABLE. Obydwa przypadki B-355 zwróciły 2.
 - Następny krok. Sprawdzić wymagane nagłówki przed odczytem wierszy i uruchomić `pwsh -NoProfile -File artifacts/codex-b406-s25/proba.ps1 -Etap po`.
+
+- Krok 3. CLI sprawdza osiem pól pomiaru przed zbudowaniem słowników wierszy. Każdy z trzech odtworzonych duplikatów zwraca 2 z nazwą pliku i pola. Jednoznaczne CSV i dane B-355 zachowały kody oraz tabele.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
