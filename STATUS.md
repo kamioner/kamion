@@ -2435,3 +2435,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Inwentaryzacja 81/81 tras wykazała zgodność list. Cztery bramki GIS przeszły 77/77 w 62,31 s. Opublikowano WYNIKI.md z B-403–B-406 oraz dowody, ze sprawdzeniem 12 sum SHA-256. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline f610b78bc..codex-backlog-r20-s25` i wprowadzenie propozycji według WYNIKI.md.
+
+## codex-b403-s25
+
+- Krok 1. Audyt bazy 6a8ea3ecd, HANDOVER, raportów B-317/r20 i ADR 0011/0012 potwierdził otwarte B-403. Walidator sprawdza typ wartości, a importer przy różnicy długości zeruje tablicę limitów.
+- Następny krok. Dodać regresję krótszej i dłuższej listy oraz uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py` na dotychczasowym walidatorze.
