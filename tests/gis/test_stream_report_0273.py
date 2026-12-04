@@ -194,3 +194,59 @@ def test_log_without_markers_is_diagnostic_only():
     assert sr.gate(report, None, None, 12, None)[0].startswith("streaming was not on")
     with pytest.raises(ValueError, match="0 streaming sessions"):
         sr.parse_log(text, session=1)
+
+
+@pytest.mark.parametrize(
+    "rows, samples, rejected_ws, rejected_private, peak_ws, peak_private, status, failure",
+    [
+        ("0,NaN,NaN\n1,200,150\n", 1, 1, 1, 200, 150, 1, "peak working set 200 MB"),
+        ("0,200,150\n1,NaN,NaN\n", 1, 1, 1, 200, 150, 1, "peak working set 200 MB"),
+        ("", 0, 0, 0, None, None, 1, "no valid working_set_mb samples"),
+        ("0,-1,-2\n", 0, 1, 1, None, None, 1, "no valid working_set_mb samples"),
+        ("0,bad,60\n1\n", 0, 2, 0, None, 60, 1, "no valid working_set_mb samples"),
+        ("0,200,150\n", 1, 0, 0, 200, 150, 1, "peak working set 200 MB"),
+        ("0,inf,-inf\n1,80,bad\n2,0,\n", 2, 1, 2, 80, None, 0, None),
+        ("0,100,\n", 1, 0, 0, 100, None, 0, None),
+    ],
+)
+def test_memory_csv_gate(tmp_path, capsys, rows, samples, rejected_ws, rejected_private,
+                         peak_ws, peak_private, status, failure):
+    log = tmp_path / "player.log"
+    log.write_text("\n".join(LOG.splitlines()[:4]), encoding="utf-8")
+    mem = tmp_path / "mem.csv"
+    mem.write_text("t_s,working_set_mb,private_mb\n" + rows, encoding="utf-8")
+    args = ["--log", str(log), "--memory", str(mem), "--memory-limit-mb", "100", "--gate"]
+    assert sr.main(args + ["--json"]) == status
+    result = json.loads(capsys.readouterr().out, parse_constant=pytest.fail)
+    assert result["memory"] == {
+        "samples": samples,
+        "rejected_working_set_samples": rejected_ws,
+        "rejected_private_samples": rejected_private,
+        "peak_working_set_mb": peak_ws,
+        "peak_private_mb": peak_private,
+    }
+    if failure:
+        assert len(result["gate_failures"]) == 1
+        assert failure in result["gate_failures"][0]
+    else:
+        assert result["gate_failures"] == []
+
+    assert sr.main(args) == status
+    output = capsys.readouterr().out
+    assert f"rejected WS {rejected_ws}, private {rejected_private}" in output
+    if peak_ws is None:
+        assert "peak working set n/a" in output
+
+
+@pytest.mark.parametrize(
+    "contents, peak, rejected",
+    [("", None, 0), ("t_s,other_mb\n0,200\n", None, 1), ("t_s,working_set_mb\n0,0\n", 0, 0)],
+)
+def test_memory_csv_missing_counters_or_valid_zero(tmp_path, contents, peak, rejected):
+    mem = tmp_path / "mem.csv"
+    mem.write_text(contents, encoding="utf-8-sig")
+    result = sr.parse_memory(mem)
+    assert result["peak_private_mb"] is None
+    assert result["rejected_private_samples"] == 0
+    assert result["peak_working_set_mb"] == peak
+    assert result["rejected_working_set_samples"] == rejected
