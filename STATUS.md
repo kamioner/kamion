@@ -2307,3 +2307,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pierwsze uruchomienie: 77/77 GIS, 9/11 nowych prób. Test zgodności pobiera teraz tylko dwustronne pasma z JSON scenariusza, pomijając jednostronne limity.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline B-353: 88/88 PASS (11 parser, 77 GIS). Raport, logi i PNG skopiowano do głównych artifacts; sprawdzono 7/7 SHA-256. Unity i regeneracja: 0.
+- Następny krok dla lidera po publikacji #12: `git log --reverse --oneline 1586800e2..codex-b353-s25`. Po przeglądzie integracja gałęzi w worktree lidera.
