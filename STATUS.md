@@ -2736,3 +2736,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pierwszy pełny przebieg: 358/361. Trzy próby Windows PowerShell 5.1 wykryły, że jego ConvertFrom-Json zwraca jednoelementową tablicę inaczej niż PowerShell 7. Odczyt wartości tekstowej przez właściwość obiektu działa bez zależności od wypłaszczania tablic.
 - Następny krok: powtórzyć pełny odbiór poleceniem z poprzedniego wpisu.
+
+- Odbiór offline: 361/361 w 161,99 s, w tym 22/22 kolektora i 77/77 GIS. Z ZIP-ów wyprowadzono pomiar oraz plansze przed i po. Obejrzano cztery PNG, w tym archiwalne High clear i overcast. Kafle do odświeżenia: 0.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b440-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować dowody i porównać SHA-256.
