@@ -2210,3 +2210,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Na bazie 027bf9722 kod i raporty potwierdzają otwarte B-306. Próba FFmpeg na syntetycznych take.mp3 i take.wav zapisała 2 rekordy oraz 1 PNG.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/audio/test_voice_qa.py po dopisaniu testu regresji i powiązania rekordów z PNG.
+
+## codex-b306-s25 · poprawka indeksu
+
+- voice_qa zapisuje pełną nazwę wejścia z dopiskiem .png i zwraca bezwzględną ścieżkę spektrogramu w obu wyjściach JSON. Test regresji przed zmianą: 2 FAIL, 1 PASS. Po zmianie: 3 PASS.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py.
