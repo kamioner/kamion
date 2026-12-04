@@ -2824,3 +2824,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/scripts/test_hedge_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - Krok 3. Wszystkie 82 testy przechodzą (71,25 s). Na wejściu z rundy 34 kod 1 → 0, brak JSON → `invalid_image` oraz `valid_next` z 221 200 px i p50 20,2%. JSON kompletnych par identyczny bajtowo.
 - Następny krok: Get-Content artifacts/codex-b451-s25/wejscie-po.json
+- Krok 4. Obejrzano plansze przed i po oraz archiwalne kadry High clear i overcast. Raport i dowody skopiowano do artifacts/codex-b451-s25 w katalogu głównym. Świeże rendery są po stronie lidera po publikacji #12. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: git merge --no-ff codex-b451-s25
