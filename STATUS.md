@@ -2084,3 +2084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano cztery PNG. W syntetycznej próbie prześwit pod stopą 1,25 m przeszedł w zagłębienie 0,57 m, a pod skrzydłem 1,60 m w zagłębienie 0,27 m. Bokiny: High 10 059 i Low 3 271, kolizja 80 → 240 trójkątów.
 - Następny krok. `git diff --check 18edbd96a` i skopiowanie dowodów do katalogu zadania w głównym artifacts.
+
+## codex-b265-s25 · przekazanie
+
+- Odbiór offline zaliczony. Raport i dowody w artifacts/codex-b265-s25. Kontrola Unity oraz odświeżenie dw678-09 i dk65-grajewo-09 po #12 należą do lidera.
+- Następny krok dla lidera. `git log --first-parent --oneline 18edbd96a..codex-b265-s25` i odbiór zgodnie z WYNIKI.md.
