@@ -2371,3 +2371,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-372: kontrola CRC, pełnego strumienia IDAT, wierszy i IEND. Testy G3 22 zaliczone, 6 POSIX pominiętych. CLI High clear i overcast przyjęło 2/2 pełne obrazy i odrzuciło 6/6 wadliwych kopii z `badPng`.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- B-372: bramki GIS 77/77. Obejrzano cztery plansze High clear/overcast przed i po. Osiem wejść ma zgodne SHA-256 między próbami. Raport i dowody w artifacts/codex-b372-s25. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b372-s25`, następnie odbiór zrzutów PC High według WYNIKI.md.
