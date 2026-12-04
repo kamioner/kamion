@@ -2387,3 +2387,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','tools/audio/b166_indicator_ab.py','--output','artifacts/codex-b390-s25/przed')
 - Krok 2. Zapisano bazowe odsłuchy B-166. Test graniczny dał 1 PASS (16 000 próbek) i oczekiwany 1 FAIL (16 001, ujemne dopełnienie). Dodano walidację limitu z nazwą WAV przed pomiarem klipu i przesunięto zapis wyników za walidację zestawu.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')
+- Krok 3. Audio 239/239 i GIS 77/77. Obejrzano cztery PNG B-166. Zgodność SHA-256: 6/6 wyników przed i po. Raport i dowody skopiowano do głównego artifacts/codex-b390-s25 i sprawdzono sumy kopii. B-390 zaliczone offline. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: git show 749d6e1b2 -- tools/audio
