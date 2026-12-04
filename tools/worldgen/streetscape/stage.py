@@ -128,12 +128,15 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     # buildings (+ docks facing yards described by the raw paved sources)
     fc = json.loads((pipeline.REGIONS / rid / "buildings.geojson").read_text(encoding="utf-8"))
     # hero buildings (override kind: hero_building, ADR 0070): authored asset instead of the rule facade
-    heroes = HBD.plan(rid, overrides, fc, w.origin, lambda e, n: float(np.asarray(zsmooth(e, n)).ravel()[0]), rep, log)
-    blds = BM.load(fc, w.origin, overrides,
-                   hero={**HBD.targets(heroes), **KC.hero_targets(rid, fc), **KT.hero_targets(rid, fc),
-                         **KMB.hero_targets(rid, fc), **KDK.hero_targets(rid, fc),
-                         **KLM.hero_targets(rid, fc)},
-                   hero_collision=HBD.passage_targets(heroes))
+    heroes = HBD.plan(rid, overrides, fc, w.origin, lambda e, n: float(zsmooth(e, n)), rep, log, defer_plinth=True)
+    other_targets = {**KC.hero_targets(rid, fc), **KT.hero_targets(rid, fc), **KMB.hero_targets(rid, fc),
+                     **KDK.hero_targets(rid, fc), **KLM.hero_targets(rid, fc)}
+
+    def load_buildings(heroes):
+        return BM.load(fc, w.origin, overrides, hero={**HBD.targets(heroes), **other_targets},
+                       hero_collision=HBD.passage_targets(heroes))
+
+    blds = load_buildings(heroes)
     yard_src = _yard_src(src, w.origin, overrides)
     yard_union = shapely.union_all([shapely.make_valid(p) for p in yard_src] + [roads_poly])
     brep = {}
@@ -141,8 +144,10 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     rural_walls = {}
     foundation = FoundationGrade() if rid == "bialystok-industrial-c" else None
     depots = HD.plan(w, rid, overrides, blds, zsmooth, log)      # hero depot halls (override kind: hero_depot, ADR 0071)
+    mesh_start = len(w.buf.parts)
     docks = BM.build(w.buf, blds, hf, zsmooth, yard_union, roads_poly, brep, sign_out=facade_signs, heroes=depots,
                      rural_walls=rural_walls, foundation=foundation)
+    mesh_end = len(w.buf.parts)
     KC.build(w.buf, rid, blds, zsmooth, rep)
     KT.build(w.buf, rid, blds, zsmooth, rep)
     KMB.build(w.buf, rid, blds, zsmooth, rep, overrides)     # ADR 0227 D41: pavilion form from overrides
@@ -153,7 +158,6 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
                   surface=_FU.SurfaceTop(road_parts))
     KLM.build(w.buf, rid, blds, zsmooth, rep)                # ADR 0305: timber granary by the presbytery
     rep["buildings"] = brep
-    log("buildings", brep["typologies"], "docks", brep["docks"])
     bpoly = shapely.union_all([b["poly"] for b in blds])
 
     # paved areas
@@ -312,6 +316,21 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
         rep["foundation_grade"] = {"lowered_nodes": int(np.count_nonzero(graded < zc)),
                                    "max_cut_m": round(float(np.max(zc - graded)), 3)}
         zc = graded
+
+    fitted = HBD.fit_plinths(heroes, zc, hf.x0, hf.y1, rep, log)
+    if len(fitted) != len(heroes):
+        # Rebuild with the same tile neighbours and palette. Replace the provisional collision
+        # too: a rejected shell may have owned an authored passage.
+        blds = load_buildings(fitted)
+        fallback = type(w.buf)()
+        brep.clear()
+        facade_signs.clear()
+        rural_walls.clear()
+        docks = BM.build(fallback, blds, hf, zsmooth, yard_union, roads_poly, brep, sign_out=facade_signs,
+                         heroes=depots, rural_walls=rural_walls)
+        w.buf.parts[mesh_start:mesh_end] = fallback.parts
+    heroes = fitted
+    log("buildings", brep["typologies"], "docks", brep["docks"])
 
     # The cycle-path batter toe follows the finished ground mesh, while the pavement follows pz.
     occupied = shapely.union_all([surface_outline, bpoly]) if any(p["mat"] in PV.CYCLE_EDGED for p in paved) else None
