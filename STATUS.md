@@ -2099,3 +2099,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki GIS dały 77/77. Skompilowano oba runnery .NET. Próby potwierdziły sukces przy pustych selekcjach, utratę CSV przy zduplikowanym ID i pominięcie zmiany kąta przez CLI nawigacji. Parser PC dał PASS również dla syntetycznych kodów wyjścia 3 i −1.
 - Obejrzano źródłowe pary B-066/B-067 na planszach High clear i overcast. Następny krok. Sprawdzić tabelę i liczbę pozycji w raporcie przez `rg -n '^\| B-2[0-9][0-9] \|' artifacts/codex-backlog-r13-s25/WYNIKI.md`.
+
+## codex-backlog-r13-s25 · przekazanie
+
+- WYNIKI.md zawiera B-274–B-293 i TOP-20. Testy ukończone: GIS 77/77, PC 92/92, nawigacja 147/147, fizyka 360/360. Blender potwierdził luki B-290–B-292. Zweryfikowano kopię 17 plików dowodowych; SHA-256 WYNIKI.md: 5b6427d92a58f2949ffabf37798c1607eb529aa2fccadc77b0856fe71d33709b.
+- Następny krok dla lidera po #12. git log --first-parent --oneline 7cd23052c..codex-backlog-r13-s25 i przegląd tabel w artifacts/codex-backlog-r13-s25/WYNIKI.md. Kafle do odświeżenia: brak.
