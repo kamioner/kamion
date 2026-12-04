@@ -2452,3 +2452,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Pełny przebieg 330/330 w 186,40 s, w tym dystrybucja 253/253 i cztery bramki GIS 77/77. Raport i dowody skopiowano ze sprawdzeniem SHA-256 do wspólnego katalogu zadania. Kafle do odświeżenia: 0. Odbiór Unity pozostaje do planowego importu po #12.
 - Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline 6a8ea3ecd..codex-b403-s25`, następnie preflight i kontrola WorldRoute oraz High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r21-s25
+
+- Krok 1. Sprawdzono gałąź i bazę e7314689c, zasady repozytorium i poprzednie rundy 10–20. Baza zawiera scalenia B-403–B-406.
+- Następny krok. `rg -n 'cab-lod0|cleanup-artifacts|crash-repro|regs_check' scripts tools/blender/truck tests docs/owner/BACKLOG-S21.md HANDOVER.md` i próby na kopiach wejść w katalogu dowodów.
