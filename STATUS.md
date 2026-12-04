@@ -2678,3 +2678,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sprawdzono instrukcje, ADR 0286 i 0313, HANDOVER oraz raporty. W bazie 264275c1e `--current-db=99` daje kod 0 i publikuje plan +99 dB przy −17,90 LUFS i −14,89 dBTP. Zapisano próby przed zmianą.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
+
+- Dodano walidację `--current-db` przed odczytem WAV oraz testy regresji CLI dla granic i błędnych wartości. Użyto zakresu `GAIN_RANGE_DB` zgodnego z ADR 0313.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'` i cztery bramki GIS przez `wgpy.cmd`.
