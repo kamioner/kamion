@@ -2822,3 +2822,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu diagnostyki: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_hedge_metrics.py
 - Krok 2. Błąd otwarcia lub dekodowania PNG daje `invalid_image` z rolą, plikiem i przyczyną. Pięć testów skryptu przechodzi, w tym obie role oraz oba etapy błędu.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/scripts/test_hedge_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- Krok 3. Wszystkie 82 testy przechodzą (71,25 s). Na wejściu z rundy 34 kod 1 → 0, brak JSON → `invalid_image` oraz `valid_next` z 221 200 px i p50 20,2%. JSON kompletnych par identyczny bajtowo.
+- Następny krok: Get-Content artifacts/codex-b451-s25/wejscie-po.json
