@@ -2293,3 +2293,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25
+
+### codex-b350-s25 — rozpoznanie
+- ADR 0229/0262 oraz runda 16 potwierdzają kontrakt katalogu. Eksporter w HEAD przyjmuje NaN przez float(), a raporty i HANDOVER nie dokumentują naprawy B-350.
+- Następny krok po dodaniu próby regresji: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_region_catalog_0267.py -k route_length
