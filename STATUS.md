@@ -2244,3 +2244,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b335-s25 — wpisy i proweniencja
 - W `docs/LICENSES.md` zapisano 6 dokładnych ścieżek, źródła map i warunki danych oraz autorstwo i przebiegi plansz. Etapy 7 i 9 mają identyczne SHA-256 jak mapy źródłowe. Etap 8 po przeskalowaniu ma 0 różniących się pikseli.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/licenses/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b335-s25 — odbiór i przekazanie
+- Pełny audyt 4560/4560, 0 braków, 0 podejrzanych. GIS 77/77, licencje 37/38 (zastany B-334). Obejrzano 3 mapy i 3 plansze przed/po. Unity, import i odświeżenie kafli: 0.
+- Następny krok dla lidera po #12: `git diff d8e750e81..codex-b335-s25 -- docs/LICENSES.md`, po integracji `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/licenses/audit.py -v`. Dowody: `artifacts/codex-b335-s25/WYNIKI.md`.
