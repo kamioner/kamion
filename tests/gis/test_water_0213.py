@@ -114,6 +114,20 @@ def test_short_edge_run_at_wet_corner():
     np.testing.assert_array_equal(level[-1, 3:5], [10.0, 10.0])
 
 
+def test_single_crossing_keeps_its_linear_correction():
+    from streetscape import water as WT
+
+    z = np.full((201, 201), 12.0)
+    wet = np.zeros_like(z, dtype=bool)
+    wet[80:121, :170] = True
+    level = np.where(wet, 11.0, np.nan)
+    level[80:121, 0] = 10.0
+    plan = WT.Plan.__new__(WT.Plan)
+    plan.hf = _HF(z)
+    plan._seam_levels(level, wet)
+    np.testing.assert_allclose(level[100, [0, 60, 120, 169]], [12., 12., 11., 11.])
+
+
 def _doc():
     run = [[float(x), 106.0, 0.0, 1.0, 6.0] for x in range(10, 190, 2)]        # north shore of the valley river
     return {"runs": [run], "crowns": [[50.0, 112.0, 1.4], [120.0, 115.0, 3.0], [60.5, 112.0, 1.2]]}

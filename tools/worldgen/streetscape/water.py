@@ -441,9 +441,8 @@ class Plan:
         if not len(jj):
             return rep
         wet_xy = np.column_stack([ii, jj])
-        target_sum = np.zeros(len(jj))
+        correction_sum = np.zeros(len(jj))
         weight_sum = np.zeros(len(jj))
-        strength = np.zeros(len(jj))
         edge_level = np.full(len(jj), np.nan)
         for name, j_, i_ in (("W", np.arange(H), np.zeros(H, int)), ("E", np.arange(H), np.full(H, W_ - 1)),
                              ("N", np.zeros(W_, int), np.arange(W_)), ("S", np.full(W_, H - 1), np.arange(W_))):
@@ -473,18 +472,15 @@ class Plan:
                 taper = np.maximum(1.0 - d / SEAM_BLEND_M, 0.0)
                 on_edge = d == 0.0
                 edge_level[on_edge] = anchors[q[on_edge]]
-                # Nearer crossings dominate. Blend absolute targets, with the strongest taper setting their total
-                # influence, so overlap stays within the envelope of the original level and the contributing targets.
+                # Average the tapered corrections where they overlap, favouring the nearest crossing.
+                # With a single crossing this is the original linear correction.
                 weight = np.divide(taper, d, out=np.zeros_like(d), where=~on_edge)
                 weight_sum += weight
-                target_sum += weight * anchors[q]
-                np.maximum(strength, taper, out=strength)
+                correction_sum += weight * taper * (anchors[q] - own[q])
                 rep.append({"edge": name, "nodes": count, "level_m": round(target, 3),
                             "own_m": [round(float(np.nanmin(own)), 3), round(float(np.nanmax(own)), 3)]})
         interior = (weight_sum > 0) & ~np.isfinite(edge_level)
-        j, i = jj[interior], ii[interior]
-        mean = target_sum[interior] / weight_sum[interior]
-        level[j, i] += strength[interior] * (mean - level[j, i])
+        level[jj[interior], ii[interior]] += correction_sum[interior] / weight_sum[interior]
         on_edge = np.isfinite(edge_level)
         level[jj[on_edge], ii[on_edge]] = edge_level[on_edge]
         return rep

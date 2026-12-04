@@ -24,9 +24,9 @@ z bliska prawie czarna; (2) brzegi „czyste” — równa linia skoszonej trawy
    krawędzi poziom przechodzi liniowo od tej rzędnej do 30. percentyla na odcinku do 120 m, skróconym do
    długości przebiegu (do połowy przy dwóch mokrych narożnikach). Na każdej wspólnej krawędzi oba kafle
    używają wyłącznie jej własnych próbek NMT i maski wody. Mokry narożnik kotwiczy także przebiegi krótsze
-   niż trzy węzły. W głębi kafla poziom bazowy przechodzi do ważonej średniej celów najbliższych próbek
-   przecięć. Waga celu to liniowe wygaszenie podzielone przez odległość, a łączną siłę domieszki wyznacza
-   największe wygaszenie w danym węźle. Dzięki temu nałożone poprawki mieszczą się między bazą a celami.
+   niż trzy węzły. W głębi kafla zachowano liniowe wygaszenie pojedynczej korekty. Przy nałożeniu zasięgów
+   stosowana jest średnia ważona wygaszonych korekt, z wagą równą liniowemu wygaszeniu podzielonemu
+   przez odległość od przecięcia. Wynik mieści się między poziomami wynikającymi z pojedynczych korekt.
 3. **Kolor / jasność tafli** — pomiar (`tools/water_rgb.py`: maska wody BDOT/OSM zerodowana 3 m, bez 14 m wokół
    mostów; kamera z góry 150 m, ten sam ślad co wycinek ortofoto 2024-05-27):
    | ujęcie | ortofoto mediana sRGB | woda/łąka (lum. lin.) | render 0210 Low | render 0210 High |
