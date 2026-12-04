@@ -2244,3 +2244,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Parser kończy sekcję `UNVERIFIED` przy nagłówku równorzędnym lub wyższym i zachowuje stan w podsekcjach. Testy ukierunkowane: 2 PASS.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/licenses/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline: 37 PASS w zestawie licencji, 2 zastane FAIL (B-334 i B-335), GIS 77/77 PASS. W rejestrze projektu 707/707 identycznych wzorców. Obejrzano PNG przed i po dla syntetycznego audytu.
+- Następny krok lidera po #12: `git log --first-parent --reverse --oneline d8e750e81..codex-b327-s25`. Dowody i propozycja wpisu: `artifacts/codex-b327-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
