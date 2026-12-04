@@ -20,7 +20,11 @@ namespace PhysicsRunner
     ///   --no-multi           skip the multi-run checks (repeatability, dt / substep sweeps)
     ///   --update-golden      rewrite tests/golden/*.csv from this run (then review the diff!)
     ///   --bench              cost per step of the full 40 t combination (no CSV)
-    ///   --input-feel &lt;dir&gt; [--feel &lt;json&gt;]  PC keyboard / pad steering chain in the loop (drive-feel-s24)
+    ///   --input-feel [&lt;dir&gt;] [--feel &lt;json&gt;]  PC keyboard / pad steering chain in the loop (drive-feel-s24)
+    ///   --touch-evidence [&lt;dir&gt;]  touch steering chain in the loop (ADR 0149)
+    ///   --body-hz / --contact-hz &lt;Hz&gt;  positive contact frequency (ADR 0165 / 0228)
+    ///   --body-zeta / --contact-zeta &lt;ratio&gt;  non-negative damping ratio
+    ///   --no-coupling-contact / --elastic-landing  pre-0228 comparison flags
     ///   --robustness         M34: soak metrics, bit-determinism, dt 1/50..1/120 + substep tables, CPU step
     ///                        profile, cargo-CoG 5x5 grid, mass x surface matrix, seeded kerb fuzz -> robustness.md
     /// </summary>
@@ -30,50 +34,77 @@ namespace PhysicsRunner
         {
             CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
             CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-            string only = null, outDir = null, scenDir = RepoPaths.ScenariosDir;
+            string only = null, outDir = null, scenDir = null;
+            string inputFeelDir = null, touchEvidenceDir = null, feel = null;
             bool multi = true, updateGolden = false, bench = false, robustness = false;
             bool noCouplingContact = false, elasticLanding = false;
             double? bodyHz = null, bodyZeta = null, contactHz = null, contactZeta = null;
             int? maxLaunchGear = null;
-            for (int i = 0; i < args.Length; i++)
+            try
             {
-                if (args[i] == "--only" && i + 1 < args.Length) only = args[++i];
-                else if (args[i] == "--out" && i + 1 < args.Length) outDir = args[++i];
-                else if (args[i] == "--scenarios" && i + 1 < args.Length) scenDir = args[++i];
-                else if (args[i] == "--no-multi") multi = false;
-                else if (args[i] == "--update-golden") updateGolden = true;
-                else if (args[i] == "--bench") bench = true;
-                else if (args[i] == "--robustness") robustness = true;
-                else if (args[i] == "--max-launch-gear")
-                {
-                    if (i + 1 == args.Length || !int.TryParse(args[++i], out int gear) || gear < 1)
-                    {
-                        Console.Error.WriteLine("--max-launch-gear requires a positive integer.");
-                        return 2;
-                    }
-                    maxLaunchGear = gear;
-                }
-                // ADR 0165: chassis-ground contact; ADR 0228: tractor-trailer body contact.
-                else if (args[i] is "--body-hz" or "--body-zeta" or "--contact-hz" or "--contact-zeta")
+                for (int i = 0; i < args.Length; i++)
                 {
                     string option = args[i];
-                    if (i + 1 == args.Length || !double.TryParse(args[++i], NumberStyles.Float | NumberStyles.AllowThousands,
-                            CultureInfo.InvariantCulture, out double value))
+                    bool HasValue() => i + 1 < args.Length && !args[i + 1].StartsWith("--", StringComparison.Ordinal);
+                    string ReadValue()
                     {
-                        Console.Error.WriteLine($"{option} requires a numeric value.");
-                        return 2;
+                        if (!HasValue() || string.IsNullOrWhiteSpace(args[i + 1]))
+                            throw new ArgumentException($"{option} requires a value.");
+                        return args[++i];
                     }
+
+                    double ReadContactValue(bool allowZero)
+                    {
+                        string value = ReadValue();
+                        if (!double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out double result)
+                            || !double.IsFinite(result) || result < 0 || (!allowZero && result == 0))
+                        {
+                            string range = allowZero ? "non-negative" : "positive";
+                            throw new ArgumentException($"{option} requires a finite {range} number, got '{value}'.");
+                        }
+                        return result;
+                    }
+
                     switch (option)
                     {
-                        case "--body-hz": bodyHz = value; break;
-                        case "--body-zeta": bodyZeta = value; break;
-                        case "--contact-hz": contactHz = value; break;
-                        case "--contact-zeta": contactZeta = value; break;
+                        case "--only": only = ReadValue(); break;
+                        case "--out": outDir = ReadValue(); break;
+                        case "--scenarios": scenDir = ReadValue(); break;
+                        case "--no-multi": multi = false; break;
+                        case "--update-golden": updateGolden = true; break;
+                        case "--bench": bench = true; break;
+                        case "--robustness": robustness = true; break;
+                        case "--max-launch-gear":
+                            string value = ReadValue();
+                            if (!int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int gear) || gear < 1)
+                                throw new ArgumentException($"{option} requires a positive integer, got '{value}'.");
+                            maxLaunchGear = gear;
+                            break;
+                        // ADR 0165: chassis-ground contact spring-damper sweep.
+                        case "--body-hz": bodyHz = ReadContactValue(allowZero: false); break;
+                        case "--body-zeta": bodyZeta = ReadContactValue(allowZero: true); break;
+                        // ADR 0228: tractor-trailer body contact sweep and pre-0228 comparison.
+                        case "--contact-hz": contactHz = ReadContactValue(allowZero: false); break;
+                        case "--contact-zeta": contactZeta = ReadContactValue(allowZero: true); break;
+                        case "--no-coupling-contact": noCouplingContact = true; break;
+                        case "--elastic-landing": elasticLanding = true; break;
+                        case "--input-feel":
+                            inputFeelDir = HasValue() ? ReadValue() : Path.Combine("artifacts", "drive-feel-s24", "input");
+                            break;
+                        case "--touch-evidence":
+                            touchEvidenceDir = HasValue() ? ReadValue() : Path.Combine("artifacts", "steer-r2", "evidence");
+                            break;
+                        case "--feel": feel = ReadValue(); break;
+                        default: throw new ArgumentException($"Unknown argument '{option}'.");
                     }
                 }
-                // ADR 0228 before/after evidence: the pre-0228 model (angular 90 deg yaw stop instead of the body contact; elastic bump stops, undamped tyres).
-                else if (args[i] == "--no-coupling-contact") noCouplingContact = true;
-                else if (args[i] == "--elastic-landing") elasticLanding = true;
+                if (feel != null && inputFeelDir == null)
+                    throw new ArgumentException("--feel requires --input-feel.");
+            }
+            catch (ArgumentException error)
+            {
+                Console.Error.WriteLine(error.Message);
+                return 2;
             }
 
             if (updateGolden)
@@ -106,6 +137,9 @@ namespace PhysicsRunner
                     return 2;
                 }
             }
+            if (bodyHz.HasValue) BodyGroundContact.DefaultHertz = bodyHz.Value;
+            if (bodyZeta.HasValue) BodyGroundContact.DefaultDampingRatio = bodyZeta.Value;
+
             if (bodyHz.HasValue) BodyGroundContact.DefaultHertz = bodyHz.Value;
             if (bodyZeta.HasValue) BodyGroundContact.DefaultDampingRatio = bodyZeta.Value;
 
@@ -142,19 +176,12 @@ namespace PhysicsRunner
                 Console.WriteLine($"written {Path.Combine(outDir, "robustness.md")}");
                 return 0;
             }
-            // ADR 0149: finger-in-the-loop evidence (touch drag gesture -> column -> physics), before/after CSVs + summary.
-            // drive-feel-s24: PC keyboard / pad chain in the loop (pad_keyboard_feel.json, optional --feel <json>).
-            for (int i = 0; i < args.Length; i++)
-                if (args[i] == "--input-feel")
-                {
-                    string feel = null;
-                    for (int j = 0; j < args.Length; j++) if (args[j] == "--feel" && j + 1 < args.Length) feel = Path.GetFullPath(args[j + 1]);
-                    return PcInputEvidence.WriteAll(Path.GetFullPath(i + 1 < args.Length ? args[i + 1] : Path.Combine(RepoPaths.Root, "artifacts", "drive-feel-s24", "input"), RepoPaths.Root), feel);
-                }
-            for (int i = 0; i < args.Length; i++)
-                if (args[i] == "--touch-evidence")
-                    return TouchEvidence.WriteAll(Path.GetFullPath(i + 1 < args.Length ? args[i + 1] : Path.Combine(RepoPaths.Root, "artifacts", "steer-r2", "evidence"), RepoPaths.Root));
+            if (inputFeelDir != null)
+                return PcInputEvidence.WriteAll(Path.GetFullPath(inputFeelDir, RepoPaths.Root), feel == null ? null : Path.GetFullPath(feel));
+            if (touchEvidenceDir != null)
+                return TouchEvidence.WriteAll(Path.GetFullPath(touchEvidenceDir, RepoPaths.Root));
 
+            scenDir ??= RepoPaths.ScenariosDir;
             var scenarios = Scenario.LoadAll(scenDir);
             if (only != null)
                 scenarios = scenarios.Where(sc => sc.id == only || sc.baseId == only).ToList();

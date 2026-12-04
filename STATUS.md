@@ -2139,3 +2139,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zachowano kontrolę sceny B-251, pokrycia B-224 i kodu wyjścia B-284. Dodano próbę prawidłowej sceny z uciętym oknem.
 - Następny krok: git merge --no-ff --no-commit codex-b275-s25.
+
+## codex-tools-merge-s25 · codex-b275-s25
+
+- Jeden parser CLI, z zachowaną odmową wykonania pustej selekcji B-274 i walidacją nadpisań diagnostycznych.
+- Następny krok: git merge --no-ff --no-commit codex-b276-s25.
