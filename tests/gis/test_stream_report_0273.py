@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
+
+import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location("stream_report", REPO / "scripts" / "stream-report.py")
@@ -53,3 +56,279 @@ def test_gate_flags_reset_late_tile_spikes_and_memory(tmp_path):
 
 def test_gate_off_when_streaming_was_not_on():
     assert sr.gate(sr.parse_log("[STREAM] off: no neighbour tile scene"), None, None, 12, None)[0].startswith("streaming was not on")
+
+
+@pytest.fixture
+def timely_log(tmp_path):
+    log = tmp_path / "stream.log"
+    log.write_text("\n".join(LOG.splitlines()[:4]), encoding="utf-8")
+    return log
+
+
+@pytest.mark.parametrize("options", [("--frames",), ("--memory",), ("--frames", "--memory")])
+def test_gate_names_explicit_unreadable_inputs(timely_log, tmp_path, capsys, options):
+    args = ["--log", str(timely_log), "--json", "--gate"]
+    requested = [(option, tmp_path / f"absent-{option[2:]}.csv") for option in options]
+    for option, path in requested:
+        args.extend([option, str(path)])
+    if len(options) == 2:
+        args.extend(["--memory-limit-mb", "100"])
+
+    assert sr.main(args) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["frames"] is None and report["memory"] is None
+    assert len(report["gate_failures"]) == len(requested)
+    for (option, path), failure in zip(requested, report["gate_failures"]):
+        assert option in failure and str(path) in failure
+
+
+@pytest.mark.parametrize("contents", [None, "working_set_mb\n", "working_set_mb\nunavailable\n"])
+def test_gate_requires_working_set_samples_with_limit(timely_log, tmp_path, capsys, contents):
+    args = ["--log", str(timely_log), "--json", "--gate", "--memory-limit-mb", "100"]
+    path = tmp_path / "mem.csv"
+    if contents is not None:
+        path.write_text(contents, encoding="utf-8")
+        args.extend(["--memory", str(path)])
+
+    assert sr.main(args) == 1
+    [failure] = json.loads(capsys.readouterr().out)["gate_failures"]
+    assert "--memory-limit-mb" in failure and "--memory" in failure
+    if contents is not None:
+        assert str(path) in failure
+
+
+def test_log_only_keeps_diagnostic_output(timely_log, capsys):
+    assert sr.main(["--log", str(timely_log)]) == 0
+    output = capsys.readouterr().out
+    assert "STREAM  on:" in output and "ready 1" in output and "GATE    PASS" in output
+
+
+@pytest.mark.parametrize(("distance_m", "expected_failure"), [
+    (None, "no streamed tile ready"),
+    (212, None),
+    (0, "already inside"),
+])
+def test_corridor_gate_requires_a_timely_ready(tmp_path, capsys, distance_m, expected_failure):
+    lines = LOG.splitlines(keepends=True)
+    run = "".join(lines[:2])
+    if distance_m is not None:
+        run += lines[2] + lines[3].replace("vehicle 212 m", f"vehicle {distance_m} m")
+    log_path = tmp_path / "player.log"
+    log_path.write_text(run, encoding="utf-8")
+
+    args = ["--log", str(log_path), "--json"]
+    assert sr.main([*args, "--gate"]) == (0 if expected_failure is None else 1)
+    report = json.loads(capsys.readouterr().out)
+    assert [tile["vehicle_m"] for tile in report["log"]["ready"]] == ([] if distance_m is None else [distance_m])
+    if expected_failure is None:
+        assert report["gate_failures"] == []
+    else:
+        assert len(report["gate_failures"]) == 1
+        assert expected_failure in report["gate_failures"][0]
+
+    assert sr.main(args) == 0
+    assert json.loads(capsys.readouterr().out) == report
+
+
+@pytest.mark.parametrize("on_first", [True, False], ids=["on-ready-off", "off-on-ready"])
+def test_cli_requires_selection_and_gates_each_session(tmp_path, capsys, on_first):
+    log = tmp_path / "combined.log"
+    on = [LOG.splitlines()[i] for i in (0, 3)]
+    off = ["[STREAM] off: no neighbour tile scene"]
+    lines = on + off if on_first else off + on
+    log.write_text("\n".join(f"12-04 10:00:00.000 I Unity: {line}" for line in lines), encoding="utf-8")
+    args = ["--log", str(log), "--gate", "--json"]
+
+    with pytest.raises(SystemExit) as exc:
+        sr.main(args)
+    assert exc.value.code == 2
+    error = capsys.readouterr()
+    assert error.out == ""
+    assert "2 streaming sessions" in error.err and "--session" in error.err
+
+    on_session = 1 if on_first else 2
+    assert sr.main(args + ["--session", str(on_session)]) == 0
+    enabled = json.loads(capsys.readouterr().out)
+    assert enabled["log"]["on"].startswith("start ")
+    assert enabled["log"]["off"] is None
+    assert len(enabled["log"]["ready"]) == 1
+    assert enabled["log"]["session"] == {
+        "number": on_session, "count": 2, "start_line": on_session, "end_line": on_session + 1,
+    }
+
+    off_session = 3 - on_session
+    assert sr.main(args + ["--session", str(off_session)]) == 1
+    disabled = json.loads(capsys.readouterr().out)
+    assert disabled["log"]["on"] is None
+    assert disabled["log"]["off"] == "no neighbour tile scene"
+    assert disabled["log"]["ready"] == []
+    assert disabled["gate_failures"][0].startswith("streaming was not on")
+
+
+def test_sessions_scope_resets_and_other_events():
+    preamble = "[SAFETY] reset #5 reason=Fell\n"
+    second = "[STREAM] on: start knyszyn\n"
+    combined = preamble + LOG + second
+    first = sr.parse_log(combined, session=1)
+    assert first["resets"] == [{"n": 1, "reason": "Fell"}]
+    assert first["packs_acquire"] == 1 and first["loads"] == 1 and len(first["ready"]) == 2
+    assert first["session"]["start_line"] == 2
+    current = sr.parse_log(combined, session=2)
+    assert current["on"] == "start knyszyn"
+    assert current["resets"] == current["ready"] == current["pins"] == []
+    assert current["packs_acquire"] == current["loads"] == current["unloads"] == 0
+    assert current["session"]["start_line"] == current["session"]["end_line"] == len(combined.splitlines())
+
+
+@pytest.mark.parametrize("session", [0, -1, 2])
+def test_invalid_session_number(session):
+    with pytest.raises(ValueError, match=r"--session .* out of range"):
+        sr.parse_log(LOG, session=session)
+
+
+def test_log_without_markers_is_diagnostic_only():
+    text = "[SAFETY] reset #1 reason=Fell"
+    report = sr.parse_log(text)
+    assert report["session"] is None
+    assert report["resets"] == [{"n": 1, "reason": "Fell"}]
+    assert sr.gate(report, None, None, 12, None)[0].startswith("streaming was not on")
+    with pytest.raises(ValueError, match="0 streaming sessions"):
+        sr.parse_log(text, session=1)
+
+
+@pytest.mark.parametrize(
+    "rows, samples, rejected_ws, rejected_private, peak_ws, peak_private, status, failure",
+    [
+        ("0,NaN,NaN\n1,200,150\n", 1, 1, 1, 200, 150, 1, "peak working set 200 MB"),
+        ("0,200,150\n1,NaN,NaN\n", 1, 1, 1, 200, 150, 1, "peak working set 200 MB"),
+        ("", 0, 0, 0, None, None, 1, "no valid working_set_mb samples"),
+        ("0,-1,-2\n", 0, 1, 1, None, None, 1, "no valid working_set_mb samples"),
+        ("0,bad,60\n1\n", 0, 2, 0, None, 60, 1, "no valid working_set_mb samples"),
+        ("0,200,150\n", 1, 0, 0, 200, 150, 1, "peak working set 200 MB"),
+        ("0,inf,-inf\n1,80,bad\n2,0,\n", 2, 1, 2, 80, None, 0, None),
+        ("0,100,\n", 1, 0, 0, 100, None, 0, None),
+    ],
+)
+def test_memory_csv_gate(tmp_path, capsys, rows, samples, rejected_ws, rejected_private,
+                         peak_ws, peak_private, status, failure):
+    log = tmp_path / "player.log"
+    log.write_text("\n".join(LOG.splitlines()[:4]), encoding="utf-8")
+    mem = tmp_path / "mem.csv"
+    mem.write_text("t_s,working_set_mb,private_mb\n" + rows, encoding="utf-8")
+    args = ["--log", str(log), "--memory", str(mem), "--memory-limit-mb", "100", "--gate"]
+    assert sr.main(args + ["--json"]) == status
+    result = json.loads(capsys.readouterr().out, parse_constant=pytest.fail)
+    assert result["memory"] == {
+        "samples": samples,
+        "rejected_working_set_samples": rejected_ws,
+        "rejected_private_samples": rejected_private,
+        "peak_working_set_mb": peak_ws,
+        "peak_private_mb": peak_private,
+    }
+    if failure:
+        assert len(result["gate_failures"]) == 1
+        assert failure in result["gate_failures"][0]
+    else:
+        assert result["gate_failures"] == []
+
+    assert sr.main(args) == status
+    output = capsys.readouterr().out
+    assert f"rejected WS {rejected_ws}, private {rejected_private}" in output
+    if peak_ws is None:
+        assert "peak working set n/a" in output
+
+
+@pytest.mark.parametrize(
+    "contents, peak, rejected",
+    [("", None, 0), ("t_s,other_mb\n0,200\n", None, 1), ("t_s,working_set_mb\n0,0\n", 0, 0)],
+)
+def test_memory_csv_missing_counters_or_valid_zero(tmp_path, contents, peak, rejected):
+    mem = tmp_path / "mem.csv"
+    mem.write_text(contents, encoding="utf-8-sig")
+    result = sr.parse_memory(mem)
+    assert result["peak_private_mb"] is None
+    assert result["rejected_private_samples"] == 0
+    assert result["peak_working_set_mb"] == peak
+    assert result["rejected_working_set_samples"] == rejected
+
+
+@pytest.mark.parametrize(("rows", "valid", "rejected", "exit_code"), [
+    ("1,16\n2,NaN\n3,invalid\n4,-1\n", 1, 3, 0),
+    ("1,NaN\n2,invalid\n3,-1\n", 0, 3, 1),
+    ("", 0, 0, 1),
+    ("1,Inf\n2,-Inf\n3,0\n4,\n5\n", 0, 5, 1),
+    ("1,16\n", 1, 0, 0),
+])
+def test_frame_sample_gate_and_json(tmp_path, capsys, rows, valid, rejected, exit_code):
+    log = tmp_path / "player.log"
+    log.write_text("\n".join(LOG.splitlines()[:4]), encoding="utf-8")
+    frames = tmp_path / "frametimes.csv"
+    frames.write_text("frame,frame_ms\n" + rows, encoding="utf-8")
+    args = ["--log", str(log), "--frames", str(frames)]
+
+    def reject_non_json_constant(token):
+        pytest.fail(f"non-JSON constant: {token}")
+
+    assert sr.main(args + ["--gate", "--json"]) == exit_code
+    result = json.loads(capsys.readouterr().out, parse_constant=reject_non_json_constant)
+    stats = result["frames"]
+    assert stats["frames"] == valid
+    assert stats["rejected_frames"] == rejected
+    assert stats["over_threshold"] == 0
+    assert [stats[key] for key in ("p50", "p95", "p99", "max")] == [16.0 if valid else None] * 4
+    assert result["gate_failures"] == ([] if valid else ["frametimes CSV has no valid frame samples"])
+
+    assert sr.main(args) == 0
+    report = capsys.readouterr().out
+    assert f"{valid} valid, {rejected} rejected" in report
+    assert ("p50 16.0" in report) == bool(valid)
+    assert ("GATE    FAIL: frametimes CSV has no valid frame samples" in report) == (valid == 0)
+
+
+def test_non_finite_frame_threshold_is_invalid(capsys):
+    with pytest.raises(SystemExit) as error:
+        sr.main(["--log", "unused.log", "--threshold-ms", "NaN", "--json"])
+    assert error.value.code == 2
+    assert "--threshold-ms must be finite" in capsys.readouterr().err
+
+
+PACK_SCENE = "World_bialystok-kleeberga_High_Tile"
+BOUNDARY_SCENE = "World_dk65-01_High_Tile"
+PACK_REASON = "pack not usable (verify / load / no tile scene)"
+BOUNDARY_REASON = "not in the build"
+PACK_CLOSURE = f"[STREAM] {PACK_SCENE}: {PACK_REASON}: seam stays closed"
+BOUNDARY_CLOSURE = f"W Unity: [STREAM] {BOUNDARY_SCENE} {BOUNDARY_REASON}: seam stays closed"
+
+
+@pytest.mark.parametrize(("closures", "required", "blocking"), [
+    ((PACK_CLOSURE,), (), ((PACK_SCENE, PACK_REASON),)),
+    ((BOUNDARY_CLOSURE,), (), ()),
+    ((PACK_CLOSURE, BOUNDARY_CLOSURE), (PACK_SCENE,), ((PACK_SCENE, PACK_REASON),)),
+    ((PACK_CLOSURE, BOUNDARY_CLOSURE), (BOUNDARY_SCENE,), ((BOUNDARY_SCENE, BOUNDARY_REASON),)),
+    ((PACK_CLOSURE, BOUNDARY_CLOSURE), (PACK_SCENE, BOUNDARY_SCENE),
+     ((PACK_SCENE, PACK_REASON), (BOUNDARY_SCENE, BOUNDARY_REASON))),
+    ((PACK_CLOSURE, BOUNDARY_CLOSURE), ("World_bialystok-maczka_High_Tile",), ()),
+])
+def test_gate_distinguishes_closed_seams(tmp_path, capsys, closures, required, blocking):
+    log = tmp_path / "player.log"
+    timely = "\n".join(line for line in LOG.splitlines() if "[STREAM] on:" in line or "vehicle 212 m" in line)
+    log.write_text(timely + "\n" + "\n".join(closures), encoding="utf-8")
+    args = ["--log", str(log)]
+    for scene in required:
+        args.extend(["--required-scene", scene])
+    assert sr.main(args + ["--gate", "--json"]) == int(bool(blocking))
+    report = json.loads(capsys.readouterr().out)
+    details = []
+    if PACK_CLOSURE in closures:
+        details.append({"scene": PACK_SCENE, "kind": "pack_not_usable", "reason": PACK_REASON})
+    if BOUNDARY_CLOSURE in closures:
+        details.append({"scene": BOUNDARY_SCENE, "kind": "not_in_build", "reason": BOUNDARY_REASON})
+    assert report["log"]["closed_seams"] == len(closures)
+    assert report["log"]["closed_seam_details"] == details
+    assert report["gate_failures"] == [f"closed seam to {scene}: {reason}" for scene, reason in blocking]
+
+    assert sr.main(args) == 0
+    summary = capsys.readouterr().out
+    for detail in details:
+        assert f"seam    {detail['scene']}: {detail['reason']}" in summary
+    assert ("GATE    FAIL" if blocking else "GATE    PASS") in summary

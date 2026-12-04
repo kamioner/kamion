@@ -31,6 +31,12 @@ trafia do buildu, a menu startowe zna tylko trasy G3-A/G3-B regionu C. Właścic
    Pola `routeLengthM` i `startS` odświeża `python scripts/export-region-catalog.py` z `Data/Regions/<id>/route_start.json`
    (`--check` = exit 1 przy nieaktualnym katalogu lub regionie bez wpisu). Ten sam plik czyta build i menu, więc nazwy
    się nie rozjadą.
+   Eksporter wymaga, aby `length_m` było skończone i dodatnie także po zaokrągleniu do 0,01 m.
+   Błędna wartość wskazuje pole i region, kończy polecenie kodem błędu i zachowuje bajty istniejącego katalogu.
+
+
+   Alias z różnymi celami jest błędem we wszystkich trybach eksportera. Pisownia jest porównywana bez uwzględniania
+   wielkości liter, zgodnie z resolverem. Eksporter wskazuje oba wpisy i kończy kodem 1 przed zapisem katalogu.
    **Odstępstwo od listy D67 (dopisane w ADR 0267, recenzja #104 FIX 1):** `d67` to trasa główna wariantu A (ADR 0203,
    „w razie potrzeby sama trasa główna” z D67): Dojlidy leżą poza trasą, a Maczka i Kleeberga są na trasie głównej, więc
    weszły do `d67` mimo „w miarę rozmiaru” w D67. Pełna lista D67/D71 to zestaw **`d67-full`** = `d67` + Dojlidy,
@@ -60,6 +66,9 @@ Nazwy i opisy z ręcznie opracowanego pliku `Data/Plans/region_menu.authored.csv
 imporcie etapu. Skrypty `catalog.py` fal 19–24 uruchamiają `scripts/export-region-catalog.py --register-stage N`.
 Eksporter porównuje listę z kolejką etapu, sprawdza sceny Low i Tile, odczytuje dane tras i zapisuje pełny katalog.
 Ponowne uruchomienie odświeża teksty z pliku i zachowuje identyfikatory oraz pozycje dotychczasowych wpisów.
+Przed zapisem eksporter sprawdza odwołania aliasów i zestawów w katalogu uzupełnionym o rejestrowany etap
+i przeliczone zestawy pochodne. Błąd odwołania daje kod 1 i zachowuje istniejący plik. Same różnice pól pochodnych
+można zapisać zwykłym odświeżeniem. Tryb `--check` zgłasza je kodem 1 bez zapisu.
 
 Boot wyświetla etap i korytarz nad wyborem odcinka. Górne strzałki zmieniają korytarz, dolne przewijają jego odcinki.
 Wpisy sprzed etapów należą do grupy „Białystok i okolice”. Flaga `noStart` z ADR 0231 wyłącza przycisk startu

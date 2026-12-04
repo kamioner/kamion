@@ -1,7 +1,7 @@
 """Refresh the start-menu region catalog (ADR 0229) from the region data in git.
 
     python scripts/export-region-catalog.py            # rewrite routeLengthM / startS from Data/Regions/*/route_start.json
-    python scripts/export-region-catalog.py --check    # exit 1 when the catalog is stale or misses a region (CI / review)
+    python scripts/export-region-catalog.py --check    # exit 1 when the catalog is stale or inconsistent (CI / review)
     python scripts/export-region-catalog.py --register-stage 1   # register a complete, imported stage
 
 Catalog: game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json (Resources, loaded by
@@ -11,10 +11,12 @@ Derived fields (rewritten here): routeLengthM (route_start.json length_m), start
 when the route starts inside the region - the depot gate of region C; EDGE_START_S_M when the route starts ON the
 region edge, i.e. its first graph node is a `boundary` node of roads.graph.json - the importer closes such a road with a
 barrier row up to 60 m inside the tile (WorldEdgeBuilder.ClosureSetbackM, ADR 0169) and the start has to stand behind
-it; clamped so that at least MIN_AHEAD_M of route remains). The importer bakes the same startS as the scene spawn
+it; clamped so that at least MIN_AHEAD_M of route remains). Both export and --check warn when this limit reduces
+an authored start_s_m. The importer bakes the same startS as the scene spawn
 (WorldSceneBuilder). The exact closure geometry is NOT copied here (ADR 0169 p.2): the EditMode test
 StartClearanceTests checks every startS of this catalog against the real closures. Also derived: the DERIVED_SETS
 (ADR 0267: d67-full = d67 + the D71 extras; the C# resolver does not nest sets, so the list is expanded here).
+Writes are refused when the refreshed catalog still has inconsistent references or region entries.
 Standard library only (no uv needed).
 """
 from __future__ import annotations
@@ -22,6 +24,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -68,13 +71,14 @@ DERIVED_SETS: dict[str, tuple[str, list[str], str]] = {
 }
 
 
-def apply_derived_sets(cat: dict, problems: list[str]) -> None:
-    """Expand DERIVED_SETS into cat["sets"] (in place); a missing / differing entry is reported in problems."""
+def apply_derived_sets(cat: dict, changes: list[str]) -> list[str]:
+    """Refresh derived sets in place and return errors for missing base sets."""
     sets = cat.setdefault("sets", [])
+    errors: list[str] = []
     for name, (base_name, extra, note) in DERIVED_SETS.items():
         base = next((s for s in sets if s.get("name") == base_name), None)
         if base is None:
-            problems.append(f"set {name}: base set {base_name} missing")
+            errors.append(f"set {name}: base set {base_name} missing")
             continue
         regions: list[str] = []
         for r in list(base["regions"]) + extra:
@@ -83,11 +87,12 @@ def apply_derived_sets(cat: dict, problems: list[str]) -> None:
         want = {"name": name, "note": note, "regions": regions}
         cur = next((i for i, s in enumerate(sets) if s.get("name") == name), None)
         if cur is None:
-            problems.append(f"set {name}: missing (derived from {base_name})")
+            changes.append(f"set {name}: missing (derived from {base_name})")
             sets.insert(sets.index(base) + 1, want)
         elif sets[cur] != want:
-            problems.append(f"set {name}: stale (derived from {base_name} + {', '.join(extra)})")
+            changes.append(f"set {name}: stale (derived from {base_name} + {', '.join(extra)})")
             sets[cur] = want
+    return errors
 
 
 NO_START_BELOW_M = EDGE_START_S_M + AHEAD_FREE_M + CLOSURE_SETBACK_M   # ADR 0231 §5a: 450 m
@@ -111,32 +116,50 @@ def derived(region_id: str) -> dict:
     if not route.exists():
         raise SystemExit(f"{region_id}: {route.relative_to(REPO)} missing (scripts/export-route.py)")
     data = json.loads(route.read_text(encoding="utf-8"))
-    length = float(data["length_m"])
+    raw_length = data.get("length_m")
+    invalid_length = (
+        f"{region_id}: route_start.json length_m must be finite and positive "
+        f"at catalog precision (0.01 m); got {raw_length!r}"
+    )
+    if isinstance(raw_length, bool):
+        raise SystemExit(invalid_length)
+    try:
+        length = float(raw_length)
+    except (TypeError, ValueError, OverflowError):
+        raise SystemExit(invalid_length) from None
+    catalog_length = round(length, 2)
+    if not math.isfinite(length) or catalog_length <= 0:
+        raise SystemExit(invalid_length)
     on_edge = starts_on_region_edge(region_id, data)
     wanted = EDGE_START_S_M if on_edge else SPAWN_S_M
     # ADR 0231 §5a: a corner tile whose corridor stretch is too short for any start behind the entry closure carries the
     # authored marker no_standalone_start (route_endpoints.json); the catalog gets noStart = true and the start menu does
     # not offer the tile. The marker is accepted only when it is true: an edge route shorter than the rule start + the open
     # route the start needs ahead (AHEAD_FREE_M, StartClearance.AheadFreeM) + the exit closure (CLOSURE_SETBACK_M).
-    endpoints_f = REGIONS / region_id / "route_endpoints.json"
-    if endpoints_f.exists() and json.loads(endpoints_f.read_text(encoding="utf-8")).get("no_standalone_start"):
+    endpoints_path = REGIONS / region_id / "route_endpoints.json"
+    endpoints = json.loads(endpoints_path.read_text(encoding="utf-8")) if endpoints_path.exists() else {}
+    if endpoints.get("no_standalone_start"):
         if not on_edge or length >= NO_START_BELOW_M:
             raise SystemExit(f"{region_id}: no_standalone_start on a route of {length} m that has a valid start "
                              f"(edge route: {on_edge}, needs < {NO_START_BELOW_M} m) - remove the marker")
-        return {"routeLengthM": round(length, 2), "startS": round(max(0.0, min(wanted, length - MIN_AHEAD_M)), 2),
+        return {"routeLengthM": catalog_length, "startS": round(max(0.0, min(wanted, length - MIN_AHEAD_M)), 2),
                 "noStart": True}
     # authored start (owner decision, survives regeneration): Data/Regions/<id>/route_endpoints.json "start_s_m" moves
     # the start further along the route (e.g. dk65-06: past the roundabout the rule start fell on); never closer to
     # the route start than the rule, so the start stays behind the region-edge closure
-    endpoints = REGIONS / region_id / "route_endpoints.json"
-    if endpoints.exists():
-        authored = json.loads(endpoints.read_text(encoding="utf-8")).get("start_s_m")
-        if authored is not None:
-            if float(authored) < wanted:
-                raise SystemExit(f"{region_id}: route_endpoints.json start_s_m {authored} < rule start {wanted} m")
-            wanted = float(authored)
+    authored = endpoints.get("start_s_m")
+    if authored is not None:
+        requested = float(authored)
+        if requested < wanted:
+            raise SystemExit(f"{region_id}: route_endpoints.json start_s_m {authored} < rule start {wanted} m")
+        wanted = requested
     start = max(0.0, min(wanted, length - MIN_AHEAD_M))
-    return {"routeLengthM": round(length, 2), "startS": round(start, 2)}
+    effective = round(start, 2)
+    if authored is not None and start < wanted:
+        print(f"warning: {region_id}: route_endpoints.json start_s_m requested {wanted} m -> "
+              f"effective {effective} m (keep {MIN_AHEAD_M} m before the end of the {length} m route)",
+              file=sys.stderr)
+    return {"routeLengthM": catalog_length, "startS": effective}
 
 
 def register_stage(cat: dict, stage: int) -> None:
@@ -172,6 +195,20 @@ def register_stage(cat: dict, stage: int) -> None:
         known[rid].update(metadata)
 
 
+def alias_key(alias: str) -> str:
+    """Match the ordinal, case-insensitive alias comparison in RegionCatalog.ResolveId."""
+    letters = []
+    for letter in alias:
+        upper = letter.upper()
+        if len(upper) != 1:
+            # Greek letters with a prosgegrammeni have a simple uppercase form
+            # exposed by title(), while upper() expands them into two letters.
+            upper = letter.title()
+        # Ordinal comparison neither expands letters nor folds non-ASCII letters into ASCII.
+        letters.append(upper if len(upper) == 1 and upper.isascii() == letter.isascii() else letter)
+    return "".join(letters)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     mode = ap.add_mutually_exclusive_group()
@@ -181,38 +218,54 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--register-stage", type=int, choices=stages)
     a = ap.parse_args(argv)
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
+    aliases: dict[str, tuple[str, str]] = {}
+    for entry in cat.get("aliases", []):
+        alias, region = entry["alias"], entry["region"]
+        first_alias, first_region = aliases.setdefault(alias_key(alias), (alias, region))
+        if region != first_region:
+            print(f"conflicting alias {first_alias!r} -> {first_region!r}, {alias!r} -> {region!r}", file=sys.stderr)
+            return 1
     if a.register_stage is not None:
         register_stage(cat, a.register_stage)
-    problems: list[str] = []
+    changes: list[str] = []
+    errors = apply_derived_sets(cat, changes)
     ids = [r["id"] for r in cat["regions"]]
+    known_ids = set(ids)
     on_disk = sorted(p.name for p in REGIONS.iterdir() if (p / "route_start.json").exists())
     for rid in on_disk:
-        if rid not in ids:
-            problems.append(f"region {rid} has route_start.json but no catalog entry (add id + label by hand)")
-    if len(set(ids)) != len(ids):
-        problems.append("duplicate region ids in the catalog")
+        if rid not in known_ids:
+            errors.append(f"region {rid} has route_start.json but no catalog entry (add id + label by hand)")
+    if len(known_ids) != len(ids):
+        errors.append("duplicate region ids in the catalog")
+    for s in cat.get("sets", []):
+        for t in s["regions"]:
+            if t not in known_ids:
+                errors.append(f"set {s['name']}: unknown region {t}")
+    for al in cat.get("aliases", []):
+        if al["region"] not in known_ids:
+            errors.append(f"alias {al['alias']}: unknown region {al['region']}")
+    if errors:
+        for error in errors:
+            print(error)
+        return 1
+
     for r in cat["regions"]:
         d = derived(r["id"])
         for k, v in d.items():
             if r.get(k) != v:
-                problems.append(f"{r['id']}.{k}: {r.get(k)} -> {v}")
+                changes.append(f"{r['id']}.{k}: {r.get(k)} -> {v}")
                 r[k] = v
         if "noStart" in r and "noStart" not in d:          # marker removed from route_endpoints.json
-            problems.append(f"{r['id']}.noStart: {r['noStart']} -> (none)")
+            changes.append(f"{r['id']}.noStart: {r['noStart']} -> (none)")
             del r["noStart"]
-    apply_derived_sets(cat, problems)
-    for s in cat.get("sets", []):
-        for t in s["regions"]:
-            if t not in ids:
-                problems.append(f"set {s['name']}: unknown region {t}")
-    for al in cat.get("aliases", []):
-        if al["region"] not in ids:
-            problems.append(f"alias {al['alias']}: unknown region {al['region']}")
-    for p in problems:
-        print(p)
+    for change in changes:
+        print(change)
     if a.check:
-        return 1 if problems else 0
-    data = json.dumps(cat, ensure_ascii=False, indent=2) + "\n"
+        return 1 if changes else 0
+    try:
+        data = json.dumps(cat, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    except ValueError as exc:
+        raise SystemExit(f"{CATALOG.relative_to(REPO)}: {exc}") from None
     if a.register_stage is None:
         CATALOG.write_text(data, encoding="utf-8")
     else:

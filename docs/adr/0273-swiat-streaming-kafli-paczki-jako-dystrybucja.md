@@ -73,6 +73,8 @@ spinane przez punkty wejścia).
    przejazd korytarza C → Knyszyn autopilotem 90 km/h: **0 resetów safety net**, **0 kafli gotowych za późno**
    (`[STREAM] ready …, vehicle 0 m from the tile` = pojazd już w kaflu; `scripts/stream-report.py --gate`), klatki: PC ≤ **12 klatek > 33,3 ms** na przejazd przy celu 60 fps (analogia D69
    dla A16: ≤ 12 klatek > 40 ms) — WORKING_VALUE; pamięć: szczyt working set ≤ cel z pkt 6 (PC), PSS ≤ 1000 MB (A16 Low).
+   B-336: `--gate` wymaga logu z jednego przejazdu i co najmniej jednego wpisu `[STREAM] ready` z `vehicle > 0 m`.
+   Samo `[STREAM] on` bez `ready` daje kod 1. Bez `--gate` skrypt wypisuje ocenę diagnostyczną i kończy kodem 0.
 8. **Odrodzenie nigdy nad pustką** (recenzja #114 P1-2) — warunek tylko po stronie streamera, bez zmian spawn/route_start:
    `StreamingPolicy` ma **kafel przypięty**, którego nie wyładowuje ani nie eksmituje (pamięć liczy się do budżetu). Streamer
    przypina kafel, w którym leży punkt, do którego safety net może dziś przywrócić zestaw: najnowsza bezpieczna poza starsza
@@ -311,3 +313,12 @@ referencja): High korytarz VRAM dedykowany 1,07–1,87 GB z 8 GB, pamięć prywa
 szczyt 1964–2074 MB; górne wartości z `artifacts/d3d-ab`). Zapas: Low 850 − 796,2 = 53,8 MB, High 2000 − 1935,2 = 64,8 MB
 (bez +10 % z §6 — margines świadomie mniejszy). Kod: `StreamingSettings.BudgetForTier` (`StreamingPolicy.cs`), testy
 `StreamingContentChoiceTests`, `WorldStreamingPolicyTests`. Uwaga: Medium (800) jest teraz niższe od Low (850) — do decyzji.
+
+## Odbiór zamknięć szwów w logu playera (B-341)
+
+`scripts/stream-report.py` podaje nazwę sceny i przyczynę dla komunikatów `pack not usable` oraz `not in the build`.
+JSON zachowuje licznik `log.closed_seams` i dodaje `log.closed_seam_details` z polami `scene`, `kind` i `reason`.
+Przy `--gate` domyślnie blokuje zaobserwowaną awarię pakietu. Brak sceny w buildzie na granicy zakresu jest dopuszczalny.
+Powtarzalne `--required-scene World_<id>_High_Tile` ogranicza ocenę zamknięć do wskazanych scen trasy.
+Zamknięcie wymaganej sceny blokuje odbiór w obu przypadkach. Lista służy wyłącznie do oceny komunikatów
+o zamknięciu, a gotowość oceniają osobne wpisy `[STREAM] ready`.

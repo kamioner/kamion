@@ -2,12 +2,19 @@
 
     uv run python scripts/stream-report.py --log artifacts/logs/win-run-<ts>.log \
         [--frames <persistentDataPath>/diag/frametimes.csv] [--memory artifacts/win/mem.csv] \
-        [--threshold-ms 33.3] [--max-spikes 12] [--memory-limit-mb 6144] [--gate]
+        [--session N] [--threshold-ms 33.3] [--max-spikes 12] [--memory-limit-mb 6144] \
+        [--required-scene <tile scene>] [--gate]
 
 Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS] ..." (a future region-pack source, ADR 0273 §10 - none in the base game),
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
 with columns t_s,working_set_mb[,private_mb] (PowerShell sampler in ADR 0273). Works for a Windows player log and for a
-logcat dump (Android). --gate: exit 1 when a criterion of ADR 0273 §7 fails (resets, late tiles, spikes, memory).
+logcat dump (Android). --gate exits 1 for a missing input, missing timely tile ready event, or another failure
+of ADR 0273 §7, including blocking seam closures. A memory limit requires --memory with working-set samples.
+A frame CSV must contain at least one finite, positive frame time. Invalid rows are counted separately.
+A session starts at each "[STREAM] on:" or "[STREAM] off:" attempt and ends before the next marker or at EOF.
+Select by 1-based position in the log. Multiple attempts require --session (exit 2 without it).
+Events before the first marker are outside the session. A log without markers can still be diagnosed.
+When selecting a session, supply frame and memory CSVs from that session; the CSVs are read in full.
 No third-party packages.
 """
 from __future__ import annotations
@@ -15,6 +22,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -25,6 +33,8 @@ RE_ON = re.compile(r"\[STREAM\] on: (.*)")
 RE_OFF = re.compile(r"\[STREAM\] off: (.*)")
 RE_PIN = re.compile(r"\[STREAM\] pinned (\S+) \((.*)\)")
 RE_RESET = re.compile(r"\[SAFETY\] reset #(\d+) reason=(\S+)")
+RE_CLOSED_SEAM = re.compile(r"\[STREAM\] (?P<scene>\S+?)(?:: (?P<pack>pack not usable.*?)| "
+                            r"(?P<build>not in the build)): seam stays closed\s*$")
 
 
 def percentile(sorted_vals: list[float], q: float) -> float:
@@ -34,10 +44,26 @@ def percentile(sorted_vals: list[float], q: float) -> float:
     return sorted_vals[i]
 
 
-def parse_log(text: str) -> dict:
+def parse_log(text: str, session: int | None = None) -> dict:
+    lines = text.splitlines()
+    starts = [i for i, line in enumerate(lines) if RE_ON.search(line) or RE_OFF.search(line)]
+    count = len(starts)
+    if session is None and count > 1:
+        raise ValueError(f"log contains {count} streaming sessions; select one with --session 1..{count}")
+    if session is not None and not 1 <= session <= count:
+        raise ValueError(f"--session {session} is out of range (log contains {count} streaming sessions)")
+
+    selected = None
+    if count:
+        number = session if session is not None else 1
+        start = starts[number - 1]
+        end = starts[number] if number < count else len(lines)
+        selected = {"number": number, "count": count, "start_line": start + 1, "end_line": end}
+        lines = lines[start:end]
+
     r: dict = {"on": None, "off": None, "ready": [], "loads": 0, "unloads": 0, "over_budget": 0, "closed_seams": 0,
-               "pins": [], "resets": [], "packs_acquire": 0, "packs_release": 0, "packs_errors": 0}
-    for line in text.splitlines():
+               "closed_seam_details": [], "pins": [], "resets": [], "packs_acquire": 0, "packs_release": 0, "packs_errors": 0, "session": selected}
+    for line in lines:
         if "[STREAM]" in line:
             if m := RE_ON.search(line):
                 r["on"] = m.group(1).strip()
@@ -57,6 +83,13 @@ def parse_log(text: str) -> dict:
                 r["over_budget"] += 1
             elif "seam stays closed" in line:
                 r["closed_seams"] += 1
+                if m := RE_CLOSED_SEAM.search(line):
+                    pack_reason = m.group("pack")
+                    r["closed_seam_details"].append({
+                        "scene": m.group("scene"),
+                        "kind": "pack_not_usable" if pack_reason else "not_in_build",
+                        "reason": pack_reason or m.group("build"),
+                    })
         elif "[PACKS]" in line:
             if "[PACKS] acquire " in line:
                 r["packs_acquire"] += 1
@@ -71,68 +104,149 @@ def parse_log(text: str) -> dict:
 
 def parse_frames(path: Path, threshold_ms: float) -> dict:
     ms: list[float] = []
+    rejected = 0
     with path.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             try:
-                ms.append(float(row["frame_ms"]))
-            except (KeyError, ValueError):
+                value = float(row["frame_ms"])
+            except (KeyError, TypeError, ValueError):
+                rejected += 1
                 continue
+            if not math.isfinite(value) or value <= 0:
+                rejected += 1
+                continue
+            ms.append(value)
     s = sorted(ms)
-    return {"frames": len(ms), "over_threshold": sum(1 for v in ms if v > threshold_ms), "threshold_ms": threshold_ms,
-            "p50": percentile(s, 0.50), "p95": percentile(s, 0.95), "p99": percentile(s, 0.99), "max": s[-1] if s else 0.0}
+    return {"frames": len(ms), "rejected_frames": rejected,
+            "over_threshold": sum(1 for v in ms if v > threshold_ms), "threshold_ms": threshold_ms,
+            "p50": percentile(s, 0.50) if s else None, "p95": percentile(s, 0.95) if s else None,
+            "p99": percentile(s, 0.99) if s else None, "max": s[-1] if s else None}
+
+
+def memory_sample(raw: str | None) -> float | None:
+    if raw is None:
+        return None
+    try:
+        value = float(raw)
+    except ValueError:
+        return None
+    return value if math.isfinite(value) and value >= 0 else None
 
 
 def parse_memory(path: Path) -> dict:
     ws: list[float] = []
     priv: list[float] = []
-    with path.open(newline="", encoding="utf-8") as f:
+    rejected_ws = 0
+    rejected_priv = 0
+    with path.open(newline="", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
-            try:
-                ws.append(float(row["working_set_mb"]))
-                if row.get("private_mb"):
-                    priv.append(float(row["private_mb"]))
-            except (KeyError, ValueError):
-                continue
-    return {"samples": len(ws), "peak_working_set_mb": max(ws) if ws else 0.0, "peak_private_mb": max(priv) if priv else 0.0}
+            working_set = memory_sample(row.get("working_set_mb"))
+            if working_set is None:
+                rejected_ws += 1
+            else:
+                ws.append(working_set)
+
+            private_raw = row.get("private_mb")
+            if private_raw is not None and private_raw.strip():
+                private = memory_sample(private_raw)
+                if private is None:
+                    rejected_priv += 1
+                else:
+                    priv.append(private)
+    return {
+        "samples": len(ws),
+        "rejected_working_set_samples": rejected_ws,
+        "rejected_private_samples": rejected_priv,
+        "peak_working_set_mb": max(ws, default=None),
+        "peak_private_mb": max(priv, default=None),
+    }
 
 
-def gate(log: dict, frames: dict | None, mem: dict | None, max_spikes: int, memory_limit_mb: float | None) -> list[str]:
+def gate(log: dict, frames: dict | None, mem: dict | None, max_spikes: int, memory_limit_mb: float | None,
+         required_scenes: frozenset[str] = frozenset(), *, memory_path: Path | None = None) -> list[str]:
     fails = []
     if log["on"] is None:
         fails.append("streaming was not on (launch argument stream=1? neighbour tile scenes in the build?)")
+    elif not log["ready"]:
+        fails.append("no streamed tile ready in this run (need at least one [STREAM] ready before vehicle entry)")
     if log["resets"]:
         fails.append(f"{len(log['resets'])} safety-net reset(s)")
     late = [r["scene"] for r in log["ready"] if r["vehicle_m"] <= 0]
     if late:
         fails.append(f"tile(s) ready only with the vehicle already inside: {', '.join(late)}")
-    if frames is not None and frames["over_threshold"] > max_spikes:
-        fails.append(f"{frames['over_threshold']} frames > {frames['threshold_ms']} ms (limit {max_spikes})")
-    if mem is not None and memory_limit_mb and mem["peak_working_set_mb"] > memory_limit_mb:
-        fails.append(f"peak working set {mem['peak_working_set_mb']:.0f} MB > {memory_limit_mb:.0f} MB")
+    for seam in log["closed_seam_details"]:
+        blocking = (seam["scene"] in required_scenes if required_scenes else seam["kind"] == "pack_not_usable")
+        if blocking:
+            fails.append(f"closed seam to {seam['scene']}: {seam['reason']}")
+    if frames is not None:
+        if frames["frames"] == 0:
+            fails.append("frametimes CSV has no valid frame samples")
+        elif frames["over_threshold"] > max_spikes:
+            fails.append(f"{frames['over_threshold']} frames > {frames['threshold_ms']} ms (limit {max_spikes})")
+    if mem is not None:
+        peak = mem["peak_working_set_mb"]
+        if peak is None:
+            failure = "memory CSV has no valid working_set_mb samples"
+            if memory_path is not None:
+                failure += f" (--memory {memory_path})"
+            if memory_limit_mb is not None:
+                failure += " for --memory-limit-mb"
+            fails.append(failure)
+        elif memory_limit_mb is not None and peak > memory_limit_mb:
+            fails.append(f"peak working set {peak:.0f} MB > {memory_limit_mb:.0f} MB")
     return fails
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0],
+                                 epilog="Supply frame and memory CSVs for the selected session; they are read in full.")
     ap.add_argument("--log", type=Path, required=True)
+    ap.add_argument("--session", type=int, metavar="N",
+                    help="1-based [STREAM] on/off attempt in log order; required for multiple attempts")
     ap.add_argument("--frames", type=Path)
     ap.add_argument("--memory", type=Path)
     ap.add_argument("--threshold-ms", type=float, default=33.3)
     ap.add_argument("--max-spikes", type=int, default=12)
-    ap.add_argument("--memory-limit-mb", type=float)
-    ap.add_argument("--gate", action="store_true")
+    ap.add_argument("--memory-limit-mb", type=float, help="working-set limit in MB, requires --memory with samples")
+    ap.add_argument("--required-scene", action="append", metavar="SCENE",
+                    help="Check closures only for these route tile scenes (repeatable, exact scene name). "
+                         "When omitted, any observed pack failure blocks the gate.")
+    ap.add_argument("--gate", action="store_true", help="check the selected corridor run")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
-    log = parse_log(a.log.read_text(encoding="utf-8", errors="replace"))
-    frames = parse_frames(a.frames, a.threshold_ms) if a.frames and a.frames.exists() else None
-    mem = parse_memory(a.memory) if a.memory and a.memory.exists() else None
-    fails = gate(log, frames, mem, a.max_spikes, a.memory_limit_mb)
+    if not math.isfinite(a.threshold_ms):
+        ap.error('--threshold-ms must be finite')
+    log_text = a.log.read_text(encoding="utf-8", errors="replace")
+    try:
+        log = parse_log(log_text, a.session)
+    except ValueError as exc:
+        ap.error(str(exc))
+    frames = mem = None
+    input_failures = []
+    if a.frames is not None:
+        try:
+            frames = parse_frames(a.frames, a.threshold_ms)
+        except (OSError, UnicodeError) as exc:
+            input_failures.append(f"cannot read --frames {a.frames}: {exc}")
+    if a.memory is not None:
+        try:
+            mem = parse_memory(a.memory)
+        except (OSError, UnicodeError) as exc:
+            input_failures.append(f"cannot read --memory {a.memory}: {exc}")
+    elif a.memory_limit_mb is not None:
+        input_failures.append("--memory-limit-mb requires --memory with working_set_mb samples")
+    fails = input_failures + gate(log, frames, mem, a.max_spikes, a.memory_limit_mb,
+                                   frozenset(a.required_scene or ()), memory_path=a.memory)
     if a.json:
         print(json.dumps({"log": log, "frames": frames, "memory": mem, "gate_failures": fails}, indent=1))
     else:
+        if selected := log["session"]:
+            print(f"SESSION {selected['number']}/{selected['count']}, log lines {selected['start_line']}-{selected['end_line']}")
         print(f"STREAM  {'on: ' + log['on'] if log['on'] else 'OFF: ' + (log['off'] or 'no [STREAM] line')}")
         print(f"tiles   loads {log['loads']}, ready {len(log['ready'])}, unloads {log['unloads']}, over-budget {log['over_budget']}, "
               f"closed seams {log['closed_seams']}, pins {[p['tile'] for p in log['pins']]}")
+        for seam in log["closed_seam_details"]:
+            print(f"seam    {seam['scene']}: {seam['reason']}")
         if log["ready"]:
             lo = sorted(r["load_ms"] for r in log["ready"])
             ac = sorted(r["activation_ms"] for r in log["ready"])
@@ -142,10 +256,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"packs   acquire {log['packs_acquire']}, release {log['packs_release']}, errors {log['packs_errors']}")
         print(f"safety  resets {len(log['resets'])} {[r['reason'] for r in log['resets']]}")
         if frames:
-            print(f"frames  {frames['frames']}: p50 {frames['p50']:.1f} / p95 {frames['p95']:.1f} / p99 {frames['p99']:.1f} / max {frames['max']:.1f} ms, "
-                  f"> {frames['threshold_ms']} ms: {frames['over_threshold']}")
+            print(f"frames  {frames['frames']} valid, {frames['rejected_frames']} rejected")
+            if frames["frames"]:
+                print(f"        p50 {frames['p50']:.1f} / p95 {frames['p95']:.1f} / p99 {frames['p99']:.1f} / max {frames['max']:.1f} ms, "
+                      f"> {frames['threshold_ms']} ms: {frames['over_threshold']}")
         if mem:
-            print(f"memory  peak working set {mem['peak_working_set_mb']:.0f} MB, private {mem['peak_private_mb']:.0f} MB ({mem['samples']} samples)")
+            ws_peak = mem["peak_working_set_mb"]
+            priv_peak = mem["peak_private_mb"]
+            ws_display = "n/a" if ws_peak is None else f"{ws_peak:.0f} MB"
+            priv_display = "n/a" if priv_peak is None else f"{priv_peak:.0f} MB"
+            print(f"memory  peak working set {ws_display}, private {priv_display} ({mem['samples']} valid WS; "
+                  f"rejected WS {mem['rejected_working_set_samples']}, private {mem['rejected_private_samples']})")
         print("GATE    " + ("PASS" if not fails else "FAIL: " + "; ".join(fails)))
     return 1 if (a.gate and fails) else 0
 

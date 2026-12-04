@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import csv
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -41,6 +42,39 @@ def test_check_passes_on_the_committed_catalog():
     assert r.returncode == 0, r.stdout + r.stderr
 
 
+@pytest.mark.parametrize(("requested", "effective"), [(490, 400), (250, 250), (400, 400)])
+def test_authored_start_reports_clamping_even_when_catalog_is_current(
+    tmp_path, monkeypatch, capsys, requested, effective,
+):
+    mod = _module()
+    tile = tmp_path / "regions/probe"
+    tile.mkdir(parents=True)
+    (tile / "route_start.json").write_text('{"length_m":500,"graph_nodes":[1]}', encoding="utf-8")
+    (tile / "roads.graph.json").write_text('{"nodes":[{"id":1,"boundary":true}]}', encoding="utf-8")
+    (tile / "route_endpoints.json").write_text(json.dumps({"start_s_m": requested}), encoding="utf-8")
+    catalog = tmp_path / "region_catalog.json"
+    catalog.write_text('{"regions":[{"id":"probe"}],"sets":[]}', encoding="utf-8")
+    monkeypatch.setattr(mod, "REPO", tmp_path)
+    monkeypatch.setattr(mod, "REGIONS", tile.parent)
+    monkeypatch.setattr(mod, "CATALOG", catalog)
+    monkeypatch.setattr(mod, "DERIVED_SETS", {})
+
+    assert mod.main([]) == 0
+    written = catalog.read_bytes()
+    assert json.loads(written)["regions"][0]["startS"] == effective
+    export_warning = capsys.readouterr().err
+    assert mod.main(["--check"]) == 0
+    check_warning = capsys.readouterr().err
+    assert catalog.read_bytes() == written
+    assert export_warning == check_warning
+    if requested != effective:
+        assert "probe: route_endpoints.json start_s_m" in check_warning
+        assert "requested 490.0 m -> effective 400.0 m" in check_warning
+        assert "keep 100.0 m before the end of the 500.0 m route" in check_warning
+    else:
+        assert check_warning == ""
+
+
 def test_d67_full_is_d67_plus_the_d71_regions():
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
     sets = _sets(cat)
@@ -76,6 +110,142 @@ def test_derived_set_is_regenerated_when_missing_or_stale():
     problems = []
     mod.apply_derived_sets(unchanged, problems)
     assert problems == [] and unchanged == cat
+
+
+@pytest.mark.parametrize("reference", ["alias", "set", "missing base"])
+def test_invalid_catalog_references_block_refresh(tmp_path, monkeypatch, capsys, reference):
+    mod = _module()
+    path = tmp_path / "region_catalog.json"
+    cat = json.loads(CATALOG.read_text(encoding="utf-8"))
+    cat["regions"][0]["routeLengthM"] = -1
+    if reference == "alias":
+        cat["aliases"].append({"alias": "test-alias", "region": "unknown-region"})
+        diagnostic = "alias test-alias: unknown region unknown-region"
+    elif reference == "set":
+        cat["sets"].append({"name": "test-set", "regions": ["unknown-region"]})
+        diagnostic = "set test-set: unknown region unknown-region"
+    else:
+        cat["sets"] = [s for s in cat["sets"] if s["name"] != "d67"]
+        diagnostic = "set d67-full: base set d67 missing"
+    original = json.dumps(cat).encode("utf-8")
+    path.write_bytes(original)
+    monkeypatch.setattr(mod, "CATALOG", path)
+    monkeypatch.setattr(mod, "REPO", tmp_path)
+
+    for args in (["--check"], []):
+        assert mod.main(args) == 1
+        assert path.read_bytes() == original
+        captured = capsys.readouterr()
+        assert diagnostic in captured.out + captured.err
+
+
+def test_refresh_replaces_stale_derived_fields_and_set(tmp_path, monkeypatch):
+    mod = _module()
+    path = tmp_path / "region_catalog.json"
+    expected = json.loads(CATALOG.read_text(encoding="utf-8"))
+    stale = copy.deepcopy(expected)
+    stale["regions"][0]["routeLengthM"] = -1
+    next(s for s in stale["sets"] if s["name"] == "d67-full")["regions"].append("unknown-region")
+    original = json.dumps(stale).encode("utf-8")
+    path.write_bytes(original)
+    monkeypatch.setattr(mod, "CATALOG", path)
+    monkeypatch.setattr(mod, "REPO", tmp_path)
+
+    assert mod.main(["--check"]) == 1
+    assert path.read_bytes() == original
+    assert mod.main([]) == 0
+    assert json.loads(path.read_bytes()) == expected
+
+
+@pytest.fixture
+def catalog_export(tmp_path, monkeypatch):
+    mod = _module()
+    monkeypatch.setattr(mod, "REPO", tmp_path)
+    monkeypatch.setattr(mod, "REGIONS", tmp_path / "regions")
+    monkeypatch.setattr(mod, "PLANS", tmp_path / "plans")
+    monkeypatch.setattr(mod, "CATALOG", tmp_path / "region_catalog.json")
+    monkeypatch.setattr(mod, "DERIVED_SETS", {})
+    region = mod.REGIONS / "test-tile"
+    region.mkdir(parents=True)
+    (region / "roads.graph.json").write_text('{"nodes":[{"id":1}]}', encoding="utf-8")
+    mod.CATALOG.write_text(
+        '{"regions":[{"id":"test-tile","routeLengthM":400.0,"startS":12.0}]}\n', encoding="utf-8"
+    )
+    return mod, region / "route_start.json"
+
+
+@pytest.mark.parametrize("length", [
+    '"NaN"', 'NaN', '"Infinity"', '-Infinity', '1e999', '0', '-1', '"tekst"',
+    'null', 'true', '0.001', None,
+])
+@pytest.mark.parametrize("args", [[], ["--check"]], ids=["write", "check"])
+def test_invalid_route_length_preserves_catalog(catalog_export, length, args):
+    mod, route = catalog_export
+    fields = "" if length is None else f',"length_m":{length}'
+    route.write_text(f'{{"graph_nodes":[1]{fields}}}', encoding="utf-8")
+    before = hashlib.sha256(mod.CATALOG.read_bytes()).hexdigest()
+
+    with pytest.raises(SystemExit, match=r"test-tile: route_start\.json length_m"):
+        mod.main(args)
+
+    assert hashlib.sha256(mod.CATALOG.read_bytes()).hexdigest() == before
+
+
+def test_valid_route_length_refreshes_strict_json(catalog_export):
+    mod, route = catalog_export
+    route.write_text('{"length_m":"500.125","graph_nodes":[1]}', encoding="utf-8")
+
+    assert mod.main([]) == 0
+    catalog = json.loads(
+        mod.CATALOG.read_text(encoding="utf-8"),
+        parse_constant=lambda token: pytest.fail(f"Invalid JSON number: {token}"),
+    )
+    assert catalog["regions"] == [{"id": "test-tile", "routeLengthM": 500.12, "startS": 12.0}]
+    assert mod.main(["--check"]) == 0
+
+
+@pytest.fixture
+def alias_catalog(tmp_path, monkeypatch):
+    mod = _module()
+    monkeypatch.setattr(mod, "REPO", tmp_path)
+    monkeypatch.setattr(mod, "CATALOG", tmp_path / "region_catalog.json")
+    monkeypatch.setattr(mod, "REGIONS", tmp_path / "regions")
+    monkeypatch.setattr(mod, "DERIVED_SETS", {})
+    for rid in ("a", "b"):
+        folder = mod.REGIONS / rid
+        folder.mkdir(parents=True)
+        (folder / "route_start.json").write_text('{"graph_nodes":[1],"length_m":500}', encoding="utf-8")
+        (folder / "roads.graph.json").write_text('{"nodes":[{"id":1}]}', encoding="utf-8")
+    return mod, {"regions": [{"id": rid, "routeLengthM": 500, "startS": 12} for rid in ("a", "b")]}
+
+
+@pytest.mark.parametrize("args", [[], ["--check"], ["--register-stage", "1"]])
+@pytest.mark.parametrize(("first", "second"), [("x", "x"), ("x", "X"), ("Ł", "ł"), ("ᾀ", "ᾈ")])
+def test_conflicting_aliases_leave_the_catalog_untouched(alias_catalog, capsys, args, first, second):
+    mod, catalog = alias_catalog
+    catalog["aliases"] = [{"alias": first, "region": "a"}, {"alias": second, "region": "b"}]
+    original = json.dumps(catalog).encode()
+    mod.CATALOG.write_bytes(original)
+
+    assert mod.main(args) == 1
+    assert f"conflicting alias {first!r} -> 'a', {second!r} -> 'b'" in capsys.readouterr().err
+    assert mod.CATALOG.read_bytes() == original
+    assert not mod.CATALOG.with_suffix(".tmp").exists()
+
+
+def test_disjoint_aliases_and_case_variants_with_the_same_target_still_work(alias_catalog):
+    mod, catalog = alias_catalog
+    catalog["aliases"] = [
+        {"alias": "x", "region": "a"}, {"alias": "X", "region": "a"},
+        {"alias": "y", "region": "b"},
+        {"alias": "ß", "region": "a"}, {"alias": "ss", "region": "b"},
+        {"alias": "ſ", "region": "a"}, {"alias": "s", "region": "b"},
+    ]
+    mod.CATALOG.write_text(json.dumps(catalog), encoding="utf-8")
+
+    assert mod.main(["--check"]) == 0
+    assert mod.main([]) == 0
+    assert json.loads(mod.CATALOG.read_text(encoding="utf-8"))["aliases"] == catalog["aliases"]
 
 
 def test_stage_registration_needs_imported_scenes_and_routes(tmp_path, monkeypatch):
@@ -142,6 +312,17 @@ def test_stage_registration_needs_imported_scenes_and_routes(tmp_path, monkeypat
         assert path.read_bytes() == before
 
         (mod.REGIONS / last / "route_start.json").write_text('{"graph_nodes":[1],"length_m":500}', encoding="utf-8")
+        if stage == 1:
+            invalid = json.loads(before)
+            invalid["aliases"] = [{"alias": "test-alias", "region": "unknown-region"}]
+            invalid_bytes = json.dumps(invalid).encode("utf-8")
+            path.write_bytes(invalid_bytes)
+            assert mod.main(args) == 1
+            assert path.read_bytes() == invalid_bytes
+
+            # Stage registration satisfies a reference to a region it adds in this write.
+            invalid["aliases"][0]["region"] = last
+            path.write_text(json.dumps(invalid), encoding="utf-8")
         assert mod.main(args) == 0
         after = path.read_bytes()
         entries = json.loads(after)["regions"][-count:]
@@ -151,6 +332,8 @@ def test_stage_registration_needs_imported_scenes_and_routes(tmp_path, monkeypat
         assert {r["stage"] for r in entries} == {stage}
         assert {r["group"] for r in entries} == groups
         assert [r["id"] for r in entries if r.get("noStart")] == [mocked_transit]
+        if stage == 1:
+            assert json.loads(after)["aliases"] == [{"alias": "test-alias", "region": last}]
         assert mod.main(args) == 0
         assert path.read_bytes() == after
     assert mod.main(["--check"]) == 0

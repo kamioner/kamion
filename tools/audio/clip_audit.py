@@ -4,6 +4,10 @@ Run from the repo root with the audio dependencies from tools/audio/pyproject.to
 CSV values describe decoded source files, before Unity import and runtime mixing.
 The loudness_window field reports silence for all-zero samples and below_gate for
 nonzero signals with no block above the absolute gate. Both have blank lufs_i and delta_lu.
+The el_manifest_status field is present, missing, or unlisted. Missing entries have
+no audio measurements. --strict writes the report and exits 1 if any required EL file is missing.
+For generated surface clips, rms_reference gives the expected path for that perspective.
+rms_comparison is compared or missing_reference. Missing references leave rms_delta_db blank.
 """
 from __future__ import annotations
 
@@ -111,7 +115,8 @@ def audit(path: Path, manifest: dict) -> dict:
     name = rel.stem
     bank = rel.parts[0]
     group = family(rel)
-    entry = manifest.get(path.relative_to(ROOT).as_posix(), {})
+    manifest_path = path.relative_to(ROOT).as_posix()
+    entry = manifest.get(manifest_path, {})
     loop = entry.get("loop", name.endswith("_loop") or rel.parts[2:3] in (("engine",), ("ebrake",)))
     cab = "cab" in name.split("_")
     info = sf.info(path)
@@ -172,6 +177,7 @@ def audit(path: Path, manifest: dict) -> dict:
         "sha256": sha256,
         **import_info(path, loop, bank),
         "flags": flags,
+        "el_manifest_status": "present" if manifest_path in manifest else "unlisted",
     }
     if loop or group == "wipers":
         n = max(1, min(frames, round(RMS_WINDOW_S * rate)))
@@ -200,25 +206,39 @@ def compare_surfaces(rows: list[dict]) -> None:
         path = Path(row["path"])
         if row["bank"] != "Generated" or not path.stem.startswith(SURFACES):
             continue
-        reference = path.with_name("road_roll" + ("_cab" if row["perspective"] == "cab" else "") + path.suffix)
-        reference = reference.with_stem(reference.stem + "_loop").as_posix()
-        if reference in by_path:
-            delta = row["rms_dbfs"] - by_path[reference]["rms_dbfs"]
-            row.update(rms_reference=reference, rms_delta_db=delta)
-            if abs(delta) > LEVEL_TOLERANCE:
-                row["flags"].append("surface_rms_high" if delta > 0 else "surface_rms_low")
+        reference_stem = "road_roll_cab_loop" if row["perspective"] == "cab" else "road_roll_loop"
+        reference = path.with_name(reference_stem + path.suffix).as_posix()
+        row["rms_reference"] = reference
+        if reference not in by_path:
+            row.update(rms_comparison="missing_reference", rms_delta_db=None)
+            row["flags"].append("surface_rms_missing_reference")
+            continue
+        delta = row["rms_dbfs"] - by_path[reference]["rms_dbfs"]
+        row.update(rms_comparison="compared", rms_delta_db=delta)
+        if abs(delta) > LEVEL_TOLERANCE:
+            row["flags"].append("surface_rms_high" if delta > 0 else "surface_rms_low")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--strict", action="store_true", help="exit 1 for missing EL manifest files after writing the CSV")
     args = parser.parse_args()
     paths = sorted(p for p in AUDIO.rglob("*") if p.is_file() and p.suffix.lower() in (".wav", ".ogg"))
     entries = el_entries()
     rows = [audit(path, entries) for path in paths]
-    if not rows:
+    missing = sorted(entries.keys() - {path.relative_to(ROOT).as_posix() for path in paths})
+    if not rows and not missing:
         parser.error(f"No clips found in {AUDIO}")
     compare_surfaces(rows)
+    counts = {key: sum(row["playback"] == key for row in rows) for key in ("loop", "cycle_one_shot", "one_shot")}
+    audio_root = AUDIO.relative_to(ROOT)
+    rows.extend({
+        "path": Path(path).relative_to(audio_root).as_posix(),
+        "bank": "ElevenLabs",
+        "flags": ["missing_el_manifest_file"],
+        "el_manifest_status": "missing",
+    } for path in missing)
     fields = list(dict.fromkeys(key for row in rows for key in row))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8-sig", newline="") as stream:
@@ -228,8 +248,10 @@ def main() -> None:
             row["flags"] = ";".join(row["flags"])
             writer.writerow({key: f"{value:.6f}" if isinstance(value, (float, np.floating)) else value
                              for key, value in row.items()})
-    counts = {key: sum(row["playback"] == key for row in rows) for key in ("loop", "cycle_one_shot", "one_shot")}
-    print(f"{len(rows)} clips: {counts}; {args.output}")
+    print(f"{len(paths)} clips: {counts}; {args.output}")
+    print(f"EL manifest: {len(entries) - len(missing)}/{len(entries)} present, {len(missing)} missing")
+    if args.strict and missing:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

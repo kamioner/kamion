@@ -2293,3 +2293,72 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25
+
+- r16 B-338: włączono codex-b338-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b336-s25`
+
+- r16 B-336: włączono codex-b336-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b337-s25`
+
+- r16 B-337: włączono codex-b337-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b343-s25`
+
+- r16 B-343: włączono codex-b343-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b348-s25`
+
+- r16 B-348: włączono codex-b348-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b350-s25`
+
+- r16 B-350: włączono codex-b350-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b340-s25`
+
+- r16 B-340: włączono codex-b340-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b339-s25`
+
+- r16 B-339: włączono codex-b339-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b349-s25`
+
+- r16 B-349: włączono codex-b349-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b346-s25`
+
+- r16 B-346: włączono codex-b346-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b342-s25`
+
+- r16 B-342: włączono codex-b342-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b341-s25`
+
+- r16 B-341: włączono codex-b341-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b351-s25`
+
+- r16 B-351: włączono codex-b351-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b344-s25`
+
+- r16 B-344: włączono codex-b344-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b345-s25`
+
+- r16 B-345: włączono codex-b345-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b352-s25`
+
+- r16 B-352: włączono codex-b352-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b354-s25`
+
+- r16 B-354: włączono codex-b354-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b353-s25`
+
+- r16 B-353: włączono codex-b353-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `git merge --no-ff --no-commit codex-b347-s25`
+
+- r16 B-347: włączono codex-b347-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_region_catalog_0267.py tests/scripts tests/dist`
+
+- r16: potwierdzono kolejność 19 merge commitów i 131/131 testów konfliktowych. Bazowy wgpy nie importuje soundfile; próba audio użyje pakietów z istniejącej pamięci podręcznej uv.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_region_catalog_0267.py tests/scripts tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- r16: pełny odbiór skryptów i bramek GIS 334/334 przed, 458/458 po. Kod wyjścia 0 w obu przebiegach.
+- Następny krok: `& "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1" -PythonArgs @("-B", "-m", "pytest", "-q", "tools/audio/tests", "tests/audio")`
+
+- r16: oba katalogi audio 227/227 przez wgpy z pakietami z cache uv. Audyt potwierdził 48 funkcji testowych i 0 zmian w katalogach chronionych. Wygenerowano PNG z logów pytest przed i po.
+- Następny krok: `git diff --check 1586800e2..HEAD` i odbiór PNG oraz WYNIKI.md.
+
+- r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
