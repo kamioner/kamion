@@ -232,6 +232,7 @@ namespace PhysicsRunner
                 var r = ScenarioRunner.Run(sc, new RunOptions { CsvPath = Path.Combine(outDir, sc.id + ".csv"), Commit = commit },
                     LoadRunDefinitions());
                 sw.Stop();
+                timings.AppendLine($"| {sc.id} | {r.StepsExecuted} | {r.MeanStepMicros:G10} |");
                 if (sc.diagnosticOnly)
                 {
                     diagnostics++;
@@ -243,7 +244,6 @@ namespace PhysicsRunner
                 }
 
                 run++;
-                timings.AppendLine($"| {sc.id} | {r.StepsExecuted} | {r.MeanStepMicros:G10} |");
                 Console.WriteLine($"[{(r.Passed ? "PASS" : "FAIL")}] {sc.id}  ({sw.Elapsed.TotalSeconds:F1}s wall)");
                 foreach (var c in r.Checks)
                 {

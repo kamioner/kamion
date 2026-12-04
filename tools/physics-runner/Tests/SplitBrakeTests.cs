@@ -9,18 +9,24 @@ namespace PhysicsRunner.Tests
     public class SplitBrakeTests
     {
         [Theory]
-        [InlineData(-1.0, "wet_asphalt")]
-        [InlineData(0.0, "dry_asphalt")]
-        [InlineData(1.0, "dry_asphalt")]
-        public void SplitPlane_SelectsSurfaceAtHitWithoutChangingGeometry(double hitX, string surfaceName)
+        [InlineData(-1.0, 0, "wet_asphalt")]
+        [InlineData(0.0, 0, "dry_asphalt")]
+        [InlineData(1.0, 0, "dry_asphalt")]
+        [InlineData(-1.0, 3, "wet_asphalt")]
+        [InlineData(1.0, 3, "dry_asphalt")]
+        public void SplitPlane_SelectsSurfaceAtHitWithoutChangingGeometry(double hitX, double crossGrade, string surfaceName)
         {
-            var split = ScenarioRunner.BuildGround(new GroundSpec { surface = "wet_asphalt", positiveXSurface = "dry_asphalt" });
-            var uniform = ScenarioRunner.BuildGround(new GroundSpec { surface = "wet_asphalt" });
+            var split = ScenarioRunner.BuildGround(new GroundSpec
+            {
+                surface = "wet_asphalt", positiveXSurface = "dry_asphalt", crossGradePercent = crossGrade
+            });
+            var uniform = ScenarioRunner.BuildGround(new GroundSpec { surface = "wet_asphalt", crossGradePercent = crossGrade });
+            double height = hitX * crossGrade / 100;
             var dir = new Vec3(1, -1, 0).Normalized;
-            var origin = new Vec3(hitX - 2, 2, 0);
+            var origin = new Vec3(hitX - 2, 2 + height, 0);
             Assert.True(split.Raycast(origin, dir, 10, out var hit));
             Assert.True(uniform.Raycast(origin, dir, 10, out var control));
-            Assert.Equal(0, split.HeightAt(hitX, 0));
+            Assert.Equal(height, split.HeightAt(hitX, 0), 12);
             Assert.Equal(control.Point, hit.Point);
             Assert.Equal(control.Normal, hit.Normal);
             Assert.Equal(control.Distance, hit.Distance);

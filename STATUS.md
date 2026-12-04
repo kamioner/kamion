@@ -2189,3 +2189,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Inwentaryzacja siatek FBX w ciągniku i naczepie zachowuje dokładną kontrolę przecięć UV z B-291.
 - Następny krok: dotnet test tools/physics-runner -c Release.
+
+## codex-tools-merge-s25 · próby połączeń
+
+- Pierwsza seria: fizyka 394, nawigacja 157, PC 124, wszystkie PASS. Dodano dwie próby wspólnej płaszczyzny B-244/B-245 oraz uwzględniono diagnostykę B-277 w tabeli czasu B-280.
+- Następny krok: dotnet test tools/physics-runner -c Release.
