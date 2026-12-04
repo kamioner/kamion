@@ -2684,3 +2684,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline zakończony. Cztery bramki GIS: 77 zaliczonych. G3: 86 zaliczonych, 6 pominiętych przez warunek POSIX. Obejrzano PNG przed/po i archiwalne High clear/overcast. Arkusze CLI przed/po mają identyczny SHA-256.
 - Opublikowano WYNIKI.md z wierszem ODBIOR-12. Wystąpienie konfliktu w archiwum #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b434-s25/WYNIKI.md'`.
+
+### codex-backlog-r30-s25 — przegląd zakresu
+- Baza 52223e38d zawiera już scalenia B-434–B-436. Przejrzano reguły, HANDOVER, BACKLOG i raporty rund 10–29. Wytypowano trzy przypadki do odtworzenia w różnych narzędziach offline.
+- Następny krok: `New-Item -ItemType Directory -Force artifacts/codex-backlog-r30-s25` i przygotowanie sond na odczyt PNG, relację bufora GLB z BIN i stałą skalę GPU A/B.
