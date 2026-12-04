@@ -2846,3 +2846,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b453-s25 — audyt
 - Sprawdzono instrukcje, ADR 0103, raporty i HANDOVER. B-453 pozostaje otwarte: brak R16 włącza ścieżkę NaN. Runda 35 zmierzyła 93 tokeny NaN w segmencie i 60 w kamerach; oba pliki powstają z kodem 0.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py`.
+
+- Regresje uruchomione przed poprawką przez wgpy.cmd: 2 przeszły, 7 wykazało problem. Brak pliku nadpisuje oba eksporty, plik ucięty daje traceback bez ścieżki wejścia, a jeden dodatkowy bajt jest akceptowany.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py`.
