@@ -2044,3 +2044,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-235 i B-237 są w historii gałęzi startowej `c6d5e5f1e`. B-236 i B-238 mają osobne odbiory offline, ale ich gałęzie nie są przodkami HEAD. Nie odnaleziono wspólnego odbioru.
 - Następny krok. `git merge --no-ff --no-commit codex-b236-s25`
+
+## codex-sbs-merge-s25 · B-236
+
+- Połączono kompletność rundy B-235, kwalifikację po SHA B-236 i liczebności median B-237. W raporcie pozostaje historia D51.
+- Następny krok. `git merge --no-ff --no-commit codex-b238-s25`
