@@ -2028,3 +2028,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano oba PNG 960 × 600. W `docs/PHYSICS_VALIDATION.md` §6j zapisano sposób odtwarzania i warunki odniesienia. Raport WYNIKI.md zawiera macierz 8 przypadków oraz instrukcję dla lidera po #12.
 - Następny krok po zakończeniu pytest. `Get-Content artifacts/codex-b244-s25/pytest.log -Tail 15`, potem skopiować raport, PNG, CSV i logi do wspólnego katalogu dowodów.
+
+## codex-b244-s25 · szerszy pytest
+
+- Pytest zakończył się wynikiem 127 PASS, 1 FAIL. Cztery wymagane pliki GIS przeszły. Niezaliczona asercja Gate 3: `test_lane_centre_driver_cuts_bieżeństwa_exit` (−0,45 m wobec warunku < −0,50 m).
+- Następny krok. Sprawdzić tę samą asercję na wersji runnera `764b74bbf`: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/physics/test_swept_path_gate3.py -k lane_centre_driver`.

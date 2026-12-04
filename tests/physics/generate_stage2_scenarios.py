@@ -210,7 +210,7 @@ for wet_side, left, right in [("left", "wet_asphalt", "dry_asphalt"), ("right", 
        ], variants=COMB, ground={"gradePercent": 0, "surface": left, "positiveXSurface": right},
        initial={"speedKmh": 80, "gear": 11}, overrides={"absEnabled": True, "trailerAbsEnabled": True})
 
-# 50 -> 0 km/h (urban speed limit for HGVs in Poland), dry, ABS on: same R13 Type-0 N3 formula as the 80 km/h case,
+# 50 -> 0 km/h (urban speed limit for HGVs in Poland), dry, ABS on: same R13 type-0 N3 formula as the 80 km/h case,
 # evaluated at 50 km/h (an extrapolation below the 60 km/h test speed, like the 61.2 m bound at 80 km/h).
 # Gear 10 = ~1120 rpm at 50 km/h (ratio 1.30 x final 3.40, rolling radius 0.524 m), inside the S1 economy band.
 sc("brake_50_0_dry_abs_comb", "50->0 km/h full service brake, dry asphalt, ABS on", "docs/04 s6.5", 12,
