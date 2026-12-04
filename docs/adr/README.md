@@ -5,7 +5,8 @@ Uruchom `uv run --no-project python tools/docs/adr_index.py` z katalogu główne
 Opcja `--check` sprawdza aktualność indeksu i wyświetla audyt.
 
 Liczba dokumentów ADR: **347**. Zakres numerów: **0001–0359**. Szkice bez numeru: **14**.
-Brakujące numery w zakresie: **30**. Powtórzone numery: **0311, 0317, 0318**.
+Brakujące rodziny numerów w zakresie: **30**. Powtórzone numery: **0311, 0317, 0318**.
+Rodziny z dokumentami tylko z sufiksem (0): **brak**.
 Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 
 | Numer | Tytuł | Status | Data | Link |
@@ -261,7 +262,7 @@ Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 | 0278 | plan rozbudowy mapy po d67-full i pierścieniu 0231 („najpierw przejezdne”) + definicje 3 pierwszych kafli | Proposed (chmura D r6, zadanie D19, gałąź `map-plan-0278`), 2026-11-16. Do scalenia przez lidera. | 2026-11-16 | [0278-plan-rozbudowy-mapy-po-d67-full.md](0278-plan-rozbudowy-mapy-po-d67-full.md) |
 | 0279 | audyt oznakowania generatora wg Dz.U. 2019 poz. 2311 (zał. 1 i 2), 2310 i 2025/1105 | Proposed (agent D21, chmura D r6, gałąź `signs-audit-0279`), 2026-11-16. Do scalenia przez lidera. | 2026-11-16 | [0279-audyt-oznakowania-wg-2311.md](0279-audyt-oznakowania-wg-2311.md) |
 | 0280 | Pierścień skrętu 12,50/5,30 m (96/53/WE): metryka obwiedni w runnerze, rozstaw sworzeń–tridem 7,63 m (D79, korekta) | **Accepted (D79, korekta 7,63 m)** — 2026-11-16. Rozstaw sworzeń → środek tridemu **7,63 m** (wartość z 7 kart | 2026-11-16 | [0280-pierscien-skretu-96-53-rozstaw-sworzen-tridem.md](0280-pierscien-skretu-96-53-rozstaw-sworzen-tridem.md) |
-| 0281 | Przyspieszenie `build_world` bez zmiany bajtów wyjścia (K1a, K1b, K1c, K2, K3a, K4a, K4b, K5) | Proposed (agent geo-worldgen, chmura D r7, zadanie D26, gałąź `worldgen-perf2-0281`), 2026-11-16. Do scalenia | 2026-11-16 | [0281-build-world-perf-bez-zmiany-bajtow.md](0281-build-world-perf-bez-zmiany-bajtow.md) |
+| 0281 | Przyspieszenie `build_world` bez zmiany bajtów wyjścia (K1a, K1b, K1c, K2, K3a, K4a, K4b, K5) | Accepted — PR #155 scalony 2026-11-16 w `bbfe256a0` (D26, `worldgen-perf2-0281`). Potwierdzenie scalenia | 2026-11-16 | [0281-build-world-perf-bez-zmiany-bajtow.md](0281-build-world-perf-bez-zmiany-bajtow.md) |
 | 0282 | Budżet trójkątów gęstych kafli miejskich: estymator zgodny z Unity + reguły LOD w odległościach bliskich | Proposed (agent rendering-perf, chmura D r7, zadanie D28, gałąź `dense-lod-0282`), 2026-11-16. Analiza + prototyp | 2026-11-16 | [0282-lod-gestych-kafli-miejskich.md](0282-lod-gestych-kafli-miejskich.md) |
 | 0283 | HUD monitora, menu ustawień i okienka lusterek: przeprojektowanie (D84) | Proposed (chmura D r9, zadanie D40, gałąź `hud-redesign-0283`), 2026-11-16. Do weryfikacji w Unity (EditMode, | 2026-11-16 | [0283-hud-menu-lusterka-pc-redesign.md](0283-hud-menu-lusterka-pc-redesign.md) |
 | 0284 | noc na PC: reflektory mijania wg UN R112 kl. B, 16 pul latarni, highlight na tierach PC | Proposed (agent night-pc-s23, rendering-perf, gałąź `night-pc-s23`), 2026-11-16. Numer nada lider. | 2026-11-16 | [0284-noc-pc-reflektory-r112-pule-16.md](0284-noc-pc-reflektory-r112-pule-16.md) |
