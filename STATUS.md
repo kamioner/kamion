@@ -2816,3 +2816,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-449–B-451, kolejką, kryteriami offline i wierszem ODBIOR-12. Sprawdzono 50/50 sum SHA-256 i 23/23 odsyłacze w kopii raportu. Unity, player, import i build_world: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r34-s25/WYNIKI.md'` i zlecić B-449 jako pierwsze.
+
+### codex-b450-s25 — odtworzenie B-450
+- Sprawdzono zasady, ADR 0266, HANDOVER i raporty. B-416 zabezpiecza metadane; B-450 pozostaje otwarte. Na wejściach rundy 34 kompletna seria daje kod 0, ucięta kod 1 i traceback przed zapisem wyników.
+- Następny krok po poprawce: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_sweep_analyze.py`.
