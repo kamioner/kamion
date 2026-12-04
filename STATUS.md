@@ -2297,3 +2297,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b354-s25 — rozpoznanie
 - B-354 nadal otwarte na bazie 1586800e2. Raport rundy 16 i `analyse_run` potwierdzają pominięcie kontroli siodła przy `coupled=0`. Bramka 2 wskazuje przejazdy `c50_empty` i `c50_40t`.
 - Następny krok po dodaniu próby regresji: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_gate12_telemetry.py`.
+
+- Regresja na bazie: 6 zaliczonych, 9 niezaliczonych. Raport dla odpiętego `c50_40t` z 7 mm zwrócił `PASS`, po zaznaczeniu sprzęgu zwrócił `FAIL`.
+- Następny krok po wdrożeniu kontroli okna ustalonego: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_gate12_telemetry.py`.
