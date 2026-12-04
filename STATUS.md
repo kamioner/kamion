@@ -2368,3 +2368,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-370: CLI sprawdza każdą wskazaną stronę przed zapisem PNG i zwraca kod 2 z listą braków. Udokumentowano jeden katalog oraz dodano cztery próby regresyjne.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_plot_input_feel.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- B-370: 81/81 testów przez wgpy (4 regresje i 77 kontroli GIS). Obejrzano trzy PNG. A/B bez „po” zmieniło się z 1 PNG i kodu 0 na 0 PNG i kod 2. Pełna para zachowała obie etykiety, a jawna pojedyncza seria działa.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b370-s25`. Dowody i propozycja statusu w artifacts/codex-b370-s25/WYNIKI.md. Kafle do odświeżenia: 0.
