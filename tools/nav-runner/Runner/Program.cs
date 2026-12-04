@@ -84,8 +84,14 @@ namespace NavRunner
                 goldenSha256 = Sha256(goldenBytes);
                 using var goldenReader = new StreamReader(new MemoryStream(goldenBytes));
                 using var doc = JsonDocument.Parse(goldenReader.ReadToEnd());
+                if (!doc.RootElement.TryGetProperty("routes", out var goldenRoutes) ||
+                    goldenRoutes.ValueKind != JsonValueKind.Array)
+                    throw new FormatException("Golden file must contain a 'routes' array.");
+                if (goldenRoutes.GetArrayLength() == 0)
+                    throw new FormatException("Golden file 'routes' array must contain at least one route.");
+
                 double lenTol = doc.RootElement.GetProperty("lengthTolM").GetDouble();
-                foreach (var r in doc.RootElement.GetProperty("routes").EnumerateArray())
+                foreach (var r in goldenRoutes.EnumerateArray())
                 {
                     var from = r.GetProperty("from");
                     var to = r.GetProperty("to");

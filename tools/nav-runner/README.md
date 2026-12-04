@@ -33,3 +33,7 @@ Kod wyjścia 0 oznacza zaliczone sprawdzenia. Kod 2 oznacza problem ze
 wzorcami tras lub niezaliczoną próbę czasu i alokacji. W obu przypadkach
 `--report` zapisuje wynik. Kod 1 oznacza błąd użycia albo odczytu grafu
 lub zapisu raportu.
+
+Plik wzorców musi zawierać co najmniej jedną trasę w tablicy `routes`.
+Przy pustej lub brakującej tablicy runner zwraca kod 2 i zapisuje
+`golden.error` oraz `passed: false` w raporcie JSON.

@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - CLI Release zwrócił `0 / passed=true / planned=0` dla `routes: []`, `2 / passed=false` dla braku listy i pliku 0 B oraz `0` dla 1 i 36 tras. Każda próba miała 0 B GC. Dowody w `artifacts/codex-b282-s25/przed.json`.
 - Następny krok po walidacji listy. `dotnet test -c Release tools/nav-runner/NavRunner.sln --filter FullyQualifiedName~RunnerReportTests`.
+
+## codex-b282-s25 · walidacja CLI
+
+- CLI wymaga niepustej tablicy `routes`. Pusta lista: kod 2, `passed=false`, `golden.error` opisuje warunek. Brak listy i plik 0 B dają błąd wzorca. Zestawy z 1 i 36 trasami przechodzą bez rozbieżności, próba czasu i GC nadal działa.
+- `RunnerReportTests` 7/7. Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` i zestawienie dowodów w WYNIKI.md.
