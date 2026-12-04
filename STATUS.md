@@ -2210,3 +2210,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kod `Golden.Compare` i `Golden.Write` przyjmuje nieskończone wartości i `NaN`. HANDOVER i raporty nie wykazują wcześniejszej poprawki B-295. Kryterium odbioru pochodzi z rundy 14, kontrakt wzorców z `docs/PHYSICS_VALIDATION.md` §6 i kontekst runnera z ADR 0004.
 - Następny krok: `dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~GoldenFinitenessTests` po dodaniu prób regresji na izolowanych CSV.
+
+## codex-b295-s25 · próby przed poprawką
+
+- Izolowane CSV: 12 prób z danymi niefinitywnymi nie zgłosiło wyjątku, a poprawne dane dały 17 zaliczonych kolumn. Wynik xUnit 1/13, log `artifacts/codex-b295-s25/dotnet-przed.log`.
+- Następny krok: `dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~GoldenFinitenessTests` po wdrożeniu kontroli w `Golden.Read`.

@@ -37,12 +37,14 @@ namespace PhysicsRunner.Sim
         };
 
         public static string Dir => Path.Combine(RepoPaths.Root, "tests", "golden");
-        static string FileFor(string id) => Path.Combine(Dir, id.Replace('@', '_') + ".csv");
+        static string FileFor(string id, string goldenDir) => Path.Combine(goldenDir, id.Replace('@', '_') + ".csv");
         /// <summary>Decimation: 10 Hz for short runs, 2 Hz for runs longer than 40 s (keeps the files small).</summary>
         static int EveryFor(string id) => Suites.Find(id).duration > 40 ? 50 : 10;
         static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
-        public static void Write(string id, string telemetryCsv)
+        public static void Write(string id, string telemetryCsv) => Write(id, telemetryCsv, Dir);
+
+        internal static void Write(string id, string telemetryCsv, string goldenDir)
         {
             var (header, rows) = Read(telemetryCsv);
             int Every = EveryFor(id);
@@ -54,8 +56,8 @@ namespace PhysicsRunner.Sim
                 var r = rows[i];
                 sb.AppendLine(string.Join(",", idx.Select(j => j >= 0 ? double.Parse(r[j], Inv).ToString("G6", Inv) : "0")));
             }
-            Directory.CreateDirectory(Dir);
-            File.WriteAllText(FileFor(id), sb.ToString());
+            Directory.CreateDirectory(goldenDir);
+            File.WriteAllText(FileFor(id, goldenDir), sb.ToString());
         }
 
         public sealed class ColumnResult
@@ -68,10 +70,12 @@ namespace PhysicsRunner.Sim
         }
 
         /// <summary>Compares a fresh telemetry CSV with the golden file. Returns per-column results.</summary>
-        public static List<ColumnResult> Compare(string id, string telemetryCsv)
+        public static List<ColumnResult> Compare(string id, string telemetryCsv) => Compare(id, telemetryCsv, Dir);
+
+        internal static List<ColumnResult> Compare(string id, string telemetryCsv, string goldenDir)
         {
-            var tol = LoadTolerances();
-            var (gh, grows) = Read(FileFor(id));
+            var tol = LoadTolerances(goldenDir);
+            var (gh, grows) = Read(FileFor(id, goldenDir));
             var (h, rows) = Read(telemetryCsv);
             var res = new List<ColumnResult>();
             int Every = EveryFor(id);
@@ -103,10 +107,10 @@ namespace PhysicsRunner.Sim
             public Dictionary<string, double[]> Columns = new Dictionary<string, double[]>();
         }
 
-        static Tolerances LoadTolerances()
+        static Tolerances LoadTolerances(string goldenDir)
         {
             var t = new Tolerances();
-            string p = Path.Combine(Dir, "tolerances.json");
+            string p = Path.Combine(goldenDir, "tolerances.json");
             if (!File.Exists(p)) return t;
             using var doc = JsonDocument.Parse(File.ReadAllText(p), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip });
             var root = doc.RootElement;
