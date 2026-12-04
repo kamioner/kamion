@@ -45,3 +45,41 @@ def test_off_rejects_audio_triggers(tmp_path):
     trace.write_text("scenario,event,t_ms,phase,cycle_ms\nOff,start,0,0,1200\n", encoding="utf-8")
     with pytest.raises(ValueError, match="Off emitted events"):
         load_cycles(trace)
+
+
+@pytest.mark.parametrize("declared_ms", (100, 99, 101))
+def test_complete_cycles_allow_one_trace_sample_of_rounding(tmp_path, declared_ms):
+    cycles = load_cycles(write_cycle_trace(tmp_path, declared_ms))
+
+    start, _, park = cycles["Fast"][0]
+    assert start.cycle_ms == declared_ms
+    assert park.ms - start.ms == 100
+
+
+@pytest.mark.parametrize("declared_ms", (10, 98, 102, 0, float("inf")))
+def test_complete_cycles_reject_inconsistent_declared_duration(tmp_path, declared_ms):
+    trace = write_cycle_trace(tmp_path, declared_ms)
+
+    with pytest.raises(
+        ValueError, match=rf"Fast at 0 ms: declared cycle {declared_ms:g} ms, observed start-to-park 100 ms"
+    ):
+        load_cycles(trace)
+
+
+def write_cycle_trace(tmp_path, fast_duration_ms):
+    trace = tmp_path / "events.csv"
+    rows = ["scenario,event,t_ms,phase,cycle_ms"]
+    for scenario, starts in (
+        ("Intermittent", (0, 110)), ("Slow", (0, 100)),
+        ("Fast", (0, 100)), ("FastToOff", (0,)),
+    ):
+        duration = fast_duration_ms if scenario == "Fast" else 100
+        for start in starts:
+            rows.extend((
+                f"{scenario},start,{start},0,{duration}",
+                f"{scenario},reverse,{start + 50},0.5,{duration}",
+                f"{scenario},park,{start + 100},0,{duration}",
+            ))
+    rows.append("FastToOff,switch_off,20,0.2,100")
+    trace.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    return trace
