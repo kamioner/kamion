@@ -12,6 +12,12 @@ na L od DK65 w `dk65-01`/`dk65-02`. Etap „automatycznie, gdy są dane” zmien
 ADR 0210) — odrzucone.
 
 ## Decyzja
+**Przycinanie osi do kafla (B-266).** Plan zachowuje wszystkie liniowe składowe przecięcia o dodatniej
+długości. Styk punktowy pomija. Pojedynczy odcinek zachowuje identyfikator `osm:way/<id>:<part>`.
+Jeśli część źródłowa daje kilka odcinków, plan dopisuje `/clip/<indeks>` od zera, według porządku
+współrzędnych po normalizacji linii. Odwrócenie osi źródłowej nie zmienia tego przypisania.
+Przy ustalaniu liczby torów przejazdu sąsiednie fragmenty tej samej części źródłowej liczą się raz.
+
 1. **Opt-in per region**: `Region.rail: bool = False` (`regions.py`). `build_region.py` dopisuje do `region.yaml`
    klucz `rail: {enabled: true, sources: …}` i zapisuje `generated/rail_sources.json` **tylko** przy fladze.
    `build_world` uruchamia etap tylko przy `rail.enabled`. Bez flagi: żadna warstwa nie dostaje części, materiały

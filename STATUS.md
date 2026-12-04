@@ -2079,3 +2079,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba rundy 12 daje 10 z 20 m w kaflu i przyjęty styk punktowy. Zapisano PNG, geometrie i odciski siatek z pięciu dostępnych migawek OSM w artefaktach zadania.
 - Następny krok po poprawce. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_rail_0217.py`
+
+## codex-b266-s25 · poprawka planu
+
+- Plan zachowuje wszystkie liniowe fragmenty z trwałymi identyfikatorami, pomija punkty i liczy sąsiednie fragmenty tej samej osi raz przy przejeździe. Dodano trzy przypadki regresji i zapis w ADR 0217.
+- Pierwsze uruchomienie pakietu kolejowego i budżetowego: 170 zaliczonych, 1 porażka w wykazie opt-in. Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b266-s25/evidence.py po`

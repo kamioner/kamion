@@ -522,9 +522,10 @@ def device_line_max(c) -> float:
 
 # ------------------------------------------------------------------------------------------------ plan
 class Track:
-    def __init__(self, src: dict, origin, attrs: dict):
-        self.id = f"osm:way/{src['osm_way']}:{src['part']}"
-        self.line = LineString(np.asarray(src["coords"], float) - np.asarray(origin, float))
+    def __init__(self, source_id: str, line: LineString, attrs: dict, fragment: int | None = None):
+        self.source_id = source_id
+        self.id = source_id if fragment is None else f"{source_id}/clip/{fragment}"
+        self.line = line
         self.a = attrs
         n = attrs["tracks"]
         self.offsets = [(k - (n - 1) / 2.0) * TRACK_SPACING for k in range(n)]
@@ -562,17 +563,17 @@ class Plan:
                 if wsrc.get("tags", {}).get("railway") is not None:
                     self.report["skipped"].append({"src": sid, "why": why})
                 continue
-            wsrc = {**wsrc, "part": wsrc.get("part", 0)}
-            t = Track(wsrc, origin, at)
-            if tile_local is not None:
-                g = t.line.intersection(tile_local)
-                if g.is_empty:
-                    continue
-                if g.geom_type != "LineString":
-                    g = max(_parts(g), key=lambda q: q.length)
-                t.line = g
-            self.tracks.append(t)
-            self.report["tracks"].append({"src": t.id, "length_m": round(t.line.length, 1), **at})
+            line = LineString(np.asarray(wsrc["coords"], float) - self.origin)
+            clipped = line if tile_local is None else line.intersection(tile_local)
+            segments = [part for part in _parts(clipped) if part.geom_type == "LineString" and part.length > 0]
+            split = len(segments) > 1
+            if split:
+                # Canonical geometry order keeps fragment numbers stable when the source axis is reversed.
+                segments = sorted((part.normalize() for part in segments), key=lambda part: tuple(part.coords))
+            for index, segment in enumerate(segments):
+                t = Track(sid, segment, at, fragment=index if split else None)
+                self.tracks.append(t)
+                self.report["tracks"].append({"src": t.id, "length_m": round(t.line.length, 1), **at})
         self.nodes = []
         for nd in osm.get("nodes", []):
             keep, why, at = classify_node(nd.get("tags", {}))
@@ -697,11 +698,12 @@ class Plan:
                 zone = (s_c - 4.0 / sin_t, s_c + 4.0 / sin_t)    # WORKING_VALUE: 7 m road + margins
             zone = (max(0.0, zone[0]), min(t.line.length, zone[1]))
             road_w = max((zone[1] - zone[0] - 2 * pm) * sin_t, 3.0)
-            # the whole bundle crossing this road: tracks of all rail ways whose axis passes the crossing
-            n_tracks = sum(tt.a["tracks"] for tt in self.tracks if tt.line.distance(Point(pc)) <= CROSS_SNAP_M
-                           + TRACK_SPACING * (tt.a["tracks"] - 1) / 2)
-            electrified = any(tt.a.get("electrified") not in (None, "no") for tt in self.tracks
-                              if tt.line.distance(Point(pc)) <= CROSS_SNAP_M + TRACK_SPACING * (tt.a["tracks"] - 1) / 2)
+            # The whole bundle crossing this road, counting each source part once even if two clips are nearby.
+            crossing_point = Point(pc)
+            nearby = {tt.source_id: tt for tt in self.tracks
+                      if tt.line.distance(crossing_point) <= CROSS_SNAP_M + TRACK_SPACING * (tt.a["tracks"] - 1) / 2}
+            n_tracks = sum(tt.a["tracks"] for tt in nearby.values())
+            electrified = any(tt.a.get("electrified") not in (None, "no") for tt in nearby.values())
             ci = len(res)
             t.zones.append((zone[0], zone[1], ci))
             res.append({**c, "p": pc, "s": s_c, "tdir": tdir, "rdir": rdir, "sin": sin_t, "zone": zone,
