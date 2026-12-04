@@ -2717,3 +2717,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono trzy luki. Poza oknem obciążenie zmienia 0/2 na 2/4, duplikat kamery zmienia medianę asfaltu 110→80, a anonimizacja liczbowego loginu psuje JSON i skrót treści przy kodzie 0 w obu PowerShellach.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tools/pcperf/tests/test_pacing_attribution.py tests/dist/test_collect_logs.py` i obejrzenie PNG.
+
+- Weryfikacja offline: 147/147 w 103,45 s, w tym wszystkie cztery testy budżetowe GIS. Obejrzano cztery PNG: dwie plansze sond i archiwalne High clear/overcast z B-395. WYNIKI.md zawiera propozycje B-440–B-442, TOP-20 i kryteria odbioru.
+- Następny krok: `Copy-Item -Path 'artifacts/codex-backlog-r31-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r31-s25' -Recurse -Force` i weryfikacja SHA-256 oraz odsyłaczy raportu.
