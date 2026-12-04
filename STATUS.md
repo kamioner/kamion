@@ -2236,3 +2236,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-review-main-s25 — raport końcowy
 - P1 ZIP poprawiony w dwóch commitach. Końcowy pytest 384/384 w UTF-8, raport obejmuje otwarte P2/P3, logi i PNG przed/po. Unity, świeże kadry i próba na buildzie #12 do odbioru lidera.
 - Następny krok lidera po publikacji: `uv run --no-project python scripts/package-windows.py '<katalog buildu #12>' --dry-run`. Raport: `artifacts/codex-review-main-s25/WYNIKI.md`.
+
+### codex-b315-s25 — reprodukcja
+- W HEAD d8e750e81 i w raportach brak poprawki B-315. Syntetyczne logi obu zakresów przepuszczają obcy High Tile bez Low. Testy odbioru przed zmianą: 6 PASS, 14 FAIL.
+- Następny krok: `git diff -- scripts/check-build-scenes.py scripts/build12-scope.py` po dodaniu ścisłego porównania ścieżek.
