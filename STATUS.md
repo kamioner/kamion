@@ -2023,3 +2023,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG przed/po. Audyt PBF objął 81 śledzonych kafli. C, Maczka i Kleeberga mają po 0 kandydatów. Sześć dróg kierunkowych przypada na cztery inne kafle.
 - Następny krok. dotnet test tools/nav-runner/Tests/Tests.csproj oraz cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b241-s25/proba-kafli.py.
+
+## codex-b241-s25 · odbiór i przekazanie
+
+- 77/77 testów budżetów GIS, 149/149 .NET, 7/7 nowych prób geometrii i grafu. Pełny pytest 169 PASS / 1 FAIL, z niezgodnością archiwalnych bajtów C odtworzoną na 27b19e610. Sprawdzono PNG przed/po i PBF. Cztery kafle do odświeżenia, 11 zmienionych krawędzi i 6 nowych pozycji B-33 w próbie w pamięci. Unity i generowanie kafli pozostają do integracji po #12.
+- Następny krok lidera po publikacji #12. git log --oneline 27b19e610..codex-b241-s25. Polecenia integracji i kontroli High clear/overcast w artifacts/codex-b241-s25/WYNIKI.md.
