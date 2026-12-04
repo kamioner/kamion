@@ -2730,3 +2730,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano sprawdzanie ID po filtracji wejść. Kolizja wyklucza wszystkie pliki tego ID, wskazuje ich ścieżki i daje kod 2. Próby CLI 30/30, w tym bez filtra, z filtrem i dla dwóch katalogów pogodowych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Bramki GIS 77/77. Sondy CLI dały 0→2 przy kolizji z filtrem i bez filtra. Pomiary 3→1, odrzucono oba pliki route-a. Kontrola 2 i 110/110/110. Pełne logi archiwalne przed i po mają zgodne SHA-256.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b442-s25/WYNIKI.md` po przygotowaniu i obejrzeniu plansz oraz zapisaniu raportu.
