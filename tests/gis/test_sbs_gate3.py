@@ -229,6 +229,25 @@ def test_both_source_types_validate_authored_corrections(override):
         with pytest.raises(ValueError):sbs.validate_override('test',override,commons=commons)
 
 
+@pytest.mark.parametrize('camera_id, commons', [('mapillary-test', False), ('commons-test', True)])
+@pytest.mark.parametrize('angle', [1, 179, 180])
+def test_authored_fov_rejects_out_of_range_angles(camera_id, commons, angle):
+    with pytest.raises(ValueError) as error:
+        sbs.validate_override(camera_id, {'horizontal_fov_deg': angle}, commons=commons)
+    assert str(error.value) == (
+        f'{camera_id}: horizontal_fov_deg={angle} must be in (1, 179) degrees'
+    )
+    with pytest.raises(ValueError, match='invalid FOV/aspect'):
+        sbs.vfov(angle, 16 / 9)
+
+
+@pytest.mark.parametrize('commons', [False, True])
+@pytest.mark.parametrize('angle', [1.001, 90, 178.999])
+def test_authored_fov_accepts_angles_inside_conversion_range(commons, angle):
+    sbs.validate_override('test', {'horizontal_fov_deg': angle}, commons=commons)
+    assert 0 < sbs.vfov(angle, 16 / 9) < 180
+
+
 def test_commons_rejects_unsupported_rectification_and_sfm_options():
     for override in ({'rectified_horizon_y_fraction':0.5},{'heading_source':'original'}):
         with pytest.raises(ValueError,match='Commons'):
