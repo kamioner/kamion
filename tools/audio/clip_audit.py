@@ -2,6 +2,8 @@
 
 Run from the repo root with the audio dependencies from tools/audio/pyproject.toml.
 CSV values describe decoded source files, before Unity import and runtime mixing.
+The loudness_window field reports silence for all-zero samples and below_gate for
+nonzero signals with no block above the absolute gate. Both have blank lufs_i and delta_lu.
 """
 from __future__ import annotations
 
@@ -15,7 +17,7 @@ import numpy as np
 import soundfile as sf
 
 from el_analyze import db, seam
-from pc_capture import integrated, k_weight, true_peak
+from pc_capture import NO_INTEGRATED_LOUDNESS, integrated, k_weight, true_peak
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -124,7 +126,13 @@ def audit(path: Path, manifest: dict) -> dict:
     tp = db(max(peak, true_peak(samples)))
     dc = samples.mean(axis=0)
     max_dc = db(np.abs(dc).max())
-    loudness = integrated(k_weight(samples, rate), rate)
+    measured_loudness = integrated(k_weight(samples, rate), rate)
+    if measured_loudness == NO_INTEGRATED_LOUDNESS:
+        loudness = None
+        loudness_window = "silence" if peak == 0 else "below_gate"
+    else:
+        loudness = measured_loudness
+        loudness_window = "short_estimate" if frames < 0.4 * rate else "400ms"
     with path.open("rb") as stream:
         sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
     flags = []
@@ -148,15 +156,14 @@ def audit(path: Path, manifest: dict) -> dict:
         peak_limit = -1.0 if rel.parts[2:3] in (("engine",), ("ebrake",)) else -1.5
     if peak_limit is not None and db(peak) > peak_limit + 0.01:
         flags.append("sample_peak_over_reference")
-    delta = loudness - target if target is not None else None
+    delta = loudness - target if loudness is not None and target is not None else None
     if delta is not None and abs(delta) > LEVEL_TOLERANCE:
         flags.append("lufs_high" if delta > 0 else "lufs_low")
     row = {
         "path": rel.as_posix(), "bank": bank, "family": group, "perspective": "cab" if cab else "ext" if group != "gps" else "ui",
         "playback": "loop" if loop else "cycle_one_shot" if group == "wipers" else "one_shot",
         "format": info.subtype, "rate_hz": rate, "channels": channels, "frames": frames, "duration_s": frames / rate,
-        "lufs_i": loudness if loudness != -99.0 else None,
-        "loudness_window": "below_gate" if loudness == -99.0 else "short_estimate" if frames < 0.4 * rate else "400ms",
+        "lufs_i": loudness, "loudness_window": loudness_window,
         "target_lufs": target, "target_source": source, "delta_lu": delta,
         "sample_peak_dbfs": db(peak), "sample_peak_limit_dbfs": peak_limit, "true_peak_dbtp": tp,
         "samples_at_full_scale": int(rails),

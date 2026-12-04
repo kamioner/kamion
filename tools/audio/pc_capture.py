@@ -30,6 +30,9 @@ from scipy import signal  # noqa: E402
 import dsp  # noqa: E402
 
 
+NO_INTEGRATED_LOUDNESS = -99.0
+
+
 def k_weight(x: np.ndarray, fs: int) -> np.ndarray:
     """BS.1770-4 K-weighting (pre-filter shelf + RLB high-pass), coefficients designed for ``fs``; x is (n, ch)."""
     f0, g, q = 1681.974450955533, 3.999843853973347, 0.7071752369554196
@@ -60,10 +63,11 @@ def _lk(ms: np.ndarray) -> np.ndarray:
 
 
 def integrated(y: np.ndarray, fs: int) -> float:
+    """Return integrated LUFS or NO_INTEGRATED_LOUDNESS if no block clears the absolute gate."""
     ms = _blocks(y, fs, 0.4, 0.1)
     g = ms[_lk(ms) > -70]
     if len(g) == 0:
-        return -99.0
+        return NO_INTEGRATED_LOUDNESS
     rel = _lk(np.mean(g)) - 10
     g = ms[(_lk(ms) > -70) & (_lk(ms) > rel)]
     return float(_lk(np.mean(g)))
