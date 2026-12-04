@@ -2362,3 +2362,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+## codex-b358-s25
+- Krok 1. Przeczytano zasady, raport rundy 17, HANDOVER i ADR 0004. Kod nadal łączy próbki przez lukę. Na syntetycznym CSV przerwa 10 s zajęła pierwsze miejsce z 1,000 m/s.
+- Następny krok: `git diff -- tools/telemetry/route_jolt.py` po wprowadzeniu kontroli czasu i granic segmentów.
