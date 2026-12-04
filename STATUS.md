@@ -2577,3 +2577,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Audyt rundy 25, HANDOVER, ADR 0012 i raportów B-317/B-399 potwierdził lukę: preflight kończy kontrolę na sekcji JSON.
 - Następny krok po dopisaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
+
+- Regresje przed poprawką: 26 PASS, 4 FAIL. Odtworzono akceptację BIN 8/4 B, uciętego nagłówka i sekcji rozszerzenia przekraczającej koniec pliku. Preflight aktualnych danych etapów 1 i 2 zwrócił 0.
+- Następny krok po wdrożeniu kontroli granic: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
