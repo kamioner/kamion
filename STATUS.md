@@ -2249,3 +2249,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git merge --no-ff --no-commit codex-b310-s25
 - B-310: Deflate 0–9 jest walidowany przed planem i ustawiany we wszystkich wpisach ZIP. Zachowano ochronę ścieżki, kontrolę spójności plików i zapis przez katalog tymczasowy.
 - Następny krok: dotnet test tools/physics-runner -c Release; dotnet test tools/nav-runner -c Release
+- .NET Release: fizyka 405 → 422 zaliczone, nawigacja 171 → 187 zaliczone. Wspólna kolekcja pytest wykryła duplikat nazwy modułu GPS. Testy selektora mają odrębną nazwę.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests tests/audio tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
