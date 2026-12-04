@@ -2673,3 +2673,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-434–B-436, TOP-20 oraz wierszem ODBIOR-12. Zweryfikowano SHA-256 40 kopii dowodów i cele 19 odsyłaczy. Odbiór świeżych kadrów i playera #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r29-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b436-s25 · B-436
+
+- Sprawdzono instrukcje, ADR 0286 i 0313, HANDOVER oraz raporty. W bazie 264275c1e `--current-db=99` daje kod 0 i publikuje plan +99 dB przy −17,90 LUFS i −14,89 dBTP. Zapisano próby przed zmianą.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
