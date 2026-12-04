@@ -2084,3 +2084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba 12 × 4 m daje 0 → 65 węzłów, 0 → 48 m² obrysu i 0 → 92 trójkąty. Poprawiono kolejność wywołań w teście, aby odtwarzał etap profilowania gruntu przed eksportem tafli. Pakiet regresji B-263 przeszedł 9/9.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b263-s25/audit.py` dla dostępnych źródeł i porównania kafli.
+
+## codex-b263-s25 · inwentaryzacja i obrazy
+
+- Audyt 24 kafli z włączoną wodą wykazał 130 osi w obrębie kafli. Fallback działa na 50 osiach, w tym 20 na całej długości wewnątrz kafla. Przybyło 22 035 m² wektorowego obrysu w 17 kaflach. Obejrzano cztery PNG kontrolne przed i po.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider --junitxml=artifacts/codex-b263-s25/pytest.xml tests/gis/test_water_b263.py tests/gis/test_water_0210.py tests/gis/test_water_0213.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

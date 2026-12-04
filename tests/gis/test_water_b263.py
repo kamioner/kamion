@@ -7,7 +7,7 @@ import shapely
 from test_water_0210 import _HF
 
 
-def _plan(*, props=None, areas=(), osm_lines=()):
+def _plan(*, props=None, areas=(), osm_lines=(), osm_areas=()):
     from streetscape.water import Plan
 
     line = shapely.LineString([(4, 10), (16, 10)])
@@ -17,7 +17,7 @@ def _plan(*, props=None, areas=(), osm_lines=()):
                            "geometry": shapely.geometry.mapping(line)}],
             "OT_PTWP_A": list(areas),
         },
-        "osm": {"lines": list(osm_lines), "areas": []},
+        "osm": {"lines": list(osm_lines), "areas": list(osm_areas)},
     }
     return Plan(src, (0, 0), _HF(np.full((21, 21), 100.0)), shapely.box(0, 0, 20, 20), shapely.Polygon())
 
@@ -72,3 +72,10 @@ def test_osm_parallel_channel_has_priority_and_seasonal_channel_stays_dry(interm
         assert {"src": "osm:way/1:0", "why": "intermittent=yes"} in plan.report["skipped"]
     else:
         assert plan.flow.equals(shapely.box(4, 9, 16, 13))
+
+
+def test_seasonal_osm_area_blocks_the_bdot_buffer():
+    seasonal = {"osm_type": "way", "osm_id": 1, "part": 0, "tags": {"water": "river", "intermittent": "yes"},
+                "geometry": shapely.geometry.mapping(shapely.box(3, 9, 17, 11))}
+    plan = _plan(osm_areas=[seasonal])
+    assert plan.flow.is_empty and not plan.mask.any()

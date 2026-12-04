@@ -66,14 +66,14 @@ def draw_plan(path, title, bbox, plan, axes, added=None, triangles=()):
     draw.rectangle([(xoff, yoff), coords([(xmax, ymin)])[0]], fill="#ffffff", outline="#d1d8e2")
     polygons(plan.still, "#96c1d8")
     polygons(plan.flow, "#4785ab")
-    if added is not None:
-        polygons(added, "#187d6c")
     for tri in triangles:
         draw.line(coords(np.vstack([tri, tri[0]])), fill="#8ecdcd", width=1)
     for axis in axes:
         for line in water._parts(axis.intersection(shapely.box(*bbox))):
             if line.geom_type == "LineString":
                 draw.line(coords(line.coords), fill="#bd5730", width=2)
+    if added is not None and not triangles:
+        polygons(added, "#187d6c")
     draw.text((40, 26), title, fill="#192530", font_size=22)
     draw.text((40, 596), "BDOT axis", fill="#9e4625", font_size=16)
     draw.text((162, 596), "Flowing water", fill="#31698d", font_size=16)
@@ -98,7 +98,32 @@ def synthetic():
         tris = [part.V[t, :2] for part in buf.parts for t in part.T]
         print(phase, p.report["water_nodes"], p.flow.area, n, p.report["bodies"], flush=True)
         draw_plan(OUT / f"syntetyczny-{phase}.png", f"12 m x 4 m: {p.report['water_nodes']} nodes, {n} triangles",
-                  bounds, p, [axis], p.flow if phase == "po" else None, tris)
+                  bounds, p, [axis], triangles=tris)
+
+
+def geometry_plans(src, tile):
+    plans = []
+    for module in (before, water):
+        class GeometryPlan(module.Plan):
+            def _fields(self):
+                pass
+        plans.append(GeometryPlan(src, (0, 0), None, tile, shapely.Polygon()))
+    return plans
+
+
+def pilot():
+    rid = "dk65-03"
+    src = water.load(rid)
+    tile = shapely.box(*REGIONS[rid].bbox)
+    old, new = geometry_plans(src, tile)
+    added = new.flow.difference(old.flow).intersection(tile)
+    axis = next(shapely.geometry.shape(f["geometry"]) for f in src["bdot10k"]["OT_SWRS_L"]
+                if f["props"].get("nazwa") is None)
+    xmin, ymin, xmax, ymax = added.bounds
+    bounds = (xmin - 25, ymin - 25, xmax + 25, ymax + 25)
+    for phase, plan in (("przed", old), ("po", new)):
+        draw_plan(OUT / f"{rid}-{phase}.png", f"{rid}: {phase}, BDOT10k / OSM", bounds, plan, [axis],
+                  added if phase == "po" else None)
 
 
 def inventory():
@@ -118,14 +143,8 @@ def inventory():
                 writer.writerow({"tile": rid, "error": str(error)})
                 file.flush()
                 continue
-            plans = []
             tile = shapely.box(*region.bbox)
-            for module in (before, water):
-                class GeometryPlan(module.Plan):
-                    def _fields(self):
-                        pass
-                plans.append(GeometryPlan(src, (0, 0), None, tile, shapely.Polygon()))
-            old, new = plans
+            old, new = geometry_plans(src, tile)
             old_flow = old.flow.intersection(tile)
             new_flow = new.flow.intersection(tile)
             added = new_flow.difference(old_flow)
@@ -155,4 +174,6 @@ def inventory():
 
 if __name__ == "__main__":
     synthetic()
-    inventory()
+    pilot()
+    if "--images-only" not in sys.argv:
+        inventory()
