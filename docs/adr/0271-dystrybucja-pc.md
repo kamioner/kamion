@@ -82,3 +82,12 @@ Burst do `artifacts/win/symbols/` — zrobione w ADR 0276.
 - R-P0-2 (właściciel) — bloker publicznego wydania; R-P1-3/4/5 (Unity pakiety, ElevenLabs SFX, Fab EULA) przed sprzedażą.
 - Limit rozmiaru pliku na itch.io (liczba `UNVERIFIED`), stawka Valve, warunki GOG/Epic — `UNVERIFIED`.
 - Pomiar wymagań D74 na sprzęcie klasy min/zalecanej; pomiar A/B Mono vs IL2CPP.
+
+## Weryfikacja pliku EXE (B-420)
+
+- Sucha próba i pakowanie porównują SHA-256 `Kamion.exe` ze wszystkimi dostępnymi deklaracjami z buildu
+  (`build.json.exeSha256`, `Kamion.exe.sha256`). Rozbieżność lub błędny format kończy się kodem 2.
+- Pakowacz sprawdza ponownie SHA-256 i długość bajtów EXE wpisanych do tymczasowego ZIP-a na podstawie planu.
+  Rozbieżność kończy się przed publikacją ZIP-a, jego sumy i manifestu.
+- Starszy build bez obu deklaracji może utworzyć paczkę testerską. Ostrzeżenie o braku weryfikacji względem zapisu
+  buildu pojawia się na konsoli i w manifeście. Kontrola zgodności z planem obejmuje także ten przypadek.

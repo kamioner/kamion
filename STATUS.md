@@ -2579,3 +2579,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano 13 regresji B-420. Przed poprawką 3 poprawne przypadki przeszły, a 10 testów nie przeszło, w tym obie podmiany po planowaniu i brak ostrzeżenia dla starszego buildu.
 - Następny krok: `rg -n 'plan_package|expected_files|_write_zip' scripts/package-windows.py`, następnie włączyć sprawdzenie EXE w istniejący mechanizm planowania i zapisu.
+
+- Pakowacz sprawdza format i zgodność zapisanych sum EXE, a przy tworzeniu tymczasowego ZIP-a weryfikuje bajty względem planu. Starsze buildy otrzymują ostrzeżenie w konsoli i manifeście. Odbiór B-420: 13/13 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist` oraz cztery bramki GIS.
