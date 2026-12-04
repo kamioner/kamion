@@ -2221,3 +2221,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pierwszy xUnit 164/165: test odczytywał wstawioną liczbę całkowitą z `JsonValue<int>` jako `double`. Mutacja korzysta teraz z literału `double`.
 - Następny krok: `dotnet test tools/nav-runner -c Release` i porównanie raportów CLI przed/po.
+
+## codex-b299-s25 · odbiór i przekazanie
+
+- Na przypiętym KRTG 36/36 tras wzorcowych przechodzi. Mutacja G01 9999 s zmienia 0 na 1 rozbieżność i kod 0 na 2. xUnit 165/165, GIS 77/77. Obejrzano PNG offline. Raport i dowody w `artifacts/codex-b299-s25/`.
+- Kafle do odświeżenia: brak. Następny krok lidera po publikacji #12: `dotnet run -c Release --project tools/nav-runner/Runner -- --krtg <KRTG-regionu-C-z-12> --report raport-b299-build12.json`.
