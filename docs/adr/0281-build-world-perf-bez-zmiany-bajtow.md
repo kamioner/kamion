@@ -140,3 +140,16 @@ Ten sam bieg na main i na gałęzi + `uv run --project tools/worldgen python too
 - Nowe ryzyko: kod, który zmodyfikuje `chain.e` w miejscu po pierwszym `crossfall_z`, dostanie `ValueError`
   (świadomie głośno). `road_footprint_polygon` może zwrócić ten sam obiekt wielokąta wielu wywołującym — geometrie
   shapely są niezmienne, `shapely.prepare` nie zmienia wyników.
+
+## Raport profilera po B-200
+
+`total_s` na poziomie raportu mierzy cały przebieg `build_world.build`. `stage_tree` grupuje wywołania
+według ścieżki mierzonych etapów. `inclusive_s` obejmuje potomków, a `self_s` odejmuje czas bezpośrednio
+zagnieżdżonych mierzonych etapów. `unprofiled_s` mierzy czas poza tym drzewem. Sumę czasów własnych
+i `unprofiled_s` można porównać z `total_s` z uwzględnieniem zaokrągleń.
+
+Dotychczasowe `stages[].total_s` i `stages[].share` nadal oznaczają włączny czas i jego udział w przebiegu,
+zsumowany po wszystkich wywołaniach danej funkcji. Przy porównywaniu przebiegów należy sprawdzić `region`,
+`nmt`, `skip_far_field` i `cprofile`. `stage_status` wskazuje etapy osiągnięte, nieosiągnięte, wyłączone
+i niedostępne dla profilera. Po wyjątku w trakcie budowy lub przerwaniu klawiaturą `error` opisuje przyczynę,
+a raport zachowuje czasy zebrane do przerwania.
