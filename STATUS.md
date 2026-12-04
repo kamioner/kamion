@@ -2119,3 +2119,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `--quick` domyślnie zapisuje do `artifacts/audio-quick/` i pomija OGG. Jawna ścieżka próbna jest odrzucana w drzewie banku pełnego oraz przy istniejącym manifeście o innej siatce. Dodano regresję dla obu przypadków.
 - Następny krok. `pwsh -NoProfile -File artifacts/codex-b288-s25/uruchom-po.ps1` porówna izolowane banki po zmianie oraz uruchomi bramki przez `wgpy.cmd`.
+
+## codex-b288-s25 · odbiór offline
+
+- Pełny/próbny bank mają 209/133 WAV, 0 plików poza manifestami. Skrócona próba zachowała SHA-256 pełnego manifestu, 209 pełnych WAV i 17 OGG. Obejrzano PNG. GIS 77/77, audio i dystrybucja 123/123.
+- Następny krok dla lidera po #12. `git log --oneline f6acd79f1..codex-b288-s25`, potem w odizolowanym checkoucie pełna synteza przez `wgpy.cmd` i `pwsh scripts/build-lab.ps1 -BuildTarget Win64` po zajęciu slotu. Kafle: brak. Dowody i propozycja statusu w `artifacts/codex-b288-s25/WYNIKI.md`.
