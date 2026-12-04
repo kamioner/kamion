@@ -2513,3 +2513,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. GIS 77/77 w 60,62 s i testy SBS/D83 14/14 w 3,53 s. Obejrzano trzy PNG, w tym archiwalne High clear i overcast. WYNIKI.md z B-414–B-416 oraz dowody w obu katalogach artifacts. Sprawdzono 13 zgodności SHA-256 i 23 odsyłacze. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline b937f7cf2..codex-backlog-r23-s25`, potem zlecenie trzech zadań i odbiór według WYNIKI.md.
+
+## codex-b414-s25
+
+- Krok 1. Audyt bazy 9d694f010, HANDOVER, raportów i ADR 0047/0343 potwierdził otwarte B-414. Przy 0 badanych wierzchołków `check_fit.py` nadal zwraca sukces, jeśli rama szyby jest poprawna.
+- Następny krok. Po dodaniu prób FBX uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/blender/test_check_fit.py` na kodzie bazowym.
