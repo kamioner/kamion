@@ -89,6 +89,9 @@ function Read-Measurement($Job, [string]$RunDir, $Build) {
             ($expected | ConvertTo-Json -Compress -AsArray) -cne ($meta.arguments | ConvertTo-Json -Compress -AsArray)) {
             return @{ verdict = 'ARGUMENT_MISMATCH' }
         }
+        if (-not (Test-PcMetricsReportInputs -RunDir $RunDir -Report $report)) {
+            return @{ verdict = 'UNVERIFIED_INPUTS' }
+        }
         return @{ verdict = $report.verdict; report = $report; buildGitSha = $meta.buildGitSha; contentHash = $meta.contentHash }
     } catch {
         return @{ verdict = 'INVALID_METADATA' }

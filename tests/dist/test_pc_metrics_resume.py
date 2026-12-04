@@ -33,10 +33,21 @@ $identity = Get-PcMetricsBuildIdentity $Exe
 $arguments = @(Get-PcMetricsLaunchArguments -OutDir $RunDir -Scene $job.scene -Tier $job.tier -Fps $job.fps `
     -DurationSeconds $job.dur -WarmupSeconds $WarmupSeconds -VSync 0 -Label "b11-$($job.id)" -Extra $job.extra)
 New-Item -ItemType Directory -Path $RunDir | Out-Null
-@{verdict='PASS'} | ConvertTo-Json | Set-Content (Join-Path $RunDir 'pc-report.json')
 @{contentHash=$identity.contentHash; buildGitSha=$identity.buildGitSha; exeSha256=$identity.exeSha256;
     class=$job.cls; arguments=$arguments} | ConvertTo-Json | Set-Content (Join-Path $RunDir 'pc-metrics-meta.json')
+$hashes = @{'Player.log'=$null; 'process.csv'=$null}
+foreach ($name in 'run.json','frames.csv','memory.csv','pc-metrics-meta.json') {
+    $path = Join-Path $RunDir $name
+    if ($name -ne 'pc-metrics-meta.json') { Set-Content -LiteralPath $path -Value "header`nsample" }
+    $hashes[$name] = (Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant()
+}
+@{verdict='PASS'; inputs_sha256=$hashes} | ConvertTo-Json | Set-Content (Join-Path $RunDir 'pc-report.json')
 $before = (Read-Measurement $job $RunDir $identity).verdict
+$frames = Join-Path $RunDir 'frames.csv'
+$original = [IO.File]::ReadAllBytes($frames)
+Set-Content -LiteralPath $frames -Value 'header'
+$truncated = (Read-Measurement $job $RunDir $identity).verdict
+[IO.File]::WriteAllBytes($frames, $original)
 [IO.File]::WriteAllText((Join-Path (Split-Path $Exe -Parent) 'Kamion_Data/level0'), 'changed data')
 try {
     $after = (Read-Measurement $job $RunDir (Get-PcMetricsBuildIdentity $Exe)).verdict
@@ -44,11 +55,11 @@ try {
     if ($_ -notmatch 'Kamion_Data') { throw }
     $after = 'REJECTED'
 }
-@{before=$before; after=$after} | ConvertTo-Json -Compress
+@{before=$before; truncated=$truncated; after=$after} | ConvertTo-Json -Compress
 """, encoding="utf-8")
     result = subprocess.run(
         [PWSH, "-NoProfile", "-File", str(script), str(REPO), str(build / "Kamion.exe"), str(tmp_path / "run")],
         capture_output=True, timeout=60,
     )
     assert result.returncode == 0, result.stderr
-    assert json.loads(result.stdout) == {"before": "PASS", "after": "REJECTED"}
+    assert json.loads(result.stdout) == {"before": "PASS", "truncated": "UNVERIFIED_INPUTS", "after": "REJECTED"}

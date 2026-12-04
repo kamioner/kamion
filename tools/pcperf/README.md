@@ -59,6 +59,19 @@ Kod procesu różny od zera lub timeout wrappera daje `INVALID` i exit 2. Histor
 i exit 2. Tryb `-NoParse` zapisuje metadane i zwraca 0 przy kodzie procesu 0 i obecnym `run.json`. Błąd procesu,
 timeout lub brak `run.json` daje exit 2.
 
+### Wznawianie pomiaru (B-397)
+
+Raport JSON zapisuje `inputs_sha256` dla `run.json`, `frames.csv`, `memory.csv` i `pc-metrics-meta.json` oraz
+`process.csv` i `Player.log` (wartość `null`, gdy opcjonalnego pliku zabrakło przy analizie).
+Przy wznowieniu Sweep i procedura `artifacts/build11-s25/measure.ps1` sprawdzają zgodność zapisanych skrótów
+oraz dotychczasowe warunki buildu, argumentów i werdyktu. Ukończony pomiar `FAIL` pozostaje wynikiem pomiaru
+poza budżetem i jest używany ponownie, jeśli komplet wejść zgadza się z raportem.
+
+Starsze raporty bez `inputs_sha256` pozostają czytelne w analizie archiwum. Automatyczne wznowienie nie może
+potwierdzić ich pierwotnych wejść i kieruje próbę do ponownego pomiaru. Procedura używana przez #12 pokazuje
+`UNVERIFIED_INPUTS` także w podsumowaniu. Potwierdzoną kopię pełnego archiwum można jawnie przeanalizować
+aktualnym parserem, zachowując oryginalny raport. Nowy raport poświadcza pliki analizowane w tym przebiegu.
+
 ## Zakłócenia w serii pomiarów
 
 `sweep/analyze.py` odczytuje opis zakłóceń z `contention.json` w katalogu serii. Opcja `--contention-file` wskazuje

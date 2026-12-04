@@ -50,12 +50,35 @@ function Get-PcMetricsBuildIdentity([string]$ExePath) {
     }
 }
 
+function Test-PcMetricsReportInputs {
+    param([string]$RunDir, $Report)
+
+    $hashes = $Report.inputs_sha256
+    if ($hashes -isnot [System.Collections.IDictionary]) {
+        Write-Verbose 'Saved PC report has no input hashes.'
+        return $false
+    }
+    $required = 'run.json', 'frames.csv', 'memory.csv', 'pc-metrics-meta.json'
+    foreach ($name in $required + @('process.csv', 'Player.log')) {
+        $path = Join-Path $RunDir $name
+        $expected = $hashes[$name]
+        if ($hashes.Contains($name) -and $null -eq $expected -and $name -notin $required -and
+            -not (Test-Path -LiteralPath $path -ErrorAction Stop)) { continue }
+        if ($expected -isnot [string] -or $expected -cnotmatch '^[a-f0-9]{64}$' -or
+            -not (Test-Path -LiteralPath $path -PathType Leaf -ErrorAction Stop) -or
+            ($name -in $required -and (Get-Item -LiteralPath $path -ErrorAction Stop).Length -eq 0) -or
+            (Get-FileHash -LiteralPath $path -Algorithm SHA256 -ErrorAction Stop).Hash.ToLowerInvariant() -cne $expected) {
+            Write-Verbose "Saved PC report input missing or changed: $name"
+            return $false
+        }
+    }
+    return $true
+}
+
 function Test-PcMetricsCompletedRun {
     param([string]$RunDir, $Build, [string[]]$Arguments, [string]$Class)
 
-    foreach ($name in 'pc-report.json', 'pc-metrics-meta.json', 'run.json', 'frames.csv', 'memory.csv') {
-        if (-not (Test-Path -LiteralPath (Join-Path $RunDir $name) -PathType Leaf)) { return $false }
-    }
+    if (-not (Test-Path -LiteralPath (Join-Path $RunDir 'pc-report.json') -PathType Leaf)) { return $false }
     try {
         $report = Get-Content -LiteralPath (Join-Path $RunDir 'pc-report.json') -Raw -ErrorAction Stop | ConvertFrom-Json -AsHashtable
         $meta = Get-Content -LiteralPath (Join-Path $RunDir 'pc-metrics-meta.json') -Raw -ErrorAction Stop | ConvertFrom-Json -AsHashtable
@@ -67,7 +90,8 @@ function Test-PcMetricsCompletedRun {
             $Build.buildGitSha -ceq $meta.buildGitSha -and $Build.contentHash -ceq $meta.contentHash -and
             $Class -ceq [string]$meta.class -and $Class -ceq [string]$report.class.name -and
             $meta.arguments -is [array] -and
-            (ConvertTo-Json -InputObject $Arguments -Compress) -ceq (ConvertTo-Json -InputObject $meta.arguments -Compress))
+            (ConvertTo-Json -InputObject $Arguments -Compress) -ceq (ConvertTo-Json -InputObject $meta.arguments -Compress) -and
+            (Test-PcMetricsReportInputs -RunDir $RunDir -Report $report))
     } catch {
         return $false
     }

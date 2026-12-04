@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import sys
@@ -34,6 +35,7 @@ TARGET_SCENE_MIN_SHARE = 0.90  # WORKING_VALUE, ADR 0266 / B-251
 
 RUN_FORMAT = "kamion/pc-metrics/1"
 PROCESS_META_NAME = "pc-metrics-meta.json"
+REPORT_INPUTS = ("run.json", "frames.csv", "memory.csv", "process.csv", PROCESS_META_NAME, "Player.log")
 BUDGET_FORMAT = "kamion/pc-budgets/1"
 MACHINES_FORMAT = "kamion/pc-machines/1"
 FRAMES_HEADER = ["frame", "t_s", "frame_ms", "cpu_main_ms", "gpu_ms", "draw_calls", "batches", "setpass", "tris", "gc_count", "scene"]
@@ -94,6 +96,20 @@ def slope_per_minute(ts: list[float], ys: list[float]) -> float | None:
 
 
 # ---------------------------------------------------------------- wczytywanie
+
+
+def report_input_hashes(directory: Path) -> dict[str, str | None]:
+    hashes = {}
+    for name in REPORT_INPUTS:
+        try:
+            with (directory / name).open("rb") as source:
+                digest = hashlib.sha256()
+                for block in iter(lambda: source.read(1024 * 1024), b""):
+                    digest.update(block)
+                hashes[name] = digest.hexdigest()
+        except FileNotFoundError:
+            hashes[name] = None
+    return hashes
 
 
 def _read_csv(path: Path, header: list[str]) -> list[dict[str, str]]:
@@ -842,13 +858,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=None, help="prefiks plików raportu (domyślnie <run_dir>/pc-report)")
     args = ap.parse_args(argv)
     try:
+        inputs = report_input_hashes(args.run_dir)
         r = load_run(args.run_dir, args.expect_scene, args.transition_scene)
         budget = load_budget(args.budget) if args.cls else None
         machines = None
         if args.cls and (args.machines != DEFAULT_MACHINES or DEFAULT_MACHINES.exists()):
             machines = load_machines(args.machines)
         rep = evaluate(r, budget, args.cls, args.warmup, args.allow_context_mismatch, machines)
-    except (FileNotFoundError, FormatError, KeyError, ValueError) as e:
+        if inputs != report_input_hashes(args.run_dir):
+            raise FormatError("pliki pomiaru zmieniły się podczas przygotowania raportu")
+        rep["inputs_sha256"] = inputs
+    except (OSError, FormatError, KeyError, ValueError) as e:
         print(f"pc_metrics: {e}", file=sys.stderr)
         return EXIT_INVALID
     prefix = args.out or (args.run_dir / "pc-report")

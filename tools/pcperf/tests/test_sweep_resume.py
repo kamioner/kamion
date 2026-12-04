@@ -11,11 +11,12 @@ PWSH = shutil.which("pwsh")
 pytestmark = pytest.mark.skipif(not PWSH, reason="PowerShell 7 required")
 
 
-def test_sweep_resume_plan_checks_report_build_and_launch(tmp_path):
+@pytest.mark.parametrize("valid_variant", ["valid", "truncated_frames", "empty_frames", "legacy"])
+def test_sweep_resume_plan_checks_report_build_and_launch(tmp_path, valid_variant):
     exe = tmp_path / "synthetic-player.exe"
     exe.write_bytes(b"offline sweep resume")
     points = {
-        "c-300": ("bialystok-industrial-c", 300, "valid"),
+        "c-300": ("bialystok-industrial-c", 300, valid_variant),
         "c-1500": ("bialystok-industrial-c", 1500, "missing_report"),
         "dojlidy-400": ("bialystok-dojlidy", 400, "invalid"),
         "maczka-400": ("bialystok-maczka", 400, "wrong_duration"),
@@ -33,8 +34,7 @@ def test_sweep_resume_plan_checks_report_build_and_launch(tmp_path):
         run.mkdir(parents=True)
         (run / "run.json").write_text("{}", encoding="utf-8")
         for filename in ("frames.csv", "memory.csv"):
-            if variant != "missing_frames" or filename != "frames.csv":
-                (run / filename).write_text("frame\n", encoding="utf-8")
+            (run / filename).write_text("header\nsample1\nsample2\n", encoding="utf-8")
         if variant == "missing_report":
             continue
         meta = {
@@ -58,7 +58,19 @@ def test_sweep_resume_plan_checks_report_build_and_launch(tmp_path):
             "class": {"name": "min"},
         }
         (run / "pc-metrics-meta.json").write_text(json.dumps(meta), encoding="utf-8")
+        if variant != "legacy":
+            report["inputs_sha256"] = {
+                name: hashlib.sha256((run / name).read_bytes()).hexdigest() if (run / name).exists() else None
+                for name in ("run.json", "frames.csv", "memory.csv", "process.csv", "pc-metrics-meta.json", "Player.log")
+            }
         (run / "pc-report.json").write_text("{" if variant == "corrupt" else json.dumps(report), encoding="utf-8")
+        frames = run / "frames.csv"
+        if variant == "missing_frames":
+            frames.unlink()
+        elif variant == "empty_frames":
+            frames.write_bytes(b"")
+        elif variant == "truncated_frames":
+            frames.write_text("header\nsample1\n", encoding="utf-8")
 
     result = subprocess.run(
         [PWSH, "-NoProfile", "-File", str(SWEEP), "-DryRun", "-Exe", str(exe), "-OutDir", str(tmp_path)],
@@ -95,7 +107,7 @@ function pwsh {
     )
     assert result.returncode == 0 and not result.stderr, result.stderr
     archived = list((tmp_path / "previous-attempts").iterdir())
-    assert len(archived) == 9
+    assert len(archived) == (9 if valid_variant == "valid" else 10)
     for point, (_, _, variant) in points.items():
         name = f"{point}__min-Low-30"
         active = tmp_path / "runs" / name / "run.json"

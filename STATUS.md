@@ -2412,3 +2412,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba z rzeczywistym parserem na CSV 1 601 klatek potwierdziła wznowienie po wyzerowaniu i po skróceniu zapisu w obu ścieżkach. Procedura #12 akceptowała także brak pliku. Zapisano macierz bazową w artifacts/codex-b397-s25/przed.txt.
 - Następny krok. Ponowić `pwsh -NoProfile -File artifacts/codex-b397-s25/proba.ps1` po wprowadzeniu kontroli SHA-256.
+
+- Krok 3. Parser zapisuje SHA-256 sześciu wejść, a Sweep i procedura #12 porównują je przy wznowieniu. Macierz 12 prób po zmianie zachowuje zgodne PASS i FAIL, odrzuca utratę lub zmianę wejść i kieruje starsze raporty do powtórzenia. Wyniki w artifacts/codex-b397-s25/po.txt.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/dist/test_pc_metrics_resume.py tests/dist/test_pc_metrics_outdir.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
