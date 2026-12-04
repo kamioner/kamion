@@ -2303,3 +2303,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Walidacja length_m i ścisły zapis JSON wdrożone. W próbie CLI po zmianie 5/5 wadliwych wejść zachowało SHA-256, poprawne odświeżyło katalog. Testy katalogu, startu i cztery bramki budżetowe: 271/271.
 - Następny krok: git diff --check 1586800e2..HEAD i zapis WYNIKI.md z logami oraz obejrzanymi PNG.
+
+- Raport, pomiary, logi i obejrzane PNG zapisane lokalnie oraz skopiowane do artifacts/codex-b350-s25 w repo głównym. Zgodność SHA-256 8/8. Kafle do odświeżenia: 0. Visual QA High clear/overcast po publikacji #12 pozostaje do odbioru lidera.
+- Następny krok dla lidera po publikacji #12: git log --reverse --oneline 1586800e2..codex-b350-s25
