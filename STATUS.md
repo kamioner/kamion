@@ -2572,3 +2572,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-420–B-423, czterema kryteriami odbioru offline i proponowanym wierszem do ODBIOR-12. W obu katalogach potwierdzono zgodność 11 plików dowodowych. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r25-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b420-s25 — rozpoznanie
+- Przeczytano reguły, ADR 0261 i 0271, HANDOVER oraz raporty rundy 25 i B-312. B-420 w bazie `9a04ec2fd` pozostaje otwarty. B-312 zabezpiecza dane świata i `build-id.json`, a pakowacz pomija obie deklaracje SHA EXE.
+- Następny krok po dodaniu odtworzenia: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_package_windows.py -k b420`.
+
+- Dodano 13 regresji B-420. Przed poprawką 3 poprawne przypadki przeszły, a 10 testów nie przeszło, w tym obie podmiany po planowaniu i brak ostrzeżenia dla starszego buildu.
+- Następny krok: `rg -n 'plan_package|expected_files|_write_zip' scripts/package-windows.py`, następnie włączyć sprawdzenie EXE w istniejący mechanizm planowania i zapisu.
+
+- Pakowacz sprawdza format i zgodność zapisanych sum EXE, a przy tworzeniu tymczasowego ZIP-a weryfikuje bajty względem planu. Starsze buildy otrzymują ostrzeżenie w konsoli i manifeście. Odbiór B-420: 13/13 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist` oraz cztery bramki GIS.
+
+- Odbiór offline: 266/266 testów dystrybucji i 77/77 bramek GIS. Obejrzano obie plansze PNG. Podmiana EXE 15 → 15 B po planie zmienia kod 0 → 2 i zachowanie produktów 0/3 → 3/3. Zweryfikowano 9 kopii i 10 odsyłaczy raportu. Odbiór #12 i Unity UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b420-s25/WYNIKI.md' -Encoding utf8`.

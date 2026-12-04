@@ -13,6 +13,8 @@ Output (default artifacts/dist/):
 same Unity stub in every build, so the git sha alone (or Kamion.exe.sha256) does not tell two builds apart. The hash is
 recomputed here and must match build-id.json from the build (else exit 2: Kamion_Data changed after the build); a build
 without build-id.json (before ADR 0276) gets one generated here.
+The SHA-256 of Kamion.exe must match any declarations in build.json and Kamion.exe.sha256.
+Legacy builds without either declaration get a warning. The EXE written to ZIP must still match the plan.
 
 The zip is reproducible for identical input: sorted entries, fixed timestamp, fixed permissions.
 Stdlib only (Python >= 3.10). Exit codes: 0 ok, 2 bad input (missing exe/data, dev or dirty build without the
@@ -59,6 +61,7 @@ def _load_script(name):
 postbuild = _load_script("postbuild-windows")   # ADR 0276: same hashes at build time and packaging
 odbl = _load_script("export-odbl-derivative")
 EXE_NAME = "Kamion.exe"            # BuildCommands.WindowsExeName
+EXE_SHA_FILE = f"{EXE_NAME}.sha256"
 DATA_DIR = "Kamion_Data"           # Unity: <ProjectName>_Data next to the exe
 ABOUT_RESOURCES = REPO / "game/Assets/_Project/UI/Resources"
 ATTRIBUTIONS = ABOUT_RESOURCES / "About/attributions.txt"
@@ -76,7 +79,7 @@ EXCLUDED_DIR_GLOBS = ("*_BurstDebugInformation_DoNotShip", "*_BackUpThisFolder_B
 # File names (any depth) that never ship.
 EXCLUDED_FILE_GLOBS = ("*.pdb",)
 # Build metadata in the player root (build-windows.ps1 / BuildCommands.WriteContentReport): useful for us, not players.
-EXCLUDED_ROOT_FILES = ("build.json", "Kamion.exe.sha256", "Kamion.content.json", "Kamion.top.txt",
+EXCLUDED_ROOT_FILES = ("build.json", EXE_SHA_FILE, "Kamion.content.json", "Kamion.top.txt",
                        "Kamion.variants.txt", "Kamion_Data.sha256", ODBL_ZIP, "THIRD_PARTY_NOTICES.txt")
 # Root launchers that jump into a scene ("... -scene <x> %*", Kamion-<region>.cmd) ship only when that scene is in the build
 # (int-h3-s23: no developer-only exception any more; Kamion-knyszyn.cmd starts the knyszyn region for testers).
@@ -89,6 +92,8 @@ DEV_MARKERS = ("WinPixEventRuntime.dll",)
 # Fixed zip timestamp (DOS epoch is 1980; 2000-01-01 avoids tools that treat 1980 as "no date").
 ZIP_DATE = (2000, 1, 1, 0, 0, 0)
 FOLDER_RE = re.compile(r"^kamion-(?P<ver>\d+\.\d+\.\d+[0-9A-Za-z.+]*)-(?P<sha>[0-9a-f]{7,40})(?P<flags>(?:-[a-z]+)*)$")
+SHA256_RE = re.compile(r"[0-9a-fA-F]{64}")
+EXE_SHA_LINE_RE = re.compile(rf"({SHA256_RE.pattern})  {re.escape(EXE_NAME)}\n?")
 
 
 @dataclass
@@ -318,6 +323,37 @@ def read_build_json(build_dir: Path) -> dict:
     return info
 
 
+def plan_exe(exe: Path, info: dict, warnings: list[str]) -> tuple[str, int]:
+    """Verify recorded EXE hashes and capture the digest and size needed when writing the ZIP."""
+    declarations = {}
+    if "exeSha256" in info:
+        source = "build.json: exeSha256"
+        value = info["exeSha256"]
+        if not isinstance(value, str) or not SHA256_RE.fullmatch(value):
+            raise PackageError(f"{source} must be a 64-digit hexadecimal SHA-256")
+        declarations[source] = value.lower()
+    sidecar = exe.with_name(EXE_SHA_FILE)
+    if sidecar.exists() or sidecar.is_symlink():
+        try:
+            line = sidecar.read_text(encoding="ascii")
+        except (OSError, UnicodeError) as e:
+            raise PackageError(f"{EXE_SHA_FILE} unreadable: {e}") from e
+        match = EXE_SHA_LINE_RE.fullmatch(line)
+        if not match:
+            raise PackageError(f"{EXE_SHA_FILE}: expected '<64-digit SHA-256>  {EXE_NAME}'")
+        declarations[EXE_SHA_FILE] = match[1].lower()
+    if len(set(declarations.values())) > 1:
+        raise PackageError(f"{EXE_NAME}: SHA-256 declarations disagree ({', '.join(declarations)})")
+    size = exe.stat().st_size
+    digest = _sha256_file(exe)
+    for source, expected in declarations.items():
+        if digest != expected:
+            raise PackageError(f"{EXE_NAME}: SHA-256 does not match {source} (expected {expected}, got {digest})")
+    if not declarations:
+        warnings.append(f"{EXE_NAME} SHA-256 not verified against build metadata: no exeSha256 in build.json or {EXE_SHA_FILE}")
+    return digest, size
+
+
 def identify(build_dir: Path, info: dict, version: str | None, sha: str | None) -> tuple[str, str, bool, bool, bool, bool]:
     """Resolve identity using CLI overrides, build metadata and the folder name."""
     m = FOLDER_RE.match(build_dir.name)
@@ -344,8 +380,11 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
     build_dir = build_dir.resolve()
     if not build_dir.is_dir():
         raise PackageError(f"not a directory: {build_dir}")
-    if not (build_dir / EXE_NAME).is_file():
+    exe = build_dir / EXE_NAME
+    if not exe.is_file():
         raise PackageError(f"{EXE_NAME} missing in {build_dir}")
+    if exe.is_symlink():
+        raise PackageError(f"{EXE_NAME}: expected a regular file, got a symlink")
     if not (build_dir / DATA_DIR).is_dir():
         raise PackageError(f"{DATA_DIR}/ missing in {build_dir}")
     if not (build_dir / "UnityPlayer.dll").is_file():
@@ -353,11 +392,13 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
     info = read_build_json(build_dir)
     ver, s, dirty, low, dev, regions = identify(build_dir, info, version, sha)
     plan = Plan(build_dir, ver, s, dirty, low, dev, regions)
+    expected_exe = plan_exe(exe, info, plan.warnings)
     try:
         entries = postbuild.data_manifest(build_dir)
     except postbuild.PostBuildError as e:
         raise PackageError(str(e))
     plan.expected_files = {path: (digest, size) for path, digest, size in entries}
+    plan.expected_files[exe.resolve().name] = expected_exe
     id_path = build_dir / postbuild.BUILD_ID
     recorded = None
     if id_path.is_file():
