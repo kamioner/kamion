@@ -2797,3 +2797,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Walidacja `math.isfinite` odrzuca wadliwy limit przed odczytem wejść. Raport streamingu i cztery bramki budżetowe GIS: 128/128 PASS w 62,05 s.
 - Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b446-s25/porownaj.py ab9cb2c05`.
+
+- Porównano 16 wywołań obu wersji CLI na tym samym logu i obu CSV z rundy 33. Obejrzano dwie plansze z wynikami i oba archiwalne PNG High clear/overcast.
+- Następny krok po zapisie raportu: `Copy-Item -Path 'artifacts/codex-b446-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b446-s25' -Recurse -Force` i porównać SHA-256.
