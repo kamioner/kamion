@@ -2463,3 +2463,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pytest 84/84 w 57,97 s. Obejrzano archiwalne plansze High clear i overcast. Opublikowano WYNIKI.md z B-407–B-410, sprawdzono 11 sum SHA-256 i 22 odsyłacze. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline e7314689c..codex-backlog-r21-s25`, potem wprowadzenie propozycji i odbiór według WYNIKI.md.
+
+## codex-b409-s25
+
+- Krok 1. Sprawdzono gałąź i bazę 3b88f46d9, zasady repozytorium, HANDOVER, ADR 0175 oraz raporty rundy 21 i B-062. B-409 pozostaje otwarte: `lamp_checks` używa jednej skrajnej współrzędnej dla obu stron.
+- Następny krok. Odtworzyć trzy warianty audytu przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b409-s25/proba-lamp.py przed`.
