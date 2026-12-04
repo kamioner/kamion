@@ -2362,3 +2362,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+- B-362: sprawdzono raport rundy 17, HANDOVER, historię skanera i ADR 0145. W tej bazie skaner nadal ponownie czyta kąty tylnych kół poza filtrem kontaktu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B', 'tools/audio/tyre_slip_scan.py', 'artifacts/codex-b362-s25/proby')` po zapisaniu syntetycznych CSV.
