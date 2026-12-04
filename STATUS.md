@@ -2396,3 +2396,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Porównano kandydatów z raportami wdrożeń B-249, B-252, B-284, B-285, B-317, B-322, B-359 i visual QA. Dobrano próby odczytu dowodów, granic kontenera GLB i publikacji szkicu do katalogu roboczego.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r19-s25/proby.py
+
+- Krok 3. Sondy Python i PowerShell odtworzyły 7 luk. Wyniki w proby-python.log i proby-powershell.log. Cztery bramki budżetowe GIS uruchomione na pierwszym planie.
+- Następny krok: Get-Item artifacts/codex-backlog-r19-s25/high-clear.png,artifacts/codex-backlog-r19-s25/high-overcast.png
