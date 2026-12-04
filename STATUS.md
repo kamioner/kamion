@@ -2244,3 +2244,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b318-s25 — reprodukcja
 - 4/4 prób regresji na kodzie bazowym wykazały nadpisanie build-id.json i Kamion_Data.sha256. Pusta lista scen nadpisała też zmodyfikowany skrót kontrolny. Każda próba porównuje SHA ośmiu plików.
 - Następny krok: po przesunięciu walidacji uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_postbuild_windows.py`.
+
+### codex-b318-s25 — poprawka i testy
+- Log poprzedza obliczenie danych i publikację. Brak pliku, brak listy, ucięta i pusta lista zachowują 8/8 SHA. Wszystkie cztery ponowienia i `--check` dają kod 0.
+- Dystrybucja i cztery bramki budżetowe GIS razem 220/220 PASS. Następny krok: `git diff --check d8e750e81..HEAD` i przekazanie kompletu dowodów do katalogu artefaktów.

@@ -65,7 +65,7 @@ CORRIDOR_TEXT = '@echo off\r\nstart "" "%~dp0Kamion.exe" -scene knyszyn -stream 
 EXCLUDED_DIR_GLOBS = ("*_DoNotShip", "*_ButDontShipItWithYourGame")
 EXCLUDED_FILE_GLOBS = ("*.pdb",)
 REGION_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")   # catalog ids; anything else never reaches a .cmd line
-SCENES_RE = re.compile(r"\[BUILD\] Windows x64 .*? scenes=\[(?P<scenes>[^\]]*)\]")
+SCENES_RE = re.compile(r"\[BUILD\] Windows x64 .*? scenes=\[(?P<scenes>[^\]\r\n]*)\]")
 REGION_SCENE_RE = re.compile(r"^Assets/_Generated/World/(?P<id>[^/]+)/(?P<scene>WorldC|World_[^/]+)\.unity$")
 # The corridor streams the neighbour's tile scene (World_<id>_Tile, ADR 0235; WorldStreamer keeps a seam closed when the
 # tile scene is not in the build), so with a build log the corridor launcher also needs these Low tile scenes.
@@ -182,13 +182,21 @@ def write_build_id(build_dir: Path, entries: list[tuple[str, str, int]], git_sha
 
 # ---------------------------------------------------------------- regions / launchers
 
-def regions_from_log(log_text: str) -> list[str]:
-    """Region ids whose Low scene is in the build, in build order (last '[BUILD] Windows x64' line of the log)."""
+def _scene_paths_from_log(log_text: str) -> list[str]:
     found = SCENES_RE.findall(log_text)
     if not found:
         raise PostBuildError("no '[BUILD] Windows x64 ... scenes=[...]' line in the build log")
+    return [scene for scene in map(str.strip, found[-1].split(",")) if scene]
+
+
+def regions_from_log(log_text: str) -> list[str]:
+    """Region ids whose Low scene is in the build, in build order (last '[BUILD] Windows x64' line of the log)."""
+    return _regions_from_scenes(_scene_paths_from_log(log_text))
+
+
+def _regions_from_scenes(scenes: list[str]) -> list[str]:
     ids: list[str] = []
-    for scene in (s.strip() for s in found[-1].split(",")):
+    for scene in scenes:
         m = REGION_SCENE_RE.match(scene)
         if not m:
             continue
@@ -202,11 +210,12 @@ def regions_from_log(log_text: str) -> list[str]:
 
 def tile_regions_from_log(log_text: str) -> list[str]:
     """Region ids whose Low streamed tile scene (World_<id>_Tile / WorldC_Tile, ADR 0235) is in the build."""
-    found = SCENES_RE.findall(log_text)
-    if not found:
-        raise PostBuildError("no '[BUILD] Windows x64 ... scenes=[...]' line in the build log")
+    return _tile_regions_from_scenes(_scene_paths_from_log(log_text))
+
+
+def _tile_regions_from_scenes(scenes: list[str]) -> list[str]:
     ids: list[str] = []
-    for scene in (s.strip() for s in found[-1].split(",")):
+    for scene in scenes:
         m = TILE_SCENE_RE.match(scene)
         if not m:
             continue
@@ -268,8 +277,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     try:
         b = a.build_dir.resolve()
-        entries = data_manifest(b)
         if a.check:
+            entries = data_manifest(b)
             doc = read_build_id(b)
             if doc is None:
                 raise PostBuildError(f"{BUILD_ID} missing in {b}")
@@ -279,10 +288,18 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps({"ok": ok, "contentHash": now["contentHash"], "recorded": doc["contentHash"],
                               "gitSha": doc.get("gitSha")}))
             return 0 if ok else 1
-        doc = write_build_id(b, entries, a.git_sha)
-        log_text = a.log.read_text(encoding="utf-8", errors="replace") if a.log else None
-        regions = regions_from_log(log_text) if log_text is not None else []
-        tiles = tile_regions_from_log(log_text) if log_text is not None else []
+        scenes = []
+        if a.log is not None:
+            log_text = a.log.read_text(encoding="utf-8", errors="replace")
+            try:
+                scenes = _scene_paths_from_log(log_text)
+            except PostBuildError as e:
+                raise PostBuildError(f"{a.log}: {e}") from e
+            if not scenes:
+                raise PostBuildError(f"{a.log}: empty scene list in the build log")
+        regions = _regions_from_scenes(scenes)
+        tiles = _tile_regions_from_scenes(scenes)
+        doc = write_build_id(b, data_manifest(b), a.git_sha)
         written, skipped = write_launchers(b, regions, tiles)
         if all(r in regions for r in CORRIDOR_NEEDS) and CORRIDOR_LAUNCHER not in written:
             print(f"WARNING: {CORRIDOR_LAUNCHER} not written - tile scene of {', '.join(CORRIDOR_TILES)} not in the build "
