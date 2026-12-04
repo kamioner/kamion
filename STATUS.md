@@ -2412,3 +2412,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zmianie. `pwsh -NoProfile -File tests/scripts/test-gate3-budget.ps1`.
 - Krok 2. G3 zapisuje nieznaną ocenę percentyla jako null w JSON i pokazuje UNKNOWN w konsoli. Próba PowerShell potwierdziła zgodność 12/12 ocen skończonych i UNKNOWN dla 20/20 brakujących lub niefinitywnych odczytów.
 - Następny krok. Sprawdzić logi pytest i wyrenderować planszę na podstawie artifacts/codex-b402-s25/przed.csv oraz po.csv.
+- Krok 3. PowerShell zaliczony. GIS 77/77, tools/perf 92/92, audio 258/258. Obejrzano trzy PNG. Raport i dowody skopiowano do głównego artifacts/codex-b402-s25 i sprawdzono ich skróty. Odbiór offline zaliczony, 0 kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12. `git diff cbada7ece..codex-b402-s25`, potem `pwsh -NoProfile -File tests/scripts/test-gate3-budget.ps1`.
