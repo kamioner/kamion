@@ -2733,3 +2733,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Liczniki obejmują tylko próbki, których przedziały pokrywają okno według reguły atrybucji klatek. Uzupełniono ADR 0333. Wynik pełnego zestawu pcperf i czterech bramek GIS: 269/269.
 - Następny krok po przygotowaniu sondy dowodowej: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b441-s25/dowody.py`; obejrzeć plansze i opublikować WYNIKI.md.
+
+- Opublikowano WYNIKI.md, surowe CSV/JSON, logi oraz obejrzane plansze przed/po i archiwalne High clear/overcast. Zweryfikowano 42 kopie po SHA-256 i 14 odsyłaczy. Świeże kadry i przejazd #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b441-s25/WYNIKI.md'` i wykonać kontrolę na CSV przejazdu oraz High clear/overcast zgodnie z raportem.
