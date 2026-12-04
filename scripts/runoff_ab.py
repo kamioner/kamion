@@ -6,6 +6,8 @@ diff = luminance(off) - luminance(on) (> 0 where the streak layer darkens the wa
   vert_ratio    |d/dx| energy / |d/dy| energy of the diff (> 1: vertical structures = streaks, not blotches)
   top_share     share of streak pixels in the upper half of each streak column run (streaks hang from the coping)
 Usage: uv run --project tools/worldgen python scripts/runoff_ab.py <dir_on> <dir_off> [cam ...]
+Pairs with different dimensions are reported on stderr. Valid pairs still produce metrics,
+and the command exits with status 1 if any pair was rejected.
 """
 import json
 import sys
@@ -21,7 +23,12 @@ def lum(p):
 
 
 def measure(on, off):
-    d = lum(off) - lum(on)
+    on_lum, off_lum = lum(on), lum(off)
+    if on_lum.shape != off_lum.shape:
+        on_h, on_w = on_lum.shape
+        off_h, off_w = off_lum.shape
+        raise ValueError(f"image dimensions differ (on {on_w}x{on_h}, off {off_w}x{off_h})")
+    d = off_lum - on_lum
     m = d >= 3
     gx = np.abs(np.diff(d, axis=1))[:-1, :]
     gy = np.abs(np.diff(d, axis=0))[:, :-1]
@@ -40,11 +47,19 @@ def measure(on, off):
 def main():
     d_on, d_off = Path(sys.argv[1]), Path(sys.argv[2])
     cams = sys.argv[3:] or sorted(p.stem for p in d_off.glob("*.png"))
+    status = 0
     for cam in cams:
         a, b = d_on / f"{cam}.png", d_off / f"{cam}.png"
         if a.exists() and b.exists():
-            print(cam, json.dumps(measure(a, b)))
+            try:
+                metrics = measure(a, b)
+            except ValueError as exc:
+                print(f"{cam}: {exc}", file=sys.stderr)
+                status = 1
+                continue
+            print(cam, json.dumps(metrics))
+    return status
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
