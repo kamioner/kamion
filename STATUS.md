@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Selektor bazowy wykonał 2 próby i 16 kontroli, wariant 1 próbę i 8 kontroli. Nieznane ID, nieznany wariant i pusty katalog zgłosiły `exit 0`, 0 prób i zapisały `summary.md`. Dowód: `artifacts/codex-b274-s25/przed.log`.
 - Następny krok po umieszczeniu walidacji przed zapisem. `dotnet build tools/physics-runner/Runner -c Release`.
+
+## codex-b274-s25 · walidacja selekcji
+
+- Runner wybiera scenariusze przed zapisem. Pusty wybór zwraca kod 2 i diagnostykę na stderr. Udokumentowano kontrakt CLI w `docs/PHYSICS_VALIDATION.md`.
+- Następny krok. `dotnet build tools/physics-runner/Runner -c Release`, `pwsh -NoProfile -File artifacts/codex-b274-s25/proba.ps1 -Stan po`, `dotnet test tools/physics-runner -c Release` oraz cztery bramki budżetowe GIS przez wgpy.cmd.

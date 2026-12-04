@@ -20,6 +20,8 @@ uv run python tests/physics/generate_stage2_scenarios.py tests/physics/scenarios
 
 Scenario variants: a scenario with `"variants": ["solo", "empty", "laden40"]` expands to `<id>@solo`, `<id>@empty` and `<id>@laden40`. `laden40` is GCW = 40.0 t exactly (25.5 t cargo, CoG 2.3 m). A check can be limited to one variant.
 
+The runner reports the number of scenario runs and checks on success. A `--only` selector that matches no scenario or an empty scenario directory is an input error (exit 2). The error goes to stderr before the runner creates the output directory or writes telemetry, a summary, or golden files.
+
 ## 2. Architecture (ADR 0004, extended)
 
 ```
