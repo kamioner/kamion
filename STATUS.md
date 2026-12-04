@@ -2119,3 +2119,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Jeden przebieg parsera dla wszystkich trybów. 75 błędnych wywołań zwróciło 2 przed utworzeniem wyników, a poprawne wywołanie z katalogiem ze spacjami zapisało 2 pliki i zwróciło 0.
 - Następny krok. `dotnet test tools/physics-runner -c Release` oraz cztery bramki GIS przez `wgpy.cmd`.
+
+## codex-b275-s25 · bramki offline
+
+- GIS 77/77, xUnit 360/360. Obejrzano PNG z logami CLI. Dla tej samej literówki kod wyjścia zmienił się z 0 na 2, liczba scenariuszy z 1 na 0, liczba plików z 2 na 0.
+- Następny krok. Sprawdzić zakończenie prób trybów przez `Get-Content artifacts/codex-b275-s25/smoke-*.log -Tail 1` i skopiować raport do katalogu zadania.
