@@ -2618,3 +2618,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano cztery PNG: dwie próby syntetyczne i archiwalne pary High clear oraz overcast. Testy offline przez `wgpy.cmd`: 77 GIS i 104 narzędziowe zaliczone.
 - Następny krok: `Get-Content 'artifacts/codex-backlog-r27-s25/WYNIKI.md' -Encoding utf8`, sprawdzić linki i opublikować dowody w centralnych artifacts.
+
+- Opublikowano WYNIKI.md z B-428–B-430, TOP-20 rundy 27 i propozycją wiersza do ODBIOR-12. Potwierdzono sumy 11 kopii i istnienie celów 18 odsyłaczy. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r27-s25/WYNIKI.md' -Encoding utf8`.
