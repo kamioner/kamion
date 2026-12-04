@@ -144,8 +144,14 @@ def rms(x: np.ndarray) -> float:
 
 
 def fade_edges(x: np.ndarray, fade_in_s: float, fade_out_s: float) -> np.ndarray:
+    """Apply cosine ramps to a copy, limiting each ramp to the clip length.
+
+    Where the ramps overlap, their gains multiply. A one-sample ramp uses
+    its starting gain: zero for fade-in and one for fade-out.
+    """
     y = x.copy()
-    ni, no = int(fade_in_s * FS), int(fade_out_s * FS)
+    ni = min(int(fade_in_s * FS), len(y))
+    no = min(int(fade_out_s * FS), len(y))
     if ni > 0:
         y[:ni] *= 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, ni))
     if no > 0:
