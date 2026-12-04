@@ -2304,3 +2304,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `timbre_steps` przekazuje do Welch częstotliwość z każdego odczytanego WAV. Porównanie korzysta ze wspólnych pasm w Hz i dotychczasowej normalizacji.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/audio/test_el_verify.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline B-344 PASS. Sonda 44,1 kHz: 1174,80 → 1079,35 Hz, pasmo 1259,92 → 1000 Hz, różnica pary 16,22 → 10,50 dB. Bank 24/24 klipów przy 48 kHz daje identyczne wyniki. Testy audio i cztery zestawy GIS: 85/85. Obejrzano oba wykresy. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b344-s25`. Dowody i propozycja statusu w `artifacts/codex-b344-s25/WYNIKI.md`.
