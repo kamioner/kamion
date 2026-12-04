@@ -186,6 +186,7 @@ def scenario(seg, var, ss, Q, vk):
         "duration": round(dur, 1), "sampleEvery": 1,
         "driver": {"type": "path", "stanleyGain": 1.5,
                    "path": [[round(float(x), 3), round(float(z), 3), round(float(v), 2)] for (x, z), v in zip(Q, vk)]},
+        "diagnosticOnly": True,
         "checks": [],
     }
 

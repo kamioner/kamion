@@ -20,6 +20,13 @@ uv run python tests/physics/generate_stage2_scenarios.py tests/physics/scenarios
 
 Scenario variants: a scenario with `"variants": ["solo", "empty", "laden40"]` expands to `<id>@solo`, `<id>@empty` and `<id>@laden40`. `laden40` is GCW = 40.0 t exactly (25.5 t cargo, CoG 2.3 m). A check can be limited to one variant.
 
+Checks without a variant apply to every run. A restricted check must name an exact variant from the scenario's
+`variants` list (or its `combination` for a single run). Every validation run needs at least one applicable check.
+Invalid coverage returns exit 2 before the runner writes telemetry or a summary. For telemetry-only runs,
+set `"diagnosticOnly": true` with an empty `checks` array. The runner writes the CSV and records the run as
+`DIAGNOSTIC` in the console and summary. A diagnostic-only batch exits 0 on successful collection, with no validation
+pass. A detected NaN fails the diagnostic run. A selection containing diagnostics cannot use `--update-golden`.
+
 ## 2. Architecture (ADR 0004, extended)
 
 ```

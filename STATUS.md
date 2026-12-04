@@ -2110,3 +2110,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: dotnet build -c Release tools/physics-runner/Runner
 - Krok 2. Baza CLI potwierdza fałszywy PASS dla nieobjętego solo i dla pustej diagnostyki oraz ignorowanie laden4O. Logi w artifacts/codex-b277-s25/przed/.
 - Następny krok: wdrożyć sprawdzanie wariantów i tryb diagnosticOnly, potem dotnet test tools/physics-runner -c Release.
+- Krok 3. Wdrożono walidację pokrycia i jawny tryb diagnosticOnly z osobnym wynikiem oraz zaktualizowano generator swept-path i dokumentację.
+- Następny krok: dotnet test tools/physics-runner -c Release

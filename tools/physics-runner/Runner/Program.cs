@@ -120,6 +120,25 @@ namespace PhysicsRunner
             for (int i = 0; i < args.Length; i++)
                 if (args[i] == "--touch-evidence")
                     return TouchEvidence.WriteAll(Path.GetFullPath(i + 1 < args.Length ? args[i + 1] : Path.Combine(RepoPaths.Root, "artifacts", "steer-r2", "evidence"), RepoPaths.Root));
+
+            List<Scenario> scenarios;
+            try
+            {
+                scenarios = Scenario.LoadAll(scenDir)
+                    .Where(sc => only == null || sc.id == only || sc.baseId == only)
+                    .ToList();
+            }
+            catch (FormatException e)
+            {
+                Console.Error.WriteLine(e.Message);
+                return 2;
+            }
+            if (updateGolden && scenarios.Any(sc => sc.diagnosticOnly))
+            {
+                Console.Error.WriteLine("--update-golden cannot be used with diagnosticOnly scenarios.");
+                return 2;
+            }
+
             string commit = GitSha();
             outDir ??= Path.Combine(RepoPaths.ArtifactsDir, DateTime.Now.ToString("yyyyMMdd-HHmmss"));
             outDir = Path.GetFullPath(outDir, RepoPaths.Root);
@@ -136,14 +155,23 @@ namespace PhysicsRunner
             }
             md.AppendLine("| scenario | metric | value | min | max | status | source |");
             md.AppendLine("|---|---|---|---|---|---|---|");
-            int failed = 0, run = 0, checks = 0;
-            foreach (var sc in Scenario.LoadAll(scenDir))
+            int failed = 0, run = 0, checks = 0, diagnostics = 0, diagnosticFailures = 0;
+            foreach (var sc in scenarios)
             {
-                if (only != null && sc.id != only && sc.baseId != only) continue;
                 var sw = Stopwatch.StartNew();
                 var r = ScenarioRunner.Run(sc, new RunOptions { CsvPath = Path.Combine(outDir, sc.id + ".csv"), Commit = commit },
                     LoadRunDefinitions());
                 sw.Stop();
+                if (sc.diagnosticOnly)
+                {
+                    diagnostics++;
+                    if (r.NanDetected) diagnosticFailures++;
+                    string status = r.NanDetected ? "DIAGNOSTIC FAILED (NaN detected)" : "DIAGNOSTIC (telemetry only)";
+                    Console.WriteLine($"[{status}] {sc.id}  ({sw.Elapsed.TotalSeconds:F1}s wall)");
+                    md.AppendLine($"| {sc.id} | — | — | — | — | {status} | — |");
+                    continue;
+                }
+
                 run++;
                 Console.WriteLine($"[{(r.Passed ? "PASS" : "FAIL")}] {sc.id}  ({sw.Elapsed.TotalSeconds:F1}s wall)");
                 foreach (var c in r.Checks)
@@ -160,7 +188,7 @@ namespace PhysicsRunner
                 }
             }
 
-            if (only == null && multi && scenDir == RepoPaths.ScenariosDir && !maxLaunchGear.HasValue)
+            if (run > 0 && only == null && multi && scenDir == RepoPaths.ScenariosDir && !maxLaunchGear.HasValue)
             {
                 md.AppendLine();
                 md.AppendLine("## Multi-run checks");
@@ -183,9 +211,19 @@ namespace PhysicsRunner
                 md.AppendLine($"- cost: {b}");
             }
 
+            string validation = run == 0 ? "No scenario validation performed." :
+                failed == 0 ? $"ALL {run} SCENARIOS PASSED ({checks} checks)" : $"{failed} OF {run} SCENARIO(S) FAILED";
+            Console.WriteLine(validation);
+            md.AppendLine();
+            md.AppendLine(validation);
+            if (diagnostics > 0)
+            {
+                string diagnosticSummary = $"Diagnostic runs: {diagnostics} ({diagnosticFailures} failed).";
+                Console.WriteLine(diagnosticSummary);
+                md.AppendLine(diagnosticSummary);
+            }
             File.WriteAllText(Path.Combine(outDir, "summary.md"), md.ToString());
-            Console.WriteLine(failed == 0 ? $"ALL {run} SCENARIOS PASSED ({checks} checks)" : $"{failed} OF {run} SCENARIO(S) FAILED");
-            return failed == 0 ? 0 : 1;
+            return failed == 0 && diagnosticFailures == 0 ? 0 : 1;
         }
 
         /// <summary>Mean / p99 cost of one fixed step (models + constraint + integration), full 40 t combination, Release.</summary>
