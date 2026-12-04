@@ -2524,3 +2524,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wadliwy plik metadanych daje komunikat na stderr i wiersz `invalid_metadata` w CSV. Podsumowanie dopasowania liczy wykluczenie w tierze. Testy PCPerf 169/169.
 - Następny krok. Sprawdzić budżety przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i przygotować porównanie CLI przed i po.
+
+- Krok 4. Zielone cztery bramki GIS 77/77, audio 262/262 i perfgate 97/97. Wykonano offline.
+- Następny krok. Porównać CLI przed i po przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b416-s25/proba-d83.py`, obejrzeć PNG i opublikować raport.
