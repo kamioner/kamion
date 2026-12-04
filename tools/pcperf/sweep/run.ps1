@@ -1,21 +1,29 @@
 <#
   pc-budget-s23 (D83): sweep frame time vs tris/draws per tier on the RTX 5070 dev machine ("emulacja" klas D74, D76).
-  Runs scripts/pc-metrics.ps1 (main repo) for each point x config. Output: artifacts/pc-budget-s23/runs/<point>__<cfg>/
-  Resumable: a run dir with run.json is skipped. Progress: artifacts/pc-budget-s23/run.status (+ live file).
+  Runs scripts/pc-metrics.ps1 for each point x config. Output: artifacts/pc-budget-s23/runs/<point>__<cfg>/
+  Resumable: skip validated reports matching the current build and launch arguments.
   Do NOT start while Unity.exe / build_world.py run (watch.ps1 guards this; run.ps1 re-checks before every run and pauses).
 #>
 param(
     [string]$Exe = 'C:\Users\matma\Documents\Claude\kamion\artifacts\win\kamion-0.1.0-e28533ca31-regions\Kamion.exe',
     [int]$DurationSeconds = 40,
-    [switch]$DryRun
+    [switch]$DryRun,
+    [string]$OutDir = 'C:\Users\matma\Documents\Claude\kamion\artifacts\pc-budget-s23'
 )
 $ErrorActionPreference = 'Continue'
 $Main = 'C:\Users\matma\Documents\Claude\kamion'
-$Root = Join-Path $Main 'artifacts\pc-budget-s23'
+$Root = [IO.Path]::TrimEndingDirectorySeparator($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutDir))
 $Runs = Join-Path $Root 'runs'
 $Status = Join-Path $Root 'run.status'
 $Live = Join-Path $Main 'artifacts\live\pc-budget-s23.md'
-New-Item -ItemType Directory -Force $Runs | Out-Null
+$Scripts = (Resolve-Path "$PSScriptRoot/../../../scripts").Path
+. "$Scripts/pc-metrics-run.ps1"
+$identity = $null
+if (-not $DryRun -or (Test-Path -LiteralPath $Exe -PathType Leaf)) {
+    $Exe = (Resolve-Path -LiteralPath $Exe -ErrorAction Stop).Path
+    $identity = Get-PcMetricsBuildIdentity $Exe
+}
+if (-not $DryRun) { New-Item -ItemType Directory -Force $Runs -ErrorAction Stop | Out-Null }
 
 # Points: region scene + route_s (truck spawned standing on the start route, chase camera = default view).
 # Spread: dense city (C, Dojlidy, Maczka, Kleeberga, Knyszynska) -> town (Knyszyn, Tykocin, Monki) -> open road (dk65, knyszyn-w).
@@ -50,9 +58,10 @@ function Test-Busy {
     return ''
 }
 function Write-Status([string]$msg) {
+    if ($DryRun) { return }
     $line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $msg"
     Add-Content -Path $Status -Value $line
-    Add-Content -Path $Live -Value "- $line"
+    if ($Root -eq (Join-Path $Main 'artifacts\pc-budget-s23')) { Add-Content -Path $Live -Value "- $line" }
 }
 
 $total = $Points.Count * $Configs.Count; $n = 0
@@ -61,10 +70,21 @@ foreach ($c in $Configs) {          # config-major: every tier gets all points e
     foreach ($p in $Points) {
         $n++
         $dir = Join-Path $Runs "$($p.id)__$($c.id)"
-        if (Test-Path (Join-Path $dir 'run.json')) { continue }
+        $label = "pcbudget-$($p.id)-$($c.id)"
+        $extra = "route_s=$($p.s),metricsMaxFps=1000"
+        $expected = @(Get-PcMetricsLaunchArguments -OutDir $dir -Scene $p.scene -Tier $c.tier -Fps $c.fps `
+            -DurationSeconds $DurationSeconds -WarmupSeconds 8 -VSync $c.vsync -Label $label -Extra $extra)
+        if ($identity -and (Test-PcMetricsCompletedRun -RunDir $dir -Build $identity -Arguments $expected -Class $c.cls)) {
+            if ($DryRun) { Write-Host "reuse $($p.id) $($c.id)" }
+            continue
+        }
         # pause while the machine is busy (max 2 h per pause), never measure under load
         $waited = 0
-        if ($DryRun) { Write-Host "[$($p.id) $($c.id)]"; continue }
+        if ($DryRun) {
+            $action = if (Test-Path -LiteralPath $dir) { 'archive and retry' } else { 'measure' }
+            Write-Host "$action $($p.id) $($c.id)"
+            continue
+        }
         while (($busy = Test-Busy) -and $waited -lt 7200) {
             if ($waited % 600 -eq 0) { Write-Status "pause ($busy) before $n/$total" }
             Start-Sleep 60; $waited += 60
@@ -77,13 +97,12 @@ foreach ($c in $Configs) {          # config-major: every tier gets all points e
             New-Item -ItemType Directory -Force $archiveDir -ErrorAction Stop | Out-Null
             Move-Item -LiteralPath $dir -Destination (Join-Path $archiveDir "$($p.id)__$($c.id)-$attemptId") -ErrorAction Stop
         }
-        $a = @('-NoProfile', '-File', (Join-Path $Main 'scripts\pc-metrics.ps1'),
+        $a = @('-NoProfile', '-File', (Join-Path $Scripts 'pc-metrics.ps1'),
             '-Exe', $Exe, '-Scene', $p.scene, '-Tier', $c.tier, '-Fps', $c.fps, '-Width', 1920, '-Height', 1080,
             '-DurationSeconds', $DurationSeconds, '-WarmupSeconds', 8, '-OutDir', $dir,
-            '-Label', "pcbudget-$($p.id)-$($c.id)", '-Extra', "route_s=$($p.s),metricsMaxFps=1000", '-AllowContextMismatch')
+            '-Label', $label, '-Extra', $extra, '-AllowContextMismatch')
         if ($c.vsync -ge 0) { $a += @('-VSync', $c.vsync) }
         if ($c.cls) { $a += @('-Class', $c.cls) }
-        if ($DryRun) { Write-Host "pwsh $($a -join ' ')"; continue }
         & pwsh @a *> (Join-Path $Root "$($p.id)__$($c.id)-$attemptId.stdout.txt")
         Write-Status "$n/$total $($p.id) $($c.id) exit=$LASTEXITCODE"
         Start-Sleep 5

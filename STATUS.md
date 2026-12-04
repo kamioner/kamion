@@ -2241,3 +2241,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Otwartych pięć wierszy P2. B-285 udostępnia wspólne argumenty PC, B-286 opisuje historyczne obciążenie, B-287 waliduje dopasowanie, B-150 dostarcza dwie sprawdzone migawki i wynik −0,45 m.
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/pcperf/tests/test_sweep_contention.py
 
+
+- Wznowienie serii sprawdza raport, wynik playera, tożsamość buildu, klasę i pełne argumenty. Próba PowerShell na 11 katalogach: 2 wznowienia, 9 archiwizacji przed próbą, 1/1 PASS. Bazowe testy kodowania 3/5, nav 187/187 w pojedynczej próbie.
+- Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/pcperf/tests/test_sweep_contention.py tools/pcperf/tests/test_sweep_analyze.py
+
