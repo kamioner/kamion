@@ -35,6 +35,36 @@ def test_trend_uses_matched_cohort_and_measures_error_change():
     assert result['pairs']==1 and result['camera_ids']==['sbs-test']
     assert result['skipped']=={'COHORT_CHANGED':1}
     assert result['median_changes']=={'histogram_l1_change':-0.2,'asphalt_luma_error_change':-15,'contrast_error_change':-0.2}
+    assert result['metric_samples']==dict.fromkeys(result['median_changes'], {'used':1,'missing':0})
+
+
+@pytest.mark.parametrize('missing_luma_count', [1, 2])
+def test_missing_luma_is_counted_without_excluding_pairs(missing_luma_count):
+    before=[pair(), pair()]
+    after=[pair(), pair()]
+    before[1]['camera']=after[1]['camera']='sbs-other'
+    for row in after:
+        row['histogram_l1_distance']=0.3
+        row['render']['rms_contrast_srgb']=0.6
+        row['render']['asphalt_luma_mean_srgb_estimate']=75
+    for row in after[-missing_luma_count:]:
+        del row['render']['asphalt_luma_mean_srgb_estimate']
+
+    result=report.trend_between(before,after)
+
+    assert result['pairs']==2 and result['camera_ids']==['sbs-other','sbs-test']
+    assert result['skipped']=={}
+    assert result['metric_samples']=={
+        'histogram_l1_change':{'used':2,'missing':0},
+        'asphalt_luma_error_change':{'used':2-missing_luma_count,'missing':missing_luma_count},
+        'contrast_error_change':{'used':2,'missing':0},
+    }
+    assert result['median_changes']['histogram_l1_change']==-0.2
+    assert result['median_changes']['contrast_error_change']==-0.2
+    if missing_luma_count==1:
+        assert result['median_changes']['asphalt_luma_error_change']==-15
+    else:
+        assert 'asphalt_luma_error_change' not in result['median_changes']
 
 
 def fixture_run(tmp_path):
