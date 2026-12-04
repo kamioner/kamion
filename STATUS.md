@@ -2079,3 +2079,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Osadzono korpusy, skrzydła, stopy i grodzice według ich obrysu. Podstawy High, Low i kolizji mają wspólne rzędne. Pięć zestawów pytest: 83/83.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b265-s25/audyt.py C:/Users/matma/Documents/Claude/kamion/artifacts`.
+
+## codex-b265-s25 · przekroje offline
+
+- Obejrzano cztery PNG. W syntetycznej próbie prześwit pod stopą 1,25 m przeszedł w zagłębienie 0,57 m, a pod skrzydłem 1,60 m w zagłębienie 0,27 m. Bokiny: High 10 059 i Low 3 271, kolizja 80 → 240 trójkątów.
+- Następny krok. `git diff --check 18edbd96a` i skopiowanie dowodów do katalogu zadania w głównym artifacts.

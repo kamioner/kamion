@@ -1,6 +1,7 @@
 """Export an isolated, surveyed A/B visual-QA crop. Writes only the task's artifacts."""
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -21,7 +22,10 @@ from terrain_mesh.gltf import GLB
 REGION = "dk65-grajewo-09"
 JOB = "codex-hero-biebrza-s25"
 OUTPUT = ROOT / "artifacts" / JOB
-RESEARCH = ROOT.parents[2] / "artifacts/agy-hero-research-s25"
+COMMON_GIT_DIR = subprocess.check_output(
+    ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT, text=True
+).strip()
+RESEARCH = Path(COMMON_GIT_DIR).parent / "artifacts/agy-hero-research-s25"
 RAW = ROOT / "Data/raw/gugik"
 BOUNDS = (741130, 630200, 741500, 630540)
 CENTRE = np.array([741311.0, 630354.0, 106.5])
