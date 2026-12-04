@@ -75,7 +75,6 @@ namespace Game.UI.Navigation
         }
 
         /// <summary>Every character the map canvases draw (glyph requests).</summary>
-        public const string Charset =
-            " 0123456789,.:+-–−/°%()©ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzĄĆĘŁŃÓŚŹŻąćęłńóśźż·";
+        public const string Charset = NavStreetName.Glyphs + "−©";
     }
 }

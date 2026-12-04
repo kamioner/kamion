@@ -1,4 +1,5 @@
 using UnityEngine;
+using Game.UI.Navigation;
 using P = Game.UI.CabDisplays.DisplayPalette;
 using T = Game.UI.CabDisplays.CabDisplayText;
 
@@ -54,7 +55,7 @@ namespace Game.UI.CabDisplays
 
         public static void RequestGlyphs(DisplayCanvas d)
         {
-            foreach (float s in s_Sizes) d.RequestGlyphs(T.Charset, s);
+            foreach (float s in s_Sizes) d.RequestGlyphs(T.Charset + NavStreetName.ExtraGlyphs, s);
         }
 
         static readonly float[] s_Sizes = { 46f, 44f, 32f, 30f, 26f };
@@ -446,9 +447,9 @@ namespace Game.UI.CabDisplays
         /// <summary>Polish street-name abbreviations as on signs and in navigations (al., gen., rondo names kept).</summary>
         public static string Abbreviate(string name)
         {
-            // Allocates only when an abbreviation applies; names repeat, so cache the result.
+            // Normalize and abbreviate once per distinct source name.
             if (s_AbbrevCache.TryGetValue(name, out var r)) return r;
-            r = name.Replace("Aleja ", "al. ").Replace("Generała ", "gen. ").Replace("Rondo Pamięci ", "Rondo ");
+            r = NavStreetName.Prepare(name);
             s_AbbrevCache[name] = r;
             return r;
         }

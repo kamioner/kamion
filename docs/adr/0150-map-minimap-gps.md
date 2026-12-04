@@ -102,3 +102,15 @@ Odświeżenie `turn_restrictions.json` zapisuje opcjonalne `parking_aisle_ways` 
 - KRTG v3 dopisuje za sekcją pasów `u32` liczby wpisów oraz dla każdego wpisu `u8 kind, u16 length, length × u32 directedEdge` w little endian. `kind=0` oznacza zakaz, `kind=1` nakaz. Skierowany indeks to `2 * indeks krawędzi + kierunek` (0 w przód, 1 wstecz). Minimalna długość to trzy krawędzie. Generator emituje v3, gdy zmapował przynajmniej jedną sekwencję. Czytniki akceptują v1–v3.
 - A* pamięta najdłuższy sufiks dotychczasowej trasy będący prefiksem reguły. Rozważa też jego krótsze pasujące sufiksy. `no_*` blokuje dokończenie sekwencji. `only_*` dopuszcza wyłącznie zapisane kontynuacje od pierwszej krawędzi. Nakazy z tym samym prefiksem mogą podać alternatywne kontynuacje. Nakazy z różnych pasujących prefiksów obowiązują równocześnie. Bufory A* i ścieżki są rezerwowane przy tworzeniu planera.
 - Start planu od bieżącej pozycji zna tylko skierowaną krawędź startową. Wjazd na `via` sprzed rozpoczęcia planu oraz historia poprzedniego kafla nie są dostępne. Wskaźniki osiągalności pozostają topologiczne i nie uwzględniają zakazów skrętu.
+
+## Pisownia nazw ulic w interfejsie (B-193)
+
+Mapa, minimapa i ekran nawigacji w kabinie zamawiają wspólny repertuar znaków dla nazw ulic. Dotychczasowy cache
+skrótów w `NavLayout.Abbreviate` przygotowuje etykietę jednokrotnie przy pierwszym użyciu danej nazwy. Najpierw
+składa zapis do NFC, potem stosuje skróty. Biały znak spoza repertuaru zamienia w spację, a inny nieobsługiwany
+punkt kodowy w `?`. Surowe nazwy i indeksy w KNAV oraz KRTG zachowują zapis źródłowy.
+
+Test .NET odczytuje tablice nazw z obu formatów i sprawdza próbki NFC/NFD wraz z nietypową interpunkcją. W 81 KNAV
+i 81 KRTG z gałęzi zadania cztery nazwy zawierały łącznie trzy znaki spoza poprzednich zestawów atlasu. Wszystkie
+861 różnych nazw zachowuje znaki po normalizacji i zastosowaniu istniejących skrótów. Atlas Unity pozostaje
+`UNVERIFIED` do obejrzenia w High clear i overcast po publikacji buildu #12.
