@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Potwierdzono brak czterech gałęzi w historii i brak B-234–B-253 w tabeli głównej. Scalono codex-docs-merge2-s25. Dla B-227 zachowano odbiór kolektora, a dla B-228 odbiór procedury własnego logu. ODBIOR-12 i instrukcja zostały połączone przez Git.
 - Następny krok. git merge --no-ff --no-commit codex-b219-s25
+
+## codex-docs-merge3-s25 · B-219
+
+- Zachowano oba aktualne wpisy B-219 i §2.5 z diagnostyką sterowania po remapie.
+- Następny krok. git merge --no-ff --no-commit codex-b222-s25

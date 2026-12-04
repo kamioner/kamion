@@ -244,6 +244,18 @@ Podczas jazdy ten sam panel otworzysz przez **Panel → Ustawienia → Przypisan
 - Na stronie **Pad** możesz zmienić **Martwą strefę gałki**, **Krzywą gałki (1 = liniowa)** i **Skręt przy prędkości**. Na stronie **Klawiatura** znajdziesz **Szybkość skrętu** i **Skręt przy prędkości**.
 - Przypisania i czułość zapisują się od razu w pliku `input_bindings.json` w folderze danych gry (sekcja 5).
 
+#### Ciężarówka nie rusza po dodaniu gazu
+
+Sprawdź sygnały w poniższej kolejności. Jeśli występuje kilka naraz, po wykonaniu działania przejdź do następnego wiersza.
+
+| Objaw | Sygnał w grze | Działanie |
+|---|---|---|
+| Gaz i polecenia jazdy nie działają, a klawisze lub przyciski obsługują panel. | Na ekranie są otwarte ustawienia lub przypisania. | Puść gaz i zamknij wszystkie otwarte panele przyciskiem **Zamknij**. Po powrocie do jazdy ponów polecenie. |
+| Gaz nie napędza zestawu mimo zamknięcia paneli. | Wskaźnik wybieraka na desce pokazuje **N**. | Na postoju przytrzymaj hamulec roboczy. Użyj aktualnego przypisania **Jazda (D)** i sprawdź, czy wybierak pokazuje **D**. |
+| Zestaw stoi mimo wybrania **D** i próby ruszenia. | Czerwone **P** świeci lub miga. HUD może pokazać **POSTOJOWY** lub **ZWOLNIJ POSTOJOWY**. | Na postoju przytrzymaj hamulec roboczy i raz użyj aktualnego przypisania **Hamulec postojowy**. Gdy **P** zniknie i droga jest wolna, zwolnij hamulec roboczy i łagodnie dodaj gazu. |
+
+Po zmianie sterowania sprawdź odpowiedni wiersz w **Przypisania i czułość…** na stronie **Klawiatura** lub **Pad**. Użyj widocznego przypisania. **—** oznacza wolne pole. Jeśli w wierszu jest drugi klawisz, możesz go użyć. Jeśli wszystkie pola akcji na tej stronie są puste, nadaj przypisanie lub użyj przypisanej akcji na drugim urządzeniu. Potem zamknij panele i wróć do jazdy.
+
 ### 2.6 Kierownica, pedały i dźwignia zmiany biegów w układzie H
 
 - Gra rozpoznaje urządzenie po identyfikatorze USB lub nazwie. Dostępne są profile dla modeli Logitech G29, G920, G923, Thrustmaster T300, T150,
