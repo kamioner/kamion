@@ -12,11 +12,17 @@ MIN_SAMPLES = 7  # WORKING_VALUE
 MAX_GAP_S = 3  # WORKING_VALUE
 THRESHOLD_MIB = 64  # WORKING_VALUE
 METRICS = ("private_mb", "gpu_dedicated_mb")
+LAB_PHASES = ("enter_s", "lab_ready_s", "return_s")
 
 
-def read_csv(path):
+def read_csv(path, measurement_fields=()):
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        return list(csv.DictReader(stream))
+        reader = csv.DictReader(stream)
+        header = reader.fieldnames or []
+        for field in measurement_fields:
+            if header.count(field) > 1:
+                raise ValueError(f"{path}: powielony nagłówek CSV {field!r}")
+        return list(reader)
 
 
 def number(raw):
@@ -30,13 +36,12 @@ def boot_times(events):
     if [row["cycle"] for row in events] != ["0", "1", "2", "3"]:
         raise ValueError("oczekiwano bazy Boot i trzech kolejnych powrotów")
     first, *cycles = events
-    phase_keys = ("enter_s", "lab_ready_s", "return_s")
-    if any(first[key] for key in phase_keys):
+    if any(first[key] for key in LAB_PHASES):
         raise ValueError("wiersz bazy Boot może zawierać tylko boot_ready_s")
     boots = [number(first["boot_ready_s"])]
     for row in cycles:
         enter, lab_ready, leave, boot = (
-            number(row[key]) for key in (*phase_keys, "boot_ready_s")
+            number(row[key]) for key in (*LAB_PHASES, "boot_ready_s")
         )
         if not boots[-1] + WINDOW_END_S < enter < lab_ready < leave < boot:
             raise ValueError(f"niepełne okno Boot lub błędna kolejność faz cyklu {row['cycle']}")
@@ -69,8 +74,10 @@ def classify(levels):
 
 
 def analyze(process_csv, events_csv):
-    boots = boot_times(read_csv(events_csv))
-    samples = [(number(row["t_s"]), row) for row in read_csv(process_csv)]
+    boots = boot_times(read_csv(events_csv, ("cycle", *LAB_PHASES, "boot_ready_s")))
+    samples = [
+        (number(row["t_s"]), row) for row in read_csv(process_csv, ("t_s", *METRICS))
+    ]
     if any(right[0] <= left[0] for left, right in zip(samples, samples[1:])):
         raise ValueError("czas próbek procesu musi ściśle rosnąć")
     return {
