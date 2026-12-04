@@ -2119,3 +2119,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - CLI wymaga niepustej tablicy `routes`. Pusta lista: kod 2, `passed=false`, `golden.error` opisuje warunek. Brak listy i plik 0 B dają błąd wzorca. Zestawy z 1 i 36 trasami przechodzą bez rozbieżności, próba czasu i GC nadal działa.
 - `RunnerReportTests` 7/7. Następny krok. `dotnet test -c Release tools/nav-runner/NavRunner.sln` i zestawienie dowodów w WYNIKI.md.
+
+## codex-b282-s25 · odbiór .NET i dowody
+
+- Pełny nav-runner 152/152. Porównano pięć przypadków CLI na identycznych SHA-256 grafu i wejść, obejrzano `przed.png` i `po.png` z odczytem JSON.
+- Następny krok po bramkach GIS. `git diff --check f6acd79f1` i publikacja dowodów w `artifacts/codex-b282-s25`.
