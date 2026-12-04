@@ -2236,3 +2236,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-review-main-s25 — raport końcowy
 - P1 ZIP poprawiony w dwóch commitach. Końcowy pytest 384/384 w UTF-8, raport obejmuje otwarte P2/P3, logi i PNG przed/po. Unity, świeże kadry i próba na buildzie #12 do odbioru lidera.
 - Następny krok lidera po publikacji: `uv run --no-project python scripts/package-windows.py '<katalog buildu #12>' --dry-run`. Raport: `artifacts/codex-review-main-s25/WYNIKI.md`.
+
+### codex-b322-s25 — rozpoznanie
+- B-322 jest otwarte. Wcześniejszy odbiór sprawdza poprawne zestawy 68 i 81 oraz podmienioną migawkę. Paker wciąż nie porównuje par KNAV/KRTG z listą scen z logu.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k b322` po dodaniu prób regresji.
