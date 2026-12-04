@@ -9,7 +9,7 @@ filter when ffmpeg is on PATH, and prints the gain that puts the segment on the 
 new_gain_db = current_db + (target - measured_integrated); the true peak after the change is
 measured_true_peak + (new - current) and must stay <= the ceiling (-1 dBTP), otherwise the script refuses (exit 2):
 the fix would then be a limiter or a mix change, not a bus gain. Exit 0 = within +-tolerance already, 1 = change needed
-(the new value is printed), 2 = the change would break the true-peak ceiling or the gain range.
+(the new value is printed), 2 = invalid arguments or the change would break the true-peak ceiling or the gain range.
 """
 from __future__ import annotations
 
@@ -28,13 +28,13 @@ import pc_capture
 GAIN_RANGE_DB = (-12.0, 12.0)  # CabinLoudness.MinGainDb / MaxGainDb
 
 
-def ffmpeg_ebur128(wav: Path, t0: float, t1: float) -> dict | None:
-    """Integrated loudness / true peak of [t0, t1] by ffmpeg ebur128 (independent implementation), or None."""
+def ffmpeg_ebur128(wav: Path, first: int, stop: int) -> dict | None:
+    """Integrated loudness / true peak of frames [first, stop) by ffmpeg ebur128, or None."""
     exe = shutil.which("ffmpeg")
     if exe is None:
         return None
-    cmd = [exe, "-hide_banner", "-nostats", "-ss", f"{t0:.3f}", "-t", f"{t1 - t0:.3f}", "-i", str(wav),
-           "-af", "ebur128=peak=true:framelog=quiet", "-f", "null", "-"]
+    cmd = [exe, "-hide_banner", "-nostats", "-i", str(wav), "-af",
+           f"atrim=start_sample={first}:end_sample={stop},ebur128=peak=true:framelog=quiet", "-f", "null", "-"]
     out = subprocess.run(cmd, capture_output=True, text=True, check=False).stderr
     summary = out[out.rfind("Summary:"):] if "Summary:" in out else out
     i = re.search(r"I:\s+(-?[\d.]+) LUFS", summary)
@@ -65,7 +65,7 @@ def plan(measured_i: float, measured_tp: float, current_db: float, target: float
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("wav", type=Path, nargs="+", help="one or more captures; several = one programme (concatenated)")
-    ap.add_argument("--seg", required=True, help="name:t0:t1 (seconds into each capture) = the calibrated cab drive")
+    ap.add_argument("--seg", required=True, help="name:t0:t1 (seconds, entirely inside each WAV)")
     ap.add_argument("--current-db", type=float, required=True, help="cab bus gain the captures were made with")
     ap.add_argument("--target", type=float, default=-18.0)
     ap.add_argument("--tol", type=float, default=1.0)
@@ -73,23 +73,31 @@ def main() -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--label", default="calib")
     a = ap.parse_args()
-    name, t0, t1 = a.seg.split(":")[0], float(a.seg.split(":")[1]), float(a.seg.split(":")[2])
+    try:
+        segment = pc_capture.parse_segment(a.seg)
+    except ValueError as exc:
+        ap.error(str(exc))
+    name, t0, t1 = segment
     parts, fs = [], None
     for w in a.wav:
         x, r = sf.read(w, always_2d=True, dtype="float64")
+        try:
+            first, stop = pc_capture.segment_frames(segment, w, len(x), r)
+        except ValueError as exc:
+            ap.error(str(exc))
         if fs is not None and r != fs:
             raise SystemExit(f"rate mismatch: {w}")
         fs = r
-        parts.append(x[int(t0 * fs):int(t1 * fs)])
+        parts.append(x[first:stop])
     seg = np.concatenate(parts)
     m = pc_capture.measure(seg, fs)
     if len(a.wav) == 1:
-        ff = ffmpeg_ebur128(a.wav[0], t0, t1)
+        ff = ffmpeg_ebur128(a.wav[0], first, stop)
     else:  # the concatenated programme through ffmpeg too (temp float WAV next to the output)
         tmp = (a.out or Path(".")) / f"{a.label}_concat.wav"
         tmp.parent.mkdir(parents=True, exist_ok=True)
         sf.write(tmp, seg.astype(np.float32), fs, subtype="FLOAT")
-        ff = ffmpeg_ebur128(tmp, 0.0, len(seg) / fs)
+        ff = ffmpeg_ebur128(tmp, 0, len(seg))
         tmp.unlink()
     p = plan(m["lufs_integrated"], m["true_peak_dbtp"], a.current_db, a.target, a.tol, a.ceiling)
     rep = {"files": [str(w) for w in a.wav], "segment": {"name": name, "t0": t0, "t1": t1},

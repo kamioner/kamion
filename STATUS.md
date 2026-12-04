@@ -2210,3 +2210,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-307 nadal występuje w obu narzędziach. Odtworzono błąd dla 4 s WAV i ciche przycinanie okna; przed zmianą zapisano log i spektrogramy.
 - Dalej: git diff -- tools/audio/pc_capture.py tools/audio/lufs_calibrate.py
+
+## 04.12 · codex-b307-s25 · walidacja
+
+- Oba CLI odrzucają okno poza WAV i zakres bez ramek przed pomiarem. FFmpeg otrzymuje te same indeksy co NumPy. Testy audio B-307 i ADR 0313: 27 PASS.
+- Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
