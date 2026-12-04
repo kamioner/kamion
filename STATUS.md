@@ -2362,3 +2362,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+- B-365: kod, historia, HANDOVER i raporty potwierdzają, że B-088 odebrał cienie Low. Odczyt odstępów w GLB nadal wymaga pełnych 32 bajtów dla próby z 28 bajtami.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/rendering/test_thin_shadow_audit.py` po dodaniu próby regresji.
