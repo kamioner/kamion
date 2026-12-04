@@ -1,4 +1,4 @@
-"""B-062: sample the six R46 fields on the straight, parked TRAKT set (Blender).
+"""Sample the six R46 mirror roles on the straight, parked TRAKT set (Blender).
 
 Run from the repo root:
     blender -b --factory-startup --python-exit-code 1 -P tools/blender/truck/mirror_set_audit.py -- --report OUTPUT.json
@@ -7,6 +7,12 @@ Frustum follows MirrorFieldOfVisionTests and the builder's adjustment. Two
 visibility estimates cast rays from the virtual camera and from the reflective
 surface against the three LOD0 FBXs, excluding glazing, colliders and the mirror
 glass itself. The latter follows the approximation in mirror_field.py.
+
+comparison_grid uses the same ground samples and orientation as grid.
+Within the frustum, "." is clear by both methods, "C" only by the camera,
+"A" only from the aperture (glass), and "#" is blocked by both.
+"o" marks samples outside the frustum and a space marks excluded points.
+joint_unoccluded counts the samples clear by both methods.
 """
 import argparse
 from collections import Counter
@@ -28,6 +34,12 @@ ROOT = Path(CF.REPO)
 ART = ROOT / "art-source/truck"
 EXT = ART / "exterior/export"
 N = 41
+VISIBILITY_SYMBOLS = {
+    (True, True): ".",
+    (True, False): "C",
+    (False, True): "A",
+    (False, False): "#",
+}
 
 
 def build_bvh(vehicles):
@@ -114,14 +126,15 @@ def field(view, region, role, side, front, bvh, owners):
     name, x0, x1, y0, y1 = region
     total, projected = 0, 0
     blockers, aperture_blockers = Counter(), Counter()
-    grid = []
+    grid, comparison_grid = [], []
     for j in range(N):
         y = y1 + (y0 - y1) * j / (N - 1)
-        row = ""
+        row, comparison_row = "", ""
         for i in range(N):
             x = x0 + (x1 - x0) * i / (N - 1)
             if role == "MIRROR_Front" and x > side and math.hypot(x - side, y - front) > 2:
                 row += " "
+                comparison_row += " "
                 continue
             total += 1
             ground = Vector((x, y, 0))
@@ -129,15 +142,18 @@ def field(view, region, role, side, front, bvh, owners):
             depth = ray.dot(forward)
             if depth <= near:
                 row += "o"
+                comparison_row += "o"
                 continue
             u, v = ray.dot(right) / (tan_h * depth), ray.dot(up) / (tan_v * depth)
             if abs(u) > 1 or abs(v) > 1:
                 row += "o"
+                comparison_row += "o"
                 continue
             projected += 1
             start = ray * (near / depth)
             _, _, index, _ = bvh.ray_cast(camera + start, ray.normalized(), (ray - start).length - 1e-4)
-            if index is None:
+            camera_clear = index is None
+            if camera_clear:
                 row += "."
             else:
                 blockers[owners[index]] += 1
@@ -147,13 +163,18 @@ def field(view, region, role, side, front, bvh, owners):
             direction = reflected.normalized()
             # Start 20 mm past the glass and stop 10 mm above the target segment end (mirror_field.py).
             _, _, index, _ = bvh.ray_cast(surface + direction * 0.02, direction, reflected.length - 0.03)
-            if index is not None:
+            aperture_clear = index is None
+            if not aperture_clear:
                 aperture_blockers[owners[index]] += 1
+            comparison_row += VISIBILITY_SYMBOLS[camera_clear, aperture_clear]
         grid.append(row)
+        comparison_grid.append(comparison_row)
     return {"region": name, "bounds_m": [x0, x1, y0, y1], "samples": total, "in_frustum": projected,
             "unoccluded": projected - sum(blockers.values()), "blockers": dict(blockers.most_common()), "grid": grid,
             "aperture_unoccluded": projected - sum(aperture_blockers.values()),
-            "aperture_blockers": dict(aperture_blockers.most_common())}
+            "aperture_blockers": dict(aperture_blockers.most_common()),
+            "comparison_grid": comparison_grid,
+            "joint_unoccluded": sum(row.count(".") for row in comparison_grid)}
 
 
 def main():

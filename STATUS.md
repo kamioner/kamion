@@ -2365,3 +2365,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-375: przegląd HANDOVER, rundy 17 i ADR 0175 potwierdził brak lokalizacji rozbieżności. Odtworzono próbkę 2/4 w każdej metodzie i zapisano bazowy audyt TRAKT w Blenderze.
 - Następny krok: `code tools/blender/truck/mirror_set_audit.py` i dodanie mapy zgodności próbek.
+
+- B-375: audyt JSON zapisuje `comparison_grid` oraz `joint_unoccluded` obok dotychczasowych liczników i mapy kamery.
+- Następny krok: `blender -b --factory-startup --python-exit-code 1 -P tools/blender/truck/mirror_set_audit.py -- --report artifacts/codex-b375-s25/trakt-po.json`.
