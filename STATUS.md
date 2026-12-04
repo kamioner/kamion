@@ -2362,3 +2362,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+- B-370: sprawdzono kod, HANDOVER i raporty. Na bazie 67afc2883 brak śladu „po” w A/B nadal daje 1 PNG i kod 0 bez ostrzeżenia. Źródłowy ślad pochodzi z ADR 0312.
+- Następny krok: `git diff -- tools/telemetry/plot_input_feel.py docs/PHYSICS_VALIDATION.md` po wprowadzeniu walidacji wejścia przed renderowaniem.
