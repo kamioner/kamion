@@ -11,6 +11,11 @@ from pathlib import Path
 
 cbs = importlib.import_module("check-build-scenes")
 ROOT = Path(__file__).resolve().parents[1]
+# Required by BUILD-12 even if the build's EditorBuildSettings omitted them.
+STARTUP_SCENES = (
+    "Assets/_Project/Core/Scenes/Boot.unity",
+    "Assets/_Project/World/Scenes/DrivingLab.unity",
+)
 
 
 def tiles(path: str) -> list[str]:
@@ -67,7 +72,7 @@ def main() -> int:
         if not plan["errors"] and args.mode == "scenes":
             log = args.log.read_text(encoding="utf-8-sig", errors="replace") if args.log else None
             result = cbs.check(plan["spec"], ROOT / "game", cbs.pw.REGION_CATALOG, ROOT / "Data/Regions",
-                               require_tiles=True, require_high=True, log_text=log)
+                               require_tiles=True, require_high=True, log_text=log, required_log_scenes=STARTUP_SCENES)
             plan["counts"] = result["counts"]
             plan["errors"].extend(result["failures"])
             if log is not None:

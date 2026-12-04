@@ -26,7 +26,8 @@ Checks (exit 1 when one fails):
   - catalog coverage: every Data/Regions/<id> with route_start.json is in the catalog (failure); a catalog region
     outside d67-full is only a WARNING (no owner rule says d67-full = every region; e.g. dk19-tiles-s23 adds regions
     outside it);
-  - --log: every expected scene that exists on disk is in the "[BUILD] Windows x64 ... scenes=[...]" line.
+  - --log: every composed region scene is in the "[BUILD] Windows x64 ... scenes=[...]" line. Callers may also
+    require particular paths in the log regardless of their presence on disk.
 Standard library only.
 """
 from __future__ import annotations
@@ -119,7 +120,7 @@ def log_scenes(log_text: str) -> list[str]:
 
 
 def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_tiles: bool, require_high: bool,
-          with_high: bool = True, log_text: str | None = None) -> dict:
+          with_high: bool = True, log_text: str | None = None, *, required_log_scenes: tuple[str, ...] = ()) -> dict:
     cat = json.loads(catalog.read_text(encoding="utf-8-sig"))
     errors: list[str] = []
     regions = pw.resolve_regions(cat, spec, errors)
@@ -145,7 +146,7 @@ def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_ti
               "counts": {k: sum(1 for r in rows if r[k]["exists"]) for k in ("low", "lowTile", "high", "highTile")}}
     if log_text is not None:
         built = log_scenes(log_text)
-        missing_in_log = [s for s in expected if s not in built]
+        missing_in_log = [s for s in (*required_log_scenes, *expected) if s not in built]
         result["log"] = {"scenes": len(built), "missingInLog": missing_in_log,
                          "regionsInLog": pb.regions_from_log(log_text), "tileRegionsInLog": pb.tile_regions_from_log(log_text)}
         failures += [f"log: expected scene not in the build: {s}" for s in missing_in_log]

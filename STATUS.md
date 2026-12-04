@@ -2244,3 +2244,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba przed zmianą: 2/8 zaliczone (komplet 274 i 326 scen). Każdy z sześciu logów z brakami scen startowych błędnie zwrócił 0 przy komplecie scen regionalnych.
 - Następny krok: `git diff -- scripts/build12-scope.py scripts/check-build-scenes.py` po dodaniu wymaganych ścieżek do porównania logu.
+
+- Walidacja `--mode scenes --log` wymaga pełnych ścieżek obu scen. Próby po zmianie 8/8 PASS, w tym 6 odmów z kodem 1 i ścieżkami braków na stderr.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
