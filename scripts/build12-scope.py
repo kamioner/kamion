@@ -79,6 +79,11 @@ def check_route(path: Path) -> None:
     limits = route.get("maxspeed_kmh")
     if not isinstance(limits, list):
         raise ValueError("maxspeed_kmh: oczekiwano listy ograniczeń")
+    # Pusta lista oznacza brak limitów. Każda niepusta lista odpowiada punktom 1:1.
+    if limits and len(limits) != len(points):
+        raise ValueError(
+            f"niezgodna liczba limitów i punktów: maxspeed_kmh={len(limits)}, points_en={len(points)}"
+        )
     for index, value in enumerate(limits):
         if value is not None and not finite_number(value):
             raise ValueError(f"maxspeed_kmh[{index}]: oczekiwano skończonej liczby lub null")
