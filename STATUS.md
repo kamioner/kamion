@@ -2124,3 +2124,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - CLI na 36 trasach potwierdził 0 → 1 rozbieżności dla G01 man[0] poza tolerancją, kod 0 → 2. Kontrole kanoniczna i +1° przechodzą. Obejrzano oba PNG z logów.
 - xUnit 149/149 z `DOTNET_TieredCompilation=0`. Dwie próby domyślne wykazały błędy w różnych istniejących testach GC. Następny krok po zakończeniu pytest. `Get-Content artifacts/codex-b281-s25/gis.log -Tail 10`.
+
+## codex-b281-s25 · przekazanie
+
+- Odbiór offline zaliczony. Domyślna powtórka xUnit 149/149, GIS 77/77. Raport i dowody skopiowane do artifacts/codex-b281-s25, skróty kopii zweryfikowane.
+- Następny krok dla lidera po publikacji #12 i integracji. `dotnet run -c Release --project tools/nav-runner/Runner -- --report raport-b281-build12.json`. Kafle do odświeżenia: brak.
