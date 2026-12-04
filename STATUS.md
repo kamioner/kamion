@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-265 otwarte. Poprawki Bokin i Osowca zmieniły wygląd podstaw, a generator nadal pobiera trzy próbki z jednej stacji i eksportuje jeden uproszczony obrys kolizji na podporę.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_beam_bridge_dw678.py` po wdrożeniu osadzenia i regresji.
+
+## codex-b265-s25 · generator i regresje
+
+- Osadzono korpusy, skrzydła, stopy i grodzice według ich obrysu. Podstawy High, Low i kolizji mają wspólne rzędne. Pięć zestawów pytest: 83/83.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b265-s25/audyt.py C:/Users/matma/Documents/Claude/kamion/artifacts`.
