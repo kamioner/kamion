@@ -295,6 +295,60 @@ def test_liftoff_chirp_follows_the_boost_time_constant():
 
 
 # --------------------------------------------------------------------------- telemetry
+@pytest.mark.parametrize("name,start,end,count", [
+    ("1_ruszanie_40t", 0.01, 27.00, 2700),
+    ("2_biegi_pusty", 0.01, 25.00, 2500),
+    ("3_zjazd_hamulce_dlugotrwale", 0.01, 26.00, 2600),
+    ("4_postoj_pneumatyka", 32.00, 60.00, 2801),
+])
+def test_committed_telemetry_window(name, start, end, count):
+    frames = tel.load(name)
+    offset = tel.scene(name).window[0]
+    assert len(frames) == count
+    assert (frames.t[0] + offset, frames.t[-1] + offset) == pytest.approx((start, end))
+
+
+@pytest.mark.parametrize("rows,actual", [
+    (slice(0, 101), "actual [0.01, 1.01] s"),
+    (slice(1, None), "actual [0.02, 27] s"),
+    (slice(0, 1), "actual [0.01, 0.01] s"),
+    (slice(0, 0), "actual empty"),
+    (None, "actual empty"),
+])
+def test_rejects_incomplete_telemetry_before_mixing(tmp_path, monkeypatch, rows, actual):
+    sc = tel.SCENES[0]
+    filename = f"{sc.scenario.replace('@', '_')}.csv"
+    header, *samples = (tel.TELE_DIR / filename).read_text(encoding="utf-8").splitlines()
+    contents = "\n".join([header, *samples[rows]]) + "\n" if rows is not None else ""
+    (tmp_path / filename).write_text(contents, encoding="utf-8")
+    monkeypatch.setattr(tel, "TELE_DIR", tmp_path)
+
+    with pytest.raises(ValueError) as error:
+        ab.render_scene(None, sc.name, "ext")
+
+    assert sc.scenario in str(error.value)
+    assert "expected [0.01, 27] s" in str(error.value)
+    assert actual in str(error.value)
+
+
+def test_cli_checks_all_scenes_before_bank_synthesis(tmp_path, monkeypatch):
+    for source in tel.TELE_DIR.glob("*.csv"):
+        (tmp_path / source.name).write_bytes(source.read_bytes())
+    sc = tel.SCENES[-1]
+    path = tmp_path / f"{sc.scenario.replace('@', '_')}.csv"
+    rows = path.read_text(encoding="utf-8").splitlines()
+    path.write_text("\n".join(rows[:3200]) + "\n", encoding="utf-8")
+    monkeypatch.setattr(tel, "TELE_DIR", tmp_path)
+    monkeypatch.setattr("sys.argv", ["render_ab0232.py", "--rebuild"])
+
+    def unexpected_bank_synthesis(*args):
+        pytest.fail("Bank synthesis started before all telemetry windows were checked")
+
+    monkeypatch.setattr(ab, "ensure_bank", unexpected_bank_synthesis)
+    with pytest.raises(ValueError, match=r"expected \[32, 60\] s, actual empty"):
+        ab.main()
+
+
 @pytest.mark.parametrize("scene", [s.name for s in tel.SCENES])
 def test_telemetry_is_physical(scene):
     f = tel.load(scene)

@@ -198,7 +198,12 @@ class Frames:
 
 def read_csv(scenario: str) -> dict[str, np.ndarray]:
     path = TELE_DIR / f"{scenario.replace('@', '_')}.csv"
-    data = np.genfromtxt(path, delimiter=",", names=True)
+    with path.open(encoding="utf-8") as source:
+        next(source, None)  # header
+        if not any(line.strip() for line in source):
+            return {column: np.empty(0) for column in COLUMNS}
+        source.seek(0)
+        data = np.genfromtxt(source, delimiter=",", names=True, ndmin=1)
     return {n: np.asarray(data[n], dtype=float) for n in data.dtype.names}
 
 
@@ -214,8 +219,16 @@ def retarder_available_torque(shaft_rpm):
 def load(name: str) -> Frames:
     sc = scene(name)
     c = read_csv(sc.scenario)
-    m = (c["t"] >= sc.window[0] - 1e-9) & (c["t"] < sc.window[1] + DT - 1e-9)
+    start, end = sc.window
+    tolerance = 1e-9
+    m = (c["t"] >= start - tolerance) & (c["t"] < end + DT - tolerance)
     c = {k: v[m] for k, v in c.items()}
+    t = c["t"]
+    # The runner records its first sample after the first physics step.
+    expected_start = max(start, DT)
+    if not t.size or not np.allclose((t[0], t[-1]), (expected_start, end), rtol=0, atol=tolerance):
+        actual = f"[{t[0]:.12g}, {t[-1]:.12g}] s" if t.size else "empty"
+        raise ValueError(f"{sc.scenario}: expected [{expected_start:.12g}, {end:.12g}] s, actual {actual}")
     rpm = c["rpm"]
     amt = c["amt_state"].astype(int)
     eb_extra = np.maximum(pp.engine_brake_extra(rpm), 1.0)
@@ -224,7 +237,7 @@ def load(name: str) -> Frames:
     shaft = pp.shaft_rpm(speed)
     fill = np.clip(c["retarder_torque"] / np.maximum(retarder_available_torque(shaft), 1.0), 0.0, 1.0)
     return Frames(
-        t=c["t"] - sc.window[0],
+        t=t - start,
         rpm=rpm,
         load=pp.load_from_torque(rpm, c["engine_torque"], c["engine_brake_torque"]),
         throttle=np.clip(c["throttle_eff"], 0.0, 1.0),
