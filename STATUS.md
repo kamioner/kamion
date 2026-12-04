@@ -2572,3 +2572,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-420–B-423, czterema kryteriami odbioru offline i proponowanym wierszem do ODBIOR-12. W obu katalogach potwierdzono zgodność 11 plików dowodowych. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r25-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b422-s25 — odtworzenie
+- Baza `9a04ec2fd`. Raport rundy 25, HANDOVER i wcześniejsze B-372/B-404 potwierdzają zakres. Agregator G3 nadal kluczuje zrzuty według samej nazwy. Na bazie 5/5 nowych przypadków nie spełnia odbioru.
+- Następny krok: zmienić klucz na ścieżkę względną i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b422-s25/test-after tests/gate3`.
