@@ -2220,3 +2220,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Diagnostyka zachowuje granice okna przy przekroczeniu końca WAV o ułamek ramki. Dodano ten przypadek dla obu CLI.
 - Dalej: Get-Content artifacts/codex-b307-s25/po/cli.log
+
+## 04.12 · codex-b307-s25 · przekazanie
+
+- 29 testów audio i 77 bramek GIS PASS. Sprawdzono rzeczywiste kody obu CLI, brak produktów po odrzuceniu, kompletne okno oraz program z dwóch WAV. Obejrzano PNG przed i po. Raport: artifacts/codex-b307-s25/WYNIKI.md.
+- Dalej dla lidera po publikacji #12: git merge --no-ff codex-b307-s25
