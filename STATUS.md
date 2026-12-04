@@ -2547,3 +2547,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b417-s25 — audyt
 - Baza `77389938e`. Raport rundy 24, HANDOVER i ADR 0111 potwierdzają otwarte B-417. `build_report` sprawdza duplikaty po kopiowaniu lub usuwaniu plansz przez `collect_run`.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py -k 'collision or distinct_runs'`.
+
+- Regresja na kodzie bazowym: 6/6 wariantów kolizji nie spełnia odbioru, a kontrola dwóch różnych ID przechodzi. Próby obejmują kopiowanie i usunięcie planszy w High clear i overcast, również przy kolizji wielkości liter na Windows.
+- Następny krok: przenieść kontrolę ID przed publikację i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.

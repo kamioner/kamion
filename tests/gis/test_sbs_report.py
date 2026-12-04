@@ -1,5 +1,6 @@
 """Report regression checks: matched cohorts, pixel-bound reviews and offline HTML."""
 import copy
+from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
@@ -259,6 +260,64 @@ def test_report_lists_attribution_blockers_and_exports_only_complete_sheets(tmp_
 ])
 def test_attribution_issues(ref, count, expected):
     assert report.attribution_issues(ref, count) == expected
+
+
+@pytest.mark.parametrize(('first_name', 'second_name'), [
+    ('sbs-proba', 'sbs-proba'),
+    ('sbs-proba a', 'sbs-proba-a'),
+    ('sbs-proba', 'sbs-Proba'),
+])
+@pytest.mark.parametrize('has_attribution', [True, False])
+def test_run_id_collision_keeps_existing_publication(tmp_path, first_name, second_name, has_attribution):
+    states = ('High-clear', 'High-overcast')
+    first = fixture_run(tmp_path / 'first', name=first_name, states=states)
+    second = fixture_run(tmp_path / 'second', name=second_name, states=states)
+    for state in states:
+        (second / 'sheets' / state / 'sbs-test.png').write_bytes(b'different-image')
+    if not has_attribution:
+        (second / 'inputs/sbs_references.json').unlink()
+
+    review = tmp_path / 'review.json'
+    review.write_text('{"gate_result":"FAIL"}', encoding='utf-8')
+    out = tmp_path / 'out'
+    report.build_report([first], out, review)
+
+    def published_hashes():
+        return {path.relative_to(out): sha256(path.read_bytes()).hexdigest()
+                for path in out.rglob('*') if path.is_file()}
+
+    before = published_hashes()
+    assert len(before) == 4
+    with pytest.raises(ValueError, match='duplicate report run IDs') as error:
+        report.build_report([first, second], out, review)
+    assert published_hashes() == before
+    assert str(first) in str(error.value)
+    assert str(second) in str(error.value)
+
+
+def test_distinct_runs_publish_sheets_with_matching_provenance(tmp_path):
+    first = fixture_run(tmp_path / 'first', name='sbs-run one')
+    second = fixture_run(tmp_path / 'second', name='sbs-run-two',
+                         captured_at='2026-11-12T22:00:00Z')
+    for source, author in ((first, 'First author'), (second, 'Second author')):
+        snapshot = source / 'inputs/sbs_references.json'
+        references = report.read(snapshot)
+        references['references'][0]['author'] = author
+        snapshot.write_text(json.dumps(references), encoding='utf-8')
+        (source / 'sheets/Low-clear/sbs-test.png').write_bytes(author.encode())
+
+    review = tmp_path / 'review.json'
+    review.write_text('{"gate_result":"FAIL"}', encoding='utf-8')
+    out = tmp_path / 'out'
+    data = report.build_report([second, first], out, review)
+
+    assert len(list(out.rglob('*.png'))) == 2
+    assert [run['id'] for run in data['runs']] == ['sbs-run-one', 'sbs-run-two']
+    for run, author in zip(data['runs'], ('First author', 'Second author')):
+        row = run['states']['Low-clear']['pairs'][0]
+        assert row['author'] == author
+        assert row['image'] == f"frames/{run['id']}/Low-clear/sbs-test.png"
+        assert (out / row['image']).read_bytes() == author.encode()
 
 
 def test_changed_render_does_not_inherit_old_recognition(tmp_path):
