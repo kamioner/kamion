@@ -2842,3 +2842,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zweryfikowano eksport nazwy kamery w kodzie i użyto g3b_eye_s1482 dla nowych PNG. Polecenia PowerShell w WYNIKI.md przechodzą parsowanie, a kopia raportu ponownie przeszła kontrolę sum i odsyłaczy.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r35-s25/WYNIKI.md'`.
+
+### codex-b453-s25 — audyt
+- Sprawdzono instrukcje, ADR 0103, raporty i HANDOVER. B-453 pozostaje otwarte: brak R16 włącza ścieżkę NaN. Runda 35 zmierzyła 93 tokeny NaN w segmencie i 60 w kamerach; oba pliki powstają z kodem 0.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py`.
