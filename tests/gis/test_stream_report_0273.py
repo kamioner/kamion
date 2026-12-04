@@ -250,3 +250,43 @@ def test_memory_csv_missing_counters_or_valid_zero(tmp_path, contents, peak, rej
     assert result["rejected_private_samples"] == 0
     assert result["peak_working_set_mb"] == peak
     assert result["rejected_working_set_samples"] == rejected
+
+
+@pytest.mark.parametrize(("rows", "valid", "rejected", "exit_code"), [
+    ("1,16\n2,NaN\n3,invalid\n4,-1\n", 1, 3, 0),
+    ("1,NaN\n2,invalid\n3,-1\n", 0, 3, 1),
+    ("", 0, 0, 1),
+    ("1,Inf\n2,-Inf\n3,0\n4,\n5\n", 0, 5, 1),
+    ("1,16\n", 1, 0, 0),
+])
+def test_frame_sample_gate_and_json(tmp_path, capsys, rows, valid, rejected, exit_code):
+    log = tmp_path / "player.log"
+    log.write_text("\n".join(LOG.splitlines()[:4]), encoding="utf-8")
+    frames = tmp_path / "frametimes.csv"
+    frames.write_text("frame,frame_ms\n" + rows, encoding="utf-8")
+    args = ["--log", str(log), "--frames", str(frames)]
+
+    def reject_non_json_constant(token):
+        pytest.fail(f"non-JSON constant: {token}")
+
+    assert sr.main(args + ["--gate", "--json"]) == exit_code
+    result = json.loads(capsys.readouterr().out, parse_constant=reject_non_json_constant)
+    stats = result["frames"]
+    assert stats["frames"] == valid
+    assert stats["rejected_frames"] == rejected
+    assert stats["over_threshold"] == 0
+    assert [stats[key] for key in ("p50", "p95", "p99", "max")] == [16.0 if valid else None] * 4
+    assert result["gate_failures"] == ([] if valid else ["frametimes CSV has no valid frame samples"])
+
+    assert sr.main(args) == 0
+    report = capsys.readouterr().out
+    assert f"{valid} valid, {rejected} rejected" in report
+    assert ("p50 16.0" in report) == bool(valid)
+    assert ("GATE    FAIL: frametimes CSV has no valid frame samples" in report) == (valid == 0)
+
+
+def test_non_finite_frame_threshold_is_invalid(capsys):
+    with pytest.raises(SystemExit) as error:
+        sr.main(["--log", "unused.log", "--threshold-ms", "NaN", "--json"])
+    assert error.value.code == 2
+    assert "--threshold-ms must be finite" in capsys.readouterr().err
