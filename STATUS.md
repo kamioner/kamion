@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównano GUGiK 2019/2024 i NMPT. Przy północnym narożniku boiska w zapisanych instancjach są tylko dwa krzewy. Dodano pięć pozycji opartych na maksimach koron (8,2–10,4 m) przy dojeździe OSM 344253267. Doprecyzowano opis porównania v3.4.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_greenery_b010.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b234-s25 · plan i testy GIS
+
+- Pytest 80/80. Plan pokazuje dojazd, DW675, DK8 i ekrany BDOT osobno. Oględziny PNG przed i po potwierdzają pas zieleni za bieżnią i brak ekranu BDOT przy bloku. Pięć nowych kotwic w chunku 3_5, minimum 12,79 m od obrysu jezdni.
+- Następny krok. `blender -b --python-exit-code 1 --python artifacts/codex-b234-s25/render.py`.
