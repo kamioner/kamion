@@ -2299,3 +2299,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-340 · parser rozlicza próbki skończone i nieujemne osobno dla obu kolumn. Obie kolejności dają 200 MB i kod 1. Brak poprawnej próbki working set daje null i kod 1; kontrola 80 MB daje 0. Testy parsera i CLI: 14/14.
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- B-340 · odbiór offline PASS. 91/91 pytest (14 parsera i CLI + 77 budżetowych). Obejrzano PNG przed/po. WYNIKI.md i dowody skopiowane do artifacts/codex-b340-s25 w katalogu głównym. Kafle do odświeżenia: żadne.
+- Następny krok dla lidera po publikacji #12: git merge --no-ff codex-b340-s25
