@@ -81,7 +81,7 @@ namespace NavRunner.Tests
             var doc = Read(golden);
             var expected = doc["routes"][0];
             if (!useRecordedCost)
-                expected["costS"] = 9999;
+                expected["costS"] = 9999d;
             string input = Path.Combine(directory, "cost.json");
             string output = Path.Combine(directory, "report.json");
             File.WriteAllText(input, doc.ToJsonString());

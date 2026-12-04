@@ -2216,3 +2216,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - CLI i xUnit sprawdzają koszt przy progu 1,1 s. Raport podaje koszt oczekiwany, próg i wynik. Dodano regresje mutacji, granicy, błędnych wartości oraz ponownego zapisu wzorca.
 - Następny krok: `dotnet test tools/nav-runner -c Release`, następnie powtórzyć próby CLI na zapisanym KRTG i uruchomić cztery bramki GIS.
+
+## codex-b299-s25 · korekta regresji
+
+- Pierwszy xUnit 164/165: test odczytywał wstawioną liczbę całkowitą z `JsonValue<int>` jako `double`. Mutacja korzysta teraz z literału `double`.
+- Następny krok: `dotnet test tools/nav-runner -c Release` i porównanie raportów CLI przed/po.
