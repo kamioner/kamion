@@ -2381,3 +2381,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-hud-p3-s25','C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25' -Filter WYNIKI.md
 - Krok 4. Obejrzano cztery archiwalne plansze przed/po oraz wykres B-376. Raport z TOP-20, proponowanym wierszem ODBIOR-12, logami i obrazami przekazano do wspólnego artifacts/codex-backlog-r18-s25/. Zweryfikowano 20 unikalnych plików i zgodność kopii. Uruchomienia Unity i redo: 0.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 9294618e4..codex-backlog-r18-s25
+
+## 2026-12-04 · codex-b379-s25
+- Krok 1. Sprawdzono HANDOVER, raporty i ADR 0177. B-379 otwarte. W sondzie pierwsze `prev` = 55 zamiast 12 ms, ostatnie `next` = 55 ms z tej samej klatki. Jedna klatka w zapisie daje exit 1.
+- Następny krok po poprawce. `pwsh -NoProfile -File artifacts/codex-b379-s25/proba.ps1`
