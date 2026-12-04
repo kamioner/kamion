@@ -156,3 +156,16 @@ Granice D-42/D-43 reguły są ESTIMATED — lider przy world3 ogląda je na kame
 - Zwykłe zestawy A–D sprawdzają po przesunięciach projekcję tarcz wraz z pochyleniem. Różnicę 2,20 m mierzymy między dolną krawędzią a najwyższym punktem siatki chodnika w projekcji. Słupek rośnie o to samo przesunięcie co zestaw. Bufor 1 mm pokrywa milimetrowy zapis instancji.
 - F-10 i F-10-ls na własnych podporach sprawdzają 2,20 m nad powierzchnią chodnika i co najmniej 2,00 m nad powierzchnią poza chodnikiem. Dla tej drugiej podstawy używamy siatki drogi i pobocza oraz próbek widocznego terenu. Zwiększenie wysokości bryły kwantyzujemy w górę do centymetra, zgodnie z kluczem prototypu. Reguła dotyczy F-10. Tab. 1.11 zawiera odrębne wysokości dla F-11 i F-14. [Dz.U. 2022 poz. 2377, tab. 1.11 oraz przypisy 1 i 6](https://eli.gov.pl/api/acts/DU/2022/2377/text/O/D20222377.pdf#page=2)
 - Próbki regresyjne w tests/gis/fixtures/b027 zawierają trójkąty z istniejącego eksportu High. Próbka DK65 używa lokalizacji słupka B-33 z kafla dk65-01 jako podstawy technicznej dla F-10. Położenie rzeczywistego F-10 poza zabudową pozostaje UNVERIFIED. Potwierdzone miejsca odbioru to kafel bialystok-industrial-c, w tym chunki 1_4 oraz 6_6.
+
+## B-239 · pierwszeństwo na wlocie
+
+`highway=stop` i `highway=give_way` przypisujemy do pojedynczego wlotu według surowej osi drogi. Punkt musi pasować do
+jednego łańcucha, z odległością od osi do 1 m i stacją od 0,5 do 25 m od początku ramienia (WORKING_VALUE). Dla węzłów z
+`direction=forward/backward` sprawdzamy kierunek OSM także po odwróceniu łańcucha lub normalizacji `oneway=-1`.
+Na krótkim łańcuchu kierunek pozwala wybrać jeden koniec. Punkty bez rozpoznanego wlotu pozostają do weryfikacji.
+Brak przypisania zachowuje dotychczasowe reguły klas dróg.
+
+Znak i malowanie korzystają z jednego przypisania B-20/P-12 albo A-7/P-13. Sygnalizacja i wloty rond zachowują
+własne reguły. Eksport używa istniejących prototypów i materiałów. Czterowlotowa próba offline jest w
+`tests/gis/test_priority_b239.py`. Wyniki lokalnego audytu C/Dojlid oraz plan odbioru są w
+`artifacts/codex-b239-s25/WYNIKI.md`.

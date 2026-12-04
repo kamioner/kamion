@@ -3,7 +3,7 @@
 import numpy as np
 
 from roads import markings, network
-from roads.junctions import build_junctions
+from roads.junctions import Arm, Junction, _assign_priority, build_junctions
 from roads.meshing import MeshBuf
 from streetscape import furniture
 
@@ -78,8 +78,8 @@ def test_stop_follows_osm_direction_on_a_normalized_oneway():
     assert signs["north"] == "A-7" and paint["north"] == {"P-13"}
 
 
-def test_stop_at_shared_node_or_facing_away_does_not_spread():
-    for stop in (dict(CONTROLS[0], n=0), dict(CONTROLS[0], direction="backward")):
+def test_unanchored_or_outbound_stop_does_not_spread():
+    for stop in (dict(CONTROLS[0], n=0), dict(CONTROLS[0], e=2.5), dict(CONTROLS[0], direction="backward")):
         _, junction, pl, buf = four_arms([stop, CONTROLS[1]])
         signs, paint = results(pl, buf)
         assert list(junction.priority.values()) == [("A-7", 12)]
@@ -92,3 +92,20 @@ def test_signals_override_mapped_priority_controls():
     assert not junction.priority
     assert all(sign is None for sign in signs.values())
     assert all(codes == {"P-14"} for codes in paint.values())
+
+
+def test_short_chain_uses_direction_to_choose_its_junction_end():
+    graph = {
+        "nodes": [{"id": "a", "x": 0, "y": 0}, {"id": "b", "x": 20, "y": 0}],
+        "edges": [{"id": "short", "from": "a", "to": "b", "geometry": [(0, 0), (20, 0)],
+                   "attrs": {"highway": {"v": "tertiary"}, "oneway": {"v": "no"}}}],
+    }
+    net = network.load(graph, ORIGIN)
+    chain = net.chains[0]
+    west = Junction("west", ["a"], [Arm(chain, "a", "a")])
+    east = Junction("east", ["b"], [Arm(chain, "b", "b")])
+    stop = dict(CONTROLS[0], e=15, n=0)
+    _assign_priority(net, [west, east], [dict(stop, direction=None)])
+    assert not west.priority and not east.priority
+    _assign_priority(net, [west, east], [stop])
+    assert not west.priority and east.priority == {(chain.id, "b"): ("B-20", 11)}

@@ -17,6 +17,7 @@ import math
 from dataclasses import dataclass, field
 
 import numpy as np
+from shapely.geometry import LineString, Point
 
 from . import standards as S
 from .geom import cumlen, polyline_intersections, polygon_area
@@ -118,8 +119,7 @@ class Junction:
 RANK = {"A": 0, "S": 1, "GP": 2, "G": 3, "Z": 4, "L": 5, "D": 6}
 PRIORITY_CODES = {"highway=stop": "B-20", "highway=give_way": "A-7"}
 PRIORITY_ARM_M = 25.0       # WORKING_VALUE: reuse the old radius as a maximum station on an approach
-PRIORITY_MATCH_M = 1.0      # WORKING_VALUE: lateral allowance and minimum separation between candidate matches
-PRIORITY_SEARCH_M = 35.0    # WORKING_VALUE: allow lateral offset when searching around the arm start
+PRIORITY_MATCH_M = 1.0      # WORKING_VALUE: max distance from source axis
 
 
 def approach_sign(j, arm, cls, ranks):
@@ -135,6 +135,17 @@ def approach_sign(j, arm, cls, ranks):
     return None
 
 
+def _priority_inbound(net, arm, s, direction):
+    if arm.inbound_dirn() < 0:
+        return False
+    if direction in ("forward", "backward"):
+        _, _, edge, chain_reversed = next(span for span in arm.chain.raw_spans if span[1] >= s - 1e-6)
+        osm_reversed = net.sections[edge].osm_reversed
+        inbound_is_osm_forward = (arm.end == "b") != (chain_reversed != osm_reversed)
+        return (direction == "forward") == inbound_is_osm_forward
+    return direction in (None, "both")
+
+
 def _assign_priority(net, juncs, ctx_points):
     """Give each OSM node at most one arm, based on geometry before checking inbound travel."""
     points = {p["osm_node"]: p for p in (ctx_points or []) if p["kind"] in PRIORITY_CODES}
@@ -145,31 +156,36 @@ def _assign_priority(net, juncs, ctx_points):
     arms = [(j, arm) for j in juncs for arm in j.arms]
     if not points or not arms:
         return
-    starts = np.array([arm.chain.line.point(arm.s(0)) for _, arm in arms])
+    starts = np.array([arm.chain.raw[0 if arm.end == "a" else -1] for _, arm in arms])
+    axes = {}
     for osm_id, point in sorted(points.items()):
         q = np.array([point["e"], point["n"]])
+        pos = Point(q)
         candidates = []
         # The junction centroid can be far from an individual arm's start in a merged cluster.
-        for i in np.flatnonzero(np.linalg.norm(starts - q, axis=1) <= PRIORITY_SEARCH_M):
+        for i in np.flatnonzero(np.linalg.norm(starts - q, axis=1) <= PRIORITY_ARM_M + PRIORITY_MATCH_M):
             j, arm = arms[i]
-            s, lat = arm.chain.line.project(q)
-            d = s if arm.end == "a" else arm.L - s
-            if 0.5 <= d <= PRIORITY_ARM_M and abs(lat) <= arm.chain.hw_at(s) + PRIORITY_MATCH_M:
-                candidates.append((abs(lat), j, arm, s))
-        candidates.sort(key=lambda hit: hit[0])
-        if not candidates or (len(candidates) > 1 and candidates[1][0] - candidates[0][0] < PRIORITY_MATCH_M):
-            continue
-        _, j, arm, s = candidates[0]
-        if j.signalized or j.roundabout or arm.inbound_dirn() < 0:
-            continue
-        direction = point.get("direction")
-        if direction in ("forward", "backward"):
-            sec = arm.chain.section(s, net.sec_list)
-            chain_reversed = dict(arm.chain.edges)[sec.edge_id]
-            inbound_is_osm_forward = (arm.end == "b") != (chain_reversed != sec.osm_reversed)
-            if (direction == "forward") != inbound_is_osm_forward:
+            c = arm.chain
+            # A highway=stop/give_way node is on the mapped way. Prefer its raw axis over the final
+            # centreline, which can move during fork alignment or because of an authored offset.
+            if c.id not in axes:
+                axes[c.id] = LineString(c.raw)
+            axis = axes[c.id]
+            lateral = axis.distance(pos)
+            if lateral > PRIORITY_MATCH_M:
                 continue
-        elif direction not in (None, "both"):
+            s = axis.project(pos)
+            d = s if arm.end == "a" else axis.length - s
+            if 0.5 <= d <= PRIORITY_ARM_M:
+                candidates.append((j, arm, s))
+        if len({arm.chain.id for _, arm, _ in candidates}) != 1:
+            continue
+        # A short chain can approach two junctions. Its travel direction must identify a single end.
+        inbound = [(j, arm) for j, arm, s in candidates if _priority_inbound(net, arm, s, point.get("direction"))]
+        if len(inbound) != 1:
+            continue
+        j, arm = inbound[0]
+        if j.signalized or j.roundabout:
             continue
         code = PRIORITY_CODES[point["kind"]]
         if arm.key not in j.priority or code == "B-20":

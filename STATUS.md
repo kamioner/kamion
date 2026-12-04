@@ -2023,3 +2023,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Po poprawce B-20/P-12 na południu, A-7/P-13 na północy, D-1 na osi wschód–zachód. Cztery próby B-239 zaliczone. Obejrzano oba PNG z rzeczywistych poligonów linii i pozycji słupków.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b239-s25/audyt.py`.
+
+## codex-b239-s25 · kontrola osi źródłowej
+
+- Porównanie z PBF ujawniło, że węzeł 5711599623 mógł trafić na sąsiednią drogę. Dopasowanie korzysta z surowej osi, a na krótkim łańcuchu kierunek wybiera jego koniec. Próby B-239 5/5.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b239-s25/audyt.py` i sprawdzenie pakietu GIS.
