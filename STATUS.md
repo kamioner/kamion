@@ -2524,3 +2524,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Walidator zwraca kod 1, `pass: false` i pole `error` przy 0 badanych wierzchołków. Blender 4.2.16 potwierdził 4/4 prób po zmianie.
 - Następny krok. Sprawdzić wynik `Get-Content artifacts/codex-b414-s25/pytest-gis.log`, obejrzeć plansze dowodowe i opublikować WYNIKI.md.
+
+- Krok 4. GIS 77/77 w 59,75 s. Obejrzano trzy PNG. WYNIKI.md i dowody opublikowano, 16/16 kopii sprawdzono przez SHA-256. Świeże kadry Unity UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline 9d694f010..codex-b414-s25`, a po integracji wykonać komendy odbioru z `artifacts/codex-b414-s25/WYNIKI.md`.
