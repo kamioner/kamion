@@ -127,7 +127,9 @@ def check_glb_header(path: Path) -> None:
         if not isinstance(document, dict):
             raise ValueError("oczekiwano obiektu JSON w GLB")
 
-        offset = stream.tell()
+        json_end = stream.tell()
+        offset = json_end
+        bin_size = None
         while offset < size:
             header = stream.read(min(GLB_SECTION_HEADER.size, size - offset))
             if len(header) != GLB_SECTION_HEADER.size:
@@ -139,7 +141,29 @@ def check_glb_header(path: Path) -> None:
                     f"sekcja GLB {section_type!r} (bajt {offset}): "
                     f"zadeklarowano {section_size} B, dostępne {available} B"
                 )
+            # GLB umieszcza sekcję BIN bezpośrednio po JSON-ie.
+            if offset == json_end and section_type == b"BIN\x00":
+                bin_size = section_size
             offset = stream.seek(section_size, 1)
+
+        buffers = document.get("buffers")
+        if not isinstance(buffers, list) or not buffers:
+            return
+        first_buffer = buffers[0]
+        if not isinstance(first_buffer, dict) or "uri" in first_buffer:
+            return
+        byte_length = first_buffer.get("byteLength")
+        if type(byte_length) is not int or byte_length <= 0:
+            raise ValueError(
+                f"buffers[0].byteLength={byte_length!r}: oczekiwano dodatniej liczby całkowitej"
+            )
+        if bin_size is None:
+            raise ValueError(f"buffers[0].byteLength={byte_length} B: brak sekcji BIN po JSON")
+        if not byte_length <= bin_size <= byte_length + 3:
+            raise ValueError(
+                f"buffers[0].byteLength={byte_length} B, BIN={bin_size} B "
+                "(dopuszczalne wyrównanie BIN: 0–3 B)"
+            )
 
 
 def reimport_errors(region_ids: list[str]) -> list[str]:
