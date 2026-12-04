@@ -2225,3 +2225,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GIS 77/77. Kompilacja CLI przeszła przegląd argumentów: 81 oczekiwanych odmów i jeden poprawny przebieg. Logi `gis.log` i `cli.log`.
 - Następny krok: zestawić wyniki z `dotnet-przed.log` i `dotnet-po.log` na PNG i sprawdzić raport przed przekazaniem liderowi.
+
+## codex-b295-s25 · przekazanie
+
+- B-295 PASS offline. Obejrzano PNG przed/po i zweryfikowano kopię raportu oraz sześciu plików dowodowych w katalogu lidera. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git log --reverse --oneline 027bf9722..codex-b295-s25`. Odbiór i proponowany wiersz statusu są w `artifacts/codex-b295-s25/WYNIKI.md`.
