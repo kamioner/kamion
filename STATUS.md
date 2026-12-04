@@ -2446,3 +2446,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. CLI sprawdza osiem pól pomiaru przed zbudowaniem słowników wierszy. Każdy z trzech odtworzonych duplikatów zwraca 2 z nazwą pliku i pola. Jednoznaczne CSV i dane B-355 zachowały kody oraz tabele.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Weryfikacja offline: pcperf 159/159, bramki budżetowe GIS 77/77, audio 258/258 przez skrypt rundy 16, tools/perf 92/92 z jego katalogu.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b406-s25/rysuj.py`, obejrzeć PNG i opublikować WYNIKI.md.
