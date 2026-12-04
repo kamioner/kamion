@@ -2220,3 +2220,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano próby braku `a_lat` i `t`, duplikatu po każdej stronie, zachowania wzorca przy odmowie zapisu i zapisu poprawnego śladu z inną kolejnością kolumn.
 - Następny krok: dotnet test tools/physics-runner -c Release
+
+- SDK .NET 10 wskazał metodę odwracającą tablicę w miejscu. Test wskazuje teraz jawnie `Enumerable.Reverse`.
+- Następny krok: dotnet test tools/physics-runner -c Release

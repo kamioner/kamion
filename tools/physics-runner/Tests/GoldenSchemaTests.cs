@@ -53,7 +53,7 @@ namespace PhysicsRunner.Tests
         [Fact]
         public void CompleteTrace_RoundTripsWithReorderedColumnsAndExtraTelemetry()
         {
-            WriteTrace(FreshPath, Golden.Columns.Reverse().Append("extra"), 10);
+            WriteTrace(FreshPath, Enumerable.Reverse(Golden.Columns).Append("extra"), 10);
 
             Golden.Write(Id, FreshPath, directory.FullName);
             Assert.Equal(string.Join(",", Golden.Columns), File.ReadLines(GoldenPath).First());
