@@ -2069,3 +2069,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG raportu przed i po dla High-clear i High-overcast oraz wykaz rewizji i trendy. W próbce z konfliktem liczba porównanych par spadła z 14 do 8, a w obu stanach High opublikowano 1 z 3 plansz. Powtórny pytest SBS po korekcie HTML: 49/49.
 - Dla lidera po publikacji #12. `git log --first-parent --oneline c6d5e5f1e..codex-sbs-merge-s25`. Dowody i komendy odbioru są w `artifacts/codex-sbs-merge-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+
+## codex-b260-s25 · rozpoznanie
+
+- Aktualne `lod_grid` filtruje maskę i rzędne osobno w kaflach. Raporty rundy 12 i HANDOVER nie wskazują wdrożenia B-260.
+- Wspólny profil musi uwzględnić obie strony i wysokości po korektach lokalnych, także po cięciu tunelu. Próba i plan będą zapisywane poza zasobami świata.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_terrain_seam_b260.py` po wprowadzeniu kontraktu szwu.
