@@ -2826,3 +2826,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: Get-Content artifacts/codex-b451-s25/wejscie-po.json
 - Krok 4. Obejrzano plansze przed i po oraz archiwalne kadry High clear i overcast. Raport i dowody skopiowano do artifacts/codex-b451-s25 w katalogu głównym. Świeże rendery są po stronie lidera po publikacji #12. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-b451-s25
+- Krok 5. Sprawdzono kontrakt `-Gate3` i oba ID w katalogu kamer. W raporcie podano ścieżkę JSON i opcję `-Pc`.
+- Następny krok dla lidera po publikacji #12: pwsh scripts/visual-qa.ps1 -Scene WorldC -Tier High -Pc -BuildTarget Win64 -Lighting clear -Gate3 Data/Regions/bialystok-industrial-c/gate3_cameras.json -Cameras g3a_eye_s0362,g3a_rondo_bie_approach -Mask ':hedge_' -OutputDir artifacts/codex-b451-qa/clear
