@@ -2271,3 +2271,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony. G3 14/14 na zweryfikowanym eksporcie, −0,45 m środkiem pasa i +0,50 m szerokim torem. Narzędzia 400/400, końcowe PC 127/127, GIS 77/77. Raport i obejrzane PNG skopiowano do wspólnego katalogu dowodów.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline ac4bb7c1b..codex-mainp2-fix-s25
+
+### codex-dist-merge-s25 — rozpoznanie
+- Stan przed integracją `8c49522bb`. Żadna z pięciu gałęzi nie jest przodkiem HEAD. Raporty źródłowe potwierdzają oddzielne odbiory offline.
+- Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tests/scripts tools/pcperf/tests
