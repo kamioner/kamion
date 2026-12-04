@@ -2139,3 +2139,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przygotowano izolowane wejścia porównania wzorców .NET oraz prób GPS, przechwytu audio i pakowania. Wykluczono B-170–B-173 po porównaniu źródeł i raportów odbioru.
 - Następny krok `dotnet build tools/nav-runner/Runner -c Release`, `dotnet run --project artifacts/codex-backlog-r14-s25/proba-fizyki -c Release` oraz `wgpy.cmd artifacts/codex-backlog-r14-s25/proby.py`.
+
+## codex-backlog-r14-s25 · wyniki prób
+
+- Odtworzono 20 przypadków dla B-294–B-313. Fizyczne wzorce przepuściły 4 mutacje, nawigacja 4. GPS opublikował 1 z 3 oczekiwanych klipów przy exit 1. Obejrzano po dwa archiwalne kadry High clear i High overcast.
+- Następny krok `Get-Content artifacts/codex-backlog-r14-s25/pytest-gis.log,artifacts/codex-backlog-r14-s25/pytest-dist.log -Tail 10`, kontrola tabel i publikacja WYNIKI.md.
