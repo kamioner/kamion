@@ -180,8 +180,17 @@ def test_capture_hashes_bind_the_actual_render_pixels(tmp_path,monkeypatch):
         'cameras_sha256':digest(tmp_path/'sbs_cameras.json'),
         'references_sha256':digest(tmp_path/'sbs_references.json'),
         'render_sha256':{'sbs-test':digest(render)}})
+    sbs.write(tmp_path/'sbs_photometry.json', {'annotations': [{
+        'camera': 'sbs-test', 'comparison_sha256': digest(photo), 'render_sha256': digest(render),
+        'reference_lighting': 'overcast', 'reviewed': True, 'review_note': 'Fixture',
+        'masks': {side: {'sky': [], 'asphalt': []} for side in ('photo', 'render')},
+    }]})
     sbs.compose(renders,tmp_path/'out')
-    assert sbs.read(tmp_path/'out/metrics.json')['provenance_status']=='RECORDED'
+    metrics = sbs.read(tmp_path/'out/metrics.json')
+    assert metrics['provenance_status']=='RECORDED'
+    pair, = metrics['pairs']
+    assert pair['photometry']['status'] == 'INSUFFICIENT_SAMPLE_PIXELS'
+    assert pair['photometry']['use'] is pair['photometric_use'] is False
     Image.new('RGB',(40,30),'white').save(render)
     with pytest.raises(ValueError,match='render hash/provenance mismatch'):
         sbs.compose(renders,tmp_path/'out')

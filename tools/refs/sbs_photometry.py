@@ -7,6 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 DEFINITION = 'srgb-luma-v2-width1280-gradient640'
+MIN_SAMPLE_PIXELS = 32
 
 
 def digest_json(value):
@@ -85,7 +86,7 @@ def image_measurements(im,horizon,authored_masks=None):
         'sky_samples':sky_stats,'asphalt_samples':asphalt_stats,'mask_method':method}
 
 
-def paired_photometry(annotations,ref,render_sha,lighting):
+def _paired_annotation(annotations,ref,render_sha,lighting):
     candidates=[a for a in annotations if a.get('camera')==ref['camera']]
     result={'status':'STALE' if candidates else 'UNANNOTATED','use':False,'masks':None,'mask_signature':None}
     photo_sha=ref.get('comparison_sha256')
@@ -104,7 +105,27 @@ def paired_photometry(annotations,ref,render_sha,lighting):
     if not record.get('review_note'):return {**result,'status':'MISSING_REVIEW_NOTE'}
     if lighting not in ('clear','overcast','lowsun','dusk') or record.get('reference_lighting')!=lighting:
         return {**result,'status':'LIGHTING_MISMATCH'}
-    return {**result,'status':'REVIEWED_SAMPLES','use':True}
+    return {**result,'status':None}
+
+
+def paired_photometry(annotations, ref, render_sha, lighting, *, photo, render):
+    """Measure both panels and qualify reviewed masks using their measured coverage."""
+    annotation = _paired_annotation(annotations, ref, render_sha, lighting)
+    masks = annotation['masks'] or ref.get('authored_overrides', {}).get('masks', {})
+    horizon = ref['horizon_y_fraction']
+    panels = {
+        'photo': image_measurements(photo, horizon, masks.get('photo')),
+        'render': image_measurements(render, horizon, masks.get('render')),
+    }
+    if annotation['status'] is None:
+        enough_pixels = all(
+            panel[sample]['pixels'] >= MIN_SAMPLE_PIXELS
+            for panel in panels.values()
+            for sample in ('sky_samples', 'asphalt_samples')
+        )
+        annotation['status'] = 'REVIEWED_SAMPLES' if enough_pixels else 'INSUFFICIENT_SAMPLE_PIXELS'
+        annotation['use'] = enough_pixels
+    return annotation, panels
 
 
 def camera_signature(camera):
