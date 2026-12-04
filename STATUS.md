@@ -2399,3 +2399,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sondy Python i PowerShell odtworzyły 7 luk. Wyniki w proby-python.log i proby-powershell.log. Cztery bramki budżetowe GIS uruchomione na pierwszym planie.
 - Następny krok: Get-Item artifacts/codex-backlog-r19-s25/high-clear.png,artifacts/codex-backlog-r19-s25/high-overcast.png
+
+- Krok 4. GIS 77/77 w 74,48 s. Obejrzano dwie archiwalne plansze B-359 High clear i overcast. Sprawdzono ID B-396–B-402, siedem unikalnych plików zleceń i zgodność SHA-256 ośmiu dowodów po skopiowaniu do głównego artifacts/codex-backlog-r19-s25/. Odbiór Unity #12 UNVERIFIED, kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline c930a33e3..codex-backlog-r19-s25
