@@ -780,8 +780,11 @@ namespace Game.World.Import
             var fineGrid = g.Find(fineNode) ?? throw new InvalidDataException($"{ch.Id}: {fineNode} missing");
             var sharedEdges = fineGrid.Extras?.Get("shared_terrain_edges") is object flags
                 ? (WorldMeshBake.TerrainEdges)(int)Num(flags) : WorldMeshBake.TerrainEdges.None;
+            // LOD0 has four sub-grids. Each GLB primitive starts with its regular grid, before skirts and verges.
+            int gridSide = Mathf.RoundToInt(r.ChunkSize / spacing) / (spacing == 1f ? 2 : 1) + 1;
             var band = WorldMeshBake.TerrainBand($"{ch.Id}_terrain_band",
-                Merge(fineGrid, sharedEdges != WorldMeshBake.TerrainEdges.None), spacing, ch.Min, ch.Max, 8,
+                Merge(fineGrid, sharedEdges == WorldMeshBake.TerrainEdges.None ? 0 : gridSide * gridSide),
+                spacing, ch.Min, ch.Max, 8,
                 tier == "High" ? TerrainBandM : TerrainBandLowM, out float fine, tier == "High" ? 1 : 0, sharedEdges);
             if (tier == "High") ch.FineFractionHigh = fine; else ch.FineFractionLow = fine;
             Add("terrain_band", band, terrainMat);
@@ -833,20 +836,25 @@ namespace Game.World.Import
             }
         }
 
-        static GlbReader.Primitive Merge(GlbReader.MeshNode node, bool normals = false)
+        static GlbReader.Primitive Merge(GlbReader.MeshNode node, int gridVertices = 0)
         {
-            if (node.Primitives.Count == 1) return node.Primitives[0];
+            if (node.Primitives.Count == 1 && gridVertices == 0) return node.Primitives[0];
             var pos = new List<Vector3>();
             var col = new List<Color32>();
-            var nrm = normals ? new List<Vector3>() : null;
+            var nrm = gridVertices > 0 ? new Vector3[node.Primitives.Sum(p => p.Positions.Length)] : null;
             foreach (var p in node.Primitives)
             {
+                if (nrm != null)
+                {
+                    if (p.Normals == null || p.Normals.Length < gridVertices)
+                        throw new InvalidDataException($"{node.Name}: terrain seam grid normals missing");
+                    Array.Copy(p.Normals, 0, nrm, pos.Count, gridVertices);
+                }
                 pos.AddRange(p.Positions);
-                if (normals) nrm.AddRange(p.Normals ?? throw new InvalidDataException($"{node.Name}: terrain seam normals missing"));
                 if (p.Colors != null) col.AddRange(p.Colors);
                 else for (int i = 0; i < p.Positions.Length; i++) col.Add(new Color32(255, 0, 0, 0));
             }
-            return new GlbReader.Primitive { Positions = pos.ToArray(), Normals = nrm?.ToArray(),
+            return new GlbReader.Primitive { Positions = pos.ToArray(), Normals = nrm,
                 Colors = col.ToArray(), Indices = Array.Empty<int>() };
         }
 

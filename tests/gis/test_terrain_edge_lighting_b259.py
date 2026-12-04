@@ -1,5 +1,5 @@
-import struct
 import json
+import struct
 
 import numpy as np
 import pytest
@@ -20,7 +20,7 @@ def _read_edge(tile, side, lod, compact=False):
     doc, off = json.loads(data[20:20 + length]), 28 + length
     step = chunks.LODS[lod]
     cells = (chunks.SUB_M if lod == 0 else SIZE) // step
-    axis, coordinate = {"east": (0, 0), "west": (0, 0), "north": (2, 0), "south": (2, 0)}[side]
+    axis = 0 if side in ("east", "west") else 2
     along = 2 if axis == 0 else 0
     vertices, normals, segments = {}, {}, set()
     for primitive in doc["meshes"][0]["primitives"]:
@@ -36,16 +36,16 @@ def _read_edge(tile, side, lod, compact=False):
         else:
             normal = acc(doc, data, off, attrs["NORMAL"])
         top = (cells + 1)**2
-        on_edge = set(np.flatnonzero(positions[:top, axis] == coordinate))
+        on_edge = set(np.flatnonzero(positions[:top, axis] == 0))
         for i in on_edge:
             k = positions[i, along]
             if k in normals:
                 np.testing.assert_array_equal(normals[k], normal[i])
             normals[k] = normal[i]
             vertices[k] = positions[i]
-        for face in acc(doc, data, off, primitive["indices"]).reshape(-1, 3):
-            if face.max() >= top:
-                continue
+        faces = acc(doc, data, off, primitive["indices"]).reshape(-1, 3)
+        edge_faces = (positions[faces, axis] == 0).sum(axis=1) == 2
+        for face in faces[edge_faces & (faces.max(axis=1) < top)]:
             edge = [positions[i, along] for i in face if i in on_edge]
             if len(edge) == 2:
                 segments.add(tuple(sorted(edge)))
@@ -121,3 +121,23 @@ def test_corner_and_stale_plan():
         edge_lighting.profiles(plan, "nw", tiles["nw"])
     assert edge_lighting.chunk_mask({"north": 1, "west": 1}, 0, 0, 8) == 9
     assert edge_lighting.chunk_mask({"north": 1, "west": 1}, 6, 6, 8) == 0
+
+
+def test_smooth_quadratic_uses_two_sided_gradient():
+    row, col = np.indices((17, 17), dtype=float)
+    def ground(e):
+        return 100 + 0.125 * row + 0.25 * e + 0.125 * e**2
+
+    left, right = ground(col - 16), ground(col)
+    tiles = {
+        "left": edge_lighting.snapshot((-16, 0, 0, 16), left),
+        "right": edge_lighting.snapshot((0, 0, 16, 16), right),
+    }
+    plan = edge_lighting.make_plan(tiles)
+    a = edge_lighting.profiles(plan, "left", tiles["left"])["east"]
+    b = edge_lighting.profiles(plan, "right", tiles["right"])["west"]
+    expected = np.array([-.25, .125, 1])
+    expected /= np.linalg.norm(expected)
+    np.testing.assert_array_equal(a, b)
+    np.testing.assert_allclose(a, np.broadcast_to(expected, a.shape))
+    assert not np.allclose(chunks.normals(left, 1)[:, -1], chunks.normals(right, 1)[:, 0])

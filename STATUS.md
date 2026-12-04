@@ -2079,3 +2079,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano plan normalnych dla wspólnej krawędzi i rozróżnienie autorskiego załomu. Importer zachowuje profil na oznaczonych brzegach `TerrainBand`. Sprawdzono składnię CLI przez `--help`.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_terrain_edge_lighting_b259.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-b259-s25 · pętla offline
+
+- Pytest zakończył pierwszy przebieg wynikiem 112 PASS. Na obejrzanych planszach clear i overcast syntetyczny szew zmienił się z 45° na 0°, a próbka z załomem zachowała 45°. Odczyt archiwalnych GLB pilota dla 1 m dał maksymalnie 36,28° przed i 0° po symulacji.
+- Doprecyzowano źródło normalnych w imporcie do regularnych wierzchołków przed spódnicami i pasami trawy. Kompilacja WorldMeshBake, GlbReader i MiniJson przez Roslyn z referencjami Unity 6000.3.28f1 zakończyła się kodem 0.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_terrain_edge_lighting_b259.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_dk65_seams_0214.py`

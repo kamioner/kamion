@@ -248,11 +248,12 @@ namespace Game.World.Import
                 int gx = Mathf.RoundToInt(fx), gz = Mathf.RoundToInt(fz);
                 if (gx < 0 || gz < 0 || gx >= nx || gz >= nz || Mathf.Abs(fx - gx) > 0.01f || Mathf.Abs(fz - gz) > 0.01f) continue;
                 int k = gz * nx + gx;
+                if (seamNormals != null && Shared(gx, gz) && grid.Normals[i] != Vector3.zero)
+                    seamNormals[k] = grid.Normals[i];
                 if (pp[i].y > H[k])
                 {
                     H[k] = pp[i].y;
                     C[k] = grid.Colors != null ? grid.Colors[i] : new Color32(255, 0, 0, 0);
-                    if (seamNormals != null && Shared(gx, gz)) seamNormals[k] = grid.Normals[i];
                 }
             }
             for (int i = 0; i < H.Length; i++)
@@ -317,8 +318,8 @@ namespace Game.World.Import
                 int xa = Mathf.Max(0, x - step), xb = Mathf.Min(nx - 1, x + step), za = Mathf.Max(0, z - step), zb = Mathf.Min(nz - 1, z + step);
                 float dx = (A[z * nx + xb] - A[z * nx + xa]) / ((xb - xa) * s), dz = (A[zb * nx + x] - A[za * nx + x]) / ((zb - za) * s);
                 // The other tile uses the same profile. A local derivative would restore the lighting seam.
-                nrm.Add(seamNormals != null && seamNormals.TryGetValue(k, out var shared)
-                    ? shared.normalized : new Vector3(-dx, 1f, -dz).normalized);
+                nrm.Add(seamNormals != null && Shared(x, z)
+                    ? seamNormals[k].normalized : new Vector3(-dx, 1f, -dz).normalized);
                 col.Add(C[k]);
                 return map[k];
             }
