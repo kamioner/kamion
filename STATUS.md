@@ -2116,3 +2116,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: dotnet test tools/physics-runner -c Release
 - Krok 5. Sprawdzono dalszych klientów CLI według git grep i ADR 0232. Cztery śledzone scenariusze zbierania danych do odsłuchu A/B deklarują diagnosticOnly. xUnit 366/366.
 - Następny krok: dotnet run -c Release --project tools/physics-runner/Runner -- --scenarios tools/audio/scenarios0232 --no-multi --out artifacts/codex-b277-s25/audio-0232
+- Krok 6. 166 przebiegów / 1045 kontroli przed i po, bez różnic w wierszach metryk. Końcowy przegląd zachował kolejność zapisu summary.md przed wypisaniem końcowego werdyktu.
+- Następny krok: dotnet build -c Release tools/physics-runner/Runner

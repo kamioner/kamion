@@ -211,18 +211,14 @@ namespace PhysicsRunner
                 md.AppendLine($"- cost: {b}");
             }
 
-            string validation = run == 0 ? "No scenario validation performed." :
+            string summary = run == 0 ? "No scenario validation performed." :
                 failed == 0 ? $"ALL {run} SCENARIOS PASSED ({checks} checks)" : $"{failed} OF {run} SCENARIO(S) FAILED";
-            Console.WriteLine(validation);
-            md.AppendLine();
-            md.AppendLine(validation);
             if (diagnostics > 0)
-            {
-                string diagnosticSummary = $"Diagnostic runs: {diagnostics} ({diagnosticFailures} failed).";
-                Console.WriteLine(diagnosticSummary);
-                md.AppendLine(diagnosticSummary);
-            }
+                summary += Environment.NewLine + $"Diagnostic runs: {diagnostics} ({diagnosticFailures} failed).";
+
+            md.AppendLine().AppendLine(summary);
             File.WriteAllText(Path.Combine(outDir, "summary.md"), md.ToString());
+            Console.WriteLine(summary);
             return failed == 0 && diagnosticFailures == 0 ? 0 : 1;
         }
 
