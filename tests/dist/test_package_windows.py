@@ -126,6 +126,34 @@ def test_sha256_sidecar_and_sums(tmp_path):
     assert "UnityPlayer.pdb" in manifest["excluded"]
 
 
+@pytest.mark.parametrize("recorded", [False, True], ids=["legacy-id", "recorded-id"])
+@pytest.mark.parametrize("replacement", [b"y" * 4096, b"short", None],
+                         ids=["same-size", "truncated", "removed"])
+def test_changed_data_after_planning_prevents_publication(tmp_path, monkeypatch, capsys, recorded, replacement):
+    build = make_build(tmp_path)
+    original = build / "Kamion_Data/data.unity3d"
+    if recorded:
+        pw.postbuild.write_build_id(build, pw.postbuild.data_manifest(build), SHA)
+    out = tmp_path / "dist"
+    argv = [str(build), "--out-dir", str(out)]
+    assert pw.main(argv) == 0
+    published = {p.name: p.read_bytes() for p in out.iterdir()}
+    assert len(published) == 3
+    write_package = pw.write_package
+
+    def mutate_then_write(plan, *args):
+        if replacement is None:
+            original.unlink()
+        else:
+            original.write_bytes(replacement)
+        return write_package(plan, *args)
+
+    monkeypatch.setattr(pw, "write_package", mutate_then_write)
+    assert pw.main(argv) == 2
+    assert "Kamion_Data/data.unity3d" in capsys.readouterr().err
+    assert {p.name: p.read_bytes() for p in out.iterdir()} == published
+
+
 def test_reproducible(tmp_path):
     b = make_build(tmp_path)
     a, c = tmp_path / "a", tmp_path / "c"
