@@ -2365,3 +2365,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-364: w bazie 67afc2883 i raportach brak poprawki. Sonda CLI odtworzyła 0/5 trafień z wynikiem PASS i kodem 0; zapisano trzy raporty bazowe.
 - Następny krok: `git diff -- scripts/gate3_evidence.py tests/gate3/test_ground_coverage.py` po wprowadzeniu kontroli pokrycia.
+
+- B-364: brak trafień przy co najmniej jednej próbie instancji daje FAIL i kod CLI 1. Raport pokazuje trafienia i przyczynę odmowy. Dodano 10 przypadków regresyjnych.
+- Offline 123 zaliczone, w tym 77 GIS, 6 pominiętych w zestawie G3 (testy wymagają hosta POSIX).
+- Następny krok: `git diff --check 67afc2883..HEAD` oraz odbiór PNG i publikacja WYNIKI.md w katalogu dowodów.
