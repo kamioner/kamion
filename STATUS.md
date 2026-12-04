@@ -2477,3 +2477,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pytest 86/86 w 67,32 s, w tym 77 testów czterech bramek GIS i 9 testów audytu TRAKT.
 - Następny krok. Wygenerować z `pomiary-przed.json` i `pomiary-po.json` planszę PNG, obejrzeć ją z archiwalnymi kadrami High i opublikować `artifacts/codex-b409-s25/WYNIKI.md`.
+
+- Krok 5. Obejrzano planszę pomiarów przed i po oraz archiwalne PNG High clear/overcast. Opublikowano WYNIKI.md z propozycją odbioru B-409, potwierdzono SHA-256 21 plików i 10 odsyłaczy. Kafle do odświeżenia: 0. Odbiór Unity po #12 pozostaje UNVERIFIED.
+- Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline 3b88f46d9..codex-b409-s25`, potem kontrola `WorldC` High clear/overcast według WYNIKI.md.
