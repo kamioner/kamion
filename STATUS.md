@@ -2350,3 +2350,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16 B-347: włączono codex-b347-s25. Baza integracji: 334/334 w zestawie offline z bramkami GIS.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_region_catalog_0267.py tests/scripts tests/dist`
+
+- r16: potwierdzono kolejność 19 merge commitów i 131/131 testów konfliktowych. Bazowy wgpy nie importuje soundfile; próba audio użyje pakietów z istniejącej pamięci podręcznej uv.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_region_catalog_0267.py tests/scripts tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
