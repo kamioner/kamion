@@ -2069,3 +2069,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano PNG raportu przed i po dla High-clear i High-overcast oraz wykaz rewizji i trendy. W próbce z konfliktem liczba porównanych par spadła z 14 do 8, a w obu stanach High opublikowano 1 z 3 plansz. Powtórny pytest SBS po korekcie HTML: 49/49.
 - Dla lidera po publikacji #12. `git log --first-parent --oneline c6d5e5f1e..codex-sbs-merge-s25`. Dowody i komendy odbioru są w `artifacts/codex-sbs-merge-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
+
+## codex-b261-s25
+- Krok 1. Sprawdzono instrukcje, ADR 0213, HANDOVER i raporty. `Plan._seam_levels` nadal sumuje korekty, a próba rundy 12 daje 14 m przy celu 12 m. Istniejący test obejmuje prosty szew Supraśli.
+- Następny krok: `git diff -- tools/worldgen/streetscape/water.py tests/gis/test_water_0213.py docs/adr/0213-woda-dk65-03.md`
