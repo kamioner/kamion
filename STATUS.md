@@ -2826,3 +2826,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - PCPerf i cztery wymagane bramki GIS: 295/295 PASS w 85,37 s. Porównano sumy obu wyjść dla kompletu i dane 3/3 poprawnych wierszy w próbie z ubytkiem. Obejrzano cztery PNG, w tym plansze przed i po oraz archiwalne High clear/overcast.
 - Następny krok po zakończeniu audio i perfgate: `Get-Content artifacts/codex-b450-s25/kody-testow.txt`, uzupełnić WYNIKI.md i opublikować zweryfikowaną kopię dowodów.
+
+- Opublikowano WYNIKI.md, logi, wejścia i PNG w centralnym katalogu dowodów. Audio 280/280 PASS (1 ostrzeżenie krótkiej próbki), perfgate 111/111 PASS. Zweryfikowano sumy plików i odsyłacze. Kafle 0, Unity 0 uruchomień.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b450-s25/WYNIKI.md'` i przeliczyć kopie jednej serii pomiarowej według instrukcji.
