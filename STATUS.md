@@ -2727,3 +2727,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b441-s25 — obciążenie w oknie przejazdu
 - Przejrzano ADR 0333, HANDOVER, raporty i historię kodu. B-441 pozostaje otwarte: runda 31 przy dwóch czystych skokach wykazała 0/2 → 2/4 zakłóconych/próbkowanych po dodaniu próbek spoza okna.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py -k sysload_window` na kodzie bazowym.
+
+- Regresja CLI na bazie: 12 błędów i 2 poprawne próby kontrolne. Pokryto oba formaty klatek, przesunięcie zegara, próbkę za końcem okna, lukę, powtórzony znacznik i granicę domkniętą.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
