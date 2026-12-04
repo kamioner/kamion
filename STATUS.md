@@ -2075,3 +2075,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Aktualne `lod_grid` filtruje maskę i rzędne osobno w kaflach. Raporty rundy 12 i HANDOVER nie wskazują wdrożenia B-260.
 - Wspólny profil musi uwzględnić obie strony i wysokości po korektach lokalnych, także po cięciu tunelu. Próba i plan będą zapisywane poza zasobami świata.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_terrain_seam_b260.py` po wprowadzeniu kontraktu szwu.
+
+## codex-b260-s25 · generator i regresja
+
+- Dodano zebranie końcowych krawędzi, symetryczny plan i eksport ze wspólnym profilem dla 1/2/4/8 m. Plan sprawdza aktualność próbek i nie podnosi wierzchołków.
+- Pytest zakończył się wynikiem 80 PASS, w tym 77 testów budżetowych i 3 regresje B-260.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b260-s25/proba.py` po dodaniu odczytu archiwalnych GLB.
