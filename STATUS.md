@@ -2830,3 +2830,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r35-s25 — przegląd
 - Sprawdzono instrukcje, raport rundy 34, wcześniejsze kolejki i aktualne pliki. B-449–B-451 są już scalone w bazie tej gałęzi. Do odtworzenia wybrano trzy osobne pliki narzędzi odbiorowych.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r35-s25/proby.py`.
+
+- Odtworzono trzy luki. Streaming zmienia kod 1 na 0 po pominięciu CSV, oba eksporty Gate 3 zawierają 153 tokeny NaN przy braku R16, a kadr przewodów 96 × 1 daje pozorne 100% pokrycia.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tests/scripts/test_wire_gaps.py tests/gis/test_effective_graph_readers.py`.
