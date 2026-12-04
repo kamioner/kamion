@@ -2387,3 +2387,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po poprawce. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_nav_map_simplification.py`
 - Krok 2. Zmieniono miarę Douglas–Peuckera na odległość od odcinka. Przed poprawką 3 z 8 prób regresyjnych nie przeszły, po poprawce 60/60 z próbami grafu i eksportera KNAV.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b382-s25/porownaj.py`
+- Krok 3. Wygenerowano po 81 map KNAV tylko do artifacts i odczytano obie serie przez NavMapData.Parse w .NET. Zmieniło się 22 map, 46 dróg i 10 obrysów. Obejrzano PNG przed/po dla próby 0→20→10 m i zamkniętej drogi nr 50 w C.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
