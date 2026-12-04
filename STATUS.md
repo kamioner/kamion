@@ -2220,3 +2220,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline: GPS 6/6, GIS 77/77. Cztery odmowy zachowują SHA banku, cztery poprawione ponowienia publikują 4/4 wpisów. Obejrzano oba spektrogramy. Bank wydania 100/100 zgodnych SHA w odczycie.
 - Następny krok dla lidera po #12: git log --first-parent --reverse --oneline 027bf9722..codex-b302-s25
 - Dowody i procedura importu Unity: artifacts/codex-b302-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-tools-merge2-s25 · runda 14
+
+- Punkt odniesienia a2d29d219. HANDOVER, raport rundy 14 i historia nie wykazały wcześniejszego scalenia żadnej z 12 wymaganych gałęzi. B-306, B-308 i B-310 mają cli.status exit=0.
+- Następny krok po pomiarze bazowym: git merge --no-ff --no-commit codex-b295-s25
