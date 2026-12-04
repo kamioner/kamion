@@ -1,4 +1,4 @@
-"""Measure the shipped relay WAVs and render gain-only A/B previews for B-166."""
+"""Render gain-only A/B relay previews. Each WAV must fit one flasher half-cycle."""
 from __future__ import annotations
 
 import argparse
@@ -50,8 +50,12 @@ def balance_gains(metrics: list[dict]) -> np.ndarray:
     return gains - max(0.0, predicted_peak - PEAK_LIMIT_DBTP)
 
 
+def half_cycle_samples(rate: int) -> int:
+    return round(rate / (2 * FLASH_HZ))
+
+
 def sequence(pair: list[np.ndarray], rate: int) -> np.ndarray:
-    edge = round(rate / (2 * FLASH_HZ))
+    edge = half_cycle_samples(rate)
     return np.tile(np.concatenate([np.pad(clip, (0, edge - len(clip))) for clip in pair]), 4)
 
 
@@ -76,7 +80,6 @@ def run(output: Path) -> None:
     output = output.resolve()
     if not output.is_relative_to(ROOT / "artifacts"):
         raise ValueError("Expected an output directory under worktree artifacts/")
-    output.mkdir(parents=True, exist_ok=True)
     rows = []
     plots = {}
     for name, (bank, *stems) in PAIRS.items():
@@ -87,6 +90,13 @@ def run(output: Path) -> None:
             raise ValueError(f"{name}: expected mono finite samples at a common rate")
         rate = rates.pop()
         original = [clip for clip, _ in inputs]
+        limit = half_cycle_samples(rate)
+        for path, clip in zip(paths, original):
+            if len(clip) > limit:
+                raise ValueError(
+                    f"{name}: {path.name} has {len(clip)} samples; maximum is {limit} "
+                    f"for one flasher half-cycle at {rate} Hz"
+                )
         before = [measure(clip, rate) for clip in original]
         gains = balance_gains(before)
         # Float WAV keeps the preview gain without an additional PCM16 quantization.
@@ -95,8 +105,6 @@ def run(output: Path) -> None:
         if (abs(after[0]["energy_dbfs2_s_k"] - after[1]["energy_dbfs2_s_k"]) > 0.001
                 or max(row["true_peak_dbtp"] for row in after) > PEAK_LIMIT_DBTP + 0.001):
             raise ValueError(f"{name}: preview B failed energy or true-peak check")
-        ab = np.concatenate([sequence(original, rate), np.zeros(rate), sequence(balanced, rate)])
-        wavfile.write(output / f"{name}-AB.wav", rate, ab.astype(np.float32))
         plots[name] = (rate, (original, balanced))
         for index, (edge, path) in enumerate(zip(("tick", "tock"), paths)):
             for variant, metrics, gain in (("A", before[index], 0.0), ("B", after[index], gains[index])):
@@ -111,6 +119,10 @@ def run(output: Path) -> None:
                     "gain_db": gain,
                     **metrics,
                 })
+    output.mkdir(parents=True, exist_ok=True)
+    for name, (rate, (original, balanced)) in plots.items():
+        ab = np.concatenate([sequence(original, rate), np.zeros(rate), sequence(balanced, rate)])
+        wavfile.write(output / f"{name}-AB.wav", rate, ab.astype(np.float32))
     with (output / "pomiary.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
@@ -122,4 +134,7 @@ def run(output: Path) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    run(parser.parse_args().output)
+    try:
+        run(parser.parse_args().output)
+    except ValueError as exc:
+        parser.exit(2, f"{exc}\n")
