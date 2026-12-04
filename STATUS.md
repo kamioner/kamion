@@ -2299,3 +2299,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 17: sondy odtworzyły 19 przypadków przez wgpy.cmd i jeden w Blenderze. Cztery bramki budżetowe GIS: 77/77. Zapisano propozycje B-356–B-375 w WYNIKI.md w lokalnych dowodach.
 - Następny krok: magick identify artifacts/codex-backlog-r17-s25/high-clear.png artifacts/codex-backlog-r17-s25/high-overcast.png i wizualna kontrola PNG przed publikacją dowodów.
+
+- Runda 17 gotowa offline: B-356–B-375, 20/20 unikalnych plików TOP-20, 77/77 testów GIS. Obejrzano cztery archiwalne klatki High clear/overcast ADR 0341 i syntetyczną planszę przewodów. Zweryfikowano SHA dziewięciu plików dowodów po skopiowaniu do głównego artifacts. Unity i regeneracja: 0. Redo: brak.
+- Następny krok lidera po publikacji #12: git log --first-parent --reverse --oneline 1586800e2..codex-backlog-r17-s25 i przeniesienie tabel z artifacts/codex-backlog-r17-s25/WYNIKI.md. Pierwsze zlecenia: B-372 i B-374.
