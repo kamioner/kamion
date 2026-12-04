@@ -2474,3 +2474,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wrapper sprawdza kod `-Acquire` przed pętlą. Próby offline 4/4. Odmowa kończy się błędem z kodem 7 w diagnozie, bez Start i Release.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie WYNIKI.md i plansze prób.
+
+- Krok 4. Cztery bramki GIS przeszły 77/77 w 65,60 s. Wygenerowano dwie plansze z logów rzeczywistych prób offline.
+- Następny krok. Obejrzeć `artifacts/codex-b410-s25/slot-before.png` i `slot-after.png`, opublikować WYNIKI.md z dowodami i sprawdzić sumy SHA-256 kopii.
