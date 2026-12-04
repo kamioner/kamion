@@ -2028,3 +2028,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównanie z PBF ujawniło, że węzeł 5711599623 mógł trafić na sąsiednią drogę. Dopasowanie korzysta z surowej osi, a na krótkim łańcuchu kierunek wybiera jego koniec. Próby B-239 5/5.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b239-s25/audyt.py` i sprawdzenie pakietu GIS.
+
+## codex-b239-s25 · odbiór i przekazanie
+
+- 178/178 GIS, w tym 77 testów budżetowych. W lokalnym audycie C/Dojlid 20 z 26 węzłów przypisanych z potwierdzoną drogą źródłową, 6 bez rozpoznanego wlotu. Obejrzano PNG przed/po. Dowody i propozycja statusu w artifacts/codex-b239-s25/WYNIKI.md.
+- Następny krok lidera po publikacji #12. `git log --oneline 27b19e610..codex-b239-s25`, potem integracja, slot heavy, odświeżenie bialystok-industrial-c i bialystok-dojlidy oraz odbiór High clear/overcast według raportu.
