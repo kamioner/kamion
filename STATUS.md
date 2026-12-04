@@ -2241,3 +2241,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0271 i 0276 opisują kolektor. W HANDOVER i wcześniejszych raportach brak dowodu zamknięcia B-326. Na bazie d8e750e81 `finally` obejmuje tylko kompresję, a raport rundy 15 potwierdza pozostawienie jednego katalogu z logiem po błędzie kopiowania.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_collect_logs.py -k staging` po dodaniu próby kopiowania i anonimizacji.
+
+- Regresja przed poprawką: PowerShell 5.1 i 7 zostawiają po 1 katalogu po błędzie kopiowania i anonimizacji (4/4 prób). Dwa przebiegi poprawne tworzą czytelny ZIP z zamaskowanymi nazwami.
+- Następny krok: objąć `try` od utworzenia katalogu do kompresji w `scripts/collect-logs.ps1`, następnie `git diff --check`.
