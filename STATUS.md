@@ -2298,3 +2298,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono raport rundy 16, HANDOVER i raporty zadań. `compare_surfaces` dobiera wzorzec z tego samego katalogu według perspektywy, lecz przy braku wzorca pomija wynik. B-347 pozostaje otwarte.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_clip_audit.py')` (odtworzenie i test regresji).
+- Krok 2. Dodano cztery próby CSV na PCM16. Na wersji wyjściowej wszystkie cztery odtworzyły brak kolumny `rms_comparison`; zachowano rzeczywiste CSV i log pytest.
+- Następny krok: uzupełnić `compare_surfaces` w `tools/audio/clip_audit.py`, potem `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
