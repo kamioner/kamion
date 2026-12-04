@@ -1,0 +1,22 @@
+F................x...................................................... [ 53%]
+..............................................................           [100%]
+================================== FAILURES ===================================
+____________________________ test_report_not_stale ____________________________
+
+qa = {'adr': '0075', 'connectivity': {'missing_in_graph': [{'access': None, 'highway': 'service', 'length_in_tile_m': 33.1,...948307:1883483212-1883101800', 'dist_m': 10.5, 'junction': 'j:n1883101800', 'lane_index_from_left': 0, ...}, ...], ...}
+
+    def test_report_not_stale(qa):
+        """The report must describe the current graph, overrides, route and road generator (ADR 0245: tracked modules
+        only, CRLF-normalised, an empty module equals a missing one; a tracked module the report does not list = stale).
+        Rebuilding the report needs Data/raw (orthophoto), so a cloud session cannot refresh it - the hashes do not
+        depend on Data/raw, only on files in git."""
+        from fidelity import inputs as FI
+        stale = FI.stale(qa["inputs_sha256"], REGION_DIR, REPO)
+>       assert not stale, f"fidelity_qa.json is stale for {stale}: rerun tools/worldgen/fidelity/run.py"
+E       AssertionError: fidelity_qa.json is stale for ['overrides.yaml', 'tools/worldgen/roads/authored_paint.py', 'tools/worldgen/roads/build_world.py', 'tools/worldgen/roads/consistency.py', 'tools/worldgen/roads/gores.py', 'tools/worldgen/roads/markings.py', 'tools/worldgen/roads/meshing.py', 'tools/worldgen/roads/network.py', 'tools/worldgen/roads/p21_hatch.py', 'tools/worldgen/roads/pipeline.py', 'tools/worldgen/roads/seam_taper.py', 'tools/worldgen/roads/standards.py', 'tools/worldgen/roads/surface_safety.py', 'tools/worldgen/roads/through_lines.py', 'tools/worldgen/roads/control_camera_clearance.py']: rerun tools/worldgen/fidelity/run.py
+E       assert not ['overrides.yaml', 'tools/worldgen/roads/authored_paint.py', 'tools/worldgen/roads/build_world.py', 'tools/worldgen/roads/consistency.py', 'tools/worldgen/roads/gores.py', 'tools/worldgen/roads/markings.py', ...]
+
+tests\gis\test_road_fidelity.py:46: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gis/test_road_fidelity.py::test_report_not_stale - AssertionErro...
+1 failed, 132 passed, 1 xfailed in 115.94s (0:01:55)

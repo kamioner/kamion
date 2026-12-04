@@ -97,6 +97,66 @@ def test_report_lists_every_tracked_generator_module():
     assert set(FI.compute(REGION_DIR, REPO)) == set(FI.REGION_FILES) | set(mods)
 
 
+def _shared_approach(**tags):
+    from types import SimpleNamespace
+
+    from fidelity.metrics import lane_compare
+    from roadgraph import edge_attrs
+    from roads.network import edge_section
+
+    tags = {"highway": "secondary", **tags}
+    eid = "w42:1-2"
+    section = edge_section({"id": eid, "attrs": edge_attrs(tags, 100)})
+    ctx = SimpleNamespace(ways={42: {"tags": tags}}, net=SimpleNamespace(sections={eid: section}))
+    return lane_compare(ctx, eid)
+
+
+def test_shared_lane_is_counted_once_and_checked_separately_from_directional_p8():
+    result = _shared_approach(**{
+        "lanes": "3", "lanes:forward": "1", "lanes:backward": "1", "lanes:both_ways": "1",
+        "turn:lanes:forward": "through;right", "turn:lanes:backward": "through", "turn:lanes:both_ways": "left",
+        "placement": "middle_of:1",
+    })
+    osm = result["osm"]
+    assert osm["lane_partition"] == {"lanes": 3, "fwd": 1, "bwd": 1, "both_ways": 1,
+                                     "turn_slots": 1, "checks": []}
+    assert osm["extra"] == {"placement": "middle_of:1"}
+    assert osm["turn:lanes:both_ways"] == "left"
+    assert (result["gen"]["fwd"], result["gen"]["bwd"]) == (2, 1)
+    issues = {i["kind"]: i for i in result["issues"]}
+    assert issues["direction_split_mismatch"]["osm"] == [1, 1]
+    assert issues["shared_lane_tags_not_modelled"]["p8"] == "no_shared_lane_input"
+    assert issues["turn_lanes_count_mismatch_arrows_dropped"]["tag"] == "turn:lanes:forward"
+    assert "osm_directional_turn_count_mismatch" not in issues
+
+
+def test_shared_lane_partition_infers_one_missing_direction_and_flags_turn_count_conflicts():
+    result = _shared_approach(**{"lanes": "3", "lanes:backward": "1", "lanes:both_ways": "1",
+                                 "turn:lanes:forward": "through|left", "turn:lanes:both_ways": "left|right"})
+    assert result["osm"]["lane_partition"] == {"lanes": 3, "fwd": 1, "bwd": 1, "both_ways": 1,
+                                               "turn_slots": 2, "checks": ["shared_turn_count_mismatch"]}
+    issues = {i["kind"]: i for i in result["issues"]}
+    assert issues["osm_directional_turn_count_mismatch"]["lanes"] == 1
+    assert "turn_lanes_count_mismatch_arrows_dropped" not in issues
+    assert "odd_two_way_split_guessed" not in issues
+
+
+@pytest.mark.parametrize(("tags", "partition", "checks"), [
+    ({"lanes": "3", "turn:lanes:both_ways": "left"}, (None, None, None), []),
+    ({"lanes": "3", "lanes:both_ways": "1"}, (None, None, 1), []),
+    ({"lanes": "2", "lanes:forward": "1", "lanes:backward": "1", "lanes:both_ways": "1"},
+     (1, 1, 1), ["lane_total_mismatch"]),
+    ({"lanes": "3", "lanes:backward": "1", "lanes:forward": "unknown", "lanes:both_ways": "1"},
+     (None, 1, 1), ["invalid_lanes:forward"]),
+    ({"lanes": "3", "oneway": "-1", "lanes:both_ways": "bogus"},
+     (None, None, None), ["invalid_lanes:both_ways", "shared_tags_on_oneway"]),
+])
+def test_shared_lane_partition_preserves_uncertainty_or_inconsistent_source(tags, partition, checks):
+    osm = _shared_approach(**tags)["osm"]["lane_partition"]
+    assert (osm["fwd"], osm["bwd"], osm["both_ways"]) == partition
+    assert osm["checks"] == checks
+
+
 def test_osm_snapshot_recorded(qa):
     assert qa["summary"]["osm_snapshot"] and len(qa["summary"]["osm_sha256"]) == 64
 
