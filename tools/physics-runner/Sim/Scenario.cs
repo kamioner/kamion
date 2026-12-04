@@ -145,6 +145,8 @@ namespace PhysicsRunner.Sim
         /// <summary>Grade along world +X, transverse to a vehicle facing +Z [%].</summary>
         public double crossGradePercent;
         public string surface = "dry_asphalt";
+        /// <summary>Optional surface for the plane at world X &gt;= 0 (right when heading along +Z).</summary>
+        public string positiveXSurface;
         public BoxSpec[] boxes = Array.Empty<BoxSpec>();
     }
 

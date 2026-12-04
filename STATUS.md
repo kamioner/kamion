@@ -2129,3 +2129,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zaliczony: CLI 5/5, PhysicsRunner 360/360, cztery bramki GIS 77/77. Raport, logi i obejrzane PNG są w `artifacts/codex-b274-s25`. Zmiana dotyczy wyłącznie CLI. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12. `git show 961ec1b5e`, a po integracji `dotnet build tools/physics-runner/Runner -c Release` i `pwsh -NoProfile -File artifacts/codex-b274-s25/proba.ps1 -Stan po`.
+
+## codex-tools-merge-s25 · codex-b244-s25
+
+- Połączono dwa materiały B-244 z nachyleniem poprzecznym B-245 i warunkiem płaskiego terenu dla przeszkód.
+- Następny krok: git merge --no-ff --no-commit codex-b251-s25.

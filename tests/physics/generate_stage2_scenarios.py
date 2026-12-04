@@ -201,6 +201,15 @@ for surf, mu in [("dry", "dry_asphalt"), ("wet", "wet_asphalt")]:
            ground={"gradePercent": 0, "surface": mu}, initial={"speedKmh": 80, "gear": 11},
            overrides={"absEnabled": abs_on})
 
+# B-244: mirror the surface assignment about X=0, preserving the uniform controls' brake input.
+for wet_side, left, right in [("left", "wet_asphalt", "dry_asphalt"), ("right", "dry_asphalt", "wet_asphalt")]:
+    sc(f"brake_80_0_split_wet_{wet_side}_abs_comb", f"80->0 km/h full service brake, wet {wet_side} half-plane, ABS on",
+       "docs/04 s6.5; B-244", 20,
+       {"type": "timeline", "keys": [key(0), key(0.5, brake=1)]}, list(stable) + [
+           chk("stop_distance_m", mn=35, mx=95, source="diagnostic window spanning the uniform dry and wet controls"),
+       ], variants=COMB, ground={"gradePercent": 0, "surface": left, "positiveXSurface": right},
+       initial={"speedKmh": 80, "gear": 11}, overrides={"absEnabled": True, "trailerAbsEnabled": True})
+
 # 50 -> 0 km/h (urban speed limit for HGVs in Poland), dry, ABS on: same R13 type-0 N3 formula as the 80 km/h case,
 # evaluated at 50 km/h (an extrapolation below the 60 km/h test speed, like the 61.2 m bound at 80 km/h).
 # Gear 10 = ~1120 rpm at 50 km/h (ratio 1.30 x final 3.40, rolling radius 0.524 m), inside the S1 economy band.

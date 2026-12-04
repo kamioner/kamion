@@ -412,6 +412,19 @@ Offline runner sweep (10 ms, four substeps). Each column passed **13/13 scenario
 
 These are solver sensitivity results. Keep the current parameters until component mass and tire force–deflection data can support a retune.
 
+### 6j. B-244 braking across a dry/wet boundary
+
+The runner's `ground.positiveXSurface` selects a second surface for plane hits at world X ≥ 0. Both halves share the plane height and normal. The two `brake_80_0_split_wet_{left,right}_abs_comb` scenarios swap the dry and wet assignments around X = 0. They reuse the uniform cases' initial 80 km/h, gear 11, 0.5 s of coast, full service brake, neutral steering input, 10 ms step and four substeps. ABS is enabled on both bodies. The dry/wet friction scale of 1.0/0.625 and the scenario tolerances are WORKING_VALUE. See [vehicle data](VEHICLE_REFERENCE_DATA.md) and [B-079](reports/B-079-GRIP.md).
+
+| Load | Uniform dry / wet distance [m] | Split distance [m] | Tractor / trailer final X magnitude [m] | Peak absolute articulation during braking [°] |
+|---|---:|---:|---:|---:|
+| Empty | 39.03 / 55.18 | 45.44 | 2.84 / 3.27 | 24.38 |
+| 40 t | 41.38 / 56.83 | 47.98 | 4.09 / 4.30 | 9.18 |
+
+Final X is toward the dry half, positive with wet left. Swapping sides mirrors the paths and exchanges the per-side braking-slip peaks and ABS activity. Distance and final X use the runner stop threshold of 0.05 m/s forward speed. Wheel contact material follows the current ray hit as the bodies move across the boundary. The split runs measure open-loop directional response, with Unity/PhysX parity and real-vehicle calibration UNVERIFIED.
+
+Run `dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~SplitBrakeTests` for the plane and mirror checks. The scenario runner's `--only` accepts either split scenario ID. `tests/physics/b244_split_brake.py` compares the uniform controls before and after the change and plots the archived runner CSVs.
+
 ## 7. Known gaps / not modelled
 
 - **Not run in Unity or on the phone.** PhysX integration of two bodies with this constraint, cost on the Samsung A, and the feel test (docs/03 Stage 2 gate) are still open.

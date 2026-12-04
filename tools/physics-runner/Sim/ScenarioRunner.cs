@@ -135,7 +135,8 @@ namespace PhysicsRunner.Sim
             }
             if (boxes.Length > 0 && (Math.Abs(g.gradePercent) > 1e-9 || Math.Abs(g.crossGradePercent) > 1e-9))
                 throw new NotSupportedException("boxes only on flat ground");
-            return new AnalyticGround(g.gradePercent, SurfaceProps.FromName(g.surface), boxes, g.crossGradePercent);
+            return new AnalyticGround(g.gradePercent, SurfaceProps.FromName(g.surface), boxes, g.crossGradePercent,
+                g.positiveXSurface == null ? null : SurfaceProps.FromName(g.positiveXSurface));
         }
 
         /// <summary>Cargo for a configuration preset (laden40 = 40.0 t gross combination mass).</summary>
