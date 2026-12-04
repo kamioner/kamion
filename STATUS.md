@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `27b19e610`. HANDOVER i wcześniejsze WYNIKI nie zawierają realizacji B-242. Audyt ujmuje oba tagi tylko w `extra`, a przekrój generatora może przydzielić pas wspólny do kierunku.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b242-s25/proba.py pbf`
+
+## codex-b242-s25 · pomiar bazowy
+
+- SHA-256 lokalnego PBF zgodny z manifestem 261108. Z 17 dróg z `lanes:both_ways` i 12 z `turn:lanes:both_ways` żadna nie przecina C ani Dojlid. W próbie 3 = 1+1+1 bazowy przekrój ma 2+1, a audyt przechowuje oba tagi w `extra`. Dowody w artifacts/codex-b242-s25.
+- Następny krok po wdrożeniu rozliczenia. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_road_fidelity.py -k shared`
