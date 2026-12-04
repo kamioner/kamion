@@ -2471,3 +2471,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Na kopiach zrzutu przesunięcie lewej lub prawej lampy dało rzeczywiste 315 mm po tej stronie, ale oba audyty zgłosiły błędnie 115 mm i kod 0. Zrzut bazowy naczepy 101/101, zestaw 171/171.
 - Następny krok. Rozdzielić pomiary w `tools/blender/truck/regs_check.py` i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b409-s25/proba-lamp.py po`.
+
+- Krok 3. Audyt wystawia osobny wiersz L i P. Bazowa naczepa 107/107, zestaw 183/183. Obie kopie z przesunięciem kończą się kodem 1 i wskazują właściwą stronę. Porównano 12 par i potwierdzono identyczność 159 pozostałych wierszy zestawu. Regresja 9/9.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/physics/test_truck_regs.py`.

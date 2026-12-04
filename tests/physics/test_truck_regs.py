@@ -6,9 +6,12 @@ art-source/truck/regs/{tractor,trailer}.json are the measured dumps of the gener
     blender -b --factory-startup --python tools/blender/truck/regs_audit.py -- --what trailer --out art-source/truck/regs/trailer.json
 Regenerate them after every change of tools/blender/truck/{exterior,trailer}. Run: pytest tests/physics/test_truck_regs.py
 """
+from copy import deepcopy
 import json
 import pathlib
 import sys
+
+import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/blender/truck"))
@@ -34,6 +37,21 @@ def test_trailer_rows():
     rows = regs_check.run(trailer=trailer)
     assert len(rows) >= 80
     assert not _fails(rows), "\n".join(_fails(rows))
+
+
+@pytest.mark.parametrize("side, sign", [("L", -1), ("P", 1)])
+def test_trailer_front_position_lamps_check_each_edge(side, sign):
+    shifted = deepcopy(trailer)
+    bbox = shifted["objects"][f"front_lamp_lens_pos_{sign}"]["bbox"]
+    bbox[:2] = [x - sign * 0.2 for x in bbox[:2]]
+
+    rows = regs_check.run(trailer=shifted)
+    item = "pozycyjne przód (białe, <= 1500 mm): od krawędzi bocznej"
+    assert {row["item"]: (row["measured"], row["ok"]) for row in rows if row["item"].startswith(item)} == {
+        f"{item} {label}": ("315 mm", False) if label == side else ("115 mm", True)
+        for label in ("L", "P")
+    }
+    assert [row["item"] for row in rows if not row["ok"]] == [f"{item} {side}"]
 
 
 def test_tractor_carries_no_trailer_only_equipment():
