@@ -2389,3 +2389,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b382-s25/porownaj.py`
 - Krok 3. Wygenerowano po 81 map KNAV tylko do artifacts i odczytano obie serie przez NavMapData.Parse w .NET. Zmieniło się 22 map, 46 dróg i 10 obrysów. Obejrzano PNG przed/po dla próby 0→20→10 m i zamkniętej drogi nr 50 w C.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 4. Budżety GIS 77/77, zestaw KNAV 60/60. Wynik offline PASS. Raport, CSV, PNG, logi i sondy w artifacts/codex-b382-s25. Unity High clear/overcast po stronie lidera. Bez przebudowy kafli, 22 mapy KNAV do porównania na finalnych wejściach.
+- Następny krok dla lidera po publikacji #12. `git diff 0f936a396..codex-b382-s25`, dalsze polecenia w WYNIKI.md.
