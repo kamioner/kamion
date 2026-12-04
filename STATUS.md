@@ -2723,3 +2723,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-440–B-442 i wierszem ODBIOR-12. W kopii dowodów potwierdzono zgodność 44/44 plików po SHA-256, 25/25 odsyłaczy i 4/4 ZIP-y kolektora. Artefakty #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r31-s25/WYNIKI.md'` i zlecić B-440 → B-441 → B-442 według kryteriów.
+
+### codex-b442-s25 — kolizja ID w pomiarze asfaltu
+- Sprawdzono HANDOVER, raport rundy 31, B-395, B-423, B-432 i ADR 0080. B-442 jest otwarte. Sonda bazowa z kolizją zwróciła kod 0, 3 pomiary i medianę 80/80/80, a kontrola 2 pomiary i 110/110/110. Zapisano punkt odniesienia High clear/overcast.
+- Następny krok po wdrożeniu kontroli ID: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py`.
