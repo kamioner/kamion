@@ -2371,3 +2371,13 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 3. Zaliczone 208/208 testów, w tym 77/77 GIS. Porównano logi CLI i obejrzano oba PNG. Raport i dowody skopiowano do głównego katalogu artefaktów i sprawdzono ich hashe. B-355 odebrane offline, pomiar playera #12 otwarty.
 - Następny krok dla lidera po publikacji #12. `git diff 67afc2883..codex-b355-s25`, potem pomiar B-226 z procedury `docs/owner/B-226.md`.
+
+## 2026-12-04 · codex-backlog-r18-s25
+- Krok 1. Potwierdzono czystą gałąź na bazie 9294618e4. Przeczytano zasady, raport rundy 17 i wyznaczono zbiór porównawczy rund 10–17 oraz BACKLOG. Zakres obejmuje propozycje i próby offline.
+- Następny krok: rg -n '^def |^class ' scripts tools/refs tools/audio tools/perf tools/telemetry tools/ui -g '*.py'
+- Krok 2. Porównano kandydatów z raportami zadań, HANDOVER i ADR 0060, 0066, 0080, 0103, 0142, 0177, 0195, 0196, 0266, 0274, 0302, 0303, 0341. Przygotowano listę plików do prób na osobnych wejściach.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','artifacts/codex-backlog-r18-s25/proby.py')
+- Krok 3. Odtworzono 20 zachowań B-376–B-395. Cztery bramki budżetowe GIS: 77 zaliczonych (70,76 s). Logi i sondy zapisane w artifacts/codex-backlog-r18-s25/.
+- Następny krok: Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-hud-p3-s25','C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25' -Filter WYNIKI.md
+- Krok 4. Obejrzano cztery archiwalne plansze przed/po oraz wykres B-376. Raport z TOP-20, proponowanym wierszem ODBIOR-12, logami i obrazami przekazano do wspólnego artifacts/codex-backlog-r18-s25/. Zweryfikowano 20 unikalnych plików i zgodność kopii. Uruchomienia Unity i redo: 0.
+- Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 9294618e4..codex-backlog-r18-s25
