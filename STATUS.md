@@ -2297,3 +2297,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b345-s25 — rozpoznanie
 - B-345 w rundzie 16 (#15 TOP-20). Raporty i HANDOVER nie potwierdzają naprawy. `band_levels` przekazuje Welchowi domyślną oś, a ADR 0137/0138 definiują bank mono.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b345-s25/proba.ps1 -Etap przed` (odtworzenie i wykres bazowy).
+
+- Sonda z plikami PCM16 48 kHz potwierdziła przed zmianą 25 pasm mono (exit 0) oraz `IndexError` dla obu wariantów stereo (exit 1). Obejrzano `przed.png`.
+- Następny krok po wdrożeniu kontroli kanałów: `pwsh -NoProfile -File artifacts/codex-b345-s25/proba.ps1 -Etap po`.
