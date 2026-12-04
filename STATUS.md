@@ -2210,3 +2210,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Brak poprawki B-310 w kodzie i raportach. Na atrapie 4096 B oba poziomy dają wpis 20 B i ZIP 19 221 B. Poziomy -1 i 10 także tworzą po 3 produkty.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k compresslevel
+
+- Pięć nowych prób regresji odtwarza błąd na dotychczasowym kodzie. Sprawdzają wpis strumieniowany, dodatek, SHA256SUMS oraz odmowę obu wartości także w dry-run.
+- Następny krok po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k compresslevel

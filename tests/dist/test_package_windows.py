@@ -136,6 +136,48 @@ def test_reproducible(tmp_path):
     assert za == zc  # README carries today's date only; same day = identical bytes
 
 
+def test_compresslevel_applies_to_every_zip_entry(tmp_path, monkeypatch):
+    build = make_build(tmp_path)
+    monkeypatch.setattr(pw, "extras", lambda plan, notices: {"extra.txt": b"x" * 4096})
+    root = f"{zname(build)}/"
+    payloads = {"Kamion_Data/data.unity3d": b"x" * 4096, "extra.txt": b"x" * 4096}
+    sizes = {}
+    for level in (0, 9):
+        out = tmp_path / str(level)
+        assert pw.main([str(build), "--out-dir", str(out), "--compresslevel", str(level)]) == 0
+        archive = out / f"{zname(build)}.zip"
+        digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+        assert archive.with_suffix(".zip.sha256").read_text() == f"{digest}  {archive.name}\n"
+        manifest = json.loads(archive.with_suffix(".json").read_text(encoding="utf-8"))
+        assert manifest["zipSha256"] == digest
+        with zipfile.ZipFile(archive) as z:
+            assert z.testzip() is None
+            for name, payload in payloads.items():
+                assert z.read(root + name) == payload
+            sums = z.read(root + "SHA256SUMS.txt").decode("ascii")
+            for entry in manifest["entries"]:
+                name = entry["path"]
+                actual = hashlib.sha256(z.read(root + name)).hexdigest()
+                assert actual == entry["sha256"]
+                assert f"{actual}  {name}" in sums.splitlines()
+            sizes[level] = {info.filename: info.compress_size for info in z.infolist()}
+    for name in (*payloads, "SHA256SUMS.txt"):
+        assert sizes[9][root + name] < sizes[0][root + name]
+
+
+@pytest.mark.parametrize("level", [-1, 10])
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_compresslevel_out_of_range(tmp_path, capsys, level, dry_run):
+    build = make_build(tmp_path)
+    out = tmp_path / "dist"
+    args = [str(build), "--out-dir", str(out), "--compresslevel", str(level)]
+    if dry_run:
+        args.append("--dry-run")
+    assert pw.main(args) == 2
+    assert "--compresslevel" in capsys.readouterr().err
+    assert not out.exists()
+
+
 def test_dev_build_refused_unless_allowed(tmp_path):
     b = make_build(tmp_path, name=f"kamion-0.1.0-{SHA}-regions-dev", dev=True)
     assert pw.main([str(b), "--out-dir", str(tmp_path / "d")]) == 2
