@@ -2641,3 +2641,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono trzy luki bez Unity. Zestawienie D3D uznaje `INVALID` z 0 klatek za kompletną stronę A/B. Brak `route-b` zmienia medianę RGB asfaltu ze 110/110/110 na 80/80/80 bez nazwania braku. Cichy WAV daje pozorny klik 0 ms zamiast 2,75 ms. Każdy wariant zwraca kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Obejrzano 5 PNG, w tym archiwum High clear i overcast z B-395 oraz wykresy po podmianie stuku. Foreground pytest przez wgpy.cmd: 77 GIS i 41 narzędziowych zaliczonych.
+- Następny krok: `Get-Content 'artifacts/codex-backlog-r28-s25/WYNIKI.md' -Encoding utf8`, zweryfikować odsyłacze i skopiować dowody do centralnych artifacts.
