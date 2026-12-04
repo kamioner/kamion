@@ -42,6 +42,14 @@ Status: przyjęty (scalony do main 2026-11-14, `f1dfef0af`; status zaktualizowan
 7. Narzędzie `Game.Rendering.Editor.TwilightSkyProbe.Dump` (batch, `-probeOut`): barwa i luminancja kopuły dusk/night w siatce wysokość ×
    azymut oraz E(h).
 
+### Doprecyzowanie udziału okien (B-269)
+
+`p = BaseShares × SwitchOn` jest docelowym udziałem zapalonych okien danej klasy. W `KamionNightWindow` szansa
+pojedynczego pokoju poza zapaloną grupą wynosi `r = stray × saturate(4p)`. Próg zapalenia grupy to
+`q = saturate((p − r) / (inLit − r))`. Przy niezależnych jednostajnych hashach daje to
+`q × inLit + (1 − q) × r = p` w zakresie obecnej kalibracji. Dla `p ≥ 0,25` modulacja osiąga pełną wartość,
+więc poprawka dotyczy wcześniejszych etapów włączania i niskich udziałów biur po godzinach.
+
 ## Budżet (A/B, WorldC, `stats.txt`, 5 kamer × Low/High × dusk/night)
 - drawsEst / shadowDrawsEst / tris: **identyczne** before vs final/final2 (np. High-night chase 631 / 477 / 827 900; Low chase 416 / 89 / 308 k).
 - Warianty shaderów: 0 nowych słów kluczowych. ALU: podłoga +1 lerp (~2 ALU/px, tylko przy zapalonych latarniach); łuna = LUT na CPU
