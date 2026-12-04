@@ -2119,3 +2119,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Loader odrzuca malejący i nieosiągalny czas, podając plik, ID i indeks. CLI zwraca 2 przed utworzeniem wyników. Remisy zachowują kolejność tablicy. Testy celowane 8/8.
 - Następny krok. `dotnet test tools/physics-runner/Tests -c Release --no-build` oraz ponowna próba `pwsh -NoProfile -File artifacts/codex-b279-s25/proby.ps1 -Etap po` po kompilacji CLI.
+
+## codex-b279-s25 · przekazanie
+
+- .NET 368/368, GIS 77/77. Dwa błędne harmonogramy dały 0 → 2, a oba przebiegi dla równoczesnych wpisów zachowały po 30/30 próbek ciśnienia. Obejrzano PNG przed/po i zweryfikowano kopię dowodów w głównym artifacts.
+- Następny krok dla lidera po #12. `git log --first-parent --oneline f6acd79f1..codex-b279-s25` i integracja według `artifacts/codex-b279-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
