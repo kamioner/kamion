@@ -166,3 +166,30 @@ cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools
 W drugim poleceniu oczekiwany jest kod 2 ze względu na celowo urwany przebieg. Dla kompletnych prób oczekiwane czasy
 skrót → menu wynoszą syntetycznie 2870 i 1730 ms, a wybór → jazda 1230 i 830 ms. Trzecia próba zwraca
 `INCOMPLETE`, `missing=["driving_ready"]` i `selection_to_driving_ms=null`.
+
+## Uzupełnienie s25 (B-251) — potwierdzenie sceny w oknie pomiaru
+
+`pc-metrics-meta.json.arguments` przechowuje zadeklarowany cel jako pojedynczą parę `-scene <cel>`.
+Dla archiwum bez tej pary cel można podać parserowi przez `--expect-scene <cel>`. Wartość jest nazwą sceny
+Unity albo identyfikatorem lub aliasem z katalogu regionów (ADR 0229). Dla identyfikatora regionu parser
+akceptuje nazwę Low lub High według `RegionScenes`. Jawna nazwa sceny, z wyjątkiem przełączanego przez Boot
+`WorldC`, identyfikuje konkretny wariant treści. Przebiegi bez deklaracji zachowują dotychczasowe kryteria
+budżetu. Ich pole `scene_window.status` ma wartość `UNDECLARED`.
+
+Kolumna `scene` w `frames.csv` jest licznikiem załadowań w trybie Single. Indeks 0 oznacza
+`run.json.initialScene` (pole dodane w B-251), a indeks 1 pierwszy wpis `loads[]`. Pozycje `loads[]`
+liczą się także wtedy, gdy ich czas ładowania jest niepełny. Brak identyfikacji, np. dla indeksu 0 w starym
+pliku albo indeksu poza limitem rekordów rejestratora, jest widoczny jako nieznana scena.
+JSON i Markdown raportują po rozgrzewce liczbę i udział klatek, udział sumy `frame_ms` oraz kolejność
+odcinków scen z czasami pierwszej i ostatniej próbki. Percentyle obejmują całe okno.
+
+Cel musi mieć co najmniej 90% klatek i 90% sumy `frame_ms` w oknie (`WORKING_VALUE`). Pozostałe
+klatki mogą pochodzić z jawnie zadeklarowanych scen przejściowych (`-TransitionScenes` w PowerShell
+lub powtarzalne `--transition-scene` w parserze, wartości to nazwy scen Unity). Scena nieznana,
+obca scena albo zbyt mały udział celu daje `INVALID`, exit 2 i `gate_eligible=false`, także
+przy `--allow-context-mismatch`.
+
+Streaming addytywny (ADR 0235) zachowuje indeks sceny głównej. Raport przytacza wpisy
+`[STREAM] route continued …` z całego `Player.log`, jeżeli zapis je zawiera. Potwierdzenie faktycznego
+przekroczenia zadanego szwu wymaga osobnego dowodu podczas odbioru macierzy BUILD-12, z logiem
+streamingu i śladem pojazdu lub nagraniem. Wynik sceny dotyczy tożsamości okna pomiarowego.

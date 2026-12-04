@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `27b19e610`. W HANDOVER i raportach znaleziono propozycję B-251, bez dowodu realizacji. Parser pokazuje indeksy scen, a rejestrator nadaje je kolejno dla ładowań Single. Ślad przejść addytywnych zapisuje WorldStreamer w Player.log.
 - Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`.
+
+## codex-b251-s25 · kontrakt i regresja
+
+- Parser weryfikuje cel z metadanych i raportuje nazwy, udziały, odcinki oraz kontynuacje z Player.log. Próg 90% klatek i czasu to WORKING_VALUE. Rejestrator uzupełnia nazwę sceny startowej i używa wspólnego zegara startu okna i pierwszej próbki.
+- Pakiet PC 84/84 przed końcową kontrolą. Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/dist/test_pc_metrics_resume.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

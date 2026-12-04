@@ -47,7 +47,9 @@ param(
     [switch]$NoNvidiaSmi,
     [switch]$NoParse,
     [switch]$NoSysload,           # ADR 0333: skip scripts/sysload-sampler.ps1 (-> sysload.csv, pacing.json)
-    [string]$OutDir = ''
+    [string]$OutDir = '',
+    # Optional Single-mode transitions in the measurement window, recorded as Unity scene names.
+    [string[]]$TransitionScenes = @()
 )
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/env.ps1"
@@ -76,6 +78,7 @@ $identity = Get-PcMetricsBuildIdentity $exePath
 $meta = [ordered]@{
     tool = 'scripts/pc-metrics.ps1'; adr = '0266'; timestamp = $ts; machine = $machine
     exe = $exePath; exeSha256 = $identity.exeSha256; arguments = $argv; class = $Class
+    transitionScenes = $TransitionScenes
     gitSha = (Get-GitShortSha); buildGitSha = $identity.buildGitSha; contentHash = $identity.contentHash
 }
 
