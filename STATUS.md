@@ -2084,3 +2084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest zakończył się wynikiem 119/119, w tym 77 testów budżetowych. Próba syntetyczna potwierdziła zachowanie instancji i czaszy HLOD w miejscach braku pomiaru.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b256-s25/dowody.py`
+
+## codex-b256-s25 · przekazanie
+
+- Obejrzano dwie plansze diagnostyczne przed/po. W pilotach 0 różnic wysokości i pokrycia. Próba syntetyczna zmniejszyła obszar wycięty z lasu z 8 064 do 2 688 m². Dowody, źródła i odbiór po #12 są w `artifacts/codex-b256-s25/WYNIKI.md`.
+- Dla lidera po publikacji #12. `git log --oneline 4eb9bb0cb..codex-b256-s25`. Pilot do odświeżenia `dk65-04` i `dk65-05`, z kontrolą manifestów pierścieni wskazanych w raporcie.
