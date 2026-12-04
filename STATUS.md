@@ -2820,3 +2820,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b451-s25
 - Krok 1. Sprawdzono HANDOVER, raport rundy 34, B-393, ADR 0060 i historię skryptu. Na wejściu referencyjnym 2 poprawne pary dają 2 pomiary, a maska ucięta do 48 B zatrzymuje CLI z kodem 1 bez JSON.
 - Następny krok po wdrożeniu diagnostyki: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_hedge_metrics.py
+- Krok 2. Błąd otwarcia lub dekodowania PNG daje `invalid_image` z rolą, plikiem i przyczyną. Pięć testów skryptu przechodzi, w tym obie role oraz oba etapy błędu.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/scripts/test_hedge_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

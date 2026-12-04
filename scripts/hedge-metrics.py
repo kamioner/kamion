@@ -2,6 +2,7 @@
 magenta), eroded 2 px; Rec.709 luma p50 and sigma (% of sRGB), mean R-B (%), median HSV saturation (%), mask share.
 Frames are measured at 1024 px width like the review.
 Frame and mask must have identical source dimensions. A mismatched pair is reported and skipped.
+An unreadable frame or mask is reported as invalid_image and does not stop the remaining pairs.
 
 usage: uv run --project tools/worldgen python scripts/hedge-metrics.py <render dir> [ids...] [--json out]
 """
@@ -16,21 +17,29 @@ from scipy import ndimage
 IDS = ["photo-biezenstwa-ground", "hedge_a_close", "hedge_c_along", "g3a_eye_s0362", "g3a_rondo_bie_approach"]
 
 
-def load(im, resample, w=1024):
+def resize_rgb(im, resample, w=1024):
     size = (w, round(im.height * w / im.width))
-    return np.asarray(im.convert("RGB").resize(size, resample), np.float32) / 255.0
+    return np.asarray(im.resize(size, resample), np.float32) / 255.0
 
 
 def stats(d: Path, cid: str):
     f, m = d / f"{cid}.png", d / f"{cid}_mask.png"
     if not f.exists() or not m.exists():
         return None
-    with Image.open(f) as frame, Image.open(m) as mask_image:
-        if frame.size != mask_image.size:
-            return {"status": "dimension_mismatch", "frame_size": list(frame.size),
-                    "mask_size": list(mask_image.size)}
-        a = load(frame, Image.BILINEAR)
-        k = load(mask_image, Image.NEAREST)
+    images = []
+    for role, path in (("frame", f), ("mask", m)):
+        try:
+            with Image.open(path) as image:
+                # convert() decodes the full image and returns a copy independent of the file.
+                images.append(image.convert("RGB"))
+        except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
+            return {"status": "invalid_image", "role": role, "file": path.name, "error": str(error)}
+    frame, mask_image = images
+    if frame.size != mask_image.size:
+        return {"status": "dimension_mismatch", "frame_size": list(frame.size),
+                "mask_size": list(mask_image.size)}
+    a = resize_rgb(frame, Image.BILINEAR)
+    k = resize_rgb(mask_image, Image.NEAREST)
     mask = (k[..., 0] > 0.9) & (k[..., 1] < 0.15) & (k[..., 2] > 0.9)
     mask = ndimage.binary_erosion(mask, iterations=2)
     if mask.sum() < 50:
