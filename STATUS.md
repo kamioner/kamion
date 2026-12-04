@@ -2109,3 +2109,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 13, HANDOVER i kod potwierdzają otwarte B-278. `ScenarioRunner.Run` używa liczby próbek do liczenia średniej, a `--bench` i tabela CPU `--robustness` mają własne pomiary.
 - Następny krok: `dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~Run_StepMeanMatchesTelemetry` po przygotowaniu regresji na bazowym kodzie.
+- Krok 2. Próba bazowa z telemetrią CSV wykazała 3/6 niepowodzeń. Mianowniki przy rzadkim zapisie: 4 dla 3 kroków, 6 dla 4 i 5200 dla 5135 po `wheel_lift`. Log `dotnet-przed.log`.
+- Następny krok: wdrożyć licznik w `ScenarioRunner.Run` i tabelę w `summary.md`, potem `dotnet test tools/physics-runner -c Release --filter FullyQualifiedName~Run_StepMeanMatchesTelemetry`.
