@@ -57,6 +57,13 @@ Dwie tanie warstwy na przedniej szybie (`Kamion/Truck Glass`, materiał `MI_Ext_
 (edytor, DrivingLab, 2340×1080, tiery PC `-Pc` High i Low, kamery `cab-driver` i `cab-dash`; przed = main 6605f50,
 po = ta gałąź; `tools/rendering/windscreen_measure.py`, liczby `artifacts/windscreen-s24/compare3/measure.txt`)
 
+**Kontrakt pomiaru (B-359).** W każdej parze PNG z `cab-driver` lub `cab-dash` zachowaj rozdzielczość,
+pozę, FOV i kadrowanie. Obsługiwane są proporcje 13:6 (np. 2340×1080) i 16:9 (np. 960×540 lub
+1920×1080), z wysokością co najmniej 10 px, aby najmniejsze ROI miało co najmniej jeden wiersz.
+Wycinki skalują się względem wymiarów kadru i zachowują natywne piksele. Okno kontrastu pozostaje 7 px
+w rozdzielczości wejściowej, więc wartości `hp-sigma` porównuj w tej samej rozdzielczości. Błędna lub
+niekompletna para daje kod 2 i komunikat dla danej kamery przed zapisem wyników całej serii.
+
 - **Czytelność drogi zachowana:** kontrast wysokich częstotliwości drogi przez dolną szybę (σ górnoprzepustowe, okno 7 px)
   ×1,00–1,01 we wszystkich 12 kadrach; średnia luma drogi −0,2…+0,1 pkt %. Bez mlecznej zasłony: mediana światła
   dodanego na szybie 0,00 (clear, overcast, lowsun).
