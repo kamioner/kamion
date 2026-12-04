@@ -2518,3 +2518,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt bazy 9d694f010, HANDOVER, raportów i ADR 0140 potwierdził otwarte B-415. Kompozytor zgłasza brakujące wejścia, ale CLI pomija sprawdzanie kompletności przy aktywnym filtrze.
 - Następny krok. Dodać regresję dla selekcji i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_pairs.py`.
+
+- Krok 2. CLI ocenia `--require-all` na podstawie braków wykrytych w wybranych rekordach. Testy SBS 21/21, w tym zdjęcie, PNG przed, PNG po, obie selekcje osobno i razem, pusty wybór, cały zestaw i tryb częściowy.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem porównać obie rewizje na archiwalnych klatkach WorldC.
