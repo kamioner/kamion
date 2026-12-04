@@ -2,7 +2,9 @@
 
     uv run python el_verify.py
 
-Reads game/Assets/_Project/Audio/ElevenLabs/el_manifest.json, writes artifacts/audio-el/verify/{verify.json,grid_*.png,seams.png}.
+Reads game/Assets/_Project/Audio/ElevenLabs/el_manifest.json and its WAVs from the repo selected by --root
+(defaults to this checkout). Writes artifacts/audio-regen01/verify/{verify.json,timbre.json,grid_*.png}
+in this checkout.
 Per loop: dominant 20-120 Hz line vs rpm_exact/20 (error %), seam jump ratio (|x[0]-x[-1]| / p99.9 |dx|),
 HF spike at the wrap of the loop played twice (dB over median), LUFS and peak. Exit 1 when a loop fails
 (pitch error > 4 %, seam ratio >= 1, wrap spike >= 6 dB, peak > -1 dBFS).
@@ -74,7 +76,8 @@ def timbre_steps(man: dict, root: Path) -> dict:
 def main() -> int:
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=str(ROOT), help="repo root whose el_manifest.json + clips to check (e.g. main, for A/B)")
+    ap.add_argument("--root", default=str(ROOT),
+                    help="repo root containing the manifest and all input WAVs (including spectra inputs)")
     ap.add_argument("--timbre-only", action="store_true")
     a = ap.parse_args()
     root = Path(a.root)
@@ -89,7 +92,7 @@ def main() -> int:
     res, bad = [], []
     loops = [dict(c, loop=True) for c in man["clips"]] + [s for s in man["sfx"] if s["loop"]]
     for c in loops:
-        x, fs = sf.read(ROOT / c["file"])
+        x, fs = sf.read(root / c["file"])
         s = seam(x, fs)
         r = {"name": c["name"], "lufs": lufs(x, fs), "peak_dbfs": db(np.abs(x).max()), **s, "dur_s": len(x) / fs}
         if "rpm_exact" in c:
@@ -118,7 +121,7 @@ def main() -> int:
         for c in cells:
             i = 0 if c["layer"] == "off" else 1
             j = man["rpm_grid"].index(c["rpm"])
-            x, fs = sf.read(ROOT / c["file"])
+            x, fs = sf.read(root / c["file"])
             y = np.tile(x, 2)
             f, t, S = signal.spectrogram(y, fs, nperseg=1 << 14, noverlap=(1 << 14) * 7 // 8)
             k = f <= 300
