@@ -2244,3 +2244,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b321-s25 — poprawka
 - `--check` porównuje oba liczniki całkowite i wskazuje rozbieżne pola w `mismatches`. ADR 0276 uzupełniony. Moduł postbuild: 21 PASS.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b321-s25 — odbiór offline
+- Dystrybucja 150 PASS, GIS 77 PASS. Próba CLI na 2 plikach i 8 bajtach: 3/3 błędne warianty odrzucone po zmianie, oba prawidłowe identyfikatory v1 zaakceptowane. Obejrzano PNG przed i po.
+- Następny krok dla lidera po publikacji #12: `git log --reverse --oneline d8e750e81..codex-b321-s25`, potem `wgpy.cmd -B scripts/postbuild-windows.py '<katalog buildu #12>' --check`.
+- Dowody i wiersz odbioru: `artifacts/codex-b321-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
