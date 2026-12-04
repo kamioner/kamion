@@ -2236,3 +2236,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-review-main-s25 — raport końcowy
 - P1 ZIP poprawiony w dwóch commitach. Końcowy pytest 384/384 w UTF-8, raport obejmuje otwarte P2/P3, logi i PNG przed/po. Unity, świeże kadry i próba na buildzie #12 do odbioru lidera.
 - Następny krok lidera po publikacji: `uv run --no-project python scripts/package-windows.py '<katalog buildu #12>' --dry-run`. Raport: `artifacts/codex-review-main-s25/WYNIKI.md`.
+
+### codex-b318-s25 — rozpoznanie
+- TOP-20 rundy 15, poz. 7 i ADR 0276. W bazie d8e750e81 zapis identyfikatora i manifestu poprzedza walidację logu. W HANDOVER i raportach znaleziono reprodukcję z rundy 15, bez wdrożenia B-318.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_postbuild_windows.py -k invalid_log` po dodaniu próby regresji.
