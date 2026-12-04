@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Blender 4.2.16 zwrócił exit 0 w 4/4 prób: wzorzec, 0 wierszy, zmiana podłogi w fizyce 1,30 → 1,40 m, podmienione wartości w wierszu z `match=true`. Log w `artifacts/codex-b292-s25/przed.log`.
 - Następny krok. Po podłączeniu wspólnej reguły wykonać `blender -b --factory-startup --python-exit-code 1 --python artifacts/codex-b292-s25/proba.py -- po`.
+
+## codex-b292-s25 · walidator
+
+- Eksporter i walidator korzystają ze wspólnych 24 reguł. Walidator wymaga kompletu, porównuje wartości z bieżącą fizyką i zachowuje cztery jawne wyjątki.
+- Następny krok. `& 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' -b --factory-startup --python-exit-code 1 --python artifacts/codex-b292-s25/proba.py -- po`.

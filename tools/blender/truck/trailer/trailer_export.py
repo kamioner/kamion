@@ -35,6 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "exterior")))
 import trailer_build as T  # noqa: E402
+import trailer_physics as P  # noqa: E402
 import geom as G  # noqa: E402
 import materials as M  # noqa: E402
 import scene as S  # noqa: E402
@@ -42,7 +43,6 @@ import a6_export as A  # noqa: E402  (generic helpers only: select, copy, bake i
 
 V = Vector
 REPO = G.REPO
-PHYS = os.path.join(REPO, "game", "Assets", "_Project", "Vehicle", "Physics", "Definitions", "Data")
 SLOT_MAT = {"Paint": "MI_Trl_Paint", "Curtain": "MI_Trl_Curtain", "Trim": "MI_Trl_Trim", "Metal": "MI_Trl_Metal",
             "Lights": "MI_Trl_Lights"}
 BAKED = tuple(SLOT_MAT)
@@ -973,62 +973,12 @@ def measure(master):
 
 
 def physics_crosscheck(meas):
-    res = {"source": rel(os.path.join(PHYS, "curtainsider_tridem_13_6.trailer.json"))}
     try:
-        trl = json.load(open(os.path.join(PHYS, "curtainsider_tridem_13_6.trailer.json"), encoding="utf-8"))
-        tyre = json.load(open(os.path.join(PHYS, "tire_385_65_r22_5.tire.json"), encoding="utf-8"))
+        trl = P.read_definition()
+        tyres = P.read_tyres(trl)
     except OSError as e:
-        res["error"] = str(e)
-        return res
-    cb, lg = trl["cargoBay"], trl["landingGear"]
-    clear_rail = T.TOPRAIL_Z - T.FLOOR
-    rows = [
-        ("kingpin height (dims fifth_wheel_height_m) / kingpinHeight", T.KP_H, trl["kingpinHeight"], 1e-3, ""),
-        ("axle 1 z (WHEEL_1x pivot)", T.AXLES[0], trl["axles"][0]["positionZ"], 1e-3, ""),
-        ("axle 2 z (WHEEL_2x pivot)", T.AXLES[1], trl["axles"][1]["positionZ"], 1e-3, ""),
-        ("axle 3 z (WHEEL_3x pivot)", T.AXLES[2], trl["axles"][2]["positionZ"], 1e-3, ""),
-        ("track (wheel pivots)", T.TRACK, trl["axles"][0]["trackWidth"], 1e-3, ""),
-        ("wheel centre height (pivot) / tyre radius", T.WC, tyre["radius"], 1e-3, ""),
-        ("tyre radius: mesh free / physics effective", round(meas["tyre_r"], 4), tyre["radius"], 1e-3,
-         "expected: mesh = free radius 0.536 (ETRTO), physics = rolling radius; flatten in the shader as on the tractor"),
-        ("tyre width: mesh / widthM", round(meas["tyre_w"], 4), tyre["widthM"], 0.01, "mesh incl. sidewall bulge"),
-        ("landing gear z (LEG pivots)", LG["z"], lg["positionZ"], 1e-3, ""),
-        ("landing gear half track", LG["half_track"], lg["halfTrack"], 1e-3, ""),
-        ("landing gear raised foot (mesh foot bottom)", round(meas["foot"], 4), lg["raisedFootY"], 2e-3, ""),
-        ("cargo floor height (art floor plane)", T.FLOOR, cb["floorHeight"], 1e-3, ""),
-        ("cargo front z (inner face of the front wall)", round(T.Y_FRONT - 0.028, 3), cb["frontZ"], 0.01,
-         "front wall 28 mm deep incl. ribs"),
-        ("cargo length (front wall inner -> door inner)", round(T.Y_FRONT - 0.028 - (T.DOOR_FACE + 0.035), 3),
-         cb["length"], 0.02, ""),
-        ("cargo width (between curtains)", round(2 * T.CURT_X, 3), cb["width"], 0.04, ""),
-        ("cargo height: clear under the top rail", round(clear_rail, 3), cb["height"], 0.02,
-         "physics floorHeight + height = 4.00 m = legal max -> no room for roof/top rail; art: 2.58 m under the "
-         "rail, ~2.66 m under the roof bows (class-typical 2.65-2.70 m at a 1.25-1.30 m deck)"),
-        ("body length (front wall -> rear portal)", round(meas["body_length"], 3), 13.6, 0.01, ""),
-        ("kingpin -> rear end (96/53/EC <= 12.00)", round(-meas["y_rear"], 3), 12.0, 0.005, ""),
-        ("front swing radius (96/53/EC <= 2.04)", round(meas["front_swing"], 3), 2.04, 0.0, "must be <= 2.04"),
-        ("body width (<= 2.55)", round(meas["body_width"], 3), 2.55, 0.0, "must be <= 2.55; lamps/stalks excluded"),
-        ("overall height (<= 4.00)", round(meas["height"], 3), 4.0, 0.0, "must be <= 4.00"),
-        ("tridem mass element centre y / wheel centre", T.WC, trl["massElements"][3]["center"]["y"], 1e-3, ""),
-        ("landing gear mass element z", LG["z"], trl["massElements"][4]["center"]["z"], 1e-3, ""),
-        ("combination length TRAKT + trailer (<= max_artic_length_m)",
-         round(G.D("front_overhang_m") + G.D("wheelbase_m") - G.D("fifth_wheel_lead_m") - meas["y_rear"], 3),
-         G.D("max_artic_length_m"), 0.0,
-         "tractor front -> kingpin = front_overhang + wheelbase - fifth_wheel_lead = 4.60 m; with kingpin -> rear 12.00 "
-         "the combination is 16.60 m > 16.50 m. Needs fifth_wheel_lead >= 0.65 m (or a shorter front overhang) - "
-         "tractor/physics value in dims.json, not changed here (lead / vehicle-physics decision)"),
-    ]
-    res["rows"] = []
-    for name, art, phys, tol, note in rows:
-        if "<=" in name:
-            ok = art <= phys + 1e-6
-        else:
-            ok = abs(art - phys) <= tol + 1e-9
-        r = {"item": name, "art": art, "physics": phys, "match": bool(ok)}
-        if note:
-            r["note"] = note
-        res["rows"].append(r)
-    return res
+        return {"source": P.SOURCE, "error": str(e)}
+    return P.physics_crosscheck(meas, trl, tyres[0])
 
 
 # ---------------------------------------------------------------- preview materials (Cycles stand-in of the contract)
