@@ -2370,3 +2370,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Parowanie ogranicza krotność do 1+1 w bloku dla odcinka i wariantu. CSV i raport pokazują duplikaty z nazwami. Testy GPU A/B 21/21, w tym 120 permutacji i odbiór CLI z trzema jednoznacznymi parami. Dopisano regułę w ADR 0241.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/perf/tests` oraz oddzielnie cztery bramki budżetowe GIS.
+
+- Krok 3. Odbiór offline zakończony. Perf 66/66, cztery bramki GIS 77/77. Obejrzano porównanie wyniku parsera i archiwalne High clear/overcast. Raport i dowody skopiowano do nadrzędnego `artifacts/codex-b371-s25/`. Unity i przebudowy kafli nie uruchamiano.
+- Następny krok dla lidera po publikacji #12: `git diff 67afc2883..codex-b371-s25`.
