@@ -120,6 +120,18 @@ namespace PhysicsRunner
             for (int i = 0; i < args.Length; i++)
                 if (args[i] == "--touch-evidence")
                     return TouchEvidence.WriteAll(Path.GetFullPath(i + 1 < args.Length ? args[i + 1] : Path.Combine(RepoPaths.Root, "artifacts", "steer-r2", "evidence"), RepoPaths.Root));
+
+            var scenarios = Scenario.LoadAll(scenDir);
+            if (only != null)
+                scenarios = scenarios.Where(sc => sc.id == only || sc.baseId == only).ToList();
+            if (scenarios.Count == 0)
+            {
+                Console.Error.WriteLine(only == null
+                    ? $"No scenarios found in '{scenDir}'."
+                    : $"No scenarios match --only '{only}' in '{scenDir}'.");
+                return 2;
+            }
+
             string commit = GitSha();
             outDir ??= Path.Combine(RepoPaths.ArtifactsDir, DateTime.Now.ToString("yyyyMMdd-HHmmss"));
             outDir = Path.GetFullPath(outDir, RepoPaths.Root);
@@ -137,9 +149,8 @@ namespace PhysicsRunner
             md.AppendLine("| scenario | metric | value | min | max | status | source |");
             md.AppendLine("|---|---|---|---|---|---|---|");
             int failed = 0, run = 0, checks = 0;
-            foreach (var sc in Scenario.LoadAll(scenDir))
+            foreach (var sc in scenarios)
             {
-                if (only != null && sc.id != only && sc.baseId != only) continue;
                 var sw = Stopwatch.StartNew();
                 var r = ScenarioRunner.Run(sc, new RunOptions { CsvPath = Path.Combine(outDir, sc.id + ".csv"), Commit = commit },
                     LoadRunDefinitions());

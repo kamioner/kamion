@@ -2104,3 +2104,28 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - WYNIKI.md zawiera B-274–B-293 i TOP-20. Testy ukończone: GIS 77/77, PC 92/92, nawigacja 147/147, fizyka 360/360. Blender potwierdził luki B-290–B-292. Zweryfikowano kopię 17 plików dowodowych; SHA-256 WYNIKI.md: 5b6427d92a58f2949ffabf37798c1607eb529aa2fccadc77b0856fe71d33709b.
 - Następny krok dla lidera po #12. git log --first-parent --oneline 7cd23052c..codex-backlog-r13-s25 i przegląd tabel w artifacts/codex-backlog-r13-s25/WYNIKI.md. Kafle do odświeżenia: brak.
+
+## codex-b274-s25 · rozpoznanie
+
+- B-274 z rundy 13 nadal otwarte na bazie `f6acd79f1`. Raporty i HANDOVER odnotowują zgłoszenie. Runner pomija niedopasowane scenariusze w pętli, po czym zapisuje `ALL 0 SCENARIOS PASSED`.
+- Następny krok. `dotnet build tools/physics-runner/Runner -c Release` i `pwsh -NoProfile -File artifacts/codex-b274-s25/proba.ps1 -Stan przed`.
+
+## codex-b274-s25 · pomiar przed zmianą
+
+- Selektor bazowy wykonał 2 próby i 16 kontroli, wariant 1 próbę i 8 kontroli. Nieznane ID, nieznany wariant i pusty katalog zgłosiły `exit 0`, 0 prób i zapisały `summary.md`. Dowód: `artifacts/codex-b274-s25/przed.log`.
+- Następny krok po umieszczeniu walidacji przed zapisem. `dotnet build tools/physics-runner/Runner -c Release`.
+
+## codex-b274-s25 · walidacja selekcji
+
+- Runner wybiera scenariusze przed zapisem. Pusty wybór zwraca kod 2 i diagnostykę na stderr. Udokumentowano kontrakt CLI w `docs/PHYSICS_VALIDATION.md`.
+- Następny krok. `dotnet build tools/physics-runner/Runner -c Release`, `pwsh -NoProfile -File artifacts/codex-b274-s25/proba.ps1 -Stan po`, `dotnet test tools/physics-runner -c Release` oraz cztery bramki budżetowe GIS przez wgpy.cmd.
+
+## codex-b274-s25 · próby CLI po zmianie
+
+- 5/5 prób odbiorowych CLI. Poprawne selektory: 2 próby / 16 kontroli oraz 1 próba / 8 kontroli. Każda z trzech pustych selekcji zwraca `exit 2` i nie tworzy katalogu wyników. Obejrzano PNG przed i po.
+- Następny krok po zakończeniu uruchomionych bramek. `Get-Content artifacts/codex-b274-s25/test-dotnet.log,artifacts/codex-b274-s25/test-gis.log -Tail 8`, następnie raport i kopia dowodów.
+
+## codex-b274-s25 · przekazanie
+
+- Odbiór offline zaliczony: CLI 5/5, PhysicsRunner 360/360, cztery bramki GIS 77/77. Raport, logi i obejrzane PNG są w `artifacts/codex-b274-s25`. Zmiana dotyczy wyłącznie CLI. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12. `git show 961ec1b5e`, a po integracji `dotnet build tools/physics-runner/Runner -c Release` i `pwsh -NoProfile -File artifacts/codex-b274-s25/proba.ps1 -Stan po`.
