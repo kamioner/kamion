@@ -2543,3 +2543,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r24-s25 — raport gotowy
 - `WYNIKI.md` zawiera B-417–B-419, kolejność i kryteria odbioru, propozycję do ODBIOR-12 oraz kontrolę po publikacji #12. Raport i dowody skopiowano do głównego katalogu artifacts, sprawdzono SHA-256 i odnośniki. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r24-s25/WYNIKI.md' -Encoding utf8`.
+
+## codex-b418-s25
+- Krok 1. Sprawdzono ADR 0111, HANDOVER i raporty. B-418 jest otwarte. Regresje na bazie wskazały 3 oczekiwane błędy: wyciek przy 960 i 1600 px oraz brak rozróżnienia wersji metryki. Pozostałe 69 prób SBS przeszło.
+- Następny krok `git diff -- tools/refs/sbs_photometry.py` po wdrożeniu resamplingu z maską.

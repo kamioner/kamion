@@ -29,6 +29,18 @@ def test_trend_rejects_incompatible_samples(key,value,reason):
     assert report.trend_between([a],[b])['pairs']==0
 
 
+def test_trend_rejects_measurements_using_pre_mask_resampling():
+    from PIL import Image
+    from sbs_photometry import image_measurements
+
+    before = dict(pair(), metric_definition='srgb-luma-v2-width1280-gradient640')
+    current = image_measurements(Image.new('RGB', (10, 10)), 0.5)['definition']
+    after = dict(pair(), metric_definition=current)
+    assert report.compatibility(before, after) == 'METRIC_DEFINITION_CHANGED'
+    assert report.trend_between([before], [after])['pairs'] == 0
+    assert report.trend_between([after], [after])['pairs'] == 1
+
+
 def test_trend_uses_matched_cohort_and_measures_error_change():
     a=pair();b=pair();b['histogram_l1_distance']=0.3;b['render']['asphalt_luma_mean_srgb_estimate']=75
     b['render']['rms_contrast_srgb']=0.6

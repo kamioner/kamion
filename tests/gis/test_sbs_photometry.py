@@ -48,9 +48,35 @@ def test_vehicle_hood_exclusion_removes_histogram_and_gradient_bias():
     assert sum(result['histogram_32'])==result['analyzed_pixels']
 
 
-def test_excluding_every_pixel_is_an_error():
+@pytest.mark.parametrize('width', [960, 1600])
+def test_excluded_source_pixels_cannot_affect_resampled_metrics(width):
+    size = (width, 240)
+    neutral = Image.new('RGB', size, (100, 100, 100))
+    cutoff = width // 2
+    x = cutoff / (width - 1)
+    masks = {
+        'exclude': [[(x, 0), (1, 0), (1, 1), (x, 1)]],
+        'sky': [[(0, 0), (1, 0), (1, 0.3), (0, 0.3)]],
+        'asphalt': [[(0, 0.7), (1, 0.7), (1, 1), (0, 1)]],
+    }
+    changed = neutral.copy()
+    changed.paste((255, 255, 255), (cutoff, 0, width, size[1]))
+    baseline = photometry.image_measurements(neutral, 0.5, masks)
+    assert photometry.image_measurements(changed, 0.5, masks) == baseline
+    assert baseline['mean_gradient_srgb_640'] == 0
+    assert baseline['analyzed_pixels'] > 0
+
+    changed.paste((180, 180, 180), (0, 0, cutoff // 2, size[1]))
+    result = photometry.image_measurements(changed, 0.5, masks)
+    assert result['analyzed_pixels'] == baseline['analyzed_pixels']
+    assert result['luma_mean_srgb'] > baseline['luma_mean_srgb']
+    assert result['mean_gradient_srgb_640'] > baseline['mean_gradient_srgb_640']
+
+
+@pytest.mark.parametrize('size', [(10, 10), (1600, 240)])
+def test_excluding_every_pixel_is_an_error(size):
     with pytest.raises(ValueError,match='every analysis pixel'):
-        photometry.image_measurements(Image.new('RGB',(10,10),'white'),0.5,{'exclude':[[[0,0],[1,0],[1,1],[0,1]]]})
+        photometry.image_measurements(Image.new('RGB', size, 'white'),0.5,{'exclude':[[[0,0],[1,0],[1,1],[0,1]]]})
 
 
 def test_large_input_uses_declared_common_analysis_resolution():
@@ -98,6 +124,8 @@ def test_reviewed_sample_threshold_uses_resized_analysis_pixels(coverage, eligib
     x0, x1 = 0.25 / 1279, (coverage - 0.75) / 1279
     y0, y1 = 0.25 / 71, 0.75 / 71
     record['masks']['photo']['sky'] = [[[x0,y0], [x1,y0], [x1,y1], [x0,y1]]]
+    cutoff = (coverage + 0.5) / 1279
+    record['masks']['photo']['exclude'] = [[[cutoff, 0], [1, 0], [1, 1], [cutoff, 1]]]
     result, panels = measure_pair([record], ref, size=(2560, 144))
     assert panels['photo']['analysis_size_px'] == [1280, 72]
     assert panels['photo']['sky_samples']['pixels'] == coverage
