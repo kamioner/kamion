@@ -2368,3 +2368,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/telemetry/route_jolt.py` po wprowadzeniu kontroli czasu i granic segmentów.
 - Krok 2. CLI rozlicza przerwy osobno oraz liczy statystyki, ranking i kontekst kół w granicach ciągłości. Próbka 10 ms daje 3 prawidłowe kroki i 1 przerwę. Testy regresji 6/6.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Bramki GIS 77/77. Obejrzano oba wykresy PNG wygenerowane z wyjścia CLI. Unity i regeneracja kafli: 0. Dowody i propozycja statusu w artifacts/codex-b358-s25/WYNIKI.md.
+- Następny krok dla lidera po publikacji #12: `git diff 67afc2883..codex-b358-s25 -- tools/telemetry/route_jolt.py tests/scripts/test_route_jolt.py`, potem próba CLI na telemetrii z playera #12 według WYNIKI.md.
