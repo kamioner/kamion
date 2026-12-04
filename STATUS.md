@@ -2114,3 +2114,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano preflight rozwiniętych ID z oboma źródłami, opis kontraktu CLI i 5 przypadków xUnit. Próby CLI po zmianie zwróciły exit 2 bez katalogu wyjściowego dla 4 kolizji, kontrola zapisała 3 CSV.
 - Następny krok — `dotnet test tools/physics-runner -c Release` oraz `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Pełne testy .NET 365/365. Selektor spoza kolidujących ID nadal dostaje exit 2 przed utworzeniem wyjścia, kanoniczny selektor `lane_change_80@laden40` przechodzi.
+- Następny krok — odczytać `Get-Content artifacts/codex-b276-s25/pytest-gis.log` po zakończeniu pytest i zapisać obrazy porównawcze oraz WYNIKI.md.
