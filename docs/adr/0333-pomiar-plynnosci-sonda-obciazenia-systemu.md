@@ -81,6 +81,12 @@ Wnioski:
 6. ProjectSettings: bez zmian.
 
 ## Konsekwencje
+
+- B-398: `frames.csv` ma czas względny wobec początku okna. Atrybucja dodaje skończone, nieujemne
+  `run.json → recording.windowStartRealtime_s` przed filtrowaniem czasu i dopasowaniem próbki sondy. Zero jest prawidłowe.
+  Przy braku lub błędzie metadanych CLI zwraca 2 oraz `invalid_frame_clock` w komunikacie i w żądanym raporcie JSON.
+  Taki raport zawiera diagnozę pola. Starszy `frametimes.csv` ma już czas playera i działa bez `run.json`.
+
 - Wyniki przejazdów #5/#6 nie są dowodem regresji gry; trzeba je powtórzyć z sondą na naprawdę wolnej maszynie.
 - Zostaje realny problem: ~1 klatka 40–90 ms na aktywację/zwolnienie kafla. Do zbadania profilerem na buildzie
   `-Development` (znacznik klatki aktywacji: `allowSceneActivation` → integracja sceny, `[WORLD] collision cooked`,

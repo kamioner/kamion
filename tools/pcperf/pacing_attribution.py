@@ -11,7 +11,7 @@ the contended part says the measurement was disturbed, not that the game hitched
 Usage:
   uv run --no-project python tools/pcperf/pacing_attribution.py <run_dir> [--threshold-ms 40] [--other-cpu 10]
       [--offset-s 0.5] [--t-min 10] [--t-max N] [--json out.json]
-Exit: 0 = report written; 2 = input missing.
+Exit: 0 = attribution completed; 2 = input missing or frame clock invalid.
 All thresholds are WORKING_VALUE (s24, one machine: i5-10400F / GTX 1070).
 """
 from __future__ import annotations
@@ -54,23 +54,32 @@ class Result:
     clean_slow_list: list = field(default_factory=list)
 
 
+class FrameClockError(ValueError):
+    pass
+
+
 def window_start_s(run: Path) -> float:
-    """frames.csv (-metrics) counts t_s from the start of the recording window; run.json gives that start in
-    realtimeSinceStartup. frametimes.csv (Boot diagnostics) already counts from the player start -> 0."""
+    """Return the -metrics recording start on the Unity realtimeSinceStartup clock."""
     p = run / "run.json"
-    if (run / "frames.csv").exists() and p.exists():
-        try:
-            return float(json.loads(p.read_text(encoding="utf-8"))["recording"]["windowStartRealtime_s"])
-        except (KeyError, ValueError, TypeError):
-            return 0.0
-    return 0.0
+    error = f"{p}: frames.csv requires a finite, non-negative recording.windowStartRealtime_s"
+    try:
+        value = json.loads(p.read_text(encoding="utf-8"))["recording"]["windowStartRealtime_s"]
+        if isinstance(value, bool):
+            raise TypeError("boolean recording start")
+        start = float(value)
+    except (OSError, KeyError, ValueError, TypeError, OverflowError) as exc:
+        raise FrameClockError(error) from exc
+    if not math.isfinite(start) or start < 0:
+        raise FrameClockError(error)
+    return start
 
 
 def read_frames(run: Path) -> list[tuple[float, float]]:
-    shift = window_start_s(run)
     for name in ("frames.csv", "frametimes.csv"):
         p = run / name
         if p.exists():
+            # Boot diagnostics already use the player clock.
+            shift = window_start_s(run) if name == "frames.csv" else 0.0
             out = []
             with p.open(newline="", encoding="utf-8") as f:
                 for row in csv.DictReader(f):
@@ -177,7 +186,14 @@ def main(argv=None) -> int:
                     help="count 'game not in foreground' as contention (s24 A/B E1/E2: no effect on its own, so off by default)")
     ap.add_argument("--json", type=Path, default=None)
     a = ap.parse_args(argv)
-    frames = read_frames(a.run_dir)
+    try:
+        frames = read_frames(a.run_dir)
+    except FrameClockError as exc:
+        status = "invalid_frame_clock"
+        print(f"{status}: {exc}", file=sys.stderr)
+        if a.json:
+            a.json.write_text(json.dumps({"status": status, "error": str(exc)}, indent=2), encoding="utf-8")
+        return 2
     sl = a.sysload or (a.run_dir / "sysload.csv")
     if not frames or not sl.exists():
         print(f"missing frames.csv/frametimes.csv or {sl}", file=sys.stderr)

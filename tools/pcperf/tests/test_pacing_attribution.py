@@ -3,6 +3,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pacing_attribution as pa  # noqa: E402
 
@@ -41,10 +43,42 @@ def test_unsampled_and_exit_codes(tmp_path):
     assert pa.main([str(tmp_path / "nope")]) == 2
 
 
-def test_frames_csv_shifted_by_window_start(tmp_path):
-    (tmp_path / "frames.csv").write_text("frame,t_s,frame_ms\n1,1.0,50\n", encoding="utf-8")
-    (tmp_path / "run.json").write_text('{"recording": {"windowStartRealtime_s": 12.5}}', encoding="utf-8")
-    assert pa.read_frames(tmp_path) == [(13.5, 50.0)]
+@pytest.mark.parametrize("name, metadata, expected_time, expected_contended", [
+    ("frames.csv", '{"recording":{"windowStartRealtime_s":20}}', 21, 1),
+    ("frames.csv", '{"recording":{"windowStartRealtime_s":0}}', 1, 0),
+    ("frametimes.csv", '{"recording":{"windowStartRealtime_s":20}}', 1, 0),
+    ("frametimes.csv", "{", 1, 0),
+])
+def test_frame_clock_matches_sysload(tmp_path, name, metadata, expected_time, expected_contended):
+    (tmp_path / name).write_text("frame,t_s,frame_ms\n1,1.0,55\n", encoding="utf-8")
+    (tmp_path / "run.json").write_text(metadata, encoding="utf-8")
+    (tmp_path / "sysload.csv").write_text("t_game_s,cpu_other_pct\n1.5,0\n21.5,35\n", encoding="utf-8")
+    frames = pa.read_frames(tmp_path)
+    assert frames == [(expected_time, 55.0)]
+    result = pa.attribute(frames, pa.read_sysload(tmp_path / "sysload.csv", 0.5),
+                          t_min=expected_time, t_max=expected_time)
+    assert (result.slow, result.slow_contended, result.slow_clean) == (1, expected_contended, 1 - expected_contended)
+
+
+@pytest.mark.parametrize("metadata", [
+    None, "{", "{}", '{"recording":[]}', '{"recording":{}}',
+    *[f'{{"recording":{{"windowStartRealtime_s":{value}}}}}'
+      for value in ('"bad"', "null", "true", "NaN", "1e999", "-1")],
+])
+def test_frames_csv_rejects_unusable_window_start(tmp_path, capsys, metadata):
+    _write(tmp_path, [(1.0, 55.0)], [(1.0, 0.0, 1), (21.0, 35.0, 1)])
+    (tmp_path / "frames.csv").write_text("frame,t_s,frame_ms\n1,1.0,55\n", encoding="utf-8")
+    if metadata is not None:
+        (tmp_path / "run.json").write_text(metadata, encoding="utf-8")
+    report_path = tmp_path / "pacing.json"
+    report_path.write_text('{"slow_clean":1}', encoding="utf-8")
+    assert pa.main([str(tmp_path), "--offset-s", "0", "--t-min", "0", "--json", str(report_path)]) == 2
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["status"] == "invalid_frame_clock"
+    assert "slow_clean" not in report
+    assert "run.json" in report["error"]
+    assert "recording.windowStartRealtime_s" in report["error"]
+    assert report["error"] in capsys.readouterr().err
 
 
 def test_missing_other_cpu_is_explicit_in_pacing_report(tmp_path, capsys):

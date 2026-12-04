@@ -2411,3 +2411,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok. `git show 33f1cc206 -- tools/pcperf docs/adr/0333-pomiar-plynnosci-sonda-obciazenia-systemu.md` i przeniesienie zależności B-252 do własnej gałęzi.
 - Krok 2. Przeniesiono kod, testy i ADR z 33f1cc206 (B-252) jako zależność w osobnym commicie. Testy atrybucji: 5/5.
 - Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_pacing_attribution.py` po dodaniu walidacji zegara.
+- Krok 3. Sprostowanie kroku 2: 4/4 testy atrybucji. CLI B-398 zwraca kod 2 i `invalid_frame_clock` przy wadliwym zegarze. W próbie po zmianie 6/6 wadliwych wejść odrzucono, a 20 s, 0 s, format dawny i oba przypadki brakującego CPU zachowały oczekiwaną semantykę.
+- Następny krok. `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
