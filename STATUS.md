@@ -2435,3 +2435,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Inwentaryzacja 81/81 tras wykazała zgodność list. Cztery bramki GIS przeszły 77/77 w 62,31 s. Opublikowano WYNIKI.md z B-403–B-406 oraz dowody, ze sprawdzeniem 12 sum SHA-256. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline f610b78bc..codex-backlog-r20-s25` i wprowadzenie propozycji według WYNIKI.md.
+
+## codex-b405-s25
+
+- Krok 1. Sprawdzono gałąź, HANDOVER, raport rundy 20 i ADR 0345. B-405 pozostaje otwarte: `-MuxOnly` podstawia czas uruchomienia remuksu, gdy brakuje znacznika wideo.
+- Następny krok. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r20-s25/proba-mux.ps1` lub równoważna próba w katalogu dowodów B-405, następnie zapis zegara przy przechwytywaniu.
