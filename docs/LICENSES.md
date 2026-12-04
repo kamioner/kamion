@@ -74,6 +74,8 @@ Sprawdzone, ale **niepobrane** (opcje `ingest.py --with nmpt|trees|lidar`): NMPT
 |---|---|---|---|---|---|---|---|
 | `gugik-nmpt-wcs-<kafel>` (bez manifestu; usługa WCS, źródło i sha256 odpowiedzi w `Data/Regions/<kafel>/forest_chm.json`) | NMPT 0,5 m (numeryczny model pokrycia terenu, skaning laserowy), PL-EVRF2007-NH, pobrany w siatce 1 m dla bbox kafla; data nalotu niepodana przez usługę (`UNVERIFIED`) | `https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel` (`DSM_PL-EVRF2007-NH`, `SCALEFACTOR=0.5`) | 2026-11-24: `dk65-04`, `dk65-05`, `dw671-tykocin-03` | dane otwarte GUGiK, Pgik art. 40a ust. 2 pkt 1; `LEGAL_REVIEW_REQUIRED` (jak NMT) | „Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)” | surowy model nie (`Data/raw/gugik/gugik-nmpt-wcs-<kafel>/dsm_1m.npz`, 6–8 MB); produkt pochodny tak: `Data/Regions/<kafel>/forest_chm.png` (siatka 4 m: wierzch koron nad NMT kafla i pokrycie ≥ 5 m, tylko lasy BDOT10k + 40 m; 21–133 kB, poza LFS) | wysokości drzew, luki, młodniki i linia koron HLOD lasów kafla (`tools/worldgen/streetscape/forest_chm.py`, `vegetation.py`, `forest_hlod.py`) |
 
+W B-256 format CHM 2 dodaje liczbę ważnych próbek NMPT − NMT w masce. Produkty `dk65-04` i `dk65-05` odtworzono z tych samych lokalnych odpowiedzi GUGiK i tego samego NMT. Atrybucja z tabeli obejmuje dodatkowy kanał oraz mapę diagnostyczną pilotażu.
+
 ## Bank Danych o Lasach (BDL)
 
 | ID | Źródło | URL | Pobrano | Licencja / warunki | Atrybucja | W gicie? | Użycie |

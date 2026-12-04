@@ -267,17 +267,18 @@ def chm_species(P, sp, fk, wet, inner=None):
 def chm_canopy(trees, chm):
     """ADR 0339: heights / prototypes of the canopy trees of one stand from the canopy height model; returns the
     trees left standing (openings and thinned cells drop theirs) and counters. Trees outside the grid are kept."""
-    n = {"gap": 0, "thinned": 0, "young": 0, "mature": 0, "scale_capped": 0}
+    n = {"gap": 0, "thinned": 0, "young": 0, "mature": 0, "scale_capped": 0, "fallback_canopy": 0}
     if not trees:
         return trees, n
     href = proto_href()
     P = np.array([[t["e"], t["n"]] for t in trees])
-    dom, stand, cov, inside = chm.sample(P)
+    dom, stand, cov, usable = chm.sample(P, CHM_GAP_H)
     keep = []
     r2 = chm_r2()
-    for t, d, c, ins, sh in zip(trees, dom, cov, inside, stand):
+    for t, d, c, use, sh in zip(trees, dom, cov, usable, stand):
         sp = t["p"][5:]
-        if not ins or sp not in CANOPY_SPECIES:
+        if not use or sp not in CANOPY_SPECIES:
+            n["fallback_canopy"] += int(not use and sp in CANOPY_SPECIES)
             keep.append(t)
             continue
         key = f"{t['e']},{t['n']}"
@@ -614,7 +615,8 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
     if chm is not None:                     # ground lower than its surroundings (alder hollows, ADR 0339)
         zf = np.asarray(zc, np.float64)
         wet_grid = (zf - ndimage.uniform_filter(zf, CHM_WET_WINDOW_M, mode="nearest")) < CHM_WET_TPI_M
-    chm_rep = {"stands": 0, "gap": 0, "thinned": 0, "young": 0, "mature": 0, "scale_capped": 0, "openings_m2": 0.0}
+    chm_rep = {"stands": 0, "gap": 0, "thinned": 0, "young": 0, "mature": 0, "scale_capped": 0,
+               "fallback_canopy": 0, "openings_m2": 0.0}
     chm_inner = None                        # r2: the inside of the forests (see CHM_EDGE_ZONE_M), prepared geometry
     if chm is not None and chm_r2():
         polys = []
@@ -852,7 +854,7 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
                         t["h"] = round(min(t["h"], hr[1] * 0.6 * (0.5 + 0.25 * bi)), 1)
             if use_chm and len(out) > n0:   # ADR 0339: the mantle stays under the measured stand behind it (a 12 m
                 Q = np.array([[t["e"], t["n"]] for t in out[n0:]])      # mantle before a 4 m plantation was a hedge)
-                _, st_h, _, ins = chm.sample(Q)
+                _, st_h, _, ins = chm.sample(Q, CHM_GAP_H)
                 for t, h_, in_ in zip(out[n0:], st_h, ins):
                     if in_ and t["p"] != "tree_shrub":
                         t["h"] = round(min(t["h"], max(2.0, float(h_) * (0.45 + 0.2 * bi))), 1)
@@ -894,7 +896,9 @@ def place(src, origin, hf, zc, blocked, report, overrides=None, hard=None, tree_
         if hs:
             chm_rep["canopy_h_m"] = {k_: round(float(np.percentile(hs, q_)), 1)
                                      for k_, q_ in (("p10", 10), ("p50", 50), ("p90", 90), ("max", 100))}
-        chm_rep["source"] = {k_: chm.meta.get("source", {}).get(k_) for k_ in ("product", "fetched", "survey_date")}
+        chm_rep["source"] = {k_: chm.meta.get("source", {}).get(k_)
+                             for k_ in ("product", "fetched", "survey_date", "missing_share")}
+        chm_rep["sample_coverage"] = chm.coverage_stats
         report["forest_chm"] = chm_rep
     if parks:  # ADR 0227: key only where `kind: park_replacement` is authored (no QA diff in other regions)
         report["park_replacements"] = {"applied": sorted(parks[k] for k in park_hits),
