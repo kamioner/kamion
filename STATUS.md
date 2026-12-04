@@ -2306,3 +2306,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Po zmianie pakiet audio 202/202. Cztery bramki budżetowe GIS 77/77.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b345-s25/proba.ps1 -Etap po` i porównanie wektorów mono.
+
+- Odbiór B-345 PASS offline. Mono 25/25 pasm z maks. |Δ| 0 dB. Raport 24 klipów silnika identyczny. Dwa stereo dostają wskazanie WAV i exit 1. Obejrzano wykresy przed i po.
+- Następny krok dla lidera po publikacji #12: `git cherry-pick daad2e1ba` lub scalenie gałęzi z WIP. Kafle do odświeżenia: 0. Dowody i WYNIKI.md są w katalogu zadania.
