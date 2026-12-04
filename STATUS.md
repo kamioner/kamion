@@ -2449,3 +2449,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Weryfikacja offline: pcperf 159/159, bramki budżetowe GIS 77/77, audio 258/258 przez skrypt rundy 16, tools/perf 92/92 z jego katalogu.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b406-s25/rysuj.py`, obejrzeć PNG i opublikować WYNIKI.md.
+
+- Krok 5. Obejrzano dwie plansze 960×764 z wyjścia CLI. WYNIKI.md i dowody skopiowano do wspólnego artifacts/codex-b406-s25, potwierdzając zgodność 19 sum SHA-256. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12. `git diff 6a8ea3ecd..codex-b406-s25`, potem próba na kopii CSV z jednego PID według WYNIKI.md.
