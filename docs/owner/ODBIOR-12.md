@@ -5,8 +5,9 @@ Szkic do uzupełnienia po zbudowaniu paczki. Lider wpisuje wariant buildu (68 ka
 Przy każdym kroku zapisz `OK` albo `BŁĄD`. Przy błędzie opisz miejsce, kierunek jazdy, objaw i kroki odtworzenia. Uruchom `Zbierz-logi.cmd` przed kolejnym startem gry. Zapisz zrzut lub nagranie, jeśli możesz. Klawisze podano dla domyślnych przypisań. [Jak zebrać logi i zrzuty](JAK-GRAC-PC.md#5-logi-dane-i-zrzuty)
 
 1. **Rozpakowanie i start.** Rozpakuj paczkę do osobnego katalogu i uruchom `Kamion-okno.cmd`. Zapisz konfigurację PC, wersję sterownika oraz `gitSha` i `contentHash` z `build-id.json`. W **Informacje → OpenStreetMap** sprawdź dopisek o bazie nawigacji **ODbL 1.0**. Otwórz `kamion-nav-odbl.zip` znajdujący się obok `Kamion.exe`.
-2. **Menu i dostępne starty.** Sprawdź uruchomienie Placu testowego oraz startów DW669, S8 i DW671 wskazanych przez lidera. Przy paczce 81 kafli sprawdź też start dla DW678. Zapisz nazwę wybranego startu i miejsce, w którym pojawił się zestaw. Dla Paderewskiego sprawdź stronę jezdni, kierunek i kolizję przy starcie.
+2. **Menu i dostępne starty.** Sprawdź Plac testowy i wykonaj [ścieżki z tabeli Boot](#próba-offline--wybór-startu-w-boot) osobno klawiaturą i padem. Zapisz liczbę kroków, nazwę startu i miejsce, w którym pojawił się zestaw. Dla Paderewskiego sprawdź stronę jezdni, kierunek i kolizję przy starcie.
    Pierwszy start i zachowanie ustawień po #11 sprawdź na kontach testowych według [arkusza profili Windows](ODBIOR-12-PROFILE.md).
+   - **Pierwsza jazda na placu (B-218).** Wykonaj [sześć kroków samouczka](JAK-GRAC-PC.md#pierwsza-jazda-na-placu) na domyślnych przypisaniach, najpierw klawiaturą, potem padem. Przed drugą próbą wróć do menu i ponownie wejdź na plac z tym samym wariantem sprzęgniętego zestawu. Zapisz `OK` albo `BŁĄD` osobno dla każdego kroku i urządzenia. Cała próba jest zaliczona, gdy wszystkie 12 obserwacji ma `OK`.
 3. **Przejazdy z naczepą.** Jedź w obu kierunkach na odcinkach z tabeli. Na każdym styku zwróć uwagę na uskoki, skoki naczepy, zapory, chwilowy zanik drogi, opóźnione doczytanie i zacięcie obrazu. Jeśli droga jest zamknięta zgodnie z mapą odbioru, sprawdź oznakowanie i objazd.
 4. **Nawigacja ciężarowa.** Wyznacz cel za stykiem kafli, przekrocz styk i sprawdź, czy prowadzenie i głos działają dalej. Zjedź raz z trasy i sprawdź przeliczenie. Przejedź wskazane przez lidera manewry objęte zakazem lub nakazem OSM, również z odcinkiem pośrednim. Sprawdź prowadzenie przez dostępny objazd, ograniczenia HGV i właściwą łącznicę. Przy błędzie zapisz początek, cel, trasę wybraną przez GPS i oznakowanie w miejscu manewru.
 5. **Powtórka odbioru #11.** Wykonaj kroki 2–11 poprzedniej listy oraz odsłuch w kabinie. Obejmują zapis sterowania i wyłączenia dolnych lusterek, obraz klasy II i IV w High, kamerę cofania, klakson, las w ruchu, wycieraczki, hamowanie i naczepę. Sprawdź także głos nawigacji na trasie ze skrętami. [Lista odbioru #11](ODBIOR-11.md)
@@ -25,6 +26,7 @@ Przy każdym kroku zapisz `OK` albo `BŁĄD`. Przy błędzie opisz miejsce, kier
 |---|---|
 | Wariant, rewizja, hash treści i SHA paczki oraz oferty ODbL | `UNVERIFIED` |
 | Komplet scen w logu playera, sucha próba pakowania i próba rozpakowania | `UNVERIFIED` |
+| B-218, pierwsza jazda na placu. Wynik sześciu kroków dla klawiatury i sześciu dla pada | `UNVERIFIED` |
 | Szwy, ciągłość korytarzy, KRTG i cztery bramki budżetowe na danych końcowych | `UNVERIFIED` |
 | High clear/overcast przed i po, lista kamer i oceny | `UNVERIFIED` |
 | 34 przebiegi porównawcze #11 i dodatkowe przejazdy #12. Podać sprzęt, klasyfikację i liczbę PASS/FAIL/INVALID. | `UNVERIFIED` |
@@ -65,3 +67,23 @@ Polecenie weryfikacji offline z katalogu repozytorium:
 ```
 
 Wyniki odnoszą się do syntetycznej próby. Odbiór rzeczywistego playera i jego oferty ODbL jest `UNVERIFIED`. Dla wybranego wariantu lider sprawdza log scen, zgodność sum po rozpakowaniu, starty i ekran **Informacje → OpenStreetMap**. Pełne hashe z próby są w `artifacts/codex-pack12-s25/pack12-after.xml`.
+
+## Próba offline · wybór startu w Boot
+
+Przed każdą ścieżką zacznij na profilu testowym bez zapisanego `menu.region`, w menu na monitorze, bez argumentu `scene`. Oba zakresy zawierają WorldC. Fokus jest na **Plac testowy**, a selektor pokazuje `bialystok-industrial-c`. Jeżeli profil pamięta dostępny start, selektor otworzy jego grupę i poniższe liczniki będą inne.
+
+`↓`, `←`, `→` oznaczają pojedyncze naciśnięcia strzałek albo krzyżaka. `OK` to Enter albo dolny przycisk pada (A). `↓×3` przenosi fokus na lewą strzałkę grup. Górne strzałki zawijają listę grup i ustawiają pierwszy wpis nowej grupy. Dolne strzałki zawijają odcinki bieżącej grupy. Liczniki podają kroki **do wyświetlenia wpisu / do zatwierdzenia startu**, wliczając ostatnie `OK`. Liczby są wyliczone z kodu, bez przytrzymywania przycisków.
+
+| Start | Sekwencja od domyślnego fokusu | 68 kafli | 81 kafli | Wpisy wyświetlane po drodze po opuszczeniu grupy bazowej |
+| --- | --- | ---: | ---: | --- |
+| DW669 — Bacieczki (`dw669-bacieczki`) | ↓×3 → OK ↓×2 OK | 5 / 8 | 5 / 8 | Pierwszy wpis DW669. |
+| DW669 — Paderewskiego (`dw669-paderewskiego`) | ↓×3 → OK ↓ OK×2 ↓ OK | 8 / 10 | 8 / 10 | Bacieczki, Starosielce. |
+| S8 — dojazd do Rzędzian (`s8-06`) | ↓×3 OK×2 ↓×2 OK | 5 / 8 | 5 / 8 | `dw678-01` jest niedostępny w wariancie 68 i dostępny w 81. Droga przez Bacieczki ma 6 / 9 kroków (↓×3 → OK×2 ↓×2 OK). |
+| DW671 — wyjazd z Jeżewa (`dw671-jezewo-01`) | ↓×3 OK×2 ↓ OK×3 ↓ OK | 9 / 11 | 9 / 11 | `dw678-01` jak dla S8, potem `s8-06`, `dw671-jezewo-03`, `dw671-jezewo-02`. Droga przez Bacieczki zamiast DW678 ma 11 / 13 kroków (↓×3 → OK×2 ↓ ← OK×3 ↓ OK). |
+| DW678 — Księżyno-Kolonia (`dw678-01`) | ↓×3 OK, przy 81 kaflach dodatkowo ↓×2 OK | 4 / — | 4 / 7 | W 68 wszystkie wpisy `dw678-01`–`dw678-13` pokazują „Region niedostępny w tej wersji gry”. Przycisk startu jest nieaktywny. |
+
+Żadna z tych ścieżek nie wyświetla odcinka przejazdowego. W obu zakresach pięć takich wpisów jest w grupie bazowej „Białystok i okolice” (`bialystok-wygoda`, `dk65-monki-03`, `dk65-monki-05`, `monki-e`, `dw671-tykocin-02`). Dodatkowa próba od Placu testowego: ↓×4 → OK×21 wyświetla Wygodę (`bialystok-wygoda`, 26 kroków). Sprawdź komunikat „Odcinek tylko do przejazdu” oraz nieaktywny start. Kod nadaje status przejazdowy tylko wpisowi z wgraną sceną.
+
+Wyniki odnoszą się do wersjonowanego katalogu i list z `scripts/build12-scope.py --stage 1|2 --mode scope`. Dostępność zależy od scen Low faktycznie zapisanych w playerze. Odbiór rzeczywistych naciśnięć, fokusu i spawnu ma status `UNVERIFIED` do próby w paczce oznaczonej `gitSha` i `contentHash`.
+
+Źródła: [katalog](../../game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json), [kolejność i dostępność](../../game/Assets/_Project/Gameplay/GameBootstrap.cs), [selektor](../../game/Assets/_Project/UI/BootMenu.cs), [fokus](../../game/Assets/_Project/UI/Layout/UiFocus.cs), [przejścia](../../game/Assets/_Project/Input/Display/MenuNavGrid.cs), [zakresy #12](../../scripts/build12-scope.py).

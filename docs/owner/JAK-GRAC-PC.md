@@ -177,6 +177,19 @@ Podczas jazdy możesz korzystać jednocześnie z klawiatury, pada o układzie Xb
 | Zwalniacz: słabiej | Z | wciśnięcie lewej gałki | `button3` |
 | Tempomat zjazdu | B | — (do przypisania) | — |
 
+#### Pierwsza jazda na placu
+
+W menu wybierz **Plac testowy**. Do ćwiczenia użyj zestawu ze sprzęgniętą naczepą i wolnego fragmentu placu. Zacznij po zamknięciu ustawień i innych paneli. Poniżej są domyślne przypisania. Jeśli je zmieniono, sprawdź je w sekcji 2.5. Gdy w kabinie trudno odczytać prędkość lub bieg, przełącz kamerę na widok zza ciężarówki (C, Tab lub górny przycisk pada).
+
+| Krok | Klawiatura | Pad | Po czym poznasz, że się udało |
+|---|---|---|---|
+| 1. Rozpoznaj postojowy | Bez naciskania klawiszy | Puść spusty i gałki | Zestaw stoi, prędkościomierz pokazuje 0 km/h, wskazanie biegu zaczyna się od D i świeci czerwona kontrolka **POSTOJOWY**. |
+| 2. Zwolnij postojowy | Przytrzymaj S lub ↓ i raz naciśnij Spację | Przytrzymaj lewy spust i raz naciśnij dolny przycisk | **POSTOJOWY** gaśnie. Zestaw nadal stoi na hamulcu roboczym. |
+| 3. Rusz | Puść hamulec i krótko naciśnij W lub ↑ | Puść lewy spust i lekko wciśnij prawy | Zestaw rusza do przodu, a prędkościomierz wskazuje ponad 0 km/h. |
+| 4. Skręć | Przy małej prędkości naciśnij krótko A lub D (albo ← lub →), potem puść | Wychyl lekko lewą gałkę w wybraną stronę, potem puść | Tor ciągnika zakrzywia się w wybraną stronę i naczepa podąża za nim bez kontaktu z przeszkodą. |
+| 5. Zatrzymaj zestaw | Puść gaz i przytrzymaj S lub ↓ | Puść prawy spust i przytrzymaj lewy | Prędkościomierz wskazuje 0 km/h i zestaw przestaje się przesuwać względem oznaczeń placu. |
+| 6. Zabezpiecz zestaw | Nadal trzymaj hamulec, wybierz luz klawiszem 2 i raz naciśnij Spację, potem puść hamulec | Nadal trzymaj lewy spust, wybierz luz prawym przyciskiem i raz naciśnij dolny, potem puść spust | Wskazanie zmienia się na N i zapala się **POSTOJOWY**. Po zwolnieniu hamulca roboczego zestaw nadal stoi. |
+
 ### 2.2 Światła, sygnały, wycieraczki i naczepa
 
 | Akcja | Klawiatura | Pad | Kierownica (G29, UNVERIFIED) | Mysz |

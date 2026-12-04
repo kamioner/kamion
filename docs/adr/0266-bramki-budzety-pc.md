@@ -166,3 +166,9 @@ cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools
 W drugim poleceniu oczekiwany jest kod 2 ze względu na celowo urwany przebieg. Dla kompletnych prób oczekiwane czasy
 skrót → menu wynoszą syntetycznie 2870 i 1730 ms, a wybór → jazda 1230 i 830 ms. Trzecia próba zwraca
 `INCOMPLETE`, `missing=["driving_ready"]` i `selection_to_driving_ms=null`.
+
+## Uzupełnienie s25 — pokrycie czasowe `frames.csv` (B-224)
+
+- Przy `endReason=duration` parser wymaga liczbowego `options.seconds` większego od rozgrzewki. Ostatnie `t_s` musi dojść do deklarowanego końca z tolerancją 0,0001 s wynikającą z zapisu F4. Raport MD podaje deklarowaną długość okna obok zmierzonej rozpiętości próbek po rozgrzewce.
+- Od końca rozgrzewki znikający lub powtarzający się numer klatki oznacza `INVALID`. Skok o dwa jest dopuszczalny przy zmianie sceny potwierdzonej w `loads[]` przez `firstFrameEnd_s` przeliczone względem `windowStartRealtime_s`. Recorder celowo opuszcza pierwszy Update nowej sceny.
+- Jeśli odstęp od poprzedniego `t_s` lub końca rozgrzewki, po odjęciu czasu zarejestrowanej klatki, przekracza 1 s (`WORKING_VALUE`), zapis również dostaje `INVALID` i kod 2. Czas zapisanej wolnej klatki dalej wchodzi do budżetu. Próg kompensuje możliwe różnice zegara Update i `frame_ms`. Pomiar progu w playerze jest `UNVERIFIED`.
