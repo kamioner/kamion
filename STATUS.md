@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport rundy 12 i `rail.Plan` na `18edbd96a` potwierdzają wybór najdłuższej składowej i przyjęcie styku punktowego. W HANDOVER i WYNIKI brak wcześniejszego odbioru B-266. Przeczytano ADR 0217, 0223 i 0268.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b266-s25/evidence.py przed`
+
+## codex-b266-s25 · pomiar przed
+
+- Próba rundy 12 daje 10 z 20 m w kaflu i przyjęty styk punktowy. Zapisano PNG, geometrie i odciski siatek z pięciu dostępnych migawek OSM w artefaktach zadania.
+- Następny krok po poprawce. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_rail_0217.py`
