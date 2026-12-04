@@ -93,6 +93,12 @@ Wnioski:
   wskazują obie granice w sekundach. Górna granica nieograniczona ma w JSON wartość `null`.
   Obie granice są włączne. Jedna poprawna klatka wystarcza do atrybucji także przy zerze przekroczeń.
 
+- B-441. `seconds_sampled` oraz `seconds_contended` liczą po jednej jednostce na przedział sondy pokrywający
+  dowolny moment wybranego okna na zegarze playera. Raport używa tej samej reguły co atrybucja klatki: obowiązuje
+  pierwsza próbka kończąca się w tym momencie lub później, z tolerancją do 2,5 s. Próbka z końcem po `--t-max`
+  wchodzi do raportu, jeśli pokrywa jeszcze górną granicę okna. Liczniki zachowują jednostkę nominalnej próbki sondy
+  (domyślnie jedna na sekundę). Przedział z częściowym pokryciem liczy się w całości.
+
 - Wyniki przejazdów #5/#6 nie są dowodem regresji gry; trzeba je powtórzyć z sondą na naprawdę wolnej maszynie.
 - Zostaje realny problem: ~1 klatka 40–90 ms na aktywację/zwolnienie kafla. Do zbadania profilerem na buildzie
   `-Development` (znacznik klatki aktywacji: `allowSceneActivation` → integracja sceny, `[WORLD] collision cooked`,

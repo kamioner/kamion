@@ -5,6 +5,7 @@ sysload.csv written next to it by scripts/sysload-sampler.ps1 (CPU of the game /
 GPU P-state). A frame is "contended" when the sysload sample covering it shows other processes at or above --other-cpu
 (% of the whole machine), a GPU P-state outside P0–P2, or the game window outside the foreground when
 --require-foreground is enabled. Without any contention signal, clean requires a valid other-CPU reading.
+The sysload second counters count sample intervals that cover any time in the selected window.
 Gate 3 (D69: <= 12 frames > 40 ms per trip) should be judged on the clean part;
 the contended part says the measurement was disturbed, not that the game hitched.
 
@@ -141,12 +142,17 @@ def attribute(frames, samples, threshold_ms=40.0, other_cpu=10.0, t_min=10.0, t_
               require_fg=False, max_gap_s=2.5) -> Result:
     res = Result()
     ts = [s.t for s in samples]
-    contended_secs = set()
-    for s in samples:
+    # Like frame matching below, coverage belongs to the first sample ending at or after a time,
+    # up to max_gap_s before its end. The sample covering t_max can end outside the window.
+    first_sample = bisect.bisect_left(ts, t_min)
+    stop_sample = min(len(ts), bisect.bisect_left(ts, t_max) + 1)
+    for i in range(first_sample, stop_sample):
+        s = samples[i]
+        if (i > first_sample and s.t == ts[i - 1]) or s.t - t_max > max_gap_s:
+            continue
+        res.seconds_sampled += 1
         if contention_reasons(s, other_cpu, require_fg):
-            contended_secs.add(round(s.t))
-    res.seconds_sampled = len(samples)
-    res.seconds_contended = len(contended_secs)
+            res.seconds_contended += 1
     for t, ms in frames:
         if t < t_min or t > t_max:
             continue

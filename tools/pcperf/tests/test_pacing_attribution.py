@@ -1,4 +1,5 @@
 """ADR 0333: pacing_attribution splits slow frames into clean, contended and unsampled."""
+import csv
 import json
 import sys
 from pathlib import Path
@@ -41,6 +42,36 @@ def test_unsampled_and_exit_codes(tmp_path):
     assert r.slow_unsampled == 1
     assert pa.main([str(tmp_path)]) == 0
     assert pa.main([str(tmp_path / "nope")]) == 2
+
+
+@pytest.mark.parametrize("samples, last_frame, expected", [
+    ("11,0\n12,0\n", 11.5, (2, 0, 2, 0, 0)),
+    ("3,35\n11,0\n12,0\n20,35\n", 11.5, (2, 0, 2, 0, 0)),
+    ("3,35\n11,35\n12,0\n20,35\n", 11.5, (2, 1, 1, 1, 0)),
+    ("3,35\n11,0\n12.25,35\n20,35\n", 12, (2, 1, 1, 1, 0)),
+    ("3,35\n11,0\n15,35\n20,35\n", 12, (1, 0, 1, 0, 1)),
+    ("11,0\n11.75,35\n12.25,35\n12.25,0\n", 12, (3, 2, 1, 1, 0)),
+    ("11,0\n12,0\n12.25,35\n", 12, (2, 0, 2, 0, 0)),
+])
+@pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
+def test_sysload_window(tmp_path, name, shift, samples, last_frame, expected):
+    (tmp_path / name).write_text(
+        f"t_s,frame_ms\n{10.5 - shift},55\n{last_frame - shift},60\n", encoding="utf-8",
+    )
+    (tmp_path / "run.json").write_text(json.dumps({
+        "recording": {"windowStartRealtime_s": shift},
+    }), encoding="utf-8")
+    (tmp_path / "sysload.csv").write_text(
+        "t_game_s,cpu_other_pct\n" + "".join(
+            f"{float(t) + 0.5},{cpu}\n" for t, cpu in csv.reader(samples.splitlines())
+        ), encoding="utf-8",
+    )
+    output = tmp_path / "pacing.json"
+    assert pa.main([str(tmp_path), "--t-min", "10", "--t-max", "12", "--json", str(output)]) == 0
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert tuple(report[key] for key in (
+        "seconds_sampled", "seconds_contended", "slow_clean", "slow_contended", "slow_unsampled",
+    )) == expected
 
 
 @pytest.mark.parametrize("name, metadata, expected_time, expected_contended", [
