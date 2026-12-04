@@ -2381,3 +2381,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-hud-p3-s25','C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25' -Filter WYNIKI.md
 - Krok 4. Obejrzano cztery archiwalne plansze przed/po oraz wykres B-376. Raport z TOP-20, proponowanym wierszem ODBIOR-12, logami i obrazami przekazano do wspólnego artifacts/codex-backlog-r18-s25/. Zweryfikowano 20 unikalnych plików i zgodność kopii. Uruchomienia Unity i redo: 0.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 9294618e4..codex-backlog-r18-s25
+
+## codex-b376-s25
+
+- Krok 1. Sprawdzono ADR 0152, raport M38, HANDOVER i raporty zadań. B-376 odtworzone na bazie `0f936a396`: różnica 98,99 pkt proc., CI od −14,14 do 13,16 pkt proc., werdykt `no-significant-difference`. Bazowe testy tools/perf 66/66.
+- Następny krok po wdrożeniu. Z `tools/perf`: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B ../../artifacts/codex-b376-s25/proba.py po`.
