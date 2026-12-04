@@ -223,6 +223,48 @@ def test_scene_check_cli_exit_codes(tmp_path, capsys):
     capsys.readouterr()
 
 
+@pytest.mark.parametrize("repeated_scene", [None, "region", "base"])
+def test_build12_scene_log(tmp_path, monkeypatch, capsys, repeated_scene):
+    monkeypatch.syspath_prepend(str(REPO / "scripts"))
+    build12 = load("build12_scope_t", "build12-scope.py")
+    monkeypatch.setattr(build12, "ROOT", tmp_path)
+    regions = ["a-1", "b-2"]
+    catalog = fake_catalog(tmp_path, regions, regions)
+    monkeypatch.setattr(build12.cbs.pw, "REGION_CATALOG", catalog)
+    first_queue = tmp_path / "artifacts/regen-wave-18-s25/queue-full.csv"
+    second_queue = tmp_path / "Data/Plans/d67-etap1/queue.csv"
+    for queue, region in zip((first_queue, second_queue), regions):
+        queue.parent.mkdir(parents=True)
+        queue.write_text(f"tile\n{region}\n", encoding="utf-8")
+    (tmp_path / "Data/build_regions.d67-etap1.json").write_text(
+        json.dumps({"regions": ["d67-full"]}), encoding="utf-8"
+    )
+    project = fake_project(tmp_path / "game", region_scenes("a-1", True) + region_scenes("b-2", True))
+    regions_dir = fake_regions_dir(tmp_path / "Data", regions)
+    boot = "Assets/_Project/Core/Scenes/Boot.unity"
+    scenes = ["Assets/_Project/World/Scenes/DrivingLab.unity"] + region_scenes("a-1", True) + region_scenes("b-2", True)
+    repeated_path = {"region": scenes[1], "base": boot}.get(repeated_scene)
+    added = [repeated_path] if repeated_path else []
+    log = tmp_path / "build-win.log"
+    log.write_text(log_line([boot]) + log_line(scenes + added), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["build12-scope.py", "--stage", "1", "--mode", "scenes", "--log", str(log)])
+    expected_exit = 1 if repeated_path else 0
+    assert build12.main() == expected_exit
+    scope_output = capsys.readouterr()
+    if repeated_path:
+        assert scope_output.err.splitlines() == [f"log: duplicate scene path (2 entries): {repeated_path}"]
+    else:
+        assert json.loads(scope_output.out)["log"]["scenes"] == 10
+        assert json.loads(scope_output.out)["log"]["uniqueScenes"] == 10
+
+    assert cbs.main(["--project", str(project), "--catalog", str(catalog), "--regions-dir", str(regions_dir),
+                     "--require-tiles", "--require-high", "--log", str(log), "--json"]) == expected_exit
+    checked = json.loads(capsys.readouterr().out)
+    assert checked["log"]["scenes"] == 10 + len(added)
+    assert checked["log"]["uniqueScenes"] == 10
+    assert checked["log"]["duplicateScenes"] == ({repeated_path: 2} if repeated_path else {})
+
+
 # ---------------------------------------------------------------- the real catalog (data-driven, no hard-coded counts)
 
 def test_real_catalog_resolves_and_covers_region_data():

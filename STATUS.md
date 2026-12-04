@@ -2241,3 +2241,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeczytano opis i kryterium B-316 z rundy 15, ADR 0235/0261 oraz BUILD-12. W raportach i HANDOVER brak dowodu zamknięcia. `check-build-scenes.py` liczy wszystkie pozycje, a bramka #12 porównuje zbiory regionów.
 - Następny krok po dodaniu sondy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist/test_build_hygiene.py -k build12_scene_log`.
+
+- Próba przed zmianą: pełna lista ma 10 pozycji, ale brak licznika unikalnych ścieżek. Duplikat sceny Low i duplikat Boot dają po 11 pozycji, 0 błędów i exit 0. Dowód: `artifacts/codex-b316-s25/przed.txt`.
+- Następny krok: wdrożyć sprawdzanie duplikatów w `scripts/check-build-scenes.py` i powtórzyć `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/dist/test_build_hygiene.py -k build12_scene_log`.
