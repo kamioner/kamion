@@ -2216,3 +2216,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Poziom Deflate 0–9 jest przypisywany wszystkim wpisom ZIP, a nieprawidłowy poziom odrzucany przed planowaniem i zapisem. 5/5 prób regresji przechodzi.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- Odbiór offline B-310 zakończony. 183/183 testów dystrybucji i budżetów GIS. Przy 0 i 9 wpis ma odpowiednio 4 101 B i 20 B, SHA-256 i rozpakowanie zgodne. Obejrzano PNG przed/po. Kafle do odświeżenia: 0.
+- Raport: artifacts/codex-b310-s25/WYNIKI.md. Następny krok dla lidera po publikacji #12: git log --reverse --oneline 027bf9722..codex-b310-s25
