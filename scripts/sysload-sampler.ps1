@@ -27,7 +27,7 @@ param(
 $ErrorActionPreference = 'Stop'
 try { [Diagnostics.Process]::GetCurrentProcess().PriorityClass = 'BelowNormal' } catch { }
 New-Item -ItemType Directory -Force $OutDir | Out-Null
-$OutDir = (Resolve-Path $OutDir).Path
+$OutDir = (Resolve-Path -LiteralPath $OutDir).Path
 $inv = [Globalization.CultureInfo]::InvariantCulture
 
 Add-Type -Namespace KamionProbe -Name Win -MemberDefinition @'
@@ -57,7 +57,7 @@ $meta = [ordered]@{
     gameStartLocal = $gameStart.ToString('o'); logicalCpus = $ncpu; intervalMs = $IntervalMs
     note = 'cpu_* in % of the whole machine; t_game_s = wall - game process StartTime (Unity realtimeSinceStartup starts ~0.3-1 s later, UNVERIFIED offset)'
 }
-$meta | ConvertTo-Json | Set-Content (Join-Path $OutDir 'sysload-meta.json') -Encoding utf8NoBOM
+$meta | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $OutDir 'sysload-meta.json') -Encoding utf8NoBOM
 
 $csvPath = Join-Path $OutDir 'sysload.csv'
 $sw = [IO.StreamWriter]::new($csvPath, $false, [Text.UTF8Encoding]::new($false))

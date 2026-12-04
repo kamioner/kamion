@@ -71,7 +71,12 @@ foreach ($c in $Configs) {          # config-major: every tier gets all points e
         }
         if ($busy) { Write-Status "ABORT: machine busy > 2 h ($busy)"; exit 3 }
         if (Get-Process -Name Kamion -ErrorAction SilentlyContinue) { Write-Status "skip: Kamion already running"; Start-Sleep 30; continue }
-        if (Test-Path $dir) { Remove-Item -Recurse -Force $dir }
+        $attemptId = [guid]::NewGuid().ToString('N')
+        if (Test-Path -LiteralPath $dir) {
+            $archiveDir = Join-Path $Root 'previous-attempts'
+            New-Item -ItemType Directory -Force $archiveDir -ErrorAction Stop | Out-Null
+            Move-Item -LiteralPath $dir -Destination (Join-Path $archiveDir "$($p.id)__$($c.id)-$attemptId") -ErrorAction Stop
+        }
         $a = @('-NoProfile', '-File', (Join-Path $Main 'scripts\pc-metrics.ps1'),
             '-Exe', $Exe, '-Scene', $p.scene, '-Tier', $c.tier, '-Fps', $c.fps, '-Width', 1920, '-Height', 1080,
             '-DurationSeconds', $DurationSeconds, '-WarmupSeconds', 8, '-OutDir', $dir,
@@ -79,8 +84,7 @@ foreach ($c in $Configs) {          # config-major: every tier gets all points e
         if ($c.vsync -ge 0) { $a += @('-VSync', $c.vsync) }
         if ($c.cls) { $a += @('-Class', $c.cls) }
         if ($DryRun) { Write-Host "pwsh $($a -join ' ')"; continue }
-        New-Item -ItemType Directory -Force $dir | Out-Null
-        & pwsh @a *> (Join-Path $dir 'pc-metrics.stdout.txt')
+        & pwsh @a *> (Join-Path $Root "$($p.id)__$($c.id)-$attemptId.stdout.txt")
         Write-Status "$n/$total $($p.id) $($c.id) exit=$LASTEXITCODE"
         Start-Sleep 5
     }

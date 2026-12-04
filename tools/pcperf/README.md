@@ -21,6 +21,10 @@ uv run --no-project python tools/pcperf/pc_metrics.py artifacts/pc/<maszyna>/<ts
 uv run --no-project --with pytest pytest tools/pcperf/tests -q
 ```
 
+Każda próba wymaga nowego lub pustego katalogu `-OutDir`. Skrypt zakłada tam `.pc-metrics-run` przed startem playera
+i zachowuje znacznik także po przerwanym starcie. Ponowny pomiar wymaga innej ścieżki. Przy przechwytywaniu stdout
+zapisz go poza katalogiem próby. Ścieżki danych playera i jego logu ustawia `-OutDir`.
+
 Argumenty playera (czyta `PcMetricsOptions.Parse`): `-metrics <dir>` (wymagany), `-metricsSeconds 90`, `-metricsWarmup 5`,
 `-metricsStart boot|region` (domyślnie `region`, gdy podano `-scene`), `-metricsTimeout 300`, `-metricsVsync 0|1`,
 `-metricsScreenshot 0|1`, `-metricsQuit 0|1` (domyślnie 1 — player sam się zamyka; kod wyjścia 0 = OK, 3 = brak regionu w czasie, 4 = błąd zapisu),

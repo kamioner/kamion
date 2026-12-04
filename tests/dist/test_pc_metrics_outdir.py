@@ -112,6 +112,21 @@ def test_interrupted_start_consumes_directory(measure, tmp_path):
     assert snapshot(out) == {".pc-metrics-run": b""}
 
 
+def test_missing_player_output_cannot_match_neighboring_run(measure, tmp_path):
+    run, _ = measure
+    old = tmp_path / "measurement a"
+    old.mkdir()
+    (old / "run.json").write_bytes(b"prior session\r\n")
+    before = snapshot(old)
+    out = tmp_path / "measurement [ab]"
+    result = run(out, no_player_output=True)
+    assert result.returncode == 2, result.stderr
+    assert "PLAYER_DOUBLE_CALLED" in result.stdout
+    assert "PARSER_DOUBLE_CALLED" not in result.stdout
+    assert (out / "process.csv").is_file()
+    assert snapshot(old) == before
+
+
 @pytest.mark.parametrize("flag", ["METRICS", "logFile"])
 def test_extra_cannot_redirect_output(measure, tmp_path, flag):
     run, _ = measure

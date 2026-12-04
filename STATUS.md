@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Osiem prób regresji na atrapach. Stary wrapper uruchamia playera na starym katalogu i zapisuje nowe pliki, a dla zastanego `run.json` woła parser nawet przy braku nowych danych playera.
 - Następny krok. Po rezerwacji `-OutDir` uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist/test_pc_metrics_outdir.py`.
+
+## codex-b285-s25 · poprawka i testy
+
+- Wrapper rezerwuje pusty katalog przed startem i odrzuca jego ponowne użycie. Wywołania seryjne zachowują poprzednie próby i zapisują stdout poza katalogiem próby.
+- Wyniki offline. Regresje B-285 9/9, zestaw PC z testem wznowienia 102/102, bramki GIS 77/77. Następny krok. `git diff --check f6acd79f1` i odbiór plansz z logów przed publikacją WYNIKI.md.
