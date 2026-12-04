@@ -94,6 +94,11 @@ Skrypt: `scripts/package-windows.py` (stdlib, Python ≥ 3.10). Zip powtarzalny 
 checkoutu (bez `--allow-dirty`), braku `Kamion.exe`/`Kamion_Data`/`UnityPlayer.dll`. `--release` dodatkowo kończy
 się kodem 3 przy otwartych blokerach z §5. Testy: `uv run --no-project --with pytest pytest tests/dist -q` (CI: job `dist-tests`).
 
+Katalog wyjściowy `--out-dir` (domyślnie `artifacts/dist`) musi leżeć poza folderem buildu. Skrypt sprawdza
+rzeczywistą lokalizację po rozwiązaniu ścieżek przed utworzeniem planu, także z `--dry-run`. Wskazanie folderu
+buildu lub jego podkatalogu kończy się kodem 2 przed zapisem. Dzięki temu kolejny przebieg nie wciąga własnego
+ZIP-a, sumy SHA ani manifestu do paczki.
+
 ## 3. Zip vs instalator, podpis, wersje
 
 ### 3.1 Zip (zalecany) vs instalator

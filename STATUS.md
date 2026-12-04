@@ -2241,3 +2241,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git merge --no-ff --no-commit codex-b307-s25
 - B-307: Wspólna walidacja okien WAV przed pomiarem, z zachowaniem reguł kalibracji gainu i true peak.
 - Następny krok: git merge --no-ff --no-commit codex-b313-s25
+- B-313: Wyjście wewnątrz buildu jest odrzucane przed planem i przez zapis bezpośredni. Zachowano katalog tymczasowy ZIP.
+- Następny krok: git merge --no-ff --no-commit codex-b306-s25

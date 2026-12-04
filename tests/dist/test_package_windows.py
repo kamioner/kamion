@@ -305,6 +305,36 @@ def test_build_json_identity_and_folder_fallback(tmp_path, capsys, has_metadata)
     }
 
 
+@pytest.mark.parametrize("location", ["root", "nested", "relative"])
+def test_output_inside_build_rejected_before_planning(tmp_path, monkeypatch, capsys, location):
+    build = make_build(tmp_path)
+    out = build if location == "root" else build / "Kamion_Data" / "dist"
+    monkeypatch.chdir(tmp_path)
+    if location == "relative":
+        args = [build.name, "--out-dir", str(Path(build.name, "unused", "..", "Kamion_Data", "dist"))]
+    else:
+        args = [str(build), "--out-dir", str(out)]
+    before = sorted(build.rglob("*"))
+
+    def unexpected_plan(*args):
+        pytest.fail("output validation must precede package planning")
+
+    monkeypatch.setattr(pw, "plan_package", unexpected_plan)
+    for flags in ([], [], ["--dry-run"]):
+        assert pw.main([*args, *flags]) == 2
+        assert "--out-dir must be outside the build directory" in capsys.readouterr().err
+    assert sorted(build.rglob("*")) == before
+
+
+def test_writer_rejects_output_inside_build(tmp_path):
+    build = make_build(tmp_path)
+    plan = pw.plan_package(build)
+    out = build / "dist"
+    with pytest.raises(pw.PackageError, match="--out-dir must be outside the build directory"):
+        pw.write_package(plan, out, {})
+    assert not out.exists()
+
+
 def test_notices_from_attributions(tmp_path):
     res = tmp_path / "Resources"
     (res / "About").mkdir(parents=True)
