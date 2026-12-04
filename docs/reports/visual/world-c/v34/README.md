@@ -11,7 +11,7 @@ CC0 photos: Wikimedia Commons, licences in `docs/REFERENCES.md`.
 | `ba_low_dk8_overcast.jpg`, `ba_high_dk8_overcast.jpg` | DK8 from the cab: lit 6-view impostors (no crossed-quad slivers), understorey (hazel, young pine / birch) instead of a swept beige hall, needle / moss floor |
 | `ba_low_dk8_lowsun.jpg` | the beige "camouflage" on the stand edge (r3 W2) is gone: impostors and HLOD walls are lit by the sun and the sky SH like the near trees |
 | `crop_dk8_arcs_low.jpg` | the dotted arcs over the forest on Low (v3.3 README "known, not fixed"): HLOD edge walls sampled the wrapped bottom rows at v = 1; V clamped + speck-free bake |
-| `photo_tysiaclecia_vs_dk8.jpg` | CC0 photo of Al. Tysiąclecia (pines behind the service road) above the High DK8 frame |
+| `photo_tysiaclecia_vs_dk8.jpg` | CC0 photo near Al. Tysiąclecia 46 (Rakoon, 2019-12-24), above the High frame from the DK8/DK19 exit camera. Use the photo for the access-road silhouette. Exact photo pose and tree species are UNVERIFIED. |
 | `signs_putry_entry.jpg` | Andersa approach to Rondo Putry: E-1 diagram, A-7 over C-12 with rim and weathering, exit board; CC0 photo of Rondo Putry |
 | `ba_stretch04_signs.jpg` | approach to Rondo Bieżeństwa before / after (C-9 on islands, exit boards facing the ring traffic) |
 | `blender_dk8_before_after.jpg` | Blender control render, low sun, before / after |

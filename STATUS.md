@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `27b19e610`. B-010 dotyczy palikowanych drzew i skarpy. W historii B-234 znaleziono zestawienie v3.4 z dwiema różnymi osiami widoku. Commons identyfikuje blok nr 46 i datę 2019-12-24.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b234-s25/plan.py` po przygotowaniu pomiaru GUGiK i osi dróg.
+
+## codex-b234-s25 · korekta nasadzeń
+
+- Porównano GUGiK 2019/2024 i NMPT. Przy północnym narożniku boiska w zapisanych instancjach są tylko dwa krzewy. Dodano pięć pozycji opartych na maksimach koron (8,2–10,4 m) przy dojeździe OSM 344253267. Doprecyzowano opis porównania v3.4.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_greenery_b010.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
