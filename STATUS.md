@@ -2576,3 +2576,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b422-s25 — odtworzenie
 - Baza `9a04ec2fd`. Raport rundy 25, HANDOVER i wcześniejsze B-372/B-404 potwierdzają zakres. Agregator G3 nadal kluczuje zrzuty według samej nazwy. Na bazie 5/5 nowych przypadków nie spełnia odbioru.
 - Następny krok: zmienić klucz na ścieżkę względną i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b422-s25/test-after tests/gate3`.
+
+- Wdrożono ścieżki względne od katalogu telefonu w obu kontrolach i zachowano klasyfikację kabiny według nazwy pliku. Zestaw G3: 72 zaliczone, 6 warunkowo pominiętych w Windows.
+- Następny krok: `Get-Content artifacts/codex-b422-s25/pytest-gis.log`, potem zestawić plansze i raporty z `test-before` i `test-after`.
