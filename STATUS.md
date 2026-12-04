@@ -2388,3 +2388,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b393-s25/proba.py po`
 - Krok 2. Skrypt zwraca `dimension_mismatch` z wymiarami źródłowymi i kontynuuje serię (kod 0, zapis JSON). Zgodne pary clear i overcast dały JSON identyczny bajtowo z bazą. Dodano test regresyjny.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 3. Zaliczone 78/78 testów, w tym 77/77 GIS. Obejrzano PNG przed i po. Raport i dowody skopiowano do głównego katalogu artefaktów i sprawdzono SHA-256 kopii. 0 kafli do odświeżenia. High clear i overcast w Unity do potwierdzenia przez lidera po #12.
+- Następny krok dla lidera po publikacji #12. `git merge --no-ff codex-b393-s25`, potem kontrola WorldC z komendą z WYNIKI.md.
