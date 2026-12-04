@@ -2281,3 +2281,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Testy audio: 17 błędów importu bez nakładki → 197/197 po dodaniu czterech zgodnych archiwów uv do PYTHONPATH procesu wgpy. Gotowa komenda i logi w artifacts/codex-backlog-r16-s25/.
 - Następny krok: pwsh -NoProfile -File artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','artifacts/codex-backlog-r16-s25/proby.py')
 
+
+- Odtworzono 20 kandydatów B-336–B-355 na danych syntetycznych. GIS, parser streamingu i PC Boot 85/85. Obejrzano cztery archiwalne klatki High na dwóch planszach clear/overcast.
+- Następny krok: Get-Content artifacts/codex-backlog-r16-s25/WYNIKI.md; git diff --check 8c49522bb..HEAD
+
