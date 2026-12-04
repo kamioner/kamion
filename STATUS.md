@@ -2245,3 +2245,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git merge --no-ff --no-commit codex-b306-s25
 - B-306: Spektrogramy GPS mają odrębne nazwy i przypisania w JSON.
 - Następny krok: git merge --no-ff --no-commit codex-b308-s25
+- B-308: Duplikaty etykiet są odrzucane przed odczytem WAV. Poprawne okna przechodzą wspólną walidację ramek.
+- Następny krok: git merge --no-ff --no-commit codex-b310-s25
