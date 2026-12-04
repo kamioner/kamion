@@ -2008,3 +2008,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - .NET 147/147, GIS 77/77. Obejrzano PNG przed mutacją i po dwóch mutacjach kopii. Raport i dowody w artifacts/codex-b233-s25. Import i odsłuch #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12. `git show f3318ddf3 -- tools/nav-runner/Tests/NavVoicePackTests.cs`. Po integracji i zajęciu slotu heavy: `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter Game.Tests.NavVoicePlayer0328Tests`.
+
+## codex-b251-s25 · rozpoznanie
+
+- Baza `27b19e610`. W HANDOVER i raportach znaleziono propozycję B-251, bez dowodu realizacji. Parser pokazuje indeksy scen, a rejestrator nadaje je kolejno dla ładowań Single. Ślad przejść addytywnych zapisuje WorldStreamer w Player.log.
+- Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`.
