@@ -2079,3 +2079,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Shader liczy próg grupy ze zmodyfikowaną szansą pojedynczego pokoju. Komentarze CPU i ADR 0199 opisują `p` jako docelowy udział okien.
 - Następny krok. `uv run --no-project python artifacts/codex-b269-s25/proba.py`
+
+## codex-b269-s25 · próba D3D11 offline
+
+- WARP wykonał funkcję HLSL przed i po dla 393 216 kotew w 17 stanach. Maksymalny błąd udziału 4,40 → 0,27 pp. Obejrzano obie plansze masek emisji.
+- Następny krok. `Get-Content artifacts/codex-b269-s25/pytest.log`
