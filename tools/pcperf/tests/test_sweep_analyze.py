@@ -63,6 +63,51 @@ def read_fit(path):
                       parse_constant=invalid_constant)
 
 
+@pytest.mark.parametrize(("metadata", "diagnostic"), [
+    (None, "FileNotFoundError"),
+    ('{"timestamp":', "JSONDecodeError"),
+    ("[]", "expected a JSON object"),
+    ("{}", "timestamp"),
+    ('{"timestamp":"20261131-062000"}', "ValueError"),
+])
+@pytest.mark.parametrize("valid_count", [2, 3])
+def test_sweep_excludes_unusable_metadata(tmp_path, capsys, metadata, diagnostic, valid_count):
+    for i, (tris, draws) in enumerate([(1, 1), (2, 1), (1, 2)][:valid_count]):
+        make_report(tmp_path, f"valid-{i}", tris=tris, draws=draws, frame=2 + 3 * tris + 4 * draws)
+    make_report(tmp_path, "rejected")
+    meta = tmp_path / "runs" / "rejected__unc-High" / "pc-metrics-meta.json"
+    if metadata is None:
+        meta.unlink()
+    else:
+        meta.write_text(metadata, encoding="utf-8")
+
+    main(tmp_path)
+
+    output = capsys.readouterr()
+    assert str(meta) in output.err
+    assert diagnostic in output.err
+    with (tmp_path / "summary.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert {row["point"] for row in rows if not row["fit_exclusion"]} == {
+        f"valid-{i}" for i in range(valid_count)
+    }
+    rejected, = [row for row in rows if row["fit_exclusion"]]
+    assert (rejected["point"], rejected["fit_exclusion"], rejected["frame_p50"]) == (
+        "rejected", "invalid_metadata", "",
+    )
+    fit = read_fit(tmp_path)["High"]
+    assert (fit["candidates"], fit["n"], fit["rank"], fit["excluded"]) == (
+        valid_count + 1, valid_count, valid_count, 1,
+    )
+    assert fit["excluded_by_reason"] == {"invalid_metadata": 1}
+    if valid_count == 3:
+        assert fit["status"] == "fitted"
+        assert [fit["frame_ms"][key] for key in ("a", "b_per_Mtris", "c_per_kdraws")] == pytest.approx([2, 3, 4])
+    else:
+        assert fit["reason"] == "insufficient_samples"
+        assert fit["frame_ms"] is None
+
+
 def test_sweep_full_rank_short_collinear_and_missing(tmp_path):
     populate(tmp_path)
     main(tmp_path)

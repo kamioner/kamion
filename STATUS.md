@@ -2518,3 +2518,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt bazy 9d694f010, HANDOVER, raportów, ADR 0266 i D83 potwierdził otwarte B-416. Odczyt metadanych w `read_rows` przerywa serię z raportami pomiarowymi.
 - Następny krok. Odtworzyć awarię testem regresji przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_sweep_analyze.py -k metadata`.
+
+- Krok 2. Próby regresji odtworzyły 10/10 awarii odczytu na bazie (5 uszkodzeń przy 2 lub 3 poprawnych próbach). Szczegóły w `pytest-przed.log`.
+- Następny krok. Ograniczyć obsługę błędu do pliku metadanych i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
