@@ -4,7 +4,8 @@
         [--manifest art-source/truck/exterior/export/truck_exterior_manifest.json]
 
 Per LOD (round trip through the FBX importer with the project axis settings): file exists; every manifest object is
-present with the same triangle count and material slots; triangle budget (TRI_LIMIT of a6_export.py); every mesh
+present with the same triangle count and material slots; every imported mesh is declared; triangle budget
+(TRI_LIMIT of a6_export.py) covers all imported meshes except declared collision hulls; every mesh
 with a baked slot (Paint/Trim/Metal/Lights) has the 'Atlas' UV; pivots of the rig parts (wheels, steering knuckles,
 doors, wipers, mirrors, cab) land where the manifest says, read from the RAW FBX node transforms (Unity = raw with X negated,
 relative to the root; tolerance 1 mm) - Blender's FBX importer is not trusted for this; the hierarchy must be flat;
@@ -61,6 +62,35 @@ def raw_fbx_globals(path):
         m = local(models[uid][1])
         return glob(par[uid]) @ m if uid in par else m
     return {models[u][0]: (glob(u), models[par[u]][0] if u in par else None) for u in models}
+
+
+def render_mesh_triangles(lod, objs, info, errors):
+    """Inventory the imported FBX. Collision hulls have their own manifest counts."""
+    triangles = {}
+    for name, obj in sorted(objs.items()):
+        if obj.type == "MESH":
+            obj.data.calc_loop_triangles()
+            triangles[name] = len(obj.data.loop_triangles)
+
+    for name in (info["root"], *info.get("empties", {})):
+        obj = objs.get(name)
+        if obj is None or obj.type != "EMPTY":
+            errors.append(f"{lod}: {name} missing or not an empty")
+
+    for name, hull in info.get("collision", {}).items():
+        if name in info["objects"]:
+            errors.append(f"{lod}: {name} declared as both an object and a collision mesh")
+            continue
+        count = triangles.pop(name, None)
+        if count is None:
+            errors.append(f"{lod}: collision mesh {name} missing or not a mesh")
+        elif count != hull["tris"]:
+            errors.append(f"{lod}: collision mesh {name} has {count} tris, manifest {hull['tris']}")
+
+    for name, count in triangles.items():
+        if name not in info["objects"]:
+            errors.append(f"{lod}: mesh {name} not declared in manifest ({count} tris)")
+    return triangles
 
 
 def uv_overlaps(objs):
@@ -125,11 +155,12 @@ def main():
         bpy.ops.import_scene.fbx(filepath=path)     # default axes: raw FBX (Y up) -> Blender (x, -z, y)
         bpy.context.view_layer.update()
         objs = {o.name: o for o in bpy.data.objects}
+        triangles = render_mesh_triangles(lod, objs, info, errors)
+        total = sum(triangles.values())
         raw = raw_fbx_globals(path)
         if info["root"] not in raw:
             errors.append(f"{lod}: root {info['root']} missing")
             continue
-        total = 0
         for name, oi in info["objects"].items():
             o = objs.get(name)
             if o is None:
@@ -137,9 +168,7 @@ def main():
                 continue
             if o.type == "MESH":
                 me = o.data
-                me.calc_loop_triangles()
-                n = len(me.loop_triangles)
-                total += n
+                n = triangles[name]
                 if n != oi["tris"]:
                     errors.append(f"{lod}: {name} has {n} tris, manifest {oi['tris']}")
                 mats = [s.material.name.split(".")[0] for s in o.material_slots if s.material]
@@ -147,6 +176,8 @@ def main():
                     errors.append(f"{lod}: {name} materials {mats} != manifest {oi['materials']}")
                 if any(x in BAKED_MATS for x in mats) and "Atlas" not in me.uv_layers:
                     errors.append(f"{lod}: {name} has a baked slot but no 'Atlas' UV")
+            elif o.type != "EMPTY" or oi["tris"] != 0:
+                errors.append(f"{lod}: {name} expected a mesh or a zero-triangle empty, found {o.type}")
             u = oi["pivot_unity_vehicle"]
             g, par = raw.get(name, (None, None))
             if g is None:
@@ -172,11 +203,7 @@ def main():
             errors.append(f"{lod}: {total} tris > budget {TRI_LIMIT[lod]}")
         if total != info["tris_total"]:
             errors.append(f"{lod}: total {total} != manifest {info['tris_total']}")
-        for e in info.get("empties", {}):
-            if e not in objs:
-                errors.append(f"{lod}: empty {e} missing")
-        notes.append(f"{lod}: {total} tris, {len(info['objects'])} objects OK" if total <= TRI_LIMIT.get(lod, 1e9)
-                     else f"{lod}: {total} tris")
+        notes.append(f"{lod}: {total} tris, {len(triangles)} meshes outside collision")
     # Wheel geometry per LOD vs LOD0 (REVIEW r5 R-W1, ADR 0039): collapse decimation pushed the B2.1 LOD2 tyres to
     # r 0.638 m (LOD0 0.538) -> shredded wheels on every Low device. Radius within +-2 %, width 75-105 % (hub dropped at LOD2).
     lod0w = {oi["role"]: oi for oi in m["lods"]["LOD0"]["objects"].values() if oi["role"].startswith("WHEEL_")}

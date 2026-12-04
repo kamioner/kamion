@@ -2110,3 +2110,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - B-290 otwarte. Oba walidatory liczą budżet według wpisów manifestu. ADR 0083 i runda 13 potwierdzają przypadek pominiętego podwozia naczepy.
 - Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/check_export.py` i próba kopii FBX z dodatkową siatką.
 
+
+## codex-b290-s25 · inwentaryzacja FBX
+
+- Oba walidatory korzystają ze wspólnej inwentaryzacji FBX. Deklarowane kolizje są sprawdzane oddzielnie. Blender zapisał kopie obu LOD0 z dodatkowym trójkątem poza manifestem.
+- Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/trailer/check_export.py -- --manifest artifacts/codex-b290-s25/fixtures/trailer-extra.json` oraz odpowiednik dla TRAKT.
+
