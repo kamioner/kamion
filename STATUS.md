@@ -2651,3 +2651,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b431-s25 — ważność pomiaru w zestawieniu D3D
 - Reguły, ADR 0266/0291, HANDOVER i raporty rundy 28 oraz B-381 przeczytane. Kod nadal liczy INVALID do pokrycia. B-381 opiera rozpoznanie API na metadanych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py` po dopisaniu regresji B-431.
+
+- Regresja na bazie: 6 zaliczonych, 2 nieudane. Jedyny D3D12 z INVALID i 0 klatek daje pokrycie D3D12=1 oraz exit 0.
+- Następny krok: wdrożyć filtr w scripts/d3d-summary.py, powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.

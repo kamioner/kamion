@@ -9,12 +9,12 @@ import pytest
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/d3d-summary.py"
 
 
-def write_report(root, run, api, p99, verdict="PASS"):
+def write_report(root, run, api, p99, verdict="PASS", *, frames=100):
     directory = root / run
     directory.mkdir()
     report = {
         "system": {} if api is None else {"graphicsApi": api},
-        "metrics": {"frames_window": 100, "frame_ms": {"p99": p99}},
+        "metrics": {"frames_window": frames, "frame_ms": {"p99": p99}},
         "verdict": verdict,
     }
     (directory / "pc-report.json").write_text(json.dumps(report), encoding="utf-8")
@@ -61,3 +61,23 @@ def test_complete_pair_keeps_metrics_verdicts_and_quit_log(tmp_path, monkeypatch
     assert "| d3d12-label | Direct3D 11.0 [level 11.1] | PASS | 100 | - | - | 16.67 |" in output
     assert "| d3d11-label | Direct3D 12 [level 12.1] | FAIL | 100 | - | - | 26.08 |" in output
     assert "- d3d12-quit1 exit=0" in output
+
+
+@pytest.mark.parametrize("valid_verdict", ["FAIL", "NO_BUDGET"])
+def test_invalid_run_stays_visible_without_covering_its_api(tmp_path, monkeypatch, capsys, valid_verdict):
+    write_report(tmp_path, "d3d12-label", "Direct3D 11.0 [level 11.1]", 17.0, frames=5100)
+    write_report(tmp_path, "d3d12-invalid", "Direct3D 12 [level 12.1]", None, "INVALID", frames=0)
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    invalid_row = "| d3d12-invalid | Direct3D 12 [level 12.1] | INVALID | 0 | - | - | - |"
+    assert code == 2
+    assert invalid_row in output
+    assert "Direct3D11=1, Direct3D12=0" in output
+    assert "Brak ważnych pomiarów dla: Direct3D12\n" in output
+
+    write_report(tmp_path, "d3d11-label", "Direct3D 12 [level 12.1]", 28.0, valid_verdict, frames=5100)
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 0
+    assert invalid_row in output
+    assert f"| d3d11-label | Direct3D 12 [level 12.1] | {valid_verdict} | 5100 | - | - | 28.00 |" in output
+    assert "Direct3D11=1, Direct3D12=1" in output
