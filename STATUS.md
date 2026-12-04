@@ -2299,3 +2299,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-341: parser dopisuje nazwę sceny i przyczynę do tekstu i JSON, zachowuje licznik. Bramka odróżnia awarię pakietu od granicy i obsługuje listę scen trasy. Testy parsera i CLI 9/9 PASS.
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- B-341: odbiór offline 86/86 PASS (77 budżetowych, 9 streamingu). Kody pakietu 0→1, granicy 0→0. Obejrzano oba PNG, kafle do odświeżenia: 0. Raport i dowody w artifacts/codex-b341-s25.
+- Następny krok dla lidera po publikacji #12: git log --reverse --oneline 1586800e2..codex-b341-s25
