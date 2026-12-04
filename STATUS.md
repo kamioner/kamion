@@ -2293,3 +2293,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25
+
+## codex-b351-s25 — B-351
+
+- Audyt: ADR 0262 i 0229, HANDOVER, raport rundy 16 i kod eksportera potwierdzają brak komunikatu przy ograniczeniu autorskiego startu (490 m → 400 m przy trasie 500 m).
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b351-s25/proba.py przed`
