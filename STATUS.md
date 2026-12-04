@@ -2184,3 +2184,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Partia 3: scalono codex-b250-s25. Następny krok: `git merge --no-ff codex-b252-s25`.
 
 - Partia 3: scalono codex-b252-s25. Następny krok: `pwsh -File artifacts/codex-post12-integ3-s25/testy.ps1`.
+
+- Partia 3: połączono identyfikację logów B-227 z filtrowaniem B-229, wraz z obiema rodzinami prób. Następny krok: `pwsh -NoProfile -File artifacts/codex-post12-integ3-s25/testy.ps1`.

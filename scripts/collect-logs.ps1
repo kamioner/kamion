@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Tester helper (ADR 0271): pack the Kamion player logs, crash reports and basic PC info into one zip on the Desktop.
 .DESCRIPTION
@@ -58,6 +58,27 @@ function Copy-IfExists([string]$src, [string]$dst) {
     }
     $notes.Add("missing $src")
     return $false
+}
+
+function Get-PlayerLogIdentity([string]$path) {
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { return 'missing' }
+    $identity = $null
+    $reader = $null
+    try {
+        $reader = [IO.File]::OpenText($path)
+        while ($null -ne ($line = $reader.ReadLine())) {
+            if ($line -cnotmatch '^\[BOOT\] Kamion(?:\s|$)') { continue }
+            if ($line -notmatch '^\[BOOT\] Kamion \S+ \(([0-9a-f]{7,40})(?:-dirty)?\) content=([0-9a-f]{12})(?:\s|$)') {
+                return 'unknown (incomplete or invalid [BOOT] identity)'
+            }
+            $candidate = "git $($Matches[1].ToLowerInvariant()) content $($Matches[2].ToLowerInvariant())"
+            if ($identity -and $identity -ne $candidate) { return 'unknown (conflicting [BOOT] identities)' }
+            $identity = $candidate
+        }
+    } catch { return 'unknown (log unreadable)' }
+    finally { if ($reader) { $reader.Dispose() } }
+    if ($identity) { return $identity }
+    return 'unknown (no [BOOT] identity)'
 }
 
 function Copy-TextTree([string]$src, [string]$dst) {
