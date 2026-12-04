@@ -1,6 +1,7 @@
 """N-4 berberis metric (review r7 §10 / r8 N-22, ADR 0060): hedge pixels from visual-qa `-Mask ':hedge_'` (<id>_mask.png,
 magenta), eroded 2 px; Rec.709 luma p50 and sigma (% of sRGB), mean R-B (%), median HSV saturation (%), mask share.
 Frames are measured at 1024 px width like the review.
+Frame and mask must have identical source dimensions. A mismatched pair is reported and skipped.
 
 usage: uv run --project tools/worldgen python scripts/hedge-metrics.py <render dir> [ids...] [--json out]
 """
@@ -15,17 +16,21 @@ from scipy import ndimage
 IDS = ["photo-biezenstwa-ground", "hedge_a_close", "hedge_c_along", "g3a_eye_s0362", "g3a_rondo_bie_approach"]
 
 
-def load(p, w=1024):
-    im = Image.open(p).convert("RGB")
-    return np.asarray(im.resize((w, round(im.height * w / im.width)), Image.NEAREST if "mask" in p.name else Image.BILINEAR),
-                      np.float32) / 255.0
+def load(im, resample, w=1024):
+    size = (w, round(im.height * w / im.width))
+    return np.asarray(im.convert("RGB").resize(size, resample), np.float32) / 255.0
 
 
 def stats(d: Path, cid: str):
     f, m = d / f"{cid}.png", d / f"{cid}_mask.png"
     if not f.exists() or not m.exists():
         return None
-    a, k = load(f), load(m)
+    with Image.open(f) as frame, Image.open(m) as mask_image:
+        if frame.size != mask_image.size:
+            return {"status": "dimension_mismatch", "frame_size": list(frame.size),
+                    "mask_size": list(mask_image.size)}
+        a = load(frame, Image.BILINEAR)
+        k = load(mask_image, Image.NEAREST)
     mask = (k[..., 0] > 0.9) & (k[..., 1] < 0.15) & (k[..., 2] > 0.9)
     mask = ndimage.binary_erosion(mask, iterations=2)
     if mask.sum() < 50:
