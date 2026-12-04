@@ -2084,3 +2084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `Chm.gaps` kwalifikuje każdy wielokąt osobno po przecięciu z obrysem, odrzuca styki liniowe i zachowuje szybki filtr górnego ograniczenia z pełnych komórek. Uzupełniono ADR 0339. Uruchomiono pakiet CHM i cztery zestawy budżetowe.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b258-s25/pomiar.py`
+
+## codex-b258-s25 · bramka testowa
+
+- Pytest przez `wgpy.cmd`: 98/98, w tym 21 testów CHM i 77 z czterech zestawów budżetowych. W lokalnym `dk65-05` wycinany obszar 41 857,126 → 40 254,360 m², liczba części 40 → 10.
+- Następny krok po zakończeniu pomiaru. `Get-Content -Encoding utf8 artifacts/codex-b258-s25/pomiar.log`
