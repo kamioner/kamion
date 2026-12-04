@@ -3,6 +3,7 @@ import runpy
 import sys
 from pathlib import Path
 
+import pytest
 from PIL import Image, ImageDraw
 
 
@@ -20,25 +21,33 @@ def write_frame(directory, name, asphalt, paint=180):
     mask.save(directory / f"{name}_mask.png")
 
 
-def run_report(monkeypatch, output, *directories):
-    monkeypatch.setattr(sys, "argv", [str(SCRIPT), *map(str, directories), "--json", str(output)])
-    runpy.run_path(str(SCRIPT), run_name="__main__")
+def run_report(monkeypatch, output, *directories, expected=None, exit_code=0):
+    argv = [str(SCRIPT), *map(str, directories), "--json", str(output)]
+    if expected is not None:
+        argv.extend(["--expect-cameras", expected])
+    monkeypatch.setattr(sys, "argv", argv)
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+    assert exc.value.code == exit_code
     return json.loads(output.read_text(encoding="utf-8"))
 
 
-def test_wrong_size_alias_does_not_hide_valid_camera(tmp_path, monkeypatch):
+def test_wrong_size_alias_does_not_hide_valid_camera(tmp_path, monkeypatch, capsys):
     frames = tmp_path / "frames"
     write_frame(frames, "g3a_eye_s0262", 90)
     write_frame(frames, "g3a-eye-s0262", 60)
     Image.new("RGB", (99, 100)).save(frames / "g3a-eye-s0262_mask.png")
 
-    report = run_report(monkeypatch, tmp_path / "metrics.json", frames)[str(frames)]
+    report = run_report(
+        monkeypatch, tmp_path / "metrics.json", frames, expected="g3a-eye-s0262,g3a_eye_s0262"
+    )[str(frames)]
 
     assert set(report) == {"g3a_eye_s0262", "_summary"}
     frame = report["g3a_eye_s0262"]
     assert (frame["paint_px"], frame["asphalt_px"]) == (650, 1520)
     assert frame["ratio_display"] == 2.0
     assert report["_summary"]["frames"] == 1
+    assert capsys.readouterr().err == ""
 
 
 def test_first_measured_alias_wins_in_sorted_order(tmp_path, monkeypatch):
@@ -46,7 +55,7 @@ def test_first_measured_alias_wins_in_sorted_order(tmp_path, monkeypatch):
     write_frame(frames, "g3a_eye_s0262", 90)
     write_frame(frames, "g3a-eye-s0262", 60)
 
-    report = run_report(monkeypatch, tmp_path / "metrics.json", frames)[str(frames)]
+    report = run_report(monkeypatch, tmp_path / "metrics.json", frames, expected="g3a_eye_s0262")[str(frames)]
 
     assert set(report) == {"g3a-eye-s0262", "_summary"}
     assert report["_summary"]["frames"] == 1
@@ -83,7 +92,7 @@ def test_all_zero_asphalt_has_no_ratio_aggregates(tmp_path, monkeypatch):
     overcast = tmp_path / "overcast"
     write_frame(overcast, "all_black", 0, paint=0)
 
-    report = run_report(monkeypatch, tmp_path / "metrics.json", overcast)[str(overcast)]
+    report = run_report(monkeypatch, tmp_path / "metrics.json", overcast, expected="all-black")[str(overcast)]
 
     assert report["all_black"]["ratio_linear"] is None
     summary = report["_summary"]
@@ -91,3 +100,56 @@ def test_all_zero_asphalt_has_no_ratio_aggregates(tmp_path, monkeypatch):
     assert summary["ratio_display_median"] is None
     assert summary["ratio_display_min"] is None
     assert summary["paint_median_max"] == 0
+
+
+@pytest.mark.parametrize(
+    ("failure", "diagnostic"),
+    [
+        ("missing_mask", "missing mask g3a_eye_s0262_mask.png"),
+        ("missing_frame", "missing frame g3a_eye_s0262.png"),
+        ("empty_mask", "insufficient sample (paint=0, asphalt=0; need 200 pixels each)"),
+        ("wrong_size", "frame and mask dimensions differ"),
+        ("no_files", "missing frame g3a_eye_s0262.png and mask g3a_eye_s0262_mask.png"),
+    ],
+)
+def test_expected_camera_is_checked_in_each_directory(tmp_path, monkeypatch, capsys, failure, diagnostic):
+    clear, overcast = tmp_path / "clear", tmp_path / "overcast"
+    camera = "g3a_eye_s0262"
+    for directory in (clear, overcast):
+        write_frame(directory, camera, 90)
+        write_frame(directory, "g3b_eye_s1582", 60)
+    frame = clear / f"{camera}.png"
+    mask = clear / f"{camera}_mask.png"
+    if failure in ("missing_mask", "no_files"):
+        mask.unlink()
+    if failure in ("missing_frame", "no_files"):
+        frame.unlink()
+    if failure == "empty_mask":
+        Image.new("RGB", (100, 100)).save(mask)
+    if failure == "wrong_size":
+        Image.new("RGB", (99, 100)).save(mask)
+
+    report = run_report(
+        monkeypatch, tmp_path / "metrics.json", clear, overcast,
+        expected="g3a-eye-s0262, g3b_eye_s1582", exit_code=1,
+    )
+    stderr = capsys.readouterr().err
+    assert f"{clear}: camera {camera}:" in stderr
+    assert diagnostic in stderr
+    assert str(overcast) not in stderr
+    assert report[str(clear)]["_summary"]["frames"] == 1
+    assert report[str(clear)]["_summary"]["ratio_display_median"] == 3.0
+    assert report[str(overcast)]["_summary"]["frames"] == 2
+    assert report[str(overcast)]["_summary"]["ratio_display_median"] == 2.5
+
+
+def test_expected_camera_cannot_pair_files_from_different_aliases(tmp_path, monkeypatch, capsys):
+    write_frame(tmp_path, "g3a_eye_s0262", 90)
+    mask = tmp_path / "g3a_eye_s0262_mask.png"
+    mask.rename(tmp_path / "g3a-eye-s0262_mask.png")
+
+    report = run_report(monkeypatch, tmp_path / "metrics.json", tmp_path, expected="g3a_eye_s0262", exit_code=1)
+    assert report[str(tmp_path)] == {}
+    stderr = capsys.readouterr().err
+    assert "missing frame g3a-eye-s0262.png" in stderr
+    assert "missing mask g3a_eye_s0262_mask.png" in stderr

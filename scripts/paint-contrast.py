@@ -9,8 +9,10 @@ Reports per frame and pooled: paint median / p95 / max-channel p99 (sRGB), aspha
 median Y' (display) and the linear-light ratio.
 Frames with zero asphalt median keep their luminance measurements and report both ratios as null.
 The summary counts these frames and uses only available ratios for ratio statistics.
-Usage: uv run --project tools/worldgen python scripts/paint-contrast.py <dir> [<dir> ...] [--json out.json]
+Use --expect-cameras ID,ID to require a measured pair for each listed camera in every directory.
+Incomplete sets still produce available measurements and return exit code 1 with diagnostics on stderr.
 """
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -25,11 +27,15 @@ def srgb_to_lin(v):
     return np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
 
 
+def camera_key(name):
+    return name.replace("-", "_")
+
+
 def measure(img_path: Path, mask_path: Path):
     im = np.asarray(Image.open(img_path).convert("RGB")).astype(np.float64)
     mk = np.asarray(Image.open(mask_path).convert("RGB")).astype(np.int32)
     if mk.shape != im.shape:
-        return None
+        return None, "frame and mask dimensions differ"
     h = im.shape[0]
     magenta = (mk[..., 0] > 200) & (mk[..., 1] < 60) & (mk[..., 2] > 200)
     rows = np.zeros(magenta.shape, bool)
@@ -40,45 +46,75 @@ def measure(img_path: Path, mask_path: Path):
     mn = im.min(-1)
     sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1), 0)
     ring &= sat < 0.25
-    if paint.sum() < 200 or ring.sum() < 200:
-        return None
+    paint_px, asphalt_px = int(paint.sum()), int(ring.sum())
+    if paint_px < 200 or asphalt_px < 200:
+        return None, f"insufficient sample (paint={paint_px}, asphalt={asphalt_px}; need 200 pixels each)"
     y = im[..., 0] * 0.2126 + im[..., 1] * 0.7152 + im[..., 2] * 0.0722
     pm, am = float(np.median(y[paint])), float(np.median(y[ring]))
     result = {
-        "paint_px": int(paint.sum()), "asphalt_px": int(ring.sum()),
+        "paint_px": paint_px, "asphalt_px": asphalt_px,
         "paint_median": round(pm, 1), "paint_p95": round(float(np.percentile(y[paint], 95)), 1),
         "paint_maxch_p99": round(float(np.percentile(mx[paint], 99)), 1),
         "asphalt_median": round(am, 1),
     }
     if am == 0:
         result.update(status="zero_asphalt_median", ratio_display=None, ratio_linear=None)
-        return result
+        return result, None
 
     yl = srgb_to_lin(im) @ np.array([0.2126, 0.7152, 0.0722])
     result["ratio_display"] = round(pm / am, 3)
     result["ratio_linear"] = round(float(np.median(yl[paint]) / np.median(yl[ring])), 3)
-    return result
+    return result, None
 
 
 def main():
-    args = sys.argv[1:]
-    out = None
-    if "--json" in args:
-        i = args.index("--json")
-        out = Path(args[i + 1])
-        del args[i:i + 2]
+    parser = argparse.ArgumentParser(description="Measure road paint and asphalt contrast.")
+    parser.add_argument("directories", nargs="+", type=Path)
+    parser.add_argument("--json", type=Path, help="write available measurements to this file")
+    parser.add_argument(
+        "--expect-cameras", metavar="ID,ID", help="comma-separated camera IDs required in every directory"
+    )
+    args = parser.parse_intermixed_args()
+    expected = set()
+    if args.expect_cameras is not None:
+        expected = {camera_key(name.strip()) for name in args.expect_cameras.split(",")}
+        if "" in expected:
+            parser.error("--expect-cameras requires nonempty comma-separated camera IDs")
     res = {}
-    for d in map(Path, args):
+    incomplete = False
+    for d in args.directories:
         per = {}
         seen = set()
+        problems = {key: [] for key in expected}
         for m in sorted(d.glob("*_mask.png")):
-            img = m.with_name(m.name.replace("_mask.png", ".png"))
-            key = img.stem.replace("-", "_")          # control camera and gate3 camera of the same id
-            if img.exists() and key not in seen:
-                r = measure(img, m)
-                if r is not None:
-                    seen.add(key)
-                    per[img.stem] = r
+            img = m.with_name(m.name.removesuffix("_mask.png") + ".png")
+            key = camera_key(img.stem)
+            if key in seen:
+                continue
+            if not img.is_file():
+                if key in problems:
+                    problems[key].append(f"missing frame {img.name} for {m.name}")
+                continue
+            r, problem = measure(img, m)
+            if r is not None:
+                seen.add(key)
+                per[img.stem] = r
+            elif key in problems:
+                problems[key].append(f"{img.name} + {m.name}: {problem}")
+        missing = expected - seen
+        if missing:
+            incomplete = True
+            for img in sorted(d.glob("*.png")):
+                if img.name.endswith("_mask.png") or not img.is_file():
+                    continue
+                key = camera_key(img.stem)
+                mask = img.with_name(f"{img.stem}_mask.png")
+                if key in missing and not mask.is_file():
+                    problems[key].append(f"missing mask {mask.name} for {img.name}")
+            for key in sorted(missing):
+                details = problems[key] or [f"missing frame {key}.png and mask {key}_mask.png"]
+                for detail in details:
+                    print(f"{d}: camera {key}: {detail}", file=sys.stderr)
         if per:
             frames = per.values()
             ratios = [v["ratio_display"] for v in frames if v["ratio_display"] is not None]
@@ -96,9 +132,10 @@ def main():
         print(f"== {d}")
         for k, v in per.items():
             print(f"  {k:32s} {v}")
-    if out:
-        out.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    if args.json:
+        args.json.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    return int(incomplete)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
