@@ -3,7 +3,8 @@
 usage: uv run --no-project --with numpy python tools/pcperf/sweep/analyze.py <artifacts/pc-budget-s23>
 writes contention annotations from <dir>/contention.json or --contention-file PATH.
 writes <dir>/summary.csv and <dir>/fit.json; prints a markdown table.
-Runs with unreadable or invalid metadata are marked invalid_metadata and excluded from fits.
+Runs with unreadable or invalid metadata or reports are excluded from fits
+as invalid_metadata or invalid_report, respectively.
 """
 import argparse
 import csv
@@ -115,6 +116,28 @@ def fit_exclusion(row, invalid_reasons):
     return None
 
 
+def report_object(parent, key, path):
+    value = parent.get(key)
+    if value is None:
+        return {}
+    if not isinstance(value, dict):
+        raise ValueError(f"{path}: expected a JSON object or null")
+    return value
+
+
+def read_report(path):
+    report = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(report, dict):
+        raise ValueError("expected a JSON object")
+    metrics = report_object(report, "metrics", "metrics")
+    display = report_object(report, "display", "display")
+    for name in ("frame_ms", "cpu_main_ms", "gpu_ms", "draw_calls", "setpass", "tris"):
+        report_object(metrics, name, f"metrics.{name}")
+    process = report_object(metrics, "process", "metrics.process")
+    vram = report_object(process, "gpu_dedicated_mb", "metrics.process.gpu_dedicated_mb")
+    return report, metrics, display, vram
+
+
 def read_rows(root, contention_windows=None):
     rows = []
     for folder in sorted((root / "runs").iterdir()):
@@ -136,11 +159,12 @@ def read_rows(root, contention_windows=None):
             rows.append(dict(point=point, cfg=cfg, fit_exclusion="invalid_metadata"))
             continue
 
-        report = json.loads(report_file.read_text(encoding="utf-8"))
-        metrics = report.get("metrics") or {}
-        display = report.get("display") or {}
-        process = metrics.get("process") or {}
-        vram = process.get("gpu_dedicated_mb") if isinstance(process, dict) else None
+        try:
+            report, metrics, display, vram = read_report(report_file)
+        except (OSError, ValueError, RecursionError) as error:
+            print(f"Excluded run: {report_file}: {type(error).__name__}: {error}", file=sys.stderr)
+            rows.append(dict(point=point, cfg=cfg, start=ts.isoformat(sep=" "), fit_exclusion="invalid_report"))
+            continue
         contended, sources, basis = classify_contention(folder, meta, metrics, ts, contention_windows)
 
         def metric(name, key="p50"):
@@ -156,7 +180,7 @@ def read_rows(root, contention_windows=None):
             frames=metrics.get("frames_window"), draws_p50=metric("draw_calls"),
             draws_p95=metric("draw_calls", "p95"), setpass_p50=metric("setpass"),
             tris_p50=metric("tris"), tris_p95=metric("tris", "p95"),
-            vram_peak=(vram or {}).get("peak"),
+            vram_peak=vram.get("peak"),
             verdict=report.get("verdict"), target_fps=display.get("targetFrameRate"),
             vsync=display.get("vSyncCount"),
         )
