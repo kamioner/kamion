@@ -2248,3 +2248,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b322-s25 — kontrola zestawu par
 - Paker porównuje pary z listą scen z logu Unity i podaje brakujące oraz nadmiarowe ID. Próby B-322 i pełnego pakowania 11/11. Łącznie 149 testów dystrybucji i 77 GIS, wszystkie zielone. Sześć SHA-256 obu poprawnych wariantów identycznych przed i po.
 - Następny krok: `git diff --check d8e750e81..HEAD`, obejrzenie PNG z prób i opublikowanie raportu `artifacts/codex-b322-s25/WYNIKI.md`.
+
+### codex-b322-s25 — przekazanie
+- Obejrzano PNG przed i po z prób offline. Raport i dowody skopiowane do artifacts/codex-b322-s25 w repo głównym. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B scripts/package-windows.py "<katalog-playera-12>" --dry-run` z oryginalnym logiem wskazanym w build.json.
