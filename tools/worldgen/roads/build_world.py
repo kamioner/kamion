@@ -41,6 +41,7 @@ from sources import sha256_text_lf         # noqa: E402
 from terrain_mesh import chunks as CH     # noqa: E402
 from terrain_mesh import conform as CF    # noqa: E402
 from terrain_mesh import edge_lighting as EL  # noqa: E402
+from terrain_mesh import seams as TS       # noqa: E402
 from terrain_mesh.gltf import GLB, GLTF_AXES, smooth_normals  # noqa: E402
 from streetscape import export as PR      # noqa: E402
 
@@ -1028,9 +1029,15 @@ def _rail_plan(w, region_id):
 
 def build(region_id: str, out_root: Path | None = None, verbose=True, route_graph: bool = True,
           refresh_restrictions: bool = False, terrain_lighting_snapshot: Path | None = None,
-          terrain_lighting_plan: Path | None = None):
+          terrain_lighting_plan: Path | None = None, terrain_seam_snapshot: Path | None = None,
+          terrain_seam_plan: Path | None = None):
     if terrain_lighting_snapshot is not None and (terrain_lighting_plan is not None or refresh_restrictions):
         raise ValueError("terrain lighting collection must be separate from export and data refresh")
+    if terrain_seam_snapshot is not None and any(option is not None for option in (
+            terrain_seam_plan, terrain_lighting_snapshot, terrain_lighting_plan)):
+        raise ValueError("collect terrain geometry before applying plans or collecting lighting")
+    if terrain_seam_snapshot is not None and refresh_restrictions:
+        raise ValueError("terrain seam collection must be separate from data refresh")
     t0 = time.time()
     log = (lambda *a: print(f"[world {time.time() - t0:6.1f}s]", *a)) if verbose else (lambda *a: None)
     # pass 1: geometry with the raw NMT -> bridge decks -> remove deck-contaminated NMT under them
@@ -1225,6 +1232,17 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
     if w.rail is not None and w.rail.lod_mask() is not None:      # ADR 0217: coarse LoDs never above the ballast
         _lod_mask = _lod_mask | w.rail.lod_mask()
     lod_grids = CH.lod_grids(zc, _lod_mask, low_cut)
+    if terrain_seam_snapshot is not None or terrain_seam_plan is not None:
+        bb = w.region["bbox"]
+        tile_seams = TS.snapshot(tuple(bb[k] for k in ("xmin", "ymin", "xmax", "ymax")), lod_grids)
+        if terrain_seam_snapshot is not None:
+            TS.write(terrain_seam_snapshot, {"region": region_id, "tile": tile_seams})
+            log("terrain seam snapshot", terrain_seam_snapshot)
+            return
+        plan_bytes = terrain_seam_plan.read_bytes()
+        TS.apply(json.loads(plan_bytes), region_id, tile_seams, lod_grids)
+        terrain_seam_sha = hashlib.sha256(plan_bytes).hexdigest()
+        log("terrain seam plan", terrain_seam_sha)
     grounding.reseat(st["instances"], zc, e0, n0, lod_grids)
     # ADR 0324: roadside sward of the kerbless sides - grass cards (layer banks), the ditch grass as terrain with damp
     # ground masks (streetscape.verge_flora). WORLDGEN_NO_VERGE_FLORA=1: debug A/B only.
@@ -1452,6 +1470,7 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         ),
         "materials": MATERIALS if w.water is None else {**MATERIALS, **region_water_materials(w.region)},
         "chunks": chunks_meta, "sources_sha256": srcs,
+        **({"terrain_seam_plan_sha256": terrain_seam_sha} if terrain_seam_plan is not None else {}),
         "overrides_applied": w.net.overrides_applied, "overrides_stale": w.net.overrides_stale,
     }
     if lighting_sha is not None:
@@ -1906,10 +1925,17 @@ def main():
                     help="skip the GPS routing-graph rebuild (KRTG, ADR 0150) after the road export")
     ap.add_argument("--refresh-restrictions", action="store_true",
                     help="refresh Data/Regions/<id>/turn_restrictions.json from OSM PBF before building KRTG")
+    seam_mode = ap.add_mutually_exclusive_group()
+    seam_mode.add_argument("--terrain-seam-snapshot", type=Path,
+                           help="write final terrain LOD edge samples and exit before exporting world products")
+    seam_mode.add_argument("--terrain-seam-plan", type=Path,
+                           help="export terrain edges from the shared batch plan")
     a = ap.parse_args()
-    if (a.terrain_lighting_snapshot or a.terrain_lighting_plan) and (
+    if any((a.terrain_lighting_snapshot, a.terrain_lighting_plan, a.terrain_seam_snapshot, a.terrain_seam_plan)) and (
             a.context or a.context_only or a.budget_only or a.check_route or a.refresh_restrictions):
-        ap.error("terrain lighting modes require a separate run from context, restrictions, route and budget tools")
+        ap.error("terrain seam and lighting modes require a separate run from context, restrictions, route and budget tools")
+    if a.terrain_seam_snapshot and (a.terrain_lighting_snapshot or a.terrain_lighting_plan):
+        ap.error("collect terrain geometry before applying plans or collecting lighting")
     if a.check_route:
         try:
             _, _, path = control_route_path(a.region)
@@ -1949,7 +1975,8 @@ def main():
         if a.context_only:
             return
     build(a.region, route_graph=not a.no_route_graph, refresh_restrictions=a.refresh_restrictions,
-          terrain_lighting_snapshot=a.terrain_lighting_snapshot, terrain_lighting_plan=a.terrain_lighting_plan)
+          terrain_lighting_snapshot=a.terrain_lighting_snapshot, terrain_lighting_plan=a.terrain_lighting_plan,
+          terrain_seam_snapshot=a.terrain_seam_snapshot, terrain_seam_plan=a.terrain_seam_plan)
 
 
 if __name__ == "__main__":

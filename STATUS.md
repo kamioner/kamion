@@ -2215,3 +2215,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Scalono B-258, zachowując obie grupy prób luk i filtr powierzchni części. Następny krok: git merge --no-ff --no-commit codex-b259-s25.
 
 - Scalono codex-b259-s25. Następny krok: git merge --no-ff --no-commit codex-b260-s25.
+
+- Scalono B-260. Geometria jest stosowana przed obliczeniem normalnych, oba plany trafiają do manifestu. Następny krok: git merge --no-ff --no-commit codex-b261-s25.
