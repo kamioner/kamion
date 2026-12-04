@@ -2488,3 +2488,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. GIS 77/77 w 59,97 s i perfgate 11/11 w 2,47 s. Obejrzano trzy PNG, w tym archiwalne ujęcia przed i po w High clear/overcast. Opublikowano WYNIKI.md z B-411–B-413. Sprawdzono 10 sum SHA-256 i 17 odsyłaczy. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline 556fcc411..codex-backlog-r22-s25`, potem zlecenie trzech zadań i odbiór według WYNIKI.md.
+
+## codex-b411-s25
+
+- Krok 1. Audyt bazy 5298c8eb3, HANDOVER, instrukcji migracji i raportów potwierdził otwarte B-411. `Pack` usuwa poprzedni ZIP i pomija kod Robocopy. Runda 22 zarejestrowała kod 9, ZIP 1/2 i wpis SHA-256.
+- Następny krok. Odtworzyć sukces i blokadę na syntetycznej kopii przez `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1 -Observe`.
+
+- Krok 2. Próba na pełnym wejściu skryptu potwierdziła sukces 2/2 i obie błędne publikacje pod blokadą (1/2, SHA-256, kod 0). Nieudane powtórzenie nadpisało wcześniejszy ZIP.
+- Następny krok. Sprawdzić kod każdego Robocopy przed kompresją, opublikować ZIP po zapisie i haszowaniu pliku tymczasowego, a potem uruchomić `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1`.
+
+- Krok 3. Sprawdzanie kodów Robocopy działa dla zwykłej sesji i przy włączonych błędach poleceń natywnych. Kod 8 pod blokadą kończy skrypt kodem 1 przed publikacją. Poprzedni ZIP 2/2 zachowuje SHA-256, a po zwolnieniu blokady można go zastąpić.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem obejrzeć plansze dowodowe i opublikować raport.
+
+- Krok 4. GIS 77/77 w 71,36 s. Obejrzano cztery PNG, w tym archiwalne plansze High clear i overcast. Raport i dowody opublikowano, 8/8 plików zweryfikowano przez SHA-256. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline 5298c8eb3..codex-b411-s25`, po integracji `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1`.
