@@ -2084,3 +2084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Każda oś naziemna przecinająca tę samą drogę dostaje własny przedział i szyny zlicowane z płytami. Sąsiednie paski dzielą wspólną krawędź. Jeden przejazd emituje zestaw urządzeń za skrajnymi szynami.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_rail_0217.py -k 'two_ways_share or grade_separated'`
+
+## codex-b267-s25 · walidacja offline
+
+- Pytest przez `wgpy.cmd`: 173 zaliczone, w tym cztery wymagane pliki budżetowe. Test listy regionów zgłasza pięć dodatkowych kafli w rejestrze. Próba ukośna sprawdza wspólną krawędź i użycie nadpisania z drugiego węzła OSM.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b267-s25/proba.py po`

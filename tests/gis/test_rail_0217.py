@@ -311,6 +311,29 @@ def test_grade_separated_axis_is_not_in_crossing(level):
     assert [q for q in buf.parts if q.layer == "rail_lod0" and q.src == "rail:osm:way/11:0:rail"]
 
 
+def test_skew_crossing_shares_panel_edge_and_applies_secondary_node_override():
+    from roads.meshing import MeshBuf
+    from streetscape import rail as RL
+
+    second = {"osm_way": 11, "tags": {"railway": "rail"}, "coords": [[1000, 504], [501, 505], [0, 504]]}
+    src = _src(extra_ways=[second])
+    src["osm"]["nodes"].append({"osm_node": 3, "tags": {"railway": "level_crossing"}, "xy": [502.5, 505]})
+    road = LineString([(250, 0), (750, 1000)])
+    override = {"kind": "rail_crossing", "id": "lights", "target": {"osm_node": 3},
+                "set": {"barrier": "no", "light": True, "panel_margin_m": 1.0}}
+    p = RL.Plan(src, (0, 0), road_poly=road.buffer(3.5, cap_style=2), road_lines=[road], overrides=[override])
+    buf = MeshBuf()
+    p.build(buf, ground_at, road_z_at, log=lambda *a: None)
+    c, = p.report["crossings"]
+    assert c["override"] == "lights" and c["tracks"] == 2
+    assert [m["kind"] for m in p.report["markers"]] == ["sign", "light", "sign", "light"]
+    panels = [q for q in buf.parts if q.layer == "rail_crossing"]
+    np.testing.assert_array_equal(panels[2].V[1::2], panels[5].V[1::2][::-1])
+    for q in panels:
+        a, b, d = q.V[q.T].transpose(1, 0, 2)
+        assert np.all(np.cross(b - a, d - a)[:, 2] > 0)
+
+
 @pytest.mark.parametrize("barrier,n_booms,sign", [("no", 0, True), (None, 0, True), ("half", 2, False),
                                                    ("double_half", 4, False), ("full", 2, False)])
 def test_barrier_types(barrier, n_booms, sign):
