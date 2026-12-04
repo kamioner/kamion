@@ -2765,3 +2765,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Walidacja wszystkich wierszy przy wczytywaniu `frames.csv` daje 11/11 prób GC. Odczyt dziesiętny wykrywa także ułamki zaokrąglane przez `float`.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Pełny odbiór parsera PC i czterech bramek GIS: 279/279 w 122,21 s, kod 0.
+- Następny krok po przygotowaniu skryptu dowodowego: `pwsh -NoProfile -File artifacts/codex-b443-s25/porownaj.ps1`.
