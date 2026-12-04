@@ -2385,3 +2385,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b389-s25
 - Krok 1. Raport rundy 18 i kod `dsp.fade_edges` potwierdzają otwarte B-389. W HANDOVER i raportach zadań nie znaleziono wcześniejszego odbioru. Przeczytano ADR 0007 i 0142 dotyczące pipeline audio.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','artifacts/codex-b389-s25/porownanie.py','przed')`
+- Krok 2. Próby na FS 48 000 Hz odtworzyły `ValueError` dla 480 próbek narastania lub wygaszania na klipie 240 próbek. Zapisano PNG, wyniki i sumy kontrolne dwóch poprawnych przypadków.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests','tests/audio')`
