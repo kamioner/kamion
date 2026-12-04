@@ -2705,3 +2705,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano filtr skali w parowaniu i listę wykluczonych bloków w MD/CSV. Zaktualizowano ADR 0241 i testy kontraktu. Pełne perf: 111/111.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i zestawienie dowodów przed/po.
+
+- Odbiór offline zakończony: perf 111/111, GIS 77/77, 4 sesje CLI przed i po. Cienie przy różnej skali: 3 → 0 par. Obejrzano 3 PNG i sprawdzono 142 kopie plików dowodowych. Kafle: 0. Świeże kadry #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git diff 047979b5b..codex-b439-s25` oraz `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b439-s25/WYNIKI.md'`.
