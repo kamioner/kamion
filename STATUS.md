@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przewód OSM–B-33–KRTG przenosi limit kierunkowy. Próba syntetyczna potwierdziła 40/70 na drodze dwukierunkowej i 70 po normalizacji oneway=-1.
 - Następny krok. cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b241-s25/audyt-osm.py
+
+## codex-b241-s25 · próby odbioru
+
+- Obejrzano PNG przed/po. Audyt PBF objął 81 śledzonych kafli. C, Maczka i Kleeberga mają po 0 kandydatów. Sześć dróg kierunkowych przypada na cztery inne kafle.
+- Następny krok. dotnet test tools/nav-runner/Tests/Tests.csproj oraz cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b241-s25/proba-kafli.py.

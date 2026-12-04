@@ -503,7 +503,10 @@ namespace NavRunner.Tests
         }
 
         static byte[] SerializeKrtg(RouteGraph g, int version, byte[][] fwdLanes, byte[][] bwdLanes,
-            params (byte kind, int[] path)[] viaWay)
+            params (byte kind, int[] path)[] viaWay) => SerializeKrtg(g, version, fwdLanes, bwdLanes, null, viaWay);
+
+        static byte[] SerializeKrtg(RouteGraph g, int version, byte[][] fwdLanes, byte[][] bwdLanes,
+            (byte kmh, byte source)[] reverseSpeeds, (byte kind, int[] path)[] viaWay)
         {
             var ms = new MemoryStream();
             var w = new BinaryWriter(ms, Encoding.UTF8);
@@ -520,6 +523,7 @@ namespace NavRunner.Tests
                 w.Write(g.EdgeFlags[e]); w.Write(g.EdgeName[e]); w.Write(g.EdgeMaxSpeed[e]); w.Write((byte)(g.EdgeMaxSpeedOsm[e] ? 1 : 0));
                 w.Write((ushort)(g.EdgeStart[e + 1] - g.EdgeStart[e]));
                 if (version >= 2) { w.Write((ushort)0); w.Write((ushort)0); w.Write((ushort)0); w.Write((ushort)0); }
+                if (version == 4) { w.Write(reverseSpeeds[e].kmh); w.Write(reverseSpeeds[e].source); }
                 for (int k = g.EdgeStart[e]; k < g.EdgeStart[e + 1]; k++) { w.Write(g.Points[k].x); w.Write(g.Points[k].y); }
             }
             w.Write((ushort)g.RestrFrom.Length);
@@ -539,7 +543,7 @@ namespace NavRunner.Tests
                     if (b != null) foreach (var m in b) w.Write(m);
                 }
             }
-            if (version == 3)
+            if (version >= 3)
             {
                 w.Write((uint)viaWay.Length);
                 foreach (var (kind, path) in viaWay)
@@ -554,7 +558,7 @@ namespace NavRunner.Tests
         }
 
         [Fact]
-        public void Parse_KrtgV2AndV3LaneBlocks_V1Empty_V4Rejected()
+        public void Parse_KrtgV2AndV3LaneBlocks_V1Empty_V5Rejected()
         {
             var g = Square(0);
             var fwd = new byte[g.EdgeCount][]; var bwd = new byte[g.EdgeCount][];
@@ -573,7 +577,41 @@ namespace NavRunner.Tests
             var g3 = RouteGraph.Parse(SerializeKrtg(g, 3, fwd, bwd, (0, new[] { 0, 2, 4 })));
             Assert.Equal(3, g3.Version);
             Assert.Equal(3, g3.LaneCount(0, false));
-            Assert.Throws<System.FormatException>(() => RouteGraph.Parse(SerializeKrtg(g, 4, fwd, bwd)));
+            Assert.Throws<System.FormatException>(() => RouteGraph.Parse(SerializeKrtg(g, 5, fwd, bwd)));
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void KrtgV4_UsesDirectionalLimitForPartialAndFullEdges(bool backwardOsm)
+        {
+            var raw = Build(new[] { Vector2.zero, new Vector2(100, 0), new Vector2(200, 0), new Vector2(300, 0) },
+                new (int, int, byte, string)[] { (0, 1, 0, "Test"), (1, 2, 0, "Test"), (2, 3, 0, "Test") });
+            byte backwardLimit = backwardOsm ? (byte)70 : (byte)0;
+            byte source = backwardOsm ? (byte)1 : (byte)0;
+            var reverseSpeeds = new (byte, byte)[] { (70, source), (70, source), (70, source) };
+            for (int e = 0; e < raw.EdgeCount; e++)
+            {
+                raw.EdgeMaxSpeed[e] = 40;
+                raw.EdgeMaxSpeedOsm[e] = true;
+            }
+            var g = RouteGraph.Parse(SerializeKrtg(raw, 4, null, null, reverseSpeeds, System.Array.Empty<(byte, int[])>()));
+            Assert.Equal(4, g.Version);
+            Assert.Equal((byte)40, g.OsmSpeed(1, false));
+            Assert.Equal(backwardLimit, g.OsmSpeed(1, true));
+
+            var path = RoutePath.For(g);
+            var planner = new RoutePlanner(g);
+            var west = new Vector2(20, 0);
+            var east = new Vector2(280, 0);
+            Assert.Equal(PlanStatus.Ok, planner.Plan(west, 90f, east, path));
+            Assert.Equal(260f * 3.6f / 32f, path.CostSeconds, 4);
+            Assert.All(path.Limit.Take(path.Count), limit => Assert.Equal((byte)40, limit));
+            Assert.Equal(PlanStatus.Ok, planner.Plan(east, -90f, west, path));
+            Assert.Equal(260f * 3.6f / (backwardOsm ? 56f : 30f), path.CostSeconds, 4);
+            Assert.All(path.Limit.Take(path.Count), limit => Assert.Equal(backwardLimit, limit));
+            Assert.Equal(PlanStatus.Ok, planner.Plan(new Vector2(180, 0), -90f, new Vector2(130, 0), path));
+            Assert.Equal(50f * 3.6f / (backwardOsm ? 56f : 30f), path.CostSeconds, 4);
         }
 
         static RouteGraph ViaWayGraph()

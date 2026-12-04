@@ -239,7 +239,7 @@ namespace NavRunner.Tests
             Assert.Equal(350, v2.EdgeMaxHeightCm[0]);
             Assert.Equal(1647, v2.EdgeMaxLengthCm[0]);
             Assert.False(RoutePlanner.EdgeAllowed(v2, 0, false), "3.50 m < 4.00 m truck: forbidden");
-            Assert.Throws<FormatException>(() => RouteGraph.Parse(KrtgBytes(4, 0, 0, 0, 0)));
+            Assert.Throws<FormatException>(() => RouteGraph.Parse(KrtgBytes(5, 0, 0, 0, 0)));
         }
 
         [Fact]
