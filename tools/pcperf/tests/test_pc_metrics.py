@@ -562,10 +562,10 @@ def make_scene_run(tmp: Path, case: str) -> Path:
     # Po rozgrzewce 1000 klatek. Trzecia próba wraca do celu po jawnej scenie przejściowej.
     scenes = {
         "route": [0] * 100 + [1] * 1000,
-        "boot": [0] * 1100,
+        "boot": [0] * 100 + [1] * 1000,  # Boot ponownie załadowany przed oknem
         "transition": [0] * 100 + [1] * 450 + [2] * 50 + [3] * 500,
     }[case]
-    names = [SCENE_ROUTE, SCENE_TRANSITION, SCENE_ROUTE][:max(scenes)]
+    names = ["Boot"] if case == "boot" else [SCENE_ROUTE, SCENE_TRANSITION, SCENE_ROUTE][:max(scenes)]
     loads = [{"scene": name, "seconds": 1.0, "startSource": "frame"} for name in names]
     d = make_run(tmp, steady(len(scenes), 15.0), warmup=1.5, loads=loads, scene_indices=scenes, **DEV_GPU)
     run_path = d / "run.json"

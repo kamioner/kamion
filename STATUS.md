@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Parser weryfikuje cel z metadanych i raportuje nazwy, udziały, odcinki oraz kontynuacje z Player.log. Próg 90% klatek i czasu to WORKING_VALUE. Rejestrator uzupełnia nazwę sceny startowej i używa wspólnego zegara startu okna i pierwszej próbki.
 - Pakiet PC 84/84 przed końcową kontrolą. Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/dist/test_pc_metrics_resume.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b251-s25 · porównanie przed i po
+
+- Porównano trzy CSV z bazą. Próba Boot celowo obejmuje ponowne ładowanie Boot przed oknem, dzięki czemu również poprzedni budżet czasu ładowania jest spełniony. Bramka przyjmowała 3/3 próby, po zmianie przyjmuje 2/3.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`, następnie raport i PNG do artifacts/codex-b251-s25.
