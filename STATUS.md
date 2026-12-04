@@ -2595,3 +2595,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano cztery PNG: dwie próby syntetyczne i archiwalne pary High clear oraz High overcast. Testy: 77 GIS zaliczonych, 175 narzędziowych zaliczonych i 6 warunkowo pominiętych na Windows.
 - Następny krok: `Get-Content 'artifacts/codex-backlog-r26-s25/WYNIKI.md' -Encoding utf8`, zweryfikować odsyłacze i skopiować dowody do centralnych artifacts.
+
+- Opublikowano WYNIKI.md z B-424–B-427, kolejką TOP-20 rundy 26 i propozycją wiersza do ODBIOR-12. Potwierdzono sumy 11 kopii i istnienie celów 25 odsyłaczy. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r26-s25/WYNIKI.md' -Encoding utf8`.
