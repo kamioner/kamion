@@ -2243,3 +2243,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Walidacja sprawdza pierwszą i ostatnią próbkę wybranego okna. CLI weryfikuje wszystkie sceny przed syntezą banku. Próby B-328 po zmianie: 10/10 PASS.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests tests/audio tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` (z PYTHONPATH do lokalnych zależności audio).
+
+- Odbiór offline: 273/273 PASS, w tym 77/77 GIS. Porównanie 72 tablic wejścia do miksu dało identyczne wartości. Obejrzano PNG przed/po. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git log --reverse --oneline d8e750e81..codex-b328-s25`. Dowody: `artifacts/codex-b328-s25/WYNIKI.md`.
