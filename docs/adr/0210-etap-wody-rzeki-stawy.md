@@ -28,8 +28,8 @@ Dlatego etap „automatycznie, gdy są dane” zmieniłby C i Dojlidy — odrzuc
    - BDOT10k `OT_SWRS_L` (osie rzek, `SZEROKOSC`: Supraśl 11 / 24 m, Biała 10 m) + OSM `waterway=river|stream|canal`
      (bez `tunnel=culvert`) — osie do poziomów i kierunku płynięcia; kanały OSM poza zarysami → bufor szerokości
      (`width` albo WORKING_VALUE 8 / 2 / 4 m);
-   - OSM `natural=water` / `waterway=riverbank` / `landuse=reservoir` — stawy; zarys rzeki OSM pomijany, gdy
-     nakłada się na BDOT; **`intermittent=yes` pomijane** (6 suchych zbiorników przy budowie S19 na `dk65-02`).
+   - OSM `natural=water` / `waterway=riverbank` / `landuse=reservoir` — stawy i uzupełnienia obrysu rzeki zgodnie
+     z doprecyzowaniem B-262 poniżej. **`intermittent=yes` pomijane** (6 suchych zbiorników przy budowie S19 na `dk65-02`).
    - Rowy i dreny (`ditch`/`drain`, setki odcinków, na ortofoto suche/zarośnięte) — nie są ciałami wody (otwarte).
 3. **Poziom wody z NMT** (GUGiK NMT nad wodą = powierzchnia wody w dniu nalotu): rzeka — stacje co 5 m na osi,
    30. percentyl NMT w zarysie w promieniu 8 m, mediana z 7 stacji, monotonicznie nierosnący w dół rzeki (oś BDOT
@@ -54,6 +54,26 @@ Dlatego etap „automatycznie, gdy są dane” zmieniłby C i Dojlidy — odrzuc
    ograniczony, bez ścinania przy zmianie kierunku), zanik z odległością 25–140 m, ostra sonda, glint słońca.
    Import: `RegionImporter.WaterMaterial`, `water` w `k_LowLayers`/`k_HighLayers`, w `WorldSceneBuilder` na
    wszystkich 4 LOD (bez rzucania cieni).
+
+## Doprecyzowanie B-262 — częściowe pokrycie BDOT10k i OSM
+
+Obrys wody płynącej BDOT10k ma pierwszeństwo w miejscu nakładania. Obrys OSM stykający się z nim wyłącznie
+krawędzią lub punktem zachowuje geometrię. Przy dodatnim polu przecięcia generator dopuszcza fragment OSM,
+jeśli poprzeczny przekrój przez oś cieku mieści się w całości poza BDOT10k. Przecięcia osi z obrysem BDOT10k
+wyznaczają miejsca odcięcia konkurencyjnych pasów brzegu, także przy odejściu bocznej odnogi od koryta.
+Odcinek wychodzący z jednego spójnego obrysu i wracający do niego pozostaje niepotwierdzoną alternatywą
+przebiegu. Odrzucony obrys blokuje też odtworzenie tego przebiegu przez bufor osi. Na ortofotomapie DK65 oś OSM
+Białej przecina suchy teren po wewnętrznej stronie meandra, którego pełny obrys daje BDOT10k.
+Przy braku osi OSM prosty wypukły obrys można sprawdzić wzdłuż długiej osi prostokąta opisanego. Pozostałe
+nierozstrzygnięte strefy zachowują pierwszeństwo BDOT10k. Sprawdzenie przekroju korzysta z odcinków osi dostępnych
+w migawce źródła i jest heurystyką geometryczną. Dokładność poza pilotem DK65 pozostaje `UNVERIFIED`.
+
+Plan tafli i klasyfikator roślinności brzegowej ADR 0213 używają tej samej selekcji w miejscach przecięć
+z obrysem wody płynącej BDOT10k. Klasyfikator zachowuje też dotychczasowe pierwszeństwo obrysów stawów BDOT10k.
+W `water_qa.json`
+każdy wybrany wielokąt ma ID źródła `src`, numer fragmentu, pole i prostokąt ograniczający w metrach lokalnych.
+Pole odrzuconej części OSM trafia do `skipped`, a odrzucone fragmenty osi do `channel_rejections`.
+Selekcja i raport obrysów działają przed przycięciem do kafla.
 
 ## Budżet (visual-qa 1920×1080, edytor, szacunek przed SRP batching)
 `WORLD_MEMORY` (import r1): water 0,4 MB Low i High; razem Low 60,2 MB (0207: 59,9), High 139,3 MB (0207: 139,0).

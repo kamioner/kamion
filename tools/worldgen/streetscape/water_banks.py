@@ -84,21 +84,8 @@ PAD_PX = 24
 
 def _water_local(region_id, origin):
     from streetscape import water as WT
-    src = WT.load(region_id)
-    polys = []
-    bd = src["bdot10k"]
-    flow = [WT._local(f["geometry"], origin) for f in bd.get("OT_PTWP_A", [])]
-    polys += flow
-    bflow = shapely.union_all([shapely.make_valid(p) for p in flow]) if flow else None
-    for a in src["osm"]["areas"]:
-        t = a["tags"]
-        if t.get("intermittent") == "yes":
-            continue
-        g = WT._local(a["geometry"], origin)
-        if WT._flowing_area(t) and bflow is not None and g.intersects(bflow):
-            continue
-        polys.append(g)
-    u = shapely.union_all([shapely.make_valid(p) for p in polys]) if polys else shapely.Polygon()
+    flow, still, _, _ = WT.water_outlines(WT.load(region_id), origin, for_banks=True)
+    u = shapely.union_all(flow + still)
     return shapely.unary_union([p for p in WT._parts(u) if p.geom_type == "Polygon" and p.area >= WT.MIN_AREA_M2])
 
 
