@@ -2580,3 +2580,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - `frames` waliduje wszystkie katalogi przed wypisaniem metryk. Kolizja `front.png` i `front.jpg` zwraca 1, a raport istniejący pozostaje identyczny. Rozdzielone nazwy dają 2 kadry i p50 43,92% w obu kolejnościach.
 - Testy regresji, audytu CLI i cztery bramki GIS: 103 zaliczone. Obejrzano cztery PNG. JSON dla 16 archiwalnych klatek High clear i overcast identyczny bajtowo z bazą.
 - Następny krok: `Get-Content 'artifacts/codex-b423-s25/proby.log' -Encoding utf8`, następnie zapisać WYNIKI.md i zweryfikować kopię dowodów.
+
+- Odbiór offline B-423 PASS. Opublikowano WYNIKI.md z propozycją wiersza dla lidera. Zweryfikowano SHA-256 11 kopii plików i 9 odsyłaczy. Unity #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b423-s25/WYNIKI.md' -Encoding utf8`.
