@@ -2054,3 +2054,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dołączono blokady publikacji według atrybucji zdjęć oraz opis źródeł. Testy obu gałęzi Git połączył automatycznie.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-sbs-merge-s25 · testy offline
+
+- Pytest przez `wgpy.cmd` zaliczył 126 testów, w tym 49 raportu SBS i 77 budżetowych GIS.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-sbs-merge-s25/make-evidence.py`
