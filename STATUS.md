@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Blender 4.2.16: walidator bazowy zwrócił PASS dla 107193 / 43000 / 17787 trójkątów LOD0–2. Log w artifacts/codex-b291-s25.
 - Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/exterior/check_export.py` po wdrożeniu pola przecięcia.
+
+## codex-b291-s25 · walidator i regresja
+
+- Walidator liczy pole przecięcia trójkątów Atlas w obrębie slotu, grupuje wynik według par ścian i zachowuje wyjątki kół oraz zwrotnic. Ten sam FBX przeszedł ponowny audyt LOD0–2. Próby Blendera potwierdziły 0,015625 UV² częściowego i 0,25 UV² pełnego przecięcia.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/blender/test_exterior_uv_overlap.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i plansze przed/po.
