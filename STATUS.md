@@ -2089,3 +2089,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - W próbie z OSM i NMT powstało 1 przejście, 4 główki z żłobkami i 1680 trójkątów. Obejrzano ortofoto, przekrój oraz cztery rendery Blender przed/po. W syntetycznej próbie oba wejścia trafiają w wysokość siatki chodnika.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_rail_pedestrian.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-b272-s25 · przekazanie
+
+- 80/80 w pakietach B-272 i budżetów. Dodatkowe regresje kolei: 90 PASS i 1 nieaktualna lista kafli, potwierdzona na bazie `18edbd96a`. Dowody, raport i trzy kamery odbioru dostępne w `artifacts/codex-b272-s25/`.
+- Następny krok lidera po #12. `git log --first-parent --oneline 18edbd96a..codex-b272-s25`. Odbiór Unity High clear/overcast po odświeżeniu jednego kafla `dk65-grajewo-07`, według WYNIKI.md.
