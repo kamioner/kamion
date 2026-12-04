@@ -2418,3 +2418,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. 20/20 prób PowerShell i 77/77 bramek GIS. Przed zmianą oba wyjątki kończyły się kodem 0 także z kostką odbić zamiast drugiej kamery. Po zmianie oba zwracają kod 1 i wskazują 1/2.
 - Następny krok. `pwsh -NoProfile -File artifacts/codex-b396-s25/proba-png.ps1` i oględziny plansz High clear/overcast przed publikacją WYNIKI.md.
+
+- Krok 5. Obejrzano dwie plansze 960×342. Na archiwalnych kadrach High clear i overcast kod 0 zmienił się na 1 przy 1/2 świeżych PNG. Raport i osiem plików dowodowych skopiowano ze sprawdzeniem SHA-256. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12. `git diff cbada7ece..codex-b396-s25`, potem przebieg Unity High clear/overcast z WYNIKI.md po zajęciu slotu heavy.
