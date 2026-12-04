@@ -79,8 +79,9 @@ TILE_SCENE_RE = re.compile(r"^Assets/_Generated/World/(?P<id>[^/]+)/(?P<scene>Wo
 D3D12_ARG = "-force-d3d12"
 D3D12_LAUNCHER = "Kamion-d3d12.cmd"
 CORRIDOR_D3D12_LAUNCHER = "Kamion-korytarz-d3d12.cmd"
+CORRIDOR_LAUNCHERS = (CORRIDOR_LAUNCHER, CORRIDOR_D3D12_LAUNCHER)
 # Launcher names that a region id must never overwrite (a region "okno" / "korytarz" / "d3d12" would clash).
-RESERVED_LAUNCHERS = (WINDOW_LAUNCHER, CORRIDOR_LAUNCHER, D3D12_LAUNCHER, CORRIDOR_D3D12_LAUNCHER)
+RESERVED_LAUNCHERS = (WINDOW_LAUNCHER, D3D12_LAUNCHER, *CORRIDOR_LAUNCHERS)
 
 
 class PostBuildError(Exception):
@@ -182,13 +183,21 @@ def write_build_id(build_dir: Path, entries: list[tuple[str, str, int]], git_sha
 
 # ---------------------------------------------------------------- regions / launchers
 
-def regions_from_log(log_text: str) -> list[str]:
-    """Region ids whose Low scene is in the build, in build order (last '[BUILD] Windows x64' line of the log)."""
+def scenes_from_log(log_text: str) -> list[str]:
     found = SCENES_RE.findall(log_text)
     if not found:
         raise PostBuildError("no '[BUILD] Windows x64 ... scenes=[...]' line in the build log")
+    return [s.strip() for s in found[-1].split(",") if s.strip()]
+
+
+def regions_from_log(log_text: str) -> list[str]:
+    return regions_from_scenes(scenes_from_log(log_text))
+
+
+def regions_from_scenes(scenes: list[str]) -> list[str]:
+    """Region ids whose Low scene is in the build, in build order."""
     ids: list[str] = []
-    for scene in (s.strip() for s in found[-1].split(",")):
+    for scene in scenes:
         m = REGION_SCENE_RE.match(scene)
         if not m:
             continue
@@ -201,12 +210,13 @@ def regions_from_log(log_text: str) -> list[str]:
 
 
 def tile_regions_from_log(log_text: str) -> list[str]:
+    return tile_regions_from_scenes(scenes_from_log(log_text))
+
+
+def tile_regions_from_scenes(scenes: list[str]) -> list[str]:
     """Region ids whose Low streamed tile scene (World_<id>_Tile / WorldC_Tile, ADR 0235) is in the build."""
-    found = SCENES_RE.findall(log_text)
-    if not found:
-        raise PostBuildError("no '[BUILD] Windows x64 ... scenes=[...]' line in the build log")
     ids: list[str] = []
-    for scene in (s.strip() for s in found[-1].split(",")):
+    for scene in scenes:
         m = TILE_SCENE_RE.match(scene)
         if not m:
             continue
@@ -255,7 +265,10 @@ def write_launchers(build_dir: Path, regions: list[str], tiles: list[str] | None
     if corridor_ready(regions, tiles):
         (build_dir / CORRIDOR_LAUNCHER).write_bytes(CORRIDOR_TEXT.encode("ascii"))
         (build_dir / CORRIDOR_D3D12_LAUNCHER).write_bytes(corridor_d3d12_text().encode("ascii"))
-        written += [CORRIDOR_LAUNCHER, CORRIDOR_D3D12_LAUNCHER]
+        written.extend(CORRIDOR_LAUNCHERS)
+    else:
+        for name in CORRIDOR_LAUNCHERS:
+            (build_dir / name).unlink(missing_ok=True)
     return written, skipped
 
 
@@ -280,9 +293,9 @@ def main(argv: list[str] | None = None) -> int:
                               "gitSha": doc.get("gitSha")}))
             return 0 if ok else 1
         doc = write_build_id(b, entries, a.git_sha)
-        log_text = a.log.read_text(encoding="utf-8", errors="replace") if a.log else None
-        regions = regions_from_log(log_text) if log_text is not None else []
-        tiles = tile_regions_from_log(log_text) if log_text is not None else []
+        scenes = scenes_from_log(a.log.read_text(encoding="utf-8", errors="replace")) if a.log else []
+        regions = regions_from_scenes(scenes)
+        tiles = tile_regions_from_scenes(scenes)
         written, skipped = write_launchers(b, regions, tiles)
         if all(r in regions for r in CORRIDOR_NEEDS) and CORRIDOR_LAUNCHER not in written:
             print(f"WARNING: {CORRIDOR_LAUNCHER} not written - tile scene of {', '.join(CORRIDOR_TILES)} not in the build "

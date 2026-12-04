@@ -133,6 +133,42 @@ def test_corridor_launcher_left_out_of_zip_when_knyszyn_not_built(tmp_path, caps
     assert "Kamion-d3d12.cmd" in {f.as_posix() for f in plan.files}
 
 
+@pytest.mark.parametrize("keep_neighbour", [False, True], ids=["no-neighbour", "high-tile-only"])
+@pytest.mark.parametrize("rerun_postbuild", [False, True], ids=["package-only", "repeat-postbuild"])
+def test_corridor_launchers_after_scope_change(tmp_path, capsys, keep_neighbour, rerun_postbuild):
+    build = make_build(tmp_path, CORRIDOR_LOG)
+    log = tmp_path / "build-win.log"
+    args = [str(build), "--log", str(log), "--git-sha", SHA]
+    corridor = {pb.CORRIDOR_LAUNCHER, pb.CORRIDOR_D3D12_LAUNCHER}
+    other = {"Kamion-okno.cmd", "Kamion-d3d12.cmd", "Kamion-knyszyn.cmd", "Kamion-dk65-11.cmd"}
+    custom = "Kamion-wlasny.cmd"
+    (build / custom).write_bytes(pb.launcher_text("-scene knyszyn").encode("ascii"))
+    other.add(custom)
+    assert pb.main(args) == 0
+    capsys.readouterr()
+    assert corridor | other <= {p.name for p in pw.plan_package(build).files}
+    original = {name: (build / name).read_bytes() for name in other}
+
+    reduced = region_scenes("knyszyn", True) + region_scenes("dk65-11", False)
+    if keep_neighbour:
+        reduced += region_scenes("knyszyn-s", False) + [f"{W}knyszyn-s/World_knyszyn-s_High_Tile.unity"]
+        other.add("Kamion-knyszyn-s.cmd")
+    log.write_text(log_line(reduced), encoding="utf-8")
+    if rerun_postbuild:
+        assert pb.main(args) == 0
+        assert corridor.isdisjoint(json.loads(capsys.readouterr().out)["launchers"])
+    plan = pw.plan_package(build)
+    assert {p.name for p in plan.files if p.suffix == ".cmd"} == other
+    assert all((build / name).read_bytes() == data for name, data in original.items())
+    if rerun_postbuild:
+        assert all(not (build / name).exists() for name in corridor)
+        log.write_text(CORRIDOR_LOG, encoding="utf-8")
+        assert pb.main(args) == 0
+        assert corridor <= {p.name for p in pw.plan_package(build).files}
+    else:
+        assert corridor <= set(plan.excluded)
+
+
 def test_collect_logs_takes_wer_crash_dumps():
     ps = (REPO / "scripts/collect-logs.ps1").read_text(encoding="utf-8-sig")
     assert "CrashDumps" in ps and "'Kamion*.dmp'" in ps and "$MaxDumpMB" in ps and "$MaxDumps" in ps

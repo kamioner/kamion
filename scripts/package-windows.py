@@ -271,8 +271,11 @@ def build_scenes(info: dict, warnings: list[str], logged_scenes: list[str] | Non
 
 
 def launcher_ships(rel: Path, build_dir: Path, scenes: list[str] | None) -> bool:
-    """A root *.cmd with "-scene <x>" ships only if <x> (region id / alias / scene name, as GameBootstrap.LaunchSceneFor)
-    is in the build; Kamion-okno.cmd and other launchers without -scene always ship."""
+    """Root launchers require their target scene. The managed corridor scripts also require a streamable neighbour."""
+    if any(rel.name.lower() == name.lower() for name in postbuild.CORRIDOR_LAUNCHERS):
+        if scenes is None or not postbuild.corridor_ready(
+                postbuild.regions_from_scenes(scenes), postbuild.tile_regions_from_scenes(scenes)):
+            return False
     try:
         m = LAUNCHER_SCENE_RE.search((build_dir / rel).read_text(encoding="ascii", errors="replace"))
     except OSError:
