@@ -2246,3 +2246,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Walidacja wykrywa duplikat rozwiązanej ścieżki wśród celów powyżej sufitu i odmawia przed obróbką. Kontrakt kodu 2 zapisano w ADR 0328.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/audio/tests tests/audio tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- Odbiór offline: 266 PASS (audio i cztery bramki GIS). Duplikat: kod 2, zero wpisów i zachowane SHA. Pojedynczy cel: jeden wpis i identyczny SHA skorygowanego pliku w obu rewizjach. Obejrzano PNG przebiegów przed i po. Kafle do odświeżenia: 0.
+- Następny krok lidera po #12: git log --first-parent --reverse --oneline d8e750e81..codex-b332-s25. Procedura Unity i dowody: artifacts/codex-b332-s25/WYNIKI.md.
