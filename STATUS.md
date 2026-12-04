@@ -2521,3 +2521,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI ocenia `--require-all` na podstawie braków wykrytych w wybranych rekordach. Testy SBS 21/21, w tym zdjęcie, PNG przed, PNG po, obie selekcje osobno i razem, pusty wybór, cały zestaw i tryb częściowy.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem porównać obie rewizje na archiwalnych klatkach WorldC.
+
+- Krok 3. GIS 77/77 w 58,75 s. SBS/Gate 3: 208 zaliczonych, 6 pominiętych przez warunek POSIX. W High clear i overcast na kopii archiwum kod dla 1/2 par zmienił się z 0 na 1, a JPG zachowały SHA-256. Obejrzano obie plansze i zweryfikowano osiem kopii plików dowodowych. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline 9d694f010..codex-b415-s25`, potem odbiór High clear i overcast zgodnie z `artifacts/codex-b415-s25/WYNIKI.md`.
