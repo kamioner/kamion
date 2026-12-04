@@ -25,7 +25,9 @@ namespace PhysicsRunner.Tests
         {
             string csv = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "physics-golden-" + id.Replace('@', '_') + ".csv");
             ScenarioRunner.Run(Suites.Find(id), new RunOptions { CsvPath = csv });
-            var res = Golden.Compare(id, csv);
+            var res = Golden.Compare(id, csv, out var coverage);
+            _out.WriteLine(coverage.ToString());
+            Assert.False(coverage.HasExtraSample, coverage.ToString());
             foreach (var c in res) _out.WriteLine(c.ToString());
             Assert.NotEmpty(res);
             Assert.All(res, c => Assert.True(c.Passed, c.ToString()));

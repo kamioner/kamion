@@ -2229,3 +2229,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git merge --no-ff --no-commit codex-b296-s25
 - B-296: Walidacja osi czasu 100/10/2 Hz po kontroli schematu i skończoności. Dane testowe B-294 i B-295 mają prawidłowe znaczniki czasu.
 - Następny krok: git merge --no-ff --no-commit codex-b297-s25
+- B-297: Porównanie po walidacji czasu raportuje pokrycie i odrzuca pełny nadmiarowy interwał.
+- Następny krok: git merge --no-ff --no-commit codex-b298-s25

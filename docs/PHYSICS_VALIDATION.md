@@ -317,6 +317,8 @@ Tolerances are in `tests/golden/tolerances.json` as per-column absolute + relati
 
 Every supplied cell in a golden telemetry column (including `t`) must contain a finite number. Comparison checks both files, and golden generation checks the fresh trace before downsampling. A non-finite value aborts the operation with the file, CSV line (header is line 1), column and value. The runner returns exit code 1 for a rejected golden update and leaves that scenario's existing golden file untouched. See `GoldenFinitenessTests`.
 
+The comparison pairs every 10th or 50th telemetry row with one golden sample, using non-overlapping intervals at the runner's 100 Hz step (ADR 0004). A trailing partial interval may contain up to 9 rows at 10 Hz or 49 at 2 Hz. A trailing full interval fails the comparison because it would have produced another golden sample. The test output reports the number of paired golden samples, the number of telemetry rows covered by those intervals and the number of skipped tail rows. The comparison retains its existing allowance for one missing golden sample.
+
 Run diagnostic model overrides separately from `--update-golden`. The runner rejects either argument order with exit code 2 before creating output or writing golden files. This applies to `--max-launch-gear` (AMT), `--body-hz` and `--body-zeta` (ADR 0165), and `--contact-hz`, `--contact-zeta`, `--no-coupling-contact`, and `--elastic-landing` (ADR 0228).
 
 ### 6a. Dimension sync, ADR 0019 (2026-11-09)
