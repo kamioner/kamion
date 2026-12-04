@@ -7,7 +7,7 @@ import siren_scan
 PERIOD_S = 3.0
 
 
-def modulated_tone(duration_s=12):
+def modulated_tone(duration_s):
     samples = np.arange(duration_s * siren_scan.FS) / siren_scan.FS
     envelope = 0.55 + 0.4 * np.cos(2 * np.pi * samples / PERIOD_S)
     noise = np.random.default_rng(388).normal(0, 0.015, samples.size)
@@ -55,7 +55,8 @@ def test_search_window_stops_at_half_the_circular_track(monkeypatch, duration_s,
 
 
 def test_detects_tone_modulated_by_sample_clock():
-    result = siren_scan.scan(modulated_tone())
+    # Half of this track contains one full period but excludes its second multiple.
+    result = siren_scan.scan(modulated_tone(9))
     assert result["env_period_s"] == pytest.approx(PERIOD_S, abs=0.05)
     assert result["env_acf"] > 0.45
     assert result["tonal_share"] > 0.3

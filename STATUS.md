@@ -2385,3 +2385,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-04 · codex-b388-s25
 - Krok 1. Przeczytano zasady, raport rundy 18, HANDOVER i ADR 0142. Kontrakt STFT/ACF w kodzie nadal błędny. Dodano 9 przypadków regresji; na bazie 0f936a396 6 nie przeszło, 3 przeszły. Pik po 60 ramkach i ton modulowany co 3,00 s dają po 2,12 s.
 - Następny krok po korekcie. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_siren_scan.py')`
+- Krok 2. Analiza używa kroku 2400 próbek do STFT i przeliczenia opóźnień ACF. Zakres włącznie 30–160 ramek przy długiej próbce. Przeszło 9/9 prób celowanych; ton ma 3,00 s po korekcie.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/audio')`
