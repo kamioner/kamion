@@ -2215,3 +2215,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odczyt wymaga obiektu JSON oraz tekstowych pól `sha` i `version`, jeśli są obecne. Pakowanie używa jednego odczytu metadanych do identyfikacji, kontroli skrótu i wyboru scen.
 - Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist`.
+
+## codex-b311-s25 · odbiór offline
+
+- 12/12 wywołań z niewłaściwym typem: kod 2, wskazanie `build.json`, 0 produktów. 4/4 poprawne wywołania: kod 0. Dystrybucja 115/115 i GIS 77/77. Obejrzano PNG rezultatów CLI z obu wersji. Raport i dowody w `artifacts/codex-b311-s25/`.
+- Kafle do odświeżenia: 0. Następny krok dla lidera po publikacji #12 — `uv run --no-project python scripts/package-windows.py "<katalog buildu #12>" --dry-run`.
