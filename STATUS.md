@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - JSON raportu SBS rozlicza próbki per metryka w `metric_samples`. HTML pokazuje liczebność wraz z medianą. Test regresji pokrywa częściowy i całkowity brak luminancji w zgodnych parach. Zapisano lokalne raporty przed i po dla tej samej próbki High-clear / High-overcast.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py tests/gis/test_sbs_photometry.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_gate3.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod slotem heavy.
+
+## codex-b237-s25 · odbiór i przekazanie
+
+- Pytest przez wgpy.cmd pod slotem heavy: 170/170 w 84,15 s, w tym cztery wymagane zestawy budżetowe. W obejrzanych PNG High-clear i High-overcast luminancja ma 1/2 próbki, histogram i kontrast po 2/2. CLI SBS zwróciło te same wartości. Unity i generacja świata poza przebiegiem. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12. `git show 82157beba`. Po integracji i rezerwacji heavy: `& ./scripts/sbs-gate3.ps1 -Tiers High -Lighting clear,overcast -SlotOwner lead-b237 -OutputRoot artifacts/sbs-b237-build12`. Raport: `artifacts/codex-b237-s25/WYNIKI.md`.
