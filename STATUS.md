@@ -2823,3 +2823,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zmieniono preflight D86: porównuje sceny Tile z gotowym planem. Brak pełnego High przy istniejącym High Tile daje kod 1, 2 sceny w planie i 1 błąd. Komplet daje kod 0 i 4 sceny. Pytest: 135/135, w tym sceny #12 i cztery bramki GIS.
 - Następny krok: udokumentować wyniki i obejrzeć plansze przed/po. Log testów: `Get-Content -Encoding utf8 artifacts/codex-b449-s25/pytest.log`.
+
+- Opublikowano WYNIKI.md z wierszem B-449 dla lidera. Obejrzano 2 plansze z tych samych atrap przed i po poprawce. Sprawdzono 8/8 sum SHA-256 i 8/8 odsyłaczy. Unity i generowanie świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b449-s25/WYNIKI.md'` i wykonać ścisły odbiór logu, przejazd ze streamingiem High i kontrolę kadrów.
