@@ -38,7 +38,7 @@ def test_missing_api_is_reported_from_metadata(tmp_path, monkeypatch, capsys, ap
     code, output = run_summary(tmp_path, monkeypatch, capsys)
     assert code == 2
     assert counts in output
-    assert f"Brak w metadanych: {missing}\n" in output
+    assert f"Brak ważnych pomiarów dla: {missing}\n" in output
     assert "| nominally-d3d11-and-d3d12 |" in output
     assert "| 17.50 |" in output
 
@@ -47,7 +47,7 @@ def test_empty_directory_is_incomplete(tmp_path, monkeypatch, capsys):
     code, output = run_summary(tmp_path, monkeypatch, capsys)
     assert code == 2
     assert "Direct3D11=0, Direct3D12=0" in output
-    assert "Brak w metadanych: Direct3D11, Direct3D12" in output
+    assert "Brak ważnych pomiarów dla: Direct3D11, Direct3D12" in output
 
 
 def test_complete_pair_keeps_metrics_verdicts_and_quit_log(tmp_path, monkeypatch, capsys):

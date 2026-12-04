@@ -21,7 +21,7 @@ def format_cell(value):
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="Kod 0: obecne oba API w metadanych. Kod 2: brak przynajmniej jednego API.",
+        epilog="Kod 0: ważne pomiary obu API. Kod 2: brak ważnego pomiaru dla przynajmniej jednego API.",
     )
     parser.add_argument("root", nargs="?", type=Path, default=DEFAULT_ROOT,
                         help="katalog zestawu A/B zawierający podkatalogi przebiegów")
@@ -32,7 +32,8 @@ def main():
     for report_path in sorted(root.glob("*/pc-report.json")):
         report = json.loads(report_path.read_text(encoding="utf-8"))
         api = (report.get("system") or {}).get("graphicsApi")
-        if isinstance(api, str):
+        verdict = report["verdict"]
+        if verdict != "INVALID" and isinstance(api, str):
             # Unity zapisuje np. "Direct3D 11.0 [level 11.1]" i "Direct3D 12 [level 12.1]".
             match = re.match(r"Direct3D\s*(11|12)(?=$|[\s.])", api.strip(), re.IGNORECASE)
             if match:
@@ -43,7 +44,7 @@ def main():
         over = metrics.get("frames_over") or {}
         process = metrics.get("process") or {}
         rows.append((
-            report_path.parent.name, api, report["verdict"], metrics.get("frames_window"),
+            report_path.parent.name, api, verdict, metrics.get("frames_window"),
             frame.get("p50"), frame.get("p95"), frame.get("p99"), frame.get("max"),
             (over.get("100") or {}).get("count"), (process.get("private_mb") or {}).get("peak"),
             (process.get("gpu_dedicated_mb") or {}).get("peak"),
@@ -66,7 +67,7 @@ def main():
     print("Pokrycie A/B: " + ", ".join(f"{api}={count}" for api, count in counts.items()))
     missing = [api for api, count in counts.items() if count == 0]
     if missing:
-        print("Zestaw A/B niekompletny. Brak w metadanych: " + ", ".join(missing))
+        print("Zestaw A/B niekompletny. Brak ważnych pomiarów dla: " + ", ".join(missing))
         return 2
     print("Zestaw A/B kompletny.")
     return 0

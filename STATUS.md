@@ -2654,3 +2654,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresja na bazie: 6 zaliczonych, 2 nieudane. Jedyny D3D12 z INVALID i 0 klatek daje pokrycie D3D12=1 oraz exit 0.
 - Następny krok: wdrożyć filtr w scripts/d3d-summary.py, powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+- Wdrożono filtr INVALID w pokryciu A/B i doprecyzowano ADR 0291. Pytest: 263 zaliczonych (w tym 8 D3D i 77 GIS). CLI: INVALID pozostaje w tabeli, exit 0 → 2. Ważny FAIL lub NO_BUDGET przywraca exit 0. Archiwum: D3D11=4, D3D12=4.
+- Następny krok: obejrzeć PNG z wynikami i archiwum pogody, potem sprawdzić `Get-Content 'artifacts/codex-b431-s25/WYNIKI.md' -Encoding utf8`.
