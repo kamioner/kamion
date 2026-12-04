@@ -2112,3 +2112,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Raport WYNIKI.md, logi, PNG i plan odbioru są w artifacts/codex-post12-integ2-s25/. Następny krok lidera po publikacji #12. git merge --no-ff codex-post12-integ2-s25.
 
 - Partia 3: scalono main. Następny krok: `git merge --no-ff codex-b156fix-s25`.
+
+- Partia 3: scalono codex-b156fix-s25. Następny krok: `git merge --no-ff codex-b158fix-s25`.

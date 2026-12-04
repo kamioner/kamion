@@ -42,12 +42,24 @@ namespace Game.UI.Navigation
                 Array.TrueForAll(job.tiles, id => tileAvailable(id));
         }
 
-        public bool SamePickupAvailability(string region, string preset, double anchorX, double anchorY, Vector2 start, Vector2 current)
+        /// <summary>Capture the build's candidates before checking the driver's distance to their pickup points.</summary>
+        public List<NavTripData> AvailableOffers(string region, string preset, Func<string, bool> tileInBuild)
         {
+            var offers = new List<NavTripData>();
             foreach (var job in trips)
-                if (job.surveyAccepted && job.cargoPreset == preset && job.tiles?.Length > 0 && job.tiles[0] == region &&
-                    job.IsWithinPickup(anchorX, anchorY, start) != job.IsWithinPickup(anchorX, anchorY, current))
+                if (job.cargoPreset == preset && DeliveryAvailable(job, region, tileInBuild))
+                    offers.Add(job);
+            return offers;
+        }
+
+        public static bool SamePickupAvailability(IReadOnlyList<NavTripData> offers, double anchorX, double anchorY, Vector2 start, Vector2 current)
+        {
+            for (int i = 0; i < offers.Count; i++)
+            {
+                var job = offers[i];
+                if (job.IsWithinPickup(anchorX, anchorY, start) != job.IsWithinPickup(anchorX, anchorY, current))
                     return false;
+            }
             return true;
         }
     }
