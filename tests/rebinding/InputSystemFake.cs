@@ -59,6 +59,18 @@ namespace UnityEngine.InputSystem
     public sealed class Keyboard : InputDevice
     {
         public readonly InputControl backspaceKey = new("<Keyboard>/backspace");
+        readonly HashSet<string> pressedKeys = new();
+
+        public bool IsPressed(string path) => pressedKeys.Contains(path);
+
+        public void Apply(InputEventPtr input)
+        {
+            if (input.IsA<StateEvent>()) pressedKeys.Clear();
+            else if (!input.IsA<DeltaStateEvent>()) return;
+
+            if (input.Value > 0f) pressedKeys.Add(input.Path);
+            else pressedKeys.Remove(input.Path);
+        }
     }
 
     public sealed class InputControl
@@ -69,8 +81,9 @@ namespace UnityEngine.InputSystem
         public bool ReadValueFromEvent(InputEventPtr input, out float value)
         {
             if (!input.IsA<StateEvent>() && !input.IsA<DeltaStateEvent>()) throw new ArgumentException();
-            value = input.Value;
-            return input.Path == Path;
+            bool included = input.Path == Path;
+            value = included ? input.Value : 0f;
+            return included || input.IsA<StateEvent>();
         }
     }
 
@@ -100,6 +113,7 @@ namespace UnityEngine.InputSystem
         {
             var input = new InputEventPtr(path, value, eventType ?? typeof(StateEvent));
             onEvent?.Invoke(input, device);
+            if (!input.handled && device is Keyboard keyboard) keyboard.Apply(input);
             return input;
         }
 

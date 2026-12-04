@@ -4,6 +4,10 @@ using System.IO;
 using Game.Controls;
 using NUnit.Framework;
 using UnityEngine;
+#if UNITY_5_3_OR_NEWER
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+#endif
 
 namespace Game.Tests
 {
@@ -478,6 +482,50 @@ namespace Game.Tests
         // ---------------------------------------------------------------- Input System overrides round trip
 
 #if UNITY_5_3_OR_NEWER   // needs the Unity runtime (profiler recorder / Resources / Input System)
+        [Test]
+        public void GamepadRebind_BackspaceCancelsAndReleasesOtherKeyInSameState()
+        {
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                using var actions = new DrivingActions();
+                var horn = actions.Gamepad.Horn;
+                horn.ApplyBindingOverride(0, "<Gamepad>/buttonNorth");
+                string overrides = actions.SaveOverrides();
+                actions.Enable();
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.K));
+                InputSystem.Update();
+                Assert.IsTrue(keyboard.kKey.isPressed);
+
+                int callbacks = 0;
+                bool changed = true;
+                actions.StartRebind(horn, 0, gamepad: true, done: result =>
+                {
+                    callbacks++;
+                    changed = result;
+                });
+                Assert.IsFalse(horn.actionMap.enabled);
+
+                // This full snapshot presses Backspace and releases the previously held K.
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Backspace));
+                InputSystem.Update();
+                Assert.AreEqual(1, callbacks);
+                Assert.IsFalse(changed);
+                Assert.IsTrue(horn.actionMap.enabled);
+                Assert.AreEqual(overrides, actions.SaveOverrides());
+                Assert.IsFalse(keyboard.kKey.isPressed);
+                Assert.IsTrue(keyboard.backspaceKey.isPressed);
+
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Backspace));
+                InputSystem.Update();
+                Assert.AreEqual(1, callbacks);
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(keyboard);
+            }
+        }
+
         [Test]
         public void Actions_OverridesRoundTrip_ThroughStore_AndReset()
         {

@@ -214,7 +214,7 @@ namespace Game.Controls
                     !keyboard.backspaceKey.ReadValueFromEvent(input, out float value) || value <= 0f)
                     return;
 
-                input.handled = true;
+                // Let the keyboard apply the whole state, including releases of other keys.
                 op.Cancel();
             }
 
