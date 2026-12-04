@@ -2268,3 +2268,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównanie bez filtra zachowuje kolejność losowania bootstrapu poprzedniego analizatora. Pełne narzędzia 400/400, aktualna migawka G3 14/14, końcowa regresja PC zaliczona.
 - Następny krok: git diff --check ac4bb7c1b..HEAD, publikacja lokalnego raportu i weryfikacja gałęzi.
+
+- Odbiór offline zakończony. G3 14/14 na zweryfikowanym eksporcie, −0,45 m środkiem pasa i +0,50 m szerokim torem. Narzędzia 400/400, końcowe PC 127/127, GIS 77/77. Raport i obejrzane PNG skopiowano do wspólnego katalogu dowodów.
+- Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline ac4bb7c1b..codex-mainp2-fix-s25
