@@ -36,7 +36,7 @@ Nieznane kolumny w `frametimes.csv` → błąd z komunikatem (żadnych cichych p
 | `diag-logcat.txt` / `logcat.txt` / `logcat-run.txt` | v1 | `adb logcat -v threadtime`; linie `[BOOT] k=v ...` i `[DIAG] t=3s ... temp=27.5C thermal=0 headroom=0.50 pss=889MB scale=0.75 ...` (wartości z jednostkami typu `27.5C`, `889MB`, `3s` — parser bierze wiodącą liczbę; `gpu=-` = brak) |
 | `display-size.txt` | v1 | `adb shell wm size` w trakcie zbierania dowodów; rozdzielczość klatki gry zapisuje `summary.json` |
 | `battery.txt` | v1 | `dumpsys battery`: `level:` [%], `temperature:` [0.1 °C] — dzielone przez 10 |
-| `thermal.txt` | v1 | `dumpsys thermalservice`: `Thermal Status: N`, `Temperature{mValue=°C, mType=, mName=, mStatus=}` (mStatus = throttling czujnika) |
+| `thermal.txt` | v1 | `dumpsys thermalservice`: `Thermal Status: N`, `Temperature{mValue=°C, mType=, mName=, mStatus=}` (mStatus = throttling czujnika). Nazwy są zachowywane w całości, w tym łączniki. Uszkodzony rekord zgłasza `ParseError` z numerem wiersza. |
 | `meminfo.txt` | v1 | `dumpsys meminfo <pkg>`: wiersz `TOTAL PSS: <kB>` lub `TOTAL <kB> ...` (pierwsza liczba = PSS total) |
 | `gfxinfo.txt` | v1 | `dumpsys gfxinfo <pkg>`; opcjonalnie `Janky frames: N (P%)` / `Total frames rendered: N` (w zrzutach z repo sekcja statystyk nie występuje) |
 | `gate3-result.json` | `truck-sim-pl/gate3-result/1` | metadane przejazdu gate3 |

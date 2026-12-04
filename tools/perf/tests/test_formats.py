@@ -78,6 +78,44 @@ def test_thermal_parse(tmp_path):
     assert t["sensors"][1]["status"] == 1
 
 
+def test_thermal_keeps_hyphenated_sensor_name(tmp_path):
+    path = tmp_path / "thermal.txt"
+    path.write_text(
+        "Thermal Status: 0\n"
+        "\tTemperature{mValue=30.0, mType=2, mName=battery, mStatus=0}\n"
+        "\tTemperature{mValue=42.0, mType=3, mName=skin-front, mStatus=1}\n",
+        encoding="utf-8",
+    )
+    assert parse_thermal_txt(path) == {
+        "thermal_status": 0,
+        "sensors": [
+            {"name": "battery", "type": 2, "value_c": 30.0, "status": 0},
+            {"name": "skin-front", "type": 3, "value_c": 42.0, "status": 1},
+        ],
+    }
+
+
+@pytest.mark.parametrize(
+    "broken",
+    [
+        "Temperature{mValue=42.0, mType=3, mName=skin-front, mStatus=broken}",
+        "Temperature{mValue=4..2, mType=3, mName=skin-front, mStatus=1}",
+        "Temperature{mValue=NaN, mType=3, mName=skin-front, mStatus=1}",
+        "Temperature{mValue=42.0, mType=3, mName=skin-front, mStatus=1",
+    ],
+)
+def test_thermal_reports_broken_record(tmp_path, broken):
+    path = tmp_path / "thermal.txt"
+    path.write_text(
+        "Thermal Status: 0\n"
+        "\tTemperature{mValue=30.0, mType=2, mName=battery, mStatus=0}\n"
+        f"\t{broken}\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ParseError, match=r"thermal\.txt: wiersz 3:.*skin-front"):
+        parse_thermal_txt(path)
+
+
 def test_meminfo_total_pss(tmp_path):
     d = tmp_path / "r"
     d.mkdir()

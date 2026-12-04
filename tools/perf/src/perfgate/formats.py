@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -232,27 +233,38 @@ def parse_battery_txt(path: Path) -> dict:
 
 
 _THERMAL_STATUS_RE = re.compile(r"^Thermal Status:\s*(\d+)\s*$", re.MULTILINE)
+_TEMP_RECORD_RE = re.compile(r"Temperature\{[^{}]*\}?")
 _TEMP_ENTRY_RE = re.compile(
-    r"Temperature\{mValue=([-\d.]+), mType=(\d+), mName=(\w+), mStatus=(\d+)\}"
+    r"Temperature\{mValue=(?P<value>[^,{}]+), mType=(?P<type>-?\d+), "
+    r"mName=(?P<name>[^,{}]+), mStatus=(?P<status>\d+)\}"
 )
 
 
 def parse_thermal_txt(path: Path) -> dict:
-    """thermal.txt v1. mValue w °C; mStatus = throttling czujnika (0 = brak)."""
+    """thermal.txt v1. Uszkodzony rekord Temperature zwraca ParseError."""
     path = Path(path)
     text = path.read_text(encoding="utf-8", errors="replace")
     status = _THERMAL_STATUS_RE.search(text)
     if not status:
         raise _err(path, "thermal.txt: brak wiersza 'Thermal Status:'")
-    sensors = [
-        {
-            "name": m.group(3),
-            "type": int(m.group(2)),
-            "value_c": float(m.group(1)),
-            "status": int(m.group(4)),
-        }
-        for m in _TEMP_ENTRY_RE.finditer(text)
-    ]
+    sensors = []
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        for record in _TEMP_RECORD_RE.finditer(line):
+            entry = _TEMP_ENTRY_RE.fullmatch(record[0])
+            if entry is None or not entry["name"].strip():
+                raise _err(path, f"wiersz {lineno}: niepoprawny rekord czujnika: {record[0]!r}")
+            try:
+                value_c = float(entry["value"])
+            except ValueError as exc:
+                raise _err(path, f"wiersz {lineno}: niepoprawne mValue: {record[0]!r}") from exc
+            if not math.isfinite(value_c):
+                raise _err(path, f"wiersz {lineno}: niepoprawne mValue: {record[0]!r}")
+            sensors.append({
+                "name": entry["name"],
+                "type": int(entry["type"]),
+                "value_c": value_c,
+                "status": int(entry["status"]),
+            })
     return {"thermal_status": int(status.group(1)), "sensors": sensors}
 
 

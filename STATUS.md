@@ -2386,3 +2386,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport R18 i kod potwierdzają otwarte B-377. Próba bazowa zwróciła 1 z 2 rekordów dla poprawnego wejścia i cicho pominęła uszkodzony wpis. Odczytano 744 rekordy z 62 archiwalnych plików r1/r2. Pakiet perfgate przed zmianą: 66 zaliczonych.
 - Następny krok: `code tools/perf/src/perfgate/formats.py tools/perf/tests/test_formats.py`.
+- Krok 2. Parser zwraca oba czujniki z kompletem pól i zgłasza ParseError dla uszkodzonego rekordu. Testy parserów: 15 zaliczonych. Wynik wszystkich 62 archiwalnych plików ma identyczny SHA-256 przed i po.
+- Następny krok: `Push-Location tools/perf; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider; Pop-Location`. Następnie bramki GIS z katalogu worktree.
