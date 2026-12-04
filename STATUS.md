@@ -2388,3 +2388,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok. Z `tools/perf`: `$env:PYTHONPATH='src'; cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B ../../artifacts/codex-b378-s25/proba.py przed`
 - Krok 2. Próby CLI na danych syntetycznych odtworzyły odrzucenie dla DIAG 34 °C i `battery.txt` 37 °C. Bazowy pytest `tools/perf`: 66/66.
 - Następny krok po wdrożeniu. Z `tools/perf`: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider`
+- Krok 3. Wdrożono pojedynczą kontrolę na podstawie pierwszej skończonej temperatury DIAG albo awaryjnie baterii. Raport pokazuje odczyt również przy VALID. Dodano testy regresji wyboru i granicy progu.
+- Następny krok. Z `tools/perf`: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider`

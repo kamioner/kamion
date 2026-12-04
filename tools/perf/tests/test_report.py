@@ -16,7 +16,7 @@ def test_report_end_to_end(tmp_path):
         tmp_path / "run1",
         make_rows(ft),
         diag_lines=lines,
-        battery="  level: 80\n  temperature: 276\n",
+        battery="  level: 80\n  temperature: 370\n",
         thermal="Thermal Status: 0\n\tTemperature{mValue=30.0, mType=0, mName=AP, mStatus=0}\n",
         meminfo="        TOTAL   870000   736515\n",
     )
@@ -25,6 +25,7 @@ def test_report_end_to_end(tmp_path):
     md = rp.read_text(encoding="utf-8")
     assert "Raport bramki wydajności" in md
     assert "VALID" in md
+    assert "temperatura startowa z [DIAG]: t=0s temp=28.0C" in md
     assert "naprzemienność" in md
     assert "throttling: nie wykryto" in md
     for png in ("frametimes.png", "windows.png", "thermal_pss.png"):

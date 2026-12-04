@@ -70,11 +70,12 @@ dlatego raport pokazuje też okna 10 s. „Brak regresji” = liczba (granica CI
 ## Wykrywanie pomiarów do odrzucenia (`perfgate/quality.py`, `perfgate check`)
 
 Progi ze zadania M38 i HANDOVER.md („telefon właściciela: ≥ 40 %, < 36 °C”):
-bateria `< 40 %` (battery.txt), temperatura startowa `> 36.0 °C` (pierwsza próbka
-`temp=` z `[DIAG]`, awaryjnie `battery.txt`), ekran wyłączony / telefon zablokowany
+bateria `< 40 %` (battery.txt), temperatura startowa `> 36.0 °C` (pierwszy
+prawidłowy odczyt `temp=` z `[DIAG]`, a w razie jego braku `battery.txt`), ekran wyłączony / telefon zablokowany
 (utrzymane `fps < 1.0` przy rosnącym `t` przez ≥ 30 s w `[DIAG]`, lub 0 klatek po
 warm-up), `thermal >= 3` (SEVERE) w którejkolwiek próbce. Każdy werdykt ma dowód
-(konkretny wiersz). Brak danych = brak werdyktu.
+(konkretny wiersz). `perfgate report` podaje źródło i wartość temperatury użytej
+do decyzji także przy `VALID`. Brak danych = brak werdyktu dla danego kryterium.
 
 ## Struktura
 
