@@ -2547,3 +2547,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b418-s25
 - Krok 1. Sprawdzono ADR 0111, HANDOVER i raporty. B-418 jest otwarte. Regresje na bazie wskazały 3 oczekiwane błędy: wyciek przy 960 i 1600 px oraz brak rozróżnienia wersji metryki. Pozostałe 69 prób SBS przeszło.
 - Następny krok `git diff -- tools/refs/sbs_photometry.py` po wdrożeniu resamplingu z maską.
+- Krok 2. Wdrożono resampling z ważonymi pikselami na obu etapach analizy i definicję metryki v3. Opisano metodę i zgodność trendów w ADR 0111.
+- Następny krok `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_gate3.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_photometry.py tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

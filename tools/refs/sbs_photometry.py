@@ -6,8 +6,9 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 
-DEFINITION = 'srgb-luma-v2-width1280-gradient640'
+DEFINITION = 'srgb-luma-v3-width1280-gradient640-mask-aware'
 MIN_SAMPLE_PIXELS = 32
+LUMA_WEIGHTS = np.array([0.2126, 0.7152, 0.0722])
 
 
 def digest_json(value):
@@ -37,34 +38,62 @@ def roi_stats(luma,mask):
             'rms_contrast':round(std/mean,6) if mean else None}
 
 
+def _resize_with_valid_pixels(image, size, valid):
+    if image.size == size:
+        return image, valid
+    if valid.all():
+        resized = image.resize(size, Image.Resampling.LANCZOS)
+        return resized, np.ones((size[1], size[0]), dtype=bool)
+
+    # Normalize each filtered channel by the surviving filter weight. Bilinear
+    # weights stay nonnegative even where only a thin sliver of the mask survives.
+    weights = np.asarray(Image.fromarray(valid.astype(np.float32)).resize(size, Image.Resampling.BILINEAR))
+    supported = weights > 0
+    pixels = np.asarray(image)
+    resized = np.zeros((*weights.shape, 3), dtype=np.uint8)
+    for channel in range(3):
+        weighted = Image.fromarray(pixels[:, :, channel].astype(np.float32) * valid)
+        sums = np.asarray(weighted.resize(size, Image.Resampling.BILINEAR))
+        resized[supported, channel] = np.rint(sums[supported] / weights[supported]).astype(np.uint8)
+    return Image.fromarray(resized), supported
+
+
 def image_measurements(im,horizon,authored_masks=None):
-    source_size=im.size
-    im=im.convert('RGB')
-    if im.width>1280:im=im.resize((1280,round(im.height*1280/im.width)),Image.Resampling.LANCZOS)
-    a=np.asarray(im,dtype=float);luma=a@np.array([0.2126,0.7152,0.0722]);yy,xx=np.indices(luma.shape)
+    source_size = im.size
+    im = im.convert('RGB')
+    masks = authored_masks if authored_masks is not None else {}
+    unknown = set(masks) - {'sky', 'asphalt', 'exclude'}
+    if unknown:
+        raise ValueError(f'unknown mask labels: {sorted(unknown)}')
+    exclusions = masks.get('exclude', [])
+    source_valid = ~polygon_mask(exclusions, source_size)
+    valid = source_valid
+    if im.width > 1280:
+        size = (1280, max(1, round(im.height * 1280 / im.width)))
+        im, supported = _resize_with_valid_pixels(im, size, source_valid)
+        valid = ~polygon_mask(exclusions, size) & supported
+    if not valid.any():
+        raise ValueError('mask excludes every analysis pixel')
+
+    a=np.asarray(im,dtype=float);luma=a@LUMA_WEIGHTS;yy,xx=np.indices(luma.shape)
     sky=(yy<luma.shape[0]*horizon)&(luma>115)&(a[:,:,2]>=a[:,:,0]*0.95)
     asphalt=(yy>luma.shape[0]*max(horizon,0.55))&(xx>luma.shape[1]*0.2)&(xx<luma.shape[1]*0.8)&(np.ptp(a,axis=2)<35)&(luma>25)&(luma<180)
     method='WORKING_VALUE RGB/position heuristic, not semantic ground truth'
-    excluded=np.zeros(luma.shape,dtype=bool)
-    if authored_masks is not None:
-        unknown=set(authored_masks)-{'sky','asphalt','exclude'}
-        if unknown:raise ValueError(f'unknown mask labels: {sorted(unknown)}')
-        excluded=polygon_mask(authored_masks.get('exclude',[]),im.size)
-        if 'sky' in authored_masks or 'asphalt' in authored_masks:
-            sky=polygon_mask(authored_masks.get('sky',[]),im.size)
-            asphalt=polygon_mask(authored_masks.get('asphalt',[]),im.size)
-            if np.any(sky&asphalt):raise ValueError('sky/asphalt masks overlap')
-            method='authored normalized polygons; manual samples, not semantic ground truth'
-        elif excluded.any():method+='; authored exclusions'
-    valid=~excluded
-    if not valid.any():raise ValueError('mask excludes every analysis pixel')
+    if 'sky' in masks or 'asphalt' in masks:
+        sky=polygon_mask(masks.get('sky',[]),im.size)
+        asphalt=polygon_mask(masks.get('asphalt',[]),im.size)
+        if np.any(sky&asphalt):raise ValueError('sky/asphalt masks overlap')
+        method='authored normalized polygons; manual samples, not semantic ground truth'
+    elif exclusions:
+        method+='; authored exclusions'
     sky=sky&valid;asphalt=asphalt&valid
     hist=np.histogram(luma[valid],bins=32,range=(0,256))[0]
     whole=roi_stats(luma,valid);sky_stats=roi_stats(luma,sky);asphalt_stats=roi_stats(luma,asphalt)
     low,high=[float(v) for v in np.percentile(luma[valid],[5,95])]
     gw=min(640,im.width);gh=max(1,round(im.height*gw/im.width))
-    probe=np.asarray(im.resize((gw,gh),Image.Resampling.LANCZOS),dtype=float)@np.array([0.2126,0.7152,0.0722])
-    vmask=np.asarray(Image.fromarray(valid).resize((gw,gh),Image.Resampling.NEAREST),dtype=bool)
+    gradient_image, supported = _resize_with_valid_pixels(im, (gw, gh), valid)
+    probe = np.asarray(gradient_image, dtype=float) @ LUMA_WEIGHTS
+    vmask = np.asarray(Image.fromarray(valid).resize((gw,gh),Image.Resampling.NEAREST), dtype=bool) & supported
     gradient_sum=0.0;gradient_count=0
     for axis in (0,1):
         if probe.shape[axis]<2:continue
@@ -73,7 +102,7 @@ def image_measurements(im,horizon,authored_masks=None):
         gradient_sum+=float(deltas[pairs].sum());gradient_count+=int(pairs.sum())
     sky_luma=sky_stats['mean'];asphalt_luma=asphalt_stats['mean']
     return {'definition':DEFINITION,'source_size_px':list(source_size),'analysis_size_px':list(im.size),
-        'analyzed_pixels':whole['pixels'],'excluded_fraction':round(float(excluded.mean()),6),
+        'analyzed_pixels':whole['pixels'],'excluded_fraction':round(float((~valid).mean()),6),
         'luma_mean_srgb':whole['mean'],'luma_std_srgb':whole['std'],'luma_p05_srgb':round(low,3),'luma_p95_srgb':round(high,3),
         'rms_contrast_srgb':whole['rms_contrast'],'robust_michelson_srgb':round((high-low)/(high+low),6) if high+low else None,
         'mean_gradient_srgb_640':round(gradient_sum/gradient_count,6) if gradient_count else 0.0,'gradient_width_px':gw,
