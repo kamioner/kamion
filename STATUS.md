@@ -2072,10 +2072,12 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 ## codex-b261-s25
 - Krok 1. Sprawdzono instrukcje, ADR 0213, HANDOVER i raporty. `Plan._seam_levels` nadal sumuje korekty, a próba rundy 12 daje 14 m przy celu 12 m. Istniejący test obejmuje prosty szew Supraśli.
-- Następny krok: `git diff -- tools/worldgen/streetscape/water.py tests/gis/test_water_0213.py docs/adr/0213-woda-dk65-03.md`
+- Następny krok: `git diff -- tools/worldgen/streetscape/water.py tests/gis/test_water_0213.py docs/adr/0213-woda-dk65-03-kolor-brzegi.md`
 - Krok 2. Zakotwiczono mokry narożnik do wspólnego NMT i zastąpiono sumę korekt ograniczonym mieszaniem celów. Dopisano regułę do ADR 0213 oraz regresję czterech kafli i krótkiego przecięcia.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_water_0210.py tests/gis/test_water_0213.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 3. W próbie czterech kafli maksymalny uskok 1,0/4,5 m → 0 m i nadstrzał 2,0 → 0 m. Pilotaż Supraśli odczytano z NMT i water_sources; 24 wspólne węzły, różnica 0,107 mm przed i po, 43 628 trójkątów przed i po w próbie bez maski drogi. Obejrzano PNG offline.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u artifacts/codex-b261-s25/proba.py --inventory`
 - Krok 4. Inwentaryzacja pierwszego wariantu wykazała zmiany na odcinkach z pojedynczą korektą. Zachowano pierwotny profil tych odcinków: w strefie nałożenia algorytm uśrednia wygaszone poprawki, a na krawędzi obowiązuje wspólna kotwa. Dodano regresję dla pojedynczej korekty.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u -m pytest -q tests/gis/test_water_0210.py tests/gis/test_water_0213.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 5. Odbiór offline PASS. 95 testów zielonych, ponowiono pomiar i obejrzano finalne PNG. Pole w obu kaflach pilota bez zmiany w odczycie, 5 z 9 dostępnych kafli ze zmianami, 15 bez terrain.json. WYNIKI.md i dowody skopiowane do artifacts/codex-b261-s25 głównego repozytorium i porównane po SHA-256.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b261-s25`, potem odświeżenie pięciu kafli wskazanych w WYNIKI.md oraz Unity High clear/overcast przed i po.
