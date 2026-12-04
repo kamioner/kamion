@@ -2210,3 +2210,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport rundy 14 i kod `Program.Run` potwierdzają lukę w walidacji ID; w HANDOVER i raportach nie znaleziono wdrożenia B-300.
 - Następny krok: dotnet build tools/nav-runner/Runner -c Release
+
+## codex-b300-s25 · pomiar przed zmianą
+
+- .NET 157/157. Poprawny wzorzec, duplikat G01, pusty ID i ID z samych spacji dają exit 0.
+- Następny krok po wdrożeniu kontroli: dotnet test tools/nav-runner -c Release --filter FullyQualifiedName~RunnerReportTests
