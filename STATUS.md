@@ -2667,3 +2667,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono trzy luki. Dwa różne SHA-256 APK pod jedną nazwą dają 1 rekord i 0 ostrzeżeń. Cisza GPS daje 40 zn./s i dwie stałe NaN w JSON przy kodzie 0. Kalibracja akceptuje gain +99 dB przy wyliczonym -17,90 LUFS i -14,89 dBTP.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Pełny CLI G3 zwraca PASS także przy konflikcie SHA, przy 2/2 renderach i 2 unikalnych kadrach. Obejrzano 6 PNG. Pytest przez wgpy.cmd: 77 GIS i 43 narzędziowe zaliczone.
+- Następny krok: `Get-Content 'artifacts/codex-backlog-r29-s25/WYNIKI.md' -Encoding utf8` i publikacja zweryfikowanej kopii dowodów.
