@@ -2016,3 +2016,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba przed poprawką: 2 PASS, 2 FAIL. Przy samych tagach kierunkowych KRTG ma maski 5/4/16, a siatka ma 0 strzałek. Odczyt PBF i grafów C/Dojlid dał 0 kandydatów do poprawki.
 - Następny krok po zmianie selekcji tagu: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_p8_krtg_0243.py`.
+
+- Krok 3. P-8 wybiera ogólny tag lub właściwy tag kierunkowy bez odwracania kolejności pasów. Rzut siatki wlotu `oneway=-1` potwierdził 0 → 6 strzałek w dwóch rzędach. Obejrzano oba PNG.
+- Następny krok: `Get-Content artifacts/codex-b243-s25/pytest-after.log` po zakończeniu bieżącego przebiegu, następnie zapisać raport i skopiować dowody.
