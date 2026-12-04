@@ -2543,3 +2543,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r24-s25 — raport gotowy
 - `WYNIKI.md` zawiera B-417–B-419, kolejność i kryteria odbioru, propozycję do ODBIOR-12 oraz kontrolę po publikacji #12. Raport i dowody skopiowano do głównego katalogu artifacts, sprawdzono SHA-256 i odnośniki. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r24-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b417-s25 — audyt
+- Baza `77389938e`. Raport rundy 24, HANDOVER i ADR 0111 potwierdzają otwarte B-417. `build_report` sprawdza duplikaty po kopiowaniu lub usuwaniu plansz przez `collect_run`.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py -k 'collision or distinct_runs'`.
