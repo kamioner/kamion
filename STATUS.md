@@ -2290,3 +2290,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-323: walidacja grafu i powiązań tras działa obok kontroli zgodności rosteru KNAV/KRTG. Zintegrowano pięć gałęzi z zachowaniem własnego STATUS.md.
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tests/scripts tools/pcperf/tests
+
+- Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
+- Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25
