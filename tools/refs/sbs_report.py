@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import shutil
 import statistics
+from urllib.parse import urlsplit
 from sbs_photometry import valid_sha
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -80,11 +81,34 @@ def run_id(path):
     return name
 
 
+def attribution_issues(ref, record_count):
+    if record_count == 0:
+        return ['MISSING_REFERENCE_RECORD']
+    if record_count > 1:
+        return ['DUPLICATE_REFERENCE_RECORD']
+    issues = [
+        f'MISSING_{field.upper()}'
+        for field in ('author', 'license')
+        if not isinstance(ref.get(field), str) or not ref[field].strip()
+    ]
+    url = ref.get('page_url')
+    if not isinstance(url, str) or not url.strip():
+        return [*issues, 'MISSING_SOURCE_URL']
+    try:
+        parts = urlsplit(url)
+        if parts.scheme in ('http', 'https') and parts.hostname:
+            return issues
+    except ValueError:
+        pass
+    return [*issues, 'INVALID_SOURCE_URL']
+
+
 def collect_run(path,outdir):
     path=Path(path);name=run_id(path);states={};times=[];epochs=set()
     ref_path=path/'inputs/sbs_references.json'
     references=read(ref_path).get('references',[]) if ref_path.exists() else []
     refs={r['camera']:r for r in references}
+    reference_counts = Counter(r['camera'] for r in references)
     for state in STATES:
         metric_file=path/'sheets'/state/'metrics.json'
         if not metric_file.exists():continue
@@ -106,6 +130,7 @@ def collect_run(path,outdir):
         rejected={r['camera']:r.get('reason','') for r in metrics.get('rejected_poses',[])}
         for camera,reason in rejected.items():records.setdefault(camera,{'camera':camera,'pose_confidence':'C','pose_reason':reason})
         pairs=[]
+        publication_blockers = {}
         for camera,record in records.items():
             safe_camera(camera);ref=refs.get(camera,{})
             pair={**record,'author':ref.get('author',''),'license':ref.get('license',''),'source_url':ref.get('page_url','')}
@@ -113,16 +138,26 @@ def collect_run(path,outdir):
             if sheet_root is not None:
                 source=sheet_root/(camera+'.png')
                 if not source.is_file():raise ValueError(f'missing report sheet: {source}')
-                relative=Path('frames')/name/state/(camera+'.png');target=outdir/relative;target.parent.mkdir(parents=True,exist_ok=True)
-                if source.resolve()!=target.resolve():shutil.copy2(source,target)
-                pair['image']=relative.as_posix()
+                relative=Path('frames')/name/state/(camera+'.png')
+                target=outdir/relative
+                issues = attribution_issues(ref, reference_counts[camera])
+                if issues:
+                    publication_blockers[camera] = issues
+                    for field in ('author', 'license', 'source_url'):
+                        pair[field] = ''
+                    # A repeated export can have a copy from an earlier, complete snapshot.
+                    target.unlink(missing_ok=True)
+                else:
+                    target.parent.mkdir(parents=True,exist_ok=True)
+                    if source.resolve()!=target.resolve():shutil.copy2(source,target)
+                    pair['image']=relative.as_posix()
             if pair.get('pose_confidence') not in ('A','B','C'):raise ValueError('invalid report pose confidence')
             pairs.append(pair)
         captures=metrics.get('render_captures',[])
         for capture in captures:
             if capture.get('captured_at_utc'):times.append(capture['captured_at_utc'])
             if capture.get('git_sha'):epochs.add(capture['git_sha'])
-        states[state]={'pairs':pairs,'eligible':sum(p.get('pose_confidence') in ('A','B') for p in pairs),
+        states[state]={'pairs':pairs,'publication_blockers':publication_blockers,'eligible':sum(p.get('pose_confidence') in ('A','B') for p in pairs),
             'excluded':sum(p.get('pose_confidence')=='C' for p in pairs),'photometric_samples':sum(p.get('photometric_use') is True for p in pairs),
             'provenance_status':metrics.get('provenance_status','UNVERIFIED'),'metric_definition':metrics.get('metric_definition'),
             'render_git_sha':captures[0].get('git_sha') if captures else None,'main_base_sha':captures[0].get('main_sha') if captures else None}

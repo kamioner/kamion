@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-238 nadal otwarte w `27b19e610`. Raport przypisuje metadane po ID kamery i kopiuje arkusz nawet wtedy, gdy rekord lub licencja nie istnieje. ADR 0111 i `docs/REFERENCES.md` opisują atrybucję per zdjęcie.
 - Następny krok po wdrożeniu kontroli. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py`.
+
+## codex-b238-s25 · kontrola publikacji SBS
+
+- Raport sprawdza metadane per plansza i wyświetla przyczyny w wybranym stanie. Reeksport usuwa wcześniejszą kopię planszy, jeśli jej metadane są niekompletne. Test raportu i cztery zestawy budżetowe przeszły w pakiecie 173/173.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b238-s25/make-evidence.py` (skrypt dowodowy do utworzenia), potem porównanie obrazów HTML przed i po dla obu stanów High.

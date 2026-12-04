@@ -105,6 +105,8 @@ Zasady: na zdjęciach są osoby (także dzieci) — tylko jako referencja, nigdy
 ## ADR 0103 — odtwarzalne kadry SBS bramki 3
 40 unikalnych zdjęć Mapillary przy G3-A/G3-B: [pełny rejestr autorów i źródeł](refs/sbs-gate3-attribution.md), metadane i SHA256 w `Data/Regions/bialystok-industrial-c/sbs_references.json`. Kamery w nowym `sbs_cameras.json`, jawne korekty w `sbs_authored_overrides.json`; `control_cameras.json` bez zmian. GPS przeliczony do EPSG:2180, kurs skorygowany o zbieżność południków. `sbs_intrinsics.json` zawiera publiczne parametry całych 40 zdjęć (27 fisheye, 13 perspective); offline prepare prostuje zniekształcenia i wyprowadza zgodny FOV renderu, zachowując oryginały. Po przeglądzie renderów skorygowano GPS bliskich ujęć oraz wysokość ośmiu zdjęć z pomostów; nadal oznaczono niepewność GPS/modelu wysokości/oka/horyzontu/roll jako WORKING_VALUE. Gotowe porównania: `artifacts/sbs-gate3/sheets/` (160 arkuszy, Low/High × clear/overcast), szczegóły w ADR 0103 i raporcie.
 
+Eksport raportu offline SBS wymaga dla każdej planszy jednego rekordu kamery z autorem, licencją i adresem HTTP(S) zdjęcia w migawce rundy `inputs/sbs_references.json`. Lista plansz wstrzymanych przed publikacją podaje ID kamery i przyczynę dla wybranego stanu. Widać ją również przy ukrytej diagnostyce C.
+
 Zdjęcia publiczne nie zastępują wymaganych w docs/03 zdjęć właściciela ani jego akceptacji. Część zdjęć pochodzi z zachodu słońca; histogramów i masek RGB nie traktować jako pomiaru albedo ani PASS bramki. Brak referencji początkowych ~300 m G3-A; 20 zdjęć z okolic ronda nie oznacza pełnego pokrycia segmentu.
 
 ## Posesje jednorodzinne — referencje do rundy zabudowy r7 (ADR 0114; dodane 2026-11-11)
