@@ -2488,3 +2488,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. GIS 77/77 w 59,97 s i perfgate 11/11 w 2,47 s. Obejrzano trzy PNG, w tym archiwalne ujęcia przed i po w High clear/overcast. Opublikowano WYNIKI.md z B-411–B-413. Sprawdzono 10 sum SHA-256 i 17 odsyłaczy. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git log --first-parent --reverse --oneline 556fcc411..codex-backlog-r22-s25`, potem zlecenie trzech zadań i odbiór według WYNIKI.md.
+
+## codex-b412-s25
+
+- Krok 1. Audyt bazy 5298c8eb3, HANDOVER, raportów i ADR 0152 potwierdził otwarte B-412. Po filtrze czasu parser odwołuje się do pierwszego wiersza, a jedna lub dwie próbki dają 0%.
+- Następny krok. Odtworzyć cztery przypadki za pomocą `pwsh -NoProfile -File artifacts/codex-b412-s25/proba.ps1 -Stan przed`.
