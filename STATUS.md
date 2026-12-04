@@ -2435,3 +2435,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Inwentaryzacja 81/81 tras wykazała zgodność list. Cztery bramki GIS przeszły 77/77 w 62,31 s. Opublikowano WYNIKI.md z B-403–B-406 oraz dowody, ze sprawdzeniem 12 sum SHA-256. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git log --first-parent --reverse --oneline f610b78bc..codex-backlog-r20-s25` i wprowadzenie propozycji według WYNIKI.md.
+
+## 2026-12-04 · codex-b406-s25
+
+- Krok 1. Baza 6a8ea3ecd. WYNIKI rundy 20, HANDOVER i historia pliku potwierdzają otwarte B-406. B-355 jest już w bazie. Odczytano ADR 0266 i procedurę B-226. Walidacja obejmie pola używane przez analizę obu CSV.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-b406-s25/proba.ps1 -Etap przed` na bazowym CLI.
