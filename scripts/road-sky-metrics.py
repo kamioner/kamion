@@ -11,6 +11,8 @@ Photos: only overcast candidates are kept (sky share >= 12 %, sky saturation < 9
 usage:
   uv run --project tools/worldgen python scripts/road-sky-metrics.py photos <dir> [...]
   uv run --project tools/worldgen python scripts/road-sky-metrics.py frames <dir> [...] [--only id,id]
+  Either mode accepts --box x0,y0,x1,y1 (normalized bounds in [0, 1], increasing on both axes).
+  Pixel bounds are truncated after scaling. An empty road ROI is reported per image.
 """
 import importlib.util
 import sys
@@ -45,13 +47,18 @@ def measure(p: Path):
         if veg.sum() > 400:
             out["veg_p10"], out["veg_p50"] = float(np.percentile(y[veg], 10)), float(np.percentile(y[veg], 50))
     x0, y0, x1, y1 = BOX
-    box = a[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)].reshape(-1, 3)
-    bs = sat[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)].reshape(-1)
-    by = y[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)].reshape(-1)
+    roi = (slice(int(y0 * h), int(y1 * h)), slice(int(x0 * w), int(x1 * w)))
+    box = a[roi]
+    if box.size == 0:
+        out["road_status"] = "empty ROI after rounding"
+        return out
+    bs = sat[roi]
+    by = y[roi]
     k = (bs < 0.14) & (by < 200)      # asphalt-like: grey, not paint
-    if k.mean() > 0.5:
+    road_share = k.mean()
+    if road_share > 0.5:
         out["road"] = np.median(box[k], 0) * 255
-        out["road_px"] = float(k.mean() * 100)
+        out["road_px"] = float(road_share * 100)
     return out
 
 
@@ -88,7 +95,17 @@ if __name__ == "__main__":
     if "--only" in args:
         i = args.index("--only"); only = args[i + 1].split(","); args = args[:i] + args[i + 2:]
     if "--box" in args:
-        i = args.index("--box"); BOX = tuple(float(x) for x in args[i + 1].split(",")); args = args[:i] + args[i + 2:]
+        i = args.index("--box")
+        try:
+            x0, y0, x1, y1 = map(float, args[i + 1].split(","))
+            if not (0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1):
+                raise ValueError
+        except (IndexError, ValueError):
+            print("--box: expected four finite coordinates x0,y0,x1,y1 "
+                  "with 0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1", file=sys.stderr)
+            sys.exit(2)
+        BOX = (x0, y0, x1, y1)
+        args = args[:i] + args[i + 2:]
     for d in args:
         rows = []
         files = sorted(Path(d).rglob("*")) if mode == "photos" else sorted(Path(d).iterdir())
@@ -102,6 +119,8 @@ if __name__ == "__main__":
             except OSError as exc:
                 print(f"Skipping {p}: {exc}", file=sys.stderr)
                 continue
+            if "road_status" in s:
+                print(f"{p}: road: {s['road_status']}", file=sys.stderr)
             if mode == "photos" and (s["sky_px"] < 12 or s.get("sky_sat", 99) >= 9):
                 continue
             rows.append(s)

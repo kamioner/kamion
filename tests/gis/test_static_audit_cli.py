@@ -118,3 +118,47 @@ def test_photo_scan_reports_unreadable_image_and_keeps_good_photo(script_name, m
     result = capsys.readouterr()
     assert "Skipping" in result.err and "broken.png" in result.err
     assert ("overcast candidates: 1" if mode == "scan" else f"{tmp_path}: n=1") in result.out
+
+
+@pytest.mark.parametrize("box_args", [
+    ["0.7,0.62,0.3,0.92"], ["0.3,0.92,0.7,0.62"], ["0.3,0.62,0.3,0.92"],
+    ["nan,0.62,0.7,0.92"], ["0.3,0.62,0.7,inf"], ["-inf,0.62,0.7,0.92"],
+    ["-0.1,0.62,0.7,0.92"], ["0.3,0.62,1.1,0.92"],
+    ["0.3,0.62,0.7"], ["a,0.62,0.7,0.92"], [],
+])
+def test_road_sky_rejects_invalid_box_before_opening_directory(box_args, tmp_path, monkeypatch, capsys):
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [str(script), "frames", str(tmp_path / "missing"), "--box", *box_args])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert "--box: expected four finite coordinates" in result.err
+    assert not result.out
+
+
+def test_road_sky_measures_full_box_on_single_pixel(tmp_path, monkeypatch, capsys):
+    Image.new("RGB", (1, 1), (80, 80, 80)).save(tmp_path / "tiny.png")
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [str(script), "frames", str(tmp_path), "--box", "0,0,1,1"])
+    runpy.run_path(str(script), run_name="__main__")
+
+    result = capsys.readouterr()
+    assert "median road RGB 80/80/80" in result.out
+    assert not result.err
+
+
+@pytest.mark.filterwarnings("error::RuntimeWarning")
+def test_road_sky_reports_empty_box_and_continues_batch(tmp_path, monkeypatch, capsys):
+    Image.new("RGB", (1, 1), (80, 80, 80)).save(tmp_path / "a-tiny.png")
+    Image.new("RGB", (160, 90), (80, 80, 80)).save(tmp_path / "b-normal.png")
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [str(script), "frames", str(tmp_path)])
+    runpy.run_path(str(script), run_name="__main__")
+
+    result = capsys.readouterr()
+    assert "a-tiny.png: road: empty ROI after rounding" in result.err
+    assert "b-normal.png" not in result.err
+    assert f"{tmp_path}: n=2" in result.out
+    assert "median road RGB 80/80/80 (mean 80, B-R +0, n=1)" in result.out
