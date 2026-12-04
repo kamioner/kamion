@@ -2405,3 +2405,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na .NET 8.0.34 współbieżny GC dał 14/1024 wskazań 8112 B w pustym oknie, po wyłączeniu 0/1024. Kontrola 88 B: 1024/1024 w obu fazach. GIS 77/77. Obejrzano PNG przed i po, skopiowano i zweryfikowano raport oraz dowody w artifacts/codex-navflaky-s25. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12. `git show d165c3ca3 -- tools/nav-runner`, następnie kontrola Unity opisana w WYNIKI.md po zajęciu slotu heavy.
+
+## 2026-12-04 · codex-b396-s25
+- Krok 1. Baza cbada7ece. Runda 19 i HANDOVER potwierdzają otwarte B-396. Kod 0 ufa deklaracji runnera, a ścieżki ADR 0051 i 0083 odfiltrowują tylko maski. Odczytano ADR 0010, 0051, 0083, 0261 i 0269.
+- Następny krok. `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1 -Observe` na bazowym wrapperze.
