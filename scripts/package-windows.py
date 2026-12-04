@@ -37,6 +37,7 @@ import importlib.util
 import io
 import json
 import re
+import shutil
 import sys
 import tempfile
 import zipfile
@@ -573,20 +574,54 @@ def _write_zip(plan: Plan, tmp: Path, extra: dict[str, bytes], compresslevel: in
 
 def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compresslevel: int = 6) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    zip_path = out_dir / f"{plan.name}.zip"
+    zip_name = f"{plan.name}.zip"
+    sha_name = f"{zip_name}.sha256"
+    manifest_name = f"{plan.name}.json"
     with tempfile.TemporaryDirectory(prefix=".kamion-package-", dir=out_dir) as work_dir:
-        tmp = Path(work_dir) / zip_path.name
+        staging = Path(work_dir)
+        tmp = staging / zip_name
         entries = _write_zip(plan, tmp, extra, compresslevel)
-        tmp.replace(zip_path)
-    zip_sha = _sha256_file(zip_path)
-    (out_dir / f"{zip_path.name}.sha256").write_text(f"{zip_sha}  {zip_path.name}\n", encoding="ascii", newline="\n")
-    manifest = {
-        "name": plan.name, "version": plan.version, "sha": plan.sha, "contentHash": plan.content, "dirty": plan.dirty,
-        "low": plan.low, "regions": plan.regions, "development": plan.dev, "zip": zip_path.name, "zipSha256": zip_sha, "zipBytes": zip_path.stat().st_size,
-        "files": len(entries), "payloadBytes": sum(e["bytes"] for e in entries),
-        "excluded": plan.excluded, "warnings": plan.warnings, "entries": entries,
-    }
-    (out_dir / f"{plan.name}.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        zip_sha = _sha256_file(tmp)
+        manifest = {
+            "name": plan.name, "version": plan.version, "sha": plan.sha, "contentHash": plan.content, "dirty": plan.dirty,
+            "low": plan.low, "regions": plan.regions, "development": plan.dev, "zip": zip_name,
+            "zipSha256": zip_sha, "zipBytes": tmp.stat().st_size,
+            "files": len(entries), "payloadBytes": sum(e["bytes"] for e in entries),
+            "excluded": plan.excluded, "warnings": plan.warnings, "entries": entries,
+        }
+        (staging / sha_name).write_text(f"{zip_sha}  {zip_name}\n", encoding="ascii", newline="\n")
+        (staging / manifest_name).write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+        # A ZIP replacement is atomic, but publishing the three related files needs a single writer.
+        publication = out_dir / f".{plan.name}.publishing"
+        try:
+            publication.mkdir()
+        except FileExistsError as e:
+            raise PackageError(f"{zip_name}: publication already in progress ({publication}); retry after it finishes") from e
+        try:
+            sidecars = (sha_name, manifest_name)
+            for name in sidecars:
+                target = out_dir / name
+                if target.exists():
+                    shutil.copyfile(target, staging / f"previous-{name}")
+            replaced = []
+            try:
+                for name in sidecars:
+                    (staging / name).replace(out_dir / name)
+                    replaced.append(name)
+                # Commit last so publishing failures only require restoring the small sidecars.
+                tmp.replace(out_dir / zip_name)
+            except OSError:
+                for name in reversed(replaced):
+                    target = out_dir / name
+                    backup = staging / f"previous-{name}"
+                    if backup.exists():
+                        backup.replace(target)
+                    else:
+                        target.unlink()
+                raise
+        finally:
+            publication.rmdir()
     return manifest
 
 

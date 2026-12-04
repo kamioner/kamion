@@ -126,6 +126,61 @@ def test_sha256_sidecar_and_sums(tmp_path):
     assert "UnityPlayer.pdb" in manifest["excluded"]
 
 
+def test_same_name_publishers_cannot_mix_zip_and_manifest(tmp_path, monkeypatch, capsys):
+    first = make_build(tmp_path / "first")
+    second = make_build(tmp_path / "second")
+    (second / "UnityPlayer.dll").write_bytes(b"MZ different runtime")
+    assert zname(first) == zname(second)
+    out = tmp_path / "dist"
+    archive = out / f"{zname(first)}.zip"
+    replace = Path.replace
+    other_exit = []
+
+    def competing_publish(source, target):
+        result = replace(source, target)
+        if target == archive and not other_exit:
+            other_exit.append(None)
+            other_exit[0] = pw.main([str(second), "--out-dir", str(out)])
+        return result
+
+    monkeypatch.setattr(Path, "replace", competing_publish)
+    assert pw.main([str(first), "--out-dir", str(out)]) == 0
+    manifest = json.loads(archive.with_suffix(".json").read_bytes())
+    with zipfile.ZipFile(archive) as zf:
+        for entry in manifest["entries"]:
+            payload = zf.read(f"{zname(first)}/{entry['path']}")
+            assert (hashlib.sha256(payload).hexdigest(), len(payload)) == (entry["sha256"], entry["bytes"])
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    assert manifest["zipSha256"] == digest
+    assert archive.with_suffix(".zip.sha256").read_text() == f"{digest}  {archive.name}\n"
+    assert other_exit == [2]
+    assert "publication already in progress" in capsys.readouterr().err
+    assert len(list(out.iterdir())) == 3
+
+
+@pytest.mark.parametrize("existing", [False, True])
+@pytest.mark.parametrize("suffix", [".json", ".zip"])
+def test_failed_publication_restores_previous_output(tmp_path, monkeypatch, existing, suffix):
+    build = make_build(tmp_path)
+    out = tmp_path / "dist"
+    argv = [str(build), "--out-dir", str(out)]
+    if existing:
+        assert pw.main(argv) == 0
+    before = {p.name: p.read_bytes() for p in out.iterdir()} if existing else {}
+    (build / "UnityPlayer.dll").write_bytes(b"MZ different runtime")
+    blocked_path = out / f"{zname(build)}{suffix}"
+    replace = Path.replace
+
+    def refuse_new_file(source, target):
+        if target == blocked_path and source.name == target.name:
+            raise PermissionError("test: destination in use")
+        return replace(source, target)
+
+    monkeypatch.setattr(Path, "replace", refuse_new_file)
+    assert pw.main(argv) == 2
+    assert {p.name: p.read_bytes() for p in out.iterdir()} == before
+
+
 @pytest.mark.parametrize("recorded", [False, True], ids=["legacy-id", "recorded-id"])
 @pytest.mark.parametrize("replacement", [b"y" * 4096, b"short", None],
                          ids=["same-size", "truncated", "removed"])

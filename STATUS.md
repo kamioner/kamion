@@ -2220,3 +2220,19 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline: GPS 6/6, GIS 77/77. Cztery odmowy zachowują SHA banku, cztery poprawione ponowienia publikują 4/4 wpisów. Obejrzano oba spektrogramy. Bank wydania 100/100 zgodnych SHA w odczycie.
 - Następny krok dla lidera po #12: git log --first-parent --reverse --oneline 027bf9722..codex-b302-s25
 - Dowody i procedura importu Unity: artifacts/codex-b302-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+
+### codex-review-main-s25 — zakres
+- Brak raportu tej recenzji. Stan a2d29d219, baza 5df6d5e6745, 119 merge’ów (89 po pierwszym rodzicu). Bez Unity i regeneracji.
+- Następny krok: `cmd /c C:UsersmatmaDocumentsClaudekamionscriptscli-jobswgpy.cmd -m pytest -q tools/pcperf/tests tests/dist`.
+
+### codex-review-main-s25 — spójność ZIP
+- P1: dwaj publikujący pod tą samą nazwą zwracali 0, ale manifest miał UnityPlayer.dll 9 B, a ZIP 20 B. Reprodukcja 1 FAIL przed zmianą, po zmianie cały pakowacz 60 PASS.
+- Następny krok: `dotnet test tools/nav-runner/NavRunner.sln -c Release` oraz niezależne wyniki PC, audio, Blender i GIS.
+
+### codex-review-main-s25 — przerwana publikacja i testy
+- Przy błędzie podmiany manifestu poprzedni komplet mógł zostać częściowo nadpisany. ZIP jest publikowany po plikach towarzyszących. Testy blokady i odtworzenia poprzedniego kompletu przechodzą.
+- Offline: GIS 77/77, fizyka 405/405 z osobnym TEMP, audio 138/138, trzy eksporty Blender PASS. Następny krok: `git diff --check a2d29d219..HEAD` i raport WYNIKI.md.
+
+### codex-review-main-s25 — raport końcowy
+- P1 ZIP poprawiony w dwóch commitach. Końcowy pytest 384/384 w UTF-8, raport obejmuje otwarte P2/P3, logi i PNG przed/po. Unity, świeże kadry i próba na buildzie #12 do odbioru lidera.
+- Następny krok lidera po publikacji: `uv run --no-project python scripts/package-windows.py '<katalog buildu #12>' --dry-run`. Raport: `artifacts/codex-review-main-s25/WYNIKI.md`.
