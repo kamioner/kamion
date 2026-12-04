@@ -308,7 +308,10 @@ The CSV schema requires 18 case-sensitive headers in both the fresh trace and th
 `t,speed_kmh,rpm,gear,a_long,a_lat,yaw_rate_dps,articulation_deg,kingpin_fz,air_front_bar,air_rear_bar,air_trailer_res_bar,retarder_torque,engine_brake_torque,front_L_p_bar,rear_L_p_bar,front_L_fz,rear_L_fz`.
 Input order may vary and extra unique headers are accepted. A missing required header or any duplicate header raises
 `InvalidDataException` with the affected file and the column name. Golden updates validate the fresh header before writing
-the target. Comparison evaluates 17 signal columns. Sampling is 10 Hz, or 2 Hz for runs longer than 40 s.
+the target. Comparison evaluates 17 signal columns. Golden samples start at 0.1 s and repeat every 0.1 s, or start at 0.5 s
+for runs longer than 40 s. They are taken after every 10th or 50th step of the 100 Hz runner.
+
+Comparison validates each timestamp against the expected grid in both CSVs before pairing samples. Golden updates apply the same check to the 100 Hz source, whose first sample is at 0.01 s. Times must be finite and strictly increasing. The allowed absolute error is half the last decimal place of the six significant digits written by the CSV format (`G6`), for example 0.00005 s at 10 s and 0.0005 s at 100 s. A time error identifies the CSV and sample and stops the comparison before channel tolerances are applied.
 
 Tolerances are in `tests/golden/tolerances.json` as per-column absolute + relative values. A column may have up to 3 % outlier samples. Test: `Stage2Tests.GoldenTelemetry_Matches`. After an intended physics change, run `--update-golden` and review the CSV diff in the PR.
 

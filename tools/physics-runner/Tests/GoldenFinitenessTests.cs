@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using PhysicsRunner.Sim;
@@ -18,7 +19,8 @@ namespace PhysicsRunner.Tests
         {
             Directory.CreateDirectory(_root);
             File.WriteAllLines(Fresh, new[] { string.Join(",", Golden.Columns) }
-                .Concat(Enumerable.Repeat(string.Join(",", Golden.Columns.Select(_ => "1")), 30)));
+                .Concat(Enumerable.Range(1, 30).Select(step => string.Join(",", Golden.Columns.Select(column =>
+                    column == "t" ? (step / 100.0).ToString("G6", CultureInfo.InvariantCulture) : "1")))));
             Golden.Write(Scenario, Fresh, GoldenDir);
         }
 

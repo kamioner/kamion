@@ -57,7 +57,7 @@ namespace PhysicsRunner.Tests
 
             Golden.Write(Id, FreshPath, directory.FullName);
             Assert.Equal(string.Join(",", Golden.Columns), File.ReadLines(GoldenPath).First());
-            Assert.Equal(string.Join(",", Golden.Columns.Select(ValueFor)), File.ReadLines(GoldenPath).Skip(1).Single());
+            Assert.Equal(string.Join(",", Golden.Columns.Select(column => ValueFor(column, 0.1))), File.ReadLines(GoldenPath).Skip(1).Single());
             var results = Golden.Compare(Id, FreshPath, directory.FullName);
             Assert.Equal(17, results.Count);
             Assert.All(results, result => Assert.True(result.Passed, result.ToString()));
@@ -66,15 +66,20 @@ namespace PhysicsRunner.Tests
         private static string[] WithInvalidHeader(string column, bool duplicate) =>
             duplicate ? Golden.Columns.Append(column).ToArray() : Golden.Columns.Where(name => name != column).ToArray();
 
-        private static string ValueFor(string column) => column == "a_lat"
-            ? "0"
-            : (Array.IndexOf(Golden.Columns, column) + 2).ToString(CultureInfo.InvariantCulture);
+        private static string ValueFor(string column, double time) => column switch
+        {
+            "t" => time.ToString("G6", CultureInfo.InvariantCulture),
+            "a_lat" => "0",
+            _ => (Array.IndexOf(Golden.Columns, column) + 2).ToString(CultureInfo.InvariantCulture),
+        };
 
-        private static void WriteTrace(string path, IEnumerable<string> columns, int samples)
+        private void WriteTrace(string path, IEnumerable<string> columns, int samples)
         {
             string[] header = columns.ToArray();
-            string sample = string.Join(",", header.Select(ValueFor));
-            File.WriteAllLines(path, new[] { string.Join(",", header) }.Concat(Enumerable.Repeat(sample, samples)));
+            double rate = path == FreshPath ? 100.0 : 10.0;
+            var rows = Enumerable.Range(1, samples)
+                .Select(step => string.Join(",", header.Select(column => ValueFor(column, step / rate))));
+            File.WriteAllLines(path, new[] { string.Join(",", header) }.Concat(rows));
         }
 
         public void Dispose() => directory.Delete(recursive: true);
