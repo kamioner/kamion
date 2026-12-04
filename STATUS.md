@@ -2220,3 +2220,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `Golden.Read` sprawdza każdą dostępną komórkę z kolumn objętych wzorcem i podaje ścieżkę, fizyczny wiersz, kolumnę oraz wartość. `--update-golden` obsługuje odmowę z kodem 1. Pełny xUnit 409/409, w tym 13/13 prób B-295 i 9/9 dotychczasowych scenariuszy wzorcowych.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b295-s25 · bramki offline
+
+- GIS 77/77. Kompilacja CLI przeszła przegląd argumentów: 81 oczekiwanych odmów i jeden poprawny przebieg. Logi `gis.log` i `cli.log`.
+- Następny krok: zestawić wyniki z `dotnet-przed.log` i `dotnet-po.log` na PNG i sprawdzić raport przed przekazaniem liderowi.
