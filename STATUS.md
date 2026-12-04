@@ -2415,3 +2415,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Parser zapisuje SHA-256 sześciu wejść, a Sweep i procedura #12 porównują je przy wznowieniu. Macierz 12 prób po zmianie zachowuje zgodne PASS i FAIL, odrzuca utratę lub zmianę wejść i kieruje starsze raporty do powtórzenia. Wyniki w artifacts/codex-b397-s25/po.txt.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/dist/test_pc_metrics_resume.py tests/dist/test_pc_metrics_outdir.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Testy PC, wrappera i GIS 223/223 (GIS 77/77), tools/perf 92/92. Obejrzano obie plansze przed i po. Raport i osiem plików dowodowych skopiowano do wspólnego artifacts/codex-b397-s25 i sprawdzono SHA-256 kopii. Unity i player 0 uruchomień, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12. `git diff cbada7ece..codex-b397-s25`, następnie odbiór wznowienia na kopii pomiaru #12 zgodnie z WYNIKI.md.
