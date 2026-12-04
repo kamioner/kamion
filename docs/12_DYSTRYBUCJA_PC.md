@@ -11,6 +11,8 @@ jej w tym dokumencie; czego nie dało się potwierdzić u źródła — `UNVERIF
 3. Paczka: `uv run --no-project python scripts/package-windows.py artifacts/win/kamion-<ver>-<sha>-regions`
    → `artifacts/dist/kamion-<ver>-<sha>[-regions]-<dane>-win64.zip` + `.sha256` + `.json` (lista plików); `<dane>` = 12 hex
    skrótu zawartości `Kamion_Data` (ADR 0276). Albo jednym poleceniem: `build-windows.ps1 … -Package`.
+   Opcja `--compresslevel 0–9` ustawia poziom Deflate wszystkich wpisów ZIP (domyślnie 6). Wartości spoza zakresu
+   kończą się kodem 2 przed utworzeniem paczki, również z `--dry-run`.
 4. Pierwszy kanał: **itch.io** (0 zł z góry, udział platformy wybierany przez twórcę, strona może być ukryta/z kluczami).
 5. Steam później (100 USD za aplikację, 21 dni od opłaty, strona „coming soon” ≥ 2 tygodnie, weryfikacja tożsamości i podatków).
 6. Bez podpisu kodu na start (SmartScreen ostrzeże — opisane w README paczki); podpis dopiero przy decyzji o kosztach.
@@ -93,6 +95,11 @@ Skrypt: `scripts/package-windows.py` (stdlib, Python ≥ 3.10). Zip powtarzalny 
 2000-01-01, stałe uprawnienia; README zawiera datę pakowania). Odmawia: buildu dev (bez `--allow-dev`), brudnego
 checkoutu (bez `--allow-dirty`), braku `Kamion.exe`/`Kamion_Data`/`UnityPlayer.dll`. `--release` dodatkowo kończy
 się kodem 3 przy otwartych blokerach z §5. Testy: `uv run --no-project --with pytest pytest tests/dist -q` (CI: job `dist-tests`).
+
+Katalog wyjściowy `--out-dir` (domyślnie `artifacts/dist`) musi leżeć poza folderem buildu. Skrypt sprawdza
+rzeczywistą lokalizację po rozwiązaniu ścieżek przed utworzeniem planu, także z `--dry-run`. Wskazanie folderu
+buildu lub jego podkatalogu kończy się kodem 2 przed zapisem. Dzięki temu kolejny przebieg nie wciąga własnego
+ZIP-a, sumy SHA ani manifestu do paczki.
 
 ## 3. Zip vs instalator, podpis, wersje
 

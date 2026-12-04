@@ -522,13 +522,28 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def _zinfo(arcname: str, size: int) -> zipfile.ZipInfo:
+def _validate_compresslevel(level: int) -> None:
+    if not 0 <= level <= 9:
+        raise PackageError(f"--compresslevel must be between 0 and 9 (got {level})")
+
+
+def _zinfo(arcname: str, size: int, compresslevel: int) -> zipfile.ZipInfo:
     zi = zipfile.ZipInfo(arcname, ZIP_DATE)
     zi.compress_type = zipfile.ZIP_DEFLATED
+    # ZipFile.open() takes the level from an explicit ZipInfo. The private
+    # attribute also works on Python 3.10–3.12, before the public property.
+    zi._compresslevel = compresslevel
     zi.external_attr = 0o644 << 16
     zi.create_system = 0          # MS-DOS: same bytes on every OS
     zi.file_size = size
     return zi
+
+
+def package_output_dir(build_dir: Path, out_dir: Path) -> Path:
+    out_dir = out_dir.resolve()
+    if out_dir.is_relative_to(build_dir.resolve()):
+        raise PackageError(f"--out-dir must be outside the build directory: {out_dir}")
+    return out_dir
 
 
 def _write_zip(plan: Plan, tmp: Path, extra: dict[str, bytes], compresslevel: int) -> list[dict]:
@@ -536,7 +551,7 @@ def _write_zip(plan: Plan, tmp: Path, extra: dict[str, bytes], compresslevel: in
     sums: list[tuple[str, str]] = []
     entries: list[dict] = []
     remaining = plan.expected_files.copy()
-    with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=compresslevel, allowZip64=True) as zf:
+    with zipfile.ZipFile(tmp, "w", allowZip64=True) as zf:
         items: list[tuple[str, Path | bytes]] = [(rel.as_posix(), plan.build_dir / rel) for rel in plan.files]
         items += list(extra.items())
         for arc, src in sorted(items, key=lambda t: t[0]):
@@ -546,7 +561,7 @@ def _write_zip(plan: Plan, tmp: Path, extra: dict[str, bytes], compresslevel: in
                 raise PackageError(f"{arc}: unexpected entry for the planned build")
             if isinstance(src, Path):
                 planned_size = expected[1] if expected is not None else src.stat().st_size
-                zi = _zinfo(f"{root}/{arc}", planned_size)
+                zi = _zinfo(f"{root}/{arc}", planned_size, compresslevel)
                 size = 0
                 hasher = hashlib.sha256()
                 with src.open("rb") as fin, zf.open(zi, "w", force_zip64=planned_size >= zipfile.ZIP64_LIMIT) as fout:
@@ -559,7 +574,7 @@ def _write_zip(plan: Plan, tmp: Path, extra: dict[str, bytes], compresslevel: in
                 digest = hasher.hexdigest()
             else:
                 size = len(src)
-                zf.writestr(_zinfo(f"{root}/{arc}", size), src)
+                zf.writestr(_zinfo(f"{root}/{arc}", size, compresslevel), src)
                 digest = hashlib.sha256(src).hexdigest()
             if expected is not None and (digest, size) != expected:
                 raise PackageError(f"{arc}: content or size changed after package planning")
@@ -568,11 +583,13 @@ def _write_zip(plan: Plan, tmp: Path, extra: dict[str, bytes], compresslevel: in
         if remaining:
             raise PackageError(f"{next(iter(remaining))}: missing entry for the planned build")
         listing = "".join(f"{d}  {a}\n" for d, a in sums).encode("ascii", "backslashreplace")
-        zf.writestr(_zinfo(f"{root}/SHA256SUMS.txt", len(listing)), listing)
+        zf.writestr(_zinfo(f"{root}/SHA256SUMS.txt", len(listing), compresslevel), listing)
     return entries
 
 
 def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compresslevel: int = 6) -> dict:
+    _validate_compresslevel(compresslevel)
+    out_dir = package_output_dir(plan.build_dir, out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     zip_name = f"{plan.name}.zip"
     sha_name = f"{zip_name}.sha256"
@@ -650,7 +667,8 @@ def extras(plan: Plan, notices: str | None = None) -> dict[str, bytes]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("build_dir", type=Path, help="folder with Kamion.exe (artifacts/win/kamion-<ver>-<sha>...)")
-    ap.add_argument("--out-dir", type=Path, default=REPO / "artifacts/dist")
+    ap.add_argument("--out-dir", type=Path, default=REPO / "artifacts/dist",
+                    help="output directory outside the build directory (default: artifacts/dist)")
     ap.add_argument("--version", help="override version (default: build.json / folder name / ProjectSettings)")
     ap.add_argument("--sha", help="override git sha (must agree with build-id.json when it records a revision)")
     ap.add_argument("--allow-dev", action="store_true", help="pack a Development build (testers only)")
@@ -658,11 +676,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--release", action="store_true", help="public release: fail on dev/dirty and on open licence blockers")
     ap.add_argument("--odbl-review", type=Path, help="release review for these exact build and ODbL archive hashes")
     ap.add_argument("--dry-run", action="store_true", help="print the plan, write nothing")
-    ap.add_argument("--compresslevel", type=int, default=6)
+    ap.add_argument("--compresslevel", type=int, default=6, help="ZIP Deflate level from 0 to 9 (default: 6)")
     a = ap.parse_args(argv)
     try:
+        _validate_compresslevel(a.compresslevel)
         if a.release and (a.allow_dev or a.allow_dirty):
             raise PackageError("--release cannot be combined with --allow-dev / --allow-dirty")
+        out_dir = package_output_dir(a.build_dir, a.out_dir)
         plan = plan_package(a.build_dir, a.version, a.sha, a.allow_dev, a.allow_dirty)
         archive = None
         notices = None
@@ -695,8 +715,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  WARNING {w}")
         if a.dry_run:
             return 0
-        m = write_package(plan, a.out_dir, ex, a.compresslevel)
-        print(f"ZIP    {a.out_dir / m['zip']}  {m['zipBytes'] / 2**20:,.1f} MB, {m['files']} files")
+        m = write_package(plan, out_dir, ex, a.compresslevel)
+        print(f"ZIP    {out_dir / m['zip']}  {m['zipBytes'] / 2**20:,.1f} MB, {m['files']} files")
         print(f"SHA256 {m['zipSha256']}")
         return 0
     except PackageError as e:

@@ -13,7 +13,7 @@ namespace NavRunner
 {
     public static class GoldenWriter
     {
-        public static int Write(RouteGraph g, string file)
+        public static int Write(RouteGraph g, string file, string region)
         {
             file = Path.GetFullPath(file);
             var root = JsonNode.Parse(File.ReadAllText(file)).AsObject();
@@ -22,9 +22,20 @@ namespace NavRunner
                 Console.Error.WriteLine("Golden file 'routes' array must contain at least one route.");
                 return 2;
             }
+            try
+            {
+                string goldenRegion = root["region"] is JsonValue value && value.TryGetValue<string>(out string id) ? id : null;
+                GoldenRegion.RequireMatch(goldenRegion, region);
+            }
+            catch (FormatException ex)
+            {
+                Console.Error.WriteLine(ex.Message);
+                return 2;
+            }
             root["note"] = "Golden routes for tools/nav-runner (M35). Source of truth: the region KRTG graph (OSM ODbL), NOT Google. " +
                            "Recorded from the C# RoutePlanner by `dotnet run -c Release --project tools/nav-runner/Runner -- --write-golden` " +
                            "(integration r6); re-record after every graph regeneration and review the diff.";
+            root["maneuverPositionTolM"] ??= JsonValue.Create(2.0);
             var planner = new RoutePlanner(g);
             var p = RoutePath.For(g);
             int failed = 0;
@@ -44,6 +55,7 @@ namespace NavRunner
                         ["type"] = p.ManType[k].ToString(),
                         ["turnDeg"] = Math.Round(p.ManTurn[k], 1),
                         ["exit"] = (int)p.ManExit[k],
+                        ["atM"] = Math.Round(p.S[p.ManPoint[k]], 2),
                         ["street"] = g.Names[p.ManName[k]],
                     });
                 r["maneuvers"] = mans;

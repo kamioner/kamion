@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using System.Linq;
 using Game.Vehicle.Physics;
 using PhysicsRunner.Sim;
@@ -16,17 +18,55 @@ namespace PhysicsRunner.Tests
 
         public static IEnumerable<object[]> GoldenIds() => Golden.Ids.Select(i => new object[] { i });
 
-        /// <summary>Regression against tests/golden (10 Hz subsets, per-column tolerances).</summary>
+        /// <summary>Regression against tests/golden (10 Hz and 2 Hz subsets, per-column tolerances).</summary>
         [Theory]
         [MemberData(nameof(GoldenIds))]
         public void GoldenTelemetry_Matches(string id)
         {
             string csv = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "physics-golden-" + id.Replace('@', '_') + ".csv");
             ScenarioRunner.Run(Suites.Find(id), new RunOptions { CsvPath = csv });
-            var res = Golden.Compare(id, csv);
+            var res = Golden.Compare(id, csv, out var coverage);
+            _out.WriteLine(coverage.ToString());
+            Assert.False(coverage.HasExtraSample, coverage.ToString());
             foreach (var c in res) _out.WriteLine(c.ToString());
             Assert.NotEmpty(res);
             Assert.All(res, c => Assert.True(c.Passed, c.ToString()));
+        }
+
+        [Theory]
+        [InlineData("brake_80_0_dry", 10)]
+        [InlineData("launch_0_80_flat", 50)]
+        public void GoldenTelemetry_RejectsShiftAndRewind(string id, int stride)
+        {
+            string csv = Path.GetTempFileName();
+            try
+            {
+                ScenarioRunner.Run(Suites.Find(id), new RunOptions { CsvPath = csv });
+                var original = File.ReadAllLines(csv);
+                int timeColumn = Array.IndexOf(original[0].Split(','), "t");
+
+                string ChangeTime(string row, Func<decimal, decimal> change)
+                {
+                    var fields = row.Split(',');
+                    var time = decimal.Parse(fields[timeColumn], CultureInfo.InvariantCulture);
+                    fields[timeColumn] = change(time).ToString(CultureInfo.InvariantCulture);
+                    return string.Join(",", fields);
+                }
+
+                File.WriteAllLines(csv, original.Take(1).Concat(original.Skip(1).Select(row => ChangeTime(row, t => t + 1))));
+                var shifted = Assert.Throws<InvalidDataException>(() => Golden.Compare(id, csv));
+                Assert.Contains("'t' sample 1:", shifted.Message);
+
+                int sample = 2 * stride;
+                original[sample] = ChangeTime(original[sample], t => t - 0.02m);
+                File.WriteAllLines(csv, original);
+                var rewound = Assert.Throws<InvalidDataException>(() => Golden.Compare(id, csv));
+                Assert.Contains($"'t' sample {sample}:", rewound.Message);
+            }
+            finally
+            {
+                File.Delete(csv);
+            }
         }
 
         /// <summary>40 t preset: total mass and static axle loads (axle limits as commonly quoted from Directive 96/53/EC, UNVERIFIED).</summary>

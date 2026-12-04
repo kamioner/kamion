@@ -1,6 +1,6 @@
 """GPS voice pack processing (ADR 0328): ElevenLabs takes -> one normalised WAV per sentence + manifest + demo sentences.
 
-    uv run --project tools/audio python tools/audio/gps/process_pack.py [--raw <dir>] [--demo <dir>]
+    uv run --project tools/audio python tools/audio/gps/process_pack.py [--raw <dir>] [--demo <dir>] [--only BLOCK [BLOCK ...]]
 
 Input: art-source/audio/elevenlabs/gps/raw (gitignored; files "<take> (n).mp3" as downloaded from the owner's ElevenLabs
 account). Batch takes are split per sentence (split_take.py), the sentence count must match pack.py. Clips whose batch take
@@ -18,6 +18,7 @@ import json
 import shutil
 import sys
 from pathlib import Path
+from subprocess import CalledProcessError
 from tempfile import TemporaryDirectory
 
 import numpy as np
@@ -114,22 +115,33 @@ def sha256(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def stage_clips(raw: Path, only: list[int] | None, staging: Path) -> tuple[list[dict], list[str]]:
-    cache: dict[str, tuple[np.ndarray, list]] = {}
+def stage_clips(raw: Path, only: set[int] | None, staging: Path) -> tuple[list[dict], list[str]]:
+    cache: dict[str, tuple[np.ndarray, list] | None] = {}
+    clips, errors = [], []
 
     def segments(fname: str):
         if fname not in cache:
-            x = decode(raw / fname)
-            cache[fname] = (x, speech_segments(x, SR))
+            cache[fname] = None
+            try:
+                x = decode(raw / fname)
+            except CalledProcessError as exc:
+                errors.append(f"{fname}: could not decode (FFmpeg exit {exc.returncode})")
+            else:
+                if x.size == 0:
+                    errors.append(f"{fname}: no audio samples")
+                elif not (segs := speech_segments(x, SR)):
+                    errors.append(f"{fname}: no speech segments")
+                else:
+                    cache[fname] = (x, segs)
         return cache[fname]
 
-    clips, errors = [], []
-    for b in sorted(PACK):
-        if only and b not in only:
-            continue
+    for b in sorted(PACK if only is None else only):
         if b in TAKES:
             fname, gen = TAKES[b]
-            x, segs = segments(fname)
+            take = segments(fname)
+            if take is None:
+                continue
+            x, segs = take
         else:   # every clip of the block comes from TAKE_OVERRIDES
             fname, gen, x, segs = None, None, None, [None] * len(PACK[b])
         if len(segs) != len(PACK[b]):
@@ -140,7 +152,10 @@ def stage_clips(raw: Path, only: list[int] | None, staging: Path) -> tuple[list[
             src, sgen, si = fname, gen, n
             if k in TAKE_OVERRIDES:
                 src, sgen, si, want = TAKE_OVERRIDES[k]
-                ox, osegs = segments(src)
+                take = segments(src)
+                if take is None:
+                    continue
+                ox, osegs = take
                 if len(osegs) != want:
                     errors.append(f"{k}: override take {src} has {len(osegs)} segments, want {want}")
                     continue
@@ -172,7 +187,7 @@ def stage_clips(raw: Path, only: list[int] | None, staging: Path) -> tuple[list[
     return clips, errors
 
 
-def publish_bank(staging: Path, clips: list[dict], only: list[int] | None) -> int:
+def publish_bank(staging: Path, clips: list[dict], only: set[int] | None) -> int:
     # Keep the partial manifest merge and the file replacements under the same lock.
     lock = MANIFEST.parent / ".gps-pack-publishing"
     lock.mkdir()
@@ -182,9 +197,9 @@ def publish_bank(staging: Path, clips: list[dict], only: list[int] | None) -> in
         lock.rmdir()
 
 
-def replace_bank_files(staging: Path, clips: list[dict], only: list[int] | None) -> int:
+def replace_bank_files(staging: Path, clips: list[dict], only: set[int] | None) -> int:
     wav_names = [f"{c['key']}.wav" for c in clips]
-    if only:
+    if only is not None:
         old = json.loads(MANIFEST.read_text(encoding="utf-8"))
         keep = [c for c in old["clips"] if c["block"] not in only]
         clips = sorted(keep + clips, key=lambda c: (c["block"], c["index"]))
@@ -224,17 +239,24 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default=str(MAIN_RAW))
     ap.add_argument("--demo")
-    ap.add_argument("--only", type=int, nargs="*", help="process only these blocks and merge them into the existing manifest")
+    ap.add_argument("--only", type=int, nargs="+", action="extend", metavar="BLOCK",
+                    help="process only these blocks and merge them into the existing manifest (repeatable)")
     a = ap.parse_args()
+    selected = None if a.only is None else set(a.only)
+    if selected is not None:
+        unknown = sorted(selected - PACK.keys())
+        if unknown:
+            ap.error(f"--only: unknown GPS block(s): {', '.join(map(str, unknown))}")
+
     try:
         MANIFEST.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(prefix=".gps-pack-", dir=MANIFEST.parent) as tmp:
             staging = Path(tmp)
-            clips, errors = stage_clips(Path(a.raw), a.only, staging)
+            clips, errors = stage_clips(Path(a.raw), selected, staging)
             if errors:
                 print("ERRORS:\n  " + "\n  ".join(errors))
                 return 1
-            clip_count = publish_bank(staging, clips, a.only)
+            clip_count = publish_bank(staging, clips, selected)
     except OSError as exc:
         print(f"GPS bank: {exc}", file=sys.stderr)
         return 1

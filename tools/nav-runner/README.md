@@ -7,24 +7,30 @@ dotnet run -c Release --project tools/nav-runner/Runner -- --report raport.json
 ```
 
 Opcjonalny argument pozycyjny wskazuje plik wzorców tras. Domyślnie runner
-używa `tools/nav-runner/Golden/golden_routes.json`. Opcja `--krtg` wskazuje
-migawkę grafu regionu `bialystok-industrial-c`. Domyślnie graf pochodzi
-z zasobów aktualnego checkoutu. Katalog raportu musi istnieć, a sama nazwa
-pliku musi być wolna. Bez `--report` wyniki są dostępne w konsoli.
+używa `tools/nav-runner/Golden/golden_routes.json`. Domyślny graf regionu
+`bialystok-industrial-c` pochodzi z zasobów aktualnego checkoutu. Dla
+`--krtg` region wynika z nazwy `<region>_route.bytes`. Przy innej nazwie
+podaj `--krtg-region <region>`. Podanie tej flagi razem z nazwą kanoniczną
+wymaga zgodności obu identyfikatorów. Katalog raportu musi istnieć, a sama
+nazwa pliku musi być wolna. Bez `--report` wyniki są dostępne w konsoli.
 
 Do porównania przed i po publikacji uruchom ten sam runner na dwóch
 migawkach KRTG i tej samej kopii wzorców:
 
 ```powershell
-dotnet run -c Release --project tools/nav-runner/Runner -- golden.json --krtg przed.bytes --report przed.json
-dotnet run -c Release --project tools/nav-runner/Runner -- golden.json --krtg po.bytes --report po.json
+dotnet run -c Release --project tools/nav-runner/Runner -- golden.json --krtg przed.bytes --krtg-region bialystok-industrial-c --report przed.json
+dotnet run -c Release --project tools/nav-runner/Runner -- golden.json --krtg po.bytes --krtg-region bialystok-industrial-c --report po.json
 ```
 
-Sprawdź zgodność `golden.sha256`. Sekcja `graph` zawiera wersję i skrót
-SHA-256 bajtów odczytanych z KRTG. Zestaw trasy po `id` i porównaj
+Sprawdź zgodność `golden.sha256`. Sekcja `graph` zawiera region, jego źródło
+`regionSource` (`resource`, `filename` albo `argument`), ścieżkę wejścia
+`input`, wersję i SHA-256 bajtów KRTG. Region jest metadaną wejścia.
+KRTG nie przechowuje identyfikatora regionu w bajtach. Zestaw trasy po `id` i porównaj
 `golden.mismatches`, statusy planowania, długości, koszty, manewry
 i wyniki sprawdzeń. Pomiar `timing.msPerPlan` może się różnić przy dwóch
-przebiegach na identycznych plikach. Kąt i pozycja manewru są zapisywane
+przebiegach na identycznych plikach. Dla C pomiar używa stałej pary punktów.
+Dla pozostałych regionów mierzy pierwszą zaplanowaną parę ze wzorca,
+która do zaliczenia próby musi być przejezdna w obie strony. Kąt i pozycja manewru są zapisywane
 do porównania. Runner sprawdza tolerancję długości oraz liczbę, typ,
 numer zjazdu, ulicę i kąt manewrów. Runner i xUnit używają tej samej
 reguły `abs(actual - expected) <= turnTolDeg`. Raport trasy zawiera
@@ -44,19 +50,36 @@ i `costMatches`. Odchylenie ponad próg powoduje `COST-MISMATCH`, zalicza
 trasę do rozbieżności i daje kod 2. Brak lub nieprawidłowa wartość
 `costS` daje `golden.error` z ID trasy i kod 2.
 
+`maneuvers[].atM` to odległość wzdłuż wyznaczonej trasy od jej początku
+do punktu manewru. `--write-golden` zapisuje ją z dokładnością do 0,01 m.
+Runner i xUnit zaliczają pozycję, gdy `abs(actual - expected) <= maneuverPositionTolM`.
+Domyślna tolerancja wynosi 2,0 m (`WORKING_VALUE`, przyjęta na wzór
+istniejącej tolerancji długości trasy). Raport podaje
+`maneuverPositionToleranceM` oraz `positionMismatchIndices` z indeksami
+od zera. Konsola przy rozbieżności podaje ID trasy, indeks, obie
+odległości i tolerancję.
+
+Starsze wzorce bez `maneuverPositionTolM` i bez `atM` przechodzą
+dotychczasowe kontrole. Konsola informuje o pominięciu kontroli pozycji,
+a raport podaje `maneuverPositionToleranceM: null`. Wzorzec z tolerancją
+musi mieć `atM` przy każdym manewrze. Tolerancja i pozycje muszą być
+skończonymi, nieujemnymi liczbami w metrach. `--write-golden` uzupełnia
+starszy wzorzec domyślną tolerancją i pozycjami.
+
 Kod wyjścia 0 oznacza zaliczone sprawdzenia. Kod 2 oznacza problem ze
 wzorcami tras lub niezaliczoną próbę czasu i alokacji. W obu przypadkach
 `--report` zapisuje wynik. Kod 1 oznacza błąd użycia albo odczytu grafu
 lub zapisu raportu.
 
-Plik wzorców musi zawierać co najmniej jedną trasę w tablicy `routes`.
-Każda trasa musi mieć tekstowe `id` zawierające co najmniej jeden znak
-inny niż biały. Identyfikatory porównujemy dokładnie, z uwzględnieniem
-wielkości liter. Runner sprawdza całą listę przed planowaniem. Przy
-błędzie tablicy lub ID zwraca kod 2 i zapisuje `golden.error`,
-`golden.planned: 0` oraz `passed: false` w raporcie JSON.
+Plik wzorców musi zawierać co najmniej jedną trasę w tablicy `routes`
+oraz tekstowe `region` identyczne z regionem grafu. Każda trasa musi mieć
+tekstowe `id` zawierające co najmniej jeden znak inny niż biały.
+Region i unikalne ID są sprawdzane przed planowaniem, z uwzględnieniem
+wielkości liter. Przy błędzie runner zwraca kod 2. Raport zachowuje SHA
+grafu i zapisuje `golden.region`, `golden.error`, `golden.planned: 0`
+oraz `passed: false`.
 
-Po regeneracji grafu odśwież wzorce na kopii roboczej. Polecenie podmienia
+Po regeneracji domyślnego grafu C odśwież wzorce na kopii roboczej. Polecenie podmienia
 cały plik po poprawnym zaplanowaniu wszystkich tras. Gdy planowanie dowolnej
 trasy się nie powiedzie, zwraca kod 2 i zachowuje wejściowy plik bajt w bajt.
 Przed zatwierdzeniem przejrzyj różnice i uruchom porównanie na zaktualizowanej

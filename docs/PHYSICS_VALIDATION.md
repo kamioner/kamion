@@ -308,9 +308,16 @@ The CSV schema requires 18 case-sensitive headers in both the fresh trace and th
 `t,speed_kmh,rpm,gear,a_long,a_lat,yaw_rate_dps,articulation_deg,kingpin_fz,air_front_bar,air_rear_bar,air_trailer_res_bar,retarder_torque,engine_brake_torque,front_L_p_bar,rear_L_p_bar,front_L_fz,rear_L_fz`.
 Input order may vary and extra unique headers are accepted. A missing required header or any duplicate header raises
 `InvalidDataException` with the affected file and the column name. Golden updates validate the fresh header before writing
-the target. Comparison evaluates 17 signal columns. Sampling is 10 Hz, or 2 Hz for runs longer than 40 s.
+the target. Comparison evaluates 17 signal columns. Golden samples start at 0.1 s and repeat every 0.1 s, or start at 0.5 s
+for runs longer than 40 s. They are taken after every 10th or 50th step of the 100 Hz runner.
+
+Comparison validates each timestamp against the expected grid in both CSVs before pairing samples. Golden updates apply the same check to the 100 Hz source, whose first sample is at 0.01 s. Times must be finite and strictly increasing. The allowed absolute error is half the last decimal place of the six significant digits written by the CSV format (`G6`), for example 0.00005 s at 10 s and 0.0005 s at 100 s. A time error identifies the CSV and sample and stops the comparison before channel tolerances are applied.
 
 Tolerances are in `tests/golden/tolerances.json` as per-column absolute + relative values. A column may have up to 3 % outlier samples. Test: `Stage2Tests.GoldenTelemetry_Matches`. After an intended physics change, run `--update-golden` and review the CSV diff in the PR.
+
+Every supplied cell in a golden telemetry column (including `t`) must contain a finite number. Comparison checks both files, and golden generation checks the fresh trace before downsampling. A non-finite value aborts the operation with the file, CSV line (header is line 1), column and value. The runner returns exit code 1 for a rejected golden update and leaves that scenario's existing golden file untouched. See `GoldenFinitenessTests`.
+
+The comparison pairs every 10th or 50th telemetry row with one golden sample, using non-overlapping intervals at the runner's 100 Hz step (ADR 0004). A trailing partial interval may contain up to 9 rows at 10 Hz or 49 at 2 Hz. A trailing full interval fails the comparison because it would have produced another golden sample. The test output reports the number of paired golden samples, the number of telemetry rows covered by those intervals and the number of skipped tail rows. The comparison retains its existing allowance for one missing golden sample.
 
 Run diagnostic model overrides separately from `--update-golden`. The runner rejects either argument order with exit code 2 before creating output or writing golden files. This applies to `--max-launch-gear` (AMT), `--body-hz` and `--body-zeta` (ADR 0165), and `--contact-hz`, `--contact-zeta`, `--no-coupling-contact`, and `--elastic-landing` (ADR 0228).
 
