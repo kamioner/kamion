@@ -2381,3 +2381,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-hud-p3-s25','C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b033-lod-s25' -Filter WYNIKI.md
 - Krok 4. Obejrzano cztery archiwalne plansze przed/po oraz wykres B-376. Raport z TOP-20, proponowanym wierszem ODBIOR-12, logami i obrazami przekazano do wspólnego artifacts/codex-backlog-r18-s25/. Zweryfikowano 20 unikalnych plików i zgodność kopii. Uruchomienia Unity i redo: 0.
 - Następny krok dla lidera po publikacji #12: git log --first-parent --reverse --oneline 9294618e4..codex-backlog-r18-s25
+
+## 2026-12-04 · codex-b382-s25
+- Krok 1. Raport rundy 18, HANDOVER i migracja KNAV v2 nie wykazują wdrożenia B-382. Baza 0f936a396 zwraca po 2 punkty dla cofnięcia 0→20→10 m i nawrotu 0→20→0 m. Przeczytano ADR 0020 i 0356.
+- Następny krok po poprawce. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_nav_map_simplification.py`
