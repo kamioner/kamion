@@ -2244,3 +2244,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Eksporter waliduje indeksy obrysów OSM i mieszanych, a błąd wskazuje plik oraz numer obrysu w źródłowym KNAV. Dwie odmowy zachowują SHA ZIP. Porównanie 81 map KNAV i ZIP ze 166 plikami w bieżącym `game/Assets` daje identyczne wyniki względem bazy. Obejrzano oba PNG z próby offline.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/codex-b324-s25/proba.py` i odbiór logów `pytest-dist.log` oraz `pytest-gis.log`.
+
+- Odbiór offline zakończony. Dystrybucja 141/141, GIS 77/77. Dowody i propozycja wiersza w `artifacts/codex-b324-s25/WYNIKI.md`. Unity i migawka finalnego #12 pozostają `UNVERIFIED`; kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git log --first-parent --reverse --oneline d8e750e81..codex-b324-s25` i próba eksportu ze snapshotu #12 zgodnie z raportem.
