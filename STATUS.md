@@ -2213,3 +2213,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pięć nowych prób regresji odtwarza błąd na dotychczasowym kodzie. Sprawdzają wpis strumieniowany, dodatek, SHA256SUMS oraz odmowę obu wartości także w dry-run.
 - Następny krok po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist/test_package_windows.py -k compresslevel
+
+- Poziom Deflate 0–9 jest przypisywany wszystkim wpisom ZIP, a nieprawidłowy poziom odrzucany przed planowaniem i zapisem. 5/5 prób regresji przechodzi.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py

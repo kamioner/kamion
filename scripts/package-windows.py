@@ -506,9 +506,17 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def _zinfo(arcname: str, size: int) -> zipfile.ZipInfo:
+def _validate_compresslevel(level: int) -> None:
+    if not 0 <= level <= 9:
+        raise PackageError(f"--compresslevel must be between 0 and 9 (got {level})")
+
+
+def _zinfo(arcname: str, size: int, compresslevel: int) -> zipfile.ZipInfo:
     zi = zipfile.ZipInfo(arcname, ZIP_DATE)
     zi.compress_type = zipfile.ZIP_DEFLATED
+    # ZipFile.open() takes the level from an explicit ZipInfo. The private
+    # attribute also works on Python 3.10–3.12, before the public property.
+    zi._compresslevel = compresslevel
     zi.external_attr = 0o644 << 16
     zi.create_system = 0          # MS-DOS: same bytes on every OS
     zi.file_size = size
@@ -516,19 +524,20 @@ def _zinfo(arcname: str, size: int) -> zipfile.ZipInfo:
 
 
 def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compresslevel: int = 6) -> dict:
+    _validate_compresslevel(compresslevel)
     out_dir.mkdir(parents=True, exist_ok=True)
     zip_path = out_dir / f"{plan.name}.zip"
     tmp = zip_path.with_suffix(".zip.part")
     root = plan.name
     sums: list[tuple[str, str]] = []
     entries: list[dict] = []
-    with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=compresslevel, allowZip64=True) as zf:
+    with zipfile.ZipFile(tmp, "w", allowZip64=True) as zf:
         items: list[tuple[str, Path | bytes]] = [(rel.as_posix(), plan.build_dir / rel) for rel in plan.files]
         items += list(extra.items())
         for arc, src in sorted(items, key=lambda t: t[0]):
             if isinstance(src, Path):
                 size = src.stat().st_size
-                zi = _zinfo(f"{root}/{arc}", size)
+                zi = _zinfo(f"{root}/{arc}", size, compresslevel)
                 h = hashlib.sha256()
                 with src.open("rb") as fin, zf.open(zi, "w", force_zip64=size >= zipfile.ZIP64_LIMIT) as fout:
                     for chunk in iter(lambda: fin.read(1 << 20), b""):
@@ -537,12 +546,12 @@ def write_package(plan: Plan, out_dir: Path, extra: dict[str, bytes], compressle
                 digest = h.hexdigest()
             else:
                 size = len(src)
-                zf.writestr(_zinfo(f"{root}/{arc}", size), src)
+                zf.writestr(_zinfo(f"{root}/{arc}", size, compresslevel), src)
                 digest = hashlib.sha256(src).hexdigest()
             sums.append((digest, arc))
             entries.append({"path": arc, "bytes": size, "sha256": digest})
         listing = "".join(f"{d}  {a}\n" for d, a in sums).encode("ascii", "backslashreplace")
-        zf.writestr(_zinfo(f"{root}/SHA256SUMS.txt", len(listing)), listing)
+        zf.writestr(_zinfo(f"{root}/SHA256SUMS.txt", len(listing), compresslevel), listing)
     shutil.move(tmp, zip_path)
     zip_sha = _sha256_file(zip_path)
     (out_dir / f"{zip_path.name}.sha256").write_text(f"{zip_sha}  {zip_path.name}\n", encoding="ascii", newline="\n")
@@ -589,9 +598,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--release", action="store_true", help="public release: fail on dev/dirty and on open licence blockers")
     ap.add_argument("--odbl-review", type=Path, help="release review for these exact build and ODbL archive hashes")
     ap.add_argument("--dry-run", action="store_true", help="print the plan, write nothing")
-    ap.add_argument("--compresslevel", type=int, default=6)
+    ap.add_argument("--compresslevel", type=int, default=6, help="ZIP Deflate level from 0 to 9 (default: 6)")
     a = ap.parse_args(argv)
     try:
+        _validate_compresslevel(a.compresslevel)
         if a.release and (a.allow_dev or a.allow_dirty):
             raise PackageError("--release cannot be combined with --allow-dev / --allow-dirty")
         plan = plan_package(a.build_dir, a.version, a.sha, a.allow_dev, a.allow_dirty)
