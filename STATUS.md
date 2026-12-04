@@ -2159,3 +2159,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Walidacja i kolejność zdarzeń działa razem z kontrolą wariantów, ID i selekcji.
 - Następny krok: git merge --no-ff --no-commit codex-b282-s25.
+
+## codex-tools-merge-s25 · codex-b282-s25
+
+- Kontrola pustych i wadliwych wzorców tras zachowuje kontrolę kąta i obie grupy testów raportu.
+- Następny krok: git merge --no-ff --no-commit codex-b283-s25.
