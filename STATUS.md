@@ -2084,3 +2084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wycinki Bokiny i Osowiec na OSM i NMT dały równe bufory przed i po. Próby syntetyczne z najazdami, próbkowane z gęstością generatora, zaliczyły 3/3 testy ramy i fizycznego położenia dylatacji.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b264-s25/compare.py`
+
+## codex-b264-s25 · dowody geometrii
+
+- Blender High clear i overcast: obejrzano oba montaże. Na łuku usunięto skrzyżowanie balustrad, a na południku wróciły pełne przekroje. Wycinki Bokiny i Osowiec: identyczne bufory.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_beam_bridge_dw678.py`
