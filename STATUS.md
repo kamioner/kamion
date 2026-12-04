@@ -2293,3 +2293,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline PASS. Przed 421/421, po 454/454, w tym 377/377 narzędzi i 77/77 GIS. Próba postbuild zachowała 8/8 SHA w każdej odmowie, poprawny ZIP ODbL zachował SHA-256. Kafle do odświeżenia: 0. Dowody i WYNIKI.md w katalogu zadania.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-dist-merge-s25
+
+### codex-b337-s25 — reprodukcja
+- Baza 1586800e2. Kod i raporty potwierdzają otwarte B-337. Obie kolejności markerów dają exit 0 oraz mieszają stany; baza testów parsera 3/3.
+- Następny krok: wdrożyć wybór sesji w scripts/stream-report.py i uruchomić cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py
