@@ -2493,3 +2493,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt bazy 5298c8eb3, HANDOVER, raportów i ADR 0152 potwierdził otwarte B-412. Po filtrze czasu parser odwołuje się do pierwszego wiersza, a jedna lub dwie próbki dają 0%.
 - Następny krok. Odtworzyć cztery przypadki za pomocą `pwsh -NoProfile -File artifacts/codex-b412-s25/proba.ps1 -Stan przed`.
+
+- Krok 2. Próba z 901 próbkami czasu klatki odtworzyła brak report.md dla 0 próbek kamery po rozgrzewce, 0,0% dla 1 i 2 oraz 100,0% dla 3. Zapisano log i PNG przed zmianą.
+- Następny krok. Wprowadzić obsługę braku wartości, następnie `pwsh -NoProfile -File artifacts/codex-b412-s25/proba.ps1 -Stan po`.
