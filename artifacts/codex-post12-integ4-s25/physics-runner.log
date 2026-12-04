@@ -1,0 +1,11 @@
+  Trwa określanie projektów do przywrócenia...
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-post12-integ4-s25\tools\physics-runner\Sim\Sim.csproj (w 113 ms).
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-post12-integ4-s25\tools\physics-runner\Runner\Runner.csproj (w 113 ms).
+  Przywrócono element C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-post12-integ4-s25\tools\physics-runner\Tests\Tests.csproj (w 190 ms).
+  Sim -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-post12-integ4-s25\tools\physics-runner\Sim\bin\Debug\net8.0\PhysicsRunner.Sim.dll
+C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-post12-integ4-s25\tools\physics-runner\Tests\RobustnessTests.cs(125,44): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-post12-integ4-s25\tools\physics-runner\Tests\Tests.csproj]
+  Tests -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-post12-integ4-s25\tools\physics-runner\Tests\bin\Debug\net8.0\Tests.dll
+Przebieg testu dla: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-post12-integ4-s25\tools\physics-runner\Tests\bin\Debug\net8.0\Tests.dll (.NETCoreApp,Version=v8.0)
+Łączna liczba plików testowych dopasowanych do określonego wzorca: 1.
+
+Powodzenie!    — niepowodzenie:     0, powodzenie:   446, pominięto:     0, łącznie:   446, czas trwania: 3 m 15 s - Tests.dll (net8.0)

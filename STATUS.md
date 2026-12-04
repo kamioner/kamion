@@ -2248,3 +2248,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Blender odczytał 2 624/936 tris pilota trakcji. 10/10 walidatorów Blendera, 43/43 worldgen/doctor oraz 22/22 GPU A/B. Zapisano wybór źródła danych podglądu Biebrzy i regułę powiązań kolejowych w ADR.
 - Następne kroki: pwsh -NoProfile -File artifacts/codex-post12-integ4-s25/testy.ps1 -TylkoAudio, następnie pwsh -NoProfile -File artifacts/codex-post12-integ4-s25/testy.ps1 -PelnyGis.
+
+- Odbiór offline .NET: fizyka 446/446, nawigacja 219/219, sterowanie 26/26, recorder 13/13. Audio po uzupełnieniu zależności lokalnie z cache: 130/130.
+- Następny krok: pwsh -NoProfile -File artifacts/codex-post12-integ4-s25/testy.ps1 -PelnyGis.
