@@ -2365,3 +2365,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-365: kod, historia, HANDOVER i raporty potwierdzają, że B-088 odebrał cienie Low. Odczyt odstępów w GLB nadal wymaga pełnych 32 bajtów dla próby z 28 bajtami.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/rendering/test_thin_shadow_audit.py` po dodaniu próby regresji.
+
+- B-365: w bazie 2/5 prób zaliczone. Poprawne bufory z odstępem kończą się wyjątkiem. Za krótki `bufferView` może zostać odczytany, gdy dalsze bajty są w całym BIN.
+- Następny krok po poprawce dekodera: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/rendering/test_thin_shadow_audit.py`.
