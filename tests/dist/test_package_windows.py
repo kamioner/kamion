@@ -53,7 +53,6 @@ def make_build(root: Path, name: str = f"kamion-0.1.0-{SHA}-regions", dev: bool 
         "Kamion_Data/Plugins/x86_64/something.PDB": b"pdb2",
         "build.json": json.dumps(build_json if build_json is not None else
                                  {"version": "0.1.0", "sha": SHA, "worldHigh": True, "development": dev}).encode("utf-8-sig"),
-        "Kamion.exe.sha256": b"abc  Kamion.exe\n",
         "Kamion.content.json": b"{}",
         "Kamion.top.txt": b"top",
         "Kamion.variants.txt": b"v",
@@ -62,6 +61,7 @@ def make_build(root: Path, name: str = f"kamion-0.1.0-{SHA}-regions", dev: bool 
         "Kamion-knyszyn-w.cmd": b'@echo off\r\nstart "" "%~dp0Kamion.exe" -screen-fullscreen 0 -scene knyszyn-w %*\r\n',
         "Kamion_Data.sha256": b"manifest\n",
     }
+    files["Kamion.exe.sha256"] = f"{hashlib.sha256(files['Kamion.exe']).hexdigest()}  Kamion.exe\r\n".encode("ascii")
     if dev:
         files["WinPixEventRuntime.dll"] = b"MZ pix"
     for rel, data in files.items():
@@ -220,6 +220,93 @@ def test_changed_build_id_after_planning_prevents_publication(tmp_path):
     with pytest.raises(pw.PackageError, match=r"build-id\.json: .* changed after package planning"):
         pw.write_package(plan, out, pw.extras(plan))
     assert not list(out.iterdir())
+
+
+@pytest.mark.parametrize("declarations", ["both", "json", "sidecar", "legacy"])
+def test_b420_packages_matching_or_legacy_exe(tmp_path, capsys, declarations):
+    build = make_build(tmp_path)
+    digest = hashlib.sha256((build / "Kamion.exe").read_bytes()).hexdigest()
+    if declarations in ("both", "json"):
+        (build / "build.json").write_text(json.dumps({"exeSha256": digest.upper()}), encoding="utf-8-sig")
+    if declarations in ("json", "legacy"):
+        (build / "Kamion.exe.sha256").unlink()
+    if declarations == "legacy":
+        (build / "build.json").unlink()
+    out = tmp_path / "dist"
+    args = [str(build), "--out-dir", str(out)]
+    warning = "Kamion.exe SHA-256 not verified against build metadata"
+    assert pw.main([*args, "--dry-run"]) == 0
+    assert not out.exists()
+    assert (warning in capsys.readouterr().out) == (declarations == "legacy")
+    assert pw.main(args) == 0
+    assert (warning in capsys.readouterr().out) == (declarations == "legacy")
+    zip_path, = out.glob("*.zip")
+    manifest = json.loads(zip_path.with_suffix(".json").read_text(encoding="utf-8"))
+    assert any(warning in msg for msg in manifest["warnings"]) == (declarations == "legacy")
+    with zipfile.ZipFile(zip_path) as archive:
+        assert hashlib.sha256(archive.read(f"{zip_path.stem}/Kamion.exe")).hexdigest() == digest
+
+
+@pytest.mark.parametrize(("problem", "diagnostic"), [
+    ("mismatch", "Kamion.exe: SHA-256 does not match"),
+    ("conflict", "disagree"),
+    ("json-null", "build.json: exeSha256"),
+    ("json-short", "build.json: exeSha256"),
+    ("sidecar-wrong-name", "Kamion.exe.sha256"),
+    ("sidecar-empty", "Kamion.exe.sha256"),
+    ("sidecar-not-ascii", "Kamion.exe.sha256"),
+])
+def test_b420_rejects_bad_exe_declarations(tmp_path, capsys, problem, diagnostic):
+    build = make_build(tmp_path)
+    exe = build / "Kamion.exe"
+    digest = hashlib.sha256(exe.read_bytes()).hexdigest()
+    meta = build / "build.json"
+    sidecar = build / "Kamion.exe.sha256"
+    if problem == "mismatch":
+        exe.write_bytes(b"MZ bad")
+    elif problem in ("conflict", "json-null", "json-short"):
+        value = {"conflict": "0" * 64, "json-null": None, "json-short": "abc"}[problem]
+        meta.write_text(json.dumps({"exeSha256": value}), encoding="utf-8")
+    else:
+        bad_sidecars = {
+            "sidecar-wrong-name": f"{digest}  Other.exe\n".encode("ascii"),
+            "sidecar-empty": b"",
+            "sidecar-not-ascii": b"\xff",
+        }
+        sidecar.write_bytes(bad_sidecars[problem])
+        meta.write_text(json.dumps({"exeSha256": digest}), encoding="utf-8")
+
+    out = tmp_path / "dist"
+    args = [str(build), "--out-dir", str(out)]
+    for flags in (["--dry-run"], []):
+        assert pw.main([*args, *flags]) == 2
+        assert diagnostic in capsys.readouterr().err
+        assert not out.exists()
+
+
+@pytest.mark.parametrize("recorded", [True, False], ids=["recorded-exe", "legacy-exe"])
+def test_b420_rejects_same_size_exe_change_after_planning(tmp_path, monkeypatch, capsys, recorded):
+    build = make_build(tmp_path)
+    exe = build / "Kamion.exe"
+    if not recorded:
+        (build / "Kamion.exe.sha256").unlink()
+    replacement = b"MZ bad"
+    assert len(replacement) == exe.stat().st_size
+    out = tmp_path / "dist"
+    args = [str(build), "--out-dir", str(out)]
+    assert pw.main(args) == 0
+    published = {p.name: p.read_bytes() for p in out.iterdir()}
+    assert len(published) == 3
+    write_package = pw.write_package
+
+    def replace_exe_then_write(plan, *args):
+        exe.write_bytes(replacement)
+        return write_package(plan, *args)
+
+    monkeypatch.setattr(pw, "write_package", replace_exe_then_write)
+    assert pw.main(args) == 2
+    assert "Kamion.exe: content or size changed after package planning" in capsys.readouterr().err
+    assert {p.name: p.read_bytes() for p in out.iterdir()} == published
 
 
 @pytest.mark.parametrize("recorded", [False, True], ids=["legacy-id", "recorded-id"])

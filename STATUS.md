@@ -2576,3 +2576,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b420-s25 — rozpoznanie
 - Przeczytano reguły, ADR 0261 i 0271, HANDOVER oraz raporty rundy 25 i B-312. B-420 w bazie `9a04ec2fd` pozostaje otwarty. B-312 zabezpiecza dane świata i `build-id.json`, a pakowacz pomija obie deklaracje SHA EXE.
 - Następny krok po dodaniu odtworzenia: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist/test_package_windows.py -k b420`.
+
+- Dodano 13 regresji B-420. Przed poprawką 3 poprawne przypadki przeszły, a 10 testów nie przeszło, w tym obie podmiany po planowaniu i brak ostrzeżenia dla starszego buildu.
+- Następny krok: `rg -n 'plan_package|expected_files|_write_zip' scripts/package-windows.py`, następnie włączyć sprawdzenie EXE w istniejący mechanizm planowania i zapisu.
