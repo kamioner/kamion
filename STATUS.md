@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kandydaci D83 przechodzą kontrolę werdyktu, rzeczywistych ustawień i liczników. Raport podaje liczbę oraz powody wykluczeń. Brak rangi 3 wstrzymuje publikację współczynników. Próby B-287 przeszły 3/3.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b287-s25 · odbiór i przekazanie
+
+- 172/172 testy (95 PC, 77 GIS). Obejrzano oba wykresy. Dla High 3 → 2 użyte próbki, 1 wykluczenie, ranga 2/3 i brak dopasowania. Brak Ultra ma exit 0 z jawnym statusem.
+- Następny krok dla lidera po #12. `git log --first-parent --oneline f6acd79f1..codex-b287-s25` i przegląd `artifacts/codex-b287-s25/WYNIKI.md`. Kafle do odświeżenia: brak.

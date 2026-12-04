@@ -1,0 +1,135 @@
+{
+  "Low": {
+    "status": "fitted",
+    "reason": null,
+    "candidates": 5,
+    "n": 5,
+    "rank": 3,
+    "parameters": 3,
+    "excluded": 0,
+    "excluded_by_reason": {},
+    "corr_tris_draws": 0.7058823529411765,
+    "frame_ms": {
+      "a": 1.9999999999999998,
+      "b_per_Mtris": 3.0,
+      "c_per_kdraws": 4.000000000000001,
+      "ci90": {
+        "a": [
+          1.9999999999999893,
+          2.00000000000001
+        ],
+        "b": [
+          2.9999999999999956,
+          3.000000000000007
+        ],
+        "c": [
+          3.9999999999999956,
+          4.000000000000004
+        ]
+      },
+      "bootstrap_full_rank": 1805,
+      "bootstrap_attempted": 2000,
+      "rmse": 2.383232787117382e-15
+    },
+    "frame_vs_tris_only": {
+      "a": 4.588235294117646,
+      "b_per_Mtris": 5.823529411764708
+    },
+    "frame_vs_draws_only": {
+      "a": 3.9411764705882364,
+      "c_per_kdraws": 6.117647058823531
+    },
+    "cpu_share": 0.6153846153846154,
+    "range": {
+      "tris_M": [
+        1.0,
+        4.0
+      ],
+      "kdraws": [
+        1.0,
+        4.0
+      ],
+      "frame_ms": [
+        9.0,
+        27.0
+      ]
+    }
+  },
+  "Medium": {
+    "status": "not_fitted",
+    "reason": "rank_deficient",
+    "candidates": 3,
+    "n": 3,
+    "rank": 2,
+    "parameters": 3,
+    "excluded": 0,
+    "excluded_by_reason": {},
+    "corr_tris_draws": null,
+    "frame_ms": null,
+    "frame_vs_tris_only": null,
+    "frame_vs_draws_only": null,
+    "cpu_share": null,
+    "range": null
+  },
+  "High": {
+    "status": "not_fitted",
+    "reason": "insufficient_samples",
+    "candidates": 3,
+    "n": 2,
+    "rank": 2,
+    "parameters": 3,
+    "excluded": 1,
+    "excluded_by_reason": {
+      "invalid_verdict": 1
+    },
+    "corr_tris_draws": null,
+    "frame_ms": null,
+    "frame_vs_tris_only": null,
+    "frame_vs_draws_only": null,
+    "cpu_share": null,
+    "range": null
+  },
+  "Ultra": {
+    "status": "fitted",
+    "reason": null,
+    "candidates": 3,
+    "n": 3,
+    "rank": 3,
+    "parameters": 3,
+    "excluded": 0,
+    "excluded_by_reason": {},
+    "corr_tris_draws": -0.5,
+    "frame_ms": {
+      "a": 10.0,
+      "b_per_Mtris": 5.03197539206891e-16,
+      "c_per_kdraws": 5.03197539206891e-16,
+      "ci90": null,
+      "bootstrap_full_rank": 0,
+      "bootstrap_attempted": 0,
+      "rmse": 1.4503892858778862e-15
+    },
+    "frame_vs_tris_only": {
+      "a": 9.999999999999996,
+      "b_per_Mtris": -1.0078901847762781e-15
+    },
+    "frame_vs_draws_only": {
+      "a": 9.999999999999996,
+      "c_per_kdraws": -1.0078901847762781e-15
+    },
+    "cpu_share": 0.8,
+    "range": {
+      "tris_M": [
+        1.0,
+        2.0
+      ],
+      "kdraws": [
+        1.0,
+        2.0
+      ],
+      "frame_ms": [
+        10.0,
+        10.0
+      ]
+    }
+  }
+}
