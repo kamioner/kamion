@@ -2084,3 +2084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Plan zachowuje wszystkie liniowe fragmenty z trwałymi identyfikatorami, pomija punkty i liczy sąsiednie fragmenty tej samej osi raz przy przejeździe. Dodano trzy przypadki regresji i zapis w ADR 0217.
 - Pierwsze uruchomienie pakietu kolejowego i budżetowego: 170 zaliczonych, 1 porażka w wykazie opt-in. Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b266-s25/evidence.py po`
+
+## codex-b266-s25 · przekazanie
+
+- Odbiór offline zaliczony. 10 → 20 m osi, 1 → 0 styków punktowych i 5 identycznych migawek przed/po. Obejrzano oba PNG. Budżety 77/77, a porażka asercji opt-in odtworzona z bazy. Raport i dowody skopiowane do wspólnych artefaktów.
+- Następny krok dla lidera po #12. `git log --first-parent --oneline 18edbd96a..codex-b266-s25`. Odbiór pilota `dw671-tykocin-01` i lista brakujących migawek są w `artifacts/codex-b266-s25/WYNIKI.md`.
