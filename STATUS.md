@@ -2300,3 +2300,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresja przed poprawką: 4 oczekiwane niepowodzenia i 81 zaliczonych testów. Eksporter zapisywał mimo obcego aliasu, obcego elementu zestawu, braku zestawu bazowego oraz błędnego aliasu przy rejestracji etapu.
 - Następny krok: rozdzielić błędy od odświeżenia w `scripts/export-region-catalog.py`, następnie `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b348-s25/proba-katalogu.py`.
+
+- Odświeżenie i rejestracja etapu blokują zapis przy niespójnych odwołaniach. Sonda zachowała SHA obu wadliwych kopii, a poprawne odświeżenie nadal zakończyło się kodem 0.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
