@@ -68,3 +68,11 @@ Status: przyjęty (scalony do main 2026-11-14, `1d72f829c`; status zaktualizowan
 - **Otwarte (s20):** koralowy pas horyzontu (P2-1); wieżowiec piętrami jednolity (P2-2, bez zmian); słup latarni łukowej na High nocą
   świeci pomarańczowo na całej wysokości (we stożku spotu, fizycznie możliwe — do oceny na zdjęciach); tuje przy driver_andersa jasne;
   pojazdy na Low bez światła latarń (pule tylko na świecie); pomiar GPU A16/S24+; zdjęcia nocne Białegostoku od właściciela.
+
+## B-270 (s25) — położenie okna na pierścieniu dalekiego planu
+
+`WorldSurface` w `_FAR_FACADE` odtwarza środek pola siatki UV1 w przestrzeni obiektu z pochodnych ekranowych. Obie pary pochodnych są obliczane przed odcięciem pikseli, a pochodne pozycji tylko przy włączonych oknach. `KamionNwHash` dostaje współrzędne środka zaokrąglone do pełnych metrów. Przesunięcie korzenia kafla przy rebase i kolejność rysowania pozostawiają współrzędne siatki takie same. Okno przy granicy dwóch komórek zaokrąglenia wymaga sprawdzenia podczas ruchu na GPU.
+
+Przy pełnym uśrednieniu subpikselowym lub zdegenerowanym odwzorowaniu UV emisja używa średniego udziału z `NightWindows`. Zmiana dotyczy proceduralnego pierścienia i legacy `_FAR_FACADE`. Bieżące budynki wewnątrz kafli przechodzą z atlasu LOD0 na atlas wierszy LOD1 (`World PBR`, ADR 0081); mają własny kontrakt kotwic i układu okien. Współdzielą udziały z ADR 0199, a zgodność konkretnego okna między atlasem a proceduralnym pierścieniem pozostaje `UNVERIFIED`.
+
+Na dwóch migawkach High GLB weryfikacja obejmuje zmianę źródła hasha bez nowych danych siatki, tekstur i wariantów. Dodano jeden interpolator `float3` tylko w `_FAR_FACADE`. Odbiór Unity D3D11 oraz GPU budżet na PC pozostają otwarte. Szczegóły pomiaru offline i polecenia odbioru są w `artifacts/codex-b270-s25/WYNIKI.md`.

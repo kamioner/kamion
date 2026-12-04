@@ -2079,3 +2079,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `_FAR_FACADE` odtwarza środek okna z UV i pozycji siatki. Komórka hasha ma 1 m. Zdegenerowane UV i pełne uśrednienie subpikselowe używają docelowego udziału świecenia.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+## codex-b270-s25 · odbiór offline
+
+- Pytest przez `wgpy.cmd`: 77/77. Model float32 na dwóch GLB High: 7200 → 10 identycznych par map w Kleeberga i 1059 → 4 na Białostoczku. Po przesunięciu X/Z o −2048/+4096 m i odwróceniu kolejności nie zmieniła się żadna z 80 416 decyzji.
+- Odizolowany fragment FXC przechodzi `ps_4_0` i `ps_5_0` w float32 (63 → 79 slotów). Wymuszona próba `min16float` daje X8000 w obu rewizjach. Odbiór całego wariantu Unity i PC GPU w gestii lidera.
+- Następny krok dla lidera po publikacji #12. `git log --first-parent --oneline 18edbd96a..codex-b270-s25`. Plan odbioru High clear/overcast/night i lista kafli są w `artifacts/codex-b270-s25/WYNIKI.md`.
