@@ -2387,3 +2387,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok. Sprawdzić nową bramkę poleceniem `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/refs`.
 - Krok 2. Rozpoznawanie pełnych nazw, jawny status license_review_required w obu ścieżkach i kontrola odczytu starych manifestów. Macierz offline po zmianie zachowuje siedem znanych przypadków i blokuje sześć niejasnych lub niepełnych etykiet.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/refs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Zaliczone 139/139 testów, w tym 77/77 GIS. Obejrzano plansze PNG przed i po. Raport i sześć plików dowodowych sprawdzono po skopiowaniu do głównego katalogu artifacts/codex-b384-s25. Odbiór offline zaliczony, 0 kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12. `git diff a12030427..codex-b384-s25`.
