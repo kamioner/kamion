@@ -2362,3 +2362,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+## codex-b373-s25
+
+- ADR 0002/0065/0066 oraz raport rundy 17 sprawdzone. Regresja CLI odtworzona offline: aktywne 4/101/103 dają listę Commons 4/88 i 2 wpisy dla punktu 4. Dowody w `artifacts/codex-b373-s25/`.
+- Następny krok: `code tools/refs/summarize.py` i ponowić test przez `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/refs`.

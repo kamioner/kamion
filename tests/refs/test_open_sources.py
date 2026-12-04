@@ -20,6 +20,7 @@ import bialystok_open_data as bod  # noqa: E402
 import gugik_ortho as go  # noqa: E402
 import open_sources as osrc  # noqa: E402
 import refs_common as rc  # noqa: E402
+import summarize as summary  # noqa: E402
 
 
 def jpg_bytes(color=(90, 120, 90)):
@@ -89,6 +90,44 @@ def test_photo_list_parses_55_shots_in_route_order():
     assert [p["nr"] for p in pts] == list(range(1, 56))
     assert all(53.1 < p["lat"] < 53.2 and 23.1 < p["lon"] < 23.2 for p in pts)
     assert [p["s_m"] for p in pts] == sorted(p["s_m"] for p in pts)
+
+
+def test_summary_counts_unique_images_for_active_shots(tmp_path, monkeypatch, capsys):
+    photo_list = tmp_path / "PHOTO-LIST.md"
+    photo_list.write_text(
+        "| 4 | test | A<br>`53.15, 23.17` (s=0 m) | azymut 90 |\n"
+        "| 101 | test | B<br>`53.16, 23.18` (s=1 m) | azymut 90 |\n"
+        "| 103 | test | C<br>`53.17, 23.19` (s=2 m) | azymut 90 |\n",
+        encoding="utf-8",
+    )
+    points = rc.parse_photo_list(photo_list)
+    monkeypatch.setattr(rc, "parse_photo_list", lambda: points)
+    raw_root = tmp_path / "raw"
+    rc.write_manifest(raw_root / "commons" / "manifest.jsonl", {
+        "shared": {"id": "shared", "shots": [4, 4, 88, 101], "license_key": "cc0", "author": "A"},
+        "extra": {"id": "extra", "shots": [101], "license_key": "cc0", "author": "A"},
+        "historical": {"id": "historical", "shots": [88], "license_key": "by", "author": "B"},
+    })
+    rc.write_manifest(raw_root / "panoramax" / "manifest.jsonl", {
+        "one": {"id": "one", "shots": [101], "license_key": "by", "author": "C"},
+    })
+    summarize = summary.summarize
+    monkeypatch.setattr(summary, "summarize", lambda: summarize(raw_root))
+    monkeypatch.setattr(rc, "ART_ROOT", tmp_path)
+
+    summary.main([])
+
+    report = json.loads((tmp_path / "open_sources_coverage.json").read_text(encoding="utf-8"))
+    assert report["summary"]["commons"] == {
+        "count": 3, "licenses": {"cc0": 2, "by": 1}, "authors": 2, "shots_with_images": [4, 101],
+    }
+    assert report["per_shot"] == {"4": {"commons": 1}, "101": {"commons": 2, "panoramax": 1}, "103": {}}
+    for source, stats in report["summary"].items():
+        assert stats["shots_with_images"] == [
+            int(nr) for nr, counts in report["per_shot"].items() if source in counts
+        ]
+    assert report["no_street_or_commons"] == [103]
+    assert "shots 2/3" in capsys.readouterr().out
 
 
 def test_weak_shots(tmp_path):
