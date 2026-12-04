@@ -2303,3 +2303,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Weryfikator odmawia analizy barwy dla pliku wielokanałowego zgodnie z kontraktem ADR 0137. Dodano regresje dla mono i dwóch rodzajów stereo, w obu trybach CLI.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b345-s25/test-audio.ps1` i cztery testy budżetowe GIS przez `wgpy.cmd`.
+
+- Po zmianie pakiet audio 202/202. Cztery bramki budżetowe GIS 77/77.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b345-s25/proba.ps1 -Etap po` i porównanie wektorów mono.
