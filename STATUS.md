@@ -2084,3 +2084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Blender odtwarza cztery słupy i trzy przęsła w dwóch profilach na istniejących GLB tła. Kontrola pytała tylko o budżety GIS i dała 77/77.
 - Następny krok. `blender -b --factory-startup --python-exit-code 1 --python tools/blender/world/landmarks/preview_dw671_catenary.py` i sprawdzenie bazowych oraz wyeksportowanych siatek i plansz.
+
+## codex-b268-s25 · przekazanie
+
+- Obejrzano komplety Blender przed/High/Low w clear i overcast. Audyt GLB potwierdził 2 624/936 trójkątów, 4 pary styków na profil i zerową szczelinę w siatce źródłowej. Budżety GIS 77/77. Unity i publikacja poza odbiorem offline.
+- Następny krok lidera po #12. `git log --first-parent --oneline -3 codex-b268-s25`, następnie odbiór GLB według `artifacts/codex-b268-s25/WYNIKI.md`. Pilot obejmuje `dw671-tykocin-01`.
