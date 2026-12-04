@@ -2014,3 +2014,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg -n 'raw_spans|def _place|CHUNK_M' tools/worldgen`
 - Krok 2. Próby regresyjne na starej regule: 8 FAIL, 5 PASS. Pokrycie obejmuje obie granice, krótki dojazd, `oneway=-1`, przycięcie łańcucha i zajęte miejsce.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_limit_signs_0307.py` po korekcie reguły.
+- Krok 3. Reguła wyznacza granice z odcinków grafu i zapisuje kierunkową odległość przed wjazdem. Powód pominięcia jest jawny. ADR 0307 zaktualizowany, 13 PASS.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
