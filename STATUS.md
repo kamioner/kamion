@@ -2585,3 +2585,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline: 266/266 testów dystrybucji i 77/77 bramek GIS. Obejrzano obie plansze PNG. Podmiana EXE 15 → 15 B po planie zmienia kod 0 → 2 i zachowanie produktów 0/3 → 3/3. Zweryfikowano 9 kopii i 10 odsyłaczy raportu. Odbiór #12 i Unity UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b420-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-backlog-r26-s25 — zakres audytu
+- Baza `aa2e1b42b` zawiera scalenia B-420–B-423. Przeczytano reguły, anti-slop, ADR 0261 i 0271, raport rundy 25 i wpisy s25 w HANDOVER. Zakres: wyłącznie propozycje potwierdzalne offline.
+- Następny krok: `rg -n '^def |^function ' scripts/road-sky-metrics.py scripts/gate3-segment.py tools/pcperf/startup_trace.py scripts/check-build-scenes.py`.
