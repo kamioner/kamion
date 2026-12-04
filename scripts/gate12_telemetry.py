@@ -14,6 +14,7 @@ Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKIN
               stop distance 80->0 from the brake onset (first rising edge of brake_in), MFDD (UN R13 Annex 4, 0.8 v0..0.1 v0),
               max deceleration (0.1 s window), max |wheel slip| and wheel-lock time during the stop, lateral deviation in
               the stop; limits = the runner scenario tests/physics/scenarios/straight_0_80_0.json (same bands per preset)
+              Run directory names are case-sensitive. Unsupported IDs are reported with the source CSV and have no band checks.
   s080_solo_N repeatability of time 0->60 / 0->80 km/h over the three runs: max deviation from the mean <= 3 % (gate 1)
               Both series require runs 1..3 with passing physics checks and finite, positive times for both metrics.
 Frame metrics (p50/p95/p99, PSS, temperature) are copied from metrics.json; physics cost per step from step_us.
@@ -152,6 +153,16 @@ STRAIGHT_LIMITS = {
     '40t':   {'t60': (25, 60), 't80': (40, 95), 'stop': (35, 61.2)},
     '24t':   {'t60': (12, 60), 't80': (20, 95), 'stop': (35, 61.2)},
 }
+# Phone run IDs from gate12-phone.ps1, plus the names used for offline imports.
+STRAIGHT_RUN_PRESETS = {
+    's080_solo_1': 'solo',
+    's080_solo_2': 'solo',
+    's080_solo_3': 'solo',
+    's080_empty': 'empty',
+    's080_40t': '40t',
+    's080_solo': 'solo',
+    's080_24t': '24t',
+}
 MFDD_LIMITS = (5.0, 8.0)
 LAT_DEV_LIMIT = 0.5
 LOCK_LIMIT_S = 0.05
@@ -159,15 +170,22 @@ SPEED_OVERSHOOT_KMH = 83.0
 
 
 def straight_preset(name):
-    p = name.split('_')
-    return p[1] if len(p) > 1 and p[1] in STRAIGHT_LIMITS else 'solo'
+    return STRAIGHT_RUN_PRESETS.get(name)
 
 
 def analyse_straight(name, d):
     """Autopilot straight080 run (ADR 0195): same metric definitions as the .NET runner (Sim/Metrics.cs)."""
+    preset = straight_preset(name)
+    if preset is None:
+        return {
+            'preset': None,
+            'error': f'Unsupported straight080 run ID {name!r}',
+            'checks': [],
+            'pass': False,
+        }
     t = d['t']
     n = t.size
-    out = {'samples': int(n), 'span_s': float(t[-1] - t[0]) if n else 0.0, 'preset': straight_preset(name)}
+    out = {'samples': int(n), 'span_s': float(t[-1] - t[0]) if n else 0.0, 'preset': preset}
     out['nan_detected'] = int(sum(int(np.isnan(d[k]).any()) for k in ('x', 'z', 'speed_kmh') if k in d))
     if 'step_us' in d:
         su = d['step_us']
@@ -176,7 +194,7 @@ def analyse_straight(name, d):
         v3 = np.c_[d['vel_x'], d['vel_y'], d['vel_z']]
         dv = np.linalg.norm(np.diff(v3, axis=0), axis=1)
         out['max_dv_step_ms'] = float(np.nanmax(dv)) if dv.size else 0.0
-    lim = STRAIGHT_LIMITS[out['preset']]
+    lim = STRAIGHT_LIMITS[preset]
     checks = []
     if out.get('max_dv_step_ms') is not None:
         checks.append(('max_dv_step_ms', out['max_dv_step_ms'], f'<= {DV_LIMIT}', out['max_dv_step_ms'] <= DV_LIMIT))
@@ -322,7 +340,7 @@ def main(root):
             if csvs:
                 d = load_csv(csvs[-1])
                 r['telemetry_csv'] = csvs[-1]
-                r['physics'] = analyse_straight(name, d) if name.startswith('s080') else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0))
+                r['physics'] = analyse_straight(name, d) if name.lower().startswith('s080') else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0))
             dev[name] = r
         if any(name.startswith('c50_solo_') for name in dev):
             dev['_repeatability_proxy'] = analyse_repeatability(dev, 'c50_solo_', ('t_0_30_s', 't_0_target95_s'))
@@ -344,8 +362,13 @@ def main(root):
             note = ', '.join(f"{k}={ph[k]:.4g}" for k in ('drift_m', 't_0_30_s', 't_0_target95_s', 'speed_std_kmh', 't_0_60_s', 't_0_80_s', 's_0_80_m',
                                                            'stop_distance_m', 'mfdd_ms2', 'max_decel_ms2', 'max_abs_slip', 'wheel_lock_time_s',
                                                            'stop_lat_dev_m', 'max_dv_step_ms', 'fifth_wheel_err_mm_max') if isinstance(ph.get(k), (int, float)))
+            if ph.get('error'):
+                note = f"{ph['error']} ({r['telemetry_csv']})"
+            status = 'PASS' if ph.get('pass') else 'FAIL' if ph else 'no telemetry'
+            if fails:
+                status += ' ' + ','.join(fails)
             lines.append(f"| {name} | {r.get('build')} | {fr.get('meanFps')} | {fr.get('p50Ms')}/{fr.get('p95Ms')}/{fr.get('p99Ms')} | {r.get('pssMb')} | {r.get('batteryTempC')} | "
-                         f"{su.get('p50')}/{su.get('p99')} | {'PASS' if ph.get('pass') else ('FAIL ' + ','.join(fails) if ph else 'no telemetry')} | {note} |")
+                         f"{su.get('p50')}/{su.get('p99')} | {status} | {note} |")
         for section, heading in (
             ('_repeatability_proxy', 'Repeatability PROXY (circle50; gate asks straight 0-80 x3)'),
             ('_repeatability_0_80', 'Repeatability 0-60 / 0-80 km/h (straight080, solo)'),
