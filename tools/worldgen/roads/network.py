@@ -1768,7 +1768,9 @@ def structure_sides(c: Chain, mask: np.ndarray, net=None, index=None):
     cap_w = _M.bridge_cap_w(c)
     edges = style.get("cap_edges_m")
     if edges:
-        north = "L" if c.line.frame(c.length / 2)[1][1] > 0 else "R"
+        normal = c.line.frame(c.length / 2)[1]
+        # Choose the north-facing cap once, with west as the tie-break on a meridian.
+        north = "L" if (normal[1], -normal[0]) > (0.0, 0.0) else "R"
     limits = _structure_limits(c, mask, net, index) if net is not None and mask.any() else None
     for side in ("L", "R"):
         d = c.side[side]

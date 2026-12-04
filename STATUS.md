@@ -2074,3 +2074,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-264 nadal występuje w `Deck.at`. Raporty Bokin, Osowca i B-153 opisują inną geometrię. Dwa nadpisania `beam_bridge` wskazują kafle `dw678-09` i `dk65-grajewo-09`.
 - Następny krok. `git diff -- tools/worldgen/streetscape/beam_bridge.py tools/worldgen/roads/network.py tests/gis/test_beam_bridge_dw678.py`
+
+## codex-b264-s25 · rama i dylatacje
+
+- Kierunek pomostu jest ustalany z końców biegu. Rama, zęby dylatacji i wybór kapy na południku są niezależne od kolejności punktów. Regresje DW678 i DK65: 8/8.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b264-s25/compare.py`

@@ -46,8 +46,8 @@ def plan(net, overrides):
                     if c.id in targets:
                         raise ValueError(f"bridge chain {c.id}: competing replacements "
                                          f"{targets[c.id][0]['id']} and {override['id']}")
-                    # The design span sequence is authored west to east, regardless of chain direction.
-                    ends = (start, end) if c.line.point(start)[0] < c.line.point(end)[0] else (end, start)
+                    # Preserve the authored west-to-east spans; for equal easting start at the south end.
+                    ends = tuple(sorted((start, end), key=lambda s: tuple(c.line.point(s))))
                     targets[c.id] = (override, ends)
                     continue
         net.overrides_stale.append(override["id"])
@@ -68,10 +68,11 @@ class Deck:
         left, right = np.array(row["l"]), np.array(row["r"])
         t, n = self.chain.line.frame(s)
         along = np.append(t * self.direction, 0.0)
-        north = np.append(n * np.sign(n[1]), 0.0)
-        south, north_edge = (right, left) if n[1] > 0 else (left, right)
+        # Deck left stays on the same side of the canonical travel direction through a bend.
+        deck_left = np.append(n * self.direction, 0.0)
+        left_edge, right_edge = (left, right) if self.direction > 0 else (right, left)
         center = np.array(row["c"])
-        return center, along, north, south, north_edge
+        return center, along, deck_left, right_edge, left_edge
 
 
 def _level_box(acc, layer, material, center, along, north, half_l, half_w, bottom, top):
@@ -195,7 +196,9 @@ def _railings(acc, deck, material, post_spacing, handrail):
                 _member(acc, layer, material, p - UP * 0.02, p + UP * 1.11, row[2], 0.054, 0.074)
 
 
-def _finger_joint(buf, c, center, width, src):
+def _finger_joint(buf, deck, center, width, src):
+    c = deck.chain
+
     def point(s, side, segment, fraction):
         half = c.hw_at(s)
         if segment is None:
@@ -217,10 +220,10 @@ def _finger_joint(buf, c, center, width, src):
         positions = [(0, shifts[0]), *((i + d, shift) for i, shift in enumerate(shifts) for d in (.12, .88)),
                      (count, shifts[-1])]
         for (u, a), (v, b) in zip(positions, positions[1:]):
-            left = center + np.array([-width / 2, a - .018, a + .018, width / 2])
-            right = center + np.array([-width / 2, b - .018, b + .018, width / 2])
+            left = center + deck.direction * np.array([-width / 2, a - .018, a + .018, width / 2])
+            right = center + deck.direction * np.array([-width / 2, b - .018, b + .018, width / 2])
             for i, mat in enumerate(("bokiny_joint_steel", "bokiny_joint_gap", "bokiny_joint_steel")):
-                parts[mat].extend(point(s, side, segment, fraction)
+                parts[mat].extend(point(s, side * deck.direction, segment, fraction)
                                   for s, fraction in ((left[i], u / count), (right[i], v / count),
                                                       (left[i + 1], u / count), (right[i + 1], v / count)))
         for mat, rows in parts.items():
@@ -236,7 +239,7 @@ def _joints(buf, deck, support_ends, src, finger_width=None):
         # Two abutment joints; span heads share the continuous deck. Follow the road crown.
         center = deck.start + deck.direction * np.clip(end, 0.66, deck.length - 0.66)
         if finger_width:
-            _finger_joint(buf, c, center, finger_width, src)
+            _finger_joint(buf, deck, center, finger_width, src)
             continue
         ss = np.array([center - 0.07, center + 0.07])
         normals = c.line.frame(ss)[1]
