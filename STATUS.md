@@ -2301,3 +2301,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba przed zmianą: 3 poprawne nazwy zaliczone, 2 nieobsługiwane ocenione pasmem solo. Dowody w artifacts/codex-b353-s25/przed.log i przed.png.
 - Następny krok: zmienić parser i uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_gate12_telemetry.py`.
+
+- Parser sprawdza kanoniczne ID z planu producenta oraz nazwy offline `s080_solo` i `s080_24t`. Raport wskazuje błędne ID i plik CSV. Obejrzano obie plansze PNG.
+- Następny krok: odczytać `artifacts/codex-b353-s25/pytest.log`, zapisać `WYNIKI.md` i skopiować dowody do głównego katalogu artifacts.
