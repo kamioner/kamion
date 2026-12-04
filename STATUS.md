@@ -2013,3 +2013,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i ADR 0150. Brak wcześniejszego odbioru B-243. KRTG wybiera `turn:lanes:backward` dla `oneway=-1` przy braku ogólnego tagu. P-8 po normalizacji geometrii czyta wyłącznie ogólny tag.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_p8_krtg_0243.py` po dodaniu próby geometrii i masek.
+
+- Krok 2. Próba przed poprawką: 2 PASS, 2 FAIL. Przy samych tagach kierunkowych KRTG ma maski 5/4/16, a siatka ma 0 strzałek. Odczyt PBF i grafów C/Dojlid dał 0 kandydatów do poprawki.
+- Następny krok po zmianie selekcji tagu: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_p8_krtg_0243.py`.
