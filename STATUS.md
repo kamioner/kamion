@@ -2049,3 +2049,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Połączono kompletność rundy B-235, kwalifikację po SHA B-236 i liczebności median B-237. W raporcie pozostaje historia D51.
 - Następny krok. `git merge --no-ff --no-commit codex-b238-s25`
+
+## codex-sbs-merge-s25 · B-238
+
+- Dołączono blokady publikacji według atrybucji zdjęć oraz opis źródeł. Testy obu gałęzi Git połączył automatycznie.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

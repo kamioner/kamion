@@ -205,6 +205,62 @@ def test_legacy_revision_remains_visible_but_unverified(tmp_path, captures):
     assert result['states']['Low-clear']['pairs'][0]['image']
 
 
+def test_report_lists_attribution_blockers_and_exports_only_complete_sheets(tmp_path):
+    run = fixture_run(tmp_path)
+    review = tmp_path / 'review.json'
+    review.write_text('{"gate_result":"FAIL"}', encoding='utf-8')
+    snapshot = run / 'inputs/sbs_references.json'
+    complete = {'camera': 'sbs-test', 'author': 'Autor testowy', 'license': 'CC0',
+                'page_url': 'https://example.com/photo'}
+    missing_license = {**complete, 'camera': 'sbs-no-license', 'license': '  '}
+    initial = [complete, {**missing_license, 'license': 'CC0'},
+               {**complete, 'camera': 'sbs-no-record'}]
+    snapshot.write_text(json.dumps({'references': initial}), encoding='utf-8')
+    sheets = run / 'sheets/Low-clear'
+    metric_file = sheets / 'metrics.json'
+    metrics = report.read(metric_file)
+    for camera in ('sbs-no-license', 'sbs-no-record'):
+        metrics['pairs'].append({**pair(), 'camera': camera})
+        (sheets / f'{camera}.png').write_bytes(b'image-fixture')
+    metric_file.write_text(json.dumps(metrics), encoding='utf-8')
+
+    out = tmp_path / 'out'
+    report.build_report([run], out, review)
+    frames = out / 'frames/sbs-r2/Low-clear'
+    assert len(list(frames.glob('*.png'))) == 3
+
+    snapshot.write_text(json.dumps({'references': [complete, missing_license]}), encoding='utf-8')
+    data = report.build_report([run], out, review)
+    state = data['runs'][0]['states']['Low-clear']
+    assert state['publication_blockers'] == {
+        'sbs-no-license': ['MISSING_LICENSE'],
+        'sbs-no-record': ['MISSING_REFERENCE_RECORD'],
+    }
+    assert state['eligible'] == 3 and state['excluded'] == 1
+    by_camera = {row['camera']: row for row in state['pairs']}
+    published = by_camera['sbs-test']
+    assert (published['author'], published['license'], published['source_url']) == (
+        'Autor testowy', 'CC0', 'https://example.com/photo',
+    )
+    assert all(by_camera[camera]['image'] is None for camera in state['publication_blockers'])
+    assert [path.name for path in frames.glob('*.png')] == ['sbs-test.png']
+    embedded = (out / 'index.html').read_text(encoding='utf-8').split(
+        '<script id="sbs-data" type="application/json">')[1].split('</script>')[0]
+    assert json.loads(embedded) == data
+
+
+@pytest.mark.parametrize(('ref', 'count', 'expected'), [
+    ({}, 0, ['MISSING_REFERENCE_RECORD']),
+    ({}, 2, ['DUPLICATE_REFERENCE_RECORD']),
+    ({'author': None, 'license': ' ', 'page_url': ''}, 1,
+     ['MISSING_AUTHOR', 'MISSING_LICENSE', 'MISSING_SOURCE_URL']),
+    ({'author': 'Autor', 'license': 'CC0', 'page_url': 'ftp://example.com/photo'}, 1,
+     ['INVALID_SOURCE_URL']),
+])
+def test_attribution_issues(ref, count, expected):
+    assert report.attribution_issues(ref, count) == expected
+
+
 def test_changed_render_does_not_inherit_old_recognition(tmp_path):
     run=fixture_run(tmp_path);review=tmp_path/'review.json'
     review.write_text(json.dumps({'assessments':[{'camera':'sbs-test','render_sha256':'f'*64}]}))
