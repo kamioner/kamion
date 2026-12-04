@@ -2097,3 +2097,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-review-held5-s25 — zgodność i budżety
 - 77/77 obowiązkowych prób. Zapisano próby 25 wspólnych ścieżek z 5 konfliktami tekstowymi i macierz pięciu stempli.
 - Dalej: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-review-held5-s25/pytest-izolowane.py`.
+
+## codex-review-held5-s25 — próby i dowody
+- 54 wybrane GIS, 59 .NET i import dwóch GLB trakcji w Blenderze. Próba B-267 potwierdziła utratę wyposażenia po zmianie kolejności osi. Macierz zawiera 25 par plików, w tym 6 konfliktów.
+- Dalej: `git diff --stat c23b7841b..HEAD` po zapisaniu WYNIKI.md; potwierdzić zgodność gałęzi i kopii dowodów.
