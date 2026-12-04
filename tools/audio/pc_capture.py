@@ -5,6 +5,8 @@ The player records the AudioListener mix with ``-audio_capture out.wav`` (game/A
 
     uv run python pc_capture.py <capture.wav> <out_dir> [--seg cab:0:28 --seg chase:32:60] [--label run]
 
+Each ``--seg`` name must be unique within the capture report.
+
 Per segment: ITU-R BS.1770-4 integrated loudness (multichannel sum, K-weighting designed for the file rate, absolute
 -70 LUFS and relative -10 LU gates), max short-term (3 s) and momentary (0.4 s) loudness, loudness range (EBU Tech 3342:
 10th-95th percentile of gated short-term values), sample peak, true peak (4x polyphase oversampling, BS.1770-4 Annex 2),
@@ -171,6 +173,13 @@ def main() -> int:
     ap.add_argument("--seg", action="append", default=[], help="name:t0:t1 (seconds into the capture)")
     ap.add_argument("--label", default="capture")
     a = ap.parse_args()
+    seen_names: set[str] = set()
+    for spec in a.seg:
+        name = spec.partition(":")[0]
+        if name in seen_names:
+            ap.error(f"duplicate --seg name {name!r}; use a unique name for each segment")
+        seen_names.add(name)
+
     x, fs = sf.read(a.wav, always_2d=True, dtype="float64")
     a.out.mkdir(parents=True, exist_ok=True)
     segs = [(s.split(":")[0], float(s.split(":")[1]), float(s.split(":")[2])) for s in a.seg] or [("all", 0.0, len(x) / fs)]

@@ -2210,3 +2210,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kod, HANDOVER i raporty potwierdzają otwarte B-308. Na WAV 4 s dwa okna `cab` dają kod 0, jeden wpis JSON (3 s) i wykres z dwiema etykietami. Dwie różne nazwy dają osobne pomiary 1 s i 3 s.
 - Następny krok po dodaniu walidacji: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/audio/tests/test_pc_capture_segments.py`.
+
+## codex-b308-s25 · walidacja etykiet
+
+- `pc_capture.py` zwraca kod 2 dla powtórzonej nazwy `--seg` przed odczytem WAV i zapisem wyjścia. Dwa testy regresji PASS, w tym zachowanie kolejności i metryk.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz porównanie CLI i PNG.
