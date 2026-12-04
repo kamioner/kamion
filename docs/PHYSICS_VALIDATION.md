@@ -312,6 +312,8 @@ the target. Comparison evaluates 17 signal columns. Sampling is 10 Hz, or 2 Hz f
 
 Tolerances are in `tests/golden/tolerances.json` as per-column absolute + relative values. A column may have up to 3 % outlier samples. Test: `Stage2Tests.GoldenTelemetry_Matches`. After an intended physics change, run `--update-golden` and review the CSV diff in the PR.
 
+Every supplied cell in a golden telemetry column (including `t`) must contain a finite number. Comparison checks both files, and golden generation checks the fresh trace before downsampling. A non-finite value aborts the operation with the file, CSV line (header is line 1), column and value. The runner returns exit code 1 for a rejected golden update and leaves that scenario's existing golden file untouched. See `GoldenFinitenessTests`.
+
 Run diagnostic model overrides separately from `--update-golden`. The runner rejects either argument order with exit code 2 before creating output or writing golden files. This applies to `--max-launch-gear` (AMT), `--body-hz` and `--body-zeta` (ADR 0165), and `--contact-hz`, `--contact-zeta`, `--no-coupling-contact`, and `--elastic-landing` (ADR 0228).
 
 ### 6a. Dimension sync, ADR 0019 (2026-11-09)

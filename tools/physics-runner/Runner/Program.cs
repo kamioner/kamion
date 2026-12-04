@@ -254,7 +254,15 @@ namespace PhysicsRunner
                 if (!r.Passed) failed++;
                 if (updateGolden && Golden.Ids.Contains(sc.id))
                 {
-                    Golden.Write(sc.id, Path.Combine(outDir, sc.id + ".csv"));
+                    try
+                    {
+                        Golden.Write(sc.id, Path.Combine(outDir, sc.id + ".csv"));
+                    }
+                    catch (InvalidDataException ex)
+                    {
+                        Console.Error.WriteLine($"Cannot update golden for {sc.id}: {ex.Message}");
+                        return 1;
+                    }
                     Console.WriteLine($"    golden updated: tests/golden/{sc.id}.csv");
                 }
             }

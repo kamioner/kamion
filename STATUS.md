@@ -2225,3 +2225,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Punkt odniesienia a2d29d219. HANDOVER, raport rundy 14 i historia nie wykazały wcześniejszego scalenia żadnej z 12 wymaganych gałęzi. B-306, B-308 i B-310 mają cli.status exit=0.
 - Następny krok po pomiarze bazowym: git merge --no-ff --no-commit codex-b295-s25
+- B-295: Kontrola skończoności wszystkich wymaganych pól zachowuje walidację nagłówka B-294.
+- Następny krok: git merge --no-ff --no-commit codex-b296-s25

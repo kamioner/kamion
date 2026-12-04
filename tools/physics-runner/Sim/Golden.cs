@@ -53,7 +53,7 @@ namespace PhysicsRunner.Sim
             for (int i = Every - 1; i < rows.Count; i += Every)
             {
                 var r = rows[i];
-                sb.AppendLine(string.Join(",", idx.Select(j => double.Parse(r[j], Inv).ToString("G6", Inv))));
+                sb.AppendLine(string.Join(",", idx.Select(j => r[j].ToString("G6", Inv))));
             }
             Directory.CreateDirectory(goldenDirectory);
             File.WriteAllText(FileFor(id, goldenDirectory), sb.ToString());
@@ -86,8 +86,8 @@ namespace PhysicsRunner.Sim
                 int outliers = 0; double maxd = 0;
                 for (int k = 0; k < n; k++)
                 {
-                    double g = double.Parse(grows[k][gi], Inv);
-                    double v = double.Parse(rows[k * Every + Every - 1][ci], Inv);
+                    double g = grows[k][gi];
+                    double v = rows[k * Every + Every - 1][ci];
                     double d = Math.Abs(v - g);
                     maxd = Math.Max(maxd, d);
                     if (d > abs + rel * Math.Abs(g)) outliers++;
@@ -120,7 +120,7 @@ namespace PhysicsRunner.Sim
             return t;
         }
 
-        static (Dictionary<string, int> header, List<string[]> rows) Read(string path, string role)
+        static (Dictionary<string, int> header, List<double[]> rows) Read(string path, string role)
         {
             var lines = File.ReadAllLines(path);
             if (lines.Length == 0 || string.IsNullOrWhiteSpace(lines[0]))
@@ -133,8 +133,26 @@ namespace PhysicsRunner.Sim
             var missing = Columns.Where(c => !header.ContainsKey(c)).ToArray();
             if (missing.Length > 0)
                 throw new InvalidDataException($"{role} CSV '{path}' is missing required columns: {string.Join(", ", missing)}.");
-            var rows = new List<string[]>(lines.Length);
-            for (int i = 1; i < lines.Length; i++) if (lines[i].Length > 0) rows.Add(lines[i].Split(','));
+            var indices = Columns.Select(column => (Column: column, Index: header[column])).ToArray();
+            var rows = new List<double[]>(lines.Length - 1);
+            // Validate required values even in rows outside the sampled comparison.
+            for (int i = 1; i < lines.Length; i++)
+            {
+                if (lines[i].Length == 0) continue;
+                var fields = lines[i].Split(',');
+                var values = new double[fields.Length];
+                foreach (var (column, index) in indices)
+                {
+                    if (index >= fields.Length)
+                        throw new InvalidDataException($"{path}: line {i + 1}, column '{column}': missing value.");
+                    if (!double.TryParse(fields[index], NumberStyles.Float, Inv, out double value))
+                        throw new InvalidDataException($"{path}: line {i + 1}, column '{column}': invalid number '{fields[index]}'.");
+                    if (!double.IsFinite(value))
+                        throw new InvalidDataException($"{path}: line {i + 1}, column '{column}': non-finite value '{fields[index]}'.");
+                    values[index] = value;
+                }
+                rows.Add(values);
+            }
             return (header, rows);
         }
     }

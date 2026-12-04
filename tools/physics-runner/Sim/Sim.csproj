@@ -17,6 +17,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Include="../../../game/Assets/_Project/Vehicle/Physics/**/*.cs" LinkBase="VehiclePhysics" />
     <Compile Include="../../../game/Assets/_Project/Vehicle/Runtime/SurfaceTable.cs" LinkBase="VehicleRuntime" />
     <!-- Touch steering chain of the game (finger -> on-screen wheel -> hands/column), same sources as Unity (ADR 0149). -->
