@@ -2247,3 +2247,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Postbuild i kontrola listy scen korzystają z jednej reguły ścieżek. W próbie po zmianie oba błędne zestawy mają 0 przypisań i 0 skrótów regionów. Obejrzano PNG przed i po.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` (przebieg w toku).
+
+- Odbiór offline: 221/221 testów, w tym 77 GIS i 5/5 prób B-320. Dane playera zachowały SHA-256 w 5/5 prób. Kafle do odświeżenia: 0. Dowody i propozycja statusu w artifacts/codex-b320-s25/WYNIKI.md.
+- Następny krok lidera po publikacji #12: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log` na zintegrowanym kodzie.
