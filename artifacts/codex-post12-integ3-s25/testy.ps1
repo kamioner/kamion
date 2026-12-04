@@ -1,4 +1,4 @@
-param([switch]$SzerokiGis)
+param([switch]$SzerokiGis, [switch]$Powtorka)
 $ErrorActionPreference = 'Stop'
 $root = Join-Path $PWD 'artifacts/codex-post12-integ3-s25'
 $wg = 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd'
@@ -20,16 +20,25 @@ if ($SzerokiGis) {
     Invoke-Check 'gis' { cmd /c $wg -m pytest -q -ra --tb=short tests/gis -k "$selector" }
     exit
 }
+function Invoke-Audio([string]$name = 'audio') {
+    $oldPath = $env:PYTHONPATH
+    try {
+        if (Test-Path (Join-Path $root 'audio-deps')) { $env:PYTHONPATH = Join-Path $root 'audio-deps' }
+        Invoke-Check $name { cmd /c $wg -m pytest -q -ra --tb=short tools/audio/tests }
+    } finally {
+        $env:PYTHONPATH = $oldPath
+    }
+}
+if ($Powtorka) {
+    Invoke-Audio 'audio-po'
+    Invoke-Check 'controls-runner-po' { dotnet test tools/controls-runner/Tests/ControlsTests.csproj @restore }
+    Invoke-Check 'nav-runner-po' { dotnet test tools/nav-runner/NavRunner.sln @restore }
+    exit
+}
 Invoke-Check 'dist' { cmd /c $wg -m pytest -q -ra --tb=short tests/dist }
 Invoke-Check 'gis-budzet' { cmd /c $wg -m pytest -q -ra --tb=short tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py }
 Invoke-Check 'gis-zmiany' { cmd /c $wg -m pytest -q -ra --tb=short tests/gis/test_bus_stop_audit.py tests/gis/test_direction_signs_0236.py tests/gis/test_wave_preflight.py tests/gis/test_effective_graph_readers.py tests/gis/test_bridge_seams_b134.py tests/gis/test_dw678_speed_profile.py tests/gis/test_dojgreen_0186.py tests/gis/test_knyszyn_sidewalks_d38.py tests/gis/test_village_street_0349.py }
-$oldPath = $env:PYTHONPATH
-try {
-    if (Test-Path ('C:/Users/matma/Documents/Claude/kamion/artifacts/codex-post12-integ2-s25/audio-deps')) { $env:PYTHONPATH = 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-post12-integ2-s25/audio-deps' }
-    Invoke-Check 'audio' { cmd /c $wg -m pytest -q -ra --tb=short tools/audio/tests }
-} finally {
-    $env:PYTHONPATH = $oldPath
-}
+Invoke-Audio
 Invoke-Check 'gpu-ab-pytest' { cmd /c $wg -m pytest -q tools/perf/tests/test_gpuab.py }
 Invoke-Check 'gpu-ab-dryrun' { pwsh -NoProfile -File scripts/gpu-ab-a16.ps1 -DryRun -Apk integration-gles3-blit0.apk -BlitAutoApk integration-gles3-blit2.apk -Repeats 4 -Lighting overcast }
 Invoke-Check 'b092-plan' { pwsh -NoProfile -File scripts/b092-visual-qa.ps1 -Mode All -Plan -OutputDir (Join-Path $root 'b092-qa-plan') }

@@ -1,6 +1,6 @@
 # Integracja po buildzie #12 · partia 3
 
-Gałąź `codex-post12-integ3-s25` startowała z `5a5577bb9` (partia 2). Najpierw scalono `main` z `c6d5e5f1e`, następnie 36 gałęzi w podanej kolejności. B-180, B-215, B-217, B-218, B-221, B-224, B-227 i B-230 były już w historii tego `main`. B-195 i B-199 weszły przez swoje gałęzie `fix`, obejmujące źródłowe commity. [Kolejność z hashami i rodzicami](scalenia.txt) · [Przypięte źródła](refs.txt) · [Gałęzie obecne w main](juz-w-main.txt)
+Gałąź `codex-post12-integ3-s25` startowała z `5a5577bb9` (partia 2). Najpierw scalono `main` z `c6d5e5f1e`, następnie 36 gałęzi w podanej kolejności. B-180, B-215, B-217, B-218, B-221, B-224, B-227 i B-230 były już w historii tego `main`. W `main` była też poprawka P2 B-180 z `94f596adf`, która sprawdza kanoniczny PNG grime przy braku wpisu w manifeście. B-195 i B-199 weszły przez swoje gałęzie `fix`, obejmujące źródłowe commity. [Kolejność z hashami i rodzicami](scalenia.txt) · [Przypięte źródła](refs.txt) · [Gałęzie obecne w main](juz-w-main.txt)
 
 ## Konflikty
 
@@ -44,4 +44,3 @@ Przebudowy i importu kafli, Unity, playera Windows, telefonu i pakowania produkc
 | Integracja po #12, partia 3 | Scalona na gałęzi roboczej, odbiór Win64 otwarty | Odczytać logi offline, wykonać kontrole Unity i High w obu pogodach, odświeżyć tylko wskazany zakres, przenieść pozycje z raportów źródłowych do rejestrów właściciela. |
 | B-195 / B-199 | Poprawki P2 po recenzji włączone | Zweryfikować wejścia finalnego #12 i oddzielnie przeprowadzić migrację stempli fal. |
 | B-234 / B-239 / B-240 / B-241 / B-243 | Kod i nadpisania scalone, produkt `UNVERIFIED` | Odświeżyć potwierdzone kafle, sprawdzić oznakowanie, GPS i kadry. |
-

@@ -8,6 +8,8 @@ Przed przełączeniem rozpoczętej fali na inną rewizję wraz z runnerem zaplan
 
 ## Kafle do odświeżenia i kontroli
 
+B-234, B-239, B-240 i B-241 wskazują łącznie 10 różnych kafli do odświeżenia świata lub grafu. Tykocin występuje w dwóch wierszach.
+
 | Przyczyna | Kafle lub dane | Kontrola |
 | --- | --- | --- |
 | B-234, B-239 | `bialystok-industrial-c` (B-234 chunk 3_5), `bialystok-dojlidy` (B-239) | Pięć nowych instancji `override:tysiaclecia-46-sports-ground-trees:points`, bez odrzuconych kotwic. Na obu kaflach lico B-20/A-7, powiązanie P-12/P-13 i właściwy wlot. Spis 35 kafli STOP/give_way służy do rozszerzenia audytu w kolejnej fali. |
@@ -29,4 +31,3 @@ Przed przełączeniem rozpoczętej fali na inną rewizję wraz z runnerem zaplan
 4. B-189/B-191/B-192 odebrać klawiaturę, kontroler i fizyczną kierownicę: prompty Start/Backspace, wyłączenie urządzenia podczas nasłuchu, przełączenie widoku, właściwy profil po odczycie zapisu i sprzężone pedały. B-165 zmienić częstotliwość urządzenia podczas nagrania i porównać kolejność finalizacji, WAV, JSON. B-180 wykonać `Game.Editor.Setup.TruckAssetBuilder.BuildBatch` i sprawdzić mapy kabiny. B-218/B-230 obejrzeć pierwszą jazdę i HUD na monitorze w wybranych skalach.
 5. Win64 player: zweryfikować skrót B-215, źródło identyfikacji B-227 i warianty załączników B-229 w paczce. Powtórzyć próby B-224/B-249/B-250/B-252 przez `scripts/pc-metrics.ps1` z profilem High i potwierdzić ciągłość okna, zgodność CSV/JSON, synchronizację próbek i atrybucję przycięć. B-246/B-247 sprawdzić HSA przy 40 t i pomiar rzeczywistego okna hamowania na placu.
 6. Zwolnić slot przez `pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner post12-integ3-lead`. Po odbiorze uzupełnić statusy w BACKLOG-S21 i ODBIOR-12 z raportów źródłowych.
-
