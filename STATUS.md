@@ -2362,3 +2362,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+- B-359: sprawdzono HANDOVER, raport rundy 17 i archiwum ADR 0341/0344. Na bazie 67afc2883 para 960×540 kończy się kodem 1 po zapisie 1 obrazu różnicy, para 2340×1080 zapisuje pełny raport.
+- Następny krok: `git diff -- tools/rendering/windscreen_measure.py` po wprowadzeniu skalowania wycinków i walidacji całej serii.
