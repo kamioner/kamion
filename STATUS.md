@@ -2296,3 +2296,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 17: sprawdzono zasady, raporty rund 10–16 oraz wpis HANDOVER 04.12 05:50. B-355 jest już zajęte w rundzie 16; nowa numeracja zaczyna się od B-356.
 - Następny krok: rg -n '^def ' scripts tools/telemetry tools/rendering tools/pcperf tools/perf tools/blender/truck
+
+- Runda 17: sondy odtworzyły 19 przypadków przez wgpy.cmd i jeden w Blenderze. Cztery bramki budżetowe GIS: 77/77. Zapisano propozycje B-356–B-375 w WYNIKI.md w lokalnych dowodach.
+- Następny krok: magick identify artifacts/codex-backlog-r17-s25/high-clear.png artifacts/codex-backlog-r17-s25/high-overcast.png i wizualna kontrola PNG przed publikacją dowodów.
