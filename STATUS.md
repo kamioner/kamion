@@ -2415,3 +2415,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólna kontrola porównuje dodatnią deklarację runnera z liczbą świeżych, niepustych głównych PNG. Tryb macierzy sprawdza każdą parę rozdzielczość–pogoda. Opis w aneksie ADR 0051.
 - Następny krok. `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1`, następnie cztery bramki budżetowe GIS przez wgpy.cmd.
+
+- Krok 4. 20/20 prób PowerShell i 77/77 bramek GIS. Przed zmianą oba wyjątki kończyły się kodem 0 także z kostką odbić zamiast drugiej kamery. Po zmianie oba zwracają kod 1 i wskazują 1/2.
+- Następny krok. `pwsh -NoProfile -File artifacts/codex-b396-s25/proba-png.ps1` i oględziny plansz High clear/overcast przed publikacją WYNIKI.md.

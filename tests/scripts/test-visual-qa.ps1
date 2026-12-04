@@ -1,5 +1,5 @@
 # Offline integration test. The copied wrapper uses a fake Unity process.
-param([switch]$Observe)
+param([switch]$Observe, [string]$Wrapper)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 $repo = (Resolve-Path "$PSScriptRoot/../..").Path
@@ -10,7 +10,9 @@ New-Item -ItemType Directory -Path $scripts -Force | Out-Null
 $originalMatrix = $env:KAMION_QA_NAV_MATRIX
 
 try {
-    Copy-Item "$repo/scripts/visual-qa.ps1", "$repo/scripts/visual-qa-materials.ps1" -Destination $scripts
+    if (-not $Wrapper) { $Wrapper = "$repo/scripts/visual-qa.ps1" }
+    Copy-Item -LiteralPath $Wrapper -Destination (Join-Path $scripts 'visual-qa.ps1')
+    Copy-Item -LiteralPath "$repo/scripts/visual-qa-materials.ps1" -Destination $scripts
     @'
 $ProjectPath = Split-Path $PSScriptRoot
 $ArtifactsDir = $ProjectPath
@@ -47,10 +49,9 @@ function Invoke-UnityBatch {
             Write-FakePng (Join-Path $dest 'cab-dash.png')
         }
         if ($case -eq 'empty-file') { New-Item -ItemType File -Path (Join-Path $dest 'cab-dash.png') | Out-Null }
-        if ($case -in 'plain-mask', 'plain-envcube', 'plain-mirror') {
-            $aux = @{ 'plain-mask' = 'cab-driver_mask.png'; 'plain-envcube' = 'cab-driver_envcube.png'; 'plain-mirror' = 'mirror_L.png' }
-            Write-FakePng (Join-Path $dest $aux[$case])
-        }
+        if ($case -like '*-envcube') { Write-FakePng (Join-Path $dest 'cab-driver_envcube.png') }
+        if ($case -eq 'plain-mask') { Write-FakePng (Join-Path $dest 'cab-driver_mask.png') }
+        if ($case -eq 'plain-mirror') { Write-FakePng (Join-Path $dest 'mirror_L.png') }
     }
     if ($case -eq 'no-count') { $result = 'VISUALQA_RESULT: OK' }
     if ($case -eq 'zero-count') { $result = 'VISUALQA_RESULT: OK rendered=0' }
@@ -84,14 +85,16 @@ function Invoke-UnityBatch {
         @{ Name = 'zero-count'; Code = 1; Message = 'missing or invalid rendered count' }
         @{ Name = 'd3d-complete'; Code = 0; Count = '2/2'; Message = 'accepted' }
         @{ Name = 'd3d-stale'; Code = 1; Count = '1/2' }
+        @{ Name = 'd3d-envcube'; Code = 1; Count = '1/2' }
         @{ Name = 'd3d-other'; Code = 1; Count = '2/2' }
         @{ Name = 'mono-complete'; Code = 0; Count = '2/2'; Message = 'accepted' }
         @{ Name = 'mono-stale'; Code = 1; Count = '1/2' }
+        @{ Name = 'mono-envcube'; Code = 1; Count = '1/2' }
         @{ Name = 'mono-before'; Code = 1; Count = '2/2' }
         @{ Name = 'mono-crash'; Code = 1; Count = '2/2' }
         @{ Name = 'other-crash'; Code = 7; Count = '2/2' }
         @{ Name = 'matrix-complete'; Code = 0; Count = '9/9' }
-        @{ Name = 'matrix-missing'; Code = 1; Count = '9/9'; Message = '8/9 matrix directories' }
+        @{ Name = 'matrix-missing'; Code = 1; Count = '9/9'; Message = '7/9 matrix directories' }
     )
     $failures = foreach ($case in $cases) {
         $dest = Join-Path $fixture $case.Name
@@ -105,10 +108,11 @@ function Invoke-UnityBatch {
         $output = & pwsh -NoProfile -File "$scripts/visual-qa.ps1" -Scene DrivingLab -Tier High -Pc -OutputDir $dest 2>&1
         $code = $LASTEXITCODE
         $message = $output -join "`n"
-        $summary = ($output | Where-Object { "$_" -match 'fresh main PNGs|accepted|visual-qa FAILED' }) -join ' | '
+        $summary = ($output | Where-Object { "$_" -match 'fresh main PNGs|invalid rendered count|accepted|visual-qa FAILED|\.png\s+\d+ KB' }) -join ' | '
         $summary = $summary.Replace($fixture, '<fixture>')
         Write-Host "$($case.Name) exit=$code | $summary"
-        if ($code -ne $case.Code -or ($case.Count -and $message -notlike "*$($case.Count) fresh main PNGs*") -or
+        $count = $case['Count']
+        if ($code -ne $case.Code -or ($count -and $message -notlike "*$count fresh main PNGs*") -or
             ($case.Message -and $message -notlike "*$($case.Message)*") -or
             ($case.Code -ne 0 -and $message -match 'frames; accepted')) {
             $case.Name
