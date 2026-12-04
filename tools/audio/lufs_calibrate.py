@@ -65,13 +65,18 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("wav", type=Path, nargs="+", help="one or more captures; several = one programme (concatenated)")
     ap.add_argument("--seg", required=True, help="name:t0:t1 (seconds, entirely inside each WAV)")
-    ap.add_argument("--current-db", type=float, required=True, help="cab bus gain the captures were made with")
+    min_gain, max_gain = GAIN_RANGE_DB
+    gain_range = f"[{min_gain:g}, {max_gain:+g}]"
+    ap.add_argument("--current-db", type=float, required=True, metavar=gain_range,
+                    help="cab bus gain in dB the captures were made with")
     ap.add_argument("--target", type=float, default=-18.0)
     ap.add_argument("--tol", type=float, default=1.0)
     ap.add_argument("--ceiling", type=float, default=-1.0)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--label", default="calib")
     a = ap.parse_args()
+    if not min_gain <= a.current_db <= max_gain:
+        ap.error(f"--current-db must be finite and in {gain_range} dB")
     try:
         segment = pc_capture.parse_segment(a.seg)
     except ValueError as exc:

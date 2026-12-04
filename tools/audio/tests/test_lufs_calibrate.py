@@ -1,8 +1,56 @@
 """ADR 0313: cab loudness calibration decision (lufs_calibrate.plan) and BS.1770 level of a known signal."""
+import json
+import sys
+
 import numpy as np
+import pytest
+import soundfile as sf
 
 import lufs_calibrate
 import pc_capture
+
+
+@pytest.mark.parametrize("gain_args", [
+    ["--current-db", "99"],
+    ["--current-db", "-12.01"],
+    ["--current-db", "12.01"],
+    ["--current-db", "NaN"],
+    ["--current-db", "inf"],
+    ["--current-db", "-inf"],
+    ["--current-db=-inf"],
+])
+def test_cli_refuses_invalid_current_gain(gain_args, tmp_path, monkeypatch, capsys):
+    out = tmp_path / "out"
+    monkeypatch.setattr(sys, "argv", [
+        "lufs_calibrate", str(tmp_path / "missing.wav"), "--seg", "cab:0:2", "--out", str(out), *gain_args,
+    ])
+
+    with pytest.raises(SystemExit) as exc:
+        lufs_calibrate.main()
+
+    captured = capsys.readouterr()
+    assert exc.value.code == 2
+    assert "--current-db" in captured.err
+    assert "[-12, +12]" in captured.err
+    assert not captured.out
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("gain", [-12, 0, 12])
+def test_cli_accepts_current_gain_at_target(gain, tmp_path, monkeypatch):
+    fs = 48000
+    t = np.arange(fs * 2) / fs
+    tone = 0.18 * np.sin(2 * np.pi * 997 * t)
+    wav = tmp_path / "cab.wav"
+    sf.write(wav, tone, fs)
+    monkeypatch.setattr(lufs_calibrate, "ffmpeg_ebur128", lambda *args: None)
+    monkeypatch.setattr(sys, "argv", [
+        "lufs_calibrate", str(wav), "--seg", "cab:0:2", "--out", str(tmp_path), "--current-db", str(gain),
+    ])
+
+    assert lufs_calibrate.main() == 0
+    report = json.loads((tmp_path / "calib_calib.json").read_text(encoding="utf-8"))
+    assert report["plan"]["new_gain_db"] == gain
 
 
 def test_plan_raises_quiet_mix_to_target():
