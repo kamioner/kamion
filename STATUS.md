@@ -2101,3 +2101,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-review-held5-s25 — próby i dowody
 - 54 wybrane GIS, 59 .NET i import dwóch GLB trakcji w Blenderze. Próba B-267 potwierdziła utratę wyposażenia po zmianie kolejności osi. Macierz zawiera 25 par plików, w tym 6 konfliktów.
 - Dalej: `git diff --stat c23b7841b..HEAD` po zapisaniu WYNIKI.md; potwierdzić zgodność gałęzi i kopii dowodów.
+
+## codex-review-held5-s25 — recenzja zakończona
+- Raport ma 0 P1, 8 P2 i 2 P3. Zapisano 6 konfliktów między gałęziami i 6 wobec przypiętego main. CSV obejmuje 30 odświeżeń, 2 dodatkowe próby mostowe i 53 pozycje wyłącznie warunkowe.
+- Dalej po publikacji #12: `git diff 7cd23052c...codex-b267-s25 -- tools/worldgen/streetscape/rail.py`, poprawić dobór węzła i złożyć pary zgodnie z WYNIKI.md. Własny worktree zawiera tylko recenzję.

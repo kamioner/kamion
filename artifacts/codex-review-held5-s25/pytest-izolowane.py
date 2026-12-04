@@ -80,12 +80,26 @@ def run(refs, number, tests, pattern=None, *, extra=(), partner=None, common=())
             subprocess.run([sys.executable, "-B", "-c", command, str(tmp / WORLD), str(tmp / GIS)],
                            check=True)
             archive(tmp, partner_ref, [f"{STREET}/water_banks.py"])
-        print(f"=== {number} {partner or ''}", flush=True)
+        label = f"{number} {partner}" if partner else number
+        print(f"=== {label}", flush=True)
         args = ["-q", "-p", "no:cacheprovider", "--basetemp", str(tmp / "scratch")]
         if pattern:
             args += ["-k", pattern]
         result = subprocess.run([sys.executable, "-B", "-c", BOOT, str(tmp), *args,
                                  *[str(tmp / p) for p in target]])
+        return result.returncode
+
+
+def pc_metrics(ref):
+    with TemporaryDirectory(dir=HERE) as name:
+        root = Path(name)
+        catalog = "game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json"
+        suite = "tools/pcperf/tests/test_pc_metrics.py"
+        archive(root, ref, ["tools/pcperf", catalog])
+        print("=== b251", flush=True)
+        result = subprocess.run([sys.executable, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider",
+                                 "--basetemp", str(root / "scratch"), suite, "-k",
+                                 "scene or transition or unknown_index"], cwd=root)
         return result.returncode
 
 
@@ -120,5 +134,7 @@ if __name__ == "__main__":
     for number, paths, pattern, options in checks:
         if run(refs, number, paths, pattern, **options):
             failed.append(number)
+    if pc_metrics(refs["b251"][0]):
+        failed.append("b251")
     print("Failed suites:", failed)
     raise SystemExit(bool(failed))

@@ -27,6 +27,20 @@ b266 b267 CLEAN    docs/adr/0217-torowisko-i-przejazdy-kolejowe.md
 b266 b267 CLEAN    tests/gis/test_rail_0217.py
 b266 b267 CONFLICT tools/worldgen/streetscape/rail.py
 
+Overlapping paths against pinned main:
+b251 main CONFLICT docs/adr/0266-bramki-budzety-pc.md
+b251 main CLEAN    scripts/pc-metrics.ps1
+b251 main CONFLICT tools/pcperf/pc_metrics.py
+b251 main CONFLICT tools/pcperf/tests/test_pc_metrics.py
+b264 main CONFLICT docs/adr/DRAFT-most-dw678-bokiny.md
+b264 main CLEAN    tests/gis/test_beam_bridge_dw678.py
+b264 main CLEAN    tools/worldgen/streetscape/beam_bridge.py
+b244 main CLEAN    docs/PHYSICS_VALIDATION.md
+b244 main CLEAN    tests/physics/generate_stage2_scenarios.py
+b244 main CONFLICT tools/physics-runner/Sim/AnalyticGround.cs
+b244 main CLEAN    tools/physics-runner/Sim/Scenario.cs
+b244 main CONFLICT tools/physics-runner/Sim/ScenarioRunner.cs
+
 Wave stamp changed (1=yes), branch deltas over fixed products:
 branch tile prepare pilot anchor world tile
 b234 bialystok-industrial-c 1 1 0 1 1
@@ -124,3 +138,10 @@ b244 dk65-04 0 0 0 0 0
 b244 s8-09 0 0 0 0 0
 b244 dw671-tykocin-01 0 0 0 0 0
 b244 control 0 0 0 0 0
+
+Single inputs with all products unchanged (world/tile):
+Data/Regions/dk65-04/forest_chm.png 0 0
+Data/Regions/dk65-04/forest_chm.json 1 1
+art-source/world/landmarks/radule_church/radule_church.glb 0 0
+plan/terrain-seam.json 0 0
+plan/terrain-lighting.json 0 0

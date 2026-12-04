@@ -27,10 +27,11 @@ def compared_files(main, ref):
     return set(git("diff", "--name-only", f"{main}...{ref}").decode().splitlines())
 
 
-def merge_conflicts(root, refs, files):
-    print("Pairwise three-way merge by path (real pair merge base, excluding STATUS.md):")
-    for (a, ar, _), (b, br, _) in itertools.combinations(refs, 2):
-        common = sorted((files[a] & files[b]) - {"STATUS.md"})
+def merge_conflicts(root, pairs, files):
+    for (a, ar, _), (b, br, _) in pairs:
+        right_files = (set(git("diff", "--name-only", f"{ar}...{br}").decode().splitlines())
+                       if b == "main" else files[b])
+        common = sorted((files[a] & right_files) - {"STATUS.md"})
         if not common:
             continue
         base = git("merge-base", ar, br).decode().strip()
@@ -85,6 +86,20 @@ def signatures(root, refs, files):
             print(name, tile, *(int(a != b) for a, b in zip(old, after)))
         for p in paths:
             (root / p).unlink()
+    print("\nSingle inputs with all products unchanged (world/tile):")
+    for path, tile in (
+        ("Data/Regions/dk65-04/forest_chm.png", "dk65-04"),
+        ("Data/Regions/dk65-04/forest_chm.json", "dk65-04"),
+        ("art-source/world/landmarks/radule_church/radule_church.glb", "s8-09"),
+        ("plan/terrain-seam.json", "control"),
+        ("plan/terrain-lighting.json", "control"),
+    ):
+        put(root / path, b"A")
+        before = [wave.signature(plan, k, [tile]) for k in ("world", "tile")]
+        put(root / path, b"B")
+        after = [wave.signature(plan, k, [tile]) for k in ("world", "tile")]
+        print(path, *(int(a != b) for a, b in zip(before, after)))
+        (root / path).unlink()
 
 
 def main():
@@ -98,7 +113,10 @@ def main():
         if subprocess.run(["git", "merge-base", "--is-ancestor", ref, main_ref]).returncode == 0
     ])
     with TemporaryDirectory(dir=HERE) as tmp:
-        merge_conflicts(Path(tmp), refs, files)
+        print("Pairwise three-way merge by path (real pair merge base, excluding STATUS.md):")
+        merge_conflicts(Path(tmp), itertools.combinations(refs, 2), files)
+        print("\nOverlapping paths against pinned main:")
+        merge_conflicts(Path(tmp), ((ref, ("main", main_ref, None)) for ref in refs), files)
         signatures(Path(tmp), refs, files)
 
 
