@@ -2673,3 +2673,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-434–B-436, TOP-20 oraz wierszem ODBIOR-12. Zweryfikowano SHA-256 40 kopii dowodów i cele 19 odsyłaczy. Odbiór świeżych kadrów i playera #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r29-s25/WYNIKI.md' -Encoding utf8`.
+
+## codex-b435-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 29 i ADR 0328. Kod i HANDOVER nie wykazują wdrożenia B-435. Odtworzono błąd na bazie: cisza daje kod 0, 40 zn./s oraz dwie stałe NaN. Poprawny klip GPS i ton 220 Hz zapisano jako próby kontrolne.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
