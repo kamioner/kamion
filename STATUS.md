@@ -2216,3 +2216,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Generator zapisuje w katalogu roboczym, zamyka odmowę przed publikacją, podmienia manifest na końcu i przywraca WAV przy błędzie podmiany. Regresje GPS 6/6 PASS.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- Odbiór offline: GPS 6/6, GIS 77/77. Cztery odmowy zachowują SHA banku, cztery poprawione ponowienia publikują 4/4 wpisów. Obejrzano oba spektrogramy. Bank wydania 100/100 zgodnych SHA w odczycie.
+- Następny krok dla lidera po #12: git log --first-parent --reverse --oneline 027bf9722..codex-b302-s25
+- Dowody i procedura importu Unity: artifacts/codex-b302-s25/WYNIKI.md. Kafle do odświeżenia: 0.
