@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Parser sprawdza metadane procesu, a wrapper zapisuje flagę timeoutu i stosuje kod 2 także w trybie -NoParse. Archiwa bez metadanych zachowują analizę budżetu; zaliczenie wymaga potwierdzonego kodu 0.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz próba wrappera na atrapach.
+
+## codex-b284-s25 · odbiór offline
+
+- 182/182 pytest PC i GIS, 1/1 test wznawiania oraz 10/10 prób wrappera. Przy identycznym śladzie bramkę zalicza 1 z 6 wariantów po zmianie, przed zmianą 6 z 6. Obejrzano oba PNG.
+- Następny krok dla lidera po #12. `git log --first-parent --oneline 95d0da7d5..codex-b284-s25` i próba na gotowym playerze według WYNIKI.md. Kafle do odświeżenia: brak.
