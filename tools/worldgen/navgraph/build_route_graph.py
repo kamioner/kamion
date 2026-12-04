@@ -1,4 +1,4 @@
-"""Routing graph of one region (KRTG v1–v3) for the in-game GPS (ADR 0150).
+"""Routing graph of one region (KRTG v1–v4) for the in-game GPS (ADR 0150).
 
 Inputs (all in git, no network):
   Data/Regions/<id>/roads.graph.json       road graph with provenance (OSM ODbL + BDOT10k), EPSG:2180, read through
@@ -18,7 +18,7 @@ Inputs (all in git, no network):
 Output:
   game/Assets/_Project/UI/Resources/CabDisplay/Nav/<id>_route.bytes  (little endian)
 
-  "KRTG" u16 version (2 by default; 3 when via-way restrictions are present)
+  "KRTG" u16 version (2 by default, 3 with via-way restrictions, 4 with asymmetric speed data)
   u16 nNames, nNames x (u16 len, utf8)                     street names (index 0 = "")
   u32 nNodes, nNodes x (f32 e, f32 n, u8 flags)            flags bit0 boundary (edge leaves the region data),
                                                           bit1 off-reach (no directed path to it from the main
@@ -29,11 +29,13 @@ Output:
                         u16 maxlength (cm); 0 = no limit. Normalised from the OSM tags maxweight:hgv (else
                         maxweight), maxaxleload, maxheight, maxlength ("3.5", "3.5 t", "3500 kg", "4 m",
                         "12'6\""; "none" / "default" / unparsable = no limit).
+  version >= 4, per edge, after the truck limits and before points: u8 backward_maxspeed_kmh, u8 backward_maxspeed_src.
+    The original pair applies in stored forward order; in v1–v3 it also applies backward.
   u16 nRestr, nRestr x (u32 fromEdge, u32 viaNode, u32 toEdge, u8 kind)   kind 0 = no_*, 1 = only_*
   version >= 2, lanes (only edges with a turn:lanes* / lanes* tag):
   u32 nLanes, nLanes x (u32 edge, u8 nFwd, u8 nBwd, nFwd + nBwd x u8 laneMask)   edges in ascending order;
     masks of the stored forward direction (from -> to, after any oneway=-1 reversal) first, then backward.
-  version 3, after lanes:
+  version >= 3, after lanes:
   u32 nViaWay, nViaWay x (u8 kind, u16 nDirected, nDirected x u32 directedEdge)
     kind 0 = no_*, 1 = only_*; directedEdge = 2 * edge index + (reverse ? 1 : 0).
     Each connected sequence has at least three edges: one from edge, one or more via edges, one to edge.
@@ -49,8 +51,8 @@ informational, the planner has no clock and does not block on it; other conditio
 listed in the build report (t["hgv_conditional_unparsed"]). The region data has no hgv:conditional tag (UNVERIFIED for
 other regions).
 Classes: 0 service / living_street / track, 1 residential / unclassified / tertiary, 2 secondary, 3 trunk / primary.
-maxspeed_src: 0 default (pipeline default, UNVERIFIED), 1 OSM.
-The readers (parse here and RouteGraph.Parse in C#) accept v1 (no limit fields or lanes), v2 and v3.
+maxspeed_src: 0 non-OSM (UNVERIFIED), 1 OSM.
+The readers (parse here and RouteGraph.Parse in C#) accept v1 (no truck limit fields or lanes) through v4.
 Lane mask bits (OSM Key:turn:lanes, one u8 per lane, leftmost lane first): bit0 left, bit1 slight_left, bit2 through,
 bit3 slight_right, bit4 right, bit5 merge_to_left, bit6 merge_to_right, bit7 reverse; 0 = none / empty / no data.
 Only OSM-sourced tags. One-way: turn:lanes (else :forward) masks, lanes count. Two-way: only turn:lanes:forward /
@@ -77,12 +79,17 @@ import sys
 from collections import defaultdict
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+if not __package__:  # direct script invocation and standalone tooling
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from speed_limits import directional_speed
+
 OUT_DIR = os.path.join(REPO, "game", "Assets", "_Project", "UI", "Resources", "CabDisplay", "Nav")
 MAGIC = b"KRTG"
 VERSION = 2
 VERSION_V1 = 1
 VERSION_VIA_WAY = 3
-SUPPORTED_VERSIONS = (1, 2, 3)
+VERSION_DIRECTIONAL_SPEED = 4
+SUPPORTED_VERSIONS = (1, 2, 3, 4)
 
 # OSM Key:turn:lanes direction bits (wiki OSM "Key:turn"), one u8 mask per lane, leftmost lane first.
 LANE_BITS = {
@@ -586,6 +593,12 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
         except (TypeError, ValueError):
             ms = 0
         ms_src = 1 if attr_src(e, "maxspeed") == "osm" else 0
+        attrs = e.get("attrs", {})
+        scalar_speed = (max(0, min(255, ms)), ms_src)
+        fwd = directional_speed(attrs, ow != "-1")
+        bwd = directional_speed(attrs, False) if not flags & F_ONEWAY else None
+        fwd_speed = scalar_speed if fwd is None else (fwd, 1)
+        bwd_speed = fwd_speed if flags & F_ONEWAY else scalar_speed if bwd is None else (bwd, 1)
         cond = osm_attr(e, "hgv:conditional")
         if cond:
             if parse_hgv_conditional(cond) is not None:
@@ -598,8 +611,8 @@ def build(graph: dict, origin: tuple[float, float], restrictions: list[dict], ax
         length = round(polyline_length(geom_pts), 3)   # A* cost: OSM polyline length, not the shifted axis length
         edges.append({
             "id": e["id"], "osm_way": e.get("osm_way"), "from": a, "to": b, "length": length, "class": cls,
-            "flags": flags, "name": name_id(attr(e, "name", "") or ""), "maxspeed": max(0, min(255, ms)),
-            "maxspeed_src": ms_src, "pts": pts, "lanes": (fwd_lanes, bwd_lanes),
+            "flags": flags, "name": name_id(attr(e, "name", "") or ""), "maxspeed": fwd_speed[0],
+            "maxspeed_src": fwd_speed[1], "backward_speed": bwd_speed, "pts": pts, "lanes": (fwd_lanes, bwd_lanes),
             "maxweight_c": to_c(mw, 100.0), "maxaxleload_c": to_c(parse_weight_t(fixed_attr(tag_fixes, e, "maxaxleload", osm_attr(e, "maxaxleload"))), 100.0),
             "maxheight_cm": to_c(parse_length_m(legal_limit_attr(e, "maxheight")), 100.0),
             "maxlength_cm": to_c(parse_length_m(osm_attr(e, "maxlength")), 100.0),
@@ -800,14 +813,18 @@ def validate_via_way(edges, kind, path):
 
 
 def serialize(t: dict, version: int | None = None) -> bytes:
-    """Keep v2 for graphs without via-way restrictions, unless a version is specified explicitly."""
+    """Choose the oldest current format that preserves the graph's data."""
     via_way = t.get("via_way_restrictions", ())
+    directional = any(e.get("backward_speed", (e["maxspeed"], e["maxspeed_src"]))
+                      != (e["maxspeed"], e["maxspeed_src"]) for e in t["edges"])
     if version is None:
-        version = VERSION_VIA_WAY if via_way else VERSION
+        version = VERSION_DIRECTIONAL_SPEED if directional else VERSION_VIA_WAY if via_way else VERSION
     if version not in SUPPORTED_VERSIONS:
         raise ValueError(f"version {version}")
     if via_way and version < VERSION_VIA_WAY:
         raise ValueError("via-way restrictions require KRTG v3")
+    if directional and version < VERSION_DIRECTIONAL_SPEED:
+        raise ValueError("directional speed limits require KRTG v4")
     out = bytearray()
     out += MAGIC + struct.pack("<H", version)
     if len(t["names"]) > 65535 or len(t["restrictions"]) > 65535:
@@ -825,6 +842,8 @@ def serialize(t: dict, version: int | None = None) -> bytes:
                            e["maxspeed"], e["maxspeed_src"], len(e["pts"]))
         if version >= 2:
             out += struct.pack("<HHHH", e["maxweight_c"], e["maxaxleload_c"], e["maxheight_cm"], e["maxlength_cm"])
+        if version >= VERSION_DIRECTIONAL_SPEED:
+            out += struct.pack("<BB", *e.get("backward_speed", (e["maxspeed"], e["maxspeed_src"])))
         for x, y in e["pts"]:
             out += struct.pack("<ff", x, y)
     out += struct.pack("<H", len(t["restrictions"]))
@@ -881,9 +900,11 @@ def parse(data: bytes) -> dict:
     for _ in range(ne):
         a, b, length, cls, flags, name, ms, mss, npts = take("<IIfBBHBBH")
         mw, mal, mh, ml = (take("<HHHH") if ver >= 2 else (0, 0, 0, 0))
+        backward_speed = take("<BB") if ver >= VERSION_DIRECTIONAL_SPEED else (ms, mss)
         pts = [take("<ff") for _ in range(npts)]
         edges.append({"from": a, "to": b, "length": length, "class": cls, "flags": flags, "name": name,
-                      "maxspeed": ms, "maxspeed_src": mss, "pts": pts, "maxweight_c": mw, "maxaxleload_c": mal,
+                      "maxspeed": ms, "maxspeed_src": mss, "backward_speed": backward_speed,
+                      "pts": pts, "maxweight_c": mw, "maxaxleload_c": mal,
                       "maxheight_cm": mh, "maxlength_cm": ml})
     (nr,) = take("<H")
     restr = [take("<IIIB") for _ in range(nr)]

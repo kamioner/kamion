@@ -29,6 +29,7 @@ import shapely
 from shapely.geometry import LineString
 
 from roads import standards
+from speed_limits import DIRECTIONAL_SPEED_TAGS
 
 DRIVABLE = {
     "motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link",
@@ -43,7 +44,7 @@ TRUCK_LIMIT_TAGS = ("maxaxleload", "maxlength", "maxweight:hgv", "hgv:conditiona
 # osm_extract.ROAD_TAGS (tests/gis/test_rural_xsec_0272.py keeps both in sync).
 SHOULDER_TAGS = ("shoulder", "shoulder:width", "shoulder:surface")
 # Retained by osm_extract so an authored fallback yields to later OSM speed evidence.
-SPEED_OVERRIDE_TAGS = ("maxspeed:forward", "maxspeed:backward", "maxspeed:conditional",
+SPEED_OVERRIDE_TAGS = (*DIRECTIONAL_SPEED_TAGS, "maxspeed:conditional",
                        "maxspeed:forward:conditional", "maxspeed:backward:conditional",
                        "maxspeed:type", "maxspeed:source", "source:maxspeed",
                        "source:maxspeed:forward", "source:maxspeed:backward", "zone:traffic")
@@ -190,6 +191,9 @@ def edge_attrs(tags: dict, length_m: float, authored_speed: dict | None = None,
         a["maxspeed"] = _a(authored_speed["kmh"], "authored_override", "low")
     else:
         a["maxspeed"] = _a(50, "default", "low")
+    for k in DIRECTIONAL_SPEED_TAGS:
+        if tags.get(k):
+            a[k] = _a(tags[k], "osm", "high")
     # surface
     a["surface"] = _a(tags["surface"], "osm", "high") if tags.get("surface") else _a("asphalt", "default", "low")
     # structure / layering

@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import shapely
 from shapely.geometry import LineString, Point
+from speed_limits import DIRECTIONAL_SPEED_TAGS, directional_speed
 
 from . import standards as S
 from . import xsec as X
@@ -97,6 +98,7 @@ class EdgeSection:
     center_offset_profile: list | None = None  # authored: [[t, offset], ...], t = 0..1 along the edge (ADR 0095)
     width_profile: list | None = None          # authored: [[t, width], ...] along the edge (ADR 0095); `width` = max
     maxspeed_src: str | None = None  # ADR 0268: `src` of the graph attribute (osm | default | ...); 'default' = no tag
+    directional_speeds: tuple[int | None, int | None] = (None, None)  # forward/backward in normalized edge order
     # ADR 0233: with a width profile the lanes share the LOCAL width (2 x hw - 2 x edge strip) / lanes instead of keeping
     # the lane width of the widest station - a road whose whole cross-section changes along one graph edge (repaving
     # joint), not a lane that widens beside a gore (ADR 0095, the default)
@@ -232,6 +234,7 @@ def edge_section(e: dict) -> EdgeSection:
         layer=int(_v(a, "layer", 0) or 0), roundabout=roundabout, maxspeed=float(ms) if ms else None,
         turn_fwd=split(tl if oneway else tf), turn_bwd=split(None if oneway else tb), provenance=prov,
         maxspeed_src=(a.get("maxspeed") or {}).get("src"),
+        directional_speeds=(directional_speed(a, True), directional_speed(a, False)),
         ref=_v(a, "ref"),
         osm_shoulder={k: _v(a, k) for k in ("shoulder", "shoulder:width", "shoulder:surface") if _v(a, k) is not None} or None,
         surface_osm=surf,
@@ -384,6 +387,8 @@ def load(graph: dict, origin, overrides: list | None = None) -> Network:
             e = dict(e)
             e["attrs"] = dict(e["attrs"])
             e["attrs"]["oneway"] = {"v": "yes", "src": "derived", "conf": "high"}
+            forward, backward = DIRECTIONAL_SPEED_TAGS
+            e["attrs"][forward], e["attrs"][backward] = e["attrs"].get(backward), e["attrs"].get(forward)
         if len(g) < 2:
             continue
         length = cumlen(g)[-1]

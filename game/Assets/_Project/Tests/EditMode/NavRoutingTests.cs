@@ -574,7 +574,7 @@ namespace Game.Tests
         }
 
         [Test]
-        public void Parse_KrtgV2AndV3LaneBlocks_V1Empty_V4Rejected()
+        public void Parse_KrtgV2AndV3LaneBlocks_V1Empty_V5Rejected()
         {
             var g = Square(0);
             var fwd = new byte[g.EdgeCount][]; var bwd = new byte[g.EdgeCount][];
@@ -593,7 +593,7 @@ namespace Game.Tests
             var g3 = RouteGraph.Parse(SerializeKrtg(g, 3, fwd, bwd, (0, new[] { 0, 2, 4 })));
             Assert.AreEqual(3, g3.Version);
             Assert.AreEqual(3, g3.LaneCount(0, false));
-            Assert.Throws<System.FormatException>(() => RouteGraph.Parse(SerializeKrtg(g, 4, fwd, bwd)));
+            Assert.Throws<System.FormatException>(() => RouteGraph.Parse(SerializeKrtg(g, 5, fwd, bwd)));
         }
 
         static RouteGraph ViaWayGraph()

@@ -133,12 +133,13 @@ namespace Game.Core.Navigation
             geomLength > 0f ? edgeTime * Mathf.Clamp01(along / geomLength) : 0f;
 
         /// <summary>Effective truck speed on an edge [m/s] for the cost model.</summary>
-        public static float SpeedMs(RouteGraph g, int e)
+        public static float SpeedMs(RouteGraph g, int e, bool reversed = false)
         {
             // Without an OSM limit: urban class speeds incl. junction delays (service 15, residential 30, secondary 40,
             // primary/trunk 55 km/h); with one: 80 % of the limit, capped at the truck limit. WORKING_VALUES.
             float kmh;
-            if (g.EdgeMaxSpeedOsm[e] && g.EdgeMaxSpeed[e] > 0) kmh = Mathf.Min(g.EdgeMaxSpeed[e] * 0.8f, MaxTruckKmh);
+            byte limit = g.OsmSpeed(e, reversed);
+            if (limit > 0) kmh = Mathf.Min(limit * 0.8f, MaxTruckKmh);
             else kmh = g.EdgeClass[e] switch { 0 => 15f, 1 => 30f, 2 => 40f, _ => 55f };
             if ((g.EdgeFlags[e] & RouteGraph.FlagLink) != 0) kmh = Mathf.Min(kmh, 40f);
             return Mathf.Max(5f, kmh) / 3.6f;
@@ -317,10 +318,8 @@ namespace Game.Core.Navigation
             int goalPrev = -1, goalVia = -1;   // goalVia = directed edge that reaches the goal point; goalPrev = its predecessor (-1: start)
             float goalCost = float.MaxValue;
             float seLen = g.GeomLength(se), geLen = g.GeomLength(ge);
-            float startTime = g.CostLength(se) / SpeedMs(g, se);
-            float goalTime = g.CostLength(ge) / SpeedMs(g, ge);
-            float goalForwardTime = PartialTime(goalTime, gAlong, geLen);
-            float goalReverseTime = PartialTime(goalTime, geLen - gAlong, geLen);
+            float goalForwardTime = PartialTime(g.CostLength(ge) / SpeedMs(g, ge), gAlong, geLen);
+            float goalReverseTime = PartialTime(g.CostLength(ge) / SpeedMs(g, ge, true), geLen - gAlong, geLen);
             int goalFrom = g.EdgeFrom[ge], goalTo = g.EdgeTo[ge];
             bool goalForward = exitDirection < 0 || !RouteGraph.Reversed(exitDirection);
             bool goalReverse = !g.IsOneway(ge) && (exitDirection < 0 || RouteGraph.Reversed(exitDirection));
@@ -344,6 +343,7 @@ namespace Game.Core.Navigation
                 if (dir == 1 && g.IsOneway(se)) continue;
                 int d = se * 2 + dir;
                 if (entryDirection >= 0 && d != entryDirection) continue;
+                float startTime = g.CostLength(se) / SpeedMs(g, se, dir == 1);
                 float along = dir == 0 ? sAlong : seLen - sAlong;   // distance from the directed start to the truck
                 bool againstHeading = heading != Vector2.zero && Vector2.Dot(g.DirectionAt(d, along, 8f), heading) < -0.2f;
                 if (cargoDestinationStart && g.IsOneway(se) && againstHeading) continue;
@@ -415,7 +415,7 @@ namespace Game.Core.Navigation
                         if (c < goalCost) { goalCost = c; goalVia = d; goalPrev = s; Push(goalState, c); }
                     }
                     if (StrictCargo && (g.EdgeFlags[e] & RouteGraph.FlagHgvDestination) != 0) continue;
-                    float nc = gs + extra + g.CostLength(e) / SpeedMs(g, e);
+                    float nc = gs + extra + g.CostLength(e) / SpeedMs(g, e, RouteGraph.Reversed(d));
                     if (nc < CostOf(next))
                     {
                         m_Stamp[next] = gen; m_Cost[next] = nc; m_Parent[next] = s; m_Closed[next] = false;
@@ -459,7 +459,7 @@ namespace Game.Core.Navigation
             int e = d >> 1;
             bool rev = RouteGraph.Reversed(d);
             ushort name = g.EdgeName[e];
-            byte lim = g.EdgeMaxSpeedOsm[e] ? g.EdgeMaxSpeed[e] : (byte)0;
+            byte lim = g.OsmSpeed(e, RouteGraph.Reversed(d));
             byte cls = g.EdgeClass[e];
             p.Add(g.PointAlong(d, a), name, lim, cls);
             int k0 = g.EdgeStart[e], k1 = g.EdgeStart[e + 1] - 1;

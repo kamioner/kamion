@@ -1062,15 +1062,21 @@ def speed_signs(pl, net, report, codes):
         dirs = [1] if (c.dirn > 0).mean() >= 0.5 else [-1] if (c.dirn < 0).mean() >= 0.5 else [1, -1]
         for dn in dirs:
             s = (c.t_a + S.SPEED_SIGN_AFTER_JUNCTION) if dn > 0 else (c.length - c.t_b - S.SPEED_SIGN_AFTER_JUNCTION)
-            if not (0 < s < c.length) or c.bridge[c.idx(s)]:
+            if not (0 < s < c.length):
+                continue
+            i = c.idx(s)
+            if c.bridge[i] or c.dirn[i] not in (0, dn):
                 continue
             # the limit of the section the sign stands on (a chain spans several OSM ways: MA-007 showed 90 where
             # the way under the sign has maxspeed=70)
             sec = c.section(s, net.sec_list)
-            v = sec.maxspeed
+            forward = (dn > 0) != bool(c.meta["rev"][i])
+            v = sec.directional_speeds[0 if forward else 1]
             # Authored speed fallbacks restore a statutory limit; they are not evidence of a posted B-33.
-            if not v or int(v) == 50 or sec.maxspeed_src == "authored_override":
-                continue
+            if v is None:
+                v = sec.maxspeed
+                if not v or int(v) == 50 or sec.maxspeed_src == "authored_override":
+                    continue
             side = "R" if dn > 0 else "L"
             sgn = -1.0 if side == "R" else 1.0
             kind, h, w, ext = side_surface_offset(c, side, s)

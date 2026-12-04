@@ -114,3 +114,10 @@ Test .NET odczytuje tablice nazw z obu formatów i sprawdza próbki NFC/NFD wraz
 i 81 KRTG z gałęzi zadania cztery nazwy zawierały łącznie trzy znaki spoza poprzednich zestawów atlasu. Wszystkie
 861 różnych nazw zachowuje znaki po normalizacji i zastosowaniu istniejących skrótów. Atlas Unity pozostaje
 `UNVERIFIED` do obejrzenia w High clear i overcast po publikacji buildu #12.
+
+## Dopisek B-241 (2026-12-04)
+
+- Graf drogowy zachowuje surowe `maxspeed:forward` i `maxspeed:backward` z OSM. Dla B-33 i KRTG prawidłowy kierunkowy limit bezwarunkowy ma pierwszeństwo, a przy braku obsługiwanej wartości działa dotychczasowe `maxspeed`. Obsługiwane są dodatnie liczby całkowite km/h mieszczące się w bajcie KRTG, z opcjonalnym sufiksem ` km/h`. Warunki i wartości w innych jednostkach nie są interpretowane w tej regule.
+- Kierunki odnoszą się do kolejności węzłów OSM. Normalizacja `oneway=-1` przestawia parę kierunkową. Przy generowaniu B-33 uwzględniane jest także odwrócenie danego odcinka w łańcuchu, prawo od kierunku jazdy i zwrot lica do kierowcy. Tarcza z jawnym kierunkowym 50 jest dopuszczona. Dla wartości skalarnej działa dotychczasowy filtr 50 i rezerwy autorskiej. Stacje znaków nadal wynikają z reguł generatora i wymagają osobnego potwierdzenia położenia fizycznych znaków.
+- KRTG v4 dopisuje `u8 backward_kmh, u8 backward_src` w rekordzie krawędzi po czterech polach skrajni i przed geometrią. Dotychczasowa para opisuje przód w zapisanej osi. Dla starego formatu jest wspólna. Krawędź jednokierunkowa koduje tylko limit dozwolonego ruchu i nie wymaga v4. Nowa wersja jest wybierana, gdy para prędkość/źródło różni się między dostępnymi kierunkami. A* uwzględnia to również przy starcie i celu w środku krawędzi. Limit w trasie GPS korzysta tylko ze źródła OSM.
+- Źródła reguły kierunku i wartości. [OSM maxspeed:forward](https://wiki.openstreetmap.org/wiki/Key:maxspeed:forward), [OSM maxspeed](https://wiki.openstreetmap.org/wiki/Key:maxspeed).
