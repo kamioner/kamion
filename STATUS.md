@@ -2608,3 +2608,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony: 158 testów zielonych, 6 warunkowo pominiętych. Obejrzano 3 PNG i zweryfikowano identyczne SHA PNG oraz logu między próbami. Skopiowano raport z dowodami do centralnych artifacts. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b424-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-backlog-r27-s25 — nowe luki offline
+- Przeczytano zasady, raport rundy 26, HANDOVER i BACKLOG. Baza `c90d1c725` zawiera scalenia B-424–B-427. Sprawdzono indeks rund 10–26 i dopasowania w 713 raportach. Wytypowano trzy przypadki w pomiarze farby, porównaniu zacieków i parserze klatek mobilnych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r27-s25/proby.py`.
+
+- Odtworzono trzy luki przy użyciu CLI. Kontrast: 1 → 0 kamer. Zacieki: 1 → 0 par. Czasy klatek: 16 → 80 ms przez drugi nagłówek `frame_ms`. Wszystkie wadliwe warianty prób zwracają kod 0. Zapisano JSON i dwie syntetyczne plansze.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Obejrzano cztery PNG: dwie próby syntetyczne i archiwalne pary High clear oraz overcast. Testy offline przez `wgpy.cmd`: 77 GIS i 104 narzędziowe zaliczone.
+- Następny krok: `Get-Content 'artifacts/codex-backlog-r27-s25/WYNIKI.md' -Encoding utf8`, sprawdzić linki i opublikować dowody w centralnych artifacts.
+
+- Opublikowano WYNIKI.md z B-428–B-430, TOP-20 rundy 27 i propozycją wiersza do ODBIOR-12. Potwierdzono sumy 11 kopii i istnienie celów 18 odsyłaczy. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r27-s25/WYNIKI.md' -Encoding utf8`.
