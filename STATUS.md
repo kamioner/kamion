@@ -2368,3 +2368,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-357: zero w mianowniku daje status zero_asphalt_median i dwa pola null. Podsumowanie liczy obie grupy, a statystyki kontrastu używają klatek z ważnym ilorazem. Regresje 2/2; pierwsza próba szeroka potwierdziła 77/77 GIS i ujawniła korektę oczekiwanej wartości liniowej do 4,464.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- B-357: odbiór offline 79/79 (2 regresje i 77 GIS), obejrzano plansze przed/po i zweryfikowano kopię dowodów w artifacts/codex-b357-s25. Unity PC High clear/overcast do odbioru lidera; 0 kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b357-s25` i kontrola par PNG według WYNIKI.md.
