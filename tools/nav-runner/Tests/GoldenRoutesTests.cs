@@ -1,4 +1,4 @@
-// Golden routes (M35): >= 30 start->goal pairs of the region with the expected manoeuvre sequence and length,
+// Golden routes (M35): >= 30 start->goal pairs of the region with the expected manoeuvres, length and cost,
 // recorded in Golden/golden_routes.json (each pair justified there; source of truth = the region KRTG graph / OSM,
 // NOT Google). The test plans the pair with the real RoutePlanner and compares.
 using System.Collections.Generic;
@@ -29,7 +29,7 @@ namespace NavRunner.Tests
             public double[] to { get; set; }
             public string because { get; set; }
             public double lengthM { get; set; }
-            public double costS { get; set; }
+            public double? costS { get; set; }
             public List<GoldenMan> maneuvers { get; set; }
         }
         public sealed class GoldenMan
@@ -69,6 +69,8 @@ namespace NavRunner.Tests
             var st = planner.Plan(new Vector2((float)r.from[0], (float)r.from[1]), float.NaN, new Vector2((float)r.to[0], (float)r.to[1]), p);
             Assert.True(st == PlanStatus.Ok, $"{r.id} {r.label}: planned ({st})");
             Assert.Equal(r.lengthM, p.Length, doc.lengthTolM);
+            Assert.True(GoldenCost.Matches(r.costS ?? double.NaN, p.CostSeconds),
+                $"{r.id}: expected costS {r.costS:G} s, actual {p.CostSeconds:G} s, tolerance {GoldenCost.ToleranceSeconds:G} s");
             Assert.Equal(r.maneuvers.Count, p.ManCount);
             for (int k = 0; k < p.ManCount; k++)
             {

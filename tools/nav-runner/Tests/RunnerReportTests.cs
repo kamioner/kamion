@@ -79,6 +79,74 @@ namespace NavRunner.Tests
         }
 
         [Theory]
+        [InlineData(true, 0)]
+        [InlineData(false, 2)]
+        public void PlannerCostAloneCanFailTheRun(bool useRecordedCost, int exitCode)
+        {
+            var doc = Read(golden);
+            var expected = doc["routes"][0];
+            if (!useRecordedCost)
+                expected["costS"] = 9999d;
+            string input = Path.Combine(directory, "cost.json");
+            string output = Path.Combine(directory, "report.json");
+            File.WriteAllText(input, doc.ToJsonString());
+
+            Assert.Equal(exitCode, Program.Main(new[] { input, "--report", output }));
+
+            var report = Read(output);
+            var goldenResult = report["golden"];
+            Assert.Equal(doc["routes"].AsArray().Count, (int)goldenResult["planned"]);
+            Assert.Equal(useRecordedCost ? 0 : 1, (int)goldenResult["mismatches"]);
+            Assert.Null(goldenResult["error"]);
+            Assert.Equal(useRecordedCost, (bool)report["passed"]);
+            var route = goldenResult["routes"][0];
+            Assert.Equal((string)expected["id"], (string)route["id"]);
+            Assert.Equal("Ok", (string)route["planStatus"]);
+            Assert.Equal(useRecordedCost, (bool)route["matches"]);
+            Assert.True((bool)route["lengthMatches"]);
+            Assert.True((bool)route["maneuversMatch"]);
+            Assert.Equal(useRecordedCost, (bool)route["costMatches"]);
+            Assert.Equal((double)expected["costS"], (double)route["expectedCostSeconds"]);
+            Assert.Equal(1.1, (double)route["costToleranceSeconds"]);
+        }
+
+        [Fact]
+        public void PlannerCostToleranceIncludesTheBoundary()
+        {
+            Assert.True(GoldenCost.Matches(0, 1.1));
+            Assert.True(GoldenCost.Matches(1.1, 0));
+            Assert.False(GoldenCost.Matches(0, Math.BitIncrement(1.1)));
+            Assert.False(GoldenCost.Matches(Math.BitIncrement(1.1), 0));
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("null")]
+        [InlineData("\"156.6\"")]
+        [InlineData("-1")]
+        [InlineData("1e999")]
+        public void InvalidPlannerCostIsReportedAsGoldenError(string json)
+        {
+            var doc = Read(golden);
+            var firstRoute = doc["routes"][0].AsObject();
+            if (json == null)
+                firstRoute.Remove("costS");
+            else
+                firstRoute["costS"] = JsonNode.Parse(json);
+            string input = Path.Combine(directory, "invalid-cost.json");
+            string output = Path.Combine(directory, "report.json");
+            File.WriteAllText(input, doc.ToJsonString());
+
+            Assert.Equal(2, Program.Main(new[] { input, "--report", output }));
+
+            var report = Read(output);
+            Assert.False((bool)report["passed"]);
+            string error = (string)report["golden"]["error"];
+            Assert.Contains((string)firstRoute["id"], error);
+            Assert.Contains("costS", error);
+        }
+
+        [Theory]
         [InlineData(1, 0)]
         [InlineData(90, 2)]
         public void AngleOnlyMutationIsChecked(double offsetDeg, int expectedExitCode)
@@ -243,6 +311,7 @@ namespace NavRunner.Tests
             var doc = Read(golden);
             var routes = doc["routes"].AsArray();
             routes[0]["lengthM"] = -1;
+            routes[0]["costS"] = 9999;
             routes[^1]["lengthM"] = -1;
             string copy = Path.Combine(directory, "complete.json");
             string output = Path.Combine(directory, "report.json");
@@ -255,6 +324,7 @@ namespace NavRunner.Tests
             var report = Read(output);
             Assert.Equal(routes.Count, (int)report["golden"]["planned"]);
             Assert.Equal(0, (int)report["golden"]["mismatches"]);
+            Assert.True((bool)report["golden"]["routes"][0]["costMatches"]);
         }
 
         static JsonNode Read(string file) => JsonNode.Parse(File.ReadAllText(file));
