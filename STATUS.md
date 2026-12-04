@@ -2215,3 +2215,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Domyślny zasób, nazwa KRTG i jawny region kopii mają odrębne źródła w raporcie. Niezgodny wzorzec nie uruchamia planowania ani zapisu wzorców. Pierwsza seria .NET PASS 168/168.
 - Następny krok: dotnet run -c Release --project tools/nav-runner/Runner -- artifacts/codex-b301-s25/wzorzec-inny-region.json --report artifacts/codex-b301-s25/po-inny.json
+
+## codex-b301-s25 · odbiór offline
+
+- .NET 168/168 i GIS 77/77. Zgodny zasób i import 36/36, zły region 36/36 → 0/36, kod 0 → 2. SHA grafu C bez zmiany. Obejrzano obie plansze PNG.
+- Kafle do odświeżenia: 0. WYNIKI.md i dowody w artifacts/codex-b301-s25.
+- Następny krok dla lidera po publikacji #12: git show abf0d2afb
