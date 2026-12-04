@@ -168,6 +168,7 @@ namespace PhysicsRunner.Sim
     {
         /// <summary>"timeline", "circle", "speedhold", "lanechange" or "soak" (repeating drive cycle).</summary>
         public string type = "timeline";
+        /// <summary>Timeline driver inputs, or an optional timeline that takes over speedhold at its first key.</summary>
         public KeySpec[] keys = Array.Empty<KeySpec>();
         public double targetKmh;
         public double radius;

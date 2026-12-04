@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "downhill_7pct_air_recovery_control",
+  "description": "40 t, 7% descent (control), parked air recovery, then downhill service stop",
+  "spec": "docs/04 s6.6 / B-248",
+  "variants": [
+    "laden40"
+  ],
+  "ground": {
+    "gradePercent": -7,
+    "surface": "dry_asphalt"
+  },
+  "initial": {
+    "speedKmh": 40
+  },
+  "overrides": {
+    "enduranceBrakes": false
+  },
+  "duration": 372,
+  "driver": {
+    "type": "speedhold",
+    "targetKmh": 40,
+    "pumpPeriod": 0,
+    "keys": [
+      {
+        "t": 240,
+        "throttle": 0,
+        "brake": 1,
+        "steer": 0,
+        "parkingBrake": false,
+        "selector": "N"
+      },
+      {
+        "t": 246,
+        "throttle": 0,
+        "brake": 1,
+        "steer": 0,
+        "parkingBrake": true,
+        "selector": "N"
+      },
+      {
+        "t": 247,
+        "throttle": 0,
+        "brake": 0,
+        "steer": 0,
+        "parkingBrake": true,
+        "selector": "N"
+      },
+      {
+        "t": 347,
+        "throttle": 0,
+        "brake": 0,
+        "steer": 0,
+        "parkingBrake": false,
+        "selector": "N"
+      },
+      {
+        "t": 367,
+        "throttle": 0,
+        "brake": 1,
+        "steer": 0,
+        "parkingBrake": false,
+        "selector": "N"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "metric": "low_air_warning",
+      "status": "WORKING_VALUE",
+      "source": "smooth service brake control does not trigger the warning",
+      "max": 0
+    },
+    {
+      "metric": "max_service_demand",
+      "status": "WORKING_VALUE",
+      "source": "pedal released during recovery and rollout",
+      "max": 0,
+      "from": 247.5,
+      "to": 367
+    },
+    {
+      "metric": "max_speed_after_ms",
+      "status": "WORKING_VALUE",
+      "source": "parking brake holds both bodies during recovery",
+      "max": 0.05,
+      "from": 248,
+      "to": 347
+    },
+    {
+      "metric": "min_air_service_bar",
+      "status": "WORKING_VALUE",
+      "source": "both service circuits have recovered before the final stop",
+      "min": 9,
+      "from": 347,
+      "to": 367
+    },
+    {
+      "metric": "low_air_warning",
+      "status": "WORKING_VALUE",
+      "source": "warning stays clear through the final stop",
+      "max": 0,
+      "from": 347
+    },
+    {
+      "metric": "max_speed_kmh",
+      "status": "WORKING_VALUE",
+      "source": "comparable rolling entry speeds",
+      "min": 35,
+      "max": 45,
+      "from": 366.99,
+      "to": 367
+    },
+    {
+      "metric": "stop_distance_in_window_m",
+      "status": "WORKING_VALUE",
+      "source": "rolling service stop after recovery",
+      "min": 5,
+      "max": 25,
+      "from": 367
+    },
+    {
+      "metric": "max_speed_after_ms",
+      "status": "WORKING_VALUE",
+      "source": "both bodies remain stopped",
+      "max": 0.05,
+      "from": 371
+    },
+    {
+      "metric": "max_dv_step_ms",
+      "status": "WORKING_VALUE",
+      "source": "no solver explosion / impulse spikes (per-step velocity change of either body)",
+      "max": 0.35
+    },
+    {
+      "metric": "max_fifth_wheel_error_mm",
+      "status": "WORKING_VALUE",
+      "source": "kingpin constraint drift (custom fifth-wheel constraint)",
+      "max": 5
+    }
+  ]
+}

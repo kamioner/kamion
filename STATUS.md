@@ -2013,3 +2013,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport rundy 11 i przegląd HANDOVER, raportów oraz kodu potwierdzają brak cyklu odzysku i ponownego zatrzymania. Telemetria runnera ma już ciśnienia obu obwodów i flagę ostrzeżenia.
 - Następny krok. `dotnet run -c Release --project tools/physics-runner/Runner -- --only downhill_7pct_service_pumping --out artifacts/codex-b248-s25/before`.
+
+## codex-b248-s25 · próby parowane
+
+- Baza 1/1 i 6/6, minimum 5,3039 bar. Dodano dwie generowane próby o wspólnym przebiegu po zjeździe oraz kontrolę przejścia lampki i zatrzymania w zadanym oknie.
+- Następny krok. `dotnet test tools/physics-runner/Tests -c Release --filter FullyQualifiedName~ScenarioTests`.

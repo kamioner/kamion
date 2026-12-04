@@ -269,6 +269,24 @@ namespace PhysicsRunner.Sim
                     for (int i = i0; i <= i1; i++) if (s[i].LowAirWarning) return s[i].T;
                     return double.NaN;
                 }
+                case "time_low_air_warning_cleared":
+                {
+                    for (int i = Math.Max(1, i0); i <= i1; i++)
+                        if (s[i - 1].LowAirWarning && !s[i].LowAirWarning) return s[i].T;
+                    return double.NaN;
+                }
+                case "stop_distance_in_window_m":
+                {
+                    // Measure the first complete, uninterrupted moving stop whose pedal onset is in this window.
+                    for (int i = Math.Max(1, i0); i <= i1; i++)
+                    {
+                        if (s[i - 1].BrakeIn > 0.05 || s[i].BrakeIn <= 0.05 || Math.Abs(s[i - 1].SpeedFwd) < 0.05)
+                            continue;
+                        for (int j = i; j <= i1 && s[j].BrakeIn > 0.05; j++)
+                            if (Math.Abs(s[j].SpeedFwd) < 0.05) return (s[j].Pos - s[i - 1].Pos).Magnitude;
+                    }
+                    return double.NaN;
+                }
                 case "trailer_emergency": { for (int i = i0; i <= i1; i++) if (s[i].TrailerEmergency) return 1; return 0; }
                 case "brake_response_s":
                 {
