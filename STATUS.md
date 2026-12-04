@@ -2387,3 +2387,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`
 - Krok 2. Kontrola wymiarów działa przed odejmowaniem. CLI zgłasza kamerę i wymiary na stderr oraz zwraca kod 1. Poprawne pary w tej samej serii zachowują metryki. Regresja 1/1.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 3. Zaliczone 78/78 testów, w tym 77/77 GIS. Obejrzano planszę CLI przed i po oraz archiwalne ujęcia P11-094 clear i overcast. Skopiowano 12 plików dowodowych i zweryfikowano ich hashe. B-394 PASS offline. Kontrola Unity opisana w WYNIKI.md.
+- Następny krok dla lidera po publikacji #12. `git diff 0f936a396..codex-b394-s25`, potem uruchomienie procedury QA z raportu. Kafle do odświeżenia: brak.
