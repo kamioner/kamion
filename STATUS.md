@@ -2531,3 +2531,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r24-s25 — przegląd zakresu
 - Baza `07a0b01c6` zawiera scalenia B-414–B-416. Przejrzano reguły, backlog, HANDOVER i raporty rund 10–23. Do prób wybrano publikację i pomiary SBS oraz zakres czasu atrybucji PC.
 - Następny krok po zapisaniu prób: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-backlog-r24-s25/proby.py`.
+
+### codex-backlog-r24-s25 — próby rozstrzygające
+- Odtworzono trzy przypadki w trzech plikach. Odrzucony SBS nadpisał 1/3 plików publikacji, gradient zmienił się po edycji wykluczonych pikseli, a atrybucja z pustego okna zwróciła kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
