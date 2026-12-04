@@ -2114,3 +2114,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba CLI w PCM16 mono i stereo potwierdziła 4 błędy: cisza uzyskuje `below_gate`, a cisza i ton pod bramką dostają `delta_lu=-83` i `lufs_low`. Cztery mierzalne próby przeszły. `soundfile` dołączono z lokalnego katalogu pakietów, bez venv.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/audio/tests/test_clip_audit.py` po naprawie klasyfikacji.
+
+## codex-b289-s25 · poprawka audytu
+
+- `clip_audit` rozróżnia `silence` i `below_gate`, raportuje puste `lufs_i` i `delta_lu` w obu przypadkach oraz zachowuje klasyfikację klipów mierzalnych. Obejrzano PNG przed/po. Bank 398 klipów dał identyczne CSV, GIS 77/77.
+- Następny krok. `git diff --check f6acd79f1` po zakończeniu pełnej serii audio i porównać kopie dowodów przez `Get-FileHash`.
