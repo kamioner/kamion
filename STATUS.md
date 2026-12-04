@@ -2362,3 +2362,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - r16: odbiór offline zakończony. Obejrzano oba PNG. Raport WYNIKI.md i dowody w artifacts/codex-r16-merge-s25. Unity i player odłożone do odbioru lidera; 0 kafli do odświeżenia.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-r16-merge-s25`.
+
+## codex-b363-s25 — B-363
+
+- Audyt rundy 17, HANDOVER i kodu potwierdził otwartą regresję w `gate3_meta.py pick`. Kryterium obejmuje powód pominięcia i rozdzielenie High/dev.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gate3/test_gate3_meta.py` po dodaniu prób CLI.
