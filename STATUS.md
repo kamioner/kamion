@@ -2109,3 +2109,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0007 i 0232 oraz raport rundy 13 sprawdzone. B-288 jest otwarte. Pełny i skrócony render wybierają dziś `art-source/audio/generated`, a tryb skrócony może też nadpisać wspólne OGG.
 - Następny krok. `uv pip install --target artifacts/codex-b288-s25/deps soundfile==0.14.0 matplotlib==3.11.2`; następnie odtworzyć pełny i skrócony eksport w kopii pod `artifacts/codex-b288-s25/` przez `wgpy.cmd`.
+
+## codex-b288-s25 · reprodukcja przed zmianą
+
+- Synteza na odizolowanej kopii przez `wgpy.cmd`: po pełnym renderze i `--quick --no-previews` został próbny manifest o 133 wpisach obok 209 WAV. SHA-256 manifestu pełnego zmienił się z `40fa6841…` na `51d68dd4…`.
+- Następny krok. `git diff -- tools/audio/render_all.py docs/AUDIO_DESIGN.md` i zapis poprawki izolującej bank próbny. Zależności audio dla CPython 3.12 są w `artifacts/codex-b288-s25/deps312/`.
