@@ -6,13 +6,14 @@ Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKIN
   c*_*        max |dv| per physics step <= 0.35 m/s (no teleport / solver explosion, docs/04 s6.11), no NaN,
               speed hold after reaching the target: std <= 1.5 km/h, mean within +/-1.5 km/h of the target
   c50_solo_N  repeatability of time 0->30 km/h and 0->38 km/h over the three runs: max deviation from the mean <= 3 %
-              (gate 1 asks 0->80 km/h x3 +/-3 %; the lab autopilot only drives circles, so this is a PROXY - label it so)
+              (circle50 is a PROXY for the straight 0->80 km/h gate)
   c50_40t     max |articulation| in steady state, fifth wheel error max <= 5 mm (runner limit)
   s080_*      autopilot straight080 (ADR 0195): time 0->60 / 0->80 km/h from the throttle step, distance to 80, hold speed,
               stop distance 80->0 from the brake onset (first rising edge of brake_in), MFDD (UN R13 Annex 4, 0.8 v0..0.1 v0),
               max deceleration (0.1 s window), max |wheel slip| and wheel-lock time during the stop, lateral deviation in
               the stop; limits = the runner scenario tests/physics/scenarios/straight_0_80_0.json (same bands per preset)
   s080_solo_N repeatability of time 0->60 / 0->80 km/h over the three runs: max deviation from the mean <= 3 % (gate 1)
+              Both series require runs 1..3 with passing physics checks and finite, positive times for both metrics.
 Frame metrics (p50/p95/p99, PSS, temperature) are copied from metrics.json; physics cost per step from step_us.
 
 Usage: uv run --project tools/perf python scripts/gate12_telemetry.py artifacts/gate12/<ts>
@@ -29,6 +30,7 @@ import numpy as np
 DV_LIMIT = 0.35
 DRIFT_LIMIT = 0.01
 REPEAT_LIMIT = 0.03
+REPEAT_RUN_COUNT = 3
 SPEED_STD_LIMIT = 1.5
 FW_ERR_LIMIT = 5.0
 
@@ -244,6 +246,43 @@ def analyse_straight(name, d):
     return out
 
 
+def analyse_repeatability(device, prefix, metrics):
+    qualified = []
+    excluded = {}
+    for index in range(1, REPEAT_RUN_COUNT + 1):
+        name = f'{prefix}{index}'
+        if name not in device:
+            excluded[name] = 'missing run'
+            continue
+        physics = device[name].get('physics')
+        if physics is None:
+            excluded[name] = 'no telemetry'
+            continue
+        if not physics['pass']:
+            failed = ', '.join(check['metric'] for check in physics['checks'] if not check['pass'])
+            excluded[name] = f'physics FAIL ({failed})'
+            continue
+        missing_times = [key for key in metrics
+                         if physics.get(key) is None or not math.isfinite(physics[key]) or physics[key] <= 0]
+        if missing_times:
+            excluded[name] = f'missing or invalid time ({", ".join(missing_times)})'
+            continue
+        qualified.append(physics)
+
+    results = {}
+    for key in metrics:
+        values = [physics[key] for physics in qualified]
+        mean = max_dev = None
+        status = 'INCOMPLETE'
+        if not excluded:
+            mean = sum(values) / REPEAT_RUN_COUNT
+            max_dev = max(abs(value - mean) for value in values) / mean
+            status = 'PASS' if max_dev <= REPEAT_LIMIT else 'FAIL'
+        results[key] = {'values': values, 'mean': mean, 'max_dev': max_dev,
+                        'pass': status == 'PASS', 'status': status, 'excluded_runs': excluded}
+    return results
+
+
 def main(root):
     runs_file = os.path.join(root, 'gate12-runs.json')
     meta = json.load(open(runs_file, encoding='utf-8-sig')) if os.path.isfile(runs_file) else {}
@@ -266,26 +305,10 @@ def main(root):
                 r['telemetry_csv'] = csvs[-1]
                 r['physics'] = analyse_straight(name, d) if name.startswith('s080') else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0))
             dev[name] = r
-        rep = [dev[k]['physics'] for k in sorted(dev) if k.startswith('c50_solo_') and 'physics' in dev[k]]
-        if len(rep) >= 2:
-            res = {}
-            for key in ('t_0_30_s', 't_0_target95_s'):
-                vals = [p.get(key) for p in rep if p.get(key) is not None]
-                if len(vals) >= 2:
-                    mean = sum(vals) / len(vals)
-                    dev_max = max(abs(v - mean) for v in vals) / mean if mean else None
-                    res[key] = {'values': vals, 'mean': mean, 'max_dev': dev_max, 'pass': dev_max is not None and dev_max <= REPEAT_LIMIT}
-            dev['_repeatability_proxy'] = res
-        srep = [dev[k]['physics'] for k in sorted(dev) if k.startswith('s080_solo_') and 'physics' in dev[k]]
-        if len(srep) >= 2:
-            res = {}
-            for key in ('t_0_60_s', 't_0_80_s'):
-                vals = [p.get(key) for p in srep if p.get(key) is not None]
-                if len(vals) >= 2:
-                    mean = sum(vals) / len(vals)
-                    dev_max = max(abs(v - mean) for v in vals) / mean if mean else None
-                    res[key] = {'values': vals, 'mean': mean, 'max_dev': dev_max, 'pass': dev_max is not None and dev_max <= REPEAT_LIMIT}
-            dev['_repeatability_0_80'] = res
+        if any(name.startswith('c50_solo_') for name in dev):
+            dev['_repeatability_proxy'] = analyse_repeatability(dev, 'c50_solo_', ('t_0_30_s', 't_0_target95_s'))
+        if any(name.startswith('s080_solo_') for name in dev):
+            dev['_repeatability_0_80'] = analyse_repeatability(dev, 's080_solo_', ('t_0_60_s', 't_0_80_s'))
         summary['devices'][serial] = dev
     with open(os.path.join(root, 'gate12-summary.json'), 'w', encoding='utf-8') as f:
         json.dump(summary, f, indent=2)
@@ -304,18 +327,21 @@ def main(root):
                                                            'stop_lat_dev_m', 'max_dv_step_ms', 'fifth_wheel_err_mm_max') if isinstance(ph.get(k), (int, float)))
             lines.append(f"| {name} | {r.get('build')} | {fr.get('meanFps')} | {fr.get('p50Ms')}/{fr.get('p95Ms')}/{fr.get('p99Ms')} | {r.get('pssMb')} | {r.get('batteryTempC')} | "
                          f"{su.get('p50')}/{su.get('p99')} | {'PASS' if ph.get('pass') else ('FAIL ' + ','.join(fails) if ph else 'no telemetry')} | {note} |")
-        rp = dev.get('_repeatability_proxy')
-        if rp:
-            lines += ['', 'Repeatability PROXY (circle50 autopilot from rest, 3 runs; gate asks straight 0-80 x3):']
-            for k, v in rp.items():
-                dv = 'n/a' if v['max_dev'] is None else f"{100 * v['max_dev']:.2f} %"
-                lines.append(f"- {k}: {['%.2f' % x for x in v['values']]} mean {v['mean']:.2f} s, max dev {dv} -> {'PASS' if v['pass'] else 'FAIL'} (limit 3 %)")
-        rs = dev.get('_repeatability_0_80')
-        if rs:
-            lines += ['', 'Repeatability 0-60 / 0-80 km/h (autopilot straight080, solo, 3 runs; gate 1 limit +/-3 %):']
-            for k, v in rs.items():
-                dv = 'n/a' if v['max_dev'] is None else f"{100 * v['max_dev']:.2f} %"
-                lines.append(f"- {k}: {['%.2f' % x for x in v['values']]} mean {v['mean']:.2f} s, max dev {dv} -> {'PASS' if v['pass'] else 'FAIL'}")
+        for section, heading in (
+            ('_repeatability_proxy', 'Repeatability PROXY (circle50; gate asks straight 0-80 x3)'),
+            ('_repeatability_0_80', 'Repeatability 0-60 / 0-80 km/h (straight080, solo)'),
+        ):
+            if section not in dev:
+                continue
+            lines += ['', heading + f' ({REPEAT_RUN_COUNT} runs; limit {REPEAT_LIMIT:.0%})', '']
+            for key, result in dev[section].items():
+                values = ', '.join(f'{value:.2f}' for value in result['values']) or 'none'
+                if result['status'] == 'INCOMPLETE':
+                    excluded = ', '.join(f'{name}: {reason}' for name, reason in result['excluded_runs'].items())
+                    detail = f"{len(result['values'])}/{REPEAT_RUN_COUNT} valid runs ({excluded})"
+                else:
+                    detail = f"mean {result['mean']:.2f} s, max dev {result['max_dev']:.2%}"
+                lines.append(f"- {key}: [{values}] {detail} -> {result['status']}")
         lines.append('')
     with open(os.path.join(root, 'gate12-summary.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines))
