@@ -145,7 +145,7 @@ def test_p12_with_b20_not_p13():
     zał. 2 pkt 4.2.3), one continuous 0.50 m line; without the stop node the same approach keeps P-13."""
     stop = [{"kind": "highway=stop", "e": 0.0, "n": -12.0, "osm_node": 7}]
     juncs, buf, rep = _mark(_junction_net(), stop)
-    assert juncs[0].stop
+    assert list(juncs[0].priority.values()) == [("B-20", 7)]
     p12 = _parts(buf, "P-12")
     assert len(p12) == 1 and not _parts(buf, "P-13")
     v = p12[0].V
@@ -154,7 +154,7 @@ def test_p12_with_b20_not_p13():
     assert np.ptp(v[:, 0]) > 2.0                            # across the inbound lane(s)
     juncs, buf, _ = _mark(_junction_net(), [])
     triangles = _parts(buf, "P-13")
-    assert not juncs[0].stop and not _parts(buf, "P-12") and len(triangles) >= 2
+    assert not juncs[0].priority and not _parts(buf, "P-12") and len(triangles) >= 2
     spans = []
     for tri in triangles:
         x, y = tri.V[np.unique(tri.T), :2].T

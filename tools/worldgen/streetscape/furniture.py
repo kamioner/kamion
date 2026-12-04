@@ -42,6 +42,7 @@ from shapely.ops import substring
 from roads import standards as S
 from roads.network import BRIDGE, MAT_FLUSH_ROAD, MEDIAN_RURAL, RURAL, URBAN, side_params, side_extent
 from roads.geom import dp_keep
+from roads.junctions import RANK, approach_sign
 from roads.meshing import box, bridge_cap_w, bridge_style, grid_tris
 
 from . import facade_atlas as FA
@@ -57,9 +58,6 @@ SEATED_POLES = ("lamp_", "signal_mast", "signal_pole", "sign_post", "power_pole"
 LOW_SURFACE_PROPS = ("bench", "waste_bin")
 SEAT_R = 0.35                 # m, footing radius probed (WORKING_VALUE)
 SEAT_TOL = 0.30              # m, an explicit z this far below the local ground is raised to it (gate 3 tolerance)
-
-RANK = {"A": 0, "S": 1, "GP": 2, "G": 3, "Z": 4, "L": 5, "D": 6}
-
 
 def _h(key):
     return int(hashlib.sha1(key.encode()).hexdigest()[:8], 16)
@@ -1033,31 +1031,26 @@ def junction_signs(pl, net, juncs, ctx_points, report, codes):
         pl.pts.setdefault("sign", []).append((p[0], p[1]))
         return True
 
-    pts = {}
-    for q in ctx_points:
-        pts.setdefault(q["kind"], []).append(np.array([q["e"], q["n"]]))
     for j in juncs:
-        inb = [a for a in j.arms if a.inbound_dirn() >= 0 and not a.is_ring()]
+        inb = [(i, a) for i, a in enumerate(j.arms) if a.inbound_dirn() >= 0 and not a.is_ring()]
         if j.roundabout:
-            for a in inb:
+            for _, a in inb:
                 put(a, ["A-7", "C-12"], f"rule:roundabout:{j.id}")
             continue
         if j.signalized:
             continue
         ranks = [RANK[a.cls(net.sec_list)] for a in j.arms]
-        best = min(ranks)
-        ctr = j.center if j.center is not None else np.mean([net.nodes[n]["xy"] for n in j.nodes], axis=0)
-        stop = any(np.hypot(*(q - ctr)) < 25 for q in pts.get("highway=stop", []))
-        give = any(np.hypot(*(q - ctr)) < 25 for q in pts.get("highway=give_way", []))
-        for a in inb:
-            r = RANK[a.cls(net.sec_list)]
-            if r > best and a.cls(net.sec_list) in ("Z", "L", "G") or (r > best and (stop or give) and r < 6):
-                code = "B-20" if stop else "A-7"
-                if put(a, [code], f"rule:minor:{j.id}"):
-                    # ADR 0279 P1: built_up.advance_signs adds A-7 + T-1 / "Stop" 150-300 m before (v > 60 km/h)
-                    j.minor_signs = list(getattr(j, "minor_signs", None) or []) + [(j.arms.index(a), code)]
-            elif r == best and best <= RANK["Z"] and max(ranks) > best and max(ranks) < 6:
-                put(a, ["D-1"], f"rule:major:{j.id}")
+        j.minor_signs = []
+        for i, a in inb:
+            code = approach_sign(j, a, a.cls(net.sec_list), ranks)
+            if code == "D-1":
+                put(a, [code], f"rule:major:{j.id}")
+            elif code:
+                control = j.priority.get(a.key)
+                source = f"osm:node/{control[1]}" if control else f"rule:minor:{j.id}"
+                if put(a, [code], source):
+                    # ADR 0279 P1: built_up.advance_signs uses the control actually placed on the arm.
+                    j.minor_signs.append((i, code))
     report["junction_signs"] = cnt
 
 

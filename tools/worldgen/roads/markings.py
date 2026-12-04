@@ -22,11 +22,11 @@ from shapely.geometry import Polygon, box
 from . import standards as S
 from .network import lane_w_of
 from .geom import ear_clip, polygon_area
+from .junctions import RANK, approach_sign
 from .meshing import MeshBuf
 
 MARKED = {"motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary",
           "secondary_link", "tertiary", "tertiary_link"}
-RANK = {"A": 0, "S": 1, "GP": 2, "G": 3, "Z": 4, "L": 5, "D": 6}
 
 
 # Paint wear data (TEXCOORD_1 of marking_white, Kamion/World PBR _DECAL_PAINT, review r6 W-H6):
@@ -805,17 +805,16 @@ def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
 
     # ---- transverse lines at junction approaches
     for j in juncs:
-        maxrank = min(RANK[a.cls(secs)] for a in j.arms)
+        ranks = [RANK[a.cls(secs)] for a in j.arms]
         for i, a in enumerate(j.arms):
             c = a.chain
             if c.meta.get("absorbed") or a.is_ring():
                 continue
             inb = a.inbound_dirn()
             sec = c.section(a.s(1.0), secs)
-            if sec.highway == "service" and not j.signalized:
+            if sec.highway == "service" and not j.signalized and a.key not in j.priority:
                 continue
-            rank = RANK[sec.cls]
-            kind = approach_line_kind(j, rank, maxrank, sec.cls)
+            kind = approach_line_kind(j, a, sec.cls, ranks)
             if kind is None or inb == -1:
                 continue
             if id(j) in cr_juncs:
@@ -1146,18 +1145,17 @@ def strip_cross(buf, c, s_mid, depth, lat0, lat1, kind="P-14"):
             UV1=uv1)
 
 
-def approach_line_kind(j, rank, maxrank, cls):
-    """Transverse line of one inbound junction approach (None = no line):
-    P-14 signalised; P-13 roundabout entry; P-12 where streetscape.furniture.junction_signs puts B-20 (j.stop and the
-    approach ranks below the best arm - same test) - ADR 0279 P1, zał. 1 pkt 3.2.21 / zał. 2 pkt 4.2.3: P-12 with
-    B-20 (was P-13); P-13 at give-way junctions and on minor approaches to G / GP / S / A roads."""
+def approach_line_kind(j, arm, cls, ranks):
+    """ADR 0279 P1: use the same local B-20/A-7 decision as junction furniture."""
     if j.signalized:
         return "P-14"
     if j.roundabout:
         return "P-13"
-    if getattr(j, "stop", False) and rank > maxrank and (cls in ("Z", "L", "G") or rank < RANK["D"]):
+    code = approach_sign(j, arm, cls, ranks)
+    if code == "B-20":
         return "P-12"
-    if j.give_way or (rank > maxrank and maxrank <= RANK["G"]):
+    best = min(ranks)
+    if arm.key in j.priority or best < RANK[cls] and best <= RANK["G"]:
         return "P-13"
     return None
 

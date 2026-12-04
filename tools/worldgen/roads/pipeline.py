@@ -80,9 +80,17 @@ def effective_graph(region_id: str, graph: dict | None = None, applied: list | N
     return CS.apply(graph, load_overrides(region_id), [] if applied is None else applied, [] if stale is None else stale)
 
 
-def ctx_local(ctx, origin):
+def ctx_local(ctx, origin, streetscape=None):
     ox, oy = origin
     pts = [dict(p, e=p["x"] - ox, n=p["y"] - oy) for p in ctx["points"]]
+    if streetscape is not None:
+        # Older osm_context snapshots carry positions but omit the direction stored in streetscape_sources.
+        mapped = {nd["osm_node"]: nd["tags"] for nd in streetscape["osm"]["nodes"]
+                  if nd["tags"].get("highway") in ("stop", "give_way")}
+        for p in pts:
+            tags = mapped.get(p["osm_node"])
+            if tags and p["kind"] == f"highway={tags['highway']}" and "direction" in tags:
+                p["direction"] = tags["direction"]
     from shapely.geometry import LineString
     foot = [LineString(np.array(f["geometry"]) - np.array([ox, oy])) for f in ctx["footways"]]
     return pts, foot
@@ -143,13 +151,13 @@ def build(region_id: str, built_up: bool = True, hf: P.Heightfield | None = None
                 net.overrides_applied.append({"id": o["id"], "targets": [f"w{w}" for w in hit]})
             else:
                 net.overrides_stale.append(o["id"])
-    pts, foot = ctx_local(ctx, origin)
     # walkways that make a road "urban" (kerbed): OSM footway/cycleway + BDOT10k paved paths (not forest paths); paved
     # yards (BDOT10k plac, parking, authored paved_area) flatten the kerb of a service road. One definition with the
     # nominal seam sides (seams-side-s24) and qa.seams: roads.seam_taper.side_inputs
     from shapely.geometry import LineString
     ss = rdir / "generated" / "streetscape_sources.json"
     src = json.loads(ss.read_text(encoding="utf-8")) if ss.exists() else None
+    pts, _ = ctx_local(ctx, origin, src)
     foot, walk, yards = ST.side_inputs(ctx, src, overrides, origin)
     # ADR 0188: cycle tracks (OSM) planned once on the network; markings (P-11 + red crossing), the kerb drops of
     # build_world and the streetscape stage (surfaces, paint) all read net.cycle_items

@@ -2018,3 +2018,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Czterowlotowa próba offline ujawniła B-20/P-12 na obu bocznych wlotach mimo odrębnych danych STOP i give_way. Zapisano JSON i PNG.
 - Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_priority_b239.py tests/gis/test_signs_a7_0279.py tests/gis/test_signs_p1_0279.py`.
+
+## codex-b239-s25 · kontrola per wlot
+
+- Po poprawce B-20/P-12 na południu, A-7/P-13 na północy, D-1 na osi wschód–zachód. Cztery próby B-239 zaliczone. Obejrzano oba PNG z rzeczywistych poligonów linii i pozycji słupków.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/codex-b239-s25/audyt.py`.
