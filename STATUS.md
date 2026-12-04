@@ -2608,3 +2608,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Brak próbki zapisuje się jako null, a zapis JSON odrzuca wartości niefinitywne. Odbiór CLI i powiązane testy: 25/25 zaliczonych, w tym progi 400/401 pikseli i próg pokrycia 2%.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline zakończony: 77/77 bramek GIS i 25/25 testów narzędziowych. W mieszanej próbie niedozwolone tokeny 1 → 0. Obejrzano trzy plansze, w tym archiwalne High clear i High overcast. Potwierdzono sumy 16 kopii i 12 odsyłaczy raportu. Odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b427-s25/WYNIKI.md' -Encoding utf8`.
