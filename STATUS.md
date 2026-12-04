@@ -2752,3 +2752,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline: 183/183 GIS, PC i oznakowanie oraz 5/5 audyt głosu w osobnym procesie. Obejrzano cztery PNG. WYNIKI.md zawiera B-443–B-445, TOP-20, wiersz ODBIOR-12 i procedurę Unity dla lidera.
 - Następny krok: `Copy-Item -Path 'artifacts/codex-backlog-r32-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r32-s25' -Recurse -Force` i porównać SHA-256 oraz odsyłacze.
+
+- Opublikowano WYNIKI.md z B-443–B-445 oraz dowody. Zgodność 43/43 plików po SHA-256 i 25/25 odsyłaczy. Świeże kadry #12 UNVERIFIED. Unity, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r32-s25/WYNIKI.md'` i zlecić B-443, B-444, B-445 według kryteriów.
