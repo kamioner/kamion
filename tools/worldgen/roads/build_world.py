@@ -1312,6 +1312,9 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         _zc = RL.grid_sampler(zc, w.hf)
         _rz = RL.grid_sampler(road_z, w.hf, fallback=_zc)
         w.rail.build(w.buf, _ground, _rz, log)
+        if w.rail.pedestrian_overrides:
+            from streetscape import rail_pedestrian as RPed
+            RPed.emit(w.buf, w.rail, _zc)
         log("rail bed QA", w.rail.bed_qa(_zc, _ground, _rz))
     _src_tally([p for p in w.buf.parts if not _is_verge(p)], half)
     mixed_sidewalks = st["report"]["pavements"].get("mixed_sidewalks", False)
@@ -1527,6 +1530,8 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
         manifest["rail"] = {"triangles": w.rail.report["triangles"], "track_km": w.rail.report["track_km"],
                             "crossings": len(w.rail.crossings), "markers": "generated/rail.json",
                             "conform": w.rail.report.get("conform"), "bed_qa": w.rail.report.get("bed_qa")}
+        if w.rail.pedestrian_overrides:
+            manifest["rail"]["pedestrian_crossings"] = len(w.rail.report.get("pedestrian_crossings", []))
         write_json(gen / "rail.json", w.rail.out_json(region_id))
     write_json(gen / "world_manifest.json", manifest)
     qa = qa_report(w, mk_report, mask)

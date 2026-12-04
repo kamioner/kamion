@@ -11,7 +11,7 @@ Sources (rail_sources.json, small, committed; OSM ODbL):
         railway=disused|abandoned|construction|proposed|razed|narrow_gauge|light_rail|tram and railway=rail with
         disused=yes / abandoned=yes are recorded in `skipped` with the reason, never meshed (ADR 0217 p. 2).
   nodes railway=level_crossing (+ crossing:barrier / crossing:light / crossing:bell / crossing:saltire / supervision);
-        railway=crossing (pedestrian / cycle crossing over the track) recorded but not built (no footway mesh).
+        railway=crossing recorded separately; rendered only with a rail_pedestrian_crossing override (B-272).
 
 Numbers. Every dimension below is either cited or WORKING_VALUE (CLAUDE.md rule 3); see ADR 0217 for the sources.
 Frame: local E, N, U metres (ADR 0003); the rail profile follows a smoothed ground, pinned to the road surface at
@@ -585,6 +585,7 @@ class Plan:
         self.origin = np.asarray(origin, float)
         self.tile_local = tile_local
         self.overrides = [dict(o) for o in (overrides or ()) if o.get("kind") == OVERRIDE_KIND]
+        self.pedestrian_overrides = [o for o in (overrides or ()) if o.get("kind") == "rail_pedestrian_crossing"]
         self.ground_grid = None      # smoothed ground the profile stands on (set by conform(); build_world samples it)
         self._conform_mask = None
         self.road_poly = road_poly if road_poly is not None else shapely.Polygon()
@@ -613,7 +614,10 @@ class Plan:
                 self.tracks.append(t)
                 self.report["tracks"].append({"src": t.id, "length_m": round(t.line.length, 1), **at})
         self.nodes = []
+        self.pedestrian_nodes = []
         for nd in osm.get("nodes", []):
+            if nd.get("tags", {}).get("railway") == "crossing":
+                self.pedestrian_nodes.append(nd)
             keep, why, at = classify_node(nd.get("tags", {}))
             sid = f"osm:node/{nd['osm_node']}"
             if not keep:
