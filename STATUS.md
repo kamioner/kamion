@@ -2099,3 +2099,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Skrypt audytu eksportuje stałe pozycje kamer do obu przykładów z każdego kafla, zgodne z wejściem `visual-qa.ps1 -Gate3`. Współrzędne są z siatki, odsunięcia kamer to WORKING_VALUE. Plik dla C sprawdzony przez odczyt JSON.
 - Następny krok po pomiarze. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/qa/crossing_access_b271.py artifacts/codex-b271-s25 --render-only bialystok-dojlidy`
+
+## codex-b271-s25 · przekazanie
+
+- Zmierzono 62 zebry OSM w C i 61 w Dojlidach. Próg ≥10 cm po obu przebiegach planu pozostał na co najmniej jednej stronie 18 zebr w C i 36 w Dojlidach po zastosowaniu obniżeń. Obejrzano cztery PNG. Pytest przez wgpy.cmd: 126 zaliczonych, wszystkie wymagane zestawy budżetowe zielone.
+- Dla lidera po publikacji #12. `git log --first-parent --oneline 18edbd96a..codex-b271-s25`. Raport, pomiary, kamery i komendy odbioru w `artifacts/codex-b271-s25/WYNIKI.md`. Odświeżenie kafli potrzebne dopiero dla poprawki geometrii: `bialystok-industrial-c`, `bialystok-dojlidy`.
