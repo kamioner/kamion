@@ -2215,3 +2215,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównanie dopuszcza ogon do 9/49 wierszy przy 10/2 Hz. Pierwszy pełny interwał nadmiaru oraz 100 końcowych wierszy z uszkodzoną prędkością dają 0/17 zaliczonych kolumn. Diagnostyka podaje liczby próbek i wierszy.
 - Następny krok: dotnet test tools/physics-runner/PhysicsRunner.sln -c Release oraz odczyt logu bramek GIS.
+
+## codex-b297-s25 · przekazanie
+
+- .NET 398/398 (9 dotychczasowych wzorców i 2 nowe przypadki parametryczne), GIS 77/77. Obejrzano oba PNG offline. Kafle do odświeżenia: 0. Dowody i propozycja wpisu w artifacts/codex-b297-s25/WYNIKI.md.
+- Następny krok dla lidera po publikacji #12: git log --oneline 027bf9722..codex-b297-s25.
