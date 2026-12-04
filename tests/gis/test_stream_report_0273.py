@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
+
+import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location("stream_report", REPO / "scripts" / "stream-report.py")
@@ -53,3 +56,48 @@ def test_gate_flags_reset_late_tile_spikes_and_memory(tmp_path):
 
 def test_gate_off_when_streaming_was_not_on():
     assert sr.gate(sr.parse_log("[STREAM] off: no neighbour tile scene"), None, None, 12, None)[0].startswith("streaming was not on")
+
+
+@pytest.fixture
+def timely_log(tmp_path):
+    log = tmp_path / "stream.log"
+    log.write_text("\n".join(LOG.splitlines()[:4]), encoding="utf-8")
+    return log
+
+
+@pytest.mark.parametrize("options", [("--frames",), ("--memory",), ("--frames", "--memory")])
+def test_gate_names_explicit_unreadable_inputs(timely_log, tmp_path, capsys, options):
+    args = ["--log", str(timely_log), "--json", "--gate"]
+    requested = [(option, tmp_path / f"absent-{option[2:]}.csv") for option in options]
+    for option, path in requested:
+        args.extend([option, str(path)])
+    if len(options) == 2:
+        args.extend(["--memory-limit-mb", "100"])
+
+    assert sr.main(args) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["frames"] is None and report["memory"] is None
+    assert len(report["gate_failures"]) == len(requested)
+    for (option, path), failure in zip(requested, report["gate_failures"]):
+        assert option in failure and str(path) in failure
+
+
+@pytest.mark.parametrize("contents", [None, "working_set_mb\n", "working_set_mb\nunavailable\n"])
+def test_gate_requires_working_set_samples_with_limit(timely_log, tmp_path, capsys, contents):
+    args = ["--log", str(timely_log), "--json", "--gate", "--memory-limit-mb", "100"]
+    path = tmp_path / "mem.csv"
+    if contents is not None:
+        path.write_text(contents, encoding="utf-8")
+        args.extend(["--memory", str(path)])
+
+    assert sr.main(args) == 1
+    [failure] = json.loads(capsys.readouterr().out)["gate_failures"]
+    assert "--memory-limit-mb" in failure and "--memory" in failure
+    if contents is not None:
+        assert str(path) in failure
+
+
+def test_log_only_keeps_diagnostic_output(timely_log, capsys):
+    assert sr.main(["--log", str(timely_log)]) == 0
+    output = capsys.readouterr().out
+    assert "STREAM  on:" in output and "ready 1" in output and "GATE    PASS" in output
