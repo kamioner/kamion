@@ -16,6 +16,7 @@ Without either gate, the report is diagnostic and exits 0 after checking the inp
 A memory limit requires --memory with working-set samples.
 A frame CSV must contain at least one finite, positive frame time. Invalid rows are counted separately.
 CSV parser errors invalidate the supplied trace and report the physical line reached by the parser.
+Records with a different field count from the header invalidate the trace and report the starting line.
 Repeated metric headers are invalid, including headers that differ only in surrounding whitespace.
 A session starts at each "[STREAM] on:" or "[STREAM] off:" attempt and ends before the next marker or at EOF.
 Select by 1-based position in the log. Multiple attempts require --session (exit 2 without it).
@@ -109,19 +110,29 @@ def parse_log(text: str, session: int | None = None) -> dict:
     return r
 
 
-def read_metric_rows(path: Path, *columns: str) -> Iterator[dict[str, str | None]]:
+def read_metric_rows(path: Path, *columns: str) -> Iterator[dict[str, str]]:
     with path.open(newline="", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f, strict=True)
+        reader = csv.reader(f, strict=True)
         try:
-            headers = [header.strip() for header in reader.fieldnames or []]
-            duplicates = [column for column in columns if headers.count(column) > 1]
+            headers = next(reader, [])
+            stripped_headers = [header.strip() for header in headers]
+            duplicates = [column for column in columns if stripped_headers.count(column) > 1]
             if not duplicates:
-                yield from reader
-                return
+                expected_width = len(headers)
+                start_line = reader.line_num + 1
+                for fields in reader:
+                    if fields:
+                        if len(fields) != expected_width:
+                            break
+                        yield dict(zip(headers, fields))
+                    start_line = reader.line_num + 1
+                else:
+                    return
         except csv.Error as exc:
-            # DictReader updates its line_num only after a successful read.
-            raise csv.Error(f"CSV syntax error at line {reader.reader.line_num}: {exc}") from exc
-        raise csv.Error(f"duplicate CSV column(s): {', '.join(duplicates)}")
+            raise csv.Error(f"CSV syntax error at line {reader.line_num}: {exc}") from exc
+        if duplicates:
+            raise csv.Error(f"duplicate CSV column(s): {', '.join(duplicates)}")
+        raise csv.Error(f"CSV width mismatch at line {start_line}: expected {expected_width} fields, got {len(fields)}")
 
 
 def parse_frames(path: Path, threshold_ms: float) -> dict:

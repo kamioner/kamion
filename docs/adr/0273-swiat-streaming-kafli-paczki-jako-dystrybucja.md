@@ -80,6 +80,8 @@ spinane przez punkty wejścia).
    `frame_ms` lub `working_set_mb`. Raport nadal podaje statystyki poprawnych próbek i liczbę odrzuconych.
    Błąd składni wykryty podczas ścisłego odczytu CSV unieważnia cały ślad (B-496).
    Raport wskazuje plik oraz fizyczną linię, do której dotarł parser.
+   Rozbieżność liczby pól rekordu i nagłówka unieważnia cały ślad klatek lub pamięci (B-502).
+   Raport podaje plik, fizyczną linię początku rekordu oraz oczekiwaną i odczytaną liczbę pól.
    W pełnej bramce lider może wskazać sceny ładowane na trasie, powtarzając `--expect-ready-scene World_<id>_High_Tile`
    (B-479). Każda wskazana scena wymaga wpisu `[STREAM] ready` z odległością pojazdu większą od 0 m w wybranej sesji.
    Braki są wypisywane z nazwami scen w raporcie tekstowym i tablicy JSON `gate_failures`. Filtr zamknięć szwów

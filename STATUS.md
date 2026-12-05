@@ -3240,3 +3240,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda przed/po: duplikat i różnica liter 0/0 → 1/1, obie poprawne kontrole 0/0. Obejrzano dwa PNG. Lokalny odczyt 81 manifestów (5184 ID) wykazał 0 kolizji. Opublikowano WYNIKI.md i dowody, zgodne SHA-256 11 plików. Unity i przypięte produkty #12 pozostają UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b498-s25/WYNIKI.md' -Encoding utf8`, potem `& $wg -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport` na przypiętych produktach.
+
+## codex-b502-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, ADR 0273 i raport rundy 55. Na bazie `3de3b93af` oba strumienie używają `DictReader` bez kontroli szerokości. HANDOVER i raporty nie wykazują wdrożenia B-502.
+- Następny krok: dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py -k csv_record_width`.
+
+- Krok 2. Cztery regresje na starej wersji kończą się oczekiwanym niepowodzeniem. Pełna bramka zwracała 0 dla nadmiarowych i brakujących pól w obu wejściach.
+- Następny krok: wdrożyć sprawdzanie szerokości w `read_metric_rows`, potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py`.
+
+- Krok 3. Wspólny czytnik odrzuca złą szerokość przed przypisaniem wartości do nagłówków. Rozbieżność wskazuje fizyczną linię początku rekordu. Testy parsera i bramek: 88 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
+
+- Krok 4. Budżety GIS 77 zaliczonych, perf 111, audio 280 z jednym ostrzeżeniem SciPy. Sonda na tym samym zestawie danych zwróciła dla czterech wadliwych wejść 0 → 1. Obejrzano PNG przed/po i archiwalną parę High.
+- Następny krok: `Copy-Item -Path 'artifacts/codex-b502-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b502-s25' -Recurse -Force`, następnie porównać kopie SHA-256.
+
+- Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-502 i dowodami. Zweryfikowano SHA-256 47 plików oraz 16 odnośników. Kafle do odświeżenia: 0. Przejazd playera #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b502-s25/WYNIKI.md' -Encoding utf8` i wykonać kontrolę na playerze według komendy w raporcie.

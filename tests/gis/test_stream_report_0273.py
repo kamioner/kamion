@@ -158,7 +158,7 @@ def test_full_gate_requires_memory_evidence_and_limit(timely_log, tmp_path, caps
     assert any("--memory with working_set_mb" in failure for failure in report["gate_failures"])
 
 
-@pytest.mark.parametrize("bad_row", ["1,NaN\n", "1\n"])
+@pytest.mark.parametrize("bad_row", ["1,NaN\n", "1,\n"])
 @pytest.mark.parametrize("option", ["frames", "memory"])
 def test_full_gate_rejects_mixed_required_samples(timely_log, tmp_path, capsys, option, bad_row):
     frames = tmp_path / "frametimes.csv"
@@ -199,6 +199,42 @@ def test_full_gate_keeps_invalid_private_memory_diagnostic(timely_log, tmp_path,
     report = json.loads(capsys.readouterr().out)
     assert report["gate_failures"] == []
     assert report["memory"]["rejected_private_samples"] == 1
+
+
+@pytest.mark.parametrize(("option", "malformed_row", "expected_width", "actual_width"), [
+    ("frames", "2,0.033,16.667,40,0,0,0,0,", 8, 9),
+    ("frames", "2,0.033,16.667,0,0,0,0", 8, 7),
+    ("memory", "2,5000,6500,6000", 3, 4),
+    ("memory", '"2\n",5000', 3, 2),
+])
+def test_full_gate_checks_csv_record_width(
+        timely_log, tmp_path, capsys, option, malformed_row, expected_width, actual_width):
+    frames = tmp_path / "frametimes.csv"
+    memory = tmp_path / "memory.csv"
+    frame_prefix = ('frame,t_s,frame_ms,gpu_ms,gc_bytes,draws,tris,ab\n'
+                    '1,0.016,16.667,0,0,0,0,"quoted, field\nsecond line"\n\n')
+    memory_prefix = 't_s,working_set_mb,private_mb\n"1\n",5000,\n\n'
+    frames.write_text(frame_prefix + "2,0.033,16.667,0,0,0,0,\n" + "3,0.05,40,0,0,0,0,\n" * 12,
+                      encoding="utf-8-sig")
+    memory.write_text(memory_prefix + "2,5000,\n", encoding="utf-8-sig")
+    args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "6144", "--full-gate", "--json"]
+
+    assert sr.main(args) == 0
+    valid = json.loads(capsys.readouterr().out)
+    assert valid["frames"]["over_threshold"] == 12
+    assert valid["memory"]["peak_private_mb"] is None
+
+    path, prefix = (frames, frame_prefix) if option == "frames" else (memory, memory_prefix)
+    suffix = "3,0.05,40,0,0,0,0,\n" * 12 if option == "frames" else ""
+    path.write_text(prefix + malformed_row + "\n" + suffix, encoding="utf-8-sig")
+    assert sr.main(args) == 1
+    invalid = json.loads(capsys.readouterr().out)
+    assert invalid[option] is None
+    assert invalid["gate_failures"] == [
+        f"cannot read --{option} {path}: CSV width mismatch at line 5: "
+        f"expected {expected_width} fields, got {actual_width}"
+    ]
 
 
 @pytest.mark.parametrize(("option", "column", "prefix", "values"), [
@@ -430,7 +466,7 @@ def test_log_without_markers_is_diagnostic_only():
         ("0,200,150\n1,NaN,NaN\n", 1, 1, 1, 200, 150, 1, "peak working set 200 MB"),
         ("", 0, 0, 0, None, None, 1, "no valid working_set_mb samples"),
         ("0,-1,-2\n", 0, 1, 1, None, None, 1, "no valid working_set_mb samples"),
-        ("0,bad,60\n1\n", 0, 2, 0, None, 60, 1, "no valid working_set_mb samples"),
+        ("0,bad,60\n1,,\n", 0, 2, 0, None, 60, 1, "no valid working_set_mb samples"),
         ("0,200,150\n", 1, 0, 0, 200, 150, 1, "peak working set 200 MB"),
         ("0,inf,-inf\n1,80,bad\n2,0,\n", 2, 1, 2, 80, None, 0, None),
         ("0,100,\n", 1, 0, 0, 100, None, 0, None),
@@ -520,7 +556,7 @@ def test_non_finite_memory_limit_is_invalid(timely_log, tmp_path, capsys, limit_
     ("1,16\n2,NaN\n3,invalid\n4,-1\n", 1, 3, 0),
     ("1,NaN\n2,invalid\n3,-1\n", 0, 3, 1),
     ("", 0, 0, 1),
-    ("1,Inf\n2,-Inf\n3,0\n4,\n5\n", 0, 5, 1),
+    ('1,Inf\n2,-Inf\n3,0\n4,\n5,""\n', 0, 5, 1),
     ("1,16\n", 1, 0, 0),
 ])
 def test_frame_sample_gate_and_json(tmp_path, capsys, rows, valid, rejected, exit_code):
