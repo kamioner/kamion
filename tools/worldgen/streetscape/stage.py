@@ -396,10 +396,12 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     lin = FU.Lin(w.buf, zsurf)
     # authored fences of hero buildings replace the generic panel fence of the same OSM way (ADR 0070 r3)
     mg_kits = MG.plan(overrides)                 # ADR 0189: brick gate kits; the rule fence is cut at their walls
+    decks = [p for p in w.buf.parts if p.layer == "bridge" and p.mat.startswith("road_")]
+    cutting_carriageway = (FU.SurfaceTop([p for p in road_parts if p.mat.startswith("road_")] + decks,
+                                       layers=("road", "bridge")) if wall_ids else None)
     FU.fences(lin, src, origin, shapely.union_all([roads_poly] + HBD.fence_cut(heroes) + MG.fence_cut(mg_kits)), frep,
-              styles=FU.fence_styles(overrides), net=w.net,
-              decks=[p for p in w.buf.parts if p.layer == "bridge" and p.mat.startswith("road_")],
-              cutting_walls=wall_ids, bank=bank, overrides=overrides)
+              styles=FU.fence_styles(overrides), net=w.net, decks=decks, cutting_walls=wall_ids,
+              bank=bank, overrides=overrides, cutting_ground=zground, cutting_carriageway=cutting_carriageway)
     CS.fences(lin, sites, roads_poly, rep)          # ADR 0214: temporary site fence facing the road
     def znat(e, n):                              # natural ground (NMT, decks removed): embankment height
         return PV.bilinear(hf.z, hf, np.asarray(e, float), np.asarray(n, float))

@@ -12,6 +12,7 @@ GRADE_PER_AXIS = 0.5
 GRADE_REACH_M = 24
 # The 2 m near terrain can triangulate across a wall from either diagonal.
 WALL_BERM_M = 2 * np.sqrt(2)
+CROSSING_DROP_M = 0.5  # WORKING_VALUE: separate levels from ordinary asphalt sampling differences
 
 
 def lower_envelope(z):
@@ -84,8 +85,11 @@ def grade_wall_toes(z, hf, parts, protected, surface, *, carriage_floor=None, pa
             # Upper pavement/deck nodes can be above the toe on the same side
             # of the wall as the lower road. Keep them outside the berm; the
             # coping and the rooted wall face cover the transition inside it.
-            lower_crossing = road & (floor < z[sub] - 0.5)
-            keep = keep | (paving[sub] & ~berm & ~lower_crossing)
+            lower_crossing = road & (floor < z[sub] - CROSSING_DROP_M)
+            side = np.sum((xy - P[k.ravel()]) * nrm[k.ravel()], axis=1).reshape(ht.shape)
+            low_side = ndimage.gaussian_filter1d(b - a, 2.0, mode="nearest")[k]
+            behind = side * low_side < 0
+            keep = keep | ((paving[sub] | behind) & ~berm & ~lower_crossing)
         target = np.minimum(ht, lower_envelope(np.minimum(z[sub], seed)))
         # Taper the ends so the transition at a wall run or a protected crossing
         # joins the existing cutting farther away.

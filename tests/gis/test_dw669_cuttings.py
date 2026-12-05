@@ -109,3 +109,19 @@ def test_cutting_wall_outward_winding_and_metre_uvs():
     assert collision.layer == "collision"
     for part in buf.parts:
         assert np.all(np.linalg.norm(_normals(part), axis=1) > 2e-6)
+
+
+def test_cutting_wall_supports_upper_lane_from_below_without_rail_in_lane():
+    buf = MeshBuf()
+    xy = np.array([[0, -0.5], [6, -0.5], [6, 0.5], [0, 0.5]])
+    z = 126.0 + 0.1 * xy[:, 0]
+    buf.add("road", "road_asphalt", np.column_stack([xy, z]), xy, np.array([[0, 1, 2], [0, 2, 3]]))
+    roadway = furniture.SurfaceTop(buf.parts)
+    lin = furniture.Lin(buf, lambda e, n: np.full_like(e, 120.0))
+    p = np.column_stack([np.linspace(0.5, 5.5, 6), np.zeros(6)])
+    furniture.cutting_wall(lin, p, "test:under-upper-road", lambda e, n: np.full_like(e, 126.0), roadway)
+    assert {part.mat for part in buf.parts[1:]} == {"retaining_wall", "collision_fence"}
+    for part in buf.parts[1:]:
+        assert np.min(part.V[:, 2]) >= 119.6
+        assert np.max(part.V[:, 2]) > 125.5
+        assert np.all(part.V[:, 2] <= 126.0 + 0.1 * part.V[:, 0] - furniture.LANE_FLOOR_M + 1e-8)

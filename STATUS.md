@@ -3010,3 +3010,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. GLB współdzielonego cache zawiera skoki 5,808/6,445/7,858 m w trzech oknach pomiaru. Sonda generatora Wiaduktu wykazała nakładanie jezdni dolnej i górnych płyt `j:n2374659946` oraz `j:n2374659926`. Generator ogranicza teren w komórkach asfaltu do dolnego poziomu i pozwala niwelować ławę przy mapowanym murze. Testy celowane 4/4.
 - Następny krok: `pwsh -File artifacts/codex-slope-w669-s25/regenerate.ps1`. Zapis GLB i manifestów do prywatnego katalogu dowodów.
+
+- Krok 3. Sonda przekroju na bazowym GLB usunęła 142/350 oraz 205/820 próbek gruntu powyżej osi asfaltu o ponad 0,15 m. Obejrzano PNG przekrojów. Strefa za murem zachowuje podparcie górnego terenu. Dodano geometryczny warunek podparcia muru i bezpiecznego końca poręczy pod nakładającym się asfaltem. Testy celowane 5/5, szerszy przebieg przed domknięciem muru 121/121.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 artifacts/codex-slope-w669-s25/profiles.py` po wyjściu obu regeneracji. Potem `pwsh -File artifacts/codex-slope-w669-s25/vqa.ps1`.

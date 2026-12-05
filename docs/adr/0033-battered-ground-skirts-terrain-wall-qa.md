@@ -117,3 +117,24 @@ Ruralny zjazd przez pobocze kontroluje zapadnięcia względem profilu pomiędzy 
 wysokości płyty za poboczem. Obrzeże używa stacji z brzegu trójkątów kostki i kończy się przed jezdnią oraz na styku z
 płytą. Dno obrzeża dochodzi do widocznego terenu. Wolny terminal W-beam ma płynne przejście w profil belki,
 z korektą wysokości gruntu z próbki u jego końca (ADR 0159).
+
+## DW669 po odbiorze build12-redo2
+
+W wykopie obecne są dwa poziomy nawierzchni w tym samym rzucie. Na Wiadukcie
+płyty `j:n2374659946` i `j:n2374659926` przykrywają dolną jezdnię. Raster
+maksymalnej wysokości wytwarzał grunt na rzędnej górnej płyty. Wzdłuż skarpy
+maska nawierzchni utrwalała wysokie węzły obok ławy, a wycięcie muru w rzucie
+pomijało odcinki znajdujące się pod jezdnią górną.
+
+Pas mapowanych murów w `road_cutting` korzysta z najniższej jezdni w oczkach
+siatki, zgodnie z regułą podłogi z ADR 0321. Obwiednia dochodzi do ławy od
+strony wykopu. Za ławą zachowuje grunt pod górną jezdnią, a na skrzyżowaniu
+poziomów teren pozostaje pod asfaltem dolnym, także w strefie wygaszenia.
+Różnica 0,5 m służąca do odróżnienia poziomów ma status WORKING_VALUE.
+
+Mur z mapy opiera się na końcowym terenie. Pod jezdnią jego oczep i kolizja
+kończą się poniżej najniższej płaszczyzny asfaltu na rzucie przęsła. Poręcz
+występuje tylko tam, gdzie mieści się pod tym samym ograniczeniem. W ciasnym
+przekroju odsłonięte pionowe lico należy do muru, a grunt na dojściu do niego
+ma ciągły profil. Obecne użycia trybu obejmują wyłącznie
+`dw669-starosielce` i `dw669-wiadukt`.
