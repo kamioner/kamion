@@ -15,6 +15,11 @@ cbs = importlib.import_module("check-build-scenes")
 ROOT = Path(__file__).resolve().parents[1]
 GLB_HEADER = struct.Struct("<4sIII4s")  # nagłówki kontenera i pierwszej sekcji
 GLB_SECTION_HEADER = struct.Struct("<I4s")
+GLTF_COMPONENT_BYTES = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
+GLTF_ELEMENT_SHAPES = {
+    "SCALAR": (1, 1), "VEC2": (2, 1), "VEC3": (3, 1), "VEC4": (4, 1),
+    "MAT2": (2, 2), "MAT3": (3, 3), "MAT4": (4, 4),
+}
 # Required by BUILD-12 even if the build's EditorBuildSettings omitted them.
 BOOT_SCENE = "Assets/_Project/Core/Scenes/Boot.unity"
 STARTUP_SCENES = (
@@ -93,6 +98,55 @@ def check_route(path: Path) -> None:
 
 def reject_json_constant(value: str) -> None:
     raise ValueError(f"niedozwolona stała {value}")
+
+
+def check_glb_accessor_ranges(accessors: object, views: list) -> None:
+    if not isinstance(accessors, list):
+        return
+    for index, accessor in enumerate(accessors):
+        if not isinstance(accessor, dict):
+            continue
+        view_index = accessor.get("bufferView")
+        # Sprawdzenie dotyczy bezpośrednio wskazanego widoku osadzonego bufora.
+        if type(view_index) is not int or not 0 <= view_index < len(views):
+            continue
+        view = views[view_index]
+        if not isinstance(view, dict) or type(view.get("buffer")) is not int or view["buffer"] != 0:
+            continue
+
+        component_type = accessor.get("componentType")
+        element_type = accessor.get("type")
+        if (type(component_type) is not int or component_type not in GLTF_COMPONENT_BYTES
+                or not isinstance(element_type, str) or element_type not in GLTF_ELEMENT_SHAPES):
+            raise ValueError(
+                f"accessors[{index}] / bufferViews[{view_index}]: "
+                f"nieznany rozmiar elementu dla componentType={component_type!r}, type={element_type!r}"
+            )
+        rows, columns = GLTF_ELEMENT_SHAPES[element_type]
+        column_size = rows * GLTF_COMPONENT_BYTES[component_type]
+        # Kolumny macierzy zaczynają się na granicy 4 B. Ostatnia może nie mieć dopełnienia.
+        column_stride = (column_size + 3) & ~3 if columns > 1 else column_size
+        element_size = (columns - 1) * column_stride + column_size
+        stride = view.get("byteStride", columns * column_stride)
+        count = accessor.get("count")
+        accessor_offset = accessor.get("byteOffset", 0)
+        if (type(count) is not int or count <= 0 or type(stride) is not int or stride <= 0
+                or type(accessor_offset) is not int or accessor_offset < 0):
+            raise ValueError(
+                f"accessors[{index}] / bufferViews[{view_index}]: "
+                f"nieprawidłowy count={count!r}, byteOffset={accessor_offset!r} "
+                f"lub byteStride={stride!r}"
+            )
+
+        view_start = view.get("byteOffset", 0)
+        view_end = view_start + view["byteLength"]
+        start = view_start + accessor_offset
+        end = start + (count - 1) * stride + element_size
+        if end > view_end:
+            raise ValueError(
+                f"accessors[{index}]: zakres [{start}, {end}) B "
+                f"poza bufferViews[{view_index}] [{view_start}, {view_end}) B"
+            )
 
 
 def check_glb_header(path: Path) -> None:
@@ -193,6 +247,7 @@ def check_glb_header(path: Path) -> None:
                     f"bufferViews[{index}]: zakres [{view_offset}, {view_end}) B "
                     f"poza osadzonym buforem buffers[0].byteLength={byte_length} B"
                 )
+        check_glb_accessor_ranges(document.get("accessors"), views)
 
 
 def reimport_errors(region_ids: list[str]) -> list[str]:

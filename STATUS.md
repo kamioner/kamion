@@ -3011,3 +3011,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda CLI przed i po potwierdziła 274 i 326 unikalnych scen, kod 0 → 1 po zamianie w obu etapach. Obejrzano obie plansze PNG. Tests/dist i cztery bramki GIS: 398 zaliczonych, 0 porażek (189,57 s). Raport i dowody skopiowano do centralnego artifacts/codex-b471-s25.
 - Następny krok lidera po publikacji #12 `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log` na zintegrowanej gałęzi w projekcie użytym do buildu. Brak kafli do odświeżenia.
+
+## codex-b474-s25
+
+- Krok 1. Sprawdzono zasady, ADR 0012, kod, HANDOVER i centralne WYNIKI. B-474 pozostawało otwarte. Sonda przed zmianą dała 4 porażki i 52 zaliczenia, a preflight obu dostępnych etapów zwrócił 0.
+- Następny krok po wdrożeniu kontroli zakresu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 2. Preflight oblicza zakres akcesora względem jego widoku w osadzonym buforze. Regresje 56/56, z zachowaniem B-467 i odczytu metadanych. Etapy 68/68 i 81/81 zwróciły 0 przed i po oraz zachowały SHA-256 planów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. PASS offline. Dystrybucja i cztery bramki GIS 407/407, audio 280/280 z ostrzeżeniem SciPy, perf 111/111. Obejrzano cztery PNG. Sprawdzono centralną kopię dowodów. Brak wskazań do odświeżenia kafli. Unity i player #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b474-s25` w worktree integracyjnym, następnie preflight obu etapów i kontrola Unity według `artifacts/codex-b474-s25/WYNIKI.md`.
