@@ -78,6 +78,10 @@ spinane przez punkty wejścia).
    Pełny odbiór Windows (B-452) używa `--full-gate` z `--frames` i `--memory` z tego samego przejazdu oraz
    `--memory-limit-mb` dla badanej klasy PC. Pełna bramka (B-459) odmawia odbioru po odrzuceniu dowolnej próbki
    `frame_ms` lub `working_set_mb`. Raport nadal podaje statystyki poprawnych próbek i liczbę odrzuconych.
+   W pełnej bramce lider może wskazać sceny ładowane na trasie, powtarzając `--expect-ready-scene World_<id>_High_Tile`
+   (B-479). Każda wskazana scena wymaga wpisu `[STREAM] ready` z odległością pojazdu większą od 0 m w wybranej sesji.
+   Braki są wypisywane z nazwami scen w raporcie tekstowym i tablicy JSON `gate_failures`. Filtr zamknięć szwów
+   `--required-scene` jest odrębnym kryterium.
    Próbki opcjonalnego `private_mb` służą do diagnostyki. `--gate` ocenia log i dostarczoną telemetrię w trybie częściowym.
    Bez obu przełączników skrypt wypisuje ocenę diagnostyczną i po odczycie wejść kończy kodem 0.
 8. **Odrodzenie nigdy nad pustką** (recenzja #114 P1-2) — warunek tylko po stronie streamera, bez zmian spawn/route_start:

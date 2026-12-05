@@ -3045,3 +3045,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, ADR 0273, HANDOVER, kod i centralne raporty. Na `5082914f9` oba wejścia z rundy 47 dają kod 0, przy pokryciu 2/2 i 1/2.
 - Następny krok: `git diff -- scripts/stream-report.py tests/gis/test_stream_report_0273.py docs/adr/0273-swiat-streaming-kafli-paczki-jako-dystrybucja.md`
+- Krok 2. Dodano powtarzalne `--expect-ready-scene`, dopisek do ADR 0273 oraz regresje pełnej bramki i zakresu sesji.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

@@ -295,6 +295,59 @@ def test_cli_requires_selection_and_gates_each_session(tmp_path, capsys, on_firs
     assert disabled["gate_failures"][0].startswith("streaming was not on")
 
 
+@pytest.mark.parametrize(("variant", "expected_code"), [
+    ("complete", 0),
+    ("missing", 1),
+    ("duplicate", 1),
+    ("at_entry", 1),
+    ("no_expectations", 0),
+])
+def test_full_gate_requires_timely_ready_for_each_expected_scene(tmp_path, capsys, variant, expected_code):
+    first_scene = "World_dk65-03_High_Tile"
+    second_scene = "World_dk65-04_High_Tile"
+    first_ready = LOG.splitlines()[3].replace("World_bialystok-maczka_High_Tile", first_scene)
+    second_ready = first_ready.replace(first_scene, second_scene)
+    selected_ready = {
+        "complete": [second_ready],
+        "missing": [],
+        "duplicate": [first_ready],
+        "at_entry": [second_ready.replace("vehicle 212 m", "vehicle 0 m")],
+        "no_expectations": [],
+    }
+    log = tmp_path / "player.log"
+    log.write_text("\n".join([LOG.splitlines()[0], first_ready, *selected_ready[variant],
+                              "[STREAM] on: another attempt", first_ready, second_ready]), encoding="utf-8")
+    frames = tmp_path / "frames.csv"
+    frames.write_text("frame_ms\n16.6\n", encoding="utf-8")
+    memory = tmp_path / "memory.csv"
+    memory.write_text("working_set_mb\n90\n", encoding="utf-8")
+    args = ["--log", str(log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "100", "--session", "1", "--full-gate",
+            "--required-scene", "World_elsewhere_High_Tile"]
+    if variant != "no_expectations":
+        args += ["--expect-ready-scene", first_scene, "--expect-ready-scene", second_scene]
+
+    assert sr.main(args + ["--json"]) == expected_code
+    report = json.loads(capsys.readouterr().out)
+    missing = f"missing timely ready for expected scene(s): {second_scene}"
+    failures = [missing] if expected_code else []
+    if variant == "at_entry":
+        failures.insert(0, f"tile(s) ready only with the vehicle already inside: {second_scene}")
+    assert report["gate_failures"] == failures
+
+    if variant == "missing":
+        assert sr.main(args) == 1
+        assert f"FULL GATE  FAIL: {missing}" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("mode", [[], ["--gate"]], ids=["diagnostic", "partial"])
+def test_expect_ready_scene_requires_full_gate(timely_log, capsys, mode):
+    with pytest.raises(SystemExit) as exc:
+        sr.main(["--log", str(timely_log), *mode, "--expect-ready-scene", "World_dk65-04_High_Tile"])
+    assert exc.value.code == 2
+    assert "--expect-ready-scene requires --full-gate" in capsys.readouterr().err
+
+
 def test_sessions_scope_resets_and_other_events():
     preamble = "[SAFETY] reset #5 reason=Fell\n"
     second = "[STREAM] on: start knyszyn\n"
