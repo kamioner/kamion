@@ -2944,3 +2944,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r40-s25
 - Krok 1. Sprawdzono czystą bazę `235aafe8d`, zasady repozytorium i raport rundy 39. Zakres obejmuje propozycje B-463+ z dowodami offline i bez zmian w grze.
 - Następny krok — `rg -n 'B-46[0-9]|runda 39|build #12' docs/owner/BACKLOG-S21.md HANDOVER.md`
+- Krok 2. Porównano kandydatów z BACKLOG-S21, HANDOVER i 759 raportami, w tym 30 rundami 10–39. Do prób wybrano osobno pusty plik High Tile w preflight i nadmiarowy GLB po kopiowaniu wyników dogrywki.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r40-s25/proba.py`
