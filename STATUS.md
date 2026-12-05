@@ -2957,3 +2957,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b464-s25 · rozpoznanie
 - B-464 otwarte w kodzie i raportach. Publikacja uznaje kod robocopy poniżej 8, a manifest generatora zawiera ścieżki i SHA-256 obu GLB dalekiego planu oraz plików High, Low i instancji chunków.
 - Następny krok: `pwsh -NoProfile -File tests/scripts/test-redo-publish.ps1 -Baseline` po przygotowaniu tymczasowych atrap.
+
+## codex-b464-s25 · reprodukcja
+- Atrapa przed zmianą: brak źródłowego far_field.glb, 7 plików w celu, znacznik .published obecny, SHA-256 starego GLB identyczny. Test i log w katalogu dowodów zadania.
+- Następny krok po wdrożeniu bramki: `pwsh -NoProfile -File tests/scripts/test-redo-publish.ps1`.
