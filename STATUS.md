@@ -2881,3 +2881,13 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-456 zaliczone offline: 170 passed, 6 skipped (testy g3_poses na POSIX), 0 failed. Obejrzano PNG przed/po w High clear i overcast. Sprawdzono składnię komend odbioru, odsyłacze i sumy kopii dowodów. Unity i generatory świata: 0 uruchomień, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b456-s25/WYNIKI.md' -Encoding utf8`, scalić gałąź i wykonać opisany odbiór Gate 3.
+
+## codex-backlog-r37-s25
+- Na bazie `aa0363103` sprawdzono 27 raportów rund 10–36, BACKLOG, HANDOVER i indeks 752 raportów. B-456 jest już scalone. Dwa nowe kandydaty dotyczą jednoznaczności telemetrii streamingu i ważności oceny budżetu przy wznowieniu D83.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r37-s25/proba.py` po przygotowaniu wejść.
+
+- Odtworzono dwie odmiany błędnego PASS w pełnej bramce streamingu oraz zachowanie starego PASS przy wznowieniu D83, gdy ponowna ocena zmienia wynik na FAIL.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tools/pcperf/tests/test_pc_metrics.py tools/pcperf/tests/test_sweep_resume.py`.
+
+- Opublikowano WYNIKI.md z B-457–B-458 i kryteriami odbioru po #12. Testy: 252/252 w 86,31 s. Obejrzano cztery PNG, sprawdzono 37 kopii SHA-256, 23 odsyłacze i składnię dwóch bloków PowerShell. Unity, player, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r37-s25/WYNIKI.md'` i zlecić B-457 przed B-458.
