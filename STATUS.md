@@ -2912,3 +2912,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próby różnicowe potwierdziły dwie luki. Pełna bramka streamingu daje 1 → 0 po utracie jednej próbki ponad progiem. Eksport ODbL przyjmuje powtórzony klucz tiles i zapisuje jego oryginalne bajty.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_stream_report_0273.py tests/dist/test_export_odbl_derivative.py tests/dist/test_package_windows.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline zakończony. 276/276 testów, 4 obejrzane PNG. WYNIKI.md z B-459 i B-460 oraz dowodami zapisany w worktree i skopiowany do katalogu centralnego. Unity, import i generatory świata: 0 uruchomień.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r38-s25/WYNIKI.md'` i zlecenie obu pozycji z TOP-20.
