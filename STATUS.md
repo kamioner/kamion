@@ -2999,3 +2999,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Eksporter sprawdza kanoniczne ID po rejestracji etapu. Sonda po poprawce daje 4/4 odmowy B-469 z zachowaniem SHA-256, 6/6 poprawnych kontroli oraz 3/3 odmowy B-349. Dodano regresje pytest i uzupełniono ADR 0229.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 4. PASS offline. Pytest 129/129 w 65,37 s z czterema bramkami GIS. Rzeczywisty katalog 81 regionów i 1 alias, `--check` 0 i zgodne SHA-256. Obejrzano oba PNG i sprawdzono kopię raportu oraz dowodów w katalogu centralnym. Unity i player #12 UNVERIFIED, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12 z worktree integracyjnego: `git merge --no-ff codex-b469-s25`. Kontrole Unity i playera opisano w `artifacts/codex-b469-s25/WYNIKI.md`.
