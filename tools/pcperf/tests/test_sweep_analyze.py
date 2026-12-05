@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pc_metrics import report_input_hashes  # noqa: E402
 from sweep.analyze import main  # noqa: E402
 
 
@@ -148,6 +149,64 @@ def test_sweep_excludes_unusable_report(tmp_path, capsys, payload, diagnostic, v
         assert [fit["frame_ms"][key] for key in ("a", "b_per_Mtris", "c_per_kdraws")] == pytest.approx([2, 3, 4])
     else:
         assert (fit["status"], fit["reason"], fit["frame_ms"]) == ("not_fitted", "insufficient_samples", None)
+
+
+@pytest.mark.parametrize(("scenario", "expected_p50", "expected_verdict", "diagnostic"), [
+    ("matching", "16", "FAIL", ""),
+    ("swapped", "16", "PASS", "frames.csv, pc-metrics-meta.json"),
+    ("malformed", "16", "PASS", "JSONDecodeError"),
+    ("missing_key", "16", "PASS", "memory.csv"),
+    ("missing_original", "", "", "FileNotFoundError"),
+    ("legacy_with_current", "", "", "expected an object with input hashes"),
+    ("changed_trace", "", "", "frames.csv"),
+    ("legacy_only", "16", "PASS", ""),
+    ("changed_trace_original_only", "", "", "frames.csv"),
+])
+def test_sweep_binds_assessment_to_run(tmp_path, capsys, scenario, expected_p50, expected_verdict, diagnostic):
+    for point, tris, draws in [("a", 1, 1), ("b", 2, 1), ("c", 1, 2), ("d", 2, 2)]:
+        make_report(tmp_path, point, tris=tris, draws=draws, frame=2 + 3 * tris + 4 * draws, verdict="PASS")
+    folder = tmp_path / "runs" / "d__unc-High"
+    frames = folder / "frames.csv"
+    frames.write_text("frame_ms\n16\n", encoding="utf-8")
+    original_path = folder / "pc-report.json"
+    original = json.loads(original_path.read_bytes())
+    if scenario not in ("legacy_with_current", "legacy_only"):
+        original["inputs_sha256"] = report_input_hashes(folder)
+        original_path.write_text(json.dumps(original), encoding="utf-8")
+
+    current = dict(original, verdict="FAIL", inputs_sha256=report_input_hashes(folder))
+    if scenario in ("swapped", "missing_original", "legacy_with_current"):
+        other = tmp_path / "other"
+        other.mkdir()
+        (other / frames.name).write_text("frame_ms\n40\n", encoding="utf-8")
+        (other / "pc-metrics-meta.json").write_text('{"timestamp":"20261117-062100"}', encoding="utf-8")
+        current["inputs_sha256"] = report_input_hashes(other)
+        current["metrics"] = dict(original["metrics"], frame_ms={"p50": 40})
+    elif scenario == "missing_key":
+        del current["inputs_sha256"]["memory.csv"]
+    if scenario not in ("legacy_only", "changed_trace_original_only"):
+        payload = "{" if scenario == "malformed" else json.dumps(current)
+        (folder / "pc-report-current.json").write_text(payload, encoding="utf-8")
+    if scenario == "missing_original":
+        original_path.unlink()
+    if scenario in ("changed_trace", "changed_trace_original_only"):
+        frames.write_text("frame_ms\n40\n", encoding="utf-8")
+
+    main(tmp_path)
+
+    errors = capsys.readouterr().err
+    if diagnostic:
+        assert "d__unc-High" in errors and diagnostic in errors
+    else:
+        assert not errors
+    with (tmp_path / "summary.csv").open(newline="", encoding="utf-8") as file:
+        row = next(row for row in csv.DictReader(file) if row["point"] == "d")
+    assert (row["frame_p50"], row["verdict"], row["fit_exclusion"]) == (
+        expected_p50, expected_verdict, "" if expected_p50 else "invalid_report",
+    )
+    fit = read_fit(tmp_path)["High"]
+    assert fit["n"] == (4 if expected_p50 else 3)
+    assert [fit["frame_ms"][key] for key in ("a", "b_per_Mtris", "c_per_kdraws")] == pytest.approx([2, 3, 4])
 
 
 def test_sweep_full_rank_short_collinear_and_missing(tmp_path):

@@ -17,6 +17,10 @@ from pathlib import Path
 
 import numpy as np
 
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pc_metrics import report_input_hashes
+
 
 def load_contention_windows(path):
     data = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -138,13 +142,41 @@ def read_report(path):
     return report, metrics, display, vram
 
 
+def select_report(folder, original, current):
+    input_hashes = None
+    has_current = current.is_file()
+    for path in (current, original) if has_current else (original,):
+        try:
+            data = read_report(path)
+            report = data[0]
+            if not has_current and "inputs_sha256" not in report:
+                # Historical series contain only the original assessment.
+                return data
+            recorded = report.get("inputs_sha256")
+            if not isinstance(recorded, dict):
+                raise ValueError("inputs_sha256: expected an object with input hashes")
+            if input_hashes is None:
+                input_hashes = report_input_hashes(folder)
+            mismatches = sorted(
+                name for name in input_hashes.keys() | recorded.keys()
+                if name not in input_hashes or name not in recorded or recorded[name] != input_hashes[name]
+                or (name == "frames.csv" and input_hashes[name] is None)
+            )
+            if mismatches:
+                raise ValueError(f"inputs_sha256 mismatch: {', '.join(mismatches)}")
+            return data
+        except (OSError, ValueError, RecursionError) as error:
+            if path == original:
+                raise
+            print(f"Rejected current report: {current}: {type(error).__name__}: {error}", file=sys.stderr)
+
+
 def read_rows(root, contention_windows=None):
     rows = []
     for folder in sorted((root / "runs").iterdir()):
-        report_file = folder / "pc-report-current.json"
-        if not report_file.is_file():
-            report_file = folder / "pc-report.json"
-        if not report_file.is_file():
+        original = folder / "pc-report.json"
+        current = folder / "pc-report-current.json"
+        if not current.is_file() and not original.is_file():
             continue
         point, cfg = folder.name.split("__")
         meta_file = folder / "pc-metrics-meta.json"
@@ -162,9 +194,9 @@ def read_rows(root, contention_windows=None):
             continue
 
         try:
-            report, metrics, display, vram = read_report(report_file)
+            report, metrics, display, vram = select_report(folder, original, current)
         except (OSError, ValueError, RecursionError) as error:
-            print(f"Excluded run: {report_file}: {type(error).__name__}: {error}", file=sys.stderr)
+            print(f"Excluded run: {original}: {type(error).__name__}: {error}", file=sys.stderr)
             rows.append(dict(point=point, cfg=cfg, start=ts.isoformat(sep=" "), fit_exclusion="invalid_report"))
             continue
         contended, sources, basis = classify_contention(folder, meta, metrics, ts, contention_windows)
