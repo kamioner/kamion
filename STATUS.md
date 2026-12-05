@@ -3220,3 +3220,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pytest przez wgpy.cmd: GIS i dystrybucja 189 passed, Gate 3 osobno 118 passed i 6 skipped. Zbiorczą kolizję importów conftest rozwiązano przez dwa uruchomienia. Sprawdzono cztery PNG i zakresy etapów 68/68 oraz 81/81.
 - Następny krok: `Get-Content artifacts/codex-backlog-r54-s25/WYNIKI.md -Encoding utf8`, potem opublikować raport i porównać sumy SHA-256 kopii.
+
+- Krok 4. Opublikowano WYNIKI.md, sondę i dowody. Potwierdzono sumy SHA-256 77 plików i istnienie 42 celów odnośników. Odtworzono trzy luki. Kafle do odświeżenia po audycie: 0. Świeże kadry High i zachowanie produktów #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r54-s25/WYNIKI.md' -Encoding utf8` i zlecić B-498–B-500 według kryteriów w raporcie.
