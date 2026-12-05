@@ -3071,3 +3071,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, ADR 0271 i 0276, HANDOVER, raport rundy 48 i kod pakowacza. B-480 jest otwarte. Plan przepuszcza stare README, sumy i oba pliki kolektora, a zapis ZIP dodaje własne wersje.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_package_windows.py -k b480`.
+
+- Krok 2. Próba regresji B-480 na kodzie bazowym dała 4/4 porażki. Obejmuje nazwy dokładne i zmienioną pisownię, build z ID i bez zapisanego ID.
+- Następny krok po wdrożeniu rezerwacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist`.
