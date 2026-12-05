@@ -3325,3 +3325,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Cztery bramki budżetowe i testy trzech badanych narzędzi dały 153 zaliczenia. Obejrzano cztery PNG. Plansza po drugim przebiegu nadal zawiera siódmy kadr clear. Gotowy raport zawiera kryteria odbioru B-512–B-514 po #12.
 - Następny krok: skopiować raport i powiązane dowody do `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r60-s25`, porównać SHA-256 i sprawdzić linki.
+
+- Krok 5. Opublikowano WYNIKI.md i dowody. Zweryfikowano SHA-256 16 plików oraz 29 celów linków. Kod produkcyjny bez zmian, Unity i świeże kadry #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r60-s25/WYNIKI.md' -Encoding utf8`, potem zlecić B-512–B-514 według kryteriów w raporcie.
