@@ -68,8 +68,13 @@ DATA_DIR = "Kamion_Data"           # Unity: <ProjectName>_Data next to the exe
 ABOUT_RESOURCES = REPO / "game/Assets/_Project/UI/Resources"
 ATTRIBUTIONS = ABOUT_RESOURCES / "About/attributions.txt"
 ODBL_ZIP = "kamion-nav-odbl.zip"
+NOTICES_NAME = "THIRD_PARTY_NOTICES.txt"
+README_NAME = "README.txt"
+SUMS_NAME = "SHA256SUMS.txt"
+COLLECT_SCRIPT_NAME = "collect-logs.ps1"
+COLLECT_LAUNCHER_NAME = "Zbierz-logi.cmd"
 README_TEMPLATE = REPO / "dist/windows/README.txt.in"
-COLLECT_LOGS = REPO / "scripts/collect-logs.ps1"
+COLLECT_LOGS = REPO / "scripts" / COLLECT_SCRIPT_NAME
 PROJECT_SETTINGS = REPO / "game/ProjectSettings/ProjectSettings.asset"
 EDITOR_BUILD_SETTINGS = REPO / "game/ProjectSettings/EditorBuildSettings.asset"
 REGION_CATALOG = REPO / "game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json"   # RegionBuildList.CatalogAssetPath
@@ -82,7 +87,11 @@ EXCLUDED_DIR_GLOBS = ("*_BurstDebugInformation_DoNotShip", "*_BackUpThisFolder_B
 EXCLUDED_FILE_GLOBS = ("*.pdb",)
 # Build metadata in the player root (build-windows.ps1 / BuildCommands.WriteContentReport): useful for us, not players.
 EXCLUDED_ROOT_FILES = ("build.json", EXE_SHA_FILE, "Kamion.content.json", "Kamion.top.txt",
-                       "Kamion.variants.txt", "Kamion_Data.sha256", ODBL_ZIP, "THIRD_PARTY_NOTICES.txt")
+                       "Kamion.variants.txt", "Kamion_Data.sha256")
+# These root paths belong to the packager, including when an optional extra is unavailable.
+GENERATED_ROOT_PATHS = frozenset(name.casefold() for name in (
+    ODBL_ZIP, NOTICES_NAME, README_NAME, SUMS_NAME, COLLECT_SCRIPT_NAME, COLLECT_LAUNCHER_NAME,
+))
 # Root launchers that jump into a scene ("... -scene <x> %*", Kamion-<region>.cmd) ship only when that scene is in the build
 # (int-h3-s23: no developer-only exception any more; Kamion-knyszyn.cmd starts the knyszyn region for testers).
 LAUNCHER_SCENE_RE = re.compile(r"(?:^|\s)-scene\s+\"?([^\s\"%]+)", re.I)
@@ -406,9 +415,15 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
         raise PackageError(str(e))
     plan.expected_files = {path: (digest, size) for path, digest, size in entries}
     plan.expected_files[exe.resolve().name] = expected_exe
-    id_path = build_dir / postbuild.BUILD_ID
+    id_paths = [p for p in build_dir.iterdir()
+                if p.name.casefold() == postbuild.BUILD_ID and not p.is_dir()]
+    if len(id_paths) > 1:
+        raise PackageError(f"{postbuild.BUILD_ID}: multiple input files differ only in case")
+    id_path = next(iter(id_paths), None)
     recorded = None
-    if id_path.is_file():
+    if id_path is not None:
+        if id_path.is_symlink() or not id_path.is_file():
+            raise PackageError(f"{id_path.name}: expected a regular file")
         try:
             id_bytes = id_path.read_bytes()
             recorded = postbuild.parse_build_id(id_bytes)
@@ -436,6 +451,11 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
 
     for p in sorted(build_dir.rglob("*")):
         rel = p.relative_to(build_dir)
+        root_name = rel.parts[0].casefold()
+        if root_name in GENERATED_ROOT_PATHS or (root_name == postbuild.BUILD_ID and p != id_path):
+            if len(rel.parts) == 1:
+                plan.excluded.append(rel.as_posix() + ("/" if p.is_dir() else ""))
+            continue
         hit = next((i for i, part in enumerate(rel.parts)
                     if is_excluded_dir(part) or (i == 0 and part == postbuild.ODBL_ASSETS)), None)
         if hit is not None:
@@ -629,7 +649,11 @@ def _write_zip(plan: Plan, tmp: Path, extra: dict[str, bytes], compresslevel: in
     entries: list[dict] = []
     remaining = plan.expected_files.copy()
     with zipfile.ZipFile(tmp, "w", allowZip64=True) as zf:
-        items: list[tuple[str, Path | bytes]] = [(rel.as_posix(), plan.build_dir / rel) for rel in plan.files]
+        items: list[tuple[str, Path | bytes]] = [
+            (postbuild.BUILD_ID if rel.as_posix().casefold() == postbuild.BUILD_ID else rel.as_posix(),
+             plan.build_dir / rel)
+            for rel in plan.files
+        ]
         items += list(extra.items())
         for arc, src in sorted(items, key=lambda t: t[0]):
             expected = remaining.pop(arc, None)
@@ -662,7 +686,7 @@ def _write_zip(plan: Plan, tmp: Path, extra: dict[str, bytes], compresslevel: in
         if remaining:
             raise PackageError(f"{next(iter(remaining))}: missing entry for the planned build")
         listing = "".join(f"{d}  {a}\n" for d, a in sums).encode("ascii", "backslashreplace")
-        zf.writestr(_zinfo(f"{root}/SHA256SUMS.txt", len(listing), compresslevel), listing)
+        zf.writestr(_zinfo(f"{root}/{SUMS_NAME}", len(listing), compresslevel), listing)
     return entries
 
 
@@ -725,15 +749,15 @@ def extras(plan: Plan, notices: str | None = None) -> dict[str, bytes]:
     if notices is None:
         notices = render_notices(offer=False)
     out = {
-        "THIRD_PARTY_NOTICES.txt": notices.replace("\n", "\r\n").encode("utf-8-sig"),
-        "README.txt": render_readme(plan).encode("utf-8-sig"),
+        NOTICES_NAME: notices.replace("\n", "\r\n").encode("utf-8-sig"),
+        README_NAME: render_readme(plan).encode("utf-8-sig"),
     }
     if plan.build_id is not None:
         out[postbuild.BUILD_ID] = (json.dumps(plan.build_id, indent=1) + "\n").encode("utf-8")
     if COLLECT_LOGS.is_file():
-        out["collect-logs.ps1"] = COLLECT_LOGS.read_bytes()
+        out[COLLECT_SCRIPT_NAME] = COLLECT_LOGS.read_bytes()
         # Review #134 P2-2: crash dumps are binary - the user name in them is not replaced; say so before the tester sends them.
-        out["Zbierz-logi.cmd"] = ('@echo off\r\n'
+        out[COLLECT_LAUNCHER_NAME] = ('@echo off\r\n'
                                   'echo Uwaga: zrzuty awarii (*.dmp) moga zawierac nazwe uzytkownika Windows - nie sa anonimizowane.\r\n'
                                   'echo Bez zrzutow: Zbierz-logi.cmd -NoCrashes\r\n'
                                   'powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0collect-logs.ps1" %*\r\n'
@@ -788,7 +812,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"package  {plan.name}.zip  ({len(plan.files)} build files, {payload / 2**20:,.1f} MB before compression)")
         for e in plan.excluded:
             print(f"  exclude {e}")
-        for k in sorted(ex):
+        for k in sorted((*ex, SUMS_NAME)):
             print(f"  add     {k}")
         for w in plan.warnings:
             print(f"  WARNING {w}")

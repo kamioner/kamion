@@ -3074,3 +3074,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba regresji B-480 na kodzie bazowym dała 4/4 porażki. Obejmuje nazwy dokładne i zmienioną pisownię, build z ID i bez zapisanego ID.
 - Następny krok po wdrożeniu rezerwacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist`.
+
+- Krok 3. Zarezerwowano 6 ścieżek głównych dla plików pakowacza bez rozróżniania wielkości liter. Zapisany identyfikator przechodzi weryfikację i trafia pod kanoniczną nazwę ZIP. Sonda przed/po wykazała 4→0 i 5→0 kolizji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
