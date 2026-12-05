@@ -2852,3 +2852,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Testy offline przez wgpy.cmd: 136/136 w 67,18 s. Zapisano próby CLI: brak argumentu (1 w pełnej bramce, 0 w diagnostyce i bramce częściowej), 12 → 0, 13 → 1, brak ścieżki → 1, CSV bez ważnych klatek → 1.
 - Następny krok po zapisie dowodów: `Get-Content -Encoding utf8 artifacts/codex-b452-s25/WYNIKI.md`.
+
+- Opublikowano WYNIKI.md z dwiema obejrzanymi planszami CLI, propozycjami statusów i procedurą odbioru #12. Sprawdzono 20/20 sum SHA-256, 18/18 odsyłaczy i składnię obu bloków PowerShell. Unity i generowanie świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b452-s25/WYNIKI.md'` i wykonać odbiór High z trzech plików jednego przejazdu oraz próbę bez --frames.
