@@ -3478,3 +3478,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Regresja na syntetycznej migawce 68 regionów wykazała 12/12 niezgodności przy duplikatach, w tym 1 przy rzeczywistym zapisie paczki testowej. Kontrole jednoznacznego wejścia 6/6. Log `artifacts/codex-b533-s25/pytest-przed.log`.
 - Następny krok po wdrożeniu parsera: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_package_windows.py -k b533`.
+
+- Krok 3. Odczyt decyzji korzysta z istniejącej walidacji unikalności kluczy eksportera ODbL. Pakowacz zgłasza plik i powtórzony klucz z kodem 3. Wąska regresja 18/18.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

@@ -614,7 +614,10 @@ def navigation_offer(plan: Plan) -> tuple[bytes, str]:
 def verify_release_review(path: Path | None, plan: Plan, archive_sha: str) -> None:
     if path is None:
         raise ValueError("missing --odbl-review for this build (docs/12_DYSTRYBUCJA_PC.md §5)")
-    review = json.loads(path.read_text(encoding="utf-8-sig"))
+    try:
+        review = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=odbl.unique_json_object)
+    except ValueError as e:
+        raise ValueError(f"{path}: invalid JSON: {e}") from e
     expected = {
         "contentSha256": plan.recorded_id["contentSha256"],
         "odblZipSha256": archive_sha,
