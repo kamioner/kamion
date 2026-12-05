@@ -3339,3 +3339,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Ochrona odnośników Markdown obejmuje PNG, JPG i JPEG niezależnie od wielkości liter. Używa istniejącego parsera i tej samej kontroli katalogu artefaktów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
+
+- Krok 4. Po poprawce: 82 zaliczone w pięciu plikach pytest (sprzątanie i cztery zestawy GIS), 111 w perf, 286 w audio. Audio zgłosiło jedno ostrzeżenie SciPy o długości okna.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b513-s25/proba.py` i obejrzeć plansze z archiwalnymi kadrami High.
