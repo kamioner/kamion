@@ -3194,3 +3194,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md, sondę i dowody rundy 53. Potwierdzono sumy SHA-256 83 plików i istnienie 36 celów odnośników. Żadna z trzech propozycji nie wymaga odświeżenia kafla w ramach audytu.
 - Następny krok lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r53-s25/WYNIKI.md' -Encoding utf8
+
+## codex-b495-s25
+
+- Krok 1. Przeczytano reguły, ADR 0012 i raport rundy 53. `HANDOVER.md`, raporty i kod potwierdzają, że preflight sprawdza trasę oraz High/Low, a `RegionImporter` dodatkowo odczytuje plik wskazany przez `chunks[].instances.file`. Baza porównania `432645c06`.
+- Następny krok: rozszerzyć walidację, potwierdzić regresję przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 2. Preflight sprawdza JSON instancji każdego chunka obok obu GLB. Korzysta z tej samej reguły nazwy co importer Windows. 90/90 testów celowanych, w tym 9 nowych przypadków regresji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b495-s25/tmp-dist-gis tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Dystrybucja i cztery wymagane bramki GIS 448/448, perf 111/111, audio 280/280 z ostrzeżeniem SciPy o długości segmentu. Niezależny przegląd `caf77dd3c` bez istotnych uwag.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b495-s25/proba.py`, następnie obejrzeć PNG i opublikować raport z dowodami.
+
+- Krok 4. Sonda przed i po dała 18 przebiegów, 5 przypadków poprawionych z 0/0 na 1/1 i zachowane 4 przypadki kontrolne. Obejrzano cztery PNG. Opublikowano WYNIKI.md i dowody, potwierdzono SHA-256 12 plików i istnienie 13 celów odnośników. Kafle do odświeżenia z powodu poprawki: 0. Unity i przypięte produkty #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b495-s25/WYNIKI.md' -Encoding utf8`, potem preflight właściwego etapu i kontrola planowego importu.

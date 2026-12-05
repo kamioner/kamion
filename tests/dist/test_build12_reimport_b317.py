@@ -16,6 +16,10 @@ SECOND_HIGH = CHUNK.with_name("manifest-selected.glb")
 MANIFEST = Path("Data/Regions/knyszyn/generated/world_manifest.json")
 LOW = CHUNK.with_name("chunk_0_0.low.glb")
 SECOND_LOW = CHUNK.with_name("manifest-selected.low.glb")
+INSTANCES = CHUNK.with_name("instances_0_0.json")
+SECOND_INSTANCES = CHUNK.with_name("manifest-selected.instances.json")
+VALID_INSTANCES = b'{"instances":[{"p":"lamp","e":1,"n":2,"z":0}]}'
+EMPTY_INSTANCES = b'{"instances": []}'
 VALID_ROUTE = b'{"points_en": [[0, 0], [3, 4]], "maxspeed_kmh": [null, 50]}'
 GLTF_JSON = b'{"asset":{"version":"2.0"}} '
 GLB_HEADER = struct.Struct("<4sIII4s")
@@ -43,12 +47,15 @@ def preflight(tmp_path, monkeypatch):
     monkeypatch.setattr(script, "scope", lambda stage: {"regionIds": ["knyszyn"], "errors": []})
     monkeypatch.setattr(sys, "argv", ["build12-scope.py", "--mode", "reimport"])
     manifest = {"chunks": [
-        {"id": "0_0", "file": CHUNK.as_posix(), "low": {"file": LOW.as_posix()}},
+        {"id": "0_0", "file": CHUNK.as_posix(), "low": {"file": LOW.as_posix()},
+         "instances": {"file": INSTANCES.as_posix()}},
         {"id": "1_0", "file": f"old\\world\\{SECOND_HIGH.name}",
-         "low": {"file": f"old\\world\\{SECOND_LOW.name}"}},
+         "low": {"file": f"old\\world\\{SECOND_LOW.name}"},
+         "instances": {"file": f"old\\world\\{SECOND_INSTANCES.name}"}},
     ]}
     for path, content in ((ROUTE, VALID_ROUTE), (CHUNK, VALID_GLB), (MANIFEST, json.dumps(manifest).encode()),
-                          (SECOND_HIGH, VALID_GLB), (LOW, VALID_GLB), (SECOND_LOW, VALID_GLB)):
+                          (SECOND_HIGH, VALID_GLB), (LOW, VALID_GLB), (SECOND_LOW, VALID_GLB),
+                          (INSTANCES, VALID_INSTANCES), (SECOND_INSTANCES, EMPTY_INSTANCES)):
         dest = tmp_path / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content)
@@ -65,6 +72,54 @@ def test_complete_pair_passes_and_is_read_only(preflight, tmp_path, capsys):
     assert (tmp_path / SECOND_HIGH).read_bytes() == VALID_GLB
     assert (tmp_path / LOW).read_bytes() == VALID_GLB
     assert (tmp_path / SECOND_LOW).read_bytes() == VALID_GLB
+    assert (tmp_path / INSTANCES).read_bytes() == VALID_INSTANCES
+    assert (tmp_path / SECOND_INSTANCES).read_bytes() == EMPTY_INSTANCES
+
+
+@pytest.mark.parametrize("content,diagnostic", [
+    pytest.param(None, "Brak wejścia importu", id="missing"),
+    pytest.param(b"", "pusty plik", id="empty"),
+    pytest.param(b'{"instances": [', "wadliwy JSON (wiersz 1, kolumna 16)", id="truncated"),
+    pytest.param(b'{"instances": {}}', "instances: oczekiwano listy", id="object-instead-of-list"),
+    pytest.param(b'{}', "instances: oczekiwano listy", id="missing-list"),
+    pytest.param(b'[]', "instances: oczekiwano listy", id="not-a-document-object"),
+    pytest.param(b'{"instances":[NaN]}', "niedozwolona stała NaN", id="not-json"),
+    pytest.param(b'{"instances":[],"chunk":"\xff"}', "utf-8", id="invalid-utf8"),
+])
+def test_second_manifest_instances_are_required(preflight, tmp_path, capsys, content, diagnostic):
+    path = tmp_path / SECOND_INSTANCES
+    if content is None:
+        path.unlink()
+    else:
+        path.write_bytes(content)
+
+    assert preflight() == 1
+    result = capsys.readouterr()
+    assert not result.out
+    assert f"kafel knyszyn, chunk 1_0, instancje: {SECOND_INSTANCES.as_posix()}" in result.err
+    assert diagnostic in result.err
+    if content is None:
+        assert not path.exists()
+    else:
+        assert path.read_bytes() == content
+
+
+def test_requires_instances_filename_and_reports_other_inputs(preflight, tmp_path, capsys):
+    manifest_path = tmp_path / MANIFEST
+    manifest = json.loads(manifest_path.read_bytes())
+    del manifest["chunks"][1]["instances"]["file"]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    for path in (ROUTE, CHUNK, SECOND_LOW, INSTANCES):
+        (tmp_path / path).unlink()
+
+    assert preflight() == 1
+    result = capsys.readouterr()
+    assert not result.out
+    assert len(result.err.splitlines()) == 5
+    for path in (ROUTE, CHUNK, SECOND_LOW, INSTANCES, MANIFEST):
+        assert path.as_posix() in result.err
+    assert "kafel knyszyn, chunk 1_0, instancje:" in result.err
+    assert "chunks[1].instances.file" in result.err
 
 
 def test_manifest_can_rename_first_high(preflight, tmp_path, capsys):
