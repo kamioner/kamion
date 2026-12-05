@@ -295,12 +295,17 @@ def check_texture_budget(audit: dict) -> dict:
 
 def check_meshes(audit: dict) -> dict:
     s = audit["mesh_summary"]
+    checked = s.get("checked")
+    coverage_error = None
+    if type(checked) is not int or checked <= 0:
+        coverage_error = "No mesh audit coverage: mesh_summary.checked must be a positive integer."
     probs = audit["meshes"]
     hard = [m for m in probs if (not m["has_normals"]) or m["nan_vertices"] > 0 or m.get("textured_without_uv0")]
     soft = [m for m in probs if not m["has_uv0"] and not m.get("textured_without_uv0")]
-    return {"verdict": "FAIL" if (hard or s["unreadable_by_api"]) else "PASS",
+    return {"verdict": "FAIL" if (coverage_error or hard or s["unreadable_by_api"]) else "PASS",
             "rule": "meshes used in the corridor (scene renderers, prop/tree LODs, HLOD): normals present, no NaN vertices, UV0 present wherever a material with a base map uses the mesh; meshes without UV0 that only carry flat-colour materials are listed as notes",
-            "meshes_checked": s["checked"], "missing_normals": s["missing_normals"], "missing_uv0_total": s["missing_uv0"], "nan": s["nan"],
+            "meshes_checked": checked, "coverage_error": coverage_error,
+            "missing_normals": s["missing_normals"], "missing_uv0_total": s["missing_uv0"], "nan": s["nan"],
             "failing": hard[:25], "note_flat_colour_without_uv0": [m["name"] for m in soft][:25], "note_flat_colour_without_uv0_count": len(soft)}
 
 
@@ -663,6 +668,8 @@ def write_md(res: dict, out: Path):
             L += [f"- {t['path'].split('/')[-1]}: {t['size']} {t['format']} {t['mb']} MB" for t in c["largest"][:6]]
         elif k == "meshes_normals_uv":
             L += [f"{c['meshes_checked']} meshes: missing normals {c['missing_normals']}, NaN {c['nan']}, missing UV0 {c['missing_uv0_total']} (flat-colour only: {c['note_flat_colour_without_uv0_count']}).", ""]
+            if c["coverage_error"]:
+                L.append(f"- FAIL {c['coverage_error']}")
             L += [f"- FAIL {m['name']} ({m['path'].split('/')[-1]})" for m in c["failing"][:12]]
         elif k == "objects_vs_terrain":
             L += [f"Probe: `{c['probe']}`", "",
