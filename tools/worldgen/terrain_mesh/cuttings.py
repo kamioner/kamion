@@ -1,11 +1,15 @@
 """Local grading for mapped retaining walls and paths in road cuttings."""
 
+from types import SimpleNamespace
+
 import numpy as np
 from scipy import ndimage
 from scipy.spatial import cKDTree
+import shapely
 from shapely import LineString
 
 from .chunks import sample_surface
+from .conform import SOFT_UNDER, rasterise_floor
 
 # WORKING_VALUE: 0.5 m per axis metre bounds NW–SE facets at atan(sqrt(2)/2).
 GRADE_PER_AXIS = 0.5
@@ -14,6 +18,11 @@ GRADE_REACH_M = 24
 WALL_BERM_M = 2 * np.sqrt(2)
 CROSSING_DROP_M = 0.5  # WORKING_VALUE: separate levels from ordinary asphalt sampling differences
 LOWER_ROAD_REACH_M = 8.0  # WORKING_VALUE: taper an open underpass shoulder into the existing bank
+PORTAL_FEATHER_M = 4.0  # WORKING_VALUE: taper to the bank outside the mapped lower cross-section
+PORTAL_EDGE_RISE = 0.30  # WORKING_VALUE: maximum median/shoulder rise above the asphalt edge
+TOE_BLEND_M = 2.0  # WORKING_VALUE: fade into the verge away from the mapped wall face
+TOE_MAX_RISE_M = 1.0  # WORKING_VALUE: exclude upper-level verges from the toe adjustment
+TOE_FILTER_SIGMA_M = 0.8  # WORKING_VALUE: smooth teeth at the scale of the 1 m grid
 
 
 def lower_envelope(z):
@@ -71,6 +80,91 @@ def grade_lower_road(z, floor, protected, paving):
     out = z.copy()
     out[sub] = np.where(keep, original, original + blend * (target - original))
     return out
+
+
+def grade_portal(z, hf, polygon, asphalt, verges, protected, road_under):
+    """Carry the lower road level through its median and shoulders under a crossing."""
+    sub, e0, n0 = window(hf, polygon.bounds, PORTAL_FEATHER_M + 2.0)
+    original = z[sub]
+    if not original.size:
+        return z, 0
+    j, i = np.indices(original.shape)
+    distance = shapely.distance(shapely.points(e0 + i, n0 - j), polygon)
+    strength = np.clip(1.0 - distance / PORTAL_FEATHER_M, 0.0, 1.0)
+    strength = strength * strength * (3.0 - 2.0 * strength)
+    grid = SimpleNamespace(z=original, x0=e0, y1=n0)
+    floor = rasterise_floor(asphalt, grid)
+    inside = np.isfinite(floor) & (strength > 0)
+    if not inside.any():
+        return z, 0
+    run, nearest = ndimage.distance_transform_edt(~inside, return_indices=True)
+    edge = floor[tuple(nearest)]
+    # The asphalt cells keep their existing cover allowance. Beyond them
+    # use a shallow rise, limited by any real lower-level grass/gravel in the cell.
+    surface = rasterise_floor(verges, grid, include_non_footprint=True)
+    cap = np.where(inside, floor - road_under, edge + np.minimum(PORTAL_EDGE_RISE, 0.15 * run))
+    cap = np.minimum(cap, surface - SOFT_UNDER)
+    graded = original + strength * (np.minimum(original, cap) - original)
+    graded = np.where(protected[sub], original, graded)
+    out = z.copy()
+    out[sub] = graded
+    return out, int(np.count_nonzero(graded < original - 0.001))
+
+
+def fit_wall_verges(parts, walls, ground):
+    """Sink the outer verge at the wall toe into the graded soil on the lower level."""
+    band = walls.buffer(TOE_BLEND_M)
+    west, south, east, north = band.bounds
+    count = 0
+    for p in parts:
+        if p.mat not in ("verge_grass", "collision_grass") or not len(p.T):
+            continue
+        x, y, z = p.V.T
+        ids = np.flatnonzero((x >= west) & (x <= east) & (y >= south) & (y <= north))
+        if not len(ids):
+            continue
+        ids = ids[shapely.intersects_xy(band, x[ids], y[ids])]
+        if not len(ids):
+            continue
+        base = ground(x[ids], y[ids])
+        rise = z[ids] - base
+        eligible = (rise > SOFT_UNDER) & (rise < TOE_MAX_RISE_M)
+        ids = ids[eligible]
+        if not len(ids):
+            continue
+        dist = shapely.distance(shapely.points(x[ids], y[ids]), walls)
+        # Hold the last metre at the toe grade, including walls shifted slightly
+        # into the upper bank to clear the road. Fade over the next metre.
+        blend = np.clip(2.0 * (1.0 - dist / TOE_BLEND_M), 0.0, 1.0)
+        p.V = p.V.copy()
+        p.V[ids, 2] -= blend * (rise[eligible] - SOFT_UNDER)
+        count += len(ids)
+    return count
+
+
+def join_upper_batters(parts, zone, ground):
+    """Extend elevated verge skirts down to the bank at their existing plan toe."""
+    count = 0
+    for p in parts:
+        if not p.src.endswith(":vg") or p.footprint or not len(p.T) or len(p.V) % 2:
+            continue
+        top, toe = p.V[0::2], p.V[1::2]
+        drop = top[:, 2] - toe[:, 2]
+        stations = np.flatnonzero((drop > 0.05) & shapely.intersects_xy(zone, *toe[:, :2].T))
+        if not len(stations):
+            continue
+        feet = toe[stations]
+        bank = ground(*feet[:, :2].T)
+        gap = feet[:, 2] - bank
+        # Fade at the authored limits and avoid changing an ordinary buried skirt.
+        inset = shapely.distance(shapely.points(feet[:, :2]), zone.boundary)
+        blend = np.clip(inset / PORTAL_FEATHER_M, 0.0, 1.0)
+        move = np.where(gap > CROSSING_DROP_M, blend * (gap + SOFT_UNDER), 0.0)
+        if np.any(move > 0):
+            p.V = p.V.copy()
+            p.V[2 * stations + 1, 2] -= move
+            count += int(np.count_nonzero(move))
+    return count
 
 
 def separate_upper_verges(buf, road_parts, hf, z, lowered):
@@ -134,6 +228,11 @@ def grade_wall_toes(z, hf, parts, protected, surface, *, carriage_floor=None, pa
         blend = np.clip((GRADE_REACH_M - dist) / 4.0, 0.0, 1.0)
         graded = ht + blend * (target - ht)
         if carriage_floor is not None:
+            # Smooth the low toe before burying the verge edge. Cap the
+            # filter input at the berm grade so the bank cannot leak through.
+            filtered = ndimage.gaussian_filter(np.minimum(graded, low[k]), TOE_FILTER_SIGMA_M)
+            toe = np.clip((WALL_BERM_M - dist) / (WALL_BERM_M - TOE_BLEND_M), 0.0, 1.0)
+            graded -= toe * np.maximum(graded - filtered, 0.0)
             # A portal can straddle the feather. Do not mix the upper level
             # back into a lower carriageway cell there.
             graded = np.where(road, np.minimum(graded, floor), graded)

@@ -169,3 +169,19 @@ przy E −236,008, N 90,999, około 6,33 m nad obniżonym węzłem. Przy
 wczytaniu mogło to podnieść siatkę. Trójkąty pobocza nad obniżonym
 terenem są teraz emitowane z drogą jako własna powierzchnia. Zachowują
 geometrię i materiał, a nie zasilają dolnej siatki.
+
+## DW669, iteracja 2 odbioru #12
+
+Pod górną nawierzchnią Wiaduktu podłoga obejmuje także pas rozdziału i pobocza.
+Obrys `portals[].polygon_en` określa zakres pełnego obniżenia, a
+`lower_osm_ways` wybiera wyłącznie jezdnie dolne jako źródło rzędnych.
+W oczkach asfaltu pozostaje dotychczasowe przykrycie gruntem od dołu.
+Poza asfaltem podłoga przechodzi od najbliższej dolnej krawędzi do pasa
+zieleni, ograniczona przez najniższe trójkąty rzeczywistych poboczy.
+Maksymalny wznios 0,30 m oraz wygaszenie na 4 m są wartościami WORKING_VALUE.
+
+Przy mapowanych murach korekta wygładza wysokie węzły ławy i opuszcza
+wystające fragmenty dolnych trawiastych poboczy wraz z ich kolizją.
+W Starosielcach obrys `bank_joins_en` wydłuża fartuch górnego pobocza
+w pionie do skarpy, używając dotychczasowego rzutu stopy i zachowując
+rzędną korony. Zakres w obrysie oraz progi dopasowania są WORKING_VALUE.

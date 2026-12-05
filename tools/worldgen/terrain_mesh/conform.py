@@ -223,7 +223,7 @@ DITCH_RELIEF_SIGMA_M = 1.0      # gaussian smoothing of the filled surface
 DITCH_RELIEF_BAND_M = (5.0, 9.0)  # full weight to 5 m from the ditch nodes, faded out at 9 m
 
 
-def rasterise_floor(parts, hf, step=FLOOR_STEP_M):
+def rasterise_floor(parts, hf, step=FLOOR_STEP_M, *, include_non_footprint=False):
     """ADR 0321: lowest surface height of the footprint parts within the four grid cells around every terrain node
     (+inf where none). A terrain triangle lies in the cells around each of its three nodes, so terrain nodes kept at
     floor - SOFT_UNDER can never interpolate above the surface between the nodes. `road - SOFT_UNDER` on the node
@@ -233,7 +233,7 @@ def rasterise_floor(parts, hf, step=FLOOR_STEP_M):
     `step` m (min error on a 1 : 1.5 face ~0.1 m, inside the SOFT_UNDER + lattice slack)."""
     H, W = hf.z.shape
     floor = np.full((H, W), np.inf)
-    tris = [p.V[p.T] for p in parts if p.footprint and len(p.T)]
+    tris = [p.V[p.T] for p in parts if (p.footprint or include_non_footprint) and len(p.T)]
     if not tris:
         return floor
     T = np.concatenate(tris)

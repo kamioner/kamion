@@ -308,20 +308,40 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
         matched_walls = [(i, line) for i, line in FU.retaining_lines(src, origin)
                          if i in wall_ids and line.length > 1.0]
         if matched_walls:
-            carriage_floor = CF.rasterise_floor([p for p in road_parts if p.mat.startswith("road_")], hf)
+            asphalt = [p for p in road_parts if p.mat.startswith("road_")]
+            carriage_floor = CF.rasterise_floor(asphalt, hf)
             surface_levels = np.minimum(np.where(mask, zjoin, original), carriage_floor)
             surface = CT.plane_sampler(surface_levels, hf.x0, hf.y1)
             cutting_lin = FU.Lin(w.buf, surface)
             wall_lines = [cutting_lin.dens(line, 1.0) for _, line in matched_walls]
-            zc = CT.grade_wall_toes(original, hf, wall_lines, bmask | site_mask | wkeep, surface,
+            protected = bmask | site_mask | wkeep
+            zc = CT.grade_wall_toes(original, hf, wall_lines, protected, surface,
                                     carriage_floor=carriage_floor - S.TERRAIN_UNDER_ROAD, paving=mask | deck_mask)
             if lower_roads:
                 lower_mask = PV.rasterize_polys(lower_roads, hf)
                 lower_floor = np.where(lower_mask, carriage_floor - S.TERRAIN_UNDER_ROAD, np.inf)
-                zc = CT.grade_lower_road(zc, lower_floor, bmask | site_mask | wkeep, mask | deck_mask)
+                zc = CT.grade_lower_road(zc, lower_floor, protected, mask | deck_mask)
+            portal_stats = {}
+            for portal in (p for o in cuttings for p in o.get("portals", [])):
+                prefixes = tuple(f"c:w{way}:" for way in portal["lower_osm_ways"])
+                polygon = shapely.Polygon(portal["polygon_en"])
+                zc, changed = CT.grade_portal(
+                    zc, hf, polygon, [p for p in asphalt if p.src.startswith(prefixes)],
+                    [p for p in road_parts if p.src.startswith(prefixes) and p.mat in ("verge_grass", "shoulder_gravel")],
+                    protected, S.TERRAIN_UNDER_ROAD,
+                )
+                portal_stats[portal["id"]] = changed
+            ground = CT.plane_sampler(zc, hf.x0, hf.y1)
+            toe_vertices = CT.fit_wall_verges(
+                w.buf.parts, shapely.union_all([line for _, line in matched_walls]), ground)
+            bank_join = shapely.union_all([shapely.Polygon(ring) for o in cuttings for ring in o.get("bank_joins_en", [])])
+            bank_stations = CT.join_upper_batters(road_parts, bank_join, ground) if not bank_join.is_empty else 0
         cutting_lowered = zc < original - 0.001
         rep["road_cutting"] = {"wall_lines": len(matched_walls), "paved_parts": sorted(path_grades),
                                "terrain_nodes_lowered": int(cutting_lowered.sum())}
+        if matched_walls:
+            rep["road_cutting"].update(portal_nodes=portal_stats, wall_toe_vertices=toe_vertices,
+                                       bank_join_stations=bank_stations)
         unmatched_ways = sorted(wall_ids.difference(i for i, _ in matched_walls))
         if unmatched_ways:
             rep["road_cutting"]["unmatched_ways"] = unmatched_ways

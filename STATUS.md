@@ -3163,3 +3163,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0033/0321/0338 i raport poprzedniej iteracji. Zachowano bazowe kadry PC High z obu pogód. Potwierdzono, że współdzielone dane derived są pod junctionem.
 - Następny krok: `rg -n 'grade_lower|grade_wall|separate_upper' tools/worldgen/streetscape/stage.py`; sonda warstw i korekta obwiedni.
+
+- Krok 2. Sondy GLB wskazały siatkę 1 m w Wiadukcie, trawiaste trójkąty u stopy muru i wiszący fartuch górnego pobocza przy chase. Generator dostał dolną obwiednię pasa, dopasowanie ławy i fartucha oraz odrębne testy. Pierwsza seria testów 92/92.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-slope2-w669-s25/run-world.ps1 -Script regenerate`; pełne eksporty obu kafli pod slotem heavy.

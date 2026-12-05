@@ -2,3 +2,9 @@ overrides:
   - id: dw669-wiadukt-cutting
     kind: road_cutting
     retaining_osm_ways: [719056285, 719056286, 719056287, 719056288, 719056289, 719056290, 719056291, 719056292]
+    portals:
+      - id: paderewskiego-roundabout
+        # WORKING_VALUE: limit the lower cross-section to the two carriageways and their margins.
+        lower_osm_ways: [537416627, 228641543, 601364225]
+        polygon_en: [[-270.87, 155.93], [-247.75, 136.99], [-225.11, 116.54], [-212.86, 104.59],
+                     [-234.23, 83.53], [-245.38, 94.43], [-267.50, 114.41], [-289.70, 132.57]]

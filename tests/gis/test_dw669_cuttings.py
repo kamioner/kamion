@@ -2,7 +2,7 @@ import json
 from types import SimpleNamespace
 
 import numpy as np
-from shapely.geometry import Polygon
+from shapely.geometry import LineString, Polygon, box
 
 from roads import meshing, pipeline, standards
 from roads.meshing import MeshBuf
@@ -98,6 +98,55 @@ def test_open_underpass_holds_the_lower_asphalt_and_grades_the_berm():
     np.testing.assert_array_equal(grade[hard], z[hard])
     assert grade[31, 38] == z[31, 38]
     assert grade[22, 40] > grade[22, 38] > grade[22, 36]
+
+
+def test_portal_caps_the_median_and_shoulders_where_upper_paving_has_no_lower_asphalt():
+    z = np.full((41, 41), 129.)
+    hf = SimpleNamespace(z=z, x0=0., y1=40.)
+    ground = MeshBuf()
+    for mat, x0, x1, level in (("road_asphalt", 10., 14., 123.),
+                               ("road_asphalt", 20., 24., 123.),
+                               ("verge_grass", 16., 18., 123.21)):
+        xy = np.array([[x0, 5.], [x1, 5.], [x1, 35.], [x0, 35.]])
+        ground.add("road", mat, np.column_stack([xy, np.full(4, level)]),
+                   xy, np.array([[0, 1, 2], [0, 2, 3]]), footprint=mat == "road_asphalt")
+    protected = np.zeros_like(z, dtype=bool)
+    protected[20, 7] = True
+    graded, count = cuttings.grade_portal(z, hf, box(7, 12, 27, 28), ground.parts[:2],
+                                          ground.parts[2:], protected, standards.TERRAIN_UNDER_ROAD)
+    assert count > 0
+    assert graded[20, 17] <= 123.21 - conform.SOFT_UNDER
+    assert graded[20, 25] <= 123.30
+    assert graded[20, 29] > graded[20, 27]
+    assert graded[20, 7] == graded[20, 32] == z[20, 7]
+    for step, grid in chunks.lod_grids(graded, graded < z).items():
+        en = np.array([[12.0, 20.0], [22.0, 20.0]])
+        assert chunks.sample_surface(grid, 0, 40, *en.T, step=step).max() < 123.
+
+
+def test_wall_toe_lowers_only_low_grass_and_its_collision():
+    buf = MeshBuf()
+    xy = np.array([[0., 0.], [1., 0.8], [2., 2.2]])
+    for layer, mat, level in (("road", "verge_grass", 123.5), ("collision", "collision_grass", 123.5),
+                              ("road", "verge_grass", 129.), ("road", "road_asphalt", 123.5)):
+        buf.add(layer, mat, np.column_stack([xy, np.full(3, level)]), xy, [[0, 1, 2]])
+    ground = lambda e, n: np.full_like(e, 123.)
+    assert cuttings.fit_wall_verges(buf.parts, LineString([(-1, 0), (3, 0)]), ground) == 4
+    np.testing.assert_allclose(buf.parts[0].V[:, 2], [123.04, 123.04, 123.5])
+    np.testing.assert_array_equal(buf.parts[1].V, buf.parts[0].V)
+    np.testing.assert_array_equal(buf.parts[2].V[:, 2], [129., 129., 129.])
+    np.testing.assert_array_equal(buf.parts[3].V[:, 2], [123.5, 123.5, 123.5])
+
+
+def test_upper_batter_reaches_the_bank_without_lowering_its_crown():
+    buf = MeshBuf()
+    xy = np.array([[0., 6.], [1., 6.], [0., 8.], [1., 8.]])
+    buf.add("road", "verge_grass", np.column_stack([xy, [129.5, 129., 129.5, 129.]]),
+             xy, [[0, 1, 2], [2, 1, 3]], src="test:vg")
+    ground = lambda e, n: np.full_like(e, 124.)
+    assert cuttings.join_upper_batters(buf.parts, box(-5, 0, 6, 14), ground) == 2
+    np.testing.assert_allclose(buf.parts[0].V[:, 2], [129.5, 123.96, 129.5, 123.96])
+    np.testing.assert_array_equal(buf.parts[0].V[:, :2], xy)
 
 
 def test_upper_verge_cannot_raise_a_grid_vertex_of_the_lower_cut():

@@ -2,6 +2,9 @@ overrides:
   - id: dw669-niepodleglosci-cutting
     kind: road_cutting
     retaining_osm_ways: [863559080, 863559081, 863559082, 863559083, 863559084, 863559085, 863559086, 863559087, 863559088]
+    # WORKING_VALUE: grass bank on the east side of the northern underpass in chase.
+    bank_joins_en:
+      - [[-510, 935], [-496, 935], [-496, 970], [-510, 970]]
     paved_sources:
       - bdot:7e8c07d2-3c06-11ed-b6cd-e454e883742c:0
       - osm:way/706153514:0:ddr
