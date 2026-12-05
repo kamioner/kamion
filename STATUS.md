@@ -3484,3 +3484,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zaliczone 241/241 dystrybucja i GIS (77/77 wymaganych), 111/111 perf i 286/286 audio. Obejrzano PNG dokumentu przed i po. Raport i dowody skopiowano do centralnego artifacts/codex-b532-s25/. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 i integracji, z zatwierdzonym `$build` i nowym katalogiem `$dowody`: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/prepare-odbl-review.py $build $dowody`.
+
+## codex-build12-seamz-s25
+
+- Krok 1. Przeczytano reguły, ADR 0018, 0275, 0288, 0292 i 0319 oraz raport delta2. Zebrano 15 odczytów podstawowych i 14 uzupełniających ponad próg na 12 parach. `Data/raw/derived` to junction, a w worktree brak `game/Library`.
+- Następny krok: `git diff -- tools/worldgen/qa/seam_z.py` po przygotowaniu sondy po tej samej drodze, z przekrojami LOD0 i kolizji.
