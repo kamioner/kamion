@@ -3452,3 +3452,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok. `rg -n '^def |^function ' scripts/build12-scope.py scripts/package-windows.py tools/pcperf`
 - Krok 2. Próby offline wykazały 0 błędów preflightu GLB dla czterech nieobsługiwanych trybów oraz dwa eksporty ODbL z odwołaniem poza słownik nazw KNAV.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_reimport_b317.py tests/dist/test_export_odbl_derivative.py tests/dist/test_package_windows.py`
+- Krok 3. Wyszukiwanie objęło 860 raportów i 59/59 wskazanych wcześniejszych rund. Pytest zaliczył 359/359. Obejrzano dwie plansze oraz archiwalne PNG High clear/overcast.
+- Następny krok. `git diff --check e025d9d9f..HEAD` i weryfikacja kopii raportu oraz dowodów w katalogu centralnym.
