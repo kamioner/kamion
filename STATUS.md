@@ -3450,3 +3450,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 68 i ADR 0012. W HANDOVER i raportach znaleziono zgłoszenie B-528, a w kodzie brak kontroli czterech pól transformacji obecnej w GlbReader przed filtrowaniem węzłów bez siatki.
 - Następny krok po dopisaniu regresji High/Low. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py -k node_transform`
+
+- Krok 2. Próba z manifestem testowym zwróciła błędny kod 0 w 10/10 przypadkach transformacji. Cztery kontrole bez wartości transformacji zaliczone. Log `artifacts/codex-b528-s25/pytest-przed.log`.
+- Następny krok po wdrożeniu kontroli. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py`
