@@ -3441,3 +3441,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg --files scripts tools/pcperf docs/owner | rg 'build12|stream|evidence|ODBIOR|BUILD-12'`.
 - Krok 2. Porównano audyt reimportu z ADR 0012 i czytnikiem GLB oraz bramkę PC z ADR 0266 i poprzednim B-483. Wybrano dwie próby na oddzielnych plikach. Odrzucono jako powtórkę B-172 i przypadek zgodny z regułą B-251.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r68-s25/proba.py`.
+- Krok 3. Sonda potwierdziła 0 błędów preflightu w 5/5 GLB oraz `FAIL/1 → PASS/0` po zmianie jednej próbki VRAM. Dowody zapisano lokalnie w `artifacts/codex-backlog-r68-s25/`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_reimport_b317.py tools/pcperf/tests/test_pc_metrics.py`.
