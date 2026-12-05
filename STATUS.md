@@ -3130,3 +3130,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Przy 40 ms raport pozostał identyczny bajtowo (14 klatek, 13 czystych skoków). Dla inf, -inf i nan CLI zwraca kod 2. Testy PC 250/250, GIS 77/77, perf 111/111 i audio 280/280 z jednym ostrzeżeniem SciPy.
 - Następny krok: `Get-Content artifacts/codex-b487-s25/po/*.exit`, sprawdzić raporty ścisłym dekoderem JSON, obejrzeć plansze i opublikować WYNIKI.md.
+
+- Krok 4. Sprawdzono ścisły JSON, obejrzano obie plansze przed i po oraz archiwalne kadry High clear i overcast. W katalogu centralnym zweryfikowano 45 plików SHA-256 i 21 odsyłaczy. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b487-s25/WYNIKI.md' -Encoding UTF8`, następnie integracja i kontrola na kopii pomiaru High.
