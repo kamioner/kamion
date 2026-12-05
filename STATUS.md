@@ -3464,3 +3464,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 69, HANDOVER i kod potwierdzają otwarte B-531. Przeczytano ADR 0356. Walidator odczytuje licznik nazw, a oba pola indeksu pomija.
 - Następny krok po dopisaniu regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/dist/test_export_odbl_derivative.py tests/dist/test_package_windows.py -k b531`
+
+- Krok 2. Dopisano cztery regresje obejmujące rekord nr 2 w drodze i trasie. Przed poprawką 4/4 prób zawiodły zgodnie z oczekiwaniem: eksporter oraz zwykłe pakowanie zwracały 0 dla obu błędnych wejść. Log `artifacts/codex-b531-s25/pytest-przed.log`.
+- Następny krok po wdrożeniu kontroli. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/dist/test_export_odbl_derivative.py tests/dist/test_package_windows.py -k b531`

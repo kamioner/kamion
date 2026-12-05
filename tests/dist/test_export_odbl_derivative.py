@@ -5,6 +5,7 @@ import os
 import re
 import runpy
 import struct
+import sys
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -12,7 +13,8 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 EXPORTER = REPO / "scripts/export-odbl-derivative.py"
-EXPORT = runpy.run_path(str(EXPORTER))["export"]
+EXPORTER_MODULE = runpy.run_path(str(EXPORTER))
+EXPORT = EXPORTER_MODULE["export"]
 NAV = Path("_Project/UI/Resources/CabDisplay/Nav")
 STREAM = Path("_Project/World/Runtime/Streaming/Resources/WorldStreaming")
 TILE_GRAPH = STREAM / "tile_graph.json"
@@ -21,17 +23,19 @@ MAP_PATH = NAV / "tile.bytes"
 GRAPH_PATH = NAV / "tile_route.bytes"
 
 
-def knav(*building_sources, last_index=2):
+def knav(*building_sources, last_index=2, mixed_road_name=0, route_names=(0,)):
     data = b"KNAV" + struct.pack("<H4f", 2, 0, 0, 20, 20)
     data += struct.pack("<HH", 1, 0)  # one empty name
     data += struct.pack("<H", 2)
-    for source, width in [(1, 6), (3, 9)]:
-        data += struct.pack("<BBBfHH4f", source, 1, 0, width, 0, 2, 0, 0, 20, 20)
+    for source, width, name in [(1, 6, 0), (3, 9, mixed_road_name)]:
+        data += struct.pack("<BBBfHH4f", source, 1, 0, width, name, 2, 0, 0, 20, 20)
     data += struct.pack("<H", len(building_sources))
     for number, source in enumerate(building_sources, start=1):
         index = last_index if number == len(building_sources) else 2
         data += struct.pack("<BH6f4H", source, 3, source, 1, 20, 1, 20, 20, 1, 0, 1, index)
-    data += struct.pack("<BIffHH", 3, 1, 20, 20, 0, 50)
+    data += struct.pack("<BI", 3, len(route_names))
+    for name in route_names:
+        data += struct.pack("<ffHH", 20, 20, name, 50)
     return data
 
 
@@ -151,6 +155,32 @@ def test_export_rejects_retained_outline_index_equal_to_vertex_count(assets, tmp
     with pytest.raises(ValueError, match=r"tile\.bytes: KNAV building #2 triangle index 3 out of range for 3 vertices"):
         EXPORT(root, output)
     assert output.read_bytes() == previous
+
+
+@pytest.mark.parametrize(("section", "bad_names"), [
+    ("road", {"mixed_road_name": 1}),
+    ("start route point", {"route_names": (0, 1)}),
+])
+def test_b531_export_cli_preserves_archive_on_invalid_name_index(
+    assets, tmp_path, monkeypatch, capsys, section, bad_names,
+):
+    root, _ = assets
+    output = tmp_path / "nav.zip"
+    valid = knav(1, 3, route_names=(0, 0))
+    (root / MAP_PATH).write_bytes(valid)
+    monkeypatch.setattr(sys, "argv", [str(EXPORTER), "--assets-root", str(root), "--output", str(output)])
+    EXPORTER_MODULE["main"]()
+    assert "6 data files" in capsys.readouterr().out
+    with ZipFile(output) as archive:
+        assert archive.read(f"Assets/{MAP_PATH.as_posix()}") == valid
+    previous_sha = hashlib.sha256(output.read_bytes()).hexdigest()
+
+    (root / MAP_PATH).write_bytes(knav(1, 3, **({"route_names": (0, 0)} | bad_names)))
+    with pytest.raises(SystemExit) as exc:
+        EXPORTER_MODULE["main"]()
+    assert exc.value.code == 1
+    assert f"tile.bytes: KNAV {section} #2 name index 1 out of range for 1 names" in capsys.readouterr().err
+    assert hashlib.sha256(output.read_bytes()).hexdigest() == previous_sha
 
 
 def test_generator_labels_footprints_by_geometry_and_widths_by_source(assets, tmp_path, monkeypatch):
