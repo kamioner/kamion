@@ -3316,3 +3316,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź i czysty punkt wyjścia `04ad18dcd`. Przeczytano reguły, anti-slop, wskazówki ADR z rundy 59 i raport poprzedniej rundy. Zakres obejmuje audyt offline i propozycje B-512+.
 - Następny krok: `rg --files scripts tools/pcperf tests | rg 'build12|audit|metrics|package'`, następnie porównać kandydatów z raportami i BACKLOG-S21.
+
+- Krok 2. Przejrzano 832 centralne raporty, w tym 50 rund 10–59, oraz BACKLOG-S21, ODBIOR-12, BUILD-12 i HANDOVER. Wybrano trzy osobne pliki do odtworzenia. Przeczytano ADR 0229 i 0267 dla katalogu regionów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r60-s25/proba.py`.
