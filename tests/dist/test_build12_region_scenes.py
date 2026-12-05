@@ -28,7 +28,7 @@ def build12(request, tmp_path, monkeypatch):
     for path in BASE_SCENES + region_scenes:
         scene = tmp_path / "game" / path
         scene.parent.mkdir(parents=True, exist_ok=True)
-        scene.touch()
+        scene.write_bytes(b"%YAML 1.1\n")
 
     monkeypatch.setattr(scope_cli, "ROOT", tmp_path)
     monkeypatch.setattr(scope_cli, "scope", lambda selected_stage: plan)
@@ -46,6 +46,17 @@ def test_complete_region_scene_roster(build12, capsys):
     run, scenes = build12
     assert run(scenes) == 0
     assert not capsys.readouterr().err
+
+
+def test_empty_high_tile_with_complete_log(build12, tmp_path, capsys):
+    run, scenes = build12
+    scene = "Assets/_Generated/World/bialystok-industrial-c/WorldC_High_Tile.unity"
+    path = tmp_path / "game" / scene
+    path.write_bytes(b"")
+
+    assert run(scenes) == 1
+    failure, = capsys.readouterr().err.splitlines()
+    assert "pusty plik" in failure and str(path) in failure
 
 
 @pytest.mark.parametrize("suffix", ["", "_Tile", "_High", "_High_Tile"])

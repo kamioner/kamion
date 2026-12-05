@@ -2953,3 +2953,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano obie plansze PNG z wynikami i archiwalną parą High clear/overcast. Raport WYNIKI.md i dowody są w worktree oraz w centralnym katalogu. Unity, player, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b461-s25/WYNIKI.md'` i odbiór kopii telemetrii według raportu.
+
+## codex-b463-s25 · rozpoznanie
+- Baza fa5b0d93d. Sprawdzono zasady, ADR 0235 i 0261, raport r40 oraz HANDOVER. B-463 jest otwarte. Preflight i tryb scenes używają kontroli opartej na is_file().
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b463-s25/proba.py przed` na czterech osobnych atrapach 0 B i komplecie kontrolnym.
+
+- Próba CLI przed poprawką: każda z czterech scen obcięta osobno do 0 B dała kod 0 i 4/4 scen w planie. Komplet 10 B dał kod 0, brak High Tile wyłącznie w logu dał kod 1.
+- Następny krok po wdrożeniu kontroli rozmiaru: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build_hygiene.py tests/dist/test_build12_region_scenes.py`.
+
+- Preflight uwzględnia wyłącznie niepuste pliki scen. Próby po poprawce dały kody 1 dla czterech scen 0 B, z pełną ścieżką. Komplet i błąd samego logu zachowały kody. Testy preflight oraz plansz etapów 1 i 2: 64/64.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist`.
+
+- Obejrzano obie plansze PNG z archiwalną parą High clear i overcast. Testy: GIS i dist 377/377, perf 111/111, audio 280/280 z 1 ostrzeżeniem SciPy. Raport i dowody skopiowano do centralnego katalogu z kontrolą SHA-256. Unity, import i generatory: 0. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b463-s25/WYNIKI.md'` i odbiór etapu w trybie scenes oraz wizualnym według raportu.

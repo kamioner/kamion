@@ -302,6 +302,33 @@ def test_scene_check_catalog_coverage(tmp_path):
     assert cbs.check("a-1", proj, cat, rd, False, False)["warnings"] == []
 
 
+@pytest.mark.parametrize(
+    ("variant", "suffix", "planned"),
+    [("low", "", 0), ("lowTile", "_Tile", 3), ("high", "_High", 2), ("highTile", "_High_Tile", 3)],
+)
+def test_scene_check_rejects_empty_required_scene(tmp_path, capsys, variant, suffix, planned):
+    region = "dk65-03"
+    scenes = region_scenes(region, True)
+    project = fake_project(tmp_path / "game", scenes)
+    catalog = fake_catalog(tmp_path, [region], [region])
+    regions_dir = fake_regions_dir(tmp_path, [region])
+    scene = f"{W}{region}/World_{region}{suffix}.unity"
+    path = project / scene
+    path.write_bytes(b"")
+    log = tmp_path / "build.log"
+    log.write_text(log_line(scenes), encoding="utf-8")
+
+    assert cbs.main(["--project", str(project), "--catalog", str(catalog), "--regions-dir", str(regions_dir),
+                     "--require-tiles", "--require-high", "--log", str(log), "--json"]) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert result["counts"] == {key: int(key != variant) for key, _, _ in cbs.SCENE_VARIANTS}
+    assert result["rows"][0][variant]["exists"] is False
+    assert len(result["expectedRegionScenes"]) == planned
+    assert scene not in result["expectedRegionScenes"]
+    assert result["log"]["missingInLog"] == []
+    assert any("pusty plik" in failure and str(path) in failure for failure in result["failures"])
+
+
 def test_scene_check_against_a_build_log(tmp_path):
     proj = fake_project(tmp_path / "game", region_scenes("a-1", True) + region_scenes("b-2", False))
     cat = fake_catalog(tmp_path, ["a-1", "b-2"], ["a-1", "b-2"])
