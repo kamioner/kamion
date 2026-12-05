@@ -3339,3 +3339,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Eksporter odrzuca zduplikowane nazwy przed rejestracją i odświeżaniem oraz przywraca kanoniczną pisownię pojedynczego zestawu pochodnego w miejscu. Testy katalogu i cztery bramki GIS: 162 zaliczone.
 - Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b512-s25/proba.py`, następnie testy perf i audio.
+
+- Krok 4. Próba na katalogu z repo: kod 1 przed zmianą w 2/24, po zmianie w 24/24 wariantach. Zachowane bajty 14/24 → 24/24. Kontrole mają kod 0 i 54 regiony w każdym trybie. Perf: 111, audio: 286 z 1 ostrzeżeniem SciPy. Obejrzano obie plansze i archiwalną parę High.
+- Następny krok: zapisać WYNIKI.md i opublikować `Copy-Item -Path 'artifacts/codex-b512-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b512-s25' -Force`.
