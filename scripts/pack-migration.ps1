@@ -9,12 +9,21 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Repo = (Resolve-Path "$PSScriptRoot/..").Path
+$raw = Join-Path $Repo 'Data\raw'
+$refs = Join-Path $raw 'refs'
+$smallPackage = 'A-dane-male'
+
+# Zachowaj poprzednią paczkę wraz z manifestem, gdy źródło zdjęć jest niedostępne.
+if (-not (Test-Path -LiteralPath $refs -PathType Container)) {
+    throw "Brak wymaganego katalogu: paczka '$smallPackage', źródło '$refs'."
+}
+
 $Out = (New-Item -ItemType Directory -Path $Out -Force).FullName
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $log = Join-Path $Out 'MANIFEST.txt'
 "Kamion — paczki przenosin, $(Get-Date -Format s), repo $Repo, main $(git -C $Repo rev-parse --short HEAD)" | Set-Content $log
 
-function Pack([string]$name, [string[]]$sources) {
+function Pack([string]$name, [string[]]$sources, [string]$requiredSource) {
     # Robocopy używa kodów 1–7 również przy udanym kopiowaniu.
     $PSNativeCommandUseErrorActionPreference = $false
     $zip = Join-Path $Out "kamion-$name.zip"
@@ -26,7 +35,8 @@ function Pack([string]$name, [string[]]$sources) {
     try {
         foreach ($s in $sources) {
             $src, $rel = $s.Split('|')
-            if (-not (Test-Path -LiteralPath $src)) {
+            # Jeśli wymagany katalog zniknie po walidacji, błąd zgłosi Robocopy.
+            if ($src -ne $requiredSource -and -not (Test-Path -LiteralPath $src)) {
                 "  BRAK: $s" | Add-Content -LiteralPath $log
                 continue
             }
@@ -55,18 +65,17 @@ function Pack([string]$name, [string[]]$sources) {
     }
 }
 
-$raw = Join-Path $Repo 'Data\raw'
 $mem = 'C:\Users\matma\.claude\projects\C--Users-matma-Documents-Claude-kamion\memory'
 
 # 1) Małe i niezastąpione: zdjęcia właściciela, produkty Fab, Mapillary, OSM, CC0 + pamięć sesji + pliki lokalne repo
-Pack 'A-dane-male' @(
-    "$raw\refs|Data\raw\refs",
+Pack $smallPackage @(
+    "$refs|Data\raw\refs",
     "$raw\fab|Data\raw\fab",
     "$raw\mapillary|Data\raw\mapillary",
     "$raw\osm|Data\raw\osm",
     "$raw\cc0|Data\raw\cc0",
     "$mem|_pamiec-claude\memory"
-)
+) -requiredSource $refs
 # 2) GUGiK (ortofoto, NMT, BDOT) — da się pobrać ponownie, ale to wiele godzin
 if (-not $SkipGugik) { Pack 'B-gugik' @("$raw\gugik|Data\raw\gugik") }
 # 3) Zbudowany świat (GLB kafli) — da się odbudować generatorem (~kilkanaście godzin), więc pakujemy

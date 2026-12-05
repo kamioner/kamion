@@ -3393,3 +3393,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda potwierdziła 12 porównań na listach 274 i 326 scen. Obejrzano obie plansze i parę archiwalną High clear/overcast. Skopiowano i zweryfikowano SHA-256 12 artefaktów w katalogu centralnym. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `& $wg -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log`, następnie próby na kopiach logu i odbiór z WYNIKI.md.
+
+## codex-b521-s25
+
+- Krok 1. Audyt kodu, HANDOVER i raportów B-411 / rundy 64 potwierdził otwarte B-521. Reguła opcjonalnych źródeł pomija również brakujący katalog zdjęć.
+- Następny krok: rozszerzyć i uruchomić `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1 -Observe` na kodzie bazowym.
+
+- Krok 2. Próba PowerShell potwierdziła komplet 6/6. Brak refs daje kod 0 i ZIP 5/6 oraz podmienia poprzedni ZIP. Plik zamiast katalogu daje Robocopy 16 i nadpisuje manifest przy ponowieniu.
+- Następny krok: zabezpieczyć katalog refs w `scripts/pack-migration.ps1` i uruchomić `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1`.
+
+- Krok 3. Dodano sprawdzenie katalogu przed tworzeniem katalogu wyjściowego i manifestu; źródło wymagane trafia do Robocopy także po zniknięciu między walidacją a kopiowaniem. Próba PowerShell 10/10, w tym oba ponowienia z identycznym ZIP-em i manifestem.
+- Następny krok: uruchomić GIS, perf i audio offline przez `wgpy.cmd` oraz `test-audio.ps1`.
+
+- Krok 4. Przeszły testy GIS 77/77, perf 111/111 oraz audio 286/286. Audio zgłosiło jedno ostrzeżenie SciPy o długości próbki.
+- Następny krok: wygenerować i obejrzeć plansze `przed.png` i `po.png`, dołączyć archiwalne High clear/overcast do WYNIKI.md.
+
+- Krok 5. Obejrzano dwie plansze z prób oraz archiwalne ujęcia High clear/overcast. Opublikowano WYNIKI.md i potwierdzono zgodny SHA-256 11 plików w centralnym katalogu dowodów. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: po integracji wykonać `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1`, następnie planowy odbiór odtworzenia gry z kopii według WYNIKI.md.

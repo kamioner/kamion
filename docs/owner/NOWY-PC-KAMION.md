@@ -12,6 +12,7 @@ Nowa maszyna: i5-10400F, 64 GB DDR4, GTX 1070, NVMe, Windows (świeża instalacj
 | Unity `Library`, `_Generated`, venv Pythona | — | NIE przenosimy: odtwarzają się (pierwszy import Win64 to kilka godzin) |
 
 Paczki tworzy na starym komputerze: `pwsh scripts/pack-migration.ps1 -Out C:\KAMION-PRZENOSINY` → `MANIFEST.txt` z SHA-256.
+Przed uruchomieniem udostępnij katalog `Data/raw/refs`. Jeśli katalogu brakuje lub w jego miejscu jest plik, skrypt kończy się błędem przed zmianą poprzedniej paczki A i jej manifestu.
 
 ## 1. Właściciel (ręcznie, ~15 min)
 1. Konto Windows **`matma`** (ścieżki w pamięci Claude: `C:\Users\matma\...`).
