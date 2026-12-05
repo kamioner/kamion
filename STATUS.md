@@ -3475,3 +3475,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-build12-integ2-s25 — zasoby runtime i zakres
 - Route links 65/65 i korytarze 10/10 zachowały identyfikatory. Generator odświeżył 11 geometrii i 3 zestawy połączeń. Tile graph i katalog już zgadzały się z generatorem. Scope 68/81, oba etapy korytarzy zgodne.
 - Następny krok: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/build12-s25/integration/seams.md'` i pomiary wysokości bez próbek.
+
+## codex-build12-integ2-s25 — nawigacja
+- KNAV 81/81 wobec runnera i właściwej rewizji generatora. KRTG strict 74/81, 26 via-way, 39 niezmapowanych: 17 lokalnych, 19 przyciętych i 3 alejki. Wersjonowane KRTG 81/81 identyczne z bazą. Testy nawigacji 83/83.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ2-s25/seam-coverage.py` po zapisie pomiarów.
