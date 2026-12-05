@@ -3262,3 +3262,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, standard anti-slop, ADR 0080 i raport rundy 56. Kod na bazie `eb64718f0` nie odrzuca zera klatek. HANDOVER i raporty nie wykazały wcześniejszego wdrożenia B-505.
 - Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b423.py -k unusable_directory` po dodaniu regresji.
+
+- Krok 2. CLI przed zmianą zwróciło 0 i zapisało `n=0` dla overcast z samą maską. Dziesięć nowych prób regresyjnych ujawniło brak walidacji przed pomiarem.
+- Następny krok: dodać walidację w `frame_paths`, potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b423.py tests/gis/test_static_audit_cli.py`.
