@@ -3049,3 +3049,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 3. Testy dały 153 zaliczone i 4 porażki GIS. Raport bazowy #12 dokumentuje te same porażki i wynik C/High 2 007 182 przy limicie 2 000 000.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b479-s25/proba.ps1`
+- Krok 4. Streaming 80/80. W próbach CLI pełne 2/2 daje kod 0, brak drugiej sceny 0 → 1 względem bazy. Obejrzano plansze przed/po i archiwum High clear/overcast. Raport i dowody skopiowano do centralnego `artifacts/codex-b479-s25`.
+- Następny krok dla lidera: `git log --oneline 5082914f9..codex-b479-s25`, a po publikacji #12 integracja gałęzi i próba C → Knyszyn według WYNIKI.md.
