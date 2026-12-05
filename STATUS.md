@@ -3011,3 +3011,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda CLI przed i po potwierdziła 274 i 326 unikalnych scen, kod 0 → 1 po zamianie w obu etapach. Obejrzano obie plansze PNG. Tests/dist i cztery bramki GIS: 398 zaliczonych, 0 porażek (189,57 s). Raport i dowody skopiowano do centralnego artifacts/codex-b471-s25.
 - Następny krok lidera po publikacji #12 `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log` na zintegrowanej gałęzi w projekcie użytym do buildu. Brak kafli do odświeżenia.
+
+## codex-b474-s25
+
+- Krok 1. Sprawdzono zasady, ADR 0012, kod, HANDOVER i centralne WYNIKI. B-474 pozostawało otwarte. Sonda przed zmianą dała 4 porażki i 52 zaliczenia, a preflight obu dostępnych etapów zwrócił 0.
+- Następny krok po wdrożeniu kontroli zakresu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.

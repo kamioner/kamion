@@ -155,9 +155,60 @@ def test_view_of_external_buffer_keeps_existing_behavior(preflight, tmp_path, ca
     assert not capsys.readouterr().err
 
 
-def test_embedded_buffer_and_view_are_checked_without_reading_bin(preflight):
+@pytest.mark.parametrize("view,accessor,bin_size,diagnostic", [
+    pytest.param(
+        {"byteOffset": 8, "byteLength": 36}, {"count": 3},
+        44, None, id="packed-exact-fit",
+    ),
+    pytest.param(
+        {"byteOffset": 8, "byteLength": 36}, {"count": 4},
+        44, "zakres [8, 56) B poza bufferViews[0] [8, 44) B", id="past-bin",
+    ),
+    pytest.param(
+        {"byteOffset": 8, "byteLength": 36}, {"count": 4},
+        56, "zakres [8, 56) B poza bufferViews[0] [8, 44) B", id="into-next-view",
+    ),
+    pytest.param(
+        {"byteLength": 48, "byteStride": 16}, {"byteOffset": 4, "count": 3},
+        48, None, id="stride-exact-fit",
+    ),
+    pytest.param(
+        {"byteLength": 48, "byteStride": 16}, {"byteOffset": 8, "count": 3},
+        52, "zakres [8, 52) B poza bufferViews[0] [0, 48) B", id="stride-overrun",
+    ),
+    pytest.param(
+        {"byteLength": 23}, {"componentType": 5121, "type": "MAT3", "count": 2},
+        24, None, id="matrix-without-final-padding",
+    ),
+    pytest.param(
+        {"byteLength": 22}, {"componentType": 5121, "type": "MAT3", "count": 2},
+        24, "zakres [0, 23) B poza bufferViews[0] [0, 22) B", id="matrix-overrun",
+    ),
+])
+def test_embedded_accessor_range_in_reimport(preflight, tmp_path, capsys, view, accessor, bin_size, diagnostic):
+    views = [{"buffer": 0, **view}]
+    view_end = view.get("byteOffset", 0) + view["byteLength"]
+    if view_end % 4 == 0 and bin_size > view_end:
+        views.append({"buffer": 0, "byteOffset": view_end, "byteLength": bin_size - view_end})
+    accessors = [{"bufferView": 0, "componentType": 5126, "type": "VEC3", **accessor}]
+    content = glb_with_buffer({"byteLength": bin_size}, bin_size, bufferViews=views, accessors=accessors)
+    (tmp_path / CHUNK).write_bytes(content)
+
+    assert preflight() == (1 if diagnostic else 0)
+    result = capsys.readouterr()
+    if diagnostic:
+        assert not result.out
+        assert CHUNK.as_posix() in result.err
+        assert f"accessors[0]: {diagnostic}" in result.err
+    else:
+        assert not result.err
+    assert (tmp_path / CHUNK).read_bytes() == content
+
+
+def test_embedded_accessor_is_checked_without_reading_bin(preflight):
     views = [{"buffer": 0, "byteLength": 37}]
-    content = glb_with_buffer({"byteLength": 37}, 40, bufferViews=views)
+    accessors = [{"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3}]
+    content = glb_with_buffer({"byteLength": 37}, 40, bufferViews=views, accessors=accessors)
     stream = io.BytesIO(content)
     read = Mock(wraps=stream.read)
     stream.read = read
