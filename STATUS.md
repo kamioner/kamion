@@ -3364,3 +3364,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, plan odbioru #12, HANDOVER i raport rundy 62. Do odtworzenia wybrano status zakończenia buildu w audycie scen oraz obsługę nieczytelnych PNG w niefiltrowanym pomiarze asfaltu.
 - Następny krok: przygotować i wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r63-s25/proba.py`.
+
+- Krok 2. Sonda potwierdziła 6 fałszywie poprawnych wyników audytu scen na dwóch etapach oraz kod 0 dla nieczytelnego PNG i dla pustego drugiego katalogu klatek. Zapisano 14 prób i inwentarz rund 10–62.
+- Następny krok: wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tests/dist/test_build12_region_scenes.py`.
