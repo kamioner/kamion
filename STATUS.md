@@ -2966,3 +2966,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano obie plansze PNG z archiwalną parą High clear i overcast. Testy: GIS i dist 377/377, perf 111/111, audio 280/280 z 1 ostrzeżeniem SciPy. Raport i dowody skopiowano do centralnego katalogu z kontrolą SHA-256. Unity, import i generatory: 0. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b463-s25/WYNIKI.md'` i odbiór etapu w trybie scenes oraz wizualnym według raportu.
+
+## codex-b465-s25 · rozpoznanie
+- Baza 963971f10. Zasady, ADR 0271 i 0276, HANDOVER oraz raporty potwierdzają otwarte B-465. Na jednej atrapie pusta UnityPlayer.dll dała kod 0 w planie, przy pierwszej publikacji i przy ponowieniu. Zdrowa 9 B: kod 0. Brak pliku: kod 2.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b465-s25/proba.py po`.
