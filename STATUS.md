@@ -3291,3 +3291,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z wierszem B-506, czterema PNG i logami. Porównano SHA-256 12 plików oraz sprawdzono 11 odnośników. Kafle do odświeżenia: 0. Import w Unity i świeże kadry High: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`, potem kontrola Unity według WYNIKI.md.
+
+## codex-b508-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, ADR 0276 i 0291 oraz raport rundy 58. Raporty i HANDOVER nie wykazują wdrożenia B-508. Skrypt nie odczytuje metadanych skrótu danych playera.
+- Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
