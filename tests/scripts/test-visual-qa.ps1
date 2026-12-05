@@ -40,7 +40,10 @@ function Invoke-UnityBatch {
                 New-Item -ItemType Directory -Path $variant | Out-Null
                 if ($case -ne 'matrix-missing' -or $variant -notlike '*2560x1080-night') {
                     $damage = if ($case -eq 'matrix-corrupt' -and $size -eq '2560x1080' -and $light -eq 'night') { 'header-only' }
-                    Write-FakePng (Join-Path $variant 'cab-driver.png') $damage
+                    $id = if ($case -eq 'matrix-wrong-camera' -and $size -eq '2560x1080' -and $light -eq 'night') {
+                        'cab-dash'
+                    } else { 'cab-driver' }
+                    Write-FakePng (Join-Path $variant "$id.png") $damage
                 }
             }
         }
@@ -65,6 +68,8 @@ function Invoke-UnityBatch {
         if ($case -like '*-envcube') { Write-FakePng (Join-Path $dest 'cab-driver_envcube.png') }
         if ($case -eq 'plain-mask') { Write-FakePng (Join-Path $dest 'cab-driver_mask.png') }
         if ($case -eq 'plain-mirror') { Write-FakePng (Join-Path $dest 'mirror_L.png') }
+        if ($case -eq 'filter-wrong-camera') { Write-FakePng (Join-Path $dest 'cab-dash.png') }
+        if ($case -like '*-filter-typo') { $result = 'VISUALQA_RESULT: OK rendered=1' }
     }
     if ($case -eq 'no-count') { $result = 'VISUALQA_RESULT: OK' }
     if ($case -eq 'zero-count') { $result = 'VISUALQA_RESULT: OK rendered=0' }
@@ -115,6 +120,17 @@ function Invoke-UnityBatch {
         @{ Name = 'matrix-complete'; Code = 0; Count = '9/9' }
         @{ Name = 'matrix-missing'; Code = 1; Count = '9/9'; Message = '7/9 matrix directories' }
         @{ Name = 'matrix-corrupt'; Code = 1; Count = '9/9'; Invalid = '2560x1080-night/cab-driver.png' }
+        @{ Name = 'filter-complete'; Code = 0; Count = '2/2'; Cameras = 'CAB_DRIVER,cab-dash,CAB_DASH'; Lighting = 'clear' }
+        @{ Name = 'plain-filter-typo'; Code = 1; Count = '1/1'; Cameras = 'cab-driver,cab-dahs'; Missing = 'cab-dahs'; Lighting = 'overcast' }
+        @{ Name = 'filter-wrong-camera'; Code = 1; Count = '2/2'; Cameras = 'cab-driver,cab-mirror-front'; Missing = 'cab-mirror-front' }
+        @{ Name = 'filter-stale'; Code = 1; Count = '1/2'; Cameras = 'cab-driver,cab-dash'; Missing = 'cab-dash' }
+        @{ Name = 'filter-header-only'; Code = 1; Count = '2/2'; Cameras = 'cab-driver,cab-dash'; Missing = 'cab-dash'; Invalid = 'cab-dash.png' }
+        @{ Name = 'd3d-filter-complete'; Code = 0; Count = '2/2'; Cameras = 'cab-driver,cab-dash'; Message = 'accepted' }
+        @{ Name = 'd3d-filter-typo'; Code = 1; Count = '1/1'; Cameras = 'cab-driver,cab-dahs'; Missing = 'cab-dahs' }
+        @{ Name = 'mono-filter-complete'; Code = 0; Count = '2/2'; Cameras = 'cab-driver,cab-dash'; Message = 'accepted' }
+        @{ Name = 'mono-filter-typo'; Code = 1; Count = '1/1'; Cameras = 'cab-driver,cab-dahs'; Missing = 'cab-dahs' }
+        @{ Name = 'matrix-filter-complete'; Code = 0; Count = '9/9'; Cameras = 'CAB_DRIVER' }
+        @{ Name = 'matrix-wrong-camera'; Code = 1; Count = '9/9'; Cameras = 'CAB_DRIVER'; Missing = 'CAB_DRIVER'; MissingDir = '2560x1080-night' }
     )
     $failures = foreach ($case in $cases) {
         $dest = Join-Path $fixture $case.Name
@@ -125,17 +141,22 @@ function Invoke-UnityBatch {
             (Get-Item -LiteralPath $stale).LastWriteTimeUtc = [datetime]::UtcNow.AddDays(-1)
         }
         $env:KAMION_QA_NAV_MATRIX = if ($case.Name -like 'matrix-*') { '1' } else { $null }
-        $output = & pwsh -NoProfile -File "$scripts/visual-qa.ps1" -Scene DrivingLab -Tier High -Pc -OutputDir $dest 2>&1
+        $options = @()
+        if ($case.Cameras) { $options += @('-Cameras', $case.Cameras) }
+        if ($case.Lighting) { $options += @('-Lighting', $case.Lighting) }
+        $output = & pwsh -NoProfile -File "$scripts/visual-qa.ps1" -Scene DrivingLab -Tier High -Pc -OutputDir $dest @options 2>&1
         $code = $LASTEXITCODE
         $message = $output -join "`n"
-        $summary = ($output | Where-Object { "$_" -match 'fresh main PNGs|invalid rendered count|invalid PNG|accepted|visual-qa FAILED|\.png\s+\d+ KB' }) -join ' | '
+        $summary = ($output | Where-Object { "$_" -match 'fresh main PNGs|invalid rendered count|invalid PNG|missing requested camera|accepted|visual-qa FAILED|\.png\s+\d+ KB' }) -join ' | '
         $summary = $summary.Replace($fixture, '<fixture>')
         Write-Host "$($case.Name) exit=$code | $summary"
         $count = $case['Count']
         $invalid = if ($case.Invalid) { [IO.Path]::GetFullPath((Join-Path $dest $case.Invalid)) }
+        $missingDir = if ($case.MissingDir) { Join-Path $dest $case.MissingDir } else { $dest }
         if ($code -ne $case.Code -or ($count -and $message -notlike "*$count fresh main PNGs*") -or
             ($case.Message -and $message -notlike "*$($case.Message)*") -or
             ($invalid -and -not $message.Contains("invalid PNG '${invalid}'")) -or
+            ($case.Missing -and -not $message.Contains("missing requested camera IDs in '${missingDir}': '$($case.Missing)'")) -or
             ($case.Code -ne 0 -and $message -match 'frames; accepted')) {
             $case.Name
         }

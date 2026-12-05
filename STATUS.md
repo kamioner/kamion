@@ -3316,3 +3316,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt rundy 59, raportów, HANDOVER i kodu potwierdził lukę B-510. Przeczytano ADR 0051 i 0083. Runner porównuje ID bez rozróżniania wielkości liter, zamieniając `_` na `-`.
 - Następny krok: rozszerzyć sondę i zebrać wynik bazowy przez `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1 -Observe`.
+
+- Krok 2. Próba bazowa na atrapie runnera potwierdziła pięć błędnych zaliczeń: literówka, podstawiony PNG, niepełny zestaw przy obu sygnaturach zamknięcia i zły PNG w macierzy. Stary i uszkodzony PNG nie dawały komunikatu o brakującym ID.
+- Następny krok: wdrożyć sprawdzanie pokrycia i uruchomić `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1`.
