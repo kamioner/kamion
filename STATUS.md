@@ -3450,3 +3450,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard grafiki i raport rundy 68. Baza audytu `e025d9d9f`. Zakres obejmuje propozycje poprawek narzędzi offline.
 - Następny krok. `rg -n '^def |^function ' scripts/build12-scope.py scripts/package-windows.py tools/pcperf`
+- Krok 2. Próby offline wykazały 0 błędów preflightu GLB dla czterech nieobsługiwanych trybów oraz dwa eksporty ODbL z odwołaniem poza słownik nazw KNAV.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_reimport_b317.py tests/dist/test_export_odbl_derivative.py tests/dist/test_package_windows.py`
