@@ -2983,3 +2983,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono dwie rozłączne usterki. Konflikt aliasu przeszedł eksport i kontrolę z kodem 0, ale wskazany dk65-04 rozwiązał się do dk65-03. Postbuild po zawężeniu zgłosił 3 skróty, lecz zostawił 4 na dysku. Warianty kontrolne mają oczekiwane wyniki.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_region_catalog_0267.py tests/dist/test_postbuild_windows.py tests/dist/test_build_hygiene.py`.
+
+- Cztery bramki budżetowe i regresje katalogu oraz postbuildu: 194/194. Obejrzano obie plansze z archiwalnym High clear/overcast. Filtr pakowania z aktualną listą scen odrzuca pozostawiony skrót B-470.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r43-s25/WYNIKI.md` po zapisaniu raportu, a następnie kopiowanie dowodów do katalogu centralnego.
