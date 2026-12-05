@@ -3181,3 +3181,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Wiadukt zapisany w 4474 s: 64 chunki High oraz 64 Low. Na obu osiach po 0/10 660 trafień >0,15 m w każdym badanym LOD. W punkcie E −234,476 N 108,705 grunt 147,497 → 142,837 m. Ława Wiaduktu w sondzie p95 0,199 → 0,146 m wzniosu na 0,58 m. Trwa pełny eksport Starosielc.
 - Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/regenerate-dw669-starosielce.log -Tail 10`; potem `pwsh -NoProfile -File artifacts/codex-slope2-w669-s25/vqa.ps1`.
+
+- Krok 8. Starosielce zapisane w 4574,8 s: po 64 chunki High oraz Low. Południe: 2 → 0 i 429 → 0 trafień >0,15 m w LOD0 po 4550 prób. Północ bez trafień w 8710 próbach na jezdnię. W chase stopa fartucha z +5,256–5,322 m zeszła na ok. −0,04 m względem siatki gruntu. Pełne eksporty obu kafli przeniesiono do katalogu dowodów ze sprawdzonymi SHA-256.
+- Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/vqa-run.txt -Tail 10`; zaczekać na import i 12 PNG, potem uruchomić `compare-vqa.ps1`.
