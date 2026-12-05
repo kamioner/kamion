@@ -7,8 +7,8 @@ into the player, and which of them are missing in game/Assets/_Generated (not im
     python scripts/check-build-scenes.py --log artifacts/logs/build-win-<ts>.log   # + compare with a finished build
     python scripts/check-build-scenes.py --project <other checkout>/game --json
 
-Where the list comes from (nothing is typed by hand): EditorBuildSettings.asset holds only Boot, DrivingLab and WorldC
-and is never changed; the region scenes are added in memory by Game.Editor.Build.RegionBuildList from the start-menu
+Where the list comes from: enabled scenes from EditorBuildSettings.asset form the base list;
+the region scenes are added in memory by Game.Editor.Build.RegionBuildList from the start-menu
 catalog (game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json, sets d67 / d67-full written by
 scripts/export-region-catalog.py). This script resolves the same spec with the same rules (package-windows.py
 resolve_regions = RegionCatalog.Resolve) and applies RegionBuildList.ComposeScenes: per region the Low scene
@@ -17,6 +17,7 @@ resolve_regions = RegionCatalog.Resolve) and applies RegionBuildList.ComposeScen
 
 Checks (exit 1 when one fails):
   - only nonempty scene files count as available on disk;
+  - #12 preflight without a log: required startup scenes are enabled and present, with Boot first;
   - every region of the spec has its Low scene (else the build fails without -RegionsAllowMissing);
   - --require-tiles: every Low tile scene exists (streaming / Kamion-korytarz.cmd need them; WorldStreamer keeps a seam
     closed when the neighbour's tile scene is not in the build);
@@ -118,8 +119,12 @@ def log_scenes(log_text: str) -> list[str]:
 
 def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_tiles: bool, require_high: bool,
           with_high: bool = True, log_text: str | None = None, *, strict_region_log: bool = False,
-          required_log_scenes: tuple[str, ...] = (), required_first_log_scene: str | None = None) -> dict:
-    """With strict_region_log (#12), require all four scene paths per region in the log regardless of disk state."""
+          required_log_scenes: tuple[str, ...] = (), required_first_log_scene: str | None = None,
+          required_startup_scenes: tuple[str, ...] = ()) -> dict:
+    """Without a log, require the startup scenes in settings, with the first tuple entry first.
+
+    With strict_region_log (#12), require all four scene paths per region in the log regardless of disk state.
+    """
     cat = json.loads(catalog.read_text(encoding="utf-8-sig"))
     errors: list[str] = []
     regions = pw.resolve_regions(cat, spec, errors)
@@ -142,6 +147,22 @@ def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_ti
 
     rows = region_rows(regions, available)
     failures = [f"spec: {e}" for e in errors]
+    if log_text is None and required_startup_scenes:
+        settings = project / "ProjectSettings/EditorBuildSettings.asset"
+        try:
+            enabled = pw._base_scenes(settings)
+        except FileNotFoundError:
+            failures.append(f"Brak pliku {settings}: wymagane sceny {', '.join(required_startup_scenes)}")
+        else:
+            first = required_startup_scenes[0]
+            if first in enabled and enabled[0] != first:
+                failures.append(f"{settings}: pierwsza włączona scena powinna być {first}, jest {enabled[0]}")
+            for scene in required_startup_scenes:
+                if scene not in enabled:
+                    failures.append(f"{settings}: brak włączonego wpisu {scene}")
+                if not available(scene):
+                    detail = empty_detail(scene)
+                    failures.append(f"{scene}{detail}" if detail else f"{scene}: brak pliku sceny {project / scene}")
     failures += [f"{r['region']}: Low scene missing {r['low']['path']} (scripts/import-region.ps1 -Region {r['region']})"
                  f"{empty_detail(r['low']['path'])}"
                  for r in rows if not r["low"]["exists"]]

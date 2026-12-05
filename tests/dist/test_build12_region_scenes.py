@@ -13,6 +13,14 @@ BASE_SCENES = [
 ]
 
 
+def write_build_settings(project, entries):
+    settings = project / "ProjectSettings/EditorBuildSettings.asset"
+    settings.parent.mkdir(exist_ok=True)
+    roster = "".join(f"  - enabled: {enabled}\n    path: {path}\n" for path, enabled in entries)
+    settings.write_text(f"EditorBuildSettings:\n  m_Scenes:\n{roster}  m_configObjects: {{}}\n",
+                        encoding="utf-8")
+
+
 @pytest.fixture(params=[(1, 68), (2, 81)], ids=["stage-1", "stage-2"])
 def build12(request, tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(SCRIPTS))
@@ -33,13 +41,76 @@ def build12(request, tmp_path, monkeypatch):
     monkeypatch.setattr(scope_cli, "ROOT", tmp_path)
     monkeypatch.setattr(scope_cli, "scope", lambda selected_stage: plan)
     log = tmp_path / "synthetic-build.log"
-    monkeypatch.setattr("sys.argv", ["build12-scope.py", "--stage", str(stage), "--mode", "scenes", "--log", str(log)])
+    write_build_settings(tmp_path / "game", [(scene, 1) for scene in BASE_SCENES])
 
-    def run(scenes):
-        log.write_text("[BUILD] Windows x64 synthetic scenes=[" + ", ".join(scenes) + "]\n", encoding="utf-8")
+    def run(scenes=None):
+        argv = ["build12-scope.py", "--stage", str(stage), "--mode", "scenes"]
+        if scenes is not None:
+            log.write_text("[BUILD] Windows x64 synthetic scenes=[" + ", ".join(scenes) + "]\n", encoding="utf-8")
+            argv += ["--log", str(log)]
+        monkeypatch.setattr("sys.argv", argv)
         return scope_cli.main()
 
     return run, BASE_SCENES + region_scenes
+
+
+def test_complete_startup_settings(build12, tmp_path, capsys):
+    run, _ = build12
+    write_build_settings(tmp_path / "game", [("Assets/Disabled.unity", 0), *[(scene, 1) for scene in BASE_SCENES]])
+    assert run() == 0
+    assert not capsys.readouterr().err
+
+
+@pytest.mark.parametrize("scene", BASE_SCENES, ids=["boot", "driving-lab"])
+@pytest.mark.parametrize("defect", ["disabled", "omitted", "missing-file", "empty-file"])
+def test_incomplete_startup_settings(build12, tmp_path, capsys, scene, defect):
+    run, _ = build12
+    project = tmp_path / "game"
+    if defect == "disabled":
+        write_build_settings(project, [(path, int(path != scene)) for path in BASE_SCENES])
+    elif defect == "omitted":
+        write_build_settings(project, [(path, 1) for path in BASE_SCENES if path != scene])
+    elif defect == "missing-file":
+        (project / scene).unlink()
+    else:
+        (project / scene).write_bytes(b"")
+
+    assert run() == 1
+    failure, = capsys.readouterr().err.splitlines()
+    assert scene in failure
+    reason = {"disabled": "brak włączonego wpisu", "omitted": "brak włączonego wpisu",
+              "missing-file": "brak pliku sceny", "empty-file": "pusty plik"}
+    assert reason[defect] in failure
+
+
+@pytest.mark.parametrize("first", [BASE_SCENES[1], "Assets/Extra Scene.unity"], ids=["driving-lab", "space-in-path"])
+def test_boot_must_be_first_enabled_scene(build12, tmp_path, capsys, first):
+    run, _ = build12
+    entries = [(first, 1), (BASE_SCENES[0], 1)]
+    if first != BASE_SCENES[1]:
+        entries.append((BASE_SCENES[1], 1))
+    write_build_settings(tmp_path / "game", entries)
+    assert run() == 1
+    failure, = capsys.readouterr().err.splitlines()
+    assert BASE_SCENES[0] in failure and first in failure
+    assert "pierwsza włączona scena" in failure
+
+
+def test_missing_editor_build_settings(build12, tmp_path, capsys):
+    run, _ = build12
+    (tmp_path / "game/ProjectSettings/EditorBuildSettings.asset").unlink()
+    assert run() == 1
+    failure, = capsys.readouterr().err.splitlines()
+    assert "Brak pliku" in failure and "EditorBuildSettings.asset" in failure
+    assert all(scene in failure for scene in BASE_SCENES)
+
+
+def test_finished_log_does_not_depend_on_current_startup_settings(build12, tmp_path, capsys):
+    run, scenes = build12
+    (tmp_path / "game/ProjectSettings/EditorBuildSettings.asset").unlink()
+    (tmp_path / "game" / BASE_SCENES[0]).unlink()
+    assert run(scenes) == 0
+    assert not capsys.readouterr().err
 
 
 def test_complete_region_scene_roster(build12, capsys):

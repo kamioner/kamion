@@ -372,7 +372,7 @@ def main() -> int:
             result = cbs.check(plan["spec"], ROOT / "game", cbs.pw.REGION_CATALOG, ROOT / "Data/Regions",
                                require_tiles=True, require_high=True, log_text=log,
                                strict_region_log=True, required_log_scenes=STARTUP_SCENES,
-                               required_first_log_scene=BOOT_SCENE)
+                               required_first_log_scene=BOOT_SCENE, required_startup_scenes=STARTUP_SCENES)
             plan["counts"] = result["counts"]
             plan["errors"].extend(result["failures"])
             if log is not None:
