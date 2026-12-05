@@ -3464,3 +3464,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0012, raport r69 i HANDOVER. B-528 jest już scalone. Preflight wciąż sprawdza jedynie pozycje prymitywów.
 - Następny krok po dodaniu próby: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py -k primitive_mode`.
+- Krok 2. Próby reimportu High/Low na bazie: 6/6 poprawnych wejść z kodem 0 i 18/18 wadliwych wejść przepuszczonych z kodem 0. Zapisano log i JUnit.
+- Następny krok: `git diff -- scripts/build12-scope.py` po dodaniu kontroli `mode` w istniejącym przebiegu siatek.

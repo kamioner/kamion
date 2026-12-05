@@ -577,6 +577,53 @@ def test_mesh_primitive_position_in_reimport(preflight, tmp_path, capsys, tier, 
     assert (tmp_path / path).read_bytes() == content
 
 
+@pytest.mark.parametrize("tier,path", [("High", SECOND_HIGH), ("Low", SECOND_LOW)])
+@pytest.mark.parametrize("fields,accepted", [
+    pytest.param({}, True, id="absent"),
+    pytest.param({"mode": None}, True, id="null"),
+    pytest.param({"mode": 4}, True, id="triangles"),
+    pytest.param({"mode": 0}, False, id="points"),
+    pytest.param({"mode": 1}, False, id="lines"),
+    pytest.param({"mode": 2}, False, id="line-loop"),
+    pytest.param({"mode": 3}, False, id="line-strip"),
+    pytest.param({"mode": 5}, False, id="triangle-strip"),
+    pytest.param({"mode": 6}, False, id="triangle-fan"),
+    pytest.param({"mode": 4.0}, False, id="float"),
+    pytest.param({"mode": "4"}, False, id="string"),
+    pytest.param({"mode": True}, False, id="boolean"),
+])
+def test_mesh_primitive_mode_in_reimport(preflight, tmp_path, capsys, tier, path, fields, accepted):
+    primitive = {"attributes": {"POSITION": 0}, "indices": 1}
+    content = glb_with_buffer(
+        {"byteLength": 42}, 44,
+        bufferViews=[{"buffer": 0, "byteLength": 36}, {"buffer": 0, "byteOffset": 36, "byteLength": 6}],
+        accessors=[
+            {"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3},
+            {"bufferView": 1, "componentType": 5123, "type": "SCALAR", "count": 3},
+        ],
+        meshes=[
+            {"primitives": [dict(primitive, mode=5)]},  # Unreferenced.
+            {"primitives": [primitive, {**primitive, **fields}]},
+        ],
+        nodes=[{}, {"mesh": 1}], scenes=[{"nodes": [0]}], scene=0,
+    )
+    (tmp_path / path).write_bytes(content)
+
+    code = preflight()
+    result = capsys.readouterr()
+    if accepted:
+        assert code == 0
+        assert not result.err
+    else:
+        assert code == 1
+        assert not result.out
+        assert len(result.err.splitlines()) == 1
+        assert f"kafel knyszyn, chunk 1_0, {tier}: {path.as_posix()}" in result.err
+        assert f"meshes[1].primitives[1].mode={fields['mode']!r}:" in result.err
+        assert "TRIANGLES" in result.err
+    assert (tmp_path / path).read_bytes() == content
+
+
 @pytest.mark.parametrize("tier,path,node_index", [("High", CHUNK, 0), ("Low", LOW, 1)])
 @pytest.mark.parametrize("fields,unsupported", [
     pytest.param({}, None, id="absent"),
