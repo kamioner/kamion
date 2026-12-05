@@ -2992,3 +2992,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza 2a7924b83. Odczytano reguły, rundę 43, plan #12 i ADR-y 0229, 0261, 0276, 0291. Wytypowano trzy przypadki do odtworzenia na danych zastępczych.
 - Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r44-s25/proba.py`.
+- Sonda odtworzyła 3 luki. Zamiana Boot/DrivingLab daje 0 w obu zakresach mimo Boot z indeksem 1. Dwie różne etykiety buildu dają identyczne podsumowanie A/B. EXE 0 B z parami zgodnych sum SHA przechodzi dry-run i zastępuje wszystkie 3 produkty dystrybucji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist tests/scripts/test_d3d_summary.py`.
