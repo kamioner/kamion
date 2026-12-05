@@ -3496,3 +3496,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 3. Odtworzono KRTG 81/81 w strict z przypiętym PBF do dowodów. Wersje 73 v2 i 8 v3, 26 identycznych sekwencji oraz ID via-way. Lokalne FAIL 17 → 0.
 - Krok 4. SHA wszystkich 81 binariów i ich 81 plików .meta zgadzają się z Resources i bazą delta2. Do publikacji 0 zasobów. Obejrzano 28 historycznych kadrów High na 7 planszach.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/worldgen/navgraph/tests tests/gis/test_wave_preflight.py tests/gis/test_stage_turn_restrictions.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Zaliczone 365/365 testów łączonych i 77/77 w osobnym przebiegu bramek budżetowych. WYNIKI.md zawiera listę plików i SHA.
+- Następny krok lidera po odbiorze ADR 0360: `git merge --no-ff codex-build12-krtg-s25`, a potem ścisły audyt z przypiętym PBF według WYNIKI.md.
