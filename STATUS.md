@@ -3456,3 +3456,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólna walidacja `private_mb` i `gpu_dedicated_mb` odrzuca z kodem 2 wszystkie pięć wadliwych wejść sondy. Cztery kontrole zachowały werdykty i wartości szczytowe.
 - Następny krok po zakończeniu pytest. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b529-s25/plansze.py`
+
+- Krok 4. Odbiór offline zakończony. PC, wrapper i GIS 370/370, osobno GIS 77/77, perf 111/111, audio 286/286. Obejrzano cztery PNG. WYNIKI.md i dowody skopiowano do centralnego katalogu, sumy SHA-256 zgodne. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git log -3 --oneline codex-b529-s25`, a następnie kontrola śladu playera i High clear/overcast według WYNIKI.md.
