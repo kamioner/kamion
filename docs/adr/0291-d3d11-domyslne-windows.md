@@ -94,10 +94,16 @@ Uruchom `scripts/d3d-summary.py <katalog A/B>` dla katalogu zawierającego podka
 `pc-report.json`. Tabela pokazuje wszystkie przebiegi z ich werdyktami i liczbami. Pod tabelą skrypt podaje
 liczbę ważnych pomiarów dla każdego API potwierdzonego przez `system.graphicsApi` z `run.json`. Raport
 `INVALID` nie zwiększa licznika. Ważne raporty z werdyktem `FAIL`, `INCOMPLETE` lub `NO_BUDGET` liczą się
-tak samo jak `PASS`. Kod 0 potwierdza ważny pomiar na obu API. Przy braku ważnego pomiaru skrypt wymienia
+tak samo jak `PASS`. Kod 0 wymaga ważnego pomiaru na obu API. Przy braku ważnego pomiaru skrypt wymienia
 każde brakujące API i zwraca kod 2.
 Odbiór porównania wymaga także sprawdzenia warunków przebiegów oraz ich werdyktów zgodnie z ADR 0266.
 
 Od B-466 błąd odczytu, dekodowania lub formatu `pc-report.json` daje osobny wiersz z nazwą przebiegu,
 ścieżką pliku i przyczyną. Raport z błędem nie zwiększa licznika. Jeżeli pozostałe raporty pokrywają oba
-API, skrypt kończy się kodem 0 i wyświetla ostrzeżenie. Przy brakującym API obowiązuje kod 2.
+API i spełniają warunek zgodności etykiet, skrypt kończy się kodem 0 i wyświetla ostrzeżenie.
+
+Od B-472 tabela zawiera `run.buildLabel`. Skrypt porównuje etykiety wszystkich ważnych pomiarów D3D11
+i D3D12 po usunięciu skrajnych białych znaków. Różne znane etykiety dają status `NIEZGODNE` i kod 2,
+a pomiary nadal są widoczne. Brak etykiety daje status `UNVERIFIED` i zachowuje kod 0 przy pokryciu obu API
+oraz braku sprzecznych etykiet. Wspólna etykieta potwierdza zgodność deklaracji buildu. Do odbioru porównania
+należy użyć tego samego przypiętego playera i potwierdzić jego SHA-256.

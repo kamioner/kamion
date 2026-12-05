@@ -9,7 +9,7 @@ import pytest
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/d3d-summary.py"
 
 
-def write_report(root, run, api, p99, verdict="PASS", *, frames=100):
+def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label=None):
     directory = root / run
     directory.mkdir()
     report = {
@@ -17,6 +17,8 @@ def write_report(root, run, api, p99, verdict="PASS", *, frames=100):
         "metrics": {"frames_window": frames, "frame_ms": {"p99": p99}},
         "verdict": verdict,
     }
+    if build_label is not None:
+        report["run"] = {"buildLabel": build_label}
     (directory / "pc-report.json").write_text(json.dumps(report), encoding="utf-8")
 
 
@@ -51,22 +53,59 @@ def test_empty_directory_is_incomplete(tmp_path, monkeypatch, capsys):
 
 
 def test_complete_pair_keeps_metrics_verdicts_and_quit_log(tmp_path, monkeypatch, capsys):
-    write_report(tmp_path, "d3d12-label", "Direct3D 11.0 [level 11.1]", 16.67)
-    write_report(tmp_path, "d3d11-label", "Direct3D 12 [level 12.1]", 26.08, "FAIL")
+    write_report(tmp_path, "d3d12-label", "Direct3D 11.0 [level 11.1]", 16.67, build_label="0.1.0 (abc)")
+    write_report(tmp_path, "d3d11-label", "Direct3D 12 [level 12.1]", 26.08, "FAIL", build_label="0.1.0 (abc)")
     (tmp_path / "d3d-ab.log").write_text("d3d12-quit1 exit=0\n", encoding="utf-8-sig")
     code, output = run_summary(tmp_path, monkeypatch, capsys)
     assert code == 0
     assert "Direct3D11=1, Direct3D12=1" in output
+    assert "Zgodność etykiet A/B: ZGODNE." in output
     assert "Zestaw A/B kompletny." in output
     assert "| d3d12-label | Direct3D 11.0 [level 11.1] | PASS | 100 | - | - | 16.67 |" in output
     assert "| d3d11-label | Direct3D 12 [level 12.1] | FAIL | 100 | - | - | 26.08 |" in output
     assert "- d3d12-quit1 exit=0" in output
 
 
+def test_mixed_builds_keep_both_measurements_but_fail_comparison(tmp_path, monkeypatch, capsys):
+    write_report(tmp_path, "d3d11", "Direct3D11", 16.67, build_label="0.1.0 (abc)")
+    write_report(tmp_path, "d3d12", "Direct3D12", 26.08, "FAIL", build_label="0.1.0 (def)")
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+
+    assert code == 2
+    assert "Direct3D11=1, Direct3D12=1" in output
+    assert "Zgodność etykiet A/B: NIEZGODNE." in output
+    assert "Zestaw A/B kompletny." not in output
+    row_11, row_12 = [line for line in output.splitlines() if line.startswith("| d3d")]
+    assert row_11.startswith("| d3d11 | Direct3D11 | PASS | 100 | - | - | 16.67 |")
+    assert row_11.endswith("| 0.1.0 (abc) |")
+    assert row_12.startswith("| d3d12 | Direct3D12 | FAIL | 100 | - | - | 26.08 |")
+    assert row_12.endswith("| 0.1.0 (def) |")
+
+
+@pytest.mark.parametrize(("label_11", "label_12", "unlabeled"), [
+    (None, None, 2),
+    ("0.1.0 (abc)", "  ", 1),
+    ("0.1.0 (abc)", ["0.1.0 (abc)"], 1),
+])
+def test_unlabeled_historical_measurements_still_cover_both_apis(
+    tmp_path, monkeypatch, capsys, label_11, label_12, unlabeled,
+):
+    write_report(tmp_path, "d3d11", "Direct3D11", 16.67, build_label=label_11)
+    write_report(tmp_path, "d3d12", "Direct3D12", 26.08, build_label=label_12)
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+
+    assert code == 0
+    assert "Direct3D11=1, Direct3D12=1" in output
+    assert f"Zgodność etykiet A/B: UNVERIFIED. Ważne pomiary bez etykiety buildu: {unlabeled}." in output
+    assert output.count("| UNVERIFIED |") == unlabeled
+
+
 @pytest.mark.parametrize("valid_verdict", ["FAIL", "INCOMPLETE", "NO_BUDGET"])
 def test_invalid_run_stays_visible_without_covering_its_api(tmp_path, monkeypatch, capsys, valid_verdict):
-    write_report(tmp_path, "d3d12-label", "Direct3D 11.0 [level 11.1]", 17.0, frames=5100)
-    write_report(tmp_path, "d3d12-invalid", "Direct3D 12 [level 12.1]", None, "INVALID", frames=0)
+    write_report(tmp_path, "d3d12-label", "Direct3D 11.0 [level 11.1]", 17.0, frames=5100, build_label="abc")
+    write_report(tmp_path, "d3d12-invalid", "Direct3D 12 [level 12.1]", None, "INVALID", frames=0, build_label="def")
 
     code, output = run_summary(tmp_path, monkeypatch, capsys)
     invalid_row = "| d3d12-invalid | Direct3D 12 [level 12.1] | INVALID | 0 | - | - | - |"
@@ -75,12 +114,13 @@ def test_invalid_run_stays_visible_without_covering_its_api(tmp_path, monkeypatc
     assert "Direct3D11=1, Direct3D12=0" in output
     assert "Brak ważnych pomiarów dla: Direct3D12\n" in output
 
-    write_report(tmp_path, "d3d11-label", "Direct3D 12 [level 12.1]", 28.0, valid_verdict, frames=5100)
+    write_report(tmp_path, "d3d11-label", "Direct3D 12 [level 12.1]", 28.0, valid_verdict, frames=5100, build_label="abc")
     code, output = run_summary(tmp_path, monkeypatch, capsys)
     assert code == 0
     assert invalid_row in output
     assert f"| d3d11-label | Direct3D 12 [level 12.1] | {valid_verdict} | 5100 | - | - | 28.00 |" in output
     assert "Direct3D11=1, Direct3D12=1" in output
+    assert "Zgodność etykiet A/B: ZGODNE." in output
 
 
 @pytest.mark.parametrize(("payload", "reason"), [
