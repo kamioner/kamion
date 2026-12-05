@@ -2940,3 +2940,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r39-s25 · odbiór i publikacja
 - Obejrzano obie plansze z archiwalnym High clear i overcast. Testy: 189 GIS/PC i 93 Gate 3 zaliczone, 6 pominiętych. Opublikowano WYNIKI.md i dowody w obu katalogach. Unity, import i generatory: 0. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r39-s25/WYNIKI.md'` i zlecenie B-461 oraz B-462 zgodnie z kolejką.
+
+## codex-backlog-r40-s25
+- Krok 1. Sprawdzono czystą bazę `235aafe8d`, zasady repozytorium i raport rundy 39. Zakres obejmuje propozycje B-463+ z dowodami offline i bez zmian w grze.
+- Następny krok — `rg -n 'B-46[0-9]|runda 39|build #12' docs/owner/BACKLOG-S21.md HANDOVER.md`
