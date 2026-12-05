@@ -3285,3 +3285,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Preflight sprawdza typ rekordu, prototyp i skończoność transformacji po konwersji importera. Zestaw dystrybucji i cztery wymagane pliki GIS: 504 zaliczone.
 - Następny krok: uruchomić z `tools/perf` polecenie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`, uruchomić wrapper audio i przygotować sondę przed/po.
+
+- Krok 4. Perf 111 zaliczonych, audio 286 z 1 ostrzeżeniem SciPy. Sonda przed/po: pięć wadliwych przypadków 0 → 1, dwa poprawne 0 → 0. Odczyt dostępnego eksportu knyszyn, 64 chunki i 0 błędów po obu stronach. Obejrzano cztery PNG.
+- Następny krok: opublikować `Copy-Item -Path 'artifacts/codex-b506-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b506-s25' -Force` i porównać kopie SHA-256.
