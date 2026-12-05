@@ -152,6 +152,23 @@ def test_unusable_time_bound_is_an_invalid_window(tmp_path, bound):
     assert "NaN" not in raw and "Infinity" not in raw
 
 
+@pytest.mark.parametrize("threshold", ["inf", "-inf", "nan"])
+@pytest.mark.parametrize("joined", [False, True])
+def test_nonfinite_threshold_reports_argument(tmp_path, capsys, threshold, joined):
+    output = tmp_path / "pacing.json"
+    output.write_text('{"slow_clean":0}', encoding="utf-8")
+    args = [f"--threshold-ms={threshold}"] if joined else ["--threshold-ms", threshold]
+
+    assert pa.main([str(tmp_path), *args, "--json", str(output)]) == 2
+    raw = output.read_text(encoding="utf-8")
+    report = json.loads(raw)
+    assert raw == json.dumps(report, indent=2, allow_nan=False)
+    assert report["status"] == "invalid_threshold"
+    assert "slow_clean" not in report
+    assert f"--threshold-ms {threshold}" in report["error"]
+    assert report["error"] in capsys.readouterr().err
+
+
 @pytest.mark.parametrize("metadata", [
     None, "{", "{}", '{"recording":[]}', '{"recording":{}}',
     *[f'{{"recording":{{"windowStartRealtime_s":{value}}}}}'

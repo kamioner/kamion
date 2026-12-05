@@ -3124,3 +3124,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, ADR 0333, HANDOVER i centralne raporty. Runda 50 dokumentuje lukę, kod nadal przyjmuje nieskończony próg. Odtworzono próbę 40 ms oraz inf, -inf i nan na kopii tego samego śladu.
 - Następny krok: `rg -n 'threshold-ms|report_error' tools/pcperf/pacing_attribution.py` i walidacja progu w CLI.
+
+- Krok 2. CLI odrzuca nieskończone progi przed odczytem śladu. Dodano diagnostykę JSON i sześć regresji, w tym zapis `--threshold-ms -inf` z oddzielną wartością.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf`, następnie bramki GIS, perf i audio.
