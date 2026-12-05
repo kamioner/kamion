@@ -3089,3 +3089,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Trzy próby odtworzone. Pamięć PC 7600→1200 MB przy 90/90, audyt licencji pokrył obcy PNG, plan sprzątania obejmuje PNG po 4 dniach. Porównano z raportami wcześniejszych rund.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Bramki GIS 77/77. Obejrzano dwie plansze prób i archiwalną parę High clear/overcast. Przygotowano trzy propozycje B-483–B-485 na odrębnych plikach.
+- Następny krok: `Get-Content artifacts/codex-backlog-r49-s25/pytest-narzedzia.log -Tail 10`, uzupełnić wyniki i skopiować dowody do centralnego katalogu zadania.
