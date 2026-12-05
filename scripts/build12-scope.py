@@ -16,8 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 GLB_HEADER = struct.Struct("<4sIII4s")  # nagłówki kontenera i pierwszej sekcji
 GLB_SECTION_HEADER = struct.Struct("<I4s")
 # Required by BUILD-12 even if the build's EditorBuildSettings omitted them.
+BOOT_SCENE = "Assets/_Project/Core/Scenes/Boot.unity"
 STARTUP_SCENES = (
-    "Assets/_Project/Core/Scenes/Boot.unity",
+    BOOT_SCENE,
     "Assets/_Project/World/Scenes/DrivingLab.unity",
 )
 
@@ -224,7 +225,8 @@ def main() -> int:
             log = args.log.read_text(encoding="utf-8-sig", errors="replace") if args.log else None
             result = cbs.check(plan["spec"], ROOT / "game", cbs.pw.REGION_CATALOG, ROOT / "Data/Regions",
                                require_tiles=True, require_high=True, log_text=log,
-                               strict_region_log=True, required_log_scenes=STARTUP_SCENES)
+                               strict_region_log=True, required_log_scenes=STARTUP_SCENES,
+                               required_first_log_scene=BOOT_SCENE)
             plan["counts"] = result["counts"]
             plan["errors"].extend(result["failures"])
             if log is not None:
