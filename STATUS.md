@@ -3134,3 +3134,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda reimportu porównała 9 identycznych wejść na bazie i po zmianie. Fałszywe akceptacje 6 → 0. Dwa GLB z indeksami 0 i 1 mają po 400 B, BIN 36 B i jeden widok. Obejrzano obie plansze oraz archiwalne kadry High clear i overcast.
 - Następny krok: `Get-Content artifacts/codex-b486-s25/pytest-dist-gis.log,artifacts/codex-b486-s25/pytest-perf.log,artifacts/codex-b486-s25/pytest-audio.log -Tail 12`, potem opublikować WYNIKI.md.
+
+- Krok 5. Zakończono bramki offline: dystrybucja z GIS 423/423, perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy. Dowody i raport w centralnym `artifacts/codex-b486-s25`. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 i integracji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage 2 --mode reimport` (etap 2, lub etap 1 według zakresu). Odbiór Unity opisano w WYNIKI.md.
