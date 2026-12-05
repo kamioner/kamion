@@ -3022,3 +3022,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. PASS offline. Dystrybucja i cztery bramki GIS 407/407, audio 280/280 z ostrzeżeniem SciPy, perf 111/111. Obejrzano cztery PNG. Sprawdzono centralną kopię dowodów. Brak wskazań do odświeżenia kafli. Unity i player #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b474-s25` w worktree integracyjnym, następnie preflight obu etapów i kontrola Unity według `artifacts/codex-b474-s25/WYNIKI.md`.
+
+## codex-backlog-r47-s25 — zakres audytu
+- Przeczytano zasady, raport rundy 46, stan odbioru #12 i kontrakty Gate 3 oraz streamingu. Migawka audytu to `01bd4736d`.
+- Następny krok: `git diff 01bd4736d -- scripts/gate3_evidence.py scripts/stream-report.py` i próby CLI na danych syntetycznych w `artifacts/codex-backlog-r47-s25/`.
