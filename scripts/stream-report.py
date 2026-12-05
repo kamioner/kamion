@@ -9,6 +9,7 @@ Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
 with columns t_s,working_set_mb[,private_mb] (PowerShell sampler in ADR 0273). Works for a Windows player log and for a
 logcat dump (Android). --full-gate checks ADR 0273 §7 and requires --frames, --memory and --memory-limit-mb.
+It fails if any frame_ms or working_set_mb samples were rejected.
 --gate checks the log and any supplied telemetry. Either gate exits 1 if a check fails.
 Without either gate, the report is diagnostic and exits 0 after checking the inputs.
 A memory limit requires --memory with working-set samples.
@@ -228,7 +229,8 @@ def main(argv: list[str] | None = None) -> int:
     modes = ap.add_mutually_exclusive_group()
     modes.add_argument("--gate", action="store_true", help="check the log and any supplied telemetry")
     modes.add_argument("--full-gate", action="store_true",
-                       help="check ADR 0273 §7; requires --frames, --memory and --memory-limit-mb")
+                       help="check ADR 0273 §7; requires --frames, --memory and --memory-limit-mb "
+                            "with no rejected frame_ms or working_set_mb samples")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     if not math.isfinite(a.threshold_ms):
@@ -259,6 +261,11 @@ def main(argv: list[str] | None = None) -> int:
     elif a.full_gate or a.memory_limit_mb is not None:
         option = "--full-gate" if a.full_gate else "--memory-limit-mb"
         input_failures.append(f"{option} requires --memory with working_set_mb samples")
+    if a.full_gate:
+        if frames is not None and (rejected := frames["rejected_frames"]):
+            input_failures.append(f"--frames {a.frames}: rejected {rejected} frame_ms sample(s)")
+        if mem is not None and (rejected := mem["rejected_working_set_samples"]):
+            input_failures.append(f"--memory {a.memory}: rejected {rejected} working_set_mb sample(s)")
     fails = input_failures + gate(log, frames, mem, a.max_spikes, a.memory_limit_mb,
                                    frozenset(a.required_scene or ()), memory_path=a.memory)
     mode = "full_gate" if a.full_gate else "gate" if a.gate else "diagnostic"

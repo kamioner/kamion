@@ -2919,3 +2919,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b459-s25
 - Przeczytano reguły, ADR 0273 i raport rundy 38. HANDOVER, raporty i kod wskazują lukę otwartą. Na bazie a9ca0a11b obie mieszane próby i oba ucięte wiersze dały kod 0 w pełnej bramce.
 - Następny krok po zmianie warunku pełnej bramki: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_stream_report_0273.py`.
+
+- Pełna bramka odrzuca utratę próbek frame_ms lub working_set_mb i podaje wejście, pole oraz licznik. Testy raportu streamingu: 73/73.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

@@ -76,7 +76,9 @@ spinane przez punkty wejścia).
    Obie bramki w `scripts/stream-report.py` wymagają spójnego logu i co najmniej jednego wpisu
    `[STREAM] ready` z `vehicle > 0 m` (B-336). Samo `[STREAM] on` bez `ready` daje kod 1.
    Pełny odbiór Windows (B-452) używa `--full-gate` z `--frames` i `--memory` z tego samego przejazdu oraz
-   `--memory-limit-mb` dla badanej klasy PC. `--gate` ocenia log i dostarczoną telemetrię w trybie częściowym.
+   `--memory-limit-mb` dla badanej klasy PC. Pełna bramka (B-459) odmawia odbioru po odrzuceniu dowolnej próbki
+   `frame_ms` lub `working_set_mb`. Raport nadal podaje statystyki poprawnych próbek i liczbę odrzuconych.
+   Próbki opcjonalnego `private_mb` służą do diagnostyki. `--gate` ocenia log i dostarczoną telemetrię w trybie częściowym.
    Bez obu przełączników skrypt wypisuje ocenę diagnostyczną i po odczycie wejść kończy kodem 0.
 8. **Odrodzenie nigdy nad pustką** (recenzja #114 P1-2) — warunek tylko po stronie streamera, bez zmian spawn/route_start:
    `StreamingPolicy` ma **kafel przypięty**, którego nie wyładowuje ani nie eksmituje (pamięć liczy się do budżetu). Streamer
