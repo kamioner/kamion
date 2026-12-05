@@ -3018,3 +3018,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Kontrola siatek wymaga dodatniej liczby całkowitej. Sonda po zmianie zwróciła FAIL/1 dla zera, PASS/0 dla jedynki i FAIL/1 przy braku normalnych lub eksportu. Wszystkie próby zachowały 2/2 kadry. Przy zerze JSON i Markdown zawierają powód.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3` i osobno cztery bramki budżetowe GIS.
+
+- Krok 3. PASS offline. Gate 3: 101 zaliczonych, 6 pominiętych (wymóg POSIX). Cztery bramki budżetowe GIS: 77 zaliczonych. Obejrzano cztery PNG i potwierdzono sumy SHA-256 plansz oraz kadrów. Raport i dowody skopiowano do centralnego artifacts/codex-b475-s25.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b475-s25` w worktree integracyjnym według procedury przed/po w WYNIKI.md. Odbiór Unity i playera pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
