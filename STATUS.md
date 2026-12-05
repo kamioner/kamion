@@ -3431,3 +3431,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Panele przechwytują błędy dekodera PNG, a ekspozycja rozlicza je jako FAIL. Raport Markdown podaje przyczynę i ścieżkę. Regresja CLI 4/4 zaliczona.
 - Następny krok: `wgpy.cmd -X utf8 -B -m pytest -q tests/gate3` oraz osobny przebieg czterech plików budżetowych GIS.
+
+- Odbiór offline zakończony. Gate 3: 130 zaliczonych, 6 pominiętych. Budżety GIS: 77 zaliczonych. Obejrzano 3 PNG, w tym plansze z archiwalnych High clear i overcast. Raport: artifacts/codex-b524-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: zapoznać się z `git log -4 --oneline codex-b524-s25` i wykonać kontrolę Unity opisaną w WYNIKI.md, zaczynając od `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b524-odbior`.
