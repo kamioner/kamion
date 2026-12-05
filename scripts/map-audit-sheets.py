@@ -1,12 +1,17 @@
 """Map audit r9 helpers: 960 px copies, contact sheets, ortho crops and game|ortho|Mapillary montages.
 
-    uv run --project tools/worldgen python scripts/map-audit-sheets.py sheets  [--render-dir D] [--prefix au_f_]
+    uv run --project tools/worldgen python scripts/map-audit-sheets.py sheets [--render-dir D] [--prefix au_f_] [--output-dir OUT]
     uv run --project tools/worldgen python scripts/map-audit-sheets.py montage <cam_id> [<cam_id> ...] [--tag BUG-001]
     uv run --project tools/worldgen python scripts/map-audit-sheets.py ortho <cam_id>
 
 Inputs: artifacts/map-audit-r9/cameras/audit_cameras.index.csv (scripts/map-audit-cameras.py), the renders,
 Data/raw/derived/<region>/ortho_0p25m.tif (GUGiK ortho 0.25 m, EPSG:2180), Data/raw/mapillary/<region>/manifest.jsonl
 (CC BY-SA 4.0, reference only). Data/raw is read from the main checkout when the worktree has none.
+
+Use separate output dirs for each weather, such as artifacts/map-audit-r9/High-clear and
+artifacts/map-audit-r9/High-overcast. In a shared dir (default: artifacts/map-audit-r9),
+latest.json lists the last successful run. Each run also has its own manifest.json.
+Paths to runs, sheets and thumbnails in both manifests are relative to the output dir.
 """
 from __future__ import annotations
 
@@ -17,6 +22,8 @@ import math
 import sys
 from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from uuid import uuid4
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -57,7 +64,7 @@ def label(im, text, sz=20):
     return im
 
 
-def sheets(render_dir: Path, prefix: str, cols=2, rows=3, tw=800) -> int:
+def sheets(render_dir: Path, prefix: str, cols=2, rows=3, tw=800, *, output_dir: Path | None = None) -> int:
     files = sorted(
         p for p in render_dir.glob(f"{prefix}*.png")
         if not p.name.endswith("_mask.png") and p.is_file()
@@ -70,8 +77,38 @@ def sheets(render_dir: Path, prefix: str, cols=2, rows=3, tw=800) -> int:
         )
         return 1
 
-    out = AUD / "sheets"; out.mkdir(parents=True, exist_ok=True)
-    small = AUD / "renders_960"; small.mkdir(parents=True, exist_ok=True)
+    root = AUD if output_dir is None else output_dir
+    runs = root / "runs"
+    runs.mkdir(parents=True, exist_ok=True)
+    run = runs / uuid4().hex
+
+    # Publish finished images before replacing the pointer used by shared-directory readers.
+    with TemporaryDirectory(prefix=".staging-", dir=root) as temp_dir:
+        staging = Path(temp_dir)
+        staged_run = staging / "run"
+        pages = _write_sheets(files, staged_run, cols, rows, tw)
+        manifest = {
+            "render_dir": str(render_dir.resolve()),
+            "prefix": prefix,
+            "run": run.relative_to(root).as_posix(),
+            "sheets": [(run / "sheets" / page).relative_to(root).as_posix() for page in pages],
+            "thumbnails": [(run / "renders_960" / f"{p.stem}.jpg").relative_to(root).as_posix() for p in files],
+        }
+        data = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
+        (staged_run / "manifest.json").write_text(data, encoding="utf-8")
+        latest = staging / "latest.json"
+        latest.write_text(data, encoding="utf-8")
+        staged_run.rename(run)
+        latest.replace(root / "latest.json")
+    print(f"{len(files)} frames -> {len(pages)} sheets and {len(files)} thumbnails in {run}")
+    return 0
+
+
+def _write_sheets(files, run_dir, cols, rows, tw):
+    out = run_dir / "sheets"
+    out.mkdir(parents=True)
+    small = run_dir / "renders_960"
+    small.mkdir()
     per = cols * rows
     gap = 4
     caption_size = 20
@@ -108,10 +145,10 @@ def sheets(render_dir: Path, prefix: str, cols=2, rows=3, tw=800) -> int:
                 sheet.paste(label(caption, stem, caption_size), (x, y))
                 sheet.paste(im, (x + (tw - im.width) // 2, y + caption_height))
             y += row_height + gap
-        name = out / f"sheet_{chunk[0].stem}__{chunk[-1].stem}.jpg"
-        sheet.save(name, quality=85); made.append(name)
-    print(f"{len(files)} frames -> {len(made)} sheets in {out}")
-    return 0
+        name = f"sheet_{chunk[0].stem}__{chunk[-1].stem}.jpg"
+        sheet.save(out / name, quality=85)
+        made.append(name)
+    return made
 
 
 _ORTHO = None
@@ -211,16 +248,22 @@ def montage(ids, tag=None, render_dir=None):
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(
+        epilog="Use separate --output-dir paths for clear and overcast. "
+        "In each output directory, latest.json lists the last successful run."
+    )
     ap.add_argument("cmd", choices=["sheets", "montage", "ortho"])
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--render-dir")
     ap.add_argument("--prefix", default="au_")
+    ap.add_argument("--output-dir", type=Path, help="output root for sheets and thumbnails (sheets only)")
     ap.add_argument("--tag")
     a = ap.parse_args()
+    if a.output_dir is not None and a.cmd != "sheets":
+        ap.error("--output-dir applies only to sheets")
     rd = Path(a.render_dir) if a.render_dir else AUD / "renders/High-overcast"
     if a.cmd == "sheets":
-        return sheets(rd, a.prefix)
+        return sheets(rd, a.prefix, output_dir=a.output_dir)
     elif a.cmd == "montage":
         montage(a.ids, a.tag, rd)
     else:
