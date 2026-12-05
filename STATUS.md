@@ -3193,3 +3193,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 11. Drugi pełny eksport Starosielc zakończony w 2945,7 s. Paczka dogrywki zawiera 8 chunków ze wspólnym profilem i 56 z pierwszego eksportu, a 10 665 prób szwów ma różnicę 0 m. Wznios ławy p95 0,196 → 0,037 m. Końcowy skan przejazdów to 0/143 520 próbek >0,15 m. W najnowszym przebiegu 93/93 testy. Do katalogu dowodów skopiowano 566 plików finalnego pakietu i zweryfikowano SHA-256.
 - Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/vqa-regen-delivery-run.txt -Tail 10`; potem `pwsh -NoProfile -File artifacts/codex-slope2-w669-s25/compare-vqa.ps1 -After refined`.
+
+- Krok 12. Obejrzano 12 końcowych kadrów PC High, clear i overcast. Stożki Wiaduktu i ząbki przy ławach zniknęły w wskazanych kadrach, a pobocze w chase Starosielc schodzi ciągłą skarpą. Dla porównania Wiaduktu powtórzono VQA przy zamkniętym szwie jak w iteracji 1. Slot heavy zwolniony, QualitySettings.asset przywrócony.
+- Następny krok lidera: `Import-Csv 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-slope2-w669-s25/TRANSFER.csv'`; sprawdzić `WYNIKI.md` i dograć oba kafle.
