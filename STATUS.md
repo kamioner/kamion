@@ -3022,3 +3022,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. PASS offline. Dystrybucja i cztery bramki GIS 407/407, audio 280/280 z ostrzeżeniem SciPy, perf 111/111. Obejrzano cztery PNG. Sprawdzono centralną kopię dowodów. Brak wskazań do odświeżenia kafli. Unity i player #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b474-s25` w worktree integracyjnym, następnie preflight obu etapów i kontrola Unity według `artifacts/codex-b474-s25/WYNIKI.md`.
+
+## codex-build12-integ-s25
+
+- Krok 1. Przeczytano reguły i ADR 0150, 0234, 0358. Plan build12-redo2 przypina e46d3f5cf; bazę integracji przesunięto do 8c6445751, potomka HEAD z main.
+- Następny krok: `git --no-optional-locks -C E:/kamion-wt/redo-build12-redo2-1 diff --name-status e46d3f5cf -- Data/Regions game/Assets/_Project/UI/Resources/CabDisplay/Nav`, następnie analogicznie dla torów 2–4.
