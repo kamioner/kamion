@@ -3345,3 +3345,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-512, planszami i logami. Potwierdzono SHA-256 12 plików oraz cele 13 odnośników. Odbiór offline zaliczony, świeże kadry High i testy w Unity: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: po integracji wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/export-region-catalog.py --check`, następnie planową kontrolę Unity opisaną w WYNIKI.md.
+
+## codex-backlog-r62-s25
+
+- Krok 1. Przeczytano reguły, anti-slop, raport rundy 61 i ADR 0261/0266/0333. Ustalono dwa przypadki do odtworzenia: dobór diagnostyki `-Run` oraz limit retencji APK. Wstępne odczyty BACKLOG i HANDOVER odróżniają je od B-227, B-408 i B-513.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r62-s25/proba-run.ps1`, następnie sonda retencji w kopii repozytorium i pełne sprawdzenie powtórek.
