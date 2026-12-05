@@ -13,7 +13,7 @@ Usage:
   uv run --no-project python tools/pcperf/pacing_attribution.py <run_dir> [--threshold-ms 40] [--other-cpu 10]
       [--offset-s 0.5] [--t-min 10] [--t-max N] [--json out.json]
 Exit: 0 = attribution completed; 2 = input missing, threshold, offset or frame clock invalid,
-or time window invalid or empty.
+time window invalid or empty, or conflicting sysload samples.
 All thresholds are WORKING_VALUE (s24, one machine: i5-10400F / GTX 1070).
 """
 from __future__ import annotations
@@ -63,6 +63,15 @@ class FrameClockError(ValueError):
     pass
 
 
+class SysloadConflictError(ValueError):
+    def __init__(self, path: Path, t_game_s: float, first_line: int, conflicting_line: int):
+        self.path = path
+        self.t_game_s = t_game_s
+        self.lines = [first_line, conflicting_line]
+        super().__init__(f"{path}: conflicting samples at t_game_s={t_game_s!r} "
+                         f"(CSV lines {first_line} and {conflicting_line})")
+
+
 def window_start_s(run: Path) -> float:
     """Return the -metrics recording start on the Unity realtimeSinceStartup clock."""
     p = run / "run.json"
@@ -108,13 +117,14 @@ def _f(x: str | None) -> float | None:
 
 
 def read_sysload(path: Path, offset_s: float) -> list[Sample]:
-    out = []
+    seen: dict[float, tuple[int, Sample]] = {}
     with path.open(newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
+        reader = csv.DictReader(f)
+        for row in reader:
             t = _f(row.get("t_game_s"))
             if t is None:
                 continue
-            out.append(Sample(
+            sample = Sample(
                 t=t - offset_s,
                 cpu_other=_f(row.get("cpu_other_pct")),
                 cpu_game=_f(row.get("cpu_game_pct")),
@@ -123,9 +133,15 @@ def read_sysload(path: Path, offset_s: float) -> list[Sample]:
                 pstate=row.get("gpu_pstate") or "",
                 gpu_util=_f(row.get("gpu_util_pct")),
                 top=row.get("top_other") or "",
-            ))
-    out.sort(key=lambda s: s.t)
-    return out
+            )
+            previous = seen.get(t)
+            if previous is not None:
+                first_line, first_sample = previous
+                if sample != first_sample:
+                    raise SysloadConflictError(path, t, first_line, reader.line_num)
+                continue
+            seen[t] = (reader.line_num, sample)
+    return sorted((sample for _, sample in seen.values()), key=lambda s: s.t)
 
 
 def contention_reasons(s: Sample, other_cpu: float, require_fg: bool) -> list[str]:
@@ -185,10 +201,10 @@ def attribute(frames, samples, threshold_ms=40.0, other_cpu=10.0, t_min=10.0, t_
     return res
 
 
-def report_error(path: Path | None, status: str, error: str, **details) -> int:
+def report_error(output: Path | None, status: str, error: str, **details) -> int:
     print(f"{status}: {error}", file=sys.stderr)
-    if path:
-        path.write_text(json.dumps({"status": status, "error": error, **details}, indent=2), encoding="utf-8")
+    if output:
+        output.write_text(json.dumps({"status": status, "error": error, **details}, indent=2), encoding="utf-8")
     return 2
 
 
@@ -234,7 +250,11 @@ def main(argv=None) -> int:
     if not sl.exists() or (not frames and not any((a.run_dir / name).exists() for name in FRAME_FILES)):
         print(f"missing frames.csv/frametimes.csv or {sl}", file=sys.stderr)
         return 2
-    samples = read_sysload(sl, a.offset_s)
+    try:
+        samples = read_sysload(sl, a.offset_s)
+    except SysloadConflictError as exc:
+        return report_error(a.json, "conflicting_sysload_samples", str(exc),
+                            path=str(exc.path), t_game_s=exc.t_game_s, lines=exc.lines)
     r = attribute(frames, samples, a.threshold_ms, a.other_cpu, a.t_min, a.t_max, a.require_foreground)
     if r.frames == 0:
         return report_error(a.json, "no_frames_in_window", f"{window}: no valid frames in the time window",
