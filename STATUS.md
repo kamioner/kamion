@@ -3177,3 +3177,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Postbuild pomija aktualizację skrótów zależnych od scen przy braku --log i sygnalizuje nieznany zakres na stderr. Sonda po poprawce: 2/2 z identycznym SHA-256, 0/2 bez Low Tile lub w świeżym katalogu bez logu, contentHash 996e9e651892.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Pytest 434/434 w 178,92 s, w tym 77/77 budżetowych. Obejrzano PNG sondy przed/po i archiwalne High clear/overcast. Raport i dowody skopiowano do centralnego katalogu zadania i zweryfikowano SHA-256 kopii.
+- Następny krok lidera po publikacji #12: `git diff 3ca84423b..codex-b493-s25`, następnie kontrola na kopii buildu według `artifacts/codex-b493-s25/WYNIKI.md`. Kafle do odświeżenia: brak.
