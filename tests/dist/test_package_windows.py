@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path
 
 import pytest
-from test_export_odbl_derivative import GRAPH_PATH, MAP_PATH, NAV, assets
+from test_export_odbl_derivative import GRAPH_PATH, MAP_PATH, NAV, assets, knav
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -1297,6 +1297,29 @@ def test_b322_rejects_offer_outside_built_region_roster(tmp_path, assets, capsys
         assert f"missing region IDs: {expected_missing}" in err
         assert f"extra region IDs: {expected_extra}" in err
     assert not out.exists()
+
+
+@pytest.mark.parametrize(("section", "bad_names"), [
+    ("road", {"mixed_road_name": 1}),
+    ("start route point", {"route_names": (0, 1)}),
+])
+def test_b531_packager_rejects_snapshot_with_invalid_name_index(tmp_path, assets, capsys, section, bad_names):
+    build, regions = _build12_fixture(tmp_path / "build12", 1, assets)
+    out = tmp_path / "dist"
+    args = [str(build), "--out-dir", str(out)]
+    assert pw.main(args) == 0
+    capsys.readouterr()
+    published = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir()}
+
+    region = regions[-1]
+    map_path = build / pw.postbuild.ODBL_ASSETS / "Assets" / NAV / f"{region}.bytes"
+    map_path.write_bytes(knav(2, 1, 3, 2, **bad_names))
+    pw.postbuild.write_build_id(build, pw.postbuild.data_manifest(build), SHA)
+    for flags, exit_code in (([], 2), (["--release"], 3)):
+        assert pw.main([*args, *flags]) == exit_code
+        assert (f"{region}.bytes: KNAV {section} #2 name index 1 out of range (name count: 1)"
+                in capsys.readouterr().err)
+        assert {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir()} == published
 
 
 @pytest.mark.parametrize("problem", ["no-log", "no-scene-list", "no-region-scenes", "wrong-worldc-path"])
