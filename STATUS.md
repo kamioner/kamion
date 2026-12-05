@@ -3033,3 +3033,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Przejęto wspólną wygenerowaną bibliotekę C, lica znaków, teksturę plot_kit, wygenerowane zasoby punktów orientacyjnych i manifest PBR. Zweryfikowano, że merge 5bb84eff9 nie zmienia tych ścieżek względem pierwszego rodzica.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/export-region-catalog.py --check`.
+
+- Krok 4. Eksporter wskazał dziewięć różnic długości tras w katalogu. Zaktualizowano katalog z przejętych route_start.json. Największa różnica dotyczy dw669-starosielce (3254,08 → 2509,15 m). Kontrola katalogu i zakresy etapów 68/81 przeszły.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ-s25/check-krtg.py`.
