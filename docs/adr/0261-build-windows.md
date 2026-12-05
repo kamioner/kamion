@@ -47,6 +47,8 @@ po Knyszynie. `ProjectSettings/`, `Packages/`, asmdef — poza zakresem agenta.
 
 **B-519.** `build12-scope.py --mode scenes --log` sprawdza listę scen z ostatniego wywołania Windows x64. Wymaga późniejszego końcowego `BUILD_RESULT: Succeeded` ze ścieżką wyjściową zgodną z nagłówkiem tego wywołania. Porównanie stosuje składnię ścieżek Windows także przy audycie offline na innym systemie. Ogólny `check-build-scenes.py --log` nadal przyjmuje samą listę scen.
 
+**B-526.** Ścisły audyt #12 wymaga `development=False` w tym samym nagłówku, z którego pobiera listę scen i ścieżkę EXE. Jeżeli po udanym wydaniu log zawiera udane ponowienie z `development=True`, audyt zgłasza flagę i ścieżkę EXE ponowienia. Ogólny `check-build-scenes.py --log` przyjmuje także listę scen z buildu Development.
+
 ## Powiązanie telemetrii z przejazdem
 
 **B-517.** Wrapper nadaje przejazdowi identyfikator z datą i GUID-em. Player Windows dostaje w środowisku swojego
