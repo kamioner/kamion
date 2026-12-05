@@ -3279,3 +3279,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Zweryfikowano czystą gałąź zadania na 3b30757ca. Przeczytano zasady repozytorium, standard grafiki oraz raport rundy 57. Zadanie obejmuje propozycje poparte próbami offline.
 - Następny krok: `rg --files scripts tools | rg 'build12|package|pacing|pc_metrics|artifact|verify'`, następnie porównać kandydatury z raportami rund 10–57.
+
+- Krok 2. Przeszukano 827 raportów, w tym 48 rund 10–57, oraz dokumenty repozytorium i kod narzędzi. W sondzie A/B jeden skrót danych vs dwa daje ten sam stdout i kod 0. Wybrano jedną lukę o odrębnym kryterium odbioru.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py tools/pcperf/tests`.
