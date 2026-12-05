@@ -3464,3 +3464,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, plan i odbiór #12, HANDOVER, raport rundy 69 oraz ADR 0261, 0271, 0273, 0356 i 0358. Porównano kandydatów z wcześniejszymi rundami. Do odtworzenia wybrano dokumentację formatu KRTG v3 w ofercie oraz sprzeczne wpisy decyzji w JSON odbioru.
 - Następny krok po przygotowaniu izolowanych prób. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r70-s25/proba.py`
+- Krok 2. CLI eksportu kopiuje KRTG v2 i v3 z poprawnymi hashami, lecz oba ZIP-y zawierają ten sam opis v1–v2. W 81 śledzonych KRTG jest 8 plików v3 z 26 sekwencjami via-way. W syntetycznym dry-run 3/3 sprzecznych decyzji z końcowym true przechodzą, a 3/3 z końcowym false dają kod 3. Obejrzano sześć PNG, w tym cztery historyczne kadry High.
+- Następny krok po zakończeniu pytest. `Get-Content artifacts/codex-backlog-r70-s25/pytest.log -Tail 10`
