@@ -3099,3 +3099,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, ADR 0266, HANDOVER i raporty. Na bazie `f154e5218` CLI odtworzył B-483: 7600 MB daje kod 1, zamiana na −1 MB daje 0, pełne 1200 MB daje 0, a 89/90 wierszy daje 2. Kopie wejść i wyniki zapisano w `artifacts/codex-b483-s25`.
 - Następny krok: `rg -n 'process =|_num|test_cli_checks_process_sample_count' tools/pcperf` i walidacja `private_mb` z testem CLI.
+
+- Krok 2. Dodano walidację każdej wpisanej wartości `private_mb`; błąd formatu podaje wiersz i wartość przed zapisem raportów. Dodano regresje CLI dla −1, NaN, −Inf i pola tekstowego. Puste liczniki zachowują dotychczasową interpretację.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf`, powtórzyć próby CLI i bramki budżetowe.

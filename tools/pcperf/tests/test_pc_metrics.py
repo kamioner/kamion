@@ -607,6 +607,26 @@ def test_cli_checks_process_sample_count(tmp_path, samples, declared, peak, verd
         assert reason in markdown
 
 
+@pytest.mark.parametrize("value", ["-1", "nan", "-inf", "brak"])
+def test_cli_rejects_bad_private_memory_sample(tmp_path, capsys, value):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
+    (d / pm.PROCESS_META_NAME).write_text(
+        json.dumps({"playerExitCode": 0, "processSamples": 3}), encoding="utf-8"
+    )
+    process = d / "process.csv"
+    rows = process.read_text(encoding="utf-8").splitlines()
+    rows[2] = f"2.0,3000.0,{value},3000.0,12.0,,"
+    process.write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+    assert pm.main([str(d), "--class", "zalecany"]) == pm.EXIT_INVALID
+    captured = capsys.readouterr()
+    assert "process.csv: wiersz 3: private_mb" in captured.err
+    assert f"otrzymano {value!r}" in captured.err
+    assert captured.out == ""
+    assert not (d / "pc-report.json").exists()
+    assert not (d / "pc-report.md").exists()
+
+
 @pytest.mark.parametrize("declared", ["90", True, 90.0, None, -1])
 def test_cli_rejects_bad_process_sample_count(tmp_path, capsys, declared):
     d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
