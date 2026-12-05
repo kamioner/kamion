@@ -37,6 +37,9 @@ trafia do buildu, a menu startowe zna tylko trasy G3-A/G3-B regionu C. Właścic
 
    Alias z różnymi celami jest błędem we wszystkich trybach eksportera. Pisownia jest porównywana bez uwzględniania
    wielkości liter, zgodnie z resolverem. Eksporter wskazuje oba wpisy i kończy kodem 1 przed zapisem katalogu.
+   Alias pokrywający się z kanonicznym ID innego regionu również daje kod 1 przed zapisem, ponieważ resolver
+   wybiera najpierw ID. Wielkość liter nie ma znaczenia. Walidacja obejmuje ID dodane przez rejestrację etapu
+   w tym samym przebiegu. Alias zgodny z ID własnego regionu jest dozwolony.
    **Odstępstwo od listy D67 (dopisane w ADR 0267, recenzja #104 FIX 1):** `d67` to trasa główna wariantu A (ADR 0203,
    „w razie potrzeby sama trasa główna” z D67): Dojlidy leżą poza trasą, a Maczka i Kleeberga są na trasie głównej, więc
    weszły do `d67` mimo „w miarę rozmiaru” w D67. Pełna lista D67/D71 to zestaw **`d67-full`** = `d67` + Dojlidy,
