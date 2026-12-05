@@ -2875,3 +2875,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport zapisuje FAIL kontroli audit_input ze stanem i ścieżką pliku dla brakującego, nieczytelnego lub nieprawidłowego wejścia. Dodano regresje CLI, a testy renderów i APK otrzymały poprawny syntetyczny audyt.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Porównanie przed/po potwierdziło FAIL/1 z raportami dla trzech niedostępnych wejść audytu i identyczne SHA-256 dwóch kadrów oraz planszy dla przypadku braku audytu. Pierwszy pełny przebieg wykazał jedną próbę telefoniczną bez wymaganego audytu. Uzupełniono jej fixture.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q -rs tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
