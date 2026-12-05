@@ -16,6 +16,7 @@ resolve_regions = RegionCatalog.Resolve) and applies RegionBuildList.ComposeScen
 (default of build-windows.ps1) the High scene + High tile.
 
 Checks (exit 1 when one fails):
+  - only nonempty scene files count as available on disk;
   - every region of the spec has its Low scene (else the build fails without -RegionsAllowMissing);
   - --require-tiles: every Low tile scene exists (streaming / Kamion-korytarz.cmd need them; WorldStreamer keeps a seam
     closed when the neighbour's tile scene is not in the build);
@@ -38,6 +39,7 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+from stat import S_ISREG
 
 REPO = Path(__file__).resolve().parents[1]
 FULL_SET = "d67-full"
@@ -120,15 +122,35 @@ def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_ti
     cat = json.loads(catalog.read_text(encoding="utf-8-sig"))
     errors: list[str] = []
     regions = pw.resolve_regions(cat, spec, errors)
-    rows = region_rows(regions, lambda p: (project / p).is_file())
+    empty_files: set[str] = set()
+
+    def available(scene: str) -> bool:
+        try:
+            info = (project / scene).stat()
+        except (FileNotFoundError, NotADirectoryError):
+            return False
+        if not S_ISREG(info.st_mode):
+            return False
+        if info.st_size == 0:
+            empty_files.add(scene)
+            return False
+        return True
+
+    def empty_detail(scene: str) -> str:
+        return f" — pusty plik {project.absolute() / scene}" if scene in empty_files else ""
+
+    rows = region_rows(regions, available)
     failures = [f"spec: {e}" for e in errors]
     failures += [f"{r['region']}: Low scene missing {r['low']['path']} (scripts/import-region.ps1 -Region {r['region']})"
+                 f"{empty_detail(r['low']['path'])}"
                  for r in rows if not r["low"]["exists"]]
     if require_tiles:
         failures += [f"{r['region']}: tile scene missing {r['lowTile']['path']} (reimport, ADR 0235)"
+                     f"{empty_detail(r['lowTile']['path'])}"
                      for r in rows if r["low"]["exists"] and not r["lowTile"]["exists"]]
     if require_high:
         failures += [f"{r['region']}: High scene missing {r['high']['path']} (import-region.ps1 -Tiers Low,High)"
+                     f"{empty_detail(r['high']['path'])}"
                      for r in rows if r["low"]["exists"] and not r["high"]["exists"]]
     expected = compose(rows, with_high)
     if with_high:
@@ -139,9 +161,10 @@ def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_ti
             high_tile = r["highTile"]
             if r["lowTile"]["path"] not in planned or high_tile["path"] in planned:
                 continue
-            reason = "High tile scene missing on disk"
+            reason = f"High tile scene missing on disk{empty_detail(high_tile['path'])}"
             if high_tile["exists"]:
-                reason = f"High tile omitted because its full High scene is missing: {r['high']['path']}"
+                high_scene = r["high"]["path"]
+                reason = f"High tile omitted because its full High scene is missing: {high_scene}{empty_detail(high_scene)}"
             failures.append(f"{r['region']}: D86 Low tile without High tile {high_tile['path']} in the build plan "
                             f"({reason}) - PC streaming would fall back to Low; "
                             "import -Tiers Low,High or leave the region out")

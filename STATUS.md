@@ -2960,3 +2960,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próba CLI przed poprawką: każda z czterech scen obcięta osobno do 0 B dała kod 0 i 4/4 scen w planie. Komplet 10 B dał kod 0, brak High Tile wyłącznie w logu dał kod 1.
 - Następny krok po wdrożeniu kontroli rozmiaru: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build_hygiene.py tests/dist/test_build12_region_scenes.py`.
+
+- Preflight uwzględnia wyłącznie niepuste pliki scen. Próby po poprawce dały kody 1 dla czterech scen 0 B, z pełną ścieżką. Komplet i błąd samego logu zachowały kody. Testy preflight oraz plansz etapów 1 i 2: 64/64.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist`.
