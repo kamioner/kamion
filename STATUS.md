@@ -2852,3 +2852,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Eksporter Gate 3 wymaga R16, odrzuca zły rozmiar i przygotowuje oba ścisłe JSON-y przed zapisem. Rozpoczęto regresje CLI i bramki budżetowe GIS.
 - Następny krok po zakończeniu pytest: `Get-Content -Encoding utf8 artifacts/codex-b453-s25/pytest-after.log`, następnie zebrać sumy i PNG dowodowe przed/po.
+
+- Odbiór offline B-453 zaliczony: 118/118 testów. Brak lub zły rozmiar R16 daje kod 2, 0 nowych plików i 2/2 zachowane SHA-256. Poprawny R16 daje te same dwa ścisłe JSON-y z 30 kamerami.
+- Obejrzano 2 plansze offline i 2 archiwalne kadry High. Zweryfikowano 9 kopii SHA-256 i 9 odsyłaczy. Unity i generowanie świata pominięto, lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b453-s25/WYNIKI.md'` i wykonać opisany odbiór z docelowym R16 w High clear/overcast.
