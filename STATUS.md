@@ -3071,3 +3071,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono rundę 48, HANDOVER, raporty i historię kodu. B-482 nadal otwarte. Kopia sondy w bieżącym worktree przyjmuje cudzy raport (punkt d: 40 ms).
 - Następny krok po wdrożeniu porównania skrótów: `Push-Location tools/pcperf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/test_sweep_analyze.py; Pop-Location`.
+
+- Krok 2. Agregacja porównuje skróty z plikami przebiegu, zgłasza odrzucony raport aktualny i sprawdza raport pierwotny. 39 testów analizatora zaliczonych, w tym 9 nowych przypadków.
+- Następny krok: `Push-Location tools/pcperf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests; Pop-Location`.

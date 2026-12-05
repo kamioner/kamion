@@ -103,8 +103,11 @@ Wznowienie zapisuje zmienioną ocenę jako `pc-report-current.json` i `pc-report
 raportu. Błąd parsera bez kompletnego raportu przerywa wznowienie. Katalog odrzucony przy weryfikacji
 pomiaru trafia do `previous-attempts/` przed uruchomieniem nowej próby.
 
-`sweep/analyze.py <katalog-serii>` czyta z `runs/<punkt>__<cfg>/` wynik `pc-report-current.json`, jeśli
-istnieje, a w pozostałych przypadkach `pc-report.json`. Na każdej maszynie, dla jednego
+`sweep/analyze.py <katalog-serii>` używa `pc-report-current.json`, gdy jego `inputs_sha256` zgadzają się
+z plikami w `runs/<punkt>__<cfg>/`. Przy odrzuceniu aktualnego raportu podaje ścieżkę i przyczynę,
+a punkt bierze ze zweryfikowanego `pc-report.json`. Bez takiego raportu oznacza punkt jako
+`invalid_report`. Archiwa zawierające tylko pierwotne raporty bez skrótów nadal są czytelne.
+Na każdej maszynie, dla jednego
 buildu, API grafiki, rozdzielczości i procedury pomiaru przechowuj osobną serię. `summary.csv` zawiera
 wszystkie wczytane raporty i kolumnę `fit_exclusion` z pierwszą przyczyną pominięcia w regresji.
 Do modelu danego tieru wchodzą kandydaci `unc-<tier>` z rzeczywistym `qualityName` zgodnym z nazwą,
