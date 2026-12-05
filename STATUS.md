@@ -3421,3 +3421,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone testy audytu i GIS 104/104, perf 111/111 oraz audio 286/286 z jednym ostrzeżeniem SciPy. Próba CLI zachowała SHA-256 clear i potwierdziła atrybucję, sheets oraz ortho. Obejrzano 7 PNG i zweryfikowano SHA-256 20 plików po publikacji WYNIKI.md w katalogu centralnym.
 - Następny krok lidera po publikacji #12: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b523-odbior, następnie odbiór High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+### codex-b524-s25 — rozpoznanie
+- Runda 66 i HANDOVER potwierdzają otwarte B-524. Plansza dekoduje wymagane PNG przed kontrolą ekspozycji. Próba bazowa R66: 45 B, kod 1, 0/3 świeżych plików, 3/3 starych sum bez zmian.
+- Następny krok poleceniem `Get-Content scripts/gate3_evidence.py | Select-Object -Skip 385 -First 165` i dodanie regresji CLI dla obu pozycji panelu.
+
+- Regresja CLI odtworzyła traceback na bazie w 4/4 wariantach (pusty katalog lub po PASS, overcast w panelu głównym lub miniaturze). Log: artifacts/codex-b524-s25/pytest-before.log.
+- Następny krok: zabezpieczyć panele edytora, a potem uruchomić `wgpy.cmd -X utf8 -B -m pytest -q tests/gate3/test_editor_renders.py -k truncated`.
+
+- Panele przechwytują błędy dekodera PNG, a ekspozycja rozlicza je jako FAIL. Raport Markdown podaje przyczynę i ścieżkę. Regresja CLI 4/4 zaliczona.
+- Następny krok: `wgpy.cmd -X utf8 -B -m pytest -q tests/gate3` oraz osobny przebieg czterech plików budżetowych GIS.
+
+- Odbiór offline zakończony. Gate 3: 130 zaliczonych, 6 pominiętych. Budżety GIS: 77 zaliczonych. Obejrzano 3 PNG, w tym plansze z archiwalnych High clear i overcast. Raport: artifacts/codex-b524-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: zapoznać się z `git log -4 --oneline codex-b524-s25` i wykonać kontrolę Unity opisaną w WYNIKI.md, zaczynając od `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b524-odbior`.

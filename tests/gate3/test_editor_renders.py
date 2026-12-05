@@ -152,3 +152,64 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
         if case == "no_mesh_coverage":
             assert "No mesh audit coverage" in mesh_check["coverage_error"]
             assert mesh_check["coverage_error"] in report
+
+
+@pytest.mark.parametrize("lights", ["clear,overcast", "overcast,clear"], ids=["tile", "primary"])
+@pytest.mark.parametrize("reuse_output", [False, True], ids=["fresh", "after-pass"])
+@pytest.mark.usefixtures("valid_audit")
+def test_truncated_editor_render_produces_fresh_evidence(tmp_path, lights, reuse_output):
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "Route_A"}]}', encoding="utf-8")
+    clear_color = (166, 162, 149)
+    overcast_color = (124, 137, 147)
+    for light, color in [("clear", clear_color), ("overcast", overcast_color)]:
+        render = tmp_path / "renders" / f"High-{light}" / "route-a.png"
+        render.parent.mkdir(parents=True)
+        Image.new("RGB", (280, 128), color).save(render)
+    overcast = tmp_path / "renders/High-overcast/route-a.png"
+    report_json = tmp_path / "gate3-evidence.json"
+    report_md = tmp_path / "gate3-evidence.md"
+    sheet = tmp_path / "sheets/Route_A.png"
+    cmd = [
+        sys.executable, "-B", str(SCRIPT), "--repo", str(tmp_path), "--out", str(tmp_path),
+        "--phone-dir", str(tmp_path / "phone"), "--region", "test",
+        "--tiers", "High", "--lightings", lights,
+    ]
+
+    if reuse_output:
+        cli = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        assert cli.returncode == 0, cli.stderr
+        assert json.loads(report_json.read_text(encoding="utf-8"))["overall"] == "PASS"
+        assert "Overall: **PASS**" in report_md.read_text(encoding="utf-8")
+        (tmp_path / "sheet-pass.png").write_bytes(sheet.read_bytes())
+
+    overcast.write_bytes(overcast.read_bytes()[:45])
+    cli = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    assert cli.returncode == 1, cli.stderr
+    assert "Traceback" not in cli.stderr
+    result = json.loads(report_json.read_text(encoding="utf-8"))
+    assert result["overall"] == "FAIL"
+    assert result["checks"]["editor_renders_complete"]["verdict"] == "PASS"
+    exposure = result["checks"]["frame_exposure"]
+    assert exposure["verdict"] == "FAIL"
+    assert exposure["frames_checked"] == 2
+    assert exposure["failing_count"] == 1
+    failure, = exposure["failing"]
+    assert failure["frame"] == "editor High-overcast Route_A"
+    assert failure["path"] == str(overcast)
+    assert "truncated" in failure["error"]
+    report = report_md.read_text(encoding="utf-8")
+    assert "Overall: **FAIL**" in report
+    assert failure["frame"] in report and failure["path"] in report and failure["error"] in report
+
+    with Image.open(sheet) as image:
+        # Sample an unobstructed pixel in each tile and in the primary panel.
+        first_tile, second_tile = (image.getpixel((x, 530)) for x in (100, 472))
+        primary = image.getpixel((100, 250))
+    if lights.startswith("overcast"):
+        assert (first_tile, second_tile) == ((40, 40, 40), clear_color)
+        assert primary == (40, 40, 40)
+    else:
+        assert (first_tile, second_tile) == (clear_color, (40, 40, 40))
+        assert primary == clear_color
