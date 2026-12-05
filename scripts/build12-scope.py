@@ -224,7 +224,7 @@ def check_glb_node_transforms(nodes: object) -> None:
                 raise ValueError(f"nodes[{index}].{field}: GlbReader nie obsługuje transformacji węzłów")
 
 
-def check_glb_primitive_positions(document: dict, accessor_count: int) -> None:
+def check_glb_primitives(document: dict, accessor_count: int) -> None:
     nodes = document.get("nodes")
     meshes = document.get("meshes")
     if not isinstance(nodes, list) or not isinstance(meshes, list):
@@ -242,6 +242,12 @@ def check_glb_primitive_positions(document: dict, accessor_count: int) -> None:
         if not isinstance(primitives, list):
             continue
         for index, primitive in enumerate(primitives):
+            mode = primitive.get("mode") if isinstance(primitive, dict) else None
+            if mode is not None and (type(mode) is not int or mode != 4):
+                raise ValueError(
+                    f"meshes[{mesh_index}].primitives[{index}].mode={mode!r}: "
+                    "oczekiwano całkowitego 4 (TRIANGLES), null lub braku pola"
+                )
             attributes = primitive.get("attributes") if isinstance(primitive, dict) else None
             position = attributes.get("POSITION") if isinstance(attributes, dict) else None
             if type(position) is not int or not 0 <= position < accessor_count:
@@ -307,7 +313,7 @@ def check_glb_header(path: Path) -> None:
         views = document.get("bufferViews")
         check_glb_node_transforms(document.get("nodes"))
         check_glb_accessor_view_indices(accessors, len(views) if isinstance(views, list) else 0)
-        check_glb_primitive_positions(document, len(accessors) if isinstance(accessors, list) else 0)
+        check_glb_primitives(document, len(accessors) if isinstance(accessors, list) else 0)
 
         buffers = document.get("buffers")
         if not isinstance(buffers, list) or not buffers:
