@@ -6,13 +6,13 @@
    "look_at": [
     -105.849,
     959.888,
-    141.488
+    141.491
    ],
    "note": "driver eye 2.5 m, control route s = 147 m of 1173 m (unnamed)",
    "pos": [
-    -49.975,
-    982.072,
-    143.398
+    -50.363,
+    983.261,
+    143.362
    ],
    "route_s_m": 146.598,
    "type": "persp"
@@ -23,13 +23,13 @@
    "look_at": [
     -384.445,
     868.522,
-    138.485
+    138.481
    ],
    "note": "driver eye 2.5 m, control route s = 440 m of 1173 m (unnamed)",
    "pos": [
-    -328.058,
-    889.115,
-    140.11
+    -327.925,
+    888.659,
+    140.106
    ],
    "route_s_m": 439.793,
    "type": "persp"
@@ -40,13 +40,13 @@
    "look_at": [
     -663.075,
     777.259,
-    137.026
+    137.024
    ],
    "note": "driver eye 2.5 m, control route s = 733 m of 1173 m (unnamed)",
    "pos": [
-    -606.678,
-    797.836,
-    138.572
+    -606.522,
+    797.361,
+    138.581
    ],
    "route_s_m": 732.988,
    "type": "persp"
@@ -57,13 +57,13 @@
    "look_at": [
     -941.704,
     685.996,
-    138.062
+    138.061
    ],
    "note": "driver eye 2.5 m, control route s = 1026 m of 1173 m (unnamed)",
    "pos": [
-    -885.308,
-    706.573,
-    138.47
+    -885.152,
+    706.098,
+    138.476
    ],
    "route_s_m": 1026.183,
    "type": "persp"
@@ -73,11 +73,75 @@
     0.0,
     0.0
    ],
-   "height": 286.863,
+   "height": 286.87,
    "id": "ortho_tile",
    "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
    "size_m": 2048.0,
    "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    646.421,
+    140.452
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -987.888,
+    658.249,
+    139.857
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -67.628,
+    117.003
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    987.215,
+    -77.154,
+    117.221
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -996.669,
+    -1023.0,
+    134.478
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -1006.504,
+    -1002.112,
+    135.185
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    45.619,
+    1023.0,
+    144.046
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    10.219,
+    1010.184,
+    143.637
+   ],
+   "type": "persp"
   }
  ],
  "frame": "local E,N,U (U absolute EVRF2007)",

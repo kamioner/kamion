@@ -3027,3 +3027,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły i ADR 0150, 0234, 0358. Plan build12-redo2 przypina e46d3f5cf; bazę integracji przesunięto do 8c6445751, potomka HEAD z main.
 - Następny krok: `git --no-optional-locks -C E:/kamion-wt/redo-build12-redo2-1 diff --name-status e46d3f5cf -- Data/Regions game/Assets/_Project/UI/Resources/CabDisplay/Nav`, następnie analogicznie dla torów 2–4.
+
+- Krok 2. Przejęto 596 plików z właściwych torów zgodnie z mapą 81 kafli. Historia main między bazą runnera i bazą integracji nie zawiera zmian w tych ścieżkach.
+- Następny krok: `Import-Csv artifacts/codex-build12-integ-s25/shared-assets.csv | Group-Object decision`.

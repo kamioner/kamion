@@ -174,7 +174,9 @@
    ],
    "length_m": 191.0,
    "max_grade": 0.0105,
-   "overrides": [],
+   "overrides": [
+    "dw671-jezewo-ground-shoulder-w97647194"
+   ],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -588,7 +590,9 @@
    ],
    "length_m": 1.1,
    "max_grade": 0.0052,
-   "overrides": [],
+   "overrides": [
+    "dw671-jezewo-ground-shoulder-w97647194"
+   ],
    "profile_rms_vs_nmt_m": 0.009,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -852,7 +856,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 87099,
+  "footprint_nodes": 87103,
   "fork_abreast": [],
   "fork_shifts": [],
   "fork_tapers": [],
@@ -894,7 +898,15 @@
   "markings_overlap_removed_tris": 0,
   "median_fills": [],
   "nmt_nodes_replaced_under_decks": 0,
-  "overrides_applied": [],
+  "overrides_applied": [
+   {
+    "id": "dw671-jezewo-ground-shoulder-w97647194",
+    "targets": [
+     "w97647194:12510939627-5052071101",
+     "w97647194:5052071101-4165961462"
+    ]
+   }
+  ],
   "overrides_stale": [],
   "paint_clear_tris": {},
   "paint_erased_in_zones_tris": 0,
@@ -908,8 +920,8 @@
   "seam_tapers": [],
   "sides_on_carriageway_culled": {
    "kerb_tris": 0,
-   "parts": 4,
-   "side_tris": 8
+   "parts": 11,
+   "side_tris": 20
   },
   "signalised_junctions": 0,
   "through_lines": {
@@ -923,7 +935,7 @@
   },
   "verge_strips": {
    "chunks": 33,
-   "tris": 21752
+   "tris": 21788
   },
   "walled_ramps": []
  }

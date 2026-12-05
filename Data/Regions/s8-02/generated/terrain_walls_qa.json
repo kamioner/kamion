@@ -1,48 +1,14 @@
 {
- "by_source": {
-  "skirt:verge_grass": 7,
-  "steep_grass:verge_grass": 3
+ "by_source": {},
+ "count": 0,
+ "cycle_retaining": {
+  "faces": 78,
+  "max_face_dz_m": 2.346
  },
- "count": 10,
- "max_m": 1.379,
- "p99_m": 1.296,
- "skirt_area": [
-  {
-   "e": 105.2,
-   "exposed_m2": 2.852,
-   "mat": "verge_grass",
-   "max_h": 0.332,
-   "n": -397.0,
-   "points": 4,
-   "run_m": 36.303,
-   "src": "osm:way/385685209:0:ddr#0:edge_batter",
-   "visible": true
-  },
-  {
-   "e": 70.7,
-   "exposed_m2": 0.405,
-   "mat": "verge_grass",
-   "max_h": 0.327,
-   "n": -391.0,
-   "points": 1,
-   "run_m": 7.419,
-   "src": "osm:way/634210344:0:ddr#0:edge_batter",
-   "visible": true
-  },
-  {
-   "e": 889.7,
-   "exposed_m2": 0.323,
-   "mat": "verge_grass",
-   "max_h": 0.307,
-   "n": -431.7,
-   "points": 2,
-   "run_m": 4.515,
-   "src": "osm:way/496461240:0:ddr#0:edge_batter",
-   "visible": true
-  }
- ],
- "sliver_m2": 0.02,
- "thin_steep_faces_skipped": 13,
+ "max_m": 0.0,
+ "p99_m": 0.0,
+ "skirt_area": [],
+ "thin_steep_faces_skipped": 4,
  "thresh_m": 0.15,
  "verge_strips": {
   "max_m": 0.607,
@@ -55,86 +21,5 @@
    -1024.0
   ]
  },
- "worst": [
-  {
-   "e": 400.1,
-   "h": 1.379,
-   "kind": "steep_grass",
-   "mat": "verge_grass",
-   "n": -414.5,
-   "src": "osm:way/385685209:0:ddr#0:edge_batter"
-  },
-  {
-   "e": -977.5,
-   "h": 0.459,
-   "kind": "steep_grass",
-   "mat": "verge_grass",
-   "n": -154.7,
-   "src": "osm:way/634210344:0:ddr#0:edge_batter"
-  },
-  {
-   "e": 1023.6,
-   "h": 0.443,
-   "kind": "steep_grass",
-   "mat": "verge_grass",
-   "n": -452.1,
-   "src": "osm:way/496461240:0:ddr#0:edge_batter"
-  },
-  {
-   "e": 108.8,
-   "h": 0.332,
-   "kind": "skirt",
-   "mat": "verge_grass",
-   "n": -397.1,
-   "src": "osm:way/385685209:0:ddr#0:edge_batter"
-  },
-  {
-   "e": 114.3,
-   "h": 0.33,
-   "kind": "skirt",
-   "mat": "verge_grass",
-   "n": -398.0,
-   "src": "osm:way/385685209:0:ddr#0:edge_batter"
-  },
-  {
-   "e": 70.7,
-   "h": 0.327,
-   "kind": "skirt",
-   "mat": "verge_grass",
-   "n": -391.0,
-   "src": "osm:way/634210344:0:ddr#0:edge_batter"
-  },
-  {
-   "e": 105.2,
-   "h": 0.322,
-   "kind": "skirt",
-   "mat": "verge_grass",
-   "n": -397.0,
-   "src": "osm:way/385685209:0:ddr#0:edge_batter"
-  },
-  {
-   "e": 888.2,
-   "h": 0.307,
-   "kind": "skirt",
-   "mat": "verge_grass",
-   "n": -431.5,
-   "src": "osm:way/496461240:0:ddr#0:edge_batter"
-  },
-  {
-   "e": 111.0,
-   "h": 0.289,
-   "kind": "skirt",
-   "mat": "verge_grass",
-   "n": -394.8,
-   "src": "osm:way/385685209:0:ddr#0:edge_batter"
-  },
-  {
-   "e": 889.7,
-   "h": 0.217,
-   "kind": "skirt",
-   "mat": "verge_grass",
-   "n": -431.7,
-   "src": "osm:way/496461240:0:ddr#0:edge_batter"
-  }
- ]
+ "worst": []
 }

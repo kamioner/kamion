@@ -1163,7 +1163,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 132764,
+  "footprint_nodes": 132745,
   "fork_abreast": [
    {
     "alongside_run_m": 20.5,
@@ -1564,6 +1564,19 @@
     "axis_offset_m": 0.25,
     "chain": "c:w251431118:4165907524-7658870561",
     "d94_shared_clearance": true,
+    "end": "b",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "s8-06",
+    "step_m": 0.25,
+    "width_other": 9.95,
+    "width_own": 10.45,
+    "width_seam": 9.95
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w251431118:4165907524-7658870561",
+    "d94_shared_clearance": true,
     "end": "a",
     "in_tile_m": 12.5,
     "length_m": 25.0,
@@ -1571,6 +1584,43 @@
     "step_m": 0.25,
     "width_other": 9.95,
     "width_own": 10.45,
+    "width_seam": 9.95
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w345315199:1937517226-2790268454",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "s8-06",
+    "step_m": 0.25,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
+   },
+   {
+    "axis_offset_m": 0.125,
+    "chain": "c:w536211833:5195036898-5195036894",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "s8-06",
+    "step_m": 0.25,
+    "width_other": 5.75,
+    "width_own": 5.5,
+    "width_seam": 5.625
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w536211834:5195036898-5195036894",
+    "d94_shared_clearance": true,
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "s8-06",
+    "step_m": 0.25,
+    "width_other": 10.45,
+    "width_own": 9.95,
     "width_seam": 9.95
    }
   ],
@@ -1592,7 +1642,7 @@
   },
   "verge_strips": {
    "chunks": 41,
-   "tris": 17590
+   "tris": 17497
   },
   "walled_ramps": []
  }

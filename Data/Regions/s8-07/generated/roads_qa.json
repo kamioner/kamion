@@ -612,7 +612,7 @@
    "length_m": 232.5,
    "max_grade": 0.0405,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.191,
+   "profile_rms_vs_nmt_m": 0.196,
    "sidewalk_frac": 0.5,
    "width_m": [
     6.0,
@@ -623,7 +623,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 3.81,
+   "axis_smoothing_dev_max_m": 5.03,
    "bridge_m": 0.0,
    "grade_limit": 0.07,
    "highway": [
@@ -633,10 +633,10 @@
    "lanes": [
     1
    ],
-   "length_m": 132.8,
-   "max_grade": 0.0175,
+   "length_m": 132.2,
+   "max_grade": 0.015,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.058,
+   "profile_rms_vs_nmt_m": 0.122,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.0
@@ -646,7 +646,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 4.5,
+   "axis_smoothing_dev_max_m": 5.32,
    "bridge_m": 0.0,
    "grade_limit": 0.07,
    "highway": [
@@ -656,10 +656,10 @@
    "lanes": [
     1
    ],
-   "length_m": 133.3,
+   "length_m": 132.9,
    "max_grade": 0.012,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.121,
+   "profile_rms_vs_nmt_m": 0.17,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.25
@@ -761,7 +761,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 4.25,
+   "axis_smoothing_dev_max_m": 5.5,
    "bridge_m": 0.0,
    "grade_limit": 0.07,
    "highway": [
@@ -772,10 +772,10 @@
     1,
     2
    ],
-   "length_m": 290.6,
-   "max_grade": 0.0084,
+   "length_m": 290.8,
+   "max_grade": 0.0136,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.049,
+   "profile_rms_vs_nmt_m": 0.119,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.75,
@@ -798,9 +798,9 @@
     2
    ],
    "length_m": 323.1,
-   "max_grade": 0.0621,
+   "max_grade": 0.062,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.36,
+   "profile_rms_vs_nmt_m": 0.361,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -1145,15 +1145,17 @@
     3
    ],
    "length_m": 201.1,
-   "max_grade": 0.007,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.011,
+   "max_grade": 0.0102,
+   "overrides": [
+    "s8-xsec-w251431121"
+   ],
+   "profile_rms_vs_nmt_m": 0.017,
    "sidewalk_frac": 0.0,
    "width_m": [
-    13.5
+    13.692
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w251431121 (lane_edges, orthophoto)"
    ]
   },
   {
@@ -1168,22 +1170,25 @@
     2,
     3
    ],
-   "length_m": 1412.4,
-   "max_grade": 0.0127,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.01,
+   "length_m": 1412.6,
+   "max_grade": 0.0124,
+   "overrides": [
+    "s8-xsec-w251431123",
+    "s8-xsec-w415473452"
+   ],
+   "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    9.5,
-    13.5
+    10.45,
+    14.2
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard",
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w251431123 (lane_edges, orthophoto)",
+    "authored_override:s8-xsec-w415473452 (lane_edges, orthophoto)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.03,
+   "axis_smoothing_dev_max_m": 0.04,
    "bridge_m": 0.0,
    "grade_limit": 0.06,
    "highway": [
@@ -1195,16 +1200,20 @@
     3
    ],
    "length_m": 1774.2,
-   "max_grade": 0.0127,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.01,
+   "max_grade": 0.0123,
+   "overrides": [
+    "s8-xsec-w251431132",
+    "s8-xsec-w536211816"
+   ],
+   "profile_rms_vs_nmt_m": 0.012,
    "sidewalk_frac": 0.0,
    "width_m": [
-    9.5,
-    12.75
+    9.95,
+    13.45
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w251431132 (lane_edges, orthophoto)",
+    "authored_override:s8-xsec-w536211816 (lane_edges, orthophoto)"
    ]
   },
   {
@@ -1369,7 +1378,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.88,
+   "axis_smoothing_dev_max_m": 0.0,
    "bridge_m": 0.0,
    "grade_limit": 0.06,
    "highway": [
@@ -1379,16 +1388,18 @@
    "lanes": [
     2
    ],
-   "length_m": 183.8,
-   "max_grade": 0.007,
-   "overrides": [],
+   "length_m": 183.7,
+   "max_grade": 0.0081,
+   "overrides": [
+    "s8-xsec-w536211817"
+   ],
    "profile_rms_vs_nmt_m": 0.012,
    "sidewalk_frac": 0.0,
    "width_m": [
-    9.5
+    9.95
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w536211817 (lane_edges, orthophoto)"
    ]
   },
   {
@@ -1404,7 +1415,7 @@
     2
    ],
    "length_m": 301.7,
-   "max_grade": 0.0089,
+   "max_grade": 0.0094,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.016,
    "sidewalk_frac": 0.0,
@@ -1556,7 +1567,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.63,
+   "axis_smoothing_dev_max_m": 0.05,
    "bridge_m": 0.0,
    "grade_limit": 0.06,
    "highway": [
@@ -1566,16 +1577,18 @@
    "lanes": [
     2
    ],
-   "length_m": 746.2,
-   "max_grade": 0.0073,
-   "overrides": [],
+   "length_m": 746.1,
+   "max_grade": 0.0071,
+   "overrides": [
+    "s8-xsec-w536211828"
+   ],
    "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    9.0
+    9.95
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w536211828 (lane_edges, orthophoto)"
    ]
   },
   {
@@ -2020,11 +2033,20 @@
   "j:n10274383357": [
    "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)"
   ],
+  "j:n1856618918": [
+   "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
+  "j:n1937517092": [
+   "corner 0-1: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
   "j:n1937517238": [
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
   ],
   "j:n1937517246": [
    "corner 0-1: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
+  "j:n1937517260": [
+   "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)"
   ],
   "j:n1937517284": [
    "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)",
@@ -2059,9 +2081,9 @@
  "summary": {
   "authored_paint": [],
   "axis_smoothing_deviation_m": {
-   "max": 4.502,
+   "max": 5.502,
    "p50": 0.0,
-   "p95": 1.701
+   "p95": 1.48
   },
   "bridges": [
    {
@@ -2098,60 +2120,63 @@
   "crossings_skipped": [],
   "crossings_snapped": 6,
   "decals": {
-   "gullies": 596,
+   "gullies": 594,
    "oil": 54,
-   "patches": 241,
+   "patches": 238,
    "seal_cracks": {
-    "longitudinal": 154,
-    "transverse": 319,
-    "tris": 6956
+    "longitudinal": 153,
+    "transverse": 320,
+    "tris": 6952
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 232022,
-  "fork_abreast": [],
-  "fork_shifts": [
+  "footprint_nodes": 233560,
+  "fork_abreast": [
    {
-    "chain": "c:w536211817:1856618918-1937517260",
-    "hold_m": 40.0,
-    "lanes": [
-     4.0,
-     -0.0
-    ],
+    "alongside_run_m": 22.0,
+    "beside": "c:w536211817:1856618918-1937517260",
+    "chain": "c:w183381867:1856618918-1937517284",
     "node": "n1856618918",
-    "shift_m": 1.63,
-    "taper_m": 40.0
+    "shift_max_m": 0.0,
+    "to_m": 22.9
    },
+   {
+    "alongside_run_m": 24.5,
+    "beside": "c:w536211828:1937517092-1937517283",
+    "chain": "c:w183381879:1937517092-4165907520",
+    "node": "n1937517092",
+    "shift_max_m": 0.0,
+    "to_m": 25.0
+   },
+   {
+    "alongside_run_m": 20.5,
+    "beside": "c:w536211817:1856618918-1937517260",
+    "chain": "c:w183381865:1937517284-1937517260",
+    "node": "n1937517260",
+    "shift_max_m": 0.0,
+    "to_m": 21.4
+   }
+  ],
+  "fork_shifts": [
    {
     "chain": "c:w183381867:1856618918-1937517284",
     "hold_m": 40.0,
     "lanes": [
-     -4.0
+     -2.31
     ],
     "node": "n1856618918",
-    "shift_m": -4.25,
+    "shift_m": -5.08,
     "taper_m": 68.5
-   },
-   {
-    "chain": "c:w536211828:1937517092-1937517283",
-    "hold_m": 40.0,
-    "lanes": [
-     4.0,
-     -0.0
-    ],
-    "node": "n1937517092",
-    "shift_m": 1.63,
-    "taper_m": 40.0
    },
    {
     "chain": "c:w183381879:1937517092-4165907520",
     "hold_m": 40.0,
     "lanes": [
-     -4.0
+     -2.47
     ],
     "node": "n1937517092",
-    "shift_m": -4.25,
-    "taper_m": 85.0
+    "shift_m": -5.5,
+    "taper_m": 110.0
    },
    {
     "chain": "c:w536211819:1937517254-1937517269",
@@ -2174,24 +2199,13 @@
     "taper_m": 42.6
    },
    {
-    "chain": "c:w536211817:1856618918-1937517260",
-    "hold_m": 40.0,
-    "lanes": [
-     3.75,
-     0.0
-    ],
-    "node": "n1937517260",
-    "shift_m": 1.88,
-    "taper_m": 40.0
-   },
-   {
     "chain": "c:w183381865:1937517284-1937517260",
     "hold_m": 40.0,
     "lanes": [
-     -3.75
+     -2.22
     ],
     "node": "n1937517260",
-    "shift_m": -3.75,
+    "shift_m": -5.0,
     "taper_m": 67.8
    },
    {
@@ -2225,66 +2239,33 @@
    }
   ],
   "gore_p21": {
-   "area_m2": 558.8,
+   "area_m2": 460.0,
    "built": 4,
-   "paint_erased_tris": 1,
+   "paint_erased_tris": 0,
    "zones": 4
   },
   "gores": {
    "gores": [
     {
-     "area_m2": 40.8,
+     "area_m2": 40.9,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      829.4,
-      549.7
+      784.1,
+      533.5
      ]
     },
     {
-     "area_m2": 40.7,
+     "area_m2": 38.9,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      885.7,
-      568.0
-     ]
-    },
-    {
-     "area_m2": 38.8,
-     "built": true,
-     "hatch": true,
-     "note": "",
-     "why": "express",
-     "xy": [
-      818.9,
-      546.1
-     ]
-    },
-    {
-     "area_m2": 38.8,
-     "built": true,
-     "hatch": true,
-     "note": "",
-     "why": "express",
-     "xy": [
-      874.6,
-      564.4
-     ]
-    },
-    {
-     "area_m2": 37.3,
-     "built": true,
-     "hatch": true,
-     "note": "",
-     "why": "express",
-     "xy": [
-      896.9,
-      571.8
+      773.6,
+      529.9
      ]
     },
     {
@@ -2294,85 +2275,52 @@
      "note": "",
      "why": "express",
      "xy": [
-      840.6,
-      553.5
+      795.3,
+      537.3
      ]
     },
     {
-     "area_m2": 33.7,
+     "area_m2": 32.0,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      908.1,
-      575.6
+      806.6,
+      541.1
      ]
     },
     {
-     "area_m2": 32.1,
+     "area_m2": 28.9,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      851.8,
-      557.3
+      681.4,
+      530.3
      ]
     },
     {
-     "area_m2": 31.4,
+     "area_m2": 27.8,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      863.3,
-      561.0
+      353.2,
+      387.4
      ]
     },
     {
-     "area_m2": 31.3,
+     "area_m2": 27.6,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      674.7,
-      524.8
-     ]
-    },
-    {
-     "area_m2": 30.1,
-     "built": true,
-     "hatch": true,
-     "note": "",
-     "why": "express",
-     "xy": [
-      919.3,
-      579.4
-     ]
-    },
-    {
-     "area_m2": 27.5,
-     "built": true,
-     "hatch": true,
-     "note": "",
-     "why": "express",
-     "xy": [
-      342.0,
-      386.6
-     ]
-    },
-    {
-     "area_m2": 26.6,
-     "built": true,
-     "hatch": true,
-     "note": "",
-     "why": "express",
-     "xy": [
-      930.4,
-      583.2
+      817.8,
+      544.9
      ]
     },
     {
@@ -2387,25 +2335,36 @@
      ]
     },
     {
-     "area_m2": 23.0,
+     "area_m2": 23.2,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      941.6,
-      587.1
+      829.0,
+      548.7
      ]
     },
     {
-     "area_m2": 23.0,
+     "area_m2": 23.1,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      810.5,
-      569.7
+      885.5,
+      567.1
+     ]
+    },
+    {
+     "area_m2": 22.9,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      800.0,
+      569.3
      ]
     },
     {
@@ -2420,58 +2379,135 @@
      ]
     },
     {
-     "area_m2": 19.4,
+     "area_m2": 20.9,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      952.8,
-      590.9
+      874.5,
+      563.6
      ]
     },
     {
-     "area_m2": 15.6,
+     "area_m2": 19.8,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      963.9,
-      594.7
+      896.6,
+      570.9
      ]
     },
     {
-     "area_m2": 12.8,
+     "area_m2": 18.9,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      333.1,
-      384.2
+      840.2,
+      552.5
      ]
     },
     {
-     "area_m2": 11.2,
+     "area_m2": 16.2,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      818.2,
-      571.4
+      907.8,
+      574.7
      ]
     },
     {
-     "area_m2": 7.1,
+     "area_m2": 14.6,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      973.6,
-      598.1
+      851.4,
+      556.4
+     ]
+    },
+    {
+     "area_m2": 13.7,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      863.1,
+      560.2
+     ]
+    },
+    {
+     "area_m2": 12.9,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      344.3,
+      384.9
+     ]
+    },
+    {
+     "area_m2": 12.6,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      919.0,
+      578.5
+     ]
+    },
+    {
+     "area_m2": 11.1,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      807.6,
+      571.0
+     ]
+    },
+    {
+     "area_m2": 9.0,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      930.1,
+      582.3
+     ]
+    },
+    {
+     "area_m2": 5.4,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      941.1,
+      586.1
+     ]
+    },
+    {
+     "area_m2": 1.8,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      951.1,
+      589.5
      ]
     },
     {
@@ -2564,12 +2600,12 @@
     }
    ],
    "islands": [],
-   "kerb_dropped_m": 692.5,
+   "kerb_dropped_m": 739.5,
    "kerb_tris_in_fill": 0,
    "paved": {
     "express": {
-     "area_m2": 557.5,
-     "count": 20
+     "area_m2": 458.5,
+     "count": 22
     },
     "merge": {
      "area_m2": 47.3,
@@ -2615,10 +2651,53 @@
    "P-8 skipped (lane too narrow)": 2,
    "P-8 skipped (off carriageway)": 2
   },
-  "markings_overlap_removed_tris": 81,
+  "markings_overlap_removed_tris": 101,
   "median_fills": [],
   "nmt_nodes_replaced_under_decks": 211,
-  "overrides_applied": [],
+  "overrides_applied": [
+   {
+    "id": "s8-xsec-w251431121",
+    "targets": [
+     "w251431121:2104266218-1856618918"
+    ]
+   },
+   {
+    "id": "s8-xsec-w251431123",
+    "targets": [
+     "w251431123:2104266215-1937517092"
+    ]
+   },
+   {
+    "id": "s8-xsec-w251431132",
+    "targets": [
+     "w251431132:4165411731-4165411695"
+    ]
+   },
+   {
+    "id": "s8-xsec-w415473452",
+    "targets": [
+     "w415473452:4165411692-2104266215"
+    ]
+   },
+   {
+    "id": "s8-xsec-w536211816",
+    "targets": [
+     "w536211816:1937517260-4165411731"
+    ]
+   },
+   {
+    "id": "s8-xsec-w536211817",
+    "targets": [
+     "w536211817:1856618918-1937517260"
+    ]
+   },
+   {
+    "id": "s8-xsec-w536211828",
+    "targets": [
+     "w536211828:1937517092-1937517283"
+    ]
+   }
+  ],
   "overrides_stale": [],
   "paint_clear_tris": {},
   "paint_erased_in_zones_tris": 0,
@@ -2643,28 +2722,43 @@
     "width_seam": 6.0
    },
    {
-    "axis_offset_m": 0.128,
-    "chain": "c:w251431123:2104266215-1937517092",
+    "axis_offset_m": 0.121,
+    "chain": "c:w251431121:2104266218-1856618918",
+    "d94_shared_clearance": true,
     "end": "a",
     "in_tile_m": 10.0,
     "length_m": 20.0,
+    "neighbour": "s8-06",
+    "step_m": 0.121,
+    "width_other": 13.45,
+    "width_own": 13.692,
+    "width_seam": 13.45
+   },
+   {
+    "axis_offset_m": 0.128,
+    "chain": "c:w251431123:2104266215-1937517092",
+    "d94_shared_clearance": true,
+    "end": "a",
+    "in_tile_m": 0.5,
+    "length_m": 1.0,
     "neighbour": "s8-08",
     "step_m": 0.128,
-    "width_other": 9.5,
-    "width_own": 9.5,
-    "width_seam": 9.5
+    "width_other": 10.45,
+    "width_own": 10.45,
+    "width_seam": 10.2
    },
    {
     "axis_offset_m": 0.079,
     "chain": "c:w251431132:4165411731-4165411695",
+    "d94_shared_clearance": true,
     "end": "a",
-    "in_tile_m": 13.18,
-    "length_m": 26.35,
+    "in_tile_m": 5.0,
+    "length_m": 10.0,
     "neighbour": "s8-08",
-    "step_m": 0.264,
-    "width_other": 9.868,
-    "width_own": 9.5,
-    "width_seam": 9.684
+    "step_m": 0.25,
+    "width_other": 10.45,
+    "width_own": 9.95,
+    "width_seam": 9.95
    },
    {
     "axis_offset_m": 0.25,
@@ -2680,9 +2774,9 @@
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 3639,
-   "parts": 257,
-   "side_tris": 480
+   "kerb_tris": 3876,
+   "parts": 237,
+   "side_tris": 78
   },
   "signalised_junctions": 0,
   "through_lines": {
@@ -2693,11 +2787,11 @@
     "lane": 14
    },
    "pairs": 58,
-   "unmatched": 20
+   "unmatched": 21
   },
   "verge_strips": {
    "chunks": 33,
-   "tris": 33973
+   "tris": 33507
   },
   "walled_ramps": []
  }

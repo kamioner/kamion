@@ -1,7 +1,9 @@
 {
  "by_kind": {
   "arrow_no_exit": 2,
-  "lane_blind_end": 5
+  "lane_blind_end": 5,
+  "marking_off_carriageway": 2,
+  "obstacle_in_lane": 2
  },
  "cases": [
   {
@@ -141,9 +143,73 @@
    "to_chain": "c:w183373462:5889874203-5196535318",
    "turn_lanes": null,
    "what": "kerb"
+  },
+  {
+   "chain": "c:w536436347:5196568893-5196568869",
+   "e": -1023.75,
+   "junction": null,
+   "kind": "marking_off_carriageway",
+   "lat": 53.1303429,
+   "lon": 22.7128909,
+   "n": -683.44,
+   "on_route": false,
+   "osm_ways": [
+    536436347
+   ],
+   "surface": "none",
+   "what": "P-7b"
+  },
+  {
+   "chain": "c:w251431130:1937517091-8860869970",
+   "e": 1023.76,
+   "junction": null,
+   "kind": "marking_off_carriageway",
+   "lat": 53.1353973,
+   "lon": 22.74396,
+   "n": -13.4,
+   "on_route": false,
+   "osm_ways": [
+    251431130,
+    957612928
+   ],
+   "surface": "none",
+   "what": "P-7b"
+  },
+  {
+   "chain": "c:w536436347:5196568893-5196568869",
+   "e": -1023.74,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.1303152,
+   "lon": 22.7128887,
+   "n": -686.52,
+   "on_route": false,
+   "osm_ways": [
+    536436347
+   ],
+   "s": 0.5,
+   "what": "none"
+  },
+  {
+   "chain": "c:w251431130:1937517091-8860869970",
+   "e": 1023.74,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.1354249,
+   "lon": 22.7439622,
+   "n": -10.31,
+   "on_route": false,
+   "osm_ways": [
+    251431130,
+    957612928
+   ],
+   "s": 0.5,
+   "what": "none"
   }
  ],
- "count": 7,
+ "count": 11,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
  "on_route": {},
  "params": {
@@ -158,15 +224,20 @@
  },
  "region": "s8-12",
  "route_band_m": 30.0,
- "route_segments_s_m": null,
+ "route_segments_s_m": [
+  [
+   0.0,
+   644.0
+  ]
+ ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 166,
-  "kerb_tris": 48442,
-  "lane_samples": 62640,
-  "lane_samples_beyond_tile": 47,
-  "lane_samples_in_taper": 21,
-  "marking_tris": 15022,
-  "props_checked": 763
+  "kerb_tris": 43375,
+  "lane_samples": 62516,
+  "lane_samples_beyond_tile": 45,
+  "lane_samples_in_taper": 16,
+  "marking_tris": 14913,
+  "props_checked": 756
  }
 }

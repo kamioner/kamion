@@ -13655,7 +13655,7 @@
    "length_m": 131.2,
    "max_grade": 0.0168,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.008,
+   "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 1.0,
    "width_m": [
     5.5
@@ -23189,7 +23189,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 1339915,
+  "footprint_nodes": 1339901,
   "fork_abreast": [
    {
     "alongside_run_m": 31.5,
@@ -25214,6 +25214,54 @@
   "seam_tapers": [
    {
     "axis_offset_m": 0.25,
+    "chain": "c:w1293753421:9222046727-7126021338",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-paderewskiego",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.214,
+    "chain": "c:w228641539:2370286274-6539681503",
+    "end": "a",
+    "in_tile_m": 10.68,
+    "length_m": 21.36,
+    "neighbour": "dw669-paderewskiego",
+    "step_m": 0.214,
+    "width_other": 10.25,
+    "width_own": 10.25,
+    "width_seam": 10.25
+   },
+   {
+    "axis_offset_m": 0.246,
+    "chain": "c:w228641542:2370286280-6539681499",
+    "end": "a",
+    "in_tile_m": 12.32,
+    "length_m": 24.63,
+    "neighbour": "dw669-paderewskiego",
+    "step_m": 0.246,
+    "width_other": 8.5,
+    "width_own": 8.5,
+    "width_seam": 8.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w37745832:443191258-442584075",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-paderewskiego",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
     "chain": "c:w39175574:4789719211-4789719210",
     "end": "a",
     "in_tile_m": 12.5,
@@ -25235,11 +25283,35 @@
     "width_other": 5.5,
     "width_own": 5.5,
     "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.375,
+    "chain": "c:w629077532:7356073646-6413938706",
+    "end": "a",
+    "in_tile_m": 18.58,
+    "length_m": 37.17,
+    "neighbour": "dw669-paderewskiego",
+    "step_m": 0.375,
+    "width_other": 9.75,
+    "width_own": 9.75,
+    "width_seam": 9.75
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w812884344:6207726366-443051250",
+    "end": "a",
+    "in_tile_m": 8.3,
+    "length_m": 16.61,
+    "neighbour": "dw669-paderewskiego",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 4045,
-   "parts": 809,
+   "kerb_tris": 4044,
+   "parts": 808,
    "side_tris": 1222
   },
   "signalised_junctions": 21,
@@ -25254,7 +25326,7 @@
   },
   "verge_strips": {
    "chunks": 64,
-   "tris": 172136
+   "tris": 172062
   },
   "walled_ramps": [
    {

@@ -13257,7 +13257,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 805003,
+  "footprint_nodes": 805000,
   "fork_abreast": [
    {
     "beside": "c:w303739901:2504262095-5749430431",
@@ -14746,6 +14746,42 @@
     "width_seam": 5.5
    },
    {
+    "axis_offset_m": 0.25,
+    "chain": "c:w1271771849:2561240969-2315612151",
+    "end": "a",
+    "in_tile_m": 18.25,
+    "length_m": 36.5,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 0.365,
+    "width_other": 5.5,
+    "width_own": 5.27,
+    "width_seam": 5.385
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w213577755:2232531353-2232531364",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w222473272:2314516351-2314516351",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
     "axis_offset_m": 0.125,
     "chain": "c:w242989872:3626955210-3626954274",
     "end": "a",
@@ -14783,6 +14819,18 @@
    },
    {
     "axis_offset_m": 0.25,
+    "chain": "c:w308701554:2239535105-2217601489",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 0.25,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
+   },
+   {
+    "axis_offset_m": 0.25,
     "chain": "c:w309094412:3144063329-3144063344",
     "end": "a",
     "in_tile_m": 3.54,
@@ -14807,6 +14855,18 @@
    },
    {
     "axis_offset_m": 0.25,
+    "chain": "c:w588480543:5620542739-5620518465",
+    "end": "a",
+    "in_tile_m": 8.58,
+    "length_m": 17.16,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
     "chain": "c:w606396500:5749430428-3626954274",
     "end": "a",
     "in_tile_m": 25.0,
@@ -14816,12 +14876,36 @@
     "width_other": 8.0,
     "width_own": 8.5,
     "width_seam": 8.25
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w623065489:2239535180-3140046525",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 0.25,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
+   },
+   {
+    "axis_offset_m": 0.162,
+    "chain": "c:w857587429:7158183921-3245094146",
+    "end": "a",
+    "in_tile_m": 40.0,
+    "length_m": 80.0,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 1.433,
+    "width_other": 9.542,
+    "width_own": 7.0,
+    "width_seam": 8.271
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 7481,
-   "parts": 924,
-   "side_tris": 899
+   "kerb_tris": 7496,
+   "parts": 920,
+   "side_tris": 881
   },
   "signalised_junctions": 1,
   "through_lines": {
@@ -14837,7 +14921,7 @@
   },
   "verge_strips": {
    "chunks": 62,
-   "tris": 97154
+   "tris": 97120
   },
   "walled_ramps": [
    {

@@ -219,9 +219,9 @@
     2
    ],
    "length_m": 8.4,
-   "max_grade": 0.0324,
+   "max_grade": 0.0325,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.01,
+   "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
     7.5
@@ -3218,7 +3218,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 277465,
+  "footprint_nodes": 277455,
   "fork_abreast": [],
   "fork_shifts": [],
   "fork_tapers": [
@@ -3584,7 +3584,20 @@
    "in_chain_ramps": 0,
    "seam_sides": 0
   },
-  "seam_tapers": [],
+  "seam_tapers": [
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w1352199060:3052214595-12510939618",
+    "end": "a",
+    "in_tile_m": 8.39,
+    "length_m": 16.78,
+    "neighbour": "dw671-jezewo-03",
+    "step_m": 0.25,
+    "width_other": 7.5,
+    "width_own": 7.5,
+    "width_seam": 7.5
+   }
+  ],
   "sides_on_carriageway_culled": {
    "kerb_tris": 211,
    "parts": 41,
