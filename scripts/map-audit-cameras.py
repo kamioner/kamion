@@ -11,7 +11,7 @@ clamped 2.75..3.5 m (export-route.py rule, WORKING_VALUE). Extra "left lane" cam
 Format = gate3_cameras.json (Gate3Cameras.cs): driver_eye re-seated 2.5 m above the road collision (task asks ~2.4 m;
 Gate3Cameras.HeightAboveRoad is 2.5, kept), rondo_above re-seated 45 m (task ~40 m). FOV 55 = CameraRig.cabFov.
 Points on or under OSM bridge/layer edges: on a bridge the file U is lifted so the downward raycast starts above the deck;
-under a bridge seat="file" (NMT + 2.5 m) so the camera is not put on the deck.
+within 14 m of another deck's centreline, seat="file" (NMT + 2.5 m) so the camera is not put on the deck.
 Also writes <out>.index.csv: id, dir, s, E, N, lat, lon, heading, edge, road name, lanes, width.
 """
 from __future__ import annotations
@@ -75,6 +75,7 @@ def main() -> int:
     import networkx as nx
     import roadgraph
     from pyproj import Transformer
+    from shapely.geometry import LineString, Point
 
     rdir = REPO / "Data" / "Regions" / a.region
     region = yaml.safe_load((rdir / "region.yaml").read_text(encoding="utf-8"))
@@ -88,11 +89,12 @@ def main() -> int:
     fwd_path = route["graph_nodes"]
     rev_path = nx.shortest_path(g, fwd_path[-1], fwd_path[0], weight="length")
 
-    bridges = []
+    bridges = {}
     for e in graph["edges"]:
         at = e["attrs"]
         if at.get("bridge", {}).get("v") not in (None, "no") or str(at.get("layer", {}).get("v", "0")) not in ("0", "None"):
-            bridges.append((e["id"], np.array([(x - ox, y - oy) for x, y in e["geometry"]])))
+            axis = [(x - ox, y - oy) for x, y in e["geometry"]]
+            bridges[e["id"]] = Point(axis[0]) if len(axis) == 1 else LineString(axis)
 
     def ground(p):
         return H.z(p[0] + ox, p[1] + oy)
@@ -145,12 +147,11 @@ def main() -> int:
         rows.append(r)
 
     def bridge_state(p, eid):
-        on = any(b[0] == eid for b in bridges)
-        if on:
+        if eid in bridges:
             return "on"
-        for bid, B in bridges:
-            if np.min(np.hypot(B[:, 0] - p[0], B[:, 1] - p[1])) < 14.0:
-                return "under"
+        point = Point(p)
+        if any(axis.distance(point) < 14.0 for axis in bridges.values()):
+            return "under"
         return None
 
     for dtag, path in (("f", fwd_path), ("r", rev_path)):
