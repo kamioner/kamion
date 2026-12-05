@@ -2947,3 +2947,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Parser porównuje próbki z licznikiem wrappera. Przy rozbieżności zapisuje INVALID i obie liczby w JSON i MD. Wadliwy typ daje błąd formatu. Testy parsera: 124/124.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests`.
+
+- Powtórzono sześć prób CLI. Ucięty, nadmiarowy i wadliwy ślad: kod 0 → 2. Pełne ślady i starszy format zachowały werdykty. Testy: GIS i PC 308/308, tools/perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b461-s25/WYNIKI.md` po przygotowaniu i obejrzeniu plansz PNG.
