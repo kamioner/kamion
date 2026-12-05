@@ -2966,3 +2966,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano obie plansze PNG z archiwalną parą High clear i overcast. Testy: GIS i dist 377/377, perf 111/111, audio 280/280 z 1 ostrzeżeniem SciPy. Raport i dowody skopiowano do centralnego katalogu z kontrolą SHA-256. Unity, import i generatory: 0. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b463-s25/WYNIKI.md'` i odbiór etapu w trybie scenes oraz wizualnym według raportu.
+
+## codex-b466-s25 · rozpoznanie
+- Przeczytano reguły, ADR 0291 i raport rundy 41. Kod, HANDOVER i raporty potwierdzają otwarte B-466. Próby CLI odtworzyły kod 1 dla uciętego JSON i braku `metrics`. Testy bazowe dały 9 zaliczonych i 13 oczekiwanych porażek regresji.
+- Następny krok po wdrożeniu: `pwsh -NoProfile -File artifacts/codex-b466-s25/proba.ps1 po`.
