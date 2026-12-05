@@ -3271,3 +3271,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS: 77 zaliczonych w czterech bramkach. Perf: 111. Audio: 280, z jednym ostrzeżeniem SciPy o długości segmentu.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b505-s25/proba.ps1` po przygotowaniu sondy porównawczej.
+
+- Krok 5. Sonda przed/po: same maski i pusty katalog 0 → 1, brak katalogu 1 → 1, poprawna para i pojedynczy katalog 0 → 0 z identycznym JSON-em. Obejrzano dwie plansze i archiwalną parę High. Opublikowano WYNIKI.md, zweryfikowano 59 kopii SHA-256 i 15 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b505-s25/WYNIKI.md' -Encoding utf8`, a następnie wykonać kontrolę na odpowiadających sobie kadrach High clear i overcast.
