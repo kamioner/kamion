@@ -3265,3 +3265,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI przed zmianą zwróciło 0 i zapisało `n=0` dla overcast z samą maską. Dziesięć nowych prób regresyjnych ujawniło brak walidacji przed pomiarem.
 - Następny krok: dodać walidację w `frame_paths`, potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b423.py tests/gis/test_static_audit_cli.py`.
+
+- Krok 3. Dodano sprawdzenie katalogów i odrzucanie pakietów bez plików klatek przed wywołaniem pomiaru. Regresje CLI: 43 zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie perf i audio.
