@@ -3116,3 +3116,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Po deduplikacji odtworzono trzy luki na trzech plikach. Preflight akceptuje indeks 1 przy jednym widoku GLB. Atrybucja z progiem inf zmienia 13 przekroczeń na 0. Zestawienie D3D liczy INVALD do pokrycia. Dowody i sonda są w katalogu zadania.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py tools/pcperf/tests/test_pacing_attribution.py tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy narzędzi 131/131, bramki budżetowe GIS 77/77. Obejrzano cztery PNG: próby przed i po oraz archiwalną parę High clear i overcast. W centralnym katalogu zweryfikowano SHA-256 36 plików i istnienie 34 celów odnośników. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r50-s25/WYNIKI.md' -Encoding UTF8`, potwierdzić B-486–B-488 i zlecić trzy wiersze osobno.
