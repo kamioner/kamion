@@ -3105,3 +3105,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wzorce zaczynające się od znanego katalogu głównego są kotwiczone po rozwinięciu alternatyw. Skrócone wzorce zachowują dopasowanie sufiksowe. Opisano składnię w LICENSES.md.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/licenses/audit.py --json artifacts/codex-b484-s25/repo-po.json`, potem porównanie atrybucji i testy licencji.
+
+- Krok 4. Próba PNG dała 2→1 pokrytych i 0→1 niezweryfikowanych. Pełne JSON-y audytu są identyczne bajtowo (4581 pokrytych). Testy licencji 45/45. Obejrzano obie plansze i archiwalną parę High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-b484-s25/pytest-gis.log -Tail 10`, następnie publikacja WYNIKI.md z dowodami.
