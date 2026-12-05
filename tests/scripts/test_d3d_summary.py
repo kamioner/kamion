@@ -183,6 +183,10 @@ def test_invalid_run_stays_visible_without_covering_its_api(tmp_path, monkeypatc
     (b'{"verdict":"PASS","system":{"graphicsApi":"Direct3D12"}}', "metrics"),
     (b'{"verdict":"PASS","metrics":{"frame_ms":[1]},"system":{"graphicsApi":"Direct3D12"}}', "frame_ms"),
     (b'{"metrics":{}}', "verdict"),
+    (
+        b'{"verdict":"INVALD","system":{"graphicsApi":"Direct3D12"},"metrics":{"frames_window":0}}',
+        "pole 'verdict' ma nieznaną wartość 'INVALD'",
+    ),
     (b'[]', "obiekt JSON"),
 ])
 @pytest.mark.parametrize("has_other_d3d12", [True, False])

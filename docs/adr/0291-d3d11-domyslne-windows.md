@@ -115,3 +115,7 @@ wartość celu daje ocenę trybu `UNVERIFIED`. Taki pomiar liczy się do ogólne
 Archiwum bez celów FPS zachowuje kod 0 przy pokryciu obu API i braku sprzecznych etykiet buildu.
 Taki sam kod jest możliwy przy komplecie wszystkich znanych trybów i dodatkowych pomiarach bez celu FPS.
 Znany tryb nadal wymaga potwierdzonej pary. Zgodność pozostałych warunków pomiaru podlega ADR 0266.
+
+Od B-488 pole `verdict` przyjmuje dokładnie `PASS`, `FAIL`, `INCOMPLETE`, `NO_BUDGET` lub `INVALID`.
+Nieznana wartość daje wiersz błędu z przebiegiem, nazwą pola i wartością. Taki raport jest pomijany
+przy liczeniu pokrycia API i trybów FPS oraz przy sprawdzaniu zgodności etykiet buildu.

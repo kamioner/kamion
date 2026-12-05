@@ -8,6 +8,7 @@ from pathlib import Path
 
 DEFAULT_ROOT = Path(r"C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-s23\d3d-ab")
 REQUIRED_APIS = ("Direct3D11", "Direct3D12")
+KNOWN_VERDICTS = ("PASS", "FAIL", "INCOMPLETE", "NO_BUDGET", "INVALID")
 
 
 def format_cell(value):
@@ -34,6 +35,8 @@ def read_measurement(path):
     verdict = report.get("verdict")
     if not isinstance(verdict, str) or not verdict.strip():
         raise ValueError("pole 'verdict' jest wymagane jako niepusty tekst")
+    if verdict not in KNOWN_VERDICTS:
+        raise ValueError(f"pole 'verdict' ma nieznaną wartość {verdict!r}")
     api = report_object(report, "system", optional=True).get("graphicsApi")
     run = report.get("run")
     build_label = run.get("buildLabel") if isinstance(run, dict) else None

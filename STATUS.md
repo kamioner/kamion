@@ -3119,3 +3119,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy narzędzi 131/131, bramki budżetowe GIS 77/77. Obejrzano cztery PNG: próby przed i po oraz archiwalną parę High clear i overcast. W centralnym katalogu zweryfikowano SHA-256 36 plików i istnienie 34 celów odnośników. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r50-s25/WYNIKI.md' -Encoding UTF8`, potwierdzić B-486–B-488 i zlecić trzy wiersze osobno.
+
+## codex-b488-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty i historię skryptu. Na bazie 7bcc87d2d odtworzono fałszywy komplet D3D11/D3D12 1/1 i kod 0 dla INVALD przy 0 klatek D3D12.
+- Następny krok: `rg -n 'verdict|report_errors' scripts/d3d-summary.py tests/scripts/test_d3d_summary.py`; walidacja listy werdyktów w odczycie raportu.
+
+- Krok 2. Walidacja pola verdict korzysta z pięciu dokładnych wartości parsera PC. Regresja sprawdza wpływ INVALD na wynik z ważnym D3D12 i bez niego. Uzupełniono ADR 0291.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tools/pcperf tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. CLI na tej samej parze zmieniło wynik z 1/1 i kodu 0 na 1/0 i kod 2. Dodatkowy poprawny D3D12 przywrócił 1/1 i kod 0 z ostrzeżeniem. Obejrzano PNG przed i po oraz archiwalne High clear i overcast.
+- Następny krok: `Get-Content artifacts/codex-b488-s25/pytest-*.log -Tail 10`; po zakończeniu pakietów zweryfikować wyniki i opublikować raport.
+
+- Krok 4. D3D i PC 277/277, GIS 77/77, perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy. Zweryfikowano SHA-256 skopiowanych dowodów i wszystkie odnośniki raportu. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b488-s25/WYNIKI.md' -Encoding UTF8`, zintegrować gałąź i sprawdzić kopię raportów playera zgodnie z opisem.
