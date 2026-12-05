@@ -3483,3 +3483,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-build12-integ2-s25 — bramki budżetowe i PBF
 - GIS 77/77. C stretch_04 High 1 997 300 przy limicie 2 000 000. PBF i graf dla wszystkich 19/19 oraz 15/15 kafli z kotwicami etapów.
 - Następny krok: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/build12-s25/integration/gate-exits.json'` po zakończeniu audytu szwów.
+
+## codex-build12-integ2-s25 — końcowy odbiór offline
+- Przekroje 81 kafli: 89 szwów, 638 dróg, fail_rows=0. Rzędne: 12 par poza progiem. Wiadukt / DW678-01 0,119 m i ten sam wynik w kopii. 77/77 GIS, KRTG strict 74/81. §6: scope 68/81, route links gotowe, tile graph i katalog zgodne.
+- Następny krok lidera po usunięciu blokad §5: `git merge --no-ff codex-build12-integ2-s25`. Dowody i polecenia reimportu: `artifacts/codex-build12-integ2-s25/WYNIKI.md`.
