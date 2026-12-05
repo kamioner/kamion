@@ -18,6 +18,7 @@ param(
     [ValidateSet('Low', 'Medium', 'High', 'Ultra')] [string]$Tier = 'Medium',
     [string]$OutputDir,
     [ValidateSet('', 'clear', 'overcast', 'lowsun', 'dusk', 'night')] [string]$Lighting = '',
+    # Comma-separated camera IDs. Every requested camera must yield a fresh, readable main PNG.
     [string]$Cameras = '',
     [ValidateSet('', 'on', 'off')] [string]$WideGlass = '',
     # Optional CPU-estimate detail for one camera; writes one TSV row per visible submesh.
@@ -144,9 +145,13 @@ finally {
 $result = Select-String -LiteralPath $log -Pattern 'VISUALQA_RESULT:.*' | Select-Object -Last 1
 
 $expected = 0
+$hasRenderCount = $result -and $result.Line -cmatch 'VISUALQA_RESULT: OK rendered=([0-9]+)(?:\s|$)' -and
+    [int]::TryParse($Matches[1], [ref]$expected) -and $expected -gt 0
 $framesComplete = $false
-if ($result -and $result.Line -cmatch 'VISUALQA_RESULT: OK rendered=([0-9]+)(?:\s|$)' -and
-    [int]::TryParse($Matches[1], [ref]$expected) -and $expected -gt 0) {
+if (-not $hasRenderCount -and $result -and $result.Line -match 'VISUALQA_RESULT: OK') {
+    Write-Host 'visual-qa: missing or invalid rendered count in VISUALQA_RESULT.' -ForegroundColor Red
+}
+if ($hasRenderCount -or $Cameras) {
     $frameDirs = @($OutputDir)
     if ($env:KAMION_QA_NAV_MATRIX -eq '1') {
         # The runner writes one camera PNG per resolution/weather pair in navigation matrix mode.
@@ -161,29 +166,46 @@ if ($result -and $result.Line -cmatch 'VISUALQA_RESULT: OK rendered=([0-9]+)(?:\
             $_.LastWriteTimeUtc -ge $runStart -and $_.Length -gt 0 -and
                 $_.Name -notmatch '(_mask|_envcube)\.png$|^mirror_[LR]\.png$'
         })
-    $framesComplete = $freshFrames.Count -eq $expected
-    $frameSummary = "visual-qa: saved $($freshFrames.Count)/$expected fresh main PNGs in $OutputDir"
-    if ($env:KAMION_QA_NAV_MATRIX -eq '1') {
-        $singleFrameDirs = @($freshFrames | Group-Object DirectoryName | Where-Object Count -eq 1).Count
-        $framesComplete = $framesComplete -and $singleFrameDirs -eq $frameDirs.Count
-        $frameSummary += " ($singleFrameDirs/$($frameDirs.Count) matrix directories with one frame)"
+    if ($hasRenderCount) {
+        $framesComplete = $freshFrames.Count -eq $expected
+        $frameSummary = "visual-qa: saved $($freshFrames.Count)/$expected fresh main PNGs in $OutputDir"
+        if ($env:KAMION_QA_NAV_MATRIX -eq '1') {
+            $singleFrameDirs = @($freshFrames | Group-Object DirectoryName | Where-Object Count -eq 1).Count
+            $framesComplete = $framesComplete -and $singleFrameDirs -eq $frameDirs.Count
+            $frameSummary += " ($singleFrameDirs/$($frameDirs.Count) matrix directories with one frame)"
+        }
+        Write-Host $frameSummary
     }
-    Write-Host $frameSummary
+    $readableFrames = @()
     if ($freshFrames.Count -gt 0) {
         Add-Type -AssemblyName PresentationCore
-        foreach ($frame in $freshFrames) {
+        $readableFrames = @(foreach ($frame in $freshFrames) {
             try {
                 Assert-VisualQaPng $frame.FullName
+                $frame
             }
             catch {
                 Write-Host "visual-qa: invalid PNG '$($frame.FullName)': $($_.Exception.GetBaseException().Message)" -ForegroundColor Red
                 $framesComplete = $false
             }
+        })
+    }
+    if ($Cameras) {
+        # Match Gate3Cameras.Norm on both the requested IDs and the runner's file names.
+        $requestedIds = $Cameras.Split(',')
+        foreach ($dir in $frameDirs) {
+            $directory = [IO.Path]::TrimEndingDirectorySeparator($dir)
+            $savedIds = @($readableFrames | Where-Object DirectoryName -eq $directory |
+                ForEach-Object { $_.BaseName.Replace('_', '-').ToLowerInvariant() })
+            $missingIds = @($requestedIds | Where-Object {
+                [Array]::IndexOf($savedIds, $_.Replace('_', '-').ToLowerInvariant()) -lt 0
+            })
+            if ($missingIds.Count -gt 0) {
+                Write-Host "visual-qa: missing requested camera IDs in '${dir}': '$($missingIds -join "', '")'" -ForegroundColor Red
+                $framesComplete = $false
+            }
         }
     }
-}
-elseif ($result -and $result.Line -match 'VISUALQA_RESULT: OK') {
-    Write-Host 'visual-qa: missing or invalid rendered count in VISUALQA_RESULT.' -ForegroundColor Red
 }
 
 # ADR 0051: Unity 6000.3.28f1 sporadically access-violates (0xC0000005 = -1073741819) AFTER the runner finished, inside
