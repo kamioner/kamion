@@ -3265,3 +3265,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa przez wrapper audio: 6 oczekiwanych niepowodzeń dla NaN i obu znaków Inf w dwóch trybach publikacji. 2 dotychczasowe kontrole okien zaliczone.
 - Następny krok: sprawdzić próbki przed pomiarem i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_capture_segments.py')`.
+
+- Krok 3. Analizator odrzuca cały WAV przed DSP, tworzeniem katalogu i publikacją. Diagnostyka wskazuje pierwszą ramkę, kanał i czas. Pełny zestaw audio: 286 zaliczonych, 1 ostrzeżenie SciPy z `voice_qa.py`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestaw perf i sonda WAV przed/po.
