@@ -3086,3 +3086,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 48 i stan integracji #12. B-480–B-482 są już w bazie `293410e4b`. Do prób wybrano parser pamięci PC, ochronę PNG raportów i audyt licencji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r49-s25/proba.py`.
+
+- Krok 2. Trzy próby odtworzone. Pamięć PC 7600→1200 MB przy 90/90, audyt licencji pokrył obcy PNG, plan sprzątania obejmuje PNG po 4 dniach. Porównano z raportami wcześniejszych rund.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
