@@ -13,6 +13,7 @@ logcat dump (Android). --full-gate checks ADR 0273 §7 and requires --frames, --
 Without either gate, the report is diagnostic and exits 0 after checking the inputs.
 A memory limit requires --memory with working-set samples.
 A frame CSV must contain at least one finite, positive frame time. Invalid rows are counted separately.
+Repeated metric headers are invalid, including headers that differ only in surrounding whitespace.
 A session starts at each "[STREAM] on:" or "[STREAM] off:" attempt and ends before the next marker or at EOF.
 Select by 1-based position in the log. Multiple attempts require --session (exit 2 without it).
 Events before the first marker are outside the session. A log without markers can still be diagnosed.
@@ -104,11 +105,20 @@ def parse_log(text: str, session: int | None = None) -> dict:
     return r
 
 
+def check_metric_headers(reader: csv.DictReader, *columns: str) -> None:
+    headers = [header.strip() for header in reader.fieldnames or []]
+    duplicates = [column for column in columns if headers.count(column) > 1]
+    if duplicates:
+        raise csv.Error(f"duplicate CSV column(s): {', '.join(duplicates)}")
+
+
 def parse_frames(path: Path, threshold_ms: float) -> dict:
     ms: list[float] = []
     rejected = 0
-    with path.open(newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        check_metric_headers(reader, "frame_ms")
+        for row in reader:
             try:
                 value = float(row["frame_ms"])
             except (KeyError, TypeError, ValueError):
@@ -141,7 +151,9 @@ def parse_memory(path: Path) -> dict:
     rejected_ws = 0
     rejected_priv = 0
     with path.open(newline="", encoding="utf-8-sig") as f:
-        for row in csv.DictReader(f):
+        reader = csv.DictReader(f)
+        check_metric_headers(reader, "working_set_mb", "private_mb")
+        for row in reader:
             working_set = memory_sample(row.get("working_set_mb"))
             if working_set is None:
                 rejected_ws += 1
@@ -233,7 +245,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.frames is not None:
         try:
             frames = parse_frames(a.frames, a.threshold_ms)
-        except (OSError, UnicodeError) as exc:
+        except (OSError, UnicodeError, csv.Error) as exc:
             input_failures.append(f"cannot read --frames {a.frames}: {exc}")
     elif a.full_gate:
         input_failures.append("missing frame timing evidence (--full-gate requires --frames)")
@@ -242,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.memory is not None:
         try:
             mem = parse_memory(a.memory)
-        except (OSError, UnicodeError) as exc:
+        except (OSError, UnicodeError, csv.Error) as exc:
             input_failures.append(f"cannot read --memory {a.memory}: {exc}")
     elif a.full_gate or a.memory_limit_mb is not None:
         option = "--full-gate" if a.full_gate else "--memory-limit-mb"

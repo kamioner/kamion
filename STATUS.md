@@ -2898,3 +2898,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sonda na kopiach wejść potwierdziła przed zmianą kod 0 dla obu dokładnych duplikatów, zmienione wyniki 0 przekroczeń i 5000 MB oraz ciche nadpisanie prywatnego RAM z 4500 na 4100 MB.
 - Następny krok: zmienić czytniki i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_stream_report_0273.py`.
+
+- Walidacja odrzuca zduplikowane nagłówki używanych metryk, w tym warianty ze spacjami i BOM. 58 testów raportu streamingu zaliczonych. Sonda potwierdziła 6 odrzuconych wejść i zachowanie wszystkich 3 prób kontrolnych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
