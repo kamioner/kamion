@@ -3006,3 +3006,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r45-s25 · rozpoznanie
 - Baza bcf99a200. Przeczytano zasady, standard grafiki, ADR 0010/0012/0261, zakres #12 i raport rundy 44. Przeszukano 774 raporty oraz backlog, odbiór i HANDOVER. Dwa kandydaty to zakres odczytu akcesora GLB i zerowe pokrycie siatek w Gate 3.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r45-s25/proba.py`.
+
+- Sondy B-474 i B-475 odtworzyły luki. GLB: zakres pozycji [8, 44) → [8, 56) B przy BIN 44 B i 0 błędów w obu próbach. Gate 3: zbadane siatki 1 → 0, pełny raport PASS i kod 0 w obu próbach. Kontrole B-467 i braku normalnych nadal odrzucają wadliwe dane.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_reimport_b317.py tests/gate3`.
