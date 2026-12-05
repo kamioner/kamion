@@ -2865,3 +2865,19 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-455–B-456, kolejką, kryteriami offline i krokami odbioru po #12. Obejrzano 4 PNG. Sprawdzono 19 odsyłaczy, składnię 2 bloków PowerShell i zgodność SHA-256 27 plików dowodów. Unity, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r36-s25/WYNIKI.md'` i zlecić B-455, potem B-456.
+
+## codex-b456-s25
+- Przeczytano zasady, standard grafiki oraz raport rundy 36. Historia skryptu, HANDOVER i raporty nie potwierdzają wdrożenia B-456. Kod pomija pięć kontroli przy braku audytu i przerywa raport przy błędzie odczytu JSON.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b456-s25/proba-gate3.py przed` po przygotowaniu sondy.
+
+- Sonda na tych samych dwóch archiwalnych kadrach daje przed poprawką PASS/0 bez audytu, FAIL/1 dla braku normalnych oraz wyjątki bez raportu dla uszkodzonego i nieczytelnego pliku.
+- Następny krok: wdrożyć kontrolę wejścia i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gate3`.
+
+- Raport zapisuje FAIL kontroli audit_input ze stanem i ścieżką pliku dla brakującego, nieczytelnego lub nieprawidłowego wejścia. Dodano regresje CLI, a testy renderów i APK otrzymały poprawny syntetyczny audyt.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Porównanie przed/po potwierdziło FAIL/1 z raportami dla trzech niedostępnych wejść audytu i identyczne SHA-256 dwóch kadrów oraz planszy dla przypadku braku audytu. Pierwszy pełny przebieg wykazał jedną próbę telefoniczną bez wymaganego audytu. Uzupełniono jej fixture.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q -rs tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- B-456 zaliczone offline: 170 passed, 6 skipped (testy g3_poses na POSIX), 0 failed. Obejrzano PNG przed/po w High clear i overcast. Sprawdzono składnię komend odbioru, odsyłacze i sumy kopii dowodów. Unity i generatory świata: 0 uruchomień, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b456-s25/WYNIKI.md' -Encoding utf8`, scalić gałąź i wykonać opisany odbiór Gate 3.

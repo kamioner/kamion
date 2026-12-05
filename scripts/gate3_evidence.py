@@ -7,6 +7,7 @@ Inputs (all produced by scripts/gate3-evidence.ps1):
   <phone-dir>/**                  phone screencaps (default artifacts/gate3/final/), matched by camera id in the file name
   Data/Regions/<region>/gate3_cameras.json, gate3_reference_map.json
 Outputs in <out>: gate3-evidence.json, gate3-evidence.md, sheets/<camera>.png, albedo_histogram.png
+Missing or unreadable audit input fails the report. Render diagnostics and sheets are still generated.
 
 Every threshold below is a WORKING_VALUE (docs/06 asks for a texel-density ADR; there is none yet): they are written here
 so a change is a visible diff.  Verdicts are tooling output; the owner decides the gate.
@@ -503,6 +504,31 @@ def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, l
     return report
 
 
+def load_audit(path: Path) -> tuple[dict | None, dict | None]:
+    try:
+        audit = json.loads(path.read_text(encoding="utf-8-sig"))
+        sections = {"materials": list, "textures": list, "tiers": list, "mesh_summary": dict,
+                    "meshes": list, "ground_check": dict, "offenders": list}
+        if not isinstance(audit, dict):
+            raise ValueError("expected a JSON object")
+        for key, section_type in sections.items():
+            if not isinstance(audit.get(key), section_type):
+                raise ValueError(f"missing or invalid section: {key}")
+        return audit, None
+    except FileNotFoundError:
+        status, detail = "missing", "no audit export found"
+    except OSError as exc:
+        status, detail = "unreadable", str(exc)
+    except ValueError as exc:
+        status, detail = "invalid", str(exc)
+
+    return None, {
+        "verdict": "FAIL",
+        "rule": "The full report requires the Unity audit export to check geometry and materials.",
+        "status": status, "path": str(path), "detail": detail,
+    }
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
@@ -531,16 +557,17 @@ def main():
 
     audit_path = out / "audit_raw.json"
     checks = {}
-    audit = None
-    if audit_path.exists():
-        audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    audit, audit_error = load_audit(audit_path)
+    if audit_error:
+        checks["audit_input"] = audit_error
+        print(f"{audit_path}: {audit_error['status']} ({audit_error['detail']}); "
+              "run scripts/gate3-evidence.ps1 without -SkipAudit", file=sys.stderr)
+    else:
         checks["albedo_histogram"] = check_albedo(audit, repo, out)
         checks["texel_density"] = check_texel(audit)
         checks["textures_within_budget"] = check_texture_budget(audit)
         checks["meshes_normals_uv"] = check_meshes(audit)
         checks["objects_vs_terrain"] = check_ground(audit)
-    else:
-        print(f"no {audit_path}: run scripts/gate3-evidence.ps1 without -SkipAudit", file=sys.stderr)
 
     renders, checks["editor_renders_complete"] = collect_editor_renders(out, cams, tiers, lights)
     meta = {"title": f"gate 3, region {a.region}, repo {a.git_sha}", "editor": f"Unity editor batchmode, repo {a.git_sha} (not a phone)"}
@@ -578,13 +605,13 @@ def main():
               "photos_root": str(photos_root) if photos_root else None, "sheets": sheets,
               "scope_note": "Editor-side data in the route corridor (G3-A/G3-B s ranges, 30 m). Not a phone measurement; visual-critic review (E8/T8) is a separate, human-agent step."}
     (out / "gate3-evidence.json").write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")
-    write_md(result, audit, out)
+    write_md(result, out)
     print(f"gate3 evidence: {overall}  " + "  ".join(f"{k}={v}" for k, v in verdicts.items()))
     print(f"  {out / 'gate3-evidence.md'}")
     sys.exit(0 if overall == "PASS" else 1)
 
 
-def write_md(res: dict, audit: dict | None, out: Path):
+def write_md(res: dict, out: Path):
     L = [f"# Gate 3 evidence (editor side), {res['region']}, repo {res['git_sha']}", "",
          f"Overall: **{res['overall']}**. {res['scope_note']}", "",
          "| Check | Verdict |", "|---|---|"]
@@ -604,7 +631,10 @@ def write_md(res: dict, audit: dict | None, out: Path):
         L += [f"## {k}: {c['verdict']}", "", c.get("rule", ""), ""]
         if k == "unique_phone_frames":
             L += [f"{c['frames_checked']} phone frames, {c['duplicate_groups']} duplicate group(s)."] + [f"- {d['md5'][:10]}: {', '.join(d['frames'])}" for d in c["duplicates"]]
-        if k == "albedo_histogram":
+        if k == "audit_input":
+            L += [f"- `{c['path']}`: **{c['status']}** ({c['detail']}).",
+                  "- Geometry and material checks were not run.", ""]
+        elif k == "albedo_histogram":
             L += [f"{c['materials_checked']} materials, {c['fail']} FAIL, {c['warn']} WARN, {len(c['exempt'])} exempt (`{c['exempt_rule']}`). Histogram: `{c['histogram_png']}`.", ""]
             for r in c["failing"][:12]:
                 L.append(f"- FAIL {r['name']}: mean {r['mean_srgb']}, p1 {r['p1']}, p99 {r['p99']}, {r['outside_frac']:.1%} outside")

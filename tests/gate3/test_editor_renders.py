@@ -26,6 +26,7 @@ DUPLICATE = "High-overcast/Main_Camera.png"
     ],
     ids=["complete", "same-count-replacement", "extra", "filename-collision", "camera-id-collision"],
 )
+@pytest.mark.usefixtures("valid_audit")
 def test_required_editor_renders(tmp_path, overcast, reused, code, covered, missing, extras, collisions, id_collisions):
     region = tmp_path / "Data/Regions/test"
     region.mkdir(parents=True)
@@ -70,3 +71,72 @@ def test_required_editor_renders(tmp_path, overcast, reused, code, covered, miss
         assert f"render name collision for `{REQUIRED}` (`{DUPLICATE}`," in report
     if id_collisions:
         assert "camera ID collision (`main-camera`, `Main_Camera`)" in report
+
+
+@pytest.mark.parametrize(
+    "case, audit_status, code",
+    [
+        ("valid", None, 0),
+        ("missing_normals", None, 1),
+        ("missing", "missing", 1),
+        ("bad_json", "invalid", 1),
+        ("bad_encoding", "invalid", 1),
+        ("wrong_structure", "invalid", 1),
+        ("unreadable", "unreadable", 1),
+    ],
+)
+def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, audit_status, code):
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "eye"}]}', encoding="utf-8")
+    for light in ("clear", "overcast"):
+        render = tmp_path / "renders" / f"High-{light}" / "eye.png"
+        render.parent.mkdir(parents=True)
+        Image.new("RGB", (4, 4), "gray").save(render)
+
+    if case == "missing_normals":
+        audit = json.loads(valid_audit.read_text(encoding="utf-8"))
+        audit["mesh_summary"]["missing_normals"] = 1
+        audit["meshes"][0]["has_normals"] = False
+        valid_audit.write_text(json.dumps(audit), encoding="utf-8")
+    elif case in ("missing", "unreadable"):
+        valid_audit.unlink()
+        if case == "unreadable":
+            valid_audit.mkdir()
+    elif case == "bad_json":
+        valid_audit.write_text("{", encoding="utf-8")
+    elif case == "bad_encoding":
+        valid_audit.write_bytes(b"\xff")
+    elif case == "wrong_structure":
+        valid_audit.write_text("{}", encoding="utf-8")
+
+    cli = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), "--repo", str(tmp_path), "--out", str(tmp_path),
+         "--phone-dir", str(tmp_path / "phone"), "--region", "test",
+         "--tiers", "High", "--lightings", "clear,overcast"],
+        capture_output=True, text=True, check=False,
+    )
+    assert cli.returncode == code, cli.stderr
+    result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
+    report = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
+    overall = "FAIL" if code else "PASS"
+    assert result["overall"] == overall
+    assert f"Overall: **{overall}**" in report
+    checks = result["checks"]
+    assert checks["editor_renders_complete"]["verdict"] == "PASS"
+    assert checks["editor_renders_complete"]["rendered"] == 2
+    assert checks["frame_exposure"]["verdict"] == "PASS"
+    assert "2/2 required renders." in report
+    assert (tmp_path / result["sheets"]["eye"]["sheet"]).is_file()
+    if audit_status:
+        assert checks["audit_input"]["status"] == audit_status
+        assert checks["audit_input"]["path"] == str(valid_audit)
+        assert result["verdicts"]["audit_input"] == "FAIL"
+        assert "meshes_normals_uv" not in checks
+        assert "## audit_input: FAIL" in report
+        assert f"`{valid_audit}`: **{audit_status}**" in report
+        assert "Geometry and material checks were not run." in report
+    else:
+        assert "audit_input" not in checks
+        assert checks["meshes_normals_uv"]["verdict"] == overall
+        assert checks["meshes_normals_uv"]["missing_normals"] == int(case == "missing_normals")

@@ -161,6 +161,7 @@ def test_evidence_apk_info_none(tmp_path):
 
 
 @pytest.mark.parametrize("case", ["conflict", "same", "unknown-first", "unknown-last", "override"])
+@pytest.mark.usefixtures("valid_audit")
 def test_evidence_cli_reports_apk_identity(tmp_path, case):
     import hashlib
 

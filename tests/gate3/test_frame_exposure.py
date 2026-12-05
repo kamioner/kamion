@@ -92,6 +92,7 @@ def test_phone_subfolders_do_not_change_interior_classification(tmp_path):
 
 @pytest.mark.parametrize("first, second", [(0, 140), (140, 0), (140, 140), (140, 180)],
                          ids=["black-first", "black-last", "duplicate", "distinct"])
+@pytest.mark.usefixtures("valid_audit")
 def test_phone_frames_with_same_basename(tmp_path, first, second):
     region = tmp_path / "Data/Regions/test"
     region.mkdir(parents=True)
