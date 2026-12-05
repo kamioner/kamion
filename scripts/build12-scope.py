@@ -206,6 +206,33 @@ def check_glb_accessor_ranges(accessors: object, views: list) -> None:
             )
 
 
+def check_glb_primitive_positions(document: dict, accessor_count: int) -> None:
+    nodes = document.get("nodes")
+    meshes = document.get("meshes")
+    if not isinstance(nodes, list) or not isinstance(meshes, list):
+        return
+
+    # GlbReader iteruje po całej tablicy nodes, niezależnie od sceny.
+    checked_meshes = set()
+    for node in nodes:
+        mesh_index = node.get("mesh") if isinstance(node, dict) else None
+        if type(mesh_index) is not int or not 0 <= mesh_index < len(meshes) or mesh_index in checked_meshes:
+            continue
+        checked_meshes.add(mesh_index)
+        mesh = meshes[mesh_index]
+        primitives = mesh.get("primitives") if isinstance(mesh, dict) else None
+        if not isinstance(primitives, list):
+            continue
+        for index, primitive in enumerate(primitives):
+            attributes = primitive.get("attributes") if isinstance(primitive, dict) else None
+            position = attributes.get("POSITION") if isinstance(attributes, dict) else None
+            if type(position) is not int or not 0 <= position < accessor_count:
+                raise ValueError(
+                    f"meshes[{mesh_index}].primitives[{index}].attributes.POSITION={position!r}: "
+                    f"oczekiwano całkowitego indeksu w tablicy accessors (liczba akcesorów: {accessor_count})"
+                )
+
+
 def check_glb_header(path: Path) -> None:
     # Odczyt ograniczony do nagłówków i JSON-u, bez buforowania kolejnej sekcji.
     with path.open("rb", buffering=0) as stream:
@@ -261,6 +288,7 @@ def check_glb_header(path: Path) -> None:
         accessors = document.get("accessors")
         views = document.get("bufferViews")
         check_glb_accessor_view_indices(accessors, len(views) if isinstance(views, list) else 0)
+        check_glb_primitive_positions(document, len(accessors) if isinstance(accessors, list) else 0)
 
         buffers = document.get("buffers")
         if not isinstance(buffers, list) or not buffers:

@@ -3319,3 +3319,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Regresje High i Low odtwarzają 12 oczekiwanych niepowodzeń przed poprawką. Trzy kontrole zaliczone, w tym odczyt zgodnych danych obu tierów i istniejąca próba zakresów.
 - Następny krok: wdrożyć sprawdzanie POSITION i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 3. Wdrożono sprawdzanie indeksu POSITION w siatkach wskazanych przez węzły GLB. Dystrybucja i cztery bramki GIS: 518 zaliczonych. Perf: 111. Audio: 286 z 1 ostrzeżeniem SciPy.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b509-s25/proba.py` i obejrzeć PNG z wynikami.
