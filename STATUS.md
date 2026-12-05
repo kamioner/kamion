@@ -3325,3 +3325,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzono próbę rundy 59 na identycznych GLB. High i Low: poprawny indeks 0 → 0, pięć wadliwych wejść 0 → 1. Odczyt eksportu knyszyn: 64 chunki i 0 błędów przed i po. Obejrzano dwie plansze i archiwalną parę High.
 - Następny krok: opublikować `Copy-Item -Path 'artifacts/codex-b509-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b509-s25' -Force` po zapisaniu WYNIKI.md.
+
+- Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-509, planszami i logami. Potwierdzono zgodność SHA-256 14 plików i cele 16 odnośników. Odbiór offline zaliczony, świeże kadry i import Unity #12: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`, następnie planowa kontrola Unity według WYNIKI.md.
