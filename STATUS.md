@@ -2936,3 +2936,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r39-s25 · odtworzenie
 - Przeszukano 757 raportów, w tym 29 rund 10–38, BACKLOG i HANDOVER. B-461: process.csv 90 → 89 próbek przy liczniku 90, szczyt 7600 → 1200 MB i FAIL → PASS. B-462: usunięcie jednego pliku albedo daje 1 → 0 zbadanych materiałów i FAIL → PASS przy tych samych kadrach.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_pc_metrics.py tests/gate3`.
+
+## codex-backlog-r39-s25 · odbiór i publikacja
+- Obejrzano obie plansze z archiwalnym High clear i overcast. Testy: 189 GIS/PC i 93 Gate 3 zaliczone, 6 pominiętych. Opublikowano WYNIKI.md i dowody w obu katalogach. Unity, import i generatory: 0. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r39-s25/WYNIKI.md'` i zlecenie B-461 oraz B-462 zgodnie z kolejką.
