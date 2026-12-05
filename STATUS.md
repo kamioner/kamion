@@ -3345,3 +3345,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-512, planszami i logami. Potwierdzono SHA-256 12 plików oraz cele 13 odnośników. Odbiór offline zaliczony, świeże kadry High i testy w Unity: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: po integracji wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/export-region-catalog.py --check`, następnie planową kontrolę Unity opisaną w WYNIKI.md.
+
+## codex-b515-s25
+
+- Krok 1. Przeczytano zasady, ADR 0229 i 0261 oraz raport rundy 61. W raportach i HANDOVER brak wcześniejszej poprawki. Preflight pobiera `regions` bez sprawdzania `schema`, podczas gdy `RegionBuildList.ParseFile` wymaga `truck-sim-pl/build-regions/1`.
+- Następny krok: dopisać regresję i wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_scope_schema.py`.
