@@ -82,6 +82,25 @@ function Assert-Rejection([string]$Pattern) {
     Write-Host $message
 }
 
+function Assert-Success {
+    Assert-Mark $true
+    foreach ($name in @(Get-FixtureFiles $source)) {
+        Assert-Test ($name -cin @(Get-FixtureFiles $dest)) "Niezgodny plik źródła w celu: $name"
+    }
+    Assert-Test ((Get-Content -LiteralPath "$dest/local/keep.txt" -Raw) -ceq 'destination-only') 'Utracono plik spoza eksportu'
+    Assert-Test (!(Test-Path -LiteralPath "$(Split-Path $dest)/.redo-publish-test.tile")) 'Pozostał katalog transakcji'
+}
+
+# Real robocopy for normal cases. The injected results model a partial copy and a
+# nominally successful copy that left incorrect bytes in the staging directory.
+function robocopy {
+    if ($script:copyFault) {
+        Write-FixtureFile "$($args[1])/world/chunk_0_0.glb" 'partial'
+        $global:LASTEXITCODE = $script:copyFault.Code
+    }
+    else { & robocopy.exe @args }
+}
+
 $tempRoot = Join-Path ([IO.Path]::GetTempPath()) "redo-publish-test-$([guid]::NewGuid())"
 try {
     $plan = @{ reserve_c_bytes=0; rows=@(@{ tile='tile'; lane=1; wait_for=@(); order=1 }) }
@@ -98,6 +117,68 @@ try {
     }
     Assert-Rejection 'Brak pliku eksportu.*far_field\.glb'
     Write-Host 'PASS missing-far published=0 previous-intact=1'
+
+    New-Fixture 'sha-mismatch'
+    Write-FixtureFile "$source/world/far_field.glb" 'bad-far_field.glb'
+    Assert-Rejection 'Rozbieżność zawartości.*SHA-256.*far_field\.glb'
+    Write-Host 'PASS wrong-sha published=0 previous-intact=1'
+
+    New-Fixture 'stray-destination'
+    Write-FixtureFile "$dest/world/chunk_2_1.glb" 'obsolete'
+    Assert-Rejection 'tylko w celu, bez jawnego wycofania.*chunk_2_1\.glb'
+    Write-Host 'PASS unlisted-target published=0 previous-intact=1'
+
+    New-Fixture 'complete'
+    Publish-RedoRun $plan
+    Assert-Success
+    $files = @(Get-FixtureFiles $dest) -join "`n"
+    Publish-RedoRun $plan
+    Assert-Test ((@(Get-FixtureFiles $dest) -join "`n") -ceq $files) 'Ponowna publikacja zmieniła cel'
+    Write-Host "PASS complete published=1 destination-files=$(@(Get-FixtureFiles $dest).Count) idempotent=1"
+
+    New-Fixture 'retired'
+    $doc.far_field.Remove('High')
+    Write-RedoJson $docPath $doc
+    Remove-Item -LiteralPath "$source/world/far_field.glb"
+    Write-FixtureFile "$run/publish-retired/tile.json" '["world/far_field.glb"]'
+    Publish-RedoRun $plan
+    Assert-Success
+    Assert-Test (!(Test-Path -LiteralPath "$dest/world/far_field.glb")) 'Stary GLB pozostał mimo wycofania'
+    Write-Host "PASS retired published=1 stale-far=0 destination-files=$(@(Get-FixtureFiles $dest).Count)"
+
+    New-Fixture 'conflicting-retirement'
+    Write-FixtureFile "$run/publish-retired/tile.json" '["world/far_field.glb"]'
+    Assert-Rejection 'nadal zadeklarowany.*far_field\.glb'
+    Write-Host 'PASS conflicting-retirement published=0 previous-intact=1'
+
+    New-Fixture 'copy-failure'
+    $script:copyFault = @{ Code=8 }
+    Assert-Rejection 'Błąd kopiowania.*robocopy 8'
+    $script:copyFault = $null
+    Publish-RedoRun $plan
+    Assert-Success
+    Write-Host 'PASS interrupted-copy first-published=0 previous-intact=1 retry-published=1'
+
+    New-Fixture 'wrong-copy'
+    $script:copyFault = @{ Code=1 }
+    Assert-Rejection 'Rozbieżność kopii publikacji'
+    $script:copyFault = $null
+    Write-Host 'PASS wrong-copy robocopy-code=1 published=0 previous-intact=1'
+
+    New-Fixture 'interrupted-swap'
+    $transaction = "$(Split-Path $dest)/.redo-publish-test.tile"
+    [IO.Directory]::CreateDirectory($transaction) | Out-Null
+    [IO.Directory]::Move($dest, "$transaction/previous")
+    Write-FixtureFile "$dest/world/far_field.glb" 'unconfirmed-new-tree'
+    Remove-Item -LiteralPath "$source/world/far_field.glb"
+    $message = try { Publish-RedoRun $plan; '' } catch { $_.Exception.Message }
+    Assert-Test ($message -match 'Brak pliku eksportu.*far_field\.glb') 'Próba wznowienia powinna odrzucić wadliwe źródło'
+    Assert-Test ((Get-Content -LiteralPath "$dest/world/far_field.glb" -Raw) -ceq 'old-skyline') 'Nie odtworzono starszej publikacji'
+    Assert-Mark $false
+    $null = New-Export 'far_field.glb'
+    Publish-RedoRun $plan
+    Assert-Success
+    Write-Host 'PASS interrupted-swap previous-restored=1 retry-published=1'
 }
 finally {
     $resolved = [IO.Path]::GetFullPath($tempRoot)

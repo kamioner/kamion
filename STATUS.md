@@ -2961,3 +2961,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b464-s25 · reprodukcja
 - Atrapa przed zmianą: brak źródłowego far_field.glb, 7 plików w celu, znacznik .published obecny, SHA-256 starego GLB identyczny. Test i log w katalogu dowodów zadania.
 - Następny krok po wdrożeniu bramki: `pwsh -NoProfile -File tests/scripts/test-redo-publish.ps1`.
+
+## codex-b464-s25 · implementacja i próby
+- Runner sprawdza manifest, kwalifikację plików i wynik kopiowania przed zmianą katalogu docelowego. 9 prób offline zaliczonych, w tym odtworzenie i ponowienie dwóch etapów publikacji.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
