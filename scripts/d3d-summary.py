@@ -35,12 +35,15 @@ def read_measurement(path):
     if not isinstance(verdict, str) or not verdict.strip():
         raise ValueError("pole 'verdict' jest wymagane jako niepusty tekst")
     api = report_object(report, "system", optional=True).get("graphicsApi")
+    run = report.get("run")
+    build_label = run.get("buildLabel") if isinstance(run, dict) else None
+    build_label = (build_label.strip() or None) if isinstance(build_label, str) else None
     metrics = report_object(report, "metrics")
     frame = report_object(metrics, "frame_ms", optional=True)
     over = report_object(metrics, "frames_over", optional=True)
     process = report_object(metrics, "process", optional=True)
     return (
-        api, verdict, metrics.get("frames_window"),
+        api, verdict, build_label, metrics.get("frames_window"),
         frame.get("p50"), frame.get("p95"), frame.get("p99"), frame.get("max"),
         report_object(over, "100", optional=True).get("count"),
         report_object(process, "private_mb", optional=True).get("peak"),
@@ -53,7 +56,8 @@ def read_measurement(path):
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="Kod 0: ważne pomiary obu API. Kod 2: brak ważnego pomiaru dla przynajmniej jednego API.",
+        epilog="Kod 0: pokrycie obu API bez sprzecznych etykiet buildu (brak etykiety: UNVERIFIED). "
+               "Kod 2: brak ważnego pomiaru dla przynajmniej jednego API lub różne etykiety buildu.",
     )
     parser.add_argument("root", nargs="?", type=Path, default=DEFAULT_ROOT,
                         help="katalog zestawu A/B zawierający podkatalogi przebiegów")
@@ -62,26 +66,35 @@ def main():
     counts = dict.fromkeys(REQUIRED_APIS, 0)
     rows = []
     report_errors = 0
+    build_labels = set()
+    unlabeled_count = 0
     for report_path in sorted(root.glob("*/pc-report.json")):
         run = report_path.parent.name
         try:
-            api, verdict, *metrics = read_measurement(report_path)
+            api, verdict, build_label, *metrics = read_measurement(report_path)
         except (OSError, ValueError, RecursionError) as error:
             detail = f"BŁĄD: {report_path} ({type(error).__name__}: {error})"
             detail = " ".join(detail.splitlines()).replace("|", "&#124;")
-            rows.append((run, None, detail) + (None,) * 10)
+            rows.append((run, None, detail) + (None,) * 11)
             report_errors += 1
             continue
 
-        rows.append((run, api, verdict, *metrics))
+        label_cell = (
+            " ".join(build_label.splitlines()).replace("|", "&#124;") if build_label else "UNVERIFIED"
+        )
+        rows.append((run, api, verdict, *metrics, label_cell))
         if verdict != "INVALID" and isinstance(api, str):
             # Unity zapisuje np. "Direct3D 11.0 [level 11.1]" i "Direct3D 12 [level 12.1]".
             match = re.match(r"Direct3D\s*(11|12)(?=$|[\s.])", api.strip(), re.IGNORECASE)
             if match:
                 counts[f"Direct3D{match[1]}"] += 1
+                if build_label is None:
+                    unlabeled_count += 1
+                else:
+                    build_labels.add(build_label)
 
-    print("| run | API (run.json) | werdykt | klatki | p50 | p95 | p99 | max | >100ms | private MB | VRAM MB | CPU p50 | GPU p50 |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    print("| run | API (run.json) | werdykt | klatki | p50 | p95 | p99 | max | >100ms | private MB | VRAM MB | CPU p50 | GPU p50 | buildLabel |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for row in rows:
         print("| " + " | ".join(map(format_cell, row)) + " |")
     log = root / "d3d-ab.log"
@@ -96,10 +109,18 @@ def main():
         print(f"Ostrzeżenie: liczba błędnych raportów pc-report.json pominiętych w pokryciu A/B: {report_errors}.")
     print("Pokrycie A/B: " + ", ".join(f"{api}={count}" for api, count in counts.items()))
     missing = [api for api, count in counts.items() if count == 0]
+    mixed = len(build_labels) > 1
+    if mixed:
+        print("Zgodność etykiet A/B: NIEZGODNE. Ważne pomiary mają różne etykiety buildu.")
+    elif unlabeled_count:
+        print(f"Zgodność etykiet A/B: UNVERIFIED. Ważne pomiary bez etykiety buildu: {unlabeled_count}.")
+    elif not missing:
+        print("Zgodność etykiet A/B: ZGODNE.")
     if missing:
         print("Zestaw A/B niekompletny. Brak ważnych pomiarów dla: " + ", ".join(missing))
+    if mixed or missing:
         return 2
-    print("Zestaw A/B kompletny.")
+    print("Pokrycie obu API kompletne." if unlabeled_count else "Zestaw A/B kompletny.")
     return 0
 
 
