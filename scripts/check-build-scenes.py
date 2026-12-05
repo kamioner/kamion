@@ -28,7 +28,8 @@ Checks (exit 1 when one fails):
     outside d67-full is only a WARNING (no owner rule says d67-full = every region; e.g. dk19-tiles-s23 adds regions
     outside it);
   - --log: every composed region scene is in the last "[BUILD] Windows x64 ... scenes=[...]" line, and every
-    path in that line occurs only once. Callers may require paths regardless of their presence on disk.
+    path in that line occurs only once. Callers may require paths regardless of their presence on disk
+    and require a specific scene at index 0.
 Standard library only.
 """
 from __future__ import annotations
@@ -117,7 +118,7 @@ def log_scenes(log_text: str) -> list[str]:
 
 def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_tiles: bool, require_high: bool,
           with_high: bool = True, log_text: str | None = None, *, strict_region_log: bool = False,
-          required_log_scenes: tuple[str, ...] = ()) -> dict:
+          required_log_scenes: tuple[str, ...] = (), required_first_log_scene: str | None = None) -> dict:
     """With strict_region_log (#12), require all four scene paths per region in the log regardless of disk state."""
     cat = json.loads(catalog.read_text(encoding="utf-8-sig"))
     errors: list[str] = []
@@ -184,6 +185,10 @@ def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_ti
                          "regionsInLog": pb.regions_from_scenes(built), "tileRegionsInLog": pb.tile_regions_from_scenes(built)}
         failures += [f"log: expected scene not in the build: {s}" for s in missing_in_log]
         failures += [f"log: duplicate scene path ({count} entries): {path}" for path, count in duplicates.items()]
+        if required_first_log_scene is not None and required_first_log_scene not in missing_in_log:
+            first = built[0] if built else "<no scenes>"
+            if first != required_first_log_scene:
+                failures.append(f"log: expected first scene {required_first_log_scene}, found {first}")
         if strict_region_log:
             built_regions = {s for s in path_counts if s.startswith(pb.WORLD_ROOT)}
             unexpected = sorted(built_regions.difference(expected_in_log))

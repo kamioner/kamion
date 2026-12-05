@@ -396,9 +396,20 @@ def test_build12_scene_log(tmp_path, monkeypatch, capsys, repeated_scene):
 # ---------------------------------------------------------------- the real catalog (data-driven, no hard-coded counts)
 
 @pytest.mark.parametrize(("stage", "region_count"), [(1, 68), (2, 81)])
-@pytest.mark.parametrize("missing", [(), (BOOT,), (DRIVING_LAB,), (BOOT, DRIVING_LAB)],
-                         ids=["complete", "without-boot", "without-driving-lab", "without-both"])
-def test_build12_startup_scenes(stage, region_count, missing, tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize(
+    ("base_scenes", "expected_errors"),
+    [
+        ((BOOT, DRIVING_LAB), []),
+        ((DRIVING_LAB, BOOT), [f"log: expected first scene {BOOT}, found {DRIVING_LAB}"]),
+        ((DRIVING_LAB,), [f"log: expected scene not in the build: {BOOT}"]),
+        ((BOOT,), [f"log: expected scene not in the build: {DRIVING_LAB}"]),
+        ((), [f"log: expected scene not in the build: {s}" for s in (BOOT, DRIVING_LAB)]),
+        ((BOOT, DRIVING_LAB, BOOT), [f"log: duplicate scene path (2 entries): {BOOT}"]),
+    ],
+    ids=["complete", "swapped", "without-boot", "without-driving-lab", "without-both", "duplicate-boot"],
+)
+def test_build12_startup_scenes(stage, region_count, base_scenes, expected_errors,
+                                tmp_path, monkeypatch, capsys):
     monkeypatch.syspath_prepend(str(REPO / "scripts"))
     build12 = load("build12_scope_t", "build12-scope.py")
     plan = build12.scope(stage)
@@ -406,24 +417,31 @@ def test_build12_startup_scenes(stage, region_count, missing, tmp_path, monkeypa
     assert len(plan["regionIds"]) == region_count
     scenes = [build12.cbs.scene_path(region, high, tile) for region in plan["regionIds"]
               for high in (False, True) for tile in (False, True)]
-    fake_project(tmp_path / "game", [BOOT, DRIVING_LAB, *scenes])
+    project = fake_project(tmp_path / "game", [BOOT, DRIVING_LAB, *scenes])
     log = tmp_path / "build-win.log"
-    log.write_text(log_line(scenes, tuple(s for s in (BOOT, DRIVING_LAB) if s not in missing)), encoding="utf-8")
+    log.write_text(log_line(scenes, base_scenes), encoding="utf-8")
     monkeypatch.setattr(build12, "scope", lambda stage: plan)
     monkeypatch.setattr(build12, "ROOT", tmp_path)
     monkeypatch.setattr(sys, "argv", ["build12-scope.py", "--stage", str(stage), "--mode", "scenes", "--log", str(log)])
 
     exit_code = build12.main()
     captured = capsys.readouterr()
-    if missing:
+    if expected_errors:
         assert exit_code == 1, captured.out[-400:]
-        assert captured.err.splitlines() == [f"log: expected scene not in the build: {s}" for s in missing]
+        assert captured.err.splitlines() == expected_errors
         assert captured.out == ""
     else:
         assert exit_code == 0, captured.err
         result = json.loads(captured.out)
         assert result["log"]["scenes"] == 4 * region_count + 2
         assert result["log"]["missingInLog"] == []
+
+    if base_scenes == (DRIVING_LAB, BOOT):
+        assert cbs.main(["--project", str(project), "--regions", plan["spec"],
+                         "--regions-dir", str(tmp_path / "Data/Regions"), "--log", str(log), "--json"]) == 0
+        general = json.loads(capsys.readouterr().out)
+        assert general["log"]["uniqueScenes"] == 4 * region_count + 2
+        assert general["failures"] == []
 
 
 def test_real_catalog_resolves_and_covers_region_data():
