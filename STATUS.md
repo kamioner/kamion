@@ -3328,3 +3328,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-509, planszami i logami. Potwierdzono zgodność SHA-256 14 plików i cele 16 odnośników. Odbiór offline zaliczony, świeże kadry i import Unity #12: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`, następnie planowa kontrola Unity według WYNIKI.md.
+
+## codex-backlog-r61-s25
+
+- Krok 1. Sprawdzono czystą gałąź na ab034e7f6, reguły repo, anti-slop, ADR 0229 i 0267 oraz raport rundy 60. Ostatnie zgłoszone pozycje to B-512–B-514.
+- Następny krok: `rg --files scripts tools tests -g '*.py' -g '*.ps1'` i porównanie kandydatów z raportami wcześniejszych rund.
