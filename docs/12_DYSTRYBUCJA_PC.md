@@ -96,6 +96,12 @@ Skrypt: `scripts/package-windows.py` (stdlib, Python ≥ 3.10). Zip powtarzalny 
 checkoutu (bez `--allow-dirty`), braku `Kamion.exe`/`Kamion_Data`/`UnityPlayer.dll`. `--release` dodatkowo kończy
 się kodem 3 przy otwartych blokerach z §5. Testy: `uv run --no-project --with pytest pytest tests/dist -q` (CI: job `dist-tests`).
 
+Pakowacz rozpoznaje IL2CPP po `GameAssembly.dll` lub `Kamion_Data/il2cpp_data/` i wymaga `GameAssembly.dll`.
+Domyślny wariant Mono wymaga `MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll`. Połączenie znaczników IL2CPP
+i `MonoBleedingEdge` w jednym produkcie kończy się kodem 2. Sucha próba i pakowanie wymagają zwykłego, niepustego
+pliku DLL. Podczas zapisu ZIP-a pakowacz porównuje rozmiar i SHA-256 zapisanych bajtów z planem. Błąd walidacji
+DLL zostawia poprzedni ZIP, sumę i manifest bez zmian.
+
 Katalog wyjściowy `--out-dir` (domyślnie `artifacts/dist`) musi leżeć poza folderem buildu. Skrypt sprawdza
 rzeczywistą lokalizację po rozwiązaniu ścieżek przed utworzeniem planu, także z `--dry-run`. Wskazanie folderu
 buildu lub jego podkatalogu kończy się kodem 2 przed zapisem. Dzięki temu kolejny przebieg nie wciąga własnego

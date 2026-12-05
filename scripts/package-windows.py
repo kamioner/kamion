@@ -15,7 +15,8 @@ recomputed here and must match build-id.json from the build (else exit 2: Kamion
 without build-id.json (before ADR 0276) gets one generated here.
 The SHA-256 of Kamion.exe must match any declarations in build.json and Kamion.exe.sha256.
 Legacy builds without either declaration get a warning. The EXE written to ZIP must still match the plan.
-UnityPlayer.dll must be nonempty and match its planned SHA-256 and size.
+UnityPlayer.dll and the selected scripting backend DLL must be nonempty and match
+their planned SHA-256 and size.
 
 The zip is reproducible for identical input: sorted entries, fixed timestamp, fixed permissions.
 Stdlib only (Python >= 3.10). Exit codes: 0 ok, 2 bad input (missing exe/data, dev or dirty build without the
@@ -65,6 +66,9 @@ EXE_NAME = "Kamion.exe"            # BuildCommands.WindowsExeName
 EXE_SHA_FILE = f"{EXE_NAME}.sha256"
 UNITY_PLAYER_DLL = "UnityPlayer.dll"
 DATA_DIR = "Kamion_Data"           # Unity: <ProjectName>_Data next to the exe
+MONO_RUNTIME_DLL = Path("MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll")
+IL2CPP_RUNTIME_DLL = Path("GameAssembly.dll")
+IL2CPP_DATA = Path(DATA_DIR) / "il2cpp_data"
 ABOUT_RESOURCES = REPO / "game/Assets/_Project/UI/Resources"
 ATTRIBUTIONS = ABOUT_RESOURCES / "About/attributions.txt"
 ODBL_ZIP = "kamion-nav-odbl.zip"
@@ -367,6 +371,30 @@ def plan_exe(exe: Path, info: dict, warnings: list[str]) -> tuple[str, int]:
     return digest, size
 
 
+def plan_dll(path: Path) -> tuple[str, int]:
+    if path.is_symlink():
+        raise PackageError(f"{path.as_posix()}: expected a regular file, got a symlink")
+    if not path.is_file():
+        raise PackageError(f"{path.name} missing or not a regular file: {path.as_posix()}")
+    size = path.stat().st_size
+    if size == 0:
+        raise PackageError(f"{path.as_posix()}: empty file (0 bytes)")
+    return _sha256_file(path), size
+
+
+def backend_runtime(build_dir: Path) -> Path:
+    for relative in (IL2CPP_RUNTIME_DLL, IL2CPP_DATA):
+        marker = build_dir / relative
+        if not (marker.exists() or marker.is_symlink()):
+            continue
+        mono = build_dir / MONO_RUNTIME_DLL.parts[0]
+        if mono.exists() or mono.is_symlink():
+            raise PackageError(f"conflicting scripting backend markers: {mono.as_posix()} and {marker.as_posix()}")
+        return IL2CPP_RUNTIME_DLL
+    # Mono is the default Windows backend (ADR 0271), including products with a missing runtime tree.
+    return MONO_RUNTIME_DLL
+
+
 def identify(build_dir: Path, info: dict, version: str | None, sha: str | None) -> tuple[str, str, bool, bool, bool, bool]:
     """Resolve identity using CLI overrides, build metadata and the folder name."""
     m = FOLDER_RE.match(build_dir.name)
@@ -401,13 +429,9 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
     if not (build_dir / DATA_DIR).is_dir():
         raise PackageError(f"{DATA_DIR}/ missing in {build_dir}")
     unity_player = build_dir / UNITY_PLAYER_DLL
-    if not unity_player.is_file():
-        raise PackageError(f"{UNITY_PLAYER_DLL} missing in {build_dir}")
-    if unity_player.is_symlink():
-        raise PackageError(f"{UNITY_PLAYER_DLL}: expected a regular file, got a symlink")
-    unity_player_size = unity_player.stat().st_size
-    if unity_player_size == 0:
-        raise PackageError(f"{unity_player}: empty file (0 bytes)")
+    expected_unity_player = plan_dll(unity_player)
+    runtime = backend_runtime(build_dir)
+    expected_runtime = plan_dll(build_dir / runtime)
     info = read_build_json(build_dir)
     ver, s, dirty, low, dev, regions = identify(build_dir, info, version, sha)
     plan = Plan(build_dir, ver, s, dirty, low, dev, regions)
@@ -418,7 +442,7 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
         raise PackageError(str(e))
     plan.expected_files = {path: (digest, size) for path, digest, size in entries}
     plan.expected_files[exe.resolve().name] = expected_exe
-    plan.expected_files[unity_player.resolve().name] = (_sha256_file(unity_player), unity_player_size)
+    plan.expected_files[unity_player.resolve().name] = expected_unity_player
     id_paths = [p for p in build_dir.iterdir()
                 if p.name.casefold() == postbuild.BUILD_ID and not p.is_dir()]
     if len(id_paths) > 1:
@@ -481,6 +505,11 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
         if len(rel.parts) == 1 and rel.name in DEV_MARKERS:
             plan.dev = True
         plan.files.append(rel)
+
+    shipped_runtime = next((rel for rel in plan.files if rel == runtime), None)
+    if shipped_runtime is None:
+        raise PackageError(f"{runtime.as_posix()}: required runtime missing from the package plan")
+    plan.expected_files[shipped_runtime.as_posix()] = expected_runtime
 
     if plan.dev and not allow_dev:
         raise PackageError("Development build (WinPixEventRuntime.dll / -dev): pass --allow-dev to pack it for testers")

@@ -3247,3 +3247,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/dist/test_package_windows.py -k b501` po dodaniu przypadków regresji.
 - Krok 2. Dodano 11 przypadków regresji. Na bazie pakowacza 10 kończy się błędem asercji przez nieoczekiwany kod 0, a 1 przechodzi.
 - Następny krok: po podpięciu DLL backendu do planu ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/dist/test_package_windows.py -k b501`.
+- Krok 3. Pakowacz wymaga DLL wynikającej ze znaczników produktu i przypina jej SHA-256 oraz rozmiar do planu. Próba CLI Mono potwierdza 0 dla kompletu i 2 dla braku lub pustej DLL. Obejrzano PNG przed i po.
+- Następny krok: `Get-Content artifacts/codex-b501-s25/po-dist.log,artifacts/codex-b501-s25/po-budzety.log -Tail 8`, następnie zapisać raport i skopiować dowody do centralnych artifacts.
