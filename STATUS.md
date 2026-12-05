@@ -2946,3 +2946,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok — `rg -n 'B-46[0-9]|runda 39|build #12' docs/owner/BACKLOG-S21.md HANDOVER.md`
 - Krok 2. Porównano kandydatów z BACKLOG-S21, HANDOVER i 759 raportami, w tym 30 rundami 10–39. Do prób wybrano osobno pusty plik High Tile w preflight i nadmiarowy GLB po kopiowaniu wyników dogrywki.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r40-s25/proba.py`
+- Krok 3. Odtworzono oba przypadki i obejrzano plansze PNG. High Tile 10 → 0 B nadal daje kod 0 i 4 sceny. Robocopy daje kod 1 → 3 oraz 1 → 2 pliki w celu przy identycznym źródle. W celu pozostał `world/far_field.glb` z tym samym SHA-256.
+- Następny krok — `Get-Content artifacts/codex-backlog-r40-s25/pytest.log -Tail 10`
