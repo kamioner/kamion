@@ -3470,3 +3470,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py tests/dist/test_build12_region_scenes.py tests/dist/test_build12_scope_schema.py tests/dist/test_build_hygiene.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 4. Przebiegi końcowe: 401/401 preflight, dystrybucja i GIS (77/77 bramek GIS), 111/111 perf, 286/286 audio z ostrzeżeniem SciPy. Próbki r69: 0 → 4 odrzucone GLB. Obejrzano cztery PNG. Kafle do odświeżenia: 0. Dowody i raport w artifacts/codex-b530-s25/.
 - Następny krok lidera po publikacji #12 i integracji, z zatwierdzonym `$stage`: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`. Kontrola Unity i High clear/overcast według WYNIKI.md.
+
+## codex-b533-s25 — B-533
+
+- Krok 1. Sprawdzono zasady, raport rundy 70, ADR-y, procedurę ODbL i HANDOVER. Na tej gałęzi odczyt decyzji nadal przyjmuje zduplikowane klucze. Eksporter ODbL ma gotową funkcję walidacji par JSON.
+- Następny krok po dopisaniu regresji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_package_windows.py -k b533`.
