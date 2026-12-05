@@ -3336,3 +3336,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Trzy regresje B-514 wykazały oczekiwane błędy: domyślny tryb nie zgłasza liczby miniatur, a dwa tryby z `--output-dir` odrzucają opcję.
 - Następny krok: wdrożyć izolowane przebiegi i rejestr, potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 3. Dodano `--output-dir`, izolowany katalog z manifestem dla każdego przebiegu i atomową publikację `latest.json`. Regresje plansz: 17 zaliczonych, w tym zachowanie poprzedniego kompletu przy uszkodzonym wejściu.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
