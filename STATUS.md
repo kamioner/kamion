@@ -3429,3 +3429,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Tryb --require-same-cameras porównuje kwalifikujące się ID z pierwszym katalogiem przed pomiarem. Testy celowane 55/55, w tym odwrócona kolejność, trzy katalogi, kolejność nazw, zachowanie JSON i tryb bez opcji.
 - Następny krok: uruchomić `wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis`, następnie perf z tools/perf oraz test-audio.ps1.
+
+- Krok 3. Zaliczone cztery pliki budżetowe GIS 77/77, perf 111/111 i audio 286/286 z ostrzeżeniem SciPy. Szeroki przebieg całego tests/gis przerwano, aby ograniczyć weryfikację do zakresu zadania offline.
+- Następny krok: uruchomić `wgpy.cmd -X utf8 -B artifacts/codex-b525-s25/proba.py` i obejrzeć plansze wraz z archiwalnym High clear/overcast.
