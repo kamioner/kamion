@@ -73,6 +73,23 @@ def grade_lower_road(z, floor, protected, paving):
     return out
 
 
+def separate_upper_verges(buf, road_parts, hf, z, lowered):
+    """Keep elevated verges separate from the lower terrain grid in a cut."""
+    count = 0
+    for p in road_parts:
+        if not p.src.endswith(":vg") or not len(p.T):
+            continue
+        i = np.clip(np.rint(p.V[:, 0] - hf.x0).astype(int), 0, z.shape[1] - 1)
+        j = np.clip(np.rint(hf.y1 - p.V[:, 1]).astype(int), 0, z.shape[0] - 1)
+        elevated = lowered[j, i] & (p.V[:, 2] > z[j, i] + CROSSING_DROP_M)
+        separate = elevated[p.T].any(axis=1)
+        if separate.any():
+            buf.add(p.layer, p.mat, p.V, p.UV, p.T[separate], src=p.src + ":upper", UV1=p.UV1, COL=p.COL)
+            p.T = p.T[~separate]
+            count += int(separate.sum())
+    return count
+
+
 def grade_wall_toes(z, hf, parts, protected, surface, *, carriage_floor=None, paving=None):
     """Keep 1–2 m terrain triangles meeting the wall on a low, continuous berm.
 

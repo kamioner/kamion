@@ -162,3 +162,10 @@ Oznaczone pomosty pieszo-rowerowe nad taką dolną jezdnią są wydzielone
 z powierzchni gruntowych. Płyta, chodnik i DDR łączą podejścia, na brzegu
 płyty stoją poręcze. Zasięg próbki podejścia 2 m i grubość płyty 0,30 m
 są wartościami WORKING_VALUE.
+
+Wierzchołki pobocza górnego poziomu trafiają czasem w tolerancję
+próbkowania węzłów siatki 1 m. Pierwszy pełny GLB Wiaduktu miał taki punkt
+przy E −236,008, N 90,999, około 6,33 m nad obniżonym węzłem. Przy
+wczytaniu mogło to podnieść siatkę. Trójkąty pobocza nad obniżonym
+terenem są teraz emitowane z drogą jako własna powierzchnia. Zachowują
+geometrię i materiał, a nie zasilają dolnej siatki.

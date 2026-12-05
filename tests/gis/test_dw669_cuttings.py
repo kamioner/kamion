@@ -100,6 +100,24 @@ def test_open_underpass_holds_the_lower_asphalt_and_grades_the_berm():
     assert grade[22, 40] > grade[22, 38] > grade[22, 36]
 
 
+def test_upper_verge_cannot_raise_a_grid_vertex_of_the_lower_cut():
+    buf = MeshBuf()
+    v = np.array([[3.008, 4.001, 126.], [4, 4, 126.], [4, 5, 126.],
+                  [6, 4, 120.], [7, 4, 120.], [7, 5, 120.]])
+    t = np.array([[0, 1, 2], [3, 4, 5]])
+    buf.add("road", "verge_grass", v, v[:, :2], t, src="test:vg")
+    height = np.full((10, 10), 120.)
+    hf = SimpleNamespace(x0=0., y1=9.)
+    lowered = np.zeros(height.shape, bool)
+    lowered[5, 3] = True
+    assert cuttings.separate_upper_verges(buf, list(buf.parts), hf, height, lowered) == 1
+    ground, detached = buf.parts
+    np.testing.assert_array_equal(ground.T, t[1:])
+    np.testing.assert_array_equal(detached.T, t[:1])
+    assert detached.src == "test:vg:upper"
+    assert detached.layer == ground.layer == "road"
+
+
 def test_tagged_cycle_footbridge_stays_on_both_banks_above_the_cut():
     planned = cycleways.plan({"ways": [{"osm_way": 123, "part": 0, "geometry": [(0., 0.), (24., 0.)],
                                         "tags": {"highway": "path", "bicycle": "designated", "foot": "designated",

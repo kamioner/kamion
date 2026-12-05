@@ -3031,3 +3031,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 9. Pytest końcowy 188/188 po korekcie pomostu OSM 720375890. Na diagnostycznym GLB północnego przejazdu 88/670 → 0/670 próbek terenu nad asfaltem o ponad 0,15 m. Zmierzono 5,690 m pod pomostem w osi. Skopiowano oglądane PNG, diagnostyczne GLB i pomiary do wskazanego katalogu dowodów.
 - Następny krok: `Get-Content artifacts/codex-slope-w669-s25/build-dw669-wiadukt.txt -Tail 15` do obserwacji pełnego przebiegu, potem pomiary GLB w trybie `after` i VQA.
+
+- Krok 10. Ukończono pierwszy pełny Wiadukt 64 chunki High i Low. Skan siatki terenu 4 m bez blokad, beton przy wysokości oczu 10 → 0 lic. W High/Medium pierwszy eksport ujawnił nadmiarowy wierzchołek pobocza w tolerancji węzła terenu. Wyłączono takie trójkąty z prymitywu terenu przy zachowaniu modelu pobocza. Test DW669 11/11.
+- Następny krok: `pwsh -File artifacts/codex-slope-w669-s25/regenerate-wiadukt.ps1`. Wznawia pełny Wiadukt po ukończeniu Starosielc, później pomiary i VQA.

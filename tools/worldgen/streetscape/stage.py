@@ -301,7 +301,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if sites:
         log("construction sites", rep["construction_sites"])
 
-    bank = None
+    bank = cutting_lowered = None
     if wall_ids:
         original = zc
         bank = CT.plane_sampler(original, hf.x0, hf.y1)
@@ -319,8 +319,9 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
                 lower_mask = PV.rasterize_polys(lower_roads, hf)
                 lower_floor = np.where(lower_mask, carriage_floor - S.TERRAIN_UNDER_ROAD, np.inf)
                 zc = CT.grade_lower_road(zc, lower_floor, bmask | site_mask | wkeep, mask | deck_mask)
+        cutting_lowered = zc < original - 0.001
         rep["road_cutting"] = {"wall_lines": len(matched_walls), "paved_parts": sorted(path_grades),
-                               "terrain_nodes_lowered": int((zc < original - 0.001).sum())}
+                               "terrain_nodes_lowered": int(cutting_lowered.sum())}
         unmatched_ways = sorted(wall_ids.difference(i for i, _ in matched_walls))
         if unmatched_ways:
             rep["road_cutting"]["unmatched_ways"] = unmatched_ways
@@ -617,6 +618,8 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     hero_tris = {**hero_tris, **HBD.apply(w.buf, heroes, instances, rep, log)}      # depot halls + hero buildings
     if heroes or rep.get("hero_buildings", {}).get("stale"):
         log("hero buildings", {k: [x["id"] for x in v] for k, v in rep["hero_buildings"].items()})
+    if cutting_lowered is not None:
+        rep["road_cutting"]["upper_verge_tris"] = CT.separate_upper_verges(w.buf, road_parts, hf, zc, cutting_lowered)
     return {"zc": zc, "dist": dist, "mask": mask, "rmask": rmask, "col": col, "instances": instances,
             "codes": codes, "boards": boards, "report": rep, "docks": docks, "carriage": carriage, "paved": paved,
             "forest_hlod": hlod, "hero_tris": hero_tris, "barn_cards": barn_cards,
