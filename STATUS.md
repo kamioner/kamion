@@ -3228,3 +3228,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raport rundy 54, plan #12 i ADR 0012. W bazie `3d47a2124` preflight sprawdza obecność ID, a importer używa go w ścieżkach High, Low i kolizji. Poprzednie raporty opisują lukę jako otwartą.
 - Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py -k chunk_id` na bazowej walidacji.
+
+- Krok 2. Próby na bazowym kodzie: 3 oczekiwane niepowodzenia regresji (duplikat, różnica liter, duplikat obok brakujących wejść), 1 zaliczona kontrola odrębnych kafli.
+- Następny krok: dodać kontrolę ID per kafel i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
