@@ -3040,3 +3040,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 5. Manifesty 15 714/15 714 SHA-256, KNAV i odtworzony KRTG po 81/81, 162 zgodne .meta. Obejrzano cztery plansze High przed/po w clear i overcast. Skopiowano do worktree 731 generowanych PNG PBR (ignorowanych przez Git).
 - Szybkie GIS: 312 zaliczonych, 1 pominięty. Cztery bramki budżetu: 73 zaliczone, 4 porażki w C, stretch_04 High 2 007 182 przy limicie 2 000 000. WYNIKI i dowody w centralnym artifacts/codex-build12-integ-s25.
 - Następny krok lidera po poprawieniu i odtworzeniu C: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-c-budget-s25
+
+- Diagnoza redo2: wzrost kategorii furniture pochodzi głównie z warstwy plots (+33 896 trójkątów na całym kaflu). QA pokazuje +26 048 w garden_trees High oraz +4 092 w świerkach plots. Osobny przyrost warstwy furniture to +816.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_horizon_0170.py` po redukcji geometrii gałęzi.
