@@ -3328,3 +3328,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zestaw docelowy Visual QA 39/39. Na tej samej liście prób sześć błędnych zaliczeń zmieniło kod 0 na 1, wszystkie pozostałe kody są zgodne z bazą. Wygenerowano obie plansze z logów.
 - Następny krok: obejrzeć plansze i opublikować `Copy-Item -Path 'artifacts/codex-b510-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b510-s25' -Force`.
+
+- Krok 6. Obejrzano cztery PNG. Opublikowano WYNIKI.md, plansze przed i po, parę archiwalną High clear i overcast, generator plansz oraz logi. Zweryfikowano SHA-256 11 plików i cele 12 odnośników. Unity i świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b510-s25/WYNIKI.md' -Encoding utf8` i wykonać opisany odbiór High clear i overcast na gotowym imporcie Win64.
