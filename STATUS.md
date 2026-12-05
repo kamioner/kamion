@@ -3489,3 +3489,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport r71 i ADR 0291/0276. HANDOVER potwierdza B-508, a w kodzie i raportach brak wykonanej poprawki B-535. Skrypt czyta dziś tylko contentHash.
 - Następny krok po dopisaniu prób regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
+
+- Krok 2. Próba CLI na bazie przepuściła różne SHA EXE i liczbę zamiast SHA z kodem 0. Z 52 testów D3D dziewięć oczekiwanie nie przeszło, 43 zaliczone. Log i wyniki CLI w artifacts/codex-b535-s25/.
+- Następny krok po wdrożeniu kontroli. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
