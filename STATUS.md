@@ -3450,3 +3450,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Runda 68, HANDOVER i raporty potwierdzają otwarte B-529. Parser waliduje prywatną pamięć, a `gpu_dedicated_mb` nadal przechodzi przez ogólny odczyt. Przeczytano ADR 0266 i odbiór B-483.
 - Następny krok po przygotowaniu sondy. `pwsh -NoProfile -File artifacts/codex-b529-s25/proba.ps1 -Faza przed`
+
+- Krok 2. CLI przed zmianą zaliczył NaN, −1 oraz obie nieskończoności ze szczytem 3000 MiB. Tekst dał kod 2 bez kontekstu CSV. Kontrole dały FAIL/1 dla 5300 MiB, PASS/0 dla 3000 MiB i INCOMPLETE/0 bez VRAM. Dowody w artifacts/codex-b529-s25/przed.
+- Następny krok po wdrożeniu i dopisaniu regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`
