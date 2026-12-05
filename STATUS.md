@@ -3376,3 +3376,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone: GIS 77, perf 111, audio 286 z 1 ostrzeżeniem SciPy. Opublikowano WYNIKI.md z propozycją wiersza B-517 oraz sprawdzono SHA-256 14 plików i cele 14 odnośników. Odbiór rzeczywistego playera i nowe kadry High: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: po integracji wykonać `pwsh -NoProfile -File tests/scripts/test-build-windows-run.ps1 -Out artifacts/b517-odbior-offline`, następnie próby Win64 z sondą i `-NoSysload` oraz kontrolę High opisaną w WYNIKI.md.
+
+## codex-b519-s25
+
+- Krok 1. Przeczytano reguły i ADR 0261. Raporty rundy 63, B-169 i HANDOVER potwierdzają, że ścieżka audytu scen #12 nadal akceptuje samą listę.
+- Następny krok: odtworzyć usterkę na obu planach przez `wgpy.cmd -B -m pytest -q tests/dist/test_build12_region_scenes.py`.
