@@ -66,3 +66,18 @@ def test_placement_and_exemptions_with_ground_hits(audit, name, floating, sunk, 
     assert result["verdict"] == verdict
     placement = "failing_prototypes" if verdict == "FAIL" else "exempt_prototypes"
     assert [row["name"] for row in result[placement]] == [name]
+
+
+@pytest.mark.parametrize("kind", ["floating", "sunk"])
+@pytest.mark.parametrize("example_retained", [True, False])
+def test_renderer_counts_fail_independently_of_examples(audit, kind, example_retained):
+    audit["ground_check"].update(renderers_checked=2)
+    audit["ground_check"][f"renderers_{kind}"] = 1
+    example = {"kind": f"renderer_{kind}", "name": "fixture/renderer"}
+    audit["offenders"] = [example] if example_retained else []
+
+    result = ge.check_ground(audit)
+
+    assert result["verdict"] == "FAIL"
+    assert result[f"renderers_{kind}"] == 1
+    assert result["failing_renderers"] == audit["offenders"]
