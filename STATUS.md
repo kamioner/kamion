@@ -3466,3 +3466,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po dodaniu próby: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py -k primitive_mode`.
 - Krok 2. Próby reimportu High/Low na bazie: 6/6 poprawnych wejść z kodem 0 i 18/18 wadliwych wejść przepuszczonych z kodem 0. Zapisano log i JUnit.
 - Następny krok: `git diff -- scripts/build12-scope.py` po dodaniu kontroli `mode` w istniejącym przebiegu siatek.
+- Krok 3. Dodano kontrolę `mode` w przebiegu prymitywów z kontrolą `POSITION`. Wąska regresja po poprawce: 24/24.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py tests/dist/test_build12_region_scenes.py tests/dist/test_build12_scope_schema.py tests/dist/test_build_hygiene.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
