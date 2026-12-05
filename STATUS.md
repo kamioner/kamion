@@ -3262,3 +3262,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, BACKLOG-S21, ODBIOR-12, HANDOVER i 824 raporty centralne, w tym 47 rund 10–56. Do odtworzenia wybrano kształt rekordu instancji w preflighcie #12 i przesunięcie zegara w analizie płynności.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r57-s25/proba.py`.
+
+- Krok 2. Sonda preflightu zwróciła kod 0 dla obiektu i dla null w tym samym rekordzie, a kod 1 dla błędnego kontenera. Zmiana `--offset-s=0.5` na `nan` zmieniła liczbę zakłóconych klatek 1 → 0 przy kodzie 0 i wprowadziła NaN do JSON.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_pacing_attribution.py`; obejrzeć sześć PNG.
