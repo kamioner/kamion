@@ -3265,3 +3265,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda preflightu zwróciła kod 0 dla obiektu i dla null w tym samym rekordzie, a kod 1 dla błędnego kontenera. Zmiana `--offset-s=0.5` na `nan` zmieniła liczbę zakłóconych klatek 1 → 0 przy kodzie 0 i wprowadziła NaN do JSON.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_pacing_attribution.py`; obejrzeć sześć PNG.
+
+- Krok 3. Zaliczone 218 testów przez `wgpy.cmd`, w tym cztery wymagane pliki GIS i regresje obu narzędzi. Obejrzano cztery plansze i archiwalną parę High. Raport z B-506, B-507 i listą TOP-20 opublikowano w dwóch kopiach. Zweryfikowano SHA-256 31 plików i cele 26 odnośników. Kafle do odświeżenia: 0. Świeże kadry i produkty #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r57-s25/WYNIKI.md' -Encoding utf8` i zlecić oba wiersze osobno.
