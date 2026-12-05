@@ -3410,3 +3410,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Obejrzano dwie plansze z prób oraz archiwalne ujęcia High clear/overcast. Opublikowano WYNIKI.md i potwierdzono zgodny SHA-256 11 plików w centralnym katalogu dowodów. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: po integracji wykonać `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1`, następnie planowy odbiór odtworzenia gry z kopii według WYNIKI.md.
+
+## codex-backlog-r66-s25
+
+- Krok 1. Przeczytano reguły, rundę 65, ADR 0080 i powiązania raportu Gate 3. Wybrano do odtworzenia dwie luki narzędzi odbioru na osobnych plikach.
+- Następny krok uruchomić `& $wg -X utf8 -B artifacts/codex-backlog-r66-s25/proba.py` z katalogu worktree.
