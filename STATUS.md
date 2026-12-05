@@ -3373,3 +3373,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzono 28/28 prób po dodaniu świeżego zapisu starszego playera do LocalLow. Obejrzano plansze przed i po oraz archiwalne PNG High clear i overcast.
 - Następny krok: zapisać `artifacts/codex-b517-s25/WYNIKI.md` po zakończeniu pytest i skopiować wskazane dowody do centralnych artefaktów.
+
+- Krok 5. Zaliczone: GIS 77, perf 111, audio 286 z 1 ostrzeżeniem SciPy. Opublikowano WYNIKI.md z propozycją wiersza B-517 oraz sprawdzono SHA-256 14 plików i cele 14 odnośników. Odbiór rzeczywistego playera i nowe kadry High: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: po integracji wykonać `pwsh -NoProfile -File tests/scripts/test-build-windows-run.ps1 -Out artifacts/b517-odbior-offline`, następnie próby Win64 z sondą i `-NoSysload` oraz kontrolę High opisaną w WYNIKI.md.
