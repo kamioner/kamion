@@ -3495,3 +3495,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zestawienie niezależnie sprawdza contentHash i exeSha256. Warianty CLI po zmianie oraz testy D3D zapisane w katalogu dowodów. Testy D3D 52/52.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py tests/dist/test_pc_metrics_outdir.py tests/dist/test_pc_metrics_resume.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Próby CLI dały kody 0/0/0/0/2 → 0/2/2/0/2. Testy 140/140 (77/77 wymaganych GIS), 111/111 perf i 286/286 audio z ostrzeżeniem SciPy. Obejrzano 6 PNG. Raport i dowody skopiowano do centralnego artifacts/codex-b535-s25/. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 i integracji, dla zatwierdzonego katalogu A/B. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $ab`. Kontrola przypiętego EXE i High clear/overcast według WYNIKI.md.
