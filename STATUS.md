@@ -2926,3 +2926,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Eksporter odrzuca zduplikowane klucze we wszystkich 4 plikach JSON oferty, także w zagnieżdżonych obiektach. Sonda CLI dała 3 odmowy z kodem 1 i zachowanym ZIP. Poprawny ZIP przed i po jest identyczny. Testy eksportera 38/38.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline zakończony: dystrybucja i budżety GIS 371/371, audio 280/280 z jednym ostrzeżeniem SciPy, perf 111/111. Obejrzano 4 PNG. Zachowany ZIP i czysty eksport przed/po mają identyczne SHA-256. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b460-s25/WYNIKI.md'`, następnie scalić gałąź i sprawdzić kopię migawki ODbL #12.
