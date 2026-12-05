@@ -3498,3 +3498,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zaliczone 370/370 w zestawach PC i GIS (77 wymaganych GIS), 111/111 perf z tools/perf oraz 286/286 audio przez wrapper rundy 16. Audio zgłosiło jedno ostrzeżenie SciPy.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b534-s25/proba.py`.
+
+- Krok 5. Sonda potwierdziła 7/7 par CLI przed i po, obejrzano dwie plansze wyników i cztery archiwalne PNG High clear/overcast. Raport i dowody skopiowano do centralnego artifacts/codex-b534-s25/. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 i integracji, na kopii pomiarów jednego playera: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B tools/pcperf/sweep/analyze.py $seria`. Kontrola playera i Unity według WYNIKI.md.
