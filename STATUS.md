@@ -3007,3 +3007,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły i ADR 0010/0211/0311/0321/0338. Obejrzano pakiet build12-redo2 High clear i overcast. `Data/raw/derived` jest junction do repo głównego.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 artifacts/codex-slope-w669-s25/probe.py`.
+
+- Krok 2. GLB współdzielonego cache zawiera skoki 5,808/6,445/7,858 m w trzech oknach pomiaru. Sonda generatora Wiaduktu wykazała nakładanie jezdni dolnej i górnych płyt `j:n2374659946` oraz `j:n2374659926`. Generator ogranicza teren w komórkach asfaltu do dolnego poziomu i pozwala niwelować ławę przy mapowanym murze. Testy celowane 4/4.
+- Następny krok: `pwsh -File artifacts/codex-slope-w669-s25/regenerate.ps1`. Zapis GLB i manifestów do prywatnego katalogu dowodów.

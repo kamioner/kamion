@@ -4,10 +4,10 @@ from types import SimpleNamespace
 import numpy as np
 from shapely.geometry import Polygon
 
-from roads import pipeline
+from roads import pipeline, standards
 from roads.meshing import MeshBuf
 from streetscape import furniture, materials, paved
-from terrain_mesh import cuttings
+from terrain_mesh import chunks, conform, cuttings
 
 
 def _normals(part):
@@ -51,6 +51,36 @@ def test_cutting_wall_berm_grades_both_terrain_diagonals_and_preserves_a_road():
     gy = np.diff(section, axis=0)
     gx = np.diff(section, axis=1)
     assert max(np.abs(gy).max(), np.abs(gx).max()) <= cuttings.GRADE_PER_AXIS
+
+
+def test_cutting_keeps_lower_asphalt_open_where_an_upper_road_masks_it():
+    z = np.full((65, 65), 127.0)
+    hf = SimpleNamespace(z=z, x0=0., y1=64.)
+    road = MeshBuf()
+    for level, outline in (
+        (121., [(2, 28.3), (62, 33.3), (62, 37.3), (2, 32.3)]),
+        (127., [(31, 10), (40, 10), (40, 58), (31, 58)]),
+    ):
+        xy = np.array(outline)
+        road.add("road", "road_asphalt", np.column_stack([xy, np.full(4, level)]),
+                 xy, np.array([[0, 1, 2], [0, 2, 3]]), footprint=True)
+    upper, mask = conform.rasterise(road.parts, hf)
+    z[mask] = upper[mask] - standards.TERRAIN_UNDER_ROAD
+    floor = conform.rasterise_floor(road.parts, hf)
+    wall = np.column_stack([np.arange(5., 30.), 27 + np.arange(5., 30.) / 12])
+    proposed = cuttings.grade_wall_toes(
+        z, hf, [wall], np.zeros(z.shape, bool),
+        cuttings.plane_sampler(np.minimum(z, floor), hf.x0, hf.y1),
+        carriage_floor=floor - standards.TERRAIN_UNDER_ROAD, paving=mask,
+    )
+    x = np.arange(32.125, 39.9, 0.25)
+    y = 30.3 + (x - 2) / 12
+    assert chunks.sample_surface(z, 0, 64, x, y).min() > 126
+    for step, grid in chunks.lod_grids(proposed, mask).items():
+        assert chunks.sample_surface(grid, 0, 64, x, y, step).max() < 121.
+    # Upper pavement beyond the wall berm and away from the lower road.
+    assert proposed[64 - 47, 34] == z[64 - 47, 34]
+    np.testing.assert_array_equal(proposed[:, -1], z[:, -1])
 
 
 def test_cutting_wall_outward_winding_and_metre_uvs():

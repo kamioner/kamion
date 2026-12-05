@@ -51,7 +51,7 @@ def path_grades(hf, paved, source_ids, heights):
     return {item["id"]: grade for item in items}
 
 
-def grade_wall_toes(z, hf, parts, protected, surface):
+def grade_wall_toes(z, hf, parts, protected, surface, *, carriage_floor=None, paving=None):
     """Keep 1–2 m terrain triangles meeting the wall on a low, continuous berm.
 
     Sample both sides before grading so adjacent runs cannot progressively lower
@@ -72,10 +72,28 @@ def grade_wall_toes(z, hf, parts, protected, surface):
         xy = np.column_stack([(e0 + ii).ravel(), (n0 - jj).ravel()])
         dist, k = cKDTree(P).query(xy)
         dist, k = dist.reshape(ht.shape), k.reshape(ht.shape)
-        seed = np.where(dist <= WALL_BERM_M, low[k], np.inf)
+        berm = dist <= WALL_BERM_M
+        seed = np.where(berm, low[k], np.inf)
+        keep = protected[sub]
+        if carriage_floor is not None:
+            floor = carriage_floor[sub]
+            # The footprint raster keeps the highest crossing. Use the lower
+            # asphalt in every cell it touches, including between grid nodes.
+            road = np.isfinite(floor) & (dist <= GRADE_REACH_M)
+            seed = np.minimum(seed, np.where(road, floor, np.inf))
+            # Upper pavement/deck nodes can be above the toe on the same side
+            # of the wall as the lower road. Keep them outside the berm; the
+            # coping and the rooted wall face cover the transition inside it.
+            lower_crossing = road & (floor < z[sub] - 0.5)
+            keep = keep | (paving[sub] & ~berm & ~lower_crossing)
         target = np.minimum(ht, lower_envelope(np.minimum(z[sub], seed)))
         # Taper the ends so the transition at a wall run or a protected crossing
         # joins the existing cutting farther away.
         blend = np.clip((GRADE_REACH_M - dist) / 4.0, 0.0, 1.0)
-        ht[:] = np.where(protected[sub], ht, ht + blend * (target - ht))
+        graded = ht + blend * (target - ht)
+        if carriage_floor is not None:
+            # A portal can straddle the feather. Do not mix the upper level
+            # back into a lower carriageway cell there.
+            graded = np.where(road, np.minimum(graded, floor), graded)
+        ht[:] = np.where(keep, ht, graded)
     return out

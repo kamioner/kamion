@@ -290,14 +290,17 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if wall_ids:
         original = zc
         bank = CT.plane_sampler(original, hf.x0, hf.y1)
-        surface = CT.plane_sampler(np.where(mask, zjoin, original), hf.x0, hf.y1)
-        cutting_lin = FU.Lin(w.buf, surface)
         matched_walls = [(i, line) for i, line in FU.retaining_lines(src, origin)
                          if i in wall_ids and line.length > 1.0]
-        wall_lines = [cutting_lin.dens(line, 1.0) for _, line in matched_walls]
-        if wall_lines:
-            zc = CT.grade_wall_toes(original, hf, wall_lines, mask | bmask | deck_mask | site_mask | wkeep, surface)
-        rep["road_cutting"] = {"wall_lines": len(wall_lines), "paved_parts": sorted(path_grades),
+        if matched_walls:
+            carriage_floor = CF.rasterise_floor([p for p in road_parts if p.mat.startswith("road_")], hf)
+            surface_levels = np.minimum(np.where(mask, zjoin, original), carriage_floor)
+            surface = CT.plane_sampler(surface_levels, hf.x0, hf.y1)
+            cutting_lin = FU.Lin(w.buf, surface)
+            wall_lines = [cutting_lin.dens(line, 1.0) for _, line in matched_walls]
+            zc = CT.grade_wall_toes(original, hf, wall_lines, bmask | site_mask | wkeep, surface,
+                                    carriage_floor=carriage_floor - S.TERRAIN_UNDER_ROAD, paving=mask | deck_mask)
+        rep["road_cutting"] = {"wall_lines": len(matched_walls), "paved_parts": sorted(path_grades),
                                "terrain_nodes_lowered": int((zc < original - 0.001).sum())}
         unmatched_ways = sorted(wall_ids.difference(i for i, _ in matched_walls))
         if unmatched_ways:
