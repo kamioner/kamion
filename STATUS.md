@@ -3387,3 +3387,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Ścisły audyt wiąże ostatni nagłówek Win64 z późniejszym wynikiem Succeeded dla tego samego EXE. ADR 0261 opisuje kontrakt. Ogólny audyt zachowuje obsługę samych list.
 - Następny krok: uruchomić `wgpy.cmd -B -m pytest -q tests/dist` oraz wskazane testy GIS, perf i audio.
+
+- Krok 4. Pełne przebiegi offline zaliczone: dystrybucja 501/501, GIS 77/77, perf 111/111 i audio 286/286. Audio zgłosiło jedno ostrzeżenie SciPy.
+- Następny krok: wykonać `wgpy.cmd -X utf8 -B artifacts/codex-b519-s25/proba.py`, obejrzeć plansze i opublikować WYNIKI.md.
