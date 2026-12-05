@@ -1,6 +1,7 @@
 """ADR 0273 §7: the run report parses the streamer / pack / safety log lines exactly as the C# code prints them."""
 from __future__ import annotations
 
+import csv
 import importlib.util
 import json
 from pathlib import Path
@@ -346,6 +347,49 @@ def test_expect_ready_scene_requires_full_gate(timely_log, capsys, mode):
         sr.main(["--log", str(timely_log), *mode, "--expect-ready-scene", "World_dk65-04_High_Tile"])
     assert exc.value.code == 2
     assert "--expect-ready-scene requires --full-gate" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("option, valid_field, bad_field, line, valid_failures", [
+    ("frames", '"quoted, ""AB""\nsecond line"', '"AB', 15,
+     ["13 frames > 33.3 ms (limit 12)"]),
+    ("memory", '"4900"', '"4900', 3,
+     ["peak working set 6500 MB > 6144 MB"]),
+])
+def test_full_gate_rejects_unterminated_quotes(
+        timely_log, tmp_path, capsys, option, valid_field, bad_field, line, valid_failures):
+    frames = tmp_path / "frames.csv"
+    memory = tmp_path / "memory.csv"
+    frames.write_text("frame_ms,ab\n16.6,no\n", encoding="utf-8")
+    memory.write_text("working_set_mb,private_mb\n5000,4900\n", encoding="utf-8")
+    path = frames if option == "frames" else memory
+    contents = ("frame_ms,ab\n16.6,no\n40,{field}\n" + "40,no\n" * 12 if option == "frames"
+                else "working_set_mb,private_mb\n5000,{field}\n6500,6000\n")
+    args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "6144", "--full-gate", "--json"]
+
+    path.write_text(contents.format(field=valid_field), encoding="utf-8-sig")
+    assert sr.main(args) == 1
+    valid = json.loads(capsys.readouterr().out)
+    assert valid[option] is not None
+    assert valid["gate_failures"] == valid_failures
+
+    path.write_text(contents.format(field=bad_field), encoding="utf-8-sig")
+    assert sr.main(args) == 1
+    invalid = json.loads(capsys.readouterr().out)
+    assert invalid[option] is None
+    assert len(invalid["gate_failures"]) == 1
+    assert invalid["gate_failures"][0].startswith(f"cannot read --{option} {path}: CSV syntax error at line {line}:")
+
+
+@pytest.mark.parametrize("contents, line", [
+    ('"frame_ms,ab\n16.6,no\n', 2),
+    ('frame_ms,ab\n16.6,"closed"trailing\n', 2),
+])
+def test_csv_syntax_errors_report_the_parser_line(tmp_path, contents, line):
+    path = tmp_path / "frames.csv"
+    path.write_text(contents, encoding="utf-8")
+    with pytest.raises(csv.Error, match=rf"CSV syntax error at line {line}:"):
+        sr.parse_frames(path, 33.3)
 
 
 def test_sessions_scope_resets_and_other_events():

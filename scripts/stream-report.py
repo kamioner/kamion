@@ -15,6 +15,7 @@ Each --expect-ready-scene requires a [STREAM] ready with vehicle_m > 0 in the se
 Without either gate, the report is diagnostic and exits 0 after checking the inputs.
 A memory limit requires --memory with working-set samples.
 A frame CSV must contain at least one finite, positive frame time. Invalid rows are counted separately.
+CSV parser errors invalidate the supplied trace and report the physical line reached by the parser.
 Repeated metric headers are invalid, including headers that differ only in surrounding whitespace.
 A session starts at each "[STREAM] on:" or "[STREAM] off:" attempt and ends before the next marker or at EOF.
 Select by 1-based position in the log. Multiple attempts require --session (exit 2 without it).
@@ -30,6 +31,7 @@ import json
 import math
 import re
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 RE_READY = re.compile(r"\[STREAM\] ready (\S+): load (\d+) ms, activation (\d+) ms \((\d+) chunks\), vehicle (-?\d+) m from the tile, "
@@ -107,29 +109,34 @@ def parse_log(text: str, session: int | None = None) -> dict:
     return r
 
 
-def check_metric_headers(reader: csv.DictReader, *columns: str) -> None:
-    headers = [header.strip() for header in reader.fieldnames or []]
-    duplicates = [column for column in columns if headers.count(column) > 1]
-    if duplicates:
+def read_metric_rows(path: Path, *columns: str) -> Iterator[dict[str, str | None]]:
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f, strict=True)
+        try:
+            headers = [header.strip() for header in reader.fieldnames or []]
+            duplicates = [column for column in columns if headers.count(column) > 1]
+            if not duplicates:
+                yield from reader
+                return
+        except csv.Error as exc:
+            # DictReader updates its line_num only after a successful read.
+            raise csv.Error(f"CSV syntax error at line {reader.reader.line_num}: {exc}") from exc
         raise csv.Error(f"duplicate CSV column(s): {', '.join(duplicates)}")
 
 
 def parse_frames(path: Path, threshold_ms: float) -> dict:
     ms: list[float] = []
     rejected = 0
-    with path.open(newline="", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        check_metric_headers(reader, "frame_ms")
-        for row in reader:
-            try:
-                value = float(row["frame_ms"])
-            except (KeyError, TypeError, ValueError):
-                rejected += 1
-                continue
-            if not math.isfinite(value) or value <= 0:
-                rejected += 1
-                continue
-            ms.append(value)
+    for row in read_metric_rows(path, "frame_ms"):
+        try:
+            value = float(row["frame_ms"])
+        except (KeyError, TypeError, ValueError):
+            rejected += 1
+            continue
+        if not math.isfinite(value) or value <= 0:
+            rejected += 1
+            continue
+        ms.append(value)
     s = sorted(ms)
     return {"frames": len(ms), "rejected_frames": rejected,
             "over_threshold": sum(1 for v in ms if v > threshold_ms), "threshold_ms": threshold_ms,
@@ -152,23 +159,20 @@ def parse_memory(path: Path) -> dict:
     priv: list[float] = []
     rejected_ws = 0
     rejected_priv = 0
-    with path.open(newline="", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        check_metric_headers(reader, "working_set_mb", "private_mb")
-        for row in reader:
-            working_set = memory_sample(row.get("working_set_mb"))
-            if working_set is None:
-                rejected_ws += 1
-            else:
-                ws.append(working_set)
+    for row in read_metric_rows(path, "working_set_mb", "private_mb"):
+        working_set = memory_sample(row.get("working_set_mb"))
+        if working_set is None:
+            rejected_ws += 1
+        else:
+            ws.append(working_set)
 
-            private_raw = row.get("private_mb")
-            if private_raw is not None and private_raw.strip():
-                private = memory_sample(private_raw)
-                if private is None:
-                    rejected_priv += 1
-                else:
-                    priv.append(private)
+        private_raw = row.get("private_mb")
+        if private_raw is not None and private_raw.strip():
+            private = memory_sample(private_raw)
+            if private is None:
+                rejected_priv += 1
+            else:
+                priv.append(private)
     return {
         "samples": len(ws),
         "rejected_working_set_samples": rejected_ws,
