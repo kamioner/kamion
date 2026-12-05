@@ -3350,3 +3350,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, anti-slop, raport rundy 61 i ADR 0261/0266/0333. Ustalono dwa przypadki do odtworzenia: dobór diagnostyki `-Run` oraz limit retencji APK. Wstępne odczyty BACKLOG i HANDOVER odróżniają je od B-227, B-408 i B-513.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r62-s25/proba-run.ps1`, następnie sonda retencji w kopii repozytorium i pełne sprawdzenie powtórek.
+
+- Krok 2. Wrapper `-Run` zwrócił 0 w trzech przypadkach; podpiął parę bieżącą, obcą lub starą. Retencja zachowała 5/6 fikcyjnych poprawnych APK w kontroli i 0/6 po dodaniu nowszych plików pustych albo obcych. Przeszukano 840 raportów, w tym 52 wymagane rundy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_cleanup_artifacts.py`.
