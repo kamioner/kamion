@@ -3254,3 +3254,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77 zaliczonych, perf 111, audio 280 z jednym ostrzeżeniem SciPy. Sonda na tym samym zestawie danych zwróciła dla czterech wadliwych wejść 0 → 1. Obejrzano PNG przed/po i archiwalną parę High.
 - Następny krok: `Copy-Item -Path 'artifacts/codex-b502-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b502-s25' -Recurse -Force`, następnie porównać kopie SHA-256.
+
+- Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-502 i dowodami. Zweryfikowano SHA-256 47 plików oraz 16 odnośników. Kafle do odświeżenia: 0. Przejazd playera #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b502-s25/WYNIKI.md' -Encoding utf8` i wykonać kontrolę na playerze według komendy w raporcie.
