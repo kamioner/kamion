@@ -2957,3 +2957,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b463-s25 · rozpoznanie
 - Baza fa5b0d93d. Sprawdzono zasady, ADR 0235 i 0261, raport r40 oraz HANDOVER. B-463 jest otwarte. Preflight i tryb scenes używają kontroli opartej na is_file().
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b463-s25/proba.py przed` na czterech osobnych atrapach 0 B i komplecie kontrolnym.
+
+- Próba CLI przed poprawką: każda z czterech scen obcięta osobno do 0 B dała kod 0 i 4/4 scen w planie. Komplet 10 B dał kod 0, brak High Tile wyłącznie w logu dał kod 1.
+- Następny krok po wdrożeniu kontroli rozmiaru: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build_hygiene.py tests/dist/test_build12_region_scenes.py`.
