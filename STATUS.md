@@ -2881,3 +2881,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-456 zaliczone offline: 170 passed, 6 skipped (testy g3_poses na POSIX), 0 failed. Obejrzano PNG przed/po w High clear i overcast. Sprawdzono składnię komend odbioru, odsyłacze i sumy kopii dowodów. Unity i generatory świata: 0 uruchomień, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b456-s25/WYNIKI.md' -Encoding utf8`, scalić gałąź i wykonać opisany odbiór Gate 3.
+
+## codex-backlog-r37-s25
+- Na bazie `aa0363103` sprawdzono 27 raportów rund 10–36, BACKLOG, HANDOVER i indeks 752 raportów. B-456 jest już scalone. Dwa nowe kandydaty dotyczą jednoznaczności telemetrii streamingu i ważności oceny budżetu przy wznowieniu D83.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r37-s25/proba.py` po przygotowaniu wejść.
