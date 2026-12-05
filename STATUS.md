@@ -2960,3 +2960,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównano 31 rund 10–40 oraz przeszukano 762 centralne raporty, BACKLOG i HANDOVER. Odtworzono luki pakowania i zestawienia D3D na atrapach. Dowody w artifacts/codex-backlog-r41-s25.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_package_windows.py tests/scripts/test_d3d_summary.py`.
+
+- Obejrzano obie plansze z archiwalnym High clear/overcast. Testy GIS, pakowania i D3D: 183 zaliczone w 97,82 s. WYNIKI.md i dowody skopiowane do centralnych artifacts ze sprawdzeniem SHA-256. Unity, player, import i generatory: 0. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r41-s25/WYNIKI.md'`, potwierdzić ID i zlecić B-465 oraz B-466.
