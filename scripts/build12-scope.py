@@ -7,6 +7,7 @@ import csv
 import importlib
 import json
 import math
+import ntpath
 import struct
 import sys
 from pathlib import Path
@@ -269,17 +270,63 @@ def check_glb_header(path: Path) -> None:
         check_glb_accessor_ranges(accessors, views)
 
 
+def reimport_input_error(path: str, validate, *, context: str = "") -> str | None:
+    try:
+        validate(ROOT / path)
+    except FileNotFoundError:
+        return f"Brak wejścia importu: {context}{path}"
+    except (OSError, ValueError) as exc:
+        return f"Nieprawidłowe wejście importu: {context}{path}: {exc}"
+    return None
+
+
+def reimport_low_errors(tile: str) -> list[str]:
+    manifest_path = f"Data/Regions/{tile}/generated/world_manifest.json"
+    world_dir = f"Data/raw/derived/{tile}/world"
+    try:
+        manifest = json.loads((ROOT / manifest_path).read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        return [f"Brak manifestu importu kafla {tile}: {manifest_path}"]
+    except (OSError, ValueError, RecursionError) as exc:
+        return [f"Nieprawidłowy manifest importu kafla {tile}: {manifest_path}: {exc}"]
+
+    chunks = manifest.get("chunks") if isinstance(manifest, dict) else None
+    if not isinstance(chunks, list) or not chunks:
+        return [f"Nieprawidłowy manifest importu kafla {tile}: {manifest_path}: "
+                "chunks musi być niepustą listą"]
+
+    errors = []
+    for index, chunk in enumerate(chunks):
+        id_field = f"chunks[{index}].id"
+        chunk_id = chunk.get("id") if isinstance(chunk, dict) else None
+        if not isinstance(chunk_id, str) or not chunk_id.strip():
+            errors.append(f"Nieprawidłowy manifest importu kafla {tile}: {manifest_path}: "
+                          f"{id_field} musi być niepustym tekstem")
+            continue
+        context = f"kafel {tile}, chunk {chunk_id}, Low: "
+        low = chunk.get("low")
+        file = low.get("file") if isinstance(low, dict) else None
+        # RegionImporter używa Path.GetFileName i zawsze otwiera plik w katalogu world.
+        name = ntpath.basename(file) if isinstance(file, str) else ""
+        if not name.strip() or name in (".", "..") or "\x00" in name:
+            errors.append(f"Nieprawidłowy manifest importu: {context}{manifest_path}: "
+                          f"chunks[{index}].low.file musi wskazywać nazwę pliku")
+            continue
+        error = reimport_input_error(f"{world_dir}/{name}", check_glb_header, context=context)
+        if error:
+            errors.append(error)
+    return errors
+
+
 def reimport_errors(region_ids: list[str]) -> list[str]:
     errors = []
     for tile in region_ids:
         for path, validate in ((f"Data/Regions/{tile}/route_start.json", check_route),
                                (f"Data/raw/derived/{tile}/world/chunk_0_0.glb", check_glb_header)):
-            try:
-                validate(ROOT / path)
-            except FileNotFoundError:
-                errors.append(f"Brak wejścia importu: {path}")
-            except (OSError, ValueError) as exc:
-                errors.append(f"Nieprawidłowe wejście importu: {path}: {exc}")
+            error = reimport_input_error(path, validate)
+            if error:
+                errors.append(error)
+        errors.extend(reimport_low_errors(tile))
     return errors
 
 

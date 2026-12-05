@@ -3149,3 +3149,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i kod na bazie 548385004. B-489 jest zgłoszone w rundzie 51. Preflight sprawdza trasę i chunk_0_0.glb, a importer ładuje Low każdego chunka z world_manifest.json przed wypiekiem kolizji.
 - Następny krok: `rg -n 'reimport_errors|check_glb_header' scripts/build12-scope.py`; dodać sprawdzanie GLB Low z manifestu i regresje offline.
+
+- Krok 2. Preflight odczytuje manifest kafla i sprawdza metadane GLB Low dla wszystkich chunków. Nazwa pliku pochodzi z manifestu zgodnie z konwencją importera Windows. Dodano regresje dla uszkodzonych wejść i zachowano komunikaty trasy oraz High.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

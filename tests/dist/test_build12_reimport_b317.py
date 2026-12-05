@@ -12,6 +12,9 @@ import pytest
 
 ROUTE = Path("Data/Regions/knyszyn/route_start.json")
 CHUNK = Path("Data/raw/derived/knyszyn/world/chunk_0_0.glb")
+MANIFEST = Path("Data/Regions/knyszyn/generated/world_manifest.json")
+LOW = CHUNK.with_name("chunk_0_0.low.glb")
+SECOND_LOW = CHUNK.with_name("manifest-selected.low.glb")
 VALID_ROUTE = b'{"points_en": [[0, 0], [3, 4]], "maxspeed_kmh": [null, 50]}'
 GLTF_JSON = b'{"asset":{"version":"2.0"}} '
 GLB_HEADER = struct.Struct("<4sIII4s")
@@ -38,7 +41,12 @@ def preflight(tmp_path, monkeypatch):
     monkeypatch.setattr(script, "ROOT", tmp_path)
     monkeypatch.setattr(script, "scope", lambda stage: {"regionIds": ["knyszyn"], "errors": []})
     monkeypatch.setattr(sys, "argv", ["build12-scope.py", "--mode", "reimport"])
-    for path, content in ((ROUTE, VALID_ROUTE), (CHUNK, VALID_GLB)):
+    manifest = {"chunks": [
+        {"id": "0_0", "low": {"file": LOW.as_posix()}},
+        {"id": "1_0", "low": {"file": f"old\\world\\{SECOND_LOW.name}"}},
+    ]}
+    for path, content in ((ROUTE, VALID_ROUTE), (CHUNK, VALID_GLB), (MANIFEST, json.dumps(manifest).encode()),
+                          (LOW, VALID_GLB), (SECOND_LOW, VALID_GLB)):
         dest = tmp_path / path
         dest.parent.mkdir(parents=True)
         dest.write_bytes(content)
@@ -52,6 +60,53 @@ def test_complete_pair_passes_and_is_read_only(preflight, tmp_path, capsys):
     assert not result.err
     assert (tmp_path / ROUTE).read_bytes() == VALID_ROUTE
     assert (tmp_path / CHUNK).read_bytes() == VALID_GLB
+    assert (tmp_path / LOW).read_bytes() == VALID_GLB
+    assert (tmp_path / SECOND_LOW).read_bytes() == VALID_GLB
+
+
+@pytest.mark.parametrize("path,chunk_id,content,diagnostic", [
+    pytest.param(LOW, "0_0", None, "Brak wejścia importu", id="missing-low"),
+    pytest.param(LOW, "0_0", b"", "pusty plik", id="empty-low"),
+    pytest.param(
+        SECOND_LOW, "1_0",
+        glb_with_buffer({"byteLength": 4}, 4,
+                        accessors=[{"bufferView": 1}], bufferViews=[{"buffer": 0, "byteLength": 4}]),
+        "accessors[0].bufferView=1", id="invalid-second-low",
+    ),
+])
+def test_manifest_low_glbs_are_required_and_validated(preflight, tmp_path, capsys,
+                                                      path, chunk_id, content, diagnostic):
+    if content is None:
+        (tmp_path / path).unlink()
+    else:
+        (tmp_path / path).write_bytes(content)
+
+    assert preflight() == 1
+    result = capsys.readouterr()
+    assert not result.out
+    assert f"kafel knyszyn, chunk {chunk_id}, Low" in result.err
+    assert path.as_posix() in result.err
+    assert diagnostic in result.err
+
+
+@pytest.mark.parametrize("content,diagnostic", [
+    pytest.param(None, "Brak manifestu", id="missing"),
+    pytest.param(b"{", "Nieprawidłowy manifest", id="malformed"),
+    pytest.param(b'{"chunks":[]}', "chunks musi być niepustą listą", id="empty-chunks"),
+    pytest.param(b'{"chunks":[{}]}', "chunks[0].id", id="missing-id"),
+    pytest.param(b'{"chunks":[{"id":"0_0"}]}', "chunk 0_0, Low", id="missing-low-entry"),
+])
+def test_manifest_is_required_for_reimport(preflight, tmp_path, capsys, content, diagnostic):
+    if content is None:
+        (tmp_path / MANIFEST).unlink()
+    else:
+        (tmp_path / MANIFEST).write_bytes(content)
+
+    assert preflight() == 1
+    result = capsys.readouterr()
+    assert not result.out
+    assert MANIFEST.as_posix() in result.err
+    assert diagnostic in result.err
 
 
 def test_json_decode_stops_before_binary_chunk(preflight, tmp_path, capsys):
