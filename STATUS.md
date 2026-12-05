@@ -3381,3 +3381,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard anti-slop, ADR 0080 i raport rundy 63. Raporty, HANDOVER i historia skryptu nie wykazały wcześniejszej poprawki. Obsługa błędu odczytu ustawia kod 2 tylko przy `--only`; pusty skan zwraca 0.
 - Następny krok: dodać regresję i wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py -k unfiltered_frames`.
+
+- Krok 2. Dodano sześć przypadków regresji. Przed poprawką kontrola przeszła, cztery wejścia częściowe lub puste nie ustawiły kodu 2, a brak pierwszego katalogu przerwał porównanie przez `FileNotFoundError`.
+- Następny krok: poprawić obsługę `frames` i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py`.
