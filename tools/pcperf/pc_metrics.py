@@ -245,19 +245,22 @@ def load_run(directory: Path, expected_scene: str | None = None,
     process = []
     pp = directory / "process.csv"
     if pp.exists():
+        checked_columns = ("private_mb", "gpu_dedicated_mb")
         for line, row in enumerate(_read_csv(pp, PROCESS_HEADER), start=2):
-            raw_private_mb = row["private_mb"]
-            try:
-                private_mb = _num(raw_private_mb)
-            except ValueError:
-                private_mb = None
-            if raw_private_mb and raw_private_mb.strip() and (private_mb is None or private_mb < 0):
-                raise FormatError(
-                    f"{pp.name}: wiersz {line}: private_mb musi być skończoną, nieujemną liczbą, "
-                    f"otrzymano {raw_private_mb!r}"
-                )
-            sample = {k: _num(row[k]) for k in PROCESS_HEADER if k != "private_mb"}
-            sample["private_mb"] = private_mb
+            sample = {}
+            for column in checked_columns:
+                raw = row[column]
+                try:
+                    value = _num(raw)
+                except ValueError:
+                    value = None
+                if raw and raw.strip() and (value is None or value < 0):
+                    raise FormatError(
+                        f"{pp.name}: wiersz {line}: {column} musi być skończoną, nieujemną liczbą, "
+                        f"otrzymano {raw!r}"
+                    )
+                sample[column] = value
+            sample.update({k: _num(row[k]) for k in PROCESS_HEADER if k not in checked_columns})
             process.append(sample)
     stream_events = ()
     log_path = directory / "Player.log"

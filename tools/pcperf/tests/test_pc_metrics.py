@@ -607,24 +607,54 @@ def test_cli_checks_process_sample_count(tmp_path, samples, declared, peak, verd
         assert reason in markdown
 
 
-@pytest.mark.parametrize("value", ["-1", "nan", "-inf", "brak"])
-def test_cli_rejects_bad_private_memory_sample(tmp_path, capsys, value):
+@pytest.mark.parametrize("column", ["private_mb", "gpu_dedicated_mb"])
+@pytest.mark.parametrize("value", ["-1", "NaN", "inf", "-inf", "brak"])
+def test_cli_rejects_bad_process_memory_sample(tmp_path, capsys, column, value):
     d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
     (d / pm.PROCESS_META_NAME).write_text(
         json.dumps({"playerExitCode": 0, "processSamples": 3}), encoding="utf-8"
     )
     process = d / "process.csv"
     rows = process.read_text(encoding="utf-8").splitlines()
-    rows[2] = f"2.0,3000.0,{value},3000.0,12.0,,"
+    fields = rows[2].split(",")
+    fields[pm.PROCESS_HEADER.index(column)] = value
+    rows[2] = ",".join(fields)
     process.write_text("\n".join(rows) + "\n", encoding="utf-8")
 
     assert pm.main([str(d), "--class", "zalecany"]) == pm.EXIT_INVALID
     captured = capsys.readouterr()
-    assert "process.csv: wiersz 3: private_mb" in captured.err
+    assert f"process.csv: wiersz 3: {column}" in captured.err
     assert f"otrzymano {value!r}" in captured.err
     assert captured.out == ""
     assert not (d / "pc-report.json").exists()
     assert not (d / "pc-report.md").exists()
+
+
+@pytest.mark.parametrize(
+    "values, peak, verdict, code, gate",
+    [
+        (("500", "5300", "3000"), 5300, "FAIL", 1, False),
+        (("0", "3000", "500"), 3000, "PASS", 0, True),
+        (("500", "", "3000"), 3000, "PASS", 0, True),
+        (("", "", ""), None, "INCOMPLETE", 0, False),
+    ],
+)
+def test_cli_checks_dedicated_vram_peak(tmp_path, values, peak, verdict, code, gate):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
+    (d / pm.PROCESS_META_NAME).write_text(
+        json.dumps({"playerExitCode": 0, "processSamples": 3}), encoding="utf-8"
+    )
+    rows = [",".join(pm.PROCESS_HEADER)]
+    rows.extend(f"{t},1000,1200,{value},10,," for t, value in enumerate(values))
+    (d / "process.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+    assert pm.main([str(d), "--class", "zalecany"]) == code
+    report = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    assert report["verdict"] == verdict
+    assert report["gate_eligible"] is gate
+    process = report["metrics"]["process"]
+    assert process["gpu_dedicated_mb"]["peak"] == peak
+    assert process["samples"] == process["declared_samples"] == 3
 
 
 @pytest.mark.parametrize("declared", ["90", True, 90.0, None, -1])
