@@ -3231,3 +3231,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gate3`.
 - Krok 3. Sześć prób CLI spełnia kryteria. Pytest: Gate 3 126 passed / 6 skipped, cztery pliki GIS 77 passed.
 - Następny krok: `Get-Content artifacts/codex-b500-s25/po/wyniki.json` i przegląd plansz PNG przed publikacją raportu.
+- Krok 4. Obejrzano plansze porównawcze oraz archiwalne kadry High clear i overcast. Raport i dowody skopiowano do centralnych artefaktów.
+- Następny krok lidera po publikacji #12: `git show d39b3bda8`. Procedura świeżego audytu Unity jest w WYNIKI.md.
