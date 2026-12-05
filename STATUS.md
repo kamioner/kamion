@@ -3187,3 +3187,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 9. Unity potwierdziło zniknięcie dwóch stożków Wiaduktu w obu pogodach. W zbliżeniu ławy pozostała część ząbków. Dodano wspólny interpolowany profil przez oczka po obu stronach lica, z zachowaniem podłogi asfaltu. Test celowany 15/15.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-slope2-w669-s25/run-refined.ps1`; po zwolnieniu slotu z pierwszej VQA ponownie wyeksportować oba kafle i porównać nieobjęte korektą chunki.
+
+- Krok 10. Drugi pełny Wiadukt w 2833,8 s. Wspólny profil zmniejsza p95 wzniosu przy licu do 0,076 m (0,199 m w iteracji 1), a skrajnia obu jezdni nadal 0/10 660 na LOD. Lokalny overlay działek zmienił pomocnicze siatki kilku odległych chunków. Paczka dogrywki używa 7 chunków z poprawką i 57 z pierwszego pełnego eksportu. Na 9954 wspólnych próbach szwów różnica rzędnych wyniosła 0.
+- Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/regenerate-refined-dw669-starosielce.log -Tail 10`; potem druga paczka i ponowna VQA obu kafli.
