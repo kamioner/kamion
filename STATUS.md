@@ -3282,3 +3282,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby na wersji bazowej: 6 oczekiwanych niepowodzeń dla `nan`, `inf` i `-inf` w dwóch zapisach argumentu, 6 zaliczonych kontroli skończonych wartości.
 - Następny krok: rozszerzyć obsługę osobnego tokena i dodać walidację, potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
+
+- Krok 3. CLI odrzuca niefinitywne przesunięcie przed odczytem CSV i zwraca `invalid_offset`. Zaktualizowano ADR 0333. Pełny zestaw PCPerf: 268 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio oraz sonda CLI przed i po.
