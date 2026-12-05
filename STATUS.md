@@ -3426,3 +3426,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt kodu, HANDOVER i centralnych WYNIKI.md potwierdził otwarte B-525. ADR 0080 porównuje średnie z kamer świata. Obecny CLI sprawdza poprawność pojedynczych zestawów, więc przyjmuje również zamianę route-b na route-c.
 - Następny krok: dodać tryb --require-same-cameras i uruchomić `wgpy.cmd -B -m pytest -q tests/gis/test_light_metrics_b423.py tests/gis/test_static_audit_cli.py`.
+
+- Krok 2. Tryb --require-same-cameras porównuje kwalifikujące się ID z pierwszym katalogiem przed pomiarem. Testy celowane 55/55, w tym odwrócona kolejność, trzy katalogi, kolejność nazw, zachowanie JSON i tryb bez opcji.
+- Następny krok: uruchomić `wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis`, następnie perf z tools/perf oraz test-audio.ps1.
