@@ -3245,3 +3245,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard anti-slop, ADR 0273 i raport rundy 55. Na bazie `3de3b93af` oba strumienie używają `DictReader` bez kontroli szerokości. HANDOVER i raporty nie wykazują wdrożenia B-502.
 - Następny krok: dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py -k csv_record_width`.
+
+- Krok 2. Cztery regresje na starej wersji kończą się oczekiwanym niepowodzeniem. Pełna bramka zwracała 0 dla nadmiarowych i brakujących pól w obu wejściach.
+- Następny krok: wdrożyć sprawdzanie szerokości w `read_metric_rows`, potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py`.
