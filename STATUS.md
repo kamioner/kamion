@@ -3237,3 +3237,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Dystrybucja i cztery bramki budżetowe GIS 474/474, perf 111/111, audio 280/280 z ostrzeżeniem SciPy o długości segmentu.
 - Następny krok: `Get-ChildItem artifacts/codex-b499-s25 -File`, potem wygenerować i obejrzeć plansze z prób, obejrzeć archiwalne kadry High i opublikować WYNIKI.md.
+
+- Krok 5. Obejrzano plansze przed i po oraz archiwalną parę High clear/overcast. Opublikowano WYNIKI.md, potwierdzono sumy SHA-256 13 plików i istnienie 11 celów odnośników. Kafle do odświeżenia: 0. Świeże kadry i start playera #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b499-s25/WYNIKI.md' -Encoding utf8`, następnie preflight właściwego etapu z logiem i bez logu oraz normalny start Win64 z przejściem do DrivingLab.
