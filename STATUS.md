@@ -3342,3 +3342,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pytest: 248 zaliczonych, w tym cztery zestawy budżetowe GIS i testy buildu #12. Przygotowano plansze porównawcze oraz kopię archiwalnych kadrów High.
 - Następny krok: obejrzeć PNG z `artifacts/codex-backlog-r61-s25`, zapisać WYNIKI.md i skopiować komplet dowodów do katalogu centralnego.
+
+- Krok 5. Opublikowano WYNIKI.md z propozycjami B-515–B-516. Potwierdzono SHA-256 14 plików i cele 26 odnośników. Obejrzano cztery PNG. Świeże kadry #12 i odbiór w Unity: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r61-s25/WYNIKI.md' -Encoding utf8` i zlecić dwie poprawki według tabeli.
