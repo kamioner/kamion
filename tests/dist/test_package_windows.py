@@ -127,6 +127,64 @@ def test_sha256_sidecar_and_sums(tmp_path):
     assert "UnityPlayer.pdb" in manifest["excluded"]
 
 
+@pytest.mark.parametrize("recorded", [False, True])
+@pytest.mark.parametrize("mixed_case", [False, True])
+def test_b480_generated_root_paths_are_reserved(tmp_path, capsys, recorded, mixed_case):
+    build = make_build(tmp_path)
+    (build / "Kamion_Data" / "README.txt").write_bytes(b"player data")
+    if recorded:
+        identity = {**pw.postbuild.build_id(pw.postbuild.data_manifest(build), SHA), "marker": "recorded"}
+        id_bytes = json.dumps(identity).encode("utf-8")
+        # A recorded ID is preserved byte for byte, even if its source name differs in case.
+        (build / ("BUILD-ID.JSON" if mixed_case else "build-id.json")).write_bytes(id_bytes)
+    out = tmp_path / "dist"
+    args = [str(build), "--out-dir", str(out)]
+    stem = zname(build)
+    assert pw.main(args) == 0
+    clean = (out / f"{stem}.zip").read_bytes()
+    generated = (
+        "README.txt", "SHA256SUMS.txt", "collect-logs.ps1", "Zbierz-logi.cmd",
+        "THIRD_PARTY_NOTICES.txt", "kamion-nav-odbl.zip",
+    )
+    for name in generated:
+        (build / (name.swapcase() if mixed_case else name)).write_bytes(b"stale")
+    capsys.readouterr()
+    assert pw.main([*args, "--dry-run"]) == 0
+    dry_run = capsys.readouterr().out
+    for name in generated:
+        assert f"exclude {name.casefold()}" in dry_run.casefold()
+    assert pw.main(args) == 0
+    archive = out / f"{stem}.zip"
+    assert archive.read_bytes() == clean
+    with zipfile.ZipFile(archive) as z:
+        assert z.testzip() is None
+        prefix = stem + "/"
+        paths = [name.removeprefix(prefix) for name in z.namelist()]
+        assert len(paths) == len({name.casefold() for name in paths})
+        sums = [line.split("  ", 1) for line in z.read(prefix + "SHA256SUMS.txt").decode("ascii").splitlines()]
+        assert sorted(name for _, name in sums) == sorted(set(paths) - {"SHA256SUMS.txt"})
+        for digest, name in sums:
+            assert hashlib.sha256(z.read(prefix + name)).hexdigest() == digest
+        for name in generated[:-1]:
+            assert paths.count(name) == 1
+            assert z.read(prefix + name) != b"stale"
+        assert "kamion-nav-odbl.zip" not in paths
+        packaged_id = z.read(prefix + "build-id.json")
+        if recorded:
+            assert packaged_id == id_bytes
+        else:
+            assert json.loads(packaged_id) == pw.postbuild.build_id(pw.postbuild.data_manifest(build), SHA)
+        assert z.read(prefix + "Kamion_Data/README.txt") == b"player data"
+
+    # Windows extraction also requires a reserved root file to have no descendant paths.
+    stale_sums = build / ("SHA256SUMS.txt".swapcase() if mixed_case else "SHA256SUMS.txt")
+    stale_sums.unlink()
+    stale_sums.mkdir()
+    (stale_sums / "old.txt").write_bytes(b"stale")
+    assert pw.main(args) == 0
+    assert archive.read_bytes() == clean
+
+
 def test_same_name_publishers_cannot_mix_zip_and_manifest(tmp_path, monkeypatch, capsys):
     first = make_build(tmp_path / "first")
     second = make_build(tmp_path / "second")

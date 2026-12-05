@@ -94,3 +94,12 @@ Burst do `artifacts/win/symbols/` — zrobione w ADR 0276.
 - B-473: sucha próba i pakowanie odrzucają `Kamion.exe` o rozmiarze 0 B przy planowaniu, także gdy obie deklaracje
   SHA-256 odpowiadają pustemu plikowi. Kod 2 i komunikat wskazują plik oraz jego rozmiar. Pliki wcześniej wydanej
   paczki zachowują swoje sumy SHA-256.
+
+## Nazwy plików w katalogu głównym paczki (B-480)
+
+- Plan rezerwuje ścieżki README, listy sum, obu plików kolektora, informacji licencyjnych i archiwum ODbL bez
+  rozróżniania wielkości liter. Zarezerwowane ścieżki pochodzą z pakowacza. Pliki o tych nazwach w podkatalogach
+  danych pozostają częścią buildu.
+- Zweryfikowany identyfikator buildu trafia do paczki pod nazwą `build-id.json` z zachowaniem bajtów pliku wejściowego.
+  Dla starszego buildu pakowacz generuje identyfikator z inwentarza `Kamion_Data`. Lista sum zawiera po jednym
+  skrócie na plik i pomija własną ścieżkę.

@@ -3066,3 +3066,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md z TOP-20 rundy 48, trzema wierszami B-480–B-482 i dowodami. Odczyt preflight etapu 2 objął 81 kafli i zwrócił kod 0. Zgodność kopii centralnej potwierdzono sumami SHA-256.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r48-s25/proba.py`, następnie osobne zlecenia według WYNIKI.md.
+
+## codex-b480-s25
+
+- Krok 1. Sprawdzono zasady, ADR 0271 i 0276, HANDOVER, raport rundy 48 i kod pakowacza. B-480 jest otwarte. Plan przepuszcza stare README, sumy i oba pliki kolektora, a zapis ZIP dodaje własne wersje.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_package_windows.py -k b480`.
+
+- Krok 2. Próba regresji B-480 na kodzie bazowym dała 4/4 porażki. Obejmuje nazwy dokładne i zmienioną pisownię, build z ID i bez zapisanego ID.
+- Następny krok po wdrożeniu rezerwacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist`.
+
+- Krok 3. Zarezerwowano 6 ścieżek głównych dla plików pakowacza bez rozróżniania wielkości liter. Zapisany identyfikator przechodzi weryfikację i trafia pod kanoniczną nazwę ZIP. Sonda przed/po wykazała 4→0 i 5→0 kolizji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Dystrybucja 334/334. GIS 73 zaliczone, 4 porażki jak na bazie (stretch_04, 2 007 182 trójkąty High przy limicie 2 000 000). Przejrzano plansze przed/po i archiwalną parę High clear/overcast. Kafle do odświeżenia: 0.
+- Raport i dowody skopiowane do centralnego `artifacts/codex-b480-s25` i sprawdzone sumami SHA-256.
+- Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/package-windows.py '<kopia-buildu>' --out-dir '<osobny-katalog>' --dry-run`, następnie pakowanie i odbiór zgodnie z WYNIKI.md.
