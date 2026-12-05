@@ -2988,9 +2988,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano obie plansze z archiwalnym High clear/overcast. Testy: GIS i dist 393/393, audio 280/280 z 1 ostrzeżeniem SciPy, perf 111/111. Kafle do odświeżenia: brak wskazań. Preflight nie uruchamiał Unity, importu ani przebudowy kafli.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b467-s25/WYNIKI.md'`; preflight obu etapów i kontrola Unity przy planowym imporcie według raportu.
+
+## codex-b470-s25 · B-470
+
 - Sprawdzono HANDOVER, raport rundy 43, raport B-319 i kod. B-470 pozostaje otwarte na bazie gałęzi.
 - Regresja CLI odtwarza rozjazd 3 w JSON i 4 na dysku po zawężeniu. Czysta kontrola ma 3/3.
 - Następny krok po wdrożeniu czyszczenia: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_postbuild_windows.py tests/dist/test_build_hygiene.py`.
 
 - Postbuild usuwa nieaktualne skróty regionów o bajtach zgodnych z generatorem, gdy log określa zakres. Zachowano regułę B-319 i dotychczasowe zachowanie uruchomienia bez logu. Testy celowane 69/69.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist`.
+
+- Próba na kopii potwierdziła 3/4 → 3/3 skrótów po zawężeniu, odtworzenie 4/4 po powrocie sceny i zachowanie SHA-256 lokalnej modyfikacji. Obejrzano obie plansze PNG. GIS i dystrybucja 394/394, audio 280/280 z jednym ostrzeżeniem SciPy, perf 111/111.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b470-s25/WYNIKI.md'` i próba na kopii katalogu playera według raportu. Kafle do odświeżenia: brak.
