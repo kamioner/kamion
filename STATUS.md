@@ -3426,3 +3426,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano CLAUDE, AGENT-RULES, anti-slop, raport rundy 66 oraz wpisy HANDOVER i plan odbioru #12. Potwierdzono gałąź i alias worktree.
 - Następny krok: `rg -n 'def |param\(' scripts/gate3_meta.py scripts/gate12_telemetry.py scripts/check-build-scenes.py scripts/paint-contrast.py`.
+
+- Krok 2. Przeszukano 854 raporty, w tym 57/57 wymaganych rund. Sonda potwierdziła B-526 dla 274 i 326 scen (oba warianty kod 0) oraz B-527 (13 → 0 czystych i 0 → 13 zakłóconych przy zmianie kolejności próbek).
+- Następny krok: `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy scen i atrybucji.
