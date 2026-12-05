@@ -2947,3 +2947,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b462-s25 · implementacja
 - Wymagana mapa nieobecna lub nieczytelna obniża werdykt albedo i trafia z diagnozą do JSON i Markdown. Dodano 7 prób CLI obejmujących pomiar, wejścia i zwolnienia.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b462-s25 · testy offline
+- Gate 3 i cztery wymagane pliki GIS: 177 PASS, 6 SKIP (próby wymagające POSIX), 0 FAIL, 88,61 s. Log w `artifacts/codex-b462-s25/pytest.log`.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b462-s25/proba.ps1` po przygotowaniu sondy porównawczej na danych rundy 39.
