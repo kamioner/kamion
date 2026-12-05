@@ -2895,3 +2895,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b457-s25
 - Przeczytano reguły, standard grafiki, ADR 0273 i raport rundy 37. HANDOVER, raporty i historia kodu nie wskazują wdrożenia B-457. Oba czytniki CSV nadal przekazują zduplikowany nagłówek do DictReader.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b457-s25/proba.ps1 przed` po przygotowaniu sondy na kopiach wejść z rundy 37.
+
+- Sonda na kopiach wejść potwierdziła przed zmianą kod 0 dla obu dokładnych duplikatów, zmienione wyniki 0 przekroczeń i 5000 MB oraz ciche nadpisanie prywatnego RAM z 4500 na 4100 MB.
+- Następny krok: zmienić czytniki i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_stream_report_0273.py`.
