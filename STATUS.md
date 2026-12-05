@@ -3039,3 +3039,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 artifacts/codex-slope-w669-s25/clearance.py after dw669-wiadukt` po wyjściu kolejnego Wiaduktu. Następnie `pwsh -File artifacts/codex-slope-w669-s25/vqa.ps1`.
 - Krok 12. Końcowy Wiadukt zapisany, 64 chunki na tier. Dla każdego z trzech LOD 0/820 próbek nad asfaltem w osi i 0/2460 w pasie ±1,2 m. Maksymalne podniesienie węzła w sondzie importera 0,001 m. Obejrzano porównanie pełnych GLB. Końcowy zestaw pytest 189/189. Pod slotem heavy rozpoczęto import High obu kafli do VQA.
 - Następny krok: `Get-Content artifacts/codex-slope-w669-s25/vqa-run.txt -Tail 30`, następnie obejrzenie i archiwizacja PNG clear i overcast.
+
+- Krok 13. Unity PC High Wiadukt 6/6 PNG clear i overcast, oglądnięte porównania. Otwarty przejazd, ciągłe prawe lico na pierwszym planie. W tle pozostały ostre fragmenty siatki pod górną nawierzchnią. Sonda GLB wskazuje s935–972, poza pasem ±1,2 m od osi. W trójkącie E −273 N 121 różnica dwóch węzłów wynosi 6,520 m. Punkty i wierzchołki zapisano w `trace-distant-surfaces.txt`.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-slope-w669-s25/archive-vqa.ps1` po renderach Starosielc.
