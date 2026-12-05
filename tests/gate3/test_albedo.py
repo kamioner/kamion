@@ -1,0 +1,81 @@
+"""Gate 3 CLI coverage for declared albedo textures and flat colours."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from PIL import Image
+import pytest
+
+
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts/gate3_evidence.py"
+BASE_MAP = "Assets/qa_albedo.png"
+
+
+@pytest.mark.parametrize(
+    "case, code, measured, range_failures, reason",
+    [
+        ("in-range", 0, 2, 0, None),
+        ("out-of-range", 1, 2, 1, None),
+        ("missing", 1, 1, 0, "missing"),
+        ("invalid-image", 1, 1, 0, "unreadable"),
+        ("directory", 1, 1, 0, "unreadable"),
+        ("flat-colour", 0, 1, 0, None),
+        ("exempt", 0, 2, 0, None),
+    ],
+)
+def test_albedo_with_complete_editor_renders(tmp_path, valid_audit, case, code, measured, range_failures, reason):
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "eye"}]}', encoding="utf-8")
+    for light in ("clear", "overcast"):
+        render = tmp_path / "renders" / f"High-{light}" / "eye.png"
+        render.parent.mkdir(parents=True)
+        Image.new("RGB", (4, 4), "gray").save(render)
+
+    audit = json.loads(valid_audit.read_text(encoding="utf-8"))
+    textured = dict(audit["materials"][0], name="qa_albedo", base_map=BASE_MAP, base_color_srgb=[255] * 3,
+                    texel_per_m_mean=512, texel_per_m_min=512, texel_per_m_max=512)
+    if case == "exempt":
+        audit["materials"].extend([dict(textured, name="M_sign_test"), dict(textured, name="M_gate_boom")])
+    elif case != "flat-colour":
+        audit["materials"].append(textured)
+    valid_audit.write_text(json.dumps(audit), encoding="utf-8")
+
+    texture = tmp_path / "game" / BASE_MAP
+    texture.parent.mkdir(parents=True)
+    if case in ("in-range", "out-of-range"):
+        shade = 128 if case == "in-range" else 5
+        Image.new("RGB", (4, 4), (shade,) * 3).save(texture)
+    elif case == "invalid-image":
+        texture.write_bytes(b"not a PNG")
+    elif case == "directory":
+        texture.mkdir()
+
+    cli = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), "--repo", str(tmp_path), "--out", str(tmp_path),
+         "--phone-dir", str(tmp_path / "phone"), "--region", "test",
+         "--tiers", "High", "--lightings", "clear,overcast"],
+        capture_output=True, text=True, check=False,
+    )
+    assert cli.returncode == code, cli.stderr
+    result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
+    report = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
+    checks = result["checks"]
+    albedo = checks["albedo_histogram"]
+    assert result["overall"] == albedo["verdict"] == ("FAIL" if code else "PASS")
+    assert albedo["materials_checked"] == measured
+    assert albedo["fail"] == range_failures
+    assert albedo["texture_errors"] == ([{"name": "qa_albedo", "path": BASE_MAP, "reason": reason}] if reason else [])
+    assert albedo["exempt"] == (["M_sign_test"] if case == "exempt" else [])
+    if reason:
+        assert f"FAIL qa_albedo: {reason} albedo texture `{BASE_MAP}`" in report
+    if range_failures:
+        assert albedo["failing"][0]["mean_srgb"] == 5
+        assert "FAIL qa_albedo: mean 5.0" in report
+    assert checks["editor_renders_complete"]["rendered"] == checks["editor_renders_complete"]["expected"] == 2
+    assert checks["frame_exposure"]["frames_checked"] == 2
+    assert checks["frame_exposure"]["verdict"] == "PASS"
+    assert "2/2 required renders." in report
+    assert (tmp_path / albedo["histogram_png"]).is_file()
+    assert (tmp_path / result["sheets"]["eye"]["sheet"]).is_file()
