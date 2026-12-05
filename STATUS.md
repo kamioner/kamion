@@ -3105,3 +3105,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Powtórzono pięć prób CLI. Wartość −1 MB teraz daje 2 z diagnostyką wiersza 91. Cztery pozostałe raporty JSON są identyczne bajtowo. GIS 77/77 przed i po, PC 244/244, perf 111/111. Obejrzano obie plansze z archiwalnymi kadrami High clear i overcast.
 - Następny krok: `Get-Content artifacts/codex-b483-s25/pytest-audio.log -Tail 12`; po zakończeniu testów audio opublikować WYNIKI.md i dowody.
+
+- Krok 4. Audio 280/280 z jednym ostrzeżeniem SciPy. Raport i dowody skopiowano do centralnego katalogu (pliki: 76) i sprawdzono SHA-256 oraz odnośniki. Kafle do odświeżenia: 0. Pomiar playera #12 i świeże kadry pozostają do odbioru lidera.
+- Następny krok lidera po publikacji #12: Get-Content artifacts/codex-b483-s25/WYNIKI.md, następnie integracja gałęzi i próba dwóch kopii telemetrii według raportu.
