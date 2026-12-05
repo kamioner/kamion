@@ -3401,3 +3401,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba PowerShell potwierdziła komplet 6/6. Brak refs daje kod 0 i ZIP 5/6 oraz podmienia poprzedni ZIP. Plik zamiast katalogu daje Robocopy 16 i nadpisuje manifest przy ponowieniu.
 - Następny krok: zabezpieczyć katalog refs w `scripts/pack-migration.ps1` i uruchomić `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1`.
+
+- Krok 3. Dodano sprawdzenie katalogu przed tworzeniem katalogu wyjściowego i manifestu; źródło wymagane trafia do Robocopy także po zniknięciu między walidacją a kopiowaniem. Próba PowerShell 10/10, w tym oba ponowienia z identycznym ZIP-em i manifestem.
+- Następny krok: uruchomić GIS, perf i audio offline przez `wgpy.cmd` oraz `test-audio.ps1`.
