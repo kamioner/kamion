@@ -2872,3 +2872,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sonda na tych samych dwóch archiwalnych kadrach daje przed poprawką PASS/0 bez audytu, FAIL/1 dla braku normalnych oraz wyjątki bez raportu dla uszkodzonego i nieczytelnego pliku.
 - Następny krok: wdrożyć kontrolę wejścia i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gate3`.
+
+- Raport zapisuje FAIL kontroli audit_input ze stanem i ścieżką pliku dla brakującego, nieczytelnego lub nieprawidłowego wejścia. Dodano regresje CLI, a testy renderów i APK otrzymały poprawny syntetyczny audyt.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
