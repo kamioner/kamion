@@ -174,6 +174,15 @@ def is_number(value):
     return type(value) is int or (type(value) is float and math.isfinite(value))
 
 
+def unique_json_object(pairs):
+    record = {}
+    for key, value in pairs:
+        if key in record:
+            raise ValueError(f"duplicate key {key!r}")
+        record[key] = value
+    return record
+
+
 def json_field(record, key, kind, location):
     value = record.get(key)
     if not isinstance(value, kind):
@@ -292,7 +301,7 @@ def collect_assets(assets_root, *, expected_regions=None):
     for path, schema in JSON_ASSETS.items():
         data = (assets_root / path).read_bytes()
         try:
-            document = json.loads(data)
+            document = json.loads(data, object_pairs_hook=unique_json_object)
         except ValueError as exc:
             raise ValueError(f"{path.name}: invalid JSON: {exc}") from exc
         if not isinstance(document, dict) or document.get("schema") != f"truck-sim-pl/{schema}/1":

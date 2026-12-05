@@ -215,6 +215,32 @@ def test_invalid_input_preserves_existing_archive(assets, tmp_path, path, conten
     assert output.read_bytes() == previous
 
 
+@pytest.mark.parametrize(("path", "key", "prefix"), [
+    (TILE_GRAPH, "tiles", b'"tiles": [], '),
+    (TILE_GRAPH, "id", br'"\u0069d": "unknown-tile", '),
+    (ROUTE_LINKS, "tile", b'"tile": "unknown-tile", '),
+    (Path("_Project/Gameplay/Resources/Nav/nav_trips.json"), "schema", b'"schema": null, '),
+    (Path("_Project/Gameplay/Resources/Regions/region_catalog.json"), "schema", b'"schema": null, '),
+])
+def test_export_rejects_duplicate_json_keys(assets, tmp_path, path, key, prefix):
+    root, inputs = assets
+    output = tmp_path / "nav.zip"
+    EXPORT(root, output)
+    previous = output.read_bytes()
+
+    original = inputs[path]
+    member = f'"{key}":'.encode()
+    ambiguous = original.replace(member, prefix + member, 1)
+    assert ambiguous != original
+    assert json.loads(ambiguous) == json.loads(original)
+    (root / path).write_bytes(ambiguous)
+
+    error = f"{path.name}: invalid JSON: duplicate key {key!r}"
+    with pytest.raises(ValueError, match=re.escape(error)):
+        EXPORT(root, output)
+    assert output.read_bytes() == previous
+
+
 @pytest.mark.parametrize(("path", "keys", "value"), [
     (TILE_GRAPH, ("tiles",), []),
     (TILE_GRAPH, ("tiles",), {}),
