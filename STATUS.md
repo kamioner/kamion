@@ -3208,3 +3208,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed i po dała 18 przebiegów, 5 przypadków poprawionych z 0/0 na 1/1 i zachowane 4 przypadki kontrolne. Obejrzano cztery PNG. Opublikowano WYNIKI.md i dowody, potwierdzono SHA-256 12 plików i istnienie 13 celów odnośników. Kafle do odświeżenia z powodu poprawki: 0. Unity i przypięte produkty #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b495-s25/WYNIKI.md' -Encoding utf8`, potem preflight właściwego etapu i kontrola planowego importu.
+
+## codex-backlog-r54-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, raport rundy 53, plan #12 i ADR 0012, 0262, 0273. Baza 6c77a6b13 zawiera scalenia B-495–B-497.
+- Następny krok: `rg --files scripts tools tests` i porównanie kandydatów z raportami rund 10–53 oraz BACKLOG-S21 i HANDOVER.
+
+
+- Krok 2. Przeszukano 815 raportów, w tym 44 rundy 10–53. Sonda offline odtworzyła trzy luki w osobnych plikach. Zachowano wejścia, wyniki i sumy kontrolne.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_reimport_b317.py tests/dist/test_build12_region_scenes.py tests/gate3`.
+
+- Krok 3. Pytest przez wgpy.cmd: GIS i dystrybucja 189 passed, Gate 3 osobno 118 passed i 6 skipped. Zbiorczą kolizję importów conftest rozwiązano przez dwa uruchomienia. Sprawdzono cztery PNG i zakresy etapów 68/68 oraz 81/81.
+- Następny krok: `Get-Content artifacts/codex-backlog-r54-s25/WYNIKI.md -Encoding utf8`, potem opublikować raport i porównać sumy SHA-256 kopii.
+
+- Krok 4. Opublikowano WYNIKI.md, sondę i dowody. Potwierdzono sumy SHA-256 77 plików i istnienie 42 celów odnośników. Odtworzono trzy luki. Kafle do odświeżenia po audycie: 0. Świeże kadry High i zachowanie produktów #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r54-s25/WYNIKI.md' -Encoding utf8` i zlecić B-498–B-500 według kryteriów w raporcie.
