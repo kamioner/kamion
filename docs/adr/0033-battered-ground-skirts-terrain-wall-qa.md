@@ -172,7 +172,7 @@ geometrię i materiał, a nie zasilają dolnej siatki.
 
 ## DW669, iteracja 2 odbioru #12
 
-Pod górną nawierzchnią Wiaduktu podłoga obejmuje także pas rozdziału i pobocza.
+Pod górnymi nawierzchniami Wiaduktu i południowych Starosielc podłoga obejmuje także pas rozdziału i pobocza.
 Obrys `portals[].polygon_en` określa zakres pełnego obniżenia, a
 `lower_osm_ways` wybiera wyłącznie jezdnie dolne jako źródło rzędnych.
 W oczkach asfaltu pozostaje dotychczasowe przykrycie gruntem od dołu.
@@ -185,3 +185,6 @@ wystające fragmenty dolnych trawiastych poboczy wraz z ich kolizją.
 W Starosielcach obrys `bank_joins_en` wydłuża fartuch górnego pobocza
 w pionie do skarpy, używając dotychczasowego rzutu stopy i zachowując
 rzędną korony. Zakres w obrysie oraz progi dopasowania są WORKING_VALUE.
+Górne obrzeża są wydzielane po wygenerowaniu fartuchów chodnikowych.
+W obrysie przejazdu status obrzeża wynika z różnicy do dolnej siatki
+również tam, gdzie jej rzędna pozostawała już na dolnym poziomie.

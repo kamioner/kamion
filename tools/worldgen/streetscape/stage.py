@@ -324,12 +324,15 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
                 zc = CT.grade_lower_road(zc, lower_floor, protected, mask | deck_mask)
             portal_stats = {}
             for portal in (p for o in cuttings for p in o.get("portals", [])):
-                prefixes = tuple(f"c:w{way}:" for way in portal["lower_osm_ways"])
+                ways = {f"w{way}" for way in portal["lower_osm_ways"]}
+                chains = {c.id for c in w.net.chains if any(e.split(":", 1)[0] in ways for e, _ in c.edges)}
+                side_prefixes = tuple(c + ":" for c in chains)
                 polygon = shapely.Polygon(portal["polygon_en"])
                 portals.append(polygon)
                 zc, changed = CT.grade_portal(
-                    zc, hf, polygon, [p for p in asphalt if p.src.startswith(prefixes)],
-                    [p for p in road_parts if p.src.startswith(prefixes) and p.mat in ("verge_grass", "shoulder_gravel")],
+                    zc, hf, polygon, [p for p in asphalt if p.src in chains],
+                    [p for p in road_parts if p.src.startswith(side_prefixes)
+                     and p.mat in ("verge_grass", "shoulder_gravel")],
                     protected, S.TERRAIN_UNDER_ROAD,
                 )
                 portal_stats[portal["id"]] = changed

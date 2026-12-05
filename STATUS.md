@@ -3169,3 +3169,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda co 0,1 m wzdłuż i co 0,2 m w poprzek wykazała w iteracji 1 przeciwległą jezdnię południowych Starosielc z 429/4550 trafieniami High, w tym regularne węzły na poziomie górnego ronda. Dodano drugi obrys przejazdu i przeniesiono wydzielanie górnej trawy po wygenerowaniu fartuchów chodnikowych. Zatrzymano pierwsze uruchomienie eksportu na etapie wstępnym.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-slope2-w669-s25/run-world.ps1 -Script regenerate`.
+
+- Krok 4. Powiązanie podłogi z OSM korzysta z listy krawędzi łańcucha, także gdy jego identyfikator pochodzi od innej krawędzi. Wykonano przedeksportową sondę GLB z pełnym pokryciem obu jezdni.
+- Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/regenerate-dw669-wiadukt.log -Tail 10`; zaczekać na oba eksporty i sprawdzić `clearance-after-*.txt`.
