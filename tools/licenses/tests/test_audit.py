@@ -8,8 +8,12 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
+import subprocess
+import sys
 
+import pytest
 
 import audit as A
 
@@ -99,6 +103,42 @@ def test_pattern_matching_braces_dir_suffix():
     assert A.pattern_matches("Environment/DrivingLab/Textures/T_*.png", "game/Assets/_Project/Environment/DrivingLab/Textures/T_Asphalt.png")
     assert A.pattern_matches("T_ClearClouds.png", "game/Assets/_Project/Rendering/Resources/Sky/T_ClearClouds.png")
     assert not A.pattern_matches("docs/reports/map/*.png", "docs/reports/visual/world-c/x.png")
+
+
+@pytest.mark.parametrize(("pattern", "path"), [
+    ("game/Assets/T_Sky.png", "game/Assets/T_Sky.png"),
+    ("game/Assets/T_*.png", "game/Assets/T_Sky.png"),
+    ("game/Assets/", "game/Assets/T_Sky.png"),
+    ("{game,research}/Assets/T_Sky.png", "game/Assets/T_Sky.png"),
+    ("{game,research}/Assets/T_Sky.png", "research/Assets/T_Sky.png"),
+])
+def test_repo_root_patterns_do_not_match_nested_copies(pattern, path):
+    assert A.pattern_matches(pattern, path)
+    assert not A.pattern_matches(pattern, f"docs/fixture/{path}")
+
+
+def test_audit_json_reports_unverified_nested_copy(tmp_path, monkeypatch):
+    approved = "game/Assets/_Project/Rendering/Resources/Sky/T_ClearClouds.png"
+    unrelated = f"research/atrapa/{approved}"
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    for path in (approved, unrelated):
+        source = tmp_path / path
+        source.parent.mkdir(parents=True)
+        source.touch()
+    subprocess.run(["git", "add", "--", approved, unrelated], cwd=tmp_path, check=True)
+
+    licenses = tmp_path / "LICENSES.md"
+    licenses.write_text(f"# Licencje\n\n| `{approved}` | test |\n", encoding="utf-8")
+    report = tmp_path / "report.json"
+    monkeypatch.setattr(A, "REPO", tmp_path)
+    monkeypatch.setattr(A, "LICENSES", licenses)
+    monkeypatch.setattr(sys, "argv", ["audit.py", "--json", str(report)])
+
+    assert A.main() == 0
+    result = json.loads(report.read_text(encoding="utf-8"))
+    assert result["total"] == 2
+    assert result["covered"] == [approved]
+    assert result["unverified"] == [unrelated]
 
 
 def test_unverified_section_patterns_do_not_cover(tmp_path, monkeypatch):
