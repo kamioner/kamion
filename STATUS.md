@@ -2899,5 +2899,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Sonda na kopiach wejść potwierdziła przed zmianą kod 0 dla obu dokładnych duplikatów, zmienione wyniki 0 przekroczeń i 5000 MB oraz ciche nadpisanie prywatnego RAM z 4500 na 4100 MB.
 - Następny krok: zmienić czytniki i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_stream_report_0273.py`.
 
-- Walidacja odrzuca zduplikowane nagłówki używanych metryk, w tym warianty ze spacjami i BOM. 58 testów raportu streamingu zaliczonych. Sonda potwierdziła 6 odrzuconych wejść i zachowanie wszystkich 3 prób kontrolnych.
+- Walidacja odrzuca zduplikowane nagłówki używanych metryk, w tym warianty ze spacjami i BOM. 68 testów raportu streamingu zaliczonych. Sonda potwierdziła 6 odrzuconych wejść i zachowanie wszystkich 3 prób kontrolnych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- B-457 zaliczone offline: 145/145 w 66,86 s, w tym 77 testów z czterech wymaganych plików GIS. Zweryfikowano 9 prób pełnej bramki i obejrzano plansze przed/po oraz archiwalne kadry High clear i overcast. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b457-s25/WYNIKI.md'`, następnie ocenić kopię telemetrii z jednego przejazdu #12.
