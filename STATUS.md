@@ -3282,3 +3282,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dopisano regresje na dwóch chunkach. Przed poprawką 14 wadliwych rekordów nie otrzymało własnej diagnostyki, 1 próba zgodności przeszła.
 - Następny krok: wdrożyć sprawdzanie elementów listy i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 3. Preflight sprawdza typ rekordu, prototyp i skończoność transformacji po konwersji importera. Zestaw dystrybucji i cztery wymagane pliki GIS: 504 zaliczone.
+- Następny krok: uruchomić z `tools/perf` polecenie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`, uruchomić wrapper audio i przygotować sondę przed/po.
