@@ -3022,3 +3022,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Końcowy pytest 123/123 z testem przyczółków i czterema bramkami budżetowymi. Przygotowano tekstury High oraz staging Unity. Zapis regeneracji kierowany do rzeczywistej ścieżki worktree przez rozwiązanie aliasu C: do D:.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 artifacts/codex-slope-w669-s25/bridge-plane.py after` po wyjściu obu regeneracji. Następnie `pwsh -File artifacts/codex-slope-w669-s25/vqa.ps1`.
+
+- Krok 7. Diagnostyczny GLB z bazowych chunków odsłonił przerwę w licu przy s1428–1430. Próbki 2 m od muru trafiały też pod górną skarpę. Zasięg próby zwiększono do 4 m. Odcinek kolidujący lekko z dolną jezdnią generator przesuwa ku górnej stronie o pierwszą skuteczną wartość z 0,25/0,50/0,75 m, po czym ponownie sprawdza nawierzchnie. Obejrzano render s1410 po poprawce. Testy DW669 8/8.
+- Następny krok: `pwsh -File artifacts/codex-slope-w669-s25/regenerate.ps1` dla ostatecznej rewizji, następnie skany siatek i VQA.

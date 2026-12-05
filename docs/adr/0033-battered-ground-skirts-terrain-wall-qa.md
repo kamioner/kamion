@@ -145,3 +145,10 @@ przecina dolną jezdnię. W trybie wykopu pomijamy bryłę, jeżeli najniższy
 asfalt w jej rzucie jest ponad 2 m poniżej góry przyczółka (WORKING_VALUE)
 i spód bryły znajduje się w skrajni drogowej. Raport generatora zapisuje
 stacje odrzuconych przyczółków.
+
+Punkt próbkowania korony muru sięga do 4 m od lica (WORKING_VALUE) w obszarze,
+gdzie pierwszy pomiar trafia w ścianę wykopu poniżej górnego tarasu. Jeśli
+rozszerzona dolna nawierzchnia przycina oczep krótkiego odcinka, generator
+próbuje odsunąć odcinek ku stronie górnego tarasu o 0,25–0,75 m
+(WORKING_VALUE). Dolna jezdnia zachowuje prześwit, a po zmianie położenia
+sprawdzane są od nowa kolizje oczepu i poręczy z nawierzchniami.

@@ -1979,6 +1979,10 @@ def retaining(lin, P, key):
         lin.slab("steel_galv", rail, top + zr - 0.03, top + zr + 0.03, 0.05, key + ":railing")
 
 
+CUTTING_BANK_REACH_M = 4.0  # WORKING_VALUE: reach the upper terrace behind the graded berm
+CUTTING_WALL_OFFSETS_M = (0.25, 0.5, 0.75)   # WORKING_VALUE: move a wall clear of a widened lower carriageway
+
+
 def cutting_wall(lin, P, key, bank, carriageway=None):
     """Mapped cutting wall with outward faces and metre UVs on each surface."""
     segment = np.diff(P, axis=0)
@@ -1997,15 +2001,37 @@ def cutting_wall(lin, P, key, bank, carriageway=None):
     # Short rounded corners must not fold the coping or reverse a face.
     half_width = np.minimum(0.175, 0.24 * np.minimum(np.r_[span[0], span], np.r_[span, span[-1]]))
     right, left = P - nrm * half_width[:, None], P + nrm * half_width[:, None]
-    foot = np.minimum(lin.z(right), lin.z(left)) - 0.4
-    bank_height = np.maximum(bank(*(P + nrm * 2.0).T), bank(*(P - nrm * 2.0).T))
-    top = np.maximum(bank_height + 0.15, foot + 1.0)
+    left_bank = np.maximum(bank(*(P + nrm * 2.0).T), bank(*(P + nrm * CUTTING_BANK_REACH_M).T))
+    right_bank = np.maximum(bank(*(P - nrm * 2.0).T), bank(*(P - nrm * CUTTING_BANK_REACH_M).T))
+    bank_height = np.maximum(left_bank, right_bank)
     railing = np.ones(len(span), bool)
+    if carriageway is not None:
+        corners = np.stack([left[:-1], left[1:], right[1:], right[:-1]], axis=1)
+        covers = np.array([carriageway.min_over(quad) for quad in corners]) - LANE_FLOOR_M
+        # A small encroachment on the lower lane can bury a whole span and
+        # expose the grid cliff behind it. Move that span toward its bank.
+        side = np.sign(left_bank - right_bank)
+        shifts = np.zeros(len(P))
+        bank_end = np.minimum(bank_height[:-1], bank_height[1:])
+        for i in np.flatnonzero((covers + 2.0 < bank_end) & (side[:-1] == side[1:]) & (side[:-1] != 0)):
+            offsets = nrm[[i, i + 1, i + 1, i]] * side[i]
+            for distance in CUTTING_WALL_OFFSETS_M:
+                if carriageway.min_over(corners[i] + offsets * distance) + 2.0 >= bank_end[i]:
+                    shifts[i:i + 2] = np.maximum(shifts[i:i + 2], distance)
+                    break
+        if shifts.any():
+            shift = nrm * (shifts * side)[:, None]
+            P = P + shift
+            left += shift
+            right += shift
+            span = np.linalg.norm(np.diff(P, axis=0), axis=1)
+            corners = np.stack([left[:-1], left[1:], right[1:], right[:-1]], axis=1)
+            covers = np.array([carriageway.min_over(quad) for quad in corners]) - LANE_FLOOR_M
+    foot = np.minimum(lin.z(right), lin.z(left)) - 0.4
+    top = np.maximum(bank_height + 0.15, foot + 1.0)
     if carriageway is not None:
         # A linear cap never rises above the lowest overlapping lane plane
         # within the span. Either endpoint also belongs to the adjacent span.
-        covers = np.array([carriageway.min_over(corners) for corners in
-                           np.stack([left[:-1], left[1:], right[1:], right[:-1]], axis=1)]) - LANE_FLOOR_M
         top = np.minimum(top, np.minimum(np.r_[np.inf, covers], np.r_[covers, np.inf]))
         foot = np.minimum(foot, top - 0.1)
         railing = np.maximum(top[:-1], top[1:]) + S.RAILING_H <= covers

@@ -127,6 +127,29 @@ def test_cutting_wall_supports_upper_lane_from_below_without_rail_in_lane():
         assert np.all(part.V[:, 2] <= 126.0 + 0.1 * part.V[:, 0] - furniture.LANE_FLOOR_M + 1e-8)
 
 
+def test_cutting_wall_reaches_terrace_beyond_near_bank_sample():
+    buf = MeshBuf()
+    lin = furniture.Lin(buf, lambda e, n: np.full_like(e, 120.0))
+    p = np.column_stack([np.linspace(0., 8., 5), np.zeros(5)])
+    furniture.cutting_wall(lin, p, "test:terrace", lambda e, n: np.where(n > 2.5, 126., 120.))
+    np.testing.assert_allclose(buf.parts[0].V[1::2, 2], 126.15)
+
+
+def test_cutting_wall_moves_clear_of_a_small_overlap_with_the_lower_lane():
+    buf = MeshBuf()
+    for level, ymin, ymax in ((120., -5., -0.05), (126., 0.3, 5.)):
+        xy = np.array([[-1., ymin], [9., ymin], [9., ymax], [-1., ymax]])
+        buf.add("road", "road_asphalt", np.column_stack([xy, np.full(4, level)]),
+                xy, np.array([[0, 1, 2], [0, 2, 3]]))
+    roadway = furniture.SurfaceTop(buf.parts)
+    lin = furniture.Lin(buf, lambda e, n: np.full_like(e, 120.0))
+    p = np.column_stack([np.linspace(0., 8., 5), np.zeros(5)])
+    furniture.cutting_wall(lin, p, "test:near-lower-lane", lambda e, n: np.where(n > 2.5, 126., 120.), roadway)
+    right, _, cap, _ = buf.parts[2:]
+    assert right.V[:, 1].min() >= 0.075 - 1e-8
+    np.testing.assert_allclose(cap.V[:, 2], 126.0 - furniture.LANE_FLOOR_M)
+
+
 def test_bridge_span_end_over_cut_does_not_emit_full_width_abutment():
     buf = MeshBuf()
     xy = np.array([[-1., -8.], [1., -8.], [1., 8.], [-1., 8.]])
