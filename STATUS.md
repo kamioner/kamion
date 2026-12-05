@@ -3367,3 +3367,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Wrapper przekazuje ścieżkę prywatną dla procesu. Sampler Win64 potwierdza PID i katalog w logu. Publikacja i atrybucja wymagają kompletnej pary. ADR 0261 opisuje zachowanie starszego playera.
 - Następny krok: uruchomić `pwsh -NoProfile -File tests/scripts/test-build-windows-run.ps1 -Out artifacts/codex-b517-s25/regresja`.
+
+- Krok 3. Regresja PowerShell zaliczyła 28/28 prób przy stałym znaczniku czasu, w tym 16 ms w obu kontrolach, 16/16 pominięć w wariantach niepotwierdzonych i 8/8 oczekiwanych kodów 4. Atrybucję policzył właściwy parser z syntetycznym CSV sondy.
+- Następny krok: wykonać cztery budżety GIS przez `wgpy.cmd -m pytest -q`, testy w `tools/perf` i skrypt `test-audio.ps1`.
