@@ -3393,3 +3393,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda potwierdziła 12 porównań na listach 274 i 326 scen. Obejrzano obie plansze i parę archiwalną High clear/overcast. Skopiowano i zweryfikowano SHA-256 12 artefaktów w katalogu centralnym. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `& $wg -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log`, następnie próby na kopiach logu i odbiór z WYNIKI.md.
+
+## codex-backlog-r65-s25
+
+- Krok 1. Przeczytano reguły, rundę 64, HANDOVER i ADR 0065, 0266 oraz 0291. Wstępny przegląd wskazał dwie ścieżki do odtworzenia: parowanie D3D według FPS i zapis montaży obu pogód.
+- Następny krok: `& $wg -X utf8 -B artifacts/codex-backlog-r65-s25/proba.py` z `$wg` wskazującym `scripts/cli-jobs/wgpy.cmd` w katalogu głównym repozytorium.
