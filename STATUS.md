@@ -3199,3 +3199,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard anti-slop, ADR 0273 i raport rundy 53. Na bazie 432645c06 oba czytniki CSV nadal są tolerancyjne. HANDOVER i centralne raporty bez dowodu wcześniejszej poprawki. Odtworzono obie błędne akceptacje na danych rundy 53.
 - Następny krok: `git diff -- scripts/stream-report.py tests/gis/test_stream_report_0273.py` po włączeniu ścisłego parsera i dodaniu regresji.
+
+- Krok 2. Oba ślady używają wspólnego ścisłego czytnika z numerem linii parsera. Zachowano dotychczasowe komunikaty o duplikatach nagłówków. Regresje streamingu: 84/84.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`; następnie perf, audio i porównanie CLI.
