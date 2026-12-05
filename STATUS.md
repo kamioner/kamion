@@ -3085,3 +3085,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR-y mostu, skarp i far-field oraz oba raporty. `Plan` kończy się przed `Initialize-RedoRun`, a importowane skrypty zawierają definicje funkcji. B-265 obejmuje Bokiny i Osowiec, przy czym Osowiec leży poza 81 kaflami #12. Migawka DW669 `019163f42` wskazuje dwa aktywne kafle.
 - Następny krok: `git diff --name-status e46d3f5cf..main -- tools/worldgen Data/Regions art-source/world`; porównać trasy z odciskami QA i wyznaczyć zależności na podstawie `plan.ps1`.
+
+- Krok 2. Dopasowano 81/81 historycznych manifestów do sum torów bez eksportu. Porównanie buforów tras wykazało trzy identyczne maski globalne i cztery różnice przecinające pierścień. Wyznaczono sąsiadów i zapisano kolejkę pełnego eksportu z czterema wierszami, w tym obowiązkowe Monki.
+- Następny krok: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Plan -Base cf3f7948273c8fe1b9c6708abffb904c77c5062d -Queue artifacts/codex-build12-delta2-s25/queue.csv -RunId build12-delta2 -Lanes 1`.
