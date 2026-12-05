@@ -3223,3 +3223,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md, sondę i dowody. Potwierdzono sumy SHA-256 77 plików i istnienie 42 celów odnośników. Odtworzono trzy luki. Kafle do odświeżenia po audycie: 0. Świeże kadry High i zachowanie produktów #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r54-s25/WYNIKI.md' -Encoding utf8` i zlecić B-498–B-500 według kryteriów w raporcie.
+
+## codex-b498-s25
+
+- Krok 1. Sprawdzono HANDOVER, raport rundy 54, plan #12 i ADR 0012. W bazie `3d47a2124` preflight sprawdza obecność ID, a importer używa go w ścieżkach High, Low i kolizji. Poprzednie raporty opisują lukę jako otwartą.
+- Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py -k chunk_id` na bazowej walidacji.
