@@ -5951,7 +5951,7 @@
     2
    ],
    "length_m": 50.3,
-   "max_grade": 0.0216,
+   "max_grade": 0.0214,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.5,
@@ -14678,7 +14678,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 1005565,
+  "footprint_nodes": 1005549,
   "fork_abreast": [
    {
     "beside": "c:w257355878:12962166397-2357583390",
@@ -15872,7 +15872,7 @@
      ]
     },
     {
-     "area_m2": 42.3,
+     "area_m2": 42.1,
      "built": true,
      "hatch": false,
      "note": "",
@@ -16115,7 +16115,7 @@
     }
    ],
    "islands": [],
-   "kerb_dropped_m": 1315.0,
+   "kerb_dropped_m": 1315.5,
    "kerb_tris_in_fill": 0,
    "paved": {
     "merge": {
@@ -16123,7 +16123,7 @@
      "count": 8
     },
     "sliver": {
-     "area_m2": 512.3,
+     "area_m2": 512.1,
      "count": 24
     }
    },
@@ -16456,6 +16456,18 @@
     "width_seam": 5.5
    },
    {
+    "axis_offset_m": 0.25,
+    "chain": "c:w222465092:2314345039-2314345008#0",
+    "end": "a",
+    "in_tile_m": 5.59,
+    "length_m": 11.19,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
     "chain": "c:w222579345:2315344544-2315344551",
     "end": "a",
     "in_tile_m": 25.0,
@@ -16512,6 +16524,18 @@
     "width_other": 8.5,
     "width_own": 8.0,
     "width_seam": 8.25
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w249732553:282520523-985248631",
+    "end": "a",
+    "in_tile_m": 25.0,
+    "length_m": 50.0,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 0.5,
+    "width_other": 7.0,
+    "width_own": 6.5,
+    "width_seam": 6.75
    },
    {
     "axis_offset_m": 0.5,
@@ -16586,11 +16610,71 @@
    },
    {
     "axis_offset_m": 0.25,
+    "chain": "c:w308701554:2217601456-2314345038",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 0.25,
+    "width_other": 6.5,
+    "width_own": 6.5,
+    "width_seam": 6.5
+   },
+   {
+    "axis_offset_m": 0.25,
     "chain": "c:w309094412:3144063329-3144063341",
     "end": "a",
     "in_tile_m": 3.51,
     "length_m": 7.02,
     "neighbour": "bialystok-knyszynska",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w38446067:486724317-2654421326",
+    "end": "b",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 0.25,
+    "width_other": 7.5,
+    "width_own": 7.5,
+    "width_seam": 7.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w38446067:486724317-2654421326",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 0.25,
+    "width_other": 7.5,
+    "width_own": 7.5,
+    "width_seam": 7.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w390095634:4315026695-3932483945#0",
+    "end": "a",
+    "in_tile_m": 7.95,
+    "length_m": 15.9,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w390095634:4315026695-3932483945#1",
+    "end": "a",
+    "in_tile_m": 7.95,
+    "length_m": 15.9,
+    "neighbour": "dw669-bacieczki",
     "step_m": 0.25,
     "width_other": 5.5,
     "width_own": 5.5,
@@ -16609,6 +16693,18 @@
     "width_seam": 6.5
    },
    {
+    "axis_offset_m": 0.229,
+    "chain": "c:w54512805:2274001592-2842839740",
+    "end": "a",
+    "in_tile_m": 11.44,
+    "length_m": 22.89,
+    "neighbour": "dw669-bacieczki",
+    "step_m": 0.229,
+    "width_other": 7.0,
+    "width_own": 7.0,
+    "width_seam": 7.0
+   },
+   {
     "axis_offset_m": 0.25,
     "chain": "c:w76084085:4152871151-4152871156",
     "end": "a",
@@ -16622,7 +16718,7 @@
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 7849,
+   "kerb_tris": 7848,
    "parts": 823,
    "side_tris": 975
   },
@@ -16641,7 +16737,7 @@
   },
   "verge_strips": {
    "chunks": 58,
-   "tris": 100950
+   "tris": 100976
   },
   "walled_ramps": [
    {

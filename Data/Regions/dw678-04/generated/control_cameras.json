@@ -78,6 +78,70 @@
    "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
    "size_m": 2048.0,
    "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    60.0,
+    133.23
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.0,
+    60.0,
+    133.43
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    -320.614,
+    138.464
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    991.948,
+    -341.027,
+    138.521
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    275.969,
+    -1023.0,
+    144.687
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    301.496,
+    -995.864,
+    144.168
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -373.045,
+    1023.0,
+    141.172
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -341.727,
+    1002.478,
+    141.088
+   ],
+   "type": "persp"
   }
  ],
  "frame": "local E,N,U (U absolute EVRF2007)",

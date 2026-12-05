@@ -132,7 +132,9 @@
    ],
    "length_m": 376.6,
    "max_grade": 0.031,
-   "overrides": [],
+   "overrides": [
+    "wygoda-wysockiego-north-median"
+   ],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -183,7 +185,9 @@
    ],
    "length_m": 143.9,
    "max_grade": 0.0072,
-   "overrides": [],
+   "overrides": [
+    "wygoda-wysockiego-north-median"
+   ],
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -9043,7 +9047,9 @@
    ],
    "length_m": 153.5,
    "max_grade": 0.0099,
-   "overrides": [],
+   "overrides": [
+    "wygoda-wysockiego-north-median"
+   ],
    "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -12125,7 +12131,9 @@
    ],
    "length_m": 70.6,
    "max_grade": 0.0591,
-   "overrides": [],
+   "overrides": [
+    "wygoda-czerwonego-kapturka-steep-seam"
+   ],
    "profile_rms_vs_nmt_m": 0.017,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -12148,7 +12156,9 @@
    ],
    "length_m": 25.7,
    "max_grade": 0.0173,
-   "overrides": [],
+   "overrides": [
+    "wygoda-czerwonego-kapturka-steep-seam"
+   ],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -12171,7 +12181,9 @@
    ],
    "length_m": 4.0,
    "max_grade": 0.0366,
-   "overrides": [],
+   "overrides": [
+    "wygoda-czerwonego-kapturka-steep-seam"
+   ],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -12194,7 +12206,9 @@
    ],
    "length_m": 52.2,
    "max_grade": 0.0606,
-   "overrides": [],
+   "overrides": [
+    "wygoda-czerwonego-kapturka-steep-seam"
+   ],
    "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -12217,7 +12231,9 @@
    ],
    "length_m": 159.8,
    "max_grade": 0.0619,
-   "overrides": [],
+   "overrides": [
+    "wygoda-czerwonego-kapturka-steep-seam"
+   ],
    "profile_rms_vs_nmt_m": 0.01,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -12240,7 +12256,9 @@
    ],
    "length_m": 57.9,
    "max_grade": 0.037,
-   "overrides": [],
+   "overrides": [
+    "wygoda-czerwonego-kapturka-steep-seam"
+   ],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -12263,7 +12281,9 @@
    ],
    "length_m": 52.7,
    "max_grade": 0.034,
-   "overrides": [],
+   "overrides": [
+    "wygoda-czerwonego-kapturka-steep-seam"
+   ],
    "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -14896,7 +14916,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 1419656,
+  "footprint_nodes": 1421114,
   "fork_abreast": [],
   "fork_shifts": [
    {
@@ -16408,7 +16428,28 @@
   "markings_overlap_removed_tris": 14,
   "median_fills": [],
   "nmt_nodes_replaced_under_decks": 0,
-  "overrides_applied": [],
+  "overrides_applied": [
+   {
+    "id": "wygoda-czerwonego-kapturka-steep-seam",
+    "targets": [
+     "w319619514:2177245834-2206439870",
+     "w319619514:322526716-322526719",
+     "w319619514:322526719-2177245834",
+     "w319619514:391997394-410541107",
+     "w319619514:410541105-391997394",
+     "w319619514:410541107-410541109",
+     "w319619514:410541109-322526716"
+    ]
+   },
+   {
+    "id": "wygoda-wysockiego-north-median",
+    "targets": [
+     "w1174569458:9706906600-2562640077",
+     "w264218019:2562640043-9706906596",
+     "w264218019:9706906596-10914307285"
+    ]
+   }
+  ],
   "overrides_stale": [],
   "paint_clear_tris": {},
   "paint_erased_in_zones_tris": 0,
@@ -16527,8 +16568,8 @@
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 4227,
-   "parts": 425,
+   "kerb_tris": 4229,
+   "parts": 426,
    "side_tris": 714
   },
   "signalised_junctions": 11,
@@ -16546,7 +16587,7 @@
   },
   "verge_strips": {
    "chunks": 57,
-   "tris": 130234
+   "tris": 129942
   },
   "walled_ramps": []
  }

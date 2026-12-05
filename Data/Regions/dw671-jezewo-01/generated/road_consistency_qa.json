@@ -15,7 +15,7 @@
    "lat": 53.1556468,
    "lon": 22.7513776,
    "n": 215.21,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     1452812977
    ],
@@ -35,7 +35,7 @@
    "lat": 53.1557043,
    "lon": 22.751683,
    "n": 222.66,
-   "on_route": false,
+   "on_route": true,
    "osm_ways": [
     1452812975
    ],
@@ -126,7 +126,9 @@
  ],
  "count": 6,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
- "on_route": {},
+ "on_route": {
+  "lane_blind_end": 2
+ },
  "params": {
   "dz_m": 0.8,
   "kerb_ring_m": 0.3,
@@ -139,14 +141,19 @@
  },
  "region": "dw671-jezewo-01",
  "route_band_m": 30.0,
- "route_segments_s_m": null,
+ "route_segments_s_m": [
+  [
+   0.0,
+   2124.0
+  ]
+ ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 95,
-  "kerb_tris": 24836,
+  "kerb_tris": 20863,
   "lane_samples": 29532,
   "lane_samples_beyond_tile": 49,
-  "marking_tris": 640,
-  "props_checked": 409
+  "marking_tris": 643,
+  "props_checked": 412
  }
 }

@@ -3022,3 +3022,21 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. PASS offline. Dystrybucja i cztery bramki GIS 407/407, audio 280/280 z ostrzeżeniem SciPy, perf 111/111. Obejrzano cztery PNG. Sprawdzono centralną kopię dowodów. Brak wskazań do odświeżenia kafli. Unity i player #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b474-s25` w worktree integracyjnym, następnie preflight obu etapów i kontrola Unity według `artifacts/codex-b474-s25/WYNIKI.md`.
+
+## codex-build12-integ-s25
+
+- Krok 1. Przeczytano reguły i ADR 0150, 0234, 0358. Plan build12-redo2 przypina e46d3f5cf; bazę integracji przesunięto do 8c6445751, potomka HEAD z main.
+- Następny krok: `git --no-optional-locks -C E:/kamion-wt/redo-build12-redo2-1 diff --name-status e46d3f5cf -- Data/Regions game/Assets/_Project/UI/Resources/CabDisplay/Nav`, następnie analogicznie dla torów 2–4.
+
+- Krok 2. Przejęto 596 plików z właściwych torów zgodnie z mapą 81 kafli. Historia main między bazą runnera i bazą integracji nie zawiera zmian w tych ścieżkach.
+- Następny krok: `Import-Csv artifacts/codex-build12-integ-s25/shared-assets.csv | Group-Object decision`.
+
+- Krok 3. Przejęto wspólną wygenerowaną bibliotekę C, lica znaków, teksturę plot_kit, wygenerowane zasoby punktów orientacyjnych i manifest PBR. Zweryfikowano, że merge 5bb84eff9 nie zmienia tych ścieżek względem pierwszego rodzica.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/export-region-catalog.py --check`.
+
+- Krok 4. Eksporter wskazał dziewięć różnic długości tras w katalogu. Zaktualizowano katalog z przejętych route_start.json. Największa różnica dotyczy dw669-starosielce (3254,08 → 2509,15 m). Kontrola katalogu i zakresy etapów 68/81 przeszły.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ-s25/check-krtg.py`.
+
+- Krok 5. Manifesty 15 714/15 714 SHA-256, KNAV i odtworzony KRTG po 81/81, 162 zgodne .meta. Obejrzano cztery plansze High przed/po w clear i overcast. Skopiowano do worktree 731 generowanych PNG PBR (ignorowanych przez Git).
+- Szybkie GIS: 312 zaliczonych, 1 pominięty. Cztery bramki budżetu: 73 zaliczone, 4 porażki w C, stretch_04 High 2 007 182 przy limicie 2 000 000. WYNIKI i dowody w centralnym artifacts/codex-build12-integ-s25.
+- Następny krok lidera po poprawieniu i odtworzeniu C: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

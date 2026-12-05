@@ -248,6 +248,22 @@
    "type": "persp"
   },
   {
+   "fov_deg": 8.0,
+   "id": "krywlany_runway_alt",
+   "look_at": [
+    -82.415,
+    -134.058,
+    155.941
+   ],
+   "note": "place camera: B-055, K64-059–062: alternative at the NE fence (K64 F1 scan, 0.39 deg maximum apparent runway depth). Heading follows the east section of runway. Lens and pitch WORKING_VALUE.",
+   "pos": [
+    -0.5,
+    -76.7,
+    157.687
+   ],
+   "type": "persp"
+  },
+  {
    "fov_deg": 40.0,
    "id": "krywlany_runway_paint",
    "look_at": [
@@ -264,18 +280,50 @@
    "type": "persp"
   },
   {
-   "fov_deg": 40.0,
+   "fov_deg": 53.94,
    "id": "kuronia2_front",
    "look_at": [
-    94.864,
-    299.918,
-    167.014
+    107.735,
+    317.027,
+    167.317
    ],
-   "note": "place camera: plant at Kuronia 2 from the pose of CC0 photo P11-005 (Commons GPS local 15.0 360.1, camera ~2.5 m per the manifest); heading 127 deg: the west corner of the plant (BDOT10k vertex 47.8 337.4) set 5 deg right of centre as in the frame (x 875/1500) by the r2 render (119 deg from the GPS bearing put it 13 deg right); compare with research/_incoming/mistral-p11-dojlidy-photos-v2/files/P11-005.jpg",
+   "note": "place camera: B-056: fit to P11-005 (Rakoon, Wikimedia Commons, CC0) using four roof points on the NW and SW facades and the foot of the west corner. Pose is a WORKING_VALUE proxy for the 16:9 photo.",
    "pos": [
-    15.0,
-    360.1,
-    161.773
+    16.12,
+    357.11,
+    160.167
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 36.0,
+   "id": "kuronia3_west",
+   "look_at": [
+    389.163,
+    514.081,
+    172.939
+   ],
+   "note": "place camera: B-043 QA pose (WORKING_VALUE) west of Kuronia 3, aimed at the midpoint of the west facade. Compare its openings against the same facade in the oblique CC0 P11-001 photo.",
+   "pos": [
+    291.0,
+    495.0,
+    157.1
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 42.0,
+   "id": "b042_zurawia_borsucza",
+   "look_at": [
+    431.677,
+    702.906,
+    149.341
+   ],
+   "note": "place camera: B-042 QA pose (WORKING_VALUE) on the approach to Zurawia/Borsucza, aimed at D-15 (OSM 3000011324) and its position relative to the carriageway.",
+   "pos": [
+    451.1,
+    604.81,
+    150.737
    ],
    "type": "persp"
   },
@@ -289,6 +337,70 @@
    "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
    "size_m": 2048.0,
    "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    173.594,
+    153.898
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -986.224,
+    170.03,
+    153.618
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    292.991,
+    151.064
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    986.559,
+    299.359,
+    151.291
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    656.994,
+    -1023.0,
+    159.058
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    639.721,
+    -990.153,
+    158.751
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -928.592,
+    1023.0,
+    146.987
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -960.607,
+    1003.53,
+    147.226
+   ],
+   "type": "persp"
   }
  ],
  "frame": "local E,N,U (U absolute EVRF2007)",

@@ -339,9 +339,9 @@
     1
    ],
    "length_m": 179.0,
-   "max_grade": 0.0118,
+   "max_grade": 0.0114,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.018,
+   "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
     4.75
@@ -363,19 +363,25 @@
    ],
    "length_m": 1214.2,
    "max_grade": 0.0184,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.015,
+   "overrides": [
+    "s8-xsec-w251431127",
+    "s8-xsec-w536432121",
+    "s8-xsec-w536432129"
+   ],
+   "profile_rms_vs_nmt_m": 0.021,
    "sidewalk_frac": 0.0,
    "width_m": [
-    9.5,
-    10.0
+    9.95,
+    10.45
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w251431127 (lane_edges, orthophoto)",
+    "authored_override:s8-xsec-w536432121 (lane_edges, orthophoto)",
+    "authored_override:s8-xsec-w536432129 (lane_edges, orthophoto)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.0,
+   "axis_smoothing_dev_max_m": 0.01,
    "bridge_m": 60.5,
    "grade_limit": 0.06,
    "highway": [
@@ -387,16 +393,22 @@
     3
    ],
    "length_m": 951.9,
-   "max_grade": 0.019,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.018,
+   "max_grade": 0.0183,
+   "overrides": [
+    "s8-xsec-w251431129",
+    "s8-xsec-w536417356",
+    "s8-xsec-w536432131"
+   ],
+   "profile_rms_vs_nmt_m": 0.026,
    "sidewalk_frac": 0.0,
    "width_m": [
-    9.5,
-    13.5
+    9.95,
+    14.2
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w251431129 (lane_edges, orthophoto)",
+    "authored_override:s8-xsec-w536417356 (lane_edges, orthophoto)",
+    "authored_override:s8-xsec-w536432131 (lane_edges, orthophoto)"
    ]
   },
   {
@@ -411,15 +423,17 @@
     3
    ],
    "length_m": 220.9,
-   "max_grade": 0.0119,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.01,
+   "max_grade": 0.0129,
+   "overrides": [
+    "s8-xsec-w251431129"
+   ],
+   "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
-    12.75
+    13.45
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w251431129 (lane_edges, orthophoto)"
    ]
   },
   {
@@ -565,7 +579,7 @@
  ],
  "junction_notes": {
   "j:n2315329178": [
-   "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
+   "corner 2-0: kerb chamfer 1:4 over 12.7 m (width step 3.18 m)"
   ],
   "j:n5196431492": [
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
@@ -606,7 +620,7 @@
     "chain": "c:w251431129:2315329178-5196536263",
     "confidence": "low",
     "note": "deck height interpolated between abutments; piers placed by rule (no data)",
-    "piers": 1,
+    "piers": 2,
     "span_m": 60.0
    }
   ],
@@ -629,24 +643,24 @@
   "crossings_skipped": [],
   "crossings_snapped": 2,
   "decals": {
-   "gullies": 398,
+   "gullies": 402,
    "oil": 3,
    "patches": 143,
    "seal_cracks": {
     "longitudinal": 100,
-    "transverse": 209,
-    "tris": 4432
+    "transverse": 210,
+    "tris": 4484
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 105098,
+  "footprint_nodes": 107311,
   "fork_abreast": [
    {
     "beside": "c:w251431129:2315329199-2315329178",
     "chain": "c:w222577658:2315329186-2315329178",
     "node": "n2315329178",
-    "overlap_max_m": 8.32,
-    "overlap_run_m": 80.0,
+    "overlap_max_m": 11.45,
+    "overlap_run_m": 135.0,
     "shift_max_m": 0.0,
     "side": "right"
    }
@@ -655,109 +669,72 @@
   "fork_tapers": [
    {
     "chain": "c:w251431129:2315329178-5196536263",
-    "from_hw": 6.75,
+    "from_hw": 7.1,
     "node": "n2315329178",
     "taper_m": 15.0,
-    "to_hw": 6.38
+    "to_hw": 6.72
    }
   ],
   "gore_p21": {
-   "area_m2": 135.2,
-   "built": 1,
+   "area_m2": 45.1,
+   "built": 2,
    "paint_erased_tris": 0,
-   "zones": 1
+   "zones": 2
   },
   "gores": {
    "gores": [
     {
-     "area_m2": 36.3,
+     "area_m2": 22.5,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      19.3,
-      1009.4
+      41.8,
+      1019.1
      ]
     },
     {
-     "area_m2": 34.7,
+     "area_m2": 15.6,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      9.2,
-      1005.7
+      30.1,
+      1014.9
      ]
     },
     {
-     "area_m2": 27.2,
+     "area_m2": 5.2,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -1.6,
-      1001.9
+      18.7,
+      1010.8
      ]
     },
     {
-     "area_m2": 19.7,
+     "area_m2": 1.7,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -12.4,
-      998.0
-     ]
-    },
-    {
-     "area_m2": 12.2,
-     "built": true,
-     "hatch": true,
-     "note": "",
-     "why": "express",
-     "xy": [
-      -23.0,
-      994.2
-     ]
-    },
-    {
-     "area_m2": 4.7,
-     "built": true,
-     "hatch": true,
-     "note": "",
-     "why": "express",
-     "xy": [
-      -33.0,
-      990.6
-     ]
-    },
-    {
-     "area_m2": 2.4,
-     "built": true,
-     "hatch": false,
-     "note": "",
-     "why": "sliver",
-     "xy": [
-      -308.7,
-      886.7
+      -117.6,
+      956.0
      ]
     }
    ],
    "islands": [],
-   "kerb_dropped_m": 144.5,
+   "kerb_dropped_m": 82.0,
    "kerb_tris_in_fill": 0,
    "paved": {
     "express": {
-     "area_m2": 134.8,
-     "count": 6
-    },
-    "sliver": {
-     "area_m2": 2.4,
-     "count": 1
+     "area_m2": 45.0,
+     "count": 4
     }
    },
    "rejected": [],
@@ -790,10 +767,48 @@
    "P-7b edge line": 16,
    "P-8 skipped (lanes continue)": 2
   },
-  "markings_overlap_removed_tris": 0,
+  "markings_overlap_removed_tris": 257,
   "median_fills": [],
-  "nmt_nodes_replaced_under_decks": 1667,
-  "overrides_applied": [],
+  "nmt_nodes_replaced_under_decks": 1804,
+  "overrides_applied": [
+   {
+    "id": "s8-xsec-w251431127",
+    "targets": [
+     "w251431127:5196536262-4165411690"
+    ]
+   },
+   {
+    "id": "s8-xsec-w251431129",
+    "targets": [
+     "w251431129:2315329178-5196536263",
+     "w251431129:2315329199-2315329178"
+    ]
+   },
+   {
+    "id": "s8-xsec-w536417356",
+    "targets": [
+     "w536417356:5196431483-131602803"
+    ]
+   },
+   {
+    "id": "s8-xsec-w536432121",
+    "targets": [
+     "w536432121:5196536226-5196536261"
+    ]
+   },
+   {
+    "id": "s8-xsec-w536432129",
+    "targets": [
+     "w536432129:5196536261-5196536262"
+    ]
+   },
+   {
+    "id": "s8-xsec-w536432131",
+    "targets": [
+     "w536432131:5196536263-5196431483"
+    ]
+   }
+  ],
   "overrides_stale": [],
   "paint_clear_tris": {},
   "paint_erased_in_zones_tris": 0,
@@ -817,49 +832,51 @@
     "width_seam": 5.75
    },
    {
-    "axis_offset_m": 0.25,
+    "axis_offset_m": 0.227,
     "chain": "c:w251431127:5196536262-4165411690",
+    "d94_shared_clearance": true,
     "end": "b",
-    "in_tile_m": 25.0,
-    "length_m": 50.0,
+    "in_tile_m": 11.35,
+    "length_m": 22.7,
     "neighbour": "s8-11",
-    "step_m": 0.5,
-    "width_other": 10.0,
-    "width_own": 9.5,
-    "width_seam": 9.75
+    "step_m": 0.227,
+    "width_other": 10.404,
+    "width_own": 9.95,
+    "width_seam": 9.95
    },
    {
     "axis_offset_m": 0.25,
     "chain": "c:w251431127:5196536262-4165411690",
+    "d94_shared_clearance": true,
     "end": "a",
-    "in_tile_m": 25.0,
-    "length_m": 50.0,
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
     "neighbour": "s8-09",
-    "step_m": 0.5,
-    "width_other": 9.5,
-    "width_own": 10.0,
-    "width_seam": 9.75
+    "step_m": 0.25,
+    "width_other": 9.95,
+    "width_own": 10.45,
+    "width_seam": 9.95
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 990,
-   "parts": 44,
-   "side_tris": 64
+   "kerb_tris": 712,
+   "parts": 40,
+   "side_tris": 52
   },
   "signalised_junctions": 0,
   "through_lines": {
    "crossing_pairs_skipped": 0,
    "junctions": 2,
    "lines": {
-    "P-7b": 1,
+    "P-7b": 3,
     "lane": 4
    },
    "pairs": 9,
-   "unmatched": 2
+   "unmatched": 0
   },
   "verge_strips": {
    "chunks": 26,
-   "tris": 13082
+   "tris": 12664
   },
   "walled_ramps": []
  }

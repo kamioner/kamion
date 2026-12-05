@@ -2579,7 +2579,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.07,
+   "axis_smoothing_dev_max_m": 0.09,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
@@ -2590,15 +2590,17 @@
     1
    ],
    "length_m": 26.8,
-   "max_grade": 0.0124,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.01,
+   "max_grade": 0.0121,
+   "overrides": [
+    "ec-west-carriageway-ortho"
+   ],
+   "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    5.25
+    7.5
    ],
    "width_src": [
-    "bdot10k (clamped 3.50-5.50)"
+    "authored_override:ec-west-carriageway-ortho (profile)"
    ]
   },
   {
@@ -2625,26 +2627,28 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.01,
+   "axis_smoothing_dev_max_m": 0.05,
    "bridge_m": 0.0,
    "grade_limit": 0.11,
    "highway": [
     "tertiary"
    ],
-   "id": "c:w177903962:1883463877-1883043012",
+   "id": "c:w177903962:1883043012-1882953792",
    "lanes": [
     2
    ],
-   "length_m": 19.4,
-   "max_grade": 0.0126,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.007,
+   "length_m": 26.3,
+   "max_grade": 0.0172,
+   "overrides": [
+    "ec-east-carriageway-ortho"
+   ],
+   "profile_rms_vs_nmt_m": 0.008,
    "sidewalk_frac": 0.0,
    "width_m": [
-    6.5
+    8.65
    ],
    "width_src": [
-    "PTB2022 §17 ust.1 standard"
+    "authored_override:ec-east-carriageway-ortho (profile)"
    ]
   },
   {
@@ -6686,29 +6690,6 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.0,
-   "bridge_m": 0.0,
-   "grade_limit": 0.12,
-   "highway": [
-    "service"
-   ],
-   "id": "c:w350559286:1883043017-1883043012",
-   "lanes": [
-    1
-   ],
-   "length_m": 9.0,
-   "max_grade": 0.0208,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.017,
-   "sidewalk_frac": 0.0,
-   "width_m": [
-    4.25
-   ],
-   "width_src": [
-    "bdot10k (clamped 3.50-5.50)"
-   ]
-  },
-  {
    "axis_smoothing_dev_max_m": 0.77,
    "bridge_m": 0.0,
    "grade_limit": 0.12,
@@ -10580,14 +10561,8 @@
    "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)",
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
   ],
-  "j:n1882953792": [
-   "corner 0-1: no fillet fits (alpha 90 deg) -> sharp"
-  ],
   "j:n1882954015": [
    "corner 3-0: kerb chamfer 1:4 over 12.8 m (width step 3.21 m)"
-  ],
-  "j:n1883043017": [
-   "corner 3-4: kerb chamfer 1:4 over -8.0 m (width step 1.92 m)"
   ],
   "j:n1883483212": [
    "corner 0-1: no fillet fits (alpha 137 deg) -> sharp",
@@ -10892,6 +10867,34 @@
     "kind": "painted_arrow",
     "tris": 31,
     "tris_off_carriageway": 8
+   },
+   {
+    "built": true,
+    "id": "putry-ring-s-stop",
+    "len_m": 10.9,
+    "line": "P-14",
+    "tris": 40
+   },
+   {
+    "built": true,
+    "id": "putry-ring-s-p8-left",
+    "kind": "painted_arrow",
+    "tris": 22,
+    "tris_off_carriageway": 0
+   },
+   {
+    "built": true,
+    "id": "putry-ring-s-p8-middle",
+    "kind": "painted_arrow",
+    "tris": 40,
+    "tris_off_carriageway": 0
+   },
+   {
+    "built": true,
+    "id": "putry-ring-s-p8-right",
+    "kind": "painted_arrow",
+    "tris": 23,
+    "tris_off_carriageway": 0
    }
   ],
   "axis_smoothing_deviation_m": {
@@ -10936,7 +10939,7 @@
     "span_m": 11.5
    }
   ],
-  "chains": 451,
+  "chains": 450,
   "clearance_by_class_m": {
    "A": 5.0,
    "D": 4.5,
@@ -10964,6 +10967,10 @@
    3021817550,
    3021817549,
    1883043010,
+   3563106549,
+   1882953782,
+   3563106547,
+   1882953779,
    1883483225,
    1882953780,
    2441701386,
@@ -11006,19 +11013,19 @@
    2641555452
   ],
   "crossings_merged": 0,
-  "crossings_p11": 24,
+  "crossings_p11": 25,
   "crossings_skipped": [
    3954799590
   ],
-  "crossings_snapped": 86,
+  "crossings_snapped": 88,
   "decals": {
-   "gullies": 786,
-   "oil": 283,
-   "patches": 571,
+   "gullies": 787,
+   "oil": 282,
+   "patches": 567,
    "seal_cracks": {
     "longitudinal": 341,
-    "transverse": 702,
-    "tris": 15614
+    "transverse": 704,
+    "tris": 15492
    }
   },
   "emergency_signal_junctions": [
@@ -11026,7 +11033,7 @@
    "j:n1847044938",
    "j:n2840742308"
   ],
-  "footprint_nodes": 582085,
+  "footprint_nodes": 582276,
   "fork_abreast": [
    {
     "alongside_run_m": 125.5,
@@ -11452,10 +11459,17 @@
    },
    {
     "chain": "c:w177903962:1883043012-1882953792",
-    "from_hw": 3.75,
+    "from_hw": 3.69,
     "node": "n1883043012",
     "taper_m": 15.0,
     "to_hw": 3.25
+   },
+   {
+    "chain": "c:w177903961:1882953821-1883043017",
+    "from_hw": 3.64,
+    "node": "n1883043017",
+    "taper_m": 15.4,
+    "to_hw": 2.87
    },
    {
     "chain": "c:w177948309:1883101800-1883101801",
@@ -11784,6 +11798,17 @@
      ]
     },
     {
+     "area_m2": 39.1,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "override:ec-refuge-roadbed",
+     "xy": [
+      538.6,
+      -744.1
+     ]
+    },
+    {
      "area_m2": 90.8,
      "built": true,
      "hatch": false,
@@ -11913,17 +11938,6 @@
      "xy": [
       305.5,
       -591.9
-     ]
-    },
-    {
-     "area_m2": 7.6,
-     "built": true,
-     "hatch": false,
-     "note": "",
-     "why": "sliver",
-     "xy": [
-      530.4,
-      -764.4
      ]
     },
     {
@@ -12111,9 +12125,18 @@
      "id": "putry-ring-s-nose-island",
      "note": "z 134.40",
      "surface": "sidewalk_paving"
+    },
+    {
+     "area_m2": 59.5,
+     "asphalt_tris_cut": 175,
+     "built": true,
+     "id": "ec-refuge",
+     "kerb_drop_m": 0.02,
+     "note": "z 139.30",
+     "surface": "sidewalk_paving_red"
     }
    ],
-   "kerb_dropped_m": 712.0,
+   "kerb_dropped_m": 725.5,
    "kerb_tris_in_fill": 0,
    "paved": {
     "merge": {
@@ -12121,12 +12144,12 @@
      "count": 5
     },
     "override": {
-     "area_m2": 362.7,
-     "count": 7
+     "area_m2": 401.8,
+     "count": 8
     },
     "sliver": {
-     "area_m2": 130.9,
-     "count": 19
+     "area_m2": 123.3,
+     "count": 18
     }
    },
    "rejected": [
@@ -12271,9 +12294,9 @@
   },
   "grade_over_limit": [],
   "junction_patches": {
-   "delaunay": 27,
+   "delaunay": 28,
    "polar": 175,
-   "repaired": 20
+   "repaired": 19
   },
   "junctions": 222,
   "junctions_earclip": [],
@@ -12283,7 +12306,6 @@
    "j:n1847263301",
    "j:n1847317043",
    "j:n1852129066",
-   "j:n1882953792",
    "j:n1883101800",
    "j:n2229796240",
    "j:n2466608885",
@@ -12308,11 +12330,11 @@
   "markings": {
    "P-1 centre line": 4,
    "P-1 lane line": 167,
-   "P-10 crossing": 61,
-   "P-10 crossing in junction": 38,
-   "P-11 cycle crossing": 24,
-   "P-11 cycle crossing in junction": 18,
-   "P-11 red surfacing": 13,
+   "P-10 crossing": 62,
+   "P-10 crossing in junction": 40,
+   "P-11 cycle crossing": 25,
+   "P-11 cycle crossing in junction": 20,
+   "P-11 red surfacing": 14,
    "P-13": 15,
    "P-14": 22,
    "P-7b edge line": 157,
@@ -12571,6 +12593,18 @@
     ]
    },
    {
+    "id": "ec-west-carriageway-ortho",
+    "targets": [
+     "w177903961:1882953821-1883043017"
+    ]
+   },
+   {
+    "id": "ec-east-carriageway-ortho",
+    "targets": [
+     "w177903962:1883043012-1882953792"
+    ]
+   },
+   {
     "id": "kwadrat-exit-carriageway-width",
     "targets": [
      "w194536287:1882887381-1882954023"
@@ -12641,6 +12675,12 @@
     ]
    },
    {
+    "id": "ec-refuge-roadbed",
+    "targets": [
+     "gap@537,-746"
+    ]
+   },
+   {
     "id": "biezenstwa-n-slip-nose",
     "targets": [
      "island"
@@ -12690,6 +12730,12 @@
    },
    {
     "id": "putry-ring-s-nose-island",
+    "targets": [
+     "island"
+    ]
+   },
+   {
+    "id": "ec-refuge",
     "targets": [
      "island"
     ]
@@ -12779,6 +12825,12 @@
     ]
    },
    {
+    "id": "ec-east-cycle-crossing-clear",
+    "targets": [
+     "clear@541,-753"
+    ]
+   },
+   {
     "id": "s1440-merge-p21-ramp",
     "targets": [
      "zone@-381,-145"
@@ -12847,7 +12899,7 @@
    {
     "id": "s1440-diverge-p21-band",
     "targets": [
-     "zone@-363,-120"
+     "zone@-364,-119"
     ]
    },
    {
@@ -13049,6 +13101,30 @@
     ]
    },
    {
+    "id": "putry-ring-s-stop",
+    "targets": [
+     "line@-542,37"
+    ]
+   },
+   {
+    "id": "putry-ring-s-p8-left",
+    "targets": [
+     "painted_arrow"
+    ]
+   },
+   {
+    "id": "putry-ring-s-p8-middle",
+    "targets": [
+     "painted_arrow"
+    ]
+   },
+   {
+    "id": "putry-ring-s-p8-right",
+    "targets": [
+     "painted_arrow"
+    ]
+   },
+   {
     "id": "dk8-e-split-barrier",
     "targets": [
      "guardrail@-797,55"
@@ -13118,13 +13194,14 @@
    "andersa-bay-west-orphan-paint-4": 8,
    "dk8-e-split-clear-diagonal": 35,
    "dk8-e-split-main-lane-clear": 6,
+   "ec-east-cycle-crossing-clear": 11,
    "n100-se-arrows-clear": 5,
    "n100-se-arrows-clear-2": 5,
    "n100-se-arrows-clear-3": 5,
    "n100-se-arrows-clear-4": 5,
    "n10015785253-edge-line-clear": 63
   },
-  "paint_erased_in_zones_tris": 146,
+  "paint_erased_in_zones_tris": 171,
   "painted_zones": [
    {
     "area_m2": 159.3,
@@ -13294,17 +13371,17 @@
     "fields_deg": [
      [
       35.0,
-      11
+      26
      ]
     ],
     "id": "dk8-ramp-split-p21-side",
-    "max_lift_m": 0.0004,
+    "max_lift_m": 0.0002,
     "mode": "absolute",
-    "stripe_cover": 0.252,
-    "stripes": 11,
-    "stripes_built": 10,
-    "tris": 389,
-    "tris_off_carriageway": 147,
+    "stripe_cover": 0.288,
+    "stripes": 26,
+    "stripes_built": 25,
+    "tris": 615,
+    "tris_off_carriageway": 171,
     "xy": [
      -766.0,
      78.3
@@ -13377,25 +13454,25 @@
     ]
    },
    {
-    "area_m2": 120.2,
+    "area_m2": 116.9,
     "built": true,
     "fields_deg": [
      [
       -71.36,
-      47
+      46
      ]
     ],
     "id": "s1440-diverge-p21-band",
-    "max_lift_m": 0.006,
+    "max_lift_m": 0.0059,
     "mode": "axis",
-    "stripe_cover": 0.434,
-    "stripes": 47,
-    "stripes_built": 47,
-    "tris": 1299,
-    "tris_off_carriageway": 89,
+    "stripe_cover": 0.433,
+    "stripes": 46,
+    "stripes_built": 46,
+    "tris": 1257,
+    "tris_off_carriageway": 91,
     "xy": [
-     -363.3,
-     -119.7
+     -363.8,
+     -119.3
     ]
    },
    {
@@ -13503,25 +13580,25 @@
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 4794,
-   "parts": 644,
-   "side_tris": 676
+   "kerb_tris": 4795,
+   "parts": 635,
+   "side_tris": 669
   },
   "signalised_junctions": 10,
   "through_lines": {
-   "crossing_pairs_skipped": 84,
-   "junctions": 61,
+   "crossing_pairs_skipped": 83,
+   "junctions": 60,
    "lines": {
     "P-7a": 9,
     "P-7b": 26,
-    "lane": 104
+    "lane": 103
    },
-   "pairs": 250,
-   "unmatched": 57
+   "pairs": 248,
+   "unmatched": 58
   },
   "verge_strips": {
    "chunks": 37,
-   "tris": 69640
+   "tris": 69601
   },
   "walled_ramps": [
    {

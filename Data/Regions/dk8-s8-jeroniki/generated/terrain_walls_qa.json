@@ -1,47 +1,13 @@
 {
- "by_source": {
-  "skirt:verge_grass": 6,
-  "steep_grass:verge_grass": 1
+ "by_source": {},
+ "count": 0,
+ "cycle_retaining": {
+  "faces": 43,
+  "max_face_dz_m": 0.545
  },
- "count": 7,
- "max_m": 0.432,
- "p99_m": 0.426,
- "skirt_area": [
-  {
-   "e": 806.1,
-   "exposed_m2": 0.931,
-   "mat": "verge_grass",
-   "max_h": 0.332,
-   "n": 745.9,
-   "points": 2,
-   "run_m": 11.999,
-   "src": "osm:way/496461236:0:ddr#2:edge_batter",
-   "visible": true
-  },
-  {
-   "e": 171.0,
-   "exposed_m2": 0.79,
-   "mat": "verge_grass",
-   "max_h": 0.328,
-   "n": 892.0,
-   "points": 3,
-   "run_m": 11.825,
-   "src": "osm:way/496461236:0:ddr#7:edge_batter",
-   "visible": true
-  },
-  {
-   "e": 218.1,
-   "exposed_m2": 0.425,
-   "mat": "verge_grass",
-   "max_h": 0.247,
-   "n": 880.6,
-   "points": 1,
-   "run_m": 6.081,
-   "src": "osm:way/496461236:0:ddr#6:edge_batter",
-   "visible": true
-  }
- ],
- "sliver_m2": 0.02,
+ "max_m": 0.0,
+ "p99_m": 0.0,
+ "skirt_area": [],
  "thin_steep_faces_skipped": 47,
  "thresh_m": 0.15,
  "verge_strips": {
@@ -55,62 +21,5 @@
    866.8
   ]
  },
- "worst": [
-  {
-   "e": 995.9,
-   "h": 0.432,
-   "kind": "steep_grass",
-   "mat": "verge_grass",
-   "n": 742.5,
-   "src": "osm:way/496461236:0:ddr#0:edge_batter"
-  },
-  {
-   "e": 808.0,
-   "h": 0.332,
-   "kind": "skirt",
-   "mat": "verge_grass",
-   "n": 745.5,
-   "src": "osm:way/496461236:0:ddr#2:edge_batter"
-  },
-  {
-   "e": 172.9,
-   "h": 0.328,
-   "kind": "skirt",
-   "mat": "verge_grass",
-   "n": 891.5,
-   "src": "osm:way/496461236:0:ddr#7:edge_batter"
-  },
-  {
-   "e": 806.1,
-   "h": 0.299,
-   "kind": "skirt",
-   "mat": "verge_grass",
-   "n": 745.9,
-   "src": "osm:way/496461236:0:ddr#2:edge_batter"
-  },
-  {
-   "e": 205.1,
-   "h": 0.253,
-   "kind": "skirt",
-   "mat": "verge_grass",
-   "n": 883.7,
-   "src": "osm:way/496461236:0:ddr#7:edge_batter"
-  },
-  {
-   "e": 218.1,
-   "h": 0.247,
-   "kind": "skirt",
-   "mat": "verge_grass",
-   "n": 880.6,
-   "src": "osm:way/496461236:0:ddr#6:edge_batter"
-  },
-  {
-   "e": 171.0,
-   "h": 0.219,
-   "kind": "skirt",
-   "mat": "verge_grass",
-   "n": 892.0,
-   "src": "osm:way/496461236:0:ddr#7:edge_batter"
-  }
- ]
+ "worst": []
 }

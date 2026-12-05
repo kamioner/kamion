@@ -1230,38 +1230,39 @@
   "osm_drivable_ways_in_tile": 553
  },
  "inputs_sha256": {
-  "overrides.yaml": "337dcd5df1c5353d8da0a02d4d4057f700c425b45b5ef91c1581cbffcf061e7c",
+  "overrides.yaml": "1e4619ee5bb3543438ab75a12318f734c1e55127923eb6b4f140095b0fea2b2c",
   "roads.graph.json": "0d37d43aefef84c2301309e746a40951cb000bccab0aaac9367bfcaa36ddad1f",
-  "route_start.json": "02d8f65178aaed2949e60436f0f8ed7690415ac5b8c6239b58efe3e20467cf7f",
+  "route_start.json": "ed72f24c73f105a6f726ff8b462829a8f9e63f816953b607a4609f3c81d06a90",
   "tools/worldgen/roads/__init__.py": "0c26fa3038394a956286b47576ce1d6a0725f8dc0a2e7682901a055d264a6e40",
   "tools/worldgen/roads/aprons.py": "c56504b4c5d673419f802d357511e1495a3292027811e4b27cb72c4a3a813f03",
-  "tools/worldgen/roads/authored_paint.py": "cfa394a6e9c34275a8e07176ac76336a035d50acd959c11a530b55ab1508451e",
+  "tools/worldgen/roads/authored_paint.py": "fa008bdc4e575f7c7017ce1f33bea3f54a183d0c53a6f11ee78b02a8abb7e708",
   "tools/worldgen/roads/barrier_audit.py": "786d6dfd30de7dd51f60c793136839d43fcd9d214e103f392d613b68f1b18103",
-  "tools/worldgen/roads/build_world.py": "f33af371d763a6b03abf0f257f4e7b86095093ff4cc18d949970d50b69767420",
+  "tools/worldgen/roads/build_world.py": "73b61fbb9ac634c134eac6c4a72545083c79b0c1400b0ecc8c6cc52ffc8c6459",
   "tools/worldgen/roads/carriageway_split.py": "c79e82ddcf05d4363e231b4546f25dc37ada97e8d9cfe2f3974a91f2fe1b603d",
   "tools/worldgen/roads/closures.py": "96fdbd2a3556d2bfc031a32107925f93efca27e94adfe15f8effbb5215d52617",
   "tools/worldgen/roads/compact_roundabout.py": "b57e8ea73574bb272763ae5c4e7584118e6326fb0035beda7e4656aae4bf15ac",
-  "tools/worldgen/roads/consistency.py": "5e7a95e1de498898b7c03fcc26a74dc74a735fb78ae2ff1bc6ab3724c2639424",
+  "tools/worldgen/roads/consistency.py": "ace457c2705df32721dc5d6591b45f1fe391a0f9f294ecbc2f77035ca4337f65",
   "tools/worldgen/roads/context.py": "90f3a943cc21d0be5c46f4346c01c02dfa52ef7abb3d850c0fbe20f31fe37aa2",
+  "tools/worldgen/roads/control_camera_clearance.py": "4e433f3ca951dcb06e4d30d3c4bb00aa7b2fb2fbd2f62069cae2128605749bc8",
   "tools/worldgen/roads/decals.py": "255861e53b5610ac13caa94de30d0011d24d608ce96e48052f1ed0075c266644",
   "tools/worldgen/roads/geom.py": "8f9f732d90273b92cf23f00f65c6a2c7eed6d1f9a0b3cc211679a908f2788e21",
-  "tools/worldgen/roads/gores.py": "1ccf6b59bbedef843e9237e56985b660e326e6056d1c70c53a0972c2bd273b1b",
+  "tools/worldgen/roads/gores.py": "77ad230ce2454026bf4e51e6b36875e269781f5cc8508d7aaeb73155b57a3392",
   "tools/worldgen/roads/junctions.py": "1dfa6f56d1d9ed801aa6c71cca9f3f1ed9deb9ebacfaa192a94c9b4e6c1efa93",
-  "tools/worldgen/roads/markings.py": "083509083cfa2a6375a52057e860decfd31973bcf6b1663058c6678b6a02ebc5",
-  "tools/worldgen/roads/meshing.py": "1872a32b2911a058d045b1039b27852db59f40ae7e5298832be6c31e501724a1",
-  "tools/worldgen/roads/network.py": "5f66541295b54c27c2cabd95b9722120c5d05c97b8d368009547ec81fba3df43",
-  "tools/worldgen/roads/p21_hatch.py": "f6d6fedc2efd1ae6bb8acb390ac44e8a50ccff02b6c6b7dba5d30029d2e2bddb",
-  "tools/worldgen/roads/pipeline.py": "cb56af456115111e75dbc5ab446b5bf01082e674daac2aca34759084f5b183e5",
+  "tools/worldgen/roads/markings.py": "a26032db708c341a54f32d80248a77f2a9cbecfcfe3bda257cc327b238e184a9",
+  "tools/worldgen/roads/meshing.py": "bbc1b49b9e20286ae6f49624305013069e9cf2338c5fd48a3e71aaef3915d18b",
+  "tools/worldgen/roads/network.py": "a8ac5777781765df38165db89c9d830cfd2103bf7d0cd8289421d87cb266b3f9",
+  "tools/worldgen/roads/p21_hatch.py": "7d9d20ab5a741a3340ff431933c9d2815898c2fd68bf15c063f301323c7473d9",
+  "tools/worldgen/roads/pipeline.py": "daf89daf11b1de366f063e8ec4cb13bd24b7de5f10f4174acdf205cb02cb65b5",
   "tools/worldgen/roads/profile.py": "a4b2ab8d5eeb3eb902300e332b5d4e4b087a6d2557cef450032530da675ba3a4",
   "tools/worldgen/roads/qa_ortho.py": "6e32d52950954922afceae3ee2f0aa379b8d42467c2d294b7e951750d39f3e6b",
   "tools/worldgen/roads/route.py": "e8bb7cd40bd2bf4dfef526aff16bafda35e2b8e68d64f2a8fb576818a453c5b4",
   "tools/worldgen/roads/route_km.py": "4e961cd1608d6265c3fd27edd2690830628bffec0ec8f65bec44659b06143086",
   "tools/worldgen/roads/seam_p2a.py": "56835afa4136a1648aa3a9bb69d8bb0381d5951c4a7922c146de313ab5162c4f",
-  "tools/worldgen/roads/seam_taper.py": "6769c5ee4c0714e6340f260e513a3adf16b3333df0d4df322a4cda58173574f3",
-  "tools/worldgen/roads/standards.py": "7e96014b4ac7394ed39b0b024a2b346341f27726bc4832a8be467af9d721959a",
-  "tools/worldgen/roads/surface_safety.py": "ed19eb1906d570696095317d80c83fe7ed947fe998a3b786827fd69435975adf",
+  "tools/worldgen/roads/seam_taper.py": "71e92bffe8f377f12aebd69b022f8f2ac01a0fef8b89c65be5a164a4bfdb5af2",
+  "tools/worldgen/roads/standards.py": "4095178648eb05852643d538fa60696c7c03375c2ff87468fc03bd6db1be0281",
+  "tools/worldgen/roads/surface_safety.py": "d39f7e8692575193f6571a88e0634bffd9f753b7c60ee2ed30da20b4f71fb851",
   "tools/worldgen/roads/swept_path.py": "0112cbd81b02fd3c5930d385e6ba918b607011d4f6dd5f7a80809c0d62ae2d05",
-  "tools/worldgen/roads/through_lines.py": "7edea57ac1f11f77157d3e8ed163c4c7d5da15491b440f9eb2c59afd5b33bd98",
+  "tools/worldgen/roads/through_lines.py": "4ed4a1deff66ecac4bea02a3a737369da10ec7b975957d3004e45b83bb5acc61",
   "tools/worldgen/roads/tunnels.py": "fb69183f1b4224dbd805e441ef965d680c078cc7be1b1448718fe49dedc5c41c",
   "tools/worldgen/roads/xsec.py": "df88d8f332b8ec24ab2645c7039f3a55832c2e844056637a08b45b648dee7805"
  },
@@ -5368,7 +5369,7 @@
    "name": "Brama Kwadrat Park (start)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/01_gate.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/01_gate.jpg",
    "stop_lines": []
   },
   {
@@ -5545,80 +5546,80 @@
     }
    ],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/02_s230_approach.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/02_s230_approach.jpg",
    "stop_lines": []
   },
   {
    "area_diffs_top": [
     {
-     "area_m2": 266.5,
+     "area_m2": 268.1,
      "kind": "ortho_only",
      "xy": [
-      624.91,
-      -723.828
+      624.955,
+      -723.862
      ]
     },
     {
-     "area_m2": 244.8,
+     "area_m2": 248.5,
      "kind": "ortho_only",
      "xy": [
-      503.234,
-      -661.194
+      503.472,
+      -661.279
      ]
     },
     {
-     "area_m2": 171.0,
+     "area_m2": 170.9,
      "kind": "ortho_only",
      "xy": [
-      590.192,
-      -693.318
+      590.203,
+      -693.296
      ]
     },
     {
-     "area_m2": 165.2,
+     "area_m2": 167.1,
      "kind": "ortho_only",
      "xy": [
-      468.5,
-      -632.933
+      468.36,
+      -632.864
      ]
     },
     {
-     "area_m2": 143.8,
+     "area_m2": 142.5,
      "kind": "gen_only",
      "xy": [
-      640.895,
-      -780.937
+      641.021,
+      -780.999
      ]
     },
     {
-     "area_m2": 135.1,
+     "area_m2": 135.8,
      "kind": "ortho_only",
      "xy": [
-      660.7,
-      -804.427
+      660.714,
+      -804.446
      ]
     },
     {
-     "area_m2": 131.0,
+     "area_m2": 134.5,
      "kind": "ortho_only",
      "xy": [
-      585.243,
-      -764.4
+      584.722,
+      -764.147
      ]
     },
     {
      "area_m2": 128.8,
      "kind": "ortho_only",
      "xy": [
-      551.323,
-      -626.451
+      551.319,
+      -626.452
      ]
     },
     {
      "area_m2": 90.7,
      "kind": "ortho_only",
      "xy": [
-      590.337,
+      590.336,
       -798.436
      ]
     },
@@ -5627,7 +5628,7 @@
      "kind": "ortho_only",
      "xy": [
       547.806,
-      -729.068
+      -729.067
      ]
     },
     {
@@ -5639,11 +5640,11 @@
      ]
     },
     {
-     "area_m2": 81.3,
-     "kind": "gen_only",
+     "area_m2": 83.7,
+     "kind": "ortho_only",
      "xy": [
-      544.145,
-      -695.694
+      506.715,
+      -784.226
      ]
     }
    ],
@@ -5681,7 +5682,7 @@
      "area_m2": 1016.6,
      "half_width_m": 6.21,
      "ortho_green_frac": 0.195,
-     "ortho_road_frac": 0.447,
+     "ortho_road_frac": 0.451,
      "route_dist_m": 11.7,
      "verdict": "partial",
      "xy": [
@@ -5705,7 +5706,7 @@
      "area_m2": 555.6,
      "half_width_m": 2.59,
      "ortho_green_frac": 0.308,
-     "ortho_road_frac": 0.112,
+     "ortho_road_frac": 0.113,
      "route_dist_m": 4.4,
      "verdict": "present",
      "xy": [
@@ -5741,7 +5742,7 @@
      "area_m2": 386.2,
      "half_width_m": 1.84,
      "ortho_green_frac": 0.258,
-     "ortho_road_frac": 0.205,
+     "ortho_road_frac": 0.214,
      "route_dist_m": 17.5,
      "verdict": "present",
      "xy": [
@@ -5789,7 +5790,7 @@
      "area_m2": 121.1,
      "half_width_m": 1.79,
      "ortho_green_frac": 0.0,
-     "ortho_road_frac": 0.125,
+     "ortho_road_frac": 0.135,
      "route_dist_m": 23.8,
      "verdict": "present",
      "xy": [
@@ -5801,7 +5802,7 @@
      "area_m2": 619.7,
      "half_width_m": 6.4,
      "ortho_green_frac": 0.516,
-     "ortho_road_frac": 0.325,
+     "ortho_road_frac": 0.331,
      "route_dist_m": 96.1,
      "verdict": "partial",
      "xy": [
@@ -5830,14 +5831,14 @@
      "verdict": "absent_on_ortho",
      "xy": [
       547.843,
-      -729.041
+      -729.042
      ]
     },
     {
      "area_m2": 353.9,
      "half_width_m": 1.75,
      "ortho_green_frac": 0.247,
-     "ortho_road_frac": 0.079,
+     "ortho_road_frac": 0.085,
      "route_dist_m": 88.7,
      "verdict": "present",
      "xy": [
@@ -5846,15 +5847,15 @@
      ]
     },
     {
-     "area_m2": 134.7,
-     "half_width_m": 3.71,
+     "area_m2": 58.8,
+     "half_width_m": 2.38,
      "ortho_green_frac": 0.0,
-     "ortho_road_frac": 0.71,
-     "route_dist_m": 56.7,
+     "ortho_road_frac": 0.632,
+     "route_dist_m": 55.5,
      "verdict": "absent_on_ortho",
      "xy": [
-      537.652,
-      -748.644
+      537.295,
+      -747.247
      ]
     },
     {
@@ -5870,10 +5871,22 @@
      ]
     },
     {
+     "area_m2": 6.9,
+     "half_width_m": 0.72,
+     "ortho_green_frac": 0.0,
+     "ortho_road_frac": 1.0,
+     "route_dist_m": 50.6,
+     "verdict": "outline_notch",
+     "xy": [
+      552.486,
+      -744.415
+     ]
+    },
+    {
      "area_m2": 427.6,
      "half_width_m": 9.53,
      "ortho_green_frac": 0.048,
-     "ortho_road_frac": 0.683,
+     "ortho_road_frac": 0.718,
      "route_dist_m": 100.5,
      "verdict": "enclosed_block",
      "xy": [
@@ -5909,31 +5922,31 @@
    "half_m": 120,
    "id": "03_rondo_biezenstwa",
    "iou": {
-    "gen_m2": 15375.2,
-    "iou": 0.77,
-    "ortho_m2": 16601.7
+    "gen_m2": 15541.1,
+    "iou": 0.776,
+    "ortho_m2": 16666.9
    },
    "lane_into_island": [],
    "name": "Rondo Pamięci Bieżeństwa (dwupoziomowe)",
    "ortho_islands_missing_in_gen": [
     {
-     "area_m2": 69.0,
-     "green_frac": 0.54,
-     "on_gen_carriageway": 0.814,
+     "area_m2": 68.2,
+     "green_frac": 0.546,
+     "on_gen_carriageway": 0.819,
      "route_dist_m": 1.9,
      "xy": [
-      618.241,
-      -599.697
+      618.286,
+      -599.636
      ]
     },
     {
-     "area_m2": 27.1,
-     "green_frac": 0.311,
-     "on_gen_carriageway": 0.866,
+     "area_m2": 27.2,
+     "green_frac": 0.31,
+     "on_gen_carriageway": 0.867,
      "route_dist_m": 18.8,
      "xy": [
-      441.096,
-      -614.512
+      441.093,
+      -614.507
      ]
     },
     {
@@ -5949,7 +5962,7 @@
     {
      "area_m2": 49.2,
      "green_frac": 0.012,
-     "on_gen_carriageway": 0.96,
+     "on_gen_carriageway": 1.0,
      "route_dist_m": 47.5,
      "xy": [
       550.105,
@@ -5957,19 +5970,33 @@
      ]
     },
     {
-     "area_m2": 34.0,
+     "area_m2": 34.2,
      "green_frac": 0.0,
      "on_gen_carriageway": 0.997,
      "route_dist_m": 97.3,
      "xy": [
-      523.388,
-      -786.709
+      523.381,
+      -786.717
      ]
     }
    ],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/03_rondo_biezenstwa.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/03_rondo_biezenstwa.jpg",
    "stop_lines": [
+    {
+     "chain": "c:w177903962:1883043012-1882953792",
+     "kind": "P-13",
+     "ortho": {
+      "band_frac": 0.233,
+      "offset_m": 2.0,
+      "present": false
+     },
+     "s": 16.5,
+     "xy": [
+      536.988,
+      -751.581
+     ]
+    },
     {
      "chain": "c:w177876102:1882690750-5749429981",
      "kind": "P-13",
@@ -5996,20 +6023,6 @@
      "xy": [
       592.299,
       -720.032
-     ]
-    },
-    {
-     "chain": "c:w177903962:1883463877-1883043012",
-     "kind": "P-13",
-     "ortho": {
-      "band_frac": 0.622,
-      "offset_m": -2.8,
-      "present": true
-     },
-     "s": 9.123,
-     "xy": [
-      529.183,
-      -768.755
      ]
     }
    ]
@@ -6410,7 +6423,7 @@
     }
    ],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/04_s610_ramps.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/04_s610_ramps.jpg",
    "stop_lines": [
     {
      "chain": "c:w177861600:1882953899-4391371827",
@@ -6997,7 +7010,7 @@
    "name": "Andersa s 900 (n1881569071)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/05_s900.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/05_s900.jpg",
    "stop_lines": []
   },
   {
@@ -7371,7 +7384,7 @@
     }
    ],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/06_s1060_merge.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/06_s1060_merge.jpg",
    "stop_lines": []
   },
   {
@@ -7780,7 +7793,7 @@
     }
    ],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/07_s1270.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/07_s1270.jpg",
    "stop_lines": []
   },
   {
@@ -7893,7 +7906,7 @@
      "half_width_m": 2.24,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.393,
-     "route_dist_m": 5.3,
+     "route_dist_m": 5.0,
      "verdict": "partial",
      "xy": [
       -376.243,
@@ -7905,7 +7918,7 @@
      "half_width_m": 4.07,
      "ortho_green_frac": 0.006,
      "ortho_road_frac": 0.147,
-     "route_dist_m": 5.2,
+     "route_dist_m": 6.1,
      "verdict": "present",
      "xy": [
       -347.823,
@@ -7917,7 +7930,7 @@
      "half_width_m": 3.01,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 0.348,
-     "route_dist_m": 14.9,
+     "route_dist_m": 14.1,
      "verdict": "partial",
      "xy": [
       -346.573,
@@ -7929,7 +7942,7 @@
      "half_width_m": 1.77,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 1.0,
-     "route_dist_m": 32.8,
+     "route_dist_m": 32.1,
      "verdict": "absent_on_ortho",
      "xy": [
       -387.438,
@@ -7941,7 +7954,7 @@
      "half_width_m": 0.56,
      "ortho_green_frac": 0.0,
      "ortho_road_frac": 1.0,
-     "route_dist_m": 3.1,
+     "route_dist_m": 3.2,
      "verdict": "outline_notch",
      "xy": [
       -293.464,
@@ -7975,7 +7988,7 @@
      "area_m2": 48.1,
      "green_frac": 0.0,
      "on_gen_carriageway": 0.727,
-     "route_dist_m": 3.9,
+     "route_dist_m": 3.2,
      "xy": [
       -363.159,
       -121.471
@@ -7995,7 +8008,7 @@
      "area_m2": 64.8,
      "green_frac": 0.0,
      "on_gen_carriageway": 0.636,
-     "route_dist_m": 28.3,
+     "route_dist_m": 28.2,
      "xy": [
       -318.545,
       -194.046
@@ -8003,7 +8016,7 @@
     }
    ],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/08_signals.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/08_signals.jpg",
    "stop_lines": []
   },
   {
@@ -8204,7 +8217,7 @@
     }
    ],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/09_s1600.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/09_s1600.jpg",
    "stop_lines": [
     {
      "chain": "c:w174538883:1852129070-1852128980",
@@ -8851,7 +8864,7 @@
     }
    ],
    "ortho_src": "wms_hr_0.08",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/10_rondo_putry.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/10_rondo_putry.jpg",
    "stop_lines": [
     {
      "chain": "c:w174538883:1852129070-1852128980",
@@ -9189,7 +9202,7 @@
     }
    ],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/11_dk8.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/11_dk8.jpg",
    "stop_lines": []
   }
  ],
@@ -9242,7 +9255,7 @@
    "sites_iou": {
     "01_gate": 0.726,
     "02_s230_approach": 0.806,
-    "03_rondo_biezenstwa": 0.77,
+    "03_rondo_biezenstwa": 0.776,
     "04_s610_ramps": 0.738,
     "05_s900": 0.725,
     "06_s1060_merge": 0.813,
@@ -9253,12 +9266,12 @@
     "11_dk8": 0.672
    },
    "stop_lines_checked": 16,
-   "stop_lines_not_on_ortho": 12
+   "stop_lines_not_on_ortho": 13
   },
   "tile": {
    "axis_vs_osm_m": {
     "max": 6.326,
-    "n": 564,
+    "n": 563,
     "p50": 0.032,
     "p95": 0.761
    },
@@ -9271,16 +9284,16 @@
     },
     "detected_sides": 4274,
     "max": 5.08,
-    "n": 908,
+    "n": 907,
     "p50": 0.625,
     "p95": 1.97,
-    "signed_p50": 0.095,
+    "signed_p50": 0.09,
     "stations": 2526,
-    "valid_sides": 908
+    "valid_sides": 907
    },
    "graph_vs_fresh_osm_max_m": {
     "max": 0.001,
-    "n": 564,
+    "n": 563,
     "p50": 0.0,
     "p95": 0.0
    },
@@ -9315,7 +9328,7 @@
    },
    "junction": "j:n2441891791",
    "ortho_islands_missing": 1,
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/tile_01_j_n2441891791.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/tile_01_j_n2441891791.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -9332,7 +9345,7 @@
    },
    "junction": "j:n1166108049",
    "ortho_islands_missing": 0,
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/tile_02_j_n1166108049.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/tile_02_j_n1166108049.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -9349,7 +9362,7 @@
    },
    "junction": "j:n2274001289",
    "ortho_islands_missing": 0,
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/tile_03_j_n2274001289.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/tile_03_j_n2274001289.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -9366,7 +9379,7 @@
    },
    "junction": "j:n3664178904",
    "ortho_islands_missing": 2,
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/tile_04_j_n3664178904.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/tile_04_j_n3664178904.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -9383,7 +9396,7 @@
    },
    "junction": "j:n2284431990",
    "ortho_islands_missing": 0,
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/tile_05_j_n2284431990.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/tile_05_j_n2284431990.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -9400,7 +9413,7 @@
    },
    "junction": "j:n4009843113",
    "ortho_islands_missing": 1,
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/bialystok-industrial-c/overlays/tile_06_j_n4009843113.jpg",
+   "overlay": "artifacts/redo-fidelity/bialystok-industrial-c/overlays/tile_06_j_n4009843113.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -10094,22 +10107,6 @@
   },
   {
    "center_en": [
-    524.8,
-    -770.3
-   ],
-   "gen_islands_absent_on_ortho": 2,
-   "iou": {
-    "gen_m2": 1529.9,
-    "iou": 0.718,
-    "ortho_m2": 1756.2
-   },
-   "junction": "j:n1883043017",
-   "ortho_islands_missing": 2,
-   "roundabout": false,
-   "signalized": false
-  },
-  {
-   "center_en": [
     871.1,
     -847.4
    ],
@@ -10243,9 +10240,9 @@
    ],
    "gen_islands_absent_on_ortho": 1,
    "iou": {
-    "gen_m2": 1071.4,
+    "gen_m2": 1070.4,
     "iou": 0.73,
-    "ortho_m2": 1249.4
+    "ortho_m2": 1247.0
    },
    "junction": "j:n1882953745",
    "ortho_islands_missing": 1,
@@ -10409,6 +10406,22 @@
    },
    "junction": "j:n1867860753",
    "ortho_islands_missing": 0,
+   "roundabout": false,
+   "signalized": false
+  },
+  {
+   "center_en": [
+    527.5,
+    -768.2
+   ],
+   "gen_islands_absent_on_ortho": 2,
+   "iou": {
+    "gen_m2": 1715.1,
+    "iou": 0.787,
+    "ortho_m2": 1782.9
+   },
+   "junction": "j:n1883043012",
+   "ortho_islands_missing": 2,
    "roundabout": false,
    "signalized": false
   },

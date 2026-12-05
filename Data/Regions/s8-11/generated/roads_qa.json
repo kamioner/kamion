@@ -105,9 +105,9 @@
     2
    ],
    "length_m": 246.5,
-   "max_grade": 0.014,
+   "max_grade": 0.0142,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.019,
+   "profile_rms_vs_nmt_m": 0.0,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5,
@@ -119,7 +119,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 3.63,
+   "axis_smoothing_dev_max_m": 4.88,
    "bridge_m": 0.0,
    "grade_limit": 0.07,
    "highway": [
@@ -130,10 +130,10 @@
     1,
     2
    ],
-   "length_m": 185.6,
-   "max_grade": 0.0197,
+   "length_m": 185.9,
+   "max_grade": 0.0187,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.028,
+   "profile_rms_vs_nmt_m": 0.019,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.75,
@@ -145,7 +145,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.0,
+   "axis_smoothing_dev_max_m": 0.01,
    "bridge_m": 0.0,
    "grade_limit": 0.06,
    "highway": [
@@ -158,16 +158,22 @@
    ],
    "length_m": 1731.2,
    "max_grade": 0.017,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.012,
+   "overrides": [
+    "s8-xsec-w1467119161",
+    "s8-xsec-w251431124",
+    "s8-xsec-w536417356"
+   ],
+   "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
-    9.5,
-    10.0,
-    12.75
+    9.95,
+    9.992,
+    13.45
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w1467119161 (lane_edges, orthophoto)",
+    "authored_override:s8-xsec-w251431124 (lane_edges, orthophoto)",
+    "authored_override:s8-xsec-w536417356 (lane_edges, orthophoto)"
    ]
   },
   {
@@ -182,9 +188,9 @@
     1
    ],
    "length_m": 35.0,
-   "max_grade": 0.0089,
+   "max_grade": 0.0026,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.069,
+   "profile_rms_vs_nmt_m": 0.093,
    "sidewalk_frac": 0.0,
    "width_m": [
     4.75
@@ -368,9 +374,9 @@
     2
    ],
    "length_m": 356.2,
-   "max_grade": 0.0419,
+   "max_grade": 0.0431,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 1.364,
+   "profile_rms_vs_nmt_m": 1.381,
    "sidewalk_frac": 0.0,
    "width_m": [
     9.0,
@@ -395,7 +401,7 @@
    "length_m": 281.2,
    "max_grade": 0.028,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.289,
+   "profile_rms_vs_nmt_m": 0.288,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.75
@@ -439,9 +445,9 @@
     1
    ],
    "length_m": 547.6,
-   "max_grade": 0.009,
+   "max_grade": 0.0092,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.01,
+   "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.75
@@ -464,7 +470,7 @@
    "length_m": 283.7,
    "max_grade": 0.0205,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.088,
+   "profile_rms_vs_nmt_m": 0.089,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.75
@@ -683,7 +689,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.87,
+   "axis_smoothing_dev_max_m": 0.0,
    "bridge_m": 0.0,
    "grade_limit": 0.06,
    "highway": [
@@ -694,15 +700,17 @@
     2
    ],
    "length_m": 423.2,
-   "max_grade": 0.0151,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.009,
+   "max_grade": 0.0159,
+   "overrides": [
+    "s8-xsec-w251431130"
+   ],
+   "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    9.5
+    9.95
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w251431130 (lane_edges, orthophoto)"
    ]
   },
   {
@@ -924,9 +932,9 @@
     1
    ],
    "length_m": 234.7,
-   "max_grade": 0.0148,
+   "max_grade": 0.0129,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.018,
+   "profile_rms_vs_nmt_m": 0.039,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -948,9 +956,9 @@
     3
    ],
    "length_m": 132.7,
-   "max_grade": 0.0056,
+   "max_grade": 0.0057,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.013,
+   "profile_rms_vs_nmt_m": 0.017,
    "sidewalk_frac": 0.0,
    "width_m": [
     9.5,
@@ -995,9 +1003,9 @@
     2
    ],
    "length_m": 238.5,
-   "max_grade": 0.0155,
+   "max_grade": 0.0221,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.01,
+   "profile_rms_vs_nmt_m": 0.02,
    "sidewalk_frac": 0.0,
    "width_m": [
     9.0
@@ -1018,9 +1026,9 @@
     2
    ],
    "length_m": 84.5,
-   "max_grade": 0.0146,
+   "max_grade": 0.0155,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.01,
+   "profile_rms_vs_nmt_m": 0.039,
    "sidewalk_frac": 0.0,
    "width_m": [
     9.5
@@ -1030,7 +1038,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 4.25,
+   "axis_smoothing_dev_max_m": 5.5,
    "bridge_m": 0.0,
    "grade_limit": 0.07,
    "highway": [
@@ -1041,10 +1049,10 @@
     1,
     2
    ],
-   "length_m": 242.9,
-   "max_grade": 0.0079,
+   "length_m": 243.0,
+   "max_grade": 0.0119,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.0,
+   "profile_rms_vs_nmt_m": 0.02,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.75,
@@ -1056,7 +1064,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.0,
+   "axis_smoothing_dev_max_m": 0.01,
    "bridge_m": 0.0,
    "grade_limit": 0.06,
    "highway": [
@@ -1068,16 +1076,20 @@
     3
    ],
    "length_m": 1214.4,
-   "max_grade": 0.0165,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.011,
+   "max_grade": 0.0159,
+   "overrides": [
+    "s8-xsec-w536432119",
+    "s8-xsec-w536432121"
+   ],
+   "profile_rms_vs_nmt_m": 0.013,
    "sidewalk_frac": 0.0,
    "width_m": [
-    10.0,
-    13.5
+    10.404,
+    14.2
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w536432119 (lane_edges, orthophoto)",
+    "authored_override:s8-xsec-w536432121 (lane_edges, orthophoto)"
    ]
   },
   {
@@ -1104,7 +1116,7 @@
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 1.63,
+   "axis_smoothing_dev_max_m": 0.0,
    "bridge_m": 0.0,
    "grade_limit": 0.06,
    "highway": [
@@ -1115,15 +1127,17 @@
     2
    ],
    "length_m": 939.9,
-   "max_grade": 0.0146,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.01,
+   "max_grade": 0.0147,
+   "overrides": [
+    "s8-xsec-w536432130"
+   ],
+   "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    9.5
+    9.95
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w536432130 (lane_edges, orthophoto)"
    ]
   },
   {
@@ -1162,7 +1176,9 @@
    ],
    "length_m": 21.4,
    "max_grade": 0.0178,
-   "overrides": [],
+   "overrides": [
+    "dw671-jezewo-ground-shoulder-w97647194"
+   ],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -1185,7 +1201,9 @@
    ],
    "length_m": 29.2,
    "max_grade": 0.0184,
-   "overrides": [],
+   "overrides": [
+    "dw671-jezewo-ground-shoulder-w97647194"
+   ],
    "profile_rms_vs_nmt_m": 0.005,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -1208,7 +1226,9 @@
    ],
    "length_m": 214.0,
    "max_grade": 0.0177,
-   "overrides": [],
+   "overrides": [
+    "dw671-jezewo-ground-shoulder-w97647194"
+   ],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -1231,7 +1251,9 @@
    ],
    "length_m": 2.0,
    "max_grade": 0.0058,
-   "overrides": [],
+   "overrides": [
+    "dw671-jezewo-ground-shoulder-w97647194"
+   ],
    "profile_rms_vs_nmt_m": 0.004,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -1254,7 +1276,9 @@
    ],
    "length_m": 115.1,
    "max_grade": 0.0173,
-   "overrides": [],
+   "overrides": [
+    "dw671-jezewo-ground-shoulder-w97647194"
+   ],
    "profile_rms_vs_nmt_m": 0.006,
    "sidewalk_frac": 0.0,
    "width_m": [
@@ -1266,6 +1290,12 @@
   }
  ],
  "junction_notes": {
+  "j:n1937467610": [
+   "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
+  "j:n1937517091": [
+   "corner 1-2: kerb line continued to the emerging lane edge (gate-type split)"
+  ],
   "j:n1937517095": [
    "corner 2-0: kerb line continued to the emerging lane edge (gate-type split)"
   ],
@@ -1288,7 +1318,7 @@
  "summary": {
   "authored_paint": [],
   "axis_smoothing_deviation_m": {
-   "max": 4.253,
+   "max": 5.501,
    "p50": 0.0,
    "p95": 1.625
   },
@@ -1325,25 +1355,33 @@
   "crossings_skipped": [],
   "crossings_snapped": 4,
   "decals": {
-   "gullies": 602,
+   "gullies": 578,
    "oil": 27,
-   "patches": 203,
+   "patches": 200,
    "seal_cracks": {
     "longitudinal": 135,
-    "transverse": 284,
-    "tris": 6368
+    "transverse": 278,
+    "tris": 6264
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 193701,
+  "footprint_nodes": 200678,
   "fork_abreast": [
    {
-    "alongside_run_m": 27.5,
+    "alongside_run_m": 44.5,
     "beside": "c:w536432130:8860869969-1937467610",
     "chain": "c:w536432118:1937517129-4165961432",
     "node": "n1937467610",
     "shift_max_m": 0.0,
-    "to_m": 27.5
+    "to_m": 45.0
+   },
+   {
+    "alongside_run_m": 26.5,
+    "beside": "c:w251431130:1937517091-8860869970",
+    "chain": "c:w1467119156:9894089499-1937517118",
+    "node": "n1937517091",
+    "shift_max_m": 0.0,
+    "to_m": 28.2
    },
    {
     "beside": "c:w536432116:2315329131-2315329132",
@@ -1357,46 +1395,24 @@
   ],
   "fork_shifts": [
    {
-    "chain": "c:w536432130:8860869969-1937467610",
-    "hold_m": 40.0,
-    "lanes": [
-     4.0,
-     -0.0
-    ],
-    "node": "n1937467610",
-    "shift_m": 1.62,
-    "taper_m": 40.0
-   },
-   {
     "chain": "c:w536432118:1937517129-4165961432",
     "hold_m": 40.0,
     "lanes": [
-     -4.0
+     -2.47
     ],
     "node": "n1937467610",
-    "shift_m": -4.25,
-    "taper_m": 85.0
-   },
-   {
-    "chain": "c:w251431130:1937517091-8860869970",
-    "hold_m": 40.0,
-    "lanes": [
-     3.75,
-     0.0
-    ],
-    "node": "n1937517091",
-    "shift_m": 1.88,
-    "taper_m": 40.0
+    "shift_m": -5.5,
+    "taper_m": 110.0
    },
    {
     "chain": "c:w1467119156:9894089499-1937517118",
     "hold_m": 40.0,
     "lanes": [
-     -3.75
+     -2.22
     ],
     "node": "n1937517091",
-    "shift_m": -3.63,
-    "taper_m": 72.6
+    "shift_m": -4.88,
+    "taper_m": 97.6
    },
    {
     "chain": "c:w536432115:1937517111-2315329131",
@@ -1470,46 +1486,13 @@
    }
   ],
   "gore_p21": {
-   "area_m2": 1337.3,
-   "built": 2,
-   "paint_erased_tris": 0,
-   "zones": 2
+   "area_m2": 2299.2,
+   "built": 4,
+   "paint_erased_tris": 2,
+   "zones": 4
   },
   "gores": {
    "gores": [
-    {
-     "area_m2": 47.1,
-     "built": true,
-     "hatch": true,
-     "note": "",
-     "why": "express",
-     "xy": [
-      -524.3,
-      133.6
-     ]
-    },
-    {
-     "area_m2": 46.6,
-     "built": true,
-     "hatch": true,
-     "note": "",
-     "why": "express",
-     "xy": [
-      -512.9,
-      137.3
-     ]
-    },
-    {
-     "area_m2": 46.3,
-     "built": true,
-     "hatch": true,
-     "note": "",
-     "why": "express",
-     "xy": [
-      -501.6,
-      141.0
-     ]
-    },
     {
      "area_m2": 46.0,
      "built": true,
@@ -1517,195 +1500,283 @@
      "note": "",
      "why": "express",
      "xy": [
-      -490.3,
-      144.7
+      -803.9,
+      70.4
      ]
     },
     {
-     "area_m2": 45.6,
+     "area_m2": 45.8,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -479.0,
-      148.4
+      -815.1,
+      66.8
      ]
     },
     {
-     "area_m2": 45.3,
+     "area_m2": 45.7,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -467.8,
-      152.1
+      -826.4,
+      63.1
      ]
     },
     {
-     "area_m2": 45.0,
+     "area_m2": 45.8,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -456.5,
-      155.8
+      -700.6,
+      74.9
      ]
     },
     {
-     "area_m2": 44.7,
+     "area_m2": 45.1,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -445.2,
-      159.4
+      -649.4,
+      91.7
      ]
     },
     {
-     "area_m2": 44.6,
-     "built": true,
-     "hatch": false,
-     "note": "",
-     "why": "merge",
-     "xy": [
-      -818.4,
-      75.0
-     ]
-    },
-    {
-     "area_m2": 44.1,
+     "area_m2": 44.5,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -433.9,
-      163.1
+      -712.0,
+      71.3
      ]
     },
     {
-     "area_m2": 43.7,
+     "area_m2": 43.3,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -652.7,
-      116.1
+      -723.3,
+      67.6
      ]
     },
     {
-     "area_m2": 41.3,
+     "area_m2": 42.8,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -400.0,
-      174.3
+      -637.9,
+      95.5
      ]
     },
     {
-     "area_m2": 41.0,
+     "area_m2": 42.1,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -534.9,
-      130.1
+      -734.7,
+      64.0
      ]
     },
     {
-     "area_m2": 40.5,
+     "area_m2": 40.9,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -422.7,
-      166.9
+      -746.0,
+      60.3
      ]
     },
     {
-     "area_m2": 39.9,
+     "area_m2": 40.8,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -411.3,
-      170.7
+      -660.1,
+      88.1
      ]
     },
     {
-     "area_m2": 39.9,
+     "area_m2": 40.7,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -388.7,
-      178.0
+      -626.4,
+      99.3
      ]
     },
     {
-     "area_m2": 38.9,
+     "area_m2": 40.6,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -241.7,
-      225.9
+      -690.0,
+      78.3
      ]
     },
     {
-     "area_m2": 38.0,
+     "area_m2": 40.3,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -377.5,
-      181.8
+      -793.4,
+      73.9
      ]
     },
     {
-     "area_m2": 37.8,
+     "area_m2": 39.8,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -230.6,
-      229.5
+      -757.3,
+      56.7
      ]
     },
     {
-     "area_m2": 36.0,
+     "area_m2": 39.7,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -366.2,
-      185.5
+      -836.9,
+      59.7
      ]
     },
     {
-     "area_m2": 34.5,
+     "area_m2": 39.1,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -354.9,
-      189.3
+      -235.9,
+      226.5
+     ]
+    },
+    {
+     "area_m2": 38.6,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -615.0,
+      103.1
+     ]
+    },
+    {
+     "area_m2": 38.6,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -768.6,
+      53.1
+     ]
+    },
+    {
+     "area_m2": 38.4,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -224.6,
+      230.2
+     ]
+    },
+    {
+     "area_m2": 37.4,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -780.0,
+      49.4
+     ]
+    },
+    {
+     "area_m2": 36.5,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -603.5,
+      107.0
+     ]
+    },
+    {
+     "area_m2": 36.2,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -791.3,
+      45.8
+     ]
+    },
+    {
+     "area_m2": 35.5,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -213.2,
+      234.0
+     ]
+    },
+    {
+     "area_m2": 35.1,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -802.6,
+      42.2
+     ]
+    },
+    {
+     "area_m2": 34.7,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -592.0,
+      110.8
      ]
     },
     {
@@ -1720,25 +1791,47 @@
      ]
     },
     {
+     "area_m2": 34.2,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -580.5,
+      114.5
+     ]
+    },
+    {
      "area_m2": 33.9,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -343.6,
-      193.0
+      -813.9,
+      38.5
      ]
     },
     {
-     "area_m2": 33.3,
+     "area_m2": 33.8,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -332.3,
-      196.7
+      -569.1,
+      118.3
+     ]
+    },
+    {
+     "area_m2": 33.5,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -557.6,
+      122.0
      ]
     },
     {
@@ -1748,129 +1841,239 @@
      "note": "",
      "why": "express",
      "xy": [
-      -219.3,
-      233.4
+      -546.1,
+      125.8
      ]
     },
     {
-     "area_m2": 32.8,
+     "area_m2": 32.9,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -321.0,
-      200.4
+      -534.6,
+      129.5
      ]
     },
     {
-     "area_m2": 32.2,
+     "area_m2": 32.6,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -309.7,
-      204.1
+      -523.2,
+      133.3
      ]
     },
     {
-     "area_m2": 32.0,
+     "area_m2": 32.3,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -253.0,
-      222.5
+      -825.2,
+      34.9
      ]
     },
     {
-     "area_m2": 31.8,
+     "area_m2": 32.3,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -185.5,
-      245.3
+      -511.7,
+      137.0
      ]
     },
     {
-     "area_m2": 31.7,
+     "area_m2": 32.1,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -298.4,
-      207.8
+      -677.0,
+      111.5
      ]
     },
     {
-     "area_m2": 31.4,
+     "area_m2": 31.9,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -174.6,
-      249.5
+      -201.8,
+      237.9
      ]
     },
     {
-     "area_m2": 31.1,
+     "area_m2": 31.9,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -287.1,
-      211.5
+      -500.2,
+      140.8
      ]
     },
     {
-     "area_m2": 30.5,
+     "area_m2": 31.6,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -275.8,
-      215.2
+      -488.7,
+      144.6
      ]
     },
     {
-     "area_m2": 29.9,
+     "area_m2": 31.3,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -264.5,
-      218.8
+      -477.2,
+      148.3
      ]
     },
     {
-     "area_m2": 29.9,
+     "area_m2": 31.0,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -208.0,
-      237.2
+      -465.8,
+      152.1
      ]
     },
     {
-     "area_m2": 28.9,
+     "area_m2": 30.7,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -196.7,
-      241.1
+      -454.3,
+      155.8
+     ]
+    },
+    {
+     "area_m2": 30.3,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -442.8,
+      159.6
+     ]
+    },
+    {
+     "area_m2": 30.2,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -1016.9,
+      -27.4
+     ]
+    },
+    {
+     "area_m2": 29.3,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -431.4,
+      163.3
+     ]
+    },
+    {
+     "area_m2": 28.6,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -667.3,
+      114.3
+     ]
+    },
+    {
+     "area_m2": 28.4,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -247.1,
+      223.2
+     ]
+    },
+    {
+     "area_m2": 27.0,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -1006.9,
+      -23.8
+     ]
+    },
+    {
+     "area_m2": 27.0,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -190.4,
+      241.8
+     ]
+    },
+    {
+     "area_m2": 26.7,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -397.0,
+      174.6
+     ]
+    },
+    {
+     "area_m2": 26.2,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -408.4,
+      170.9
+     ]
+    },
+    {
+     "area_m2": 26.1,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -836.4,
+      31.6
      ]
     },
     {
@@ -1880,8 +2083,8 @@
      "note": "",
      "why": "express",
      "xy": [
-      -640.1,
-      119.5
+      -420.0,
+      167.2
      ]
     },
     {
@@ -1896,14 +2099,234 @@
      ]
     },
     {
-     "area_m2": 21.9,
+     "area_m2": 25.0,
      "built": true,
      "hatch": true,
      "note": "",
      "why": "express",
      "xy": [
-      -163.9,
-      253.6
+      -385.5,
+      178.4
+     ]
+    },
+    {
+     "area_m2": 23.0,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -374.1,
+      182.2
+     ]
+    },
+    {
+     "area_m2": 20.9,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -362.6,
+      186.1
+     ]
+    },
+    {
+     "area_m2": 19.8,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -351.1,
+      189.9
+     ]
+    },
+    {
+     "area_m2": 19.5,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -179.3,
+      245.7
+     ]
+    },
+    {
+     "area_m2": 19.2,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -339.6,
+      193.6
+     ]
+    },
+    {
+     "area_m2": 18.6,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -328.2,
+      197.4
+     ]
+    },
+    {
+     "area_m2": 18.6,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -657.1,
+      117.1
+     ]
+    },
+    {
+     "area_m2": 18.1,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -316.7,
+      201.1
+     ]
+    },
+    {
+     "area_m2": 17.8,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -259.0,
+      219.9
+     ]
+    },
+    {
+     "area_m2": 17.5,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -305.2,
+      204.9
+     ]
+    },
+    {
+     "area_m2": 16.9,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -293.7,
+      208.6
+     ]
+    },
+    {
+     "area_m2": 16.8,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -847.6,
+      28.3
+     ]
+    },
+    {
+     "area_m2": 16.3,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -282.3,
+      212.4
+     ]
+    },
+    {
+     "area_m2": 15.8,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -270.8,
+      216.1
+     ]
+    },
+    {
+     "area_m2": 15.3,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -995.7,
+      -19.6
+     ]
+    },
+    {
+     "area_m2": 11.7,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -984.1,
+      -15.7
+     ]
+    },
+    {
+     "area_m2": 10.5,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -972.8,
+      -12.0
+     ]
+    },
+    {
+     "area_m2": 10.5,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -859.3,
+      24.8
+     ]
+    },
+    {
+     "area_m2": 9.4,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -961.5,
+      -8.3
+     ]
+    },
+    {
+     "area_m2": 8.8,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -870.8,
+      21.1
      ]
     },
     {
@@ -1913,8 +2336,96 @@
      "note": "",
      "why": "express",
      "xy": [
-      -153.7,
-      257.5
+      -168.9,
+      249.5
+     ]
+    },
+    {
+     "area_m2": 8.3,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -950.2,
+      -4.6
+     ]
+    },
+    {
+     "area_m2": 7.8,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -882.1,
+      17.5
+     ]
+    },
+    {
+     "area_m2": 7.8,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -647.4,
+      119.8
+     ]
+    },
+    {
+     "area_m2": 7.2,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -938.9,
+      -0.9
+     ]
+    },
+    {
+     "area_m2": 6.9,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -893.4,
+      13.9
+     ]
+    },
+    {
+     "area_m2": 6.1,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -927.6,
+      2.8
+     ]
+    },
+    {
+     "area_m2": 4.9,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -916.4,
+      6.5
+     ]
+    },
+    {
+     "area_m2": 4.3,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -904.6,
+      10.4
      ]
     },
     {
@@ -1926,6 +2437,17 @@
      "xy": [
       -990.5,
       176.8
+     ]
+    },
+    {
+     "area_m2": 6.4,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "sliver",
+     "xy": [
+      -810.5,
+      76.8
      ]
     },
     {
@@ -1952,20 +2474,20 @@
     }
    ],
    "islands": [],
-   "kerb_dropped_m": 1090.0,
+   "kerb_dropped_m": 2153.5,
    "kerb_tris_in_fill": 0,
    "paved": {
     "express": {
-     "area_m2": 1340.4,
-     "count": 37
+     "area_m2": 2290.0,
+     "count": 83
     },
     "merge": {
-     "area_m2": 104.3,
-     "count": 3
+     "area_m2": 59.7,
+     "count": 2
     },
     "sliver": {
-     "area_m2": 64.4,
-     "count": 3
+     "area_m2": 70.8,
+     "count": 4
     }
    },
    "rejected": [
@@ -1980,9 +2502,19 @@
      ]
     },
     {
+     "area_m2": 44.6,
+     "reason": "carriageways at different heights",
+     "step_m": 0.19,
+     "why": "merge",
+     "xy": [
+      -818.4,
+      75.0
+     ]
+    },
+    {
      "area_m2": 35.1,
      "reason": "carriageways at different heights",
-     "step_m": 0.25,
+     "step_m": 0.22,
      "why": "merge",
      "xy": [
       -878.7,
@@ -2002,7 +2534,7 @@
     {
      "area_m2": 8.2,
      "reason": "carriageways at different heights",
-     "step_m": 0.18,
+     "step_m": 0.16,
      "why": "sliver",
      "xy": [
       -884.9,
@@ -2044,7 +2576,60 @@
   "markings_overlap_removed_tris": 4,
   "median_fills": [],
   "nmt_nodes_replaced_under_decks": 82,
-  "overrides_applied": [],
+  "overrides_applied": [
+   {
+    "id": "dw671-jezewo-ground-shoulder-w97647194",
+    "targets": [
+     "w97647194:2329879929-3752626007",
+     "w97647194:3752626007-3752628647",
+     "w97647194:3752628647-3752630471",
+     "w97647194:3752630469-4165961462",
+     "w97647194:3752630471-3752630469"
+    ]
+   },
+   {
+    "id": "s8-xsec-w251431124",
+    "targets": [
+     "w251431124:131602803-9894089503"
+    ]
+   },
+   {
+    "id": "s8-xsec-w251431130",
+    "targets": [
+     "w251431130:1937517091-8860869970"
+    ]
+   },
+   {
+    "id": "s8-xsec-w536417356",
+    "targets": [
+     "w536417356:5196431483-131602803"
+    ]
+   },
+   {
+    "id": "s8-xsec-w536432119",
+    "targets": [
+     "w536432119:1937467610-5196536226"
+    ]
+   },
+   {
+    "id": "s8-xsec-w536432121",
+    "targets": [
+     "w536432121:5196536226-5196536261"
+    ]
+   },
+   {
+    "id": "s8-xsec-w536432130",
+    "targets": [
+     "w536432130:8860869969-1937467610"
+    ]
+   },
+   {
+    "id": "s8-xsec-w1467119161",
+    "targets": [
+     "w1467119161:9894089503-1937517091"
+    ]
+   }
+  ],
   "overrides_stale": [],
   "paint_clear_tris": {},
   "paint_erased_in_zones_tris": 0,
@@ -2092,16 +2677,28 @@
     "width_seam": 5.625
    },
    {
-    "axis_offset_m": 0.25,
-    "chain": "c:w536432119:1937467610-5196536226",
+    "chain": "c:w536432107:5196536161-1937517111",
     "end": "a",
-    "in_tile_m": 25.0,
-    "length_m": 50.0,
-    "neighbour": "s8-10",
-    "step_m": 0.5,
+    "in_tile_m": 10.0,
+    "length_m": 20.0,
+    "neighbour": "s8-12",
+    "step_m": 0.002,
     "width_other": 9.5,
-    "width_own": 10.0,
-    "width_seam": 9.75
+    "width_own": 9.505,
+    "width_seam": 9.502
+   },
+   {
+    "axis_offset_m": 0.227,
+    "chain": "c:w536432119:1937467610-5196536226",
+    "d94_shared_clearance": true,
+    "end": "a",
+    "in_tile_m": 11.35,
+    "length_m": 22.7,
+    "neighbour": "s8-10",
+    "step_m": 0.227,
+    "width_other": 9.95,
+    "width_own": 10.404,
+    "width_seam": 9.95
    },
    {
     "axis_offset_m": 0.25,
@@ -2117,9 +2714,9 @@
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 4895,
-   "parts": 166,
-   "side_tris": 269
+   "kerb_tris": 8838,
+   "parts": 177,
+   "side_tris": 56
   },
   "signalised_junctions": 0,
   "through_lines": {
@@ -2131,11 +2728,11 @@
     "lane": 17
    },
    "pairs": 28,
-   "unmatched": 6
+   "unmatched": 7
   },
   "verge_strips": {
    "chunks": 36,
-   "tris": 30752
+   "tris": 31332
   },
   "walled_ramps": []
  }

@@ -14723,7 +14723,7 @@
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 827116,
+  "footprint_nodes": 827044,
   "fork_abreast": [
    {
     "beside": "c:w1279914844:5884541245-2266126042",
@@ -15929,6 +15929,30 @@
    },
    {
     "axis_offset_m": 0.25,
+    "chain": "c:w39175574:4789719211-4789719210",
+    "end": "a",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "dw669-starosielce",
+    "step_m": 0.25,
+    "width_other": 6.0,
+    "width_own": 6.0,
+    "width_seam": 6.0
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w512817987:5013833362-5013833363",
+    "end": "a",
+    "in_tile_m": 7.41,
+    "length_m": 14.81,
+    "neighbour": "dw669-starosielce",
+    "step_m": 0.25,
+    "width_other": 5.5,
+    "width_own": 5.5,
+    "width_seam": 5.5
+   },
+   {
+    "axis_offset_m": 0.25,
     "chain": "c:w588480543:5620542739-5620518465",
     "end": "a",
     "in_tile_m": 8.58,
@@ -15966,8 +15990,8 @@
   ],
   "sides_on_carriageway_culled": {
    "kerb_tris": 5208,
-   "parts": 636,
-   "side_tris": 743
+   "parts": 637,
+   "side_tris": 745
   },
   "signalised_junctions": 23,
   "through_lines": {
@@ -15982,7 +16006,7 @@
   },
   "verge_strips": {
    "chunks": 57,
-   "tris": 109545
+   "tris": 109427
   },
   "walled_ramps": []
  }

@@ -5,38 +5,39 @@
   "osm_drivable_ways_in_tile": 27
  },
  "inputs_sha256": {
-  "overrides.yaml": "e78d18e5c51febbca9ab880ecfd8259ff89736df0cdce188f58ccda8b8be2f99",
+  "overrides.yaml": "bf9e28c22cdeca52d4643dbede8a9e19e1d70999b5675c7b9ba731437e6780a9",
   "roads.graph.json": "99f156907e0ded5917d56aead7e820052628fdebf945413523d24634240d1543",
-  "route_start.json": "dabf89c691443b78bfab52f7b8fd635ab00032d5e25b9670ae8f8def8d2f2332",
+  "route_start.json": "6bc6a4bbfbb89dd4d963151e8323962135705926ecb8fe17b16dfd98cd2b12c2",
   "tools/worldgen/roads/__init__.py": "0c26fa3038394a956286b47576ce1d6a0725f8dc0a2e7682901a055d264a6e40",
   "tools/worldgen/roads/aprons.py": "c56504b4c5d673419f802d357511e1495a3292027811e4b27cb72c4a3a813f03",
-  "tools/worldgen/roads/authored_paint.py": "cfa394a6e9c34275a8e07176ac76336a035d50acd959c11a530b55ab1508451e",
+  "tools/worldgen/roads/authored_paint.py": "fa008bdc4e575f7c7017ce1f33bea3f54a183d0c53a6f11ee78b02a8abb7e708",
   "tools/worldgen/roads/barrier_audit.py": "786d6dfd30de7dd51f60c793136839d43fcd9d214e103f392d613b68f1b18103",
-  "tools/worldgen/roads/build_world.py": "3ad273e363a846628d9165b9006a2e0288163c885b626937258e2b18a6f1b161",
+  "tools/worldgen/roads/build_world.py": "73b61fbb9ac634c134eac6c4a72545083c79b0c1400b0ecc8c6cc52ffc8c6459",
   "tools/worldgen/roads/carriageway_split.py": "c79e82ddcf05d4363e231b4546f25dc37ada97e8d9cfe2f3974a91f2fe1b603d",
   "tools/worldgen/roads/closures.py": "96fdbd2a3556d2bfc031a32107925f93efca27e94adfe15f8effbb5215d52617",
   "tools/worldgen/roads/compact_roundabout.py": "b57e8ea73574bb272763ae5c4e7584118e6326fb0035beda7e4656aae4bf15ac",
-  "tools/worldgen/roads/consistency.py": "5e7a95e1de498898b7c03fcc26a74dc74a735fb78ae2ff1bc6ab3724c2639424",
+  "tools/worldgen/roads/consistency.py": "ace457c2705df32721dc5d6591b45f1fe391a0f9f294ecbc2f77035ca4337f65",
   "tools/worldgen/roads/context.py": "90f3a943cc21d0be5c46f4346c01c02dfa52ef7abb3d850c0fbe20f31fe37aa2",
+  "tools/worldgen/roads/control_camera_clearance.py": "4e433f3ca951dcb06e4d30d3c4bb00aa7b2fb2fbd2f62069cae2128605749bc8",
   "tools/worldgen/roads/decals.py": "255861e53b5610ac13caa94de30d0011d24d608ce96e48052f1ed0075c266644",
   "tools/worldgen/roads/geom.py": "8f9f732d90273b92cf23f00f65c6a2c7eed6d1f9a0b3cc211679a908f2788e21",
-  "tools/worldgen/roads/gores.py": "1ccf6b59bbedef843e9237e56985b660e326e6056d1c70c53a0972c2bd273b1b",
+  "tools/worldgen/roads/gores.py": "77ad230ce2454026bf4e51e6b36875e269781f5cc8508d7aaeb73155b57a3392",
   "tools/worldgen/roads/junctions.py": "1dfa6f56d1d9ed801aa6c71cca9f3f1ed9deb9ebacfaa192a94c9b4e6c1efa93",
-  "tools/worldgen/roads/markings.py": "083509083cfa2a6375a52057e860decfd31973bcf6b1663058c6678b6a02ebc5",
-  "tools/worldgen/roads/meshing.py": "5d85542f1cefbf5c227806690fc930313892eb35710521ae25768d2085b1e75d",
-  "tools/worldgen/roads/network.py": "882a27520cd257aa0238d34373cb52de351c04c554af0327460f50c9edf52ffa",
-  "tools/worldgen/roads/p21_hatch.py": "f6d6fedc2efd1ae6bb8acb390ac44e8a50ccff02b6c6b7dba5d30029d2e2bddb",
-  "tools/worldgen/roads/pipeline.py": "cb56af456115111e75dbc5ab446b5bf01082e674daac2aca34759084f5b183e5",
+  "tools/worldgen/roads/markings.py": "a26032db708c341a54f32d80248a77f2a9cbecfcfe3bda257cc327b238e184a9",
+  "tools/worldgen/roads/meshing.py": "bbc1b49b9e20286ae6f49624305013069e9cf2338c5fd48a3e71aaef3915d18b",
+  "tools/worldgen/roads/network.py": "a8ac5777781765df38165db89c9d830cfd2103bf7d0cd8289421d87cb266b3f9",
+  "tools/worldgen/roads/p21_hatch.py": "7d9d20ab5a741a3340ff431933c9d2815898c2fd68bf15c063f301323c7473d9",
+  "tools/worldgen/roads/pipeline.py": "daf89daf11b1de366f063e8ec4cb13bd24b7de5f10f4174acdf205cb02cb65b5",
   "tools/worldgen/roads/profile.py": "a4b2ab8d5eeb3eb902300e332b5d4e4b087a6d2557cef450032530da675ba3a4",
   "tools/worldgen/roads/qa_ortho.py": "6e32d52950954922afceae3ee2f0aa379b8d42467c2d294b7e951750d39f3e6b",
   "tools/worldgen/roads/route.py": "e8bb7cd40bd2bf4dfef526aff16bafda35e2b8e68d64f2a8fb576818a453c5b4",
   "tools/worldgen/roads/route_km.py": "4e961cd1608d6265c3fd27edd2690830628bffec0ec8f65bec44659b06143086",
   "tools/worldgen/roads/seam_p2a.py": "56835afa4136a1648aa3a9bb69d8bb0381d5951c4a7922c146de313ab5162c4f",
-  "tools/worldgen/roads/seam_taper.py": "d6f2491103aab9fcf2c931cd0a86e5c46616dca3505a7d538ab6fad9e53e71c7",
-  "tools/worldgen/roads/standards.py": "7e96014b4ac7394ed39b0b024a2b346341f27726bc4832a8be467af9d721959a",
+  "tools/worldgen/roads/seam_taper.py": "71e92bffe8f377f12aebd69b022f8f2ac01a0fef8b89c65be5a164a4bfdb5af2",
+  "tools/worldgen/roads/standards.py": "4095178648eb05852643d538fa60696c7c03375c2ff87468fc03bd6db1be0281",
   "tools/worldgen/roads/surface_safety.py": "d39f7e8692575193f6571a88e0634bffd9f753b7c60ee2ed30da20b4f71fb851",
   "tools/worldgen/roads/swept_path.py": "0112cbd81b02fd3c5930d385e6ba918b607011d4f6dd5f7a80809c0d62ae2d05",
-  "tools/worldgen/roads/through_lines.py": "7edea57ac1f11f77157d3e8ed163c4c7d5da15491b440f9eb2c59afd5b33bd98",
+  "tools/worldgen/roads/through_lines.py": "4ed4a1deff66ecac4bea02a3a737369da10ec7b975957d3004e45b83bb5acc61",
   "tools/worldgen/roads/tunnels.py": "fb69183f1b4224dbd805e441ef965d680c078cc7be1b1448718fe49dedc5c41c",
   "tools/worldgen/roads/xsec.py": "df88d8f332b8ec24ab2645c7039f3a55832c2e844056637a08b45b648dee7805"
  },
@@ -47,7 +48,7 @@
    "gen": {
     "bwd": 0,
     "fwd": 3,
-    "lane_w": 4.0,
+    "lane_w": 3.5,
     "lanes": 3,
     "oneway": true,
     "turn_bwd": null,
@@ -56,8 +57,8 @@
      "through",
      "slight_right"
     ],
-    "width": 13.5,
-    "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "width": 13.45,
+    "width_src": "authored_override:s8-xsec-w251431121 (lane_edges, orthophoto)"
    },
    "highway": "motorway",
    "issues": [
@@ -85,7 +86,7 @@
    "gen": {
     "bwd": 0,
     "fwd": 3,
-    "lane_w": 4.0,
+    "lane_w": 3.75,
     "lanes": 3,
     "oneway": true,
     "turn_bwd": null,
@@ -94,8 +95,8 @@
      "through",
      "merge_to_left"
     ],
-    "width": 13.5,
-    "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "width": 14.2,
+    "width_src": "authored_override:s8-xsec-w536211830 (lane_edges, orthophoto)"
    },
    "highway": "motorway",
    "issues": [
@@ -125,24 +126,24 @@
  "route_edges": [
   {
    "axis": {
-    "authored_center_offset_m": 0.64,
-    "max": 1.934,
+    "authored_center_offset_m": 1.27,
+    "max": 0.061,
     "n": 84,
-    "p50": 1.863,
-    "p95": 1.903
+    "p50": 0.0,
+    "p95": 0.029
    },
    "edge": "w536211834:5195036898-5195036894",
    "edges": {
     "all_sides": {
-     "max": 3.875,
-     "n": 31,
-     "p50": 1.375,
-     "p95": 3.25
+     "max": 4.125,
+     "n": 41,
+     "p50": 2.195,
+     "p95": 3.875
     },
-    "detected_sides": 31,
+    "detected_sides": 41,
     "n": 0,
     "signed_p50": null,
-    "stations": 23,
+    "stations": 31,
     "valid_sides": 0
    },
    "lanes": {
@@ -150,13 +151,13 @@
     "gen": {
      "bwd": 0,
      "fwd": 2,
-     "lane_w": 4.25,
+     "lane_w": 3.75,
      "lanes": 2,
      "oneway": true,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 10.0,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+     "width": 10.45,
+     "width_src": "authored_override:s8-xsec-w536211834 (lane_edges, orthophoto)"
     },
     "highway": "motorway",
     "issues": [],
@@ -171,41 +172,41 @@
      "oneway": "yes"
     },
     "truth": 2,
-    "truth_src": "osm",
+    "truth_src": "orthophoto:s8-xsec-w536211834",
     "way": 536211834
    }
   },
   {
    "axis": {
-    "authored_center_offset_m": 0.38,
-    "max": 0.012,
+    "authored_center_offset_m": 3.15,
+    "max": 0.019,
     "n": 283,
     "p50": 0.0,
-    "p95": 0.0
+    "p95": 0.001
    },
    "edge": "w536211830:5195036894-5195036893",
    "edges": {
     "all_sides": {
-     "max": 6.375,
-     "n": 139,
-     "p50": 1.625,
-     "p95": 5.875
+     "max": 7.125,
+     "n": 249,
+     "p50": 1.125,
+     "p95": 5.475
     },
-    "detected_sides": 139,
-    "max": 4.625,
-    "n": 12,
-    "p50": 0.25,
-    "p95": 4.487,
-    "signed_p50": 0.25,
-    "stations": 140,
-    "valid_sides": 12
+    "detected_sides": 249,
+    "max": 3.575,
+    "n": 3,
+    "p50": 3.325,
+    "p95": 3.55,
+    "signed_p50": -3.325,
+    "stations": 137,
+    "valid_sides": 3
    },
    "lanes": {
     "edge": "w536211830:5195036894-5195036893",
     "gen": {
      "bwd": 0,
      "fwd": 3,
-     "lane_w": 4.0,
+     "lane_w": 3.75,
      "lanes": 3,
      "oneway": true,
      "turn_bwd": null,
@@ -214,8 +215,8 @@
       "through",
       "merge_to_left"
      ],
-     "width": 13.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+     "width": 14.2,
+     "width_src": "authored_override:s8-xsec-w536211830 (lane_edges, orthophoto)"
     },
     "highway": "motorway",
     "issues": [
@@ -241,51 +242,51 @@
      "turn:lanes": "through|through|merge_to_left"
     },
     "truth": 3,
-    "truth_src": "osm",
+    "truth_src": "orthophoto:s8-xsec-w536211830",
     "way": 536211830
    }
   },
   {
    "axis": {
-    "authored_center_offset_m": 0.18,
-    "max": 0.077,
+    "authored_center_offset_m": 2.07,
+    "max": 0.08,
     "n": 901,
     "p50": 0.0,
-    "p95": 0.002
+    "p95": 0.004
    },
    "edge": "w536211831:5195036893-2104266218",
    "edges": {
     "all_sides": {
-     "max": 5.375,
-     "n": 790,
-     "p50": 1.375,
-     "p95": 3.875
+     "max": 5.075,
+     "n": 828,
+     "p50": 0.875,
+     "p95": 4.325
     },
-    "detected_sides": 790,
-    "max": 3.875,
-    "n": 19,
-    "p50": 2.375,
-    "p95": 3.2,
-    "signed_p50": 2.375,
-    "stations": 447,
-    "valid_sides": 19
+    "detected_sides": 828,
+    "max": 4.175,
+    "n": 22,
+    "p50": 1.175,
+    "p95": 4.162,
+    "signed_p50": 1.175,
+    "stations": 446,
+    "valid_sides": 22
    },
    "lanes": {
     "edge": "w536211831:5195036893-2104266218",
     "gen": {
      "bwd": 0,
      "fwd": 2,
-     "lane_w": 4.0,
+     "lane_w": 3.5,
      "lanes": 2,
      "oneway": true,
      "turn_bwd": null,
      "turn_fwd": null,
-     "width": 9.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+     "width": 9.95,
+     "width_src": "authored_override:s8-xsec-w536211831 (lane_edges, orthophoto)"
     },
     "highway": "motorway",
     "issues": [],
-    "length_m": 900.8,
+    "length_m": 900.9,
     "match": true,
     "name": null,
     "ortho": null,
@@ -296,27 +297,27 @@
      "oneway": "yes"
     },
     "truth": 2,
-    "truth_src": "osm",
+    "truth_src": "orthophoto:s8-xsec-w536211831",
     "way": 536211831
    }
   },
   {
    "axis": {
-    "authored_center_offset_m": 0.37,
-    "max": 0.001,
+    "authored_center_offset_m": 2.77,
+    "max": 0.006,
     "n": 40,
     "p50": 0.0,
-    "p95": 0.0
+    "p95": 0.005
    },
    "edge": "w251431121:2104266218-1856618918",
    "edges": {
     "all_sides": {
-     "max": 3.375,
-     "n": 20,
-     "p50": 0.625,
-     "p95": 1.0
+     "max": 5.325,
+     "n": 40,
+     "p50": 2.125,
+     "p95": 3.323
     },
-    "detected_sides": 20,
+    "detected_sides": 40,
     "n": 0,
     "signed_p50": null,
     "stations": 20,
@@ -327,7 +328,7 @@
     "gen": {
      "bwd": 0,
      "fwd": 3,
-     "lane_w": 4.0,
+     "lane_w": 3.5,
      "lanes": 3,
      "oneway": true,
      "turn_bwd": null,
@@ -336,8 +337,8 @@
       "through",
       "slight_right"
      ],
-     "width": 13.5,
-     "width_src": "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+     "width": 13.45,
+     "width_src": "authored_override:s8-xsec-w251431121 (lane_edges, orthophoto)"
     },
     "highway": "motorway",
     "issues": [
@@ -363,7 +364,7 @@
      "turn:lanes": "through|through|slight_right"
     },
     "truth": 3,
-    "truth_src": "osm",
+    "truth_src": "orthophoto:s8-xsec-w251431121",
     "way": 251431121
    }
   }
@@ -425,7 +426,7 @@
    "name": "Brama Kwadrat Park (start)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/01_gate.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/01_gate.jpg",
    "stop_lines": []
   },
   {
@@ -447,7 +448,7 @@
    "name": "Dojazd do Ronda Bieżeństwa (s 230-300)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/02_s230_approach.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/02_s230_approach.jpg",
    "stop_lines": []
   },
   {
@@ -469,7 +470,7 @@
    "name": "Rondo Pamięci Bieżeństwa (dwupoziomowe)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/03_rondo_biezenstwa.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/03_rondo_biezenstwa.jpg",
    "stop_lines": []
   },
   {
@@ -491,7 +492,7 @@
    "name": "Andersa: łącznice przy s 610",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/04_s610_ramps.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/04_s610_ramps.jpg",
    "stop_lines": []
   },
   {
@@ -513,7 +514,7 @@
    "name": "Andersa s 900 (n1881569071)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/05_s900.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/05_s900.jpg",
    "stop_lines": []
   },
   {
@@ -535,7 +536,7 @@
    "name": "Andersa s 1060-1130 (włączenie)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/06_s1060_merge.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/06_s1060_merge.jpg",
    "stop_lines": []
   },
   {
@@ -557,7 +558,7 @@
    "name": "Andersa s 1270 (n10015785253)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/07_s1270.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/07_s1270.jpg",
    "stop_lines": []
   },
   {
@@ -579,7 +580,7 @@
    "name": "Skrzyżowanie z sygnalizacją s 1355-1415",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/08_signals.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/08_signals.jpg",
    "stop_lines": []
   },
   {
@@ -601,7 +602,7 @@
    "name": "Andersa s 1600 (przed Rondem Putry)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/09_s1600.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/09_s1600.jpg",
    "stop_lines": []
   },
   {
@@ -623,7 +624,7 @@
    "name": "Rondo Putry (dwupoziomowe)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/10_rondo_putry.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/10_rondo_putry.jpg",
    "stop_lines": []
   },
   {
@@ -645,7 +646,7 @@
    "name": "DK8/DK19 za Rondem Putry (s 1780-1950)",
    "ortho_islands_missing_in_gen": [],
    "ortho_src": "sheet_0.25_2024-05-27",
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/11_dk8.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/11_dk8.jpg",
    "stop_lines": []
   }
  ],
@@ -656,26 +657,26 @@
    "arrows_checked": 0,
    "arrows_not_on_ortho": 0,
    "axis_vs_osm_m": {
-    "max": 1.936,
+    "max": 0.151,
     "n": 1307,
     "p50": 0.0,
-    "p95": 0.057
+    "p95": 0.005
    },
    "edge_vs_ortho_m": {
     "all_sides": {
-     "max": 6.375,
-     "n": 980,
-     "p50": 1.375,
-     "p95": 3.875
+     "max": 7.125,
+     "n": 1158,
+     "p50": 0.925,
+     "p95": 4.325
     },
-    "detected_sides": 980,
-    "max": 4.625,
-    "n": 31,
-    "p50": 1.875,
+    "detected_sides": 1158,
+    "max": 4.175,
+    "n": 25,
+    "p50": 1.175,
     "p95": 4.125,
-    "signed_p50": 1.875,
-    "stations": 630,
-    "valid_sides": 31
+    "signed_p50": 1.175,
+    "stations": 634,
+    "valid_sides": 25
    },
    "edges": 4,
    "gen_islands_absent_on_ortho": 0,
@@ -708,26 +709,26 @@
   },
   "tile": {
    "axis_vs_osm_m": {
-    "max": 4.251,
+    "max": 5.501,
     "n": 35,
-    "p50": 0.002,
-    "p95": 2.457
+    "p50": 0.004,
+    "p95": 1.898
    },
    "edge_vs_ortho_m": {
     "all_sides": {
-     "max": 6.375,
-     "n": 2803,
-     "p50": 0.625,
-     "p95": 2.875
+     "max": 5.875,
+     "n": 2898,
+     "p50": 0.875,
+     "p95": 2.125
     },
-    "detected_sides": 2803,
+    "detected_sides": 2898,
     "max": 5.375,
-    "n": 592,
+    "n": 612,
     "p50": 0.875,
     "p95": 2.125,
     "signed_p50": -0.625,
     "stations": 1495,
-    "valid_sides": 592
+    "valid_sides": 612
    },
    "graph_vs_fresh_osm_max_m": {
     "max": 0.001,
@@ -764,7 +765,7 @@
    },
    "junction": "j:n14078157549",
    "ortho_islands_missing": 1,
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/tile_01_j_n14078157549.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/tile_01_j_n14078157549.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -781,7 +782,7 @@
    },
    "junction": "j:n5890368259",
    "ortho_islands_missing": 1,
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/tile_02_j_n5890368259.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/tile_02_j_n5890368259.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -798,7 +799,7 @@
    },
    "junction": "j:n2123983857",
    "ortho_islands_missing": 0,
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/tile_03_j_n2123983857.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/tile_03_j_n2123983857.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -815,7 +816,7 @@
    },
    "junction": "j:n2123983850",
    "ortho_islands_missing": 1,
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/tile_04_j_n2123983850.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/tile_04_j_n2123983850.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -832,7 +833,7 @@
    },
    "junction": "j:n2790268448",
    "ortho_islands_missing": 0,
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/tile_05_j_n2790268448.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/tile_05_j_n2790268448.jpg",
    "roundabout": false,
    "signalized": false
   },
@@ -849,7 +850,7 @@
    },
    "junction": "j:n2123983585",
    "ortho_islands_missing": 0,
-   "overlay": "artifacts/regen-wave-19-s25/fidelity/s8-06/overlays/tile_06_j_n2123983585.jpg",
+   "overlay": "artifacts/redo-fidelity/s8-06/overlays/tile_06_j_n2123983585.jpg",
    "roundabout": false,
    "signalized": false
   }

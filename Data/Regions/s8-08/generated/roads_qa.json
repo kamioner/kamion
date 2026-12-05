@@ -242,7 +242,7 @@
     2
    ],
    "length_m": 71.6,
-   "max_grade": 0.0569,
+   "max_grade": 0.0558,
    "overrides": [],
    "profile_rms_vs_nmt_m": 0.0,
    "sidewalk_frac": 1.0,
@@ -359,19 +359,21 @@
     2
    ],
    "length_m": 1472.5,
-   "max_grade": 0.0179,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.01,
+   "max_grade": 0.017,
+   "overrides": [
+    "s8-xsec-w251431127"
+   ],
+   "profile_rms_vs_nmt_m": 0.011,
    "sidewalk_frac": 0.0,
    "width_m": [
-    9.5
+    9.95
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w251431127 (lane_edges, orthophoto)"
    ]
   },
   {
-   "axis_smoothing_dev_max_m": 0.02,
+   "axis_smoothing_dev_max_m": 0.14,
    "bridge_m": 34.0,
    "grade_limit": 0.06,
    "highway": [
@@ -382,15 +384,22 @@
     2
    ],
    "length_m": 682.2,
-   "max_grade": 0.0434,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.187,
+   "max_grade": 0.0184,
+   "overrides": [
+    "s8-xsec-w251431127",
+    "s8-xsec-w415473451",
+    "s8-xsec-w415473452"
+   ],
+   "profile_rms_vs_nmt_m": 0.031,
    "sidewalk_frac": 0.0,
    "width_m": [
-    9.5
+    9.95,
+    10.45
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w251431127 (lane_edges, orthophoto)",
+    "authored_override:s8-xsec-w415473451 (lane_edges, orthophoto)",
+    "authored_override:s8-xsec-w415473452 (lane_edges, orthophoto)"
    ]
   },
   {
@@ -405,16 +414,22 @@
     2
    ],
    "length_m": 2154.8,
-   "max_grade": 0.0183,
-   "overrides": [],
-   "profile_rms_vs_nmt_m": 0.029,
+   "max_grade": 0.0184,
+   "overrides": [
+    "s8-xsec-w251431132",
+    "s8-xsec-w415473455",
+    "s8-xsec-w415473462"
+   ],
+   "profile_rms_vs_nmt_m": 0.035,
    "sidewalk_frac": 0.0,
    "width_m": [
-    9.5,
-    10.0
+    9.95,
+    10.45
    ],
    "width_src": [
-    "bdot10k (clamped to PTB2022 §17 ust.1 range, ADR 0301)"
+    "authored_override:s8-xsec-w251431132 (lane_edges, orthophoto)",
+    "authored_override:s8-xsec-w415473455 (lane_edges, orthophoto)",
+    "authored_override:s8-xsec-w415473462 (lane_edges, orthophoto)"
    ]
   },
   {
@@ -952,15 +967,15 @@
   "decals": {
    "gullies": 582,
    "oil": 19,
-   "patches": 286,
+   "patches": 284,
    "seal_cracks": {
-    "longitudinal": 127,
+    "longitudinal": 128,
     "transverse": 261,
-    "tris": 5286
+    "tris": 5332
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 162366,
+  "footprint_nodes": 163033,
   "fork_abreast": [],
   "fork_shifts": [],
   "fork_tapers": [],
@@ -1005,8 +1020,52 @@
   },
   "markings_overlap_removed_tris": 0,
   "median_fills": [],
-  "nmt_nodes_replaced_under_decks": 822,
-  "overrides_applied": [],
+  "nmt_nodes_replaced_under_decks": 857,
+  "overrides_applied": [
+   {
+    "id": "s8-seam-approach-z-w415473452",
+    "targets": [
+     "Bw415473452:4165411692-2104266215:0e"
+    ]
+   },
+   {
+    "id": "s8-xsec-w251431127",
+    "targets": [
+     "w251431127:5196536262-5890173683",
+     "w251431127:5890173683-4165411690"
+    ]
+   },
+   {
+    "id": "s8-xsec-w251431132",
+    "targets": [
+     "w251431132:4165411731-4165411695"
+    ]
+   },
+   {
+    "id": "s8-xsec-w415473451",
+    "targets": [
+     "w415473451:4165411690-4165411692"
+    ]
+   },
+   {
+    "id": "s8-xsec-w415473452",
+    "targets": [
+     "w415473452:4165411692-2104266215"
+    ]
+   },
+   {
+    "id": "s8-xsec-w415473455",
+    "targets": [
+     "w415473455:4165411695-4165411693"
+    ]
+   },
+   {
+    "id": "s8-xsec-w415473462",
+    "targets": [
+     "w415473462:4165411693-2576499082"
+    ]
+   }
+  ],
   "overrides_stale": [],
   "paint_clear_tris": {},
   "paint_erased_in_zones_tris": 0,
@@ -1021,26 +1080,41 @@
    {
     "axis_offset_m": 0.128,
     "chain": "c:w251431127:5890173683-4165411690",
+    "d94_shared_clearance": true,
     "end": "a",
-    "in_tile_m": 10.0,
-    "length_m": 20.0,
+    "in_tile_m": 0.5,
+    "length_m": 1.0,
     "neighbour": "s8-07",
     "step_m": 0.128,
-    "width_other": 9.5,
-    "width_own": 9.5,
-    "width_seam": 9.5
+    "width_other": 10.45,
+    "width_own": 10.45,
+    "width_seam": 10.2
+   },
+   {
+    "axis_offset_m": 0.25,
+    "chain": "c:w251431132:4165411731-4165411695",
+    "d94_shared_clearance": true,
+    "end": "b",
+    "in_tile_m": 12.5,
+    "length_m": 25.0,
+    "neighbour": "s8-09",
+    "step_m": 0.25,
+    "width_other": 10.45,
+    "width_own": 9.95,
+    "width_seam": 9.95
    },
    {
     "axis_offset_m": 0.079,
     "chain": "c:w251431132:4165411731-4165411695",
+    "d94_shared_clearance": true,
     "end": "a",
-    "in_tile_m": 13.18,
-    "length_m": 26.35,
+    "in_tile_m": 5.0,
+    "length_m": 10.0,
     "neighbour": "s8-07",
-    "step_m": 0.264,
-    "width_other": 9.5,
-    "width_own": 9.868,
-    "width_seam": 9.684
+    "step_m": 0.25,
+    "width_other": 9.95,
+    "width_own": 10.45,
+    "width_seam": 9.95
    },
    {
     "axis_offset_m": 0.132,
@@ -1057,8 +1131,8 @@
   ],
   "sides_on_carriageway_culled": {
    "kerb_tris": 2,
-   "parts": 12,
-   "side_tris": 258
+   "parts": 5,
+   "side_tris": 5
   },
   "signalised_junctions": 0,
   "through_lines": {
@@ -1073,7 +1147,7 @@
   },
   "verge_strips": {
    "chunks": 37,
-   "tris": 18361
+   "tris": 18302
   },
   "walled_ramps": []
  }

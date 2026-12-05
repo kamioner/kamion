@@ -6,13 +6,13 @@
    "look_at": [
     820.61,
     -114.968,
-    122.112
+    122.114
    ],
    "note": "driver eye 2.5 m, control route s = 154 m of 2155 m (unnamed)",
    "pos": [
-    877.038,
-    -94.477,
-    123.061
+    877.193,
+    -94.953,
+    123.07
    ],
    "route_s_m": 153.911,
    "type": "persp"
@@ -23,13 +23,13 @@
    "look_at": [
     527.934,
     -210.339,
-    126.446
+    126.445
    ],
    "note": "driver eye 2.5 m, control route s = 462 m of 2155 m (unnamed)",
    "pos": [
-    584.362,
-    -189.848,
-    126.621
+    584.517,
+    -190.323,
+    126.631
    ],
    "route_s_m": 461.734,
    "type": "persp"
@@ -44,9 +44,9 @@
    ],
    "note": "driver eye 2.5 m, control route s = 770 m of 2155 m (unnamed)",
    "pos": [
-    291.686,
-    -285.219,
-    131.934
+    291.841,
+    -285.694,
+    131.949
    ],
    "route_s_m": 769.557,
    "type": "persp"
@@ -57,13 +57,13 @@
    "look_at": [
     -57.291,
     -401.469,
-    136.262
+    136.26
    ],
    "note": "driver eye 2.5 m, control route s = 1077 m of 2155 m (unnamed)",
    "pos": [
-    -0.893,
-    -380.897,
-    136.801
+    -0.737,
+    -381.372,
+    136.808
    ],
    "route_s_m": 1077.379,
    "type": "persp"
@@ -74,13 +74,13 @@
    "look_at": [
     -349.831,
     -497.257,
-    138.177
+    138.178
    ],
    "note": "driver eye 2.5 m, control route s = 1385 m of 2155 m (unnamed)",
    "pos": [
-    -293.432,
-    -476.686,
-    139.136
+    -293.277,
+    -477.161,
+    139.137
    ],
    "route_s_m": 1385.202,
    "type": "persp"
@@ -91,13 +91,13 @@
    "look_at": [
     -642.37,
     -593.046,
-    139.799
+    139.797
    ],
    "note": "driver eye 2.5 m, control route s = 1693 m of 2155 m (unnamed)",
    "pos": [
-    -585.972,
-    -572.475,
-    140.687
+    -585.816,
+    -572.95,
+    140.695
    ],
    "route_s_m": 1693.025,
    "type": "persp"
@@ -108,13 +108,13 @@
    "look_at": [
     -934.799,
     -689.172,
-    143.331
+    143.329
    ],
    "note": "driver eye 2.5 m, control route s = 2001 m of 2155 m (unnamed)",
    "pos": [
-    -878.434,
-    -668.509,
-    143.9
+    -878.278,
+    -668.984,
+    143.907
    ],
    "route_s_m": 2000.847,
    "type": "persp"
@@ -124,11 +124,75 @@
     0.0,
     0.0
    ],
-   "height": 284.341,
+   "height": 284.338,
    "id": "ortho_tile",
    "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
    "size_m": 2048.0,
    "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -718.541,
+    145.372
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -987.906,
+    -706.657,
+    144.927
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    51.237,
+    117.215
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    987.735,
+    39.887,
+    117.034
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -344.879,
+    -1023.0,
+    141.48
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -360.126,
+    -989.193,
+    141.481
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -795.99,
+    1023.0,
+    130.794
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -794.265,
+    986.278,
+    130.408
+   ],
+   "type": "persp"
   }
  ],
  "frame": "local E,N,U (U absolute EVRF2007)",

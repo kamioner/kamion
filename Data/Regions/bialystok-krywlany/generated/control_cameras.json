@@ -133,6 +133,22 @@
    "type": "persp"
   },
   {
+   "fov_deg": 40.0,
+   "id": "krywlany_road_p11_080",
+   "look_at": [
+    750.2,
+    222.597,
+    148.49
+   ],
+   "note": "place camera: K64 P11-080 EXIF station. Heading is ESTIMATED ±10 deg; vertical framing is WORKING_VALUE.",
+   "pos": [
+    800.2,
+    309.2,
+    151.983
+   ],
+   "type": "persp"
+  },
+  {
    "center": [
     0.0,
     0.0
@@ -142,6 +158,70 @@
    "note": "orthographic top view of the whole tile for overlay on the GUGiK orthophoto",
    "size_m": 2048.0,
    "type": "ortho"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-west",
+   "look_at": [
+    -1023.0,
+    -348.825,
+    158.292
+   ],
+   "note": "View of the west seam.",
+   "pos": [
+    -1012.119,
+    -341.42,
+    158.583
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-east",
+   "look_at": [
+    1023.0,
+    173.594,
+    153.906
+   ],
+   "note": "View of the east seam.",
+   "pos": [
+    987.263,
+    183.235,
+    153.923
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-south",
+   "look_at": [
+    -59.641,
+    -1023.0,
+    154.656
+   ],
+   "note": "View of the south seam.",
+   "pos": [
+    -71.782,
+    -987.992,
+    154.31
+   ],
+   "type": "persp"
+  },
+  {
+   "fov_deg": 60.0,
+   "id": "edge-north",
+   "look_at": [
+    -559.992,
+    1023.0,
+    153.018
+   ],
+   "note": "View of the north seam.",
+   "pos": [
+    -551.276,
+    1001.65,
+    153.554
+   ],
+   "type": "persp"
   }
  ],
  "frame": "local E,N,U (U absolute EVRF2007)",

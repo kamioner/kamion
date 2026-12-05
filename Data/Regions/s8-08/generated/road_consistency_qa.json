@@ -1,8 +1,76 @@
 {
  "by_kind": {
-  "lane_blind_end": 1
+  "lane_blind_end": 1,
+  "marking_off_carriageway": 2,
+  "obstacle_in_lane": 2
  },
  "cases": [
+  {
+   "chain": "c:w251431127:5196536262-5890173683",
+   "e": -1023.76,
+   "junction": null,
+   "kind": "marking_off_carriageway",
+   "lat": 53.1454271,
+   "lon": 22.8061362,
+   "n": -727.28,
+   "on_route": true,
+   "osm_ways": [
+    251431127
+   ],
+   "surface": "none",
+   "what": "P-7b"
+  },
+  {
+   "chain": "c:w251431132:4165411731-4165411695",
+   "e": 1023.72,
+   "junction": null,
+   "kind": "marking_off_carriageway",
+   "lat": 53.1504983,
+   "lon": 22.8372292,
+   "n": -52.6,
+   "on_route": true,
+   "osm_ways": [
+    251431132,
+    415473455,
+    415473462
+   ],
+   "surface": "none",
+   "what": "P-7b"
+  },
+  {
+   "chain": "c:w251431127:5196536262-5890173683",
+   "e": -1023.74,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.1453994,
+   "lon": 22.806134,
+   "n": -730.36,
+   "on_route": true,
+   "osm_ways": [
+    251431127
+   ],
+   "s": 0.5,
+   "what": "none"
+  },
+  {
+   "chain": "c:w251431132:4165411731-4165411695",
+   "e": 1023.71,
+   "junction": null,
+   "kind": "obstacle_in_lane",
+   "lane": 0,
+   "lat": 53.1505258,
+   "lon": 22.8372316,
+   "n": -49.53,
+   "on_route": true,
+   "osm_ways": [
+    251431132,
+    415473455,
+    415473462
+   ],
+   "s": 0.5,
+   "what": "none"
+  },
   {
    "chain": "c:w274268355:2790318991-2123987041",
    "dist_from_stop_m": 10.6,
@@ -24,9 +92,12 @@
    "what": "kerb"
   }
  ],
- "count": 1,
+ "count": 5,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
- "on_route": {},
+ "on_route": {
+  "marking_off_carriageway": 2,
+  "obstacle_in_lane": 2
+ },
  "params": {
   "dz_m": 0.8,
   "kerb_ring_m": 0.3,
@@ -39,14 +110,19 @@
  },
  "region": "s8-08",
  "route_band_m": 30.0,
- "route_segments_s_m": null,
+ "route_segments_s_m": [
+  [
+   0.0,
+   2154.0
+  ]
+ ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 46,
-  "kerb_tris": 26943,
+  "kerb_tris": 26625,
   "lane_samples": 44646,
   "lane_samples_beyond_tile": 30,
-  "marking_tris": 10746,
+  "marking_tris": 10763,
   "props_checked": 440
  }
 }

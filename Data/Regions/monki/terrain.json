@@ -15,20 +15,26 @@
   "span_m": 29.0
  },
  "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
- "missing_samples": 979,
+ "missing_samples": 0,
+ "nmt_fallback": {
+  "margin_m": 0,
+  "margin_samples": 0,
+  "samples": 979,
+  "source_manifest": "gugik-nmt-2025-monki-gap-fill"
+ },
  "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
  "samples": [
   2049,
   2049
  ],
  "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
- "sha256_r16": "50d4aa597685fb443c217f84a046e019f13021473910a39b2a26c250ee5f1059",
+ "sha256_r16": "a795fbf676d44b83ff5b2fe624153020ee5f5e028bb35737d0d22fa0cae2310b",
  "source_crs": "EPSG:2180",
  "source_manifest": "gugik-nmt-2022-monki",
  "spacing_m": 1.0,
  "stats_m": {
   "max": 192.05,
-  "mean": 174.695,
+  "mean": 174.694,
   "min": 166.13
  },
  "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
