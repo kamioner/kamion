@@ -3152,3 +3152,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa na kopiach wejść rundy 51 potwierdziła pięć wariantów. Brak lub nadmiar członu: kod 1, 0/2 plików. Puste pole przechodziło z kodem 0 i zostawiało wadliwy wiersz.
 - Następny krok: `git diff -- tools/pcperf/sweep/analyze.py tools/pcperf/tests/test_sweep_analyze.py tools/pcperf/README.md` po dodaniu walidacji i testu CLI.
+
+- Krok 3. Walidacja nazw z raportem wyklucza brakujące, nadmiarowe i puste człony. Dodano test CLI ze starymi wynikami i ścieżką względną oraz opis kodu 2.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

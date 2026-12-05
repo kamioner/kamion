@@ -1,6 +1,7 @@
 """Próby B-287 na syntetycznych raportach playera, bez uruchamiania gry."""
 import csv
 import json
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -62,6 +63,45 @@ def read_fit(path):
         pytest.fail(f"Not valid JSON: {value}")
     return json.loads((path / "fit.json").read_text(encoding="utf-8"),
                       parse_constant=invalid_constant)
+
+
+@pytest.mark.parametrize("third_name", [
+    "valid-2__unc-High",
+    "valid-2",
+    "valid-2__unc-High__extra",
+    "__unc-High",
+    "valid-2__",
+    " __unc-High",
+])
+def test_sweep_cli_writes_fresh_outputs_for_valid_names(tmp_path, third_name):
+    root = tmp_path / "series"
+    for i, (tris, draws) in enumerate([(1, 1), (2, 1), (1, 2)]):
+        make_report(root, f"valid-{i}", tris=tris, draws=draws, frame=2 + 3 * tris + 4 * draws)
+    third = root / "runs" / "valid-2__unc-High"
+    valid_name = third.name == third_name
+    if not valid_name:
+        third.rename(third.with_name(third_name))
+    (root / "runs" / "no-report").mkdir()
+    for product in ("summary.csv", "fit.json"):
+        (root / product).write_text("stale output", encoding="utf-8")
+
+    analyzer = Path(__file__).resolve().parents[1] / "sweep" / "analyze.py"
+    result = subprocess.run([sys.executable, "-X", "utf8", "-B", str(analyzer), root.name],
+                            cwd=tmp_path, capture_output=True, encoding="utf-8", check=False)
+
+    assert result.returncode == (0 if valid_name else 2), result.stderr
+    if valid_name:
+        assert not result.stderr
+    else:
+        assert str(root / "runs" / third_name) in result.stderr
+        assert "<point>__<cfg>" in result.stderr
+        assert "no-report" not in result.stderr
+    count = 3 if valid_name else 2
+    with (root / "summary.csv").open(newline="", encoding="utf-8") as file:
+        assert [row["point"] for row in csv.DictReader(file)] == [f"valid-{i}" for i in range(count)]
+    high = read_fit(root)["High"]
+    assert (high["candidates"], high["n"]) == (count, count)
+    assert high["reason"] == (None if valid_name else "insufficient_samples")
 
 
 @pytest.mark.parametrize(("metadata", "diagnostic"), [
