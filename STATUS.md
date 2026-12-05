@@ -3364,3 +3364,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, raport rundy 62, HANDOVER i ADR 0229, 0266, 0267. Historia skryptu zawiera ochronę plików śledzonych i obrazów z raportów. Limit pięciu jest nadal stosowany przed walidacją kandydatów.
 - Następny krok. Dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py`.
+
+- Krok 2. Dopisano regresje dla pustych plików, obcych sufiksów, katalogów, dowiązań oraz pełnej macierzy nazw Androida. Na wersji bazowej 4 regresje zawiodły, 6 prób przeszło, 1 pominięto z powodu uprawnień do dowiązań plikowych Windows.
+- Następny krok. Poprawić selekcję APK i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py`.
