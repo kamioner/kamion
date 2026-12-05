@@ -3066,3 +3066,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md z TOP-20 rundy 48, trzema wierszami B-480–B-482 i dowodami. Odczyt preflight etapu 2 objął 81 kafli i zwrócił kod 0. Zgodność kopii centralnej potwierdzono sumami SHA-256.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r48-s25/proba.py`, następnie osobne zlecenia według WYNIKI.md.
+
+## codex-b481-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 48, HANDOVER i ADR 0010–0012. B-481 pozostaje otwarte: preflight zwraca 0 dla kroku 8 B i elementu 12 B. Próba B-474 zwraca 1, a etapy 1 i 2 na dostępnych danych zwracają 0.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
