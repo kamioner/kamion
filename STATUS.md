@@ -3228,3 +3228,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź i czystą bazę 3d47a2124. Przeczytano reguły, standard anti-slop, raport rundy 54 oraz dokumentację buildu i dystrybucji. Ostatnie ID audytu to B-500.
 - Następny krok: `rg --files scripts tools tests` i przegląd kandydatów z deduplikacją raportów rund 10–54.
+
+- Krok 2. Przeszukano 816 raportów, w tym 45/45 rund 10–54. Próby potwierdziły trzy luki. Brak pliku Mono daje kod pakowania 0. Nadmiarowe pole w CSV zmienia wynik streamingu z 1 na 0. Zmienione proporcje jednego kadru usuwają znacznik z planszy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tests/dist/test_package_windows.py tests/scripts/test_map_audit_sheets.py`.
