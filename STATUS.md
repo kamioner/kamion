@@ -3311,3 +3311,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Opublikowano WYNIKI.md z propozycją wpisu B-508, czterema PNG, sondą i logami. Zweryfikowano SHA-256 54 plików i cele 16 odnośników. Odbiór offline zaliczony. Unity i świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b508-s25/WYNIKI.md' -Encoding utf8`, potem `& $wg -X utf8 -B scripts/d3d-summary.py $paraAB` dla pary pomiarów z tego samego playera.
+
+## codex-b509-s25
+
+- Krok 1. Sprawdzono zasady, ADR 0012, raport rundy 59, HANDOVER i kod. B-509 pozostaje otwarte: preflight sprawdza widoki akcesorów, a importer odczytuje POSITION we wszystkich siatkach wskazanych przez węzły.
+- Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py -k position`.
+
+- Krok 2. Regresje High i Low odtwarzają 12 oczekiwanych niepowodzeń przed poprawką. Trzy kontrole zaliczone, w tym odczyt zgodnych danych obu tierów i istniejąca próba zakresów.
+- Następny krok: wdrożyć sprawdzanie POSITION i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 3. Wdrożono sprawdzanie indeksu POSITION w siatkach wskazanych przez węzły GLB. Dystrybucja i cztery bramki GIS: 518 zaliczonych. Perf: 111. Audio: 286 z 1 ostrzeżeniem SciPy.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b509-s25/proba.py` i obejrzeć PNG z wynikami.
+
+- Krok 4. Powtórzono próbę rundy 59 na identycznych GLB. High i Low: poprawny indeks 0 → 0, pięć wadliwych wejść 0 → 1. Odczyt eksportu knyszyn: 64 chunki i 0 błędów przed i po. Obejrzano dwie plansze i archiwalną parę High.
+- Następny krok: opublikować `Copy-Item -Path 'artifacts/codex-b509-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b509-s25' -Force` po zapisaniu WYNIKI.md.
+
+- Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-509, planszami i logami. Potwierdzono zgodność SHA-256 14 plików i cele 16 odnośników. Odbiór offline zaliczony, świeże kadry i import Unity #12: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`, następnie planowa kontrola Unity według WYNIKI.md.

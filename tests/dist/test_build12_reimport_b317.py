@@ -531,10 +531,59 @@ def test_accessor_without_buffer_view_keeps_existing_behavior(preflight, tmp_pat
     assert not capsys.readouterr().err
 
 
+@pytest.mark.parametrize("tier,path", [("High", CHUNK), ("Low", LOW)])
+@pytest.mark.parametrize("attributes,diagnostic", [
+    pytest.param({"POSITION": 0}, None, id="valid"),
+    pytest.param({"POSITION": 2}, "=2", id="past-end"),
+    pytest.param({"POSITION": -1}, "=-1", id="negative"),
+    pytest.param({"POSITION": "0"}, "='0'", id="string"),
+    pytest.param({"POSITION": False}, "=False", id="boolean"),
+    pytest.param({}, "=None", id="missing-position"),
+    pytest.param(None, "=None", id="missing-attributes"),
+])
+def test_mesh_primitive_position_in_reimport(preflight, tmp_path, capsys, tier, path, attributes, diagnostic):
+    views = [{"buffer": 0, "byteLength": 36}, {"buffer": 0, "byteOffset": 36, "byteLength": 6}]
+    accessors = [
+        {"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3},
+        {"bufferView": 1, "componentType": 5123, "type": "SCALAR", "count": 3},
+    ]
+    valid_primitive = {"attributes": {"POSITION": 0}, "indices": 1}
+    primitive = {"indices": 1}
+    if attributes is not None:
+        primitive["attributes"] = attributes
+    content = glb_with_buffer(
+        {"byteLength": 42}, 44, bufferViews=views, accessors=accessors,
+        meshes=[
+            {"primitives": [{"attributes": {"POSITION": 2}}]},  # Unreferenced.
+            {"primitives": [valid_primitive, primitive]},
+        ],
+        # GlbReader visits all nodes, including ones outside the selected scene.
+        nodes=[{}, {"mesh": 1}, {"mesh": 1}], scenes=[{"nodes": [0]}], scene=0,
+    )
+    (tmp_path / path).write_bytes(content)
+
+    code = preflight()
+    result = capsys.readouterr()
+    if diagnostic is None:
+        assert code == 0
+        assert not result.err
+    else:
+        assert code == 1
+        assert not result.out
+        assert len(result.err.splitlines()) == 1
+        assert f"kafel knyszyn, chunk 0_0, {tier}: {path.as_posix()}" in result.err
+        assert f"meshes[1].primitives[1].attributes.POSITION{diagnostic}" in result.err
+        assert "liczba akcesorów: 2" in result.err
+    assert (tmp_path / path).read_bytes() == content
+
+
 def test_embedded_accessor_is_checked_without_reading_bin(preflight):
     views = [{"buffer": 0, "byteLength": 37}]
     accessors = [{"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3}]
-    content = glb_with_buffer({"byteLength": 37}, 40, bufferViews=views, accessors=accessors)
+    content = glb_with_buffer(
+        {"byteLength": 37}, 40, bufferViews=views, accessors=accessors,
+        meshes=[{"primitives": [{"attributes": {"POSITION": 0}}]}], nodes=[{"mesh": 0}],
+    )
     stream = io.BytesIO(content)
     read = Mock(wraps=stream.read)
     stream.read = read
