@@ -3202,3 +3202,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Preflight sprawdza JSON instancji każdego chunka obok obu GLB. Korzysta z tej samej reguły nazwy co importer Windows. 90/90 testów celowanych, w tym 9 nowych przypadków regresji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b495-s25/tmp-dist-gis tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Dystrybucja i cztery wymagane bramki GIS 448/448, perf 111/111, audio 280/280 z ostrzeżeniem SciPy o długości segmentu. Niezależny przegląd `caf77dd3c` bez istotnych uwag.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b495-s25/proba.py`, następnie obejrzeć PNG i opublikować raport z dowodami.
