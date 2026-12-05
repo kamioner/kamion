@@ -3194,3 +3194,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md, sondę i dowody rundy 53. Potwierdzono sumy SHA-256 83 plików i istnienie 36 celów odnośników. Żadna z trzech propozycji nie wymaga odświeżenia kafla w ramach audytu.
 - Następny krok lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r53-s25/WYNIKI.md' -Encoding utf8
+
+## codex-b496-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, ADR 0273 i raport rundy 53. Na bazie 432645c06 oba czytniki CSV nadal są tolerancyjne. HANDOVER i centralne raporty bez dowodu wcześniejszej poprawki. Odtworzono obie błędne akceptacje na danych rundy 53.
+- Następny krok: `git diff -- scripts/stream-report.py tests/gis/test_stream_report_0273.py` po włączeniu ścisłego parsera i dodaniu regresji.
