@@ -62,7 +62,7 @@ function Start-FixturePlayer([Diagnostics.ProcessStartInfo]$info) {
     Set-Content -LiteralPath $log -Value @($boot; if ($confirmation) { $confirmation })
     if ($caseName -ne 'no-shot') { Set-Content -LiteralPath $shot "synthetic shot $caseName" }
     switch ($caseName) {
-        'legacy' {}
+        'legacy' { Write-FixturePair $localLow 16 }
         'stale-only' {}
         'parallel' {}
         'summary-only' { Write-FixturePair $diag 16 @('summary.json') }

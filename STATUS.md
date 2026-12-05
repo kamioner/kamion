@@ -3370,3 +3370,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Regresja PowerShell zaliczyła 28/28 prób przy stałym znaczniku czasu, w tym 16 ms w obu kontrolach, 16/16 pominięć w wariantach niepotwierdzonych i 8/8 oczekiwanych kodów 4. Atrybucję policzył właściwy parser z syntetycznym CSV sondy.
 - Następny krok: wykonać cztery budżety GIS przez `wgpy.cmd -m pytest -q`, testy w `tools/perf` i skrypt `test-audio.ps1`.
+
+- Krok 4. Powtórzono 28/28 prób po dodaniu świeżego zapisu starszego playera do LocalLow. Obejrzano plansze przed i po oraz archiwalne PNG High clear i overcast.
+- Następny krok: zapisać `artifacts/codex-b517-s25/WYNIKI.md` po zakończeniu pytest i skopiować wskazane dowody do centralnych artefaktów.
