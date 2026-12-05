@@ -3019,3 +3019,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda CLI odtworzyła B-476 (G3: 1280 × 960 → 1280 × 720, kod 0 → 0, ucięty PNG: kod 6) i B-477 (D3D: 1 → 0 sparowanych trybów, kod 0 → 0). Przeszukano 778 raportów WYNIKI, w tym 36 rund 10–45, oraz BACKLOG, ODBIOR i HANDOVER.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py`; osobno zestaw G3.
+
+- Krok 3. GIS i D3D: 103 zaliczone. G3: 31 zaliczonych, 6 pominiętych, 0 porażek. Obejrzano cztery PNG. Zweryfikowano SHA-256 wszystkich 37 plików dowodowych po skopiowaniu do centralnego katalogu. Unity, player, import i generatory: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r46-s25/WYNIKI.md'`. Potwierdzić ID i zlecić B-476 oraz B-477 osobno według kryteriów w raporcie.
