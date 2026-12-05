@@ -169,6 +169,44 @@ def test_nonfinite_threshold_reports_argument(tmp_path, capsys, threshold, joine
     assert report["error"] in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("offset", ["nan", "inf", "-inf"])
+@pytest.mark.parametrize("joined", [False, True])
+def test_nonfinite_offset_reports_argument(tmp_path, capsys, offset, joined):
+    _write(tmp_path, [(10.5, 55), (11.5, 60)], [(11.5, 2, 1), (12.5, 35, 1)])
+    output = tmp_path / "pacing.json"
+    output.write_text('{"slow_clean":1}', encoding="utf-8")
+    args = [f"--offset-s={offset}"] if joined else ["--offset-s", offset]
+
+    assert pa.main([str(tmp_path), *args, "--json", str(output)]) == 2
+    raw = output.read_text(encoding="utf-8")
+    report = json.loads(raw)
+    assert raw == json.dumps(report, indent=2, allow_nan=False)
+    assert set(report) == {"status", "error"}
+    assert report["status"] == "invalid_offset"
+    assert f"--offset-s {offset}" in report["error"]
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.strip() == f"invalid_offset: {report['error']}"
+
+
+@pytest.mark.parametrize("offset, expected", [
+    ("0.5", (1, 1, 0)),
+    ("0", (2, 0, 0)),
+    ("-2", (1, 0, 1)),
+])
+@pytest.mark.parametrize("joined", [False, True])
+def test_finite_offset_matches_sysload(tmp_path, offset, expected, joined):
+    _write(tmp_path, [(10.5, 55), (11.5, 60)], [(11.5, 2, 1), (12.5, 35, 1)])
+    output = tmp_path / "pacing.json"
+    args = [f"--offset-s={offset}"] if joined else ["--offset-s", offset]
+
+    assert pa.main([str(tmp_path), *args, "--json", str(output)]) == 0
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert report["offset_s"] == float(offset)
+    assert report["slow"] == 2
+    assert tuple(report[key] for key in ("slow_clean", "slow_contended", "slow_unsampled")) == expected
+
+
 @pytest.mark.parametrize("metadata", [
     None, "{", "{}", '{"recording":[]}', '{"recording":{}}',
     *[f'{{"recording":{{"windowStartRealtime_s":{value}}}}}'

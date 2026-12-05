@@ -3279,3 +3279,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard anti-slop, ADR 0333, HANDOVER i raport rundy 57. Tylko raport rundy opisuje B-507. Na `3b30757ca` CLI nadal przyjmuje nieskończone przesunięcie próbnika i przekazuje je do dopasowania.
 - Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py -k offset`.
+
+- Krok 2. Próby na wersji bazowej: 6 oczekiwanych niepowodzeń dla `nan`, `inf` i `-inf` w dwóch zapisach argumentu, 6 zaliczonych kontroli skończonych wartości.
+- Następny krok: rozszerzyć obsługę osobnego tokena i dodać walidację, potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
