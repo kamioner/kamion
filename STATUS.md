@@ -3445,3 +3445,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/dist/test_build12_region_scenes.py tests/dist/test_build_hygiene.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 4. Pytest przez wgpy.cmd zaliczył 585/585, w tym 77/77 GIS. Obejrzano cztery PNG i zapisano WYNIKI.md z kryteriami integracji. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12, z ustawionymi `$stage` i `$meta.log`. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log`
+
+## codex-b528-s25 — B-528
+
+- Krok 1. Przeczytano zasady, raport rundy 68 i ADR 0012. W HANDOVER i raportach znaleziono zgłoszenie B-528, a w kodzie brak kontroli czterech pól transformacji obecnej w GlbReader przed filtrowaniem węzłów bez siatki.
+- Następny krok po dopisaniu regresji High/Low. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py -k node_transform`
