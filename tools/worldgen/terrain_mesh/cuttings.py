@@ -22,7 +22,7 @@ PORTAL_FEATHER_M = 4.0  # WORKING_VALUE: taper to the bank outside the mapped lo
 PORTAL_EDGE_RISE = 0.30  # WORKING_VALUE: maximum median/shoulder rise above the asphalt edge
 TOE_BLEND_M = 2.0  # WORKING_VALUE: fade into the verge away from the mapped wall face
 TOE_MAX_RISE_M = 1.0  # WORKING_VALUE: exclude upper-level verges from the toe adjustment
-TOE_FILTER_SIGMA_M = 0.8  # WORKING_VALUE: smooth teeth at the scale of the 1 m grid
+TOE_PROFILE_UNDER_M = 0.25  # WORKING_VALUE: terrace below the adjacent lower surface
 BANK_ASPHALT_MARGIN_M = 0.25  # WORKING_VALUE: clearance for the strip between sampled stations
 
 
@@ -247,11 +247,17 @@ def grade_wall_toes(z, hf, parts, protected, surface, *, carriage_floor=None, pa
         blend = np.clip((GRADE_REACH_M - dist) / 4.0, 0.0, 1.0)
         graded = ht + blend * (target - ht)
         if carriage_floor is not None:
-            # Smooth the low toe before burying the verge edge. Cap the
-            # filter input at the berm grade so the bank cannot leak through.
-            filtered = ndimage.gaussian_filter(np.minimum(graded, low[k]), TOE_FILTER_SIGMA_M)
+            # A common longitudinal profile on both sides of the face
+            # prevents each grid diagonal from following a different soil
+            # level at the toe. Interpolate between wall stations across
+            # the full width of the near-terrain cells.
+            chainage = np.r_[0., np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+            unit = tangent / np.maximum(length[:, None], 1e-9)
+            along = np.sum((xy - P[k.ravel()]) * unit[k.ravel()], axis=1).reshape(ht.shape)
+            profile = np.interp(chainage[k] + along, chainage, low) - TOE_PROFILE_UNDER_M
             toe = np.clip((WALL_BERM_M - dist) / (WALL_BERM_M - TOE_BLEND_M), 0.0, 1.0)
-            graded -= toe * np.maximum(graded - filtered, 0.0)
+            toe = toe * toe * (3.0 - 2.0 * toe)
+            graded += toe * (profile - graded)
             # A portal can straddle the feather. Do not mix the upper level
             # back into a lower carriageway cell there.
             graded = np.where(road, np.minimum(graded, floor), graded)

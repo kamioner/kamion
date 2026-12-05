@@ -3184,3 +3184,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Starosielce zapisane w 4574,8 s: po 64 chunki High oraz Low. Południe: 2 → 0 i 429 → 0 trafień >0,15 m w LOD0 po 4550 prób. Północ bez trafień w 8710 próbach na jezdnię. W chase stopa fartucha z +5,256–5,322 m zeszła na ok. −0,04 m względem siatki gruntu. Pełne eksporty obu kafli przeniesiono do katalogu dowodów ze sprawdzonymi SHA-256.
 - Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/vqa-run.txt -Tail 10`; zaczekać na import i 12 PNG, potem uruchomić `compare-vqa.ps1`.
+
+- Krok 9. Unity potwierdziło zniknięcie dwóch stożków Wiaduktu w obu pogodach. W zbliżeniu ławy pozostała część ząbków. Dodano wspólny interpolowany profil przez oczka po obu stronach lica, z zachowaniem podłogi asfaltu. Test celowany 15/15.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-slope2-w669-s25/run-refined.ps1`; po zwolnieniu slotu z pierwszej VQA ponownie wyeksportować oba kafle i porównać nieobjęte korektą chunki.

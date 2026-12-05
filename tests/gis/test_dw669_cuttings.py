@@ -83,6 +83,24 @@ def test_cutting_keeps_lower_asphalt_open_where_an_upper_road_masks_it():
     np.testing.assert_array_equal(proposed[:, -1], z[:, -1])
 
 
+def test_wall_toe_interpolates_one_profile_across_the_near_grid_cells():
+    j, i = np.indices((41, 41))
+    z = 120. + .02 * i + .4 * ((i + j) % 2)
+    hf = SimpleNamespace(z=z, x0=0., y1=40.)
+    x = np.arange(6., 35.)
+    wall = np.column_stack([x, np.full_like(x, 20.25)])
+    floor = np.full_like(z, np.inf)
+    floor[21:23, 8:32] = 119.6
+    result = cuttings.grade_wall_toes(
+        z, hf, [wall], np.zeros(z.shape, bool),
+        lambda e, n: 120. + .02 * e + np.where(n > 20.25, 6., 0.),
+        carriage_floor=floor, paving=np.isfinite(floor),
+    )
+    at_face = chunks.sample_surface(result, 0, 40, x[6:-6], np.full_like(x[6:-6], 20.25))
+    np.testing.assert_allclose(at_face, 120. + .02 * x[6:-6] - cuttings.TOE_PROFILE_UNDER_M, atol=1e-4)
+    assert np.all(result[21:23, 8:32] <= floor[21:23, 8:32])
+
+
 def test_open_underpass_holds_the_lower_asphalt_and_grades_the_berm():
     z = np.full((65, 65), 127.0)
     floor = np.full(z.shape, np.inf)
