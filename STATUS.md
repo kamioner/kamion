@@ -3081,3 +3081,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. Dystrybucja 334/334. GIS 73 zaliczone, 4 porażki jak na bazie (stretch_04, 2 007 182 trójkąty High przy limicie 2 000 000). Przejrzano plansze przed/po i archiwalną parę High clear/overcast. Kafle do odświeżenia: 0.
 - Raport i dowody skopiowane do centralnego `artifacts/codex-b480-s25` i sprawdzone sumami SHA-256.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/package-windows.py '<kopia-buildu>' --out-dir '<osobny-katalog>' --dry-run`, następnie pakowanie i odbiór zgodnie z WYNIKI.md.
+
+## codex-backlog-r49-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 48 i stan integracji #12. B-480–B-482 są już w bazie `293410e4b`. Do prób wybrano parser pamięci PC, ochronę PNG raportów i audyt licencji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r49-s25/proba.py`.
