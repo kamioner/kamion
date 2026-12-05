@@ -3231,3 +3231,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby na obu etapach odtworzyły 18 błędnych akceptacji (kod 0), przy 26 zaliczonych kontrolach. Zapisano pytest-przed.log i przed.xml.
 - Następny krok: wdrożyć sprawdzenie ustawień bez logu, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_region_scenes.py`.
+
+- Krok 3. Preflight bez logu odczytuje konfigurację przekazanego projektu, sprawdza pierwszą włączoną scenę i oba pliki. 48/48 prób scen. Sprawdzenie logu działa także dla historycznego buildu po lokalnym usunięciu Boot i ustawień.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

@@ -83,13 +83,26 @@ def test_incomplete_startup_settings(build12, tmp_path, capsys, scene, defect):
     assert reason[defect] in failure
 
 
-def test_boot_must_be_first_enabled_scene(build12, tmp_path, capsys):
+@pytest.mark.parametrize("first", [BASE_SCENES[1], "Assets/Extra Scene.unity"], ids=["driving-lab", "space-in-path"])
+def test_boot_must_be_first_enabled_scene(build12, tmp_path, capsys, first):
     run, _ = build12
-    write_build_settings(tmp_path / "game", [(scene, 1) for scene in reversed(BASE_SCENES)])
+    entries = [(first, 1), (BASE_SCENES[0], 1)]
+    if first != BASE_SCENES[1]:
+        entries.append((BASE_SCENES[1], 1))
+    write_build_settings(tmp_path / "game", entries)
     assert run() == 1
     failure, = capsys.readouterr().err.splitlines()
-    assert BASE_SCENES[0] in failure and BASE_SCENES[1] in failure
+    assert BASE_SCENES[0] in failure and first in failure
     assert "pierwsza włączona scena" in failure
+
+
+def test_missing_editor_build_settings(build12, tmp_path, capsys):
+    run, _ = build12
+    (tmp_path / "game/ProjectSettings/EditorBuildSettings.asset").unlink()
+    assert run() == 1
+    failure, = capsys.readouterr().err.splitlines()
+    assert "Brak pliku" in failure and "EditorBuildSettings.asset" in failure
+    assert all(scene in failure for scene in BASE_SCENES)
 
 
 def test_finished_log_does_not_depend_on_current_startup_settings(build12, tmp_path, capsys):

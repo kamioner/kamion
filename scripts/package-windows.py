@@ -231,7 +231,7 @@ def _base_scenes(path: Path = EDITOR_BUILD_SETTINGS) -> list[str]:
         if m:
             enabled = m.group(1) == "1"
             continue
-        m = re.match(r"\s*path:\s*(\S+\.unity)\s*$", line)
+        m = re.match(r"\s*path:\s*(.+?\.unity)\s*$", line)
         if m and enabled:
             scenes.append(m.group(1))
     return scenes
