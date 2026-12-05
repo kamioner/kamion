@@ -101,6 +101,20 @@ def reject_json_constant(value: str) -> None:
     raise ValueError(f"niedozwolona stała {value}")
 
 
+def check_instances(path: Path) -> None:
+    raw = path.read_text(encoding="utf-8-sig")
+    if not raw:
+        raise ValueError("pusty plik")
+    try:
+        document = json.loads(raw, parse_constant=reject_json_constant)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"wadliwy JSON (wiersz {exc.lineno}, kolumna {exc.colno})") from exc
+    except RecursionError as exc:
+        raise ValueError("zbyt głęboko zagnieżdżony JSON") from exc
+    if not isinstance(document, dict) or not isinstance(document.get("instances"), list):
+        raise ValueError("instances: oczekiwano listy w obiekcie JSON")
+
+
 def check_glb_accessor_view_indices(accessors: object, view_count: int) -> None:
     if not isinstance(accessors, list):
         return
@@ -304,16 +318,21 @@ def reimport_chunk_errors(tile: str) -> list[str]:
                           f"{id_field} musi być niepustym tekstem")
             continue
         low = chunk.get("low")
-        for tier, field, file in (("High", "file", chunk.get("file")),
-                                  ("Low", "low.file", low.get("file") if isinstance(low, dict) else None)):
-            context = f"kafel {tile}, chunk {chunk_id}, {tier}: "
+        instances = chunk.get("instances")
+        for label, field, file, validate in (
+            ("High", "file", chunk.get("file"), check_glb_header),
+            ("Low", "low.file", low.get("file") if isinstance(low, dict) else None, check_glb_header),
+            ("instancje", "instances.file", instances.get("file") if isinstance(instances, dict) else None,
+             check_instances),
+        ):
+            context = f"kafel {tile}, chunk {chunk_id}, {label}: "
             # RegionImporter używa Path.GetFileName i otwiera plik w katalogu world.
             name = ntpath.basename(file) if isinstance(file, str) else ""
             if not name.strip() or name in (".", "..") or "\x00" in name:
                 errors.append(f"Nieprawidłowy manifest importu: {context}{manifest_path}: "
                               f"chunks[{index}].{field} musi wskazywać nazwę pliku")
                 continue
-            error = reimport_input_error(f"{world_dir}/{name}", check_glb_header, context=context)
+            error = reimport_input_error(f"{world_dir}/{name}", validate, context=context)
             if error:
                 errors.append(error)
     return errors

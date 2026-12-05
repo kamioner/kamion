@@ -3199,3 +3199,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0012 i raport rundy 53. `HANDOVER.md`, raporty i kod potwierdzają, że preflight sprawdza trasę oraz High/Low, a `RegionImporter` dodatkowo odczytuje plik wskazany przez `chunks[].instances.file`. Baza porównania `432645c06`.
 - Następny krok: rozszerzyć walidację, potwierdzić regresję przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 2. Preflight sprawdza JSON instancji każdego chunka obok obu GLB. Korzysta z tej samej reguły nazwy co importer Windows. 90/90 testów celowanych, w tym 9 nowych przypadków regresji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b495-s25/tmp-dist-gis tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
