@@ -3498,3 +3498,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzono pomiar w przekrojach ±1 m. Dwa alarmy 0,131/0,103 m obejmowały rzeczywiste uskoki 0,098/0,073 m i pochylenie, więc dodano kotwice również dla nich. Razem 20 par kotwic, 19 kafli. Test parowania danych 10 PASS; cztery bramki budżetowe 77 PASS.
 - Następny krok: `Get-Content artifacts/codex-build12-seamz-s25/proba-d.log` i zmierzenie próbnego GLB s8-03 z opublikowanym s8-02.
+
+- Krok 5. Izolowany etap dróg s8-03 na D: zakończony w 216,6 s. Pomost z opublikowanym s8-02 zmienił się z 8,513 do 0,005 m w LOD0 i kolizji. Zachodni szew z opublikowanym s8-04 ma po jednostronnej próbie maks. 0,584 m. Testy końcowe: 87 PASS (55,35 s). Obejrzano przekroje PNG i archiwalne kadry High, świeże kadry pozostają do odbioru po pełnym imporcie.
+- Następny krok dla lidera: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Plan -RunId build12-seamz -Lanes 3 -Queue artifacts/codex-build12-seamz-s25/queue-runner.csv`.
