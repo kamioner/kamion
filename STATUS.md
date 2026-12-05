@@ -2928,3 +2928,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano plansze przed/po oraz archiwalne kadry High clear i overcast. Raport WYNIKI.md i dowody zapisano w dwóch lokalizacjach. Unity i generatory świata: 0 uruchomień, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b459-s25/WYNIKI.md'` i odbiór kopii telemetrii zgodnie z raportem.
+
+## codex-backlog-r39-s25 · rozpoznanie
+- Baza 1a953a5e2. Przeczytane reguły, anti-slop, raport r38, HANDOVER i kontrakty PC, streamingu oraz dystrybucji. B-459 jest w bazie, B-460 figuruje jako osobne zlecenie.
+- Następny krok: `rg --files scripts -g '*.py'` i porównanie narzędzi z wcześniejszymi rundami.
