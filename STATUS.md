@@ -3429,3 +3429,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 854 raporty, w tym 57/57 wymaganych rund. Sonda potwierdziła B-526 dla 274 i 326 scen (oba warianty kod 0) oraz B-527 (13 → 0 czystych i 0 → 13 zakłóconych przy zmianie kolejności próbek).
 - Następny krok: `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy scen i atrybucji.
+
+- Krok 3. Zaliczone testy offline: GIS 77/77, sceny i higiena buildu 118/118, atrybucja 59/59. Obejrzano cztery PNG. Opublikowano WYNIKI.md i dowody, zweryfikowano SHA-256 25 plików oraz 30 linków.
+- Następny krok lidera po publikacji #12: `& $wg -X utf8 -B artifacts/codex-backlog-r67-s25/proba.py`, następnie osobno zlecić B-526 i B-527 według WYNIKI.md. Kafle do odświeżenia: 0.
