@@ -3149,3 +3149,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raport rundy 51 i historię pakowacza. B-465 obsługuje pustą DLL. W planie B-491 nadal brakuje SHA-256 i rozmiaru biblioteki.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b491-s25/proba.py przed`.
+
+- Krok 2. Próba na bazie potwierdziła podmianę jednego bajtu przy 9 B. Świeży cel dostał trzy produkty, a ponowienie zmieniło SHA-256 wszystkich trzech. Oba przebiegi zwróciły 0.
+- Następny krok: `rg -n 'UNITY_PLAYER_DLL|expected_files' scripts/package-windows.py`; uzupełnić plan i użyć istniejącego porównania w ZIP-ie.
