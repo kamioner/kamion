@@ -200,7 +200,8 @@ def main(argv=None) -> int:
     rows = [r for pair in args.pairs for r in measure(*pair.split(":"), ways, worlds)]
     for r in rows:
         print(f"{r['a']} | {r['b']} way {r['osm_way']} {tuple(r['xy'])}: {r['z_a']} / {r['z_b']} "
-              f"dz {r['dz']}, collision {r['collision_dz']} {r['status']}")
+              f"dz {r['dz'] if r['dz'] is not None else r['lod0_dz_range']}, "
+              f"collision {r['collision_dz'] if r['collision_dz'] is not None else r['collision_dz_range']} {r['status']}")
         if args.overrides and r["status"] == "FAIL" and r["dz"] is not None and abs(r["dz"]) > TOL_M:
             zm = round((r["z_a"] + r["z_b"]) / 2, 3)
             for tile, node in ((r["a"], r["node_a"]), (r["b"], r["node_b"])):

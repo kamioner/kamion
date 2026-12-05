@@ -115,3 +115,32 @@ def test_locked_deck_height_is_exact_and_conflicting_clearance_is_reported():
     assert z[0] == 110.0
     assert z[7] == pytest.approx(111.0, abs=1e-4)
     assert not ok
+
+
+def test_build12_anchors_are_paired_on_the_same_osm_way():
+    import yaml
+
+    tiles = QA.ROOT / "Data" / "Regions"
+    anchors = {}
+    for path in sorted(tiles.glob("*/overrides.yaml")):
+        source = path.read_text(encoding="utf-8")
+        if "build12-seam-z-w" not in source:
+            continue
+        tile = path.parent.name
+        ends = QA.boundary(tile)
+        for item in yaml.safe_load(source)["overrides"]:
+            if not item["id"].startswith("build12-seam-z-w"):
+                continue
+            way = int(item["id"].split("-")[3][1:])
+            node = item["target"]["node"]
+            matching = [e for e in ends if e.node == node and e.way == way]
+            assert matching, (tile, item["id"], node)
+            assert item["set"]["seam_z_lock"] is True
+            anchors.setdefault(item["id"], []).append((tile, matching[0].xy, item["set"]["z"]))
+
+    assert len(anchors) == 20
+    for label, rows in anchors.items():
+        assert len(rows) == 2, label
+        (a, xy_a, z_a), (b, xy_b, z_b) = rows
+        assert a != b and z_a == z_b, label
+        assert np.linalg.norm(np.subtract(xy_a, xy_b)) < QA.MATCH_M, label

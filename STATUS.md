@@ -3495,3 +3495,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano 18 wspólnych kotwic jako 36 jawnych wpisów w 15 kaflach. Solver zachowuje rzędną w równaniu profilu i raportuje sprzeczny prześwit. Regresja sondy i profilowania: 9 PASS. Rozdzielono etap dróg w build_world do izolowanej próby GLB.
 - Następny krok: `pwsh artifacts/codex-build12-seamz-s25/proba-d.ps1` po zakończeniu bieżących testów budżetowych.
+
+- Krok 4. Powtórzono pomiar w przekrojach ±1 m. Dwa alarmy 0,131/0,103 m obejmowały rzeczywiste uskoki 0,098/0,073 m i pochylenie, więc dodano kotwice również dla nich. Razem 20 par kotwic, 19 kafli. Test parowania danych 10 PASS; cztery bramki budżetowe 77 PASS.
+- Następny krok: `Get-Content artifacts/codex-build12-seamz-s25/proba-d.log` i zmierzenie próbnego GLB s8-03 z opublikowanym s8-02.

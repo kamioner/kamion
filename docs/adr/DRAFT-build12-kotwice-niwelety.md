@@ -23,6 +23,8 @@ W wybranych przypadkach tego samego źródła punktem odniesienia jest wspólna
 próbka NMT na samej krawędzi. Dla krótkiej końcówki w310634008 punktem odniesienia
 jest poziom łącznicy Jeronik. Rzędne są `WORKING_VALUE`. Przebudowa wymaga
 sprawdzenia podłużnych pochyłeń, prześwitów, połączeń z łącznicami i kolizji.
+Wspólna próbka NMT usuwa również rzeczywiste uskoki 0,098 i 0,073 m, które po
+odjęciu wpływu pochylenia mieszczą się w progu odbioru.
 
 `qa/seam_z.py` paruje końce tego samego OSM way na wspólnej krawędzi. Prowadzi
 sondę wzdłuż drogi do rzeczywistej krawędzi, rozróżnia pomost i jezdnię oraz

@@ -84,3 +84,9 @@ overrides:
     confidence: medium
     verify: owner drive / owner photo
   # <<< ADR 0220
+  - id: build12-seam-z-w738682036-768745
+    target: {node: "Bw738682036:6917133119-6917133118:0e"}
+    reason: "BUILD-12 dk65-04 / dk65-05: use the shared raw NMT cut height to remove the remaining edge step."
+    confidence: "WORKING_VALUE (shared cut sample, continuity datum)"
+    verify: "seam_z.py dk65-04:dk65-05 --ways 738682036; inspect approach grades"
+    set: {z: 146.180, seam_z_lock: true}
