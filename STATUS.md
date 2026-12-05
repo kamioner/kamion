@@ -3359,3 +3359,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Rozszerzony pytest: 556 zaliczonych, w tym cztery wymagane bramki budżetowe GIS. Opublikowano WYNIKI.md z planszami przed/po, archiwalną parą High, logami i propozycją wiersza B-515. Zweryfikowano kopię 13 plików SHA-256 i 14 odnośników. Odbiór offline zaliczony, świeża kontrola Win64 i High: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: po integracji wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode scenes --log $win64Log` dla dostępnych logów, następnie planowy odbiór High opisany w WYNIKI.md.
+
+## codex-b517-s25
+
+- Krok 1. Przeczytano reguły i ADR 0261/0333. Raporty i HANDOVER nie zawierają wcześniejszej poprawki. Powtórzono sondę rundy 62: 16/91/57 ms, kody 0/0/0.
+- Następny krok: wdrożyć prywatny katalog diagnostyki i sprawdzić `pwsh -NoProfile -File tests/scripts/test-build-windows-run.ps1`.
