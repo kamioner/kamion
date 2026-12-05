@@ -3037,3 +3037,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 11. Pełne Starosielce zakończone. 64 chunki na tier, północ 0/670 nad asfaltem i 5,689 m pod spodem pomostu. Południe 0/350 nad asfaltem w osi, lic betonowych na wysokości oczu 5 → 0. Porównanie Blender oglądnięte w trzech kadrach. Wiadukt rozpoczął ponowny pełny eksport na tym samym slocie.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 artifacts/codex-slope-w669-s25/clearance.py after dw669-wiadukt` po wyjściu kolejnego Wiaduktu. Następnie `pwsh -File artifacts/codex-slope-w669-s25/vqa.ps1`.
+- Krok 12. Końcowy Wiadukt zapisany, 64 chunki na tier. Dla każdego z trzech LOD 0/820 próbek nad asfaltem w osi i 0/2460 w pasie ±1,2 m. Maksymalne podniesienie węzła w sondzie importera 0,001 m. Obejrzano porównanie pełnych GLB. Końcowy zestaw pytest 189/189. Pod slotem heavy rozpoczęto import High obu kafli do VQA.
+- Następny krok: `Get-Content artifacts/codex-slope-w669-s25/vqa-run.txt -Tail 30`, następnie obejrzenie i archiwizacja PNG clear i overcast.
