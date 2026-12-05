@@ -2950,3 +2950,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Powtórzono sześć prób CLI. Ucięty, nadmiarowy i wadliwy ślad: kod 0 → 2. Pełne ślady i starszy format zachowały werdykty. Testy: GIS i PC 308/308, tools/perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b461-s25/WYNIKI.md` po przygotowaniu i obejrzeniu plansz PNG.
+
+- Obejrzano obie plansze PNG z wynikami i archiwalną parą High clear/overcast. Raport WYNIKI.md i dowody są w worktree oraz w centralnym katalogu. Unity, player, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b461-s25/WYNIKI.md'` i odbiór kopii telemetrii według raportu.
