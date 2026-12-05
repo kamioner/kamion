@@ -2865,3 +2865,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-455–B-456, kolejką, kryteriami offline i krokami odbioru po #12. Obejrzano 4 PNG. Sprawdzono 19 odsyłaczy, składnię 2 bloków PowerShell i zgodność SHA-256 27 plików dowodów. Unity, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r36-s25/WYNIKI.md'` i zlecić B-455, potem B-456.
+
+## codex-b456-s25
+- Przeczytano zasady, standard grafiki oraz raport rundy 36. Historia skryptu, HANDOVER i raporty nie potwierdzają wdrożenia B-456. Kod pomija pięć kontroli przy braku audytu i przerywa raport przy błędzie odczytu JSON.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b456-s25/proba-gate3.py przed` po przygotowaniu sondy.
