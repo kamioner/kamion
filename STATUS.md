@@ -3387,3 +3387,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Skan `frames` zgłasza każdy błąd odczytu i puste katalogi. Zachowuje dostępne podsumowania i kończy kodem 2, także gdy katalogu nie da się otworzyć. Zaliczone 36 testów CLI.
 - Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a także perf, audio i sondę przed/po.
+
+- Krok 4. Zaliczone cztery bramki budżetowe GIS (77), perf (111) i audio (286, 1 ostrzeżenie SciPy). Sonda CLI zaliczyła asercje dla 7 przypadków przed i 7 po. Obejrzano dwie plansze i archiwalną parę High clear/overcast.
+- Następny krok: zapisać `artifacts/codex-b520-s25/WYNIKI.md`, skopiować dowody do centralnych artefaktów i sprawdzić sumy SHA-256.
