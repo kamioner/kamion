@@ -3088,3 +3088,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dopasowano 81/81 historycznych manifestów do sum torów bez eksportu. Porównanie buforów tras wykazało trzy identyczne maski globalne i cztery różnice przecinające pierścień. Wyznaczono sąsiadów i zapisano kolejkę pełnego eksportu z czterema wierszami, w tym obowiązkowe Monki.
 - Następny krok: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Plan -Base cf3f7948273c8fe1b9c6708abffb904c77c5062d -Queue artifacts/codex-build12-delta2-s25/queue.csv -RunId build12-delta2 -Lanes 1`.
+
+- Krok 3. Uruchomiono wyłącznie `-Action Plan` dla `build12-delta2`, w jednym torze. Wynik 4 wiersze i 20 913 s. Katalog przebiegu pozostał nieobecny, rejestr worktree bez zmian. Każdy skrypt sprawdzony z oryginałem SHA-256.
+- Następny krok: `Get-Content artifacts/codex-build12-delta2-s25/plan.csv,artifacts/codex-build12-delta2-s25/far-field-queue.csv`; zapisać plan integracji i wymagania miejsca w WYNIKI.md.

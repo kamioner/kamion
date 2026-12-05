@@ -1,0 +1,14 @@
+before: brak katalogu przebiegu
+redo-runner.ps1 SHA256 FB9C41FCF615BD5681F787B812463C6313F131E0A3EF42D1AA46EEEF19E2D004
+plan.ps1 SHA256 9CDFF6C29443EBB298B4CFC80983479E0CDB8E2793668E0B94A055299A792811
+runtime.ps1 SHA256 8E61BF49C8B6B848F7EA3D2492CA7078493A4875A3DAF6A4E00F8E297C31F7E8
+
+order tile              lane estimate_seconds start_seconds end_seconds wait_for            context
+----- ----              ---- ---------------- ------------- ----------- --------            -------
+    1 monki                1             4550             0        4550                     
+    5 dw669-wiadukt        1             8515          4550       13065 monki               
+   24 dw669-starosielce    1             6882         13065       19947 monki,dw669-wiadukt dw669-wiadukt
+   60 dw678-09             1              966         19947       20913 monki               
+
+
+after: brak katalogu przebiegu; rejestr worktree bez zmian; 4 wiersze
