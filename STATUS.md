@@ -3345,3 +3345,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-512, planszami i logami. Potwierdzono SHA-256 12 plików oraz cele 13 odnośników. Odbiór offline zaliczony, świeże kadry High i testy w Unity: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: po integracji wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/export-region-catalog.py --check`, następnie planową kontrolę Unity opisaną w WYNIKI.md.
+
+## codex-b516-s25
+
+- Krok 1. Przeczytano zasady, D84, raport rundy 61 i HANDOVER. B-516 jest otwarte. Skrypt zapisuje GUID w `.meta` przed scenami, a po błędzie gałąź `ok` pomija ponowienie.
+- Następny krok: dopisać odtwarzalną regresję i wykonać `pwsh -NoProfile -File tests/scripts/test-repin-generated-guids.ps1` na wersji bazowej.
