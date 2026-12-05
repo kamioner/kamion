@@ -3158,3 +3158,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Preflight i kontrole scen 144/144, cztery bramki budżetowe GIS 77/77, perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy. Zweryfikowano SHA-256 54 opublikowanych plików i istnienie 15 celów odnośników w raporcie. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b489-s25/WYNIKI.md' -Encoding UTF8`; zintegrować gałąź i uruchomić preflight na opublikowanym etapie przed planowym importem.
+
+## codex-slope2-w669-s25
+
+- Krok 1. Przeczytano zasady, ADR 0033/0321/0338 i raport poprzedniej iteracji. Zachowano bazowe kadry PC High z obu pogód. Potwierdzono, że współdzielone dane derived są pod junctionem.
+- Następny krok: `rg -n 'grade_lower|grade_wall|separate_upper' tools/worldgen/streetscape/stage.py`; sonda warstw i korekta obwiedni.
