@@ -3453,3 +3453,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI przed zmianą zaliczył NaN, −1 oraz obie nieskończoności ze szczytem 3000 MiB. Tekst dał kod 2 bez kontekstu CSV. Kontrole dały FAIL/1 dla 5300 MiB, PASS/0 dla 3000 MiB i INCOMPLETE/0 bez VRAM. Dowody w artifacts/codex-b529-s25/przed.
 - Następny krok po wdrożeniu i dopisaniu regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`
+
+- Krok 3. Wspólna walidacja `private_mb` i `gpu_dedicated_mb` odrzuca z kodem 2 wszystkie pięć wadliwych wejść sondy. Cztery kontrole zachowały werdykty i wartości szczytowe.
+- Następny krok po zakończeniu pytest. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b529-s25/plansze.py`
