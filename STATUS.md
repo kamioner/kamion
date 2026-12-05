@@ -3178,3 +3178,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Sonda porównawcza zapisuje pokrycie 13 punktów w przekroju ±1,2 m na każdej jezdni. Wstępna symulacja na wejściu GLB obniża grunt w Wiadukcie przy E −234,476 N 108,705 z 147,497 do 142,838 m. To przybliżenie, a nie wynik końcowego eksportu. Testy celowane po dopasowaniu stopy 14/14.
 - Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/regenerate-dw669-wiadukt.log -Tail 10`; zaczekać na etap `done` i analogiczny wynik Starosielc.
+
+- Krok 7. Wiadukt zapisany w 4474 s: 64 chunki High oraz 64 Low. Na obu osiach po 0/10 660 trafień >0,15 m w każdym badanym LOD. W punkcie E −234,476 N 108,705 grunt 147,497 → 142,837 m. Ława Wiaduktu w sondzie p95 0,199 → 0,146 m wzniosu na 0,58 m. Trwa pełny eksport Starosielc.
+- Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/regenerate-dw669-starosielce.log -Tail 10`; potem `pwsh -NoProfile -File artifacts/codex-slope2-w669-s25/vqa.ps1`.
