@@ -3288,3 +3288,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77, tools/perf 111/111, audio 294/294 z jednym ostrzeżeniem SciPy. Sonda porównała 12 prób na wersję i potwierdziła 6 odmów bez `--json` po poprawce. Obejrzano PNG przed i po oraz archiwalną parę High.
 - Następny krok: zapisać `artifacts/codex-b507-s25/WYNIKI.md`, skopiować dowody do centralnych artefaktów i porównać SHA-256.
+
+- Krok 5. Opublikowano WYNIKI.md z wierszem B-507 i obrazami przed/po. Porównano SHA-256 38 plików i sprawdzono 17 odnośników. Kafle do odświeżenia: 0. Przejazd #12 i świeże kadry High: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b507-s25/WYNIKI.md' -Encoding utf8` i ponowić atrybucję na zachowanym przejeździe #12 zgodnie z raportem.
