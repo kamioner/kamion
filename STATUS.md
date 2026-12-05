@@ -3251,3 +3251,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólny czytnik odrzuca złą szerokość przed przypisaniem wartości do nagłówków. Rozbieżność wskazuje fizyczną linię początku rekordu. Testy parsera i bramek: 88 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
+
+- Krok 4. Budżety GIS 77 zaliczonych, perf 111, audio 280 z jednym ostrzeżeniem SciPy. Sonda na tym samym zestawie danych zwróciła dla czterech wadliwych wejść 0 → 1. Obejrzano PNG przed/po i archiwalną parę High.
+- Następny krok: `Copy-Item -Path 'artifacts/codex-b502-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b502-s25' -Recurse -Force`, następnie porównać kopie SHA-256.
