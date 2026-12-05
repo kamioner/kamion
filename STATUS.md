@@ -3248,3 +3248,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Odtworzono dwie luki. W pc_capture jedna próbka NaN lub Inf daje kod 0 i niepoprawny JSON. W light-metrics jeden katalog zawierający tylko maskę daje n=0 i kod 0 w porównaniu dwóch warunków.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz testy narzędzi audio i oświetlenia.
+
+- Krok 3. Pytest przez wgpy.cmd: 110 testów GIS (cztery wymagane pliki budżetowe i regresje światła) oraz 44 testy audio zaliczone. Obejrzano cztery PNG prób i dwa archiwalne kadry High.
+- Następny krok: `Get-Content artifacts/codex-backlog-r56-s25/WYNIKI.md -Encoding utf8`, sprawdzić odnośniki i opublikować dowody w centralnych artefaktach.
