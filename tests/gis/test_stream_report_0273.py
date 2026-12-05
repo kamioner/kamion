@@ -154,6 +154,37 @@ def test_full_gate_requires_memory_evidence_and_limit(timely_log, tmp_path, caps
     assert any("--memory with working_set_mb" in failure for failure in report["gate_failures"])
 
 
+@pytest.mark.parametrize(("option", "column", "prefix", "values"), [
+    ("frames", "frame_ms", "", "40,16"),
+    ("memory", "working_set_mb", "", "6500,5000"),
+    ("memory", "private_mb", "working_set_mb,", "5000,4500,4100"),
+])
+@pytest.mark.parametrize(("padding", "encoding"), [
+    ("{}", "utf-8"),
+    (" {} ", "utf-8"),
+    ("{}", "utf-8-sig"),
+])
+def test_full_gate_rejects_duplicate_metric_headers(
+        timely_log, tmp_path, capsys, option, column, prefix, values, padding, encoding):
+    frames = tmp_path / "frametimes.csv"
+    memory = tmp_path / "mem.csv"
+    frames.write_text("frame_ms\n16\n", encoding="utf-8")
+    memory.write_text("working_set_mb,private_mb\n5000,4500\n", encoding="utf-8")
+    path = frames if option == "frames" else memory
+    path.write_text(f"{prefix}{column},{padding.format(column)}\n{values}\n", encoding=encoding)
+    args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "6144", "--full-gate"]
+
+    assert sr.main(args + ["--json"]) == 1
+    report = json.loads(capsys.readouterr().out)
+    [failure] = report["gate_failures"]
+    assert failure == f"cannot read --{option} {path}: duplicate CSV column(s): {column}"
+    assert report[option] is None
+
+    assert sr.main(args) == 1
+    assert f"FULL GATE  FAIL: {failure}" in capsys.readouterr().out
+
+
 @pytest.mark.parametrize(("distance_m", "expected_failure"), [
     (None, "no streamed tile ready"),
     (212, None),
