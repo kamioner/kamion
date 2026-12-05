@@ -3299,3 +3299,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba regresji przed zmianą dała 12 oczekiwanych niepowodzeń i 32 zaliczenia.
 - Następny krok: wdrożyć odczyt skrótu i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+- Krok 3. Zestawienie czyta skróty ważnych przebiegów, zgłasza konflikty i błędne metadane oraz zachowuje zgodność z archiwami. ADR 0291 opisuje zachowanie. Testy D3D: 44 zaliczone.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests`.

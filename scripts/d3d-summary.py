@@ -1,4 +1,4 @@
-"""Zestawienie A/B z */pc-report.json oraz cykle wyjścia z d3d-ab.log."""
+"""Zestawienie A/B z */pc-report.json, pc-metrics-meta.json i d3d-ab.log."""
 
 import argparse
 import json
@@ -60,6 +60,22 @@ def read_measurement(path):
     )
 
 
+def read_content_hash(path):
+    try:
+        meta = json.loads(path.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        return None
+    if not isinstance(meta, dict):
+        raise ValueError("metadane muszą zawierać obiekt JSON")
+    if "contentHash" not in meta:
+        return None
+    content_hash = meta["contentHash"]
+    # ADR 0276: pierwsze 12 znaków SHA-256 manifestu Kamion_Data.
+    if not isinstance(content_hash, str) or not re.fullmatch(r"[0-9a-f]{12}", content_hash):
+        raise ValueError("pole 'contentHash' musi zawierać 12 małych znaków szesnastkowych")
+    return content_hash
+
+
 def format_coverage(counts):
     return ", ".join(f"{api}={counts.get(api, 0)}" for api in REQUIRED_APIS)
 
@@ -81,8 +97,9 @@ def report_mode_coverage(mode_counts):
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="Kod 0: pokrycie obu API, komplet znanych trybów FPS i zgodne znane etykiety buildu. "
-               "Brak celu FPS lub etykiety: UNVERIFIED. Kod 2: brak wymaganego pomiaru lub różne etykiety buildu.",
+        epilog="Kod 0: pokrycie obu API, komplet znanych trybów FPS oraz zgodne znane etykiety i skróty danych. "
+               "Brak celu FPS, etykiety lub skrótu: UNVERIFIED. Kod 2: brak wymaganego pomiaru, "
+               "różne etykiety lub skróty albo błędne metadane skrótu.",
     )
     parser.add_argument("root", nargs="?", type=Path, default=DEFAULT_ROOT,
                         help="katalog zestawu A/B zawierający podkatalogi przebiegów")
@@ -94,6 +111,9 @@ def main():
     report_errors = 0
     build_labels = set()
     unlabeled_count = 0
+    content_runs = {}
+    unknown_content_count = 0
+    content_errors = []
     for report_path in sorted(root.glob("*/pc-report.json")):
         run = report_path.parent.name
         try:
@@ -122,6 +142,16 @@ def main():
                     unlabeled_count += 1
                 else:
                     build_labels.add(build_label)
+                meta_path = report_path.with_name("pc-metrics-meta.json")
+                try:
+                    content_hash = read_content_hash(meta_path)
+                except (OSError, ValueError, RecursionError) as error:
+                    content_errors.append(f"BŁĄD: {meta_path} ({type(error).__name__}: {error})")
+                    content_hash = None
+                if content_hash is None:
+                    unknown_content_count += 1
+                else:
+                    content_runs.setdefault(content_hash, []).append(run)
 
     print("| run | API (run.json) | werdykt | klatki | p50 | p95 | p99 | max | >100ms | private MB | VRAM MB | CPU p50 | GPU p50 | cel FPS | buildLabel |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
@@ -147,13 +177,27 @@ def main():
         print(f"Zgodność etykiet A/B: UNVERIFIED. Ważne pomiary bez etykiety buildu: {unlabeled_count}.")
     elif not missing:
         print("Zgodność etykiet A/B: ZGODNE.")
+    for error in content_errors:
+        print(error)
+    mixed_content = len(content_runs) > 1
+    if mixed_content:
+        print("Zgodność danych A/B: NIEZGODNE. Ważne pomiary mają różne skróty contentHash.")
+        for content_hash, runs in sorted(content_runs.items()):
+            print(f"- {content_hash}: {', '.join(runs)}")
+    elif unknown_content_count:
+        print(f"Zgodność danych A/B: UNVERIFIED. Ważne pomiary bez poprawnego skrótu: {unknown_content_count}.")
+    elif not missing:
+        print(f"Zgodność danych A/B: ZGODNE. contentHash: {next(iter(content_runs))}.")
     if missing:
         print("Zestaw A/B niekompletny. Brak ważnych pomiarów dla: " + ", ".join(missing))
     elif incomplete_modes:
         print("Zestaw A/B niekompletny. Brak ważnych pomiarów w części trybów FPS.")
-    if mixed or missing or incomplete_modes:
+    if mixed or mixed_content or content_errors or missing or incomplete_modes:
         return 2
-    print("Pokrycie obu API kompletne." if unlabeled_count or None in mode_counts else "Zestaw A/B kompletny.")
+    if unlabeled_count or unknown_content_count or None in mode_counts:
+        print("Pokrycie obu API kompletne.")
+    else:
+        print("Zestaw A/B kompletny.")
     return 0
 
 
