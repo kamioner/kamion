@@ -3234,3 +3234,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Preflight bez logu odczytuje konfigurację przekazanego projektu, sprawdza pierwszą włączoną scenę i oba pliki. 48/48 prób scen. Sprawdzenie logu działa także dla historycznego buildu po lokalnym usunięciu Boot i ustawień.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Dystrybucja i cztery bramki budżetowe GIS 474/474, perf 111/111, audio 280/280 z ostrzeżeniem SciPy o długości segmentu.
+- Następny krok: `Get-ChildItem artifacts/codex-b499-s25 -File`, potem wygenerować i obejrzeć plansze z prób, obejrzeć archiwalne kadry High i opublikować WYNIKI.md.
