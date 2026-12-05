@@ -390,6 +390,195 @@ function Invoke-RedoLane($Plan, [int]$Number) {
     }
 }
 
+function Get-RedoPublishFiles([string]$Root) {
+    $files = @{}
+    if (Test-Path -LiteralPath $Root) {
+        Assert-PlainDirectory $Root
+        foreach ($item in Get-ChildItem -LiteralPath $Root -Recurse -Force) {
+            if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+                throw "Pliki kafla nie mogą zawierać dowiązań: $($item.FullName)"
+            }
+            if (!$item.PSIsContainer) {
+                $relative = [IO.Path]::GetRelativePath($Root, $item.FullName).Replace('\', '/')
+                $files.Add($relative, $item)
+            }
+        }
+    }
+    return $files
+}
+
+function Test-RedoManagedExport([string]$Path) {
+    $Path -match '^world/(?:chunk_-?\d+_-?\d+(?:\.low)?\.glb|instances_-?\d+_-?\d+\.json|far_field(?:\.low)?\.glb)\z'
+}
+
+function Get-RedoRetiredExports([string]$Tile) {
+    $retired = @{}
+    $path = "$run/publish-retired/$Tile.json"
+    if (Test-Path -LiteralPath $path) {
+        $entries = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json -NoEnumerate
+        if ($entries -isnot [array]) { throw "Oczekiwano tablicy ścieżek w $path." }
+        foreach ($entry in $entries) {
+            if ($entry -isnot [string] -or !(Test-RedoManagedExport $entry) -or $retired.ContainsKey($entry)) {
+                throw "Nieprawidłowa lub powtórzona ścieżka wycofania w ${path}: $entry"
+            }
+            $retired.Add($entry, $true)
+        }
+    }
+    return $retired
+}
+
+function Add-RedoManifestExport($Exports, $Entry, [string]$Tile, [string]$Relative) {
+    $expected = "Data/raw/derived/$Tile/$Relative"
+    if ($Entry -isnot [Collections.IDictionary] -or $Entry.file -cne $expected -or
+        $Entry.sha256 -isnot [string] -or $Entry.sha256 -notmatch '^[0-9a-f]{64}\z' -or
+        $Exports.ContainsKey($Relative) -or
+        ($Entry.Contains('bytes') -and ($Entry.bytes -isnot [long] -or $Entry.bytes -le 0))) {
+        throw "Nieprawidłowy lub powtórzony wpis eksportu w manifeście: $expected"
+    }
+    $Exports.Add($Relative, $Entry)
+}
+
+function Get-RedoManifestExports([string]$LaneRoot, [string]$Tile, $Retired) {
+    $path = "$LaneRoot/Data/Regions/$Tile/generated/world_manifest.json"
+    $doc = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json -AsHashtable
+    if ($doc.schema -cne 'truck-sim-pl/world-manifest/1' -or $doc.region -cne $Tile -or
+        $doc.chunks -isnot [array]) {
+        throw "Nieprawidłowy manifest eksportu: $path"
+    }
+    $exports = @{}
+    foreach ($chunk in $doc.chunks) {
+        $id = $chunk.id
+        if ($id -isnot [string] -or $id -cnotmatch '^-?\d+_-?\d+\z') {
+            throw "Nieprawidłowy identyfikator chunka w ${path}: $id"
+        }
+        Add-RedoManifestExport $exports $chunk $Tile "world/chunk_$id.glb"
+        Add-RedoManifestExport $exports $chunk.low $Tile "world/chunk_$id.low.glb"
+        Add-RedoManifestExport $exports $chunk.instances $Tile "world/instances_$id.json"
+    }
+    if (!$exports.ContainsKey('world/chunk_0_0.glb')) { throw "Brak chunka 0_0 w manifeście: $path" }
+    foreach ($tier in 'High', 'Low') {
+        $name = if ($tier -eq 'High') { 'world/far_field.glb' } else { 'world/far_field.low.glb' }
+        $entry = $doc.far_field.$tier
+        if ($null -eq $entry -and $Retired.ContainsKey($name)) { continue }
+        Add-RedoManifestExport $exports $entry $Tile $name
+    }
+    return $exports
+}
+
+function Get-RedoPublishInventory([string]$LaneRoot, [string]$Tile, [string]$Destination) {
+    $origin = "$LaneRoot/Data/raw/derived/$Tile"
+    $retired = Get-RedoRetiredExports $Tile
+    $exports = Get-RedoManifestExports $LaneRoot $Tile $retired
+    $sourceFiles = Get-RedoPublishFiles $origin
+    foreach ($name in $exports.Keys) {
+        if ($retired.ContainsKey($name)) { throw "Eksport nadal zadeklarowany w manifeście: $name" }
+        if (!$sourceFiles.ContainsKey($name)) { throw "Brak pliku eksportu wskazanego przez manifest: $origin/$name" }
+    }
+    $inventory = @{}
+    foreach ($name in $sourceFiles.Keys) {
+        $file = $sourceFiles[$name]
+        $entry = $exports[$name]
+        if ((Test-RedoManagedExport $name) -and !$entry) {
+            throw "Zarządzany plik źródłowy poza manifestem: $($file.FullName)"
+        }
+        $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+        if ($entry -and ($hash -ne $entry.sha256 -or $file.Length -eq 0 -or
+                ($entry.Contains('bytes') -and $file.Length -ne $entry.bytes))) {
+            throw "Rozbieżność zawartości eksportu z manifestem (SHA-256 lub rozmiar): $($file.FullName)"
+        }
+        $inventory.Add($name, @{ sha256=$hash; bytes=$file.Length })
+    }
+    $preserve = @{}
+    $destinationFiles = Get-RedoPublishFiles $Destination
+    foreach ($name in $destinationFiles.Keys) {
+        if ($inventory.ContainsKey($name) -or $retired.ContainsKey($name)) { continue }
+        $file = $destinationFiles[$name]
+        if (Test-RedoManagedExport $name) {
+            throw "Zarządzany plik tylko w celu, bez jawnego wycofania: $($file.FullName)"
+        }
+        $preserve.Add($name, $file.FullName)
+        $inventory.Add($name, @{
+            sha256=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash; bytes=$file.Length
+        })
+    }
+    @{ origin=$origin; files=$inventory; preserve=$preserve }
+}
+
+function Assert-RedoPublishCopy([string]$Root, $Expected) {
+    $actual = Get-RedoPublishFiles $Root
+    foreach ($name in $actual.Keys) {
+        if (!$Expected.ContainsKey($name)) { throw "Nadmiarowy plik kopii publikacji: $Root/$name" }
+    }
+    foreach ($name in $Expected.Keys) {
+        $item = $actual[$name]
+        $entry = $Expected[$name]
+        if (!$item -or $item.Length -ne $entry.bytes -or
+            (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash -ne $entry.sha256) {
+            throw "Rozbieżność kopii publikacji (brak pliku, rozmiar lub SHA-256): $Root/$name"
+        }
+    }
+}
+
+function Clear-RedoPublishScratch([string]$Transaction, [ValidateSet('stage','previous')][string]$Name) {
+    $path = [IO.Path]::GetFullPath([IO.Path]::Combine($Transaction, $Name))
+    if ([IO.Path]::GetDirectoryName($path) -ne [IO.Path]::GetFullPath($Transaction)) {
+        throw "Katalog roboczy poza transakcją publikacji: $path"
+    }
+    if (Test-Path -LiteralPath $path) {
+        # Check the directory and descendants before removing runner-owned copies.
+        $null = Get-RedoPublishFiles $path
+        Remove-Item -LiteralPath $path -Recurse -Force
+    }
+}
+
+function Repair-RedoPublication([string]$Transaction, [string]$Destination, [bool]$Published) {
+    if (!(Test-Path -LiteralPath $Transaction)) { return }
+    Assert-PlainDirectory $Transaction
+    $previous = "$Transaction/previous"
+    if (!$Published -and (Test-Path -LiteralPath $previous)) {
+        Assert-PlainDirectory $previous
+        if (Test-Path -LiteralPath $Destination) {
+            Assert-PlainDirectory $Destination
+            [IO.Directory]::Move($Destination, "$Transaction/stage")
+        }
+        [IO.Directory]::Move($previous, $Destination)
+    }
+    Clear-RedoPublishScratch $Transaction 'stage'
+    if ($Published) { Clear-RedoPublishScratch $Transaction 'previous' }
+    [IO.Directory]::Delete($Transaction)
+}
+
+function Copy-RedoPublication($Inventory, [string]$Transaction, [string]$Destination, [string]$Tile) {
+    $stage = "$Transaction/stage"
+    $prefix = "$run/tiles/$Tile"
+    $installed = $false
+    try {
+        & robocopy $Inventory.origin $stage /E /MT:16 /XJ /R:2 /W:2 /IS /IT *>> "$run/logs/publish-$Tile.log"
+        if ($LASTEXITCODE -ge 8) { throw "Błąd kopiowania $Tile (robocopy $LASTEXITCODE)." }
+        foreach ($name in $Inventory.preserve.Keys) {
+            $target = "$stage/$name"
+            [IO.Directory]::CreateDirectory((Split-Path $target)) | Out-Null
+            Copy-Item -LiteralPath $Inventory.preserve[$name] -Destination $target
+        }
+        Assert-RedoPublishCopy $stage $Inventory.files
+        if (Test-Path -LiteralPath $Destination) {
+            [IO.Directory]::Move($Destination, "$Transaction/previous")
+        }
+        # Both directories are on the destination volume. The rename installs the verified tree.
+        [IO.Directory]::Move($stage, $Destination)
+        $installed = $true
+        New-Item -ItemType File -Path "$prefix.published" | Out-Null
+    }
+    catch {
+        if ($installed -and !(Test-Path -LiteralPath "$prefix.published") -and
+            !(Test-Path -LiteralPath "$Transaction/previous")) {
+            [IO.Directory]::Move($Destination, $stage)
+        }
+        Repair-RedoPublication $Transaction $Destination (Test-Path -LiteralPath "$prefix.published")
+        throw
+    }
+}
+
 function Publish-RedoRun($Plan) {
     Assert-Prepared $Plan
     $guard = Enter-RedoLock "$mainRoot/artifacts/locks/redo-runner-publish.lock"
@@ -398,31 +587,32 @@ function Publish-RedoRun($Plan) {
         if ($pending.Count) { throw "Brak zakończonych kafli: $($pending.tile -join ', ')." }
         $mainDerived = "$mainRoot/Data/raw/derived"
         Assert-PlainDirectory $mainDerived
-        $rows = @($Plan.rows | Where-Object { !(Test-Path -LiteralPath "$run/tiles/$($_.tile).published") })
+        $inventories = @{}
         $bytes = 0L
-        foreach ($row in $rows) {
+        foreach ($row in $Plan.rows) {
             $id = $row.tile
-            $origin = "$(Get-LaneRoot $row.lane)/Data/raw/derived/$id"
-            Assert-PlainDirectory $origin
-            if (!(Test-Path -LiteralPath "$origin/world/chunk_0_0.glb" -PathType Leaf)) { throw "Brak GLB w $origin." }
-            $directories = @($origin)
-            if (Test-Path -LiteralPath "$mainDerived/$id") { $directories += "$mainDerived/$id" }
-            foreach ($directory in $directories) {
-                Assert-PlainDirectory $directory
-                if (Get-ChildItem -LiteralPath $directory -Attributes ReparsePoint -Recurse -Force | Select-Object -First 1) {
-                    throw "Pliki kafla nie mogą zawierać dowiązań: $directory"
-                }
+            if ($id -cnotmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$') { throw "Nieprawidłowy identyfikator kafla: $id" }
+            $destination = "$mainDerived/$id"
+            $transaction = "$mainDerived/.redo-publish-$RunId.$id"
+            $published = Test-Path -LiteralPath "$run/tiles/$id.published"
+            if ($published -and (Test-Path -LiteralPath $transaction)) {
+                Update-RedoProgress $Plan $id 'published'
             }
-            $bytes += Get-TreeBytes $origin
+            Repair-RedoPublication $transaction $destination $published
+            if ($published) { continue }
+            $inventory = Get-RedoPublishInventory (Get-LaneRoot $row.lane) $id $destination
+            $inventories.Add($id, $inventory)
+            $bytes += [long]($inventory.files.Values | Measure-Object -Property { $_.bytes } -Sum).Sum
         }
         Assert-Disk 'C' ($Plan.reserve_c_bytes + $bytes)
-        foreach ($row in $rows) {
+        foreach ($row in $Plan.rows) {
             $id = $row.tile
-            $origin = "$(Get-LaneRoot $row.lane)/Data/raw/derived/$id"
-            & robocopy $origin "$mainDerived/$id" /E /MT:16 /XJ /R:2 /W:2 /IS /IT *>> "$run/logs/publish-$id.log"
-            if ($LASTEXITCODE -ge 8) { throw "Błąd kopiowania $id (robocopy $LASTEXITCODE)." }
-            New-Item -ItemType File -Path "$run/tiles/$id.published" | Out-Null
+            if (!$inventories.ContainsKey($id)) { continue }
+            $transaction = "$mainDerived/.redo-publish-$RunId.$id"
+            New-Item -ItemType Directory -Path $transaction | Out-Null
+            Copy-RedoPublication $inventories[$id] $transaction "$mainDerived/$id" $id
             Update-RedoProgress $Plan $id 'published'
+            Repair-RedoPublication $transaction "$mainDerived/$id" $true
         }
     }
     finally { $guard.Dispose() }
