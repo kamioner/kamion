@@ -3113,3 +3113,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź i zasady, raport rundy 49 oraz wpisy HANDOVER o B-480–B-485. Bazą audytu jest `80c1fbc53`. Utworzono lokalny inwentarz raportów do deduplikacji.
 - Następny krok: `rg -n 'def |class ' tools/pcperf/boot_memory.py tools/pcperf/pacing_attribution.py scripts/build12-scope.py scripts/postbuild-windows.py` i sprawdzenie kontraktów offline na kopiach wejść.
+
+- Krok 2. Po deduplikacji odtworzono trzy luki na trzech plikach. Preflight akceptuje indeks 1 przy jednym widoku GLB. Atrybucja z progiem inf zmienia 13 przekroczeń na 0. Zestawienie D3D liczy INVALD do pokrycia. Dowody i sonda są w katalogu zadania.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py tools/pcperf/tests/test_pacing_attribution.py tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
