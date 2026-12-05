@@ -3381,3 +3381,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono czystą gałąź `codex-backlog-r64-s25` z bazą `f59e9ff2b`, reguły repozytorium i raport rundy 63. Audyt obejmuje skrypty odbiorowe i narzędzia offline.
 - Następny krok: `rg --files scripts tools tests` i przeszukać wcześniejsze raporty według znalezionych ścieżek i objawów.
+
+- Krok 2. Przeszukano 846 raportów centralnych, w tym 54/54 rund 10–63. Odtworzono B-521 po odłączeniu katalogu źródłowego i B-522 po usunięciu pełnego wiersza CSV. Pierwszy zestaw pytest zaliczył 250 testów.
+- Następny krok: `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1` oraz `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_stream_report_0273.py`, następnie przegląd PNG i publikacja WYNIKI.md.
