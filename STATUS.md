@@ -2849,3 +2849,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano --full-gate z wymaganymi CSV i limitem pamięci. Raport tekstowy i JSON podają tryb oraz dostępność oceny klatek. Zaktualizowano ADR i opis architektury. Testy parsera i bramki: 59/59.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Testy offline przez wgpy.cmd: 136/136 w 67,18 s. Zapisano próby CLI: brak argumentu (1 w pełnej bramce, 0 w diagnostyce i bramce częściowej), 12 → 0, 13 → 1, brak ścieżki → 1, CSV bez ważnych klatek → 1.
+- Następny krok po zapisie dowodów: `Get-Content -Encoding utf8 artifacts/codex-b452-s25/WYNIKI.md`.
