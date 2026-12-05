@@ -143,40 +143,33 @@ class Run:
     expected_scene: str | None = None
     transition_scenes: tuple[str, ...] = ()
     stream_route_events: tuple[str, ...] = ()
-
-
-def load_player_exit(directory: Path) -> tuple[int | None, bool]:
-    path = directory / PROCESS_META_NAME
-    try:
-        meta = json.loads(path.read_text(encoding="utf-8-sig"))
-    except FileNotFoundError:
-        return None, False
-    except ValueError as exc:
-        raise FormatError(f"{path.name}: {exc}") from exc
-    if not isinstance(meta, dict) or type(meta.get("playerExitCode")) is not int:
-        raise FormatError(f"{path.name}: playerExitCode musi być liczbą całkowitą")
-    code = meta["playerExitCode"]
-    # Starszy wrapper zapisywał timeout jako -1 bez osobnego pola.
-    timed_out = meta.get("playerTimedOut", code == -1)
-    if type(timed_out) is not bool:
-        raise FormatError(f"{path.name}: playerTimedOut musi być wartością logiczną")
-    return code, timed_out
+    declared_process_samples: int | None = None
 
 
 def load_run(directory: Path, expected_scene: str | None = None,
              transition_scenes: list[str] | None = None) -> Run:
-    player_exit_code, player_timed_out = load_player_exit(directory)
-    run_path = directory / "run.json"
-    if not run_path.exists():
-        raise FileNotFoundError(f"brak {run_path}")
-    run = json.loads(run_path.read_text(encoding="utf-8-sig"))
-    if run.get("format") != RUN_FORMAT:
-        raise FormatError(f"run.json: format {run.get('format')!r} != {RUN_FORMAT!r}")
+    player_exit_code = None
+    player_timed_out = False
+    declared_process_samples = None
     meta_path = directory / PROCESS_META_NAME
-    if meta_path.exists():
+    try:
         meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
-        if not isinstance(meta, dict):
-            raise FormatError("pc-metrics-meta.json: oczekiwano obiektu JSON")
+    except FileNotFoundError:
+        pass
+    except ValueError as exc:
+        raise FormatError(f"{meta_path.name}: {exc}") from exc
+    else:
+        if not isinstance(meta, dict) or type(meta.get("playerExitCode")) is not int:
+            raise FormatError(f"{meta_path.name}: playerExitCode musi być liczbą całkowitą")
+        player_exit_code = meta["playerExitCode"]
+        # Starszy wrapper zapisywał timeout jako -1 bez osobnego pola.
+        player_timed_out = meta.get("playerTimedOut", player_exit_code == -1)
+        if type(player_timed_out) is not bool:
+            raise FormatError(f"{meta_path.name}: playerTimedOut musi być wartością logiczną")
+        if "processSamples" in meta:
+            declared_process_samples = meta["processSamples"]
+            if type(declared_process_samples) is not int or declared_process_samples < 0:
+                raise FormatError(f"{meta_path.name}: processSamples musi być nieujemną liczbą całkowitą")
         args = meta.get("arguments", [])
         if not isinstance(args, list) or not all(isinstance(arg, str) for arg in args):
             raise FormatError("pc-metrics-meta.json: arguments musi być tablicą tekstów")
@@ -190,6 +183,12 @@ def load_run(directory: Path, expected_scene: str | None = None,
             expected_scene = args[i]
         if transition_scenes is None:
             transition_scenes = meta.get("transitionScenes", [])
+    run_path = directory / "run.json"
+    if not run_path.exists():
+        raise FileNotFoundError(f"brak {run_path}")
+    run = json.loads(run_path.read_text(encoding="utf-8-sig"))
+    if run.get("format") != RUN_FORMAT:
+        raise FormatError(f"run.json: format {run.get('format')!r} != {RUN_FORMAT!r}")
     if transition_scenes is not None and (
         not isinstance(transition_scenes, list)
         or not all(isinstance(name, str) and name.strip() for name in transition_scenes)
@@ -253,7 +252,8 @@ def load_run(directory: Path, expected_scene: str | None = None,
         with log_path.open(encoding="utf-8-sig", errors="replace") as log:
             stream_events = tuple(line.strip() for line in log if line.startswith("[STREAM] route continued "))
     return Run(run, frames, memory, process, player_exit_code, player_timed_out,
-               expected_scene, tuple(transition_scenes or ()), stream_events)
+               expected_scene, tuple(transition_scenes or ()), stream_events,
+               declared_process_samples=declared_process_samples)
 
 
 def load_budget(path: Path) -> dict[str, Any]:
@@ -406,6 +406,7 @@ def analyze(r: Run, warmup_s: float | None = None) -> dict[str, Any]:
     p = r.process
     out["process"] = {
         "samples": len(p),
+        "declared_samples": r.declared_process_samples,
         "working_set_mb": {"peak": _peak(p, "working_set_mb")},
         "private_mb": {"peak": _peak(p, "private_mb")},
         "gpu_dedicated_mb": {"peak": _peak(p, "gpu_dedicated_mb")},
@@ -519,6 +520,11 @@ def validity(r: Run, a: dict[str, Any], budget: dict[str, Any] | None) -> list[s
         if r.player_exit_code == 3:
             reason += " — timeout ładowania regionu"
         reasons.append(reason)
+    observed = a["process"]["samples"]
+    declared = a["process"]["declared_samples"]
+    if declared is not None and observed != declared:
+        reasons.append(f"process.csv zawiera {observed} wierszy danych, "
+                       f"a {PROCESS_META_NAME} deklaruje processSamples={declared}")
     run = r.run
     if run.get("isEditor"):
         reasons.append("pomiar w edytorze (build jest prawdą — wymagany player Windows)")
@@ -831,6 +837,9 @@ def render_md(rep: dict[str, Any]) -> str:
     L.append("")
     L.append("## Pamięć i ładowanie")
     um, pr = m["unity_memory"], m["process"]
+    if pr.get("declared_samples") is not None:
+        L.append(f"- Próbki procesu w `process.csv` względem deklaracji wrappera — "
+                 f"{pr['samples']}/{pr['declared_samples']}.")
     L.append(f"- Unity: allocated szczyt {_f(um['allocated_mb_peak'], 0)} MB, reserved szczyt {_f(um['reserved_mb_peak'], 0)} MB, "
              f"trend reserved {_f(um['reserved_mb_per_min'], 2)} MB/min, sterownik grafiki {_f(um['gfx_driver_mb_peak'], 0)} MB (tylko development)")
     L.append(f"- Proces (liczniki Windows): prywatna szczyt {_f(pr['private_mb']['peak'], 0)} MB, working set {_f(pr['working_set_mb']['peak'], 0)} MB, "

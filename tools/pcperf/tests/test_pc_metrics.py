@@ -564,6 +564,61 @@ def test_cli_rejects_bad_player_metadata(tmp_path, capsys, metadata):
     assert not (d / "pc-report.json").exists()
 
 
+@pytest.mark.parametrize(
+    "samples, declared, peak, verdict, code, gate",
+    [
+        (90, 90, 1200, "PASS", 0, True),
+        (90, 90, 7600, "FAIL", 1, False),
+        (89, 90, 1200, "INVALID", 2, False),
+        (91, 90, 1200, "INVALID", 2, False),
+        (None, 90, 1200, "INVALID", 2, False),
+        (0, 0, 1200, "INCOMPLETE", 0, False),
+        (89, None, 1200, "PASS", 0, True),
+    ],
+)
+def test_cli_checks_process_sample_count(tmp_path, samples, declared, peak, verdict, code, gate):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
+    if samples is None:
+        (d / "process.csv").unlink()
+    else:
+        rows = [",".join(pm.PROCESS_HEADER)]
+        rows.extend(f"{t},1000,1200,3000,10,," for t in range(samples))
+        if samples:
+            rows[-1] = f"{samples - 1},1000,{peak},3000,10,,"
+        (d / "process.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    if declared is not None:
+        (d / pm.PROCESS_META_NAME).write_text(
+            json.dumps({"playerExitCode": 0, "processSamples": declared}), encoding="utf-8"
+        )
+
+    assert pm.main([str(d), "--class", "zalecany"]) == code
+    report = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    assert report["verdict"] == verdict
+    assert report["gate_eligible"] is gate
+    assert report["metrics"]["process"]["samples"] == (samples or 0)
+    assert report["metrics"]["process"]["declared_samples"] == declared
+    markdown = (d / "pc-report.md").read_text(encoding="utf-8")
+    if declared is not None:
+        assert f"{samples or 0}/{declared}" in markdown
+    if verdict == "INVALID":
+        reason = next(reason for reason in report["invalid_reasons"] if "process.csv" in reason)
+        assert f"{samples or 0} wierszy danych" in reason
+        assert f"processSamples={declared}" in reason
+        assert reason in markdown
+
+
+@pytest.mark.parametrize("declared", ["90", True, 90.0, None, -1])
+def test_cli_rejects_bad_process_sample_count(tmp_path, capsys, declared):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
+    (d / pm.PROCESS_META_NAME).write_text(
+        json.dumps({"playerExitCode": 0, "processSamples": declared}), encoding="utf-8"
+    )
+
+    assert pm.main([str(d), "--class", "zalecany"]) == 2
+    assert f"{pm.PROCESS_META_NAME}: processSamples" in capsys.readouterr().err
+    assert not (d / "pc-report.json").exists()
+
+
 def _eval(d, cls, machines=None, **kw):
     return pm.evaluate(pm.load_run(d), pm.load_budget(BUDGET), cls,
                        machines=pm.load_machines(MACHINES) if machines is None else machines, **kw)

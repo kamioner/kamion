@@ -2944,3 +2944,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b461-s25 · rozpoznanie
 - Przeczytano reguły, ADR 0266 i raport r39. HANDOVER, raporty i kod wskazują lukę otwartą. Zapisano sześć prób bazowych CLI na gałęzi 235aafe8d. Ucięty ślad 89/90 zalicza bramkę mimo usunięcia szczytu 7600 MB.
 - Następny krok po wdrożeniu kontroli licznika: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`.
+
+- Parser porównuje próbki z licznikiem wrappera. Przy rozbieżności zapisuje INVALID i obie liczby w JSON i MD. Wadliwy typ daje błąd formatu. Testy parsera: 124/124.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests`.
