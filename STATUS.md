@@ -3393,3 +3393,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda potwierdziła 12 porównań na listach 274 i 326 scen. Obejrzano obie plansze i parę archiwalną High clear/overcast. Skopiowano i zweryfikowano SHA-256 12 artefaktów w katalogu centralnym. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `& $wg -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log`, następnie próby na kopiach logu i odbiór z WYNIKI.md.
+
+## codex-b522-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 64 i ADR 0273. B-522 nadal występuje w bazowej wersji CLI. Usunięcie klatki 16 zmienia wynik z 1 na 0 przy 120 → 119 ważnych czasach i 13 → 12 przekroczeniach.
+- Następny krok po wdrożeniu kontroli ciągłości: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_stream_report_0273.py`.
