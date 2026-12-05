@@ -247,6 +247,39 @@ def test_b420_packages_matching_or_legacy_exe(tmp_path, capsys, declarations):
         assert hashlib.sha256(archive.read(f"{zip_path.stem}/Kamion.exe")).hexdigest() == digest
 
 
+@pytest.mark.parametrize("recorded", [True, False], ids=["recorded-exe", "legacy-exe"])
+def test_b473_rejects_empty_exe_without_touching_publication(tmp_path, capsys, recorded):
+    build = make_build(tmp_path)
+    pw.postbuild.write_build_id(build, pw.postbuild.data_manifest(build), SHA)
+    out = tmp_path / "dist"
+    assert pw.main([str(build), "--out-dir", str(out)]) == 0
+    published = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir()}
+    assert len(published) == 3
+    capsys.readouterr()
+
+    (build / "Kamion.exe").write_bytes(b"")
+    meta = build / "build.json"
+    sidecar = build / "Kamion.exe.sha256"
+    if recorded:
+        digest = hashlib.sha256(b"").hexdigest()
+        meta.write_text(json.dumps({"exeSha256": digest}), encoding="utf-8")
+        sidecar.write_text(f"{digest}  Kamion.exe\n", encoding="ascii")
+    else:
+        meta.unlink()
+        sidecar.unlink()
+
+    fresh = tmp_path / "fresh"
+    for target in (fresh, out):
+        args = [str(build), "--out-dir", str(target)]
+        for flags in (["--dry-run"], []):
+            assert pw.main([*args, *flags]) == 2
+            captured = capsys.readouterr()
+            assert "Kamion.exe: empty file (0 bytes)" in captured.err
+            assert not captured.out
+            assert not fresh.exists()
+            assert {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir()} == published
+
+
 @pytest.mark.parametrize(("problem", "diagnostic"), [
     ("mismatch", "Kamion.exe: SHA-256 does not match"),
     ("conflict", "disagree"),
