@@ -3359,3 +3359,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Rozszerzony pytest: 556 zaliczonych, w tym cztery wymagane bramki budżetowe GIS. Opublikowano WYNIKI.md z planszami przed/po, archiwalną parą High, logami i propozycją wiersza B-515. Zweryfikowano kopię 13 plików SHA-256 i 14 odnośników. Odbiór offline zaliczony, świeża kontrola Win64 i High: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: po integracji wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode scenes --log $win64Log` dla dostępnych logów, następnie planowy odbiór High opisany w WYNIKI.md.
+
+## codex-b517-s25
+
+- Krok 1. Przeczytano reguły i ADR 0261/0333. Raporty i HANDOVER nie zawierają wcześniejszej poprawki. Powtórzono sondę rundy 62: 16/91/57 ms, kody 0/0/0.
+- Następny krok: wdrożyć prywatny katalog diagnostyki i sprawdzić `pwsh -NoProfile -File tests/scripts/test-build-windows-run.ps1`.
+
+- Krok 2. Wrapper przekazuje ścieżkę prywatną dla procesu. Sampler Win64 potwierdza PID i katalog w logu. Publikacja i atrybucja wymagają kompletnej pary. ADR 0261 opisuje zachowanie starszego playera.
+- Następny krok: uruchomić `pwsh -NoProfile -File tests/scripts/test-build-windows-run.ps1 -Out artifacts/codex-b517-s25/regresja`.
+
+- Krok 3. Regresja PowerShell zaliczyła 28/28 prób przy stałym znaczniku czasu, w tym 16 ms w obu kontrolach, 16/16 pominięć w wariantach niepotwierdzonych i 8/8 oczekiwanych kodów 4. Atrybucję policzył właściwy parser z syntetycznym CSV sondy.
+- Następny krok: wykonać cztery budżety GIS przez `wgpy.cmd -m pytest -q`, testy w `tools/perf` i skrypt `test-audio.ps1`.
+
+- Krok 4. Powtórzono 28/28 prób po dodaniu świeżego zapisu starszego playera do LocalLow. Obejrzano plansze przed i po oraz archiwalne PNG High clear i overcast.
+- Następny krok: zapisać `artifacts/codex-b517-s25/WYNIKI.md` po zakończeniu pytest i skopiować wskazane dowody do centralnych artefaktów.
+
+- Krok 5. Zaliczone: GIS 77, perf 111, audio 286 z 1 ostrzeżeniem SciPy. Opublikowano WYNIKI.md z propozycją wiersza B-517 oraz sprawdzono SHA-256 14 plików i cele 14 odnośników. Odbiór rzeczywistego playera i nowe kadry High: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: po integracji wykonać `pwsh -NoProfile -File tests/scripts/test-build-windows-run.ps1 -Out artifacts/b517-odbior-offline`, następnie próby Win64 z sondą i `-NoSysload` oraz kontrolę High opisaną w WYNIKI.md.
