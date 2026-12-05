@@ -3234,3 +3234,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pytest przez wgpy.cmd: 281 passed w 99,91 s, w tym cztery wymagane pliki GIS. Obejrzano plansze przed i po, wyższą miniaturę oraz archiwalną parę High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-backlog-r55-s25/WYNIKI.md -Encoding utf8` po zapisaniu raportu, potem skopiować dowody do centralnych artefaktów i porównać SHA-256.
+
+- Krok 4. Opublikowano WYNIKI.md z B-501–B-503, sondą i planszami przed i po. Zweryfikowano SHA-256 111 plików oraz istnienie 35 celów odnośników. Kafle do odświeżenia po audycie: 0. Świeże kadry High i zachowanie produktów #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r55-s25/WYNIKI.md' -Encoding utf8` i zlecić trzy osobne pozycje według kryteriów w raporcie.
