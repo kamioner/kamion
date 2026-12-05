@@ -3125,3 +3125,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0012, raport rundy 50 i procedurę #12. HANDOVER i centralne raporty wskazują lukę bez wdrożenia. Kod pomija niepoprawne jawne indeksy przed sprawdzeniem zakresu akcesora.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py -k buffer_view_reference` po dopisaniu prób regresji.
+
+- Krok 2. Próby reimportu na izolowanych danych odtworzyły 6 fałszywych akceptacji. Indeks 0 i dwa przypadki bez klucza `bufferView` przeszły. Zapisano log regresji przed poprawką.
+- Następny krok: `rg -n 'check_glb_accessor_ranges|document.get\("buffers"\)' scripts/build12-scope.py` i walidacja jawnego odwołania niezależnie od osadzonego BIN.
