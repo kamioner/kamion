@@ -5,7 +5,8 @@ The player records the AudioListener mix with ``-audio_capture out.wav`` (game/A
 
     uv run python pc_capture.py <capture.wav> <out_dir> [--seg cab:0:28 --seg chase:32:60] [--label run]
 
-Each ``--seg`` name must be unique within the capture report.
+Each ``--seg`` name must be unique within the capture report. NaN and infinity in any input sample
+cause an exit with code 2 before measurement or writing the report.
 
 Per segment: ITU-R BS.1770-4 integrated loudness (multichannel sum, K-weighting designed for the file rate, absolute
 -70 LUFS and relative -10 LU gates), max short-term (3 s) and momentary (0.4 s) loudness, loudness range (EBU Tech 3342:
@@ -207,6 +208,15 @@ def main() -> int:
         seen_names.add(name)
 
     x, fs = sf.read(a.wav, always_2d=True, dtype="float64")
+    finite = np.isfinite(x)
+    if not finite.all():
+        frame, channel = divmod(finite.argmin(), x.shape[1])
+        ap.error(
+            f"{a.wav}: non-finite sample {x[frame, channel]} at frame {frame}, channel {channel} "
+            f"(zero-based, {frame / fs:.6f} s)"
+        )
+    del finite
+
     try:
         segs = [parse_segment(s) for s in a.seg] or [("all", 0.0, len(x) / fs)]
         windows = [segment_frames(seg, a.wav, len(x), fs) for seg in segs]

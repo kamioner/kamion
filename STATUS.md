@@ -3257,3 +3257,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-502 i dowodami. Zweryfikowano SHA-256 47 plików oraz 16 odnośników. Kafle do odświeżenia: 0. Przejazd playera #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b502-s25/WYNIKI.md' -Encoding utf8` i wykonać kontrolę na playerze według komendy w raporcie.
+
+## codex-b504-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, ADR 0286 i 0313 oraz rundę 56. Kod na `eb64718f0` przekazuje WAV bez walidacji próbek. HANDOVER i raporty nie wykazują wdrożenia B-504.
+- Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_capture_segments.py')`.
+
+- Krok 2. Próba bazowa przez wrapper audio: 6 oczekiwanych niepowodzeń dla NaN i obu znaków Inf w dwóch trybach publikacji. 2 dotychczasowe kontrole okien zaliczone.
+- Następny krok: sprawdzić próbki przed pomiarem i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_capture_segments.py')`.
+
+- Krok 3. Analizator odrzuca cały WAV przed DSP, tworzeniem katalogu i publikacją. Diagnostyka wskazuje pierwszą ramkę, kanał i czas. Pełny zestaw audio: 286 zaliczonych, 1 ostrzeżenie SciPy z `voice_qa.py`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestaw perf i sonda WAV przed/po.
+
+- Krok 4. Budżety GIS 77/77, perf 111/111. Sonda przed/po: dla trzech wadliwych WAV kod 0 → 2 i nowe produkty 2 → 0. Po trzech ponowieniach zachowano oba SHA-256. Obejrzano dwa spektrogramy i archiwalną parę High.
+- Następny krok: opublikować `Copy-Item -Path 'artifacts/codex-b504-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b504-s25' -Recurse -Force` i porównać kopie SHA-256.
+
+- Krok 5. Opublikowano WYNIKI.md z wierszem B-504 i obrazami przed/po. Porównano SHA-256 83 plików i sprawdzono 14 odnośników. Kafle do odświeżenia: 0. Player #12 i świeże kadry High: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b504-s25/WYNIKI.md' -Encoding utf8`, potem pod slotem heavy `pwsh tools/audio/lufs_runs.ps1 -Exe $exe12 -OutDir $out12 -Sets el -Scenarios straight -Tier High` i sprawdzić kopię WAV z wadliwą próbką.
