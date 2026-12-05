@@ -82,6 +82,9 @@ spinane przez punkty wejścia).
    Raport wskazuje plik oraz fizyczną linię, do której dotarł parser.
    Rozbieżność liczby pól rekordu i nagłówka unieważnia cały ślad klatek lub pamięci (B-502).
    Raport podaje plik, fizyczną linię początku rekordu oraz oczekiwaną i odczytaną liczbę pól.
+   Pełna bramka wymaga kolumny `frame` z całkowitymi numerami i przyrostem o jeden między kolejnymi rekordami (B-522).
+   Pierwszy rekord może mieć dowolny numer całkowity. Raport wskazuje brak dowodu ciągłości lub fizyczną linię
+   pierwszego błędu numeracji i zachowuje statystyki poprawnych czasów klatek.
    W pełnej bramce lider może wskazać sceny ładowane na trasie, powtarzając `--expect-ready-scene World_<id>_High_Tile`
    (B-479). Każda wskazana scena wymaga wpisu `[STREAM] ready` z odległością pojazdu większą od 0 m w wybranej sesji.
    Braki są wypisywane z nazwami scen w raporcie tekstowym i tablicy JSON `gate_failures`. Filtr zamknięć szwów

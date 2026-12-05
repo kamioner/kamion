@@ -9,7 +9,8 @@ Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
 with columns t_s,working_set_mb[,private_mb] (PowerShell sampler in ADR 0273). Works for a Windows player log and for a
 logcat dump (Android). --full-gate checks ADR 0273 §7 and requires --frames, --memory and --memory-limit-mb.
-It fails if any frame_ms or working_set_mb samples were rejected.
+It fails if any frame_ms or working_set_mb samples were rejected or if the frame counter is missing
+or discontinuous.
 Each --expect-ready-scene requires a [STREAM] ready with vehicle_m > 0 in the selected session.
 --gate checks the log and any supplied telemetry. Either gate exits 1 if a check fails.
 Without either gate, the report is diagnostic and exits 0 after checking the inputs.
@@ -33,6 +34,7 @@ import math
 import re
 import sys
 from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 RE_READY = re.compile(r"\[STREAM\] ready (\S+): load (\d+) ms, activation (\d+) ms \((\d+) chunks\), vehicle (-?\d+) m from the tile, "
@@ -110,49 +112,90 @@ def parse_log(text: str, session: int | None = None) -> dict:
     return r
 
 
-def read_metric_rows(path: Path, *columns: str) -> Iterator[dict[str, str]]:
+def csv_records(reader) -> Iterator[tuple[int, list[str]]]:
+    start_line = 1
+    try:
+        for fields in reader:
+            yield start_line, fields
+            start_line = reader.line_num + 1
+    except csv.Error as exc:
+        raise csv.Error(f"CSV syntax error at line {reader.line_num}: {exc}") from exc
+
+
+def metric_records(records: Iterator[tuple[int, list[str]]],
+                   headers: list[str]) -> Iterator[tuple[int, dict[str, str]]]:
+    for start_line, fields in records:
+        if fields:
+            if len(fields) != len(headers):
+                raise csv.Error(f"CSV width mismatch at line {start_line}: "
+                                f"expected {len(headers)} fields, got {len(fields)}")
+            yield start_line, dict(zip(headers, fields))
+
+
+@contextmanager
+def read_metric_rows(path: Path, *columns: str) -> Iterator[tuple[list[str], Iterator[tuple[int, dict[str, str]]]]]:
     with path.open(newline="", encoding="utf-8-sig") as f:
-        reader = csv.reader(f, strict=True)
-        try:
-            headers = next(reader, [])
-            stripped_headers = [header.strip() for header in headers]
-            duplicates = [column for column in columns if stripped_headers.count(column) > 1]
-            if not duplicates:
-                expected_width = len(headers)
-                start_line = reader.line_num + 1
-                for fields in reader:
-                    if fields:
-                        if len(fields) != expected_width:
-                            break
-                        yield dict(zip(headers, fields))
-                    start_line = reader.line_num + 1
-                else:
-                    return
-        except csv.Error as exc:
-            raise csv.Error(f"CSV syntax error at line {reader.line_num}: {exc}") from exc
+        records = csv_records(csv.reader(f, strict=True))
+        _, headers = next(records, (0, []))
+        stripped_headers = [header.strip() for header in headers]
+        duplicates = [column for column in columns if stripped_headers.count(column) > 1]
         if duplicates:
             raise csv.Error(f"duplicate CSV column(s): {', '.join(duplicates)}")
-        raise csv.Error(f"CSV width mismatch at line {start_line}: expected {expected_width} fields, got {len(fields)}")
+        yield headers, metric_records(records, headers)
 
 
-def parse_frames(path: Path, threshold_ms: float) -> dict:
+def frame_number(raw: str) -> int | None:
+    if not re.fullmatch(r"[+-]?[0-9]+", raw.strip()):
+        return None
+    try:
+        return int(raw)
+    except ValueError:
+        return None
+
+
+def parse_frames(path: Path, threshold_ms: float, *, check_continuity: bool = False) -> dict:
     ms: list[float] = []
     rejected = 0
-    for row in read_metric_rows(path, "frame_ms"):
-        try:
-            value = float(row["frame_ms"])
-        except (KeyError, TypeError, ValueError):
-            rejected += 1
-            continue
-        if not math.isfinite(value) or value <= 0:
-            rejected += 1
-            continue
-        ms.append(value)
+    continuity_error = None
+    previous_frame = None
+    with read_metric_rows(path, "frame_ms") as (headers, records):
+        if check_continuity:
+            if [header.strip() for header in headers].count("frame") > 1:
+                continuity_error = "missing frame continuity evidence: duplicate 'frame' columns"
+            elif "frame" not in headers:
+                continuity_error = "missing frame continuity evidence: missing 'frame' column"
+        for line, row in records:
+            if check_continuity and continuity_error is None:
+                current_frame = frame_number(row["frame"])
+                if current_frame is None:
+                    continuity_error = f"line {line}: expected an integer frame number, got {row['frame']!r}"
+                elif previous_frame is not None and current_frame != previous_frame + 1:
+                    if current_frame == previous_frame:
+                        reason = "repeated frame"
+                    elif current_frame < previous_frame:
+                        reason = "frame counter went backwards"
+                    else:
+                        reason = "frame gap"
+                    continuity_error = (f"line {line}: {reason} (previous {previous_frame}, "
+                                        f"expected {previous_frame + 1}, got {current_frame})")
+                previous_frame = current_frame
+            try:
+                value = float(row["frame_ms"])
+            except (KeyError, TypeError, ValueError):
+                rejected += 1
+                continue
+            if not math.isfinite(value) or value <= 0:
+                rejected += 1
+                continue
+            ms.append(value)
     s = sorted(ms)
-    return {"frames": len(ms), "rejected_frames": rejected,
-            "over_threshold": sum(1 for v in ms if v > threshold_ms), "threshold_ms": threshold_ms,
-            "p50": percentile(s, 0.50) if s else None, "p95": percentile(s, 0.95) if s else None,
-            "p99": percentile(s, 0.99) if s else None, "max": s[-1] if s else None}
+    stats = {"frames": len(ms), "rejected_frames": rejected,
+             "over_threshold": sum(1 for v in ms if v > threshold_ms), "threshold_ms": threshold_ms,
+             "p50": percentile(s, 0.50) if s else None, "p95": percentile(s, 0.95) if s else None,
+             "p99": percentile(s, 0.99) if s else None, "max": s[-1] if s else None}
+    if continuity_error is not None:
+        stats["continuity_error"] = continuity_error
+    return stats
 
 
 def memory_sample(raw: str | None) -> float | None:
@@ -170,20 +213,21 @@ def parse_memory(path: Path) -> dict:
     priv: list[float] = []
     rejected_ws = 0
     rejected_priv = 0
-    for row in read_metric_rows(path, "working_set_mb", "private_mb"):
-        working_set = memory_sample(row.get("working_set_mb"))
-        if working_set is None:
-            rejected_ws += 1
-        else:
-            ws.append(working_set)
-
-        private_raw = row.get("private_mb")
-        if private_raw is not None and private_raw.strip():
-            private = memory_sample(private_raw)
-            if private is None:
-                rejected_priv += 1
+    with read_metric_rows(path, "working_set_mb", "private_mb") as (_, records):
+        for _, row in records:
+            working_set = memory_sample(row.get("working_set_mb"))
+            if working_set is None:
+                rejected_ws += 1
             else:
-                priv.append(private)
+                ws.append(working_set)
+
+            private_raw = row.get("private_mb")
+            if private_raw is not None and private_raw.strip():
+                private = memory_sample(private_raw)
+                if private is None:
+                    rejected_priv += 1
+                else:
+                    priv.append(private)
     return {
         "samples": len(ws),
         "rejected_working_set_samples": rejected_ws,
@@ -246,7 +290,7 @@ def main(argv: list[str] | None = None) -> int:
     modes.add_argument("--gate", action="store_true", help="check the log and any supplied telemetry")
     modes.add_argument("--full-gate", action="store_true",
                        help="check ADR 0273 §7; requires --frames, --memory and --memory-limit-mb "
-                            "with no rejected frame_ms or working_set_mb samples")
+                            "with a consecutive frame counter and no rejected frame_ms or working_set_mb samples")
     ap.add_argument("--expect-ready-scene", action="append", metavar="SCENE",
                     help="Require a timely ready (vehicle distance > 0 m) for this exact scene "
                          "in the selected session (repeatable, requires --full-gate).")
@@ -267,7 +311,9 @@ def main(argv: list[str] | None = None) -> int:
     input_failures = []
     if a.frames is not None:
         try:
-            frames = parse_frames(a.frames, a.threshold_ms)
+            frames = parse_frames(a.frames, a.threshold_ms, check_continuity=a.full_gate)
+            if continuity_error := frames.pop("continuity_error", None):
+                input_failures.append(f"--frames {a.frames}: {continuity_error}")
         except (OSError, UnicodeError, csv.Error) as exc:
             input_failures.append(f"cannot read --frames {a.frames}: {exc}")
     elif a.full_gate:
