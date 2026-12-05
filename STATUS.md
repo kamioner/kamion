@@ -3333,3 +3333,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, raport rundy 60, B-485, HANDOVER i kod. B-513 jest otwarte. Filtr ochrony dowodów dopuszcza wyłącznie `.png`. Raport krytyka fali 15 zawiera lokalne JPG dla High clear i overcast. Zlecenie B-513 nie wskazuje nowego ADR.
 - Następny krok: rozszerzyć regresję retencji i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py`.
+
+- Krok 2. Regresje przed zmianą: 3 zaliczone, 2 oczekiwane porażki. Każdy wariant JPEG wskazał 7 plików do usunięcia przy oczekiwanych 3.
+- Następny krok: rozszerzyć filtr rozszerzeń i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py`.
