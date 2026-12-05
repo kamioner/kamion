@@ -2976,3 +2976,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano plansze przed i po z archiwalnym High clear/overcast. Testy: GIS i dist 382/382, perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy. WYNIKI.md i dowody są w obu katalogach. Potwierdzono SHA-256 12/12 plików. Unity, player, import i generatory: 0. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b465-s25/WYNIKI.md'` i odbiór kopii paczki oraz DrivingLab według raportu.
+
+## codex-b468-s25 · rozpoznanie
+- Baza 35fcc9d92. Odczytano zasady, raport r42 i ADR 0291. HANDOVER, raporty i kod wskazują otwarte B-468. W próbie bazowej cztery wymagane błędy dały kod 0. Brak logu przerwał przebiegi przed D3D11.
+- Następny krok po wdrożeniu kontroli: `pwsh -NoProfile -File tests/scripts/test-d3d-ab.ps1 -Out artifacts/codex-b468-s25/po`.
