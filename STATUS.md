@@ -3094,3 +3094,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano i sprawdzono SHA-256 13 plików planu i dowodów. Obejrzano trzy archiwalne plansze High clear/overcast przed i po. Brakuje około 23,6 GiB na E: według historycznego rozmiaru kopii jednego toru.
 - Następny krok dla lidera po scaleniu DW669 i sprawdzeniu miejsca: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Plan -Base (git rev-parse main) -Queue artifacts/codex-build12-delta2-s25/queue.csv -RunId build12-delta2 -Lanes 1`.
+
+## codex-b485-s25
+
+- Krok 1. Sprawdzono zasady, raport rundy 49, B-408, historię skryptu i HANDOVER. B-485 pozostaje otwarte: ochrona według indeksu Git działa, a plan sprzątania nie czyta odnośników z zachowanych raportów.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py` po dodaniu próby z podlinkowanymi i niepodlinkowanymi PNG.
