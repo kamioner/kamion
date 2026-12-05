@@ -3022,3 +3022,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. PASS offline. Dystrybucja i cztery bramki GIS 407/407, audio 280/280 z ostrzeżeniem SciPy, perf 111/111. Obejrzano cztery PNG. Sprawdzono centralną kopię dowodów. Brak wskazań do odświeżenia kafli. Unity i player #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b474-s25` w worktree integracyjnym, następnie preflight obu etapów i kontrola Unity według `artifacts/codex-b474-s25/WYNIKI.md`.
+
+## codex-b477-s25
+
+- Krok 1. Przeczytano zasady, ADR 0291 i 0266, HANDOVER i raporty. Na bazie 01bd4736d brak wdrożenia B-477. Archiwalne wejścia 60/60, 60/1000 i pełna macierz dają kod 0. Zestaw 60/1000 błędnie zgłasza komplet.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
