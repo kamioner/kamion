@@ -204,6 +204,23 @@ def test_valid_route_length_refreshes_strict_json(catalog_export):
     assert mod.main(["--check"]) == 0
 
 
+@pytest.mark.parametrize("start", ['1e309', '"inf"', '"nan"', 'Infinity'])
+@pytest.mark.parametrize("args", [[], ["--check"]], ids=["write", "check"])
+def test_nonfinite_authored_start_preserves_catalog(catalog_export, start, args):
+    mod, route = catalog_export
+    route.write_text('{"length_m":500,"graph_nodes":[1]}', encoding="utf-8")
+    endpoints = route.with_name("route_endpoints.json")
+    endpoints.write_text('{"start_s_m":400}', encoding="utf-8")
+    assert mod.main([]) == 0
+    before = hashlib.sha256(mod.CATALOG.read_bytes()).hexdigest()
+
+    endpoints.write_text(f'{{"start_s_m":{start}}}', encoding="utf-8")
+    with pytest.raises(SystemExit, match=r"test-tile: route_endpoints\.json start_s_m must be finite"):
+        mod.main(args)
+
+    assert hashlib.sha256(mod.CATALOG.read_bytes()).hexdigest() == before
+
+
 @pytest.fixture
 def alias_catalog(tmp_path, monkeypatch):
     mod = _module()

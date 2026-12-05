@@ -3202,3 +3202,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed zmianą: eksport zaakceptował wszystkie cztery wadliwe wejścia, a `--check` trzy z czterech. Eksport tekstu `"nan"` zmienił start 400 → 0 m, a `--check` zgłosił tylko różnicę w katalogu.
 - Następny krok: `rg -n 'requested = float' scripts/export-region-catalog.py`; dodać walidację po konwersji i testy odmowy w obu trybach.
+
+- Krok 3. Eksporter odrzuca niefinitywne `start_s_m` przed minimum i przycięciem. Dodano osiem przypadków regresji z kontrolą SHA-256. Testy katalogu 60/60. Sonda potwierdza kody 1 w obu trybach dla wszystkich czterech wadliwych wejść.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_start_clear_0262.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
