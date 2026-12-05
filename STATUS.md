@@ -3063,3 +3063,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy narzędzi 196/196. Budżety GIS 73 zaliczone i 4 odziedziczone porażki dla C i kamery stretch_04 (2 007 182 trójkąty wobec limitu 2 000 000). Przejrzano plansze dowodowe i archiwalną parę High clear/overcast.
 - Następny krok: `git diff --check a83cd2394` i publikacja kopii WYNIKI.md z dowodami w centralnym katalogu zadania.
+
+- Krok 4. Opublikowano WYNIKI.md z TOP-20 rundy 48, trzema wierszami B-480–B-482 i dowodami. Odczyt preflight etapu 2 objął 81 kafli i zwrócił kod 0. Zgodność kopii centralnej potwierdzono sumami SHA-256.
+- Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r48-s25/proba.py`, następnie osobne zlecenia według WYNIKI.md.
