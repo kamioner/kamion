@@ -2981,3 +2981,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Baza 35fcc9d92. Odczytano zasady, ADR 0012, kryterium rundy 42, HANDOVER i raporty. Kod zawiera B-399/B-421/B-438, lecz nie sprawdza zakresów bufferViews.
 - Próby przed zmianą: pięć wejść dało kod 0, w tym [4, 44)/36 B i [4, 40)/37 B wchodzący w padding BIN. Preflight istniejących danych etapów 1 i 2: kody 0.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b467-s25/proba.py po`.
+
+- Preflight sprawdza widoki bufora osadzonego na podstawie byteLength z JSON-u. Próby wadliwe 0 → 1, trzy poprawne 0 → 0. Metadane jedynym odczytem. Zestaw regresji 49/49.
+- Dostępne dane: etap 1 68/68 i etap 2 81/81, oba z kodem 0 przed i po oraz identycznymi SHA-256 planów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist`.

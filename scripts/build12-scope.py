@@ -165,6 +165,34 @@ def check_glb_header(path: Path) -> None:
                 "(dopuszczalne wyrównanie BIN: 0–3 B)"
             )
 
+        views = document.get("bufferViews")
+        if not isinstance(views, list):
+            return
+        for index, view in enumerate(views):
+            if not isinstance(view, dict):
+                continue
+            buffer_index = view.get("buffer")
+            if type(buffer_index) is not int or buffer_index != 0:
+                continue
+            view_offset = view.get("byteOffset", 0)
+            view_length = view.get("byteLength")
+            if type(view_offset) is not int or view_offset < 0:
+                raise ValueError(
+                    f"bufferViews[{index}].byteOffset={view_offset!r}: "
+                    "oczekiwano nieujemnej liczby całkowitej"
+                )
+            if type(view_length) is not int or view_length <= 0:
+                raise ValueError(
+                    f"bufferViews[{index}].byteLength={view_length!r}: "
+                    "oczekiwano dodatniej liczby całkowitej"
+                )
+            view_end = view_offset + view_length
+            if view_end > byte_length:
+                raise ValueError(
+                    f"bufferViews[{index}]: zakres [{view_offset}, {view_end}) B "
+                    f"poza osadzonym buforem buffers[0].byteLength={byte_length} B"
+                )
+
 
 def reimport_errors(region_ids: list[str]) -> list[str]:
     errors = []
