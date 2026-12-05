@@ -3119,3 +3119,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy narzędzi 131/131, bramki budżetowe GIS 77/77. Obejrzano cztery PNG: próby przed i po oraz archiwalną parę High clear i overcast. W centralnym katalogu zweryfikowano SHA-256 36 plików i istnienie 34 celów odnośników. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r50-s25/WYNIKI.md' -Encoding UTF8`, potwierdzić B-486–B-488 i zlecić trzy wiersze osobno.
+
+## codex-b488-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty i historię skryptu. Na bazie 7bcc87d2d odtworzono fałszywy komplet D3D11/D3D12 1/1 i kod 0 dla INVALD przy 0 klatek D3D12.
+- Następny krok: `rg -n 'verdict|report_errors' scripts/d3d-summary.py tests/scripts/test_d3d_summary.py`; walidacja listy werdyktów w odczycie raportu.
