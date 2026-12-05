@@ -3339,3 +3339,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Oba etapy dały łącznie 8 błędnych akceptacji schematu w trybach scope i scenes. Po błędzie zapisu sceny ponowienie zwróciło 0 i zostawiło 1 stare odwołanie do prefabrykatu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_region_scenes.py tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 4. Pytest: 248 zaliczonych, w tym cztery zestawy budżetowe GIS i testy buildu #12. Przygotowano plansze porównawcze oraz kopię archiwalnych kadrów High.
+- Następny krok: obejrzeć PNG z `artifacts/codex-backlog-r61-s25`, zapisać WYNIKI.md i skopiować komplet dowodów do katalogu centralnego.
