@@ -3316,3 +3316,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard anti-slop, ADR 0010, 0067, 0274 i raport rundy 59. Kod nadal mierzy odległość do wierzchołków. HANDOVER i raporty nie wykazują wdrożenia B-511.
 - Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_cameras.py`.
+
+- Krok 2. Próby na grafie testowym dały 2 oczekiwane niepowodzenia i 6 zaliczeń. Oś rzadka i oś z powtórzonym początkiem gubią klasyfikację `under`.
+- Następny krok: wdrożyć pomiar po polilinii i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_cameras.py`.
