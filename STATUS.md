@@ -2974,3 +2974,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono obie luki. GLB: zakres widoku 0–36 B → 4–44 B przy buforze 36 B pozostawia wynik ACCEPTED. D3D: przy jednym wykrytym crashu lub braku logu komenda kończy się kodem 0. Zapisano próby i wyniki JSON.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_reimport_b317.py tests/scripts/test_d3d_summary.py`.
+
+- Cztery bramki GIS i testy preflightu oraz zestawienia D3D: 123 zaliczone w 75,53 s. Zestawiono najbliższe wcześniejsze zgłoszenia i przygotowano plansze porównawcze.
+- Następny krok: `Get-Content artifacts/codex-backlog-r42-s25/proby.json`, obejrzeć obie plansze PNG i uzupełnić WYNIKI.md.
