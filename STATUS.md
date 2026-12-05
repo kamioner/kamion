@@ -3316,3 +3316,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, ADR 0012, raport rundy 59, HANDOVER i kod. B-509 pozostaje otwarte: preflight sprawdza widoki akcesorów, a importer odczytuje POSITION we wszystkich siatkach wskazanych przez węzły.
 - Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py -k position`.
+
+- Krok 2. Regresje High i Low odtwarzają 12 oczekiwanych niepowodzeń przed poprawką. Trzy kontrole zaliczone, w tym odczyt zgodnych danych obu tierów i istniejąca próba zakresów.
+- Następny krok: wdrożyć sprawdzanie POSITION i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
