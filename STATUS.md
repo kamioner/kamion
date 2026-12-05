@@ -2973,3 +2973,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zestawienie pokazuje wiersze z błędem odczytu, dekodowania i formatu oraz liczy pokrycie po sprawdzeniu raportu. Testy D3D: 22/22. CLI z parą i uciętym JSON zwraca 0 i 1/1; z jedynym uszkodzonym D3D12 zwraca 2 i 1/0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py`.
+
+- Odbiór offline zakończony. GIS i D3D 99/99, perf 111/111, audio 280/280 z 1 ostrzeżeniem SciPy. Archiwum A/B daje identyczne wyjście dla 8 przebiegów. Obejrzano cztery PNG, raport z dowodami zweryfikowano w obu katalogach. Unity, player, import i generatory świata: 0. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b466-s25/WYNIKI.md'` i odbiór kopii pomiarów A/B oraz kadrów DrivingLab.
