@@ -3180,3 +3180,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed i po: 8 przypadków i 16 przebiegów, poprawny GLB 400 B. Cztery usterki High dają 0 → 1, poprawna alternatywna nazwa High daje 1 → 0. Obejrzano cztery PNG, sprawdzono SHA-256 43 opublikowanych plików i 20 odnośników. Kafle do odświeżenia: 0. Unity i świeży High clear/overcast: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b492-s25/WYNIKI.md' -Encoding UTF8`; zintegrować gałąź i wykonać opisany preflight oraz kontrolę planowego importu.
+
+## codex-backlog-r53-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, raport rundy 52 i przywołane ADR 0012, 0235, 0276. Baza `8d1c4b024` zawiera scalenia B-492–B-494.
+- Następny krok: `rg --files scripts tools tests` i porównanie dostępnych ścieżek z wcześniejszymi raportami przed próbami offline.
