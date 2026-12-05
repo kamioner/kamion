@@ -3492,3 +3492,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba CLI na bazie przepuściła różne SHA EXE i liczbę zamiast SHA z kodem 0. Z 52 testów D3D dziewięć oczekiwanie nie przeszło, 43 zaliczone. Log i wyniki CLI w artifacts/codex-b535-s25/.
 - Następny krok po wdrożeniu kontroli. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
+
+- Krok 3. Zestawienie niezależnie sprawdza contentHash i exeSha256. Warianty CLI po zmianie oraz testy D3D zapisane w katalogu dowodów. Testy D3D 52/52.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py tests/dist/test_pc_metrics_outdir.py tests/dist/test_pc_metrics_resume.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

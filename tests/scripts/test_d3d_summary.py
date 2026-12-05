@@ -315,9 +315,10 @@ def test_bad_content_metadata_is_diagnosed_with_path_and_keeps_rows(
 
 def test_only_covered_reports_affect_content_identity(tmp_path, monkeypatch, capsys):
     write_pair(tmp_path)
-    write_meta(tmp_path, "d3d12", {"contentHash": CONTENT_HASH})
+    for run in ("d3d11", "d3d12"):
+        write_meta(tmp_path, run, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
     write_report(tmp_path, "invalid", "Direct3D11", 16.67, "INVALID")
-    write_meta(tmp_path, "invalid", {"contentHash": OTHER_CONTENT_HASH})
+    write_meta(tmp_path, "invalid", {"contentHash": OTHER_CONTENT_HASH, "exeSha256": OTHER_EXE_SHA})
     write_report(tmp_path, "vulkan", "Vulkan", 16.67)
     write_meta(tmp_path, "vulkan", b'{"contentHash":')
 
@@ -325,7 +326,9 @@ def test_only_covered_reports_affect_content_identity(tmp_path, monkeypatch, cap
 
     assert code == 0
     assert "Zgodność danych A/B: ZGODNE." in output
+    assert "Zgodność EXE A/B: ZGODNE." in output
     assert OTHER_CONTENT_HASH not in output
+    assert OTHER_EXE_SHA not in output
     assert "BŁĄD" not in output
 
 
