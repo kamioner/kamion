@@ -3299,3 +3299,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_reimport_b317.py`.
 - Krok 3. Pytest 186/186, w tym cztery bramki budżetowe GIS. Regresje wrappera Visual QA 27/27 na atrapie. Obejrzano obie plansze i dwie archiwalne klatki High. Unity i generator świata nie były uruchamiane.
 - Następny krok `git diff --check c604ae50e..HEAD` po zapisaniu i skopiowaniu `artifacts/codex-backlog-r59-s25/WYNIKI.md`.
+- Krok 4. Opublikowano `WYNIKI.md` z trzema niezależnymi propozycjami B-509–B-511 i dowodami. Odbiór #12 w Unity pozostaje do wykonania przez lidera. Kafle do odświeżenia po audycie: 0.
+- Następny krok lidera `Get-Content -Raw 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r59-s25/WYNIKI.md'` i zlecenie zmian po publikacji #12.
