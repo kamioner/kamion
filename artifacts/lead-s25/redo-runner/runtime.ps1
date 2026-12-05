@@ -588,7 +588,8 @@ function Publish-RedoRun($Plan) {
         $mainDerived = "$mainRoot/Data/raw/derived"
         Assert-PlainDirectory $mainDerived
         $inventories = @{}
-        $bytes = 0L
+        $tileBytes = @{}
+        $maxBytes = 0L
         foreach ($row in $Plan.rows) {
             $id = $row.tile
             if ($id -cnotmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$') { throw "Nieprawidłowy identyfikator kafla: $id" }
@@ -602,14 +603,18 @@ function Publish-RedoRun($Plan) {
             if ($published) { continue }
             $inventory = Get-RedoPublishInventory (Get-LaneRoot $row.lane) $id $destination
             $inventories.Add($id, $inventory)
-            $bytes += [long]($inventory.files.Values | Measure-Object -Property { $_.bytes } -Sum).Sum
+            $tileBytes[$id] = [long]($inventory.files.Values | Measure-Object -Property { $_.bytes } -Sum).Sum
+            if ($tileBytes[$id] -gt $maxBytes) { $maxBytes = $tileBytes[$id] }
         }
-        Assert-Disk 'C' ($Plan.reserve_c_bytes + $bytes)
+        Assert-Disk 'C' ($Plan.reserve_c_bytes + $maxBytes)
         foreach ($row in $Plan.rows) {
             $id = $row.tile
             if (!$inventories.ContainsKey($id)) { continue }
             $transaction = "$mainDerived/.redo-publish-$RunId.$id"
             New-Item -ItemType Directory -Path $transaction | Out-Null
+            # Kafle są publikowane po kolei, a poprzednia wersja jest usuwana po znaczniku,
+            # więc szczyt zajętości to rezerwa + kopia jednego kafla (lider s25, 05.12).
+            Assert-Disk 'C' ($Plan.reserve_c_bytes + $tileBytes[$id])
             Copy-RedoPublication $inventories[$id] $transaction "$mainDerived/$id" $id
             Update-RedoProgress $Plan $id 'published'
             Repair-RedoPublication $transaction "$mainDerived/$id" $true
