@@ -3094,3 +3094,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano i sprawdzono SHA-256 13 plików planu i dowodów. Obejrzano trzy archiwalne plansze High clear/overcast przed i po. Brakuje około 23,6 GiB na E: według historycznego rozmiaru kopii jednego toru.
 - Następny krok dla lidera po scaleniu DW669 i sprawdzeniu miejsca: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Plan -Base (git rev-parse main) -Queue artifacts/codex-build12-delta2-s25/queue.csv -RunId build12-delta2 -Lanes 1`.
+
+## codex-b484-s25
+
+- Krok 1. Raport rundy 49 i kod audytu potwierdzają otwarte B-484. HANDOVER i centralne WYNIKI.md nie wskazują wdrożenia. Sprawdzono zasady, docs/06, sekcję audytu w LICENSES.md i ADR 0271.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/licenses/audit.py --json artifacts/codex-b484-s25/repo-przed.json`.
