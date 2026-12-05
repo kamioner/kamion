@@ -16,7 +16,8 @@ an authored start_s_m. The importer bakes the same startS as the scene spawn
 (WorldSceneBuilder). The exact closure geometry is NOT copied here (ADR 0169 p.2): the EditMode test
 StartClearanceTests checks every startS of this catalog against the real closures. Also derived: the DERIVED_SETS
 (ADR 0267: d67-full = d67 + the D71 extras; the C# resolver does not nest sets, so the list is expanded here).
-Writes are refused when the refreshed catalog still has inconsistent references or region entries.
+Duplicate set names are rejected before refresh. Writes are refused when the refreshed catalog still has
+inconsistent references or region entries.
 Standard library only (no uv needed).
 """
 from __future__ import annotations
@@ -85,7 +86,8 @@ def apply_derived_sets(cat: dict, changes: list[str]) -> list[str]:
             if r not in regions:
                 regions.append(r)
         want = {"name": name, "note": note, "regions": regions}
-        cur = next((i for i, s in enumerate(sets) if s.get("name") == name), None)
+        name_key = ordinal_ignore_case_key(name)
+        cur = next((i for i, s in enumerate(sets) if ordinal_ignore_case_key(s.get("name") or "") == name_key), None)
         if cur is None:
             changes.append(f"set {name}: missing (derived from {base_name})")
             sets.insert(sets.index(base) + 1, want)
@@ -197,10 +199,10 @@ def register_stage(cat: dict, stage: int) -> None:
         known[rid].update(metadata)
 
 
-def alias_key(alias: str) -> str:
-    """Match the ordinal, case-insensitive alias comparison in RegionCatalog.ResolveId."""
+def ordinal_ignore_case_key(value: str) -> str:
+    """Match the ordinal, case-insensitive comparison in RegionCatalog."""
     letters = []
-    for letter in alias:
+    for letter in value:
         upper = letter.upper()
         if len(upper) != 1:
             # Greek letters with a prosgegrammeni have a simple uppercase form
@@ -220,10 +222,20 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--register-stage", type=int, choices=stages)
     a = ap.parse_args(argv)
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
+    set_names: dict[str, tuple[int, str]] = {}
+    for index, entry in enumerate(cat.get("sets", [])):
+        name = entry.get("name")
+        if name is None:
+            continue
+        first_index, first_name = set_names.setdefault(ordinal_ignore_case_key(name), (index, name))
+        if index != first_index:
+            print(f"duplicate set name: sets[{first_index}].name {first_name!r} conflicts with "
+                  f"sets[{index}].name {name!r}", file=sys.stderr)
+            return 1
     aliases: dict[str, tuple[str, str]] = {}
     for entry in cat.get("aliases", []):
         alias, region = entry["alias"], entry["region"]
-        first_alias, first_region = aliases.setdefault(alias_key(alias), (alias, region))
+        first_alias, first_region = aliases.setdefault(ordinal_ignore_case_key(alias), (alias, region))
         if region != first_region:
             print(f"conflicting alias {first_alias!r} -> {first_region!r}, {alias!r} -> {region!r}", file=sys.stderr)
             return 1
@@ -233,7 +245,7 @@ def main(argv: list[str] | None = None) -> int:
     errors = apply_derived_sets(cat, changes)
     ids = [r["id"] for r in cat["regions"]]
     known_ids = set(ids)
-    ids_by_alias_key = {alias_key(rid): rid for rid in ids}
+    ids_by_alias_key = {ordinal_ignore_case_key(rid): rid for rid in ids}
     on_disk = sorted(p.name for p in REGIONS.iterdir() if (p / "route_start.json").exists())
     for rid in on_disk:
         if rid not in known_ids:
@@ -248,7 +260,7 @@ def main(argv: list[str] | None = None) -> int:
         alias, region = al["alias"], al["region"]
         if region not in known_ids:
             errors.append(f"alias {alias}: unknown region {region}")
-        canonical_id = ids_by_alias_key.get(alias_key(alias))
+        canonical_id = ids_by_alias_key.get(ordinal_ignore_case_key(alias))
         if canonical_id is not None and canonical_id != region:
             errors.append(f"alias {alias!r} -> {region!r} is shadowed by canonical region id {canonical_id!r}")
     if errors:

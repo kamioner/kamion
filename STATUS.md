@@ -3328,3 +3328,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-509, planszami i logami. Potwierdzono zgodność SHA-256 14 plików i cele 16 odnośników. Odbiór offline zaliczony, świeże kadry i import Unity #12: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`, następnie planowa kontrola Unity według WYNIKI.md.
+
+## codex-b512-s25
+
+- Krok 1. Przeczytano zasady, ADR 0229 i 0267 oraz raport rundy 60. W kodzie i HANDOVER nie ma poprawki B-512. Eksporter sprawdza aliasy, lecz nie wykrywa zduplikowanych nazw zestawów wybieranych przez `FindSet`.
+- Następny krok: dopisać macierz regresji i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py -k duplicate_set`.
+
+- Krok 2. Dopisano 24 warianty powtórzeń i próbę pojedynczej nazwy pochodnej o innej pisowni. Przed poprawką wszystkie 25 regresji wykazało problem.
+- Następny krok: wdrożyć walidację przed odświeżaniem oraz uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py`.
+
+- Krok 3. Eksporter odrzuca zduplikowane nazwy przed rejestracją i odświeżaniem oraz przywraca kanoniczną pisownię pojedynczego zestawu pochodnego w miejscu. Testy katalogu i cztery bramki GIS: 162 zaliczone.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b512-s25/proba.py`, następnie testy perf i audio.
+
+- Krok 4. Próba na katalogu z repo: kod 1 przed zmianą w 2/24, po zmianie w 24/24 wariantach. Zachowane bajty 14/24 → 24/24. Kontrole mają kod 0 i 54 regiony w każdym trybie. Perf: 111, audio: 286 z 1 ostrzeżeniem SciPy. Obejrzano obie plansze i archiwalną parę High.
+- Następny krok: zapisać WYNIKI.md i opublikować `Copy-Item -Path 'artifacts/codex-b512-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b512-s25' -Force`.
+
+- Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-512, planszami i logami. Potwierdzono SHA-256 12 plików oraz cele 13 odnośników. Odbiór offline zaliczony, świeże kadry High i testy w Unity: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: po integracji wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/export-region-catalog.py --check`, następnie planową kontrolę Unity opisaną w WYNIKI.md.
