@@ -3048,3 +3048,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zmieniono geometrię świerków blisko jezdni. High ma najwyżej 270 trójkątów na model, z zachowaniem pięter gałęzi, zacienionego środka i przewodnika. Wprowadzono bramkę w istniejącym teście.
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-c-budget-s25`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -u -B artifacts/codex-c-budget-s25/export-c.py build` i zwolnienie slotu.
+
+- Obejrzano cztery plansze offline High świerków 6 i 10 m, clear i overcast, z trzech odległości. Warianty 386 i 392 trójkątów zeszły do 270. Karty nadal tworzą ciemne wnętrze i stopniowany kontur, a w zbliżeniu widać mniej krótkich pędów. Obejrzano też archiwalny stretch_04 redo2.
+- Następny krok po eksporcie: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-c-budget-s25/export-c.py test`.
