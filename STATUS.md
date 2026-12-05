@@ -3011,3 +3011,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda CLI przed i po potwierdziła 274 i 326 unikalnych scen, kod 0 → 1 po zamianie w obu etapach. Obejrzano obie plansze PNG. Tests/dist i cztery bramki GIS: 398 zaliczonych, 0 porażek (189,57 s). Raport i dowody skopiowano do centralnego artifacts/codex-b471-s25.
 - Następny krok lidera po publikacji #12 `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log` na zintegrowanej gałęzi w projekcie użytym do buildu. Brak kafli do odświeżenia.
+
+## codex-backlog-r46-s25
+
+- Krok 1. Baza `6eb901b6f`, gałąź `codex-backlog-r46-s25`. Przeczytano zasady, standard grafiki i raport rundy 45. Numeracja kandydatów od B-476. Audyt obejmuje narzędzia offline i nie zmienia backlogu zbiorczego.
+- Następny krok `rg -n '07:12|B-47[0-9]' HANDOVER.md docs/owner/BACKLOG-S21.md docs/owner/ODBIOR-12.md` oraz przegląd kodu i testów narzędzi odbiorowych.
