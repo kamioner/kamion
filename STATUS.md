@@ -2915,3 +2915,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony. 276/276 testów, 4 obejrzane PNG. WYNIKI.md z B-459 i B-460 oraz dowodami zapisany w worktree i skopiowany do katalogu centralnego. Unity, import i generatory świata: 0 uruchomień.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r38-s25/WYNIKI.md'` i zlecenie obu pozycji z TOP-20.
+
+## codex-b460-s25
+
+- Przeczytano reguły, ADR 0235 i 0271 oraz raport rundy 38. Kod nadal używa `json.loads(data)`, a historia eksportera, HANDOVER i raporty nie wskazują wdrożenia B-460.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b460-s25/proba.py przed` po przygotowaniu sondy.
