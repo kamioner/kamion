@@ -3091,3 +3091,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Uruchomiono wyłącznie `-Action Plan` dla `build12-delta2`, w jednym torze. Wynik 4 wiersze i 20 913 s. Katalog przebiegu pozostał nieobecny, rejestr worktree bez zmian. Każdy skrypt sprawdzony z oryginałem SHA-256.
 - Następny krok: `Get-Content artifacts/codex-build12-delta2-s25/plan.csv,artifacts/codex-build12-delta2-s25/far-field-queue.csv`; zapisać plan integracji i wymagania miejsca w WYNIKI.md.
+
+- Krok 4. Opublikowano i sprawdzono SHA-256 13 plików planu i dowodów. Obejrzano trzy archiwalne plansze High clear/overcast przed i po. Brakuje około 23,6 GiB na E: według historycznego rozmiaru kopii jednego toru.
+- Następny krok dla lidera po scaleniu DW669 i sprawdzeniu miejsca: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Plan -Base (git rev-parse main) -Queue artifacts/codex-build12-delta2-s25/queue.csv -RunId build12-delta2 -Lanes 1`.
