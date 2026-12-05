@@ -63,3 +63,45 @@ def test_cleanup_preserves_tracked_artifact_paths(tmp_path, quote_path):
     cleanup()
     assert all(path.read_bytes() == b"fixture" for path in tracked + newest)
     assert all(not path.exists() for path in removable)
+
+
+def test_cleanup_preserves_pngs_linked_from_retained_markdown(tmp_path):
+    script = tmp_path / "scripts" / SCRIPT.name
+    script.parent.mkdir()
+    shutil.copyfile(SCRIPT, script)
+    (tmp_path / "HANDOVER.md").write_text("Fixture", encoding="utf-8")
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, capture_output=True)
+
+    report = tmp_path / "artifacts/qa/WYNIKI.md"
+    linked = [report.parent / name for name in (
+        "clear.png", "frames/over cast.png", "frames/ujęcie kabiny.PNG", "frames/rear view.png",
+    )]
+    unlinked = [report.parent / "old.png", report.parent / "frames/other.png"]
+    old = time.time() - 4 * 86400
+    for path in linked + unlinked:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"fixture")
+        os.utime(path, (old, old))
+    report.write_text(
+        "![Clear](clear.png)\n"
+        "![Overcast](<frames/over cast.png>)\n"
+        '[Kabina](./frames/uj%C4%99cie%20kabiny.PNG "Kadr")\n'
+        "![Tył](frames/rear view.png)\n"
+        "![Zdalne](https://example.com/old.png)\n"
+        "![Inny katalog](frames/missing/other.png)\n",
+        encoding="utf-8",
+    )
+    os.utime(report, (old, old))
+
+    def cleanup(*args):
+        return subprocess.run(
+            [sys.executable, "-B", str(script), "--days", "3", *args],
+            cwd=tmp_path, check=True, capture_output=True, text=True,
+        ).stdout
+
+    assert "other: 2 files" in cleanup("--dry-run")
+    assert all(path.is_file() for path in [report, *linked, *unlinked])
+    assert "other: 2 files" in cleanup()
+    assert report.is_file()
+    assert all(path.read_bytes() == b"fixture" for path in linked)
+    assert all(not path.exists() for path in unlinked)

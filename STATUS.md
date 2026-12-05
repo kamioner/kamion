@@ -3099,3 +3099,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, raport rundy 49, B-408, historię skryptu i HANDOVER. B-485 pozostaje otwarte: ochrona według indeksu Git działa, a plan sprzątania nie czyta odnośników z zachowanych raportów.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py` po dodaniu próby z podlinkowanymi i niepodlinkowanymi PNG.
+
+- Krok 2. Próba w osobnym repozytorium odtworzyła B-485: plan wskazuje 6 PNG przy oczekiwanych 2. Oba warianty testu B-408 przeszły.
+- Następny krok. Dodać ochronę lokalnych PNG, następnie powtórzyć polecenie pytest z kroku 1.
