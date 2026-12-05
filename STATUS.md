@@ -3081,3 +3081,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. Dystrybucja 334/334. GIS 73 zaliczone, 4 porażki jak na bazie (stretch_04, 2 007 182 trójkąty High przy limicie 2 000 000). Przejrzano plansze przed/po i archiwalną parę High clear/overcast. Kafle do odświeżenia: 0.
 - Raport i dowody skopiowane do centralnego `artifacts/codex-b480-s25` i sprawdzone sumami SHA-256.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/package-windows.py '<kopia-buildu>' --out-dir '<osobny-katalog>' --dry-run`, następnie pakowanie i odbiór zgodnie z WYNIKI.md.
+## codex-build12-delta2-s25
+
+- Krok 1. Przeczytano zasady, ADR-y mostu, skarp i far-field oraz oba raporty. `Plan` kończy się przed `Initialize-RedoRun`, a importowane skrypty zawierają definicje funkcji. B-265 obejmuje Bokiny i Osowiec, przy czym Osowiec leży poza 81 kaflami #12. Migawka DW669 `019163f42` wskazuje dwa aktywne kafle.
+- Następny krok: `git diff --name-status e46d3f5cf..main -- tools/worldgen Data/Regions art-source/world`; porównać trasy z odciskami QA i wyznaczyć zależności na podstawie `plan.ps1`.
