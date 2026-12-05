@@ -2948,3 +2948,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r40-s25/proba.py`
 - Krok 3. Odtworzono oba przypadki i obejrzano plansze PNG. High Tile 10 → 0 B nadal daje kod 0 i 4 sceny. Robocopy daje kod 1 → 3 oraz 1 → 2 pliki w celu przy identycznym źródle. W celu pozostał `world/far_field.glb` z tym samym SHA-256.
 - Następny krok — `Get-Content artifacts/codex-backlog-r40-s25/pytest.log -Tail 10`
+- Krok 4. Opublikowano WYNIKI.md z B-463 i B-464, kolejką, kryteriami i procedurą odbioru po #12. Cztery bramki GIS i preflight łącznie 115/115. Sprawdzono SHA-256 16 plików w kopii głównego katalogu dowodów i wszystkie 21 odsyłaczy raportu.
+- Następny krok dla lidera po publikacji #12 — `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r40-s25/WYNIKI.md'`
