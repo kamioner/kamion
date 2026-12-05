@@ -150,6 +150,8 @@ def derived(region_id: str) -> dict:
     authored = endpoints.get("start_s_m")
     if authored is not None:
         requested = float(authored)
+        if not math.isfinite(requested):
+            raise SystemExit(f"{region_id}: route_endpoints.json start_s_m must be finite; got {authored!r}")
         if requested < wanted:
             raise SystemExit(f"{region_id}: route_endpoints.json start_s_m {authored} < rule start {wanted} m")
         wanted = requested
