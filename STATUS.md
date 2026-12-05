@@ -3002,3 +3002,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. PASS offline. Pytest 129/129 w 65,37 s z czterema bramkami GIS. Rzeczywisty katalog 81 regionów i 1 alias, `--check` 0 i zgodne SHA-256. Obejrzano oba PNG i sprawdzono kopię raportu oraz dowodów w katalogu centralnym. Unity i player #12 UNVERIFIED, kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12 z worktree integracyjnego: `git merge --no-ff codex-b469-s25`. Kontrole Unity i playera opisano w `artifacts/codex-b469-s25/WYNIKI.md`.
+
+## codex-b471-s25
+- Krok 1. Sprawdzono ADR 0261, kod, HANDOVER i centralne WYNIKI. B-471 pozostaje otwarte na bcf99a200. Test regresji potwierdził błędny kod 0 w obu etapach (2 porażki, 10 kontroli zaliczonych).
+- Następny krok `rg -n 'required_log_scenes|STARTUP_SCENES' scripts/check-build-scenes.py scripts/build12-scope.py`
