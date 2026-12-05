@@ -3434,3 +3434,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony. Gate 3: 130 zaliczonych, 6 pominiętych. Budżety GIS: 77 zaliczonych. Obejrzano 3 PNG, w tym plansze z archiwalnych High clear i overcast. Raport: artifacts/codex-b524-s25/WYNIKI.md. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: zapoznać się z `git log -4 --oneline codex-b524-s25` i wykonać kontrolę Unity opisaną w WYNIKI.md, zaczynając od `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b524-odbior`.
+
+### codex-b527-s25 — diagnoza
+- Raporty rundy 67 i HANDOVER oraz kod potwierdzają otwarte B-527. ADR 0333 opisuje liczniki. Na wejściach z rundy 67 zamiana wierszy daje 13/0 i 0/13 klatek czystych/zakłóconych, oba wyjścia 0.
+- Następny krok: `rg -n 'read_sysload|FrameClockError|report_error' tools/pcperf/pacing_attribution.py tools/pcperf/tests/test_pacing_attribution.py` i walidacja próbek przed atrybucją.
