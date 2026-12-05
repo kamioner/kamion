@@ -3492,3 +3492,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby regresji na bazie dały 10 spodziewanych niepowodzeń i 1 zaliczoną próbę kontrolną filtra obciążenia. Raport przed zmianą zapisano w pytest-przed.log.
 - Następny krok po wdrożeniu kontroli tożsamości: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_sweep_analyze.py tools/pcperf/tests/test_sweep_contention.py`.
+
+- Krok 3. Analizator raportuje grupy i konflikty trzech pól; konflikt serii blokuje oba modele. Próby D83 wraz z filtrem obciążenia: 62/62.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

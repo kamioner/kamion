@@ -110,9 +110,15 @@ a punkt bierze ze zweryfikowanego `pc-report.json`. Bez takiego raportu oznacza 
 Katalog przebiegu z raportem musi mieć nazwę `<punkt>__<cfg>` z dwoma niepustymi członami.
 Przy wadliwej nazwie analizator podaje pełną ścieżkę katalogu na stderr, zapisuje `summary.csv`
 i `fit.json` dla pozostałych przebiegów i zwraca kod 2. Katalog bez raportu jest pomijany po cichu.
-Na każdej maszynie, dla jednego
-buildu, API grafiki, rozdzielczości i procedury pomiaru przechowuj osobną serię. `summary.csv` zawiera
-wszystkie wczytane raporty i kolumnę `fit_exclusion` z pierwszą przyczyną pominięcia w regresji.
+Na każdej maszynie, dla jednego buildu, API grafiki, rozdzielczości i procedury pomiaru przechowuj osobną serię.
+Analizator porównuje `exeSha256`, `contentHash` i `buildGitSha` z `pc-metrics-meta.json` we wszystkich wierszach
+serii, również poza konfiguracjami uncapped. `summary.csv` zachowuje wiersze i tożsamość każdego przebiegu.
+Stdout wymienia grupy przebiegów, pola z konfliktami i przebiegi z niepełną tożsamością. Puste, brakujące
+i wadliwe wartości mają oznaczenie `UNVERIFIED`. Dwie różne znane wartości w dowolnym polu dają
+`identity_status: MIXED`, blokują oba warianty dopasowania i kończą analizę kodem 2. Przy braku konfliktu
+pełna zgodność daje `CONSISTENT`. Seria z niepełną tożsamością zachowuje opisowy model z `UNVERIFIED`.
+`fit_exclusion` w CSV podaje pierwszą przyczynę dotyczącą przebiegu. Blokada całej serii pojawia się
+w `fit.json` jako `reason: mixed_player_identity`.
 Do modelu danego tieru wchodzą kandydaci `unc-<tier>` z rzeczywistym `qualityName` zgodnym z nazwą,
 `targetFrameRate=1000` i `vSyncCount=0`, dodatnim skończonym p50 klatki i skończonymi,
 nieujemnymi p50 trójkątów i draw calls. Przebiegi `NO_BUDGET`, `PASS` i `FAIL` bez

@@ -5,12 +5,14 @@ writes contention annotations from <dir>/contention.json or --contention-file PA
 writes <dir>/summary.csv and <dir>/fit.json; prints a markdown table.
 Run directories with reports must be named <point>__<cfg>. Skipping a directory
 with a malformed name yields partial outputs and exit code 2.
+Conflicting player identities suppress all fits and yield exit code 2.
 Runs with unreadable or invalid metadata or reports are excluded from fits
 as invalid_metadata or invalid_report, respectively.
 """
 import argparse
 import csv
 import json
+import re
 import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -48,11 +50,59 @@ TIERS = ("Low", "Medium", "High", "Ultra")
 UNCAPPED_CONFIGS = {f"unc-{tier}" for tier in TIERS}
 COEFFICIENTS = ("a", "b", "c")
 BOOTSTRAP_DRAWS = 2000
+IDENTITY_PATTERNS = {
+    "exeSha256": re.compile(r"[0-9a-f]{64}", re.IGNORECASE | re.ASCII),
+    "contentHash": re.compile(r"[0-9a-f]{12}", re.IGNORECASE | re.ASCII),
+    "buildGitSha": re.compile(r"[0-9a-f]{7,40}(?:-dirty)?", re.IGNORECASE | re.ASCII),
+}
+UNVERIFIED = "UNVERIFIED"
 SUMMARY_FIELDS = (
     "point", "cfg", "tier", "start", "contended", "contention_sources", "contention_basis", "frame_p50", "frame_p95", "frame_p99",
     "cpu_p50", "gpu_p50", "gpu_samples", "frames", "draws_p50", "draws_p95", "setpass_p50",
     "tris_p50", "tris_p95", "vram_peak", "verdict", "target_fps", "vsync", "fit_exclusion",
+    *IDENTITY_PATTERNS,
 )
+
+
+def player_identity(meta):
+    identity = {}
+    for field, pattern in IDENTITY_PATTERNS.items():
+        value = meta.get(field)
+        identity[field] = value.lower() if isinstance(value, str) and pattern.fullmatch(value) else UNVERIFIED
+    return identity
+
+
+def report_player_identities(rows):
+    groups = {}
+    unknown = []
+    for row in rows:
+        identity = tuple(row[field] for field in IDENTITY_PATTERNS)
+        run = f"{row['point']}__{row['cfg']}"
+        groups.setdefault(identity, []).append(run)
+        if UNVERIFIED in identity:
+            unknown.append(run)
+
+    conflicts = []
+    for index, field in enumerate(IDENTITY_PATTERNS):
+        known_values = {identity[index] for identity in groups} - {UNVERIFIED}
+        if len(known_values) > 1:
+            conflicts.append(field)
+    if conflicts:
+        status = "MIXED"
+    elif unknown or not rows:
+        status = UNVERIFIED
+    else:
+        status = "CONSISTENT"
+
+    print(f"Player identity: {status}")
+    if conflicts:
+        print(f"Conflicting fields: {', '.join(conflicts)}")
+    for number, (identity, runs) in enumerate(groups.items(), start=1):
+        fields = ", ".join(f"{field}={value}" for field, value in zip(IDENTITY_PATTERNS, identity))
+        print(f"Player identity group {number} ({fields}): {', '.join(runs)}")
+    if unknown:
+        print(f"UNVERIFIED runs: {', '.join(unknown)}")
+    return status
 
 
 def finite_number(value):
@@ -199,14 +249,16 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
             ts = datetime.strptime(timestamp, "%Y%m%d-%H%M%S")
         except (OSError, ValueError) as error:
             print(f"Excluded run: {meta_file}: {type(error).__name__}: {error}", file=sys.stderr)
-            rows.append(dict(point=point, cfg=cfg, fit_exclusion="invalid_metadata"))
+            rows.append(dict(point=point, cfg=cfg, fit_exclusion="invalid_metadata", **player_identity({})))
             continue
 
+        identity = player_identity(meta)
         try:
             report, metrics, display, vram = select_report(folder, original, current)
         except (OSError, ValueError, RecursionError) as error:
             print(f"Excluded run: {original}: {type(error).__name__}: {error}", file=sys.stderr)
-            rows.append(dict(point=point, cfg=cfg, start=ts.isoformat(sep=" "), fit_exclusion="invalid_report"))
+            rows.append(dict(point=point, cfg=cfg, start=ts.isoformat(sep=" "),
+                             fit_exclusion="invalid_report", **identity))
             continue
         contended, sources, basis = classify_contention(folder, meta, metrics, ts, contention_windows)
 
@@ -226,6 +278,7 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
             vram_peak=vram.get("peak"),
             verdict=report.get("verdict"), target_fps=display.get("targetFrameRate"),
             vsync=display.get("vSyncCount"),
+            **identity,
         )
         row["fit_exclusion"] = fit_exclusion(row, report.get("invalid_reasons"))
         if contention_windows is not None and row["fit_exclusion"] is None:
@@ -234,10 +287,25 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
     return rows
 
 
-def fit_tier(candidates, rng):
+def fit_tier(candidates, rng, identity_status):
     excluded = Counter(row["fit_exclusion"] for row in candidates if row["fit_exclusion"])
     sample = [row for row in candidates if row["fit_exclusion"] is None]
-    n = len(sample)
+    mixed = identity_status == "MIXED"
+    if mixed and sample:
+        excluded["mixed_player_identity"] = len(sample)
+        sample = []
+    n, k = len(sample), len(COEFFICIENTS)
+    result = dict(
+        status="not_fitted", reason=None, identity_status=identity_status,
+        candidates=len(candidates), n=n, rank=0, parameters=k,
+        excluded=sum(excluded.values()), excluded_by_reason=dict(sorted(excluded.items())),
+        corr_tris_draws=None, frame_ms=None, frame_vs_tris_only=None, frame_vs_draws_only=None,
+        cpu_share=None, range=None,
+    )
+    if not candidates or mixed:
+        result["reason"] = "mixed_player_identity" if candidates else "no_candidates"
+        return result
+
     tris = np.array([row["tris_p50"] for row in sample]) / 1e6
     draws = np.array([row["draws_p50"] for row in sample]) / 1e3
     frame = np.array([row["frame_p50"] for row in sample])
@@ -245,16 +313,8 @@ def fit_tier(candidates, rng):
 
     # The solver reports the numerical rank with the same cutoff used for its coefficients.
     coef, _, rank, _ = np.linalg.lstsq(matrix, frame, rcond=None)
-    k = matrix.shape[1]
-    result = dict(
-        status="not_fitted", reason=None, candidates=len(candidates), n=n, rank=int(rank),
-        parameters=k, excluded=sum(excluded.values()), excluded_by_reason=dict(sorted(excluded.items())),
-        corr_tris_draws=None, frame_ms=None, frame_vs_tris_only=None, frame_vs_draws_only=None,
-        cpu_share=None, range=None,
-    )
-    if not candidates:
-        result["reason"] = "no_candidates"
-    elif n < k:
+    result["rank"] = int(rank)
+    if n < k:
         result["reason"] = "insufficient_samples"
     elif rank < k:
         result["reason"] = "rank_deficient"
@@ -321,6 +381,8 @@ def main(root, contention_windows=None):
         writer.writeheader()
         writer.writerows(rows)
 
+    print_summary(rows)
+    identity_status = report_player_identities(rows)
     fit = {}
     rng = np.random.default_rng(83)
     for tier in TIERS:
@@ -329,8 +391,9 @@ def main(root, contention_windows=None):
             dict(row, fit_exclusion=None) if row["fit_exclusion"] in ("contended", "unknown_contention") else row
             for row in candidates
         ]
-        baseline = fit_tier(comparison, rng)
-        result = fit_tier(candidates, np.random.default_rng(83)) if candidates != comparison else baseline.copy()
+        baseline = fit_tier(comparison, rng, identity_status)
+        result = (fit_tier(candidates, np.random.default_rng(83), identity_status)
+                  if candidates != comparison else baseline.copy())
         if contention_windows is not None:
             after, before = result["frame_ms"], baseline["frame_ms"]
             result["without_contention_filter"] = baseline
@@ -341,9 +404,8 @@ def main(root, contention_windows=None):
         fit[tier] = result
     fit_json = json.dumps(fit, indent=2, allow_nan=False)
     (root / "fit.json").write_text(fit_json, encoding="utf-8")
-    print_summary(rows)
     print(fit_json)
-    return 2 if skipped_names else 0
+    return 2 if skipped_names or identity_status == "MIXED" else 0
 
 
 if __name__ == "__main__":
