@@ -231,6 +231,7 @@ def main(argv: list[str] | None = None) -> int:
     errors = apply_derived_sets(cat, changes)
     ids = [r["id"] for r in cat["regions"]]
     known_ids = set(ids)
+    ids_by_alias_key = {alias_key(rid): rid for rid in ids}
     on_disk = sorted(p.name for p in REGIONS.iterdir() if (p / "route_start.json").exists())
     for rid in on_disk:
         if rid not in known_ids:
@@ -242,8 +243,12 @@ def main(argv: list[str] | None = None) -> int:
             if t not in known_ids:
                 errors.append(f"set {s['name']}: unknown region {t}")
     for al in cat.get("aliases", []):
-        if al["region"] not in known_ids:
-            errors.append(f"alias {al['alias']}: unknown region {al['region']}")
+        alias, region = al["alias"], al["region"]
+        if region not in known_ids:
+            errors.append(f"alias {alias}: unknown region {region}")
+        canonical_id = ids_by_alias_key.get(alias_key(alias))
+        if canonical_id is not None and canonical_id != region:
+            errors.append(f"alias {alias!r} -> {region!r} is shadowed by canonical region id {canonical_id!r}")
     if errors:
         for error in errors:
             print(error)

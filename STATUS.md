@@ -2988,3 +2988,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano obie plansze z archiwalnym High clear/overcast. Testy: GIS i dist 393/393, audio 280/280 z 1 ostrzeżeniem SciPy, perf 111/111. Kafle do odświeżenia: brak wskazań. Preflight nie uruchamiał Unity, importu ani przebudowy kafli.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b467-s25/WYNIKI.md'`; preflight obu etapów i kontrola Unity przy planowym imporcie według raportu.
+
+## codex-b469-s25
+
+- Krok 1. Przeczytano reguły, ADR 0229 i raporty rundy 43 oraz B-349. W `HANDOVER.md`, raportach i eksporterze nie znaleziono wdrożenia B-469. B-349 dotyczy dwóch wpisów aliasu. `ResolveId` i pakowacz wybierają istniejące ID przed aliasem.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b469-s25/proba.py przed`
+
+- Krok 2. Sonda przed poprawką zwróciła kod 0 w 4/4 prób kolizji, w tym dla ID dopisanego w rejestracji etapu. SHA-256 zmieniło się w 3/3 prób zapisu tej kolizji. B-349 dało kod 1 w 3/3 prób.
+- Następny krok: zmienić walidację po rejestracji etapu w `scripts/export-region-catalog.py`, następnie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b469-s25/proba.py po`
+
+- Krok 3. Eksporter sprawdza kanoniczne ID po rejestracji etapu. Sonda po poprawce daje 4/4 odmowy B-469 z zachowaniem SHA-256, 6/6 poprawnych kontroli oraz 3/3 odmowy B-349. Dodano regresje pytest i uzupełniono ADR 0229.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 4. PASS offline. Pytest 129/129 w 65,37 s z czterema bramkami GIS. Rzeczywisty katalog 81 regionów i 1 alias, `--check` 0 i zgodne SHA-256. Obejrzano oba PNG i sprawdzono kopię raportu oraz dowodów w katalogu centralnym. Unity i player #12 UNVERIFIED, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12 z worktree integracyjnego: `git merge --no-ff codex-b469-s25`. Kontrole Unity i playera opisano w `artifacts/codex-b469-s25/WYNIKI.md`.

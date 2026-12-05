@@ -240,12 +240,39 @@ def test_disjoint_aliases_and_case_variants_with_the_same_target_still_work(alia
         {"alias": "y", "region": "b"},
         {"alias": "ß", "region": "a"}, {"alias": "ss", "region": "b"},
         {"alias": "ſ", "region": "a"}, {"alias": "s", "region": "b"},
+        {"alias": "A", "region": "a"},
     ]
     mod.CATALOG.write_text(json.dumps(catalog), encoding="utf-8")
 
     assert mod.main(["--check"]) == 0
     assert mod.main([]) == 0
     assert json.loads(mod.CATALOG.read_text(encoding="utf-8"))["aliases"] == catalog["aliases"]
+
+
+@pytest.mark.parametrize("args", [[], ["--check"], ["--register-stage", "1"]],
+                         ids=["write", "check", "register"])
+def test_alias_shadowed_by_existing_region_id_preserves_catalog(alias_catalog, monkeypatch, capsys, args):
+    mod, catalog = alias_catalog
+    stage = mod.REPO / "plans/d67-etap1"
+    stage.mkdir(parents=True)
+    (stage / "queue.csv").write_text("tile,chain\na,DK65\n", encoding="utf-8")
+    (stage / mod.MENU_TEXT.name).write_text(
+        "stage,id,label,description\n1,a,Odcinek,Opis\n", encoding="utf-8"
+    )
+    scenes = mod.REPO / "scenes"
+    (scenes / "a").mkdir(parents=True)
+    for suffix in ("", "_Tile"):
+        (scenes / "a" / f"World_a{suffix}.unity").write_text("%YAML 1.1", encoding="utf-8")
+    monkeypatch.setattr(mod, "PLANS", stage.parent)
+    monkeypatch.setattr(mod, "SCENES", scenes)
+    catalog["aliases"] = [{"alias": "A", "region": "b"}]
+    original = json.dumps(catalog).encode()
+    mod.CATALOG.write_bytes(original)
+
+    assert mod.main(args) == 1
+    assert "alias 'A' -> 'b' is shadowed by canonical region id 'a'" in capsys.readouterr().out
+    assert hashlib.sha256(mod.CATALOG.read_bytes()).digest() == hashlib.sha256(original).digest()
+    assert not mod.CATALOG.with_suffix(".tmp").exists()
 
 
 def test_stage_registration_needs_imported_scenes_and_routes(tmp_path, monkeypatch):
@@ -320,8 +347,16 @@ def test_stage_registration_needs_imported_scenes_and_routes(tmp_path, monkeypat
             assert mod.main(args) == 1
             assert path.read_bytes() == invalid_bytes
 
+            # The alias is shadowed only once this registration adds the new IDs.
+            invalid["aliases"] = [{"alias": last.upper(), "region": mocked_transit}]
+            invalid_bytes = json.dumps(invalid).encode("utf-8")
+            path.write_bytes(invalid_bytes)
+            assert mod.main(args) == 1
+            assert hashlib.sha256(path.read_bytes()).digest() == hashlib.sha256(invalid_bytes).digest()
+            assert not path.with_suffix(".tmp").exists()
+
             # Stage registration satisfies a reference to a region it adds in this write.
-            invalid["aliases"][0]["region"] = last
+            invalid["aliases"] = [{"alias": "test-alias", "region": last}]
             path.write_text(json.dumps(invalid), encoding="utf-8")
         assert mod.main(args) == 0
         after = path.read_bytes()
