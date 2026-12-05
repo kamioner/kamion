@@ -72,23 +72,29 @@ KNAV (map, <region>.bytes)
   2 standalone BDOT10k, 3 mixed. Bounds cover roads and route.
 
 KRTG (routing graph, <region>_route.bytes)
-  4 ASCII bytes KRTG, u16 version (1 or 2)
+  4 ASCII bytes KRTG, u16 version (1, 2 or 3)
   u16 name count, then name entries
   u32 node count, then for each node: f32 e, n, u8 flags
   u32 edge count, then for each edge:
     u32 from node, u32 to node, f32 length (m), u8 class, u8 flags
     u16 name index, u8 speed limit (km/h), u8 speed source (0 default, 1 OSM)
     u16 point count
-    v2 only: u16 maxweight (0.01 t), u16 maxaxleload (0.01 t),
+    v2/v3: u16 maxweight (0.01 t), u16 maxaxleload (0.01 t),
     u16 maxheight (cm), u16 maxlength (cm); 0 if no limit stored
     point count pairs of f32 e, n
   u16 restriction count, then tuples of:
     u32 from edge, u32 via node, u32 to edge, u8 kind (0 no_*, 1 only_*)
-  v2 only: u32 lane block count, then for each block:
+  v2/v3: u32 lane block count, then for each block:
     u32 edge index, u8 forward count, u8 backward count
     forward count then backward count u8 masks, leftmost lane first
     Mask bits from bit 0: left, slight left, through, slight right,
     right, merge to left, merge to right, reverse.
+  v3 only: u32 via-way restriction count, then for each sequence:
+    u8 kind (0 no_*, 1 only_*), u16 directed edge count,
+    directed edge count u32 directed edge indexes
+    At least 3 edges: one from edge, one or more via edges, one to edge.
+    Each directed edge index is 2 × edge index + reverse direction bit
+    (0 for travel from the stored from node to the to node, 1 for reverse travel).
   Node flags from bit 0: boundary, off-reach.
   Edge flags from bit 0: one-way, roundabout, no trucks, restricted access,
   link, HGV destination only, off-reach, timed HGV restriction (informational).

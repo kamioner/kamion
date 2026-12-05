@@ -3470,3 +3470,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py tests/dist/test_build12_region_scenes.py tests/dist/test_build12_scope_schema.py tests/dist/test_build_hygiene.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 4. Przebiegi końcowe: 401/401 preflight, dystrybucja i GIS (77/77 bramek GIS), 111/111 perf, 286/286 audio z ostrzeżeniem SciPy. Próbki r69: 0 → 4 odrzucone GLB. Obejrzano cztery PNG. Kafle do odświeżenia: 0. Dowody i raport w artifacts/codex-b530-s25/.
 - Następny krok lidera po publikacji #12 i integracji, z zatwierdzonym `$stage`: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`. Kontrola Unity i High clear/overcast według WYNIKI.md.
+
+## codex-b532-s25 — B-532
+
+- Krok 1. Sprawdzono reguły, ADR 0150, 0358, 0271, HANDOVER i raporty. Na bazie eksport v1–v3 działa, ale FORMAT.txt opisuje v1–v2. Próbki i zrzut dokumentu są w artifacts/codex-b532-s25/.
+- Następny krok po uzupełnieniu FORMAT.txt: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b532-s25/proba.py after`.
+
+- Krok 2. Próba regresji na bazie: 2/2 dla v1–v2, 0/1 dla v3 z powodu brakującej wersji w FORMAT.txt.
+- Następny krok po zmianie eksportera: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_export_odbl_derivative.py`.
+
+- Krok 3. Opis rozszerzono o sekcję via-way v3. Sonda potwierdziła 3/3 zgodności manifestu i bajtów oraz zmianę wyłącznie FORMAT.txt w 3 ZIP-ach. W próbie odbioru poprzednia suma ZIP dała kod 3, aktualna 0.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_export_odbl_derivative.py tests/dist/test_package_windows.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Zaliczone 241/241 dystrybucja i GIS (77/77 wymaganych), 111/111 perf i 286/286 audio. Obejrzano PNG dokumentu przed i po. Raport i dowody skopiowano do centralnego artifacts/codex-b532-s25/. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 i integracji, z zatwierdzonym `$build` i nowym katalogiem `$dowody`: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/prepare-odbl-review.py $build $dowody`.
