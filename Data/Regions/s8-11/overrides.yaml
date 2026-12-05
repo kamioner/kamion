@@ -74,3 +74,9 @@ overrides:
     verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
     set: {lane_edges: [0.2, 3.7, 7.2, 10.7], width: 13.45, center_offset: -2.775, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
   # ---- END generated: tools/worldgen/qa/s8_xsec_overrides.py ----
+  - id: build12-seam-z-w536432108-592091
+    target: {node: "Bw536432108:5196536168-5196536161:0s"}
+    reason: "BUILD-12 s8-12 / s8-11: shared raw NMT cut height, before bridge cleaning and the ramp fit."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py s8-12:s8-11 --ways 536432108; inspect grades and clearance"
+    set: {z: 130.177, seam_z_lock: true}

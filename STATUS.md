@@ -3492,3 +3492,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda GLB wiąże ten sam OSM way, po obu stronach wspólnej krawędzi. Rozdziela pomost i jezdnię, czyta nawierzchnię i kolizję, ekstrapoluje do szwu. Audyt 12 par potwierdził 9 par ponad 0,10 m i 3 artefakty bramki. Największy uskok wynosi 8,513 m w obu siatkach.
 - Następny krok: `Get-Content artifacts/codex-build12-seamz-s25/profile-przed.log` w celu dobrania kotwic i oceny prześwitu.
+
+- Krok 3. Dodano 18 wspólnych kotwic jako 36 jawnych wpisów w 15 kaflach. Solver zachowuje rzędną w równaniu profilu i raportuje sprzeczny prześwit. Regresja sondy i profilowania: 9 PASS. Rozdzielono etap dróg w build_world do izolowanej próby GLB.
+- Następny krok: `pwsh artifacts/codex-build12-seamz-s25/proba-d.ps1` po zakończeniu bieżących testów budżetowych.

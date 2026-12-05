@@ -111,3 +111,33 @@ overrides:
     confidence: medium
     verify: owner drive / owner photo
   # <<< ADR 0220
+  - id: build12-seam-z-w310634008-768854
+    target: {node: "Bw310634008:3160890433-3160890661:0e"}
+    reason: "BUILD-12 dk65-01 / dk8-s8-jeroniki: preserve the Jeroniki ramp level; compare the short DK65 stub and its merge."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py dk65-01:dk8-s8-jeroniki --ways 310634008; inspect grades and clearance"
+    set: {z: 133.892, seam_z_lock: true}
+  - id: build12-seam-z-w1151440428-769228
+    target: {node: "Bw1151440428:3160890441-10712325925:0e"}
+    reason: "BUILD-12 dk65-01 / dk8-s8-jeroniki: intermediate ramp level between the two published profiles."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py dk65-01:dk8-s8-jeroniki --ways 1151440428; inspect grades and clearance"
+    set: {z: 126.510, seam_z_lock: true}
+  - id: build12-seam-z-w1151531629-769369
+    target: {node: "Bw1151531629:2081020070-10712325913:0s"}
+    reason: "BUILD-12 dk65-01 / dk8-s8-jeroniki: intermediate ramp level between the two published profiles."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py dk65-01:dk8-s8-jeroniki --ways 1151531629; inspect grades and clearance"
+    set: {z: 125.448, seam_z_lock: true}
+  - id: build12-seam-z-w523816940-595319
+    target: {node: "Bw523816940:2232531309-12061319682:0s"}
+    reason: "BUILD-12 bialystok-knyszynska / dk65-01: intermediate level between 2022 and 2025 NMT profiles."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py bialystok-knyszynska:dk65-01 --ways 523816940; inspect grades and clearance"
+    set: {z: 135.860, seam_z_lock: true}
+  - id: build12-seam-z-w196779645-596415
+    target: {node: "Bw196779645:2070722633-2070722587:0s"}
+    reason: "BUILD-12 bialystok-knyszynska / dk65-01: intermediate level between 2022 and 2025 NMT profiles."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py bialystok-knyszynska:dk65-01 --ways 196779645; inspect grades and clearance"
+    set: {z: 140.110, seam_z_lock: true}

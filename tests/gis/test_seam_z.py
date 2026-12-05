@@ -67,3 +67,51 @@ def test_grade_removed_at_edge_without_relaxing_the_tolerance():
 ])
 def test_overlapping_same_material_preserves_possible_step_range(a, status):
     assert QA.compare(a, rows([100.0], [100.0]), "lod0")[-1] == status
+
+def test_authored_seam_lock_survives_adjacent_express_retargeting(monkeypatch):
+    from types import SimpleNamespace
+    from roads import profile as P
+
+    def chain(name, a, b):
+        return SimpleNamespace(
+            id=name, node_a=a, node_b=b, closed=False, sec_idx=np.zeros(31, dtype=int),
+            bridge=np.zeros(31, dtype=bool), hw=np.full(31, 2.0), dirn=np.ones(31, dtype=int),
+            roundabout=False, meta={}, length=15.0,
+            line=SimpleNamespace(s=np.linspace(0, 15, 31), p=np.zeros((31, 2)),
+                                 frame=lambda s: (None, np.zeros((len(s), 2)))),
+        )
+
+    main = chain("main", "c", "d")
+    link = chain("link", "seam", "e")
+    link.sec_idx[:] = 1
+    sections = [SimpleNamespace(cls="S", highway="motorway", maxspeed=120, bridge=False, layer=0),
+                SimpleNamespace(cls="S", highway="motorway_link", maxspeed=80, bridge=False, layer=0)]
+    nodes = {n: dict(xy=np.zeros(2)) for n in ("c", "d", "seam", "e")}
+    nodes["seam"].update(boundary=True, override={"z": 101.0, "seam_z_lock": True})
+    net = SimpleNamespace(nodes=nodes, chains=[main, link], sec_list=sections)
+    hf = SimpleNamespace(sample=lambda x, y: np.full_like(x, 100.0))
+    monkeypatch.setattr(P.S, "is_express_main", lambda section: section is sections[0])
+    monkeypatch.setattr(P, "shifted_end_heights", lambda net, ground: {})
+    monkeypatch.setattr(P, "clearance_requirements", lambda *args: {})
+    monkeypatch.setattr(P, "crossfall", lambda c: np.zeros(len(c.line.s)))
+    monkeypatch.setattr(P, "match_crossfall_at_nodes", lambda net: 0)
+    monkeypatch.setattr(P, "adjacent_targets", lambda *args, **kwargs: dict.fromkeys(range(31), 100.0))
+
+    profiles = P.build_profiles(net, hf)
+    assert profiles["chains"]["link"]["express_parallel_tie"]["stations"] == 31
+    assert profiles["node_z"]["seam"] == 101.0
+    assert link.z[0] == 101.0
+    assert link.z[-1] == pytest.approx(100.0)
+
+
+def test_locked_deck_height_is_exact_and_conflicting_clearance_is_reported():
+    from roads import profile as P
+
+    y = np.full(15, 110.0)
+    lo = np.full(15, np.nan)
+    lo[0], lo[7] = 111.0, 111.0
+    weights = np.ones(15)
+    z, ok = P.bounded_curvature_fit(y, weights, 1.0, 0.5, 2.0, y, lo, fixed={0: 110.0})
+    assert z[0] == 110.0
+    assert z[7] == pytest.approx(111.0, abs=1e-4)
+    assert not ok

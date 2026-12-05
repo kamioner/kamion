@@ -57,3 +57,9 @@ overrides:
     verify: orthophoto cross-section per way (tools/worldgen/qa/ortho_xsec.py) / owner drive
     set: {lane_edges: [0.2, 3.7, 7.2], width: 9.95, center_offset: -1.025, edge_lines: both, shoulder_right: {kind: ground, paved_m: 0.05, ground_m: 1.0, ditch_m: 0}}
   # ---- END generated: tools/worldgen/qa/s8_xsec_overrides.py ----
+  - id: build12-seam-z-w415534052-594088
+    target: {node: "Bw415534052:4165907432-1937517185:0e"}
+    reason: "BUILD-12 s8-07 / s8-08: preserve the higher published deck and its adjacent approach."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py s8-07:s8-08 --ways 415534052; inspect grades and clearance"
+    set: {z: 119.334, seam_z_lock: true}
