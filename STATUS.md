@@ -3040,3 +3040,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 5. Manifesty 15 714/15 714 SHA-256, KNAV i odtworzony KRTG po 81/81, 162 zgodne .meta. Obejrzano cztery plansze High przed/po w clear i overcast. Skopiowano do worktree 731 generowanych PNG PBR (ignorowanych przez Git).
 - Szybkie GIS: 312 zaliczonych, 1 pominięty. Cztery bramki budżetu: 73 zaliczone, 4 porażki w C, stretch_04 High 2 007 182 przy limicie 2 000 000. WYNIKI i dowody w centralnym artifacts/codex-build12-integ-s25.
 - Następny krok lidera po poprawieniu i odtworzeniu C: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b479-s25
+
+- Krok 1. Sprawdzono zasady, ADR 0273, HANDOVER, kod i centralne raporty. Na `5082914f9` oba wejścia z rundy 47 dają kod 0, przy pokryciu 2/2 i 1/2.
+- Następny krok: `git diff -- scripts/stream-report.py tests/gis/test_stream_report_0273.py docs/adr/0273-swiat-streaming-kafli-paczki-jako-dystrybucja.md`
