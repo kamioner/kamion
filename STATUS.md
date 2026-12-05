@@ -3119,3 +3119,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy narzędzi 131/131, bramki budżetowe GIS 77/77. Obejrzano cztery PNG: próby przed i po oraz archiwalną parę High clear i overcast. W centralnym katalogu zweryfikowano SHA-256 36 plików i istnienie 34 celów odnośników. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r50-s25/WYNIKI.md' -Encoding UTF8`, potwierdzić B-486–B-488 i zlecić trzy wiersze osobno.
+
+## codex-b487-s25
+
+- Krok 1. Sprawdzono zasady, ADR 0333, HANDOVER i centralne raporty. Runda 50 dokumentuje lukę, kod nadal przyjmuje nieskończony próg. Odtworzono próbę 40 ms oraz inf, -inf i nan na kopii tego samego śladu.
+- Następny krok: `rg -n 'threshold-ms|report_error' tools/pcperf/pacing_attribution.py` i walidacja progu w CLI.
