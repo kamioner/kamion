@@ -3490,5 +3490,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 1. Przeczytano reguły, ADR 0012 i 0292, raport r71 i dowody integracji delta2. Do prób wybrano powiązanie dróg w audycie rzędnych i odwołanie do akcesora indeksów GLB w preflight.
 - Następny krok po przygotowaniu sondy. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r72-s25/proba.py`
 
-- Krok 2. B-536 odtworzono w trzech uruchomieniach audytu. Zmiana kolejności daje inny węzeł przy tym samym werdykcie. W 93 parach integracji znaleziono 0 błędnych przypisań w 638 sparowanych wierszach grafu. B-537 odtworzono dla High i Low; 4/4 wadliwych odwołań akceptowane przez walidator.
+- Krok 2. B-536 odtworzono w trzech uruchomieniach audytu. Zmiana kolejności daje inny węzeł przy tym samym werdykcie. W 93 parach integracji znaleziono 0 błędnych przypisań w 638 sparowanych wierszach grafu. B-537 odtworzono dla High i Low. 4/4 wadliwych odwołań akceptowane przez walidator.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_reimport_b317.py`
+
+- Krok 3. Zaliczone 352/352 testy, w tym 77/77 wymaganych GIS. Obejrzano 6 PNG i porównano SHA-256 czterech źródłowych kadrów delta2. WYNIKI.md zawiera B-536/B-537 z kryteriami oraz proponowany wiersz odbioru. Dowody skopiowano do centralnego artifacts/codex-backlog-r72-s25/. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r72-s25/WYNIKI.md'` i zlecić obie pozycje osobno.
