@@ -3240,3 +3240,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda przed/po: duplikat i różnica liter 0/0 → 1/1, obie poprawne kontrole 0/0. Obejrzano dwa PNG. Lokalny odczyt 81 manifestów (5184 ID) wykazał 0 kolizji. Opublikowano WYNIKI.md i dowody, zgodne SHA-256 11 plików. Unity i przypięte produkty #12 pozostają UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b498-s25/WYNIKI.md' -Encoding utf8`, potem `& $wg -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport` na przypiętych produktach.
+
+## codex-backlog-r56-s25
+
+- Krok 1. Przeczytano reguły, standard anti-slop, raport rundy 55, plan #12 oraz ADR 0266, 0271 i 0273. Baza 3de3b93af. Zapisano inwentarz 820 raportów, w tym 46 rund 10–55.
+- Następny krok: `rg --files scripts tools tests` i porównanie kandydatów z raportami, BACKLOG-S21 i HANDOVER.
