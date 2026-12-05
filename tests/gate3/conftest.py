@@ -10,7 +10,8 @@ def valid_audit(tmp_path):
         "materials": [{"name": "concrete", "shader": "Lit", "base_color_srgb": [128, 128, 128],
                        "area_m2": 1, "base_map": ""}],
         "textures": [],
-        "tiers": [{"name": "High", "budgetTextureMB": 100}],
+        "tiers": [{"name": name, "budgetTextureMB": budget}
+                  for name, budget in (("Low", 64), ("Medium", 96), ("High", 256), ("Ultra", 384))],
         "mesh_summary": {"checked": 1, "missing_normals": 0, "missing_uv0": 0, "nan": 0,
                          "unreadable_by_api": 0},
         "meshes": [{"name": "post", "path": "post.asset", "has_normals": True,

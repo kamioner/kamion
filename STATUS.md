@@ -3227,3 +3227,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b500-s25
 - Krok 1. Raporty r54, HANDOVER i kod potwierdzają otwarte B-500. Sonda CLI przed poprawką zapisana w `artifacts/codex-b500-s25/przed/`.
 - Następny krok: `git diff -- scripts/gate3_evidence.py tests/gate3` po dodaniu walidacji całego profilu i regresji.
+- Krok 2. Gate 3 sprawdza komplet Low, Medium, High i Ultra, odrzuca wadliwe wpisy i wypisuje diagnostykę w JSON oraz Markdown. Dodano regresje CLI.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gate3`.
