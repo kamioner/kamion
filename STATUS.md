@@ -3205,3 +3205,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Eksporter odrzuca niefinitywne `start_s_m` przed minimum i przycięciem. Dodano osiem przypadków regresji z kontrolą SHA-256. Testy katalogu 60/60. Sonda potwierdza kody 1 w obu trybach dla wszystkich czterech wadliwych wejść.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_start_clear_0262.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. GIS 242/242 z czterema bramkami, audio 280/280 z jednym ostrzeżeniem SciPy, perf 111/111. Katalog repozytorium przechodzi `--check` z tym samym SHA-256. Obejrzano dwie plansze prób i cztery archiwalne PNG High dla dk65-06.
+- Następny krok: `Get-Content artifacts/codex-b497-s25/WYNIKI.md -Encoding utf8`; opublikować raport i dowody oraz potwierdzić sumy SHA-256 kopii.
