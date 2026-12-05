@@ -3030,3 +3030,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odtworzono dwie luki. Gate 3 zmienia FAIL na PASS przy niezmienionym liczniku uniesionych rendererów. Streaming zwraca PASS po utracie jednego z dwóch terminowych wpisów ready. Obejrzano cztery PNG.
 - Bramki GIS ze streamingiem: 150 zaliczonych. Gate 3: 101 zaliczonych, 6 pominiętych. Zestawy wykonano osobno ze względu na konflikt modułów `conftest` przy wspólnej kolekcji.
 - Następny krok: `Get-Content artifacts/codex-backlog-r47-s25/proby.json` i zapis listy zleceń oraz kryteriów odbioru w `artifacts/codex-backlog-r47-s25/WYNIKI.md`.
+
+- Zakończono rundę 47. Dwa zlecenia B-478 i B-479 mają osobne pliki, odtworzenia offline i kryteria odbioru. `WYNIKI.md`, testy, wejścia i PNG skopiowano do centralnego katalogu dowodów. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r47-s25/WYNIKI.md`.
