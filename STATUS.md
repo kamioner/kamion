@@ -3002,3 +3002,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. PASS offline. Pytest 129/129 w 65,37 s z czterema bramkami GIS. Rzeczywisty katalog 81 regionów i 1 alias, `--check` 0 i zgodne SHA-256. Obejrzano oba PNG i sprawdzono kopię raportu oraz dowodów w katalogu centralnym. Unity i player #12 UNVERIFIED, kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12 z worktree integracyjnego: `git merge --no-ff codex-b469-s25`. Kontrole Unity i playera opisano w `artifacts/codex-b469-s25/WYNIKI.md`.
+
+## codex-backlog-r45-s25 · rozpoznanie
+- Baza bcf99a200. Przeczytano zasady, standard grafiki, ADR 0010/0012/0261, zakres #12 i raport rundy 44. Przeszukano 774 raporty oraz backlog, odbiór i HANDOVER. Dwa kandydaty to zakres odczytu akcesora GLB i zerowe pokrycie siatek w Gate 3.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r45-s25/proba.py`.
