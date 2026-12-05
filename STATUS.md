@@ -3308,3 +3308,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Siedem prób na kopii pomiarów archiwalnych. Różne skróty, ucięty JSON i wadliwe wartości: 0 → 2. Zgodna para i braki historyczne: 0 → 0. We wszystkich wariantach 2 wiersze pomiarów i pokrycie 1/1 przy 60 FPS. Obejrzano cztery PNG.
 - Następny krok: zapisać WYNIKI.md i opublikować `Copy-Item -Path 'artifacts/codex-b508-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b508-s25' -Recurse -Force`.
+
+- Krok 6. Opublikowano WYNIKI.md z propozycją wpisu B-508, czterema PNG, sondą i logami. Zweryfikowano SHA-256 54 plików i cele 16 odnośników. Odbiór offline zaliczony. Unity i świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b508-s25/WYNIKI.md' -Encoding utf8`, potem `& $wg -X utf8 -B scripts/d3d-summary.py $paraAB` dla pary pomiarów z tego samego playera.
