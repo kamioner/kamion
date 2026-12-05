@@ -15,6 +15,7 @@ recomputed here and must match build-id.json from the build (else exit 2: Kamion
 without build-id.json (before ADR 0276) gets one generated here.
 The SHA-256 of Kamion.exe must match any declarations in build.json and Kamion.exe.sha256.
 Legacy builds without either declaration get a warning. The EXE written to ZIP must still match the plan.
+UnityPlayer.dll must exist and contain data before packaging.
 
 The zip is reproducible for identical input: sorted entries, fixed timestamp, fixed permissions.
 Stdlib only (Python >= 3.10). Exit codes: 0 ok, 2 bad input (missing exe/data, dev or dirty build without the
@@ -62,6 +63,7 @@ postbuild = _load_script("postbuild-windows")   # ADR 0276: same hashes at build
 odbl = _load_script("export-odbl-derivative")
 EXE_NAME = "Kamion.exe"            # BuildCommands.WindowsExeName
 EXE_SHA_FILE = f"{EXE_NAME}.sha256"
+UNITY_PLAYER_DLL = "UnityPlayer.dll"
 DATA_DIR = "Kamion_Data"           # Unity: <ProjectName>_Data next to the exe
 ABOUT_RESOURCES = REPO / "game/Assets/_Project/UI/Resources"
 ATTRIBUTIONS = ABOUT_RESOURCES / "About/attributions.txt"
@@ -387,8 +389,11 @@ def plan_package(build_dir: Path, version: str | None = None, sha: str | None = 
         raise PackageError(f"{EXE_NAME}: expected a regular file, got a symlink")
     if not (build_dir / DATA_DIR).is_dir():
         raise PackageError(f"{DATA_DIR}/ missing in {build_dir}")
-    if not (build_dir / "UnityPlayer.dll").is_file():
-        raise PackageError(f"UnityPlayer.dll missing in {build_dir}")
+    unity_player = build_dir / UNITY_PLAYER_DLL
+    if not unity_player.is_file():
+        raise PackageError(f"{UNITY_PLAYER_DLL} missing in {build_dir}")
+    if unity_player.stat().st_size == 0:
+        raise PackageError(f"{unity_player}: empty file (0 bytes)")
     info = read_build_json(build_dir)
     ver, s, dirty, low, dev, regions = identify(build_dir, info, version, sha)
     plan = Plan(build_dir, ver, s, dirty, low, dev, regions)
@@ -648,6 +653,8 @@ def _write_zip(plan: Plan, tmp: Path, extra: dict[str, bytes], compresslevel: in
                 digest = hashlib.sha256(src).hexdigest()
             if expected is not None and (digest, size) != expected:
                 raise PackageError(f"{arc}: content or size changed after package planning")
+            if arc == UNITY_PLAYER_DLL and size == 0:
+                raise PackageError(f"{arc}: empty file (0 bytes) while writing the package")
             sums.append((digest, arc))
             entries.append({"path": arc, "bytes": size, "sha256": digest})
         if remaining:

@@ -433,6 +433,54 @@ def test_missing_exe_or_data(tmp_path):
     assert pw.main([str(b2), "--dry-run"]) == 2
 
 
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_missing_unity_player(tmp_path, capsys, dry_run):
+    build = make_build(tmp_path)
+    (build / "UnityPlayer.dll").unlink()
+    out = tmp_path / "dist"
+    args = [str(build), "--out-dir", str(out)]
+    if dry_run:
+        args.append("--dry-run")
+    assert pw.main(args) == 2
+    assert "UnityPlayer.dll missing" in capsys.readouterr().err
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_empty_unity_player_rejected_without_touching_publication(tmp_path, capsys, dry_run):
+    build = make_build(tmp_path)
+    out = tmp_path / "dist"
+    assert pw.main([str(build), "--out-dir", str(out)]) == 0
+    published = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir()}
+    assert len(published) == 3
+    capsys.readouterr()
+
+    (build / "UnityPlayer.dll").write_bytes(b"")
+    fresh = tmp_path / "fresh"
+    for target in (fresh, out):
+        args = [str(build), "--out-dir", str(target)]
+        if dry_run:
+            args.append("--dry-run")
+        assert pw.main(args) == 2
+        captured = capsys.readouterr()
+        assert "UnityPlayer.dll" in captured.err
+        assert "0 bytes" in captured.err
+        assert not captured.out
+
+    assert not fresh.exists()
+    assert {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir()} == published
+
+
+def test_unity_player_emptied_after_planning_prevents_publication(tmp_path):
+    build = make_build(tmp_path)
+    plan = pw.plan_package(build)
+    (build / "UnityPlayer.dll").write_bytes(b"")
+    out = tmp_path / "dist"
+    with pytest.raises(pw.PackageError, match=r"UnityPlayer\.dll: empty file \(0 bytes\)"):
+        pw.write_package(plan, out, pw.extras(plan))
+    assert not list(out.iterdir())
+
+
 def test_bad_sha_rejected(tmp_path):
     b = make_build(tmp_path, name="player", build_json={})
     with pytest.raises(pw.PackageError):

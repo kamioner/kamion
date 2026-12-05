@@ -2970,3 +2970,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b465-s25 · rozpoznanie
 - Baza 963971f10. Zasady, ADR 0271 i 0276, HANDOVER oraz raporty potwierdzają otwarte B-465. Na jednej atrapie pusta UnityPlayer.dll dała kod 0 w planie, przy pierwszej publikacji i przy ponowieniu. Zdrowa 9 B: kod 0. Brak pliku: kod 2.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b465-s25/proba.py po`.
+
+- Plan odrzuca bibliotekę silnika 0 B. Kontrola podczas zapisu ZIP-a obejmuje również obcięcie biblioteki po zaakceptowaniu planu. Próby po poprawce dały kod 2 dla wszystkich trzech wejść z pustą biblioteką. Przy ponowieniu odzyskano zgodność 3/3 zamiast 0/3 sum SHA-256. Testy pakowacza: 103/103.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist`.
