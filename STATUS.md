@@ -3282,3 +3282,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 827 raportów, w tym 48 rund 10–57, oraz dokumenty repozytorium i kod narzędzi. W sondzie A/B jeden skrót danych vs dwa daje ten sam stdout i kod 0. Wybrano jedną lukę o odrębnym kryterium odbioru.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py tools/pcperf/tests`.
+
+- Krok 3. Zaliczone 366 testów przez wgpy.cmd, w tym cztery wymagane pliki GIS. Obejrzano dwie plansze sondy i dwie archiwalne klatki High.
+- Następny krok: zapisać `artifacts/codex-backlog-r58-s25/WYNIKI.md`, opublikować dowody w centralnych artefaktach i porównać SHA-256 kopii.
