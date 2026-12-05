@@ -3311,3 +3311,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Opublikowano WYNIKI.md z propozycją wpisu B-508, czterema PNG, sondą i logami. Zweryfikowano SHA-256 54 plików i cele 16 odnośników. Odbiór offline zaliczony. Unity i świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b508-s25/WYNIKI.md' -Encoding utf8`, potem `& $wg -X utf8 -B scripts/d3d-summary.py $paraAB` dla pary pomiarów z tego samego playera.
+
+## codex-backlog-r60-s25
+
+- Krok 1. Sprawdzono gałąź i czysty punkt wyjścia `04ad18dcd`. Przeczytano reguły, anti-slop, wskazówki ADR z rundy 59 i raport poprzedniej rundy. Zakres obejmuje audyt offline i propozycje B-512+.
+- Następny krok: `rg --files scripts tools/pcperf tests | rg 'build12|audit|metrics|package'`, następnie porównać kandydatów z raportami i BACKLOG-S21.
