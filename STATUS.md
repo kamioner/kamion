@@ -3231,3 +3231,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 816 raportów, w tym 45/45 rund 10–54. Próby potwierdziły trzy luki. Brak pliku Mono daje kod pakowania 0. Nadmiarowe pole w CSV zmienia wynik streamingu z 1 na 0. Zmienione proporcje jednego kadru usuwają znacznik z planszy.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tests/dist/test_package_windows.py tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 3. Pytest przez wgpy.cmd: 281 passed w 99,91 s, w tym cztery wymagane pliki GIS. Obejrzano plansze przed i po, wyższą miniaturę oraz archiwalną parę High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-backlog-r55-s25/WYNIKI.md -Encoding utf8` po zapisaniu raportu, potem skopiować dowody do centralnych artefaktów i porównać SHA-256.
