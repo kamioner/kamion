@@ -3175,3 +3175,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda GLB północnych Starosielc wykazała, że rzut wiszącego fartucha sięga miejscami nad sam skraj dolnego asfaltu. Przy przedłużaniu do skarpy stopa cofa się przed obrys asfaltu z zapasem. Zmiana dotyczy tylko obrysu północnych Starosielc.
 - Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/regenerate-dw669-wiadukt.log -Tail 10`; pod koniec obu eksportów powtórzyć test skrajni i wejść do VQA.
+
+- Krok 6. Sonda porównawcza zapisuje pokrycie 13 punktów w przekroju ±1,2 m na każdej jezdni. Wstępna symulacja na wejściu GLB obniża grunt w Wiadukcie przy E −234,476 N 108,705 z 147,497 do 142,838 m. To przybliżenie, a nie wynik końcowego eksportu. Testy celowane po dopasowaniu stopy 14/14.
+- Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/regenerate-dw669-wiadukt.log -Tail 10`; zaczekać na etap `done` i analogiczny wynik Starosielc.
