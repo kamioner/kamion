@@ -3185,3 +3185,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard anti-slop, raport rundy 52 i przywołane ADR 0012, 0235, 0276. Baza `8d1c4b024` zawiera scalenia B-492–B-494.
 - Następny krok: `rg --files scripts tools tests` i porównanie dostępnych ścieżek z wcześniejszymi raportami przed próbami offline.
+
+- Krok 2. Przeszukano 811 centralnych raportów, w tym 43 rundy 10–52. Trzy osobne wejścia odtworzyły luki w preflighcie, bramce streamingu i eksporcie startów. Próba i logi są w katalogu artefaktów worktree.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tests/gis/test_region_catalog_0267.py tests/dist/test_build12_reimport_b317.py`.
