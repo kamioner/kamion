@@ -2988,3 +2988,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano obie plansze z archiwalnym High clear/overcast. Testy: GIS i dist 393/393, audio 280/280 z 1 ostrzeżeniem SciPy, perf 111/111. Kafle do odświeżenia: brak wskazań. Preflight nie uruchamiał Unity, importu ani przebudowy kafli.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b467-s25/WYNIKI.md'`; preflight obu etapów i kontrola Unity przy planowym imporcie według raportu.
+
+## codex-b469-s25
+
+- Krok 1. Przeczytano reguły, ADR 0229 i raporty rundy 43 oraz B-349. W `HANDOVER.md`, raportach i eksporterze nie znaleziono wdrożenia B-469. B-349 dotyczy dwóch wpisów aliasu. `ResolveId` i pakowacz wybierają istniejące ID przed aliasem.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b469-s25/proba.py przed`
