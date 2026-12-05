@@ -3208,3 +3208,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed i po dała 18 przebiegów, 5 przypadków poprawionych z 0/0 na 1/1 i zachowane 4 przypadki kontrolne. Obejrzano cztery PNG. Opublikowano WYNIKI.md i dowody, potwierdzono SHA-256 12 plików i istnienie 13 celów odnośników. Kafle do odświeżenia z powodu poprawki: 0. Unity i przypięte produkty #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b495-s25/WYNIKI.md' -Encoding utf8`, potem preflight właściwego etapu i kontrola planowego importu.
+
+## codex-backlog-r54-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, raport rundy 53, plan #12 i ADR 0012, 0262, 0273. Baza 6c77a6b13 zawiera scalenia B-495–B-497.
+- Następny krok: `rg --files scripts tools tests` i porównanie kandydatów z raportami rund 10–53 oraz BACKLOG-S21 i HANDOVER.
+
