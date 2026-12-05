@@ -3285,3 +3285,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone 366 testów przez wgpy.cmd, w tym cztery wymagane pliki GIS. Obejrzano dwie plansze sondy i dwie archiwalne klatki High.
 - Następny krok: zapisać `artifacts/codex-backlog-r58-s25/WYNIKI.md`, opublikować dowody w centralnych artefaktach i porównać SHA-256 kopii.
+
+- Krok 4. Opublikowano WYNIKI.md z B-508 i TOP-20 rundy 58. Zgodność SHA-256 kopii 33/33. Sprawdzono 22/22 odnośniki plikowe. Kafle do odświeżenia: 0. Świeże kadry High i pomiary playera #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r58-s25/WYNIKI.md' -Encoding UTF8`, potem zlecić B-508 i odebrać parę A/B.
