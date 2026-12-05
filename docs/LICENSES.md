@@ -490,6 +490,13 @@ kodu (`Data/**/generated/**`, `game/Assets/_Generated/**`, `game/Assets/_Project
 Pliki `.meta` i `*_meta.json` nie są zasobami. Audyt: `uv run --project tools/licenses python tools/licenses/audit.py`;
 testy: `uv run --project tools/licenses pytest tools/licenses/tests -q`.
 
+Wzorzec zaczynający się od katalogu głównego repo (np. <code>game/</code>, <code>art-source/</code>,
+<code>research/</code>)
+jest dopasowywany od początku ścieżki w repo. Dotyczy to pełnych nazw plików, globów i wpisów katalogowych
+z końcowym <code>/</code>. Każdą alternatywę w nawiasach klamrowych rozpatruje się osobno. Skrócone wzorce, np.
+<code>Environment/DrivingLab/Textures/T_*.png</code>, i same nazwy plików, np. <code>T_ClearClouds.png</code>, nadal pasują także
+na granicy segmentu ścieżki. Jeśli licencja obejmuje pliki w kilku drzewach repo, wpisz osobny wzorzec dla każdego.
+
 | ID | Wzorzec (ścieżka) | Źródło / dowód w repo | Licencja |
 |---|---|---|---|
 | `audit-truck-export-a6` | `art-source/truck/exterior/export/**`, `art-source/truck/interior/export/**`, `art-source/truck/interior/textures/**`, `art-source/truck/trailer/export/**` | wiersze `truck-exterior-a6`, `truck-interior-a6`, `trailer-curtainsider-13-6` powyżej: FBX i atlasy PBR generowane przez `tools/blender/truck/{exterior,interior,trailer}/*.py`, tekstury bake'owane w skryptach, bez pobrań | własna (projekt) |

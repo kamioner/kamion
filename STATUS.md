@@ -3102,3 +3102,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Pełny audyt bazowy dał 4581 pokrytych, 0 niezweryfikowanych i 0 podejrzanych. Sześć przypadków regresji (ścieżka, glob, katalog, alternatywy, JSON) odtworzyło błąd.
 - Następny krok po wdrożeniu zakotwiczenia: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/licenses/tests`.
+
+- Krok 3. Wzorce zaczynające się od znanego katalogu głównego są kotwiczone po rozwinięciu alternatyw. Skrócone wzorce zachowują dopasowanie sufiksowe. Opisano składnię w LICENSES.md.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/licenses/audit.py --json artifacts/codex-b484-s25/repo-po.json`, potem porównanie atrybucji i testy licencji.

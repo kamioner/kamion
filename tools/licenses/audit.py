@@ -13,10 +13,12 @@ Zasób (reguła, używana też w raporcie i testach):
   game/Assets/_Generated/**, game/Assets/_Project/Audio/Generated/**).
   Pliki .meta i *_meta.json nie są zasobami (nie mają rozszerzenia zasobu).
 
-Pokrycie: wpis w docs/LICENSES.md = dowolny token w backtickach wyglądający na
-ścieżkę lub wzorzec (zawiera „/”, „*” lub „?”), dopasowany do ścieżki pliku
-albo do dowolnego jej sufiksu zaczynającego się na granicy katalogu (wzorce typu
-`Environment/DrivingLab/Textures/T_*.png` są względem game/Assets/_Project).
+Pokrycie: wpis w docs/LICENSES.md = token w backtickach wyglądający na ścieżkę,
+wzorzec lub nazwę pliku zasobu. Jeśli pierwszy segment to katalog główny repo,
+wzorzec pasuje wyłącznie od początku ścieżki. Skrócone wzorce (np.
+`Environment/DrivingLab/Textures/T_*.png`) i nazwy plików pasują również do
+sufiksów zaczynających się na granicy katalogu. Reguła dotyczy każdej alternatywy
+po rozwinięciu nawiasów klamrowych.
 Wzorce występujące wyłącznie w sekcji z nagłówkiem „UNVERIFIED” nie pokrywają —
 liczą się jako „unverified” (do uzupełnienia przez lidera).
 Sekcja obejmuje zagnieżdżone podsekcje i kończy się przy nagłówku tego samego
@@ -49,6 +51,12 @@ CATEGORY_EXTENSIONS = {
 ASSET_EXTENSIONS = {ext for exts in CATEGORY_EXTENSIONS.values() for ext in exts}
 
 GENERATED_SEGMENTS = {"generated", "_generated"}
+
+# Nazwy z układu repo, niezależne od obecności katalogów w lokalnym checkoutcie.
+REPO_ROOT_DIRS = {
+    ".claude", ".github", "Data", "art-source", "artifacts", "dist", "docs",
+    "game", "research", "scripts", "tests", "tools",
+}
 
 FAB_NAME_TOKENS = (re.compile(r"\bfab\b", re.IGNORECASE), re.compile(r"megascans", re.IGNORECASE), re.compile(r"quixel", re.IGNORECASE))
 GOOGLE_NAME_TOKENS = (
@@ -160,12 +168,17 @@ def _suffixes(path: str) -> list[str]:
 
 
 def pattern_matches(pattern: str, path: str) -> bool:
-    if pattern.endswith("/"):  # wzorzec katalogu: `art-source/world/materials/_renders/`
-        return path.startswith(pattern) or any(s.startswith(pattern) for s in _suffixes(path))
     for pat in expand_braces(pattern):
-        if fnmatch.fnmatchcase(path, pat):
+        first_segment, separator, _ = pat.partition("/")
+        candidates = (path,)
+        if not separator or first_segment not in REPO_ROOT_DIRS:
+            candidates = (path, *_suffixes(path))
+        if pat.endswith("/"):
+            if any(candidate.startswith(pat) for candidate in candidates):
+                return True
+        elif any(fnmatch.fnmatchcase(candidate, pat) for candidate in candidates):
             return True
-    return any(fnmatch.fnmatchcase(s, pat) for s in _suffixes(path) for pat in expand_braces(pattern))
+    return False
 
 
 def _is_lfs_pointer(path: Path) -> bool:
