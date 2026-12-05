@@ -3108,3 +3108,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Próba PNG dała 2→1 pokrytych i 0→1 niezweryfikowanych. Pełne JSON-y audytu są identyczne bajtowo (4581 pokrytych). Testy licencji 45/45. Obejrzano obie plansze i archiwalną parę High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-b484-s25/pytest-gis.log -Tail 10`, następnie publikacja WYNIKI.md z dowodami.
+
+- Krok 5. GIS 77/77. Opublikowano WYNIKI.md z wierszem B-484 dla lidera. Sprawdzono 21 plików po SHA-256 oraz odnośniki raportu. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 i integracji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/licenses/audit.py --json artifacts/licenses-audit-build12.json -v`.
