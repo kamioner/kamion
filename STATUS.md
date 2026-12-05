@@ -3421,3 +3421,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone testy audytu i GIS 104/104, perf 111/111 oraz audio 286/286 z jednym ostrzeżeniem SciPy. Próba CLI zachowała SHA-256 clear i potwierdziła atrybucję, sheets oraz ortho. Obejrzano 7 PNG i zweryfikowano SHA-256 20 plików po publikacji WYNIKI.md w katalogu centralnym.
 - Następny krok lidera po publikacji #12: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b523-odbior, następnie odbiór High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-b525-s25
+
+- Krok 1. Audyt kodu, HANDOVER i centralnych WYNIKI.md potwierdził otwarte B-525. ADR 0080 porównuje średnie z kamer świata. Obecny CLI sprawdza poprawność pojedynczych zestawów, więc przyjmuje również zamianę route-b na route-c.
+- Następny krok: dodać tryb --require-same-cameras i uruchomić `wgpy.cmd -B -m pytest -q tests/gis/test_light_metrics_b423.py tests/gis/test_static_audit_cli.py`.
