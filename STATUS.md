@@ -2988,3 +2988,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano obie plansze z archiwalnym High clear/overcast. Testy: GIS i dist 393/393, audio 280/280 z 1 ostrzeżeniem SciPy, perf 111/111. Kafle do odświeżenia: brak wskazań. Preflight nie uruchamiał Unity, importu ani przebudowy kafli.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b467-s25/WYNIKI.md'`; preflight obu etapów i kontrola Unity przy planowym imporcie według raportu.
+- Sprawdzono HANDOVER, raport rundy 43, raport B-319 i kod. B-470 pozostaje otwarte na bazie gałęzi.
+- Regresja CLI odtwarza rozjazd 3 w JSON i 4 na dysku po zawężeniu. Czysta kontrola ma 3/3.
+- Następny krok po wdrożeniu czyszczenia: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_postbuild_windows.py tests/dist/test_build_hygiene.py`.
