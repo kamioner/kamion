@@ -2980,3 +2980,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b468-s25 · rozpoznanie
 - Baza 35fcc9d92. Odczytano zasady, raport r42 i ADR 0291. HANDOVER, raporty i kod wskazują otwarte B-468. W próbie bazowej cztery wymagane błędy dały kod 0. Brak logu przerwał przebiegi przed D3D11.
 - Następny krok po wdrożeniu kontroli: `pwsh -NoProfile -File tests/scripts/test-d3d-ab.ps1 -Out artifacts/codex-b468-s25/po`.
+
+- Skrypt zgłasza wynik każdego cyklu, sumuje zaliczone cykle i zwraca kod 1 przy dowolnym błędzie. Próby offline: 8/8. Wszystkie cztery wymagane błędy dały kod 1, a D3D11 ukończył każdy przebieg. Osobne kody pomiarów 1/2/0/2 są w dzienniku.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py`.

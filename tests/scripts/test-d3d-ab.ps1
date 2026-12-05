@@ -16,11 +16,12 @@ if ($Case) {
         }
         $position = [Array]::IndexOf($ArgumentList, '-logFile')
         if ($position -lt 0) { throw 'Missing -logFile.' }
+        $logPath = $ArgumentList[$position + 1].Trim('"')
         $d3d12 = '-force-d3d12' -in $ArgumentList
         if ($d3d12 -and $Case -eq 'launch') { throw 'Synthetic launch failure.' }
         if (-not ($d3d12 -and $Case -in 'missing', 'stale')) {
             $sample = if ($d3d12 -and $Case -eq 'marker') { 'Crash!!! synthetic log' } else { '[BOOT] synthetic log' }
-            Set-Content -LiteralPath $ArgumentList[$position + 1] -Value $sample
+            Set-Content -LiteralPath $logPath -Value $sample
         }
 
         $process = [pscustomobject]@{
