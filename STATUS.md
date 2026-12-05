@@ -2983,3 +2983,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Skrypt zgłasza wynik każdego cyklu, sumuje zaliczone cykle i zwraca kod 1 przy dowolnym błędzie. Próby offline: 8/8. Wszystkie cztery wymagane błędy dały kod 1, a D3D11 ukończył każdy przebieg. Osobne kody pomiarów 1/2/0/2 są w dzienniku.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py`.
+
+- Testy offline: 99/99 GIS i zestawienie D3D, 111/111 tools/perf, 280/280 audio z jednym ostrzeżeniem SciPy. Unity i player: 0 uruchomień.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b468-s25/WYNIKI.md` po obejrzeniu plansz oraz skopiowaniu raportu i dowodów do katalogu centralnego.
