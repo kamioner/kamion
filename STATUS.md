@@ -3319,3 +3319,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa na atrapie runnera potwierdziła pięć błędnych zaliczeń: literówka, podstawiony PNG, niepełny zestaw przy obu sygnaturach zamknięcia i zły PNG w macierzy. Stary i uszkodzony PNG nie dawały komunikatu o brakującym ID.
 - Następny krok: wdrożyć sprawdzanie pokrycia i uruchomić `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1`.
+
+- Krok 3. Wrapper sprawdza pokrycie odczytanymi PNG w każdym wymaganym katalogu. Zaktualizowano ADR 0051. Po poprawce 38/38 przypadków Visual QA zaliczonych, w tym oba wyjątki zamknięcia tylko z kompletem klatek.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
