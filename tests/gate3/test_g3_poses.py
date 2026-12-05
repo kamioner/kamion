@@ -164,7 +164,7 @@ def make_run(tmp_path: Path, n: int = 3, *, skip: set[int] = frozenset(), same: 
             continue
         name = gp.frame_name(p, lighting)
         (d / name).write_bytes(png(0 if same else p["index"]))
-        shots.append({"index": p["index"], "id": p["id"], "file": name, "status": "OK"})
+        shots.append({"index": p["index"], "id": p["id"], "file": name, "status": "OK", "width": 8, "height": 8})
         log.append(f"[G3POSE] SHOT {p['index']}/{n} id={p['id']} file={name}")
     if manifest:
         (d / "manifest.json").write_text(json.dumps({"schema": gp.CAPTURE_SCHEMA, "run": RUN, "lighting": lighting,
@@ -308,6 +308,50 @@ def test_cli_verify_png_integrity(tmp_path, capsys, monkeypatch, case):
     assert verdict["ok"] is (case == "full")
 
 
+@pytest.mark.parametrize(("actual", "recorded", "problem"), [
+    ((1280, 960), {"width": 1280, "height": 960}, None),
+    ((1280, 720), {"width": 1280, "height": 960}, "expected 1280x960, read 1280x720"),
+    ((1024, 960), {"width": 1280, "height": 960}, "expected 1280x960, read 1024x960"),
+    ((640, 480), {"width": 640, "height": 480}, None),
+    ((1280, 960), {"height": 960}, "dimensions missing"),
+    ((1280, 960), {"width": 1280}, "dimensions missing"),
+    ((1280, 960), {"width": 0, "height": 960}, "invalid manifest shot dimensions"),
+    ((1280, 960), {"width": 1280, "height": -1}, "invalid manifest shot dimensions"),
+    ((1280, 960), {"width": "1280", "height": 960}, "invalid manifest shot dimensions"),
+    ((1280, 960), {"width": 1280, "height": 960.0}, "invalid manifest shot dimensions"),
+    ((1280, 960), {"width": 1280, "height": None}, "invalid manifest shot dimensions"),
+    ((1280, 960), {"width": 1280, "height": 2**31}, "invalid manifest shot dimensions"),
+    ((1280, 1), {"width": 1280, "height": True}, "invalid manifest shot dimensions"),
+])
+def test_cli_verify_manifest_dimensions(tmp_path, capsys, monkeypatch, actual, recorded, problem):
+    folder, poses, log = make_run(tmp_path, n=2, lighting="clear")
+    pose_file = tmp_path / "poses.json"
+    pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
+    monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
+    log_path = tmp_path / "Player.log"
+    log_path.write_text(log, encoding="utf-8")
+    manifest_path = folder / gp.MANIFEST_NAME
+    manifest = load(manifest_path)
+    shot = manifest["shots"][0]
+    filename = shot["file"]
+    # Reverse the manifest order and give the two files different sizes. TIMEOUT still has a capture.
+    del shot["width"], shot["height"]
+    shot.update(recorded, status="TIMEOUT")
+    manifest["shots"].reverse()
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    (folder / filename).write_bytes(png(1, *actual))
+
+    exit_code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path), "--run", RUN, "--lighting", "clear"])
+    verdict = json.loads(capsys.readouterr().out)
+    assert verdict["badPng"] == []
+    assert exit_code == (0 if problem is None else 6)
+    if problem is None:
+        assert verdict["problems"] == []
+    else:
+        assert len(verdict["problems"]) == 1
+        assert filename in verdict["problems"][0] and problem in verdict["problems"][0]
+
+
 def test_verify_png_rgba_with_split_idat_and_partial_rows():
     width, height = 257, 129
     header = png_chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
@@ -315,7 +359,7 @@ def test_verify_png_rgba_with_split_idat_and_partial_rows():
     compressed = zlib.compress(rows)
     png_data = (gp.PNG_MAGIC + header + png_chunk(b"IDAT", compressed[:5])
                 + png_chunk(b"IDAT", compressed[5:]) + png_chunk(b"IEND", b""))
-    assert gp.valid_capture_png(png_data)
+    assert gp.capture_png_size(png_data) == (width, height)
 
 
 # ---------------------------------------------------------------- scripts/g3-poses.ps1 -Exe against a stand-in player
@@ -355,14 +399,16 @@ def test_ps1_dry_run_needs_no_exe(tmp_path):
 
 @needs_pwsh
 def test_ps1_full_run_collects_all_frames_per_lighting(tmp_path):
-    r, root = run_ps(tmp_path, "ok")
+    r, root = run_ps(tmp_path, "ok", "-Width", "640")
     assert r.returncode == 0, r.stdout + r.stderr
     res = json.loads((root / "g3poses-result.json").read_text(encoding="utf-8-sig"))
     assert res["valid"] is True and res["platform"] == "windows" and res["tier"] == "High" and res["posesPlanned"] == 46
     assert [x["status"] for x in res["runs"]] == ["DONE", "DONE"]
     for light in ("overcast", "clear"):
         assert len(list((root / light).glob("*.png"))) == 46
-        assert (root / light / "manifest.json").is_file() and (root / f"Player-{light}.log").is_file()
+        shots = load(root / light / "manifest.json")["shots"]
+        assert (shots[0]["width"], shots[0]["height"]) == (640, 480)
+        assert (root / f"Player-{light}.log").is_file()
     assert (root / "overcast" / "07_sbs-g3-a-1406533339711789_overcast.png").is_file() or \
         any(f.name.startswith("07_") for f in (root / "overcast").glob("*.png"))
 
