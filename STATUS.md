@@ -3040,3 +3040,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 5. Manifesty 15 714/15 714 SHA-256, KNAV i odtworzony KRTG po 81/81, 162 zgodne .meta. Obejrzano cztery plansze High przed/po w clear i overcast. Skopiowano do worktree 731 generowanych PNG PBR (ignorowanych przez Git).
 - Szybkie GIS: 312 zaliczonych, 1 pominięty. Cztery bramki budżetu: 73 zaliczone, 4 porażki w C, stretch_04 High 2 007 182 przy limicie 2 000 000. WYNIKI i dowody w centralnym artifacts/codex-build12-integ-s25.
 - Następny krok lidera po poprawieniu i odtworzeniu C: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b478-s25
+
+- Krok 1. Sprawdzono rundę 47, HANDOVER i historię walidatora. Próba bazowa wykazała 2 błędne PASS przy dodatnim liczniku i pustej liście przykładów (uniesienie i zagłębienie), 12 testów zaliczono.
+- Następny krok po poprawce werdyktu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
+
+- Krok 2. Werdykt `objects_vs_terrain` oparto na pełnych licznikach rendererów z audytu. Raport zachowuje dostępne przykłady, zwolnienia prototypów i kontrolę trafień sond.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
+
+- Krok 3. Pełne CLI przed i po: 10 przebiegów, oba przypadki poza listą PASS/0 → FAIL/1, same zwolnione instancje PASS/0 w obu wersjach. Obejrzano obie plansze z archiwalnym High clear/overcast. Gate 3: 118 zaliczonych, 6 pominiętych. GIS: 73 zaliczone, 4 znane porażki `stretch_04` w C (2 007 182 przy limicie 2 000 000).
+- Raport i dowody: `artifacts/codex-b478-s25/WYNIKI.md` oraz kopia w centralnym `artifacts/codex-b478-s25`. Kafle do odświeżenia dla B-478: 0.
+- Następny krok lidera po publikacji #12 i przy wolnym `PHONE_RUN`: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b478-odbior`, następnie odbiór według WYNIKI.md.
