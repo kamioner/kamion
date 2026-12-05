@@ -2977,3 +2977,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki GIS i testy preflightu oraz zestawienia D3D: 123 zaliczone w 75,53 s. Zestawiono najbliższe wcześniejsze zgłoszenia i przygotowano plansze porównawcze.
 - Następny krok: `Get-Content artifacts/codex-backlog-r42-s25/proby.json`, obejrzeć obie plansze PNG i uzupełnić WYNIKI.md.
+
+- Obejrzano obie plansze z archiwalnym High clear i overcast. Ukończono raport B-467–B-468 i TOP-20 z dwoma pozycjami. Skopiowano 21 plików dowodowych i sprawdzono ich SHA-256 oraz odnośniki raportu. Uruchomienia Unity, playera i generatorów: 0. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r42-s25/WYNIKI.md'` i przekazanie dwóch zleceń po weryfikacji ID.
