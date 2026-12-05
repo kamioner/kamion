@@ -3432,3 +3432,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone cztery pliki budżetowe GIS 77/77, perf 111/111 i audio 286/286 z ostrzeżeniem SciPy. Szeroki przebieg całego tests/gis przerwano, aby ograniczyć weryfikację do zakresu zadania offline.
 - Następny krok: uruchomić `wgpy.cmd -X utf8 -B artifacts/codex-b525-s25/proba.py` i obejrzeć plansze wraz z archiwalnym High clear/overcast.
+
+- Krok 4. Sonda zaliczyła 7 prób CLI. Zgodna para 47,06% / 47,06% zachowuje identyczny JSON. Podmiana dała kod 1 i zachowała SHA-256 raportu. Obejrzano cztery PNG i opublikowano WYNIKI.md.
+- Test idempotencji w szerokim GIS wywołał build_region.py. Przywrócono trzy śledzone pliki regionu. Sprawdzono czasy zapisu derived i generated, ponowiono wymagane budżety po przywróceniu (77/77). Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b525-odbior`, następnie odbiór High clear/overcast według WYNIKI.md.
