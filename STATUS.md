@@ -3102,3 +3102,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba w osobnym repozytorium odtworzyła B-485: plan wskazuje 6 PNG przy oczekiwanych 2. Oba warianty testu B-408 przeszły.
 - Następny krok. Dodać ochronę lokalnych PNG, następnie powtórzyć polecenie pytest z kroku 1.
+
+- Krok 3. Plan uwzględnia lokalne ścieżki PNG z zachowywanego Markdownu. Regresja wskazuje 2 niepodlinkowane PNG, zachowuje 4 podlinkowane i przechodzi razem z dwoma próbami B-408.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
