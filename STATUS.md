@@ -2991,3 +2991,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Sprawdzono HANDOVER, raport rundy 43, raport B-319 i kod. B-470 pozostaje otwarte na bazie gałęzi.
 - Regresja CLI odtwarza rozjazd 3 w JSON i 4 na dysku po zawężeniu. Czysta kontrola ma 3/3.
 - Następny krok po wdrożeniu czyszczenia: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_postbuild_windows.py tests/dist/test_build_hygiene.py`.
+
+- Postbuild usuwa nieaktualne skróty regionów o bajtach zgodnych z generatorem, gdy log określa zakres. Zachowano regułę B-319 i dotychczasowe zachowanie uruchomienia bez logu. Testy celowane 69/69.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist`.
