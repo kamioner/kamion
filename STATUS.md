@@ -3484,3 +3484,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zaliczone 241/241 dystrybucja i GIS (77/77 wymaganych), 111/111 perf i 286/286 audio. Obejrzano PNG dokumentu przed i po. Raport i dowody skopiowano do centralnego artifacts/codex-b532-s25/. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 i integracji, z zatwierdzonym `$build` i nowym katalogiem `$dowody`: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/prepare-odbl-review.py $build $dowody`.
+
+## codex-b534-s25 — B-534
+
+- Krok 1. Przeczytano reguły, ADR 0266, 0276 i 0291, kontrakt D83, HANDOVER i raporty. Agregator nie porównuje jeszcze tożsamości playerów. Runda 71 zmierzyła 4/4 punkty i kod 0 w obu mieszanych próbach.
+- Następny krok po dodaniu prób regresji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_sweep_analyze.py -k identity`.
