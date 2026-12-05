@@ -3180,3 +3180,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed i po: 8 przypadków i 16 przebiegów, poprawny GLB 400 B. Cztery usterki High dają 0 → 1, poprawna alternatywna nazwa High daje 1 → 0. Obejrzano cztery PNG, sprawdzono SHA-256 43 opublikowanych plików i 20 odnośników. Kafle do odświeżenia: 0. Unity i świeży High clear/overcast: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b492-s25/WYNIKI.md' -Encoding UTF8`; zintegrować gałąź i wykonać opisany preflight oraz kontrolę planowego importu.
+
+## codex-backlog-r53-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, raport rundy 52 i przywołane ADR 0012, 0235, 0276. Baza `8d1c4b024` zawiera scalenia B-492–B-494.
+- Następny krok: `rg --files scripts tools tests` i porównanie dostępnych ścieżek z wcześniejszymi raportami przed próbami offline.
+
+- Krok 2. Przeszukano 811 centralnych raportów, w tym 43 rundy 10–52. Trzy osobne wejścia odtworzyły luki w preflighcie, bramce streamingu i eksporcie startów. Próba i logi są w katalogu artefaktów worktree.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tests/gis/test_region_catalog_0267.py tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 3. Pytest przez wgpy.cmd: 290/290 w 65,09 s, w tym cztery wymagane bramki budżetowe GIS. Porównano dowody z prób i archiwalną parę High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-backlog-r53-s25/WYNIKI.md -Encoding utf8` po zapisaniu raportu, następnie skopiować dowody do centralnych artefaktów i porównać SHA-256.
+
+- Krok 4. Opublikowano WYNIKI.md, sondę i dowody rundy 53. Potwierdzono sumy SHA-256 83 plików i istnienie 36 celów odnośników. Żadna z trzech propozycji nie wymaga odświeżenia kafla w ramach audytu.
+- Następny krok lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r53-s25/WYNIKI.md' -Encoding utf8
