@@ -357,11 +357,20 @@ def test_scene_check_rejects_empty_required_scene(tmp_path, capsys, variant, suf
     assert any("pusty plik" in failure and str(path) in failure for failure in result["failures"])
 
 
-def test_scene_check_against_a_build_log(tmp_path):
+@pytest.mark.parametrize("development", ["False", "True"], ids=["release", "development"])
+def test_scene_check_against_a_build_log(tmp_path, capsys, development):
     proj = fake_project(tmp_path / "game", region_scenes("a-1", True) + region_scenes("b-2", False))
     cat = fake_catalog(tmp_path, ["a-1", "b-2"], ["a-1", "b-2"])
     rd = fake_regions_dir(tmp_path, ["a-1", "b-2"])
-    good = cbs.check("d67-full", proj, cat, rd, False, False, log_text=log_line(region_scenes("a-1", True) + region_scenes("b-2", False)))
+    scenes = region_scenes("a-1", True) + region_scenes("b-2", False)
+    log = tmp_path / "build-win.log"
+    log.write_text(log_line(scenes).replace("development=False", f"development={development}") + SUCCESS,
+                   encoding="utf-8")
+    assert cbs.main(["--project", str(proj), "--catalog", str(cat), "--regions-dir", str(rd),
+                     "--log", str(log), "--json"]) == 0
+    captured = capsys.readouterr()
+    good = json.loads(captured.out)
+    assert not captured.err
     assert good["failures"] == [] and good["log"]["tileRegionsInLog"] == ["a-1"]
     old = cbs.check("d67-full", proj, cat, rd, False, False, log_text=log_line(region_scenes("a-1", False) + region_scenes("b-2", False)))
     assert len(old["log"]["missingInLog"]) == 2                            # tiles imported after the build

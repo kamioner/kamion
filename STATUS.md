@@ -3439,3 +3439,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, plan BUILD-12 i ADR 0261, 0234 §9 oraz kontekst ADR 0235. HANDOVER i raporty wskazują zgłoszenie rundy 67. Kod B-519 wiąże ostatni nagłówek z wynikiem i EXE, ale przyjmuje obie wartości `development`.
 - Następny krok po dopisaniu prób regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/dist/test_build12_region_scenes.py tests/dist/test_build_hygiene.py -k development`
+- Krok 2. Próby na śledzonych planach odtworzyły kod 0 dla Development samodzielnie i po wydaniu na obu etapach (274/326 scen). Pytest przed poprawką wykazał cztery oczekiwane porażki regresji i pięć zaliczonych kontroli.
+- Następny krok po wdrożeniu kontroli flagi. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b526-s25/proba.py po`
