@@ -3471,3 +3471,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-build12-integ2-s25 — biblioteki i VQA delta2
 - D: potwierdza 776/776 produktów sprzed publikacji. Po publikacji zmieniło się 110 produktów. Lokalnie przejęto 731 ignorowanych wyjść PBR (648 785 751 B), wszystkie identyczne z redo2. Obejrzano 16 kadrów runnera, High clear/overcast przed i po.
 - Następny krok: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/build12-s25/integration/gate-exits.json'` i sprawdzenie prób GLB dla szwów.
+
+## codex-build12-integ2-s25 — zasoby runtime i zakres
+- Route links 65/65 i korytarze 10/10 zachowały identyfikatory. Generator odświeżył 11 geometrii i 3 zestawy połączeń. Tile graph i katalog już zgadzały się z generatorem. Scope 68/81, oba etapy korytarzy zgodne.
+- Następny krok: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/build12-s25/integration/seams.md'` i pomiary wysokości bez próbek.
