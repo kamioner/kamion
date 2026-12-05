@@ -3421,3 +3421,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone testy audytu i GIS 104/104, perf 111/111 oraz audio 286/286 z jednym ostrzeżeniem SciPy. Próba CLI zachowała SHA-256 clear i potwierdziła atrybucję, sheets oraz ortho. Obejrzano 7 PNG i zweryfikowano SHA-256 20 plików po publikacji WYNIKI.md w katalogu centralnym.
 - Następny krok lidera po publikacji #12: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b523-odbior, następnie odbiór High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+### codex-b524-s25 — rozpoznanie
+- Runda 66 i HANDOVER potwierdzają otwarte B-524. Plansza dekoduje wymagane PNG przed kontrolą ekspozycji. Próba bazowa R66: 45 B, kod 1, 0/3 świeżych plików, 3/3 starych sum bez zmian.
+- Następny krok poleceniem `Get-Content scripts/gate3_evidence.py | Select-Object -Skip 385 -First 165` i dodanie regresji CLI dla obu pozycji panelu.
