@@ -6,7 +6,7 @@ from shapely.geometry import Polygon
 
 from roads import meshing, pipeline, standards
 from roads.meshing import MeshBuf
-from streetscape import furniture, materials, paved
+from streetscape import cycleways, furniture, materials, paved
 from terrain_mesh import chunks, conform, cuttings
 
 
@@ -81,6 +81,43 @@ def test_cutting_keeps_lower_asphalt_open_where_an_upper_road_masks_it():
     # Upper pavement beyond the wall berm and away from the lower road.
     assert proposed[64 - 47, 34] == z[64 - 47, 34]
     np.testing.assert_array_equal(proposed[:, -1], z[:, -1])
+
+
+def test_open_underpass_holds_the_lower_asphalt_and_grades_the_berm():
+    z = np.full((65, 65), 127.0)
+    floor = np.full(z.shape, np.inf)
+    floor[18:46, 28:36] = 120.65
+    hard = np.zeros(z.shape, bool)
+    hard[8, 32] = True
+    paving = np.zeros(z.shape, bool)
+    paving[25:40, 35:39] = True
+    grade = cuttings.grade_lower_road(z, floor, hard, paving)
+    np.testing.assert_allclose(grade[18:46, 28:36], 120.65)
+    assert grade[31, 37] <= 121.65
+    assert grade[31, 44] == z[31, 44]
+    np.testing.assert_array_equal(grade[hard], z[hard])
+    assert grade[31, 38] == z[31, 38]
+    assert grade[22, 40] > grade[22, 38] > grade[22, 36]
+
+
+def test_tagged_cycle_footbridge_stays_on_both_banks_above_the_cut():
+    planned = cycleways.plan({"ways": [{"osm_way": 123, "part": 0, "geometry": [(0., 0.), (24., 0.)],
+                                        "tags": {"highway": "path", "bicycle": "designated", "foot": "designated",
+                                                 "segregated": "yes", "surface": "paved", "bridge": "yes"}}]},
+                            (0., 0.), [], [], [])
+    assert planned[0]["bridge"]
+    buf = MeshBuf()
+    report = cycleways.build_cutting_bridges(buf, planned, lambda e, n: np.where((e < 0) | (e > 24), 130., 124.))
+    assert report[0]["deck_end_z_m"] == [130., 130.]
+    for suffix in (":ddr", ":foot"):
+        matching = [p for p in buf.parts if p.src.endswith(suffix)]
+        assert {p.layer for p in matching} == {"bridge", "collision"}
+        for p in matching:
+            assert np.any((p.V[:, 0] > 4) & (p.V[:, 0] < 20))
+            np.testing.assert_allclose(p.V[:, 2], 130.)
+    for p in buf.parts:
+        if p.mat == "bridge_soffit":
+            np.testing.assert_allclose(p.V[:, 2], 129.70)
 
 
 def test_cutting_wall_outward_winding_and_metre_uvs():

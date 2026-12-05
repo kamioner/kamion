@@ -152,3 +152,13 @@ rozszerzona dolna nawierzchnia przycina oczep krótkiego odcinka, generator
 próbuje odsunąć odcinek ku stronie górnego tarasu o 0,25–0,75 m
 (WORKING_VALUE). Dolna jezdnia zachowuje prześwit, a po zmianie położenia
 sprawdzane są od nowa kolizje oczepu i poręczy z nawierzchniami.
+
+Północny przekrój Starosielc poza mapowanymi murami jest otwartym
+przejazdem z `layer=-1`. Dostaje obniżenie pod dolną nawierzchnią i
+wygaszenie na poboczu. Prawdziwe tunele z `tunnel=yes` pozostają w ADR 0211.
+Jasną listwę w kadrze chase rysował chodnik z OSM 720375890. Ścieżka ma
+`bridge=yes`, a jej chodnik i DDR były osadzane na gruncie w wykopie.
+Oznaczone pomosty pieszo-rowerowe nad taką dolną jezdnią są wydzielone
+z powierzchni gruntowych. Płyta, chodnik i DDR łączą podejścia, na brzegu
+płyty stoją poręcze. Zasięg próbki podejścia 2 m i grubość płyty 0,30 m
+są wartościami WORKING_VALUE.

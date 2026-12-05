@@ -3025,3 +3025,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Diagnostyczny GLB z bazowych chunków odsłonił przerwę w licu przy s1428–1430. Próbki 2 m od muru trafiały też pod górną skarpę. Zasięg próby zwiększono do 4 m. Odcinek kolidujący lekko z dolną jezdnią generator przesuwa ku górnej stronie o pierwszą skuteczną wartość z 0,25/0,50/0,75 m, po czym ponownie sprawdza nawierzchnie. Obejrzano render s1410 po poprawce. Testy DW669 8/8.
 - Następny krok: `pwsh -File artifacts/codex-slope-w669-s25/regenerate.ps1` dla ostatecznej rewizji, następnie skany siatek i VQA.
+
+- Krok 8. Kamera chase Starosielc patrzy na północny przejazd, poza odcinkami mapowanych murów. Podgląd GLB wykazał źródło listwy w `sidewalk_paving` z OSM 720375890, drogi pieszo-rowerowej oznaczonej `bridge=yes`. Generator utrzymuje teraz teren pod oznaczoną dolną jezdnią i składa ścieżkę w osobny pomost oparty na rzędnych obu podejść. W podglądzie po tej zmianie otwór jest wolny, a chodnik ma ciągłą płytę. Testy celowane 10/10.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 artifacts/codex-slope-w669-s25/clearance.py after` po regeneracji. Wiadukt nie ma dróg `layer<0` i nie uruchamia dodanej ścieżki.

@@ -116,6 +116,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     origin = np.array(w.origin)
     src = SRC.load(rid)
     overrides = pipeline.load_overrides(rid)
+    graph = json.loads((pipeline.REGIONS / rid / "roads.graph.json").read_text(encoding="utf-8"))
     hf = w.hf
     road_parts = [p for p in w.buf.parts if p.layer == "road"]
     roads_poly = PV.road_footprint_polygon(road_parts)
@@ -163,9 +164,26 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     # ADR 0188: cycle tracks from OSM (planned on the network in roads.pipeline.build)
     from . import cycleways as CY
     cyc_items = getattr(w.net, "cycle_items", [])
+    cuttings = [o for o in overrides if o.get("kind") == "road_cutting"]
+    wall_ids = {int(i) for o in cuttings for i in o.get("retaining_osm_ways", [])}
+    path_ids = {i for o in cuttings for i in o.get("paved_sources", [])}
+    lower_roads = []
+    if wall_ids:
+        # A lower road tagged layer=-1 can continue through an open
+        # overpass outside the mapped wall runs. Cut-and-cover tunnels
+        # have their own slab and terrain stage (ADR 0211).
+        from roads import tunnels as TN
+        tunnels = TN.tunnel_edge_ids(graph)
+        widths = {s.edge_id: s.width for s in w.net.sec_list if s.layer < 0 and not s.bridge}
+        lower_roads = [shapely.LineString(np.asarray(e["geometry"]) - origin).buffer(widths[e["id"]] / 2 + 2.0)
+                       for e in graph["edges"] if e["id"] in widths and e["id"] not in tunnels]
+    lower_zone = shapely.union_all(lower_roads)
+    cutting_bridges = [it for it in cyc_items if it.get("bridge") and it["line"].intersects(lower_zone)]
+    bridge_ids = {it["id"] for it in cutting_bridges}
+    ground_cycleways = [it for it in cyc_items if it["id"] not in bridge_ids]
     cyc_rep = dict(getattr(w.net, "cycle_report", {}))
     paved = PV.collect(src, origin, overrides, docks, roads_poly, bpoly, prep, truck_zone=truck_zone,
-                       cycle={"cands": CY.candidates(cyc_items), "bdot_replaced": cyc_rep.get("bdot_replaced", [])})
+                       cycle={"cands": CY.candidates(ground_cycleways), "bdot_replaced": cyc_rep.get("bdot_replaced", [])})
     _cyc = [p for p in paved if p["source"] == "osm_cycleway"]
     for p in _cyc:          # the two strips of one way do not edge against each other (paved._edges)
         sib = [q["poly"] for q in _cyc if q is not p and q["id"].rsplit(":", 1)[0] == p["id"].rsplit(":", 1)[0]]
@@ -177,9 +195,6 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     plot_plan = getattr(w, "plot_plan", None) or plan_plots(w, rid, blds)
     plot_paved = PLT.paved_items(plot_plan, roads_poly, bpoly, paved)
     pmask = PV.rasterize_polys([p["poly"] for p in paved + plot_paved], hf) & ~rmask
-    cuttings = [o for o in overrides if o.get("kind") == "road_cutting"]
-    wall_ids = {int(i) for o in cuttings for i in o.get("retaining_osm_ways", [])}
-    path_ids = {i for o in cuttings for i in o.get("paved_sources", [])}
     pz = PV.paved_heights(hf, road_z, rmask, None if path_ids else pmask, overrides)
     PV.match_paving_tile_edges(pz, hf, paved, rmask)
     path_grades = CT.path_grades(hf, paved, path_ids, pz)
@@ -300,6 +315,10 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
             wall_lines = [cutting_lin.dens(line, 1.0) for _, line in matched_walls]
             zc = CT.grade_wall_toes(original, hf, wall_lines, bmask | site_mask | wkeep, surface,
                                     carriage_floor=carriage_floor - S.TERRAIN_UNDER_ROAD, paving=mask | deck_mask)
+            if lower_roads:
+                lower_mask = PV.rasterize_polys(lower_roads, hf)
+                lower_floor = np.where(lower_mask, carriage_floor - S.TERRAIN_UNDER_ROAD, np.inf)
+                zc = CT.grade_lower_road(zc, lower_floor, bmask | site_mask | wkeep, mask | deck_mask)
         rep["road_cutting"] = {"wall_lines": len(matched_walls), "paved_parts": sorted(path_grades),
                                "terrain_nodes_lowered": int((zc < original - 0.001).sum())}
         unmatched_ways = sorted(wall_ids.difference(i for i, _ in matched_walls))
@@ -322,8 +341,10 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
         shapely.prepare(occupied)
     PV.build_meshes(w.buf, paved, np.where(np.isfinite(pz), pz, sm), hf, walls=bpoly.boundary, roads_poly=roads_poly,
                     ground=zc, occupied=occupied, grades=path_grades)
-    if cyc_items:
-        CY.paint(w.buf, cyc_items, PV.road_footprint_polygon([p for p in road_parts if p.mat.startswith("road_")]), cyc_rep)
+    if ground_cycleways:
+        CY.paint(w.buf, ground_cycleways, PV.road_footprint_polygon([p for p in road_parts if p.mat.startswith("road_")]), cyc_rep)
+    if cutting_bridges:
+        cyc_rep["cutting_bridges"] = CY.build_cutting_bridges(w.buf, cutting_bridges, hf.sample)
     log("cycleways", {k: v for k, v in cyc_rep.items() if k != "bdot_replaced"})
     plot_grid = np.where(np.isfinite(pz), pz, np.where(rmask, road_z, sm))
     PV.build_meshes(w.buf, plot_paved, plot_grid, hf,
@@ -376,7 +397,6 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
                    sidewalk_surface=sidewalk)
     codes, boards = set(), {}
     frep = {}
-    graph = json.loads((pipeline.REGIONS / rid / "roads.graph.json").read_text(encoding="utf-8"))
     attrs = {e["id"]: e["attrs"] for e in graph["edges"]}
     FU.signals(pl, w.net, w.junctions, frep)
     FU.junction_signs(pl, w.net, w.junctions, w.ctx["points"], frep, codes)

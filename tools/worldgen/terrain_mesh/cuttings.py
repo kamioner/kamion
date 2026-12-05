@@ -13,6 +13,7 @@ GRADE_REACH_M = 24
 # The 2 m near terrain can triangulate across a wall from either diagonal.
 WALL_BERM_M = 2 * np.sqrt(2)
 CROSSING_DROP_M = 0.5  # WORKING_VALUE: separate levels from ordinary asphalt sampling differences
+LOWER_ROAD_REACH_M = 8.0  # WORKING_VALUE: taper an open underpass shoulder into the existing bank
 
 
 def lower_envelope(z):
@@ -50,6 +51,26 @@ def path_grades(hf, paved, source_ids, heights):
     sub, e0, n0 = window(hf, (*bounds[:, :2].min(axis=0), *bounds[:, 2:].max(axis=0)), GRADE_REACH_M)
     grade = (sub, e0, n0, lower_envelope(heights[sub]))
     return {item["id"]: grade for item in items}
+
+
+def grade_lower_road(z, floor, protected, paving):
+    """Keep the soil under an open underpass and grade its shoulders."""
+    rows, cols = np.nonzero(np.isfinite(floor))
+    if not len(rows):
+        return z
+    pad = int(np.ceil(LOWER_ROAD_REACH_M))
+    sub = np.s_[max(0, rows.min() - pad):rows.max() + pad + 1,
+                max(0, cols.min() - pad):cols.max() + pad + 1]
+    allowed = floor[sub]
+    inside = np.isfinite(allowed)
+    dist = ndimage.distance_transform_edt(~inside)
+    original = z[sub]
+    target = lower_envelope(np.minimum(original, allowed))
+    blend = np.clip((LOWER_ROAD_REACH_M - dist) / (LOWER_ROAD_REACH_M - WALL_BERM_M), 0.0, 1.0)
+    keep = protected[sub] | (paving[sub] & (dist > WALL_BERM_M))
+    out = z.copy()
+    out[sub] = np.where(keep, original, original + blend * (target - original))
+    return out
 
 
 def grade_wall_toes(z, hf, parts, protected, surface, *, carriage_floor=None, paving=None):
