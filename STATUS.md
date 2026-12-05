@@ -3171,3 +3171,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, ADR 0276 i 0235, HANDOVER oraz raporty. Na bazie 3ca84423b brak poprawki B-493. B-319 usuwa skróty korytarza po utracie sceny, a B-470 zachowuje zwykłe skróty przy nieznanym zakresie.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b493-s25/proba.py przed`.
+
+- Krok 2. Sonda CLI odtworzyła 0/2 po ponowieniu bez logu, przy niezmienionych 4/4 pozostałych skrótów i contentHash 996e9e651892.
+- Następny krok po poprawce: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b493-s25/proba.py po`.
