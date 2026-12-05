@@ -1213,6 +1213,10 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
     w.stats["back_flange_batter"] = ({} if os.environ.get("WORLDGEN_NO_BACK_BATTER")       # debug A/B only
                                      else M.back_flange_batter(w.buf, mask, w.hf))
     log("back-of-sidewalk batters", w.stats["back_flange_batter"])
+    if st["cutting_verge_mask"] is not None:
+        from terrain_mesh import cuttings as CT
+        st["report"]["road_cutting"]["upper_verge_tris"] = CT.separate_upper_verges(
+            w.buf, [p for p in w.buf.parts if p.layer == "road"], w.hf, zc, st["cutting_verge_mask"])
 
     half = w.region["bbox"]["width_m"] / 2
     e0 = w.region["bbox"]["xmin"] - w.origin[0]

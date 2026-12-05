@@ -3166,3 +3166,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sondy GLB wskazały siatkę 1 m w Wiadukcie, trawiaste trójkąty u stopy muru i wiszący fartuch górnego pobocza przy chase. Generator dostał dolną obwiednię pasa, dopasowanie ławy i fartucha oraz odrębne testy. Pierwsza seria testów 92/92.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-slope2-w669-s25/run-world.ps1 -Script regenerate`; pełne eksporty obu kafli pod slotem heavy.
+
+- Krok 3. Sonda co 0,1 m wzdłuż i co 0,2 m w poprzek wykazała w iteracji 1 przeciwległą jezdnię południowych Starosielc z 429/4550 trafieniami High, w tym regularne węzły na poziomie górnego ronda. Dodano drugi obrys przejazdu i przeniesiono wydzielanie górnej trawy po wygenerowaniu fartuchów chodnikowych. Zatrzymano pierwsze uruchomienie eksportu na etapie wstępnym.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-slope2-w669-s25/run-world.ps1 -Script regenerate`.

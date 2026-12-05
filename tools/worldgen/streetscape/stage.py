@@ -301,12 +301,13 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if sites:
         log("construction sites", rep["construction_sites"])
 
-    bank = cutting_lowered = None
+    bank = cutting_verge_mask = None
     if wall_ids:
         original = zc
         bank = CT.plane_sampler(original, hf.x0, hf.y1)
         matched_walls = [(i, line) for i, line in FU.retaining_lines(src, origin)
                          if i in wall_ids and line.length > 1.0]
+        portals = []
         if matched_walls:
             asphalt = [p for p in road_parts if p.mat.startswith("road_")]
             carriage_floor = CF.rasterise_floor(asphalt, hf)
@@ -325,6 +326,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
             for portal in (p for o in cuttings for p in o.get("portals", [])):
                 prefixes = tuple(f"c:w{way}:" for way in portal["lower_osm_ways"])
                 polygon = shapely.Polygon(portal["polygon_en"])
+                portals.append(polygon)
                 zc, changed = CT.grade_portal(
                     zc, hf, polygon, [p for p in asphalt if p.src.startswith(prefixes)],
                     [p for p in road_parts if p.src.startswith(prefixes) and p.mat in ("verge_grass", "shoulder_gravel")],
@@ -337,6 +339,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
             bank_join = shapely.union_all([shapely.Polygon(ring) for o in cuttings for ring in o.get("bank_joins_en", [])])
             bank_stations = CT.join_upper_batters(road_parts, bank_join, ground) if not bank_join.is_empty else 0
         cutting_lowered = zc < original - 0.001
+        cutting_verge_mask = cutting_lowered | PV.rasterize_polys(portals, hf) if portals else cutting_lowered
         rep["road_cutting"] = {"wall_lines": len(matched_walls), "paved_parts": sorted(path_grades),
                                "terrain_nodes_lowered": int(cutting_lowered.sum())}
         if matched_walls:
@@ -638,9 +641,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     hero_tris = {**hero_tris, **HBD.apply(w.buf, heroes, instances, rep, log)}      # depot halls + hero buildings
     if heroes or rep.get("hero_buildings", {}).get("stale"):
         log("hero buildings", {k: [x["id"] for x in v] for k, v in rep["hero_buildings"].items()})
-    if cutting_lowered is not None:
-        rep["road_cutting"]["upper_verge_tris"] = CT.separate_upper_verges(w.buf, road_parts, hf, zc, cutting_lowered)
     return {"zc": zc, "dist": dist, "mask": mask, "rmask": rmask, "col": col, "instances": instances,
             "codes": codes, "boards": boards, "report": rep, "docks": docks, "carriage": carriage, "paved": paved,
             "forest_hlod": hlod, "hero_tris": hero_tris, "barn_cards": barn_cards,
-            "cutting_carriageway": cutting_carriageway}
+            "cutting_carriageway": cutting_carriageway, "cutting_verge_mask": cutting_verge_mask}

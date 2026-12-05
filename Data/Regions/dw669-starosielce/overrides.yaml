@@ -2,7 +2,12 @@ overrides:
   - id: dw669-niepodleglosci-cutting
     kind: road_cutting
     retaining_osm_ways: [863559080, 863559081, 863559082, 863559083, 863559084, 863559085, 863559086, 863559087, 863559088]
-    # WORKING_VALUE: grass bank on the east side of the northern underpass in chase.
+    portals:
+      - id: niepodleglosci-south
+        # WORKING_VALUE: cover both lower carriageways across the upper roundabout.
+        lower_osm_ways: [601364217, 626485641, 318134435]
+        polygon_en: [[-316.95, -170.82], [-299.49, -211.21], [-327.03, -223.11], [-344.49, -182.72]]
+    # WORKING_VALUE: upper grass bank beside the northern underpass in chase.
     bank_joins_en:
       - [[-510, 935], [-496, 935], [-496, 970], [-510, 970]]
     paved_sources:

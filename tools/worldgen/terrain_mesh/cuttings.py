@@ -169,13 +169,15 @@ def join_upper_batters(parts, zone, ground):
 
 def separate_upper_verges(buf, road_parts, hf, z, lowered):
     """Keep elevated verges separate from the lower terrain grid in a cut."""
+    nearby = ndimage.maximum_filter(lowered, size=3)
+    soil = ndimage.minimum_filter(z, size=3)
     count = 0
     for p in road_parts:
         if not p.src.endswith(":vg") or not len(p.T):
             continue
         i = np.clip(np.rint(p.V[:, 0] - hf.x0).astype(int), 0, z.shape[1] - 1)
         j = np.clip(np.rint(hf.y1 - p.V[:, 1]).astype(int), 0, z.shape[0] - 1)
-        elevated = lowered[j, i] & (p.V[:, 2] > z[j, i] + CROSSING_DROP_M)
+        elevated = nearby[j, i] & (p.V[:, 2] > soil[j, i] + CROSSING_DROP_M)
         separate = elevated[p.T].any(axis=1)
         if separate.any():
             buf.add(p.layer, p.mat, p.V, p.UV, p.T[separate], src=p.src + ":upper", UV1=p.UV1, COL=p.COL)
