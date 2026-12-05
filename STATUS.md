@@ -3016,3 +3016,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, ADR 0012, kod, HANDOVER i centralne WYNIKI. B-474 pozostawało otwarte. Sonda przed zmianą dała 4 porażki i 52 zaliczenia, a preflight obu dostępnych etapów zwrócił 0.
 - Następny krok po wdrożeniu kontroli zakresu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 2. Preflight oblicza zakres akcesora względem jego widoku w osadzonym buforze. Regresje 56/56, z zachowaniem B-467 i odczytu metadanych. Etapy 68/68 i 81/81 zwróciły 0 przed i po oraz zachowały SHA-256 planów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
