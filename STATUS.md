@@ -3439,3 +3439,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, opis anti-slop i wyniki rundy 67. Baza audytu `c720ef1f0`, worktree startowo czysty.
 - Następny krok: `rg --files scripts tools/pcperf docs/owner | rg 'build12|stream|evidence|ODBIOR|BUILD-12'`.
+- Krok 2. Porównano audyt reimportu z ADR 0012 i czytnikiem GLB oraz bramkę PC z ADR 0266 i poprzednim B-483. Wybrano dwie próby na oddzielnych plikach. Odrzucono jako powtórkę B-172 i przypadek zgodny z regułą B-251.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r68-s25/proba.py`.
