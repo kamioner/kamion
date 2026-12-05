@@ -2969,3 +2969,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b464-s25 · wznowienie i dowody
 - Test odtwarza też potwierdzony kafel po przerwanym sprzątaniu oraz uszkodzenie SHA-256 po prawdziwym robocopy. Obejrzano dwie plansze diagnostyczne i archiwalną parę High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-b464-s25/pytest-gis.log,artifacts/codex-b464-s25/pytest-audio.log,artifacts/codex-b464-s25/pytest-perf.log -Tail 6`.
+
+## codex-b464-s25 · przekazanie
+- 10 prób publikacji, GIS 77/77, audio 280/280 z 1 ostrzeżeniem, perf 111/111. Raport i 9 plików dowodowych skopiowane i zweryfikowane SHA-256. Unity i stan #12 pozostają UNVERIFIED.
+- Następny krok lidera po publikacji #12: `pwsh -NoProfile -File tests/scripts/test-redo-publish.ps1`; audyt źródła i celu oraz kontrola High/Low według WYNIKI.md.
