@@ -3345,3 +3345,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na dwóch odizolowanych kopiach archiwum suchy plan i wykonanie: 5 → 3 pliki, podlinkowane kadry ocalałe 0/2 → 2/2 z tym samym SHA-256. Sprawdzono cel zdalny i ścieżkę poza artefaktami. Obejrzano obie plansze PNG.
 - Następny krok: zapisać `artifacts/codex-b513-s25/WYNIKI.md` i opublikować `Copy-Item -Path 'artifacts/codex-b513-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b513-s25' -Force`.
+
+- Krok 6. Opublikowano WYNIKI.md z propozycją wiersza B-513, sondą, planszami i logami. Zweryfikowano SHA-256 9 plików i cele 11 odnośników. Odbiór offline zaliczony, świeże kadry #12 pozostają do planowego odbioru. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show 997f86a7b -- scripts/cleanup-artifacts.py`, a po integracji powtórzyć próbę z WYNIKI.md na kopii dowodów High clear i overcast.
