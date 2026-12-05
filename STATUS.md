@@ -3026,3 +3026,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r47-s25 — zakres audytu
 - Przeczytano zasady, raport rundy 46, stan odbioru #12 i kontrakty Gate 3 oraz streamingu. Migawka audytu to `01bd4736d`.
 - Następny krok: `git diff 01bd4736d -- scripts/gate3_evidence.py scripts/stream-report.py` i próby CLI na danych syntetycznych w `artifacts/codex-backlog-r47-s25/`.
+
+- Odtworzono dwie luki. Gate 3 zmienia FAIL na PASS przy niezmienionym liczniku uniesionych rendererów. Streaming zwraca PASS po utracie jednego z dwóch terminowych wpisów ready. Obejrzano cztery PNG.
+- Bramki GIS ze streamingiem: 150 zaliczonych. Gate 3: 101 zaliczonych, 6 pominiętych. Zestawy wykonano osobno ze względu na konflikt modułów `conftest` przy wspólnej kolekcji.
+- Następny krok: `Get-Content artifacts/codex-backlog-r47-s25/proby.json` i zapis listy zleceń oraz kryteriów odbioru w `artifacts/codex-backlog-r47-s25/WYNIKI.md`.
