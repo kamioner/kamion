@@ -3131,3 +3131,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Preflight sprawdza typ i zakres jawnego indeksu przed walidacją osadzonego bufora. Diagnostyka zawiera ścieżkę z identyfikatorem kafla, akcesor, wartość i liczbę widoków. Reimport offline 68/68.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i przygotowanie porównania przed/po.
+
+- Krok 4. Sonda reimportu porównała 9 identycznych wejść na bazie i po zmianie. Fałszywe akceptacje 6 → 0. Dwa GLB z indeksami 0 i 1 mają po 400 B, BIN 36 B i jeden widok. Obejrzano obie plansze oraz archiwalne kadry High clear i overcast.
+- Następny krok: `Get-Content artifacts/codex-b486-s25/pytest-dist-gis.log,artifacts/codex-b486-s25/pytest-perf.log,artifacts/codex-b486-s25/pytest-audio.log -Tail 12`, potem opublikować WYNIKI.md.
