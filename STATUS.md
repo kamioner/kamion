@@ -3271,3 +3271,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77, perf 111/111. Sonda przed/po: dla trzech wadliwych WAV kod 0 → 2 i nowe produkty 2 → 0. Po trzech ponowieniach zachowano oba SHA-256. Obejrzano dwa spektrogramy i archiwalną parę High.
 - Następny krok: opublikować `Copy-Item -Path 'artifacts/codex-b504-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b504-s25' -Recurse -Force` i porównać kopie SHA-256.
+
+- Krok 5. Opublikowano WYNIKI.md z wierszem B-504 i obrazami przed/po. Porównano SHA-256 83 plików i sprawdzono 14 odnośników. Kafle do odświeżenia: 0. Player #12 i świeże kadry High: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b504-s25/WYNIKI.md' -Encoding utf8`, potem pod slotem heavy `pwsh tools/audio/lufs_runs.ps1 -Exe $exe12 -OutDir $out12 -Sets el -Scenarios straight -Tier High` i sprawdzić kopię WAV z wadliwą próbką.
