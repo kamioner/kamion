@@ -2868,3 +2868,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b455-s25
 - Krok 1. Przeczytano reguły, procedurę #12, ADR 0261 i ADR 0234 §9. Sprawdzono HANDOVER, raporty i historię wrappera. B-455 jest otwarte. Wrapper sprawdza jedynie obecność znacznika, producent zapisuje JSON z pełnym `revision`, `library` i `seeds`.
 - Następny krok: `pwsh -NoProfile -File tests/scripts/test-build-12.ps1 -Observe` po przygotowaniu macierzy offline dla obu etapów.
+- Krok 2. Próby obu etapów odtworzyły po 11 delegacji buildu dla wadliwego znacznika. Poprawny znacznik po 1 delegacji. Zapisano stan przed zmianą.
+- Następny krok: wdrożyć walidację, potem `pwsh -NoProfile -File tests/scripts/test-build-12.ps1 -ResultFile artifacts/codex-b455-s25/po.json`.
