@@ -205,6 +205,32 @@ def test_embedded_accessor_range_in_reimport(preflight, tmp_path, capsys, view, 
     assert (tmp_path / CHUNK).read_bytes() == content
 
 
+@pytest.mark.parametrize("stride,view_length", [
+    pytest.param(8, 36, id="overlapping-positions"),
+    pytest.param(12, 36, id="stride-equals-element"),
+    pytest.param(16, 44, id="stride-with-padding"),
+])
+def test_embedded_accessor_stride_in_reimport(preflight, tmp_path, capsys, stride, view_length):
+    views = [{"buffer": 0, "byteLength": view_length, "byteStride": stride, "target": 34962}]
+    accessors = [{"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3}]
+    (tmp_path / CHUNK).write_bytes(
+        glb_with_buffer({"byteLength": view_length}, view_length, bufferViews=views, accessors=accessors)
+    )
+
+    code = preflight()
+    result = capsys.readouterr()
+    if stride == 8:
+        assert code == 1
+        assert not result.out
+        assert CHUNK.as_posix() in result.err
+        assert "accessors[0] / bufferViews[0]" in result.err
+        assert "byteStride=8 B" in result.err
+        assert "rozmiar elementu 12 B" in result.err
+    else:
+        assert code == 0
+        assert not result.err
+
+
 def test_embedded_accessor_is_checked_without_reading_bin(preflight):
     views = [{"buffer": 0, "byteLength": 37}]
     accessors = [{"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3}]

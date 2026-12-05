@@ -3071,3 +3071,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 48, HANDOVER i ADR 0010–0012. B-481 pozostaje otwarte: preflight zwraca 0 dla kroku 8 B i elementu 12 B. Próba B-474 zwraca 1, a etapy 1 i 2 na dostępnych danych zwracają 0.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 2. Dodano trzy przypadki regresji CLI. Przed poprawką 58 zaliczonych, 1 porażka: błędny kod 0 dla kroku 8 B.
+- Następny krok po dodaniu kontroli kroku: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b481-s25/proba.py po`.
