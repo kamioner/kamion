@@ -3042,3 +3042,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 13. Unity PC High Wiadukt 6/6 PNG clear i overcast, oglądnięte porównania. Otwarty przejazd, ciągłe prawe lico na pierwszym planie. W tle pozostały ostre fragmenty siatki pod górną nawierzchnią. Sonda GLB wskazuje s935–972, poza pasem ±1,2 m od osi. W trójkącie E −273 N 121 różnica dwóch węzłów wynosi 6,520 m. Punkty i wierzchołki zapisano w `trace-distant-surfaces.txt`.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-slope-w669-s25/archive-vqa.ps1` po renderach Starosielc.
+
+- Krok 14. Unity PC High ukończyło oba importy i 12/12 ujęć 1920 × 1080. Obejrzano wszystkie porównania clear i overcast. Główne lica i przejazdy poprawione. Zostały dalsze płaty skarpy Wiaduktu i stopnie pod rondem w chase Starosielc. Raport, pomiary, klatki i wybrane oryginalne GLB z pełnych eksportów są w `artifacts/codex-slope-w669-s25` w katalogu dowodów głównego repo. Slot heavy zwolniony, tymczasowe zmiany Unity cofnięte.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 artifacts/codex-slope-w669-s25/trace-distant-surfaces.py` przed dogrywką pasa rozdziału Wiaduktu i pobocza pod rondem Starosielc. Ponowić geometrię obu kafli i VQA pod slotem po korekcie.
