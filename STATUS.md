@@ -3478,3 +3478,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda CLI odtworzyła 3/3 przypadki D83 i 4/4 D3D. Mieszana seria D83 używa 4/4 punktów i może zmienić współczynniki z (2, 3, 4) na (-10, 6, 10). Dwa różne EXE dają na D3D ten sam raport i kod 0 co kontrola.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py tools/pcperf/tests/test_sweep_analyze.py tools/pcperf/tests/test_sweep_resume.py tools/pcperf/tests/test_sweep_contention.py`
+
+- Krok 3. Sprawdzono 866 raportów i 61/61 rund 10–70. Pytest zaliczył 178/178, w tym 77/77 bramek GIS. Obejrzano sześć PNG, w tym cztery archiwalne kadry High clear i overcast. WYNIKI.md z kryteriami B-534 i B-535 oraz dowody skopiowano do centralnego katalogu. Świeże kadry #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `Get-Content -LiteralPath 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r71-s25/WYNIKI.md' -Encoding utf8`
