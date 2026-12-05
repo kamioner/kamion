@@ -23,6 +23,7 @@ PORTAL_EDGE_RISE = 0.30  # WORKING_VALUE: maximum median/shoulder rise above the
 TOE_BLEND_M = 2.0  # WORKING_VALUE: fade into the verge away from the mapped wall face
 TOE_MAX_RISE_M = 1.0  # WORKING_VALUE: exclude upper-level verges from the toe adjustment
 TOE_FILTER_SIGMA_M = 0.8  # WORKING_VALUE: smooth teeth at the scale of the 1 m grid
+BANK_ASPHALT_MARGIN_M = 0.25  # WORKING_VALUE: clearance for the strip between sampled stations
 
 
 def lower_envelope(z):
@@ -142,8 +143,9 @@ def fit_wall_verges(parts, walls, ground):
     return count
 
 
-def join_upper_batters(parts, zone, ground):
-    """Extend elevated verge skirts down to the bank at their existing plan toe."""
+def join_upper_batters(parts, zone, ground, lower_asphalt=None):
+    """Extend elevated verge skirts down to the bank, clear of the lower asphalt."""
+    clearance = lower_asphalt.buffer(BANK_ASPHALT_MARGIN_M) if lower_asphalt is not None else None
     count = 0
     for p in parts:
         if not p.src.endswith(":vg") or p.footprint or not len(p.T) or len(p.V) % 2:
@@ -153,17 +155,32 @@ def join_upper_batters(parts, zone, ground):
         stations = np.flatnonzero((drop > 0.05) & shapely.intersects_xy(zone, *toe[:, :2].T))
         if not len(stations):
             continue
-        feet = toe[stations]
+        feet = toe[stations].copy()
         bank = ground(*feet[:, :2].T)
         gap = feet[:, 2] - bank
         # Fade at the authored limits and avoid changing an ordinary buried skirt.
         inset = shapely.distance(shapely.points(feet[:, :2]), zone.boundary)
         blend = np.clip(inset / PORTAL_FEATHER_M, 0.0, 1.0)
-        move = np.where(gap > CROSSING_DROP_M, blend * (gap + SOFT_UNDER), 0.0)
-        if np.any(move > 0):
+        use = gap > CROSSING_DROP_M
+        if clearance is not None and not clearance.is_empty:
+            for k in np.flatnonzero(use):
+                crown = top[stations[k], :2]
+                ray = LineString([crown, feet[k, :2]])
+                overlap = shapely.get_coordinates(ray.intersection(clearance))
+                if len(overlap):
+                    run = np.linalg.norm(overlap - crown, axis=1).min()
+                    use[k] = run > 0.05
+                    if use[k]:
+                        feet[k, :2] = ray.interpolate(run).coords[0]
+        if use.any():
+            idx = 2 * stations[use] + 1
             p.V = p.V.copy()
-            p.V[2 * stations + 1, 2] -= move
-            count += int(np.count_nonzero(move))
+            p.UV = p.UV.copy()
+            p.V[idx, :2] = feet[use, :2]
+            bottom = ground(*p.V[idx, :2].T) - SOFT_UNDER
+            p.V[idx, 2] -= blend[use] * np.maximum(p.V[idx, 2] - bottom, 0.0)
+            p.UV[idx] = p.V[idx, :2]
+            count += len(idx)
     return count
 
 

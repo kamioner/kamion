@@ -3172,3 +3172,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powiązanie podłogi z OSM korzysta z listy krawędzi łańcucha, także gdy jego identyfikator pochodzi od innej krawędzi. Wykonano przedeksportową sondę GLB z pełnym pokryciem obu jezdni.
 - Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/regenerate-dw669-wiadukt.log -Tail 10`; zaczekać na oba eksporty i sprawdzić `clearance-after-*.txt`.
+
+- Krok 5. Sonda GLB północnych Starosielc wykazała, że rzut wiszącego fartucha sięga miejscami nad sam skraj dolnego asfaltu. Przy przedłużaniu do skarpy stopa cofa się przed obrys asfaltu z zapasem. Zmiana dotyczy tylko obrysu północnych Starosielc.
+- Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/regenerate-dw669-wiadukt.log -Tail 10`; pod koniec obu eksportów powtórzyć test skrajni i wejść do VQA.

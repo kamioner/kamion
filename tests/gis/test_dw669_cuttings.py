@@ -147,6 +147,11 @@ def test_upper_batter_reaches_the_bank_without_lowering_its_crown():
     assert cuttings.join_upper_batters(buf.parts, box(-5, 0, 6, 14), ground) == 2
     np.testing.assert_allclose(buf.parts[0].V[:, 2], [129.5, 123.96, 129.5, 123.96])
     np.testing.assert_array_equal(buf.parts[0].V[:, :2], xy)
+    buf.add("road", "verge_grass", np.column_stack([xy, [129.5, 129., 129.5, 129.]]),
+             xy, [[0, 1, 2], [2, 1, 3]], src="test:roadside:vg")
+    asphalt = box(0.75, 4, 3, 10)
+    assert cuttings.join_upper_batters(buf.parts, box(-5, 0, 6, 14), ground, asphalt) == 2
+    np.testing.assert_allclose(buf.parts[1].V[1::2, 0], 0.75 - cuttings.BANK_ASPHALT_MARGIN_M)
 
 
 def test_upper_verge_cannot_raise_a_grid_vertex_of_the_lower_cut():

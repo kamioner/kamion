@@ -168,6 +168,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     wall_ids = {int(i) for o in cuttings for i in o.get("retaining_osm_ways", [])}
     path_ids = {i for o in cuttings for i in o.get("paved_sources", [])}
     lower_roads = []
+    lower_edges = set()
     if wall_ids:
         # A lower road tagged layer=-1 can continue through an open
         # overpass outside the mapped wall runs. Cut-and-cover tunnels
@@ -175,8 +176,9 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
         from roads import tunnels as TN
         tunnels = TN.tunnel_edge_ids(graph)
         widths = {s.edge_id: s.width for s in w.net.sec_list if s.layer < 0 and not s.bridge}
+        lower_edges = widths.keys() - tunnels
         lower_roads = [shapely.LineString(np.asarray(e["geometry"]) - origin).buffer(widths[e["id"]] / 2 + 2.0)
-                       for e in graph["edges"] if e["id"] in widths and e["id"] not in tunnels]
+                       for e in graph["edges"] if e["id"] in lower_edges]
     lower_zone = shapely.union_all(lower_roads)
     cutting_bridges = [it for it in cyc_items if it.get("bridge") and it["line"].intersects(lower_zone)]
     bridge_ids = {it["id"] for it in cutting_bridges}
@@ -340,7 +342,12 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
             toe_vertices = CT.fit_wall_verges(
                 w.buf.parts, shapely.union_all([line for _, line in matched_walls]), ground)
             bank_join = shapely.union_all([shapely.Polygon(ring) for o in cuttings for ring in o.get("bank_joins_en", [])])
-            bank_stations = CT.join_upper_batters(road_parts, bank_join, ground) if not bank_join.is_empty else 0
+            bank_stations = 0
+            if not bank_join.is_empty:
+                lower_chains = {c.id for c in w.net.chains if any(e in lower_edges for e, _ in c.edges)}
+                lower_asphalt = PV.road_footprint_polygon(
+                    [p for p in asphalt if p.src in lower_chains], bounds=bank_join.bounds)
+                bank_stations = CT.join_upper_batters(road_parts, bank_join, ground, lower_asphalt)
         cutting_lowered = zc < original - 0.001
         cutting_verge_mask = cutting_lowered | PV.rasterize_polys(portals, hf) if portals else cutting_lowered
         rep["road_cutting"] = {"wall_lines": len(matched_walls), "paved_parts": sorted(path_grades),

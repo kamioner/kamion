@@ -183,8 +183,9 @@ Maksymalny wznios 0,30 m oraz wygaszenie na 4 m są wartościami WORKING_VALUE.
 Przy mapowanych murach korekta wygładza wysokie węzły ławy i opuszcza
 wystające fragmenty dolnych trawiastych poboczy wraz z ich kolizją.
 W Starosielcach obrys `bank_joins_en` wydłuża fartuch górnego pobocza
-w pionie do skarpy, używając dotychczasowego rzutu stopy i zachowując
-rzędną korony. Zakres w obrysie oraz progi dopasowania są WORKING_VALUE.
+do skarpy, zachowując rzędną korony. Jeśli stopa zachodzi na asfalt dolny,
+cofa się do jego obrysu powiększonego o 0,25 m jako zapas
+na przebieg wstęgi między stacjami. Zasięg i progi dopasowania są WORKING_VALUE.
 Górne obrzeża są wydzielane po wygenerowaniu fartuchów chodnikowych.
 W obrysie przejazdu status obrzeża wynika z różnicy do dolnej siatki
 również tam, gdzie jej rzędna pozostawała już na dolnym poziomie.
