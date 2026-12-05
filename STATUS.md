@@ -3166,3 +3166,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tests/scripts tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - Krok 3. Pytest 870/870 (209,72 s), wszystkie cztery testy budżetowe GIS zielone. Obejrzano PNG prób i archiwalną parę High clear/overcast. Raport i dowody opublikowano do centralnego artifacts/codex-backlog-r52-s25. Kafle do odświeżenia: 0. Świeży odbiór #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r52-s25/WYNIKI.md'
+
+## codex-b492-s25
+
+- Krok 1. Przeczytano reguły, anti-slop, ADR 0012 i raport rundy 52. HANDOVER i raporty potwierdzają B-489 dla Low. Na bazie `3ca84423b` preflight nadal sprawdza tylko `chunk_0_0.glb` dla High, podczas gdy importer czyta `chunks[].file`.
+- Następny krok: `Get-Content tests/dist/test_build12_reimport_b317.py -TotalCount 140`; rozszerzyć walidację manifestu na High i sprawdzić regresje offline.
