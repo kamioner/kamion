@@ -138,3 +138,10 @@ występuje tylko tam, gdzie mieści się pod tym samym ograniczeniem. W ciasnym
 przekroju odsłonięte pionowe lico należy do muru, a grunt na dojściu do niego
 ma ciągły profil. Obecne użycia trybu obejmują wyłącznie
 `dw669-starosielce` i `dw669-wiadukt`.
+
+Końce odcinków OSM z tagiem pomostu służą też do stawiania zastępczych
+pełnoszerokich przyczółków. Przekrój GLB wykazał, że część tych brył
+przecina dolną jezdnię. W trybie wykopu pomijamy bryłę, jeżeli najniższy
+asfalt w jej rzucie jest ponad 2 m poniżej góry przyczółka (WORKING_VALUE)
+i spód bryły znajduje się w skrajni drogowej. Raport generatora zapisuje
+stacje odrzuconych przyczółków.

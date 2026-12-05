@@ -1211,13 +1211,17 @@ def build_median_fills(buf, net):
     return out
 
 
-def box(buf, layer, mat, center_xy, along, half_l, half_w, z0, z1, src):
-    """Vertical box: footprint rectangle (along = unit vector), from z0 up to z1."""
+def box_corners(center_xy, along, half_l, half_w):
     a = np.asarray(along, float)
     n = np.array([-a[1], a[0]])
     c = np.asarray(center_xy, float)
-    corners = [c - a * half_l - n * half_w, c + a * half_l - n * half_w, c + a * half_l + n * half_w,
-               c - a * half_l + n * half_w]
+    return np.array([c - a * half_l - n * half_w, c + a * half_l - n * half_w,
+                     c + a * half_l + n * half_w, c - a * half_l + n * half_w])
+
+
+def box(buf, layer, mat, center_xy, along, half_l, half_w, z0, z1, src):
+    """Vertical box: footprint rectangle (along = unit vector), from z0 up to z1."""
+    corners = box_corners(center_xy, along, half_l, half_w)
     V, T = [], []
     for i in range(4):
         p, q = corners[i], corners[(i + 1) % 4]
@@ -1231,7 +1235,7 @@ def box(buf, layer, mat, center_xy, along, half_l, half_w, z0, z1, src):
     buf.add(layer, mat, V, np.column_stack([V[:, 0] + V[:, 2], V[:, 1] + V[:, 2]]), np.array(T), src=src)
 
 
-def build_bridge_supports(buf, c, hf, ground_footprint, report, *, skip_run=None):
+def build_bridge_supports(buf, c, hf, ground_footprint, report, *, skip_run=None, carriageway_floor=None):
     """Abutments at both ends of each bridge run and piers every <= BRIDGE_PIER_SPACING (low confidence)."""
     if not c.bridge.any() or c.meta.get("absorbed"):
         return
@@ -1250,12 +1254,21 @@ def build_bridge_supports(buf, c, hf, ground_footprint, report, *, skip_run=None
         hwmax = float(c.hw[run].max())
         width = 2 * (hwmax + S.KERB_TOP_W + bridge_cap_w(c))
         style = bridge_style(c)
+        blocked_abutments = []
         for s_end in (sa, sb):
             p = c.line.point(s_end)
             t, _ = c.line.frame(s_end)
             zt = float(c.zc(s_end)) - S.BRIDGE_DECK_THICKNESS
             zg = float(hf.sample(p[0], p[1]))
-            box(buf, "bridge", "bridge_concrete", p, t, 0.6, width / 2, min(zg, zt) - 1.0, zt, c.id + ":abutment")
+            bottom = min(zg, zt) - 1.0
+            if carriageway_floor is not None:
+                # OSM span ends need not be abutment locations. A full-width
+                # proxy at a span end can close a cut under the viaduct.
+                floor = carriageway_floor(box_corners(p, t, 0.6, width / 2))
+                if floor + 2.0 < zt and bottom < floor + S.BRIDGE_CLEARANCE:   # 2 m: distinct level, WORKING_VALUE
+                    blocked_abutments.append(round(float(s_end), 2))
+                    continue
+            box(buf, "bridge", "bridge_concrete", p, t, 0.6, width / 2, bottom, zt, c.id + ":abutment")
         span = sb - sa
         npier = int(math.floor(span / S.BRIDGE_PIER_SPACING))
         placed = 0
@@ -1277,6 +1290,8 @@ def build_bridge_supports(buf, c, hf, ground_footprint, report, *, skip_run=None
                 break
         report.append({"chain": c.id, "span_m": round(span, 1), "piers": placed, "confidence": "low",
                        "note": "deck height interpolated between abutments; piers placed by rule (no data)"})
+        if blocked_abutments:
+            report[-1]["abutments_skipped_over_cut_m"] = blocked_abutments
 
 
 # ---------------------------------------------------------------------------------------------

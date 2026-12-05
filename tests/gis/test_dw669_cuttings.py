@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import numpy as np
 from shapely.geometry import Polygon
 
-from roads import pipeline, standards
+from roads import meshing, pipeline, standards
 from roads.meshing import MeshBuf
 from streetscape import furniture, materials, paved
 from terrain_mesh import chunks, conform, cuttings
@@ -125,3 +125,22 @@ def test_cutting_wall_supports_upper_lane_from_below_without_rail_in_lane():
         assert np.min(part.V[:, 2]) >= 119.6
         assert np.max(part.V[:, 2]) > 125.5
         assert np.all(part.V[:, 2] <= 126.0 + 0.1 * part.V[:, 0] - furniture.LANE_FLOOR_M + 1e-8)
+
+
+def test_bridge_span_end_over_cut_does_not_emit_full_width_abutment():
+    buf = MeshBuf()
+    xy = np.array([[-1., -8.], [1., -8.], [1., 8.], [-1., 8.]])
+    buf.add("road", "road_asphalt", np.column_stack([xy, np.full(4, 121.)]),
+            xy, np.array([[0, 1, 2], [0, 2, 3]]))
+    line = SimpleNamespace(s=np.array([0., 8.]), point=lambda s: np.array([s, 0.]),
+                           frame=lambda s: (np.array([1., 0.]), np.array([0., 1.])))
+    chain = SimpleNamespace(id="test:span", line=line, hw=np.array([3., 3.]), zc=lambda s: 127.,
+                            bridge=np.array([True, True]), edges=[], meta={})
+    hf = SimpleNamespace(sample=lambda e, n: 121.)
+    report = []
+    floor = furniture.SurfaceTop(buf.parts).min_over
+    meshing.build_bridge_supports(buf, chain, hf, None, report, carriageway_floor=floor)
+    abutments = [p for p in buf.parts if p.src.endswith(":abutment")]
+    assert len(abutments) == 1
+    assert abutments[0].V[:, 0].min() > 7.
+    assert report[0]["abutments_skipped_over_cut_m"] == [0.]

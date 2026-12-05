@@ -3016,3 +3016,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Końcowy pytest 122/122, w tym cztery bramki budżetowe, testy tuneli i pięć testów DW669. Skan bazowych GLB High co 0,1 m wykrył 144/350 i 209/820 próbek nad asfaltem o ponad 0,15 m. Maksima 6,328 m i 6,113 m. Sonda Starosielc potwierdziła płytę `j:n3245093845` nad dolnym asfaltem.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 artifacts/codex-slope-w669-s25/clearance.py after` po wyjściu regeneracji. Następnie VQA High clear i overcast.
+
+- Krok 5. Przekroje trójkątów GLB 2,5 m nad jezdnią wykazały dodatkowo 10 lic betonowych w obrębie 1,2 m od osi pasa Wiaduktu i 5 w Starosielcach. To zastępcze przyczółki z końców odcinków OSM. Dla wykopów pomijamy przyczółek tylko wtedy, gdy pod jego obrysem leży niższa jezdnia i bryła wejdzie w skrajnię. Test DW669/tunele 15/15.
+- Następny krok: `pwsh -File artifacts/codex-slope-w669-s25/regenerate.ps1` z poprawką przyczółków i ponowny skan przekroju.

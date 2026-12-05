@@ -599,4 +599,5 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
         log("hero buildings", {k: [x["id"] for x in v] for k, v in rep["hero_buildings"].items()})
     return {"zc": zc, "dist": dist, "mask": mask, "rmask": rmask, "col": col, "instances": instances,
             "codes": codes, "boards": boards, "report": rep, "docks": docks, "carriage": carriage, "paved": paved,
-            "forest_hlod": hlod, "hero_tris": hero_tris, "barn_cards": barn_cards}
+            "forest_hlod": hlod, "hero_tris": hero_tris, "barn_cards": barn_cards,
+            "cutting_carriageway": cutting_carriageway}
