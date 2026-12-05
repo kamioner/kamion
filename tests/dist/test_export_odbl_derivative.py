@@ -98,7 +98,13 @@ def test_export_preserves_valid_graph_bytes(assets, tmp_path, version):
             assert "u16 version (1, 2 or 3)" in guide
             assert "v2/v3: u16 maxweight" in guide
             lane_offset = guide.index("v2/v3: u32 lane block count")
-            assert guide.index("v3 only: u32 via-way restriction count", lane_offset) > lane_offset
+            via_offset = guide.index("v3 only: u32 via-way restriction count")
+            assert lane_offset < via_offset
+            via_layout = guide[via_offset:guide.index("Node flags", via_offset)]
+            assert "u8 kind (0 no_*, 1 only_*), u16 directed edge count" in via_layout
+            assert "u32 directed edge indexes" in via_layout
+            assert "At least 3 edges" in via_layout
+            assert "2 × edge index + reverse direction bit" in via_layout
             assert struct.unpack_from("<IBH3I", exported, len(exported) - 19) == (
                 1, 1, 3, 1554, 1558, 652,
             )

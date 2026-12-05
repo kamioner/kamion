@@ -3478,3 +3478,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba regresji na bazie: 2/2 dla v1–v2, 0/1 dla v3 z powodu brakującej wersji w FORMAT.txt.
 - Następny krok po zmianie eksportera: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_export_odbl_derivative.py`.
+
+- Krok 3. Opis rozszerzono o sekcję via-way v3. Sonda potwierdziła 3/3 zgodności manifestu i bajtów oraz zmianę wyłącznie FORMAT.txt w 3 ZIP-ach. W próbie odbioru poprzednia suma ZIP dała kod 3, aktualna 0.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_export_odbl_derivative.py tests/dist/test_package_windows.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
