@@ -3170,3 +3170,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b494-s25
 - Krok 1. Przeczytano zasady, raport rundy 52 i kontekst ADR 0010/0065. Kod nadal kończy `sheets` sukcesem przy zerze klatek. B-425 i B-385 obejmują inne regresje. Baza `3ca84423b`.
 - Następny krok: `git diff -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py`
+- Krok 2. Dodano regresję dla braku katalogu, pustego wejścia, nietrafionego prefiksu i samych masek. Na bazie 4 błędy B-494 i 6 zaliczonych testów.
+- Następny krok: `git diff -- scripts/map-audit-sheets.py`

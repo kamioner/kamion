@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import runpy
@@ -48,6 +49,49 @@ def test_sheets_refresh_same_camera_from_current_render(tmp_path, monkeypatch):
     os.utime(overcast_frame, ns=(original.st_atime_ns, original.st_mtime_ns))
     assert render(overcast, shared) == clear_products
     assert render(overcast, shared) == clear_products
+
+
+@pytest.mark.parametrize("input_kind", ["missing", "empty", "unmatched", "mask-only"])
+def test_sheets_reports_no_matching_frames_without_touching_outputs(
+    input_kind, tmp_path, monkeypatch, capsys
+):
+    render_dir = tmp_path / "input frames"
+    prefix = "au_f_"
+    if input_kind != "missing":
+        render_dir.mkdir()
+    if input_kind in ("unmatched", "mask-only"):
+        name = "other.png" if input_kind == "unmatched" else f"{prefix}probe_mask.png"
+        Image.new("RGB", (320, 160)).save(render_dir / name)
+
+    main = runpy.run_path(str(SCRIPT))["main"]
+    monkeypatch.setattr(
+        sys, "argv", [str(SCRIPT), "sheets", "--render-dir", str(render_dir), "--prefix", prefix]
+    )
+
+    def run_and_check_error(audit):
+        monkeypatch.setitem(main.__globals__, "AUD", audit)
+        assert main() == 1
+        captured = capsys.readouterr()
+        assert captured.out == ""
+        assert "no new sheets" in captured.err
+        assert str(render_dir) in captured.err
+        assert prefix in captured.err
+
+    fresh = tmp_path / "fresh"
+    run_and_check_error(fresh)
+    assert not fresh.exists()
+
+    used = tmp_path / "used"
+    for product in (used / "sheets/sheet_probe__probe.jpg", used / "renders_960/probe.jpg"):
+        product.parent.mkdir(parents=True)
+        Image.new("RGB", (320, 160)).save(product)
+
+    def hashes():
+        return {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in used.rglob("*.jpg")}
+
+    before = hashes()
+    run_and_check_error(used)
+    assert hashes() == before
 
 
 @pytest.fixture
