@@ -3367,3 +3367,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda potwierdziła 6 fałszywie poprawnych wyników audytu scen na dwóch etapach oraz kod 0 dla nieczytelnego PNG i dla pustego drugiego katalogu klatek. Zapisano 14 prób i inwentarz rund 10–62.
 - Następny krok: wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tests/dist/test_build12_region_scenes.py`.
+
+- Krok 3. Zaliczone 155 testów przez wgpy.cmd, w tym cztery bramki budżetowe GIS. Obejrzano cztery PNG. Opublikowano WYNIKI.md z B-519 i B-520 oraz TOP-20. Sprawdzono 21 kopii SHA-256 i 25 odnośników. Odbiór świeżych kadrów i playera #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: potwierdzić ID, zlecić oba wiersze osobno i odtworzyć bazę przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r63-s25/proba.py`.
