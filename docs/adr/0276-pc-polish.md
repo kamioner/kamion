@@ -54,6 +54,8 @@ odróżnia dwóch buildów; (c) skróty `Kamion-knyszyn.cmd` / `Kamion-knyszyn-w
    B-312: przed publikacją pakowacz porównuje SHA-256 i długość bajtów wpisanych do tymczasowego ZIP-a z planem
    dla `Kamion_Data/` oraz istniejącego `build-id.json`. Jeśli plan i zapis się rozchodzą, pakowacz zwraca kod 2
    i zachowuje dotychczasowe produkty. Ta kontrola używa sum liczonych przy zapisie wpisów.
+   B-491: ta sama kontrola porównuje SHA-256 i długość `UnityPlayer.dll` z planem przed publikacją.
+   Pole `contentHash` nadal pochodzi wyłącznie z manifestu `Kamion_Data/`.
    Rejestrator pomiarów PC i kroki Measure/Summary buildu #11 sprawdzają pełny hash manifestu
    i jego skrót przy pomocy `postbuild-windows.py --check`, zanim użyją tożsamości playera.
    B-321: `--check` porównuje także całkowite `contentFiles` i `contentBytes` z ponownym inwentarzem

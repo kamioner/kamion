@@ -3152,3 +3152,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba na bazie potwierdziła podmianę jednego bajtu przy 9 B. Świeży cel dostał trzy produkty, a ponowienie zmieniło SHA-256 wszystkich trzech. Oba przebiegi zwróciły 0.
 - Następny krok: `rg -n 'UNITY_PLAYER_DLL|expected_files' scripts/package-windows.py`; uzupełnić plan i użyć istniejącego porównania w ZIP-ie.
+
+- Krok 3. Plan zapamiętuje SHA-256 i długość UnityPlayer.dll. Wpis ZIP przechodzi istniejącą kontrolę zgodności z planem. Dodano regresję dla świeżej publikacji, ponowienia i nowego planu oraz uzupełniono ADR 0276.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

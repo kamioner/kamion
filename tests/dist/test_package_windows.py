@@ -572,6 +572,39 @@ def test_unity_player_emptied_after_planning_prevents_publication(tmp_path):
     assert not list(out.iterdir())
 
 
+def test_b491_rejects_same_size_unity_player_change_after_planning(tmp_path, monkeypatch, capsys):
+    build = make_build(tmp_path)
+    dll = build / "UnityPlayer.dll"
+    original = dll.read_bytes()
+    replacement = original[:-1] + bytes([original[-1] ^ 1])
+    out = tmp_path / "dist"
+    fresh = tmp_path / "fresh"
+    assert pw.main([str(build), "--out-dir", str(out)]) == 0
+    published = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir()}
+    assert len(published) == 3
+    capsys.readouterr()
+
+    write_package = pw.write_package
+
+    def replace_dll_then_write(plan, *args):
+        dll.write_bytes(replacement)
+        return write_package(plan, *args)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(pw, "write_package", replace_dll_then_write)
+        for target in (fresh, out):
+            dll.write_bytes(original)
+            assert pw.main([str(build), "--out-dir", str(target)]) == 2
+            assert "UnityPlayer.dll: content or size changed after package planning" in capsys.readouterr().err
+
+    assert not list(fresh.iterdir())
+    assert {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir()} == published
+    assert pw.main([str(build), "--out-dir", str(fresh)]) == 0
+    assert {p.name for p in fresh.iterdir()} == published.keys()
+    with zipfile.ZipFile(fresh / f"{zname(build)}.zip") as archive:
+        assert archive.read(f"{zname(build)}/UnityPlayer.dll") == replacement
+
+
 def test_bad_sha_rejected(tmp_path):
     b = make_build(tmp_path, name="player", build_json={})
     with pytest.raises(pw.PackageError):
