@@ -3342,3 +3342,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Po poprawce: 82 zaliczone w pięciu plikach pytest (sprzątanie i cztery zestawy GIS), 111 w perf, 286 w audio. Audio zgłosiło jedno ostrzeżenie SciPy o długości okna.
 - Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b513-s25/proba.py` i obejrzeć plansze z archiwalnymi kadrami High.
+
+- Krok 5. Na dwóch odizolowanych kopiach archiwum suchy plan i wykonanie: 5 → 3 pliki, podlinkowane kadry ocalałe 0/2 → 2/2 z tym samym SHA-256. Sprawdzono cel zdalny i ścieżkę poza artefaktami. Obejrzano obie plansze PNG.
+- Następny krok: zapisać `artifacts/codex-b513-s25/WYNIKI.md` i opublikować `Copy-Item -Path 'artifacts/codex-b513-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b513-s25' -Force`.
