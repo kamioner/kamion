@@ -71,10 +71,13 @@ spinane przez punkty wejścia).
 7. **Streaming opt-in** do czasu pomiaru: launch argument `stream=1` (Windows `-stream 1`, Android `adb … -e stream 1`).
    Kryterium włączenia domyślnego na danej platformie/tierze (lider, z logów):
    przejazd korytarza C → Knyszyn autopilotem 90 km/h: **0 resetów safety net**, **0 kafli gotowych za późno**
-   (`[STREAM] ready …, vehicle 0 m from the tile` = pojazd już w kaflu; `scripts/stream-report.py --gate`), klatki: PC ≤ **12 klatek > 33,3 ms** na przejazd przy celu 60 fps (analogia D69
+   (`[STREAM] ready …, vehicle 0 m from the tile` = pojazd już w kaflu), klatki: PC ≤ **12 klatek > 33,3 ms** na przejazd przy celu 60 fps (analogia D69
    dla A16: ≤ 12 klatek > 40 ms) — WORKING_VALUE; pamięć: szczyt working set ≤ cel z pkt 6 (PC), PSS ≤ 1000 MB (A16 Low).
-   B-336: `--gate` wymaga logu z jednego przejazdu i co najmniej jednego wpisu `[STREAM] ready` z `vehicle > 0 m`.
-   Samo `[STREAM] on` bez `ready` daje kod 1. Bez `--gate` skrypt wypisuje ocenę diagnostyczną i kończy kodem 0.
+   Obie bramki w `scripts/stream-report.py` wymagają spójnego logu i co najmniej jednego wpisu
+   `[STREAM] ready` z `vehicle > 0 m` (B-336). Samo `[STREAM] on` bez `ready` daje kod 1.
+   Pełny odbiór Windows (B-452) używa `--full-gate` z `--frames` i `--memory` z tego samego przejazdu oraz
+   `--memory-limit-mb` dla badanej klasy PC. `--gate` ocenia log i dostarczoną telemetrię w trybie częściowym.
+   Bez obu przełączników skrypt wypisuje ocenę diagnostyczną i po odczycie wejść kończy kodem 0.
 8. **Odrodzenie nigdy nad pustką** (recenzja #114 P1-2) — warunek tylko po stronie streamera, bez zmian spawn/route_start:
    `StreamingPolicy` ma **kafel przypięty**, którego nie wyładowuje ani nie eksmituje (pamięć liczy się do budżetu). Streamer
    przypina kafel, w którym leży punkt, do którego safety net może dziś przywrócić zestaw: najnowsza bezpieczna poza starsza
@@ -118,7 +121,7 @@ pwsh scripts/build-windows.ps1 -Regions 'd67' -Slot
 pwsh scripts/build-windows.ps1 -SkipBuild -Run -Tier High -Scene bialystok-industrial-c -Autopilot route -Speed 90 -Fps 60 -RunSeconds 1500 -ShotSeconds 60 -ExtraPlayerArgs '-stream','1'
 # w drugim oknie pwsh, w trakcie przejazdu (próbki pamięci procesu co 1 s):
 $o='artifacts/win/mem.csv'; 't_s,working_set_mb,private_mb' | Set-Content $o; $t0=Get-Date; while ($p = Get-Process Kamion -ErrorAction SilentlyContinue) { '{0:F0},{1:F1},{2:F1}' -f ((Get-Date)-$t0).TotalSeconds,($p.WorkingSet64/1MB),($p.PrivateMemorySize64/1MB) | Add-Content $o; Start-Sleep 1 }
-uv run python scripts/stream-report.py --log artifacts/logs/win-run-<ts>.log --frames "$env:USERPROFILE/AppData/LocalLow/woogitsugames/Kamion/diag/frametimes.csv" --memory artifacts/win/mem.csv --threshold-ms 33.3 --memory-limit-mb 6144 --gate
+uv run python scripts/stream-report.py --log artifacts/logs/win-run-<ts>.log --frames "$env:USERPROFILE/AppData/LocalLow/woogitsugames/Kamion/diag/frametimes.csv" --memory artifacts/win/mem.csv --threshold-ms 33.3 --memory-limit-mb 6144 --full-gate
 # paczki PC (dodatek): pwsh scripts/build-region-packs.ps1 -Target Win64 -Regions dk65-06,dk65-07 -Tiers Both -InstallLocal
 # A16 Low:
 pwsh scripts/build-android.ps1 -Regions 'bialystok-industrial-c,bialystok-maczka,bialystok-kleeberga' -Install -Serial RFGL34SJYDZ
@@ -199,7 +202,7 @@ pwsh scripts/import-region.ps1 -Region dk65-03 ; pwsh scripts/import-region.ps1 
 pwsh scripts/test.ps1 -Platform PlayMode -Filter 'Game.Tests.WorldStreamingPlayModeTests'                      # scenariusz dk65-03 → 04
 pwsh scripts/build-windows.ps1 -Regions 'd67' -Slot
 pwsh scripts/build-windows.ps1 -SkipBuild -Run -Tier High -Scene bialystok-industrial-c -Autopilot route -Speed 90 -Fps 60 -RunSeconds 1500 -ShotSeconds 60 -ExtraPlayerArgs '-stream','1'
-uv run python scripts/stream-report.py --log artifacts/logs/win-run-<ts>.log --frames "$env:USERPROFILE/AppData/LocalLow/woogitsugames/Kamion/diag/frametimes.csv" --memory artifacts/win/mem.csv --threshold-ms 33.3 --memory-limit-mb 6144 --gate
+uv run python scripts/stream-report.py --log artifacts/logs/win-run-<ts>.log --frames "$env:USERPROFILE/AppData/LocalLow/woogitsugames/Kamion/diag/frametimes.csv" --memory artifacts/win/mem.csv --threshold-ms 33.3 --memory-limit-mb 6144 --full-gate
 # A16 (opcjonalnie, drugi pomiar):
 pwsh scripts/build-android.ps1 -Regions 'bialystok-industrial-c,bialystok-maczka,bialystok-kleeberga' -Install -Serial RFGL34SJYDZ
 pwsh scripts/device-metrics.ps1 -Serial RFGL34SJYDZ -Launch -DurationSeconds 180 -Tier Low -Scene WorldC -Autopilot route -Speed 50 -Extra 'stream=1'

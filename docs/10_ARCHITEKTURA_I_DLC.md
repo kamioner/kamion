@@ -91,7 +91,7 @@ flowchart LR
 - **Dziś opt-in:** launch argument `stream=1` (Windows `-stream 1`). Bez niego gra działa jak w §3.2 (region z menu, szwy
   zamknięte).
 - **Domyślny — po kryterium** [DECYZJA, ADR 0273 pkt 7; przełącza lider z logów]: przejazd C → Knyszyn autopilotem 90 km/h
-  w playerze Windows: 0 resetów safety net, 0 kafli gotowych za późno (`scripts/stream-report.py --gate`), ≤ 12 klatek
+  w playerze Windows (`scripts/stream-report.py --full-gate`): 0 resetów safety net, 0 kafli gotowych za późno, ≤ 12 klatek
   > 33,3 ms przy celu 60 fps, szczyt working set ≤ 4 GB (Low) / ≤ 6 GB (High) — progi WORKING_VALUE. Stan 16.11:
   **niezmierzone**. Do czasu pomiaru streaming nie jest domyślny na żadnej platformie.
 - Regiony spinają się przez **portale grafu kafli** (`tile_graph.json`, wspólna krawędź + wyjście trasy A ≡ wejście B,
