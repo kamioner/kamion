@@ -3108,3 +3108,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 280/280 z jednym ostrzeżeniem SciPy. Raport i dowody skopiowano do centralnego katalogu (pliki: 76) i sprawdzono SHA-256 oraz odnośniki. Kafle do odświeżenia: 0. Pomiar playera #12 i świeże kadry pozostają do odbioru lidera.
 - Następny krok lidera po publikacji #12: Get-Content artifacts/codex-b483-s25/WYNIKI.md, następnie integracja gałęzi i próba dwóch kopii telemetrii według raportu.
+
+## codex-backlog-r50-s25
+
+- Krok 1. Sprawdzono gałąź i zasady, raport rundy 49 oraz wpisy HANDOVER o B-480–B-485. Bazą audytu jest `80c1fbc53`. Utworzono lokalny inwentarz raportów do deduplikacji.
+- Następny krok: `rg -n 'def |class ' tools/pcperf/boot_memory.py tools/pcperf/pacing_attribution.py scripts/build12-scope.py scripts/postbuild-windows.py` i sprawdzenie kontraktów offline na kopiach wejść.
