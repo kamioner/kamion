@@ -3094,3 +3094,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano i sprawdzono SHA-256 13 plików planu i dowodów. Obejrzano trzy archiwalne plansze High clear/overcast przed i po. Brakuje około 23,6 GiB na E: według historycznego rozmiaru kopii jednego toru.
 - Następny krok dla lidera po scaleniu DW669 i sprawdzeniu miejsca: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Plan -Base (git rev-parse main) -Queue artifacts/codex-build12-delta2-s25/queue.csv -RunId build12-delta2 -Lanes 1`.
+
+## codex-b483-s25
+
+- Krok 1. Sprawdzono zasady, ADR 0266, HANDOVER i raporty. Na bazie `f154e5218` CLI odtworzył B-483: 7600 MB daje kod 1, zamiana na −1 MB daje 0, pełne 1200 MB daje 0, a 89/90 wierszy daje 2. Kopie wejść i wyniki zapisano w `artifacts/codex-b483-s25`.
+- Następny krok: `rg -n 'process =|_num|test_cli_checks_process_sample_count' tools/pcperf` i walidacja `private_mb` z testem CLI.
