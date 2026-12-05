@@ -3404,3 +3404,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano sprawdzenie katalogu przed tworzeniem katalogu wyjściowego i manifestu; źródło wymagane trafia do Robocopy także po zniknięciu między walidacją a kopiowaniem. Próba PowerShell 10/10, w tym oba ponowienia z identycznym ZIP-em i manifestem.
 - Następny krok: uruchomić GIS, perf i audio offline przez `wgpy.cmd` oraz `test-audio.ps1`.
+
+- Krok 4. Przeszły testy GIS 77/77, perf 111/111 oraz audio 286/286. Audio zgłosiło jedno ostrzeżenie SciPy o długości próbki.
+- Następny krok: wygenerować i obejrzeć plansze `przed.png` i `po.png`, dołączyć archiwalne High clear/overcast do WYNIKI.md.
