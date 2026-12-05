@@ -2847,3 +2847,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sprawdzono HANDOVER, raport rundy 35, raport B-356, ADR 0022 i 0351 oraz historię skryptu. B-356 rozdziela sąsiednie przewody. Na bazie `d5545df92` skrypt nadal odejmuje luminancje bez walidacji wymiarów.
 - Następny krok po dodaniu prób CLI: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py`.
+
+- Regresja CLI na bazowej implementacji: 15 PASS i 3 FAIL. Pasek 96 × 1 kończy serię kodem 0, a dwa pełne rozmiary niedopasowane do trójki przerywają ją wyjątkiem NumPy.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
