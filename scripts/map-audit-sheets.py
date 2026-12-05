@@ -14,6 +14,7 @@ import argparse
 import csv
 import json
 import math
+import sys
 from io import BytesIO
 from pathlib import Path
 
@@ -56,10 +57,21 @@ def label(im, text, sz=20):
     return im
 
 
-def sheets(render_dir: Path, prefix: str, cols=2, rows=3, tw=800):
+def sheets(render_dir: Path, prefix: str, cols=2, rows=3, tw=800) -> int:
+    files = sorted(
+        p for p in render_dir.glob(f"{prefix}*.png")
+        if not p.name.endswith("_mask.png") and p.is_file()
+    )
+    if not files:
+        reason = "no matching PNG frames" if render_dir.is_dir() else "render directory not found"
+        print(
+            f'sheets: {reason} in "{render_dir}" for prefix {prefix!r}; no new sheets created',
+            file=sys.stderr,
+        )
+        return 1
+
     out = AUD / "sheets"; out.mkdir(parents=True, exist_ok=True)
     small = AUD / "renders_960"; small.mkdir(parents=True, exist_ok=True)
-    files = sorted(p for p in render_dir.glob(f"{prefix}*.png") if not p.name.endswith("_mask.png"))
     per = cols * rows
     made = []
     for k in range(0, len(files), per):
@@ -84,6 +96,7 @@ def sheets(render_dir: Path, prefix: str, cols=2, rows=3, tw=800):
         name = out / f"sheet_{chunk[0].stem}__{chunk[-1].stem}.jpg"
         sheet.save(name, quality=85); made.append(name)
     print(f"{len(files)} frames -> {len(made)} sheets in {out}")
+    return 0
 
 
 _ORTHO = None
@@ -192,7 +205,7 @@ def main():
     a = ap.parse_args()
     rd = Path(a.render_dir) if a.render_dir else AUD / "renders/High-overcast"
     if a.cmd == "sheets":
-        sheets(rd, a.prefix)
+        return sheets(rd, a.prefix)
     elif a.cmd == "montage":
         montage(a.ids, a.tag, rd)
     else:
@@ -204,4 +217,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -3172,3 +3172,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py`
 - Krok 2. Dodano regresję dla braku katalogu, pustego wejścia, nietrafionego prefiksu i samych masek. Na bazie 4 błędy B-494 i 6 zaliczonych testów.
 - Następny krok: `git diff -- scripts/map-audit-sheets.py`
+- Krok 3. Pusta selekcja kończy `sheets` kodem 1 bez otwierania katalogów wynikowych. Komunikat na stderr podaje katalog, prefiks i brak nowych plansz. Testy narzędzia: 10 PASS.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
