@@ -3345,3 +3345,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda przed/po i oględziny 6 PNG potwierdziły: clear 2 plansze i 7 miniatur po obu stronach, overcast 2/7 → 1/6. Dziewięć plików historycznych i dziewięć plików nowego przebiegu clear zachowało SHA-256. Pusty prefiks dał kod 1 i zachował rejestr.
 - Następny krok: zapisać WYNIKI.md, opublikować `Copy-Item -Path 'artifacts/codex-b514-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b514-s25' -Force` i porównać SHA-256 kopii.
+
+- Krok 6. Opublikowano WYNIKI.md z sześcioma PNG, pomiarami, logami i propozycją wiersza B-514. Zweryfikowano SHA-256 15 plików i cele 17 odnośników. Odbiór offline zaliczony, świeże kadry High #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b514-s25/WYNIKI.md' -Encoding utf8`, potem planowy odbiór High clear i overcast według raportu.
