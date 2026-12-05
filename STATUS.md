@@ -3190,3 +3190,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 10. Drugi pełny Wiadukt w 2833,8 s. Wspólny profil zmniejsza p95 wzniosu przy licu do 0,076 m (0,199 m w iteracji 1), a skrajnia obu jezdni nadal 0/10 660 na LOD. Lokalny overlay działek zmienił pomocnicze siatki kilku odległych chunków. Paczka dogrywki używa 7 chunków z poprawką i 57 z pierwszego pełnego eksportu. Na 9954 wspólnych próbach szwów różnica rzędnych wyniosła 0.
 - Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/regenerate-refined-dw669-starosielce.log -Tail 10`; potem druga paczka i ponowna VQA obu kafli.
+
+- Krok 11. Drugi pełny eksport Starosielc zakończony w 2945,7 s. Paczka dogrywki zawiera 8 chunków ze wspólnym profilem i 56 z pierwszego eksportu, a 10 665 prób szwów ma różnicę 0 m. Wznios ławy p95 0,196 → 0,037 m. Końcowy skan przejazdów to 0/143 520 próbek >0,15 m. W najnowszym przebiegu 93/93 testy. Do katalogu dowodów skopiowano 566 plików finalnego pakietu i zweryfikowano SHA-256.
+- Następny krok: `Get-Content artifacts/codex-slope2-w669-s25/vqa-regen-delivery-run.txt -Tail 10`; potem `pwsh -NoProfile -File artifacts/codex-slope2-w669-s25/compare-vqa.ps1 -After refined`.
