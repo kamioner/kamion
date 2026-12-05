@@ -2869,3 +2869,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b456-s25
 - Przeczytano zasady, standard grafiki oraz raport rundy 36. Historia skryptu, HANDOVER i raporty nie potwierdzają wdrożenia B-456. Kod pomija pięć kontroli przy braku audytu i przerywa raport przy błędzie odczytu JSON.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b456-s25/proba-gate3.py przed` po przygotowaniu sondy.
+
+- Sonda na tych samych dwóch archiwalnych kadrach daje przed poprawką PASS/0 bez audytu, FAIL/1 dla braku normalnych oraz wyjątki bez raportu dla uszkodzonego i nieczytelnego pliku.
+- Następny krok: wdrożyć kontrolę wejścia i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gate3`.
