@@ -3356,3 +3356,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sceny są zapisywane przed `.meta` z wymianą pliku po zapisaniu go obok. Brak pliku prefabu pomija przypięcie. Po poprawce 11/11 asercji, w tym 0 starych i 2 zgodne odwołania dla każdego pojazdu po ponowieniu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf i audio.
+
+- Krok 4. GIS 77/77, perf 111/111 oraz audio 286/286, z jednym ostrzeżeniem SciPy. Obejrzano obie plansze regresji i archiwalną parę High. Inwentarz potwierdza zgodne GUID-y w DrivingLab i brak generowanych scen w tym worktree.
+- Następny krok: zapisać WYNIKI.md i opublikować `Copy-Item -Path 'artifacts/codex-b516-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b516-s25' -Force`.
