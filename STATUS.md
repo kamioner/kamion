@@ -3229,3 +3229,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/gate3_evidence.py tests/gate3` po dodaniu walidacji całego profilu i regresji.
 - Krok 2. Gate 3 sprawdza komplet Low, Medium, High i Ultra, odrzuca wadliwe wpisy i wypisuje diagnostykę w JSON oraz Markdown. Dodano regresje CLI.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gate3`.
+- Krok 3. Sześć prób CLI spełnia kryteria. Pytest: Gate 3 126 passed / 6 skipped, cztery pliki GIS 77 passed.
+- Następny krok: `Get-Content artifacts/codex-b500-s25/po/wyniki.json` i przegląd plansz PNG przed publikacją raportu.
