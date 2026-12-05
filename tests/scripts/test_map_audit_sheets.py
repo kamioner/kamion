@@ -6,11 +6,66 @@ import sys
 from pathlib import Path
 
 import pytest
-from PIL import Image
+from PIL import Image, ImageDraw
 
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/map-audit-sheets.py"
 LAT, LON = 53, 23
+
+
+@pytest.mark.parametrize(
+    "sizes",
+    [
+        [(400, 160), (400, 360), (400, 160), (400, 240)],
+        [(400, 360), (400, 160), (400, 240), (400, 160)],
+        [(400, 160)] * 6 + [(160, 400)],
+    ],
+    ids=["mixed", "reversed", "partial-last-page"],
+)
+def test_contact_sheet_keeps_every_frame_in_its_cell(sizes, tmp_path, monkeypatch):
+    renders = tmp_path / "renders"
+    renders.mkdir()
+    for index, (width, height) in enumerate(sizes):
+        with Image.new("RGB", (width, height), "#4e6946") as frame:
+            draw = ImageDraw.Draw(frame)
+            draw.rectangle((0, 0, width - 1, 15), fill="#21d9ef")
+            draw.rectangle((50, height - 40, width - 51, height - 11), fill="#ef21d9")
+            frame.save(renders / f"au_f_{index:02}.png")
+
+    audit = tmp_path / "audit"
+    main = runpy.run_path(str(SCRIPT))["main"]
+    monkeypatch.setitem(main.__globals__, "AUD", audit)
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), "sheets", "--render-dir", str(renders)])
+    assert main() == 0
+
+    pages = sorted((audit / "sheets").glob("*.jpg"))
+    assert len(pages) == (len(sizes) + 5) // 6
+    for start, page in zip(range(0, len(sizes), 6), pages, strict=True):
+        chunk = sizes[start:start + 6]
+        with Image.open(page) as sheet:
+            y = 0
+            for row_start in range(0, len(chunk), 2):
+                row = chunk[row_start:row_start + 2]
+                heights = []
+                for column, (width, height) in enumerate(row):
+                    scale = 800 / max(width, height)
+                    frame_width = round(width * scale)
+                    frame_height = round(height * scale)
+                    x = column * 804 + (800 - frame_width) // 2
+                    caption = sheet.crop((column * 804, y, column * 804 + 100, y + 28))
+                    ink = (caption.getpixel((u, v)) for v in range(caption.height) for u in range(caption.width))
+                    assert any(r > 160 and g > 160 and b < 120 for r, g, b in ink)
+                    r, g, b = sheet.getpixel((x + 25, y + 28 + 8))
+                    assert r < 100 and g > 160 and b > 160
+                    r, g, b = sheet.getpixel((x + frame_width // 2, y + 28 + frame_height - round(25 * scale)))
+                    assert r > 160 and g < 100 and b > 160
+                    r, g, b = sheet.getpixel((x + frame_width // 2, y + 28 + frame_height - 5))
+                    assert g > r and g > b
+                    heights.append(frame_height)
+                if len(row) == 1:
+                    assert sheet.getpixel((1200, y + 40)) == (40, 40, 40)
+                y += 28 + max(heights) + 4
+            assert sheet.size == (1604, y - 4)
 
 
 def test_sheets_refresh_same_camera_from_current_render(tmp_path, monkeypatch):
