@@ -141,7 +141,9 @@ def read_report(path):
 def read_rows(root, contention_windows=None):
     rows = []
     for folder in sorted((root / "runs").iterdir()):
-        report_file = folder / "pc-report.json"
+        report_file = folder / "pc-report-current.json"
+        if not report_file.is_file():
+            report_file = folder / "pc-report.json"
         if not report_file.is_file():
             continue
         point, cfg = folder.name.split("__")

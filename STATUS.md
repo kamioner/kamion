@@ -2895,3 +2895,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b458-s25
 - Audyt B-458: sprawdzono ADR 0266, B-397, rundę 37, HANDOVER i kod. B-397 wiąże pomiar z wejściami, a oba plany bazowe D83 przy 7168 i 3500 MB nadal wskazują `reuse`. B-458 jest otwarte.
 - Następny krok: zmienić wznowienie D83 i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/pcperf/tests/test_sweep_resume.py`.
+
+- Wznowienie D83 przelicza zweryfikowane wejścia przez istniejący parser. Zmieniona ocena trafia do `pc-report-current.{json,md}`, którą czyta analiza serii. `-DryRun` używa plików tymczasowych poza serią. Regresje wznowienia: 5/5.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

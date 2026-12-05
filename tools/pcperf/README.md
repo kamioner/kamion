@@ -96,11 +96,15 @@ Błędny opis lub brak jawnie wskazanego pliku kończy analizę kodem 2 przed za
 ## Sweep D83 i dopasowanie kosztu klatki (B-287)
 
 `sweep/run.ps1 -Exe <Kamion.exe> -OutDir <katalog-serii>` wznawia pomiary na podstawie raportu JSON,
-metadanych procesu i zgodności buildu, klasy oraz pełnej listy argumentów. Ważny wynik ponad budżetem
-pozostaje ukończonym pomiarem. Odrzucony katalog trafia do `previous-attempts/` przed uruchomieniem nowej próby.
-`-DryRun` pokazuje decyzje bez zapisu.
+metadanych procesu i zgodności buildu, klasy, pełnej listy argumentów oraz skrótów wejść. Zgodny ślad,
+w tym ważny wynik ponad budżetem, jest oceniany aktualnym parserem i jego regułami bez uruchamiania playera.
+Plan `-DryRun` pokazuje `reuse` przy zgodnej ocenie i `reassess` przy zmianie, bez zapisu do katalogu serii.
+Wznowienie zapisuje zmienioną ocenę jako `pc-report-current.json` i `pc-report-current.md` obok pierwotnego
+raportu. Błąd parsera bez kompletnego raportu przerywa wznowienie. Katalog odrzucony przy weryfikacji
+pomiaru trafia do `previous-attempts/` przed uruchomieniem nowej próby.
 
-`sweep/analyze.py <katalog-serii>` czyta raporty z `runs/<punkt>__<cfg>/`. Na każdej maszynie, dla jednego
+`sweep/analyze.py <katalog-serii>` czyta z `runs/<punkt>__<cfg>/` wynik `pc-report-current.json`, jeśli
+istnieje, a w pozostałych przypadkach `pc-report.json`. Na każdej maszynie, dla jednego
 buildu, API grafiki, rozdzielczości i procedury pomiaru przechowuj osobną serię. `summary.csv` zawiera
 wszystkie wczytane raporty i kolumnę `fit_exclusion` z pierwszą przyczyną pominięcia w regresji.
 Do modelu danego tieru wchodzą kandydaci `unc-<tier>` z rzeczywistym `qualityName` zgodnym z nazwą,

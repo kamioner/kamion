@@ -1,10 +1,14 @@
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
 
 import pytest
+
+from test_pc_metrics import BUDGET, make_run, pm
+from sweep.analyze import read_rows
 
 SWEEP = Path(__file__).resolve().parents[1] / "sweep" / "run.ps1"
 PWSH = shutil.which("pwsh")
@@ -31,10 +35,20 @@ def test_sweep_resume_plan_checks_report_build_and_launch(tmp_path, valid_varian
 
     for point, (scene, route_s, variant) in points.items():
         run = tmp_path / "runs" / f"{point}__min-Low-30"
-        run.mkdir(parents=True)
-        (run / "run.json").write_text("{}", encoding="utf-8")
-        for filename in ("frames.csv", "memory.csv"):
-            (run / filename).write_text("header\nsample1\nsample2\n", encoding="utf-8")
+        if variant in ("valid", "over_budget"):
+            loaded_scene = pm.expected_scene_names(scene)[0]
+            trace = make_run(
+                tmp_path, [16.0] * 2501, warmup=8.0, seconds=40.0, tier="Low", target_fps=30,
+                private_peak=5000.0 if variant == "over_budget" else 4000.0, vram_peak=1500.0,
+                loads=[{"scene": loaded_scene, "seconds": 2.0}],
+            )
+            run.parent.mkdir(exist_ok=True)
+            trace.rename(run)
+        else:
+            run.mkdir(parents=True)
+            (run / "run.json").write_text("{}", encoding="utf-8")
+            for filename in ("frames.csv", "memory.csv"):
+                (run / filename).write_text("header\nsample1\nsample2\n", encoding="utf-8")
         if variant == "missing_report":
             continue
         meta = {
@@ -58,6 +72,10 @@ def test_sweep_resume_plan_checks_report_build_and_launch(tmp_path, valid_varian
             "class": {"name": "min"},
         }
         (run / "pc-metrics-meta.json").write_text(json.dumps(meta), encoding="utf-8")
+        if variant in ("valid", "over_budget"):
+            expected_code = 1 if variant == "over_budget" else 0
+            assert pm.main([str(run), "--class", "min", "--allow-context-mismatch"]) == expected_code
+            continue
         if variant != "legacy":
             report["inputs_sha256"] = {
                 name: hashlib.sha256((run / name).read_bytes()).hexdigest() if (run / name).exists() else None
@@ -76,7 +94,7 @@ def test_sweep_resume_plan_checks_report_build_and_launch(tmp_path, valid_varian
         [PWSH, "-NoProfile", "-File", str(SWEEP), "-DryRun", "-Exe", str(exe), "-OutDir", str(tmp_path)],
         capture_output=True, encoding="utf-8", timeout=30,
     )
-    assert result.returncode == 0, result.stderr
+    assert result.returncode == 0 and not result.stderr, result.stderr
     expected = [
         f"{'reuse' if variant in ('valid', 'over_budget') else 'archive and retry'} {point} min-Low-30"
         for point, (_, _, variant) in points.items()
@@ -113,9 +131,105 @@ function pwsh {
         active = tmp_path / "runs" / name / "run.json"
         previous = [folder for folder in archived if folder.name.startswith(f"{name}-")]
         if variant in ("valid", "over_budget"):
-            assert active.read_text(encoding="utf-8") == "{}"
+            assert json.loads(active.read_text(encoding="utf-8"))["format"] == pm.RUN_FORMAT
             assert not previous
         else:
             assert active.read_text(encoding="utf-8").strip() == "offline wrapper called"
             assert len(previous) == 1
             assert (previous[0] / "run.json").read_text(encoding="utf-8") == "{}"
+
+
+def test_sweep_reassesses_with_current_budget_without_player(tmp_path):
+    repo = SWEEP.parents[3]
+    sandbox = tmp_path / "repo"
+    for path in (SWEEP, BUDGET, pm.DEFAULT_MACHINES, Path(pm.__file__), pm.REGION_CATALOG,
+                 repo / "scripts/pc-metrics-run.ps1"):
+        dest = sandbox / path.relative_to(repo)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, dest)
+    sweep = sandbox / SWEEP.relative_to(repo)
+    # Keep one real matrix point so the normal resume path must finish without any player launch.
+    script = sweep.read_text(encoding="utf-8")
+    for name, match in (("Points", "c-300"), ("Configs", "zal-High-60")):
+        block = re.search(rf"\${name} = @\(\n(.+?)\n\)", script, re.S)
+        entry = next(line for line in block[1].splitlines() if f"'{match}'" in line)
+        script = script.replace(block[1], entry.rstrip(","))
+    sweep.write_text(script, encoding="utf-8")
+
+    series = tmp_path / "series"
+    run = series / "runs/c-300__zal-High-60"
+    run.parent.mkdir(parents=True)
+    exe = tmp_path / "synthetic.exe"
+    exe.write_bytes(b"offline sweep resume")
+    trace = make_run(
+        tmp_path, [16.0] * 2501, warmup=8.0, seconds=40.0, private_peak=4000.0,
+        loads=[{"scene": "WorldC_High", "seconds": 2.0}],
+    )
+    trace.rename(run)
+    meta = {
+        "exeSha256": hashlib.sha256(exe.read_bytes()).hexdigest(),
+        "playerExitCode": 0, "playerTimedOut": False, "class": "zalecany", "timestamp": "20261205-120000",
+        "arguments": [
+            "-metrics", str(run), "-metricsSeconds", "40", "-metricsWarmup", "8",
+            "-metricsTimeout", "300", "-logFile", str(run / "Player.log"),
+            "-screen-width", "1920", "-screen-height", "1080", "-screen-fullscreen", "1",
+            "-window-mode", "borderless", "-metricsLabel", "pcbudget-c-300-zal-High-60",
+            "-tier", "High", "-fps", "60", "-scene", "bialystok-industrial-c",
+            "-route_s", "300", "-metricsMaxFps", "1000",
+        ],
+    }
+    (run / "pc-metrics-meta.json").write_text(json.dumps(meta), encoding="utf-8")
+    assert pm.main([str(run), "--class", "zalecany", "--allow-context-mismatch"]) == 0
+    before = {file: file.read_bytes() for file in run.iterdir()}
+
+    driver = tmp_path / "driver.ps1"
+    driver.write_text(r"""
+param($Sweep, $Exe, $OutDir, [switch]$DryRun)
+function Get-CimInstance { }
+function Get-Process { }
+function Start-Sleep { }
+function pwsh {
+    Add-Content (Join-Path $OutDir 'player-calls.txt') 'called'
+    throw 'Unexpected player invocation'
+}
+& $Sweep -Exe $Exe -OutDir $OutDir -DryRun:$DryRun
+""", encoding="utf-8")
+
+    def launch(*options):
+        result = subprocess.run(
+            [PWSH, "-NoProfile", "-File", str(driver), str(sweep), str(exe), str(series), *options],
+            capture_output=True, encoding="utf-8", timeout=30,
+        )
+        assert result.returncode == 0 and not result.stderr, result.stderr
+        assert not (series / "player-calls.txt").exists()
+        return result.stdout.strip()
+
+    assert launch("-DryRun") == "reuse c-300 zal-High-60"
+    assert not (series / "run.status").exists()
+    launch()
+    status_before = (series / "run.status").read_bytes()
+    budget = sandbox / BUDGET.relative_to(repo)
+    rules = json.loads(budget.read_text(encoding="utf-8"))
+    check = next(c for c in rules["classes"]["zalecany"]["checks"] if c["metric"] == "process.private_mb.peak")
+    assert check["max"] == 7168
+    check["max"] = 3500
+    budget.write_text(json.dumps(rules), encoding="utf-8")
+    assert launch("-DryRun") == "reassess c-300 zal-High-60"
+    assert set(run.iterdir()) == set(before)
+    assert all(file.read_bytes() == contents for file, contents in before.items())
+    assert (series / "run.status").read_bytes() == status_before
+
+    launch()
+    original = json.loads(before[run / "pc-report.json"])
+    current = run / "pc-report-current.json"
+    updated = json.loads(current.read_bytes())
+    assert original["verdict"] == "PASS"
+    assert updated["verdict"] == "FAIL"
+    assert updated["inputs_sha256"] == original["inputs_sha256"]
+    assert updated["metrics"]["frames_window"] == 2001
+    assert updated["metrics"]["process"]["private_mb"]["peak"] == 4000
+    assert (run / "pc-report-current.md").is_file()
+    assert read_rows(series)[0]["verdict"] == "FAIL"
+    assert launch("-DryRun") == "reuse c-300 zal-High-60"
+    assert set(run.iterdir()) == set(before) | {current, run / "pc-report-current.md"}
+    assert all(file.read_bytes() == contents for file, contents in before.items())

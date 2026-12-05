@@ -1,7 +1,7 @@
 <#
   pc-budget-s23 (D83): sweep frame time vs tris/draws per tier on the RTX 5070 dev machine ("emulacja" klas D74, D76).
   Runs scripts/pc-metrics.ps1 for each point x config. Output: artifacts/pc-budget-s23/runs/<point>__<cfg>/
-  Resumable: skip validated reports matching the current build and launch arguments.
+  Resumable: reassess validated measurements matching the current build and launch arguments.
   Do NOT start while Unity.exe / build_world.py run (watch.ps1 guards this; run.ps1 re-checks before every run and pauses).
 #>
 param(
@@ -23,6 +23,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $Scripts 'pc-metrics-run.ps1'))) {
 }
 $Scripts = (Resolve-Path -LiteralPath $Scripts -ErrorAction Stop).Path
 . "$Scripts/pc-metrics-run.ps1"
+$Parser = Join-Path (Split-Path $Scripts -Parent) 'tools/pcperf/pc_metrics.py'
 $identity = $null
 if (-not $DryRun -or (Test-Path -LiteralPath $Exe -PathType Leaf)) {
     $Exe = (Resolve-Path -LiteralPath $Exe -ErrorAction Stop).Path
@@ -69,6 +70,45 @@ function Write-Status([string]$msg) {
     if ($Root -eq (Join-Path $Main 'artifacts\pc-budget-s23')) { Add-Content -Path $Live -Value "- $line" }
 }
 
+function Update-PcMetricsAssessment([string]$RunDir, [string]$Class) {
+    $ErrorActionPreference = 'Stop'
+    $original = Join-Path $RunDir 'pc-report.json'
+    $current = Join-Path $RunDir 'pc-report-current'
+    $saved = if (Test-Path -LiteralPath "$current.json") { "$current.json" } else { $original }
+    $stagingDir = if ($DryRun) { [IO.Path]::GetTempPath() } else { $RunDir }
+    $output = Join-Path $stagingDir "d83-$([guid]::NewGuid().ToString('N'))"
+    try {
+        $parserArgs = @('run', '--no-project', 'python', $Parser, $RunDir, '--allow-context-mismatch', '--out', $output)
+        if ($Class) { $parserArgs += @('--class', $Class) }
+        # A nonzero parser exit may still produce a report (FAIL or INVALID).
+        $PSNativeCommandUseErrorActionPreference = $false
+        & uv @parserArgs | Out-Null
+        $code = $LASTEXITCODE
+        if ($code -notin 0, 1, 2 -or -not (Test-Path -LiteralPath "$output.json" -PathType Leaf) -or
+            -not (Test-Path -LiteralPath "$output.md" -PathType Leaf)) {
+            throw "Cannot reassess '$RunDir' with '$Parser' (exit $code)."
+        }
+        $originalAssessment = [System.Text.Json.Nodes.JsonNode]::Parse([IO.File]::ReadAllText($original))
+        $assessment = [System.Text.Json.Nodes.JsonNode]::Parse([IO.File]::ReadAllText("$output.json"))
+        if (-not [System.Text.Json.Nodes.JsonNode]::DeepEquals($originalAssessment['inputs_sha256'], $assessment['inputs_sha256'])) {
+            throw "Inputs changed while reassessing '$RunDir'."
+        }
+        $savedAssessment = $originalAssessment
+        if ($saved -ne $original) {
+            $savedAssessment = [System.Text.Json.Nodes.JsonNode]::Parse([IO.File]::ReadAllText($saved))
+        }
+        $changed = -not [System.Text.Json.Nodes.JsonNode]::DeepEquals($savedAssessment, $assessment)
+        if ($changed -and -not $DryRun) {
+            [IO.File]::Move("$output.md", "$current.md", $true)
+            [IO.File]::Move("$output.json", "$current.json", $true)
+        }
+        return $changed
+    } finally {
+        [IO.File]::Delete("$output.json")
+        [IO.File]::Delete("$output.md")
+    }
+}
+
 $total = $Points.Count * $Configs.Count; $n = 0
 Write-Status "run.ps1 start: $total runs x ${DurationSeconds}s"
 foreach ($c in $Configs) {          # config-major: every tier gets all points even if the sweep is cut short
@@ -80,7 +120,13 @@ foreach ($c in $Configs) {          # config-major: every tier gets all points e
         $expected = @(Get-PcMetricsLaunchArguments -OutDir $dir -Scene $p.scene -Tier $c.tier -Fps $c.fps `
             -DurationSeconds $DurationSeconds -WarmupSeconds 8 -VSync $c.vsync -Label $label -Extra $extra)
         if ($identity -and (Test-PcMetricsCompletedRun -RunDir $dir -Build $identity -Arguments $expected -Class $c.cls)) {
-            if ($DryRun) { Write-Host "reuse $($p.id) $($c.id)" }
+            $changed = Update-PcMetricsAssessment -RunDir $dir -Class $c.cls
+            if ($DryRun) {
+                $action = if ($changed) { 'reassess' } else { 'reuse' }
+                Write-Host "$action $($p.id) $($c.id)"
+            } elseif ($changed) {
+                Write-Status "$n/$total $($p.id) $($c.id) reassessed: pc-report-current.json"
+            }
             continue
         }
         # pause while the machine is busy (max 2 h per pause), never measure under load
