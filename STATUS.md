@@ -3410,3 +3410,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Obejrzano dwie plansze z prób oraz archiwalne ujęcia High clear/overcast. Opublikowano WYNIKI.md i potwierdzono zgodny SHA-256 11 plików w centralnym katalogu dowodów. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: po integracji wykonać `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1`, następnie planowy odbiór odtworzenia gry z kopii według WYNIKI.md.
+
+## codex-b523-s25
+
+- Krok 1. Audyt kodu, HANDOVER i raportu rundy 65 potwierdził otwarte B-523. Sonda bazowa odtworzyła dwa zapisy pod tą samą nazwą, 1 → 1 plik i zmianę SHA-256.
+- Następny krok: rozszerzyć obsługę montażu w scripts/map-audit-sheets.py, następnie uruchomić `wgpy.cmd -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
