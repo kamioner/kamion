@@ -605,6 +605,89 @@ def test_b491_rejects_same_size_unity_player_change_after_planning(tmp_path, mon
         assert archive.read(f"{zname(build)}/UnityPlayer.dll") == replacement
 
 
+MONO_RUNTIME = "MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll"
+IL2CPP_RUNTIME = "GameAssembly.dll"
+
+
+@pytest.fixture(params=[MONO_RUNTIME, IL2CPP_RUNTIME], ids=["mono", "il2cpp"])
+def backend_build(tmp_path, request):
+    build = make_build(tmp_path)
+    if request.param == IL2CPP_RUNTIME:
+        shutil.rmtree(build / "MonoBleedingEdge")
+        (build / "Kamion_Data/il2cpp_data").mkdir()
+        (build / "Kamion_Data/il2cpp_data/metadata.dat").write_bytes(b"metadata")
+        (build / IL2CPP_RUNTIME).write_bytes(b"MZ il2cpp")
+    return build, request.param
+
+
+@pytest.mark.parametrize("damage", ["missing", "empty", "directory"])
+def test_b501_validates_runtime_before_packaging(backend_build, tmp_path, capsys, damage):
+    build, runtime = backend_build
+    out = tmp_path / "dist"
+    args = [str(build), "--out-dir", str(out)]
+    assert pw.main([*args, "--dry-run"]) == 0
+    assert not out.exists()
+    assert pw.main(args) == 0
+    published = {p.name: p.read_bytes() for p in out.iterdir()}
+    assert len(published) == 3
+    with zipfile.ZipFile(out / f"{zname(build)}.zip") as archive:
+        assert archive.read(f"{zname(build)}/{runtime}") == (build / runtime).read_bytes()
+
+    dll = build / runtime
+    if damage == "empty":
+        dll.write_bytes(b"")
+    else:
+        dll.unlink()
+        if damage == "directory":
+            dll.mkdir()
+    for flags in (["--dry-run"], []):
+        assert pw.main([*args, *flags]) == 2
+        assert runtime in capsys.readouterr().err
+        assert {p.name: p.read_bytes() for p in out.iterdir()} == published
+
+
+def test_b501_rejects_runtime_replacement_after_planning(backend_build, tmp_path, monkeypatch, capsys):
+    build, runtime = backend_build
+    out = tmp_path / "dist"
+    args = [str(build), "--out-dir", str(out)]
+    assert pw.main(args) == 0
+    published = {p.name: p.read_bytes() for p in out.iterdir()}
+    dll = build / runtime
+    write_package = pw.write_package
+
+    def replace_runtime_then_write(plan, *args):
+        original = dll.read_bytes()
+        dll.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
+        return write_package(plan, *args)
+
+    monkeypatch.setattr(pw, "write_package", replace_runtime_then_write)
+    assert pw.main(args) == 2
+    assert f"{runtime}: content or size changed after package planning" in capsys.readouterr().err
+    assert {p.name: p.read_bytes() for p in out.iterdir()} == published
+
+
+def test_b501_il2cpp_selected_by_game_assembly(tmp_path):
+    build = make_build(tmp_path)
+    shutil.rmtree(build / "MonoBleedingEdge")
+    (build / IL2CPP_RUNTIME).write_bytes(b"MZ il2cpp")
+    assert pw.main([str(build), "--dry-run"]) == 0
+
+
+def test_b501_rejects_mixed_backend_markers(tmp_path, capsys):
+    build = make_build(tmp_path)
+    (build / IL2CPP_RUNTIME).write_bytes(b"MZ il2cpp")
+    assert pw.main([str(build), "--dry-run"]) == 2
+    error = capsys.readouterr().err
+    assert "MonoBleedingEdge" in error and IL2CPP_RUNTIME in error
+
+
+def test_b501_missing_mono_directory_still_requires_runtime(tmp_path, capsys):
+    build = make_build(tmp_path)
+    shutil.rmtree(build / "MonoBleedingEdge")
+    assert pw.main([str(build), "--dry-run"]) == 2
+    assert MONO_RUNTIME in capsys.readouterr().err
+
+
 def test_bad_sha_rejected(tmp_path):
     b = make_build(tmp_path, name="player", build_json={})
     with pytest.raises(pw.PackageError):
