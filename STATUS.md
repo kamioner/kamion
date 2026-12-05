@@ -3254,3 +3254,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS: 77 zaliczonych, perf: 111, audio: 280. Audio zgłosiło jedno ostrzeżenie SciPy o długości segmentu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b503-s25/proba.py`, następnie obejrzeć PNG i zapisać raport.
+
+- Krok 5. Na tych samych czterech wejściach odzyskano 35 993 piksele znacznika w prawej górnej komórce (przed: 0). Obejrzano PNG przypadków regresji oraz archiwalne High clear i overcast. Opublikowano WYNIKI.md; sprawdzono SHA-256 111 plików i 18 celów odnośników. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b503-s25/WYNIKI.md' -Encoding utf8`, potem integracja gałęzi i kontrola plansz przy planowym odbiorze wizualnym.
