@@ -2898,3 +2898,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wznowienie D83 przelicza zweryfikowane wejścia przez istniejący parser. Zmieniona ocena trafia do `pc-report-current.{json,md}`, którą czyta analiza serii. `-DryRun` używa plików tymczasowych poza serią. Regresje wznowienia: 5/5.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- B-458 zaliczone offline: 296/296 PC i GIS oraz 111/111 tools/perf. Przy 2001 klatkach i 4000 MB RAM próg 7168 → 3500 MB zmienia ocenę PASS → FAIL. Plan przy zmianie: `reuse` → `reassess`; po publikacji FAIL: `reuse`. Zachowano skróty 7 plików i 0 wywołań atrapy. Obejrzano 4 PNG. Unity, player i generatory świata: 0 uruchomień. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b458-s25/WYNIKI.md'` i wykonać opisany odbiór D83 na kopii pomiaru.
