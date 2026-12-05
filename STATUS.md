@@ -3102,3 +3102,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano walidację każdej wpisanej wartości `private_mb`; błąd formatu podaje wiersz i wartość przed zapisem raportów. Dodano regresje CLI dla −1, NaN, −Inf i pola tekstowego. Puste liczniki zachowują dotychczasową interpretację.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf`, powtórzyć próby CLI i bramki budżetowe.
+
+- Krok 3. Powtórzono pięć prób CLI. Wartość −1 MB teraz daje 2 z diagnostyką wiersza 91. Cztery pozostałe raporty JSON są identyczne bajtowo. GIS 77/77 przed i po, PC 244/244, perf 111/111. Obejrzano obie plansze z archiwalnymi kadrami High clear i overcast.
+- Następny krok: `Get-Content artifacts/codex-b483-s25/pytest-audio.log -Tail 12`; po zakończeniu testów audio opublikować WYNIKI.md i dowody.
