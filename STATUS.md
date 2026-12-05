@@ -3288,3 +3288,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Perf 111 zaliczonych, audio 286 z 1 ostrzeżeniem SciPy. Sonda przed/po: pięć wadliwych przypadków 0 → 1, dwa poprawne 0 → 0. Odczyt dostępnego eksportu knyszyn, 64 chunki i 0 błędów po obu stronach. Obejrzano cztery PNG.
 - Następny krok: opublikować `Copy-Item -Path 'artifacts/codex-b506-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b506-s25' -Force` i porównać kopie SHA-256.
+
+- Krok 5. Opublikowano WYNIKI.md z wierszem B-506, czterema PNG i logami. Porównano SHA-256 12 plików oraz sprawdzono 11 odnośników. Kafle do odświeżenia: 0. Import w Unity i świeże kadry High: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`, potem kontrola Unity według WYNIKI.md.
