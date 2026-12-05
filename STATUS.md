@@ -3274,3 +3274,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z wierszem B-504 i obrazami przed/po. Porównano SHA-256 83 plików i sprawdzono 14 odnośników. Kafle do odświeżenia: 0. Player #12 i świeże kadry High: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b504-s25/WYNIKI.md' -Encoding utf8`, potem pod slotem heavy `pwsh tools/audio/lufs_runs.ps1 -Exe $exe12 -OutDir $out12 -Sets el -Scenarios straight -Tier High` i sprawdzić kopię WAV z wadliwą próbką.
+
+## codex-b507-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, ADR 0333, HANDOVER i raport rundy 57. Tylko raport rundy opisuje B-507. Na `3b30757ca` CLI nadal przyjmuje nieskończone przesunięcie próbnika i przekazuje je do dopasowania.
+- Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py -k offset`.
