@@ -168,6 +168,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     wall_ids = {int(i) for o in cuttings for i in o.get("retaining_osm_ways", [])}
     path_ids = {i for o in cuttings for i in o.get("paved_sources", [])}
     lower_roads = []
+    lower_edges = set()
     if wall_ids:
         # A lower road tagged layer=-1 can continue through an open
         # overpass outside the mapped wall runs. Cut-and-cover tunnels
@@ -175,8 +176,9 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
         from roads import tunnels as TN
         tunnels = TN.tunnel_edge_ids(graph)
         widths = {s.edge_id: s.width for s in w.net.sec_list if s.layer < 0 and not s.bridge}
+        lower_edges = widths.keys() - tunnels
         lower_roads = [shapely.LineString(np.asarray(e["geometry"]) - origin).buffer(widths[e["id"]] / 2 + 2.0)
-                       for e in graph["edges"] if e["id"] in widths and e["id"] not in tunnels]
+                       for e in graph["edges"] if e["id"] in lower_edges]
     lower_zone = shapely.union_all(lower_roads)
     cutting_bridges = [it for it in cyc_items if it.get("bridge") and it["line"].intersects(lower_zone)]
     bridge_ids = {it["id"] for it in cutting_bridges}
@@ -301,27 +303,58 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     if sites:
         log("construction sites", rep["construction_sites"])
 
-    bank = cutting_lowered = None
+    bank = cutting_verge_mask = None
     if wall_ids:
         original = zc
         bank = CT.plane_sampler(original, hf.x0, hf.y1)
         matched_walls = [(i, line) for i, line in FU.retaining_lines(src, origin)
                          if i in wall_ids and line.length > 1.0]
+        portals = []
         if matched_walls:
-            carriage_floor = CF.rasterise_floor([p for p in road_parts if p.mat.startswith("road_")], hf)
+            asphalt = [p for p in road_parts if p.mat.startswith("road_")]
+            carriage_floor = CF.rasterise_floor(asphalt, hf)
             surface_levels = np.minimum(np.where(mask, zjoin, original), carriage_floor)
             surface = CT.plane_sampler(surface_levels, hf.x0, hf.y1)
             cutting_lin = FU.Lin(w.buf, surface)
             wall_lines = [cutting_lin.dens(line, 1.0) for _, line in matched_walls]
-            zc = CT.grade_wall_toes(original, hf, wall_lines, bmask | site_mask | wkeep, surface,
+            protected = bmask | site_mask | wkeep
+            zc = CT.grade_wall_toes(original, hf, wall_lines, protected, surface,
                                     carriage_floor=carriage_floor - S.TERRAIN_UNDER_ROAD, paving=mask | deck_mask)
             if lower_roads:
                 lower_mask = PV.rasterize_polys(lower_roads, hf)
                 lower_floor = np.where(lower_mask, carriage_floor - S.TERRAIN_UNDER_ROAD, np.inf)
-                zc = CT.grade_lower_road(zc, lower_floor, bmask | site_mask | wkeep, mask | deck_mask)
+                zc = CT.grade_lower_road(zc, lower_floor, protected, mask | deck_mask)
+            portal_stats = {}
+            for portal in (p for o in cuttings for p in o.get("portals", [])):
+                ways = {f"w{way}" for way in portal["lower_osm_ways"]}
+                chains = {c.id for c in w.net.chains if any(e.split(":", 1)[0] in ways for e, _ in c.edges)}
+                side_prefixes = tuple(c + ":" for c in chains)
+                polygon = shapely.Polygon(portal["polygon_en"])
+                portals.append(polygon)
+                zc, changed = CT.grade_portal(
+                    zc, hf, polygon, [p for p in asphalt if p.src in chains],
+                    [p for p in road_parts if p.src.startswith(side_prefixes)
+                     and p.mat in ("verge_grass", "shoulder_gravel")],
+                    protected, S.TERRAIN_UNDER_ROAD,
+                )
+                portal_stats[portal["id"]] = changed
+            ground = CT.plane_sampler(zc, hf.x0, hf.y1)
+            toe_vertices = CT.fit_wall_verges(
+                w.buf.parts, shapely.union_all([line for _, line in matched_walls]), ground)
+            bank_join = shapely.union_all([shapely.Polygon(ring) for o in cuttings for ring in o.get("bank_joins_en", [])])
+            bank_stations = 0
+            if not bank_join.is_empty:
+                lower_chains = {c.id for c in w.net.chains if any(e in lower_edges for e, _ in c.edges)}
+                lower_asphalt = PV.road_footprint_polygon(
+                    [p for p in asphalt if p.src in lower_chains], bounds=bank_join.bounds)
+                bank_stations = CT.join_upper_batters(road_parts, bank_join, ground, lower_asphalt)
         cutting_lowered = zc < original - 0.001
+        cutting_verge_mask = cutting_lowered | PV.rasterize_polys(portals, hf) if portals else cutting_lowered
         rep["road_cutting"] = {"wall_lines": len(matched_walls), "paved_parts": sorted(path_grades),
                                "terrain_nodes_lowered": int(cutting_lowered.sum())}
+        if matched_walls:
+            rep["road_cutting"].update(portal_nodes=portal_stats, wall_toe_vertices=toe_vertices,
+                                       bank_join_stations=bank_stations)
         unmatched_ways = sorted(wall_ids.difference(i for i, _ in matched_walls))
         if unmatched_ways:
             rep["road_cutting"]["unmatched_ways"] = unmatched_ways
@@ -618,9 +651,7 @@ def run(w, road_z, rmask, deck, deck_mask, thick, log):
     hero_tris = {**hero_tris, **HBD.apply(w.buf, heroes, instances, rep, log)}      # depot halls + hero buildings
     if heroes or rep.get("hero_buildings", {}).get("stale"):
         log("hero buildings", {k: [x["id"] for x in v] for k, v in rep["hero_buildings"].items()})
-    if cutting_lowered is not None:
-        rep["road_cutting"]["upper_verge_tris"] = CT.separate_upper_verges(w.buf, road_parts, hf, zc, cutting_lowered)
     return {"zc": zc, "dist": dist, "mask": mask, "rmask": rmask, "col": col, "instances": instances,
             "codes": codes, "boards": boards, "report": rep, "docks": docks, "carriage": carriage, "paved": paved,
             "forest_hlod": hlod, "hero_tris": hero_tris, "barn_cards": barn_cards,
-            "cutting_carriageway": cutting_carriageway}
+            "cutting_carriageway": cutting_carriageway, "cutting_verge_mask": cutting_verge_mask}

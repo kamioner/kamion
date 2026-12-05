@@ -1,11 +1,15 @@
 """Local grading for mapped retaining walls and paths in road cuttings."""
 
+from types import SimpleNamespace
+
 import numpy as np
 from scipy import ndimage
 from scipy.spatial import cKDTree
+import shapely
 from shapely import LineString
 
 from .chunks import sample_surface
+from .conform import SOFT_UNDER, rasterise_floor
 
 # WORKING_VALUE: 0.5 m per axis metre bounds NW–SE facets at atan(sqrt(2)/2).
 GRADE_PER_AXIS = 0.5
@@ -14,6 +18,12 @@ GRADE_REACH_M = 24
 WALL_BERM_M = 2 * np.sqrt(2)
 CROSSING_DROP_M = 0.5  # WORKING_VALUE: separate levels from ordinary asphalt sampling differences
 LOWER_ROAD_REACH_M = 8.0  # WORKING_VALUE: taper an open underpass shoulder into the existing bank
+PORTAL_FEATHER_M = 4.0  # WORKING_VALUE: taper to the bank outside the mapped lower cross-section
+PORTAL_EDGE_RISE = 0.30  # WORKING_VALUE: maximum median/shoulder rise above the asphalt edge
+TOE_BLEND_M = 2.0  # WORKING_VALUE: fade into the verge away from the mapped wall face
+TOE_MAX_RISE_M = 1.0  # WORKING_VALUE: exclude upper-level verges from the toe adjustment
+TOE_PROFILE_UNDER_M = 0.25  # WORKING_VALUE: terrace below the adjacent lower surface
+BANK_ASPHALT_MARGIN_M = 0.25  # WORKING_VALUE: clearance for the strip between sampled stations
 
 
 def lower_envelope(z):
@@ -73,15 +83,118 @@ def grade_lower_road(z, floor, protected, paving):
     return out
 
 
+def grade_portal(z, hf, polygon, asphalt, verges, protected, road_under):
+    """Carry the lower road level through its median and shoulders under a crossing."""
+    sub, e0, n0 = window(hf, polygon.bounds, PORTAL_FEATHER_M + 2.0)
+    original = z[sub]
+    if not original.size:
+        return z, 0
+    j, i = np.indices(original.shape)
+    distance = shapely.distance(shapely.points(e0 + i, n0 - j), polygon)
+    strength = np.clip(1.0 - distance / PORTAL_FEATHER_M, 0.0, 1.0)
+    strength = strength * strength * (3.0 - 2.0 * strength)
+    grid = SimpleNamespace(z=original, x0=e0, y1=n0)
+    floor = rasterise_floor(asphalt, grid)
+    inside = np.isfinite(floor) & (strength > 0)
+    if not inside.any():
+        return z, 0
+    run, nearest = ndimage.distance_transform_edt(~inside, return_indices=True)
+    edge = floor[tuple(nearest)]
+    # The asphalt cells keep their existing cover allowance. Beyond them
+    # use a shallow rise, limited by any real lower-level grass/gravel in the cell.
+    surface = rasterise_floor(verges, grid, include_non_footprint=True)
+    cap = np.where(inside, floor - road_under, edge + np.minimum(PORTAL_EDGE_RISE, 0.15 * run))
+    cap = np.minimum(cap, surface - SOFT_UNDER)
+    graded = original + strength * (np.minimum(original, cap) - original)
+    graded = np.where(protected[sub], original, graded)
+    out = z.copy()
+    out[sub] = graded
+    return out, int(np.count_nonzero(graded < original - 0.001))
+
+
+def fit_wall_verges(parts, walls, ground):
+    """Sink the outer verge at the wall toe into the graded soil on the lower level."""
+    band = walls.buffer(TOE_BLEND_M)
+    west, south, east, north = band.bounds
+    count = 0
+    for p in parts:
+        if p.mat not in ("verge_grass", "collision_grass") or not len(p.T):
+            continue
+        x, y, z = p.V.T
+        ids = np.flatnonzero((x >= west) & (x <= east) & (y >= south) & (y <= north))
+        if not len(ids):
+            continue
+        ids = ids[shapely.intersects_xy(band, x[ids], y[ids])]
+        if not len(ids):
+            continue
+        base = ground(x[ids], y[ids])
+        rise = z[ids] - base
+        eligible = (rise > SOFT_UNDER) & (rise < TOE_MAX_RISE_M)
+        ids = ids[eligible]
+        if not len(ids):
+            continue
+        dist = shapely.distance(shapely.points(x[ids], y[ids]), walls)
+        # Hold the last metre at the toe grade, including walls shifted slightly
+        # into the upper bank to clear the road. Fade over the next metre.
+        blend = np.clip(2.0 * (1.0 - dist / TOE_BLEND_M), 0.0, 1.0)
+        p.V = p.V.copy()
+        p.V[ids, 2] -= blend * (rise[eligible] - SOFT_UNDER)
+        count += len(ids)
+    return count
+
+
+def join_upper_batters(parts, zone, ground, lower_asphalt=None):
+    """Extend elevated verge skirts down to the bank, clear of the lower asphalt."""
+    clearance = lower_asphalt.buffer(BANK_ASPHALT_MARGIN_M) if lower_asphalt is not None else None
+    count = 0
+    for p in parts:
+        if not p.src.endswith(":vg") or p.footprint or not len(p.T) or len(p.V) % 2:
+            continue
+        top, toe = p.V[0::2], p.V[1::2]
+        drop = top[:, 2] - toe[:, 2]
+        stations = np.flatnonzero((drop > 0.05) & shapely.intersects_xy(zone, *toe[:, :2].T))
+        if not len(stations):
+            continue
+        feet = toe[stations].copy()
+        bank = ground(*feet[:, :2].T)
+        gap = feet[:, 2] - bank
+        # Fade at the authored limits and avoid changing an ordinary buried skirt.
+        inset = shapely.distance(shapely.points(feet[:, :2]), zone.boundary)
+        blend = np.clip(inset / PORTAL_FEATHER_M, 0.0, 1.0)
+        use = gap > CROSSING_DROP_M
+        if clearance is not None and not clearance.is_empty:
+            for k in np.flatnonzero(use):
+                crown = top[stations[k], :2]
+                ray = LineString([crown, feet[k, :2]])
+                overlap = shapely.get_coordinates(ray.intersection(clearance))
+                if len(overlap):
+                    run = np.linalg.norm(overlap - crown, axis=1).min()
+                    use[k] = run > 0.05
+                    if use[k]:
+                        feet[k, :2] = ray.interpolate(run).coords[0]
+        if use.any():
+            idx = 2 * stations[use] + 1
+            p.V = p.V.copy()
+            p.UV = p.UV.copy()
+            p.V[idx, :2] = feet[use, :2]
+            bottom = ground(*p.V[idx, :2].T) - SOFT_UNDER
+            p.V[idx, 2] -= blend[use] * np.maximum(p.V[idx, 2] - bottom, 0.0)
+            p.UV[idx] = p.V[idx, :2]
+            count += len(idx)
+    return count
+
+
 def separate_upper_verges(buf, road_parts, hf, z, lowered):
     """Keep elevated verges separate from the lower terrain grid in a cut."""
+    nearby = ndimage.maximum_filter(lowered, size=3)
+    soil = ndimage.minimum_filter(z, size=3)
     count = 0
     for p in road_parts:
         if not p.src.endswith(":vg") or not len(p.T):
             continue
         i = np.clip(np.rint(p.V[:, 0] - hf.x0).astype(int), 0, z.shape[1] - 1)
         j = np.clip(np.rint(hf.y1 - p.V[:, 1]).astype(int), 0, z.shape[0] - 1)
-        elevated = lowered[j, i] & (p.V[:, 2] > z[j, i] + CROSSING_DROP_M)
+        elevated = nearby[j, i] & (p.V[:, 2] > soil[j, i] + CROSSING_DROP_M)
         separate = elevated[p.T].any(axis=1)
         if separate.any():
             buf.add(p.layer, p.mat, p.V, p.UV, p.T[separate], src=p.src + ":upper", UV1=p.UV1, COL=p.COL)
@@ -134,6 +247,17 @@ def grade_wall_toes(z, hf, parts, protected, surface, *, carriage_floor=None, pa
         blend = np.clip((GRADE_REACH_M - dist) / 4.0, 0.0, 1.0)
         graded = ht + blend * (target - ht)
         if carriage_floor is not None:
+            # A common longitudinal profile on both sides of the face
+            # prevents each grid diagonal from following a different soil
+            # level at the toe. Interpolate between wall stations across
+            # the full width of the near-terrain cells.
+            chainage = np.r_[0., np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+            unit = tangent / np.maximum(length[:, None], 1e-9)
+            along = np.sum((xy - P[k.ravel()]) * unit[k.ravel()], axis=1).reshape(ht.shape)
+            profile = np.interp(chainage[k] + along, chainage, low) - TOE_PROFILE_UNDER_M
+            toe = np.clip((WALL_BERM_M - dist) / (WALL_BERM_M - TOE_BLEND_M), 0.0, 1.0)
+            toe = toe * toe * (3.0 - 2.0 * toe)
+            graded += toe * (profile - graded)
             # A portal can straddle the feather. Do not mix the upper level
             # back into a lower carriageway cell there.
             graded = np.where(road, np.minimum(graded, floor), graded)

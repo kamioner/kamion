@@ -169,3 +169,26 @@ przy E −236,008, N 90,999, około 6,33 m nad obniżonym węzłem. Przy
 wczytaniu mogło to podnieść siatkę. Trójkąty pobocza nad obniżonym
 terenem są teraz emitowane z drogą jako własna powierzchnia. Zachowują
 geometrię i materiał, a nie zasilają dolnej siatki.
+
+## DW669, iteracja 2 odbioru #12
+
+Pod górnymi nawierzchniami Wiaduktu i południowych Starosielc podłoga obejmuje także pas rozdziału i pobocza.
+Obrys `portals[].polygon_en` określa zakres pełnego obniżenia, a
+`lower_osm_ways` wybiera wyłącznie jezdnie dolne jako źródło rzędnych.
+W oczkach asfaltu pozostaje dotychczasowe przykrycie gruntem od dołu.
+Poza asfaltem podłoga przechodzi od najbliższej dolnej krawędzi do pasa
+zieleni, ograniczona przez najniższe trójkąty rzeczywistych poboczy.
+Maksymalny wznios 0,30 m oraz wygaszenie na 4 m są wartościami WORKING_VALUE.
+
+Obie strony lica mapowanego muru korzystają przy stopie ze wspólnego
+profilu wzdłużnego. Rzędne są interpolowane między stacjami muru,
+a dolna jezdnia zachowuje limit podłogi w oczkach asfaltu. Profil
+ławy leży 0,25 m poniżej próbki z niższej strony (WORKING_VALUE).
+Do ławy dopasowuje się dolne trawiaste pobocze wraz z jego kolizją.
+W Starosielcach obrys `bank_joins_en` wydłuża fartuch górnego pobocza
+do skarpy, zachowując rzędną korony. Jeśli stopa zachodzi na asfalt dolny,
+cofa się do jego obrysu powiększonego o 0,25 m jako zapas
+na przebieg wstęgi między stacjami. Zasięg i progi dopasowania są WORKING_VALUE.
+Górne obrzeża są wydzielane po wygenerowaniu fartuchów chodnikowych.
+W obrysie przejazdu status obrzeża wynika z różnicy do dolnej siatki
+również tam, gdzie jej rzędna pozostawała już na dolnym poziomie.
