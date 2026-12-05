@@ -3248,3 +3248,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Cztery regresje na starej wersji kończą się oczekiwanym niepowodzeniem. Pełna bramka zwracała 0 dla nadmiarowych i brakujących pól w obu wejściach.
 - Następny krok: wdrożyć sprawdzanie szerokości w `read_metric_rows`, potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py`.
+
+- Krok 3. Wspólny czytnik odrzuca złą szerokość przed przypisaniem wartości do nagłówków. Rozbieżność wskazuje fizyczną linię początku rekordu. Testy parsera i bramek: 88 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.

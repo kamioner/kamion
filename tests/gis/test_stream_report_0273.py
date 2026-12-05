@@ -205,7 +205,7 @@ def test_full_gate_keeps_invalid_private_memory_diagnostic(timely_log, tmp_path,
     ("frames", "2,0.033,16.667,40,0,0,0,0,", 8, 9),
     ("frames", "2,0.033,16.667,0,0,0,0", 8, 7),
     ("memory", "2,5000,6500,6000", 3, 4),
-    ("memory", "2,5000", 3, 2),
+    ("memory", '"2\n",5000', 3, 2),
 ])
 def test_full_gate_checks_csv_record_width(
         timely_log, tmp_path, capsys, option, malformed_row, expected_width, actual_width):
@@ -556,7 +556,7 @@ def test_non_finite_memory_limit_is_invalid(timely_log, tmp_path, capsys, limit_
     ("1,16\n2,NaN\n3,invalid\n4,-1\n", 1, 3, 0),
     ("1,NaN\n2,invalid\n3,-1\n", 0, 3, 1),
     ("", 0, 0, 1),
-    ("1,Inf\n2,-Inf\n3,0\n4,\n5,\n", 0, 5, 1),
+    ('1,Inf\n2,-Inf\n3,0\n4,\n5,""\n', 0, 5, 1),
     ("1,16\n", 1, 0, 0),
 ])
 def test_frame_sample_gate_and_json(tmp_path, capsys, rows, valid, rejected, exit_code):
