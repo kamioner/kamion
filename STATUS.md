@@ -3208,3 +3208,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 242/242 z czterema bramkami, audio 280/280 z jednym ostrzeżeniem SciPy, perf 111/111. Katalog repozytorium przechodzi `--check` z tym samym SHA-256. Obejrzano dwie plansze prób i cztery archiwalne PNG High dla dk65-06.
 - Następny krok: `Get-Content artifacts/codex-b497-s25/WYNIKI.md -Encoding utf8`; opublikować raport i dowody oraz potwierdzić sumy SHA-256 kopii.
+
+- Krok 5. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Potwierdzono SHA-256 18 plików i istnienie 17 celów odnośników. Kafle do odświeżenia: 0. Świeże High clear/overcast i próba startu w playerze: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b497-s25/WYNIKI.md' -Encoding utf8`; zintegrować gałąź i powtórzyć kontrolę katalogu oraz startu dk65-06.
