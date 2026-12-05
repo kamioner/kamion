@@ -3240,3 +3240,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda przed/po: duplikat i różnica liter 0/0 → 1/1, obie poprawne kontrole 0/0. Obejrzano dwa PNG. Lokalny odczyt 81 manifestów (5184 ID) wykazał 0 kolizji. Opublikowano WYNIKI.md i dowody, zgodne SHA-256 11 plików. Unity i przypięte produkty #12 pozostają UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b498-s25/WYNIKI.md' -Encoding utf8`, potem `& $wg -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport` na przypiętych produktach.
+
+## codex-b501-s25
+
+- Krok 1. Raport rundy 55 i kod potwierdzają lukę B-501. `UnityPlayer.dll` jest chroniona, a DLL backendu wypada poza plan. HANDOVER i centralne raporty nie zawierają dowodu wdrożenia poprawki.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/dist/test_package_windows.py -k b501` po dodaniu przypadków regresji.
