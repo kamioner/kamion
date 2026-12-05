@@ -14,6 +14,11 @@ wariant. Pozostałe poprawki to odporność narzędzi buildu i menu.
    zagnieżdża zestawów), a `--check` zgłasza brak lub nieaktualność. Rozmiar APK: **ESTIMATED 1407–1948 MB** (recenzja #104,
    jak `all`). HANDOVER s22 podaje build lidera `-Regions d67-full` = 1 821 MB. To nie mój pomiar, a build był z drzewa
    `-dirty`. Według D72 limit wynosi 10 GB.
+
+   B-512: nazwy zestawów są unikalne bez rozróżniania wielkości liter, zgodnie z `RegionCatalog.FindSet`.
+   Eksporter we wszystkich trybach kończy kodem 1 przed odświeżaniem i zapisem, wskazując oryginalną pisownię
+   oraz indeksy obu wpisów w `sets` (od zera). Odświeżenie pojedynczego zestawu pochodnego przywraca jego
+   kanoniczną pisownię w tym samym miejscu tablicy.
 2. **Pusta lista po rozwiązaniu jest błędem buildu.** `RegionBuildList.ResolveRegions`: gdy podano `-regions` lub
    `-regionsFile`, a wynik jest pusty (`-Regions ','`, plik z `"regions": []`), build kończy się błędem z komunikatem
    „resolves to no region”. Bez argumentów lista scen zostaje bez zmian.

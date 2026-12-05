@@ -3336,3 +3336,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dopisano 24 warianty powtórzeń i próbę pojedynczej nazwy pochodnej o innej pisowni. Przed poprawką wszystkie 25 regresji wykazało problem.
 - Następny krok: wdrożyć walidację przed odświeżaniem oraz uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py`.
+
+- Krok 3. Eksporter odrzuca zduplikowane nazwy przed rejestracją i odświeżaniem oraz przywraca kanoniczną pisownię pojedynczego zestawu pochodnego w miejscu. Testy katalogu i cztery bramki GIS: 162 zaliczone.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b512-s25/proba.py`, następnie testy perf i audio.
