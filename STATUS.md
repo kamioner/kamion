@@ -3425,3 +3425,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b524-s25 — rozpoznanie
 - Runda 66 i HANDOVER potwierdzają otwarte B-524. Plansza dekoduje wymagane PNG przed kontrolą ekspozycji. Próba bazowa R66: 45 B, kod 1, 0/3 świeżych plików, 3/3 starych sum bez zmian.
 - Następny krok poleceniem `Get-Content scripts/gate3_evidence.py | Select-Object -Skip 385 -First 165` i dodanie regresji CLI dla obu pozycji panelu.
+
+- Regresja CLI odtworzyła traceback na bazie w 4/4 wariantach (pusty katalog lub po PASS, overcast w panelu głównym lub miniaturze). Log: artifacts/codex-b524-s25/pytest-before.log.
+- Następny krok: zabezpieczyć panele edytora, a potem uruchomić `wgpy.cmd -X utf8 -B -m pytest -q tests/gate3/test_editor_renders.py -k truncated`.
