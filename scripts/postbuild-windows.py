@@ -270,29 +270,30 @@ def corridor_ready(regions: list[str], tiles: list[str] | None) -> bool:
 
 def write_launchers(build_dir: Path, regions: list[str] | None, tiles: list[str] | None = None) -> tuple[list[str], list[str]]:
     """Kamion-okno.cmd, Kamion-d3d12.cmd, Kamion-<id>.cmd per region and, when the corridor can stream
-    (corridor_ready), Kamion-korytarz.cmd + Kamion-korytarz-d3d12.cmd. regions = None preserves existing region launchers
-    when the scope is unknown. tiles = regions with a Low tile scene in the
+    (corridor_ready), Kamion-korytarz.cmd + Kamion-korytarz-d3d12.cmd. regions = None leaves region and corridor launchers
+    untouched when the scope is unknown. tiles = regions with a Low tile scene in the
     build (tile_regions_from_log); None = unknown (no gate on tiles). Returns (written names, skipped ids)."""
     written, skipped = [], []
     (build_dir / WINDOW_LAUNCHER).write_bytes(launcher_text(windowed=True).encode("ascii"))
     written.append(WINDOW_LAUNCHER)
     (build_dir / D3D12_LAUNCHER).write_bytes(launcher_text(D3D12_ARG).encode("ascii"))
     written.append(D3D12_LAUNCHER)
-    for rid in regions or []:
+    if regions is None:
+        return written, skipped
+    for rid in regions:
         if not REGION_ID_RE.match(rid) or launcher_name(rid) in RESERVED_LAUNCHERS:
             skipped.append(rid)
             continue
         (build_dir / launcher_name(rid)).write_bytes(launcher_text(f"-scene {rid}").encode("ascii"))
         written.append(launcher_name(rid))
-    if corridor_ready(regions or [], tiles):
+    if corridor_ready(regions, tiles):
         (build_dir / CORRIDOR_LAUNCHER).write_bytes(CORRIDOR_TEXT.encode("ascii"))
         (build_dir / CORRIDOR_D3D12_LAUNCHER).write_bytes(corridor_d3d12_text().encode("ascii"))
         written.extend(CORRIDOR_LAUNCHERS)
     else:
         for name in CORRIDOR_LAUNCHERS:
             (build_dir / name).unlink(missing_ok=True)
-    if regions is not None:
-        remove_stale_region_launchers(build_dir, written)
+    remove_stale_region_launchers(build_dir, written)
     return written, skipped
 
 
@@ -333,7 +334,10 @@ def main(argv: list[str] | None = None) -> int:
         tiles = tile_regions_from_scenes(scenes)
         doc = write_build_id(b, data_manifest(b), a.git_sha)
         written, skipped = write_launchers(b, regions if a.log is not None else None, tiles)
-        if all(r in regions for r in CORRIDOR_NEEDS) and CORRIDOR_LAUNCHER not in written:
+        if a.log is None:
+            print("WARNING: scene scope is unknown without --log; region and corridor launchers left untouched",
+                  file=sys.stderr)
+        elif all(r in regions for r in CORRIDOR_NEEDS) and CORRIDOR_LAUNCHER not in written:
             print(f"WARNING: {CORRIDOR_LAUNCHER} not written - tile scene of {', '.join(CORRIDOR_TILES)} not in the build "
                   "(reimport with scripts/import-region.ps1, ADR 0235)", file=sys.stderr)
         print(json.dumps({**doc, "regionIds": regions, "tileRegionIds": tiles, "launchers": written,

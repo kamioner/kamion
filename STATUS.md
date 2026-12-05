@@ -3174,3 +3174,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda CLI odtworzyła 0/2 po ponowieniu bez logu, przy niezmienionych 4/4 pozostałych skrótów i contentHash 996e9e651892.
 - Następny krok po poprawce: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b493-s25/proba.py po`.
+
+- Krok 3. Postbuild pomija aktualizację skrótów zależnych od scen przy braku --log i sygnalizuje nieznany zakres na stderr. Sonda po poprawce: 2/2 z identycznym SHA-256, 0/2 bez Low Tile lub w świeżym katalogu bez logu, contentHash 996e9e651892.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

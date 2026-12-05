@@ -136,6 +136,32 @@ def test_cli_warns_when_corridor_tiles_missing(tmp_path, capsys):
     assert "Kamion-korytarz.cmd not written" in cap.err
 
 
+@pytest.mark.parametrize("existing", [False, True], ids=["fresh", "repeat"])
+def test_postbuild_without_log_leaves_corridor_launchers_untouched(tmp_path, capsys, existing):
+    build = make_build(tmp_path, CORRIDOR_LOG)
+    args = [str(build), "--git-sha", SHA]
+    with_log = [*args, "--log", str(tmp_path / "build-win.log")]
+    corridor = [build / name for name in pb.CORRIDOR_LAUNCHERS]
+    if existing:
+        assert pb.main(with_log) == 0
+        before = json.loads(capsys.readouterr().out)
+        original = [path.read_bytes() for path in corridor]
+
+    assert pb.main(args) == 0
+    result = capsys.readouterr()
+    after = json.loads(result.out)
+    assert "scene scope is unknown without --log" in result.err
+    assert after["launchers"] == [pb.WINDOW_LAUNCHER, pb.D3D12_LAUNCHER]
+    if existing:
+        assert [path.read_bytes() for path in corridor] == original
+        assert after["contentHash"] == before["contentHash"]
+        assert pb.main(with_log) == 0
+        assert json.loads(capsys.readouterr().out)["contentHash"] == before["contentHash"]
+        assert [path.read_bytes() for path in corridor] == original
+    else:
+        assert not any(path.exists() for path in corridor)
+
+
 # ---------------------------------------------------------------- postbuild -> package (zip plan)
 
 def test_postbuild_launchers_reach_the_zip_with_readme(tmp_path, capsys):
