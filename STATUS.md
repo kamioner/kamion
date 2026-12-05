@@ -3459,3 +3459,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zaliczone 328/328 dla zakresu #12 i GIS (77/77 budżetów), 111/111 perf i 286/286 audio z jednym ostrzeżeniem SciPy. Obejrzano cztery PNG. Raport i dowody przygotowano w `artifacts/codex-b528-s25/`. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 i integracji, z zatwierdzonym `$stage`. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`. Kontrola Unity i High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r70-s25 — nowe luki offline
+
+- Krok 1. Przeczytano zasady, plan i odbiór #12, HANDOVER, raport rundy 69 oraz ADR 0261, 0271, 0273, 0356 i 0358. Porównano kandydatów z wcześniejszymi rundami. Do odtworzenia wybrano dokumentację formatu KRTG v3 w ofercie oraz sprzeczne wpisy decyzji w JSON odbioru.
+- Następny krok po przygotowaniu izolowanych prób. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r70-s25/proba.py`
