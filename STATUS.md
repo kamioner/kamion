@@ -3022,3 +3022,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. PASS offline. Dystrybucja i cztery bramki GIS 407/407, audio 280/280 z ostrzeżeniem SciPy, perf 111/111. Obejrzano cztery PNG. Sprawdzono centralną kopię dowodów. Brak wskazań do odświeżenia kafli. Unity i player #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b474-s25` w worktree integracyjnym, następnie preflight obu etapów i kontrola Unity według `artifacts/codex-b474-s25/WYNIKI.md`.
+
+## codex-b476-s25
+
+- Krok 1. Sprawdzono zasady, ADR 0246, kod, HANDOVER i centralne WYNIKI. B-476 pozostaje otwarte na `01bd4736d`. Sonda CLI przed zmianą dała 0 dla zgodnego PNG, 0 dla podmiany 1280 × 720 i 6 dla uciętego PNG.
+- Następny krok po wdrożeniu kontroli wymiarów `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_g3_poses.py`.
