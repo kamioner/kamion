@@ -134,11 +134,14 @@ def test_full_gate_requires_frame_evidence_and_checks_spike_limit(
     report = json.loads(capsys.readouterr().out)
     assert report["mode"] == "full_gate"
     assert report["frame_status"] == expected_status
+    failures = report["gate_failures"]
+    if frame_ms == "NaN":
+        assert failures.pop(0) == f"--frames {frames}: rejected 1 frame_ms sample(s)"
     if failure is None:
         assert report["frames"]["over_threshold"] == 12
-        assert report["gate_failures"] == []
+        assert failures == []
     else:
-        [reason] = report["gate_failures"]
+        [reason] = failures
         assert failure in reason
         if frame_ms is None:
             assert "--frames" in reason
@@ -152,6 +155,49 @@ def test_full_gate_requires_memory_evidence_and_limit(timely_log, tmp_path, caps
     assert len(report["gate_failures"]) == 2
     assert any("--memory-limit-mb" in failure for failure in report["gate_failures"])
     assert any("--memory with working_set_mb" in failure for failure in report["gate_failures"])
+
+
+@pytest.mark.parametrize("bad_row", ["1,NaN\n", "1\n"])
+@pytest.mark.parametrize("option", ["frames", "memory"])
+def test_full_gate_rejects_mixed_required_samples(timely_log, tmp_path, capsys, option, bad_row):
+    frames = tmp_path / "frametimes.csv"
+    memory = tmp_path / "mem.csv"
+    frames.write_text("frame,frame_ms\n0,16\n" + (bad_row if option == "frames" else ""), encoding="utf-8")
+    memory.write_text("t_s,working_set_mb\n0,5000\n" + (bad_row if option == "memory" else ""), encoding="utf-8")
+    args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "6144"]
+    path, field = (frames, "frame_ms") if option == "frames" else (memory, "working_set_mb")
+    reason = f"--{option} {path}: rejected 1 {field} sample(s)"
+
+    for mode in ([], ["--gate"], ["--full-gate"]):
+        full = mode == ["--full-gate"]
+        assert sr.main(args + mode + ["--json"]) == int(full)
+        report = json.loads(capsys.readouterr().out)
+        assert report["gate_failures"] == ([reason] if full else [])
+        assert report["frame_status"] == "assessed"
+        assert report["frames"]["frames"] == 1
+        assert report["frames"]["max"] == 16
+        assert report["frames"]["rejected_frames"] == int(option == "frames")
+        assert report["memory"]["samples"] == 1
+        assert report["memory"]["peak_working_set_mb"] == 5000
+        assert report["memory"]["rejected_working_set_samples"] == int(option == "memory")
+
+    assert sr.main(args + ["--full-gate"]) == 1
+    assert f"FULL GATE  FAIL: {reason}" in capsys.readouterr().out
+
+
+def test_full_gate_keeps_invalid_private_memory_diagnostic(timely_log, tmp_path, capsys):
+    frames = tmp_path / "frametimes.csv"
+    frames.write_text("frame_ms\n16\n", encoding="utf-8")
+    memory = tmp_path / "mem.csv"
+    memory.write_text("working_set_mb,private_mb\n5000,NaN\n", encoding="utf-8")
+    args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "6144", "--full-gate", "--json"]
+
+    assert sr.main(args) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["gate_failures"] == []
+    assert report["memory"]["rejected_private_samples"] == 1
 
 
 @pytest.mark.parametrize(("option", "column", "prefix", "values"), [

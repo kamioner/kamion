@@ -2915,3 +2915,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony. 276/276 testów, 4 obejrzane PNG. WYNIKI.md z B-459 i B-460 oraz dowodami zapisany w worktree i skopiowany do katalogu centralnego. Unity, import i generatory świata: 0 uruchomień.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r38-s25/WYNIKI.md'` i zlecenie obu pozycji z TOP-20.
+
+## codex-b459-s25
+- Przeczytano reguły, ADR 0273 i raport rundy 38. HANDOVER, raporty i kod wskazują lukę otwartą. Na bazie a9ca0a11b obie mieszane próby i oba ucięte wiersze dały kod 0 w pełnej bramce.
+- Następny krok po zmianie warunku pełnej bramki: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_stream_report_0273.py`.
+
+- Pełna bramka odrzuca utratę próbek frame_ms lub working_set_mb i podaje wejście, pole oraz licznik. Testy raportu streamingu: 73/73.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Sonda CLI przed i po potwierdziła 4 zmiany kodu 0 → 1 oraz zachowanie statystyk we wszystkich 7 próbach. Cały zestaw pytest: 150/150 w 64,85 s.
+- Następny krok po obejrzeniu PNG i zapisaniu raportu: `Get-Content -Encoding utf8 artifacts/codex-b459-s25/WYNIKI.md`.
+
+- Obejrzano plansze przed/po oraz archiwalne kadry High clear i overcast. Raport WYNIKI.md i dowody zapisano w dwóch lokalizacjach. Unity i generatory świata: 0 uruchomień, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b459-s25/WYNIKI.md'` i odbiór kopii telemetrii zgodnie z raportem.
