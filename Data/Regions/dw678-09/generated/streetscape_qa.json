@@ -17,49 +17,125 @@
    "status": "applied",
    "supports": [
     {
-     "bottom_m": 119.82,
-     "ground_m": 120.47,
+     "bottom_m": 119.79,
+     "foundations": [
+      {
+       "bottom_m": 119.79,
+       "ground_m": 120.44,
+       "part": "body"
+      },
+      {
+       "bottom_m": 119.98,
+       "ground_m": 121.27,
+       "part": "south_wing"
+      },
+      {
+       "bottom_m": 119.92,
+       "ground_m": 120.57,
+       "part": "north_wing"
+      }
+     ],
+     "ground_m": 120.44,
      "kind": "abutment",
      "station_m": 0.0
     },
     {
-     "bottom_m": 114.02,
-     "ground_m": 114.67,
+     "bottom_m": 113.71,
+     "foundations": [
+      {
+       "bottom_m": 113.71,
+       "ground_m": 114.36,
+       "part": "footing"
+      }
+     ],
+     "ground_m": 114.36,
      "kind": "pier",
      "station_m": 30.36
     },
     {
-     "bottom_m": 114.81,
-     "ground_m": 115.46,
+     "bottom_m": 114.74,
+     "foundations": [
+      {
+       "bottom_m": 114.74,
+       "ground_m": 115.39,
+       "part": "footing"
+      }
+     ],
+     "ground_m": 115.39,
      "kind": "pier",
      "station_m": 61.33
     },
     {
-     "bottom_m": 114.95,
-     "ground_m": 115.6,
+     "bottom_m": 114.86,
+     "foundations": [
+      {
+       "bottom_m": 114.86,
+       "ground_m": 115.51,
+       "part": "footing"
+      }
+     ],
+     "ground_m": 115.51,
      "kind": "pier",
      "station_m": 92.16
     },
     {
-     "bottom_m": 115.17,
-     "ground_m": 115.82,
+     "bottom_m": 115.14,
+     "foundations": [
+      {
+       "bottom_m": 115.14,
+       "ground_m": 115.79,
+       "part": "footing"
+      }
+     ],
+     "ground_m": 115.79,
      "kind": "pier",
      "station_m": 122.93
     },
     {
      "bottom_m": 115.2,
+     "foundations": [
+      {
+       "bottom_m": 115.2,
+       "ground_m": 115.85,
+       "part": "footing"
+      }
+     ],
      "ground_m": 115.85,
      "kind": "pier",
      "station_m": 153.54
     },
     {
-     "bottom_m": 114.34,
-     "ground_m": 114.99,
+     "bottom_m": 114.28,
+     "foundations": [
+      {
+       "bottom_m": 114.28,
+       "ground_m": 114.93,
+       "part": "footing"
+      }
+     ],
+     "ground_m": 114.93,
      "kind": "pier",
      "station_m": 184.0
     },
     {
      "bottom_m": 120.28,
+     "foundations": [
+      {
+       "bottom_m": 120.28,
+       "ground_m": 120.93,
+       "part": "body"
+      },
+      {
+       "bottom_m": 120.52,
+       "ground_m": 122.26,
+       "part": "south_wing"
+      },
+      {
+       "bottom_m": 120.28,
+       "ground_m": 120.93,
+       "part": "north_wing"
+      }
+     ],
      "ground_m": 120.93,
      "kind": "abutment",
      "station_m": 212.5
@@ -68,7 +144,7 @@
    "tris": {
     "buildings": 8907,
     "buildings_low": 2119,
-    "collision": 80,
+    "collision": 240,
     "markings": 1152
    }
   }
