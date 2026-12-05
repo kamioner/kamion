@@ -3092,3 +3092,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Bramki GIS 77/77. Obejrzano dwie plansze prób i archiwalną parę High clear/overcast. Przygotowano trzy propozycje B-483–B-485 na odrębnych plikach.
 - Następny krok: `Get-Content artifacts/codex-backlog-r49-s25/pytest-narzedzia.log -Tail 10`, uzupełnić wyniki i skopiować dowody do centralnego katalogu zadania.
+
+- Krok 4. Testy narzędzi 136/136 i GIS 77/77. Raport i dowody skopiowane do centralnego katalogu zadania, zweryfikowane SHA-256 oraz odnośnikami. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r49-s25/WYNIKI.md'`, zweryfikować ID i zlecić B-483–B-485 oddzielnie.
