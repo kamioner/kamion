@@ -3285,3 +3285,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. CLI odrzuca niefinitywne przesunięcie przed odczytem CSV i zwraca `invalid_offset`. Zaktualizowano ADR 0333. Pełny zestaw PCPerf: 268 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio oraz sonda CLI przed i po.
+
+- Krok 4. Budżety GIS 77/77, tools/perf 111/111, audio 294/294 z jednym ostrzeżeniem SciPy. Sonda porównała 12 prób na wersję i potwierdziła 6 odmów bez `--json` po poprawce. Obejrzano PNG przed i po oraz archiwalną parę High.
+- Następny krok: zapisać `artifacts/codex-b507-s25/WYNIKI.md`, skopiować dowody do centralnych artefaktów i porównać SHA-256.
