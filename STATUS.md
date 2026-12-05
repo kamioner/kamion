@@ -3027,3 +3027,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, ADR 0246, kod, HANDOVER i centralne WYNIKI. B-476 pozostaje otwarte na `01bd4736d`. Sonda CLI przed zmianą dała 0 dla zgodnego PNG, 0 dla podmiany 1280 × 720 i 6 dla uciętego PNG.
 - Następny krok po wdrożeniu kontroli wymiarów `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_g3_poses.py`.
+
+- Krok 2. Weryfikator porównuje IHDR poprawnego PNG z wpisem manifestu o tej samej nazwie. Sonda przed/po dała 0 → 0 dla zgodnego PNG, 0 → 6 dla podmiany i 6 → 6 dla ucięcia. Atrapa High overcast przy szerokości 640 zwróciła 0. Testy G3: 44 zaliczone, 6 pominiętych na Windows.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

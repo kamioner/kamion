@@ -307,10 +307,10 @@ def parse_player_log(text: str, run_id: str) -> dict:
     }
 
 
-def valid_capture_png(data: bytes) -> bool:
-    """Validate the player's non-interlaced 8-bit PNG through its filtered pixel rows."""
+def capture_png_size(data: bytes) -> tuple[int, int] | None:
+    """Return the IHDR dimensions after validating the player's PNG through its filtered pixel rows."""
     if not data.startswith(PNG_MAGIC):
-        return False
+        return None
     view = memoryview(data)
     inflater = zlib.decompressobj()
     offset = len(PNG_MAGIC)
@@ -321,46 +321,48 @@ def valid_capture_png(data: bytes) -> bool:
         length, kind = struct.unpack_from(">I4s", view, offset)
         end = offset + 8 + length
         if end + 4 > len(data) or zlib.crc32(view[offset + 4:end]) != struct.unpack_from(">I", view, end)[0]:
-            return False
+            return None
         payload = view[offset + 8:end]
         if offset == len(PNG_MAGIC):
             if kind != b"IHDR" or length != 13:
-                return False
+                return None
             width, height, depth, color, compression, filtering, interlace = struct.unpack(">IIBBBBB", payload)
             channels = {0: 1, 2: 3, 4: 2, 6: 4}.get(color)
             if not (0 < width < 2**31 and 0 < height < 2**31 and channels and depth == 8):
-                return False
+                return None
             if (compression, filtering, interlace) != (0, 0, 0):
-                return False
+                return None
             stride = 1 + width * channels
             expected = stride * height
         elif kind == b"IDAT":
             if after_idat:
-                return False
+                return None
             in_idat = True
             pending = payload
             try:
                 while True:
                     rows = inflater.decompress(pending, min(block_size, expected - decoded + 1))
                     if inflater.unused_data or decoded + len(rows) > expected:
-                        return False
+                        return None
                     # Every row starts with a filter byte, including rows split across inflate blocks.
                     if max(rows[(-decoded) % stride::stride], default=0) > 4:
-                        return False
+                        return None
                     decoded += len(rows)
                     pending = inflater.unconsumed_tail
                     if not pending and (len(rows) < block_size or inflater.eof):
                         break
             except zlib.error:
-                return False
+                return None
         elif kind == b"IEND":
-            return length == 0 and end + 4 == len(data) and inflater.eof and decoded == expected
+            if length == 0 and end + 4 == len(data) and inflater.eof and decoded == expected:
+                return width, height
+            return None
         else:
             if not kind.isalpha() or not kind[2:3].isupper() or not kind[:1].islower():
-                return False
+                return None
             after_idat = in_idat
         offset = end + 4
-    return False
+    return None
 
 
 def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: str, run_id: str, timed_out: bool = False,
@@ -374,15 +376,18 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
     missing = [n for n in expected if n not in found]
     unexpected = [n for n in found if n not in expected]
     bad_png, dups, seen = [], [], {}
+    png_sizes = {}
     for n in found:
         try:
             data = (out_dir / n).read_bytes()
         except OSError:
             bad_png.append(n)
             continue
-        if not valid_capture_png(data):
+        size = capture_png_size(data)
+        if size is None:
             bad_png.append(n)
             continue
+        png_sizes[n] = size
         h = hashlib.md5(data).hexdigest()
         if h in seen:
             dups.append(f"{n} == {seen[h]}")
@@ -400,7 +405,8 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
         problems.append(f"{MANIFEST_NAME} missing")
     settle_timeouts = 0
     if manifest is not None:
-        if manifest.get("schema") != CAPTURE_SCHEMA:
+        current_schema = manifest.get("schema") == CAPTURE_SCHEMA
+        if not current_schema:
             problems.append(f"manifest schema {manifest.get('schema')!r} != {CAPTURE_SCHEMA}")
         else:
             manifest_lighting = manifest.get("lighting")
@@ -414,9 +420,23 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
         if manifest.get("run") != run_id:
             problems.append(f"manifest run {manifest.get('run')!r} != {run_id!r} (stale folder?)")
         shots = manifest.get("shots") or []
-        ok_files = sorted(s.get("file") for s in shots if s.get("status") in ("OK", "TIMEOUT") and s.get("file"))
-        if ok_files != sorted(n for n in found if n not in bad_png):
-            problems.append(f"manifest lists {len(ok_files)} frame(s), folder holds {len(found) - len(bad_png)} PNG")
+        ok_shots = [s for s in shots if s.get("status") in ("OK", "TIMEOUT") and s.get("file")]
+        ok_files = sorted(s["file"] for s in ok_shots)
+        if ok_files != sorted(png_sizes):
+            problems.append(f"manifest lists {len(ok_files)} frame(s), folder holds {len(png_sizes)} PNG")
+        if current_schema:
+            for shot in ok_shots:
+                name = shot["file"]
+                width, height = shot.get("width"), shot.get("height")
+                if "width" not in shot or "height" not in shot:
+                    problems.append(f"{name}: manifest shot dimensions missing (width and height required)")
+                elif any(type(value) is not int or not 0 < value < 2**31 for value in (width, height)):
+                    problems.append(f"{name}: invalid manifest shot dimensions (width={width!r}, height={height!r}; "
+                                    "expected positive PNG integers below 2^31)")
+                elif name in png_sizes and png_sizes[name] != (width, height):
+                    actual_width, actual_height = png_sizes[name]
+                    problems.append(f"{name}: PNG dimensions mismatch: expected {width}x{height}, "
+                                    f"read {actual_width}x{actual_height}")
         if int(manifest.get("failed") or 0) > 0:
             problems.append(f"manifest failed={manifest.get('failed')}: {'; '.join(manifest.get('errors') or [])[:300]}")
         settle_timeouts = int(manifest.get("timeout") or 0)

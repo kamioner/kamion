@@ -26,9 +26,10 @@ def png_chunk(tag, data):
     return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
 
 
-def png(seed: int) -> bytes:
-    raw = b"".join(b"\x00" + bytes([(seed * 7 + x + y) % 256 for x in range(8)]) for y in range(8))
-    return (b"\x89PNG\r\n\x1a\n" + png_chunk(b"IHDR", struct.pack(">IIBBBBB", 8, 8, 8, 0, 0, 0, 0))
+def png(seed: int, width: int = 8, height: int = 8) -> bytes:
+    row = b"\x00" + bytes([seed % 256]) * width
+    raw = row * height
+    return (b"\x89PNG\r\n\x1a\n" + png_chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0))
             + png_chunk(b"IDAT", zlib.compress(raw)) + png_chunk(b"IEND", b""))
 
 
@@ -56,6 +57,7 @@ def main(argv):
         return 2
     doc = json.loads((repo / gp.RESOURCE_REL).read_text(encoding="utf-8"))
     poses = gp.select(doc, arg(argv, "g3pose_only", ""))
+    width = int(arg(argv, "g3pose_width", gp.OUT_WIDTH))
     out.mkdir(parents=True, exist_ok=True)
     lines += [f"[G3POSE] BEGIN run={run} poses={len(poses)} total={doc['count']} tier={arg(argv, 'tier')} lighting={light} width={arg(argv, 'g3pose_width')} dir={out}",
               "[G3POSE] build=fake device='fake' gpu='fake' renderScale=1 msaa=4 screen=1600x900"]
@@ -66,9 +68,11 @@ def main(argv):
             shots.append({"index": p["index"], "id": p["id"], "status": "FAIL", "reason": "IOException: disk full"})
             continue
         name = gp.frame_name(p, light)
-        (out / name).write_bytes(png(p["index"]))
-        shots.append({"index": p["index"], "id": p["id"], "file": name, "status": "OK", "width": p["out_width"], "height": p["out_height"]})
-        lines.append(f"[G3POSE] SHOT {i + 1}/{len(poses)} id={p['id']} file={name} size={p['out_width']}x{p['out_height']} settled=yes")
+        ref = p["reference"]
+        height = p["out_height"] if width == p["out_width"] else gp.out_height(width, ref["width"], ref["height"])
+        (out / name).write_bytes(png(p["index"], width, height))
+        shots.append({"index": p["index"], "id": p["id"], "file": name, "status": "OK", "width": width, "height": height})
+        lines.append(f"[G3POSE] SHOT {i + 1}/{len(poses)} id={p['id']} file={name} size={width}x{height} settled=yes")
     captured = sum(1 for s in shots if s["status"] == "OK")
     failed = len(shots) - captured
     if mode == "exception":

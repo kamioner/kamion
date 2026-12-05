@@ -103,6 +103,9 @@ Obsługiwany format zrzutu to 8-bitowy PNG bez przeplotu, z kanałami RGB lub sk
 Nazwy odrzuconych plików trafiają do `badPng`.
 Kontrola B-424 wymaga, aby `lighting` w manifeście `kamion/g3-poses-capture/1` zawierało rozpoznany preset
 i było identyczne z `--lighting`. Brak, nieznana wartość i rozbieżność mają osobne komunikaty w `problems`.
+Kontrola B-476 porównuje wymiary z IHDR poprawnego PNG z `shots[].width` i `shots[].height` wpisu o tej samej
+nazwie pliku (`OK` lub `TIMEOUT`). Brak, nieprawidłowa wartość lub rozbieżność daje kod 6 i komunikat w `problems`.
+Rozmiar z manifestu uwzględnia szerokość wybraną przez `-Width`.
 `-DryRun` drukuje plan i linie poleceń bez exe i bez Windows.
 
 P2 z recenzji s22 (`REVIEW-2026-11-15-s22-code-116.md`):
