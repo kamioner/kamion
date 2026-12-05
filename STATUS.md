@@ -3453,3 +3453,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba z manifestem testowym zwróciła błędny kod 0 w 10/10 przypadkach transformacji. Cztery kontrole bez wartości transformacji zaliczone. Log `artifacts/codex-b528-s25/pytest-przed.log`.
 - Następny krok po wdrożeniu kontroli. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py`
+
+- Krok 3. Preflight odrzuca każde pole transformacji z wartością różną od null i podaje indeks węzła obok kontekstu manifestu. Cały zestaw reimportu zaliczony 137/137, w tym 14/14 nowych prób i kontrola odczytu bez BIN.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py tests/dist/test_build12_scope_schema.py tests/dist/test_build12_region_scenes.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

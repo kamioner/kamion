@@ -212,6 +212,18 @@ def check_glb_accessor_ranges(accessors: object, views: list) -> None:
             )
 
 
+def check_glb_node_transforms(nodes: object) -> None:
+    if not isinstance(nodes, list):
+        return
+    # GlbReader sprawdza transformacje także w węzłach bez mesh i poza sceną.
+    for index, node in enumerate(nodes):
+        if not isinstance(node, dict):
+            continue
+        for field in ("translation", "rotation", "scale", "matrix"):
+            if node.get(field) is not None:
+                raise ValueError(f"nodes[{index}].{field}: GlbReader nie obsługuje transformacji węzłów")
+
+
 def check_glb_primitive_positions(document: dict, accessor_count: int) -> None:
     nodes = document.get("nodes")
     meshes = document.get("meshes")
@@ -293,6 +305,7 @@ def check_glb_header(path: Path) -> None:
 
         accessors = document.get("accessors")
         views = document.get("bufferViews")
+        check_glb_node_transforms(document.get("nodes"))
         check_glb_accessor_view_indices(accessors, len(views) if isinstance(views, list) else 0)
         check_glb_primitive_positions(document, len(accessors) if isinstance(accessors, list) else 0)
 
