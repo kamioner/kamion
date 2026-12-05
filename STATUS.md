@@ -3473,3 +3473,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzono trzy próby CLI rundy 69. Obie zamiany indeksu 0 na 1 zwróciły 1, a kontrola 0 i identyczny ZIP o 6 plikach danych. Obejrzano plansze porównawcze oraz archiwalne PNG High clear i overcast.
 - Następny krok po zakończeniu pytest. `Get-Content artifacts/codex-b531-s25/pytest-dist-gis.log,artifacts/codex-b531-s25/pytest-audio.log,artifacts/codex-b531-s25/pytest-perf.log -Tail 10`
+
+- Krok 5. Zaliczone 240/240 (eksport, pakowacz, GIS, w tym 77/77 testów budżetowych), 111/111 perf i 286/286 audio z jednym ostrzeżeniem SciPy. Zapisano WYNIKI.md i zweryfikowano kopię 14 plików dowodowych w katalogu centralnym. Kafle do odświeżenia: 0. Odbiór produktów #12 i świeże kadry High pozostają UNVERIFIED.
+- Następny krok lidera po publikacji #12 i integracji, z `$build12Copy` wskazującym kopię playera z migawką i nowym `$reviewOut`. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/prepare-odbl-review.py $build12Copy $reviewOut`
