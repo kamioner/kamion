@@ -3350,3 +3350,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, D84, raport rundy 61 i HANDOVER. B-516 jest otwarte. Skrypt zapisuje GUID w `.meta` przed scenami, a po błędzie gałąź `ok` pomija ponowienie.
 - Następny krok: dopisać odtwarzalną regresję i wykonać `pwsh -NoProfile -File tests/scripts/test-repin-generated-guids.ps1` na wersji bazowej.
+
+- Krok 2. Próba bazowa na dwóch scenach dla obu prefabów daje 6/11 zgodnych asercji. Po zdjęciu blokady kod wynosi 0, ale dla obu pojazdów zweryfikowano po 1 starym odwołaniu. Przypadek osieroconego `.meta` także nie przechodzi.
+- Następny krok: zapisywać sceny przed `.meta` i ponowić `pwsh -NoProfile -File tests/scripts/test-repin-generated-guids.ps1`.
