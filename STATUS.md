@@ -3174,3 +3174,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/map-audit-sheets.py`
 - Krok 3. Pusta selekcja kończy `sheets` kodem 1 bez otwierania katalogów wynikowych. Komunikat na stderr podaje katalog, prefiks i brak nowych plansz. Testy narzędzia: 10 PASS.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 4. PASS offline. Sonda CLI: 4 poprawne i 16 pustych przebiegów, SHA-256 wcześniejszych wyników zachowane, 6 PNG obejrzanych. Testy skryptów i cztery bramki GIS: 263 PASS w 87,20 s.
+- Krok 5. WYNIKI.md i dowody skopiowane do centralnych artifacts/codex-b494-s25 i sprawdzone przez SHA-256. Unity i regeneracja: 0 uruchomień. Do odświeżenia: 0 kafli.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b494-s25`. Następnie kontrola CLI i planowy odbiór High clear/overcast według WYNIKI.md.
