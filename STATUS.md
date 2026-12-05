@@ -3404,3 +3404,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Bramki GIS 77/77, perf 111/111, audio 286/286 (jedno ostrzeżenie SciPy o długości sygnału).
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b522-s25/proba.ps1` i przegląd plansz porównawczych.
+
+- Krok 4. Osiem prób CLI i dwa tryby zgodności potwierdzone. Obejrzano plansze przed i po oraz archiwalne ujęcia High clear/overcast. WYNIKI.md i dowody skopiowano do centralnego katalogu (40 zgodnych sum SHA-256). Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `& $wg -B scripts/stream-report.py --log $log --frames $frames --memory $memory --memory-limit-mb $limit --full-gate --json`, ponowić na kopii CSV bez wewnętrznego rekordu.
