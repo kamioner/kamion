@@ -3019,3 +3019,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Przekroje trójkątów GLB 2,5 m nad jezdnią wykazały dodatkowo 10 lic betonowych w obrębie 1,2 m od osi pasa Wiaduktu i 5 w Starosielcach. To zastępcze przyczółki z końców odcinków OSM. Dla wykopów pomijamy przyczółek tylko wtedy, gdy pod jego obrysem leży niższa jezdnia i bryła wejdzie w skrajnię. Test DW669/tunele 15/15.
 - Następny krok: `pwsh -File artifacts/codex-slope-w669-s25/regenerate.ps1` z poprawką przyczółków i ponowny skan przekroju.
+
+- Krok 6. Końcowy pytest 123/123 z testem przyczółków i czterema bramkami budżetowymi. Przygotowano tekstury High oraz staging Unity. Zapis regeneracji kierowany do rzeczywistej ścieżki worktree przez rozwiązanie aliasu C: do D:.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 artifacts/codex-slope-w669-s25/bridge-plane.py after` po wyjściu obu regeneracji. Następnie `pwsh -File artifacts/codex-slope-w669-s25/vqa.ps1`.
