@@ -3492,3 +3492,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano weryfikację SHA i relacji w przypiętym PBF, klasyfikację braków i ADR 0360. Testy ścisłego trybu i preflight 40/40.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B tools/worldgen/navgraph/build_route_graph.py --all --strict-restrictions --pbf Data/raw/osm/podlaskie-261108.osm.pbf --out-dir artifacts/codex-build12-krtg-s25/krtg`.
+
+- Krok 3. Odtworzono KRTG 81/81 w strict z przypiętym PBF do dowodów. Wersje 73 v2 i 8 v3, 26 identycznych sekwencji oraz ID via-way. Lokalne FAIL 17 → 0.
+- Krok 4. SHA wszystkich 81 binariów i ich 81 plików .meta zgadzają się z Resources i bazą delta2. Do publikacji 0 zasobów. Obejrzano 28 historycznych kadrów High na 7 planszach.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/worldgen/navgraph/tests tests/gis/test_wave_preflight.py tests/gis/test_stage_turn_restrictions.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
