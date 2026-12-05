@@ -3105,3 +3105,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Plan uwzględnia lokalne ścieżki PNG z zachowywanego Markdownu. Regresja wskazuje 2 niepodlinkowane PNG, zachowuje 4 podlinkowane i przechodzi razem z dwoma próbami B-408.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Pytest sprzątania i czterech zestawów GIS: 80/80. Na dwóch osobnych kopiach archiwum plan zmalał z 3 do 1 PNG, wykonanie zachowało 2/2 obrazów z raportu zamiast 0/2. Obejrzano cztery PNG High clear/overcast i zweryfikowano SHA-256 10 plików dowodowych w katalogu centralnym. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git show 79a6a5ead -- scripts/cleanup-artifacts.py` i powtórzenie odbioru na kopii dowodów według `artifacts/codex-b485-s25/WYNIKI.md`.
