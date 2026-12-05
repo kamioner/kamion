@@ -3434,3 +3434,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony. Gate 3: 130 zaliczonych, 6 pominiętych. Budżety GIS: 77 zaliczonych. Obejrzano 3 PNG, w tym plansze z archiwalnych High clear i overcast. Raport: artifacts/codex-b524-s25/WYNIKI.md. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: zapoznać się z `git log -4 --oneline codex-b524-s25` i wykonać kontrolę Unity opisaną w WYNIKI.md, zaczynając od `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b524-odbior`.
+
+## codex-backlog-r68-s25
+
+- Krok 1. Przeczytano reguły, opis anti-slop i wyniki rundy 67. Baza audytu `c720ef1f0`, worktree startowo czysty.
+- Następny krok: `rg --files scripts tools/pcperf docs/owner | rg 'build12|stream|evidence|ODBIOR|BUILD-12'`.
