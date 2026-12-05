@@ -3048,3 +3048,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Werdykt `objects_vs_terrain` oparto na pełnych licznikach rendererów z audytu. Raport zachowuje dostępne przykłady, zwolnienia prototypów i kontrolę trafień sond.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
+
+- Krok 3. Pełne CLI przed i po: 10 przebiegów, oba przypadki poza listą PASS/0 → FAIL/1, same zwolnione instancje PASS/0 w obu wersjach. Obejrzano obie plansze z archiwalnym High clear/overcast. Gate 3: 118 zaliczonych, 6 pominiętych. GIS: 73 zaliczone, 4 znane porażki `stretch_04` w C (2 007 182 przy limicie 2 000 000).
+- Raport i dowody: `artifacts/codex-b478-s25/WYNIKI.md` oraz kopia w centralnym `artifacts/codex-b478-s25`. Kafle do odświeżenia dla B-478: 0.
+- Następny krok lidera po publikacji #12 i przy wolnym `PHONE_RUN`: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b478-odbior`, następnie odbiór według WYNIKI.md.
