@@ -2853,3 +2853,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano porównanie wymiarów `on/off/solid` przed obliczeniami. CLI zgłasza kamerę i rozmiary na stderr, pomija jej metrykę i zwraca kod 1 po obsłużeniu serii. Poprawna kamera daje 1 przerwę, 80 px i 87,5%. Pytest: 95 PASS, w tym cztery bramki GIS i izolacja B-356.
 - Następny krok po spisaniu i skopiowaniu raportu: `Get-Content -Encoding utf8 artifacts/codex-b454-s25/WYNIKI.md`.
+
+- Opublikowano WYNIKI.md z wierszem B-454, planszami przed i po oraz procedurą odbioru. Obejrzano obie plansze i archiwalne High clear/overcast. Kopia dowodów: 21/21 zgodnych SHA-256, 12/12 odsyłaczy i poprawna składnia procedury PowerShell. Unity, import, generowanie świata i kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b454-s25/WYNIKI.md'`, następnie `git merge --no-ff codex-b454-s25` i kontrola High według raportu.
