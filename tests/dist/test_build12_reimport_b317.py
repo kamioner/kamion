@@ -155,6 +155,48 @@ def test_second_manifest_instances_are_required(preflight, tmp_path, capsys, con
         assert path.read_bytes() == content
 
 
+@pytest.mark.parametrize("record,field", [
+    pytest.param("null", "", id="null-record"),
+    pytest.param("42", "", id="numeric-record"),
+    pytest.param("[]", "", id="array-record"),
+    pytest.param("{}", ".p", id="missing-prototype"),
+    pytest.param('{"p":null}', ".p", id="null-prototype"),
+    pytest.param('{"p":17}', ".p", id="numeric-prototype"),
+    pytest.param('{"p":"  "}', ".p", id="blank-prototype"),
+    pytest.param('{"p":"lamp","e":"blad"}', ".e", id="invalid-east"),
+    pytest.param('{"p":"lamp","n":[]}', ".n", id="invalid-north"),
+    pytest.param('{"p":"lamp","z":{}}', ".z", id="invalid-height"),
+    pytest.param('{"p":"lamp","yaw":"NaN"}', ".yaw", id="nonfinite-yaw"),
+    pytest.param('{"p":"lamp","e":1e999}', ".e", id="double-overflow"),
+    pytest.param('{"p":"lamp","e":-1e39}', ".e", id="float-overflow"),
+    pytest.param('{"p":"lamp","n":"1_000"}', ".n", id="python-only-number"),
+])
+def test_invalid_instance_record_in_second_chunk(preflight, tmp_path, capsys, record, field):
+    content = f'{{"instances":[{{"p":"lamp"}},{record}]}}'.encode()
+    path = tmp_path / SECOND_INSTANCES
+    path.write_bytes(content)
+    (tmp_path / LOW).unlink()
+
+    assert preflight() == 1
+    result = capsys.readouterr()
+    assert not result.out
+    errors = result.err.splitlines()
+    assert len(errors) == 2
+    assert f"kafel knyszyn, chunk 0_0, Low: {LOW.as_posix()}" in errors[0]
+    assert (f"kafel knyszyn, chunk 1_0, instancje: {SECOND_INSTANCES.as_posix()}: instances[1]{field}: "
+            in errors[1])
+    assert path.read_bytes() == content
+
+
+def test_instance_record_accepts_importer_numeric_conversions(preflight, tmp_path, capsys):
+    path = tmp_path / SECOND_INSTANCES
+    path.write_bytes(b'{"instances":[{"p":"lamp"},{"p":"tree_oak","e":" -1,234.5e+1 ",'
+                     b'"n":null,"z":true,"yaw":".125"},{"p":"lamp","e":3.4028235e38}]}')
+
+    assert preflight() == 0
+    assert not capsys.readouterr().err
+
+
 def test_requires_instances_filename_and_reports_other_inputs(preflight, tmp_path, capsys):
     manifest_path = tmp_path / MANIFEST
     manifest = json.loads(manifest_path.read_bytes())

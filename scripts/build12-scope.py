@@ -8,6 +8,7 @@ import importlib
 import json
 import math
 import ntpath
+import re
 import struct
 import sys
 from pathlib import Path
@@ -16,6 +17,10 @@ cbs = importlib.import_module("check-build-scenes")
 ROOT = Path(__file__).resolve().parents[1]
 GLB_HEADER = struct.Struct("<4sIII4s")  # nagłówki kontenera i pierwszej sekcji
 GLB_SECTION_HEADER = struct.Struct("<I4s")
+# Próg, od którego rzutowanie double na float w importerze daje nieskończoność.
+FLOAT32_OVERFLOW = float.fromhex("0x1.ffffffp127")
+# Convert.ToDouble używa InvariantCulture, z przecinkiem jako separatorem grup.
+INVARIANT_NUMBER = re.compile(r"[+-]?(?:[0-9][0-9,]*(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
 GLTF_COMPONENT_BYTES = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
 GLTF_ELEMENT_SHAPES = {
     "SCALAR": (1, 1), "VEC2": (2, 1), "VEC3": (3, 1), "VEC4": (4, 1),
@@ -101,6 +106,18 @@ def reject_json_constant(value: str) -> None:
     raise ValueError(f"niedozwolona stała {value}")
 
 
+def is_finite_instance_coordinate(value: object) -> bool:
+    # MiniJson.Get zwraca null także dla brakującego pola. Num sprowadza null do 0, a bool do 0 lub 1.
+    if value is None or isinstance(value, bool):
+        return True
+    if isinstance(value, str):
+        value = value.rstrip("\0").strip(" \t\r\n\v\f")
+        if not INVARIANT_NUMBER.fullmatch(value):
+            return False
+        value = float(value.replace(",", ""))
+    return type(value) in (int, float) and -FLOAT32_OVERFLOW < value < FLOAT32_OVERFLOW
+
+
 def check_instances(path: Path) -> None:
     raw = path.read_text(encoding="utf-8-sig")
     if not raw:
@@ -113,6 +130,15 @@ def check_instances(path: Path) -> None:
         raise ValueError("zbyt głęboko zagnieżdżony JSON") from exc
     if not isinstance(document, dict) or not isinstance(document.get("instances"), list):
         raise ValueError("instances: oczekiwano listy w obiekcie JSON")
+    for index, record in enumerate(document["instances"]):
+        if not isinstance(record, dict):
+            raise ValueError(f"instances[{index}]: oczekiwano obiektu JSON")
+        prototype = record.get("p")
+        if not isinstance(prototype, str) or not prototype.strip():
+            raise ValueError(f"instances[{index}].p: oczekiwano niepustego identyfikatora prototypu")
+        for field in ("e", "n", "z", "yaw"):
+            if not is_finite_instance_coordinate(record.get(field)):
+                raise ValueError(f"instances[{index}].{field}: oczekiwano skończonej liczby po konwersji do float")
 
 
 def check_glb_accessor_view_indices(accessors: object, view_count: int) -> None:
