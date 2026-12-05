@@ -1,7 +1,7 @@
 """Housekeeping for artifacts/ (owner decision s16, 2026-11-12).
 
-- APK: keep the 5 newest builds + every build named in HANDOVER.md (owner's test APKs); delete the rest
-  (apk + .sha256 + .content.json siblings). Tracked files are never touched.
+- APK: keep the 5 newest nonempty regular build APKs + every build named in HANDOVER.md
+  (owner's test APKs); delete other recognized build files and their sidecars. Tracked files are never touched.
 - Other artifacts: delete UNTRACKED files older than --days (default 3), except reports and evidence:
   *.md/*.txt/*.json/*.csv/*.xml/*.log, local PNG/JPEG images linked inline from Markdown under artifacts/, and
   anything under live/, locks/, owner-feedback/, apk/, or a path containing 'pairs', 'gate3', 'sbs',
@@ -12,6 +12,7 @@ Usage: uv run --project tools/worldgen python scripts/cleanup-artifacts.py [--da
 import argparse
 import os
 import re
+import stat
 import subprocess
 import time
 from pathlib import Path
@@ -19,7 +20,10 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "artifacts"
-STEM = re.compile(r"(kamion-0\.1\.0-[0-9a-f]+(?:-dirty)?)")
+# Suffix order follows build-android.ps1.
+APK_STEM = r"kamion-[0-9]+(?:\.[0-9]+)+-[0-9a-f]+(?:-dirty)?(?:-high)?(?:-regions)?(?:-dev)?"
+APK_ARTIFACT = re.compile(rf"({APK_STEM})(\.apk|(?:\.apk)?\.(?:sha256|content\.json|top\.txt|variants\.txt))")
+HANDOVER_APK = re.compile(rf"(?<![\w-])({APK_STEM})(?:\.apk)?(?![\w./-])")
 KEEP_EXT = {".md", ".txt", ".json", ".csv", ".xml", ".log", ".ps1", ".py"}
 LINKED_IMAGE_EXT = {".png", ".jpg", ".jpeg"}
 KEEP_TOP = {"live", "locks", "owner-feedback", "apk"}
@@ -77,6 +81,30 @@ def retention_plan(cutoff: float, tr: set[str]) -> tuple[set[Path], list[tuple[P
     return evidence, candidates
 
 
+def apk_retention_plan(tr: set[str], evidence: set[Path]) -> tuple[set[str], list[tuple[Path, int]]]:
+    keep = set(HANDOVER_APK.findall((ROOT / "HANDOVER.md").read_text(encoding="utf-8")))
+    ranked = []
+    artifacts = []
+    for path in (ART / "apk").glob("*"):
+        match = APK_ARTIFACT.fullmatch(path.name)
+        if not match:
+            continue
+        try:
+            info = path.lstat()
+        except FileNotFoundError:
+            continue
+        if not stat.S_ISREG(info.st_mode):
+            continue
+        stem, suffix = match.groups()
+        if suffix == ".apk" and info.st_size > 0:
+            ranked.append((info.st_mtime_ns, stem))
+        if path.relative_to(ROOT).as_posix() not in tr and path not in evidence:
+            artifacts.append((path, stem, info.st_size))
+
+    keep.update(stem for _, stem in sorted(ranked, reverse=True)[:5])
+    return keep, [(path, size) for path, stem, size in artifacts if stem not in keep]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=float, default=3.0)
@@ -86,18 +114,12 @@ def main() -> None:
     evidence, candidates = retention_plan(time.time() - a.days * 86400, tr)
 
     # APK
-    keep = set(STEM.findall((ROOT / "HANDOVER.md").read_text(encoding="utf-8")))
-    apks = sorted((ART / "apk").glob("*.apk"), key=lambda p: p.stat().st_mtime, reverse=True)
-    keep |= {STEM.match(p.name).group(1) for p in apks[:5] if STEM.match(p.name)}
-    apk_n = apk_b = 0
-    for p in (ART / "apk").glob("*"):
-        m = STEM.match(p.name)
-        if not p.is_file() or not m or m.group(1) in keep or p.relative_to(ROOT).as_posix() in tr or p in evidence:
-            continue
-        apk_b += p.stat().st_size
-        apk_n += 1
-        if not a.dry_run:
-            p.unlink()
+    keep, apk_candidates = apk_retention_plan(tr, evidence)
+    if not a.dry_run:
+        for path, _ in apk_candidates:
+            path.unlink(missing_ok=True)
+    apk_n = len(apk_candidates)
+    apk_b = sum(size for _, size in apk_candidates)
 
     # other artifacts
     n = b = 0

@@ -3367,3 +3367,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dopisano regresje dla pustych plików, obcych sufiksów, katalogów, dowiązań oraz pełnej macierzy nazw Androida. Na wersji bazowej 4 regresje zawiodły, 6 prób przeszło, 1 pominięto z powodu uprawnień do dowiązań plikowych Windows.
 - Następny krok. Poprawić selekcję APK i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py`.
+
+- Krok 3. Wybór pięciu paczek filtruje pełną nazwę, typ zwykłego pliku i rozmiar, a zachowanie dodatków korzysta z pełnego identyfikatora wersji. Regresje i cztery zestawy GIS dały 87 zaliczonych, 1 pominięty z powodu uprawnień Windows.
+- Następny krok. Uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'` w worktree, sprawdzić perf i przygotować plansze z prób.
