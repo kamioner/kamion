@@ -3155,3 +3155,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Walidacja nazw z raportem wyklucza brakujące, nadmiarowe i puste człony. Dodano test CLI ze starymi wynikami i ścieżką względną oraz opis kodu 2.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. CLI po zmianie: kod 2, oba świeże pliki, 2 wiersze CSV i 2 punkty High we wszystkich 4 niepoprawnych wariantach. Kontrola 0 / 3 / 3, oba pliki identyczne według SHA-256. Sprawdzono skróty 60 plików wejściowych i obejrzano 4 PNG.
+- Następny krok: `Get-Content artifacts/codex-b490-s25/pytest-*.log -Tail 10` i po zakończeniu opublikować WYNIKI.md z dowodami.
