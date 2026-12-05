@@ -2953,3 +2953,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano obie plansze PNG z wynikami i archiwalną parą High clear/overcast. Raport WYNIKI.md i dowody są w worktree oraz w centralnym katalogu. Unity, player, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b461-s25/WYNIKI.md'` i odbiór kopii telemetrii według raportu.
+
+## codex-backlog-r41-s25 · rozpoznanie
+- Przeczytano reguły, anti-slop, ADR 0261/0266/0271 oraz raport r40. Zakres to propozycje po B-464 z dowodami offline.
+- Następny krok: `git ls-files scripts tools/pcperf tests/dist` i porównanie kandydatów z raportami rund 10–40, BACKLOG i HANDOVER.
