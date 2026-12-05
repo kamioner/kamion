@@ -3398,3 +3398,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt kodu, HANDOVER i raportów B-411 / rundy 64 potwierdził otwarte B-521. Reguła opcjonalnych źródeł pomija również brakujący katalog zdjęć.
 - Następny krok: rozszerzyć i uruchomić `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1 -Observe` na kodzie bazowym.
+
+- Krok 2. Próba PowerShell potwierdziła komplet 6/6. Brak refs daje kod 0 i ZIP 5/6 oraz podmienia poprzedni ZIP. Plik zamiast katalogu daje Robocopy 16 i nadpisuje manifest przy ponowieniu.
+- Następny krok: zabezpieczyć katalog refs w `scripts/pack-migration.ps1` i uruchomić `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1`.
