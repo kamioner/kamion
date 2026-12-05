@@ -3325,3 +3325,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77, perf 111, audio 286 zaliczeń z jednym ostrzeżeniem SciPy. Sprawdzono zgodność porównywania ID z C#: PowerShell ignorował miękki dywiz w porównaniach tekstowych. Zmieniono porównanie na porządkowe i dopisano regresję.
 - Następny krok: `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1` i próba bazowa z `-Observe -Wrapper` wskazującym kopię z `04ad18dcd`.
+
+- Krok 5. Zestaw docelowy Visual QA 39/39. Na tej samej liście prób sześć błędnych zaliczeń zmieniło kod 0 na 1, wszystkie pozostałe kody są zgodne z bazą. Wygenerowano obie plansze z logów.
+- Następny krok: obejrzeć plansze i opublikować `Copy-Item -Path 'artifacts/codex-b510-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b510-s25' -Force`.
