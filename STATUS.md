@@ -2855,3 +2855,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z dwiema obejrzanymi planszami CLI, propozycjami statusów i procedurą odbioru #12. Sprawdzono 20/20 sum SHA-256, 18/18 odsyłaczy i składnię obu bloków PowerShell. Unity i generowanie świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b452-s25/WYNIKI.md'` i wykonać odbiór High z trzech plików jednego przejazdu oraz próbę bez --frames.
+
+## codex-backlog-r36-s25
+- Przeczytano reguły repozytorium i porównano rundę 35 z bazą `df270910a`. B-452–B-454 są już scalone. Zindeksowano 26 rund 10–35 i 749 dostępnych raportów.
+- Następny krok: `rg -n 'audit_raw|reimport.complete|gpuQuery' scripts/gate3_evidence.py scripts/build-12.ps1 scripts/sysload-sampler.ps1` i próby różnicowe na odizolowanych wejściach.
