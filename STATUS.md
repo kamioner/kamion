@@ -3191,3 +3191,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pytest przez wgpy.cmd: 290/290 w 65,09 s, w tym cztery wymagane bramki budżetowe GIS. Porównano dowody z prób i archiwalną parę High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-backlog-r53-s25/WYNIKI.md -Encoding utf8` po zapisaniu raportu, następnie skopiować dowody do centralnych artefaktów i porównać SHA-256.
+
+- Krok 4. Opublikowano WYNIKI.md, sondę i dowody rundy 53. Potwierdzono sumy SHA-256 83 plików i istnienie 36 celów odnośników. Żadna z trzech propozycji nie wymaga odświeżenia kafla w ramach audytu.
+- Następny krok lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r53-s25/WYNIKI.md' -Encoding utf8
