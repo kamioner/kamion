@@ -3133,3 +3133,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. D3D i PC 277/277, GIS 77/77, perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy. Zweryfikowano SHA-256 skopiowanych dowodów i wszystkie odnośniki raportu. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b488-s25/WYNIKI.md' -Encoding UTF8`, zintegrować gałąź i sprawdzić kopię raportów playera zgodnie z opisem.
+
+## codex-backlog-r51-s25
+
+- Krok 1. Na bazie 887a6d9a4 sprawdzono reguły i raporty. B-486–B-488 są w historii tej gałęzi. Wytypowano trzy przypadki w narzędziach reimportu, D83 i dystrybucji Win64.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r51-s25/proba.py`.
