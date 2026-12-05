@@ -2988,3 +2988,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano obie plansze z archiwalnym High clear/overcast. Testy: GIS i dist 393/393, audio 280/280 z 1 ostrzeżeniem SciPy, perf 111/111. Kafle do odświeżenia: brak wskazań. Preflight nie uruchamiał Unity, importu ani przebudowy kafli.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b467-s25/WYNIKI.md'`; preflight obu etapów i kontrola Unity przy planowym imporcie według raportu.
+## codex-backlog-r44-s25
+
+- Baza 2a7924b83. Odczytano reguły, rundę 43, plan #12 i ADR-y 0229, 0261, 0276, 0291. Wytypowano trzy przypadki do odtworzenia na danych zastępczych.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r44-s25/proba.py`.
