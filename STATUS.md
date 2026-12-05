@@ -2870,3 +2870,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File tests/scripts/test-build-12.ps1 -Observe` po przygotowaniu macierzy offline dla obu etapów.
 - Krok 2. Próby obu etapów odtworzyły po 11 delegacji buildu dla wadliwego znacznika. Poprawny znacznik po 1 delegacji. Zapisano stan przed zmianą.
 - Następny krok: wdrożyć walidację, potem `pwsh -NoProfile -File tests/scripts/test-build-12.ps1 -ResultFile artifacts/codex-b455-s25/po.json`.
+- Krok 3. Wrapper sprawdza poprawność JSON i porównuje tekstowe `revision` z pełnym HEAD przed kontrolą kabiny i slotem. Macierz obu etapów 30/30, 0 delegacji dla błędów, po 1 dla zgodnych danych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_reimport_b317.py tests/dist/test_build12_region_scenes.py`.

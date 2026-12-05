@@ -29,8 +29,30 @@ try {
     if ($LASTEXITCODE) { throw 'Nie udało się odczytać rewizji.' }
     $importStamp = "artifacts/build12-s25/run/etap$Stage/reimport/$revision/reimport.complete"
     if (-not (Test-Path -LiteralPath $importStamp -PathType Leaf)) {
-        throw "Brak reimportu etapu $Stage dla rewizji $revision."
+        throw "Brak pliku potwierdzenia reimportu: $importStamp"
     }
+    try {
+        $stampJson = Get-Content -LiteralPath $importStamp -Raw -Encoding utf8
+        $stamp = [System.Text.Json.JsonDocument]::Parse($stampJson)
+    }
+    catch {
+        throw "Nie można odczytać znacznika reimportu jako JSON: $importStamp"
+    }
+    try {
+        $stampRevision = [System.Text.Json.JsonElement]::new()
+        if ($stamp.RootElement.ValueKind -ne 'Object' -or
+            -not $stamp.RootElement.TryGetProperty('revision', [ref]$stampRevision) -or
+            $stampRevision.ValueKind -ne 'String') {
+            throw "Znacznik reimportu musi zawierać tekstowe pole 'revision': $importStamp"
+        }
+        if (-not [string]::Equals($stampRevision.GetString(), $revision, [StringComparison]::Ordinal)) {
+            throw "Pole 'revision' znacznika reimportu jest niezgodne z pełnym HEAD ($revision): $importStamp"
+        }
+    }
+    finally {
+        $stamp.Dispose()
+    }
+
     & pwsh -NoProfile -File scripts/cab-lod0.ps1 -Require
     if ($LASTEXITCODE) { throw 'Brak pliku kabiny LOD0.' }
 
