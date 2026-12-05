@@ -280,7 +280,7 @@ def reimport_input_error(path: str, validate, *, context: str = "") -> str | Non
     return None
 
 
-def reimport_low_errors(tile: str) -> list[str]:
+def reimport_chunk_errors(tile: str) -> list[str]:
     manifest_path = f"Data/Regions/{tile}/generated/world_manifest.json"
     world_dir = f"Data/raw/derived/{tile}/world"
     try:
@@ -303,30 +303,29 @@ def reimport_low_errors(tile: str) -> list[str]:
             errors.append(f"Nieprawidłowy manifest importu kafla {tile}: {manifest_path}: "
                           f"{id_field} musi być niepustym tekstem")
             continue
-        context = f"kafel {tile}, chunk {chunk_id}, Low: "
         low = chunk.get("low")
-        file = low.get("file") if isinstance(low, dict) else None
-        # RegionImporter używa Path.GetFileName i zawsze otwiera plik w katalogu world.
-        name = ntpath.basename(file) if isinstance(file, str) else ""
-        if not name.strip() or name in (".", "..") or "\x00" in name:
-            errors.append(f"Nieprawidłowy manifest importu: {context}{manifest_path}: "
-                          f"chunks[{index}].low.file musi wskazywać nazwę pliku")
-            continue
-        error = reimport_input_error(f"{world_dir}/{name}", check_glb_header, context=context)
-        if error:
-            errors.append(error)
+        for tier, field, file in (("High", "file", chunk.get("file")),
+                                  ("Low", "low.file", low.get("file") if isinstance(low, dict) else None)):
+            context = f"kafel {tile}, chunk {chunk_id}, {tier}: "
+            # RegionImporter używa Path.GetFileName i otwiera plik w katalogu world.
+            name = ntpath.basename(file) if isinstance(file, str) else ""
+            if not name.strip() or name in (".", "..") or "\x00" in name:
+                errors.append(f"Nieprawidłowy manifest importu: {context}{manifest_path}: "
+                              f"chunks[{index}].{field} musi wskazywać nazwę pliku")
+                continue
+            error = reimport_input_error(f"{world_dir}/{name}", check_glb_header, context=context)
+            if error:
+                errors.append(error)
     return errors
 
 
 def reimport_errors(region_ids: list[str]) -> list[str]:
     errors = []
     for tile in region_ids:
-        for path, validate in ((f"Data/Regions/{tile}/route_start.json", check_route),
-                               (f"Data/raw/derived/{tile}/world/chunk_0_0.glb", check_glb_header)):
-            error = reimport_input_error(path, validate)
-            if error:
-                errors.append(error)
-        errors.extend(reimport_low_errors(tile))
+        error = reimport_input_error(f"Data/Regions/{tile}/route_start.json", check_route)
+        if error:
+            errors.append(error)
+        errors.extend(reimport_chunk_errors(tile))
     return errors
 
 

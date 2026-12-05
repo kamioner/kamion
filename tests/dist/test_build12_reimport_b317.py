@@ -12,6 +12,7 @@ import pytest
 
 ROUTE = Path("Data/Regions/knyszyn/route_start.json")
 CHUNK = Path("Data/raw/derived/knyszyn/world/chunk_0_0.glb")
+SECOND_HIGH = CHUNK.with_name("manifest-selected.glb")
 MANIFEST = Path("Data/Regions/knyszyn/generated/world_manifest.json")
 LOW = CHUNK.with_name("chunk_0_0.low.glb")
 SECOND_LOW = CHUNK.with_name("manifest-selected.low.glb")
@@ -42,11 +43,12 @@ def preflight(tmp_path, monkeypatch):
     monkeypatch.setattr(script, "scope", lambda stage: {"regionIds": ["knyszyn"], "errors": []})
     monkeypatch.setattr(sys, "argv", ["build12-scope.py", "--mode", "reimport"])
     manifest = {"chunks": [
-        {"id": "0_0", "low": {"file": LOW.as_posix()}},
-        {"id": "1_0", "low": {"file": f"old\\world\\{SECOND_LOW.name}"}},
+        {"id": "0_0", "file": CHUNK.as_posix(), "low": {"file": LOW.as_posix()}},
+        {"id": "1_0", "file": f"old\\world\\{SECOND_HIGH.name}",
+         "low": {"file": f"old\\world\\{SECOND_LOW.name}"}},
     ]}
     for path, content in ((ROUTE, VALID_ROUTE), (CHUNK, VALID_GLB), (MANIFEST, json.dumps(manifest).encode()),
-                          (LOW, VALID_GLB), (SECOND_LOW, VALID_GLB)):
+                          (SECOND_HIGH, VALID_GLB), (LOW, VALID_GLB), (SECOND_LOW, VALID_GLB)):
         dest = tmp_path / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content)
@@ -60,8 +62,57 @@ def test_complete_pair_passes_and_is_read_only(preflight, tmp_path, capsys):
     assert not result.err
     assert (tmp_path / ROUTE).read_bytes() == VALID_ROUTE
     assert (tmp_path / CHUNK).read_bytes() == VALID_GLB
+    assert (tmp_path / SECOND_HIGH).read_bytes() == VALID_GLB
     assert (tmp_path / LOW).read_bytes() == VALID_GLB
     assert (tmp_path / SECOND_LOW).read_bytes() == VALID_GLB
+
+
+def test_manifest_can_rename_first_high(preflight, tmp_path, capsys):
+    manifest_path = tmp_path / MANIFEST
+    manifest = json.loads(manifest_path.read_bytes())
+    renamed_file = CHUNK.with_name("first-high.glb")
+    (tmp_path / CHUNK).rename(tmp_path / renamed_file)
+    manifest["chunks"][0]["file"] = renamed_file.as_posix()
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    assert preflight() == 0
+    assert not capsys.readouterr().err
+
+
+@pytest.mark.parametrize("content,diagnostic", [
+    pytest.param(None, "Brak wejścia importu", id="missing"),
+    pytest.param(b"", "pusty plik", id="empty"),
+    pytest.param(
+        glb_with_buffer({"byteLength": 4}, 4,
+                        accessors=[{"bufferView": 1}], bufferViews=[{"buffer": 0, "byteLength": 4}]),
+        "accessors[0].bufferView=1", id="invalid-accessor",
+    ),
+])
+def test_second_manifest_high_is_required_and_validated(preflight, tmp_path, capsys, content, diagnostic):
+    if content is None:
+        (tmp_path / SECOND_HIGH).unlink()
+    else:
+        (tmp_path / SECOND_HIGH).write_bytes(content)
+
+    assert preflight() == 1
+    result = capsys.readouterr()
+    assert not result.out
+    assert f"kafel knyszyn, chunk 1_0, High: {SECOND_HIGH.as_posix()}" in result.err
+    assert diagnostic in result.err
+
+
+def test_second_high_requires_filename_and_still_checks_low(preflight, tmp_path, capsys):
+    manifest_path = tmp_path / MANIFEST
+    manifest = json.loads(manifest_path.read_bytes())
+    del manifest["chunks"][1]["file"]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    (tmp_path / SECOND_LOW).unlink()
+
+    assert preflight() == 1
+    result = capsys.readouterr()
+    assert not result.out
+    assert f"kafel knyszyn, chunk 1_0, High: {MANIFEST.as_posix()}: chunks[1].file" in result.err
+    assert f"kafel knyszyn, chunk 1_0, Low: {SECOND_LOW.as_posix()}" in result.err
 
 
 @pytest.mark.parametrize("path,chunk_id,content,diagnostic", [
@@ -393,7 +444,8 @@ def test_reports_both_empty_files_in_one_pass(preflight, tmp_path, capsys):
         (tmp_path / path).write_bytes(b"")
     assert preflight() == 1
     assert capsys.readouterr().err.splitlines() == [
-        f"Nieprawidłowe wejście importu: {path.as_posix()}: pusty plik" for path in (ROUTE, CHUNK)
+        f"Nieprawidłowe wejście importu: {ROUTE.as_posix()}: pusty plik",
+        f"Nieprawidłowe wejście importu: kafel knyszyn, chunk 0_0, High: {CHUNK.as_posix()}: pusty plik",
     ]
 
 
@@ -421,5 +473,6 @@ def test_reports_missing_files(preflight, tmp_path, capsys):
         (tmp_path / path).unlink()
     assert preflight() == 1
     assert capsys.readouterr().err.splitlines() == [
-        f"Brak wejścia importu: {path.as_posix()}" for path in (ROUTE, CHUNK)
+        f"Brak wejścia importu: {ROUTE.as_posix()}",
+        f"Brak wejścia importu: kafel knyszyn, chunk 0_0, High: {CHUNK.as_posix()}",
     ]
