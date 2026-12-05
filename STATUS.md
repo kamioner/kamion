@@ -3251,3 +3251,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Złożono planszę na podstawie wysokości poszczególnych rzędów. Podpisy mają własny pasek, a kadry pionowe mieszczą się na szerokość i wysokość. Pytest skryptu: 13 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
+
+- Krok 4. GIS: 77 zaliczonych, perf: 111, audio: 280. Audio zgłosiło jedno ostrzeżenie SciPy o długości segmentu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b503-s25/proba.py`, następnie obejrzeć PNG i zapisać raport.
