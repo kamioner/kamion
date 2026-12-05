@@ -3353,3 +3353,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Wrapper `-Run` zwrócił 0 w trzech przypadkach; podpiął parę bieżącą, obcą lub starą. Retencja zachowała 5/6 fikcyjnych poprawnych APK w kontroli i 0/6 po dodaniu nowszych plików pustych albo obcych. Przeszukano 840 raportów, w tym 52 wymagane rundy.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_cleanup_artifacts.py`.
+
+- Krok 3. Zaliczone 82 testy pytest, w tym cztery bramki budżetowe GIS. Obejrzano dwie plansze z prób i archiwalną parę High clear/overcast. Opublikowano WYNIKI.md z B-517/B-518 i kryteriami. Zweryfikowano zgodność SHA-256 16 plików oraz 28 celów odnośników. Odbiór Unity #12 UNVERIFIED, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r62-s25/WYNIKI.md' -Encoding utf8`, potem zlecić B-517 i B-518 według tabeli.
