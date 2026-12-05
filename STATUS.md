@@ -3008,3 +3008,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Baza bcf99a200. Sprawdzono instrukcje, ADR 0271 i uzupełnienie 0276, HANDOVER, raport rundy 44 i raport B-465. Wdrożenie B-473 nie występuje w kodzie ani w raportach.
 - Sonda przed zmianą: pusty EXE z dwiema zgodnymi deklaracjami SHA-256 przechodzi w obu trybach z kodem 0. Świeże pakowanie daje 3 pliki, ponowienie zachowuje 0/3 sum. Pusta DLL daje 2 w obu trybach.
 - Następny krok: dodać kontrolę rozmiaru do planowania EXE i wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b473-s25/proba.py po`.
+
+- W planie EXE dodano odmowę dla 0 B, z testami dla obu zgodnych deklaracji i starszego buildu bez deklaracji. Sonda po zmianie: kody 2/2 w obu trybach, świeży cel 0 plików, zachowane SHA-256 3/3 po ponowieniu. Kontrole EXE 6 B i DLL 0 B zachowują kody 0 i 2. Testy pakowacza 105/105.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist`.

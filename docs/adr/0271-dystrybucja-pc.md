@@ -91,3 +91,6 @@ Burst do `artifacts/win/symbols/` — zrobione w ADR 0276.
   Rozbieżność kończy się przed publikacją ZIP-a, jego sumy i manifestu.
 - Starszy build bez obu deklaracji może utworzyć paczkę testerską. Ostrzeżenie o braku weryfikacji względem zapisu
   buildu pojawia się na konsoli i w manifeście. Kontrola zgodności z planem obejmuje także ten przypadek.
+- B-473: sucha próba i pakowanie odrzucają `Kamion.exe` o rozmiarze 0 B przy planowaniu, także gdy obie deklaracje
+  SHA-256 odpowiadają pustemu plikowi. Kod 2 i komunikat wskazują plik oraz jego rozmiar. Pliki wcześniej wydanej
+  paczki zachowują swoje sumy SHA-256.

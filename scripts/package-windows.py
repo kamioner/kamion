@@ -326,7 +326,10 @@ def read_build_json(build_dir: Path) -> dict:
 
 
 def plan_exe(exe: Path, info: dict, warnings: list[str]) -> tuple[str, int]:
-    """Verify recorded EXE hashes and capture the digest and size needed when writing the ZIP."""
+    """Validate the EXE and capture the digest and size needed when writing the ZIP."""
+    size = exe.stat().st_size
+    if size == 0:
+        raise PackageError(f"{exe}: empty file (0 bytes)")
     declarations = {}
     if "exeSha256" in info:
         source = "build.json: exeSha256"
@@ -346,7 +349,6 @@ def plan_exe(exe: Path, info: dict, warnings: list[str]) -> tuple[str, int]:
         declarations[EXE_SHA_FILE] = match[1].lower()
     if len(set(declarations.values())) > 1:
         raise PackageError(f"{EXE_NAME}: SHA-256 declarations disagree ({', '.join(declarations)})")
-    size = exe.stat().st_size
     digest = _sha256_file(exe)
     for source, expected in declarations.items():
         if digest != expected:
