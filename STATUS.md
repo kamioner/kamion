@@ -3407,3 +3407,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Przeszły testy GIS 77/77, perf 111/111 oraz audio 286/286. Audio zgłosiło jedno ostrzeżenie SciPy o długości próbki.
 - Następny krok: wygenerować i obejrzeć plansze `przed.png` i `po.png`, dołączyć archiwalne High clear/overcast do WYNIKI.md.
+
+- Krok 5. Obejrzano dwie plansze z prób oraz archiwalne ujęcia High clear/overcast. Opublikowano WYNIKI.md i potwierdzono zgodny SHA-256 11 plików w centralnym katalogu dowodów. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: po integracji wykonać `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1`, następnie planowy odbiór odtworzenia gry z kopii według WYNIKI.md.
