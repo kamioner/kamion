@@ -3434,3 +3434,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony. Gate 3: 130 zaliczonych, 6 pominiętych. Budżety GIS: 77 zaliczonych. Obejrzano 3 PNG, w tym plansze z archiwalnych High clear i overcast. Raport: artifacts/codex-b524-s25/WYNIKI.md. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: zapoznać się z `git log -4 --oneline codex-b524-s25` i wykonać kontrolę Unity opisaną w WYNIKI.md, zaczynając od `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b524-odbior`.
+
+## codex-b526-s25 — B-526
+
+- Krok 1. Przeczytano zasady, plan BUILD-12 i ADR 0261, 0234 §9 oraz kontekst ADR 0235. HANDOVER i raporty wskazują zgłoszenie rundy 67. Kod B-519 wiąże ostatni nagłówek z wynikiem i EXE, ale przyjmuje obie wartości `development`.
+- Następny krok po dopisaniu prób regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/dist/test_build12_region_scenes.py tests/dist/test_build_hygiene.py -k development`
+- Krok 2. Próby na śledzonych planach odtworzyły kod 0 dla Development samodzielnie i po wydaniu na obu etapach (274/326 scen). Pytest przed poprawką wykazał cztery oczekiwane porażki regresji i pięć zaliczonych kontroli.
+- Następny krok po wdrożeniu kontroli flagi. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b526-s25/proba.py po`
+- Krok 3. Ścisły audyt wymaga `development=False` z ostatniego nagłówka Win64 po potwierdzeniu wyniku i EXE. Sonda po poprawce daje kod 2 w czterech próbach Development, a sześć prób kontrolnych nadal daje kod 0.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/dist/test_build12_region_scenes.py tests/dist/test_build_hygiene.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 4. Pytest przez wgpy.cmd zaliczył 585/585, w tym 77/77 GIS. Obejrzano cztery PNG i zapisano WYNIKI.md z kryteriami integracji. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12, z ustawionymi `$stage` i `$meta.log`. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log`

@@ -170,6 +170,36 @@ def test_strict_audit_accepts_latest_success_with_equivalent_windows_path(build1
     assert not capsys.readouterr().err
 
 
+@pytest.mark.parametrize("after_release", [False, True], ids=["development-only", "development-retry"])
+def test_strict_audit_rejects_successful_development_build(build12, capsys, after_release):
+    run, scenes = build12
+    development_output = "D:/synthetic/build 12-dev/Kamion.exe"
+
+    def make_log(header):
+        release = header + build_result() if after_release else ""
+        development = header.replace(OUTPUT, development_output).replace("development=False", "development=True")
+        return release + development + build_result(output=development_output)
+
+    assert run(scenes, make_log=make_log) == 2
+    captured = capsys.readouterr()
+    assert "development=False" in captured.err and "development=True" in captured.err
+    assert development_output in captured.err
+    assert not captured.out
+
+
+def test_strict_audit_accepts_release_retry_after_development(build12, capsys):
+    run, scenes = build12
+
+    def make_log(header):
+        development = header.replace("development=False", "development=True")
+        return development + build_result() + header + build_result()
+
+    assert run(scenes, make_log=make_log) == 0
+    captured = capsys.readouterr()
+    assert json.loads(captured.out)["log"]["uniqueScenes"] == len(scenes)
+    assert not captured.err
+
+
 def test_empty_high_tile_with_complete_log(build12, tmp_path, capsys):
     run, scenes = build12
     scene = "Assets/_Generated/World/bialystok-industrial-c/WorldC_High_Tile.unity"

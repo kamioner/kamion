@@ -31,7 +31,8 @@ Checks (exit 1 when one fails):
   - --log: every composed region scene is in the last "[BUILD] Windows x64 ... scenes=[...]" line, and every
     path in that line occurs only once. Callers may require paths regardless of their presence on disk
     and require a specific scene at index 0.
-  - #12 with a log: the last Windows x64 attempt must end with BUILD_RESULT: Succeeded for the same EXE.
+  - #12 with a log: the last Windows x64 attempt must have development=False and end with
+    BUILD_RESULT: Succeeded for the same EXE.
 Standard library only.
 """
 from __future__ import annotations
@@ -52,7 +53,7 @@ SCENE_VARIANTS = (("low", False, False), ("lowTile", False, True),
                   ("high", True, False), ("highTile", True, True))
 WINDOWS_BUILD_HEADER = re.compile(
     r"\[BUILD\] Windows x64 (?:→|->) (?P<output>.+\.exe) "
-    r"\(development=(?:True|False), worldHigh=(?:True|False)\) scenes=\[[^\]]*\]"
+    r"\(development=(?P<development>True|False), worldHigh=(?:True|False)\) scenes=\[[^\]]*\]"
 )
 
 
@@ -125,7 +126,7 @@ def log_scenes(log_text: str) -> list[str]:
 
 
 def successful_windows_scenes(log_text: str) -> list[str]:
-    """Use the final result and roster from the same Windows build attempt."""
+    """Use the final result and roster from the same Windows release build attempt."""
     header = result = None
     windows_build = False
     for line in log_text.splitlines():
@@ -152,6 +153,8 @@ def successful_windows_scenes(log_text: str) -> list[str]:
         raise ValueError(f"log: BUILD_RESULT: Succeeded is missing output= for {output}")
     if ntpath.normcase(ntpath.normpath(result_output.strip())) != ntpath.normcase(ntpath.normpath(output)):
         raise ValueError(f"log: Windows x64 output mismatch: scene list for {output}, BUILD_RESULT for {result_output}")
+    if match["development"] != "False":
+        raise ValueError(f"log: expected development=False for {output}, found development={match['development']}")
     return log_scenes(header)
 
 
@@ -161,7 +164,7 @@ def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_ti
           required_startup_scenes: tuple[str, ...] = ()) -> dict:
     """Without a log, require the startup scenes in settings, with the first tuple entry first.
 
-    With strict_region_log (#12), require a successful Windows build and all four scene paths per region
+    With strict_region_log (#12), require a successful Windows release build and all four scene paths per region
     in its log regardless of disk state.
     """
     cat = json.loads(catalog.read_text(encoding="utf-8-sig"))
