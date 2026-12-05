@@ -137,6 +137,11 @@ def check_glb_accessor_ranges(accessors: object, views: list) -> None:
                 f"nieprawidłowy count={count!r}, byteOffset={accessor_offset!r} "
                 f"lub byteStride={stride!r}"
             )
+        if stride < element_size:
+            raise ValueError(
+                f"accessors[{index}] / bufferViews[{view_index}]: "
+                f"byteStride={stride} B jest mniejszy niż rozmiar elementu {element_size} B"
+            )
 
         view_start = view.get("byteOffset", 0)
         view_end = view_start + view["byteLength"]

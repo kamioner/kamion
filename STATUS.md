@@ -3074,3 +3074,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano trzy przypadki regresji CLI. Przed poprawką 58 zaliczonych, 1 porażka: błędny kod 0 dla kroku 8 B.
 - Następny krok po dodaniu kontroli kroku: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b481-s25/proba.py po`.
+
+- Krok 3. Preflight odrzuca krok mniejszy od elementu i podaje ścieżkę, indeksy i rozmiary. Sonda 8/12/16 B zwróciła odpowiednio 1/0/0, B-474 nadal zwraca 1, a testy preflight przechodzą 59/59. Plany etapów 1 i 2 (68/81 kafli) mają identyczne SHA-256 przed i po.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
