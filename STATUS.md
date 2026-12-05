@@ -3390,3 +3390,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pełne przebiegi offline zaliczone: dystrybucja 501/501, GIS 77/77, perf 111/111 i audio 286/286. Audio zgłosiło jedno ostrzeżenie SciPy.
 - Następny krok: wykonać `wgpy.cmd -X utf8 -B artifacts/codex-b519-s25/proba.py`, obejrzeć plansze i opublikować WYNIKI.md.
+
+- Krok 5. Sonda potwierdziła 12 porównań na listach 274 i 326 scen. Obejrzano obie plansze i parę archiwalną High clear/overcast. Skopiowano i zweryfikowano SHA-256 12 artefaktów w katalogu centralnym. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `& $wg -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log`, następnie próby na kopiach logu i odbiór z WYNIKI.md.
