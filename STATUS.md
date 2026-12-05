@@ -3443,3 +3443,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r68-s25/proba.py`.
 - Krok 3. Sonda potwierdziła 0 błędów preflightu w 5/5 GLB oraz `FAIL/1 → PASS/0` po zmianie jednej próbki VRAM. Dowody zapisano lokalnie w `artifacts/codex-backlog-r68-s25/`.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_reimport_b317.py tools/pcperf/tests/test_pc_metrics.py`.
+- Krok 4. Przeszukano 857 raportów, w tym 58/58 rund 10–67. Zaliczono 328 testów (77 GIS, 123 preflight, 128 PC). Obejrzano dwie plansze i archiwalną parę High clear/overcast.
+- Następny krok — `Copy-Item -Path 'artifacts/codex-backlog-r68-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r68-s25' -Recurse -Force` po zapisaniu WYNIKI.md.
