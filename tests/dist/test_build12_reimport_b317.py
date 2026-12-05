@@ -25,8 +25,8 @@ def glb_with_sections(sections, payload=GLTF_JSON.ljust(56)):
     return GLB_HEADER.pack(b"glTF", 2, size, len(payload), b"JSON") + payload + sections
 
 
-def glb_with_buffer(buffer, bin_size):
-    payload = json.dumps({"asset": {"version": "2.0"}, "buffers": [buffer]}).encode("utf-8")
+def glb_with_buffer(buffer, bin_size, **metadata):
+    payload = json.dumps({"asset": {"version": "2.0"}, "buffers": [buffer], **metadata}).encode("utf-8")
     sections = b"" if bin_size is None else struct.pack("<I4s", bin_size, b"BIN\x00") + bytes(bin_size)
     return glb_with_sections(sections, payload)
 
@@ -107,8 +107,57 @@ def test_invalid_embedded_buffer_in_reimport(
     assert (tmp_path / CHUNK).read_bytes() == content
 
 
-def test_embedded_buffer_is_checked_without_reading_bin(preflight):
-    content = glb_with_buffer({"byteLength": 37}, 40)
+@pytest.mark.parametrize("view,byte_length,bin_size,diagnostic", [
+    pytest.param({"byteOffset": 0, "byteLength": 36}, 36, 36, None, id="whole-buffer"),
+    pytest.param({"byteLength": 36}, 36, 36, None, id="default-offset"),
+    pytest.param({"byteOffset": 4, "byteLength": 36}, 40, 40, None, id="ends-at-boundary"),
+    pytest.param({"byteOffset": 4, "byteLength": 40}, 36, 36, "zakres [4, 44) B", id="past-bin"),
+    pytest.param({"byteOffset": 4, "byteLength": 36}, 37, 40, "zakres [4, 40) B", id="into-bin-padding"),
+    pytest.param({"byteOffset": -4, "byteLength": 36}, 36, 36, ".byteOffset=-4", id="negative-offset"),
+    pytest.param({"byteOffset": True, "byteLength": 36}, 36, 36, ".byteOffset=True", id="boolean-offset"),
+    pytest.param({"byteLength": 0}, 36, 36, ".byteLength=0", id="empty-view"),
+    pytest.param({"byteLength": "36"}, 36, 36, ".byteLength='36'", id="string-length"),
+])
+def test_embedded_buffer_view_in_reimport(
+    preflight, tmp_path, capsys, view, byte_length, bin_size, diagnostic
+):
+    content = glb_with_buffer({"byteLength": byte_length}, bin_size, bufferViews=[{"buffer": 0, **view}])
+    (tmp_path / CHUNK).write_bytes(content)
+
+    assert preflight() == (1 if diagnostic else 0)
+    result = capsys.readouterr()
+    if diagnostic:
+        assert not result.out
+        assert CHUNK.as_posix() in result.err
+        assert "bufferViews[0]" in result.err
+        assert diagnostic in result.err
+        if diagnostic.startswith("zakres"):
+            assert f"buffers[0].byteLength={byte_length} B" in result.err
+    else:
+        assert not result.err
+    assert (tmp_path / CHUNK).read_bytes() == content
+
+
+def test_checks_later_views_of_embedded_buffer(preflight, tmp_path, capsys):
+    views = [{"buffer": 0, "byteLength": 36}, {"buffer": 0, "byteOffset": 36, "byteLength": 4}]
+    (tmp_path / CHUNK).write_bytes(glb_with_buffer({"byteLength": 36}, 36, bufferViews=views))
+
+    assert preflight() == 1
+    assert "bufferViews[1]: zakres [36, 40) B" in capsys.readouterr().err
+
+
+def test_view_of_external_buffer_keeps_existing_behavior(preflight, tmp_path, capsys):
+    buffer = {"byteLength": 36, "uri": "external.bin"}
+    views = [{"buffer": 0, "byteOffset": 4, "byteLength": 40}]
+    (tmp_path / CHUNK).write_bytes(glb_with_buffer(buffer, None, bufferViews=views))
+
+    assert preflight() == 0
+    assert not capsys.readouterr().err
+
+
+def test_embedded_buffer_and_view_are_checked_without_reading_bin(preflight):
+    views = [{"buffer": 0, "byteLength": 37}]
+    content = glb_with_buffer({"byteLength": 37}, 40, bufferViews=views)
     stream = io.BytesIO(content)
     read = Mock(wraps=stream.read)
     stream.read = read

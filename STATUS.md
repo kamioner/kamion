@@ -2976,3 +2976,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano plansze przed i po z archiwalnym High clear/overcast. Testy: GIS i dist 382/382, perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy. WYNIKI.md i dowody są w obu katalogach. Potwierdzono SHA-256 12/12 plików. Unity, player, import i generatory: 0. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b465-s25/WYNIKI.md'` i odbiór kopii paczki oraz DrivingLab według raportu.
+
+## codex-b467-s25 · rozpoznanie
+- Baza 35fcc9d92. Odczytano zasady, ADR 0012, kryterium rundy 42, HANDOVER i raporty. Kod zawiera B-399/B-421/B-438, lecz nie sprawdza zakresów bufferViews.
+- Próby przed zmianą: pięć wejść dało kod 0, w tym [4, 44)/36 B i [4, 40)/37 B wchodzący w padding BIN. Preflight istniejących danych etapów 1 i 2: kody 0.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b467-s25/proba.py po`.
+
+- Preflight sprawdza widoki bufora osadzonego na podstawie byteLength z JSON-u. Próby wadliwe 0 → 1, trzy poprawne 0 → 0. Metadane jedynym odczytem. Zestaw regresji 49/49.
+- Dostępne dane: etap 1 68/68 i etap 2 81/81, oba z kodem 0 przed i po oraz identycznymi SHA-256 planów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist`.
+
+- Obejrzano obie plansze z archiwalnym High clear/overcast. Testy: GIS i dist 393/393, audio 280/280 z 1 ostrzeżeniem SciPy, perf 111/111. Kafle do odświeżenia: brak wskazań. Preflight nie uruchamiał Unity, importu ani przebudowy kafli.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b467-s25/WYNIKI.md'`; preflight obu etapów i kontrola Unity przy planowym imporcie według raportu.
