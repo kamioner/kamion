@@ -2885,3 +2885,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r37-s25
 - Na bazie `aa0363103` sprawdzono 27 raportów rund 10–36, BACKLOG, HANDOVER i indeks 752 raportów. B-456 jest już scalone. Dwa nowe kandydaty dotyczą jednoznaczności telemetrii streamingu i ważności oceny budżetu przy wznowieniu D83.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r37-s25/proba.py` po przygotowaniu wejść.
+
+- Odtworzono dwie odmiany błędnego PASS w pełnej bramce streamingu oraz zachowanie starego PASS przy wznowieniu D83, gdy ponowna ocena zmienia wynik na FAIL.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tools/pcperf/tests/test_pc_metrics.py tools/pcperf/tests/test_sweep_resume.py`.
