@@ -139,6 +139,42 @@ def test_cli_writes_build_id_and_check(tmp_path, capsys):
     assert pb.main([str(b), "--check"]) == 1
 
 
+def test_rerun_reconciles_region_launchers_with_build_log(tmp_path, capsys):
+    wide = make_build(tmp_path / "wide")
+    clean = make_build(tmp_path / "clean")
+    log = tmp_path / "build.log"
+    scenes = [pb.scene_path("dk65-03"), pb.scene_path("dk65-04")]
+
+    def run(build, current_scenes):
+        log.write_text(f"[BUILD] Windows x64 -> Kamion.exe scenes=[{', '.join(current_scenes)}]", encoding="utf-8")
+        assert pb.main([str(build), "--log", str(log)]) == 0
+        return json.loads(capsys.readouterr().out)
+
+    def on_disk(build):
+        return sorted(path.name for path in build.glob("*.cmd"))
+
+    initial = run(wide, scenes)
+    assert len(initial["launchers"]) == 4
+    stale = wide / "Kamion-dk65-04.cmd"
+    original = stale.read_bytes()
+    control = run(clean, scenes[:1])
+    narrowed = run(wide, scenes[:1])
+    assert narrowed == control
+    assert len(narrowed["launchers"]) == 3
+    assert on_disk(wide) == on_disk(clean) == sorted(control["launchers"])
+
+    assert run(wide, scenes) == initial
+    assert stale.read_bytes() == original
+
+    stale.write_bytes(original + b"rem Local customization\r\n")
+    custom_hash = hashlib.sha256(stale.read_bytes()).hexdigest()
+    assert run(wide, scenes[:1]) == control
+    assert hashlib.sha256(stale.read_bytes()).hexdigest() == custom_hash
+
+    assert pb.main([str(clean)]) == 0
+    assert (clean / "Kamion-dk65-03.cmd").is_file()
+
+
 @pytest.mark.parametrize("field", ["contentFiles", "contentBytes"])
 @pytest.mark.parametrize("invalid", ["zero", "missing", "float", "string", "boolean"])
 def test_check_rejects_invalid_recorded_counter(tmp_path, capsys, field, invalid):
