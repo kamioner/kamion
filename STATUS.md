@@ -2986,3 +2986,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Testy offline: 99/99 GIS i zestawienie D3D, 111/111 tools/perf, 280/280 audio z jednym ostrzeżeniem SciPy. Unity i player: 0 uruchomień.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b468-s25/WYNIKI.md` po obejrzeniu plansz oraz skopiowaniu raportu i dowodów do katalogu centralnego.
+
+- Obejrzano plansze przed i po oraz archiwalne kadry High clear i overcast. Raport i dowody są w obu katalogach, SHA-256 zgodne dla 78/78 plików. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b468-s25/WYNIKI.md'` i odbiór playera oraz Unity według raportu.
