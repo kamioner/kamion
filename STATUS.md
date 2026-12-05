@@ -3339,3 +3339,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano `--output-dir`, izolowany katalog z manifestem dla każdego przebiegu i atomową publikację `latest.json`. Regresje plansz: 17 zaliczonych, w tym zachowanie poprzedniego kompletu przy uszkodzonym wejściu.
 - Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
+
+- Krok 4. Testy skryptów i cztery bramki GIS: 289 zaliczonych. Perf z `tools/perf`: 111. Wrapper audio: 286 z 1 ostrzeżeniem SciPy.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b514-s25/proba.py`, następnie obejrzeć PNG z porównaniem i archiwalną parę High.
