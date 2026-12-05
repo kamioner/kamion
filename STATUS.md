@@ -3373,3 +3373,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Recenzja wychwyciła nazwę APK zakończoną kropką w HANDOVER. Dodano obsługę i regresje dla ścieżki w backtickach, zdania i wskazania sumy SHA-256. Retencja 12 zaliczonych, 1 pominięty. Perf 111 zaliczonych.
 - Następny krok. Sprawdzić `Get-Content artifacts/codex-b518-s25/audio.log -Tail 15` i opublikować WYNIKI.md z planszami przed i po.
+
+- Krok 5. Końcowe GIS 77 zaliczonych, perf 111, audio 286 z jednym ostrzeżeniem SciPy. Obejrzano plansze przed i po oraz archiwalne High clear i overcast. Skopiowano raport z dowodami, sprawdzono 12 sum SHA-256 i 13 ścieżek odnośników. Odbiór offline zaliczony, świeże High #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. Po integracji uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -rs -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py`.
