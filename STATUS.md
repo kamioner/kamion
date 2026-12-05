@@ -3475,3 +3475,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono reguły, ADR 0150, 0358, 0271, HANDOVER i raporty. Na bazie eksport v1–v3 działa, ale FORMAT.txt opisuje v1–v2. Próbki i zrzut dokumentu są w artifacts/codex-b532-s25/.
 - Następny krok po uzupełnieniu FORMAT.txt: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b532-s25/proba.py after`.
+
+- Krok 2. Próba regresji na bazie: 2/2 dla v1–v2, 0/1 dla v3 z powodu brakującej wersji w FORMAT.txt.
+- Następny krok po zmianie eksportera: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_export_odbl_derivative.py`.

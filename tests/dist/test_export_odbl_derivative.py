@@ -74,15 +74,34 @@ def assets(tmp_path):
     return root, inputs
 
 
-@pytest.mark.parametrize("version", [1, 2])
+@pytest.mark.parametrize("version", [1, 2, 3])
 def test_export_preserves_valid_graph_bytes(assets, tmp_path, version):
     root, _ = assets
-    graph = krtg(version)
+    if version == 3:
+        graph = (REPO / "game/Assets" / NAV / "bialystok-bojary_route.bytes").read_bytes()
+    else:
+        graph = krtg(version)
     (root / GRAPH_PATH).write_bytes(graph)
     output = tmp_path / "graph.zip"
     EXPORT(root, output)
     with ZipFile(output) as archive:
-        assert archive.read(f"Assets/{GRAPH_PATH.as_posix()}") == graph
+        path = f"Assets/{GRAPH_PATH.as_posix()}"
+        exported = archive.read(path)
+        assert exported == graph
+        manifest = json.loads(archive.read("manifest.json"))
+        row = next(item for item in manifest["files"] if item["path"] == path)
+        assert row["version"] == struct.unpack_from("<H", exported, 4)[0] == version
+        assert row["size"] == len(exported)
+        assert row["sha256"] == hashlib.sha256(exported).hexdigest()
+        if version == 3:
+            guide = archive.read("FORMAT.txt").decode("utf-8")
+            assert "u16 version (1, 2 or 3)" in guide
+            assert "v2/v3: u16 maxweight" in guide
+            lane_offset = guide.index("v2/v3: u32 lane block count")
+            assert guide.index("v3 only: u32 via-way restriction count", lane_offset) > lane_offset
+            assert struct.unpack_from("<IBH3I", exported, len(exported) - 19) == (
+                1, 1, 3, 1554, 1558, 652,
+            )
 
 
 @pytest.mark.parametrize(("version", "end"), [(1, 6), (2, 6), (1, -1), (2, -1), (2, -9), (2, 12)])
