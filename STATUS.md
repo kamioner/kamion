@@ -3251,3 +3251,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pytest przez wgpy.cmd: 110 testów GIS (cztery wymagane pliki budżetowe i regresje światła) oraz 44 testy audio zaliczone. Obejrzano cztery PNG prób i dwa archiwalne kadry High.
 - Następny krok: `Get-Content artifacts/codex-backlog-r56-s25/WYNIKI.md -Encoding utf8`, sprawdzić odnośniki i opublikować dowody w centralnych artefaktach.
+
+- Krok 4. Opublikowano WYNIKI.md z B-504 i B-505, sondę i dowody. Potwierdzono sumy SHA-256 43 plików i istnienie 35 celów odnośników. Kafle do odświeżenia: 0. Nowe kadry High i zachowanie produktów #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r56-s25/WYNIKI.md' -Encoding utf8`, następnie zlecić oba wiersze osobno i potwierdzić kryteria odbioru z raportu.
