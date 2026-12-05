@@ -3158,3 +3158,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. CLI po zmianie: kod 2, oba świeże pliki, 2 wiersze CSV i 2 punkty High we wszystkich 4 niepoprawnych wariantach. Kontrola 0 / 3 / 3, oba pliki identyczne według SHA-256. Sprawdzono skróty 60 plików wejściowych i obejrzano 4 PNG.
 - Następny krok: `Get-Content artifacts/codex-b490-s25/pytest-*.log -Tail 10` i po zakończeniu opublikować WYNIKI.md z dowodami.
+
+- Krok 5. PC i cztery zestawy budżetowe GIS 333/333, perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy. Zweryfikowano SHA-256 109 opublikowanych plików i 17 odnośników raportu. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b490-s25/WYNIKI.md' -Encoding UTF8, zintegrować gałąź i wykonać próbę na kopii zachowanej serii D83.
