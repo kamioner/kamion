@@ -3390,3 +3390,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zaliczone cztery bramki budżetowe GIS (77), perf (111) i audio (286, 1 ostrzeżenie SciPy). Sonda CLI zaliczyła asercje dla 7 przypadków przed i 7 po. Obejrzano dwie plansze i archiwalną parę High clear/overcast.
 - Następny krok: zapisać `artifacts/codex-b520-s25/WYNIKI.md`, skopiować dowody do centralnych artefaktów i sprawdzić sumy SHA-256.
+
+- Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-520, planszami przed/po i archiwalną parą High. Zweryfikowano SHA-256 12 plików oraz cele 14 odnośników. Odbiór offline zaliczony, świeża kontrola Unity UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: po integracji wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/road-sky-metrics.py frames $clear $overcast` i powtórzyć próby na osobnych kopiach wg WYNIKI.md.
