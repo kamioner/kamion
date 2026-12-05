@@ -3047,3 +3047,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/stream-report.py tests/gis/test_stream_report_0273.py docs/adr/0273-swiat-streaming-kafli-paczki-jako-dystrybucja.md`
 - Krok 2. Dodano powtarzalne `--expect-ready-scene`, dopisek do ADR 0273 oraz regresje pełnej bramki i zakresu sesji.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 3. Testy dały 153 zaliczone i 4 porażki GIS. Raport bazowy #12 dokumentuje te same porażki i wynik C/High 2 007 182 przy limicie 2 000 000.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b479-s25/proba.ps1`
