@@ -3257,3 +3257,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-502 i dowodami. Zweryfikowano SHA-256 47 plików oraz 16 odnośników. Kafle do odświeżenia: 0. Przejazd playera #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b502-s25/WYNIKI.md' -Encoding utf8` i wykonać kontrolę na playerze według komendy w raporcie.
+
+### codex-backlog-r57-s25
+
+- Krok 1. Sprawdzono instrukcje, BACKLOG-S21, ODBIOR-12, HANDOVER i 824 raporty centralne, w tym 47 rund 10–56. Do odtworzenia wybrano kształt rekordu instancji w preflighcie #12 i przesunięcie zegara w analizie płynności.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r57-s25/proba.py`.
