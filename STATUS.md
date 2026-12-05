@@ -3054,3 +3054,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono C w prywatnym katalogu. Maksimum High stretch_04 wynosi 1 997 300 (−9 882, zapas 2 700). Bufory UV wskazują wyłącznie karty świerków plot_kit. Atlas ponownie przypięto do publikacji redo2. Pierwszy przebieg bramek i regresji świerków: 91 PASS.
 - Następny krok po powtórzonym teście: przepakować 8 plików High i 2 pliki QA/manifest według `artifacts/codex-c-budget-s25/pliki-do-dogrywki.csv`; zweryfikować kopię SHA-256 i opublikować WYNIKI.md w katalogu dowodów.
+
+- Końcowy eksport po przypięciu atlasu redo2: 91 PASS w 79,86 s, w tym cztery wymagane pliki. 192/192 pliki chunków i instancji zgodne z nowym manifestem, 10/10 plików dogrywki zweryfikowanych SHA-256. Slot heavy zwolniony.
+- Następny krok lidera: `git diff 5082914f9..codex-c-budget-s25 -- tools/worldgen/streetscape/plots.py`, następnie integracja gałęzi, przejęcie dogrywki według CSV i odbiór kamer High w clear/overcast po imporcie.
