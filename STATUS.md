@@ -3428,3 +3428,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresja CLI odtworzyła traceback na bazie w 4/4 wariantach (pusty katalog lub po PASS, overcast w panelu głównym lub miniaturze). Log: artifacts/codex-b524-s25/pytest-before.log.
 - Następny krok: zabezpieczyć panele edytora, a potem uruchomić `wgpy.cmd -X utf8 -B -m pytest -q tests/gate3/test_editor_renders.py -k truncated`.
+
+- Panele przechwytują błędy dekodera PNG, a ekspozycja rozlicza je jako FAIL. Raport Markdown podaje przyczynę i ścieżkę. Regresja CLI 4/4 zaliczona.
+- Następny krok: `wgpy.cmd -X utf8 -B -m pytest -q tests/gate3` oraz osobny przebieg czterech plików budżetowych GIS.
