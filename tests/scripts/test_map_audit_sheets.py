@@ -236,6 +236,90 @@ def test_sheets_does_not_publish_partial_run(tmp_path):
     assert list((output / "runs").iterdir()) == [output / latest["run"]]
 
 
+@pytest.mark.parametrize("tag", ["B-523", None], ids=["tagged", "untagged"])
+def test_montage_keeps_both_weathers_and_rejects_collisions(tag, tmp_path, monkeypatch, capsys):
+    repo = tmp_path / "repo"
+    audit = repo / "audit"
+    cameras = audit / "cameras"
+    cameras.mkdir(parents=True)
+    camera = "au_probe"
+    (cameras / "audit_cameras.index.csv").write_text(
+        f"id,E,N,heading_deg,kind,lat,lon\n{camera},0,0,0,road,{LAT},{LON}\n",
+        encoding="utf-8",
+    )
+    clear = tmp_path / "High-clear"
+    overcast = tmp_path / "High-overcast"
+    colors = {clear: (184, 197, 112), overcast: (86, 107, 138)}
+    for folder, color in colors.items():
+        folder.mkdir()
+        Image.new("RGB", (480, 210), color).save(folder / f"{camera}.png")
+
+    photo = tmp_path / "photo.png"
+    Image.new("RGB", (480, 210), (74, 97, 158)).save(photo)
+    manifest = photo.with_name("manifest.jsonl")
+    manifest.write_text(json.dumps({
+        "id": "fixture", "file": photo.name, "lat": LAT, "lon": LON,
+        "compass_angle": 0, "captured_at": "2026-01-01", "author": "Autor testowy",
+    }), encoding="utf-8")
+    main = runpy.run_path(str(SCRIPT))["main"]
+    monkeypatch.setitem(main.__globals__, "REPO", repo)
+    monkeypatch.setitem(main.__globals__, "AUD", audit)
+    monkeypatch.setitem(main.__globals__, "raw", lambda path: tmp_path / Path(path).name)
+    monkeypatch.setitem(main.__globals__, "ortho_crop", lambda *_: Image.new("RGB", (480, 210), "gray"))
+    labels = []
+    label = main.__globals__["label"]
+
+    def record_label(image, caption, size):
+        labels.append(caption)
+        return label(image, caption, size)
+
+    monkeypatch.setitem(main.__globals__, "label", record_label)
+
+    def invoke(source, output=None):
+        argv = [str(SCRIPT), "montage", camera, "--render-dir", str(source)]
+        if tag is not None:
+            argv += ["--tag", tag]
+        if output is not None:
+            argv += ["--output-dir", str(output)]
+        monkeypatch.setattr(sys, "argv", argv)
+        return main(), capsys.readouterr()
+
+    filename = f"{tag}_{camera}.jpg" if tag else f"{camera}.jpg"
+    clear_out = tmp_path / "output" / "clear"
+    overcast_out = tmp_path / "output" / "overcast"
+    first, second = clear_out / filename, overcast_out / filename
+    status, messages = invoke(clear, clear_out)
+    assert status == 0
+    assert str(first) in messages.out
+    assert "mapillary=fixture" in messages.out
+    first_digest = hashlib.sha256(first.read_bytes()).hexdigest()
+
+    assert invoke(overcast, overcast_out)[0] == 0
+    assert set(clear_out.parent.rglob("*.jpg")) == {first, second}
+    for source, target in [(clear, first), (overcast, second)]:
+        with Image.open(target) as montage:
+            assert montage.size == (1448, 210)
+            assert montage.getpixel((300, 150)) == pytest.approx(colors[source], abs=2)
+            assert montage.getpixel((724, 150)) == (128, 128, 128)
+            assert montage.getpixel((1208, 150)) == pytest.approx((74, 97, 158), abs=2)
+    assert hashlib.sha256(first.read_bytes()).hexdigest() == first_digest
+    assert labels.count("Mapillary fixture 2026-01-01 d=0m dh=0 CC BY-SA Autor testowy") == 2
+    assert labels.count("GUGiK orto 2024 (kierunek jazdy w gore)") == 2
+
+    status, messages = invoke(overcast, clear_out)
+    assert status == 1
+    assert str(first) in messages.err
+    assert hashlib.sha256(first.read_bytes()).hexdigest() == first_digest
+
+    assert invoke(clear)[0] == 0
+    default = audit / "montage" / filename
+    assert default.read_bytes() == first.read_bytes()
+    status, messages = invoke(overcast)
+    assert status == 1
+    assert str(default) in messages.err
+    assert hashlib.sha256(default.read_bytes()).hexdigest() == first_digest
+
+
 @pytest.fixture
 def match(tmp_path, monkeypatch):
     find = runpy.run_path(str(SCRIPT))["mapillary_near"]

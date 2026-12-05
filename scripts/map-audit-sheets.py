@@ -1,7 +1,7 @@
 """Map audit r9 helpers: 960 px copies, contact sheets, ortho crops and game|ortho|Mapillary montages.
 
     uv run --project tools/worldgen python scripts/map-audit-sheets.py sheets [--render-dir D] [--prefix au_f_] [--output-dir OUT]
-    uv run --project tools/worldgen python scripts/map-audit-sheets.py montage <cam_id> [<cam_id> ...] [--tag BUG-001]
+    uv run --project tools/worldgen python scripts/map-audit-sheets.py montage <cam_id> [<cam_id> ...] [--render-dir D] [--output-dir OUT] [--tag BUG-001]
     uv run --project tools/worldgen python scripts/map-audit-sheets.py ortho <cam_id>
 
 Inputs: artifacts/map-audit-r9/cameras/audit_cameras.index.csv (scripts/map-audit-cameras.py), the renders,
@@ -9,9 +9,11 @@ Data/raw/derived/<region>/ortho_0p25m.tif (GUGiK ortho 0.25 m, EPSG:2180), Data/
 (CC BY-SA 4.0, reference only). Data/raw is read from the main checkout when the worktree has none.
 
 Use separate output dirs for each weather, such as artifacts/map-audit-r9/High-clear and
-artifacts/map-audit-r9/High-overcast. In a shared dir (default: artifacts/map-audit-r9),
-latest.json lists the last successful run. Each run also has its own manifest.json.
+artifacts/map-audit-r9/High-overcast. For sheets, latest.json lists the last successful run
+in the output dir (default: artifacts/map-audit-r9). Each run also has its own manifest.json.
 Paths to runs, sheets and thumbnails in both manifests are relative to the output dir.
+Montage writes JPEGs directly to the output dir (default: artifacts/map-audit-r9/montage)
+and returns 1 if a target already exists, preserving the existing file.
 """
 from __future__ import annotations
 
@@ -216,9 +218,10 @@ def mapillary_near(lat, lon, heading, max_d=40.0, tol=50.0):
     return best
 
 
-def montage(ids, tag=None, render_dir=None):
+def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -> int:
     idx = index()
-    out = AUD / "montage"; out.mkdir(parents=True, exist_ok=True)
+    out = (AUD / "montage" if output_dir is None else output_dir).resolve()
+    out.mkdir(parents=True, exist_ok=True)
     rd = render_dir or (AUD / "renders/High-overcast")
     for cid in ids:
         r = idx[cid]
@@ -243,29 +246,41 @@ def montage(ids, tag=None, render_dir=None):
         for p in parts:
             sheet.paste(p, (x, 0)); x += p.width + 4
         name = out / f"{(tag + '_') if tag else ''}{cid}.jpg"
-        sheet.save(name, quality=85)
-        print(name.relative_to(REPO), cap)
+        try:
+            target = name.open("xb")
+        except FileExistsError:
+            print(f'montage: output already exists: "{name}"; use another --output-dir or --tag', file=sys.stderr)
+            return 1
+        try:
+            with target:
+                sheet.save(target, format="JPEG", quality=85)
+        except Exception:
+            name.unlink()
+            raise
+        print(name.relative_to(REPO) if name.is_relative_to(REPO) else name, cap)
+    return 0
 
 
 def main():
     ap = argparse.ArgumentParser(
         epilog="Use separate --output-dir paths for clear and overcast. "
-        "In each output directory, latest.json lists the last successful run."
+        "For sheets, latest.json lists the last successful run. "
+        "Montage preserves existing JPEGs and reports collisions."
     )
     ap.add_argument("cmd", choices=["sheets", "montage", "ortho"])
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--render-dir")
     ap.add_argument("--prefix", default="au_")
-    ap.add_argument("--output-dir", type=Path, help="output root for sheets and thumbnails (sheets only)")
+    ap.add_argument("--output-dir", type=Path, help="output directory for sheets or montage")
     ap.add_argument("--tag")
     a = ap.parse_args()
-    if a.output_dir is not None and a.cmd != "sheets":
-        ap.error("--output-dir applies only to sheets")
+    if a.output_dir is not None and a.cmd == "ortho":
+        ap.error("--output-dir applies only to sheets and montage")
     rd = Path(a.render_dir) if a.render_dir else AUD / "renders/High-overcast"
     if a.cmd == "sheets":
         return sheets(rd, a.prefix, output_dir=a.output_dir)
     elif a.cmd == "montage":
-        montage(a.ids, a.tag, rd)
+        return montage(a.ids, a.tag, rd, output_dir=a.output_dir)
     else:
         idx = index()
         for cid in a.ids:

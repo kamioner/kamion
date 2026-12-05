@@ -3410,3 +3410,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Obejrzano dwie plansze z prób oraz archiwalne ujęcia High clear/overcast. Opublikowano WYNIKI.md i potwierdzono zgodny SHA-256 11 plików w centralnym katalogu dowodów. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: po integracji wykonać `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1`, następnie planowy odbiór odtworzenia gry z kopii według WYNIKI.md.
+
+## codex-b523-s25
+
+- Krok 1. Audyt kodu, HANDOVER i raportu rundy 65 potwierdził otwarte B-523. Sonda bazowa odtworzyła dwa zapisy pod tą samą nazwą, 1 → 1 plik i zmianę SHA-256.
+- Następny krok: rozszerzyć obsługę montażu w scripts/map-audit-sheets.py, następnie uruchomić `wgpy.cmd -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 2. Montaż przyjmuje --output-dir. Wyłączny zapis JPEG zachowuje istniejący cel i zwraca 1 przy kolizji. Testy celowane 19/19, w tym zapis i kolizja z tagiem i bez.
+- Następny krok: uruchomić `wgpy.cmd -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/scripts/test_map_audit_cameras.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie perf i audio.
+
+- Krok 3. Zaliczone testy audytu i GIS 104/104, perf 111/111 oraz audio 286/286 z jednym ostrzeżeniem SciPy. Próba CLI zachowała SHA-256 clear i potwierdziła atrybucję, sheets oraz ortho. Obejrzano 7 PNG i zweryfikowano SHA-256 20 plików po publikacji WYNIKI.md w katalogu centralnym.
+- Następny krok lidera po publikacji #12: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b523-odbior, następnie odbiór High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
