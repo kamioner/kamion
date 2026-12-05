@@ -112,7 +112,7 @@ def test_spruce_near_road_uses_local_boughs_with_a_ground_skirt(h, whorls):
     PLT.spruce(kit, p, 0.0, h, "k")
     V, UV, T, C = kit.out()
     fol = C[:, 3] > 0.5
-    assert 20 < len(T) <= 392
+    assert 20 < len(T) <= 270
     assert V[fol, 2].min() <= 0.07 and V[fol, 2].max() == pytest.approx(h)
     assert np.max(np.ptp(V[fol, :2], axis=0)) > 1.30 * radius
     assert fol.any() and (~fol).any()
