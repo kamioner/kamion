@@ -3279,3 +3279,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard anti-slop, ADR 0012 i raport rundy 57. HANDOVER i raporty nie wykazują wdrożenia B-506. Preflight sprawdza listę, a importer rzutuje rekordy i przelicza współrzędne na float.
 - Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py -k instance_record`.
+
+- Krok 2. Dopisano regresje na dwóch chunkach. Przed poprawką 14 wadliwych rekordów nie otrzymało własnej diagnostyki, 1 próba zgodności przeszła.
+- Następny krok: wdrożyć sprawdzanie elementów listy i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
