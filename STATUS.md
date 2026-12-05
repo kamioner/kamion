@@ -2932,3 +2932,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r39-s25 · rozpoznanie
 - Baza 1a953a5e2. Przeczytane reguły, anti-slop, raport r38, HANDOVER i kontrakty PC, streamingu oraz dystrybucji. B-459 jest w bazie, B-460 figuruje jako osobne zlecenie.
 - Następny krok: `rg --files scripts -g '*.py'` i porównanie narzędzi z wcześniejszymi rundami.
+
+## codex-backlog-r39-s25 · odtworzenie
+- Przeszukano 757 raportów, w tym 29 rund 10–38, BACKLOG i HANDOVER. B-461: process.csv 90 → 89 próbek przy liczniku 90, szczyt 7600 → 1200 MB i FAIL → PASS. B-462: usunięcie jednego pliku albedo daje 1 → 0 zbadanych materiałów i FAIL → PASS przy tych samych kadrach.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_pc_metrics.py tests/gate3`.
