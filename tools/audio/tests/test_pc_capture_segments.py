@@ -1,4 +1,4 @@
-"""B-308: each named capture window stays distinct in the CLI report."""
+"""Validate capture inputs and the resulting named windows in the CLI report."""
 
 import json
 import sys
@@ -8,6 +8,10 @@ import pytest
 import soundfile as sf
 
 import pc_capture
+
+
+def reject_nonfinite_json(token):
+    raise ValueError(f"Non-finite JSON constant: {token}")
 
 
 @pytest.fixture
@@ -46,8 +50,42 @@ def test_unique_segment_names_keep_order_and_metrics(capture, tmp_path, monkeypa
 
     assert pc_capture.main() == 0
 
-    report = json.loads((out / "capture_report.json").read_text(encoding="utf-8"))
+    report = json.loads((out / "capture_report.json").read_text(encoding="utf-8"),
+                        parse_constant=reject_nonfinite_json)
     assert list(report["segments"]) == ["z_cab", "a_chase"]
     assert report["segments"]["z_cab"] == pc_capture.measure(samples[:rate], rate)
     assert report["segments"]["a_chase"] == pc_capture.measure(samples[rate:], rate)
     assert (out / "capture_spectrogram.png").is_file()
+
+
+@pytest.mark.parametrize(("sample", "channel"), [(np.nan, 0), (np.inf, 1), (-np.inf, 1)])
+@pytest.mark.parametrize("rerun", [False, True])
+def test_nonfinite_capture_is_rejected_before_measurement(
+    sample, channel, rerun, capture, tmp_path, monkeypatch, capsys,
+):
+    wav, mono, rate = capture
+    stereo = np.repeat(mono, 2, axis=1)
+    stereo[rate, channel] = sample
+    stereo[rate + 1, 0] = np.nan
+    sf.write(wav, stereo, rate, subtype="FLOAT")
+    out = tmp_path / "report"
+    previous = {"capture_report.json": b"previous JSON", "capture_spectrogram.png": b"previous PNG"}
+    if rerun:
+        out.mkdir()
+        for name, content in previous.items():
+            (out / name).write_bytes(content)
+    monkeypatch.setattr(sys, "argv", ["pc_capture.py", str(wav), str(out), "--seg", "start:0:1"])
+    monkeypatch.setattr(pc_capture, "measure", lambda *_: pytest.fail("measured a non-finite WAV"))
+
+    with pytest.raises(SystemExit) as exc:
+        pc_capture.main()
+
+    assert exc.value.code == 2
+    error = capsys.readouterr().err
+    assert str(wav) in error
+    assert f"frame {rate}, channel {channel}" in error
+    assert "non-finite sample" in error
+    if rerun:
+        assert {file.name: file.read_bytes() for file in out.iterdir()} == previous
+    else:
+        assert not out.exists()

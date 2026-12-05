@@ -3262,3 +3262,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard anti-slop, ADR 0286 i 0313 oraz rundę 56. Kod na `eb64718f0` przekazuje WAV bez walidacji próbek. HANDOVER i raporty nie wykazują wdrożenia B-504.
 - Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_capture_segments.py')`.
+
+- Krok 2. Próba bazowa przez wrapper audio: 6 oczekiwanych niepowodzeń dla NaN i obu znaków Inf w dwóch trybach publikacji. 2 dotychczasowe kontrole okien zaliczone.
+- Następny krok: sprawdzić próbki przed pomiarem i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_capture_segments.py')`.
