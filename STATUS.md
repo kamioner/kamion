@@ -3223,3 +3223,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md, sondę i dowody. Potwierdzono sumy SHA-256 77 plików i istnienie 42 celów odnośników. Odtworzono trzy luki. Kafle do odświeżenia po audycie: 0. Świeże kadry High i zachowanie produktów #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r54-s25/WYNIKI.md' -Encoding utf8` i zlecić B-498–B-500 według kryteriów w raporcie.
+
+## codex-b499-s25
+
+- Krok 1. Raport rundy 54, HANDOVER i kod potwierdzają lukę B-499. Na bazie 3d47a2124 wrapper bez logu sprawdza sceny regionów, a wymagania Boot i DrivingLab działają tylko przy odczycie logu.
+- Następny krok: `rg -n 'def _base_scenes|def check|STARTUP_SCENES' scripts/package-windows.py scripts/check-build-scenes.py scripts/build12-scope.py`, potem sonda bazowa i testy regresji.
