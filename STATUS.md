@@ -3336,3 +3336,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Regresje przed zmianą: 3 zaliczone, 2 oczekiwane porażki. Każdy wariant JPEG wskazał 7 plików do usunięcia przy oczekiwanych 3.
 - Następny krok: rozszerzyć filtr rozszerzeń i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py`.
+
+- Krok 3. Ochrona odnośników Markdown obejmuje PNG, JPG i JPEG niezależnie od wielkości liter. Używa istniejącego parsera i tej samej kontroli katalogu artefaktów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
