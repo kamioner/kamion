@@ -3199,3 +3199,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard anti-slop, ADR 0262 i raport rundy 53. HANDOVER i centralne raporty nie wykazały wcześniejszej poprawki B-497. Na bazie `432645c06` eksporter konwertuje `start_s_m` bez sprawdzenia skończoności.
 - Następny krok: `rg -n 'catalog_export|authored_start' tests/gis/test_region_catalog_0267.py` i próba obu trybów na izolowanym katalogu.
+
+- Krok 2. Sonda przed zmianą: eksport zaakceptował wszystkie cztery wadliwe wejścia, a `--check` trzy z czterech. Eksport tekstu `"nan"` zmienił start 400 → 0 m, a `--check` zgłosił tylko różnicę w katalogu.
+- Następny krok: `rg -n 'requested = float' scripts/export-region-catalog.py`; dodać walidację po konwersji i testy odmowy w obu trybach.
