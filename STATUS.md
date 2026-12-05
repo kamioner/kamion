@@ -3384,3 +3384,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano regresje na listach 274 i 326 scen. Przed poprawką audyt zwrócił 0 dla wszystkich 20 wadliwych logów. Pozostałe 98 prób przeszło.
 - Następny krok: wdrożyć sprawdzanie nagłówka i końcowego wyniku dla tego samego EXE w `scripts/check-build-scenes.py`.
+
+- Krok 3. Ścisły audyt wiąże ostatni nagłówek Win64 z późniejszym wynikiem Succeeded dla tego samego EXE. ADR 0261 opisuje kontrakt. Ogólny audyt zachowuje obsługę samych list.
+- Następny krok: uruchomić `wgpy.cmd -B -m pytest -q tests/dist` oraz wskazane testy GIS, perf i audio.

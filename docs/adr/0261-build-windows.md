@@ -43,6 +43,10 @@ po Knyszynie. `ProjectSettings/`, `Packages/`, asmdef — poza zakresem agenta.
 7. **Przebieg dowodowy bez człowieka:** `DesktopAutoShot` — argumenty `-shot <png> [-shot_t s] [-quit_t s]` (zrzut
    bufora ekranu z HUD-em i wyjście po czasie); razem z istniejącymi `-scene <region>`, `-autopilot route`, `-speed`.
 
+## Odbiór listy scen buildu #12
+
+**B-519.** `build12-scope.py --mode scenes --log` sprawdza listę scen z ostatniego wywołania Windows x64. Wymaga późniejszego końcowego `BUILD_RESULT: Succeeded` ze ścieżką wyjściową zgodną z nagłówkiem tego wywołania. Porównanie stosuje składnię ścieżek Windows także przy audycie offline na innym systemie. Ogólny `check-build-scenes.py --log` nadal przyjmuje samą listę scen.
+
 ## Powiązanie telemetrii z przejazdem
 
 **B-517.** Wrapper nadaje przejazdowi identyfikator z datą i GUID-em. Player Windows dostaje w środowisku swojego
