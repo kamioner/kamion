@@ -3291,3 +3291,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z wierszem B-506, czterema PNG i logami. Porównano SHA-256 12 plików oraz sprawdzono 11 odnośników. Kafle do odświeżenia: 0. Import w Unity i świeże kadry High: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`, potem kontrola Unity według WYNIKI.md.
+
+## codex-b508-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, ADR 0276 i 0291 oraz raport rundy 58. Raporty i HANDOVER nie wykazują wdrożenia B-508. Skrypt nie odczytuje metadanych skrótu danych playera.
+- Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+- Krok 2. Próba regresji przed zmianą dała 12 oczekiwanych niepowodzeń i 32 zaliczenia.
+- Następny krok: wdrożyć odczyt skrótu i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+- Krok 3. Zestawienie czyta skróty ważnych przebiegów, zgłasza konflikty i błędne metadane oraz zachowuje zgodność z archiwami. ADR 0291 opisuje zachowanie. Testy D3D: 44 zaliczone.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests`.
+
+- Krok 4. D3D, cztery wymagane pliki GIS i pcperf: 389 zaliczonych. Perf z tools/perf: 111. Wrapper audio: 286 z 1 ostrzeżeniem SciPy.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b508-s25/proba.py` i obejrzeć plansze przed i po.
+
+- Krok 5. Siedem prób na kopii pomiarów archiwalnych. Różne skróty, ucięty JSON i wadliwe wartości: 0 → 2. Zgodna para i braki historyczne: 0 → 0. We wszystkich wariantach 2 wiersze pomiarów i pokrycie 1/1 przy 60 FPS. Obejrzano cztery PNG.
+- Następny krok: zapisać WYNIKI.md i opublikować `Copy-Item -Path 'artifacts/codex-b508-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b508-s25' -Recurse -Force`.
+
+- Krok 6. Opublikowano WYNIKI.md z propozycją wpisu B-508, czterema PNG, sondą i logami. Zweryfikowano SHA-256 54 plików i cele 16 odnośników. Odbiór offline zaliczony. Unity i świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b508-s25/WYNIKI.md' -Encoding utf8`, potem `& $wg -X utf8 -B scripts/d3d-summary.py $paraAB` dla pary pomiarów z tego samego playera.

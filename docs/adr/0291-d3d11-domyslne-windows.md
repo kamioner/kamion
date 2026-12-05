@@ -119,3 +119,10 @@ Znany tryb nadal wymaga potwierdzonej pary. Zgodność pozostałych warunków po
 Od B-488 pole `verdict` przyjmuje dokładnie `PASS`, `FAIL`, `INCOMPLETE`, `NO_BUDGET` lub `INVALID`.
 Nieznana wartość daje wiersz błędu z przebiegiem, nazwą pola i wartością. Taki raport jest pomijany
 przy liczeniu pokrycia API i trybów FPS oraz przy sprawdzaniu zgodności etykiet buildu.
+
+Od B-508 skrypt porównuje `contentHash` ważnych pomiarów D3D11 i D3D12 z plików
+`pc-metrics-meta.json` obok raportów. Obowiązuje format ADR 0276 (12 małych znaków
+szesnastkowych). Różne skróty dają status `NIEZGODNE`, listę skrótów z przebiegami i kod 2.
+Brak pliku lub pola w archiwalnym przebiegu daje `UNVERIFIED` i pozwala potwierdzić pokrycie API.
+Błąd odczytu, JSON-u lub wartości pola daje diagnostykę ze ścieżką i kod 2. Tabela i liczniki
+API oraz FPS nadal pokazują ważne pomiary.
