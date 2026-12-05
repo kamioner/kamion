@@ -3099,3 +3099,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 49 i kod audytu potwierdzają otwarte B-484. HANDOVER i centralne WYNIKI.md nie wskazują wdrożenia. Sprawdzono zasady, docs/06, sekcję audytu w LICENSES.md i ADR 0271.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/licenses/audit.py --json artifacts/codex-b484-s25/repo-przed.json`.
+
+- Krok 2. Pełny audyt bazowy dał 4581 pokrytych, 0 niezweryfikowanych i 0 podejrzanych. Sześć przypadków regresji (ścieżka, glob, katalog, alternatywy, JSON) odtworzyło błąd.
+- Następny krok po wdrożeniu zakotwiczenia: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/licenses/tests`.
