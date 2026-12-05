@@ -3475,3 +3475,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, raport rundy 70, ADR-y, procedurę ODbL i HANDOVER. Na tej gałęzi odczyt decyzji nadal przyjmuje zduplikowane klucze. Eksporter ODbL ma gotową funkcję walidacji par JSON.
 - Następny krok po dopisaniu regresji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_package_windows.py -k b533`.
+
+- Krok 2. Regresja na syntetycznej migawce 68 regionów wykazała 12/12 niezgodności przy duplikatach, w tym 1 przy rzeczywistym zapisie paczki testowej. Kontrole jednoznacznego wejścia 6/6. Log `artifacts/codex-b533-s25/pytest-przed.log`.
+- Następny krok po wdrożeniu parsera: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_package_windows.py -k b533`.

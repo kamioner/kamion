@@ -1106,6 +1106,69 @@ def _build12_fixture(root, stage, assets):
     return build, regions
 
 
+ODBL_REVIEW_FLAGS = ("mixedDataReviewed", "derivativeScopeReviewed", "freeUnrestrictedAccess")
+ODBL_REVIEW_HASHES = ("contentSha256", "odblZipSha256")
+
+
+@pytest.fixture
+def b533_release(tmp_path, assets):
+    build, _ = _build12_fixture(tmp_path / "input", 1, assets)
+    plan = pw.plan_package(build)
+    archive, _ = pw.navigation_offer(plan)
+    receipt = {
+        "contentSha256": plan.recorded_id["contentSha256"],
+        "odblZipSha256": hashlib.sha256(archive).hexdigest(),
+        **dict.fromkeys(ODBL_REVIEW_FLAGS, True),
+    }
+    return build, receipt
+
+
+@pytest.mark.parametrize(("key", "first", "last"), [
+    *((key, first, last) for key in ODBL_REVIEW_FLAGS
+      for first, last in ((False, True), (True, False), (True, True))),
+    *((key, "0" * 64, None) for key in ODBL_REVIEW_HASHES),
+])
+def test_b533_release_rejects_duplicate_review_keys(b533_release, tmp_path, capsys, key, first, last):
+    build, receipt = b533_release
+    review = tmp_path / "odbl-review.json"
+    last = receipt[key] if last is None else last
+    fields = json.dumps({**receipt, key: first})
+    review.write_text(fields[:-1] + f", {json.dumps(key)}: {json.dumps(last)}}}",
+                      encoding="utf-8-sig")
+    code = pw.main([str(build), "--release", "--odbl-review", str(review), "--dry-run"])
+    error = capsys.readouterr().err
+    assert (code, review.name in error, f"duplicate key {key!r}" in error) == (3, True, True)
+
+
+@pytest.mark.parametrize("key", [None, *ODBL_REVIEW_FLAGS, *ODBL_REVIEW_HASHES])
+def test_b533_release_single_review_keys(b533_release, tmp_path, key):
+    build, receipt = b533_release
+    review = tmp_path / "odbl-review.json"
+    if key is not None:
+        receipt = {**receipt, key: False if key in ODBL_REVIEW_FLAGS else "0" * 64}
+    review.write_text(json.dumps(receipt), encoding="utf-8-sig")
+    assert pw.main([str(build), "--release", "--odbl-review", str(review), "--dry-run"]) == (0 if key is None else 3)
+
+
+def test_b533_release_refusal_preserves_published_package(b533_release, tmp_path, capsys):
+    build, receipt = b533_release
+    review = tmp_path / "odbl-review.json"
+    out = tmp_path / "dist"
+    args = [str(build), "--out-dir", str(out), "--release", "--odbl-review", str(review)]
+    review.write_text(json.dumps(receipt), encoding="utf-8")
+    assert pw.main(args) == 0
+    capsys.readouterr()
+    before = {path.name: (path.read_bytes(), path.stat().st_mtime_ns) for path in out.iterdir()}
+    name = pw.plan_package(build).name
+    assert set(before) == {f"{name}.zip", f"{name}.zip.sha256", f"{name}.json"}
+    key = "mixedDataReviewed"
+    review.write_text(json.dumps({**receipt, key: False})[:-1] + f', "{key}": true}}', encoding="utf-8")
+    code = pw.main(args)
+    error = capsys.readouterr().err
+    after = {path.name: (path.read_bytes(), path.stat().st_mtime_ns) for path in out.iterdir()}
+    assert (code, review.name in error, f"duplicate key {key!r}" in error, after == before) == (3, True, True, True)
+
+
 @pytest.mark.parametrize("failure", ["notices", "draft"])
 def test_b400_publishes_complete_odbl_review_after_retry(tmp_path, assets, monkeypatch, capsys, failure):
     build, _ = _build12_fixture(tmp_path / "input", 1, assets)
