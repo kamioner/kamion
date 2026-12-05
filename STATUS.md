@@ -2859,3 +2859,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r36-s25
 - Przeczytano reguły repozytorium i porównano rundę 35 z bazą `df270910a`. B-452–B-454 są już scalone. Zindeksowano 26 rund 10–35 i 749 dostępnych raportów.
 - Następny krok: `rg -n 'audit_raw|reimport.complete|gpuQuery' scripts/gate3_evidence.py scripts/build-12.ps1 scripts/sysload-sampler.ps1` i próby różnicowe na odizolowanych wejściach.
+
+- Odtworzono dwie luki. Preflight przekazuje build do atrapy zarówno dla poprawnego znacznika, jak i dla innej rewizji lub 0 B. Usunięcie audytu Gate 3 zmienia wynik FAIL/1 na PASS/0 przy tych samych dwóch kadrach.
+- Cztery wymagane bramki GIS i testy powiązanych narzędzi: 201/201 w 69,66 s. Następny krok: `Get-ChildItem artifacts/codex-backlog-r36-s25 -Filter '*.png'`, obejrzeć plansze i kadry archiwalne, zapisać kolejkę i skopiować dowody.
