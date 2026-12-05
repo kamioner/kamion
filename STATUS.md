@@ -3158,3 +3158,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Preflight i kontrole scen 144/144, cztery bramki budżetowe GIS 77/77, perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy. Zweryfikowano SHA-256 54 opublikowanych plików i istnienie 15 celów odnośników w raporcie. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b489-s25/WYNIKI.md' -Encoding UTF8`; zintegrować gałąź i uruchomić preflight na opublikowanym etapie przed planowym importem.
+
+## codex-backlog-r52-s25
+- Krok 1. Przeczytano reguły, anti-slop, raport rundy 51 i ADR 0266/0271. Baza 12586c303 zawiera poprawki B-489–491. Zinwentaryzowano 806 raportów, w tym 42 rund 10–51.
+- Następny krok: rg --files scripts tools/pcperf tests/scripts
