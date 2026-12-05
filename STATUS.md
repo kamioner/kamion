@@ -3028,3 +3028,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Kamera chase Starosielc patrzy na północny przejazd, poza odcinkami mapowanych murów. Podgląd GLB wykazał źródło listwy w `sidewalk_paving` z OSM 720375890, drogi pieszo-rowerowej oznaczonej `bridge=yes`. Generator utrzymuje teraz teren pod oznaczoną dolną jezdnią i składa ścieżkę w osobny pomost oparty na rzędnych obu podejść. W podglądzie po tej zmianie otwór jest wolny, a chodnik ma ciągłą płytę. Testy celowane 10/10.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 artifacts/codex-slope-w669-s25/clearance.py after` po regeneracji. Wiadukt nie ma dróg `layer<0` i nie uruchamia dodanej ścieżki.
+
+- Krok 9. Pytest końcowy 188/188 po korekcie pomostu OSM 720375890. Na diagnostycznym GLB północnego przejazdu 88/670 → 0/670 próbek terenu nad asfaltem o ponad 0,15 m. Zmierzono 5,690 m pod pomostem w osi. Skopiowano oglądane PNG, diagnostyczne GLB i pomiary do wskazanego katalogu dowodów.
+- Następny krok: `Get-Content artifacts/codex-slope-w669-s25/build-dw669-wiadukt.txt -Tail 15` do obserwacji pełnego przebiegu, potem pomiary GLB w trybie `after` i VQA.
