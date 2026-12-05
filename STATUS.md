@@ -3268,3 +3268,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano sprawdzenie katalogów i odrzucanie pakietów bez plików klatek przed wywołaniem pomiaru. Regresje CLI: 43 zaliczone.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie perf i audio.
+
+- Krok 4. GIS: 77 zaliczonych w czterech bramkach. Perf: 111. Audio: 280, z jednym ostrzeżeniem SciPy o długości segmentu.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b505-s25/proba.ps1` po przygotowaniu sondy porównawczej.
