@@ -310,6 +310,7 @@ def reimport_chunk_errors(tile: str) -> list[str]:
                 "chunks musi być niepustą listą"]
 
     errors = []
+    first_by_id: dict[str, tuple[int, str]] = {}
     for index, chunk in enumerate(chunks):
         id_field = f"chunks[{index}].id"
         chunk_id = chunk.get("id") if isinstance(chunk, dict) else None
@@ -317,6 +318,12 @@ def reimport_chunk_errors(tile: str) -> list[str]:
             errors.append(f"Nieprawidłowy manifest importu kafla {tile}: {manifest_path}: "
                           f"{id_field} musi być niepustym tekstem")
             continue
+        # ID staje się częścią nazw assetów siatek i kolizji, bez rozróżniania wielkości liter.
+        first_index, first_id = first_by_id.setdefault(chunk_id.casefold(), (index, chunk_id))
+        if first_index != index:
+            errors.append(f"Nieprawidłowy manifest importu kafla {tile}: {manifest_path}: "
+                          f"kolizja ID chunka: chunks[{first_index}].id={first_id!r} i "
+                          f"{id_field}={chunk_id!r} wskazują te same nazwy assetów")
         low = chunk.get("low")
         instances = chunk.get("instances")
         for label, field, file, validate in (
