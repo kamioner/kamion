@@ -2951,3 +2951,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b462-s25 · testy offline
 - Gate 3 i cztery wymagane pliki GIS: 177 PASS, 6 SKIP (próby wymagające POSIX), 0 FAIL, 88,61 s. Log w `artifacts/codex-b462-s25/pytest.log`.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b462-s25/proba.ps1` po przygotowaniu sondy porównawczej na danych rundy 39.
+
+## codex-b462-s25 · odbiór i przekazanie
+- Na identycznym audycie brak mapy zmienia PASS/0 na FAIL/1 z diagnozą w JSON i MD. Obie wersje raportują 2/2 renderów i ekspozycję PASS. Obejrzano plansze przed i po (archiwalne High clear i overcast).
+- WYNIKI.md, PNG i dowody zapisano w worktree oraz katalogu artefaktów. Unity, import, generatory i kafle do odświeżenia: 0. Odbiór Unity po #12.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b462-s25/WYNIKI.md'` i kontrola integracyjna zgodnie z raportem.
