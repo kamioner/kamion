@@ -3158,3 +3158,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Próba po poprawce daje kod 2 w obu wariantach, 0 nowych produktów i 3/3 zachowanych SHA-256. Zdrowa atrapa zachowuje kod 0 i contentHash 667d1b7f8ea7. Obejrzano PNG pomiarów i archiwalne kadry High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-b491-s25/*.log -Tail 6`; zamknąć raport po zakończeniu testów.
+
+- Krok 5. Dystrybucja 347/347, GIS 77/77, perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy. Raport, pomiary, logi i PNG skopiowano do centralnych artefaktów i zweryfikowano skróty. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b491-s25/WYNIKI.md' -Encoding UTF8`; zintegrować gałąź i sprawdzić kopię paczki oraz start do Boot.
