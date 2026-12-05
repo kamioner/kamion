@@ -3045,3 +3045,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono rundę 47, HANDOVER i historię walidatora. Próba bazowa wykazała 2 błędne PASS przy dodatnim liczniku i pustej liście przykładów (uniesienie i zagłębienie), 12 testów zaliczono.
 - Następny krok po poprawce werdyktu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
+
+- Krok 2. Werdykt `objects_vs_terrain` oparto na pełnych licznikach rendererów z audytu. Raport zachowuje dostępne przykłady, zwolnienia prototypów i kontrolę trafień sond.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.

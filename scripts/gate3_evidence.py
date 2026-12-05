@@ -324,11 +324,14 @@ def check_ground(audit: dict) -> dict:
     inst_bad = [o for o in audit["offenders"] if o["kind"].startswith("instance_") and o["name"] not in exempt_names]
     instance_hits = g["instances_probed"] - g["instances_no_ground"]
     instance_coverage_failed = g["instances_probed"] > 0 and instance_hits == 0
-    fail = bool(bad_protos or ren_bad or g["renderers_no_ground"] == g["renderers_checked"] > 0
+    # The audit shares a capped example list between renderers and instances.
+    renderer_placement_failed = g["renderers_floating"] > 0 or g["renderers_sunk"] > 0
+    fail = bool(bad_protos or renderer_placement_failed or g["renderers_no_ground"] == g["renderers_checked"] > 0
                 or instance_coverage_failed)
     return {"verdict": "FAIL" if fail else "PASS",
             "rule": "ground = terrain + road-surface colliders (cooked like the player does); floating = lowest point > 0.30 m above the surface below it (renderers: no probe of 5 touches); sunk = ground above the lowest point by > 0.60 m with nothing below. "
                     "Exempt: prototypes mounted by design (" + ELEVATED_BY_DESIGN.pattern + f") from 'floating'; planted vegetation sunk <= {VEGETATION_SUNK_OK_M} m. Chunk-wide merged meshes (> 60 m) cannot be tested per building and are skipped. "
+                    "Renderer placement uses the full audit counts. The audit caps the shared list of examples. "
                     "Coverage fails if any sampled group (renderers or instances) has zero ground hits.",
             "renderers_merged_skipped": g.get("renderers_merged_skipped", 0),
             "probe": g.get("probe"), "renderers_checked": g["renderers_checked"], "renderers_floating": g["renderers_floating"], "renderers_sunk": g["renderers_sunk"],
