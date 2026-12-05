@@ -3149,3 +3149,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 51 i kod potwierdzają B-490. W przejrzanych raportach i HANDOVER brak wcześniejszej poprawki tej walidacji. B-482 dotyczy pochodzenia raportu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/pcperf/sweep/analyze.py artifacts/codex-b490-s25/przed/brak-czlonu`.
+
+- Krok 2. Próba bazowa na kopiach wejść rundy 51 potwierdziła pięć wariantów. Brak lub nadmiar członu: kod 1, 0/2 plików. Puste pole przechodziło z kodem 0 i zostawiało wadliwy wiersz.
+- Następny krok: `git diff -- tools/pcperf/sweep/analyze.py tools/pcperf/tests/test_sweep_analyze.py tools/pcperf/README.md` po dodaniu walidacji i testu CLI.
