@@ -3013,3 +3013,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda przekroju na bazowym GLB usunęła 142/350 oraz 205/820 próbek gruntu powyżej osi asfaltu o ponad 0,15 m. Obejrzano PNG przekrojów. Strefa za murem zachowuje podparcie górnego terenu. Dodano geometryczny warunek podparcia muru i bezpiecznego końca poręczy pod nakładającym się asfaltem. Testy celowane 5/5, szerszy przebieg przed domknięciem muru 121/121.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 artifacts/codex-slope-w669-s25/profiles.py` po wyjściu obu regeneracji. Potem `pwsh -File artifacts/codex-slope-w669-s25/vqa.ps1`.
+
+- Krok 4. Końcowy pytest 122/122, w tym cztery bramki budżetowe, testy tuneli i pięć testów DW669. Skan bazowych GLB High co 0,1 m wykrył 144/350 i 209/820 próbek nad asfaltem o ponad 0,15 m. Maksima 6,328 m i 6,113 m. Sonda Starosielc potwierdziła płytę `j:n3245093845` nad dolnym asfaltem.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 artifacts/codex-slope-w669-s25/clearance.py after` po wyjściu regeneracji. Następnie VQA High clear i overcast.
