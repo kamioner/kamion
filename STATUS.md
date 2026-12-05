@@ -3319,3 +3319,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przejrzano 832 centralne raporty, w tym 50 rund 10–59, oraz BACKLOG-S21, ODBIOR-12, BUILD-12 i HANDOVER. Wybrano trzy osobne pliki do odtworzenia. Przeczytano ADR 0229 i 0267 dla katalogu regionów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r60-s25/proba.py`.
+
+- Krok 3. Sonda potwierdziła trzy luki. Token `d67-full` rozwija się do 54 → 1 regionu przy dwóch zielonych kontrolach katalogu. Zmiana formatu podlinkowanego obrazu dodaje 1 plik do suchego planu sprzątania. Drugi audyt zapisuje 1 nową planszę, a katalog nadal zawiera 2.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_region_catalog_0267.py tests/scripts/test_cleanup_artifacts.py tests/scripts/test_map_audit_sheets.py`.
