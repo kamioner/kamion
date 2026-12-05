@@ -2,6 +2,7 @@
 import importlib
 import io
 import json
+import shutil
 import struct
 import sys
 from pathlib import Path
@@ -74,6 +75,56 @@ def test_complete_pair_passes_and_is_read_only(preflight, tmp_path, capsys):
     assert (tmp_path / SECOND_LOW).read_bytes() == VALID_GLB
     assert (tmp_path / INSTANCES).read_bytes() == VALID_INSTANCES
     assert (tmp_path / SECOND_INSTANCES).read_bytes() == EMPTY_INSTANCES
+
+
+@pytest.mark.parametrize("first,second", [
+    pytest.param("0_0", "0_0", id="duplicate"),
+    pytest.param("West_0", "west_0", id="case-only"),
+])
+def test_chunk_id_collision_in_one_tile(preflight, tmp_path, capsys, first, second):
+    manifest_path = tmp_path / MANIFEST
+    manifest = json.loads(manifest_path.read_bytes())
+    manifest["chunks"][0]["id"] = first
+    manifest["chunks"][1]["id"] = second
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    assert preflight() == 1
+    result = capsys.readouterr()
+    assert not result.out
+    assert len(result.err.splitlines()) == 1
+    for detail in ("kafla knyszyn", MANIFEST.as_posix(), "chunks[0].id", "chunks[1].id",
+                   repr(first), repr(second)):
+        assert detail in result.err
+
+
+def test_chunk_ids_can_repeat_across_tiles(preflight, tmp_path, monkeypatch, capsys):
+    for directory in ("Data/Regions", "Data/raw/derived"):
+        shutil.copytree(tmp_path / directory / "knyszyn", tmp_path / directory / "knyszyn-w")
+    script = sys.modules[preflight.__module__]
+    monkeypatch.setattr(script, "scope", lambda stage: {
+        "regionIds": ["knyszyn", "knyszyn-w"], "errors": [],
+    })
+
+    assert preflight() == 0
+    result = capsys.readouterr()
+    assert json.loads(result.out)["regionIds"] == ["knyszyn", "knyszyn-w"]
+    assert not result.err
+
+
+def test_chunk_id_collision_does_not_hide_missing_inputs(preflight, tmp_path, capsys):
+    manifest_path = tmp_path / MANIFEST
+    manifest = json.loads(manifest_path.read_bytes())
+    manifest["chunks"][1]["id"] = manifest["chunks"][0]["id"]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    for path in (SECOND_HIGH, SECOND_LOW, SECOND_INSTANCES):
+        (tmp_path / path).unlink()
+
+    assert preflight() == 1
+    result = capsys.readouterr()
+    assert len(result.err.splitlines()) == 4
+    assert "chunks[0].id" in result.err and "chunks[1].id" in result.err
+    for label, path in (("High", SECOND_HIGH), ("Low", SECOND_LOW), ("instancje", SECOND_INSTANCES)):
+        assert f"kafel knyszyn, chunk 0_0, {label}: {path.as_posix()}" in result.err
 
 
 @pytest.mark.parametrize("content,diagnostic", [

@@ -3223,3 +3223,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md, sondę i dowody. Potwierdzono sumy SHA-256 77 plików i istnienie 42 celów odnośników. Odtworzono trzy luki. Kafle do odświeżenia po audycie: 0. Świeże kadry High i zachowanie produktów #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r54-s25/WYNIKI.md' -Encoding utf8` i zlecić B-498–B-500 według kryteriów w raporcie.
+
+## codex-b498-s25
+
+- Krok 1. Sprawdzono HANDOVER, raport rundy 54, plan #12 i ADR 0012. W bazie `3d47a2124` preflight sprawdza obecność ID, a importer używa go w ścieżkach High, Low i kolizji. Poprzednie raporty opisują lukę jako otwartą.
+- Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py -k chunk_id` na bazowej walidacji.
+
+- Krok 2. Próby na bazowym kodzie: 3 oczekiwane niepowodzenia regresji (duplikat, różnica liter, duplikat obok brakujących wejść), 1 zaliczona kontrola odrębnych kafli.
+- Następny krok: dodać kontrolę ID per kafel i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 3. Preflight zapisuje pierwszy indeks i oryginalną pisownię ID w obrębie manifestu. Kolizja zwraca diagnostykę obu wpisów oraz zachowuje sprawdzanie High, Low i instancji. Testy celowane: 94 zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a także zestawy perf i audio.
+
+- Krok 4. Testy offline przez `wgpy.cmd`: dystrybucja z czterema bramkami GIS 452, perf 111, audio 280 zaliczonych (jedno ostrzeżenie SciPy o długości segmentu).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b498-s25/proba.py`, następnie obejrzeć PNG i opublikować WYNIKI.md.
+
+- Krok 5. Sonda przed/po: duplikat i różnica liter 0/0 → 1/1, obie poprawne kontrole 0/0. Obejrzano dwa PNG. Lokalny odczyt 81 manifestów (5184 ID) wykazał 0 kolizji. Opublikowano WYNIKI.md i dowody, zgodne SHA-256 11 plików. Unity i przypięte produkty #12 pozostają UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b498-s25/WYNIKI.md' -Encoding utf8`, potem `& $wg -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport` na przypiętych produktach.
