@@ -50,7 +50,7 @@ def test_unsampled_and_exit_codes(tmp_path):
     ("3,35\n11,35\n12,0\n20,35\n", 11.5, (2, 1, 1, 1, 0)),
     ("3,35\n11,0\n12.25,35\n20,35\n", 12, (2, 1, 1, 1, 0)),
     ("3,35\n11,0\n15,35\n20,35\n", 12, (1, 0, 1, 0, 1)),
-    ("11,0\n11.75,35\n12.25,35\n12.25,0\n", 12, (3, 2, 1, 1, 0)),
+    ("11,0\n11.75,35\n12.25,35\n12.25,35\n", 12, (3, 2, 1, 1, 0)),
     ("11,0\n12,0\n12.25,35\n", 12, (2, 0, 2, 0, 0)),
 ])
 @pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
@@ -89,6 +89,49 @@ def test_frame_clock_matches_sysload(tmp_path, name, metadata, expected_time, ex
     result = pa.attribute(frames, pa.read_sysload(tmp_path / "sysload.csv", 0.5),
                           t_min=expected_time, t_max=expected_time)
     assert (result.slow, result.slow_contended, result.slow_clean) == (1, expected_contended, 1 - expected_contended)
+
+
+@pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
+@pytest.mark.parametrize("cpu_pair", [(0, 35), (35, 0)])
+def test_cli_rejects_conflicting_sysload_samples(tmp_path, capsys, name, shift, cpu_pair):
+    (tmp_path / name).write_text(
+        "t_s,frame_ms\n" + "".join(f"{10 + i / 20 - shift:.2f},50\n" for i in range(1, 14)),
+        encoding="utf-8",
+    )
+    (tmp_path / "run.json").write_text(json.dumps({
+        "recording": {"windowStartRealtime_s": shift},
+    }), encoding="utf-8")
+    sysload = tmp_path / "probe.csv"
+    output = tmp_path / "pacing.json"
+    args = [str(tmp_path), "--sysload", str(sysload), "--offset-s", "0.25", "--t-max", "10.75"]
+    header = "t_game_s,cpu_other_pct\n"
+    sysload.write_text(header + "11.000,0\n", encoding="utf-8")
+    assert pa.main([*args, "--json", str(output)]) == 0
+    valid = json.loads(output.read_text(encoding="utf-8"))
+    assert (valid["slow_clean"], valid["slow_contended"], valid["slow_unsampled"]) == (13, 0, 0)
+    assert valid["seconds_sampled"] == 1
+    capsys.readouterr()
+
+    cpu_a, cpu_b = cpu_pair
+    sysload.write_text(header + f"11.000,{cpu_a}\n\n11,{cpu_b}\n", encoding="utf-8")
+    assert pa.main(args) == 2
+    diagnostic = capsys.readouterr()
+    assert not diagnostic.out
+    assert str(sysload) in diagnostic.err
+    assert "t_game_s=11.0" in diagnostic.err
+    assert "CSV lines 2 and 4" in diagnostic.err
+
+    assert pa.main([*args, "--json", str(output)]) == 2
+    raw = output.read_text(encoding="utf-8")
+    report = json.loads(raw)
+    assert raw == json.dumps(report, indent=2, allow_nan=False)
+    assert report == {
+        "status": "conflicting_sysload_samples",
+        "error": diagnostic.err.strip().split(": ", 1)[1],
+        "path": str(sysload),
+        "t_game_s": 11.0,
+        "lines": [2, 4],
+    }
 
 
 def test_frame_just_before_metrics_start_is_valid_on_player_clock(tmp_path):

@@ -106,6 +106,11 @@ Wnioski:
   wchodzi do raportu, jeśli pokrywa jeszcze górną granicę okna. Liczniki zachowują jednostkę nominalnej próbki sondy
   (domyślnie jedna na sekundę). Przedział z częściowym pokryciem liczy się w całości.
 
+- B-527. Przed korektą zegara odczyt sondy sprawdza powtórzenia znacznika `t_game_s`. Zgodne dane odczytywane
+  przez atrybucję liczą się raz. Sprzeczne próbki w dowolnym miejscu pliku dają kod 2 oraz
+  `conflicting_sysload_samples`. Diagnostyka wskazuje plik, czas na zegarze sondy i linie CSV obu wpisów.
+  Przy `--json` diagnoza zastępuje także raport z wcześniejszego udanego uruchomienia.
+
 - Wyniki przejazdów #5/#6 nie są dowodem regresji gry; trzeba je powtórzyć z sondą na naprawdę wolnej maszynie.
 - Zostaje realny problem: ~1 klatka 40–90 ms na aktywację/zwolnienie kafla. Do zbadania profilerem na buildzie
   `-Development` (znacznik klatki aktywacji: `allowSceneActivation` → integracja sceny, `[WORLD] collision cooked`,

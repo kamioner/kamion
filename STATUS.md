@@ -3438,3 +3438,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b527-s25 — diagnoza
 - Raporty rundy 67 i HANDOVER oraz kod potwierdzają otwarte B-527. ADR 0333 opisuje liczniki. Na wejściach z rundy 67 zamiana wierszy daje 13/0 i 0/13 klatek czystych/zakłóconych, oba wyjścia 0.
 - Następny krok: `rg -n 'read_sysload|FrameClockError|report_error' tools/pcperf/pacing_attribution.py tools/pcperf/tests/test_pacing_attribution.py` i walidacja próbek przed atrybucją.
+
+### codex-b527-s25 — implementacja
+- Walidacja powtórzeń przed dopasowaniem klatek. CLI zapisuje diagnozę konfliktu w JSON, także nad raportem sukcesu. Testy atrybucji 63/63 i kontrola obu kolejności na danych rundy 67.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
