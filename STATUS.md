@@ -3459,3 +3459,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zaliczone 328/328 dla zakresu #12 i GIS (77/77 budżetów), 111/111 perf i 286/286 audio z jednym ostrzeżeniem SciPy. Obejrzano cztery PNG. Raport i dowody przygotowano w `artifacts/codex-b528-s25/`. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 i integracji, z zatwierdzonym `$stage`. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`. Kontrola Unity i High clear/overcast według WYNIKI.md.
+
+## codex-b530-s25 — B-530
+
+- Krok 1. Przeczytano reguły, ADR 0012, raport r69 i HANDOVER. B-528 jest już scalone. Preflight wciąż sprawdza jedynie pozycje prymitywów.
+- Następny krok po dodaniu próby: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py -k primitive_mode`.
