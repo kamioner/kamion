@@ -25,3 +25,9 @@ Porównanie main, rundy 1 i rundy 2 używa tego samego drzewa o wysokości 6 m, 
 Lider zaakceptował stożek, ostry wierzchołek i opadające okółki rundy 2. Prześwity między nimi z 7,5 i 20 m wymagały gęstszej okrywy. W High krótkie pędy drugiego rzędu są rozdzielone po wszystkich okółkach. Szersze karty mają kryjący podszyt igliwia pod rysunkiem pojedynczych igieł. Trzy nachylone karty z ciemną teksturą korony przykrywają pień z trzech stron za konarami. Wariant lekkiej korony ma większe pokrycie alfy między piętrami i większą zakładkę pasm.
 
 Limity pozostają 392 trójkąty dla bliskiego High i 20 dla wariantu lekkiego. Dwa pola świerka w atlasie nadal obsługuje wspólny materiał `plot_kit`. Proporcje i odcienie to `WORKING_VALUE`. Dowody porównania main / runda 2 / runda 3 w `artifacts/codex-b018-spruce3-s25/WYNIKI.md`.
+
+## Budżet produkcyjnego kafla C po redo2
+
+Bliski wariant High ma budżet 270 trójkątów na drzewo (`WORKING_VALUE`). Każdy okółek zachowuje krótką kartę igliwia, a dodatkowy odrost przypada najwyżej raz na konar. Generator zachowuje wysokość i rozstaw okółków, opadające końce konarów, trzy karty zacienionego wnętrza i przewodnik. Kwalifikacja przy jezdni i lekki wariant 20 trójkątów zachowują reguły rundy 3.
+
+W eksporcie `bialystok-industrial-c` względem redo2 karty gałązek świerków zajmują 20 736 zamiast 30 618 trójkątów. W `stretch_04` High cały zysk 9 882 trójkątów pochodzi z warstwy `plots`. Estymata spadła z 2 007 182 do 1 997 300 przy limicie 2 000 000. Podglądy offline High w obu pogodach pokazują rzadsze odrosty z bliska. Kontrola widoku z kabiny po imporcie pozostaje do odbioru. Pomiary, podglądy i inwentarz eksportu są w `artifacts/codex-c-budget-s25/WYNIKI.md`.

@@ -3051,3 +3051,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano cztery plansze offline High świerków 6 i 10 m, clear i overcast, z trzech odległości. Warianty 386 i 392 trójkątów zeszły do 270. Karty nadal tworzą ciemne wnętrze i stopniowany kontur, a w zbliżeniu widać mniej krótkich pędów. Obejrzano też archiwalny stretch_04 redo2.
 - Następny krok po eksporcie: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-c-budget-s25/export-c.py test`.
+
+- Odtworzono C w prywatnym katalogu. Maksimum High stretch_04 wynosi 1 997 300 (−9 882, zapas 2 700). Bufory UV wskazują wyłącznie karty świerków plot_kit. Atlas ponownie przypięto do publikacji redo2. Pierwszy przebieg bramek i regresji świerków: 91 PASS.
+- Następny krok po powtórzonym teście: przepakować 8 plików High i 2 pliki QA/manifest według `artifacts/codex-c-budget-s25/pliki-do-dogrywki.csv`; zweryfikować kopię SHA-256 i opublikować WYNIKI.md w katalogu dowodów.
