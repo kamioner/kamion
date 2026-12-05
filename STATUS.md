@@ -2953,3 +2953,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano obie plansze PNG z wynikami i archiwalną parą High clear/overcast. Raport WYNIKI.md i dowody są w worktree oraz w centralnym katalogu. Unity, player, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b461-s25/WYNIKI.md'` i odbiór kopii telemetrii według raportu.
+
+## codex-b463-s25 · rozpoznanie
+- Baza fa5b0d93d. Sprawdzono zasady, ADR 0235 i 0261, raport r40 oraz HANDOVER. B-463 jest otwarte. Preflight i tryb scenes używają kontroli opartej na is_file().
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b463-s25/proba.py przed` na czterech osobnych atrapach 0 B i komplecie kontrolnym.
