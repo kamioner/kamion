@@ -3434,3 +3434,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór offline zakończony. Gate 3: 130 zaliczonych, 6 pominiętych. Budżety GIS: 77 zaliczonych. Obejrzano 3 PNG, w tym plansze z archiwalnych High clear i overcast. Raport: artifacts/codex-b524-s25/WYNIKI.md. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: zapoznać się z `git log -4 --oneline codex-b524-s25` i wykonać kontrolę Unity opisaną w WYNIKI.md, zaczynając od `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b524-odbior`.
+
+## codex-b526-s25 — B-526
+
+- Krok 1. Przeczytano zasady, plan BUILD-12 i ADR 0261, 0234 §9 oraz kontekst ADR 0235. HANDOVER i raporty wskazują zgłoszenie rundy 67. Kod B-519 wiąże ostatni nagłówek z wynikiem i EXE, ale przyjmuje obie wartości `development`.
+- Następny krok po dopisaniu prób regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/dist/test_build12_region_scenes.py tests/dist/test_build_hygiene.py -k development`
