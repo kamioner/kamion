@@ -11,8 +11,12 @@ Sky mask: pixels connected to the top edge that are bright and low-chroma or blu
 street-level frames, same code for renders and photos).
 
 usage:
-  uv run --project tools/worldgen python scripts/light-metrics.py frames <dir> [<dir> ...] [--json out.json]
+  uv run --project tools/worldgen python scripts/light-metrics.py frames <dir> [<dir> ...]
+      [--require-same-cameras] [--json out.json]
   uv run --project tools/worldgen python scripts/light-metrics.py scan <photo dir> [...] [--top 12]   # overcast candidates
+
+With --require-same-cameras, every directory must have the same qualifying camera IDs
+(filename stems) as the first directory. A mismatch stops the comparison before reporting.
 """
 import json
 import math
@@ -137,12 +141,23 @@ def frame_paths(directory: Path):
     return paths
 
 
-def frames(dirs, out_json):
+def frames(dirs, out_json, require_same_cameras=False):
     res = []
     keys = ["p10", "p50", "p90", "clip", "sky_top", "sky_hor", "sky_sigma", "sky_band_sigma",
             "sky_sat", "grass_sat", "grass_sigma"]
     directories = [Path(d) for d in dirs]
     inputs = [(d, frame_paths(d)) for d in directories]
+    if require_same_cameras and inputs:
+        reference_dir, reference_paths = inputs[0]
+        mismatches = []
+        for directory, paths in inputs[1:]:
+            missing = sorted(reference_paths.keys() - paths.keys())
+            extra = sorted(paths.keys() - reference_paths.keys())
+            if missing or extra:
+                mismatches.append(f"{directory} (reference: {reference_dir}): "
+                                  f"missing camera IDs: {missing}; extra camera IDs: {extra}")
+        if mismatches:
+            raise SystemExit("\n".join(mismatches))
     for d, paths in inputs:
         fr = {name: stats(path) for name, path in paths.items()}
         mean = {}
@@ -200,6 +215,9 @@ if __name__ == "__main__":
             opt[flag] = args[i + 1]
             args = args[:i] + args[i + 2:]
     if mode == "frames":
-        frames(args, opt.get("--json"))
+        require_same_cameras = "--require-same-cameras" in args
+        if require_same_cameras:
+            args.remove("--require-same-cameras")
+        frames(args, opt.get("--json"), require_same_cameras=require_same_cameras)
     else:
         scan(args, int(opt.get("--top", 12)))
