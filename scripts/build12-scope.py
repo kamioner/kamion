@@ -15,6 +15,8 @@ from pathlib import Path
 
 cbs = importlib.import_module("check-build-scenes")
 ROOT = Path(__file__).resolve().parents[1]
+# Musi odpowiadać RegionBuildList.FileSchema w Unity.
+BUILD_REGIONS_SCHEMA = "truck-sim-pl/build-regions/1"
 GLB_HEADER = struct.Struct("<4sIII4s")  # nagłówki kontenera i pierwszej sekcji
 GLB_SECTION_HEADER = struct.Struct("<I4s")
 # Próg, od którego rzutowanie double na float w importerze daje nieskończoność.
@@ -44,20 +46,24 @@ def region_file(stage: int) -> str:
 
 
 def tokens(stage: int) -> list[str]:
-    data = json.loads((ROOT / region_file(stage)).read_text(encoding="utf-8-sig"))
+    path = region_file(stage)
+    data = json.loads((ROOT / path).read_text(encoding="utf-8-sig"))
+    schema = data.get("schema") if isinstance(data, dict) else None
+    if schema != BUILD_REGIONS_SCHEMA:
+        raise ValueError(f"{path}: schema={schema!r}, oczekiwano {BUILD_REGIONS_SCHEMA!r}")
     return data["regions"]
 
 
 def scope(stage: int) -> dict:
+    # Unity łączy -Regions przed -RegionsFile. W etapie 2 taki układ
+    # zachowuje kolejność bazową, etap 1, etap 2.
+    prefix = tokens(1) if stage == 2 else []
+    spec = ",".join(prefix + tokens(stage))
     expected = tiles("artifacts/regen-wave-18-s25/queue-full.csv")
     for number in range(1, stage + 1):
         expected += tiles(f"Data/Plans/d67-etap{number}/queue.csv")
     if len(set(expected)) != len(expected):
         raise ValueError("Powtarzający się kafel w inwentarzu #12.")
-    # Unity łączy -Regions przed -RegionsFile. W etapie 2 taki układ
-    # zachowuje kolejność bazową, etap 1, etap 2.
-    prefix = tokens(1) if stage == 2 else []
-    spec = ",".join(prefix + tokens(stage))
     cat = cbs.pw.REGION_CATALOG
     catalog = json.loads(cat.read_text(encoding="utf-8-sig"))
     errors = []

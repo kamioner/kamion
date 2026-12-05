@@ -392,7 +392,7 @@ def test_build12_scene_log(tmp_path, monkeypatch, capsys, repeated_scene):
         queue.parent.mkdir(parents=True)
         queue.write_text(f"tile\n{region}\n", encoding="utf-8")
     (tmp_path / "Data/build_regions.d67-etap1.json").write_text(
-        json.dumps({"regions": ["d67-full"]}), encoding="utf-8"
+        json.dumps({"schema": "truck-sim-pl/build-regions/1", "regions": ["d67-full"]}), encoding="utf-8"
     )
     project = fake_project(tmp_path / "game", region_scenes("a-1", True) + region_scenes("b-2", True))
     regions_dir = fake_regions_dir(tmp_path / "Data", regions)

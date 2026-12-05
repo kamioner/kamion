@@ -3353,3 +3353,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Macierz offline obejmuje brak pola, inną wersję i wielkość liter wartości lub klucza. Przed poprawką 36 prób odrzucenia zawiodło, a 2 kontrole poprawnych plików przeszły (68 i 81 regionów).
 - Następny krok: po dodaniu walidacji wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_scope_schema.py tests/dist/test_build12_region_scenes.py tests/dist/test_build12_reimport_b317.py tests/dist/test_build_hygiene.py`.
+
+- Krok 3. Dodano sprawdzenie `schema` przed odczytem kolejek. Zaktualizowano atrapę pliku z testu logu, która nie miała wymaganego pola. Sonda przed/po wykazała 0/36 → 36/36 odrzuceń i identyczną kolejność 274/326 scen w planach testowych. Perf 111, audio 286 z 1 ostrzeżeniem SciPy. Obejrzano cztery PNG.
+- Następny krok: ponowić rozszerzoną regresję przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
