@@ -31,6 +31,7 @@ Checks (exit 1 when one fails):
   - --log: every composed region scene is in the last "[BUILD] Windows x64 ... scenes=[...]" line, and every
     path in that line occurs only once. Callers may require paths regardless of their presence on disk
     and require a specific scene at index 0.
+  - #12 with a log: the last Windows x64 attempt must end with BUILD_RESULT: Succeeded for the same EXE.
 Standard library only.
 """
 from __future__ import annotations
@@ -38,6 +39,8 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import ntpath
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -47,6 +50,10 @@ REPO = Path(__file__).resolve().parents[1]
 FULL_SET = "d67-full"
 SCENE_VARIANTS = (("low", False, False), ("lowTile", False, True),
                   ("high", True, False), ("highTile", True, True))
+WINDOWS_BUILD_HEADER = re.compile(
+    r"\[BUILD\] Windows x64 (?:→|->) (?P<output>.+\.exe) "
+    r"\(development=(?:True|False), worldHigh=(?:True|False)\) scenes=\[[^\]]*\]"
+)
 
 
 def _load(name: str, file: str):
@@ -117,13 +124,45 @@ def log_scenes(log_text: str) -> list[str]:
         raise ValueError(str(exc)) from exc
 
 
+def successful_windows_scenes(log_text: str) -> list[str]:
+    """Use the final result and roster from the same Windows build attempt."""
+    header = result = None
+    windows_build = False
+    for line in log_text.splitlines():
+        if line.startswith("[BUILD] Windows x64"):
+            header = line
+            result = None
+            windows_build = True
+        elif line.startswith("[BUILD] Android APK"):
+            windows_build = False
+        elif line.startswith("BUILD_RESULT:"):
+            result = line.removeprefix("BUILD_RESULT:").strip() if windows_build else None
+
+    match = WINDOWS_BUILD_HEADER.fullmatch(header.rstrip()) if header is not None else None
+    if match is None:
+        raise ValueError("log: missing or incomplete '[BUILD] Windows x64 ... scenes=[...]' line for the last attempt")
+    output = match["output"]
+    if result is None:
+        raise ValueError(f"log: missing BUILD_RESULT after the last Windows x64 scene list for {output}")
+    fields, _, result_output = result.partition(" output=")
+    status = fields.split(maxsplit=1)
+    if not status or status[0] != "Succeeded":
+        raise ValueError(f"log: expected BUILD_RESULT: Succeeded for {output}, found BUILD_RESULT: {result}")
+    if not result_output.strip():
+        raise ValueError(f"log: BUILD_RESULT: Succeeded is missing output= for {output}")
+    if ntpath.normcase(ntpath.normpath(result_output.strip())) != ntpath.normcase(ntpath.normpath(output)):
+        raise ValueError(f"log: Windows x64 output mismatch: scene list for {output}, BUILD_RESULT for {result_output}")
+    return log_scenes(header)
+
+
 def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_tiles: bool, require_high: bool,
           with_high: bool = True, log_text: str | None = None, *, strict_region_log: bool = False,
           required_log_scenes: tuple[str, ...] = (), required_first_log_scene: str | None = None,
           required_startup_scenes: tuple[str, ...] = ()) -> dict:
     """Without a log, require the startup scenes in settings, with the first tuple entry first.
 
-    With strict_region_log (#12), require all four scene paths per region in the log regardless of disk state.
+    With strict_region_log (#12), require a successful Windows build and all four scene paths per region
+    in its log regardless of disk state.
     """
     cat = json.loads(catalog.read_text(encoding="utf-8-sig"))
     errors: list[str] = []
@@ -194,7 +233,7 @@ def check(spec: str, project: Path, catalog: Path, regions_dir: Path, require_ti
     result = {"spec": spec, "regions": regions, "rows": rows, "expectedRegionScenes": expected,
               "counts": {k: sum(1 for r in rows if r[k]["exists"]) for k, _, _ in SCENE_VARIANTS}}
     if log_text is not None:
-        built = log_scenes(log_text)
+        built = successful_windows_scenes(log_text) if strict_region_log else log_scenes(log_text)
         path_counts = Counter(built)
         duplicates = {path: count for path, count in path_counts.items() if count > 1}
         expected_in_log = expected
