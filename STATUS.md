@@ -3333,3 +3333,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono czystą gałąź na ab034e7f6, reguły repo, anti-slop, ADR 0229 i 0267 oraz raport rundy 60. Ostatnie zgłoszone pozycje to B-512–B-514.
 - Następny krok: `rg --files scripts tools tests -g '*.py' -g '*.ps1'` i porównanie kandydatów z raportami wcześniejszych rund.
+
+- Krok 2. Porównano 836 raportów, w tym 51 rund 10–60, i wpisy w repo. Wybrano dwie luki do odtworzenia. Pusty audyt audio odrzucono jako powtórkę B-305.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r61-s25/proba-zakresu.py` oraz `pwsh -NoProfile -File artifacts/codex-backlog-r61-s25/proba-guid.ps1`.
