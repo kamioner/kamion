@@ -3194,3 +3194,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md, sondę i dowody rundy 53. Potwierdzono sumy SHA-256 83 plików i istnienie 36 celów odnośników. Żadna z trzech propozycji nie wymaga odświeżenia kafla w ramach audytu.
 - Następny krok lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r53-s25/WYNIKI.md' -Encoding utf8
+
+## codex-b497-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, ADR 0262 i raport rundy 53. HANDOVER i centralne raporty nie wykazały wcześniejszej poprawki B-497. Na bazie `432645c06` eksporter konwertuje `start_s_m` bez sprawdzenia skończoności.
+- Następny krok: `rg -n 'catalog_export|authored_start' tests/gis/test_region_catalog_0267.py` i próba obu trybów na izolowanym katalogu.
