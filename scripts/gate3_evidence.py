@@ -270,10 +270,36 @@ def check_texel(audit: dict) -> dict:
 def check_texture_budget(audit: dict) -> dict:
     tex = audit["textures"]
     total = sum(t["est_android_bytes"] for t in tex) / 1e6
+    tier_errors = []
+    tier_indices = {name: [] for name in TIER_ORDER}
+    budgets = {}
+    for index, entry in enumerate(audit["tiers"]):
+        if not isinstance(entry, dict):
+            tier_errors.append(f"tiers[{index}]: expected an object")
+            continue
+        name = entry.get("name")
+        if not isinstance(name, str) or name not in tier_indices:
+            tier_errors.append(f"tiers[{index}]: unknown or missing tier name {name!r}")
+            continue
+        tier_indices[name].append(index)
+        limit = entry.get("budgetTextureMB")
+        if (type(limit) not in (int, float) or limit <= 0
+                or (isinstance(limit, float) and not math.isfinite(limit))):
+            tier_errors.append(f"tiers[{index}] ({name}): budgetTextureMB must be a positive finite number")
+        else:
+            budgets[name] = limit
+
     per_tier = []
-    for t in audit["tiers"]:
-        per_tier.append({"tier": t["name"], "budget_mb": t["budgetTextureMB"], "corridor_textures_mb": round(total, 1),
-                         "status": "PASS" if total <= t["budgetTextureMB"] else "FAIL"})
+    for name, indices in tier_indices.items():
+        if not indices:
+            tier_errors.append(f"Missing tier: {name}")
+        elif len(indices) > 1:
+            entries = ", ".join(f"tiers[{index}]" for index in indices)
+            tier_errors.append(f"Duplicate tier {name}: {entries}")
+        elif name in budgets:
+            limit = budgets[name]
+            per_tier.append({"tier": name, "budget_mb": limit, "corridor_textures_mb": round(total, 1),
+                             "status": "PASS" if total <= limit else "FAIL"})
     big = [t for t in tex if max(t["eff_w"], t["eff_h"]) > TEX_MAX_DIM]
     raw = []
     for t in tex:
@@ -283,11 +309,12 @@ def check_texture_budget(audit: dict) -> dict:
         if bpp >= UNCOMPRESSED_BPP and max(t["eff_w"], t["eff_h"]) > UNCOMPRESSED_MIN_DIM:
             raw.append({"path": t["path"], "format": fmt, "size": f"{t['eff_w']}x{t['eff_h']}"})
     top = sorted(tex, key=lambda t: -t["est_android_bytes"])[:12]
-    bad = any(r["status"] == "FAIL" for r in per_tier) or big or raw
+    bad = tier_errors or any(r["status"] == "FAIL" for r in per_tier) or big or raw
     return {"verdict": "FAIL" if bad else "PASS",
-            "rule": "unique textures of corridor materials, estimated Android memory (importer max size and format, mips) vs the tier's budgetTextureMB (QualityProfile.asset; the same world texture set serves every tier); no texture above "
+            "rule": "one positive finite budgetTextureMB per QualityProfile.asset tier (Low, Medium, High, Ultra); "
+                    "unique textures of corridor materials, estimated Android memory (importer max size and format, mips) vs each tier's budget (the same world texture set serves every tier); no texture above "
                     f"{TEX_MAX_DIM} px; no uncompressed texture above {UNCOMPRESSED_MIN_DIM} px. Scope: corridor only, not the whole region and not the truck",
-            "textures": len(tex), "estimated_mb": round(total, 1), "per_tier": per_tier,
+            "textures": len(tex), "estimated_mb": round(total, 1), "per_tier": per_tier, "tier_errors": tier_errors,
             "over_max_dim": [{"path": t["path"], "size": f"{t['eff_w']}x{t['eff_h']}"} for t in big],
             "uncompressed_large": raw[:20], "uncompressed_large_count": len(raw),
             "largest": [{"path": t["path"], "size": f"{t['eff_w']}x{t['eff_h']}", "format": t["format"], "mb": round(t["est_android_bytes"] / 1e6, 2)} for t in top]}
@@ -666,6 +693,7 @@ def write_md(res: dict, out: Path):
             L += ["", "Largest by area:"] + [f"- {r['name']}: {r['mean']} texel/m, {r['area_m2']} m2" for r in c["all"][:8]]
         elif k == "textures_within_budget":
             L += [f"{c['textures']} textures, estimated {c['estimated_mb']} MB on Android.", ""]
+            L += [f"- FAIL {error}" for error in c["tier_errors"]]
             L += [f"- {t['tier']}: {t['corridor_textures_mb']} MB vs budget {t['budget_mb']} MB: {t['status']}" for t in c["per_tier"]]
             L += [f"- over {TEX_MAX_DIM} px: {len(c['over_max_dim'])}; uncompressed large: {c['uncompressed_large_count']}", "", "Largest:"]
             L += [f"- {t['path'].split('/')[-1]}: {t['size']} {t['format']} {t['mb']} MB" for t in c["largest"][:6]]
