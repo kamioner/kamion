@@ -2940,3 +2940,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r39-s25 · odbiór i publikacja
 - Obejrzano obie plansze z archiwalnym High clear i overcast. Testy: 189 GIS/PC i 93 Gate 3 zaliczone, 6 pominiętych. Opublikowano WYNIKI.md i dowody w obu katalogach. Unity, import i generatory: 0. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r39-s25/WYNIKI.md'` i zlecenie B-461 oraz B-462 zgodnie z kolejką.
+
+## codex-b461-s25 · rozpoznanie
+- Przeczytano reguły, ADR 0266 i raport r39. HANDOVER, raporty i kod wskazują lukę otwartą. Zapisano sześć prób bazowych CLI na gałęzi 235aafe8d. Ucięty ślad 89/90 zalicza bramkę mimo usunięcia szczytu 7600 MB.
+- Następny krok po wdrożeniu kontroli licznika: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`.
+
+- Parser porównuje próbki z licznikiem wrappera. Przy rozbieżności zapisuje INVALID i obie liczby w JSON i MD. Wadliwy typ daje błąd formatu. Testy parsera: 124/124.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests`.
+
+- Powtórzono sześć prób CLI. Ucięty, nadmiarowy i wadliwy ślad: kod 0 → 2. Pełne ślady i starszy format zachowały werdykty. Testy: GIS i PC 308/308, tools/perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b461-s25/WYNIKI.md` po przygotowaniu i obejrzeniu plansz PNG.
+
+- Obejrzano obie plansze PNG z wynikami i archiwalną parą High clear/overcast. Raport WYNIKI.md i dowody są w worktree oraz w centralnym katalogu. Unity, player, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b461-s25/WYNIKI.md'` i odbiór kopii telemetrii według raportu.
