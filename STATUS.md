@@ -3177,3 +3177,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy po poprawieniu konfiguracji katalogu tymczasowego: dystrybucja 360/360, GIS 77/77, perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy. Logi w `artifacts/codex-b492-s25/`.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b492-s25/proba.py`; porównać przebiegi przed i po, obejrzeć PNG i opublikować raport.
+
+- Krok 4. Sonda przed i po: 8 przypadków i 16 przebiegów, poprawny GLB 400 B. Cztery usterki High dają 0 → 1, poprawna alternatywna nazwa High daje 1 → 0. Obejrzano cztery PNG, sprawdzono SHA-256 43 opublikowanych plików i 20 odnośników. Kafle do odświeżenia: 0. Unity i świeży High clear/overcast: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b492-s25/WYNIKI.md' -Encoding UTF8`; zintegrować gałąź i wykonać opisany preflight oraz kontrolę planowego importu.
