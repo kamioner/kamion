@@ -3081,3 +3081,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. Dystrybucja 334/334. GIS 73 zaliczone, 4 porażki jak na bazie (stretch_04, 2 007 182 trójkąty High przy limicie 2 000 000). Przejrzano plansze przed/po i archiwalną parę High clear/overcast. Kafle do odświeżenia: 0.
 - Raport i dowody skopiowane do centralnego `artifacts/codex-b480-s25` i sprawdzone sumami SHA-256.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/package-windows.py '<kopia-buildu>' --out-dir '<osobny-katalog>' --dry-run`, następnie pakowanie i odbiór zgodnie z WYNIKI.md.
+## codex-build12-delta2-s25
+
+- Krok 1. Przeczytano zasady, ADR-y mostu, skarp i far-field oraz oba raporty. `Plan` kończy się przed `Initialize-RedoRun`, a importowane skrypty zawierają definicje funkcji. B-265 obejmuje Bokiny i Osowiec, przy czym Osowiec leży poza 81 kaflami #12. Migawka DW669 `019163f42` wskazuje dwa aktywne kafle.
+- Następny krok: `git diff --name-status e46d3f5cf..main -- tools/worldgen Data/Regions art-source/world`; porównać trasy z odciskami QA i wyznaczyć zależności na podstawie `plan.ps1`.
+
+- Krok 2. Dopasowano 81/81 historycznych manifestów do sum torów bez eksportu. Porównanie buforów tras wykazało trzy identyczne maski globalne i cztery różnice przecinające pierścień. Wyznaczono sąsiadów i zapisano kolejkę pełnego eksportu z czterema wierszami, w tym obowiązkowe Monki.
+- Następny krok: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Plan -Base cf3f7948273c8fe1b9c6708abffb904c77c5062d -Queue artifacts/codex-build12-delta2-s25/queue.csv -RunId build12-delta2 -Lanes 1`.
+
+- Krok 3. Uruchomiono wyłącznie `-Action Plan` dla `build12-delta2`, w jednym torze. Wynik 4 wiersze i 20 913 s. Katalog przebiegu pozostał nieobecny, rejestr worktree bez zmian. Każdy skrypt sprawdzony z oryginałem SHA-256.
+- Następny krok: `Get-Content artifacts/codex-build12-delta2-s25/plan.csv,artifacts/codex-build12-delta2-s25/far-field-queue.csv`; zapisać plan integracji i wymagania miejsca w WYNIKI.md.
+
+- Krok 4. Opublikowano i sprawdzono SHA-256 13 plików planu i dowodów. Obejrzano trzy archiwalne plansze High clear/overcast przed i po. Brakuje około 23,6 GiB na E: według historycznego rozmiaru kopii jednego toru.
+- Następny krok dla lidera po scaleniu DW669 i sprawdzeniu miejsca: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Plan -Base (git rev-parse main) -Queue artifacts/codex-build12-delta2-s25/queue.csv -RunId build12-delta2 -Lanes 1`.
