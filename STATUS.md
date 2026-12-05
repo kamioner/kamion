@@ -3463,3 +3463,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-build12-integ2-s25 — przejęcie delta2
 - Tor przypięty do 04ad18dcde. Przejęto 25 plików. Publikacja 776/776, biblioteki 261/261, KNAV/KRTG z metadanymi 16/16.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-build12-integ2-s25/gates.ps1` (przygotowanie bramek i dowodów §5–6).
+
+## codex-build12-integ2-s25 — wspólna migawka far-field
+- Odtworzono cztery route_start.json bez zmian treści. Audyt 81/81 porównał prostokąty przed i po kompresji oraz profil apron. Zaktualizowano odciski dwóch manifestów na kafel. Zero eksportów i zapisów do współdzielonego derived.
+- Następny krok: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/build12-s25/integration/gate-exits.json'` i rozliczenie bramek §5–6.
