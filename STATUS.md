@@ -3205,3 +3205,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. GIS i streaming 161/161, perf 111/111, audio 288/288 z jednym ostrzeżeniem SciPy. Dwa uszkodzone ślady zmieniły kod 0 → 1, oba poprawne składniowo zachowały kod 1 za przekroczenie limitu.
 - Następny krok: `Get-Content artifacts/codex-b496-s25/WYNIKI.md -Encoding utf8` po obejrzeniu PNG i zapisaniu raportu, następnie publikacja dowodów.
+
+- Krok 4. Obejrzano dwie plansze PNG. Opublikowano WYNIKI.md, logi testów i dane prób przed/po w centralnym katalogu. Świeże kadry Unity High clear/overcast oraz przejazd playera #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b496-s25/WYNIKI.md' -Encoding utf8`; zintegrować gałąź i wykonać opisany odbiór.
