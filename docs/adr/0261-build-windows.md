@@ -43,7 +43,16 @@ po Knyszynie. `ProjectSettings/`, `Packages/`, asmdef — poza zakresem agenta.
 7. **Przebieg dowodowy bez człowieka:** `DesktopAutoShot` — argumenty `-shot <png> [-shot_t s] [-quit_t s]` (zrzut
    bufora ekranu z HUD-em i wyjście po czasie); razem z istniejącymi `-scene <region>`, `-autopilot route`, `-speed`.
 
+## Powiązanie telemetrii z przejazdem
+
+**B-517.** Wrapper nadaje przejazdowi identyfikator z datą i GUID-em. Player Windows dostaje w środowisku swojego
+procesu prywatny katalog diagnostyki. Wrapper dołącza oba pliki do katalogu wynikowego, gdy log bieżącego playera
+potwierdza jego PID i ten katalog oraz oba pliki są niepuste. W pozostałych przypadkach powód trafia do
+`diagnostics.log`. Starszy player nadal dostarcza log i zrzut. Atrybucja z ADR 0333 wymaga potwierdzonej pary
+i pliku sondy. Zasady kodu 4 z punktu 4 obowiązują również przy pominięciu telemetrii.
+
 ## Budżet
+
 Draws/tris: bez zmian treści (te same sceny High co `-worldHigh` w APK). Rozmiar i czas buildu — sekcja Walidacja.
 Budżety PC (docs/03) nie są jeszcze zdefiniowane (ADR 0260): pomiary poniżej to maszyna deweloperska, NIE referencja.
 

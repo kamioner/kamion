@@ -3364,3 +3364,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły i ADR 0261/0333. Raporty i HANDOVER nie zawierają wcześniejszej poprawki. Powtórzono sondę rundy 62: 16/91/57 ms, kody 0/0/0.
 - Następny krok: wdrożyć prywatny katalog diagnostyki i sprawdzić `pwsh -NoProfile -File tests/scripts/test-build-windows-run.ps1`.
+
+- Krok 2. Wrapper przekazuje ścieżkę prywatną dla procesu. Sampler Win64 potwierdza PID i katalog w logu. Publikacja i atrybucja wymagają kompletnej pary. ADR 0261 opisuje zachowanie starszego playera.
+- Następny krok: uruchomić `pwsh -NoProfile -File tests/scripts/test-build-windows-run.ps1 -Out artifacts/codex-b517-s25/regresja`.

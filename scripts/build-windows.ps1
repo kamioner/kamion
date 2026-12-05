@@ -21,7 +21,8 @@
   -Slot takes a machine-wide Unity slot (scripts/unity-slot.ps1, waits for PHONE_RUN) and releases it afterwards.
   The first run in a checkout whose Library was imported for Android re-imports every asset for Win64 (long).
   -Run: starts the player windowed with -logFile, waits for it to quit (quit_t), prints the [BOOT]/[START]/[DIAG] lines;
-  player log artifacts/logs/win-run-<ts>.log, screenshot artifacts/win/runs/<ts>/shot.png. No adb, no phone.
+  player log artifacts/logs/win-run-<run-id>.log, screenshot artifacts/win/runs/<run-id>/shot.png.
+  Diagnostics are attached only when the player confirms its private output directory and writes both files.
 #>
 param(
     [switch]$Development,
@@ -176,10 +177,11 @@ if (-not $Run) { exit 0 }
 
 # ---------------------------------------------------------------- run (windowed, timed, screenshot)
 if (-not (Test-Path $exePath)) { throw "no player at $exePath (build first or pass -Exe)" }
-$runDir = Join-Path $winDir "runs/$ts"
-New-Item -ItemType Directory -Force $runDir | Out-Null
-$playerLog = Join-Path $LogsDir "win-run-$ts.log"
+$runId = "$ts-$([guid]::NewGuid().ToString('N'))"
+$runDir = (New-Item -ItemType Directory -Path (Join-Path $winDir "runs/$runId")).FullName
+$playerLog = Join-Path (Resolve-Path -LiteralPath $LogsDir).Path "win-run-$runId.log"
 $shot = Join-Path $runDir 'shot.png'
+$diagDir = Join-Path $runDir 'diag'
 $fs = if ($WindowMode -eq 'borderless') { '1' } else { '0' }
 $playerArgs = @('-screen-fullscreen', $fs, '-screen-width', "$Width", '-screen-height', "$Height", '-logFile', $playerLog,
     '-shot', $shot, '-shot_t', "$ShotSeconds", '-quit_t', "$RunSeconds")
@@ -191,13 +193,18 @@ if ($Autopilot) { $playerArgs += @('-autopilot', $Autopilot) }
 if ($Speed) { $playerArgs += @('-speed', $Speed) }
 if ($ExtraPlayerArgs) { $playerArgs += $ExtraPlayerArgs }
 Write-Host "run: $exePath $($playerArgs -join ' ')"
-$p = Start-Process -FilePath $exePath -ArgumentList $playerArgs -PassThru
+$startInfo = [Diagnostics.ProcessStartInfo]::new($exePath)
+foreach ($arg in $playerArgs) { $startInfo.ArgumentList.Add($arg) }
+# Set only for this process. Other player launches keep their own diagnostics location.
+$startInfo.Environment['KAMION_RUN_DIAGNOSTICS_DIR'] = $diagDir
+$p = [Diagnostics.Process]::Start($startInfo)
 $null = $p.Handle
 $probe = $null
 if (-not $NoSysload) {
     # ADR 0333: background probe (BelowNormal, ~21 ms CPU/s) -> <runDir>/sysload.csv; analysed by tools/pcperf/pacing_attribution.py.
-    $probe = Start-Process pwsh -ArgumentList @('-NoProfile', '-File', (Join-Path $PSScriptRoot 'sysload-sampler.ps1'),
-        '-GamePid', "$($p.Id)", '-OutDir', $runDir) -PassThru -WindowStyle Hidden
+    $probeScript = Join-Path $PSScriptRoot 'sysload-sampler.ps1'
+    $probe = Start-Process pwsh -ArgumentList @('-NoProfile', '-File', ('"{0}"' -f $probeScript),
+        '-GamePid', "$($p.Id)", '-OutDir', ('"{0}"' -f $runDir)) -PassThru -WindowStyle Hidden
 }
 if (-not $p.WaitForExit(($RunSeconds + 120) * 1000)) {
     Write-Host "player did not quit within $($RunSeconds + 120) s - killed" -ForegroundColor Red
@@ -205,16 +212,39 @@ if (-not $p.WaitForExit(($RunSeconds + 120) * 1000)) {
 }
 Copy-Item $playerLog (Join-Path $runDir 'player.log') -ErrorAction SilentlyContinue
 if ($probe) { $null = $probe.WaitForExit(15000) }
-$diagDir = Join-Path $env:USERPROFILE 'AppData\LocalLow'
-$summary = Get-ChildItem $diagDir -Recurse -Filter summary.json -ErrorAction SilentlyContinue |
-    Where-Object { $_.DirectoryName -match 'diag$' -and $_.LastWriteTime -gt (Get-Date).AddSeconds(-($RunSeconds + 300)) } |
-    Sort-Object LastWriteTime -Descending | Select-Object -First 1
-if ($summary) {
-    Copy-Item $summary.FullName (Join-Path $runDir 'summary.json')
-    Copy-Item (Join-Path $summary.DirectoryName 'frametimes.csv') (Join-Path $runDir 'frametimes.csv') -ErrorAction SilentlyContinue
+$diagFiles = 'summary.json', 'frametimes.csv'
+$confirmation = "[DIAG] run output pid=$($p.Id) dir=$diagDir"
+$diagnosticsAttached = $false
+if (-not (Select-String -LiteralPath $playerLog -Pattern ('^' + [regex]::Escape($confirmation) + '$') -CaseSensitive -Quiet -ErrorAction SilentlyContinue)) {
+    $diagReason = 'player log did not confirm the diagnostics directory and PID for this run'
+} else {
+    $missing = foreach ($file in $diagFiles) {
+        $item = Get-Item -LiteralPath (Join-Path $diagDir $file) -ErrorAction SilentlyContinue
+        if ($item -isnot [IO.FileInfo] -or $item.Length -eq 0) { $file }
+    }
+    if ($missing) {
+        $diagReason = "missing or empty from this run: $($missing -join ', ')"
+    } else {
+        try {
+            foreach ($file in $diagFiles) {
+                Move-Item -LiteralPath (Join-Path $diagDir $file) -Destination (Join-Path $runDir $file)
+            }
+            $diagnosticsAttached = $true
+        } catch {
+            foreach ($file in $diagFiles) {
+                Remove-Item -LiteralPath (Join-Path $runDir $file) -ErrorAction SilentlyContinue
+            }
+            $diagReason = "could not attach the pair: $($_.Exception.Message)"
+        }
+    }
+}
+if (-not $diagnosticsAttached) {
+    $message = "[DIAG] skipped diagnostics and pacing: $diagReason"
+    Write-Warning $message
+    Set-Content -LiteralPath (Join-Path $runDir 'diagnostics.log') -Value $message
 }
 Select-String -Path $playerLog -Pattern '^\[BOOT\] Kamion|\[START\] region|\[LAB\] DrivingLab ready|\[AUTOSHOT\] screenshot' -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "  $($_.Line.Trim())" }
-if ((Test-Path (Join-Path $runDir 'sysload.csv')) -and (Test-Path (Join-Path $runDir 'frametimes.csv'))) {
+if ($probe -and $diagnosticsAttached -and (Test-Path -LiteralPath (Join-Path $runDir 'sysload.csv') -PathType Leaf)) {
     $pa = Invoke-RepoPython @("$RepoRoot/tools/pcperf/pacing_attribution.py", $runDir, '--json', (Join-Path $runDir 'pacing.json'))
     @($pa.Out) | Select-Object -First 4 | ForEach-Object { Write-Host "  [PACING] $_" }
 }

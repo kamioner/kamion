@@ -183,10 +183,22 @@ namespace Game.Telemetry
             try
             {
                 OutputDirectory = Path.Combine(Application.persistentDataPath, "diag");
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                string runDirectory = Environment.GetEnvironmentVariable("KAMION_RUN_DIAGNOSTICS_DIR");
+                if (!string.IsNullOrEmpty(runDirectory))
+                    OutputDirectory = runDirectory;
+#endif
                 Directory.CreateDirectory(OutputDirectory);
                 m_Csv = new StreamWriter(Path.Combine(OutputDirectory, "frametimes.csv"), false, new UTF8Encoding(false));
                 m_Csv.WriteLine(FrameCsvFormat.Header);   // ADR 0068: mirror renders, A/B state
                 m_SummaryPath = Path.Combine(OutputDirectory, "summary.json");
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                if (!string.IsNullOrEmpty(runDirectory))
+                {
+                    using (var process = System.Diagnostics.Process.GetCurrentProcess())
+                        Debug.Log($"[DIAG] run output pid={process.Id} dir={OutputDirectory}");
+                }
+#endif
             }
             catch (Exception e)
             {
