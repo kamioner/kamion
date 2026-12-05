@@ -3162,3 +3162,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r52-s25
 - Krok 1. Przeczytano reguły, anti-slop, raport rundy 51 i ADR 0266/0271. Baza 12586c303 zawiera poprawki B-489–491. Zinwentaryzowano 806 raportów, w tym 42 rund 10–51.
 - Następny krok: rg --files scripts tools/pcperf tests/scripts
+- Krok 2. Odtworzono trzy różne luki: drugi GLB High pomijany w preflight, utrata obu skrótów korytarza bez logu, sukces plansz przy 0 pasujących obrazów. Sonda i wyniki w artifacts/codex-backlog-r52-s25/.
+- Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tests/scripts tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
