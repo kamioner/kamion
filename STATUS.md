@@ -3128,3 +3128,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby reimportu na izolowanych danych odtworzyły 6 fałszywych akceptacji. Indeks 0 i dwa przypadki bez klucza `bufferView` przeszły. Zapisano log regresji przed poprawką.
 - Następny krok: `rg -n 'check_glb_accessor_ranges|document.get\("buffers"\)' scripts/build12-scope.py` i walidacja jawnego odwołania niezależnie od osadzonego BIN.
+
+- Krok 3. Preflight sprawdza typ i zakres jawnego indeksu przed walidacją osadzonego bufora. Diagnostyka zawiera ścieżkę z identyfikatorem kafla, akcesor, wartość i liczbę widoków. Reimport offline 68/68.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i przygotowanie porównania przed/po.
