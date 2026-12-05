@@ -3094,3 +3094,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano i sprawdzono SHA-256 13 plików planu i dowodów. Obejrzano trzy archiwalne plansze High clear/overcast przed i po. Brakuje około 23,6 GiB na E: według historycznego rozmiaru kopii jednego toru.
 - Następny krok dla lidera po scaleniu DW669 i sprawdzeniu miejsca: `pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Plan -Base (git rev-parse main) -Queue artifacts/codex-build12-delta2-s25/queue.csv -RunId build12-delta2 -Lanes 1`.
+
+## codex-b483-s25
+
+- Krok 1. Sprawdzono zasady, ADR 0266, HANDOVER i raporty. Na bazie `f154e5218` CLI odtworzył B-483: 7600 MB daje kod 1, zamiana na −1 MB daje 0, pełne 1200 MB daje 0, a 89/90 wierszy daje 2. Kopie wejść i wyniki zapisano w `artifacts/codex-b483-s25`.
+- Następny krok: `rg -n 'process =|_num|test_cli_checks_process_sample_count' tools/pcperf` i walidacja `private_mb` z testem CLI.
+
+- Krok 2. Dodano walidację każdej wpisanej wartości `private_mb`; błąd formatu podaje wiersz i wartość przed zapisem raportów. Dodano regresje CLI dla −1, NaN, −Inf i pola tekstowego. Puste liczniki zachowują dotychczasową interpretację.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf`, powtórzyć próby CLI i bramki budżetowe.
+
+- Krok 3. Powtórzono pięć prób CLI. Wartość −1 MB teraz daje 2 z diagnostyką wiersza 91. Cztery pozostałe raporty JSON są identyczne bajtowo. GIS 77/77 przed i po, PC 244/244, perf 111/111. Obejrzano obie plansze z archiwalnymi kadrami High clear i overcast.
+- Następny krok: `Get-Content artifacts/codex-b483-s25/pytest-audio.log -Tail 12`; po zakończeniu testów audio opublikować WYNIKI.md i dowody.
+
+- Krok 4. Audio 280/280 z jednym ostrzeżeniem SciPy. Raport i dowody skopiowano do centralnego katalogu (pliki: 76) i sprawdzono SHA-256 oraz odnośniki. Kafle do odświeżenia: 0. Pomiar playera #12 i świeże kadry pozostają do odbioru lidera.
+- Następny krok lidera po publikacji #12: Get-Content artifacts/codex-b483-s25/WYNIKI.md, następnie integracja gałęzi i próba dwóch kopii telemetrii według raportu.

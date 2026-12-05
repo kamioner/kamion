@@ -245,7 +245,20 @@ def load_run(directory: Path, expected_scene: str | None = None,
     process = []
     pp = directory / "process.csv"
     if pp.exists():
-        process = [{k: _num(row[k]) for k in PROCESS_HEADER} for row in _read_csv(pp, PROCESS_HEADER)]
+        for line, row in enumerate(_read_csv(pp, PROCESS_HEADER), start=2):
+            raw_private_mb = row["private_mb"]
+            try:
+                private_mb = _num(raw_private_mb)
+            except ValueError:
+                private_mb = None
+            if raw_private_mb and raw_private_mb.strip() and (private_mb is None or private_mb < 0):
+                raise FormatError(
+                    f"{pp.name}: wiersz {line}: private_mb musi być skończoną, nieujemną liczbą, "
+                    f"otrzymano {raw_private_mb!r}"
+                )
+            sample = {k: _num(row[k]) for k in PROCESS_HEADER if k != "private_mb"}
+            sample["private_mb"] = private_mb
+            process.append(sample)
     stream_events = ()
     log_path = directory / "Player.log"
     if log_path.is_file():
