@@ -3291,3 +3291,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z wierszem B-506, czterema PNG i logami. Porównano SHA-256 12 plików oraz sprawdzono 11 odnośników. Kafle do odświeżenia: 0. Import w Unity i świeże kadry High: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`, potem kontrola Unity według WYNIKI.md.
+
+## codex-backlog-r59-s25
+- Krok 1. Przeczytano reguły i raport r58. Zweryfikowano czystą bazę `c604ae50e`; sprawdzono backlog, HANDOVER i wcześniejsze raporty pod kątem kandydatów.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r59-s25/proba.py` po przygotowaniu sond offline.
