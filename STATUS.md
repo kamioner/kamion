@@ -2891,3 +2891,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-457–B-458 i kryteriami odbioru po #12. Testy: 252/252 w 86,31 s. Obejrzano cztery PNG, sprawdzono 37 kopii SHA-256, 23 odsyłacze i składnię dwóch bloków PowerShell. Unity, player, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r37-s25/WYNIKI.md'` i zlecić B-457 przed B-458.
+
+## codex-b457-s25
+- Przeczytano reguły, standard grafiki, ADR 0273 i raport rundy 37. HANDOVER, raporty i historia kodu nie wskazują wdrożenia B-457. Oba czytniki CSV nadal przekazują zduplikowany nagłówek do DictReader.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b457-s25/proba.ps1 przed` po przygotowaniu sondy na kopiach wejść z rundy 37.
