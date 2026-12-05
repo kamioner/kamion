@@ -63,7 +63,7 @@ def test_complete_pair_keeps_metrics_verdicts_and_quit_log(tmp_path, monkeypatch
     assert "- d3d12-quit1 exit=0" in output
 
 
-@pytest.mark.parametrize("valid_verdict", ["FAIL", "NO_BUDGET"])
+@pytest.mark.parametrize("valid_verdict", ["FAIL", "INCOMPLETE", "NO_BUDGET"])
 def test_invalid_run_stays_visible_without_covering_its_api(tmp_path, monkeypatch, capsys, valid_verdict):
     write_report(tmp_path, "d3d12-label", "Direct3D 11.0 [level 11.1]", 17.0, frames=5100)
     write_report(tmp_path, "d3d12-invalid", "Direct3D 12 [level 12.1]", None, "INVALID", frames=0)
@@ -81,3 +81,57 @@ def test_invalid_run_stays_visible_without_covering_its_api(tmp_path, monkeypatc
     assert invalid_row in output
     assert f"| d3d11-label | Direct3D 12 [level 12.1] | {valid_verdict} | 5100 | - | - | 28.00 |" in output
     assert "Direct3D11=1, Direct3D12=1" in output
+
+
+@pytest.mark.parametrize(("payload", "reason"), [
+    (b'{"metrics":', "Expecting value"),
+    (b'\xff', "invalid start byte"),
+    (b'{"verdict":"PASS","system":{"graphicsApi":"Direct3D12"}}', "metrics"),
+    (b'{"verdict":"PASS","metrics":{"frame_ms":[1]},"system":{"graphicsApi":"Direct3D12"}}', "frame_ms"),
+    (b'{"metrics":{}}', "verdict"),
+    (b'[]', "obiekt JSON"),
+])
+@pytest.mark.parametrize("has_other_d3d12", [True, False])
+def test_bad_report_does_not_hide_or_count_valid_runs(
+    tmp_path, monkeypatch, capsys, payload, reason, has_other_d3d12
+):
+    write_report(tmp_path, "d3d11", "Direct3D11", 16.67)
+    if has_other_d3d12:
+        write_report(tmp_path, "d3d12", "Direct3D12", 26.08)
+    broken = tmp_path / "d3d12-retry" / "pc-report.json"
+    broken.parent.mkdir()
+    broken.write_bytes(payload)
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+
+    assert code == (0 if has_other_d3d12 else 2)
+    assert f"Pokrycie A/B: Direct3D11=1, Direct3D12={int(has_other_d3d12)}" in output
+    valid_rows = [line for line in output.splitlines() if "| PASS |" in line]
+    assert len(valid_rows) == 1 + has_other_d3d12
+    row, = [line for line in output.splitlines() if line.startswith("| d3d12-retry |")]
+    assert "BŁĄD" in row
+    assert str(broken) in row
+    assert reason in row
+    assert "Ostrzeżenie" in output
+    if not has_other_d3d12:
+        assert "Brak ważnych pomiarów dla: Direct3D12" in output
+
+
+def test_unreadable_report_is_listed(tmp_path, monkeypatch, capsys):
+    write_report(tmp_path, "d3d11", "Direct3D11", 16.67)
+    write_report(tmp_path, "d3d12-unreadable", "Direct3D12", 26.08)
+    broken = tmp_path / "d3d12-unreadable" / "pc-report.json"
+    read_text = Path.read_text
+
+    def deny_report(path, *args, **kwargs):
+        if path == broken:
+            raise PermissionError("odmowa odczytu")
+        return read_text(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", deny_report)
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+
+    assert code == 2
+    assert f"BŁĄD: {broken}" in output
+    assert "odmowa odczytu" in output
+    assert "Pokrycie A/B: Direct3D11=1, Direct3D12=0" in output
