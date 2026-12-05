@@ -3234,3 +3234,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Preflight zapisuje pierwszy indeks i oryginalną pisownię ID w obrębie manifestu. Kolizja zwraca diagnostykę obu wpisów oraz zachowuje sprawdzanie High, Low i instancji. Testy celowane: 94 zaliczone.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a także zestawy perf i audio.
+
+- Krok 4. Testy offline przez `wgpy.cmd`: dystrybucja z czterema bramkami GIS 452, perf 111, audio 280 zaliczonych (jedno ostrzeżenie SciPy o długości segmentu).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b498-s25/proba.py`, następnie obejrzeć PNG i opublikować WYNIKI.md.
