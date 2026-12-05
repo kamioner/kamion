@@ -3034,3 +3034,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 10. Ukończono pierwszy pełny Wiadukt 64 chunki High i Low. Skan siatki terenu 4 m bez blokad, beton przy wysokości oczu 10 → 0 lic. W High/Medium pierwszy eksport ujawnił nadmiarowy wierzchołek pobocza w tolerancji węzła terenu. Wyłączono takie trójkąty z prymitywu terenu przy zachowaniu modelu pobocza. Test DW669 11/11.
 - Następny krok: `pwsh -File artifacts/codex-slope-w669-s25/regenerate-wiadukt.ps1`. Wznawia pełny Wiadukt po ukończeniu Starosielc, później pomiary i VQA.
+
+- Krok 11. Pełne Starosielce zakończone. 64 chunki na tier, północ 0/670 nad asfaltem i 5,689 m pod spodem pomostu. Południe 0/350 nad asfaltem w osi, lic betonowych na wysokości oczu 5 → 0. Porównanie Blender oglądnięte w trzech kadrach. Wiadukt rozpoczął ponowny pełny eksport na tym samym slocie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 artifacts/codex-slope-w669-s25/clearance.py after dw669-wiadukt` po wyjściu kolejnego Wiaduktu. Następnie `pwsh -File artifacts/codex-slope-w669-s25/vqa.ps1`.
