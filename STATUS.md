@@ -3202,3 +3202,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Oba ślady używają wspólnego ścisłego czytnika z numerem linii parsera. Zachowano dotychczasowe komunikaty o duplikatach nagłówków. Regresje streamingu: 84/84.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`; następnie perf, audio i porównanie CLI.
+
+- Krok 3. GIS i streaming 161/161, perf 111/111, audio 288/288 z jednym ostrzeżeniem SciPy. Dwa uszkodzone ślady zmieniły kod 0 → 1, oba poprawne składniowo zachowały kod 1 za przekroczenie limitu.
+- Następny krok: `Get-Content artifacts/codex-b496-s25/WYNIKI.md -Encoding utf8` po obejrzeniu PNG i zapisaniu raportu, następnie publikacja dowodów.
