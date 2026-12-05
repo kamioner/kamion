@@ -3333,3 +3333,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0229 i 0267 oraz raport rundy 60. W kodzie i HANDOVER nie ma poprawki B-512. Eksporter sprawdza aliasy, lecz nie wykrywa zduplikowanych nazw zestawów wybieranych przez `FindSet`.
 - Następny krok: dopisać macierz regresji i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py -k duplicate_set`.
+
+- Krok 2. Dopisano 24 warianty powtórzeń i próbę pojedynczej nazwy pochodnej o innej pisowni. Przed poprawką wszystkie 25 regresji wykazało problem.
+- Następny krok: wdrożyć walidację przed odświeżaniem oraz uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py`.

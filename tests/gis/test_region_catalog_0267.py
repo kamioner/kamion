@@ -112,6 +112,49 @@ def test_derived_set_is_regenerated_when_missing_or_stale():
     assert problems == [] and unchanged == cat
 
 
+@pytest.mark.parametrize("args", [[], ["--check"], ["--register-stage", "1"]],
+                         ids=["write", "check", "register"])
+@pytest.mark.parametrize("name", ["d67-full", "D67-FULL"])
+@pytest.mark.parametrize("after", [False, True], ids=["before", "after"])
+@pytest.mark.parametrize("same_regions", [False, True], ids=["different-regions", "same-regions"])
+def test_duplicate_set_names_block_all_modes(tmp_path, monkeypatch, capsys, args, name, after, same_regions):
+    mod = _module()
+    cat = json.loads(CATALOG.read_bytes())
+    index = next(i for i, entry in enumerate(cat["sets"]) if entry["name"] == "d67-full")
+    regions = cat["sets"][index]["regions"]
+    cat["sets"].insert(index + int(after), {"name": name, "regions": regions if same_regions else regions[:1]})
+    first, second = cat["sets"][index:index + 2]
+    original = json.dumps(cat).encode("utf-8")
+    path = tmp_path / "region_catalog.json"
+    path.write_bytes(original)
+    monkeypatch.setattr(mod, "CATALOG", path)
+    monkeypatch.setattr(mod, "REPO", tmp_path)
+
+    def unexpected_refresh(*_):
+        pytest.fail("duplicate sets must be rejected before refreshing the catalog")
+
+    monkeypatch.setattr(mod, "apply_derived_sets", unexpected_refresh)
+    monkeypatch.setattr(mod, "register_stage", unexpected_refresh)
+    assert mod.main(args) == 1
+    assert capsys.readouterr().err.strip() == (
+        f"duplicate set name: sets[{index}].name {first['name']!r} conflicts with "
+        f"sets[{index + 1}].name {second['name']!r}"
+    )
+    assert path.read_bytes() == original
+    assert not path.with_suffix(".tmp").exists()
+
+
+def test_derived_set_refresh_reuses_case_variant_instead_of_inserting_duplicate():
+    mod = _module()
+    expected = json.loads(CATALOG.read_bytes())
+    catalog = copy.deepcopy(expected)
+    next(entry for entry in catalog["sets"] if entry["name"] == "d67-full")["name"] = "D67-FULL"
+
+    changes = []
+    assert mod.apply_derived_sets(catalog, changes) == []
+    assert changes and catalog == expected
+
+
 @pytest.mark.parametrize("reference", ["alias", "set", "missing base"])
 def test_invalid_catalog_references_block_refresh(tmp_path, monkeypatch, capsys, reference):
     mod = _module()
