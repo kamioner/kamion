@@ -3016,3 +3016,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Baza `6eb901b6f`, gałąź `codex-backlog-r46-s25`. Przeczytano zasady, standard grafiki i raport rundy 45. Numeracja kandydatów od B-476. Audyt obejmuje narzędzia offline i nie zmienia backlogu zbiorczego.
 - Następny krok `rg -n '07:12|B-47[0-9]' HANDOVER.md docs/owner/BACKLOG-S21.md docs/owner/ODBIOR-12.md` oraz przegląd kodu i testów narzędzi odbiorowych.
+
+- Krok 2. Sonda CLI odtworzyła B-476 (G3: 1280 × 960 → 1280 × 720, kod 0 → 0, ucięty PNG: kod 6) i B-477 (D3D: 1 → 0 sparowanych trybów, kod 0 → 0). Przeszukano 778 raportów WYNIKI, w tym 36 rund 10–45, oraz BACKLOG, ODBIOR i HANDOVER.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py`; osobno zestaw G3.
