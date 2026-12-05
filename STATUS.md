@@ -3060,3 +3060,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Trzy sondy odtworzyły duplikat README w ZIP, PASS przy nakładaniu elementów GLB oraz zmianę dopasowania D83 od obcego raportu. Wyjścia i wejścia zapisano w katalogu dowodów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy narzędzi 196/196. Budżety GIS 73 zaliczone i 4 odziedziczone porażki dla C i kamery stretch_04 (2 007 182 trójkąty wobec limitu 2 000 000). Przejrzano plansze dowodowe i archiwalną parę High clear/overcast.
+- Następny krok: `git diff --check a83cd2394` i publikacja kopii WYNIKI.md z dowodami w centralnym katalogu zadania.
