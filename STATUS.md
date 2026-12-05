@@ -3311,3 +3311,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Opublikowano WYNIKI.md z propozycją wpisu B-508, czterema PNG, sondą i logami. Zweryfikowano SHA-256 54 plików i cele 16 odnośników. Odbiór offline zaliczony. Unity i świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b508-s25/WYNIKI.md' -Encoding utf8`, potem `& $wg -X utf8 -B scripts/d3d-summary.py $paraAB` dla pary pomiarów z tego samego playera.
+
+## codex-b510-s25
+
+- Krok 1. Audyt rundy 59, raportów, HANDOVER i kodu potwierdził lukę B-510. Przeczytano ADR 0051 i 0083. Runner porównuje ID bez rozróżniania wielkości liter, zamieniając `_` na `-`.
+- Następny krok: rozszerzyć sondę i zebrać wynik bazowy przez `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1 -Observe`.
