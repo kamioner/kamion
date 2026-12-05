@@ -3119,3 +3119,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy narzędzi 131/131, bramki budżetowe GIS 77/77. Obejrzano cztery PNG: próby przed i po oraz archiwalną parę High clear i overcast. W centralnym katalogu zweryfikowano SHA-256 36 plików i istnienie 34 celów odnośników. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r50-s25/WYNIKI.md' -Encoding UTF8`, potwierdzić B-486–B-488 i zlecić trzy wiersze osobno.
+
+
+## codex-b486-s25
+
+- Krok 1. Przeczytano zasady, ADR 0012, raport rundy 50 i procedurę #12. HANDOVER i centralne raporty wskazują lukę bez wdrożenia. Kod pomija niepoprawne jawne indeksy przed sprawdzeniem zakresu akcesora.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py -k buffer_view_reference` po dopisaniu prób regresji.
