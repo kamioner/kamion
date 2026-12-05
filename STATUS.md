@@ -3268,3 +3268,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Analizator odrzuca cały WAV przed DSP, tworzeniem katalogu i publikacją. Diagnostyka wskazuje pierwszą ramkę, kanał i czas. Pełny zestaw audio: 286 zaliczonych, 1 ostrzeżenie SciPy z `voice_qa.py`.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestaw perf i sonda WAV przed/po.
+
+- Krok 4. Budżety GIS 77/77, perf 111/111. Sonda przed/po: dla trzech wadliwych WAV kod 0 → 2 i nowe produkty 2 → 0. Po trzech ponowieniach zachowano oba SHA-256. Obejrzano dwa spektrogramy i archiwalną parę High.
+- Następny krok: opublikować `Copy-Item -Path 'artifacts/codex-b504-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b504-s25' -Recurse -Force` i porównać kopie SHA-256.
