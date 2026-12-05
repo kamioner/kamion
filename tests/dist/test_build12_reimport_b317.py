@@ -577,6 +577,45 @@ def test_mesh_primitive_position_in_reimport(preflight, tmp_path, capsys, tier, 
     assert (tmp_path / path).read_bytes() == content
 
 
+@pytest.mark.parametrize("tier,path,node_index", [("High", CHUNK, 0), ("Low", LOW, 1)])
+@pytest.mark.parametrize("fields,unsupported", [
+    pytest.param({}, None, id="absent"),
+    pytest.param(dict.fromkeys(("translation", "rotation", "scale", "matrix")), None, id="null"),
+    pytest.param({"translation": [0, 0, 0]}, "translation", id="translation"),
+    pytest.param({"rotation": [0, 0, 0, 1]}, "rotation", id="rotation"),
+    pytest.param({"scale": [1, 1, 1]}, "scale", id="scale"),
+    pytest.param({"matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}, "matrix", id="matrix"),
+    pytest.param({"scale": []}, "scale", id="empty-scale"),
+])
+def test_node_transform_in_reimport(preflight, tmp_path, capsys, tier, path, node_index, fields, unsupported):
+    nodes = [{"mesh": 0}, {}]  # The second node has no mesh and is outside the selected scene.
+    nodes[node_index].update(fields)
+    content = glb_with_buffer(
+        {"byteLength": 42}, 44,
+        bufferViews=[{"buffer": 0, "byteLength": 36}, {"buffer": 0, "byteOffset": 36, "byteLength": 6}],
+        accessors=[
+            {"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3},
+            {"bufferView": 1, "componentType": 5123, "type": "SCALAR", "count": 3},
+        ],
+        meshes=[{"primitives": [{"attributes": {"POSITION": 0}, "indices": 1}]}],
+        nodes=nodes, scenes=[{"nodes": [0]}], scene=0,
+    )
+    (tmp_path / path).write_bytes(content)
+
+    code = preflight()
+    result = capsys.readouterr()
+    if unsupported is None:
+        assert code == 0
+        assert not result.err
+    else:
+        assert code == 1
+        assert not result.out
+        assert len(result.err.splitlines()) == 1
+        assert f"kafel knyszyn, chunk 0_0, {tier}: {path.as_posix()}" in result.err
+        assert f"nodes[{node_index}].{unsupported}" in result.err
+    assert (tmp_path / path).read_bytes() == content
+
+
 def test_embedded_accessor_is_checked_without_reading_bin(preflight):
     views = [{"buffer": 0, "byteLength": 37}]
     accessors = [{"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3}]
