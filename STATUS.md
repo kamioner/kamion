@@ -2925,3 +2925,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sonda CLI przed i po potwierdziła 4 zmiany kodu 0 → 1 oraz zachowanie statystyk we wszystkich 7 próbach. Cały zestaw pytest: 150/150 w 64,85 s.
 - Następny krok po obejrzeniu PNG i zapisaniu raportu: `Get-Content -Encoding utf8 artifacts/codex-b459-s25/WYNIKI.md`.
+
+- Obejrzano plansze przed/po oraz archiwalne kadry High clear i overcast. Raport WYNIKI.md i dowody zapisano w dwóch lokalizacjach. Unity i generatory świata: 0 uruchomień, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b459-s25/WYNIKI.md'` i odbiór kopii telemetrii zgodnie z raportem.
