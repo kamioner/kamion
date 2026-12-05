@@ -85,6 +85,10 @@ Wnioski:
 - B-487. Próg `--threshold-ms` musi być skończony. Dla `inf`, `-inf` i `nan` CLI zwraca kod 2
   oraz `invalid_threshold` w komunikacie i w żądanym raporcie JSON. Diagnostyka podaje wartość progu jako tekst.
 
+- B-507. Przesunięcie zegara sondy `--offset-s` musi być skończone. Dla `nan`, `inf` i `-inf` CLI zwraca kod 2
+  oraz `invalid_offset` w komunikacie i w żądanym raporcie JSON. Wartość przesunięcia występuje w tekście
+  diagnozy. Skończone przesunięcie, także zero i wartość ujemna, jest odejmowane od czasu próbki.
+
 - B-398: `frames.csv` ma czas względny wobec początku okna. Atrybucja dodaje skończone, nieujemne
   `run.json → recording.windowStartRealtime_s` przed filtrowaniem czasu i dopasowaniem próbki sondy. Zero jest prawidłowe.
   Przy braku lub błędzie metadanych CLI zwraca 2 oraz `invalid_frame_clock` w komunikacie i w żądanym raporcie JSON.
