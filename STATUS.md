@@ -2865,3 +2865,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Opublikowano WYNIKI.md z B-455–B-456, kolejką, kryteriami offline i krokami odbioru po #12. Obejrzano 4 PNG. Sprawdzono 19 odsyłaczy, składnię 2 bloków PowerShell i zgodność SHA-256 27 plików dowodów. Unity, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r36-s25/WYNIKI.md'` i zlecić B-455, potem B-456.
+## codex-b455-s25
+- Krok 1. Przeczytano reguły, procedurę #12, ADR 0261 i ADR 0234 §9. Sprawdzono HANDOVER, raporty i historię wrappera. B-455 jest otwarte. Wrapper sprawdza jedynie obecność znacznika, producent zapisuje JSON z pełnym `revision`, `library` i `seeds`.
+- Następny krok: `pwsh -NoProfile -File tests/scripts/test-build-12.ps1 -Observe` po przygotowaniu macierzy offline dla obu etapów.
