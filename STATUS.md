@@ -3009,3 +3009,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sondy B-474 i B-475 odtworzyły luki. GLB: zakres pozycji [8, 44) → [8, 56) B przy BIN 44 B i 0 błędów w obu próbach. Gate 3: zbadane siatki 1 → 0, pełny raport PASS i kod 0 w obu próbach. Kontrole B-467 i braku normalnych nadal odrzucają wadliwe dane.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_reimport_b317.py tests/gate3`.
+
+- Obejrzano cztery PNG. Pytest przez wgpy.cmd: GIS i preflight 126/126, Gate 3 100 PASS i 6 pominiętych, 0 porażek w obu zakończonych przebiegach. Rozdzielono wywołania po kolizji conftest.py podczas pierwszej kolekcji.
+- WYNIKI.md z B-474/B-475 i dowodami skopiowano do centralnego katalogu; zgodność SHA-256 sprawdzona dla kompletu. Unity, player, import i generatory: 0. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r45-s25/WYNIKI.md'`; zlecić oba wiersze osobno i odebrać według TOP-20.
