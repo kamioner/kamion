@@ -3401,3 +3401,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda potwierdziła B-523 i B-524. Liczba par D3D o identycznej rozdzielczości 1 → 0 przy kodzie 0. Montaże clear i overcast zapisują tę samą ścieżkę i zostaje 1 zamiast 2 wyników. Sprawdzono indeks rund 10–64.
 - Następny krok: `& $wg -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 3. Zostawiono B-523 (montaż nadpisuje dowód pogody). Rozbieżność rozdzielczości D3D przypisano do istniejącego B-253 zgodnie z rundami 49 i 52. Wynik pytest 94/94. Obejrzano cztery PNG i zweryfikowano 14 skopiowanych plików przez SHA-256.
+- Następny krok lidera po publikacji #12: `& $wg -X utf8 -B artifacts/codex-backlog-r65-s25/proba.py` w tym worktree, potem osobne zlecenie B-523 według WYNIKI.md. Kafle do odświeżenia: 0.
