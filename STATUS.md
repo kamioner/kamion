@@ -3311,3 +3311,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Opublikowano WYNIKI.md z propozycją wpisu B-508, czterema PNG, sondą i logami. Zweryfikowano SHA-256 54 plików i cele 16 odnośników. Odbiór offline zaliczony. Unity i świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b508-s25/WYNIKI.md' -Encoding utf8`, potem `& $wg -X utf8 -B scripts/d3d-summary.py $paraAB` dla pary pomiarów z tego samego playera.
+
+## codex-b509-s25
+
+- Krok 1. Sprawdzono zasady, ADR 0012, raport rundy 59, HANDOVER i kod. B-509 pozostaje otwarte: preflight sprawdza widoki akcesorów, a importer odczytuje POSITION we wszystkich siatkach wskazanych przez węzły.
+- Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_reimport_b317.py -k position`.
