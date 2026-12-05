@@ -3418,3 +3418,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby potwierdziły pozostawienie starego PASS po ucięciu PNG oraz wzrost średniej mediany luminancji z 47,06% do 62,75% przy zamianie kamery. Dane syntetyczne, bez uruchamiania Unity.
 - Następny krok sprawdzić `Get-Content artifacts/codex-backlog-r66-s25/pytest.log`, przejrzeć PNG i domknąć raport z deduplikacją.
+
+- Krok 3. Opublikowano WYNIKI.md z B-524 i B-525 po sprawdzeniu 56 rund i 852 raportów. GIS i światło 90 zaliczonych, Gate 3 126 zaliczonych i 6 pominiętych. Obejrzano cztery PNG i sprawdzono SHA-256 18 skopiowanych plików. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r66-s25/WYNIKI.md` i osobne zlecenia według tabeli odbioru.
