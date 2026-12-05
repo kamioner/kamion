@@ -3127,3 +3127,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI odrzuca nieskończone progi przed odczytem śladu. Dodano diagnostykę JSON i sześć regresji, w tym zapis `--threshold-ms -inf` z oddzielną wartością.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf`, następnie bramki GIS, perf i audio.
+
+- Krok 3. Przy 40 ms raport pozostał identyczny bajtowo (14 klatek, 13 czystych skoków). Dla inf, -inf i nan CLI zwraca kod 2. Testy PC 250/250, GIS 77/77, perf 111/111 i audio 280/280 z jednym ostrzeżeniem SciPy.
+- Następny krok: `Get-Content artifacts/codex-b487-s25/po/*.exit`, sprawdzić raporty ścisłym dekoderem JSON, obejrzeć plansze i opublikować WYNIKI.md.
