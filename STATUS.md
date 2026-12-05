@@ -3342,3 +3342,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Testy skryptów i cztery bramki GIS: 289 zaliczonych. Perf z `tools/perf`: 111. Wrapper audio: 286 z 1 ostrzeżeniem SciPy.
 - Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b514-s25/proba.py`, następnie obejrzeć PNG z porównaniem i archiwalną parę High.
+
+- Krok 5. Sonda przed/po i oględziny 6 PNG potwierdziły: clear 2 plansze i 7 miniatur po obu stronach, overcast 2/7 → 1/6. Dziewięć plików historycznych i dziewięć plików nowego przebiegu clear zachowało SHA-256. Pusty prefiks dał kod 1 i zachował rejestr.
+- Następny krok: zapisać WYNIKI.md, opublikować `Copy-Item -Path 'artifacts/codex-b514-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b514-s25' -Force` i porównać SHA-256 kopii.
