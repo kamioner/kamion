@@ -3223,3 +3223,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md, sondę i dowody. Potwierdzono sumy SHA-256 77 plików i istnienie 42 celów odnośników. Odtworzono trzy luki. Kafle do odświeżenia po audycie: 0. Świeże kadry High i zachowanie produktów #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r54-s25/WYNIKI.md' -Encoding utf8` i zlecić B-498–B-500 według kryteriów w raporcie.
+
+## codex-backlog-r55-s25
+
+- Krok 1. Sprawdzono gałąź i czystą bazę 3d47a2124. Przeczytano reguły, standard anti-slop, raport rundy 54 oraz dokumentację buildu i dystrybucji. Ostatnie ID audytu to B-500.
+- Następny krok: `rg --files scripts tools tests` i przegląd kandydatów z deduplikacją raportów rund 10–54.
