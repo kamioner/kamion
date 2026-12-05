@@ -3152,3 +3152,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Preflight odczytuje manifest kafla i sprawdza metadane GLB Low dla wszystkich chunków. Nazwa pliku pochodzi z manifestu zgodnie z konwencją importera Windows. Dodano regresje dla uszkodzonych wejść i zachowano komunikaty trasy oraz High.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda przed/po na pięciu identycznych zestawach wykazała 0 → 0 dla kompletnego wejścia i 0 → 1 dla czterech usterek. Obejrzano plansze próby i archiwalną parę High. Poprawiono fixture pytest, który tworzył ten sam katalog dla kilku plików.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

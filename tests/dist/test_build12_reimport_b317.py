@@ -48,7 +48,7 @@ def preflight(tmp_path, monkeypatch):
     for path, content in ((ROUTE, VALID_ROUTE), (CHUNK, VALID_GLB), (MANIFEST, json.dumps(manifest).encode()),
                           (LOW, VALID_GLB), (SECOND_LOW, VALID_GLB)):
         dest = tmp_path / path
-        dest.parent.mkdir(parents=True)
+        dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content)
     return script.main
 
