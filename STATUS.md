@@ -3328,3 +3328,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-509, planszami i logami. Potwierdzono zgodność SHA-256 14 plików i cele 16 odnośników. Odbiór offline zaliczony, świeże kadry i import Unity #12: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`, następnie planowa kontrola Unity według WYNIKI.md.
+
+## codex-b513-s25
+
+- Krok 1. Sprawdzono zasady, raport rundy 60, B-485, HANDOVER i kod. B-513 jest otwarte. Filtr ochrony dowodów dopuszcza wyłącznie `.png`. Raport krytyka fali 15 zawiera lokalne JPG dla High clear i overcast. Zlecenie B-513 nie wskazuje nowego ADR.
+- Następny krok: rozszerzyć regresję retencji i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py`.
