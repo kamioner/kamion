@@ -3,6 +3,8 @@
 usage: uv run --no-project --with numpy python tools/pcperf/sweep/analyze.py <artifacts/pc-budget-s23>
 writes contention annotations from <dir>/contention.json or --contention-file PATH.
 writes <dir>/summary.csv and <dir>/fit.json; prints a markdown table.
+Run directories with reports must be named <point>__<cfg>. Skipping a directory
+with a malformed name yields partial outputs and exit code 2.
 Runs with unreadable or invalid metadata or reports are excluded from fits
 as invalid_metadata or invalid_report, respectively.
 """
@@ -171,14 +173,21 @@ def select_report(folder, original, current):
             print(f"Rejected current report: {current}: {type(error).__name__}: {error}", file=sys.stderr)
 
 
-def read_rows(root, contention_windows=None):
+def read_rows(root, contention_windows=None, *, skipped_names=None):
     rows = []
     for folder in sorted((root / "runs").iterdir()):
         original = folder / "pc-report.json"
         current = folder / "pc-report-current.json"
         if not current.is_file() and not original.is_file():
             continue
-        point, cfg = folder.name.split("__")
+        parts = folder.name.split("__")
+        if len(parts) != 2 or not all(part.strip() for part in parts):
+            print(f"Skipped run: {folder.absolute()}: expected <point>__<cfg> with two nonempty parts",
+                  file=sys.stderr)
+            if skipped_names is not None:
+                skipped_names.append(folder)
+            continue
+        point, cfg = parts
         meta_file = folder / "pc-metrics-meta.json"
         try:
             meta = json.loads(meta_file.read_text(encoding="utf-8-sig"))
@@ -305,7 +314,8 @@ def print_summary(rows):
 
 
 def main(root, contention_windows=None):
-    rows = read_rows(root, contention_windows)
+    skipped_names = []
+    rows = read_rows(root, contention_windows, skipped_names=skipped_names)
     with (root / "summary.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, SUMMARY_FIELDS)
         writer.writeheader()
@@ -333,6 +343,7 @@ def main(root, contention_windows=None):
     (root / "fit.json").write_text(fit_json, encoding="utf-8")
     print_summary(rows)
     print(fit_json)
+    return 2 if skipped_names else 0
 
 
 if __name__ == "__main__":
@@ -347,4 +358,4 @@ if __name__ == "__main__":
             contention_windows = load_contention_windows(contention_path)
     except (OSError, ValueError) as error:
         parser.error(f"{contention_path}: {error}")
-    main(args.root, contention_windows)
+    sys.exit(main(args.root, contention_windows))

@@ -107,6 +107,9 @@ pomiaru trafia do `previous-attempts/` przed uruchomieniem nowej próby.
 z plikami w `runs/<punkt>__<cfg>/`. Przy odrzuceniu aktualnego raportu podaje ścieżkę i przyczynę,
 a punkt bierze ze zweryfikowanego `pc-report.json`. Bez takiego raportu oznacza punkt jako
 `invalid_report`. Archiwa zawierające tylko pierwotne raporty bez skrótów nadal są czytelne.
+Katalog przebiegu z raportem musi mieć nazwę `<punkt>__<cfg>` z dwoma niepustymi członami.
+Przy wadliwej nazwie analizator podaje pełną ścieżkę katalogu na stderr, zapisuje `summary.csv`
+i `fit.json` dla pozostałych przebiegów i zwraca kod 2. Katalog bez raportu jest pomijany po cichu.
 Na każdej maszynie, dla jednego
 buildu, API grafiki, rozdzielczości i procedury pomiaru przechowuj osobną serię. `summary.csv` zawiera
 wszystkie wczytane raporty i kolumnę `fit_exclusion` z pierwszą przyczyną pominięcia w regresji.
