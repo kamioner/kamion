@@ -3350,3 +3350,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0229 i 0261 oraz raport rundy 61. W raportach i HANDOVER brak wcześniejszej poprawki. Preflight pobiera `regions` bez sprawdzania `schema`, podczas gdy `RegionBuildList.ParseFile` wymaga `truck-sim-pl/build-regions/1`.
 - Następny krok: dopisać regresję i wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_scope_schema.py`.
+
+- Krok 2. Macierz offline obejmuje brak pola, inną wersję i wielkość liter wartości lub klucza. Przed poprawką 36 prób odrzucenia zawiodło, a 2 kontrole poprawnych plików przeszły (68 i 81 regionów).
+- Następny krok: po dodaniu walidacji wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_scope_schema.py tests/dist/test_build12_region_scenes.py tests/dist/test_build12_reimport_b317.py tests/dist/test_build_hygiene.py`.
