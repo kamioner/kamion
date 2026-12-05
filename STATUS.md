@@ -3398,3 +3398,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 64, HANDOVER i ADR 0065, 0266 oraz 0291. Wstępny przegląd wskazał dwie ścieżki do odtworzenia: parowanie D3D według FPS i zapis montaży obu pogód.
 - Następny krok: `& $wg -X utf8 -B artifacts/codex-backlog-r65-s25/proba.py` z `$wg` wskazującym `scripts/cli-jobs/wgpy.cmd` w katalogu głównym repozytorium.
+
+- Krok 2. Sonda potwierdziła B-523 i B-524. Liczba par D3D o identycznej rozdzielczości 1 → 0 przy kodzie 0. Montaże clear i overcast zapisują tę samą ścieżkę i zostaje 1 zamiast 2 wyników. Sprawdzono indeks rund 10–64.
+- Następny krok: `& $wg -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py tests/scripts/test_map_audit_sheets.py`.
