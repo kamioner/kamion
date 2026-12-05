@@ -1,4 +1,4 @@
-"""Regression tests for frame names in the lighting report."""
+"""Regression tests for input validation in the lighting report."""
 
 import json
 import runpy
@@ -39,6 +39,39 @@ def test_frames_reject_duplicate_stems_before_reporting(tmp_path, monkeypatch, c
     assert capsys.readouterr().out == ""
     if existing_report:
         assert report.read_bytes() == b"[]\n"
+    else:
+        assert not report.exists()
+
+
+@pytest.mark.parametrize("kind", ["masks", "empty", "missing", "file", "image_named_directory"])
+@pytest.mark.parametrize("existing_report", [False, True])
+def test_frames_reject_unusable_directory_before_reporting(tmp_path, monkeypatch, capsys, kind, existing_report):
+    clear = tmp_path / "clear"
+    clear.mkdir()
+    # A qualifying filename that fails if stats runs before overcast is validated.
+    (clear / "front.png").touch()
+    overcast = tmp_path / "overcast"
+    if kind == "file":
+        overcast.touch()
+    elif kind != "missing":
+        overcast.mkdir()
+        if kind == "masks":
+            save_frame(overcast / "front_mask.png", 0)
+        elif kind == "image_named_directory":
+            (overcast / "front.png").mkdir()
+    report = tmp_path / "metrics.json"
+    previous_json = b'[{"previous": true}]\n'
+    if existing_report:
+        report.write_bytes(previous_json)
+
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), "frames", str(clear), str(overcast), "--json", str(report)])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+
+    assert str(overcast) in str(exc.value.code)
+    assert capsys.readouterr().out == ""
+    if existing_report:
+        assert report.read_bytes() == previous_json
     else:
         assert not report.exists()
 

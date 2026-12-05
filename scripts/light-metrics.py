@@ -120,14 +120,20 @@ def stats(p: Path):
 
 
 def frame_paths(directory: Path):
+    if not directory.is_dir():
+        raise SystemExit(f"Expected a frame directory: {directory}")
+
     paths = {}
     for path in sorted(directory.iterdir()):
         if (path.suffix.lower() not in EXT or path.name.startswith(SKIP)
-                or path.stem.endswith("_mask") or "envcube" in path.stem):
+                or path.stem.endswith("_mask") or "envcube" in path.stem
+                or not path.is_file()):
             continue
         if path.stem in paths:
             raise SystemExit(f"Duplicate frame name {path.stem!r}: {paths[path.stem]} and {path}")
         paths[path.stem] = path
+    if not paths:
+        raise SystemExit(f"No qualifying frames in directory: {directory}")
     return paths
 
 
