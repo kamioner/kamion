@@ -4,12 +4,117 @@ import subprocess
 import sys
 import time
 from hashlib import sha256
+from itertools import product
 from pathlib import Path
 
 import pytest
 
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "cleanup-artifacts.py"
+
+
+@pytest.fixture
+def apk_cleanup(tmp_path):
+    script = tmp_path / "scripts" / SCRIPT.name
+    script.parent.mkdir()
+    shutil.copyfile(SCRIPT, script)
+    (tmp_path / "HANDOVER.md").write_text("Fixture", encoding="utf-8")
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, capture_output=True)
+    apk_dir = tmp_path / "artifacts" / "apk"
+    apk_dir.mkdir(parents=True)
+
+    def cleanup(*args):
+        return subprocess.run(
+            [sys.executable, "-B", str(script), *args],
+            cwd=tmp_path,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+
+    return apk_dir, cleanup
+
+
+def write_build(apk_dir, stem, mtime):
+    paths = [apk_dir / f"{stem}{suffix}" for suffix in (".apk", ".apk.sha256", ".content.json")]
+    for path in paths:
+        path.write_bytes(b"fixture")
+        os.utime(path, (mtime, mtime))
+    return paths
+
+
+@pytest.mark.parametrize("newer_entries", ["none", "empty", "foreign", "directory", "symlink"])
+def test_retention_ranks_only_nonempty_regular_apks(tmp_path, apk_cleanup, newer_entries):
+    apk_dir, cleanup = apk_cleanup
+    now = time.time()
+    builds = [write_build(apk_dir, f"kamion-0.1.0-{i:010x}", now - 60 + i) for i in range(6)]
+    link_target = tmp_path / "target.bin"
+    link_target.write_bytes(b"fixture")
+    for i in range(6, 11):
+        path = apk_dir / f"kamion-0.1.0-{i:010x}.apk"
+        if newer_entries == "empty":
+            path.touch()
+        elif newer_entries == "foreign":
+            path = apk_dir / f"kamion-0.1.0-{i:010x}-foreign.apk"
+            path.write_bytes(b"foreign")
+        elif newer_entries == "directory":
+            path.mkdir()
+        elif newer_entries == "symlink":
+            try:
+                path.symlink_to(link_target if i < 10 else tmp_path / "missing.bin")
+            except OSError as exc:
+                if getattr(exc, "winerror", None) == 1314:
+                    pytest.skip("File symlink creation requires Windows Developer Mode or privilege")
+                raise
+
+    before = {path.name for path in apk_dir.iterdir()}
+    plan = cleanup("--dry-run")
+    assert {path.name for path in apk_dir.iterdir()} == before
+    result = cleanup()
+
+    assert [sum(path.is_file() for path in build) for build in builds] == [0, 3, 3, 3, 3, 3]
+    removed = before - {path.name for path in apk_dir.iterdir()}
+    expected_removed = {path.name for path in builds[0]}
+    if newer_entries == "empty":
+        expected_removed.update(f"kamion-0.1.0-{i:010x}.apk" for i in range(6, 11))
+    assert removed == expected_removed
+    assert plan.removesuffix(" DRY RUN") == result.removesuffix(" deleted")
+    assert f"apk: {len(removed)} files" in result
+    assert "kept apk builds 5;" in result
+
+
+@pytest.mark.parametrize("handover_line", [
+    "Test APK: `artifacts/apk/{name}`",
+    "Zachowaj {name}.",
+    "Zachowaj paczkę z metadanymi {name}.sha256.",
+])
+def test_retention_counts_android_variants_and_keeps_handover_build(tmp_path, apk_cleanup, handover_line):
+    apk_dir, cleanup = apk_cleanup
+    now = time.time()
+    variants = ["".join(flags) for flags in product(
+        ("", "-dirty"), ("", "-high"), ("", "-regions"), ("", "-dev"),
+    )]
+    builds = [write_build(apk_dir, f"kamion-0.1.0-123456789a{suffix}", now - 60 + i)
+              for i, suffix in enumerate(variants)]
+    pinned = builds[2]
+    (tmp_path / "HANDOVER.md").write_text(handover_line.format(name=pinned[0].name), encoding="utf-8")
+    tracked = builds[4][1]
+    subprocess.run(
+        ["git", "add", "-f", "--", tracked.relative_to(tmp_path).as_posix()],
+        cwd=tmp_path, check=True, capture_output=True,
+    )
+
+    expected = {*pinned, tracked, *(path for build in builds[-5:] for path in build)}
+    before = set(apk_dir.iterdir())
+    plan = cleanup("--dry-run")
+    assert set(apk_dir.iterdir()) == before
+    result = cleanup()
+
+    assert set(apk_dir.iterdir()) == expected
+    assert all(path.read_bytes() == b"fixture" for path in expected)
+    assert plan.removesuffix(" DRY RUN") == result.removesuffix(" deleted")
+    assert f"apk: {len(before - expected)} files" in result
+    assert "kept apk builds 6;" in result
 
 
 @pytest.mark.parametrize("quote_path", ["true", "false"])
