@@ -10,6 +10,8 @@ Reports gaps per 100 px of wire, coverage and contrast (levels darker than the f
 (gaps_alpha) uses D = drawn darkening >= 10 % of the solid wire's darkening, i.e. the line is drawn with >= 10 % of
 full opacity: it separates rendering breaks from a continuous wire that is merely < 3 levels over a dark background;
 gaps_bright_bg counts gaps only where the background is sky / light (>= 100 levels).
+Each triple must have matching pixel dimensions. A mismatched camera is reported to stderr and skipped,
+and the command exits with status 1 after processing the remaining cameras.
 Usage: uv run --project tools/worldgen --with scipy python scripts/wire_gaps.py <dir_on> <dir_off> <dir_solid> [cam ...]
 """
 import json
@@ -23,13 +25,22 @@ from scipy import ndimage as ndi
 DRAWN_MIN = 3
 
 
-def lum(p):
-    a = np.asarray(Image.open(p).convert("RGB")).astype(np.float32)
+class FrameSizeMismatch(ValueError):
+    """The three renders cannot be compared pixel by pixel."""
+
+
+def lum(image):
+    a = np.asarray(image.convert("RGB"), dtype=np.float32)
     return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
 
 
 def measure(on, off, solid):
-    lo, lf, ls = lum(on), lum(off), lum(solid)
+    with Image.open(on) as on_frame, Image.open(off) as off_frame, Image.open(solid) as solid_frame:
+        frames = {"on": on_frame, "off": off_frame, "solid": solid_frame}
+        if not (on_frame.size == off_frame.size == solid_frame.size):
+            sizes = ", ".join(f"{role}={frame.width}x{frame.height}" for role, frame in frames.items())
+            raise FrameSizeMismatch(f"frame dimensions differ: {sizes}")
+        lo, lf, ls = map(lum, frames.values())
     E = (lf - ls) > np.maximum(12.0, 0.2 * lf)
     r = _gaps(E, (lf - lo) >= DRAWN_MIN, lf - lo)
     r["gaps_alpha"] = _gaps(E, (lf - lo) >= 0.1 * (lf - ls), lf - lo)["gaps_gt2px"]
@@ -74,11 +85,19 @@ def _gaps(E, D, dark):
 def main():
     d_on, d_off, d_solid = (Path(x) for x in sys.argv[1:4])
     cams = sys.argv[4:] or sorted(p.stem for p in d_on.glob("*.png"))
+    status = 0
     for cam in cams:
         f = [d / f"{cam}.png" for d in (d_on, d_off, d_solid)]
         if all(x.exists() for x in f):
-            print(cam, json.dumps(measure(*f)))
+            try:
+                result = measure(*f)
+            except FrameSizeMismatch as error:
+                print(f"{cam}: {error}", file=sys.stderr)
+                status = 1
+                continue
+            print(cam, json.dumps(result))
+    return status
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
