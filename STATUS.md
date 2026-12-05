@@ -3045,3 +3045,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Diagnoza redo2: wzrost kategorii furniture pochodzi głównie z warstwy plots (+33 896 trójkątów na całym kaflu). QA pokazuje +26 048 w garden_trees High oraz +4 092 w świerkach plots. Osobny przyrost warstwy furniture to +816.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_horizon_0170.py` po redukcji geometrii gałęzi.
+
+- Zmieniono geometrię świerków blisko jezdni. High ma najwyżej 270 trójkątów na model, z zachowaniem pięter gałęzi, zacienionego środka i przewodnika. Wprowadzono bramkę w istniejącym teście.
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner codex-c-budget-s25`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -u -B artifacts/codex-c-budget-s25/export-c.py build` i zwolnienie slotu.

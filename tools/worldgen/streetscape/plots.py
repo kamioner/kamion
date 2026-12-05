@@ -1734,10 +1734,11 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
     levels = min(31, max(5, round(span / 0.50) + 1))
     pitch = span / (levels - 1)
     counts = [2 + round(5 * (1 - i / (levels - 1))) for i in range(levels)]
-    # Keep the previous budget for small trees too. Reserve short sprays
-    # for every whorl before spending the balance on the larger lower whorls.
-    budget = min(392, 12 + 8 * levels + 6 * sum(counts))
-    min_fills = 3 if levels <= 24 else 2
+    # One short spray per whorl keeps foliage between the folded boughs.
+    # Extra sprays can occupy a free bough without overlapping a second spray.
+    # Preserve the whorl stations, the core and the leader at every height.
+    budget = 270
+    min_fills = 1
     foliage_budget = budget - 8 - 4 - 6 - 2 * min_fills * levels  # stem, leader, core, reserved sprays
     while 4 * sum(counts) > foliage_budget:
         i = max(range(levels), key=lambda j: (counts[j] - 0.45 * j / levels))
@@ -1750,7 +1751,7 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
         height = skirt + pitch * level
         rotation = yaw + 2.40 * level + 0.32 * hfloat(key, "whorl", level)
         reach = radius * (1 - 0.89 * f) ** 1.06
-        fills = min(2 * count, min_fills + round(extra * count / boughs))
+        fills = min(count, min_fills + round(extra * count / boughs))
         extra -= fills - min_fills
         boughs -= count
         for i in range(count):
@@ -1768,12 +1769,11 @@ def _spruce_boughs(kit, p, z, h, radius, yaw, sprite, key):
             roll = hfloat(seed, "roll") - 0.5
             wing = length * 0.25 * (side + roll * up)
             _spruce_twig(kit, uv, root, tip, wing, out + up, 0.64, knee)
-            fill_count = (i + 1) * fills // count - i * fills // count
-            for j in range(fill_count):
-                handed = 1 if (level + i + j) % 2 else -1
-                fork = root + (0.32 - 0.14 * j) * length * out + (0.14 + 0.30 * j) * pitch * up
-                end = tip - (0.19 + 0.28 * j) * length * out + 0.20 * length * handed * side
-                end[2] = max(z + 0.025, end[2] + (0.23 + 0.36 * j) * pitch)
+            if (i + 1) * fills // count > i * fills // count:
+                handed = 1 if (level + i) % 2 else -1
+                fork = root + 0.32 * length * out + 0.14 * pitch * up
+                end = tip - 0.19 * length * out + 0.20 * length * handed * side
+                end[2] = max(z + 0.025, end[2] + 0.23 * pitch)
                 wing = min(0.23 * length, 0.56 * pitch) * (up + 0.44 * handed * side)
                 # On short trees the upper whorls are close to the leader.
                 excess = max(0.0, max(fork[2], end[2]) + wing[2] - (z + 0.99 * h))
