@@ -3442,3 +3442,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b527-s25 — implementacja
 - Walidacja powtórzeń przed dopasowaniem klatek. CLI zapisuje diagnozę konfliktu w JSON, także nad raportem sukcesu. Testy atrybucji 63/63 i kontrola obu kolejności na danych rundy 67.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b527-s25 — weryfikacja i przekazanie
+- PASS offline: atrybucja 63/63, GIS 77/77, perf 111/111, audio 286/286. Obejrzano plansze przed/po i archiwalną parę High clear/overcast. WYNIKI.md i dowody skopiowane do katalogu centralnego. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12, z przejazdem `$run` i plikiem `$output`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/pcperf/pacing_attribution.py $run --json $output`. Powtórzyć na kopiach sondy z oboma konfliktami przez `--sysload $probe`.
