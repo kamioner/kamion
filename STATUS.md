@@ -2993,3 +2993,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0229 i raporty rundy 43 oraz B-349. W `HANDOVER.md`, raportach i eksporterze nie znaleziono wdrożenia B-469. B-349 dotyczy dwóch wpisów aliasu. `ResolveId` i pakowacz wybierają istniejące ID przed aliasem.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b469-s25/proba.py przed`
+
+- Krok 2. Sonda przed poprawką zwróciła kod 0 w 4/4 prób kolizji, w tym dla ID dopisanego w rejestracji etapu. SHA-256 zmieniło się w 3/3 prób zapisu tej kolizji. B-349 dało kod 1 w 3/3 prób.
+- Następny krok: zmienić walidację po rejestracji etapu w `scripts/export-region-catalog.py`, następnie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b469-s25/proba.py po`
