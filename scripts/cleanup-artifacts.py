@@ -22,8 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "artifacts"
 # Suffix order follows build-android.ps1.
 APK_STEM = r"kamion-[0-9]+(?:\.[0-9]+)+-[0-9a-f]+(?:-dirty)?(?:-high)?(?:-regions)?(?:-dev)?"
-APK_ARTIFACT = re.compile(rf"({APK_STEM})(\.apk|(?:\.apk)?\.(?:sha256|content\.json|top\.txt|variants\.txt))")
-HANDOVER_APK = re.compile(rf"(?<![\w-])({APK_STEM})(?:\.apk)?(?![\w./-])")
+APK_SUFFIX = r"\.apk|(?:\.apk)?\.(?:sha256|content\.json|top\.txt|variants\.txt)"
+APK_ARTIFACT = re.compile(rf"({APK_STEM})({APK_SUFFIX})")
+HANDOVER_APK = re.compile(rf"(?<![\w-])({APK_STEM})(?:{APK_SUFFIX})?(?![\w/-]|\.[\w.])")
 KEEP_EXT = {".md", ".txt", ".json", ".csv", ".xml", ".log", ".ps1", ".py"}
 LINKED_IMAGE_EXT = {".png", ".jpg", ".jpeg"}
 KEEP_TOP = {"live", "locks", "owner-feedback", "apk"}

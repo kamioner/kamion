@@ -83,7 +83,12 @@ def test_retention_ranks_only_nonempty_regular_apks(tmp_path, apk_cleanup, newer
     assert "kept apk builds 5;" in result
 
 
-def test_retention_counts_android_variants_and_keeps_handover_build(tmp_path, apk_cleanup):
+@pytest.mark.parametrize("handover_line", [
+    "Test APK: `artifacts/apk/{name}`",
+    "Zachowaj {name}.",
+    "Zachowaj paczkę z metadanymi {name}.sha256.",
+])
+def test_retention_counts_android_variants_and_keeps_handover_build(tmp_path, apk_cleanup, handover_line):
     apk_dir, cleanup = apk_cleanup
     now = time.time()
     variants = ["".join(flags) for flags in product(
@@ -92,7 +97,7 @@ def test_retention_counts_android_variants_and_keeps_handover_build(tmp_path, ap
     builds = [write_build(apk_dir, f"kamion-0.1.0-123456789a{suffix}", now - 60 + i)
               for i, suffix in enumerate(variants)]
     pinned = builds[2]
-    (tmp_path / "HANDOVER.md").write_text(f"Test APK: `artifacts/apk/{pinned[0].name}`", encoding="utf-8")
+    (tmp_path / "HANDOVER.md").write_text(handover_line.format(name=pinned[0].name), encoding="utf-8")
     tracked = builds[4][1]
     subprocess.run(
         ["git", "add", "-f", "--", tracked.relative_to(tmp_path).as_posix()],

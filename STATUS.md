@@ -3370,3 +3370,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wybór pięciu paczek filtruje pełną nazwę, typ zwykłego pliku i rozmiar, a zachowanie dodatków korzysta z pełnego identyfikatora wersji. Regresje i cztery zestawy GIS dały 87 zaliczonych, 1 pominięty z powodu uprawnień Windows.
 - Następny krok. Uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'` w worktree, sprawdzić perf i przygotować plansze z prób.
+
+- Krok 4. Recenzja wychwyciła nazwę APK zakończoną kropką w HANDOVER. Dodano obsługę i regresje dla ścieżki w backtickach, zdania i wskazania sumy SHA-256. Retencja 12 zaliczonych, 1 pominięty. Perf 111 zaliczonych.
+- Następny krok. Sprawdzić `Get-Content artifacts/codex-b518-s25/audio.log -Tail 15` i opublikować WYNIKI.md z planszami przed i po.
