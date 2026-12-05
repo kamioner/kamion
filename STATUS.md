@@ -2986,3 +2986,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Cztery bramki budżetowe i regresje katalogu oraz postbuildu: 194/194. Obejrzano obie plansze z archiwalnym High clear/overcast. Filtr pakowania z aktualną listą scen odrzuca pozostawiony skrót B-470.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r43-s25/WYNIKI.md` po zapisaniu raportu, a następnie kopiowanie dowodów do katalogu centralnego.
+
+- WYNIKI.md zawiera B-469 i B-470, ich kolejność, warunki odbioru oraz dowody przed/po. Raport i dowody są w obu katalogach z potwierdzonymi sumami SHA-256. Unity, player, import i generatory świata: 0. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r43-s25/WYNIKI.md'` i sprawdzenie dostępności ID przed osobnym zleceniem B-469 i B-470.
