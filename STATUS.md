@@ -3415,3 +3415,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Audyt kodu, HANDOVER i raportu rundy 65 potwierdził otwarte B-523. Sonda bazowa odtworzyła dwa zapisy pod tą samą nazwą, 1 → 1 plik i zmianę SHA-256.
 - Następny krok: rozszerzyć obsługę montażu w scripts/map-audit-sheets.py, następnie uruchomić `wgpy.cmd -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 2. Montaż przyjmuje --output-dir. Wyłączny zapis JPEG zachowuje istniejący cel i zwraca 1 przy kolizji. Testy celowane 19/19, w tym zapis i kolizja z tagiem i bez.
+- Następny krok: uruchomić `wgpy.cmd -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/scripts/test_map_audit_cameras.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie perf i audio.
