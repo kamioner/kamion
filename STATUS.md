@@ -3489,3 +3489,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, ADR 0150 i 0358, §5 BUILD-12 i dowody delta2. Baza to 74/81. W trzech relacjach przypięty PBF nie zawiera całej roli from/to, więc brakuje także ID członu.
 - Następny krok po wdrożeniu reguł: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/worldgen/navgraph/tests/test_turn_restrictions.py`.
+
+- Krok 2. Dodano weryfikację SHA i relacji w przypiętym PBF, klasyfikację braków i ADR 0360. Testy ścisłego trybu i preflight 40/40.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B tools/worldgen/navgraph/build_route_graph.py --all --strict-restrictions --pbf Data/raw/osm/podlaskie-261108.osm.pbf --out-dir artifacts/codex-build12-krtg-s25/krtg`.

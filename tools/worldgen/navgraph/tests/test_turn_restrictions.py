@@ -31,6 +31,79 @@ def _sample_graph():
     return {"nodes": nodes, "edges": edges}
 
 
+@pytest.mark.parametrize("kind,condition,source,target,extra_way,expected", [
+    ("only_right_turn", "", 99, 11, "aisle", "excluded parking aisles"),
+    ("no_left_turn", "", 10, 99, "aisle", "excluded parking aisles"),
+    ("only_right_turn", "", 10, 99, "aisle", None),
+    ("", "no_left_turn @ (Mo)", 10, 11, "", "conditional-only"),
+    ("no_left_turn", "no_left_turn @ (Mo)", 10, 99, "ordinary", None),
+    ("", "no_left_turn @ (Mo)", 10, 99, "ordinary", None),
+    ("no_left_turn", "", 10, None, "", "missing PBF members"),
+    ("no_left_turn", "", 10, 99, "", "missing PBF members"),
+    ("no_left_turn", "", None, 11, "", "missing PBF members"),
+    ("only_right_turn", "", 10, None, "", None),
+    ("no_left_turn", "", 10, 99, "ordinary", None),
+])
+def test_strict_pbf_evidence(tmp_path, monkeypatch, capsys, kind, condition, source, target, extra_way, expected):
+    pbf = tmp_path / "source.osm"
+    tags = {"type": "restriction"}
+    if kind:
+        tags["restriction"] = kind
+    if condition:
+        tags["restriction:conditional"] = condition
+    members = [("n", 2, "via")]
+    members += [("w", w, role) for w, role in [(source, "from"), (target, "to")] if w is not None]
+    member_types = {"w": "way", "n": "node"}
+    member_xml = "".join(f'<member type="{member_types[t]}" ref="{w}" role="{role}"/>' for t, w, role in members)
+    tag_xml = "".join(f'<tag k="{k}" v="{v}"/>' for k, v in tags.items())
+    ways = '<way id="10"/><way id="11"/>'
+    if extra_way == "aisle":
+        ways += '<way id="99"><tag k="highway" v="service"/><tag k="service" v="parking_aisle"/></way>'
+    elif extra_way == "ordinary":
+        ways += '<way id="99"><tag k="highway" v="residential"/></way>'
+    pbf.write_text(f'<osm version="0.6">{ways}<relation id="42">{member_xml}{tag_xml}</relation></osm>',
+                   encoding="utf-8")
+    region = tmp_path / "Data" / "Regions" / "test"
+    region.mkdir(parents=True)
+    graph = _sample_graph()
+    (region / "roads.graph.json").write_text(json.dumps(graph), encoding="utf-8")
+    row = brg.parse_osm_restriction_relation(42, tags, members)
+    doc = brg.build_restrictions_doc(pbf.name, brg._file_sha256(str(pbf)), [row])
+    restrictions = region / "turn_restrictions.json"
+    restrictions.write_text(json.dumps(doc), encoding="utf-8")
+    monkeypatch.setattr(brg, "REPO", str(tmp_path))
+    monkeypatch.setattr(brg, "load_graph", lambda _: graph)
+    monkeypatch.setattr(brg, "read_origin", lambda _: (0, 0))
+    monkeypatch.setattr(brg, "load_closed_edges", lambda *_: set())
+    out = tmp_path / "out"
+    args = ["--region", "test", "--strict-restrictions", "--no-carriageway-axis", "--out-dir", str(out)]
+    asset = out / "test_route.bytes"
+
+    assert brg.main(args) == 1
+    assert "local=[42]" in capsys.readouterr().out
+    assert brg.main([*args, "--pbf", str(pbf)]) == (0 if expected else 1)
+    log = capsys.readouterr().out
+    if expected:
+        assert any(expected in line and "42" in line for line in log.splitlines())
+        assert "local=[]" in log
+        assert asset.read_bytes() == brg.serialize(brg.build(graph, (0, 0), []))
+        asset.unlink()
+        # An edited tile row must not inherit evidence from an unchanged PBF relation with the same ID.
+        row["restriction_conditional"] = "no_left_turn @ (Tu)"
+        restrictions.write_text(json.dumps(doc), encoding="utf-8")
+        assert brg.main([*args, "--pbf", str(pbf)]) == 1
+        assert "local=[42]" in capsys.readouterr().out
+    else:
+        assert "local=[42]" in log
+    assert not asset.exists()
+
+    doc["source_sha256"] = "0" * 64
+    restrictions.write_text(json.dumps(doc), encoding="utf-8")
+    assert brg.main([*args, "--pbf", str(pbf)]) == 1
+    assert "source_sha256 does not match" in capsys.readouterr().out
+    assert not asset.exists()
+
+
 def test_parse_osm_restriction_standard_and_hgv():
     std = brg.parse_osm_restriction_relation(
         100, {"type": "restriction", "restriction": "no_left_turn"},
