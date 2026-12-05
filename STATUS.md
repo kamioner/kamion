@@ -3144,3 +3144,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy narzędzi 216/216, bramki budżetowe GIS 77/77. Obejrzano cztery PNG: próby przed i po oraz archiwalną parę High clear i overcast. W katalogu centralnym zweryfikowano SHA-256 59 plików, 37 celów odnośników i trzy odrębne pliki zleceń. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r51-s25/WYNIKI.md' -Encoding UTF8`, potwierdzić B-489–B-491 i zlecić trzy wiersze osobno.
+
+## codex-b489-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty i kod na bazie 548385004. B-489 jest zgłoszone w rundzie 51. Preflight sprawdza trasę i chunk_0_0.glb, a importer ładuje Low każdego chunka z world_manifest.json przed wypiekiem kolizji.
+- Następny krok: `rg -n 'reimport_errors|check_glb_header' scripts/build12-scope.py`; dodać sprawdzanie GLB Low z manifestu i regresje offline.
+
+- Krok 2. Preflight odczytuje manifest kafla i sprawdza metadane GLB Low dla wszystkich chunków. Nazwa pliku pochodzi z manifestu zgodnie z konwencją importera Windows. Dodano regresje dla uszkodzonych wejść i zachowano komunikaty trasy oraz High.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda przed/po na pięciu identycznych zestawach wykazała 0 → 0 dla kompletnego wejścia i 0 → 1 dla czterech usterek. Obejrzano plansze próby i archiwalną parę High. Poprawiono fixture pytest, który tworzył ten sam katalog dla kilku plików.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Preflight i kontrole scen 144/144, cztery bramki budżetowe GIS 77/77, perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy. Zweryfikowano SHA-256 54 opublikowanych plików i istnienie 15 celów odnośników w raporcie. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b489-s25/WYNIKI.md' -Encoding UTF8`; zintegrować gałąź i uruchomić preflight na opublikowanym etapie przed planowym importem.
