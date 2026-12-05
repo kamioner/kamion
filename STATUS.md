@@ -3002,3 +3002,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. PASS offline. Pytest 129/129 w 65,37 s z czterema bramkami GIS. Rzeczywisty katalog 81 regionów i 1 alias, `--check` 0 i zgodne SHA-256. Obejrzano oba PNG i sprawdzono kopię raportu oraz dowodów w katalogu centralnym. Unity i player #12 UNVERIFIED, kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12 z worktree integracyjnego: `git merge --no-ff codex-b469-s25`. Kontrole Unity i playera opisano w `artifacts/codex-b469-s25/WYNIKI.md`.
+
+## codex-b473-s25 · B-473
+
+- Baza bcf99a200. Sprawdzono instrukcje, ADR 0271 i uzupełnienie 0276, HANDOVER, raport rundy 44 i raport B-465. Wdrożenie B-473 nie występuje w kodzie ani w raportach.
+- Sonda przed zmianą: pusty EXE z dwiema zgodnymi deklaracjami SHA-256 przechodzi w obu trybach z kodem 0. Świeże pakowanie daje 3 pliki, ponowienie zachowuje 0/3 sum. Pusta DLL daje 2 w obu trybach.
+- Następny krok: dodać kontrolę rozmiaru do planowania EXE i wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b473-s25/proba.py po`.
