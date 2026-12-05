@@ -336,3 +336,107 @@ def test_fit_without_contention_and_coefficient_impact(tmp_path):
         assert fit["frame_ms"][key] == pytest.approx(expected)
         assert fit["coefficient_delta"][key] == pytest.approx(expected - baseline["frame_ms"][key])
     assert abs(fit["coefficient_delta"]["c_per_kdraws"]) > 1
+
+
+IDENTITY_A = {"exeSha256": "a" * 64, "contentHash": "b" * 12, "buildGitSha": "c" * 10}
+IDENTITY_B = {"exeSha256": "d" * 64, "contentHash": "e" * 12, "buildGitSha": "f" * 10}
+
+
+def identity_series(root, changes, *, last_delay=0, unknown=None):
+    for point, tris, draws in [("a", 1, 1), ("b", 3, 1), ("c", 1, 2), ("d", 3, 2)]:
+        frame = 2 + 3 * tris + 4 * draws + (last_delay if point == "d" else 0)
+        make_report(root, point, tris=tris, draws=draws, frame=frame)
+        folder = root / "runs" / f"{point}__unc-High"
+        identity = {} if point == unknown else dict(IDENTITY_A)
+        if point == "d":
+            identity.update(changes)
+        meta = dict(timestamp="20261117-062000", **identity)
+        (folder / "pc-metrics-meta.json").write_text(json.dumps(meta), encoding="utf-8")
+        (folder / "frames.csv").write_text(f"frame_ms\n{frame}\n", encoding="utf-8")
+        report_path = folder / "pc-report.json"
+        report = json.loads(report_path.read_bytes())
+        report["inputs_sha256"] = report_input_hashes(folder)
+        report_path.write_text(json.dumps(report), encoding="utf-8")
+        if point == "d":
+            current = dict(report, verdict="PASS")
+            (folder / "pc-report-current.json").write_text(json.dumps(current), encoding="utf-8")
+
+
+@pytest.mark.parametrize(("changes", "delay", "unknown"), [
+    ({}, 0, None),
+    (IDENTITY_B, 0, None),
+    (IDENTITY_B, 12, None),
+    *[({field: value}, 0, None) for field, value in IDENTITY_B.items()],
+    (IDENTITY_B, 12, "c"),
+    ({**IDENTITY_B, "contentHash": None, "buildGitSha": None}, 0, "c"),
+])
+def test_sweep_cli_player_identity(tmp_path, changes, delay, unknown):
+    identity_series(tmp_path, changes, last_delay=delay, unknown=unknown)
+    analyzer = Path(__file__).resolve().parents[1] / "sweep" / "analyze.py"
+    result = subprocess.run([sys.executable, "-X", "utf8", "-B", str(analyzer), str(tmp_path)],
+                            capture_output=True, encoding="utf-8", check=False)
+
+    assert result.returncode == (2 if changes else 0), result.stdout
+    with (tmp_path / "summary.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert [row["point"] for row in rows] == ["a", "b", "c", "d"]
+    assert rows[-1]["verdict"] == "PASS"
+    assert float(rows[-1]["frame_p50"]) == 19 + delay
+    for field in IDENTITY_A:
+        assert rows[-1][field] == (changes.get(field, IDENTITY_A[field]) or "UNVERIFIED")
+        if unknown:
+            assert rows[2][field] == "UNVERIFIED"
+    high = read_fit(tmp_path)["High"]
+    assert high["candidates"] == 4
+    if changes:
+        fields = ", ".join(field for field in IDENTITY_A if changes.get(field))
+        assert f"Conflicting fields: {fields}\n" in result.stdout
+        assert "a__unc-High" in result.stdout and "d__unc-High" in result.stdout
+        assert "Player identity group 2" in result.stdout
+        assert (high["status"], high["reason"], high["n"]) == ("not_fitted", "mixed_player_identity", 0)
+        assert all(high[field] is None for field in ("frame_ms", "frame_vs_tris_only", "frame_vs_draws_only"))
+        if unknown:
+            assert "UNVERIFIED runs: c__unc-High" in result.stdout
+    else:
+        assert high["identity_status"] == "CONSISTENT"
+        assert (high["n"], high["rank"]) == (4, 3)
+        assert [high["frame_ms"][key] for key in ("a", "b_per_Mtris", "c_per_kdraws")] == pytest.approx([2, 3, 4])
+
+
+@pytest.mark.parametrize("changes", [{}, IDENTITY_B])
+def test_sweep_player_identity_with_contention(tmp_path, capsys, changes):
+    identity_series(tmp_path, changes, last_delay=12)
+    for i, point in enumerate("abcd"):
+        folder = tmp_path / "runs" / f"{point}__unc-High"
+        run = dict(recording=dict(windowStartUtc=f"2026-11-17T01:0{i}:00Z", windowElapsed_s=50),
+                   options=dict(warmupSeconds=5))
+        (folder / "run.json").write_text(json.dumps(run), encoding="utf-8")
+        for path in folder.glob("pc-report*.json"):
+            report = json.loads(path.read_bytes())
+            report["inputs_sha256"] = report_input_hashes(folder)
+            path.write_text(json.dumps(report), encoding="utf-8")
+    bounds = [datetime.fromisoformat(value) for value in ("2026-11-17T01:03:20Z", "2026-11-17T01:04:00Z")]
+
+    assert main(tmp_path, [(*bounds, "build")]) == (2 if changes else 0)
+    assert not capsys.readouterr().err
+    high = read_fit(tmp_path)["High"]
+    baseline = high["without_contention_filter"]
+    assert high["excluded_by_reason"]["contended"] == 1
+    if changes:
+        assert high["reason"] == baseline["reason"] == "mixed_player_identity"
+        assert (high["n"], baseline["n"]) == (0, 0)
+        assert high["coefficient_delta"] is None
+    else:
+        assert (high["n"], baseline["n"]) == (3, 4)
+        assert high["frame_ms"]["a"] == pytest.approx(2)
+        assert baseline["frame_ms"]["a"] == pytest.approx(-10)
+
+
+def test_sweep_player_identity_legacy_descriptive_fit(tmp_path, capsys):
+    populate(tmp_path)
+
+    assert main(tmp_path) == 0
+    assert "Player identity: UNVERIFIED" in capsys.readouterr().out
+    low = read_fit(tmp_path)["Low"]
+    assert low["identity_status"] == "UNVERIFIED"
+    assert (low["status"], low["n"], low["rank"]) == ("fitted", 5, 3)

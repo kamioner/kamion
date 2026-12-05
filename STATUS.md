@@ -3489,3 +3489,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0266, 0276 i 0291, kontrakt D83, HANDOVER i raporty. Agregator nie porównuje jeszcze tożsamości playerów. Runda 71 zmierzyła 4/4 punkty i kod 0 w obu mieszanych próbach.
 - Następny krok po dodaniu prób regresji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_sweep_analyze.py -k identity`.
+
+- Krok 2. Próby regresji na bazie dały 10 spodziewanych niepowodzeń i 1 zaliczoną próbę kontrolną filtra obciążenia. Raport przed zmianą zapisano w pytest-przed.log.
+- Następny krok po wdrożeniu kontroli tożsamości: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_sweep_analyze.py tools/pcperf/tests/test_sweep_contention.py`.
