@@ -2963,3 +2963,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Preflight uwzględnia wyłącznie niepuste pliki scen. Próby po poprawce dały kody 1 dla czterech scen 0 B, z pełną ścieżką. Komplet i błąd samego logu zachowały kody. Testy preflight oraz plansz etapów 1 i 2: 64/64.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist`.
+
+- Obejrzano obie plansze PNG z archiwalną parą High clear i overcast. Testy: GIS i dist 377/377, perf 111/111, audio 280/280 z 1 ostrzeżeniem SciPy. Raport i dowody skopiowano do centralnego katalogu z kontrolą SHA-256. Unity, import i generatory: 0. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b463-s25/WYNIKI.md'` i odbiór etapu w trybie scenes oraz wizualnym według raportu.
