@@ -2943,3 +2943,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b462-s25 · rozpoznanie
 - Baza 235aafe8d. Sprawdzono HANDOVER, raport rundy 39, B-456 oraz kod Gate 3. Zgłoszenie jest otwarte: brak mapy nadal daje SKIP i znika z raportu albedo.
 - Następny krok: `rg -n 'check_albedo|albedo_histogram' scripts/gate3_evidence.py` i dodanie diagnostyki wejścia oraz prób CLI.
+
+## codex-b462-s25 · implementacja
+- Wymagana mapa nieobecna lub nieczytelna obniża werdykt albedo i trafia z diagnozą do JSON i Markdown. Dodano 7 prób CLI obejmujących pomiar, wejścia i zwolnienia.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

@@ -7,7 +7,8 @@ Inputs (all produced by scripts/gate3-evidence.ps1):
   <phone-dir>/**                  phone screencaps (default artifacts/gate3/final/), matched by camera id in the file name
   Data/Regions/<region>/gate3_cameras.json, gate3_reference_map.json
 Outputs in <out>: gate3-evidence.json, gate3-evidence.md, sheets/<camera>.png, albedo_histogram.png
-Missing or unreadable audit input fails the report. Render diagnostics and sheets are still generated.
+Missing or unreadable audit input, including a required albedo map, fails the report.
+Render diagnostics and sheets are still generated.
 
 Every threshold below is a WORKING_VALUE (docs/06 asks for a texel-density ADR; there is none yet): they are written here
 so a change is a visible diff.  Verdicts are tooling output; the owner decides the gate.
@@ -168,6 +169,7 @@ def srgb_luma(rgb: np.ndarray) -> np.ndarray:
 def check_albedo(audit: dict, repo: Path, out: Path) -> dict:
     mats = audit["materials"]
     rows, glob_hist, glob_w = [], np.zeros(256), 0.0
+    texture_errors = []
     def enc(x):
         return np.where(x <= 0.0031308, x * 12.92, 1.055 * np.power(np.maximum(x, 1e-9), 1 / 2.4) - 0.055) * 255
     for m in mats:
@@ -182,14 +184,20 @@ def check_albedo(audit: dict, repo: Path, out: Path) -> dict:
                          "p1": round(float(lum.min()), 1), "p99": round(float(lum.max()), 1), "outside_frac": 0.0, "status": "PASS" if ok else "FAIL"})
             continue
         weight = max(float(m["area_m2"]), 1.0)
+        exempt = bool(ALBEDO_EXEMPT.search(m["name"]))
         if m["base_map"]:
             p = repo / "game" / m["base_map"]
-            if not p.exists():
-                rows.append({"name": m["name"], "status": "SKIP", "why": f"texture file missing {m['base_map']}"})
+            try:
+                with Image.open(p) as im:
+                    im.thumbnail((512, 512))
+                    a = np.asarray(im.convert("RGBA"), dtype=np.float64)
+            except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+                if exempt:
+                    rows.append({"name": m["name"], "status": "EXEMPT"})
+                else:
+                    reason = "missing" if isinstance(exc, FileNotFoundError) else "unreadable"
+                    texture_errors.append({"name": m["name"], "path": m["base_map"], "reason": reason})
                 continue
-            im = Image.open(p)
-            im.thumbnail((512, 512))
-            a = np.asarray(im.convert("RGBA"), dtype=np.float64)
             keep = a[..., 3] >= 128                      # cutout / decal texels only
             rgb = a[..., :3][keep] * (base / 255.0)
             if rgb.size == 0:
@@ -202,7 +210,7 @@ def check_albedo(audit: dict, repo: Path, out: Path) -> dict:
         mean = float(luma.mean())
         p1, p99 = float(np.percentile(luma, 1)), float(np.percentile(luma, 99))
         status = "PASS"
-        if ALBEDO_EXEMPT.search(m["name"]):
+        if exempt:
             status = "EXEMPT"
         elif mean < ALBEDO_LO or mean > ALBEDO_HI or outside > ALBEDO_FAIL_FRAC:
             status = "FAIL"
@@ -216,8 +224,9 @@ def check_albedo(audit: dict, repo: Path, out: Path) -> dict:
     draw_histogram(glob_hist / max(glob_w, 1e-9), out / "albedo_histogram.png")
     fails = [r for r in rows if r["status"] == "FAIL"]
     warns = [r for r in rows if r["status"] == "WARN"]
-    return {"verdict": "FAIL" if fails else "PASS", "exempt": [r["name"] for r in rows if r["status"] == "EXEMPT"],
+    return {"verdict": "FAIL" if fails or texture_errors else "PASS", "exempt": [r["name"] for r in rows if r["status"] == "EXEMPT"],
             "exempt_rule": ALBEDO_EXEMPT.pattern,
+            "texture_errors": texture_errors,
             "rule": f"material albedo (texel x base colour, sRGB luma) mean inside [{ALBEDO_LO},{ALBEDO_HI}] and <= {ALBEDO_FAIL_FRAC:.0%} of texels outside it (WARN above {ALBEDO_WARN_FRAC:.0%}); alpha < 0.5 texels ignored",
             "materials_checked": len([r for r in rows if r["status"] not in ("SKIP", "EXEMPT")]), "fail": len(fails), "warn": len(warns),
             "failing": sorted(fails, key=lambda r: -r["outside_frac"])[:25], "warning": sorted(warns, key=lambda r: -r["outside_frac"])[:15],
@@ -635,7 +644,11 @@ def write_md(res: dict, out: Path):
             L += [f"- `{c['path']}`: **{c['status']}** ({c['detail']}).",
                   "- Geometry and material checks were not run.", ""]
         elif k == "albedo_histogram":
-            L += [f"{c['materials_checked']} materials, {c['fail']} FAIL, {c['warn']} WARN, {len(c['exempt'])} exempt (`{c['exempt_rule']}`). Histogram: `{c['histogram_png']}`.", ""]
+            L += [f"{c['materials_checked']} materials measured, {c['fail']} outside the limit, {c['warn']} WARN, "
+                  f"{len(c['texture_errors'])} required maps unavailable, {len(c['exempt'])} exempt (`{c['exempt_rule']}`). "
+                  f"Histogram: `{c['histogram_png']}`.", ""]
+            for r in c["texture_errors"]:
+                L.append(f"- FAIL {r['name']}: {r['reason']} albedo texture `{r['path']}`")
             for r in c["failing"][:12]:
                 L.append(f"- FAIL {r['name']}: mean {r['mean_srgb']}, p1 {r['p1']}, p99 {r['p99']}, {r['outside_frac']:.1%} outside")
         elif k == "texel_density":
