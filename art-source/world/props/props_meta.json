@@ -12,85 +12,85 @@
    4.59,
    1.56
   ],
+  "E-2_18543": [
+   1.847,
+   0.534
+  ],
+  "E-2_19380": [
+   2.503,
+   0.534
+  ],
+  "E-2_20334": [
+   2.497,
+   0.534
+  ],
+  "E-2_20998": [
+   1.841,
+   0.534
+  ],
   "E-2_41037": [
    1.744,
    0.316
   ],
-  "E-2_57737": [
-   2.144,
+  "E-2_62989": [
+   1.678,
    0.534
   ],
-  "E-2_60520": [
-   1.45,
-   0.534
-  ],
-  "E-2_65161": [
-   2.188,
+  "E-2_73869": [
+   1.803,
    0.534
   ],
   "E-2_76988": [
    1.587,
    0.534
   ],
-  "E-2_80201": [
-   1.825,
+  "E-2a_17154": [
+   1.803,
    0.534
   ],
-  "E-2_90339": [
-   1.169,
+  "E-2a_22592": [
+   1.841,
    0.534
   ],
   "E-2a_32638": [
    1.509,
    0.316
   ],
+  "E-2a_34462": [
+   2.497,
+   0.534
+  ],
   "E-2a_41037": [
    1.744,
    0.316
   ],
-  "E-2a_57737": [
-   2.144,
-   0.534
-  ],
-  "E-2a_60520": [
-   1.45,
-   0.534
-  ],
   "E-2a_71003": [
    2.125,
-   0.534
-  ],
-  "E-2a_80201": [
-   1.825,
-   0.534
-  ],
-  "E-2a_90339": [
-   1.169,
    0.534
   ],
   "G302fbfd35": [
    0.957,
    0.779
   ],
-  "G3044f8e65": [
+  "G32a0d613a": [
    0.657,
-   0.6
+   0.7
+  ],
+  "G33b34155b": [
+   1.057,
+   0.25
   ],
   "G33c600842": [
    1.057,
    0.25
   ],
   "G3518e7fb6": [
-   0.807,
-   1.35
+   0.657,
+   1.2
   ],
   "G35e7b81b7": [
    0.527,
    0.6
-  ],
-  "G36d823cb6": [
-   1.057,
-   0.25
   ],
   "G390e84fe0": [
    0.657,
@@ -104,25 +104,29 @@
    0.957,
    1.229
   ],
+  "G3ca672044": [
+   0.957,
+   0.55
+  ],
   "G3d0460cfb": [
    0.857,
    0.8
+  ],
+  "G3d21d5bcb": [
+   0.777,
+   1.314
   ],
   "G3d34c990e": [
    0.657,
    0.6
   ],
-  "G3d380d5d4": [
-   0.957,
-   1.379
+  "G3d38454a7": [
+   0.657,
+   1.2
   ],
   "G3d9d7190e": [
    0.852,
    0.6
-  ],
-  "G3ee8d02e9": [
-   0.957,
-   0.55
   ],
   "OB_1600630d": [
    3.6,
@@ -131,10 +135,6 @@
   "OB_287c4a39": [
    3.75,
    0.819
-  ],
-  "OB_370408b8": [
-   4.6,
-   1.85
   ],
   "OB_38f28ad5": [
    3.8,
@@ -159,6 +159,10 @@
   "OB_ae590feb": [
    3.3,
    1.8
+  ],
+  "OB_beb0c294": [
+   4.1,
+   2.2
   ],
   "OB_df66f90d": [
    5.0,
@@ -223,6 +227,13 @@
    "tris_lod0": 168,
    "tris_lod1": 72
   },
+  "bike_rack": {
+   "materials": [
+    "steel_galv"
+   ],
+   "tris_lod0": 192,
+   "tris_lod1": 64
+  },
   "bin_1100_blue": {
    "materials": [
     "bin_plastic_blue",
@@ -286,6 +297,42 @@
    "tris_lod0": 28,
    "tris_lod1": 4
   },
+  "board_E-2_18543": {
+   "materials": [
+    "plate_back",
+    "sign_E-2_18543",
+    "steel_galv"
+   ],
+   "tris_lod0": 28,
+   "tris_lod1": 4
+  },
+  "board_E-2_19380": {
+   "materials": [
+    "plate_back",
+    "sign_E-2_19380",
+    "steel_galv"
+   ],
+   "tris_lod0": 28,
+   "tris_lod1": 4
+  },
+  "board_E-2_20334": {
+   "materials": [
+    "plate_back",
+    "sign_E-2_20334",
+    "steel_galv"
+   ],
+   "tris_lod0": 28,
+   "tris_lod1": 4
+  },
+  "board_E-2_20998": {
+   "materials": [
+    "plate_back",
+    "sign_E-2_20998",
+    "steel_galv"
+   ],
+   "tris_lod0": 28,
+   "tris_lod1": 4
+  },
   "board_E-2_41037": {
    "materials": [
     "plate_back",
@@ -295,28 +342,19 @@
    "tris_lod0": 28,
    "tris_lod1": 4
   },
-  "board_E-2_57737": {
+  "board_E-2_62989": {
    "materials": [
     "plate_back",
-    "sign_E-2_57737",
+    "sign_E-2_62989",
     "steel_galv"
    ],
    "tris_lod0": 28,
    "tris_lod1": 4
   },
-  "board_E-2_60520": {
+  "board_E-2_73869": {
    "materials": [
     "plate_back",
-    "sign_E-2_60520",
-    "steel_galv"
-   ],
-   "tris_lod0": 28,
-   "tris_lod1": 4
-  },
-  "board_E-2_65161": {
-   "materials": [
-    "plate_back",
-    "sign_E-2_65161",
+    "sign_E-2_73869",
     "steel_galv"
    ],
    "tris_lod0": 28,
@@ -331,19 +369,19 @@
    "tris_lod0": 28,
    "tris_lod1": 4
   },
-  "board_E-2_80201": {
+  "board_E-2a_17154": {
    "materials": [
     "plate_back",
-    "sign_E-2_80201",
+    "sign_E-2a_17154",
     "steel_galv"
    ],
    "tris_lod0": 28,
    "tris_lod1": 4
   },
-  "board_E-2_90339": {
+  "board_E-2a_22592": {
    "materials": [
     "plate_back",
-    "sign_E-2_90339",
+    "sign_E-2a_22592",
     "steel_galv"
    ],
    "tris_lod0": 28,
@@ -358,28 +396,19 @@
    "tris_lod0": 28,
    "tris_lod1": 4
   },
+  "board_E-2a_34462": {
+   "materials": [
+    "plate_back",
+    "sign_E-2a_34462",
+    "steel_galv"
+   ],
+   "tris_lod0": 28,
+   "tris_lod1": 4
+  },
   "board_E-2a_41037": {
    "materials": [
     "plate_back",
     "sign_E-2a_41037",
-    "steel_galv"
-   ],
-   "tris_lod0": 28,
-   "tris_lod1": 4
-  },
-  "board_E-2a_57737": {
-   "materials": [
-    "plate_back",
-    "sign_E-2a_57737",
-    "steel_galv"
-   ],
-   "tris_lod0": 28,
-   "tris_lod1": 4
-  },
-  "board_E-2a_60520": {
-   "materials": [
-    "plate_back",
-    "sign_E-2a_60520",
     "steel_galv"
    ],
    "tris_lod0": 28,
@@ -394,24 +423,6 @@
    "tris_lod0": 28,
    "tris_lod1": 4
   },
-  "board_E-2a_80201": {
-   "materials": [
-    "plate_back",
-    "sign_E-2a_80201",
-    "steel_galv"
-   ],
-   "tris_lod0": 28,
-   "tris_lod1": 4
-  },
-  "board_E-2a_90339": {
-   "materials": [
-    "plate_back",
-    "sign_E-2a_90339",
-    "steel_galv"
-   ],
-   "tris_lod0": 28,
-   "tris_lod1": 4
-  },
   "board_G302fbfd35": {
    "materials": [
     "plate_back",
@@ -421,10 +432,19 @@
    "tris_lod0": 28,
    "tris_lod1": 4
   },
-  "board_G3044f8e65": {
+  "board_G32a0d613a": {
    "materials": [
     "plate_back",
-    "sign_G3044f8e65",
+    "sign_G32a0d613a",
+    "steel_galv"
+   ],
+   "tris_lod0": 28,
+   "tris_lod1": 4
+  },
+  "board_G33b34155b": {
+   "materials": [
+    "plate_back",
+    "sign_G33b34155b",
     "steel_galv"
    ],
    "tris_lod0": 28,
@@ -457,15 +477,6 @@
    "tris_lod0": 28,
    "tris_lod1": 4
   },
-  "board_G36d823cb6": {
-   "materials": [
-    "plate_back",
-    "sign_G36d823cb6",
-    "steel_galv"
-   ],
-   "tris_lod0": 28,
-   "tris_lod1": 4
-  },
   "board_G390e84fe0": {
    "materials": [
     "plate_back",
@@ -493,10 +504,28 @@
    "tris_lod0": 28,
    "tris_lod1": 4
   },
+  "board_G3ca672044": {
+   "materials": [
+    "plate_back",
+    "sign_G3ca672044",
+    "steel_galv"
+   ],
+   "tris_lod0": 28,
+   "tris_lod1": 4
+  },
   "board_G3d0460cfb": {
    "materials": [
     "plate_back",
     "sign_G3d0460cfb",
+    "steel_galv"
+   ],
+   "tris_lod0": 28,
+   "tris_lod1": 4
+  },
+  "board_G3d21d5bcb": {
+   "materials": [
+    "plate_back",
+    "sign_G3d21d5bcb",
     "steel_galv"
    ],
    "tris_lod0": 28,
@@ -511,10 +540,10 @@
    "tris_lod0": 28,
    "tris_lod1": 4
   },
-  "board_G3d380d5d4": {
+  "board_G3d38454a7": {
    "materials": [
     "plate_back",
-    "sign_G3d380d5d4",
+    "sign_G3d38454a7",
     "steel_galv"
    ],
    "tris_lod0": 28,
@@ -524,15 +553,6 @@
    "materials": [
     "plate_back",
     "sign_G3d9d7190e",
-    "steel_galv"
-   ],
-   "tris_lod0": 28,
-   "tris_lod1": 4
-  },
-  "board_G3ee8d02e9": {
-   "materials": [
-    "plate_back",
-    "sign_G3ee8d02e9",
     "steel_galv"
    ],
    "tris_lod0": 28,
@@ -548,13 +568,6 @@
   "board_OB_287c4a39": {
    "materials": [
     "sign_OB_287c4a39"
-   ],
-   "tris_lod0": 28,
-   "tris_lod1": 4
-  },
-  "board_OB_370408b8": {
-   "materials": [
-    "sign_OB_370408b8"
    ],
    "tris_lod0": 28,
    "tris_lod1": 4
@@ -597,6 +610,13 @@
   "board_OB_ae590feb": {
    "materials": [
     "sign_OB_ae590feb"
+   ],
+   "tris_lod0": 28,
+   "tris_lod1": 4
+  },
+  "board_OB_beb0c294": {
+   "materials": [
+    "sign_OB_beb0c294"
    ],
    "tris_lod0": 28,
    "tris_lod1": 4
@@ -747,7 +767,7 @@
    ],
    "tris_lod0": 4094,
    "tris_lod1": 834,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_estate_blue": {
    "materials": [
@@ -775,7 +795,7 @@
    ],
    "tris_lod0": 4094,
    "tris_lod1": 834,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_estate_grey": {
    "materials": [
@@ -802,7 +822,7 @@
    ],
    "tris_lod0": 4014,
    "tris_lod1": 834,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_estate_red": {
    "materials": [
@@ -830,7 +850,7 @@
    ],
    "tris_lod0": 4094,
    "tris_lod1": 834,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_estate_silver": {
    "materials": [
@@ -858,7 +878,7 @@
    ],
    "tris_lod0": 4046,
    "tris_lod1": 842,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_estate_white": {
    "materials": [
@@ -887,7 +907,7 @@
    ],
    "tris_lod0": 4170,
    "tris_lod1": 830,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_hatch_black": {
    "materials": [
@@ -915,7 +935,7 @@
    ],
    "tris_lod0": 4016,
    "tris_lod1": 820,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_hatch_blue": {
    "materials": [
@@ -942,7 +962,7 @@
    ],
    "tris_lod0": 3936,
    "tris_lod1": 820,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_hatch_grey": {
    "materials": [
@@ -969,7 +989,7 @@
    ],
    "tris_lod0": 3936,
    "tris_lod1": 820,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_hatch_red": {
    "materials": [
@@ -997,7 +1017,7 @@
    ],
    "tris_lod0": 4016,
    "tris_lod1": 820,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_hatch_silver": {
    "materials": [
@@ -1024,7 +1044,7 @@
    ],
    "tris_lod0": 3936,
    "tris_lod1": 820,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_hatch_white": {
    "materials": [
@@ -1053,7 +1073,7 @@
    ],
    "tris_lod0": 4092,
    "tris_lod1": 816,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_sedan_black": {
    "materials": [
@@ -1081,7 +1101,7 @@
    ],
    "tris_lod0": 4150,
    "tris_lod1": 846,
-   "tris_lod2": 90
+   "tris_lod2": 94
   },
   "car_sedan_blue": {
    "materials": [
@@ -1109,7 +1129,7 @@
    ],
    "tris_lod0": 4150,
    "tris_lod1": 846,
-   "tris_lod2": 90
+   "tris_lod2": 94
   },
   "car_sedan_grey": {
    "materials": [
@@ -1137,7 +1157,7 @@
    ],
    "tris_lod0": 4150,
    "tris_lod1": 846,
-   "tris_lod2": 90
+   "tris_lod2": 94
   },
   "car_sedan_red": {
    "materials": [
@@ -1165,7 +1185,7 @@
    ],
    "tris_lod0": 4102,
    "tris_lod1": 854,
-   "tris_lod2": 90
+   "tris_lod2": 94
   },
   "car_sedan_silver": {
    "materials": [
@@ -1193,7 +1213,7 @@
    ],
    "tris_lod0": 4070,
    "tris_lod1": 846,
-   "tris_lod2": 90
+   "tris_lod2": 94
   },
   "car_sedan_white": {
    "materials": [
@@ -1221,7 +1241,7 @@
    ],
    "tris_lod0": 4150,
    "tris_lod1": 846,
-   "tris_lod2": 90
+   "tris_lod2": 94
   },
   "car_suv_black": {
    "materials": [
@@ -1248,7 +1268,7 @@
    ],
    "tris_lod0": 3989,
    "tris_lod1": 842,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_suv_blue": {
    "materials": [
@@ -1276,7 +1296,7 @@
    ],
    "tris_lod0": 3989,
    "tris_lod1": 842,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_suv_grey": {
    "materials": [
@@ -1304,7 +1324,7 @@
    ],
    "tris_lod0": 4021,
    "tris_lod1": 850,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_suv_red": {
    "materials": [
@@ -1332,7 +1352,7 @@
    ],
    "tris_lod0": 4069,
    "tris_lod1": 842,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_suv_silver": {
    "materials": [
@@ -1360,7 +1380,7 @@
    ],
    "tris_lod0": 4069,
    "tris_lod1": 842,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "car_suv_white": {
    "materials": [
@@ -1388,7 +1408,7 @@
    ],
    "tris_lod0": 4069,
    "tris_lod1": 842,
-   "tris_lod2": 86
+   "tris_lod2": 90
   },
   "cone": {
    "materials": [
@@ -1587,6 +1607,14 @@
    "tris_lod0": 14,
    "tris_lod1": 14
   },
+  "facade_sign_serwis_frontage": {
+   "materials": [
+    "sign_facade_serwis_frontage",
+    "steel_painted"
+   ],
+   "tris_lod0": 14,
+   "tris_lod1": 14
+  },
   "fence_u12": {
    "materials": [
     "paint_ral1012",
@@ -1594,6 +1622,13 @@
    ],
    "tris_lod0": 672,
    "tris_lod1": 88
+  },
+  "fire_hydrant": {
+   "materials": [
+    "paint_ral3020"
+   ],
+   "tris_lod0": 114,
+   "tris_lod1": 66
   },
   "gantry_footing": {
    "materials": [
@@ -1695,6 +1730,15 @@
    ],
    "tris_lod0": 184,
    "tris_lod1": 94
+  },
+  "lamp_flush_10m": {
+   "materials": [
+    "furniture_galv",
+    "lamp_glass",
+    "luminaire_housing"
+   ],
+   "tris_lod0": 80,
+   "tris_lod1": 41
   },
   "lamp_heritage_4m": {
    "materials": [
@@ -1910,13 +1954,6 @@
    "tris_lod0": 24,
    "tris_lod1": 12
   },
-  "sign_cantilever_L8_72": {
-   "materials": [
-    "gantry_steel"
-   ],
-   "tris_lod0": 412,
-   "tris_lod1": 108
-  },
   "sign_g3_G302fbfd35": {
    "materials": [
     "sign_G302fbfd35"
@@ -1924,12 +1961,19 @@
    "tris_lod0": 26,
    "tris_lod1": 14
   },
-  "sign_g3_G3044f8e65": {
+  "sign_g3_G32a0d613a": {
    "materials": [
-    "sign_G3044f8e65"
+    "sign_G32a0d613a"
    ],
-   "tris_lod0": 28,
-   "tris_lod1": 16
+   "tris_lod0": 32,
+   "tris_lod1": 20
+  },
+  "sign_g3_G33b34155b": {
+   "materials": [
+    "sign_G33b34155b"
+   ],
+   "tris_lod0": 36,
+   "tris_lod1": 36
   },
   "sign_g3_G33c600842": {
    "materials": [
@@ -1942,8 +1986,8 @@
    "materials": [
     "sign_G3518e7fb6"
    ],
-   "tris_lod0": 28,
-   "tris_lod1": 16
+   "tris_lod0": 38,
+   "tris_lod1": 32
   },
   "sign_g3_G35e7b81b7": {
    "materials": [
@@ -1951,13 +1995,6 @@
    ],
    "tris_lod0": 32,
    "tris_lod1": 20
-  },
-  "sign_g3_G36d823cb6": {
-   "materials": [
-    "sign_G36d823cb6"
-   ],
-   "tris_lod0": 28,
-   "tris_lod1": 16
   },
   "sign_g3_G390e84fe0": {
    "materials": [
@@ -1980,12 +2017,26 @@
    "tris_lod0": 30,
    "tris_lod1": 18
   },
+  "sign_g3_G3ca672044": {
+   "materials": [
+    "sign_G3ca672044"
+   ],
+   "tris_lod0": 52,
+   "tris_lod1": 28
+  },
   "sign_g3_G3d0460cfb": {
    "materials": [
     "sign_G3d0460cfb"
    ],
    "tris_lod0": 52,
    "tris_lod1": 28
+  },
+  "sign_g3_G3d21d5bcb": {
+   "materials": [
+    "sign_G3d21d5bcb"
+   ],
+   "tris_lod0": 166,
+   "tris_lod1": 154
   },
   "sign_g3_G3d34c990e": {
    "materials": [
@@ -1994,12 +2045,12 @@
    "tris_lod0": 28,
    "tris_lod1": 16
   },
-  "sign_g3_G3d380d5d4": {
+  "sign_g3_G3d38454a7": {
    "materials": [
-    "sign_G3d380d5d4"
+    "sign_G3d38454a7"
    ],
-   "tris_lod0": 54,
-   "tris_lod1": 42
+   "tris_lod0": 72,
+   "tris_lod1": 72
   },
   "sign_g3_G3d9d7190e": {
    "materials": [
@@ -2007,13 +2058,6 @@
    ],
    "tris_lod0": 32,
    "tris_lod1": 20
-  },
-  "sign_g3_G3ee8d02e9": {
-   "materials": [
-    "sign_G3ee8d02e9"
-   ],
-   "tris_lod0": 52,
-   "tris_lod1": 28
   },
   "sign_gantry_10_72": {
    "materials": [
@@ -2028,6 +2072,13 @@
    ],
    "tris_lod0": 756,
    "tris_lod1": 196
+  },
+  "sign_gantry_11_72_b5": {
+   "materials": [
+    "gantry_steel"
+   ],
+   "tris_lod0": 852,
+   "tris_lod1": 212
   },
   "sign_gantry_13_68_b6": {
    "materials": [
@@ -2111,8 +2162,8 @@
     "signal_housing",
     "signal_red_off"
    ],
-   "tris_lod0": 160,
-   "tris_lod1": 60
+   "tris_lod0": 166,
+   "tris_lod1": 66
   },
   "signal_head1_off": {
    "materials": [
@@ -2121,8 +2172,8 @@
     "signal_housing",
     "signal_red_off"
    ],
-   "tris_lod0": 160,
-   "tris_lod1": 60
+   "tris_lod0": 166,
+   "tris_lod1": 66
   },
   "signal_head1_red": {
    "materials": [
@@ -2131,8 +2182,8 @@
     "signal_housing",
     "signal_red_on"
    ],
-   "tris_lod0": 160,
-   "tris_lod1": 60
+   "tris_lod0": 166,
+   "tris_lod1": 66
   },
   "signal_head1_yellow": {
    "materials": [
@@ -2141,8 +2192,8 @@
     "signal_housing",
     "signal_red_off"
    ],
-   "tris_lod0": 160,
-   "tris_lod1": 60
+   "tris_lod0": 166,
+   "tris_lod1": 66
   },
   "signal_head2_green": {
    "materials": [
@@ -2152,8 +2203,8 @@
     "signal_housing",
     "signal_red_off"
    ],
-   "tris_lod0": 212,
-   "tris_lod1": 76
+   "tris_lod0": 218,
+   "tris_lod1": 82
   },
   "signal_head2_off": {
    "materials": [
@@ -2163,8 +2214,8 @@
     "signal_housing",
     "signal_red_off"
    ],
-   "tris_lod0": 212,
-   "tris_lod1": 76
+   "tris_lod0": 218,
+   "tris_lod1": 82
   },
   "signal_head2_red": {
    "materials": [
@@ -2174,8 +2225,8 @@
     "signal_housing",
     "signal_red_on"
    ],
-   "tris_lod0": 212,
-   "tris_lod1": 76
+   "tris_lod0": 218,
+   "tris_lod1": 82
   },
   "signal_head2_yellow": {
    "materials": [
@@ -2185,8 +2236,8 @@
     "signal_housing",
     "signal_red_off"
    ],
-   "tris_lod0": 212,
-   "tris_lod1": 76
+   "tris_lod0": 218,
+   "tris_lod1": 82
   },
   "signal_head_green": {
    "materials": [
@@ -2197,8 +2248,8 @@
     "signal_red_off",
     "signal_yellow_off"
    ],
-   "tris_lod0": 264,
-   "tris_lod1": 92
+   "tris_lod0": 270,
+   "tris_lod1": 98
   },
   "signal_head_off": {
    "materials": [
@@ -2209,8 +2260,8 @@
     "signal_red_off",
     "signal_yellow_off"
    ],
-   "tris_lod0": 264,
-   "tris_lod1": 92
+   "tris_lod0": 270,
+   "tris_lod1": 98
   },
   "signal_head_red": {
    "materials": [
@@ -2221,8 +2272,8 @@
     "signal_red_on",
     "signal_yellow_off"
    ],
-   "tris_lod0": 264,
-   "tris_lod1": 92
+   "tris_lod0": 270,
+   "tris_lod1": 98
   },
   "signal_head_side_green": {
    "materials": [
@@ -2273,8 +2324,8 @@
     "signal_red_off",
     "signal_yellow_on"
    ],
-   "tris_lod0": 264,
-   "tris_lod1": 92
+   "tris_lod0": 270,
+   "tris_lod1": 98
   },
   "signal_mast": {
    "materials": [
@@ -2354,6 +2405,20 @@
     "cabinet_grey"
    ],
    "tris_lod0": 12,
+   "tris_lod1": 12
+  },
+  "street_cabinet_gas": {
+   "materials": [
+    "cabinet_grey"
+   ],
+   "tris_lod0": 24,
+   "tris_lod1": 12
+  },
+  "street_cabinet_telecom": {
+   "materials": [
+    "cabinet_grey"
+   ],
+   "tris_lod0": 24,
    "tris_lod1": 12
   },
   "tractor_black": {
@@ -2788,7 +2853,7 @@
    ],
    "tris_lod0": 3817,
    "tris_lod1": 840,
-   "tris_lod2": 88
+   "tris_lod2": 94
   },
   "van_white": {
    "materials": [
@@ -2817,7 +2882,7 @@
    ],
    "tris_lod0": 4053,
    "tris_lod1": 840,
-   "tris_lod2": 88
+   "tris_lod2": 94
   },
   "van_white2": {
    "materials": [
@@ -2845,7 +2910,7 @@
    ],
    "tris_lod0": 3817,
    "tris_lod1": 840,
-   "tris_lod2": 88
+   "tris_lod2": 94
   },
   "waste_bin": {
    "materials": [
@@ -2855,5 +2920,15 @@
    "tris_lod0": 144,
    "tris_lod1": 36
   }
- }
+ },
+ "retroreflective_type_2": [
+  "A-7",
+  "D-6",
+  "G302fbfd35",
+  "G32a0d613a",
+  "G390e84fe0",
+  "G39d7dde6e",
+  "G3d21d5bcb",
+  "G3d38454a7"
+ ]
 }

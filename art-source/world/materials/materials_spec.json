@@ -2117,6 +2117,106 @@
       "hf_ratio_albedo": 0.0061,
       "ao_mean": 0.989
     },
+    "concrete_panels_putry": {
+      "tile_m": [
+        3.0,
+        1.1
+      ],
+      "slots": [
+        "ramp_wall_putry"
+      ],
+      "note": "Putry ramp: aligned 1.5 x 0.55 m courses with a shallow moulded concrete face (B-024, WORKING_VALUE).",
+      "uv": "mesh_uv0_metres (u along, v up)",
+      "kind": "modulation_set",
+      "albedo_target_mean_lum_linear": 0.5,
+      "files": {
+        "High": {
+          "res": [
+            1024,
+            376
+          ],
+          "texel_mm": 2.93,
+          "dir": "concrete_panels_putry/High",
+          "png_bytes": 1555447,
+          "files": [
+            "T_concrete_panels_putry_BaseColor.png",
+            "T_concrete_panels_putry_MaskMap.png",
+            "T_concrete_panels_putry_Normal.png",
+            "T_concrete_panels_putry_Var.png"
+          ],
+          "smoothness_mean": 0.127,
+          "astc": {
+            "BaseColor": "6x6",
+            "Normal": "5x5",
+            "MaskMap": "6x6",
+            "Var": "8x8"
+          },
+          "gpu_bytes_astc_mips": 913790
+        },
+        "Medium": {
+          "res": [
+            512,
+            188
+          ],
+          "texel_mm": 5.86,
+          "dir": "concrete_panels_putry/Medium",
+          "png_bytes": 405280,
+          "files": [
+            "T_concrete_panels_putry_BaseColor.png",
+            "T_concrete_panels_putry_MaskMap.png",
+            "T_concrete_panels_putry_Normal.png",
+            "T_concrete_panels_putry_Var.png"
+          ],
+          "smoothness_mean": 0.126,
+          "astc": {
+            "BaseColor": "6x6",
+            "Normal": "6x6",
+            "MaskMap": "8x8",
+            "Var": "8x8"
+          },
+          "gpu_bytes_astc_mips": 178394
+        },
+        "Low": {
+          "res": [
+            256,
+            94
+          ],
+          "texel_mm": 11.72,
+          "dir": "concrete_panels_putry/Low",
+          "png_bytes": 115254,
+          "files": [
+            "T_concrete_panels_putry_BaseColor.png",
+            "T_concrete_panels_putry_MaskMap.png",
+            "T_concrete_panels_putry_Normal.png",
+            "T_concrete_panels_putry_Var.png"
+          ],
+          "smoothness_mean": 0.124,
+          "astc": {
+            "BaseColor": "8x8",
+            "Normal": "8x8",
+            "MaskMap": "8x8",
+            "Var": "8x8"
+          },
+          "gpu_bytes_astc_mips": 32085
+        }
+      },
+      "height_range_m": [
+        -0.00568,
+        0.00641
+      ],
+      "albedo": {
+        "mean_lum_linear": 0.5,
+        "p05": 0.4079,
+        "p95": 0.5669,
+        "mean_rgb_linear": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "hf_ratio_albedo": 0.0079,
+      "ao_mean": 0.971
+    },
     "concrete_panels_wall": {
       "tile_m": [
         3.0,
@@ -2669,14 +2769,14 @@
           ],
           "texel_mm": 3.91,
           "dir": "facade_atlas/High",
-          "png_bytes": 4461593,
+          "png_bytes": 4495249,
           "files": [
             "T_facade_atlas_BaseColor.png",
             "T_facade_atlas_MaskMap.png",
             "T_facade_atlas_Normal.png",
             "T_facade_atlas_Var.png"
           ],
-          "smoothness_mean": 0.571,
+          "smoothness_mean": 0.577,
           "aux_res": [
             2048,
             2048
@@ -2696,14 +2796,14 @@
           ],
           "texel_mm": 7.81,
           "dir": "facade_atlas/Medium",
-          "png_bytes": 1745592,
+          "png_bytes": 1758988,
           "files": [
             "T_facade_atlas_BaseColor.png",
             "T_facade_atlas_MaskMap.png",
             "T_facade_atlas_Normal.png",
             "T_facade_atlas_Var.png"
           ],
-          "smoothness_mean": 0.537,
+          "smoothness_mean": 0.542,
           "aux_res": [
             1024,
             1024
@@ -2723,14 +2823,14 @@
           ],
           "texel_mm": 15.62,
           "dir": "facade_atlas/Low",
-          "png_bytes": 663433,
+          "png_bytes": 669273,
           "files": [
             "T_facade_atlas_BaseColor.png",
             "T_facade_atlas_MaskMap.png",
             "T_facade_atlas_Normal.png",
             "T_facade_atlas_Var.png"
           ],
-          "smoothness_mean": 0.509,
+          "smoothness_mean": 0.514,
           "aux_res": [
             512,
             512
@@ -2749,13 +2849,13 @@
         0.03
       ],
       "albedo": {
-        "mean_lum_linear": 0.2513,
+        "mean_lum_linear": 0.2549,
         "p05": 0.0241,
         "p95": 0.6578,
         "mean_rgb_linear": [
-          0.2451,
-          0.2378,
-          0.23
+          0.2485,
+          0.2416,
+          0.2339
         ]
       },
       "hf_ratio_albedo": 0.0029,
@@ -2782,14 +2882,14 @@
           ],
           "texel_mm": 11.72,
           "dir": "facade_far/High",
-          "png_bytes": 1532540,
+          "png_bytes": 1538862,
           "files": [
             "T_facade_far_BaseColor.png",
             "T_facade_far_MaskMap.png",
             "T_facade_far_Normal.png",
             "T_facade_far_Var.png"
           ],
-          "smoothness_mean": 0.324,
+          "smoothness_mean": 0.325,
           "aux_res": [
             512,
             977
@@ -2809,14 +2909,14 @@
           ],
           "texel_mm": 23.44,
           "dir": "facade_far/Medium",
-          "png_bytes": 606539,
+          "png_bytes": 609281,
           "files": [
             "T_facade_far_BaseColor.png",
             "T_facade_far_MaskMap.png",
             "T_facade_far_Normal.png",
             "T_facade_far_Var.png"
           ],
-          "smoothness_mean": 0.324,
+          "smoothness_mean": 0.325,
           "aux_res": [
             512,
             977
@@ -2836,14 +2936,14 @@
           ],
           "texel_mm": 46.88,
           "dir": "facade_far/Low",
-          "png_bytes": 249305,
+          "png_bytes": 250371,
           "files": [
             "T_facade_far_BaseColor.png",
             "T_facade_far_MaskMap.png",
             "T_facade_far_Normal.png",
             "T_facade_far_Var.png"
           ],
-          "smoothness_mean": 0.324,
+          "smoothness_mean": 0.325,
           "astc": {
             "BaseColor": "8x8",
             "Normal": "8x8",
@@ -2858,13 +2958,13 @@
         0.0
       ],
       "albedo": {
-        "mean_lum_linear": 0.4206,
+        "mean_lum_linear": 0.421,
         "p05": 0.0269,
-        "p95": 0.626,
+        "p95": 0.6341,
         "mean_rgb_linear": [
-          0.4213,
-          0.4217,
-          0.4151
+          0.4216,
+          0.4222,
+          0.4156
         ]
       },
       "hf_ratio_albedo": 0.0043,

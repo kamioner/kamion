@@ -3030,3 +3030,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przejęto 596 plików z właściwych torów zgodnie z mapą 81 kafli. Historia main między bazą runnera i bazą integracji nie zawiera zmian w tych ścieżkach.
 - Następny krok: `Import-Csv artifacts/codex-build12-integ-s25/shared-assets.csv | Group-Object decision`.
+
+- Krok 3. Przejęto wspólną wygenerowaną bibliotekę C, lica znaków, teksturę plot_kit, wygenerowane zasoby punktów orientacyjnych i manifest PBR. Zweryfikowano, że merge 5bb84eff9 nie zmienia tych ścieżek względem pierwszego rodzica.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/export-region-catalog.py --check`.
