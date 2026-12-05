@@ -68,7 +68,7 @@ function Invoke-UnityBatch {
         if ($case -like '*-envcube') { Write-FakePng (Join-Path $dest 'cab-driver_envcube.png') }
         if ($case -eq 'plain-mask') { Write-FakePng (Join-Path $dest 'cab-driver_mask.png') }
         if ($case -eq 'plain-mirror') { Write-FakePng (Join-Path $dest 'mirror_L.png') }
-        if ($case -eq 'filter-wrong-camera') { Write-FakePng (Join-Path $dest 'cab-dash.png') }
+        if ($case -in 'filter-wrong-camera', 'filter-ordinal') { Write-FakePng (Join-Path $dest 'cab-dash.png') }
         if ($case -like '*-filter-typo') { $result = 'VISUALQA_RESULT: OK rendered=1' }
     }
     if ($case -eq 'no-count') { $result = 'VISUALQA_RESULT: OK' }
@@ -92,6 +92,8 @@ function Invoke-UnityBatch {
 '@ | Set-Content -LiteralPath (Join-Path $scripts 'env.ps1')
     . (Join-Path $scripts 'env.ps1')
 
+    # C# compares normalized IDs ordinally. PowerShell's string operators ignore soft hyphens.
+    $softHyphenId = "cab-da$([char]0x00ad)sh"
     $cases = @(
         @{ Name = 'plain-complete'; Code = 0; Count = '2/2' }
         @{ Name = 'plain-stale'; Code = 1; Count = '1/2' }
@@ -123,6 +125,7 @@ function Invoke-UnityBatch {
         @{ Name = 'filter-complete'; Code = 0; Count = '2/2'; Cameras = 'CAB_DRIVER,cab-dash,CAB_DASH'; Lighting = 'clear' }
         @{ Name = 'plain-filter-typo'; Code = 1; Count = '1/1'; Cameras = 'cab-driver,cab-dahs'; Missing = 'cab-dahs'; Lighting = 'overcast' }
         @{ Name = 'filter-wrong-camera'; Code = 1; Count = '2/2'; Cameras = 'cab-driver,cab-mirror-front'; Missing = 'cab-mirror-front' }
+        @{ Name = 'filter-ordinal'; Code = 1; Count = '2/2'; Cameras = "cab-driver,$softHyphenId"; Missing = $softHyphenId }
         @{ Name = 'filter-stale'; Code = 1; Count = '1/2'; Cameras = 'cab-driver,cab-dash'; Missing = 'cab-dash' }
         @{ Name = 'filter-header-only'; Code = 1; Count = '2/2'; Cameras = 'cab-driver,cab-dash'; Missing = 'cab-dash'; Invalid = 'cab-dash.png' }
         @{ Name = 'd3d-filter-complete'; Code = 0; Count = '2/2'; Cameras = 'cab-driver,cab-dash'; Message = 'accepted' }

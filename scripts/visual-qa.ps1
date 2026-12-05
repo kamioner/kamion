@@ -197,7 +197,9 @@ if ($hasRenderCount -or $Cameras) {
             $directory = [IO.Path]::TrimEndingDirectorySeparator($dir)
             $savedIds = @($readableFrames | Where-Object DirectoryName -eq $directory |
                 ForEach-Object { $_.BaseName.Replace('_', '-').ToLowerInvariant() })
-            $missingIds = @($requestedIds | Where-Object { $_.Replace('_', '-').ToLowerInvariant() -cnotin $savedIds })
+            $missingIds = @($requestedIds | Where-Object {
+                [Array]::IndexOf($savedIds, $_.Replace('_', '-').ToLowerInvariant()) -lt 0
+            })
             if ($missingIds.Count -gt 0) {
                 Write-Host "visual-qa: missing requested camera IDs in '${dir}': '$($missingIds -join "', '")'" -ForegroundColor Red
                 $framesComplete = $false

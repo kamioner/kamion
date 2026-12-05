@@ -42,6 +42,6 @@ podaje ścieżkę wadliwego pliku i zwraca błąd również przy sygnaturach zam
 ## Aneks B-510 · pokrycie jawnie żądanych kamer
 
 Przy `-Cameras` każdy żądany identyfikator musi mieć świeży, odczytany główny PNG w każdym wymaganym katalogu.
-Wrapper porównuje nazwy plików i identyfikatory według `Gate3Cameras.Norm`, zamieniając `_` na `-` i sprowadzając
-litery do małych. Zgłasza brakujące ID wraz z katalogiem. Kontrola uzupełnia sprawdzenie liczności i warunkuje
-również akceptację znanych wyjątków zamknięcia z ADR 0051 i 0083.
+Wrapper porównuje porządkowo nazwy plików i identyfikatory po normalizacji według `Gate3Cameras.Norm`, zamieniając
+`_` na `-` i sprowadzając litery do małych. Zgłasza brakujące ID wraz z katalogiem. Kontrola uzupełnia sprawdzenie
+liczności i warunkuje również akceptację znanych wyjątków zamknięcia z ADR 0051 i 0083.
