@@ -2996,3 +2996,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist tests/scripts/test_d3d_summary.py`.
 - Bramki GIS oraz regresje dystrybucji i D3D: 415 zaliczonych, 0 porażek w 174,74 s przez wgpy.cmd. Plansze kontrolna i wadliwa zapisane w katalogu dowodów.
 - Następny krok po obejrzeniu PNG i skopiowaniu raportu: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r44-s25/WYNIKI.md'`.
+- Raport WYNIKI.md z TOP-20, trzema wierszami do zlecenia, kryteriami i dowodami skopiowano do centralnego katalogu; obejrzano 4 PNG. Unity, import i przebudowa: 0 uruchomień. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r44-s25/WYNIKI.md'` i osobne zlecenia B-471–B-473.
