@@ -26,7 +26,7 @@ def acc(doc, data, off, ai):
     return v.reshape(a["count"], n) if n > 1 else v
 
 
-def tris(root, tile, node, centre, rad=30.0):
+def tris(root, tile, node, centre, rad=30.0, *, world=None):
     """{material: (k,3,3) ENU local} of `node` in the chunks around centre (local E, N)."""
     m = json.loads((root / "Data/Regions" / tile / "generated/world_manifest.json").read_text(encoding="utf-8"))
     out = {}
@@ -34,7 +34,8 @@ def tris(root, tile, node, centre, rad=30.0):
         b = c["bounds_local_m"]
         if not (b["e_min"] - rad <= centre[0] <= b["e_max"] + rad and b["n_min"] - rad <= centre[1] <= b["n_max"] + rad):
             continue
-        doc, data, off = read_glb(root / c["file"])
+        path = root / c["file"] if world is None else world / Path(c["file"]).name
+        doc, data, off = read_glb(path)
         for nd in doc["nodes"]:
             if nd.get("name") != node or "mesh" not in nd:
                 continue
@@ -47,23 +48,28 @@ def tris(root, tile, node, centre, rad=30.0):
     return {k: np.concatenate(v) for k, v in out.items() if sum(len(x) for x in v)}
 
 
-def locate(T, pts):
-    """z of the highest triangle of T (k,3,3) over each (E,N) of pts, nan where none."""
-    z = np.full(len(pts), np.nan)
+def locate_all(T, pts):
+    """All triangle heights of T (k,3,3) over each (E,N) of pts."""
     if not len(T):
-        return z
+        return [np.empty(0) for _ in pts]
     a, b, c = T[:, 0, :2], T[:, 1, :2], T[:, 2, :2]
     den = (b[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 1] - c[:, 1])
     ok = np.abs(den) > 1e-12
     den = np.where(ok, den, 1.0)
-    for i, p in enumerate(pts):
+    results = []
+    for p in pts:
         w0 = ((b[:, 1] - c[:, 1]) * (p[0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (p[1] - c[:, 1])) / den
         w1 = ((c[:, 1] - a[:, 1]) * (p[0] - c[:, 0]) + (a[:, 0] - c[:, 0]) * (p[1] - c[:, 1])) / den
         w2 = 1 - w0 - w1
         hit = ok & (w0 >= -1e-9) & (w1 >= -1e-9) & (w2 >= -1e-9)
-        if hit.any():
-            z[i] = (w0[hit] * T[hit, 0, 2] + w1[hit] * T[hit, 1, 2] + w2[hit] * T[hit, 2, 2]).max()
-    return z
+        results.append(w0[hit] * T[hit, 0, 2] + w1[hit] * T[hit, 1, 2] + w2[hit] * T[hit, 2, 2])
+    return results
+
+
+def locate(T, pts):
+    """z of the highest triangle of T over each (E,N) of pts, nan where none."""
+    return np.array([values.max(initial=-np.inf) if len(values) else np.nan
+                     for values in locate_all(T, pts)])
 
 
 def region(root, t):

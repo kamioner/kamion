@@ -3489,3 +3489,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0018, 0275, 0288, 0292 i 0319 oraz raport delta2. Zebrano 15 odczytów podstawowych i 14 uzupełniających ponad próg na 12 parach. `Data/raw/derived` to junction, a w worktree brak `game/Library`.
 - Następny krok: `git diff -- tools/worldgen/qa/seam_z.py` po przygotowaniu sondy po tej samej drodze, z przekrojami LOD0 i kolizji.
+
+- Krok 2. Sonda GLB wiąże ten sam OSM way, po obu stronach wspólnej krawędzi. Rozdziela pomost i jezdnię, czyta nawierzchnię i kolizję, ekstrapoluje do szwu. Audyt 12 par potwierdził 9 par ponad 0,10 m i 3 artefakty bramki. Największy uskok wynosi 8,513 m w obu siatkach.
+- Następny krok: `Get-Content artifacts/codex-build12-seamz-s25/profile-przed.log` w celu dobrania kotwic i oceny prześwitu.
