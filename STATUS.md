@@ -3359,3 +3359,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77, perf 111/111 oraz audio 286/286, z jednym ostrzeżeniem SciPy. Obejrzano obie plansze regresji i archiwalną parę High. Inwentarz potwierdza zgodne GUID-y w DrivingLab i brak generowanych scen w tym worktree.
 - Następny krok: zapisać WYNIKI.md i opublikować `Copy-Item -Path 'artifacts/codex-b516-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b516-s25' -Force`.
+
+- Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-516. Zweryfikowano SHA-256 14 plików i cele 11 odnośników. Odbiór offline zaliczony, świeże rendery i EditMode w Unity: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: po integracji wykonać `pwsh -NoProfile -File tests/scripts/test-repin-generated-guids.ps1`, następnie odbiór w Unity opisany w WYNIKI.md.
