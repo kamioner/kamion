@@ -3305,3 +3305,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. D3D, cztery wymagane pliki GIS i pcperf: 389 zaliczonych. Perf z tools/perf: 111. Wrapper audio: 286 z 1 ostrzeżeniem SciPy.
 - Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b508-s25/proba.py` i obejrzeć plansze przed i po.
+
+- Krok 5. Siedem prób na kopii pomiarów archiwalnych. Różne skróty, ucięty JSON i wadliwe wartości: 0 → 2. Zgodna para i braki historyczne: 0 → 0. We wszystkich wariantach 2 wiersze pomiarów i pokrycie 1/1 przy 60 FPS. Obejrzano cztery PNG.
+- Następny krok: zapisać WYNIKI.md i opublikować `Copy-Item -Path 'artifacts/codex-b508-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b508-s25' -Recurse -Force`.
