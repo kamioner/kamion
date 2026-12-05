@@ -127,11 +127,14 @@ def export_knav(data):
         read(size)
 
     (road_count,) = unpack("<H")
-    for _ in range(road_count):
-        source, _, _, _, _, points = unpack("<BBBfHH")
+    for road_number in range(1, road_count + 1):
+        source, _, _, _, name_index, points = unpack("<BBBfHH")
         name = source_name(source)
         if name == "bdot":
             raise ValueError("standalone BDOT road in KNAV")
+        if name_index >= name_count:
+            raise ValueError(f"KNAV road #{road_number} name index {name_index} "
+                             f"out of range (name count: {name_count})")
         counts["roads"][name] += 1
         read(8 * points)
 
@@ -158,7 +161,12 @@ def export_knav(data):
     route_source = source_name(route_source)
     if route_source == "bdot":
         raise ValueError("standalone BDOT route in KNAV")
-    read(12 * route_points)
+    route_format = struct.Struct("<ffHH")
+    route_records = route_format.iter_unpack(read(route_format.size * route_points))
+    for point_number, (_, _, name_index, _) in enumerate(route_records, start=1):
+        if name_index >= name_count:
+            raise ValueError(f"KNAV start route point #{point_number} name index {name_index} "
+                             f"out of range (name count: {name_count})")
     if stream.read(1):
         raise ValueError("KNAV trailing bytes")
 

@@ -3467,3 +3467,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dopisano cztery regresje obejmujące rekord nr 2 w drodze i trasie. Przed poprawką 4/4 prób zawiodły zgodnie z oczekiwaniem: eksporter oraz zwykłe pakowanie zwracały 0 dla obu błędnych wejść. Log `artifacts/codex-b531-s25/pytest-przed.log`.
 - Następny krok po wdrożeniu kontroli. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/dist/test_export_odbl_derivative.py tests/dist/test_package_windows.py -k b531`
+
+- Krok 3. Eksporter sprawdza indeks w każdej drodze i każdym punkcie trasy, zachowując istniejący zapis bajtów. W regresjach 4/4 zaliczone. CLI odrzuca z kodem 1, pakowacz z kodem 2 oraz 3 przy `--release`. Dotychczasowe archiwa zachowują SHA-256.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/dist/test_export_odbl_derivative.py tests/dist/test_package_windows.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

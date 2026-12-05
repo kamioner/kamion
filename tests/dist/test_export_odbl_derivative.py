@@ -179,7 +179,7 @@ def test_b531_export_cli_preserves_archive_on_invalid_name_index(
     with pytest.raises(SystemExit) as exc:
         EXPORTER_MODULE["main"]()
     assert exc.value.code == 1
-    assert f"tile.bytes: KNAV {section} #2 name index 1 out of range for 1 names" in capsys.readouterr().err
+    assert f"tile.bytes: KNAV {section} #2 name index 1 out of range (name count: 1)" in capsys.readouterr().err
     assert hashlib.sha256(output.read_bytes()).hexdigest() == previous_sha
 
 

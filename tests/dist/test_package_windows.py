@@ -1317,7 +1317,7 @@ def test_b531_packager_rejects_snapshot_with_invalid_name_index(tmp_path, assets
     pw.postbuild.write_build_id(build, pw.postbuild.data_manifest(build), SHA)
     for flags, exit_code in (([], 2), (["--release"], 3)):
         assert pw.main([*args, *flags]) == exit_code
-        assert (f"{region}.bytes: KNAV {section} #2 name index 1 out of range for 1 names"
+        assert (f"{region}.bytes: KNAV {section} #2 name index 1 out of range (name count: 1)"
                 in capsys.readouterr().err)
         assert {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir()} == published
 
