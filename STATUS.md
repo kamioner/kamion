@@ -3217,3 +3217,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 815 raportów, w tym 44 rundy 10–53. Sonda offline odtworzyła trzy luki w osobnych plikach. Zachowano wejścia, wyniki i sumy kontrolne.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_reimport_b317.py tests/dist/test_build12_region_scenes.py tests/gate3`.
+
+- Krok 3. Pytest przez wgpy.cmd: GIS i dystrybucja 189 passed, Gate 3 osobno 118 passed i 6 skipped. Zbiorczą kolizję importów conftest rozwiązano przez dwa uruchomienia. Sprawdzono cztery PNG i zakresy etapów 68/68 oraz 81/81.
+- Następny krok: `Get-Content artifacts/codex-backlog-r54-s25/WYNIKI.md -Encoding utf8`, potem opublikować raport i porównać sumy SHA-256 kopii.
