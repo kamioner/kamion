@@ -3470,3 +3470,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Eksporter sprawdza indeks w każdej drodze i każdym punkcie trasy, zachowując istniejący zapis bajtów. W regresjach 4/4 zaliczone. CLI odrzuca z kodem 1, pakowacz z kodem 2 oraz 3 przy `--release`. Dotychczasowe archiwa zachowują SHA-256.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/dist/test_export_odbl_derivative.py tests/dist/test_package_windows.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 4. Powtórzono trzy próby CLI rundy 69. Obie zamiany indeksu 0 na 1 zwróciły 1, a kontrola 0 i identyczny ZIP o 6 plikach danych. Obejrzano plansze porównawcze oraz archiwalne PNG High clear i overcast.
+- Następny krok po zakończeniu pytest. `Get-Content artifacts/codex-b531-s25/pytest-dist-gis.log,artifacts/codex-b531-s25/pytest-audio.log,artifacts/codex-b531-s25/pytest-perf.log -Tail 10`
