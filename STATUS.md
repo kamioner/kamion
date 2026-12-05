@@ -2920,3 +2920,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeczytano reguły, ADR 0235 i 0271 oraz raport rundy 38. Kod nadal używa `json.loads(data)`, a historia eksportera, HANDOVER i raporty nie wskazują wdrożenia B-460.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b460-s25/proba.py przed` po przygotowaniu sondy.
+
+- Sonda bazowa na 6 plikach danych i grafie 81 kafli potwierdziła 3 przyjęte duplikaty z kodem 0. Każda próba nadpisała poprawny ZIP.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b460-s25/proba.py po`.
