@@ -3066,3 +3066,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md z TOP-20 rundy 48, trzema wierszami B-480–B-482 i dowodami. Odczyt preflight etapu 2 objął 81 kafli i zwrócił kod 0. Zgodność kopii centralnej potwierdzono sumami SHA-256.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r48-s25/proba.py`, następnie osobne zlecenia według WYNIKI.md.
+
+## codex-b480-s25
+
+- Krok 1. Sprawdzono zasady, ADR 0271 i 0276, HANDOVER, raport rundy 48 i kod pakowacza. B-480 jest otwarte. Plan przepuszcza stare README, sumy i oba pliki kolektora, a zapis ZIP dodaje własne wersje.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_package_windows.py -k b480`.
