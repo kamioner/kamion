@@ -3027,3 +3027,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0291 i 0266, HANDOVER i raporty. Na bazie 01bd4736d brak wdrożenia B-477. Archiwalne wejścia 60/60, 60/1000 i pełna macierz dają kod 0. Zestaw 60/1000 błędnie zgłasza komplet.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+- Krok 2. Zestawienie pokazuje cel FPS i pokrycie każdego znanego trybu. Regresje D3D: 31/31. Próby archiwalne: 60/60 kod 0, 60/1000 kod 2 z dwiema brakującymi stronami, pełna macierz kod 0, pojedyncze API kod 2. Zaktualizowano ADR 0291.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests`.

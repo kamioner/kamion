@@ -107,3 +107,11 @@ i D3D12 po usunięciu skrajnych białych znaków. Różne znane etykiety dają s
 a pomiary nadal są widoczne. Brak etykiety daje status `UNVERIFIED` i zachowuje kod 0 przy pokryciu obu API
 oraz braku sprzecznych etykiet. Wspólna etykieta potwierdza zgodność deklaracji buildu. Do odbioru porównania
 należy użyć tego samego przypiętego playera i potwierdzić jego SHA-256.
+
+Od B-477 skrypt pokazuje cel FPS z `display.targetFrameRate` obok każdego pomiaru i osobne liczniki
+D3D11 i D3D12 dla każdej znanej wartości celu. Każdy znany tryb musi mieć ważny pomiar z obu API.
+Brak pary daje kod 2 ze wskazaniem brakującego API w każdym niepełnym trybie. Brak lub nieprawidłowa
+wartość celu daje ocenę trybu `UNVERIFIED`. Taki pomiar liczy się do ogólnego pokrycia API.
+Archiwum bez celów FPS zachowuje kod 0 przy pokryciu obu API i braku sprzecznych etykiet buildu.
+Taki sam kod jest możliwy przy komplecie wszystkich znanych trybów i dodatkowych pomiarach bez celu FPS.
+Znany tryb nadal wymaga potwierdzonej pary. Zgodność pozostałych warunków pomiaru podlega ADR 0266.

@@ -9,7 +9,7 @@ import pytest
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/d3d-summary.py"
 
 
-def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label=None):
+def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label=None, target_fps=60):
     directory = root / run
     directory.mkdir()
     report = {
@@ -19,6 +19,8 @@ def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label
     }
     if build_label is not None:
         report["run"] = {"buildLabel": build_label}
+    if target_fps is not None:
+        report["display"] = {"targetFrameRate": target_fps}
     (directory / "pc-report.json").write_text(json.dumps(report), encoding="utf-8")
 
 
@@ -59,11 +61,62 @@ def test_complete_pair_keeps_metrics_verdicts_and_quit_log(tmp_path, monkeypatch
     code, output = run_summary(tmp_path, monkeypatch, capsys)
     assert code == 0
     assert "Direct3D11=1, Direct3D12=1" in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1, Direct3D12=1. komplet." in output
     assert "Zgodność etykiet A/B: ZGODNE." in output
     assert "Zestaw A/B kompletny." in output
     assert "| d3d12-label | Direct3D 11.0 [level 11.1] | PASS | 100 | - | - | 16.67 |" in output
     assert "| d3d11-label | Direct3D 12 [level 12.1] | FAIL | 100 | - | - | 26.08 |" in output
     assert "- d3d12-quit1 exit=0" in output
+
+
+def test_different_fps_targets_keep_both_measurements_but_fail_comparison(tmp_path, monkeypatch, capsys):
+    write_report(tmp_path, "nominally-uncapped", "Direct3D11", 16.67, build_label="abc", target_fps=60)
+    write_report(tmp_path, "nominally-high60", "Direct3D12", 8.90, build_label="abc", target_fps=1000)
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 2
+    assert "Pokrycie A/B: Direct3D11=1, Direct3D12=1" in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1, Direct3D12=0. brak Direct3D12." in output
+    assert "Pokrycie trybu 1000 FPS: Direct3D11=0, Direct3D12=1. brak Direct3D11." in output
+    assert "| nominally-uncapped | Direct3D11 | PASS | 100 | - | - | 16.67 |" in output
+    assert "| nominally-high60 | Direct3D12 | PASS | 100 | - | - | 8.90 |" in output
+    assert "Zestaw A/B niekompletny." in output
+
+
+def test_each_known_mode_has_its_own_counts(tmp_path, monkeypatch, capsys):
+    for fps in (60, 1000):
+        for api in ("Direct3D11", "Direct3D12"):
+            write_report(tmp_path, f"{api}-{fps}", api, 16.67, build_label="abc", target_fps=fps)
+    write_report(tmp_path, "repeat", "Direct3D11", 16.67, build_label="abc")
+    write_report(tmp_path, "invalid", "Direct3D12", None, "INVALID", build_label="other", target_fps=30)
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 0
+    assert "Pokrycie A/B: Direct3D11=3, Direct3D12=2" in output
+    assert [line for line in output.splitlines() if line.startswith("Pokrycie trybu")] == [
+        "Pokrycie trybu 60 FPS: Direct3D11=2, Direct3D12=1. komplet.",
+        "Pokrycie trybu 1000 FPS: Direct3D11=1, Direct3D12=1. komplet.",
+    ]
+    assert "| invalid | Direct3D12 | INVALID |" in output
+
+
+@pytest.mark.parametrize("old_target", [None, "60", True])
+def test_unverified_fps_preserves_api_coverage(tmp_path, monkeypatch, capsys, old_target):
+    write_report(tmp_path, "legacy-11", "Direct3D11", 16.67, build_label="abc", target_fps=None)
+    write_report(tmp_path, "legacy-12", "Direct3D12", 8.90, build_label="abc", target_fps=old_target)
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 0
+    assert "Zgodność trybu A/B: UNVERIFIED. Bez potwierdzonego celu FPS: Direct3D11=1, Direct3D12=1." in output
+    assert "Pokrycie obu API kompletne." in output
+    assert "Zestaw A/B kompletny." not in output
+
+    write_report(tmp_path, "known-11", "Direct3D11", 16.67, build_label="abc")
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 2
+    assert "Pokrycie A/B: Direct3D11=2, Direct3D12=1" in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1, Direct3D12=0. brak Direct3D12." in output
+    assert "Zgodność trybu A/B: UNVERIFIED." in output
 
 
 def test_mixed_builds_keep_both_measurements_but_fail_comparison(tmp_path, monkeypatch, capsys):
@@ -113,6 +166,7 @@ def test_invalid_run_stays_visible_without_covering_its_api(tmp_path, monkeypatc
     assert invalid_row in output
     assert "Direct3D11=1, Direct3D12=0" in output
     assert "Brak ważnych pomiarów dla: Direct3D12\n" in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1, Direct3D12=0. brak Direct3D12." in output
 
     write_report(tmp_path, "d3d11-label", "Direct3D 12 [level 12.1]", 28.0, valid_verdict, frames=5100, build_label="abc")
     code, output = run_summary(tmp_path, monkeypatch, capsys)
