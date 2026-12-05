@@ -3328,3 +3328,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na grafie testowym rzadka oś odzyskała `under` i `seat=file` przy 24 kamerach. Na danych regionu C liczba kamer wyniosła 403 przed i po, `under` 28 → 57, `on` 6 → 6. Porównano wszystkie pozycje i kierunki patrzenia. Obejrzano obie plansze PNG.
 - Następny krok: zapisać raport i opublikować `Copy-Item -Path 'artifacts/codex-b511-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b511-s25' -Force`.
+
+- Krok 6. Opublikowano WYNIKI.md z propozycją wpisu B-511, dwiema planszami i logami. Zweryfikowano SHA-256 15 plików oraz 14 odnośników. Odbiór offline zaliczony. Unity i świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b511-s25/WYNIKI.md' -Encoding utf8`, potem Visual QA `au_r_s2560` w High clear i overcast na parze eksportów.
