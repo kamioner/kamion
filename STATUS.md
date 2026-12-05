@@ -3336,3 +3336,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Porównano 836 raportów, w tym 51 rund 10–60, i wpisy w repo. Wybrano dwie luki do odtworzenia. Pusty audyt audio odrzucono jako powtórkę B-305.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r61-s25/proba-zakresu.py` oraz `pwsh -NoProfile -File artifacts/codex-backlog-r61-s25/proba-guid.ps1`.
+
+- Krok 3. Oba etapy dały łącznie 8 błędnych akceptacji schematu w trybach scope i scenes. Po błędzie zapisu sceny ponowienie zwróciło 0 i zostawiło 1 stare odwołanie do prefabrykatu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/dist/test_build12_region_scenes.py tests/dist/test_build12_reimport_b317.py`.
