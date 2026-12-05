@@ -3166,3 +3166,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/dist tests/scripts tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - Krok 3. Pytest 870/870 (209,72 s), wszystkie cztery testy budżetowe GIS zielone. Obejrzano PNG prób i archiwalną parę High clear/overcast. Raport i dowody opublikowano do centralnego artifacts/codex-backlog-r52-s25. Kafle do odświeżenia: 0. Świeży odbiór #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r52-s25/WYNIKI.md'
+
+## codex-b493-s25
+
+- Krok 1. Sprawdzono zasady, ADR 0276 i 0235, HANDOVER oraz raporty. Na bazie 3ca84423b brak poprawki B-493. B-319 usuwa skróty korytarza po utracie sceny, a B-470 zachowuje zwykłe skróty przy nieznanym zakresie.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b493-s25/proba.py przed`.
