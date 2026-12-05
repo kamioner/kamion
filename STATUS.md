@@ -3015,3 +3015,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b475-s25
 - Krok 1. Sprawdzono HANDOVER, centralne WYNIKI i producenta audytu. B-475 pozostaje otwarte. Sonda przed zmianą dała przy checked=0 PASS/0, 7 kontroli PASS i 2/2 kadry. Test regresji odtworzył błąd (1 porażka, 12 zaliczonych).
 - Następny krok po wdrożeniu kontroli pokrycia: `pwsh -NoProfile -File artifacts/codex-b475-s25/proba.ps1 -Faza po`
+
+- Krok 2. Kontrola siatek wymaga dodatniej liczby całkowitej. Sonda po zmianie zwróciła FAIL/1 dla zera, PASS/0 dla jedynki i FAIL/1 przy braku normalnych lub eksportu. Wszystkie próby zachowały 2/2 kadry. Przy zerze JSON i Markdown zawierają powód.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3` i osobno cztery bramki budżetowe GIS.
