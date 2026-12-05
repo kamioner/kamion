@@ -3257,3 +3257,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-502 i dowodami. Zweryfikowano SHA-256 47 plików oraz 16 odnośników. Kafle do odświeżenia: 0. Przejazd playera #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b502-s25/WYNIKI.md' -Encoding utf8` i wykonać kontrolę na playerze według komendy w raporcie.
+
+## codex-b505-s25
+
+- Krok 1. Przeczytano reguły, standard anti-slop, ADR 0080 i raport rundy 56. Kod na bazie `eb64718f0` nie odrzuca zera klatek. HANDOVER i raporty nie wykazały wcześniejszego wdrożenia B-505.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b423.py -k unusable_directory` po dodaniu regresji.
