@@ -3384,3 +3384,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano sześć przypadków regresji. Przed poprawką kontrola przeszła, cztery wejścia częściowe lub puste nie ustawiły kodu 2, a brak pierwszego katalogu przerwał porównanie przez `FileNotFoundError`.
 - Następny krok: poprawić obsługę `frames` i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py`.
+
+- Krok 3. Skan `frames` zgłasza każdy błąd odczytu i puste katalogi. Zachowuje dostępne podsumowania i kończy kodem 2, także gdy katalogu nie da się otworzyć. Zaliczone 36 testów CLI.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a także perf, audio i sondę przed/po.
