@@ -3057,3 +3057,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 47, HANDOVER i plan #12. B-478 i B-479 są już w bazie `a83cd2394`. Wytypowano trzy przypadki do odtworzenia w preflighcie GLB, pakowaniu i analizie D83.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r48-s25/proba.py`.
+
+- Krok 2. Trzy sondy odtworzyły duplikat README w ZIP, PASS przy nakładaniu elementów GLB oraz zmianę dopasowania D83 od obcego raportu. Wyjścia i wejścia zapisano w katalogu dowodów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
