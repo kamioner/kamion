@@ -100,16 +100,27 @@ def reject_json_constant(value: str) -> None:
     raise ValueError(f"niedozwolona stała {value}")
 
 
+def check_glb_accessor_view_indices(accessors: object, view_count: int) -> None:
+    if not isinstance(accessors, list):
+        return
+    for index, accessor in enumerate(accessors):
+        if not isinstance(accessor, dict) or "bufferView" not in accessor:
+            continue
+        view_index = accessor["bufferView"]
+        if type(view_index) is not int or not 0 <= view_index < view_count:
+            raise ValueError(
+                f"accessors[{index}].bufferView={view_index!r}: "
+                f"oczekiwano całkowitego indeksu w tablicy bufferViews (liczba widoków: {view_count})"
+            )
+
+
 def check_glb_accessor_ranges(accessors: object, views: list) -> None:
     if not isinstance(accessors, list):
         return
     for index, accessor in enumerate(accessors):
-        if not isinstance(accessor, dict):
+        if not isinstance(accessor, dict) or "bufferView" not in accessor:
             continue
-        view_index = accessor.get("bufferView")
-        # Sprawdzenie dotyczy bezpośrednio wskazanego widoku osadzonego bufora.
-        if type(view_index) is not int or not 0 <= view_index < len(views):
-            continue
+        view_index = accessor["bufferView"]
         view = views[view_index]
         if not isinstance(view, dict) or type(view.get("buffer")) is not int or view["buffer"] != 0:
             continue
@@ -206,6 +217,10 @@ def check_glb_header(path: Path) -> None:
                 bin_size = section_size
             offset = stream.seek(section_size, 1)
 
+        accessors = document.get("accessors")
+        views = document.get("bufferViews")
+        check_glb_accessor_view_indices(accessors, len(views) if isinstance(views, list) else 0)
+
         buffers = document.get("buffers")
         if not isinstance(buffers, list) or not buffers:
             return
@@ -225,7 +240,6 @@ def check_glb_header(path: Path) -> None:
                 "(dopuszczalne wyrównanie BIN: 0–3 B)"
             )
 
-        views = document.get("bufferViews")
         if not isinstance(views, list):
             return
         for index, view in enumerate(views):
@@ -252,7 +266,7 @@ def check_glb_header(path: Path) -> None:
                     f"bufferViews[{index}]: zakres [{view_offset}, {view_end}) B "
                     f"poza osadzonym buforem buffers[0].byteLength={byte_length} B"
                 )
-        check_glb_accessor_ranges(document.get("accessors"), views)
+        check_glb_accessor_ranges(accessors, views)
 
 
 def reimport_errors(region_ids: list[str]) -> list[str]:

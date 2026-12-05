@@ -231,6 +231,52 @@ def test_embedded_accessor_stride_in_reimport(preflight, tmp_path, capsys, strid
         assert not result.err
 
 
+@pytest.mark.parametrize("reference,view_count", [
+    pytest.param(0, 1, id="valid-zero"),
+    pytest.param(1, 1, id="past-last-view"),
+    pytest.param(-1, 1, id="negative"),
+    pytest.param("0", 1, id="string"),
+    pytest.param(False, 1, id="boolean"),
+    pytest.param(None, 1, id="null"),
+    pytest.param(0, 0, id="missing-view-table"),
+])
+def test_buffer_view_reference_in_reimport(preflight, tmp_path, capsys, reference, view_count):
+    accessor = {"bufferView": reference, "componentType": 5126, "type": "VEC3", "count": 3}
+    metadata = {"bufferViews": [{"buffer": 0, "byteLength": 36}]} if view_count else {}
+    content = glb_with_buffer({"byteLength": 36}, 36, accessors=[accessor], **metadata)
+    (tmp_path / CHUNK).write_bytes(content)
+
+    code = preflight()
+    result = capsys.readouterr()
+    if type(reference) is int and 0 <= reference < view_count:
+        assert code == 0
+        assert not result.err
+    else:
+        assert code == 1
+        assert not result.out
+        assert CHUNK.as_posix() in result.err
+        assert f"accessors[0].bufferView={reference!r}" in result.err
+        assert f"liczba widoków: {view_count}" in result.err
+    assert (tmp_path / CHUNK).read_bytes() == content
+
+
+@pytest.mark.parametrize("sparse", [False, True], ids=["zero-filled", "sparse"])
+def test_accessor_without_buffer_view_keeps_existing_behavior(preflight, tmp_path, capsys, sparse):
+    views = [{"buffer": 0, "byteLength": 1}, {"buffer": 0, "byteOffset": 4, "byteLength": 12}]
+    accessor = {"componentType": 5126, "type": "VEC3", "count": 3}
+    if sparse:
+        accessor["sparse"] = {
+            "count": 1, "indices": {"bufferView": 0, "componentType": 5121},
+            "values": {"bufferView": 1},
+        }
+    (tmp_path / CHUNK).write_bytes(
+        glb_with_buffer({"byteLength": 16}, 16, bufferViews=views, accessors=[accessor])
+    )
+
+    assert preflight() == 0
+    assert not capsys.readouterr().err
+
+
 def test_embedded_accessor_is_checked_without_reading_bin(preflight):
     views = [{"buffer": 0, "byteLength": 37}]
     accessors = [{"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3}]
