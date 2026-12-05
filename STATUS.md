@@ -2965,3 +2965,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b464-s25 · implementacja i próby
 - Runner sprawdza manifest, kwalifikację plików i wynik kopiowania przed zmianą katalogu docelowego. 9 prób offline zaliczonych, w tym odtworzenie i ponowienie dwóch etapów publikacji.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b464-s25 · wznowienie i dowody
+- Test odtwarza też potwierdzony kafel po przerwanym sprzątaniu oraz uszkodzenie SHA-256 po prawdziwym robocopy. Obejrzano dwie plansze diagnostyczne i archiwalną parę High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-b464-s25/pytest-gis.log,artifacts/codex-b464-s25/pytest-audio.log,artifacts/codex-b464-s25/pytest-perf.log -Tail 6`.

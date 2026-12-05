@@ -2,7 +2,14 @@ param([switch]$Baseline)
 
 $ErrorActionPreference = 'Stop'
 $runtime = "$PSScriptRoot/../../artifacts/lead-s25/redo-runner/runtime.ps1"
-. $runtime
+if ($Baseline) {
+    $base = 'fa5b0d93d37f640bbc4fb89fed84a6520aff68ab'
+    $oldRuntime = git -C "$PSScriptRoot/../.." show "${base}:artifacts/lead-s25/redo-runner/runtime.ps1"
+    if ($LASTEXITCODE) { throw "Nie znaleziono źródłowej wersji runnera: $base" }
+    . ([scriptblock]::Create($oldRuntime -join "`n"))
+} else {
+    . $runtime
+}
 
 # Override only runner dependencies that refer to real checkouts or disk reserves.
 function Assert-Prepared($Plan) {}
@@ -91,14 +98,18 @@ function Assert-Success {
     Assert-Test (!(Test-Path -LiteralPath "$(Split-Path $dest)/.redo-publish-test.tile")) 'Pozostał katalog transakcji'
 }
 
-# Real robocopy for normal cases. The injected results model a partial copy and a
-# nominally successful copy that left incorrect bytes in the staging directory.
+# Real robocopy for normal cases and the simulated bit-for-bit verification failure.
 function robocopy {
     if ($script:copyFault) {
         Write-FixtureFile "$($args[1])/world/chunk_0_0.glb" 'partial'
         $global:LASTEXITCODE = $script:copyFault.Code
     }
-    else { & robocopy.exe @args }
+    else {
+        & robocopy.exe @args
+        if ($script:corruptCopy -and $LASTEXITCODE -lt 8) {
+            Write-FixtureFile "$($args[1])/world/far_field.glb" 'bad-far_field.glb'
+        }
+    }
 }
 
 $tempRoot = Join-Path ([IO.Path]::GetTempPath()) "redo-publish-test-$([guid]::NewGuid())"
@@ -116,7 +127,7 @@ try {
         return
     }
     Assert-Rejection 'Brak pliku eksportu.*far_field\.glb'
-    Write-Host 'PASS missing-far published=0 previous-intact=1'
+    Write-Host "PASS missing-far published=0 previous-intact=1 destination-files=$(@(Get-FixtureFiles $dest).Count)"
 
     New-Fixture 'sha-mismatch'
     Write-FixtureFile "$source/world/far_field.glb" 'bad-far_field.glb'
@@ -160,9 +171,9 @@ try {
     Write-Host 'PASS interrupted-copy first-published=0 previous-intact=1 retry-published=1'
 
     New-Fixture 'wrong-copy'
-    $script:copyFault = @{ Code=1 }
-    Assert-Rejection 'Rozbieżność kopii publikacji'
-    $script:copyFault = $null
+    $script:corruptCopy = $true
+    Assert-Rejection 'Rozbieżność kopii publikacji.*far_field\.glb'
+    $script:corruptCopy = $false
     Write-Host 'PASS wrong-copy robocopy-code=1 published=0 previous-intact=1'
 
     New-Fixture 'interrupted-swap'
@@ -179,6 +190,18 @@ try {
     Publish-RedoRun $plan
     Assert-Success
     Write-Host 'PASS interrupted-swap previous-restored=1 retry-published=1'
+
+    New-Fixture 'interrupted-cleanup'
+    $transaction = "$(Split-Path $dest)/.redo-publish-test.tile"
+    [IO.Directory]::CreateDirectory($transaction) | Out-Null
+    [IO.Directory]::Move($dest, "$transaction/previous")
+    & robocopy.exe $source $dest /E | Out-Null
+    if ($LASTEXITCODE -ge 8) { throw 'Nie udało się przygotować opublikowanej atrapy' }
+    Write-FixtureFile "$dest/local/keep.txt" 'destination-only'
+    Write-FixtureFile "$run/tiles/tile.published" ''
+    Publish-RedoRun $plan
+    Assert-Success
+    Write-Host 'PASS interrupted-cleanup published=1 status-reconciled=1 scratch-removed=1'
 }
 finally {
     $resolved = [IO.Path]::GetFullPath($tempRoot)
