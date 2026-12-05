@@ -3274,3 +3274,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z wierszem B-504 i obrazami przed/po. Porównano SHA-256 83 plików i sprawdzono 14 odnośników. Kafle do odświeżenia: 0. Player #12 i świeże kadry High: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b504-s25/WYNIKI.md' -Encoding utf8`, potem pod slotem heavy `pwsh tools/audio/lufs_runs.ps1 -Exe $exe12 -OutDir $out12 -Sets el -Scenarios straight -Tier High` i sprawdzić kopię WAV z wadliwą próbką.
+
+## codex-backlog-r58-s25
+
+- Krok 1. Zweryfikowano czystą gałąź zadania na 3b30757ca. Przeczytano zasady repozytorium, standard grafiki oraz raport rundy 57. Zadanie obejmuje propozycje poparte próbami offline.
+- Następny krok: `rg --files scripts tools | rg 'build12|package|pacing|pc_metrics|artifact|verify'`, następnie porównać kandydatury z raportami rund 10–57.
