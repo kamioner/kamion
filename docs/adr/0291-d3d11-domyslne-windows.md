@@ -97,3 +97,7 @@ liczbę ważnych pomiarów dla każdego API potwierdzonego przez `system.graphic
 tak samo jak `PASS`. Kod 0 potwierdza ważny pomiar na obu API. Przy braku ważnego pomiaru skrypt wymienia
 każde brakujące API i zwraca kod 2.
 Odbiór porównania wymaga także sprawdzenia warunków przebiegów oraz ich werdyktów zgodnie z ADR 0266.
+
+Od B-466 błąd odczytu, dekodowania lub formatu `pc-report.json` daje osobny wiersz z nazwą przebiegu,
+ścieżką pliku i przyczyną. Raport z błędem nie zwiększa licznika. Jeżeli pozostałe raporty pokrywają oba
+API, skrypt kończy się kodem 0 i wyświetla ostrzeżenie. Przy brakującym API obowiązuje kod 2.

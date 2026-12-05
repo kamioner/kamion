@@ -18,6 +18,38 @@ def format_cell(value):
     return str(value)
 
 
+def report_object(parent, field, *, optional=False):
+    value = parent.get(field)
+    if value is None and optional:
+        return {}
+    if not isinstance(value, dict):
+        raise ValueError(f"pole {field!r} musi być obiektem JSON")
+    return value
+
+
+def read_measurement(path):
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(report, dict):
+        raise ValueError("raport musi zawierać obiekt JSON")
+    verdict = report.get("verdict")
+    if not isinstance(verdict, str) or not verdict.strip():
+        raise ValueError("pole 'verdict' jest wymagane jako niepusty tekst")
+    api = report_object(report, "system", optional=True).get("graphicsApi")
+    metrics = report_object(report, "metrics")
+    frame = report_object(metrics, "frame_ms", optional=True)
+    over = report_object(metrics, "frames_over", optional=True)
+    process = report_object(metrics, "process", optional=True)
+    return (
+        api, verdict, metrics.get("frames_window"),
+        frame.get("p50"), frame.get("p95"), frame.get("p99"), frame.get("max"),
+        report_object(over, "100", optional=True).get("count"),
+        report_object(process, "private_mb", optional=True).get("peak"),
+        report_object(process, "gpu_dedicated_mb", optional=True).get("peak"),
+        report_object(metrics, "cpu_main_ms", optional=True).get("p50"),
+        report_object(metrics, "gpu_ms", optional=True).get("p50"),
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
@@ -29,28 +61,24 @@ def main():
 
     counts = dict.fromkeys(REQUIRED_APIS, 0)
     rows = []
+    report_errors = 0
     for report_path in sorted(root.glob("*/pc-report.json")):
-        report = json.loads(report_path.read_text(encoding="utf-8"))
-        api = (report.get("system") or {}).get("graphicsApi")
-        verdict = report["verdict"]
+        run = report_path.parent.name
+        try:
+            api, verdict, *metrics = read_measurement(report_path)
+        except (OSError, ValueError, RecursionError) as error:
+            detail = f"BŁĄD: {report_path} ({type(error).__name__}: {error})"
+            detail = " ".join(detail.splitlines()).replace("|", "&#124;")
+            rows.append((run, None, detail) + (None,) * 10)
+            report_errors += 1
+            continue
+
+        rows.append((run, api, verdict, *metrics))
         if verdict != "INVALID" and isinstance(api, str):
             # Unity zapisuje np. "Direct3D 11.0 [level 11.1]" i "Direct3D 12 [level 12.1]".
             match = re.match(r"Direct3D\s*(11|12)(?=$|[\s.])", api.strip(), re.IGNORECASE)
             if match:
                 counts[f"Direct3D{match[1]}"] += 1
-
-        metrics = report["metrics"]
-        frame = metrics.get("frame_ms") or {}
-        over = metrics.get("frames_over") or {}
-        process = metrics.get("process") or {}
-        rows.append((
-            report_path.parent.name, api, verdict, metrics.get("frames_window"),
-            frame.get("p50"), frame.get("p95"), frame.get("p99"), frame.get("max"),
-            (over.get("100") or {}).get("count"), (process.get("private_mb") or {}).get("peak"),
-            (process.get("gpu_dedicated_mb") or {}).get("peak"),
-            (metrics.get("cpu_main_ms") or {}).get("p50"),
-            (metrics.get("gpu_ms") or {}).get("p50"),
-        ))
 
     print("| run | API (run.json) | werdykt | klatki | p50 | p95 | p99 | max | >100ms | private MB | VRAM MB | CPU p50 | GPU p50 |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
@@ -64,6 +92,8 @@ def main():
                 print("- " + line)
 
     print()
+    if report_errors:
+        print(f"Ostrzeżenie: liczba błędnych raportów pc-report.json pominiętych w pokryciu A/B: {report_errors}.")
     print("Pokrycie A/B: " + ", ".join(f"{api}={count}" for api, count in counts.items()))
     missing = [api for api, count in counts.items() if count == 0]
     if missing:
