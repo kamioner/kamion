@@ -3445,3 +3445,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/dist/test_build12_region_scenes.py tests/dist/test_build_hygiene.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 4. Pytest przez wgpy.cmd zaliczył 585/585, w tym 77/77 GIS. Obejrzano cztery PNG i zapisano WYNIKI.md z kryteriami integracji. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12, z ustawionymi `$stage` i `$meta.log`. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log`
+
+## codex-b529-s25 — B-529
+
+- Krok 1. Runda 68, HANDOVER i raporty potwierdzają otwarte B-529. Parser waliduje prywatną pamięć, a `gpu_dedicated_mb` nadal przechodzi przez ogólny odczyt. Przeczytano ADR 0266 i odbiór B-483.
+- Następny krok po przygotowaniu sondy. `pwsh -NoProfile -File artifacts/codex-b529-s25/proba.ps1 -Faza przed`
