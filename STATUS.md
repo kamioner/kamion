@@ -3353,3 +3353,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa na dwóch scenach dla obu prefabów daje 6/11 zgodnych asercji. Po zdjęciu blokady kod wynosi 0, ale dla obu pojazdów zweryfikowano po 1 starym odwołaniu. Przypadek osieroconego `.meta` także nie przechodzi.
 - Następny krok: zapisywać sceny przed `.meta` i ponowić `pwsh -NoProfile -File tests/scripts/test-repin-generated-guids.ps1`.
+
+- Krok 3. Sceny są zapisywane przed `.meta` z wymianą pliku po zapisaniu go obok. Brak pliku prefabu pomija przypięcie. Po poprawce 11/11 asercji, w tym 0 starych i 2 zgodne odwołania dla każdego pojazdu po ponowieniu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf i audio.
