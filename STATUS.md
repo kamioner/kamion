@@ -3228,3 +3228,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 54, HANDOVER i kod potwierdzają lukę B-499. Na bazie 3d47a2124 wrapper bez logu sprawdza sceny regionów, a wymagania Boot i DrivingLab działają tylko przy odczycie logu.
 - Następny krok: `rg -n 'def _base_scenes|def check|STARTUP_SCENES' scripts/package-windows.py scripts/check-build-scenes.py scripts/build12-scope.py`, potem sonda bazowa i testy regresji.
+
+- Krok 2. Próby na obu etapach odtworzyły 18 błędnych akceptacji (kod 0), przy 26 zaliczonych kontrolach. Zapisano pytest-przed.log i przed.xml.
+- Następny krok: wdrożyć sprawdzenie ustawień bez logu, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/dist/test_build12_region_scenes.py`.
