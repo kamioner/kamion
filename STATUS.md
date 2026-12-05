@@ -2922,3 +2922,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pełna bramka odrzuca utratę próbek frame_ms lub working_set_mb i podaje wejście, pole oraz licznik. Testy raportu streamingu: 73/73.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Sonda CLI przed i po potwierdziła 4 zmiany kodu 0 → 1 oraz zachowanie statystyk we wszystkich 7 próbach. Cały zestaw pytest: 150/150 w 64,85 s.
+- Następny krok po obejrzeniu PNG i zapisaniu raportu: `Get-Content -Encoding utf8 artifacts/codex-b459-s25/WYNIKI.md`.
