@@ -3245,3 +3245,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, standard anti-slop, ADR 0010 i 0269, HANDOVER, raporty i historię skryptu. Gałąź zawiera B-425 i B-494. W B-503 nadal wszystkie rzędy dziedziczą wysokość pierwszego kadru.
 - Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py -k contact_sheet` na dotychczasowym składzie.
+
+- Krok 2. Trzy regresje na bazowym składzie zgłosiły błąd: układ mieszany, odwrócone proporcje i kolejna strona z niepełnym rzędem.
+- Następny krok: zmienić skład planszy i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
