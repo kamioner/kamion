@@ -3074,3 +3074,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Agregacja porównuje skróty z plikami przebiegu, zgłasza odrzucony raport aktualny i sprawdza raport pierwotny. 39 testów analizatora zaliczonych, w tym 9 nowych przypadków.
 - Następny krok: `Push-Location tools/pcperf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests; Pop-Location`.
+
+- Krok 3. Pełny pakiet PC perf: 240 zaliczonych. W sondzie z takim samym podmienionym wejściem punkt d wrócił z 40 do 16 ms, a model z (−28, 15, 16) do (2, 3, 4). Porównano PNG i archiwalną parę High clear/overcast.
+- GIS: 73 zaliczone, te same 4 porażki co w rundzie 48 (kamera stretch_04 w C, 2 007 182 trójkąty wobec limitu 2 000 000, po korekcie typologii 2 007 038).
+- Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/pcperf/sweep/analyze.py $kopiowanaSeria`. Raport i dowody w `artifacts/codex-b482-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
