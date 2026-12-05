@@ -3205,3 +3205,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dystrybucja i cztery wymagane bramki GIS 448/448, perf 111/111, audio 280/280 z ostrzeżeniem SciPy o długości segmentu. Niezależny przegląd `caf77dd3c` bez istotnych uwag.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b495-s25/proba.py`, następnie obejrzeć PNG i opublikować raport z dowodami.
+
+- Krok 4. Sonda przed i po dała 18 przebiegów, 5 przypadków poprawionych z 0/0 na 1/1 i zachowane 4 przypadki kontrolne. Obejrzano cztery PNG. Opublikowano WYNIKI.md i dowody, potwierdzono SHA-256 12 plików i istnienie 13 celów odnośników. Kafle do odświeżenia z powodu poprawki: 0. Unity i przypięte produkty #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b495-s25/WYNIKI.md' -Encoding utf8`, potem preflight właściwego etapu i kontrola planowego importu.
