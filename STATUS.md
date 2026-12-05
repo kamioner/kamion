@@ -3415,3 +3415,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 65, ADR 0080 i powiązania raportu Gate 3. Wybrano do odtworzenia dwie luki narzędzi odbioru na osobnych plikach.
 - Następny krok uruchomić `& $wg -X utf8 -B artifacts/codex-backlog-r66-s25/proba.py` z katalogu worktree.
+
+- Krok 2. Próby potwierdziły pozostawienie starego PASS po ucięciu PNG oraz wzrost średniej mediany luminancji z 47,06% do 62,75% przy zamianie kamery. Dane syntetyczne, bez uruchamiania Unity.
+- Następny krok sprawdzić `Get-Content artifacts/codex-backlog-r66-s25/pytest.log`, przejrzeć PNG i domknąć raport z deduplikacją.
