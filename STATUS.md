@@ -3384,3 +3384,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 846 raportów centralnych, w tym 54/54 rund 10–63. Odtworzono B-521 po odłączeniu katalogu źródłowego i B-522 po usunięciu pełnego wiersza CSV. Pierwszy zestaw pytest zaliczył 250 testów.
 - Następny krok: `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1` oraz `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_stream_report_0273.py`, następnie przegląd PNG i publikacja WYNIKI.md.
+
+- Krok 3. Zaliczone 338 testów pytest oraz regresja pakowania PowerShell. Obejrzano dwie plansze prób i archiwalne PNG High clear/overcast. Opublikowano `artifacts/codex-backlog-r64-s25/WYNIKI.md`, sprawdzono 27 odnośników i zgodność SHA-256 21 plików po kopiowaniu. Świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r64-s25/proba.py` z katalogu repozytorium z dowodami, następnie zlecić B-521 i B-522 według kryteriów w raporcie.
