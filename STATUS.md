@@ -2976,3 +2976,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano plansze przed i po z archiwalnym High clear/overcast. Testy: GIS i dist 382/382, perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy. WYNIKI.md i dowody są w obu katalogach. Potwierdzono SHA-256 12/12 plików. Unity, player, import i generatory: 0. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b465-s25/WYNIKI.md'` i odbiór kopii paczki oraz DrivingLab według raportu.
+
+## codex-backlog-r43-s25 · rozpoznanie
+- Baza 35fcc9d92. Przejrzano zasady, raport rundy 42, BACKLOG, ODBIOR-12, HANDOVER i ADR 0229, 0266, 0271, 0273 oraz 0276. Do sond wybrano konflikt aliasu z ID regionu oraz pozostały skrót pojedynczego regionu po ponownym postbuildzie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r43-s25/proba.py` na wyłącznie syntetycznych wejściach w katalogu dowodów.
