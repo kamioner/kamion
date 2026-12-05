@@ -1,6 +1,7 @@
 {
  "by_kind": {
   "arrow_no_exit": 9,
+  "furniture_in_lane": 1,
   "lane_blind_end": 53,
   "marking_off_carriageway": 2,
   "obstacle_in_lane": 8
@@ -71,6 +72,20 @@
    ],
    "turn_lanes": "reverse;left",
    "what": "left"
+  },
+  {
+   "chain": "c:w229156295:2377860450-2377860387",
+   "e": -899.83,
+   "junction": null,
+   "kind": "furniture_in_lane",
+   "lat": 53.1099295,
+   "lon": 23.1110926,
+   "n": 552.19,
+   "on_route": true,
+   "osm_ways": [
+    229156295
+   ],
+   "what": "furniture"
   },
   {
    "chain": "c:w294819729:5959771531-3180602938",
@@ -1395,10 +1410,11 @@
    "what": "sidewalk"
   }
  ],
- "count": 72,
+ "count": 73,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
  "on_route": {
   "arrow_no_exit": 4,
+  "furniture_in_lane": 1,
   "lane_blind_end": 2,
   "obstacle_in_lane": 4
  },

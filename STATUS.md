@@ -3459,3 +3459,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zaliczone 328/328 dla zakresu #12 i GIS (77/77 budżetów), 111/111 perf i 286/286 audio z jednym ostrzeżeniem SciPy. Obejrzano cztery PNG. Raport i dowody przygotowano w `artifacts/codex-b528-s25/`. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 i integracji, z zatwierdzonym `$stage`. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`. Kontrola Unity i High clear/overcast według WYNIKI.md.
+
+## codex-build12-integ2-s25 — przejęcie delta2
+- Tor przypięty do 04ad18dcde. Przejęto 25 plików. Publikacja 776/776, biblioteki 261/261, KNAV/KRTG z metadanymi 16/16.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-build12-integ2-s25/gates.ps1` (przygotowanie bramek i dowodów §5–6).
