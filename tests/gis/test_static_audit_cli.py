@@ -222,6 +222,59 @@ def test_road_sky_requires_requested_frames_in_each_directory(problem, tmp_path,
         assert "median road RGB 80/80/80" in result.out
 
 
+@pytest.mark.parametrize("case", ["complete", "empty", "empty second", "corrupt", "mixed", "missing first"])
+def test_road_sky_unfiltered_frames_report_incomplete_directories(case, tmp_path, monkeypatch, capsys):
+    complete = tmp_path / "complete"
+    complete.mkdir()
+    Image.new("RGB", (160, 90), (80,) * 3).save(complete / "route-a.png")
+    Image.new("RGB", (160, 90), (140,) * 3).save(complete / "route-b.png")
+
+    problem = tmp_path / "problem"
+    if case != "missing first":
+        problem.mkdir()
+    if case in {"corrupt", "mixed"}:
+        for filename in ("route-b.png", "route-c.jpg"):
+            (problem / filename).write_bytes(b"not an image")
+    if case == "mixed":
+        Image.new("RGB", (160, 90), (80,) * 3).save(problem / "route-a.png")
+
+    directories = {
+        "complete": [complete],
+        "empty second": [complete, problem],
+        "missing first": [problem, complete],
+    }.get(case, [problem])
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [str(script), "frames", *map(str, directories)])
+
+    if case == "complete":
+        runpy.run_path(str(script), run_name="__main__")
+    else:
+        with pytest.raises(SystemExit) as exc:
+            runpy.run_path(str(script), run_name="__main__")
+        assert exc.value.code == 2
+    result = capsys.readouterr()
+
+    if complete in directories:
+        assert f"{complete}: n=2" in result.out
+        assert "median road RGB 110/110/110" in result.out
+        assert str(complete) not in result.err
+    if problem in directories:
+        count = 1 if case == "mixed" else 0
+        assert f"{problem}: n={count}" in result.out
+        if case == "missing first":
+            assert f"{problem}: could not list frames" in result.err
+        elif not count:
+            assert f"{problem}: no frames measured" in result.err
+        else:
+            assert "no frames measured" not in result.err
+            assert "median road RGB 80/80/80" in result.out
+    if case in {"corrupt", "mixed"}:
+        assert f"{problem}: frame 'route-b': could not read route-b.png" in result.err
+        assert f"{problem}: frame 'route-c': could not read route-c.jpg" in result.err
+    if case == "complete":
+        assert not result.err
+
+
 @pytest.mark.parametrize("selection", [[], ["--only", "route-a,route-b"]], ids=["all", "only"])
 def test_road_sky_excludes_duplicate_frame_inputs_per_directory(selection, tmp_path, monkeypatch, capsys):
     clear = tmp_path / "clear"

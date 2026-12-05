@@ -11,8 +11,9 @@ Photos: only overcast candidates are kept (sky share >= 12 %, sky saturation < 9
 usage:
   uv run --project tools/worldgen python scripts/road-sky-metrics.py photos <dir> [...]
   uv run --project tools/worldgen python scripts/road-sky-metrics.py frames <dir> [...] [--only id,id]
-  With frames --only, each directory must supply every requested ID. Missing or unreadable
-  frames produce exit code 2, and measurements from readable frames are still printed.
+  In frames, unreadable inputs or directories produce exit code 2, and available measurements
+  are still printed. Without --only, each directory must yield at least one measurement.
+  With --only, each directory must supply every requested ID.
   In frames, multiple inputs for the same ID in a directory are excluded and produce exit code 2.
   Either mode accepts --box x0,y0,x1,y1 (normalized bounds in [0, 1], increasing on both axes).
   Pixel bounds are truncated after scaling. An empty road ROI is reported per image.
@@ -124,9 +125,10 @@ if __name__ == "__main__":
         try:
             files = sorted(Path(d).rglob("*")) if mode == "photos" else sorted(Path(d).iterdir())
         except OSError as exc:
-            if not requested:
+            if mode != "frames":
                 raise
-            print(f"{d}: could not list frames ({', '.join(sorted(requested))}): {exc}", file=sys.stderr)
+            selection = f" ({', '.join(sorted(requested))})" if requested else ""
+            print(f"{d}: could not list frames{selection}: {exc}", file=sys.stderr)
             report(rows, d)
             incomplete = True
             continue
@@ -154,7 +156,7 @@ if __name__ == "__main__":
             try:
                 s = measure(p)
             except (OSError, DecompressionBombError) as exc:
-                if requested:
+                if mode == "frames":
                     print(f"{d}: frame {p.stem!r}: could not read {p.name}: {exc}", file=sys.stderr)
                     incomplete = True
                 else:
@@ -171,6 +173,9 @@ if __name__ == "__main__":
         for frame_id in sorted(missing):
             print(f"{d}: frame {frame_id!r}: missing", file=sys.stderr)
         incomplete |= bool(missing)
+        if mode == "frames" and not requested and not rows:
+            print(f"{d}: no frames measured", file=sys.stderr)
+            incomplete = True
         report(rows, d)
     if incomplete:
         sys.exit(2)
