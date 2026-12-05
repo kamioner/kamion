@@ -3245,3 +3245,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 55 i kod potwierdzają lukę B-501. `UnityPlayer.dll` jest chroniona, a DLL backendu wypada poza plan. HANDOVER i centralne raporty nie zawierają dowodu wdrożenia poprawki.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/dist/test_package_windows.py -k b501` po dodaniu przypadków regresji.
+- Krok 2. Dodano 11 przypadków regresji. Na bazie pakowacza 10 kończy się błędem asercji przez nieoczekiwany kod 0, a 1 przechodzi.
+- Następny krok: po podpięciu DLL backendu do planu ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/dist/test_package_windows.py -k b501`.
