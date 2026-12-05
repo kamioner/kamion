@@ -3393,3 +3393,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda potwierdziła 12 porównań na listach 274 i 326 scen. Obejrzano obie plansze i parę archiwalną High clear/overcast. Skopiowano i zweryfikowano SHA-256 12 artefaktów w katalogu centralnym. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `& $wg -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log`, następnie próby na kopiach logu i odbiór z WYNIKI.md.
+
+## codex-b521-s25
+
+- Krok 1. Audyt kodu, HANDOVER i raportów B-411 / rundy 64 potwierdził otwarte B-521. Reguła opcjonalnych źródeł pomija również brakujący katalog zdjęć.
+- Następny krok: rozszerzyć i uruchomić `pwsh -NoProfile -File tests/scripts/test-pack-migration.ps1 -Observe` na kodzie bazowym.
