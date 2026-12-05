@@ -4,7 +4,7 @@
 
 Reads  Data/Regions/<id>/route_start.json (scripts/export-route.py output: the exact polyline the route autopilot
        follows), roads.graph.json (node ids, ring edges), region.yaml (origin), buildings.geojson,
-       heightmap_2049.r16 (gitignored; default Data/raw/derived/<id>/, else --heightmap or $KAMION_HEIGHTMAP).
+       required heightmap_2049.r16 (gitignored; --heightmap, then $KAMION_HEIGHTMAP, then Data/raw/derived/<id>/).
 Writes Data/Regions/<id>/gate3_segment.json and gate3_cameras.json. Deterministic: same inputs -> same bytes.
 It never touches generated/control_cameras.json (owned by the world importer).
 
@@ -31,6 +31,8 @@ EYE_STEP_M = 50.0    # driver-eye camera spacing along a segment
 LOOK_AHEAD_M = 40.0
 SPAWN_S_M = 12.0     # the game spawns the truck at s=12 m (WorldSceneBuilder spawnS); a camera there is INSIDE the cab (r6 W-N10)
 TRUCK_CLEAR_M = 18.0  # eye cameras at the spawn are moved this far ahead (cab front is ~6 m ahead of the truck origin)
+HEIGHTMAP_SIDE = 2049
+HEIGHTMAP_BYTES = HEIGHTMAP_SIDE ** 2 * np.dtype("<u2").itemsize
 
 # (id, title, s_start, s_end) - s along route_start.json (m). Rationale in docs/plan/STAGE-3.md.
 SEGMENTS = [
@@ -65,12 +67,15 @@ def r3(x):
 
 
 class Height:
-    def __init__(self, path, bbox, ):
+    def __init__(self, path, bbox):
         self.ok = path is not None and Path(path).exists()
         self.bbox = bbox
         if self.ok:
-            self.a = np.fromfile(path, dtype="<u2").reshape(2049, 2049)
-            self.sha = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+            raw = Path(path).read_bytes()
+            if len(raw) != HEIGHTMAP_BYTES:
+                raise ValueError(f"{path}: expected {HEIGHTMAP_BYTES} bytes, got {len(raw)}")
+            self.a = np.frombuffer(raw, dtype="<u2").reshape(HEIGHTMAP_SIDE, HEIGHTMAP_SIDE)
+            self.sha = hashlib.sha256(raw).hexdigest()
 
     def z(self, x, y):  # EPSG:2180 metres, bilinear on the 1 m grid (row 0 = north edge)
         i, j = x - self.bbox[0], self.bbox[3] - y
@@ -91,6 +96,14 @@ def main() -> int:
     region = yaml.safe_load((rdir / "region.yaml").read_text(encoding="utf-8"))
     ox, oy = region["origin"]["x"], region["origin"]["y"]
     bbox = [region["bbox"][k] for k in ("xmin", "ymin", "xmax", "ymax")]
+    hm_path = a.heightmap or os.environ.get("KAMION_HEIGHTMAP") or str(REPO / "Data/raw/derived" / a.region / "heightmap_2049.r16")
+    try:
+        H = Height(hm_path, bbox)
+    except (OSError, ValueError) as exc:
+        ap.error(f"Cannot load R16 heightmap: {exc}")
+    if not H.ok:
+        ap.error(f"R16 heightmap not found: {hm_path}")
+
     route_raw = (rdir / "route_start.json").read_bytes()
     route = json.loads(route_raw)
     graph = json.loads((rdir / "roads.graph.json").read_text(encoding="utf-8"))
@@ -98,8 +111,6 @@ def main() -> int:
     step = route["step_m"]
     S = np.arange(len(P)) * step
     S[-1] = route["length_m"] if abs(route["length_m"] - S[-1]) < step else S[-1]
-    hm_path = a.heightmap or os.environ.get("KAMION_HEIGHTMAP") or str(REPO / "Data/raw/derived" / a.region / "heightmap_2049.r16")
-    H = Height(hm_path, bbox)
 
     nodes = {n["id"]: n for n in graph["nodes"]}
 
@@ -116,7 +127,7 @@ def main() -> int:
         return d / max(np.linalg.norm(d), 1e-9)
 
     def ground(en):
-        return H.z(en[0] + ox, en[1] + oy) if H.ok else float("nan")
+        return H.z(en[0] + ox, en[1] + oy)
 
     node_s = {n: project_s(nodes[n]["x"], nodes[n]["y"]) for n in route["graph_nodes"]}
     ring_fit = {}
@@ -254,7 +265,7 @@ def main() -> int:
         "schema": "truck-sim-pl/gate3-segment/1", "region": a.region, "default_segment": "G3-A",
         "source": {"route_file": "Data/Regions/%s/route_start.json" % a.region, "route_sha256": hashlib.sha256(route_raw).hexdigest(),
                    "route_length_m": route["length_m"], "step_m": step,
-                   "heightmap_sha256": H.sha if H.ok else None, "frame": route["frame"]},
+                   "heightmap_sha256": H.sha, "frame": route["frame"]},
         "why_two_segments": "Gate -> Andersa -> Rondo Putry is %.0f m on the route graph (gate s=%.0f, Andersa starts s=%.0f, Putry entry s=%.0f), too long for one 300-500 m sample; "
                             "see docs/plan/STAGE-3.md section 2." % (node_s[G3B_END_NODE][0] - node_s[GATE_NODE][0], node_s[GATE_NODE][0], node_s["n3341716402"][0], node_s[G3B_END_NODE][0]),
         "ring_fits": ring_fit, "node_s_m": {n: r3(v[0]) for n, v in node_s.items()},
@@ -263,11 +274,16 @@ def main() -> int:
     for seg in spec_seg["segments"]:
         # polyline length vs the sum of graph edge lengths between the same s range is not comparable (lane offset), so only report polyline.
         seg.pop("length_graph_edges_m")
-    (rdir / "gate3_segment.json").write_text(json.dumps(spec_seg, ensure_ascii=False, indent=1, sort_keys=False) + "\n", encoding="utf-8")
-    (rdir / "gate3_cameras.json").write_text(json.dumps(spec_cams, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    try:
+        segment_json = json.dumps(spec_seg, ensure_ascii=False, indent=1, allow_nan=False)
+        cameras_json = json.dumps(spec_cams, ensure_ascii=False, indent=1, allow_nan=False)
+    except ValueError as exc:
+        ap.error(f"Cannot serialize Gate 3 JSON: {exc}")
+    (rdir / "gate3_segment.json").write_text(segment_json + "\n", encoding="utf-8")
+    (rdir / "gate3_cameras.json").write_text(cameras_json + "\n", encoding="utf-8")
     for s_ in out_segs:
         print(f"{s_['id']}: s {s_['s_start_m']}..{s_['s_end_m']}  length {s_['length_m']} m, {s_['n_points']} pts, buildings<=80m {s_['buildings_within_80m']['count']}")
-    print(f"cameras: {len(cams)} (heightmap {'yes' if H.ok else 'NO - U is NaN!'})")
+    print(f"cameras: {len(cams)} (heightmap yes)")
     return 0
 
 

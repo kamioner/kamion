@@ -2849,3 +2849,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresje uruchomione przed poprawką przez wgpy.cmd: 2 przeszły, 7 wykazało problem. Brak pliku nadpisuje oba eksporty, plik ucięty daje traceback bez ścieżki wejścia, a jeden dodatkowy bajt jest akceptowany.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py`.
+
+- Eksporter Gate 3 wymaga R16, odrzuca zły rozmiar i przygotowuje oba ścisłe JSON-y przed zapisem. Rozpoczęto regresje CLI i bramki budżetowe GIS.
+- Następny krok po zakończeniu pytest: `Get-Content -Encoding utf8 artifacts/codex-b453-s25/pytest-after.log`, następnie zebrać sumy i PNG dowodowe przed/po.
