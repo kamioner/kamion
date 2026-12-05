@@ -77,6 +77,7 @@ def test_required_editor_renders(tmp_path, overcast, reused, code, covered, miss
     "case, audit_status, code",
     [
         ("valid", None, 0),
+        ("no_mesh_coverage", None, 1),
         ("missing_normals", None, 1),
         ("missing", "missing", 1),
         ("bad_json", "invalid", 1),
@@ -94,10 +95,14 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
         render.parent.mkdir(parents=True)
         Image.new("RGB", (4, 4), "gray").save(render)
 
-    if case == "missing_normals":
+    if case in ("valid", "no_mesh_coverage", "missing_normals"):
         audit = json.loads(valid_audit.read_text(encoding="utf-8"))
-        audit["mesh_summary"]["missing_normals"] = 1
-        audit["meshes"][0]["has_normals"] = False
+        if case == "missing_normals":
+            audit["mesh_summary"]["missing_normals"] = 1
+            audit["meshes"][0]["has_normals"] = False
+        else:
+            audit["meshes"] = []  # The exporter lists only problematic meshes.
+            audit["mesh_summary"]["checked"] = int(case == "valid")
         valid_audit.write_text(json.dumps(audit), encoding="utf-8")
     elif case in ("missing", "unreadable"):
         valid_audit.unlink()
@@ -127,7 +132,9 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
     assert checks["editor_renders_complete"]["rendered"] == 2
     assert checks["frame_exposure"]["verdict"] == "PASS"
     assert "2/2 required renders." in report
-    assert (tmp_path / result["sheets"]["eye"]["sheet"]).is_file()
+    sheet = result["sheets"]["eye"]
+    assert sheet["editor_renders"] == 2
+    assert (tmp_path / sheet["sheet"]).is_file()
     if audit_status:
         assert checks["audit_input"]["status"] == audit_status
         assert checks["audit_input"]["path"] == str(valid_audit)
@@ -138,5 +145,10 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
         assert "Geometry and material checks were not run." in report
     else:
         assert "audit_input" not in checks
-        assert checks["meshes_normals_uv"]["verdict"] == overall
-        assert checks["meshes_normals_uv"]["missing_normals"] == int(case == "missing_normals")
+        mesh_check = checks["meshes_normals_uv"]
+        assert mesh_check["verdict"] == overall
+        assert mesh_check["meshes_checked"] == int(case != "no_mesh_coverage")
+        assert mesh_check["missing_normals"] == int(case == "missing_normals")
+        if case == "no_mesh_coverage":
+            assert "No mesh audit coverage" in mesh_check["coverage_error"]
+            assert mesh_check["coverage_error"] in report

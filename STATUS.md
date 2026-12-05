@@ -3011,3 +3011,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda CLI przed i po potwierdziła 274 i 326 unikalnych scen, kod 0 → 1 po zamianie w obu etapach. Obejrzano obie plansze PNG. Tests/dist i cztery bramki GIS: 398 zaliczonych, 0 porażek (189,57 s). Raport i dowody skopiowano do centralnego artifacts/codex-b471-s25.
 - Następny krok lidera po publikacji #12 `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B scripts/build12-scope.py --stage $stage --mode scenes --log $meta.log` na zintegrowanej gałęzi w projekcie użytym do buildu. Brak kafli do odświeżenia.
+
+## codex-b475-s25
+- Krok 1. Sprawdzono HANDOVER, centralne WYNIKI i producenta audytu. B-475 pozostaje otwarte. Sonda przed zmianą dała przy checked=0 PASS/0, 7 kontroli PASS i 2/2 kadry. Test regresji odtworzył błąd (1 porażka, 12 zaliczonych).
+- Następny krok po wdrożeniu kontroli pokrycia: `pwsh -NoProfile -File artifacts/codex-b475-s25/proba.ps1 -Faza po`
