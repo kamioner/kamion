@@ -3030,3 +3030,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Weryfikator porównuje IHDR poprawnego PNG z wpisem manifestu o tej samej nazwie. Sonda przed/po dała 0 → 0 dla zgodnego PNG, 0 → 6 dla podmiany i 6 → 6 dla ucięcia. Atrapa High overcast przy szerokości 640 zwróciła 0. Testy G3: 44 zaliczone, 6 pominiętych na Windows.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. PASS offline. Cztery bramki GIS 77/77, audio 280/280 z jednym ostrzeżeniem SciPy, perf 111/111. Sprawdzono cztery PNG i sumy SHA-256 37 plików w centralnym `artifacts/codex-b476-s25`. Unity i player #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 `pwsh scripts/g3-poses.ps1 -Exe $devExe -Tier High -Only 1 -Width 1280 -Lighting clear,overcast` w projekcie integracyjnym według procedury z `artifacts/codex-b476-s25/WYNIKI.md`.
