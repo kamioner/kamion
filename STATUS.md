@@ -3328,3 +3328,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-509, planszami i logami. Potwierdzono zgodność SHA-256 14 plików i cele 16 odnośników. Odbiór offline zaliczony, świeże kadry i import Unity #12: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`, następnie planowa kontrola Unity według WYNIKI.md.
+
+## codex-b514-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, ADR 0010 i raporty rundy 60 oraz B-494. Kod, HANDOVER i raporty nie wykazują wdrożenia B-514. Wyniki trafiają do wspólnych katalogów, w których pozostają pliki pominięte w kolejnym przebiegu.
+- Następny krok: dopisać regresję i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py -k complete_run`.
