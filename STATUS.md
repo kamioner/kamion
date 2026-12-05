@@ -3376,3 +3376,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone: GIS 77, perf 111, audio 286 z 1 ostrzeżeniem SciPy. Opublikowano WYNIKI.md z propozycją wiersza B-517 oraz sprawdzono SHA-256 14 plików i cele 14 odnośników. Odbiór rzeczywistego playera i nowe kadry High: UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: po integracji wykonać `pwsh -NoProfile -File tests/scripts/test-build-windows-run.ps1 -Out artifacts/b517-odbior-offline`, następnie próby Win64 z sondą i `-NoSysload` oraz kontrolę High opisaną w WYNIKI.md.
+
+## codex-b520-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, ADR 0080 i raport rundy 63. Raporty, HANDOVER i historia skryptu nie wykazały wcześniejszej poprawki. Obsługa błędu odczytu ustawia kod 2 tylko przy `--only`; pusty skan zwraca 0.
+- Następny krok: dodać regresję i wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py -k unfiltered_frames`.
