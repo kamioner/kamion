@@ -73,6 +73,9 @@ def sheets(render_dir: Path, prefix: str, cols=2, rows=3, tw=800) -> int:
     out = AUD / "sheets"; out.mkdir(parents=True, exist_ok=True)
     small = AUD / "renders_960"; small.mkdir(parents=True, exist_ok=True)
     per = cols * rows
+    gap = 4
+    caption_size = 20
+    caption_height = caption_size + 8
     made = []
     for k in range(0, len(files), per):
         chunk = files[k:k + per]
@@ -87,12 +90,24 @@ def sheets(render_dir: Path, prefix: str, cols=2, rows=3, tw=800) -> int:
                 (small / f"{p.stem}.jpg").write_bytes(jpeg.getbuffer())
                 jpeg.seek(0)
                 with Image.open(jpeg) as frame:
-                    im = frame.resize((tw, round(frame.height * tw / frame.width)))
-            ims.append(label(im, p.stem))
-        th = ims[0].height
-        sheet = Image.new("RGB", (cols * tw + (cols - 1) * 4, rows * th + (rows - 1) * 4), (40, 40, 40))
-        for i, im in enumerate(ims):
-            sheet.paste(im, ((i % cols) * (tw + 4), (i // cols) * (th + 4)))
+                    scale = tw / max(frame.size)
+                    size = tuple(max(1, round(dimension * scale)) for dimension in frame.size)
+                    im = frame.resize(size)
+            ims.append((p.stem, im))
+
+        sheet_rows = [ims[i:i + cols] for i in range(0, len(ims), cols)]
+        heights = [caption_height + max(im.height for _, im in row) for row in sheet_rows]
+        width = cols * tw + (cols - 1) * gap
+        height = sum(heights) + (len(heights) - 1) * gap
+        sheet = Image.new("RGB", (width, height), (40, 40, 40))
+        y = 0
+        for row, row_height in zip(sheet_rows, heights):
+            for col, (stem, im) in enumerate(row):
+                x = col * (tw + gap)
+                caption = Image.new("RGB", (tw, caption_height))
+                sheet.paste(label(caption, stem, caption_size), (x, y))
+                sheet.paste(im, (x + (tw - im.width) // 2, y + caption_height))
+            y += row_height + gap
         name = out / f"sheet_{chunk[0].stem}__{chunk[-1].stem}.jpg"
         sheet.save(name, quality=85); made.append(name)
     print(f"{len(files)} frames -> {len(made)} sheets in {out}")

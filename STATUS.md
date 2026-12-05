@@ -3248,3 +3248,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Trzy regresje na bazowym składzie zgłosiły błąd: układ mieszany, odwrócone proporcje i kolejna strona z niepełnym rzędem.
 - Następny krok: zmienić skład planszy i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 3. Złożono planszę na podstawie wysokości poszczególnych rzędów. Podpisy mają własny pasek, a kadry pionowe mieszczą się na szerokość i wysokość. Pytest skryptu: 13 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
