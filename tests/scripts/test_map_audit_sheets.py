@@ -149,6 +149,69 @@ def test_sheets_reports_no_matching_frames_without_touching_outputs(
     assert hashes() == before
 
 
+@pytest.mark.parametrize("layout", ["default-shared", "explicit-shared", "per-weather"])
+def test_sheets_publish_complete_run(layout, tmp_path, monkeypatch, capsys):
+    clear = tmp_path / "High-clear"
+    overcast = tmp_path / "High-overcast"
+    for folder, count, color in [(clear, 7, "brown"), (overcast, 6, "blue")]:
+        folder.mkdir()
+        for i in range(1, count + 1):
+            Image.new("RGB", (320, 160), color).save(folder / f"au_f_{i:02}.png")
+    Image.new("RGB", (320, 160), "green").save(overcast / "alt_01.png")
+
+    audit = tmp_path / "audit"
+    clear_output = audit / "clear" if layout == "per-weather" else audit
+    overcast_output = audit / "overcast" if layout == "per-weather" else audit
+    legacy = clear_output / "sheets/sheet_archived.jpg"
+    legacy.parent.mkdir(parents=True)
+    Image.new("RGB", (320, 160), "white").save(legacy)
+    legacy_bytes = legacy.read_bytes()
+    main = runpy.run_path(str(SCRIPT))["main"]
+    monkeypatch.setitem(main.__globals__, "AUD", audit)
+
+    def invoke(folder, output, prefix):
+        argv = [str(SCRIPT), "sheets", "--render-dir", str(folder), "--prefix", prefix]
+        if layout != "default-shared":
+            argv += ["--output-dir", str(output)]
+        monkeypatch.setattr(sys, "argv", argv)
+        return main()
+
+    def check(folder, output, prefix, pages, frames):
+        assert invoke(folder, output, prefix) == 0
+        assert f"{pages} sheets and {len(frames)} thumbnails" in capsys.readouterr().out
+        latest = json.loads((output / "latest.json").read_text(encoding="utf-8"))
+        assert latest["prefix"] == prefix
+        assert latest["render_dir"] == str(folder)
+        run = output / latest["run"]
+        sheets = [output / path for path in latest["sheets"]]
+        thumbs = [output / path for path in latest["thumbnails"]]
+        assert len(sheets) == pages
+        assert len(thumbs) == len(frames)
+        assert {path.stem for path in thumbs} == frames
+        assert set(run.rglob("*.jpg")) == set(sheets + thumbs)
+        return {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in sheets + thumbs}
+
+    clear_products = check(clear, clear_output, "au_", 2, {f"au_f_{i:02}" for i in range(1, 8)})
+    overcast_products = check(overcast, overcast_output, "au_", 1, {f"au_f_{i:02}" for i in range(1, 7)})
+    assert clear_products.keys().isdisjoint(overcast_products)
+    alt_products = check(overcast, overcast_output, "alt_", 1, {"alt_01"})
+    assert alt_products.keys().isdisjoint(overcast_products)
+
+    latest = overcast_output / "latest.json"
+    previous_latest = latest.read_bytes()
+    previous_runs = sorted((overcast_output / "runs").iterdir())
+    assert invoke(overcast, overcast_output, "absent_") == 1
+    assert "no new sheets" in capsys.readouterr().err
+    assert latest.read_bytes() == previous_latest
+    assert sorted((overcast_output / "runs").iterdir()) == previous_runs
+    if layout == "per-weather":
+        clear_latest = json.loads((clear_output / "latest.json").read_text(encoding="utf-8"))
+        assert {clear_output / p for p in clear_latest["sheets"] + clear_latest["thumbnails"]} == clear_products.keys()
+    assert legacy.read_bytes() == legacy_bytes
+    for path, digest in (clear_products | overcast_products | alt_products).items():
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+
+
 @pytest.fixture
 def match(tmp_path, monkeypatch):
     find = runpy.run_path(str(SCRIPT))["mapillary_near"]

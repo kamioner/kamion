@@ -3333,3 +3333,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard anti-slop, ADR 0010 i raporty rundy 60 oraz B-494. Kod, HANDOVER i raporty nie wykazują wdrożenia B-514. Wyniki trafiają do wspólnych katalogów, w których pozostają pliki pominięte w kolejnym przebiegu.
 - Następny krok: dopisać regresję i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py -k complete_run`.
+
+- Krok 2. Trzy regresje B-514 wykazały oczekiwane błędy: domyślny tryb nie zgłasza liczby miniatur, a dwa tryby z `--output-dir` odrzucają opcję.
+- Następny krok: wdrożyć izolowane przebiegi i rejestr, potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
