@@ -3421,3 +3421,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone testy audytu i GIS 104/104, perf 111/111 oraz audio 286/286 z jednym ostrzeżeniem SciPy. Próba CLI zachowała SHA-256 clear i potwierdziła atrybucję, sheets oraz ortho. Obejrzano 7 PNG i zweryfikowano SHA-256 20 plików po publikacji WYNIKI.md w katalogu centralnym.
 - Następny krok lidera po publikacji #12: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b523-odbior, następnie odbiór High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-backlog-r67-s25
+
+- Krok 1. Przeczytano CLAUDE, AGENT-RULES, anti-slop, raport rundy 66 oraz wpisy HANDOVER i plan odbioru #12. Potwierdzono gałąź i alias worktree.
+- Następny krok: `rg -n 'def |param\(' scripts/gate3_meta.py scripts/gate12_telemetry.py scripts/check-build-scenes.py scripts/paint-contrast.py`.
