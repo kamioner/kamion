@@ -3322,3 +3322,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wdrożono sprawdzanie indeksu POSITION w siatkach wskazanych przez węzły GLB. Dystrybucja i cztery bramki GIS: 518 zaliczonych. Perf: 111. Audio: 286 z 1 ostrzeżeniem SciPy.
 - Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b509-s25/proba.py` i obejrzeć PNG z wynikami.
+
+- Krok 4. Powtórzono próbę rundy 59 na identycznych GLB. High i Low: poprawny indeks 0 → 0, pięć wadliwych wejść 0 → 1. Odczyt eksportu knyszyn: 64 chunki i 0 błędów przed i po. Obejrzano dwie plansze i archiwalną parę High.
+- Następny krok: opublikować `Copy-Item -Path 'artifacts/codex-b509-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b509-s25' -Force` po zapisaniu WYNIKI.md.
