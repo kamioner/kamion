@@ -2850,3 +2850,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresja CLI na bazowej implementacji: 15 PASS i 3 FAIL. Pasek 96 × 1 kończy serię kodem 0, a dwa pełne rozmiary niedopasowane do trójki przerywają ją wyjątkiem NumPy.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Dodano porównanie wymiarów `on/off/solid` przed obliczeniami. CLI zgłasza kamerę i rozmiary na stderr, pomija jej metrykę i zwraca kod 1 po obsłużeniu serii. Poprawna kamera daje 1 przerwę, 80 px i 87,5%. Pytest: 95 PASS, w tym cztery bramki GIS i izolacja B-356.
+- Następny krok po spisaniu i skopiowaniu raportu: `Get-Content -Encoding utf8 artifacts/codex-b454-s25/WYNIKI.md`.
