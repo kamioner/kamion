@@ -2940,3 +2940,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r39-s25 · odbiór i publikacja
 - Obejrzano obie plansze z archiwalnym High clear i overcast. Testy: 189 GIS/PC i 93 Gate 3 zaliczone, 6 pominiętych. Opublikowano WYNIKI.md i dowody w obu katalogach. Unity, import i generatory: 0. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r39-s25/WYNIKI.md'` i zlecenie B-461 oraz B-462 zgodnie z kolejką.
+
+## codex-b461-s25 · rozpoznanie
+- Przeczytano reguły, ADR 0266 i raport r39. HANDOVER, raporty i kod wskazują lukę otwartą. Zapisano sześć prób bazowych CLI na gałęzi 235aafe8d. Ucięty ślad 89/90 zalicza bramkę mimo usunięcia szczytu 7600 MB.
+- Następny krok po wdrożeniu kontroli licznika: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`.
