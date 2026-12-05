@@ -2909,3 +2909,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `0e1a1f38a`. Przeczytano reguły i raport r37. W bazie są już wdrożenia B-457 i B-458. Zindeksowano 28 raportów rund 10–37 i 755 raportów WYNIKI w udostępnionych artefaktach.
 - Następny krok: `rg -n 'rejected_frames|rejected_working_set_samples|packs_errors' scripts/stream-report.py tests/gis/test_stream_report_0273.py` i próby różnicowe na danych syntetycznych.
+
+- Próby różnicowe potwierdziły dwie luki. Pełna bramka streamingu daje 1 → 0 po utracie jednej próbki ponad progiem. Eksport ODbL przyjmuje powtórzony klucz tiles i zapisuje jego oryginalne bajty.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_stream_report_0273.py tests/dist/test_export_odbl_derivative.py tests/dist/test_package_windows.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
