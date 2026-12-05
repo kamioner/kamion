@@ -4,10 +4,10 @@ from types import SimpleNamespace
 import numpy as np
 from shapely.geometry import Polygon
 
-from roads import pipeline
+from roads import meshing, pipeline, standards
 from roads.meshing import MeshBuf
-from streetscape import furniture, materials, paved
-from terrain_mesh import cuttings
+from streetscape import cycleways, furniture, materials, paved
+from terrain_mesh import chunks, conform, cuttings
 
 
 def _normals(part):
@@ -53,6 +53,91 @@ def test_cutting_wall_berm_grades_both_terrain_diagonals_and_preserves_a_road():
     assert max(np.abs(gy).max(), np.abs(gx).max()) <= cuttings.GRADE_PER_AXIS
 
 
+def test_cutting_keeps_lower_asphalt_open_where_an_upper_road_masks_it():
+    z = np.full((65, 65), 127.0)
+    hf = SimpleNamespace(z=z, x0=0., y1=64.)
+    road = MeshBuf()
+    for level, outline in (
+        (121., [(2, 28.3), (62, 33.3), (62, 37.3), (2, 32.3)]),
+        (127., [(31, 10), (40, 10), (40, 58), (31, 58)]),
+    ):
+        xy = np.array(outline)
+        road.add("road", "road_asphalt", np.column_stack([xy, np.full(4, level)]),
+                 xy, np.array([[0, 1, 2], [0, 2, 3]]), footprint=True)
+    upper, mask = conform.rasterise(road.parts, hf)
+    z[mask] = upper[mask] - standards.TERRAIN_UNDER_ROAD
+    floor = conform.rasterise_floor(road.parts, hf)
+    wall = np.column_stack([np.arange(5., 30.), 27 + np.arange(5., 30.) / 12])
+    proposed = cuttings.grade_wall_toes(
+        z, hf, [wall], np.zeros(z.shape, bool),
+        cuttings.plane_sampler(np.minimum(z, floor), hf.x0, hf.y1),
+        carriage_floor=floor - standards.TERRAIN_UNDER_ROAD, paving=mask,
+    )
+    x = np.arange(32.125, 39.9, 0.25)
+    y = 30.3 + (x - 2) / 12
+    assert chunks.sample_surface(z, 0, 64, x, y).min() > 126
+    for step, grid in chunks.lod_grids(proposed, mask).items():
+        assert chunks.sample_surface(grid, 0, 64, x, y, step).max() < 121.
+    # Upper pavement beyond the wall berm and away from the lower road.
+    assert proposed[64 - 47, 34] == z[64 - 47, 34]
+    np.testing.assert_array_equal(proposed[:, -1], z[:, -1])
+
+
+def test_open_underpass_holds_the_lower_asphalt_and_grades_the_berm():
+    z = np.full((65, 65), 127.0)
+    floor = np.full(z.shape, np.inf)
+    floor[18:46, 28:36] = 120.65
+    hard = np.zeros(z.shape, bool)
+    hard[8, 32] = True
+    paving = np.zeros(z.shape, bool)
+    paving[25:40, 35:39] = True
+    grade = cuttings.grade_lower_road(z, floor, hard, paving)
+    np.testing.assert_allclose(grade[18:46, 28:36], 120.65)
+    assert grade[31, 37] <= 121.65
+    assert grade[31, 44] == z[31, 44]
+    np.testing.assert_array_equal(grade[hard], z[hard])
+    assert grade[31, 38] == z[31, 38]
+    assert grade[22, 40] > grade[22, 38] > grade[22, 36]
+
+
+def test_upper_verge_cannot_raise_a_grid_vertex_of_the_lower_cut():
+    buf = MeshBuf()
+    v = np.array([[3.008, 4.001, 126.], [4, 4, 126.], [4, 5, 126.],
+                  [6, 4, 120.], [7, 4, 120.], [7, 5, 120.]])
+    t = np.array([[0, 1, 2], [3, 4, 5]])
+    buf.add("road", "verge_grass", v, v[:, :2], t, src="test:vg")
+    height = np.full((10, 10), 120.)
+    hf = SimpleNamespace(x0=0., y1=9.)
+    lowered = np.zeros(height.shape, bool)
+    lowered[5, 3] = True
+    assert cuttings.separate_upper_verges(buf, list(buf.parts), hf, height, lowered) == 1
+    ground, detached = buf.parts
+    np.testing.assert_array_equal(ground.T, t[1:])
+    np.testing.assert_array_equal(detached.T, t[:1])
+    assert detached.src == "test:vg:upper"
+    assert detached.layer == ground.layer == "road"
+
+
+def test_tagged_cycle_footbridge_stays_on_both_banks_above_the_cut():
+    planned = cycleways.plan({"ways": [{"osm_way": 123, "part": 0, "geometry": [(0., 0.), (24., 0.)],
+                                        "tags": {"highway": "path", "bicycle": "designated", "foot": "designated",
+                                                 "segregated": "yes", "surface": "paved", "bridge": "yes"}}]},
+                            (0., 0.), [], [], [])
+    assert planned[0]["bridge"]
+    buf = MeshBuf()
+    report = cycleways.build_cutting_bridges(buf, planned, lambda e, n: np.where((e < 0) | (e > 24), 130., 124.))
+    assert report[0]["deck_end_z_m"] == [130., 130.]
+    for suffix in (":ddr", ":foot"):
+        matching = [p for p in buf.parts if p.src.endswith(suffix)]
+        assert {p.layer for p in matching} == {"bridge", "collision"}
+        for p in matching:
+            assert np.any((p.V[:, 0] > 4) & (p.V[:, 0] < 20))
+            np.testing.assert_allclose(p.V[:, 2], 130.)
+    for p in buf.parts:
+        if p.mat == "bridge_soffit":
+            np.testing.assert_allclose(p.V[:, 2], 129.70)
+
+
 def test_cutting_wall_outward_winding_and_metre_uvs():
     buf = MeshBuf()
     P = np.array([[0, 0], [1, 0], [1, 0], [1.04, 0.03], [2, 0.8], [2.4, 1.8]])
@@ -79,3 +164,61 @@ def test_cutting_wall_outward_winding_and_metre_uvs():
     assert collision.layer == "collision"
     for part in buf.parts:
         assert np.all(np.linalg.norm(_normals(part), axis=1) > 2e-6)
+
+
+def test_cutting_wall_supports_upper_lane_from_below_without_rail_in_lane():
+    buf = MeshBuf()
+    xy = np.array([[0, -0.5], [6, -0.5], [6, 0.5], [0, 0.5]])
+    z = 126.0 + 0.1 * xy[:, 0]
+    buf.add("road", "road_asphalt", np.column_stack([xy, z]), xy, np.array([[0, 1, 2], [0, 2, 3]]))
+    roadway = furniture.SurfaceTop(buf.parts)
+    lin = furniture.Lin(buf, lambda e, n: np.full_like(e, 120.0))
+    p = np.column_stack([np.linspace(0.5, 5.5, 6), np.zeros(6)])
+    furniture.cutting_wall(lin, p, "test:under-upper-road", lambda e, n: np.full_like(e, 126.0), roadway)
+    assert {part.mat for part in buf.parts[1:]} == {"retaining_wall", "collision_fence"}
+    for part in buf.parts[1:]:
+        assert np.min(part.V[:, 2]) >= 119.6
+        assert np.max(part.V[:, 2]) > 125.5
+        assert np.all(part.V[:, 2] <= 126.0 + 0.1 * part.V[:, 0] - furniture.LANE_FLOOR_M + 1e-8)
+
+
+def test_cutting_wall_reaches_terrace_beyond_near_bank_sample():
+    buf = MeshBuf()
+    lin = furniture.Lin(buf, lambda e, n: np.full_like(e, 120.0))
+    p = np.column_stack([np.linspace(0., 8., 5), np.zeros(5)])
+    furniture.cutting_wall(lin, p, "test:terrace", lambda e, n: np.where(n > 2.5, 126., 120.))
+    np.testing.assert_allclose(buf.parts[0].V[1::2, 2], 126.15)
+
+
+def test_cutting_wall_moves_clear_of_a_small_overlap_with_the_lower_lane():
+    buf = MeshBuf()
+    for level, ymin, ymax in ((120., -5., -0.05), (126., 0.3, 5.)):
+        xy = np.array([[-1., ymin], [9., ymin], [9., ymax], [-1., ymax]])
+        buf.add("road", "road_asphalt", np.column_stack([xy, np.full(4, level)]),
+                xy, np.array([[0, 1, 2], [0, 2, 3]]))
+    roadway = furniture.SurfaceTop(buf.parts)
+    lin = furniture.Lin(buf, lambda e, n: np.full_like(e, 120.0))
+    p = np.column_stack([np.linspace(0., 8., 5), np.zeros(5)])
+    furniture.cutting_wall(lin, p, "test:near-lower-lane", lambda e, n: np.where(n > 2.5, 126., 120.), roadway)
+    right, _, cap, _ = buf.parts[2:]
+    assert right.V[:, 1].min() >= 0.075 - 1e-8
+    np.testing.assert_allclose(cap.V[:, 2], 126.0 - furniture.LANE_FLOOR_M)
+
+
+def test_bridge_span_end_over_cut_does_not_emit_full_width_abutment():
+    buf = MeshBuf()
+    xy = np.array([[-1., -8.], [1., -8.], [1., 8.], [-1., 8.]])
+    buf.add("road", "road_asphalt", np.column_stack([xy, np.full(4, 121.)]),
+            xy, np.array([[0, 1, 2], [0, 2, 3]]))
+    line = SimpleNamespace(s=np.array([0., 8.]), point=lambda s: np.array([s, 0.]),
+                           frame=lambda s: (np.array([1., 0.]), np.array([0., 1.])))
+    chain = SimpleNamespace(id="test:span", line=line, hw=np.array([3., 3.]), zc=lambda s: 127.,
+                            bridge=np.array([True, True]), edges=[], meta={})
+    hf = SimpleNamespace(sample=lambda e, n: 121.)
+    report = []
+    floor = furniture.SurfaceTop(buf.parts).min_over
+    meshing.build_bridge_supports(buf, chain, hf, None, report, carriageway_floor=floor)
+    abutments = [p for p in buf.parts if p.src.endswith(":abutment")]
+    assert len(abutments) == 1
+    assert abutments[0].V[:, 0].min() > 7.
+    assert report[0]["abutments_skipped_over_cut_m"] == [0.]

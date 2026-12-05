@@ -117,3 +117,55 @@ Ruralny zjazd przez pobocze kontroluje zapadnięcia względem profilu pomiędzy 
 wysokości płyty za poboczem. Obrzeże używa stacji z brzegu trójkątów kostki i kończy się przed jezdnią oraz na styku z
 płytą. Dno obrzeża dochodzi do widocznego terenu. Wolny terminal W-beam ma płynne przejście w profil belki,
 z korektą wysokości gruntu z próbki u jego końca (ADR 0159).
+
+## DW669 po odbiorze build12-redo2
+
+W wykopie obecne są dwa poziomy nawierzchni w tym samym rzucie. Na Wiadukcie
+płyty `j:n2374659946` i `j:n2374659926` przykrywają dolną jezdnię. Raster
+maksymalnej wysokości wytwarzał grunt na rzędnej górnej płyty. Wzdłuż skarpy
+maska nawierzchni utrwalała wysokie węzły obok ławy, a wycięcie muru w rzucie
+pomijało odcinki znajdujące się pod jezdnią górną.
+
+Pas mapowanych murów w `road_cutting` korzysta z najniższej jezdni w oczkach
+siatki, zgodnie z regułą podłogi z ADR 0321. Obwiednia dochodzi do ławy od
+strony wykopu. Za ławą zachowuje grunt pod górną jezdnią, a na skrzyżowaniu
+poziomów teren pozostaje pod asfaltem dolnym, także w strefie wygaszenia.
+Różnica 0,5 m służąca do odróżnienia poziomów ma status WORKING_VALUE.
+
+Mur z mapy opiera się na końcowym terenie. Pod jezdnią jego oczep i kolizja
+kończą się poniżej najniższej płaszczyzny asfaltu na rzucie przęsła. Poręcz
+występuje tylko tam, gdzie mieści się pod tym samym ograniczeniem. W ciasnym
+przekroju odsłonięte pionowe lico należy do muru, a grunt na dojściu do niego
+ma ciągły profil. Obecne użycia trybu obejmują wyłącznie
+`dw669-starosielce` i `dw669-wiadukt`.
+
+Końce odcinków OSM z tagiem pomostu służą też do stawiania zastępczych
+pełnoszerokich przyczółków. Przekrój GLB wykazał, że część tych brył
+przecina dolną jezdnię. W trybie wykopu pomijamy bryłę, jeżeli najniższy
+asfalt w jej rzucie jest ponad 2 m poniżej góry przyczółka (WORKING_VALUE)
+i spód bryły znajduje się w skrajni drogowej. Raport generatora zapisuje
+stacje odrzuconych przyczółków.
+
+Punkt próbkowania korony muru sięga do 4 m od lica (WORKING_VALUE) w obszarze,
+gdzie pierwszy pomiar trafia w ścianę wykopu poniżej górnego tarasu. Jeśli
+rozszerzona dolna nawierzchnia przycina oczep krótkiego odcinka, generator
+próbuje odsunąć odcinek ku stronie górnego tarasu o 0,25–0,75 m
+(WORKING_VALUE). Dolna jezdnia zachowuje prześwit, a po zmianie położenia
+sprawdzane są od nowa kolizje oczepu i poręczy z nawierzchniami.
+
+Północny przekrój Starosielc poza mapowanymi murami jest otwartym
+przejazdem z `layer=-1`. Dostaje obniżenie pod dolną nawierzchnią i
+wygaszenie na poboczu. Prawdziwe tunele z `tunnel=yes` pozostają w ADR 0211.
+Jasną listwę w kadrze chase rysował chodnik z OSM 720375890. Ścieżka ma
+`bridge=yes`, a jej chodnik i DDR były osadzane na gruncie w wykopie.
+Oznaczone pomosty pieszo-rowerowe nad taką dolną jezdnią są wydzielone
+z powierzchni gruntowych. Płyta, chodnik i DDR łączą podejścia, na brzegu
+płyty stoją poręcze. Zasięg próbki podejścia 2 m i grubość płyty 0,30 m
+są wartościami WORKING_VALUE.
+
+Wierzchołki pobocza górnego poziomu trafiają czasem w tolerancję
+próbkowania węzłów siatki 1 m. Pierwszy pełny GLB Wiaduktu miał taki punkt
+przy E −236,008, N 90,999, około 6,33 m nad obniżonym węzłem. Przy
+wczytaniu mogło to podnieść siatkę. Trójkąty pobocza nad obniżonym
+terenem są teraz emitowane z drogą jako własna powierzchnia. Zachowują
+geometrię i materiał, a nie zasilają dolnej siatki.

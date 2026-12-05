@@ -417,6 +417,7 @@ def plan(data: dict | None, origin, overrides: list, bdot_skrp: list, road_lines
                       "p23": (ov or {}).get("p23", True) is not False,
                       "centre_line": (ov or {}).get("centre_line", True) is not False,
                       "crossing": cls["crossing"], "bdot_w": bw,
+                      "bridge": w["tags"].get("bridge", "no") not in {"no", "false", "0"},
                       "provenance": "authored_override" if ov is not None else "osm"})
     # BDOT10k path lines that run along a built cycle way are the same path: the OSM strips replace them
     replaced = []
@@ -447,6 +448,60 @@ def candidates(items: list) -> list:
             if not foot.is_empty:
                 out.append((it["id"] + ":foot", foot, it["mat_foot"], "osm_cycleway", False))
     return out
+
+
+def build_cutting_bridges(buf, items, bank):
+    """Keep the mapped walking and cycling crossing on its banks above the road cut."""
+    from . import furniture, paved
+
+    approach_m = 2.0   # WORKING_VALUE: sample beyond the lip of the LiDAR cut
+    thickness = 0.30   # WORKING_VALUE: deck of a foot/cycle crossing
+    reports = []
+    for item in items:
+        p = np.asarray(item["line"].coords)
+        p = p[np.r_[True, np.linalg.norm(np.diff(p, axis=0), axis=1) > 1e-8]]
+        if len(p) < 2:
+            continue
+        direction = p[[0, -1]] - p[[1, -2]]
+        direction /= np.linalg.norm(direction, axis=1, keepdims=True)
+        ends = p[[0, -1]] + direction * approach_m
+        axis = LineString(np.vstack([ends[0], p, ends[1]]))
+        heights = bank(*ends.T)
+
+        def surface(e, n):
+            s = shapely.line_locate_point(axis, shapely.points(e, n))
+            return np.interp(s, (0.0, axis.length), heights)
+
+        strips = candidates([dict(item, line=axis)])
+        for key, poly, mat, _, _ in strips:
+            triangles = paved.triangulate(poly).reshape(-1, 2)
+            if not len(triangles):
+                continue
+            v = np.column_stack([triangles, surface(*triangles.T)])
+            t = np.arange(len(v)).reshape(-1, 3)
+            buf.add("bridge", mat, v, triangles, t, src=key)
+            buf.add("collision", "collision_" + S.SURFACE_OF.get(mat, "paving"), v, triangles, t, src=key)
+            v_bottom = v - [0.0, 0.0, thickness]
+            buf.add("bridge", "bridge_soffit", v_bottom, triangles, t[:, ::-1], src=key + ":soffit")
+        lin = furniture.Lin(buf, surface)
+        outline = shapely.orient_polygons(shapely.union_all([part[1] for part in strips]))
+        for poly in shapely.get_parts(outline):
+            if poly.geom_type == "Polygon":
+                rim = np.asarray(poly.exterior.coords)
+                top = surface(*rim.T)
+                lin.ribbon("bridge_concrete", rim, top - thickness, top, src=item["id"] + ":fascia", both=False)
+        for side in (-1, 1):
+            edge = _offset(axis, side * (item["total"] / 2 - 0.06))
+            if edge is None:
+                continue
+            p_edge = lin.dens(edge, 2.0)
+            top = surface(*p_edge.T)
+            lin.posts("steel_galv", p_edge, 2.0, 0.05, 0.05, S.RAILING_H, zb=top, src=item["id"] + ":railing")
+            for h in (0.55, S.RAILING_H - 0.025):
+                lin.slab("steel_galv", p_edge, top + h - 0.025, top + h + 0.025, 0.05, item["id"] + ":railing")
+        reports.append({"osm_way": item["osm_way"], "span_m": round(axis.length, 2),
+                        "deck_end_z_m": np.round(heights, 3).tolist()})
+    return reports
 
 
 # --------------------------------------------------------------------------------------------- kerb drops

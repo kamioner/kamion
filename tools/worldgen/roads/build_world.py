@@ -1157,10 +1157,12 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
     beams, beam_report = BB.plan(w.net, bridge_overrides)
     validate_bridge_owners(heroes, truss_chains, beams)
     full_replacements = HB.chain_ids(heroes) | truss_chains.keys()
+    cutting_carriageway = st["cutting_carriageway"]
     for c in w.net.chains:
         if c.id not in full_replacements:
             beam = beams.get(c.id)
-            M.build_bridge_supports(w.buf, c, w.hf, on_ground_road, w.bridges, skip_run=beam[1] if beam else None)
+            M.build_bridge_supports(w.buf, c, w.hf, on_ground_road, w.bridges, skip_run=beam[1] if beam else None,
+                                    carriageway_floor=cutting_carriageway.min_over if cutting_carriageway else None)
     hero_tris = HB.apply(w, heroes, st["instances"], log)
     if truss_chains:
         st["report"].update(TB.apply(w, bridge_overrides, zc_at, log, targets=truss_chains))

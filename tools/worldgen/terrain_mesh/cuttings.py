@@ -12,6 +12,8 @@ GRADE_PER_AXIS = 0.5
 GRADE_REACH_M = 24
 # The 2 m near terrain can triangulate across a wall from either diagonal.
 WALL_BERM_M = 2 * np.sqrt(2)
+CROSSING_DROP_M = 0.5  # WORKING_VALUE: separate levels from ordinary asphalt sampling differences
+LOWER_ROAD_REACH_M = 8.0  # WORKING_VALUE: taper an open underpass shoulder into the existing bank
 
 
 def lower_envelope(z):
@@ -51,7 +53,44 @@ def path_grades(hf, paved, source_ids, heights):
     return {item["id"]: grade for item in items}
 
 
-def grade_wall_toes(z, hf, parts, protected, surface):
+def grade_lower_road(z, floor, protected, paving):
+    """Keep the soil under an open underpass and grade its shoulders."""
+    rows, cols = np.nonzero(np.isfinite(floor))
+    if not len(rows):
+        return z
+    pad = int(np.ceil(LOWER_ROAD_REACH_M))
+    sub = np.s_[max(0, rows.min() - pad):rows.max() + pad + 1,
+                max(0, cols.min() - pad):cols.max() + pad + 1]
+    allowed = floor[sub]
+    inside = np.isfinite(allowed)
+    dist = ndimage.distance_transform_edt(~inside)
+    original = z[sub]
+    target = lower_envelope(np.minimum(original, allowed))
+    blend = np.clip((LOWER_ROAD_REACH_M - dist) / (LOWER_ROAD_REACH_M - WALL_BERM_M), 0.0, 1.0)
+    keep = protected[sub] | (paving[sub] & (dist > WALL_BERM_M))
+    out = z.copy()
+    out[sub] = np.where(keep, original, original + blend * (target - original))
+    return out
+
+
+def separate_upper_verges(buf, road_parts, hf, z, lowered):
+    """Keep elevated verges separate from the lower terrain grid in a cut."""
+    count = 0
+    for p in road_parts:
+        if not p.src.endswith(":vg") or not len(p.T):
+            continue
+        i = np.clip(np.rint(p.V[:, 0] - hf.x0).astype(int), 0, z.shape[1] - 1)
+        j = np.clip(np.rint(hf.y1 - p.V[:, 1]).astype(int), 0, z.shape[0] - 1)
+        elevated = lowered[j, i] & (p.V[:, 2] > z[j, i] + CROSSING_DROP_M)
+        separate = elevated[p.T].any(axis=1)
+        if separate.any():
+            buf.add(p.layer, p.mat, p.V, p.UV, p.T[separate], src=p.src + ":upper", UV1=p.UV1, COL=p.COL)
+            p.T = p.T[~separate]
+            count += int(separate.sum())
+    return count
+
+
+def grade_wall_toes(z, hf, parts, protected, surface, *, carriage_floor=None, paving=None):
     """Keep 1–2 m terrain triangles meeting the wall on a low, continuous berm.
 
     Sample both sides before grading so adjacent runs cannot progressively lower
@@ -72,10 +111,31 @@ def grade_wall_toes(z, hf, parts, protected, surface):
         xy = np.column_stack([(e0 + ii).ravel(), (n0 - jj).ravel()])
         dist, k = cKDTree(P).query(xy)
         dist, k = dist.reshape(ht.shape), k.reshape(ht.shape)
-        seed = np.where(dist <= WALL_BERM_M, low[k], np.inf)
+        berm = dist <= WALL_BERM_M
+        seed = np.where(berm, low[k], np.inf)
+        keep = protected[sub]
+        if carriage_floor is not None:
+            floor = carriage_floor[sub]
+            # The footprint raster keeps the highest crossing. Use the lower
+            # asphalt in every cell it touches, including between grid nodes.
+            road = np.isfinite(floor) & (dist <= GRADE_REACH_M)
+            seed = np.minimum(seed, np.where(road, floor, np.inf))
+            # Upper pavement/deck nodes can be above the toe on the same side
+            # of the wall as the lower road. Keep them outside the berm; the
+            # coping and the rooted wall face cover the transition inside it.
+            lower_crossing = road & (floor < z[sub] - CROSSING_DROP_M)
+            side = np.sum((xy - P[k.ravel()]) * nrm[k.ravel()], axis=1).reshape(ht.shape)
+            low_side = ndimage.gaussian_filter1d(b - a, 2.0, mode="nearest")[k]
+            behind = side * low_side < 0
+            keep = keep | ((paving[sub] | behind) & ~berm & ~lower_crossing)
         target = np.minimum(ht, lower_envelope(np.minimum(z[sub], seed)))
         # Taper the ends so the transition at a wall run or a protected crossing
         # joins the existing cutting farther away.
         blend = np.clip((GRADE_REACH_M - dist) / 4.0, 0.0, 1.0)
-        ht[:] = np.where(protected[sub], ht, ht + blend * (target - ht))
+        graded = ht + blend * (target - ht)
+        if carriage_floor is not None:
+            # A portal can straddle the feather. Do not mix the upper level
+            # back into a lower carriageway cell there.
+            graded = np.where(road, np.minimum(graded, floor), graded)
+        ht[:] = np.where(keep, ht, graded)
     return out

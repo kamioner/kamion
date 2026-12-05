@@ -141,12 +141,20 @@ class SurfaceTop:
 
     def max_over(self, corners):
         """Maximum elevation on the intersection of ground triangles and a plan polygon."""
+        return self._height_over(corners, lowest=False)
+
+    def min_over(self, corners):
+        """Minimum elevation on the intersection, or +inf if there is no surface."""
+        return self._height_over(corners, lowest=True)
+
+    def _height_over(self, corners, *, lowest):
         footprint = shapely.Polygon(corners)
         lo = np.floor(corners.min(axis=0) / self.CELL).astype(int)
         hi = np.floor(corners.max(axis=0) / self.CELL).astype(int)
         ids = {i for e in range(lo[0], hi[0] + 1) for n in range(lo[1], hi[1] + 1)
                for i in self.grid.get((e, n), ())}
-        top = -math.inf
+        extreme = min if lowest else max
+        height = math.inf if lowest else -math.inf
         for i in ids:
             a, b, c = self.A[i]
             xy = self.A[i, :, :2]
@@ -154,8 +162,8 @@ class SurfaceTop:
             if len(overlap):
                 edges = np.stack((b - a, c - a))
                 grade = np.linalg.solve(edges[:, :2], edges[:, 2])
-                top = max(top, float((a[2] + (overlap - a[:2]) @ grade).max()))
-        return top
+                height = extreme(height, extreme(a[2] + (overlap - a[:2]) @ grade))
+        return float(height)
 
 
 # footing radius per pole/prop family (m): the part of the footprint that must stand on the surface
@@ -1869,7 +1877,7 @@ def retaining_lines(src, origin):
 
 
 def fences(lin, src, origin, roads_poly, report, styles=None, net=None, decks=None, cutting_walls=(), bank=None,
-           *, overrides=()):
+           *, overrides=(), cutting_ground=None, cutting_carriageway=None):
     """styles: {osm way id: colour material} of the authored fence_style overrides (fence_styles).
     decks: bridge-layer carriageway parts (low_deck_keepout, ADR 0208)."""
     n = {"panel_m": 0.0, "concrete_m": 0.0, "retaining_m": 0.0, "retaining_on_ramp_wall_m": 0.0}
@@ -1881,6 +1889,7 @@ def fences(lin, src, origin, roads_poly, report, styles=None, net=None, decks=No
     seen = set()
     cutter = roads_poly.buffer(0.3) if roads_poly is not None else None
     dk = DeckKeepout(lin, decks)
+    cutting_lin = Lin(lin.buf, cutting_ground) if cutting_ground is not None else lin
 
     def road_cut(line, top):           # the road cut, then the deck carriageways the wall would stand in (ADR 0208)
         return [y for x in cut_by(line, cutter) for y in dk.cut(x, top)]
@@ -1892,6 +1901,16 @@ def fences(lin, src, origin, roads_poly, report, styles=None, net=None, decks=No
         line = LineString(np.asarray(f["geometry"]["coordinates"], float) - origin)
         key = f"osm:way/{f['osm_way']}:{f['part']}"
         way = int(f["osm_way"])
+        if b == "retaining_wall" and way in cutting_walls:
+            # A mapped wall can support the underside of an adjacent upper
+            # lane. A plan-only road cut discarded that entire wall.
+            runs = cut_by(line, ramp_cut)
+            for part in runs:
+                cutting_wall(cutting_lin, lin.dens(part.simplify(0.05), 2.0), key, bank, cutting_carriageway)
+            kept = sum(part.length for part in runs)
+            n["retaining_m"] += kept
+            n["retaining_on_ramp_wall_m"] += line.length - kept
+            continue
         gate = gates.get(way)
         profile = profiles.get(way, {})
         height_m = float(profile.get("height_m", S.FENCE_H))
@@ -1923,10 +1942,7 @@ def fences(lin, src, origin, roads_poly, report, styles=None, net=None, decks=No
                 n["concrete_m"] += part.length
             else:
                 for sub in cut_by(part, ramp_cut):
-                    if int(f["osm_way"]) in cutting_walls:
-                        cutting_wall(lin, lin.dens(sub.simplify(0.05), 2.0), key, bank)
-                    else:
-                        retaining(lin, lin.dens(sub, 2.0), key)
+                    retaining(lin, lin.dens(sub, 2.0), key)
                     n["retaining_m"] += sub.length
                 n["retaining_on_ramp_wall_m"] += part.length - sum(x.length for x in cut_by(part, ramp_cut))
     for f in src["bdot10k"]["OT_BUUO_L"]:
@@ -1963,7 +1979,11 @@ def retaining(lin, P, key):
         lin.slab("steel_galv", rail, top + zr - 0.03, top + zr + 0.03, 0.05, key + ":railing")
 
 
-def cutting_wall(lin, P, key, bank):
+CUTTING_BANK_REACH_M = 4.0  # WORKING_VALUE: reach the upper terrace behind the graded berm
+CUTTING_WALL_OFFSETS_M = (0.25, 0.5, 0.75)   # WORKING_VALUE: move a wall clear of a widened lower carriageway
+
+
+def cutting_wall(lin, P, key, bank, carriageway=None):
     """Mapped cutting wall with outward faces and metre UVs on each surface."""
     segment = np.diff(P, axis=0)
     span = np.linalg.norm(segment, axis=1)
@@ -1981,9 +2001,40 @@ def cutting_wall(lin, P, key, bank):
     # Short rounded corners must not fold the coping or reverse a face.
     half_width = np.minimum(0.175, 0.24 * np.minimum(np.r_[span[0], span], np.r_[span, span[-1]]))
     right, left = P - nrm * half_width[:, None], P + nrm * half_width[:, None]
+    left_bank = np.maximum(bank(*(P + nrm * 2.0).T), bank(*(P + nrm * CUTTING_BANK_REACH_M).T))
+    right_bank = np.maximum(bank(*(P - nrm * 2.0).T), bank(*(P - nrm * CUTTING_BANK_REACH_M).T))
+    bank_height = np.maximum(left_bank, right_bank)
+    railing = np.ones(len(span), bool)
+    if carriageway is not None:
+        corners = np.stack([left[:-1], left[1:], right[1:], right[:-1]], axis=1)
+        covers = np.array([carriageway.min_over(quad) for quad in corners]) - LANE_FLOOR_M
+        # A small encroachment on the lower lane can bury a whole span and
+        # expose the grid cliff behind it. Move that span toward its bank.
+        side = np.sign(left_bank - right_bank)
+        shifts = np.zeros(len(P))
+        bank_end = np.minimum(bank_height[:-1], bank_height[1:])
+        for i in np.flatnonzero((covers + 2.0 < bank_end) & (side[:-1] == side[1:]) & (side[:-1] != 0)):
+            offsets = nrm[[i, i + 1, i + 1, i]] * side[i]
+            for distance in CUTTING_WALL_OFFSETS_M:
+                if carriageway.min_over(corners[i] + offsets * distance) + 2.0 >= bank_end[i]:
+                    shifts[i:i + 2] = np.maximum(shifts[i:i + 2], distance)
+                    break
+        if shifts.any():
+            shift = nrm * (shifts * side)[:, None]
+            P = P + shift
+            left += shift
+            right += shift
+            span = np.linalg.norm(np.diff(P, axis=0), axis=1)
+            corners = np.stack([left[:-1], left[1:], right[1:], right[:-1]], axis=1)
+            covers = np.array([carriageway.min_over(quad) for quad in corners]) - LANE_FLOOR_M
     foot = np.minimum(lin.z(right), lin.z(left)) - 0.4
-    bank_height = np.maximum(bank(*(P + nrm * 2.0).T), bank(*(P - nrm * 2.0).T))
     top = np.maximum(bank_height + 0.15, foot + 1.0)
+    if carriageway is not None:
+        # A linear cap never rises above the lowest overlapping lane plane
+        # within the span. Either endpoint also belongs to the adjacent span.
+        top = np.minimum(top, np.minimum(np.r_[np.inf, covers], np.r_[covers, np.inf]))
+        foot = np.minimum(foot, top - 0.1)
+        railing = np.maximum(top[:-1], top[1:]) + S.RAILING_H <= covers
     mat = "retaining_wall"
     for face, flip in ((right, False), (left, True)):
         along = np.r_[0., np.cumsum(np.linalg.norm(np.diff(face, axis=0), axis=1))]
@@ -2007,9 +2058,12 @@ def cutting_wall(lin, P, key, bank):
     collision = np.stack([np.column_stack([P, foot]), np.column_stack([P, top])], axis=1).reshape(-1, 3)
     T = grid_tris(len(P), 2)
     lin.buf.add("collision", "collision_fence", collision, collision[:, :2], np.concatenate([T, T[:, ::-1]]), src=key)
-    lin.posts("steel_galv", P, 2.0, 0.05, 0.05, S.RAILING_H, zb=top, src=key + ":railing")
-    for zr in (S.RAILING_H - 0.05, 0.55):
-        lin.slab("steel_galv", P, top + zr - 0.03, top + zr + 0.03, 0.05, key + ":railing")
+    indices = np.flatnonzero(np.diff(np.r_[False, railing, False]))
+    for start, stop in indices.reshape(-1, 2):
+        run = slice(start, stop + 1)
+        lin.posts("steel_galv", P[run], 2.0, 0.05, 0.05, S.RAILING_H, zb=top[run], src=key + ":railing")
+        for zr in (S.RAILING_H - 0.05, 0.55):
+            lin.slab("steel_galv", P[run], top[run] + zr - 0.03, top[run] + zr + 0.03, 0.05, key + ":railing")
 
 
 # ADR 0117 (REVIEW s10-0110 P1-1): the W-beam as the folded sheet it is - 310 mm high, 83 mm deep, two flat crests and
