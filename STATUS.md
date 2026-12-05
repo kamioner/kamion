@@ -2923,3 +2923,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sonda bazowa na 6 plikach danych i grafie 81 kafli potwierdziła 3 przyjęte duplikaty z kodem 0. Każda próba nadpisała poprawny ZIP.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b460-s25/proba.py po`.
+
+- Eksporter odrzuca zduplikowane klucze we wszystkich 4 plikach JSON oferty, także w zagnieżdżonych obiektach. Sonda CLI dała 3 odmowy z kodem 1 i zachowanym ZIP. Poprawny ZIP przed i po jest identyczny. Testy eksportera 38/38.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
