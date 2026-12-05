@@ -3296,3 +3296,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard anti-slop, ADR 0276 i 0291 oraz raport rundy 58. Raporty i HANDOVER nie wykazują wdrożenia B-508. Skrypt nie odczytuje metadanych skrótu danych playera.
 - Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+- Krok 2. Próba regresji przed zmianą dała 12 oczekiwanych niepowodzeń i 32 zaliczenia.
+- Następny krok: wdrożyć odczyt skrótu i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.

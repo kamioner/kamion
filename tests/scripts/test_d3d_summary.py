@@ -7,6 +7,8 @@ import pytest
 
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/d3d-summary.py"
+CONTENT_HASH = "445f22e7527a"
+OTHER_CONTENT_HASH = "dd0c952ff66d"
 
 
 def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label=None, target_fps=60):
@@ -57,12 +59,15 @@ def test_empty_directory_is_incomplete(tmp_path, monkeypatch, capsys):
 def test_complete_pair_keeps_metrics_verdicts_and_quit_log(tmp_path, monkeypatch, capsys):
     write_report(tmp_path, "d3d12-label", "Direct3D 11.0 [level 11.1]", 16.67, build_label="0.1.0 (abc)")
     write_report(tmp_path, "d3d11-label", "Direct3D 12 [level 12.1]", 26.08, "FAIL", build_label="0.1.0 (abc)")
+    for run in ("d3d12-label", "d3d11-label"):
+        write_meta(tmp_path, run, {"contentHash": CONTENT_HASH})
     (tmp_path / "d3d-ab.log").write_text("d3d12-quit1 exit=0\n", encoding="utf-8-sig")
     code, output = run_summary(tmp_path, monkeypatch, capsys)
     assert code == 0
     assert "Direct3D11=1, Direct3D12=1" in output
     assert "Pokrycie trybu 60 FPS: Direct3D11=1, Direct3D12=1. komplet." in output
     assert "Zgodność etykiet A/B: ZGODNE." in output
+    assert f"Zgodność danych A/B: ZGODNE. contentHash: {CONTENT_HASH}." in output
     assert "Zestaw A/B kompletny." in output
     assert "| d3d12-label | Direct3D 11.0 [level 11.1] | PASS | 100 | - | - | 16.67 |" in output
     assert "| d3d11-label | Direct3D 12 [level 12.1] | FAIL | 100 | - | - | 26.08 |" in output
@@ -233,3 +238,89 @@ def test_unreadable_report_is_listed(tmp_path, monkeypatch, capsys):
     assert f"BŁĄD: {broken}" in output
     assert "odmowa odczytu" in output
     assert "Pokrycie A/B: Direct3D11=1, Direct3D12=0" in output
+
+
+def write_meta(root, run, meta):
+    path = root / run / "pc-metrics-meta.json"
+    payload = meta if isinstance(meta, bytes) else json.dumps(meta).encode("utf-8")
+    path.write_bytes(payload)
+    return path
+
+
+def write_pair(root):
+    write_report(root, "d3d11", "Direct3D11", 16.67, build_label="abc")
+    write_report(root, "d3d12", "Direct3D12", 26.08, build_label="abc")
+    write_meta(root, "d3d11", {"contentHash": CONTENT_HASH})
+
+
+def test_different_content_hashes_keep_measurements_and_fail_comparison(tmp_path, monkeypatch, capsys):
+    write_pair(tmp_path)
+    write_meta(tmp_path, "d3d12", {"contentHash": OTHER_CONTENT_HASH})
+    write_report(tmp_path, "historical", "Direct3D11", 17.50, build_label="abc")
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+
+    assert code == 2
+    assert "Zgodność danych A/B: NIEZGODNE." in output
+    assert f"{CONTENT_HASH}: d3d11" in output
+    assert f"{OTHER_CONTENT_HASH}: d3d12" in output
+    assert "| d3d11 | Direct3D11 | PASS |" in output
+    assert "| d3d12 | Direct3D12 | PASS |" in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=2, Direct3D12=1. komplet." in output
+    assert "Zgodność etykiet A/B: ZGODNE." in output
+    assert "Zestaw A/B kompletny." not in output
+
+
+@pytest.mark.parametrize("meta", [None, {}])
+def test_historical_pair_has_unverified_content_and_keeps_coverage(tmp_path, monkeypatch, capsys, meta):
+    write_pair(tmp_path)
+    if meta is not None:
+        write_meta(tmp_path, "d3d12", meta)
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+
+    assert code == 0
+    assert "Zgodność danych A/B: UNVERIFIED." in output
+    assert "Pokrycie obu API kompletne." in output
+    assert "Zestaw A/B kompletny." not in output
+
+
+@pytest.mark.parametrize(("meta", "reason"), [
+    (b'{"contentHash":', "Expecting value"),
+    (b"\xff", "invalid start byte"),
+    ([], "obiekt JSON"),
+    ({"contentHash": None}, "contentHash"),
+    ({"contentHash": 44522}, "contentHash"),
+    ({"contentHash": "445f22e7527g"}, "contentHash"),
+    ({"contentHash": "445f22e7527"}, "contentHash"),
+])
+def test_bad_content_metadata_is_diagnosed_with_path_and_keeps_rows(
+    tmp_path, monkeypatch, capsys, meta, reason,
+):
+    write_pair(tmp_path)
+    bad_meta = write_meta(tmp_path, "d3d12", meta)
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+
+    assert code == 2
+    assert "Zgodność danych A/B: UNVERIFIED." in output
+    assert f"BŁĄD: {bad_meta}" in output
+    assert reason in output
+    assert "| d3d12 | Direct3D12 | PASS |" in output
+    assert "Pokrycie A/B: Direct3D11=1, Direct3D12=1" in output
+
+
+def test_only_covered_reports_affect_content_identity(tmp_path, monkeypatch, capsys):
+    write_pair(tmp_path)
+    write_meta(tmp_path, "d3d12", {"contentHash": CONTENT_HASH})
+    write_report(tmp_path, "invalid", "Direct3D11", 16.67, "INVALID")
+    write_meta(tmp_path, "invalid", {"contentHash": OTHER_CONTENT_HASH})
+    write_report(tmp_path, "vulkan", "Vulkan", 16.67)
+    write_meta(tmp_path, "vulkan", b'{"contentHash":')
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+
+    assert code == 0
+    assert "Zgodność danych A/B: ZGODNE." in output
+    assert OTHER_CONTENT_HASH not in output
+    assert "BŁĄD" not in output
