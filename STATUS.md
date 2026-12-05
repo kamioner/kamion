@@ -3011,3 +3011,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano zgodność etykiet ważnych pomiarów D3D i zaktualizowano ADR 0291. Próba mieszana 0 → 2, wspólna i historyczna 0 → 0. Zostały oba wiersze z PASS/FAIL. Testy skryptu 26/26.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py`.
+
+- PASS offline. Cztery bramki GIS i D3D 103/103, perf 111/111, audio 280/280 z 1 ostrzeżeniem SciPy. Obejrzano cztery PNG. Zweryfikowano SHA-256 16/16 kopii dowodów. Unity i player #12 UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b472-s25/WYNIKI.md'`. Raport opisuje odbiór pary D3D11/D3D12 z jednego przypiętego playera.
