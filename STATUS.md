@@ -3245,3 +3245,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, standard anti-slop, raport rundy 55, plan #12 oraz ADR 0266, 0271 i 0273. Baza 3de3b93af. Zapisano inwentarz 820 raportów, w tym 46 rund 10–55.
 - Następny krok: `rg --files scripts tools tests` i porównanie kandydatów z raportami, BACKLOG-S21 i HANDOVER.
+
+- Krok 2. Odtworzono dwie luki. W pc_capture jedna próbka NaN lub Inf daje kod 0 i niepoprawny JSON. W light-metrics jeden katalog zawierający tylko maskę daje n=0 i kod 0 w porównaniu dwóch warunków.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz testy narzędzi audio i oświetlenia.
