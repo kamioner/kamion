@@ -3130,3 +3130,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. CLI na tej samej parze zmieniło wynik z 1/1 i kodu 0 na 1/0 i kod 2. Dodatkowy poprawny D3D12 przywrócił 1/1 i kod 0 z ostrzeżeniem. Obejrzano PNG przed i po oraz archiwalne High clear i overcast.
 - Następny krok: `Get-Content artifacts/codex-b488-s25/pytest-*.log -Tail 10`; po zakończeniu pakietów zweryfikować wyniki i opublikować raport.
+
+- Krok 4. D3D i PC 277/277, GIS 77/77, perf 111/111, audio 280/280 z jednym ostrzeżeniem SciPy. Zweryfikowano SHA-256 skopiowanych dowodów i wszystkie odnośniki raportu. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b488-s25/WYNIKI.md' -Encoding UTF8`, zintegrować gałąź i sprawdzić kopię raportów playera zgodnie z opisem.
