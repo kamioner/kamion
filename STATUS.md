@@ -3479,3 +3479,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-build12-integ2-s25 — nawigacja
 - KNAV 81/81 wobec runnera i właściwej rewizji generatora. KRTG strict 74/81, 26 via-way, 39 niezmapowanych: 17 lokalnych, 19 przyciętych i 3 alejki. Wersjonowane KRTG 81/81 identyczne z bazą. Testy nawigacji 83/83.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ2-s25/seam-coverage.py` po zapisie pomiarów.
+
+## codex-build12-integ2-s25 — bramki budżetowe i PBF
+- GIS 77/77. C stretch_04 High 1 997 300 przy limicie 2 000 000. PBF i graf dla wszystkich 19/19 oraz 15/15 kafli z kotwicami etapów.
+- Następny krok: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/build12-s25/integration/gate-exits.json'` po zakończeniu audytu szwów.
