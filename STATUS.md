@@ -3325,3 +3325,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Eksporter, plansze audytu i cztery bramki GIS: 98 zaliczeń. Perf: 111. Wrapper audio: 286 z 1 ostrzeżeniem SciPy.
 - Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b511-s25/proba.py` i obejrzeć plansze przed i po.
+
+- Krok 5. Na grafie testowym rzadka oś odzyskała `under` i `seat=file` przy 24 kamerach. Na danych regionu C liczba kamer wyniosła 403 przed i po, `under` 28 → 57, `on` 6 → 6. Porównano wszystkie pozycje i kierunki patrzenia. Obejrzano obie plansze PNG.
+- Następny krok: zapisać raport i opublikować `Copy-Item -Path 'artifacts/codex-b511-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b511-s25' -Force`.
