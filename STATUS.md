@@ -3144,3 +3144,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy narzędzi 216/216, bramki budżetowe GIS 77/77. Obejrzano cztery PNG: próby przed i po oraz archiwalną parę High clear i overcast. W katalogu centralnym zweryfikowano SHA-256 59 plików, 37 celów odnośników i trzy odrębne pliki zleceń. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r51-s25/WYNIKI.md' -Encoding UTF8`, potwierdzić B-489–B-491 i zlecić trzy wiersze osobno.
+
+## codex-b490-s25
+
+- Krok 1. Raport rundy 51 i kod potwierdzają B-490. W przejrzanych raportach i HANDOVER brak wcześniejszej poprawki tej walidacji. B-482 dotyczy pochodzenia raportu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/pcperf/sweep/analyze.py artifacts/codex-b490-s25/przed/brak-czlonu`.
