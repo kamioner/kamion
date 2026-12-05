@@ -3466,3 +3466,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po przygotowaniu izolowanych prób. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r70-s25/proba.py`
 - Krok 2. CLI eksportu kopiuje KRTG v2 i v3 z poprawnymi hashami, lecz oba ZIP-y zawierają ten sam opis v1–v2. W 81 śledzonych KRTG jest 8 plików v3 z 26 sekwencjami via-way. W syntetycznym dry-run 3/3 sprzecznych decyzji z końcowym true przechodzą, a 3/3 z końcowym false dają kod 3. Obejrzano sześć PNG, w tym cztery historyczne kadry High.
 - Następny krok po zakończeniu pytest. `Get-Content artifacts/codex-backlog-r70-s25/pytest.log -Tail 10`
+- Krok 3. Zaliczone 236/236 przez wgpy.cmd, w tym 77/77 budżetów GIS, 38/38 eksportera i 121/121 pakowacza. Raport, kryteria odbioru i dowody skopiowano do centralnego katalogu zadania oraz sprawdzono SHA-256 kopii. Uruchomienia Unity i przebudowy kafli: 0.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r70-s25/WYNIKI.md'` i zlecić B-533 oraz B-532 osobno.
