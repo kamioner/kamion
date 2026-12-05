@@ -52,6 +52,7 @@ NO_TILE_LOG = log_line(region_scenes("knyszyn-s", False) + region_scenes("knyszy
 def make_build(root: Path, log_text: str) -> Path:
     b = root / f"kamion-0.1.0-{SHA}-regions"
     for rel, data in {"Kamion.exe": b"MZ", "UnityPlayer.dll": b"MZ", "Kamion_Data/level0": b"s0",
+                      "MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll": b"MZ mono",
                       "Kamion_Data/globalgamemanagers": b"g"}.items():
         p = b / rel
         p.parent.mkdir(parents=True, exist_ok=True)
