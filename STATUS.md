@@ -3257,3 +3257,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z propozycją wiersza B-502 i dowodami. Zweryfikowano SHA-256 47 plików oraz 16 odnośników. Kafle do odświeżenia: 0. Przejazd playera #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b502-s25/WYNIKI.md' -Encoding utf8` i wykonać kontrolę na playerze według komendy w raporcie.
+
+## codex-b504-s25
+
+- Krok 1. Przeczytano zasady, standard anti-slop, ADR 0286 i 0313 oraz rundę 56. Kod na `eb64718f0` przekazuje WAV bez walidacji próbek. HANDOVER i raporty nie wykazują wdrożenia B-504.
+- Następny krok: dopisać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_capture_segments.py')`.
