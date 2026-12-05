@@ -2953,3 +2953,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano obie plansze PNG z wynikami i archiwalną parą High clear/overcast. Raport WYNIKI.md i dowody są w worktree oraz w centralnym katalogu. Unity, player, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b461-s25/WYNIKI.md'` i odbiór kopii telemetrii według raportu.
+
+## codex-b464-s25 · rozpoznanie
+- B-464 otwarte w kodzie i raportach. Publikacja uznaje kod robocopy poniżej 8, a manifest generatora zawiera ścieżki i SHA-256 obu GLB dalekiego planu oraz plików High, Low i instancji chunków.
+- Następny krok: `pwsh -NoProfile -File tests/scripts/test-redo-publish.ps1 -Baseline` po przygotowaniu tymczasowych atrap.
