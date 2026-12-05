@@ -31,6 +31,7 @@ SHA = "e28533ca31"
 W = "Assets/_Generated/World/"
 BOOT = "Assets/_Project/Core/Scenes/Boot.unity"
 DRIVING_LAB = "Assets/_Project/World/Scenes/DrivingLab.unity"
+SUCCESS = "BUILD_RESULT: Succeeded errors=0 warnings=0 size=1000 time=1s output=C:/k/Kamion.exe\n"
 
 
 def log_line(scenes: list[str], base_scenes: tuple[str, ...] = (BOOT,)) -> str:
@@ -401,7 +402,7 @@ def test_build12_scene_log(tmp_path, monkeypatch, capsys, repeated_scene):
     repeated_path = {"region": scenes[1], "base": boot}.get(repeated_scene)
     added = [repeated_path] if repeated_path else []
     log = tmp_path / "build-win.log"
-    log.write_text(log_line([boot]) + log_line(scenes + added), encoding="utf-8")
+    log.write_text(log_line([boot]) + log_line(scenes + added) + SUCCESS, encoding="utf-8")
     monkeypatch.setattr(sys, "argv", ["build12-scope.py", "--stage", "1", "--mode", "scenes", "--log", str(log)])
     expected_exit = 1 if repeated_path else 0
     assert build12.main() == expected_exit
@@ -446,7 +447,7 @@ def test_build12_startup_scenes(stage, region_count, base_scenes, expected_error
               for high in (False, True) for tile in (False, True)]
     project = fake_project(tmp_path / "game", [BOOT, DRIVING_LAB, *scenes])
     log = tmp_path / "build-win.log"
-    log.write_text(log_line(scenes, base_scenes), encoding="utf-8")
+    log.write_text(log_line(scenes, base_scenes) + SUCCESS, encoding="utf-8")
     monkeypatch.setattr(build12, "scope", lambda stage: plan)
     monkeypatch.setattr(build12, "ROOT", tmp_path)
     monkeypatch.setattr(sys, "argv", ["build12-scope.py", "--stage", str(stage), "--mode", "scenes", "--log", str(log)])

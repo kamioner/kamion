@@ -3381,3 +3381,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły i ADR 0261. Raporty rundy 63, B-169 i HANDOVER potwierdzają, że ścieżka audytu scen #12 nadal akceptuje samą listę.
 - Następny krok: odtworzyć usterkę na obu planach przez `wgpy.cmd -B -m pytest -q tests/dist/test_build12_region_scenes.py`.
+
+- Krok 2. Dodano regresje na listach 274 i 326 scen. Przed poprawką audyt zwrócił 0 dla wszystkich 20 wadliwych logów. Pozostałe 98 prób przeszło.
+- Następny krok: wdrożyć sprawdzanie nagłówka i końcowego wyniku dla tego samego EXE w `scripts/check-build-scenes.py`.

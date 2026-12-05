@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib
+import json
 from pathlib import Path
 
 import pytest
@@ -11,6 +12,16 @@ BASE_SCENES = [
     "Assets/_Project/Core/Scenes/Boot.unity",
     "Assets/_Project/World/Scenes/DrivingLab.unity",
 ]
+OUTPUT = "C:/synthetic/build 12/Kamion.exe"
+
+
+def build_header(scenes, output=OUTPUT):
+    return (f"[BUILD] Windows x64 \u2192 {output} (development=False, worldHigh=True) "
+            f"scenes=[{', '.join(scenes)}]\n")
+
+
+def build_result(status="Succeeded", output=OUTPUT):
+    return f"BUILD_RESULT: {status} errors=0 warnings=0 size=1000 time=1s output={output}\n"
 
 
 def write_build_settings(project, entries):
@@ -43,10 +54,12 @@ def build12(request, tmp_path, monkeypatch):
     log = tmp_path / "synthetic-build.log"
     write_build_settings(tmp_path / "game", [(scene, 1) for scene in BASE_SCENES])
 
-    def run(scenes=None):
+    def run(scenes=None, *, make_log=None):
         argv = ["build12-scope.py", "--stage", str(stage), "--mode", "scenes"]
         if scenes is not None:
-            log.write_text("[BUILD] Windows x64 synthetic scenes=[" + ", ".join(scenes) + "]\n", encoding="utf-8")
+            header = build_header(scenes)
+            content = header + build_result() if make_log is None else make_log(header)
+            log.write_text(content, encoding="utf-8")
             argv += ["--log", str(log)]
         monkeypatch.setattr("sys.argv", argv)
         return scope_cli.main()
@@ -116,6 +129,44 @@ def test_finished_log_does_not_depend_on_current_startup_settings(build12, tmp_p
 def test_complete_region_scene_roster(build12, capsys):
     run, scenes = build12
     assert run(scenes) == 0
+    result = capsys.readouterr()
+    audit = json.loads(result.out)["log"]
+    assert audit["scenes"] == audit["uniqueScenes"] == len(scenes)
+    assert not result.err
+
+
+@pytest.mark.parametrize(("make_log", "reason"), [
+    (lambda h: h + build_result("Failed"), "Failed"),
+    (lambda h: h, "missing BUILD_RESULT"),
+    (lambda h: build_result() + h, "missing BUILD_RESULT"),
+    (lambda h: h + build_result() + h, "missing BUILD_RESULT"),
+    (lambda h: h + build_result() + h.split(" scenes=")[0], "scenes=[...]"),
+    (lambda h: h + build_result(output="D:/other/Kamion.exe"), "output mismatch"),
+    (lambda h: h + "BUILD_RESULT: Succeeded\n", "missing output="),
+    (lambda h: h + build_result() + "BUILD_RESULT: Failed (exception)\n", "Failed"),
+    (lambda h: h + build_result("SucceededWithWarnings"), "SucceededWithWarnings"),
+    (lambda h: h + "[BUILD] Android APK synthetic\n" + build_result(), "missing BUILD_RESULT"),
+], ids=["failed", "no-result", "result-before-header", "retry-without-result", "partial-retry-header",
+        "different-output", "no-result-output", "later-exception", "invalid-status", "android-result"])
+def test_strict_audit_rejects_unconfirmed_build(build12, capsys, make_log, reason):
+    run, scenes = build12
+    status = run(scenes, make_log=make_log)
+    result = capsys.readouterr()
+    assert status != 0
+    assert reason in result.err
+    assert not result.out
+
+
+def test_strict_audit_accepts_latest_success_with_equivalent_windows_path(build12, capsys):
+    run, scenes = build12
+
+    def retry(header):
+        earlier_output = "D:/first/Kamion.exe"
+        return (header.replace(OUTPUT, earlier_output) + build_result(output=earlier_output)
+                + header + build_result(output=r"c:\synthetic\Build 12\Kamion.exe")
+                + "Unity batchmode shutdown\n")
+
+    assert run(scenes, make_log=retry) == 0
     assert not capsys.readouterr().err
 
 
