@@ -3653,3 +3653,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r85-s25/proba.py`.
 - Krok 3. B-560: brak każdego licznika, `focusLost=0.9` i `droppedFrames=-1` dają PASS/0 i `gate_eligible=true`; jawne 1 daje INVALID/2. B-561: ostatnia kolumna `vel_x` redukuje maksimum 0,800 → 0,010 m/s przy czterech ważnych krokach. GIS i dwa analizatory 238/238.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r85-s25/wyniki.json` i przygotowanie plansz PNG oraz raportu końcowego.
+- Krok 4. WYNIKI.md zawiera B-560 i B-561 oraz TOP-20 z odrębnymi plikami. Zweryfikowano 20 odnośników i zgodność SHA-256 100/100 plików kopii centralnej. Obejrzano planszę sondy i cztery archiwalne kadry High clear/overcast przed i po delcie 2. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r85-s25/proba.py`, następnie zlecić B-560 i B-561 według WYNIKI.md.
