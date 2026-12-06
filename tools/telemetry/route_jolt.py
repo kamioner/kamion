@@ -15,6 +15,7 @@ Prints the largest per-step body velocity changes |dv| (m/s per physics step) wi
 Time breaks are listed separately. With --wheels, shows compression / load / surface in the worst step's segment.
 Duplicate headers for columns used by the report cause exit 2 before any samples are analyzed.
 Non-finite velocity samples split segments and cause exit 1 after reporting the valid steps.
+Invalid timestamps split segments, mark the report as partial and cause exit 1.
 Reference (A16, 40 t, 50 km/h): median
 |dv| ~0.005 m/s, p99 ~0.07 m/s; a kerb strike shows as 0.5-0.7 m/s plus a wheel Fz spike (several x static load).
 """
@@ -49,8 +50,8 @@ def main() -> int:
         ap.error("--top must be non-negative")
     velocity_columns = ("vel_x", "vel_y", "vel_z")
     with open(a.csv, newline="") as f:
-        reader = csv.DictReader(f)
-        headers = reader.fieldnames or []
+        reader = csv.reader(f)
+        headers = next(reader, [])
         used_columns = {"t", *velocity_columns, "route_s", "speed_kmh", "pitch_deg", "x", "y", "z"}
         wheels = []
         if a.wheels:
@@ -59,53 +60,86 @@ def main() -> int:
         duplicates = [name for name, count in Counter(headers).items() if count > 1 and name in used_columns]
         if duplicates:
             ap.error(f"{a.csv}: duplicate CSV column(s): {', '.join(duplicates)}")
-        samples = [(reader.line_num, r) for r in reader if r.get("t") and r["t"][:1].isdigit()]
-    if not samples or not all(column in samples[0][1] for column in velocity_columns):
+        samples = []
+        line = reader.line_num + 1
+        for fields in reader:
+            # Skip blank and comment-only records. A timestamp with sample data must be checked.
+            if fields and not (fields[0].lstrip().startswith("#") and not any(fields[1:])):
+                samples.append((line, dict(zip(headers, fields))))
+            line = reader.line_num + 1
+    if not samples or not all(column in headers for column in velocity_columns):
         raise SystemExit("no vel_x/vel_y/vel_z columns - record with a build that has them (telemetry=1)")
+    if "t" not in headers:
+        ap.error(f"{a.csv}: missing CSV column: t")
     rows = []
+    times = []
     vel = []
-    invalid_samples = 0
+    invalid_times = 0
+    invalid_velocities = 0
+    last_timed_row = None
     for line, row in samples:
         rows.append(row)
+        raw_time = row.get("t")
+        try:
+            timestamp = float(raw_time)
+        except (TypeError, ValueError):
+            timestamp = math.nan
+        if not math.isfinite(timestamp):
+            print(f"  {a.csv}: CSV line {line}: invalid timestamp (t={raw_time!r})")
+            invalid_times += 1
+            times.append(None)
+            vel.append(None)
+            continue
+        times.append(timestamp)
+        last_timed_row = row
         velocity = tuple(float(row[column]) for column in velocity_columns)
         invalid = [column for column, value in zip(velocity_columns, velocity) if not math.isfinite(value)]
         if invalid:
             details = ", ".join(f"{column}={row[column]}" for column in invalid)
             print(f"  CSV line {line}: non-finite velocity ({details})")
-            invalid_samples += 1
+            invalid_velocities += 1
             vel.append(None)
         else:
             vel.append(velocity)
-    times = [float(r["t"]) for r in rows]
     changes = []
     breaks = []
     bounds = [0]
     invalid_steps = 0
+    untimed_steps = 0
     for i in range(1, len(rows)):
-        dt = times[i] - times[i - 1]
-        # Round below the CSV precision to avoid binary float noise at the tolerance boundary.
-        if not (dt > 0 and round(abs(dt - a.step_seconds), 9) <= CSV_TIME_RESOLUTION_S):
-            breaks.append(i)
-        elif vel[i - 1] is None or vel[i] is None:
-            invalid_steps += 1
+        previous_time, current_time = times[i - 1], times[i]
+        if previous_time is None or current_time is None:
+            untimed_steps += 1
         else:
-            changes.append((i, math.dist(vel[i], vel[i - 1])))
-            continue
+            dt = current_time - previous_time
+            # Round below the CSV precision to avoid binary float noise at the tolerance boundary.
+            if not (dt > 0 and round(abs(dt - a.step_seconds), 9) <= CSV_TIME_RESOLUTION_S):
+                breaks.append(i)
+            elif vel[i - 1] is None or vel[i] is None:
+                invalid_steps += 1
+            else:
+                changes.append((i, math.dist(vel[i], vel[i - 1])))
+                continue
         bounds.append(i)
     bounds.append(len(rows))
-    print(f"{len(rows)} samples, t {rows[-1]['t']} s, route_s {float(rows[-1]['route_s']):.0f} m; "
-          f"{len(changes)} valid steps, {len(breaks)} time breaks (expected dt {a.step_seconds:g} s)")
-    if invalid_samples:
-        print(f"  {invalid_samples} invalid velocity samples, {invalid_steps} otherwise continuous steps excluded")
+    coverage = f"{len(rows) - invalid_times} samples"
+    if last_timed_row is not None:
+        coverage += f", t {last_timed_row['t']} s, route_s {float(last_timed_row['route_s']):.0f} m"
+    print(f"{coverage}; {len(changes)} valid steps, {len(breaks)} time breaks (expected dt {a.step_seconds:g} s)")
+    if invalid_times:
+        print(f"  partial analysis: {invalid_times} invalid timestamp samples, {untimed_steps} adjacent steps excluded")
+    if invalid_velocities:
+        print(f"  {invalid_velocities} invalid velocity samples, {invalid_steps} otherwise continuous steps excluded")
     for i in breaks:
         print(f"  time break dt={times[i] - times[i - 1]:.4f} s  "
               f"t={times[i - 1]:.4f} -> {times[i]:.4f} s  "
               f"s={float(rows[i - 1]['route_s']):.1f} -> {float(rows[i]['route_s']):.1f} m")
 
+    exit_code = int(bool(invalid_times or invalid_velocities))
     s = sorted(dv for _, dv in changes)
     if not s:
         print("  no valid per-step |dv| samples")
-        return int(invalid_samples > 0)
+        return exit_code
     print(f"|dv| median {statistics.median(s):.4f}, p99 {s[int(len(s) * 0.99)]:.3f}, max {s[-1]:.3f} m/s")
     order = sorted(changes, key=lambda change: change[1], reverse=True)[:a.top]
     for i, dv in order:
@@ -121,7 +155,7 @@ def main() -> int:
         for r in rows[start + (w0 - start) % 5:stop:5]:
             cells = " ".join(f"{w}:{float(r[w + '_comp']):+.3f}/{float(r[w + '_fz']) / 1000:.0f}kN/s{r[w + '_surface']}" for w in wheels)
             print(f"  t={float(r['t']):.2f} s={float(r['route_s']):.1f} {cells}")
-    return int(invalid_samples > 0)
+    return exit_code
 
 
 if __name__ == "__main__":
