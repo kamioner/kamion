@@ -3884,3 +3884,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gate3`
 - Krok 2. Kontrola uwzględnia brak powierzchni jako `no_measurement_area`, z osobnymi licznikami pokrycia i zakresu. JSON i Markdown pokazują materiał i mapę. Testy: Gate 3 168 zaliczonych, 6 pominiętych; GIS 77/77.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b600-s25/porownaj.py`
+- Krok 3. Siedem par prób CLI i plansze przed/po sprawdzone. Odbiór offline zaliczony, świeży eksport i kadry #12 `UNVERIFIED`. Raport `artifacts/codex-b600-s25/WYNIKI.md` oraz dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 6afe25dcf..2b85c1d28 -- scripts/gate3_evidence.py tests/gate3/test_texel_density.py`, potem odbiór Unity opisany w WYNIKI.md.
