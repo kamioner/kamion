@@ -3808,3 +3808,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 155 testów zaliczonych (78 D3D + 77 GIS). Kontrola High/60: 1/1 + 1/1, kod 0. `null` i −1: 1/1 + 0/1, kod 2. Obejrzano kadry archiwalne i planszę pomiarów. Kafle do odświeżenia: 0. Raport i dowody skopiowane do centralnych artefaktów.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b588-s25/WYNIKI.md' -Encoding utf8`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1`.
+
+## codex-b591-s25 — odtworzenie luki
+
+- HANDOVER, raporty i historia nie pokazują wdrożenia B-591. Przypadki z rundy 99 odtworzone w CLI. Kontrola: 4 kroki, 0,800 m/s na 102 m, kod 0. NaN i puste pole: 2 kroki, 0,010 m/s, fikcyjna przerwa 0,0200 s, kod 0.
+- Następny krok po wdrożeniu walidacji czasu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_route_jolt.py`.
