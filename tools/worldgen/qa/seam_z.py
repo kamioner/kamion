@@ -2,6 +2,9 @@
 
     python tools/worldgen/qa/seam_z.py a:b [a:b ...] [--ways 123,456] [--json out.json]
     [--world TILE=D:/scratch/world] [--overrides]
+
+Exit codes: 0 for passing measurements on every requested pair, 1 for a measured
+failure, 2 for incomplete measurement coverage (including unmatched pairs).
 """
 from __future__ import annotations
 

@@ -3507,3 +3507,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI jawnie zgłasza parę bez dopasowania, w tym w poleceniu wieloparowym. Dodano stabilne rozstrzygnięcie remisu i regresje graf → CLI. Zaliczone 21/21 testów szwów.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b536-s25/pomiar.py` i domknięcie bramek offline.
+
+- Krok 3. Skan 93 par delta2 w obu kierunkach: 638/638 skojarzeń, 0 zmian, cztery pary bez wspólnej krawędzi bbox. Budżety 77/77, perf 111/111. Obejrzano trzy plansze regresji i cztery archiwalne kadry High, zweryfikowano SHA-256 źródeł kadrów.
+- Następny krok: `Get-Content artifacts/codex-b536-s25/audio.log -Tail 6` i zapis raportu z kompletem dowodów.
