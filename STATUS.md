@@ -3912,3 +3912,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b607-s25/proba.py po`.
 - Krok 2. Baza regionu C dała 403/379/399 kamer dla 20/40, 22/40 i 20/42. Wdrożono sprawdzanie obu opcji w argparse i licznik próbek bez zaokrąglania odstępu. Dodano regresje chroniące parę wyników i odczyt danych regionu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b607-s25/proba.py po`.
+- Krok 3. Wstępne porównanie wykazało zgodność SHA-256 poprawnych eksportów i 36 odrzuceń. Poprawiono sprawdzanie tekstu pomocy po zawinięciu wierszy oraz dodano regresję dla zapisu 20_, którego pierwotny parser nie przyjmował.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b607-s25/proba.py po`.

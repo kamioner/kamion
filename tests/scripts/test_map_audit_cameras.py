@@ -94,7 +94,7 @@ def test_bridge_classification(deck, on_deck, bridge, seat, height, tmp_path, mo
 
 @pytest.mark.parametrize("option", ["--step", "--left-step"])
 @pytest.mark.parametrize(
-    "value", ["21", "41", "1.5", "0", "-2", "nan", "snan", "inf", "-inf", "20.000000000000001"]
+    "value", ["21", "41", "1.5", "0", "-2", "nan", "snan", "inf", "-inf", "20.000000000000001", "20_"]
 )
 def test_invalid_spacing_leaves_existing_export_intact(option, value, tmp_path, monkeypatch, capsys):
     main = runpy.run_path(str(SCRIPT))["main"]

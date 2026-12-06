@@ -40,13 +40,14 @@ SPACING_REQUIREMENT = f"a finite, positive multiple of {GRID_STEP_M} m"
 
 
 def camera_spacing(raw: str) -> int:
-    # Validate the decimal input before a float can round it onto the grid.
+    # Keep the original CLI number syntax and check the grid without float rounding.
     error = f"expected {SPACING_REQUIREMENT}"
     try:
+        finite = math.isfinite(float(raw))
         spacing = Decimal(raw)
-    except InvalidOperation as exc:
+    except (ValueError, InvalidOperation) as exc:
         raise argparse.ArgumentTypeError(error) from exc
-    if not spacing.is_finite() or not math.isfinite(spacing) or spacing < GRID_STEP_M:
+    if not finite or spacing < GRID_STEP_M:
         raise argparse.ArgumentTypeError(error)
     metres = int(spacing)
     if spacing != metres or metres % GRID_STEP_M:
