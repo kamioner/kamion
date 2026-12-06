@@ -3557,3 +3557,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b545-s25
 - Krok 1. Audyt ADR 0195, HANDOVER i raportów potwierdził otwartą lukę B-545. Oba analizatory używają `np.nanmax` dla `abs(dv)` i pomijają kontrolę przy braku osi. Runda 76 mierzy 0,0600 m/s oraz PASS 3/3 po podstawieniu NaN zamiast skoku 1,0001 m/s.
 - Następny krok po wdrożeniu wspólnej walidacji osi: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_gate12_telemetry.py`.
+- Krok 2. Straight080 i okrąg sprawdzają trzy skończone osie przed obliczeniem `abs(dv)`. JSON i Markdown pokazują brak kolumny albo pierwszą wadliwą próbkę danej osi. Regresje obejmują stały ślad, skok, NaN, oba znaki Inf i stare CSV. Pytest: 128/128, w tym 77/77 GIS.
+- Następny krok dla dowodu przed/po: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b545-s25/porownaj.py`.

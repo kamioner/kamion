@@ -9,7 +9,7 @@ import pytest
 from scripts import gate12_telemetry
 
 
-def write_drive(root, name, *, proxy, variation=0, fault=None):
+def write_drive(root, name, *, proxy, variation=0, fault=None, velocity_fault=None):
     telemetry = root / 'synthetic' / name / 'telemetry'
     telemetry.mkdir(parents=True)
     if fault == 'no_csv':
@@ -17,10 +17,13 @@ def write_drive(root, name, *, proxy, variation=0, fault=None):
 
     dt = 0.01
     throttle_at = 100
-    x = 0.0
+    distance = 0.0
+    velocity_fault = velocity_fault or {}
+    axes = ('vel_x', 'vel_y', 'vel_z')
+    columns = [axis for axis in axes if velocity_fault.get(axis, '') is not None]
     with (telemetry / 'drive-test.csv').open('w', newline='', encoding='utf-8') as stream:
         writer = csv.writer(stream)
-        writer.writerow(['t', 'x', 'z', 'speed_kmh', 'throttle_in', 'brake_in', 'front_slip'])
+        writer.writerow(['t', 'x', 'z', 'speed_kmh', 'throttle_in', 'brake_in', 'front_slip', *columns])
         if proxy:
             end = 400 if fault == 'failed' else 1500
         else:
@@ -39,8 +42,18 @@ def write_drive(root, name, *, proxy, variation=0, fault=None):
                 if braking:
                     deceleration = 4 if fault == 'failed' else 6
                     speed = max(0, speed - (elapsed - ramp - 399) * dt * deceleration * 3.6)
-            x += speed / 3.6 * dt
-            writer.writerow([i * dt, x, 0, speed, int(i >= throttle_at), int(braking), 0])
+            speed_ms = speed / 3.6
+            distance += speed_ms * dt
+            x, z = distance, 0
+            velocity = dict(zip(axes, (speed_ms, 0, 0)))
+            if proxy:
+                angle = distance / 50
+                x, z = 50 * np.sin(angle), 50 * np.cos(angle)
+                velocity.update(vel_x=speed_ms * np.cos(angle), vel_z=-speed_ms * np.sin(angle))
+            if i == 1000:
+                velocity.update(velocity_fault)
+            writer.writerow([i * dt, x, z, speed, int(i >= throttle_at), int(braking), 0,
+                             *(velocity[axis] for axis in columns)])
 
 
 @pytest.mark.parametrize(
@@ -109,6 +122,60 @@ def test_straight_missing_80_time_excludes_run(tmp_path):
     assert device['_repeatability_0_80']['t_0_60_s']['status'] == 'INCOMPLETE'
 
 
+@pytest.mark.parametrize(('prefix', 'section', 'diagnostic'), [
+    ('s080_solo', '_repeatability_0_80', 't_0_80_s'),
+    ('c50_solo', '_repeatability_proxy', 'speed_mean_kmh'),
+])
+@pytest.mark.parametrize(('fault', 'errors', 'notes'), [
+    ({}, [], []),
+    ({'vel_y': 1}, [], []),
+    ({'vel_y': 'NaN'}, [{'axis': 'vel_y', 'reason': 'non_finite', 'sample': 1001, 'value': 'nan'}],
+     ['vel_y: sample 1001: nan (non-finite)']),
+    ({'vel_x': 'Inf', 'vel_z': '-Inf'},
+     [{'axis': 'vel_x', 'reason': 'non_finite', 'sample': 1001, 'value': 'inf'},
+      {'axis': 'vel_z', 'reason': 'non_finite', 'sample': 1001, 'value': '-inf'}],
+     ['vel_x: sample 1001: inf (non-finite)', 'vel_z: sample 1001: -inf (non-finite)']),
+    ({'vel_y': None}, [{'axis': 'vel_y', 'reason': 'missing_column'}], ['vel_y: missing column']),
+    ({'vel_x': None, 'vel_y': None, 'vel_z': None},
+     [{'axis': axis, 'reason': 'missing_column'} for axis in ('vel_x', 'vel_y', 'vel_z')],
+     [f'{axis}: missing column' for axis in ('vel_x', 'vel_y', 'vel_z')]),
+], ids=['complete', 'spike', 'nan', 'infinity', 'missing-axis', 'legacy'])
+def test_velocity_step_controls_repeatability(tmp_path, prefix, section, diagnostic, fault, errors, notes):
+    for index in (1, 2, 3):
+        write_drive(tmp_path, f'{prefix}_{index}', proxy=prefix == 'c50_solo',
+                    velocity_fault=fault if index == 3 else None)
+
+    gate12_telemetry.main(str(tmp_path))
+
+    summary = json.loads((tmp_path / 'gate12-summary.json').read_text(encoding='utf-8'))
+    device = summary['devices']['synthetic']
+    physics = device[f'{prefix}_3']['physics']
+    check = next(check for check in physics['checks'] if check['metric'] == 'max_dv_step_ms')
+    assert check['pass'] is (not fault)
+    assert physics['pass'] is (not fault)
+    assert physics[diagnostic] == device[f'{prefix}_1']['physics'][diagnostic]
+    assert physics.get('velocity_data_errors', []) == errors
+    if errors:
+        assert check['value'] is None
+    elif prefix == 's080_solo':
+        assert check['value'] == pytest.approx(1.0001 if fault else 0.0600, abs=0.00005)
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    run_line = next(line for line in report.splitlines() if line.startswith(f'| {prefix}_3 |'))
+    for note in notes:
+        assert note in run_line
+    for metric, result in device[section].items():
+        report_line = next(line for line in report.splitlines() if line.startswith(f'- {metric}:'))
+        if fault:
+            assert result['status'] == 'INCOMPLETE'
+            assert len(result['values']) == 2
+            assert result['excluded_runs'][f'{prefix}_3'] == 'physics FAIL (max_dv_step_ms)'
+            assert '2/3 valid runs' in report_line and report_line.endswith('-> INCOMPLETE')
+        else:
+            assert result['status'] == 'PASS'
+            assert len(result['values']) == 3
+            assert report_line.endswith('-> PASS')
+
+
 def circle_trace(coupled, error):
     t = np.arange(1200) / 100
     theta = t / 6
@@ -117,6 +184,9 @@ def circle_trace(coupled, error):
         'x': 10 * np.cos(theta),
         'z': 10 * np.sin(theta),
         'speed_kmh': np.full_like(t, 40),
+        'vel_x': -10 / 6 * np.sin(theta),
+        'vel_y': np.zeros_like(t),
+        'vel_z': 10 / 6 * np.cos(theta),
         'articulation_deg': np.zeros_like(t),
     }
     if coupled is not None:
@@ -212,15 +282,19 @@ def test_straight_bands_match_runner_scenario(name, runner_variant, launch_secon
     limits = {(c['metric'], c.get('arg')): f"{c['min']}..{c['max']}"
               for c in checks if c.get('variant') == runner_variant and 'min' in c and 'max' in c}
 
-    elapsed = np.arange(0, launch_seconds + 9, 0.1) - 1
+    dt = 0.01
+    elapsed = np.arange(0, launch_seconds + 9, dt) - 1
     braking = elapsed >= launch_seconds + 4
     speed = 80 * np.minimum(np.clip(elapsed / launch_seconds, 0, 1),
                             np.clip(1 - (elapsed - launch_seconds - 4) / 3.6, 0, 1))
     result = gate12_telemetry.analyse_straight(name, {
         't': elapsed + 1,
-        'x': np.cumsum(speed / 3.6 * 0.1),
+        'x': np.cumsum(speed / 3.6 * dt),
         'z': np.zeros_like(elapsed),
         'speed_kmh': speed,
+        'vel_x': speed / 3.6,
+        'vel_y': np.zeros_like(elapsed),
+        'vel_z': np.zeros_like(elapsed),
         'throttle_in': (elapsed >= 0) & ~braking,
         'brake_in': braking | (elapsed < 0),
         'fl_slip': np.zeros_like(elapsed),
