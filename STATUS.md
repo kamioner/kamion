@@ -3822,3 +3822,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-build12-integ4-s25 · WIP 1
 Audyt 88 śledzonych plików według mapy kafel → tor. Wszystkie 17 zmian są w bazie integracji, 3 mają różne końce wierszy. Brak plików do przejęcia.
 Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ4-s25/integrate.py products
+
+### codex-build12-integ4-s25 · WIP 2
+Zweryfikowano 3/3 znaczniki publikacji, 582/582 SHA produktów manifestów i 223/223 plików pomocniczych. 166 zmian produktów względem kopii sprzed publikacji, 0 plików spoza torów.
+Następny krok: pwsh -NoProfile -File artifacts/codex-build12-integ4-s25/gates.ps1 runtime
