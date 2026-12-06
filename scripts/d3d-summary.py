@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -135,7 +136,7 @@ def main():
                         help="katalog zestawu A/B zawierający podkatalogi przebiegów")
     parser.add_argument("--expect", action="append", type=parse_expected_mode, default=[],
                         metavar="FPS=POWTÓRZENIA",
-                        help="minimalna liczba odrębnych pomiarów na każde API dla celu FPS, opcję można powtarzać")
+                        help="minimum odrębnych pomiarów z dodatnim, skończonym p99 na API i cel FPS, opcję można powtarzać")
     args = parser.parse_args()
     plan = dict(args.expect)
     if len(plan) != len(args.expect):
@@ -147,6 +148,7 @@ def main():
     report_groups = {}
     rows = []
     report_errors = 0
+    p99_errors = []
     valid_report_count = 0
     build_labels = set()
     unlabeled_count = 0
@@ -177,6 +179,17 @@ def main():
             # Unity zapisuje np. "Direct3D 11.0 [level 11.1]" i "Direct3D 12 [level 12.1]".
             match = re.match(r"Direct3D\s*(11|12)(?=$|[\s.])", api.strip(), re.IGNORECASE)
             if match:
+                if plan:
+                    frame = report["metrics"].get("frame_ms") or {}
+                    p99 = frame.get("p99")
+                    if (type(p99) not in (int, float) or p99 <= 0
+                            or (isinstance(p99, float) and not math.isfinite(p99))):
+                        value = json.dumps(p99) if "p99" in frame else "(brak pola)"
+                        p99_errors.append(
+                            f"Ostrzeżenie: {report_path} pominięto w pokryciu A/B. "
+                            f"metrics.frame_ms.p99 = {value}. Wymagana dodatnia, skończona liczba."
+                        )
+                        continue
                 api_key = f"Direct3D{match[1]}"
                 valid_report_count += 1
                 runs = report_groups.setdefault(report_digest, []) if plan else []
@@ -218,6 +231,8 @@ def main():
     print()
     if report_errors:
         print(f"Ostrzeżenie: liczba błędnych raportów pc-report.json pominiętych w pokryciu A/B: {report_errors}.")
+    for error in p99_errors:
+        print(error)
     for runs in report_groups.values():
         if len(runs) > 1:
             print("Ostrzeżenie: identyczne raporty pc-report.json liczone raz w pokryciu A/B: " + ", ".join(runs))

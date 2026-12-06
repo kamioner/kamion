@@ -3798,3 +3798,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport rundy 98, ADR 0291/0266/0010, HANDOVER i kod potwierdzają otwarte B-588. Na kopii High/60 kontrola (26,08 ms) i obie mutacje (`null`, −1) dają kod 0 i pokrycie 1/1 + 1/1. Logi w `artifacts/codex-b588-s25/przed-*.txt`.
 - Następny krok: po dodaniu walidacji uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+## codex-b588-s25 — walidacja p99
+
+- `--expect` wyklucza z pokrycia D3D raporty z brakującym lub wadliwym p99. Wiersz pozostaje w tabeli, ostrzeżenie wskazuje plik oraz wartość. ADR 0291 opisuje regułę. Testy skryptu: 78 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

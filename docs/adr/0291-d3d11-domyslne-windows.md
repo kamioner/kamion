@@ -146,3 +146,8 @@ Komunikat wymienia wszystkie katalogi w każdej grupie kopii. Tabela pokazuje ws
 raporty, a kontrola skrótów danych i EXE obejmuje metadane z każdego ważnego katalogu,
 również z kopii. Przy komplecie odrębnych prób i zgodnych metadanych dodatkowa kopia
 daje ostrzeżenie i zachowuje kod 0.
+
+Od B-588 w trybie `--expect` raport liczy się do pokrycia, gdy `metrics.frame_ms.p99` jest
+dodatnią, skończoną liczbą JSON. Raport z brakującym lub wadliwym p99 pozostaje w tabeli.
+Ostrzeżenie wskazuje plik raportu, pole i jego wartość lub brak. Niedobór ważnych prób
+daje kod 2. Tryb diagnostyczny bez `--expect` zachowuje dotychczasowy odczyt archiwów.
