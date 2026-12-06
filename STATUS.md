@@ -3645,3 +3645,10 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. GIS i dwa zestawy analizatorów: 191/191. Obejrzano planszę prób i cztery archiwalne kadry High clear/overcast przed i po delcie 2. Kafle do odświeżenia: 0. Świeży odbiór #12: UNVERIFIED.
 - WYNIKI.md zawiera B-558 i B-559 na osobnych plikach. Raport i dowody skopiowano do centralnego artifacts/codex-backlog-r84-s25, SHA-256 zgodne dla 75/75 plików.
 - Następny krok lidera po publikacji #12: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r84-s25/proba.py, następnie zlecić B-558 i B-559 według WYNIKI.md.
+## codex-b558-s25
+- Krok 1. Raport rundy 84, HANDOVER i kod potwierdzają otwarte B-558. ADR 0195 i rejestrator potwierdzają, że Unity DrivingLab zapisuje również koła zaparkowanej naczepy w trybie solo. Runner solo zapisuje tylko koła ciągnika.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py` po dodaniu walidacji konfiguracji i pokrycia poślizgu.
+- Krok 2. Analizator wymaga rozpoznanej konfiguracji, pełnego zestawu kół i skończonych próbek w oknie ruchu podczas hamowania. Niepełny ślad ma osobną metrykę obserwowaną i odpada z obu serii powtarzalności. Pierwsze uruchomienie testów analizatora i budżetów GIS: 141/141.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b558-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r84-s25/b558` i końcowa weryfikacja pytest oraz dowodów.
+- Krok 3. Końcowy pytest 141/141. Sonda przed/po na 21 identycznych parach CSV, obejrzane dwie plansze PNG. WYNIKI.md i dowody skopiowane centralnie, 105/105 plików zgodnych według SHA-256. Kafle do odświeżenia: 0. Zapis i kadry #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `pwsh scripts/build-windows.ps1 -SkipBuild -Run -Exe <Kamion.exe> -Scene DrivingLab -Tier High -Autopilot straight080 -Speed 80 -RunSeconds 70 -ExtraPlayerArgs '-telemetry','1','-trailer','solo'`. Pełna procedura odbioru w WYNIKI.md.
