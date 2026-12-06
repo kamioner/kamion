@@ -3703,3 +3703,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. Sonda przed/po: cztery wadliwe wywołania 0 → 2, łącznie 5 → 0 PNG, w mieszanej partii 2 → 0. Cztery poprawne PNG mają identyczne SHA-256. Wykresy i GIS 90/90, w tym budżety 77/77. Audio 297/297 z jednym ostrzeżeniem Welcha, perf 111/111.
 - Obejrzano planszę sterowania i archiwalne High clear/overcast. WYNIKI.md oraz dowody skopiowano centralnie, zgodność SHA-256 73/73 plików. Świeże kadry i ślady #12 mają status UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 `git merge --no-ff codex-b569-s25`, potem próba CLI na parze odbiorowej i kontrola Unity według `artifacts/codex-b569-s25/WYNIKI.md`.
+## codex-b572-s25
+- Krok 1. Przeczytano zasady, standard grafiki oraz ADR 0195. Raport rundy 90, wcześniejsze raporty, HANDOVER i historia kodu potwierdzają otwarte B-572. CLI zapisuje każdy PNG od razu pod nazwą opartą na `stem`.
+- Następny krok `git diff -- tools/telemetry/plot.py tests/scripts/test_telemetry_plot.py docs/adr/0195-autopilot-prosta-0-80-0.md` po dodaniu kontroli całej partii i regresji.
