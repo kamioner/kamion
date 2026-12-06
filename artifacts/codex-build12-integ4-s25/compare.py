@@ -1,5 +1,6 @@
 from collections import Counter
 import json
+import sys
 
 from integrate import BEFORE, EVIDENCE, csv_rows, save
 
@@ -41,7 +42,10 @@ def gis_compare():
                   {metric: sum(int(r[metric]) for r in reports) for metric in ("errors", "warnings", "info")})
     data = [json.loads((folder / "gis-errors.json").read_bytes()) for folder in (BEFORE, EVIDENCE)]
     def key(r):
-        return json.dumps([r.get(k) for k in ("tile", "category", "id", "e", "n", "detail")], ensure_ascii=False)
+        detail = r.get("detail")
+        if r["category"] == "validator_exception" and "plot_canopy.json" in detail:
+            detail = "missing plot_canopy.json"
+        return json.dumps([r.get(k) for k in ("tile", "category", "id", "e", "n")] + [detail], ensure_ascii=False)
 
     old, new = [Counter(map(key, rows)) for rows in data]
     changes = []
@@ -56,5 +60,9 @@ def gis_compare():
 
 
 if __name__ == "__main__":
-    seam_compare()
-    gis_compare()
+    if not sys.argv[1:] or "seams" in sys.argv[1:]:
+        seam_compare()
+    if not sys.argv[1:] or "gis" in sys.argv[1:]:
+        gis_compare()
+
+

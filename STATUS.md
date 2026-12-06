@@ -3830,3 +3830,7 @@ Następny krok: pwsh -NoProfile -File artifacts/codex-build12-integ4-s25/gates.p
 ### codex-build12-integ4-s25 · WIP 3
 Przekroje 4 punktów dogrywki po publikacji potwierdzają naprawy. Obejrzano 32 kadry VQA High przed/po w obu pogodach, sprawdzono 731/731 SHA źródła PBR. Pełne bramki 81 kafli w toku.
 Następny krok po zakończeniu rejestru szwów i GIS: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ4-s25/compare.py
+
+### codex-build12-integ4-s25 · WIP 4
+Budżety GIS 77/77. Walidator 656 → 654 error w 81 kaflach, 174 → 173 w historycznej grupie 20. Te same 27 braków plot_canopy.json. Zniknęły dwa przekroczenia pochylenia, brak nowych error.
+Następny krok po pomiarze rejestru: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ4-s25/compare.py seams
