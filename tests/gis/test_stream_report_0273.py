@@ -777,3 +777,46 @@ def test_gate_distinguishes_closed_seams(tmp_path, capsys, closures, required, b
     for detail in details:
         assert f"seam    {detail['scene']}: {detail['reason']}" in summary
     assert ("DIAGNOSTIC  FAIL" if blocking else "DIAGNOSTIC  PASS") in summary
+
+
+@pytest.mark.parametrize("mode", ["--gate", "--full-gate"])
+@pytest.mark.parametrize(("session", "required", "blocking"), [
+    (2, None, True),
+    (2, PACK_SCENE, True),
+    (2, BOUNDARY_SCENE, False),
+    (1, PACK_SCENE, False),
+])
+def test_gate_checks_scene_rejections_after_ready(timely_log, tmp_path, capsys, mode, session, required, blocking):
+    ready_session = timely_log.read_text(encoding="utf-8").replace("World_bialystok-maczka_High_Tile", PACK_SCENE)
+    log_lines = [
+        "player startup",
+        *ready_session.splitlines(),
+        *ready_session.splitlines(),
+        f"[STREAM] unload {PACK_SCENE}",
+        f"[STREAM] load {PACK_SCENE} (resident 2 tiles)",
+        f"E Unity: [STREAM] {PACK_SCENE} has no WorldRegionRoot: unloading",
+    ]
+    timely_log.write_text("\n".join(log_lines) + "\n", encoding="utf-8")
+    args = ["--log", str(timely_log), "--session", str(session)]
+    if required:
+        args += ["--required-scene", required]
+    if mode == "--full-gate":
+        frames = tmp_path / "frames.csv"
+        frames.write_text("frame,frame_ms\n0,16.6\n1,16.6\n", encoding="utf-8")
+        memory = tmp_path / "memory.csv"
+        memory.write_text("t_s,working_set_mb\n0,5000\n1,5000\n", encoding="utf-8")
+        args += ["--frames", str(frames), "--memory", str(memory), "--memory-limit-mb", "6144"]
+
+    details = {"scene": PACK_SCENE, "reason": "has no WorldRegionRoot", "line": len(log_lines)}
+    failure = f"rejected scene {PACK_SCENE}: has no WorldRegionRoot (log line {len(log_lines)})"
+    assert sr.main(args + [mode, "--json"]) == int(blocking)
+    report = json.loads(capsys.readouterr().out)
+    assert [entry["scene"] for entry in report["log"]["ready"]] == [PACK_SCENE]
+    assert report["log"]["rejected_scenes"] == ([details] if session == 2 else [])
+    assert report["gate_failures"] == ([failure] if blocking else [])
+
+    assert sr.main(args) == 0
+    summary = capsys.readouterr().out
+    diagnostic = f"reject  {PACK_SCENE}: has no WorldRegionRoot (log line {len(log_lines)})"
+    assert (diagnostic in summary) == (session == 2)
+    assert ("DIAGNOSTIC  FAIL" if blocking else "DIAGNOSTIC  PASS") in summary

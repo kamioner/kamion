@@ -19,6 +19,7 @@ metadata for the same run. Without an expected frame number, the end of the trac
 Use --max-memory-gap-s with --full-gate to check successive memory timestamps against the sampler's limit.
 Without a declared limit, memory coverage is UNVERIFIED.
 --gate checks the log and any supplied telemetry. Either gate exits 1 if a check fails.
+Scenes unloaded for missing WorldRegionRoot fail either gate, subject to --required-scene.
 Without either gate, the report is diagnostic and exits 0 after checking the inputs.
 A memory limit requires --memory with working-set samples.
 A frame CSV must contain at least one finite, positive frame time. Invalid rows are counted separately.
@@ -51,6 +52,7 @@ RE_PIN = re.compile(r"\[STREAM\] pinned (\S+) \((.*)\)")
 RE_RESET = re.compile(r"\[SAFETY\] reset #(\d+) reason=(\S+)")
 RE_CLOSED_SEAM = re.compile(r"\[STREAM\] (?P<scene>\S+?)(?:: (?P<pack>pack not usable.*?)| "
                             r"(?P<build>not in the build)): seam stays closed\s*$")
+RE_REJECTED_SCENE = re.compile(r"\[STREAM\] (?P<scene>\S+) (?P<reason>has no WorldRegionRoot): unloading\s*$")
 
 
 def percentile(sorted_vals: list[float], q: float) -> float:
@@ -70,6 +72,7 @@ def parse_log(text: str, session: int | None = None) -> dict:
         raise ValueError(f"--session {session} is out of range (log contains {count} streaming sessions)")
 
     selected = None
+    start = 0
     if count:
         number = session if session is not None else 1
         start = starts[number - 1]
@@ -78,8 +81,9 @@ def parse_log(text: str, session: int | None = None) -> dict:
         lines = lines[start:end]
 
     r: dict = {"on": None, "off": None, "ready": [], "loads": 0, "unloads": 0, "over_budget": 0, "closed_seams": 0,
-               "closed_seam_details": [], "pins": [], "resets": [], "packs_acquire": 0, "packs_release": 0, "packs_errors": 0, "session": selected}
-    for line in lines:
+               "closed_seam_details": [], "rejected_scenes": [], "pins": [], "resets": [],
+               "packs_acquire": 0, "packs_release": 0, "packs_errors": 0, "session": selected}
+    for line_number, line in enumerate(lines, start + 1):
         if "[STREAM]" in line:
             if m := RE_ON.search(line):
                 r["on"] = m.group(1).strip()
@@ -91,6 +95,8 @@ def parse_log(text: str, session: int | None = None) -> dict:
                                    "resident_mb": int(m.group(7))})
             elif m := RE_PIN.search(line):
                 r["pins"].append({"tile": m.group(1), "why": m.group(2)})
+            elif m := RE_REJECTED_SCENE.search(line):
+                r["rejected_scenes"].append({**m.groupdict(), "line": line_number})
             elif "[STREAM] load " in line:
                 r["loads"] += 1
             elif "[STREAM] unload" in line:
@@ -297,6 +303,9 @@ def gate(log: dict, frames: dict | None, mem: dict | None, max_spikes: int, memo
         blocking = (seam["scene"] in required_scenes if required_scenes else seam["kind"] == "pack_not_usable")
         if blocking:
             fails.append(f"closed seam to {seam['scene']}: {seam['reason']}")
+    for rejection in log["rejected_scenes"]:
+        if not required_scenes or rejection["scene"] in required_scenes:
+            fails.append(f"rejected scene {rejection['scene']}: {rejection['reason']} (log line {rejection['line']})")
     if frames is not None:
         if frames["frames"] == 0:
             fails.append("frametimes CSV has no valid frame samples")
@@ -328,8 +337,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-spikes", type=int, default=12)
     ap.add_argument("--memory-limit-mb", type=float, help="working-set limit in MB, requires --memory with samples")
     ap.add_argument("--required-scene", action="append", metavar="SCENE",
-                    help="Check closures only for these route tile scenes (repeatable, exact scene name). "
-                         "When omitted, any observed pack failure blocks the gate.")
+                    help="Gate on closures and scene rejections for these route tile scenes "
+                         "(repeatable, exact scene name). When omitted, any pack failure or scene rejection blocks the gate.")
     modes = ap.add_mutually_exclusive_group()
     modes.add_argument("--gate", action="store_true", help="check the log and any supplied telemetry")
     modes.add_argument("--full-gate", action="store_true",
@@ -432,6 +441,8 @@ def main(argv: list[str] | None = None) -> int:
               f"closed seams {log['closed_seams']}, pins {[p['tile'] for p in log['pins']]}")
         for seam in log["closed_seam_details"]:
             print(f"seam    {seam['scene']}: {seam['reason']}")
+        for rejection in log["rejected_scenes"]:
+            print(f"reject  {rejection['scene']}: {rejection['reason']} (log line {rejection['line']})")
         if log["ready"]:
             lo = sorted(r["load_ms"] for r in log["ready"])
             ac = sorted(r["activation_ms"] for r in log["ready"])
