@@ -12,11 +12,13 @@ street-level frames, same code for renders and photos).
 
 usage:
   uv run --project tools/worldgen python scripts/light-metrics.py frames <dir> [<dir> ...]
-      [--require-same-cameras] [--json out.json]
+      [--require-same-cameras] [--require-sky] [--json out.json]
   uv run --project tools/worldgen python scripts/light-metrics.py scan <photo dir> [...] [--top 12]   # overcast candidates
 
 With --require-same-cameras, every directory must have the same qualifying camera IDs
 (filename stems) as the first directory. A mismatch stops the comparison before reporting.
+Frames reports sky coverage as the count of cameras with all sky metrics finite over all qualifying cameras.
+With --require-sky, incomplete coverage in any directory exits with code 1 before writing the JSON.
 """
 import json
 import math
@@ -28,6 +30,7 @@ from PIL import Image
 
 SKIP = ("cab-", "truck-", "trailer-", "hedge_")
 EXT = (".png", ".jpg", ".jpeg")
+SKY_METRICS = ("sky_top", "sky_hor", "sky_sigma", "sky_band_sigma", "sky_sat")
 
 
 def load(p: Path, width=640):
@@ -141,10 +144,9 @@ def frame_paths(directory: Path):
     return paths
 
 
-def frames(dirs, out_json, require_same_cameras=False):
+def frames(dirs, out_json, require_same_cameras=False, require_sky=False):
     res = []
-    keys = ["p10", "p50", "p90", "clip", "sky_top", "sky_hor", "sky_sigma", "sky_band_sigma",
-            "sky_sat", "grass_sat", "grass_sigma"]
+    keys = ("p10", "p50", "p90", "clip", *SKY_METRICS, "grass_sat", "grass_sigma")
     directories = [Path(d) for d in dirs]
     inputs = [(d, frame_paths(d)) for d in directories]
     if require_same_cameras and inputs:
@@ -158,8 +160,16 @@ def frames(dirs, out_json, require_same_cameras=False):
                                   f"missing camera IDs: {missing}; extra camera IDs: {extra}")
         if mismatches:
             raise SystemExit("\n".join(mismatches))
+    missing_sky = []
     for d, paths in inputs:
         fr = {name: stats(path) for name, path in paths.items()}
+        incomplete = [name for name, metrics in fr.items()
+                      if not all(math.isfinite(metrics.get(key, math.nan)) for key in SKY_METRICS)]
+        coverage = {"measured": len(fr) - len(incomplete), "total": len(fr)}
+        if require_sky and incomplete:
+            cameras = ", ".join(f"{name} (sky_px={fr[name]['sky_px']:.6g}%)" for name in incomplete)
+            missing_sky.append(f"{d}: sky_coverage={coverage['measured']}/{coverage['total']}; "
+                               f"incomplete sky metrics: {cameras}")
         mean = {}
         for k in keys:
             v = [f[k] for f in fr.values() if k in f and math.isfinite(f[k])]
@@ -168,8 +178,14 @@ def frames(dirs, out_json, require_same_cameras=False):
             name: {key: round(value, 2) if math.isfinite(value) else None for key, value in metrics.items()}
             for name, metrics in fr.items()
         }
-        res.append({"dir": str(d), "n": len(fr), "mean": mean, "frames": rounded_frames})
-        print(f"{d}: n={len(fr)} " + " ".join(f"{k}={mean[k]}" for k in keys))
+        res.append({"dir": str(d), "n": len(fr), "mean": mean, "frames": rounded_frames,
+                    "sky_coverage": coverage})
+    if missing_sky:
+        raise SystemExit("\n".join(missing_sky))
+    for row in res:
+        coverage = row["sky_coverage"]
+        print(f"{row['dir']}: n={row['n']} sky_coverage={coverage['measured']}/{coverage['total']} "
+              + " ".join(f"{k}={row['mean'][k]}" for k in keys))
     if out_json:
         Path(out_json).write_text(json.dumps(res, indent=1, allow_nan=False), encoding="utf-8")
 
@@ -215,9 +231,8 @@ if __name__ == "__main__":
             opt[flag] = args[i + 1]
             args = args[:i] + args[i + 2:]
     if mode == "frames":
-        require_same_cameras = "--require-same-cameras" in args
-        if require_same_cameras:
-            args.remove("--require-same-cameras")
-        frames(args, opt.get("--json"), require_same_cameras=require_same_cameras)
+        frame_flags = ("--require-same-cameras", "--require-sky")
+        frames([arg for arg in args if arg not in frame_flags], opt.get("--json"),
+               require_same_cameras="--require-same-cameras" in args, require_sky="--require-sky" in args)
     else:
         scan(args, int(opt.get("--top", 12)))

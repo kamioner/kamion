@@ -3823,3 +3823,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Kod, HANDOVER i raporty potwierdzają otwarte B-592. Sonda rundy 100 zwróciła kod 0 dla obu par mimo spadku pokrycia z 2/2 do 1/2 i wzrostu sky_top z 74,51% do 86,27%.
 - Następny krok po wdrożeniu bramki: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b592.py`.
+
+## codex-b592-s25 — bramka pokrycia
+
+- Dodano `frames --require-sky`, pokrycie w konsoli i JSON, dokumentację ADR 0080 oraz regresje. Przeszło 25 testów metryk światła, w tym B-423 i B-525.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
