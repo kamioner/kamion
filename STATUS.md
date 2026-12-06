@@ -3751,3 +3751,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b580-s25
 - Krok 1. Audyt CLAUDE, zasad agentów, anti-slop, ADR 0177 i 0010, HANDOVER, raportów i kodu potwierdził otwarte B-580. Odtworzono błąd na CSV rundy 94. Po zamianie kolumn CPU/GPU mediana GPU wyniosła 9,00 zamiast 36,00 ms, a skoki GPU 0/2 zamiast 2/2. Oba wadliwe nagłówki przeszły z kodem 0.
 - Następny krok: wdrożyć odczyt po nazwach i uruchomić `pwsh -NoProfile -File artifacts/codex-b580-s25/proba.ps1 po`.
+- Krok 2. CLI przypisuje cztery pola czasów po nazwach i odrzuca brak lub duplikat pola z kodem 1. Sonda po daje w obu poprawnych wariantach GPU 36,00 ms, CPU 9,0 ms i 2/2 skoków. Testy p99_gpu obejmują nową regresję i B-380.
+- Następny krok: uruchomić `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, pełne perf z tools/perf i testy audio.

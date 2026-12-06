@@ -1,3 +1,5 @@
+import csv
+
 import pytest
 
 import p99_gpu
@@ -55,3 +57,35 @@ def test_empty_window_and_legacy_gate3_run_id(tmp_path, monkeypatch, capsys):
         f"{empty} no frame samples",
         "saved-run no frame samples after warm-up",
     ]
+
+
+def test_timing_report_is_independent_of_column_order(tmp_path, capsys):
+    rows = list(csv.reader(
+        (HEADER + WARMUP + "3,25,50,8,36\n4,26,19,9,18\n5,27,45,10,38\n").splitlines()
+    ))
+    expected = (
+        "gpu 3/3 samples p50 36.00 ms p90 37.60 ms p95 37.80 ms"
+        " >33.3 ms: 66.7% >34 ms: 66.7% | cpu p50 9.0 ms p95 9.9 ms"
+        " | spikes gpu>33.3 2/2 gpu0 0 cpu>30 0 | gpu0 frames total 0"
+    )
+    for columns in [(0, 1, 2, 3, 4), (0, 1, 2, 4, 3), (4, 3, 0, 2, 1)]:
+        path = tmp_path / "frametimes.csv"
+        with path.open("w", encoding="utf-8", newline="") as stream:
+            csv.writer(stream).writerows([row[index] for index in columns] for row in rows)
+
+        assert p99_gpu.main([str(path)]) is None
+        assert capsys.readouterr().out == f"{path} {expected}\n"
+
+
+@pytest.mark.parametrize(
+    ("gpu_columns", "problem"),
+    [("render_scale", "missing"), ("gpu_ms,gpu_ms", "duplicate")],
+)
+def test_rejects_missing_or_duplicate_gpu_field(tmp_path, capsys, gpu_columns, problem):
+    path = tmp_path / "frametimes.csv"
+    path.write_text(f"frame,t_s,frame_ms,cpu_main_ms,{gpu_columns}\n", encoding="utf-8")
+
+    assert p99_gpu.main([str(path)]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err == f"{path}: {problem} CSV field 'gpu_ms'\n"
