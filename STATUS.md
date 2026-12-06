@@ -3656,7 +3656,10 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b560-s25
 - Krok 1. Raport rundy 85, archiwum raportów, HANDOVER, ADR 0266 i parser potwierdzają otwarte B-560. Recorder zapisuje oba liczniki, a parser uzupełnia ich brak zerem.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b560-s25/proba.py przed` na syntetycznej próbce rundy 85.
-- Krok 2. Próba bazowa na 20 ocenach klasy. W 13 z 19 prób kontrolnie wadliwych parser wystawił PASS, a trzy zakończyły się wyjątkiem. Cztery odczyty diagnostyczne pominęły informację o braku liczników.
+- Krok 2. Próba bazowa na 20 ocenach klasy. W 14 z 19 prób kontrolnie wadliwych parser wystawił PASS, a trzy zakończyły się wyjątkiem. Cztery odczyty diagnostyczne pominęły informację o braku liczników.
 - Następny krok: `git diff -- tools/pcperf/pc_metrics.py tools/pcperf/tests/test_pc_metrics.py` po wdrożeniu ścisłego sprawdzania liczników.
-- Krok 3. Ocena klasy waliduje obecność, typ i wartość liczników. Sonda po zmianie zwróciła PASS dla jawnych zer i INVALID dla pozostałych 19 ocen. Diagnostyka wskazuje brak licznika. Korekta kroku 2: 14 błędnych PASS.
+- Krok 3. Ocena klasy waliduje obecność, typ i wartość liczników. Sonda po zmianie zwróciła PASS dla jawnych zer i INVALID dla pozostałych 19 ocen. Diagnostyka wskazuje brak licznika.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Testy PC/GIS 428/428, perf 111/111 i audio 286/286. Obejrzano planszę sondy oraz archiwalne High clear i overcast. Kafle do odświeżenia: 0. Kontrola playera i świeżych kadrów #12: UNVERIFIED.
+- WYNIKI.md i dowody skopiowano do centralnego artifacts/codex-b560-s25. Zgodność SHA-256 407/407 skopiowanych plików.
+- Następny krok lidera po publikacji #12: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B tools/pcperf/pc_metrics.py <katalog-pomiaru> --class zalecany --out <nowy-prefiks> i porównanie liczników z [PCMET] done.
