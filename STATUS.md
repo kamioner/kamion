@@ -3765,3 +3765,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')` oraz zebranie wyników GIS, perf i audytu kopii banku.
 - Krok 3. PASS offline: audio 313/313 (ostrzeżenie Welcha), GIS 77/77, perf 114/114. Kopia banku: 398 plików, 175 kwalifikujących się WAV, 0 korekt. Obejrzano wykres próbek oraz archiwalne High clear/overcast przed i po delcie 2. Raport i dowody skopiowano centralnie, 39/39 zgodnych SHA-256. Świeże kadry i bank #12 UNVERIFIED. Kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b582-s25`, potem audyt kopii banku z odbioru i kontrola zgodnie z `artifacts/codex-b582-s25/WYNIKI.md`.
+
+### codex-b585-s25 · odtworzenie
+- B-585 otwarte w kodzie i raportach. Na wejściach rundy 96 sześć uszkodzonych partii kończy się tracebackiem, cztery pomijają poprawny wiersz. Trzy pełne partie dają po dwa wiersze z kodem 0.
+- Następny krok po poprawce: `pwsh -NoProfile -File artifacts/codex-b585-s25/proba.ps1 -Faza po`.
