@@ -89,6 +89,11 @@ Wnioski:
   oraz `invalid_offset` w komunikacie i w żądanym raporcie JSON. Wartość przesunięcia występuje w tekście
   diagnozy. Skończone przesunięcie, także zero i wartość ujemna, jest odejmowane od czasu próbki.
 
+- B-584. Próg CPU tła `--other-cpu` musi być skończony i mieścić się w zakresie 0–100% włącznie.
+  CLI odrzuca błędny próg przed odczytem próbek z kodem 2 i statusem `invalid_other_cpu`.
+  Komunikat i żądany JSON podają nazwę i wartość argumentu. JSON diagnostyczny zawiera tylko status i opis błędu.
+  Poprawny odczyt CPU równy progowi oznacza zakłócenie.
+
 - B-398: `frames.csv` ma czas względny wobec początku okna. Atrybucja dodaje skończone, nieujemne
   `run.json → recording.windowStartRealtime_s` przed filtrowaniem czasu i dopasowaniem próbki sondy. Zero jest prawidłowe.
   Przy braku lub błędzie metadanych CLI zwraca 2 oraz `invalid_frame_clock` w komunikacie i w żądanym raporcie JSON.

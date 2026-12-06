@@ -3765,3 +3765,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')` oraz zebranie wyników GIS, perf i audytu kopii banku.
 - Krok 3. PASS offline: audio 313/313 (ostrzeżenie Welcha), GIS 77/77, perf 114/114. Kopia banku: 398 plików, 175 kwalifikujących się WAV, 0 korekt. Obejrzano wykres próbek oraz archiwalne High clear/overcast przed i po delcie 2. Raport i dowody skopiowano centralnie, 39/39 zgodnych SHA-256. Świeże kadry i bank #12 UNVERIFIED. Kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b582-s25`, potem audyt kopii banku z odbioru i kontrola zgodnie z `artifacts/codex-b582-s25/WYNIKI.md`.
+
+## codex-b584-s25
+- Krok 1. Przeczytano reguły i ADR 0333, sprawdzono HANDOVER, raporty i historię kodu. B-584 otwarte. CLI przekazuje dowolny float jako próg CPU tła bez walidacji.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b584-s25/proba.py przed`.
+- Krok 2. Sonda przed zmianą odtworzyła 18 sukcesów CLI dla 20 wadliwych wejść. Pozostałe 2 próby (osobny token -inf) dały kod 2 bez JSON. W 10 raportach wystąpił literał spoza standardu JSON. W pierwszej próbie sondy użyto domyślnego offsetu 0,5 s zamiast 0,25 s z rundy 96. Powtórzenie z offsetem źródłowym objęło wszystkie 13 wolnych klatek.
+- Następny krok: wdrożyć sprawdzenie zakresu i wykonać `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py`.
+- Krok 3. Dodano walidację progu CPU przed odczytem wejść. Sonda po poprawce daje 20/20 diagnoz JSON z kodem 2 i 16/16 zgodnych wyników dla prawidłowych progów. Regresje sprawdzają też równość z progami 0, 35 i 100, dopasowanie zegara, próg klatek i fokus.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`, potem budżety GIS, perf z tools/perf i testy audio.
+- Krok 4. PASS offline: PC perf 369/369, GIS 77/77, perf 114/114, audio 313/313 z jednym ostrzeżeniem Welcha. Zweryfikowano zgodność SHA-256 wejść i 16 prawidłowych wyników przed/po. Wygenerowano PNG z pomiaru i planszę archiwalną High clear/overcast.
+- Następny krok: obejrzeć PNG, opublikować `Get-Content artifacts/codex-b584-s25/WYNIKI.md` oraz porównać SHA-256 kopii centralnej.
+- Krok 5. Obejrzano PNG przed/po i archiwalną planszę High clear/overcast. Opublikowano WYNIKI.md z propozycjami wierszy i kontrolą dla lidera. Zweryfikowano SHA-256 dla 236/236 kopii centralnych i zgodność 4 archiwalnych podglądów z metadanymi. Pomiar i kadry #12 UNVERIFIED, kafle 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b584-s25`, potem przeliczyć zapisany przebieg Win64 #12 według `artifacts/codex-b584-s25/WYNIKI.md`.
