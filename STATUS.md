@@ -3838,3 +3838,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeczytano reguły, rundę 101, HANDOVER oraz ADR 0004 i 0333. Sprawdzono implementację po B-591 oraz wcześniejsze poprawki atrybucji. Dwie sondy dotyczą kolumny `frame_ms` oraz stacji `route_s`.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r102-s25/proba.py`.
+
+## codex-backlog-r102-s25 — luki odtworzone
+
+- B-596: dla obu formatów CSV jedno pole czasu klatki z wartością NaN lub puste zmienia licznik czystych przycięć z 13 na 12 przy kodzie 0. B-597: maksimum 0,800 m/s traci stację 102 m, zamiana na NaN daje kod 0, a puste pole kończy ranking wyjątkiem.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_pacing_attribution.py tests/scripts/test_route_jolt.py`.
