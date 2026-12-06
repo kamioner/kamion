@@ -3541,3 +3541,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Obejrzano dwie plansze bramki przed/po i cztery archiwalne PNG High. Zapisano WYNIKI.md i zweryfikowano kopię dowodów w centralnym artifacts. Kafle do odświeżenia: 0. Przejazd i świeże PNG #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/stream-report.py --log $playerLog --frames $framesCsv --memory $memoryCsv --memory-limit-mb $limitMb --full-gate --expect-ready-scene $scene --expect-last-frame $lastFrame --json`.
+
+## codex-backlog-r76-s25
+
+- Krok 1. Sprawdzono gałąź i czyste drzewo, przeczytano reguły, rundę 75, plan i arkusz odbioru #12. Zinwentaryzowano raporty rund 10–75.
+- Następny krok: `rg --files scripts tools tests` i przegląd narzędzi offline wraz z deduplikacją w raportach.
