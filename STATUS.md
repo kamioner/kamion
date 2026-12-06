@@ -3686,3 +3686,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b566-s25
 - Krok 1. Raport rundy 88, HANDOVER i historia skryptu potwierdzają otwarte B-566. Oba warianty ortofoto czytają RGB poza granicą rastra bez maski. Przeczytano zasady, standard grafiki oraz ADR 0010 i 0066.
 - Następny krok `git diff -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py` po dodaniu odczytu maski, oznaczania luk i regresji.
+- Krok 2. Montaż i ortho liczą pokrycie po wykadrowaniu, kreskują luki i pomijają kadry z zerowym pokryciem. Dodano regresje na syntetycznych GeoTIFF, także dla poprawnych czarnych pikseli i kadru obróconego.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz sonda przed/po.
