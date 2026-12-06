@@ -3674,3 +3674,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Audyt wysokości objął 93 pary. Dwa wskazane punkty rozstrzygnięto przekrojami GLB, a bezpośredni pomiar wykazał także 0,115 m uskoku na drodze serwisowej w1525885356 Dojlidy–Mickiewicza. Szczegóły i nierozstrzygnięte miejsca zapisano w CSV.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-build12-integ3-s25/gates.ps1 navigation`.
+
+- Krok 8. KRTG strict z PBF: 81/81 zgodnych bajtowo, zero lokalnych błędów i te same 26 sekwencji via-way. KNAV 81/81, testy nawigacji 94/94. Preflight ograniczeń obu etapów zwrócił 0.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-build12-integ3-s25/gates.ps1 gis`.
