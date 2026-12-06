@@ -10,6 +10,40 @@ from PIL import Image, ImageDraw
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "runoff_ab.py"
 
 
+@pytest.mark.parametrize(
+    ("camera", "streak", "ratio", "top_share"),
+    [
+        ("interior_horizontal", (2, 3, 4, 3), 0.33, 1.0),
+        ("interior_vertical", (3, 2, 3, 4), 3.0, 0.67),
+        ("bottom_edge", (2, 7, 4, 7), 0.67, 1.0),
+        ("right_edge", (7, 2, 7, 4), 1.5, 0.67),
+        ("zero_vertical_energy", (7, 0, 7, 7), 160_000_000.0, 0.5),
+    ],
+)
+def test_runoff_cli_measures_all_in_frame_neighbors(tmp_path, camera, streak, ratio, top_share):
+    on, off = tmp_path / "on", tmp_path / "off"
+    on.mkdir()
+    off.mkdir()
+    frame = Image.new("L", (8, 8), 140)
+    frame.save(off / f"{camera}.png")
+    ImageDraw.Draw(frame).line(streak, fill=120)
+    frame.save(on / f"{camera}.png")
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off), camera],
+        capture_output=True, text=True, check=True,
+    )
+    name, payload = result.stdout.strip().split(" ", 1)
+    assert name == camera
+    assert result.stderr == ""
+    assert json.loads(payload) == {
+        "px_ge3": 8 if camera == "zero_vertical_energy" else 3,
+        "p99_dark": 20.0,
+        "vert_ratio": ratio,
+        "top_share": top_share,
+    }
+
+
 def test_runoff_top_share_is_invariant_when_disjoint_streaks_share_columns(tmp_path):
     on, off = tmp_path / "on", tmp_path / "off"
     on.mkdir()
@@ -112,7 +146,8 @@ def test_runoff_cli_checks_dimensions_and_keeps_valid_metrics(tmp_path):
     frame.save(on / "c_valid.png")
     Image.new("L", frame.size, 100).save(off / "c_valid.png")
 
-    expected = {"px_ge3": 3, "p99_dark": 9.9, "vert_ratio": 0.25, "top_share": 0.41}
+    # Darkening rows [2, 3, 4] and [0, -3, 10]: horizontal 1+1+3+13, vertical 2+6+6.
+    expected = {"px_ge3": 3, "p99_dark": 9.9, "vert_ratio": 1.29, "top_share": 0.41}
     valid = subprocess.run(
         [sys.executable, "-B", str(SCRIPT), str(on), str(off), "c_valid"],
         capture_output=True, text=True, check=True,
