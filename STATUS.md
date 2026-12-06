@@ -3698,3 +3698,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu walidacji: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
 - Audyt odrzuca cichy suw przed zapisem. Zerowe minimum przy dwóch mierzalnych szczytach daje puste pole dB. Sonda przed/po: bank 52/52, 4 pliki identyczne bajtowo, w obu wariantach ciszy kod 1 i 0 plików. Audio: 301 PASS.
 - Następny krok: `Get-Content artifacts/codex-b570-s25/pytest-gis.log` i publikacja dowodów offline.
+- Odbiór offline zamknięty. Audio 301 PASS, GIS 77/77 PASS. Obejrzano PNG audytu i archiwum High clear/overcast. Brak kafli do odświeżenia. Bank #12 oraz player UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b570-s25/WYNIKI.md` i odbiór według raportu.
