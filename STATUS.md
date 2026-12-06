@@ -3561,3 +3561,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano `--max-memory-gap-s` w pełnej bramce, pole `memory_coverage` w JSON i komunikat tekstowy. Ślad bez limitu ma stan UNVERIFIED. Testy streamingu zaliczone 120/120.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. GIS 77/77, perf 111/111, audio 286/286. A/B na danych rundy 76 wykazało zmianę kodu 0 → 1 dla luki 0–12 s. Szczyt 5000 MB pozostał dostępny. Obejrzano PNG obu raportów i cztery archiwalne kadry Unity High clear/overcast.
+- WYNIKI.md w artifacts/codex-b546-s25. Świeży przejazd i VQA #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/stream-report.py --log $playerLog --frames $framesCsv --memory $memoryCsv --memory-limit-mb $limitMb --full-gate --expect-ready-scene $scene --expect-last-frame $lastFrame --max-memory-gap-s $maxGapS --json`.
