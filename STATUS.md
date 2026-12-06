@@ -3882,3 +3882,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b601-s25
 - Krok 1. Sprawdzono ADR 0049 r7, HANDOVER, raporty i kod. B-601 otwarty. Odtworzono kod 0 dla 2/2, 1/2 i 0/2 ilorazów clear przy 2/2 w overcast.
 - Następny krok po wdrożeniu trybu odbioru: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/scripts/test_paint_contrast.py`.
+- Krok 2. Dodano tryb `--require-ratios`, wybór mierzalnego aliasu z dwoma ilorazami i regresje CLI. Opis odbioru dopisano do ADR 0049 r7.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/scripts/test_paint_contrast.py`.

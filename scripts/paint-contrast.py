@@ -10,6 +10,8 @@ median Y' (display) and the linear-light ratio.
 Frames with zero asphalt median keep their luminance measurements and report both ratios as null.
 The summary counts these frames and uses only available ratios for ratio statistics.
 Use --expect-cameras ID,ID to require a measured pair for each listed camera in every directory.
+Add --require-ratios to require both contrast ratios for each expected camera.
+In this mode, an expected camera's measured alias with both ratios takes precedence over one without them.
 Incomplete sets still produce available measurements and return exit code 1 with diagnostics on stderr.
 Unreadable images also cause exit code 1, even without --expect-cameras or when an alias supplies a measurement.
 """
@@ -87,16 +89,23 @@ def main():
     parser.add_argument(
         "--expect-cameras", metavar="ID,ID", help="comma-separated camera IDs required in every directory"
     )
+    parser.add_argument(
+        "--require-ratios", action="store_true",
+        help="require both contrast ratios for every ID listed in --expect-cameras",
+    )
     args = parser.parse_intermixed_args()
     expected = set()
     if args.expect_cameras is not None:
         expected = {camera_key(name.strip()) for name in args.expect_cameras.split(",")}
         if "" in expected:
             parser.error("--expect-cameras requires nonempty comma-separated camera IDs")
+    if args.require_ratios and not expected:
+        parser.error("--require-ratios requires --expect-cameras")
+    required_ratios = expected if args.require_ratios else set()
     res = {}
     incomplete = False
     for d in args.directories:
-        per = {}
+        measurements = {}
         seen = set()
         unreadable = set()
         problems = {key: [] for key in expected}
@@ -117,9 +126,14 @@ def main():
                 print(f"{d}: camera {key}: {error}", file=sys.stderr)
                 continue
             if r is not None:
-                seen.add(key)
-                per[img.stem] = r
-            elif key in problems:
+                if key in required_ratios and (r["ratio_display"] is None or r["ratio_linear"] is None):
+                    # Keep the first measurement as a fallback until an alias meets the requirement.
+                    measurements.setdefault(key, (img.stem, r))
+                    problem = r["status"]
+                else:
+                    measurements[key] = (img.stem, r)
+                    seen.add(key)
+            if problem is not None and key in problems:
                 problems[key].append(f"{img.name} + {m.name}: {problem}")
         missing = expected - seen
         if missing:
@@ -137,6 +151,7 @@ def main():
                     details = [f"missing frame {key}.png and mask {key}_mask.png"]
                 for detail in details:
                     print(f"{d}: camera {key}: {detail}", file=sys.stderr)
+        per = dict(measurements.values())
         if per:
             frames = per.values()
             ratios = [v["ratio_display"] for v in frames if v["ratio_display"] is not None]

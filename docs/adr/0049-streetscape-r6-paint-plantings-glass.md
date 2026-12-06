@@ -151,6 +151,9 @@ Evidence (editor, Unity 6000.3.28f1, 2340x1080, WorldC; `artifacts/world-fixes/p
 present, g3b_rondo_putry_approach, photo_biezenstwa_ground). Ratio = median over frames; paint = max over frames of the
 per-frame paint median; p99 = max channel, worst frame.
 
+For acceptance, run the estimator with `--expect-cameras ID,ID --require-ratios` on the weather directories. It
+returns exit code 1 if any required camera lacks either ratio and still writes the available measurements.
+
 | tier / light | ratio before | ratio after | paint median before -> after | paint p99 max ch. before -> after | asphalt before -> after |
 |---|---|---|---|---|---|
 | Low clear | 1.46 | **1.75** | 195 -> **194** (<= 217) | 218 -> 218 | 121 -> 100 |
