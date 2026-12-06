@@ -3679,3 +3679,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/audio/gps/voice_qa.py tools/audio/tests/test_voice_qa.py` po dodaniu diagnostyki ffmpeg i regresji.
 - Krok 3. Audyt zgłasza nazwę klipu i komunikat ffmpeg, kończy pozostałe pomiary i zapisuje JSON. Dodano regresję dla błędu dekodera z komunikatem i bez niego.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b564-s25/proba.ps1 -Etap po`, następnie testy audio z rundy 16 oraz cztery wskazane zestawy GIS.
+- Krok 4. Próba CLI po zmianie spełnia trzy scenariusze odbioru. Testy: audio 288/288, GIS 77/77, perf 111/111. Przegląd statyczny bez uwag blokujących.
+- Następny krok: obejrzeć PNG z próby oraz archiwalne kadry High i opublikować raport poleceniem `Copy-Item -LiteralPath artifacts/codex-b564-s25 -Destination C:/Users/matma/Documents/Claude/kamion/artifacts -Recurse`.

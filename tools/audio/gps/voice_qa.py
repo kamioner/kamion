@@ -4,7 +4,7 @@ usage: uv run --project tools/audio python tools/audio/gps/voice_qa.py <file-or-
 Decodes anything ffmpeg reads (mp3/wav) to 44.1 kHz mono float. No network, no third-party audio.
 With --png, each row includes the absolute spectrogram_png path to <input filename>.png.
 Undecodable files and files without measurable signal or a full RMS frame are reported on stderr
-and omitted. The audit continues with the remaining files and exits with status 1.
+and omitted. The audit continues with the remaining files and exits with status 1 if any file was omitted.
 """
 from __future__ import annotations
 
