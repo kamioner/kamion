@@ -3761,3 +3761,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b583-s25
 - Krok 1. Przegląd zasad, ADR 0240 i 0010, HANDOVER, kodu i raportów potwierdził otwarte B-583. CLI przed zmianą zwraca `resolved=1.000` dla trójkąta 2,5 cm mimo pustej erozji i `0.890` dla kontroli 50 cm. Pomiar pełnego GLB uruchomiono na pierwszym planie.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py` z dodanymi próbami B-583.
+- Krok 2. Próby regresyjne obejmują dwa trójkąty poziome oraz pochylony, którego erozja jest pusta dla 45°. Przed zmianą 7/8 testów przechodzi, a próba 2,5 cm zwraca 1,0 zamiast 0,0. Wszystkie 5 prób odczytu GLB z B-365 przechodzi.
+- Następny krok: po dodaniu obsługi pustej erozji powtórzyć `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py`.

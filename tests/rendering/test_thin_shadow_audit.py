@@ -3,7 +3,7 @@ import struct
 import numpy as np
 import pytest
 
-from tools.rendering.thin_shadow_audit import accessor
+from tools.rendering.thin_shadow_audit import accessor, measure
 
 
 POSITIONS = ((1, 2, 3), (4, 5, 6))
@@ -59,3 +59,22 @@ def test_strided_positions_combine_view_and_accessor_offsets():
     )
 
     np.testing.assert_array_equal(accessor(layout, prefix + prefix + STRIDED, 0), POSITIONS)
+
+
+@pytest.mark.parametrize(
+    "leg_m, resolved",
+    [(0.025, 0.0), (0.50, 1135 / 1275)],
+    ids=["empty-erosion", "nonempty-erosion"],
+)
+def test_resolved_horizontal_triangle(leg_m, resolved):
+    triangles = np.array([[[0.0, 0.0, 0.0], [leg_m, 0.0, 0.0], [0.0, 0.0, leg_m]]])
+
+    assert measure(triangles, 0.078, 1.0)["resolved"] == pytest.approx(resolved)
+
+
+def test_resolved_median_includes_azimuth_with_empty_erosion():
+    triangles = np.array([[[0.0, 0.0, 0.0], [-0.3, 0.4, 0.0], [0.0, 0.0, 0.5]]])
+    # Opened area / silhouette area at azimuths 0, 45, 90 and 135 degrees.
+    fractions = [466 / 678, 0 / 261, 503 / 750, 1573 / 1741]
+
+    assert measure(triangles, 0.078, 1.0)["resolved"] == pytest.approx(np.median(fractions))
