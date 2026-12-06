@@ -3681,3 +3681,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b565-s25/proba.ps1 -Etap po`, następnie pytest wykresów i czterech bramek GIS.
 - Krok 4. Sonda przed/po dla czterech wariantów: kody 0/0/0/0 → 0/2/2/0, liczby PNG 1/2/2/1 → 1/0/0/1. Pytest wykresy/GIS 84/84, audio 286/286, perf 111/111.
 - Następny krok: `Get-Content artifacts/codex-b565-s25/WYNIKI.md` po obejrzeniu wykresów i archiwalnych kadrów High oraz przygotowaniu raportu.
+- Krok 5. Obejrzano wykresy i archiwalne kadry High clear oraz overcast. Raport i dowody skopiowano do centralnego artifacts/codex-b565-s25, SHA-256 49/49. Kafle do odświeżenia 0. Kontrola Unity i ślady #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12: git merge --no-ff codex-b565-s25, następnie pwsh -NoProfile -File artifacts/b565-odbior/proba.ps1 -Etap po według WYNIKI.md.
