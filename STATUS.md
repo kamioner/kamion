@@ -3616,3 +3616,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. Na sześciu parach wejść z rundy 80 oba przypadki z brakującym wierszem dały PASS/0 → FAIL/1. W każdej próbie 2/2 renderów i 8 kontroli. GIS 77/77, perf 111/111, audio 286/286 z ostrzeżeniem SciPy.
 - Obejrzano planszę wyników i cztery archiwalne kadry High clear/overcast przed i po delcie 2. Raport WYNIKI.md i dowody skopiowano do centralnego `artifacts/codex-b554-s25`, SHA-256 zgodne dla 115/115 plików. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 23435e22e..codex-b554-s25 -- scripts/gate3_evidence.py tests/gate3/test_editor_renders.py`, następnie przeliczyć Gate 3 na kopii zachowanego eksportu zgodnie z WYNIKI.md.
+
+## codex-backlog-r82-s25
+- Krok 1. Sprawdzono gałąź i reguły repozytorium. Dostępne są raporty 72/72 rund 10–81. B-555 oraz odroczony preflight GLB pozostają poza kandydaturami rundy 82.
+- Następny krok: `rg -n '^(def |function )' scripts/d3d-summary.py scripts/gate12_telemetry.py tools/pcperf/startup_trace.py tools/perf/src/perfgate/quality.py`.
