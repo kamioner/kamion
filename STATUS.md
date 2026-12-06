@@ -3577,3 +3577,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby na bazie dały 2 FAIL i 5 PASS. Plan zgłasza 9 zamiast 3 JPEG dla dwóch pogód i traci poprawny obraz z mieszanego rejestru.
 - Następny krok po wdrożeniu ochrony: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 3. Sprzątanie chroni obrazy wskazane przez bieżące rejestry obu pogód. Testy retencji i publikacji: 38 PASS, 1 SKIP z powodu uprawnień dowiązań w Windows.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

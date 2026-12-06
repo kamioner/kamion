@@ -3,13 +3,15 @@
 - APK: keep the 5 newest nonempty regular build APKs + every build named in HANDOVER.md
   (owner's test APKs); delete other recognized build files and their sidecars. Tracked files are never touched.
 - Other artifacts: delete UNTRACKED files older than --days (default 3), except reports and evidence:
-  *.md/*.txt/*.json/*.csv/*.xml/*.log, local PNG/JPEG images linked inline from Markdown under artifacts/, and
+  *.md/*.txt/*.json/*.csv/*.xml/*.log, local PNG/JPEG images linked inline from Markdown under artifacts/
+  or listed in the latest.json of a map audit, and
   anything under live/, locks/, owner-feedback/, apk/, or a path containing 'pairs', 'gate3', 'sbs',
   'REPORT'.  Paths used by active worktrees are not under artifacts/.
 
 Usage: uv run --project tools/worldgen python scripts/cleanup-artifacts.py [--days 3] [--dry-run]
 """
 import argparse
+import json
 import os
 import re
 import stat
@@ -59,6 +61,38 @@ def linked_images(report: Path) -> set[Path]:
     return links
 
 
+def latest_audit_images(registry: Path) -> set[Path]:
+    try:
+        if not registry.resolve().is_relative_to(ART):
+            return set()
+        manifest = json.loads(registry.read_text(encoding="utf-8"))
+    except (OSError, ValueError, RuntimeError):
+        return set()
+    if not isinstance(manifest, dict):
+        return set()
+
+    images = set()
+    for field in ("sheets", "thumbnails"):
+        entries = manifest.get(field)
+        if not isinstance(entries, list):
+            continue
+        for entry in entries:
+            if not isinstance(entry, str):
+                continue
+            path = Path(entry)
+            if path.anchor or path.suffix.lower() not in LINKED_IMAGE_EXT:
+                continue
+            target = Path(os.path.abspath(registry.parent / path))
+            if not target.is_relative_to(ART):
+                continue
+            try:
+                if target.resolve().is_relative_to(ART):
+                    images.add(target)
+            except (OSError, ValueError, RuntimeError):
+                continue
+    return images
+
+
 def retention_plan(cutoff: float, tr: set[str]) -> tuple[set[Path], list[tuple[Path, int]]]:
     evidence = set()
     candidates = []
@@ -71,6 +105,8 @@ def retention_plan(cutoff: float, tr: set[str]) -> tuple[set[Path], list[tuple[P
             ext = p.suffix.lower()
             if ext == ".md":
                 evidence.update(linked_images(p))
+            elif f == "latest.json":
+                evidence.update(latest_audit_images(p))
             if keep_dir or ext in KEEP_EXT or "REPORT" in f:
                 continue
             try:
