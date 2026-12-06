@@ -3561,3 +3561,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok dla dowodu przed/po: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b545-s25/porownaj.py`.
 - Krok 3. Porównano 6 wariantów CSV na prostym odcinku i 6 na okręgu przed i po. Obejrzano 2 PNG telemetrii oraz 2 plansze archiwalne DrivingLab High clear/overcast. Testy końcowe: 128/128. WYNIKI.md i dowody skopiowane do artifacts/codex-b545-s25 w repo głównym. Świeży odbiór Unity i playera #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 444162e71..codex-b545-s25 -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py` i odbiór integracyjny według WYNIKI.md.
+
+### codex-backlog-r78-s25 — krok 1
+- Odczytano zasady, raport rundy 77 i ADR 0291/0010. Baza audytu: `41e51b9b6`.
+- Następny krok: `rg --files scripts tools/pcperf tests/scripts` oraz porównanie kandydatów z raportami rund 10–77.
