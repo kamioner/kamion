@@ -16,6 +16,7 @@ Time breaks are listed separately. With --wheels, shows compression / load / sur
 Duplicate headers for columns used by the report cause exit 2 before any samples are analyzed.
 Non-finite velocity samples split segments and cause exit 1 after reporting the valid steps.
 Invalid timestamps split segments, mark the report as partial and cause exit 1.
+Invalid route stations mark the report as partial and cause exit 1 without excluding steps.
 Reference (A16, 40 t, 50 km/h): median
 |dv| ~0.005 m/s, p99 ~0.07 m/s; a kerb strike shows as 0.5-0.7 m/s plus a wheel Fz spike (several x static load).
 """
@@ -34,6 +35,18 @@ from collections import Counter
 # so a difference can accumulate up to one unit of the CSV time resolution in rounding error.
 DEFAULT_STEP_S = 0.01
 CSV_TIME_RESOLUTION_S = 0.0001
+
+
+def finite_float(raw: str | None) -> float | None:
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        return None
+    return value if math.isfinite(value) else None
+
+
+def station_label(station: float | None, decimals: int = 1) -> str:
+    return "n/a" if station is None else f"{station:.{decimals}f}"
 
 
 def main() -> int:
@@ -74,24 +87,31 @@ def main() -> int:
     rows = []
     times = []
     vel = []
+    stations = []
+    has_station = "route_s" in headers
+    invalid_stations = 0
     invalid_times = 0
     invalid_velocities = 0
-    last_timed_row = None
-    for line, row in samples:
+    last_timed_index = None
+    for i, (line, row) in enumerate(samples):
         rows.append(row)
+        raw_station = row.get("route_s")
+        station = finite_float(raw_station) if has_station else None
+        stations.append(station)
+        if has_station and station is None:
+            print(f"  {a.csv}: CSV line {line}: invalid route station (route_s={raw_station!r})")
+            invalid_stations += 1
+
         raw_time = row.get("t")
-        try:
-            timestamp = float(raw_time)
-        except (TypeError, ValueError):
-            timestamp = math.nan
-        if not math.isfinite(timestamp):
+        timestamp = finite_float(raw_time)
+        if timestamp is None:
             print(f"  {a.csv}: CSV line {line}: invalid timestamp (t={raw_time!r})")
             invalid_times += 1
             times.append(None)
             vel.append(None)
             continue
         times.append(timestamp)
-        last_timed_row = row
+        last_timed_index = i
         velocity = tuple(float(row[column]) for column in velocity_columns)
         invalid = [column for column, value in zip(velocity_columns, velocity) if not math.isfinite(value)]
         if invalid:
@@ -123,19 +143,22 @@ def main() -> int:
         bounds.append(i)
     bounds.append(len(rows))
     coverage = f"{len(rows) - invalid_times} samples"
-    if last_timed_row is not None:
-        coverage += f", t {last_timed_row['t']} s, route_s {float(last_timed_row['route_s']):.0f} m"
+    if last_timed_index is not None:
+        coverage += (f", t {rows[last_timed_index]['t']} s, "
+                     f"route_s {station_label(stations[last_timed_index], 0)} m")
     print(f"{coverage}; {len(changes)} valid steps, {len(breaks)} time breaks (expected dt {a.step_seconds:g} s)")
     if invalid_times:
         print(f"  partial analysis: {invalid_times} invalid timestamp samples, {untimed_steps} adjacent steps excluded")
     if invalid_velocities:
         print(f"  {invalid_velocities} invalid velocity samples, {invalid_steps} otherwise continuous steps excluded")
+    if invalid_stations:
+        print(f"  partial analysis: {invalid_stations} invalid route station samples")
     for i in breaks:
         print(f"  time break dt={times[i] - times[i - 1]:.4f} s  "
               f"t={times[i - 1]:.4f} -> {times[i]:.4f} s  "
-              f"s={float(rows[i - 1]['route_s']):.1f} -> {float(rows[i]['route_s']):.1f} m")
+              f"s={station_label(stations[i - 1])} -> {station_label(stations[i])} m")
 
-    exit_code = int(bool(invalid_times or invalid_velocities))
+    exit_code = int(bool(invalid_times or invalid_velocities or invalid_stations))
     s = sorted(dv for _, dv in changes)
     if not s:
         print("  no valid per-step |dv| samples")
@@ -144,7 +167,7 @@ def main() -> int:
     order = sorted(changes, key=lambda change: change[1], reverse=True)[:a.top]
     for i, dv in order:
         r = rows[i]
-        print(f"  |dv| {dv:.3f} m/s  s={float(r['route_s']):.1f} m  t={float(r['t']):.2f} s  "
+        print(f"  |dv| {dv:.3f} m/s  s={station_label(stations[i])} m  t={float(r['t']):.2f} s  "
               f"v={float(r['speed_kmh']):.1f} km/h  pitch={float(r['pitch_deg']):.2f}  pos=({float(r['x']):.1f}, {float(r['y']):.2f}, {float(r['z']):.1f})")
     if a.wheels and order:
         w0 = order[0][0]
@@ -152,9 +175,10 @@ def main() -> int:
         start = max(bounds[segment - 1], w0 - 60)
         stop = min(bounds[segment], w0 + 10)
         # Keep the five-sample stride anchored at the ranked step.
-        for r in rows[start + (w0 - start) % 5:stop:5]:
+        for i in range(start + (w0 - start) % 5, stop, 5):
+            r = rows[i]
             cells = " ".join(f"{w}:{float(r[w + '_comp']):+.3f}/{float(r[w + '_fz']) / 1000:.0f}kN/s{r[w + '_surface']}" for w in wheels)
-            print(f"  t={float(r['t']):.2f} s={float(r['route_s']):.1f} {cells}")
+            print(f"  t={float(r['t']):.2f} s={station_label(stations[i])} {cells}")
     return exit_code
 
 

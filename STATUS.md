@@ -3853,3 +3853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - ADR 0004, HANDOVER, raport rundy 102 i historia `route_jolt.py` potwierdzają otwarte B-597. Odtworzono `s=nan` przy kodzie 0 i przerwany ranking dla pustego pola przy kodzie 1. Siedem wejść i wyniki bazowe zapisano w `artifacts/codex-b597-s25`.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_route_jolt.py`.
+
+## codex-b597-s25 — walidacja stacji
+
+- Walidacja jednej wartości na rekord, wspólne oznaczenie n/a we wszystkich częściach raportu i kod 1 dla analizy częściowej. Miarodajne pary i segmenty kół pozostają dostępne. Zaliczone 58 testów route_jolt, w tym 8 nowych przypadków.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
