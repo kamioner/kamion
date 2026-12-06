@@ -3527,3 +3527,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Dystrybucja i GIS 690/690 (wymagane GIS 77/77), perf 111/111, audio 286/286. Zakresy CLI 68 i 81. Obejrzano dwie plansze przed/po i cztery archiwalne PNG High. Raport i dowody skopiowano do centralnego `artifacts/codex-b539-s25/`. Kafle do odświeżenia: 0. Świeże VQA i reimport #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12 i przejęciu gałęzi, dla zatwierdzonego `$stage`: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`.
+
+## codex-b542-s25 — rozpoznanie B-542
+
+- Raport rundy 74 i ADR 0276 §b potwierdzają zakres. Kod na `021b3dac4` porównuje tylko `build-id.json`, a raporty i HANDOVER nie wskazują ukończonej ścisłej kontroli manifestu.
+- Następny krok: `git diff -- scripts/postbuild-windows.py tests/dist/test_postbuild_windows.py` po dodaniu `--check-manifest` i przypadków regresji.
