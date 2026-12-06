@@ -3896,3 +3896,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-604: na jednolitych klatkach Full HD zmierzono pozorny kontrast drogi 0,015856 → 0,054131%, wzorzec 0 → 0%. B-605: zapytanie o region C zwraca 3 / 0 / 646 wyników przy promieniu 30 / NaN / Inf, każde z kodem 0. Deduplikacja objęła 974 raporty i wszystkie rundy 10–105. Testy GIS i szyby: 93 zaliczone.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r106-s25/dowody/archiwum/zrodla.json` i przegląd plansz przed zapisaniem WYNIKI.md.
+
+## codex-backlog-r106-s25 — przekazanie
+
+- WYNIKI.md zawiera B-604, B-605, TOP-20 oraz kryteria odbioru. Obejrzano PNG sondy i archiwum DrivingLab High clear/overcast. Zweryfikowano odsyłacze i kopię centralną. Świeży odbiór #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r106-s25/WYNIKI.md'` i zlecenie obu pozycji osobno.
