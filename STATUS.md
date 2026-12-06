@@ -3769,3 +3769,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b585-s25 · odtworzenie
 - B-585 otwarte w kodzie i raportach. Na wejściach rundy 96 sześć uszkodzonych partii kończy się tracebackiem, cztery pomijają poprawny wiersz. Trzy pełne partie dają po dwa wiersze z kodem 0.
 - Następny krok po poprawce: `pwsh -NoProfile -File artifacts/codex-b585-s25/proba.ps1 -Faza po`.
+
+### codex-b585-s25 · poprawka i testy
+- Błąd odczytu PNG jest raportowany z ID kamery i ścieżką. Sześć uszkodzonych partii daje po jednym kompletnym wierszu, kod 1 i brak tracebacku. Pytest: 100/100, w tym 77 testów budżetu GIS.
+- Następny krok: `magick identify artifacts/codex-b585-s25/*.png` po przygotowaniu plansz offline, następnie obejrzeć PNG i zapisać raport.

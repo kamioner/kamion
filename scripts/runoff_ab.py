@@ -9,8 +9,9 @@ diff = luminance(off) - luminance(on) (> 0 where the streak layer darkens the wa
                 including the middle pixel of odd-length runs
 Usage: uv run --project tools/worldgen python scripts/runoff_ab.py <dir_on> <dir_off> [cam ...]
 Without camera IDs, PNGs on either side determine which cameras to check.
-Missing PNGs and pairs with different dimensions are reported on stderr. Valid pairs
-still produce metrics, and the command exits with status 1 if any pair was rejected.
+Missing or unreadable PNGs and pairs with different dimensions are reported on stderr.
+Valid pairs still produce metrics, and the command exits with status 1 if any pair
+was rejected.
 """
 import json
 import sys
@@ -21,7 +22,12 @@ from PIL import Image
 
 
 def lum(p):
-    a = np.asarray(Image.open(p).convert("RGB")).astype(np.float32)
+    try:
+        with Image.open(p) as image:
+            rgb = image.convert("RGB")
+    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
+        raise ValueError(f"cannot read PNG {p}: {exc}") from exc
+    a = np.asarray(rgb).astype(np.float32)
     return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
 
 
