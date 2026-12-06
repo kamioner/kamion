@@ -3799,3 +3799,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu trybu ścisłego – `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py`.
 - Krok 2. Dodano `--strict` z kodem 2 i raportem dla wszystkich kamer. W trybie zwykłym zachowano poprzednie rekordy. Testy CLI obejmują 49/50 px po erozji, brak wszystkich pomiarów oraz statusy B-393 i B-451.
 - Następny krok – `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. PASS offline, 91/91 testów (14 CLI i 77 GIS). Na wejściach rundy 98 `--strict` daje 0/2/2. Zwykła diagnostyka zachowuje zgodność SHA-256 JSON, stdout i stderr w 3/3 przypadkach.
+- Następny krok – obejrzeć plansze dowodowe i zweryfikować kopię raportu przez `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b589-s25/WYNIKI.md'`.
