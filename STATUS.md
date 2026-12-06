@@ -3921,3 +3921,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg --files scripts tools tests` i przegląd kandydatów z deduplikacją w raportach oraz backlogach.
 - Krok 2 — wybrano do odtworzenia granicę odstępu próbek pamięci (ADR 0273) i miks GPS poniżej bramki pomiarowej (ADR 0328). B-546, B-289, B-435 i B-593 sprawdzono w raportach i testach.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r109-s25/proba.py artifacts/codex-backlog-r109-s25/proba-r109`.
+- Krok 3 — sonda potwierdziła fałszywy FAIL na granicy 1,00 s i kod 0 dla miksu GPS z odczytem −99 LUFS oraz 40 zn./s. Obejrzano planszę sondy i cztery ujęcia archiwalne (zgodność SHA-256). Pierwsza wspólna kolekcja pytest wykazała konflikt modułów conftest GIS i audio.
+- Następny krok: `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py` i osobno audyt GPS.
