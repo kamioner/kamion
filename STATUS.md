@@ -3771,3 +3771,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: uruchomić `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r97-s25/proba.py artifacts/codex-backlog-r97-s25/sonda`.
 - Krok 2. Sonda potwierdziła dwa wyniki z kodem 0: asfalt 2→1 próbek i RGB 110→80 oraz audyt cieni 2→0 prototypów. Przeszukano 946 raportów, w tym 87/87 rund 10–96. Obejrzano planszę sondy i cztery archiwalne ujęcia High.
 - Następny krok: `Get-Content artifacts/codex-backlog-r97-s25/pytest.log`, zapisać WYNIKI.md i zweryfikować kopię centralną.
+- Krok 3. PASS offline 121/121, w tym GIS 77/77. Raport B-586/B-587 oraz dowody opublikowane centralnie i zweryfikowane SHA-256 dla 32/32 plików zadania. Świeże kadry #12 UNVERIFIED. Kafle 0.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r97-s25/WYNIKI.md`, następnie zlecić B-586 i B-587 w osobnych worktree.
