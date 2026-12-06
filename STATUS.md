@@ -3886,3 +3886,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b600-s25/porownaj.py`
 - Krok 3. Siedem par prób CLI i plansze przed/po sprawdzone. Odbiór offline zaliczony, świeży eksport i kadry #12 `UNVERIFIED`. Raport `artifacts/codex-b600-s25/WYNIKI.md` oraz dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 6afe25dcf..2b85c1d28 -- scripts/gate3_evidence.py tests/gate3/test_texel_density.py`, potem odbiór Unity opisany w WYNIKI.md.
+
+## codex-b602-s25
+- Krok 1. Przeczytano zasady, raport rundy 105 i ADR 0240/0260/0137/0142. HANDOVER, raporty i kod potwierdzają otwarte B-602. Własna próba przed zmianą odtworzyła 0 i raport dla `--check --texel=nan` oraz `--texel=inf`.
+- Następny krok po wdrożeniu walidacji: `pwsh -NoProfile -File artifacts/codex-b602-s25/proba.ps1 -Faza po`.
