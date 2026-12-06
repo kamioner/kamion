@@ -3607,3 +3607,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły repozytorium i raport rundy 80. Zebrano inwentarz 899 raportów, w tym 71/71 rund 10–80.
 - Następny krok: `rg -n "def |WARN|FAIL|allow_nan" tools/licenses scripts/map-audit-near.py tools/pcperf/startup_trace.py`.
+
+- Krok 2. B-364 świadomie zachował PASS przy 0 próbach, więc pominięto kandydaturę Gate 3. Zestawy GIS 77/77 i PC 313/313 przechodzą.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r81-s25/proba.py`.
