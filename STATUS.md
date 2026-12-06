@@ -3535,3 +3535,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 881 raportów, w tym 65 rund 10–74. W sondach: identyczne 5666 klatek przy częściowych licznikach renderingu daje FAIL/1 → PASS/0, a kopia zestawu D3D z 7 z 8 raportów daje nadal kod 0 i „komplet”.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests tests/scripts/test_d3d_summary.py`.
+
+- Krok 3. Zaliczone 422/422 testy offline (GIS 77/77, PC perf 293/293, D3D 52/52). Obejrzano cztery kadry High clear i overcast delty 2. WYNIKI.md i dowody skopiowano do centralnego artifacts/codex-backlog-r75-s25; SHA-256 zgodne dla 99 plików. Kafle do odświeżenia: 0. Świeże VQA #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r75-s25/WYNIKI.md` i osobne zlecenia B-543 oraz B-544, po jednym na plik.
