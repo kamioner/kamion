@@ -3808,3 +3808,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 155 testów zaliczonych (78 D3D + 77 GIS). Kontrola High/60: 1/1 + 1/1, kod 0. `null` i −1: 1/1 + 0/1, kod 2. Obejrzano kadry archiwalne i planszę pomiarów. Kafle do odświeżenia: 0. Raport i dowody skopiowane do centralnych artefaktów.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b588-s25/WYNIKI.md' -Encoding utf8`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1`.
+
+### 2026-12-06 — codex-backlog-r100-s25, przegląd bazy
+
+- Baza 6b0a27185. Przeczytano reguły, rundę 99 i aktualne wpisy HANDOVER. Wytypowano do sond pomiar szczytu audio przed złożeniem kanałów oraz pokrycie metryk nieba przy zgodnych ID kamer.
+- Następny krok: po zapisaniu sondy uruchomić & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r100-s25/proba.py artifacts/codex-backlog-r100-s25/dowody-r100
