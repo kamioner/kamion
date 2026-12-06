@@ -3499,3 +3499,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone 365/365 testów łączonych i 77/77 w osobnym przebiegu bramek budżetowych. WYNIKI.md zawiera listę plików i SHA.
 - Następny krok lidera po odbiorze ADR 0360: `git merge --no-ff codex-build12-krtg-s25`, a potem ścisły audyt z przypiętym PBF według WYNIKI.md.
+
+## codex-b536-s25 — parowanie w audycie rzędnych
+
+- Krok 1. Sprawdzono zasady, ADR 0292 i 0275, HANDOVER oraz raporty rundy 72 i audytu niwelety. Commit `475506c57` już dobiera końce tego samego OSM way; pozostał brak komunikatu CLI przy pustej parze i zależny od kolejności remis kandydatów tego samego way.
+- Następny krok po uzupełnieniu kodu: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_seam_z.py`.
+
+- Krok 2. CLI jawnie zgłasza parę bez dopasowania, w tym w poleceniu wieloparowym. Dodano stabilne rozstrzygnięcie remisu i regresje graf → CLI. Zaliczone 21/21 testów szwów.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b536-s25/pomiar.py` i domknięcie bramek offline.
+
+- Krok 3. Skan 93 par delta2 w obu kierunkach: 638/638 skojarzeń, 0 zmian, cztery pary bez wspólnej krawędzi bbox. Budżety 77/77, perf 111/111. Obejrzano trzy plansze regresji i cztery archiwalne kadry High, zweryfikowano SHA-256 źródeł kadrów.
+- Następny krok: `Get-Content artifacts/codex-b536-s25/audio.log -Tail 6` i zapis raportu z kompletem dowodów.
+
+- Krok 4. Audio 286/286 z jednym ostrzeżeniem o długości okna Welch. Raport i 16 plików dowodowych skopiowano do centralnego artifacts/codex-b536-s25; porównano SHA-256 kopii. Kafle do odświeżenia: 0. Świeże VQA #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12 i przejęciu gałęzi: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B tools/worldgen/qa/seam_z.py s8-02:s8-03 s8-03:s8-02 --ways 183625711 --json "$dowody/b536-s8.json"`.

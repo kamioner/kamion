@@ -2,6 +2,9 @@
 
     python tools/worldgen/qa/seam_z.py a:b [a:b ...] [--ways 123,456] [--json out.json]
     [--world TILE=D:/scratch/world] [--overrides]
+
+Exit codes: 0 for passing measurements on every requested pair, 1 for a measured
+failure, 2 for incomplete measurement coverage (including unmatched pairs).
 """
 from __future__ import annotations
 
@@ -75,7 +78,7 @@ def matched_ends(a: list[End], b: list[End], seam: dict):
         candidates = [e for e in others if e.way == end.way and
                       np.linalg.norm(np.subtract(e.xy, end.xy)) < MATCH_M]
         return min(candidates, key=lambda e: (np.linalg.norm(np.subtract(e.xy, end.xy)),
-                                              np.dot(e.inward, end.inward)), default=None)
+                                              np.dot(e.inward, end.inward), e.node, e.inward), default=None)
 
     for end in sorted(left, key=lambda e: (e.xy, e.way, e.node)):
         other = nearest(end, right)
@@ -197,7 +200,16 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     ways = {int(w) for w in args.ways.split(",")} if args.ways else None
     worlds = {tile: Path(path) for tile, path in (item.split("=", 1) for item in args.world)}
-    rows = [r for pair in args.pairs for r in measure(*pair.split(":"), ways, worlds)]
+    rows = []
+    missing = False
+    for pair in args.pairs:
+        ta, tb = pair.split(":")
+        pair_rows = measure(ta, tb, ways, worlds)
+        if not pair_rows:
+            scope = f" (--ways {args.ways})" if ways else ""
+            print(f"{ta} | {tb}: no matching boundary endpoints on the same OSM way{scope}")
+            missing = True
+        rows.extend(pair_rows)
     for r in rows:
         print(f"{r['a']} | {r['b']} way {r['osm_way']} {tuple(r['xy'])}: {r['z_a']} / {r['z_b']} "
               f"dz {r['dz'] if r['dz'] is not None else r['lod0_dz_range']}, "
@@ -212,7 +224,7 @@ def main(argv=None) -> int:
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(rows, indent=1), encoding="utf-8")
-    return 1 if any(r["status"] == "FAIL" for r in rows) else 2 if not rows or not all(r["ok"] for r in rows) else 0
+    return 1 if any(r["status"] == "FAIL" for r in rows) else 2 if missing or not all(r["ok"] for r in rows) else 0
 
 
 if __name__ == "__main__":
