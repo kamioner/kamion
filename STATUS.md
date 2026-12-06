@@ -3671,3 +3671,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. Sonda przed/po 0/0/1/0 → 0/1/1/1, statystyki i SHA-256 obu CSV zgodne. Pytest 205/205. Obejrzano planszę i archiwalne kadry High clear/overcast. Raport i dowody skopiowane do centralnych artifacts. 0 kafli do odświeżenia, player #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b562-s25`, następnie pełna bramka i kontrola Unity według `artifacts/codex-b562-s25/WYNIKI.md`.
+
+## codex-b564-s25
+- Krok 1. Przeczytano zasady, raport rundy 87, ADR 0328, HANDOVER i historię kodu. Tylko raport rundy 87 wskazuje B-564, a w audycie nadal brakuje obsługi błędu ffmpeg na poziomie klipu.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b564-s25/proba.ps1 -Etap przed` na WAV z rundy 87.
