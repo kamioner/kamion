@@ -3610,3 +3610,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. B-364 świadomie zachował PASS przy 0 próbach, więc pominięto kandydaturę Gate 3. Zestawy GIS 77/77 i PC 313/313 przechodzą.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r81-s25/proba.py`.
+
+- Krok 3. B-555 odtworzone w 3 próbach CLI. Wstawienie pola w 22 wierszach zmienia wzorzec VRAM z PERSISTENT_GROWTH na WARMUP_PLATEAU. Oba warianty dają kod 0. Obejrzano planszę i 4 archiwalne kadry High.
+- Następny krok: `Get-Content artifacts/codex-backlog-r81-s25/WYNIKI.md` oraz porównanie SHA-256 po skopiowaniu raportu i dowodów.
