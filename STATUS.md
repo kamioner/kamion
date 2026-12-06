@@ -3913,3 +3913,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby potwierdziły dwie odrębne luki: dodatkowe pole obniża maksimum 0,800 → 0,010 m/s przy kodzie 0, a niedostępne zdjęcie referencyjne zmniejsza wynik montażu 2 → 0. Zapisano wejścia i logi oraz zweryfikowano deduplikację.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_route_jolt.py tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 3. Zaliczone 167 testów przez `wgpy.cmd`, obejrzano planszę prób i archiwum High clear/overcast. Powtórzenie sondy dało identyczne pomiary. Opublikowano WYNIKI.md z B-608 i B-609, zweryfikowano SHA-256 66 skopiowanych plików. Świeży odbiór #12 `UNVERIFIED`, 0 kafli do odświeżenia.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r108-s25/WYNIKI.md'` i osobne zlecenia dla obu pozycji.
