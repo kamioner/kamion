@@ -3915,3 +3915,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b606-s25/dowody.py`
 - Krok 4. Obejrzano porównanie sześciu prób PNG przed/po i archiwum High clear/overcast. Tryb zwykły: 0. --require-wire: 1, trzy ID w stderr, sześć wyników w stdout. Raport i dowody skopiowano do centralnego artifacts/codex-b606-s25/.
 - Następny krok dla lidera po publikacji #12: `git log --oneline 5d32ee49a..codex-b606-s25` i kontrola Gate 3 według WYNIKI.md. Świeże Unity UNVERIFIED, kafle do odświeżenia: 0.
+
+## codex-b608-s25
+
+- Krok 1. B-608 jest otwarte według kodu, historii, HANDOVER i raportu rundy 108. Odtworzono pięć prób offline. W środku śladu 12/11 daje kod 0 i maksimum 0,010 m/s, a 8/11 kończy się wyjątkiem KeyError.
+- Następny krok po wdrożeniu: `pwsh -NoProfile -File artifacts/codex-b608-s25/proba.ps1 po`.
