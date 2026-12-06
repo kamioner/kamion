@@ -6,9 +6,10 @@ lateral slip at low speed, squeal from tractor + trailer combined slip with a sp
 Run:
   dotnet run -c Release --project tools/physics-runner/Runner -- --scenarios artifacts/tyre-scrub/scenarios \
       --out artifacts/tyre-scrub/runner --no-multi
-  cd tools/audio; uv run python tyre_slip_scan.py ../../artifacts/tyre-scrub/runner [--plot out.png]
+  cd tools/audio; uv run python tyre_slip_scan.py ../../artifacts/tyre-scrub/runner [--out table.md]
 
 The python mirror of the C# mapping lives here (scrub_gain / squeal_gain_v2); TyreScrubTests pin the same numbers.
+Invalid wheel telemetry is reported on stderr. The table keeps valid runs and the CLI exits with status 1.
 """
 from __future__ import annotations
 
@@ -21,6 +22,39 @@ from pathlib import Path
 import numpy as np
 
 KAPPA_REF, ALPHA_REF = 0.12, 0.10          # LayerMath (unchanged)
+REQUIRED_WHEEL_FIELDS = ("_alpha_deg", "_fz", "_slip")
+CONTACT_FIELD = "_contact"
+
+
+class WheelTelemetryError(ValueError):
+    """Wheel telemetry cannot be used to calculate the gains."""
+
+
+def wheel_names(fieldnames: list[str]) -> list[str]:
+    # The runner exports kingpin load alongside the separate per-wheel loads.
+    names = list(dict.fromkeys(
+        field[:-len(suffix)]
+        for field in fieldnames if field != "kingpin_fz"
+        for suffix in (*REQUIRED_WHEEL_FIELDS, CONTACT_FIELD)
+        if field.endswith(suffix) and len(field) > len(suffix)
+    ))
+    if not names:
+        raise WheelTelemetryError("missing wheel telemetry columns (expected <wheel>_alpha_deg, <wheel>_fz, <wheel>_slip)")
+    columns = set(fieldnames)
+    missing = [name + field for name in names for field in REQUIRED_WHEEL_FIELDS if name + field not in columns]
+    if missing:
+        raise WheelTelemetryError("missing required wheel columns: " + ", ".join(missing))
+    return names
+
+
+def wheel_value(row: dict, column: str, sample: int) -> float:
+    try:
+        value = float(row[column])
+        if math.isfinite(value):
+            return value
+    except (TypeError, ValueError):
+        pass
+    raise WheelTelemetryError(f"data row {sample}: missing or invalid wheel value in {column}")
 
 
 def smooth01(x: float) -> float:
@@ -58,29 +92,35 @@ def squeal_gain_v2(s: float, v: float) -> float:
 
 
 def scan(path: Path) -> dict:
-    with path.open(newline="") as f:
-        rows = list(csv.DictReader(f))
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        columns = reader.fieldnames or []
+        names = wheel_names(columns)
+        rows = list(reader)
     if not rows:
-        return {}
-    names = [k[:-len("_alpha_deg")] for k in rows[0] if k.endswith("_alpha_deg")]
+        raise WheelTelemetryError("missing wheel telemetry samples")
+    columns = set(columns)
     has_trailer_wheels = any(nm.startswith("T_") for nm in names)
-    n = len(rows)
-    tail = rows[int(n * 0.6):]                      # steady state: last 40 %
+    start = int(len(rows) * 0.6)                   # steady state: last 40 %
+    tail = rows[start:]
     v = np.array([abs(float(r["v_fwd"])) for r in tail])
     out = {"id": path.stem, "v_kmh": float(np.mean(v) * 3.6), "art_deg": float(np.mean([abs(float(r["articulation_deg"])) for r in tail]))}
     worst = {"tractor": 0.0, "trailer": 0.0}
     alpha_max = {"tractor": 0.0, "trailer": 0.0}
     per_wheel = {}
     g1 = g_scrub = g_sq2 = 0.0
-    for r in tail:
+    for sample, r in enumerate(tail, start=start + 1):
         vv = abs(float(r["v_fwd"]))
         s_all = 0.0
         a_trl = a_rear = 0.0
         for nm in names:
-            if float(r.get(nm + "_contact", 1)) < 0.5 or float(r[nm + "_fz"]) <= 0:
+            a = abs(wheel_value(r, nm + "_alpha_deg", sample))
+            k = abs(wheel_value(r, nm + "_slip", sample))
+            load = wheel_value(r, nm + "_fz", sample)
+            contact_column = nm + CONTACT_FIELD
+            contact = wheel_value(r, contact_column, sample) if contact_column in columns else 1.0
+            if contact < 0.5 or load <= 0:
                 continue
-            a = abs(float(r[nm + "_alpha_deg"]))
-            k = abs(float(r[nm + "_slip"]))
             s = combined(k, math.radians(a))
             per_wheel[nm] = max(per_wheel.get(nm, 0.0), a)
             grp = "trailer" if nm.startswith("T_") else "tractor"
@@ -110,9 +150,13 @@ def main() -> int:
     a = ap.parse_args()
     lines = ["| run | v km/h | artic. deg | max alpha tractor / trailer deg | combined slip (norm.) tractor / trailer | "
              "squeal before | scrub after | squeal after |", "|---|---|---|---|---|---|---|---|"]
+    status = 0
     for p in sorted(Path(a.dir).glob("*.csv")):
-        r = scan(p)
-        if not r:
+        try:
+            r = scan(p)
+        except WheelTelemetryError as exc:
+            print(f"{p}: {exc}", file=sys.stderr)
+            status = 1
             continue
         lines.append(f"| {r['id']} | {r['v_kmh']:.1f} | {r['art_deg']:.1f} | {r['alpha_tractor']:.2f} / {r['alpha_trailer']:.2f} | "
                      f"{r['worst_tractor']:.2f} / {r['worst_trailer']:.2f} | {r['squeal_v1']:.2f} | {r['scrub_v2']:.2f} | {r['squeal_v2']:.2f} |")
@@ -121,7 +165,7 @@ def main() -> int:
     print(txt)
     if a.out:
         Path(a.out).write_text(txt + "\n", encoding="utf-8")
-    return 0
+    return status
 
 
 if __name__ == "__main__":
