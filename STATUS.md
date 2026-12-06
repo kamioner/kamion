@@ -3878,3 +3878,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zaliczone 615 testów (106 analizatora, 77 GIS, 114 perf, 318 audio). W 10 porównaniach CLI kontrola pozostała PASS 326/326, a zwolnienie 120–129 s zmieniło PASS na FAIL 316/326 przy kodzie 0. Obejrzano PNG porównania i archiwalne High clear/overcast. Skopiowano i zweryfikowano SHA-256 dla 114 plików dowodowych. Świeży odbiór #12 pozostaje `UNVERIFIED`, 0 kafli do odświeżenia.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b598-s25/WYNIKI.md'` i kontrola telemetrii z DrivingLab według raportu.
+
+## codex-backlog-r105-s25 — przegląd zakresu
+
+- Baza `9adfdc059`. Przeczytano reguły, anti-slop, rundę 104, HANDOVER i ADR 0260/0240. B-253 obejmuje porównywalność A/B, a B-592 pokrycie pomiarem nieba. Obie pozycje pominięto.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r105-s25/proba.py` po przygotowaniu odizolowanych sond cieni i manifestu audio.
