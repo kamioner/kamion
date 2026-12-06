@@ -3797,3 +3797,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### 2026-12-06 — codex-backlog-r99-s25, zakres audytu
 - Przejrzano reguły, anti-slop, rundę 98 i bieżące wpisy HANDOVER. Baza `9bcc60460`; ścieżka budowy #12, C# i generatory świata są poza audytem.
 - Następny krok: `git log --oneline -8 -- tools/ui/build_nav_trips.py tools/telemetry/route_jolt.py`, a następnie sondy offline i porównanie z archiwami.
+
+### 2026-12-06 — codex-backlog-r99-s25, sondy i deduplikacja
+- Potwierdzono dwa kandydaty. Zamiana kolejności linków przesuwa cel Tykocina o 29,98 m. NaN i puste pole t usuwają próbkę i zmieniają maksimum szarpnięcia z 0,800 na 0,010 m/s przy kodzie 0. Zindeksowano 953 raporty, z kompletem 89 rund 10–98.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_build_nav_trips.py tests/scripts/test_route_jolt.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
