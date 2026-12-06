@@ -3692,3 +3692,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `Get-Content artifacts/codex-b566-s25/pytest.log, artifacts/codex-b566-s25/audio.log, artifacts/codex-b566-s25/perf.log` po zakończeniu testów, następnie skopiowanie dowodów i raportu do centralnych artifacts.
 - Krok 4. Montaż/GIS 109/109, perf 111/111, audio 288/288 z jednym ostrzeżeniem Welcha. WYNIKI.md i dowody skopiowane centralnie, zgodność SHA-256 83/83. Kafle 0, świeże kadry i montaże #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b566-s25` i odbiór High clear/overcast według WYNIKI.md.
+
+## codex-b570-s25 — B-570
+- Sprawdzono rundę 89, HANDOVER, raporty i historię kodu. B-433 chroni stuk, a B-366 czas cyklu. Brakuje walidacji obu suwów. Archiwalna reprodukcja daje 13 z 52 wierszy z `nan` i 4 pliki.
+- Następny krok po wdrożeniu walidacji: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
