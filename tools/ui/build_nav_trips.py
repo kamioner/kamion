@@ -6,8 +6,8 @@ tools/worldgen/streaming/route_links.py, ADR 0285) and the control-route end poi
 `game/Assets/_Project/Gameplay/Resources/Nav/nav_trips.json` for the in-cab GPS:
 
   trips[]: id (= -route_to value), label (PL), tiles[], seam joins between consecutive tiles (EPSG:2180 point + side of
-  the seam as seen from the `from` tile), goal point (EPSG:2180) = end of the last tile's control route (where the route
-  autopilot stops), goal tile.
+  the seam as seen from the `from` tile), goal point (EPSG:2180) = end of the applicable destination link or the last
+  tile's control route (where the route autopilot stops), goal tile.
 
 Trips:
   tykocin  corridor `bialystok-tykocin` (whole); goal = end of the link `tykocin-dw671-to-rynek` (Rynek, ADR 0303)
@@ -75,10 +75,24 @@ def joins_of(c: dict, tiles: list[str]) -> list[dict]:
 def goal_of(links: dict, tid: str, tile: str) -> tuple[float, float]:
     """ADR 0303: a route link of this trip that replaces (or continues) the last tile's control route ends where the
     route autopilot stops (e.g. the Rynek in Tykocin) - that is the goal; otherwise the end of the control route."""
-    for l in links["links"]:
-        if l["tile"] == tile and l["destination"] == tid and tile in (l.get("replacesRoute"), l.get("afterRoute")):
-            return float(l["endX"]), float(l["endY"])
-    return end_of_route(tile)
+    goal = None
+    for candidate in links["links"]:
+        if candidate["tile"] != tile or candidate["destination"] != tid:
+            continue
+        if tile not in (candidate.get("replacesRoute"), candidate.get("afterRoute")):
+            continue
+
+        # Both roles supply the same GPS goal. Compare endpoints before rounding the output.
+        endpoint = (float(candidate["endX"]), float(candidate["endY"]))
+        if goal is None:
+            goal = endpoint
+            first_id = candidate["id"]
+        elif endpoint != goal:
+            raise SystemExit(
+                f"conflicting goal links for trip {tid} in tile {tile} (EPSG:2180): "
+                f"{first_id} {goal} vs {candidate['id']} {endpoint}"
+            )
+    return goal if goal is not None else end_of_route(tile)
 
 
 def trip(tid: str, label: str, tiles: list[str], joins: list[dict], links: dict | None = None) -> dict:

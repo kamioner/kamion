@@ -3808,3 +3808,13 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 155 testów zaliczonych (78 D3D + 77 GIS). Kontrola High/60: 1/1 + 1/1, kod 0. `null` i −1: 1/1 + 0/1, kod 2. Obejrzano kadry archiwalne i planszę pomiarów. Kafle do odświeżenia: 0. Raport i dowody skopiowane do centralnych artefaktów.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b588-s25/WYNIKI.md' -Encoding utf8`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1`.
+
+## codex-b590-s25
+- Krok 1. Przeczytano zasady, raport rundy 99, B-383 i ADR 0285/0302/0303. Historia i raporty potwierdzają, że B-590 jest otwarte. Sonda przed zmianą odtworzyła wybór zależny od kolejności (29,98 m).
+- Następny krok: `git diff -- tools/ui/build_nav_trips.py tests/scripts/test_build_nav_trips.py` po walidacji punktów końcowych i dodaniu regresji.
+- Krok 2. Generator odrzuca rozbieżne końce przed zapisem i podaje ID obydwu linków z punktami EPSG:2180. Dodano regresje dla obu kolejności, trybu --check, ról, precyzji i fallbacku.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_build_nav_trips.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 3. Sonda potwierdziła dwa kody procesu 1 i identyczny SHA-256 pliku wyjściowego w obu kolejnościach. Kontrola i fallback są identyczne bajtowo przed/po. Obejrzano PNG sondy i archiwum obu pogod. Testy pytest nadal w toku.
+- Następny krok: `Get-Content artifacts/codex-b590-s25/pytest.log -Tail 30`, następnie dopisać wynik i skopiować dowody do centralnych artifacts.
+- Krok 4. Odbiór offline zaliczony: 89/89 (77 budżetowych GIS i 12 testów generatora GPS). Dodatkowy przebieg: 105/107, dwa błędy na danych DW678 poza generatorem GPS. Świeże kadry i przejazd w playerze UNVERIFIED. Lista kafli do odświeżenia w B-590 jest pusta. Szczegóły w `artifacts/codex-b590-s25/WYNIKI.md`.
+- Następny krok dla lidera po publikacji #12 i integracji: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/ui/build_nav_trips.py --check`. Potem odbiór Win64 w Tykocinie z raportu.
