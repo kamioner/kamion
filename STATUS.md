@@ -3901,3 +3901,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-604. Sonda przed zmianą odtworzyła pozorny iloraz pełnego HD ×3,41 na jednolitym obrazie. Zapisano również pełną macierz archiwalną High clear i overcast.
 - Następny krok po poprawce filtra: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b604-s25/proba.py po`.
+- Krok 2. Sumy okna 7 × 7 liczone w float64 po odjęciu poziomu pierwszego piksela. Raport jawnie oznacza iloraz przy zerowej bazie. Dodano asercje dla jednolitych klatek i bezpośredniego uśredniania szachownicy z replikacją brzegu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

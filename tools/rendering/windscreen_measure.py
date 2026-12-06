@@ -9,8 +9,9 @@ Each dir holds <Tier>-<lighting>/<camera>.png. A pair must have identical
 dimensions, camera pose and framing. Supported frame aspects are exactly
 13:6 (e.g. 2340x1080) and 16:9 (e.g. 1920x1080 or 960x540), with height
 at least 10 px so the smallest region (10% of frame height) has samples.
-Regions use frame fractions. The 7 px high-pass window is in input pixels,
-so compare high-pass measurements within a single resolution.
+Regions use frame fractions. The 7 px high-pass window is in input pixels
+and repeats the ROI edge pixels, so compare high-pass within one resolution.
+The contrast ratio is undefined when before has zero high-pass sigma.
   road  - the road seen through the lower windscreen (readability: high-pass contrast must survive),
   sky   - sky through the upper windscreen,
   pane  - the whole windscreen above the dash (added light statistics).
@@ -49,8 +50,11 @@ def luma(a):
 
 def box(a, r):
     k = 2 * r + 1
-    c = np.cumsum(np.cumsum(np.pad(a, r + 1, mode="edge"), 0), 1)
-    return (c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k])[: a.shape[0], : a.shape[1]] / (k * k)
+    # Center before accumulating so a flat ROI has an exact zero residual.
+    baseline = float(a[0, 0])
+    centered = a.astype(np.float64) - baseline
+    c = np.cumsum(np.cumsum(np.pad(centered, ((r + 1, r), (r + 1, r)), mode="edge"), 0), 1)
+    return baseline + (c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k]) / (k * k)
 
 
 def reg(img, f):
@@ -136,9 +140,11 @@ def main():
         res = []
         for name in ("road", "sky"):
             ra, rb = reg(ya, regions[name]), reg(yb, regions[name])
-            hpa, hpb = ra - box(ra, 3), rb - box(rb, 3)
-            res.append(f"{name} mean {rb.mean() * 100:.1f}->{ra.mean() * 100:.1f} hp-sigma {hpb.std() * 100:.2f}->{hpa.std() * 100:.2f}"
-                       f" (x{hpa.std() / max(hpb.std(), 1e-6):.2f})")
+            sigma_before = (rb - box(rb, 3)).std()
+            sigma_after = (ra - box(ra, 3)).std()
+            ratio = f"x{sigma_after / sigma_before:.2f}" if sigma_before else "ratio undefined, zero baseline"
+            res.append(f"{name} mean {rb.mean() * 100:.1f}->{ra.mean() * 100:.1f} "
+                       f"hp-sigma {sigma_before * 100:.2f}->{sigma_after * 100:.2f} ({ratio})")
         d = reg(la, regions["pane"]) - reg(lb, regions["pane"])
         res.append(f"pane added p50 {np.percentile(d, 50) * 100:.2f} p95 {np.percentile(d, 95) * 100:.2f} "
                    f"p99 {np.percentile(d, 99) * 100:.2f} max {d.max() * 100:.2f}")

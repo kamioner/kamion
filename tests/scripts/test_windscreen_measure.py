@@ -1,5 +1,6 @@
 import sys
 
+import numpy as np
 from PIL import Image
 import pytest
 
@@ -33,6 +34,7 @@ def test_native_crops_and_measurement(tmp_path, monkeypatch, size, preview_size,
 
     report = (out / "measure.txt").read_text(encoding="utf-8")
     assert report.count("road mean 37.6->50.2") == 2
+    assert report.count("hp-sigma 0.00->0.00 (ratio undefined, zero baseline)") == 4
     for camera in ("cab-driver", "cab-dash"):
         with Image.open(out / f"diff_High-clear_{camera}.jpg") as diff:
             assert diff.size == preview_size
@@ -41,6 +43,16 @@ def test_native_crops_and_measurement(tmp_path, monkeypatch, size, preview_size,
             width, height = pair.size
             assert pair.getpixel((width // 4, height // 2)) == (96, 96, 96)
             assert pair.getpixel((3 * width // 4, height // 2)) == (128, 128, 128)
+
+
+def test_box_matches_direct_edge_replicated_average_for_low_contrast():
+    y, x = np.indices((19, 30))
+    checker = (120 + (x + y) % 2).astype(np.float32) / 255
+    padded = np.pad(checker.astype(np.float64), 3, mode="edge")
+    windows = np.lib.stride_tricks.sliding_window_view(padded, (7, 7))
+
+    np.testing.assert_allclose(windscreen_measure.box(checker, 3),
+                               windows.mean(axis=(-2, -1)), atol=1e-12, rtol=0)
 
 
 @pytest.mark.parametrize(
