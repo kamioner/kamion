@@ -3677,3 +3677,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b565-s25/proba.ps1 -Etap przed` na kopiach archiwalnych śladów.
 - Krok 2. Bazowa sonda CLI dała kod 0 we wszystkich czterech próbach. Oba urwane ślady w partii z pełną parą wygenerowały po 2 PNG.
 - Następny krok: `git diff -- tools/telemetry/plot_input_feel.py tests/scripts/test_plot_input_feel.py` po dodaniu weryfikacji granic czasu.
+- Krok 3. Porównanie sprawdza granice czasu wszystkich par przed zapisem. Dodano regresje dla urwanego początku, końca i przesuniętych zakresów oraz dopisek w ADR 0312.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b565-s25/proba.ps1 -Etap po`, następnie pytest wykresów i czterech bramek GIS.

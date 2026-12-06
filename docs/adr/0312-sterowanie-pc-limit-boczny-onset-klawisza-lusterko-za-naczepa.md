@@ -53,6 +53,8 @@ wyłącznie klasę II (D70).
 | ostatnia oś naczepy w klasie II, przegub 25–45° | NIE (tylko klasa IV) | TAK (do 60°, sprawdzone siatką co 5°) |
 
 Pełne tabele: `artifacts/drive-feel-s24/input-before|input-after/summary.csv`, wykresy `input-after/png/` (szare = przed).
+Przy tworzeniu plansz A/B `plot_input_feel.py` sprawdza zgodność najwcześniejszego i najpóźniejszego czasu
+zapisanego w obu śladach każdego przypadku. Niezgodność blokuje zapis całej partii i daje kod wyjścia 2.
 
 ## Konsekwencje
 
