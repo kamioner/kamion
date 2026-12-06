@@ -3549,3 +3549,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-06 — codex-b544-s25, tryb ścisły
 - Dodano powtarzalne `--expect FPS=POWTÓRZENIA` i udokumentowano kontrakt w ADR 0291. Testy D3D: 62/62.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## 2026-12-06 — codex-b544-s25, odbiór offline
+- Archiwum: 8 raportów daje kod 0, 7 daje kod 2 i D3D12 60 FPS 1/2, brak 1000 FPS daje kod 2. GIS 77/77, tools/perf 111/111, D3D 62/62. Obejrzano PNG i zweryfikowano kopię dowodów. Do odświeżenia 0 kafli.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b544-s25/WYNIKI.md' -Encoding utf8`.
