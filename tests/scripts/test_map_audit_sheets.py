@@ -323,6 +323,86 @@ def test_montage_keeps_both_weathers_and_rejects_collisions(tag, tmp_path, monke
     assert hashlib.sha256(default.read_bytes()).hexdigest() == first_digest
 
 
+@pytest.mark.parametrize("damage", ["missing", "header", "pixels"])
+@pytest.mark.parametrize("ids", [("au_first", "au_next"), ("au_next", "au_first")])
+def test_montage_keeps_processing_after_unavailable_photo(damage, ids, tmp_path, monkeypatch, capsys):
+    cameras = tmp_path / "cameras"
+    cameras.mkdir()
+    (cameras / "audit_cameras.index.csv").write_text(
+        "id,E,N,heading_deg,kind,lat,lon\n"
+        f"au_first,0,0,0,road,{LAT},{LON}\n"
+        f"au_next,20,20,0,road,{LAT + 0.01},{LON}\n",
+        encoding="utf-8",
+    )
+    records = []
+    for i, camera in enumerate(("au_first", "au_next")):
+        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+        photo = f"photo-{camera}.jpg"
+        Image.new("RGB", (480, 210), "green").save(tmp_path / photo)
+        records.append(json.dumps({
+            "id": f"ref-{camera}", "file": photo, "lat": LAT + i * 0.01, "lon": LON,
+            "compass_angle": 0, "captured_at": "2026-01-01", "author": "Autor testowy",
+        }))
+    manifest = tmp_path / "manifest.jsonl"
+    manifest.write_text("\n".join(records), encoding="utf-8")
+
+    main = runpy.run_path(str(SCRIPT))["main"]
+    globals_ = main.__globals__
+    monkeypatch.setitem(globals_, "AUD", tmp_path)
+    monkeypatch.setitem(globals_, "raw", lambda path: tmp_path / Path(path).name)
+    monkeypatch.setitem(globals_, "ortho_crop", lambda *_: (Image.new("RGB", (300, 210), "gray"), 1.0))
+    labels = []
+    label = globals_["label"]
+
+    def record_label(image, caption, size, **kwargs):
+        labels.append(caption)
+        return label(image, caption, size, **kwargs)
+
+    monkeypatch.setitem(globals_, "label", record_label)
+
+    def invoke(output):
+        monkeypatch.setattr(sys, "argv", [
+            str(SCRIPT), "montage", *ids, "--render-dir", str(tmp_path), "--output-dir", str(output),
+        ])
+        return main(), capsys.readouterr()
+
+    control = tmp_path / "control"
+    assert invoke(control)[0] == 0
+    expected_next = hashlib.sha256((control / "au_next.jpg").read_bytes()).digest()
+
+    photo = tmp_path / "photo-au_first.jpg"
+    if damage == "missing":
+        photo.unlink()
+    elif damage == "header":
+        photo.write_bytes(photo.read_bytes()[:24])
+    else:
+        photo.write_bytes(photo.read_bytes()[:-2])
+        with Image.open(photo) as source, pytest.raises(OSError):
+            source.load()
+
+    labels.clear()
+    partial = tmp_path / "partial"
+    status, messages = invoke(partial)
+    assert status == 1
+    assert 'camera "au_first"' in messages.err and 'photo "ref-au_first"' in messages.err
+    assert "photo-au_first.jpg" in messages.err
+    assert "Traceback" not in messages.err
+    assert {file.name for file in partial.glob("*.jpg")} == {"au_first.jpg", "au_next.jpg"}
+    assert hashlib.sha256((partial / "au_next.jpg").read_bytes()).digest() == expected_next
+    assert "Referencja Mapillary niedostępna" in labels
+    assert "Mapillary ref-au_next 2026-01-01 d=0m dh=0 CC BY-SA Autor testowy" in labels
+    with Image.open(partial / "au_first.jpg") as montage:
+        assert montage.size == (784, 210)
+
+    manifest.write_text(records[1], encoding="utf-8")
+    labels.clear()
+    unmatched = tmp_path / "unmatched"
+    status, messages = invoke(unmatched)
+    assert status == 0 and messages.err == ""
+    assert "Referencja Mapillary niedostępna" not in labels
+    assert (unmatched / "au_first.jpg").read_bytes() != (partial / "au_first.jpg").read_bytes()
+
+
 @pytest.mark.parametrize(("kind", "heading"), [("rondo_above", 0), ("road", 45)])
 @pytest.mark.parametrize("case", ["full", "outside", "edge", "nodata", "all-nodata", "mask"])
 def test_montage_uses_ortho_coverage_in_camera_window(kind, heading, case, tmp_path, monkeypatch, capsys):
