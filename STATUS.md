@@ -3532,3 +3532,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 74, wpisy HANDOVER i ADR 0266/0291. Wybrano do sondy pokrycie liczników renderingu PC i utratę powtórzenia w archiwalnym zestawie D3D.
 - Następny krok po zapisaniu sondy: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r75-s25/proba.py`.
+
+- Krok 2. Przeszukano 881 raportów, w tym 65 rund 10–74. W sondach: identyczne 5666 klatek przy częściowych licznikach renderingu daje FAIL/1 → PASS/0, a kopia zestawu D3D z 7 z 8 raportów daje nadal kod 0 i „komplet”.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests tests/scripts/test_d3d_summary.py`.
