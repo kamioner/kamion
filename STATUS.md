@@ -3878,3 +3878,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zaliczone 615 testów (106 analizatora, 77 GIS, 114 perf, 318 audio). W 10 porównaniach CLI kontrola pozostała PASS 326/326, a zwolnienie 120–129 s zmieniło PASS na FAIL 316/326 przy kodzie 0. Obejrzano PNG porównania i archiwalne High clear/overcast. Skopiowano i zweryfikowano SHA-256 dla 114 plików dowodowych. Świeży odbiór #12 pozostaje `UNVERIFIED`, 0 kafli do odświeżenia.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b598-s25/WYNIKI.md'` i kontrola telemetrii z DrivingLab według raportu.
+
+## codex-b601-s25
+- Krok 1. Sprawdzono ADR 0049 r7, HANDOVER, raporty i kod. B-601 otwarty. Odtworzono kod 0 dla 2/2, 1/2 i 0/2 ilorazów clear przy 2/2 w overcast.
+- Następny krok po wdrożeniu trybu odbioru: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/scripts/test_paint_contrast.py`.
