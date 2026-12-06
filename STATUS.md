@@ -3686,3 +3686,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b568-s25
 - Krok 1. Przeczytano zasady, standard grafiki i ADR 0145. HANDOVER, raport rundy 88, wcześniejsza poprawka B-362 i kod potwierdzają, że B-568 jest otwarte. Skaner wyprowadza listę kół wyłącznie z kolumn kąta i pozwala wypisać zera przy pustej liście.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b568-s25/proba.ps1 przed`.
+- Krok 2. Próba bazowa wykazała kod 0 i wiersz z trzema zerami przy braku kół, kod 0 i zera przy braku kąta oraz wyjątek przy braku poślizgu. Mieszany katalog przerwał skan przed publikacją tabeli.
+- Następny krok: `git diff -- tools/audio/tyre_slip_scan.py tools/audio/tests/test_tyre_slip_scan.py` po wprowadzeniu walidacji.
