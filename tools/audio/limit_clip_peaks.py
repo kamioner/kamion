@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import sys
 from pathlib import Path
@@ -27,6 +28,12 @@ RELEASE_S = 0.030
 
 def amplitude(db_value: float) -> float:
     return 10 ** (db_value / 20)
+
+
+def measure_peaks(samples: np.ndarray) -> tuple[float, float]:
+    peak_4x = db(max(np.abs(samples).max(), true_peak(samples)))
+    peak_16x = db(np.abs(resample_poly(samples, 16, 1, axis=0)).max())
+    return peak_4x, peak_16x
 
 
 def lookahead_gain(oversampled: np.ndarray, rate: int, ceiling: float) -> np.ndarray:
@@ -73,8 +80,7 @@ def correct(samples: np.ndarray, rate: int, gps: bool) -> tuple[np.ndarray, dict
     else:
         raise ValueError(f"GPS loudness below target range: {final_lufs:.4f} LUFS")
     sample_peak = db(np.abs(decoded).max())
-    peak_4x = db(max(np.abs(decoded).max(), true_peak(decoded)))
-    peak_16x = db(np.abs(resample_poly(decoded, 16, 1, axis=0)).max())
+    peak_4x, peak_16x = measure_peaks(decoded)
     if max(peak_4x, peak_16x) > CEILING_DBTP:
         raise ValueError(f"PCM verification failed: {peak_4x:.4f}/{peak_16x:.4f} dBTP, {final_lufs:.4f} LUFS")
     return pcm, {
@@ -90,17 +96,27 @@ def main() -> None:
     args = parser.parse_args()
     targets = {}
     with args.audit_csv.open(encoding="utf-8-sig", newline="") as stream:
-        above_ceiling = (
-            row for row in csv.DictReader(stream)
-            if row.get("el_manifest_status") != "missing" and float(row["true_peak_dbtp"]) > CEILING_DBTP
-        )
-        for row in above_ceiling:
+        for row in csv.DictReader(stream):
+            if row.get("el_manifest_status") == "missing" or row["playback"] != "one_shot":
+                continue
+            if Path(row["path"]).suffix.lower() != ".wav" or row.get("format", "PCM_16") != "PCM_16":
+                continue
             path = (AUDIO / row["path"]).resolve()
-            if not path.is_relative_to(AUDIO) or row["playback"] != "one_shot":
+            if not path.is_relative_to(AUDIO):
                 raise ValueError(f"{row['path']}: expected a one-shot inside the audio asset directory")
+            original = path.read_bytes()
+            if hashlib.sha256(original).hexdigest() != row["sha256"]:
+                raise ValueError(f"{path}: clip differs from input audit")
+            with sf.SoundFile(io.BytesIO(original)) as wav:
+                if (wav.format, wav.subtype) != ("WAV", "PCM_16"):
+                    raise ValueError(f"{path}: expected a PCM16 WAV")
+                samples, rate = wav.read(always_2d=True), wav.samplerate
+            if max(measure_peaks(samples)) <= CEILING_DBTP:
+                continue
             if path in targets:
-                parser.error(f"duplicate correction target: {row['path']!r} matches {targets[path]['path']!r}")
-            targets[path] = row
+                first_row, *_ = targets[path]
+                parser.error(f"duplicate correction target: {row['path']!r} matches {first_row['path']!r}")
+            targets[path] = row, original, samples, rate
     if not targets:
         print("No clips above -1 dBTP")
         return
@@ -110,15 +126,8 @@ def main() -> None:
     gps_records = {f"Voice/{clip['file']}": clip for clip in manifest["clips"]}
     pending = {}
     summaries = []
-    for path, row in targets.items():
-        original = path.read_bytes()
-        if hashlib.sha256(original).hexdigest() != row["sha256"]:
-            raise ValueError(f"{path}: clip differs from input audit")
-        samples, rate = sf.read(path, always_2d=True)
-        info = sf.info(path)
-        if (info.format, info.subtype) != ("WAV", "PCM_16") or original[36:40] != b"data" or (
-            len(original) != 44 + 2 * samples.size
-        ):
+    for path, (row, original, samples, rate) in targets.items():
+        if original[36:40] != b"data" or len(original) != 44 + 2 * samples.size:
             raise ValueError(f"{path}: expected a 44-byte PCM16 WAV header with no extra chunks")
         gps = row["family"] == "gps"
         pcm, metrics = correct(samples, rate, gps)
@@ -135,7 +144,7 @@ def main() -> None:
             )
     for path, contents in pending.items():
         path.write_bytes(contents)
-    if any(row["family"] == "gps" for row in targets.values()):
+    if any(row["family"] == "gps" for row, *_ in targets.values()):
         manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     writer = csv.DictWriter(sys.stdout, fieldnames=list(summaries[0]), lineterminator="\n")
     writer.writeheader()

@@ -8,6 +8,7 @@ import sys
 import numpy as np
 import pytest
 import soundfile as sf
+from scipy.signal import resample_poly
 
 import clip_audit
 import limit_clip_peaks as limiter
@@ -87,3 +88,69 @@ def test_unique_targets_report_each_correction_and_update_gps_manifest(audit_ban
         assert float(row["true_peak_dbtp"]) <= limiter.CEILING_DBTP
         assert float(row["true_peak_16x_dbtp"]) <= limiter.CEILING_DBTP
     assert json.loads(manifest.read_text(encoding="utf-8"))["clips"][0]["sha256"] == sha(clips[0])
+
+
+def test_full_audit_selects_16x_crossing_and_preserves_gps_loudness(audit_bank, monkeypatch, capsys):
+    (gps, effect), manifest, _, _ = audit_bank
+    rate = 48000
+    t = np.arange(rate // 2, dtype=float)
+    distance = t - (len(t) // 2 + 0.375)
+    pulse = np.sinc(distance * 0.8) * np.exp(-(distance / 8) ** 2)
+    peak_4x = clip_audit.true_peak(pulse[:, None])
+    peak_16x = np.abs(resample_poly(pulse, 16, 1)).max()
+    scale = limiter.amplitude(limiter.CEILING_DBTP) / ((peak_4x + peak_16x) / 2)
+    tone = np.sin(2 * np.pi * 1000 * t / rate)
+    tone[np.abs(distance) < 128] = 0
+    tone_lufs = clip_audit.integrated(clip_audit.k_weight(tone[:, None], rate), rate)
+    sf.write(gps, scale * pulse + tone * limiter.amplitude(-16.49 - tone_lufs), rate, subtype="PCM_16")
+    sf.write(effect, 0.98 * scale * pulse, rate, subtype="PCM_16")
+    loop = effect.with_name("test_loop.wav")
+    cycle = effect.with_name("wiper_test.wav")
+    pcm24 = effect.with_name("pcm24.wav")
+    for path in (loop, cycle, pcm24):
+        sf.write(path, 0.99 * tone, rate, subtype="PCM_24" if path == pcm24 else "PCM_16")
+    bank = limiter.AUDIO
+    missing = (bank / "ElevenLabs/missing.wav").relative_to(bank.parent).as_posix()
+    monkeypatch.setattr(clip_audit, "ROOT", bank.parent)
+    monkeypatch.setattr(clip_audit, "AUDIO", bank)
+    monkeypatch.setattr(clip_audit, "el_entries", lambda: {missing: {}})
+    table = bank.parent / "full.csv"
+    monkeypatch.setattr(sys, "argv", ["clip_audit.py", "--output", str(table)])
+    clip_audit.main()
+    capsys.readouterr()
+
+    with table.open(encoding="utf-8-sig", newline="") as stream:
+        rows = {row["path"]: row for row in csv.DictReader(stream)}
+    assert float(rows["Voice/Gps/first.wav"]["true_peak_dbtp"]) <= limiter.CEILING_DBTP
+    samples, _ = sf.read(gps, always_2d=True)
+    assert limiter.measure_peaks(samples)[1] > limiter.CEILING_DBTP
+    assert float(rows["Voice/Gps/first.wav"]["lufs_i"]) < limiter.GPS_MIN_LUFS + 0.05
+    for path in (loop, cycle, pcm24):
+        assert float(rows[path.relative_to(bank).as_posix()]["true_peak_dbtp"]) > limiter.CEILING_DBTP
+    assert rows["ElevenLabs/missing.wav"]["el_manifest_status"] == "missing"
+    untouched = {path: sha(path) for path in (effect, loop, cycle, pcm24)}
+    gps_before = sha(gps)
+
+    monkeypatch.setattr(sys, "argv", ["limit_clip_peaks.py", str(table)])
+    limiter.main()
+
+    result, = csv.DictReader(io.StringIO(capsys.readouterr().out))
+    assert result["path"] == "Voice/Gps/first.wav"
+    assert float(result["lufs_i"]) >= limiter.GPS_MIN_LUFS
+    assert float(result["true_peak_dbtp"]) <= limiter.CEILING_DBTP
+    assert float(result["true_peak_16x_dbtp"]) <= limiter.CEILING_DBTP
+    assert sf.info(gps).frames == 24000
+    assert sha(gps) != gps_before
+    assert sha(gps) == json.loads(manifest.read_text(encoding="utf-8"))["clips"][0]["sha256"]
+    assert {path: sha(path) for path in untouched} == untouched
+
+
+def test_stale_sha_below_audit_ceiling_refuses_before_writing(audit_bank):
+    clips, manifest, rows, run = audit_bank
+    before = [sha(path) for path in (*clips, manifest)]
+    stale = dict(rows[1], true_peak_dbtp=-1.05, sha256="0" * 64)
+
+    with pytest.raises(ValueError, match="clip differs from input audit"):
+        run([rows[0], stale])
+
+    assert [sha(path) for path in (*clips, manifest)] == before

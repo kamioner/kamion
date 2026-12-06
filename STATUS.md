@@ -3757,3 +3757,11 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: obejrzeć `artifacts/codex-b580-s25/przed.png`, `po.png` i planszę High clear/overcast, zapisać `artifacts/codex-b580-s25/WYNIKI.md` oraz zweryfikować kopię centralną.
 - Krok 4. Obejrzano plansze przed/po i archiwalne High clear/overcast. WYNIKI.md i dowody skopiowano centralnie. SHA-256 zgodny dla 23/23 plików. Świeże kadry i telemetria #12 UNVERIFIED. Kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b580-s25`, potem pomiar na CSV z #12 i kontrola Unity według `artifacts/codex-b580-s25/WYNIKI.md`.
+
+## codex-b582-s25
+- Krok 1. Przeczytano reguły, ADR 0010/0328, HANDOVER i raporty. B-582 otwarte. Pełny audyt dwóch WAV rundy 95 potwierdził, że obecna selekcja pozostawia przekroczenie 16× bez korekty.
+- Następny krok po wdrożeniu wspólnego pomiaru: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b582-s25/proba.py','po')`.
+- Krok 2. Korektor sprawdza SHA-256 i maksimum 4×/16× przed kwalifikacją oraz weryfikuje to samo maksimum po korekcie. Z pełnego CSV wybiera jednorazowe WAV PCM16. Regresje korektora 6/6 PASS. Sonda 24 000 próbek: −0,928 → −1,100 dBTP w 16×, kontrolny SHA-256 zachowany.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')` oraz zebranie wyników GIS, perf i audytu kopii banku.
+- Krok 3. PASS offline: audio 313/313 (ostrzeżenie Welcha), GIS 77/77, perf 114/114. Kopia banku: 398 plików, 175 kwalifikujących się WAV, 0 korekt. Obejrzano wykres próbek oraz archiwalne High clear/overcast przed i po delcie 2. Raport i dowody skopiowano centralnie, 39/39 zgodnych SHA-256. Świeże kadry i bank #12 UNVERIFIED. Kafle 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b582-s25`, potem audyt kopii banku z odbioru i kontrola zgodnie z `artifacts/codex-b582-s25/WYNIKI.md`.
