@@ -3858,3 +3858,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Walidacja jednej wartości na rekord, wspólne oznaczenie n/a we wszystkich częściach raportu i kod 1 dla analizy częściowej. Miarodajne pary i segmenty kół pozostają dostępne. Zaliczone 58 testów route_jolt, w tym 8 nowych przypadków.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b597-s25 — odbiór offline zaliczony
+
+- 567 testów przeszło (58 route_jolt, 77 GIS, 114 perf, 318 audio). Pięć wadliwych wejść po zmianie daje kod 1, 4 kroki i maksimum 0,800 m/s przy 0,02 s. Obejrzano przed/po i archiwum High w obu pogodach. Odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b597-s25/WYNIKI.md'`; sprawdzić oryginał przejazdu High/60 i kopię z uszkodzoną stacją według raportu.
