@@ -3781,3 +3781,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b587-s25
 - Krok 1. Przeczytano reguły, ADR 0240 i 0010 oraz sprawdzono HANDOVER, raport rundy 97 i historię skryptu. B-587 pozostaje otwarte na tej gałęzi. Bramka wylicza wynik z pustej listy rozbieżności.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b587-s25/proba.py przed`.
+
+- Krok 2. Baza: `signal_msat` i `car_` mają po 0 próbek i kod 0. Minimalny GLB bez opcjonalnego `nodes` kończy się kodem 1 i tracebackiem. `signal_mast` daje 2 próbki (0,990 i 0,987), a niezgodność w próbie syntetycznej daje kod 1.
+- Następny krok: wdrożyć kod 2 dla pustej próby z `--check`, następnie uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py`.
