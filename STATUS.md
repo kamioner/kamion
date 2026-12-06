@@ -3848,3 +3848,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zaliczone 893 testy (384 PC, 77 GIS, 114 perf, 318 audio). Sonda przed/po: zgodne 8,5 s PASS/0, zgodne 25,0 s FAIL/1, sprzeczne 8,5/25,0 s przechodzi z PASS/0 na kod 2. Obejrzano PNG sondy oraz archiwalne High clear/overcast. Skopiowano i zweryfikowano 89 plików dowodowych. Świeży odbiór #12 pozostaje `UNVERIFIED`, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b594-s25/WYNIKI.md'`, następnie kontrola oryginału i zmodyfikowanej kopii finalnego przebiegu High/60 według raportu.
+
+## codex-b596-s25 — odtworzenie
+
+- Zasady, ADR 0333, HANDOVER i centralne WYNIKI sprawdzone. B-596 pozostaje otwarte. Sonda rundy 102 w obu formatach potwierdziła 14 klatek i 13 czystych przekroczeń w kontroli oraz 13 klatek i 12 przekroczeń po zmianie `frame_ms` na NaN lub puste pole. Wszystkie próby zwróciły 0.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py`.
