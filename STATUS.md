@@ -3931,3 +3931,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r110-s25/proba.py artifacts/codex-backlog-r110-s25/proby` po zapisaniu sondy.
 - Krok 2. Sonda potwierdziła B-612 (kod 0 przy 1/2 zgodnych SHA) i B-613 (kod 1 z tracebackiem i brak nowego JSON po skróceniu jednego z 3 PNG). Próby i pomiary zapisano w `artifacts/codex-backlog-r110-s25/proby`.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_dark_accents.py`.
+
+- Krok 3. Zaliczone 93 testy (80 GIS i ciemne tony, 13 GPS). Obejrzano planszę prób i 4 archiwalne ujęcia High, clear i overcast, zweryfikowano SHA-256 źródeł i podglądów. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256 88 plików. Świeży odbiór #12 pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r110-s25/WYNIKI.md'` i zlecenie B-612 oraz B-613 osobno.
