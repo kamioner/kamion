@@ -3904,3 +3904,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_near.py tests/gis/test_effective_graph_readers.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. Zaliczone 118 testów. W 23 parach CLI trzy poprawne próby dały identyczne wyjście, a 20 błędnych po poprawce zwróciło 2 z pustym stdout. Obejrzano planszę CLI i archiwum PC High clear oraz overcast.
 - Następny krok po zapisaniu raportu: `Get-Content artifacts/codex-b605-s25/WYNIKI.md`.
+- Krok 4. Opublikowano WYNIKI.md, propozycje wpisów i dowody w centralnych artefaktach. SHA-256 zgodny dla 11 kopii. Świeże kadry #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 4f484c060..codex-b605-s25`, potem sonda CLI i kontrola Unity według `artifacts/codex-b605-s25/WYNIKI.md`.
