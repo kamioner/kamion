@@ -3833,3 +3833,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeszły 102 testy (25 metryk światła, 77 budżetowych GIS). Pełna para: 2/2 i kod 0. Ubytek route-b: 1/2, maska 0%, kod 1 i identyczny SHA-256 poprzedniego JSON. Obejrzano planszę sondy oraz archiwum High clear i overcast (1/1 przed i po dla każdej pogody).
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b592-s25/WYNIKI.md'`; wykonać kontrolę na finalnych parach High. Kafle do odświeżenia: 0.
+
+## codex-b594-s25 — odtworzenie luki
+
+- Przeczytano zasady, raport rundy 101 i ADR 0266. Kod, historia, HANDOVER i centralne raporty potwierdzają otwarte B-594. Sonda przed zmianą: 8,5 s przy znacznikach 3,0 i 28,0 s daje PASS/0 i `gate_eligible=true`, również jako ostatni wpis w zestawie czterech ładowań.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
+
+## codex-b594-s25 — walidacja parsera
+
+- Parser sprawdza każdą parę znaczników w `loads[]`, podaje obie wartości przy sprzeczności i kończy kodem 2. Próby precyzji, zgodności wstecznej, sentinela oraz błędnych wartości przeszły w zestawie 18/18 testów celowanych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b594-s25 — odbiór offline zaliczony
+
+- Zaliczone 893 testy (384 PC, 77 GIS, 114 perf, 318 audio). Sonda przed/po: zgodne 8,5 s PASS/0, zgodne 25,0 s FAIL/1, sprzeczne 8,5/25,0 s przechodzi z PASS/0 na kod 2. Obejrzano PNG sondy oraz archiwalne High clear/overcast. Skopiowano i zweryfikowano 89 plików dowodowych. Świeży odbiór #12 pozostaje `UNVERIFIED`, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b594-s25/WYNIKI.md'`, następnie kontrola oryginału i zmodyfikowanej kopii finalnego przebiegu High/60 według raportu.

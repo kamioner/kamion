@@ -215,3 +215,16 @@ nieujemnych liczb całkowitych JSON. Dodatnia wartość, brak pola albo błędny
 dają `INVALID`, kod 2 i `gate_eligible=false`. Jawne zero w obu polach spełnia warunek
 integralności zapisu. Diagnostyka bez `--class` podaje brakujące liczniki jako niepotwierdzone
 w Markdown i w polu `recording_warnings` raportu JSON.
+
+## Uzupełnienie s25 (B-594) — spójność czasu ładowania regionu
+
+Rejestrator wylicza `seconds = firstFrameEnd_s - loadStart_s`. Serializuje wszystkie trzy pola jako
+`double` w JSON przez `JsonUtility`. Dla ukończonego wpisu z dwoma znacznikami parser sprawdza,
+czy wartości są skończonymi, nieujemnymi liczbami i czy czasy są zgodne. Tolerancja to suma ULP
+trzech pól i obliczonej różnicy, co uwzględnia ostatnie miejsce reprezentacji binarnej przy
+serializacji, odczycie i odejmowaniu. Precyzja F4 dotyczy `frames.csv`.
+
+Sprzeczny rekord daje kod 2 oraz komunikat z `run.json`, indeksem, sceną i wartościami.
+Budżet korzysta z `seconds` dla spójnego wpisu oraz dla historycznego wpisu z samym czasem lub
+niepełną parą znaczników. Sentinel `seconds=-1` z brakiem pary lub `firstFrameEnd_s=-1` pomija
+pomiar w budżecie i zachowuje pozycję wpisu przy identyfikacji sceny.

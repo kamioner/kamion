@@ -376,8 +376,53 @@ def scene_window(r: Run, frames: list[dict[str, float]]) -> dict[str, Any]:
     return out
 
 
+def _is_nonnegative_seconds(value: Any) -> bool:
+    return type(value) in (int, float) and 0 <= value <= sys.float_info.max
+
+
+def _completed_loads(loads: Any) -> list[dict[str, Any]]:
+    if loads is None:
+        return []
+    if not isinstance(loads, list):
+        raise FormatError("run.json: loads musi być tablicą")
+    completed = []
+    for index, load in enumerate(loads):
+        location = f"run.json: loads[{index}]"
+        if not isinstance(load, dict):
+            raise FormatError(f"{location}: wpis musi być obiektem")
+        location += f" (scena {load.get('scene')!r})"
+        seconds = load.get("seconds")
+        has_markers = "loadStart_s" in load and "firstFrameEnd_s" in load
+        end = load.get("firstFrameEnd_s")
+        if seconds == -1 and (not has_markers or end == -1):
+            continue
+        if not has_markers and seconds is None:
+            continue
+        if has_markers:
+            start = load["loadStart_s"]
+            if not (_is_nonnegative_seconds(start) and _is_nonnegative_seconds(end) and end >= start):
+                raise FormatError(
+                    f"{location}: niespójne znaczniki loadStart_s={start!r}, firstFrameEnd_s={end!r}, "
+                    f"seconds={seconds!r}"
+                )
+            elapsed = float(end) - float(start)
+            # Recorder zapisuje trzy double przez JsonUtility bez formatu F4. Dolicz
+            # po jednej jednostce ostatniego miejsca każdego pola i odejmowania.
+            if not _is_nonnegative_seconds(seconds) or abs(float(seconds) - elapsed) > (
+                math.ulp(start) + math.ulp(end) + math.ulp(seconds) + math.ulp(elapsed)
+            ):
+                raise FormatError(
+                    f"{location}: seconds={seconds!r} s, firstFrameEnd_s - loadStart_s={elapsed!r} s"
+                )
+        elif not _is_nonnegative_seconds(seconds):
+            raise FormatError(f"{location}: seconds={seconds!r} musi być skończonym, nieujemnym czasem")
+        completed.append(load)
+    return completed
+
+
 def analyze(r: Run, warmup_s: float | None = None) -> dict[str, Any]:
     """Liczby z runu (bez budżetu)."""
+    loads = _completed_loads(r.run.get("loads"))
     opts = r.run.get("options") or {}
     warm = float(opts.get("warmupSeconds", 5.0)) if warmup_s is None else float(warmup_s)
     win = [f for f in r.frames if f["t_s"] >= warm]
@@ -434,7 +479,6 @@ def analyze(r: Run, warmup_s: float | None = None) -> dict[str, Any]:
         "gpu_shared_mb": {"peak": _peak(p, "gpu_shared_mb")},
         "gpu_temp_c": {"peak": _peak(p, "gpu_temp_c")},
     }
-    loads = [l for l in (r.run.get("loads") or []) if (l.get("seconds") or -1) >= 0]
     out["region_load_s"] = {
         "loads": [{"scene": l.get("scene"), "seconds": round(float(l["seconds"]), 3), "start": l.get("startSource")} for l in loads],
         "max": max((float(l["seconds"]) for l in loads), default=None),

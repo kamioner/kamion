@@ -188,6 +188,74 @@ def test_memory_and_load_over_budget(tmp_path):
     assert rep["metrics"]["region_load_s"]["loads"] == [{"scene": "A", "seconds": 25.0, "start": "marked"}]
 
 
+@pytest.mark.parametrize("seconds,end,code,verdict", [
+    (8.5, 11.5, 0, "PASS"),
+    (25.0, 28.0, 1, "FAIL"),
+    (8.5, 28.0, 2, None),
+])
+def test_load_seconds_match_timestamp_difference(tmp_path, capsys, seconds, end, code, verdict):
+    load = {"scene": "Region_knyszyn", "seconds": seconds, "loadStart_s": 3.0, "firstFrameEnd_s": end}
+    d = make_run(tmp_path, steady(1000, 15.0), loads=[load], **DEV_GPU, **REC_EMU)
+
+    assert pm.main([str(d), "--class", "zalecany"]) == code
+    path = d / "pc-report.json"
+    if verdict is None:
+        assert not path.exists()
+        error = capsys.readouterr().err
+        assert "run.json: loads[0] (scena 'Region_knyszyn')" in error
+        assert "seconds=8.5 s, firstFrameEnd_s - loadStart_s=25.0 s" in error
+    else:
+        rep = json.loads(path.read_text(encoding="utf-8"))
+        assert rep["verdict"] == verdict
+        assert rep["gate_eligible"] is (verdict == "PASS")
+        assert rep["metrics"]["region_load_s"]["max"] == seconds
+
+
+def test_load_time_multiple_entries_legacy_pending_and_rounding(tmp_path, capsys):
+    loads = [
+        {"scene": "Legacy", "seconds": 6.0},
+        {"scene": "PartialLegacy", "loadStart_s": 1.0, "seconds": 2.0},
+        {"scene": "Pending", "loadStart_s": 1.0, "firstFrameEnd_s": -1, "seconds": -1},
+        {"scene": "Zero", "loadStart_s": 0.3, "firstFrameEnd_s": 0.3, "seconds": 0},
+        {"scene": "Rounded", "loadStart_s": 0.1, "firstFrameEnd_s": 0.3, "seconds": 0.2},
+    ]
+    d = make_run(tmp_path, steady(1000, 15.0), loads=loads)
+    run = pm.load_run(d)
+    metrics = pm.analyze(run)["region_load_s"]
+    assert metrics["max"] == 6.0
+    assert [entry["seconds"] for entry in metrics["loads"]] == [6.0, 2.0, 0.0, 0.2]
+
+    # The discrepancy is smaller than the precision used for CSV frame timestamps.
+    loads[-1]["seconds"] = 0.20001
+    run_path = d / "run.json"
+    run_path.write_text(json.dumps({**run.run, "loads": loads}), encoding="utf-8")
+    assert pm.main([str(d), "--class", "zalecany"]) == 2
+    error = capsys.readouterr().err
+    assert "run.json: loads[4] (scena 'Rounded')" in error
+    assert "seconds=0.20001 s, firstFrameEnd_s - loadStart_s=0.19999999999999998 s" in error
+
+
+@pytest.mark.parametrize("overrides", [
+    {"seconds": -1},
+    {"seconds": -2},
+    {"seconds": float("nan")},
+    {"seconds": float("inf")},
+    {"seconds": True},
+    {"seconds": "8.5"},
+    {"seconds": None},
+    {"loadStart_s": 12},
+    {"loadStart_s": float("inf")},
+    {"firstFrameEnd_s": -1},
+    {"firstFrameEnd_s": None},
+])
+def test_load_time_invalid_completed_entry(tmp_path, capsys, overrides):
+    load = {"seconds": 8.5, "loadStart_s": 3.0, "firstFrameEnd_s": 11.5, **overrides}
+    d = make_run(tmp_path, steady(2, 15.0), loads=[load])
+    assert pm.main([str(d)]) == 2
+    assert "run.json: loads[0]" in capsys.readouterr().err
+    assert not (d / "pc-report.json").exists()
+
+
 def test_gc_collections_counted_in_window_only(tmp_path):
     frames = steady(6000, 15.0)
     d = make_run(tmp_path, frames, gc_step_at=[10, 1000, 2000, 3000])   # 10 = w rozgrzewce
@@ -366,7 +434,9 @@ def test_coverage_scene_change_only_excuses_recorded_skip(tmp_path, recorded_loa
         frame["scene"] += 1
         frame["frame"] += 1
     if recorded_load:
-        run.run["loads"][0]["firstFrameEnd_s"] = run.run["recording"]["windowStartRealtime_s"] + run.frames[600]["t_s"]
+        load = run.run["loads"][0]
+        load["firstFrameEnd_s"] = run.run["recording"]["windowStartRealtime_s"] + run.frames[600]["t_s"]
+        load["seconds"] = load["firstFrameEnd_s"] - load["loadStart_s"]
     rep = pm.evaluate(run, pm.load_budget(BUDGET), "zalecany")
     assert (not rep["invalid_reasons"]) is expected_valid
 
