@@ -3677,3 +3677,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b564-s25/proba.ps1 -Etap przed` na WAV z rundy 87.
 - Krok 2. Próba bazowa na WAV z rundy 87. Mieszany katalog: kod 1, traceback, 1 rekord i 1 PNG, brak JSON. Same poprawne: kod 0, po 2 wyniki. Sam uszkodzony: kod 1, traceback, brak JSON.
 - Następny krok: `git diff -- tools/audio/gps/voice_qa.py tools/audio/tests/test_voice_qa.py` po dodaniu diagnostyki ffmpeg i regresji.
+- Krok 3. Audyt zgłasza nazwę klipu i komunikat ffmpeg, kończy pozostałe pomiary i zapisuje JSON. Dodano regresję dla błędu dekodera z komunikatem i bez niego.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b564-s25/proba.ps1 -Etap po`, następnie testy audio z rundy 16 oraz cztery wskazane zestawy GIS.

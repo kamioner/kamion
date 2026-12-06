@@ -1,5 +1,6 @@
 """Regression coverage for the GPS voice QA report and its PNG index."""
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -48,6 +49,45 @@ def test_analysis_without_spectrogram_keeps_report_shape(tmp_path, monkeypatch, 
 
     assert voice_qa.main() == 0
     assert json.loads(capsys.readouterr().out) == {"file": "take.wav"}
+
+
+@pytest.mark.parametrize(("stderr", "reason"), [
+    (b"Invalid data found when processing input\r\n", "Invalid data found when processing input"),
+    (b"", "exit code 1"),
+])
+def test_decode_failure_keeps_valid_report(tmp_path, monkeypatch, capsys, stderr, reason):
+    source = tmp_path / "takes"
+    source.mkdir()
+    names = ("a-ton.wav", "m-broken.wav", "z-ton.wav")
+    for name in names:
+        (source / name).touch()
+
+    tone = 0.25 * np.sin(2 * np.pi * 220 * np.arange(26460) / voice_qa.SR)
+
+    def run(command, *, check, capture_output):
+        if Path(command[command.index("-i") + 1]).name == "m-broken.wav":
+            raise subprocess.CalledProcessError(1, command, stderr=stderr)
+        return subprocess.CompletedProcess(command, 0, stdout=tone.astype(np.float32).tobytes())
+
+    rendered = []
+    monkeypatch.setattr(voice_qa.subprocess, "run", run)
+    monkeypatch.setattr(voice_qa, "spectrogram_png", lambda path, output: rendered.append((path, output)))
+    report = tmp_path / "report.json"
+    plots = tmp_path / "plots"
+    monkeypatch.setattr(sys, "argv", [
+        "voice_qa.py", str(source), "--png", str(plots), "--out-json", str(report),
+    ])
+
+    assert voice_qa.main() == 1
+
+    output = capsys.readouterr()
+    assert output.err == f"m-broken.wav: ffmpeg decode failed: {reason}\n"
+    rows = json.loads(report.read_text(encoding="utf-8"))
+    assert rows == [json.loads(line) for line in output.out.splitlines()]
+    valid_names = ("a-ton.wav", "z-ton.wav")
+    assert [row["file"] for row in rows] == list(valid_names)
+    assert [row["spectrogram_png"] for row in rows] == [str(plots / f"{name}.png") for name in valid_names]
+    assert rendered == [(source / name, plots / f"{name}.png") for name in valid_names]
 
 
 @pytest.mark.parametrize("sample_count", [441, 881])
