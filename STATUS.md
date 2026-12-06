@@ -3535,3 +3535,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano `--check-manifest` zależne od `--check`, diagnostykę w stderr i nazwę manifestu w `mismatches`. Testy obejmują kompletność, błędną sumę, CRLF i zachowanie plików podczas odczytu.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/dist` oraz cztery bramki GIS.
+
+- Odbiór offline: `tests/dist` 620/620, bramki GIS 77/77. Sonda CLI potwierdziła 0 dla manifestu kanonicznego i 1 dla każdej rozbieżności w trybie ścisłym. Obejrzano cztery archiwalne ujęcia High, raport i dowody skopiowano do wspólnego katalogu `artifacts/codex-b542-s25` i porównano SHA-256 kopii.
+- Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd scripts/postbuild-windows.py $build --check --check-manifest` po integracji. `$build` to oryginalny katalog #12. Unity i lista kafli do odświeżenia: brak prac w B-542.
