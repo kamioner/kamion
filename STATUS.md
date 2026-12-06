@@ -3677,3 +3677,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b563-s25/proba.py przed`.
 - Krok 2. Próba bazowa CLI. Pełny wpis 4096 px daje FAIL/1 przy 22,4 MB, pusty inwentarz PASS/0 przy 0,0 MB, obcy wpis PASS/0 przy 1,4 MB. Trzy poprawne konfiguracje przechodzą. Brak jednej mapy użytej przez dwa materiały też daje PASS/0.
 - Następny krok `git diff -- scripts/gate3_evidence.py tests/gate3` po dodaniu walidacji i testów regresji.
+- Krok 3. Kontrola budżetu wymaga jawnego wpisu dla każdej niepustej mapy bazowej. JSON `missing_base_maps` i Markdown wskazują każdy materiał wraz ze ścieżką. Dodano pięć przypadków regresji CLI i uzupełniono inwentarz prób albedo.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
