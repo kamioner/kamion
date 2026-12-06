@@ -3914,3 +3914,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b607-s25/proba.py po`.
 - Krok 3. Wstępne porównanie wykazało zgodność SHA-256 poprawnych eksportów i 36 odrzuceń. Poprawiono sprawdzanie tekstu pomocy po zawinięciu wierszy oraz dodano regresję dla zapisu 20_, którego pierwotny parser nie przyjmował.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b607-s25/proba.py po`.
+- Krok 4. Sonda końcowa potwierdziła pięć par identycznych JSON/CSV i 36/36 odrzuceń bez zmian wyjścia. Obejrzano dwie plansze pomiarowe i cztery ujęcia archiwalne High clear/overcast z regionu C. Regresje kamer, grafu efektywnego i cztery bramki GIS: 126 zaliczonych.
+- Następny krok po testach perf i audio: `Get-Content -Encoding utf8 artifacts/codex-b607-s25/WYNIKI.md` i kopia dowodów do centralnego katalogu zadania.
