@@ -3743,3 +3743,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/audio/lufs_calibrate.py tools/audio/tests/test_lufs_calibrate.py` po wprowadzeniu katalogu tymczasowego i testu regresji.
 - Krok 3. Kalibrator zapisuje program w unikalnym katalogu tymczasowym sprzątanym przez menedżer kontekstu. Regresja sprawdza istniejący WAV będący wejściem oraz sprzątanie przy zwykłym powrocie i błędzie startu FFmpeg.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-X','utf8','-B','artifacts/codex-b579-s25/proba.py','po')`, potem pełne zestawy GIS, audio i perf.
+- Krok 4. PASS offline: sonda 7/7 zachowała wszystkie WAV, a osobne uruchomienie CLI zwróciło 0 i −17,68 LUFS / −17,92 dBTP. GIS 77/77, audio 305/305 (ostrzeżenie Welcha), perf 111/111. Obejrzano planszę sondy i cztery archiwalne PNG High clear/overcast po sprawdzeniu SHA-256 źródeł i podglądów.
+- Następny krok: `Get-Content artifacts/codex-b579-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować dowody do centralnego katalogu.
