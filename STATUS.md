@@ -3769,3 +3769,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b584-s25
 - Krok 1. Przeczytano reguły i ADR 0333, sprawdzono HANDOVER, raporty i historię kodu. B-584 otwarte. CLI przekazuje dowolny float jako próg CPU tła bez walidacji.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b584-s25/proba.py przed`.
+- Krok 2. Sonda przed zmianą odtworzyła 18 sukcesów CLI dla 20 wadliwych wejść. Pozostałe 2 próby (osobny token -inf) dały kod 2 bez JSON. W 10 raportach wystąpił literał spoza standardu JSON. W pierwszej próbie sondy użyto domyślnego offsetu 0,5 s zamiast 0,25 s z rundy 96. Powtórzenie z offsetem źródłowym objęło wszystkie 13 wolnych klatek.
+- Następny krok: wdrożyć sprawdzenie zakresu i wykonać `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py`.
