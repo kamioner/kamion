@@ -199,3 +199,53 @@ def test_silent_wav_is_skipped_and_fails_the_run(tmp_path, monkeypatch, capsys, 
         assert rows[0]["centroid_hz"] == 220
         assert rows[0]["chars_per_s"] == 40
         assert np.isfinite(rows[0]["hf_above_8k_db"])
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg is required to decode the WAV fixtures")
+@pytest.mark.parametrize("stereo", [True, False], ids=["stereo-cancellation", "quiet-mono"])
+def test_absolute_loudness_gate_omits_only_unmeasurable_clips(tmp_path, monkeypatch, capsys, stereo):
+    source = tmp_path / "takes"
+    source.mkdir()
+    valid = source / "a-valid.wav"
+    below_gate = source / "b-below-gate.wav"
+    silence = source / "c-antiphase.wav"
+    tone = np.sin(2 * np.pi * 220 * np.arange(26460) / voice_qa.SR)
+    if stereo:
+        left = np.rint(10000 * tone).astype(np.int16)
+        right = -left.copy()
+        right[np.argmin(right)] += 1
+        wavfile.write(valid, voice_qa.SR, np.column_stack((left, left)))
+        wavfile.write(below_gate, voice_qa.SR, np.column_stack((left, right)))
+        wavfile.write(silence, voice_qa.SR, np.column_stack((left, -left)))
+    else:
+        wavfile.write(valid, voice_qa.SR, np.rint(18 * tone).astype(np.int16))
+        wavfile.write(below_gate, voice_qa.SR, np.rint(9 * tone).astype(np.int16))
+
+    decoded = voice_qa.decode(below_gate)
+    assert decoded.shape == tone.shape
+    assert np.any(decoded)
+    assert voice_qa.integrated_lufs(decoded, voice_qa.SR) == -99.0
+    chars = tmp_path / "chars.json"
+    chars.write_text(json.dumps({valid.name: 24, below_gate.name: 24, silence.name: 24}), encoding="utf-8")
+    report = tmp_path / "report.json"
+    plots = tmp_path / "plots"
+    monkeypatch.setattr(sys, "argv", [
+        "voice_qa.py", str(source), "--chars-json", str(chars), "--png", str(plots), "--out-json", str(report),
+    ])
+
+    assert voice_qa.main() == 1
+
+    output = capsys.readouterr()
+    errors = [f"{below_gate.name}: no mono block above the absolute loudness gate (-70 LUFS)"]
+    if stereo:
+        errors.append(f"{silence.name}: no measurable signal")
+    assert output.err.splitlines() == errors
+    row = json.loads(output.out)
+    assert json.loads(report.read_text(encoding="utf-8")) == [row]
+    assert row["file"] == valid.name
+    assert row["lufs"] == round(voice_qa.integrated_lufs(voice_qa.decode(valid)), 2)
+    assert row["lufs"] > -70
+    assert row["chars_per_s"] == 40
+    image = plots / f"{valid.name}.png"
+    assert Path(row["spectrogram_png"]) == image
+    assert list(plots.iterdir()) == [image]

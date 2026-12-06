@@ -6,8 +6,9 @@ source_channels lists those metrics in decoded channel order before mixing and r
 Both sample counts use an absolute amplitude threshold of 0.999 full scale.
 A silent source channel has peak_dbfs null and clip_samples 0.
 With --png, each row includes the absolute spectrogram_png path to <input filename>.png.
-Undecodable files and files without measurable signal or a full RMS frame are reported on stderr
-and omitted. The audit continues with the remaining files and exits with status 1 if any file was omitted.
+Undecodable files and files without measurable signal, a full RMS frame, or a block above the
+absolute loudness gate are reported on stderr and omitted. The audit continues with the remaining
+files and exits with status 1 if any file was omitted.
 """
 from __future__ import annotations
 
@@ -22,10 +23,11 @@ import numpy as np
 
 SR = 44100
 CLIP_THRESHOLD = 0.999
+ABSOLUTE_GATE_LUFS = -70
 
 
 class NoMeasurableSignal(ValueError):
-    """The decoded signal has no power in the measured spectrum."""
+    """The decoded signal has no measurable power or gated loudness."""
 
 
 class IncompleteRmsFrame(ValueError):
@@ -85,19 +87,26 @@ def k_weight(x: np.ndarray, sr: int) -> np.ndarray:
     return lfilter(b, a, y)
 
 
-def integrated_lufs(x: np.ndarray, sr: int = SR) -> float:
+def _gated_lufs(x: np.ndarray, sr: int) -> float | None:
     y = k_weight(x, sr)
     blk, hop = int(0.4 * sr), int(0.1 * sr)
     if len(y) < blk:
         y = np.pad(y, (0, blk - len(y)))
     ms = np.array([np.mean(y[i:i + blk] ** 2) for i in range(0, len(y) - blk + 1, hop)])
     lk = -0.691 + 10 * np.log10(ms + 1e-20)
-    g = ms[lk > -70]
+    above_absolute_gate = lk > ABSOLUTE_GATE_LUFS
+    g = ms[above_absolute_gate]
     if len(g) == 0:
-        return -99.0
+        return None
     rel = -0.691 + 10 * np.log10(np.mean(g)) - 10
-    g2 = ms[(lk > -70) & (lk > rel)]
+    g2 = ms[above_absolute_gate & (lk > rel)]
     return float(-0.691 + 10 * np.log10(np.mean(g2)))
+
+
+def integrated_lufs(x: np.ndarray, sr: int = SR) -> float:
+    """Return integrated loudness or the legacy -99.0 fallback for pack processing."""
+    lufs = _gated_lufs(x, sr)
+    return -99.0 if lufs is None else lufs
 
 
 def frame_rms_db(x: np.ndarray, sr: int = SR, win: float = 0.02) -> np.ndarray:
@@ -139,6 +148,9 @@ def analyse(path: Path, chars: int | None = None) -> dict:
     power = np.sum(p)
     if not np.isfinite(power) or power <= 0:
         raise NoMeasurableSignal("no measurable signal")
+    lufs = _gated_lufs(x, SR)
+    if lufs is None:
+        raise NoMeasurableSignal(f"no mono block above the absolute loudness gate ({ABSOLUTE_GATE_LUFS} LUFS)")
     centroid = float(np.sum(fr * p) / power)
     hf = float(10 * np.log10(np.sum(p[fr > 8000]) / power + 1e-12))
     voiced = db > (np.max(db) - 35)
@@ -149,7 +161,7 @@ def analyse(path: Path, chars: int | None = None) -> dict:
     r = {
         "file": path.name,
         "dur_s": round(len(x) / SR, 3),
-        "lufs": round(integrated_lufs(x), 2),
+        "lufs": round(lufs, 2),
         "peak_dbfs": round(20 * np.log10(np.max(np.abs(x)) + 1e-12), 2),
         "clip_samples": int(np.sum(np.abs(x) >= CLIP_THRESHOLD)),
         "source_channels": source_channel_metrics(path),
