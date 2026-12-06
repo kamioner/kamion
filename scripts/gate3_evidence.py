@@ -269,6 +269,12 @@ def check_texel(audit: dict) -> dict:
 
 def check_texture_budget(audit: dict) -> dict:
     tex = audit["textures"]
+    texture_paths = {t["path"] for t in tex}
+    missing_base_maps = [
+        {"name": m["name"], "path": m["base_map"]}
+        for m in audit["materials"]
+        if m["base_map"] and m["base_map"] not in texture_paths
+    ]
     total = sum(t["est_android_bytes"] for t in tex) / 1e6
     tier_errors = []
     tier_indices = {name: [] for name in TIER_ORDER}
@@ -309,12 +315,14 @@ def check_texture_budget(audit: dict) -> dict:
         if bpp >= UNCOMPRESSED_BPP and max(t["eff_w"], t["eff_h"]) > UNCOMPRESSED_MIN_DIM:
             raw.append({"path": t["path"], "format": fmt, "size": f"{t['eff_w']}x{t['eff_h']}"})
     top = sorted(tex, key=lambda t: -t["est_android_bytes"])[:12]
-    bad = tier_errors or any(r["status"] == "FAIL" for r in per_tier) or big or raw
+    bad = missing_base_maps or tier_errors or any(r["status"] == "FAIL" for r in per_tier) or big or raw
     return {"verdict": "FAIL" if bad else "PASS",
             "rule": "one positive finite budgetTextureMB per QualityProfile.asset tier (Low, Medium, High, Ultra); "
+                    "every nonempty material base-map path must be present in the texture inventory; "
                     "unique textures of corridor materials, estimated Android memory (importer max size and format, mips) vs each tier's budget (the same world texture set serves every tier); no texture above "
                     f"{TEX_MAX_DIM} px; no uncompressed texture above {UNCOMPRESSED_MIN_DIM} px. Scope: corridor only, not the whole region and not the truck",
             "textures": len(tex), "estimated_mb": round(total, 1), "per_tier": per_tier, "tier_errors": tier_errors,
+            "missing_base_maps": missing_base_maps,
             "over_max_dim": [{"path": t["path"], "size": f"{t['eff_w']}x{t['eff_h']}"} for t in big],
             "uncompressed_large": raw[:20], "uncompressed_large_count": len(raw),
             "largest": [{"path": t["path"], "size": f"{t['eff_w']}x{t['eff_h']}", "format": t["format"], "mb": round(t["est_android_bytes"] / 1e6, 2)} for t in top]}
@@ -765,6 +773,8 @@ def write_md(res: dict, out: Path):
             L += ["", "Largest by area:"] + [f"- {r['name']}: {r['mean']} texel/m, {r['area_m2']} m2" for r in c["all"][:8]]
         elif k == "textures_within_budget":
             L += [f"{c['textures']} textures, estimated {c['estimated_mb']} MB on Android.", ""]
+            for r in c["missing_base_maps"]:
+                L.append(f"- FAIL {r['name']}: base map `{r['path']}` missing from texture inventory.")
             L += [f"- FAIL {error}" for error in c["tier_errors"]]
             L += [f"- {t['tier']}: {t['corridor_textures_mb']} MB vs budget {t['budget_mb']} MB: {t['status']}" for t in c["per_tier"]]
             L += [f"- over {TEX_MAX_DIM} px: {len(c['over_max_dim'])}; uncompressed large: {c['uncompressed_large_count']}", "", "Largest:"]

@@ -10,19 +10,25 @@ from PIL import Image
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/gate3_evidence.py"
 ALL_TIERS = ("Low", "Medium", "High", "Ultra")
+BASE_MAP = "Assets/qa_wall.png"
 
 
-@pytest.mark.parametrize(("case", "mb", "errors", "over_budget"), [
-    ("empty", 258, tuple(f"Missing tier: {name}" for name in ALL_TIERS), ()),
-    ("ultra-only", 258, tuple(f"Missing tier: {name}" for name in ALL_TIERS[:-1]), ()),
-    ("duplicate", 64, ("Duplicate tier High: tiers[2], tiers[4]",), ()),
-    ("invalid", 64, ("tiers[2] (High): budgetTextureMB must be a positive finite number",), ()),
-    ("over-budget", 258, (), ALL_TIERS[:-1]),
-    ("within-budget", 64, (), ()),
-    ("oversized", 64, (), ()),
-    ("uncompressed", 64, (), ()),
+@pytest.mark.parametrize(("case", "mb", "errors", "over_budget", "missing_materials"), [
+    ("empty", 258, tuple(f"Missing tier: {name}" for name in ALL_TIERS), (), ()),
+    ("ultra-only", 258, tuple(f"Missing tier: {name}" for name in ALL_TIERS[:-1]), (), ()),
+    ("duplicate", 64, ("Duplicate tier High: tiers[2], tiers[4]",), (), ()),
+    ("invalid", 64, ("tiers[2] (High): budgetTextureMB must be a positive finite number",), (), ()),
+    ("over-budget", 258, (), ALL_TIERS[:-1], ()),
+    ("within-budget", 64, (), (), ()),
+    ("oversized", 64, (), (), ()),
+    ("uncompressed", 64, (), (), ()),
+    ("missing-map", 0, (), (), ("wall",)),
+    ("unrelated-map", 1, (), (), ("wall",)),
+    ("matching-map", 1, (), (), ()),
+    ("shared-map", 1, (), (), ()),
+    ("shared-missing-map", 0, (), (), ("wall", "wall_shared")),
 ])
-def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget):
+def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget, missing_materials):
     region = tmp_path / "Data/Regions/test"
     region.mkdir(parents=True)
     (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "eye"}]}', encoding="utf-8")
@@ -47,6 +53,17 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
          "eff_w": 1024, "eff_h": 1024, "format": "ASTC_4x4"}
         for i in range(mb)
     ]
+    if case.endswith("-map") or case == "oversized":
+        texture = tmp_path / "game" / BASE_MAP
+        texture.parent.mkdir(parents=True)
+        Image.new("RGB", (4, 4), "gray").save(texture)
+        material = dict(audit["materials"][0], name="wall", base_map=BASE_MAP,
+                        texel_per_m_mean=512, texel_per_m_min=512, texel_per_m_max=512)
+        audit["materials"].append(material)
+        if case in ("shared-map", "shared-missing-map"):
+            audit["materials"].append(dict(material, name="wall_shared"))
+        if case in ("matching-map", "shared-map", "oversized"):
+            audit["textures"][0].update(path=BASE_MAP, eff_w=2048, eff_h=2048)
     if case == "oversized":
         audit["textures"][0]["eff_w"] = 4096
     elif case == "uncompressed":
@@ -59,7 +76,7 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
          "--tiers", "High", "--lightings", "clear,overcast"],
         capture_output=True, text=True, check=False,
     )
-    expected = "PASS" if case == "within-budget" else "FAIL"
+    expected = "PASS" if case in ("within-budget", "matching-map", "shared-map") else "FAIL"
     assert cli.returncode == int(expected == "FAIL"), cli.stderr
     report = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
     markdown = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
@@ -72,6 +89,10 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
     budget = checks["textures_within_budget"]
     assert budget["verdict"] == expected
     assert budget["estimated_mb"] == mb
+    assert budget["textures"] == mb
+    assert budget["missing_base_maps"] == [{"name": name, "path": BASE_MAP} for name in missing_materials]
+    for name in missing_materials:
+        assert f"- FAIL {name}: base map `{BASE_MAP}` missing from texture inventory." in markdown
     assert budget["tier_errors"] == list(errors)
     assert [row["tier"] for row in budget["per_tier"] if row["status"] == "FAIL"] == list(over_budget)
     assert len(budget["over_max_dim"]) == int(case == "oversized")

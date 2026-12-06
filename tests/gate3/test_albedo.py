@@ -40,6 +40,9 @@ def test_albedo_with_complete_editor_renders(tmp_path, valid_audit, case, code, 
         audit["materials"].extend([dict(textured, name="M_sign_test"), dict(textured, name="M_gate_boom")])
     elif case != "flat-colour":
         audit["materials"].append(textured)
+    if case != "flat-colour":
+        audit["textures"] = [{"path": BASE_MAP, "est_android_bytes": 16,
+                              "eff_w": 4, "eff_h": 4, "format": "ASTC_4x4"}]
     valid_audit.write_text(json.dumps(audit), encoding="utf-8")
 
     texture = tmp_path / "game" / BASE_MAP
