@@ -3886,3 +3886,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b600-s25/porownaj.py`
 - Krok 3. Siedem par prób CLI i plansze przed/po sprawdzone. Odbiór offline zaliczony, świeży eksport i kadry #12 `UNVERIFIED`. Raport `artifacts/codex-b600-s25/WYNIKI.md` oraz dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 6afe25dcf..2b85c1d28 -- scripts/gate3_evidence.py tests/gate3/test_texel_density.py`, potem odbiór Unity opisany w WYNIKI.md.
+
+## codex-b603-s25 — audyt manifestu EL
+
+- Krok 1. B-603 nie ma wdrożenia w kodzie, historii ani raportach. Sonda przed zmianą potwierdza kod 0 w trybie ścisłym dla powtórzeń i zmianę klasyfikacji po odwróceniu wpisów przy stałym wyniku -23,005943 LUFS.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
