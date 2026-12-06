@@ -3863,3 +3863,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 909 testów zaliczonych (400 PC, 77 GIS, 114 perf, 318 audio), 20 prób CLI zaliczonych. Obejrzano PNG przed/po i archiwum High clear/overcast. Skopiowano 166 plików dowodowych i potwierdzono SHA-256. Świeży odbiór #12 `UNVERIFIED`, 0 kafli do odświeżenia.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b596-s25/WYNIKI.md'` i kontrola przejazdu oraz kadrów według raportu.
+
+## codex-b598-s25 — odtworzenie
+
+- Przeczytano zasady, ADR 0260, HANDOVER i centralne WYNIKI. B-598 nadal otwarte. Sonda przed zmianą dała PASS/0 dla kontroli 326/326, przerwy 316/326, stałego zwolnienia 0/326 i CSV bez `parking_state`.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`.
