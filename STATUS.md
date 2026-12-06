@@ -3715,3 +3715,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b575-s25
 - Krok 1. Przeczytano zasady, standard grafiki oraz ADR 0060 i 0083. Raport rundy 91, HANDOVER i historia kodu potwierdzają otwarte B-575. Skrypt filtruje cab-/truck-/hedge_, maski i envcube, ale przyjmuje kadry pojazdowe z rundy 91.
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b575-s25/proba.py przed` po przygotowaniu sondy archiwalnych kadrów.
+- Krok 2. Próba bazowa dw678-09: dla High clear świat 13 / 32,94% p10, mieszany 22 / 25,66%; dla overcast 13 / 23,70% i 22 / 18,37%. W obu pogodach wszystkie 9 kadrów pojazdowych weszło do agregatu. Zapisano JSON, SHA-256 źródeł i PNG.
+- Następny krok `git diff -- scripts/dark-accents.py tests/scripts/test_dark_accents.py docs/adr/0060-dark-accents-berberis-band-grass-chroma.md` po dodaniu filtra według ID kamery.
