@@ -3590,3 +3590,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b552-s25
 - Krok 1. B-552 jest otwarte. Historia analizatora, HANDOVER i raporty potwierdzają brak deduplikacji. Runda 79: kopia zwiększa n z 3 do 4, tworzy ci90 i daje kod 0.
 - Następny krok po dodaniu regresji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_sweep_analyze.py -k duplicate`.
+
+- Krok 2. Próby regresyjne ujawniły pięć kopii z błędnym kodem 0; pozostałe pięć prób wykazało brak kolumny `duplicate_of`.
+- Następny krok po wdrożeniu deduplikacji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

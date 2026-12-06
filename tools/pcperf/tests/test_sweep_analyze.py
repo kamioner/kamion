@@ -1,6 +1,7 @@
 """Próby B-287 na syntetycznych raportach playera, bez uruchamiania gry."""
 import csv
 import json
+import shutil
 import subprocess
 import sys
 from datetime import datetime
@@ -440,3 +441,73 @@ def test_sweep_player_identity_legacy_descriptive_fit(tmp_path, capsys):
     low = read_fit(tmp_path)["Low"]
     assert low["identity_status"] == "UNVERIFIED"
     assert (low["status"], low["n"], low["rank"]) == ("fitted", 5, 3)
+
+
+@pytest.mark.parametrize("scenario", [
+    "copy", "reassessed_copy", "legacy_copy", "launch_copy", "contended_copy",
+    "independent", "same_stats", "same_frames", "no_origin", "reports_only",
+])
+def test_sweep_duplicate_measurement(tmp_path, capsys, scenario):
+    def write_measurement(point, tris, draws, minute):
+        frame = 2 + 3 * tris + 4 * draws
+        make_report(tmp_path, point, tris=tris, draws=draws, frame=frame)
+        folder = tmp_path / "runs" / f"{point}__unc-High"
+        if scenario != "reports_only":
+            sample = 2 if point == "d" and scenario == "same_stats" else 1
+            (folder / "frames.csv").write_text(f"frame,frame_ms\n{sample},{frame}\n", encoding="utf-8")
+        if scenario == "launch_copy":
+            meta = dict(timestamp="20261117-062000", playerLaunchUtc=f"2026-11-17T06:{minute}:00Z")
+            (folder / "pc-metrics-meta.json").write_text(json.dumps(meta), encoding="utf-8")
+        elif scenario not in {"no_origin", "reports_only"}:
+            run = dict(recording=dict(windowStartUtc=f"2026-11-17T06:{minute}:00Z", windowElapsed_s=50))
+            (folder / "run.json").write_text(json.dumps(run), encoding="utf-8")
+        if scenario not in {"legacy_copy", "reports_only"}:
+            path = folder / "pc-report.json"
+            report = dict(json.loads(path.read_bytes()), inputs_sha256=report_input_hashes(folder))
+            path.write_text(json.dumps(report), encoding="utf-8")
+        return folder
+
+    original = write_measurement("a", 1, 1, 20)
+    write_measurement("b", 2, 1, 21)
+    write_measurement("c", 1, 2, 22)
+    is_copy = scenario.endswith("_copy") or scenario == "copy"
+    if is_copy:
+        extra = original.with_name("d__unc-High")
+        shutil.copytree(original, extra)
+        if scenario == "reassessed_copy":
+            report = dict(json.loads((extra / "pc-report.json").read_bytes()), verdict="PASS")
+            (extra / "pc-report-current.json").write_text(json.dumps(report), encoding="utf-8")
+    elif scenario == "independent":
+        write_measurement("d", 2, 2, 23)
+    else:
+        write_measurement("d", 1, 1, 23 if scenario == "same_frames" else 20)
+
+    windows = []
+    if scenario == "contended_copy":
+        start = datetime.fromisoformat("2026-11-17T06:20:10Z")
+        end = datetime.fromisoformat("2026-11-17T06:20:20Z")
+        windows = [(start, end, "build")]
+    assert main(tmp_path, windows) == (2 if is_copy else 0)
+    errors = capsys.readouterr().err
+    with (tmp_path / "summary.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert [row["point"] for row in rows] == list("abcd")
+    assert rows[-1]["duplicate_of"] == ("a__unc-High" if is_copy else "")
+    if is_copy:
+        assert "d__unc-High" in errors and "a__unc-High" in errors
+        assert rows[-1]["fit_exclusion"] == "duplicate_measurement"
+    if scenario == "reassessed_copy":
+        assert rows[-1]["verdict"] == "PASS"
+    if scenario == "same_stats":
+        for field in ("frame_p50", "draws_p50", "tris_p50"):
+            assert rows[0][field] == rows[-1][field]
+    high = read_fit(tmp_path)["High"]
+    baseline = high["without_contention_filter"]
+    assert (baseline["n"], baseline["rank"]) == (3 if is_copy else 4, 3)
+    assert (baseline["frame_ms"]["ci90"] is None) == is_copy
+    if scenario == "contended_copy":
+        assert high["n"] == 2
+        assert high["excluded_by_reason"] == {"contended": 1, "duplicate_measurement": 1}
+    else:
+        assert (high["n"], high["rank"]) == (baseline["n"], 3)
+        assert high["frame_ms"]["ci90"] == baseline["frame_ms"]["ci90"]
