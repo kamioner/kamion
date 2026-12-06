@@ -3532,3 +3532,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0273 i rundę 74. W kodzie i raportach brak wdrożenia B-541. Własny pomiar bazowy: pełny CSV daje 1, ucięty 0, pełny mieszczący się w budżecie 0.
 - Następny krok po wdrożeniu: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_stream_report_0273.py`.
+
+- Krok 2. Pełna bramka przyjmuje `--expect-last-frame` i raportuje `frame_end` w JSON oraz tekście. Testy streamingu 103/103, w tym ucięcie, nadmiarowa klatka, oba wyniki budżetu i ślad historyczny.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
