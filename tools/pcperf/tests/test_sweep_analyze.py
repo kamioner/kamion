@@ -459,7 +459,8 @@ def test_sweep_duplicate_measurement(tmp_path, capsys, scenario):
             meta = dict(timestamp="20261117-062000", playerLaunchUtc=f"2026-11-17T06:{minute}:00Z")
             (folder / "pc-metrics-meta.json").write_text(json.dumps(meta), encoding="utf-8")
         elif scenario not in {"no_origin", "reports_only"}:
-            run = dict(recording=dict(windowStartUtc=f"2026-11-17T06:{minute}:00Z", windowElapsed_s=50))
+            run = dict(recording=dict(windowStartUtc=f"2026-11-17T06:{minute}:00Z", windowElapsed_s=50),
+                       options=dict(warmupSeconds=5))
             (folder / "run.json").write_text(json.dumps(run), encoding="utf-8")
         if scenario not in {"legacy_copy", "reports_only"}:
             path = folder / "pc-report.json"

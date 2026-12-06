@@ -3596,3 +3596,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Analizator wskazuje reprezentanta i wyłącza kopie z obu dopasowań. Powtórka D83 na identycznych skrótach śladów dała 4 wiersze CSV, n=3, rangę 3, ci90=null i kod 2. Kontrola niezależna zachowała n=4 i kod 0.
 - Następny krok po testach pcperf i GIS: `Push-Location tools/perf; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider; Pop-Location`.
+
+- Krok 4. Pierwszy pełny przebieg wykazał błąd danych testu obciążenia: brak deklaracji rozgrzewki. Po uzupełnieniu danych 10/10 prób B-552 przechodzi. Perf 111/111.
+- Następny krok: `Get-Content artifacts/codex-b552-s25/pytest-pcperf-gis.log, artifacts/codex-b552-s25/pytest-audio.log -Tail 10` po ukończeniu testów.
