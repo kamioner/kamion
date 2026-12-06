@@ -3838,3 +3838,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport rundy 101, ADR 0312, HANDOVER i historia kodu potwierdzają otwarte B-595. Ponowiona sonda `keylc80` dała kod 0 i PNG przy 1000/1500 skończonych próbek przegubu zamiast 1500/1500. Pierwsza wadliwa linia CSV to 102.
 - Następny krok po wdrożeniu walidacji kolumn: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_plot_input_feel.py`.
+
+## codex-b595-s25 — walidacja przed zapisem
+
+- Skrypt wymaga skończonych wartości we wszystkich kolumnach wykresu i podaje pierwszą wadliwą linię. Dodano regresje dla wadliwego przypadku po poprawnym i doprecyzowano ADR 0312.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_plot_input_feel.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

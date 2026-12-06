@@ -48,6 +48,41 @@ def test_missing_single_trace_does_not_produce_an_empty_plot(tmp_path, monkeypat
     assert not list(out.glob("*.png"))
 
 
+@pytest.mark.parametrize(("column", "bad_value", "diagnostic"), [
+    ("articulation_deg", "NaN", "CSV line 102: column articulation_deg has non-finite value"),
+    ("target_m", "inf", "CSV line 102: column target_m has non-finite value"),
+    ("kmh", "-inf", "CSV line 102: column kmh has non-finite value"),
+    ("t", "nan", "CSV line 102: column t has non-finite value"),
+    ("cmd", "", "CSV line 102: column cmd has invalid value"),
+    ("target_m", None, "CSV header at line 1 missing required columns: target_m"),
+    ("column_deg", None, "CSV header at line 1 missing required columns: column_deg"),
+])
+def test_invalid_plot_values_block_the_entire_batch(tmp_path, monkeypatch, capsys, column, bad_value, diagnostic):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    for directory in (before, after):
+        write_trace(directory, "complete")
+        write_trace(directory, "invalid", times=range(102))
+    invalid_path = after / "invalid.csv"
+    with invalid_path.open(newline="") as stream:
+        rows = list(csv.reader(stream))
+    index = rows[0].index(column)
+    if bad_value is None:
+        for row in rows:
+            del row[index]
+    else:
+        rows[101][index] = bad_value
+        rows[102][index] = bad_value
+    with invalid_path.open("w", newline="") as stream:
+        csv.writer(stream).writerows(rows)
+
+    with pytest.raises(SystemExit) as result:
+        run_plot(monkeypatch, [before, after], "complete,invalid", out)
+
+    assert result.value.code == 2
+    assert f"invalid (po): {invalid_path}: {diagnostic}" in capsys.readouterr().err
+    assert not out.exists()
+
+
 @pytest.mark.parametrize(("before_times", "after_times", "side", "ranges"), [
     ((0, 1, 2), (0, 1), "po", "przed [0.0, 2.0] s, po [0.0, 1.0] s"),
     ((1, 2), (0, 1, 2), "przed", "przed [1.0, 2.0] s, po [0.0, 2.0] s"),

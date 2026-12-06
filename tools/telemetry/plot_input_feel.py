@@ -10,7 +10,8 @@ Usage:
 One PNG per case: command, cab wheel, road-wheel angle, lateral offset (and target), yaw rate, lateral acceleration
 (tractor / trailer), articulation; before = grey, after = blue. One measure per panel, no dual axes.
 With one directory, plot a single blue series without an A/B legend. Every requested case must have a CSV
-in each supplied directory. Timestamps must be finite and strictly increasing in CSV order.
+in each supplied directory. All plotted columns (including the lateral target) must contain finite values.
+Timestamps must be strictly increasing in CSV order.
 A/B traces must start and end at the same recorded times. Invalid inputs are reported by
 case and side before any PNG is written (exit 2).
 """
@@ -18,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import math
 from pathlib import Path
 
 import matplotlib
@@ -31,25 +33,42 @@ PANELS = [("cmd", "Komenda (klawisz -1/0/1 / gałka) [-]"), ("column_deg", "Kier
           ("yaw_rate_dps", "Prędkość odchylania [deg/s]"), ("lat_accel_ms2", "Przysp. boczne ciągnika [m/s²]"),
           ("trailer_lat_accel_ms2", "Przysp. boczne naczepy [m/s²]"), ("articulation_deg", "Kąt przegubu [deg]"),
           ("kmh", "Prędkość [km/h]")]
+REQUIRED_COLUMNS = ("t", *(key for key, _ in PANELS), "target_m")
 
 
 def load(p: Path) -> dict[str, np.ndarray]:
+    samples = {key: [] for key in REQUIRED_COLUMNS}
+    lines = []
     with p.open(newline="") as f:
         reader = csv.DictReader(f)
-        rows = [(reader.line_num, row) for row in reader]
-    if not rows:
+        fields = reader.fieldnames or []
+        missing = [key for key in REQUIRED_COLUMNS if key not in fields]
+        if missing:
+            raise ValueError(f"CSV header at line 1 missing required columns: {', '.join(missing)}")
+        for row in reader:
+            lines.append(reader.line_num)
+            for key, values in samples.items():
+                raw = row[key]
+                try:
+                    value = float(raw)
+                except (TypeError, ValueError):
+                    raise ValueError(
+                        f"CSV line {reader.line_num}: column {key} has invalid value {raw!r}"
+                    ) from None
+                if not math.isfinite(value):
+                    raise ValueError(f"CSV line {reader.line_num}: column {key} has non-finite value {raw!r}")
+                values.append(value)
+    if not lines:
         raise ValueError("no samples")
-    trace = {key: np.array([float(row[key]) for _, row in rows]) for key in rows[0][1]}
-    t = trace.get("t")
-    if t is None or not np.isfinite(t).all():
-        raise ValueError("missing or non-finite timestamps")
+    trace = {key: np.array(values) for key, values in samples.items()}
+    t = trace["t"]
     violations = np.flatnonzero(t[1:] <= t[:-1])
     if violations.size:
         previous = violations[0]
         current = previous + 1
         raise ValueError(
-            f"timestamps must strictly increase: CSV line {rows[current][0]} has {t[current]} s, "
-            f"previous sample at line {rows[previous][0]} has {t[previous]} s"
+            f"timestamps must strictly increase: CSV line {lines[current]} has {t[current]} s, "
+            f"previous sample at line {lines[previous]} has {t[previous]} s"
         )
     return trace
 
