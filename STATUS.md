@@ -3688,3 +3688,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg -n 'def |argparse' tools/pcperf/pacing_attribution.py scripts/road-sky-metrics.py tools/audio/gps/voice_qa.py` i porównanie kandydatów z wcześniejszymi raportami.
 - Krok 2. Próby kontrolne potwierdziły trzy kandydatury: 499 cofnięć czasu na wykresie A/B, 13 wierszy NaN po wyciszeniu suwu wycieraczki i błędne osie czasu oraz częstotliwości skanera tonu przy 44,1 kHz.
 - Następny krok: `& ./artifacts/codex-backlog-r89-s25/test-audio.ps1 -PythonArgs @('-X','utf8','-B','artifacts/codex-backlog-r89-s25/proba.py')`, deduplikacja oraz osobne przebiegi testów GIS i audio.
+- Krok 3. Deduplikacja objęła 919 raportów, w tym 79/79 rund 10–88. B-569–B-571 mają osobne pliki. Pytest 108/108, w tym GIS 77/77. Obejrzano obie plansze prób i archiwalne ujęcia High clear/overcast przed i po delcie 2. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `& ./artifacts/codex-backlog-r89-s25/test-audio.ps1 -PythonArgs @('-X','utf8','-B','artifacts/codex-backlog-r89-s25/proba.py')`. Zlecenia oraz polecenia odbioru są w WYNIKI.md.
