@@ -3757,3 +3757,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: obejrzeć `artifacts/codex-b580-s25/przed.png`, `po.png` i planszę High clear/overcast, zapisać `artifacts/codex-b580-s25/WYNIKI.md` oraz zweryfikować kopię centralną.
 - Krok 4. Obejrzano plansze przed/po i archiwalne High clear/overcast. WYNIKI.md i dowody skopiowano centralnie. SHA-256 zgodny dla 23/23 plików. Świeże kadry i telemetria #12 UNVERIFIED. Kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b580-s25`, potem pomiar na CSV z #12 i kontrola Unity według `artifacts/codex-b580-s25/WYNIKI.md`.
+
+## codex-b583-s25
+- Krok 1. Przegląd zasad, ADR 0240 i 0010, HANDOVER, kodu i raportów potwierdził otwarte B-583. CLI przed zmianą zwraca `resolved=1.000` dla trójkąta 2,5 cm mimo pustej erozji i `0.890` dla kontroli 50 cm. Pomiar pełnego GLB uruchomiono na pierwszym planie.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py` z dodanymi próbami B-583.
