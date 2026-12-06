@@ -3718,3 +3718,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg --files scripts tools/pcperf -g '*.py'`
 - Krok 2. Zinwentaryzowano 931 raportów centralnych i potwierdzono obecność 82/82 rund 10–91. Wybrano dwie próby CLI w zakresie B-576/B-577. Wcześniejsze B-563 i B-444 badają inne warunki wejścia w tych narzędziach.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r92-s25/proba.py`
+- Krok 3. Sonda CLI odtworzyła B-576 (66 → 63 MB i FAIL/1 → PASS/0) oraz B-577 (4 pomiary → brak nowego JSON). Obejrzano trzy plansze PNG. 23 testy CLI zaliczone.
+- Następny krok: `Get-Content artifacts/codex-backlog-r92-s25/pytest-gis.log -Tail 4`
