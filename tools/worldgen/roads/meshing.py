@@ -2084,17 +2084,19 @@ CULL_DZ_M = 0.8             # = consistency.DZ_M: decks / underpasses are furthe
 
 def apply_carriageway_priority(buf, net, overrides):
     """Keep the named ribbon where two authored same-level carriageways overlap."""
+    priorities = [override for override in overrides if override.get("kind") == "carriageway_priority"]
+    if not priorities:
+        return []
+
     import shapely
     from .aprons import _Acc, _tris_of
 
     def polygons(p):
         return shapely.polygons(p.V[p.T, :2])
 
+    by_edge = {edge: c.id for c in net.chains for edge, _ in c.edges}
     report = []
-    for override in overrides:
-        if override.get("kind") != "carriageway_priority":
-            continue
-        by_edge = {edge: c.id for c in net.chains for edge, _ in c.edges}
+    for override in priorities:
         keep = by_edge.get(override["keep_edge"])
         clip = by_edge.get(override["clip_edge"])
         if keep is None or clip is None or keep == clip:

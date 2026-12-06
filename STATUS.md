@@ -3684,3 +3684,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Regresje 6/6. Test nakładki obejmuje wstęgę, lewy pas asfaltowy, kolizję i atrybut UV na przecięciu. Plan runnera przypisał Mońki do toru 1, po nich rozdzielił Jeroniki i Mickiewicza. Trwa próba offline.
 - Następny krok: Get-Content artifacts/codex-build12-seamfix-s25/after.log -Tail 30
+
+- Rozszerzony zestaw testów wykrył konflikt identyfikatora jednostronnej kotwicy Mickiewicza z rejestrem 20 par seamz. Zmieniono identyfikator, rzędne i dotychczasowe progi zostały zachowane. Dodano sprawdzenie regresji z faktycznymi kluczami YAML.
+- Następny krok: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_build12_seamfix.py tests/gis/test_seam_z.py

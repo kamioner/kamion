@@ -26,6 +26,8 @@ def test_south_and_east_nmt_samples_use_the_inclusive_grid():
 
 @pytest.mark.parametrize("reverse", [False, True])
 def test_seam_crossfall_prescribes_the_same_eastward_slope_in_both_chain_directions(reverse):
+    authored = next(o["set"] for o in load_overrides("dk8-s8-jeroniki")
+                    if o["id"] == "build12-seam-z-w310634008-768854")
     p = np.array([[0, 0], [10, -5], [30, -15]], dtype=float)
     if reverse:
         p = p[::-1]
@@ -35,7 +37,7 @@ def test_seam_crossfall_prescribes_the_same_eastward_slope_in_both_chain_directi
     chain.length = chain.line.length
     east = np.array([1., 0.])
     net = SimpleNamespace(chains=[chain], nodes={
-        "cut": {"seam_u": east, "override": {"seam_crossfall": .009}},
+        "cut": {"seam_u": east, "override": authored},
         "interior": {},
     })
     apply_seam_crossfall(net)
@@ -90,12 +92,12 @@ def test_mickiewicza_service_road_has_a_sample_and_matches_dojlidy():
 def test_carriageway_priority_clips_only_the_competing_ribbon_and_its_strip():
     buf = MeshBuf()
     faces = [[0, 1, 2], [0, 2, 3]]
+    override = next(o for o in load_overrides("dk8-s8-jeroniki")
+                    if o["id"] == "build12-jeroniki-w1151531629-carriageway")
     net = SimpleNamespace(chains=[
-        SimpleNamespace(id="ramp", edges=[("w1151531629", 1)]),
-        SimpleNamespace(id="s8", edges=[("w305447699", 1)]),
+        SimpleNamespace(id="ramp", edges=[("w1151531629:2081020070-10712325913", 1)]),
+        SimpleNamespace(id="s8", edges=[("w305447699:2081020070-8860869968", 1)]),
     ], overrides_applied=[], overrides_stale=[])
-    overrides = [{"id": "test", "kind": "carriageway_priority",
-                  "keep_edge": "w1151531629", "clip_edge": "w305447699"}]
     points = np.array([[1.25, .75], [2.75, .75], [3.25, .75]])
     for layer, material in (("road", "road_asphalt"), ("collision", "collision_asphalt")):
         for src, xmin, xmax, z in (("ramp", 0, 2, 125.452),
@@ -104,7 +106,7 @@ def test_carriageway_priority_clips_only_the_competing_ribbon_and_its_strip():
                                   ("other", 3, 4, 125.7)):
             xyz = np.array([[xmin, 0, z], [xmax, 0, z], [xmax, 2, z], [xmin, 2, z]])
             buf.add(layer, material, xyz, xyz[:, :2], faces, src=src, UV1=xyz[:, :2])
-    assert apply_carriageway_priority(buf, net, overrides)[0]["removed_m2"] == {
+    assert apply_carriageway_priority(buf, net, [override])[0]["removed_m2"] == {
         "road": 4.0, "collision": 4.0,
     }
     for layer in ("road", "collision"):
