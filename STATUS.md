@@ -3803,3 +3803,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `--expect` wyklucza z pokrycia D3D raporty z brakującym lub wadliwym p99. Wiersz pozostaje w tabeli, ostrzeżenie wskazuje plik oraz wartość. ADR 0291 opisuje regułę. Testy skryptu: 78 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b588-s25 — odbiór offline zakończony
+
+- 155 testów zaliczonych (78 D3D + 77 GIS). Kontrola High/60: 1/1 + 1/1, kod 0. `null` i −1: 1/1 + 0/1, kod 2. Obejrzano kadry archiwalne i planszę pomiarów. Kafle do odświeżenia: 0. Raport i dowody skopiowane do centralnych artefaktów.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b588-s25/WYNIKI.md' -Encoding utf8`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1`.
