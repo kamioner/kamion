@@ -1,10 +1,11 @@
 """Gate 3 CLI verdicts follow coverage of required editor renders."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
-from PIL import Image
+from PIL import Image, PngImagePlugin
 import pytest
 
 
@@ -44,6 +45,8 @@ def test_required_editor_renders(tmp_path, overcast, reused, code, covered, miss
         target.mkdir(parents=True)
         for name in files:
             color = "black" if name == "other.png" else "gray"
+            if name != "other.png" and folder in ("Low-overcast", "High-clear"):
+                color = "silver"
             Image.new("RGB", (4, 4), color).save(target / name)
 
     cli = subprocess.run(
@@ -74,6 +77,72 @@ def test_required_editor_renders(tmp_path, overcast, reused, code, covered, miss
 
 
 @pytest.mark.parametrize(
+    "case, code, pairs_checked",
+    [("different", 0, 1), ("copy", 1, 1), ("reencoded", 1, 1), ("dimensions", 0, 1),
+     ("missing", 1, 0), ("unreadable", 1, 0), ("clear_only", 0, None), ("overcast_only", 0, None)],
+)
+@pytest.mark.usefixtures("valid_audit")
+def test_editor_weather_evidence(tmp_path, case, code, pairs_checked):
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "Route_A"}]}', encoding="utf-8")
+    paths = {light: tmp_path / "renders" / f"High-{light}" / "route-a.png" for light in ("clear", "overcast")}
+    clear, overcast = paths.values()
+    for path in paths.values():
+        path.parent.mkdir(parents=True)
+    Image.new("RGB", (4, 4), "gray").save(clear)
+    if case == "copy":
+        shutil.copyfile(clear, overcast)
+    elif case == "reencoded":
+        metadata = PngImagePlugin.PngInfo()
+        metadata.add_text("Description", "Re-encoded copy")
+        with Image.open(clear) as image:
+            image.convert("RGBA").save(overcast, compress_level=0, pnginfo=metadata)
+        assert clear.read_bytes() != overcast.read_bytes()
+    elif case == "dimensions":
+        Image.new("RGB", (2, 8), "gray").save(overcast)
+    elif case == "unreadable":
+        overcast.write_bytes(b"broken PNG")
+    elif case != "missing":
+        Image.new("RGB", (4, 4), "silver").save(overcast)
+
+    lights = case.removesuffix("_only") if case.endswith("_only") else "clear,overcast"
+    if pairs_checked is None:
+        # A matching file for an unrequested weather must have no effect.
+        shutil.copyfile(clear, overcast)
+    cli = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), "--repo", str(tmp_path), "--out", str(tmp_path),
+         "--phone-dir", str(tmp_path / "phone"), "--region", "test",
+         "--tiers", "High", "--lightings", lights],
+        capture_output=True, text=True, check=False,
+    )
+    assert cli.returncode == code, cli.stderr
+    result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
+    report = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
+    assert result["overall"] == ("FAIL" if code else "PASS")
+    checks = result["checks"]
+    assert checks["editor_renders_complete"]["verdict"] == ("FAIL" if case == "missing" else "PASS")
+    assert checks["frame_exposure"]["verdict"] == ("FAIL" if case == "unreadable" else "PASS")
+    assert (tmp_path / result["sheets"]["Route_A"]["sheet"]).is_file()
+    if pairs_checked is None:
+        assert "editor_weather_pairs" not in checks
+        return
+    check = checks["editor_weather_pairs"]
+    assert check["pairs_checked"] == pairs_checked
+    if case in ("copy", "reencoded"):
+        assert check["verdict"] == "FAIL"
+        assert check["duplicates"] == [{
+            "camera": "Route_A", "tier": "High",
+            "clear": "High-clear/route-a.png", "overcast": "High-overcast/route-a.png",
+        }]
+        assert "no independent weather evidence" in report
+        assert all(f"`{path}`" in report for path in ("High-clear/route-a.png", "High-overcast/route-a.png"))
+    else:
+        assert check["verdict"] == "PASS"
+        assert check["duplicates"] == []
+
+
+@pytest.mark.parametrize(
     "case, audit_status, code",
     [
         ("valid", None, 0),
@@ -93,7 +162,7 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
     for light in ("clear", "overcast"):
         render = tmp_path / "renders" / f"High-{light}" / "eye.png"
         render.parent.mkdir(parents=True)
-        Image.new("RGB", (4, 4), "gray").save(render)
+        Image.new("RGB", (4, 4), "gray" if light == "clear" else "silver").save(render)
 
     if case in ("valid", "no_mesh_coverage", "missing_normals"):
         audit = json.loads(valid_audit.read_text(encoding="utf-8"))

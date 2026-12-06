@@ -16,6 +16,7 @@ so a change is a visible diff.  Verdicts are tooling output; the owner decides t
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -135,7 +136,6 @@ def discover_apk_info(phone_dir: Path, apk_arg: str | None, repo: Path) -> dict:
 
 def check_unique_frames(files: dict) -> dict:
     """Report byte-identical phone frames by their paths relative to the phone directory."""
-    import hashlib
     groups: dict[str, list[str]] = {}
     for label, f in sorted(files.items()):
         try:
@@ -449,6 +449,45 @@ def collect_editor_renders(out: Path, cams, tiers, lights):
     }
 
 
+def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, read_errors: dict) -> dict:
+    """Compare decoded RGB pixels of matched clear/overcast renders at native resolution."""
+    pairs_checked = 0
+    duplicates = []
+    for camera in cams:
+        matches = renders.get(norm(camera), {})
+        for tier in dict.fromkeys(tiers):
+            clear = matches.get((tier, "clear"))
+            overcast = matches.get((tier, "overcast"))
+            if clear is None or overcast is None or clear in read_errors or overcast in read_errors:
+                continue
+            signatures = []
+            for path in (clear, overcast):
+                try:
+                    with Image.open(path) as im:
+                        rgb = im.convert("RGB")
+                        signatures.append((rgb.size, hashlib.sha256(rgb.tobytes()).digest()))
+                except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+                    # Keep decoding failures in the existing exposure diagnostic.
+                    read_errors[path] = f"{type(exc).__name__}: {exc}"
+                    break
+            if len(signatures) != 2:
+                continue
+            pairs_checked += 1
+            if signatures[0] == signatures[1]:
+                duplicates.append({
+                    "camera": camera,
+                    "tier": tier,
+                    "clear": clear.relative_to(render_root).as_posix(),
+                    "overcast": overcast.relative_to(render_root).as_posix(),
+                })
+    return {
+        "verdict": "FAIL" if duplicates else "PASS",
+        "rule": "clear and overcast must have different decoded RGB pixels for the same camera and tier",
+        "pairs_checked": pairs_checked,
+        "duplicates": duplicates,
+    }
+
+
 def find_phone(phone_dir: Path, cam_id: str):
     if not phone_dir.exists():
         return []
@@ -635,6 +674,8 @@ def main():
     renders, checks["editor_renders_complete"] = collect_editor_renders(out, cams, tiers, lights)
     meta = {"title": f"gate 3, region {a.region}, repo {a.git_sha}", "editor": f"Unity editor batchmode, repo {a.git_sha} (not a phone)"}
     sheets, read_errors = make_sheets(cams, renders, phone_dir, refs, photos_root, out, tiers, lights, meta)
+    if "clear" in lights and "overcast" in lights:
+        checks["editor_weather_pairs"] = check_editor_weather_pairs(cams, renders, tiers, out / "renders", read_errors)
     missing_phone = [c for c, v in sheets.items() if not v["phone"]]
     frames = {}
     for cid in cams:
@@ -749,6 +790,11 @@ def write_md(res: dict, out: Path):
                 L.append(f"- render name collision for `{collision['key']}` ({paths})")
             for ids in c["camera_id_collisions"]:
                 L.append("- camera ID collision (" + ", ".join(f"`{camera}`" for camera in ids) + ")")
+        elif k == "editor_weather_pairs":
+            L.append(f"{c['pairs_checked']} readable clear/overcast pairs compared.")
+            for pair in c["duplicates"]:
+                L.append(f"- FAIL `{pair['camera']}:{pair['tier']}`: identical RGB pixels in "
+                         f"`{pair['clear']}` and `{pair['overcast']}`; no independent weather evidence.")
         elif k == "phone_apk_identity":
             for conflict in c["conflicts"]:
                 hashes = ", ".join(f"`{sha256}`" for sha256 in conflict["sha256"])

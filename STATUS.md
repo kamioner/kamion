@@ -3566,3 +3566,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0010 i rundę 77. Kod, HANDOVER i raporty potwierdzają otwartą lukę. Powtórzenie bazowe na kadrze Bokiny daje PASS / 0 zarówno dla osobnych renderów High, jak i dla kopii clear zapisanej jako overcast.
 - Następny krok po wdrożeniu kontroli RGB: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gate3/test_editor_renders.py`.
+
+- Krok 2. Kontrola identycznych pikseli RGB z uwzględnieniem wymiarów działa dla clear/overcast w obrębie kamery i tieru. Obie ścieżki trafiają do JSON i Markdown. Regresje CLI: 25/25, w tym ponowny zapis PNG, brak, nieczytelny plik i jedna pogoda.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gate3`, potem osobne przebiegi GIS, perf i audio.
