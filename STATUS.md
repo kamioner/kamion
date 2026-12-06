@@ -3507,3 +3507,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Baza f51607ce9 zatrzymuje CLI przy `@dataclass` grafu tras. Rejestracja modułu w `sys.modules` przywróciła start. Po odblokowaniu próby High/Low dały 2/2 poprawne wejścia i 14/14 przepuszczonych niepoprawnych wejść (kod 0).
 - Następny krok po dodaniu kontroli `indices`: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 3. Preflight sprawdza `indices` w przebiegu `mode` i `POSITION`. Wąska regresja High/Low 16/16, w tym 14 poprawnie odrzuconych wejść. Próba odczytu nagłówków i JSON-u ma teraz poprawny akcesor indeksów.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

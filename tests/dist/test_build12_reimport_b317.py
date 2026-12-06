@@ -706,11 +706,14 @@ def test_node_transform_in_reimport(preflight, tmp_path, capsys, tier, path, nod
 
 
 def test_embedded_accessor_is_checked_without_reading_bin(preflight):
-    views = [{"buffer": 0, "byteLength": 37}]
-    accessors = [{"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3}]
+    views = [{"buffer": 0, "byteLength": 36}, {"buffer": 0, "byteOffset": 36, "byteLength": 6}]
+    accessors = [
+        {"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3},
+        {"bufferView": 1, "componentType": 5123, "type": "SCALAR", "count": 3},
+    ]
     content = glb_with_buffer(
-        {"byteLength": 37}, 40, bufferViews=views, accessors=accessors,
-        meshes=[{"primitives": [{"attributes": {"POSITION": 0}}]}], nodes=[{"mesh": 0}],
+        {"byteLength": 42}, 44, bufferViews=views, accessors=accessors,
+        meshes=[{"primitives": [{"attributes": {"POSITION": 0}, "indices": 1}]}], nodes=[{"mesh": 0}],
     )
     stream = io.BytesIO(content)
     read = Mock(wraps=stream.read)
