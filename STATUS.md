@@ -3645,3 +3645,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. GIS i dwa zestawy analizatorów: 191/191. Obejrzano planszę prób i cztery archiwalne kadry High clear/overcast przed i po delcie 2. Kafle do odświeżenia: 0. Świeży odbiór #12: UNVERIFIED.
 - WYNIKI.md zawiera B-558 i B-559 na osobnych plikach. Raport i dowody skopiowano do centralnego artifacts/codex-backlog-r84-s25, SHA-256 zgodne dla 75/75 plików.
 - Następny krok lidera po publikacji #12: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r84-s25/proba.py, następnie zlecić B-558 i B-559 według WYNIKI.md.
+
+## codex-backlog-r85-s25
+- Krok 1. Baza audytu `c1aa19f97`. Przeczytano zasady, standard grafiki i raport rundy 84. Audyt obejmuje narzędzia offline poza wstrzymaną ścieżką budowy #12.
+- Następny krok: `rg -n '^def |^class ' scripts/stream-report.py tools/telemetry/route_jolt.py tools/pcperf/pc_metrics.py` i deduplikacja względem raportów rund 10–84.
