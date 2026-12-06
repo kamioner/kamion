@@ -3813,3 +3813,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza 6b0a27185. Przeczytano reguły, rundę 99 i aktualne wpisy HANDOVER. Wytypowano do sond pomiar szczytu audio przed złożeniem kanałów oraz pokrycie metryk nieba przy zgodnych ID kamer.
 - Następny krok: po zapisaniu sondy uruchomić & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r100-s25/proba.py artifacts/codex-backlog-r100-s25/dowody-r100
+
+### 2026-12-06 — codex-backlog-r100-s25, odtworzenie dwóch luk
+
+- B-592: zgodne ID i 2 klatki po obu stronach, lecz pokrycie nieba 2→1 i agregat sky_top 74,51→86,27%. B-593: źródłowo 12 432 próbek powyżej progu, raport stereo podaje 0, kontrola mono 12 432. Komplet rund 10–99 obecny.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_light_metrics_b423.py tests/gis/test_light_metrics_b525.py tests/gis/test_static_audit_cli.py tools/audio/tests/test_voice_qa.py
