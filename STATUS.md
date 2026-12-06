@@ -3686,3 +3686,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r89-s25
 - Krok 1. Sprawdzono czystą gałąź edd740a63, zasady repozytorium i format raportu rundy 88. Bez zmian w backlogu i plikach gry.
 - Następny krok: `rg -n 'def |argparse' tools/pcperf/pacing_attribution.py scripts/road-sky-metrics.py tools/audio/gps/voice_qa.py` i porównanie kandydatów z wcześniejszymi raportami.
+- Krok 2. Próby kontrolne potwierdziły trzy kandydatury: 499 cofnięć czasu na wykresie A/B, 13 wierszy NaN po wyciszeniu suwu wycieraczki i błędne osie czasu oraz częstotliwości skanera tonu przy 44,1 kHz.
+- Następny krok: `& ./artifacts/codex-backlog-r89-s25/test-audio.ps1 -PythonArgs @('-X','utf8','-B','artifacts/codex-backlog-r89-s25/proba.py')`, deduplikacja oraz osobne przebiegi testów GIS i audio.
