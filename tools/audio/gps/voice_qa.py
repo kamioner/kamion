@@ -3,7 +3,8 @@
 usage: uv run --project tools/audio python tools/audio/gps/voice_qa.py <file-or-dir> [--png <dir>] [--chars-json <json>] [--out-json <file>]
 Decodes anything ffmpeg reads (mp3/wav) to 44.1 kHz mono float. No network, no third-party audio.
 With --png, each row includes the absolute spectrogram_png path to <input filename>.png.
-Files without measurable signal or a full RMS frame are reported on stderr and omitted (exit 1).
+Undecodable files and files without measurable signal or a full RMS frame are reported on stderr
+and omitted. The audit continues with the remaining files and exits with status 1 if any file was omitted.
 """
 from __future__ import annotations
 
@@ -170,14 +171,19 @@ def main() -> int:
     for f in files:
         try:
             r = analyse(f, chars.get(f.name))
+            if png_dir is not None:
+                output = png_dir / f"{f.name}.png"
+                spectrogram_png(f, output)
+                r["spectrogram_png"] = str(output)
+        except subprocess.CalledProcessError as exc:
+            reason = (exc.stderr or b"").decode("utf-8", errors="replace").strip()
+            print(f"{f.name}: ffmpeg decode failed: {reason or f'exit code {exc.returncode}'}", file=sys.stderr)
+            exit_code = 1
+            continue
         except (NoMeasurableSignal, IncompleteRmsFrame) as exc:
             print(f"{f.name}: {exc}", file=sys.stderr)
             exit_code = 1
             continue
-        if png_dir is not None:
-            output = png_dir / f"{f.name}.png"
-            spectrogram_png(f, output)
-            r["spectrogram_png"] = str(output)
         rows.append(r)
         print(json.dumps(r, ensure_ascii=False, allow_nan=False))
     if a.out_json:
