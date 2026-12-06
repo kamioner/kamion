@@ -3656,3 +3656,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r86-s25
 - Krok 1. Baza audytu 01cf82624. Przeczytano reguły, standard grafiki, ADR 0266 i 0273 oraz raport rundy 85. Zakres obejmuje audyt offline z wyłączeniem ścieżki budowy #12.
 - Następny krok: `rg -n '^def |^class ' tools/pcperf/startup_trace.py scripts/stream-report.py tools/perf/src/perfgate/gpuab.py`, potem porównanie kandydatów z archiwum.
+
+- Krok 2. Przeszukano 909 raportów centralnych, w tym 76/76 rund 10–85. B-374 i B-253 wykluczono jako powtórki. Do sondy wybrano pomijany komunikat o odrzuceniu kafla bez WorldRegionRoot.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r86-s25/proba.py`.
