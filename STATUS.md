@@ -3653,3 +3653,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: wdrożyć trzy stany game_fg w tools/pcperf/pacing_attribution.py i uruchomić `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b559-s25/proba.py po`.
 - Krok 3. Wdrożono trzy stany game_fg, opisano wynik w ADR 0333 i dodano regresje. Po zmianie puste i wadliwe pole oraz brak kolumny dają po 13 przycięć bez próbki. Sprzeczne powtórzenie zwraca kod 2.
 - Następny krok: `Push-Location tools/pcperf; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests; Pop-Location` oraz cztery zestawy GIS z korzenia worktree.
+- Krok 4. Testy offline: PC perf 331, perf 111, GIS 77, audio 286. Ponowienie PC perf z korzeniem repo w PYTHONPATH rozwiązało błąd zbierania z katalogu pakietu.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b559-s25/po.json`, obejrzeć planszę PNG i archiwalne kadry High, zapisać WYNIKI.md.
