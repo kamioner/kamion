@@ -3504,3 +3504,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono CLAUDE.md, AGENT-RULES, anti-slop, ADR 0012, HANDOVER i raporty. Runda 72 potwierdza lukę. Kod kontroluje `mode` i `POSITION`, a importer przekazuje `indices` bezpośrednio do odczytu akcesora.
 - Następny krok po dodaniu prób High/Low: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py -k primitive_indices`.
+
+- Krok 2. Baza f51607ce9 zatrzymuje CLI przy `@dataclass` grafu tras. Rejestracja modułu w `sys.modules` przywróciła start. Po odblokowaniu próby High/Low dały 2/2 poprawne wejścia i 14/14 przepuszczonych niepoprawnych wejść (kod 0).
+- Następny krok po dodaniu kontroli `indices`: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py`.
