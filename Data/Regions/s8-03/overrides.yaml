@@ -117,3 +117,39 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+  - id: build12-seam-z-w183625711-596056
+    target: {node: "Bw183625711:1940286193-1937542633:0e"}
+    reason: "BUILD-12 s8-02 / s8-03: preserve the higher published deck; the lower half lies below raw NMT."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py s8-02:s8-03 --ways 183625711; inspect grades and clearance"
+    set: {z: 112.090, seam_z_lock: true}
+  - id: build12-seam-z-w364773483-595720
+    target: {node: "Bw364773483:3688193108-3688193065:0s"}
+    reason: "BUILD-12 s8-03 / s8-04: intermediate level between 2024 and 2025 NMT profiles."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py s8-03:s8-04 --ways 364773483; inspect grades and clearance"
+    set: {z: 126.433, seam_z_lock: true}
+  - id: build12-seam-z-w364773486-595747
+    target: {node: "Bw364773486:3688193065-3688193081:0e"}
+    reason: "BUILD-12 s8-03 / s8-04: intermediate level between 2024 and 2025 NMT profiles."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py s8-03:s8-04 --ways 364773486; inspect grades and clearance"
+    set: {z: 126.645, seam_z_lock: true}
+  - id: build12-seam-z-w536205571-595844
+    target: {node: "Bw536205571:3688193107-3688193081:0e"}
+    reason: "BUILD-12 s8-03 / s8-04: intermediate level between 2024 and 2025 NMT profiles."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py s8-03:s8-04 --ways 536205571; inspect grades and clearance"
+    set: {z: 127.520, seam_z_lock: true}
+  - id: build12-seam-z-w364773483-595881
+    target: {node: "Bw364773483:3688193113-3688193108:0e"}
+    reason: "BUILD-12 s8-03 / s8-04: intermediate level between 2024 and 2025 NMT profiles."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py s8-03:s8-04 --ways 364773483; inspect grades and clearance"
+    set: {z: 128.293, seam_z_lock: true}
+  - id: build12-seam-z-w623772956-595983
+    target: {node: "Bw623772956:3778812792-3688193114:0s"}
+    reason: "BUILD-12 s8-03 / s8-04: intermediate level between 2024 and 2025 NMT profiles."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py s8-03:s8-04 --ways 623772956; inspect grades and clearance"
+    set: {z: 131.870, seam_z_lock: true}

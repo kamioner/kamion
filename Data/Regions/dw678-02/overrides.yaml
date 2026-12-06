@@ -15,3 +15,9 @@ overrides:
     reason: >-
       W20 chase. OSM building=yes and a 250 m² rectangular footprint. Compact industrial
       appearance is a visual WORKING_VALUE; actual use and position of openings are UNVERIFIED.
+  - id: build12-seam-z-w1563100026-774130
+    target: {node: "Bw1563100026:14226878032-14226878035:0e"}
+    reason: "BUILD-12 dw678-02 / dw678-03: shared raw NMT cut height, before the one-sided median."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py dw678-02:dw678-03 --ways 1563100026; inspect grades and clearance"
+    set: {z: 145.119, seam_z_lock: true}

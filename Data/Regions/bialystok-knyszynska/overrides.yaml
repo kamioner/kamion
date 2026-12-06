@@ -100,3 +100,15 @@ overrides:
       dla kafli miejskich Bialegostoku.
     confidence: high
     verify: none
+  - id: build12-seam-z-w523816940-595319
+    target: {node: "Bw523816940:2528431600-2070722509:0e"}
+    reason: "BUILD-12 bialystok-knyszynska / dk65-01: intermediate level between 2022 and 2025 NMT profiles."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py bialystok-knyszynska:dk65-01 --ways 523816940; inspect grades and clearance"
+    set: {z: 135.860, seam_z_lock: true}
+  - id: build12-seam-z-w196779645-596415
+    target: {node: "Bw196779645:2268776060-2070722587:0e"}
+    reason: "BUILD-12 bialystok-knyszynska / dk65-01: intermediate level between 2022 and 2025 NMT profiles."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py bialystok-knyszynska:dk65-01 --ways 196779645; inspect grades and clearance"
+    set: {z: 140.110, seam_z_lock: true}

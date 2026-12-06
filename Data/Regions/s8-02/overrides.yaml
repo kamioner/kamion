@@ -97,3 +97,9 @@ overrides:
       fences with one texture. WORKING_VALUE strengths and shares (refs Data/raw/refs/posesje; no pixels used, no Google).
     confidence: medium
     verify: visual-qa High clear + overcast on the rural control cameras of the tile
+  - id: build12-seam-z-w183625711-596056
+    target: {node: "Bw183625711:1940286193-1937542633:0s"}
+    reason: "BUILD-12 s8-02 / s8-03: preserve the higher published deck; the lower half lies below raw NMT."
+    confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
+    verify: "seam_z.py s8-02:s8-03 --ways 183625711; inspect grades and clearance"
+    set: {z: 112.090, seam_z_lock: true}

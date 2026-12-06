@@ -1024,10 +1024,8 @@ def _rail_plan(w, region_id):
                    overrides=pipeline.load_overrides(region_id))
 
 
-def build(region_id: str, out_root: Path | None = None, verbose=True, route_graph: bool = True,
-          refresh_restrictions: bool = False):
-    t0 = time.time()
-    log = (lambda *a: print(f"[world {time.time() - t0:6.1f}s]", *a)) if verbose else (lambda *a: None)
+def build_road_geometry(region_id: str, log):
+    """Run both road passes and clip seam geometry before exporting generated files."""
     # pass 1: geometry with the raw NMT -> bridge decks -> remove deck-contaminated NMT under them
     w0 = pipeline.build(region_id, collision=False)     # ADR 0281 K1a: pass 1 never reads the collision layer
     deck_parts = [p for p in w0.buf.parts if p.layer == "bridge" and not p.src.endswith(":parapet")]
@@ -1084,7 +1082,16 @@ def build(region_id: str, out_root: Path | None = None, verbose=True, route_grap
             w.buf, (_bb["xmin"] - w.origin[0], _bb["ymin"] - w.origin[1],
                     _bb["xmax"] - w.origin[0], _bb["ymax"] - w.origin[1]), _pred)
         log("seam-end chains clipped to the tile box", w.stats["seam_clip_chains"])
+    return w, rail0, rail_attach, mk_report
 
+
+def build(region_id: str, out_root: Path | None = None, verbose=True, route_graph: bool = True,
+          refresh_restrictions: bool = False):
+    t0 = time.time()
+    log = (lambda *a: print(f"[world {time.time() - t0:6.1f}s]", *a)) if verbose else (lambda *a: None)
+    w, rail0, rail_attach, mk_report = build_road_geometry(region_id, log)
+    thick = S.BRIDGE_DECK_THICKNESS + S.BRIDGE_KERB_H
+    from streetscape import rail as RL
     # terrain conform (roads + paved areas) + streetscape (buildings, yards, furniture, vegetation)
     road_z, rmask = CF.rasterise([p for p in w.buf.parts if p.layer == "road"], w.hf)
     deck_parts = [p for p in w.buf.parts if p.layer == "bridge" and not p.src.endswith(":parapet")]

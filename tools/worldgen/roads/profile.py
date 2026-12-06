@@ -80,18 +80,36 @@ def node_heights(net, hf: Heightfield) -> dict:
     return zs
 
 
-def whittaker(y, w, lam, h):
+def _solve_profile(A, rhs, fixed):
+    if not fixed:
+        return spsolve(A.tocsc(), rhs)
+    pinned = np.array(list(fixed))
+    values = np.array(list(fixed.values()))
+    free = np.ones(len(rhs), dtype=bool)
+    free[pinned] = False
+    z = np.empty(len(rhs))
+    z[pinned] = values
+    if free.any():
+        A = A.tocsr()
+        z[free] = spsolve(A[free][:, free].tocsc(), rhs[free] - A[free][:, pinned] @ values)
+    return z
+
+
+def whittaker(y, w, lam, h, fixed=None):
     """lam: scalar or one value per second-difference row (len(y) - 2): locally stiffer where it is larger."""
     n = len(y)
     if n < 4:
-        return np.where(w > 0, y, np.nanmean(y))
+        z = np.where(w > 0, y, np.nanmean(y))
+        for i, value in (fixed or {}).items():
+            z[i] = value
+        return z
     D = sp.diags([1.0, -2.0, 1.0], [0, 1, 2], shape=(n - 2, n)) / (h * h)
     L = sp.diags(np.broadcast_to(np.asarray(lam, float), (n - 2,)))
     A = sp.diags(w) + D.T @ L @ D
-    return spsolve(A.tocsc(), w * np.nan_to_num(y))
+    return _solve_profile(A, w * np.nan_to_num(y), fixed)
 
 
-def bounded_curvature_fit(y, w, kmax, h, lam, z0, lower=None, iters=150):
+def bounded_curvature_fit(y, w, kmax, h, lam, z0, lower=None, iters=150, fixed=None):
     """Whittaker smoother whose λ is raised row by row (x 2.5, rows breaking the bound and their 1 m neighbourhood)
     until |k| <= kmax (k = second difference / h^2), with z >= lower (nan = no bound) enforced by pinning the stations
     that fall below it. Stiffening only where the radius is broken keeps the rest of the chain on its data.
@@ -101,6 +119,9 @@ def bounded_curvature_fit(y, w, kmax, h, lam, z0, lower=None, iters=150):
     yy = w * np.nan_to_num(y)
     lo = np.full(n, np.nan) if lower is None else lower
     has_lo = ~np.isnan(lo)
+    incompatible = any(has_lo[i] and z0[i] < lo[i] - 0.01 for i in (fixed or {}))
+    for i in fixed or {}:
+        has_lo[i] = False
     lamv = np.full(n - 2, float(lam))
     pin_lo = np.zeros(n, bool)
     z = z0
@@ -122,11 +143,11 @@ def bounded_curvature_fit(y, w, kmax, h, lam, z0, lower=None, iters=150):
         pin_lo |= new_lo
         wl = np.where(pin_lo, 1e6, 0.0)
         A = sp.diags(w + wl) + D.T @ sp.diags(lamv) @ D
-        z = spsolve(A.tocsc(), yy + wl * np.nan_to_num(lo))
-    return z, ok
+        z = _solve_profile(A, yy + wl * np.nan_to_num(lo), fixed)
+    return z, ok and not incompatible
 
 
-def chain_profile(c, hf: Heightfield, z_a, z_b, rmin: float, el=None, req=None, adj=None):
+def chain_profile(c, hf: Heightfield, z_a, z_b, rmin: float, el=None, req=None, adj=None, fixed=None):
     """el: elevated stations (zero data weight); req: {station: required deck height} (hard constraints);
     adj: {station: centreline height that puts this edge on the surface of an adjacent road} (adjacent_targets)."""
     s = c.line.s
@@ -171,12 +192,12 @@ def chain_profile(c, hf: Heightfield, z_a, z_b, rmin: float, el=None, req=None, 
             break
         lam *= 2.5
         z = whittaker(y, wd, lam, DENSE)
-    z = whittaker(y, w, lam, DENSE)
+    z = whittaker(y, w, lam, DENSE, fixed)
     k = np.abs(np.diff(z, 2)) / DENSE ** 2 if n >= 3 else np.zeros(1)
     below = np.nan_to_num(lower, nan=-np.inf) - z
     converged = True
     if n >= 4 and (k.max() > kmax or below.max() > 1e-3):
-        z, converged = bounded_curvature_fit(y, w, kmax, DENSE, lam, z, lower)
+        z, converged = bounded_curvature_fit(y, w, kmax, DENSE, lam, z, lower, fixed=fixed)
     data = w > 0.5
     data[[0, -1]] = False
     rms = float(np.sqrt(np.mean((z[data] - y[data]) ** 2))) if data.any() else 0.0
@@ -397,6 +418,14 @@ def shifted_end_heights(net, ground: dict) -> dict:
 
 def build_profiles(net, hf: Heightfield, ties=None) -> dict:
     zn = node_heights(net, hf)
+    seam_z = {node: float(nd["override"]["z"]) for node, nd in net.nodes.items()
+              if nd.get("boundary") and nd.get("override", {}).get("seam_z_lock") and "z" in nd["override"]}
+
+    def fit(c, hf, za, zb, rmin, el, req=None, adj=None):
+        fixed = {i: seam_z[node] for i, node in ((0, c.node_a), (len(c.line.s) - 1, c.node_b))
+                 if node in seam_z}
+        return chain_profile(c, hf, fixed.get(0, za), fixed.get(len(c.line.s) - 1, zb), rmin, el, req, adj, fixed)
+
     stats = {}
     el_of = {c.id: elevated(net, c) for c in net.chains}
     rmin_of = {c.id: min(S.VCURVE_MIN_R[net.sec_list[i].cls] for i in np.unique(c.sec_idx)) for c in net.chains}
@@ -405,24 +434,28 @@ def build_profiles(net, hf: Heightfield, ties=None) -> dict:
     for c in net.chains:
         if el_of[c.id].any():
             continue
-        c.z, stats[c.id] = chain_profile(c, hf, zn.get(c.node_a), zn.get(c.node_b), rmin_of[c.id], el_of[c.id])
+        c.z, stats[c.id] = fit(c, hf, zn.get(c.node_a), zn.get(c.node_b), rmin_of[c.id], el_of[c.id])
         ground[c.id] = c.z
     # 1c) chain ends moved off their node by network.align_forks / abreast_forks (ADR 0074 / 0076) start on the
     #     surface of the carriageway they leave, not at the node height: the Andersa -> Rondo Putry link starts
     #     3.25 m right of and 2.4 m before the node, where the 3-lane approach (grade + 2 % crossfall) is 0.11 m
     #     below the node height -> a 0.2 m ramp over 3 m under the right wheels (route_start s = 1408 m)
+    by_id = {c.id: c for c in net.chains}
     zend = shifted_end_heights(net, ground)
+    for cid, e in list(zend):
+        c = by_id[cid]
+        if (c.node_a if e == 0 else c.node_b) in seam_z:
+            del zend[cid, e]
     for c in net.chains:
         if (c.id, 0) in zend or (c.id, -1) in zend:
-            c.z, stats[c.id] = chain_profile(c, hf, zend.get((c.id, 0), zn.get(c.node_a)),
-                                             zend.get((c.id, -1), zn.get(c.node_b)), rmin_of[c.id], el_of[c.id])
+            c.z, stats[c.id] = fit(c, hf, zend.get((c.id, 0), zn.get(c.node_a)),
+                                  zend.get((c.id, -1), zn.get(c.node_b)), rmin_of[c.id], el_of[c.id])
             stats[c.id]["shifted_end_dz"] = {("a" if e == 0 else "b"): round(v - zn[n_], 3)
                                              for e, n_ in ((0, c.node_a), (-1, c.node_b))
                                              for v in [zend.get((c.id, e))] if v is not None}
             ground[c.id] = c.z
     # 1b) a ground chain laid abreast of another ground road (network.abreast_forks, ADR 0076) takes that road's
     #     surface height at the shared edge, like an elevated ramp does in step 3
-    by_id = {c.id: c for c in net.chains}
     for c in net.chains:
         nb = by_id.get(c.meta.get("abreast_of"))
         if c.id not in ground or nb is None or nb.id not in ground:
@@ -430,9 +463,8 @@ def build_profiles(net, hf: Heightfield, ties=None) -> dict:
         nb.e = crossfall(nb)
         adj = adjacent_targets(c, [nb], el_of[c.id])
         if adj:
-            c.z, stats[c.id] = chain_profile(c, hf, zend.get((c.id, 0), zn.get(c.node_a)),
-                                             zend.get((c.id, -1), zn.get(c.node_b)), rmin_of[c.id], el_of[c.id],
-                                             adj=adj)
+            c.z, stats[c.id] = fit(c, hf, zend.get((c.id, 0), zn.get(c.node_a)),
+                                  zend.get((c.id, -1), zn.get(c.node_b)), rmin_of[c.id], el_of[c.id], adj=adj)
             stats[c.id]["adjacent_edge"] = {"stations": len(adj)}
             ground[c.id] = c.z
     # 1d) ADR 0293 (B): a one-way carriageway beside the through carriageway of a motorway / expressway, same direction,
@@ -462,7 +494,7 @@ def build_profiles(net, hf: Heightfield, ties=None) -> dict:
             if not adj:
                 continue
             for e, nd in ((0, c.node_a), (len(c.line.s) - 1, c.node_b)):
-                if nd in main_nodes or (c.id, 0 if e == 0 else -1) in zend:
+                if nd in main_nodes or nd in seam_z or (c.id, 0 if e == 0 else -1) in zend:
                     continue
                 k = min(adj, key=lambda i: abs(i - e))
                 if abs(k - e) * DENSE <= 3.0:
@@ -482,9 +514,8 @@ def build_profiles(net, hf: Heightfield, ties=None) -> dict:
                 continue
             if c.id not in adj_x and c.node_a not in moved and c.node_b not in moved:
                 continue
-            c.z, stats[c.id] = chain_profile(c, hf, zend.get((c.id, 0), zn.get(c.node_a)),
-                                             zend.get((c.id, -1), zn.get(c.node_b)), rmin_of[c.id], el_of[c.id],
-                                             adj=adj_x.get(c.id))
+            c.z, stats[c.id] = fit(c, hf, zend.get((c.id, 0), zn.get(c.node_a)),
+                                  zend.get((c.id, -1), zn.get(c.node_b)), rmin_of[c.id], el_of[c.id], adj=adj_x.get(c.id))
             if c.id in adj_x:
                 stats[c.id]["express_parallel_tie"] = {"stations": len(adj_x[c.id]),
                                                        "nodes_moved": sum(nd in moved for nd in (c.node_a, c.node_b))}
@@ -515,7 +546,7 @@ def build_profiles(net, hf: Heightfield, ties=None) -> dict:
         if tied:
             for i, zt in adjacent_targets(c, tied, c.bridge, min_dot=ABREAST_TIE_DOT).items():
                 adj_of[c.id].setdefault(i, zt)
-        c.z, stats[c.id] = chain_profile(c, hf, za, zb, rmin_of[c.id], el, req.get(c.id), adj_of[c.id])
+        c.z, stats[c.id] = fit(c, hf, za, zb, rmin_of[c.id], el, req.get(c.id), adj_of[c.id])
         for node, zz in ((c.node_a, c.z[0]), (c.node_b, c.z[-1])):
             if zn.get(node) is None:
                 pending.setdefault(node, []).append(float(zz))
@@ -524,8 +555,8 @@ def build_profiles(net, hf: Heightfield, ties=None) -> dict:
             zn[node] = float(np.mean(vals))
         for c in net.chains:
             if c.node_a in pending or c.node_b in pending:
-                c.z, stats[c.id] = chain_profile(c, hf, zn[c.node_a], zn[c.node_b], rmin_of[c.id], el_of[c.id],
-                                                 req.get(c.id), adj_of.get(c.id))
+                c.z, stats[c.id] = fit(c, hf, zn[c.node_a], zn[c.node_b], rmin_of[c.id], el_of[c.id],
+                                      req.get(c.id), adj_of.get(c.id))
     for cid, a in adj_of.items():
         if a:
             stats[cid]["adjacent_edge"] = {"stations": len(a)}
@@ -550,8 +581,8 @@ def build_profiles(net, hf: Heightfield, ties=None) -> dict:
             if 0.0 < s_o < g.length and int(i) not in adj:
                 adj[int(i)] = float(np.interp(s_o, g.line.s, g.z))
                 n_t += 1
-        c.z, stats[c.id] = chain_profile(c, hf, zn.get(c.node_a), zn.get(c.node_b), rmin_of[c.id], el_of[c.id],
-                                         req.get(c.id), adj)
+        c.z, stats[c.id] = fit(c, hf, zn.get(c.node_a), zn.get(c.node_b), rmin_of[c.id], el_of[c.id],
+                              req.get(c.id), adj)
         stats[c.id]["profile_tie"] = tie.get("id")
         ii = np.array(sorted(k for k in adj if sa <= c.line.s[k] <= sb))
         res = np.array([c.z[k] - adj[k] for k in ii]) if len(ii) else np.zeros(1)
