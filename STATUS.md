@@ -3507,3 +3507,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. B-538: pięć wywołań pada przy imporcie modułu KRTG, rejestracja diagnostyczna przywraca 5/5. B-539: preflight przepuszcza w obu tierach indeksy siatki 1 i −1 przy jednej siatce. B-540: sześć przebiegów wrappera VQA potwierdza brak kontroli wymiarów.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r73-s25/register-graph.py -m pytest -q -p no:cacheprovider tests/dist/test_export_odbl_derivative.py tests/dist/test_package_windows.py tests/dist/test_build12_reimport_b317.py tests/dist/test_build12_scope_schema.py tests/dist/test_build12_region_scenes.py`.
+
+- Krok 3. Zakończono rundę 73: trzy propozycje B-538–B-540 w trzech plikach. GIS 77/77, VQA na atrapach 39/39, dystrybucja 457/457 po rejestracji diagnostycznej. Bazowa kolekcja dystrybucji przerwana przez B-538. Obejrzano sześć PNG i sprawdzono 70 kopii dowodów oraz 35 odsyłaczy raportu.
+- Następny krok lidera po poprawce B-538: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/build12-scope.py --stage 2 --mode scope` (oczekiwane 81 regionów, etap 1 ma 68). WYNIKI.md w głównym `artifacts/codex-backlog-r73-s25/`.
