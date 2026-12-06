@@ -3561,3 +3561,12 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok dla dowodu przed/po: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b545-s25/porownaj.py`.
 - Krok 3. Porównano 6 wariantów CSV na prostym odcinku i 6 na okręgu przed i po. Obejrzano 2 PNG telemetrii oraz 2 plansze archiwalne DrivingLab High clear/overcast. Testy końcowe: 128/128. WYNIKI.md i dowody skopiowane do artifacts/codex-b545-s25 w repo głównym. Świeży odbiór Unity i playera #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 444162e71..codex-b545-s25 -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py` i odbiór integracyjny według WYNIKI.md.
+
+## codex-b547-s25
+- Krok 1. HANDOVER, ADR 0291, raporty i kod potwierdzają otwartą lukę. W rundzie 77 kopia D3D12 High60 r2 w miejscu r1 zmienia pokrycie z 1/2 na 2/2 i kod z 2 na 0.
+- Następny krok: `Get-Content scripts/d3d-summary.py` i dodać deduplikację pełnego raportu w trybie `--expect` z zachowaniem kontroli metadanych każdej ścieżki.
+- Krok 2. Tryb `--expect` liczy pełny identyczny JSON raz w pokryciu A/B i FPS. Raport wypisuje wszystkie katalogi w grupie, a każdy nadal przechodzi kontrolę skrótów. Dopisano kontrakt do ADR 0291. Testy D3D: 67/67.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Sonda ADR 0291: podstawiona kopia D3D12 High60 zmienia wynik 2/2 i kod 0 na 1/2 i kod 2. Pełny zestaw oraz pełny z kopią zachowują 2/2 i kod 0; pełny wykazuje oryginalny FAIL (p99 26,08 ms i 4 klatki >100 ms). GIS 77/77, perf 111/111, audio 286/286, D3D 67/67.
+- Obejrzano PNG wyników i cztery archiwalne kadry High clear/overcast. Raport i dowody skopiowano do centralnego artifacts/codex-b547-s25 i sprawdzono SHA-256. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=2 --expect 1000=2` i próba podmiany na roboczej kopii dowodów.

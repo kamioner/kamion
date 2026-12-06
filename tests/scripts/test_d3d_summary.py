@@ -61,7 +61,8 @@ def test_explicit_repetition_plan(tmp_path, monkeypatch, capsys, scenario, expec
                         if scenario == "missing_run":
                             continue
                         verdict = "FAIL"
-                write_report(tmp_path, run, api, 17.50, verdict, build_label="abc", target_fps=fps)
+                write_report(tmp_path, run, api, 17.50, verdict, frames=100 + rep,
+                             build_label="abc", target_fps=fps)
                 write_meta(tmp_path, run, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=2", "--expect", "1000=2")
@@ -75,6 +76,64 @@ def test_explicit_repetition_plan(tmp_path, monkeypatch, capsys, scenario, expec
     if scenario == "invalid_and_broken":
         assert "| Direct3D12-60-r1 | Direct3D12 | INVALID |" in output
         assert "| Direct3D12-60-r2 | - | BŁĄD:" in output
+
+
+@pytest.mark.parametrize(("scenario", "coverage", "expected_code"), [
+    ("replacement", "Direct3D11=2/2, Direct3D12=1/2", 2),
+    ("extra", "Direct3D11=2/2, Direct3D12=2/2", 0),
+    ("conflicting_meta", "Direct3D11=2/2, Direct3D12=2/2", 2),
+    ("missing_meta", "Direct3D11=2/2, Direct3D12=2/2", 0),
+    ("no_plan", "Direct3D11=2, Direct3D12=3", 0),
+])
+def test_duplicate_report_preserves_rows_and_metadata_checks(
+    tmp_path, monkeypatch, capsys, scenario, coverage, expected_code,
+):
+    meta = {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA}
+    for api in ("Direct3D11", "Direct3D12"):
+        write_report(tmp_path, f"{api}-r2", api, 16.67, build_label="abc")
+        write_meta(tmp_path, f"{api}-r2", meta)
+        if api == "Direct3D12" and scenario == "replacement":
+            continue
+        write_report(tmp_path, f"{api}-r1", api, 26.08, "FAIL", build_label="abc")
+        write_meta(tmp_path, f"{api}-r1", meta)
+
+    original = tmp_path / "Direct3D12-r2" / "pc-report.json"
+    payload = original.read_text(encoding="utf-8")
+    copies = {"renamed-copy": payload}
+    if scenario == "extra":
+        # Druga kopia ma inne formatowanie oraz kolejność kluczy.
+        copies["another-copy"] = json.dumps(json.loads(payload), indent=2, sort_keys=True)
+    for name, copy_payload in copies.items():
+        duplicate = tmp_path / name / original.name
+        duplicate.parent.mkdir()
+        duplicate.write_text(copy_payload, encoding="utf-8")
+        if scenario != "missing_meta":
+            copy_meta = {**meta, "exeSha256": OTHER_EXE_SHA} if scenario == "conflicting_meta" else meta
+            write_meta(tmp_path, name, copy_meta)
+
+    args = () if scenario == "no_plan" else ("--expect", "60=2")
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *args)
+
+    assert code == expected_code
+    assert f"Pokrycie trybu 60 FPS: {coverage}." in output
+    assert "| Direct3D12-r2 | Direct3D12 | PASS |" in output
+    assert "| renamed-copy | Direct3D12 | PASS |" in output
+    assert ("| Direct3D12-r1 | Direct3D12 | FAIL |" in output) == (scenario != "replacement")
+    warning = "identyczne raporty pc-report.json liczone raz w pokryciu A/B: "
+    if scenario == "no_plan":
+        assert warning not in output
+    else:
+        group = next(line.split(warning)[1] for line in output.splitlines() if warning in line)
+        assert set(group.split(", ")) == {"Direct3D12-r2", *copies}
+        for name in copies:
+            assert f"| {name} | Direct3D12 | PASS |" in output
+    if scenario == "conflicting_meta":
+        assert "Zgodność EXE A/B: NIEZGODNE." in output
+        assert f"- {OTHER_EXE_SHA}: renamed-copy" in output
+    elif scenario == "missing_meta":
+        assert "Zgodność EXE A/B: UNVERIFIED. Ważne pomiary bez poprawnego skrótu: 1." in output
+    else:
+        assert "Zgodność EXE A/B: ZGODNE." in output
 
 
 @pytest.mark.parametrize("plan", [("60",), ("0=2",), ("60=0",), ("60=1", "60=2")])

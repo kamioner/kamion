@@ -139,3 +139,10 @@ Każda opcja określa minimalną liczbę ważnych pomiarów na każde API dla po
 `display.targetFrameRate`. Podsumowanie pokazuje licznik wykonanych i oczekiwanych prób dla obu API,
 także gdy żaden raport dla zadeklarowanego celu nie dotarł. Niedobór daje kod 2.
 Dla dodatkowego znanego trybu wystarczy po jednej ważnej próbie na API.
+
+Od B-547 w trybie `--expect` liczniki pokrycia uwzględniają identyczną treść `pc-report.json`
+tylko raz, także po zmianie nazwy katalogu, kolejności kluczy lub białych znaków JSON.
+Komunikat wymienia wszystkie katalogi w każdej grupie kopii. Tabela pokazuje wszystkie
+raporty, a kontrola skrótów danych i EXE obejmuje metadane z każdego ważnego katalogu,
+również z kopii. Przy komplecie odrębnych prób i zgodnych metadanych dodatkowa kopia
+daje ostrzeżenie i zachowuje kod 0.
