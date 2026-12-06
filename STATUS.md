@@ -3909,3 +3909,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b606-s25
 - Krok 1. Sprawdzono HANDOVER, raporty i historię skryptu. B-606 jest otwarte. Odtworzono bazę na pięciu trójkach rundy 107. Dla trzech równych kadrów i solid=off audyt zwraca 0 px, 0 przerw oraz kod 0.
 - Następny krok: `git diff -- scripts/wire_gaps.py tests/scripts/test_wire_gaps.py` po wdrożeniu statusu próbki i trybu --require-wire.
+- Krok 2. Audyt zapisuje status próbki, metryki null dla 0 px i osobny mianownik jasnego tła. Dodano --require-wire i próby regresyjne.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

@@ -10,11 +10,16 @@ Reports gaps per 100 px of wire, coverage and contrast (levels darker than the f
 (gaps_alpha) uses D = drawn darkening >= 10 % of the solid wire's darkening, i.e. the line is drawn with >= 10 % of
 full opacity: it separates rendering breaks from a continuous wire that is merely < 3 levels over a dark background;
 gaps_bright_bg counts gaps only where the background is sky / light (>= 100 levels).
+The sample_status is measured or no_wire_sample. A zero wire_px means the continuity,
+coverage and contrast metrics are null. A zero bright_bg_wire_px means gaps_bright_bg is null.
 With explicit camera IDs, only those cameras are checked. Otherwise, cameras are discovered in all three directories.
 Each camera needs all three PNGs with matching pixel dimensions. Incomplete or mismatched cameras are reported to
 stderr and skipped. The command exits with status 1 if any camera fails validation or no cameras are discovered.
-Usage: uv run --project tools/worldgen --with scipy python scripts/wire_gaps.py <dir_on> <dir_off> <dir_solid> [cam ...]
+--require-wire also returns status 1 if any checked camera has no measurable wire sample.
+Complete triples are reported even when their sample is empty.
+Usage: uv run --project tools/worldgen --with scipy python scripts/wire_gaps.py [--require-wire] <dir_on> <dir_off> <dir_solid> [cam ...]
 """
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -42,12 +47,25 @@ def measure(on, off, solid):
             sizes = ", ".join(f"{role}={frame.width}x{frame.height}" for role, frame in frames.items())
             raise FrameSizeMismatch(f"frame dimensions differ: {sizes}")
         lo, lf, ls = map(lum, frames.values())
-    E = (lf - ls) > np.maximum(12.0, 0.2 * lf)
-    r = _gaps(E, (lf - lo) >= DRAWN_MIN, lf - lo)
-    r["gaps_alpha"] = _gaps(E, (lf - lo) >= 0.1 * (lf - ls), lf - lo)["gaps_gt2px"]
+    solid_darkening = lf - ls
+    darkening = lf - lo
+    expected = solid_darkening > np.maximum(12.0, 0.2 * lf)
+    drawn = darkening >= DRAWN_MIN
+    result = _gaps(expected, drawn, darkening)
+    result["sample_status"] = "no_wire_sample"
+    result["gaps_alpha"] = None
+    result["bright_bg_wire_px"] = 0
+    result["gaps_bright_bg"] = None
+    if result["wire_px"] == 0:
+        return result
+
+    result["sample_status"] = "measured"
+    result["gaps_alpha"] = _gaps(expected, darkening >= 0.1 * solid_darkening, darkening)["gaps_gt2px"]
     # against sky / light background only (off >= 100 levels): where a dark conductor must read as a line
-    r["gaps_bright_bg"] = _gaps(E & (lf >= 100), (lf - lo) >= DRAWN_MIN, lf - lo)["gaps_gt2px"]
-    return r
+    bright = _gaps(expected & (lf >= 100), drawn, darkening)
+    result["bright_bg_wire_px"] = bright["wire_px"]
+    result["gaps_bright_bg"] = bright["gaps_gt2px"]
+    return result
 
 
 def _gaps(E, D, dark):
@@ -77,16 +95,26 @@ def _gaps(E, D, dark):
             gaps += 1
         total_len += int(present.sum())
         contrast += list(dark[bounds][ys, xs])
-    c = np.asarray(contrast) if contrast else np.zeros(1)
-    return {"wire_px": total_len, "gaps_gt2px": gaps, "gaps_per_100px": round(100.0 * gaps / max(total_len, 1), 3),
+    if total_len == 0:
+        return {"wire_px": 0, "gaps_gt2px": None, "gaps_per_100px": None,
+                "coverage_pct": None, "contrast_p50": None, "contrast_p10": None}
+    c = np.asarray(contrast)
+    return {"wire_px": total_len, "gaps_gt2px": gaps, "gaps_per_100px": round(100.0 * gaps / total_len, 3),
             "coverage_pct": round(100.0 * float((c >= DRAWN_MIN).mean()), 1),
             "contrast_p50": round(float(np.median(c)), 1), "contrast_p10": round(float(np.percentile(c, 10)), 1)}
 
 
 def main():
-    d_on, d_off, d_solid = (Path(x) for x in sys.argv[1:4])
-    directories = {"on": d_on, "off": d_off, "solid": d_solid}
-    cams = sys.argv[4:] or sorted({
+    parser = argparse.ArgumentParser(description="Measure wire continuity in on/off/solid renders.")
+    parser.add_argument("--require-wire", action="store_true", help="fail if any checked camera has no measurable wire sample")
+    parser.add_argument("dir_on", type=Path)
+    parser.add_argument("dir_off", type=Path)
+    parser.add_argument("dir_solid", type=Path)
+    parser.add_argument("cameras", nargs="*", metavar="cam", help="camera IDs (default: discover in all three directories)")
+    args = parser.parse_intermixed_args()
+
+    directories = {"on": args.dir_on, "off": args.dir_off, "solid": args.dir_solid}
+    cams = args.cameras or sorted({
         path.stem for directory in directories.values() for path in directory.glob("*.png") if path.is_file()
     })
     if not cams:
@@ -109,6 +137,9 @@ def main():
             status = 1
             continue
         print(cam, json.dumps(result))
+        if args.require_wire and result["wire_px"] == 0:
+            print(f"{cam}: no measurable wire sample (wire_px=0)", file=sys.stderr)
+            status = 1
     return status
 
 
