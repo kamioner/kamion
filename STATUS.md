@@ -3628,3 +3628,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r83-s25
 - Krok 1. Przeczytano reguły projektu, standard grafiki, plan #12 i raport rundy 82. Baza audytu `e08934d4c`.
 - Następny krok: `rg -n '^def |^class ' scripts/package-windows.py scripts/stream-report.py scripts/gate12_telemetry.py` i porównanie kandydatów z archiwum.
+- Krok 2. Przeszukano 903 raporty centralne, w tym 73/73 rund 10–82. Wybrano do sondy brak zarządzanej biblioteki gry. B-501 obejmuje bibliotekę runtime Mono. Dla krańców śladu pamięci ADR 0273 już wymaga ręcznej kontroli w odbiorze B-546.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r83-s25/proba.py`.
