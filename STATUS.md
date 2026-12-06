@@ -3769,3 +3769,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r97-s25
 - Krok 1. Przeczytano zasady, aktualizacje HANDOVER, backlog i wzorzec rundy 96. Wytypowano pomiar asfaltu oraz audyt cieni poza ścieżką budowy #12.
 - Następny krok: uruchomić `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r97-s25/proba.py artifacts/codex-backlog-r97-s25/sonda`.
+- Krok 2. Sonda potwierdziła dwa wyniki z kodem 0: asfalt 2→1 próbek i RGB 110→80 oraz audyt cieni 2→0 prototypów. Przeszukano 946 raportów, w tym 87/87 rund 10–96. Obejrzano planszę sondy i cztery archiwalne ujęcia High.
+- Następny krok: `Get-Content artifacts/codex-backlog-r97-s25/pytest.log`, zapisać WYNIKI.md i zweryfikować kopię centralną.
