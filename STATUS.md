@@ -3688,3 +3688,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','artifacts/codex-b567-s25/proba.py','przed')`.
 - Krok 2. Próba bazowa PCM16 48 kHz. Mono, jawny downmiks i brak referencji dają 0 oraz 3/3 plików. Oba warianty stereo dają 1 oraz 1/3 plików.
 - Następny krok `git diff -- tools/audio/idle_mix_report.py tools/audio/tests/test_idle_mix_report.py` po podłączeniu odczytu mono i dodaniu regresji.
+- Krok 3. Raport używa odczytu mono z idle_diag. Regresja porównuje widma i wyniki modulacji obu okien z downmiksem PCM16.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','artifacts/codex-b567-s25/proba.py','po')`, następnie testy audio, GIS i perf.

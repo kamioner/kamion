@@ -16,6 +16,7 @@ import numpy as np
 import soundfile as sf
 from scipy import signal
 
+import idle_diag
 import idle_render as ir
 
 GROUPS = {
@@ -98,7 +99,7 @@ def main():
             f, p = signal.welch(y[msk], fs, nperseg=8192)
             ax.semilogx(f, 10 * np.log10(p + 1e-20), lw=0.9, label=g)
     if a.owner:
-        x, ofs = sf.read(a.owner)
+        x, ofs = idle_diag.load(a.owner)
         for ax, (t0, t1) in ((axs[0], (11, 14.5)), (axs[1], (17, 25))):
             f, p = signal.welch(x[int(t0 * ofs):int(t1 * ofs)], ofs, nperseg=8192)
             d = 10 * np.log10(p + 1e-20)
