@@ -1,3 +1,4 @@
+import json
 import os
 import shutil
 import subprocess
@@ -221,3 +222,85 @@ def test_cleanup_preserves_images_linked_from_retained_markdown(tmp_path, extens
     assert "other: 3 files" in cleanup()
     assert [sha256(path.read_bytes()).hexdigest() for path in protected] == hashes
     assert all(not path.exists() for path in unlinked)
+
+
+def test_cleanup_preserves_latest_map_audit_images_for_both_weathers(tmp_path, apk_cleanup):
+    _, cleanup = apk_cleanup
+    old = time.time() - 4 * 86400
+
+    def artifact(path, content=b"fixture"):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+        os.utime(path, (old, old))
+        return path
+
+    protected = []
+    removable = []
+    for weather in ("High-clear", "High-overcast"):
+        output = tmp_path / "artifacts" / "map-audit" / weather
+        run = "runs/123abc"
+        manifest = {
+            "render_dir": str(tmp_path / "frames" / weather),
+            "prefix": "au_",
+            "run": run,
+            "sheets": [f"{run}/sheets/sheet_au_1__au_2.jpg"],
+            "thumbnails": [f"{run}/renders_960/au_{i}.jpg" for i in (1, 2)],
+        }
+        protected.extend(artifact(output / name) for name in manifest["sheets"] + manifest["thumbnails"])
+        data = json.dumps(manifest).encode("utf-8")
+        protected.append(artifact(output / "latest.json", data))
+        protected.append(artifact(output / run / "manifest.json", data))
+        removable.append(artifact(output / "unrelated.jpg"))
+
+    output = tmp_path / "artifacts" / "map-audit"
+    historical_image = "runs/previous/sheets/old.jpg"
+    removable.append(artifact(output / historical_image))
+    protected.append(artifact(output / "runs/previous/manifest.json",
+                              json.dumps({"sheets": [historical_image]}).encode("utf-8")))
+    before = {path: path.read_bytes() for path in protected + removable}
+    plan = cleanup("--days", "3", "--dry-run")
+    assert "other: 3 files" in plan
+    assert all(path.read_bytes() == data for path, data in before.items())
+    assert cleanup("--days", "3") == plan.replace(" DRY RUN", " deleted")
+    assert all(path.read_bytes() == before[path] for path in protected)
+    assert all(not path.exists() for path in removable)
+
+
+@pytest.mark.parametrize("registry", [None, b"{", b"\xff", b"[]", b'{"sheets": 1, "thumbnails": "old.jpg"}'])
+def test_cleanup_handles_missing_or_invalid_latest_registry(apk_cleanup, registry):
+    apk_dir, cleanup = apk_cleanup
+    image = apk_dir.parent / "old.jpg"
+    image.touch()
+    old = time.time() - 4 * 86400
+    os.utime(image, (old, old))
+    latest = image.with_name("latest.json")
+    if registry is not None:
+        latest.write_bytes(registry)
+
+    assert "other: 1 files" in cleanup()
+    assert not image.exists()
+    if registry is not None:
+        assert latest.read_bytes() == registry
+
+
+def test_cleanup_filters_invalid_latest_image_paths(tmp_path, apk_cleanup):
+    apk_dir, cleanup = apk_cleanup
+    output = apk_dir.parent / "map-audit"
+    output.mkdir()
+    outside = tmp_path / "outside.jpg"
+    kept = output / "ujęcie #100%.jpg"
+    unrelated = output / "unrelated.jpg"
+    binary = output / "binary.bin"
+    paths = [outside, kept, unrelated, binary]
+    old = time.time() - 4 * 86400
+    for path in paths:
+        path.write_bytes(b"fixture")
+        os.utime(path, (old, old))
+    (output / "latest.json").write_text(json.dumps({
+        "sheets": [kept.name, None, 1, "", "bad\x00.jpg", binary.name],
+        "thumbnails": ["../../outside.jpg", str(unrelated), outside.as_uri()],
+    }), encoding="utf-8")
+
+    assert "other: 2 files" in cleanup()
+    assert outside.read_bytes() == kept.read_bytes() == b"fixture"
+    assert not unrelated.exists() and not binary.exists()

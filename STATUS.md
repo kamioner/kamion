@@ -3574,3 +3574,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b550-s25
 - Krok 1. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-550. Runda 78 wykazała, że plan usuwa 3/3 aktualne obrazy i 1 niepowiązany JPEG przy progu 3 dni.
 - Następny krok po dodaniu regresji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py -k latest`.
+
+- Krok 2. Próby na bazie dały 2 FAIL i 5 PASS. Plan zgłasza 9 zamiast 3 JPEG dla dwóch pogód i traci poprawny obraz z mieszanego rejestru.
+- Następny krok po wdrożeniu ochrony: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py tests/scripts/test_map_audit_sheets.py`.
