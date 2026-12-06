@@ -3826,3 +3826,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 3. Sprawdzono deduplikację w 958 raportach, obu backlogach, HANDOVER i historii plików. Cztery moduły budżetowe 77/77, zestawy PC/sterowanie 382/382.
 - Następny krok: `Get-Content artifacts/codex-backlog-r101-s25/WYNIKI.md`
+- Krok 4. Opublikowano propozycje B-594 i B-595 w `WYNIKI.md`, wraz z kolejką, kryteriami odbioru i 44 plikami skopiowanymi do centralnego katalogu zadania. Uruchomienia Unity i generatorów oraz kafle do odświeżenia: 0.
+- Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r101-s25/WYNIKI.md' -Encoding utf8`
