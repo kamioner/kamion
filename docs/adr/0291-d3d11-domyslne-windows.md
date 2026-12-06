@@ -126,3 +126,9 @@ szesnastkowych). Różne skróty dają status `NIEZGODNE`, listę skrótów z pr
 Brak pliku lub pola w archiwalnym przebiegu daje `UNVERIFIED` i pozwala potwierdzić pokrycie API.
 Błąd odczytu, JSON-u lub wartości pola daje diagnostykę ze ścieżką i kod 2. Tabela i liczniki
 API oraz FPS nadal pokazują ważne pomiary.
+
+Od B-535 podsumowanie niezależnie porównuje `exeSha256` z tych samych metadanych.
+Pole przyjmuje 64 znaki szesnastkowe i jest porównywane bez rozróżniania wielkości liter.
+Rozbieżność wskazuje skróty i odpowiadające im przebiegi. Rozbieżność i wadliwa wartość
+dają kod 2, zachowując tabelę i liczniki. Gdy pole lub plik jest nieobecny, zgodność EXE ma
+status `UNVERIFIED`. Przy kompletnym pokryciu i zgodnych znanych metadanych kod pozostaje 0.

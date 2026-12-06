@@ -9,6 +9,8 @@ import pytest
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/d3d-summary.py"
 CONTENT_HASH = "445f22e7527a"
 OTHER_CONTENT_HASH = "dd0c952ff66d"
+EXE_SHA = "a1" * 32
+OTHER_EXE_SHA = "b2" * 32
 
 
 def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label=None, target_fps=60):
@@ -60,7 +62,7 @@ def test_complete_pair_keeps_metrics_verdicts_and_quit_log(tmp_path, monkeypatch
     write_report(tmp_path, "d3d12-label", "Direct3D 11.0 [level 11.1]", 16.67, build_label="0.1.0 (abc)")
     write_report(tmp_path, "d3d11-label", "Direct3D 12 [level 12.1]", 26.08, "FAIL", build_label="0.1.0 (abc)")
     for run in ("d3d12-label", "d3d11-label"):
-        write_meta(tmp_path, run, {"contentHash": CONTENT_HASH})
+        write_meta(tmp_path, run, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
     (tmp_path / "d3d-ab.log").write_text("d3d12-quit1 exit=0\n", encoding="utf-8-sig")
     code, output = run_summary(tmp_path, monkeypatch, capsys)
     assert code == 0
@@ -68,6 +70,7 @@ def test_complete_pair_keeps_metrics_verdicts_and_quit_log(tmp_path, monkeypatch
     assert "Pokrycie trybu 60 FPS: Direct3D11=1, Direct3D12=1. komplet." in output
     assert "Zgodność etykiet A/B: ZGODNE." in output
     assert f"Zgodność danych A/B: ZGODNE. contentHash: {CONTENT_HASH}." in output
+    assert f"Zgodność EXE A/B: ZGODNE. exeSha256: {EXE_SHA}." in output
     assert "Zestaw A/B kompletny." in output
     assert "| d3d12-label | Direct3D 11.0 [level 11.1] | PASS | 100 | - | - | 16.67 |" in output
     assert "| d3d11-label | Direct3D 12 [level 12.1] | FAIL | 100 | - | - | 26.08 |" in output
@@ -312,9 +315,10 @@ def test_bad_content_metadata_is_diagnosed_with_path_and_keeps_rows(
 
 def test_only_covered_reports_affect_content_identity(tmp_path, monkeypatch, capsys):
     write_pair(tmp_path)
-    write_meta(tmp_path, "d3d12", {"contentHash": CONTENT_HASH})
+    for run in ("d3d11", "d3d12"):
+        write_meta(tmp_path, run, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
     write_report(tmp_path, "invalid", "Direct3D11", 16.67, "INVALID")
-    write_meta(tmp_path, "invalid", {"contentHash": OTHER_CONTENT_HASH})
+    write_meta(tmp_path, "invalid", {"contentHash": OTHER_CONTENT_HASH, "exeSha256": OTHER_EXE_SHA})
     write_report(tmp_path, "vulkan", "Vulkan", 16.67)
     write_meta(tmp_path, "vulkan", b'{"contentHash":')
 
@@ -322,5 +326,48 @@ def test_only_covered_reports_affect_content_identity(tmp_path, monkeypatch, cap
 
     assert code == 0
     assert "Zgodność danych A/B: ZGODNE." in output
+    assert "Zgodność EXE A/B: ZGODNE." in output
     assert OTHER_CONTENT_HASH not in output
+    assert OTHER_EXE_SHA not in output
     assert "BŁĄD" not in output
+
+
+@pytest.mark.parametrize(("meta_12", "code", "exe_status"), [
+    ({}, 0, "UNVERIFIED"),
+    ({"exeSha256": EXE_SHA.upper()}, 0, "ZGODNE"),
+    ({"exeSha256": OTHER_EXE_SHA}, 2, "NIEZGODNE"),
+    ({"exeSha256": None}, 2, "UNVERIFIED"),
+    ({"exeSha256": 7}, 2, "UNVERIFIED"),
+    ({"exeSha256": "a" * 63}, 2, "UNVERIFIED"),
+    ({"exeSha256": "z" * 64}, 2, "UNVERIFIED"),
+    ({"exeSha256": EXE_SHA + " "}, 2, "UNVERIFIED"),
+])
+def test_exe_identity_is_checked_independently_of_content(
+    tmp_path, monkeypatch, capsys, meta_12, code, exe_status,
+):
+    write_pair(tmp_path)
+    write_meta(tmp_path, "d3d11", {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+    path_12 = write_meta(tmp_path, "d3d12", {"contentHash": CONTENT_HASH, **meta_12})
+
+    actual_code, output = run_summary(tmp_path, monkeypatch, capsys)
+
+    assert actual_code == code
+    assert "| d3d11 | Direct3D11 | PASS |" in output
+    assert "| d3d12 | Direct3D12 | PASS |" in output
+    assert "Pokrycie A/B: Direct3D11=1, Direct3D12=1" in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1, Direct3D12=1. komplet." in output
+    assert f"Zgodność danych A/B: ZGODNE. contentHash: {CONTENT_HASH}." in output
+    assert f"Zgodność EXE A/B: {exe_status}." in output
+    if exe_status == "NIEZGODNE":
+        assert f"{EXE_SHA}: d3d11" in output
+        assert f"{OTHER_EXE_SHA}: d3d12" in output
+    elif exe_status == "ZGODNE":
+        assert f"exeSha256: {EXE_SHA}." in output
+        assert "Zestaw A/B kompletny." in output
+    elif code == 0:
+        assert "Pokrycie obu API kompletne." in output
+    else:
+        assert f"BŁĄD: {path_12}" in output
+        assert "pole 'exeSha256'" in output
+    if exe_status != "ZGODNE":
+        assert "Zestaw A/B kompletny." not in output
