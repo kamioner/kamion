@@ -3513,3 +3513,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Testy dystrybucji i GIS 662/662, perf 111/111, audio 286/286. Zapisano logi i JUnit dla dystrybucji, GIS i perf.
 - Następny krok, odczyt dostępnych wejść etapu 2: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/build12-scope.py --stage 2 --mode reimport`.
+
+- Krok 5. Preflight etapu 2 zwrócił kod 0 dla 81/81 kafli. Obejrzano PNG przed/po i skopiowano zweryfikowane dowody do centralnego `artifacts/codex-b537-s25/`. Kafle do odświeżenia: 0. Odbiór Unity i High clear/overcast `UNVERIFIED`.
+- Następny krok lidera po publikacji #12 i przejęciu zmian, z zatwierdzonym `$stage`: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`.
