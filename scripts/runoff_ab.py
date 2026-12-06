@@ -3,7 +3,8 @@
 diff = luminance(off) - luminance(on) (> 0 where the streak layer darkens the wall). Per frame:
   px_ge3        pixels darkened by >= 3 levels (8-bit), i.e. visible streak area
   p99_dark      99th percentile of the darkening over those pixels (levels)
-  vert_ratio    |d/dx| energy / |d/dy| energy of the diff (> 1: vertical structures = streaks, not blotches)
+  vert_ratio    horizontal / vertical energy of the diff over all adjacent pairs within the frame
+                (vertical energy floored at 1e-6; > 1 indicates vertical structures)
   top_share     share of thresholded darkening in the upper half of each contiguous vertical run,
                 including the middle pixel of odd-length runs
 Usage: uv run --project tools/worldgen python scripts/runoff_ab.py <dir_on> <dir_off> [cam ...]
@@ -32,8 +33,8 @@ def measure(on, off):
         raise ValueError(f"image dimensions differ (on {on_w}x{on_h}, off {off_w}x{off_h})")
     d = off_lum - on_lum
     m = d >= 3
-    gx = np.abs(np.diff(d, axis=1))[:-1, :]
-    gy = np.abs(np.diff(d, axis=0))[:, :-1]
+    gx = np.abs(np.diff(d, axis=1))
+    gy = np.abs(np.diff(d, axis=0))
     vr = float(gx.sum() / max(gy.sum(), 1e-6))
     top, tot = 0.0, 0.0
     for x in np.nonzero(m.any(0))[0]:
