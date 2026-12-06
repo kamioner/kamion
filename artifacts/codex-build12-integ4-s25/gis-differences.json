@@ -1,0 +1,36 @@
+[
+  {
+    "change": "removed",
+    "tile": "dk8-s8-jeroniki",
+    "category": "road_grade_exceeded",
+    "e": 1024.0,
+    "n": 239.04,
+    "id": "c:w1178788226:10951775659-10951775657",
+    "detail": "max_grade 27.3 % > class limit 12.0 %",
+    "severity": "error",
+    "lat": 53.14601890832665,
+    "lon": 23.051382870800882,
+    "chunk": "7_3",
+    "on_route": false,
+    "dist_route_m": 417.7,
+    "max_grade": 0.273,
+    "grade_limit": 0.12
+  },
+  {
+    "change": "removed",
+    "tile": "bialystok-mickiewicza",
+    "category": "road_grade_exceeded",
+    "e": 880.51,
+    "n": -1019.62,
+    "id": "c:w1525885356:13907921967-13907921957",
+    "detail": "max_grade 13.4 % > class limit 12.0 %",
+    "severity": "error",
+    "lat": 53.111138099369185,
+    "lon": 23.199086903005835,
+    "chunk": "7_7",
+    "on_route": false,
+    "dist_route_m": 978.5,
+    "max_grade": 0.1339,
+    "grade_limit": 0.12
+  }
+]
