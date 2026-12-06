@@ -3696,3 +3696,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r90-s25
 - Krok 1. Baza `95b3e846a`, czysty worktree na gałęzi zadania. Przeczytano CLAUDE, AGENT-RULES, standard anti-slop, raport rundy 89 i wpisy HANDOVER o #12. Zakres audytu obejmuje narzędzia offline poza ścieżką budowy #12.
 - Następny krok `rg -n 'def |argparse|read_csv' tools/telemetry/plot.py tools/audio/gps/voice_qa.py scripts/road-sky-metrics.py` i deduplikacja względem wcześniejszych raportów.
+- Krok 2. Zebrano inwentarz 923 raportów i 80/80 rund 10–89. Przeczytano ADR 0195, 0196 i 0232 oraz sprawdzono historię skryptów. Sondy obejmą kolizję nazw plansz telemetrii i pomijanie krawędzi w metryce zacieków. Siatkę czasu audio pominięto, bo jest objęta B-329.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r90-s25/proba.py` i uruchomienie czterech bramek GIS.
