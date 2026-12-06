@@ -6,6 +6,7 @@ writes <dir>/summary.csv and <dir>/fit.json; prints a markdown table.
 Run directories with reports must be named <point>__<cfg>. Skipping a directory
 with a malformed name yields partial outputs and exit code 2.
 Conflicting player identities suppress all fits and yield exit code 2.
+Confirmed duplicate measurements remain in the CSV and yield exit code 2.
 Runs with unreadable or invalid metadata or reports are excluded from fits
 as invalid_metadata or invalid_report, respectively.
 """
@@ -23,7 +24,7 @@ import numpy as np
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pc_metrics import report_input_hashes
+from pc_metrics import file_sha256, report_input_hashes
 
 
 def load_contention_windows(path):
@@ -56,11 +57,12 @@ IDENTITY_PATTERNS = {
     "buildGitSha": re.compile(r"[0-9a-f]{7,40}(?:-dirty)?", re.IGNORECASE | re.ASCII),
 }
 UNVERIFIED = "UNVERIFIED"
+CONTENTION_EXCLUSIONS = ("contended", "unknown_contention")
 SUMMARY_FIELDS = (
     "point", "cfg", "tier", "start", "contended", "contention_sources", "contention_basis", "frame_p50", "frame_p95", "frame_p99",
     "cpu_p50", "gpu_p50", "gpu_samples", "frames", "draws_p50", "draws_p95", "setpass_p50",
     "tris_p50", "tris_p95", "vram_peak", "verdict", "target_fps", "vsync", "fit_exclusion",
-    *IDENTITY_PATTERNS,
+    *IDENTITY_PATTERNS, "duplicate_of",
 )
 
 
@@ -117,24 +119,68 @@ def parse_instant(value):
         return None
 
 
-def classify_contention(folder, meta, metrics, ts, windows):
+def read_run_metadata(folder):
+    try:
+        run = json.loads((folder / "run.json").read_text(encoding="utf-8-sig"))
+        return run, report_object(run, "recording", "recording")
+    except (OSError, ValueError, AttributeError, RecursionError):
+        return {}, {}
+
+
+def measurement_identity(folder, frames_hash, meta, recording):
+    origin = parse_instant(recording.get("windowStartUtc"))
+    source = "windowStartUtc"
+    if origin is None:
+        origin = parse_instant(meta.get("playerLaunchUtc"))
+        source = "playerLaunchUtc"
+    if origin is None:
+        return None
+    if frames_hash is None:
+        try:
+            frames_hash = file_sha256(folder / "frames.csv")
+        except OSError:
+            return None
+    if frames_hash is None:
+        return None
+    machine = meta.get("machine")
+    machine = machine.strip().casefold() if isinstance(machine, str) else ""
+    return frames_hash, source, origin, machine
+
+
+def mark_duplicate_measurements(groups):
+    for matches in groups.values():
+        if len(matches) < 2:
+            continue
+        # Prefer a usable observation in both fits, then one usable without the filter.
+        # The input order is by directory name and breaks ties deterministically.
+        priority = {None: 0, "contended": 1, "unknown_contention": 1}
+        representative = min(matches, key=lambda row: priority.get(row["fit_exclusion"], 2))
+        name = f"{representative['point']}__{representative['cfg']}"
+        for row in matches:
+            if row is representative:
+                continue
+            row["duplicate_of"] = name
+            if row["fit_exclusion"] is None or row["fit_exclusion"] in CONTENTION_EXCLUSIONS:
+                row["fit_exclusion"] = "duplicate_measurement"
+            print(f"Duplicate measurement: {row['point']}__{row['cfg']}; representative: {name}", file=sys.stderr)
+
+
+def classify_contention(run, recording, meta, metrics, ts, windows):
     if windows is None:
         return None, [], "no_description"
     if not windows:
         return 0, [], "empty_description"
 
     start = end = None
-    run_file = folder / "run.json"
     try:
-        run = json.loads(run_file.read_text(encoding="utf-8-sig"))
-        recording = run.get("recording") or {}
         origin = parse_instant(recording.get("windowStartUtc"))
-        warmup = metrics.get("warmup_s", (run.get("options") or {}).get("warmupSeconds"))
+        options = report_object(run, "options", "options")
+        warmup = metrics.get("warmup_s", options.get("warmupSeconds"))
         elapsed = recording.get("windowElapsed_s")
         if origin is not None and finite_number(warmup) and finite_number(elapsed) and 0 <= warmup < elapsed:
             start = origin + timedelta(seconds=warmup)
             end = origin + timedelta(seconds=elapsed)
-    except (OSError, ValueError, AttributeError, OverflowError):
+    except (ValueError, OverflowError):
         start = end = None
     basis = "measurement_window"
     if start is None:
@@ -203,7 +249,7 @@ def select_report(folder, original, current):
             report = data[0]
             if not has_current and "inputs_sha256" not in report:
                 # Historical series contain only the original assessment.
-                return data
+                return data, None
             recorded = report.get("inputs_sha256")
             if not isinstance(recorded, dict):
                 raise ValueError("inputs_sha256: expected an object with input hashes")
@@ -216,7 +262,7 @@ def select_report(folder, original, current):
             )
             if mismatches:
                 raise ValueError(f"inputs_sha256 mismatch: {', '.join(mismatches)}")
-            return data
+            return data, input_hashes["frames.csv"]
         except (OSError, ValueError, RecursionError) as error:
             if path == original:
                 raise
@@ -225,6 +271,7 @@ def select_report(folder, original, current):
 
 def read_rows(root, contention_windows=None, *, skipped_names=None):
     rows = []
+    measurement_groups = {}
     for folder in sorted((root / "runs").iterdir()):
         original = folder / "pc-report.json"
         current = folder / "pc-report-current.json"
@@ -254,13 +301,14 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
 
         identity = player_identity(meta)
         try:
-            report, metrics, display, vram = select_report(folder, original, current)
+            (report, metrics, display, vram), frames_hash = select_report(folder, original, current)
         except (OSError, ValueError, RecursionError) as error:
             print(f"Excluded run: {original}: {type(error).__name__}: {error}", file=sys.stderr)
             rows.append(dict(point=point, cfg=cfg, start=ts.isoformat(sep=" "),
                              fit_exclusion="invalid_report", **identity))
             continue
-        contended, sources, basis = classify_contention(folder, meta, metrics, ts, contention_windows)
+        run, recording = read_run_metadata(folder)
+        contended, sources, basis = classify_contention(run, recording, meta, metrics, ts, contention_windows)
 
         def metric(name, key="p50"):
             return (metrics.get(name) or {}).get(key)
@@ -284,6 +332,10 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
         if contention_windows is not None and row["fit_exclusion"] is None:
             row["fit_exclusion"] = {1: "contended", 0: None, None: "unknown_contention"}[contended]
         rows.append(row)
+        measurement = measurement_identity(folder, frames_hash, meta, recording)
+        if measurement is not None:
+            measurement_groups.setdefault(measurement, []).append(row)
+    mark_duplicate_measurements(measurement_groups)
     return rows
 
 
@@ -388,7 +440,7 @@ def main(root, contention_windows=None):
     for tier in TIERS:
         candidates = [row for row in rows if row["cfg"] == f"unc-{tier}"]
         comparison = [
-            dict(row, fit_exclusion=None) if row["fit_exclusion"] in ("contended", "unknown_contention") else row
+            dict(row, fit_exclusion=None) if row["fit_exclusion"] in CONTENTION_EXCLUSIONS else row
             for row in candidates
         ]
         baseline = fit_tier(comparison, rng, identity_status)
@@ -405,7 +457,8 @@ def main(root, contention_windows=None):
     fit_json = json.dumps(fit, indent=2, allow_nan=False)
     (root / "fit.json").write_text(fit_json, encoding="utf-8")
     print(fit_json)
-    return 2 if skipped_names or identity_status == "MIXED" else 0
+    duplicates = any(row.get("duplicate_of") for row in rows)
+    return 2 if skipped_names or duplicates or identity_status == "MIXED" else 0
 
 
 if __name__ == "__main__":

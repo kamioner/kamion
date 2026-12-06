@@ -3586,3 +3586,19 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Perf 111/111, audio 286/286 (jedno ostrzeżenie SciPy). Obejrzano cztery PNG High clear/overcast na kopiach archiwum. Raport i dowody skopiowano do centralnego artifacts/codex-b550-s25 i potwierdzono SHA-256. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff c9d04fafa..codex-b550-s25 -- scripts/cleanup-artifacts.py tests/scripts/test_cleanup_artifacts.py` i próba na kopii archiwum zgodnie z WYNIKI.md.
+
+## codex-b552-s25
+- Krok 1. B-552 jest otwarte. Historia analizatora, HANDOVER i raporty potwierdzają brak deduplikacji. Runda 79: kopia zwiększa n z 3 do 4, tworzy ci90 i daje kod 0.
+- Następny krok po dodaniu regresji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_sweep_analyze.py -k duplicate`.
+
+- Krok 2. Próby regresyjne ujawniły pięć kopii z błędnym kodem 0; pozostałe pięć prób wykazało brak kolumny `duplicate_of`.
+- Następny krok po wdrożeniu deduplikacji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Analizator wskazuje reprezentanta i wyłącza kopie z obu dopasowań. Powtórka D83 na identycznych skrótach śladów dała 4 wiersze CSV, n=3, rangę 3, ci90=null i kod 2. Kontrola niezależna zachowała n=4 i kod 0.
+- Następny krok po testach pcperf i GIS: `Push-Location tools/perf; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider; Pop-Location`.
+
+- Krok 4. Pierwszy pełny przebieg wykazał błąd danych testu obciążenia: brak deklaracji rozgrzewki. Po uzupełnieniu danych 10/10 prób B-552 przechodzi. Perf 111/111.
+- Następny krok: `Get-Content artifacts/codex-b552-s25/pytest-pcperf-gis.log, artifacts/codex-b552-s25/pytest-audio.log -Tail 10` po ukończeniu testów.
+
+- Krok 5. Zaliczone PC/GIS 390/390, w tym GIS 77/77, perf 111/111 i audio 286/286 z ostrzeżeniem SciPy. Obejrzano cztery kadry archiwalne High clear/overcast przed i po delcie 2 oraz porównanie D83. Raport i dowody skopiowano do centralnego `artifacts/codex-b552-s25` i zweryfikowano SHA-256. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git diff 0dc451a93..codex-b552-s25 -- tools/pcperf` i `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b552-s25/proba-d83.py`.

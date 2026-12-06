@@ -119,6 +119,21 @@ i wadliwe wartości mają oznaczenie `UNVERIFIED`. Dwie różne znane wartości 
 pełna zgodność daje `CONSISTENT`. Seria z niepełną tożsamością zachowuje opisowy model z `UNVERIFIED`.
 `fit_exclusion` w CSV podaje pierwszą przyczynę dotyczącą przebiegu. Blokada całej serii pojawia się
 w `fit.json` jako `reason: mixed_player_identity`.
+
+B-552 rozpoznaje kopie na podstawie SHA-256 źródłowego `frames.csv` i tego samego czasu startu
+okna `run.json → recording.windowStartUtc` albo, przy jego braku, czasu startu procesu
+`pc-metrics-meta.json → playerLaunchUtc`. Znaczniki czasu z offsetem są porównywane w UTC,
+z uwzględnieniem maszyny, gdy wpisano jej nazwę. Same statystyki, nazwa katalogu i znacznik
+wrappera o rozdzielczości sekundy nie wystarczają do potwierdzenia kopii. Starsze raporty bez
+skrótów można sprawdzić, gdy zachował się ślad i czas startu. Bez tych dowodów wiersz pozostaje
+na dotychczasowych zasadach.
+
+CSV zachowuje wszystkie wiersze z raportem i wskazuje reprezentanta kopii w `duplicate_of`.
+Analizator wybiera najpierw przebieg dopuszczony do głównego modelu, potem przebieg dopuszczony
+do porównania bez filtra obciążenia. Remis rozstrzyga kolejność nazw katalogów. Kwalifikujące się
+kopie mają `fit_exclusion: duplicate_measurement` w obu dopasowaniach. Każda potwierdzona kopia
+daje komunikat na stderr z nazwą reprezentanta i kod 2 po zapisaniu `summary.csv` i `fit.json`.
+
 Do modelu danego tieru wchodzą kandydaci `unc-<tier>` z rzeczywistym `qualityName` zgodnym z nazwą,
 `targetFrameRate=1000` i `vSyncCount=0`, dodatnim skończonym p50 klatki i skończonymi,
 nieujemnymi p50 trójkątów i draw calls. Przebiegi `NO_BUDGET`, `PASS` i `FAIL` bez
