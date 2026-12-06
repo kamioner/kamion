@@ -3833,3 +3833,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeszły 102 testy (25 metryk światła, 77 budżetowych GIS). Pełna para: 2/2 i kod 0. Ubytek route-b: 1/2, maska 0%, kod 1 i identyczny SHA-256 poprzedniego JSON. Obejrzano planszę sondy oraz archiwum High clear i overcast (1/1 przed i po dla każdej pogody).
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b592-s25/WYNIKI.md'`; wykonać kontrolę na finalnych parach High. Kafle do odświeżenia: 0.
+
+## codex-backlog-r102-s25 — przegląd istniejących pozycji
+
+- Przeczytano reguły, rundę 101, HANDOVER oraz ADR 0004 i 0333. Sprawdzono implementację po B-591 oraz wcześniejsze poprawki atrybucji. Dwie sondy dotyczą kolumny `frame_ms` oraz stacji `route_s`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r102-s25/proba.py`.
