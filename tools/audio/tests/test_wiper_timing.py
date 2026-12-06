@@ -210,10 +210,14 @@ def write_cycle_trace(tmp_path, fast_duration_ms):
         ("Fast", (0, 100)), ("FastToOff", (0,)),
     ):
         duration = fast_duration_ms if scenario == "Fast" else 100
+        reverse_offset, reverse_phase = 50, 0.5
+        if math.isfinite(duration) and duration > 0:
+            reverse_offset = math.ceil(duration / 2)
+            reverse_phase = reverse_offset / duration
         for start in starts:
             rows.extend((
                 f"{scenario},start,{start},0,{duration}",
-                f"{scenario},reverse,{start + 50},0.5,{duration}",
+                f"{scenario},reverse,{start + reverse_offset},{reverse_phase},{duration}",
                 f"{scenario},park,{start + 100},0,{duration}",
             ))
     rows.append("FastToOff,switch_off,20,0.2,100")

@@ -3755,3 +3755,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `git diff -- tools/audio/wiper_timing.py tools/audio/tests/test_wiper_timing.py` po dodaniu kontroli okna nawrotu i regresji.
 - Krok 3. Audyt sprawdza zamknięte okno od nominalnej połowy do połowy + 1 ms i fazę przekroczenia połowy. Diagnostyka wskazuje scenariusz, numer cyklu, czas i fazę. Dodano regresje obu granic oraz naruszeń w drugim cyklu.
 - Następny krok `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, potem budżety GIS, perf i sonda `proba.py po`.
+- Krok 4. Pierwszy przebieg audio ujawnił syntetyczny cykl 101 ms z nawrotem w 50 ms, przed połową 50,5 ms. Generator próbek testu zapisuje teraz pierwszą próbkę w połowie lub po niej. Czas parkowania i asercje tolerancji pełnego cyklu nadal wynoszą odpowiednio 100 ms i ±1 ms.
+- Następny krok `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, potem GIS, perf i sonda po.
