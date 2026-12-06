@@ -3616,3 +3616,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. Na sześciu parach wejść z rundy 80 oba przypadki z brakującym wierszem dały PASS/0 → FAIL/1. W każdej próbie 2/2 renderów i 8 kontroli. GIS 77/77, perf 111/111, audio 286/286 z ostrzeżeniem SciPy.
 - Obejrzano planszę wyników i cztery archiwalne kadry High clear/overcast przed i po delcie 2. Raport WYNIKI.md i dowody skopiowano do centralnego `artifacts/codex-b554-s25`, SHA-256 zgodne dla 115/115 plików. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 23435e22e..codex-b554-s25 -- scripts/gate3_evidence.py tests/gate3/test_editor_renders.py`, następnie przeliczyć Gate 3 na kopii zachowanego eksportu zgodnie z WYNIKI.md.
+
+## codex-b555-s25 · B-555
+- Audyt: tylko runda 81 opisuje B-555. W bieżącym kodzie brak walidacji szerokości rekordów. Obie kopie wadliwych wejść r81 dały 0. Nadmiarowe pole VRAM zamieniło 300/380/460/540 MiB na 300/380/380/380 MiB.
+- Następny krok: wdrożyć sprawdzanie szerokości w obu CSV, następnie uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_boot_memory.py`.
