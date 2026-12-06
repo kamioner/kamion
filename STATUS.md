@@ -3651,3 +3651,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg -n '^def |^class ' scripts/stream-report.py tools/telemetry/route_jolt.py tools/pcperf/pc_metrics.py` i deduplikacja względem raportów rund 10–84.
 - Krok 2. Porównano kandydatów z wcześniejszymi rundami i HANDOVER. Wybrano liczniki `focusLost` i `droppedFrames` w ocenie PC (ADR 0266) oraz sprzeczne nagłówki osi w analizie szarpnięć (ADR 0004).
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r85-s25/proba.py`.
+- Krok 3. B-560: brak każdego licznika, `focusLost=0.9` i `droppedFrames=-1` dają PASS/0 i `gate_eligible=true`; jawne 1 daje INVALID/2. B-561: ostatnia kolumna `vel_x` redukuje maksimum 0,800 → 0,010 m/s przy czterech ważnych krokach. GIS i dwa analizatory 238/238.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r85-s25/wyniki.json` i przygotowanie plansz PNG oraz raportu końcowego.
