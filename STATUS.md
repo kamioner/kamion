@@ -3834,3 +3834,7 @@ Następny krok po zakończeniu rejestru szwów i GIS: & 'C:/Users/matma/Document
 ### codex-build12-integ4-s25 · WIP 4
 Budżety GIS 77/77. Walidator 656 → 654 error w 81 kaflach, 174 → 173 w historycznej grupie 20. Te same 27 braków plot_canopy.json. Zniknęły dwa przekroczenia pochylenia, brak nowych error.
 Następny krok po pomiarze rejestru: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ4-s25/compare.py seams
+
+### codex-build12-integ4-s25 · WIP 5
+§6 PASS. Katalog zgodny, odtworzone linki i graf mają SHA z integ3 i już są w bazie. Odtworzone route_start bez zmian treści Git. Scope 68/81, etap 2 identyczny z listą runnera.
+Następny krok po pomiarze: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ4-s25/compare.py seams
