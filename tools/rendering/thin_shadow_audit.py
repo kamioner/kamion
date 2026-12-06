@@ -82,7 +82,7 @@ def accessor(js, bin0, idx):
 
 
 def prototypes(js, bin0):
-    for node in js["nodes"]:
+    for node in js.get("nodes", []):
         name = node.get("name", "")
         if "mesh" not in node or "." in name:
             continue   # .lod1 / .lod2 / .col / .contact
@@ -149,12 +149,16 @@ def main():
     ap.add_argument("--texel", type=float, default=0.078, help="Low main-light shadow texel [m] (ESTIMATED, ADR 0240)")
     ap.add_argument("--normal-bias", type=float, default=1.0, help="tier shadowNormalBias [texels]")
     ap.add_argument("--only", default="")
-    ap.add_argument("--check", action="store_true", help="exit 1 when the rule disagrees with the measurement")
+    ap.add_argument("--check", action="store_true", help="exit 1 on disagreements or 2 if no prototypes were measured")
     a = ap.parse_args()
     js, bin0 = load_glb(a.glb)
     rows = []
+    excluded = 0
     for name, tris in prototypes(js, bin0):
-        if name.startswith(SKIP) or (a.only and not name.startswith(a.only)):
+        if not name.startswith(a.only):
+            continue
+        if name.startswith(SKIP):
+            excluded += 1
             continue
         size = (tris.reshape(-1, 3).max(0) - tris.reshape(-1, 3).min(0)).tolist()
         m = measure(tris, a.texel, a.normal_bias)
@@ -164,12 +168,23 @@ def main():
         r = rows[-1]
         print(f"{r['name']:28s} tris {r['tris']:5d} bbox {r['bbox_m'][0]:6.2f} {r['bbox_m'][1]:6.2f} {r['bbox_m'][2]:6.2f} rod {r['rod_width_m']:5.2f} "
               f"w {r['shadow_width_m']:5.3f} bias {r['survive_bias']:4.2f} res {r['resolved']:4.2f} {'THIN' if r['thin'] else ''}", flush=True)
+    report = {"schema": "kamion/thin-shadow-audit/1", "texel_m": a.texel, "normal_bias": a.normal_bias,
+              "sun_elev_deg": SUN_ELEV_DEG, "cell_m": CELL, "prototypes": rows,
+              "measurement_status": "measured" if rows else "no_measurement"}
+    if not rows:
+        report["glb"] = a.glb
+        report["only"] = a.only
+        report["empty_reason"] = "excluded_by_scope" if excluded else "no_matching_prototypes"
+        report["excluded_prototypes"] = excluded
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text(json.dumps({"schema": "kamion/thin-shadow-audit/1", "texel_m": a.texel, "normal_bias": a.normal_bias,
-                                       "sun_elev_deg": SUN_ELEV_DEG, "cell_m": CELL, "prototypes": rows}, indent=1), encoding="utf-8")
-
+    Path(a.out).write_text(json.dumps(report, indent=1), encoding="utf-8")
 
     if a.check:
+        if not rows:
+            reason = (f"all {excluded} matching LOD0 prototypes excluded by audit scope"
+                      if excluded else "no matching LOD0 prototypes")
+            prefix = repr(a.only) if a.only else "<none>"
+            ap.error(f'no prototypes measured in GLB "{a.glb}" (prefix {prefix}): {reason}')
         # A: unresolvable (< 70 % of the shadow is >= 2 texels wide) must be thin; B: clearly resolvable and wide must cast.
         bad = [r["name"] for r in rows if r["resolved"] < 0.70 and not r["thin"]]
         bad += [r["name"] for r in rows if r["resolved"] >= 0.90 and r["shadow_width_m"] >= 0.20 and r["thin"]

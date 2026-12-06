@@ -1,8 +1,11 @@
+import json
 import struct
+import sys
 
 import numpy as np
 import pytest
 
+from tools.rendering import thin_shadow_audit
 from tools.rendering.thin_shadow_audit import accessor, measure
 
 
@@ -78,3 +81,56 @@ def test_resolved_median_includes_azimuth_with_empty_erosion():
     fractions = [466 / 678, 0 / 261, 503 / 750, 1573 / 1741]
 
     assert measure(triangles, 0.078, 1.0)["resolved"] == pytest.approx(np.median(fractions))
+
+
+def test_check_empty_glb_without_nodes(tmp_path, monkeypatch, capsys):
+    source = tmp_path / "empty.glb"
+    payload = b'{"asset":{"version":"2.0"}} '
+    source.write_bytes(struct.pack("<4sIII4s", b"glTF", 2, 20 + len(payload), len(payload), b"JSON") + payload)
+    report = tmp_path / "audit.json"
+    monkeypatch.setattr(sys, "argv", ["audit", "--glb", str(source), "--out", str(report), "--check"])
+
+    with pytest.raises(SystemExit) as exc:
+        thin_shadow_audit.main()
+
+    assert exc.value.code == 2
+    error = capsys.readouterr().err
+    assert str(source) in error
+    assert "prefix <none>" in error
+    assert "no matching LOD0 prototypes" in error
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "no_measurement"
+    assert data["prototypes"] == []
+
+
+@pytest.mark.parametrize(
+    "prefix, check, reason, excluded",
+    [("signal_msat", True, "no_matching_prototypes", 0),
+     ("car_", True, "excluded_by_scope", 1),
+     ("missing", False, "no_matching_prototypes", 0)],
+)
+def test_empty_selection_reports_why(tmp_path, monkeypatch, capsys, prefix, check, reason, excluded):
+    report = tmp_path / "audit.json"
+    monkeypatch.setattr(thin_shadow_audit, "load_glb", lambda path: ({}, b""))
+    monkeypatch.setattr(thin_shadow_audit, "prototypes", lambda *_: iter([("car_sample", None)]))
+    args = ["audit", "--glb", "props.glb", "--out", str(report), "--only", prefix]
+    monkeypatch.setattr(sys, "argv", args + (["--check"] if check else []))
+
+    if check:
+        with pytest.raises(SystemExit) as exc:
+            thin_shadow_audit.main()
+        assert exc.value.code == 2
+        error = capsys.readouterr().err
+        assert "props.glb" in error
+        assert prefix in error
+        assert ("excluded by audit scope" if excluded else "no matching LOD0 prototypes") in error
+    else:
+        assert thin_shadow_audit.main() == 0
+
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "no_measurement"
+    assert data["empty_reason"] == reason
+    assert data["excluded_prototypes"] == excluded
+    assert data["glb"] == "props.glb"
+    assert data["only"] == prefix
+    assert data["prototypes"] == []

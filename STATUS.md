@@ -3784,3 +3784,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Baza: `signal_msat` i `car_` mają po 0 próbek i kod 0. Minimalny GLB bez opcjonalnego `nodes` kończy się kodem 1 i tracebackiem. `signal_mast` daje 2 próbki (0,990 i 0,987), a niezgodność w próbie syntetycznej daje kod 1.
 - Następny krok: wdrożyć kod 2 dla pustej próby z `--check`, następnie uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py`.
+
+- Krok 3. Pusta populacja dostaje kod 2 w `--check`, komunikat z GLB i prefiksem oraz JSON z `no_measurement`. Sonda: trzy puste przypadki z kodem 2, 24 wykluczenia dla `car_`, 2 pomiary kontrolne i zachowany kod 1 dla niezgodności. Testy renderingu 12/12.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie zestawy perf i audio.
