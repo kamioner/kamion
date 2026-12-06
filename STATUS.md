@@ -3848,3 +3848,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zaliczone 893 testy (384 PC, 77 GIS, 114 perf, 318 audio). Sonda przed/po: zgodne 8,5 s PASS/0, zgodne 25,0 s FAIL/1, sprzeczne 8,5/25,0 s przechodzi z PASS/0 na kod 2. Obejrzano PNG sondy oraz archiwalne High clear/overcast. Skopiowano i zweryfikowano 89 plików dowodowych. Świeży odbiór #12 pozostaje `UNVERIFIED`, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b594-s25/WYNIKI.md'`, następnie kontrola oryginału i zmodyfikowanej kopii finalnego przebiegu High/60 według raportu.
+
+## codex-backlog-r103-s25 — przegląd zakresu
+
+- Przeczytano zasady, raport rundy 102, HANDOVER i ADR 0004/0221/0260/0266/0291. Kandydat D3D dotyczący rozdzielczości należy do B-253. Do prób wybrano postój z hamulcem i pokrycie pomiaru GPU.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r103-s25/proba.py artifacts/codex-backlog-r103-s25/dowody`.
