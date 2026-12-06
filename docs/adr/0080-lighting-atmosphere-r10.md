@@ -24,6 +24,18 @@ prostej pionowego gradientu. Dopasowanie i RMS ważą każdy wiersz liczbą piks
 Dla jednego lub dwóch wierszy wynik to zero, ponieważ prosta może przejść przez wszystkie obserwacje.
 Powyżej zera wynik może wskazywać zarówno pasy, jak i gładką krzywiznę profilu jasności.
 
+### B-592 — pokrycie metryk nieba
+
+`frames` podaje pokrycie `sky_coverage` dla każdego katalogu. Licznik obejmuje kamery, które wniosły skończone
+wartości wszystkich pięciu metryk nieba. Mianownik obejmuje wszystkie zakwalifikowane kamery. `stats()` wylicza
+metryki nieba, gdy maska zajmuje ponad 4% całego kadru. Bez dodatkowej opcji średnie nadal obejmują dostępne
+wartości każdej metryki.
+
+Do porównań wymagających kompletu stosuj `frames --require-same-cameras --require-sky <przed> <po>`.
+Pierwsza opcja sprawdza zgodność ID. Druga wymaga pełnego pokrycia w każdym katalogu, także gdy pomiaru
+brakuje dla tej samej kamery w obu zestawach. Przy braku pełnego pokrycia skrypt zwraca kod 1, wypisuje katalog,
+pokrycie, ID i udział maski kamer bez pełnego pomiaru oraz zachowuje poprzedni JSON.
+
 ## Decyzje
 1. **Pokład chmur w `Kamion/Sky`** (tekstura szumu; 2 / 3 / 5 próbek na piksel nieba wg `cloudQuality` 0/1/2 = Low /
    Medium i High / Ultra; `cloudsOff`, `rq_clouds=-1` = płaska kopuła). `cloudContrast` 0,21 (0,30 → 0,26 → 0,21: zdjęcia
