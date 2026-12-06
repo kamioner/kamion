@@ -3535,3 +3535,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Pełna bramka przyjmuje `--expect-last-frame` i raportuje `frame_end` w JSON oraz tekście. Testy streamingu 103/103, w tym ucięcie, nadmiarowa klatka, oba wyniki budżetu i ślad historyczny.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Bramki GIS 77/77, perf 111/111, audio 286/286. W dowodzie CLI z rundy 74 kody po poprawce to 1 (budżet), 1 (ucięcie), 0 (pełny w budżecie) i 0 z UNVERIFIED (historyczny).
+- Następny krok: `Get-Content artifacts/codex-b541-s25/stream/wyniki.json`, obejrzenie PNG i zapis WYNIKI.md.
