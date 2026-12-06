@@ -3690,3 +3690,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zmierzone GLB Jeronik: w310634008 0,10691 → 0,08449 m w kolizji, w1178788226 27,3% → 5,98%, w1151531629 jedna powierzchnia w czterech punktach osi. Gęsty przekrój wykazał 29 resztkowych dwupoziomowych trafień na asfaltowym pasie bocznym łącznicy, więc objęto pierwszeństwem także ten pas. Trwa dokończenie Mickiewicza i następnie powtórzenie eksportu Jeronik.
 - Następny krok: pwsh -NoProfile -File artifacts/codex-build12-seamfix-s25/run-measure.ps1 -Tiles dk8-s8-jeroniki
+
+- Pełny przebieg siatki drogowej Mickiewicza przy próbce końca 139,05 m dał 12,01% QA. Zmieniono tylko rzędną końca na 139,08 m (WORKING_VALUE) przy zachowaniu 140,296 m na szwie. Przeliczenie obu końcowych siatek nadal do odbioru.
+- Następny krok: pwsh -NoProfile -File artifacts/codex-build12-seamfix-s25/run-measure.ps1 -Tiles bialystok-mickiewicza -SkipPlots

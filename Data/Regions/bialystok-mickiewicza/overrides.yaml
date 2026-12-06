@@ -9,10 +9,10 @@ overrides:
     set: {z: 140.296, seam_z_lock: true}
   - id: build12-mickiewicza-w1525885356-end
     target: {node: n13907921957}
-    reason: "Use the pinned NMT sample at the end of the service road (139.05 m); the 3 m neighbourhood median pulls the short approach below it."
-    confidence: "WORKING_VALUE (2025 NMT node, PL-EVRF2007-NH)"
+    reason: "The pinned NMT sample at the end is 139.05 m. The fitted 10 m grade was 12.01% at that elevation; bring the end up 3 cm for margin while holding the seam."
+    confidence: "WORKING_VALUE (2025 NMT node with profile correction, PL-EVRF2007-NH)"
     verify: "Check the service chain against the 12% grade gate."
-    set: {z: 139.05}
+    set: {z: 139.08}
   - id: dk19-piastowska-seam-s-approach-width
     target: {osm_way: [1329465432, 440321719, 564770249]}
     reason: >-
