@@ -125,9 +125,12 @@ function Initialize-RedoRun($Plan) {
         $copyBytes = if ($pending.Count) {
             [long]($copies | ForEach-Object { Get-TreeBytes "$mainRoot/$_" } | Measure-Object -Sum).Sum
         } else { 0L }
+        # Publish kopiuje kafle po kolei i usuwa poprzednią wersję po znaczniku, a przed
+        # każdym kaflem sprawdza miejsce osobno — szczyt na C: to rezerwa + największy kafel
+        # (lider s25, 06.12; jak w Publish-RedoRun).
         $publishBytes = [long]($Plan.rows | ForEach-Object {
             Get-TreeBytes "$mainRoot/Data/raw/derived/$($_.tile)"
-        } | Measure-Object -Sum).Sum
+        } | Measure-Object -Maximum).Maximum
         Assert-Disk 'C' ($Plan.reserve_c_bytes + $publishBytes)
         Assert-Disk 'E' ($Plan.reserve_e_bytes + $pending.Count * ($copyBytes + $Plan.growth_per_lane_bytes))
         foreach ($number in 1..$Plan.lanes) {
