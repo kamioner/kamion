@@ -3565,3 +3565,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b547-s25
 - Krok 1. HANDOVER, ADR 0291, raporty i kod potwierdzają otwartą lukę. W rundzie 77 kopia D3D12 High60 r2 w miejscu r1 zmienia pokrycie z 1/2 na 2/2 i kod z 2 na 0.
 - Następny krok: `Get-Content scripts/d3d-summary.py` i dodać deduplikację pełnego raportu w trybie `--expect` z zachowaniem kontroli metadanych każdej ścieżki.
+- Krok 2. Tryb `--expect` liczy pełny identyczny JSON raz w pokryciu A/B i FPS. Raport wypisuje wszystkie katalogi w grupie, a każdy nadal przechodzi kontrolę skrótów. Dopisano kontrakt do ADR 0291. Testy D3D: 67/67.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

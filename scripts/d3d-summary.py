@@ -1,6 +1,7 @@
 """Zestawienie A/B z */pc-report.json, pc-metrics-meta.json i d3d-ab.log."""
 
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -33,8 +34,7 @@ def report_object(parent, field, *, optional=False):
     return value
 
 
-def read_measurement(path):
-    report = json.loads(path.read_text(encoding="utf-8"))
+def read_measurement(report):
     if not isinstance(report, dict):
         raise ValueError("raport musi zawierać obiekt JSON")
     verdict = report.get("verdict")
@@ -75,18 +75,18 @@ def read_metadata(path):
     return meta
 
 
-def report_hash_agreement(field, label, groups, counts):
+def report_hash_agreement(field, label, groups, report_count, complete):
     prefix = f"Zgodność {label} A/B"
     if len(groups) > 1:
         print(f"{prefix}: NIEZGODNE. Ważne pomiary mają różne skróty {field}.")
         for digest, runs in sorted(groups.items()):
             print(f"- {digest}: {', '.join(runs)}")
         return "NIEZGODNE"
-    unknown = sum(counts.values()) - sum(len(runs) for runs in groups.values())
+    unknown = report_count - sum(len(runs) for runs in groups.values())
     if unknown:
         print(f"{prefix}: UNVERIFIED. Ważne pomiary bez poprawnego skrótu: {unknown}.")
         return "UNVERIFIED"
-    if all(counts.values()):
+    if complete:
         print(f"{prefix}: ZGODNE. {field}: {next(iter(groups))}.")
         return "ZGODNE"
 
@@ -135,7 +135,7 @@ def main():
                         help="katalog zestawu A/B zawierający podkatalogi przebiegów")
     parser.add_argument("--expect", action="append", type=parse_expected_mode, default=[],
                         metavar="FPS=POWTÓRZENIA",
-                        help="minimalna liczba pomiarów na każde API dla celu FPS, opcję można powtarzać")
+                        help="minimalna liczba odrębnych pomiarów na każde API dla celu FPS, opcję można powtarzać")
     args = parser.parse_args()
     plan = dict(args.expect)
     if len(plan) != len(args.expect):
@@ -144,8 +144,10 @@ def main():
 
     counts = dict.fromkeys(REQUIRED_APIS, 0)
     mode_counts = {}
+    report_groups = {}
     rows = []
     report_errors = 0
+    valid_report_count = 0
     build_labels = set()
     unlabeled_count = 0
     hash_runs = {field: {} for field, *_ in HASH_FIELDS}
@@ -153,7 +155,12 @@ def main():
     for report_path in sorted(root.glob("*/pc-report.json")):
         run = report_path.parent.name
         try:
-            api, verdict, build_label, target_fps, *metrics = read_measurement(report_path)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            api, verdict, build_label, target_fps, *metrics = read_measurement(report)
+            if plan:
+                # Pełna treść raportu, niezależnie od nazwy katalogu i formatowania JSON.
+                body = json.dumps(report, sort_keys=True, separators=(",", ":"))
+                report_digest = hashlib.sha256(body.encode("ascii")).hexdigest()
         except (OSError, ValueError, RecursionError) as error:
             detail = f"BŁĄD: {report_path} ({type(error).__name__}: {error})"
             detail = " ".join(detail.splitlines()).replace("|", "&#124;")
@@ -171,9 +178,13 @@ def main():
             match = re.match(r"Direct3D\s*(11|12)(?=$|[\s.])", api.strip(), re.IGNORECASE)
             if match:
                 api_key = f"Direct3D{match[1]}"
-                counts[api_key] += 1
-                mode = mode_counts.setdefault(target_fps, {})
-                mode[api_key] = mode.get(api_key, 0) + 1
+                valid_report_count += 1
+                runs = report_groups.setdefault(report_digest, []) if plan else []
+                if not runs:
+                    counts[api_key] += 1
+                    mode = mode_counts.setdefault(target_fps, {})
+                    mode[api_key] = mode.get(api_key, 0) + 1
+                runs.append(run)
                 if build_label is None:
                     unlabeled_count += 1
                 else:
@@ -207,6 +218,9 @@ def main():
     print()
     if report_errors:
         print(f"Ostrzeżenie: liczba błędnych raportów pc-report.json pominiętych w pokryciu A/B: {report_errors}.")
+    for runs in report_groups.values():
+        if len(runs) > 1:
+            print("Ostrzeżenie: identyczne raporty pc-report.json liczone raz w pokryciu A/B: " + ", ".join(runs))
     print("Pokrycie A/B: " + format_coverage(counts))
     incomplete_modes = report_mode_coverage(mode_counts, plan)
     missing = [api for api, count in counts.items() if count == 0]
@@ -220,7 +234,7 @@ def main():
     for error in meta_errors:
         print(error)
     hash_statuses = {
-        report_hash_agreement(field, label, hash_runs[field], counts)
+        report_hash_agreement(field, label, hash_runs[field], valid_report_count, not missing)
         for field, label, *_ in HASH_FIELDS
     }
     if missing:
