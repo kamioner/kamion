@@ -3920,3 +3920,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 108 i ADR 0065. Historia skryptu, HANDOVER i raporty potwierdzają otwarte B-609. Sonda przed zmianą: komplet 2 JPEG i kod 0, brak zdjęcia lub plik 24 B 0 JPEG i traceback dla wadliwej kamery na początku, 1 JPEG przy odwróceniu kolejności.
 - Następny krok po wdrożeniu obsługi błędu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b609-s25/proba.py po`.
+- Krok 2. Obsługa błędu obejmuje otwarcie i dekodowanie wybranej referencji. Zapis dwóch paneli z adnotacją, diagnostyka z ID kamery i zdjęcia, kontynuacja partii i kod 1. Dodano regresje dla obu kolejności oraz trzech rodzajów problemu z plikiem.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

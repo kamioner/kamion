@@ -14,6 +14,8 @@ in the output dir (default: artifacts/map-audit-r9). Each run also has its own m
 Paths to runs, sheets and thumbnails in both manifests are relative to the output dir.
 Montage writes JPEGs directly to the output dir (default: artifacts/map-audit-r9/montage)
 and returns 1 if a target already exists, preserving the existing file.
+If a selected Mapillary photo is unavailable, the montage includes the game and ortho
+panels with a note, continues with the remaining cameras and returns 1.
 Ortho panels with partial coverage show a hatched NoData area and its coverage.
 Frames with zero ortho coverage are skipped and cause exit 1.
 """
@@ -280,10 +282,22 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
             b = mapillary_near(float(r["lat"]), float(r["lon"]), hd)
             if b:
                 _, m, d, dh = b
-                mi = Image.open(raw(f"Data/raw/mapillary/{REGION}/{m['file']}")).convert("RGB")
-                mi = mi.resize((round(mi.width * H / mi.height), H))
-                parts.append(label(mi, f"Mapillary {m['id']} {m['captured_at']} d={d:.0f}m dh={dh:.0f} CC BY-SA {m['author']}", 14))
-                cap = f"mapillary={m['id']} ({m['file']}, d={d:.0f} m, dh={dh:.0f} deg)"
+                photo = raw(f"Data/raw/mapillary/{REGION}/{m['file']}")
+                try:
+                    with Image.open(photo) as source:
+                        mi = source.convert("RGB")
+                except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
+                    print(
+                        f'montage: camera "{cid}": Mapillary photo "{m["id"]}" ({m["file"]}) '
+                        f'unavailable ({type(error).__name__}); writing game and ortho panels',
+                        file=sys.stderr,
+                    )
+                    label(game, "Referencja Mapillary niedostępna", 14, y=24, fit=True)
+                    status = 1
+                else:
+                    mi = mi.resize((round(mi.width * H / mi.height), H))
+                    parts.append(label(mi, f"Mapillary {m['id']} {m['captured_at']} d={d:.0f}m dh={dh:.0f} CC BY-SA {m['author']}", 14))
+                    cap = f"mapillary={m['id']} ({m['file']}, d={d:.0f} m, dh={dh:.0f} deg)"
         W = sum(p.width for p in parts) + 4 * (len(parts) - 1)
         sheet = Image.new("RGB", (W, H), (30, 30, 30)); x = 0
         for p in parts:
