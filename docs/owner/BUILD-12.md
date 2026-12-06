@@ -102,10 +102,10 @@ Plik etapu 2 samodzielnie wybiera korytarz DW678 z kotwicą `dw669-wiadukt` i ba
    })
    & $wg -m tools.worldgen.qa.seam_z @pairs --json "$evidence/seam-z.json"
    if ($LASTEXITCODE) { throw 'Niezgodne wysokości jezdni na szwach.' }
-   foreach ($id in $ids) {
-       & $wg tools/worldgen/navgraph/build_route_graph.py --region $id --strict-restrictions --out-dir "$evidence/krtg" *>> "$evidence/krtg.log"
-       if ($LASTEXITCODE) { throw "KRTG nie przeszedł dla $id." }
-   }
+   $pbf = 'Data/raw/osm/podlaskie-261108.osm.pbf'
+   $krtgRegions = @(foreach ($id in $ids) { '--region'; $id })
+   & $wg tools/worldgen/navgraph/build_route_graph.py @krtgRegions --strict-restrictions --pbf $pbf --out-dir "$evidence/krtg" *>> "$evidence/krtg.log"
+   if ($LASTEXITCODE) { throw 'Audyt KRTG nie przeszedł. Sprawdź lokalne relacje w krtg.log.' }
    & $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
    if ($LASTEXITCODE) { throw 'Bramki GIS nie przeszły.' }
    ```

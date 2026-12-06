@@ -4,7 +4,7 @@ Automatycznie generowany przez `tools/docs/adr_index.py` — nie edytuj ręcznie
 Uruchom `uv run --no-project python tools/docs/adr_index.py` z katalogu głównego repo.
 Opcja `--check` sprawdza aktualność indeksu i wyświetla audyt.
 
-Liczba dokumentów ADR: **347**. Zakres numerów: **0001–0359**. Szkice bez numeru: **14**.
+Liczba dokumentów ADR: **348**. Zakres numerów: **0001–0360**. Szkice bez numeru: **14**.
 Brakujące rodziny numerów w zakresie: **30**. Powtórzone numery: **0311, 0317, 0318**.
 Rodziny z dokumentami tylko z sufiksem (0): **brak**.
 Kolumna Status przytacza deklaracje z dokumentów źródłowych.
@@ -344,6 +344,7 @@ Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 | 0357 | S19 po otwarciu i dojazd DK65 do Krynic | ⚠ brak statusu | — | [0357-etap7-otwarcie-s19.md](0357-etap7-otwarcie-s19.md) |
 | 0358 | Skrajnia projektowa i dostęp HGV w grafie | ⚠ brak statusu | — | [0358-skrajnia-i-dostep-hgv.md](0358-skrajnia-i-dostep-hgv.md) |
 | 0359 | dopasowanie terenu do przyziemi regionu C | proponowany, 2026-12-03. B-035, runda 2. Powiązane ADR 0012, 0185, 0196, 0238 i 0242. | 2026-12-03 | [0359-przyziemia-regionu-c.md](0359-przyziemia-regionu-c.md) |
+| 0360 | ścisły audyt KRTG z przypiętym PBF | proponowany, 2026-12-05. Bloker #12, uzupełnia ADR 0150 i 0358. | 2026-12-05 | [0360-krtg-audyt-przypietego-pbf.md](0360-krtg-audyt-przypietego-pbf.md) |
 | DRAFT | DRAFT B-018 — Świerk ogrodowy z konarami | propozycja, 2026-12-02. Numer po odbiorze lidera. Powiązane ADR 0124, 0132, 0163, 0170, 0187, 0308. | 2026-12-02 | [DRAFT-b018-swierk-ogrodowy.md](DRAFT-b018-swierk-ogrodowy.md) |
 | DRAFT | B-037 — Równoległe parkowanie z osi drogi i sylwetki LOD2 | ⚠ brak statusu | — | [DRAFT-b037-parkowanie-przykraweznikowe.md](DRAFT-b037-parkowanie-przykraweznikowe.md) |
 | DRAFT | ADR draft — Oznakowanie zamknięć krawędzi świata (B-038) | propozycja po odbiorze offline, do sprawdzenia w Win64 High po przebudowie #12. Powiązane ADR 0082, 0141, 0169 i 0353. | — | [DRAFT-b038-oznakowanie-zamkniec.md](DRAFT-b038-oznakowanie-zamkniec.md) |

@@ -75,6 +75,7 @@ import re
 import struct
 import sys
 from collections import defaultdict
+from dataclasses import dataclass
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 OUT_DIR = os.path.join(REPO, "game", "Assets", "_Project", "UI", "Resources", "CabDisplay", "Nav")
@@ -987,24 +988,43 @@ def _relation_ways(row: dict) -> list[int]:
     return out
 
 
-def read_pbf_restrictions(pbf: str, *, parking_aisles: set[int] | None = None) -> list[dict]:
-    """Read turn relations and optionally collect parking aisle IDs from the same extract."""
+@dataclass
+class RestrictionPbfAudit:
+    sha256: str
+    relations: dict[int, dict]
+    ways: set[int]
+    parking_aisles: set[int]
+    invalid_members: set[int]
+
+
+def read_pbf_restrictions(pbf: str, *, parking_aisles: set[int] | None = None,
+                          audit: RestrictionPbfAudit | None = None) -> list[dict]:
+    """Read turn relations and optionally collect way evidence from the same extract."""
     import osmium  # noqa: PLC0415  (only for the refresh)
 
     rows = []
     entities = osmium.osm.RELATION
-    if parking_aisles is not None:
+    if parking_aisles is not None or audit is not None:
         entities |= osmium.osm.WAY
     for rel in osmium.FileProcessor(pbf, entities):
         if rel.is_way():
+            if audit is not None:
+                audit.ways.add(rel.id)
             if rel.tags.get("highway") == "service" and rel.tags.get("service") == "parking_aisle":
-                parking_aisles.add(rel.id)
+                if parking_aisles is not None:
+                    parking_aisles.add(rel.id)
+                if audit is not None:
+                    audit.parking_aisles.add(rel.id)
             continue
-        row = parse_osm_restriction_relation(
-            rel.id, dict(rel.tags), [(m.type, m.ref, m.role) for m in rel.members]
-        )
+        members = [(m.type, m.ref, m.role) for m in rel.members]
+        row = parse_osm_restriction_relation(rel.id, dict(rel.tags), members)
         if row is not None:
             rows.append(row)
+            if audit is not None:
+                audit.relations[rel.id] = row
+                if any((role in ("from", "to") and kind != "w") or
+                       (role == "via" and kind not in ("n", "w")) for kind, _, role in members):
+                    audit.invalid_members.add(rel.id)
     rows.sort(key=lambda r: r["id"])
     return rows
 
@@ -1039,9 +1059,48 @@ def audit_unmapped(unmapped, rows, graph):
 
 
 def via_way_restrictions(unmapped, rows):
-    """s25: via-way relations are not encoded by KRTG v2 (node-via only) - reported as UNVERIFIED, not failed."""
+    """List unresolved via-way relations, which are reported as UNVERIFIED."""
     return sorted(row["id"] for row in rows
                   if row["id"] in unmapped and (row.get("via_is_way") or row.get("via_ways")))
+
+
+def _way_endpoints(graph):
+    osm_nodes = {node["id"]: node.get("osm_node") for node in graph["nodes"]}
+    return {(edge.get("osm_way"), osm_nodes[node]) for edge in graph["edges"]
+            for node in (edge["from"], edge["to"])}
+
+
+def _simple_node_via(row):
+    return (row.get("via_node") is not None and
+            not any(row.get(k) for k in ("from_ways", "to_ways", "via_is_way", "via_ways")))
+
+
+def source_unverified_restrictions(rows, raw_graph, graph, pbf):
+    """Classify verified PBF limitations on simple node-via relations (ADR 0360)."""
+    if not rows:
+        return {}, {}
+    approaches = _way_endpoints(raw_graph)
+    graph_ways = {e.get("osm_way") for g in (raw_graph, graph) for e in g["edges"]} - {None}
+    conditional, incomplete = {}, {}
+    for row in rows:
+        if not _simple_node_via(row):
+            continue
+        rid, via = row["id"], row["via_node"]
+        source, target = row.get("from_way"), row.get("to_way")
+        kind = row.get("restriction") or ""
+        condition = row.get("restriction_conditional") or ""
+        source_local = source in pbf.ways and (source, via) in approaches
+        target_local = target in pbf.ways and (target, via) in approaches
+        if (not kind and not row.get("restriction_general") and source_local and target_local and
+                re.match(r"^(?:no|only)_[a-z_]+\s*@\s*\S", condition)):
+            conditional[rid] = condition
+        elif (kind.startswith(("no_", "only_")) and target_local and
+              source not in pbf.ways and source not in graph_ways):
+            incomplete[rid] = ("from", source)
+        # A missing only_* target can still prohibit turns from a drivable source.
+        elif kind.startswith("no_") and source_local and target not in pbf.ways and target not in graph_ways:
+            incomplete[rid] = ("to", target)
+    return conditional, incomplete
 
 
 def non_routable_restrictions(unmapped, rows, raw_graph, graph, parking_aisles):
@@ -1049,13 +1108,10 @@ def non_routable_restrictions(unmapped, rows, raw_graph, graph, parking_aisles):
     absent_aisles = set(parking_aisles) - {edge.get("osm_way") for g in (raw_graph, graph) for edge in g["edges"]}
     if not absent_aisles:
         return []
-    osm_nodes = {node["id"]: node.get("osm_node") for node in raw_graph["nodes"]}
-    approaches = {(edge.get("osm_way"), osm_nodes[node]) for edge in raw_graph["edges"]
-                  for node in (edge["from"], edge["to"])}
+    approaches = _way_endpoints(raw_graph)
     resolved = []
     for row in rows:
-        if (row["id"] not in unmapped or row.get("via_node") is None or
-                row.get("from_ways") or row.get("to_ways") or row.get("via_is_way") or row.get("via_ways")):
+        if row["id"] not in unmapped or not _simple_node_via(row):
             continue
         via, source, target = row["via_node"], row.get("from_way"), row.get("to_way")
         kind = row.get("restriction", "")
@@ -1115,7 +1171,8 @@ def discover_regions() -> list[str]:
     )
 
 
-def _run_region(region: str, args, preloaded: tuple[str, str, list[dict]] | None, parking_aisles: set[int]) -> int:
+def _run_region(region: str, args, preloaded: tuple[str, str, list[dict]] | None,
+                parking_aisles: set[int], pbf_audit: RestrictionPbfAudit | None) -> int:
     rdir = os.path.join(REPO, "Data", "Regions", region)
     rpath = (os.path.join(args.restrictions_out_dir, region, "turn_restrictions.json")
              if args.restrictions_out_dir else os.path.join(rdir, "turn_restrictions.json"))
@@ -1135,6 +1192,9 @@ def _run_region(region: str, args, preloaded: tuple[str, str, list[dict]] | None
     else:
         doc = {"restrictions": []}
         print("WARNING: no turn_restrictions.json - all turns treated as allowed (UNVERIFIED)")
+    if pbf_audit is not None and doc.get("source_sha256") != pbf_audit.sha256:
+        print(f"{region}: turn_restrictions.json source_sha256 does not match the audit PBF")
+        return 1
     rows = doc["restrictions"]
     origin = read_origin(rdir)
     axes = {} if args.no_carriageway_axis else load_carriageway_axes(region, graph)
@@ -1143,13 +1203,26 @@ def _run_region(region: str, args, preloaded: tuple[str, str, list[dict]] | None
         with open(os.path.join(rdir, "roads.graph.json"), encoding="utf-8") as file:
             raw_graph = json.load(file)
         unmapped = set(t["unmapped_restrictions"])
-        non_routable = non_routable_restrictions(unmapped, rows, raw_graph, graph, doc.get("parking_aisle_ways", ()))
+        conditional, incomplete = {}, {}
+        evidence_rows = rows
+        aisle_ways = doc.get("parking_aisle_ways", ())
+        if pbf_audit is not None:
+            evidence_rows = [r for r in rows if r["id"] in unmapped and
+                             r == pbf_audit.relations.get(r["id"]) and r["id"] not in pbf_audit.invalid_members]
+            aisle_ways = pbf_audit.parking_aisles
+            conditional, incomplete = source_unverified_restrictions(evidence_rows, raw_graph, graph, pbf_audit)
+        non_routable = non_routable_restrictions(unmapped, evidence_rows, raw_graph, graph, aisle_ways)
         via_way = via_way_restrictions(unmapped, rows)
-        local, clipped = audit_unmapped(unmapped.difference(non_routable, via_way), rows, raw_graph)
+        local, clipped = audit_unmapped(unmapped.difference(non_routable, via_way, conditional, incomplete),
+                                        rows, raw_graph)
         if non_routable:
             print(f"{region}: OSM restrictions on excluded parking aisles: {non_routable}")
         if via_way:
             print(f"{region}: unmapped via-way OSM restrictions (UNVERIFIED): {via_way}")
+        if conditional:
+            print(f"{region}: conditional-only OSM restrictions (UNVERIFIED): {conditional}")
+        if incomplete:
+            print(f"{region}: OSM restrictions with missing PBF members (UNVERIFIED): {incomplete}")
         print(f"{region}: unmapped OSM restrictions: local={local}, clipped references={clipped}")
         if local:
             return 1
@@ -1197,7 +1270,7 @@ def _run_region(region: str, args, preloaded: tuple[str, str, list[dict]] | None
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--region")
+    ap.add_argument("--region", action="append", help="region ID (repeat for multiple regions)")
     ap.add_argument("--all", action="store_true", help="process all regions with Data/Regions/*/roads.graph.json")
     ap.add_argument("--refresh-restrictions", action="store_true")
     ap.add_argument("--strict-restrictions", action="store_true",
@@ -1207,24 +1280,31 @@ def main(argv=None) -> int:
     ap.add_argument("--restrictions-out-dir",
                     help="write turn_restrictions.json under <dir>/<region>/turn_restrictions.json instead of Data/Regions")
     ap.add_argument("--out-dir", default=OUT_DIR)
-    ap.add_argument("--pbf", help="extract to read restrictions from (default: newest Data/raw/osm/*.osm.pbf)")
+    ap.add_argument("--pbf", help="extract for refresh or SHA-verified strict audit "
+                                  "(default for refresh: newest Data/raw/osm/*.osm.pbf)")
     ap.add_argument("--no-carriageway-axis", action="store_true",
                     help="keep the raw OSM axes as edge geometry (debug / comparison)")
     args = ap.parse_args(argv)
     if bool(args.region) == bool(args.all):
-        ap.error("specify exactly one of --region or --all")
-    regions = discover_regions() if args.all else [args.region]
+        ap.error("specify --region or --all")
+    regions = discover_regions() if args.all else args.region
     preloaded = None
     parking_aisles = set()
-    if args.refresh_restrictions or args.restrictions_only:
+    pbf_audit = None
+    refresh = args.refresh_restrictions or args.restrictions_only
+    if refresh or (args.strict_restrictions and args.pbf):
         pbf_path = _find_pbf(args.pbf)
-        preloaded = (os.path.basename(pbf_path), _file_sha256(pbf_path),
-                     read_pbf_restrictions(pbf_path, parking_aisles=parking_aisles))
+        sha = _file_sha256(pbf_path)
+        if args.strict_restrictions and not args.restrictions_only:
+            pbf_audit = RestrictionPbfAudit(sha, {}, set(), set(), set())
+            print(f"Strict audit PBF: {pbf_path}, SHA-256 {sha}")
+        pbf_rows = read_pbf_restrictions(pbf_path, parking_aisles=parking_aisles if refresh else None, audit=pbf_audit)
+        preloaded = (os.path.basename(pbf_path), sha, pbf_rows) if refresh else None
+    result = 0
     for reg in regions:
-        rc = _run_region(reg, args, preloaded, parking_aisles)
-        if rc != 0:
-            return rc
-    return 0
+        rc = _run_region(reg, args, preloaded, parking_aisles, pbf_audit)
+        result = result or rc
+    return result
 
 
 if __name__ == "__main__":

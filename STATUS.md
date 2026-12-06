@@ -3484,3 +3484,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zaliczone 241/241 dystrybucja i GIS (77/77 wymaganych), 111/111 perf i 286/286 audio. Obejrzano PNG dokumentu przed i po. Raport i dowody skopiowano do centralnego artifacts/codex-b532-s25/. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 i integracji, z zatwierdzonym `$build` i nowym katalogiem `$dowody`: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/prepare-odbl-review.py $build $dowody`.
+
+## codex-build12-krtg-s25 — ścisły audyt KRTG
+
+- Krok 1. Sprawdzono zasady, ADR 0150 i 0358, §5 BUILD-12 i dowody delta2. Baza to 74/81. W trzech relacjach przypięty PBF nie zawiera całej roli from/to, więc brakuje także ID członu.
+- Następny krok po wdrożeniu reguł: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/worldgen/navgraph/tests/test_turn_restrictions.py`.
+
+- Krok 2. Dodano weryfikację SHA i relacji w przypiętym PBF, klasyfikację braków i ADR 0360. Testy ścisłego trybu i preflight 40/40.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B tools/worldgen/navgraph/build_route_graph.py --all --strict-restrictions --pbf Data/raw/osm/podlaskie-261108.osm.pbf --out-dir artifacts/codex-build12-krtg-s25/krtg`.
+
+- Krok 3. Odtworzono KRTG 81/81 w strict z przypiętym PBF do dowodów. Wersje 73 v2 i 8 v3, 26 identycznych sekwencji oraz ID via-way. Lokalne FAIL 17 → 0.
+- Krok 4. SHA wszystkich 81 binariów i ich 81 plików .meta zgadzają się z Resources i bazą delta2. Do publikacji 0 zasobów. Obejrzano 28 historycznych kadrów High na 7 planszach.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/worldgen/navgraph/tests tests/gis/test_wave_preflight.py tests/gis/test_stage_turn_restrictions.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Zaliczone 365/365 testów łączonych i 77/77 w osobnym przebiegu bramek budżetowych. WYNIKI.md zawiera listę plików i SHA.
+- Następny krok lidera po odbiorze ADR 0360: `git merge --no-ff codex-build12-krtg-s25`, a potem ścisły audyt z przypiętym PBF według WYNIKI.md.
