@@ -3655,3 +3655,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Push-Location tools/pcperf; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests; Pop-Location` oraz cztery zestawy GIS z korzenia worktree.
 - Krok 4. Testy offline: PC perf 331, perf 111, GIS 77, audio 286. Ponowienie PC perf z korzeniem repo w PYTHONPATH rozwiązało błąd zbierania z katalogu pakietu.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b559-s25/po.json`, obejrzeć planszę PNG i archiwalne kadry High, zapisać WYNIKI.md.
+- Krok 5. Obejrzano planszę sondy i cztery archiwalne kadry High clear/overcast. Skopiowano raport i dowody do artifacts/codex-b559-s25. SHA-256 zgodne dla 105/105 plików. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git cherry-pick 6d698ae1a`, następnie pomiar fokusu w playerze zgodnie z WYNIKI.md.
