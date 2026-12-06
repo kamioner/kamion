@@ -21,10 +21,12 @@ def write_frame(directory, name, asphalt, paint=180):
     mask.save(directory / f"{name}_mask.png")
 
 
-def run_report(monkeypatch, output, *directories, expected=None, exit_code=0):
+def run_report(monkeypatch, output, *directories, expected=None, require_ratios=False, exit_code=0):
     argv = [str(SCRIPT), *map(str, directories), "--json", str(output)]
     if expected is not None:
         argv.extend(["--expect-cameras", expected])
+    if require_ratios:
+        argv.append("--require-ratios")
     monkeypatch.setattr(sys, "argv", argv)
     with pytest.raises(SystemExit) as exc:
         runpy.run_path(str(SCRIPT), run_name="__main__")
@@ -96,13 +98,15 @@ def test_unreadable_image_keeps_remaining_measurements(tmp_path, monkeypatch, ca
     assert errors[0].startswith(f"{clear}: camera {first}: cannot read {role} {filename}:")
 
 
-def test_unreadable_alias_does_not_hide_valid_camera(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("require_ratios", [False, True])
+def test_unreadable_alias_does_not_hide_valid_camera(tmp_path, monkeypatch, capsys, require_ratios):
     write_frame(tmp_path, "g3a-eye-s0262", 60)
     write_frame(tmp_path, "g3a_eye_s0262", 90)
     (tmp_path / "g3a-eye-s0262_mask.png").write_bytes(b"not a PNG")
 
     report = run_report(
-        monkeypatch, tmp_path / "metrics.json", tmp_path, expected="g3a-eye-s0262,g3a_eye_s0262", exit_code=1
+        monkeypatch, tmp_path / "metrics.json", tmp_path, expected="g3a-eye-s0262,g3a_eye_s0262",
+        require_ratios=require_ratios, exit_code=1,
     )[str(tmp_path)]
 
     assert set(report) == {"g3a_eye_s0262", "_summary"}
@@ -151,6 +155,7 @@ def test_all_zero_asphalt_has_no_ratio_aggregates(tmp_path, monkeypatch):
     assert summary["paint_median_max"] == 0
 
 
+@pytest.mark.parametrize("require_ratios", [False, True])
 @pytest.mark.parametrize(
     ("failure", "diagnostic"),
     [
@@ -161,7 +166,9 @@ def test_all_zero_asphalt_has_no_ratio_aggregates(tmp_path, monkeypatch):
         ("no_files", "missing frame g3a_eye_s0262.png and mask g3a_eye_s0262_mask.png"),
     ],
 )
-def test_expected_camera_is_checked_in_each_directory(tmp_path, monkeypatch, capsys, failure, diagnostic):
+def test_expected_camera_is_checked_in_each_directory(
+    tmp_path, monkeypatch, capsys, failure, diagnostic, require_ratios,
+):
     clear, overcast = tmp_path / "clear", tmp_path / "overcast"
     camera = "g3a_eye_s0262"
     for directory in (clear, overcast):
@@ -180,7 +187,7 @@ def test_expected_camera_is_checked_in_each_directory(tmp_path, monkeypatch, cap
 
     report = run_report(
         monkeypatch, tmp_path / "metrics.json", clear, overcast,
-        expected="g3a-eye-s0262, g3b_eye_s1582", exit_code=1,
+        expected="g3a-eye-s0262, g3b_eye_s1582", require_ratios=require_ratios, exit_code=1,
     )
     stderr = capsys.readouterr().err
     assert f"{clear}: camera {camera}:" in stderr
@@ -202,3 +209,66 @@ def test_expected_camera_cannot_pair_files_from_different_aliases(tmp_path, monk
     stderr = capsys.readouterr().err
     assert "missing frame g3a-eye-s0262.png" in stderr
     assert "missing mask g3a_eye_s0262_mask.png" in stderr
+
+
+@pytest.mark.parametrize(
+    ("clear_asphalt", "valid", "median"), [((90, 60), 2, 2.5), ((0, 60), 1, 3.0), ((0, 0), 0, None)],
+)
+def test_require_ratios_checks_each_expected_camera_in_each_weather(
+    tmp_path, monkeypatch, capsys, clear_asphalt, valid, median,
+):
+    clear, overcast = tmp_path / "clear", tmp_path / "overcast"
+    cameras = ("g3a_eye_s0262", "g3b_eye_s1582")
+    for camera, clear_level, overcast_level in zip(cameras, clear_asphalt, (120, 90)):
+        write_frame(clear, camera, clear_level)
+        write_frame(overcast, camera, overcast_level)
+    output = tmp_path / "metrics.json"
+    expected = ",".join(cameras)
+    diagnostic_report = run_report(monkeypatch, output, clear, overcast, expected=expected)
+    assert capsys.readouterr().err == ""
+    report = run_report(
+        monkeypatch, output, clear, overcast, expected=expected, require_ratios=True, exit_code=int(valid < 2),
+    )
+
+    assert report == diagnostic_report
+    clear_summary = report[str(clear)]["_summary"]
+    assert (clear_summary["frames"], clear_summary["valid_ratio_frames"], clear_summary["invalid_ratio_frames"]) == (
+        2, valid, 2 - valid,
+    )
+    assert clear_summary["ratio_display_median"] == median
+    assert report[str(overcast)]["_summary"]["valid_ratio_frames"] == 2
+    assert report[str(overcast)]["_summary"]["ratio_display_median"] == 1.75
+    assert capsys.readouterr().err.splitlines() == [
+        f"{clear}: camera {camera}: {camera}.png + {camera}_mask.png: zero_asphalt_median"
+        for camera, level in zip(cameras, clear_asphalt) if level == 0
+    ]
+
+
+@pytest.mark.parametrize("require_ratios", [False, True])
+def test_expected_alias_with_ratio_can_replace_zero_asphalt(tmp_path, monkeypatch, capsys, require_ratios):
+    write_frame(tmp_path, "g3a-eye-s0262", 0)
+    write_frame(tmp_path, "g3a_eye_s0262", 90)
+    write_frame(tmp_path, "extra", 0)
+
+    report = run_report(
+        monkeypatch, tmp_path / "metrics.json", tmp_path, expected="g3a_eye_s0262", require_ratios=require_ratios,
+    )[str(tmp_path)]
+
+    selected = "g3a_eye_s0262" if require_ratios else "g3a-eye-s0262"
+    assert set(report) == {selected, "extra", "_summary"}
+    assert report[selected]["ratio_display"] == (2.0 if require_ratios else None)
+    assert report["extra"]["status"] == "zero_asphalt_median"
+    assert report["_summary"]["valid_ratio_frames"] == int(require_ratios)
+    assert capsys.readouterr().err == ""
+
+
+def test_require_ratios_requires_expected_ids(tmp_path, monkeypatch, capsys):
+    output = tmp_path / "metrics.json"
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(tmp_path), "--require-ratios", "--json", str(output)])
+
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+
+    assert exc.value.code == 2
+    assert "--require-ratios requires --expect-cameras" in capsys.readouterr().err
+    assert not output.exists()
