@@ -3757,3 +3757,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, potem budżety GIS, perf i sonda `proba.py po`.
 - Krok 4. Pierwszy przebieg audio ujawnił syntetyczny cykl 101 ms z nawrotem w 50 ms, przed połową 50,5 ms. Generator próbek testu zapisuje teraz pierwszą próbkę w połowie lub po niej. Czas parkowania i asercje tolerancji pełnego cyklu nadal wynoszą odpowiednio 100 ms i ±1 ms.
 - Następny krok `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, potem GIS, perf i sonda po.
+- Krok 5. PASS offline. Audio 311/311 z ostrzeżeniem Welcha, GIS 77/77, perf 111/111. Sonda zachowała 52 wiersze i 4 pliki dla kontroli oraz dolnej granicy. Nawroty 100, 399 i 402 ms przechodzą z kodu 0 na 1 i publikują 0 plików. SHA-256 zgodny dla pięciu par wejść i ośmiu produktów z udanych prób.
+- Następny krok `Get-Content artifacts/codex-b581-s25/WYNIKI.md` po obejrzeniu PNG i sporządzeniu raportu, potem kopia do centralnych artifacts i kontrola SHA-256.
