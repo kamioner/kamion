@@ -3504,3 +3504,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, ADR 0292 i 0275, HANDOVER oraz raporty rundy 72 i audytu niwelety. Commit `475506c57` już dobiera końce tego samego OSM way; pozostał brak komunikatu CLI przy pustej parze i zależny od kolejności remis kandydatów tego samego way.
 - Następny krok po uzupełnieniu kodu: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_seam_z.py`.
+
+- Krok 2. CLI jawnie zgłasza parę bez dopasowania, w tym w poleceniu wieloparowym. Dodano stabilne rozstrzygnięcie remisu i regresje graf → CLI. Zaliczone 21/21 testów szwów.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b536-s25/pomiar.py` i domknięcie bramek offline.

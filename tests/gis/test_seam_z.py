@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 
@@ -21,6 +22,71 @@ def test_same_position_can_have_different_ways_and_levels():
     assert [(x.node, y.node) for x, y in QA.matched_ends(a, b, SEAM)] == [
         ("a", "b"), ("upper", "upper2"),
     ]
+
+
+def test_tied_ends_are_matched_independent_of_edge_order():
+    a = [end("a", direction=-1.0)]
+    b = [end("b"), end("c")]
+    reverse = dict(SEAM, normal_ab=(-1.0, 0.0))
+    for candidates in (b, b[::-1]):
+        assert list(QA.matched_ends(a, candidates, SEAM)) == [(a[0], b[0])]
+        assert list(QA.matched_ends(candidates, a, reverse)) == [(b[0], a[0])]
+
+
+def write_graph(root, tile, interior_x, candidates):
+    folder = root / "Data" / "Regions" / tile
+    folder.mkdir(parents=True)
+    nodes, edges = [], []
+    for node, y, way in candidates:
+        inside = node + "-inside"
+        nodes.extend([dict(id=node, x=0, y=y, boundary=True), dict(id=inside, x=interior_x, y=y)])
+        edges.append({"from": node, "to": inside, "osm_way": way, "attrs": {"highway": {"v": "service"}},
+                      "geometry": [[0, y], [interior_x, y]]})
+    (folder / "roads.graph.json").write_text(json.dumps(dict(nodes=nodes, edges=edges)), encoding="utf-8")
+    xmin, xmax = sorted((2 * interior_x, 0))
+    (folder / "region.yaml").write_text(
+        f"bbox: {{xmin: {xmin}, ymin: -2, xmax: {xmax}, ymax: 2}}\norigin: {{x: 0, y: 0}}\n",
+        encoding="utf-8",
+    )
+
+
+@pytest.mark.parametrize("direction", ["west:east", "east:west"])
+@pytest.mark.parametrize(("offset", "order"), [(0.04, "correct-first"), (0.04, "wrong-first"),
+                                               (0, "correct-first"), (0, "wrong-first"),
+                                               (0.04, "wrong-only")])
+def test_cli_measures_same_way_or_reports_no_match(tmp_path, monkeypatch, capsys, direction, offset, order):
+    correct = ("east-100", 0, 100)
+    wrong = ("east-200", offset, 200)
+    candidates = {"correct-first": [correct, wrong], "wrong-first": [wrong, correct], "wrong-only": [wrong]}
+    write_graph(tmp_path, "west", -1, [("west-100", 0, 100)])
+    write_graph(tmp_path, "east", 1, candidates[order])
+    monkeypatch.setattr(QA, "ROOT", tmp_path)
+
+    def tris(root, tile, layer, centre, world):
+        z = {"west": 10.0, "east": 10.02}[tile]
+        materials = {"road": "road_asphalt", "road_collision": "collision_asphalt"}
+        return {materials[layer]: flat_triangle(z)} if layer in materials else {}
+
+    monkeypatch.setattr(QA.SS, "tris", tris)
+    report = tmp_path / "report.json"
+    args = [direction, "--ways", "100", "--overrides", "--json", str(report)]
+    code = QA.main(args)
+    output = capsys.readouterr().out
+    results = json.loads(report.read_text(encoding="utf-8"))
+    assert "target:" not in output
+    if order == "wrong-only":
+        assert code == 2 and results == []
+        assert "no matching boundary endpoints on the same OSM way (--ways 100)" in output
+        assert "OK" not in output and "PASS" not in output
+    else:
+        assert code == 0 and len(results) == 1
+        row = results[0]
+        a, b = direction.split(":")
+        delta = 0.02 if a == "west" else -0.02
+        assert (row["osm_way"], row["node_a"], row["node_b"]) == (100, f"{a}-100", f"{b}-100")
+        assert (row["dz"], row["collision_dz"], row["status"]) == (delta, delta, "PASS")
+        assert QA.main(["west:west", *args]) == 2
+        assert "west | west: no matching boundary endpoints" in capsys.readouterr().out
 
 
 def flat_triangle(z):
