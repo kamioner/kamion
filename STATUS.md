@@ -3606,3 +3606,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b554-s25
 - Krok 1. B-554 jest otwarte. Runda 80, HANDOVER i kod potwierdzają, że dodatnie liczniki normalnych i NaN nie wpływają na werdykt bez wierszy usterek. Eksporter liczy liczbę siatek osobno dla obu usterek.
 - Następny krok po dodaniu regresji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_editor_renders.py -k audit_input`.
+
+- Krok 2. Baza: 3 FAIL, 12 PASS w próbach CLI. Brak wiersza normalnych lub NaN daje kod 0, a częściowa lista daje kod 1 bez diagnostyki brakujących wpisów.
+- Następny krok po wdrożeniu kontroli: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
