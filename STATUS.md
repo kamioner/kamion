@@ -3755,3 +3755,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r95-s25/proba.py artifacts/codex-backlog-r95-s25/sonda` po zapisaniu sondy.
 - Krok 3. Odtworzono pominięcie korekty przy −0,927923 dBTP (16×) oraz 100% pozornego otwarcia przy pustej erozji. Testy 108/108, w tym 77/77 wymaganych GIS. Obejrzano PNG sond i archiwalne High clear/overcast przed i po delcie 2.
 - Następny krok: `Get-Content artifacts/codex-backlog-r95-s25/sonda/wyniki.json` i zapis propozycji B-582/B-583 w WYNIKI.md.
+- Krok 4. Raport WYNIKI.md zawiera dwie osobne pozycje B-582/B-583, TOP-20, wiersze odbiorowe i kontrolę dla lidera. Łącznie 112/112 testów. Zweryfikowano kopię dowodów w katalogu centralnym. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r95-s25/WYNIKI.md -Encoding utf8` i zlecenie obu pozycji oddzielnie.
