@@ -3525,3 +3525,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 3. Bramki GIS 77/77, istniejące testy narzędzi 175/175. Obejrzano cztery kadry High z Bokin i potwierdzono sumy z inwentarzem delty 2. Próba D3D pokrywa się z B-253, więc pozostają dwie propozycje, B-541 i B-542.
 - Następny krok: `Get-Content artifacts/codex-backlog-r74-s25/WYNIKI.md` po zapisaniu raportu, następnie weryfikacja kopii centralnej.
 
+- Krok 4. Raport i dowody skopiowano do centralnego `artifacts/codex-backlog-r74-s25`. Zgodność SHA-256 59/59, sprawdzono 30 odsyłaczy. Zmiany tylko w STATUS.md. Świeże VQA #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r74-s25/WYNIKI.md` i zlecenie B-541 oraz B-542 według kryteriów raportu.
+
