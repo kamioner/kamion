@@ -3890,3 +3890,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b602-s25
 - Krok 1. Przeczytano zasady, raport rundy 105 i ADR 0240/0260/0137/0142. HANDOVER, raporty i kod potwierdzają otwarte B-602. Własna próba przed zmianą odtworzyła 0 i raport dla `--check --texel=nan` oraz `--texel=inf`.
 - Następny krok po wdrożeniu walidacji: `pwsh -NoProfile -File artifacts/codex-b602-s25/proba.ps1 -Faza po`.
+- Krok 2. Dodano walidację zakresów przed odczytem wejścia i testy regresji dla obu trybów, zapisu `-inf` ze spacją oraz zerowego biasu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
