@@ -17,12 +17,24 @@ LAB_PHASES = ("enter_s", "lab_ready_s", "return_s")
 
 def read_csv(path, measurement_fields=()):
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        reader = csv.DictReader(stream)
-        header = reader.fieldnames or []
+        reader = csv.reader(stream)
+        header = next(reader, [])
         for field in measurement_fields:
             if header.count(field) > 1:
                 raise ValueError(f"{path}: powielony nagłówek CSV {field!r}")
-        return list(reader)
+        expected = len(header)
+        rows = []
+        for row in reader:
+            if not row:
+                continue
+            actual = len(row)
+            if actual != expected:
+                raise ValueError(
+                    f"{path}: wiersz {reader.line_num}: "
+                    f"oczekiwano {expected} pól, odczytano {actual}"
+                )
+            rows.append(dict(zip(header, row)))
+        return rows
 
 
 def number(raw):

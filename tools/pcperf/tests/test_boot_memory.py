@@ -104,7 +104,8 @@ def append_csv_column(source, target, field):
                 index = header.index(field)
                 writer.writerows([*row, row[index]] for row in rows)
             else:
-                writer.writerows([*row, "synthetic"] for row in rows)
+                notes = ("synthetic, quoted\nsecond line", "")
+                writer.writerows([*row, notes[index % len(notes)]] for index, row in enumerate(rows))
 
 
 @pytest.mark.parametrize(
@@ -145,3 +146,34 @@ def test_analyze_accepts_extra_columns_in_both_csvs(tmp_path):
     append_csv_column(EVENTS, events, "source")
 
     assert boot_memory.analyze(process, events) == boot_memory.analyze(FIXTURES / "wzrost.csv", EVENTS)
+
+
+@pytest.mark.parametrize("filename,source", [("process.csv", "wzrost.csv"), ("events.csv", "events.csv")])
+@pytest.mark.parametrize(
+    "remove_at,extra",
+    [(None, ["380"]), (2, []), (-1, [])],
+    ids=["extra-field", "missing-middle", "missing-final"],
+)
+def test_cli_rejects_wrong_record_width(filename, source, remove_at, extra, tmp_path, monkeypatch, capsys):
+    with (FIXTURES / source).open(newline="", encoding="utf-8-sig") as stream:
+        rows = list(csv.reader(stream))
+    expected = len(rows[0])
+    if remove_at is not None:
+        del rows[-1][remove_at]
+    rows[-1].extend(extra)
+    modified = tmp_path / filename
+    with modified.open("w", newline="", encoding="utf-8") as stream:
+        csv.writer(stream).writerows(rows)
+    process, events = (modified, EVENTS) if filename == "process.csv" else (FIXTURES / "wzrost.csv", modified)
+    monkeypatch.setattr(sys, "argv", ["boot_memory.py", str(process), str(events)])
+
+    with pytest.raises(SystemExit) as error:
+        boot_memory.main()
+
+    assert error.value.code == 2
+    output = capsys.readouterr()
+    assert not output.out
+    assert (
+        f"{modified}: wiersz {len(rows)}: oczekiwano {expected} pól, odczytano {len(rows[-1])}"
+        in output.err
+    )
