@@ -3888,3 +3888,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono dwie luki. Zmiana teksela 0,078 m na NaN/Inf daje w audycie cieni kod 1 → 0. Sprzeczna deklaracja pliku WAV zmienia `loop` na `one_shot` przy kodzie 0. Przejrzano 95/95 wcześniejszych rund. Zaliczone 77 GIS, 12 testów audytu cieni i 18 testów audytu audio. Obejrzano PNG prób oraz archiwum obu pogód.
 - Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r105-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r105-s25/WYNIKI.md'` i weryfikacja skrótów całego kompletu.
+
+## codex-backlog-r105-s25 — przekazanie
+
+- W WYNIKI.md zapisano B-602 i B-603 z odrębnymi plikami, kryteriami odbioru i propozycjami statusu. Skopiowano 45 zweryfikowanych plików dowodowych i listę SHA-256. Świeży odbiór #12 pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r105-s25/WYNIKI.md'` i zlecić obie pozycje osobno.
