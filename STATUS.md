@@ -3649,3 +3649,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r85-s25
 - Krok 1. Baza audytu `c1aa19f97`. Przeczytano zasady, standard grafiki i raport rundy 84. Audyt obejmuje narzędzia offline poza wstrzymaną ścieżką budowy #12.
 - Następny krok: `rg -n '^def |^class ' scripts/stream-report.py tools/telemetry/route_jolt.py tools/pcperf/pc_metrics.py` i deduplikacja względem raportów rund 10–84.
+- Krok 2. Porównano kandydatów z wcześniejszymi rundami i HANDOVER. Wybrano liczniki `focusLost` i `droppedFrames` w ocenie PC (ADR 0266) oraz sprzeczne nagłówki osi w analizie szarpnięć (ADR 0004).
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r85-s25/proba.py`.
