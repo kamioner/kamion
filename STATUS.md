@@ -3626,3 +3626,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. B-556 odtworzone w obu etapach: po zmianie worldHigh na False dalej kod 0 i identyczny stdout (274 i 326 scen). Kontrola z listą Low daje kod 1 w obu etapach. Obejrzano planszę i cztery archiwalne kadry High.
 - Następny krok: `Get-Content artifacts/codex-backlog-r82-s25/pytest.log -Tail 10` po ukończeniu testów.
+
+- Krok 4. Opublikowano WYNIKI.md z jednym zleceniem B-556. Obowiązkowe GIS i testy audytu scen: 153/153. Porównano 4/4 skróty oryginałów i podglądów VQA. Kopia centralna zawiera 36/36 dowodów ze zgodnym SHA-256. Świeże logi i kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r82-s25/proba.py`, następnie zlecić B-556 według WYNIKI.md.
