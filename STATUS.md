@@ -3818,3 +3818,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b590-s25/pytest.log -Tail 30`, następnie dopisać wynik i skopiować dowody do centralnych artifacts.
 - Krok 4. Odbiór offline zaliczony: 89/89 (77 budżetowych GIS i 12 testów generatora GPS). Dodatkowy przebieg: 105/107, dwa błędy na danych DW678 poza generatorem GPS. Świeże kadry i przejazd w playerze UNVERIFIED. Lista kafli do odświeżenia w B-590 jest pusta. Szczegóły w `artifacts/codex-b590-s25/WYNIKI.md`.
 - Następny krok dla lidera po publikacji #12 i integracji: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/ui/build_nav_trips.py --check`. Potem odbiór Win64 w Tykocinie z raportu.
+
+## codex-b592-s25 — odtworzenie luki
+
+- Kod, HANDOVER i raporty potwierdzają otwarte B-592. Sonda rundy 100 zwróciła kod 0 dla obu par mimo spadku pokrycia z 2/2 do 1/2 i wzrostu sky_top z 74,51% do 86,27%.
+- Następny krok po wdrożeniu bramki: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b592.py`.
