@@ -3667,3 +3667,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r87-s25
 - Krok 1. Przeczytano reguły, rundę 86, kontekst ADR i wcześniejsze rozwiązania. Do odtworzenia wybrano spójność inwentarza tekstur Gate 3, błąd dekodowania GPS i kompletność śladu sterowania A/B.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r87-s25/proba.py` z katalogu worktree.
+
+- Krok 2. Bramka tekstur daje FAIL → PASS przy braku wpisu użytej mapy. Błąd ffmpeg odbiera raport zbiorczy GPS i pomiar poprawnego klipu. Wykres sterowania z sukcesem publikuje serię skróconą z 1500 do 1000 próbek.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/scripts/test_plot_input_feel.py tools/audio/tests/test_voice_qa.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
