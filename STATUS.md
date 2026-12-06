@@ -3884,3 +3884,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu trybu odbioru: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/scripts/test_paint_contrast.py`.
 - Krok 2. Dodano tryb `--require-ratios`, wybór mierzalnego aliasu z dwoma ilorazami i regresje CLI. Opis odbioru dopisano do ADR 0049 r7.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/scripts/test_paint_contrast.py`.
+- Krok 3. Odbiór offline OK. Kody przed → po: 0→0, 0→1, 0→1; JSON identyczny. Testy farby 31/31, GIS 77/77. Obejrzano PNG syntetyczne i archiwalne High clear/overcast.
+- Raport i dowody skopiowano do centralnego `artifacts/codex-b601-s25`. Po publikacji #12 lider wykonuje VQA według raportu. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git log --oneline 9adfdc059..codex-b601-s25`, potem zintegrować gałąź i wykonać komendy z WYNIKI.md.
