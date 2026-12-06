@@ -3698,3 +3698,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b569-s25/proba.py przed` po przygotowaniu sondy.
 - Krok 2. Próba bazowa CLI. Cztery wadliwe wywołania dały kod 0 i łącznie 5 PNG, w tym 2 w mieszanej partii. Cztery kontrole dały kod 0 i po 1 PNG.
 - Następny krok `git diff -- tools/telemetry/plot_input_feel.py tests/scripts/test_plot_input_feel.py docs/adr/0312-sterowanie-pc-limit-boczny-onset-klawisza-lusterko-za-naczepa.md` po wdrożeniu walidacji.
+- Krok 3. Wczytywanie sprawdza pierwszą sąsiednią parę z nierosnącym czasem, raportuje numery linii CSV i zachowuje kontrolę granic A/B. Regresje obejmują mieszane partie, oba tryby CLI, puste linie oraz ślady jednopróbkowe. Doprecyzowano ADR 0312.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_plot_input_feel.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz sonda po.

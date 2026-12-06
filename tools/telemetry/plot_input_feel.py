@@ -10,8 +10,9 @@ Usage:
 One PNG per case: command, cab wheel, road-wheel angle, lateral offset (and target), yaw rate, lateral acceleration
 (tractor / trailer), articulation; before = grey, after = blue. One measure per panel, no dual axes.
 With one directory, plot a single blue series without an A/B legend. Every requested case must have a CSV
-in each supplied directory. A/B traces must start and end at the same recorded times.
-Missing CSVs and incompatible time ranges are reported by case and side before any PNG is written (exit 2).
+in each supplied directory. Timestamps must be finite and strictly increasing in CSV order.
+A/B traces must start and end at the same recorded times. Invalid inputs are reported by
+case and side before any PNG is written (exit 2).
 """
 from __future__ import annotations
 
@@ -33,18 +34,24 @@ PANELS = [("cmd", "Komenda (klawisz -1/0/1 / gałka) [-]"), ("column_deg", "Kier
 
 
 def load(p: Path) -> dict[str, np.ndarray]:
-    with p.open() as f:
-        rows = list(csv.DictReader(f))
+    with p.open(newline="") as f:
+        reader = csv.DictReader(f)
+        rows = [(reader.line_num, row) for row in reader]
     if not rows:
         raise ValueError("no samples")
-    return {k: np.array([float(r[k]) for r in rows]) for k in rows[0]}
-
-
-def time_range(trace: dict[str, np.ndarray]) -> tuple[float, float]:
+    trace = {key: np.array([float(row[key]) for _, row in rows]) for key in rows[0][1]}
     t = trace.get("t")
     if t is None or not np.isfinite(t).all():
         raise ValueError("missing or non-finite timestamps")
-    return float(t.min()), float(t.max())
+    violations = np.flatnonzero(t[1:] <= t[:-1])
+    if violations.size:
+        previous = violations[0]
+        current = previous + 1
+        raise ValueError(
+            f"timestamps must strictly increase: CSV line {rows[current][0]} has {t[current]} s, "
+            f"previous sample at line {rows[previous][0]} has {t[previous]} s"
+        )
+    return trace
 
 
 def main() -> None:
@@ -78,7 +85,8 @@ def main() -> None:
             try:
                 trace = load(path)
                 if comparison:
-                    ranges.append(time_range(trace))
+                    t = trace["t"]
+                    ranges.append((float(t[0]), float(t[-1])))
             except ValueError as exc:
                 ap.error(f"{case} ({label or 'pojedynczy'}): {path}: {exc}")
             case_traces.append(trace)
