@@ -3659,3 +3659,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przejęto 98 raportów i manifestów przez indeks Git oraz 8 binariów KNAV. 72 pozostałe pliki nawigacji z .meta są identyczne; zachowano 3 zestawy kamer z gałęzi integracyjnej. Pliki generated w katalogu roboczym pozostają w wersji bazowej.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-build12-integ3-s25/integrate.py verify`, następnie ten sam skrypt z argumentem shared.
+
+- Krok 3. Zgodność opublikowanych produktów 3880/3880 i plików pomocniczych 1348/1348. Względem kopii sprzed publikacji zmieniło się 457 produktów manifestów.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-build12-integ3-s25/gates.ps1 runtime`.
