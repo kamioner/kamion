@@ -3777,3 +3777,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: obejrzeć PNG, opublikować `Get-Content artifacts/codex-b584-s25/WYNIKI.md` oraz porównać SHA-256 kopii centralnej.
 - Krok 5. Obejrzano PNG przed/po i archiwalną planszę High clear/overcast. Opublikowano WYNIKI.md z propozycjami wierszy i kontrolą dla lidera. Zweryfikowano SHA-256 dla 236/236 kopii centralnych i zgodność 4 archiwalnych podglądów z metadanymi. Pomiar i kadry #12 UNVERIFIED, kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b584-s25`, potem przeliczyć zapisany przebieg Win64 #12 według `artifacts/codex-b584-s25/WYNIKI.md`.
+
+### 2026-12-06 — codex-b586-s25, baza B-586
+- Kod i raporty potwierdzają brak bramki pomiaru asfaltu. Sonda rundy 97 daje kod 0 w obu próbach: 2 → 1 próbek i RGB 110/110/110 → 80/80/80 w drugim katalogu.
+- Następny krok: wdrożyć bramkę, następnie uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_static_audit_cli.py`.
