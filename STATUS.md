@@ -3858,3 +3858,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Po korekcie zegara czytnik odrzuca zły `frame_ms` w oknie i CLI zastępuje wcześniejszy JSON diagnozą `invalid_frame_ms`, kod 2. ADR 0333 uzupełniony. Testy celowane 109/109 sprawdzają oba formaty, stare raporty, przebieg kontrolny, wadliwe próbki poza oknem i puste okno.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b596-s25 — odbiór offline
+
+- 909 testów zaliczonych (400 PC, 77 GIS, 114 perf, 318 audio), 20 prób CLI zaliczonych. Obejrzano PNG przed/po i archiwum High clear/overcast. Skopiowano 166 plików dowodowych i potwierdzono SHA-256. Świeży odbiór #12 `UNVERIFIED`, 0 kafli do odświeżenia.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b596-s25/WYNIKI.md'` i kontrola przejazdu oraz kadrów według raportu.
