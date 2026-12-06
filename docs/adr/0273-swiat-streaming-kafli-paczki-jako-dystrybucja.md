@@ -89,6 +89,12 @@ spinane przez punkty wejścia).
    licznikiem zapisanym niezależnie dla tego samego przejazdu (B-541). Rozbieżność daje kod 1.
    Raport tekstowy i pole JSON `frame_end` wskazują stan oraz oczekiwany i odczytany numer.
    Bez niezależnej wartości koniec ma stan `UNVERIFIED`, a pozostałe kryteria nadal wyznaczają kod wyjścia.
+   W pełnej bramce `--max-memory-gap-s SECONDS` pozwala zadeklarować maksymalny odstęp według użytego samplera (B-546).
+   Wymaga co najmniej dwóch skończonych, nieujemnych, ściśle rosnących wartości `t_s`. Przekroczenie limitu odrzuca odbiór
+   i wskazuje oba czasy na krańcach przerwy. W JSON `memory_coverage` oraz w raporcie tekstowym podawany jest maksymalny
+   zmierzony odstęp. Szczyt working set pozostaje dostępny do diagnostyki. Bez limitu pokrycie ma stan `UNVERIFIED`.
+   Kontrola odstępów dotyczy wnętrza dostarczonego śladu. Przy odbiorze trzeba powiązać `mem.csv` z przejazdem i sprawdzić
+   jego początek oraz koniec względem czasu pracy procesu. Dla syntetycznej sondy odbioru B-546 użyto 2 s (`WORKING_VALUE`).
    W pełnej bramce lider może wskazać sceny ładowane na trasie, powtarzając `--expect-ready-scene World_<id>_High_Tile`
    (B-479). Każda wskazana scena wymaga wpisu `[STREAM] ready` z odległością pojazdu większą od 0 m w wybranej sesji.
    Braki są wypisywane z nazwami scen w raporcie tekstowym i tablicy JSON `gate_failures`. Filtr zamknięć szwów
