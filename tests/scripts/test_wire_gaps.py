@@ -65,7 +65,7 @@ def test_wire_gaps(tmp_path, layout, gap_length, wire_px, gaps, transpose):
 
 @pytest.mark.parametrize(
     ("background", "darkening", "gaps"),
-    [(180, 2, (1, 1, 1)), (180, 4, (0, 1, 0)), (90, 2, (1, 1, 0))],
+    [(180, 2, (1, 1, 1)), (180, 4, (0, 1, 0)), (90, 2, (1, 1, None))],
 )
 def test_contrast_conditions(tmp_path, background, darkening, gaps):
     expected = np.zeros((48, 48), dtype=bool)
@@ -76,6 +76,10 @@ def test_contrast_conditions(tmp_path, background, darkening, gaps):
     result = measure_frames(tmp_path, expected, drawn, background=background)
 
     assert tuple(result[key] for key in ("gaps_gt2px", "gaps_alpha", "gaps_bright_bg")) == gaps
+    assert result["sample_status"] == "measured"
+    assert result["wire_px"] == 40
+    assert result["bright_bg_wire_px"] == (40 if background >= 100 else 0)
+    assert result["coverage_pct"] == (75.0 if darkening < 3 else 100.0)
 
 
 @pytest.mark.parametrize(
@@ -200,3 +204,69 @@ def test_cli_reports_empty_automatic_selection(tmp_path):
     assert result.returncode == 1
     assert result.stdout == ""
     assert "No camera PNGs found" in result.stderr
+
+
+@pytest.mark.parametrize("empty_sample", ["equal", "solid-off", "short"])
+def test_cli_reports_no_wire_sample_and_keeps_other_results(camera_folders, empty_sample):
+    with Image.open(camera_folders["off"] / "a-gap.png") as frame:
+        off = frame.copy()
+    if empty_sample == "equal":
+        off.save(camera_folders["on"] / "a-gap.png")
+    if empty_sample == "short":
+        off.paste(40, (8, 24, 19, 25))  # 11 connected pixels
+    off.save(camera_folders["solid"] / "a-gap.png")
+
+    folders = camera_folders.values()
+    normal = run_cli(folders)
+    strict = run_cli(folders, "a-gap", "--require-wire", "b-good")
+
+    assert normal.returncode == 0
+    assert normal.stderr == ""
+    assert strict.returncode == 1
+    assert strict.stderr.splitlines() == ["a-gap: no measurable wire sample (wire_px=0)"]
+    assert strict.stdout == normal.stdout
+    (empty_name, empty_metrics), (good_name, good_metrics) = (
+        line.split(maxsplit=1) for line in strict.stdout.splitlines()
+    )
+    assert empty_name == "a-gap"
+    assert json.loads(empty_metrics) == {
+        "sample_status": "no_wire_sample",
+        "wire_px": 0,
+        "gaps_gt2px": None,
+        "gaps_per_100px": None,
+        "coverage_pct": None,
+        "contrast_p50": None,
+        "contrast_p10": None,
+        "gaps_alpha": None,
+        "bright_bg_wire_px": 0,
+        "gaps_bright_bg": None,
+    }
+    assert good_name == "b-good"
+    measured = json.loads(good_metrics)
+    assert measured["sample_status"] == "measured"
+    assert measured["wire_px"] == measured["bright_bg_wire_px"] == 80
+    assert measured["coverage_pct"] == 100.0
+    assert measured["gaps_gt2px"] == measured["gaps_bright_bg"] == 0
+
+
+def test_require_wire_accepts_measurable_dark_wire(camera_folders):
+    off = np.full((48, 96), 90, dtype=np.uint8)
+    solid = off.copy()
+    solid[24, 8:88] = 20
+    on = solid.copy()
+    on[24, 38:48] = 90
+    for role, frame in (("on", on), ("off", off), ("solid", solid)):
+        Image.fromarray(frame).save(camera_folders[role] / "a-gap.png")
+    result = run_cli(camera_folders.values(), "--require-wire", "a-gap")
+
+    assert result.returncode == 0
+    assert result.stderr == ""
+    camera, payload = result.stdout.split(maxsplit=1)
+    assert camera == "a-gap"
+    measured = json.loads(payload)
+    assert measured["sample_status"] == "measured"
+    assert measured["wire_px"] == 80
+    assert measured["coverage_pct"] == 87.5
+    assert measured["gaps_gt2px"] == measured["gaps_alpha"] == 1
+    assert measured["bright_bg_wire_px"] == 0
+    assert measured["gaps_bright_bg"] is None

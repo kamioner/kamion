@@ -3905,3 +3905,13 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. PASS offline, 544 testy zaliczone. W trzech rozdzielczościach płaskie pary dają 0,00 → 0,00 i nieokreślony iloraz. Szachownica zgadza się z referencją, a pełna macierz archiwalna High zachowuje identyczny raport i 8 JPG. Obejrzano trzy plansze PNG. Zweryfikowano SHA-256 83 plików skopiowanych do centralnych artefaktów. Świeży odbiór #12 `UNVERIFIED`, 0 kafli do odświeżenia.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b604-s25/WYNIKI.md'` i planowy visual QA według raportu.
+
+## codex-b606-s25
+- Krok 1. Sprawdzono HANDOVER, raporty i historię skryptu. B-606 jest otwarte. Odtworzono bazę na pięciu trójkach rundy 107. Dla trzech równych kadrów i solid=off audyt zwraca 0 px, 0 przerw oraz kod 0.
+- Następny krok: `git diff -- scripts/wire_gaps.py tests/scripts/test_wire_gaps.py` po wdrożeniu statusu próbki i trybu --require-wire.
+- Krok 2. Audyt zapisuje status próbki, metryki null dla 0 px i osobny mianownik jasnego tła. Dodano --require-wire i próby regresyjne.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 3. Audyt przewodów i cztery bramki budżetowe GIS: 106 zaliczonych (83,75 s). Log: artifacts/codex-b606-s25/pytest.log.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b606-s25/dowody.py`
+- Krok 4. Obejrzano porównanie sześciu prób PNG przed/po i archiwum High clear/overcast. Tryb zwykły: 0. --require-wire: 1, trzy ID w stderr, sześć wyników w stdout. Raport i dowody skopiowano do centralnego artifacts/codex-b606-s25/.
+- Następny krok dla lidera po publikacji #12: `git log --oneline 5d32ee49a..codex-b606-s25` i kontrola Gate 3 według WYNIKI.md. Świeże Unity UNVERIFIED, kafle do odświeżenia: 0.
