@@ -3900,3 +3900,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b605-s25
 - Krok 1. Przeczytano zasady, raport rundy 106 i wskazane ADR-y. HANDOVER, raporty i historia kodu potwierdzają otwarte B-605. W 23 próbach bazowych R=nan zwróciło 0 krawędzi i kod 0, R=inf 646 i kod 0, a R=30 3 i kod 0.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b605-s25/proba.py artifacts/codex-b605-s25/po`.
+- Krok 2. Walidacja E, N i R oraz liczby argumentów odbywa się przed odczytem grafu. Dodano regresję CLI w kopii bez grafu oraz kontrolę trzech wyników na grafie C.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_near.py tests/gis/test_effective_graph_readers.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
