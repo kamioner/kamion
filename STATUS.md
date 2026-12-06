@@ -3727,3 +3727,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r93-s25
 - Krok 1. Przeczytano reguły, anti-slop, raport rundy 92, wpisy HANDOVER i BACKLOG. Baza `083383d03`. Odrzucono ponowne zgłoszenie rozdzielczości i tieru D3D (B-253).
 - Następny krok `rg -n 'straight|fifth_wheel|coupled' scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py` i deduplikacja pozostałych kandydatów przed sondą CLI.
+- Krok 2. Przeszukano 934 centralne raporty, w tym 83/83 rund 10–92. B-354 naprawia potwierdzenie sprzęgu dla `c50_*`, a ADR 0195 i pasma runnera wymagają siodła i przegubu również w `s080_empty` i `s080_40t`. ADR 0286/0313 i historia kalibracji potwierdzają stałą nazwę `_concat.wav`.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r93-s25/proba.py` na danych syntetycznych w katalogu dowodów.
