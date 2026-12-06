@@ -3513,3 +3513,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 286/286 z jednym ostrzeżeniem o długości okna Welch. Raport i 16 plików dowodowych skopiowano do centralnego artifacts/codex-b536-s25; porównano SHA-256 kopii. Kafle do odświeżenia: 0. Świeże VQA #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12 i przejęciu gałęzi: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B tools/worldgen/qa/seam_z.py s8-02:s8-03 s8-03:s8-02 --ways 183625711 --json "$dowody/b536-s8.json"`.
+
+## codex-b539-s25 — indeks siatki w preflight reimportu
+
+- Krok 1. Sprawdzono instrukcje, ADR 0012, raport rundy 73 i HANDOVER. B-539 pozostaje otwarte: preflight pomija wadliwe odwołania. Baza zawiera rejestrację modułu KRTG z `5f5faff9f`, więc adapter B-538 jest zbędny.
+- Następny krok po dodaniu próby regresji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py -k node_mesh_index`.
