@@ -3521,3 +3521,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Syntetyczny kafel potwierdził 16/16 fałszywych akceptacji wadliwego indeksu. Wszystkie 12 wariantów kontrolnych przeszło. Próby objęły High i Low oraz węzły aktywne i poza sceną.
 - Następny krok po poprawce: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py`.
+
+- Krok 3. Preflight odrzuca każde niepuste odwołanie poza zakresem `meshes` lub o typie innym niż liczba całkowita. Zaliczone 28/28 przypadków B-539 oraz kontrola odczytu bez BIN.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py tests/dist/test_build12_scope_schema.py tests/dist/test_build12_region_scenes.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
