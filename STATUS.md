@@ -3777,3 +3777,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: obejrzeć PNG, opublikować `Get-Content artifacts/codex-b584-s25/WYNIKI.md` oraz porównać SHA-256 kopii centralnej.
 - Krok 5. Obejrzano PNG przed/po i archiwalną planszę High clear/overcast. Opublikowano WYNIKI.md z propozycjami wierszy i kontrolą dla lidera. Zweryfikowano SHA-256 dla 236/236 kopii centralnych i zgodność 4 archiwalnych podglądów z metadanymi. Pomiar i kadry #12 UNVERIFIED, kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b584-s25`, potem przeliczyć zapisany przebieg Win64 #12 według `artifacts/codex-b584-s25/WYNIKI.md`.
+
+## codex-b587-s25
+- Krok 1. Przeczytano reguły, ADR 0240 i 0010 oraz sprawdzono HANDOVER, raport rundy 97 i historię skryptu. B-587 pozostaje otwarte na tej gałęzi. Bramka wylicza wynik z pustej listy rozbieżności.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b587-s25/proba.py przed`.
