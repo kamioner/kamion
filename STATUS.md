@@ -3775,3 +3775,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`, potem budżety GIS, perf z tools/perf i testy audio.
 - Krok 4. PASS offline: PC perf 369/369, GIS 77/77, perf 114/114, audio 313/313 z jednym ostrzeżeniem Welcha. Zweryfikowano zgodność SHA-256 wejść i 16 prawidłowych wyników przed/po. Wygenerowano PNG z pomiaru i planszę archiwalną High clear/overcast.
 - Następny krok: obejrzeć PNG, opublikować `Get-Content artifacts/codex-b584-s25/WYNIKI.md` oraz porównać SHA-256 kopii centralnej.
+- Krok 5. Obejrzano PNG przed/po i archiwalną planszę High clear/overcast. Opublikowano WYNIKI.md z propozycjami wierszy i kontrolą dla lidera. Zweryfikowano SHA-256 dla 236/236 kopii centralnych i zgodność 4 archiwalnych podglądów z metadanymi. Pomiar i kadry #12 UNVERIFIED, kafle 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b584-s25`, potem przeliczyć zapisany przebieg Win64 #12 według `artifacts/codex-b584-s25/WYNIKI.md`.
