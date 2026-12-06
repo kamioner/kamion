@@ -3896,3 +3896,12 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b602-s25/WYNIKI.md` po zapisaniu raportu i skopiowaniu dowodów do katalogu centralnego.
 - Krok 4. Opublikowano WYNIKI.md i dowody w `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b602-s25/`. Zweryfikowano SHA-256 wszystkich 155 skopiowanych plików. Kafle do odświeżenia: 0. Świeży visual QA pozostaje do odbioru lidera.
 - Następny krok lidera po publikacji #12: `git diff 5a44938e6..codex-b602-s25` i kontrola High clear/overcast z komendą z WYNIKI.md.
+
+## codex-b604-s25
+
+- Krok 1. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-604. Sonda przed zmianą odtworzyła pozorny iloraz pełnego HD ×3,41 na jednolitym obrazie. Zapisano również pełną macierz archiwalną High clear i overcast.
+- Następny krok po poprawce filtra: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b604-s25/proba.py po`.
+- Krok 2. Sumy okna 7 × 7 liczone w float64 po odjęciu poziomu pierwszego piksela. Raport jawnie oznacza iloraz przy zerowej bazie. Dodano asercje dla jednolitych klatek i bezpośredniego uśredniania szachownicy z replikacją brzegu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. PASS offline, 544 testy zaliczone. W trzech rozdzielczościach płaskie pary dają 0,00 → 0,00 i nieokreślony iloraz. Szachownica zgadza się z referencją, a pełna macierz archiwalna High zachowuje identyczny raport i 8 JPG. Obejrzano trzy plansze PNG. Zweryfikowano SHA-256 83 plików skopiowanych do centralnych artefaktów. Świeży odbiór #12 `UNVERIFIED`, 0 kafli do odświeżenia.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b604-s25/WYNIKI.md'` i planowy visual QA według raportu.
