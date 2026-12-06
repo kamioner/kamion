@@ -285,6 +285,81 @@ def write_trace(root, run, trace):
 
 
 @pytest.mark.parametrize(
+    ('changes', 'confirmed', 'first_bad'),
+    [
+        ({}, 326, None),
+        ({'parking_in': (slice(120, 130), 0), 'parking_state': (slice(120, 130), 0)},
+         316, ('parking_in', 120, 0, 'not_applied')),
+        ({'parking_in': (slice(None), 0), 'parking_state': (slice(None), 0)},
+         0, ('parking_in', 5, 0, 'not_applied')),
+        ({'parking_in': None}, 0, ('parking_in', 5, None, 'missing_column')),
+        ({'parking_state': None}, 0, ('parking_state', 5, None, 'missing_column')),
+        ({'parking_in': (5, np.nan)}, 325, ('parking_in', 5, 'nan', 'non_finite')),
+        ({'parking_state': (330, np.inf)}, 325, ('parking_state', 330, 'inf', 'non_finite')),
+        ({'parking_in': (10, -np.inf)}, 325, ('parking_in', 10, '-inf', 'non_finite')),
+        ({'parking_state': (120, np.nan)}, 325, ('parking_state', 120, 'nan', 'non_finite')),
+        ({'parking_in': (20, 0.5)}, 325, ('parking_in', 20, 0.5, 'out_of_range')),
+        ({'parking_state': (20, 1.01)}, 325, ('parking_state', 20, 1.01, 'out_of_range')),
+        ({'parking_state': (20, -0.01)}, 325, ('parking_state', 20, -0.01, 'out_of_range')),
+        ({'parking_state': (20, 0.05)}, 325, ('parking_state', 20, 0.05, 'not_applied')),
+        ({'parking_state': (slice(None), 0.051)}, 326, None),
+        ({'parking_in': (slice(0, 5), 0), 'parking_state': (slice(0, 5), 0)}, 326, None),
+        ({'parking_in': (125, 0), 'parking_state': (120, 0)},
+         324, ('parking_state', 120, 0, 'not_applied')),
+    ],
+)
+def test_parking_brake_report(tmp_path, changes, confirmed, first_bad):
+    name = 'park_flat_solo'
+    t = np.arange(10, 341)
+    trace = {'t': t, **{key: np.zeros(t.size) for key in ('x', 'z', 'speed_kmh', *gate12_telemetry.VELOCITY_AXES)},
+             'parking_in': np.ones(t.size), 'parking_state': np.ones(t.size)}
+    for field, change in changes.items():
+        if change is None:
+            del trace[field]
+        else:
+            index, value = change
+            trace[field][index] = value
+    write_trace(tmp_path, name, trace)
+
+    gate12_telemetry.main(str(tmp_path))
+
+    json_report = (tmp_path / 'gate12-summary.json').read_text(encoding='utf-8')
+    assert not re.search(r'\b(?:NaN|Infinity)\b', json_report)
+    run = json.loads(json_report)['devices']['synthetic'][name]
+    physics = run['physics']
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    coverage = physics['parking_brake_coverage']
+    assert (coverage['confirmed_samples'], coverage['window_samples']) == (confirmed, 326)
+    assert f'parking brake {confirmed}/326 confirmed' in report
+    assert physics['pass'] is (first_bad is None)
+    assert physics['drift_m'] == physics['max_speed_kmh'] == physics['max_dv_step_ms'] == 0
+    if first_bad is None:
+        assert coverage['first_bad_sample'] is None
+        assert '| PASS |' in report
+    else:
+        field, index, value, reason = first_bad
+        file = run['telemetry_csv']
+        assert coverage['first_bad_sample'] == {
+            'sample': index + 1, 't_s': index + 10, 'field': field,
+            'value': value, 'reason': reason, 'file': file,
+        }
+        assert '| FAIL parking_brake_confirmed |' in report
+        detail = field if value is None else f'{field} = {float(value) if isinstance(value, int) else value}'
+        assert f"{detail} ({reason.replace('_', ' ')}), sample {index + 1}, t={index + 10}.0 s, {file}" in report
+
+
+@pytest.mark.parametrize('samples', [0, 5])
+def test_parking_brake_requires_nonempty_window(samples):
+    trace = {'t': np.arange(samples), **{key: np.zeros(samples) for key in ('x', 'z', 'speed_kmh')},
+             'parking_in': np.ones(samples), 'parking_state': np.ones(samples)}
+    physics = gate12_telemetry.analyse_run('park_flat_solo', trace, 0)
+    assert not physics['pass']
+    assert physics['parking_brake_coverage'] == {
+        'confirmed_samples': 0, 'window_samples': 0, 'first_bad_sample': None,
+    }
+
+
+@pytest.mark.parametrize(
     ('run', 'coupled', 'error', 'failed_metric'),
     [
         ('c50_40t', 0, 7, 'coupling_confirmed'),
