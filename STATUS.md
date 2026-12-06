@@ -3886,3 +3886,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b600-s25/porownaj.py`
 - Krok 3. Siedem par prób CLI i plansze przed/po sprawdzone. Odbiór offline zaliczony, świeży eksport i kadry #12 `UNVERIFIED`. Raport `artifacts/codex-b600-s25/WYNIKI.md` oraz dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 6afe25dcf..2b85c1d28 -- scripts/gate3_evidence.py tests/gate3/test_texel_density.py`, potem odbiór Unity opisany w WYNIKI.md.
+
+## codex-backlog-r106-s25 — zakres
+
+- Przeczytano reguły, ADR 0260, HANDOVER i raport rundy 105. Audyt obejmuje narzędzia odbioru offline. Zlecenia dla ścieżki budowy #12 są poza zakresem.
+- Następny krok: `git log --oneline -12 -- tools/rendering/windscreen_measure.py scripts/map-audit-near.py` i odtworzenie kandydatów na wejściach kontrolnych.
