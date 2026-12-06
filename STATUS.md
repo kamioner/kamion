@@ -3561,3 +3561,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok dla dowodu przed/po: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b545-s25/porownaj.py`.
 - Krok 3. Porównano 6 wariantów CSV na prostym odcinku i 6 na okręgu przed i po. Obejrzano 2 PNG telemetrii oraz 2 plansze archiwalne DrivingLab High clear/overcast. Testy końcowe: 128/128. WYNIKI.md i dowody skopiowane do artifacts/codex-b545-s25 w repo głównym. Świeży odbiór Unity i playera #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 444162e71..codex-b545-s25 -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py` i odbiór integracyjny według WYNIKI.md.
+
+## codex-b547-s25
+- Krok 1. HANDOVER, ADR 0291, raporty i kod potwierdzają otwartą lukę. W rundzie 77 kopia D3D12 High60 r2 w miejscu r1 zmienia pokrycie z 1/2 na 2/2 i kod z 2 na 0.
+- Następny krok: `Get-Content scripts/d3d-summary.py` i dodać deduplikację pełnego raportu w trybie `--expect` z zachowaniem kontroli metadanych każdej ścieżki.
