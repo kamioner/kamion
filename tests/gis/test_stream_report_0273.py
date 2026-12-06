@@ -149,6 +149,49 @@ def test_full_gate_requires_frame_evidence_and_checks_spike_limit(
             assert "--frames" in reason
 
 
+@pytest.mark.parametrize(("last_frame", "spikes", "expected", "status", "code", "failure"), [
+    (118, 12, 119, "MISMATCH", 1, "frame trace end mismatch (expected 119, got 118)"),
+    (119, 13, 119, "VERIFIED", 1, "13 frames > 33.3 ms (limit 12)"),
+    (119, 12, 119, "VERIFIED", 0, None),
+    (120, 12, 119, "MISMATCH", 1, "frame trace end mismatch (expected 119, got 120)"),
+    (118, 12, None, "UNVERIFIED", 0, None),
+])
+def test_full_gate_checks_expected_last_frame(
+        timely_log, tmp_path, capsys, last_frame, spikes, expected, status, code, failure):
+    frames = tmp_path / "frames.csv"
+    memory = tmp_path / "memory.csv"
+    first_frame = 42
+    rows = (f"{i},{40 if i - first_frame < spikes else 16}\n" for i in range(first_frame, last_frame + 1))
+    frames.write_text("frame,frame_ms\n" + "".join(rows), encoding="utf-8")
+    memory.write_text("working_set_mb\n100\n", encoding="utf-8")
+    args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "100", "--full-gate"]
+    if expected is not None:
+        args += ["--expect-last-frame", str(expected)]
+
+    assert sr.main(args + ["--json"]) == code
+    report = json.loads(capsys.readouterr().out)
+    assert report["frames"]["over_threshold"] == spikes
+    assert report["frame_end"] == {"status": status, "expected": expected, "actual": last_frame}
+    if failure:
+        [reason] = report["gate_failures"]
+        assert failure in reason
+    else:
+        assert report["gate_failures"] == []
+
+    assert sr.main(args) == code
+    expected_display = "not supplied" if expected is None else str(expected)
+    assert f"{status} (expected {expected_display}, actual {last_frame})" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("mode", [[], ["--gate"]])
+def test_expect_last_frame_requires_full_gate(timely_log, capsys, mode):
+    with pytest.raises(SystemExit) as exc_info:
+        sr.main(["--log", str(timely_log), "--expect-last-frame", "0"] + mode)
+    assert exc_info.value.code == 2
+    assert "--expect-last-frame requires --full-gate" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize(("contents", "failure", "sample_count"), [
     ("frame,frame_ms\n15,16\n17,40\n", "line 3: frame gap (previous 15, expected 16, got 17)", 2),
     ("frame,frame_ms\n15,16\n16,40\n16,40\n",
@@ -178,6 +221,11 @@ def test_full_gate_requires_continuous_frame_counter(timely_log, tmp_path, capsy
         report = json.loads(capsys.readouterr().out)
         assert report["frames"] == expected_stats
         assert report["gate_failures"] == ([f"--frames {frames}: {failure}"] if full else [])
+
+    assert sr.main(args + ["--full-gate", "--expect-last-frame", "17", "--json"]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["frame_end"] == {"status": "UNVERIFIED", "expected": 17, "actual": None}
+    assert report["gate_failures"] == [f"--frames {frames}: {failure}"]
 
     assert sr.main(args + ["--full-gate"]) == 1
     assert f"FULL GATE  FAIL: --frames {frames}: {failure}" in capsys.readouterr().out

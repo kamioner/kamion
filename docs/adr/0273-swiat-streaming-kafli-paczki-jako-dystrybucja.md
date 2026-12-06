@@ -85,6 +85,10 @@ spinane przez punkty wejścia).
    Pełna bramka wymaga kolumny `frame` z całkowitymi numerami i przyrostem o jeden między kolejnymi rekordami (B-522).
    Pierwszy rekord może mieć dowolny numer całkowity. Raport wskazuje brak dowodu ciągłości lub fizyczną linię
    pierwszego błędu numeracji i zachowuje statystyki poprawnych czasów klatek.
+   Opcjonalne `--expect-last-frame N` w pełnej bramce porównuje ostatni numer w ciągłym CSV z końcowym
+   licznikiem zapisanym niezależnie dla tego samego przejazdu (B-541). Rozbieżność daje kod 1.
+   Raport tekstowy i pole JSON `frame_end` wskazują stan oraz oczekiwany i odczytany numer.
+   Bez niezależnej wartości koniec ma stan `UNVERIFIED`, a pozostałe kryteria nadal wyznaczają kod wyjścia.
    W pełnej bramce lider może wskazać sceny ładowane na trasie, powtarzając `--expect-ready-scene World_<id>_High_Tile`
    (B-479). Każda wskazana scena wymaga wpisu `[STREAM] ready` z odległością pojazdu większą od 0 m w wybranej sesji.
    Braki są wypisywane z nazwami scen w raporcie tekstowym i tablicy JSON `gate_failures`. Filtr zamknięć szwów

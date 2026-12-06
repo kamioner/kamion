@@ -3,7 +3,8 @@
     uv run python scripts/stream-report.py --log artifacts/logs/win-run-<ts>.log \
         [--frames <persistentDataPath>/diag/frametimes.csv] [--memory artifacts/win/mem.csv] \
         [--session N] [--threshold-ms 33.3] [--max-spikes 12] [--memory-limit-mb 6144] \
-        [--required-scene <tile scene>] [--gate | --full-gate [--expect-ready-scene <tile scene> ...]]
+        [--required-scene <tile scene>] \
+        [--gate | --full-gate [--expect-ready-scene <tile scene> ...] [--expect-last-frame N]]
 
 Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS] ..." (a future region-pack source, ADR 0273 §10 - none in the base game),
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
@@ -12,6 +13,8 @@ logcat dump (Android). --full-gate checks ADR 0273 §7 and requires --frames, --
 It fails if any frame_ms or working_set_mb samples were rejected or if the frame counter is missing
 or discontinuous.
 Each --expect-ready-scene requires a [STREAM] ready with vehicle_m > 0 in the selected session.
+Use --expect-last-frame N with --full-gate to compare the last CSV frame number with independent
+metadata for the same run. Without an expected frame number, the end of the trace is UNVERIFIED.
 --gate checks the log and any supplied telemetry. Either gate exits 1 if a check fails.
 Without either gate, the report is diagnostic and exits 0 after checking the inputs.
 A memory limit requires --memory with working-set samples.
@@ -195,6 +198,8 @@ def parse_frames(path: Path, threshold_ms: float, *, check_continuity: bool = Fa
              "p99": percentile(s, 0.99) if s else None, "max": s[-1] if s else None}
     if continuity_error is not None:
         stats["continuity_error"] = continuity_error
+    elif check_continuity:
+        stats["last_frame"] = previous_frame
     return stats
 
 
@@ -294,10 +299,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--expect-ready-scene", action="append", metavar="SCENE",
                     help="Require a timely ready (vehicle distance > 0 m) for this exact scene "
                          "in the selected session (repeatable, requires --full-gate).")
+    ap.add_argument("--expect-last-frame", type=int, metavar="N",
+                    help="Last frame number from independent metadata for the selected run (requires --full-gate).")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     if a.expect_ready_scene and not a.full_gate:
         ap.error("--expect-ready-scene requires --full-gate")
+    if a.expect_last_frame is not None and not a.full_gate:
+        ap.error("--expect-last-frame requires --full-gate")
     if not math.isfinite(a.threshold_ms):
         ap.error('--threshold-ms must be finite')
     if a.memory_limit_mb is not None and not math.isfinite(a.memory_limit_mb):
@@ -328,7 +337,18 @@ def main(argv: list[str] | None = None) -> int:
     elif a.full_gate or a.memory_limit_mb is not None:
         option = "--full-gate" if a.full_gate else "--memory-limit-mb"
         input_failures.append(f"{option} requires --memory with working_set_mb samples")
+    frame_end = None
     if a.full_gate:
+        actual = frames.pop("last_frame", None) if frames is not None else None
+        expected = a.expect_last_frame
+        end_status = "UNVERIFIED"
+        if expected is not None and actual is not None:
+            if actual == expected:
+                end_status = "VERIFIED"
+            else:
+                end_status = "MISMATCH"
+                input_failures.append(f"--frames {a.frames}: frame trace end mismatch (expected {expected}, got {actual})")
+        frame_end = {"status": end_status, "expected": expected, "actual": actual}
         if frames is not None and (rejected := frames["rejected_frames"]):
             input_failures.append(f"--frames {a.frames}: rejected {rejected} frame_ms sample(s)")
         if mem is not None and (rejected := mem["rejected_working_set_samples"]):
@@ -343,8 +363,11 @@ def main(argv: list[str] | None = None) -> int:
     mode = "full_gate" if a.full_gate else "gate" if a.gate else "diagnostic"
     frame_status = "assessed" if frames is not None and frames["frames"] else "not_assessed"
     if a.json:
-        print(json.dumps({"mode": mode, "log": log, "frames": frames, "frame_status": frame_status,
-                          "memory": mem, "gate_failures": fails}, indent=1))
+        report = {"mode": mode, "log": log, "frames": frames, "frame_status": frame_status,
+                  "memory": mem, "gate_failures": fails}
+        if frame_end is not None:
+            report["frame_end"] = frame_end
+        print(json.dumps(report, indent=1))
     else:
         if selected := log["session"]:
             print(f"SESSION {selected['number']}/{selected['count']}, log lines {selected['start_line']}-{selected['end_line']}")
@@ -368,6 +391,10 @@ def main(argv: list[str] | None = None) -> int:
                       f"> {frames['threshold_ms']} ms: {frames['over_threshold']}")
         if frame_status == "not_assessed":
             print("frames  smoothness not assessed (no valid frame timing evidence)")
+        if frame_end is not None:
+            expected_display = "not supplied" if expected is None else str(expected)
+            actual_display = "unavailable" if actual is None else str(actual)
+            print(f"end     {end_status} (expected {expected_display}, actual {actual_display})")
         if mem:
             ws_peak = mem["peak_working_set_mb"]
             priv_peak = mem["peak_private_mb"]
