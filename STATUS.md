@@ -3743,3 +3743,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: wdrożyć walidację pełnego okna i uruchomić `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`.
 - Krok 3. Dodano wymagane próbki sprzęgu i geometrii z okna od pierwszego gazu do pierwszej próbki zatrzymania włącznie, wraz z diagnostyką JSON/Markdown. Pierwszą próbę testów zakłócił zapis flag jako True/False zamiast 1/0 w syntetycznych CSV. Po skorygowaniu zapisu: 88/88 PASS.
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b578-s25/proba.py po`, następnie budżety GIS, audio i perf.
+- Krok 4. PASS offline: telemetria 88/88, GIS 77/77, audio 303/303 (ostrzeżenie Welcha), perf 111/111. Sonda: cztery PASS → FAIL, w tym wiersz 5401 przy hamowaniu. Wszystkie 7 par CSV ma zgodny SHA-256 i identyczne metryki hamowania.
+- Następny krok `Get-Content artifacts/codex-b578-s25/WYNIKI.md`, potem skopiować raport i dowody do centralnych artifacts i sprawdzić SHA-256.
