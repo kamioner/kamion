@@ -3693,3 +3693,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pełny przebieg siatki drogowej Mickiewicza przy próbce końca 139,05 m dał 12,01% QA. Zmieniono tylko rzędną końca na 139,08 m (WORKING_VALUE) przy zachowaniu 140,296 m na szwie. Przeliczenie obu końcowych siatek nadal do odbioru.
 - Następny krok: pwsh -NoProfile -File artifacts/codex-build12-seamfix-s25/run-measure.ps1 -Tiles bialystok-mickiewicza -SkipPlots
+
+- Odbiór końcowy Jeronik: w310634008 0,08408 m LOD0 i 0,08449 m kolizja na 80 wspólnych pozycjach. w1151531629 brak drugiej powierzchni w 1198 trafieniach LOD0 i 1197 trafieniach kolizji. Na S8 38 sond w kaflu, maksymalna różnica rzędnej 0,0001 m. Testy 114/114. Trwa ostatni przebieg Mickiewicza.
+- Następny krok: Get-Content artifacts/codex-build12-seamfix-s25/after-current.log -Tail 10
