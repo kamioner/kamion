@@ -3910,3 +3910,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Zweryfikowano gałąź i czystą bazę `5d32ee49a`. Przeczytano zasady, raport rundy 107 i wskazane w nim ADR 0022 oraz 0274. Zakres obejmuje propozycje poparte próbami offline.
 - Następny krok: `rg --files scripts tools tests` i deduplikacja względem wcześniejszych raportów, BACKLOG oraz HANDOVER.
+
+- Krok 2. Próby potwierdziły dwie odrębne luki: dodatkowe pole obniża maksimum 0,800 → 0,010 m/s przy kodzie 0, a niedostępne zdjęcie referencyjne zmniejsza wynik montażu 2 → 0. Zapisano wejścia i logi oraz zweryfikowano deduplikację.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_route_jolt.py tests/scripts/test_map_audit_sheets.py`.
