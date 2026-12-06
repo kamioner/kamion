@@ -62,6 +62,55 @@ def test_first_measured_alias_wins_in_sorted_order(tmp_path, monkeypatch):
     assert report["_summary"]["ratio_display_median"] == 3.0
 
 
+@pytest.mark.parametrize("role", ["frame", "mask"])
+@pytest.mark.parametrize("expected", [None, "g3a-eye-s0262,g3b_eye_s1582"])
+@pytest.mark.parametrize("reuse_report", [False, True])
+def test_unreadable_image_keeps_remaining_measurements(tmp_path, monkeypatch, capsys, role, expected, reuse_report):
+    clear, overcast = tmp_path / "clear", tmp_path / "overcast"
+    first, second = "g3a_eye_s0262", "g3b_eye_s1582"
+    write_frame(clear, first, 90)
+    write_frame(clear, second, 60)
+    write_frame(overcast, first, 120)
+    write_frame(overcast, second, 90)
+    output = tmp_path / "metrics.json"
+    if reuse_report:
+        control = run_report(monkeypatch, output, clear, overcast, expected=expected)
+        assert control[str(clear)]["_summary"]["ratio_display_median"] == 2.5
+        assert control[str(overcast)]["_summary"]["ratio_display_median"] == 1.75
+        assert all(weather["_summary"]["frames"] == 2 for weather in control.values())
+        assert capsys.readouterr().err == ""
+
+    filename = f"{first}.png" if role == "frame" else f"{first}_mask.png"
+    broken = clear / filename
+    broken.write_bytes(broken.read_bytes()[:48])
+
+    report = run_report(monkeypatch, output, clear, overcast, expected=expected, exit_code=1)
+
+    assert set(report[str(clear)]) == {second, "_summary"}
+    assert report[str(clear)]["_summary"]["frames"] == 1
+    assert report[str(clear)]["_summary"]["ratio_display_median"] == 3.0
+    assert report[str(overcast)]["_summary"]["frames"] == 2
+    assert report[str(overcast)]["_summary"]["ratio_display_median"] == 1.75
+    errors = capsys.readouterr().err.splitlines()
+    assert len(errors) == 1
+    assert errors[0].startswith(f"{clear}: camera {first}: cannot read {role} {filename}:")
+
+
+def test_unreadable_alias_does_not_hide_valid_camera(tmp_path, monkeypatch, capsys):
+    write_frame(tmp_path, "g3a-eye-s0262", 60)
+    write_frame(tmp_path, "g3a_eye_s0262", 90)
+    (tmp_path / "g3a-eye-s0262_mask.png").write_bytes(b"not a PNG")
+
+    report = run_report(
+        monkeypatch, tmp_path / "metrics.json", tmp_path, expected="g3a-eye-s0262,g3a_eye_s0262", exit_code=1
+    )[str(tmp_path)]
+
+    assert set(report) == {"g3a_eye_s0262", "_summary"}
+    assert report["_summary"]["frames"] == 1
+    assert report["_summary"]["ratio_display_median"] == 2.0
+    assert f"{tmp_path}: camera g3a_eye_s0262: cannot read mask g3a-eye-s0262_mask.png:" in capsys.readouterr().err
+
+
 def test_zero_asphalt_keeps_valid_frame_and_next_weather(tmp_path, monkeypatch, capsys):
     clear = tmp_path / "clear"
     overcast = tmp_path / "overcast"
