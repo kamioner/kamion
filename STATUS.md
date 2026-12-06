@@ -3868,3 +3868,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeczytano zasady, ADR 0177 i 0260. HANDOVER, centralne WYNIKI i kod nie potwierdzają zamknięcia B-599. Sonda przed zmianą zwróciła kod 0 w 8/8 prób. NaN i -1 obniżały medianę z 40,00 do 24,00 ms, a inf dawało trzy percentyle nan.
 - Następny krok po wdrożeniu walidacji: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/test_p99_gpu.py; Pop-Location`.
+
+## codex-b599-s25 — walidacja Gate 3
+
+- Analizator odrzuca zły czas GPU w oknie od pierwszej próbki +25 s. W 4/4 wadliwych próbach CLI zwróciło 1, podało linię 4 i pominęło podsumowanie przycięć. Cztery prawidłowe próby zwróciły 0. Cały tools/perf: 120/120.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

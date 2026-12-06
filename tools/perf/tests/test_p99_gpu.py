@@ -89,3 +89,25 @@ def test_rejects_missing_or_duplicate_gpu_field(tmp_path, capsys, gpu_columns, p
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err == f"{path}: {problem} CSV field 'gpu_ms'\n"
+
+
+@pytest.mark.parametrize("value", ["NaN", "inf", "-inf", "-1", ""])
+def test_invalid_gpu_timing_in_window_suppresses_summary(tmp_path, capsys, value):
+    path = tmp_path / "frametimes.csv"
+    path.write_text(HEADER + WARMUP + f"3,25,50,7,{value}\n4,26,45,11,40\n", encoding="utf-8")
+
+    assert p99_gpu.main([str(path)]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert f"{path}: line 4: invalid gpu_ms {value!r}" in captured.err
+
+
+def test_invalid_gpu_timing_before_window_is_ignored(tmp_path, capsys):
+    path = tmp_path / "frametimes.csv"
+    path.write_text(HEADER + "1,10,16,5,NaN\n2,34.9,100,99,-1\n3,35,50,7,45\n", encoding="utf-8")
+
+    assert p99_gpu.main([str(path)]) is None
+    captured = capsys.readouterr()
+    assert "gpu 1/1 samples" in captured.out
+    assert "spikes gpu>33.3 1/1" in captured.out
+    assert captured.err == ""
