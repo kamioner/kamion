@@ -3714,3 +3714,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok — uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf z tools/perf i test-audio.ps1.
 - Krok 5. GIS 77/77, perf 111/111, audio 303/303 z ostrzeżeniem Welcha. Ponowiony CLI na kopii wejść z rundy 90 zwrócił 0,67 i 1,50 dla brzegów.
 - Następny krok — wygenerować i obejrzeć planszę `artifacts/codex-b573-s25/porownanie.png`, uzupełnić WYNIKI.md i opublikować dowody.
+- Krok 6. Obejrzano obie plansze PNG. WYNIKI.md i dowody opublikowano centralnie, zgodność SHA-256 30/30 plików. Kafle 0, odbiór kamery P11-094 w Unity #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12 — git merge --no-ff codex-b573-s25, następnie pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b573-s25/odbior-unity.ps1.
