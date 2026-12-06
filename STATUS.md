@@ -3675,3 +3675,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r88-s25
 - Krok 1. Przeczytano zasady, raport rundy 87, HANDOVER i ADR 0065, 0145, 0148, 0245, 0266 i 0274. Wybrano do sprawdzenia pokrycie ortofoto, wejście stereo raportu miksu i kompletność telemetrii kół.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r88-s25/proba.py` po przygotowaniu odizolowanych wejść.
+- Krok 2. Sonda potwierdziła trzy luki. Montaż przeszedł przy 0% pokrycia, WAV stereo dał traceback i utratę 2 z 3 plików, a brak kolumn kół dał kod 0 i zerowe wzmocnienia. Do odczytu WAV użyto pakietów z istniejącego cache uv przez wgpy.cmd, po braku soundfile w samym środowisku GIS.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
