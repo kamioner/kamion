@@ -3931,3 +3931,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b611-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r109-s25/pomiary-r109/gps/wejscia' artifacts/codex-b611-s25/po`.
 - Krok 2. Audyt odrzuca miks bez bloku powyżej −70 LUFS i podaje przyczynę w stderr. Wspólne obliczenie zachowuje wartość −99,0 dla process_pack.py. Dodano regresje na prawdziwych WAV stereo i mono.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'` oraz sonda i cztery testy GIS według zlecenia.
+- Krok 3. Sonda przed/po potwierdziła 2 → 1 rekord i PNG w partii stereo. Wadliwe stereo i ciche mono pojedynczo zwracają kod 1. Audio 332 PASS, GIS 77 PASS. Logi i surowe wyniki w artifacts/codex-b611-s25/.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b611-s25/po/podsumowanie.json` i zestawienie PNG oraz raport WYNIKI.md.
