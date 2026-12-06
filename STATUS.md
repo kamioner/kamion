@@ -3720,3 +3720,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r92-s25/proba.py`
 - Krok 3. Sonda CLI odtworzyła B-576 (66 → 63 MB i FAIL/1 → PASS/0) oraz B-577 (4 pomiary → brak nowego JSON). Obejrzano trzy plansze PNG. 23 testy CLI zaliczone.
 - Następny krok: `Get-Content artifacts/codex-backlog-r92-s25/pytest-gis.log -Tail 4`
+- Krok 4. Zamknięto raport rundy 92: B-576 i B-577, po jednym pliku na zlecenie. GIS 77/77, CLI 23/23, trzy plansze obejrzane, 87 kopii dowodów potwierdzonych SHA-256. Unity 0, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r92-s25/WYNIKI.md'` i zlecić B-576 oraz B-577 według kryteriów w raporcie.
