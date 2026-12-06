@@ -3700,3 +3700,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r90-s25/proba.py` i uruchomienie czterech bramek GIS.
 - Krok 3. Sondy potwierdziły utratę 1 z 2 PNG telemetrii w partii i wynik metryki zacieków 60 000 000 zamiast 1,50 dla pionowego śladu na brzegu. Zweryfikowano i obejrzano archiwalne kadry High clear i overcast. Testy przez wgpy.cmd: 86/86, w tym 77/77 bramek GIS.
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r90-s25/proba.py` po dopasowaniu etykiet plansz, następnie zapisać WYNIKI.md i skopiować dowody.
+- Krok 4. Opublikowano WYNIKI.md z B-572 i B-573, TOP-20 z dwiema pozycjami, kryteriami i planem odbioru #12. Obejrzano poprawione plansze. Zweryfikowano linki oraz SHA-256 kopii centralnych. Kafle 0, Unity 0.
+- Następny krok lidera po publikacji #12 `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r90-s25/WYNIKI.md` i zlecenie B-572, następnie B-573.
