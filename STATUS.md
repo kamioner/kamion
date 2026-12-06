@@ -3913,3 +3913,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 3. Audyt przewodów i cztery bramki budżetowe GIS: 106 zaliczonych (83,75 s). Log: artifacts/codex-b606-s25/pytest.log.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b606-s25/dowody.py`
+- Krok 4. Obejrzano porównanie sześciu prób PNG przed/po i archiwum High clear/overcast. Tryb zwykły: 0. --require-wire: 1, trzy ID w stderr, sześć wyników w stdout. Raport i dowody skopiowano do centralnego artifacts/codex-b606-s25/.
+- Następny krok dla lidera po publikacji #12: `git log --oneline 5d32ee49a..codex-b606-s25` i kontrola Gate 3 według WYNIKI.md. Świeże Unity UNVERIFIED, kafle do odświeżenia: 0.
