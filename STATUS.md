@@ -3757,3 +3757,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: obejrzeć `artifacts/codex-b580-s25/przed.png`, `po.png` i planszę High clear/overcast, zapisać `artifacts/codex-b580-s25/WYNIKI.md` oraz zweryfikować kopię centralną.
 - Krok 4. Obejrzano plansze przed/po i archiwalne High clear/overcast. WYNIKI.md i dowody skopiowano centralnie. SHA-256 zgodny dla 23/23 plików. Świeże kadry i telemetria #12 UNVERIFIED. Kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b580-s25`, potem pomiar na CSV z #12 i kontrola Unity według `artifacts/codex-b580-s25/WYNIKI.md`.
+
+## codex-b582-s25
+- Krok 1. Przeczytano reguły, ADR 0010/0328, HANDOVER i raporty. B-582 otwarte. Pełny audyt dwóch WAV rundy 95 potwierdził, że obecna selekcja pozostawia przekroczenie 16× bez korekty.
+- Następny krok po wdrożeniu wspólnego pomiaru: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b582-s25/proba.py','po')`.
