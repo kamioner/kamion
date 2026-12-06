@@ -3586,3 +3586,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Perf 111/111, audio 286/286 (jedno ostrzeżenie SciPy). Obejrzano cztery PNG High clear/overcast na kopiach archiwum. Raport i dowody skopiowano do centralnego artifacts/codex-b550-s25 i potwierdzono SHA-256. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff c9d04fafa..codex-b550-s25 -- scripts/cleanup-artifacts.py tests/scripts/test_cleanup_artifacts.py` i próba na kopii archiwum zgodnie z WYNIKI.md.
+
+## codex-backlog-r80-s25
+- Krok 1. Przeczytano zasady, plan #12, raport rundy 79, BACKLOG i wpisy HANDOVER. Wybrano do sprawdzenia kształt akcesora POSITION w preflighcie GLB i rozjazd liczników siatek z listą problemów w Gate 3. Kandydat D3D dotyczący rozdzielczości odpada jako B-253.
+- Następny krok: `rg -n 'ReadVec3|check_glb_primitives|check_meshes' scripts game/Assets/_Project/World/Import/GlbReader.cs` i sonda offline obu przypadków.
