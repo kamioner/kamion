@@ -3662,3 +3662,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda B-562 dała kody 0/0/1/0. Odrzucone ponowne ładowanie przeszło mimo wpisu o braku WorldRegionRoot i jawnego oczekiwania obu scen. We wszystkich wariantach 121 klatek i 3 próbki pamięci.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py`.
+
+- Krok 4. GIS i raport streamingu: 197/197. Obejrzano planszę sondy i cztery archiwalne kadry High Bokiny clear/overcast przed i po delcie 2. Bieżące przejazdy i kadry #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- WYNIKI.md zawiera B-562, kryteria TOP-20 oraz propozycję do ODBIOR-12. W centralnym artifacts/codex-backlog-r86-s25 zweryfikowano SHA-256 40/40 plików.
+- Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r86-s25/proba.py`, następnie zlecić B-562 według WYNIKI.md.
