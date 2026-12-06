@@ -14,6 +14,8 @@ in the output dir (default: artifacts/map-audit-r9). Each run also has its own m
 Paths to runs, sheets and thumbnails in both manifests are relative to the output dir.
 Montage writes JPEGs directly to the output dir (default: artifacts/map-audit-r9/montage)
 and returns 1 if a target already exists, preserving the existing file.
+Ortho panels with partial coverage show a hatched NoData area and its coverage.
+Frames with zero ortho coverage are skipped and cause exit 1.
 """
 from __future__ import annotations
 
@@ -57,12 +59,15 @@ def font(sz):
         return ImageFont.load_default()
 
 
-def label(im, text, sz=20):
+def label(im, text, sz=20, *, y=0, fit=False):
     d = ImageDraw.Draw(im)
     f = font(sz)
     w = d.textlength(text, font=f)
-    d.rectangle([0, 0, w + 10, sz + 8], fill=(0, 0, 0))
-    d.text((5, 3), text, fill=(255, 255, 0), font=f)
+    if fit and w + 10 > im.width:
+        f = font(max(1, int(sz * max(1, im.width - 10) / w)))
+        w = d.textlength(text, font=f)
+    d.rectangle([0, y, w + 10, y + sz + 8], fill=(0, 0, 0))
+    d.text((5, y + 3), text, fill=(255, 255, 0), font=f)
     return im
 
 
@@ -156,23 +161,43 @@ def _write_sheets(files, run_dir, cols, rows, tw):
 _ORTHO = None
 
 
-def ortho_crop(e, n, heading_deg, ahead=70.0, behind=15.0, half_w=35.0, px_per_m=4.0):
-    """Ortho window rotated so the travel direction is up; camera = red dot. Returns PIL image."""
+def _read_ortho(bounds):
     global _ORTHO
     import rasterio
     from rasterio.windows import from_bounds
+
     if _ORTHO is None:
         _ORTHO = rasterio.open(raw(f"Data/raw/derived/{REGION}/ortho_0p25m.tif"))
-    ds = _ORTHO
+    win = from_bounds(*bounds, _ORTHO.transform)
+    bands = [1, 2, 3]
+    rgb = _ORTHO.read(bands, window=win, boundless=True, fill_value=0)
+    valid = np.all(_ORTHO.read_masks(bands, window=win, boundless=True) != 0, axis=0)
+    return Image.fromarray(np.moveaxis(rgb, 0, -1).astype(np.uint8)), Image.fromarray(valid)
+
+
+def _mark_nodata(im, valid):
+    coverage = np.count_nonzero(valid) / (valid.width * valid.height)
+    if 0 < coverage < 1:
+        y, x = np.ogrid[:im.height, :im.width]
+        hatch = Image.fromarray(np.where((x + y) % 16 < 5, 255, 0).astype(np.uint8))
+        fill = Image.new("RGB", im.size, (75, 55, 87))
+        fill.paste((225, 194, 237), mask=hatch)
+        im.paste(fill, mask=valid.point(lambda bit: 255 - bit))
+    return coverage
+
+
+def ortho_crop(e, n, heading_deg, ahead=70.0, behind=15.0, half_w=35.0, px_per_m=4.0):
+    """Return the rotated image with camera marker and the valid fraction of its final window."""
     r = math.hypot(max(ahead, behind), half_w) + 2
     x, y = e + OX, n + OY
-    win = from_bounds(x - r, y - r, x + r, y + r, ds.transform)
-    a = ds.read([1, 2, 3], window=win, boundless=True, fill_value=0)
-    im = Image.fromarray(np.moveaxis(a, 0, -1).astype(np.uint8))
+    im, valid = _read_ortho((x - r, y - r, x + r, y + r))
     s = im.width / (2 * r)
-    im = im.rotate(heading_deg, resample=Image.BICUBIC, center=(im.width / 2, im.height / 2))  # CCW by heading -> heading up
     cx, cy = im.width / 2, im.height / 2
-    im = im.crop((int(cx - half_w * s), int(cy - ahead * s), int(cx + half_w * s), int(cy + behind * s)))
+    box = (int(cx - half_w * s), int(cy - ahead * s), int(cx + half_w * s), int(cy + behind * s))
+    # Apply the same geometry to both layers. Nearest-neighbor keeps validity binary.
+    im = im.rotate(heading_deg, resample=Image.BICUBIC, center=(cx, cy)).crop(box)
+    valid = valid.rotate(heading_deg, resample=Image.NEAREST, center=(cx, cy)).crop(box)
+    coverage = _mark_nodata(im, valid)
     d = ImageDraw.Draw(im)
     px, py = half_w * s, ahead * s
     d.ellipse([px - 6, py - 6, px + 6, py + 6], outline=(255, 0, 0), width=3)
@@ -180,18 +205,27 @@ def ortho_crop(e, n, heading_deg, ahead=70.0, behind=15.0, half_w=35.0, px_per_m
     for m in (20, 40, 60):
         if m < ahead:
             d.line([px - 8, py - m * s, px + 8, py - m * s], fill=(255, 255, 0), width=2)
-    return im
+    return im, coverage
 
 
 def ortho_top(e, n, half=45.0):
-    global _ORTHO
-    import rasterio
-    from rasterio.windows import from_bounds
-    if _ORTHO is None:
-        _ORTHO = rasterio.open(raw(f"Data/raw/derived/{REGION}/ortho_0p25m.tif"))
     x, y = e + OX, n + OY
-    a = _ORTHO.read([1, 2, 3], window=from_bounds(x - half * 2.17, y - half, x + half * 2.17, y + half, _ORTHO.transform), boundless=True, fill_value=0)
-    return Image.fromarray(np.moveaxis(a, 0, -1).astype(np.uint8))
+    im, valid = _read_ortho((x - half * 2.17, y - half, x + half * 2.17, y + half))
+    return im, _mark_nodata(im, valid)
+
+
+def _coverage_caption(cmd, cid, coverage):
+    if coverage == 0:
+        print(f'{cmd}: camera "{cid}" has 0% ortho coverage in "{_ORTHO.name}"; frame skipped', file=sys.stderr)
+        return None
+    if coverage == 1:
+        return "100%"
+    percent = 100 * coverage
+    if percent < 0.1:
+        return "<0.1%"
+    if percent > 99.9:
+        return ">99.9%"
+    return f"{percent:.1f}%"
 
 
 def mapillary_near(lat, lon, heading, max_d=40.0, tol=50.0):
@@ -223,15 +257,24 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
     out = (AUD / "montage" if output_dir is None else output_dir).resolve()
     out.mkdir(parents=True, exist_ok=True)
     rd = render_dir or (AUD / "renders/High-overcast")
+    status = 0
     for cid in ids:
         r = idx[cid]
         e, n, hd = float(r["E"]), float(r["N"]), float(r["heading_deg"])
+        top = r["kind"] == "rondo_above"
+        orth, coverage = ortho_top(e, n) if top else ortho_crop(e, n, hd)
+        coverage_text = _coverage_caption("montage", cid, coverage)
+        if coverage_text is None:
+            status = 1
+            continue
         game = Image.open(rd / f"{cid}.png").convert("RGB"); game.thumbnail((960, 960))
         H = game.height
-        top = r["kind"] == "rondo_above"
-        orth = ortho_top(e, n) if top else ortho_crop(e, n, hd)
         orth = orth.resize((round(orth.width * H / orth.height), H))
-        parts = [label(game, f"GRA {cid}", 16), label(orth, "GUGiK orto 2024 (kierunek jazdy w gore)" if not top else "GUGiK orto 2024 (N w gore)", 14)]
+        orientation = "N w gore" if top else "kierunek jazdy w gore"
+        label(orth, f"GUGiK orto 2024 ({orientation})", 14, fit=True)
+        if coverage < 1:
+            label(orth, f"Pokrycie {coverage_text} | Kreski: brak danych", 14, y=22, fit=True)
+        parts = [label(game, f"GRA {cid}", 16), orth]
         cap = ""
         if not top:
             b = mapillary_near(float(r["lat"]), float(r["lon"]), hd)
@@ -257,8 +300,8 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
         except Exception:
             name.unlink()
             raise
-        print(name.relative_to(REPO) if name.is_relative_to(REPO) else name, cap)
-    return 0
+        print(name.relative_to(REPO) if name.is_relative_to(REPO) else name, f"coverage={coverage_text}", cap)
+    return status
 
 
 def main():
@@ -283,10 +326,18 @@ def main():
         return montage(a.ids, a.tag, rd, output_dir=a.output_dir)
     else:
         idx = index()
+        status = 0
         for cid in a.ids:
             r = idx[cid]
-            im = ortho_crop(float(r["E"]), float(r["N"]), float(r["heading_deg"]))
+            im, coverage = ortho_crop(float(r["E"]), float(r["N"]), float(r["heading_deg"]))
+            coverage_text = _coverage_caption("ortho", cid, coverage)
+            if coverage_text is None:
+                status = 1
+                continue
+            if coverage < 1:
+                label(im, f"Pokrycie {coverage_text} | Kreski: brak danych", 14, fit=True)
             p = AUD / "ortho" / f"{cid}.jpg"; p.parent.mkdir(parents=True, exist_ok=True); im.save(p, quality=88); print(p)
+        return status
 
 
 if __name__ == "__main__":

@@ -3682,3 +3682,13 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. Gate 3 i GIS 227 zaliczonych, 6 pominiętych; audio 286 zaliczonych; perf 111 zaliczonych. Siedem par sondy ma zgodne hasze wejść. Trzy niespójne przypadki zmieniły PASS/0 na FAIL/1. Obejrzano planszę i archiwalne kadry High clear oraz overcast.
 - Raport i dowody skopiowano do centralnego `artifacts/codex-b563-s25`, zgodność SHA-256 151/151 plików. Świeży odbiór #12 `UNVERIFIED`. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 `& ./scripts/gate3-evidence.ps1 -Region bialystok-industrial-c -Tiers High -Lightings clear,overcast -Width 1920 -Height 1080 -OutDir <katalog-fazy>` zgodnie z procedurą slotu w WYNIKI.md.
+
+## codex-b566-s25
+- Krok 1. Raport rundy 88, HANDOVER i historia skryptu potwierdzają otwarte B-566. Oba warianty ortofoto czytają RGB poza granicą rastra bez maski. Przeczytano zasady, standard grafiki oraz ADR 0010 i 0066.
+- Następny krok `git diff -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py` po dodaniu odczytu maski, oznaczania luk i regresji.
+- Krok 2. Montaż i ortho liczą pokrycie po wykadrowaniu, kreskują luki i pomijają kadry z zerowym pokryciem. Dodano regresje na syntetycznych GeoTIFF, także dla poprawnych czarnych pikseli i kadru obróconego.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz sonda przed/po.
+- Krok 3. Sonda przed/po: przy pokryciu 0% obydwa kadry zmieniły kod 0 → 1 i publikację 2 → 0 JPEG. Obejrzano PNG pięciu przypadków oraz archiwalne High clear i overcast. Podpis źródła dopasowano do szerokości wąskiego panelu. Odczyt r9 dla dwóch kamer dał 100%.
+- Następny krok `Get-Content artifacts/codex-b566-s25/pytest.log, artifacts/codex-b566-s25/audio.log, artifacts/codex-b566-s25/perf.log` po zakończeniu testów, następnie skopiowanie dowodów i raportu do centralnych artifacts.
+- Krok 4. Montaż/GIS 109/109, perf 111/111, audio 288/288 z jednym ostrzeżeniem Welcha. WYNIKI.md i dowody skopiowane centralnie, zgodność SHA-256 83/83. Kafle 0, świeże kadry i montaże #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b566-s25` i odbiór High clear/overcast według WYNIKI.md.

@@ -5,8 +5,11 @@ import runpy
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
+import rasterio
 from PIL import Image, ImageDraw, UnidentifiedImageError
+from rasterio.transform import from_origin
 
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/map-audit-sheets.py"
@@ -265,13 +268,13 @@ def test_montage_keeps_both_weathers_and_rejects_collisions(tag, tmp_path, monke
     monkeypatch.setitem(main.__globals__, "REPO", repo)
     monkeypatch.setitem(main.__globals__, "AUD", audit)
     monkeypatch.setitem(main.__globals__, "raw", lambda path: tmp_path / Path(path).name)
-    monkeypatch.setitem(main.__globals__, "ortho_crop", lambda *_: Image.new("RGB", (480, 210), "gray"))
+    monkeypatch.setitem(main.__globals__, "ortho_crop", lambda *_: (Image.new("RGB", (480, 210), "gray"), 1.0))
     labels = []
     label = main.__globals__["label"]
 
-    def record_label(image, caption, size):
+    def record_label(image, caption, size, **kwargs):
         labels.append(caption)
-        return label(image, caption, size)
+        return label(image, caption, size, **kwargs)
 
     monkeypatch.setitem(main.__globals__, "label", record_label)
 
@@ -318,6 +321,99 @@ def test_montage_keeps_both_weathers_and_rejects_collisions(tag, tmp_path, monke
     assert status == 1
     assert str(default) in messages.err
     assert hashlib.sha256(default.read_bytes()).hexdigest() == first_digest
+
+
+@pytest.mark.parametrize(("kind", "heading"), [("rondo_above", 0), ("road", 45)])
+@pytest.mark.parametrize("case", ["full", "outside", "edge", "nodata", "all-nodata", "mask"])
+def test_montage_uses_ortho_coverage_in_camera_window(kind, heading, case, tmp_path, monkeypatch, capsys):
+    main = runpy.run_path(str(SCRIPT))["main"]
+    globals_ = main.__globals__
+    audit = tmp_path / "audit"
+    cameras = audit / "cameras"
+    cameras.mkdir(parents=True)
+    camera = "au_probe"
+    (cameras / "audit_cameras.index.csv").write_text(
+        f"id,E,N,heading_deg,kind,lat,lon\n{camera},0,0,{heading},{kind},{LAT},{LON}\n",
+        encoding="utf-8",
+    )
+    Image.new("RGB", (480, 270), (83, 97, 112)).save(tmp_path / f"{camera}.png")
+    (tmp_path / "manifest.jsonl").write_text("", encoding="utf-8")
+    raster = tmp_path / "ortho_0p25m.tif"
+    shift = {"outside": 1000, "edge": 120}.get(case, 0)
+    transform = from_origin(globals_["OX"] - 128 + shift, globals_["OY"] + 128, 0.5, 0.5)
+    pixels = np.full((3, 512, 512), 110, dtype=np.uint8)
+    if case == "nodata":
+        pixels[0, 226:264, 246:280] = 0  # Invalid even when the other two RGB bands have values.
+    if case == "all-nodata":
+        pixels[:] = 0
+    if case == "mask":
+        pixels[:, 226:264, 226:246] = 0  # Valid black samples next to an internal mask gap.
+    with rasterio.open(
+        raster, "w", driver="GTiff", width=512, height=512, count=3, dtype="uint8",
+        crs="EPSG:2180", transform=transform, nodata=0 if case in ("nodata", "all-nodata") else None,
+    ) as ds:
+        ds.write(pixels)
+        if case == "mask":
+            valid = np.full((512, 512), 255, dtype=np.uint8)
+            valid[226:264, 246:280] = 0
+            ds.write_mask(valid)
+
+    output = tmp_path / "montage"
+    monkeypatch.setitem(globals_, "AUD", audit)
+    monkeypatch.setitem(globals_, "raw", lambda path: tmp_path / Path(path).name)
+    monkeypatch.setattr(sys, "argv", [
+        str(SCRIPT), "montage", camera, "--render-dir", str(tmp_path), "--output-dir", str(output),
+    ])
+    target = output / f"{camera}.jpg"
+    empty = case in ("outside", "all-nodata")
+    try:
+        assert main() == (1 if empty else 0)
+        messages = capsys.readouterr()
+        if empty:
+            assert camera in messages.err and str(raster) in messages.err and "0%" in messages.err
+            assert not target.exists()
+            return
+
+        assert ("coverage=100%" in messages.out) == (case == "full")
+        with Image.open(target) as montage:
+            panel = np.asarray(montage.crop((484, 44, montage.width, montage.height)), dtype=int)
+        hatch = (panel[:, :, 2] - panel[:, :, 1] > 28) & (panel[:, :, 0] - panel[:, :, 1] > 15)
+        assert bool(hatch.any()) == (case != "full")
+        if case == "mask":
+            assert (panel.max(axis=2) < 12).any()
+        if kind == "road":
+            marker = (panel[:, :, 0] > 180) & (panel[:, :, 1] < 65) & (panel[:, :, 2] < 65)
+            assert marker.any()
+    finally:
+        if globals_["_ORTHO"] is not None:
+            globals_["_ORTHO"].close()
+
+
+def test_ortho_coverage_excludes_pixels_outside_rotated_crop(tmp_path, monkeypatch, capsys):
+    main = runpy.run_path(str(SCRIPT))["main"]
+    globals_ = main.__globals__
+    cameras = tmp_path / "cameras"
+    cameras.mkdir()
+    (cameras / "audit_cameras.index.csv").write_text(
+        "id,E,N,heading_deg\nbehind,0,0,90\ninside,-40,0,90\n", encoding="utf-8",
+    )
+    # The entire raster is behind the first camera (facing east), inside the padded read.
+    raster = tmp_path / "ortho.tif"
+    with rasterio.open(
+        raster, "w", driver="GTiff", width=40, height=40, count=3, dtype="uint8",
+        crs="EPSG:2180", transform=from_origin(globals_["OX"] - 50, globals_["OY"] + 10, 0.5, 0.5),
+    ) as ds:
+        ds.write(np.full((3, 40, 40), 140, dtype=np.uint8))
+    monkeypatch.setitem(globals_, "AUD", tmp_path)
+    monkeypatch.setitem(globals_, "raw", lambda _: raster)
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), "ortho", "behind", "inside"])
+    try:
+        assert main() == 1
+        assert "behind" in capsys.readouterr().err
+        assert {p.name for p in (tmp_path / "ortho").glob("*.jpg")} == {"inside.jpg"}
+    finally:
+        if globals_["_ORTHO"] is not None:
+            globals_["_ORTHO"].close()
 
 
 @pytest.fixture
