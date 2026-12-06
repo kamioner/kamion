@@ -3545,3 +3545,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-06 — codex-b544-s25, odtworzenie
 - Sprawdzono HANDOVER, raporty i kod. B-544 jest otwarte. Archiwum ADR 0291 daje kod 0 dla 8 raportów i kod 0 dla 7 przy 60 FPS z pokryciem D3D12 równym 1/2.
 - Następny krok: rozszerzyć `scripts/d3d-summary.py` o plan FPS i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+## 2026-12-06 — codex-b544-s25, tryb ścisły
+- Dodano powtarzalne `--expect FPS=POWTÓRZENIA` i udokumentowano kontrakt w ADR 0291. Testy D3D: 62/62.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

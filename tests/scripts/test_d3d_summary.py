@@ -28,11 +28,78 @@ def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label
     (directory / "pc-report.json").write_text(json.dumps(report), encoding="utf-8")
 
 
-def run_summary(root, monkeypatch, capsys):
-    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(root)])
+def run_summary(root, monkeypatch, capsys, *args):
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(root), *args])
     with pytest.raises(SystemExit) as result:
         runpy.run_path(str(SCRIPT), run_name="__main__")
     return result.value.code, capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("scenario", "expected_counts", "expected_code"), [
+    ("full", "Direct3D11=2/2, Direct3D12=2/2. komplet.", 0),
+    ("missing_run", "Direct3D11=2/2, Direct3D12=1/2. brak Direct3D12.", 2),
+    ("missing_mode", "Direct3D11=0/2, Direct3D12=0/2. brak Direct3D11, Direct3D12.", 2),
+    ("invalid_and_broken", "Direct3D11=2/2, Direct3D12=0/2. brak Direct3D12.", 2),
+])
+def test_explicit_repetition_plan(tmp_path, monkeypatch, capsys, scenario, expected_counts, expected_code):
+    for fps in (60, 1000):
+        if fps == 60 and scenario == "missing_mode":
+            continue
+        for api in ("Direct3D11", "Direct3D12"):
+            for rep in (1, 2):
+                run = f"{api}-{fps}-r{rep}"
+                verdict = "PASS"
+                if fps == 60 and api == "Direct3D12":
+                    if scenario == "invalid_and_broken":
+                        verdict = "INVALID"
+                        if rep == 2:
+                            directory = tmp_path / run
+                            directory.mkdir()
+                            (directory / "pc-report.json").write_text("{", encoding="utf-8")
+                            continue
+                    elif rep == 1:
+                        if scenario == "missing_run":
+                            continue
+                        verdict = "FAIL"
+                write_report(tmp_path, run, api, 17.50, verdict, build_label="abc", target_fps=fps)
+                write_meta(tmp_path, run, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=2", "--expect", "1000=2")
+
+    assert code == expected_code
+    assert f"Pokrycie trybu 60 FPS: {expected_counts}" in output
+    assert "Pokrycie trybu 1000 FPS: Direct3D11=2/2, Direct3D12=2/2. komplet." in output
+    assert ("Zestaw A/B kompletny." in output) == (expected_code == 0)
+    if scenario == "full":
+        assert "| Direct3D12-60-r1 | Direct3D12 | FAIL |" in output
+    if scenario == "invalid_and_broken":
+        assert "| Direct3D12-60-r1 | Direct3D12 | INVALID |" in output
+        assert "| Direct3D12-60-r2 | - | BŁĄD:" in output
+
+
+@pytest.mark.parametrize("plan", [("60",), ("0=2",), ("60=0",), ("60=1", "60=2")])
+def test_invalid_plan_is_rejected(tmp_path, monkeypatch, capsys, plan):
+    args = [argument for entry in plan for argument in ("--expect", entry)]
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *args)
+    assert code == 2
+    assert not output
+
+
+@pytest.mark.parametrize(("field", "different", "label"), [
+    ("contentHash", OTHER_CONTENT_HASH, "danych"),
+    ("exeSha256", OTHER_EXE_SHA, "EXE"),
+])
+def test_complete_plan_still_requires_matching_hashes(tmp_path, monkeypatch, capsys, field, different, label):
+    write_pair(tmp_path)
+    meta = {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA}
+    write_meta(tmp_path, "d3d11", meta)
+    write_meta(tmp_path, "d3d12", {**meta, field: different})
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == 2
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    assert f"Zgodność {label} A/B: NIEZGODNE." in output
 
 
 @pytest.mark.parametrize(("api", "counts", "missing"), [
