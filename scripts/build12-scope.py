@@ -227,14 +227,23 @@ def check_glb_node_transforms(nodes: object) -> None:
 def check_glb_primitives(document: dict, accessor_count: int) -> None:
     nodes = document.get("nodes")
     meshes = document.get("meshes")
-    if not isinstance(nodes, list) or not isinstance(meshes, list):
+    if not isinstance(nodes, list):
         return
+    if not isinstance(meshes, list):
+        meshes = []
 
     # GlbReader iteruje po całej tablicy nodes, niezależnie od sceny.
     checked_meshes = set()
-    for node in nodes:
+    for node_index, node in enumerate(nodes):
         mesh_index = node.get("mesh") if isinstance(node, dict) else None
-        if type(mesh_index) is not int or not 0 <= mesh_index < len(meshes) or mesh_index in checked_meshes:
+        if mesh_index is None:
+            continue
+        if type(mesh_index) is not int or not 0 <= mesh_index < len(meshes):
+            raise ValueError(
+                f"nodes[{node_index}].mesh={mesh_index!r}: "
+                f"oczekiwano całkowitego indeksu w tablicy meshes (liczba siatek: {len(meshes)})"
+            )
+        if mesh_index in checked_meshes:
             continue
         checked_meshes.add(mesh_index)
         mesh = meshes[mesh_index]
