@@ -3808,3 +3808,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 155 testów zaliczonych (78 D3D + 77 GIS). Kontrola High/60: 1/1 + 1/1, kod 0. `null` i −1: 1/1 + 0/1, kod 2. Obejrzano kadry archiwalne i planszę pomiarów. Kafle do odświeżenia: 0. Raport i dowody skopiowane do centralnych artefaktów.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b588-s25/WYNIKI.md' -Encoding utf8`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1`.
+
+## codex-b590-s25
+- Krok 1. Przeczytano zasady, raport rundy 99, B-383 i ADR 0285/0302/0303. Historia i raporty potwierdzają, że B-590 jest otwarte. Sonda przed zmianą odtworzyła wybór zależny od kolejności (29,98 m).
+- Następny krok: `git diff -- tools/ui/build_nav_trips.py tests/scripts/test_build_nav_trips.py` po walidacji punktów końcowych i dodaniu regresji.
