@@ -3522,3 +3522,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 2. Przeszukano 878 raportów, w tym 64 rundy 10–73. Sondy odtworzyły zgodność D3D mimo podmiany rozdzielczości lub tieru, przejście pełnej bramki po usunięciu końcowej klatki oraz brak kontroli zapisanego manifestu postbuild. Materiał w `artifacts/codex-backlog-r74-s25/proby.json`.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tests/scripts/test_d3d_summary.py tests/dist/test_postbuild_windows.py`.
 
+- Krok 3. Bramki GIS 77/77, istniejące testy narzędzi 175/175. Obejrzano cztery kadry High z Bokin i potwierdzono sumy z inwentarzem delty 2. Próba D3D pokrywa się z B-253, więc pozostają dwie propozycje, B-541 i B-542.
+- Następny krok: `Get-Content artifacts/codex-backlog-r74-s25/WYNIKI.md` po zapisaniu raportu, następnie weryfikacja kopii centralnej.
+
