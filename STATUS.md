@@ -3757,3 +3757,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: obejrzeć `artifacts/codex-b580-s25/przed.png`, `po.png` i planszę High clear/overcast, zapisać `artifacts/codex-b580-s25/WYNIKI.md` oraz zweryfikować kopię centralną.
 - Krok 4. Obejrzano plansze przed/po i archiwalne High clear/overcast. WYNIKI.md i dowody skopiowano centralnie. SHA-256 zgodny dla 23/23 plików. Świeże kadry i telemetria #12 UNVERIFIED. Kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b580-s25`, potem pomiar na CSV z #12 i kontrola Unity według `artifacts/codex-b580-s25/WYNIKI.md`.
+
+## codex-backlog-r96-s25
+- Krok 1. Przeczytano zasady, standard grafiki, ADR 0010, 0196, 0266, 0291, 0333, HANDOVER i raport rundy 95. Wykluczono powtórki dotyczące warunków D3D (B-253) i pary startów (B-374).
+- Następny krok po przygotowaniu sondy `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r96-s25/proba.py`.
