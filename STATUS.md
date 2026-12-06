@@ -3602,3 +3602,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone PC/GIS 390/390, w tym GIS 77/77, perf 111/111 i audio 286/286 z ostrzeżeniem SciPy. Obejrzano cztery kadry archiwalne High clear/overcast przed i po delcie 2 oraz porównanie D83. Raport i dowody skopiowano do centralnego `artifacts/codex-b552-s25` i zweryfikowano SHA-256. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git diff 0dc451a93..codex-b552-s25 -- tools/pcperf` i `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b552-s25/proba-d83.py`.
+
+## codex-backlog-r81-s25
+
+- Krok 1. Przeczytano reguły repozytorium i raport rundy 80. Zebrano inwentarz 899 raportów, w tym 71/71 rund 10–80.
+- Następny krok: `rg -n "def |WARN|FAIL|allow_nan" tools/licenses scripts/map-audit-near.py tools/pcperf/startup_trace.py`.
