@@ -3659,3 +3659,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 909 raportów centralnych, w tym 76/76 rund 10–85. B-374 i B-253 wykluczono jako powtórki. Do sondy wybrano pomijany komunikat o odrzuceniu kafla bez WorldRegionRoot.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r86-s25/proba.py`.
+
+- Krok 3. Sonda B-562 dała kody 0/0/1/0. Odrzucone ponowne ładowanie przeszło mimo wpisu o braku WorldRegionRoot i jawnego oczekiwania obu scen. We wszystkich wariantach 121 klatek i 3 próbki pamięci.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py`.
