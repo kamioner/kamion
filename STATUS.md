@@ -3690,3 +3690,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/audio/tyre_slip_scan.py tools/audio/tests/test_tyre_slip_scan.py` po wprowadzeniu walidacji.
 - Krok 3. Skaner sprawdza wymagane kolumny i wartości kół w analizowanym oknie. Wadliwe CSV dostaje diagnostykę na stderr, poprawne CSV nadal trafia do tabeli. Zachowano opcjonalny kontakt i istniejącą arytmetykę. Dodano regresje i opis w ADR 0145.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests')`.
+- Krok 4. Audio 296/296, budżety GIS 77/77, perf 111/111. Katalog mieszany 0 → 1 poprawny wiersz przy kodzie 1. Zweryfikowano 10 użyć CSV, trzy niezmienione tabele kontrolne i archiwalne ujęcia High clear/overcast. Raport i dowody skopiowano do centralnych artifacts. Świeże ujęcia i dane #12 UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b568-s25`, a następnie kontrola śladów i planowy test Unity według `artifacts/codex-b568-s25/WYNIKI.md`.
