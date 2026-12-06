@@ -149,6 +149,7 @@ $expected = 0
 $hasRenderCount = $result -and $result.Line -cmatch 'VISUALQA_RESULT: OK rendered=([0-9]+)(?:\s|$)' -and
     [int]::TryParse($Matches[1], [ref]$expected) -and $expected -gt 0
 $framesComplete = $false
+$wrongFrameSize = $false
 if (-not $hasRenderCount -and $result -and $result.Line -match 'VISUALQA_RESULT: OK') {
     Write-Host 'visual-qa: missing or invalid rendered count in VISUALQA_RESULT.' -ForegroundColor Red
 }
@@ -187,16 +188,19 @@ if ($hasRenderCount -or $Cameras) {
         $readableFrames = @(foreach ($frame in $freshFrames) {
             try {
                 $actualSize = Get-VisualQaPngSize $frame.FullName
-                $expectedSize = $frameSizes[$frame.DirectoryName]
-                if ($actualSize -cne $expectedSize) {
-                    throw "expected $expectedSize, got $actualSize"
-                }
-                $frame
             }
             catch {
                 Write-Host "visual-qa: invalid PNG '$($frame.FullName)': $($_.Exception.GetBaseException().Message)" -ForegroundColor Red
                 $framesComplete = $false
+                continue
             }
+            $expectedSize = $frameSizes[$frame.DirectoryName]
+            if ($actualSize -cne $expectedSize) {
+                Write-Host "visual-qa: invalid PNG '$($frame.FullName)': expected $expectedSize, got $actualSize" -ForegroundColor Red
+                $wrongFrameSize = $true
+                $framesComplete = $false
+            }
+            $frame
         })
     }
     if ($Cameras) {
@@ -246,6 +250,7 @@ if ($code -ne 0 -and $framesComplete) {
 if ($code -ne 0 -or -not $framesComplete) {
     Write-Host "visual-qa FAILED (Unity exit $code), log: $log" -ForegroundColor Red
     Show-UnityLogErrors $log
+    if ($wrongFrameSize) { exit 1 }
     exit ([Math]::Max(1, $code))
 }
 Write-Host $result.Line

@@ -70,7 +70,7 @@ function Invoke-UnityBatch {
         $height = $Arguments[[array]::IndexOf($Arguments, '-qaHeight') + 1]
         $driverWidth = $width
         $driverHeight = $height
-        if ($case -in 'plain-clear-wrong-size', 'plain-overcast-wrong-size', 'd3d-wrong-width-complete') { $driverWidth = 1280 }
+        if ($case -in 'plain-clear-wrong-size', 'plain-overcast-wrong-size', 'd3d-wrong-width-complete', 'other-crash-wrong-size-complete') { $driverWidth = 1280 }
         if ($case -in 'plain-clear-wrong-size', 'plain-overcast-wrong-size', 'mono-wrong-height-complete') { $driverHeight = 720 }
         Write-FakePng (Join-Path $dest 'cab-driver.png') $driverWidth $driverHeight
         if ($case -like '*-complete' -or $case -in 'no-count', 'zero-count', 'other-crash', 'mono-before', 'mono-crash', 'd3d-other') {
@@ -109,7 +109,7 @@ function Invoke-UnityBatch {
         if ($case -eq 'mono-crash') { 'Crash!!!' | Add-Content -LiteralPath $LogFile }
         return 1
     }
-    if ($case -eq 'other-crash') { return 7 }
+    if ($case -like 'other-crash*') { return 7 }
     return 0
 }
 '@ | Set-Content -LiteralPath (Join-Path $scripts 'env.ps1')
@@ -162,6 +162,7 @@ function Invoke-UnityBatch {
         @{ Name = 'plain-overcast-wrong-size'; Code = 1; Count = '1/1'; Lighting = 'overcast'; Cameras = 'cab-driver'; Invalid = 'cab-driver.png'; SizeError = 'expected 1920x1080, got 1280x720' }
         @{ Name = 'd3d-wrong-width-complete'; Code = 1; Count = '2/2'; Invalid = 'cab-driver.png'; SizeError = 'expected 1920x1080, got 1280x1080' }
         @{ Name = 'mono-wrong-height-complete'; Code = 1; Count = '2/2'; Invalid = 'cab-driver.png'; SizeError = 'expected 1920x1080, got 1920x720' }
+        @{ Name = 'other-crash-wrong-size-complete'; Code = 1; Count = '2/2'; Invalid = 'cab-driver.png'; SizeError = 'expected 1920x1080, got 1280x1080'; Message = 'Unity exit 7' }
         @{ Name = 'matrix-wrong-size'; Code = 1; Count = '9/9'; Invalid = '2560x1080-overcast/cab-driver.png'; SizeError = 'expected 2560x1080, got 1920x1080' }
     )
     $failures = foreach ($case in $cases) {

@@ -3524,3 +3524,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólna kontrola głównych PNG porównuje oba wymiary. Macierz wyznacza rozmiar z konfiguracji katalogu. Zaktualizowano ADR 0051.
 - Następny krok: `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1` i bramki GIS, audio, perf.
+
+- Krok 4. Pierwszy przebieg zaliczył 45/45 VQA, 77/77 GIS, 286/286 audio z ostrzeżeniem Welch i 111/111 perf. Doprecyzowano komunikat dla czytelnego kadru oraz kod 1 także wtedy, gdy proces zwrócił inny kod błędu.
+- Następny krok: `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1` i porównanie wyniku z bazą przez `-Observe -Wrapper`.
