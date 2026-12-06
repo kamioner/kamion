@@ -3712,3 +3712,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_telemetry_plot.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio i perf.
 - Krok 4. Eksporter i GIS 83/83, w tym budżety 77/77. Audio 303/303 z jednym ostrzeżeniem Welcha, perf 111/111. WYNIKI.md i dowody skopiowano centralnie, zgodność SHA-256 61/61. Odbiór bieżących śladów i kadrów #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12: git merge --no-ff codex-b572-s25 oraz kontrola DrivingLab według artifacts/codex-b572-s25/WYNIKI.md.
+## codex-b575-s25
+- Krok 1. Przeczytano zasady, standard grafiki oraz ADR 0060 i 0083. Raport rundy 91, HANDOVER i historia kodu potwierdzają otwarte B-575. Skrypt filtruje cab-/truck-/hedge_, maski i envcube, ale przyjmuje kadry pojazdowe z rundy 91.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b575-s25/proba.py przed` po przygotowaniu sondy archiwalnych kadrów.
