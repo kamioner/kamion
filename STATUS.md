@@ -3773,3 +3773,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b585-s25 · poprawka i testy
 - Błąd odczytu PNG jest raportowany z ID kamery i ścieżką. Sześć uszkodzonych partii daje po jednym kompletnym wierszu, kod 1 i brak tracebacku. Pytest: 100/100, w tym 77 testów budżetu GIS.
 - Następny krok: `magick identify artifacts/codex-b585-s25/*.png` po przygotowaniu plansz offline, następnie obejrzeć PNG i zapisać raport.
+
+### codex-b585-s25 · odbiór offline zakończony
+- Obejrzano plansze przed i po oraz archiwum Blender High clear i overcast. Raport i dowody skopiowano do centralnego artifacts/codex-b585-s25. Kontrola Unity #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b585-s25/WYNIKI.md'` i wykonać opisany odbiór High dla P11-094 po integracji.
