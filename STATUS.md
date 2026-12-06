@@ -3668,3 +3668,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. route_links, wave_corridors, tile_graph i kontrola katalogu zwróciły 0. Oba warianty scope przeszły. Przekroje obu punktów Jeronik wykazały zgodną rzędną osi, lokalny uskok na zachodnim brzegu w310634008 i nałożoną kolizję w1151531629.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-build12-integ3-s25/gates.ps1 seams`.
+
+- Krok 6. Audyt przekrojów §5 zwrócił 0; pełny pomiar wysokości zwrócił 1 i wymaga rozstrzygnięcia pomiarów brakujących oraz zestawienia przekroczeń. Powtórka 23 próbek dogrywki dała 18 FAIL przed i 21 PASS oraz 2 UNVERIFIED w metodzie podstawowej po publikacji.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-build12-integ3-s25/gates.ps1 fallback`.
