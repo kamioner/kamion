@@ -3527,3 +3527,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Dystrybucja i GIS 690/690 (wymagane GIS 77/77), perf 111/111, audio 286/286. Zakresy CLI 68 i 81. Obejrzano dwie plansze przed/po i cztery archiwalne PNG High. Raport i dowody skopiowano do centralnego `artifacts/codex-b539-s25/`. Kafle do odświeżenia: 0. Świeże VQA i reimport #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12 i przejęciu gałęzi, dla zatwierdzonego `$stage`: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`.
+
+## codex-backlog-r75-s25 — nowe luki offline
+
+- Krok 1. Przeczytano zasady, raport rundy 74, wpisy HANDOVER i ADR 0266/0291. Wybrano do sondy pokrycie liczników renderingu PC i utratę powtórzenia w archiwalnym zestawie D3D.
+- Następny krok po zapisaniu sondy: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r75-s25/proba.py`.
