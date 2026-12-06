@@ -111,6 +111,13 @@ Wnioski:
   `conflicting_sysload_samples`. Diagnostyka wskazuje plik, czas na zegarze sondy i linie CSV obu wpisów.
   Przy `--json` diagnoza zastępuje także raport z wcześniejszego udanego uruchomienia.
 
+- B-559. Zapis `game_fg=1` potwierdza fokus, `game_fg=0` potwierdza jego brak, a pozostałe wartości
+  oraz brak pola oznaczają nieznany stan. Przy `--require-foreground` jawne zero daje `not_foreground`.
+  Jeśli stan jest nieznany i brak sygnału zakłócenia z CPU lub GPU, przycięcie wchodzi do
+  `slow_unsampled` z powodem `game_fg_unavailable` w JSON i stdout. Gdy brakuje też odczytu CPU tła,
+  raport podaje oba powody. Przedział z pasującym wierszem nadal wchodzi do `seconds_sampled`.
+  W domyślnym trybie fokus jest pomijany przy atrybucji. Kontrola powtórzeń rozróżnia nieznany stan i jawne zero.
+
 - Wyniki przejazdów #5/#6 nie są dowodem regresji gry; trzeba je powtórzyć z sondą na naprawdę wolnej maszynie.
 - Zostaje realny problem: ~1 klatka 40–90 ms na aktywację/zwolnienie kafla. Do zbadania profilerem na buildzie
   `-Development` (znacznik klatki aktywacji: `allowSceneActivation` → integracja sceny, `[WORLD] collision cooked`,

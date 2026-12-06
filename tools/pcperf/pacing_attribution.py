@@ -3,8 +3,8 @@
 Joins the player's per-frame CSV (frametimes.csv v1 from -shot/-quit_t runs, or frames.csv from -metrics runs) with
 sysload.csv written next to it by scripts/sysload-sampler.ps1 (CPU of the game / everything else, foreground window,
 GPU P-state). A frame is "contended" when the sysload sample covering it shows other processes at or above --other-cpu
-(% of the whole machine), a GPU P-state outside P0–P2, or the game window outside the foreground when
---require-foreground is enabled. Without any contention signal, clean requires a valid other-CPU reading.
+(% of the whole machine), a GPU P-state outside P0–P2, or a recorded game_fg of 0 when --require-foreground is enabled.
+Without any contention signal, clean requires a valid other-CPU reading and, with --require-foreground, game_fg of 1.
 The sysload second counters count sample intervals that cover any time in the selected window.
 Gate 3 (D69: <= 12 frames > 40 ms per trip) should be judged on the clean part;
 the contended part says the measurement was disturbed, not that the game hitched.
@@ -37,7 +37,7 @@ class Sample:
     t: float            # t_game_s (process clock) shifted by -offset -> player clock
     cpu_other: float | None
     cpu_game: float | None
-    game_fg: bool
+    game_fg: bool | None
     fg_name: str
     pstate: str
     gpu_util: float | None
@@ -118,6 +118,7 @@ def _f(x: str | None) -> float | None:
 
 def read_sysload(path: Path, offset_s: float) -> list[Sample]:
     seen: dict[float, tuple[int, Sample]] = {}
+    foreground_values = {"0": False, "1": True}
     with path.open(newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
@@ -128,7 +129,7 @@ def read_sysload(path: Path, offset_s: float) -> list[Sample]:
                 t=t - offset_s,
                 cpu_other=_f(row.get("cpu_other_pct")),
                 cpu_game=_f(row.get("cpu_game_pct")),
-                game_fg=row.get("game_fg") == "1",
+                game_fg=foreground_values.get(row.get("game_fg") or ""),
                 fg_name=row.get("fg_name") or "",
                 pstate=row.get("gpu_pstate") or "",
                 gpu_util=_f(row.get("gpu_util_pct")),
@@ -148,7 +149,7 @@ def contention_reasons(s: Sample, other_cpu: float, require_fg: bool) -> list[st
     r = []
     if s.cpu_other is not None and s.cpu_other >= other_cpu:
         r.append(f"other_cpu>={other_cpu:g}%")
-    if require_fg and not s.game_fg:
+    if require_fg and s.game_fg is False:
         r.append("not_foreground")
     if s.pstate and s.pstate not in ("P0", "P1", "P2"):
         r.append(f"gpu_{s.pstate}")
@@ -192,9 +193,12 @@ def attribute(frames, samples, threshold_ms=40.0, other_cpu=10.0, t_min=10.0, t_
             for item in s.top.split(";")[:3]:
                 if ":" in item:
                     res.contenders[item.split(":", 1)[0]] += 1
-        elif s.cpu_other is None:
+        elif s.cpu_other is None or (require_fg and s.game_fg is None):
             res.slow_unsampled += 1
-            res.unsampled_reasons["cpu_other_unavailable"] += 1
+            if s.cpu_other is None:
+                res.unsampled_reasons["cpu_other_unavailable"] += 1
+            if require_fg and s.game_fg is None:
+                res.unsampled_reasons["game_fg_unavailable"] += 1
         else:
             res.slow_clean += 1
             res.clean_slow_list.append((round(t, 2), round(ms, 1), round(s.cpu_other, 1)))
@@ -219,7 +223,7 @@ def main(argv=None) -> int:
     ap.add_argument("--t-min", type=float, default=10.0)
     ap.add_argument("--t-max", type=float, default=float("inf"))
     ap.add_argument("--require-foreground", action="store_true",
-                    help="count 'game not in foreground' as contention (s24 A/B E1/E2: no effect on its own, so off by default)")
+                    help="require game_fg=1 for clean frames and count game_fg=0 as contention (off by default)")
     ap.add_argument("--json", type=Path, default=None)
     argv = list(sys.argv[1:] if argv is None else argv)
     options_end = argv.index("--") if "--" in argv else len(argv)

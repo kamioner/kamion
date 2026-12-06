@@ -304,3 +304,51 @@ def test_missing_other_cpu_is_explicit_in_pacing_report(tmp_path, capsys):
     assert report["reasons"] == {"other_cpu>=10%": 1, "gpu_P8": 1}
     assert report["unsampled_reasons"] == {"cpu_other_unavailable": 4, "no_covering_sample": 1}
     assert "unsampled reasons: cpu_other_unavailable=4, no_covering_sample=1" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("fg,cpu,pstate,strict,counts,contention,unavailable", [
+    ("1", "0", "P0", True, (13, 0, 0), {}, {}),
+    ("0", "0", "P0", True, (0, 13, 0), {"not_foreground": 13}, {}),
+    ("", "0", "P0", True, (0, 0, 13), {}, {"game_fg_unavailable": 13}),
+    (None, "0", "P0", True, (0, 0, 13), {}, {"game_fg_unavailable": 13}),
+    ("unknown", "0", "P0", True, (0, 0, 13), {}, {"game_fg_unavailable": 13}),
+    (None, "35", "P0", True, (0, 13, 0), {"other_cpu>=10%": 13}, {}),
+    (None, "0", "P8", True, (0, 13, 0), {"gpu_P8": 13}, {}),
+    (None, "0", "P0", False, (13, 0, 0), {}, {}),
+    ("0", "", "P0", True, (0, 13, 0), {"not_foreground": 13}, {}),
+    ("", "", "P0", True, (0, 0, 13), {}, {"cpu_other_unavailable": 13, "game_fg_unavailable": 13}),
+])
+def test_cli_attributes_foreground_readings(tmp_path, capsys, fg, cpu, pstate, strict, counts, contention, unavailable):
+    _write(tmp_path, [(10 + i / 20, 50) for i in range(1, 14)] + [(10.72, 20)], [])
+    header = "t_game_s,cpu_other_pct,gpu_pstate"
+    row = f"11,{cpu},{pstate}"
+    if fg is not None:
+        header += ",game_fg"
+        row += f",{fg}"
+    (tmp_path / "sysload.csv").write_text(f"{header}\n{row}\n", encoding="utf-8")
+    output = tmp_path / "pacing.json"
+    args = [str(tmp_path), "--offset-s", "0.25", "--t-max", "10.75", "--json", str(output)]
+    if strict:
+        args.append("--require-foreground")
+
+    assert pa.main(args) == 0
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert (report["frames"], report["slow"]) == (14, 13)
+    assert tuple(report[k] for k in ("slow_clean", "slow_contended", "slow_unsampled")) == counts
+    assert (report["seconds_sampled"], report["seconds_contended"]) == (1, int(bool(contention)))
+    assert report["reasons"] == contention
+    assert report["unsampled_reasons"] == unavailable
+    stdout = capsys.readouterr().out
+    if unavailable:
+        assert "unsampled reasons: " + ", ".join(f"{key}={value}" for key, value in unavailable.items()) in stdout
+
+
+@pytest.mark.parametrize("states", [("", "0"), ("0", "unknown")])
+def test_cli_rejects_duplicate_with_unknown_and_explicit_background(tmp_path, capsys, states):
+    _write(tmp_path, [(10.5, 50)], [(11, 0, state) for state in states])
+    output = tmp_path / "pacing.json"
+    assert pa.main([str(tmp_path), "--require-foreground", "--json", str(output)]) == 2
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert report["status"] == "conflicting_sysload_samples"
+    assert report["lines"] == [2, 3]
+    assert report["error"] in capsys.readouterr().err
