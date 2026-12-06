@@ -3747,3 +3747,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `Get-Content artifacts/codex-b578-s25/WYNIKI.md`, potem skopiować raport i dowody do centralnych artifacts i sprawdzić SHA-256.
 - Krok 5. Obejrzano PNG przed/po i archiwum High clear/overcast z delty 2. Opublikowano WYNIKI.md i dowody centralnie. SHA-256 zgodny dla 87/87 plików. Świeże kadry i przejazdy #12 UNVERIFIED. Kafle 0.
 - Następny krok lidera po publikacji #12: git merge --no-ff codex-b578-s25, potem analiza nagrań #12 i kontrola Unity według artifacts/codex-b578-s25/WYNIKI.md.
+
+## codex-b580-s25
+- Krok 1. Audyt CLAUDE, zasad agentów, anti-slop, ADR 0177 i 0010, HANDOVER, raportów i kodu potwierdził otwarte B-580. Odtworzono błąd na CSV rundy 94. Po zamianie kolumn CPU/GPU mediana GPU wyniosła 9,00 zamiast 36,00 ms, a skoki GPU 0/2 zamiast 2/2. Oba wadliwe nagłówki przeszły z kodem 0.
+- Następny krok: wdrożyć odczyt po nazwach i uruchomić `pwsh -NoProfile -File artifacts/codex-b580-s25/proba.ps1 po`.
