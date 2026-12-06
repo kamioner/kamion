@@ -3781,3 +3781,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r98-s25
 - Krok 1. Przeczytano reguły i rundę 97. Porównanie rozdzielczości D3D odrzucono jako część B-253. Baza f36ac0c24.
 - Następny krok: git log --oneline -12 -- scripts/d3d-summary.py scripts/hedge-metrics.py
+- Krok 2. Sonda potwierdziła 6 przebiegów: D3D12 z p99 26,08 ms, null i −1 daje komplet A/B przy kodzie 0. Żywopłot z brakującą lub pustą maską traci pomiar jednej kamery przy kodzie 0.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
