@@ -328,9 +328,10 @@ def test_road_sky_requires_a_road_sample_for_every_requested_frame(tmp_path, mon
         directory.mkdir()
         for name, color in (("route-a", (80,) * 3), ("route-b", (140,) * 3)):
             image = Image.new("RGB", (640, 360), (220,) * 3)
-            image.paste(color, (0, 180, 640, 360))
+            image.paste((0,) * 3, (0, 180, 640, 200))
+            image.paste(color, (0, 200, 640, 360))
             image.save(directory / f"{name}.png")
-    image.paste((140, 80, 60), (0, 180, 640, 360))
+    image.paste((140, 80, 60), (0, 200, 640, 360))
     image.save(mixed / "route-b.png")
 
     script = SCRIPTS / "road-sky-metrics.py"
