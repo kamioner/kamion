@@ -3931,3 +3931,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu porównania dziesiętnego: `pwsh -NoProfile -File artifacts/codex-b610-s25/proba.ps1 po`.
 - Krok 2. Bramka porównuje dokładne odstępy dziesiętne zapisane w CSV z dziesiętnym limitem CLI. Sonda po zmianie daje kod 0 na przesuniętej granicy i kod 1 powyżej granicy w tekście oraz JSON. Dopisano regresje i kontrakt do ADR 0273.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Raport streamingu i cztery testy budżetowe GIS: 212 zaliczonych (71,75 s). Log: artifacts/codex-b610-s25/pytest.log.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b610-s25/plansza.py`, potem obejrzenie PNG i publikacja WYNIKI.md.
