@@ -3546,3 +3546,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź i czyste drzewo, przeczytano reguły, rundę 75, plan i arkusz odbioru #12. Zinwentaryzowano raporty rund 10–75.
 - Następny krok: `rg --files scripts tools tests` i przegląd narzędzi offline wraz z deduplikacją w raportach.
+
+- Krok 2. CLI odtworzyło B-545 (pass fizyki i powtarzalność mimo NaN lub braku osi) oraz B-546 (pełna bramka streamingu zalicza lukę 12 s w śladzie pamięci). Zapisano sondę, dane, deduplikację i cztery archiwalne PNG High.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tests/scripts/test_gate12_telemetry.py`.
