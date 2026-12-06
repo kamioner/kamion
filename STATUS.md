@@ -3723,3 +3723,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. PASS offline. Pytest 102/102 (budżety 77/77), audio 303/303 z jednym ostrzeżeniem Welcha, perf 111/111. Sonda 8/8 zachowała SHA-256 dostępnych wejść i stdout. Z sześciu wadliwych prób wszystkie zmieniły kod 0 na 1.
 - Obejrzano planszę sondy i archiwum High clear/overcast. WYNIKI.md i dowody skopiowano centralnie, zgodność SHA-256 58/58. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12 `git merge --no-ff codex-b574-s25`, potem uruchomienie kontroli pełnych i niepełnych trójek High clear/overcast według `artifacts/codex-b574-s25/WYNIKI.md`.
+
+## codex-b577-s25
+- Krok 1. Przeczytano zasady, raport rundy 92, ADR 0049 i 0010. W kodzie, HANDOVER i raportach potwierdzono otwarte B-577. Wczytanie PNG może przerwać serię przed zapisem JSON.
+- Następny krok `git diff -- scripts/paint-contrast.py tests/scripts/test_paint_contrast.py` po dodaniu obsługi błędów odczytu i regresji. Próbę bazową odtworzy sonda na wejściach rundy 92.
