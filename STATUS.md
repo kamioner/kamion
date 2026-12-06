@@ -3843,3 +3843,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-596: dla obu formatów CSV jedno pole czasu klatki z wartością NaN lub puste zmienia licznik czystych przycięć z 13 na 12 przy kodzie 0. B-597: maksimum 0,800 m/s traci stację 102 m, zamiana na NaN daje kod 0, a puste pole kończy ranking wyjątkiem.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_pacing_attribution.py tests/scripts/test_route_jolt.py`.
+
+## codex-backlog-r102-s25 — raport gotowy
+
+- Dwie propozycje B-596 i B-597 z kryteriami odbioru i osobnymi plikami docelowymi. 220/220 testów, plansza sondy i dwie pogody High obejrzane. Dowody i raport skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r102-s25/WYNIKI.md'`; zlecić B-596 i B-597 w osobnych worktree oraz sprawdzić ślady z przejazdu #12.
