@@ -3593,3 +3593,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby regresyjne ujawniły pięć kopii z błędnym kodem 0; pozostałe pięć prób wykazało brak kolumny `duplicate_of`.
 - Następny krok po wdrożeniu deduplikacji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Analizator wskazuje reprezentanta i wyłącza kopie z obu dopasowań. Powtórka D83 na identycznych skrótach śladów dała 4 wiersze CSV, n=3, rangę 3, ci90=null i kod 2. Kontrola niezależna zachowała n=4 i kod 0.
+- Następny krok po testach pcperf i GIS: `Push-Location tools/perf; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider; Pop-Location`.

@@ -99,18 +99,19 @@ def slope_per_minute(ts: list[float], ys: list[float]) -> float | None:
 # ---------------------------------------------------------------- wczytywanie
 
 
+def file_sha256(path: Path) -> str | None:
+    try:
+        with path.open("rb") as source:
+            digest = hashlib.sha256()
+            for block in iter(lambda: source.read(1024 * 1024), b""):
+                digest.update(block)
+            return digest.hexdigest()
+    except FileNotFoundError:
+        return None
+
+
 def report_input_hashes(directory: Path) -> dict[str, str | None]:
-    hashes = {}
-    for name in REPORT_INPUTS:
-        try:
-            with (directory / name).open("rb") as source:
-                digest = hashlib.sha256()
-                for block in iter(lambda: source.read(1024 * 1024), b""):
-                    digest.update(block)
-                hashes[name] = digest.hexdigest()
-        except FileNotFoundError:
-            hashes[name] = None
-    return hashes
+    return {name: file_sha256(directory / name) for name in REPORT_INPUTS}
 
 
 def _read_csv(path: Path, header: list[str]) -> list[dict[str, str]]:
