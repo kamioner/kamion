@@ -3662,3 +3662,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zgodność opublikowanych produktów 3880/3880 i plików pomocniczych 1348/1348. Względem kopii sprzed publikacji zmieniło się 457 produktów manifestów.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-build12-integ3-s25/gates.ps1 runtime`.
+
+- Krok 4. Obejrzano 96 źródłowych kadrów High przed i po, clear i overcast. Na s8-08 kamera edge-east zmieniła pozycję; sprawdzono też parę route-s0154. Uzgodniono 731 lokalnych PNG materiałów, identycznych we wszystkich torach i z integ2.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-build12-integ3-s25/gates.ps1 seams`.
