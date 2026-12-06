@@ -3735,3 +3735,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b576-s25/porownaj.py`, następnie obejrzenie PNG i publikacja WYNIKI.md.
 - Krok 5. Porównano fazy i obejrzano planszę High clear/overcast. Dziewięć wejść przed/po i 18 PNG w fazie po zweryfikowano przez SHA-256. Opublikowano WYNIKI.md i dowody centralnie (172/172 zgodne pliki). Świeży eksport i PNG #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12 `git merge --no-ff codex-b576-s25`, potem kontrola Unity i raportu Gate 3 według `artifacts/codex-b576-s25/WYNIKI.md`.
+
+## codex-b578-s25
+- Krok 1. Audyt kodu, HANDOVER, raportów i ADR 0195 potwierdził otwarte B-578. Prosta uzależnia obie kontrole od pojedynczego potwierdzenia sprzęgu, a okrąg B-354 i poślizg B-558 mają własne ścieżki.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b578-s25/proba.py przed`.
+- Krok 2. Sonda przed zmianą: 5/7 PASS, w tym odczepienie całego przejazdu, brak kolumny, pojedyncze odczepienie przy hamowaniu i pusta próbka siodła. Nieskończony kąt dał FAIL bez wskazania wiersza.
+- Następny krok: wdrożyć walidację pełnego okna i uruchomić `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`.
+- Krok 3. Dodano wymagane próbki sprzęgu i geometrii z okna od pierwszego gazu do pierwszej próbki zatrzymania włącznie, wraz z diagnostyką JSON/Markdown. Pierwszą próbę testów zakłócił zapis flag jako True/False zamiast 1/0 w syntetycznych CSV. Po skorygowaniu zapisu: 88/88 PASS.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b578-s25/proba.py po`, następnie budżety GIS, audio i perf.
+- Krok 4. PASS offline: telemetria 88/88, GIS 77/77, audio 303/303 (ostrzeżenie Welcha), perf 111/111. Sonda: cztery PASS → FAIL, w tym wiersz 5401 przy hamowaniu. Wszystkie 7 par CSV ma zgodny SHA-256 i identyczne metryki hamowania.
+- Następny krok `Get-Content artifacts/codex-b578-s25/WYNIKI.md`, potem skopiować raport i dowody do centralnych artifacts i sprawdzić SHA-256.
+- Krok 5. Obejrzano PNG przed/po i archiwum High clear/overcast z delty 2. Opublikowano WYNIKI.md i dowody centralnie. SHA-256 zgodny dla 87/87 plików. Świeże kadry i przejazdy #12 UNVERIFIED. Kafle 0.
+- Następny krok lidera po publikacji #12: git merge --no-ff codex-b578-s25, potem analiza nagrań #12 i kontrola Unity według artifacts/codex-b578-s25/WYNIKI.md.
