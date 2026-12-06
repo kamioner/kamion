@@ -3620,3 +3620,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r82-s25
 - Krok 1. Sprawdzono gałąź i reguły repozytorium. Dostępne są raporty 72/72 rund 10–81. B-555 oraz odroczony preflight GLB pozostają poza kandydaturami rundy 82.
 - Następny krok: `rg -n '^(def |function )' scripts/d3d-summary.py scripts/gate12_telemetry.py tools/pcperf/startup_trace.py tools/perf/src/perfgate/quality.py`.
+
+- Krok 2. Kandydat B-556 dotyczy flagi worldHigh w audycie logu scen #12. B-526 dotyczy flagi Development, B-374 pokrywa rozważany pomiar zimnego i ponownego startu, a B-253 porównywalność D3D.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r82-s25/proba.py`.
