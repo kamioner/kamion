@@ -3527,3 +3527,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Dystrybucja i GIS 690/690 (wymagane GIS 77/77), perf 111/111, audio 286/286. Zakresy CLI 68 i 81. Obejrzano dwie plansze przed/po i cztery archiwalne PNG High. Raport i dowody skopiowano do centralnego `artifacts/codex-b539-s25/`. Kafle do odświeżenia: 0. Świeże VQA i reimport #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12 i przejęciu gałęzi, dla zatwierdzonego `$stage`: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`.
+
+## codex-b541-s25 — koniec śladu klatek
+
+- Krok 1. Przeczytano reguły, ADR 0273 i rundę 74. W kodzie i raportach brak wdrożenia B-541. Własny pomiar bazowy: pełny CSV daje 1, ucięty 0, pełny mieszczący się w budżecie 0.
+- Następny krok po wdrożeniu: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_stream_report_0273.py`.
