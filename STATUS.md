@@ -3873,3 +3873,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Analizator wymaga `parking_in=1` oraz `0.05 < parking_state <= 1` w każdej próbce od `t0+5 s`. Markdown i JSON pokazują pokrycie oraz pierwszą wadliwą próbkę z plikiem, polem i czasem. Testy celowane: 106/106.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b598-s25 — odbiór offline
+
+- Zaliczone 615 testów (106 analizatora, 77 GIS, 114 perf, 318 audio). W 10 porównaniach CLI kontrola pozostała PASS 326/326, a zwolnienie 120–129 s zmieniło PASS na FAIL 316/326 przy kodzie 0. Obejrzano PNG porównania i archiwalne High clear/overcast. Skopiowano i zweryfikowano SHA-256 dla 114 plików dowodowych. Świeży odbiór #12 pozostaje `UNVERIFIED`, 0 kafli do odświeżenia.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b598-s25/WYNIKI.md'` i kontrola telemetrii z DrivingLab według raportu.
