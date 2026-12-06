@@ -618,6 +618,55 @@ def test_cli_checks_player_exit(tmp_path, meta, verdict, gate, code, reason):
         assert reason in (d / "pc-report.md").read_text(encoding="utf-8")
 
 
+@pytest.mark.parametrize("key", ["focusLost", "droppedFrames"])
+@pytest.mark.parametrize("value", [1, 0.9, 0.0, -1, None, "0", False, True])
+def test_cli_rejects_nonzero_or_invalid_recording_counter(tmp_path, key, value):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
+    run_path = d / "run.json"
+    run = json.loads(run_path.read_text(encoding="utf-8"))
+    run["recording"][key] = value
+    run_path.write_text(json.dumps(run), encoding="utf-8")
+
+    assert pm.main([str(d), "--class", "zalecany"]) == 2
+    report = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    assert report["verdict"] == "INVALID"
+    assert report["gate_eligible"] is False
+    expected = "nieujemną liczbą całkowitą JSON"
+    if type(value) is int and value > 0:
+        expected = {"focusLost": "straciło fokus 1×", "droppedFrames": "bufor klatek przepełniony"}[key]
+    markdown = (d / "pc-report.md").read_text(encoding="utf-8")
+    assert "Zalicza bramkę: **NIE**" in markdown
+    assert any(f"recording.{key}" in reason and expected in reason and reason in markdown
+               for reason in report["invalid_reasons"])
+
+
+@pytest.mark.parametrize("missing", [("focusLost",), ("droppedFrames",), ("focusLost", "droppedFrames"), None])
+def test_cli_reports_missing_recording_counters_in_class_and_diagnostics(tmp_path, missing):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU)
+    run_path = d / "run.json"
+    run = json.loads(run_path.read_text(encoding="utf-8"))
+    if missing is None:
+        del run["recording"]
+    else:
+        for key in missing:
+            del run["recording"][key]
+    run_path.write_text(json.dumps(run), encoding="utf-8")
+    keys = missing or ("focusLost", "droppedFrames")
+
+    for flags, verdict, code, reasons_key in [
+        (["--class", "zalecany", "--allow-context-mismatch"], "INVALID", 2, "invalid_reasons"),
+        ([], "NO_BUDGET", 0, "recording_warnings"),
+    ]:
+        assert pm.main([str(d), *flags]) == code
+        report = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+        assert report["verdict"] == verdict
+        assert report["gate_eligible"] is False
+        markdown = (d / "pc-report.md").read_text(encoding="utf-8")
+        for key in keys:
+            assert any(f"recording.{key} niepotwierdzony" in reason and reason in markdown
+                       for reason in report[reasons_key])
+
+
 @pytest.mark.parametrize("metadata", ['{', '[]', '{}', '{"playerExitCode": false}', '{"playerExitCode": "0"}',
                                       '{"playerExitCode": 0, "playerTimedOut": "false"}'])
 def test_cli_rejects_bad_player_metadata(tmp_path, capsys, metadata):

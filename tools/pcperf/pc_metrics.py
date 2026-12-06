@@ -498,7 +498,8 @@ def coverage_reasons(r: Run, warmup_s: float) -> list[str]:
     end = r.frames[-1]["t_s"]
     if end + TIMESTAMP_RESOLUTION_S < duration:
         reasons.append(f"frames.csv: za krótki zapis, ostatnia próbka {end:.4f} s, koniec okna {duration:g} s")
-    start = (r.run.get("recording") or {}).get("windowStartRealtime_s")
+    recording = r.run.get("recording")
+    start = recording.get("windowStartRealtime_s") if isinstance(recording, dict) else None
     load_ends = [
         load["firstFrameEnd_s"] - start
         for load in r.run.get("loads") or []
@@ -531,6 +532,29 @@ def coverage_reasons(r: Run, warmup_s: float) -> list[str]:
     return reasons
 
 
+def recording_issues(run: dict[str, Any]) -> tuple[list[str], list[str]]:
+    """Zwróć powody nieważności oraz osobno braki w zapisie liczników."""
+    recording = run.get("recording", {})
+    if not isinstance(recording, dict):
+        return ["run.json: recording musi być obiektem z polami focusLost i droppedFrames"], []
+    invalid = []
+    unconfirmed = []
+    for key, event in (
+        ("focusLost", "okno playera straciło fokus {count}× w trakcie pomiaru"),
+        ("droppedFrames", "bufor klatek przepełniony ({count} klatek pominiętych) — zwiększ -metricsMaxFps"),
+    ):
+        field = f"run.json: recording.{key}"
+        if key not in recording:
+            unconfirmed.append(f"{field} niepotwierdzony (brak pola)")
+            continue
+        count = recording[key]
+        if type(count) is not int or count < 0:
+            invalid.append(f"{field} musi być nieujemną liczbą całkowitą JSON")
+        elif count > 0:
+            invalid.append(f"{field} — {event.format(count=count)}")
+    return invalid, unconfirmed
+
+
 def validity(r: Run, a: dict[str, Any], budget: dict[str, Any] | None) -> list[str]:
     """Powody, dla których pomiar jest nieważny (pusta lista = ważny)."""
     reasons = []
@@ -552,11 +576,6 @@ def validity(r: Run, a: dict[str, Any], budget: dict[str, Any] | None) -> list[s
     min_frames = int((budget or {}).get("minFramesAfterWarmup", 600))
     if a["frames_window"] < min_frames:
         reasons.append(f"za mało klatek po rozgrzewce: {a['frames_window']} < {min_frames}")
-    rec = run.get("recording") or {}
-    if int(rec.get("focusLost", 0)) > 0:
-        reasons.append(f"okno playera straciło fokus {rec.get('focusLost')}× w trakcie pomiaru")
-    if int(rec.get("droppedFrames", 0)) > 0:
-        reasons.append(f"bufor klatek przepełniony ({rec.get('droppedFrames')} klatek pominiętych) — zwiększ -metricsMaxFps")
     if run.get("endReason") not in ("duration",):
         reasons.append(f"run nie zakończył się po zadanym czasie (endReason={run.get('endReason')})")
     else:
@@ -696,6 +715,7 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
         warmup_s = float(budget.get("warmupSeconds", 5.0))
     a = analyze(r, warmup_s)
     a["_ms_window"] = [f["frame_ms"] for f in r.frames if f["t_s"] >= a["warmup_s"]]
+    invalid_recording, unconfirmed_recording = recording_issues(r.run)
     report: dict[str, Any] = {
         "format": "kamion/pc-report/1",
         "run": {k: r.run.get(k) for k in ("label", "buildLabel", "development", "isEditor", "unityVersion", "endReason", "platform")},
@@ -706,12 +726,15 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
         "player_process": {"exit_code": r.player_exit_code,
                            "timed_out": r.player_timed_out if r.player_exit_code is not None else None},
         "metrics": {k: v for k, v in a.items() if not k.startswith("_")},
-        "invalid_reasons": validity(r, a, budget),
+        "invalid_reasons": validity(r, a, budget) + invalid_recording,
+        "recording_warnings": unconfirmed_recording,
         "cross_check": cross_check(r.run.get("inGame"), a.get("frame_ms")),
     }
     verdict = "NO_BUDGET"
     checks = []
     if budget is not None and cls_name:
+        report["invalid_reasons"].extend(unconfirmed_recording)
+        report["recording_warnings"] = []
         classes = budget.get("classes") or {}
         if cls_name not in classes:
             raise KeyError(f"brak klasy {cls_name!r} w budżecie (są: {', '.join(classes)})")
@@ -805,6 +828,8 @@ def render_md(rep: dict[str, Any]) -> str:
             L.append(f"- Dlaczego nie zalicza: {reason}")
     for reason in rep["invalid_reasons"]:
         L.append(f"- POMIAR NIEWAŻNY: {reason}")
+    for warning in rep.get("recording_warnings", []):
+        L.append(f"- {warning}")
     player_exit = (rep.get("player_process") or {}).get("exit_code")
     L.append(f"Kod zakończenia procesu playera: {_f(player_exit) if player_exit is not None else 'niepotwierdzony'}.")
     for mm in (rep.get("class") or {}).get("context_mismatch", []):
