@@ -10,7 +10,7 @@ SCRIPT = Path(__file__).resolve().parents[2] / "tools/telemetry/route_jolt.py"
 HEADER = "t,vel_x,vel_y,vel_z,route_s,speed_kmh,pitch_deg,x,y,z,front_fz,front_comp,front_surface"
 
 
-def report(tmp_path, monkeypatch, capsys, samples, *args, exit_code=0):
+def report(tmp_path, monkeypatch, capsys, samples, *args, exit_code=0, stations=()):
     trace = tmp_path / "drive.csv"
     with trace.open("w", newline="", encoding="ascii") as output:
         writer = csv.writer(output)
@@ -18,7 +18,8 @@ def report(tmp_path, monkeypatch, capsys, samples, *args, exit_code=0):
         for i, (t, velocity) in enumerate(samples):
             if not isinstance(velocity, tuple):
                 velocity = (velocity, 0, 0)
-            writer.writerow((t, *velocity, i, 0, 0, 0, 0, 0, 35000, 0.06, 1))
+            station = stations[i] if stations else i
+            writer.writerow((t, *velocity, station, 0, 0, 0, 0, 0, 35000, 0.06, 1))
     monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(trace), *args])
     with pytest.raises(SystemExit) as exc:
         runpy.run_path(str(SCRIPT), run_name="__main__")
@@ -216,3 +217,38 @@ def test_timestamp_diagnostic_counts_physical_lines_with_metadata(tmp_path, monk
     assert f"{trace}: CSV line 6: invalid timestamp (t={bad_time!r})" in text
     assert "partial analysis: 1 invalid timestamp samples" in text
     assert "2 valid steps, 0 time breaks" in text
+
+
+@pytest.mark.parametrize(("station", "code", "label"), [
+    (102, 0, "102.0"),
+    (0, 0, "0.0"),
+    ("NaN", 1, "n/a"),
+    ("Inf", 1, "n/a"),
+    ("-Inf", 1, "n/a"),
+    ("", 1, "n/a"),
+    ("broken", 1, "n/a"),
+])
+def test_route_station_does_not_change_jolt_ranking(tmp_path, monkeypatch, capsys, station, code, label):
+    text = report(tmp_path, monkeypatch, capsys,
+                  zip((0, 0.01, 0.02, 0.03, 0.04), (13.89, 13.90, 14.70, 14.71, 14.72)),
+                  "--wheels", exit_code=code, stations=(100, 101, station, 103, 104))
+
+    if code:
+        assert f"{tmp_path / 'drive.csv'}: CSV line 4: invalid route station (route_s={station!r})" in text
+        assert "partial analysis: 1 invalid route station samples" in text
+    else:
+        assert "partial analysis" not in text
+    assert "4 valid steps, 0 time breaks" in text
+    ranked = [line for line in text.splitlines() if line.startswith("  |dv|")]
+    assert len(ranked) == 4
+    assert ranked[0].startswith(f"  |dv| 0.800 m/s  s={label} m  t=0.02 s")
+    assert f"t=0.02 s={label} front:" in text
+
+
+def test_missing_stations_at_time_break_and_in_coverage(tmp_path, monkeypatch, capsys):
+    text = report(tmp_path, monkeypatch, capsys, [(0, 0), (0.01, 0.8), (1, 0.9)],
+                  exit_code=1, stations=(100, "", "Inf"))
+
+    assert "t 1 s, route_s n/a m; 1 valid steps, 1 time breaks" in text
+    assert "s=n/a -> n/a m" in text
+    assert "|dv| 0.800 m/s  s=n/a m  t=0.01 s" in text
