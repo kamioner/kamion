@@ -3919,3 +3919,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r109-s25
 - Krok 1 — odczytano reguły, raport r108 i HANDOVER. Baza `9c6657de1`, 99/99 raportów rund 10–108 dostępnych.
 - Następny krok: `rg --files scripts tools tests` i przegląd kandydatów z deduplikacją w raportach oraz backlogach.
+- Krok 2 — wybrano do odtworzenia granicę odstępu próbek pamięci (ADR 0273) i miks GPS poniżej bramki pomiarowej (ADR 0328). B-546, B-289, B-435 i B-593 sprawdzono w raportach i testach.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r109-s25/proba.py artifacts/codex-backlog-r109-s25/proba-r109`.
