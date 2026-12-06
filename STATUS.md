@@ -3910,3 +3910,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 107 i ADR 0274. HANDOVER, raporty i historia kodu potwierdzają B-511 oraz otwarte B-607. Kod nadal dzieli odstęp przez 2 i obcina resztę. Uruchomiono własną sondę bazową regionu C.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b607-s25/proba.py po`.
+- Krok 2. Baza regionu C dała 403/379/399 kamer dla 20/40, 22/40 i 20/42. Wdrożono sprawdzanie obu opcji w argparse i licznik próbek bez zaokrąglania odstępu. Dodano regresje chroniące parę wyników i odczyt danych regionu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b607-s25/proba.py po`.

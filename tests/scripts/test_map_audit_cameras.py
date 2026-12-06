@@ -90,3 +90,30 @@ def test_bridge_classification(deck, on_deck, bridge, seat, height, tmp_path, mo
     assert cameras[CAMERA_ID].get("seat") == seat
     assert cameras[CAMERA_ID]["pos"] == [1.5, 0.0, height]
     assert cameras[CAMERA_ID]["look_at"] == [1.5, 30.0, height - 1.3]
+
+
+@pytest.mark.parametrize("option", ["--step", "--left-step"])
+@pytest.mark.parametrize(
+    "value", ["21", "41", "1.5", "0", "-2", "nan", "snan", "inf", "-inf", "20.000000000000001"]
+)
+def test_invalid_spacing_leaves_existing_export_intact(option, value, tmp_path, monkeypatch, capsys):
+    main = runpy.run_path(str(SCRIPT))["main"]
+    target = tmp_path / "cameras.json"
+    index = target.with_suffix(".index.csv")
+    target.write_bytes(b'{"cameras": []}\n')
+    index.write_bytes(b"id,bridge\n")
+    monkeypatch.setitem(main.__globals__, "REPO", tmp_path)
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), "--out", str(target), f"{option}={value}"])
+
+    def unexpected_read(*args, **kwargs):
+        pytest.fail("The CLI tried to read region data before rejecting the camera spacing")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "read_text", unexpected_read)
+        with pytest.raises(SystemExit) as exc:
+            main()
+
+    assert exc.value.code == 2
+    assert f"argument {option}:" in capsys.readouterr().err
+    assert target.read_bytes() == b'{"cameras": []}\n'
+    assert index.read_bytes() == b"id,bridge\n"
