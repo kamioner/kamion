@@ -53,6 +53,48 @@ def test_cli_accepts_current_gain_at_target(gain, tmp_path, monkeypatch):
     assert report["plan"]["new_gain_db"] == gain
 
 
+@pytest.mark.parametrize("ffmpeg_fails", [False, True])
+def test_cli_preserves_existing_wav_and_cleans_up_programme(ffmpeg_fails, tmp_path, monkeypatch):
+    fs = 48000
+    t = np.arange(fs * 2) / fs
+    first_wav = tmp_path / "kabina_concat.wav"
+    second_wav = tmp_path / "second.wav"
+    sf.write(first_wav, 0.18 * np.sin(2 * np.pi * 997 * t), fs, subtype="FLOAT")
+    sf.write(second_wav, 0.18 * np.sin(2 * np.pi * 701 * t), fs, subtype="FLOAT")
+    inputs = [first_wav, second_wav]
+    original = [wav.read_bytes() for wav in inputs]
+    programme_paths = []
+
+    def ffmpeg(wav, first, stop):
+        programme_paths.append(wav)
+        assert wav not in inputs
+        assert (first, stop) == (0, len(t) * 2)
+        assert sf.info(wav).subtype == "FLOAT"
+        if ffmpeg_fails:
+            raise OSError("FFmpeg failed to start")
+        return None
+
+    monkeypatch.setattr(lufs_calibrate, "ffmpeg_ebur128", ffmpeg)
+    monkeypatch.setattr(sys, "argv", [
+        "lufs_calibrate", str(first_wav), str(second_wav), "--seg", "cab:0:2",
+        "--current-db", "0", "--out", str(tmp_path), "--label", "kabina",
+    ])
+
+    report_path = tmp_path / "kabina_calib.json"
+    if ffmpeg_fails:
+        with pytest.raises(OSError, match="FFmpeg failed to start"):
+            lufs_calibrate.main()
+        assert not report_path.exists()
+    else:
+        assert lufs_calibrate.main() == 0
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        assert report["files"] == [str(wav) for wav in inputs]
+        assert report["bs1770"]["seconds"] == 4.0
+    assert [wav.read_bytes() for wav in inputs] == original
+    assert len(programme_paths) == 1
+    assert not programme_paths[0].parent.exists()
+
+
 def test_plan_raises_quiet_mix_to_target():
     p = lufs_calibrate.plan(-20.8, -6.6, 0.0, -18.0, 1.0, -1.0)
     assert p["code"] == 1

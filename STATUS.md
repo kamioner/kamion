@@ -3741,3 +3741,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-X','utf8','-B','artifacts/codex-b579-s25/proba.py','przed')`.
 - Krok 2. Sonda bazowa na kopiach rundy 93 odtworzyła utratę WAV w katalogu wyjściowym, wśród wejść i bez --out. Błąd startu FFmpeg zostawił nadpisany plik. Pomiar kontrolny dał −17,68 LUFS i −17,92 dBTP.
 - Następny krok: `git diff -- tools/audio/lufs_calibrate.py tools/audio/tests/test_lufs_calibrate.py` po wprowadzeniu katalogu tymczasowego i testu regresji.
+- Krok 3. Kalibrator zapisuje program w unikalnym katalogu tymczasowym sprzątanym przez menedżer kontekstu. Regresja sprawdza istniejący WAV będący wejściem oraz sprzątanie przy zwykłym powrocie i błędzie startu FFmpeg.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-X','utf8','-B','artifacts/codex-b579-s25/proba.py','po')`, potem pełne zestawy GIS, audio i perf.
