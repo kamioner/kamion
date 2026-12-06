@@ -3580,3 +3580,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sprzątanie chroni obrazy wskazane przez bieżące rejestry obu pogód. Testy retencji i publikacji: 38 PASS, 1 SKIP z powodu uprawnień dowiązań w Windows.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. GIS 77/77. Sonda rzeczywistego CLI na kopiach archiwum: 4 → 1 usunięcie dla jednej planszy i 8 → 2 dla osobnych pogód. Plany i usunięte ścieżki są zgodne, SHA-256 zachowanych dowodów potwierdzone.
+- Następny krok: `Push-Location tools/perf; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider; Pop-Location`.
