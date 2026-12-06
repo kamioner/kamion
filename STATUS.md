@@ -3499,3 +3499,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone 365/365 testów łączonych i 77/77 w osobnym przebiegu bramek budżetowych. WYNIKI.md zawiera listę plików i SHA.
 - Następny krok lidera po odbiorze ADR 0360: `git merge --no-ff codex-build12-krtg-s25`, a potem ścisły audyt z przypiętym PBF według WYNIKI.md.
+
+## codex-b536-s25 — parowanie w audycie rzędnych
+
+- Krok 1. Sprawdzono zasady, ADR 0292 i 0275, HANDOVER oraz raporty rundy 72 i audytu niwelety. Commit `475506c57` już dobiera końce tego samego OSM way; pozostał brak komunikatu CLI przy pustej parze i zależny od kolejności remis kandydatów tego samego way.
+- Następny krok po uzupełnieniu kodu: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_seam_z.py`.
