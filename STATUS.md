@@ -3745,3 +3745,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównano ADR 0010, 0177 i 0355 z narzędziami oraz raportami. B-380 dotyczy braku próbek GPU, B-366 czasu pełnego cyklu, B-433 stuku i B-570 ciszy suwu. Wytypowano zamianę kolumn CPU/GPU i niespójny czas nawrotu.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r94-s25/proba.py`.
+
+### codex-backlog-r94-s25 · WIP 3
+
+- Dwie sondy potwierdziły wynik kod 0 przy zmienionym wejściu. B-580 zamienia mediany CPU/GPU 9 i 36 ms oraz zmienia 2/2 na 0/2. B-581 przesuwa odczyt względem nawrotu o 301 ms przy 52 wierszach w obu fazach. Budżety GIS 77/77. Sprawdzono skróty czterech archiwalnych klatek High.
+- Następny krok: `Get-Content artifacts/codex-backlog-r94-s25/sonda/wyniki.json`, obejrzeć PNG i opublikować WYNIKI.md.
