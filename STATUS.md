@@ -3553,3 +3553,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 3. PC 303/303, wymagane GIS 77/77, perf 111/111, audio 286/286. Pięć prób A/B na tych samych wejściach potwierdziło korektę werdyktu dla 4666/5666 i 1/5666. Obejrzano PNG raportów i cztery archiwalne kadry High clear/overcast.
 - WYNIKI.md i dowody skopiowano do centralnego artifacts/codex-b543-s25 i sprawdzono SHA-256. Build, import i Unity pominięto, świeże pomiary #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 i przejęciu gałęzi: `pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene knyszyn-w -Tier High -Fps 60 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 90 -Class zalecany`.
+
+## codex-backlog-r77-s25 — nowe luki offline
+
+- Krok 1. Przeczytano reguły, anti-slop, raport rundy 76 i początek HANDOVER. Baza audytu: 444162e71. Runda 77 ma dostarczyć wyłącznie propozycje i dowody.
+- Następny krok: `rg --files scripts tools tests` i porównanie kandydatów z wcześniejszymi rundami.
