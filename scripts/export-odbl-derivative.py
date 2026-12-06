@@ -8,6 +8,7 @@ import json
 import math
 import re
 import struct
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
@@ -16,6 +17,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 ROUTE_GRAPH_SOURCE = SCRIPT_DIR.parent / "tools/worldgen/navgraph/build_route_graph.py"
 graph_spec = importlib.util.spec_from_file_location("kamion_route_graph", ROUTE_GRAPH_SOURCE)
 route_graph = importlib.util.module_from_spec(graph_spec)
+sys.modules[graph_spec.name] = route_graph
 graph_spec.loader.exec_module(route_graph)
 
 NAV_DIR = Path("_Project/UI/Resources/CabDisplay/Nav")

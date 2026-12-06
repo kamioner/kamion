@@ -624,6 +624,48 @@ def test_mesh_primitive_mode_in_reimport(preflight, tmp_path, capsys, tier, path
     assert (tmp_path / path).read_bytes() == content
 
 
+@pytest.mark.parametrize("tier,path", [("High", SECOND_HIGH), ("Low", SECOND_LOW)])
+@pytest.mark.parametrize("fields,expected", [
+    pytest.param({"indices": 1}, 0, id="valid"),
+    pytest.param({"indices": 2}, 1, id="past-end"),
+    pytest.param({"indices": -1}, 1, id="negative"),
+    pytest.param({"indices": "1"}, 1, id="string"),
+    pytest.param({"indices": True}, 1, id="boolean"),
+    pytest.param({"indices": 1.0}, 1, id="float"),
+    pytest.param({"indices": None}, 1, id="null"),
+    pytest.param({}, 1, id="missing"),
+])
+def test_mesh_primitive_indices_in_reimport(preflight, tmp_path, capsys, tier, path, fields, expected):
+    primitive = {"attributes": {"POSITION": 0}, "mode": 4}
+    content = glb_with_buffer(
+        {"byteLength": 42}, 44,
+        bufferViews=[{"buffer": 0, "byteLength": 36}, {"buffer": 0, "byteOffset": 36, "byteLength": 6}],
+        accessors=[
+            {"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3},
+            {"bufferView": 1, "componentType": 5123, "type": "SCALAR", "count": 3},
+        ],
+        meshes=[
+            {"primitives": [dict(primitive, indices=2)]},  # Unreferenced.
+            {"primitives": [dict(primitive, indices=1), {**primitive, **fields}]},
+        ],
+        nodes=[{}, {"mesh": 1}], scenes=[{"nodes": [0]}], scene=0,
+    )
+    (tmp_path / path).write_bytes(content)
+
+    code = preflight()
+    result = capsys.readouterr()
+    assert (tmp_path / path).read_bytes() == content
+    assert code == expected
+    if expected:
+        assert not result.out
+        assert len(result.err.splitlines()) == 1
+        assert f"kafel knyszyn, chunk 1_0, {tier}: {path.as_posix()}" in result.err
+        assert f"meshes[1].primitives[1].indices={fields.get('indices')!r}:" in result.err
+        assert "liczba akcesorów: 2" in result.err
+    else:
+        assert not result.err
+
+
 @pytest.mark.parametrize("tier,path,node_index", [("High", CHUNK, 0), ("Low", LOW, 1)])
 @pytest.mark.parametrize("fields,unsupported", [
     pytest.param({}, None, id="absent"),
@@ -664,11 +706,14 @@ def test_node_transform_in_reimport(preflight, tmp_path, capsys, tier, path, nod
 
 
 def test_embedded_accessor_is_checked_without_reading_bin(preflight):
-    views = [{"buffer": 0, "byteLength": 37}]
-    accessors = [{"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3}]
+    views = [{"buffer": 0, "byteLength": 36}, {"buffer": 0, "byteOffset": 36, "byteLength": 6}]
+    accessors = [
+        {"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3},
+        {"bufferView": 1, "componentType": 5123, "type": "SCALAR", "count": 3},
+    ]
     content = glb_with_buffer(
-        {"byteLength": 37}, 40, bufferViews=views, accessors=accessors,
-        meshes=[{"primitives": [{"attributes": {"POSITION": 0}}]}], nodes=[{"mesh": 0}],
+        {"byteLength": 42}, 44, bufferViews=views, accessors=accessors,
+        meshes=[{"primitives": [{"attributes": {"POSITION": 0}, "indices": 1}]}], nodes=[{"mesh": 0}],
     )
     stream = io.BytesIO(content)
     read = Mock(wraps=stream.read)

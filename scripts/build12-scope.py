@@ -242,19 +242,22 @@ def check_glb_primitives(document: dict, accessor_count: int) -> None:
         if not isinstance(primitives, list):
             continue
         for index, primitive in enumerate(primitives):
+            primitive_path = f"meshes[{mesh_index}].primitives[{index}]"
             mode = primitive.get("mode") if isinstance(primitive, dict) else None
             if mode is not None and (type(mode) is not int or mode != 4):
                 raise ValueError(
-                    f"meshes[{mesh_index}].primitives[{index}].mode={mode!r}: "
+                    f"{primitive_path}.mode={mode!r}: "
                     "oczekiwano całkowitego 4 (TRIANGLES), null lub braku pola"
                 )
             attributes = primitive.get("attributes") if isinstance(primitive, dict) else None
             position = attributes.get("POSITION") if isinstance(attributes, dict) else None
-            if type(position) is not int or not 0 <= position < accessor_count:
-                raise ValueError(
-                    f"meshes[{mesh_index}].primitives[{index}].attributes.POSITION={position!r}: "
-                    f"oczekiwano całkowitego indeksu w tablicy accessors (liczba akcesorów: {accessor_count})"
-                )
+            indices = primitive.get("indices") if isinstance(primitive, dict) else None
+            for field, reference in (("attributes.POSITION", position), ("indices", indices)):
+                if type(reference) is not int or not 0 <= reference < accessor_count:
+                    raise ValueError(
+                        f"{primitive_path}.{field}={reference!r}: "
+                        f"oczekiwano całkowitego indeksu w tablicy accessors (liczba akcesorów: {accessor_count})"
+                    )
 
 
 def check_glb_header(path: Path) -> None:
