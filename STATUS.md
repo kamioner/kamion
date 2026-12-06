@@ -3656,3 +3656,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b560-s25
 - Krok 1. Raport rundy 85, archiwum raportów, HANDOVER, ADR 0266 i parser potwierdzają otwarte B-560. Recorder zapisuje oba liczniki, a parser uzupełnia ich brak zerem.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b560-s25/proba.py przed` na syntetycznej próbce rundy 85.
+- Krok 2. Próba bazowa na 20 ocenach klasy. W 13 z 19 prób kontrolnie wadliwych parser wystawił PASS, a trzy zakończyły się wyjątkiem. Cztery odczyty diagnostyczne pominęły informację o braku liczników.
+- Następny krok: `git diff -- tools/pcperf/pc_metrics.py tools/pcperf/tests/test_pc_metrics.py` po wdrożeniu ścisłego sprawdzania liczników.
