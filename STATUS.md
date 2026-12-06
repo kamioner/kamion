@@ -3751,3 +3751,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b581-s25
 - Krok 1. Przeczytano zasady, standard grafiki, ADR 0355 i 0010 oraz raport rundy 94. Kod i HANDOVER potwierdzają otwarte B-581. Audyt sprawdza kolejność i pełny cykl, ale pomija oczekiwany czas nawrotu.
 - Następny krok `dotnet run --project tools/audio/wiper-runner -- artifacts/codex-b581-s25/phase-events.csv`, następnie sonda CLI przed zmianą.
+- Krok 2. Świeży ślad .NET ma ten sam SHA-256 co kontrola rundy 94. Sonda przed poprawką zaakceptowała 5/5 wejść, także 100, 399 i 402 ms; każde dało 52 wiersze i 4 pliki. Kontrola −11,013889 ms, zgłoszona mutacja +289,986111 ms.
+- Następny krok `git diff -- tools/audio/wiper_timing.py tools/audio/tests/test_wiper_timing.py` po dodaniu kontroli okna nawrotu i regresji.
