@@ -3570,3 +3570,19 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 3. Sonda ADR 0291: podstawiona kopia D3D12 High60 zmienia wynik 2/2 i kod 0 na 1/2 i kod 2. Pełny zestaw oraz pełny z kopią zachowują 2/2 i kod 0; pełny wykazuje oryginalny FAIL (p99 26,08 ms i 4 klatki >100 ms). GIS 77/77, perf 111/111, audio 286/286, D3D 67/67.
 - Obejrzano PNG wyników i cztery archiwalne kadry High clear/overcast. Raport i dowody skopiowano do centralnego artifacts/codex-b547-s25 i sprawdzono SHA-256. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=2 --expect 1000=2` i próba podmiany na roboczej kopii dowodów.
+
+## codex-b550-s25
+- Krok 1. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-550. Runda 78 wykazała, że plan usuwa 3/3 aktualne obrazy i 1 niepowiązany JPEG przy progu 3 dni.
+- Następny krok po dodaniu regresji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py -k latest`.
+
+- Krok 2. Próby na bazie dały 2 FAIL i 5 PASS. Plan zgłasza 9 zamiast 3 JPEG dla dwóch pogód i traci poprawny obraz z mieszanego rejestru.
+- Następny krok po wdrożeniu ochrony: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 3. Sprzątanie chroni obrazy wskazane przez bieżące rejestry obu pogód. Testy retencji i publikacji: 38 PASS, 1 SKIP z powodu uprawnień dowiązań w Windows.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. GIS 77/77. Sonda rzeczywistego CLI na kopiach archiwum: 4 → 1 usunięcie dla jednej planszy i 8 → 2 dla osobnych pogód. Plany i usunięte ścieżki są zgodne, SHA-256 zachowanych dowodów potwierdzone.
+- Następny krok: `Push-Location tools/perf; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider; Pop-Location`.
+
+- Krok 5. Perf 111/111, audio 286/286 (jedno ostrzeżenie SciPy). Obejrzano cztery PNG High clear/overcast na kopiach archiwum. Raport i dowody skopiowano do centralnego artifacts/codex-b550-s25 i potwierdzono SHA-256. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff c9d04fafa..codex-b550-s25 -- scripts/cleanup-artifacts.py tests/scripts/test_cleanup_artifacts.py` i próba na kopii archiwum zgodnie z WYNIKI.md.
