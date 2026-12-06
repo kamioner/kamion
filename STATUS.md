@@ -3716,3 +3716,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b574-s25
 - Krok 1. Przeczytano zasady, standard grafiki, ADR 0022, raport rundy 91 i HANDOVER. B-574 otwarte. Automatyczny wybór korzysta z katalogu on, a niepełne trójki są pomijane bez diagnostyki.
 - Następny krok `pwsh -NoProfile -File artifacts/codex-b574-s25/proba.ps1 przed` na wejściach rundy 91.
+- Krok 2. Próba bazowa ośmiu zestawów dała wyłącznie kod 0. Trzy mieszane zestawy dały po jednym pomiarze, trzy próby bez kompletnej trójki nie opublikowały żadnego. Zapisano stdout, stderr i SHA-256 wejść.
+- Następny krok `git diff -- scripts/wire_gaps.py tests/scripts/test_wire_gaps.py` po walidacji wejść i dodaniu regresji.
