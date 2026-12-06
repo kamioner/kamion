@@ -3719,3 +3719,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `git diff -- scripts/dark-accents.py tests/scripts/test_dark_accents.py docs/adr/0060-dark-accents-berberis-band-grass-chroma.md` po dodaniu filtra według ID kamery.
 - Krok 3. Dodano filtr dokładnych ID chase/chase-hud i prefiksów lamp-/plate-/trailer-, regresję zestawów mieszanych i pojazdowych oraz aneks do ADR 0060.
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b575-s25/proba.py po`, potem pytest metryki i GIS, audio i perf.
+- Krok 4. Po poprawce zestawy mieszane w obu pogodach mają 13/13 identycznych wpisów świata i identyczny agregat (p10 32,94% clear, 23,70% overcast). Same pojazdy 9 → 0. Obejrzano PNG przed/po i skopiowano raport oraz dowody centralnie. Metryka i GIS 80/80, w tym budżety 77/77. Audio 303/303 z jednym ostrzeżeniem Welcha, perf 111/111.
+- Następny krok lidera po publikacji #12 `git merge --no-ff codex-b575-s25`, potem odbiór High clear/overcast według artifacts/codex-b575-s25/WYNIKI.md. Kafle do odświeżenia 0, Unity #12 UNVERIFIED.
