@@ -3735,3 +3735,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b576-s25/porownaj.py`, następnie obejrzenie PNG i publikacja WYNIKI.md.
 - Krok 5. Porównano fazy i obejrzano planszę High clear/overcast. Dziewięć wejść przed/po i 18 PNG w fazie po zweryfikowano przez SHA-256. Opublikowano WYNIKI.md i dowody centralnie (172/172 zgodne pliki). Świeży eksport i PNG #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12 `git merge --no-ff codex-b576-s25`, potem kontrola Unity i raportu Gate 3 według `artifacts/codex-b576-s25/WYNIKI.md`.
+
+### codex-backlog-r94-s25 · WIP 1
+
+- Sprawdzono gałąź i reguły pracy, wczytano raport rundy 93, zapisano inwentarz raportów i pokrycie rund 10–93.
+- Następny krok: `rg --files scripts tools/pcperf tools/perf -g '*.py'`.
