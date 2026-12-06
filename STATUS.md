@@ -3541,3 +3541,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Obejrzano dwie plansze bramki przed/po i cztery archiwalne PNG High. Zapisano WYNIKI.md i zweryfikowano kopię dowodów w centralnym artifacts. Kafle do odświeżenia: 0. Przejazd i świeże PNG #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/stream-report.py --log $playerLog --frames $framesCsv --memory $memoryCsv --memory-limit-mb $limitMb --full-gate --expect-ready-scene $scene --expect-last-frame $lastFrame --json`.
+
+## codex-b543-s25 — pokrycie liczników renderingu PC
+
+- Krok 1. Przeczytano reguły, ADR 0266 i rundę 75. HANDOVER i raporty nie wykazują wdrożenia B-543. Parser na bazie 59fc9a909 ponownie zalicza 4666/5666 i 1/5666 w klasie zalecany, z gate_eligible=true.
+- Następny krok po wdrożeniu: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py -k render_counter_coverage`.
