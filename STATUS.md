@@ -3793,3 +3793,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### 2026-12-06 — codex-b586-s25, odbiór offline PASS
 - Pełny przebieg: 124/124 (47 testów CLI i 77 w czterech modułach budżetowych). Porównano PNG i logi obu trybów. Unity #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b586-s25/WYNIKI.md'`; wykonać sekcję „Kontrola lidera po publikacji #12”.
+
+### 2026-12-06 — codex-backlog-r99-s25, zakres audytu
+- Przejrzano reguły, anti-slop, rundę 98 i bieżące wpisy HANDOVER. Baza `9bcc60460`; ścieżka budowy #12, C# i generatory świata są poza audytem.
+- Następny krok: `git log --oneline -8 -- tools/ui/build_nav_trips.py tools/telemetry/route_jolt.py`, a następnie sondy offline i porównanie z archiwami.
