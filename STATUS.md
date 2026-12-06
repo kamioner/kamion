@@ -3929,3 +3929,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 109 i ADR 0060, 0260, 0266, 0291, 0328. Przeszukano 986 raportów, w tym 100/100 rund 10–109. Odrzucono powtórki B-253 i B-374. Do próby zakwalifikowano zachowanie częściowej aktualizacji banku GPS oraz raportu ciemnych tonów przy uszkodzonym kadrze.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r110-s25/proba.py artifacts/codex-backlog-r110-s25/proby` po zapisaniu sondy.
+- Krok 2. Sonda potwierdziła B-612 (kod 0 przy 1/2 zgodnych SHA) i B-613 (kod 1 z tracebackiem i brak nowego JSON po skróceniu jednego z 3 PNG). Próby i pomiary zapisano w `artifacts/codex-backlog-r110-s25/proby`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_dark_accents.py`.
