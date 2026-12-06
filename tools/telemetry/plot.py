@@ -12,6 +12,7 @@ One PNG per CSV, written next to the CSV unless --out is given. Small multiples:
 panel, one y-axis per panel (no dual axes); tractor wheels use a fixed categorical order FL, FR, RL, RR;
 trailer wheels (when present) get their own row of panels in axle order.
 Rows with a different number of fields than the header are rejected (exit 2).
+Batches with colliding PNG paths are rejected before writing any plots (exit 2).
 """
 from __future__ import annotations
 
@@ -108,6 +109,14 @@ def wheel_panel(a, t, c, wheels, key, title, unit, scale):
 
 
 def plot_csv(path: Path, out_dir: Path) -> Path:
+    return _plot_csv(path, _output_path(path, out_dir))
+
+
+def _output_path(path: Path, out_dir: Path) -> Path:
+    return out_dir / (path.stem + ".png")
+
+
+def _plot_csv(path: Path, out: Path) -> Path:
     c, meta = load(path)
     t = c["t"]
     allw = wheel_names(c)
@@ -200,8 +209,7 @@ def plot_csv(path: Path, out_dir: Path) -> Path:
     fig.suptitle(f"{path.stem}   config={meta.get('config_id', '?')}   commit={meta.get('commit', '?')}",
                  fontsize=11, color=INK, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.985))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / (path.stem + ".png")
+    out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=80)
     plt.close(fig)
     return out
@@ -218,9 +226,19 @@ def main(argv: list[str]) -> int:
     if not files:
         print("no CSV files found", file=sys.stderr)
         return 1
-    for f in files:
+    jobs = [(path, _output_path(path, args.out or path.parent)) for path in files]
+    sources_by_output: dict[Path, Path] = {}
+    for path, out in jobs:
+        # Resolved Windows paths also compare case-insensitively.
+        key = out.resolve()
+        if key in sources_by_output:
+            print(f"PNG output collision: {sources_by_output[key]} and {path} map to {out}", file=sys.stderr)
+            return 2
+        sources_by_output[key] = path
+
+    for path, out in jobs:
         try:
-            out = plot_csv(f, args.out or f.parent)
+            _plot_csv(path, out)
         except TelemetryFormatError as exc:
             print(exc, file=sys.stderr)
             return 2
