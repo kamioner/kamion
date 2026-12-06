@@ -3541,3 +3541,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Obejrzano dwie plansze bramki przed/po i cztery archiwalne PNG High. Zapisano WYNIKI.md i zweryfikowano kopię dowodów w centralnym artifacts. Kafle do odświeżenia: 0. Przejazd i świeże PNG #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/stream-report.py --log $playerLog --frames $framesCsv --memory $memoryCsv --memory-limit-mb $limitMb --full-gate --expect-ready-scene $scene --expect-last-frame $lastFrame --json`.
+
+## 2026-12-06 — codex-b544-s25, odtworzenie
+- Sprawdzono HANDOVER, raporty i kod. B-544 jest otwarte. Archiwum ADR 0291 daje kod 0 dla 8 raportów i kod 0 dla 7 przy 60 FPS z pokryciem D3D12 równym 1/2.
+- Następny krok: rozszerzyć `scripts/d3d-summary.py` o plan FPS i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
