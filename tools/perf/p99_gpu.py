@@ -8,6 +8,7 @@ import numpy as np
 
 
 BASE = Path(r"C:\Users\matma\Documents\Claude\kamion\artifacts\gate3")
+TIMING_FIELDS = ("t_s", "frame_ms", "cpu_main_ms", "gpu_ms")
 
 
 def main(args):
@@ -15,10 +16,17 @@ def main(args):
         path = Path(run)
         if not path.is_file():
             path = BASE / run / "RFGL34SJYDZ" / "drive" / "frametimes.csv"
-        with path.open(newline="") as stream:
+        with path.open(encoding="utf-8-sig", newline="") as stream:
             reader = csv.reader(stream)
-            next(reader, None)
-            rows = [[float(x) for x in row[1:5]] for row in reader]
+            header = next(reader, [])
+            for name in TIMING_FIELDS:
+                count = header.count(name)
+                if count != 1:
+                    problem = "missing" if count == 0 else "duplicate"
+                    print(f"{path}: {problem} CSV field {name!r}", file=sys.stderr)
+                    return 1
+            indices = [header.index(name) for name in TIMING_FIELDS]
+            rows = [[float(row[index]) for index in indices] for row in reader]
         if not rows:
             print(f"{run} no frame samples")
             continue
@@ -53,4 +61,4 @@ def main(args):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))
