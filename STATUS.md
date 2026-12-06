@@ -3558,3 +3558,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 76 i ADR 0273. HANDOVER, raporty i kod nie wykazują wdrożenia B-546. Odtworzono kod 0 i szczyt 5000 MB dla luki 0–12 s. Pełne ślady dają kod 1 przy 6500 MB i 0 przy 5000 MB.
 - Następny krok po wdrożeniu: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_stream_report_0273.py`.
+
+- Krok 2. Dodano `--max-memory-gap-s` w pełnej bramce, pole `memory_coverage` w JSON i komunikat tekstowy. Ślad bez limitu ma stan UNVERIFIED. Testy streamingu zaliczone 120/120.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

@@ -231,6 +231,66 @@ def test_full_gate_requires_continuous_frame_counter(timely_log, tmp_path, capsy
     assert f"FULL GATE  FAIL: --frames {frames}: {failure}" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize(("csv_contents", "limit", "code", "status", "gap", "peak", "reason"), [
+    ("t_s,working_set_mb\n0,5000\n12,5000\n", "2", 1, "FAIL", 12, 5000, "t_s from 0.0 s to 12.0 s"),
+    ("t_s,working_set_mb\n0,5000\n1,5000\n2,5000\n", "2", 0, "VERIFIED", 1, 5000, None),
+    ("t_s,working_set_mb\n0,5000\n1,6500\n2,5000\n", "2", 1, "VERIFIED", 1, 6500, "peak working set 6500 MB"),
+    ("t_s,working_set_mb\n0,5000\n2,5000\n", "2", 0, "VERIFIED", 2, 5000, None),
+    ("working_set_mb\n5000\n5000\n", "2", 1, "FAIL", None, 5000, "missing 't_s' column"),
+    ("t_s,working_set_mb\n2,5000\n1,5000\n", "2", 1, "FAIL", None, 5000, "line 3: t_s must strictly increase"),
+    ("t_s,working_set_mb\n1,5000\n1,5000\n", "2", 1, "FAIL", None, 5000, "line 3: t_s must strictly increase"),
+    ("t_s,working_set_mb\n0,5000\nNaN,5000\n", "2", 1, "FAIL", None, 5000, "line 3: expected a finite"),
+    ("t_s, t_s,working_set_mb\n0,0,5000\n1,1,5000\n", "2", 1, "FAIL", None, 5000, "duplicate 't_s' columns"),
+    ("t_s,working_set_mb\n0,5000\n", "2", 1, "FAIL", None, 5000, "need at least two memory timestamps"),
+    ("working_set_mb\n5000\n", None, 0, "UNVERIFIED", None, 5000, None),
+])
+def test_full_gate_memory_coverage(timely_log, tmp_path, capsys, csv_contents, limit, code, status, gap, peak, reason):
+    frames = tmp_path / "frames.csv"
+    frames.write_text("frame,frame_ms\n0,16\n1,16\n", encoding="utf-8")
+    memory = tmp_path / "mem.csv"
+    memory.write_text(csv_contents, encoding="utf-8")
+    args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "6144", "--full-gate"]
+    if limit is not None:
+        args.extend(["--max-memory-gap-s", limit])
+
+    assert sr.main(args + ["--json"]) == code
+    report = json.loads(capsys.readouterr().out)
+    coverage = report["memory_coverage"]
+    assert coverage["status"] == status
+    assert coverage["limit_s"] == (float(limit) if limit is not None else None)
+    assert coverage["max_gap_s"] == gap
+    if gap == 12:
+        assert (coverage["from_s"], coverage["to_s"]) == (0, 12)
+    assert report["memory"]["peak_working_set_mb"] == peak
+    assert bool(report["gate_failures"]) == (reason is not None)
+    if reason:
+        assert reason in report["gate_failures"][0]
+
+    assert sr.main(args) == code
+    output = capsys.readouterr().out
+    assert f"memory coverage {status}" in output
+    if gap is not None:
+        assert f"max gap {float(gap)} s" in output
+    if reason:
+        assert reason in output
+
+
+@pytest.mark.parametrize(("mode", "limit", "reason"), [
+    ([], "2", "requires --full-gate"),
+    (["--gate"], "2", "requires --full-gate"),
+    (["--full-gate"], "0", "must be finite and positive"),
+    (["--full-gate"], "-1", "must be finite and positive"),
+    (["--full-gate"], "nan", "must be finite and positive"),
+    (["--full-gate"], "inf", "must be finite and positive"),
+])
+def test_invalid_memory_gap_option(timely_log, capsys, mode, limit, reason):
+    with pytest.raises(SystemExit) as exc:
+        sr.main(["--log", str(timely_log), *mode, "--max-memory-gap-s", limit])
+    assert exc.value.code == 2
+    assert f"--max-memory-gap-s {reason}" in capsys.readouterr().err
+
+
 def test_full_gate_requires_memory_evidence_and_limit(timely_log, tmp_path, capsys):
     frames = tmp_path / "frames.csv"
     frames.write_text("frame,frame_ms\n1,16\n", encoding="utf-8")

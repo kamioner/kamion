@@ -4,7 +4,8 @@
         [--frames <persistentDataPath>/diag/frametimes.csv] [--memory artifacts/win/mem.csv] \
         [--session N] [--threshold-ms 33.3] [--max-spikes 12] [--memory-limit-mb 6144] \
         [--required-scene <tile scene>] \
-        [--gate | --full-gate [--expect-ready-scene <tile scene> ...] [--expect-last-frame N]]
+        [--gate | --full-gate [--expect-ready-scene <tile scene> ...] [--expect-last-frame N]
+         [--max-memory-gap-s SECONDS]]
 
 Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS] ..." (a future region-pack source, ADR 0273 §10 - none in the base game),
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
@@ -15,6 +16,8 @@ or discontinuous.
 Each --expect-ready-scene requires a [STREAM] ready with vehicle_m > 0 in the selected session.
 Use --expect-last-frame N with --full-gate to compare the last CSV frame number with independent
 metadata for the same run. Without an expected frame number, the end of the trace is UNVERIFIED.
+Use --max-memory-gap-s with --full-gate to check successive memory timestamps against the sampler's limit.
+Without a declared limit, memory coverage is UNVERIFIED.
 --gate checks the log and any supplied telemetry. Either gate exits 1 if a check fails.
 Without either gate, the report is diagnostic and exits 0 after checking the inputs.
 A memory limit requires --memory with working-set samples.
@@ -213,13 +216,34 @@ def memory_sample(raw: str | None) -> float | None:
     return value if math.isfinite(value) and value >= 0 else None
 
 
-def parse_memory(path: Path) -> dict:
+def parse_memory(path: Path, *, max_gap_s: float | None = None) -> dict:
     ws: list[float] = []
     priv: list[float] = []
     rejected_ws = 0
     rejected_priv = 0
-    with read_metric_rows(path, "working_set_mb", "private_mb") as (_, records):
-        for _, row in records:
+    time_error = None
+    previous_time = None
+    largest_gap = None
+    with read_metric_rows(path, "working_set_mb", "private_mb") as (headers, records):
+        if max_gap_s is not None:
+            if [header.strip() for header in headers].count("t_s") > 1:
+                time_error = "duplicate 't_s' columns"
+            elif "t_s" not in headers:
+                time_error = "missing 't_s' column"
+        for line, row in records:
+            if max_gap_s is not None and time_error is None:
+                current_time = memory_sample(row["t_s"])
+                if current_time is None:
+                    time_error = f"line {line}: expected a finite, non-negative t_s, got {row['t_s']!r}"
+                elif previous_time is not None:
+                    if current_time <= previous_time:
+                        time_error = (f"line {line}: t_s must strictly increase "
+                                      f"(previous {previous_time} s, got {current_time} s)")
+                    else:
+                        gap = current_time - previous_time
+                        if largest_gap is None or gap > largest_gap[0]:
+                            largest_gap = (gap, previous_time, current_time)
+                previous_time = current_time
             working_set = memory_sample(row.get("working_set_mb"))
             if working_set is None:
                 rejected_ws += 1
@@ -233,13 +257,28 @@ def parse_memory(path: Path) -> dict:
                     rejected_priv += 1
                 else:
                     priv.append(private)
-    return {
+    stats = {
         "samples": len(ws),
         "rejected_working_set_samples": rejected_ws,
         "rejected_private_samples": rejected_priv,
         "peak_working_set_mb": max(ws, default=None),
         "peak_private_mb": max(priv, default=None),
     }
+    if max_gap_s is not None:
+        coverage = {"status": "FAIL", "limit_s": max_gap_s, "max_gap_s": None}
+        if time_error is not None:
+            coverage["error"] = time_error
+        elif largest_gap is None:
+            coverage["error"] = "need at least two memory timestamps to measure a gap"
+        else:
+            gap, start, end = largest_gap
+            coverage.update(max_gap_s=gap, from_s=start, to_s=end)
+            if gap > max_gap_s:
+                coverage["error"] = f"gap {gap} s > {max_gap_s} s (t_s from {start} s to {end} s)"
+            else:
+                coverage["status"] = "VERIFIED"
+        stats["coverage"] = coverage
+    return stats
 
 
 def gate(log: dict, frames: dict | None, mem: dict | None, max_spikes: int, memory_limit_mb: float | None,
@@ -301,12 +340,19 @@ def main(argv: list[str] | None = None) -> int:
                          "in the selected session (repeatable, requires --full-gate).")
     ap.add_argument("--expect-last-frame", type=int, metavar="N",
                     help="Last frame number from independent metadata for the selected run (requires --full-gate).")
+    ap.add_argument("--max-memory-gap-s", type=float, metavar="SECONDS",
+                    help="Maximum allowed gap between successive memory t_s samples (requires --full-gate).")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     if a.expect_ready_scene and not a.full_gate:
         ap.error("--expect-ready-scene requires --full-gate")
     if a.expect_last_frame is not None and not a.full_gate:
         ap.error("--expect-last-frame requires --full-gate")
+    if a.max_memory_gap_s is not None:
+        if not a.full_gate:
+            ap.error("--max-memory-gap-s requires --full-gate")
+        if not math.isfinite(a.max_memory_gap_s) or a.max_memory_gap_s <= 0:
+            ap.error("--max-memory-gap-s must be finite and positive")
     if not math.isfinite(a.threshold_ms):
         ap.error('--threshold-ms must be finite')
     if a.memory_limit_mb is not None and not math.isfinite(a.memory_limit_mb):
@@ -331,13 +377,13 @@ def main(argv: list[str] | None = None) -> int:
         input_failures.append("--full-gate requires --memory-limit-mb")
     if a.memory is not None:
         try:
-            mem = parse_memory(a.memory)
+            mem = parse_memory(a.memory, max_gap_s=a.max_memory_gap_s)
         except (OSError, UnicodeError, csv.Error) as exc:
             input_failures.append(f"cannot read --memory {a.memory}: {exc}")
     elif a.full_gate or a.memory_limit_mb is not None:
         option = "--full-gate" if a.full_gate else "--memory-limit-mb"
         input_failures.append(f"{option} requires --memory with working_set_mb samples")
-    frame_end = None
+    frame_end = memory_coverage = None
     if a.full_gate:
         actual = frames.pop("last_frame", None) if frames is not None else None
         expected = a.expect_last_frame
@@ -353,6 +399,14 @@ def main(argv: list[str] | None = None) -> int:
             input_failures.append(f"--frames {a.frames}: rejected {rejected} frame_ms sample(s)")
         if mem is not None and (rejected := mem["rejected_working_set_samples"]):
             input_failures.append(f"--memory {a.memory}: rejected {rejected} working_set_mb sample(s)")
+        memory_coverage = {"status": "UNVERIFIED", "limit_s": a.max_memory_gap_s, "max_gap_s": None}
+        if a.max_memory_gap_s is not None:
+            if mem is None:
+                memory_coverage["status"] = "FAIL"
+            else:
+                memory_coverage = mem.pop("coverage")
+                if error := memory_coverage.get("error"):
+                    input_failures.append(f"--memory {a.memory}: memory coverage: {error}")
     fails = input_failures + gate(log, frames, mem, a.max_spikes, a.memory_limit_mb,
                                    frozenset(a.required_scene or ()), memory_path=a.memory)
     if a.expect_ready_scene:
@@ -367,6 +421,8 @@ def main(argv: list[str] | None = None) -> int:
                   "memory": mem, "gate_failures": fails}
         if frame_end is not None:
             report["frame_end"] = frame_end
+        if memory_coverage is not None:
+            report["memory_coverage"] = memory_coverage
         print(json.dumps(report, indent=1))
     else:
         if selected := log["session"]:
@@ -402,6 +458,13 @@ def main(argv: list[str] | None = None) -> int:
             priv_display = "n/a" if priv_peak is None else f"{priv_peak:.0f} MB"
             print(f"memory  peak working set {ws_display}, private {priv_display} ({mem['samples']} valid WS; "
                   f"rejected WS {mem['rejected_working_set_samples']}, private {mem['rejected_private_samples']})")
+        if memory_coverage is not None:
+            coverage_text = f"memory coverage {memory_coverage['status']}"
+            if (limit := memory_coverage["limit_s"]) is not None:
+                gap = memory_coverage["max_gap_s"]
+                largest = "unavailable" if gap is None else f"{gap} s"
+                coverage_text += f" (max gap {largest}, limit {limit} s)"
+            print(coverage_text)
         label = {"full_gate": "FULL GATE", "gate": "PARTIAL GATE", "diagnostic": "DIAGNOSTIC"}[mode]
         print(f"{label}  " + ("PASS" if not fails else "FAIL: " + "; ".join(fails)))
     return 1 if ((a.gate or a.full_gate) and fails) else 0
