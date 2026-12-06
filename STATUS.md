@@ -3883,3 +3883,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Baza `9adfdc059`. Przeczytano reguły, anti-slop, rundę 104, HANDOVER i ADR 0260/0240. B-253 obejmuje porównywalność A/B, a B-592 pokrycie pomiarem nieba. Obie pozycje pominięto.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r105-s25/proba.py` po przygotowaniu odizolowanych sond cieni i manifestu audio.
+
+## codex-backlog-r105-s25 — odtworzenie i testy
+
+- Odtworzono dwie luki. Zmiana teksela 0,078 m na NaN/Inf daje w audycie cieni kod 1 → 0. Sprzeczna deklaracja pliku WAV zmienia `loop` na `one_shot` przy kodzie 0. Przejrzano 95/95 wcześniejszych rund. Zaliczone 77 GIS, 12 testów audytu cieni i 18 testów audytu audio. Obejrzano PNG prób oraz archiwum obu pogód.
+- Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r105-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r105-s25/WYNIKI.md'` i weryfikacja skrótów całego kompletu.
