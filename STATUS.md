@@ -3905,3 +3905,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. PASS offline, 544 testy zaliczone. W trzech rozdzielczościach płaskie pary dają 0,00 → 0,00 i nieokreślony iloraz. Szachownica zgadza się z referencją, a pełna macierz archiwalna High zachowuje identyczny raport i 8 JPG. Obejrzano trzy plansze PNG. Zweryfikowano SHA-256 83 plików skopiowanych do centralnych artefaktów. Świeży odbiór #12 `UNVERIFIED`, 0 kafli do odświeżenia.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b604-s25/WYNIKI.md'` i planowy visual QA według raportu.
+
+## codex-b606-s25
+- Krok 1. Sprawdzono HANDOVER, raporty i historię skryptu. B-606 jest otwarte. Odtworzono bazę na pięciu trójkach rundy 107. Dla trzech równych kadrów i solid=off audyt zwraca 0 px, 0 przerw oraz kod 0.
+- Następny krok: `git diff -- scripts/wire_gaps.py tests/scripts/test_wire_gaps.py` po wdrożeniu statusu próbki i trybu --require-wire.
