@@ -5,11 +5,13 @@ import numpy as np
 import pytest
 
 from roads.geom import Polyline
+from roads.meshing import MeshBuf, apply_carriageway_priority
 from roads.network import load
 from roads.pipeline import load_overrides
 from roads.profile import apply_seam_crossfall, build_profiles, load_heightfield
 from terrain import sample
 from conftest import REPO
+from qa.seam_section import locate_all
 
 
 def test_south_and_east_nmt_samples_use_the_inclusive_grid():
@@ -83,3 +85,32 @@ def test_mickiewicza_service_road_has_a_sample_and_matches_dojlidy():
     chain, = net.chains
     assert chain.z[0 if chain.node_a == seam["id"] else -1] == pytest.approx(140.296)
     assert profiles["chains"][chain.id]["max_grade"] <= .12
+
+
+def test_carriageway_priority_clips_only_the_competing_ribbon_and_its_strip():
+    buf = MeshBuf()
+    faces = [[0, 1, 2], [0, 2, 3]]
+    net = SimpleNamespace(chains=[
+        SimpleNamespace(id="ramp", edges=[("w1151531629", 1)]),
+        SimpleNamespace(id="s8", edges=[("w305447699", 1)]),
+    ], overrides_applied=[], overrides_stale=[])
+    overrides = [{"id": "test", "kind": "carriageway_priority",
+                  "keep_edge": "w1151531629", "clip_edge": "w305447699"}]
+    points = np.array([[1.25, .75], [2.75, .75], [3.25, .75]])
+    for layer, material in (("road", "road_asphalt"), ("collision", "collision_asphalt")):
+        for src, xmin, xmax, z in (("ramp", 0, 2, 125.452),
+                                  ("s8", 1, 3, 125.806),
+                                  ("s8:L:1", 1, 2.5, 125.806),
+                                  ("other", 3, 4, 125.7)):
+            xyz = np.array([[xmin, 0, z], [xmax, 0, z], [xmax, 2, z], [xmin, 2, z]])
+            buf.add(layer, material, xyz, xyz[:, :2], faces, src=src, UV1=xyz[:, :2])
+    assert apply_carriageway_priority(buf, net, overrides)[0]["removed_m2"] == {
+        "road": 4.0, "collision": 4.0,
+    }
+    for layer in ("road", "collision"):
+        parts = [p for p in buf.parts if p.layer == layer]
+        triangles = np.concatenate([p.V[p.T] for p in parts])
+        heights = locate_all(triangles, points)
+        assert [h.tolist() for h in heights] == [[125.452], [125.806], [125.7]]
+        for part in parts:
+            np.testing.assert_allclose(part.V[:, :2], part.UV1)

@@ -3681,3 +3681,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próbka źródłowa z dwóch przebiegów potwierdziła dwa emitery górnej warstwy w1151531629: główną wstęgę w305447699 i jej lewy pas asfaltowy. Współrzędne 769368,977 / 595198,850: 125,806 m nad profilem 125,461 m. Generator wycina z obu siatek wyłącznie ich wspólną powierzchnię, zgodnie z override dwóch krawędzi. W Mickiewiczu użyto źródłowej próbki 139,05 m na końcu drogi, by po przypięciu szwu zmieścić się w limicie pochylenia.
 - Następny krok: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u artifacts/codex-build12-seamfix-s25/offline.py artifacts/codex-build12-seamfix-s25/after dk8-s8-jeroniki bialystok-mickiewicza
+
+- Regresje 6/6. Test nakładki obejmuje wstęgę, lewy pas asfaltowy, kolizję i atrybut UV na przecięciu. Plan runnera przypisał Mońki do toru 1, po nich rozdzielił Jeroniki i Mickiewicza. Trwa próba offline.
+- Następny krok: Get-Content artifacts/codex-build12-seamfix-s25/after.log -Tail 30

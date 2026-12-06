@@ -31,3 +31,25 @@ sondę wzdłuż drogi do rzeczywistej krawędzi, rozróżnia pomost i jezdnię o
 składa porównanie LOD0 i kolizji. Przy nakładających się powierzchniach zachowuje
 zakres możliwej różnicy. Brak danych lub zakres przecinający próg wymaga
 weryfikacji. Próg odbioru to 0,10 m.
+
+## Dogrywka po integracji
+
+Siatka NMT obejmuje obie skrajne współrzędne w każdej osi. Na wschodniej i
+południowej krawędzi próbka korzysta z ostatniej kolumny lub wiersza.
+Interpolacja zachowuje brak odczytu, gdy brakuje próbki o dodatniej wadze.
+Węzeł w1525885356 odzyskuje 140,54 m NMT. Rzędna asfaltu po stronie
+Mickiewicza pochodzi z opublikowanego przekroju Dojlid.
+
+W Jeronikach `seam_crossfall` podaje przyrost rzędnej w metrach na metr
+w kierunku rosnącej współrzędnej wspólnej krawędzi. Generator przelicza go
+na lokalną oś poprzeczną jezdni i wygasza dopasowanie na dojeździe.
+Wartość dla w310634008 jest `WORKING_VALUE` z przekroju pomostu DK65.
+Przy w1178788226 autorska rzędna wewnętrznego węzła trójramiennego przenosi
+część korekty z odcinka 2,443 m na dwa dłuższe ramiona.
+
+`carriageway_priority` wskazuje dwie konkretne krawędzie na tym samym
+dojeździe. Siatki renderu i kolizji tracą część wstęgi i pasów asfaltowych
+krawędzi `clip_edge` w obrębie faktycznej wstęgi `keep_edge`. Obliczenie
+odbywa się osobno dla obu siatek. Rzędne i atrybuty pozostałych części
+trójkątów są interpolowane z oryginalnej powierzchni. W Jeronikach wstęga
+łącznicy w1151531629 przejmuje obszar nakładki jezdni S8 w305447699.
