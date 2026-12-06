@@ -3790,3 +3790,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. PASS offline: rendering 12/12, GIS 77/77, perf 114/114, audio 313/313 (ostrzeżenie Welcha). Sonda potwierdziła 6/6 wyników CLI, identyczne SHA-256 wejść i identyczne pełne wyniki 3 prototypów. Obejrzano PNG przed/po i archiwalną planszę High clear/overcast.
 - Następny krok: opublikować `artifacts/codex-b587-s25/WYNIKI.md` oraz sprawdzić SHA-256 kopii centralnej.
+
+- Krok 5. Opublikowano WYNIKI.md z obrazami, propozycjami wpisów i procedurą odbioru. SHA-256 zgodny dla 51/51 kopii centralnych. Kafle 0, Unity 0, świeże kadry i migawka #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b587-s25`, potem audyt GLB z migawki i kontrola High według `artifacts/codex-b587-s25/WYNIKI.md`.
