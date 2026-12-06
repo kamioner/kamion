@@ -3569,3 +3569,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r78-s25 — krok 2
 - Zweryfikowano inwentarz 68 rund i przeszukano 890 raportów. Do prób wybrano opcjonalne atrybuty GLB i retencję bieżącej planszy. Odrzucono powtórkę B-172.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r78-s25/proba.py`.
+
+### codex-backlog-r78-s25 — krok 3
+- Odtworzono 5 wadliwych odwołań GLB przechodzących w obu tierach oraz 3 pliki bieżącej planszy trafiające do suchego planu sprzątania. Obejrzano cztery kadry Bokiny. Testy celowane: 236 PASS i 1 SKIP.
+- Następny krok: `Get-Content artifacts/codex-backlog-r78-s25/pytest-gis.log -Tail 10` i publikacja `WYNIKI.md`.
