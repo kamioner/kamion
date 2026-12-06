@@ -3658,3 +3658,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po walidacji nagłówka: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_route_jolt.py`
 - Krok 2. Analizator odrzuca zduplikowane nagłówki używanych kolumn przed odczytem próbek. Pytest analizatora: 39/39. Obie kolejności vel_x: kod 2, pusty stdout i komunikat z plikiem i kolumną. Kontrola PRZED/PO ma identyczny stdout.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 3. GIS 77/77, audio 286/286 (jedno ostrzeżenie Welch), tools/perf 111/111. Obejrzano PNG telemetrii przed/po i archiwalną planszę High clear/overcast rundy 85. Świeży odbiór #12 UNVERIFIED. Do odświeżenia 0 kafli.
+- Następny krok lidera po publikacji #12: `git show 893439797`, następnie `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/telemetry/route_jolt.py '<oryginalny CSV z #12>' --wheels`. Raport: `artifacts/codex-b561-s25/WYNIKI.md`.
