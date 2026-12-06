@@ -3602,3 +3602,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone PC/GIS 390/390, w tym GIS 77/77, perf 111/111 i audio 286/286 z ostrzeżeniem SciPy. Obejrzano cztery kadry archiwalne High clear/overcast przed i po delcie 2 oraz porównanie D83. Raport i dowody skopiowano do centralnego `artifacts/codex-b552-s25` i zweryfikowano SHA-256. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git diff 0dc451a93..codex-b552-s25 -- tools/pcperf` i `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b552-s25/proba-d83.py`.
+
+## codex-b554-s25
+- Krok 1. B-554 jest otwarte. Runda 80, HANDOVER i kod potwierdzają, że dodatnie liczniki normalnych i NaN nie wpływają na werdykt bez wierszy usterek. Eksporter liczy liczbę siatek osobno dla obu usterek.
+- Następny krok po dodaniu regresji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_editor_renders.py -k audit_input`.
