@@ -3696,3 +3696,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b571-s25
 - Krok 1. Reguły, ADR 0142, HANDOVER i raporty potwierdzają otwarte B-571. B-388 jest już w kodzie. Skaner odczytuje zegar WAV, lecz przekazuje próbki bez przeliczenia do analizy 48 kHz.
 - Następny krok · `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','artifacts/codex-b571-s25/proba.py','przed')`
+- Krok 2. Regresja uruchomiona dla obu manifestów. 9 testów B-388 przeszło, 2 nowe przypadki zwróciły 656 Hz zamiast około 600 Hz.
+- Następny krok · `git diff -- tools/audio/siren_scan.py tools/audio/tests/test_siren_scan.py` po wprowadzeniu przeliczenia przed wydłużaniem.
