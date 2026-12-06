@@ -3753,3 +3753,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg --files tools scripts -g "*.py"` i porównanie diagnostyki offline z raportami i BACKLOG-S21.
 - Krok 2. Zindeksowano 940 raportów i potwierdzono dostępność 85/85 wcześniejszych rund. Wytypowano zgodność decyzji true peak i pustą erozję sylwetki.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r95-s25/proba.py artifacts/codex-backlog-r95-s25/sonda` po zapisaniu sondy.
+- Krok 3. Odtworzono pominięcie korekty przy −0,927923 dBTP (16×) oraz 100% pozornego otwarcia przy pustej erozji. Testy 108/108, w tym 77/77 wymaganych GIS. Obejrzano PNG sond i archiwalne High clear/overcast przed i po delcie 2.
+- Następny krok: `Get-Content artifacts/codex-backlog-r95-s25/sonda/wyniki.json` i zapis propozycji B-582/B-583 w WYNIKI.md.
