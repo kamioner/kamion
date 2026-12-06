@@ -1,3 +1,5 @@
+import csv
+import math
 import shutil
 import sys
 import wave
@@ -46,22 +48,14 @@ def test_pitch_scales_sweep_cues_and_park_click_uses_park_event(cycle_ms, click_
 
 
 @pytest.mark.parametrize("name", ("wiper_park.wav", "wiper_park_cab.wav"))
-def test_cli_rejects_silent_park_clip_without_publishing(tmp_path, monkeypatch, capsys, name):
-    clips = tmp_path / "clips"
-    clips.mkdir()
-    for source in wiper_timing.CLIPS.glob("wiper*.wav"):
-        shutil.copyfile(source, clips / source.name)
+def test_cli_rejects_silent_park_clip_without_publishing(audit, capsys, name):
+    clips, output = audit
     silent = clips / name
     with wave.open(str(silent), "rb") as wav:
         params = wav.getparams()
     with wave.open(str(silent), "wb") as wav:
         wav.setparams(params)
         wav.writeframes(bytes(params.nframes * params.sampwidth))
-    trace = write_cycle_trace(tmp_path, 100)
-    output = tmp_path / "report"
-    monkeypatch.setattr(wiper_timing, "CLIPS", clips)
-    monkeypatch.setattr(sys, "argv", ["wiper_timing.py", str(trace), str(output)])
-
     with pytest.raises(SystemExit) as exc:
         wiper_timing.main()
 
@@ -71,6 +65,80 @@ def test_cli_rejects_silent_park_clip_without_publishing(tmp_path, monkeypatch, 
     assert "no non-zero PCM samples" in captured.err
     assert not captured.out
     assert not output.exists()
+
+
+@pytest.mark.parametrize(("pcm", "stroke", "reason"), (
+    ("silent", "outbound", "no non-zero PCM samples"),
+    ("outbound-only", "return", "no non-zero PCM samples"),
+    ("flat", "outbound", "below PCM16 resolution"),
+))
+def test_cli_rejects_unmeasurable_sweep_without_publishing(audit, capsys, pcm, stroke, reason):
+    clips, output = audit
+    wav = clips / "wiper_dry_cab.wav"
+    rate = 8000
+    samples = np.zeros(rate, dtype="<i2")
+    if pcm == "outbound-only":
+        t = np.arange(rate // 2) / rate
+        samples[:len(t)] = 10000 * np.cos(2 * np.pi * 1500 * (t + 1 / rate))
+        # A peak at the split can leak into an entirely mute return stroke.
+        assert wiper_timing.friction(samples / 32768, rate)[len(t):].max() > 0.1
+    elif pcm == "flat":
+        samples.fill(10000)
+    write_pcm(wav, rate, samples)
+
+    with pytest.raises(SystemExit) as exc:
+        wiper_timing.main()
+
+    assert exc.value.code == 1
+    captured = capsys.readouterr()
+    assert str(wav) in captured.err
+    assert f"{stroke} stroke has no measurable friction peak" in captured.err
+    assert reason in captured.err
+    assert not output.exists()
+
+
+def test_cli_reports_both_strokes_with_empty_db_for_zero_trough(audit):
+    clips, output = audit
+    wav = clips / "wiper_dry_cab.wav"
+    rate = 8000
+    t = np.arange(rate) / rate
+    bursts = ((0.15 < t) & (t < 0.35)) | ((0.65 < t) & (t < 0.85))
+    samples = (10000 * bursts * np.sin(2 * np.pi * 1500 * t)).astype("<i2")
+    write_pcm(wav, rate, samples)
+
+    wiper_timing.main()
+
+    assert {path.name for path in output.iterdir()} == {
+        "wav-inputs.csv", "wav-timing.csv", "01-przed-pitch.png", "02-po-pitch.png",
+    }
+    with (output / "wav-timing.csv").open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    fast = next(row for row in rows if (row["scenario"], row["weather"], row["perspective"])
+                == ("Fast", "dry", "cab"))
+    assert 15 < float(fast["out_after_start_ms"]) < 35
+    assert 15 < float(fast["return_from_reverse_ms"]) < 35
+    assert fast["trough_vs_quieter_peak_db"] == ""
+    assert all(not value or math.isfinite(float(value)) for value in
+               (row["trough_vs_quieter_peak_db"] for row in rows))
+
+
+@pytest.fixture
+def audit(tmp_path, monkeypatch):
+    clips = tmp_path / "clips"
+    clips.mkdir()
+    for source in wiper_timing.CLIPS.glob("wiper*.wav"):
+        shutil.copyfile(source, clips / source.name)
+    trace = write_cycle_trace(tmp_path, 100)
+    output = tmp_path / "report"
+    monkeypatch.setattr(wiper_timing, "CLIPS", clips)
+    monkeypatch.setattr(sys, "argv", ["wiper_timing.py", str(trace), str(output)])
+    return clips, output
+
+
+def write_pcm(path, rate, samples):
+    with wave.open(str(path), "wb") as wav:
+        wav.setparams((1, 2, rate, 0, "NONE", "not compressed"))
+        wav.writeframes(samples.tobytes())
 
 
 def test_off_rejects_audio_triggers(tmp_path):

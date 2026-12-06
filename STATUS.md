@@ -3696,3 +3696,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b570-s25 — B-570
 - Sprawdzono rundę 89, HANDOVER, raporty i historię kodu. B-433 chroni stuk, a B-366 czas cyklu. Brakuje walidacji obu suwów. Archiwalna reprodukcja daje 13 z 52 wierszy z `nan` i 4 pliki.
 - Następny krok po wdrożeniu walidacji: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+- Audyt odrzuca cichy suw przed zapisem. Zerowe minimum przy dwóch mierzalnych szczytach daje puste pole dB. Sonda przed/po: bank 52/52, 4 pliki identyczne bajtowo, w obu wariantach ciszy kod 1 i 0 plików. Audio: 301 PASS.
+- Następny krok: `Get-Content artifacts/codex-b570-s25/pytest-gis.log` i publikacja dowodów offline.
