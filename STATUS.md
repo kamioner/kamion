@@ -3527,3 +3527,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pierwszy przebieg zaliczył 45/45 VQA, 77/77 GIS, 286/286 audio z ostrzeżeniem Welch i 111/111 perf. Doprecyzowano komunikat dla czytelnego kadru oraz kod 1 także wtedy, gdy proces zwrócił inny kod błędu.
 - Następny krok: `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1` i porównanie wyniku z bazą przez `-Observe -Wrapper`.
+
+- Krok 5. Końcowe VQA 46/46. Błędne rozmiary zwracają kod 1 w 6/6 prób. Obejrzano trzy plansze i sprawdzono SHA-256 źródeł historycznych oraz 11 kopii dowodów. WYNIKI.md w centralnym artifacts zawiera proponowany wiersz odbioru. Kafle do odświeżenia: 0. Świeże VQA #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12 i zajęciu slotu heavy: `pwsh scripts/visual-qa.ps1 -Scene World_monki_High -BuildTarget Win64 -Pc -Tier High -Width 1920 -Height 1080 -Lighting $light -Cameras route-s0852 -OutputDir "$evidence/after/$light"` dla clear i overcast.
