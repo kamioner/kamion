@@ -85,3 +85,32 @@ def test_report_preserves_luminance_and_grass_sampling_in_mixed_set(tmp_path, mo
     assert report["frames"]["grass-401"]["grass_px"] == 1.82
     assert report["mean"]["grass_sat"] == 80.0
     assert report["mean"]["grass_frames"] == 1
+
+
+def test_report_excludes_vehicle_cameras_from_world_aggregates(tmp_path):
+    set_stats = runpy.run_path(str(SCRIPT))["set_stats"]
+    world, mixed, vehicles = (tmp_path / name for name in ("world", "mixed", "vehicles"))
+    for folder in (world, mixed, vehicles):
+        folder.mkdir()
+
+    gray = Image.new("RGB", (32, 32), (64, 64, 64))
+    for name in ("route-approach", "edge-bridge", "bokiny-cab-east", "chaseway"):
+        for folder in (world, mixed):
+            gray.save(folder / f"{name}.png")
+    black = Image.new("RGB", (32, 32), "black")
+    for name in ("chase", "chase-hud", "lamp-trailer", "plate-trailer", "trailer-side"):
+        for folder in (mixed, vehicles):
+            black.save(folder / f"{name}.png")
+
+    world_report, mixed_report, vehicles_report = map(set_stats, (world, mixed, vehicles))
+    assert mixed_report == world_report | {"dir": str(mixed)}
+    assert mixed_report["n"] == 4
+    assert set(mixed_report["frames"]) == {"route-approach", "edge-bridge", "bokiny-cab-east", "chaseway"}
+    assert mixed_report["mean"]["p10"] == 25.1
+    assert all(frame["grass_sat"] is None for frame in mixed_report["frames"].values())
+    assert vehicles_report == {
+        "dir": str(vehicles), "n": 0, "frames": {},
+        "mean": {"p05": None, "p10": None, "p50": None, "lt28": None, "sat50": None,
+                 "grass_sat": None, "grass_frames": 0},
+        "p50_min": None, "p50_max": None,
+    }
