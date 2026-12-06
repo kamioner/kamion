@@ -3698,3 +3698,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok · `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','artifacts/codex-b571-s25/proba.py','przed')`
 - Krok 2. Regresja uruchomiona dla obu manifestów. 9 testów B-388 przeszło, 2 nowe przypadki zwróciły 656 Hz zamiast około 600 Hz.
 - Następny krok · `git diff -- tools/audio/siren_scan.py tools/audio/tests/test_siren_scan.py` po wprowadzeniu przeliczenia przed wydłużaniem.
+- Krok 3. Cykliczny resampling mono do 48 kHz odbywa się przed przygotowaniem krótkiej pętli. Sonda 44,1 kHz daje 598 Hz i 3,0 s. Sonda 48 kHz daje ten sam raport jak przed zmianą.
+- Następny krok · `git diff --check HEAD~2` po weryfikacji wyników pytest i obejrzeniu PNG.

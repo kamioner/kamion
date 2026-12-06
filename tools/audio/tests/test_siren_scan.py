@@ -74,17 +74,17 @@ def test_silence_has_no_tonal_period():
 def test_reports_frequency_and_period_for_both_banks(tmp_path, monkeypatch, synth_rate, el_rate):
     synth = tmp_path / "art-source/audio/generated/manifest.json"
     el = tmp_path / "game/Assets/_Project/Audio/ElevenLabs/el_manifest.json"
-    for manifest, name, rate in ((synth, "synth_loop", synth_rate), (el, "el_tone", el_rate)):
+    for manifest, clips in (
+        (synth, [("synth_loop", 9, synth_rate)]),
+        (el, [("el_tone", 9, el_rate), ("el_short", 1.9, 44100)]),
+    ):
         manifest.parent.mkdir(parents=True)
-        wav = tmp_path / f"{name}.wav"
-        sf.write(wav, modulated_tone(9, rate), rate)
-        manifest.write_text(json.dumps({"sfx": [{"name": name, "file": wav.name, "loop": True}]}),
-                            encoding="utf-8")
-    sf.write(tmp_path / "short.wav", modulated_tone(1.9, 44100), 44100)
-    el.write_text(json.dumps({"sfx": [
-        {"name": "el_tone", "file": "el_tone.wav", "loop": True},
-        {"name": "el_short", "file": "short.wav", "loop": True},
-    ]}), encoding="utf-8")
+        entries = []
+        for name, duration_s, rate in clips:
+            wav = tmp_path / f"{name}.wav"
+            sf.write(wav, modulated_tone(duration_s, rate), rate)
+            entries.append({"name": name, "file": wav.name, "loop": True})
+        manifest.write_text(json.dumps({"sfx": entries}), encoding="utf-8")
     monkeypatch.setattr(siren_scan, "MAIN", tmp_path)
     monkeypatch.setattr(siren_scan, "ROOT", tmp_path)
 

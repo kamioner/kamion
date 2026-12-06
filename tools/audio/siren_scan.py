@@ -4,6 +4,7 @@ rises and falls every few seconds, heard at idle and while driving, in both soun
     uv run python siren_scan.py
 
 For every loop of the procedural set (main art-source/audio/generated) and the ElevenLabs set (el_manifest.json):
+  - downmix to mono and resample to 48 kHz before repeating the loop
   - tonal salience track: per 50 ms frame the strongest peak 150-4000 Hz over the median spectrum (dB) and its frequency
   - pitch sweep: (p95 - p5) of that frequency in semitones where the peak is salient (> 12 dB)
   - periodicity of the tonal level envelope: max circular autocorrelation for lags in [1.5, 8] s, up to half the track
@@ -80,6 +81,8 @@ def main() -> None:
     for setname, name, path in items:
         x, fs = sf.read(path, always_2d=True)
         x = x.mean(axis=1)
+        if fs != FS:
+            x = signal.resample_poly(x, FS, fs, padtype="wrap")
         if len(x) < 2 * FS:
             x = np.tile(x, int(math.ceil(2 * FS / len(x))) + 1)
         r = scan(np.tile(x, 2))  # two wraps: periods up to the loop length are visible
