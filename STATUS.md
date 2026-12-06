@@ -3682,3 +3682,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. Gate 3 i GIS 227 zaliczonych, 6 pominiętych; audio 286 zaliczonych; perf 111 zaliczonych. Siedem par sondy ma zgodne hasze wejść. Trzy niespójne przypadki zmieniły PASS/0 na FAIL/1. Obejrzano planszę i archiwalne kadry High clear oraz overcast.
 - Raport i dowody skopiowano do centralnego `artifacts/codex-b563-s25`, zgodność SHA-256 151/151 plików. Świeży odbiór #12 `UNVERIFIED`. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 `& ./scripts/gate3-evidence.ps1 -Region bialystok-industrial-c -Tiers High -Lightings clear,overcast -Width 1920 -Height 1080 -OutDir <katalog-fazy>` zgodnie z procedurą slotu w WYNIKI.md.
+
+## codex-backlog-r89-s25
+- Krok 1. Sprawdzono czystą gałąź edd740a63, zasady repozytorium i format raportu rundy 88. Bez zmian w backlogu i plikach gry.
+- Następny krok: `rg -n 'def |argparse' tools/pcperf/pacing_attribution.py scripts/road-sky-metrics.py tools/audio/gps/voice_qa.py` i porównanie kandydatów z wcześniejszymi raportami.
