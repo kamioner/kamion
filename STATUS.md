@@ -3740,3 +3740,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sprawdzono gałąź i reguły pracy, wczytano raport rundy 93, zapisano inwentarz raportów i pokrycie rund 10–93.
 - Następny krok: `rg --files scripts tools/pcperf tools/perf -g '*.py'`.
+
+### codex-backlog-r94-s25 · WIP 2
+
+- Porównano ADR 0010, 0177 i 0355 z narzędziami oraz raportami. B-380 dotyczy braku próbek GPU, B-366 czasu pełnego cyklu, B-433 stuku i B-570 ciszy suwu. Wytypowano zamianę kolumn CPU/GPU i niespójny czas nawrotu.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r94-s25/proba.py`.
