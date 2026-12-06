@@ -3656,3 +3656,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b561-s25
 - Krok 1. Przeczytano zasady, raport rundy 85 i ADR 0004. Kod, historia, HANDOVER i raporty potwierdzają, że B-561 jest otwarte. Odtworzono 0,800 m/s na 102 m w kontroli i 0,010 m/s na 101 m z wygładzoną kolumną na końcu. Obie kolejności duplikatu zwracają kod 0.
 - Następny krok po walidacji nagłówka: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_route_jolt.py`
+- Krok 2. Analizator odrzuca zduplikowane nagłówki używanych kolumn przed odczytem próbek. Pytest analizatora: 39/39. Obie kolejności vel_x: kod 2, pusty stdout i komunikat z plikiem i kolumną. Kontrola PRZED/PO ma identyczny stdout.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

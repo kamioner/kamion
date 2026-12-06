@@ -13,6 +13,7 @@ Record on the phone with `pwsh scripts/device-metrics.ps1 -Serial <s> -Launch -D
 
 Prints the largest per-step body velocity changes |dv| (m/s per physics step) with the route position.
 Time breaks are listed separately. With --wheels, shows compression / load / surface in the worst step's segment.
+Duplicate headers for columns used by the report cause exit 2 before any samples are analyzed.
 Non-finite velocity samples split segments and cause exit 1 after reporting the valid steps.
 Reference (A16, 40 t, 50 km/h): median
 |dv| ~0.005 m/s, p99 ~0.07 m/s; a kerb strike shows as 0.5-0.7 m/s plus a wheel Fz spike (several x static load).
@@ -24,6 +25,7 @@ import csv
 import math
 import statistics
 from bisect import bisect_right
+from collections import Counter
 
 
 # ADR 0004 and DrivingLabBootstrap set 100 Hz in driving scenes. VehicleTelemetryRecorder
@@ -48,6 +50,15 @@ def main() -> int:
     velocity_columns = ("vel_x", "vel_y", "vel_z")
     with open(a.csv, newline="") as f:
         reader = csv.DictReader(f)
+        headers = reader.fieldnames or []
+        used_columns = {"t", *velocity_columns, "route_s", "speed_kmh", "pitch_deg", "x", "y", "z"}
+        wheels = []
+        if a.wheels:
+            wheels = [name[:-3] for name in headers if name.endswith("_fz") and name != "kingpin_fz"]
+            used_columns.update(wheel + suffix for wheel in wheels for suffix in ("_comp", "_fz", "_surface"))
+        duplicates = [name for name, count in Counter(headers).items() if count > 1 and name in used_columns]
+        if duplicates:
+            ap.error(f"{a.csv}: duplicate CSV column(s): {', '.join(duplicates)}")
         samples = [(reader.line_num, r) for r in reader if r.get("t") and r["t"][:1].isdigit()]
     if not samples or not all(column in samples[0][1] for column in velocity_columns):
         raise SystemExit("no vel_x/vel_y/vel_z columns - record with a build that has them (telemetry=1)")
@@ -102,7 +113,6 @@ def main() -> int:
         print(f"  |dv| {dv:.3f} m/s  s={float(r['route_s']):.1f} m  t={float(r['t']):.2f} s  "
               f"v={float(r['speed_kmh']):.1f} km/h  pitch={float(r['pitch_deg']):.2f}  pos=({float(r['x']):.1f}, {float(r['y']):.2f}, {float(r['z']):.1f})")
     if a.wheels and order:
-        wheels = [k[:-3] for k in rows[0] if k.endswith("_fz") and k != "kingpin_fz"]
         w0 = order[0][0]
         segment = bisect_right(bounds, w0)
         start = max(bounds[segment - 1], w0 - 60)
