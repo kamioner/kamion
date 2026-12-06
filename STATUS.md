@@ -3513,3 +3513,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 286/286 z jednym ostrzeżeniem o długości okna Welch. Raport i 16 plików dowodowych skopiowano do centralnego artifacts/codex-b536-s25; porównano SHA-256 kopii. Kafle do odświeżenia: 0. Świeże VQA #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12 i przejęciu gałęzi: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B tools/worldgen/qa/seam_z.py s8-02:s8-03 s8-03:s8-02 --ways 183625711 --json "$dowody/b536-s8.json"`.
+
+## codex-backlog-r74-s25 — nowe luki offline
+
+- Krok 1. Baza eac77b1b0. Sprawdzono reguły, ADR 0010, 0261, 0266, 0271, 0273, 0276 i 0291, HANDOVER, BACKLOG oraz zgłoszenia o porównaniach D3D, bramce streamingu i produktach postbuild.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r74-s25/proba.py` po zapisaniu sondy.
+
