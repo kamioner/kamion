@@ -11,7 +11,7 @@ from scripts import gate12_telemetry
 
 def write_drive(root, name, *, proxy, variation=0, fault=None, velocity_fault=None):
     telemetry = root / 'synthetic' / name / 'telemetry'
-    telemetry.mkdir(parents=True)
+    telemetry.mkdir(parents=True, exist_ok=True)
     if fault == 'no_csv':
         return
 
