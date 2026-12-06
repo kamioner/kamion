@@ -3624,3 +3624,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Odbiór offline: pcperf 319/319, GIS 77/77, tools/perf 111/111, audio 286/286 z ostrzeżeniem SciPy. Obejrzano dwie plansze CLI oraz porównanie czterech archiwalnych kadrów Bokiny High clear/overcast. Unity i player #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git cherry-pick b37cfda8e^..codex-b555-s25`, potem pomiar B-226 High/60 i Low/30 zgodnie z `docs/owner/B-226.md`.
+
+## codex-backlog-r83-s25
+- Krok 1. Przeczytano reguły projektu, standard grafiki, plan #12 i raport rundy 82. Baza audytu `e08934d4c`.
+- Następny krok: `rg -n '^def |^class ' scripts/package-windows.py scripts/stream-report.py scripts/gate12_telemetry.py` i porównanie kandydatów z archiwum.
