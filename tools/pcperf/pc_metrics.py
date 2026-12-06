@@ -403,6 +403,10 @@ def analyze(r: Run, warmup_s: float | None = None) -> dict[str, Any]:
         "scenes_in_window": sorted({int(f["scene"]) for f in win}),
         "scene_window": scene_window(r, win),
     }
+    out["render_counter_coverage"] = {
+        key: {"samples": (out[key] or {}).get("samples", 0), "frames": len(win)}
+        for key in ("draw_calls", "tris")
+    }
     gcs = [f["gc_count"] for f in win]
     out["gc"] = {"collections_in_window": int(gcs[-1] - gcs[0]) if len(gcs) > 1 else (0 if gcs else None)}
 
@@ -716,12 +720,20 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
                            "context_mismatch": mism}
         report["reference_machine"] = is_reference_machine(r.run, budget)
         for c in cls.get("checks", []):
+            metric = c["metric"]
             v = metric_value(a, c)
+            counter, _, statistic = metric.partition(".")
+            coverage = a["render_counter_coverage"].get(counter) if statistic == "p95" else None
+            reason = None
+            if coverage is not None and coverage["samples"] < coverage["frames"]:
+                v = None
+                reason = "brak pełnych danych"
             lim = float(c["max"])
             eff = effective_limit(c, lim, r.run.get("display"))
             st = "NO_DATA" if v is None else ("PASS" if v <= eff else "FAIL")
-            name = c["metric"] + (f">{c['threshold_ms']:g}ms" if "threshold_ms" in c else "")
+            name = metric + (f">{c['threshold_ms']:g}ms" if "threshold_ms" in c else "")
             checks.append({"metric": name, "value": v, "max": lim, "status": st,
+                           **({"reason": reason} if reason else {}),
                            **({"max_effective": eff} if eff != lim else {}),
                            "value_status": c.get("status", cls.get("status", budget.get("status", "WORKING_VALUE")))})
         if report["invalid_reasons"] or (mism and not allow_mismatch):
@@ -823,6 +835,10 @@ def render_md(rep: dict[str, Any]) -> str:
         else:
             L.append(f"| {label} | — | — | — | — |")
     L.append("")
+    for key, label in (("draw_calls", "Draw calls"), ("tris", "Trójkąty")):
+        coverage = m["render_counter_coverage"][key]
+        L.append(f"- {label} — odczyty/klatki po rozgrzewce: {coverage['samples']}/{coverage['frames']}.")
+    L.append("")
     L.append("Klatki ponad próg: " + ", ".join(f"> {k} ms: {v['count']} ({_f(v['pct'], 2)} %)" for k, v in m["frames_over"].items()))
     L.append("")
     scenes = m["scene_window"]
@@ -875,7 +891,8 @@ def render_md(rep: dict[str, Any]) -> str:
         L.append("|---|---|---|---|---|")
         for c in rep["checks"]:
             lim = _f(c['max']) + (f" (z tolerancją limitu FPS {_f(c['max_effective'], 3)})" if "max_effective" in c else "")
-            L.append(f"| {c['metric']} | {_f(c['value'])} | {lim} | {c['status']} | {c['value_status']} |")
+            status = c["status"] + (f" ({c['reason']})" if "reason" in c else "")
+            L.append(f"| {c['metric']} | {_f(c['value'])} | {lim} | {status} | {c['value_status']} |")
     L.append("")
     return "\n".join(L)
 

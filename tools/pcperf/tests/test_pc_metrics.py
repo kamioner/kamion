@@ -1,6 +1,7 @@
 """Testy parsera pomiaru PC (ADR 0266). Uruchomienie: uv run --with pytest pytest tools/pcperf/tests -q"""
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import sys
@@ -515,6 +516,70 @@ def test_cross_check_with_in_game_percentiles(tmp_path):
 DEV_GPU = dict(gpu="NVIDIA GeForce RTX 5070", gpu_vendor="NVIDIA", cpu="Intel(R) Core(TM) Ultra 7 270K Plus")
 MIN_EMU = dict(width=1920, height=1080, tier="Low", target_fps=30, vram_peak=1500.0)   # VRAM min <= 1792 MB
 REC_EMU = dict(width=1920, height=1080, tier="High", target_fps=60)
+
+
+@pytest.mark.parametrize(
+    "draw_samples, tris_samples, missing_in_warmup, busy_tail, private_peak, verdict, code",
+    [
+        (4666, 4666, False, False, 4000, "INCOMPLETE", 0),
+        (1, 1, False, False, 4000, "INCOMPLETE", 0),
+        (0, 0, False, False, 4000, "INCOMPLETE", 0),
+        (4666, 5666, False, False, 4000, "INCOMPLETE", 0),
+        (5666, 4666, False, False, 4000, "INCOMPLETE", 0),
+        (5666, 5666, True, False, 4000, "PASS", 0),
+        (5666, 5666, False, False, 4000, "PASS", 0),
+        (5666, 5666, False, True, 4000, "FAIL", 1),
+        (4666, 4666, False, False, 7600, "FAIL", 1),
+        (4666, 5666, False, True, 4000, "FAIL", 1),
+    ],
+)
+def test_cli_render_counter_coverage(tmp_path, draw_samples, tris_samples, missing_in_warmup,
+                                     busy_tail, private_peak, verdict, code):
+    d = make_run(tmp_path, steady(6000, 15.0), private_peak=private_peak, **DEV_GPU, **REC_EMU)
+    frames = d / "frames.csv"
+    with frames.open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    window = [row for row in rows if float(row["t_s"]) >= 5.0]
+    assert len(window) == 5666
+    for metric, samples, high in (("draw_calls", draw_samples, 4500), ("tris", tris_samples, 6_500_000)):
+        if missing_in_warmup:
+            for row in rows[:-len(window)]:
+                row[metric] = -1
+        if busy_tail:
+            for row in window[-1000:]:
+                row[metric] = high
+        for row in window[samples:]:
+            row[metric] = -1
+    with frames.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, pm.FRAMES_HEADER)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    assert pm.main([str(d), "--class", "zalecany"]) == code
+    report = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    assert report["verdict"] == verdict
+    assert report["measurement_kind"] == "emulation"
+    assert report["gate_eligible"] is (verdict == "PASS")
+    checks = {check["metric"]: check for check in report["checks"]}
+    markdown = (d / "pc-report.md").read_text(encoding="utf-8")
+    for metric, label, samples, low, high in (
+        ("draw_calls", "Draw calls", draw_samples, 1500, 4500),
+        ("tris", "Trójkąty", tris_samples, 2_000_000, 6_500_000),
+    ):
+        assert report["metrics"]["render_counter_coverage"][metric] == {"samples": samples, "frames": 5666}
+        assert f"{label} — odczyty/klatki po rozgrzewce: {samples}/5666" in markdown
+        check = checks[f"{metric}.p95"]
+        if samples < 5666:
+            assert check["status"] == "NO_DATA"
+            assert check["value"] is None
+            assert check["reason"] == "brak pełnych danych"
+            assert "NO_DATA (brak pełnych danych)" in markdown
+            summary = report["metrics"][metric]
+            assert (summary["p95"] if summary else None) == (low if samples else None)
+        else:
+            assert check["status"] == ("FAIL" if busy_tail else "PASS")
+            assert check["value"] == (high if busy_tail else low)
+    assert checks["process.private_mb.peak"]["status"] == ("FAIL" if private_peak == 7600 else "PASS")
 
 
 @pytest.mark.parametrize(
