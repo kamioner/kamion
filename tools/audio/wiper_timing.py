@@ -16,6 +16,9 @@ SCENARIOS = ("Off", "Intermittent", "Slow", "Fast", "FastToOff")
 # wiper-runner/Program.cs samples WiperDrive every 1 ms. The first step
 # that reaches park can land one sample later than the nominal cycle end.
 TRACE_STEP_MS = 1
+# Half a PCM16 quantization step in normalized amplitude. Ignore residuals
+# below the input resolution after filtering and RMS smoothing.
+MIN_FRICTION_PEAK = 0.5 / 32768
 
 
 class Event(NamedTuple):
@@ -89,6 +92,21 @@ def friction(samples, rate):
     return np.sqrt(np.maximum(0, ndimage.uniform_filter1d(band ** 2, window, mode="constant")))
 
 
+def sweep_envelope(samples, rate):
+    middle = len(samples) // 2
+    strokes = (("outbound", slice(None, middle)), ("return", slice(middle, None)))
+    for name, stroke in strokes:
+        # Filtering and RMS smoothing can bleed across the reversal.
+        if not np.any(samples[stroke]):
+            raise ValueError(f"{name} stroke has no measurable friction peak (no non-zero PCM samples)")
+    envelope = friction(samples, rate)
+    for name, stroke in strokes:
+        peak = np.max(envelope[stroke])
+        if not (np.isfinite(peak) and peak >= MIN_FRICTION_PEAK):
+            raise ValueError(f"{name} stroke has no measurable friction peak (below PCM16 resolution or non-finite)")
+    return envelope
+
+
 def friction_marks(envelope):
     middle = len(envelope) // 2
     neighborhood = len(envelope) // 20
@@ -110,6 +128,8 @@ def measure(cycle, sweep, park_clip):
     outbound_ms, trough_ms, returning_ms = (
         start.ms + 1000 * index / (rate * pitch) for index in (outbound, trough, returning)
     )
+    trough_level = envelope[trough]
+    quieter_peak = min(envelope[outbound], envelope[returning])
     return {
         "pitch": pitch,
         "start_ms": start.ms,
@@ -121,8 +141,10 @@ def measure(cycle, sweep, park_clip):
         "return_from_reverse_ms": returning_ms - reverse.ms,
         "return_from_park_ms": returning_ms - park.ms,
         "click_after_park_ms": 1000 * click_peak / click_rate,
-        "trough_vs_quieter_peak_db": 20 * np.log10(envelope[trough] /
-                                                  min(envelope[outbound], envelope[returning])),
+        # CSV leaves this field empty when the minimum is exactly zero.
+        "trough_vs_quieter_peak_db": (
+            20 * np.log10(trough_level / quieter_peak) if trough_level > 0 else None
+        ),
     }
 
 
@@ -173,7 +195,10 @@ def write_rows(path, rows):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="In wav-timing.csv, an empty trough_vs_quieter_peak_db means an exactly zero envelope minimum.",
+    )
     parser.add_argument("trace", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
@@ -198,8 +223,12 @@ def main():
             parser.exit(1, f"{CLIPS / (name + '.wav')}: silent park clip (no non-zero PCM samples)\n")
         clicks[suffix] = rate, samples
         for weather in ("dry", "wet"):
-            rate, samples = read(f"wiper_{weather}{suffix}")
-            sweeps[weather, suffix] = rate, friction(samples, rate)
+            name = f"wiper_{weather}{suffix}"
+            try:
+                rate, samples = read(name)
+                sweeps[weather, suffix] = rate, sweep_envelope(samples, rate)
+            except ValueError as exc:
+                parser.exit(1, f"{CLIPS / (name + '.wav')}: {exc}\n")
 
     rows = []
     for scenario, complete in cycles.items():
@@ -208,7 +237,8 @@ def main():
                 row = measure(cycle, sweep, clicks[suffix])
                 rows.append(dict(scenario=scenario, cycle=index, weather=weather,
                                  perspective="cab" if suffix else "ext",
-                                 **{key: round(value, 6) for key, value in row.items()}))
+                                 **{key: round(value, 6) if value is not None else None
+                                    for key, value in row.items()}))
     args.output.mkdir(parents=True, exist_ok=True)
     write_rows(args.output / "wav-inputs.csv", inputs)
     write_rows(args.output / "wav-timing.csv", rows)
