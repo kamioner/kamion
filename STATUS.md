@@ -3679,3 +3679,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `git diff -- scripts/gate3_evidence.py tests/gate3` po dodaniu walidacji i testów regresji.
 - Krok 3. Kontrola budżetu wymaga jawnego wpisu dla każdej niepustej mapy bazowej. JSON `missing_base_maps` i Markdown wskazują każdy materiał wraz ze ścieżką. Dodano pięć przypadków regresji CLI i uzupełniono inwentarz prób albedo.
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Gate 3 i GIS 227 zaliczonych, 6 pominiętych; audio 286 zaliczonych; perf 111 zaliczonych. Siedem par sondy ma zgodne hasze wejść. Trzy niespójne przypadki zmieniły PASS/0 na FAIL/1. Obejrzano planszę i archiwalne kadry High clear oraz overcast.
+- Raport i dowody skopiowano do centralnego `artifacts/codex-b563-s25`, zgodność SHA-256 151/151 plików. Świeży odbiór #12 `UNVERIFIED`. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 `& ./scripts/gate3-evidence.ps1 -Region bialystok-industrial-c -Tiers High -Lightings clear,overcast -Width 1920 -Height 1080 -OutDir <katalog-fazy>` zgodnie z procedurą slotu w WYNIKI.md.
