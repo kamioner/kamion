@@ -26,6 +26,37 @@ def report(tmp_path, monkeypatch, capsys, samples, *args, exit_code=0):
     return capsys.readouterr().out
 
 
+@pytest.mark.parametrize(("column", "args"), [
+    ("vel_x", ()), ("vel_y", ()), ("vel_z", ()), ("t", ()), ("route_s", ()),
+    ("speed_kmh", ()), ("pitch_deg", ()), ("x", ()), ("y", ()), ("z", ()),
+    ("front_fz", ("--wheels",)), ("front_comp", ("--wheels",)), ("front_surface", ("--wheels",)),
+])
+@pytest.mark.parametrize("duplicate_first", [False, True])
+def test_duplicate_csv_header_rejects_ranking(tmp_path, monkeypatch, capsys, column, args, duplicate_first):
+    trace = tmp_path / "ambiguous drive.csv"
+    headers = HEADER.split(",")
+    rows = [(0.01 * i, velocity, 0, 0, 100 + i, 50, 0, 0, 0, 0, 35000, 0.06, 1)
+            for i, velocity in enumerate((13.89, 13.90, 14.70, 14.71, 14.72))]
+    alternatives = (0, 0.01, 0.02, 0.03, 0.04)
+    with trace.open("w", newline="", encoding="ascii") as output:
+        writer = csv.writer(output)
+        if duplicate_first:
+            writer.writerow((column, *headers))
+            writer.writerows((value, *row) for value, row in zip(alternatives, rows))
+        else:
+            writer.writerow((*headers, column))
+            writer.writerows((*row, value) for value, row in zip(alternatives, rows))
+
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(trace), *args])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert result.out == ""
+    assert f"{trace}: duplicate CSV column(s): {column}" in result.err
+
+
 @pytest.mark.parametrize(("times", "args"), [
     (("0.01", "0.02", "10.02", "10.03"), ()),
     (("0.02", "0.04", "10.04", "10.06"), ("--step-seconds", "0.02")),
