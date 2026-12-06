@@ -3916,3 +3916,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b607-s25/proba.py po`.
 - Krok 4. Sonda końcowa potwierdziła pięć par identycznych JSON/CSV i 36/36 odrzuceń bez zmian wyjścia. Obejrzano dwie plansze pomiarowe i cztery ujęcia archiwalne High clear/overcast z regionu C. Regresje kamer, grafu efektywnego i cztery bramki GIS: 126 zaliczonych.
 - Następny krok po testach perf i audio: `Get-Content -Encoding utf8 artifacts/codex-b607-s25/WYNIKI.md` i kopia dowodów do centralnego katalogu zadania.
+- Krok 5. Odbiór offline zaliczony. Testy 126 GIS i kamer, 120 perf, 330 audio z jednym ostrzeżeniem SciPy. Raport i dowody skopiowano do centralnych artefaktów i zweryfikowano SHA-256 206 plików. Kafle do odświeżenia: 0. Świeże kadry #12 pozostają UNVERIFIED.
+- Następny krok lidera po publikacji #12: Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b607-s25/WYNIKI.md' i odbiór High clear/overcast według raportu.
