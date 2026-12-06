@@ -3649,3 +3649,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b559-s25
 - Krok 1. Raport rundy 84, HANDOVER, ADR 0333 i historia analizatora potwierdzają otwarte B-559. Parser sprowadza brak odczytu i jawne zero do tej samej wartości.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b559-s25/proba.py przed`.
+- Krok 2. Sonda przed zmianą: pusty, brakujący i wadliwy odczyt dają po 13 zakłóconych klatek. Powtórzenie z pustym polem i zerem jest przyjęte.
+- Następny krok: wdrożyć trzy stany game_fg w tools/pcperf/pacing_attribution.py i uruchomić `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b559-s25/proba.py po`.
