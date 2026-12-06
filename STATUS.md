@@ -3896,3 +3896,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b602-s25/WYNIKI.md` po zapisaniu raportu i skopiowaniu dowodów do katalogu centralnego.
 - Krok 4. Opublikowano WYNIKI.md i dowody w `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b602-s25/`. Zweryfikowano SHA-256 wszystkich 155 skopiowanych plików. Kafle do odświeżenia: 0. Świeży visual QA pozostaje do odbioru lidera.
 - Następny krok lidera po publikacji #12: `git diff 5a44938e6..codex-b602-s25` i kontrola High clear/overcast z komendą z WYNIKI.md.
+
+## codex-backlog-r107-s25 — krok 1
+- Zweryfikowano gałąź i czysty punkt startowy, przeczytano zasady, raport rundy 106 i wpisy HANDOVER dotyczące #12. Zinwentaryzowano centralne WYNIKI.md.
+- Następny krok: `rg -n 'def |param\(' scripts/gate3_evidence.py scripts/gate3_meta.py tools/rendering/thin_shadow_audit.py tools/pcperf/startup_trace.py`.
