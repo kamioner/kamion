@@ -3818,3 +3818,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b590-s25/pytest.log -Tail 30`, następnie dopisać wynik i skopiować dowody do centralnych artifacts.
 - Krok 4. Odbiór offline zaliczony: 89/89 (77 budżetowych GIS i 12 testów generatora GPS). Dodatkowy przebieg: 105/107, dwa błędy na danych DW678 poza generatorem GPS. Świeże kadry i przejazd w playerze UNVERIFIED. Lista kafli do odświeżenia w B-590 jest pusta. Szczegóły w `artifacts/codex-b590-s25/WYNIKI.md`.
 - Następny krok dla lidera po publikacji #12 i integracji: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/ui/build_nav_trips.py --check`. Potem odbiór Win64 w Tykocinie z raportu.
+
+## codex-b593-s25
+- Krok 1. Przeczytano zasady, raport rundy 100 i ADR 0328. Kod, historia, HANDOVER i raporty potwierdzają, że B-593 jest otwarte. Sonda przed zmianą: obcięte stereo 0 próbek w miksie przy −1,80 dBFS, ten sam kanał w mono 12 432. Próba mieszana zachowała 5 poprawnych wyników i zwróciła kod 1 zgodnie z B-564.
+- Następny krok `git diff -- tools/audio/gps/voice_qa.py tools/audio/tests/test_voice_qa.py docs/adr/0328-glos-gps-kamion-gps.md` po dodaniu metryk źródła i regresji.
