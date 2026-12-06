@@ -3900,3 +3900,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r107-s25 — krok 1
 - Zweryfikowano gałąź i czysty punkt startowy, przeczytano zasady, raport rundy 106 i wpisy HANDOVER dotyczące #12. Zinwentaryzowano centralne WYNIKI.md.
 - Następny krok: `rg -n 'def |param\(' scripts/gate3_evidence.py scripts/gate3_meta.py tools/rendering/thin_shadow_audit.py tools/pcperf/startup_trace.py`.
+
+## codex-backlog-r107-s25 — krok 2
+- Odtworzono dwie luki. Eksport C dla 21 m i 20 m daje identyczne 403 kamery. Podmiana solid na off zeruje wykrytą przerwę i długość próbki 80 → 0 px przy kodzie 0.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_map_audit_cameras.py tests/scripts/test_wire_gaps.py`.
