@@ -3709,3 +3709,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `Get-Content scripts/wire_gaps.py,scripts/paint-contrast.py,scripts/dark-accents.py` oraz deduplikacja względem wcześniejszych raportów i backlogu.
 - Krok 2. Przejrzano BACKLOG-S21, ODBIOR-12, HANDOVER, historię plików, raporty i ADR-y 0022, 0060, 0083. Wybrano pomiar kompletności trójek przewodów oraz wpływ kamer pojazdu na agregat świata.
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r91-s25/proba.py` po przygotowaniu sondy na syntetycznych trójkach i archiwalnych kadrach High.
+- Krok 3. Sonda B-574: cztery niekompletne wywołania kończą się kodem 0 bez stderr. Sonda B-575: liczba klatek 13→22, p10 clear 32,94→25,66%, overcast 23,70→18,37% przy identycznych kadrach świata.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
