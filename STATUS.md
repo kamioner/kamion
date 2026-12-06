@@ -3747,3 +3747,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `Get-Content artifacts/codex-b578-s25/WYNIKI.md`, potem skopiować raport i dowody do centralnych artifacts i sprawdzić SHA-256.
 - Krok 5. Obejrzano PNG przed/po i archiwum High clear/overcast z delty 2. Opublikowano WYNIKI.md i dowody centralnie. SHA-256 zgodny dla 87/87 plików. Świeże kadry i przejazdy #12 UNVERIFIED. Kafle 0.
 - Następny krok lidera po publikacji #12: git merge --no-ff codex-b578-s25, potem analiza nagrań #12 i kontrola Unity według artifacts/codex-b578-s25/WYNIKI.md.
+
+## codex-b581-s25
+- Krok 1. Przeczytano zasady, standard grafiki, ADR 0355 i 0010 oraz raport rundy 94. Kod i HANDOVER potwierdzają otwarte B-581. Audyt sprawdza kolejność i pełny cykl, ale pomija oczekiwany czas nawrotu.
+- Następny krok `dotnet run --project tools/audio/wiper-runner -- artifacts/codex-b581-s25/phase-events.csv`, następnie sonda CLI przed zmianą.
