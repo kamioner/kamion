@@ -3561,3 +3561,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok dla dowodu przed/po: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b545-s25/porownaj.py`.
 - Krok 3. Porównano 6 wariantów CSV na prostym odcinku i 6 na okręgu przed i po. Obejrzano 2 PNG telemetrii oraz 2 plansze archiwalne DrivingLab High clear/overcast. Testy końcowe: 128/128. WYNIKI.md i dowody skopiowane do artifacts/codex-b545-s25 w repo głównym. Świeży odbiór Unity i playera #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 444162e71..codex-b545-s25 -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py` i odbiór integracyjny według WYNIKI.md.
+
+## codex-b548-s25 — niezależność dowodów pogodowych Gate 3
+
+- Krok 1. Przeczytano zasady, ADR 0010 i rundę 77. Kod, HANDOVER i raporty potwierdzają otwartą lukę. Powtórzenie bazowe na kadrze Bokiny daje PASS / 0 zarówno dla osobnych renderów High, jak i dla kopii clear zapisanej jako overcast.
+- Następny krok po wdrożeniu kontroli RGB: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gate3/test_editor_renders.py`.
