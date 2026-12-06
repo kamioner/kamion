@@ -3565,3 +3565,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r78-s25 — krok 1
 - Odczytano zasady, raport rundy 77 i ADR 0291/0010. Baza audytu: `41e51b9b6`.
 - Następny krok: `rg --files scripts tools/pcperf tests/scripts` oraz porównanie kandydatów z raportami rund 10–77.
+
+### codex-backlog-r78-s25 — krok 2
+- Zweryfikowano inwentarz 68 rund i przeszukano 890 raportów. Do prób wybrano opcjonalne atrybuty GLB i retencję bieżącej planszy. Odrzucono powtórkę B-172.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r78-s25/proba.py`.
