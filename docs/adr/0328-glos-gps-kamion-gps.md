@@ -47,12 +47,14 @@ i wołają hak `NavVoiceAnnouncer.Spoken`, ale gra nie miała ani nagrań, ani o
   rondzie”). Do decyzji nawigacji.
 - Warunki szczegółowe Voice Design/TTS: `UNVERIFIED` (docs/LICENSES.md, `audio-elevenlabs-tts-gps-voice`).
 
-## Korekta true peak (s25)
+## Audyt kanałów źródłowych (B-593)
 
 Audyt materiału źródłowego `voice_qa.py` podaje `peak_dbfs` i `clip_samples` dla miksu mono 44,1 kHz.
 Tablica `source_channels` zawiera te same pola dla kanałów w kolejności dekodowania FFmpeg,
 przed miksem i resamplingiem. Licznik w obu torach uwzględnia próbki o amplitudzie bezwzględnej
 ≥0,999 pełnej skali. Szczyt wyraża maksimum próbek w dBFS, a dla cichego kanału źródłowego ma wartość `null`.
+
+## Korekta true peak (s25)
 
 Po wygenerowaniu lub odtworzeniu klipów wykonaj `tools/audio/clip_audit.py --output <CSV>`, przekaż CSV do
 `tools/audio/limit_clip_peaks.py <CSV>` i powtórz audyt. Dla jednorazowych WAV PCM16 próg wynosi −1 dBTP.
