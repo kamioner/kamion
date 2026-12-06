@@ -3751,3 +3751,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r95-s25
 - Krok 1. Przeczytano zasady, standard grafiki i raport rundy 94. Punkt startowy `0381e6d05`, gałąź `codex-backlog-r95-s25`, drzewo czyste.
 - Następny krok: `rg --files tools scripts -g "*.py"` i porównanie diagnostyki offline z raportami i BACKLOG-S21.
+- Krok 2. Zindeksowano 940 raportów i potwierdzono dostępność 85/85 wcześniejszych rund. Wytypowano zgodność decyzji true peak i pustą erozję sylwetki.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r95-s25/proba.py artifacts/codex-backlog-r95-s25/sonda` po zapisaniu sondy.
