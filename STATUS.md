@@ -3634,3 +3634,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r83-s25/wyniki.json` i przygotowanie plansz z raportu oraz archiwalnych kadrów VQA.
 - Krok 4. Raport WYNIKI.md zawiera jeden wiersz B-557, TOP-20 oraz kryteria odbioru. Obejrzano planszę sondy i cztery archiwalne kadry High Bokiny clear/overcast przed i po delcie 2. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia: 0. Kopia centralna zweryfikowana SHA-256 dla 51 plików.
 - Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r83-s25/proba.py`, następnie zlecić B-557 według WYNIKI.md.
+
+## codex-backlog-r84-s25
+- Krok 1. Baza audytu `405f0439c`. Przeczytano zasady, standard grafiki, raport rundy 83, HANDOVER oraz ADR 0266 i 0273. Wyłączono skrypty ścieżki budowy #12.
+- Następny krok: `rg -n '^def |^class ' scripts/stream-report.py scripts/gate12_telemetry.py tools/pcperf/pacing_attribution.py` i deduplikacja względem archiwum.
+- Krok 2. Porównano kandydatów z raportami i historią. Do odtworzenia wybrano niepełny poślizg koła w `scripts/gate12_telemetry.py` oraz brak odczytu fokusu w `tools/pcperf/pacing_attribution.py`. Przeczytano ADR 0195 i 0333.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r84-s25/proba.py`.
+- Krok 3. Odtworzono B-558: 0,08 s blokady, FAIL i 2/3 przejazdów zmieniają się w 0,00 s, PASS i 3/3 po utracie ośmiu próbek albo całej kolumny. B-559: brak fokusu w CSV zmienia 13 czystych przycięć na 13 przypisanych do `not_foreground`.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_gate12_telemetry.py tools/pcperf/tests/test_pacing_attribution.py`.
+- Krok 4. GIS i dwa zestawy analizatorów: 191/191. Obejrzano planszę prób i cztery archiwalne kadry High clear/overcast przed i po delcie 2. Kafle do odświeżenia: 0. Świeży odbiór #12: UNVERIFIED.
+- WYNIKI.md zawiera B-558 i B-559 na osobnych plikach. Raport i dowody skopiowano do centralnego artifacts/codex-backlog-r84-s25, SHA-256 zgodne dla 75/75 plików.
+- Następny krok lidera po publikacji #12: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r84-s25/proba.py, następnie zlecić B-558 i B-559 według WYNIKI.md.
