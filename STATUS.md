@@ -3801,3 +3801,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok – `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. PASS offline, 91/91 testów (14 CLI i 77 GIS). Na wejściach rundy 98 `--strict` daje 0/2/2. Zwykła diagnostyka zachowuje zgodność SHA-256 JSON, stdout i stderr w 3/3 przypadkach.
 - Następny krok – obejrzeć plansze dowodowe i zweryfikować kopię raportu przez `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b589-s25/WYNIKI.md'`.
+- Krok 4. Obejrzano PNG przed/po i archiwum High clear/overcast. Zweryfikowano cztery źródłowe SHA-256 archiwum i 52 kopii centralnych. Opublikowano WYNIKI.md z kryteriami odbioru Unity dla lidera. Świeże pary #12 UNVERIFIED. Kafle 0.
+- Następny krok lidera po publikacji #12 – Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b589-s25/WYNIKI.md'; wykonać sekcję „Kontrola lidera po publikacji #12”.
