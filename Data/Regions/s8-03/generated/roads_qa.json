@@ -949,9 +949,9 @@
     2
    ],
    "length_m": 352.7,
-   "max_grade": 0.0633,
+   "max_grade": 0.0477,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.342,
+   "profile_rms_vs_nmt_m": 0.359,
    "sidewalk_frac": 1.0,
    "width_m": [
     7.0,
@@ -1493,9 +1493,9 @@
     2
    ],
    "length_m": 12.0,
-   "max_grade": 0.0031,
+   "max_grade": 0.0419,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.002,
+   "profile_rms_vs_nmt_m": 0.221,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -1516,9 +1516,9 @@
     2
    ],
    "length_m": 45.0,
-   "max_grade": 0.0776,
+   "max_grade": 0.0808,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.141,
+   "profile_rms_vs_nmt_m": 0.203,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -1562,9 +1562,9 @@
     2
    ],
    "length_m": 23.2,
-   "max_grade": 0.0052,
+   "max_grade": 0.0511,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.001,
+   "profile_rms_vs_nmt_m": 0.201,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -1681,9 +1681,9 @@
     2
    ],
    "length_m": 60.9,
-   "max_grade": 0.0146,
+   "max_grade": 0.0405,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.005,
+   "profile_rms_vs_nmt_m": 0.131,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -2029,9 +2029,9 @@
     2
    ],
    "length_m": 11.8,
-   "max_grade": 0.0013,
+   "max_grade": 0.0086,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.002,
+   "profile_rms_vs_nmt_m": 0.028,
    "sidewalk_frac": 0.0,
    "width_m": [
     6.5
@@ -3976,7 +3976,7 @@
   },
   "markings_overlap_removed_tris": 0,
   "median_fills": [],
-  "nmt_nodes_replaced_under_decks": 1766,
+  "nmt_nodes_replaced_under_decks": 43,
   "overrides_applied": [
    {
     "id": "s8-xsec-w98599908",
@@ -4061,6 +4061,42 @@
     "targets": [
      "Bw251431118:4165907524-7658870561:0s"
     ]
+   },
+   {
+    "id": "build12-seam-z-w183625711-596056",
+    "targets": [
+     "Bw183625711:1940286193-1937542633:0e"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w364773483-595720",
+    "targets": [
+     "Bw364773483:3688193108-3688193065:0s"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w364773486-595747",
+    "targets": [
+     "Bw364773486:3688193065-3688193081:0e"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w536205571-595844",
+    "targets": [
+     "Bw536205571:3688193107-3688193081:0e"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w364773483-595881",
+    "targets": [
+     "Bw364773483:3688193113-3688193108:0e"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w623772956-595983",
+    "targets": [
+     "Bw623772956:3778812792-3688193114:0s"
+    ]
    }
   ],
   "overrides_stale": [],
@@ -4130,7 +4166,7 @@
   },
   "verge_strips": {
    "chunks": 30,
-   "tris": 27511
+   "tris": 27519
   },
   "walled_ramps": []
  }

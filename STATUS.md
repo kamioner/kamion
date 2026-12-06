@@ -3656,3 +3656,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-build12-integ3-s25
 - Krok 1. Przeczytano reguły, BUILD-12 §5–6 i ADR 0150, 0234, 0358. Wszystkie trzy tory mają przypięty SHA f51607ce99b072008684e027f71dd761f06ce661. progress.csv zawiera 20 kafli z publikacją.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-build12-integ3-s25/integrate.py`.
+
+- Krok 2. Przejęto 98 raportów i manifestów przez indeks Git oraz 8 binariów KNAV. 72 pozostałe pliki nawigacji z .meta są identyczne; zachowano 3 zestawy kamer z gałęzi integracyjnej. Pliki generated w katalogu roboczym pozostają w wersji bazowej.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-build12-integ3-s25/integrate.py verify`, następnie ten sam skrypt z argumentem shared.

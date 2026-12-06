@@ -341,9 +341,9 @@
     2
    ],
    "length_m": 185.9,
-   "max_grade": 0.0089,
+   "max_grade": 0.0102,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.241,
+   "profile_rms_vs_nmt_m": 0.249,
    "sidewalk_frac": 0.0,
    "width_m": [
     4.5,
@@ -556,9 +556,9 @@
     1
    ],
    "length_m": 34.6,
-   "max_grade": 0.0043,
+   "max_grade": 0.0163,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.003,
+   "profile_rms_vs_nmt_m": 0.184,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.75
@@ -695,9 +695,9 @@
     2
    ],
    "length_m": 2.4,
-   "max_grade": 0.021,
+   "max_grade": 0.273,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.022,
+   "profile_rms_vs_nmt_m": 0.315,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -787,9 +787,9 @@
     2
    ],
    "length_m": 92.8,
-   "max_grade": 0.0359,
+   "max_grade": 0.032,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.016,
+   "profile_rms_vs_nmt_m": 0.043,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -2318,9 +2318,9 @@
     2
    ],
    "length_m": 3.0,
-   "max_grade": 0.0203,
+   "max_grade": 0.0819,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.007,
+   "profile_rms_vs_nmt_m": 0.096,
    "sidewalk_frac": 0.0,
    "width_m": [
     6.0
@@ -3387,7 +3387,7 @@
    "length_m": 27.2,
    "max_grade": 0.0235,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.839,
+   "profile_rms_vs_nmt_m": 0.838,
    "sidewalk_frac": 0.0,
    "width_m": [
     4.75
@@ -6334,6 +6334,7 @@
   "grade_over_limit": [
    "c:w1151440422:4236127128-7694828558",
    "c:w1151440423:7694828552-4236127129",
+   "c:w1178788226:10951775659-10951775657",
    "c:w1376052388:5195148135-13607659616",
    "c:w1376052389:467973133-13202861501"
   ],
@@ -6426,6 +6427,42 @@
     "id": "seam-z-w889307875-770827-594847",
     "targets": [
      "Bw889307875:5821223987-5821206792:0s"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w310634008-768854",
+    "targets": [
+     "Bw310634008:3160890433-3160890661:0s"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w1151440428-769228",
+    "targets": [
+     "Bw1151440428:3160890441-10712325925:0s"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w1151531629-769369",
+    "targets": [
+     "Bw1151531629:2081020070-10712325913:0e"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w1178788226-594414",
+    "targets": [
+     "Bw1178788226:10951775659-10951775657:0e"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w196784099-594433",
+    "targets": [
+     "Bw196784099:10951775658-2070873512:0e"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w1178791374-594586",
+    "targets": [
+     "Bw1178791374:10951795273-13234596394:0s"
     ]
    }
   ],
@@ -6556,7 +6593,7 @@
   },
   "verge_strips": {
    "chunks": 55,
-   "tris": 57544
+   "tris": 57472
   },
   "walled_ramps": [
    {

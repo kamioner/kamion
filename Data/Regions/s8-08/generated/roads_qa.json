@@ -676,9 +676,9 @@
     2
    ],
    "length_m": 468.9,
-   "max_grade": 0.0367,
+   "max_grade": 0.0281,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.089,
+   "profile_rms_vs_nmt_m": 0.091,
    "sidewalk_frac": 0.0,
    "width_m": [
     6.0
@@ -1064,6 +1064,12 @@
     "targets": [
      "w415473462:4165411693-2576499082"
     ]
+   },
+   {
+    "id": "build12-seam-z-w415534052-594088",
+    "targets": [
+     "Bw415534052:4165907432-1937517185:0s"
+    ]
    }
   ],
   "overrides_stale": [],
@@ -1147,7 +1153,7 @@
   },
   "verge_strips": {
    "chunks": 37,
-   "tris": 18302
+   "tris": 18298
   },
   "walled_ramps": []
  }

@@ -2211,9 +2211,9 @@
     2
    ],
    "length_m": 8.2,
-   "max_grade": 0.0067,
+   "max_grade": 0.0289,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.002,
+   "profile_rms_vs_nmt_m": 0.042,
    "sidewalk_frac": 0.0,
    "width_m": [
     6.0
@@ -6015,7 +6015,7 @@
    "length_m": 194.9,
    "max_grade": 0.0184,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.007,
+   "profile_rms_vs_nmt_m": 0.017,
    "sidewalk_frac": 0.0,
    "width_m": [
     6.0
@@ -9242,6 +9242,18 @@
     "targets": [
      "w261104557:2927425559-2504239797"
     ]
+   },
+   {
+    "id": "build12-seam-z-w523816940-595319",
+    "targets": [
+     "Bw523816940:2528431600-2070722509:0e"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w196779645-596415",
+    "targets": [
+     "Bw196779645:2268776060-2070722587:0e"
+    ]
    }
   ],
   "overrides_stale": [],
@@ -9452,7 +9464,7 @@
   },
   "verge_strips": {
    "chunks": 59,
-   "tris": 67583
+   "tris": 67603
   },
   "walled_ramps": [
    {
