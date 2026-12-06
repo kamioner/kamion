@@ -3677,3 +3677,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. KRTG strict z PBF: 81/81 zgodnych bajtowo, zero lokalnych błędów i te same 26 sekwencji via-way. KNAV 81/81, testy nawigacji 94/94. Preflight ograniczeń obu etapów zwrócił 0.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-build12-integ3-s25/gates.ps1 gis`.
+
+- Krok 9. Budżety GIS przeszły 77/77, środowisko GIS jest poprawne. Walidator raportowy zebrał wyniki 54 kafli, a dla 27 wejście plot_canopy.json jest nieobecne. Rozróżnienie stanu bazowego wymaga porównania raportów 20 kafli przed przejęciem.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-build12-integ3-s25/gis-audit.py --before`.
