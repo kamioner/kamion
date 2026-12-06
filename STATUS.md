@@ -3552,3 +3552,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pytest przez wgpy.cmd: 219/219, w tym obowiązkowe GIS 77/77. Obejrzano cztery kadry High clear/overcast przed i po delcie 2 dla Starosielc, zgodność SHA oryginałów 4/4.
 - Następny krok: `Get-Content artifacts/codex-backlog-r76-s25/WYNIKI.md` po zapisaniu raportu i skopiowaniu dowodów do katalogu centralnego.
+
+- Krok 4. Gotowy raport `artifacts/codex-backlog-r76-s25/WYNIKI.md` z B-545 i B-546, kryteriami odbioru oraz proponowanym wierszem ODBIOR-12. Raport i dowody skopiowano do centralnego katalogu zadania i zweryfikowano SHA.
+- Następny krok dla lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r76-s25/WYNIKI.md` i osobne zlecenia dla obu plików.
