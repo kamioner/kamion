@@ -147,7 +147,14 @@ def test_editor_weather_evidence(tmp_path, case, code, pairs_checked):
     [
         ("valid", None, 0),
         ("no_mesh_coverage", None, 1),
+        ("unreadable_mesh", None, 1),
         ("missing_normals", None, 1),
+        ("missing_normals_without_row", None, 1),
+        ("nan", None, 1),
+        ("nan_without_row", None, 1),
+        ("partial_mesh_rows", None, 1),
+        ("flat_without_uv", None, 0),
+        ("textured_without_uv", None, 1),
         ("missing", "missing", 1),
         ("bad_json", "invalid", 1),
         ("bad_encoding", "invalid", 1),
@@ -164,14 +171,33 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
         render.parent.mkdir(parents=True)
         Image.new("RGB", (4, 4), "gray" if light == "clear" else "silver").save(render)
 
-    if case in ("valid", "no_mesh_coverage", "missing_normals"):
+    expected_gaps = {}
+    if audit_status is None:
         audit = json.loads(valid_audit.read_text(encoding="utf-8"))
-        if case == "missing_normals":
-            audit["mesh_summary"]["missing_normals"] = 1
-            audit["meshes"][0]["has_normals"] = False
-        else:
-            audit["meshes"] = []  # The exporter lists only problematic meshes.
-            audit["mesh_summary"]["checked"] = int(case == "valid")
+        summary = audit["mesh_summary"]
+        mesh = audit["meshes"].pop()  # The exporter lists only problematic meshes.
+        if case == "no_mesh_coverage":
+            summary["checked"] = 0
+        elif case == "unreadable_mesh":
+            summary["unreadable_by_api"] = 1
+        elif case in ("missing_normals", "missing_normals_without_row", "partial_mesh_rows"):
+            summary["missing_normals"] = 1
+            if case == "missing_normals_without_row":
+                expected_gaps = {"missing_normals": 1}
+            else:
+                audit["meshes"].append(dict(mesh, has_normals=False))
+            if case == "partial_mesh_rows":
+                summary.update(checked=2, missing_normals=2, nan=1)
+                expected_gaps = {"missing_normals": 1, "nan": 1}
+        elif case in ("nan", "nan_without_row"):
+            summary["nan"] = 1
+            if case == "nan_without_row":
+                expected_gaps = {"nan": 1}
+            else:
+                audit["meshes"].append(dict(mesh, nan_vertices=3))
+        elif case in ("flat_without_uv", "textured_without_uv"):
+            summary["missing_uv0"] = 1
+            audit["meshes"].append(dict(mesh, has_uv0=False, textured_without_uv0=case == "textured_without_uv"))
         valid_audit.write_text(json.dumps(audit), encoding="utf-8")
     elif case in ("missing", "unreadable"):
         valid_audit.unlink()
@@ -216,8 +242,18 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
         assert "audit_input" not in checks
         mesh_check = checks["meshes_normals_uv"]
         assert mesh_check["verdict"] == overall
-        assert mesh_check["meshes_checked"] == int(case != "no_mesh_coverage")
-        assert mesh_check["missing_normals"] == int(case == "missing_normals")
+        assert len(checks) == 8
+        assert mesh_check["meshes_checked"] == summary["checked"]
+        assert mesh_check["missing_normals"] == summary["missing_normals"]
+        assert mesh_check["nan"] == summary["nan"]
+        assert mesh_check.get("missing_detail_rows", {}) == expected_gaps
+        assert report.count("without matching detail rows") == len(expected_gaps)
+        for field, count in expected_gaps.items():
+            assert f"`mesh_summary.{field}` reports {count} affected mesh(es) without matching detail rows." in report
+        if case in ("missing_normals", "nan", "partial_mesh_rows", "textured_without_uv"):
+            assert [row["name"] for row in mesh_check["failing"]] == ["post"]
+        if case == "flat_without_uv":
+            assert mesh_check["note_flat_colour_without_uv0"] == ["post"]
         if case == "no_mesh_coverage":
             assert "No mesh audit coverage" in mesh_check["coverage_error"]
             assert mesh_check["coverage_error"] in report

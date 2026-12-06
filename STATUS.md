@@ -3602,3 +3602,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone PC/GIS 390/390, w tym GIS 77/77, perf 111/111 i audio 286/286 z ostrzeżeniem SciPy. Obejrzano cztery kadry archiwalne High clear/overcast przed i po delcie 2 oraz porównanie D83. Raport i dowody skopiowano do centralnego `artifacts/codex-b552-s25` i zweryfikowano SHA-256. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git diff 0dc451a93..codex-b552-s25 -- tools/pcperf` i `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b552-s25/proba-d83.py`.
+
+## codex-b554-s25
+- Krok 1. B-554 jest otwarte. Runda 80, HANDOVER i kod potwierdzają, że dodatnie liczniki normalnych i NaN nie wpływają na werdykt bez wierszy usterek. Eksporter liczy liczbę siatek osobno dla obu usterek.
+- Następny krok po dodaniu regresji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_editor_renders.py -k audit_input`.
+
+- Krok 2. Baza: 3 FAIL, 12 PASS w próbach CLI. Brak wiersza normalnych lub NaN daje kod 0, a częściowa lista daje kod 1 bez diagnostyki brakujących wpisów.
+- Następny krok po wdrożeniu kontroli: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
+
+- Krok 3. Werdykt uwzględnia dodatnie liczniki normalnych i NaN. JSON i Markdown wskazują różnicę między licznikami a liczbą odpowiednich wierszy. Pakiet Gate 3: 145 PASS, 6 SKIP.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Na sześciu parach wejść z rundy 80 oba przypadki z brakującym wierszem dały PASS/0 → FAIL/1. W każdej próbie 2/2 renderów i 8 kontroli. GIS 77/77, perf 111/111, audio 286/286 z ostrzeżeniem SciPy.
+- Obejrzano planszę wyników i cztery archiwalne kadry High clear/overcast przed i po delcie 2. Raport WYNIKI.md i dowody skopiowano do centralnego `artifacts/codex-b554-s25`, SHA-256 zgodne dla 115/115 plików. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 23435e22e..codex-b554-s25 -- scripts/gate3_evidence.py tests/gate3/test_editor_renders.py`, następnie przeliczyć Gate 3 na kopii zachowanego eksportu zgodnie z WYNIKI.md.
