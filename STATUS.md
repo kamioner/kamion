@@ -3723,3 +3723,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. PASS offline. Pytest 102/102 (budżety 77/77), audio 303/303 z jednym ostrzeżeniem Welcha, perf 111/111. Sonda 8/8 zachowała SHA-256 dostępnych wejść i stdout. Z sześciu wadliwych prób wszystkie zmieniły kod 0 na 1.
 - Obejrzano planszę sondy i archiwum High clear/overcast. WYNIKI.md i dowody skopiowano centralnie, zgodność SHA-256 58/58. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12 `git merge --no-ff codex-b574-s25`, potem uruchomienie kontroli pełnych i niepełnych trójek High clear/overcast według `artifacts/codex-b574-s25/WYNIKI.md`.
+
+## codex-backlog-r93-s25
+- Krok 1. Przeczytano reguły, anti-slop, raport rundy 92, wpisy HANDOVER i BACKLOG. Baza `083383d03`. Odrzucono ponowne zgłoszenie rozdzielczości i tieru D3D (B-253).
+- Następny krok `rg -n 'straight|fifth_wheel|coupled' scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py` i deduplikacja pozostałych kandydatów przed sondą CLI.
