@@ -3609,3 +3609,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Baza: 3 FAIL, 12 PASS w próbach CLI. Brak wiersza normalnych lub NaN daje kod 0, a częściowa lista daje kod 1 bez diagnostyki brakujących wpisów.
 - Następny krok po wdrożeniu kontroli: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
+
+- Krok 3. Werdykt uwzględnia dodatnie liczniki normalnych i NaN. JSON i Markdown wskazują różnicę między licznikami a liczbą odpowiednich wierszy. Pakiet Gate 3: 145 PASS, 6 SKIP.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
