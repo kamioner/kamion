@@ -1,3 +1,5 @@
+import os
+
 import numpy as np
 import pytest
 
@@ -41,3 +43,31 @@ def test_full_trace_retains_samples_and_literal_metadata(tmp_path):
         assert len(cols[name]) == 3
         if name != "trailer_a_lat":
             assert np.isnan(cols[name]).all()
+
+
+@pytest.mark.parametrize("mode", [
+    "files",
+    "directories",
+    pytest.param("windows-case", marks=pytest.mark.skipif(os.name != "nt", reason="Windows paths")),
+])
+def test_batch_collision_is_rejected_before_writing(tmp_path, capsys, mode):
+    unique = tmp_path / "first.csv"
+    first = tmp_path / "a" / "trace.csv"
+    second = tmp_path / "b" / ("TRACE.csv" if mode == "windows-case" else "trace.csv")
+    for source in (unique, first, second):
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text("t,speed_kmh\n0,1\n", encoding="utf-8")
+    out = tmp_path / "plots"
+    out.mkdir()
+    existing = out / "trace.png"
+    existing.write_bytes(b"existing plot")
+
+    inputs = [first.parent, second.parent] if mode == "directories" else [first, second]
+    assert plot.main([str(unique), *map(str, inputs), "--out", str(out)]) == 2
+
+    captured = capsys.readouterr()
+    assert not captured.out
+    expected_output = out / f"{second.stem}.png"
+    assert captured.err.strip() == f"PNG output collision: {first} and {second} map to {expected_output}"
+    assert list(out.iterdir()) == [existing]
+    assert existing.read_bytes() == b"existing plot"

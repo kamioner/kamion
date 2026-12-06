@@ -53,6 +53,8 @@ Powtarzalność 0–80 ×3 w edytorze: 0,00 % (granica bramki 1: ±3 %). Ten sam
 Wykresy obejrzane: zmiany biegów 4→12 jak w runnerze, AMT redukuje 12→10 przy utrzymaniu 40 t (gaz PI ~0,37), ABS cykluje poślizg −0,05…−0,15 bez blokady,
 nurkowanie kabiny ~3° przy hamowaniu, odbicie przy zatrzymaniu. `tools/telemetry/plot.py`: kolumny tylko-runnera (np. `trailer_a_lat`) jako puste serie, żeby CSV z Unity/telefonu się rysowały.
 
+Od B-572 wspólny eksport sprawdza wszystkie ścieżki PNG przed zapisem. Przy kolizji CLI podaje oba źródła i ścieżkę wyjściową, zwraca kod 2 i zachowuje dotychczasowe pliki.
+
 ## Otwarte
 - **Pomiar na telefonie** (lider): APK z tej gałęzi + `pwsh scripts/gate12-phone.ps1 -Apk <apk> -UseExistingLock -Only s080_solo_1,s080_solo_2,s080_solo_3,s080_empty,s080_40t`,
   potem `uv run --project tools/perf python scripts/gate12_telemetry.py <OutDir>`; liczby z telefonu do GATE-1/GATE-2 (zastąpić PROXY).
