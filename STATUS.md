@@ -3553,3 +3553,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 3. PC 303/303, wymagane GIS 77/77, perf 111/111, audio 286/286. Pięć prób A/B na tych samych wejściach potwierdziło korektę werdyktu dla 4666/5666 i 1/5666. Obejrzano PNG raportów i cztery archiwalne kadry High clear/overcast.
 - WYNIKI.md i dowody skopiowano do centralnego artifacts/codex-b543-s25 i sprawdzono SHA-256. Build, import i Unity pominięto, świeże pomiary #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 i przejęciu gałęzi: `pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene knyszyn-w -Tier High -Fps 60 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 90 -Class zalecany`.
+
+## codex-b546-s25 — odstępy próbek pamięci streamingu
+
+- Krok 1. Przeczytano zasady, raport rundy 76 i ADR 0273. HANDOVER, raporty i kod nie wykazują wdrożenia B-546. Odtworzono kod 0 i szczyt 5000 MB dla luki 0–12 s. Pełne ślady dają kod 1 przy 6500 MB i 0 przy 5000 MB.
+- Następny krok po wdrożeniu: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_stream_report_0273.py`.
