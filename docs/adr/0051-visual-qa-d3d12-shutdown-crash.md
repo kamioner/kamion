@@ -45,3 +45,10 @@ Przy `-Cameras` każdy żądany identyfikator musi mieć świeży, odczytany gł
 Wrapper porównuje porządkowo nazwy plików i identyfikatory po normalizacji według `Gate3Cameras.Norm`, zamieniając
 `_` na `-` i sprowadzając litery do małych. Zgłasza brakujące ID wraz z katalogiem. Kontrola uzupełnia sprawdzenie
 liczności i warunkuje również akceptację znanych wyjątków zamknięcia z ADR 0051 i 0083.
+
+## Aneks B-540 · wymiary głównych PNG
+
+Wrapper porównuje szerokość i wysokość każdego świeżego, odczytanego głównego PNG z parametrami `-Width`
+i `-Height`. W macierzy nawigacji obowiązują rozmiary przypisane do poszczególnych katalogów. Błąd podaje ścieżkę
+pliku oraz oczekiwane i rzeczywiste wymiary. Zgodność wymiarów warunkuje zaliczenie przebiegu, także przy znanych
+sygnaturach awarii zamknięcia z ADR 0051 i 0083.
