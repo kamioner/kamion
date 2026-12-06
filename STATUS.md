@@ -3787,3 +3787,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pusta populacja dostaje kod 2 w `--check`, komunikat z GLB i prefiksem oraz JSON z `no_measurement`. Sonda: trzy puste przypadki z kodem 2, 24 wykluczenia dla `car_`, 2 pomiary kontrolne i zachowany kod 1 dla niezgodności. Testy renderingu 12/12.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie zestawy perf i audio.
+
+- Krok 4. PASS offline: rendering 12/12, GIS 77/77, perf 114/114, audio 313/313 (ostrzeżenie Welcha). Sonda potwierdziła 6/6 wyników CLI, identyczne SHA-256 wejść i identyczne pełne wyniki 3 prototypów. Obejrzano PNG przed/po i archiwalną planszę High clear/overcast.
+- Następny krok: opublikować `artifacts/codex-b587-s25/WYNIKI.md` oraz sprawdzić SHA-256 kopii centralnej.
