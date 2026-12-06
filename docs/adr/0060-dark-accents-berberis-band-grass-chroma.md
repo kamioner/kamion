@@ -87,3 +87,10 @@ frames in `artifacts/world-r8/{before,after1..after4}/<Tier>-<light>/`, montages
 - `_CrownShade` is serialized per material at creation (0.5); changing the shader default does not reach imported
   materials - drive it from the manifest if it is ever tuned.
 - Phone: UNVERIFIED (no A16 / S24+ frames in this change). visual-critic review: pending (lider).
+
+## Aneks B-575 · dobór kamer świata
+
+`scripts/dark-accents.py` pomija identyfikatory `chase` i `chase-hud` oraz prefiksy `lamp-`, `plate-` i `trailer-`
+przy obliczaniu metryk świata. Dotychczasowe filtry obejmują `cab-`, `truck-`, `hedge_`, końcówkę `_mask`
+i identyfikatory zawierające `envcube`. Pusty zbiór kwalifikujących się kamer ma `n=0` i wartości `null`
+dla niedostępnych metryk.

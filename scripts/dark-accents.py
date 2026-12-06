@@ -1,5 +1,5 @@
 """N-2 dark accents metric (review r7 §0 / §10, ADR 0060): per-frame Rec.709 luma (on sRGB values, %) percentiles of the
-WorldC control-camera set, mean over the world cameras (cab-* / truck-* excluded, as in the review's 41-camera set).
+WorldC control-camera set, mean over the world cameras (vehicle cameras and auxiliary frames excluded).
 
 usage: uv run --project tools/worldgen python scripts/dark-accents.py <render dir> [<render dir> ...] [--json out.json]
 
@@ -13,7 +13,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-SKIP = ("cab-", "truck-", "hedge_")
+SKIP_PREFIXES = ("cab-", "truck-", "hedge_", "lamp-", "plate-", "trailer-")
+SKIP_CAMERA_IDS = {"chase", "chase-hud"}
 
 
 def luma(a):
@@ -41,9 +42,11 @@ def frame_stats(p: Path, width=1024):
 def set_stats(d: Path):
     frames = {}
     for p in sorted(d.glob("*.png")):
-        if p.name.startswith(SKIP) or p.stem.endswith("_mask") or "envcube" in p.stem:
+        camera_id = p.stem
+        if (camera_id in SKIP_CAMERA_IDS or camera_id.startswith(SKIP_PREFIXES)
+                or camera_id.endswith("_mask") or "envcube" in camera_id):
             continue
-        frames[p.stem] = frame_stats(p)
+        frames[camera_id] = frame_stats(p)
     keys = ["p05", "p10", "p50", "lt28", "sat50"]
     if not frames:
         return {

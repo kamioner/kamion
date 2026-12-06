@@ -3717,3 +3717,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b575-s25/proba.py przed` po przygotowaniu sondy archiwalnych kadrów.
 - Krok 2. Próba bazowa dw678-09: dla High clear świat 13 / 32,94% p10, mieszany 22 / 25,66%; dla overcast 13 / 23,70% i 22 / 18,37%. W obu pogodach wszystkie 9 kadrów pojazdowych weszło do agregatu. Zapisano JSON, SHA-256 źródeł i PNG.
 - Następny krok `git diff -- scripts/dark-accents.py tests/scripts/test_dark_accents.py docs/adr/0060-dark-accents-berberis-band-grass-chroma.md` po dodaniu filtra według ID kamery.
+- Krok 3. Dodano filtr dokładnych ID chase/chase-hud i prefiksów lamp-/plate-/trailer-, regresję zestawów mieszanych i pojazdowych oraz aneks do ADR 0060.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b575-s25/proba.py po`, potem pytest metryki i GIS, audio i perf.
