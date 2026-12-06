@@ -10,33 +10,44 @@ from PIL import Image, ImageDraw
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "hedge-metrics.py"
 
 
-def write_pair(directory, camera, mask_size, hedge_area=None):
-    Image.new("RGB", (128, 64), (90, 60, 50)).save(directory / f"{camera}.png")
+def write_pair(directory, camera, mask_size, hedge_area=None, *, frame_size=(128, 64), color=(90, 60, 50)):
+    Image.new("RGB", frame_size, color).save(directory / f"{camera}.png")
     mask = Image.new("RGB", mask_size)
     if hedge_area is not None:
         ImageDraw.Draw(mask).rectangle(hedge_area, fill=(255, 0, 255))
     mask.save(directory / f"{camera}_mask.png")
 
 
-def test_dimension_mismatch_keeps_later_camera_measurements(tmp_path, monkeypatch, capsys):
+def run_cli(directory, monkeypatch, *args, exit_code=0):
+    output = directory / "metrics.json"
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(directory), "--json", str(output), *args])
+    if exit_code:
+        with pytest.raises(SystemExit) as exc:
+            runpy.run_path(str(SCRIPT), run_name="__main__")
+        assert exc.value.code == exit_code
+    else:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+    return json.loads(output.read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("strict", [False, True])
+def test_dimension_mismatch_keeps_later_camera_measurements(tmp_path, monkeypatch, capsys, strict):
     write_pair(tmp_path, "bad", (128, 32), (0, 0, 127, 31))
     write_pair(tmp_path, "bad_same_aspect", (64, 32))
     write_pair(tmp_path, "sparse", (128, 64), (62, 31, 62, 31))
     write_pair(tmp_path, "valid", (128, 64), (8, 8, 119, 55))
-    output = tmp_path / "metrics.json"
-    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(tmp_path), "bad", "bad_same_aspect",
-                                     "sparse", "valid", "--json", str(output)])
-
-    runpy.run_path(str(SCRIPT), run_name="__main__")
-
-    report = json.loads(output.read_text(encoding="utf-8"))
+    flags = ["--strict"] if strict else []
+    report = run_cli(tmp_path, monkeypatch, "bad", "bad_same_aspect", "sparse", "valid", *flags,
+                     exit_code=2 if strict else 0)
     for camera, size in [("bad", [128, 32]), ("bad_same_aspect", [64, 32])]:
         assert report[camera] == {"status": "dimension_mismatch", "frame_size": [128, 64], "mask_size": size}
-    assert report["sparse"] == {"px": 16}
+    assert report["sparse"] == ({"status": "insufficient_pixels", "px": 16, "min_px": 50} if strict else {"px": 16})
     assert report["valid"] == {"px": 338960, "share": 64.65, "p50": 25.7,
                                "sigma": 0.0, "r_b": 15.7, "sat": 44.4}
 
-    diagnostic, *_ = capsys.readouterr().out.splitlines()
+    captured = capsys.readouterr()
+    assert ("bad: {'status': 'dimension_mismatch'" in captured.err) if strict else not captured.err
+    diagnostic, *_ = captured.out.splitlines()
     assert "bad" in diagnostic.split()
     assert "dimension_mismatch" in diagnostic
     assert "[128, 64]" in diagnostic and "[128, 32]" in diagnostic
@@ -44,11 +55,11 @@ def test_dimension_mismatch_keeps_later_camera_measurements(tmp_path, monkeypatc
 
 @pytest.mark.parametrize(("role", "name"), [("frame", "bad_first.png"), ("mask", "bad_first_mask.png")])
 @pytest.mark.parametrize("damage", ["invalid_header", "truncated_pixels"])
-def test_unreadable_png_keeps_later_camera_measurements(tmp_path, monkeypatch, capsys, role, name, damage):
+@pytest.mark.parametrize("strict", [False, True])
+def test_unreadable_png_keeps_later_camera_measurements(tmp_path, monkeypatch, capsys, role, name, damage, strict):
     area = (20, 12, 107, 51)
     write_pair(tmp_path, "bad_first", (128, 64), area)
-    write_pair(tmp_path, "valid_next", (128, 64), area)
-    Image.new("RGB", (128, 64), (70, 47, 42)).save(tmp_path / "valid_next.png")
+    write_pair(tmp_path, "valid_next", (128, 64), area, color=(70, 47, 42))
     damaged = tmp_path / name
     if damage == "truncated_pixels":
         damaged.write_bytes(damaged.read_bytes()[:48])
@@ -59,20 +70,72 @@ def test_unreadable_png_keeps_later_camera_measurements(tmp_path, monkeypatch, c
     else:
         damaged.write_bytes(b"invalid PNG header")
 
-    output = tmp_path / "metrics.json"
-    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(tmp_path), "bad_first", "valid_next",
-                                     "--json", str(output)])
-
-    runpy.run_path(str(SCRIPT), run_name="__main__")
-
-    report = json.loads(output.read_text(encoding="utf-8"))
+    flags = ["--strict"] if strict else []
+    report = run_cli(tmp_path, monkeypatch, "bad_first", *flags, "valid_next", exit_code=2 if strict else 0)
     assert report["bad_first"]["status"] == "invalid_image"
     assert report["bad_first"]["role"] == role
     assert report["bad_first"]["file"] == name
     assert report["bad_first"]["error"]
     assert report["valid_next"] == {"px": 221200, "share": 42.19, "p50": 20.2,
                                     "sigma": 0.0, "r_b": 11.0, "sat": 40.0}
-    diagnostic, *_ = capsys.readouterr().out.splitlines()
+    captured = capsys.readouterr()
+    assert ("bad_first: {'status': 'invalid_image'" in captured.err) if strict else not captured.err
+    diagnostic, *_ = captured.out.splitlines()
     assert "bad_first" in diagnostic.split()
     assert f"'role': '{role}'" in diagnostic
     assert name in diagnostic
+
+
+def test_strict_complete_pairs_keep_review_medians(tmp_path, monkeypatch, capsys):
+    area = (20, 12, 107, 51)
+    write_pair(tmp_path, "hedge-a", (128, 64), area)
+    write_pair(tmp_path, "hedge-b", (128, 64), area, color=(70, 47, 42))
+
+    report = run_cli(tmp_path, monkeypatch, "--strict", "hedge-a", "hedge-b")
+
+    assert list(report) == ["hedge-a", "hedge-b"]
+    assert [(result["px"], result["p50"]) for result in report.values()] == [(221200, 25.7), (221200, 20.2)]
+    assert capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("strict", [False, True])
+def test_missing_frame_mask_or_both_without_any_measurements(tmp_path, monkeypatch, capsys, strict):
+    Image.new("RGB", (128, 64)).save(tmp_path / "no-frame_mask.png")
+    Image.new("RGB", (128, 64)).save(tmp_path / "no-mask.png")
+    missing = {
+        "no-frame": ["no-frame.png"],
+        "no-mask": ["no-mask_mask.png"],
+        "no-pair": ["no-pair.png", "no-pair_mask.png"],
+    }
+
+    flags = ["--strict"] if strict else []
+    report = run_cli(tmp_path, monkeypatch, *missing, *flags, exit_code=2 if strict else 0)
+
+    stderr = capsys.readouterr().err
+    if strict:
+        for camera, files in missing.items():
+            assert report[camera] == {"status": "missing_files", "missing_files": files}
+            assert camera + ":" in stderr and all(name in stderr for name in files)
+    else:
+        assert report == dict.fromkeys(missing)
+        assert stderr == ""
+
+
+def test_strict_threshold_uses_the_eroded_mask(tmp_path, monkeypatch, capsys):
+    size = (1024, 64)  # Native measurement width so resizing leaves exact pixel counts.
+    write_pair(tmp_path, "empty", size, frame_size=size)
+    write_pair(tmp_path, "below", size, (10, 10, 20, 20), frame_size=size)  # 11x11 -> 7x7
+    write_pair(tmp_path, "minimum", size, (10, 10, 18, 23), frame_size=size)  # 9x14 -> 5x10
+
+    report = run_cli(tmp_path, monkeypatch, "empty", "below", "minimum", "--strict", exit_code=2)
+
+    assert report["empty"] == {"status": "insufficient_pixels", "px": 0, "min_px": 50}
+    assert report["below"] == {"status": "insufficient_pixels", "px": 49, "min_px": 50}
+    assert report["minimum"]["px"] == 50 and report["minimum"]["p50"] == 25.7
+    assert capsys.readouterr().err.splitlines() == [
+        "empty: 0 pixels after erosion (minimum 50)",
+        "below: 49 pixels after erosion (minimum 50)",
+    ]
+
+    report = run_cli(tmp_path, monkeypatch, "minimum", "--strict")
+    assert report["minimum"]["px"] == 50

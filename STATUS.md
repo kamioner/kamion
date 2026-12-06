@@ -3797,3 +3797,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b589-s25
 - Krok 1. Sprawdzono zasady, ADR 0010/0060, HANDOVER, historię skryptu i raporty. B-589 otwarte. Na wejściach rundy 98 komplet, brak maski i czarna maska zwracają kod 0. Druga kamera zachowuje 221 200 px i p50 20,2%.
 - Następny krok po wdrożeniu trybu ścisłego – `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py`.
+- Krok 2. Dodano `--strict` z kodem 2 i raportem dla wszystkich kamer. W trybie zwykłym zachowano poprzednie rekordy. Testy CLI obejmują 49/50 px po erozji, brak wszystkich pomiarów oraz statusy B-393 i B-451.
+- Następny krok – `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

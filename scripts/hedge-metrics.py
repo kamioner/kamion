@@ -4,8 +4,12 @@ Frames are measured at 1024 px width like the review.
 Frame and mask must have identical source dimensions. A mismatched pair is reported and skipped.
 An unreadable frame or mask is reported as invalid_image and does not stop the remaining pairs.
 
-usage: uv run --project tools/worldgen python scripts/hedge-metrics.py <render dir> [ids...] [--json out]
+With --strict, every selected camera must have a measurement. Incomplete runs still emit all
+results and exit with code 2.
+
+usage: python scripts/hedge-metrics.py <render dir> [ids...] [--json out] [--strict]
 """
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -15,6 +19,7 @@ from PIL import Image
 from scipy import ndimage
 
 IDS = ["photo-biezenstwa-ground", "hedge_a_close", "hedge_c_along", "g3a_eye_s0362", "g3a_rondo_bie_approach"]
+MIN_PIXELS = 50
 
 
 def resize_rgb(im, resample, w=1024):
@@ -24,8 +29,9 @@ def resize_rgb(im, resample, w=1024):
 
 def stats(d: Path, cid: str):
     f, m = d / f"{cid}.png", d / f"{cid}_mask.png"
-    if not f.exists() or not m.exists():
-        return None
+    missing = [path.name for path in (f, m) if not path.exists()]
+    if missing:
+        return {"status": "missing_files", "missing_files": missing}
     images = []
     for role, path in (("frame", f), ("mask", m)):
         try:
@@ -42,28 +48,42 @@ def stats(d: Path, cid: str):
     k = resize_rgb(mask_image, Image.NEAREST)
     mask = (k[..., 0] > 0.9) & (k[..., 1] < 0.15) & (k[..., 2] > 0.9)
     mask = ndimage.binary_erosion(mask, iterations=2)
-    if mask.sum() < 50:
-        return {"px": int(mask.sum())}
+    count = int(mask.sum())
+    if count < MIN_PIXELS:
+        return {"px": count}
     px = a[mask]
     y = (0.2126 * px[:, 0] + 0.7152 * px[:, 1] + 0.0722 * px[:, 2]) * 100
     mx, mn = px.max(1), px.min(1)
     sat = np.where(mx > 1e-6, (mx - mn) / np.maximum(mx, 1e-6), 0) * 100
-    return {"px": int(mask.sum()), "share": round(float(mask.mean() * 100), 2), "p50": round(float(np.median(y)), 1),
+    return {"px": count, "share": round(float(mask.mean() * 100), 2), "p50": round(float(np.median(y)), 1),
             "sigma": round(float(y.std()), 2), "r_b": round(float((px[:, 0] - px[:, 2]).mean() * 100), 1),
             "sat": round(float(np.median(sat)), 1)}
 
 
 if __name__ == "__main__":
-    args = sys.argv[1:]
-    out = None
-    if "--json" in args:
-        i = args.index("--json")
-        out = args[i + 1]
-        args = args[:i] + args[i + 2:]
-    d = Path(args[0])
-    ids = args[1:] or IDS
-    res = {cid: stats(d, cid) for cid in ids}
-    for k, v in res.items():
-        print(f"{d.name:16s} {k:26s} {v}")
-    if out:
-        Path(out).write_text(json.dumps(res, indent=1))
+    parser = argparse.ArgumentParser(description="Measure luminance and color inside hedge masks.")
+    parser.add_argument("directory", type=Path, help="directory containing render and mask PNGs")
+    parser.add_argument("ids", nargs="*", help="camera IDs (defaults to the standard review cameras)")
+    parser.add_argument("--json", type=Path, help="write the per-camera report to this file")
+    parser.add_argument("--strict", action="store_true", help="exit 2 if any selected camera has no measurement")
+    args = parser.parse_intermixed_args()
+
+    results = {}
+    incomplete = False
+    for cid in dict.fromkeys(args.ids or IDS):
+        result = stats(args.directory, cid)
+        if args.strict and "p50" not in result:
+            incomplete = True
+            diagnostic = result
+            if "px" in result:
+                diagnostic = f"{result['px']} pixels after erosion (minimum {MIN_PIXELS})"
+                result = {"status": "insufficient_pixels", "px": result["px"], "min_px": MIN_PIXELS}
+            print(f"{cid}: {diagnostic}", file=sys.stderr)
+        elif result.get("status") == "missing_files":
+            result = None
+        results[cid] = result
+        print(f"{args.directory.name:16s} {cid:26s} {result}")
+    if args.json:
+        args.json.write_text(json.dumps(results, indent=1), encoding="utf-8")
+    if incomplete:
+        sys.exit(2)
