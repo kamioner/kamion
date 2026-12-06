@@ -3783,3 +3783,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git log --oneline -12 -- scripts/d3d-summary.py scripts/hedge-metrics.py
 - Krok 2. Sonda potwierdziła 6 przebiegów: D3D12 z p99 26,08 ms, null i −1 daje komplet A/B przy kodzie 0. Żywopłot z brakującą lub pustą maską traci pomiar jednej kamery przy kodzie 0.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- Krok 3. Zaliczone 149/149 testów offline (77/77 budżetowych GIS). Obejrzano planszę syntetyczną i archiwum High clear/overcast przed/po. WYNIKI.md z B-588 i B-589 oraz 55 plikami dowodów zweryfikowano po skopiowaniu SHA-256. Unity i regeneracja: 0. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r98-s25/WYNIKI.md' -Encoding utf8
