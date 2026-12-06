@@ -3920,3 +3920,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. B-608 jest otwarte według kodu, historii, HANDOVER i raportu rundy 108. Odtworzono pięć prób offline. W środku śladu 12/11 daje kod 0 i maksimum 0,010 m/s, a 8/11 kończy się wyjątkiem KeyError.
 - Następny krok po wdrożeniu: `pwsh -NoProfile -File artifacts/codex-b608-s25/proba.ps1 po`.
+- Krok 2. Kontrola liczby pól przed przypisaniem kolumn oddziela wadliwe próbki od rankingu i kontekstu kół. Dodano regresje dla obu szerokości, krańców śladu i metadanych z wielowierszowym polem. Obie środkowe próby zwracają kod 1, po 2 ważne kroki i ranking.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_route_jolt.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

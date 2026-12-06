@@ -14,6 +14,7 @@ Record on the phone with `pwsh scripts/device-metrics.ps1 -Serial <s> -Launch -D
 Prints the largest per-step body velocity changes |dv| (m/s per physics step) with the route position.
 Time breaks are listed separately. With --wheels, shows compression / load / surface in the worst step's segment.
 Duplicate headers for columns used by the report cause exit 2 before any samples are analyzed.
+Rows with a different field count than the header split segments and cause exit 1 after reporting valid steps.
 Non-finite velocity samples split segments and cause exit 1 after reporting the valid steps.
 Invalid timestamps split segments, mark the report as partial and cause exit 1.
 Invalid route stations mark the report as partial and cause exit 1 without excluding steps.
@@ -74,11 +75,18 @@ def main() -> int:
         if duplicates:
             ap.error(f"{a.csv}: duplicate CSV column(s): {', '.join(duplicates)}")
         samples = []
+        invalid_widths = 0
         line = reader.line_num + 1
         for fields in reader:
             # Skip blank and comment-only records. A timestamp with sample data must be checked.
             if fields and not (fields[0].lstrip().startswith("#") and not any(fields[1:])):
-                samples.append((line, dict(zip(headers, fields))))
+                if len(fields) == len(headers):
+                    samples.append((line, dict(zip(headers, fields))))
+                else:
+                    print(f"  {a.csv}: CSV line {line}: found {len(fields)} fields, expected {len(headers)}")
+                    # Preserve the sample position so analysis cannot bridge this row.
+                    samples.append((line, None))
+                    invalid_widths += 1
             line = reader.line_num + 1
     if not samples or not all(column in headers for column in velocity_columns):
         raise SystemExit("no vel_x/vel_y/vel_z columns - record with a build that has them (telemetry=1)")
@@ -95,6 +103,11 @@ def main() -> int:
     last_timed_index = None
     for i, (line, row) in enumerate(samples):
         rows.append(row)
+        if row is None:
+            stations.append(None)
+            times.append(None)
+            vel.append(None)
+            continue
         raw_station = row.get("route_s")
         station = finite_float(raw_station) if has_station else None
         stations.append(station)
@@ -125,10 +138,13 @@ def main() -> int:
     breaks = []
     bounds = [0]
     invalid_steps = 0
+    wrong_width_steps = 0
     untimed_steps = 0
     for i in range(1, len(rows)):
         previous_time, current_time = times[i - 1], times[i]
-        if previous_time is None or current_time is None:
+        if rows[i - 1] is None or rows[i] is None:
+            wrong_width_steps += 1
+        elif previous_time is None or current_time is None:
             untimed_steps += 1
         else:
             dt = current_time - previous_time
@@ -142,11 +158,13 @@ def main() -> int:
                 continue
         bounds.append(i)
     bounds.append(len(rows))
-    coverage = f"{len(rows) - invalid_times} samples"
+    coverage = f"{len(rows) - invalid_widths - invalid_times} samples"
     if last_timed_index is not None:
         coverage += (f", t {rows[last_timed_index]['t']} s, "
                      f"route_s {station_label(stations[last_timed_index], 0)} m")
     print(f"{coverage}; {len(changes)} valid steps, {len(breaks)} time breaks (expected dt {a.step_seconds:g} s)")
+    if invalid_widths:
+        print(f"  partial analysis: {invalid_widths} wrong-width samples, {wrong_width_steps} adjacent steps excluded")
     if invalid_times:
         print(f"  partial analysis: {invalid_times} invalid timestamp samples, {untimed_steps} adjacent steps excluded")
     if invalid_velocities:
@@ -158,7 +176,7 @@ def main() -> int:
               f"t={times[i - 1]:.4f} -> {times[i]:.4f} s  "
               f"s={station_label(stations[i - 1])} -> {station_label(stations[i])} m")
 
-    exit_code = int(bool(invalid_times or invalid_velocities or invalid_stations))
+    exit_code = int(bool(invalid_widths or invalid_times or invalid_velocities or invalid_stations))
     s = sorted(dv for _, dv in changes)
     if not s:
         print("  no valid per-step |dv| samples")
