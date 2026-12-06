@@ -3915,3 +3915,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b606-s25/dowody.py`
 - Krok 4. Obejrzano porównanie sześciu prób PNG przed/po i archiwum High clear/overcast. Tryb zwykły: 0. --require-wire: 1, trzy ID w stderr, sześć wyników w stdout. Raport i dowody skopiowano do centralnego artifacts/codex-b606-s25/.
 - Następny krok dla lidera po publikacji #12: `git log --oneline 5d32ee49a..codex-b606-s25` i kontrola Gate 3 według WYNIKI.md. Świeże Unity UNVERIFIED, kafle do odświeżenia: 0.
+
+## codex-b609-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 108 i ADR 0065. Historia skryptu, HANDOVER i raporty potwierdzają otwarte B-609. Sonda przed zmianą: komplet 2 JPEG i kod 0, brak zdjęcia lub plik 24 B 0 JPEG i traceback dla wadliwej kamery na początku, 1 JPEG przy odwróceniu kolejności.
+- Następny krok po wdrożeniu obsługi błędu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b609-s25/proba.py po`.
