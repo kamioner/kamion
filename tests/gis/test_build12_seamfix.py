@@ -98,21 +98,23 @@ def test_carriageway_priority_clips_only_the_competing_ribbon_and_its_strip():
         SimpleNamespace(id="ramp", edges=[("w1151531629:2081020070-10712325913", 1)]),
         SimpleNamespace(id="s8", edges=[("w305447699:2081020070-8860869968", 1)]),
     ], overrides_applied=[], overrides_stale=[])
-    points = np.array([[1.25, .75], [2.75, .75], [3.25, .75]])
+    points = np.array([[1.25, .75], [2.125, .75], [2.75, .75], [3.25, .75]])
     for layer, material in (("road", "road_asphalt"), ("collision", "collision_asphalt")):
         for src, xmin, xmax, z in (("ramp", 0, 2, 125.452),
+                                  ("ramp:L:1", 2, 2.25, 125.5),
                                   ("s8", 1, 3, 125.806),
                                   ("s8:L:1", 1, 2.5, 125.806),
                                   ("other", 3, 4, 125.7)):
             xyz = np.array([[xmin, 0, z], [xmax, 0, z], [xmax, 2, z], [xmin, 2, z]])
             buf.add(layer, material, xyz, xyz[:, :2], faces, src=src, UV1=xyz[:, :2])
     assert apply_carriageway_priority(buf, net, [override])[0]["removed_m2"] == {
-        "road": 4.0, "collision": 4.0,
+        "road": 5.0, "collision": 5.0,
     }
     for layer in ("road", "collision"):
         parts = [p for p in buf.parts if p.layer == layer]
         triangles = np.concatenate([p.V[p.T] for p in parts])
         heights = locate_all(triangles, points)
-        assert [h.tolist() for h in heights] == [[125.452], [125.806], [125.7]]
+        assert all(len(h) == 1 for h in heights)
+        assert [h[0] for h in heights] == pytest.approx([125.452, 125.5, 125.806, 125.7])
         for part in parts:
             np.testing.assert_allclose(part.V[:, :2], part.UV1)

@@ -49,7 +49,7 @@ część korekty z odcinka 2,443 m na dwa dłuższe ramiona.
 
 `carriageway_priority` wskazuje dwie konkretne krawędzie na tym samym
 dojeździe. Siatki renderu i kolizji tracą część wstęgi i pasów asfaltowych
-krawędzi `clip_edge` w obrębie faktycznej wstęgi `keep_edge`. Obliczenie
+krawędzi `clip_edge` w obrębie wstęgi i pasów asfaltowych `keep_edge`. Obliczenie
 odbywa się osobno dla obu siatek. Rzędne i atrybuty pozostałych części
 trójkątów są interpolowane z oryginalnej powierzchni. W Jeronikach wstęga
 łącznicy w1151531629 przejmuje obszar nakładki jezdni S8 w305447699.

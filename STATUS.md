@@ -3687,3 +3687,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Rozszerzony zestaw testów wykrył konflikt identyfikatora jednostronnej kotwicy Mickiewicza z rejestrem 20 par seamz. Zmieniono identyfikator, rzędne i dotychczasowe progi zostały zachowane. Dodano sprawdzenie regresji z faktycznymi kluczami YAML.
 - Następny krok: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_build12_seamfix.py tests/gis/test_seam_z.py
+
+- Zmierzone GLB Jeronik: w310634008 0,10691 → 0,08449 m w kolizji, w1178788226 27,3% → 5,98%, w1151531629 jedna powierzchnia w czterech punktach osi. Gęsty przekrój wykazał 29 resztkowych dwupoziomowych trafień na asfaltowym pasie bocznym łącznicy, więc objęto pierwszeństwem także ten pas. Trwa dokończenie Mickiewicza i następnie powtórzenie eksportu Jeronik.
+- Następny krok: pwsh -NoProfile -File artifacts/codex-build12-seamfix-s25/run-measure.ps1 -Tiles dk8-s8-jeroniki

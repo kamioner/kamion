@@ -2094,6 +2094,9 @@ def apply_carriageway_priority(buf, net, overrides):
     def polygons(p):
         return shapely.polygons(p.V[p.T, :2])
 
+    def belongs_to(part, chain):
+        return part.src == chain or part.src.startswith(chain + ":")
+
     by_edge = {edge: c.id for c in net.chains for edge, _ in c.edges}
     report = []
     for override in priorities:
@@ -2106,14 +2109,14 @@ def apply_carriageway_priority(buf, net, overrides):
         for layers, materials in ((("road", "bridge"), CULL_CARRIAGEWAY),
                                   (("collision",), {"collision_asphalt"})):
             parts = [p for p in buf.parts if p.layer in layers and p.mat in materials and len(p.T)]
-            footprints = [g for p in parts if p.src == keep for g in polygons(p) if g.area > 1e-8]
+            footprints = [g for p in parts if belongs_to(p, keep) for g in polygons(p) if g.area > 1e-8]
             if not footprints:
                 continue
             footprint = shapely.union_all(footprints)
             shapely.prepare(footprint)
             area = 0.0
             for p in parts:
-                if p.src != clip and not p.src.startswith(clip + ":"):
+                if not belongs_to(p, clip):
                     continue
                 triangles = polygons(p)
                 hit = np.flatnonzero(shapely.intersects(footprint, triangles))

@@ -105,7 +105,7 @@ overrides:
     kind: carriageway_priority
     keep_edge: "w1151531629:2081020070-10712325913"
     clip_edge: "w305447699:2081020070-8860869968"
-    reason: "At the shared approach to n2081020070 the S8 carriageway and its left asphalt strip cover the lower ramp. Give the ramp ownership only inside its generated footprint."
+    reason: "At the shared approach to n2081020070 the S8 carriageway and its left asphalt strip cover the lower ramp. Give the ramp ownership inside its generated ribbon and asphalt side strips."
     confidence: "WORKING_VALUE (source IDs and overlap measured on the road and collision meshes)"
     verify: "Check one surface at EPSG:2180 (769368.977, 595199.000), both S8 through lanes, the shared wedge, and collision."
   - id: build12-seam-z-w1178788226-594414
