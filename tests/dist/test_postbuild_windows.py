@@ -137,6 +137,61 @@ def test_cli_writes_build_id_and_check(tmp_path, capsys):
     capsys.readouterr()
     (b / "Kamion_Data/level0").write_bytes(b"patched")
     assert pb.main([str(b), "--check"]) == 1
+    capsys.readouterr()
+    assert pb.main([str(b), "--check", "--check-manifest"]) == 1
+    mismatches = json.loads(capsys.readouterr().out)["mismatches"]
+    assert "contentSha256" in mismatches and "Kamion_Data.sha256" in mismatches
+
+
+@pytest.mark.parametrize(("variant", "diagnostic"), [
+    ("canonical", None),
+    ("missing", "file missing"),
+    ("missing-row", "length differs"),
+    ("truncated-row", "length differs"),
+    ("wrong-hash", "bytes differ"),
+    ("crlf", "length differs"),
+])
+def test_check_manifest_validates_saved_bytes(tmp_path, capsys, variant, diagnostic):
+    build = make_build(tmp_path)
+    assert pb.main([str(build)]) == 0
+    capsys.readouterr()
+    manifest = build / "Kamion_Data.sha256"
+    canonical = manifest.read_bytes()
+    if variant == "missing":
+        manifest.unlink()
+    elif variant == "missing-row":
+        manifest.write_bytes(canonical.split(b"\n", 1)[1])
+    elif variant == "truncated-row":
+        manifest.write_bytes(canonical[:-5])
+    elif variant == "wrong-hash":
+        changed_digit = b"1" if canonical[:1] == b"0" else b"0"
+        manifest.write_bytes(changed_digit + canonical[1:])
+    elif variant == "crlf":
+        manifest.write_bytes(canonical.replace(b"\n", b"\r\n"))
+
+    def snapshot():
+        return {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in build.rglob("*") if p.is_file()}
+
+    before = snapshot()
+    assert pb.main([str(build), "--check"]) == 0
+    assert json.loads(capsys.readouterr().out)["mismatches"] == []
+
+    assert pb.main([str(build), "--check", "--check-manifest"]) == (0 if diagnostic is None else 1)
+    result = capsys.readouterr()
+    assert json.loads(result.out)["mismatches"] == ([] if diagnostic is None else [manifest.name])
+    if diagnostic is not None:
+        assert f"{manifest.name}: {diagnostic}" in result.err
+    assert snapshot() == before
+
+
+def test_manifest_option_without_check_does_not_run_postbuild(tmp_path, capsys):
+    build = make_build(tmp_path)
+    with pytest.raises(SystemExit) as exc:
+        pb.main([str(build), "--check-manifest"])
+    assert exc.value.code == 2
+    assert "--check-manifest requires --check" in capsys.readouterr().err
+    assert not (build / "build-id.json").exists()
+    assert not (build / "Kamion_Data.sha256").exists()
 
 
 def test_rerun_reconciles_region_launchers_with_build_log(tmp_path, capsys):
