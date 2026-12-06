@@ -3915,3 +3915,12 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b606-s25/dowody.py`
 - Krok 4. Obejrzano porównanie sześciu prób PNG przed/po i archiwum High clear/overcast. Tryb zwykły: 0. --require-wire: 1, trzy ID w stderr, sześć wyników w stdout. Raport i dowody skopiowano do centralnego artifacts/codex-b606-s25/.
 - Następny krok dla lidera po publikacji #12: `git log --oneline 5d32ee49a..codex-b606-s25` i kontrola Gate 3 według WYNIKI.md. Świeże Unity UNVERIFIED, kafle do odświeżenia: 0.
+
+## codex-b608-s25
+
+- Krok 1. B-608 jest otwarte według kodu, historii, HANDOVER i raportu rundy 108. Odtworzono pięć prób offline. W środku śladu 12/11 daje kod 0 i maksimum 0,010 m/s, a 8/11 kończy się wyjątkiem KeyError.
+- Następny krok po wdrożeniu: `pwsh -NoProfile -File artifacts/codex-b608-s25/proba.ps1 po`.
+- Krok 2. Kontrola liczby pól przed przypisaniem kolumn oddziela wadliwe próbki od rankingu i kontekstu kół. Dodano regresje dla obu szerokości, krańców śladu i metadanych z wielowierszowym polem. Obie środkowe próby zwracają kod 1, po 2 ważne kroki i ranking.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_route_jolt.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. PASS offline, 144 testy zaliczone (64,79 s). Obejrzano planszę pięciu prób CLI i archiwum High clear/overcast przed deltą 2 i po niej. Skopiowano i zweryfikowano SHA-256 51 plików w centralnych artefaktach. Świeży odbiór #12 pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 9c6657de1..codex-b608-s25`, a następnie `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b608-s25/WYNIKI.md'` i kontrola przejazdu oraz obu pogód według raportu.

@@ -252,3 +252,71 @@ def test_missing_stations_at_time_break_and_in_coverage(tmp_path, monkeypatch, c
     assert "t 1 s, route_s n/a m; 1 valid steps, 1 time breaks" in text
     assert "s=n/a -> n/a m" in text
     assert "|dv| 0.800 m/s  s=n/a m  t=0.01 s" in text
+
+
+@pytest.mark.parametrize(("bad_index", "ranked_stations", "valid_steps", "last_time"), [
+    (None, ["102.0", "103.0", "101.0", "104.0"], 4, "0.04"),
+    (0, ["102.0", "103.0", "104.0"], 3, "0.04"),
+    (2, ["101.0", "104.0"], 2, "0.04"),
+    (4, ["102.0", "103.0", "101.0"], 3, "0.03"),
+])
+@pytest.mark.parametrize("width", [12, 8])
+def test_wrong_width_preserves_ranking_of_adjacent_valid_rows(
+    tmp_path, monkeypatch, capsys, bad_index, ranked_stations, valid_steps, last_time, width,
+):
+    trace = tmp_path / "drive.csv"
+    with trace.open("w", newline="", encoding="ascii") as output:
+        writer = csv.writer(output)
+        writer.writerow("t,speed_kmh,pitch_deg,x,y,z,vel_x,vel_y,vel_z,route_s,hud_speed_kmh".split(","))
+        for i, velocity in enumerate((0.01, 0.02, 0.03, 0.035, 0.04)):
+            row = (i / 100, 20, 0, i, 0, 0, velocity, 0, 0.8 if i == 2 else 0, 100 + i, 20)
+            if i == bad_index:
+                row = (*row[:8], 0, *row[8:]) if width == 12 else row[:8]
+            writer.writerow(row)
+
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(trace)])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+
+    assert exc.value.code == int(bad_index is not None)
+    result = capsys.readouterr()
+    assert result.err == ""
+    assert f"t {last_time} s, route_s {103 if bad_index == 4 else 104} m;" in result.out
+    assert f"{valid_steps} valid steps, 0 time breaks" in result.out
+    if bad_index is None:
+        assert "partial analysis" not in result.out
+    else:
+        assert f"{trace}: CSV line {bad_index + 2}: found {width} fields, expected 11" in result.out
+        assert f"partial analysis: 1 wrong-width samples, {4 - valid_steps} adjacent steps excluded" in result.out
+    assert f"max {'0.010' if bad_index == 2 else '0.800'} m/s" in result.out
+    ranked = [line.split()[3] for line in result.out.splitlines() if line.startswith("  |dv|")]
+    assert ranked == [f"s={station}" for station in ranked_stations]
+
+
+def test_wrong_width_splits_wheel_context_and_counts_physical_lines(tmp_path, monkeypatch, capsys):
+    trace = tmp_path / "drive.csv"
+    with trace.open("w", newline="", encoding="ascii") as output:
+        writer = csv.writer(output)
+        writer.writerow((*HEADER.split(","), "config_id", "commit"))
+        writer.writerow(("# run metadata",))
+        writer.writerow(())
+        for i in range(14):
+            if i == 5:
+                writer.writerow(("0.05", i))  # This row cannot be interpreted as a sample.
+            else:
+                t = i / 100 if i < 5 else (i - 1) / 100
+                writer.writerow((t, int(i >= 8), 0, 0, i, 0, 0, 0, 0, 0, 35000, 0.06, 1,
+                                 "laden,40\nmanual", "deadbeef"))
+
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(trace), "--wheels"])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+
+    assert exc.value.code == 1
+    result = capsys.readouterr()
+    assert result.err == ""
+    assert f"{trace}: CSV line 14: found 2 fields, expected 15" in result.out
+    assert "11 valid steps, 0 time breaks" in result.out
+    assert "partial analysis: 1 wrong-width samples, 2 adjacent steps excluded" in result.out
+    wheel_rows = [line for line in result.out.splitlines() if "front:" in line]
+    assert [line.split()[1] for line in wheel_rows] == ["s=8.0", "s=13.0"]
