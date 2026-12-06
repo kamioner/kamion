@@ -3915,3 +3915,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b606-s25/dowody.py`
 - Krok 4. Obejrzano porównanie sześciu prób PNG przed/po i archiwum High clear/overcast. Tryb zwykły: 0. --require-wire: 1, trzy ID w stderr, sześć wyników w stdout. Raport i dowody skopiowano do centralnego artifacts/codex-b606-s25/.
 - Następny krok dla lidera po publikacji #12: `git log --oneline 5d32ee49a..codex-b606-s25` i kontrola Gate 3 według WYNIKI.md. Świeże Unity UNVERIFIED, kafle do odświeżenia: 0.
+
+## codex-backlog-r109-s25
+- Krok 1 — odczytano reguły, raport r108 i HANDOVER. Baza `9c6657de1`, 99/99 raportów rund 10–108 dostępnych.
+- Następny krok: `rg --files scripts tools tests` i przegląd kandydatów z deduplikacją w raportach oraz backlogach.
