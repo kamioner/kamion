@@ -3933,3 +3933,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'` oraz sonda i cztery testy GIS według zlecenia.
 - Krok 3. Sonda przed/po potwierdziła 2 → 1 rekord i PNG w partii stereo. Wadliwe stereo i ciche mono pojedynczo zwracają kod 1. Audio 332 PASS, GIS 77 PASS. Logi i surowe wyniki w artifacts/codex-b611-s25/.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b611-s25/po/podsumowanie.json` i zestawienie PNG oraz raport WYNIKI.md.
+- Krok 4. Obejrzano spektrogramy i archiwum High clear/overcast delty 2. Skopiowano i zweryfikowano SHA-256 73 plików w centralnych artefaktach. Bank #12, odsłuch Win64 i świeże kadry UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: git diff e40361004..codex-b611-s25 -- tools/audio i odbiór banku według WYNIKI.md.
