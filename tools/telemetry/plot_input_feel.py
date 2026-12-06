@@ -10,7 +10,8 @@ Usage:
 One PNG per case: command, cab wheel, road-wheel angle, lateral offset (and target), yaw rate, lateral acceleration
 (tractor / trailer), articulation; before = grey, after = blue. One measure per panel, no dual axes.
 With one directory, plot a single blue series without an A/B legend. Every requested case must have a CSV
-in each supplied directory. Missing CSVs are reported by case and side before any PNG is written (exit 2).
+in each supplied directory. A/B traces must start and end at the same recorded times.
+Missing CSVs and incompatible time ranges are reported by case and side before any PNG is written (exit 2).
 """
 from __future__ import annotations
 
@@ -34,7 +35,16 @@ PANELS = [("cmd", "Komenda (klawisz -1/0/1 / gałka) [-]"), ("column_deg", "Kier
 def load(p: Path) -> dict[str, np.ndarray]:
     with p.open() as f:
         rows = list(csv.DictReader(f))
+    if not rows:
+        raise ValueError("no samples")
     return {k: np.array([float(r[k]) for r in rows]) for k in rows[0]}
+
+
+def time_range(trace: dict[str, np.ndarray]) -> tuple[float, float]:
+    t = trace.get("t")
+    if t is None or not np.isfinite(t).all():
+        raise ValueError("missing or non-finite timestamps")
+    return float(t.min()), float(t.max())
 
 
 def main() -> None:
@@ -58,11 +68,39 @@ def main() -> None:
     if missing:
         ap.error("missing trace CSV:\n  " + "\n  ".join(missing))
 
+    traces = {}
+    coverage_errors = []
+    for case in cases:
+        case_traces = []
+        ranges = []
+        for (_, label), directory in sources:
+            path = directory / f"{case}.csv"
+            try:
+                trace = load(path)
+                if comparison:
+                    ranges.append(time_range(trace))
+            except ValueError as exc:
+                ap.error(f"{case} ({label or 'pojedynczy'}): {path}: {exc}")
+            case_traces.append(trace)
+        traces[case] = case_traces
+        if comparison and ranges[0] != ranges[1]:
+            (before_start, before_end), (after_start, after_end) = ranges
+            uncovered_sides = []
+            if before_start > after_start or before_end < after_end:
+                uncovered_sides.append("przed")
+            if after_start > before_start or after_end < before_end:
+                uncovered_sides.append("po")
+            coverage_errors.append(
+                f"{case} ({', '.join(uncovered_sides)}): "
+                f"przed [{before_start}, {before_end}] s, po [{after_start}, {after_end}] s"
+            )
+    if coverage_errors:
+        ap.error("incomplete A/B time coverage:\n  " + "\n  ".join(coverage_errors))
+
     a.out.mkdir(parents=True, exist_ok=True)
     for case in cases:
         fig, axs = plt.subplots(3, 3, figsize=(13, 8.5))
-        for (color, label), directory in sources:
-            t = load(directory / f"{case}.csv")
+        for (color, label), t in zip(styles, traces[case]):
             for ax, (k, title) in zip(axs.flat, PANELS):
                 ax.plot(t["t"], t[k], color=color, lw=1.3, label=label or None)
                 if k == "lat_m" and np.any(t["target_m"] != 0):
