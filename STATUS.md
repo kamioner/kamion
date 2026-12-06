@@ -3583,3 +3583,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77. Sonda rzeczywistego CLI na kopiach archiwum: 4 → 1 usunięcie dla jednej planszy i 8 → 2 dla osobnych pogód. Plany i usunięte ścieżki są zgodne, SHA-256 zachowanych dowodów potwierdzone.
 - Następny krok: `Push-Location tools/perf; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider; Pop-Location`.
+
+- Krok 5. Perf 111/111, audio 286/286 (jedno ostrzeżenie SciPy). Obejrzano cztery PNG High clear/overcast na kopiach archiwum. Raport i dowody skopiowano do centralnego artifacts/codex-b550-s25 i potwierdzono SHA-256. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff c9d04fafa..codex-b550-s25 -- scripts/cleanup-artifacts.py tests/scripts/test_cleanup_artifacts.py` i próba na kopii archiwum zgodnie z WYNIKI.md.
