@@ -1,6 +1,12 @@
 # Authored overrides of region bialystok-mickiewicza (ADR 0278, owner D81). Every entry survives a re-import; coordinates are
 # region-local E/N (origin EPSG:2180 780043, 592127) or EPSG:2180 where the key says so.
 overrides:
+  - id: build12-seam-z-w1525885356-591103
+    target: {node: "Bw1525885356:13907921967-13907921957:0s"}
+    reason: "Match the published Dojlidy road and collision elevation at the seam in EPSG:2180 (780924.717, 591103.000)."
+    confidence: "WORKING_VALUE (published road mesh, PL-EVRF2007-NH)"
+    verify: "seam_z.py bialystok-dojlidy:bialystok-mickiewicza --ways 1525885356; check the short approach grade"
+    set: {z: 140.296, seam_z_lock: true}
   - id: dk19-piastowska-seam-s-approach-width
     target: {osm_way: [1329465432, 440321719, 564770249]}
     reason: >-

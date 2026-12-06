@@ -284,6 +284,26 @@ def match_crossfall_at_nodes(net) -> int:
     return n
 
 
+def apply_seam_crossfall(net):
+    """Blend an authored seam slope (rise per metre east or north) into a one-way chain."""
+    for c in net.chains:
+        for node, i in ((c.node_a, 0), (c.node_b, -1)):
+            nd = net.nodes[node]
+            slope = nd.get("override", {}).get("seam_crossfall")
+            u = nd.get("seam_u")
+            if slope is None or u is None or np.isnan(c.e[i]):
+                continue
+            _, n = c.line.frame(c.line.s[i])
+            # seam_shear uses u / dot(u, n) as its lateral direction.
+            target = float(slope) * float(u @ n)
+            distance = np.abs(c.line.s - c.line.s[i])
+            span = min(S.CROSSFALL_MATCH_M, c.length)
+            other = c.node_b if i == 0 else c.node_a
+            if "seam_crossfall" in net.nodes[other].get("override", {}):
+                span = min(span, c.length / 2)
+            c.e = c.e + (target - c.e[i]) * np.clip(1 - distance / span, 0, 1)
+
+
 def clearance_requirements(net, el_of, ground_z) -> dict:
     """{chain id: {station: required deck surface z}} for bridge stations (OSM `bridge`) whose footprint overlaps
     a ground road. Ground roads sharing a node with the bridge chain are ignored within 30 m of that node (a
@@ -599,6 +619,7 @@ def build_profiles(net, hf: Heightfield, ties=None) -> dict:
     for c in net.chains:
         c.e = crossfall(c)
     n_match = match_crossfall_at_nodes(net)
+    apply_seam_crossfall(net)
     for c in net.chains:
         g = np.gradient(c.z, c.line.s) if len(c.z) > 1 else np.zeros(1)
         # grade over a 10 m base (what a vehicle feels), not sample-to-sample

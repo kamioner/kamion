@@ -3675,3 +3675,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-build12-seamfix-s25
 - Przeczytano reguły i ADR. Odtworzenie ograniczone do geometrii drogowej w prywatnym katalogu. Brak próbki grafu na południowej krawędzi odpowiada warunkowi wykluczającemu ostatni wiersz w terrain.sample.
 - Następny krok: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u artifacts/codex-build12-seamfix-s25/offline.py artifacts/codex-build12-seamfix-s25/before dk8-s8-jeroniki dk65-01 bialystok-mickiewicza bialystok-dojlidy
+
+- Odtworzono próbki na dokładnej granicy siatki NMT. Mickiewicza odzyskał 34 próbki, w tym 140,54 m dla w1525885356. Dodano kotwicę asfaltu Mickiewicza, poprzeczny warunek Jeronik i korektę wewnętrznego węzła trójramiennego przy Porosłach. Odbiór siatki w toku.
+- Następny krok: Get-Content artifacts/codex-build12-seamfix-s25/before.log -Tail 30
