@@ -3745,3 +3745,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b578-s25/proba.py po`, następnie budżety GIS, audio i perf.
 - Krok 4. PASS offline: telemetria 88/88, GIS 77/77, audio 303/303 (ostrzeżenie Welcha), perf 111/111. Sonda: cztery PASS → FAIL, w tym wiersz 5401 przy hamowaniu. Wszystkie 7 par CSV ma zgodny SHA-256 i identyczne metryki hamowania.
 - Następny krok `Get-Content artifacts/codex-b578-s25/WYNIKI.md`, potem skopiować raport i dowody do centralnych artifacts i sprawdzić SHA-256.
+- Krok 5. Obejrzano PNG przed/po i archiwum High clear/overcast z delty 2. Opublikowano WYNIKI.md i dowody centralnie. SHA-256 zgodny dla 87/87 plików. Świeże kadry i przejazdy #12 UNVERIFIED. Kafle 0.
+- Następny krok lidera po publikacji #12: git merge --no-ff codex-b578-s25, potem analiza nagrań #12 i kontrola Unity według artifacts/codex-b578-s25/WYNIKI.md.
