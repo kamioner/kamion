@@ -3838,3 +3838,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeczytano zasady, raport rundy 101 i ADR 0266. Kod, historia, HANDOVER i centralne raporty potwierdzają otwarte B-594. Sonda przed zmianą: 8,5 s przy znacznikach 3,0 i 28,0 s daje PASS/0 i `gate_eligible=true`, również jako ostatni wpis w zestawie czterech ładowań.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
+
+## codex-b594-s25 — walidacja parsera
+
+- Parser sprawdza każdą parę znaczników w `loads[]`, podaje obie wartości przy sprzeczności i kończy kodem 2. Próby precyzji, zgodności wstecznej, sentinela oraz błędnych wartości przeszły w zestawie 18/18 testów celowanych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
