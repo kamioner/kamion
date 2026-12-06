@@ -3499,3 +3499,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone 365/365 testów łączonych i 77/77 w osobnym przebiegu bramek budżetowych. WYNIKI.md zawiera listę plików i SHA.
 - Następny krok lidera po odbiorze ADR 0360: `git merge --no-ff codex-build12-krtg-s25`, a potem ścisły audyt z przypiętym PBF według WYNIKI.md.
+
+## codex-b537-s25 — B-537
+
+- Krok 1. Sprawdzono CLAUDE.md, AGENT-RULES, anti-slop, ADR 0012, HANDOVER i raporty. Runda 72 potwierdza lukę. Kod kontroluje `mode` i `POSITION`, a importer przekazuje `indices` bezpośrednio do odczytu akcesora.
+- Następny krok po dodaniu prób High/Low: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py -k primitive_indices`.
