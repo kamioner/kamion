@@ -3892,3 +3892,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu walidacji: `pwsh -NoProfile -File artifacts/codex-b602-s25/proba.ps1 -Faza po`.
 - Krok 2. Dodano walidację zakresów przed odczytem wejścia i testy regresji dla obu trybów, zapisu `-inf` ze spacją oraz zerowego biasu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Testy: 112/112. Na 28 parach wywołań potwierdzono 22 odrzucenia przed pomiarem, identyczne raporty poprawnych prób oraz `no_measurement` dla pustej selekcji. Obejrzano planszę porównawczą i archiwum obu pogód, zweryfikowano SHA-256 źródeł PNG.
+- Następny krok: `Get-Content artifacts/codex-b602-s25/WYNIKI.md` po zapisaniu raportu i skopiowaniu dowodów do katalogu centralnego.
