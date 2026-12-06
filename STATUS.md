@@ -3822,3 +3822,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b593-s25
 - Krok 1. Przeczytano zasady, raport rundy 100 i ADR 0328. Kod, historia, HANDOVER i raporty potwierdzają, że B-593 jest otwarte. Sonda przed zmianą: obcięte stereo 0 próbek w miksie przy −1,80 dBFS, ten sam kanał w mono 12 432. Próba mieszana zachowała 5 poprawnych wyników i zwróciła kod 1 zgodnie z B-564.
 - Następny krok `git diff -- tools/audio/gps/voice_qa.py tools/audio/tests/test_voice_qa.py docs/adr/0328-glos-gps-kamion-gps.md` po dodaniu metryk źródła i regresji.
+- Krok 2. Audyt dodaje `source_channels` z kanałami przed miksem i resamplingiem. Sonda pokazuje [12 432, 0] dla obciętego stereo, [0, 12 432] dla zamiany L/R, [0, 0] dla czystego stereo i [12 432] dla mono. Testy celowane 15/15.
+- Następny krok `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` oraz testy GIS i perf przez `wgpy.cmd`.

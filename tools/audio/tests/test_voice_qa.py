@@ -1,13 +1,43 @@
 """Regression coverage for the GPS voice QA report and its PNG index."""
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
+from scipy.io import wavfile
 
 from gps import voice_qa
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg is required to decode the WAV fixture")
+@pytest.mark.parametrize(("channels", "peaks", "counts"), [
+    (("clipped", "clean"), [0.0, -16.48], [12432, 0]),
+    (("clean", "clipped"), [-16.48, 0.0], [0, 12432]),
+    (("clean", "clean"), [-16.48, -16.48], [0, 0]),
+    (("clipped",), [0.0], [12432]),
+    (("clean", "silent"), [-16.48, None], [0, 0]),
+])
+def test_source_channels_are_measured_before_mix_and_resampling(tmp_path, channels, peaks, counts):
+    tone = np.sin(2 * np.pi * 220 * np.arange(26460) / 48000)
+    clipped = np.rint(tone * 0.7 * 32767).astype(np.int16)
+    clipped[:12432] = np.where(clipped[:12432] < 0, -32768, 32767)
+    clean = np.rint(tone * 0.15 * 32767).astype(np.int16)
+    signals = {"clipped": clipped, "clean": clean, "silent": np.zeros_like(clean)}
+    path = tmp_path / "source.wav"
+    wavfile.write(path, 48000, np.column_stack([signals[channel] for channel in channels]))
+
+    row = voice_qa.analyse(path)
+
+    assert [channel["peak_dbfs"] for channel in row["source_channels"]] == peaks
+    assert [channel["clip_samples"] for channel in row["source_channels"]] == counts
+    mono = voice_qa.decode(path)
+    assert len(mono) != len(tone)
+    assert row["peak_dbfs"] == round(20 * np.log10(np.max(np.abs(mono)) + 1e-12), 2)
+    assert row["clip_samples"] == np.count_nonzero(np.abs(mono) >= 0.999)
+    json.dumps(row, allow_nan=False)
 
 
 @pytest.mark.parametrize("names", [("take.mp3", "take.wav"), ("take.wav", "take.mp3")])
@@ -67,6 +97,8 @@ def test_decode_failure_keeps_valid_report(tmp_path, monkeypatch, capsys, stderr
     def run(command, *, check, capture_output):
         if Path(command[command.index("-i") + 1]).name == "m-broken.wav":
             raise subprocess.CalledProcessError(1, command, stderr=stderr)
+        if command[-1] != "-":
+            wavfile.write(command[-1], voice_qa.SR, tone)
         return subprocess.CompletedProcess(command, 0, stdout=tone.astype(np.float32).tobytes())
 
     rendered = []
@@ -100,6 +132,7 @@ def test_incomplete_rms_frame_keeps_valid_report(tmp_path, monkeypatch, capsys, 
     valid.touch()
     tone = 0.25 * np.sin(2 * np.pi * 220 * np.arange(26460) / voice_qa.SR)
     monkeypatch.setattr(voice_qa, "decode", lambda path: tone[:sample_count] if path == short else tone)
+    monkeypatch.setattr(voice_qa, "source_channel_metrics", lambda path: [])
     baseline = voice_qa.analyse(valid)
     rendered = []
     monkeypatch.setattr(voice_qa, "spectrogram_png", lambda path, output: rendered.append((path, output)))
@@ -123,6 +156,7 @@ def test_incomplete_rms_frame_keeps_valid_report(tmp_path, monkeypatch, capsys, 
 def test_one_complete_rms_frame_is_measured(monkeypatch):
     tone = 0.25 * np.sin(2 * np.pi * 220 * np.arange(882) / voice_qa.SR)
     monkeypatch.setattr(voice_qa, "decode", lambda path: tone)
+    monkeypatch.setattr(voice_qa, "source_channel_metrics", lambda path: [])
 
     row = voice_qa.analyse(Path("tone.wav"))
 
@@ -145,6 +179,7 @@ def test_silent_wav_is_skipped_and_fails_the_run(tmp_path, monkeypatch, capsys, 
         "tone.wav": 0.25 * np.sin(2 * np.pi * 220 * samples / voice_qa.SR),
     }
     monkeypatch.setattr(voice_qa, "decode", lambda path: signals[path.name])
+    monkeypatch.setattr(voice_qa, "source_channel_metrics", lambda path: [])
     chars = tmp_path / "chars.json"
     chars.write_text(json.dumps(dict.fromkeys(signals, 24)), encoding="utf-8")
     report = tmp_path / "report.json"

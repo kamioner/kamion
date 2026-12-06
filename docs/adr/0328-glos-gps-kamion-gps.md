@@ -49,6 +49,11 @@ i wołają hak `NavVoiceAnnouncer.Spoken`, ale gra nie miała ani nagrań, ani o
 
 ## Korekta true peak (s25)
 
+Audyt materiału źródłowego `voice_qa.py` podaje `peak_dbfs` i `clip_samples` dla miksu mono 44,1 kHz.
+Tablica `source_channels` zawiera te same pola dla kanałów w kolejności dekodowania FFmpeg,
+przed miksem i resamplingiem. Licznik w obu torach uwzględnia próbki o amplitudzie bezwzględnej
+≥0,999 pełnej skali. Szczyt wyraża maksimum próbek w dBFS, a dla cichego kanału źródłowego ma wartość `null`.
+
 Po wygenerowaniu lub odtworzeniu klipów wykonaj `tools/audio/clip_audit.py --output <CSV>`, przekaż CSV do
 `tools/audio/limit_clip_peaks.py <CSV>` i powtórz audyt. Dla jednorazowych WAV PCM16 próg wynosi −1 dBTP.
 Użyj pełnego CSV. Korektor sprawdza SHA-256 kwalifikujących się plików i stosuje maksimum z pomiaru 4×
