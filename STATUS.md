@@ -3904,3 +3904,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r107-s25 — krok 2
 - Odtworzono dwie luki. Eksport C dla 21 m i 20 m daje identyczne 403 kamery. Podmiana solid na off zeruje wykrytą przerwę i długość próbki 80 → 0 px przy kodzie 0.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_map_audit_cameras.py tests/scripts/test_wire_gaps.py`.
+
+## codex-backlog-r107-s25 — krok 3
+- Opublikowano WYNIKI.md z B-606 i B-607, kolejką i kryteriami. Pytest: 110 PASS. Obejrzano planszę sondy i archiwum High w obu pogodach. Do odświeżenia 0 kafli.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r107-s25/WYNIKI.md'`; zlecić B-606 i B-607 osobno.
