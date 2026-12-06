@@ -3513,3 +3513,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 286/286 z jednym ostrzeżeniem o długości okna Welch. Raport i 16 plików dowodowych skopiowano do centralnego artifacts/codex-b536-s25; porównano SHA-256 kopii. Kafle do odświeżenia: 0. Świeże VQA #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12 i przejęciu gałęzi: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B tools/worldgen/qa/seam_z.py s8-02:s8-03 s8-03:s8-02 --ways 183625711 --json "$dowody/b536-s8.json"`.
+
+## codex-b540-s25 — wymiary PNG w Visual QA
+
+- Krok 1. Raport rundy 73 i historia gałęzi potwierdzają lukę B-540. Wrapper sprawdza aktualność, liczbę, dekodowalność i ID kamer. Odczytane wymiary służą wyłącznie do dekodowania. Sprawdzono ADR 0010, 0051 i 0083.
+- Następny krok po dodaniu przypadków wymiarów: `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1 -Observe -Wrapper artifacts/codex-b540-s25/visual-qa-baza.ps1`.
