@@ -272,9 +272,9 @@ def test_montage_keeps_both_weathers_and_rejects_collisions(tag, tmp_path, monke
     labels = []
     label = main.__globals__["label"]
 
-    def record_label(image, caption, size):
+    def record_label(image, caption, size, **kwargs):
         labels.append(caption)
-        return label(image, caption, size)
+        return label(image, caption, size, **kwargs)
 
     monkeypatch.setitem(main.__globals__, "label", record_label)
 

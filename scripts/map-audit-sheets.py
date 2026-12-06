@@ -271,9 +271,9 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
         H = game.height
         orth = orth.resize((round(orth.width * H / orth.height), H))
         orientation = "N w gore" if top else "kierunek jazdy w gore"
-        label(orth, f"GUGiK orto 2024 ({orientation})", 14)
+        label(orth, f"GUGiK orto 2024 ({orientation})", 14, fit=True)
         if coverage < 1:
-            label(orth, f"Pokrycie {coverage_text} | Brak danych: kreskowanie", 14, y=22, fit=True)
+            label(orth, f"Pokrycie {coverage_text} | Kreski: brak danych", 14, y=22, fit=True)
         parts = [label(game, f"GRA {cid}", 16), orth]
         cap = ""
         if not top:
@@ -335,7 +335,7 @@ def main():
                 status = 1
                 continue
             if coverage < 1:
-                label(im, f"Pokrycie {coverage_text} | Brak danych: kreskowanie", 14, fit=True)
+                label(im, f"Pokrycie {coverage_text} | Kreski: brak danych", 14, fit=True)
             p = AUD / "ortho" / f"{cid}.jpg"; p.parent.mkdir(parents=True, exist_ok=True); im.save(p, quality=88); print(p)
         return status
 
