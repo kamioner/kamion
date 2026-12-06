@@ -3712,3 +3712,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok — usunąć obcięcie różnic na obu osiach i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
 - Krok 4. Usunięto obcinanie par na skrajach i opisano dzielnik 1e-6. Testy CLI po poprawce 11/11.
 - Następny krok — uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf z tools/perf i test-audio.ps1.
+- Krok 5. GIS 77/77, perf 111/111, audio 303/303 z ostrzeżeniem Welcha. Ponowiony CLI na kopii wejść z rundy 90 zwrócił 0,67 i 1,50 dla brzegów.
+- Następny krok — wygenerować i obejrzeć planszę `artifacts/codex-b573-s25/porownanie.png`, uzupełnić WYNIKI.md i opublikować dowody.
