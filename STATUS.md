@@ -3572,3 +3572,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pierwszy pełny przebieg Gate 3 wykazał 15 niepowodzeń w testach albedo, tożsamości APK i budżetu tekstur. Te przypadki używały identycznych pikseli po obu stronach. Dostosowano dane wejściowe w trzech modułach bez zmiany asercji.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gate3`.
+
+- Krok 4. Gate 3 138 zaliczonych i 6 pominiętych (POSIX), GIS 77/77, perf 111/111, audio 286/286. Próby na Bokiny: osobna para PASS / 0, kopia oraz ponowny zapis FAIL / 1. Obejrzano 2 plansze i 4 archiwalne PNG High clear/overcast.
+- WYNIKI.md i dowody skopiowano do centralnego artifacts/codex-b548-s25, zgodność kopii potwierdzono SHA-256. Świeże rendery i odbiór #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 i zajęciu slotu: `& ./scripts/gate3-evidence.ps1 -Tiers High -Lightings clear,overcast -OutDir $odbior`.
