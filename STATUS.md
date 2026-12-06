@@ -3729,3 +3729,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b576-s25/proba.py przed`.
 - Krok 2. Próba bazowa z klatkami rundy 92 odtworzyła 63,0 MB i PASS/0 po wpisie −2 000 000 B. Brak pola i tekst przerwały raport tracebackiem. Poprawna kontrola 66,0 MB dała FAIL/1, komplet 64,0 MB i wariant z 0 B dały PASS/0.
 - Następny krok `git diff -- scripts/gate3_evidence.py tests/gate3/test_texture_budget.py` po dodaniu walidacji i regresji.
+- Krok 3. Gate 3 waliduje est_android_bytes jako nieujemny Int64 z eksportera. Wadliwe wartości wykluczono z sumy i rankingu. Zachowano kontrole wymiarów, kompresji, map bazowych i tierów. Dodano regresje CLI.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3` oraz sonda `proba.py po`, budżety GIS, audio i perf.
