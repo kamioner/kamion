@@ -3624,3 +3624,13 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Odbiór offline: pcperf 319/319, GIS 77/77, tools/perf 111/111, audio 286/286 z ostrzeżeniem SciPy. Obejrzano dwie plansze CLI oraz porównanie czterech archiwalnych kadrów Bokiny High clear/overcast. Unity i player #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git cherry-pick b37cfda8e^..codex-b555-s25`, potem pomiar B-226 High/60 i Low/30 zgodnie z `docs/owner/B-226.md`.
+
+## codex-backlog-r83-s25
+- Krok 1. Przeczytano reguły projektu, standard grafiki, plan #12 i raport rundy 82. Baza audytu `e08934d4c`.
+- Następny krok: `rg -n '^def |^class ' scripts/package-windows.py scripts/stream-report.py scripts/gate12_telemetry.py` i porównanie kandydatów z archiwum.
+- Krok 2. Przeszukano 903 raporty centralne, w tym 73/73 rund 10–82. Wybrano do sondy brak zarządzanej biblioteki gry. B-501 obejmuje bibliotekę runtime Mono. Dla krańców śladu pamięci ADR 0273 już wymaga ręcznej kontroli w odbiorze B-546.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r83-s25/proba.py`.
+- Krok 3. Sonda B-557: komplet, brak DLL i pusta DLL dały 0 dla postbuildu, kontroli manifestu, suchej próby i ZIP. Usunięcie po postbuildzie dało 1/2/2 w kontroli i obu trybach pakowacza. GIS i dystrybucja 697/697.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r83-s25/wyniki.json` i przygotowanie plansz z raportu oraz archiwalnych kadrów VQA.
+- Krok 4. Raport WYNIKI.md zawiera jeden wiersz B-557, TOP-20 oraz kryteria odbioru. Obejrzano planszę sondy i cztery archiwalne kadry High Bokiny clear/overcast przed i po delcie 2. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia: 0. Kopia centralna zweryfikowana SHA-256 dla 51 plików.
+- Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r83-s25/proba.py`, następnie zlecić B-557 według WYNIKI.md.
