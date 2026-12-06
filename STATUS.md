@@ -3882,3 +3882,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b600-s25
 - Krok 1. Brak wdrożenia B-600 w kodzie, historii i raportach. Sonda rundy 104 odtworzyła `PASS/0`, `FAIL/1`, `PASS/0` dla 512, 50 i braku pomiaru. Dowody w `artifacts/codex-b600-s25/przed/`.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gate3`
+- Krok 2. Kontrola uwzględnia brak powierzchni jako `no_measurement_area`, z osobnymi licznikami pokrycia i zakresu. JSON i Markdown pokazują materiał i mapę. Testy: Gate 3 168 zaliczonych, 6 pominiętych; GIS 77/77.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b600-s25/porownaj.py`
