@@ -3753,3 +3753,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `dotnet run --project tools/audio/wiper-runner -- artifacts/codex-b581-s25/phase-events.csv`, następnie sonda CLI przed zmianą.
 - Krok 2. Świeży ślad .NET ma ten sam SHA-256 co kontrola rundy 94. Sonda przed poprawką zaakceptowała 5/5 wejść, także 100, 399 i 402 ms; każde dało 52 wiersze i 4 pliki. Kontrola −11,013889 ms, zgłoszona mutacja +289,986111 ms.
 - Następny krok `git diff -- tools/audio/wiper_timing.py tools/audio/tests/test_wiper_timing.py` po dodaniu kontroli okna nawrotu i regresji.
+- Krok 3. Audyt sprawdza zamknięte okno od nominalnej połowy do połowy + 1 ms i fazę przekroczenia połowy. Diagnostyka wskazuje scenariusz, numer cyklu, czas i fazę. Dodano regresje obu granic oraz naruszeń w drugim cyklu.
+- Następny krok `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, potem budżety GIS, perf i sonda `proba.py po`.
