@@ -3675,3 +3675,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b564-s25
 - Krok 1. Przeczytano zasady, raport rundy 87, ADR 0328, HANDOVER i historię kodu. Tylko raport rundy 87 wskazuje B-564, a w audycie nadal brakuje obsługi błędu ffmpeg na poziomie klipu.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b564-s25/proba.ps1 -Etap przed` na WAV z rundy 87.
+- Krok 2. Próba bazowa na WAV z rundy 87. Mieszany katalog: kod 1, traceback, 1 rekord i 1 PNG, brak JSON. Same poprawne: kod 0, po 2 wyniki. Sam uszkodzony: kod 1, traceback, brak JSON.
+- Następny krok: `git diff -- tools/audio/gps/voice_qa.py tools/audio/tests/test_voice_qa.py` po dodaniu diagnostyki ffmpeg i regresji.
