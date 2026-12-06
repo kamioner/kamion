@@ -10,10 +10,11 @@ Photos: only overcast candidates are kept (sky share >= 12 %, sky saturation < 9
 
 usage:
   uv run --project tools/worldgen python scripts/road-sky-metrics.py photos <dir> [...]
-  uv run --project tools/worldgen python scripts/road-sky-metrics.py frames <dir> [...] [--only id,id]
+  uv run --project tools/worldgen python scripts/road-sky-metrics.py frames <dir> [...] [--only id,id [--require-road]]
   In frames, unreadable inputs or directories produce exit code 2, and available measurements
   are still printed. Without --only, each directory must yield at least one measurement.
   With --only, each directory must supply every requested ID.
+  With --require-road, every requested frame must also yield a road sample, or the exit code is 2.
   In frames, multiple inputs for the same ID in a directory are excluded and produce exit code 2.
   Either mode accepts --box x0,y0,x1,y1 (normalized bounds in [0, 1], increasing on both axes).
   Pixel bounds are truncated after scaling. An empty road ROI is reported per image.
@@ -30,6 +31,7 @@ lm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lm)
 
 BOX = (0.30, 0.62, 0.70, 0.92)
+MIN_ROAD_SHARE = 0.5
 
 
 def measure(p: Path):
@@ -61,9 +63,9 @@ def measure(p: Path):
     by = y[roi]
     k = (bs < 0.14) & (by < 200)      # asphalt-like: grey, not paint
     road_share = k.mean()
-    if road_share > 0.5:
+    out["road_px"] = float(road_share * 100)
+    if road_share > MIN_ROAD_SHARE:
         out["road"] = np.median(box[k], 0) * 255
-        out["road_px"] = float(road_share * 100)
     return out
 
 
@@ -71,7 +73,7 @@ def fmt(v):
     return "/".join(f"{x:.0f}" for x in v)
 
 
-def report(rows, title):
+def report(rows, title, require_road=False):
     print(f"{title}: n={len(rows)}")
     def med(key):
         v = [r[key] for r in rows if key in r]
@@ -82,6 +84,8 @@ def report(rows, title):
             print(f"  median {key} RGB {fmt(v)} (mean {np.mean(v):.0f}, B-R {v[2] - v[0]:+.0f}, n={n})")
             q = np.array([np.mean(r[key]) for r in rows if key in r])
             print(f"    {key} mean level p25/p50/p75 = {np.percentile(q, 25):.0f}/{np.percentile(q, 50):.0f}/{np.percentile(q, 75):.0f}")
+        elif key == "road" and require_road:
+            print("  median road RGB - (n=0)")
     both = [(np.mean(r["road"]), np.mean(r["sky"])) for r in rows if "road" in r and "sky" in r]
     if both:
         d = np.array([s - r for r, s in both])
@@ -96,11 +100,14 @@ def report(rows, title):
 if __name__ == "__main__":
     args = sys.argv[1:]
     mode, args = args[0], args[1:]
+    require_road = "--require-road" in args
+    args = [arg for arg in args if arg != "--require-road"]
     requested = set()
     if "--only" in args:
         i = args.index("--only")
         if i + 1 == len(args):
-            sys.exit("--only: expected a comma-separated list of frame IDs")
+            print("--only: expected a comma-separated list of frame IDs", file=sys.stderr)
+            sys.exit(2 if require_road else 1)
         if mode == "frames":
             requested = set(args[i + 1].split(","))
         args = args[:i] + args[i + 2:]
@@ -116,6 +123,10 @@ if __name__ == "__main__":
             sys.exit(2)
         BOX = (x0, y0, x1, y1)
         args = args[:i] + args[i + 2:]
+    if require_road and (not requested or "" in requested or not args):
+        print("--require-road: expected frames with --only id,id and at least one frame directory",
+              file=sys.stderr)
+        sys.exit(2)
     if requested and not args:
         sys.exit("frames --only: expected at least one frame directory")
     incomplete = False
@@ -129,7 +140,7 @@ if __name__ == "__main__":
                 raise
             selection = f" ({', '.join(sorted(requested))})" if requested else ""
             print(f"{d}: could not list frames{selection}: {exc}", file=sys.stderr)
-            report(rows, d)
+            report(rows, d, require_road)
             incomplete = True
             continue
         files = [p for p in files if p.suffix.lower() in lm.EXT
@@ -162,7 +173,13 @@ if __name__ == "__main__":
                 else:
                     print(f"Skipping {p}: {exc}", file=sys.stderr)
                 continue
-            if "road_status" in s:
+            if require_road and "road" not in s:
+                reason = s.get("road_status")
+                if reason is None:
+                    reason = f"{s['road_px']:.6g}% qualifying pixels (requires > {MIN_ROAD_SHARE:.0%})"
+                print(f"{d}: frame {p.stem!r}: road: {reason}", file=sys.stderr)
+                incomplete = True
+            elif "road_status" in s:
                 print(f"{p}: road: {s['road_status']}", file=sys.stderr)
             if mode == "photos" and (s["sky_px"] < 12 or s.get("sky_sat", 99) >= 9):
                 continue
@@ -176,6 +193,6 @@ if __name__ == "__main__":
         if mode == "frames" and not requested and not rows:
             print(f"{d}: no frames measured", file=sys.stderr)
             incomplete = True
-        report(rows, d)
+        report(rows, d, require_road)
     if incomplete:
         sys.exit(2)

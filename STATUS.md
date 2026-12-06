@@ -3777,3 +3777,19 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: obejrzeć PNG, opublikować `Get-Content artifacts/codex-b584-s25/WYNIKI.md` oraz porównać SHA-256 kopii centralnej.
 - Krok 5. Obejrzano PNG przed/po i archiwalną planszę High clear/overcast. Opublikowano WYNIKI.md z propozycjami wierszy i kontrolą dla lidera. Zweryfikowano SHA-256 dla 236/236 kopii centralnych i zgodność 4 archiwalnych podglądów z metadanymi. Pomiar i kadry #12 UNVERIFIED, kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b584-s25`, potem przeliczyć zapisany przebieg Win64 #12 według `artifacts/codex-b584-s25/WYNIKI.md`.
+
+### 2026-12-06 — codex-b586-s25, baza B-586
+- Kod i raporty potwierdzają brak bramki pomiaru asfaltu. Sonda rundy 97 daje kod 0 w obu próbach: 2 → 1 próbek i RGB 110/110/110 → 80/80/80 w drugim katalogu.
+- Następny krok: wdrożyć bramkę, następnie uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_static_audit_cli.py`.
+
+### 2026-12-06 — codex-b586-s25, bramka asfaltu
+- Dodano `frames --only ... --require-road` i testy regresji dla udziału 0% i 50%, pustego ROI oraz zachowania wcześniejszych reguł wyboru.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### 2026-12-06 — codex-b586-s25, weryfikacja CLI
+- Sonda potwierdziła 0 dla kompletu i 2 dla utraty `route-b` (0%, wymagane >50%). Oba pomiary High na planszy archiwalnej dały po próbce dla każdej fazy. Dodano do obrazu testowego linię horyzontu rozdzielającą neutralne pola, aby asercja nieba sprawdzała tę samą populację. Testy CLI: 47/47.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, o ile trwający przebieg nie daje wyniku tych czterech modułów.
+
+### 2026-12-06 — codex-b586-s25, odbiór offline PASS
+- Pełny przebieg: 124/124 (47 testów CLI i 77 w czterech modułach budżetowych). Porównano PNG i logi obu trybów. Unity #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b586-s25/WYNIKI.md'`; wykonać sekcję „Kontrola lidera po publikacji #12”.
