@@ -3623,3 +3623,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Kandydat B-556 dotyczy flagi worldHigh w audycie logu scen #12. B-526 dotyczy flagi Development, B-374 pokrywa rozważany pomiar zimnego i ponownego startu, a B-253 porównywalność D3D.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r82-s25/proba.py`.
+
+- Krok 3. B-556 odtworzone w obu etapach: po zmianie worldHigh na False dalej kod 0 i identyczny stdout (274 i 326 scen). Kontrola z listą Low daje kod 1 w obu etapach. Obejrzano planszę i cztery archiwalne kadry High.
+- Następny krok: `Get-Content artifacts/codex-backlog-r82-s25/pytest.log -Tail 10` po ukończeniu testów.
