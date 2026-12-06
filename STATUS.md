@@ -3671,3 +3671,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Audyt przekrojów §5 zwrócił 0; pełny pomiar wysokości zwrócił 1 i wymaga rozstrzygnięcia pomiarów brakujących oraz zestawienia przekroczeń. Powtórka 23 próbek dogrywki dała 18 FAIL przed i 21 PASS oraz 2 UNVERIFIED w metodzie podstawowej po publikacji.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-build12-integ3-s25/gates.ps1 fallback`.
+
+- Krok 7. Audyt wysokości objął 93 pary. Dwa wskazane punkty rozstrzygnięto przekrojami GLB, a bezpośredni pomiar wykazał także 0,115 m uskoku na drodze serwisowej w1525885356 Dojlidy–Mickiewicza. Szczegóły i nierozstrzygnięte miejsca zapisano w CSV.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-build12-integ3-s25/gates.ps1 navigation`.
