@@ -21,6 +21,7 @@ import csv
 import json
 import math
 import sys
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import numpy as np
@@ -34,6 +35,24 @@ MAIN = Path(r"C:\Users\matma\Documents\Claude\kamion")
 EYE = 2.5
 LOOK_AHEAD = 30.0
 FOV_CAB = 55.0
+GRID_STEP_M = 2
+SPACING_REQUIREMENT = f"a finite, positive multiple of {GRID_STEP_M} m"
+
+
+def camera_spacing(raw: str) -> int:
+    # Keep the original CLI number syntax and check the grid without float rounding.
+    error = f"expected {SPACING_REQUIREMENT}"
+    try:
+        finite = math.isfinite(float(raw))
+        spacing = Decimal(raw)
+    except (ValueError, InvalidOperation) as exc:
+        raise argparse.ArgumentTypeError(error) from exc
+    if not finite or spacing < GRID_STEP_M:
+        raise argparse.ArgumentTypeError(error)
+    metres = int(spacing)
+    if spacing != metres or metres % GRID_STEP_M:
+        raise argparse.ArgumentTypeError(error)
+    return metres
 
 
 def graph_and_route(region_id, rdir):
@@ -68,8 +87,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", default="bialystok-industrial-c")
     ap.add_argument("--out", default="artifacts/map-audit-r9/cameras/audit_cameras.json")
-    ap.add_argument("--step", type=float, default=20.0)
-    ap.add_argument("--left-step", type=float, default=40.0)
+    ap.add_argument("--step", type=camera_spacing, default=20, metavar="METRES",
+                    help=f"right-lane camera spacing, {SPACING_REQUIREMENT} (default: %(default)s)")
+    ap.add_argument("--left-step", type=camera_spacing, default=40, metavar="METRES",
+                    help=f"left-lane camera spacing, {SPACING_REQUIREMENT} (default: %(default)s)")
     a = ap.parse_args()
 
     import networkx as nx
@@ -126,7 +147,7 @@ def main() -> int:
                 pts.append(p.tolist()); eid.append(e["id"]); ml.append(oneway and lanes >= 2)
         P = np.array(pts)
         s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
-        si = np.arange(0, s[-1], 2.0)
+        si = np.arange(0.0, s[-1], GRID_STEP_M)
         R = np.stack([np.interp(si, s, P[:, 0]), np.interp(si, s, P[:, 1])], axis=1)
         idx = np.clip(np.searchsorted(s, si, side="right") - 1, 0, len(eid) - 1)
         return R, [eid[i] for i in idx], [ml[i] for i in idx]
@@ -159,10 +180,10 @@ def main() -> int:
             R, E, ML = lane_geom(path, which)
             n = len(R)
             k = 0
-            for i in range(0, n, int(step / 2)):
+            for i in range(0, n, step // GRID_STEP_M):
                 if which == "left" and not ML[i]:
                     continue
-                j = min(n - 1, i + int(LOOK_AHEAD / 2))
+                j = min(n - 1, i + int(LOOK_AHEAD / GRID_STEP_M))
                 if j - i < 5:
                     continue
                 p, la = R[i], R[j]
@@ -173,7 +194,7 @@ def main() -> int:
                     pu += 12.0; lu += 12.0
                 elif bs == "under":
                     seat = "file"
-                s = i * 2.0
+                s = float(i * GRID_STEP_M)
                 cid = f"au_{dtag}{'l' if which == 'left' else ''}_s{int(s):04d}"
                 add(cid, "driver_eye", p, pu, la, lu, FOV_CAB,
                     f"audit r9 {'forward' if dtag == 'f' else 'reverse'} {which} lane s={s:.0f} m, edge {E[i]}" + (f", bridge:{bs}" if bs else ""),
