@@ -4,8 +4,11 @@ Run from the repo root with the audio dependencies from tools/audio/pyproject.to
 CSV values describe decoded source files, before Unity import and runtime mixing.
 The loudness_window field reports silence for all-zero samples and below_gate for
 nonzero signals with no block above the absolute gate. Both have blank lufs_i and delta_lu.
-The el_manifest_status field is present, missing, or unlisted. Missing entries have
-no audio measurements. --strict writes the report and exits 1 if any required EL file is missing.
+The el_manifest_status field is present, missing, unlisted, or conflict. Repeated
+paths list every record location in el_manifest_locations (1-based), even if the
+file is missing. Conflicts omit declaration-dependent results. Missing entries
+have no audio measurements. --strict writes the report and exits 1 for missing
+or repeated EL manifest paths.
 For generated surface clips, rms_reference gives the expected path for that perspective.
 rms_comparison is compared or missing_reference. Missing references leave rms_delta_db blank.
 """
@@ -15,6 +18,7 @@ import argparse
 import csv
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -32,12 +36,19 @@ LEVEL_TOLERANCE = 2.0  # WORKING_VALUE, LU or dB from the applicable clip refere
 RMS_WINDOW_S = 0.05  # same window as el_analyze.seam
 
 
-def el_entries() -> dict:
+def el_entries() -> tuple[dict[str, dict], dict[str, list[str]]]:
     manifest = json.loads((AUDIO / "ElevenLabs/el_manifest.json").read_text(encoding="utf-8"))
-    return {
-        row["file"]: row
-        for row in [*(dict(clip, loop=True) for clip in manifest["clips"]), *manifest["sfx"]]
-    }
+    entries = {}
+    locations = {}
+    for section in ("clips", "sfx"):
+        for position, row in enumerate(manifest[section], start=1):
+            path = row["file"]
+            locations.setdefault(path, []).append(f"{section}[{position}]")
+            entries.setdefault(path, dict(row, loop=True) if section == "clips" else row)
+    conflicts = {path: records for path, records in locations.items() if len(records) > 1}
+    for path in conflicts:
+        del entries[path]
+    return entries, conflicts
 
 
 def family(path: Path) -> str:
@@ -69,7 +80,7 @@ def sample_settings(meta: str, indent: int, key: str) -> dict:
     return settings
 
 
-def import_info(path: Path, loop: bool, bank: str) -> dict:
+def import_info(path: Path, loop: bool | None, bank: str) -> dict:
     meta_path = path.with_name(path.name + ".meta")
     if not meta_path.is_file():
         return {"import_check": "missing_meta"}
@@ -80,8 +91,8 @@ def import_info(path: Path, loop: bool, bank: str) -> dict:
     vehicle_clip = path.relative_to(AUDIO).parts[1:2] == ("Clips",)
     gps_clip = path.relative_to(AUDIO).parts[:2] == ("Voice", "Gps")
     expected_bank = (vehicle_clip and bank in ("ElevenLabs", "Generated")) or gps_clip
-    result = "policy_unknown"
-    if expected_bank:
+    result = "manifest_conflict" if loop is None else "policy_unknown"
+    if expected_bank and loop is not None:
         expected_shared = {"sampleRateSetting": "0", "preloadAudioData": "1"}
         expected_default = {
             **expected_shared,
@@ -110,14 +121,16 @@ def import_info(path: Path, loop: bool, bank: str) -> dict:
     }
 
 
-def audit(path: Path, manifest: dict) -> dict:
+def audit(path: Path, manifest: dict, conflict: bool = False) -> dict:
     rel = path.relative_to(AUDIO)
     name = rel.stem
     bank = rel.parts[0]
     group = family(rel)
     manifest_path = path.relative_to(ROOT).as_posix()
     entry = manifest.get(manifest_path, {})
-    loop = entry.get("loop", name.endswith("_loop") or rel.parts[2:3] in (("engine",), ("ebrake",)))
+    loop = None if conflict else entry.get(
+        "loop", name.endswith("_loop") or rel.parts[2:3] in (("engine",), ("ebrake",))
+    )
     cab = "cab" in name.split("_")
     info = sf.info(path)
     samples, rate = sf.read(path, always_2d=True)
@@ -140,7 +153,7 @@ def audit(path: Path, manifest: dict) -> dict:
         loudness_window = "short_estimate" if frames < 0.4 * rate else "400ms"
     with path.open("rb") as stream:
         sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
-    flags = []
+    flags = ["el_manifest_conflict"] if conflict else []
     if rails:
         flags.append("sample_at_full_scale")
     if tp >= 0:
@@ -166,7 +179,7 @@ def audit(path: Path, manifest: dict) -> dict:
         flags.append("lufs_high" if delta > 0 else "lufs_low")
     row = {
         "path": rel.as_posix(), "bank": bank, "family": group, "perspective": "cab" if cab else "ext" if group != "gps" else "ui",
-        "playback": "loop" if loop else "cycle_one_shot" if group == "wipers" else "one_shot",
+        "playback": None if conflict else "loop" if loop else "cycle_one_shot" if group == "wipers" else "one_shot",
         "format": info.subtype, "rate_hz": rate, "channels": channels, "frames": frames, "duration_s": frames / rate,
         "lufs_i": loudness, "loudness_window": loudness_window,
         "target_lufs": target, "target_source": source, "delta_lu": delta,
@@ -177,7 +190,7 @@ def audit(path: Path, manifest: dict) -> dict:
         "sha256": sha256,
         **import_info(path, loop, bank),
         "flags": flags,
-        "el_manifest_status": "present" if manifest_path in manifest else "unlisted",
+        "el_manifest_status": "conflict" if conflict else "present" if manifest_path in manifest else "unlisted",
     }
     if loop or group == "wipers":
         n = max(1, min(frames, round(RMS_WINDOW_S * rate)))
@@ -222,23 +235,39 @@ def compare_surfaces(rows: list[dict]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--strict", action="store_true", help="exit 1 for missing EL manifest files after writing the CSV")
+    parser.add_argument("--strict", action="store_true",
+                        help="exit 1 for missing or repeated EL manifest paths after writing the CSV")
     args = parser.parse_args()
     paths = sorted(p for p in AUDIO.rglob("*") if p.is_file() and p.suffix.lower() in (".wav", ".ogg"))
-    entries = el_entries()
-    rows = [audit(path, entries) for path in paths]
-    missing = sorted(entries.keys() - {path.relative_to(ROOT).as_posix() for path in paths})
+    entries, conflicts = el_entries()
+    conflict_locations = {path: ", ".join(records) for path, records in sorted(conflicts.items())}
+    for path, records in conflict_locations.items():
+        print(f"EL manifest conflict: {path} (1-based records: {records})", file=sys.stderr)
+    path_keys = {path.relative_to(ROOT).as_posix(): path for path in paths}
+    rows = []
+    for key, path in path_keys.items():
+        row = audit(path, entries, conflict=key in conflicts)
+        if key in conflicts:
+            row["el_manifest_locations"] = conflict_locations[key]
+        rows.append(row)
+    required = entries.keys() | conflicts.keys()
+    missing = sorted(required - path_keys.keys())
     if not rows and not missing:
         parser.error(f"No clips found in {AUDIO}")
     compare_surfaces(rows)
     counts = {key: sum(row["playback"] == key for row in rows) for key in ("loop", "cycle_one_shot", "one_shot")}
     audio_root = AUDIO.relative_to(ROOT)
-    rows.extend({
-        "path": Path(path).relative_to(audio_root).as_posix(),
-        "bank": "ElevenLabs",
-        "flags": ["missing_el_manifest_file"],
-        "el_manifest_status": "missing",
-    } for path in missing)
+    for path in missing:
+        row = {
+            "path": Path(path).relative_to(audio_root).as_posix(),
+            "bank": "ElevenLabs",
+            "flags": ["missing_el_manifest_file"],
+            "el_manifest_status": "missing",
+        }
+        if path in conflicts:
+            row["flags"].append("el_manifest_conflict")
+            row["el_manifest_locations"] = conflict_locations[path]
+        rows.append(row)
     fields = list(dict.fromkeys(key for row in rows for key in row))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8-sig", newline="") as stream:
@@ -249,8 +278,9 @@ def main() -> None:
             writer.writerow({key: f"{value:.6f}" if isinstance(value, (float, np.floating)) else value
                              for key, value in row.items()})
     print(f"{len(paths)} clips: {counts}; {args.output}")
-    print(f"EL manifest: {len(entries) - len(missing)}/{len(entries)} present, {len(missing)} missing")
-    if args.strict and missing:
+    coverage = f"EL manifest: {len(required) - len(missing)}/{len(required)} present, {len(missing)} missing"
+    print(f"{coverage}, {len(conflicts)} conflicting paths" if conflicts else coverage)
+    if args.strict and (missing or conflicts):
         raise SystemExit(1)
 
 
