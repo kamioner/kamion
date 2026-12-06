@@ -3675,3 +3675,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b563-s25
 - Krok 1. Raport rundy 87, HANDOVER, historia Gate 3 i eksporter potwierdzają otwarte B-563. `base_map` i inwentarz używają tych samych ścieżek `AssetDatabase.GetAssetPath`. Przeczytano zasady, standard grafiki oraz powiązane ADR 0046 i 0103.
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b563-s25/proba.py przed`.
+- Krok 2. Próba bazowa CLI. Pełny wpis 4096 px daje FAIL/1 przy 22,4 MB, pusty inwentarz PASS/0 przy 0,0 MB, obcy wpis PASS/0 przy 1,4 MB. Trzy poprawne konfiguracje przechodzą. Brak jednej mapy użytej przez dwa materiały też daje PASS/0.
+- Następny krok `git diff -- scripts/gate3_evidence.py tests/gate3` po dodaniu walidacji i testów regresji.
