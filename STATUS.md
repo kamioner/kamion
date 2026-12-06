@@ -3716,3 +3716,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r92-s25
 - Krok 1. Sprawdzono czystą gałąź startową `8dfc8949b`, reguły i zakres rundy 91 (B-574/B-575). Runda 92 obejmuje audyt offline i propozycje.
 - Następny krok: `rg --files scripts tools/pcperf -g '*.py'`
+- Krok 2. Zinwentaryzowano 931 raportów centralnych i potwierdzono obecność 82/82 rund 10–91. Wybrano dwie próby CLI w zakresie B-576/B-577. Wcześniejsze B-563 i B-444 badają inne warunki wejścia w tych narzędziach.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r92-s25/proba.py`
