@@ -3680,3 +3680,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 9. Budżety GIS przeszły 77/77, środowisko GIS jest poprawne. Walidator raportowy zebrał wyniki 54 kafli, a dla 27 wejście plot_canopy.json jest nieobecne. Rozróżnienie stanu bazowego wymaga porównania raportów 20 kafli przed przejęciem.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-build12-integ3-s25/gis-audit.py --before`.
+
+- Krok 10. GIS dla 20 kafli przed i po: 174 ustalenia error oraz 6 braków wejścia w obu stanach. Usunięto przekroczenie pochylenia w310634008, pojawiło się w1178788226 (27,3% przy 12%). Bramka wydania pozostaje FAIL z powodu ustaleń seam_z i regresji profilu.
+- Następny krok lidera po poprawkach i ponownym §5: `git merge --no-ff codex-build12-integ3-s25`. Dowody i przygotowanie worktree build12-s25 na E: w centralnym WYNIKI.md.
