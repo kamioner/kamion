@@ -96,8 +96,8 @@ def test_runoff_top_share_weights_each_run_by_darkening(tmp_path, darkening, exp
     assert metrics["top_share"] == expected_top_share
 
 
-@pytest.mark.parametrize("explicit", [True, False], ids=["explicit", "auto"])
-def test_runoff_cli_reports_missing_sides_and_keeps_valid_metrics(tmp_path, explicit):
+@pytest.fixture
+def runoff_pair(tmp_path):
     on, off = tmp_path / "on", tmp_path / "off"
     on.mkdir()
     off.mkdir()
@@ -108,7 +108,12 @@ def test_runoff_cli_reports_missing_sides_and_keeps_valid_metrics(tmp_path, expl
     for x, end in [(22, 26), (31, 40), (65, 34)]:
         draw.rectangle((x, 5, x + 2, end), fill=(110, 106, 92))
     frame.save(on / f"{camera}.png")
+    return on, off, camera
 
+
+@pytest.mark.parametrize("explicit", [True, False], ids=["explicit", "auto"])
+def test_runoff_cli_reports_missing_sides_and_keeps_valid_metrics(runoff_pair, explicit):
+    on, off, camera = runoff_pair
     cmd = [sys.executable, "-B", str(SCRIPT), str(on), str(off)]
     valid = subprocess.run(cmd + [camera], capture_output=True, text=True, check=True)
     name, payload = valid.stdout.strip().split(" ", 1)
@@ -118,8 +123,8 @@ def test_runoff_cli_reports_missing_sides_and_keeps_valid_metrics(tmp_path, expl
     assert metrics["p99_dark"] == 25.0
     assert valid.stderr == ""
 
-    frame.save(on / "only_on.png")
-    frame.save(off / "only_off.png")
+    (on / "only_on.png").write_bytes((on / f"{camera}.png").read_bytes())
+    (off / "only_off.png").write_bytes((off / f"{camera}.png").read_bytes())
     selected = ["only_off", "only_on", "neither", camera] if explicit else []
     mixed = subprocess.run(cmd + selected, capture_output=True, text=True)
     assert mixed.returncode == 1
@@ -128,6 +133,36 @@ def test_runoff_cli_reports_missing_sides_and_keeps_valid_metrics(tmp_path, expl
     if explicit:
         expected.append("neither: missing on and off PNGs")
     assert mixed.stderr.splitlines() == expected
+
+
+@pytest.mark.parametrize("side", ["on", "off"])
+@pytest.mark.parametrize("order", ["auto", "broken-first", "broken-last"])
+@pytest.mark.parametrize("cut", [24, 50], ids=["header", "image-data"])
+def test_runoff_cli_reports_corrupt_path_and_keeps_valid_metrics(runoff_pair, side, order, cut):
+    on, off, camera = runoff_pair
+    broken = "a-przerwana"
+    for folder in (on, off):
+        data = (folder / f"{camera}.png").read_bytes()
+        (folder / f"{broken}.png").write_bytes(data[:cut] if folder.name == side else data)
+    selection = {
+        "auto": [],
+        "broken-first": [broken, camera],
+        "broken-last": [camera, broken],
+    }[order]
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off), *selection],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 1
+    name, payload = result.stdout.strip().split(" ", 1)
+    assert name == camera
+    assert json.loads(payload) == {
+        "px_ge3": 264, "p99_dark": 25.0, "vert_ratio": 9.78, "top_share": 0.5,
+    }
+    diagnostic, = result.stderr.splitlines()
+    bad_path = on.parent / side / f"{broken}.png"
+    assert diagnostic.startswith(f"{broken}: cannot read PNG {bad_path}: ")
 
 
 def test_runoff_cli_checks_dimensions_and_keeps_valid_metrics(tmp_path):
