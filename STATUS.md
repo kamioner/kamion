@@ -3524,3 +3524,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Preflight odrzuca każde niepuste odwołanie poza zakresem `meshes` lub o typie innym niż liczba całkowita. Zaliczone 28/28 przypadków B-539 oraz kontrola odczytu bez BIN.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py tests/dist/test_build12_scope_schema.py tests/dist/test_build12_region_scenes.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Dystrybucja i GIS 690/690 (wymagane GIS 77/77), perf 111/111, audio 286/286. Zakresy CLI 68 i 81. Obejrzano dwie plansze przed/po i cztery archiwalne PNG High. Raport i dowody skopiowano do centralnego `artifacts/codex-b539-s25/`. Kafle do odświeżenia: 0. Świeże VQA i reimport #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12 i przejęciu gałęzi, dla zatwierdzonego `$stage`: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/build12-scope.py --stage $stage --mode reimport`.
