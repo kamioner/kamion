@@ -232,6 +232,41 @@ def test_nonfinite_offset_reports_argument(tmp_path, capsys, offset, joined):
     assert captured.err.strip() == f"invalid_offset: {report['error']}"
 
 
+@pytest.mark.parametrize("threshold", ["nan", "inf", "-inf", "-1", "101"])
+@pytest.mark.parametrize("joined", [False, True])
+def test_invalid_other_cpu_replaces_report_before_reading_input(tmp_path, capsys, threshold, joined):
+    output = tmp_path / "pacing.json"
+    output.write_text('{"slow_clean":13}', encoding="utf-8")
+    args = [f"--other-cpu={threshold}"] if joined else ["--other-cpu", threshold]
+
+    assert pa.main([str(tmp_path / "missing_run"), *args, "--json", str(output)]) == 2
+    raw = output.read_text(encoding="utf-8")
+    report = json.loads(raw)
+    assert raw == json.dumps(report, indent=2, allow_nan=False)
+    assert set(report) == {"status", "error"}
+    assert report["status"] == "invalid_other_cpu"
+    assert f"--other-cpu {float(threshold)!r}:" in report["error"]
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.strip() == f"invalid_other_cpu: {report['error']}"
+
+
+@pytest.mark.parametrize("threshold,contended", [(0, 3), (10, 2), (35, 2), (100, 1)])
+@pytest.mark.parametrize("joined", [False, True])
+def test_valid_other_cpu_threshold_is_inclusive(tmp_path, threshold, contended, joined):
+    _write(tmp_path, [(10.5, 50), (11.5, 50), (12.5, 50)],
+           [(11, 0, 1), (12, 35, 1), (13, 100, 1)])
+    output = tmp_path / "pacing.json"
+    args = [f"--other-cpu={threshold}"] if joined else ["--other-cpu", str(threshold)]
+
+    assert pa.main([str(tmp_path), *args, "--json", str(output)]) == 0
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert report["other_cpu_pct"] == threshold
+    assert report["slow_contended"] == report["seconds_contended"] == contended
+    assert report["slow_clean"] == 3 - contended
+    assert report["slow_unsampled"] == 0
+
+
 @pytest.mark.parametrize("offset, expected", [
     ("0.5", (1, 1, 0)),
     ("0", (2, 0, 0)),

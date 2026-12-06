@@ -12,7 +12,7 @@ the contended part says the measurement was disturbed, not that the game hitched
 Usage:
   uv run --no-project python tools/pcperf/pacing_attribution.py <run_dir> [--threshold-ms 40] [--other-cpu 10]
       [--offset-s 0.5] [--t-min 10] [--t-max N] [--json out.json]
-Exit: 0 = attribution completed; 2 = input missing, threshold, offset or frame clock invalid,
+Exit: 0 = attribution completed; 2 = input missing, frame-time or other-CPU threshold, offset or frame clock invalid,
 time window invalid or empty, or conflicting sysload samples.
 All thresholds are WORKING_VALUE (s24, one machine: i5-10400F / GTX 1070).
 """
@@ -217,7 +217,8 @@ def main(argv=None) -> int:
     ap.add_argument("run_dir", type=Path)
     ap.add_argument("--sysload", type=Path, default=None, help="default: <run_dir>/sysload.csv")
     ap.add_argument("--threshold-ms", type=float, default=40.0)
-    ap.add_argument("--other-cpu", type=float, default=10.0, help="%% of the whole machine (WORKING_VALUE)")
+    ap.add_argument("--other-cpu", type=float, default=10.0,
+                    help="finite threshold from 0 to 100%% of the whole machine (WORKING_VALUE)")
     ap.add_argument("--offset-s", type=float, default=0.5,
                     help="finite shift from process start to Unity realtimeSinceStartup (UNVERIFIED, ~0.3-1 s)")
     ap.add_argument("--t-min", type=float, default=10.0)
@@ -229,12 +230,16 @@ def main(argv=None) -> int:
     options_end = argv.index("--") if "--" in argv else len(argv)
     # argparse treats a separate "-inf" token as an option, so bind it to its flag.
     for i in range(options_end - 2, -1, -1):
-        if argv[i] in ("--threshold-ms", "--offset-s") and argv[i + 1].lower() in ("-inf", "-infinity", "-nan"):
+        if argv[i] in ("--threshold-ms", "--other-cpu", "--offset-s") and argv[i + 1].lower() in (
+                "-inf", "-infinity", "-nan"):
             argv[i:i + 2] = [f"{argv[i]}={argv[i + 1]}"]
     a = ap.parse_args(argv)
     if not math.isfinite(a.threshold_ms):
         return report_error(a.json, "invalid_threshold",
                             f"--threshold-ms {a.threshold_ms!r}: expected a finite value in ms")
+    if not 0 <= a.other_cpu <= 100:
+        return report_error(a.json, "invalid_other_cpu",
+                            f"--other-cpu {a.other_cpu!r}: expected a finite value from 0 to 100%")
     if not math.isfinite(a.offset_s):
         return report_error(a.json, "invalid_offset",
                             f"--offset-s {a.offset_s!r}: expected a finite value in s")
