@@ -275,7 +275,17 @@ def check_texture_budget(audit: dict) -> dict:
         for m in audit["materials"]
         if m["base_map"] and m["base_map"] not in texture_paths
     ]
-    total = sum(t["est_android_bytes"] for t in tex) / 1e6
+    valid_sizes = []
+    texture_byte_errors = []
+    for index, texture in enumerate(tex):
+        size = texture.get("est_android_bytes")
+        # Gate3Audit exports a C# long. JSON booleans are not byte counts.
+        if type(size) is int and 0 <= size < 2**63:
+            valid_sizes.append(texture)
+        else:
+            texture_byte_errors.append({"index": index, "path": texture["path"],
+                                        "field": "est_android_bytes", "reason": "expected a nonnegative Int64"})
+    total = sum(t["est_android_bytes"] for t in valid_sizes) / 1e6
     tier_errors = []
     tier_indices = {name: [] for name in TIER_ORDER}
     budgets = {}
@@ -314,15 +324,17 @@ def check_texture_budget(audit: dict) -> dict:
         bpp = 128.0 / (int(m[1]) * int(m[2])) if m else (4 if re.search(r"ETC2_RGB$|DXT1|ETC_RGB4", fmt) else (8 if re.search(r"ETC2_RGBA8|DXT5|BC7", fmt) else 32))
         if bpp >= UNCOMPRESSED_BPP and max(t["eff_w"], t["eff_h"]) > UNCOMPRESSED_MIN_DIM:
             raw.append({"path": t["path"], "format": fmt, "size": f"{t['eff_w']}x{t['eff_h']}"})
-    top = sorted(tex, key=lambda t: -t["est_android_bytes"])[:12]
-    bad = missing_base_maps or tier_errors or any(r["status"] == "FAIL" for r in per_tier) or big or raw
+    top = sorted(valid_sizes, key=lambda t: -t["est_android_bytes"])[:12]
+    bad = (missing_base_maps or texture_byte_errors or tier_errors or
+           any(r["status"] == "FAIL" for r in per_tier) or big or raw)
     return {"verdict": "FAIL" if bad else "PASS",
             "rule": "one positive finite budgetTextureMB per QualityProfile.asset tier (Low, Medium, High, Ultra); "
                     "every nonempty material base-map path must be present in the texture inventory; "
+                    "every est_android_bytes value must be a nonnegative Int64; "
                     "unique textures of corridor materials, estimated Android memory (importer max size and format, mips) vs each tier's budget (the same world texture set serves every tier); no texture above "
                     f"{TEX_MAX_DIM} px; no uncompressed texture above {UNCOMPRESSED_MIN_DIM} px. Scope: corridor only, not the whole region and not the truck",
             "textures": len(tex), "estimated_mb": round(total, 1), "per_tier": per_tier, "tier_errors": tier_errors,
-            "missing_base_maps": missing_base_maps,
+            "missing_base_maps": missing_base_maps, "texture_byte_errors": texture_byte_errors,
             "over_max_dim": [{"path": t["path"], "size": f"{t['eff_w']}x{t['eff_h']}"} for t in big],
             "uncompressed_large": raw[:20], "uncompressed_large_count": len(raw),
             "largest": [{"path": t["path"], "size": f"{t['eff_w']}x{t['eff_h']}", "format": t["format"], "mb": round(t["est_android_bytes"] / 1e6, 2)} for t in top]}
@@ -775,6 +787,9 @@ def write_md(res: dict, out: Path):
             L += [f"{c['textures']} textures, estimated {c['estimated_mb']} MB on Android.", ""]
             for r in c["missing_base_maps"]:
                 L.append(f"- FAIL {r['name']}: base map `{r['path']}` missing from texture inventory.")
+            for r in c["texture_byte_errors"]:
+                L.append(f"- FAIL textures[{r['index']}] (`{r['path']}`): `{r['field']}` {r['reason']}. "
+                         "Excluded from the byte estimate.")
             L += [f"- FAIL {error}" for error in c["tier_errors"]]
             L += [f"- {t['tier']}: {t['corridor_textures_mb']} MB vs budget {t['budget_mb']} MB: {t['status']}" for t in c["per_tier"]]
             L += [f"- over {TEX_MAX_DIM} px: {len(c['over_max_dim'])}; uncompressed large: {c['uncompressed_large_count']}", "", "Largest:"]

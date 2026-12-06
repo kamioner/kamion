@@ -11,6 +11,17 @@ from PIL import Image
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/gate3_evidence.py"
 ALL_TIERS = ("Low", "Medium", "High", "Ultra")
 BASE_MAP = "Assets/qa_wall.png"
+BYTE_FIELD = "est_android_bytes"
+INVALID_BYTE_COUNTS = {
+    "missing-bytes": None,
+    "negative-bytes": -2_000_000,
+    "fractional-bytes": 1.5,
+    "float-bytes": 1.0,
+    "boolean-bytes": True,
+    "text-bytes": "1000000",
+    "out-of-range-bytes": 2**63,
+    "invalid-within-budget": False,
+}
 
 
 @pytest.mark.parametrize(("case", "mb", "errors", "over_budget", "missing_materials"), [
@@ -20,6 +31,10 @@ BASE_MAP = "Assets/qa_wall.png"
     ("invalid", 64, ("tiers[2] (High): budgetTextureMB must be a positive finite number",), (), ()),
     ("over-budget", 258, (), ALL_TIERS[:-1], ()),
     ("within-budget", 64, (), (), ()),
+    ("low-over-budget", 66, (), ("Low",), ()),
+    ("zero-bytes", 64, (), (), ()),
+    *((case, 65, (), ("Low",), ()) for case in INVALID_BYTE_COUNTS if case != "invalid-within-budget"),
+    ("invalid-within-budget", 64, (), (), ()),
     ("oversized", 64, (), (), ()),
     ("uncompressed", 64, (), (), ()),
     ("missing-map", 0, (), (), ("wall",)),
@@ -53,6 +68,14 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
          "eff_w": 1024, "eff_h": 1024, "format": "ASTC_4x4"}
         for i in range(mb)
     ]
+    invalid_bytes = case in INVALID_BYTE_COUNTS
+    if invalid_bytes or case == "zero-bytes":
+        extra_texture = dict(audit["textures"][0], path="Assets/extra.png")
+        if case == "missing-bytes":
+            del extra_texture[BYTE_FIELD]
+        else:
+            extra_texture[BYTE_FIELD] = INVALID_BYTE_COUNTS.get(case, 0)
+        audit["textures"].append(extra_texture)
     if case.endswith("-map") or case == "oversized":
         texture = tmp_path / "game" / BASE_MAP
         texture.parent.mkdir(parents=True)
@@ -76,7 +99,7 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
          "--tiers", "High", "--lightings", "clear,overcast"],
         capture_output=True, text=True, check=False,
     )
-    expected = "PASS" if case in ("within-budget", "matching-map", "shared-map") else "FAIL"
+    expected = "PASS" if case in ("within-budget", "zero-bytes", "matching-map", "shared-map") else "FAIL"
     assert cli.returncode == int(expected == "FAIL"), cli.stderr
     report = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
     markdown = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
@@ -89,7 +112,14 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
     budget = checks["textures_within_budget"]
     assert budget["verdict"] == expected
     assert budget["estimated_mb"] == mb
-    assert budget["textures"] == mb
+    assert budget["textures"] == len(audit["textures"])
+    assert budget["texture_byte_errors"] == ([
+        {"index": mb, "path": "Assets/extra.png", "field": BYTE_FIELD, "reason": "expected a nonnegative Int64"},
+    ] if invalid_bytes else [])
+    if invalid_bytes:
+        assert f"- FAIL textures[{mb}] (`Assets/extra.png`): `{BYTE_FIELD}`" in markdown
+        assert "Excluded from the byte estimate." in markdown
+        assert all(row["path"] != "Assets/extra.png" for row in budget["largest"])
     assert budget["missing_base_maps"] == [{"name": name, "path": BASE_MAP} for name in missing_materials]
     for name in missing_materials:
         assert f"- FAIL {name}: base map `{BASE_MAP}` missing from texture inventory." in markdown
