@@ -3764,3 +3764,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI odtworzył dwie usterki. Przy 35% CPU tła podanie NaN zmienia 13 zakłóconych klatek na 13 czystych z kodem 0. Ucięcie pierwszej pary PNG przerywa pomiar zacieków tracebackiem, gubiąc drugi kadr o 264 px zacieków.
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py tools/pcperf/tests/test_pacing_attribution.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Zapisano B-584 i B-585 w TOP-20 oraz kryteria odbioru. Sonda 27 przebiegów, deduplikacja 943 raportów i 86/86 rund. Testy 163/163, w tym budżety GIS 77/77. Obejrzano PNG sondy oraz archiwalne High clear/overcast przed i po dla Bokiny i Dojlid.
+- Krok 4. Opublikowano WYNIKI.md i dowody centralnie. SHA-256 zgodny dla 107/107 plików. Kafle 0, świeże kadry i telemetria #12 UNVERIFIED. W Git zmieniono tylko STATUS.md.
+- Następny krok lidera po publikacji #12 `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r96-s25/WYNIKI.md`, potem zlecić B-584/B-585 w osobnych worktree i wykonać opisany odbiór.
