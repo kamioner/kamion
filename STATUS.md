@@ -3838,3 +3838,7 @@ Następny krok po pomiarze rejestru: & 'C:/Users/matma/Documents/Claude/kamion/s
 ### codex-build12-integ4-s25 · WIP 5
 §6 PASS. Katalog zgodny, odtworzone linki i graf mają SHA z integ3 i już są w bazie. Odtworzone route_start bez zmian treści Git. Scope 68/81, etap 2 identyczny z listą runnera.
 Następny krok po pomiarze: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ4-s25/compare.py seams
+
+### codex-build12-integ4-s25 · WIP 6
+Nawigacja PASS. 81/81 KRTG i KNAV, 0 lokalnych restrykcji, 26 tych samych via-way, 94/94 pytest, oba preflighty PBF PASS.
+Następny krok po pomiarze: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ4-s25/compare.py seams

@@ -3,11 +3,11 @@ from collections import Counter
 import json
 import re
 
-from integrate import BEFORE, CENTRAL, EVIDENCE, NAV, OUT, ROOT, csv_rows, save
+from integrate import BEFORE, CENTRAL, EVIDENCE, NAV, ROOT, csv_rows, save
 from tools.worldgen.navgraph import build_route_graph as krtg
 
 PRIOR = CENTRAL / "artifacts/codex-build12-integ2-s25"
-REFERENCE = CENTRAL / "artifacts/codex-build12-krtg-s25"
+
 
 
 def main():
@@ -78,10 +78,11 @@ def main():
     for r in local_rows:
         print(r)
     is_same = all(r["matches_base_paths"] for r in via_rows) and len(via_rows) == len(route_ids)
-    print("Comparison with pre-seamz path evidence", is_same)
+    print("Comparison with integ3 path evidence", is_same)
     return not (is_same and all(path_checks))
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
