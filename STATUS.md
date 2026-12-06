@@ -3570,3 +3570,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 3. Sonda ADR 0291: podstawiona kopia D3D12 High60 zmienia wynik 2/2 i kod 0 na 1/2 i kod 2. Pełny zestaw oraz pełny z kopią zachowują 2/2 i kod 0; pełny wykazuje oryginalny FAIL (p99 26,08 ms i 4 klatki >100 ms). GIS 77/77, perf 111/111, audio 286/286, D3D 67/67.
 - Obejrzano PNG wyników i cztery archiwalne kadry High clear/overcast. Raport i dowody skopiowano do centralnego artifacts/codex-b547-s25 i sprawdzono SHA-256. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=2 --expect 1000=2` i próba podmiany na roboczej kopii dowodów.
+
+## codex-backlog-r79-s25
+- Krok 1. Przeczytano CLAUDE, AGENT-RULES, anti-slop, raport rundy 78 oraz plan builda #12. Zapisano inwentarz do deduplikacji. Baza audytu `c9d04fafa`.
+- Następny krok: `rg -n '^(def |class )' scripts/*.py tools/pcperf/*.py` i odtworzenie kandydatów na izolowanych danych.
