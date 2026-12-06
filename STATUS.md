@@ -3739,3 +3739,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b578-s25
 - Krok 1. Audyt kodu, HANDOVER, raportów i ADR 0195 potwierdził otwarte B-578. Prosta uzależnia obie kontrole od pojedynczego potwierdzenia sprzęgu, a okrąg B-354 i poślizg B-558 mają własne ścieżki.
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b578-s25/proba.py przed`.
+- Krok 2. Sonda przed zmianą: 5/7 PASS, w tym odczepienie całego przejazdu, brak kolumny, pojedyncze odczepienie przy hamowaniu i pusta próbka siodła. Nieskończony kąt dał FAIL bez wskazania wiersza.
+- Następny krok: wdrożyć walidację pełnego okna i uruchomić `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`.
