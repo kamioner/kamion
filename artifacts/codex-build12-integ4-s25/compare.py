@@ -64,5 +64,3 @@ if __name__ == "__main__":
         seam_compare()
     if not sys.argv[1:] or "gis" in sys.argv[1:]:
         gis_compare()
-
-

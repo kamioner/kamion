@@ -61,9 +61,3 @@ if ($args[0] -eq 'runtime') {
 } else {
     throw 'Expected runtime, seams, fallback, navigation or gis'
 }
-
-
-
-
-
-

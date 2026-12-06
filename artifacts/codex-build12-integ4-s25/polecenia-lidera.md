@@ -84,24 +84,33 @@ if (-not (Test-Path "artifacts/build12-s25/run/etap$stage/reimport/$releaseSha/r
 pwsh scripts/build-12.ps1 -Stage $stage
 if ($LASTEXITCODE) { throw 'Preflight scen nie przeszedł.' }
 
-# Render próbny dla obu stron szwu. Powtórz z -Neighbours none, kamerami dokładnych punktów,
-# oraz dla pozostałych pozycji według BUILD-12 i ODBIOR-12.
+# Przykładowe kadry dla czterech punktów. Dodaj ujęcia dokładnych przekrojów
+# i pozostałe pozycje według BUILD-12 i ODBIOR-12.
+$checks = @(
+    @{tile='dk65-01'; other='dk8-s8-jeroniki'; cameras='edge-south,s8-corner-eye'}
+    @{tile='dk8-s8-jeroniki'; other='dk65-01'; cameras='edge-north,route-s0159'}
+    @{tile='dk8-s8-jeroniki'; other='bialystok-porosly'; cameras='edge-east,route-s1428'}
+    @{tile='bialystok-porosly'; other='dk8-s8-jeroniki'; cameras='edge-west,route-s0159'}
+    @{tile='bialystok-dojlidy'; other='bialystok-mickiewicza'; cameras='edge-north,route-s0152'}
+    @{tile='bialystok-mickiewicza'; other='bialystok-dojlidy'; cameras='edge-south,dw678-seam-dojlidy'}
+)
 $owner = 'build12-s25-vqa'
 if (Test-Path -LiteralPath $phoneLock) { throw 'Unity czeka na zwolnienie PHONE_RUN.' }
 pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner $owner
 if ($LASTEXITCODE) { throw 'Brak slotu heavy dla VQA.' }
 try {
     foreach ($light in 'clear','overcast') {
-        if (Test-Path -LiteralPath $phoneLock) { throw 'Unity czeka na zwolnienie PHONE_RUN.' }
-        pwsh scripts/visual-qa.ps1 -Scene World_dk65-01_High -Tier High -Pc -BuildTarget Win64 `
-            -Width 1920 -Height 1080 -Lighting $light -Neighbours dk8-s8-jeroniki `
-            -Cameras 'edge-south,s8-corner-eye' -OutputDir "$repo/artifacts/build12-s25/etap$stage/vqa/dk65-01/$light"
-        if ($LASTEXITCODE) { throw "VQA DK65 nie przeszło ($light)." }
-        if (Test-Path -LiteralPath $phoneLock) { throw 'Unity czeka na zwolnienie PHONE_RUN.' }
-        pwsh scripts/visual-qa.ps1 -Scene World_dk8-s8-jeroniki_High -Tier High -Pc -BuildTarget Win64 `
-            -Width 1920 -Height 1080 -Lighting $light -Neighbours dk65-01 `
-            -Cameras 'edge-north,route-s0159' -OutputDir "$repo/artifacts/build12-s25/etap$stage/vqa/dk8-s8-jeroniki/$light"
-        if ($LASTEXITCODE) { throw "VQA Jeronik nie przeszło ($light)." }
+        foreach ($check in $checks) {
+            foreach ($neighbours in 'none',$check.other) {
+                if (Test-Path -LiteralPath $phoneLock) { throw 'Unity czeka na zwolnienie PHONE_RUN.' }
+                $dir = "$repo/artifacts/build12-s25/etap$stage/vqa/$($check.tile)/$neighbours/$light"
+                $qa = @('-Scene',"World_$($check.tile)_High",'-Tier','High','-Pc','-BuildTarget','Win64',
+                        '-Width','1920','-Height','1080','-Lighting',$light,'-Neighbours',$neighbours,
+                        '-Cameras',$check.cameras,'-OutputDir',$dir)
+                pwsh scripts/visual-qa.ps1 @qa
+                if ($LASTEXITCODE) { throw "VQA nie przeszło: $dir" }
+            }
+        }
     }
 } finally {
     pwsh scripts/unity-slot.ps1 -Release -Pool heavy -Owner $owner
@@ -125,5 +134,3 @@ if ($LASTEXITCODE) { throw 'Sceny playera nie zgadzają się z zakresem.' }
     Tee-Object "$repo/artifacts/build12-s25/package-build12-dry-run.txt"
 if ($LASTEXITCODE) { throw 'Sucha próba paczki #12 nie przeszła.' }
 ```
-
-
