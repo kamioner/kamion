@@ -3773,3 +3773,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: wdrożyć sprawdzenie zakresu i wykonać `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py`.
 - Krok 3. Dodano walidację progu CPU przed odczytem wejść. Sonda po poprawce daje 20/20 diagnoz JSON z kodem 2 i 16/16 zgodnych wyników dla prawidłowych progów. Regresje sprawdzają też równość z progami 0, 35 i 100, dopasowanie zegara, próg klatek i fokus.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`, potem budżety GIS, perf z tools/perf i testy audio.
+- Krok 4. PASS offline: PC perf 369/369, GIS 77/77, perf 114/114, audio 313/313 z jednym ostrzeżeniem Welcha. Zweryfikowano zgodność SHA-256 wejść i 16 prawidłowych wyników przed/po. Wygenerowano PNG z pomiaru i planszę archiwalną High clear/overcast.
+- Następny krok: obejrzeć PNG, opublikować `Get-Content artifacts/codex-b584-s25/WYNIKI.md` oraz porównać SHA-256 kopii centralnej.
