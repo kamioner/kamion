@@ -3,6 +3,7 @@
 
     python scripts/postbuild-windows.py artifacts/win/kamion-0.1.0-<sha>-regions --log artifacts/logs/build-win-<ts>.log --git-sha <sha>
     python scripts/postbuild-windows.py <build dir> --check        # recompute, compare with build-id.json (exit 1 on mismatch)
+    python scripts/postbuild-windows.py <build dir> --check --check-manifest  # also verify the saved Kamion_Data.sha256
 
 Called by scripts/build-windows.ps1 after a successful build; prints one JSON object (summary) on stdout.
 
@@ -124,6 +125,21 @@ def data_manifest(build_dir: Path, scope: str = DATA_DIR) -> list[tuple[str, str
 
 def manifest_text(entries: list[tuple[str, str, int]]) -> str:
     return "".join(f"{sha}  {path}\n" for path, sha, _ in entries)
+
+
+def manifest_mismatch(build_dir: Path, entries: list[tuple[str, str, int]]) -> str | None:
+    try:
+        recorded = (build_dir / MANIFEST).read_bytes()
+    except FileNotFoundError:
+        return "file missing"
+    except OSError as e:
+        return f"cannot read file ({e.strerror})"
+    expected = manifest_text(entries).encode("utf-8")
+    if len(recorded) != len(expected):
+        return f"length differs from the canonical manifest ({len(recorded)} bytes, expected {len(expected)})"
+    if recorded != expected:
+        return "bytes differ from the canonical manifest"
+    return None
 
 
 def content_sha256(entries: list[tuple[str, str, int]]) -> str:
@@ -303,7 +319,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--log", type=Path, help="Unity build log (updates region launchers); without it the region scope is unknown")
     ap.add_argument("--git-sha", help="git sha of the build (written to build-id.json)")
     ap.add_argument("--check", action="store_true", help="recompute and compare with build-id.json; write nothing")
+    ap.add_argument("--check-manifest", action="store_true", help=f"also verify the saved {MANIFEST} (requires --check)")
     a = ap.parse_args(argv)
+    if a.check_manifest and not a.check:
+        ap.error("--check-manifest requires --check")
     try:
         b = a.build_dir.resolve()
         if a.check:
@@ -317,6 +336,11 @@ def main(argv: list[str] | None = None) -> int:
                 recorded = doc.get(key)
                 if type(recorded) is not int or recorded != now[key]:
                     mismatches.append(key)
+            if a.check_manifest:
+                reason = manifest_mismatch(b, entries)
+                if reason is not None:
+                    mismatches.append(MANIFEST)
+                    print(f"ERROR: {MANIFEST}: {reason}", file=sys.stderr)
             ok = not mismatches
             print(json.dumps({"ok": ok, "contentHash": now["contentHash"], "recorded": doc["contentHash"],
                               "gitSha": doc.get("gitSha"), "mismatches": mismatches}))

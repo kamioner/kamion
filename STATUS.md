@@ -3532,3 +3532,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport rundy 74 i ADR 0276 §b potwierdzają zakres. Kod na `021b3dac4` porównuje tylko `build-id.json`, a raporty i HANDOVER nie wskazują ukończonej ścisłej kontroli manifestu.
 - Następny krok: `git diff -- scripts/postbuild-windows.py tests/dist/test_postbuild_windows.py` po dodaniu `--check-manifest` i przypadków regresji.
+
+- Dodano `--check-manifest` zależne od `--check`, diagnostykę w stderr i nazwę manifestu w `mismatches`. Testy obejmują kompletność, błędną sumę, CRLF i zachowanie plików podczas odczytu.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/dist` oraz cztery bramki GIS.
