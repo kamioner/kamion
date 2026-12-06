@@ -19,6 +19,7 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import soundfile as sf
@@ -97,12 +98,11 @@ def main() -> int:
     m = pc_capture.measure(seg, fs)
     if len(a.wav) == 1:
         ff = ffmpeg_ebur128(a.wav[0], first, stop)
-    else:  # the concatenated programme through ffmpeg too (temp float WAV next to the output)
-        tmp = (a.out or Path(".")) / f"{a.label}_concat.wav"
-        tmp.parent.mkdir(parents=True, exist_ok=True)
-        sf.write(tmp, seg.astype(np.float32), fs, subtype="FLOAT")
-        ff = ffmpeg_ebur128(tmp, 0, len(seg))
-        tmp.unlink()
+    else:
+        with TemporaryDirectory(prefix="lufs-calibrate-") as workdir:
+            wav = Path(workdir) / "programme.wav"
+            sf.write(wav, seg.astype(np.float32), fs, subtype="FLOAT")
+            ff = ffmpeg_ebur128(wav, 0, len(seg))
     p = plan(m["lufs_integrated"], m["true_peak_dbtp"], a.current_db, a.target, a.tol, a.ceiling)
     rep = {"files": [str(w) for w in a.wav], "segment": {"name": name, "t0": t0, "t1": t1},
            "current_gain_db": a.current_db, "target_lufs": a.target, "tolerance_lu": a.tol, "ceiling_dbtp": a.ceiling,
