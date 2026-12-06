@@ -3675,3 +3675,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b565-s25
 - Krok 1. Przeczytano zasady, ADR 0312 i raport rundy 87. Kod, historia, HANDOVER i centralne raporty potwierdzają otwarte B-565. B-370 sprawdza obecność CSV.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b565-s25/proba.ps1 -Etap przed` na kopiach archiwalnych śladów.
+- Krok 2. Bazowa sonda CLI dała kod 0 we wszystkich czterech próbach. Oba urwane ślady w partii z pełną parą wygenerowały po 2 PNG.
+- Następny krok: `git diff -- tools/telemetry/plot_input_feel.py tests/scripts/test_plot_input_feel.py` po dodaniu weryfikacji granic czasu.
