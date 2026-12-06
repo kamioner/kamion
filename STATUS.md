@@ -3546,3 +3546,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0266 i rundę 75. HANDOVER i raporty nie wykazują wdrożenia B-543. Parser na bazie 59fc9a909 ponownie zalicza 4666/5666 i 1/5666 w klasie zalecany, z gate_eligible=true.
 - Następny krok po wdrożeniu: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py -k render_counter_coverage`.
+
+- Krok 2. JSON i Markdown raportują pokrycie obu liczników. Wymagane p95 z niepełnej serii daje NO_DATA, przy zachowaniu statystyk diagnostycznych. Testy regresji CLI zaliczone 10/10.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
