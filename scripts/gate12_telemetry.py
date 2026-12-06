@@ -3,6 +3,8 @@
 
 Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKING_VALUE unless noted):
   park_*      drift of the tractor (x, z) from t0+5 s  <= 0.01 m (gate 1: "brak dryfu na postoju"), max speed <= 0.0036 km/h
+              Every sample from t0+5 s must confirm both parking_in=1 and 0.05 < parking_state <= 1.
+              Parking diagnostics use 1-based data rows, excluding the CSV header, and the original CSV time.
   c*_*        max |dv| per physics step <= 0.35 m/s (no teleport / solver explosion, docs/04 s6.11), no NaN,
               speed hold after reaching the target: std <= 1.5 km/h, mean within +/-1.5 km/h of the target
   c50_solo_N  repeatability of time 0->30 km/h and 0->38 km/h over the three runs: max deviation from the mean <= 3 %
@@ -40,6 +42,8 @@ import numpy as np
 DV_LIMIT = 0.35
 VELOCITY_AXES = ('vel_x', 'vel_y', 'vel_z')
 DRIFT_LIMIT = 0.01
+# VehicleModel treats spring brakes as applied above this fraction of parking brake torque.
+PARKING_STATE_APPLIED_THRESHOLD = 0.05
 REPEAT_LIMIT = 0.03
 REPEAT_RUN_COUNT = 3
 SPEED_STD_LIMIT = 1.5
@@ -110,6 +114,45 @@ def check_velocity_step(d, out):
     return ('max_dv_step_ms', out['max_dv_step_ms'], limit, maximum <= DV_LIMIT)
 
 
+def check_parking_brake(d, out, window):
+    indices = np.flatnonzero(window)
+    confirmed = np.ones(indices.size, dtype=bool)
+    first_bad = None
+    for field in ('parking_in', 'parking_state'):
+        values = d[field][indices] if field in d else None
+        if values is None:
+            valid = np.zeros(indices.size, dtype=bool)
+        elif field == 'parking_in':
+            valid = values == 1
+        else:
+            valid = (values > PARKING_STATE_APPLIED_THRESHOLD) & (values <= 1)
+        confirmed &= valid
+        bad = np.flatnonzero(~valid)
+        if not bad.size:
+            continue
+        sample = int(indices[bad[0]]) + 1
+        if first_bad is not None and first_bad['sample'] <= sample:
+            continue
+        value = float(values[bad[0]]) if values is not None else None
+        if value is None:
+            reason = 'missing_column'
+        elif not math.isfinite(value):
+            reason = 'non_finite'
+            value = str(value)
+        elif not 0 <= value <= 1 or (field == 'parking_in' and value not in (0, 1)):
+            reason = 'out_of_range'
+        else:
+            reason = 'not_applied'
+        first_bad = {'sample': sample, 't_s': float(d['t'][sample - 1]),
+                     'field': field, 'value': value, 'reason': reason}
+    total = int(indices.size)
+    count = int(confirmed.sum())
+    out['parking_brake_coverage'] = {'confirmed_samples': count, 'window_samples': total,
+                                     'first_bad_sample': first_bad}
+    limit = f'all {total} evaluated samples' if total else 'nonempty evaluation window'
+    return ('parking_brake_confirmed', count, limit, total > 0 and count == total)
+
+
 def analyse_run(name, d, target_kmh):
     t = d['t']
     out = {'samples': int(t.size), 'span_s': float(t[-1] - t[0]) if t.size else 0.0}
@@ -122,13 +165,18 @@ def analyse_run(name, d, target_kmh):
         checks.append(check_velocity_step(d, out))
     checks.append(('nan_detected', out['nan_detected'], '== 0', out['nan_detected'] == 0))
     if name.startswith('park'):
-        m = t >= t[0] + 5
+        m = t >= t[0] + 5 if t.size else np.zeros(0, dtype=bool)
         x, z = d['x'][m], d['z'][m]
         drift = float(np.max(np.hypot(x - x[0], z - z[0]))) if x.size else None
         vmax = float(np.nanmax(np.abs(d['speed_kmh'][m]))) if x.size else None
-        out.update(drift_m=drift, max_speed_kmh=vmax, parking_state_last=float(d['parking_state'][-1]) if 'parking_state' in d else None)
+        states = d.get('parking_state')
+        last_state = float(states[-1]) if states is not None and states.size else None
+        if last_state is not None and not math.isfinite(last_state):
+            last_state = None
+        out.update(drift_m=drift, max_speed_kmh=vmax, parking_state_last=last_state)
         checks.append(('drift_m', drift, f'<= {DRIFT_LIMIT}', drift is not None and drift <= DRIFT_LIMIT))
         checks.append(('max_speed_kmh', vmax, '<= 0.0036', vmax is not None and vmax <= 0.0036))
+        checks.append(check_parking_brake(d, out, m))
     else:
         sp = d['speed_kmh']
         t_move = first_time(t, sp > 0.5)
@@ -451,6 +499,9 @@ def main(root):
                 d = load_csv(csvs[-1])
                 r['telemetry_csv'] = csvs[-1]
                 r['physics'] = analyse_straight(name, d) if name.lower().startswith('s080') else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0))
+                coverage = r['physics'].get('parking_brake_coverage')
+                if coverage and coverage['first_bad_sample']:
+                    coverage['first_bad_sample']['file'] = r['telemetry_csv']
             dev[name] = r
         if any(name.startswith('c50_solo_') for name in dev):
             dev['_repeatability_proxy'] = analyse_repeatability(dev, 'c50_solo_', ('t_0_30_s', 't_0_target95_s'))
@@ -476,6 +527,14 @@ def main(root):
                                                            'max_abs_articulation_deg') if isinstance(ph.get(k), (int, float)))
             if ph.get('error'):
                 note = f"{ph['error']} ({r['telemetry_csv']})"
+            if coverage := ph.get('parking_brake_coverage'):
+                details = [f"parking brake {coverage['confirmed_samples']}/{coverage['window_samples']} confirmed"]
+                if bad := coverage['first_bad_sample']:
+                    reason = bad['reason'].replace('_', ' ')
+                    value = '' if bad['value'] is None else f" = {bad['value']}"
+                    details.append(f"{bad['field']}{value} ({reason}), sample {bad['sample']}, "
+                                   f"t={bad['t_s']} s, {bad['file']}")
+                note = ', '.join(filter(None, (note, *details)))
             for error in ph.get('velocity_data_errors', []):
                 axis = error['axis']
                 detail = (f"sample {error['sample']}: {error['value']} (non-finite)"

@@ -3868,3 +3868,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeczytano zasady, ADR 0260, HANDOVER i centralne WYNIKI. B-598 nadal otwarte. Sonda przed zmianą dała PASS/0 dla kontroli 326/326, przerwy 316/326, stałego zwolnienia 0/326 i CSV bez `parking_state`.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`.
+
+## codex-b598-s25 — walidacja postoju
+
+- Analizator wymaga `parking_in=1` oraz `0.05 < parking_state <= 1` w każdej próbce od `t0+5 s`. Markdown i JSON pokazują pokrycie oraz pierwszą wadliwą próbkę z plikiem, polem i czasem. Testy celowane: 106/106.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
