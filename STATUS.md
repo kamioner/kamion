@@ -3703,3 +3703,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. Sonda przed/po: cztery wadliwe wywołania 0 → 2, łącznie 5 → 0 PNG, w mieszanej partii 2 → 0. Cztery poprawne PNG mają identyczne SHA-256. Wykresy i GIS 90/90, w tym budżety 77/77. Audio 297/297 z jednym ostrzeżeniem Welcha, perf 111/111.
 - Obejrzano planszę sterowania i archiwalne High clear/overcast. WYNIKI.md oraz dowody skopiowano centralnie, zgodność SHA-256 73/73 plików. Świeże kadry i ślady #12 mają status UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 `git merge --no-ff codex-b569-s25`, potem próba CLI na parze odbiorowej i kontrola Unity według `artifacts/codex-b569-s25/WYNIKI.md`.
+
+## codex-backlog-r91-s25
+- Krok 1. Przeczytano zasady, standard grafiki i raport rundy 90. Baza audytu `161a48889`. Zakres obejmuje narzędzia offline poza wstrzymaną ścieżką budowy #12.
+- Następny krok `Get-Content scripts/wire_gaps.py,scripts/paint-contrast.py,scripts/dark-accents.py` oraz deduplikacja względem wcześniejszych raportów i backlogu.
