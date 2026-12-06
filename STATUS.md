@@ -3504,3 +3504,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły repozytorium i raport rundy 72. Baza audytu `f51607ce9`. Wytypowano trzy przypadki w różnych plikach do odtworzenia na danych syntetycznych.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r73-s25/proba.py`.
+
+- Krok 2. B-538: pięć wywołań pada przy imporcie modułu KRTG, rejestracja diagnostyczna przywraca 5/5. B-539: preflight przepuszcza w obu tierach indeksy siatki 1 i −1 przy jednej siatce. B-540: sześć przebiegów wrappera VQA potwierdza brak kontroli wymiarów.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r73-s25/register-graph.py -m pytest -q -p no:cacheprovider tests/dist/test_export_odbl_derivative.py tests/dist/test_package_windows.py tests/dist/test_build12_reimport_b317.py tests/dist/test_build12_scope_schema.py tests/dist/test_build12_region_scenes.py`.
