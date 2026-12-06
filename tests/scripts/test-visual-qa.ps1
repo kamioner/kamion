@@ -19,8 +19,19 @@ $ArtifactsDir = $ProjectPath
 $LogsDir = $ProjectPath
 function Get-Timestamp { 'fake-qa' }
 function Show-UnityLogErrors([string]$LogFile) {}
-function Write-FakePng($Path, [string]$Damage = '') {
-    $png = [Convert]::FromBase64String('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jYgAAAABJRU5ErkJggg==')
+function Write-FakePng($Path, [int]$Width, [int]$Height, [string]$Damage = '') {
+    Add-Type -AssemblyName PresentationCore
+    $bitmap = [Windows.Media.Imaging.BitmapSource]::Create(
+        $Width, $Height, 96, 96, [Windows.Media.PixelFormats]::Gray8, $null,
+        [byte[]]::new($Width * $Height), $Width)
+    $encoder = [Windows.Media.Imaging.PngBitmapEncoder]::new()
+    $encoder.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($bitmap))
+    $stream = [IO.MemoryStream]::new()
+    try {
+        $encoder.Save($stream)
+        $png = $stream.ToArray()
+    }
+    finally { $stream.Dispose() }
     if ($Damage -eq 'header-only') { $png = $png[0..32] }
     if ($Damage -eq 'no-idat') { $png = $png[0..32] + $png[($png.Length - 12)..($png.Length - 1)] }
     if ($Damage -eq 'no-iend') { $png = $png[0..($png.Length - 13)] }
@@ -43,33 +54,45 @@ function Invoke-UnityBatch {
                     $id = if ($case -eq 'matrix-wrong-camera' -and $size -eq '2560x1080' -and $light -eq 'night') {
                         'cab-dash'
                     } else { 'cab-driver' }
-                    Write-FakePng (Join-Path $variant "$id.png") $damage
+                    $frameWidth, $frameHeight = $size.Split('x')
+                    if ($case -eq 'matrix-wrong-size' -and $size -eq '2560x1080' -and $light -eq 'overcast') {
+                        $frameWidth = 1920
+                    }
+                    Write-FakePng (Join-Path $variant "$id.png") $frameWidth $frameHeight $damage
                 }
             }
         }
         if ($case -eq 'matrix-missing') {
-            Write-FakePng (Join-Path $dest '1280x720-clear/cab-dash.png')
+            Write-FakePng (Join-Path $dest '1280x720-clear/cab-dash.png') 1280 720
         }
     } else {
-        Write-FakePng (Join-Path $dest 'cab-driver.png')
+        $width = $Arguments[[array]::IndexOf($Arguments, '-qaWidth') + 1]
+        $height = $Arguments[[array]::IndexOf($Arguments, '-qaHeight') + 1]
+        $driverWidth = $width
+        $driverHeight = $height
+        if ($case -in 'plain-clear-wrong-size', 'plain-overcast-wrong-size', 'd3d-wrong-width-complete') { $driverWidth = 1280 }
+        if ($case -in 'plain-clear-wrong-size', 'plain-overcast-wrong-size', 'mono-wrong-height-complete') { $driverHeight = 720 }
+        Write-FakePng (Join-Path $dest 'cab-driver.png') $driverWidth $driverHeight
         if ($case -like '*-complete' -or $case -in 'no-count', 'zero-count', 'other-crash', 'mono-before', 'mono-crash', 'd3d-other') {
-            Write-FakePng (Join-Path $dest 'cab-dash.png')
+            Write-FakePng (Join-Path $dest 'cab-dash.png') $width $height
         }
         if ($case -eq 'empty-file') { New-Item -ItemType File -Path (Join-Path $dest 'cab-dash.png') | Out-Null }
-        if ($case -like '*-header-only') { Write-FakePng (Join-Path $dest 'cab-dash.png') 'header-only' }
-        if ($case -eq 'plain-no-idat') { Write-FakePng (Join-Path $dest 'cab-dash.png') 'no-idat' }
-        if ($case -eq 'plain-no-iend') { Write-FakePng (Join-Path $dest 'cab-dash.png') 'no-iend' }
+        if ($case -like '*-header-only') { Write-FakePng (Join-Path $dest 'cab-dash.png') $width $height 'header-only' }
+        if ($case -eq 'plain-no-idat') { Write-FakePng (Join-Path $dest 'cab-dash.png') $width $height 'no-idat' }
+        if ($case -eq 'plain-no-iend') { Write-FakePng (Join-Path $dest 'cab-dash.png') $width $height 'no-iend' }
         if ($case -eq 'plain-auxiliary-corrupt') {
-            Write-FakePng (Join-Path $dest 'cab-dash.png')
+            Write-FakePng (Join-Path $dest 'cab-dash.png') $width $height
             foreach ($auxiliary in 'cab-driver_mask.png', 'cab-driver_envcube.png', 'mirror_L.png', 'mirror_R.png') {
-                Write-FakePng (Join-Path $dest $auxiliary) 'header-only'
+                Write-FakePng (Join-Path $dest $auxiliary) 1 1 'header-only'
             }
         }
-        if ($case -like '*-envcube') { Write-FakePng (Join-Path $dest 'cab-driver_envcube.png') }
-        if ($case -eq 'plain-mask') { Write-FakePng (Join-Path $dest 'cab-driver_mask.png') }
-        if ($case -eq 'plain-mirror') { Write-FakePng (Join-Path $dest 'mirror_L.png') }
-        if ($case -in 'filter-wrong-camera', 'filter-ordinal') { Write-FakePng (Join-Path $dest 'cab-dash.png') }
-        if ($case -like '*-filter-typo') { $result = 'VISUALQA_RESULT: OK rendered=1' }
+        if ($case -like '*-envcube') { Write-FakePng (Join-Path $dest 'cab-driver_envcube.png') 1 1 }
+        if ($case -eq 'plain-mask') { Write-FakePng (Join-Path $dest 'cab-driver_mask.png') 1 1 }
+        if ($case -eq 'plain-mirror') { Write-FakePng (Join-Path $dest 'mirror_L.png') 1 1 }
+        if ($case -in 'filter-wrong-camera', 'filter-ordinal') { Write-FakePng (Join-Path $dest 'cab-dash.png') $width $height }
+        if ($case -like '*-filter-typo' -or $case -in 'plain-clear-wrong-size', 'plain-overcast-wrong-size') {
+            $result = 'VISUALQA_RESULT: OK rendered=1'
+        }
     }
     if ($case -eq 'no-count') { $result = 'VISUALQA_RESULT: OK' }
     if ($case -eq 'zero-count') { $result = 'VISUALQA_RESULT: OK rendered=0' }
@@ -134,20 +157,26 @@ function Invoke-UnityBatch {
         @{ Name = 'mono-filter-typo'; Code = 1; Count = '1/1'; Cameras = 'cab-driver,cab-dahs'; Missing = 'cab-dahs' }
         @{ Name = 'matrix-filter-complete'; Code = 0; Count = '9/9'; Cameras = 'CAB_DRIVER' }
         @{ Name = 'matrix-wrong-camera'; Code = 1; Count = '9/9'; Cameras = 'CAB_DRIVER'; Missing = 'CAB_DRIVER'; MissingDir = '2560x1080-night' }
+        @{ Name = 'plain-overcast-complete'; Code = 0; Count = '2/2'; Lighting = 'overcast'; Cameras = 'cab-driver' }
+        @{ Name = 'plain-clear-wrong-size'; Code = 1; Count = '1/1'; Lighting = 'clear'; Cameras = 'cab-driver'; Invalid = 'cab-driver.png'; SizeError = 'expected 1920x1080, got 1280x720' }
+        @{ Name = 'plain-overcast-wrong-size'; Code = 1; Count = '1/1'; Lighting = 'overcast'; Cameras = 'cab-driver'; Invalid = 'cab-driver.png'; SizeError = 'expected 1920x1080, got 1280x720' }
+        @{ Name = 'd3d-wrong-width-complete'; Code = 1; Count = '2/2'; Invalid = 'cab-driver.png'; SizeError = 'expected 1920x1080, got 1280x1080' }
+        @{ Name = 'mono-wrong-height-complete'; Code = 1; Count = '2/2'; Invalid = 'cab-driver.png'; SizeError = 'expected 1920x1080, got 1920x720' }
+        @{ Name = 'matrix-wrong-size'; Code = 1; Count = '9/9'; Invalid = '2560x1080-overcast/cab-driver.png'; SizeError = 'expected 2560x1080, got 1920x1080' }
     )
     $failures = foreach ($case in $cases) {
         $dest = Join-Path $fixture $case.Name
         if ($case.Name -like '*-stale') {
             New-Item -ItemType Directory -Path $dest | Out-Null
             $stale = Join-Path $dest 'cab-dash.png'
-            Write-FakePng $stale
+            Write-FakePng $stale 1920 1080
             (Get-Item -LiteralPath $stale).LastWriteTimeUtc = [datetime]::UtcNow.AddDays(-1)
         }
         $env:KAMION_QA_NAV_MATRIX = if ($case.Name -like 'matrix-*') { '1' } else { $null }
         $options = @()
         if ($case.Cameras) { $options += @('-Cameras', $case.Cameras) }
         if ($case.Lighting) { $options += @('-Lighting', $case.Lighting) }
-        $output = & pwsh -NoProfile -File "$scripts/visual-qa.ps1" -Scene DrivingLab -Tier High -Pc -OutputDir $dest @options 2>&1
+        $output = & pwsh -NoProfile -File "$scripts/visual-qa.ps1" -Scene DrivingLab -Tier High -Pc -Width 1920 -Height 1080 -OutputDir $dest @options 2>&1
         $code = $LASTEXITCODE
         $message = $output -join "`n"
         $summary = ($output | Where-Object { "$_" -match 'fresh main PNGs|invalid rendered count|invalid PNG|missing requested camera|accepted|visual-qa FAILED|\.png\s+\d+ KB' }) -join ' | '
@@ -159,6 +188,7 @@ function Invoke-UnityBatch {
         if ($code -ne $case.Code -or ($count -and $message -notlike "*$count fresh main PNGs*") -or
             ($case.Message -and $message -notlike "*$($case.Message)*") -or
             ($invalid -and -not $message.Contains("invalid PNG '${invalid}'")) -or
+            ($case.SizeError -and -not $message.Contains("invalid PNG '${invalid}': $($case.SizeError)")) -or
             ($case.Missing -and -not $message.Contains("missing requested camera IDs in '${missingDir}': '$($case.Missing)'")) -or
             ($case.Code -ne 0 -and $message -match 'frames; accepted')) {
             $case.Name
