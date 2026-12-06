@@ -97,7 +97,7 @@ spinane przez punkty wejścia).
    jego początek oraz koniec względem czasu pracy procesu. Dla syntetycznej sondy odbioru B-546 użyto 2 s (`WORKING_VALUE`).
    W pełnej bramce lider może wskazać sceny ładowane na trasie, powtarzając `--expect-ready-scene World_<id>_High_Tile`
    (B-479). Każda wskazana scena wymaga wpisu `[STREAM] ready` z odległością pojazdu większą od 0 m w wybranej sesji.
-   Braki są wypisywane z nazwami scen w raporcie tekstowym i tablicy JSON `gate_failures`. Filtr zamknięć szwów
+   Braki są wypisywane z nazwami scen w raporcie tekstowym i tablicy JSON `gate_failures`. Filtr zamknięć szwów i odrzuceń
    `--required-scene` jest odrębnym kryterium.
    Próbki opcjonalnego `private_mb` służą do diagnostyki. `--gate` ocenia log i dostarczoną telemetrię w trybie częściowym.
    Bez obu przełączników skrypt wypisuje ocenę diagnostyczną i po odczycie wejść kończy kodem 0.
@@ -346,5 +346,12 @@ szczyt 1964–2074 MB; górne wartości z `artifacts/d3d-ab`). Zapas: Low 850 �
 JSON zachowuje licznik `log.closed_seams` i dodaje `log.closed_seam_details` z polami `scene`, `kind` i `reason`.
 Przy `--gate` domyślnie blokuje zaobserwowaną awarię pakietu. Brak sceny w buildzie na granicy zakresu jest dopuszczalny.
 Powtarzalne `--required-scene World_<id>_High_Tile` ogranicza ocenę zamknięć do wskazanych scen trasy.
-Zamknięcie wymaganej sceny blokuje odbiór w obu przypadkach. Lista służy wyłącznie do oceny komunikatów
-o zamknięciu, a gotowość oceniają osobne wpisy `[STREAM] ready`.
+Zamknięcie wymaganej sceny blokuje odbiór w obu przypadkach. Gotowość oceniają osobne wpisy `[STREAM] ready`.
+
+## Odbiór odrzuconych scen w logu playera (B-562)
+
+Wpis `[STREAM] <scena> has no WorldRegionRoot: unloading` w wybranej sesji trafia do raportu tekstowego
+i tablicy JSON `log.rejected_scenes` z polami `scene`, `reason` i `line` (numer w pełnym logu, od 1).
+W obu bramkach takie odrzucenie blokuje odbiór również po wcześniejszym `ready` tej sceny.
+Powtarzalne `--required-scene` ogranicza blokujące odrzucenia do wskazanych scen, a raport nadal pokazuje wszystkie
+odrzucenia wybranej sesji. Bez filtra każde odrzucenie blokuje odbiór.
