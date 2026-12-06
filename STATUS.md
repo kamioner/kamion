@@ -3549,3 +3549,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI odtworzyło B-545 (pass fizyki i powtarzalność mimo NaN lub braku osi) oraz B-546 (pełna bramka streamingu zalicza lukę 12 s w śladzie pamięci). Zapisano sondę, dane, deduplikację i cztery archiwalne PNG High.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tests/scripts/test_gate12_telemetry.py`.
+
+- Krok 3. Pytest przez wgpy.cmd: 219/219, w tym obowiązkowe GIS 77/77. Obejrzano cztery kadry High clear/overcast przed i po delcie 2 dla Starosielc, zgodność SHA oryginałów 4/4.
+- Następny krok: `Get-Content artifacts/codex-backlog-r76-s25/WYNIKI.md` po zapisaniu raportu i skopiowaniu dowodów do katalogu centralnego.
