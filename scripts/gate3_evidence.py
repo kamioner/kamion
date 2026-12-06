@@ -248,20 +248,32 @@ def draw_histogram(h: np.ndarray, path: Path):
 
 
 def check_texel(audit: dict) -> dict:
-    rows, exempt = [], []
+    rows, exempt, coverage_errors = [], [], []
     for m in audit["materials"]:
-        if not m["base_map"] or m["area_m2"] <= 0:
+        if not m["base_map"]:
             continue
-        d = float(m["texel_per_m_mean"])
         if TEXEL_EXEMPT.search(m["name"]):
             exempt.append(m["name"])
             continue
+        if m["area_m2"] <= 0:
+            row = {"name": m["name"], "path": m.get("path", ""), "base_map": m["base_map"],
+                   "reason": "no_measurement_area"}
+            # Gate3Audit exports the shader name but does not export the World PBR UV keywords.
+            if m.get("shader") == "Kamion/World Surface":
+                row["projection"] = "world_planar"
+            elif m.get("shader") == "Kamion/World PBR":
+                row["projection"] = "undetermined"
+            coverage_errors.append(row)
+            continue
+        d = float(m["texel_per_m_mean"])
         rows.append({"name": m["name"], "mean": round(d, 1), "min": round(m["texel_per_m_min"], 1), "max": round(m["texel_per_m_max"], 1),
                      "area_m2": round(m["area_m2"], 1), "status": "PASS" if TEXEL_BAND[0] <= d <= TEXEL_BAND[1] else "FAIL"})
     fails = [r for r in rows if r["status"] == "FAIL"]
-    return {"verdict": "FAIL" if fails else "PASS",
-            "rule": f"area-weighted mean texels per metre of each textured corridor material inside {TEXEL_BAND} (WORKING_VALUE, no texel-density ADR yet; tiling and UV area from the mesh, base map size from the asset)",
-            "materials_measured": len(rows), "fail": len(fails), "exempt": exempt, "exempt_rule": TEXEL_EXEMPT.pattern,
+    fail_count = len(fails) + len(coverage_errors)
+    return {"verdict": "FAIL" if fail_count else "PASS",
+            "rule": f"each non-exempt corridor material with a base map requires a measurement area and an area-weighted mean inside {TEXEL_BAND} texels/m (WORKING_VALUE; mesh UV area, material tiling and base map size)",
+            "materials_measured": len(rows), "fail": fail_count, "range_failures": len(fails),
+            "coverage_errors": coverage_errors, "exempt": exempt, "exempt_rule": TEXEL_EXEMPT.pattern,
             "failing": sorted(fails, key=lambda r: r["mean"])[:25],
             "all": sorted(rows, key=lambda r: -r["area_m2"])[:40],
             "untextured_materials": len([m for m in audit["materials"] if not m["base_map"]])}
@@ -779,7 +791,14 @@ def write_md(res: dict, out: Path):
             for r in c["failing"][:12]:
                 L.append(f"- FAIL {r['name']}: mean {r['mean_srgb']}, p1 {r['p1']}, p99 {r['p99']}, {r['outside_frac']:.1%} outside")
         elif k == "texel_density":
-            L += [f"{c['materials_measured']} textured materials measured ({c['untextured_materials']} flat-colour, {len(c['exempt'])} exempt impostors), {c['fail']} outside the band.", ""]
+            L += [f"{c['materials_measured']} textured materials measured, {c['untextured_materials']} without a base map, "
+                  f"{len(c['exempt'])} exempt, {c['range_failures']} outside the band, "
+                  f"{len(c['coverage_errors'])} without measurement area.", ""]
+            for r in c["coverage_errors"]:
+                projection = f" (projection: `{r['projection']}`)" if "projection" in r else ""
+                L.append(f"- FAIL {r['name']}: {r['reason']} for material `{r['path'] or '(no asset path)'}` "
+                         f"with base map `{r['base_map']}`{projection}")
+            L.extend(f"- EXEMPT {name} (`{c['exempt_rule']}`)" for name in c["exempt"])
             for r in c["failing"][:12]:
                 L.append(f"- FAIL {r['name']}: {r['mean']} texel/m (min {r['min']}, max {r['max']}, {r['area_m2']} m2)")
             L += ["", "Largest by area:"] + [f"- {r['name']}: {r['mean']} texel/m, {r['area_m2']} m2" for r in c["all"][:8]]

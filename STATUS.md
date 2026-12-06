@@ -3878,3 +3878,11 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zaliczone 615 testów (106 analizatora, 77 GIS, 114 perf, 318 audio). W 10 porównaniach CLI kontrola pozostała PASS 326/326, a zwolnienie 120–129 s zmieniło PASS na FAIL 316/326 przy kodzie 0. Obejrzano PNG porównania i archiwalne High clear/overcast. Skopiowano i zweryfikowano SHA-256 dla 114 plików dowodowych. Świeży odbiór #12 pozostaje `UNVERIFIED`, 0 kafli do odświeżenia.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b598-s25/WYNIKI.md'` i kontrola telemetrii z DrivingLab według raportu.
+
+## codex-b600-s25
+- Krok 1. Brak wdrożenia B-600 w kodzie, historii i raportach. Sonda rundy 104 odtworzyła `PASS/0`, `FAIL/1`, `PASS/0` dla 512, 50 i braku pomiaru. Dowody w `artifacts/codex-b600-s25/przed/`.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gate3`
+- Krok 2. Kontrola uwzględnia brak powierzchni jako `no_measurement_area`, z osobnymi licznikami pokrycia i zakresu. JSON i Markdown pokazują materiał i mapę. Testy: Gate 3 168 zaliczonych, 6 pominiętych; GIS 77/77.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b600-s25/porownaj.py`
+- Krok 3. Siedem par prób CLI i plansze przed/po sprawdzone. Odbiór offline zaliczony, świeży eksport i kadry #12 `UNVERIFIED`. Raport `artifacts/codex-b600-s25/WYNIKI.md` oraz dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 6afe25dcf..2b85c1d28 -- scripts/gate3_evidence.py tests/gate3/test_texel_density.py`, potem odbiór Unity opisany w WYNIKI.md.
