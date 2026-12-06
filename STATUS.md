@@ -3696,3 +3696,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b569-s25
 - Krok 1. Przeczytano zasady, standard grafiki, ADR 0312, HANDOVER i raporty. B-569 otwarte: B-565 porównuje skrajne wartości czasu i nie sprawdza kolejności próbek.
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b569-s25/proba.py przed` po przygotowaniu sondy.
+- Krok 2. Próba bazowa CLI. Cztery wadliwe wywołania dały kod 0 i łącznie 5 PNG, w tym 2 w mieszanej partii. Cztery kontrole dały kod 0 i po 1 PNG.
+- Następny krok `git diff -- tools/telemetry/plot_input_feel.py tests/scripts/test_plot_input_feel.py docs/adr/0312-sterowanie-pc-limit-boczny-onset-klawisza-lusterko-za-naczepa.md` po wdrożeniu walidacji.
