@@ -3843,3 +3843,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Skrypt wymaga skończonych wartości we wszystkich kolumnach wykresu i podaje pierwszą wadliwą linię. Dodano regresje dla wadliwego przypadku po poprawnym i doprecyzowano ADR 0312.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_plot_input_feel.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b595-s25 — odbiór offline PASS
+
+- Sonda NaN: kod 2, linia 102, zero PNG. Poprawny PNG identyczny bajtowo. Zaliczone 97 testów plottera i GIS, 114 perf, 318 audio (jedno ostrzeżenie Welcha), 43/43 świeże ślady runnera .NET. Obejrzano wykresy i archiwum High w obu pogodach. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b595-s25/WYNIKI.md'`; użyć sekcji odbioru z nową parą `keylc80`.
