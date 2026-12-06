@@ -132,3 +132,10 @@ Pole przyjmuje 64 znaki szesnastkowe i jest porównywane bez rozróżniania wiel
 Rozbieżność wskazuje skróty i odpowiadające im przebiegi. Rozbieżność i wadliwa wartość
 dają kod 2, zachowując tabelę i liczniki. Gdy pole lub plik jest nieobecny, zgodność EXE ma
 status `UNVERIFIED`. Przy kompletnym pokryciu i zgodnych znanych metadanych kod pozostaje 0.
+
+Od B-544 wywołujący może podać plan powtórzeń, np.
+`scripts/d3d-summary.py <katalog A/B> --expect 60=2 --expect 1000=2`.
+Każda opcja określa minimalną liczbę ważnych pomiarów na każde API dla podanego celu
+`display.targetFrameRate`. Podsumowanie pokazuje licznik wykonanych i oczekiwanych prób dla obu API,
+także gdy żaden raport dla zadeklarowanego celu nie dotarł. Niedobór daje kod 2.
+Dla dodatkowego znanego trybu wystarczy po jednej ważnej próbie na API.

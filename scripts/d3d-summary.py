@@ -91,22 +91,37 @@ def report_hash_agreement(field, label, groups, counts):
         return "ZGODNE"
 
 
-def format_coverage(counts):
-    return ", ".join(f"{api}={counts.get(api, 0)}" for api in REQUIRED_APIS)
+def format_coverage(counts, expected=None):
+    suffix = f"/{expected}" if expected is not None else ""
+    return ", ".join(f"{api}={counts.get(api, 0)}{suffix}" for api in REQUIRED_APIS)
 
 
-def report_mode_coverage(mode_counts):
+def report_mode_coverage(mode_counts, plan):
     unknown = mode_counts.get(None)
     incomplete = False
-    for fps in sorted(fps for fps in mode_counts if fps is not None):
-        counts = mode_counts[fps]
-        missing = [api for api in REQUIRED_APIS if api not in counts]
+    for fps in sorted((mode_counts.keys() | plan.keys()) - {None}):
+        counts = mode_counts.get(fps, {})
+        expected = plan.get(fps)
+        minimum = expected if expected is not None else 1
+        missing = [api for api in REQUIRED_APIS if counts.get(api, 0) < minimum]
         status = "brak " + ", ".join(missing) if missing else "komplet"
-        print(f"Pokrycie trybu {fps} FPS: {format_coverage(counts)}. {status}.")
+        print(f"Pokrycie trybu {fps} FPS: {format_coverage(counts, expected)}. {status}.")
         incomplete = incomplete or bool(missing)
     if unknown:
         print(f"Zgodność trybu A/B: UNVERIFIED. Bez potwierdzonego celu FPS: {format_coverage(unknown)}.")
     return incomplete
+
+
+def parse_expected_mode(value):
+    try:
+        fps, repetitions = map(int, value.split("="))
+        if (fps != -1 and fps <= 0) or repetitions <= 0:
+            raise ValueError
+    except ValueError:
+        raise argparse.ArgumentTypeError(
+            "podaj FPS=POWTÓRZENIA, z celem -1 lub dodatnim FPS oraz dodatnią liczbą powtórzeń"
+        ) from None
+    return fps, repetitions
 
 
 def main():
@@ -118,7 +133,14 @@ def main():
     )
     parser.add_argument("root", nargs="?", type=Path, default=DEFAULT_ROOT,
                         help="katalog zestawu A/B zawierający podkatalogi przebiegów")
-    root = parser.parse_args().root
+    parser.add_argument("--expect", action="append", type=parse_expected_mode, default=[],
+                        metavar="FPS=POWTÓRZENIA",
+                        help="minimalna liczba pomiarów na każde API dla celu FPS, opcję można powtarzać")
+    args = parser.parse_args()
+    plan = dict(args.expect)
+    if len(plan) != len(args.expect):
+        parser.error("--expect można podać tylko raz dla danego celu FPS")
+    root = args.root
 
     counts = dict.fromkeys(REQUIRED_APIS, 0)
     mode_counts = {}
@@ -186,7 +208,7 @@ def main():
     if report_errors:
         print(f"Ostrzeżenie: liczba błędnych raportów pc-report.json pominiętych w pokryciu A/B: {report_errors}.")
     print("Pokrycie A/B: " + format_coverage(counts))
-    incomplete_modes = report_mode_coverage(mode_counts)
+    incomplete_modes = report_mode_coverage(mode_counts, plan)
     missing = [api for api, count in counts.items() if count == 0]
     mixed = len(build_labels) > 1
     if mixed:
