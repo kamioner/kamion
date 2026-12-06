@@ -3759,3 +3759,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, potem GIS, perf i sonda po.
 - Krok 5. PASS offline. Audio 311/311 z ostrzeżeniem Welcha, GIS 77/77, perf 111/111. Sonda zachowała 52 wiersze i 4 pliki dla kontroli oraz dolnej granicy. Nawroty 100, 399 i 402 ms przechodzą z kodu 0 na 1 i publikują 0 plików. SHA-256 zgodny dla pięciu par wejść i ośmiu produktów z udanych prób.
 - Następny krok `Get-Content artifacts/codex-b581-s25/WYNIKI.md` po obejrzeniu PNG i sporządzeniu raportu, potem kopia do centralnych artifacts i kontrola SHA-256.
+- Krok 6. Obejrzano PNG obwiedni 100 i 401 ms oraz planszę archiwalną DrivingLab High clear/overcast z odbioru ADR 0355. Raport i dowody skopiowano centralnie. SHA-256 zgodny dla 77/77 plików. Świeże kadry i synchronizacja playera #12 UNVERIFIED. Kafle 0.
+- Następny krok lidera po publikacji #12 `git merge --no-ff codex-b581-s25`, potem pomiar playera i kontrola Unity według `artifacts/codex-b581-s25/WYNIKI.md`.
