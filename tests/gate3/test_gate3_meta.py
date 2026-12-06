@@ -190,7 +190,7 @@ def test_evidence_cli_reports_apk_identity(tmp_path, case):
     for lighting in ("clear", "overcast"):
         render = tmp_path / "renders" / f"High-{lighting}"
         render.mkdir(parents=True)
-        Image.new("RGB", (4, 4), "gray").save(render / "route-a.png")
+        Image.new("RGB", (4, 4), "gray" if lighting == "clear" else "silver").save(render / "route-a.png")
 
     paths = ["A/gate3-result.json", "B/gate3-result.json"]
     expected = [(first, [paths[0]]), (second, [paths[1]])]

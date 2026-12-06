@@ -31,7 +31,7 @@ def test_albedo_with_complete_editor_renders(tmp_path, valid_audit, case, code, 
     for light in ("clear", "overcast"):
         render = tmp_path / "renders" / f"High-{light}" / "eye.png"
         render.parent.mkdir(parents=True)
-        Image.new("RGB", (4, 4), "gray").save(render)
+        Image.new("RGB", (4, 4), "gray" if light == "clear" else "silver").save(render)
 
     audit = json.loads(valid_audit.read_text(encoding="utf-8"))
     textured = dict(audit["materials"][0], name="qa_albedo", base_map=BASE_MAP, base_color_srgb=[255] * 3,

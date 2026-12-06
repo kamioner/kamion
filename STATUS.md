@@ -3569,3 +3569,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Kontrola identycznych pikseli RGB z uwzględnieniem wymiarów działa dla clear/overcast w obrębie kamery i tieru. Obie ścieżki trafiają do JSON i Markdown. Regresje CLI: 25/25, w tym ponowny zapis PNG, brak, nieczytelny plik i jedna pogoda.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gate3`, potem osobne przebiegi GIS, perf i audio.
+
+- Krok 3. Pierwszy pełny przebieg Gate 3 wykazał 15 niepowodzeń w testach albedo, tożsamości APK i budżetu tekstur. Te przypadki używały identycznych pikseli po obu stronach. Dostosowano dane wejściowe w trzech modułach bez zmiany asercji.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gate3`.
