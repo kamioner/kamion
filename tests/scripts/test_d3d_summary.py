@@ -78,6 +78,56 @@ def test_explicit_repetition_plan(tmp_path, monkeypatch, capsys, scenario, expec
         assert "| Direct3D12-60-r2 | - | BŁĄD:" in output
 
 
+@pytest.mark.parametrize(("p99", "diagnostic"), [
+    (None, "(brak pola)"),
+    (None, "null"),
+    (-1, "-1"),
+    (0, "0"),
+    ("26.08", '"26.08"'),
+    (True, "true"),
+    (float("inf"), "Infinity"),
+    (float("nan"), "NaN"),
+])
+def test_plan_excludes_invalid_p99_but_keeps_report_visible(tmp_path, monkeypatch, capsys, p99, diagnostic):
+    write_report(tmp_path, "d3d11", "Direct3D11", 17)
+    write_report(tmp_path, "d3d12", "Direct3D12", p99, "FAIL", frames=4983)
+    path = tmp_path / "d3d12" / "pc-report.json"
+    if diagnostic == "(brak pola)":
+        report = json.loads(path.read_text(encoding="utf-8"))
+        del report["metrics"]["frame_ms"]["p99"]
+        path.write_text(json.dumps(report), encoding="utf-8")
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == 2
+    assert "| d3d12 | Direct3D12 | FAIL | 4983 |" in output
+    assert f"{path} pominięto w pokryciu A/B" in output
+    assert f"metrics.frame_ms.p99 = {diagnostic}." in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=0/1. brak Direct3D12." in output
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+
+    assert code == 0
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1, Direct3D12=1. komplet." in output
+    assert "metrics.frame_ms.p99" not in output
+
+
+@pytest.mark.parametrize("verdict", ["FAIL", "INCOMPLETE", "NO_BUDGET"])
+def test_plan_counts_valid_p99_for_nonpassing_verdicts(tmp_path, monkeypatch, capsys, verdict):
+    write_report(tmp_path, "d3d11", "Direct3D11", 17)
+    write_report(tmp_path, "d3d12", "Direct3D12", 26.08, verdict, frames=4983)
+    write_report(tmp_path, "invalid-p99", "Direct3D12", None)
+    write_report(tmp_path, "invalid-verdict", "Direct3D12", None, "INVALID")
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == 0
+    assert f"| d3d12 | Direct3D12 | {verdict} | 4983 | - | - | 26.08 |" in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    assert "invalid-p99" in output.split("Ostrzeżenie:")[1]
+    assert "invalid-verdict" not in output.split("Ostrzeżenie:")[1]
+
+
 @pytest.mark.parametrize(("scenario", "coverage", "expected_code"), [
     ("replacement", "Direct3D11=2/2, Direct3D12=1/2", 2),
     ("extra", "Direct3D11=2/2, Direct3D12=2/2", 0),

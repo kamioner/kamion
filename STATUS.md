@@ -3793,3 +3793,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### 2026-12-06 — codex-b586-s25, odbiór offline PASS
 - Pełny przebieg: 124/124 (47 testów CLI i 77 w czterech modułach budżetowych). Porównano PNG i logi obu trybów. Unity #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b586-s25/WYNIKI.md'`; wykonać sekcję „Kontrola lidera po publikacji #12”.
+
+## codex-b588-s25 — odtworzenie luki
+
+- Raport rundy 98, ADR 0291/0266/0010, HANDOVER i kod potwierdzają otwarte B-588. Na kopii High/60 kontrola (26,08 ms) i obie mutacje (`null`, −1) dają kod 0 i pokrycie 1/1 + 1/1. Logi w `artifacts/codex-b588-s25/przed-*.txt`.
+- Następny krok: po dodaniu walidacji uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+## codex-b588-s25 — walidacja p99
+
+- `--expect` wyklucza z pokrycia D3D raporty z brakującym lub wadliwym p99. Wiersz pozostaje w tabeli, ostrzeżenie wskazuje plik oraz wartość. ADR 0291 opisuje regułę. Testy skryptu: 78 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b588-s25 — odbiór offline zakończony
+
+- 155 testów zaliczonych (78 D3D + 77 GIS). Kontrola High/60: 1/1 + 1/1, kod 0. `null` i −1: 1/1 + 0/1, kod 2. Obejrzano kadry archiwalne i planszę pomiarów. Kafle do odświeżenia: 0. Raport i dowody skopiowane do centralnych artefaktów.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b588-s25/WYNIKI.md' -Encoding utf8`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1`.
