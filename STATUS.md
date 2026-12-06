@@ -3886,3 +3886,13 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b600-s25/porownaj.py`
 - Krok 3. Siedem par prób CLI i plansze przed/po sprawdzone. Odbiór offline zaliczony, świeży eksport i kadry #12 `UNVERIFIED`. Raport `artifacts/codex-b600-s25/WYNIKI.md` oraz dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 6afe25dcf..2b85c1d28 -- scripts/gate3_evidence.py tests/gate3/test_texel_density.py`, potem odbiór Unity opisany w WYNIKI.md.
+
+## codex-b602-s25
+- Krok 1. Przeczytano zasady, raport rundy 105 i ADR 0240/0260/0137/0142. HANDOVER, raporty i kod potwierdzają otwarte B-602. Własna próba przed zmianą odtworzyła 0 i raport dla `--check --texel=nan` oraz `--texel=inf`.
+- Następny krok po wdrożeniu walidacji: `pwsh -NoProfile -File artifacts/codex-b602-s25/proba.ps1 -Faza po`.
+- Krok 2. Dodano walidację zakresów przed odczytem wejścia i testy regresji dla obu trybów, zapisu `-inf` ze spacją oraz zerowego biasu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Testy: 112/112. Na 28 parach wywołań potwierdzono 22 odrzucenia przed pomiarem, identyczne raporty poprawnych prób oraz `no_measurement` dla pustej selekcji. Obejrzano planszę porównawczą i archiwum obu pogód, zweryfikowano SHA-256 źródeł PNG.
+- Następny krok: `Get-Content artifacts/codex-b602-s25/WYNIKI.md` po zapisaniu raportu i skopiowaniu dowodów do katalogu centralnego.
+- Krok 4. Opublikowano WYNIKI.md i dowody w `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b602-s25/`. Zweryfikowano SHA-256 wszystkich 155 skopiowanych plików. Kafle do odświeżenia: 0. Świeży visual QA pozostaje do odbioru lidera.
+- Następny krok lidera po publikacji #12: `git diff 5a44938e6..codex-b602-s25` i kontrola High clear/overcast z komendą z WYNIKI.md.

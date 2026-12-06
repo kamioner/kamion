@@ -83,6 +83,44 @@ def test_resolved_median_includes_azimuth_with_empty_erosion():
     assert measure(triangles, 0.078, 1.0)["resolved"] == pytest.approx(np.median(fractions))
 
 
+def test_zero_normal_bias_preserves_silhouette():
+    triangles = np.array([[[0.0, 0.0, 0.0], [0.5, 0.0, 0.0], [0.0, 0.0, 0.5]]])
+
+    assert measure(triangles, 0.078, 0.0)["survive_bias"] == 1.0
+
+
+@pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
+@pytest.mark.parametrize(
+    "flags, option, bounds",
+    [
+        (["--texel=nan"], "--texel", "> 0"),
+        (["--texel=inf"], "--texel", "> 0"),
+        (["--texel=-inf"], "--texel", "> 0"),
+        (["--texel=-1"], "--texel", "> 0"),
+        (["--texel=0"], "--texel", "> 0"),
+        (["--normal-bias=nan"], "--normal-bias", ">= 0"),
+        (["--normal-bias=inf"], "--normal-bias", ">= 0"),
+        (["--normal-bias=-inf"], "--normal-bias", ">= 0"),
+        (["--normal-bias=-1"], "--normal-bias", ">= 0"),
+        (["--texel", "-inf"], "--texel", "> 0"),
+        (["--normal-bias", "-inf"], "--normal-bias", ">= 0"),
+    ],
+)
+def test_bad_shadow_parameters_fail_before_reading_glb(tmp_path, monkeypatch, capsys, check, flags, option, bounds):
+    report = tmp_path / "not_created" / "audit.json"
+    args = ["audit", "--glb", str(tmp_path / "missing.glb"), "--out", str(report), *flags]
+    monkeypatch.setattr(sys, "argv", args + (["--check"] if check else []))
+
+    with pytest.raises(SystemExit) as exc:
+        thin_shadow_audit.main()
+
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert f"{option}: expected a finite number {bounds}" in output.err
+    assert output.out == ""
+    assert not report.parent.exists()
+
+
 def test_check_empty_glb_without_nodes(tmp_path, monkeypatch, capsys):
     source = tmp_path / "empty.glb"
     payload = b'{"asset":{"version":"2.0"}} '

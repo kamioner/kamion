@@ -142,6 +142,22 @@ def measure(tris, texel_m, normal_bias):
     return {k: float(np.median(v)) if v else 0.0 for k, v in out.items()}
 
 
+def join_negative_float_options(argv):
+    # argparse may mistake a separate value such as -inf or -1e-3 for a flag.
+    args = list(argv)
+    for index, option in enumerate(argv[:-1]):
+        if option == "--":
+            break
+        value = argv[index + 1]
+        if option in ("--texel", "--normal-bias") and value.startswith("-"):
+            try:
+                float(value)
+            except ValueError:
+                continue
+            args[index:index + 2] = [f"{option}={value}", None]
+    return [arg for arg in args if arg is not None]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--glb", default=str(ROOT / "art-source/world/props/street_props.glb"))
@@ -150,7 +166,11 @@ def main():
     ap.add_argument("--normal-bias", type=float, default=1.0, help="tier shadowNormalBias [texels]")
     ap.add_argument("--only", default="")
     ap.add_argument("--check", action="store_true", help="exit 1 on disagreements or 2 if no prototypes were measured")
-    a = ap.parse_args()
+    a = ap.parse_args(join_negative_float_options(sys.argv[1:]))
+    if not math.isfinite(a.texel) or a.texel <= 0:
+        ap.error("--texel: expected a finite number > 0")
+    if not math.isfinite(a.normal_bias) or a.normal_bias < 0:
+        ap.error("--normal-bias: expected a finite number >= 0")
     js, bin0 = load_glb(a.glb)
     rows = []
     excluded = 0
