@@ -104,13 +104,16 @@ def sample(z: np.ndarray, bbox, x: float, y: float) -> float:
     """Bilinear sample of node grid at EPSG:2180 point."""
     x0, _, _, y1 = bbox
     fx, fy = x - x0, y1 - y
-    i, j = int(np.floor(fx)), int(np.floor(fy))
-    if i < 0 or j < 0 or i + 1 >= z.shape[1] or j + 1 >= z.shape[0]:
+    h, w = z.shape
+    if not (0 <= fx <= w - 1 and 0 <= fy <= h - 1):
         return float("nan")
+    i, j = int(np.floor(fx)), int(np.floor(fy))
     tx, ty = fx - i, fy - j
-    a = z[j, i] * (1 - tx) + z[j, i + 1] * tx
-    b = z[j + 1, i] * (1 - tx) + z[j + 1, i + 1] * tx
-    return float(a * (1 - ty) + b * ty)
+    # Exact grid lines only need their own samples. In particular the south
+    # and east edges are the final row and column of this inclusive grid.
+    xs = ((i, 1 - tx), (i + 1, tx)) if tx else ((i, 1.0),)
+    ys = ((j, 1 - ty), (j + 1, ty)) if ty else ((j, 1.0),)
+    return float(sum(z[row, col] * wx * wy for row, wy in ys for col, wx in xs))
 
 @lru_cache(maxsize=1)
 def _to_geographic():

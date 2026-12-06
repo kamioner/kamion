@@ -2082,6 +2082,72 @@ CULL_RING_M = 0.30          # = consistency.KERB_RING_M: carriageway under the k
 CULL_DZ_M = 0.8             # = consistency.DZ_M: decks / underpasses are further apart
 
 
+def apply_carriageway_priority(buf, net, overrides):
+    """Keep the named ribbon where two authored same-level carriageways overlap."""
+    priorities = [override for override in overrides if override.get("kind") == "carriageway_priority"]
+    if not priorities:
+        return []
+
+    import shapely
+    from .aprons import _Acc, _tris_of
+
+    def polygons(p):
+        return shapely.polygons(p.V[p.T, :2])
+
+    def belongs_to(part, chain):
+        return part.src == chain or part.src.startswith(chain + ":")
+
+    by_edge = {edge: c.id for c in net.chains for edge, _ in c.edges}
+    report = []
+    for override in priorities:
+        keep = by_edge.get(override["keep_edge"])
+        clip = by_edge.get(override["clip_edge"])
+        if keep is None or clip is None or keep == clip:
+            net.overrides_stale.append(override["id"])
+            continue
+        removed = {}
+        for layers, materials in ((("road", "bridge"), CULL_CARRIAGEWAY),
+                                  (("collision",), {"collision_asphalt"})):
+            parts = [p for p in buf.parts if p.layer in layers and p.mat in materials and len(p.T)]
+            footprints = [g for p in parts if belongs_to(p, keep) for g in polygons(p) if g.area > 1e-8]
+            if not footprints:
+                continue
+            footprint = shapely.union_all(footprints)
+            shapely.prepare(footprint)
+            area = 0.0
+            for p in parts:
+                if not belongs_to(p, clip):
+                    continue
+                triangles = polygons(p)
+                hit = np.flatnonzero(shapely.intersects(footprint, triangles))
+                outside = _Acc()
+                drop = np.zeros(len(p.T), dtype=bool)
+                for i in hit:
+                    tri = triangles[i]
+                    if tri.area <= 1e-8:
+                        continue
+                    rest = tri.difference(footprint)
+                    removed_area = tri.area - rest.area
+                    if removed_area <= 1e-8:
+                        continue
+                    area += removed_area
+                    drop[i] = True
+                    for t in _tris_of(rest):
+                        outside.add(p, i, t)
+                p.T = p.T[~drop]
+                if outside.V:
+                    v, uv, uv1, col, faces = outside.arrays()
+                    buf.add(p.layer, p.mat, v, uv, faces, p.footprint, p.src, UV1=uv1, COL=col)
+            removed[layers[0]] = round(area, 3)
+        if any(removed.values()):
+            net.overrides_applied.append({"id": override["id"], "targets": [keep, clip]})
+        else:
+            net.overrides_stale.append(override["id"])
+        report.append({"id": override["id"], "removed_m2": removed})
+    buf.parts[:] = [p for p in buf.parts if len(p.T)]
+    return report
+
+
 def cull_sides_on_carriageway(buf: MeshBuf) -> dict:
     """Kerbs / side strips of one ribbon or junction corner that lie on the carriageway of another (ADR 0076).
 
