@@ -1,6 +1,7 @@
 """GPU and CPU timings after warm-up for Gate 3 run IDs or frametimes.csv paths."""
 
 import csv
+import math
 import sys
 from pathlib import Path
 
@@ -25,19 +26,39 @@ def main(args):
                     problem = "missing" if count == 0 else "duplicate"
                     print(f"{path}: {problem} CSV field {name!r}", file=sys.stderr)
                     return 1
-            indices = [header.index(name) for name in TIMING_FIELDS]
-            rows = [[float(row[index]) for index in indices] for row in reader]
-        if not rows:
+            elapsed_index, frame_index, cpu_index, gpu_index = [
+                header.index(name) for name in TIMING_FIELDS
+            ]
+            window_start = None
+            rows = []
+            next_line = reader.line_num + 1
+            for row in reader:
+                line, next_line = next_line, reader.line_num + 1
+                elapsed = float(row[elapsed_index])
+                if window_start is None:
+                    window_start = elapsed + 25
+                if elapsed >= window_start:
+                    raw_gpu = row[gpu_index]
+                    try:
+                        gpu_ms = float(raw_gpu)
+                    except ValueError:
+                        gpu_ms = math.nan
+                    if not math.isfinite(gpu_ms) or gpu_ms < 0:
+                        print(
+                            f"{path}: line {line}: invalid gpu_ms {raw_gpu!r}"
+                            " (expected a finite non-negative time)",
+                            file=sys.stderr,
+                        )
+                        return 1
+                    rows.append((float(row[frame_index]), float(row[cpu_index]), gpu_ms))
+        if window_start is None:
             print(f"{run} no frame samples")
             continue
-
-        elapsed, frame_ms, cpu_ms, gpu_ms = np.array(rows).T
-        window = elapsed >= elapsed[0] + 25
-        frame_ms, cpu_ms, gpu_ms = frame_ms[window], cpu_ms[window], gpu_ms[window]
-        if not frame_ms.size:
+        if not rows:
             print(f"{run} no frame samples after warm-up")
             continue
 
+        frame_ms, cpu_ms, gpu_ms = np.array(rows).T
         gpu_valid = gpu_ms[gpu_ms > 0]
         gpu = f"gpu {gpu_valid.size}/{gpu_ms.size} samples"
         if gpu_valid.size:
