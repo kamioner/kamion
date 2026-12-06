@@ -3630,3 +3630,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg -n '^def |^class ' scripts/package-windows.py scripts/stream-report.py scripts/gate12_telemetry.py` i porównanie kandydatów z archiwum.
 - Krok 2. Przeszukano 903 raporty centralne, w tym 73/73 rund 10–82. Wybrano do sondy brak zarządzanej biblioteki gry. B-501 obejmuje bibliotekę runtime Mono. Dla krańców śladu pamięci ADR 0273 już wymaga ręcznej kontroli w odbiorze B-546.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r83-s25/proba.py`.
+- Krok 3. Sonda B-557: komplet, brak DLL i pusta DLL dały 0 dla postbuildu, kontroli manifestu, suchej próby i ZIP. Usunięcie po postbuildzie dało 1/2/2 w kontroli i obu trybach pakowacza. GIS i dystrybucja 697/697.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r83-s25/wyniki.json` i przygotowanie plansz z raportu oraz archiwalnych kadrów VQA.
