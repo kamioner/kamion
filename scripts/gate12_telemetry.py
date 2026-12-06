@@ -18,6 +18,8 @@ Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKIN
   s080_solo_N repeatability of time 0->60 / 0->80 km/h over the three runs: max deviation from the mean <= 3 % (gate 1)
               Both series require runs 1..3 with passing physics checks and finite, positive times for both metrics.
 Frame metrics (p50/p95/p99, PSS, temperature) are copied from metrics.json; physics cost per step from step_us.
+Driving runs require finite samples in all three velocity columns for the step check.
+Velocity diagnostics identify the first bad sample per axis (1-based, excluding the CSV header).
 
 Usage: uv run --project tools/perf python scripts/gate12_telemetry.py artifacts/gate12/<ts>
 """
@@ -31,6 +33,7 @@ import sys
 import numpy as np
 
 DV_LIMIT = 0.35
+VELOCITY_AXES = ('vel_x', 'vel_y', 'vel_z')
 DRIFT_LIMIT = 0.01
 REPEAT_LIMIT = 0.03
 REPEAT_RUN_COUNT = 3
@@ -73,6 +76,30 @@ def first_time(t, cond):
     return float(t[idx[0]]) if idx.size else None
 
 
+def check_velocity_step(d, out):
+    errors = []
+    for axis in VELOCITY_AXES:
+        if axis not in d:
+            errors.append({'axis': axis, 'reason': 'missing_column'})
+            continue
+        bad = np.flatnonzero(~np.isfinite(d[axis]))
+        if bad.size:
+            index = int(bad[0])
+            errors.append({'axis': axis, 'reason': 'non_finite',
+                           'sample': index + 1, 'value': str(d[axis][index])})
+    limit = f'<= {DV_LIMIT}'
+    if errors:
+        out['velocity_data_errors'] = errors
+        return ('max_dv_step_ms', None, limit, False)
+
+    velocity = np.column_stack([d[axis] for axis in VELOCITY_AXES])
+    with np.errstate(over='ignore'):
+        dv = np.hypot.reduce(np.diff(velocity, axis=0), axis=1)
+    maximum = float(dv.max()) if dv.size else 0.0
+    out['max_dv_step_ms'] = maximum if math.isfinite(maximum) else None
+    return ('max_dv_step_ms', out['max_dv_step_ms'], limit, maximum <= DV_LIMIT)
+
+
 def analyse_run(name, d, target_kmh):
     t = d['t']
     out = {'samples': int(t.size), 'span_s': float(t[-1] - t[0]) if t.size else 0.0}
@@ -80,13 +107,9 @@ def analyse_run(name, d, target_kmh):
     if 'step_us' in d:
         s = d['step_us']
         out['step_us'] = {'p50': pct(s, 50), 'p95': pct(s, 95), 'p99': pct(s, 99), 'max': float(np.nanmax(s))}
-    if all(k in d for k in ('vel_x', 'vel_y', 'vel_z')):
-        v = np.c_[d['vel_x'], d['vel_y'], d['vel_z']]
-        dv = np.linalg.norm(np.diff(v, axis=0), axis=1)
-        out['max_dv_step_ms'] = float(np.nanmax(dv)) if dv.size else 0.0
     checks = []
-    if out.get('max_dv_step_ms') is not None:
-        checks.append(('max_dv_step_ms', out['max_dv_step_ms'], f'<= {DV_LIMIT}', out['max_dv_step_ms'] <= DV_LIMIT))
+    if not name.startswith('park') or all(axis in d for axis in VELOCITY_AXES):
+        checks.append(check_velocity_step(d, out))
     checks.append(('nan_detected', out['nan_detected'], '== 0', out['nan_detected'] == 0))
     if name.startswith('park'):
         m = t >= t[0] + 5
@@ -190,14 +213,8 @@ def analyse_straight(name, d):
     if 'step_us' in d:
         su = d['step_us']
         out['step_us'] = {'p50': pct(su, 50), 'p95': pct(su, 95), 'p99': pct(su, 99), 'max': float(np.nanmax(su))}
-    if all(k in d for k in ('vel_x', 'vel_y', 'vel_z')):
-        v3 = np.c_[d['vel_x'], d['vel_y'], d['vel_z']]
-        dv = np.linalg.norm(np.diff(v3, axis=0), axis=1)
-        out['max_dv_step_ms'] = float(np.nanmax(dv)) if dv.size else 0.0
     lim = STRAIGHT_LIMITS[preset]
-    checks = []
-    if out.get('max_dv_step_ms') is not None:
-        checks.append(('max_dv_step_ms', out['max_dv_step_ms'], f'<= {DV_LIMIT}', out['max_dv_step_ms'] <= DV_LIMIT))
+    checks = [check_velocity_step(d, out)]
     checks.append(('nan_detected', out['nan_detected'], '== 0', out['nan_detected'] == 0))
     dt = float(np.median(np.diff(t))) if n > 1 else 0.01
     v = np.abs(d['v_fwd']) if 'v_fwd' in d else d['speed_kmh'] / 3.6
@@ -364,6 +381,11 @@ def main(root):
                                                            'stop_lat_dev_m', 'max_dv_step_ms', 'fifth_wheel_err_mm_max') if isinstance(ph.get(k), (int, float)))
             if ph.get('error'):
                 note = f"{ph['error']} ({r['telemetry_csv']})"
+            for error in ph.get('velocity_data_errors', []):
+                axis = error['axis']
+                detail = (f"sample {error['sample']}: {error['value']} (non-finite)"
+                          if error['reason'] == 'non_finite' else 'missing column')
+                note = ', '.join(filter(None, (note, f'{axis}: {detail}')))
             status = 'PASS' if ph.get('pass') else 'FAIL' if ph else 'no telemetry'
             if fails:
                 status += ' ' + ','.join(fails)

@@ -3553,3 +3553,11 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 3. PC 303/303, wymagane GIS 77/77, perf 111/111, audio 286/286. Pięć prób A/B na tych samych wejściach potwierdziło korektę werdyktu dla 4666/5666 i 1/5666. Obejrzano PNG raportów i cztery archiwalne kadry High clear/overcast.
 - WYNIKI.md i dowody skopiowano do centralnego artifacts/codex-b543-s25 i sprawdzono SHA-256. Build, import i Unity pominięto, świeże pomiary #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 i przejęciu gałęzi: `pwsh scripts/pc-metrics.ps1 -Exe $exe -Scene knyszyn-w -Tier High -Fps 60 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 90 -Class zalecany`.
+
+## codex-b545-s25
+- Krok 1. Audyt ADR 0195, HANDOVER i raportów potwierdził otwartą lukę B-545. Oba analizatory używają `np.nanmax` dla `abs(dv)` i pomijają kontrolę przy braku osi. Runda 76 mierzy 0,0600 m/s oraz PASS 3/3 po podstawieniu NaN zamiast skoku 1,0001 m/s.
+- Następny krok po wdrożeniu wspólnej walidacji osi: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_gate12_telemetry.py`.
+- Krok 2. Straight080 i okrąg sprawdzają trzy skończone osie przed obliczeniem `abs(dv)`. JSON i Markdown pokazują brak kolumny albo pierwszą wadliwą próbkę danej osi. Regresje obejmują stały ślad, skok, NaN, oba znaki Inf i stare CSV. Pytest: 128/128, w tym 77/77 GIS.
+- Następny krok dla dowodu przed/po: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b545-s25/porownaj.py`.
+- Krok 3. Porównano 6 wariantów CSV na prostym odcinku i 6 na okręgu przed i po. Obejrzano 2 PNG telemetrii oraz 2 plansze archiwalne DrivingLab High clear/overcast. Testy końcowe: 128/128. WYNIKI.md i dowody skopiowane do artifacts/codex-b545-s25 w repo głównym. Świeży odbiór Unity i playera #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 444162e71..codex-b545-s25 -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py` i odbiór integracyjny według WYNIKI.md.
