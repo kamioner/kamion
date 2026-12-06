@@ -3867,3 +3867,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r104-s25
 - Krok 1. Przeczytano reguły i raport rundy 103. Punkt wyjścia to 2aaf40626. Zakres obejmuje propozycje offline oraz dowody.
 - Następny krok: `rg --files tools scripts tests` i porównanie kandydatów z WYNIKI.md wcześniejszych rund.
+
+- Krok 2. Odtworzono luki w Gate 3 i pomiarze farby. Przeszukano 94/94 wcześniejszych rund. Sonda, wyniki i obejrzane PNG są w artifacts/codex-backlog-r104-s25.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3 tests/scripts/test_paint_contrast.py`.
