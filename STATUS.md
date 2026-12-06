@@ -3692,3 +3692,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `Get-Content artifacts/codex-b566-s25/pytest.log, artifacts/codex-b566-s25/audio.log, artifacts/codex-b566-s25/perf.log` po zakończeniu testów, następnie skopiowanie dowodów i raportu do centralnych artifacts.
 - Krok 4. Montaż/GIS 109/109, perf 111/111, audio 288/288 z jednym ostrzeżeniem Welcha. WYNIKI.md i dowody skopiowane centralnie, zgodność SHA-256 83/83. Kafle 0, świeże kadry i montaże #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b566-s25` i odbiór High clear/overcast według WYNIKI.md.
+
+## codex-b571-s25
+- Krok 1. Reguły, ADR 0142, HANDOVER i raporty potwierdzają otwarte B-571. B-388 jest już w kodzie. Skaner odczytuje zegar WAV, lecz przekazuje próbki bez przeliczenia do analizy 48 kHz.
+- Następny krok · `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','artifacts/codex-b571-s25/proba.py','przed')`
