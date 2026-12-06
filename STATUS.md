@@ -3718,3 +3718,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `pwsh -NoProfile -File artifacts/codex-b574-s25/proba.ps1 przed` na wejściach rundy 91.
 - Krok 2. Próba bazowa ośmiu zestawów dała wyłącznie kod 0. Trzy mieszane zestawy dały po jednym pomiarze, trzy próby bez kompletnej trójki nie opublikowały żadnego. Zapisano stdout, stderr i SHA-256 wejść.
 - Następny krok `git diff -- scripts/wire_gaps.py tests/scripts/test_wire_gaps.py` po walidacji wejść i dodaniu regresji.
+- Krok 3. CLI sprawdza każdą wskazaną kamerę lub sumę ID z trzech katalogów. Raportuje brakujące ścieżki i zachowuje metryki kompletnych kamer. Dodano regresje dla obu trybów, pustego wejścia i kamery obecnej tylko w off albo solid.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i sonda po.

@@ -10,8 +10,9 @@ Reports gaps per 100 px of wire, coverage and contrast (levels darker than the f
 (gaps_alpha) uses D = drawn darkening >= 10 % of the solid wire's darkening, i.e. the line is drawn with >= 10 % of
 full opacity: it separates rendering breaks from a continuous wire that is merely < 3 levels over a dark background;
 gaps_bright_bg counts gaps only where the background is sky / light (>= 100 levels).
-Each triple must have matching pixel dimensions. A mismatched camera is reported to stderr and skipped,
-and the command exits with status 1 after processing the remaining cameras.
+With explicit camera IDs, only those cameras are checked. Otherwise, cameras are discovered in all three directories.
+Each camera needs all three PNGs with matching pixel dimensions. Incomplete or mismatched cameras are reported to
+stderr and skipped. The command exits with status 1 if any camera fails validation or no cameras are discovered.
 Usage: uv run --project tools/worldgen --with scipy python scripts/wire_gaps.py <dir_on> <dir_off> <dir_solid> [cam ...]
 """
 import json
@@ -84,18 +85,30 @@ def _gaps(E, D, dark):
 
 def main():
     d_on, d_off, d_solid = (Path(x) for x in sys.argv[1:4])
-    cams = sys.argv[4:] or sorted(p.stem for p in d_on.glob("*.png"))
+    directories = {"on": d_on, "off": d_off, "solid": d_solid}
+    cams = sys.argv[4:] or sorted({
+        path.stem for directory in directories.values() for path in directory.glob("*.png") if path.is_file()
+    })
+    if not cams:
+        print("No camera PNGs found in the on, off or solid directories.", file=sys.stderr)
+        return 1
+
     status = 0
     for cam in cams:
-        f = [d / f"{cam}.png" for d in (d_on, d_off, d_solid)]
-        if all(x.exists() for x in f):
-            try:
-                result = measure(*f)
-            except FrameSizeMismatch as error:
-                print(f"{cam}: {error}", file=sys.stderr)
-                status = 1
-                continue
-            print(cam, json.dumps(result))
+        frames = {role: directory / f"{cam}.png" for role, directory in directories.items()}
+        missing = {role: path for role, path in frames.items() if not path.is_file()}
+        if missing:
+            for role, path in missing.items():
+                print(f"{cam}: missing {role} PNG: {path}", file=sys.stderr)
+            status = 1
+            continue
+        try:
+            result = measure(*frames.values())
+        except FrameSizeMismatch as error:
+            print(f"{cam}: {error}", file=sys.stderr)
+            status = 1
+            continue
+        print(cam, json.dumps(result))
     return status
 
 
