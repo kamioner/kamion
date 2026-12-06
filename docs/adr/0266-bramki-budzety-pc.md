@@ -207,3 +207,11 @@ Streaming addytywny (ADR 0235) zachowuje indeks sceny głównej. Raport przytacz
 `[STREAM] route continued …` z całego `Player.log`, jeżeli zapis je zawiera. Potwierdzenie faktycznego
 przekroczenia zadanego szwu wymaga osobnego dowodu podczas odbioru macierzy BUILD-12, z logiem
 streamingu i śladem pojazdu lub nagraniem. Wynik sceny dotyczy tożsamości okna pomiarowego.
+
+## Uzupełnienie s25 (B-560) — liczniki integralności zapisu
+
+Ocena klasy wymaga obu pól `run.json.recording.focusLost` i `run.json.recording.droppedFrames` jako
+nieujemnych liczb całkowitych JSON. Dodatnia wartość, brak pola albo błędny typ lub zakres
+dają `INVALID`, kod 2 i `gate_eligible=false`. Jawne zero w obu polach spełnia warunek
+integralności zapisu. Diagnostyka bez `--class` podaje brakujące liczniki jako niepotwierdzone
+w Markdown i w polu `recording_warnings` raportu JSON.
