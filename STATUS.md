@@ -3814,3 +3814,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/ui/build_nav_trips.py tests/scripts/test_build_nav_trips.py` po walidacji punktów końcowych i dodaniu regresji.
 - Krok 2. Generator odrzuca rozbieżne końce przed zapisem i podaje ID obydwu linków z punktami EPSG:2180. Dodano regresje dla obu kolejności, trybu --check, ról, precyzji i fallbacku.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/scripts/test_build_nav_trips.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 3. Sonda potwierdziła dwa kody procesu 1 i identyczny SHA-256 pliku wyjściowego w obu kolejnościach. Kontrola i fallback są identyczne bajtowo przed/po. Obejrzano PNG sondy i archiwum obu pogod. Testy pytest nadal w toku.
+- Następny krok: `Get-Content artifacts/codex-b590-s25/pytest.log -Tail 30`, następnie dopisać wynik i skopiować dowody do centralnych artifacts.
