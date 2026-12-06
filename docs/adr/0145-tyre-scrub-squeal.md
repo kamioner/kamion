@@ -14,6 +14,10 @@ Runner fizyki (`tools/physics-runner`, krok 0,01 s, 4 podkroki), zestaw z naczep
 (te same pola `WheelState.SlipRatio` / `SlipAngle`, które czyta `TruckAudioController`). Ustalony stan = ostatnie 40 %.
 Pełna tabela: `artifacts/tyre-scrub/slip_scan_before.md`.
 
+Skaner offline wymaga dla każdego wykrytego koła kolumn kąta, obciążenia i poślizgu. Historyczny CSV może pomijać
+kolumnę kontaktu. Jeśli ślad nie ma danych kół albo ma niekompletne dane, skaner zgłasza plik i przyczynę na stderr,
+pomija jego wiersz i zwraca kod 1 po zapisaniu poprawnych przebiegów.
+
 | przejazd (40 t) | maks. kąt znoszenia ciągnik / naczepa | poślizg kombinowany (norm.) ciągnik / naczepa | pisk przed | szuranie po | pisk po |
 |---|---|---|---|---|---|
 | R 9 m, 5 km/h | 0,8° / 21,7° | 0,18 / 3,78 | 0,00 (bramka 1,5 m/s) | 1,00 | 0 |
