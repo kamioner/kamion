@@ -3652,3 +3652,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b558-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r84-s25/b558` i końcowa weryfikacja pytest oraz dowodów.
 - Krok 3. Końcowy pytest 141/141. Sonda przed/po na 21 identycznych parach CSV, obejrzane dwie plansze PNG. WYNIKI.md i dowody skopiowane centralnie, 105/105 plików zgodnych według SHA-256. Kafle do odświeżenia: 0. Zapis i kadry #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `pwsh scripts/build-windows.ps1 -SkipBuild -Run -Exe <Kamion.exe> -Scene DrivingLab -Tier High -Autopilot straight080 -Speed 80 -RunSeconds 70 -ExtraPlayerArgs '-telemetry','1','-trailer','solo'`. Pełna procedura odbioru w WYNIKI.md.
+
+## codex-b560-s25
+- Krok 1. Raport rundy 85, archiwum raportów, HANDOVER, ADR 0266 i parser potwierdzają otwarte B-560. Recorder zapisuje oba liczniki, a parser uzupełnia ich brak zerem.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b560-s25/proba.py przed` na syntetycznej próbce rundy 85.
