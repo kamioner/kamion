@@ -3833,3 +3833,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeszły 102 testy (25 metryk światła, 77 budżetowych GIS). Pełna para: 2/2 i kod 0. Ubytek route-b: 1/2, maska 0%, kod 1 i identyczny SHA-256 poprzedniego JSON. Obejrzano planszę sondy oraz archiwum High clear i overcast (1/1 przed i po dla każdej pogody).
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b592-s25/WYNIKI.md'`; wykonać kontrolę na finalnych parach High. Kafle do odświeżenia: 0.
+
+## codex-b594-s25 — odtworzenie luki
+
+- Przeczytano zasady, raport rundy 101 i ADR 0266. Kod, historia, HANDOVER i centralne raporty potwierdzają otwarte B-594. Sonda przed zmianą: 8,5 s przy znacznikach 3,0 i 28,0 s daje PASS/0 i `gate_eligible=true`, również jako ostatni wpis w zestawie czterech ładowań.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
