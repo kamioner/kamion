@@ -3648,3 +3648,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b558-s25
 - Krok 1. Raport rundy 84, HANDOVER i kod potwierdzają otwarte B-558. ADR 0195 i rejestrator potwierdzają, że Unity DrivingLab zapisuje również koła zaparkowanej naczepy w trybie solo. Runner solo zapisuje tylko koła ciągnika.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py` po dodaniu walidacji konfiguracji i pokrycia poślizgu.
+- Krok 2. Analizator wymaga rozpoznanej konfiguracji, pełnego zestawu kół i skończonych próbek w oknie ruchu podczas hamowania. Niepełny ślad ma osobną metrykę obserwowaną i odpada z obu serii powtarzalności. Pierwsze uruchomienie testów analizatora i budżetów GIS: 141/141.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b558-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r84-s25/b558` i końcowa weryfikacja pytest oraz dowodów.

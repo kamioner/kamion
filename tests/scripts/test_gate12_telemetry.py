@@ -9,7 +9,13 @@ import pytest
 from scripts import gate12_telemetry
 
 
-def write_drive(root, name, *, proxy, variation=0, fault=None, velocity_fault=None):
+TRACTOR_SLIPS = ('front_L_slip', 'front_R_slip', 'rear_L_slip', 'rear_R_slip')
+TRAILER_SLIPS = ('T_axle1_L_slip', 'T_axle1_R_slip', 'T_axle2_L_slip', 'T_axle2_R_slip',
+                 'T_axle3_L_slip', 'T_axle3_R_slip')
+
+
+def write_drive(root, name, *, proxy, variation=0, fault=None, velocity_fault=None,
+                slip_fault=None, config_id='straight_0_80_0'):
     telemetry = root / 'synthetic' / name / 'telemetry'
     telemetry.mkdir(parents=True, exist_ok=True)
     if fault == 'no_csv':
@@ -21,9 +27,15 @@ def write_drive(root, name, *, proxy, variation=0, fault=None, velocity_fault=No
     velocity_fault = velocity_fault or {}
     axes = ('vel_x', 'vel_y', 'vel_z')
     columns = [axis for axis in axes if velocity_fault.get(axis, '') is not None]
+    slip_columns = list(TRACTOR_SLIPS + (TRAILER_SLIPS if config_id == 'tractor_4x2_generic' else ()))
+    if slip_fault == 'missing':
+        slip_columns.remove('front_L_slip')
+    if slip_fault == 'missing_trailer':
+        slip_columns.remove('T_axle3_R_slip')
+    config_columns = ['config_id'] if config_id is not None else []
     with (telemetry / 'drive-test.csv').open('w', newline='', encoding='utf-8') as stream:
         writer = csv.writer(stream)
-        writer.writerow(['t', 'x', 'z', 'speed_kmh', 'throttle_in', 'brake_in', 'front_slip', *columns])
+        writer.writerow(['t', 'x', 'z', 'speed_kmh', 'throttle_in', 'brake_in', *slip_columns, *columns, *config_columns])
         if proxy:
             end = 400 if fault == 'failed' else 1500
         else:
@@ -52,8 +64,17 @@ def write_drive(root, name, *, proxy, variation=0, fault=None, velocity_fault=No
                 velocity.update(vel_x=speed_ms * np.cos(angle), vel_z=-speed_ms * np.sin(angle))
             if i == 1000:
                 velocity.update(velocity_fault)
-            writer.writerow([i * dt, x, z, speed, int(i >= throttle_at), int(braking), 0,
-                             *(velocity[axis] for axis in columns)])
+            slip = dict.fromkeys(slip_columns, 0)
+            if 2000 <= i < 2008 and slip_fault in ('lock', 'NaN', 'inf', '-inf'):
+                slip['front_L_slip'] = -0.75 if slip_fault == 'lock' else slip_fault
+            if slip_fault == 'all_invalid':
+                slip = dict.fromkeys(slip_columns, 'NaN')
+            if slip_fault == 'outside_window' and i in (0, 1000, 2899):
+                slip['front_L_slip'] = 'NaN'
+            config = ['' if slip_fault == 'missing_config_sample' and i == 2000 else config_id] if config_columns else []
+            writer.writerow([i * dt, x, z, speed, int(i >= throttle_at), int(braking),
+                             *(slip[channel] for channel in slip_columns),
+                             *(velocity[axis] for axis in columns), *config])
 
 
 @pytest.mark.parametrize(
@@ -120,6 +141,64 @@ def test_straight_missing_80_time_excludes_run(tmp_path):
     assert device['s080_solo_3']['physics']['t_0_80_s'] is None
     assert device['_repeatability_0_80']['t_0_80_s']['status'] == 'INCOMPLETE'
     assert device['_repeatability_0_80']['t_0_60_s']['status'] == 'INCOMPLETE'
+
+
+@pytest.mark.parametrize(('config_id', 'fault', 'lock_time', 'error', 'note'), [
+    ('straight_0_80_0', None, 0, None, ''),
+    ('straight_0_80_0', 'lock', 0.08, None, ''),
+    ('straight_0_80_0', 'outside_window', 0, None, ''),
+    ('straight_0_80_0', 'NaN', None,
+     {'channel': 'front_L_slip', 'reason': 'non_finite', 'sample': 2001, 'value': 'nan'},
+     'front_L_slip: sample 2001: nan (non-finite)'),
+    ('straight_0_80_0', 'inf', None,
+     {'channel': 'front_L_slip', 'reason': 'non_finite', 'sample': 2001, 'value': 'inf'},
+     'front_L_slip: sample 2001: inf (non-finite)'),
+    ('straight_0_80_0', '-inf', None,
+     {'channel': 'front_L_slip', 'reason': 'non_finite', 'sample': 2001, 'value': '-inf'},
+     'front_L_slip: sample 2001: -inf (non-finite)'),
+    ('straight_0_80_0', 'missing', None,
+     {'channel': 'front_L_slip', 'reason': 'missing_column'}, 'front_L_slip: missing column'),
+    (None, 'lock', None,
+     {'channel': 'config_id', 'reason': 'missing_column'}, 'config_id: missing column'),
+    ('archive', None, None,
+     {'channel': 'config_id', 'reason': 'unknown_configuration'}, 'config_id: unknown configuration'),
+    ('straight_0_80_0', 'missing_config_sample', None,
+     {'channel': 'config_id', 'reason': 'unknown_configuration'}, 'config_id: unknown configuration'),
+    ('straight_0_80_0', 'all_invalid', None,
+     {'channel': 'front_L_slip', 'reason': 'non_finite', 'sample': 1983, 'value': 'nan'},
+     'front_L_slip: sample 1983: nan (non-finite)'),
+    ('tractor_4x2_generic', None, 0, None, ''),
+    ('tractor_4x2_generic', 'missing_trailer', None,
+     {'channel': 'T_axle3_R_slip', 'reason': 'missing_column'}, 'T_axle3_R_slip: missing column'),
+])
+def test_straight_wheel_slip_evidence(tmp_path, config_id, fault, lock_time, error, note):
+    for index in (1, 2):
+        write_drive(tmp_path, f's080_solo_{index}', proxy=False)
+    write_drive(tmp_path, 's080_solo_3', proxy=False, slip_fault=fault, config_id=config_id)
+
+    gate12_telemetry.main(str(tmp_path))
+
+    summary = json.loads((tmp_path / 'gate12-summary.json').read_text(encoding='utf-8'))
+    device = summary['devices']['synthetic']
+    physics = device['s080_solo_3']['physics']
+    passing = lock_time == 0
+    expected_status = 'PASS' if passing else 'INCOMPLETE'
+    assert physics['pass'] is passing
+    assert physics['wheel_slip_coverage'] == ('COMPLETE' if error is None else 'INCOMPLETE')
+    assert physics.get('wheel_lock_time_s') == (None if lock_time is None else pytest.approx(lock_time))
+    assert physics['samples'] == 2900
+    assert physics['stop_distance_m'] == pytest.approx(41.041222)
+    assert {key: (result['status'], len(result['values']))
+            for key, result in device['_repeatability_0_80'].items()} == {
+                key: (expected_status, 3 if passing else 2) for key in ('t_0_60_s', 't_0_80_s')
+            }
+    if error is not None:
+        assert error in physics['wheel_slip_data_errors']
+        expected_observed = None if fault == 'all_invalid' else pytest.approx(0.08 if fault == 'lock' else 0)
+        assert physics.get('observed_wheel_lock_time_s') == expected_observed
+        report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+        assert 'wheel slip coverage INCOMPLETE' in report
+        assert note in report
 
 
 @pytest.mark.parametrize(('prefix', 'section', 'diagnostic'), [
@@ -297,7 +376,8 @@ def test_straight_bands_match_runner_scenario(name, runner_variant, launch_secon
         'vel_z': np.zeros_like(elapsed),
         'throttle_in': (elapsed >= 0) & ~braking,
         'brake_in': braking | (elapsed < 0),
-        'fl_slip': np.zeros_like(elapsed),
+        'config_id': np.full(elapsed.size, 'straight_0_80_0'),
+        **dict.fromkeys(TRACTOR_SLIPS + (() if runner_variant == 'solo' else TRAILER_SLIPS), np.zeros_like(elapsed)),
     })
     bands = {c['metric']: c['limit'] for c in result['checks']}
     assert bands['t_0_60_s'] == limits['time_to_kmh', 60]

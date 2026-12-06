@@ -15,6 +15,8 @@ Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKIN
               max deceleration (0.1 s window), max |wheel slip| and wheel-lock time during the stop, lateral deviation in
               the stop; limits = the runner scenario tests/physics/scenarios/straight_0_80_0.json (same bands per preset)
               Run directory names are case-sensitive. Unsupported IDs are reported with the source CSV and have no band checks.
+              Wheel-lock checks require a recognized recording configuration and finite samples for every recorded wheel
+              while moving during the stop. Slip diagnostics use 1-based data rows, excluding the CSV header.
   s080_solo_N repeatability of time 0->60 / 0->80 km/h over the three runs: max deviation from the mean <= 3 % (gate 1)
               Both series require runs 1..3 with passing physics checks and finite, positive times for both metrics.
 Frame metrics (p50/p95/p99, PSS, temperature) are copied from metrics.json; physics cost per step from step_us.
@@ -48,6 +50,9 @@ def load_csv(path):
     head = rows[0]
     data = {}
     for i, h in enumerate(head):
+        if h == 'config_id':
+            data[h] = np.array([r[i] if i < len(r) else '' for r in rows[1:]], dtype=str)
+            continue
         col = []
         for r in rows[1:]:
             try:
@@ -190,10 +195,55 @@ MFDD_LIMITS = (5.0, 8.0)
 LAT_DEV_LIMIT = 0.5
 LOCK_LIMIT_S = 0.05
 SPEED_OVERSHOOT_KMH = 83.0
+TRACTOR_SLIP_COLUMNS = tuple(f'{axle}_{side}_slip' for axle in ('front', 'rear') for side in ('L', 'R'))
+TRAILER_SLIP_COLUMNS = tuple(f'T_{axle}_{side}_slip' for axle in ('axle1', 'axle2', 'axle3') for side in ('L', 'R'))
 
 
 def straight_preset(name):
     return STRAIGHT_RUN_PRESETS.get(name)
+
+
+def check_wheel_slip(d, out, preset, moving_rows, dt):
+    configs = np.unique(d.get('config_id', []))
+    config = str(configs[0]) if configs.size == 1 else None
+    expected = None
+    if config == 'tractor_4x2_generic':
+        # DrivingLab connects the parked trailer model even for solo; the Unity recorder includes it.
+        expected = TRACTOR_SLIP_COLUMNS + TRAILER_SLIP_COLUMNS
+    elif config == 'straight_0_80_0':
+        # The .NET runner writes the scenario ID and instantiates a trailer only for combinations.
+        expected = TRACTOR_SLIP_COLUMNS if preset == 'solo' else TRACTOR_SLIP_COLUMNS + TRAILER_SLIP_COLUMNS
+
+    errors = []
+    available = [column for column in d if column.endswith('_slip')]
+    if expected is None:
+        errors.append({'channel': 'config_id', 'reason': (
+            'missing_column' if 'config_id' not in d else 'unknown_configuration')})
+    else:
+        errors.extend({'channel': column, 'reason': 'missing_column'} for column in expected if column not in d)
+        errors.extend({'channel': column, 'reason': 'unexpected_column'} for column in available if column not in expected)
+    if not moving_rows.size:
+        errors.append({'reason': 'no_moving_samples'})
+
+    if available and moving_rows.size:
+        slip = np.column_stack([d[column][moving_rows] for column in available])
+        finite = np.isfinite(slip)
+        for index, column in enumerate(available):
+            bad = np.flatnonzero(~finite[:, index])
+            if bad.size:
+                first = bad[0]
+                errors.append({'channel': column, 'reason': 'non_finite',
+                               'sample': int(moving_rows[first]) + 1, 'value': str(slip[first, index])})
+        if finite.any():
+            magnitude_by_wheel = np.where(finite, np.abs(slip), -np.inf).max(axis=0)
+            worst = int(magnitude_by_wheel.argmax())
+            out['max_abs_slip'] = float(magnitude_by_wheel[worst])
+            out['max_abs_slip_wheel'] = available[worst][:-5]
+            observed = float(np.count_nonzero(np.any(finite & (slip < -0.5), axis=1)) * dt)
+            out['observed_wheel_lock_time_s' if errors else 'wheel_lock_time_s'] = observed
+    if errors:
+        out['wheel_slip_data_errors'] = errors
+    out['wheel_slip_coverage'] = 'INCOMPLETE' if errors else 'COMPLETE'
 
 
 def analyse_straight(name, d):
@@ -268,14 +318,7 @@ def analyse_straight(name, d):
             hn = math.hypot(hx, hz) or 1.0
             lat = np.abs((x[seg] - x[ib - 1]) * (hz / hn) - (z[seg] - z[ib - 1]) * (hx / hn))
             out['stop_lat_dev_m'] = float(np.max(lat))
-            slips = [k for k in d if k.endswith('_slip')]
-            if slips:
-                sl = np.c_[tuple(d[k][seg] for k in slips)]
-                moving = v[seg] > 1.0
-                out['max_abs_slip'] = float(np.nanmax(np.abs(sl[moving]))) if moving.any() else 0.0
-                worst = int(np.nanargmax(np.nanmax(np.abs(sl[moving]), axis=0))) if moving.any() else 0
-                out['max_abs_slip_wheel'] = slips[worst][:-5]
-                out['wheel_lock_time_s'] = float(np.sum(np.any(sl[moving] < -0.5, axis=1)) * dt)
+            check_wheel_slip(d, out, preset, ib + np.flatnonzero(v[seg] > 1.0), dt)
     # checks (runner bands)
     def band(metric, val, lo_hi):
         lo, hi = lo_hi
@@ -378,6 +421,7 @@ def main(root):
             fails = [c['metric'] for c in ph.get('checks', []) if not c['pass']]
             note = ', '.join(f"{k}={ph[k]:.4g}" for k in ('drift_m', 't_0_30_s', 't_0_target95_s', 'speed_std_kmh', 't_0_60_s', 't_0_80_s', 's_0_80_m',
                                                            'stop_distance_m', 'mfdd_ms2', 'max_decel_ms2', 'max_abs_slip', 'wheel_lock_time_s',
+                                                           'observed_wheel_lock_time_s',
                                                            'stop_lat_dev_m', 'max_dv_step_ms', 'fifth_wheel_err_mm_max') if isinstance(ph.get(k), (int, float)))
             if ph.get('error'):
                 note = f"{ph['error']} ({r['telemetry_csv']})"
@@ -386,6 +430,14 @@ def main(root):
                 detail = (f"sample {error['sample']}: {error['value']} (non-finite)"
                           if error['reason'] == 'non_finite' else 'missing column')
                 note = ', '.join(filter(None, (note, f'{axis}: {detail}')))
+            if ph.get('wheel_slip_coverage') == 'INCOMPLETE':
+                details = ['wheel slip coverage INCOMPLETE']
+                for error in ph['wheel_slip_data_errors']:
+                    channel = error.get('channel')
+                    detail = (f"sample {error['sample']}: {error['value']} (non-finite)"
+                              if error['reason'] == 'non_finite' else error['reason'].replace('_', ' '))
+                    details.append(f'{channel}: {detail}' if channel else detail)
+                note = ', '.join(filter(None, (note, *details)))
             status = 'PASS' if ph.get('pass') else 'FAIL' if ph else 'no telemetry'
             if fails:
                 status += ' ' + ','.join(fails)
