@@ -3510,3 +3510,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Preflight sprawdza `indices` w przebiegu `mode` i `POSITION`. Wąska regresja High/Low 16/16, w tym 14 poprawnie odrzuconych wejść. Próba odczytu nagłówków i JSON-u ma teraz poprawny akcesor indeksów.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Testy dystrybucji i GIS 662/662, perf 111/111, audio 286/286. Zapisano logi i JUnit dla dystrybucji, GIS i perf.
+- Następny krok, odczyt dostępnych wejść etapu 2: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/build12-scope.py --stage 2 --mode reimport`.
