@@ -29,7 +29,7 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
     for light in ("clear", "overcast"):
         render = tmp_path / "renders" / f"High-{light}" / "eye.png"
         render.parent.mkdir(parents=True)
-        Image.new("RGB", (4, 4), "gray").save(render)
+        Image.new("RGB", (4, 4), "gray" if light == "clear" else "silver").save(render)
 
     audit = json.loads(valid_audit.read_text(encoding="utf-8"))
     tiers = audit["tiers"]
