@@ -3863,3 +3863,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - 909 testów zaliczonych (400 PC, 77 GIS, 114 perf, 318 audio), 20 prób CLI zaliczonych. Obejrzano PNG przed/po i archiwum High clear/overcast. Skopiowano 166 plików dowodowych i potwierdzono SHA-256. Świeży odbiór #12 `UNVERIFIED`, 0 kafli do odświeżenia.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b596-s25/WYNIKI.md'` i kontrola przejazdu oraz kadrów według raportu.
+
+## codex-backlog-r104-s25
+- Krok 1. Przeczytano reguły i raport rundy 103. Punkt wyjścia to 2aaf40626. Zakres obejmuje propozycje offline oraz dowody.
+- Następny krok: `rg --files tools scripts tests` i porównanie kandydatów z WYNIKI.md wcześniejszych rund.
