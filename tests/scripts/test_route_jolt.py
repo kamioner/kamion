@@ -148,3 +148,71 @@ def test_wheel_context_stops_at_invalid_sample_and_time_break(
     assert "time break dt=1.0100 s" in text
     wheel_rows = [line for line in text.splitlines() if "front:" in line]
     assert [line.split()[1] for line in wheel_rows] == stations
+
+
+@pytest.mark.parametrize("bad_time", ["", "NaN", "broken", "Inf", "-Inf"])
+def test_invalid_timestamp_reports_partial_ranking(tmp_path, monkeypatch, capsys, bad_time):
+    text = report(tmp_path, monkeypatch, capsys,
+                  zip((0, 0.01, bad_time, 0.03, 0.04), (13.89, 13.90, 14.70, 14.71, 14.72)),
+                  "--wheels", exit_code=1)
+    assert f"{tmp_path / 'drive.csv'}: CSV line 4: invalid timestamp (t={bad_time!r})" in text
+    assert "4 samples, t 0.04 s, route_s 4 m; 2 valid steps, 0 time breaks" in text
+    assert "partial analysis: 1 invalid timestamp samples, 2 adjacent steps excluded" in text
+    assert "max 0.010 m/s" in text
+    ranked = [line.split()[3] for line in text.splitlines() if line.startswith("  |dv|")]
+    assert ranked == ["s=1.0", "s=4.0"]
+
+
+@pytest.mark.parametrize(("times", "line", "last_time"), [
+    (("", 0.01, 0.02), 2, 0.02),
+    ((0, 0.01, ""), 4, 0.01),
+])
+def test_invalid_endpoint_marks_surviving_pair(tmp_path, monkeypatch, capsys, times, line, last_time):
+    text = report(tmp_path, monkeypatch, capsys, zip(times, (0, 0.80, 0.81)), exit_code=1)
+    assert f"CSV line {line}: invalid timestamp (t='')" in text
+    assert f"2 samples, t {last_time} s" in text
+    assert "1 valid steps, 0 time breaks" in text
+    assert "partial analysis: 1 invalid timestamp samples, 1 adjacent steps excluded" in text
+
+
+@pytest.mark.parametrize("times", [(0, "NaN", 0.01), ("NaN", "")])
+def test_no_valid_pairs_with_invalid_timestamp(tmp_path, monkeypatch, capsys, times):
+    text = report(tmp_path, monkeypatch, capsys, zip(times, range(len(times))), "--wheels", exit_code=1)
+    assert "0 valid steps, 0 time breaks" in text
+    assert "partial analysis:" in text
+    assert "no valid per-step |dv| samples" in text
+    assert "|dv| median" not in text
+    assert "front:" not in text
+
+
+def test_invalid_timestamp_splits_wheel_context_even_if_neighbors_are_one_step_apart(
+    tmp_path, monkeypatch, capsys,
+):
+    samples = [(i / 100 if i < 5 else "" if i == 5 else (i - 1) / 100, int(i >= 8))
+               for i in range(14)]
+    text = report(tmp_path, monkeypatch, capsys, samples, "--wheels", exit_code=1)
+    assert "11 valid steps, 0 time breaks" in text
+    wheel_rows = [line for line in text.splitlines() if "front:" in line]
+    assert [line.split()[1] for line in wheel_rows] == ["s=8.0", "s=13.0"]
+
+
+def test_timestamp_diagnostic_counts_physical_lines_with_metadata(tmp_path, monkeypatch, capsys):
+    trace = tmp_path / "drive.csv"
+    bad_time = "NaN\ninvalid"
+    with trace.open("w", newline="", encoding="ascii") as output:
+        writer = csv.writer(output)
+        writer.writerow((*HEADER.split(","), "config_id", "commit"))
+        writer.writerow(("# run metadata",))
+        writer.writerow(())
+        for i, t in enumerate(("+0.00", " .01 ", bad_time, "0.03", "0.04")):
+            writer.writerow((t, i / 100, 0, 0, i, 0, 0, 0, 0, 0, 35000, 0.06, 1, "laden40", "deadbeef"))
+
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(trace)])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+
+    assert exc.value.code == 1
+    text = capsys.readouterr().out
+    assert f"{trace}: CSV line 6: invalid timestamp (t={bad_time!r})" in text
+    assert "partial analysis: 1 invalid timestamp samples" in text
+    assert "2 valid steps, 0 time breaks" in text

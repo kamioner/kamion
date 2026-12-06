@@ -3813,3 +3813,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - HANDOVER, raporty i historia nie pokazują wdrożenia B-591. Przypadki z rundy 99 odtworzone w CLI. Kontrola: 4 kroki, 0,800 m/s na 102 m, kod 0. NaN i puste pole: 2 kroki, 0,010 m/s, fikcyjna przerwa 0,0200 s, kod 0.
 - Następny krok po wdrożeniu walidacji czasu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_route_jolt.py`.
+
+## codex-b591-s25 — walidacja czasu
+
+- Uszkodzone `t` zgłasza plik, fizyczny wiersz i wartość. Granica odcina obie sąsiednie pary i kontekst kół. Ranking ciągłych par zostaje z oznaczeniem częściowej analizy i kodem 1. Testy CLI: 50 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_route_jolt.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
