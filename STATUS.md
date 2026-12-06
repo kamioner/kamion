@@ -3681,3 +3681,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b564-s25/proba.ps1 -Etap po`, następnie testy audio z rundy 16 oraz cztery wskazane zestawy GIS.
 - Krok 4. Próba CLI po zmianie spełnia trzy scenariusze odbioru. Testy: audio 288/288, GIS 77/77, perf 111/111. Przegląd statyczny bez uwag blokujących.
 - Następny krok: obejrzeć PNG z próby oraz archiwalne kadry High i opublikować raport poleceniem `Copy-Item -LiteralPath artifacts/codex-b564-s25 -Destination C:/Users/matma/Documents/Claude/kamion/artifacts -Recurse`.
+- Krok 5. Obejrzano spektrogramy przed/po i archiwalne kadry High clear/overcast. Porównano metryki obu poprawnych WAV i SHA-256 PNG. Opublikowano WYNIKI.md oraz dowody w centralnych artifacts. Unity i generatory: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b564-s25`, potem pomiar banku GPS i kontrola playera według `artifacts/codex-b564-s25/WYNIKI.md`.
