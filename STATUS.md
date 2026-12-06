@@ -3518,3 +3518,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0012, raport rundy 73 i HANDOVER. B-539 pozostaje otwarte: preflight pomija wadliwe odwołania. Baza zawiera rejestrację modułu KRTG z `5f5faff9f`, więc adapter B-538 jest zbędny.
 - Następny krok po dodaniu próby regresji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py -k node_mesh_index`.
+
+- Krok 2. Syntetyczny kafel potwierdził 16/16 fałszywych akceptacji wadliwego indeksu. Wszystkie 12 wariantów kontrolnych przeszło. Próby objęły High i Low oraz węzły aktywne i poza sceną.
+- Następny krok po poprawce: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/dist/test_build12_reimport_b317.py`.

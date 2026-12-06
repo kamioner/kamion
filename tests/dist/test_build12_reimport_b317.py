@@ -705,6 +705,46 @@ def test_node_transform_in_reimport(preflight, tmp_path, capsys, tier, path, nod
     assert (tmp_path / path).read_bytes() == content
 
 
+@pytest.mark.parametrize("tier,path", [("High", CHUNK), ("Low", LOW)])
+@pytest.mark.parametrize("node_index", [0, 1], ids=["in-scene", "outside-scene"])
+@pytest.mark.parametrize("fields,expected", [
+    pytest.param({"mesh": 0}, 0, id="valid"),
+    pytest.param({}, 0, id="absent"),
+    pytest.param({"mesh": None}, 0, id="null"),
+    pytest.param({"mesh": 1}, 1, id="past-end"),
+    pytest.param({"mesh": -1}, 1, id="negative"),
+    pytest.param({"mesh": "0"}, 1, id="string"),
+    pytest.param({"mesh": False}, 1, id="boolean"),
+])
+def test_node_mesh_index_in_reimport(preflight, tmp_path, capsys, tier, path, node_index, fields, expected):
+    nodes = [{"mesh": 0}, {"mesh": 0}]
+    nodes[node_index] = fields
+    content = glb_with_buffer(
+        {"byteLength": 42}, 44,
+        bufferViews=[{"buffer": 0, "byteLength": 36}, {"buffer": 0, "byteOffset": 36, "byteLength": 6}],
+        accessors=[
+            {"bufferView": 0, "componentType": 5126, "type": "VEC3", "count": 3},
+            {"bufferView": 1, "componentType": 5123, "type": "SCALAR", "count": 3},
+        ],
+        meshes=[{"primitives": [{"attributes": {"POSITION": 0}, "indices": 1}]}],
+        nodes=nodes, scenes=[{"nodes": [0]}], scene=0,
+    )
+    (tmp_path / path).write_bytes(content)
+
+    code = preflight()
+    result = capsys.readouterr()
+    assert (tmp_path / path).read_bytes() == content
+    assert code == expected
+    if expected:
+        assert not result.out
+        assert len(result.err.splitlines()) == 1
+        assert f"kafel knyszyn, chunk 0_0, {tier}: {path.as_posix()}" in result.err
+        assert f"nodes[{node_index}].mesh={fields['mesh']!r}:" in result.err
+        assert "liczba siatek: 1" in result.err
+    else:
+        assert not result.err
+
+
 def test_embedded_accessor_is_checked_without_reading_bin(preflight):
     views = [{"buffer": 0, "byteLength": 36}, {"buffer": 0, "byteOffset": 36, "byteLength": 6}]
     accessors = [
