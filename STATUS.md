@@ -3933,3 +3933,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. Raport streamingu i cztery testy budżetowe GIS: 212 zaliczonych (71,75 s). Log: artifacts/codex-b610-s25/pytest.log.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b610-s25/plansza.py`, potem obejrzenie PNG i publikacja WYNIKI.md.
+- Krok 4. Obejrzano planszę porównawczą i archiwum High clear/overcast przed deltą 2 i po niej. Zweryfikowano SHA-256 110 plików skopiowanych do centralnych artefaktów. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: git diff e40361004..codex-b610-s25, potem pełna bramka przejazdu Win64 według WYNIKI.md w centralnych artefaktach.
