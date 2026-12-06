@@ -3634,3 +3634,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r83-s25/wyniki.json` i przygotowanie plansz z raportu oraz archiwalnych kadrów VQA.
 - Krok 4. Raport WYNIKI.md zawiera jeden wiersz B-557, TOP-20 oraz kryteria odbioru. Obejrzano planszę sondy i cztery archiwalne kadry High Bokiny clear/overcast przed i po delcie 2. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia: 0. Kopia centralna zweryfikowana SHA-256 dla 51 plików.
 - Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r83-s25/proba.py`, następnie zlecić B-557 według WYNIKI.md.
+
+## codex-backlog-r84-s25
+- Krok 1. Baza audytu `405f0439c`. Przeczytano zasady, standard grafiki, raport rundy 83, HANDOVER oraz ADR 0266 i 0273. Wyłączono skrypty ścieżki budowy #12.
+- Następny krok: `rg -n '^def |^class ' scripts/stream-report.py scripts/gate12_telemetry.py tools/pcperf/pacing_attribution.py` i deduplikacja względem archiwum.
