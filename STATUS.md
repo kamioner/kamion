@@ -3727,3 +3727,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b577-s25
 - Krok 1. Przeczytano zasady, raport rundy 92, ADR 0049 i 0010. W kodzie, HANDOVER i raportach potwierdzono otwarte B-577. Wczytanie PNG może przerwać serię przed zapisem JSON.
 - Następny krok `git diff -- scripts/paint-contrast.py tests/scripts/test_paint_contrast.py` po dodaniu obsługi błędów odczytu i regresji. Próbę bazową odtworzy sonda na wejściach rundy 92.
+- Krok 2. CLI rozpoznaje błędy otwarcia i dekodowania kadru lub maski. Kontynuuje serię i kończy kodem 1 po zapisie pomiarów. Dodano regresje dla obu ról, trybów skanowania, ponownego użycia JSON i aliasu.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`, potem zestawy GIS, audio i perf oraz sonda przed/po.

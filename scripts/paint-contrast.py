@@ -11,6 +11,7 @@ Frames with zero asphalt median keep their luminance measurements and report bot
 The summary counts these frames and uses only available ratios for ratio statistics.
 Use --expect-cameras ID,ID to require a measured pair for each listed camera in every directory.
 Incomplete sets still produce available measurements and return exit code 1 with diagnostics on stderr.
+Unreadable images also cause exit code 1, even without --expect-cameras or when an alias supplies a measurement.
 """
 import argparse
 import json
@@ -31,9 +32,21 @@ def camera_key(name):
     return name.replace("-", "_")
 
 
+class ImageReadError(Exception):
+    pass
+
+
+def read_rgb(path: Path, role: str):
+    try:
+        with Image.open(path) as image:
+            return image.convert("RGB")
+    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
+        raise ImageReadError(f"cannot read {role} {path.name}: {error}") from error
+
+
 def measure(img_path: Path, mask_path: Path):
-    im = np.asarray(Image.open(img_path).convert("RGB")).astype(np.float64)
-    mk = np.asarray(Image.open(mask_path).convert("RGB")).astype(np.int32)
+    im = np.asarray(read_rgb(img_path, "frame"), dtype=np.float64)
+    mk = np.asarray(read_rgb(mask_path, "mask"), dtype=np.int32)
     if mk.shape != im.shape:
         return None, "frame and mask dimensions differ"
     h = im.shape[0]
@@ -85,6 +98,7 @@ def main():
     for d in args.directories:
         per = {}
         seen = set()
+        unreadable = set()
         problems = {key: [] for key in expected}
         for m in sorted(d.glob("*_mask.png")):
             img = m.with_name(m.name.removesuffix("_mask.png") + ".png")
@@ -95,7 +109,13 @@ def main():
                 if key in problems:
                     problems[key].append(f"missing frame {img.name} for {m.name}")
                 continue
-            r, problem = measure(img, m)
+            try:
+                r, problem = measure(img, m)
+            except ImageReadError as error:
+                incomplete = True
+                unreadable.add(key)
+                print(f"{d}: camera {key}: {error}", file=sys.stderr)
+                continue
             if r is not None:
                 seen.add(key)
                 per[img.stem] = r
@@ -112,7 +132,9 @@ def main():
                 if key in missing and not mask.is_file():
                     problems[key].append(f"missing mask {mask.name} for {img.name}")
             for key in sorted(missing):
-                details = problems[key] or [f"missing frame {key}.png and mask {key}_mask.png"]
+                details = problems[key]
+                if not details and key not in unreadable:
+                    details = [f"missing frame {key}.png and mask {key}_mask.png"]
                 for detail in details:
                     print(f"{d}: camera {key}: {detail}", file=sys.stderr)
         if per:
