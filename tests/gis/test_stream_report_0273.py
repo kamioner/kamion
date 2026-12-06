@@ -236,6 +236,17 @@ def test_full_gate_requires_continuous_frame_counter(timely_log, tmp_path, capsy
     ("t_s,working_set_mb\n0,5000\n1,5000\n2,5000\n", "2", 0, "VERIFIED", 1, 5000, None),
     ("t_s,working_set_mb\n0,5000\n1,6500\n2,5000\n", "2", 1, "VERIFIED", 1, 6500, "peak working set 6500 MB"),
     ("t_s,working_set_mb\n0,5000\n2,5000\n", "2", 0, "VERIFIED", 2, 5000, None),
+    ("t_s,working_set_mb\n1.00,5000\n2.00,5000\n", "1.00", 0, "VERIFIED", 1, 5000, None),
+    ("t_s,working_set_mb\n1.14,5000\n2.14,5000\n", "1.00", 0, "VERIFIED", 1, 5000, None),
+    ("t_s,working_set_mb\n1.14,5000\n2.13,5000\n", "1.00", 0, "VERIFIED", 0.99, 5000, None),
+    ("t_s,working_set_mb\n1.14,5000\n2.15,5000\n", "1.00", 1, "FAIL", 1.01, 5000,
+     "gap 1.01 s > 1.0 s (t_s from 1.14 s to 2.15 s)"),
+    ("t_s,working_set_mb\n0,5000\n1,5000\n", "0.99999999999999999999999999999", 1, "FAIL", 1, 5000,
+     "gap 1.0 s > 0.99999999999999999999999999999 s"),
+    ("t_s,working_set_mb\n1,5000\n2.00000000000000000000000000001,5000\n", "1", 1, "FAIL", 1, 5000,
+     "gap 1.00000000000000000000000000001 s > 1.0 s"),
+    ("t_s,working_set_mb\n1,5000\n1.00000000000000000000000000001,5000\n", "1", 0, "VERIFIED", 1e-29,
+     5000, None),
     ("working_set_mb\n5000\n5000\n", "2", 1, "FAIL", None, 5000, "missing 't_s' column"),
     ("t_s,working_set_mb\n2,5000\n1,5000\n", "2", 1, "FAIL", None, 5000, "line 3: t_s must strictly increase"),
     ("t_s,working_set_mb\n1,5000\n1,5000\n", "2", 1, "FAIL", None, 5000, "line 3: t_s must strictly increase"),
@@ -255,11 +266,15 @@ def test_full_gate_memory_coverage(timely_log, tmp_path, capsys, csv_contents, l
         args.extend(["--max-memory-gap-s", limit])
 
     assert sr.main(args + ["--json"]) == code
-    report = json.loads(capsys.readouterr().out)
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    report = json.loads(captured.out)
     coverage = report["memory_coverage"]
     assert coverage["status"] == status
     assert coverage["limit_s"] == (float(limit) if limit is not None else None)
     assert coverage["max_gap_s"] == gap
+    if gap is not None:
+        assert isinstance(coverage["max_gap_s"], float)
     if gap == 12:
         assert (coverage["from_s"], coverage["to_s"]) == (0, 12)
     assert report["memory"]["peak_working_set_mb"] == peak
@@ -268,7 +283,9 @@ def test_full_gate_memory_coverage(timely_log, tmp_path, capsys, csv_contents, l
         assert reason in report["gate_failures"][0]
 
     assert sr.main(args) == code
-    output = capsys.readouterr().out
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    output = captured.out
     assert f"memory coverage {status}" in output
     if gap is not None:
         assert f"max gap {float(gap)} s" in output

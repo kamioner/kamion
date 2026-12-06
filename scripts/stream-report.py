@@ -39,6 +39,7 @@ import csv
 import json
 import math
 import re
+from decimal import Decimal, InvalidOperation, localcontext
 import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -222,7 +223,26 @@ def memory_sample(raw: str | None) -> float | None:
     return value if math.isfinite(value) and value >= 0 else None
 
 
-def parse_memory(path: Path, *, max_gap_s: float | None = None) -> dict:
+def decimal_seconds(raw: str) -> Decimal | None:
+    numeric = memory_sample(raw)
+    if numeric is None:
+        return None
+    try:
+        value = Decimal(raw)
+    except InvalidOperation:
+        return None
+    # Keep input seconds in the range of the numeric report fields.
+    if numeric == 0:
+        return Decimal(0) if value.is_zero() else None
+    return value
+
+
+def display_seconds(value: Decimal) -> str:
+    numeric = str(float(value))
+    return numeric if Decimal(numeric) == value else str(value)
+
+
+def parse_memory(path: Path, *, max_gap_s: Decimal | None = None) -> dict:
     ws: list[float] = []
     priv: list[float] = []
     rejected_ws = 0
@@ -238,15 +258,21 @@ def parse_memory(path: Path, *, max_gap_s: float | None = None) -> dict:
                 time_error = "missing 't_s' column"
         for line, row in records:
             if max_gap_s is not None and time_error is None:
-                current_time = memory_sample(row["t_s"])
+                current_time = decimal_seconds(row["t_s"])
                 if current_time is None:
-                    time_error = f"line {line}: expected a finite, non-negative t_s, got {row['t_s']!r}"
+                    time_error = (f"line {line}: expected a finite, non-negative t_s in numeric report range, "
+                                  f"got {row['t_s']!r}")
                 elif previous_time is not None:
                     if current_time <= previous_time:
                         time_error = (f"line {line}: t_s must strictly increase "
-                                      f"(previous {previous_time} s, got {current_time} s)")
+                                      f"(previous {display_seconds(previous_time)} s, "
+                                      f"got {display_seconds(current_time)} s)")
                     else:
-                        gap = current_time - previous_time
+                        # Allow every place in both CSV values, including digits beyond the decimal context's default.
+                        exponent = min(current_time.as_tuple().exponent, previous_time.as_tuple().exponent)
+                        with localcontext() as context:
+                            context.prec = current_time.adjusted() - exponent + 1
+                            gap = current_time - previous_time
                         if largest_gap is None or gap > largest_gap[0]:
                             largest_gap = (gap, previous_time, current_time)
                 previous_time = current_time
@@ -271,16 +297,17 @@ def parse_memory(path: Path, *, max_gap_s: float | None = None) -> dict:
         "peak_private_mb": max(priv, default=None),
     }
     if max_gap_s is not None:
-        coverage = {"status": "FAIL", "limit_s": max_gap_s, "max_gap_s": None}
+        coverage = {"status": "FAIL", "limit_s": float(max_gap_s), "max_gap_s": None}
         if time_error is not None:
             coverage["error"] = time_error
         elif largest_gap is None:
             coverage["error"] = "need at least two memory timestamps to measure a gap"
         else:
             gap, start, end = largest_gap
-            coverage.update(max_gap_s=gap, from_s=start, to_s=end)
+            coverage.update(max_gap_s=float(gap), from_s=float(start), to_s=float(end))
             if gap > max_gap_s:
-                coverage["error"] = f"gap {gap} s > {max_gap_s} s (t_s from {start} s to {end} s)"
+                coverage["error"] = (f"gap {display_seconds(gap)} s > {display_seconds(max_gap_s)} s "
+                                     f"(t_s from {display_seconds(start)} s to {display_seconds(end)} s)")
             else:
                 coverage["status"] = "VERIFIED"
         stats["coverage"] = coverage
@@ -349,7 +376,7 @@ def main(argv: list[str] | None = None) -> int:
                          "in the selected session (repeatable, requires --full-gate).")
     ap.add_argument("--expect-last-frame", type=int, metavar="N",
                     help="Last frame number from independent metadata for the selected run (requires --full-gate).")
-    ap.add_argument("--max-memory-gap-s", type=float, metavar="SECONDS",
+    ap.add_argument("--max-memory-gap-s", metavar="SECONDS",
                     help="Maximum allowed gap between successive memory t_s samples (requires --full-gate).")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
@@ -357,10 +384,12 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("--expect-ready-scene requires --full-gate")
     if a.expect_last_frame is not None and not a.full_gate:
         ap.error("--expect-last-frame requires --full-gate")
+    max_memory_gap_s = None
     if a.max_memory_gap_s is not None:
         if not a.full_gate:
             ap.error("--max-memory-gap-s requires --full-gate")
-        if not math.isfinite(a.max_memory_gap_s) or a.max_memory_gap_s <= 0:
+        max_memory_gap_s = decimal_seconds(a.max_memory_gap_s)
+        if max_memory_gap_s is None or max_memory_gap_s <= 0:
             ap.error("--max-memory-gap-s must be finite and positive")
     if not math.isfinite(a.threshold_ms):
         ap.error('--threshold-ms must be finite')
@@ -386,7 +415,7 @@ def main(argv: list[str] | None = None) -> int:
         input_failures.append("--full-gate requires --memory-limit-mb")
     if a.memory is not None:
         try:
-            mem = parse_memory(a.memory, max_gap_s=a.max_memory_gap_s)
+            mem = parse_memory(a.memory, max_gap_s=max_memory_gap_s)
         except (OSError, UnicodeError, csv.Error) as exc:
             input_failures.append(f"cannot read --memory {a.memory}: {exc}")
     elif a.full_gate or a.memory_limit_mb is not None:
@@ -408,10 +437,10 @@ def main(argv: list[str] | None = None) -> int:
             input_failures.append(f"--frames {a.frames}: rejected {rejected} frame_ms sample(s)")
         if mem is not None and (rejected := mem["rejected_working_set_samples"]):
             input_failures.append(f"--memory {a.memory}: rejected {rejected} working_set_mb sample(s)")
-        memory_coverage = {"status": "UNVERIFIED", "limit_s": a.max_memory_gap_s, "max_gap_s": None}
-        if a.max_memory_gap_s is not None:
+        memory_coverage = {"status": "UNVERIFIED", "limit_s": None, "max_gap_s": None}
+        if max_memory_gap_s is not None:
             if mem is None:
-                memory_coverage["status"] = "FAIL"
+                memory_coverage.update(status="FAIL", limit_s=float(max_memory_gap_s))
             else:
                 memory_coverage = mem.pop("coverage")
                 if error := memory_coverage.get("error"):
