@@ -361,24 +361,7 @@ def test_straight_bands_match_runner_scenario(name, runner_variant, launch_secon
     limits = {(c['metric'], c.get('arg')): f"{c['min']}..{c['max']}"
               for c in checks if c.get('variant') == runner_variant and 'min' in c and 'max' in c}
 
-    dt = 0.01
-    elapsed = np.arange(0, launch_seconds + 9, dt) - 1
-    braking = elapsed >= launch_seconds + 4
-    speed = 80 * np.minimum(np.clip(elapsed / launch_seconds, 0, 1),
-                            np.clip(1 - (elapsed - launch_seconds - 4) / 3.6, 0, 1))
-    result = gate12_telemetry.analyse_straight(name, {
-        't': elapsed + 1,
-        'x': np.cumsum(speed / 3.6 * dt),
-        'z': np.zeros_like(elapsed),
-        'speed_kmh': speed,
-        'vel_x': speed / 3.6,
-        'vel_y': np.zeros_like(elapsed),
-        'vel_z': np.zeros_like(elapsed),
-        'throttle_in': (elapsed >= 0) & ~braking,
-        'brake_in': braking | (elapsed < 0),
-        'config_id': np.full(elapsed.size, 'straight_0_80_0'),
-        **dict.fromkeys(TRACTOR_SLIPS + (() if runner_variant == 'solo' else TRAILER_SLIPS), np.zeros_like(elapsed)),
-    })
+    result = gate12_telemetry.analyse_straight(name, straight_trace(launch_seconds, runner_variant != 'solo'))
     bands = {c['metric']: c['limit'] for c in result['checks']}
     assert bands['t_0_60_s'] == limits['time_to_kmh', 60]
     assert bands['t_0_80_s'] == limits['time_to_kmh', 80]
@@ -386,9 +369,111 @@ def test_straight_bands_match_runner_scenario(name, runner_variant, launch_secon
     assert result['pass']
 
 
+def straight_trace(launch_seconds, combination):
+    dt = 0.01
+    elapsed = np.arange(0, launch_seconds + 9, dt) - 1
+    braking = elapsed >= launch_seconds + 4
+    speed = 80 * np.minimum(np.clip(elapsed / launch_seconds, 0, 1),
+                            np.clip(1 - (elapsed - launch_seconds - 4) / 3.6, 0, 1))
+    trace = {
+        't': elapsed + 1,
+        'x': np.cumsum(speed / 3.6 * dt),
+        'z': np.zeros_like(elapsed),
+        'speed_kmh': speed,
+        'vel_x': speed / 3.6,
+        'vel_y': np.zeros_like(elapsed),
+        'vel_z': np.zeros_like(elapsed),
+        'throttle_in': ((elapsed >= 0) & ~braking).astype(int),
+        'brake_in': (braking | (elapsed < 0)).astype(int),
+        'config_id': np.full(elapsed.size, 'straight_0_80_0'),
+        **dict.fromkeys(TRACTOR_SLIPS + (TRAILER_SLIPS if combination else ()), np.zeros_like(elapsed)),
+    }
+    if combination:
+        trace.update(coupled=np.ones_like(elapsed), fifth_wheel_err_mm=np.full_like(elapsed, 0.17),
+                     articulation_deg=np.full_like(elapsed, 0.2))
+    return trace
+
+
+@pytest.mark.parametrize(('run', 'launch_seconds'), [('s080_empty', 26), ('s080_40t', 48)])
+@pytest.mark.parametrize(('updates', 'offset', 'expected'), [
+    ({}, None, {}),
+    ({'fifth_wheel_err_mm': 7, 'articulation_deg': -3}, None,
+     {'fifth_wheel_err_mm': 'out_of_range', 'articulation_deg': 'out_of_range'}),
+    ({'coupled': 0}, None, {'coupled': 'not_coupled'}),
+    ({'coupled': None}, None, {'coupled': 'missing_column'}),
+    ({'coupled': 0}, 'braking', {'coupled': 'not_coupled'}),
+    ({'coupled': 0.75}, 'launch', {'coupled': 'not_coupled'}),
+    ({'coupled': 'nan'}, 'stop', {'coupled': 'non_finite'}),
+    ({'fifth_wheel_err_mm': None, 'articulation_deg': None}, None,
+     {'fifth_wheel_err_mm': 'missing_column', 'articulation_deg': 'missing_column'}),
+    ({'fifth_wheel_err_mm': '', 'articulation_deg': 'inf'}, 'braking',
+     {'fifth_wheel_err_mm': 'non_finite', 'articulation_deg': 'non_finite'}),
+    ({'fifth_wheel_err_mm': '-inf', 'articulation_deg': ''}, 'launch',
+     {'fifth_wheel_err_mm': 'non_finite', 'articulation_deg': 'non_finite'}),
+    ({'coupled': 0, 'fifth_wheel_err_mm': 'nan', 'articulation_deg': 'nan'}, 'outside', {}),
+])
+def test_straight_combination_report(tmp_path, run, launch_seconds, updates, offset, expected):
+    trace = straight_trace(launch_seconds, combination=True)
+    control = gate12_telemetry.analyse_straight(run, trace)
+    launch = int(np.flatnonzero(trace['throttle_in'])[0])
+    braking = int(np.flatnonzero(trace['brake_in'][launch:])[0]) + launch
+    stop = int(np.flatnonzero(trace['speed_kmh'][braking:] / 3.6 < 0.05)[0]) + braking
+    indices = {'launch': launch, 'braking': braking + 5, 'stop': stop}
+    for channel, value in updates.items():
+        if value is None:
+            del trace[channel]
+        elif offset is None:
+            trace[channel][:] = value
+        else:
+            trace[channel] = trace[channel].astype(object)
+            trace[channel][[launch - 1, stop + 1] if offset == 'outside' else indices[offset]] = value
+    write_trace(tmp_path, run, trace)
+    gate12_telemetry.main(str(tmp_path))
+
+    summary = json.loads((tmp_path / 'gate12-summary.json').read_text(encoding='utf-8'))
+    physics = summary['devices']['synthetic'][run]['physics']
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    assert control['pass'] and physics['pass'] is (not expected)
+    errors = physics.get('combination_data_errors', [])
+    assert {error['channel']: error['reason'] for error in errors} == expected
+    for error in errors:
+        channel, reason = error['channel'], error['reason'].replace('_', ' ')
+        if error['reason'] == 'missing_column':
+            assert error == {'channel': channel, 'reason': 'missing_column'}
+            assert f'{channel}: missing column' in report
+        else:
+            sample = indices.get(offset, launch) + 1
+            assert error['sample'] == sample
+            assert f"{channel}: sample {sample}: {error['value']} ({reason})" in report
+    for metric in ('stop_distance_m', 'stop_time_s', 'mfdd_ms2', 'wheel_lock_time_s',
+                   'wheel_slip_coverage', 't_0_80_s'):
+        assert physics[metric] == control[metric]
+
+
+def test_straight_combination_requires_stop_sample():
+    trace = straight_trace(26, combination=True)
+    trace = {key: values[:-200] for key, values in trace.items()}
+    result = gate12_telemetry.analyse_straight('s080_empty', trace)
+    assert not result['pass']
+    assert result['combination_data_errors'] == [{'reason': 'missing_launch_to_stop_window'}]
+    assert not next(c for c in result['checks'] if c['metric'] == 'coupling_confirmed')['pass']
+
+
 @pytest.mark.parametrize(('name', 'preset'), [('s080_solo', 'solo'), ('s080_24t', '24t')])
 def test_straight_offline_names(name, preset):
     assert gate12_telemetry.straight_preset(name) == preset
+
+
+def test_straight_24t_offline_import(tmp_path):
+    trace = straight_trace(34, combination=True)
+    write_trace(tmp_path, 's080_24t', trace)
+    gate12_telemetry.main(str(tmp_path))
+    summary = json.loads((tmp_path / 'gate12-summary.json').read_text(encoding='utf-8'))
+    result = summary['devices']['synthetic']['s080_24t']['physics']
+    assert result['preset'] == '24t'
+    assert result['pass']
+    assert result['fifth_wheel_err_mm_max'] == 0.17
+    assert result['max_abs_articulation_deg'] == 0.2
 
 
 @pytest.mark.parametrize('name', ['s080_40T', 's080_laden40', 's080_solo_extra', 'S080_40t', 's080'])

@@ -17,6 +17,9 @@ Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKIN
               Run directory names are case-sensitive. Unsupported IDs are reported with the source CSV and have no band checks.
               Wheel-lock checks require a recognized recording configuration and finite samples for every recorded wheel
               while moving during the stop. Slip diagnostics use 1-based data rows, excluding the CSV header.
+  s080_empty, s080_40t
+              Require coupled=1 and finite fifth wheel and articulation measurements from the first throttle sample
+              through the first stop sample, inclusive. Diagnostics also use 1-based data rows.
   s080_solo_N repeatability of time 0->60 / 0->80 km/h over the three runs: max deviation from the mean <= 3 % (gate 1)
               Both series require runs 1..3 with passing physics checks and finite, positive times for both metrics.
 Frame metrics (p50/p95/p99, PSS, temperature) are copied from metrics.json; physics cost per step from step_us.
@@ -41,7 +44,9 @@ REPEAT_LIMIT = 0.03
 REPEAT_RUN_COUNT = 3
 SPEED_STD_LIMIT = 1.5
 FW_ERR_LIMIT = 5.0
+STRAIGHT_ARTICULATION_LIMIT = 2.0
 CIRCLE_COMBINATION_RUNS = {'c50_empty', 'c50_40t'}
+STRAIGHT_GATE_COMBINATION_RUNS = {'s080_empty', 's080_40t'}
 
 
 def load_csv(path):
@@ -246,6 +251,45 @@ def check_wheel_slip(d, out, preset, moving_rows, dt):
     out['wheel_slip_coverage'] = 'INCOMPLETE' if errors else 'COMPLETE'
 
 
+def check_straight_combination(d, out, launch, stop):
+    complete_window = launch is not None and stop is not None
+    errors = [] if complete_window else [{'reason': 'missing_launch_to_stop_window'}]
+    checks = []
+    for channel, metric, maximum in (
+        ('coupled', 'coupling_confirmed', None),
+        ('fifth_wheel_err_mm', 'fifth_wheel_err_mm_max', FW_ERR_LIMIT),
+        ('articulation_deg', 'max_abs_articulation_deg', STRAIGHT_ARTICULATION_LIMIT),
+    ):
+        limit = 'coupled=1 throughout launch to stop' if maximum is None else f'<= {maximum}'
+        value = None
+        passed = False
+        if channel not in d:
+            errors.append({'channel': channel, 'reason': 'missing_column'})
+        elif complete_window:
+            samples = d[channel][launch:stop + 1]
+            finite = np.isfinite(samples)
+            if maximum is None:
+                valid = samples == 1
+                value = int(np.count_nonzero(valid))
+                limit = f'== {samples.size} launch-to-stop samples (coupled=1)'
+            else:
+                magnitude = np.abs(samples)
+                valid = finite & (magnitude <= maximum)
+                value = float(magnitude.max()) if finite.all() else None
+                out[metric] = value
+            bad = np.flatnonzero(~valid)
+            passed = not bad.size
+            if bad.size:
+                first = bad[0]
+                reason = 'not_coupled' if maximum is None else 'out_of_range'
+                errors.append({'channel': channel, 'reason': reason if finite[first] else 'non_finite',
+                               'sample': int(launch + first + 1), 'value': str(samples[first])})
+        checks.append((metric, value, limit, passed))
+    if errors:
+        out['combination_data_errors'] = errors
+    return checks
+
+
 def analyse_straight(name, d):
     """Autopilot straight080 run (ADR 0195): same metric definitions as the .NET runner (Sim/Metrics.cs)."""
     preset = straight_preset(name)
@@ -272,8 +316,11 @@ def analyse_straight(name, d):
     th, br = d['throttle_in'], d['brake_in']
     x, z = d['x'], d['z']
     ith = np.nonzero(th > 0.01)[0]
+    require_combination = name in STRAIGHT_GATE_COMBINATION_RUNS
     if not ith.size or ith[0] == 0:
         checks.append(('launch_recorded', 0, 'throttle step inside the recording', False))
+        if require_combination:
+            checks.extend(check_straight_combination(d, out, None, None))
         out['checks'] = [{'metric': c[0], 'value': c[1], 'limit': c[2], 'pass': bool(c[3])} for c in checks]
         out['pass'] = False
         return out
@@ -289,6 +336,7 @@ def analyse_straight(name, d):
     # brake onset: first rising edge of the pedal after the throttle step
     rise = np.nonzero((br[1:] > 0.05) & (br[:-1] <= 0.05))[0] + 1
     rise = rise[rise > i0]
+    ie = None
     if rise.size:
         ib = int(rise[0])
         if i80.size:
@@ -332,12 +380,14 @@ def analyse_straight(name, d):
     checks.append(('stop_lat_dev_m', sl, f'<= {LAT_DEV_LIMIT}', sl is not None and sl <= LAT_DEV_LIMIT))
     lk = out.get('wheel_lock_time_s')
     checks.append(('wheel_lock_time_s', lk, f'<= {LOCK_LIMIT_S}', lk is not None and lk <= LOCK_LIMIT_S))
-    if 'fifth_wheel_err_mm' in d and 'coupled' in d and np.nanmax(d['coupled']) > 0.5:
+    if require_combination:
+        checks.extend(check_straight_combination(d, out, i0, ie))
+    elif 'fifth_wheel_err_mm' in d and 'coupled' in d and np.nanmax(d['coupled']) > 0.5:
         out['fifth_wheel_err_mm_max'] = float(np.nanmax(np.abs(d['fifth_wheel_err_mm'])))
         checks.append(('fifth_wheel_err_mm_max', out['fifth_wheel_err_mm_max'], f'<= {FW_ERR_LIMIT}', out['fifth_wheel_err_mm_max'] <= FW_ERR_LIMIT))
         if 'articulation_deg' in d:
             out['max_abs_articulation_deg'] = float(np.nanmax(np.abs(d['articulation_deg'][i0:])))
-            checks.append(('max_abs_articulation_deg', out['max_abs_articulation_deg'], '<= 2.0', out['max_abs_articulation_deg'] <= 2.0))
+            checks.append(('max_abs_articulation_deg', out['max_abs_articulation_deg'], f'<= {STRAIGHT_ARTICULATION_LIMIT}', out['max_abs_articulation_deg'] <= STRAIGHT_ARTICULATION_LIMIT))
     out['checks'] = [{'metric': c[0], 'value': c[1], 'limit': c[2], 'pass': bool(c[3])} for c in checks]
     out['pass'] = all(c[3] for c in checks)
     return out
@@ -422,7 +472,8 @@ def main(root):
             note = ', '.join(f"{k}={ph[k]:.4g}" for k in ('drift_m', 't_0_30_s', 't_0_target95_s', 'speed_std_kmh', 't_0_60_s', 't_0_80_s', 's_0_80_m',
                                                            'stop_distance_m', 'mfdd_ms2', 'max_decel_ms2', 'max_abs_slip', 'wheel_lock_time_s',
                                                            'observed_wheel_lock_time_s',
-                                                           'stop_lat_dev_m', 'max_dv_step_ms', 'fifth_wheel_err_mm_max') if isinstance(ph.get(k), (int, float)))
+                                                           'stop_lat_dev_m', 'max_dv_step_ms', 'fifth_wheel_err_mm_max',
+                                                           'max_abs_articulation_deg') if isinstance(ph.get(k), (int, float)))
             if ph.get('error'):
                 note = f"{ph['error']} ({r['telemetry_csv']})"
             for error in ph.get('velocity_data_errors', []):
@@ -438,6 +489,12 @@ def main(root):
                               if error['reason'] == 'non_finite' else error['reason'].replace('_', ' '))
                     details.append(f'{channel}: {detail}' if channel else detail)
                 note = ', '.join(filter(None, (note, *details)))
+            for error in ph.get('combination_data_errors', []):
+                channel = error.get('channel')
+                reason = error['reason'].replace('_', ' ')
+                detail = (f"sample {error['sample']}: {error['value']} ({reason})"
+                          if 'sample' in error else reason)
+                note = ', '.join(filter(None, (note, f'{channel}: {detail}' if channel else detail)))
             status = 'PASS' if ph.get('pass') else 'FAIL' if ph else 'no telemetry'
             if fails:
                 status += ' ' + ','.join(fails)

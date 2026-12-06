@@ -3741,3 +3741,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b578-s25/proba.py przed`.
 - Krok 2. Sonda przed zmianą: 5/7 PASS, w tym odczepienie całego przejazdu, brak kolumny, pojedyncze odczepienie przy hamowaniu i pusta próbka siodła. Nieskończony kąt dał FAIL bez wskazania wiersza.
 - Następny krok: wdrożyć walidację pełnego okna i uruchomić `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`.
+- Krok 3. Dodano wymagane próbki sprzęgu i geometrii z okna od pierwszego gazu do pierwszej próbki zatrzymania włącznie, wraz z diagnostyką JSON/Markdown. Pierwszą próbę testów zakłócił zapis flag jako True/False zamiast 1/0 w syntetycznych CSV. Po skorygowaniu zapisu: 88/88 PASS.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b578-s25/proba.py po`, następnie budżety GIS, audio i perf.
