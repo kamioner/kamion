@@ -3510,3 +3510,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Skan 93 par delta2 w obu kierunkach: 638/638 skojarzeń, 0 zmian, cztery pary bez wspólnej krawędzi bbox. Budżety 77/77, perf 111/111. Obejrzano trzy plansze regresji i cztery archiwalne kadry High, zweryfikowano SHA-256 źródeł kadrów.
 - Następny krok: `Get-Content artifacts/codex-b536-s25/audio.log -Tail 6` i zapis raportu z kompletem dowodów.
+
+- Krok 4. Audio 286/286 z jednym ostrzeżeniem o długości okna Welch. Raport i 16 plików dowodowych skopiowano do centralnego artifacts/codex-b536-s25; porównano SHA-256 kopii. Kafle do odświeżenia: 0. Świeże VQA #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12 i przejęciu gałęzi: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B tools/worldgen/qa/seam_z.py s8-02:s8-03 s8-03:s8-02 --ways 183625711 --json "$dowody/b536-s8.json"`.
