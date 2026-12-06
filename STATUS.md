@@ -3521,3 +3521,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Atrapa zapisuje pełne PNG w zadanych rozmiarach. W przebiegu bazowym wszystkie pięć prób z błędnym rozmiarem uzyskało kod 0, w tym obie sygnatury zamknięcia. Poprawna macierz zapisała 9/9 kadrów.
 - Następny krok po wdrożeniu kontroli: `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1`.
+
+- Krok 3. Wspólna kontrola głównych PNG porównuje oba wymiary. Macierz wyznacza rozmiar z konfiguracji katalogu. Zaktualizowano ADR 0051.
+- Następny krok: `pwsh -NoProfile -File tests/scripts/test-visual-qa.ps1` i bramki GIS, audio, perf.

@@ -18,7 +18,7 @@ param(
     [ValidateSet('Low', 'Medium', 'High', 'Ultra')] [string]$Tier = 'Medium',
     [string]$OutputDir,
     [ValidateSet('', 'clear', 'overcast', 'lowsun', 'dusk', 'night')] [string]$Lighting = '',
-    # Comma-separated camera IDs. Every requested camera must yield a fresh, readable main PNG.
+    # Comma-separated camera IDs. Every requested camera must yield a fresh, readable main PNG of the expected size.
     [string]$Cameras = '',
     [ValidateSet('', 'on', 'off')] [string]$WideGlass = '',
     # Optional CPU-estimate detail for one camera; writes one TSV row per visible submesh.
@@ -76,7 +76,7 @@ $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/env.ps1"
 . "$PSScriptRoot/visual-qa-materials.ps1"
 
-function Assert-VisualQaPng([string]$Path) {
+function Get-VisualQaPngSize([string]$Path) {
     $stream = [IO.File]::OpenRead($Path)
     try {
         # The Windows decoder can return pixels from a prefix of a PNG. Require the complete IEND chunk as well.
@@ -93,6 +93,7 @@ function Assert-VisualQaPng([string]$Path) {
         $stride = [int][Math]::Ceiling($frame.PixelWidth * $frame.Format.BitsPerPixel / 8.0)
         $pixels = [byte[]]::new($stride * $frame.PixelHeight)
         $frame.CopyPixels($pixels, $stride, 0)
+        return "$($frame.PixelWidth)x$($frame.PixelHeight)"
     }
     finally {
         $stream.Dispose()
@@ -152,15 +153,19 @@ if (-not $hasRenderCount -and $result -and $result.Line -match 'VISUALQA_RESULT:
     Write-Host 'visual-qa: missing or invalid rendered count in VISUALQA_RESULT.' -ForegroundColor Red
 }
 if ($hasRenderCount -or $Cameras) {
-    $frameDirs = @($OutputDir)
+    $frameSizes = [ordered]@{}
     if ($env:KAMION_QA_NAV_MATRIX -eq '1') {
         # The runner writes one camera PNG per resolution/weather pair in navigation matrix mode.
-        $frameDirs = foreach ($size in '1280x720', '1920x1080', '2560x1080') {
+        foreach ($size in '1280x720', '1920x1080', '2560x1080') {
             foreach ($light in 'clear', 'overcast', 'night') {
-                Join-Path $OutputDir "$size-$light"
+                $frameSizes[(Join-Path $OutputDir "$size-$light")] = $size
             }
         }
     }
+    else {
+        $frameSizes[[IO.Path]::TrimEndingDirectorySeparator($OutputDir)] = "${Width}x${Height}"
+    }
+    $frameDirs = @($frameSizes.Keys)
     $freshFrames = @(Get-ChildItem -LiteralPath $frameDirs -File -Filter '*.png' -ErrorAction SilentlyContinue |
         Where-Object {
             $_.LastWriteTimeUtc -ge $runStart -and $_.Length -gt 0 -and
@@ -181,7 +186,11 @@ if ($hasRenderCount -or $Cameras) {
         Add-Type -AssemblyName PresentationCore
         $readableFrames = @(foreach ($frame in $freshFrames) {
             try {
-                Assert-VisualQaPng $frame.FullName
+                $actualSize = Get-VisualQaPngSize $frame.FullName
+                $expectedSize = $frameSizes[$frame.DirectoryName]
+                if ($actualSize -cne $expectedSize) {
+                    throw "expected $expectedSize, got $actualSize"
+                }
                 $frame
             }
             catch {
@@ -222,7 +231,7 @@ if ($code -eq -1073741819 -and $framesComplete) {
 # ADR 0083: second shutdown flake of 6000.3.28f1 (2 of 18 runs in truck-ext-r10): the runner finished, every frame is on
 # disk, the editor reaches "Cleanup mono", then "abort_threads: Failed aborting id ..." and the process ends with a
 # non-zero code and NO crash stack (the log just stops after "debugger-agent: Unable to listen"). Accept only when all of
-# it is proven: VISUALQA_RESULT: OK rendered=N, N fresh readable PNGs, "Cleanup mono" and the abort_threads line AFTER the result
+# it is proven: VISUALQA_RESULT: OK rendered=N, N fresh readable PNGs of the expected size, "Cleanup mono" and the abort_threads line AFTER the result
 # line, and no crash marker anywhere in the log. Anything else stays a failure.
 if ($code -ne 0 -and $framesComplete) {
     $after = $result.LineNumber
