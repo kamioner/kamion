@@ -3761,3 +3761,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r96-s25
 - Krok 1. Przeczytano zasady, standard grafiki, ADR 0010, 0196, 0266, 0291, 0333, HANDOVER i raport rundy 95. Wykluczono powtórki dotyczące warunków D3D (B-253) i pary startów (B-374).
 - Następny krok po przygotowaniu sondy `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r96-s25/proba.py`.
+
+- Krok 2. CLI odtworzył dwie usterki. Przy 35% CPU tła podanie NaN zmienia 13 zakłóconych klatek na 13 czystych z kodem 0. Ucięcie pierwszej pary PNG przerywa pomiar zacieków tracebackiem, gubiąc drugi kadr o 264 px zacieków.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py tools/pcperf/tests/test_pacing_attribution.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
