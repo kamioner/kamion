@@ -7,6 +7,12 @@ overrides:
     confidence: "WORKING_VALUE (published road mesh, PL-EVRF2007-NH)"
     verify: "seam_z.py bialystok-dojlidy:bialystok-mickiewicza --ways 1525885356; check the short approach grade"
     set: {z: 140.296, seam_z_lock: true}
+  - id: build12-mickiewicza-w1525885356-end
+    target: {node: n13907921957}
+    reason: "Use the pinned NMT sample at the end of the service road (139.05 m); the 3 m neighbourhood median pulls the short approach below it."
+    confidence: "WORKING_VALUE (2025 NMT node, PL-EVRF2007-NH)"
+    verify: "Check the service chain against the 12% grade gate."
+    set: {z: 139.05}
   - id: dk19-piastowska-seam-s-approach-width
     target: {osm_way: [1329465432, 440321719, 564770249]}
     reason: >-

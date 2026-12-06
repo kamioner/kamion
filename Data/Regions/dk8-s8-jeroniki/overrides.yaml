@@ -101,6 +101,13 @@ overrides:
     confidence: "WORKING_VALUE (continuity datum from GLB/NMT)"
     verify: "seam_z.py dk65-01:dk8-s8-jeroniki --ways 1151531629; inspect grades and clearance"
     set: {z: 125.448, seam_z_lock: true}
+  - id: build12-jeroniki-w1151531629-carriageway
+    kind: carriageway_priority
+    keep_edge: "w1151531629:2081020070-10712325913"
+    clip_edge: "w305447699:2081020070-8860869968"
+    reason: "At the shared approach to n2081020070 the S8 carriageway and its left asphalt strip cover the lower ramp. Give the ramp ownership only inside its generated footprint."
+    confidence: "WORKING_VALUE (source IDs and overlap measured on the road and collision meshes)"
+    verify: "Check one surface at EPSG:2180 (769368.977, 595199.000), both S8 through lanes, the shared wedge, and collision."
   - id: build12-seam-z-w1178788226-594414
     target: {node: "Bw1178788226:10951775659-10951775657:0e"}
     reason: "BUILD-12 bialystok-porosly / dk8-s8-jeroniki: intermediate level between 2022 and 2025 NMT profiles."

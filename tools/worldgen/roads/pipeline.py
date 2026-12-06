@@ -198,6 +198,7 @@ def build(region_id: str, built_up: bool = True, hf: P.Heightfield | None = None
         M.build_patch(buf, net, j, stats=stats["patch"])
         if collision:
             M.build_patch(buf, net, j, coarse=True)
+    stats["carriageway_priority"] = M.apply_carriageway_priority(buf, net, overrides)
     GO.build(buf, net, gore_plan)                                    # paved gores / P-21 (ADR 0077)
     net.gore_zones = GO.p21_zones(gore_plan)                         # ADR 0293 (B): painted by the marking stage
     stats["compact_roundabouts"] = CR.build(buf, net, juncs)         # ADR 0218 5c: apron annulus + centre island

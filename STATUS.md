@@ -3678,3 +3678,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odtworzono próbki na dokładnej granicy siatki NMT. Mickiewicza odzyskał 34 próbki, w tym 140,54 m dla w1525885356. Dodano kotwicę asfaltu Mickiewicza, poprzeczny warunek Jeronik i korektę wewnętrznego węzła trójramiennego przy Porosłach. Odbiór siatki w toku.
 - Następny krok: Get-Content artifacts/codex-build12-seamfix-s25/before.log -Tail 30
+
+- Próbka źródłowa z dwóch przebiegów potwierdziła dwa emitery górnej warstwy w1151531629: główną wstęgę w305447699 i jej lewy pas asfaltowy. Współrzędne 769368,977 / 595198,850: 125,806 m nad profilem 125,461 m. Generator wycina z obu siatek wyłącznie ich wspólną powierzchnię, zgodnie z override dwóch krawędzi. W Mickiewiczu użyto źródłowej próbki 139,05 m na końcu drogi, by po przypięciu szwu zmieścić się w limicie pochylenia.
+- Następny krok: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u artifacts/codex-build12-seamfix-s25/offline.py artifacts/codex-build12-seamfix-s25/after dk8-s8-jeroniki bialystok-mickiewicza
