@@ -3708,3 +3708,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 1. Przeczytano zasady, standard grafiki i ADR 0196. Po przeglądzie HANDOVER, kodu i raportów potwierdzono otwarte B-573. Baza 161a48889 pomija skrajny wiersz i kolumnę.
 - Krok 2. CLI na wejściach z rundy 90 zwróciło 0,00 dla dolnej oraz 60 000 000,00 dla prawej krawędzi. Zachowano wejścia i log bazowy.
 - Następny krok — po dodaniu regresji uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
+- Krok 3. Regresje CLI potwierdziły 4 oczekiwane niepowodzenia na bazie i 7 zaliczeń. Dla pary 3×2 suma pozioma wynosi 18, pionowa 14.
+- Następny krok — usunąć obcięcie różnic na obu osiach i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
