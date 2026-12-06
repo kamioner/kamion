@@ -3842,3 +3842,7 @@ Następny krok po pomiarze: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cl
 ### codex-build12-integ4-s25 · WIP 6
 Nawigacja PASS. 81/81 KRTG i KNAV, 0 lokalnych restrykcji, 26 tych samych via-way, 94/94 pytest, oba preflighty PBF PASS.
 Następny krok po pomiarze: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ4-s25/compare.py seams
+
+### codex-build12-integ4-s25 · WIP 7
+Powtórzony podstawowy seam_z na 93 parach integ3 daje 596 PASS, 0 FAIL i 42 UNVERIFIED. Na osi w310634008 dodatkowy pomiar pomostu daje 0,00505 m LOD0 i 0,00509 m kolizji.
+Następny krok po zakończeniu bieżącego audytu geometrii: porównaj rejestr poleceniem & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ4-s25/compare.py seams
