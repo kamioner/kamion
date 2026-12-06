@@ -3793,3 +3793,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### 2026-12-06 — codex-b586-s25, odbiór offline PASS
 - Pełny przebieg: 124/124 (47 testów CLI i 77 w czterech modułach budżetowych). Porównano PNG i logi obu trybów. Unity #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b586-s25/WYNIKI.md'`; wykonać sekcję „Kontrola lidera po publikacji #12”.
+
+## codex-b589-s25
+- Krok 1. Sprawdzono zasady, ADR 0010/0060, HANDOVER, historię skryptu i raporty. B-589 otwarte. Na wejściach rundy 98 komplet, brak maski i czarna maska zwracają kod 0. Druga kamera zachowuje 221 200 px i p50 20,2%.
+- Następny krok po wdrożeniu trybu ścisłego – `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py`.
