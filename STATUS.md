@@ -3663,3 +3663,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. Testy PC/GIS 428/428, perf 111/111 i audio 286/286. Obejrzano planszę sondy oraz archiwalne High clear i overcast. Kafle do odświeżenia: 0. Kontrola playera i świeżych kadrów #12: UNVERIFIED.
 - WYNIKI.md i dowody skopiowano do centralnego artifacts/codex-b560-s25. Zgodność SHA-256 407/407 skopiowanych plików.
 - Następny krok lidera po publikacji #12: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B tools/pcperf/pc_metrics.py <katalog-pomiaru> --class zalecany --out <nowy-prefiks> i porównanie liczników z [PCMET] done.
+
+## codex-b562-s25
+- Krok 1. Sprawdzono zasady, ADR 0273, HANDOVER i raporty. Parser nie obsługuje odrzucenia sceny bez `WorldRegionRoot`. Sonda bazowa zapisana w `artifacts/codex-b562-s25/before/`, kody 0/0/1/0.
+- Następny krok: `git diff -- scripts/stream-report.py tests/gis/test_stream_report_0273.py docs/adr/0273-swiat-streaming-kafli-paczki-jako-dystrybucja.md` po dodaniu obsługi parsera i testów.
