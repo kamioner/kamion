@@ -3750,3 +3750,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dwie sondy potwierdziły wynik kod 0 przy zmienionym wejściu. B-580 zamienia mediany CPU/GPU 9 i 36 ms oraz zmienia 2/2 na 0/2. B-581 przesuwa odczyt względem nawrotu o 301 ms przy 52 wierszach w obu fazach. Budżety GIS 77/77. Sprawdzono skróty czterech archiwalnych klatek High.
 - Następny krok: `Get-Content artifacts/codex-backlog-r94-s25/sonda/wyniki.json`, obejrzeć PNG i opublikować WYNIKI.md.
+
+### codex-backlog-r94-s25 · WIP 4
+
+- Obejrzano PNG sond i cztery archiwalne ujęcia High clear/overcast przed i po delcie 2. Testy: GIS 77/77, perf 22/22, audio 19/19. Opublikowano WYNIKI.md z B-580 i B-581 oraz zweryfikowano SHA-256 wszystkich 42 skopiowanych plików. Świeże renderingi #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r94-s25/WYNIKI.md i zlecić oba wpisy na osobnych gałęziach.
