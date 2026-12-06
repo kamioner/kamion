@@ -3745,3 +3745,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-X','utf8','-B','artifacts/codex-b579-s25/proba.py','po')`, potem pełne zestawy GIS, audio i perf.
 - Krok 4. PASS offline: sonda 7/7 zachowała wszystkie WAV, a osobne uruchomienie CLI zwróciło 0 i −17,68 LUFS / −17,92 dBTP. GIS 77/77, audio 305/305 (ostrzeżenie Welcha), perf 111/111. Obejrzano planszę sondy i cztery archiwalne PNG High clear/overcast po sprawdzeniu SHA-256 źródeł i podglądów.
 - Następny krok: `Get-Content artifacts/codex-b579-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować dowody do centralnego katalogu.
+- Krok 5. Opublikowano WYNIKI.md z obrazami, logami i propozycjami statusów, SHA-256 zgodne dla 76/76 plików. Odbiór nagrań i świeżych kadrów #12 UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b579-s25` i kontrola programu D92 oraz High clear/overcast według WYNIKI.md.
