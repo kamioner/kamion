@@ -3731,3 +3731,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `git diff -- scripts/gate3_evidence.py tests/gate3/test_texture_budget.py` po dodaniu walidacji i regresji.
 - Krok 3. Gate 3 waliduje est_android_bytes jako nieujemny Int64 z eksportera. Wadliwe wartości wykluczono z sumy i rankingu. Zachowano kontrole wymiarów, kompresji, map bazowych i tierów. Dodano regresje CLI.
 - Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3` oraz sonda `proba.py po`, budżety GIS, audio i perf.
+- Krok 4. Gate 3 160 PASS i 6 pominiętych, budżety GIS 77/77, audio 303/303 (ostrzeżenie Welcha), perf 111/111. Próba po daje FAIL/1 i 65,0 MB dla sześciu wadliwych wejść. Poprawne kontrole zachowały kody i sumy.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b576-s25/porownaj.py`, następnie obejrzenie PNG i publikacja WYNIKI.md.
