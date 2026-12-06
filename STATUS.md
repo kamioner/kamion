@@ -3499,3 +3499,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone 365/365 testów łączonych i 77/77 w osobnym przebiegu bramek budżetowych. WYNIKI.md zawiera listę plików i SHA.
 - Następny krok lidera po odbiorze ADR 0360: `git merge --no-ff codex-build12-krtg-s25`, a potem ścisły audyt z przypiętym PBF według WYNIKI.md.
+
+## codex-backlog-r73-s25
+
+- Krok 1. Przeczytano reguły repozytorium i raport rundy 72. Baza audytu `f51607ce9`. Wytypowano trzy przypadki w różnych plikach do odtworzenia na danych syntetycznych.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r73-s25/proba.py`.
