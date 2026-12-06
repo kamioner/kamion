@@ -167,6 +167,41 @@ def test_complete_cycles_reject_inconsistent_declared_duration(tmp_path, declare
         load_cycles(trace)
 
 
+@pytest.mark.parametrize(("observed_ms", "phase"), (
+    (149, "0.5"),
+    (152, "0.5"),
+    (150, "0.49"),
+    (150, "0.9"),
+))
+def test_cli_rejects_inconsistent_reversal_without_publishing(audit, capsys, observed_ms, phase):
+    _, output = audit
+    trace = output.parent / "events.csv"
+    contents = trace.read_text(encoding="utf-8")
+    trace.write_text(contents.replace("Fast,reverse,150,0.5,100",
+                                      f"Fast,reverse,{observed_ms},{phase},100"), encoding="utf-8")
+
+    with pytest.raises(SystemExit) as exc:
+        wiper_timing.main()
+
+    assert exc.value.code == 1
+    error = capsys.readouterr().err
+    assert f"Fast cycle 2: reverse at {observed_ms} ms" in error
+    assert "expected [150, 151] ms" in error
+    assert not output.exists()
+
+
+@pytest.mark.parametrize(("observed_ms", "phase"), ((150, "0.5"), (151, "0.51")))
+def test_reversal_accepts_both_window_boundaries(tmp_path, observed_ms, phase):
+    trace = write_cycle_trace(tmp_path, 100)
+    contents = trace.read_text(encoding="utf-8")
+    trace.write_text(contents.replace("Fast,reverse,150,0.5,100",
+                                      f"Fast,reverse,{observed_ms},{phase},100"), encoding="utf-8")
+
+    cycles = load_cycles(trace)
+
+    assert cycles["Fast"][1][1].ms == observed_ms
+
+
 def write_cycle_trace(tmp_path, fast_duration_ms):
     trace = tmp_path / "events.csv"
     rows = ["scenario,event,t_ms,phase,cycle_ms"]
@@ -175,10 +210,14 @@ def write_cycle_trace(tmp_path, fast_duration_ms):
         ("Fast", (0, 100)), ("FastToOff", (0,)),
     ):
         duration = fast_duration_ms if scenario == "Fast" else 100
+        reverse_offset, reverse_phase = 50, 0.5
+        if math.isfinite(duration) and duration > 0:
+            reverse_offset = math.ceil(duration / 2)
+            reverse_phase = reverse_offset / duration
         for start in starts:
             rows.extend((
                 f"{scenario},start,{start},0,{duration}",
-                f"{scenario},reverse,{start + 50},0.5,{duration}",
+                f"{scenario},reverse,{start + reverse_offset},{reverse_phase},{duration}",
                 f"{scenario},park,{start + 100},0,{duration}",
             ))
     rows.append("FastToOff,switch_off,20,0.2,100")
