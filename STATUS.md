@@ -3826,3 +3826,7 @@ Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.
 ### codex-build12-integ4-s25 · WIP 2
 Zweryfikowano 3/3 znaczniki publikacji, 582/582 SHA produktów manifestów i 223/223 plików pomocniczych. 166 zmian produktów względem kopii sprzed publikacji, 0 plików spoza torów.
 Następny krok: pwsh -NoProfile -File artifacts/codex-build12-integ4-s25/gates.ps1 runtime
+
+### codex-build12-integ4-s25 · WIP 3
+Przekroje 4 punktów dogrywki po publikacji potwierdzają naprawy. Obejrzano 32 kadry VQA High przed/po w obu pogodach, sprawdzono 731/731 SHA źródła PBR. Pełne bramki 81 kafli w toku.
+Następny krok po zakończeniu rejestru szwów i GIS: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-build12-integ4-s25/compare.py

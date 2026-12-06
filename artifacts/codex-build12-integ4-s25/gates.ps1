@@ -8,14 +8,15 @@ if ($ids.Count -ne 81 -or ($ids | Sort-Object -Unique).Count -ne 81) { throw 'Sc
 New-Item -ItemType Directory -Force $evidence | Out-Null
 $runtime = 'game/Assets/_Project/World/Runtime/Streaming/Resources/WorldStreaming'
 $codes = [ordered]@{}
-if (Test-Path "$evidence/gate-exits.json") {
-    $codes = Get-Content "$evidence/gate-exits.json" -Raw | ConvertFrom-Json -AsHashtable
+$exitFile = "$evidence/gate-exits-$($args[0]).json"
+if (Test-Path $exitFile) {
+    $codes = Get-Content $exitFile -Raw | ConvertFrom-Json -AsHashtable
 }
 function Gate($Name, [string[]]$Params) {
     & $wg -X utf8 -B @Params *> "$evidence/$Name.log"
     $codes[$Name] = $LASTEXITCODE
     "$Name exit=$LASTEXITCODE"
-    ConvertTo-Json -InputObject $codes | Set-Content -Encoding utf8 "$evidence/gate-exits.json"
+    ConvertTo-Json -InputObject $codes | Set-Content -Encoding utf8 $exitFile
 }
 if ($args[0] -eq 'runtime') {
     foreach ($tile in 'monki','dk8-s8-jeroniki','bialystok-mickiewicza') {
@@ -60,6 +61,7 @@ if ($args[0] -eq 'runtime') {
 } else {
     throw 'Expected runtime, seams, fallback, navigation or gis'
 }
+
 
 
 
