@@ -3558,3 +3558,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, anti-slop, raport rundy 76 i początek HANDOVER. Baza audytu: 444162e71. Runda 77 ma dostarczyć wyłącznie propozycje i dowody.
 - Następny krok: `rg --files scripts tools tests` i porównanie kandydatów z wcześniejszymi rundami.
+
+- Krok 2. Przeszukano 887 raportów, w tym 67 rund 10–76. Sonda B-547 odtworzyła D3D 2 → 0 po wstawieniu kopii bez dodatkowego pomiaru. Sonda B-548 odtworzyła PASS/0 przy 2 → 1 unikalnych obrazach. Zweryfikowano SHA czterech archiwalnych oryginałów i obejrzano plansze PNG.
+- Następny krok: `Get-Content artifacts/codex-backlog-r77-s25/pytest-gis.log, artifacts/codex-backlog-r77-s25/pytest-d3d-gate3.log` po zakończeniu dwóch osobnych przebiegów pytest.
