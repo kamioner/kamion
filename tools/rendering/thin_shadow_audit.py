@@ -133,8 +133,12 @@ def measure(tris, texel_m, normal_bias):
         perim = (m & ~ndimage.binary_erosion(m)).sum()
         out["width"].append(2.0 * area * CELL / max(perim, 1))
         out["survive_bias"].append(float((dt > r_bias).sum()) / area)
-        opened = ndimage.distance_transform_edt(~(dt > r_open)) <= r_open
-        out["resolved"].append(float((opened & m).sum()) / area)
+        eroded = dt > r_open
+        resolved = 0.0
+        if eroded.any():
+            opened = ndimage.distance_transform_edt(~eroded) <= r_open
+            resolved = float((opened & m).sum()) / area
+        out["resolved"].append(resolved)
     return {k: float(np.median(v)) if v else 0.0 for k, v in out.items()}
 
 
