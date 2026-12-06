@@ -3638,3 +3638,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r84-s25
 - Krok 1. Baza audytu `405f0439c`. Przeczytano zasady, standard grafiki, raport rundy 83, HANDOVER oraz ADR 0266 i 0273. Wyłączono skrypty ścieżki budowy #12.
 - Następny krok: `rg -n '^def |^class ' scripts/stream-report.py scripts/gate12_telemetry.py tools/pcperf/pacing_attribution.py` i deduplikacja względem archiwum.
+- Krok 2. Porównano kandydatów z raportami i historią. Do odtworzenia wybrano niepełny poślizg koła w `scripts/gate12_telemetry.py` oraz brak odczytu fokusu w `tools/pcperf/pacing_attribution.py`. Przeczytano ADR 0195 i 0333.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r84-s25/proba.py`.
