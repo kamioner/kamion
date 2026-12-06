@@ -3707,3 +3707,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r91-s25
 - Krok 1. Przeczytano zasady, standard grafiki i raport rundy 90. Baza audytu `161a48889`. Zakres obejmuje narzędzia offline poza wstrzymaną ścieżką budowy #12.
 - Następny krok `Get-Content scripts/wire_gaps.py,scripts/paint-contrast.py,scripts/dark-accents.py` oraz deduplikacja względem wcześniejszych raportów i backlogu.
+- Krok 2. Przejrzano BACKLOG-S21, ODBIOR-12, HANDOVER, historię plików, raporty i ADR-y 0022, 0060, 0083. Wybrano pomiar kompletności trójek przewodów oraz wpływ kamer pojazdu na agregat świata.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r91-s25/proba.py` po przygotowaniu sondy na syntetycznych trójkach i archiwalnych kadrach High.
