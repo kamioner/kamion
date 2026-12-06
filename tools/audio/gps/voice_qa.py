@@ -1,7 +1,10 @@
 """Objective QA of speech files (GPS voice, ADR 0328): loudness, noise floor, F0, rate, clipping, spectrogram PNG.
 
 usage: uv run --project tools/audio python tools/audio/gps/voice_qa.py <file-or-dir> [--png <dir>] [--chars-json <json>] [--out-json <file>]
-Decodes anything ffmpeg reads (mp3/wav) to 44.1 kHz mono float. No network, no third-party audio.
+Measures peak_dbfs and clip_samples on the 44.1 kHz mono analysis signal.
+source_channels lists those metrics in decoded channel order before mixing and resampling.
+Both sample counts use an absolute amplitude threshold of 0.999 full scale.
+A silent source channel has peak_dbfs null and clip_samples 0.
 With --png, each row includes the absolute spectrogram_png path to <input filename>.png.
 Undecodable files and files without measurable signal or a full RMS frame are reported on stderr
 and omitted. The audit continues with the remaining files and exits with status 1 if any file was omitted.
@@ -12,11 +15,13 @@ import argparse
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
 
 SR = 44100
+CLIP_THRESHOLD = 0.999
 
 
 class NoMeasurableSignal(ValueError):
@@ -31,6 +36,32 @@ def decode(path: Path, sr: int = SR) -> np.ndarray:
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
                          check=True, capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+
+
+def source_channel_metrics(path: Path) -> list[dict]:
+    from scipy.io import wavfile
+
+    # A seekable float WAV carries the channel count and preserves the decoded amplitudes.
+    with tempfile.TemporaryDirectory(prefix="gps-voice-qa-") as directory:
+        decoded = Path(directory) / "source.wav"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", str(path), "-c:a", "pcm_f64le", str(decoded)],
+            check=True, capture_output=True,
+        )
+        _, samples = wavfile.read(decoded)
+
+    if samples.ndim == 1:
+        samples = samples[:, None]
+    magnitudes = np.abs(samples)
+    peaks = np.max(magnitudes, axis=0)
+    if not np.all(np.isfinite(peaks)):
+        raise NoMeasurableSignal("non-finite sample in decoded source")
+    counts = np.count_nonzero(magnitudes >= CLIP_THRESHOLD, axis=0)
+    return [
+        {"peak_dbfs": round(float(20 * np.log10(peak)), 2) if peak else None,
+         "clip_samples": int(count)}
+        for peak, count in zip(peaks, counts)
+    ]
 
 
 def k_weight(x: np.ndarray, sr: int) -> np.ndarray:
@@ -120,7 +151,8 @@ def analyse(path: Path, chars: int | None = None) -> dict:
         "dur_s": round(len(x) / SR, 3),
         "lufs": round(integrated_lufs(x), 2),
         "peak_dbfs": round(20 * np.log10(np.max(np.abs(x)) + 1e-12), 2),
-        "clip_samples": int(np.sum(np.abs(x) >= 0.999)),
+        "clip_samples": int(np.sum(np.abs(x) >= CLIP_THRESHOLD)),
+        "source_channels": source_channel_metrics(path),
         "noise_floor_db": round(float(np.percentile(db, 5)), 1),
         "lead_sil_s": round(lead, 3),
         "tail_sil_s": round(tail, 3),
