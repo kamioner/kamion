@@ -3818,3 +3818,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b590-s25/pytest.log -Tail 30`, następnie dopisać wynik i skopiować dowody do centralnych artifacts.
 - Krok 4. Odbiór offline zaliczony: 89/89 (77 budżetowych GIS i 12 testów generatora GPS). Dodatkowy przebieg: 105/107, dwa błędy na danych DW678 poza generatorem GPS. Świeże kadry i przejazd w playerze UNVERIFIED. Lista kafli do odświeżenia w B-590 jest pusta. Szczegóły w `artifacts/codex-b590-s25/WYNIKI.md`.
 - Następny krok dla lidera po publikacji #12 i integracji: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/ui/build_nav_trips.py --check`. Potem odbiór Win64 w Tykocinie z raportu.
+
+## codex-backlog-r101-s25
+- Krok 1. Sprawdzono gałąź i bazę `5270f2738`, przeczytano reguły oraz raport rundy 100. Odnaleziono komplet 91 raportów rund 10–100. Audyt obejmuje narzędzia offline i dowody odbiorowe.
+- Następny krok: `rg -n 'def load|render_counter_coverage|gpu_ms' tools/telemetry/plot_input_feel.py tools/pcperf/pc_metrics.py`
