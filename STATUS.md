@@ -3692,3 +3692,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','artifacts/codex-b567-s25/proba.py','po')`, następnie testy audio, GIS i perf.
 - Krok 4. Po poprawce wszystkie 5 przypadków daje kod 0 i 3/3 produktów. Obie pary stereo/mono mają zgodne SHA-256 każdego produktu. Mono i wariant bez referencji są zgodne z próbą bazową.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests','tests/audio')`.
+- Krok 5. Audio 297/297, GIS 77/77, perf 111/111. Obejrzano widma wszystkich par i archiwalne kadry High clear/overcast. Raport i dowody skopiowano do centralnego artifacts/codex-b567-s25 i sprawdzono SHA-256. Świeży odbiór #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12 `git merge --no-ff codex-b567-s25`, potem próba raportu na świeżym przechwyceniu kabiny zgodnie z WYNIKI.md.
