@@ -177,8 +177,9 @@ def test_road_sky_reports_empty_box_and_continues_batch(tmp_path, monkeypatch, c
     assert "median road RGB 80/80/80 (mean 80, B-R +0, n=1)" in result.out
 
 
+@pytest.mark.parametrize("road_gate", [[], ["--require-road"]], ids=["regular", "strict"])
 @pytest.mark.parametrize("problem", ["missing", "corrupt", "oversized", "missing directory"])
-def test_road_sky_requires_requested_frames_in_each_directory(problem, tmp_path, monkeypatch, capsys):
+def test_road_sky_requires_requested_frames_in_each_directory(problem, road_gate, tmp_path, monkeypatch, capsys):
     complete = tmp_path / "complete"
     complete.mkdir()
     Image.new("RGB", (160, 90), (80, 80, 80)).save(complete / "route-a.png")
@@ -186,7 +187,7 @@ def test_road_sky_requires_requested_frames_in_each_directory(problem, tmp_path,
     Image.new("RGB", (160, 90), (180, 180, 180)).save(complete / "unrequested.png")
 
     script = SCRIPTS / "road-sky-metrics.py"
-    selection = ["--only", "route-a,route-b"]
+    selection = ["--only", "route-a,route-b", *road_gate]
     monkeypatch.setattr(sys, "argv", [str(script), "frames", str(complete), *selection])
     runpy.run_path(str(script), run_name="__main__")
     full = capsys.readouterr()
@@ -275,7 +276,9 @@ def test_road_sky_unfiltered_frames_report_incomplete_directories(case, tmp_path
         assert not result.err
 
 
-@pytest.mark.parametrize("selection", [[], ["--only", "route-a,route-b"]], ids=["all", "only"])
+@pytest.mark.parametrize("selection", [
+    [], ["--only", "route-a,route-b"], ["--only", "route-a,route-b", "--require-road"],
+], ids=["all", "only", "strict"])
 def test_road_sky_excludes_duplicate_frame_inputs_per_directory(selection, tmp_path, monkeypatch, capsys):
     clear = tmp_path / "clear"
     overcast = tmp_path / "overcast"
@@ -316,3 +319,77 @@ def test_road_sky_excludes_duplicate_frame_inputs_per_directory(selection, tmp_p
     assert "median road RGB 140/140/140" in result.out
     assert result.out.count("median road RGB 110/110/110") == 1
     assert sum(line.startswith("  route-a ") for line in result.out.splitlines()) == 1
+
+
+def test_road_sky_requires_a_road_sample_for_every_requested_frame(tmp_path, monkeypatch, capsys):
+    complete = tmp_path / "complete"
+    mixed = tmp_path / "mixed"
+    for directory in (complete, mixed):
+        directory.mkdir()
+        for name, color in (("route-a", (80,) * 3), ("route-b", (140,) * 3)):
+            image = Image.new("RGB", (640, 360), (220,) * 3)
+            image.paste(color, (0, 180, 640, 360))
+            image.save(directory / f"{name}.png")
+    image.paste((140, 80, 60), (0, 180, 640, 360))
+    image.save(mixed / "route-b.png")
+
+    script = SCRIPTS / "road-sky-metrics.py"
+    args = [str(script), "frames", str(complete), str(mixed), "--only", "route-a,route-b"]
+    monkeypatch.setattr(sys, "argv", args)
+    runpy.run_path(str(script), run_name="__main__")
+    regular = capsys.readouterr()
+    assert not regular.err
+    assert "road -" in regular.out
+    assert "median road RGB 110/110/110 (mean 110, B-R +0, n=2)" in regular.out
+    assert "median road RGB 80/80/80 (mean 80, B-R +0, n=1)" in regular.out
+    assert regular.out.count("median sky RGB 220/220/220") == 2
+
+    monkeypatch.setattr(sys, "argv", [*args, "--require-road"])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+    assert exc.value.code == 2
+    strict = capsys.readouterr()
+    assert strict.out == regular.out
+    assert strict.err.strip() == f"{mixed}: frame 'route-b': road: 0% qualifying pixels (requires > 50%)"
+
+
+@pytest.mark.filterwarnings("error::RuntimeWarning")
+@pytest.mark.parametrize("empty_roi", [True, False], ids=["empty-roi", "exactly-half"])
+def test_road_sky_reports_zero_road_samples_in_strict_mode(empty_roi, tmp_path, monkeypatch, capsys):
+    if empty_roi:
+        image = Image.new("RGB", (1, 1), (80,) * 3)
+        reason = "empty ROI after rounding"
+    else:
+        image = Image.new("RGB", (640, 360), (140, 80, 60))
+        image.paste((80,) * 3, (0, 0, 320, 360))
+        reason = "50% qualifying pixels (requires > 50%)"
+    image.save(tmp_path / "route-b.png")
+
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [
+        str(script), "frames", str(tmp_path), "--require-road", "--only", "route-b",
+    ])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert result.err.strip() == f"{tmp_path}: frame 'route-b': road: {reason}"
+    assert "median road RGB - (n=0)" in result.out
+    assert f"{tmp_path}: n=1" in result.out
+    assert "lt16: p25/p50/p75" in result.out
+
+
+@pytest.mark.parametrize("mode, selection", [
+    ("photos", ["--only", "route-a"]), ("frames", []), ("frames", ["--only", "route-a,"]),
+])
+def test_road_sky_strict_mode_requires_selected_frames(mode, selection, tmp_path, monkeypatch, capsys):
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [
+        str(script), mode, str(tmp_path), *selection, "--require-road",
+    ])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert "--require-road: expected frames with --only" in result.err
+    assert not result.out

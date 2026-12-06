@@ -3781,3 +3781,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### 2026-12-06 — codex-b586-s25, baza B-586
 - Kod i raporty potwierdzają brak bramki pomiaru asfaltu. Sonda rundy 97 daje kod 0 w obu próbach: 2 → 1 próbek i RGB 110/110/110 → 80/80/80 w drugim katalogu.
 - Następny krok: wdrożyć bramkę, następnie uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_static_audit_cli.py`.
+
+### 2026-12-06 — codex-b586-s25, bramka asfaltu
+- Dodano `frames --only ... --require-road` i testy regresji dla udziału 0% i 50%, pustego ROI oraz zachowania wcześniejszych reguł wyboru.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
