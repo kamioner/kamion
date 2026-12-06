@@ -3891,3 +3891,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przeczytano reguły, ADR 0260, HANDOVER i raport rundy 105. Audyt obejmuje narzędzia odbioru offline. Zlecenia dla ścieżki budowy #12 są poza zakresem.
 - Następny krok: `git log --oneline -12 -- tools/rendering/windscreen_measure.py scripts/map-audit-near.py` i odtworzenie kandydatów na wejściach kontrolnych.
+
+## codex-backlog-r106-s25 — odtworzenie offline
+
+- B-604: na jednolitych klatkach Full HD zmierzono pozorny kontrast drogi 0,015856 → 0,054131%, wzorzec 0 → 0%. B-605: zapytanie o region C zwraca 3 / 0 / 646 wyników przy promieniu 30 / NaN / Inf, każde z kodem 0. Deduplikacja objęła 974 raporty i wszystkie rundy 10–105. Testy GIS i szyby: 93 zaliczone.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r106-s25/dowody/archiwum/zrodla.json` i przegląd plansz przed zapisaniem WYNIKI.md.
