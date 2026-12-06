@@ -51,6 +51,9 @@ i wołają hak `NavVoiceAnnouncer.Spoken`, ale gra nie miała ani nagrań, ani o
 
 Po wygenerowaniu lub odtworzeniu klipów wykonaj `tools/audio/clip_audit.py --output <CSV>`, przekaż CSV do
 `tools/audio/limit_clip_peaks.py <CSV>` i powtórz audyt. Dla jednorazowych WAV PCM16 próg wynosi −1 dBTP.
+Użyj pełnego CSV. Korektor sprawdza SHA-256 kwalifikujących się plików i stosuje maksimum z pomiaru 4×
+(z uwzględnieniem szczytu próbek) i 16× zarówno przy wyborze klipów, jak i przy weryfikacji PCM po korekcie (B-582).
+Kolumna `true_peak_dbtp` w audycie nadal opisuje pomiar 4×.
 Narzędzie używa stałego wzmocnienia lub limitera z wyprzedzeniem 3 ms oraz powrotem 30 ms.
 Celem dla GPS pozostaje −16 LUFS ±0,5 LU. Korekta zachowuje liczbę próbek i aktualizuje SHA-256,
 LUFS oraz szczyty zmienionych klipów w manifeście. Pola `gain_db` i `limiter_gr_db` opisują pierwotny etap

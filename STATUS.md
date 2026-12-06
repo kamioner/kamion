@@ -3761,3 +3761,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b582-s25
 - Krok 1. Przeczytano reguły, ADR 0010/0328, HANDOVER i raporty. B-582 otwarte. Pełny audyt dwóch WAV rundy 95 potwierdził, że obecna selekcja pozostawia przekroczenie 16× bez korekty.
 - Następny krok po wdrożeniu wspólnego pomiaru: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b582-s25/proba.py','po')`.
+- Krok 2. Korektor sprawdza SHA-256 i maksimum 4×/16× przed kwalifikacją oraz weryfikuje to samo maksimum po korekcie. Z pełnego CSV wybiera jednorazowe WAV PCM16. Regresje korektora 6/6 PASS. Sonda 24 000 próbek: −0,928 → −1,100 dBTP w 16×, kontrolny SHA-256 zachowany.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')` oraz zebranie wyników GIS, perf i audytu kopii banku.
