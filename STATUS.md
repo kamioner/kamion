@@ -3700,3 +3700,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok · `git diff -- tools/audio/siren_scan.py tools/audio/tests/test_siren_scan.py` po wprowadzeniu przeliczenia przed wydłużaniem.
 - Krok 3. Cykliczny resampling mono do 48 kHz odbywa się przed przygotowaniem krótkiej pętli. Sonda 44,1 kHz daje 598 Hz i 3,0 s. Sonda 48 kHz daje ten sam raport jak przed zmianą.
 - Następny krok · `git diff --check HEAD~2` po weryfikacji wyników pytest i obejrzeniu PNG.
+- Krok 4. PASS offline. Audio 299/299, wymagane GIS 77/77, tools/perf 111/111. Raport 63 lokalnych WAV 48 kHz identyczny przed i po. Obejrzano wykresy i archiwum High clear/overcast. Dowody i WYNIKI.md skopiowane do centralnych artefaktów. Banki i kontrola Unity #12 UNVERIFIED, kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12 · `git diff 95b3e846a..codex-b571-s25`. Polecenia skanu i kontroli odbiorczej w WYNIKI.md.
