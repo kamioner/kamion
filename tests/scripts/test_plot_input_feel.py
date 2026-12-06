@@ -70,11 +70,45 @@ def test_incomplete_time_coverage_blocks_the_entire_batch(
     assert not list(out.glob("*.png"))
 
 
-@pytest.mark.parametrize("comparison", [False, True])
-def test_complete_traces_publish_the_expected_series(tmp_path, monkeypatch, comparison):
+@pytest.mark.parametrize(("side", "times", "current_time"), [
+    ("po", (0, 2, 1, 3), "1.0"),
+    ("przed", (0, 2, 2, 3), "2.0"),
+    ("pojedynczy", (0, 2, 1, 3), "1.0"),
+    ("pojedynczy", (0, 2, 2, 3), "2.0"),
+])
+def test_non_increasing_timestamps_block_the_entire_batch(
+    tmp_path, monkeypatch, capsys, side, times, current_time
+):
     before, after, out = (tmp_path / name for name in ("before", "after", "out"))
-    write_trace(before, "case", times=(0, 1, 2))
-    write_trace(after, "case", value=1, times=(0, 0.5, 1, 1.5, 2))
+    dirs = [before] if side == "pojedynczy" else [before, after]
+    invalid_dir = after if side == "po" else before
+    for directory in dirs:
+        write_trace(directory, "complete", times=(0, 1, 2, 3))
+        write_trace(directory, "invalid", times=times if directory == invalid_dir else (0, 1, 2, 3))
+    invalid_path = invalid_dir / "invalid.csv"
+    lines = invalid_path.read_text().splitlines()
+    lines.insert(3, "")
+    invalid_path.write_text("\n".join(lines) + "\n")
+
+    with pytest.raises(SystemExit) as result:
+        run_plot(monkeypatch, dirs, "complete,invalid", out)
+
+    assert result.value.code == 2
+    error = capsys.readouterr().err
+    assert f"invalid ({side}): {invalid_path}:" in error
+    assert f"CSV line 5 has {current_time} s, previous sample at line 3 has 2.0 s" in error
+    assert not list(out.glob("*.png"))
+
+
+@pytest.mark.parametrize("comparison", [False, True])
+@pytest.mark.parametrize(("before_times", "after_times"), [
+    ((0, 1, 2), (0, 0.5, 1, 1.5, 2)),
+    ((0,), (0,)),
+])
+def test_complete_traces_publish_the_expected_series(tmp_path, monkeypatch, comparison, before_times, after_times):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    write_trace(before, "case", times=before_times)
+    write_trace(after, "case", value=1, times=after_times)
     dirs = [before, after] if comparison else [after]
     savefig = plot_input_feel.plt.Figure.savefig
     observed = []

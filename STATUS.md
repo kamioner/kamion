@@ -3692,3 +3692,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `Get-Content artifacts/codex-b566-s25/pytest.log, artifacts/codex-b566-s25/audio.log, artifacts/codex-b566-s25/perf.log` po zakończeniu testów, następnie skopiowanie dowodów i raportu do centralnych artifacts.
 - Krok 4. Montaż/GIS 109/109, perf 111/111, audio 288/288 z jednym ostrzeżeniem Welcha. WYNIKI.md i dowody skopiowane centralnie, zgodność SHA-256 83/83. Kafle 0, świeże kadry i montaże #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b566-s25` i odbiór High clear/overcast według WYNIKI.md.
+
+## codex-b569-s25
+- Krok 1. Przeczytano zasady, standard grafiki, ADR 0312, HANDOVER i raporty. B-569 otwarte: B-565 porównuje skrajne wartości czasu i nie sprawdza kolejności próbek.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b569-s25/proba.py przed` po przygotowaniu sondy.
+- Krok 2. Próba bazowa CLI. Cztery wadliwe wywołania dały kod 0 i łącznie 5 PNG, w tym 2 w mieszanej partii. Cztery kontrole dały kod 0 i po 1 PNG.
+- Następny krok `git diff -- tools/telemetry/plot_input_feel.py tests/scripts/test_plot_input_feel.py docs/adr/0312-sterowanie-pc-limit-boczny-onset-klawisza-lusterko-za-naczepa.md` po wdrożeniu walidacji.
+- Krok 3. Wczytywanie sprawdza pierwszą sąsiednią parę z nierosnącym czasem, raportuje numery linii CSV i zachowuje kontrolę granic A/B. Regresje obejmują mieszane partie, oba tryby CLI, puste linie oraz ślady jednopróbkowe. Doprecyzowano ADR 0312.
+- Następny krok `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_plot_input_feel.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz sonda po.
+- Krok 4. Sonda przed/po: cztery wadliwe wywołania 0 → 2, łącznie 5 → 0 PNG, w mieszanej partii 2 → 0. Cztery poprawne PNG mają identyczne SHA-256. Wykresy i GIS 90/90, w tym budżety 77/77. Audio 297/297 z jednym ostrzeżeniem Welcha, perf 111/111.
+- Obejrzano planszę sterowania i archiwalne High clear/overcast. WYNIKI.md oraz dowody skopiowano centralnie, zgodność SHA-256 73/73 plików. Świeże kadry i ślady #12 mają status UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 `git merge --no-ff codex-b569-s25`, potem próba CLI na parze odbiorowej i kontrola Unity według `artifacts/codex-b569-s25/WYNIKI.md`.
