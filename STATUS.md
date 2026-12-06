@@ -3669,3 +3669,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/stream-report.py tests/gis/test_stream_report_0273.py docs/adr/0273-swiat-streaming-kafli-paczki-jako-dystrybucja.md` po dodaniu obsługi parsera i testów.
 - Krok 2. Parser raportuje odrzuconą scenę wraz z przyczyną i numerem linii pełnego logu. Obie bramki stosują filtr trasy. Dodano regresje CLI i dopisek w ADR 0273.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Sonda przed/po 0/0/1/0 → 0/1/1/1, statystyki i SHA-256 obu CSV zgodne. Pytest 205/205. Obejrzano planszę i archiwalne kadry High clear/overcast. Raport i dowody skopiowane do centralnych artifacts. 0 kafli do odświeżenia, player #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b562-s25`, następnie pełna bramka i kontrola Unity według `artifacts/codex-b562-s25/WYNIKI.md`.
