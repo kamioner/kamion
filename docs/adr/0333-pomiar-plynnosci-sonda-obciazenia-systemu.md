@@ -105,6 +105,12 @@ Wnioski:
   wskazują obie granice w sekundach. Górna granica nieograniczona ma w JSON wartość `null`.
   Obie granice są włączne. Jedna poprawna klatka wystarcza do atrybucji także przy zerze przekroczeń.
 
+- B-596. W obu formatach CSV klatka w wybranym oknie musi mieć skończony, dodatni `frame_ms`.
+  CLI wybiera okno po korekcie zegara klatek. Wartość pusta, brakująca, nienumeryczna, nieskończona,
+  `NaN` lub niedodatnia daje kod 2 oraz `invalid_frame_ms` z plikiem, linią CSV, polem i wartością.
+  Żądany JSON zastępuje wcześniejszy raport diagnozą bez liczników D69. Walidacja czasu trwania
+  obejmuje wyłącznie wiersze z poprawnym znacznikiem czasu w oknie.
+
 - B-441. `seconds_sampled` oraz `seconds_contended` liczą po jednej jednostce na przedział sondy pokrywający
   dowolny moment wybranego okna na zegarze playera. Raport używa tej samej reguły co atrybucja klatki: obowiązuje
   pierwsza próbka kończąca się w tym momencie lub później, z tolerancją do 2,5 s. Próbka z końcem po `--t-max`

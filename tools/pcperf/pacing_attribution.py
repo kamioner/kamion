@@ -13,7 +13,7 @@ Usage:
   uv run --no-project python tools/pcperf/pacing_attribution.py <run_dir> [--threshold-ms 40] [--other-cpu 10]
       [--offset-s 0.5] [--t-min 10] [--t-max N] [--json out.json]
 Exit: 0 = attribution completed; 2 = input missing, frame-time or other-CPU threshold, offset or frame clock invalid,
-time window invalid or empty, or conflicting sysload samples.
+time window invalid or empty, invalid frame duration in the window, or conflicting sysload samples.
 All thresholds are WORKING_VALUE (s24, one machine: i5-10400F / GTX 1070).
 """
 from __future__ import annotations
@@ -63,6 +63,14 @@ class FrameClockError(ValueError):
     pass
 
 
+class FrameDurationError(ValueError):
+    def __init__(self, path: Path, line: int, value: str | None):
+        self.path = path
+        self.line = line
+        self.value = value
+        super().__init__(f"{path}: CSV line {line}: frame_ms={value!r} must be a finite, positive duration")
+
+
 class SysloadConflictError(ValueError):
     def __init__(self, path: Path, t_game_s: float, first_line: int, conflicting_line: int):
         self.path = path
@@ -88,7 +96,8 @@ def window_start_s(run: Path) -> float:
     return start
 
 
-def read_frames(run: Path) -> list[tuple[float, float]]:
+def read_frames(run: Path, t_min: float = 0.0, t_max: float = math.inf) -> list[tuple[float, float]]:
+    """Read frames in the inclusive window on the player clock."""
     for name in FRAME_FILES:
         p = run / name
         if p.exists():
@@ -96,14 +105,19 @@ def read_frames(run: Path) -> list[tuple[float, float]]:
             shift = window_start_s(run) if name == "frames.csv" else 0.0
             out = []
             with p.open(newline="", encoding="utf-8") as f:
-                for row in csv.DictReader(f):
+                reader = csv.DictReader(f)
+                for row in reader:
                     t = _f(row.get("t_s"))
-                    ms = _f(row.get("frame_ms"))
-                    if t is None or ms is None or ms <= 0:
+                    if t is None:
                         continue
                     t += shift
-                    if math.isfinite(t) and t >= 0:
-                        out.append((t, ms))
+                    if not math.isfinite(t) or t < 0 or not t_min <= t <= t_max:
+                        continue
+                    value = row.get("frame_ms")
+                    ms = _f(value)
+                    if ms is None or ms <= 0:
+                        raise FrameDurationError(p, reader.line_num, value)
+                    out.append((t, ms))
             return out
     return []
 
@@ -252,9 +266,12 @@ def main(argv=None) -> int:
         return report_error(a.json, "invalid_time_window",
                             f"{window}: expected finite --t-min and --t-max >= --t-min", **bounds)
     try:
-        frames = read_frames(a.run_dir)
+        frames = read_frames(a.run_dir, a.t_min, a.t_max)
     except FrameClockError as exc:
         return report_error(a.json, "invalid_frame_clock", str(exc))
+    except FrameDurationError as exc:
+        return report_error(a.json, "invalid_frame_ms", str(exc),
+                            path=str(exc.path), line=exc.line, field="frame_ms", value=exc.value)
     sl = a.sysload or (a.run_dir / "sysload.csv")
     if not sl.exists() or (not frames and not any((a.run_dir / name).exists() for name in FRAME_FILES)):
         print(f"missing frames.csv/frametimes.csv or {sl}", file=sys.stderr)

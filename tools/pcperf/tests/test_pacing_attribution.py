@@ -177,13 +177,47 @@ def test_cli_requires_frames_in_selected_window(tmp_path, capsys, name, shift):
     assert "status" not in report
 
 
-@pytest.mark.parametrize("rows", ["", "NaN,16\n10,NaN\n10,Inf\n10,0\n10,-1\n10\n"])
+@pytest.mark.parametrize("rows", ["", "NaN,NaN\n9,NaN\n9,Inf\n9,0\n9,-1\n9\n"])
 def test_no_usable_frames_is_an_empty_window(tmp_path, rows):
     (tmp_path / "frametimes.csv").write_text("t_s,frame_ms\n" + rows, encoding="utf-8")
     (tmp_path / "sysload.csv").write_text("t_game_s,cpu_other_pct\n11,1\n", encoding="utf-8")
     output = tmp_path / "pacing.json"
     assert pa.main([str(tmp_path), "--json", str(output)]) == 2
     assert json.loads(output.read_text(encoding="utf-8"))["status"] == "no_frames_in_window"
+
+
+@pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
+@pytest.mark.parametrize("bad_value", ["", "broken", "NaN", "inf", "-inf", "0", "-1", None])
+def test_invalid_frame_duration_replaces_gate_report(tmp_path, capsys, name, shift, bad_value):
+    path = tmp_path / name
+    header = "frame,t_s,frame_ms\n"
+    rows = [f"{i},{10 + i / 20 - shift:.2f},{50 if i < 14 else 16}\n" for i in range(1, 15)]
+    outside_window = f"15,{12 - shift},NaN\n"
+    path.write_text(header + "".join(rows) + outside_window, encoding="utf-8")
+    if shift:
+        (tmp_path / "run.json").write_text(json.dumps({
+            "recording": {"windowStartRealtime_s": shift},
+        }), encoding="utf-8")
+    (tmp_path / "sysload.csv").write_text("t_game_s,cpu_other_pct\n11,0\n", encoding="utf-8")
+    output = tmp_path / "pacing.json"
+    args = [str(tmp_path), "--offset-s", "0", "--t-min", "10", "--t-max", "11", "--json", str(output)]
+    assert pa.main(args) == 0
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert (report["frames"], report["slow_clean"]) == (14, 13)
+    assert not capsys.readouterr().err
+
+    frame_prefix = f"7,{10.35 - shift:.2f}"
+    rows[6] = frame_prefix + (f",{bad_value}" if bad_value is not None else "") + "\n"
+    path.write_text(header + "".join(rows) + outside_window, encoding="utf-8")
+    assert pa.main(args) == 2
+    diagnostic = capsys.readouterr()
+    assert not diagnostic.out
+    error = f"{path}: CSV line 8: frame_ms={bad_value!r} must be a finite, positive duration"
+    assert diagnostic.err == f"invalid_frame_ms: {error}\n"
+    assert json.loads(output.read_text(encoding="utf-8")) == {
+        "status": "invalid_frame_ms", "error": error, "path": str(path),
+        "line": 8, "field": "frame_ms", "value": bad_value,
+    }
 
 
 @pytest.mark.parametrize("bound", ["--t-min=nan", "--t-max=nan", "--t-min=inf", "--t-max=-inf"])

@@ -3853,3 +3853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zasady, ADR 0333, HANDOVER i centralne WYNIKI sprawdzone. B-596 pozostaje otwarte. Sonda rundy 102 w obu formatach potwierdziła 14 klatek i 13 czystych przekroczeń w kontroli oraz 13 klatek i 12 przekroczeń po zmianie `frame_ms` na NaN lub puste pole. Wszystkie próby zwróciły 0.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py`.
+
+## codex-b596-s25 — walidacja atrybucji
+
+- Po korekcie zegara czytnik odrzuca zły `frame_ms` w oknie i CLI zastępuje wcześniejszy JSON diagnozą `invalid_frame_ms`, kod 2. ADR 0333 uzupełniony. Testy celowane 109/109 sprawdzają oba formaty, stare raporty, przebieg kontrolny, wadliwe próbki poza oknem i puste okno.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
