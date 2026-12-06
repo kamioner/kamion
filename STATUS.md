@@ -3905,3 +3905,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. PASS offline, 544 testy zaliczone. W trzech rozdzielczościach płaskie pary dają 0,00 → 0,00 i nieokreślony iloraz. Szachownica zgadza się z referencją, a pełna macierz archiwalna High zachowuje identyczny raport i 8 JPG. Obejrzano trzy plansze PNG. Zweryfikowano SHA-256 83 plików skopiowanych do centralnych artefaktów. Świeży odbiór #12 `UNVERIFIED`, 0 kafli do odświeżenia.
 - Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b604-s25/WYNIKI.md'` i planowy visual QA według raportu.
+
+## codex-b607-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 107 i ADR 0274. HANDOVER, raporty i historia kodu potwierdzają B-511 oraz otwarte B-607. Kod nadal dzieli odstęp przez 2 i obcina resztę. Uruchomiono własną sondę bazową regionu C.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b607-s25/proba.py po`.
