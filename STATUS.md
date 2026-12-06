@@ -3538,3 +3538,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Bramki GIS 77/77, perf 111/111, audio 286/286. W dowodzie CLI z rundy 74 kody po poprawce to 1 (budżet), 1 (ucięcie), 0 (pełny w budżecie) i 0 z UNVERIFIED (historyczny).
 - Następny krok: `Get-Content artifacts/codex-b541-s25/stream/wyniki.json`, obejrzenie PNG i zapis WYNIKI.md.
+
+- Krok 4. Obejrzano dwie plansze bramki przed/po i cztery archiwalne PNG High. Zapisano WYNIKI.md i zweryfikowano kopię dowodów w centralnym artifacts. Kafle do odświeżenia: 0. Przejazd i świeże PNG #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/stream-report.py --log $playerLog --frames $framesCsv --memory $memoryCsv --memory-limit-mb $limitMb --full-gate --expect-ready-scene $scene --expect-last-frame $lastFrame --json`.
