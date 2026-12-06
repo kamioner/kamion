@@ -126,6 +126,96 @@ def test_el_manifest_coverage(tmp_path, monkeypatch, capsys, with_clip, with_sfx
         assert row["sha256"] and row["true_peak_dbtp"]
 
 
+@pytest.mark.parametrize(
+    ("clips", "sfx", "locations", "exists"),
+    [
+        (["loop"], [], "", True),
+        (["loop"], ["shot"], "clips[1], sfx[2]", True),
+        (["loop", "loop"], [], "clips[1], clips[2]", True),
+        ([], ["loop", "shot"], "sfx[2], sfx[3]", True),
+        ([], ["shot", "loop"], "sfx[2], sfx[3]", True),
+        (["loop"], ["shot"], "clips[1], sfx[2]", False),
+    ],
+    ids=["control", "cross-section", "identical", "same-section", "reversed", "missing-conflict"],
+)
+@pytest.mark.parametrize("strict", [False, True])
+def test_el_manifest_repeated_path(tmp_path, monkeypatch, capsys, clips, sfx, locations, exists, strict):
+    audio = tmp_path / "Audio"
+    clip = audio / "ElevenLabs/Clips/engine/ext/probe.wav"
+    file = clip.relative_to(tmp_path).as_posix()
+    entries = {
+        "loop": {"file": file, "loop": True, "target_lufs": -14},
+        "shot": {"file": file, "loop": False, "target_lufs": -23},
+    }
+    manifest = audio / "ElevenLabs/el_manifest.json"
+    manifest.parent.mkdir(parents=True)
+    extra = audio / "ElevenLabs/Clips/sfx/extra.wav"
+    manifest.write_text(json.dumps({
+        "clips": [entries[key] for key in clips],
+        "sfx": [{"file": extra.relative_to(tmp_path).as_posix(), "loop": False},
+                *[entries[key] for key in sfx]],
+    }), encoding="utf-8")
+    tone = 0.1 * np.sin(2 * np.pi * 1000 * np.arange(RATE) / RATE)
+    extra.parent.mkdir(parents=True)
+    sf.write(extra, tone, RATE, subtype="PCM_16")
+    if exists:
+        clip.parent.mkdir(parents=True)
+        sf.write(clip, tone, RATE, subtype="PCM_16")
+        clip.with_suffix(".wav.meta").write_text(
+            "  defaultSettings:\n    loadType: 1\n    compressionFormat: 2\n",
+            encoding="utf-8",
+        )
+
+    output = tmp_path / "audit.csv"
+    monkeypatch.setattr(clip_audit, "ROOT", tmp_path)
+    monkeypatch.setattr(clip_audit, "AUDIO", audio)
+    args = ["clip_audit.py", "--output", str(output)]
+    monkeypatch.setattr(sys, "argv", args + (["--strict"] if strict else []))
+    if strict and locations:
+        with pytest.raises(SystemExit) as exc:
+            clip_audit.main()
+        assert exc.value.code == 1
+    else:
+        clip_audit.main()
+
+    captured = capsys.readouterr()
+    assert f"EL manifest: {1 + exists}/2 present, {int(not exists)} missing" in captured.out
+    if locations:
+        assert f"{file} (1-based records: {locations})" in captured.err
+        assert "1 conflicting paths" in captured.out
+    else:
+        assert captured.err == ""
+    with output.open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 2
+    rows_by_path = {row["path"]: row for row in rows}
+    row = rows_by_path[clip.relative_to(audio).as_posix()]
+    assert row.get("el_manifest_locations", "") == locations
+    if not exists:
+        assert row["el_manifest_status"] == "missing"
+        assert row["flags"] == "missing_el_manifest_file;el_manifest_conflict"
+        assert row["lufs_i"] == row["sha256"] == ""
+        return
+
+    reference = rows_by_path[extra.relative_to(audio).as_posix()]
+    for field in ("lufs_i", "true_peak_dbtp", "rms_dbfs", "sha256", "rate_hz", "frames"):
+        assert row[field] and row[field] == reference[field]
+    assert row["default_load_type"] == "1"
+    if locations:
+        assert row["el_manifest_status"] == "conflict"
+        assert row["flags"] == "el_manifest_conflict"
+        assert row["import_check"] == "manifest_conflict"
+        assert all(not row.get(field) for field in (
+            "playback", "target_lufs", "delta_lu", "seam_jump_fs", "rms_head_dbfs",
+        ))
+    else:
+        assert row["el_manifest_status"] == "present"
+        assert row["playback"] == "loop"
+        assert float(row["target_lufs"]) == -14
+        assert row["seam_jump_fs"]
+        assert "lufs_low" in row["flags"].split(";")
+
+
 @pytest.mark.parametrize("references", [(), ("ext",), ("cab",), ("ext", "cab")],
                          ids=["neither", "ext-only", "cab-only", "both"])
 def test_surface_rms_csv(tmp_path, monkeypatch, references):

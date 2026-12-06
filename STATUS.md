@@ -3891,3 +3891,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. B-603 nie ma wdrożenia w kodzie, historii ani raportach. Sonda przed zmianą potwierdza kod 0 w trybie ścisłym dla powtórzeń i zmianę klasyfikacji po odwróceniu wpisów przy stałym wyniku -23,005943 LUFS.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
+- Krok 2. Audyt wykrywa duplikaty z pozycjami 1-based, raportuje konflikt bez klasyfikacji pętli i zachowuje pomiary WAV. Pierwszy pełny przebieg ujawnił test integracyjny z atrapą starej sygnatury. Zastąpiono atrapę testowym manifestem.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`.

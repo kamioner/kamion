@@ -111,9 +111,11 @@ def test_full_audit_selects_16x_crossing_and_preserves_gps_loudness(audit_bank, 
         sf.write(path, 0.99 * tone, rate, subtype="PCM_24" if path == pcm24 else "PCM_16")
     bank = limiter.AUDIO
     missing = (bank / "ElevenLabs/missing.wav").relative_to(bank.parent).as_posix()
+    el_manifest = bank / "ElevenLabs/el_manifest.json"
+    el_manifest.parent.mkdir()
+    el_manifest.write_text(json.dumps({"clips": [], "sfx": [{"file": missing}]}), encoding="utf-8")
     monkeypatch.setattr(clip_audit, "ROOT", bank.parent)
     monkeypatch.setattr(clip_audit, "AUDIO", bank)
-    monkeypatch.setattr(clip_audit, "el_entries", lambda: {missing: {}})
     table = bank.parent / "full.csv"
     monkeypatch.setattr(sys, "argv", ["clip_audit.py", "--output", str(table)])
     clip_audit.main()
