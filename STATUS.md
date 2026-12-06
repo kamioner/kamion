@@ -3696,3 +3696,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Odbiór końcowy Jeronik: w310634008 0,08408 m LOD0 i 0,08449 m kolizja na 80 wspólnych pozycjach. w1151531629 brak drugiej powierzchni w 1198 trafieniach LOD0 i 1197 trafieniach kolizji. Na S8 38 sond w kaflu, maksymalna różnica rzędnej 0,0001 m. Testy 114/114. Trwa ostatni przebieg Mickiewicza.
 - Następny krok: Get-Content artifacts/codex-build12-seamfix-s25/after-current.log -Tail 10
+
+- Odbiór offline zakończony. w1525885356: |dz| 0,115 → 0,007 m, grade QA 13,39 → 11,73%. w310634008: kolizja 0,10691 → 0,08449 m. w1151531629: różnica dwóch warstw 0,35436 → 0 m. w1178788226: 27,30 → 5,98% i |dz| 0,001 → 0 m. 114 testów, 10 par z pomiarem, slot heavy zwolniony. Raport i kolejka zapisane w artifacts/codex-build12-seamfix-s25/.
+- Następny krok lidera po włączeniu poprawki: pwsh -NoProfile -File artifacts/lead-s25/redo-runner/redo-runner.ps1 -Action Prepare -RunId build12-seamfix -Base (git rev-parse HEAD) -Queue artifacts/codex-build12-seamfix-s25/queue-runner.csv -Lanes 2
