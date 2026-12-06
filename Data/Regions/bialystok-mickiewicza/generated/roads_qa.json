@@ -4494,9 +4494,9 @@
     2
    ],
    "length_m": 10.7,
-   "max_grade": 0.1339,
+   "max_grade": 0.1173,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.385,
+   "profile_rms_vs_nmt_m": 0.359,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -22152,8 +22152,7 @@
    }
   },
   "grade_over_limit": [
-   "c:w1219271546:3971150303-11297466629",
-   "c:w1525885356:13907921967-13907921957"
+   "c:w1219271546:3971150303-11297466629"
   ],
   "junction_patches": {
    "delaunay": 51,
@@ -22224,6 +22223,18 @@
   "median_fills": [],
   "nmt_nodes_replaced_under_decks": 1018,
   "overrides_applied": [
+   {
+    "id": "build12-mickiewicza-w1525885356-seam",
+    "targets": [
+     "Bw1525885356:13907921967-13907921957:0s"
+    ]
+   },
+   {
+    "id": "build12-mickiewicza-w1525885356-end",
+    "targets": [
+     "n13907921957"
+    ]
+   },
    {
     "id": "dk19-piastowska-seam-s-approach-width",
     "targets": [
