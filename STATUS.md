@@ -3893,3 +3893,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
 - Krok 2. Audyt wykrywa duplikaty z pozycjami 1-based, raportuje konflikt bez klasyfikacji pętli i zachowuje pomiary WAV. Pierwszy pełny przebieg ujawnił test integracyjny z atrapą starej sygnatury. Zastąpiono atrapę testowym manifestem.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`.
+- Krok 3. Odbiór offline B-603 zaliczony: 12 par prób CLI, 398 klipów w audycie repo (89/89 EL), audio 330/330, GIS 77/77, perf 120/120. Zweryfikowano i obejrzano planszę oraz archiwalne PNG High clear/overcast. Świeży odbiór #12 `UNVERIFIED`, 0 kafli.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b603-s25/WYNIKI.md'`.
