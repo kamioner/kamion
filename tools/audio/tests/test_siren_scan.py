@@ -1,5 +1,8 @@
+import json
+
 import numpy as np
 import pytest
+import soundfile as sf
 
 import siren_scan
 
@@ -7,8 +10,8 @@ import siren_scan
 PERIOD_S = 3.0
 
 
-def modulated_tone(duration_s):
-    samples = np.arange(duration_s * siren_scan.FS) / siren_scan.FS
+def modulated_tone(duration_s, rate=siren_scan.FS):
+    samples = np.arange(round(duration_s * rate)) / rate
     envelope = 0.55 + 0.4 * np.cos(2 * np.pi * samples / PERIOD_S)
     noise = np.random.default_rng(388).normal(0, 0.015, samples.size)
     return envelope * np.sin(2 * np.pi * 600 * samples) + noise
@@ -65,3 +68,43 @@ def test_detects_tone_modulated_by_sample_clock():
 def test_silence_has_no_tonal_period():
     result = siren_scan.scan(np.zeros(4 * siren_scan.FS))
     assert result["tonal_share"] == result["env_acf"] == result["env_period_s"] == 0
+
+
+@pytest.mark.parametrize(("synth_rate", "el_rate"), [(48000, 44100), (44100, 48000)])
+def test_reports_frequency_and_period_for_both_banks(tmp_path, monkeypatch, synth_rate, el_rate):
+    synth = tmp_path / "art-source/audio/generated/manifest.json"
+    el = tmp_path / "game/Assets/_Project/Audio/ElevenLabs/el_manifest.json"
+    for manifest, clips in (
+        (synth, [("synth_loop", 9, synth_rate)]),
+        (el, [("el_tone", 9, el_rate), ("el_short", 1.9, 44100)]),
+    ):
+        manifest.parent.mkdir(parents=True)
+        entries = []
+        for name, duration_s, rate in clips:
+            wav = tmp_path / f"{name}.wav"
+            sf.write(wav, modulated_tone(duration_s, rate), rate)
+            entries.append({"name": name, "file": wav.name, "loop": True})
+        manifest.write_text(json.dumps({"sfx": entries}), encoding="utf-8")
+    monkeypatch.setattr(siren_scan, "MAIN", tmp_path)
+    monkeypatch.setattr(siren_scan, "ROOT", tmp_path)
+
+    scan = siren_scan.scan
+    lengths = []
+
+    def observe_scan(samples):
+        lengths.append(len(samples))
+        return scan(samples)
+
+    monkeypatch.setattr(siren_scan, "scan", observe_scan)
+    siren_scan.main()
+
+    report = tmp_path / "artifacts/audio-fx/siren_scan.txt"
+    synth_row, el_row, short_row = report.read_text(encoding="utf-8").splitlines()
+    for row, bank_and_name in ((synth_row, ["synth", "synth_loop"]), (el_row, ["el", "el_tone"])):
+        fields = row.split()
+        assert fields[:3] == ["SIREN?", *bank_and_name]
+        assert float(fields[6]) == pytest.approx(600, abs=siren_scan.FS / 4096 + 0.5)
+        assert float(fields[-2]) == pytest.approx(PERIOD_S, abs=0.05)
+    assert "el_short" in short_row
+    # 1.9 s becomes three copies to prepare the short loop, then two wraps for analysis.
+    assert lengths == [9 * 48000 * 2, 9 * 48000 * 2, 91200 * 3 * 2]
