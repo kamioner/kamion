@@ -3573,3 +3573,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r78-s25 — krok 3
 - Odtworzono 5 wadliwych odwołań GLB przechodzących w obu tierach oraz 3 pliki bieżącej planszy trafiające do suchego planu sprzątania. Obejrzano cztery kadry Bokiny. Testy celowane: 236 PASS i 1 SKIP.
 - Następny krok: `Get-Content artifacts/codex-backlog-r78-s25/pytest-gis.log -Tail 10` i publikacja `WYNIKI.md`.
+
+### codex-backlog-r78-s25 — krok 4
+- Opublikowano WYNIKI.md i dowody B-549/B-550. GIS 77 PASS, preflight 205 PASS, retencja i plansze 31 PASS / 1 SKIP. Zero uruchomień Unity, zero kafli do odświeżenia.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r78-s25/WYNIKI.md'` i zlecenie obu pozycji osobno.
