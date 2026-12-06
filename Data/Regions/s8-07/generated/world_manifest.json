@@ -10,7 +10,7 @@
     "z_max_evrf2007": 143.98,
     "z_min_evrf2007": 121.93
    },
-   "bytes": 11073908,
+   "bytes": 11064932,
    "file": "Data/raw/derived/s8-07/world/chunk_0_0.glb",
    "forest_cells": [
     {
@@ -124,7 +124,7 @@
     "wire",
     "yard_paving"
    ],
-   "sha256": "1b2b2afddaa4e37bda4ec3fe5df9998b327508bdcdc9ed38c45b88cfeba7e799",
+   "sha256": "fa5efeb0ad08f1ebd0b996b4adba2491aad005f3206b7e70c3113f906c89b45b",
    "triangles": {
     "banks": 10468,
     "banks_low": 0,
@@ -133,7 +133,7 @@
     "forest_hlod": 663,
     "markings": 208,
     "plot_ground": 707,
-    "plots": 1414,
+    "plots": 1326,
     "plots_low": 744,
     "road": 7149,
     "road_collision": 2556,
@@ -618,12 +618,12 @@
    "instances": {
     "count": 2417,
     "file": "Data/raw/derived/s8-07/world/instances_0_4.json",
-    "sha256": "9c7ed0a8e69b5cd91c9d7d07e41e2a4f72f6e5d1d039e9b660410d2a0bbcd9a3"
+    "sha256": "d017e9c0b555305ca4397877fe555b8d01b9defb6ffd5ecfff6f4f01c14ab5c6"
    },
    "low": {
     "bytes": 1400632,
     "file": "Data/raw/derived/s8-07/world/chunk_0_4.low.glb",
-    "sha256": "f75d7d29bda7cb4e1afe92754c23df3d38b0ebfadf34f4e02ccd759fda7c4e32"
+    "sha256": "27baaea5647019937865693a4c21897de8a4a285caf9b32fc566d144a32ea1a8"
    },
    "materials": [
     "barrier_steel",
@@ -649,7 +649,7 @@
     "verge_tufts",
     "wire"
    ],
-   "sha256": "4dc5db8b2e5f7945cc450f4c15361be0d8eb3dfe15fa9fe1552ee9f3abd575e9",
+   "sha256": "ce46e84e7b1fa0b92d0edc409f3a2693dad48010cb2baf984f892de1a0f29c85",
    "triangles": {
     "banks": 1183,
     "banks_low": 0,
@@ -7148,7 +7148,7 @@
      "vertices": 21292
     }
    },
-   "sha256": "d92a3e51198eeacbb9d8415013f1217c852819b640d2b92b24d150f45cc094ca",
+   "sha256": "34ff8e548eee954e714f19af926c0c59b6db6627f6b38947759a9992e46c3678",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -7206,7 +7206,7 @@
      "vertices": 2007
     }
    },
-   "sha256": "6ed473993f2f3b869f840dbd6ca5c73a99ecccf3d3a9875c90d7150c117d09ee",
+   "sha256": "af418dc3c10c6b32a87edd8d23ee8efae5ab6078228a99cf352adc044f2fc168",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -13698,6 +13698,12 @@
    "targets": [
     "w536211828:1937517092-1937517283"
    ]
+  },
+  {
+   "id": "build12-seam-z-w415534052-594088",
+   "targets": [
+    "Bw415534052:4165907432-1937517185:0e"
+   ]
   }
  ],
  "overrides_stale": [],
@@ -13707,7 +13713,7 @@
   "generated/osm_context.json": "250fa0a5b4b8303c20e1ccb7889b31d5b2a37769bc00eee77e2cf24eaf6c44d9",
   "heightmap.r16 (Data/raw)": "65258de3bc253d2294511b2a3e9eac2f4904280911b94b0c18171688c6f7ef36",
   "overrides.ortho_lanes.json": null,
-  "overrides.yaml": "b9bff06b3f0f430bcf1413fec80020e6c962a29b3c24511b17f070417ccbbaa8",
+  "overrides.yaml": "b5d050f4a2c4168a9a5d9ab249886ba3a8117c7f10a39f8d5a3aded7ff53d849",
   "roads.graph.json": "ab6a15ebcb3644bf574ab755e9b41862abb4a228756403dca99530785633b4b6",
   "terrain.json": "92bec350d5fa440b94693cb90981e5a251c956da611195db67eb87e89dcabead"
  },

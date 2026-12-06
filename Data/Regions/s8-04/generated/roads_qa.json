@@ -390,9 +390,9 @@
     2
    ],
    "length_m": 179.3,
-   "max_grade": 0.0201,
+   "max_grade": 0.0594,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.006,
+   "profile_rms_vs_nmt_m": 0.053,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -413,9 +413,9 @@
     2
    ],
    "length_m": 66.7,
-   "max_grade": 0.0182,
+   "max_grade": 0.035,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.006,
+   "profile_rms_vs_nmt_m": 0.122,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -436,9 +436,9 @@
     2
    ],
    "length_m": 87.4,
-   "max_grade": 0.0092,
+   "max_grade": 0.0513,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.006,
+   "profile_rms_vs_nmt_m": 0.108,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -551,9 +551,9 @@
     2
    ],
    "length_m": 46.7,
-   "max_grade": 0.0156,
+   "max_grade": 0.036,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.007,
+   "profile_rms_vs_nmt_m": 0.15,
    "sidewalk_frac": 0.0,
    "width_m": [
     5.5
@@ -597,9 +597,9 @@
     2
    ],
    "length_m": 615.7,
-   "max_grade": 0.0417,
+   "max_grade": 0.0415,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.005,
+   "profile_rms_vs_nmt_m": 0.007,
    "sidewalk_frac": 0.5,
    "width_m": [
     6.5
@@ -907,6 +907,36 @@
     "targets": [
      "Bw251431118:4165907524-7658870561:0e"
     ]
+   },
+   {
+    "id": "build12-seam-z-w364773483-595720",
+    "targets": [
+     "Bw364773483:3688193108-3688193065:0e"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w364773486-595747",
+    "targets": [
+     "Bw364773486:3688193065-3688193081:0s"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w536205571-595844",
+    "targets": [
+     "Bw536205571:3688193107-3688193081:0s"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w364773483-595881",
+    "targets": [
+     "Bw364773483:3688193113-3688193108:0s"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w623772956-595983",
+    "targets": [
+     "Bw623772956:2315329434-3688193114:0e"
+    ]
    }
   ],
   "overrides_stale": [],
@@ -987,7 +1017,7 @@
   },
   "verge_strips": {
    "chunks": 34,
-   "tris": 26724
+   "tris": 26816
   },
   "walled_ramps": [
    {

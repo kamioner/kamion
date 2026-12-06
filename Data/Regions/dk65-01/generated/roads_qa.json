@@ -272,9 +272,9 @@
     2
    ],
    "length_m": 59.6,
-   "max_grade": 0.0097,
+   "max_grade": 0.0178,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.0,
+   "profile_rms_vs_nmt_m": 0.07,
    "sidewalk_frac": 0.0,
    "width_m": [
     9.5
@@ -785,9 +785,9 @@
     2
    ],
    "length_m": 201.3,
-   "max_grade": 0.0222,
+   "max_grade": 0.0167,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.219,
+   "profile_rms_vs_nmt_m": 0.297,
    "sidewalk_frac": 0.0,
    "width_m": [
     4.5,
@@ -2589,7 +2589,7 @@
    "length_m": 67.6,
    "max_grade": 0.0697,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.015,
+   "profile_rms_vs_nmt_m": 0.023,
    "sidewalk_frac": 0.0,
    "width_m": [
     6.0
@@ -3005,10 +3005,10 @@
     1
    ],
    "length_m": 48.4,
-   "max_grade": 0.0782,
+   "max_grade": 0.053,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.868,
-   "sidewalk_frac": 0.0,
+   "profile_rms_vs_nmt_m": 1.398,
+   "sidewalk_frac": 1.0,
    "width_m": [
     4.75
    ],
@@ -3237,9 +3237,9 @@
     2
    ],
    "length_m": 43.5,
-   "max_grade": 0.0094,
+   "max_grade": 0.0166,
    "overrides": [],
-   "profile_rms_vs_nmt_m": 0.011,
+   "profile_rms_vs_nmt_m": 0.032,
    "sidewalk_frac": 0.0,
    "width_m": [
     6.0
@@ -4043,17 +4043,17 @@
   "crossings_skipped": [],
   "crossings_snapped": 3,
   "decals": {
-   "gullies": 860,
+   "gullies": 859,
    "oil": 93,
    "patches": 433,
    "seal_cracks": {
     "longitudinal": 286,
-    "transverse": 601,
-    "tris": 12334
+    "transverse": 600,
+    "tris": 12330
    }
   },
   "emergency_signal_junctions": [],
-  "footprint_nodes": 310533,
+  "footprint_nodes": 310484,
   "fork_abreast": [],
   "fork_shifts": [
    {
@@ -4454,7 +4454,7 @@
    }
   ],
   "gore_p21": {
-   "area_m2": 2468.9,
+   "area_m2": 2497.3,
    "built": 6,
    "paint_erased_tris": 9,
    "zones": 6
@@ -4990,6 +4990,17 @@
      ]
     },
     {
+     "area_m2": 28.3,
+     "built": true,
+     "hatch": true,
+     "note": "",
+     "why": "express",
+     "xy": [
+      -465.2,
+      -1015.6
+     ]
+    },
+    {
      "area_m2": 28.1,
      "built": true,
      "hatch": true,
@@ -5472,23 +5483,34 @@
       -889.1,
       -857.6
      ]
+    },
+    {
+     "area_m2": 2.9,
+     "built": true,
+     "hatch": false,
+     "note": "",
+     "why": "sliver",
+     "xy": [
+      -916.7,
+      -993.4
+     ]
     }
    ],
    "islands": [],
-   "kerb_dropped_m": 2173.0,
+   "kerb_dropped_m": 2202.0,
    "kerb_tris_in_fill": 0,
    "paved": {
     "express": {
-     "area_m2": 2448.6,
-     "count": 78
+     "area_m2": 2476.9,
+     "count": 79
     },
     "merge": {
      "area_m2": 97.8,
      "count": 5
     },
     "sliver": {
-     "area_m2": 86.8,
-     "count": 9
+     "area_m2": 89.7,
+     "count": 10
     }
    },
    "rejected": [
@@ -5500,16 +5522,6 @@
      "xy": [
       -649.7,
       -1007.9
-     ]
-    },
-    {
-     "area_m2": 28.3,
-     "reason": "carriageways at different heights",
-     "step_m": 0.29,
-     "why": "express",
-     "xy": [
-      -465.2,
-      -1015.6
      ]
     },
     {
@@ -5545,7 +5557,7 @@
     {
      "area_m2": 12.5,
      "reason": "carriageways at different heights",
-     "step_m": 0.44,
+     "step_m": 0.26,
      "why": "merge",
      "xy": [
       -917.5,
@@ -5625,16 +5637,6 @@
     {
      "area_m2": 2.9,
      "reason": "carriageways at different heights",
-     "step_m": 0.24,
-     "why": "sliver",
-     "xy": [
-      -916.7,
-      -993.4
-     ]
-    },
-    {
-     "area_m2": 2.9,
-     "reason": "carriageways at different heights",
      "step_m": 0.32,
      "why": "sliver",
      "xy": [
@@ -5651,9 +5653,7 @@
     "status": "WORKING_VALUE"
    }
   },
-  "grade_over_limit": [
-   "c:w310634008:3160890433-3160890661#0"
-  ],
+  "grade_over_limit": [],
   "junction_patches": {
    "delaunay": 5,
    "polar": 60,
@@ -5691,7 +5691,7 @@
   },
   "markings_overlap_removed_tris": 0,
   "median_fills": [],
-  "nmt_nodes_replaced_under_decks": 2582,
+  "nmt_nodes_replaced_under_decks": 2575,
   "overrides_applied": [
    {
     "id": "knyszynska-xsec-main",
@@ -5742,6 +5742,36 @@
      "w1281925347:3993784057-2559254737",
      "w396566354:2559254743-1782932318",
      "w623133896:2559254740-2559254743"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w310634008-768854",
+    "targets": [
+     "Bw310634008:3160890433-3160890661:0e"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w1151440428-769228",
+    "targets": [
+     "Bw1151440428:3160890441-10712325925:0e"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w1151531629-769369",
+    "targets": [
+     "Bw1151531629:2081020070-10712325913:0s"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w523816940-595319",
+    "targets": [
+     "Bw523816940:2232531309-12061319682:0s"
+    ]
+   },
+   {
+    "id": "build12-seam-z-w196779645-596415",
+    "targets": [
+     "Bw196779645:2070722633-2070722587:0s"
     ]
    },
    {
@@ -5891,9 +5921,9 @@
    }
   ],
   "sides_on_carriageway_culled": {
-   "kerb_tris": 9196,
-   "parts": 401,
-   "side_tris": 204
+   "kerb_tris": 9345,
+   "parts": 416,
+   "side_tris": 201
   },
   "signalised_junctions": 0,
   "through_lines": {
@@ -5909,7 +5939,7 @@
   },
   "verge_strips": {
    "chunks": 51,
-   "tris": 45916
+   "tris": 45807
   },
   "walled_ramps": [
    {
@@ -5939,6 +5969,13 @@
     "max_wall_h_m": 4.72,
     "nmt_fill_max_m": 3.81,
     "walled_m": 40.9
+   },
+   {
+    "chain": "c:w310634008:3160890433-3160890661#0",
+    "confidence": "medium",
+    "max_wall_h_m": 3.21,
+    "nmt_fill_max_m": 1.46,
+    "walled_m": 16.9
    },
    {
     "chain": "c:w310634018:3160890454-4236127136",

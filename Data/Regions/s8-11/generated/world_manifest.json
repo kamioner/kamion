@@ -394,7 +394,7 @@
     "verge_grass",
     "verge_tufts"
    ],
-   "sha256": "4a90bd9dd9854ee72f3460946ecf4930885b846e0e41045428d628af65d1c9f9",
+   "sha256": "609573ebd0fb970f5477f7c14f8d9ea1d34f1c215dcd71681421ef9861a92b31",
    "triangles": {
     "banks": 944,
     "banks_low": 0,
@@ -431,9 +431,9 @@
     "sha256": "070a0df37315ad8da2f61dc4dcd8b901686b5a851c9187731c8b80afe4aa8e95"
    },
    "low": {
-    "bytes": 1227776,
+    "bytes": 1227772,
     "file": "Data/raw/derived/s8-11/world/chunk_0_4.low.glb",
-    "sha256": "d0cb64ca1b03d962075176460016603463e301601ae100ce6a22cee80b353bdf"
+    "sha256": "aa7df25e9525325a7beaad1cd5fd43f7a011e6a87a7240b0581b04cd084c89d1"
    },
    "materials": [
     "barrier_steel",
@@ -460,7 +460,7 @@
     "yard_asphalt",
     "yard_paving"
    ],
-   "sha256": "d4808f28e3d611a3a54daf69fe903a793d873aa920f3a35917b539903e3b4c4c",
+   "sha256": "cc6269b30283ebae9e24e34e998d1af8c39c30af6c041d082d1d24fd191d5098",
    "triangles": {
     "banks": 8496,
     "banks_low": 0,
@@ -7639,7 +7639,7 @@
     "z_max_evrf2007": 151.81,
     "z_min_evrf2007": 130.09
    },
-   "bytes": 11667328,
+   "bytes": 11656036,
    "file": "Data/raw/derived/s8-11/world/chunk_7_6.glb",
    "forest_cells": [],
    "id": "7_6",
@@ -7700,13 +7700,13 @@
     "yard_gravel",
     "yard_paving"
    ],
-   "sha256": "0b0431b962bc8213aa73ac38de60e4daa314907cdda6c840a23ae4b22c42a686",
+   "sha256": "493b192d0fedc159fade2464498848c3c4456540fb50c12236842e02d217438b",
    "triangles": {
     "buildings": 9854,
     "buildings_lod1": 1614,
     "markings": 200,
     "plot_ground": 3732,
-    "plots": 7029,
+    "plots": 6907,
     "plots_low": 5204,
     "road": 5230,
     "road_collision": 4624,
@@ -7852,7 +7852,7 @@
      "vertices": 15705
     }
    },
-   "sha256": "46ebd6e4e7272430a13873e5508e5c3269ab4f4205c7f2b978ad5ff100b2b5c0",
+   "sha256": "dd775d87d3f4c718d2df5ea99e89f6ddceb35851cdddf25bc7c8b35ff241e517",
    "skyline": {
     "landmark_stack_proxies": [],
     "min_building_h_m": 24.0,
@@ -14412,6 +14412,12 @@
    "targets": [
     "w1467119161:9894089503-1937517091"
    ]
+  },
+  {
+   "id": "build12-seam-z-w536432108-592091",
+   "targets": [
+    "Bw536432108:5196536168-5196536161:0s"
+   ]
   }
  ],
  "overrides_stale": [],
@@ -14421,7 +14427,7 @@
   "generated/osm_context.json": "38f03d4f1a640c3486d86807a73944f6b31849f84a2e5a90e02543955c8ad20e",
   "heightmap.r16 (Data/raw)": "0d8ae69225a5dc7aa8f065c053c1e7baa71cabc0747da38b5bb1c0f804d05ff7",
   "overrides.ortho_lanes.json": null,
-  "overrides.yaml": "d386d14ec9bc3645e9ed107e28388b2c4fcf31025e09d748fc1ace8c0689e85b",
+  "overrides.yaml": "3b2123ed8501fbcb1019a732a170598593f150f39da136189cf31646b3e6b048",
   "roads.graph.json": "6ccc7fa041d3b22bead8350d0fc08f2ea927999f957142443775dadd057a7d6a",
   "terrain.json": "52ccade9054e5baa54e6e4045a53423121caaf0a1d3fac7b0d93c2d5b899c6f8"
  },
