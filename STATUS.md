@@ -3896,3 +3896,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b602-s25/WYNIKI.md` po zapisaniu raportu i skopiowaniu dowodów do katalogu centralnego.
 - Krok 4. Opublikowano WYNIKI.md i dowody w `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b602-s25/`. Zweryfikowano SHA-256 wszystkich 155 skopiowanych plików. Kafle do odświeżenia: 0. Świeży visual QA pozostaje do odbioru lidera.
 - Następny krok lidera po publikacji #12: `git diff 5a44938e6..codex-b602-s25` i kontrola High clear/overcast z komendą z WYNIKI.md.
+
+## codex-b605-s25
+- Krok 1. Przeczytano zasady, raport rundy 106 i wskazane ADR-y. HANDOVER, raporty i historia kodu potwierdzają otwarte B-605. W 23 próbach bazowych R=nan zwróciło 0 krawędzi i kod 0, R=inf 646 i kod 0, a R=30 3 i kod 0.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b605-s25/proba.py artifacts/codex-b605-s25/po`.
