@@ -3818,3 +3818,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Uszkodzone `t` zgłasza plik, fizyczny wiersz i wartość. Granica odcina obie sąsiednie pary i kontekst kół. Ranking ciągłych par zostaje z oznaczeniem częściowej analizy i kodem 1. Testy CLI: 50 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_route_jolt.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b591-s25 — odbiór offline PASS
+
+- 127/127 testów (50 analizatora, 77 GIS). Obejrzano PNG przed/po i archiwum High w obu pogodach. Raport i dowody skopiowane do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b591-s25/WYNIKI.md'`; wykonać kontrolę playera z ostatniego akapitu.
