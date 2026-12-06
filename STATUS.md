@@ -3822,3 +3822,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r101-s25
 - Krok 1. Sprawdzono gałąź i bazę `5270f2738`, przeczytano reguły oraz raport rundy 100. Odnaleziono komplet 91 raportów rund 10–100. Audyt obejmuje narzędzia offline i dowody odbiorowe.
 - Następny krok: `rg -n 'def load|render_counter_coverage|gpu_ms' tools/telemetry/plot_input_feel.py tools/pcperf/pc_metrics.py`
+- Krok 2. Odtworzono dwie luki. Sprzeczne znaczniki ładowania 25 s i pole 8,5 s przechodzą limit 20 s. Wykres sterowania zapisuje PNG z 1000/1500 skończonych wartości kąta przegubu. Obejrzano plansze, w tym archiwalne ujęcie High w obu pogodach.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
