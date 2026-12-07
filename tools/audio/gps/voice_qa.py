@@ -24,6 +24,7 @@ from pathlib import Path
 import numpy as np
 
 SR = 44100
+RMS_FRAME_S = 0.02
 CLIP_THRESHOLD = 0.999
 ABSOLUTE_GATE_LUFS = -70
 
@@ -111,11 +112,14 @@ def integrated_lufs(x: np.ndarray, sr: int = SR) -> float:
     return -99.0 if lufs is None else lufs
 
 
-def frame_rms_db(x: np.ndarray, sr: int = SR, win: float = 0.02) -> np.ndarray:
+def frame_rms_db(x: np.ndarray, sr: int = SR, win: float = RMS_FRAME_S) -> np.ndarray:
     n = int(win * sr)
-    m = len(x) // n
-    f = x[: m * n].reshape(m, n)
-    return 20 * np.log10(np.sqrt(np.mean(f ** 2, axis=1)) + 1e-12)
+    frames, remainder = divmod(len(x), n)
+    full_end = frames * n
+    mean_square = np.mean(x[:full_end].reshape(frames, n) ** 2, axis=1)
+    if remainder:
+        mean_square = np.append(mean_square, np.mean(x[full_end:] ** 2))
+    return 20 * np.log10(np.sqrt(mean_square) + 1e-12)
 
 
 def f0_track(x: np.ndarray, sr: int = SR) -> np.ndarray:
@@ -142,9 +146,10 @@ def analyse(path: Path, chars: int | None = None) -> dict:
     x = decode(path)
     if not np.any(x):
         raise NoMeasurableSignal("no measurable signal")
-    db = frame_rms_db(x)
-    if not db.size:
+    frame_samples = int(RMS_FRAME_S * SR)
+    if len(x) < frame_samples:
         raise IncompleteRmsFrame("no complete RMS frame (20 ms)")
+    db = frame_rms_db(x)
     from scipy.signal import welch
     fr, p = welch(x, SR, nperseg=4096)
     power = np.sum(p)
@@ -155,10 +160,11 @@ def analyse(path: Path, chars: int | None = None) -> dict:
         raise NoMeasurableSignal(f"no mono block above the absolute loudness gate ({ABSOLUTE_GATE_LUFS} LUFS)")
     centroid = float(np.sum(fr * p) / power)
     hf = float(10 * np.log10(np.sum(p[fr > 8000]) / power + 1e-12))
-    voiced = db > (np.max(db) - 35)
-    idx = np.where(voiced)[0]
-    lead = idx[0] * 0.02 if len(idx) else 0.0
-    tail = (len(db) - 1 - idx[-1]) * 0.02 if len(idx) else 0.0
+    idx = np.flatnonzero(db > np.max(db) - 35)
+    if not idx.size:
+        raise NoMeasurableSignal("no measurable signal")
+    start = idx[0] * frame_samples
+    end = min((idx[-1] + 1) * frame_samples, len(x))
     f0 = f0_track(x)
     r = {
         "file": path.name,
@@ -168,15 +174,15 @@ def analyse(path: Path, chars: int | None = None) -> dict:
         "clip_samples": int(np.sum(np.abs(x) >= CLIP_THRESHOLD)),
         "source_channels": source_channel_metrics(path),
         "noise_floor_db": round(float(np.percentile(db, 5)), 1),
-        "lead_sil_s": round(lead, 3),
-        "tail_sil_s": round(tail, 3),
+        "lead_sil_s": round(start / SR, 3),
+        "tail_sil_s": round((len(x) - end) / SR, 3),
         "f0_median_hz": round(float(np.median(f0)), 1) if len(f0) else None,
         "f0_iqr_hz": round(float(np.subtract(*np.percentile(f0, [75, 25]))), 1) if len(f0) else None,
         "centroid_hz": round(centroid, 0),
         "hf_above_8k_db": round(hf, 1),
     }
     if chars:
-        speech = max(1e-3, (idx[-1] - idx[0] + 1) * 0.02) if len(idx) else 1e-3
+        speech = (end - start) / SR
         r["chars_per_s"] = round(chars / speech, 2)
     return r
 

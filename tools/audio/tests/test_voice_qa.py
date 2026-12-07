@@ -225,6 +225,34 @@ def test_one_complete_rms_frame_is_measured(monkeypatch):
     assert np.isfinite(row["noise_floor_db"])
 
 
+@pytest.mark.parametrize(("ending", "tail", "rate"), [
+    ("full-silence", 0.120, 40.0),
+    ("partial-active", 0.0, 32.88),
+    ("padded-active", 0.0, 32.43),
+    ("partial-silence", 0.130, 40.0),
+])
+def test_final_rms_frame_sets_silence_and_rate(monkeypatch, ending, tail, rate):
+    tone = 0.25 * np.sin(2 * np.pi * 220 * np.arange(26460) / voice_qa.SR)
+    signal = np.pad(tone, (0, 5292))
+    if ending in ("partial-active", "padded-active"):
+        signal = np.concatenate((signal, tone[:441]))
+    if ending in ("padded-active", "partial-silence"):
+        signal = np.pad(signal, (0, 441))
+    monkeypatch.setattr(voice_qa, "decode", lambda path: signal)
+    monkeypatch.setattr(voice_qa, "source_channel_metrics", lambda path: [])
+
+    row = voice_qa.analyse(Path("tone.wav"), chars=24)
+
+    assert row["tail_sil_s"] == tail
+    assert row["chars_per_s"] == rate
+
+
+def test_partial_rms_uses_only_available_samples():
+    signal = np.r_[np.full(882, 0.5), 0.5]
+
+    assert voice_qa.frame_rms_db(signal) == pytest.approx([-6.0206, -6.0206])
+
+
 @pytest.mark.parametrize("mixed", [False, True])
 def test_silent_wav_is_skipped_and_fails_the_run(tmp_path, monkeypatch, capsys, mixed):
     source = tmp_path / "takes"
