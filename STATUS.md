@@ -4177,3 +4177,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tests/scripts/test_windscreen_measure.py` po dodaniu sond mieszanej rozdzielczości między pogodami i kamerami.
 - Krok 2. Dwie sondy regresyjne odtworzyły błąd na kodzie bazowym. Macierz z mniejszym overcast i jedna mniejsza kamera w clear zapisały pomiary zamiast zakończyć się kodem 2.
 - Następny krok: `git diff -- tools/rendering/windscreen_measure.py docs/adr/0341-szyba-kabiny-odbicie-deski-brud-wycieraczki.md` po dodaniu walidacji serii.
+- Krok 3. Tryb odbioru odrzuca rozbieżny wymiar po sprawdzeniu zgodności danej pary A/B. Zaktualizowano ADR 0341. Testy narzędzia i cztery zestawy budżetowe GIS: 104 zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b655-s25/proba.py` po przygotowaniu porównania na kadrach z rundy 128.

@@ -3,8 +3,9 @@
 uv run --no-project --with numpy --with pillow python tools/rendering/windscreen_measure.py <before_dir> <after_dir> <out_dir>
 For acceptance, append --tier High --lighting clear overcast --cameras cab-driver cab-dash.
 With these options every selected weather must have both PNGs for every selected
-camera, and each side must use distinct RGB frames across all selected weather
-and camera combinations. Without the options, the tool discovers available pairs,
+camera, all selected frames must have the same dimensions, and each side must
+use distinct RGB frames across all selected weather and camera combinations.
+Without the options, the tool discovers available pairs,
 including a single pair stored under matching <Tier>-<lighting> directories.
 Each dir holds <Tier>-<lighting>/<camera>.png. A pair must have identical
 dimensions, camera pose and framing. Supported frame aspects are exactly
@@ -99,6 +100,7 @@ def validated_pairs(before, after, *, expected_cases=None, cameras=REGIONS):
     if not pairs:
         raise ValueError(f"no cab-driver or cab-dash PNG pairs in {before} and {after}")
     fingerprint_pixels = not discover and len(pairs) > 1
+    reference = None
     seen = {}
     for case, cam, pb, pa in pairs:
         before_size, before_pixels = png_info(pb, fingerprint_pixels=fingerprint_pixels)
@@ -111,6 +113,16 @@ def validated_pairs(before, after, *, expected_cases=None, cameras=REGIONS):
             raise ValueError(f"{case}/{cam}: unsupported aspect ratio ({bw}x{bh}); expected 13:6 or 16:9")
         if bh < 10:
             raise ValueError(f"{case}/{cam}: image too small ({bw}x{bh}); expected height >= 10 px")
+        if not discover:
+            if reference is None:
+                reference = (before_size, case, cam, pb)
+            elif before_size != reference[0]:
+                (rw, rh), ref_case, ref_cam, ref_path = reference
+                raise ValueError(
+                    f"size mismatch across acceptance frames: "
+                    f"{ref_case}/{ref_cam} ({rw}x{rh}): {ref_path} and "
+                    f"{case}/{cam} ({bw}x{bh}): {pb}"
+                )
         if fingerprint_pixels:
             for side, path, pixels in (("before", pb, before_pixels), ("after", pa, after_pixels)):
                 key = (side, before_size, pixels)
