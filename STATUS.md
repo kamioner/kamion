@@ -4451,3 +4451,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r150-s25/proba.py artifacts/codex-backlog-r150-s25/dowody 'C:/Users/matma/Documents/Claude/kamion/artifacts'
 - Krok 3. Odtworzono oba błędy CLI. W High overcast przezroczysta magenta zmieniła próbkę 67 373 → 161 213 px; wadliwa rozgrzewka przesunęła deltę GPU p50 z −8 do −20 ms.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_hedge_metrics.py tools/perf/tests/test_gpuab.py
+- Krok 4. Obejrzano cztery plansze PNG. Po rozdzieleniu sesji pytest ze względu na konflikt modułów conftest cztery bramki GIS i testy żywopłotu dały 93 PASS, a GPU A/B 41 PASS.
+- Następny krok: Get-Content -Encoding utf8 artifacts/codex-backlog-r150-s25/dowody/pomiary.json
