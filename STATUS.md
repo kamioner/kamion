@@ -4025,3 +4025,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Raport i dowody skopiowano do centralnych artefaktów. Odświeżenie kafli: 0. Świeże kadry i próbki builda #12: UNVERIFIED.
 - Odtworzenie sondy z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b627-s25/proba.py' po`.
 - Następny krok lidera po publikacji #12: `git diff bb5d68792..codex-b627-s25`, następnie integracja i kontrola według WYNIKI.md.
+
+## codex-b630-s25 · B-630
+
+- Krok 1. Raport rundy 117, HANDOVER, historia kodu i ADR 0241 potwierdzają otwarte B-630. `analyse_frames` przekazuje dalej percentyle z pojedynczego dodatniego odczytu.
+- Następny krok z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B ../../artifacts/codex-b630-s25/proba.py przed`.
