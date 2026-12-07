@@ -4070,3 +4070,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zsumowano odstępy kończące się w próbkach blokady. Dodano walidację osi straight080, diagnostykę w JSON i Markdown, regresje CLI oraz opis konwencji w ADR 0195.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Sonda przed/po potwierdziła 0,040 → 0,085 s i PASS → FAIL dla nieregularnego śladu oraz kompletność 2/3 w obu zakresach. Zgodne są hashe 15 par wejść. Obejrzano obie plansze i archiwum High. Pierwszy test duplikatu używał zaokrąglonego znacznika, który oznaczał cofnięcie. Poprawiono wejście, kopiując dokładny znacznik poprzedniego wiersza.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie perf i audio.

@@ -147,6 +147,8 @@ def test_invalid_straight_time_excludes_only_bad_run(tmp_path, stamp, reason, lo
     elif reason == 'no_samples':
         rows = []
     else:
+        if reason == 'duplicate_time':
+            stamp = rows[1999][0]
         rows[2000][0] = stamp
     with trace.open('w', newline='', encoding='utf-8') as stream:
         csv.writer(stream).writerows([header, *rows])
