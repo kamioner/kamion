@@ -3946,3 +3946,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio/test_gps_process_pack.py')`.
 - Krok 4. PASS offline, 340 testów audio i 77 GIS. Porównano obie plansze z pomiarów i 4 archiwalne kadry High. Dodatkowe 3 próby na kopii z .meta i demem potwierdziły odmowę i naprawę. Opublikowano i zweryfikowano SHA 201 plików dowodowych. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b612-s25/WYNIKI.md' i kontrola SHA, importu, odsłuchu oraz kadrów według raportu.
+
+## codex-b614-s25
+
+- Krok 1. Kod, historia, HANDOVER i centralne raporty potwierdzają otwarte B-614. Sonda przed zmianą odtworzyła fałszywy kod 0 dla `--tol=inf` i `--ceiling=inf`. Wszystkie 10 wadliwych ustawień utworzyło raport i nadpisało go w powtórce z istniejącym plikiem.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b614-s25/proba.py','po')`.
