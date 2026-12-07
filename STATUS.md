@@ -4407,3 +4407,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b698-s25 — B-698, kontrola RGB
 - `--require-distinct-frames` sprawdza nieprzezroczystość, wymiary i SHA-256 natywnego RGB według ID kamery. ADR opisuje opcję. Dodano regresje dla ponownego zapisu, wymiarów, piksela traconego przy skalowaniu i alfa.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py`.
+
+### codex-b698-s25 — B-698, testy GIS
+- 177 testów zaliczonych, w tym 4 przypadki B-698 oraz cztery wymagane pliki budżetowe. Log `artifacts/codex-b698-s25/dowody/pytest-gis.txt`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b698-s25/proba.py po`.
