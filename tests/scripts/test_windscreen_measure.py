@@ -107,7 +107,7 @@ def test_acceptance_requires_full_matrix(tmp_path, monkeypatch, capsys, omitted)
             expected_outputs.update(f"{kind}_High-{light}_{cam}.jpg" for kind in ("pair", "diff"))
             for side in ("before", "after"):
                 if (side, light, cam) not in omitted:
-                    gray = 96 if light == "clear" else 128
+                    gray = (96 if light == "clear" else 128) + cameras.index(cam)
                     write_frame(tmp_path / side, f"High-{light}", cam, (192, 108), gray=gray)
     monkeypatch.setattr(
         sys, "argv",
@@ -181,6 +181,51 @@ def test_acceptance_rejects_repeated_rgb_frames(tmp_path, monkeypatch, capsys, s
         windscreen_measure.main()
     assert error.value.code == 2
     assert {path.name: path.read_bytes() for path in out.iterdir()} == previous_outputs
+
+
+@pytest.mark.parametrize("side, source_light, target_light, single_weather, reencode", [
+    ("after", "overcast", "overcast", False, False),
+    ("after", "overcast", "overcast", False, True),
+    ("before", "overcast", "overcast", False, False),
+    ("after", "clear", "clear", True, False),
+    ("after", "clear", "overcast", False, False),
+])
+def test_acceptance_rejects_repeated_rgb_across_cameras(
+    tmp_path, monkeypatch, capsys, side, source_light, target_light, single_weather, reencode
+):
+    lighting = ("clear",) if single_weather else ("clear", "overcast")
+    cameras = ("cab-driver", "cab-dash")
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    for root in (before, after):
+        for light_index, light in enumerate(lighting):
+            for camera_index, camera in enumerate(cameras):
+                gray = 96 + 32 * light_index + camera_index
+                write_frame(root, f"High-{light}", camera, (192, 108), gray=gray)
+    source = tmp_path / side / f"High-{source_light}" / "cab-driver.png"
+    target = tmp_path / side / f"High-{target_light}" / "cab-dash.png"
+    if reencode:
+        metadata = PngImagePlugin.PngInfo()
+        metadata.add_text("probe", "same RGB frame, different PNG")
+        with Image.open(source) as image:
+            image.save(target, pnginfo=metadata, compress_level=0)
+        assert source.read_bytes() != target.read_bytes()
+    else:
+        target.write_bytes(source.read_bytes())
+    monkeypatch.setattr(
+        sys, "argv",
+        ["windscreen_measure", str(before), str(after), str(out),
+         "--tier", "High", "--lighting", *lighting, "--cameras", *cameras],
+    )
+
+    with pytest.raises(SystemExit) as error:
+        windscreen_measure.main()
+
+    assert error.value.code == 2
+    stderr = capsys.readouterr().err
+    assert f"duplicate RGB frame across cameras ({side})" in stderr
+    assert f"High-{source_light}/cab-driver: {source}" in stderr
+    assert f"High-{target_light}/cab-dash: {target}" in stderr
+    assert not out.exists()
 
 
 @pytest.mark.parametrize("acceptance", [[], ["--tier", "High", "--lighting", "clear", "--cameras", "cab-dash"]])

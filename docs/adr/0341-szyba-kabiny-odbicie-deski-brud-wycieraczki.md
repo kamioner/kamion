@@ -74,10 +74,11 @@ i `High-overcast`, a jako `out` wskaż świeży katalog wyników. Uruchom:
 `$wg` wskazuje na `scripts/cli-jobs/wgpy.cmd`. Podaj wszystkie trzy opcje razem. Każda kombinacja
 pogody i kamery wymaga PNG po obu stronach. Brak plików daje kod 2 i listę brakujących ścieżek
 przed zapisem. Pełny przebieg dla powyższego zestawu daje cztery wiersze pomiarów.
-W trybie odbioru (B-617) każda kamera po każdej stronie porównania musi mieć różne kadry dla
-różnych wymaganych ustawień pogody. Zgodne wymiary i identyczne zdekodowane piksele RGB w dwóch pogodach
-dają kod 2 oraz ścieżki obu PNG przed zapisem wyników. Identyczny kadr w `before` i `after`
-w obrębie jednej pogody jest dopuszczalny.
+W trybie odbioru po każdej stronie porównania każda wymagana kombinacja kamery i pogody musi mieć
+odrębny kadr. Zgodne wymiary i identyczne zdekodowane piksele RGB dla tej samej kamery w różnych
+pogodach (B-617) lub dla różnych kamer (B-644) dają kod 2 i ścieżki obu PNG przed zapisem wyników.
+Komunikat dla różnych kamer wskazuje oba ID oraz odpowiadające im pogody. Identyczny kadr tej samej
+kamery i pogody w `before` i `after` jest dopuszczalny.
 Do pomiaru doraźnego jednej pary umieść po jednym PNG tej samej kamery w odpowiadających sobie
 podkatalogach `before` i `after`, po czym wywołaj skrypt z samymi argumentami `before after out`.
 Takie wywołanie wykrywa dostępne pary na podstawie zawartości katalogów.

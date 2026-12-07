@@ -3,9 +3,9 @@
 uv run --no-project --with numpy --with pillow python tools/rendering/windscreen_measure.py <before_dir> <after_dir> <out_dir>
 For acceptance, append --tier High --lighting clear overcast --cameras cab-driver cab-dash.
 With these options every selected weather must have both PNGs for every selected
-camera, and each side must use distinct RGB frames across weathers for that
-camera. Without the options, the tool discovers available pairs, including a
-single pair stored under matching <Tier>-<lighting> directories.
+camera, and each side must use distinct RGB frames across all selected weather
+and camera combinations. Without the options, the tool discovers available pairs,
+including a single pair stored under matching <Tier>-<lighting> directories.
 Each dir holds <Tier>-<lighting>/<camera>.png. A pair must have identical
 dimensions, camera pose and framing. Supported frame aspects are exactly
 13:6 (e.g. 2340x1080) and 16:9 (e.g. 1920x1080 or 960x540), with height
@@ -98,7 +98,7 @@ def validated_pairs(before, after, *, expected_cases=None, cameras=REGIONS):
         raise ValueError("\n".join(missing))
     if not pairs:
         raise ValueError(f"no cab-driver or cab-dash PNG pairs in {before} and {after}")
-    fingerprint_pixels = not discover and len(cases) > 1
+    fingerprint_pixels = not discover and len(pairs) > 1
     seen = {}
     for case, cam, pb, pa in pairs:
         before_size, before_pixels = png_info(pb, fingerprint_pixels=fingerprint_pixels)
@@ -113,13 +113,20 @@ def validated_pairs(before, after, *, expected_cases=None, cameras=REGIONS):
             raise ValueError(f"{case}/{cam}: image too small ({bw}x{bh}); expected height >= 10 px")
         if fingerprint_pixels:
             for side, path, pixels in (("before", pb, before_pixels), ("after", pa, after_pixels)):
-                key = (side, cam, before_size, pixels)
+                key = (side, before_size, pixels)
                 previous = seen.get(key)
                 if previous is not None:
+                    previous_case, previous_cam, previous_path = previous
+                    if previous_cam == cam:
+                        raise ValueError(
+                            f"duplicate RGB frame across lighting presets ({side}, {cam}): "
+                            f"{previous_path} and {path}"
+                        )
                     raise ValueError(
-                        f"duplicate RGB frame across lighting presets ({side}, {cam}): {previous} and {path}"
+                        f"duplicate RGB frame across cameras ({side}): "
+                        f"{previous_case}/{previous_cam}: {previous_path} and {case}/{cam}: {path}"
                     )
-                seen[key] = path
+                seen[key] = (case, cam, path)
     return pairs
 
 

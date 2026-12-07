@@ -4110,3 +4110,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie perf z katalogu `tools/perf` i audio przez `test-audio.ps1`.
 - Krok 3. GIS 77/77, perf 179/179, audio 354/354 (ostrzeżenie Welcha). Obejrzano syntetyczne PNG przed/po i archiwum High clear/overcast z oboma oknami. Raport i dowody skopiowano do centralnych artefaktów, SHA-256 zgodne dla 54/54 plików. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12: `git diff 0abb6ac4b..codex-b642-s25`, integracja oraz kontrola High według `artifacts/codex-b642-s25/WYNIKI.md`.
+
+### codex-b644-s25 — B-644, odtworzenie offline
+- HANDOVER i kod potwierdzają zakres B-617. W archiwum High clear/overcast kontrola, kopia innej kamery i ponowny zapis dały kod 0, po 4 wiersze i 9 produktów.
+- Następny krok po zmianie walidacji: `pwsh -NoProfile -File artifacts/codex-b644-s25/proba-archiwum.ps1 -Etap po`.
+
+### codex-b644-s25 — B-644, zmiana walidacji
+- Odbiór porównuje wymiary i odcisk RGB wszystkich wymaganych kombinacji osobno w before i after. Zaktualizowano ADR 0341 i dodano 5 prób regresji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b644-s25 — B-644, odbiór offline
+- Po zmianie kontrola zachowuje kod 0, 4 wiersze i 9 plików o tych samych SHA-256. Kopia i ponowny zapis wracają z kodem 2, wskazują obie kamery i ścieżki, tworzą 0 produktów. Pytest 102/102, w tym cztery zestawy budżetowe. Obejrzano PNG High clear i overcast.
+- Unity i kafle: 0 uruchomień, 0 do odświeżenia. Raport: `artifacts/codex-b644-s25/WYNIKI.md`. Następny krok lidera po publikacji #12: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b644-odbior` po sprawdzeniu PHONE_RUN.
