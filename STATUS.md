@@ -4347,3 +4347,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b687-s25/proba.py przed` po przygotowaniu sondy.
 - Krok 2. Próba bazowa potwierdziła kod 0 dla jednej próbki, śladu co drugi wiersz przy 10 ms i jednej próbki z --top 0. Tylko nagłówek daje kod 1 z mylącym komunikatem o brakujących kolumnach. Kontrole 100 Hz i 50 Hz dały oczekiwane maksima.
 - Następny krok: `git diff -- tools/telemetry/route_jolt.py tests/scripts/test_route_jolt.py` po zmianie werdyktu i regresji.
+- Krok 3. Regresje przed zmianą: 6 oczekiwanych porażek i 3 zielone kontrole. Wdrożono kod 1 z nazwą CSV i oczekiwanym taktem dla braku ważnych kroków, także dla poprawnego nagłówka bez rekordów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b687-s25/proba.py po`, następnie pytest CLI, GIS, audio i perfgate.

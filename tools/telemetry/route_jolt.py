@@ -13,6 +13,7 @@ Record on the phone with `pwsh scripts/device-metrics.ps1 -Serial <s> -Launch -D
 
 Prints the largest per-step body velocity changes |dv| (m/s per physics step) with the route position.
 Time breaks are listed separately. With --wheels, shows compression / load / surface in the worst step's segment.
+If there are no valid steps, reports the CSV path and expected time step and exits 1.
 Duplicate headers for columns used by the report cause exit 2 before any samples are analyzed.
 Rows with a different field count than the header split segments and cause exit 1 after reporting valid steps.
 Invalid velocity samples split segments and cause exit 1 after reporting the valid steps.
@@ -89,7 +90,7 @@ def main() -> int:
                     samples.append((line, None))
                     invalid_widths += 1
             line = reader.line_num + 1
-    if not samples or not all(column in headers for column in velocity_columns):
+    if not all(column in headers for column in velocity_columns):
         raise SystemExit("no vel_x/vel_y/vel_z columns - record with a build that has them (telemetry=1)")
     if "t" not in headers:
         ap.error(f"{a.csv}: missing CSV column: t")
@@ -178,11 +179,12 @@ def main() -> int:
               f"t={times[i - 1]:.4f} -> {times[i]:.4f} s  "
               f"s={station_label(stations[i - 1])} -> {station_label(stations[i])} m")
 
+    if not changes:
+        print(f"  {a.csv}: no valid per-step |dv| samples (expected dt {a.step_seconds:g} s)")
+        return 1
+
     exit_code = int(bool(invalid_widths or invalid_times or invalid_velocities or invalid_stations))
     s = sorted(dv for _, dv in changes)
-    if not s:
-        print("  no valid per-step |dv| samples")
-        return exit_code
 
     def context_value(i: int, column: str, fmt: str, *, divisor: float = 1) -> str:
         nonlocal exit_code
