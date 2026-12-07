@@ -4380,3 +4380,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 145, HANDOVER i ADR 0004, 0080, 0273 oraz 0312. Indeks deduplikacji zawiera 1107 raportów, w tym 136/136 rund 10–145. Wytypowano trzy przypadki w fotometrii, wykresach sterowania i raporcie szarpnięć.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r146-s25/proba.py` po przygotowaniu sondy.
+
+- Krok 2. CLI potwierdziły podmianę obu kadrów bez utraty pokrycia 2/2, planszę bez przebiegu przy 1 próbce na stronę oraz utratę kontekstu kół przy brakującej kolumnie nawierzchni. Sonda po korekcie zapisu planszy kończy się kodem 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_light_metrics_b423.py tests/gis/test_light_metrics_b525.py tests/gis/test_light_metrics_b592.py tests/gis/test_light_metrics_b658.py tests/scripts/test_plot_input_feel.py tests/scripts/test_route_jolt.py`.
