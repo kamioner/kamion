@@ -150,6 +150,38 @@ def test_quality_screen_off_or_locked(tmp_path):
     assert any("ekran wyłączony" in r for r in q.reasons)
 
 
+@pytest.mark.parametrize(
+    ("samples", "evidence"),
+    [
+        ([(t, 0.5) for t in range(0, 31, 2)], "t=0..30s fps max=0.50"),
+        ([(t, 0.5) for t in range(0, 31, 2)] + [(32, 30)], "t=0..30s fps max=0.50"),
+        ([(0, 0.5), (29, 0.5), (32, 30)], None),
+        ([(0, 30), (4, 0.5), (34, 0.5), (36, 0.8), (38, 30)], "t=4..36s fps max=0.80"),
+        ([(0, 0.5), (16, 0.5), (18, 1.0), (20, 0.5), (36, 0.5)], None),
+        ([(0, 0.5), (20, 0.5), (10, 0.5), (35, 0.5)], None),
+        ([(0, 0.5), (15, 0.5), (15, 0.5), (30, 0.5)], None),
+        ([(0, 0.5), (16, 0.5), (18, "-"), (20, 0.5), (36, 0.5)], None),
+        ([(0, 0.5), (16, 0.5), (float("inf"), 0.5)], None),
+    ],
+    ids=["without-recovery", "recovered", "29-seconds", "middle", "split-at-one-fps",
+         "time-reset", "repeated-time", "missing-fps", "infinite-time"],
+)
+def test_cli_check_contiguous_low_fps(tmp_path, capsys, samples, evidence):
+    log = tmp_path / "diag-logcat.txt"
+    log.write_text(
+        "".join(f"11-11 12:00:00.000 123 124 I Unity : [DIAG] t={t}s fps={fps}\n" for t, fps in samples),
+        encoding="utf-8",
+    )
+
+    assert main(["check", str(tmp_path)]) == int(evidence is not None)
+    output = capsys.readouterr().out
+    if evidence is None:
+        assert output.startswith("VALID:")
+    else:
+        assert output.startswith("DO ODRZUCENIA:")
+        assert f"[DIAG] {evidence}" in output
+
+
 def test_quality_severe_thermal(tmp_path):
     lines = [diag_line(0, thermal=0), diag_line(50, thermal=3)]
     d = write_run_dir(

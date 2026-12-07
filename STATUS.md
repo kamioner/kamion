@@ -4080,3 +4080,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b638-s25
 - Krok 1. Raport rundy 120 i HANDOVER potwierdzają zgłoszenie, a kod na gałęzi wciąż oceniał całą serię. Sonda przed zmianą dała kody `1, 0, 0, 0, 0`, w tym fałszywy `VALID` po powrocie do 30 FPS i przy odcinku pośrodku logu.
 - Następny krok po wdrożeniu (z `tools/perf`): `$env:PYTHONPATH = Join-Path (Get-Location) 'src'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/test_compare_quality.py`.
+- Krok 2. Analizator wykrywa pierwszy odcinek poniżej 1 FPS trwający co najmniej 30 s. Sonda po zmianie dała `1, 1, 0, 1, 0`; dodano dziewięć regresji CLI. W pierwszym przebiegu suite jeden przypadek zatrzymał się w fabryce danych, która konwertowała czas nieskończony na int; przypadek korzysta teraz z surowej linii DIAG.
+- Następny krok (z `tools/perf`): `$env:PYTHONPATH = Join-Path (Get-Location) 'src'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
