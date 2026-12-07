@@ -4,6 +4,7 @@ import pytest
 from perfgate.cli import main
 from perfgate.compare import compare_runs
 from perfgate.formats import load_run_dir
+from perfgate.metrics import analyze_diag_series
 from perfgate.quality import check_run_quality
 
 from conftest import diag_line, make_rows, write_run_dir
@@ -193,6 +194,55 @@ def test_quality_severe_thermal(tmp_path):
     q = check_run_quality(load_run_dir(d))
     assert not q.valid
     assert any("SEVERE" in r for r in q.reasons)
+
+
+@pytest.mark.parametrize(
+    "raw",
+    ["1e999", "-1e999", "3x", "3.5", "3.0", "tekst", "", "3'", "'3'x", "-2", "2147483648", "9" * 5000],
+    ids=["overflow", "negative-overflow", "suffix", "fraction", "decimal", "text",
+         "empty", "stray-quote", "quoted-prefix", "negative", "outside-int32", "long-token"],
+)
+def test_cli_check_rejects_malformed_thermal(tmp_path, capsys, raw):
+    log = tmp_path / "diag-logcat.txt"
+    log.write_text(f"[DIAG] t=50.25s thermal={raw} fps=30 temp=28.0C\n", encoding="utf-8")
+
+    assert main(["check", str(tmp_path)]) == 1
+    result = capsys.readouterr()
+    assert result.out.startswith("DO ODRZUCENIA:")
+    assert "niepoprawny status termiczny" in result.out
+    assert f"[DIAG] t=50.25s thermal={raw!r}" in result.out
+    assert "SEVERE" not in result.out
+    assert result.err == ""
+
+
+@pytest.mark.parametrize("thermal", ["thermal=0 ", "thermal=- ", "thermal=-1 ", ""])
+def test_cli_check_accepts_healthy_or_missing_thermal(tmp_path, capsys, thermal):
+    log = tmp_path / "diag-logcat.txt"
+    log.write_text(f"[DIAG] t=50s {thermal}fps=30 temp=28.0C\n", encoding="utf-8")
+
+    assert main(["check", str(tmp_path)]) == 0
+    assert capsys.readouterr().out.startswith("VALID:")
+
+
+@pytest.mark.parametrize("raw", ["3x", "1e999"])
+def test_cli_check_keeps_real_severe_after_bad_thermal(tmp_path, capsys, raw):
+    d = write_run_dir(
+        tmp_path / "r",
+        make_rows([33.333] * 100, start_t=5.0),
+        diag_lines=[diag_line(0), diag_line(50, thermal=raw), diag_line(70, thermal=3)],
+    )
+
+    assert main(["check", str(d)]) == 1
+    result = capsys.readouterr()
+    assert f"[DIAG] t=50s thermal={raw!r}" in result.out
+    assert result.out.count("SEVERE+") == 1
+    assert "thermal status 3 (SEVERE+) od t=70 s" in result.out
+    assert "dowód: [DIAG] t=70s thermal=3" in result.out
+    assert result.err == ""
+
+    analysis = analyze_diag_series(load_run_dir(d)["diags"])
+    assert analysis.throttle_t_s == 70
+    assert analysis.max_thermal_status == 3
 
 
 def test_quality_valid_run(tmp_path):

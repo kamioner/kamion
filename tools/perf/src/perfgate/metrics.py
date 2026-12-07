@@ -321,10 +321,7 @@ def analyze_diag_series(diags) -> ThermalAnalysis:
     t = np.array([d.t_s for d in diags], dtype=float)
     temp = np.array([d.get_float("temp") for d in diags], dtype=float)
     temp = np.where(np.isnan(temp), np.nan, temp)
-    therm = np.array(
-        [d.get_float("thermal") if d.get_float("thermal") is not None else np.nan for d in diags],
-        dtype=float,
-    )
+    therm = np.array([d.get_thermal_status() for d in diags], dtype=float)
     head = np.array(
         [d.get_float("headroom") if d.get_float("headroom") is not None else np.nan for d in diags],
         dtype=float,

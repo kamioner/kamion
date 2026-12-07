@@ -9,6 +9,7 @@ Progi (źródła: zadanie M38 + HANDOVER.md „telefon własiciela: >= 40 %, < 3
   brak klatek w CSV po warm-up;
 - thermal status >= 3 (SEVERE) w którejkolwiek próbce -> odrzucić (pomiar
   pod throttlingiem).
+- jawnie niepoprawne pole thermal -> odrzucić (wadliwy odczyt DIAG).
 
 Każdy powód ma dowód (konkretny wiersz/liczba). Brak danych = brak werdyktu
 (nie zgadujemy).
@@ -90,14 +91,21 @@ def check_run_quality(run: dict, warmup_s: float = 5.0) -> QualityVerdict:
         )
 
     if diags:
-        statuses = [(d.t_s, d.get_float("thermal")) for d in diags if d.get_float("thermal") is not None]
-        severe = [s for s in statuses if s[1] >= THERMAL_SEVERE]
-        if severe:
-            verdict.valid = False
-            verdict.reasons.append(
-                f"thermal status {int(severe[0][1])} (SEVERE+) od t={severe[0][0]:.0f} s"
-            )
-            verdict.evidence.append(f"[DIAG] t={severe[0][0]:.0f}s thermal={int(severe[0][1])}")
+        severe_found = False
+        for diag in diags:
+            raw = diag.fields.get("thermal")
+            if raw is None or raw == "-":
+                continue
+            status = diag.get_thermal_status()
+            if status is None:
+                verdict.valid = False
+                verdict.reasons.append("niepoprawny status termiczny w [DIAG]")
+                verdict.evidence.append(f"[DIAG] t={diag.t_s:g}s thermal={raw!r}")
+            elif status >= THERMAL_SEVERE and not severe_found:
+                severe_found = True
+                verdict.valid = False
+                verdict.reasons.append(f"thermal status {status} (SEVERE+) od t={diag.t_s:g} s")
+                verdict.evidence.append(f"[DIAG] t={diag.t_s:g}s thermal={status}")
         screen_off = _screen_off_interval(diags)
         if screen_off is not None:
             start_s, end_s, max_fps = screen_off

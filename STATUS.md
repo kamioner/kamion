@@ -4344,7 +4344,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b688-s25 · B-688
 
 - Krok 1. Raporty WYNIKI.md, HANDOVER, ADR 0177 i kod potwierdzają otwarte B-688. Bramka korzysta z prefiksu float. Producent DIAG emituje całkowity status, a brak sensora zapisuje jako -1.
-- Następny krok: 
-  & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b688-s25/proba.py przed
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b688-s25/proba.py przed`
 - Krok 2. Próba CLI na 12 wejściach potwierdziła jeden traceback, trzy fałszywe VALID przy wadliwym polu i błędne wskazanie SEVERE w trzech przypadkach, w tym przed prawidłowym odczytem w próbie mieszanej.
 - Następny krok: git diff -- tools/perf docs/adr/0177-perf-p99-pso-refresh.md po wdrożeniu wspólnego odczytu statusu i regresji.
+- Krok 3. Wspólny dekoder waliduje całą liczbę w formacie Int32 rejestratora. Bramka raportuje wadliwe odczyty i pierwszy rzeczywisty SEVERE. Statystyki i wykres korzystają z tego samego dekodera. Dodano regresje CLI i opis kontraktu.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b688-s25/proba.py po, następnie testy perf, budżety GIS i audio.

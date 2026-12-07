@@ -89,6 +89,19 @@ class DiagSample:
         m = _LEADING_FLOAT_RE.match(v)
         return float(m.group(0)) if m else None
 
+    def get_thermal_status(self) -> int | None:
+        """Odczytaj cały status DIAG zapisany jako Int32 lub zwróć None."""
+        raw = self.fields.get("thermal")
+        if raw == "-1":
+            return -1
+        if raw is None or re.fullmatch(r"[0-9]+", raw) is None:
+            return None
+        try:
+            status = int(raw)
+        except ValueError:
+            return None
+        return status if status <= 2**31 - 1 else None
+
 
 @dataclass
 class BootInfo:
@@ -173,13 +186,16 @@ def parse_metrics_json(path: Path) -> dict:
 _LEADING_FLOAT_RE = re.compile(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?")
 _DIAG_RE = re.compile(r"\[DIAG\]\s*(.*)")
 _BOOT_RE = re.compile(r"\[BOOT\]\s*(.*)")
-_KV_RE = re.compile(r"(\w+)=('[^']*'|\S+)")
+_KV_RE = re.compile(r"(\w+)=('[^']*'(?=\s|$)|\S*)")
 
 
 def _parse_kv(text: str) -> dict[str, str]:
     out: dict[str, str] = {}
     for m in _KV_RE.finditer(text):
-        out[m.group(1)] = m.group(2).strip("'")
+        key, value = m.groups()
+        if len(value) >= 2 and value.startswith("'") and value.endswith("'"):
+            value = value[1:-1]
+        out[key] = value
     return out
 
 

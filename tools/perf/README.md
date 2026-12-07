@@ -92,7 +92,11 @@ bateria `< 40 %` (battery.txt), temperatura startowa `> 36.0 °C` (pierwszy
 prawidłowy odczyt `temp=` z `[DIAG]`, a w razie jego braku `battery.txt`), ekran wyłączony / telefon zablokowany
 (utrzymane `fps < 1.0` przy rosnącym `t` przez ≥ 30 s w `[DIAG]` lub obecny
 `frametimes.csv` z 0 klatek spełniających `t_s >= warmup_s`), `thermal >= 3` (SEVERE)
-w którejkolwiek próbce. Każdy werdykt ma dowód
+w którejkolwiek próbce lub wadliwe pole `thermal` w DIAG. Status zawiera wyłącznie
+cyfry ASCII i mieści się w nieujemnym zakresie Int32. Brak pola, znak `-`
+i wartownik rejestratora `-1` oznaczają brak odczytu. Przy wadliwej wartości
+`perfgate check` zwraca kod 1, czas próbki i wartość pola. W tym samym przebiegu
+może wskazać pierwszy poprawny odczyt SEVERE. Każdy werdykt ma dowód
 (konkretny wiersz). `perfgate report` podaje źródło i wartość temperatury użytej
 do decyzji także przy `VALID`. Brak danych = brak werdyktu dla danego kryterium.
 

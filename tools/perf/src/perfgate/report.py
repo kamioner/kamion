@@ -101,9 +101,7 @@ def render_thermal_chart(run, out_dir: Path, therm) -> str | None:
     t = np.array([d.t_s for d in diags])
     temp = np.array([d.get_float("temp") if d.get_float("temp") is not None else np.nan for d in diags])
     pss = np.array([d.get_float("pss") if d.get_float("pss") is not None else np.nan for d in diags])
-    therm_s = np.array(
-        [d.get_float("thermal") if d.get_float("thermal") is not None else np.nan for d in diags]
-    )
+    therm_s = np.array([d.get_thermal_status() for d in diags], dtype=float)
     if np.isnan(temp).all() and np.isnan(pss).all():
         return None
     out_dir.mkdir(parents=True, exist_ok=True)
