@@ -40,6 +40,15 @@ def test_wheel_panel_uses_wheel_identity_for_order_and_color(tmp_path, wheels, c
             plot.plt.close(fig)
 
 
+def test_wheel_names_orders_both_groups_and_keeps_custom_names():
+    wheels = ["T_custom_Z", "T_axle3_R", "rear_R", "custom", "T_axle1_L", "front_R", "T_custom_A"]
+    fields = [f"{wheel}_{key}" for wheel in wheels for key in ("slip", "fz")]
+
+    assert plot.wheel_names(fields) == [
+        "front_R", "rear_R", "custom", "T_axle1_L", "T_axle3_R", "T_custom_A", "T_custom_Z",
+    ]
+
+
 @pytest.mark.parametrize(
     ("middle", "field"),
     [("1", "missing field 'speed_kmh'"), ("1,4,9", "unexpected field #3")],

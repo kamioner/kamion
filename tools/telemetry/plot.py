@@ -132,8 +132,10 @@ def load(path: Path) -> tuple[dict[str, np.ndarray], dict[str, str]]:
 
 def wheel_names(cols: Collection[str]) -> list[str]:
     wheels = [c[:-3] for c in cols if c.endswith("_fz") and f"{c[:-3]}_slip" in cols]
-    # Older or custom names still plot, in alphabetical order after known wheels.
-    return sorted(wheels, key=lambda wheel: (WHEEL_PALETTE_INDEX.get(wheel, len(WHEEL_COLORS)), wheel))
+    # Older or custom names sort alphabetically after known wheels in each group.
+    return sorted(wheels, key=lambda wheel: (
+        wheel.startswith("T_"), WHEEL_PALETTE_INDEX.get(wheel, len(WHEEL_COLORS)), wheel
+    ))
 
 
 def style(ax, title: str, unit: str) -> None:
