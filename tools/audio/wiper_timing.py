@@ -16,6 +16,8 @@ SCENARIOS = ("Off", "Intermittent", "Slow", "Fast", "FastToOff")
 # wiper-runner/Program.cs samples WiperDrive every 1 ms. The first sample
 # at reversal or park can land one step after the nominal event time.
 TRACE_STEP_MS = 1
+# WiperDrive.IntermittentPause (ADR 0355) in the runner's Intermittent scenario.
+INTERMITTENT_PAUSE_MS = 2400
 # Half a PCM16 quantization step in normalized amplitude. Ignore residuals
 # below the input resolution after filtering and RMS smoothing.
 MIN_FRICTION_PEAK = 0.5 / 32768
@@ -90,11 +92,17 @@ def load_cycles(path):
                 raise ValueError("Expected one completed cycle after switching off on the outbound stroke")
         elif switches:
             raise ValueError(f"{scenario}: unexpected mode change")
-        for previous, following in zip(complete, complete[1:]):
-            dwell_ms = following[0].ms - previous[2].ms
-            if (scenario == "Intermittent" and dwell_ms <= 0) or (
-                    scenario != "Intermittent" and dwell_ms != 0):
-                raise ValueError(f"{scenario}: unexpected dwell {dwell_ms}")
+        expected_dwell_ms, tolerance_ms = (
+            (INTERMITTENT_PAUSE_MS, TRACE_STEP_MS) if scenario == "Intermittent" else (0, 0)
+        )
+        # Both endpoints are available even if the following cycle has not parked.
+        for index, (park, start) in enumerate(zip(phases[2::3], phases[3::3]), start=1):
+            dwell_ms = start.ms - park.ms
+            if not abs(dwell_ms - expected_dwell_ms) <= tolerance_ms:
+                raise ValueError(
+                    f"{scenario} cycles {index}->{index + 1}: observed dwell {dwell_ms:.12g} ms, "
+                    f"expected {expected_dwell_ms} ms (tolerance {tolerance_ms} ms)"
+                )
         cycles[scenario] = complete
     return cycles
 

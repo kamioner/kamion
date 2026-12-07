@@ -77,6 +77,13 @@ Szczyt stuku w obu perspektywach wypada 2,75 ms po zdarzeniu parkowania.
 Metoda, wyniki według trybu i instrukcja odbioru w playerze są w
 `artifacts/codex-b145-s25/WYNIKI.md`.
 
+Audyt B-643 mierzy odstęp od `park` do następnego `start` w śladzie runnera,
+także gdy ostatni rozpoczęty cykl jeszcze trwa. Dla `Intermittent` oczekuje
+wartości `WiperDrive.IntermittentPause` (2400 ms) z tolerancją ±1 ms,
+odpowiadającą krokowi próbkowania obu znaczników. W `Slow` i `Fast` oba
+zdarzenia przypadają na tę samą próbkę. Błędny odstęp przerywa audyt przed
+zapisem CSV i wykresów. Format wejściowego śladu jest zgodny z archiwum.
+
 Pełny PlayMode na tej bazie wymagał lokalnej regeneracji brakującej mapy
 `bialystok-krywlany` poleceniem
 `& $python tools/ui/build_nav_map.py --region bialystok-krywlany`.

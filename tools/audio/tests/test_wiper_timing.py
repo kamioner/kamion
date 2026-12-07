@@ -202,11 +202,47 @@ def test_reversal_accepts_both_window_boundaries(tmp_path, observed_ms, phase):
     assert cycles["Fast"][1][1].ms == observed_ms
 
 
-def write_cycle_trace(tmp_path, fast_duration_ms):
+@pytest.mark.parametrize("dwell_ms", (2399, 2400, 2401))
+def test_intermittent_accepts_nominal_pause_and_one_sample_on_either_side(tmp_path, dwell_ms):
+    trace = write_cycle_trace(tmp_path, 100, dwell_ms)
+    cycles = load_cycles(trace)
+
+    previous, following = cycles["Intermittent"]
+    assert following[0].ms - previous[2].ms == dwell_ms
+    for mode in ("Slow", "Fast"):
+        previous, following = cycles[mode]
+        assert following[0].ms == previous[2].ms
+
+
+@pytest.mark.parametrize(("dwell_ms", "tail_size"), (
+    (1, 0), (2398, 0), (2402, 0), (1, 1), (2402, 2),
+))
+def test_cli_rejects_intermittent_pause_without_publishing(audit, capsys, dwell_ms, tail_size):
+    _, output = audit
+    trace = write_cycle_trace(output.parent, 100, dwell_ms, tail_size)
+
+    with pytest.raises(SystemExit) as exc:
+        wiper_timing.main()
+
+    assert exc.value.code == 1
+    error = capsys.readouterr().err
+    pair = "2->3" if tail_size else "1->2"
+    assert str(trace) in error
+    assert f"Intermittent cycles {pair}: observed dwell {dwell_ms} ms" in error
+    assert "expected 2400 ms (tolerance 1 ms)" in error
+    assert not output.exists()
+
+
+def test_valid_intermittent_pause_before_final_start_keeps_complete_cycles(tmp_path):
+    trace = write_cycle_trace(tmp_path, 100, tail_size=1)
+    assert len(load_cycles(trace)["Intermittent"]) == 2
+
+
+def write_cycle_trace(tmp_path, fast_duration_ms, dwell_ms=2400, tail_size=0):
     trace = tmp_path / "events.csv"
     rows = ["scenario,event,t_ms,phase,cycle_ms"]
     for scenario, starts in (
-        ("Intermittent", (0, 110)), ("Slow", (0, 100)),
+        ("Intermittent", (0, 100 + (2400 if tail_size else dwell_ms))), ("Slow", (0, 100)),
         ("Fast", (0, 100)), ("FastToOff", (0,)),
     ):
         duration = fast_duration_ms if scenario == "Fast" else 100
@@ -220,6 +256,11 @@ def write_cycle_trace(tmp_path, fast_duration_ms):
                 f"{scenario},reverse,{start + reverse_offset},{reverse_phase},{duration}",
                 f"{scenario},park,{start + 100},0,{duration}",
             ))
+        if scenario == "Intermittent" and tail_size:
+            tail_start = starts[-1] + 100 + dwell_ms
+            tail = [f"Intermittent,start,{tail_start},0,100",
+                    f"Intermittent,reverse,{tail_start + 50},0.5,100"]
+            rows.extend(tail[:tail_size])
     rows.append("FastToOff,switch_off,20,0.2,100")
     trace.write_text("\n".join(rows) + "\n", encoding="utf-8")
     return trace
