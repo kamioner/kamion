@@ -4297,3 +4297,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r139-s25/sprawdz.ps1` po przygotowaniu reproduktora.
 - Krok 3. Sondy potwierdziły dwie luki. CSV z 12 zamiast 11 pól obniżył pokazywane maksimum 1,770 → 1,542°. WAV o 0 ramkach przerwał raport dwóch klipów i w powtórzeniu pozostawił parę starych plików. Skorygowano w reproduktorze rozbieżność ścieżek C: i D:.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_plot_input_feel.py`, następnie osobno ADPCM i oględziny PNG.
+- Krok 4. Pytest przez wgpy.cmd: 77 budżetów GIS, 35 testów wykresów sterowania, 1 test ADPCM. Obejrzano trzy plansze PNG. Cztery archiwalne kadry High sprawdzono według SHA-256.
+- Następny krok: `Get-Content artifacts/codex-backlog-r139-s25/WYNIKI.md` po zapisie i porównanie kopii dowodów w centralnym katalogu.
