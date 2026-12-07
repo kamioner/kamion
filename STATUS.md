@@ -4411,3 +4411,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b698-s25 — B-698, testy GIS
 - 177 testów zaliczonych, w tym 4 przypadki B-698 oraz cztery wymagane pliki budżetowe. Log `artifacts/codex-b698-s25/dowody/pytest-gis.txt`.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b698-s25/proba.py po`.
+
+### codex-b698-s25 — B-698, odbiór archiwum i dodatkowe testy
+- Oryginały 0 → 0, pokrycie 2/2 w każdym zestawie i ten sam JSON. Jedna kopia, dwie kopie i RGB po ponownym zapisie PNG 0 → 1 z zachowaniem raportu. Ogólne A/B i `scan` 0 → 0. Obejrzano obie plansze High.
+- Dodatkowo audio 395 zaliczonych (1 ostrzeżenie Welch), `tools/perf` 248 zaliczonych. Następny krok po zapisie raportu: `git diff --check 1bdec0c66^ HEAD`.
