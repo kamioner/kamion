@@ -4070,3 +4070,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczono 77 GIS, 154 perfgate i 43 testy audytu cieni. Obejrzano planszę sond i archiwum High w obu pogodach. Deduplikacja objęła 1022 raporty, w tym 110/110 rund 10–119.
 - Następny krok: `Get-Content artifacts/codex-backlog-r120-s25/audyt-street-props.log -Tail 4`, następnie publikacja raportu i weryfikacja skrótów kopii centralnej.
+
+- Krok 4. Opublikowano propozycje B-638 i B-639 oraz dowody w centralnych artefaktach. Potwierdzono 41 kopii SHA-256. Pełny audyt GLB wskazał 2 niezgodności przy 173 prototypach, obie poza badanymi progami. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r120-s25/WYNIKI.md'`. Zlecić osobno B-638 i B-639 według zapisanych kryteriów.
