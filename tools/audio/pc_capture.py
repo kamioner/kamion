@@ -141,12 +141,13 @@ def clicks(x: np.ndarray, fs: int, rise_db: float = 20.0, floor_db: float = -70.
     return ev
 
 
-def measure(x: np.ndarray, fs: int) -> dict:
+def measure(x: np.ndarray, fs: int, *, round_true_peak: bool = True) -> dict:
+    """Measure the capture, optionally retaining full true-peak precision for ceiling checks."""
     y = k_weight(x, fs)
     st = _lk(_blocks(y, fs, 3.0, 1.0))
     mo = _lk(_blocks(y, fs, 0.4, 0.1))
     peak = float(np.max(np.abs(x)))
-    tp = true_peak(x)
+    tp_dbtp = dsp.db(true_peak(x))
     corr = float(np.corrcoef(x[:, 0], x[:, 1])[0, 1]) if x.shape[1] > 1 and np.std(x[:, 0]) > 0 and np.std(x[:, 1]) > 0 else 1.0
     return {
         "seconds": round(len(x) / fs, 2),
@@ -155,7 +156,7 @@ def measure(x: np.ndarray, fs: int) -> dict:
         "lufs_momentary_max": round(float(np.max(mo)), 2),
         "lra_lu": round(lra(y, fs), 2),
         "sample_peak_dbfs": round(dsp.db(peak), 2),
-        "true_peak_dbtp": round(dsp.db(tp), 2),
+        "true_peak_dbtp": round(tp_dbtp, 2) if round_true_peak else tp_dbtp,
         "samples_at_or_over_0dbfs": int(np.sum(np.abs(x) >= 1.0)),
         "samples_over_m0_1dbfs": int(np.sum(np.abs(x) > 10 ** (-0.1 / 20))),
         "dc": [round(float(v), 6) for v in np.mean(x, axis=0)],

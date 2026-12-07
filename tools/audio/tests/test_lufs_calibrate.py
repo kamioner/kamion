@@ -175,6 +175,42 @@ def test_plan_refuses_gain_that_breaks_true_peak_ceiling():
     assert lufs_calibrate.plan(-22.0, -3.0, 0.0, -18.0, 1.0, -1.0)["code"] == 2
 
 
+@pytest.mark.parametrize(("measured_i", "measured_tp", "gain", "code"), [
+    (-19.511, -2.509, 1.51, 1),
+    (-19.514, -2.516, 1.52, 2),
+])
+def test_plan_checks_peak_at_recommended_gain(measured_i, measured_tp, gain, code):
+    current_gain = 0.002
+    p = lufs_calibrate.plan(measured_i, measured_tp, current_gain, -18.0, 1.0, -1.0)
+    assert p["new_gain_db"] == gain
+    assert p["delta_db"] == gain - current_gain
+    assert p["predicted_true_peak_dbtp"] == measured_tp + p["delta_db"]
+    assert p["code"] == code
+
+
+@pytest.mark.parametrize(("peak_dbtp", "code"), [(-1.004, 0), (-0.996, 2)])
+def test_cli_checks_unrounded_measured_peak(peak_dbtp, code, tmp_path, monkeypatch):
+    fs = 48000
+    t = np.arange(fs * 2) / fs
+    tone = 0.16 * np.sin(2 * np.pi * 997 * t)
+    impulse = np.zeros_like(tone)
+    impulse[fs] = 1.0
+    tone[fs] = 10 ** (peak_dbtp / 20) / pc_capture.true_peak(impulse)
+    wav = tmp_path / "cab.wav"
+    sf.write(wav, tone, fs, subtype="FLOAT")
+    monkeypatch.setattr(lufs_calibrate, "ffmpeg_ebur128", lambda *args: None)
+    monkeypatch.setattr(sys, "argv", [
+        "lufs_calibrate", str(wav), "--seg", "cab:0:2", "--current-db", "0", "--out", str(tmp_path),
+    ])
+
+    assert lufs_calibrate.main() == code
+    report = json.loads((tmp_path / "calib_calib.json").read_text(encoding="utf-8"))
+    assert report["plan"]["new_gain_db"] == 0
+    assert report["plan"]["code"] == code
+    assert report["bs1770"]["true_peak_dbtp"] == pytest.approx(peak_dbtp, abs=1e-6)
+    assert report["plan"]["predicted_true_peak_dbtp"] == report["bs1770"]["true_peak_dbtp"]
+
+
 def test_plan_refuses_gain_outside_range():
     assert lufs_calibrate.plan(-40.0, -30.0, 0.0, -18.0, 1.0, -1.0)["code"] == 2
 

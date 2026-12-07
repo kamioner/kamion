@@ -4151,3 +4151,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b652-s25 — B-652, odtworzenie offline
 - Raport rundy 126, HANDOVER i kod potwierdzają otwarte B-652. Na oryginalnych WAV sonda odtworzyła 0/0/2. Obie próby z korektą zwróciły 1/1 mimo przewidywanych wartości po obu stronach własnego sufitu. Testy kalibracji przed zmianą 31/31.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_lufs_calibrate.py','tools/audio/tests/test_capture_windows.py')`.
+
+### codex-b652-s25 — B-652, wdrożenie i regresje
+- CLI używa pełnego TP w pomiarze i predykcji, a korektę liczy z faktycznie zalecanego gainu. Testy kalibracji i okien WAV 59/59. Sonda po zmianie zwróciła 0/2/2 oraz 1/2 dla korekty.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, cztery bramki GIS przez `wgpy.cmd` oraz pytest w `tools/perf`.

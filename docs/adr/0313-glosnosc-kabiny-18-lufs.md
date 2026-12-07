@@ -21,7 +21,9 @@ był z rozpędzania do 80 km/h; D92 wymaga pomiaru z playera dla jazdy 50 km/h +
    się różnią — **ElevenLabs +7,1 dB, synteza +4,8 dB** (`WORKING_VALUE` do odsłuchu właściciela). Wartość =
    stara + (−18 − zmierzone), liczona przez `tools/audio/lufs_calibrate.py` (BS.1770-4 z `pc_capture.measure` +
    niezależnie ffmpeg `ebur128`). W granicach tolerancji LUFS skrypt zachowuje bieżący gain i sprawdza
-   zmierzony TP. Przy proponowanej regulacji sprawdza przewidywany TP i zakres gainu. Przekroczenie sufitu
+   zmierzony TP. Przy proponowanej regulacji sprawdza zakres gainu i przewidywany TP przy wartości
+   `new_gain_db` zaokrąglonej do 0,01 dB, używając różnicy między nią a bieżącym gainem.
+   Oba porównania oraz raport JSON używają TP przed zaokrągleniem (B-652). Przekroczenie sufitu
    −1 dBTP lub zakresu proponowanego gainu daje kod 2. CLI przed odczytem WAV wymaga skończonych wartości
    `--target`, `--ceiling` i `--tol`. Tolerancja musi być nieujemna. Przy wadliwym progu CLI zwraca kod 2,
    wskazuje opcję i przyczynę w stderr i nie zapisuje raportu. Argument playera `-audio_cab_gain_db X`
