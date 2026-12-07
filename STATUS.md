@@ -4088,3 +4088,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r122-s25
 - Krok 1. Przeczytano zasady, raport rundy 121 i wpis HANDOVER o rundzie 121. Zapisano inwentarz 1028 raportów centralnych, w tym 112 rund 10–121.
 - Następny krok: `rg --files scripts tools -g "*.py" | rg -v "worldgen|tests"`, potem sprawdzenie kandydatów w BACKLOG i raportach.
+- Krok 2. Wytypowano dwa odrębne kontrakty offline na podstawie ADR 0080 i 0355. Wstępna deduplikacja wskazuje wcześniejsze poprawki pokrycia klatek i nawrotu wycieraczek. Procedury reprodukcji użyją kopii wejść.
+- Następny krok: `& "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -X utf8 -B artifacts/codex-backlog-r122-s25/proba.py artifacts/codex-backlog-r122-s25/dowody`.
