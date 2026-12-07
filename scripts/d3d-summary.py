@@ -93,15 +93,17 @@ def read_measurement(report):
 
 def read_metadata(path):
     try:
-        meta = json.loads(path.read_text(encoding="utf-8-sig"))
+        meta = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=JsonObject)
     except FileNotFoundError:
-        return {}
-    if not isinstance(meta, dict):
+        return JsonObject(())
+    if not isinstance(meta, JsonObject):
         raise ValueError("metadane muszą zawierać obiekt JSON")
     return meta
 
 
 def read_declared_scene(meta):
+    if "arguments" in meta.duplicate_keys:
+        raise ValueError("powielone pole 'arguments'")
     if "arguments" not in meta:
         raise ValueError("brak pola 'arguments' z flagą -scene")
     arguments = meta["arguments"]
@@ -331,6 +333,9 @@ def main():
                     else:
                         mode_scenes.setdefault(target_fps, []).append((run, api_key, scene))
                 for field, _, pattern, requirement in HASH_FIELDS:
+                    if plan and field in meta.duplicate_keys:
+                        meta_errors.append(f"BŁĄD: {meta_path} ({run}): powielone pole {field!r}.")
+                        continue
                     if field not in meta:
                         continue
                     digest = meta[field]
