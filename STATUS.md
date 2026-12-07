@@ -4101,3 +4101,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 354/354 (jedno istniejące ostrzeżenie Welcha). Raport i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 wszystkich 112 kopii.
 - Następny krok lidera po publikacji #12: `git diff 9ffa362e4..codex-b640-s25`, integracja oraz kontrola A16 Low i High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-backlog-r123-s25
+- Krok 1. Przeczytano reguły, rundę 122, ADR 0333 i wytypowano dwa przypadki z narzędzi odbioru na bazie 0abb6ac4b.
+- Następny krok: git log -8 --oneline -- tools/pcperf/pacing_attribution.py tools/rendering/windscreen_measure.py
