@@ -4053,3 +4053,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Czas obu CSV jest odczytywany dokładnie. Testy PC 436/436. Macierz CLI po poprawce daje 0/0/2 między próbkami i przy obu brzegach.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Odbiór offline: 436 PC, 77 GIS, 154 perf, 353 audio (jedno ostrzeżenie Welcha). Obejrzano planszę kodów CLI i archiwum High clear/overcast. Pamięć playera i świeże kadry #12 UNVERIFIED, 0 kafli.
+- Następny krok lidera po publikacji #12: `git diff 4ddd169a8..codex-b635-s25`, potem pomiar B-226 według `artifacts/codex-b635-s25/WYNIKI.md`.
