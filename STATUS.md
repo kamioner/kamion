@@ -4106,3 +4106,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 122, HANDOVER i historia skryptu potwierdzają otwarte B-642. Sonda przed zmianą odtworzyła RGB 180/180/180 z nieba oraz fałszywą medianę partii 130/130/130.
 - Następny krok: zastosować maskę nieba w selektorze asfaltu, po zmianie uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b642-s25/proba.py artifacts/codex-b642-s25/po`.
+- Krok 2. Selektor korzysta z istniejącej maski. Odbiór CLI 51/51. Sonda po zmianie wykazała po 36% kandydatów w oknach horyzontu i zachowała RGB 80/80/80 w partii oraz w obu dolnych oknach. Regresje obejmują też selekcję i pomiar nieba w `photos`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie perf z katalogu `tools/perf` i audio przez `test-audio.ps1`.
