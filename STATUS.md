@@ -4081,3 +4081,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0240 i rundę 120. Historia, HANDOVER i raporty nie wykazały wcześniejszej poprawki. Sonda GLB daje kody 0 / 0 / 1, przy 0,1265 m błędnie zalicza 928/1326 px po zaokrągleniu.
 - Następny krok: dodać regresję progów i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py -k unrounded`.
+
+- Krok 2. Dodano 6 regresji CLI. Na kodzie bazowym wartości tuż pod 0,70, 0,90 i 0,20 dają po jednym błędnym werdykcie. Obie próby równości i wyjątek rodzinny przechodzą.
+- Następny krok: przenieść porównania na pomiar, następnie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py`.
