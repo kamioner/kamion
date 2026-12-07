@@ -4341,3 +4341,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77, regresje CLI żywopłotu i szarpnięć 170/170, zestaw perfgate 200/200. Obejrzano PNG sondy oraz archiwalne High clear i overcast, zweryfikowano cztery źródłowe SHA-256.
 - Następny krok: `Get-Content artifacts/codex-backlog-r142-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować artefakty rundy i sprawdzić sumy.
+
+- Krok 5. Zapisano WYNIKI.md z B-686–B-688, TOP-20, propozycjami odbioru i poleceniami. Centralną kopię zweryfikowano przez SHA-256 dla wszystkich plików. Świeże kadry #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r142-s25/WYNIKI.md'` i zlecić trzy pozycje osobno.
