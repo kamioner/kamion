@@ -4243,3 +4243,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 134, HANDOVER, historia parsera i ADR 0266 potwierdzają otwarte B-668. Parser zachowuje tabelę przy pustej próbce, a wadliwy odczyt przerywa analizę.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b668-s25/proba.py przed` na syntetycznym śladzie B-226.
+- Krok 2. Sonda przed zmianą potwierdziła 13 prób na 192 rekordach. Każda z ośmiu mutacji RAM/VRAM w oknie Boot daje 0 wierszy i kod 2. Pełny ślad i ślad z pustym polem dają po 2 wiersze.
+- Następny krok: `git diff -- tools/pcperf/boot_memory.py tools/pcperf/tests/test_boot_memory.py docs/owner/B-226.md` po dodaniu diagnostyki per licznik i regresji.
