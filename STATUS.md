@@ -4251,3 +4251,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b668-s25/plansze.py`, potem obejrzeć PNG i opublikować raport.
 - Krok 5. Obejrzano plansze CLI przed/po i archiwalne ujęcia High clear/overcast. Opublikowano WYNIKI.md z dowodami. Odbiór playera #12 i świeże kadry: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git cherry-pick 07c1169cb` lub przejęcie gałęzi, potem odbiór B-226 na High/60 i Low/30 zgodnie z WYNIKI.md.
+
+## codex-b670-s25 · B-670
+
+- Krok 1. Raport rundy 135, HANDOVER, raporty centralne, historia parsera i ADR 0333 potwierdzają otwarte B-670. Parser pomija wiersz sondy, gdy `_f(t_game_s)` zwraca `None`.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b670-s25/proba.ps1 -Etap przed` po przygotowaniu sondy obu formatów CSV.
+- Krok 2. Sonda przed zmianą odtworzyła 28 wywołań CLI. Wszystkie 20 mutacji miało kod 0. Z następną próbką wynik to 0/13/0, bez niej 0/0/13. Kontrole obu formatów dały po 14 klatek i 13/0/0.
+- Następny krok: `git diff -- tools/pcperf/pacing_attribution.py tools/pcperf/tests/test_pacing_attribution.py docs/adr/0333-pomiar-plynnosci-sonda-obciazenia-systemu.md` po dodaniu diagnostyki.
+- Krok 3. Parser zgłasza `invalid_sysload_timestamp` dla braku lub nieskończonego czasu sondy i przepełnienia po korekcie. Dodano regresje i opis w ADR 0333. Sonda po zmianie zaliczyła 28 prób, w tym 20 diagnoz bez klasyfikacji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf z `tools/perf` i skrypt audio.
+- Krok 4. Offline zaliczono 582 PC/GIS, 186 perf i 374 audio. Audio zgłosiło jedno ostrzeżenie Welcha. Obejrzano PNG CLI przed i po oraz archiwalne ujęcia High clear/overcast.
+- Następny krok lidera po publikacji #12: `git show f1cd48363`, następnie odbiór Win64 High/60 i świeże kadry według WYNIKI.md. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
