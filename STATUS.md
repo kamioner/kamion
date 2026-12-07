@@ -4200,3 +4200,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py` i osobno cztery pliki budżetowe GIS.
 - Krok 3. Testy po poprawce: A/B 37/37, budżety GIS 77/77, audio 367/367 (jedno ostrzeżenie Welcha), perf 179/179.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b660-s25/proba.py` i obejrzenie PNG przed publikacją dowodów.
+- Krok 4. Osiem prób CLI przed i po potwierdziło kryteria. Obejrzano planszę wyników i archiwalne ujęcia High clear/overcast. Dziesięć plików dowodowych wraz z WYNIKI.md opublikowano centralnie i zweryfikowano przez SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show 301b232e8`, zintegrować poprawkę i wykonać kontrolę na gotowym imporcie Dojlid zgodnie z centralnym `artifacts/codex-b660-s25/WYNIKI.md`.
