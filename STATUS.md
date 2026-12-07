@@ -4047,3 +4047,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raporty rundy 118 i HANDOVER, historia skanera oraz ADR 0145 potwierdzają otwarte B-634. Sonda bazowa odtworzyła 0,00 i kod 0 dla NaN, kod 0 dla obu nieskończoności oraz traceback dla pustego i nienumerycznego pola. Seria mieszana kończy się przed zapisaniem tabeli.
 - Następny krok po wdrożeniu walidacji: `pwsh -NoProfile -File artifacts/codex-b634-s25/proba.ps1 po`.
+
+- Krok 2. Skaner waliduje obecne pole `coupled` w ostatnich 40% rekordów i stosuje dotychczasowe wnioskowanie dla nagłówków bez tej kolumny. Dodano regresję CLI i opis w ADR 0145.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.

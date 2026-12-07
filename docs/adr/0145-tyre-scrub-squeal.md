@@ -17,6 +17,10 @@ Pełna tabela: `artifacts/tyre-scrub/slip_scan_before.md`.
 Skaner offline wymaga dla każdego wykrytego koła kolumn kąta, obciążenia i poślizgu. Historyczny CSV może pomijać
 kolumnę kontaktu. Jeśli ślad nie ma danych kół albo ma niekompletne dane, skaner zgłasza plik i przyczynę na stderr,
 pomija jego wiersz i zwraca kod 1 po zapisaniu poprawnych przebiegów.
+W ostatnich 40% próbek obecna kolumna `coupled` musi zawierać skończoną liczbę. Wartość od 0,5 oznacza
+sprzęgniętą naczepę. Wadliwe pole daje na stderr ścieżkę, numer rekordu danych (od 1, bez nagłówka) i nazwę
+kolumny. Skaner pomija taki przebieg zgodnie z tą samą procedurą. Jeśli nagłówek pomija `coupled`, skaner
+wnioskuje o sprzęgnięciu z obecności kolumn kół naczepy (`T_`).
 
 | przejazd (40 t) | maks. kąt znoszenia ciągnik / naczepa | poślizg kombinowany (norm.) ciągnik / naczepa | pisk przed | szuranie po | pisk po |
 |---|---|---|---|---|---|
