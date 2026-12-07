@@ -4013,3 +4013,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r117-s25
 - Krok 1. Przeczytano zasady, raport rundy 116 i odpowiednie wpisy HANDOVER. Zindeksowano 1010 raportów centralnych, w tym 107 z 107 wymaganych rund 10–116. Baza `bb5d68792`.
 - Następny krok `rg -n 'f0_track|baseline_spread_gpu_p50|def load' tools/audio/gps/voice_qa.py tools/perf/src/perfgate/gpuab.py tools/telemetry/plot.py` i uruchomienie sond offline.
+- Krok 2. Odtworzono trzy luki CLI. GPU A/B uznaje po 1/120 próbek za 3 istotne pary, wykres telemetrii z duplikatem kończy się na 320 zamiast 80 km/h, a F0 tonu pojawia się dopiero po 1765. próbce. GIS 77/77, perf i telemetria 32/32, audio 17/17.
+- Następny krok `Get-Content artifacts/codex-backlog-r117-s25/pomiary.json` i przegląd plansz PNG przed zapisaniem WYNIKI.md.
