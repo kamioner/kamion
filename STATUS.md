@@ -3939,3 +3939,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r111-s25
 - Krok 1. Przeczytano reguły i raport r110, zinwentaryzowano 989 raportów centralnych i potwierdzono obecność wszystkich 101 wymaganych rund 10–110. Wybrano do sprawdzenia wejście analizy skoków klatek i kalibracji głośności kabiny.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r111-s25/proba.py artifacts/codex-backlog-r111-s25/proby`.
+
+- Krok 2. B-614: na tych samych wejściach `--tol=inf` daje kod 1 → 0, a `--ceiling=inf` kod 2 → 0. B-615: `NaN` w jednym `frame_ms` zmienia p99 54,80 → NaN i liczbę skoków >40 ms 3 → 2 przy kodzie 0. Sprawdzono poprzednie zgłoszenia i historię obu plików.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/perf/tests/test_p99_spikes.py`.
