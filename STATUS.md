@@ -4379,3 +4379,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b695-s25 — B-695, rozpoznanie
 - Raport rundy 145, ADR 0341, HANDOVER i historia skryptu potwierdzają lukę: klucz odcisku RGB obejmuje stronę A/B. Ostatnie poprawki dotyczyły pojedynczej strony oraz wymiarów serii.
 - Następny krok po rozszerzeniu testu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py -k across_ab`.
+
+### codex-b695-s25 — B-695, regresje przed poprawką
+- Dwie sondy CLI w pytest odtworzyły akceptację obcych RGB. Obejmują kierunki before → after i after → before, zmianę pogody oraz zmianę kamery po ponownym zapisie PNG.
+- Następny krok po zmianie walidatora: `git diff -- tools/rendering/windscreen_measure.py docs/adr/0341-szyba-kabiny-odbicie-deski-brud-wycieraczki.md`.
