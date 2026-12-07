@@ -4202,3 +4202,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
 - Krok 4. Offline zaliczone: 186 testów perf, 77 GIS i 367 audio (jedno ostrzeżenie Welcha). Obejrzano PNG przed/po i skopiowano raport z dowodami do centralnych artefaktów. Kafle do odświeżenia: 0. Unity i visual-qa nieuruchamiane.
 - Następny krok dla lidera po publikacji #12: `git cherry-pick b43a72dcf`, potem sonda z tools/perf według WYNIKI.md.
+
+## codex-b661-s25 · B-661
+
+- Krok 1. Runda 131, HANDOVER, historia skryptu i raport B-647 potwierdzają otwarte B-661. Tryb planu sprawdza rozdzielczość i tier, a archiwalne próby 0/0 i 0/1 zwracają kod 0.
+- Następny krok: `git diff -- scripts/d3d-summary.py tests/scripts/test_d3d_summary.py docs/adr/0291-d3d11-domyslne-windows.md` po włączeniu VSync do porównania.
