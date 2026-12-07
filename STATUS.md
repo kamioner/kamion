@@ -4155,3 +4155,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r127-s25 — odtworzenie CLI
 - Dwie sondy potwierdziły różnice: audyt cieni podaje 94,6% zamiast 0% dla fizycznie tej samej siatki, a zamiana jednej kamery przesuwa średnią p10 z 31,37% na 22,55% przy p50 50,20%. Testy obu narzędzi 54/54.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem oględziny plansz.
+
+### codex-backlog-r127-s25 — weryfikacja i raport
+- WYNIKI.md zawiera B-653 i B-654 w dwóch plikach. Testy 131/131, w tym GIS 77/77. Blender potwierdził równoważność dwóch GLB. Obejrzano sondę i archiwum High clear/overcast, porównano SHA-256 66 plików po skopiowaniu raportu i dowodów. Unity 0, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r127-s25/WYNIKI.md'`, następnie zlecić oba wpisy oddzielnie.
