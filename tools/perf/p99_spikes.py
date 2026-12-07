@@ -6,6 +6,8 @@ as in device-metrics.ps1. Spike neighbors are adjacent rows in the full CSV, inc
 or as `n/a` when absent. An empty analysis window is reported as `n=0`. `--summary` prints one line per run only.
 Invalid t_s anywhere, or invalid frame_ms in the window or next to a spike, rejects that CSV in either mode.
 The batch continues and exits 1.
+CPU and GPU times are read only for displayed spikes. Invalid times are shown as `n/a` and diagnosed
+on stderr. The report and batch continue, with exit status 1.
 If logcat.txt sits next to the CSV, [SPIKE] lines
 (spike_probe 1) are summarised: count, how many had a GC, positions.
 """
@@ -74,7 +76,6 @@ def main(argv):
             status = 1
             continue
 
-        c = np.array([float(r[3]) for r in rows]); g = np.array([float(r[4]) for r in rows])
         tw, fw = t[m], f[m]
         n = len(fw)
         line = f"{a}: n={n}"
@@ -101,9 +102,22 @@ def main(argv):
         idx = np.flatnonzero(spikes)
         print("  spikes (t_rel, frame, cpu, gpu):")
         for i in idx:
+            row = rows[i]
+            hardware_times = []
+            for column, field in ((3, "cpu_main_ms"), (4, "gpu_ms")):
+                raw = row[column] if len(row) > column else ''
+                value = parse_number(raw)
+                if np.isfinite(value) and value >= 0:
+                    hardware_times.append(f"{value:.1f}")
+                else:
+                    print(f"{p}:{line_numbers[i]}: {field} must be a finite non-negative number "
+                          f"(got {raw!r})", file=sys.stderr)
+                    hardware_times.append("n/a")
+                    status = 1
+            cpu_ms, gpu_ms = hardware_times
             prev_ms = f"{f[i - 1]:.1f}" if i > 0 else "n/a"
             next_ms = f"{f[i + 1]:.1f}" if i + 1 < len(f) else "n/a"
-            print(f"   {t[i]-t0:7.2f} {f[i]:6.1f} cpu {c[i]:6.1f} gpu {g[i]:6.1f}  prev {prev_ms} next {next_ms}")
+            print(f"   {t[i]-t0:7.2f} {f[i]:6.1f} cpu {cpu_ms:>6} gpu {gpu_ms:>6}  prev {prev_ms} next {next_ms}")
         if len(idx) > 1:
             print("  intervals:", np.round(np.diff(t[idx]), 2).tolist())
     return status

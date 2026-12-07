@@ -33,6 +33,9 @@ Bramka 3, A16 (SM-A165F, Mali-G57 MC2, Vulkan), Low 30 FPS, odcinki G3-A i G3-B:
    Wymaga też skończonego, nieujemnego `frame_ms` w oknie i w wierszach sąsiadujących ze skokami (B-615),
    także w trybie `--summary`. Błąd podaje ścieżkę CSV, numer wiersza i pole w stderr. Dla tego przebiegu
    statystyki są pomijane, pozostałe poprawne przebiegi są raportowane, a kod wyjścia partii wynosi 1.
+   Czasy `cpu_main_ms` i `gpu_ms` są odczytywane tylko dla skoków wyświetlanych w pełnym raporcie (B-659).
+   Brak lub wadliwa wartość daje `n/a` w danym polu i diagnostykę w stderr. Raport zachowuje wszystkie skoki,
+   statystyki i kolejne przebiegi. Partia kończy się kodem 1.
 
 ## Wyniki przed/po (A16, Low 30 FPS, okno od 25 s; dowody `artifacts/perf-p99-0177/{s17-probe,trace,ab}`)
 Nowe kolekcje (build Development `7208ebff1a`, świat s17): g3a 85 wariantów / 159 stanów (stare 78/140), g3b 78/154 (stare 67/134)
