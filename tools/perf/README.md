@@ -58,6 +58,10 @@ Nieznane kolumny w `frametimes.csv` → błąd z komunikatem (żadnych cichych p
 
 ## Porównanie przebiegów (`perfgate/compare.py`)
 
+`perfgate compare` bierze z każdego przebiegu klatki z `t_s >= warmup_s`.
+Jeśli okno A lub B jest puste, polecenie wypisuje na stderr stronę, katalog i próg
+każdego pustego okna, zwraca kod 2 i pomija bootstrap oraz zapis `--out`.
+
 Dla każdej metryki losujemy próbki ze zwracaniem niezależnie z A i B, domyślnie
 20000 razy ze stałym ziarnem 20261113. CI 95 % to percentyle [2.5, 97.5] różnic
 `M(B) - M(A)`. Dla metryk czasowych i procentowych `regression` oznacza CI w całości

@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -128,6 +129,70 @@ def test_cli_compare(tmp_path):
     da = write_run_dir(tmp_path / "A", make_rows(list(a)))
     db = write_run_dir(tmp_path / "B", make_rows(list(b)))
     assert main(["compare", str(da), str(db), "--boot", "1000", "--warmup-s", "0"]) == 0
+
+
+def _write_warmup_pair(tmp_path, warmup_a, warmup_b):
+    rows = make_rows([80.0] * 50 + [16.0] * 20)
+    rows = [replace(row, t_s=i / 10) for i, row in enumerate(rows)]
+    paths = []
+    for side, warmup in (("A", warmup_a), ("B", warmup_b)):
+        path = write_run_dir(tmp_path / side, rows)
+        (path / "metrics.json").write_text(
+            json.dumps({
+                "serial": "fixture",
+                "timestamp": "fixture",
+                "requestedFps": 60,
+                "frameTime": {"warmupSeconds": warmup},
+            }),
+            encoding="utf-8",
+        )
+        paths.append(path)
+    return paths
+
+
+@pytest.mark.parametrize("warmup_a,warmup_b,override,empty_sides", [
+    (7, 5, None, {"A": 7}),
+    (5, 7, None, {"B": 7}),
+    (7, 8, None, {"A": 7, "B": 8}),
+    (5, 5, 7, {"A": 7, "B": 7}),
+])
+def test_cli_compare_rejects_empty_warmup_windows(
+    tmp_path, capsys, monkeypatch, warmup_a, warmup_b, override, empty_sides,
+):
+    a, b = _write_warmup_pair(tmp_path, warmup_a, warmup_b)
+    out = tmp_path / "compare.md"
+
+    def unexpected_bootstrap(*args, **kwargs):
+        pytest.fail("Wywołano bootstrap z pustym oknem po rozgrzewce")
+
+    monkeypatch.setattr("perfgate.cli.compare_runs", unexpected_bootstrap)
+    args = ["compare", str(a), str(b), "--out", str(out)]
+    if override is not None:
+        args += ["--warmup-s", str(override)]
+    assert main(args) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    errors = captured.err.splitlines()
+    assert len(errors) == len(empty_sides)
+    for line, (side, warmup) in zip(errors, empty_sides.items()):
+        assert f"{side} ({tmp_path / side})" in line
+        assert "brak klatek w oknie po rozgrzewce" in line
+        assert f"t_s >= {float(warmup)} s" in line
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("warmup_b,override", [(5, None), (6.9, None), (7, 5)])
+def test_cli_compare_uses_warmup_including_boundary(tmp_path, capsys, warmup_b, override):
+    a, b = _write_warmup_pair(tmp_path, 5, warmup_b)
+    out = tmp_path / "compare.md"
+    args = ["compare", str(a), str(b), "--boot", "32", "--out", str(out)]
+    if override is not None:
+        args += ["--warmup-s", str(override)]
+    assert main(args) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert "| p50_ms | 16.000 | 16.000 |" in captured.out
+    assert out.exists()
 
 
 def _write_compare_run(path, target):

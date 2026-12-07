@@ -29,16 +29,16 @@ from .quality import check_run_quality
 from .report import generate_report
 
 
-def _load_frames(run_dir: Path, warmup_s: float):
+def _load_frames(run_dir: Path, warmup_s: float | None):
     run = load_run_dir(run_dir)
     if run["frames"] is None:
         raise ParseError(f"{run_dir}: brak frametimes.csv")
     tf = detect_target_fps(run, None)
     warmup_s = resolve_warmup(run, warmup_s)
-    kept = [r for r in run["frames"] if r.t_s >= warmup_s] or list(run["frames"])
+    kept = [r for r in run["frames"] if r.t_s >= warmup_s]
     ft = np.array([r.frame_ms for r in kept], dtype=float)
     gpu = np.array([r.gpu_ms for r in kept if r.gpu_ms > 0], dtype=float)
-    return run, tf, ft, gpu
+    return warmup_s, tf, ft, gpu
 
 
 def cmd_report(args) -> int:
@@ -54,8 +54,19 @@ def cmd_report(args) -> int:
 
 
 def cmd_compare(args) -> int:
-    _, target_a, ft_a, gpu_a = _load_frames(Path(args.dir_a), args.warmup_s)
-    _, target_b, ft_b, gpu_b = _load_frames(Path(args.dir_b), args.warmup_s)
+    warmup_a, target_a, ft_a, gpu_a = _load_frames(Path(args.dir_a), args.warmup_s)
+    warmup_b, target_b, ft_b, gpu_b = _load_frames(Path(args.dir_b), args.warmup_s)
+    empty_windows = [
+        f"BŁĄD: {side} ({run_dir}): brak klatek w oknie po rozgrzewce (t_s >= {warmup_s} s)."
+        for side, run_dir, warmup_s, frames in (
+            ("A", args.dir_a, warmup_a, ft_a),
+            ("B", args.dir_b, warmup_b, ft_b),
+        )
+        if frames.size == 0
+    ]
+    if empty_windows:
+        print("\n".join(empty_windows), file=sys.stderr)
+        return 2
     if target_a != target_b:
         print(
             f"BŁĄD: porównanie wymaga zgodnych celów FPS. "
