@@ -4399,3 +4399,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b698-s25 — B-698, audyt
 - ADR 0080 opisuje 3 kontrole. Raport rundy 146 pokazuje akceptację dwóch kopii. Kod, historia, HANDOVER i raporty nie zawierają wdrożonej kontroli tożsamości kadrów dla tej samej kamery.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b698-s25/proba.py przed`.
+
+### codex-b698-s25 — B-698, pomiar bazowy
+- Archiwum High `dw671-tykocin-03`: oryginały, jedna kopia, dwie kopie i PNG po ponownym zapisie zwróciły 0. Ogólne A/B i `scan` również 0. Logi i JSON w `artifacts/codex-b698-s25/dowody/przed/`.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b698-s25/proba.py po`.
