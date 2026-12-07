@@ -115,6 +115,12 @@ Wnioski:
   Żądany JSON zastępuje wcześniejszy raport diagnozą bez liczników D69. Walidacja czasu trwania
   obejmuje wyłącznie wiersze z poprawnym znacznikiem czasu w oknie.
 
+- B-648. W obu formatach CSV każdy znacznik `t_s` musi być skończony i nieujemny na zegarze
+  źródłowym. Walidacja poprzedza przesunięcie i wybór okna. Zero jest prawidłowe. Czas na
+  zegarze playera po przesunięciu też musi być skończony. Błąd daje kod 2 i `invalid_frame_timestamp`
+  z plikiem, fizyczną linią CSV, polem i wartością. Żądany JSON zastępuje wcześniejszy raport
+  diagnozą bez liczników D69.
+
 - B-618. W wybranym pliku klatek (`frames.csv` albo `frametimes.csv`) i w CSV sondy każde pole odczytywane
   przez atrybucję może wystąpić w nagłówku najwyżej raz. Walidacja każdego nagłówka poprzedza odczyt
   jego wierszy. Powtórzenie zwraca kod 2 i `duplicate_csv_columns` z nazwą pliku i listą powielonych pól.

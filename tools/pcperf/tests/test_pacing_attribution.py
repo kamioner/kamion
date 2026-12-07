@@ -192,10 +192,11 @@ def test_cli_rejects_conflicting_sysload_samples(tmp_path, capsys, name, shift, 
     }
 
 
-def test_frame_just_before_metrics_start_is_valid_on_player_clock(tmp_path):
-    (tmp_path / "frames.csv").write_text("t_s,frame_ms\n-0.0002,55\n", encoding="utf-8")
+@pytest.mark.parametrize("name, player_time", [("frametimes.csv", 0), ("frames.csv", 20)])
+def test_zero_frame_timestamp_on_inclusive_window_bounds(tmp_path, name, player_time):
+    (tmp_path / name).write_text("t_s,frame_ms\n0,55\n", encoding="utf-8")
     (tmp_path / "run.json").write_text('{"recording":{"windowStartRealtime_s":20}}', encoding="utf-8")
-    assert pa.read_frames(tmp_path) == [(19.9998, 55)]
+    assert pa.read_frames(tmp_path, player_time, player_time) == [(player_time, 55)]
 
 
 @pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 20)])
@@ -235,13 +236,53 @@ def test_cli_requires_frames_in_selected_window(tmp_path, capsys, name, shift):
     assert "status" not in report
 
 
-@pytest.mark.parametrize("rows", ["", "NaN,NaN\n9,NaN\n9,Inf\n9,0\n9,-1\n9\n"])
+@pytest.mark.parametrize("rows", ["", "9,NaN\n9,Inf\n9,0\n9,-1\n9\n"])
 def test_no_usable_frames_is_an_empty_window(tmp_path, rows):
     (tmp_path / "frametimes.csv").write_text("t_s,frame_ms\n" + rows, encoding="utf-8")
     (tmp_path / "sysload.csv").write_text("t_game_s,cpu_other_pct\n11,1\n", encoding="utf-8")
     output = tmp_path / "pacing.json"
     assert pa.main([str(tmp_path), "--json", str(output)]) == 2
     assert json.loads(output.read_text(encoding="utf-8"))["status"] == "no_frames_in_window"
+
+
+@pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
+@pytest.mark.parametrize("bad_value", ["", "broken", "NaN", "inf", "-inf", "-0.0002", None])
+def test_invalid_frame_timestamp_replaces_gate_report(tmp_path, capsys, name, shift, bad_value):
+    path = tmp_path / name
+    header = "frame,t_s,frame_ms\n"
+    rows = [f"{i},{10 + i / 20 - shift:.2f},{50 if i < 14 else 16}\n" for i in range(1, 15)]
+    rows.insert(6, "\n")
+    path.write_text(header + "".join(rows), encoding="utf-8")
+    (tmp_path / "run.json").write_text(json.dumps({
+        "recording": {"windowStartRealtime_s": shift},
+    }), encoding="utf-8")
+    (tmp_path / "sysload.csv").write_text("t_game_s,cpu_other_pct\n11,0\n", encoding="utf-8")
+    output = tmp_path / "pacing.json"
+    # With the shift, a small negative source timestamp would land inside this window.
+    args = [str(tmp_path), "--offset-s", "0", "--t-min", "9", "--t-max", "11", "--json", str(output)]
+    assert pa.main(args) == 0
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert (report["frames"], report["slow_clean"]) == (14, 13)
+    assert not capsys.readouterr().err
+
+    rows[7] = "7\n" if bad_value is None else f"7,{bad_value},50\n"
+    path.write_text(header + "".join(rows), encoding="utf-8")
+    assert pa.main(args) == 2
+    diagnostic = capsys.readouterr()
+    assert not diagnostic.out
+    error = f"{path}: CSV line 9: t_s={bad_value!r} must be a finite, non-negative source timestamp with a finite player time"
+    assert diagnostic.err == f"invalid_frame_timestamp: {error}\n"
+    assert json.loads(output.read_text(encoding="utf-8")) == {
+        "status": "invalid_frame_timestamp", "error": error, "path": str(path),
+        "line": 9, "field": "t_s", "value": bad_value,
+    }
+
+
+def test_frame_timestamp_that_overflows_player_clock_is_rejected(tmp_path):
+    (tmp_path / "frames.csv").write_text("t_s,frame_ms\n1e308,50\n", encoding="utf-8")
+    (tmp_path / "run.json").write_text('{"recording":{"windowStartRealtime_s":1e308}}', encoding="utf-8")
+    with pytest.raises(pa.FrameTimestampError, match=r"t_s='1e308'"):
+        pa.read_frames(tmp_path)
 
 
 @pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
