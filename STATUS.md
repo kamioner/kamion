@@ -4321,3 +4321,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b683-s25/proba.ps1 -Etap przed` po przygotowaniu sondy na archiwalnych kadrach.
 - Krok 2. Próba bazowa na dwóch kadrach High: literówka z filtrem i bez filtra daje kod 0, po 20 linii pomiaru i pusty stderr. Puste wywołanie daje kod 1 i IndexError. Oba tryby kontrolne działają.
 - Następny krok: `git diff -- scripts/road-sky-metrics.py tests/gis/test_static_audit_cli.py` po wprowadzeniu walidacji.
+- Krok 3. Skrypt odrzuca brakujący i nieznany tryb przed opcjami oraz katalogami. Dodano trzy regresje CLI.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b683-s25/proba.ps1 -Etap po`, następnie testy GIS, audio i perf.

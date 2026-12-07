@@ -133,6 +133,31 @@ def test_road_sky_photos_accept_same_stem(tmp_path, monkeypatch, capsys):
     assert not result.err
 
 
+@pytest.mark.parametrize("options", [[], ["--only", "bokiny-cab-east,missing-camera"]])
+def test_road_sky_rejects_unknown_mode_before_opening_directory(options, tmp_path, monkeypatch, capsys):
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [str(script), "frame", *options, str(tmp_path / "missing")])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert result.err == "Unknown mode 'frame': expected frames or photos\n"
+    assert not result.out
+
+
+def test_road_sky_reports_missing_mode(monkeypatch, capsys):
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [str(script)])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert result.err == "Missing mode: expected frames or photos\n"
+    assert not result.out
+
+
 @pytest.mark.parametrize("box_args", [
     ["0.7,0.62,0.3,0.92"], ["0.3,0.92,0.7,0.62"], ["0.3,0.62,0.3,0.92"],
     ["nan,0.62,0.7,0.92"], ["0.3,0.62,0.7,inf"], ["-inf,0.62,0.7,0.92"],
