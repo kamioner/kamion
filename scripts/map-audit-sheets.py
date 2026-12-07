@@ -14,6 +14,8 @@ in the output dir (default: artifacts/map-audit-r9). Each run also has its own m
 Paths to runs, sheets and thumbnails in both manifests are relative to the output dir.
 Montage writes JPEGs directly to the output dir (default: artifacts/map-audit-r9/montage)
 and returns 1 if a target already exists, preserving the existing file.
+If a game frame is unavailable, its montage is skipped, the other cameras are
+processed and montage returns 1.
 If a selected Mapillary photo is unavailable, the montage includes the game and ortho
 panels with a note, continues with the remaining cameras and returns 1.
 Ortho panels with partial coverage show a hatched NoData area and its coverage.
@@ -262,6 +264,19 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
     status = 0
     for cid in ids:
         r = idx[cid]
+        frame = rd / f"{cid}.png"
+        try:
+            with Image.open(frame) as source:
+                game = source.convert("RGB")
+        except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
+            print(
+                f'montage: camera "{cid}": game frame "{frame}" unavailable '
+                f'({type(error).__name__}: {error}); montage skipped',
+                file=sys.stderr,
+            )
+            status = 1
+            continue
+        game.thumbnail((960, 960))
         e, n, hd = float(r["E"]), float(r["N"]), float(r["heading_deg"])
         top = r["kind"] == "rondo_above"
         orth, coverage = ortho_top(e, n) if top else ortho_crop(e, n, hd)
@@ -269,7 +284,6 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
         if coverage_text is None:
             status = 1
             continue
-        game = Image.open(rd / f"{cid}.png").convert("RGB"); game.thumbnail((960, 960))
         H = game.height
         orth = orth.resize((round(orth.width * H / orth.height), H))
         orientation = "N w gore" if top else "kierunek jazdy w gore"
