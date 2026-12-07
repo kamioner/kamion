@@ -135,6 +135,39 @@ def test_acceptance_requires_full_matrix(tmp_path, monkeypatch, capsys, omitted)
     assert not out.exists()
 
 
+@pytest.mark.parametrize("lighting, resized_weather, resized_camera", [
+    (("clear", "overcast"), "overcast", None),
+    (("clear",), "clear", "cab-dash"),
+])
+def test_acceptance_rejects_mixed_frame_sizes(
+    tmp_path, monkeypatch, capsys, lighting, resized_weather, resized_camera
+):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    cameras = ("cab-driver", "cab-dash")
+    for root in (before, after):
+        for light_index, light in enumerate(lighting):
+            for camera_index, cam in enumerate(cameras):
+                resized = light == resized_weather and resized_camera in (None, cam)
+                size = (96, 54) if resized else (192, 108)
+                write_frame(root, f"High-{light}", cam, size, gray=96 + 32 * light_index + camera_index)
+    monkeypatch.setattr(
+        sys, "argv",
+        ["windscreen_measure", str(before), str(after), str(out),
+         "--tier", "High", "--lighting", *lighting, "--cameras", *cameras],
+    )
+
+    with pytest.raises(SystemExit) as error:
+        windscreen_measure.main()
+
+    assert error.value.code == 2
+    stderr = capsys.readouterr().err
+    resized_case = f"High-{resized_weather}"
+    resized_cam = resized_camera or "cab-driver"
+    assert f"High-clear/cab-driver (192x108): {before / 'High-clear/cab-driver.png'}" in stderr
+    assert f"{resized_case}/{resized_cam} (96x54): {before / resized_case / f'{resized_cam}.png'}" in stderr
+    assert not out.exists()
+
+
 @pytest.mark.parametrize("side, encoding", [
     ("after", "copy"),
     ("after", "metadata"),
