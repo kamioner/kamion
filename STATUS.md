@@ -4375,3 +4375,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff 97908b6f6..HEAD --stat` oraz porównanie czterech wyjść CLI z bazą w `artifacts/codex-b692-s25/dowody/r144`.
 - Krok 4. Powtórzono cztery próby rundy 144 przed i po. Zmienił się wyłącznie wzorzec RAM dla dwóch dokładnych przyrostów po 64 MiB w wariancie dziesiętnym. Obejrzano planszę CLI i archiwum High w clear/overcast. Raport i dowody przygotowano do przekazania. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show 7f56d3f6e`, następnie pomiar B-226 i `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/pcperf/boot_memory.py "$out/process.csv" "$out/events.csv"`.
+
+## codex-b696-s25 · B-696
+
+- Krok 1. Przeczytano zasady, raport rundy 145 i ADR 0196. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-696. Przed zmianą `convert("RGB")` odrzuca informację o alfa.
+- Następny krok: `git diff -- scripts/runoff_ab.py tests/scripts/test_runoff_ab.py` po dodaniu walidacji obu stron i regresji CLI.
