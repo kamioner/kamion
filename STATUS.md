@@ -4238,3 +4238,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b666-s25/proba.py po`, potem pytest PC/GIS, perf i audio.
 - Krok 4. Sonda zaliczyła 36 wywołań CLI. Obejrzano PNG przed/po i archiwalne kadry High clear oraz overcast. Testy: 549 PC/GIS (77 budżetowych), 186 perf i 367 audio (jedno ostrzeżenie Welcha). Opublikowano WYNIKI.md z dowodami i sprawdzono SHA-256 kopii. Próby Win64 buildu #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff c5de78220..codex-b666-s25`, potem próby High clear i overcast zgodnie z WYNIKI.md.
+
+## codex-b669-s25 · B-669
+
+- Krok 1. Runda 134, historia audytu i HANDOVER potwierdzają otwarte B-669. Audyt pomija komentarze HTML i nadal odczytuje przykłady w ogrodzeniach Markdown. Przejrzano ADR 0002 i 0271.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/licenses/tests/test_audit.py -k fenced` po dopisaniu regresji.
