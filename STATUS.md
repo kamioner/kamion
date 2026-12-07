@@ -4260,3 +4260,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/audio/gps/process_pack.py tests/audio/test_gps_process_pack.py docs/adr/0328-glos-gps-kamion-gps.md` po dodaniu walidacji pod blokadą.
 - Krok 3. Pod blokadą publikacji scalony manifest sprawdza brakujące, powtórzone i obce klucze PACK. Dodano regresje oraz kontrakt w ADR 0328.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b671-s25/proba.py','po')` oraz zestawy pytest audio, GIS i perf.
+- Krok 4. PASS offline. Cztery uszkodzenia dają kod 1 i zachowują 102/102 SHA. Kontrola i naprawy dają po 100/100 kluczy i zgodnych SHA. Audio 387, GIS 77, perf 186. Obejrzano PNG przed/po i archiwalne High clear/overcast. WYNIKI.md i dowody skopiowano ze zgodnym SHA. Unity i player UNVERIFIED, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `git cherry-pick ee4cc2ba9`, następnie ImportBatch i odsłuch Win64 zgodnie z WYNIKI.md.
