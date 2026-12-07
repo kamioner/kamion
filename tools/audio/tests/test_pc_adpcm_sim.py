@@ -1,10 +1,12 @@
-"""B-369: a mixed ADPCM report is readable as strict JSON."""
+"""B-369 and B-680: strict JSON and partial reports from the ADPCM simulation."""
 
 import json
 import math
 import sys
+import wave
 
 import numpy as np
+import pytest
 import soundfile as sf
 
 import pc_adpcm_sim
@@ -49,3 +51,45 @@ def test_silence_and_tones_in_full_report(tmp_path, monkeypatch, capsys):
     assert clips["ton 1 kHz (8 kHz)"]["snr_above_4k_db"] is None
     assert clips["brak pliku"] == "missing"
     assert (out / "adpcm_sim_spectra.png").is_file()
+
+
+@pytest.mark.parametrize("empty", [True, False], ids=["zero-frames", "decoder-error"])
+def test_invalid_wav_replaces_previous_report(tmp_path, monkeypatch, capsys, empty):
+    replaced = tmp_path / "replaced.wav"
+    valid = tmp_path / "valid.wav"
+    rate = 48000
+    tone = 0.25 * np.sin(2 * np.pi * 6000 * np.arange(4096) / rate)
+    for path in (replaced, valid):
+        sf.write(path, tone, rate, subtype="PCM_16")
+    out = tmp_path / "report"
+    monkeypatch.setattr(pc_adpcm_sim, "ROOT", tmp_path)
+    monkeypatch.setattr(pc_adpcm_sim, "CLIPS", {"podmieniony klip": replaced, "poprawny klip": valid})
+    monkeypatch.setattr(sys, "argv", ["pc_adpcm_sim.py", str(out)])
+
+    assert pc_adpcm_sim.main() == 0
+    control = json.loads(capsys.readouterr().out, parse_constant=reject_non_json_constant)
+    spectrum = out / "adpcm_sim_spectra.png"
+    previous_png = spectrum.read_bytes()
+    if empty:
+        with wave.open(str(replaced), "wb") as stream:
+            stream.setparams((1, 2, rate, 0, "NONE", "not compressed"))
+    else:
+        replaced.write_bytes(b"fixture without a WAV header\n")
+
+    assert pc_adpcm_sim.main() == 1
+    captured = capsys.readouterr()
+    report = json.loads((out / "adpcm_sim.json").read_text(encoding="utf-8"),
+                        parse_constant=reject_non_json_constant)
+    assert json.loads(captured.out, parse_constant=reject_non_json_constant) == report
+    failed = report["clips"]["podmieniony klip"]
+    assert failed["status"] == "invalid"
+    assert failed["file"] == replaced.name
+    assert failed["error"]
+    if empty:
+        assert "0 ramek" in failed["error"]
+    assert "podmieniony klip" in captured.err
+    assert str(replaced) in captured.err
+    assert failed["error"] in captured.err
+    assert "Traceback" not in captured.err
+    assert report["clips"]["poprawny klip"] == control["clips"]["poprawny klip"]
+    assert spectrum.read_bytes() != previous_png

@@ -9,6 +9,8 @@ order of magnitude of the quantisation noise, not the exact Unity output.
 
 In adpcm_sim.json and stdout, snr_db and snr_above_4k_db are numbers in dB or null
 when signal power is zero in the measured band (including an empty band).
+Clips rejected by the decoder or containing zero frames are reported as invalid.
+The script writes both report files and exits with status 1 if any clip is invalid.
 """
 from __future__ import annotations
 
@@ -78,12 +80,27 @@ def main() -> int:
     out = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "artifacts/audio-pc-s23/adpcm")
     out.mkdir(parents=True, exist_ok=True)
     rep = {"note": "SIMULATION: reference IMA ADPCM, not Unity's encoder", "clips": {}}
-    fig, axes = plt.subplots(len(CLIPS), 1, figsize=(10, 2.2 * len(CLIPS)), sharex=True)
-    for ax, (name, path) in zip(axes, CLIPS.items()):
+    fig, axes = plt.subplots(len(CLIPS), 1, figsize=(10, 2.2 * len(CLIPS)), sharex=True, squeeze=False)
+    has_invalid_clip = False
+    for ax, (name, path) in zip(axes[:, 0], CLIPS.items()):
         if path is None or not Path(path).exists():
             rep["clips"][name] = "missing"
             continue
-        x, fs = sf.read(path, dtype="int16", always_2d=True)
+        path = Path(path)
+        report_path = str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path)
+        try:
+            x, fs = sf.read(path, dtype="int16", always_2d=True)
+        except sf.LibsndfileError as error:
+            reason = error.error_string
+        else:
+            reason = "WAV ma 0 ramek" if x.shape[0] == 0 else None
+        if reason is not None:
+            has_invalid_clip = True
+            print(f"{name} ({path}): {reason}", file=sys.stderr)
+            rep["clips"][name] = {"status": "invalid", "file": report_path, "error": reason}
+            ax.set_title(f"{name}: nieprawidłowy WAV", fontsize=9)
+            ax.set_yticks([])
+            continue
         x = x[:, 0].astype(np.int64)[: fs * 4]
         y = ima_roundtrip(x)
         e = (y - x).astype(np.float64) / 32768
@@ -95,7 +112,7 @@ def main() -> int:
         _, pe = signal.welch(e, fs, nperseg=4096)
         hf = f > 4000
         rep["clips"][name] = {
-            "file": str(Path(path).relative_to(ROOT)),
+            "file": report_path,
             "snr_db": snr,
             "signal_rms_dbfs": round(dsp.db(np.sqrt(signal_power)), 1),
             "noise_rms_dbfs": round(dsp.db(np.sqrt(noise_power)), 1),
@@ -107,13 +124,14 @@ def main() -> int:
         ax.set_title(f"{name}: SNR {snr_label}", fontsize=9)
         ax.set_ylim(-160, -30)
         ax.legend(fontsize=7, loc="lower left")
-    axes[-1].set_xlabel("Hz")
+    axes[-1, 0].set_xlabel("Hz")
     fig.tight_layout()
     dsp.save_png_small(fig, out / "adpcm_sim_spectra.png", dpi=80)
+    plt.close(fig)
     report_json = json.dumps(rep, indent=2, ensure_ascii=False, allow_nan=False)
     (out / "adpcm_sim.json").write_text(report_json, encoding="utf-8")
     print(report_json)
-    return 0
+    return int(has_invalid_clip)
 
 
 if __name__ == "__main__":
