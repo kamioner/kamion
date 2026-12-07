@@ -4504,3 +4504,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b713-s25 — B-713, sonda przed i po
 - Na GeoTIFF-ach rundy 153 dwa wadliwe warianty zmieniły wynik z kodu 0 i trzech JPEG-ów na kod 1 i zero nowych JPEG-ów. Trzy SHA-256 kontroli i istniejących plików są zgodne z wersją bazową. Obejrzano planszę PNG.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie pytest z katalogu `tools/perf`.
+
+### codex-b713-s25 — B-713, przekazanie
+- Odbiór offline PASS. Audio 400 zaliczonych, jedno ostrzeżenie rozmiaru okna Welcha. Perf 259 zaliczonych. Raport, pomiary, planszę, reproduktor i logi skopiowano do centralnego artifacts/codex-b713-s25 i sprawdzono SHA-256.
+- Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git diff 1796c973b..codex-b713-s25`, potem kontrola High clear/overcast na istniejącym imporcie według WYNIKI.md.
