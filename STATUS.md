@@ -4279,3 +4279,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone 383 testy audio, 186 perf i 77 budżetów GIS. Audio zgłosiło jedno istniejące ostrzeżenie Welcha. Obejrzano spektrogramy przed/po i archiwalną planszę High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-b674-s25/WYNIKI.md` po publikacji raportu lokalnego i centralnego.
+
+- Krok 6. Opublikowano WYNIKI.md, sondę, logi i PNG lokalnie oraz centralnie. SHA kopii są zgodne. Odbiór banku #12 i świeże kadry High pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git cherry-pick 00b345703`, potem audyt dwóch WAV z banku wydania i odsłuch Win64 zgodnie z WYNIKI.md.
