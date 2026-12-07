@@ -4338,3 +4338,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b684-s25/proba.py po`, potem zestawy Gate 3, GIS, audio i perf.
 - Krok 4. Próba po zmianie daje 4/4 odrzuceń niespójnych par z kodem 1, zachowuje 4 wyniki kontrolne i potwierdza zgodność SHA-256 24 kadrów i plansz raportu. Obejrzano PNG High clear/overcast. Gate 3: 174 zdane, 6 pominiętych.
 - Następny krok: `Get-Content artifacts/codex-b684-s25/pytest-budzety.log,artifacts/codex-b684-s25/pytest-perf.log,artifacts/codex-b684-s25/pytest-audio.log -Tail 10` po zakończeniu bieżącego przebiegu, potem raport i kopia dowodów.
+- Krok 5. Zakończono testy offline: 846 zdanych, 6 warunkowo pominiętych, jedno ostrzeżenie audio. WYNIKI.md i dowody skopiowano do artefaktów centralnych; SHA-256 zgodny dla 171 plików. Świeże kadry #12 pozostają UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: git show a4156e06b, następnie planowa kontrola High clear/overcast według WYNIKI.md.
