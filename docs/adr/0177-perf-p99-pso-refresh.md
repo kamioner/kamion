@@ -39,6 +39,9 @@ Bramka 3, A16 (SM-A165F, Mali-G57 MC2, Vulkan), Low 30 FPS, odcinki G3-A i G3-B:
    Analizator `tools/perf/p99_gpu.py` również wymaga skończonego `t_s` w każdym wierszu
    przed wyznaczeniem okna (B-673). Wadliwy przebieg pomija w podsumowaniu i wskazuje ścieżkę,
    fizyczną linię, pole i surowy odczyt. Kolejne przebiegi są analizowane, a partia zwraca kod 1.
+   W oknie od 25 s względem pierwszego zapisu te same zasady odrzucania przebiegu
+   obowiązują dla `frame_ms` oraz `cpu_main_ms` (B-685). Oba pola muszą zawierać
+   skończony, nieujemny czas. Zero jest poprawnym odczytem.
 
 ## Wyniki przed/po (A16, Low 30 FPS, okno od 25 s; dowody `artifacts/perf-p99-0177/{s17-probe,trace,ab}`)
 Nowe kolekcje (build Development `7208ebff1a`, świat s17): g3a 85 wariantów / 159 stanów (stare 78/140), g3b 78/154 (stare 67/134)

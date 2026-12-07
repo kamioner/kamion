@@ -22,9 +22,8 @@ def read_timings(path):
                 problem = "missing" if count == 0 else "duplicate"
                 print(f"{path}: {problem} CSV field {name!r}", file=sys.stderr)
                 return None
-        elapsed_index, frame_index, cpu_index, gpu_index = [
-            header.index(name) for name in TIMING_FIELDS
-        ]
+        elapsed_index = header.index("t_s")
+        duration_columns = [(name, header.index(name)) for name in TIMING_FIELDS[1:]]
         timed_rows = []
         next_line = reader.line_num + 1
         for row in reader:
@@ -50,23 +49,25 @@ def read_timings(path):
     for elapsed, line, row in timed_rows:
         if elapsed < window_start:
             continue
-        for field, index in zip(TIMING_FIELDS[1:], (frame_index, cpu_index, gpu_index)):
+        durations = []
+        for field, index in duration_columns:
             if index >= len(row):
                 print(f"{path}: line {line}: invalid {field} None (missing value)", file=sys.stderr)
                 return None
-        raw_gpu = row[gpu_index]
-        try:
-            gpu_ms = float(raw_gpu)
-        except ValueError:
-            gpu_ms = math.nan
-        if not math.isfinite(gpu_ms) or gpu_ms < 0:
-            print(
-                f"{path}: line {line}: invalid gpu_ms {raw_gpu!r}"
-                " (expected a finite non-negative time)",
-                file=sys.stderr,
-            )
-            return None
-        samples.append((float(row[frame_index]), float(row[cpu_index]), gpu_ms))
+            raw_value = row[index]
+            try:
+                duration = float(raw_value)
+            except ValueError:
+                duration = math.nan
+            if not math.isfinite(duration) or duration < 0:
+                print(
+                    f"{path}: line {line}: invalid {field} {raw_value!r}"
+                    " (expected a finite non-negative time)",
+                    file=sys.stderr,
+                )
+                return None
+            durations.append(duration)
+        samples.append(tuple(durations))
     return window_start, samples
 
 
