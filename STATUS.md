@@ -4327,3 +4327,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b681-s25/WYNIKI.md` po uzupełnieniu wyników i zweryfikowaniu centralnej kopii.
 - Krok 5. WYNIKI.md z obrazami, propozycją wiersza odbioru i wskazówkami dla lidera skopiowano do artefaktów centralnych. Zgodność SHA-256 potwierdzono dla 136 plików. Świeże kadry i player #12 pozostają UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12: `git diff ea81cc8d4..codex-b681-s25`, potem planowa kontrola TyreScrubTests według WYNIKI.md.
+
+## codex-b684-s25 · B-684
+
+- Krok 1. Raport rundy 141, HANDOVER, ADR 0103, historia i test `dimensions` potwierdzają otwarte B-684. Obecna sygnatura łączy rozmiar i skrót RGB, przez co różne wymiary wykluczają duplikat i dają PASS.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b684-s25/proba.py przed` po przygotowaniu sondy na wejściach rundy 141.
+- Krok 2. Próba CLI na wejściach rundy 141 odtworzyła 4 fałszywe PASS (2 wejścia × 2 kolejności pogód). Kontrola i tryby pojedynczej pogody dały PASS/0, kopia 1:1 dała FAIL/1. Sonda uwzględnia komunikat o braku APK w archiwalnym wejściu.
+- Następny krok: `git diff -- scripts/gate3_evidence.py tests/gate3/test_editor_renders.py docs/adr/0103-gate3-side-by-side.md` po zmianie walidatora i regresji.
+- Krok 3. Gate 3 sprawdza natywne wymiary przed obliczaniem skrótów RGB. Wpis JSON i Markdown zawiera kamerę, tier, względne ścieżki i rozmiary. Regresje CLI obejmują kopię, różną treść oraz odwróconą kolejność.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b684-s25/proba.py po`, potem zestawy Gate 3, GIS, audio i perf.
+- Krok 4. Próba po zmianie daje 4/4 odrzuceń niespójnych par z kodem 1, zachowuje 4 wyniki kontrolne i potwierdza zgodność SHA-256 24 kadrów i plansz raportu. Obejrzano PNG High clear/overcast. Gate 3: 174 zdane, 6 pominiętych.
+- Następny krok: `Get-Content artifacts/codex-b684-s25/pytest-budzety.log,artifacts/codex-b684-s25/pytest-perf.log,artifacts/codex-b684-s25/pytest-audio.log -Tail 10` po zakończeniu bieżącego przebiegu, potem raport i kopia dowodów.
+- Krok 5. Zakończono testy offline: 846 zdanych, 6 warunkowo pominiętych, jedno ostrzeżenie audio. WYNIKI.md i dowody skopiowano do artefaktów centralnych; SHA-256 zgodny dla 171 plików. Świeże kadry #12 pozostają UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: git show a4156e06b, następnie planowa kontrola High clear/overcast według WYNIKI.md.

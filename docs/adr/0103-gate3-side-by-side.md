@@ -125,6 +125,11 @@ Overlapping masks and invalid polygons fail; zero asphalt yields null, not infin
 Composition fails on a missing render, incorrect aspect or altered source image.
 Synthetic composer test images never count toward the real evidence target.
 
+When the Gate 3 evidence report requests both clear and overcast, it requires
+matching native dimensions for each editor camera and tier before comparing decoded
+RGB pixels. A mismatch fails the report and lists both relative paths and sizes in
+JSON and Markdown. Both panels and their exposure diagnostics remain available.
+
 ## Licences, coverage and consequences
 
 Every photo is recorded in `docs/refs/sbs-gate3-attribution.md`, linked by LICENSES
