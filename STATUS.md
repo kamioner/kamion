@@ -4281,3 +4281,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git ls-files scripts tools` i deduplikacja kandydatów przez `rg -n -g WYNIKI.md <wzorzec> C:/Users/matma/Documents/Claude/kamion/artifacts`.
 - Krok 2. Przejrzano kandydatów w historii i wcześniejszych raportach. Do reprodukcji wybrano przerwę wewnątrz okna audio ADR 0232 oraz puste lub tekstowe pole prędkości w analizie szarpnięć ADR 0004.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r138-s25/proba.py artifacts/codex-backlog-r138-s25`.
+- Krok 3. Odtworzono obie luki na kopiach CSV. Obejrzano planszę wyników i cztery zweryfikowane skrótem archiwalne kadry High. Testy rozdzielone według zestawów przeszły 214/214 (w tym 77 budżetowych) i 54/54 audio.
+- Następny krok: `Get-Content artifacts/codex-backlog-r138-s25/WYNIKI.md; git diff --check` i publikacja kopii raportu w katalogu artefaktów lidera.
