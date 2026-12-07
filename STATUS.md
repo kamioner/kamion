@@ -4084,3 +4084,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano 6 regresji CLI. Na kodzie bazowym wartości tuż pod 0,70, 0,90 i 0,20 dają po jednym błędnym werdykcie. Obie próby równości i wyjątek rodzinny przechodzą.
 - Następny krok: przenieść porównania na pomiar, następnie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py`.
+
+- Krok 3. Porównania polityki wykonują się na medianach przed zaokrągleniem, z dotychczasową kolejnością listy niezgodności. Raport JSON i tabela nadal używają zaokrąglonych wartości.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie sonda i pełny audyt po zmianie.
