@@ -4170,3 +4170,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b653-s25/pomiary.json`, sporządzić i opublikować WYNIKI.md z dowodami.
 - Krok 4. Opublikowano WYNIKI.md, planszę, JSON i logi w centralnych artefaktach. Kopie zweryfikowano przez SHA-256. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: po sprawdzeniu PHONE_RUN wykonać `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b653-odbior`, następnie odbiór opisany w WYNIKI.md.
+
+## codex-b655-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 128 i ADR 0341. Kod, HANDOVER i centralne raporty potwierdzają, że B-655 jest otwarte. Walidacja wymiarów obejmuje obecnie pojedyncze pary A/B.
+- Następny krok: `git diff -- tests/scripts/test_windscreen_measure.py` po dodaniu sond mieszanej rozdzielczości między pogodami i kamerami.
