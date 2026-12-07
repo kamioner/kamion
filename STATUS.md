@@ -3971,3 +3971,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. PASS offline: 20 testów szyby i 77 testów GIS. Sonda na archiwalnych kadrach odrzuca trzy podmiany (kod 2), zachowuje wszystkie dziewięć plików istniejącej kontroli i potwierdza dopuszczalny identyczny kadr przed i po. Obejrzano trzy plansze PNG.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b617-s25/WYNIKI.md` oraz publikacja i weryfikacja SHA dowodów w katalogu centralnym.
+
+- Krok 4. Opublikowano WYNIKI.md, pełne dane sondy i plansze w katalogu centralnym. Zweryfikowano SHA 178 plików oraz manifestu. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b617-s25/WYNIKI.md' i kontrola DrivingLab według raportu.
