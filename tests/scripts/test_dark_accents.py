@@ -1,5 +1,6 @@
 import json
 import runpy
+import subprocess
 import sys
 import warnings
 from pathlib import Path
@@ -114,3 +115,73 @@ def test_report_excludes_vehicle_cameras_from_world_aggregates(tmp_path):
                  "grass_sat": None, "grass_frames": 0},
         "p50_min": None, "p50_max": None,
     }
+
+
+def test_cli_measures_both_sets_with_an_unreadable_png(tmp_path):
+    clear, overcast = (tmp_path / name for name in ("clear", "overcast"))
+    clear.mkdir()
+    overcast.mkdir()
+    for folder, name, gray in ((clear, "edge-a", 64), (clear, "edge-b", 128), (overcast, "edge-c", 96)):
+        Image.new("RGB", (192, 108), (gray,) * 3).save(folder / f"{name}.png")
+    (clear / "cab-broken.png").write_bytes(b"invalid")
+    output = tmp_path / "report.json"
+
+    def measure(*args):
+        return subprocess.run(
+            [sys.executable, "-X", "utf8", "-B", str(SCRIPT), *map(str, args)],
+            capture_output=True, encoding="utf-8", check=False,
+        )
+
+    control = measure(clear, overcast, "--json", output)
+    assert control.returncode == 0
+    assert control.stderr == ""
+    original = output.read_bytes()
+    clear_control, overcast_control = json.loads(original, parse_constant=reject_nonfinite)
+    broken = clear / "edge-a.png"
+    broken.write_bytes(broken.read_bytes()[:24])
+    for dirs in ((clear, overcast), (overcast, clear)):
+        result = measure(*dirs, "--json", output)
+        assert result.returncode == 2
+        assert f"{clear}: edge-a.png: OSError:" in result.stderr
+        assert "Traceback" not in result.stderr
+        assert "cab-broken" not in result.stderr
+        assert len(result.stdout.splitlines()) == 2
+        assert f"{clear}: n=1/2 (partial)" in result.stdout
+        assert f"{overcast}: n=1 mean" in result.stdout
+        assert output.read_bytes() != original
+        rows = json.loads(output.read_bytes(), parse_constant=reject_nonfinite)
+        assert [row["dir"] for row in rows] == list(map(str, dirs))
+        by_dir = {row["dir"]: row for row in rows}
+        partial = by_dir[str(clear)]
+        assert partial["status"] == "partial"
+        assert len(partial["errors"]) == 1
+        [error] = partial["errors"]
+        assert error["camera_id"] == "edge-a"
+        assert error["reason"].startswith("OSError: ")
+        assert partial["n"] == 1
+        assert partial["frames"] == {"edge-b": clear_control["frames"]["edge-b"]}
+        assert partial["mean"]["p10"] == 50.20
+        assert by_dir[str(overcast)] == overcast_control
+        assert overcast_control["mean"]["p10"] == 37.65
+        before_text_only = output.read_bytes()
+        text_only = measure(*dirs)
+        assert (text_only.returncode, text_only.stdout, text_only.stderr) == (
+            result.returncode, result.stdout, result.stderr,
+        )
+        assert output.read_bytes() == before_text_only
+
+
+def test_all_unreadable_frames_preserve_empty_metrics(tmp_path):
+    set_stats = runpy.run_path(str(SCRIPT))["set_stats"]
+    empty = set_stats(tmp_path)
+    broken = tmp_path / "road.png"
+    Image.new("RGB", (192, 108), "gray").save(broken)
+    broken.write_bytes(broken.read_bytes()[:150])
+
+    report = set_stats(tmp_path)
+
+    assert report.pop("status") == "partial"
+    [error] = report.pop("errors")
+    assert error["camera_id"] == "road"
+    assert "truncated" in error["reason"]
+    assert report == empty

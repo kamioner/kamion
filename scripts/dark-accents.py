@@ -5,6 +5,8 @@ usage: uv run --project tools/worldgen python scripts/dark-accents.py <render di
 
 Sets without world frames report n=0 and null for unavailable aggregate values.
 Frames without enough grass pixels report grass_sat as null.
+Sets with unreadable frames report status "partial" and a list of errors.
+The CLI still writes the report and exits with code 2 if any set is partial.
 """
 import json
 import sys
@@ -22,7 +24,8 @@ def luma(a):
 
 
 def frame_stats(p: Path, width=1024):
-    im = Image.open(p).convert("RGB")
+    with Image.open(p) as source:
+        im = source.convert("RGB")
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.BILINEAR)
     a = np.asarray(im, np.float32) / 255.0
@@ -41,16 +44,23 @@ def frame_stats(p: Path, width=1024):
 
 def set_stats(d: Path):
     frames = {}
+    errors = []
     for p in sorted(d.glob("*.png")):
         camera_id = p.stem
         if (camera_id in SKIP_CAMERA_IDS or camera_id.startswith(SKIP_PREFIXES)
                 or camera_id.endswith("_mask") or "envcube" in camera_id):
             continue
-        frames[camera_id] = frame_stats(p)
+        try:
+            frames[camera_id] = frame_stats(p)
+        except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
+            errors.append({"camera_id": camera_id, "reason": f"{type(exc).__name__}: {exc}"})
+    result = {"dir": str(d), "n": len(frames)}
+    if errors:
+        result.update(status="partial", errors=errors)
     keys = ["p05", "p10", "p50", "lt28", "sat50"]
     if not frames:
         return {
-            "dir": str(d), "n": 0,
+            **result,
             "mean": dict.fromkeys([*keys, "grass_sat"]) | {"grass_frames": 0},
             "p50_min": None, "p50_max": None, "frames": {},
         }
@@ -59,7 +69,7 @@ def set_stats(d: Path):
     gs = [f["grass_sat"] for f in frames.values() if f["grass_sat"] is not None and f["grass_px"] > 2.0]
     mean["grass_sat"] = round(float(np.mean(gs)), 2) if gs else None
     mean["grass_frames"] = len(gs)
-    return {"dir": str(d), "n": len(frames), "mean": mean,
+    return {**result, "mean": mean,
             "p50_min": round(min(f["p50"] for f in frames.values()), 1),
             "p50_max": round(max(f["p50"] for f in frames.values()), 1),
             "frames": {
@@ -77,9 +87,17 @@ if __name__ == "__main__":
         args = args[:i] + args[i + 2:]
     res = [set_stats(Path(a)) for a in args]
     for r in res:
-        if r["n"] == 0:
+        errors = r.get("errors", [])
+        for error in errors:
+            print(f"{r['dir']}: {error['camera_id']}.png: {error['reason']}", file=sys.stderr)
+        if errors:
+            print(f"{r['dir']}: n={r['n']}/{r['n'] + len(errors)} (partial)"
+                  f" mean {r['mean']} p50 {r['p50_min']}-{r['p50_max']}")
+        elif r["n"] == 0:
             print(f"{r['dir']}: n=0 (no eligible world camera frames)")
         else:
             print(f"{r['dir']}: n={r['n']} mean {r['mean']} p50 {r['p50_min']}-{r['p50_max']}")
     if out:
-        Path(out).write_text(json.dumps(res, indent=1, allow_nan=False))
+        Path(out).write_text(json.dumps(res, indent=1, allow_nan=False), encoding="utf-8")
+    if any(r.get("errors") for r in res):
+        sys.exit(2)

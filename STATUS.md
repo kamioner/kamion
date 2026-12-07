@@ -3940,3 +3940,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-613. Próba bazowa: kontrola kod 0, ucięcie 345 → 24 B daje kod 1, traceback i 0 podsumowań w obu kolejnościach. Stary JSON zachowuje SHA.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b613-s25/proba.py po`.
+- Krok 2. Błędne kadry trafiają do stderr i listy errors. Dotknięty zestaw ma status partial, a CLI zapisuje raport i zwraca kod 2. Próby po zmianie dają 1/2 clear i 1/1 overcast, a pięć testów skryptu przechodzi.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
