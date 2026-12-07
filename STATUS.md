@@ -4059,3 +4059,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Raport i 10 plików dowodowych zapisano lokalnie i skopiowano do centralnych artefaktów. Sprawdzono skróty kopii. W raporcie są proponowane statusy oraz instrukcja kontroli #12.
 - Następny krok lidera po publikacji #12: `git diff 4ddd169a8..codex-b633-s25`, następnie integracja i odbiór według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-backlog-r120-s25 · runda 120
+
+- Krok 1. Przeczytano reguły, raport rundy 119, HANDOVER i ADR 0240. Do pomiaru wybrano przerwę w mobilnym śladzie FPS oraz decyzje audytu cieni przy granicy zaokrąglenia.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r120-s25/proba.py artifacts/codex-backlog-r120-s25`.
