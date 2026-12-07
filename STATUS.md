@@ -4439,3 +4439,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b702-s25 — B-702, pomiar po zmianie i PNG
 - Ton do 730 ms: 0 ms ciszy, 32,88 zn./s. Przy 740 ms: 0 ms, 32,43 zn./s. Kontrola: 120 ms, 40,00 zn./s. Po dopisaniu samych zer: 130 ms, 40,00 zn./s. GPS_B01_01: 40 → 50 ms, −16,00 LUFS.
 - Obejrzano planszę sygnału przed/po i archiwalną parę High clear/overcast. Bank: 100 klipów, 43 korekty ciszy o +10 ms. Następny krok: `git diff --check 687faf3e4 HEAD` i kopia raportu do katalogu artefaktów.
+
+### codex-b702-s25 — B-702, raport końcowy
+- PASS offline. Raport z pomiarami, planszami i instrukcją odbioru zapisany lokalnie oraz w centralnym katalogu artefaktów. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git show d979278ef`, audyt banku i odsłuch Win64 według `artifacts/codex-b702-s25/WYNIKI.md`.
