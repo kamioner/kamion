@@ -4518,3 +4518,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b714-s25 · odbiór offline
 - 254 testy D3D i GIS przeszły. Obejrzane plansze przed/po i archiwalna para zrzutów. Raport i dowody skopiowane do artifacts/codex-b714-s25 w katalogu głównym.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1` dla świeżej pary Win64 z jednego komputera. Kafle do odświeżenia: brak.
+
+### codex-backlog-r156-s25 · rozpoznanie
+- Przeczytano reguły, anti-slop, wstęp HANDOVER i raport rundy 155. Zapisano lokalny inwentarz raportów do deduplikacji.
+- Następny krok: `rg --files scripts tools tests | Select-String 'report|audit|valid|check|lint|score|verify|metric'`.
