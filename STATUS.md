@@ -4042,3 +4042,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zakończono odbiór offline: 154 perfgate, 77 GIS, 348 audio (jedno ostrzeżenie Welcha). Raport i dowody skopiowano do centralnych artefaktów i sprawdzono hashe.
 - Następny krok lidera po publikacji #12: `git diff 2c2ab4f04..codex-b630-s25`, integracja oraz kontrola według `artifacts/codex-b630-s25/WYNIKI.md`. Świeże kadry #12 i A16 UNVERIFIED, 0 kafli.
+
+## codex-b633-s25 · B-633
+
+- Krok 1. Raport rundy 118, HANDOVER, historia kodu i ADR 0140 potwierdzają otwarte B-633. Preflight porównuje rozmiary chunków. Wytwórca manifestu już zapisuje SHA-256.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b633-s25/proba.py przed`.
