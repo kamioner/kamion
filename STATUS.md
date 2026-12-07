@@ -4130,3 +4130,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b647-s25 — B-647, walidacja planu
 - Skrypt rozlicza szerokość, wysokość i tier osobno na zadeklarowany cel FPS. Sonda po zmianie: kody 0/2/2/2/0, w każdej próbie pokrycie 1/1 + 1/1. Brak wymiarów ma status UNVERIFIED. Testy D3D i GIS: 171/171.
 - Następny krok: z katalogu `tools/perf` uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`, potem z worktree `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+### codex-b647-s25 — B-647, odbiór offline
+- Perf 179/179 i audio 363/363 (ostrzeżenie Welcha). Obejrzano PNG sondy, archiwalne kadry obu API i DrivingLab High clear/overcast. Raport i dowody skopiowano do centralnych artefaktów, SHA-256 zgodne dla 79 plików. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `git diff d9074a410..codex-b647-s25` i odbiór opisany w `artifacts/codex-b647-s25/WYNIKI.md`.
