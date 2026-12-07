@@ -4464,3 +4464,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b706-s25 — B-706, poprawka i porównanie archiwum
 - Tryb `--strict` sprawdza alfę maski przed konwersją do RGB. Dodano regresje dla dwóch ukrytych kolorów, alfy 254, PNG tRNS i zgodnych masek RGB/RGBA.
 - Sonda potwierdziła kody 0 → 2 dla obu wadliwych masek w High clear i overcast, komplet metryk kontroli i zachowany pomiar `approach`. Obejrzano obie plansze PNG. Następny krok: `git diff --check a7252c8b9 HEAD`, a następnie zapis raportu po zakończeniu testów.
+
+### codex-b706-s25 — B-706, raport i przekazanie
+- Zaliczone offline: 101 testów metryki i GIS, 248 perf, 400 audio (1 ostrzeżenie Welch). WYNIKI.md, JSON, logi i obejrzane PNG są w artifacts/codex-b706-s25; kopię centralną zweryfikowano sumami plików.
+- Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git show 16fcb7058`, potem odbiór High clear i overcast na istniejącym imporcie według WYNIKI.md.
