@@ -149,8 +149,11 @@ def test_check_empty_glb_without_nodes(tmp_path, monkeypatch, capsys):
 )
 def test_empty_selection_reports_why(tmp_path, monkeypatch, capsys, prefix, check, reason, excluded):
     report = tmp_path / "audit.json"
-    monkeypatch.setattr(thin_shadow_audit, "load_glb", lambda path: ({}, b""))
-    monkeypatch.setattr(thin_shadow_audit, "prototypes", lambda *_: iter([("car_sample", None)]))
+    layout = {
+        "nodes": [{"name": "car_sample", "mesh": 0}],
+        "meshes": [{"primitives": [{"mode": 1}]}],
+    }
+    monkeypatch.setattr(thin_shadow_audit, "load_glb", lambda path: (layout, b""))
     args = ["audit", "--glb", "props.glb", "--out", str(report), "--only", prefix]
     monkeypatch.setattr(sys, "argv", args + (["--check"] if check else []))
 
@@ -172,3 +175,67 @@ def test_empty_selection_reports_why(tmp_path, monkeypatch, capsys, prefix, chec
     assert data["glb"] == "props.glb"
     assert data["only"] == prefix
     assert data["prototypes"] == []
+
+
+def shadow_probe(prototypes):
+    vertices = (0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1)
+    binary = struct.pack("<18f", *vertices)
+    layout = position_layout({"byteLength": len(binary)})
+    layout["accessors"][0]["count"] = 6
+    layout["nodes"] = [{"name": name, "mesh": i} for i, (name, _) in enumerate(prototypes)]
+    layout["meshes"] = [
+        {"primitives": [
+            {"attributes": {"POSITION": 0}, **({"mode": mode} if mode is not None else {})}
+            for mode in modes
+        ]}
+        for _, modes in prototypes
+    ]
+    return layout, binary
+
+
+@pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
+@pytest.mark.parametrize("modes", [(1,), (4, 1)], ids=["lines", "mixed"])
+def test_unsupported_topology_invalidates_report_before_any_measurement(
+    tmp_path, monkeypatch, capsys, check, modes,
+):
+    source = tmp_path / "probe.glb"
+    report = tmp_path / "audit.json"
+    report.write_text('{"measurement_status": "measured"}', encoding="utf-8")
+    probe = shadow_probe([("earlier_triangles", (4,)), ("shadow_probe", modes)])
+    monkeypatch.setattr(thin_shadow_audit, "load_glb", lambda path: probe)
+    monkeypatch.setattr(thin_shadow_audit, "measure", lambda *_: pytest.fail("unexpected rasterization"))
+    args = ["audit", "--glb", str(source), "--out", str(report)]
+    monkeypatch.setattr(sys, "argv", args + (["--check"] if check else []))
+
+    with pytest.raises(SystemExit) as exc:
+        thin_shadow_audit.main()
+
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert str(source) in output.err
+    index = len(modes) - 1
+    assert f"prototype 'shadow_probe', primitive {index}: unsupported mode 1" in output.err
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "no_measurement"
+    assert data["prototypes"] == []
+    assert data["unsupported_primitive"] == {"prototype": "shadow_probe", "index": index, "mode": 1}
+
+
+@pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
+@pytest.mark.parametrize("mode", [4, None], ids=["explicit", "default"])
+def test_triangle_list_measures_with_out_of_scope_topologies(tmp_path, monkeypatch, check, mode):
+    report = tmp_path / "audit.json"
+    probe = shadow_probe([("other", (1,)), ("shadow_probe.lod1", (1,)), ("shadow_probe", (mode,))])
+    monkeypatch.setattr(thin_shadow_audit, "load_glb", lambda path: probe)
+    args = ["audit", "--out", str(report), "--only", "shadow_probe"]
+    monkeypatch.setattr(sys, "argv", args + (["--check"] if check else []))
+
+    assert thin_shadow_audit.main() == 0
+
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "measured"
+    row, = data["prototypes"]
+    assert row["name"] == "shadow_probe"
+    assert row["tris"] == 2
+    assert row["resolved"] == 0.996
