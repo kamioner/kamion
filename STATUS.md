@@ -4159,3 +4159,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b650-s25/pomiary.json` po uruchomieniu obu wersji CLI na tych samych wejściach z rundy 126.
 - Krok 5. Porównano oba CLI na tych samych wejściach z rundy 126. Rozproszone RGB i alfa 128 przeszły z PASS/0 na FAIL/1 przy 65 536 / 1 048 576 wadliwych tekseli. Obejrzano PNG i opublikowano dowody z WYNIKI.md.
 - Następny krok dla lidera po publikacji #12: sprawdzić PHONE_RUN i wykonać `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b650-odbior`, następnie odbiór opisany w WYNIKI.md.
+
+## codex-b653-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 127 i ADR 0060. Kod, HANDOVER i raporty potwierdzają, że B-653 jest otwarte. Odtworzono kod 0 na podmienionej parze High clear i overcast.
+- Następny krok: wdrożyć `--compare`, następnie uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.
