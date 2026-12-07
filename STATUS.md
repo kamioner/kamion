@@ -4297,3 +4297,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/audio/telemetry0232.py tools/audio/tests/test_synth0232.py docs/adr/0232-dzwiek-silnika-sterowany-fizyka-ab.md` po walidacji siatki.
 - Krok 3. Loader zgłasza pierwszą rozbieżność siatki 100 Hz przed konwersją wejść. Sonda odrzuciła pięć mutacji. Dla czterech kontroli zgadzają się skróty SHA-256 wszystkich pól Frames. Dodano regresje i opis ADR.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy GIS i perf przez wgpy.cmd.
+- Krok 4. Testy offline przeszły: audio 388 (jedno ostrzeżenie Welcha), budżety GIS 77, perf 200.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b677-s25/plansze.py` po przygotowaniu plansz. Obejrzeć PNG i zapisać raport.
