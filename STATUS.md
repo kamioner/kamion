@@ -4134,3 +4134,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b646-s25 — B-646, dowody i przekazanie
 - Odbiór offline PASS. Raport i cztery zestawy GIS 231/231, audio 363/363 (jedno ostrzeżenie Welcha), perf 179/179. Obejrzano PNG sondy przed/po i archiwum High clear/overcast. Unity 0 uruchomień, kafle do odświeżenia 0.
 - Raport `artifacts/codex-b646-s25/WYNIKI.md`. Następny krok lidera po publikacji #12: `git diff d9074a410..codex-b646-s25`, integracja oraz przejazd i kontrola VQA według raportu.
+
+### codex-b649-s25 — B-649, odtworzenie offline
+- Kod, HANDOVER i raporty potwierdzają otwarte B-649. Sonda rundy 125 odtworzyła 60 → 0 px po zmianie tła 153 → 154 przy tym samym przyciemnieniu o 3 poziomy.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
