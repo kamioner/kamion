@@ -4107,3 +4107,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git log -8 --oneline -- tools/pcperf/pacing_attribution.py tools/rendering/windscreen_measure.py
 - Krok 2. Przeszukano 1031 raportów, w tym 113/113 rund 10–122. Sondy potwierdziły 2 luki: podmiana kamery zmienia kontrast drogi z ×1,00 na ×0,39, a GPU N/A przenosi 13 klatek z czystych do zakłóconych.
 - Następny krok: cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_windscreen_measure.py tools/pcperf/tests/test_pacing_attribution.py
+- Krok 3. Zaliczone 222 testy przez wgpy.cmd, w tym wszystkie cztery bramki budżetowe. Obejrzano trzy plansze PNG. Raport i zweryfikowana kopia dowodów w centralnych artefaktach. 0 uruchomień Unity i 0 kafli do odświeżenia.
+- Następny krok lidera po publikacji #12: Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r123-s25/WYNIKI.md'
