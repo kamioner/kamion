@@ -4007,3 +4007,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po pominięciu komentarzy w parserze: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/licenses/tests/test_audit.py -k html_comments`
 - Krok 3. Audyt filtruje komentarze HTML przed wykrywaniem nagłówków i wpisów, zachowując podziały wierszy. Regresje CLI: 9/9.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/licenses/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 4. Pełny pakiet licencji i cztery bramki budżetowe GIS dały 131 zaliczonych (83,95 s).
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b625-s25/proba.py`
