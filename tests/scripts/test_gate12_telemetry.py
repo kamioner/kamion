@@ -1,6 +1,8 @@
 import csv
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -288,6 +290,7 @@ def write_trace(root, run, trace):
     ('changes', 'confirmed', 'first_bad'),
     [
         ({}, 326, None),
+        ({'t': (120, 129)}, 326, None),
         ({'parking_in': (slice(120, 130), 0), 'parking_state': (slice(120, 130), 0)},
          316, ('parking_in', 120, 0, 'not_applied')),
         ({'parking_in': (slice(None), 0), 'parking_state': (slice(None), 0)},
@@ -357,6 +360,58 @@ def test_parking_brake_requires_nonempty_window(samples):
     assert physics['parking_brake_coverage'] == {
         'confirmed_samples': 0, 'window_samples': 0, 'first_bad_sample': None,
     }
+
+
+@pytest.mark.parametrize(
+    ('index', 'stamp', 'reason'),
+    [
+        (120, '4', 'time_reversal'),
+        (120, 'NaN', 'non_finite'),
+        (120, 'inf', 'non_finite'),
+        (120, '-inf', 'non_finite'),
+        (120, '', 'empty_value'),
+        (120, 'broken', 'invalid_number'),
+        (2, 'NaN', 'non_finite'),
+        (0, '', 'empty_value'),
+        (330, 'NaN', 'non_finite'),
+        (None, None, 'missing_column'),
+    ],
+)
+def test_invalid_parking_time_report(tmp_path, index, stamp, reason):
+    name = 'park_flat_solo'
+    samples = 331
+    brake = np.ones(samples)
+    brake[120] = 0
+    trace = {key: np.zeros(samples) for key in ('x', 'z', 'speed_kmh')}
+    trace.update(parking_in=brake, parking_state=brake)
+    if index is not None:
+        trace['t'] = np.arange(samples).astype(str)
+        trace['t'][index] = stamp
+    write_trace(tmp_path, name, trace)
+
+    completed = subprocess.run(
+        [sys.executable, '-B', gate12_telemetry.__file__, str(tmp_path)],
+        capture_output=True, check=False,
+    )
+    assert completed.returncode == 0, completed.stderr
+    assert not completed.stderr
+    json_report = (tmp_path / 'gate12-summary.json').read_text(encoding='utf-8')
+    run = json.loads(json_report, parse_constant=lambda value: pytest.fail(value))['devices']['synthetic'][name]
+    physics = run['physics']
+    assert physics['pass'] is False
+    assert physics['samples'] == samples
+    assert physics['span_s'] is None
+    assert 'parking_brake_coverage' not in physics
+    file = run['telemetry_csv']
+    sample = index + 1 if index is not None else None
+    expected = {'field': 't', 'reason': reason, 'sample': sample, 'value': stamp, 'file': file}
+    if sample is None:
+        expected['location'] = 'CSV header'
+    assert physics['parking_time_error'] == expected
+
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    location = f'sample {sample}' if sample is not None else 'CSV header'
+    assert f"| FAIL | t ({reason.replace('_', ' ')}), {location}, {file} |" in report
 
 
 @pytest.mark.parametrize(

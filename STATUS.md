@@ -3993,3 +3993,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Kwerenda kodu i raportów potwierdziła lukę po B-598. Przeczytano reguły i ADR wskazane w rundzie 114.
 - Sonda bazowa: poprawny postój 326/326 PASS, zwolnienie przy 120 s 325/326 FAIL, cofnięcie i NaN 325/325 PASS. Brak kolumny t kończy CLI kodem 1.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`.
+- Walidacja t działa przed wyznaczeniem okna; oba raporty wskazują pierwszą wadę i źródłowy CSV. Dla braku kolumny wskazują nagłówek.
+- Sonda po zmianie: 7/7 wadliwych osi bez zaliczenia, każda z kodem CLI 0; trzy poprawne osie zachowują werdykt i pokrycie. Dodano regresje CLI.
+- Następny krok: `Get-Content artifacts/codex-b621-s25/pytest.log,artifacts/codex-b621-s25/audio.log,artifacts/codex-b621-s25/perf.log`, porównać i obejrzeć PNG.

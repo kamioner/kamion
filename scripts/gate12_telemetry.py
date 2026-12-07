@@ -3,6 +3,7 @@
 
 Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKING_VALUE unless noted):
   park_*      drift of the tractor (x, z) from t0+5 s  <= 0.01 m (gate 1: "brak dryfu na postoju"), max speed <= 0.0036 km/h
+              The entire time axis must be finite and nondecreasing before selecting the window.
               Every sample from t0+5 s must confirm both parking_in=1 and 0.05 < parking_state <= 1.
               Parking diagnostics use 1-based data rows, excluding the CSV header, and the original CSV time.
   c*_*        max |dv| per physics step <= 0.35 m/s (no teleport / solver explosion, docs/04 s6.11), no NaN,
@@ -53,13 +54,15 @@ CIRCLE_COMBINATION_RUNS = {'c50_empty', 'c50_40t'}
 STRAIGHT_GATE_COMBINATION_RUNS = {'s080_empty', 's080_40t'}
 
 
-def load_csv(path):
+def load_csv(path, *, preserve_time_cells=False):
     with open(path, newline='', encoding='utf-8') as f:
         rows = list(csv.reader(f))
+    if preserve_time_cells and not rows:
+        return {}
     head = rows[0]
     data = {}
     for i, h in enumerate(head):
-        if h == 'config_id':
+        if h == 'config_id' or (preserve_time_cells and h == 't'):
             data[h] = np.array([r[i] if i < len(r) else '' for r in rows[1:]], dtype=str)
             continue
         col = []
@@ -153,18 +156,51 @@ def check_parking_brake(d, out, window):
     return ('parking_brake_confirmed', count, limit, total > 0 and count == total)
 
 
+def parking_time_axis(d):
+    if 't' not in d:
+        return None, {'field': 't', 'reason': 'missing_column', 'sample': None,
+                      'location': 'CSV header', 'value': None}
+
+    cells = d['t']
+    t = np.empty(cells.size)
+    for index, cell in enumerate(cells):
+        raw = str(cell).strip()
+        try:
+            stamp = float(cell)
+        except ValueError:
+            reason = 'invalid_number' if raw else 'empty_value'
+        else:
+            if not math.isfinite(stamp):
+                reason = 'non_finite'
+            elif index and stamp < t[index - 1]:
+                reason = 'time_reversal'
+            else:
+                t[index] = stamp
+                continue
+        return None, {'field': 't', 'reason': reason, 'sample': index + 1, 'value': raw}
+    return t, None
+
+
 def analyse_run(name, d, target_kmh):
-    t = d['t']
+    parking = name.startswith('park')
+    if parking:
+        t, time_error = parking_time_axis(d)
+        if time_error:
+            samples = len(next(iter(d.values()), ()))
+            return {'samples': samples, 'span_s': None, 'pass': False,
+                    'parking_time_error': time_error}
+    else:
+        t = d['t']
     out = {'samples': int(t.size), 'span_s': float(t[-1] - t[0]) if t.size else 0.0}
     out['nan_detected'] = int(sum(int(np.isnan(d[k]).any()) for k in ('x', 'z', 'speed_kmh') if k in d))
     if 'step_us' in d:
         s = d['step_us']
         out['step_us'] = {'p50': pct(s, 50), 'p95': pct(s, 95), 'p99': pct(s, 99), 'max': float(np.nanmax(s))}
     checks = []
-    if not name.startswith('park') or all(axis in d for axis in VELOCITY_AXES):
+    if not parking or all(axis in d for axis in VELOCITY_AXES):
         checks.append(check_velocity_step(d, out))
     checks.append(('nan_detected', out['nan_detected'], '== 0', out['nan_detected'] == 0))
-    if name.startswith('park'):
+    if parking:
         m = t >= t[0] + 5 if t.size else np.zeros(0, dtype=bool)
         x, z = d['x'][m], d['z'][m]
         drift = float(np.max(np.hypot(x - x[0], z - z[0]))) if x.size else None
@@ -496,12 +532,14 @@ def main(root):
                 r['build'] = (m.get('gameSummary') or {}).get('build')
             csvs = sorted(glob.glob(os.path.join(run_dir, 'telemetry', '**', 'drive-*.csv'), recursive=True))
             if csvs:
-                d = load_csv(csvs[-1])
+                d = load_csv(csvs[-1], preserve_time_cells=name.startswith('park'))
                 r['telemetry_csv'] = csvs[-1]
                 r['physics'] = analyse_straight(name, d) if name.lower().startswith('s080') else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0))
                 coverage = r['physics'].get('parking_brake_coverage')
                 if coverage and coverage['first_bad_sample']:
                     coverage['first_bad_sample']['file'] = r['telemetry_csv']
+                if time_error := r['physics'].get('parking_time_error'):
+                    time_error['file'] = r['telemetry_csv']
             dev[name] = r
         if any(name.startswith('c50_solo_') for name in dev):
             dev['_repeatability_proxy'] = analyse_repeatability(dev, 'c50_solo_', ('t_0_30_s', 't_0_target95_s'))
@@ -527,6 +565,10 @@ def main(root):
                                                            'max_abs_articulation_deg') if isinstance(ph.get(k), (int, float)))
             if ph.get('error'):
                 note = f"{ph['error']} ({r['telemetry_csv']})"
+            if time_error := ph.get('parking_time_error'):
+                reason = time_error['reason'].replace('_', ' ')
+                location = time_error.get('location') or f"sample {time_error['sample']}"
+                note = f"{time_error['field']} ({reason}), {location}, {time_error['file']}"
             if coverage := ph.get('parking_brake_coverage'):
                 details = [f"parking brake {coverage['confirmed_samples']}/{coverage['window_samples']} confirmed"]
                 if bad := coverage['first_bad_sample']:
