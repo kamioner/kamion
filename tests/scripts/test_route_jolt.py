@@ -393,6 +393,52 @@ def test_wrong_width_preserves_ranking_of_adjacent_valid_rows(
     assert ranked == [f"s={station}" for station in ranked_stations]
 
 
+@pytest.mark.parametrize("surface", [None, "", "n/a", "NaN", "1.5", "1.0", "1e0", "-1", "0", "1"])
+@pytest.mark.parametrize("wheels", [False, True])
+def test_surface_id_preserves_ranking_and_other_wheel_context(
+    tmp_path, monkeypatch, capsys, surface, wheels,
+):
+    trace = tmp_path / "drive.csv"
+    headers = HEADER.split(",")
+    if surface is None:
+        headers.remove("front_surface")
+    with trace.open("w", newline="", encoding="ascii") as output:
+        writer = csv.writer(output)
+        writer.writerow((*headers, "rear_fz", "rear_comp", "rear_surface"))
+        for i, velocity in enumerate((13.89, 13.90, 14.70, 14.71, 14.72)):
+            row = (i / 100, velocity, 0, 0, 100 + i, 50, 0, i, 0, 0, 20000, 0.1)
+            if surface is not None:
+                row = (*row, surface if i == 2 else "1")
+            writer.writerow((*row, 30000, 0.2, 1))
+
+    args = ["--wheels"] if wheels else []
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(trace), *args])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+
+    valid_id = surface in ("0", "1")
+    assert exc.value.code == int(wheels and not valid_id)
+    result = capsys.readouterr()
+    assert result.err == ""
+    assert "4 valid steps, 0 time breaks" in result.out
+    assert "max 0.800 m/s" in result.out
+    ranked = [line for line in result.out.splitlines() if line.startswith("  |dv|")]
+    assert [line.split()[3] for line in ranked] == ["s=102.0", "s=103.0", "s=101.0", "s=104.0"]
+    assert ranked[0].startswith("  |dv| 0.800 m/s  s=102.0 m")
+    wheel_rows = [line for line in result.out.splitlines() if line.startswith("  t=")]
+    if wheels:
+        label = f"s{surface}" if valid_id else "n/a"
+        assert wheel_rows == [f"  t=0.02 s=102.0 front:+0.100/20kN/{label} rear:+0.200/30kN/s1"]
+    else:
+        assert wheel_rows == []
+    if wheels and not valid_id:
+        diagnostic = (f"{trace}: missing CSV column: front_surface" if surface is None else
+                      f"{trace}: CSV line 4: invalid surface ID (front_surface={surface!r})")
+        assert result.out.count(diagnostic) == 1
+    else:
+        assert "front_surface" not in result.out
+
+
 def test_wrong_width_splits_wheel_context_and_counts_physical_lines(tmp_path, monkeypatch, capsys):
     trace = tmp_path / "drive.csv"
     with trace.open("w", newline="", encoding="ascii") as output:
