@@ -4472,3 +4472,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r151-s25 — weryfikacja offline i PNG
 - 287 testów PASS, w tym cztery bramki budżetowe. Obejrzano plansze próbek High clear/overcast i rastry cieni. Kontrola street_props.glb --only signal_mast zalicza 2 prototypy z 0 niezgodności.
 - Następny krok: `Get-Content artifacts/codex-backlog-r151-s25/WYNIKI.md` po zapisaniu raportu.
+
+### codex-backlog-r151-s25 — przekazanie liderowi
+- Zapisano WYNIKI.md z B-708/B-709, kryteriami i dowodami. Kopia centralna sprawdzona przez SHA-256 (53 plików). Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r151-s25/WYNIKI.md'` i przydzielenie obu pozycji.
