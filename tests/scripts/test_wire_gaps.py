@@ -18,10 +18,10 @@ def run_cli(folders, *cameras):
     )
 
 
-def measure_frames(tmp_path, expected, drawn, *, background=180):
+def measure_frames(tmp_path, expected, drawn, *, background=180, solid_darkening=50):
     off = np.full(expected.shape, background, dtype=np.uint8)
     solid = off.copy()
-    solid[expected] -= 50
+    solid[expected] -= solid_darkening
     on = off - drawn
     paths = [tmp_path / f"{name}.png" for name in ("on", "off", "solid")]
     for path, frame in zip(paths, (on, off, solid)):
@@ -80,6 +80,75 @@ def test_contrast_conditions(tmp_path, background, darkening, gaps):
     assert result["wire_px"] == 40
     assert result["bright_bg_wire_px"] == (40 if background >= 100 else 0)
     assert result["coverage_pct"] == (75.0 if darkening < 3 else 100.0)
+
+
+@pytest.mark.parametrize("background", [153, 154])
+@pytest.mark.parametrize("darkening", [2, 3, 4])
+def test_gray_contrast_threshold(tmp_path, background, darkening):
+    expected = np.zeros((48, 96), dtype=bool)
+    expected[24, 8:88] = True
+    drawn = expected.astype(np.uint8) * darkening
+
+    result = measure_frames(tmp_path, expected, drawn, background=background)
+
+    assert result["wire_px"] == result["bright_bg_wire_px"] == 80
+    assert result["coverage_pct"] == (0.0 if darkening == 2 else 100.0)
+    assert result["gaps_gt2px"] == result["gaps_bright_bg"] == int(darkening == 2)
+    assert result["gaps_alpha"] == 1
+    assert result["contrast_p50"] == result["contrast_p10"] == darkening
+
+
+@pytest.mark.parametrize(
+    ("wire_rgb", "gap"), [
+        ((186, 140, 148), 1),  # Rec.709 contrast 2.9998
+        ((151, 150, 152), 0),  # Rec.709 contrast 3.0000
+        ((116, 160, 156), 0),  # Rec.709 contrast 3.0002
+    ],
+)
+def test_rgb_contrast_threshold(tmp_path, wire_rgb, gap):
+    background = (154, 153, 155)
+    paths = [tmp_path / f"{name}.png" for name in ("on", "off", "solid")]
+    for path, line in zip(paths, (wire_rgb, background, (104, 103, 105))):
+        frame = Image.new("RGB", (96, 48), background)
+        frame.paste(line, (8, 24, 88, 25))
+        frame.save(path)
+
+    result = measure(*paths)
+
+    assert result["wire_px"] == result["bright_bg_wire_px"] == 80
+    assert result["gaps_gt2px"] == result["gaps_bright_bg"] == gap
+    assert result["coverage_pct"] == (0.0 if gap else 100.0)
+    assert result["gaps_alpha"] == 1
+    assert result["contrast_p50"] == result["contrast_p10"] == 3.0
+
+
+@pytest.mark.parametrize("background", [99, 100, 101])
+@pytest.mark.parametrize("darkening", [2, 3, 4])
+def test_bright_background_and_alpha_thresholds(tmp_path, background, darkening):
+    expected = np.zeros((48, 96), dtype=bool)
+    expected[24, 8:88] = True
+    drawn = expected.astype(np.uint8) * darkening
+
+    result = measure_frames(tmp_path, expected, drawn, background=background, solid_darkening=30)
+
+    assert result["wire_px"] == 80
+    assert result["bright_bg_wire_px"] == (0 if background == 99 else 80)
+    assert result["gaps_bright_bg"] == (None if background == 99 else int(darkening == 2))
+    assert result["gaps_alpha"] == int(darkening == 2)
+
+
+@pytest.mark.parametrize(
+    ("background", "solid_darkening", "wire_px"), [(50, 12, 0), (50, 13, 80), (150, 30, 0), (150, 31, 80)]
+)
+def test_solid_darkening_strict_thresholds(tmp_path, background, solid_darkening, wire_px):
+    expected = np.zeros((48, 96), dtype=bool)
+    expected[24, 8:88] = True
+    drawn = expected.astype(np.uint8) * solid_darkening
+
+    result = measure_frames(tmp_path, expected, drawn, background=background, solid_darkening=solid_darkening)
+
+    assert result["wire_px"] == wire_px
+    assert result["sample_status"] == ("measured" if wire_px else "no_wire_sample")
 
 
 @pytest.mark.parametrize(

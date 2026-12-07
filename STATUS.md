@@ -4067,3 +4067,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI przed zmianą odtworzył błąd na oryginalnych PNG rundy 119. Dla tła 154 i kontrastu 3 odczytano 80 px, 0% pokrycia i po jednej przerwie ogółem i na jasnym tle, z kodem 0.
 - Następny krok: `git diff -- scripts/wire_gaps.py tests/scripts/test_wire_gaps.py` po wprowadzeniu dokładnych porównań Rec.709 i regresji.
+
+- Krok 3. Porównania Rec.709 używają całkowitych jednostek 1/10000 poziomu. Dodano regresje dla szarości/RGB, jasnego tła, progu alfa i ostrych granic próbki.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

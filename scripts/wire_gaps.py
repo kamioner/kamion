@@ -2,7 +2,8 @@
 
 Three renders of the same cameras (scripts/visual-qa.ps1 -Wires on|off|solid):
   expected path E = off - solid luminance > max(12, 0.2 * off)      (where a wire is in the frame)
-  drawn wire    D = off - on luminance >= DRAWN_MIN levels (8-bit)  (what the player sees)
+  drawn wire    D = off - on luminance >= 3 levels (8-bit)          (what the player sees)
+Luminance thresholds use the Rec.709 weights on the 8-bit RGB values.
 Per 8-connected run of E, ordered along its major axis: a step (column or row) of the run where E exists is covered
 when D has a pixel of that run there; a gap = > 2 consecutive uncovered steps. Runs with fewer than 12 pixels
 are ignored. Touching traces (including crossings) share a run, so this measures projected continuity.
@@ -30,7 +31,8 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 
-DRAWN_MIN = 3
+LUMA_SCALE = 10_000
+DRAWN_MIN = 3 * LUMA_SCALE
 
 
 class FrameSizeMismatch(ValueError):
@@ -41,9 +43,10 @@ class FrameReadError(ValueError):
     """A camera frame could not be opened or decoded."""
 
 
-def lum(image):
-    a = np.asarray(image.convert("RGB"), dtype=np.float32)
-    return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+def luminance_units(image):
+    # Store Rec.709 luma in 1/10000-level units so threshold comparisons are exact.
+    rgb = np.asarray(image.convert("RGB"), dtype=np.int32)
+    return 2126 * rgb[..., 0] + 7152 * rgb[..., 1] + 722 * rgb[..., 2]
 
 
 def measure(on, off, solid):
@@ -59,10 +62,10 @@ def measure(on, off, solid):
         if not (frames["on"].size == frames["off"].size == frames["solid"].size):
             sizes = ", ".join(f"{role}={frame.width}x{frame.height}" for role, frame in frames.items())
             raise FrameSizeMismatch(f"frame dimensions differ: {sizes}")
-        lo, lf, ls = map(lum, frames.values())
+        lo, lf, ls = map(luminance_units, frames.values())
     solid_darkening = lf - ls
     darkening = lf - lo
-    expected = solid_darkening > np.maximum(12.0, 0.2 * lf)
+    expected = (solid_darkening > 12 * LUMA_SCALE) & (5 * solid_darkening > lf)
     drawn = darkening >= DRAWN_MIN
     result = _gaps(expected, drawn, darkening)
     result["sample_status"] = "no_wire_sample"
@@ -73,9 +76,9 @@ def measure(on, off, solid):
         return result
 
     result["sample_status"] = "measured"
-    result["gaps_alpha"] = _gaps(expected, darkening >= 0.1 * solid_darkening, darkening)["gaps_gt2px"]
+    result["gaps_alpha"] = _gaps(expected, 10 * darkening >= solid_darkening, darkening)["gaps_gt2px"]
     # against sky / light background only (off >= 100 levels): where a dark conductor must read as a line
-    bright = _gaps(expected & (lf >= 100), drawn, darkening)
+    bright = _gaps(expected & (lf >= 100 * LUMA_SCALE), drawn, darkening)
     result["bright_bg_wire_px"] = bright["wire_px"]
     result["gaps_bright_bg"] = bright["gaps_gt2px"]
     return result
@@ -114,7 +117,8 @@ def _gaps(E, D, dark):
     c = np.asarray(contrast)
     return {"wire_px": total_len, "gaps_gt2px": gaps, "gaps_per_100px": round(100.0 * gaps / total_len, 3),
             "coverage_pct": round(100.0 * float((c >= DRAWN_MIN).mean()), 1),
-            "contrast_p50": round(float(np.median(c)), 1), "contrast_p10": round(float(np.percentile(c, 10)), 1)}
+            "contrast_p50": round(float(np.median(c)) / LUMA_SCALE, 1),
+            "contrast_p10": round(float(np.percentile(c, 10)) / LUMA_SCALE, 1)}
 
 
 def main():
