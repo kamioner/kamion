@@ -156,3 +156,10 @@ Od B-622 plan `--expect` wymaga pojedynczego wystąpienia każdego klucza na śc
 `metrics.frame_ms.p99`. Powtórzenie daje wiersz błędu z nazwą przebiegu, ścieżką raportu i nazwą
 powielonego pola, także przy równych wartościach. Skrypt pomija ten przebieg w pokryciu i ostrzega
 o błędnym raporcie. Jeżeli pozostałe pomiary spełniają plan i warunki zgodności, kod wyjścia to 0.
+
+Od B-647 tabela w trybie `--expect` pokazuje `display.width`, `display.height` i
+`display.qualityName`. Dla każdego zadeklarowanego celu FPS skrypt porównuje osobno te pola
+w pomiarach kwalifikujących się do pokrycia. Gdy oba API mają znane wartości pola, rozbieżność
+daje kod 2 i wskazuje przebiegi oraz wartości. Braki dają `UNVERIFIED` przy danym polu i zachowują
+kod 0, jeśli pozostałe warunki są spełnione. Liczniki nadal pokazują pokrycie prób, także dla
+ważnych pomiarów z werdyktem `FAIL`.

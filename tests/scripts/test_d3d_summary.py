@@ -13,7 +13,8 @@ EXE_SHA = "a1" * 32
 OTHER_EXE_SHA = "b2" * 32
 
 
-def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label=None, target_fps=60):
+def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label=None,
+                 target_fps=60, display_settings=None):
     directory = root / run
     directory.mkdir()
     report = {
@@ -24,7 +25,9 @@ def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label
     if build_label is not None:
         report["run"] = {"buildLabel": build_label}
     if target_fps is not None:
-        report["display"] = {"targetFrameRate": target_fps}
+        if display_settings is None:
+            display_settings = {"width": 1920, "height": 1080, "qualityName": "High"}
+        report["display"] = {"targetFrameRate": target_fps, **display_settings}
     (directory / "pc-report.json").write_text(json.dumps(report), encoding="utf-8")
 
 
@@ -76,6 +79,74 @@ def test_explicit_repetition_plan(tmp_path, monkeypatch, capsys, scenario, expec
     if scenario == "invalid_and_broken":
         assert "| Direct3D12-60-r1 | Direct3D12 | INVALID |" in output
         assert "| Direct3D12-60-r2 | - | BŁĄD:" in output
+
+
+@pytest.mark.parametrize(("field", "different"), [
+    ("width", 1280),
+    ("height", 720),
+    ("qualityName", "Low"),
+])
+def test_plan_rejects_different_display_settings(tmp_path, monkeypatch, capsys, field, different):
+    settings = {"width": 1920, "height": 1080, "qualityName": "High"}
+    write_report(tmp_path, "d3d11", "Direct3D11", 16.67, display_settings=settings)
+    write_report(tmp_path, "d3d12", "Direct3D12", 26.08, "FAIL",
+                 display_settings={**settings, field: different})
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == 2
+    assert "| display.width | display.height | display.qualityName |" in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    assert f"Zgodność obrazu A/B dla 60 FPS, display.{field}: NIEZGODNE." in output
+    assert f"- d3d11 (Direct3D11): display.{field} = {json.dumps(settings[field])}" in output
+    assert f"- d3d12 (Direct3D12): display.{field} = {json.dumps(different)}" in output
+    assert "Zestaw A/B niekompletny." in output
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+
+    assert code == 0
+    assert "display." not in output
+
+
+@pytest.mark.parametrize("dimensions", [{}, {"width": True, "height": "1080"}])
+def test_plan_reports_unknown_dimensions_and_preserves_archive(tmp_path, monkeypatch, capsys, dimensions):
+    write_report(tmp_path, "d3d11", "Direct3D11", 16.67, build_label="abc")
+    write_report(tmp_path, "d3d12", "Direct3D12", 26.08, "FAIL", build_label="abc",
+                 display_settings={"qualityName": "High", **dimensions})
+    for run in ("d3d11", "d3d12"):
+        write_meta(tmp_path, run, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == 0
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    for field in ("width", "height"):
+        assert f"display.{field}: UNVERIFIED. Brak poprawnej wartości: d3d12." in output
+    assert 'display.qualityName: ZGODNE. "High".' in output
+    assert "Pokrycie obu API kompletne." in output
+    assert "Zestaw A/B kompletny." not in output
+
+
+def test_display_settings_are_scoped_to_eligible_runs_within_each_planned_mode(
+    tmp_path, monkeypatch, capsys,
+):
+    low = {"width": 1280, "height": 720, "qualityName": "Low"}
+    for api in ("Direct3D11", "Direct3D12"):
+        write_report(tmp_path, f"{api}-60", api, 17, "FAIL", build_label="abc")
+        write_report(tmp_path, f"{api}-30", api, 34, build_label="abc", target_fps=30, display_settings=low)
+        write_report(tmp_path, f"{api}-1000", api, 8, build_label="abc", target_fps=1000,
+                     display_settings=low if api == "Direct3D12" else None)
+    write_report(tmp_path, "excluded", "Direct3D12", 0, build_label="abc", display_settings=low)
+    for directory in tmp_path.iterdir():
+        write_meta(tmp_path, directory.name, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1", "--expect", "30=1")
+
+    assert code == 0
+    assert 'dla 60 FPS, display.qualityName: ZGODNE. "High".' in output
+    assert 'dla 30 FPS, display.qualityName: ZGODNE. "Low".' in output
+    assert "Zgodność obrazu A/B dla 1000 FPS" not in output
+    assert "Zestaw A/B kompletny." in output
 
 
 @pytest.mark.parametrize(("p99", "diagnostic"), [

@@ -4126,3 +4126,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b647-s25 — B-647, odtworzenie offline
 - Runda 124, HANDOVER i historia skryptu potwierdzają otwarte B-647. Na kopiach pary ADR 0291 kontrola, różna szerokość, różna wysokość, tier Low i brak wymiarów dały kod 0.
 - Następny krok po wdrożeniu kontroli: `pwsh -NoProfile -File artifacts/codex-b647-s25/proba.ps1 -Etap po`.
+
+### codex-b647-s25 — B-647, walidacja planu
+- Skrypt rozlicza szerokość, wysokość i tier osobno na zadeklarowany cel FPS. Sonda po zmianie: kody 0/2/2/2/0, w każdej próbie pokrycie 1/1 + 1/1. Brak wymiarów ma status UNVERIFIED. Testy D3D i GIS: 171/171.
+- Następny krok: z katalogu `tools/perf` uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`, potem z worktree `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
