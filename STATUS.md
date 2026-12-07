@@ -4293,3 +4293,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 138 i wpisy HANDOVER o buildzie #12. Zapisano centralny inwentarz raportów.
 - Następny krok: `rg -n 'def |add_argument' tools/pcperf scripts/gate3-segment.py tools/telemetry`, następnie deduplikacja i sondy offline.
+- Krok 2. Wybrano dwie sondy po deduplikacji raportów, BACKLOG, ODBIOR-12, HANDOVER i historii zmian. Sprawdzono kontrakty ADR 0312 i ADR 0286.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r139-s25/sprawdz.ps1` po przygotowaniu reproduktora.
