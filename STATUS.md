@@ -3946,3 +3946,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio/test_gps_process_pack.py')`.
 - Krok 4. PASS offline, 340 testów audio i 77 GIS. Porównano obie plansze z pomiarów i 4 archiwalne kadry High. Dodatkowe 3 próby na kopii z .meta i demem potwierdziły odmowę i naprawę. Opublikowano i zweryfikowano SHA 201 plików dowodowych. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b612-s25/WYNIKI.md' i kontrola SHA, importu, odsłuchu oraz kadrów według raportu.
+
+## codex-backlog-r112-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 111 oraz kontrakty D83 i ADR 0341. Inwentarz zawiera 992 centralne raporty, w tym 102/102 rund 10–111. Do odtworzenia wybrano mieszanie maszyn w D83 oraz ponowne użycie tego samego kadru w dwóch pogodach ADR 0341.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r112-s25/proba.py artifacts/codex-backlog-r112-s25/proby`.
