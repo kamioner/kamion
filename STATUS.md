@@ -4176,3 +4176,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py` po dodaniu obsługi błędu głównego PNG i prób obu kolejności.
 - Krok 2. Montaż pomija niedostępny PNG gry z diagnostyką i kontynuuje partię. Sonda: wszystkie 4 wadliwe warianty dają po 1 JPEG, kod 1 i brak tracebacku. Pełny komplet: 2 JPEG, kod 0. Zaliczone 121 testów, łącznie z budżetami GIS, B-523 i B-609. Obejrzane plansze syntetyczne i High clear/overcast z archiwum.
 - Następny krok: `Get-Content artifacts/codex-b656-s25/WYNIKI.md` po zapisaniu raportu, poleceń odbioru #12 i skopiowaniu dowodów do katalogu centralnego.
+- Krok 3. WYNIKI.md, logi, pomiary i obejrzane PNG zapisane w worktree i zweryfikowane SHA-256 po skopiowaniu do centralnych artefaktów. Odbiór offline PASS. Świeże High clear/overcast z #12 do odbioru przez lidera. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 6daf5d8b5..codex-b656-s25`, potem kontrola WorldC z poleceń w WYNIKI.md.
