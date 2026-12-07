@@ -4273,3 +4273,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Walidacja per klip rozróżnia brak klucza od wadliwej wartości JSON i zachowuje pomiary dźwięku. Dodano 9 przypadków regresyjnych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b674-s25/proba.py po`, następnie pełne audio, perf i budżety GIS.
+
+- Krok 4. Sonda po zmianie zaliczyła 9 prób. Każda publikuje 2 rekordy w ścisłym JSON i 2 spektrogramy. Siedem wadliwych wpisów daje kod 1 bez tracebacku, obie kontrole kod 0.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie perf z tools/perf i cztery testy GIS.
