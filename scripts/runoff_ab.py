@@ -29,12 +29,13 @@ def read_luminance_units(p, role):
     try:
         with Image.open(p) as image:
             alpha = None
-            if "A" in image.getbands():
-                alpha = image.getchannel("A")
-            elif "transparency" in image.info:
+            frame = image
+            if "A" not in frame.getbands() and "transparency" in frame.info:
                 # Resolve transparency only for pixels that use the palette or color key.
-                alpha = image.convert("RGBA").getchannel("A")
-            rgb = image.convert("RGB")
+                frame = frame.convert("RGBA")
+            if "A" in frame.getbands():
+                alpha = frame.getchannel("A")
+            rgb = frame.convert("RGB")
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
         raise ValueError(f"cannot read PNG {p}: {exc}") from exc
     if alpha is not None and alpha.getextrema()[0] < 255:
