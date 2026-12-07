@@ -4209,3 +4209,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git ls-files scripts tools | rg '\.py$|\.ps1$'` oraz kwerenda wcześniejszych raportów dla znalezionych kandydatów.
 - Krok 2. Przejrzano ADR 0273 i 0049, kod, rejestry i historię. Wytypowano ucięcie początku śladu klatek oraz konflikt pełnych aliasów kamery w pomiarze farby. Inwentarz i trafienia zapisano w artefaktach.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r132-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts artifacts/codex-backlog-r132-s25/dowody`.
+- Krok 3. Odtworzono obie luki. Utrata klatki 0 daje 13 → 12 przekroczeń i kod 1 → 0. Sprzeczny alias daje medianę farby clear 2,500 → 2,222 przy kodzie 0. Wejścia i wyniki CLI zachowano.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tests/scripts/test_paint_contrast.py`.
