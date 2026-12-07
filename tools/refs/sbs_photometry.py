@@ -115,12 +115,21 @@ def image_measurements(im,horizon,authored_masks=None):
         'sky_samples':sky_stats,'asphalt_samples':asphalt_stats,'mask_method':method}
 
 
+def _image_pair_key(photo_sha, render_sha):
+    if not valid_sha(photo_sha) or not valid_sha(render_sha):
+        return None
+    return photo_sha.lower(), render_sha.lower()
+
+
 def _paired_annotation(annotations,ref,render_sha,lighting):
     candidates=[a for a in annotations if a.get('camera')==ref['camera']]
     result={'status':'STALE' if candidates else 'UNANNOTATED','use':False,'masks':None,'mask_signature':None}
-    photo_sha=ref.get('comparison_sha256')
-    if not valid_sha(photo_sha) or not valid_sha(render_sha):return {**result,'status':'UNBOUND_IMAGES'}
-    matching=[a for a in candidates if a.get('comparison_sha256')==photo_sha and a.get('render_sha256')==render_sha]
+    pair = _image_pair_key(ref.get('comparison_sha256'), render_sha)
+    if pair is None:return {**result,'status':'UNBOUND_IMAGES'}
+    matching = [
+        a for a in candidates
+        if _image_pair_key(a.get('comparison_sha256'), a.get('render_sha256')) == pair
+    ]
     if not matching:return result
     if len(matching)!=1:raise ValueError('duplicate photometry annotation for the same image pair')
     record=matching[0];masks=record.get('masks')

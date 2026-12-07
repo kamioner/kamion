@@ -96,6 +96,31 @@ def test_reviewed_matching_samples_are_diagnostics_not_pose_approval():
         assert panel['asphalt_samples']['pixels'] == 3100
 
 
+@pytest.mark.parametrize(('photo_sha', 'render_sha'), [
+    ('A'*64, 'b'*64),
+    ('a'*64, 'B'*64),
+    ('Aa'*32, 'bB'*32),
+])
+def test_digest_case_preserves_reviewed_masks(photo_sha, render_sha):
+    ref = {'camera': 'sbs-test', 'comparison_sha256': 'a'*64, 'pose_confidence': 'B'}
+    baseline = measure_pair([annotation()], ref)
+    assert baseline[0]['status'] == 'REVIEWED_SAMPLES'
+
+    record = {**annotation(), 'comparison_sha256': photo_sha, 'render_sha256': render_sha}
+    assert measure_pair([record], ref) == baseline
+    assert measure_pair([annotation()], {**ref, 'comparison_sha256': photo_sha}, render_sha) == baseline
+
+
+@pytest.mark.parametrize('field', ['comparison_sha256', 'render_sha256'])
+@pytest.mark.parametrize('digest', ['1' + 'a'*63, 'g'*64, None])
+def test_changed_or_invalid_annotation_digest_is_stale(field, digest):
+    ref = {'camera': 'sbs-test', 'comparison_sha256': 'a'*64, 'pose_confidence': 'B'}
+    record = {**annotation(), field: digest}
+    result, _ = measure_pair([record], ref)
+    assert result['status'] == 'STALE'
+    assert result['mask_signature'] is None
+
+
 @pytest.mark.parametrize('side', ['photo', 'render'])
 @pytest.mark.parametrize('failure', ['empty', 'excluded'])
 def test_reviewed_samples_require_coverage_in_each_panel(side, failure):
@@ -145,10 +170,17 @@ def test_ineligible_samples_do_not_enter_photometric_trends(condition,expected):
     assert result['status']==expected and not result['use']
 
 
-def test_duplicate_samples_are_rejected():
+@pytest.mark.parametrize(('photo_sha', 'render_sha'), [
+    ('a'*64, 'b'*64),
+    ('A'*64, 'b'*64),
+    ('a'*64, 'B'*64),
+    ('Aa'*32, 'bB'*32),
+])
+def test_duplicate_samples_are_rejected(photo_sha, render_sha):
     ref={'camera':'sbs-test','comparison_sha256':'a'*64,'pose_confidence':'B'}
-    with pytest.raises(ValueError,match='duplicate'):
-        measure_pair([annotation(), annotation()], ref)
+    record = {**annotation(), 'comparison_sha256': photo_sha, 'render_sha256': render_sha}
+    with pytest.raises(ValueError, match='duplicate photometry annotation for the same image pair'):
+        measure_pair([annotation(), record], ref)
 
 
 def test_camera_fingerprint_tracks_geometry_not_labels():
