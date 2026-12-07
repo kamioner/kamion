@@ -4238,3 +4238,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Powtórzono sondę rundy 133. Ubytek połowy PCM daje 0 → 1, a próba 12-bajtowa zachowuje teraz CSV. Obejrzano planszę przed/po i archiwalne ujęcia High clear/overcast. Lokalny bank zwrócił kod 0 dla 398 klipów i 89/89 ścieżek EL.
 - Następny krok: `Get-Content artifacts/codex-b667-s25/pytest-*.log -Tail 10` po zakończeniu pełnej weryfikacji.
+
+- Krok 4. Offline zaliczone: GIS 77/77, perf 186/186, audio 374/374 (jedno ostrzeżenie Welcha). CSV rzeczywistego banku ma identyczny SHA-256 w obu trybach. WYNIKI.md z PNG, sondą i logami opublikowano i sprawdzono SHA-256 kopii. Świeże kadry i odsłuch #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git cherry-pick 67b55ac4b`, następnie audyt źródeł kandydata i planowy odsłuch Win64 High według WYNIKI.md.
