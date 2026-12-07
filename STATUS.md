@@ -4073,3 +4073,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed/po potwierdziła 0,040 → 0,085 s i PASS → FAIL dla nieregularnego śladu oraz kompletność 2/3 w obu zakresach. Zgodne są hashe 15 par wejść. Obejrzano obie plansze i archiwum High. Pierwszy test duplikatu używał zaokrąglonego znacznika, który oznaczał cofnięcie. Poprawiono wejście, kopiując dokładny znacznik poprzedniego wiersza.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie perf i audio.
+
+- Krok 5. Odbiór offline zakończony. Przeszło 130 testów telemetrii, 77 GIS, 154 perf i 354 audio (jedno istniejące ostrzeżenie Welcha). Raport WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256 wszystkich 114 kopii.
+- Następny krok lidera po publikacji #12: `git diff 11e0b5ce6..codex-b636-s25`, integracja i seria straight080 zgodnie z centralnym `artifacts/codex-b636-s25/WYNIKI.md`. Świeże kadry i wynik playera #12 UNVERIFIED. Kafle do odświeżenia: 0.
