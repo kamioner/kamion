@@ -4270,3 +4270,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Analizator sprawdza wszystkie `t_s` przed wyborem okna. Pięć mutacji odrzucono z diagnozą i kodem 1, zawsze raportując kontrolę. Pełny pakiet perf: 193 zaliczone.
 - Następny krok: sprawdzić wyniki `Get-Content artifacts/codex-b673-s25/pytest-*.log -Tail 4`, obejrzeć plansze i opublikować raport.
+
+- Krok 3. PASS offline: 193 perf + 77 GIS + 374 audio. Obejrzano planszę CLI przed i po oraz archiwalne kadry High clear i overcast. Unity i generatory: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: z `tools/perf` uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B p99_gpu.py <kopia-z-NaN.csv> <oryginał-z-playera-12.csv>`.
