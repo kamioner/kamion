@@ -34,6 +34,8 @@ Metryki v2 dodają kontrast RMS, kontrast percentylowy, gradient przy szerokośc
 
 Kwalifikacja B-360 wymaga co najmniej 32 pikseli nieba i 32 pikseli asfaltu osobno na zdjęciu i na renderze, po rasteryzacji masek w rozdzielczości analizy i odjęciu wykluczeń. Mniejsza liczność daje `INSUFFICIENT_SAMPLE_PIXELS` i wyłącza parę z trendu. Raport zachowuje zmierzone liczności do diagnostyki.
 
+B-708 sprawdza pole każdego wielokąta w znormalizowanych współrzędnych wejściowych przed rasteryzacją. Wielokąt o zerowym polu jest pomijany w rastrze. Adnotacja powiązana z parą obrazów otrzymuje `INVALID_MASK_GEOMETRY` i pozostaje poza trendem. Pole `invalid_polygons` wskazuje panel, maskę i indeks wielokąta. Maski o dodatnim polu nadal podlegają warunkom pokrycia B-360.
+
 Trend wymaga identycznego zdjęcia, pozy, masek, definicji metryk, tieru, światła oraz rozdzielczości źródła, analizy i gradientu. Próbki niesprawdzone lub C są wykluczone. Brak zgodnych danych jest jawnym brakiem trendu, a nie zerową różnicą. Ocenę D51 można przypisać bieżącej parze tylko po zgodności poprawnych SHA zdjęcia i renderu. Brak jawnie wskazanego pliku recenzji jest błędem; domyślnym źródłem jest repozytoryjny sbs_recognition.json.
 
 Raport HTML jest lokalny, bez zasobów sieciowych; zawiera źródła, licencje, epokę, wybór rundy i stanu oraz osobny przełącznik diagnostyki C. Diagnostyka musi zgadzać się z epoką pomiarów i nie może awansować wykluczonego kadru. Końcowy raport r1/r2 sprawdzono przy 1280×960 i 390×844, łącznie z historią, przełącznikami i 42 kartami C. Naprawiono zawijanie długich opisów; szerokość dokumentu 390 px przy viewport 390 px. Konsola bez błędów i ostrzeżeń.

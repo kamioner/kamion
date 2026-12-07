@@ -4468,3 +4468,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b706-s25 — B-706, raport i przekazanie
 - Zaliczone offline: 101 testów metryki i GIS, 248 perf, 400 audio (1 ostrzeżenie Welch). WYNIKI.md, JSON, logi i obejrzane PNG są w artifacts/codex-b706-s25; kopię centralną zweryfikowano sumami plików.
 - Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git show 16fcb7058`, potem odbiór High clear i overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-b708-s25 — B-708, reprodukcja
+- HANDOVER, raport rundy 151 i historia narzędzia potwierdzają otwarte B-708. Na cb13b53be odcinek asfaltu daje 161 px i 1 parę w każdej pogodzie High. Wadliwe niebo tylko na zdjęciu daje 79 px i też 1 parę.
+- Następny krok po wdrożeniu kontroli pola: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_photometry.py`.
+
+### codex-b708-s25 — B-708, walidacja maski
+- Walidacja sprawdza pole znormalizowane przed rasterem. Parę z wadą oznacza INVALID_MASK_GEOMETRY i zapisuje panel, maskę oraz indeks. Testy kwalifikacji: 39 zaliczonych, w tym 31/32 px po wyłączeniach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b708-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts artifacts/codex-b708-s25 po`.
+
+### codex-b708-s25 — B-708, odbiór i przekazanie
+- Obejrzano PNG High clear/overcast przed i po. W obu pogodach poprawne próbki zachowały 161 i 14 651 px. Pięć wadliwych konfiguracji daje INVALID_MASK_GEOMETRY i 0 par. GIS 225, perf 259, audio 400 zaliczonych (1 ostrzeżenie Welch).
+- WYNIKI.md i dowody skopiowano do centralnego artifacts/codex-b708-s25 i porównano SHA. Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git show 2697b18b0`, potem opcjonalna kontrola High według raportu.
