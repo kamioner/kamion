@@ -4443,3 +4443,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r149-s25 — weryfikacja offline
 - 274 testy zaliczone przez wgpy.cmd, w tym cztery wymagane bramki GIS. Obejrzano planszę przewodu oraz archiwalne ujęcia High clear/overcast. Świeży odbiór #12 pozostaje po stronie lidera. Kafle do odświeżenia: 0.
 - Następny krok: `git diff --check 77f4335e6 HEAD` i skopiowanie dowodów do centralnego katalogu rundy.
+
+### codex-backlog-r149-s25 — przekazanie
+- WYNIKI.md z B-704 i B-705 oraz TOP-20 rundy 149 opublikowano w centralnym katalogu artifacts/codex-backlog-r149-s25. Kopie raportu i dowodów zweryfikowano przez SHA-256.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r149-s25/WYNIKI.md'` i zlecenie dwóch pozycji w osobnych plikach.
