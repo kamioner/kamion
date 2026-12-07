@@ -4155,3 +4155,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b652-s25 — B-652, wdrożenie i regresje
 - CLI używa pełnego TP w pomiarze i predykcji, a korektę liczy z faktycznie zalecanego gainu. Testy kalibracji i okien WAV 59/59. Sonda po zmianie zwróciła 0/2/2 oraz 1/2 dla korekty.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, cztery bramki GIS przez `wgpy.cmd` oraz pytest w `tools/perf`.
+
+### codex-b652-s25 — B-652, odbiór i przekazanie
+- PASS offline. Audio 367/367 (jedno ostrzeżenie Welcha), GIS 77/77, perf 179/179. Obejrzano PNG pomiarów przed/po i archiwum High clear / overcast. Unity i player 0 uruchomień, kafle do odświeżenia 0.
+- Raport rtifacts/codex-b652-s25/WYNIKI.md oraz dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256 44 kopii.
+- Następny krok lidera po publikacji #12: git diff a2ed70dd5..codex-b652-s25, integracja i pomiar D92 na playerze według WYNIKI.md.
