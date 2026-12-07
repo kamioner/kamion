@@ -4230,3 +4230,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Perf: 186 testów zaliczonych z katalogu tools/perf.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`.
+
+- Krok 5. Audio: 367 zaliczonych, jedno ostrzeżenie Welcha. Razem 676 testów offline. WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff e1854a81d..codex-b665-s25`, potem odbiór High clear i overcast z maskami opisany w WYNIKI.md.
