@@ -3974,3 +3974,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. PASS offline. Potwierdzono 3 pary prób i 12 modeli, obejrzano planszę D83 oraz 4 archiwalne kadry High clear/overcast przed deltą 2 i po niej. Skopiowano i zweryfikowano 97 plików oraz manifest SHA-256. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff a492454e6..codex-b616-s25`, potem `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b616-s25/WYNIKI.md'` i analiza serii Win64 oraz kontrola High według raportu.
+
+## codex-b618-s25
+
+- Krok 1. Kod, historia, HANDOVER i centralne WYNIKI potwierdzają otwarte B-618. Odczytano ADR 0333 i 0266. Sonda przed zmianą: obie kontrole 14 klatek i 13 czystych przekroczeń. Powtórzony `frame_ms` obniża licznik do 12, a `cpu_other_pct` do 0, przy kodzie 0.
+- Następny krok po wdrożeniu: `pwsh -NoProfile -File artifacts/codex-b618-s25/proba.ps1 po`.
