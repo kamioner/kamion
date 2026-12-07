@@ -4101,3 +4101,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 354/354 (jedno istniejące ostrzeżenie Welcha). Raport i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 wszystkich 112 kopii.
 - Następny krok lidera po publikacji #12: `git diff 9ffa362e4..codex-b640-s25`, integracja oraz kontrola A16 Low i High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-b642-s25 · B-642
+
+- Krok 1. Raport rundy 122, HANDOVER i historia skryptu potwierdzają otwarte B-642. Sonda przed zmianą odtworzyła RGB 180/180/180 z nieba oraz fałszywą medianę partii 130/130/130.
+- Następny krok: zastosować maskę nieba w selektorze asfaltu, po zmianie uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b642-s25/proba.py artifacts/codex-b642-s25/po`.
