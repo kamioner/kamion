@@ -4163,3 +4163,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b654-s25 — sonda bazowa
 - Raport rundy 127 i HANDOVER sprawdzone. Kod pomija sparse. Trzy sondy uruchomione na tej gałęzi: wariant bezpośredni zwrócił 1, sparse i szeroki zwróciły 0.
 - Następny krok po wdrożeniu dekodera: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/rendering/test_thin_shadow_audit.py`.
+
+### codex-b654-s25 — implementacja i regresja
+- Wspólny dekoder nakłada sparse na bazę z bufora albo z zer, przed konwersją i normalizacją. Nieprawidłowy indeks przerywa pomiar z numerem akcesora.
+- Pytest: 133/133, w tym 56 testów audytu i 77 testów GIS. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/rendering/thin_shadow_audit.py --glb artifacts/codex-b654-s25/inputs/sparse/test.glb --out artifacts/codex-b654-s25/after/sparse.json --texel 0.125 --check` (oczekiwany kod 1).

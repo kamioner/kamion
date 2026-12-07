@@ -194,6 +194,87 @@ def shadow_probe(prototypes):
     return layout, binary
 
 
+def add_sparse(layout, binary, accessor_index, indices, values, *, component_type=5121):
+    indices_view = len(layout["bufferViews"])
+    # Nonzero offsets inside the sparse views as well as inside the GLB buffer.
+    prefix = b"\x00" * 4
+    binary += b"\x00" * (-len(binary) % 4)
+    indices_offset = len(binary)
+    binary += prefix + indices
+    binary += b"\x00" * (-len(binary) % 4)
+    values_offset = len(binary)
+    binary += prefix + values
+    layout["bufferViews"].extend([
+        {"byteOffset": indices_offset, "byteLength": len(prefix + indices)},
+        {"byteOffset": values_offset, "byteLength": len(prefix + values)},
+    ])
+    index_size = {5121: 1, 5123: 2, 5125: 4}[component_type]
+    layout["accessors"][accessor_index]["sparse"] = {
+        "count": len(indices) // index_size,
+        "indices": {"bufferView": indices_view, "byteOffset": 4, "componentType": component_type},
+        "values": {"bufferView": indices_view + 1, "byteOffset": 4},
+    }
+    return binary
+
+
+@pytest.mark.parametrize("encoding", ["wide", "packed", "sparse", "sparse-zero", "sparse-indices"])
+def test_shadow_check_measures_sparse_geometry(tmp_path, monkeypatch, capsys, encoding):
+    layout, _ = shadow_probe([("shadow_probe", (4,))])
+    vertices = (0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1)
+    narrow = struct.pack("<18f", *(0.203125 * value for value in vertices))
+    wide = struct.pack("<18f", *(0.5 * value for value in vertices))
+    binary = wide if encoding in ("wide", "sparse") else narrow
+    if encoding in ("sparse", "sparse-zero"):
+        if encoding == "sparse-zero":
+            del layout["accessors"][0]["bufferView"]
+        replacements = b"".join(narrow[i * 12:(i + 1) * 12] for i in (1, 2, 4, 5))
+        binary = add_sparse(layout, binary, 0, struct.pack("<4H", 1, 2, 4, 5), replacements, component_type=5123)
+    if encoding == "sparse-indices":
+        layout["meshes"][0]["primitives"][0]["indices"] = 1
+        layout["accessors"].append({"componentType": 5123, "type": "SCALAR", "count": 6})
+        binary = add_sparse(layout, binary, 1, struct.pack("<5I", 1, 2, 3, 4, 5),
+                            struct.pack("<5H", 1, 2, 3, 4, 5), component_type=5125)
+
+    report = tmp_path / "audit.json"
+    monkeypatch.setattr(thin_shadow_audit, "load_glb", lambda path: (layout, binary))
+    monkeypatch.setattr(sys, "argv", ["audit", "--out", str(report), "--texel", "0.125", "--check"])
+
+    is_wide = encoding == "wide"
+    assert thin_shadow_audit.main() == (0 if is_wide else 1)
+    row, = json.loads(report.read_text(encoding="utf-8"))["prototypes"]
+    extent = 0.500 if is_wide else 0.203
+    assert row["bbox_m"] == [extent, 0.0, extent]
+    assert row["tris"] == 2
+    assert row["resolved"] == (0.946 if is_wide else 0.0)
+    assert f"{0 if is_wide else 1} disagreements" in capsys.readouterr().out
+
+
+def test_sparse_replaces_one_strided_record():
+    layout = position_layout({"byteStride": 16, "byteLength": len(STRIDED)})
+    binary = add_sparse(layout, STRIDED, 0, b"\x01", struct.pack("<3f", 7, 8, 9))
+    np.testing.assert_array_equal(accessor(layout, binary, 0), ((1, 2, 3), (7, 8, 9)))
+
+
+def test_sparse_index_outside_accessor_invalidates_report(tmp_path, monkeypatch, capsys):
+    layout, binary = shadow_probe([("shadow_probe", (4,))])
+    layout["accessors"].insert(0, {})
+    layout["meshes"][0]["primitives"][0]["attributes"]["POSITION"] = 1
+    binary = add_sparse(layout, binary, 1, b"\x06", struct.pack("<3f", 0, 0, 0))
+    report = tmp_path / "audit.json"
+    report.write_text('{"measurement_status": "measured"}', encoding="utf-8")
+    monkeypatch.setattr(thin_shadow_audit, "load_glb", lambda path: (layout, binary))
+    monkeypatch.setattr(sys, "argv", ["audit", "--out", str(report), "--check"])
+
+    with pytest.raises(SystemExit) as exc:
+        thin_shadow_audit.main()
+
+    assert exc.value.code == 2
+    assert "Accessor 1: sparse index 6 is outside [0, 6)" in capsys.readouterr().err
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "no_measurement"
+    assert data["prototypes"] == []
+
+
 @pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
 @pytest.mark.parametrize("modes", [(1,), (4, 1)], ids=["lines", "mixed"])
 def test_unsupported_topology_invalidates_report_before_any_measurement(
