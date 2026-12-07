@@ -122,7 +122,7 @@ def f0_track(x: np.ndarray, sr: int = SR) -> np.ndarray:
     lo, hi = int(sr / 400), int(sr / 75)
     peak = np.max(np.abs(x)) + 1e-9
     out = []
-    for i in range(0, len(x) - n, hop):
+    for i in range(0, len(x) - n + 1, hop):
         f = x[i:i + n] * np.hanning(n)
         if np.sqrt(np.mean(f ** 2)) < 0.05 * peak:
             continue

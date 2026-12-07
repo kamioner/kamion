@@ -12,6 +12,15 @@ from scipy.io import wavfile
 from gps import voice_qa
 
 
+@pytest.mark.parametrize(("sample_count", "frame_count"), [
+    (1763, 0), (1764, 1), (1765, 1), (2205, 2), (2206, 2),
+])
+def test_f0_track_includes_every_complete_frame(sample_count, frame_count):
+    tone = 0.25 * np.sin(2 * np.pi * 220 * np.arange(sample_count) / voice_qa.SR)
+
+    assert len(voice_qa.f0_track(tone)) == frame_count
+
+
 @pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg is required to decode the WAV fixture")
 @pytest.mark.parametrize(("channels", "peaks", "counts"), [
     (("clipped", "clean"), [0.0, -16.48], [12432, 0]),
