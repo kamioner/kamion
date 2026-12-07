@@ -4183,3 +4183,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`, potem testy z `tools/perf` i publikacja WYNIKI.md.
 - Krok 5. Perf: 179 zaliczonych. Audio: 367 zaliczonych, jedno ostrzeżenie Welcha. Opublikowano WYNIKI.md, plansze PNG i logi, a 91 plików dowodowych sprawdzono przez SHA-256. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 'd268fcbac^..codex-b655-s25'`, integracja oraz kontrola High clear i overcast zgodnie z WYNIKI.md.
+
+## codex-b657-s25
+- Krok 1. ADR 0312, HANDOVER i raporty potwierdzają otwarte B-657. Bazowe CLI zapisało po jednym PNG dla pełnej pary i pary z luką 10,02 s.
+- Następny krok: git diff -- tools/telemetry/plot_input_feel.py tests/scripts/test_plot_input_feel.py
