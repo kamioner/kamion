@@ -77,9 +77,10 @@ przed zapisem. Pełny przebieg dla powyższego zestawu daje cztery wiersze pomia
 Wszystkie wybrane kadry odbiorowe muszą mieć ten sam wymiar w pikselach (B-655).
 Po sprawdzeniu zgodności A/B w danej parze skrypt porównuje jej wymiar z pierwszą parą serii.
 Różnica daje kod 2 przed zapisem, z pogodą, kamerą, wymiarami i ścieżkami obu porównywanych PNG.
-W trybie odbioru po każdej stronie porównania każda wymagana kombinacja kamery i pogody musi mieć
-odrębny kadr. Zgodne wymiary i identyczne zdekodowane piksele RGB dla tej samej kamery w różnych
-pogodach (B-617) lub dla różnych kamer (B-644) dają kod 2 i ścieżki obu PNG przed zapisem wyników.
+W trybie odbioru każda wymagana kombinacja kamery i pogody musi mieć odrębne kadry w całej macierzy A/B.
+Zgodne wymiary i identyczne zdekodowane piksele RGB dla tej samej kamery w różnych pogodach (B-617)
+lub dla różnych kamer (B-644) dają kod 2 i ścieżki obu PNG przed zapisem wyników. Kontrola obejmuje
+powtórzenia wewnątrz strony i między stronami `before` i `after` (B-695).
 Komunikat dla różnych kamer wskazuje oba ID oraz odpowiadające im pogody. Identyczny kadr tej samej
 kamery i pogody w `before` i `after` jest dopuszczalny.
 Do pomiaru doraźnego jednej pary umieść po jednym PNG tej samej kamery w odpowiadających sobie
