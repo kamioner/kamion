@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -78,6 +79,12 @@ def main() -> int:
     a = ap.parse_args()
     if not min_gain <= a.current_db <= max_gain:
         ap.error(f"--current-db must be finite and in {gain_range} dB")
+    if not math.isfinite(a.target):
+        ap.error("--target must be finite")
+    if not math.isfinite(a.tol) or a.tol < 0:
+        ap.error("--tol must be finite and non-negative")
+    if not math.isfinite(a.ceiling):
+        ap.error("--ceiling must be finite")
     try:
         segment = pc_capture.parse_segment(a.seg)
     except ValueError as exc:

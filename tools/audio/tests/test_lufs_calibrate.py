@@ -36,8 +36,53 @@ def test_cli_refuses_invalid_current_gain(gain_args, tmp_path, monkeypatch, caps
     assert not out.exists()
 
 
-@pytest.mark.parametrize("gain", [-12, 0, 12])
-def test_cli_accepts_current_gain_at_target(gain, tmp_path, monkeypatch):
+@pytest.mark.parametrize("option", ["--target", "--tol", "--ceiling"])
+@pytest.mark.parametrize("value", ["nan", "inf", "-inf"])
+def test_cli_refuses_nonfinite_thresholds(option, value, tmp_path, monkeypatch, capsys):
+    assert_invalid_threshold(option, value, "finite", tmp_path, monkeypatch, capsys)
+
+
+def test_cli_refuses_negative_tolerance(tmp_path, monkeypatch, capsys):
+    assert_invalid_threshold("--tol", "-1", "non-negative", tmp_path, monkeypatch, capsys)
+
+
+def assert_invalid_threshold(option, value, reason, tmp_path, monkeypatch, capsys):
+    out = tmp_path / "out"
+    monkeypatch.setattr(sys, "argv", [
+        "lufs_calibrate", str(tmp_path / "missing.wav"), "--seg", "cab:0:2", "--current-db", "0",
+        "--out", str(out), f"{option}={value}",
+    ])
+
+    def unexpected_read(*args, **kwargs):
+        pytest.fail("WAV read before threshold validation")
+
+    monkeypatch.setattr(lufs_calibrate.sf, "read", unexpected_read)
+
+    with pytest.raises(SystemExit) as exc:
+        lufs_calibrate.main()
+
+    captured = capsys.readouterr()
+    assert exc.value.code == 2
+    message = captured.err.splitlines()[-1]
+    assert f"{option} must be" in message
+    assert reason in message
+    assert not captured.out
+    assert not out.exists()
+
+    out.mkdir()
+    report = out / "calib_calib.json"
+    original = b'{"previous": true}\n'
+    report.write_bytes(original)
+    with pytest.raises(SystemExit) as exc:
+        lufs_calibrate.main()
+    assert exc.value.code == 2
+    assert report.read_bytes() == original
+
+
+@pytest.mark.parametrize(("gain", "threshold_args"), [
+    (-12, []), (0, []), (12, []), (0, ["--tol=0", "--target=-17.9"]),
+])
+def test_cli_accepts_current_gain_at_target(gain, threshold_args, tmp_path, monkeypatch):
     fs = 48000
     t = np.arange(fs * 2) / fs
     tone = 0.18 * np.sin(2 * np.pi * 997 * t)
@@ -46,6 +91,7 @@ def test_cli_accepts_current_gain_at_target(gain, tmp_path, monkeypatch):
     monkeypatch.setattr(lufs_calibrate, "ffmpeg_ebur128", lambda *args: None)
     monkeypatch.setattr(sys, "argv", [
         "lufs_calibrate", str(wav), "--seg", "cab:0:2", "--out", str(tmp_path), "--current-db", str(gain),
+        *threshold_args,
     ])
 
     assert lufs_calibrate.main() == 0
