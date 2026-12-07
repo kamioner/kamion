@@ -4349,3 +4349,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/telemetry/route_jolt.py tests/scripts/test_route_jolt.py` po zmianie werdyktu i regresji.
 - Krok 3. Regresje przed zmianą: 6 oczekiwanych porażek i 3 zielone kontrole. Wdrożono kod 1 z nazwą CSV i oczekiwanym taktem dla braku ważnych kroków, także dla poprawnego nagłówka bez rekordów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b687-s25/proba.py po`, następnie pytest CLI, GIS, audio i perfgate.
+- Krok 4. Dziewięć prób CLI po zmianie spełnia kryteria. Pięć raportów z ważnymi krokami jest bajtowo identycznych. Zdano 163 testy CLI, 77 budżetów GIS, 215 perfgate i 395 audio. Obejrzano PNG CLI przed/po i archiwum High clear/overcast po sprawdzeniu skrótów źródeł.
+- Następny krok: `Get-Content artifacts/codex-b687-s25/WYNIKI.md` po zapisaniu raportu, następnie weryfikacja kopii centralnej.
