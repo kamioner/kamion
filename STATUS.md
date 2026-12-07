@@ -3979,3 +3979,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Kod, historia, HANDOVER i centralne WYNIKI potwierdzają otwarte B-618. Odczytano ADR 0333 i 0266. Sonda przed zmianą: obie kontrole 14 klatek i 13 czystych przekroczeń. Powtórzony `frame_ms` obniża licznik do 12, a `cpu_other_pct` do 0, przy kodzie 0.
 - Następny krok po wdrożeniu: `pwsh -NoProfile -File artifacts/codex-b618-s25/proba.ps1 po`.
+
+- Krok 2. Kontrola nagłówków, diagnoza JSON i regresje wdrożone. Sonda po zmianie: 10 odmów z kodem 2 i 2 zgodne kontrole z kodem 0. Testy atrybucji: 125 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
