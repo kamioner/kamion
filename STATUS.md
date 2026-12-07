@@ -3999,3 +3999,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wszystkie 101 testów zaliczone (75,44 s), w tym cztery bramki GIS. Obejrzano planszę sond i cztery archiwalne kadry High clear i overcast, zweryfikowano metadane i SHA-256 źródeł.
 - Następny krok: `robocopy artifacts/codex-backlog-r115-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r115-s25 /E /XD .git`, następnie sprawdzić linki i sumy dowodów.
+
+- Krok 4. Opublikowano WYNIKI.md z B-624–B-626 i trzema osobnymi zleceniami, zweryfikowano 65 sum plików i 20 odnośników. Kafle do odświeżenia: 0. Świeży odbiór #12 pozostaje UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r115-s25/WYNIKI.md'`, następnie zlecić trzy pozycje i użyć podanych poleceń odbioru.
