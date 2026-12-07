@@ -3985,3 +3985,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pytest: 120 zaliczonych, w tym 4 wymagane pliki GIS. Sonda przed/po: obie odmowy w obu wariantach CLI, 6 poprawnych par. GLB repozytorium: raport signal_mast zgodny bajtowo, kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b620-s25/plansza.py`, następnie obejrzenie PNG i zapis WYNIKI.md.
+
+- Krok 4. PASS offline. Obejrzano PNG przed/po i archiwalne High clear/overcast. Raport i dowody skopiowane do centralnych artefaktów (99 wpisów manifestu SHA-256). Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 2a87254d0..codex-b620-s25`, potem `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b620-s25/WYNIKI.md'` i kontrola High według raportu.
