@@ -4375,3 +4375,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff 97908b6f6..HEAD --stat` oraz porównanie czterech wyjść CLI z bazą w `artifacts/codex-b692-s25/dowody/r144`.
 - Krok 4. Powtórzono cztery próby rundy 144 przed i po. Zmienił się wyłącznie wzorzec RAM dla dwóch dokładnych przyrostów po 64 MiB w wariancie dziesiętnym. Obejrzano planszę CLI i archiwum High w clear/overcast. Raport i dowody przygotowano do przekazania. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show 7f56d3f6e`, następnie pomiar B-226 i `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/pcperf/boot_memory.py "$out/process.csv" "$out/events.csv"`.
+
+### codex-b695-s25 — B-695, rozpoznanie
+- Raport rundy 145, ADR 0341, HANDOVER i historia skryptu potwierdzają lukę: klucz odcisku RGB obejmuje stronę A/B. Ostatnie poprawki dotyczyły pojedynczej strony oraz wymiarów serii.
+- Następny krok po rozszerzeniu testu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py -k across_ab`.
+
+### codex-b695-s25 — B-695, regresje przed poprawką
+- Dwie sondy CLI w pytest odtworzyły akceptację obcych RGB. Obejmują kierunki before → after i after → before, zmianę pogody oraz zmianę kamery po ponownym zapisie PNG.
+- Następny krok po zmianie walidatora: `git diff -- tools/rendering/windscreen_measure.py docs/adr/0341-szyba-kabiny-odbicie-deski-brud-wycieraczki.md`.
+
+### codex-b695-s25 — B-695, walidacja macierzy A/B
+- Odcisk z wymiarów i zdekodowanego RGB obowiązuje dla jednej kombinacji pogoda/kamera na obu stronach. Diagnostyka wskazuje obie ścieżki. Doprecyzowano ADR 0341.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b695-s25 — B-695, bramki offline
+- Testy pomiaru szyby i wszystkie cztery wymagane pliki GIS: 106 zaliczonych, 0 nieudanych. Obie regresje przechodzą.
+- Następny krok po przygotowaniu sondy archiwalnej: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b695-s25/proba.py`.
+
+### codex-b695-s25 — B-695, odbiór archiwum i raport
+- DrivingLab High clear/overcast: poprawna macierz 0/4/9 z identycznymi plikami, dwie podmiany 0/4/9 → 2/0/0, zerowa delta 0/4/9, para doraźna 0/1/3. Obejrzano obie plansze PNG. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git log --oneline 78911a96f^..codex-b695-s25` i kontrola świeżych kadrów według `artifacts/codex-b695-s25/WYNIKI.md`.

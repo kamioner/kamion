@@ -122,6 +122,7 @@ def test_acceptance_requires_full_matrix(tmp_path, monkeypatch, capsys, omitted)
         assert [row.split()[:2] for row in rows] == [
             [f"High-{light}", cam] for light in lighting for cam in cameras
         ]
+        assert all("pane added p50 0.00 p95 0.00 p99 0.00 max 0.00" in row for row in rows)
         return
 
     with pytest.raises(SystemExit) as error:
@@ -261,6 +262,46 @@ def test_acceptance_rejects_repeated_rgb_across_cameras(
     assert not out.exists()
 
 
+@pytest.mark.parametrize("source_side, source_case, target_camera, reencode, diagnostic", [
+    ("before", "High-clear", "cab-driver", False, "lighting presets"),
+    ("after", "High-overcast", "cab-dash", True, "cameras"),
+])
+def test_acceptance_rejects_repeated_rgb_across_ab(
+    tmp_path, monkeypatch, capsys, source_side, source_case, target_camera, reencode, diagnostic
+):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    lighting = ("clear", "overcast")
+    cameras = ("cab-driver", "cab-dash")
+    for side_index, root in enumerate((before, after)):
+        for light_index, light in enumerate(lighting):
+            for camera_index, camera in enumerate(cameras):
+                gray = 96 + 64 * side_index + 16 * light_index + camera_index
+                write_frame(root, f"High-{light}", camera, (192, 108), gray=gray)
+    source_root, target_root = (before, after) if source_side == "before" else (after, before)
+    source = source_root / source_case / "cab-driver.png"
+    target = target_root / "High-overcast" / f"{target_camera}.png"
+    if reencode:
+        with Image.open(source) as image:
+            image.convert("RGBA").save(target)
+        assert source.read_bytes() != target.read_bytes()
+    else:
+        target.write_bytes(source.read_bytes())
+    monkeypatch.setattr(
+        sys, "argv",
+        ["windscreen_measure", str(before), str(after), str(out),
+         "--tier", "High", "--lighting", *lighting, "--cameras", *cameras],
+    )
+
+    with pytest.raises(SystemExit) as error:
+        windscreen_measure.main()
+
+    assert error.value.code == 2
+    stderr = capsys.readouterr().err
+    assert f"duplicate RGB frame across {diagnostic}" in stderr
+    assert str(source) in stderr and str(target) in stderr
+    assert not out.exists()
+
+
 @pytest.mark.parametrize("acceptance", [[], ["--tier", "High", "--lighting", "clear", "--cameras", "cab-dash"]])
 def test_single_pair(tmp_path, monkeypatch, acceptance):
     before, after, out = (tmp_path / name for name in ("before", "after", "out"))
@@ -276,6 +317,9 @@ def test_single_pair(tmp_path, monkeypatch, acceptance):
     assert {file.name for file in out.iterdir()} == {
         "measure.txt", "pair_High-clear_cab-dash.jpg", "diff_High-clear_cab-dash.jpg"
     }
+    assert "pane added p50 0.00 p95 0.00 p99 0.00 max 0.00" in (
+        out / "measure.txt"
+    ).read_text(encoding="utf-8")
 
 
 def test_partial_acceptance_options_are_rejected(tmp_path, monkeypatch, capsys):
