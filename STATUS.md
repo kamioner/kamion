@@ -4090,3 +4090,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Przeszło 49 testów audytu, 77 GIS, 154 perf i 354 audio. Sonda GLB daje po zmianie 0 / 1 / 1. Obejrzano planszę sondy i zweryfikowane archiwum High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-b639-s25/po/street_props.log -Tail 1` po zakończeniu pełnego audytu, następnie weryfikacja SHA-256 i publikacja dowodów lokalnie.
+
+- Krok 5. Pełny audyt przed i po dał 173 prototypy, 52 cienkie i 2 te same istniejące niezgodności (kod 1). JSON i wyjście CLI są identyczne według SHA-256. Zweryfikowano 42 kopie dowodów w centralnych artefaktach. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff e2bb58a83..codex-b639-s25`, integracja oraz kontrola High clear/overcast i Low clear według centralnego `artifacts/codex-b639-s25/WYNIKI.md`. Świeże kadry #12 UNVERIFIED.
