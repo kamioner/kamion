@@ -3953,3 +3953,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r112-s25/proba.py artifacts/codex-backlog-r112-s25/proby`.
 - Krok 2. CLI odtworzyło obie luki. D83 przyjmuje dwa hosty, nadal dopasowuje cztery punkty i zwraca 0. Pomiar szyby przyjmuje kopię bajtową i ponownie zapisane identyczne piksele pod nazwą overcast, zwraca 0 i publikuje cztery wiersze.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Zaliczone 77 testów GIS i 89 testów narzędzi. Obejrzano planszę szyby oraz cztery archiwalne kadry bokiny-cab-east (High clear i overcast, przed deltą 2 i po niej). SHA czterech źródeł i czterech podglądów zgodne.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r112-s25/WYNIKI.md` i porównanie kopii centralnej ze źródłem.
