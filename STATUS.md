@@ -4351,3 +4351,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Potem regresje narzędzi i oględziny PNG.
 - Krok 4. Zestawy offline przeszły: 77 GIS, 178 CLI, 215 perf. Pierwsze wywołanie perf wymagało dodania katalogu tools/perf do PYTHONPATH. Obejrzano planszę sondy i archiwalne PNG High clear/overcast po sprawdzeniu SHA-256 źródeł.
 - Następny krok: `git diff --check 53451f914` oraz zapis WYNIKI.md, kopia centralna i porównanie skrótów.
+- Krok 5. WYNIKI.md zawiera B-689–B-691 na osobnych plikach, listę zleceń, dowody i instrukcję odbioru. Skopiowano raport z dowodami i potwierdzono sumy SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r143-s25/WYNIKI.md'`; zlecić trzy poprawki osobno.
