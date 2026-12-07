@@ -3996,3 +3996,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Walidacja t działa przed wyznaczeniem okna; oba raporty wskazują pierwszą wadę i źródłowy CSV. Dla braku kolumny wskazują nagłówek.
 - Sonda po zmianie: 7/7 wadliwych osi bez zaliczenia, każda z kodem CLI 0; trzy poprawne osie zachowują werdykt i pokrycie. Dodano regresje CLI.
 - Następny krok: `Get-Content artifacts/codex-b621-s25/pytest.log,artifacts/codex-b621-s25/audio.log,artifacts/codex-b621-s25/perf.log`, porównać i obejrzeć PNG.
+- Odbiór offline zakończony: 194 telemetria/GIS, 343 audio (1 ostrzeżenie Welch), 137 tools/perf. Obejrzano PNG sondy i cztery ujęcia archiwalne High clear/overcast.
+- WYNIKI.md i dowody skopiowane do centralnych artifacts/codex-b621-s25. Świeży pomiar #12 UNVERIFIED, 0 kafli do odświeżenia.
+- Następny krok lidera po publikacji #12: `git diff 3faa34124..codex-b621-s25 -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py` i kontrola postoju według WYNIKI.md.
