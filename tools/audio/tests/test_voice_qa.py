@@ -90,6 +90,57 @@ def test_analysis_without_spectrogram_keeps_report_shape(tmp_path, monkeypatch, 
     assert json.loads(capsys.readouterr().out) == {"file": "take.wav"}
 
 
+@pytest.mark.parametrize(("metadata", "expected_rate", "invalid_value"), [
+    ({"a.wav": 24}, 40.0, None),
+    ({}, None, None),
+    ({"a.wav": -24}, None, "-24"),
+    ({"a.wav": True}, None, "true"),
+    ({"a.wav": "24"}, None, '"24"'),
+    ({"a.wav": 2.5}, None, "2.5"),
+    ({"a.wav": 0}, None, "0"),
+    ({"a.wav": None}, None, "null"),
+    ({"a.wav": 24.0}, None, "24.0"),
+])
+def test_character_counts_only_affect_the_rate(tmp_path, monkeypatch, capsys, metadata, expected_rate, invalid_value):
+    source = tmp_path / "takes"
+    source.mkdir()
+    files = [source / name for name in ("a.wav", "b.wav")]
+    for path in files:
+        path.touch()
+    tone = 0.25 * np.sin(2 * np.pi * 220 * np.arange(26460) / voice_qa.SR)
+    monkeypatch.setattr(voice_qa, "decode", lambda path: tone)
+    monkeypatch.setattr(voice_qa, "source_channel_metrics", lambda path: [])
+
+    chars = tmp_path / "chars.json"
+    chars.write_text(json.dumps({**metadata, "b.wav": 24}), encoding="utf-8")
+    report = tmp_path / "report.json"
+    plots = tmp_path / "plots"
+    rendered = []
+    monkeypatch.setattr(voice_qa, "spectrogram_png", lambda path, output: rendered.append((path, output)))
+    monkeypatch.setattr(sys, "argv", [
+        "voice_qa.py", str(source), "--chars-json", str(chars), "--png", str(plots), "--out-json", str(report),
+    ])
+
+    assert voice_qa.main() == int(invalid_value is not None)
+
+    output = capsys.readouterr()
+    expected_error = (
+        f"{chars}: a.wav: expected a positive JSON integer, got {invalid_value}\n"
+        if invalid_value is not None else ""
+    )
+    assert output.err == expected_error
+    expected_rows = []
+    for path, rate in zip(files, (expected_rate, 40.0)):
+        row = voice_qa.analyse(path)
+        row["spectrogram_png"] = str(plots / f"{path.name}.png")
+        if rate is not None:
+            row["chars_per_s"] = rate
+        expected_rows.append(row)
+    assert [json.loads(line) for line in output.out.splitlines()] == expected_rows
+    assert json.loads(report.read_text(encoding="utf-8")) == expected_rows
+    assert rendered == [(path, plots / f"{path.name}.png") for path in files]
+
+
 @pytest.mark.parametrize(("stderr", "reason"), [
     (b"Invalid data found when processing input\r\n", "Invalid data found when processing input"),
     (b"", "exit code 1"),

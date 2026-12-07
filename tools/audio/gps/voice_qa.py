@@ -9,6 +9,8 @@ With --png, each row includes the absolute spectrogram_png path to <input filena
 Undecodable files and files without measurable signal, a full RMS frame, or a block above the
 absolute loudness gate are reported on stderr and omitted. The audit continues with the remaining
 files and exits with status 1 if any file was omitted.
+Invalid character counts are reported on stderr and also cause status 1.
+The affected clip is still reported without chars_per_s.
 """
 from __future__ import annotations
 
@@ -203,7 +205,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("path")
     ap.add_argument("--png", help="write <input filename>.png and report its path as spectrogram_png")
-    ap.add_argument("--chars-json", help="json {file name: char count} for chars/s")
+    ap.add_argument("--chars-json", help="JSON {file name: positive integer char count} for optional chars/s")
     ap.add_argument("--out-json")
     a = ap.parse_args()
     p = Path(a.path)
@@ -213,8 +215,14 @@ def main() -> int:
     rows = []
     exit_code = 0
     for f in files:
+        char_count = chars.get(f.name)
+        if f.name in chars and (type(char_count) is not int or char_count <= 0):
+            value = json.dumps(char_count, ensure_ascii=False)
+            print(f"{a.chars_json}: {f.name}: expected a positive JSON integer, got {value}", file=sys.stderr)
+            char_count = None
+            exit_code = 1
         try:
-            r = analyse(f, chars.get(f.name))
+            r = analyse(f, char_count)
             if png_dir is not None:
                 output = png_dir / f"{f.name}.png"
                 spectrogram_png(f, output)
