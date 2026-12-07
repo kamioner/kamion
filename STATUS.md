@@ -4067,3 +4067,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sondy CLI odtworzyły `DO ODRZUCENIA → VALID` po jednej końcowej próbce 30 FPS oraz audyt `0` przy 928/1326 pikselach i wyniku poniżej 0,70. Przeliczono cztery archiwalne źródła High i metadane.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/rendering/test_thin_shadow_audit.py tools/perf/tests`.
+
+- Krok 3. Zaliczono 77 GIS, 154 perfgate i 43 testy audytu cieni. Obejrzano planszę sond i archiwum High w obu pogodach. Deduplikacja objęła 1022 raporty, w tym 110/110 rund 10–119.
+- Następny krok: `Get-Content artifacts/codex-backlog-r120-s25/audyt-street-props.log -Tail 4`, następnie publikacja raportu i weryfikacja skrótów kopii centralnej.
