@@ -11,6 +11,7 @@ Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
 with columns t_s,working_set_mb[,private_mb] (PowerShell sampler in ADR 0273). Works for a Windows player log and for a
 logcat dump (Android). --full-gate checks ADR 0273 §7 and requires --frames, --memory and --memory-limit-mb.
+Frame timestamps (t_s) must be finite, non-negative and non-decreasing in --full-gate.
 It fails if any frame_ms or working_set_mb samples were rejected or if the frame counter is missing
 or discontinuous.
 Each --expect-ready-scene requires a [STREAM] ready with vehicle_m > 0 in the selected session.
@@ -172,13 +173,20 @@ def parse_frames(path: Path, threshold_ms: float, *, check_continuity: bool = Fa
     ms: list[float] = []
     rejected = 0
     continuity_error = None
+    time_error = None
     first_frame = previous_frame = None
+    previous_time = None
     with read_metric_rows(path, "frame_ms") as (headers, records):
         if check_continuity:
-            if [header.strip() for header in headers].count("frame") > 1:
+            stripped_headers = [header.strip() for header in headers]
+            if stripped_headers.count("frame") > 1:
                 continuity_error = "missing frame continuity evidence: duplicate 'frame' columns"
             elif "frame" not in headers:
                 continuity_error = "missing frame continuity evidence: missing 'frame' column"
+            if stripped_headers.count("t_s") > 1:
+                time_error = "duplicate 't_s' columns"
+            elif "t_s" not in headers:
+                time_error = "missing 't_s' column"
         for line, row in records:
             if check_continuity and continuity_error is None:
                 current_frame = frame_number(row["frame"])
@@ -196,6 +204,19 @@ def parse_frames(path: Path, threshold_ms: float, *, check_continuity: bool = Fa
                     continuity_error = (f"line {line}: {reason} (previous {previous_frame}, "
                                         f"expected {previous_frame + 1}, got {current_frame})")
                 previous_frame = current_frame
+            if check_continuity and time_error is None:
+                raw_time = row["t_s"]
+                try:
+                    current_time = Decimal(raw_time)
+                except InvalidOperation:
+                    current_time = None
+                if current_time is None or not current_time.is_finite() or current_time < 0:
+                    time_error = f"line {line}: expected a finite, non-negative t_s, got {raw_time!r}"
+                # F4 export can round adjacent timestamps to the same value.
+                elif previous_time is not None and current_time < previous_time:
+                    time_error = (f"line {line}: t_s went backwards "
+                                  f"(previous {previous_time} s, got {current_time} s)")
+                previous_time = current_time
             try:
                 value = float(row["frame_ms"])
             except (KeyError, TypeError, ValueError):
@@ -215,6 +236,8 @@ def parse_frames(path: Path, threshold_ms: float, *, check_continuity: bool = Fa
     elif check_continuity:
         stats["first_frame"] = first_frame
         stats["last_frame"] = previous_frame
+    if time_error is not None:
+        stats["time_error"] = time_error
     return stats
 
 
@@ -463,6 +486,8 @@ def main(argv: list[str] | None = None) -> int:
             frames = parse_frames(a.frames, a.threshold_ms, check_continuity=a.full_gate)
             if continuity_error := frames.pop("continuity_error", None):
                 input_failures.append(f"--frames {a.frames}: {continuity_error}")
+            if time_error := frames.pop("time_error", None):
+                input_failures.append(f"--frames {a.frames}: {time_error}")
         except (OSError, UnicodeError, csv.Error) as exc:
             input_failures.append(f"cannot read --frames {a.frames}: {exc}")
     elif a.full_gate:
