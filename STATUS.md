@@ -4122,3 +4122,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b644-s25 — B-644, odbiór offline
 - Po zmianie kontrola zachowuje kod 0, 4 wiersze i 9 plików o tych samych SHA-256. Kopia i ponowny zapis wracają z kodem 2, wskazują obie kamery i ścieżki, tworzą 0 produktów. Pytest 102/102, w tym cztery zestawy budżetowe. Obejrzano PNG High clear i overcast.
 - Unity i kafle: 0 uruchomień, 0 do odświeżenia. Raport: `artifacts/codex-b644-s25/WYNIKI.md`. Następny krok lidera po publikacji #12: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b644-odbior` po sprawdzeniu PHONE_RUN.
+
+### codex-b646-s25 — B-646, odtworzenie offline
+- HANDOVER, raporty i kod potwierdzają brak kontroli brzegów. Sonda rundy 124 odtworzona z niezależnym ostatnim numerem klatki 720. Oba ucięcia 13 → 10 próbek zmieniają 6500 → 5000 MB i kod 1 → 0. Luka w środku daje kod 1.
+- Następny krok po wdrożeniu kontroli: `pwsh -NoProfile -File artifacts/codex-b646-s25/proba.ps1 -Etap po`.
+
+### codex-b646-s25 — B-646, wdrożenie i regresje
+- Pełna bramka ocenia osobno oba brzegi i odstępy wewnętrzne. 231 testów raportu i czterech zestawów budżetowych zaliczonych. Sondy CLI obu ucięć zwracają 1 po podaniu granic i zachowują 0 w trybie archiwalnym.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`; następnie perf z katalogu `tools/perf` i plansza wyników offline.
+
+### codex-b646-s25 — B-646, dowody i przekazanie
+- Odbiór offline PASS. Raport i cztery zestawy GIS 231/231, audio 363/363 (jedno ostrzeżenie Welcha), perf 179/179. Obejrzano PNG sondy przed/po i archiwum High clear/overcast. Unity 0 uruchomień, kafle do odświeżenia 0.
+- Raport `artifacts/codex-b646-s25/WYNIKI.md`. Następny krok lidera po publikacji #12: `git diff d9074a410..codex-b646-s25`, integracja oraz przejazd i kontrola VQA według raportu.

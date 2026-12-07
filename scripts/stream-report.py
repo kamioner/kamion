@@ -5,7 +5,7 @@
         [--session N] [--threshold-ms 33.3] [--max-spikes 12] [--memory-limit-mb 6144] \
         [--required-scene <tile scene>] \
         [--gate | --full-gate [--expect-ready-scene <tile scene> ...] [--expect-last-frame N]
-         [--max-memory-gap-s SECONDS]]
+         [--max-memory-gap-s SECONDS] [--expect-memory-start-s SECONDS] [--expect-memory-end-s SECONDS]]
 
 Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS] ..." (a future region-pack source, ADR 0273 §10 - none in the base game),
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
@@ -18,6 +18,8 @@ Use --expect-last-frame N with --full-gate to compare the last CSV frame number 
 metadata for the same run. Without an expected frame number, the end of the trace is UNVERIFIED.
 Use --max-memory-gap-s with --full-gate to check successive memory timestamps against the sampler's limit.
 Without a declared limit, memory coverage is UNVERIFIED.
+Use --expect-memory-start-s and/or --expect-memory-end-s with that limit to check the edges
+against independent times in the memory sampler's clock. An undeclared edge is UNVERIFIED.
 --gate checks the log and any supplied telemetry. Either gate exits 1 if a check fails.
 Scenes unloaded for missing WorldRegionRoot fail either gate, subject to --required-scene.
 Without either gate, the report is diagnostic and exits 0 after checking the inputs.
@@ -242,12 +244,43 @@ def display_seconds(value: Decimal) -> str:
     return numeric if Decimal(numeric) == value else str(value)
 
 
+def elapsed_seconds(start: Decimal, end: Decimal) -> Decimal:
+    # Keep every decimal place, including digits beyond the default context precision.
+    exponent = min(start.as_tuple().exponent, end.as_tuple().exponent)
+    with localcontext() as context:
+        context.prec = end.adjusted() - exponent + 1
+        return end - start
+
+
+def memory_edge(edge: str, expected: Decimal | None, actual: Decimal | None,
+                limit: Decimal | None) -> dict:
+    result = {
+        "status": "UNVERIFIED",
+        "expected_s": None if expected is None else display_seconds(expected),
+        "actual_s": None if actual is None else display_seconds(actual),
+        "gap_s": None,
+    }
+    if expected is None or limit is None:
+        return result
+    if actual is None:
+        result.update(status="FAIL", error="no valid timestamp for this edge")
+        return result
+
+    start, end = (expected, actual) if edge == "start" else (actual, expected)
+    gap = elapsed_seconds(start, end) if end > start else Decimal(0)
+    result.update(status="VERIFIED", gap_s=display_seconds(gap))
+    if gap > limit:
+        result.update(status="FAIL", error=f"gap {display_seconds(gap)} s > {display_seconds(limit)} s")
+    return result
+
+
 def parse_memory(path: Path, *, max_gap_s: Decimal | None = None) -> dict:
     ws: list[float] = []
     priv: list[float] = []
     rejected_ws = 0
     rejected_priv = 0
     time_error = None
+    first_time = None
     previous_time = None
     largest_gap = None
     with read_metric_rows(path, "working_set_mb", "private_mb") as (headers, records):
@@ -268,13 +301,11 @@ def parse_memory(path: Path, *, max_gap_s: Decimal | None = None) -> dict:
                                       f"(previous {display_seconds(previous_time)} s, "
                                       f"got {display_seconds(current_time)} s)")
                     else:
-                        # Allow every place in both CSV values, including digits beyond the decimal context's default.
-                        exponent = min(current_time.as_tuple().exponent, previous_time.as_tuple().exponent)
-                        with localcontext() as context:
-                            context.prec = current_time.adjusted() - exponent + 1
-                            gap = current_time - previous_time
+                        gap = elapsed_seconds(previous_time, current_time)
                         if largest_gap is None or gap > largest_gap[0]:
                             largest_gap = (gap, previous_time, current_time)
+                else:
+                    first_time = current_time
                 previous_time = current_time
             working_set = memory_sample(row.get("working_set_mb"))
             if working_set is None:
@@ -311,6 +342,8 @@ def parse_memory(path: Path, *, max_gap_s: Decimal | None = None) -> dict:
             else:
                 coverage["status"] = "VERIFIED"
         stats["coverage"] = coverage
+        if time_error is None:
+            stats["time_bounds"] = (first_time, previous_time)
     return stats
 
 
@@ -377,7 +410,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--expect-last-frame", type=int, metavar="N",
                     help="Last frame number from independent metadata for the selected run (requires --full-gate).")
     ap.add_argument("--max-memory-gap-s", metavar="SECONDS",
-                    help="Maximum allowed gap between successive memory t_s samples (requires --full-gate).")
+                    help="Maximum allowed gap within the memory trace and at declared edges (requires --full-gate).")
+    ap.add_argument("--expect-memory-start-s", metavar="SECONDS",
+                    help="Independent start time in the memory sampler's clock (requires --max-memory-gap-s).")
+    ap.add_argument("--expect-memory-end-s", metavar="SECONDS",
+                    help="Independent end time in the memory sampler's clock (requires --max-memory-gap-s).")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     if a.expect_ready_scene and not a.full_gate:
@@ -391,6 +428,18 @@ def main(argv: list[str] | None = None) -> int:
         max_memory_gap_s = decimal_seconds(a.max_memory_gap_s)
         if max_memory_gap_s is None or max_memory_gap_s <= 0:
             ap.error("--max-memory-gap-s must be finite and positive")
+    expected_memory = {}
+    for edge, raw in (("start", a.expect_memory_start_s), ("end", a.expect_memory_end_s)):
+        if raw is not None:
+            option = f"--expect-memory-{edge}-s"
+            if max_memory_gap_s is None:
+                ap.error(f"{option} requires --full-gate and --max-memory-gap-s")
+            value = decimal_seconds(raw)
+            if value is None:
+                ap.error(f"{option} must be finite and non-negative in numeric report range")
+            expected_memory[edge] = value
+    if len(expected_memory) == 2 and expected_memory["start"] >= expected_memory["end"]:
+        ap.error("--expect-memory-start-s must be less than --expect-memory-end-s")
     if not math.isfinite(a.threshold_ms):
         ap.error('--threshold-ms must be finite')
     if a.memory_limit_mb is not None and not math.isfinite(a.memory_limit_mb):
@@ -421,7 +470,7 @@ def main(argv: list[str] | None = None) -> int:
     elif a.full_gate or a.memory_limit_mb is not None:
         option = "--full-gate" if a.full_gate else "--memory-limit-mb"
         input_failures.append(f"{option} requires --memory with working_set_mb samples")
-    frame_end = memory_coverage = None
+    frame_end = memory_coverage = memory_edges = None
     if a.full_gate:
         actual = frames.pop("last_frame", None) if frames is not None else None
         expected = a.expect_last_frame
@@ -445,6 +494,13 @@ def main(argv: list[str] | None = None) -> int:
                 memory_coverage = mem.pop("coverage")
                 if error := memory_coverage.get("error"):
                     input_failures.append(f"--memory {a.memory}: memory coverage: {error}")
+        first, last = mem.pop("time_bounds", (None, None)) if mem is not None else (None, None)
+        memory_edges = {}
+        for edge, observed in (("start", first), ("end", last)):
+            result = memory_edge(edge, expected_memory.get(edge), observed, max_memory_gap_s)
+            memory_edges[edge] = result
+            if error := result.get("error"):
+                input_failures.append(f"--memory {a.memory}: memory {edge} edge: {error}")
     fails = input_failures + gate(log, frames, mem, a.max_spikes, a.memory_limit_mb,
                                    frozenset(a.required_scene or ()), memory_path=a.memory)
     if a.expect_ready_scene:
@@ -461,6 +517,7 @@ def main(argv: list[str] | None = None) -> int:
             report["frame_end"] = frame_end
         if memory_coverage is not None:
             report["memory_coverage"] = memory_coverage
+            report["memory_edges"] = memory_edges
         print(json.dumps(report, indent=1))
     else:
         if selected := log["session"]:
@@ -505,6 +562,11 @@ def main(argv: list[str] | None = None) -> int:
                 largest = "unavailable" if gap is None else f"{gap} s"
                 coverage_text += f" (max gap {largest}, limit {limit} s)"
             print(coverage_text)
+            for edge, result in memory_edges.items():
+                expected_time = "not supplied" if result["expected_s"] is None else f"{result['expected_s']} s"
+                actual_time = "unavailable" if result["actual_s"] is None else f"{result['actual_s']} s"
+                gap = "" if result["gap_s"] is None else f", gap {result['gap_s']} s"
+                print(f"memory {edge} edge {result['status']} (expected {expected_time}, actual {actual_time}{gap})")
         label = {"full_gate": "FULL GATE", "gate": "PARTIAL GATE", "diagnostic": "DIAGNOSTIC"}[mode]
         print(f"{label}  " + ("PASS" if not fails else "FAIL: " + "; ".join(fails)))
     return 1 if ((a.gate or a.full_gate) and fails) else 0

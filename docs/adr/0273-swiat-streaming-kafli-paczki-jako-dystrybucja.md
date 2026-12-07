@@ -94,8 +94,14 @@ spinane przez punkty wejścia).
    i wskazuje oba czasy na krańcach przerwy. W JSON `memory_coverage` oraz w raporcie tekstowym podawany jest maksymalny
    zmierzony odstęp. Szczyt working set pozostaje dostępny do diagnostyki. Bez limitu pokrycie ma stan `UNVERIFIED`.
    B-610 porównuje odstępy na podstawie dziesiętnych zapisów `t_s` i limitu. Odstęp równy limitowi spełnia warunek.
-   Kontrola odstępów dotyczy wnętrza dostarczonego śladu. Przy odbiorze trzeba powiązać `mem.csv` z przejazdem i sprawdzić
-   jego początek oraz koniec względem czasu pracy procesu. Dla syntetycznej sondy odbioru B-546 użyto 2 s (`WORKING_VALUE`).
+   B-646 dodaje opcjonalne `--expect-memory-start-s` oraz `--expect-memory-end-s`. Każdy czas pochodzi z niezależnych
+   metadanych tego samego przejazdu, w zegarze samplera pamięci. Podany brzeg wymaga `--max-memory-gap-s`.
+   Pełna bramka stosuje ten sam limit (włącznie) od oczekiwanego początku do pierwszej próbki i od ostatniej próbki do
+   oczekiwanego końca. Próbki sięgające poza dany brzeg oznaczają odstęp 0. Podane razem granice muszą wyznaczać rosnące okno.
+   Tekst oraz JSON `memory_edges` pokazują status każdego brzegu, oczekiwany czas, odczytany czas i brakujący odstęp.
+   Czasy w `memory_edges` są zapisami dziesiętnymi w sekundach, a `memory_coverage` nadal rozlicza odstępy wewnętrzne.
+   Przekroczony limit na zadanym brzegu daje kod 1. Brzeg bez niezależnej granicy ma status `UNVERIFIED` i nie zmienia
+   wyniku bramki. Dla syntetycznej sondy odbioru B-546 użyto 2 s (`WORKING_VALUE`).
    W pełnej bramce lider może wskazać sceny ładowane na trasie, powtarzając `--expect-ready-scene World_<id>_High_Tile`
    (B-479). Każda wskazana scena wymaga wpisu `[STREAM] ready` z odległością pojazdu większą od 0 m w wybranej sesji.
    Braki są wypisywane z nazwami scen w raporcie tekstowym i tablicy JSON `gate_failures`. Filtr zamknięć szwów i odrzuceń
