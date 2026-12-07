@@ -3974,3 +3974,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. PASS offline. Potwierdzono 3 pary prób i 12 modeli, obejrzano planszę D83 oraz 4 archiwalne kadry High clear/overcast przed deltą 2 i po niej. Skopiowano i zweryfikowano 97 plików oraz manifest SHA-256. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff a492454e6..codex-b616-s25`, potem `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b616-s25/WYNIKI.md'` i analiza serii Win64 oraz kontrola High według raportu.
+
+## codex-b619-s25 · B-619
+- Krok 1. Sprawdzono HANDOVER, raport rundy 113, raporty poprzednich poprawek i historię pliku. B-619 odtworzono na bazie 2a87254d0. Pusty pitch: ranking 0/4, pusta kompresja: koła 0/1, oba z tracebackiem. NaN w obu polach daje kod 0.
+- Następny krok po wdrożeniu formatowania kontekstu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_route_jolt.py`
