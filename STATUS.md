@@ -4312,3 +4312,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b679-s25/proba.py po`, następnie testy sterowania, GIS, perf i audio.
 - Krok 4. Próba po zmianie potwierdziła 4 × kod 2 i 0 PNG w każdej niepoprawnej partii. Kontrola keylc80 zachowała 1500 próbek, 1,770° i identyczny SHA-256 PNG. Testy: sterowanie 41, budżety GIS 77, perf 200, audio 388 (jedno ostrzeżenie istniejącego testu Welcha).
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b679-s25/plansze.py`, obejrzeć PNG i zapisać raport.
+- Krok 5. Obejrzano PNG wykresów i archiwalne kadry High clear/overcast. WYNIKI.md z dowodami i propozycjami wpisów skopiowano do artefaktów centralnych i zweryfikowano SHA-256. Świeże kadry pozostają do odbioru. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show 4e4e5cd69`, następnie planowa kontrola Unity według WYNIKI.md.
