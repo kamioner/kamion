@@ -217,6 +217,79 @@ def add_sparse(layout, binary, accessor_index, indices, values, *, component_typ
     return binary
 
 
+def indexed_shadow_probe(component_type, encoding, last_index, **metadata):
+    layout, binary = shadow_probe([("earlier_plate", (4,)), ("indexed_plate", (4, 4))])
+    layout["bufferViews"].append({"byteOffset": len(binary), "byteLength": 48})
+    layout["accessors"].append({**layout["accessors"][0], "bufferView": 1, "count": 4})
+    binary += binary[:36] + binary[-12:]
+    indices = struct.pack(f"<6{encoding}", 0, 1, 2, 0, 2, last_index)
+    layout["bufferViews"].append({"byteOffset": len(binary), "byteLength": len(indices)})
+    layout["accessors"].append({
+        "bufferView": 2, "componentType": component_type, "type": "SCALAR", "count": 6, **metadata,
+    })
+    layout["meshes"][1]["primitives"][1] = {"attributes": {"POSITION": 1}, "indices": 2}
+    return layout, binary + indices
+
+
+@pytest.mark.parametrize("component_type, encoding", [(5121, "B"), (5123, "H"), (5125, "I")])
+def test_triangle_indices_match_nonindexed_geometry(component_type, encoding):
+    layout, binary = indexed_shadow_probe(component_type, encoding, 3)
+    unindexed, indexed = layout["meshes"][1]["primitives"]
+    expected = thin_shadow_audit.triangle_positions(layout, binary, [unindexed])
+
+    np.testing.assert_array_equal(thin_shadow_audit.triangle_positions(layout, binary, [indexed]), expected)
+
+
+@pytest.mark.parametrize(
+    "component_type, encoding, last_index, metadata, sparse_value, reason",
+    [
+        (5122, "h", -1, {}, None, "componentType=5122"),
+        (5122, "h", 3, {}, None, "componentType=5122"),
+        (5123, "H", 3, {"normalized": True}, None, "normalized=True"),
+        (5123, "H", 3, {"type": "VEC2", "count": 3}, None, "type='VEC2'"),
+        (5123, "H", 4, {}, None, "vertex index 4 is outside [0, 4)"),
+        (5125, "I", 3, {}, 4, "vertex index 4 is outside [0, 4)"),
+        (5123, "H", 3, {"count": 5}, None, "got 5"),
+    ],
+    ids=["signed-negative", "signed-positive", "normalized", "vector", "outside", "sparse-outside", "count"],
+)
+def test_invalid_triangle_indices_discard_batch_before_measuring(
+    tmp_path, monkeypatch, capsys, component_type, encoding, last_index, metadata, sparse_value, reason,
+):
+    source = tmp_path / "props.glb"
+    report = tmp_path / "audit.json"
+    report.write_text('{"measurement_status": "measured", "prototypes": [{"name": "stale"}]}', encoding="utf-8")
+    layout, binary = indexed_shadow_probe(component_type, encoding, last_index, **metadata)
+    if sparse_value is not None:
+        binary = add_sparse(layout, binary, 2, b"\x05", struct.pack(f"<{encoding}", sparse_value))
+    monkeypatch.setattr(thin_shadow_audit, "load_glb", lambda path: (layout, binary))
+    monkeypatch.setattr(thin_shadow_audit, "measure", lambda *_: pytest.fail("unexpected rasterization"))
+    monkeypatch.setattr(sys, "argv", ["audit", "--glb", str(source), "--out", str(report), "--check"])
+
+    with pytest.raises(SystemExit) as exc:
+        thin_shadow_audit.main()
+
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert str(source) in output.err
+    assert f"prototype 'indexed_plate', primitive 1:" in output.err
+    assert reason in output.err
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "no_measurement"
+    assert data["empty_reason"] == "invalid_geometry"
+    assert data["prototypes"] == []
+
+
+def test_sparse_replacement_is_applied_before_checking_vertex_index_range():
+    layout, binary = indexed_shadow_probe(5123, "H", 4)
+    binary = add_sparse(layout, binary, 2, b"\x05", struct.pack("<H", 3))
+
+    indices = thin_shadow_audit.triangle_indices(layout, binary, 2, 4)
+
+    np.testing.assert_array_equal(indices, [0, 1, 2, 0, 2, 3])
+
+
 @pytest.mark.parametrize("encoding", ["wide", "packed", "sparse", "sparse-zero", "sparse-indices"])
 def test_shadow_check_measures_sparse_geometry(tmp_path, monkeypatch, capsys, encoding):
     layout, _ = shadow_probe([("shadow_probe", (4,))])
