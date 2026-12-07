@@ -4118,3 +4118,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b644-s25 — B-644, zmiana walidacji
 - Odbiór porównuje wymiary i odcisk RGB wszystkich wymaganych kombinacji osobno w before i after. Zaktualizowano ADR 0341 i dodano 5 prób regresji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b644-s25 — B-644, odbiór offline
+- Po zmianie kontrola zachowuje kod 0, 4 wiersze i 9 plików o tych samych SHA-256. Kopia i ponowny zapis wracają z kodem 2, wskazują obie kamery i ścieżki, tworzą 0 produktów. Pytest 102/102, w tym cztery zestawy budżetowe. Obejrzano PNG High clear i overcast.
+- Unity i kafle: 0 uruchomień, 0 do odświeżenia. Raport: `artifacts/codex-b644-s25/WYNIKI.md`. Następny krok lidera po publikacji #12: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b644-odbior` po sprawdzeniu PHONE_RUN.
