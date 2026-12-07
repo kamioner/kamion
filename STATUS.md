@@ -4092,3 +4092,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed zmianą odtworzyła ciche odrzucenie skoku w pełnym raporcie i skrócie (5 → 4 klatki, 3 → 2 skoki, p99 54,80 → 49,85 ms). Inf daje kod 0, tekst i fizycznie brakujące pole kończą się tracebackiem. Poprawiono przekazywanie --summary w sondzie i powtórzono bazę.
 - Następny krok po wdrożeniu (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/test_p99_spikes.py`.
+
+- Krok 3. Dodano walidację t_s przed wyznaczeniem okna, diagnostykę CSV i testy obu trybów CLI. ADR 0177 opisuje zachowanie partii.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b640-s25/proba.ps1 po`, następnie pełne perf, cztery bramki GIS i audio przez test-audio.ps1.
