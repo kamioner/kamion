@@ -3996,3 +3996,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Obsługa odczytu i dekodowania on/off/solid wdrożona. Po zmianie 12/12 prób zachowuje wynik b-good i kod 1, bez tracebacku. Dwie pełne kontrole zachowują oba wyniki i kod 0. Regresje przewodów: 41 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` (w slocie heavy).
+
+- Krok 3. PASS offline: cztery bramki budżetowe GIS dały 77 zaliczonych (62,50 s), slot heavy zwolniony. Łącznie 118 testów. Obejrzano planszę prób oraz archiwalne High clear/overcast przed deltą 2 i po niej. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia: 0. Opublikowano i zweryfikowano 159 plików artefaktów.
+- Następny krok lidera po publikacji #12: `git diff 3faa34124..codex-b623-s25`, potem `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b623-s25/WYNIKI.md'` i kontrola trójek High według raportu.
