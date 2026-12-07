@@ -185,3 +185,62 @@ def test_all_unreadable_frames_preserve_empty_metrics(tmp_path):
     assert error["camera_id"] == "road"
     assert "truncated" in error["reason"]
     assert report == empty
+
+
+@pytest.mark.parametrize(
+    "baseline_ids,candidate_ids,missing,extra,empty_dirs,broken",
+    [
+        pytest.param(("a", "b"), ("a", "b"), [], [], [], (), id="matching"),
+        pytest.param(("a", "b"), ("a", "c"), ["b"], ["c"], [], (), id="swapped"),
+        pytest.param(("a",), (), ["a"], [], ["candidate"], (), id="empty-candidate"),
+        pytest.param((), (), [], [], ["baseline", "candidate"], (), id="both-empty"),
+        pytest.param(("a", "b"), ("a",), ["b"], [], [], ("candidate",), id="unreadable"),
+        pytest.param(("a",), ("a",), [], [], [], ("baseline", "candidate"), id="both-unreadable"),
+    ],
+)
+def test_compare_measured_camera_ids(
+    tmp_path, baseline_ids, candidate_ids, missing, extra, empty_dirs, broken,
+):
+    baseline, candidate = (tmp_path / name for name in ("baseline", "candidate"))
+    image = Image.new("RGB", (32, 32), (64, 64, 64))
+    for folder, ids in ((baseline, baseline_ids), (candidate, candidate_ids)):
+        folder.mkdir()
+        for camera_id in ids:
+            image.save(folder / f"{camera_id}.png")
+        if folder.name in broken:
+            (folder / "b.png").write_bytes(b"invalid")
+    (candidate / "cab-invalid.png").write_bytes(b"invalid")
+    image.save(baseline / "preview_mask.png")
+
+    output = tmp_path / "report.json"
+    result = subprocess.run(
+        [sys.executable, "-X", "utf8", "-B", str(SCRIPT), "--compare",
+         str(baseline), str(candidate), "--json", str(output)],
+        capture_output=True, encoding="utf-8", check=False,
+    )
+    incomplete = bool(missing or extra or empty_dirs or broken)
+    status = "incomplete" if incomplete else "complete"
+    assert result.returncode == (2 if incomplete else 0)
+    report = json.loads(output.read_text(encoding="utf-8"), parse_constant=reject_nonfinite)
+    assert report["comparison"] == {
+        "status": status, "missing_ids": missing, "extra_ids": extra,
+        "empty_dirs": [str(tmp_path / name) for name in empty_dirs],
+    }
+    summary = result.stderr if incomplete else result.stdout
+    assert f"Comparison {status}: baseline {baseline}, candidate {candidate}" in summary
+    if incomplete:
+        assert f"missing IDs in candidate: {', '.join(missing) or '(none)'}" in result.stderr
+        assert f"extra IDs in candidate: {', '.join(extra) or '(none)'}" in result.stderr
+    else:
+        assert result.stderr == ""
+
+    for row, folder, ids in zip(report["sets"], (baseline, candidate), (baseline_ids, candidate_ids), strict=True):
+        assert row["dir"] == str(folder)
+        assert list(row["frames"]) == list(ids)
+        assert row["n"] == len(ids)
+        assert row["mean"]["p10"] == row["mean"]["p50"] == (25.1 if ids else None)
+        if folder.name in broken:
+            assert row["status"] == "partial"
+            assert [error["camera_id"] for error in row["errors"]] == ["b"]
+            assert f"{folder}: b.png:" in result.stderr
+    assert "cab-invalid" not in result.stderr

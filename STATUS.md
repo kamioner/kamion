@@ -4164,3 +4164,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 127 i ADR 0060. Kod, HANDOVER i raporty potwierdzają, że B-653 jest otwarte. Odtworzono kod 0 na podmienionej parze High clear i overcast.
 - Następny krok: wdrożyć `--compare`, następnie uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.
+- Krok 2. Dodano tryb `--compare`, opisano format raportu w ADR 0060 i sprawdzono 6 przypadków porównania. Testy narzędzia: 11 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie pomiar archiwalnych par z `--compare`.
