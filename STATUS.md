@@ -3847,6 +3847,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 3. Pełny pakiet PCPerf i cztery wymagane pliki GIS: 501 zaliczonych, kod 0. Ponowna sonda potwierdziła zgodne SHA-256 obu poprawnych raportów i dokładne diagnozy dla 10 wadliwych wejść.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b618-s25/WYNIKI.md`, następnie publikacja i porównanie kopii artefaktów przez `Get-FileHash`.
 
+- Krok 4. PASS offline. Obejrzano PNG porównania prób i cztery archiwalne kadry High clear/overcast przed deltą 2 i po niej. WYNIKI.md zawiera dowody, propozycje statusów oraz kontrolę Win64 i Unity dla lidera. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 2a87254d0..codex-b618-s25`, potem `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b618-s25/WYNIKI.md'` i porównanie śladu Win64 #12 z kopiami z powielonym nagłówkiem.
+
 ## codex-b594-s25 — odbiór offline zaliczony
 
 - Zaliczone 893 testy (384 PC, 77 GIS, 114 perf, 318 audio). Sonda przed/po: zgodne 8,5 s PASS/0, zgodne 25,0 s FAIL/1, sprzeczne 8,5/25,0 s przechodzi z PASS/0 na kod 2. Obejrzano PNG sondy oraz archiwalne High clear/overcast. Skopiowano i zweryfikowano 89 plików dowodowych. Świeży odbiór #12 pozostaje `UNVERIFIED`, kafle do odświeżenia: 0.
