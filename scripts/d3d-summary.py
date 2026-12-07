@@ -159,6 +159,43 @@ def report_hash_agreement(field, label, groups, report_count, complete):
         return "ZGODNE"
 
 
+def report_hardware_agreement(runs, complete):
+    statuses = set()
+    for field in ("cpu", "gpu"):
+        key = f"system.{field}"
+        prefix = f"Zgodność sprzętu A/B, {key}"
+        groups = {}
+        unknown = []
+        invalid = False
+        for path, api, system in runs:
+            run = path.parent.name
+            if field in system.duplicate_keys:
+                print(f"BŁĄD: {path} ({run}): powielone pole {key!r}.")
+                invalid = True
+            elif field not in system:
+                unknown.append(run)
+            elif not isinstance(system[field], str):
+                print(f"BŁĄD: {path} ({run}): pole {key!r} musi być tekstem.")
+                invalid = True
+            elif value := system[field].strip():
+                groups.setdefault(value, []).append(f"{run} ({api})")
+            else:
+                unknown.append(run)
+        if invalid:
+            statuses.add("BŁĄD")
+        if len(groups) > 1:
+            statuses.add("NIEZGODNE")
+            print(f"{prefix}: NIEZGODNE.")
+            for value, names in sorted(groups.items()):
+                print(f"- {json.dumps(value, ensure_ascii=False)}: {', '.join(names)}")
+        elif complete and not unknown and not invalid:
+            print(f"{prefix}: ZGODNE. {json.dumps(next(iter(groups)), ensure_ascii=False)}.")
+        if unknown:
+            statuses.add("UNVERIFIED")
+            print(f"{prefix}: UNVERIFIED. Brak wartości: {', '.join(unknown)}.")
+    return statuses
+
+
 def format_coverage(counts, expected=None):
     suffix = f"/{expected}" if expected is not None else ""
     return ", ".join(f"{api}={counts.get(api, 0)}{suffix}" for api in REQUIRED_APIS)
@@ -233,8 +270,9 @@ def main():
         description=__doc__,
         epilog="Kod 0: pokrycie obu API, komplet znanych trybów FPS oraz zgodne znane etykiety i skróty danych oraz EXE. "
                "Plan sprawdza także zgodność rozdzielczości, tieru, VSync i wymaganej deklaracji "
-               "-scene dla zadeklarowanych celów FPS. Brak danych opcjonalnych: UNVERIFIED. "
-               "Kod 2: brak wymaganego pomiaru, różne ustawienia obrazu, sceny, etykiety lub skróty "
+               "-scene dla zadeklarowanych celów FPS oraz CPU i GPU całego zestawu. "
+               "Brak danych opcjonalnych: UNVERIFIED. "
+               "Kod 2: brak wymaganego pomiaru, różne ustawienia obrazu, sceny, etykiety, skróty lub sprzęt "
                "albo błędne metadane.",
     )
     parser.add_argument("root", nargs="?", type=Path, default=DEFAULT_ROOT,
@@ -265,6 +303,7 @@ def main():
     build_labels = set()
     unlabeled_count = 0
     hash_runs = {field: {} for field, *_ in HASH_FIELDS}
+    hardware_runs = []
     meta_errors = []
     for report_path in sorted(root.glob("*/pc-report.json")):
         run = report_path.parent.name
@@ -309,6 +348,8 @@ def main():
                         continue
                 api_key = f"Direct3D{match[1]}"
                 valid_report_count += 1
+                if plan:
+                    hardware_runs.append((report_path, api_key, report["system"]))
                 runs = report_groups.setdefault(report_digest, []) if plan else []
                 if not runs:
                     counts[api_key] += 1
@@ -388,6 +429,7 @@ def main():
         report_hash_agreement(field, label, hash_runs[field], valid_report_count, not missing)
         for field, label, *_ in HASH_FIELDS
     }
+    hardware_statuses = report_hardware_agreement(hardware_runs, not missing) if plan else set()
     if missing:
         print("Zestaw A/B niekompletny. Brak ważnych pomiarów dla: " + ", ".join(missing))
     elif incomplete_modes:
@@ -396,8 +438,10 @@ def main():
         print("Zestaw A/B niekompletny. Rozbieżne ustawienia obrazu w planie.")
     if mixed_scenes or scene_errors:
         print("Zestaw A/B niekompletny. Rozbieżna lub błędna deklaracja sceny w planie.")
-    agreement_statuses = hash_statuses | display_statuses
-    if (mixed or mixed_scenes or "NIEZGODNE" in agreement_statuses or meta_errors or scene_errors
+    if hardware_statuses & {"NIEZGODNE", "BŁĄD"}:
+        print("Zestaw A/B niekompletny. Rozbieżne lub błędne dane sprzętu w planie.")
+    agreement_statuses = hash_statuses | display_statuses | hardware_statuses
+    if (mixed or mixed_scenes or agreement_statuses & {"NIEZGODNE", "BŁĄD"} or meta_errors or scene_errors
             or missing or incomplete_modes):
         return 2
     if unlabeled_count or "UNVERIFIED" in agreement_statuses or None in mode_counts:
