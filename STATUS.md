@@ -4427,3 +4427,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r148-s25 — reprodukcje
 - Potwierdzono odrzucenie 11 oryginalnych śladów ADR 0333 przy pierwszej klatce przed początkiem względnego zegara. Audyt asfaltu akceptuje klatkę z całkowicie przezroczystym ROI i podaje niezmienione RGB.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-backlog-r148-s25 — weryfikacja
+- Zielone 146 testów GIS i 177 testów atrybucji. Obejrzano trzy plansze PNG, w tym archiwalną parę High clear/overcast.
+- Następny krok: `Get-Content -Raw artifacts/codex-backlog-r148-s25/WYNIKI.md` po zapisaniu raportu, następnie przekazanie dowodów do centralnego katalogu zadania.
