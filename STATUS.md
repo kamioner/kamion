@@ -3988,3 +3988,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Kontrola nagłówków, diagnoza JSON i regresje wdrożone. Sonda po zmianie: 10 odmów z kodem 2 i 2 zgodne kontrole z kodem 0. Testy atrybucji: 125 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b623-s25
+
+- Krok 1. Kod, historia, HANDOVER i centralne WYNIKI potwierdzają otwarte B-623. Odczytano ADR 0022, 0266 i 0291. Sonda przed zmianą: 2 kontrole po 2 wyniki, kod 0. Wszystkie 12 uszkodzonych wejść dało 0 pomiarów, traceback i kod 1.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b623-s25/proba.py po`.
