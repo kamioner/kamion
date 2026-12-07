@@ -4321,3 +4321,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b681-s25/proba.ps1 -Faza przed` po przygotowaniu sondy na wejściach rundy 140.
 - Krok 2. Próba przed zmianą: sześć niepoprawnych przebiegów z NaN lub nieskończonością przeszło z kodem 0, sześć z wyjątkiem przerwało zapis całej tabeli. Cztery kontrole dały kod 0.
 - Następny krok: `git diff -- tools/audio/tyre_slip_scan.py tools/audio/tests/test_tyre_slip_scan.py docs/adr/0145-tyre-scrub-squeal.md` po wdrożeniu walidacji.
+- Krok 3. Skaner sprawdza oba nagłówki i waliduje wartości w tym samym oknie co koła i sprzęg. Dodano regresje CLI obu kolumn oraz opis kontraktu w ADR 0145.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b681-s25/proba.ps1 -Faza po`, potem audio, GIS i perf przez wgpy.cmd.

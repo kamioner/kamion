@@ -17,6 +17,10 @@ Pełna tabela: `artifacts/tyre-scrub/slip_scan_before.md`.
 Skaner offline wymaga dla każdego wykrytego koła kolumn kąta, obciążenia i poślizgu. Historyczny CSV może pomijać
 kolumnę kontaktu. Jeśli ślad nie ma danych kół albo ma niekompletne dane, skaner zgłasza plik i przyczynę na stderr,
 pomija jego wiersz i zwraca kod 1 po zapisaniu poprawnych przebiegów.
+Nagłówek musi zawierać `v_fwd` i `articulation_deg`, a w ostatnich 40% próbek oba pola muszą zawierać skończone
+liczby. Diagnostyka podaje ścieżkę i nazwę brakującej kolumny lub wadliwego pola, a w przypadku wadliwej wartości
+także numer rekordu danych (od 1, bez nagłówka). Skaner pomija wadliwy przebieg i zapisuje poprawne jak przy błędzie
+telemetrii kół. Do obliczeń używa wartości bezwzględnych prędkości i kąta.
 W ostatnich 40% próbek obecna kolumna `coupled` musi zawierać skończoną liczbę. Wartość od 0,5 oznacza
 sprzęgniętą naczepę. Wadliwe pole daje na stderr ścieżkę, numer rekordu danych (od 1, bez nagłówka) i nazwę
 kolumny. Skaner pomija taki przebieg zgodnie z tą samą procedurą. Jeśli nagłówek pomija `coupled`, skaner

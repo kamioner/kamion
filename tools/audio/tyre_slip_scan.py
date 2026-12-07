@@ -9,7 +9,7 @@ Run:
   cd tools/audio; uv run python tyre_slip_scan.py ../../artifacts/tyre-scrub/runner [--out table.md]
 
 The python mirror of the C# mapping lives here (scrub_gain / squeal_gain_v2); TyreScrubTests pin the same numbers.
-Invalid wheel telemetry or coupling state is reported on stderr. The table keeps valid runs and the CLI exits with status 1.
+Invalid telemetry is reported on stderr. The table keeps valid runs and the CLI exits with status 1.
 """
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 
 KAPPA_REF, ALPHA_REF = 0.12, 0.10          # LayerMath (unchanged)
+REQUIRED_TRACE_FIELDS = ("v_fwd", "articulation_deg")
 REQUIRED_WHEEL_FIELDS = ("_alpha_deg", "_fz", "_slip")
 CONTACT_FIELD = "_contact"
 
@@ -94,27 +95,32 @@ def squeal_gain_v2(s: float, v: float) -> float:
 def scan(path: Path) -> dict:
     with path.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
-        columns = reader.fieldnames or []
-        names = wheel_names(columns)
+        fieldnames = reader.fieldnames or []
+        columns = set(fieldnames)
+        missing = [field for field in REQUIRED_TRACE_FIELDS if field not in columns]
+        if missing:
+            raise TelemetryError("missing required telemetry columns: " + ", ".join(missing))
+        names = wheel_names(fieldnames)
         rows = list(reader)
     if not rows:
         raise TelemetryError("missing wheel telemetry samples")
-    columns = set(columns)
     # Older traces identify the combination by its trailer wheel columns.
     has_trailer_wheels = any(nm.startswith("T_") for nm in names)
     start = int(len(rows) * 0.6)                   # steady state: last 40 %
     tail = rows[start:]
-    v = np.array([abs(float(r["v_fwd"])) for r in tail])
-    out = {"id": path.stem, "v_kmh": float(np.mean(v) * 3.6), "art_deg": float(np.mean([abs(float(r["articulation_deg"])) for r in tail]))}
+    speeds = []
+    articulation_angles = []
     worst = {"tractor": 0.0, "trailer": 0.0}
     alpha_max = {"tractor": 0.0, "trailer": 0.0}
     per_wheel = {}
     g1 = g_scrub = g_sq2 = 0.0
     for sample, r in enumerate(tail, start=start + 1):
+        vv = abs(telemetry_value(r, "v_fwd", sample, "telemetry value"))
+        speeds.append(vv)
+        articulation_angles.append(abs(telemetry_value(r, "articulation_deg", sample, "telemetry value")))
         coupled = has_trailer_wheels
         if "coupled" in columns:
             coupled = telemetry_value(r, "coupled", sample, "coupling state") >= 0.5
-        vv = abs(float(r["v_fwd"]))
         s_all = 0.0
         a_trl = a_rear = 0.0
         for nm in names:
@@ -140,6 +146,7 @@ def scan(path: Path) -> dict:
         g_scrub += scrub_gain(a_scrub, vv)
         g_sq2 += squeal_gain_v2(s_all, vv)
     m = len(tail)
+    out = {"id": path.stem, "v_kmh": float(np.mean(speeds) * 3.6), "art_deg": float(np.mean(articulation_angles))}
     out.update(worst_tractor=worst["tractor"], worst_trailer=worst["trailer"], alpha_tractor=alpha_max["tractor"],
                alpha_trailer=alpha_max["trailer"], squeal_v1=g1 / m, scrub_v2=g_scrub / m, squeal_v2=g_sq2 / m, wheels=per_wheel)
     return out

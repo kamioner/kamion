@@ -86,6 +86,39 @@ def test_cli_keeps_legacy_and_zero_slip_traces_in_mixed_folder(tmp_path, monkeyp
     assert output.read_text(encoding="utf-8") == captured.out
 
 
+@pytest.mark.parametrize("column", ["v_fwd", "articulation_deg"])
+def test_cli_validates_kinematics_and_keeps_healthy_trace(tmp_path, monkeypatch, capsys, column):
+    row = {
+        **WHEEL, "v_fwd": -2, "articulation_deg": 4,
+        "rear_alpha_deg": 0, "rear_slip": 0,
+        "T_a_alpha_deg": 7, "T_a_fz": 1000, "T_a_slip": 0,
+    }
+    # Historical trace with neither coupling nor contact columns. Row 6 is outside the window.
+    write_trace(tmp_path / "z_healthy.csv", *([row] * 5 + [dict(row, **{column: "NaN"})] + [row] * 4))
+    missing = {key: value for key, value in row.items() if key != column}
+    write_trace(tmp_path / "a_missing.csv", *([missing] * 10))
+    bad_values = {"empty": "", "inf": "inf", "minus_inf": "-inf", "nan": "NaN", "text": "invalid"}
+    for name, value in bad_values.items():
+        write_trace(tmp_path / f"b_{name}.csv", *([row] * 6 + [dict(row, **{column: value})] + [row] * 3))
+
+    output = tmp_path / "table.md"
+    monkeypatch.setattr(sys, "argv", ["tyre_slip_scan.py", str(tmp_path), "--out", str(output)])
+
+    assert main() == 1
+    captured = capsys.readouterr()
+    assert captured.err.splitlines() == [
+        f"{tmp_path / 'a_missing.csv'}: missing required telemetry columns: {column}",
+        *[
+            f"{tmp_path / f'b_{name}.csv'}: data row 7: missing or invalid telemetry value in {column}"
+            for name in sorted(bad_values)
+        ],
+    ]
+    assert captured.out.splitlines()[2::2] == [
+        "| z_healthy | 7.2 | 4.0 | 0.00 / 7.00 | 0.00 / 1.22 | 0.16 | 1.00 | 0.00 |"
+    ]
+    assert output.read_text(encoding="utf-8") == captured.out
+
+
 def test_cli_validates_coupling_in_steady_state_and_keeps_valid_runs(tmp_path, monkeypatch, capsys):
     coupled = {
         **BASE, **WHEEL, "v_fwd": 2, "coupled": 1, "rear_alpha_deg": 0, "rear_slip": 0,
