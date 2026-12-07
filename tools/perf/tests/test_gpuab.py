@@ -221,6 +221,56 @@ def test_summary_needs_three_pairs_and_counts_rejected(tmp_path):
     assert rows["baseline"].gpu_p95_within_budget == "NIE"     # 34,6 + jitter > 33,3
 
 
+@pytest.mark.parametrize("flag, expected_reason", [
+    ({}, ""),
+    ({"valid": True}, ""),
+    ({"valid": False}, "keyguard"),
+    ({"valid": "false"}, 'run.json: pole valid wymaga wartości logicznej JSON, otrzymano "false". keyguard'),
+    ({"valid": 1}, "run.json: pole valid wymaga wartości logicznej JSON, otrzymano 1. keyguard"),
+    ({"valid": 0}, "run.json: pole valid wymaga wartości logicznej JSON, otrzymano 0. keyguard"),
+    ({"valid": None}, "run.json: pole valid wymaga wartości logicznej JSON, otrzymano null. keyguard"),
+])
+def test_report_valid_flag_controls_pairing_and_statistics(tmp_path, flag, expected_reason):
+    for repeat in (1, 2, 3):
+        make_run(tmp_path, "baseline", "G3-A", repeat, 32, jitter=0)
+        variant_gpu = 24 if repeat < 3 else 28
+        run = make_run(tmp_path, "msaa-1", "G3-A", repeat, variant_gpu, jitter=0)
+    meta_path = run / "run.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    del meta["valid"]
+    meta.update(flag, rejectReason="keyguard" if expected_reason else "")
+    meta_path.write_text(json.dumps(meta), encoding="utf-8")
+
+    assert gpuab.main(["report", str(tmp_path)]) == 0
+    with (tmp_path / "summary.csv").open(encoding="utf-8") as f:
+        summary = next(row for row in csv.DictReader(f) if row["variant"] == "msaa-1")
+    with (tmp_path / "results.csv").open(encoding="utf-8") as f:
+        result = next(row for row in csv.DictReader(f) if row["name"] == run.name)
+    assert summary["d_gpu_p50_ms"] == "-8"
+    assert result["reject_reason"] == expected_reason
+    if expected_reason:
+        assert (summary["runs"], summary["rejected"], summary["pairs"]) == ("2", "1", "2")
+        assert (summary["gpu_p95_max"], summary["significant"]) == ("24", "ZA MAŁO PAR")
+        assert (result["valid"], result["samples"], result["gpu_p50_ms"]) == ("0", "0", "")
+    else:
+        assert (summary["runs"], summary["rejected"], summary["pairs"]) == ("3", "0", "3")
+        assert (summary["gpu_p95_max"], summary["significant"]) == ("28", "TAK")
+        assert result["valid"] == "1"
+
+
+def test_report_returns_one_when_only_run_has_invalid_flag(tmp_path):
+    run = make_run(tmp_path, "baseline", "G3-A", 1, 32)
+    meta_path = run / "run.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    meta["valid"] = None
+    meta_path.write_text(json.dumps(meta), encoding="utf-8")
+
+    assert gpuab.main(["report", str(tmp_path)]) == 1
+    with (tmp_path / "results.csv").open(encoding="utf-8") as f:
+        result = next(csv.DictReader(f))
+    assert result["reject_reason"] == "run.json: pole valid wymaga wartości logicznej JSON, otrzymano null"
+
+
 def test_block_pairs_a_variant_with_the_baseline_measured_next_to_it(tmp_path):
     # jedna runda = kilka bloków; baza grzeje się z bloku na blok o 1 ms - para po "block", nie po "repeat"
     s = tmp_path / "s"

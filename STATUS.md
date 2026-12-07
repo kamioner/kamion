@@ -4357,3 +4357,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b690-s25
 - Krok 1. Sprawdzono HANDOVER, raporty i historię parsera. Na kopii zapisanej sesji `"false"` dopuściło 3 zamiast 2 par i zmieniło werdykt na TAK przy medianie −8 ms.
 - Następny krok `rg -n 'def load_run|valid=bool' tools/perf/src/perfgate/gpuab.py`.
+- Krok 2. Parser odrzuca błędne typy `valid` i zapisuje diagnostykę w `results.csv`. Uzupełniono ADR 0241 i testy regresji. Testy GPU A/B 41/41.
+- Następny krok `pwsh -NoProfile -File artifacts/codex-b690-s25/powtorz.ps1 -Etap po`.

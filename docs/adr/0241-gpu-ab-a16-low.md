@@ -48,6 +48,12 @@ opaque texture) i wyłączenia impostorów oraz części HLOD lasu **na cały pr
    `rq_ab`, raport podaje też B − A z kolumny `ab` (bez klatek 0,75 s po przełączeniu). Raport ostrzega o zmianie skali renderu
    w trakcie przebiegu (adaptacyjna skala, ADR 0046) i o braku próbek GPU.
 
+### Flaga ważności w metadanych (B-690)
+
+Pole `valid` w `run.json` przyjmuje wartości logiczne JSON `true` i `false`. Starszy zapis bez tego pola przechodzi
+do kontroli telemetrii tak jak `true`. Każdy inny typ wyklucza przebieg z par i statystyk. `results.csv` podaje pole
+i otrzymaną wartość, a także oryginalny powód odrzucenia, jeśli został zapisany. Sesja bez ważnych przebiegów zwraca kod 1.
+
 ### Krotność przebiegów w bloku (B-371)
 
 Dla danego odcinka i wariantu blok wnosi najwyżej jedną parę. Wymaga jednego ważnego przebiegu bazy, jednego ważnego przebiegu
