@@ -4460,3 +4460,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r151-s25 — zakres audytu
 - Przeczytano zasady, raport rundy 150 i stan gałęzi a7252c8b9. Katalog audytu zawiera inwentarz 1124 raportów, w tym 141 rund 10–150.
 - Następny krok: `rg -n 'metrics|audit|valid|report' docs/owner/BACKLOG-S21.md` i weryfikacja kandydatów na wejściach offline.
+
+### codex-backlog-r151-s25 — kandydaci po deduplikacji
+- Wybrano kwalifikację zeropolowych wielokątów w SBS (ADR 0111) i klasyfikację zdegenerowanego prototypu w audycie cieni (ADR 0240). Porównano ze stanem kodu, HANDOVER, backlogiem i raportami, w tym z B-360, B-418, B-583, B-587, B-620 i B-701.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r151-s25/proba.py`.
