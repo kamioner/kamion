@@ -4112,3 +4112,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Audyt porównuje pauzę z deklaracją WiperDrive i uwzględnia ostatni rozpoczęty cykl. Dodano regresje CLI, próby obu granic oraz opis kontraktu w ADR 0355.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b643-s25/proba.py po`, następnie testy audio, GIS i perf.
+
+- Krok 4. Wszystkie 9 par wejść ma zgodne SHA-256. Po zmianie 5 wadliwych śladów kończy się kodem 1 i bez raportu. W 4 poprawnych przypadkach raporty są identyczne. Świeży ślad .NET odpowiada archiwum. Audio 363/363, GIS 77/77, perf 179/179. Obejrzano wykresy przed i po oraz archiwum DrivingLab High clear i overcast.
+- Następny krok: `Get-Content artifacts/codex-b643-s25/WYNIKI.md`, następnie publikacja raportu i weryfikacja skrótów centralnych kopii.
