@@ -4364,3 +4364,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b689-s25/proba.py` dla porównania raportów i kopii rzeczywistych metadanych.
 - Krok 4. Sprawdzono 13 przypadków przed i po. Odrzucono 7/7 duplikatów zamiast 2/7 przy zachowaniu pokrycia. Obejrzano planszę wyników i archiwalne kadry High clear/overcast. Skopiowano WYNIKI.md i dowody, potwierdzając zgodność SHA-256 108 plików. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show 3758404f8`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1` na zapisanej parze High/60 i jej kopii z duplikatem metadanych.
+
+## codex-backlog-r145-s25
+
+- Krok 1. Przeczytano reguły projektu, anti-slop, HANDOVER i raport rundy 144. Zapisano centralny indeks raportów do porównania kandydatów.
+- Następny krok: `rg -n 'percentile|isfinite|DictReader|round\(' scripts tools/telemetry tools/rendering tools/audio tools/pcperf`.
