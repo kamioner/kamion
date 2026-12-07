@@ -4030,3 +4030,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0195/0241/0328 i raport rundy 117. HANDOVER, raporty i historia kodu potwierdzają otwarte B-631. `load` akceptuje duplikaty nagłówka i może nadpisać dane przy mapowaniu kolumn.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/telemetry/plot.py artifacts/codex-b631-s25/wejscia/duplikat.csv --out artifacts/codex-b631-s25/przed`.
+- Krok 2. CLI przed poprawką zwróciło 0 i zapisało oba PNG z sondy rundy 117. Wyniki w `artifacts/codex-b631-s25/przed`.
+- Następny krok: `git diff -- tools/telemetry/plot.py tests/scripts/test_telemetry_plot.py` po dodaniu walidacji nagłówka i regresji.
