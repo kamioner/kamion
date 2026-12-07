@@ -3960,3 +3960,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. PASS offline. Sonda potwierdziła 10 odmów bez katalogu wyjścia, 10 zachowanych SHA raportów i 5 zgodnych poprawnych pomiarów. Obejrzano PNG przed/po i archiwum High clear/overcast. Skopiowano i zweryfikowano 164 pliki oraz manifest SHA-256. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 9dbec1c09..codex-b614-s25`, potem `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b614-s25/WYNIKI.md'` i pomiar Win64 według ADR 0313.
+
+## codex-backlog-r113-s25
+
+- Krok 1. Przeczytano reguły, ADR 0004/0240/0266/0333/0341 i raport rundy 112. Zindeksowano 995 centralnych WYNIKI.md, w tym 103/103 rund 10–112. Wykluczono odbiór pary startów B-374 i wytypowano trzy osobne pliki do prób CLI.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r113-s25/proba.py
