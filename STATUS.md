@@ -4492,3 +4492,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b710-s25 — B-710, odbiór offline i przekazanie
 - Sonda CLI: 12 prób. Alfa 0, 254 i tRNS zmieniają kod z 0 na 1 oraz liczbę ilorazów z 2/2 na 1/2 w każdej zmienionej pogodzie. Obejrzano planszę przed/po i archiwum High. Audio 400 z jednym ostrzeżeniem, perf 259. Dowody i WYNIKI.md skopiowano do centralnego artifacts/codex-b710-s25 i zweryfikowano SHA.
 - Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git diff c0dcc46d7..codex-b710-s25`, potem kontrola High clear/overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-backlog-r154-s25 — konfiguracja audytu
+- Odczytano reguły i rundę 153. Inwentarz zawiera 1133 raporty, w tym komplet 144 rund 10–153. Baza audytu: `1796c973b`.
+- Następny krok: `rg -n 'def |param\(' scripts/gate3_evidence.py scripts/gate3_meta.py scripts/stream-report.py scripts/dark-accents.py`.
