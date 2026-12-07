@@ -4227,3 +4227,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b664-s25/pytest-*.log -Tail 10` po zakończeniu pytest i przed publikacją WYNIKI.md.
 - Krok 4. Offline zaliczone: 240 testów streamingu i GIS, 186 perf, 367 audio (jedno ostrzeżenie Welcha). Opublikowano WYNIKI.md i dowody, zweryfikowano SHA-256 wszystkich 48 kopii. Świeże kadry i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git cherry-pick 789933839` lub przejęcie gałęzi, potem odbiór obu brzegów i High clear/overcast według WYNIKI.md.
+
+## codex-b666-s25 · B-666
+
+- Krok 1. Raport rundy 133, HANDOVER, raporty centralne, historia parsera i ADR 0266 potwierdzają otwarte B-666. Na bazie istnieje kontrola kompletności poszczególnych prób.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b666-s25/proba.py przed` po przygotowaniu sondy na śladzie B-223.
