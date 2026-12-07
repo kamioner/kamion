@@ -4554,3 +4554,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b721-s25 · rozpoznanie
 - B-721 otwarty w bazie 08371b2ca. Raport rundy 157 jest jedynym trafieniem w WYNIKI.md. HANDOVER potwierdza wcześniejsze B-603 i B-667. W kodzie wyjątek libsndfile opuszcza pętlę przed zapisem CSV.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_clip_audit.py')`.
+
+### codex-b721-s25 · poprawka audytu
+- Błędy odczytu klipu zapisują diagnostykę w CSV i stderr. Walidacja RIFF zachowuje dotychczasowe pola, a porównania RMS korzystają z wierszy z pomiarem. Dodano regresje WAV, OGG, odczytu i niedostępnej referencji.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.

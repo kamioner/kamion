@@ -297,6 +297,94 @@ def test_strict_wav_integrity(tmp_path, monkeypatch, capsys, variant, errors):
         assert float(row["true_peak_dbtp"]) == pytest.approx(-19.994 if short else -6.015, abs=0.01)
 
 
+@pytest.mark.parametrize(
+    ("failure", "strict", "stale_output", "with_reference"),
+    [
+        ("fmt", True, False, True),
+        ("fmt", True, True, True),
+        ("fmt", False, False, True),
+        ("ogg", True, False, True),
+        ("ogg", True, False, False),
+        ("open", True, False, True),
+        ("read", True, False, True),
+    ],
+)
+def test_unreadable_clip_csv(tmp_path, monkeypatch, capsys, failure, strict, stale_output, with_reference):
+    audio = tmp_path / "Audio"
+    clip = audio / "ElevenLabs/Clips/sfx/a_probe.wav"
+    if failure == "ogg":
+        clip = clip.with_suffix(".ogg")
+    reference = clip.with_name("z_control.wav")
+    clip.parent.mkdir(parents=True)
+    key = clip.relative_to(tmp_path).as_posix()
+    (audio / "ElevenLabs/el_manifest.json").write_text(json.dumps({
+        "clips": [], "sfx": [{"file": key}],
+    }), encoding="utf-8")
+    tone = 0.1 * np.sin(2 * np.pi * 1000 * np.arange(RATE) / RATE)
+    if with_reference:
+        sf.write(reference, tone, RATE, subtype="PCM_16")
+    if failure == "ogg":
+        clip.write_bytes(b"OggS damaged header")
+    else:
+        sf.write(clip, tone, RATE, subtype="PCM_16")
+    if failure == "fmt":
+        wav = bytearray(clip.read_bytes())
+        assert wav[12:16] == b"fmt "
+        struct.pack_into("<H", wav, 20, 0)
+        clip.write_bytes(wav)
+        assert clip_audit.wav_integrity_error(clip) is None
+    elif failure == "open":
+        original_open = Path.open
+
+        def guarded_open(path, *args, **kwargs):
+            if path == clip:
+                raise PermissionError("test access denied")
+            return original_open(path, *args, **kwargs)
+
+        monkeypatch.setattr(Path, "open", guarded_open)
+    elif failure == "read":
+        original_read = sf.read
+
+        def guarded_read(path, *args, **kwargs):
+            if path == clip:
+                raise sf.LibsndfileError(1, "test decoding failed")
+            return original_read(path, *args, **kwargs)
+
+        monkeypatch.setattr(sf, "read", guarded_read)
+
+    output = tmp_path / "audit.csv"
+    if stale_output:
+        output.write_text("stale CSV", encoding="utf-8")
+    monkeypatch.setattr(clip_audit, "ROOT", tmp_path)
+    monkeypatch.setattr(clip_audit, "AUDIO", audio)
+    args = ["clip_audit.py", "--output", str(output)]
+    monkeypatch.setattr(sys, "argv", args + (["--strict"] if strict else []))
+    if strict:
+        with pytest.raises(SystemExit) as exc:
+            clip_audit.main()
+        assert exc.value.code == 1
+    else:
+        clip_audit.main()
+
+    captured = capsys.readouterr()
+    assert "EL manifest: 1/1 present, 0 missing" in captured.out
+    assert f"Audio decode error: {key}: " in captured.err
+    assert "Traceback" not in captured.err
+    with output.open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 1 + with_reference
+    bad = rows[0]
+    assert bad["path"] == clip.relative_to(audio).as_posix()
+    assert bad["el_manifest_status"] == "present"
+    assert bad["flags"] == "decode_error"
+    assert bad["audio_decode_error"] and bad["audio_decode_error"] in captured.err
+    assert all(not bad.get(field) for field in ("frames", "lufs_i", "rms_dbfs", "sha256", "delta_lu"))
+    if with_reference:
+        assert rows[1]["frames"] == str(RATE)
+        assert rows[1]["lufs_i"]
+        assert rows[1]["audio_decode_error"] == ""
+
+
 @pytest.mark.parametrize("references", [(), ("ext",), ("cab",), ("ext", "cab")],
                          ids=["neither", "ext-only", "cab-only", "both"])
 def test_surface_rms_csv(tmp_path, monkeypatch, references):
@@ -341,3 +429,33 @@ def test_surface_rms_csv(tmp_path, monkeypatch, references):
             assert row["rms_reference"] == reference
             assert row["rms_delta_db"] == ""
             assert surface_flags == ["surface_rms_missing_reference"]
+
+
+def test_surface_rms_with_unreadable_reference(tmp_path, monkeypatch):
+    audio = tmp_path / "Audio"
+    surface = audio / "Generated/Clips/sfx/tyre_wet_loop.ogg"
+    reference = surface.with_name("road_roll_loop.ogg")
+    surface.parent.mkdir(parents=True)
+    manifest = audio / "ElevenLabs/el_manifest.json"
+    manifest.parent.mkdir()
+    manifest.write_text('{"clips": [], "sfx": []}', encoding="utf-8")
+    tone = 0.1 * np.sin(2 * np.pi * 1000 * np.arange(RATE) / RATE)
+    sf.write(surface, tone, RATE, subtype="VORBIS")
+    reference.write_bytes(b"OggS damaged header")
+
+    output = tmp_path / "audit.csv"
+    monkeypatch.setattr(clip_audit, "ROOT", tmp_path)
+    monkeypatch.setattr(clip_audit, "AUDIO", audio)
+    monkeypatch.setattr(sys, "argv", ["clip_audit.py", "--output", str(output), "--strict"])
+    with pytest.raises(SystemExit) as exc:
+        clip_audit.main()
+    assert exc.value.code == 1
+    with output.open(encoding="utf-8-sig", newline="") as stream:
+        rows = {Path(row["path"]).name: row for row in csv.DictReader(stream)}
+    assert rows[reference.name]["flags"] == "decode_error"
+    row = rows[surface.name]
+    assert row["frames"] == str(RATE)
+    assert row["rms_dbfs"]
+    assert row["rms_reference"] == reference.relative_to(audio).as_posix()
+    assert row["rms_comparison"] == "missing_reference"
+    assert row["rms_delta_db"] == ""
