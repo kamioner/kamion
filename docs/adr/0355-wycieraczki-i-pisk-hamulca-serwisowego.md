@@ -84,6 +84,11 @@ odpowiadającą krokowi próbkowania obu znaczników. W `Slow` i `Fast` oba
 zdarzenia przypadają na tę samą próbkę. Błędny odstęp przerywa audyt przed
 zapisem CSV i wykresów. Format wejściowego śladu jest zgodny z archiwum.
 
+Audyt B-682 sprawdza deklarowany czas cyklu z etykietą scenariusza.
+Wymaga 1200 ms dla `Intermittent` i `Slow` oraz 800 ms dla `Fast`
+i `FastToOff`, także w zdarzeniach rozpoczętego cyklu na końcu śladu.
+Tolerancja ±1 ms dotyczy porównania deklaracji z czasem od startu do parkowania.
+
 Pełny PlayMode na tej bazie wymagał lokalnej regeneracji brakującej mapy
 `bialystok-krywlany` poleceniem
 `& $python tools/ui/build_nav_map.py --region bialystok-krywlany`.

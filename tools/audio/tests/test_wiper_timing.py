@@ -115,8 +115,8 @@ def test_cli_reports_both_strokes_with_empty_db_for_zero_trough(audit):
         rows = list(csv.DictReader(stream))
     fast = next(row for row in rows if (row["scenario"], row["weather"], row["perspective"])
                 == ("Fast", "dry", "cab"))
-    assert 15 < float(fast["out_after_start_ms"]) < 35
-    assert 15 < float(fast["return_from_reverse_ms"]) < 35
+    assert 120 < float(fast["out_after_start_ms"]) < 280
+    assert 120 < float(fast["return_from_reverse_ms"]) < 280
     assert fast["trough_vs_quieter_peak_db"] == ""
     assert all(not value or math.isfinite(float(value)) for value in
                (row["trough_vs_quieter_peak_db"] for row in rows))
@@ -128,7 +128,7 @@ def audit(tmp_path, monkeypatch):
     clips.mkdir()
     for source in wiper_timing.CLIPS.glob("wiper*.wav"):
         shutil.copyfile(source, clips / source.name)
-    trace = write_cycle_trace(tmp_path, 100)
+    trace = write_cycle_trace(tmp_path)
     output = tmp_path / "report"
     monkeypatch.setattr(wiper_timing, "CLIPS", clips)
     monkeypatch.setattr(sys, "argv", ["wiper_timing.py", str(trace), str(output)])
@@ -148,37 +148,37 @@ def test_off_rejects_audio_triggers(tmp_path):
         load_cycles(trace)
 
 
-@pytest.mark.parametrize("declared_ms", (100, 99, 101))
-def test_complete_cycles_allow_one_trace_sample_of_rounding(tmp_path, declared_ms):
-    cycles = load_cycles(write_cycle_trace(tmp_path, declared_ms))
+@pytest.mark.parametrize("observed_ms", (800, 799, 801))
+def test_complete_cycles_allow_one_trace_sample_of_rounding(tmp_path, observed_ms):
+    cycles = load_cycles(write_cycle_trace(tmp_path, fast_observed_ms=observed_ms))
 
     start, _, park = cycles["Fast"][0]
-    assert start.cycle_ms == declared_ms
-    assert park.ms - start.ms == 100
+    assert start.cycle_ms == 800
+    assert park.ms - start.ms == observed_ms
 
 
-@pytest.mark.parametrize("declared_ms", (10, 98, 102, 0, float("inf")))
+@pytest.mark.parametrize("declared_ms", (10, 798, 802, 0, float("inf")))
 def test_complete_cycles_reject_inconsistent_declared_duration(tmp_path, declared_ms):
-    trace = write_cycle_trace(tmp_path, declared_ms)
+    trace = write_cycle_trace(tmp_path, fast_duration_ms=declared_ms, fast_observed_ms=800)
 
     with pytest.raises(
-        ValueError, match=rf"Fast at 0 ms: declared cycle {declared_ms:g} ms, observed start-to-park 100 ms"
+        ValueError, match=rf"Fast at 0 ms: declared cycle {declared_ms:g} ms, observed start-to-park 800 ms"
     ):
         load_cycles(trace)
 
 
 @pytest.mark.parametrize(("observed_ms", "phase"), (
-    (149, "0.5"),
-    (152, "0.5"),
-    (150, "0.49"),
-    (150, "0.9"),
+    (1199, "0.5"),
+    (1202, "0.5"),
+    (1200, "0.49"),
+    (1200, "0.9"),
 ))
 def test_cli_rejects_inconsistent_reversal_without_publishing(audit, capsys, observed_ms, phase):
     _, output = audit
     trace = output.parent / "events.csv"
     contents = trace.read_text(encoding="utf-8")
-    trace.write_text(contents.replace("Fast,reverse,150,0.5,100",
-                                      f"Fast,reverse,{observed_ms},{phase},100"), encoding="utf-8")
+    trace.write_text(contents.replace("Fast,reverse,1200,0.5,800",
+                                      f"Fast,reverse,{observed_ms},{phase},800"), encoding="utf-8")
 
     with pytest.raises(SystemExit) as exc:
         wiper_timing.main()
@@ -186,16 +186,16 @@ def test_cli_rejects_inconsistent_reversal_without_publishing(audit, capsys, obs
     assert exc.value.code == 1
     error = capsys.readouterr().err
     assert f"Fast cycle 2: reverse at {observed_ms} ms" in error
-    assert "expected [150, 151] ms" in error
+    assert "expected [1200, 1201] ms" in error
     assert not output.exists()
 
 
-@pytest.mark.parametrize(("observed_ms", "phase"), ((150, "0.5"), (151, "0.51")))
+@pytest.mark.parametrize(("observed_ms", "phase"), ((1200, "0.5"), (1201, "0.50125")))
 def test_reversal_accepts_both_window_boundaries(tmp_path, observed_ms, phase):
-    trace = write_cycle_trace(tmp_path, 100)
+    trace = write_cycle_trace(tmp_path)
     contents = trace.read_text(encoding="utf-8")
-    trace.write_text(contents.replace("Fast,reverse,150,0.5,100",
-                                      f"Fast,reverse,{observed_ms},{phase},100"), encoding="utf-8")
+    trace.write_text(contents.replace("Fast,reverse,1200,0.5,800",
+                                      f"Fast,reverse,{observed_ms},{phase},800"), encoding="utf-8")
 
     cycles = load_cycles(trace)
 
@@ -204,7 +204,7 @@ def test_reversal_accepts_both_window_boundaries(tmp_path, observed_ms, phase):
 
 @pytest.mark.parametrize("dwell_ms", (2399, 2400, 2401))
 def test_intermittent_accepts_nominal_pause_and_one_sample_on_either_side(tmp_path, dwell_ms):
-    trace = write_cycle_trace(tmp_path, 100, dwell_ms)
+    trace = write_cycle_trace(tmp_path, dwell_ms=dwell_ms)
     cycles = load_cycles(trace)
 
     previous, following = cycles["Intermittent"]
@@ -219,7 +219,7 @@ def test_intermittent_accepts_nominal_pause_and_one_sample_on_either_side(tmp_pa
 ))
 def test_cli_rejects_intermittent_pause_without_publishing(audit, capsys, dwell_ms, tail_size):
     _, output = audit
-    trace = write_cycle_trace(output.parent, 100, dwell_ms, tail_size)
+    trace = write_cycle_trace(output.parent, dwell_ms=dwell_ms, tail_size=tail_size)
 
     with pytest.raises(SystemExit) as exc:
         wiper_timing.main()
@@ -234,19 +234,51 @@ def test_cli_rejects_intermittent_pause_without_publishing(audit, capsys, dwell_
 
 
 def test_valid_intermittent_pause_before_final_start_keeps_complete_cycles(tmp_path):
-    trace = write_cycle_trace(tmp_path, 100, tail_size=1)
+    trace = write_cycle_trace(tmp_path, tail_size=1)
     assert len(load_cycles(trace)["Intermittent"]) == 2
 
 
-def write_cycle_trace(tmp_path, fast_duration_ms, dwell_ms=2400, tail_size=0):
+@pytest.mark.parametrize(("swap_modes", "fast_to_off_ms", "error"), (
+    (True, 800, "Slow cycle 1: declared cycle 800 ms, expected 1200 ms"),
+    (False, 1200, "FastToOff cycle 1: declared cycle 1200 ms, expected 800 ms"),
+))
+def test_cli_rejects_duration_for_scenario(audit, capsys, swap_modes, fast_to_off_ms, error):
+    _, output = audit
+    trace = write_cycle_trace(output.parent, fast_to_off_ms=fast_to_off_ms)
+    if swap_modes:
+        contents = trace.read_text(encoding="utf-8")
+        trace.write_text(contents.replace("Slow,", "Swap,").replace("Fast,", "Slow,")
+                         .replace("Swap,", "Fast,"), encoding="utf-8")
+
+    with pytest.raises(SystemExit) as exc:
+        wiper_timing.main()
+
+    assert exc.value.code == 1
+    assert error in capsys.readouterr().err
+    assert not output.exists()
+
+
+def test_duration_validation_includes_final_incomplete_cycle(tmp_path):
+    trace = write_cycle_trace(tmp_path, tail_size=2)
+    contents = trace.read_text(encoding="utf-8")
+    trace.write_text(contents.replace("Intermittent,reverse,7800,0.5,1200",
+                                      "Intermittent,reverse,7800,0.5,800"), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="Intermittent cycle 3: declared cycle 800 ms, expected 1200 ms"):
+        load_cycles(trace)
+
+
+def write_cycle_trace(tmp_path, *, fast_duration_ms=800, fast_observed_ms=800,
+                      dwell_ms=2400, tail_size=0, fast_to_off_ms=800):
     trace = tmp_path / "events.csv"
     rows = ["scenario,event,t_ms,phase,cycle_ms"]
-    for scenario, starts in (
-        ("Intermittent", (0, 100 + (2400 if tail_size else dwell_ms))), ("Slow", (0, 100)),
-        ("Fast", (0, 100)), ("FastToOff", (0,)),
+    for scenario, duration, observed_ms, starts in (
+        ("Intermittent", 1200, 1200, (0, 1200 + (2400 if tail_size else dwell_ms))),
+        ("Slow", 1200, 1200, (0, 1200)),
+        ("Fast", fast_duration_ms, fast_observed_ms, (0, fast_observed_ms)),
+        ("FastToOff", fast_to_off_ms, fast_to_off_ms, (0,)),
     ):
-        duration = fast_duration_ms if scenario == "Fast" else 100
-        reverse_offset, reverse_phase = 50, 0.5
+        reverse_offset, reverse_phase = observed_ms // 2, 0.5
         if math.isfinite(duration) and duration > 0:
             reverse_offset = math.ceil(duration / 2)
             reverse_phase = reverse_offset / duration
@@ -254,13 +286,13 @@ def write_cycle_trace(tmp_path, fast_duration_ms, dwell_ms=2400, tail_size=0):
             rows.extend((
                 f"{scenario},start,{start},0,{duration}",
                 f"{scenario},reverse,{start + reverse_offset},{reverse_phase},{duration}",
-                f"{scenario},park,{start + 100},0,{duration}",
+                f"{scenario},park,{start + observed_ms},0,{duration}",
             ))
         if scenario == "Intermittent" and tail_size:
-            tail_start = starts[-1] + 100 + dwell_ms
-            tail = [f"Intermittent,start,{tail_start},0,100",
-                    f"Intermittent,reverse,{tail_start + 50},0.5,100"]
+            tail_start = starts[-1] + observed_ms + dwell_ms
+            tail = [f"Intermittent,start,{tail_start},0,{duration}",
+                    f"Intermittent,reverse,{tail_start + duration / 2:g},0.5,{duration}"]
             rows.extend(tail[:tail_size])
-    rows.append("FastToOff,switch_off,20,0.2,100")
+    rows.append(f"FastToOff,switch_off,200,{200 / fast_to_off_ms},{fast_to_off_ms}")
     trace.write_text("\n".join(rows) + "\n", encoding="utf-8")
     return trace
