@@ -3996,3 +3996,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Tryb --expect wychwytuje powtórzone klucze od metrics do p99, zachowuje wiersz błędu i rozlicza pozostałe przebiegi. Sonda po zmianie potwierdziła pięć wariantów D3D12 0/1 i kod 2 oraz komplet z niezależnym przebiegiem i ostrzeżeniem. Testy D3D: 88 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Cztery bramki budżetowe GIS: 77 zaliczonych, kod 0. Łącznie z pakietem D3D: 165 zaliczeń.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b622-s25/plansza.py`, następnie obejrzenie PNG i publikacja WYNIKI.md.
