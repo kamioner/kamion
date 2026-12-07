@@ -4332,3 +4332,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 141, HANDOVER, ADR 0103, historia i test `dimensions` potwierdzają otwarte B-684. Obecna sygnatura łączy rozmiar i skrót RGB, przez co różne wymiary wykluczają duplikat i dają PASS.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b684-s25/proba.py przed` po przygotowaniu sondy na wejściach rundy 141.
+- Krok 2. Próba CLI na wejściach rundy 141 odtworzyła 4 fałszywe PASS (2 wejścia × 2 kolejności pogód). Kontrola i tryby pojedynczej pogody dały PASS/0, kopia 1:1 dała FAIL/1. Sonda uwzględnia komunikat o braku APK w archiwalnym wejściu.
+- Następny krok: `git diff -- scripts/gate3_evidence.py tests/gate3/test_editor_renders.py docs/adr/0103-gate3-side-by-side.md` po zmianie walidatora i regresji.
