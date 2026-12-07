@@ -4147,3 +4147,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - PASS offline. Sonda przed/po i kontrola treści JSON: 10/10 wadliwych prób kończy się kodem 2, obie kontrole zachowują 14 klatek i 13 czystych przekroczeń. Testy PCPerf i budżetów GIS 540/540, perf 179/179, audio 363/363 z jednym ostrzeżeniem Welcha.
 - Obejrzano PNG sondy oraz archiwum High clear i overcast. Unity 0 uruchomień, kafle do odświeżenia 0. Dowody i `WYNIKI.md` skopiowano do centralnego `artifacts/codex-b648-s25` i porównano SHA-256.
 - Następny krok lidera po publikacji #12: `git diff 28cfad285..codex-b648-s25`, integracja oraz przyjęcie lub odrzucenie dwóch kopii śladu przejazdu High według komendy w WYNIKI.md.
+
+### codex-backlog-r127-s25 — przegląd zakresu
+- Przeczytano zasady, raport rundy 126 oraz kontrakty ADR 0240 i 0266. Wykluczono wymóg pary startów z B-374 jako wcześniej zgłoszony. Do pomiaru wybrano kandydatów z audytu cieni i agregatu ciemnych tonów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r127-s25/proba.py`.
