@@ -3988,3 +3988,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Kontrola nagłówków, diagnoza JSON i regresje wdrożone. Sonda po zmianie: 10 odmów z kodem 2 i 2 zgodne kontrole z kodem 0. Testy atrybucji: 125 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b621-s25 · B-621
+- Kwerenda kodu i raportów potwierdziła lukę po B-598. Przeczytano reguły i ADR wskazane w rundzie 114.
+- Sonda bazowa: poprawny postój 326/326 PASS, zwolnienie przy 120 s 325/326 FAIL, cofnięcie i NaN 325/325 PASS. Brak kolumny t kończy CLI kodem 1.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`.
+- Walidacja t działa przed wyznaczeniem okna; oba raporty wskazują pierwszą wadę i źródłowy CSV. Dla braku kolumny wskazują nagłówek.
+- Sonda po zmianie: 7/7 wadliwych osi bez zaliczenia, każda z kodem CLI 0; trzy poprawne osie zachowują werdykt i pokrycie. Dodano regresje CLI.
+- Następny krok: `Get-Content artifacts/codex-b621-s25/pytest.log,artifacts/codex-b621-s25/audio.log,artifacts/codex-b621-s25/perf.log`, porównać i obejrzeć PNG.
+- Odbiór offline zakończony: 194 telemetria/GIS, 343 audio (1 ostrzeżenie Welch), 137 tools/perf. Obejrzano PNG sondy i cztery ujęcia archiwalne High clear/overcast.
+- WYNIKI.md i dowody skopiowane do centralnych artifacts/codex-b621-s25. Świeży pomiar #12 UNVERIFIED, 0 kafli do odświeżenia.
+- Następny krok lidera po publikacji #12: `git diff 3faa34124..codex-b621-s25 -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py` i kontrola postoju według WYNIKI.md.
