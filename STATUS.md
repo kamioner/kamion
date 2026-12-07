@@ -4538,3 +4538,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b718-s25 · rozpoznanie
 - B-718 otwarty w bazie 4d1265202. Kod i B-706 potwierdzają kontrolę tylko maski. HANDOVER i raporty wskazują rundę 156 jako źródło reprodukcji obu wariantów High.
 - Następny krok: wdrożyć kontrolę kadru i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py tests/scripts/test_dark_accents.py`.
+
+### codex-b718-s25 · walidacja wejścia
+- `--strict` sprawdza kadr i maskę przed RGB. Statusy `non_opaque_frame` i `non_opaque_mask` wskazują plik. Współdzielony odczyt PNG zachowuje precyzję 16 bitów. Dodano regresje kadru i aneks ADR 0060.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b718-s25/proba.py` i porównać obie pogody.
