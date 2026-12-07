@@ -4202,3 +4202,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
 - Krok 4. Offline zaliczone: 186 testów perf, 77 GIS i 367 audio (jedno ostrzeżenie Welcha). Obejrzano PNG przed/po i skopiowano raport z dowodami do centralnych artefaktów. Kafle do odświeżenia: 0. Unity i visual-qa nieuruchamiane.
 - Następny krok dla lidera po publikacji #12: `git cherry-pick b43a72dcf`, potem sonda z tools/perf według WYNIKI.md.
+
+## codex-backlog-r132-s25
+
+- Krok 1. Przeczytano reguły projektu, anti-slop, HANDOVER i raport rundy 131. Zakres to propozycje offline w osobnych plikach, z wyłączeniem ścieżki budowy #12.
+- Następny krok: `git ls-files scripts tools | rg '\.py$|\.ps1$'` oraz kwerenda wcześniejszych raportów dla znalezionych kandydatów.
