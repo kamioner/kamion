@@ -159,6 +159,35 @@ def test_cli_reports_missing_frame_and_keeps_complete_metrics(camera_folders, ro
     assert result.stderr.splitlines() == [f"a-gap: missing {role} PNG: {missing}"]
 
 
+@pytest.mark.parametrize("role", ["on", "off", "solid"])
+@pytest.mark.parametrize("cameras", [(), ("a-gap", "b-good")], ids=["auto", "explicit"])
+@pytest.mark.parametrize("damage", ["truncated", "unrecognized"])
+def test_cli_reports_unreadable_frame_and_keeps_other_camera(camera_folders, role, cameras, damage):
+    path = camera_folders[role] / "a-gap.png"
+    if damage == "truncated":
+        path.write_bytes(path.read_bytes()[:48])
+        with Image.open(path) as frame:
+            assert frame.size == (96, 48)
+            with pytest.raises(OSError, match="truncated"):
+                frame.load()
+        reason = "truncated"
+    else:
+        path.write_bytes(b"not an image")
+        reason = "cannot identify image file"
+
+    result = run_cli(camera_folders.values(), "--require-wire", *cameras)
+
+    assert result.returncode == 1
+    (diagnostic,) = result.stderr.splitlines()
+    assert diagnostic.startswith(f"a-gap: cannot read {role} PNG: {path}:")
+    assert reason in diagnostic
+    (line,) = result.stdout.splitlines()
+    camera, payload = line.split(maxsplit=1)
+    assert camera == "b-good"
+    metrics = json.loads(payload)
+    assert (metrics["wire_px"], metrics["gaps_gt2px"], metrics["coverage_pct"]) == (80, 0, 100.0)
+
+
 def test_cli_checks_only_explicit_cameras(camera_folders):
     missing = camera_folders["solid"] / "a-gap.png"
     missing.unlink()
