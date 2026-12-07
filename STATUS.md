@@ -4259,3 +4259,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby potwierdziły trzy luki. Duplikat vel_y zmienia FAIL na PASS, NaN czasu usuwa klatki z raportu GPU, a wadliwy licznik znaków zmienia tempo lub przerywa audyt GPS. Starszy ślad próbny zastąpiono zgodnym schematem z B-636.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_gate12_telemetry.py tools/perf/tests/test_p99_gpu.py tools/audio/tests/test_voice_qa.py
+
+- Krok 3. Osobne sesje pytest: 207 GIS/Gate 1–2 (w tym 77 budżetowych), 13 GPU i 22 GPS z ostrzeżeniem Welcha. Wspólna sesja miała konflikt conftest.py i importu p99_gpu. Obejrzano planszę prób i archiwum High w obu pogodach. Cztery źródłowe PNG mają zgodne SHA-256.
+- Następny krok: Get-Content artifacts/codex-backlog-r136-s25/WYNIKI.md po zapisaniu raportu, potem porównanie kopii w centralnych artefaktach.
