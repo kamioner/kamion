@@ -4570,3 +4570,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b721-s25 · bramki offline
 - Cztery zestawy testów GIS dały 77 wyników PASS. Uruchomione z tools/perf testy dały 259 wyników PASS.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','tools/audio/clip_audit.py','--strict','--output','artifacts/codex-b721-s25/bank.csv')`.
+
+### codex-b721-s25 · przekazanie
+- Audyt całego banku worktree dał kod 0, 398 pomiarów, manifest 89/89. Łącznie 754 testy PASS. WYNIKI.md, oba PNG, CSV i logi są w artefaktach w worktree oraz w centralnym katalogu. Odświeżanie kafli: 0.
+- Następny krok lidera po publikacji #12: `git diff 08371b2ca..codex-b721-s25`, potem uruchomienie poleceń odbioru z WYNIKI.md na banku wydania #12.
