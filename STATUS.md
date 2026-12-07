@@ -4284,3 +4284,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu i dodaniu regresji, z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`.
 - Krok 3. CLI zgłasza każde puste okno przed bootstrapem i zapisem. Dodano regresje oraz kontrakt w README. Pierwsze uruchomienie znalazło błąd danych testowych: `make_rows` używa czasu klatki do wyznaczania osi czasu. Poprawiono próbkę, ustawiając czasy jawnie.
 - Następny krok, z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`; po nim uruchomić `proba.py po`.
+- Krok 4. Sonda przed/po i wywołanie modułu potwierdziły kod 2 dla pustych okien, zachowanie istniejącego raportu i cztery identyczne raporty kontrolne. Perf 200, GIS 77, audio 383 zaliczone. Obejrzano PNG CLI oraz archiwalne PNG High clear/overcast.
+- WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git show 0c87892a9`, następnie sonda mobilna i planowy odbiór High według raportu.
