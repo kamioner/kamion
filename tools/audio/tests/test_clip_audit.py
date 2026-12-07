@@ -323,6 +323,8 @@ def test_unreadable_clip_csv(tmp_path, monkeypatch, capsys, failure, strict, sta
     tone = 0.1 * np.sin(2 * np.pi * 1000 * np.arange(RATE) / RATE)
     if with_reference:
         sf.write(reference, tone, RATE, subtype="PCM_16")
+    else:
+        reference.write_bytes(b"Not audio")
     if failure == "ogg":
         clip.write_bytes(b"OggS damaged header")
     else:
@@ -372,17 +374,24 @@ def test_unreadable_clip_csv(tmp_path, monkeypatch, capsys, failure, strict, sta
     assert "Traceback" not in captured.err
     with output.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
-    assert len(rows) == 1 + with_reference
-    bad = rows[0]
+    bad, other = rows
     assert bad["path"] == clip.relative_to(audio).as_posix()
     assert bad["el_manifest_status"] == "present"
     assert bad["flags"] == "decode_error"
     assert bad["audio_decode_error"] and bad["audio_decode_error"] in captured.err
+    if failure == "fmt":
+        assert "fmt" in bad["audio_decode_error"]
+        assert str(clip) not in bad["audio_decode_error"]
     assert all(not bad.get(field) for field in ("frames", "lufs_i", "rms_dbfs", "sha256", "delta_lu"))
     if with_reference:
-        assert rows[1]["frames"] == str(RATE)
-        assert rows[1]["lufs_i"]
-        assert rows[1]["audio_decode_error"] == ""
+        assert other["frames"] == str(RATE)
+        assert other["lufs_i"]
+        assert other["audio_decode_error"] == ""
+    else:
+        assert other["path"] == reference.relative_to(audio).as_posix()
+        assert other["flags"] == "decode_error"
+        assert other["audio_decode_error"] in captured.err
+        assert not other.get("frames")
 
 
 @pytest.mark.parametrize("references", [(), ("ext",), ("cab",), ("ext", "cab")],

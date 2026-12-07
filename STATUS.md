@@ -4558,3 +4558,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b721-s25 · poprawka audytu
 - Błędy odczytu klipu zapisują diagnostykę w CSV i stderr. Walidacja RIFF zachowuje dotychczasowe pola, a porównania RMS korzystają z wierszy z pomiarem. Dodano regresje WAV, OGG, odczytu i niedostępnej referencji.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+### codex-b721-s25 · przenośna diagnostyka
+- Pierwsza próba ujawniła, że libsndfile dołączał ścieżkę bezwzględną do komunikatu w CSV. Kolumna przechowuje teraz przyczynę, a ścieżka pozostaje w oddzielnym polu i w stderr. Próba wyłącznie wadliwego banku obejmuje dwa pliki.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b721-s25/proba.py','C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r157-s25/proba.py','artifacts/codex-b721-s25')`.

@@ -189,7 +189,11 @@ def read_clip(path: Path, strict: bool):
         samples, rate = sf.read(path, always_2d=True)
         with path.open("rb") as stream:
             sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
-    except (OSError, sf.SoundFileError) as error:
+    except OSError as error:
+        raise ClipReadError(error.strerror or str(error)) from error
+    except sf.LibsndfileError as error:
+        raise ClipReadError(error.error_string) from error
+    except sf.SoundFileError as error:
         raise ClipReadError(str(error)) from error
     if not len(samples) or not np.isfinite(samples).all() or samples.shape[1] > 2:
         raise ClipReadError("expected nonempty finite mono/stereo audio")
