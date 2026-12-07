@@ -10,7 +10,7 @@ diff = luminance(off) - luminance(on) (> 0 where the streak layer darkens the wa
 Usage: uv run --project tools/worldgen python scripts/runoff_ab.py <dir_on> <dir_off> [cam ...]
 Without camera IDs, PNGs on either side determine which cameras to check.
 If neither directory contains camera PNGs, the command reports both paths and exits with status 1.
-Missing or unreadable PNGs and pairs with different dimensions are reported on stderr.
+Missing, unreadable or non-opaque PNGs and pairs with different dimensions are reported on stderr.
 Valid pairs still produce metrics, and the command exits with status 1 if any pair
 was rejected.
 """
@@ -25,18 +25,28 @@ from PIL import Image
 LUMA_SCALE = 10_000
 
 
-def read_luminance_units(p):
+def read_luminance_units(p, role):
     try:
         with Image.open(p) as image:
-            rgb = image.convert("RGB")
+            alpha = None
+            frame = image
+            if "A" not in frame.getbands() and "transparency" in frame.info:
+                # Resolve transparency only for pixels that use the palette or color key.
+                frame = frame.convert("RGBA")
+            if "A" in frame.getbands():
+                alpha = frame.getchannel("A")
+            rgb = frame.convert("RGB")
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
         raise ValueError(f"cannot read PNG {p}: {exc}") from exc
+    if alpha is not None and alpha.getextrema()[0] < 255:
+        raise ValueError(f"non-opaque {role} PNG {p}: expected a fully opaque frame")
     a = np.asarray(rgb, dtype=np.int32)
     return 2126 * a[..., 0] + 7152 * a[..., 1] + 722 * a[..., 2]
 
 
 def measure(on, off):
-    on_lum, off_lum = read_luminance_units(on), read_luminance_units(off)
+    on_lum = read_luminance_units(on, "on")
+    off_lum = read_luminance_units(off, "off")
     if on_lum.shape != off_lum.shape:
         on_h, on_w = on_lum.shape
         off_h, off_w = off_lum.shape
