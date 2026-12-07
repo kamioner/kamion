@@ -137,8 +137,9 @@ def test_partial_checks_retained_wav_before_publishing(bank, monkeypatch, capsys
             assert (directory / ".gps-pack-publishing").is_dir()
         return hash_file(path)
 
-    monkeypatch.setattr(gps, "sha256", hash_under_lock)
-    assert run("--only", "1") == 1
+    with monkeypatch.context() as patch:
+        patch.setattr(gps, "sha256", hash_under_lock)
+        assert run("--only", "1") == 1
     output = capsys.readouterr()
     assert diagnostic in output.err
     assert "GPS_B03_01" in output.err and str(retained) in output.err
