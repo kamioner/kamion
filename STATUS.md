@@ -3993,3 +3993,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Kod, historia, HANDOVER i centralne WYNIKI potwierdzają otwarte B-622. Przeczytano ADR 0022, 0266 i 0291. W sondzie przed zmianą D3D12 zalicza 1/1 z kodem 0, gdy ujemne p99 jest pierwsze, a po odwróceniu kolejności daje 0/1 i kod 2. Równe wpisy oraz powtórzone frame_ms także dają 1/1 i kod 0.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b622-s25/proba.py po`.
+
+- Krok 2. Tryb --expect wychwytuje powtórzone klucze od metrics do p99, zachowuje wiersz błędu i rozlicza pozostałe przebiegi. Sonda po zmianie potwierdziła pięć wariantów D3D12 0/1 i kod 2 oraz komplet z niezależnym przebiegiem i ostrzeżeniem. Testy D3D: 88 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

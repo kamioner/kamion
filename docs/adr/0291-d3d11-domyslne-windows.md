@@ -151,3 +151,8 @@ Od B-588 w trybie `--expect` raport liczy się do pokrycia, gdy `metrics.frame_m
 dodatnią, skończoną liczbą JSON. Raport z brakującym lub wadliwym p99 pozostaje w tabeli.
 Ostrzeżenie wskazuje plik raportu, pole i jego wartość lub brak. Niedobór ważnych prób
 daje kod 2. Tryb diagnostyczny bez `--expect` zachowuje dotychczasowy odczyt archiwów.
+
+Od B-622 plan `--expect` wymaga pojedynczego wystąpienia każdego klucza na ścieżce
+`metrics.frame_ms.p99`. Powtórzenie daje wiersz błędu z nazwą przebiegu, ścieżką raportu i nazwą
+powielonego pola, także przy równych wartościach. Skrypt pomija ten przebieg w pokryciu i ostrzega
+o błędnym raporcie. Jeżeli pozostałe pomiary spełniają plan i warunki zgodności, kod wyjścia to 0.
