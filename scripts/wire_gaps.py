@@ -14,9 +14,9 @@ gaps_bright_bg counts gaps only where the background is sky / light (>= 100 leve
 The sample_status is measured or no_wire_sample. A zero wire_px means the continuity,
 coverage and contrast metrics are null. A zero bright_bg_wire_px means gaps_bright_bg is null.
 With explicit camera IDs, only those cameras are checked. Otherwise, cameras are discovered in all three directories.
-Each camera needs all three readable PNGs with matching pixel dimensions. Missing, unreadable or mismatched frames
-are reported to stderr and the affected camera is skipped. The command exits with status 1 if any camera fails
-validation or no cameras are discovered.
+Each camera needs all three readable PNGs with matching pixel dimensions and fully opaque decoded pixels.
+Missing, unreadable, transparent or mismatched frames are reported to stderr and the affected camera is skipped.
+The command exits with status 1 if any camera fails validation or no cameras are discovered.
 --require-wire also returns status 1 if any checked camera has no measurable wire sample.
 Complete triples are reported even when their sample is empty.
 Usage: uv run --project tools/worldgen --with scipy python scripts/wire_gaps.py [--require-wire] <dir_on> <dir_off> <dir_solid> [cam ...]
@@ -40,7 +40,7 @@ class FrameSizeMismatch(ValueError):
 
 
 class FrameReadError(ValueError):
-    """A camera frame could not be opened or decoded."""
+    """A camera frame could not be decoded as an opaque image."""
 
 
 def luminance_units(image):
@@ -56,8 +56,17 @@ def measure(on, off, solid):
             try:
                 frame = stack.enter_context(Image.open(path))
                 frame.load()
+                alpha = None
+                if "A" in frame.getbands():
+                    alpha = frame.getchannel("A")
+                elif "transparency" in frame.info:
+                    # Check the pixels that use a palette entry or transparent color.
+                    frame = frame.convert("RGBA")
+                    alpha = frame.getchannel("A")
             except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
                 raise FrameReadError(f"cannot read {role} PNG: {path}: {error}") from error
+            if alpha is not None and alpha.getextrema()[0] < 255:
+                raise FrameReadError(f"non-opaque {role} PNG: {path} (expected a fully opaque frame)")
             frames[role] = frame
         if not (frames["on"].size == frames["off"].size == frames["solid"].size):
             sizes = ", ".join(f"{role}={frame.width}x{frame.height}" for role, frame in frames.items())
