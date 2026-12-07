@@ -8,8 +8,9 @@ Sets without world frames report n=0 and null for unavailable aggregate values.
 Frames without enough grass pixels report grass_sat as null.
 Sets with unreadable frames report status "partial" and a list of errors.
 The CLI still writes the report and exits with code 2 if any set is partial.
-Comparison requires matching, nonempty sets of measured camera IDs and distinct
-full-resolution RGB frames within each directory. Its JSON report contains
+Comparison requires matching, nonempty sets of measured camera IDs, matching
+native dimensions per ID, and distinct full-resolution RGB frames within each
+directory. Its JSON report contains
 `comparison` and `sets`, even when the comparison is incomplete.
 """
 import argparse
@@ -46,7 +47,7 @@ def frame_stats(im: Image.Image, width=1024):
             "lt28": float((y < 28).mean() * 100), "sat50": float(np.median(sat))}
 
 
-def set_stats(d: Path, *, check_duplicates=False):
+def set_stats(d: Path, *, check_duplicates=False, native_sizes=None):
     frames = {}
     errors = []
     ids_by_pixels = {}
@@ -58,14 +59,17 @@ def set_stats(d: Path, *, check_duplicates=False):
         try:
             with Image.open(p) as source:
                 im = source.convert("RGB")
+            native_size = im.size
             if check_duplicates:
-                pixel_key = (im.size, hashlib.sha256(im.tobytes()).digest())
+                pixel_key = (native_size, hashlib.sha256(im.tobytes()).digest())
             frames[camera_id] = frame_stats(im)
         except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
             errors.append({"camera_id": camera_id, "reason": f"{type(exc).__name__}: {exc}"})
             continue
         if check_duplicates:
             ids_by_pixels.setdefault(pixel_key, []).append(camera_id)
+        if native_sizes is not None:
+            native_sizes[camera_id] = native_size
 
     result = {"dir": str(d), "n": len(frames)}
     if errors:
@@ -94,18 +98,32 @@ def set_stats(d: Path, *, check_duplicates=False):
             }}
 
 
-def compare_sets(baseline, candidate):
+def compare_sets(baseline, candidate, baseline_sizes, candidate_sizes):
     baseline_ids = baseline["frames"].keys()
     candidate_ids = candidate["frames"].keys()
     missing_ids = sorted(baseline_ids - candidate_ids)
     extra_ids = sorted(candidate_ids - baseline_ids)
     empty_dirs = [r["dir"] for r in (baseline, candidate) if not r["frames"]]
     invalid_frames = any(r.get("errors") or r.get("duplicate_camera_ids") for r in (baseline, candidate))
+    dimension_mismatches = [
+        {
+            "camera_id": camera_id,
+            "baseline_dir": baseline["dir"],
+            "candidate_dir": candidate["dir"],
+            "baseline_size": baseline_sizes[camera_id],
+            "candidate_size": candidate_sizes[camera_id],
+        }
+        for camera_id in sorted(baseline_ids & candidate_ids)
+        if baseline_sizes[camera_id] != candidate_sizes[camera_id]
+    ]
     return {
-        "status": "incomplete" if missing_ids or extra_ids or empty_dirs or invalid_frames else "complete",
+        "status": "incomplete" if (
+            missing_ids or extra_ids or empty_dirs or invalid_frames or dimension_mismatches
+        ) else "complete",
         "missing_ids": missing_ids,
         "extra_ids": extra_ids,
         "empty_dirs": empty_dirs,
+        "dimension_mismatches": dimension_mismatches,
     }
 
 
@@ -113,11 +131,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Measure dark accents in WorldC control frames.", allow_abbrev=False)
     parser.add_argument("dirs", nargs="*", type=Path, metavar="DIR")
     parser.add_argument("--json", type=Path, metavar="OUT")
-    parser.add_argument("--compare", action="store_true", help="compare camera coverage and check for duplicate frames")
+    parser.add_argument("--compare", action="store_true",
+                        help="compare camera coverage and native dimensions and check for duplicate frames")
     args = parser.parse_intermixed_args()
     if args.compare and len(args.dirs) != 2:
         parser.error("--compare requires exactly two directories: baseline and candidate")
-    res = [set_stats(d, check_duplicates=args.compare) for d in args.dirs]
+    native_sizes = [{}, {}] if args.compare else [None] * len(args.dirs)
+    res = [
+        set_stats(d, check_duplicates=args.compare, native_sizes=sizes)
+        for d, sizes in zip(args.dirs, native_sizes, strict=True)
+    ]
     for r in res:
         errors = r.get("errors", [])
         for error in errors:
@@ -135,7 +158,7 @@ if __name__ == "__main__":
     failed = any(r.get("errors") for r in res)
     if args.compare:
         baseline, candidate = res
-        comparison = compare_sets(baseline, candidate)
+        comparison = compare_sets(baseline, candidate, *native_sizes)
         failed = comparison["status"] == "incomplete"
         report = {"comparison": comparison, "sets": res}
         message = f"Comparison {comparison['status']}: baseline {baseline['dir']}, candidate {candidate['dir']}"
@@ -146,6 +169,12 @@ if __name__ == "__main__":
                   file=sys.stderr)
             for directory in comparison["empty_dirs"]:
                 print(f"{directory}: no measured world camera IDs", file=sys.stderr)
+            for mismatch in comparison["dimension_mismatches"]:
+                bw, bh = mismatch["baseline_size"]
+                cw, ch = mismatch["candidate_size"]
+                print(f"{mismatch['camera_id']}.png: native dimensions differ: "
+                      f"{mismatch['baseline_dir']} ({bw}x{bh}) vs {mismatch['candidate_dir']} ({cw}x{ch})",
+                      file=sys.stderr)
         else:
             print(f"{message}; {baseline['n']} matching camera IDs")
     if args.json:

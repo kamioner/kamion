@@ -124,6 +124,16 @@ JSON zapisuje grupy w `sets[].duplicate_camera_ids` w dotkniętym katalogu
 i oznacza `comparison.status` jako `incomplete`. Skrypt nadal zapisuje wszystkie
 zmierzone statystyki i zwraca kod 2. Samodzielny pomiar działa jak dotychczas.
 
+## Aneks B-711 · natywne wymiary par kadrów
+
+W trybie `--compare` każda kamera zmierzona w obu katalogach musi mieć tę samą
+natywną szerokość i wysokość w obu PNG. Różne kamery mogą mieć różne rozdzielczości.
+Skrypt zapisuje wymiary przed przeskalowaniem do pomiaru. Rozbieżność oznacza
+`comparison.status: "incomplete"` i kod 2. Stderr oraz lista
+`comparison.dimension_mismatches` w JSON podają ID, katalogi i oba rozmiary
+w kolejności od katalogu bazowego do porównywanego. Rozmiary w JSON są parami
+`[szerokość, wysokość]`. Raport zachowuje metryki obu zestawów.
+
 ## Aneks B-686 · skalowanie koloru żywopłotu
 
 `scripts/hedge-metrics.py` rozpoznaje piksele maski magenta w rozdzielczości

@@ -226,6 +226,7 @@ def test_compare_measured_camera_ids(
     assert report["comparison"] == {
         "status": status, "missing_ids": missing, "extra_ids": extra,
         "empty_dirs": [str(tmp_path / name) for name in empty_dirs],
+        "dimension_mismatches": [],
     }
     summary = result.stderr if incomplete else result.stdout
     assert f"Comparison {status}: baseline {baseline}, candidate {candidate}" in summary
@@ -284,6 +285,7 @@ def test_compare_reports_duplicate_rgb_frames_and_keeps_metrics(tmp_path, side, 
     report = json.loads(output.read_bytes(), parse_constant=reject_nonfinite)
     assert report["comparison"] == {
         "status": "incomplete", "missing_ids": [], "extra_ids": [], "empty_dirs": [],
+        "dimension_mismatches": [],
     }
     for row in report["sets"]:
         assert row.pop("duplicate_camera_ids", None) == ([["edge-a", "edge-b"]] if row["dir"] == str(folder) else None)
@@ -306,3 +308,53 @@ def test_compare_uses_full_resolution_pixels_and_dimensions(tmp_path):
     result = set_stats(tmp_path, check_duplicates=True)
     assert result["n"] == 3
     assert "duplicate_camera_ids" not in result
+
+
+@pytest.mark.parametrize("candidate_size", [(2048, 64), (1024, 32), (2048, 32), (1024, 64)])
+def test_compare_matches_native_dimensions_per_camera(tmp_path, candidate_size):
+    baseline, candidate = (tmp_path / name for name in ("baseline", "candidate"))
+    baseline_size = (2048, 64)
+    for folder, size in ((baseline, baseline_size), (candidate, candidate_size)):
+        folder.mkdir()
+        Image.new("RGB", size, "gray").save(folder / "edge-a.png")
+        Image.new("RGB", (192, 108), "white").save(folder / "edge-b.png")
+    output = tmp_path / "report.json"
+
+    def measure(*args):
+        run = subprocess.run(
+            [sys.executable, "-X", "utf8", "-B", str(SCRIPT), *map(str, args), "--json", str(output)],
+            capture_output=True, encoding="utf-8", check=False,
+        )
+        return run, json.loads(output.read_bytes(), parse_constant=reject_nonfinite)
+
+    measured, sets = measure(baseline, candidate)
+    assert measured.returncode == 0
+    assert measured.stderr == ""
+    assert [row["n"] for row in sets] == [2, 2]
+    assert sets[0]["mean"] == sets[1]["mean"]
+
+    for dirs, sizes, expected_sets in (
+        ((baseline, candidate), (baseline_size, candidate_size), sets),
+        ((candidate, baseline), (candidate_size, baseline_size), sets[::-1]),
+    ):
+        run, report = measure("--compare", *dirs)
+        assert report["sets"] == expected_sets
+        comparison = report["comparison"]
+        assert comparison["missing_ids"] == comparison["extra_ids"] == comparison["empty_dirs"] == []
+        if candidate_size == baseline_size:
+            assert run.returncode == 0
+            assert run.stderr == ""
+            assert comparison["status"] == "complete"
+            assert comparison["dimension_mismatches"] == []
+        else:
+            assert run.returncode == 2
+            assert comparison["status"] == "incomplete"
+            assert comparison["dimension_mismatches"] == [{
+                "camera_id": "edge-a",
+                "baseline_dir": str(dirs[0]),
+                "candidate_dir": str(dirs[1]),
+                "baseline_size": list(sizes[0]),
+                "candidate_size": list(sizes[1]),
+            }]
+            first, second = ("x".join(map(str, size)) for size in sizes)
+            assert f"edge-a.png: native dimensions differ: {dirs[0]} ({first}) vs {dirs[1]} ({second})" in run.stderr
