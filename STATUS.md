@@ -4106,3 +4106,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Runda 122, HANDOVER, ADR 0355 i historia audytu potwierdzają otwarte B-643. Runner próbuje co 1 ms, a WiperDrive deklaruje pauzę 2,40 s. Kod nadal sprawdza jedynie dodatni odstęp między dwiema pełnymi sekwencjami Intermittent.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b643-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą dała kod 0, 52 wiersze i 4 pliki dla wszystkich 9 wejść, także przy przerwie 1 ms i odstępie 2402 ms przed niepełnym cyklem.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b643-s25/proba.py po`.
