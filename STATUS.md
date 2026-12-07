@@ -4542,3 +4542,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b718-s25 · walidacja wejścia
 - `--strict` sprawdza kadr i maskę przed RGB. Statusy `non_opaque_frame` i `non_opaque_mask` wskazują plik. Współdzielony odczyt PNG zachowuje precyzję 16 bitów. Dodano regresje kadru i aneks ADR 0060.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b718-s25/proba.py` i porównać obie pogody.
+
+### codex-b718-s25 · próby przed i po
+- Obejrzano obie plansze z archiwum High. Cztery kopie z alfą 0 zmieniły kod 0 na 2. Kontrole zachowały w `side` 66 980 / 67 373 px i p50 29,3% / 14,9%. We wszystkich próbach zachowano `approach`. Tryb zwykły odtworzył wyniki sprzed poprawki.
+- Następny krok: `Get-Content artifacts/codex-b718-s25/pytest-*.log -Tail 10`, uzupełnić WYNIKI.md po zakończeniu pytest i skopiować dowody do centralnych artefaktów.
