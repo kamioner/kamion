@@ -4053,3 +4053,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda przed/po potwierdziła 5 odrzuconych wadliwych śladów i 4 zachowane przebiegi. Porównano bajtowo poprawne wyniki i obejrzano planszę sondy oraz archiwum High clear/overcast z rundy 118.
 - Następny krok po zakończeniu pytest: `Get-Content artifacts/codex-b634-s25/pytest-audio.log,artifacts/codex-b634-s25/pytest-gis.log`.
+
+- Krok 4. Odbiór offline zakończony. 354 testy audio zdane (jedno ostrzeżenie Welcha) i 77 testów GIS zdanych. Raport i dowody skopiowane do centralnych artefaktów i sprawdzone przez SHA-256. Ślady playera #12 UNVERIFIED, 0 kafli do odświeżenia.
+- Następny krok lidera po publikacji #12: `git diff 4ddd169a8..codex-b634-s25`, następnie integracja i planowa kontrola audio według WYNIKI.md.
