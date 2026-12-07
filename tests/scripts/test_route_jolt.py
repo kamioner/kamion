@@ -111,27 +111,40 @@ def test_finite_control_keeps_all_four_steps(tmp_path, monkeypatch, capsys):
     assert "|dv| median 0.0200, p99 0.040, max 0.040 m/s" in text
 
 
-@pytest.mark.parametrize(("velocity", "diagnostic"), [
-    (("NaN", 0, 0), "vel_x=NaN"),
-    ((0, "Inf", 0), "vel_y=Inf"),
-    ((0, 0, "-Inf"), "vel_z=-Inf"),
-])
-def test_non_finite_velocity_excludes_both_pairs(tmp_path, monkeypatch, capsys, velocity, diagnostic):
+@pytest.mark.parametrize(("axis", "column"), [(0, "vel_x"), (1, "vel_y"), (2, "vel_z")])
+@pytest.mark.parametrize("bad_value", ["", "n/a", "NaN", "Inf", "-Inf"])
+def test_invalid_velocity_excludes_both_pairs(tmp_path, monkeypatch, capsys, axis, column, bad_value):
+    velocity = tuple(bad_value if i == axis else 0 for i in range(3))
     text = report(tmp_path, monkeypatch, capsys,
-                  zip((0, 0.01, 0.02, 0.03, 0.04), (0, 0.01, velocity, 0.05, 0.09)),
+                  zip((0, 0.01, 0.02, 0.03, 0.04), (0, 0.01, velocity, 1, 1.01)),
                   "--wheels", exit_code=1)
-    assert f"CSV line 4: non-finite velocity ({diagnostic})" in text
+    assert f"{tmp_path / 'drive.csv'}: CSV line 4: invalid velocity ({column}={bad_value!r})" in text
     assert "2 valid steps, 0 time breaks" in text
-    assert "1 invalid velocity samples, 2 otherwise continuous steps excluded" in text
-    assert "|dv| median 0.0250, p99 0.040, max 0.040 m/s" in text
-    ranked = [line.split()[1:4] for line in text.splitlines() if line.startswith("  |dv|")]
-    assert ranked == [["0.040", "m/s", "s=4.0"], ["0.010", "m/s", "s=1.0"]]
+    assert "partial analysis: 1 invalid velocity samples, 2 otherwise continuous steps excluded" in text
+    assert "|dv| median 0.0100, p99 0.010, max 0.010 m/s" in text
+    ranked = [line.split()[3] for line in text.splitlines() if line.startswith("  |dv|")]
+    assert set(ranked) == {"s=1.0", "s=4.0"}
+    wheel_rows = [line.split()[1] for line in text.splitlines() if "front:" in line]
+    assert wheel_rows == ranked[:1]
+
+
+@pytest.mark.parametrize(("index", "bad_value"), [(0, ""), (4, "n/a")])
+def test_invalid_velocity_at_endpoint_excludes_one_pair(tmp_path, monkeypatch, capsys, index, bad_value):
+    speeds = [13.89, 13.90, 14.70, 14.71, 14.72]
+    speeds[index] = bad_value
+    text = report(tmp_path, monkeypatch, capsys, zip((0, 0.01, 0.02, 0.03, 0.04), speeds),
+                  "--wheels", exit_code=1)
+    assert f"CSV line {index + 2}: invalid velocity (vel_x={bad_value!r})" in text
+    assert "3 valid steps, 0 time breaks" in text
+    assert "1 invalid velocity samples, 1 otherwise continuous steps excluded" in text
+    assert "max 0.800 m/s" in text
+    assert "t=0.02 s=2.0 front:" in text
 
 
 def test_no_valid_pairs_with_invalid_velocity(tmp_path, monkeypatch, capsys):
     text = report(tmp_path, monkeypatch, capsys,
                   [(0, 0), (0.01, ("NaN", "Inf", 0)), (0.02, 0)], "--wheels", exit_code=1)
-    assert "vel_x=NaN, vel_y=Inf" in text
+    assert "vel_x='NaN', vel_y='Inf'" in text
     assert "0 valid steps, 0 time breaks" in text
     assert "no valid per-step |dv| samples" in text
     assert "|dv| median" not in text
@@ -139,10 +152,11 @@ def test_no_valid_pairs_with_invalid_velocity(tmp_path, monkeypatch, capsys):
 
 
 @pytest.mark.parametrize(("jolt_at", "stations"), [(3, ["s=3.0"]), (11, ["s=6.0", "s=11.0", "s=16.0"])])
+@pytest.mark.parametrize("bad_value", ["", "n/a", "NaN"])
 def test_wheel_context_stops_at_invalid_sample_and_time_break(
-    tmp_path, monkeypatch, capsys, jolt_at, stations,
+    tmp_path, monkeypatch, capsys, jolt_at, stations, bad_value,
 ):
-    samples = [(i / 100 + (1 if i >= 17 else 0), "NaN" if i == 5 else int(i >= jolt_at))
+    samples = [(i / 100 + (1 if i >= 17 else 0), bad_value if i == 5 else int(i >= jolt_at))
                for i in range(22)]
     text = report(tmp_path, monkeypatch, capsys, samples, "--wheels", exit_code=1)
     assert "18 valid steps, 1 time breaks" in text
@@ -197,26 +211,32 @@ def test_invalid_timestamp_splits_wheel_context_even_if_neighbors_are_one_step_a
     assert [line.split()[1] for line in wheel_rows] == ["s=8.0", "s=13.0"]
 
 
-def test_timestamp_diagnostic_counts_physical_lines_with_metadata(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize(("column", "label"), [("t", "timestamp"), ("vel_z", "velocity")])
+def test_diagnostic_counts_physical_lines_with_metadata(tmp_path, monkeypatch, capsys, column, label):
     trace = tmp_path / "drive.csv"
-    bad_time = "NaN\ninvalid"
+    bad_value = "NaN\ninvalid"
+    headers = HEADER.split(",")
     with trace.open("w", newline="", encoding="ascii") as output:
         writer = csv.writer(output)
-        writer.writerow((*HEADER.split(","), "config_id", "commit"))
+        writer.writerow((*headers, "config_id", "commit"))
         writer.writerow(("# run metadata",))
         writer.writerow(())
-        for i, t in enumerate(("+0.00", " .01 ", bad_time, "0.03", "0.04")):
-            writer.writerow((t, i / 100, 0, 0, i, 0, 0, 0, 0, 0, 35000, 0.06, 1, "laden40", "deadbeef"))
+        for i, t in enumerate(("+0.00", " .01 ", "0.02", "0.03", "0.04")):
+            row = [t, i / 100, 0, 0, i, 0, 0, 0, 0, 0, 35000, 0.06, 1, "laden40", "deadbeef"]
+            if i == 2:
+                row[headers.index(column)] = bad_value
+            writer.writerow(row)
 
     monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(trace)])
     with pytest.raises(SystemExit) as exc:
         runpy.run_path(str(SCRIPT), run_name="__main__")
 
     assert exc.value.code == 1
-    text = capsys.readouterr().out
-    assert f"{trace}: CSV line 6: invalid timestamp (t={bad_time!r})" in text
-    assert "partial analysis: 1 invalid timestamp samples" in text
-    assert "2 valid steps, 0 time breaks" in text
+    result = capsys.readouterr()
+    assert result.err == ""
+    assert f"{trace}: CSV line 6: invalid {label} ({column}={bad_value!r})" in result.out
+    assert f"partial analysis: 1 invalid {label} samples" in result.out
+    assert "2 valid steps, 0 time breaks" in result.out
 
 
 @pytest.mark.parametrize(("station", "code", "label"), [
