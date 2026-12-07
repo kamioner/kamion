@@ -13,6 +13,7 @@ import numpy as np
 from .formats import load_run_dir
 from .metrics import (
     THERMAL_STATUS_NAMES,
+    WindowAnalysis,
     analyze_diag_series,
     campose_alternation,
     compute_frame_metrics,
@@ -35,7 +36,7 @@ def _fmt(v, nd=2):
     return "n/a" if v is None else f"{v:.{nd}f}"
 
 
-def render_charts(run_dir: Path, out_dir: Path, rows, target_ms: float, windows) -> list[str]:
+def render_charts(run_dir: Path, out_dir: Path, rows, target_ms: float, windows: WindowAnalysis) -> list[str]:
     out_dir.mkdir(parents=True, exist_ok=True)
     t = np.array([r.t_s for r in rows])
     ft = np.array([r.frame_ms for r in rows])
@@ -57,16 +58,24 @@ def render_charts(run_dir: Path, out_dir: Path, rows, target_ms: float, windows)
     made.append(p.name)
 
     if windows.windows:
+        width = f"{windows.window_s:.15g} s"
         ws = windows.windows
         x = [w.t_start_s + windows.window_s / 2 for w in ws]
         fig, ax = plt.subplots(figsize=(10, 4))
-        ax.plot(x, [w.p95_ms for w in ws], lw=1.2, label="p95 w oknie 10 s")
-        ax.plot(x, [w.fps for w in ws], lw=1.2, label="FPS w oknie 10 s", color="tab:orange")
+        (p95,) = ax.plot(x, [w.p95_ms for w in ws], lw=1.2, label=f"p95 w oknie {width}")
+        (fps,) = ax.plot(x, [w.fps for w in ws], lw=1.2, label=f"FPS w oknie {width}", color="tab:orange")
         ax2 = ax.twinx()
-        ax2.plot(x, [w.alternation_pct for w in ws], lw=1, color="tab:red", alpha=0.6, label="naprzemienność %")
+        (alternation,) = ax2.plot(
+            x, [w.alternation_pct for w in ws], lw=1, color="tab:red", alpha=0.6,
+            label=f"naprzemienność w oknie {width}",
+        )
         ax2.set_ylabel("naprzemienność [%]")
         ax.set_xlabel("t [s]")
-        ax.set_title("Okna przesuwne 10 s: p95 / FPS / naprzemienność")
+        ax.set_title(f"Okna przesuwne {width}: p95 / FPS / naprzemienność")
+        ax2.legend(
+            handles=[p95, fps, alternation], loc="upper center",
+            bbox_to_anchor=(0.5, -0.16), ncols=3, fontsize=8,
+        )
         p = out_dir / "windows.png"
         fig.savefig(p, dpi=110, bbox_inches="tight")
         plt.close(fig)
@@ -116,7 +125,8 @@ def render_thermal_chart(run, out_dir: Path, therm) -> str | None:
     return p.name
 
 
-def build_report_md(run: dict, fm, windows, therm, quality, charts: list[str], target_fps: int) -> str:
+def build_report_md(run: dict, fm, windows: WindowAnalysis, therm, quality,
+                    charts: list[str], target_fps: int) -> str:
     run_dir = run["dir"]
     summary = run.get("summary") or {}
     metrics_json = run.get("metrics") or {}
@@ -171,21 +181,21 @@ def build_report_md(run: dict, fm, windows, therm, quality, charts: list[str], t
     lines.append(f"| janky frames (> 2x celu = {2.0 * fm.target_ms:.2f} ms) | {fm.janky_count} ({fm.janky_pct:.2f} %) |")
     lines.append(f"| skoki czasu klatki (|Δ| ≥ 0,5×cel; nie ADR 0152) | {fm.alternation_count}/{fm.n - 1} = {fm.alternation_pct:.2f} % |")
     lines.append("")
-    lines.append("## Okna przesuwne (10 s, krok 1 s)")
+    lines.append(f"## Okna przesuwne ({windows.window_s:.15g} s, krok {windows.stride_s:.15g} s)")
     lines.append("")
     if windows.worst_p95:
         w = windows.worst_p95
         lines.append(
-            f"- najgorsze okno wg p95: t={w.t_start_s:.0f}–{w.t_end_s:.0f} s, p95={w.p95_ms:.2f} ms, "
+            f"- najgorsze okno wg p95: t={w.t_start_s:.15g}–{w.t_end_s:.15g} s, p95={w.p95_ms:.2f} ms, "
             f"FPS={w.fps:.2f}, >1.5x={w.over_1_5x_pct:.1f} %, naprzemienność={w.alternation_pct:.1f} %"
         )
     if windows.worst_fps:
         w = windows.worst_fps
-        lines.append(f"- najgorsze okno wg FPS: t={w.t_start_s:.0f}–{w.t_end_s:.0f} s, FPS={w.fps:.2f}")
+        lines.append(f"- najgorsze okno wg FPS: t={w.t_start_s:.15g}–{w.t_end_s:.15g} s, FPS={w.fps:.2f}")
     if windows.worst_alternation:
         w = windows.worst_alternation
         lines.append(
-            f"- najgorsze okno wg naprzemienności: t={w.t_start_s:.0f}–{w.t_end_s:.0f} s, {w.alternation_pct:.1f} %"
+            f"- najgorsze okno wg naprzemienności: t={w.t_start_s:.15g}–{w.t_end_s:.15g} s, {w.alternation_pct:.1f} %"
         )
     lines.append("")
     lines.append("## Termika i PSS (serie [DIAG])")
