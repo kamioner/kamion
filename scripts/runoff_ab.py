@@ -11,11 +11,14 @@ Usage: uv run --project tools/worldgen python scripts/runoff_ab.py <dir_on> <dir
 Without camera IDs, PNGs on either side determine which cameras to check.
 If neither directory contains camera PNGs, the command reports both paths and exits with status 1.
 Missing, unreadable or non-opaque PNGs and pairs with different dimensions are reported on stderr.
+Among valid pairs, identical RGB frames under distinct camera IDs on the same side
+are reported on stderr, and all affected pairs are rejected.
 Valid pairs still produce metrics, and the command exits with status 1 if any pair
 was rejected.
 """
 import json
 import sys
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -25,7 +28,7 @@ from PIL import Image
 LUMA_SCALE = 10_000
 
 
-def read_luminance_units(p, role):
+def read_rgb(p, role):
     try:
         with Image.open(p) as image:
             alpha = None
@@ -40,18 +43,16 @@ def read_luminance_units(p, role):
         raise ValueError(f"cannot read PNG {p}: {exc}") from exc
     if alpha is not None and alpha.getextrema()[0] < 255:
         raise ValueError(f"non-opaque {role} PNG {p}: expected a fully opaque frame")
+    return rgb
+
+
+def luminance_units(rgb):
     a = np.asarray(rgb, dtype=np.int32)
     return 2126 * a[..., 0] + 7152 * a[..., 1] + 722 * a[..., 2]
 
 
 def measure(on, off):
-    on_lum = read_luminance_units(on, "on")
-    off_lum = read_luminance_units(off, "off")
-    if on_lum.shape != off_lum.shape:
-        on_h, on_w = on_lum.shape
-        off_h, off_w = off_lum.shape
-        raise ValueError(f"image dimensions differ (on {on_w}x{on_h}, off {off_w}x{off_h})")
-    darkening_units = off_lum - on_lum
+    darkening_units = luminance_units(off) - luminance_units(on)
     m = darkening_units >= 3 * LUMA_SCALE
     d = darkening_units / LUMA_SCALE
     gx = np.abs(np.diff(d, axis=1))
@@ -78,7 +79,9 @@ def main():
               file=sys.stderr)
         return 1
     status = 0
-    for cam in cams:
+    metrics_by_camera = {}
+    frames_by_side = {"on": {}, "off": {}}
+    for cam in dict.fromkeys(cams):
         a, b = d_on / f"{cam}.png", d_off / f"{cam}.png"
         missing = [side for side, path in (("on", a), ("off", b)) if not path.is_file()]
         if missing:
@@ -87,12 +90,32 @@ def main():
             status = 1
             continue
         try:
-            metrics = measure(a, b)
+            on, off = read_rgb(a, "on"), read_rgb(b, "off")
+            if on.size != off.size:
+                raise ValueError(
+                    f"image dimensions differ (on {on.width}x{on.height}, off {off.width}x{off.height})"
+                )
         except ValueError as exc:
             print(f"{cam}: {exc}", file=sys.stderr)
             status = 1
             continue
-        print(cam, json.dumps(metrics))
+        metrics_by_camera[cam] = measure(on, off)
+        for side, path, frame in (("on", a, on), ("off", b, off)):
+            key = (frame.size, sha256(frame.tobytes()).digest())
+            frames_by_side[side].setdefault(key, []).append((cam, path))
+
+    duplicates = set()
+    for side, groups in frames_by_side.items():
+        for members in groups.values():
+            if len(members) > 1:
+                duplicates.update(cam for cam, _ in members)
+                details = ", ".join(f"{cam} ({path})" for cam, path in members)
+                print(f"duplicate {side} RGB frames: {details}", file=sys.stderr)
+                status = 1
+
+    for cam in cams:
+        if cam in metrics_by_camera and cam not in duplicates:
+            print(cam, json.dumps(metrics_by_camera[cam]))
     return status
 
 

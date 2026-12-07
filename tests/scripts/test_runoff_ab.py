@@ -87,9 +87,10 @@ def test_runoff_top_share_is_invariant_when_disjoint_streaks_share_columns(tmp_p
     on.mkdir()
     off.mkdir()
     base = Image.new("RGB", (48, 36), (140, 140, 140))
-    for camera, lower_x in [("offset", 29), ("aligned", 12)]:
-        base.save(off / f"{camera}.png")
+    for camera, lower_x, corner in [("offset", 29, 139), ("aligned", 12, 140)]:
         frame = base.copy()
+        frame.putpixel((0, 0), (corner,) * 3)
+        frame.save(off / f"{camera}.png")
         draw = ImageDraw.Draw(frame)
         draw.rectangle((12, 6, 14, 7), fill=(120, 120, 120))
         draw.rectangle((lower_x, 20, lower_x + 2, 25), fill=(120, 120, 120))
@@ -304,21 +305,81 @@ def test_runoff_cli_rejects_non_opaque_frames_and_keeps_valid_pairs(runoff_pair,
     ]
 
 
-def test_runoff_cli_accepts_opaque_rgba_and_unused_palette_transparency(runoff_pair):
+@pytest.mark.parametrize("mode", ["RGBA", "P"])
+def test_runoff_cli_accepts_opaque_rgba_and_unused_palette_transparency(runoff_pair, mode):
     on, off, camera = runoff_pair
     for folder in (on, off):
-        with Image.open(folder / f"{camera}.png") as frame:
-            frame.convert("RGBA").save(folder / "opaque-rgba.png")
-            palette = frame.quantize()
-            palette.save(folder / "opaque-palette.png", transparency=255)
+        path = folder / f"{camera}.png"
+        with Image.open(path) as frame:
+            converted = frame.convert("RGBA") if mode == "RGBA" else frame.quantize()
+        options = {"transparency": 255} if mode == "P" else {}
+        converted.save(path, **options)
 
     result = subprocess.run(
-        [sys.executable, "-B", str(SCRIPT), str(on), str(off),
-         camera, "opaque-rgba", "opaque-palette"],
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off), camera],
         capture_output=True, text=True, check=True,
     )
     assert result.stderr == ""
-    rows = [line.split(" ", 1) for line in result.stdout.splitlines()]
-    assert [name for name, _ in rows] == [camera, "opaque-rgba", "opaque-palette"]
-    expected = {"px_ge3": 264, "p99_dark": 25.0, "vert_ratio": 9.78, "top_share": 0.5}
-    assert [json.loads(payload) for _, payload in rows] == [expected] * 3
+    name, payload = result.stdout.strip().split(" ", 1)
+    assert name == camera
+    assert json.loads(payload) == {
+        "px_ge3": 264, "p99_dark": 25.0, "vert_ratio": 9.78, "top_share": 0.5,
+    }
+
+
+@pytest.mark.parametrize("copied_sides", [("on",), ("off",), ("on", "off")])
+@pytest.mark.parametrize("rgba", [False, True], ids=["copy", "rgba"])
+@pytest.mark.parametrize("explicit", [False, True], ids=["auto", "explicit"])
+def test_runoff_cli_rejects_all_cameras_sharing_a_frame(runoff_pair, copied_sides, rgba, explicit):
+    on, off, camera = runoff_pair
+    duplicate = "photo_P11-063"
+    independent = "independent"
+    for folder in (on, off):
+        source = folder / f"{camera}.png"
+        target = folder / f"{duplicate}.png"
+        if folder.name not in copied_sides:
+            Image.new("RGB", (100, 60), (135, 120, 115)).save(target)
+        elif rgba:
+            with Image.open(source) as frame:
+                frame.convert("RGBA").save(target)
+            assert target.read_bytes() != source.read_bytes()
+        else:
+            target.write_bytes(source.read_bytes())
+        # An unchanged on/off pair is legitimate for one camera.
+        Image.new("RGB", (100, 60), (50, 60, 70)).save(folder / f"{independent}.png")
+
+    cmd = [sys.executable, "-B", str(SCRIPT), str(on), str(off)]
+    selection = [camera, independent, duplicate] if explicit else []
+    result = subprocess.run(cmd + selection, capture_output=True, text=True)
+    assert result.returncode == 1
+    name, payload = result.stdout.strip().split(" ", 1)
+    assert name == independent
+    assert json.loads(payload) == {
+        "px_ge3": 0, "p99_dark": 0.0, "vert_ratio": 0.0, "top_share": 0.0,
+    }
+    diagnostics = result.stderr.splitlines()
+    assert len(diagnostics) == len(copied_sides)
+    for side, diagnostic in zip(copied_sides, diagnostics):
+        assert diagnostic.startswith(f"duplicate {side} RGB frames:")
+        for cam in (camera, duplicate):
+            assert f"{cam} ({on.parent / side / (cam + '.png')})" in diagnostic
+
+
+def test_runoff_cli_scopes_duplicates_by_side_and_native_dimensions(tmp_path):
+    on, off = tmp_path / "on", tmp_path / "off"
+    on.mkdir()
+    off.mkdir()
+    for camera, size, gray_on, gray_off in [
+        ("a", (4, 8), 60, 120),
+        ("b", (4, 8), 120, 180),
+        ("c", (8, 4), 60, 120),
+    ]:
+        Image.new("L", size, gray_on).save(on / f"{camera}.png")
+        Image.new("L", size, gray_off).save(off / f"{camera}.png")
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off), "b", "c", "a", "a"],
+        capture_output=True, text=True, check=True,
+    )
+    assert result.stderr == ""
+    assert [line.split(" ", 1)[0] for line in result.stdout.splitlines()] == ["b", "c", "a", "a"]

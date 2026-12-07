@@ -4522,3 +4522,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b716-s25 · rozpoznanie
 - B-716 otwarty w bazie d16ec1971. Sprawdzono kod, historię, HANDOVER i raporty. Runda 155 dostarcza natywne kadry High 960 × 540 dla clear i overcast.
 - Następny krok: wdrożyć sprawdzanie duplikatów RGB w scripts/runoff_ab.py i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
+
+### codex-b716-s25 · walidacja wejścia
+- Dodano grupowanie poprawnych par po stronie A/B, wymiarach i SHA-256 zdekodowanego RGB. Raport pomija wszystkie ID w wykrytych grupach. Testy obejmują kopię on/off/pary, RGBA, obie metody wyboru kamer i zachowanie niezależnej pary.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b716-s25/proba.py`.
