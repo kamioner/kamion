@@ -4364,3 +4364,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b689-s25/proba.py` dla porównania raportów i kopii rzeczywistych metadanych.
 - Krok 4. Sprawdzono 13 przypadków przed i po. Odrzucono 7/7 duplikatów zamiast 2/7 przy zachowaniu pokrycia. Obejrzano planszę wyników i archiwalne kadry High clear/overcast. Skopiowano WYNIKI.md i dowody, potwierdzając zgodność SHA-256 108 plików. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show 3758404f8`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1` na zapisanej parze High/60 i jej kopii z duplikatem metadanych.
+
+## codex-b693-s25 · B-693
+
+- Krok 1. HANDOVER, raport rundy 144 i historia quality.py potwierdzają otwarte B-693. W 11 próbach bazowych ujemny FPS daje trzy fałszywe diagnozy blokady i wydłuża prawidłowy odcinek z 30 do 32 s.
+- Następny krok po wdrożeniu i dodaniu regresji — `git diff -- tools/perf/src/perfgate/quality.py tools/perf/tests/test_compare_quality.py tools/perf/README.md`.
