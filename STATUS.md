@@ -4415,3 +4415,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b698-s25 — B-698, odbiór archiwum i dodatkowe testy
 - Oryginały 0 → 0, pokrycie 2/2 w każdym zestawie i ten sam JSON. Jedna kopia, dwie kopie i RGB po ponownym zapisie PNG 0 → 1 z zachowaniem raportu. Ogólne A/B i `scan` 0 → 0. Obejrzano obie plansze High.
 - Dodatkowo audio 395 zaliczonych (1 ostrzeżenie Welch), `tools/perf` 248 zaliczonych. Następny krok po zapisie raportu: `git diff --check 1bdec0c66^ HEAD`.
+
+### codex-b698-s25 — B-698, raport końcowy
+- Zaliczone offline. `artifacts/codex-b698-s25/WYNIKI.md` zawiera plansze High, logi, propozycje wpisów i instrukcję odbioru #12. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git show 31c40169c` i odbiór świeżej pary według WYNIKI.md.
