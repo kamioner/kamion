@@ -3979,3 +3979,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły i raport rundy 113. Zapisano lokalny inwentarz raportów i sprawdzono kompletność rund 10–113.
 - Następny krok: `rg -n 'B-6(1[0-9]|20)' docs/owner/*BACKLOG* HANDOVER.md STATUS.md`, następnie dopasowanie kandydatów do wcześniejszych raportów i odtworzenie sond offline.
+
+- Krok 2. Sondy CLI potwierdziły trzy luki. Cofnięty czas i NaN dają fałszywy PASS postoju, kolejność dwóch pól p99 zmienia pokrycie D3D12 z 1 na 0, a ucięcie każdego z trzech kadrów przewodów usuwa oba pomiary z raportu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_gate12_telemetry.py tests/scripts/test_d3d_summary.py tests/scripts/test_wire_gaps.py`.
