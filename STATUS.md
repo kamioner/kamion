@@ -3999,3 +3999,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline zakończony: 194 telemetria/GIS, 343 audio (1 ostrzeżenie Welch), 137 tools/perf. Obejrzano PNG sondy i cztery ujęcia archiwalne High clear/overcast.
 - WYNIKI.md i dowody skopiowane do centralnych artifacts/codex-b621-s25. Świeży pomiar #12 UNVERIFIED, 0 kafli do odświeżenia.
 - Następny krok lidera po publikacji #12: `git diff 3faa34124..codex-b621-s25 -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py` i kontrola postoju według WYNIKI.md.
+
+## codex-b625-s25
+- Krok 1. Sprawdzono instrukcje, ADR 0271/0286/0328, HANDOVER, raporty i historię audytu. B-625 opisano w rundzie 115, a kod na bazie acce5e510 nadal analizuje komentarze razem z widoczną treścią.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/licenses/tests/test_audit.py -k html_comments`
