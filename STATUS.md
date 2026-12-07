@@ -4375,3 +4375,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff 97908b6f6..HEAD --stat` oraz porównanie czterech wyjść CLI z bazą w `artifacts/codex-b692-s25/dowody/r144`.
 - Krok 4. Powtórzono cztery próby rundy 144 przed i po. Zmienił się wyłącznie wzorzec RAM dla dwóch dokładnych przyrostów po 64 MiB w wariancie dziesiętnym. Obejrzano planszę CLI i archiwum High w clear/overcast. Raport i dowody przygotowano do przekazania. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show 7f56d3f6e`, następnie pomiar B-226 i `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/pcperf/boot_memory.py "$out/process.csv" "$out/events.csv"`.
+
+## codex-b697-s25 · B-697
+
+- Krok 1. Przeczytano reguły, ADR 0195 i raport rundy 145. Kod oraz historia i raporty potwierdzają otwarte B-697. Znaleziono archiwalne CSV .NET (212 kolumn), Unity (190) i solo (134).
+- Następny krok: git diff -- tools/telemetry/plot.py tests/scripts/test_telemetry_plot.py po ustaleniu kolejności i kolorów kół według ich nazw.
