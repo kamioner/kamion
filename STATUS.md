@@ -4460,3 +4460,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b706-s25 — B-706, reprodukcja
 - HANDOVER, raport rundy 150 i historia skryptu potwierdzają otwarte B-706. Na a7252c8b9 oba przezroczyste pasy dają kod 0 w obu pogodach. W overcast ukryta magenta zmienia 67 373 px / 14,9% na 161 213 px / 76,2%.
 - Następny krok po wdrożeniu kontroli maski: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_hedge_metrics.py`.
+
+### codex-b706-s25 — B-706, poprawka i porównanie archiwum
+- Tryb `--strict` sprawdza alfę maski przed konwersją do RGB. Dodano regresje dla dwóch ukrytych kolorów, alfy 254, PNG tRNS i zgodnych masek RGB/RGBA.
+- Sonda potwierdziła kody 0 → 2 dla obu wadliwych masek w High clear i overcast, komplet metryk kontroli i zachowany pomiar `approach`. Obejrzano obie plansze PNG. Następny krok: `git diff --check a7252c8b9 HEAD`, a następnie zapis raportu po zakończeniu testów.

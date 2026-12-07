@@ -5,8 +5,8 @@ inside the mask, with bilinear weights normalized by the local mask coverage.
 Frame and mask must have identical source dimensions. A mismatched pair is reported and skipped.
 An unreadable frame or mask is reported as invalid_image and does not stop the remaining pairs.
 
-With --strict, every selected camera must have a measurement. Incomplete runs still emit all
-results and exit with code 2.
+With --strict, every selected camera must have a measurement and its mask must be fully opaque.
+Incomplete runs still emit all results and exit with code 2.
 
 usage: python scripts/hedge-metrics.py <render dir> [ids...] [--json out] [--strict]
 """
@@ -35,7 +35,18 @@ def masked_rgb(frame, source_mask, sample_mask, size):
     return np.column_stack(channels) / coverage[:, None] / 255.0
 
 
-def stats(d: Path, cid: str):
+def has_transparent_pixels(image):
+    if "A" in image.getbands():
+        return image.getchannel("A").getextrema()[0] < 255
+    if "transparency" in image.info:
+        if image.mode == "I;16":
+            # Compare the native grayscale key before Pillow reduces it to 8 bits.
+            return np.any(np.asarray(image) == image.info["transparency"])
+        return image.convert("RGBA").getchannel("A").getextrema()[0] < 255
+    return False
+
+
+def stats(d: Path, cid: str, *, strict=False):
     f, m = d / f"{cid}.png", d / f"{cid}_mask.png"
     missing = [path.name for path in (f, m) if not path.exists()]
     if missing:
@@ -44,6 +55,8 @@ def stats(d: Path, cid: str):
     for role, path in (("frame", f), ("mask", m)):
         try:
             with Image.open(path) as image:
+                if strict and role == "mask" and has_transparent_pixels(image):
+                    return {"status": "non_opaque_mask", "role": role, "file": path.name}
                 # convert() decodes the full image and returns a copy independent of the file.
                 images.append(image.convert("RGB"))
         except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
@@ -74,13 +87,14 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path, help="directory containing render and mask PNGs")
     parser.add_argument("ids", nargs="*", help="camera IDs (defaults to the standard review cameras)")
     parser.add_argument("--json", type=Path, help="write the per-camera report to this file")
-    parser.add_argument("--strict", action="store_true", help="exit 2 if any selected camera has no measurement")
+    parser.add_argument("--strict", action="store_true",
+                        help="require an opaque mask and a measurement for every selected camera (exit 2 on failure)")
     args = parser.parse_intermixed_args()
 
     results = {}
     incomplete = False
     for cid in dict.fromkeys(args.ids or IDS):
-        result = stats(args.directory, cid)
+        result = stats(args.directory, cid, strict=args.strict)
         if args.strict and "p50" not in result:
             incomplete = True
             diagnostic = result

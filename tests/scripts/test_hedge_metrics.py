@@ -98,6 +98,62 @@ def test_strict_complete_pairs_keep_review_medians(tmp_path, monkeypatch, capsys
     assert capsys.readouterr().err == ""
 
 
+@pytest.mark.parametrize("kind", ["hidden_magenta", "hidden_black", "partial_alpha", "rgb_trns", "palette_trns",
+                                 "gray16_trns"])
+def test_strict_rejects_non_opaque_mask_and_keeps_other_camera(tmp_path, monkeypatch, capsys, kind):
+    size = (128, 64)
+    area = (20, 12, 107, 51)
+    write_pair(tmp_path, "side", size, area)
+    write_pair(tmp_path, "approach", size, area, color=(70, 47, 42))
+    control = run_cli(tmp_path, monkeypatch, "--strict", "side", "approach")
+    capsys.readouterr()
+
+    path = tmp_path / "side_mask.png"
+    with Image.open(path) as original:
+        mask = original.copy()
+    if kind == "rgb_trns":
+        mask.save(path, transparency=(0, 0, 0))
+    elif kind == "palette_trns":
+        palette = mask.convert("P")
+        palette.save(path, transparency=palette.getpixel((0, 0)))
+    elif kind == "gray16_trns":
+        Image.new("I;16", size, 1024).save(path, transparency=1024)
+    else:
+        fill = {"hidden_magenta": (255, 0, 255, 0), "hidden_black": (0, 0, 0, 0),
+                "partial_alpha": (0, 0, 0, 254)}[kind]
+        mask = mask.convert("RGBA")
+        ImageDraw.Draw(mask).rectangle((0, 0, 127, 9), fill=fill)
+        mask.save(path)
+
+    report = run_cli(tmp_path, monkeypatch, "--strict", "side", "approach", exit_code=2)
+    assert report == {
+        "side": {"status": "non_opaque_mask", "role": "mask", "file": path.name},
+        "approach": control["approach"],
+    }
+    stderr = capsys.readouterr().err
+    assert "side:" in stderr and path.name in stderr and "non_opaque_mask" in stderr
+
+    if kind == "hidden_black":
+        assert run_cli(tmp_path, monkeypatch, "side", "approach") == control
+        assert capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("kind", ["opaque_rgba", "unused_rgb_trns"])
+def test_strict_accepts_mask_with_only_opaque_pixels(tmp_path, monkeypatch, capsys, kind):
+    write_pair(tmp_path, "side", (128, 64), (20, 12, 107, 51))
+    control = run_cli(tmp_path, monkeypatch, "--strict", "side")
+    path = tmp_path / "side_mask.png"
+    with Image.open(path) as original:
+        mask = original.copy()
+    if kind == "opaque_rgba":
+        mask.convert("RGBA").save(path)
+    else:
+        mask.save(path, transparency=(1, 2, 3))
+
+    assert run_cli(tmp_path, monkeypatch, "--strict", "side") == control
+    assert capsys.readouterr().err == ""
+
+
 @pytest.mark.parametrize("strict", [False, True])
 def test_missing_frame_mask_or_both_without_any_measurements(tmp_path, monkeypatch, capsys, strict):
     Image.new("RGB", (128, 64)).save(tmp_path / "no-frame_mask.png")
