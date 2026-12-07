@@ -4050,3 +4050,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Skaner waliduje obecne pole `coupled` w ostatnich 40% rekordów i stosuje dotychczasowe wnioskowanie dla nagłówków bez tej kolumny. Dodano regresję CLI i opis w ADR 0145.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 3. Sonda przed/po potwierdziła 5 odrzuconych wadliwych śladów i 4 zachowane przebiegi. Porównano bajtowo poprawne wyniki i obejrzano planszę sondy oraz archiwum High clear/overcast z rundy 118.
+- Następny krok po zakończeniu pytest: `Get-Content artifacts/codex-b634-s25/pytest-audio.log,artifacts/codex-b634-s25/pytest-gis.log`.
