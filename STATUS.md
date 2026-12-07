@@ -4496,3 +4496,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r154-s25 — konfiguracja audytu
 - Odczytano reguły i rundę 153. Inwentarz zawiera 1133 raporty, w tym komplet 144 rund 10–153. Baza audytu: `1796c973b`.
 - Następny krok: `rg -n 'def |param\(' scripts/gate3_evidence.py scripts/gate3_meta.py scripts/stream-report.py scripts/dark-accents.py`.
+
+### codex-backlog-r154-s25 — reprodukcje CLI
+- Plan D3D zwraca kod 0 i pokrycie 1/1 + 1/1 po podmianie GPU lub CPU. Porównanie N-2 zalicza 2/2 kamery z niewidoczną czernią i zmienia p10 overcast z 28,52% na 14,12%.
+- Następny krok: `Get-Content artifacts/codex-backlog-r154-s25/dowody/pomiary.json`, obejrzeć plansze i zapisać kryteria odbioru.
