@@ -4018,3 +4018,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b629-s25/proba.py artifacts/codex-b629-s25`.
 - Krok 3. Sonda potwierdziła znaczniki (2 s, 0,25) oraz (2 s, 0,50), cztery znaczniki zerowej wagi przy 6 s i zgodność wszystkich serii z CSV. PNG kontrolne ma 0 zmienionych pikseli, PNG sondy 138.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. GIS 77/77, audio 348/348 (jedno ostrzeżenie Welch), tools/perf 137/137. Obejrzano PNG sondy przed i po oraz archiwalne High clear i overcast. WYNIKI.md i dowody skopiowano do centralnych artefaktów. Świeża kontrola #12 ma status UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff bb5d68792..codex-b629-s25 -- tools/rendering/cloud-tile-runner/plot.py`, potem próba High według `artifacts/codex-b629-s25/WYNIKI.md`.
