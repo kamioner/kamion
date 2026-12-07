@@ -11,6 +11,7 @@ CONTENT_HASH = "445f22e7527a"
 OTHER_CONTENT_HASH = "dd0c952ff66d"
 EXE_SHA = "a1" * 32
 OTHER_EXE_SHA = "b2" * 32
+SCENE = {"arguments": ["-scene", "knyszyn"]}
 
 
 def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label=None,
@@ -69,7 +70,8 @@ def test_explicit_repetition_plan(tmp_path, monkeypatch, capsys, scenario, expec
                                  "width": 1920, "height": 1080, "qualityName": "High",
                                  "vSyncCount": 0 if fps == 60 else 2,
                              })
-                write_meta(tmp_path, run, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+                scene = SCENE if fps == 60 else {"arguments": ["-scene", "drivinglab"]}
+                write_meta(tmp_path, run, {**scene, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=2", "--expect", "1000=2")
 
@@ -79,6 +81,8 @@ def test_explicit_repetition_plan(tmp_path, monkeypatch, capsys, scenario, expec
     assert ("Zestaw A/B kompletny." in output) == (expected_code == 0)
     if scenario == "full":
         assert "| Direct3D12-60-r1 | Direct3D12 | FAIL |" in output
+        assert 'sceny A/B dla 60 FPS: ZGODNE. "knyszyn".' in output
+        assert 'sceny A/B dla 1000 FPS: ZGODNE. "drivinglab".' in output
         assert "dla 60 FPS, display.vSyncCount: ZGODNE. 0." in output
         assert "dla 1000 FPS, display.vSyncCount: ZGODNE. 2." in output
     if scenario == "invalid_and_broken":
@@ -97,6 +101,8 @@ def test_plan_rejects_different_display_settings(tmp_path, monkeypatch, capsys, 
     write_report(tmp_path, "d3d11", "Direct3D11", 16.67, display_settings=settings)
     write_report(tmp_path, "d3d12", "Direct3D12", 26.08, "FAIL",
                  display_settings={**settings, field: different})
+    for run in ("d3d11", "d3d12"):
+        write_meta(tmp_path, run, SCENE)
 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
 
@@ -123,7 +129,7 @@ def test_plan_reports_unknown_dimensions_and_preserves_archive(tmp_path, monkeyp
     write_report(tmp_path, "d3d12", "Direct3D12", 26.08, "FAIL", build_label="abc",
                  display_settings={"qualityName": "High", "vSyncCount": 0, **dimensions})
     for run in ("d3d11", "d3d12"):
-        write_meta(tmp_path, run, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+        write_meta(tmp_path, run, {**SCENE, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
 
@@ -144,7 +150,7 @@ def test_plan_reports_unknown_vsync_and_preserves_coverage(tmp_path, monkeypatch
     write_report(tmp_path, "d3d12", "Direct3D12", 26.08, build_label="abc",
                  display_settings={**settings, **vsync})
     for run in ("d3d11", "d3d12"):
-        write_meta(tmp_path, run, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+        write_meta(tmp_path, run, {**SCENE, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
 
@@ -167,7 +173,8 @@ def test_display_settings_are_scoped_to_eligible_runs_within_each_planned_mode(
                      display_settings=low if api == "Direct3D12" else None)
     write_report(tmp_path, "excluded", "Direct3D12", 0, build_label="abc", display_settings=low)
     for directory in tmp_path.iterdir():
-        write_meta(tmp_path, directory.name, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+        scene = SCENE if directory.name.endswith(("-30", "-60")) else {}
+        write_meta(tmp_path, directory.name, {**scene, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1", "--expect", "30=1")
 
@@ -224,7 +231,7 @@ def test_plan_excludes_ambiguous_p99_with_a_report_error(
     tmp_path, monkeypatch, capsys, frame_metrics, field, has_other_d3d12,
 ):
     write_pair(tmp_path)
-    meta = {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA}
+    meta = {**SCENE, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA}
     for run in ("d3d11", "d3d12"):
         write_meta(tmp_path, run, meta)
     broken = tmp_path / "d3d12" / "pc-report.json"
@@ -256,6 +263,8 @@ def test_plan_excludes_ambiguous_p99_with_a_report_error(
 def test_plan_counts_valid_p99_for_nonpassing_verdicts(tmp_path, monkeypatch, capsys, verdict):
     write_report(tmp_path, "d3d11", "Direct3D11", 17)
     write_report(tmp_path, "d3d12", "Direct3D12", 26.08, verdict, frames=4983)
+    for run in ("d3d11", "d3d12"):
+        write_meta(tmp_path, run, SCENE)
     write_report(tmp_path, "invalid-p99", "Direct3D12", None)
     write_report(tmp_path, "invalid-verdict", "Direct3D12", None, "INVALID")
 
@@ -272,13 +281,15 @@ def test_plan_counts_valid_p99_for_nonpassing_verdicts(tmp_path, monkeypatch, ca
     ("replacement", "Direct3D11=2/2, Direct3D12=1/2", 2),
     ("extra", "Direct3D11=2/2, Direct3D12=2/2", 0),
     ("conflicting_meta", "Direct3D11=2/2, Direct3D12=2/2", 2),
-    ("missing_meta", "Direct3D11=2/2, Direct3D12=2/2", 0),
+    ("missing_hashes", "Direct3D11=2/2, Direct3D12=2/2", 0),
+    ("conflicting_scene", "Direct3D11=2/2, Direct3D12=2/2", 2),
+    ("missing_scene", "Direct3D11=2/2, Direct3D12=2/2", 2),
     ("no_plan", "Direct3D11=2, Direct3D12=3", 0),
 ])
 def test_duplicate_report_preserves_rows_and_metadata_checks(
     tmp_path, monkeypatch, capsys, scenario, coverage, expected_code,
 ):
-    meta = {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA}
+    meta = {**SCENE, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA}
     for api in ("Direct3D11", "Direct3D12"):
         write_report(tmp_path, f"{api}-r2", api, 16.67, build_label="abc")
         write_meta(tmp_path, f"{api}-r2", meta)
@@ -297,9 +308,13 @@ def test_duplicate_report_preserves_rows_and_metadata_checks(
         duplicate = tmp_path / name / original.name
         duplicate.parent.mkdir()
         duplicate.write_text(copy_payload, encoding="utf-8")
-        if scenario != "missing_meta":
-            copy_meta = {**meta, "exeSha256": OTHER_EXE_SHA} if scenario == "conflicting_meta" else meta
-            write_meta(tmp_path, name, copy_meta)
+        overrides = {
+            "conflicting_meta": {"exeSha256": OTHER_EXE_SHA},
+            "conflicting_scene": {"arguments": ["-scene", "drivinglab"]},
+            "missing_scene": {"arguments": []},
+        }
+        copy_meta = SCENE if scenario == "missing_hashes" else {**meta, **overrides.get(scenario, {})}
+        write_meta(tmp_path, name, copy_meta)
 
     args = () if scenario == "no_plan" else ("--expect", "60=2")
     code, output = run_summary(tmp_path, monkeypatch, capsys, *args)
@@ -320,10 +335,14 @@ def test_duplicate_report_preserves_rows_and_metadata_checks(
     if scenario == "conflicting_meta":
         assert "Zgodność EXE A/B: NIEZGODNE." in output
         assert f"- {OTHER_EXE_SHA}: renamed-copy" in output
-    elif scenario == "missing_meta":
+    elif scenario == "missing_hashes":
         assert "Zgodność EXE A/B: UNVERIFIED. Ważne pomiary bez poprawnego skrótu: 1." in output
     else:
         assert "Zgodność EXE A/B: ZGODNE." in output
+    if scenario == "conflicting_scene":
+        assert 'renamed-copy (Direct3D12): -scene "drivinglab"' in output
+    elif scenario == "missing_scene":
+        assert "brak flagi -scene" in output
 
 
 @pytest.mark.parametrize("plan", [("60",), ("0=2",), ("60=0",), ("60=1", "60=2")])
@@ -340,7 +359,7 @@ def test_invalid_plan_is_rejected(tmp_path, monkeypatch, capsys, plan):
 ])
 def test_complete_plan_still_requires_matching_hashes(tmp_path, monkeypatch, capsys, field, different, label):
     write_pair(tmp_path)
-    meta = {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA}
+    meta = {**SCENE, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA}
     write_meta(tmp_path, "d3d11", meta)
     write_meta(tmp_path, "d3d12", {**meta, field: different})
 
@@ -349,6 +368,49 @@ def test_complete_plan_still_requires_matching_hashes(tmp_path, monkeypatch, cap
     assert code == 2
     assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
     assert f"Zgodność {label} A/B: NIEZGODNE." in output
+
+
+@pytest.mark.parametrize(("metadata", "code", "diagnostic"), [
+    ({"arguments": ["-SCENE", "Knyszyn", "-force-d3d12", None]}, 0,
+     'sceny A/B dla 60 FPS: ZGODNE. "knyszyn".'),
+    ({"arguments": ["-scene", "drivinglab"]}, 2, "sceny A/B dla 60 FPS: NIEZGODNE."),
+    (None, 2, "brak pola 'arguments'"),
+    ({}, 2, "brak pola 'arguments'"),
+    ({"arguments": "-scene knyszyn"}, 2, "musi być tablicą"),
+    ({"arguments": ["-scene", 7]}, 2, "musi być tekstem"),
+    ({"arguments": ["-tier", "High"]}, 2, "brak flagi -scene"),
+    ({"arguments": ["-scene"]}, 2, "brak wartości po fladze -scene"),
+    ({"arguments": ["-scene", None]}, 2, "brak wartości po fladze -scene"),
+    ({"arguments": ["-scene", "-tier", "High"]}, 2, "brak wartości po fladze -scene"),
+    ({"arguments": ["-scene", "  "]}, 2, "brak wartości po fladze -scene"),
+    ({"arguments": ["-scene", "knyszyn", "-Scene", "knyszyn"]}, 2, "powtórzona flaga -scene"),
+])
+def test_plan_checks_scene_without_changing_coverage(tmp_path, monkeypatch, capsys, metadata, code, diagnostic):
+    write_report(tmp_path, "d3d11", "Direct3D11", 16.67, build_label="abc")
+    write_report(tmp_path, "d3d12", "Direct3D12", 26.08, "FAIL", build_label="abc")
+    hashes = {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA}
+    write_meta(tmp_path, "d3d11", {**hashes, **SCENE})
+    if metadata is not None:
+        write_meta(tmp_path, "d3d12", {**hashes, **metadata})
+
+    actual_code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert actual_code == code
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    assert "| d3d11 | Direct3D11 | PASS | 100 | - | - | 16.67 |" in output
+    assert "| d3d12 | Direct3D12 | FAIL | 100 | - | - | 26.08 |" in output
+    assert diagnostic in output
+    assert ("Zestaw A/B kompletny." in output) == (code == 0)
+    if "NIEZGODNE" in diagnostic:
+        assert '- d3d11 (Direct3D11): -scene "knyszyn"' in output
+        assert '- d3d12 (Direct3D12): -scene "drivinglab"' in output
+    elif code == 2:
+        assert f"BŁĄD: {tmp_path / 'd3d12' / 'pc-metrics-meta.json'}" in output
+
+    archive_code, archive_output = run_summary(tmp_path, monkeypatch, capsys)
+    assert archive_code == 0
+    assert "deklaracji sceny" not in archive_output
+    assert "BŁĄD" not in archive_output
 
 
 @pytest.mark.parametrize(("api", "counts", "missing"), [

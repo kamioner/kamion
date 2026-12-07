@@ -4275,3 +4275,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b672-s25/plansze.ps1` po przygotowaniu plansz, potem obejrzeć PNG i opublikować WYNIKI.md.
 - Krok 5. Obejrzano PNG przed/po i archiwalne ujęcia High clear oraz overcast. Skopiowano WYNIKI.md z dowodami i sprawdzono SHA-256 kopii. Świeże kadry i przejazdy Win64 #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show 6337e2580`, następnie odbiór Win64 i planowa kontrola Unity według `artifacts/codex-b672-s25/WYNIKI.md`.
+
+## codex-b675-s25 · B-675
+
+- Krok 1. Raport rundy 137, HANDOVER, ADR 0291/0266 i historia kodu potwierdzają otwarte B-675. Plan D3D sprawdza ekran, tier i VSync, a skrypt pomiarowy zapisuje scenę w arguments.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b675-s25/proba.py przed` po przygotowaniu sondy na parze ADR 0291.
+- Krok 2. Sonda przed zmianą dała kod 0 w sześciu próbach, w tym przy innej scenie, braku flagi lub wartości oraz powtórzeniu flagi. Planowe próby zachowały pokrycie 1/1 + 1/1 i p99 16,67 / 26,08 ms.
+- Następny krok: `git diff -- scripts/d3d-summary.py tests/scripts/test_d3d_summary.py docs/adr/0291-d3d11-domyslne-windows.md` po wprowadzeniu walidacji.
+- Krok 3. Plan wymaga pojedynczej flagi -scene i porównuje scenę według deklarowanego FPS. Dodano regresje i opis w ADR 0291. Pierwsza sonda po zmianie ujawniła null po flagach Extra w archiwum. Walidacja wartości -scene obsługuje taki zapis innych flag. Powtórka dała kod 0 dla zgodnej pary i archiwum bez planu oraz kod 2 dla wszystkich czterech mutacji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf i audio.
+- Krok 4. D3D/GIS 192, perf 193, audio 383. Audio zgłosiło jedno ostrzeżenie Welcha. Obejrzano trzy PNG z wynikami CLI i kadrami archiwalnymi. SHA-256 źródeł zgadza się dla czterech kadrów i plików raportów we wszystkich próbach.
+- Następny krok: `Get-Content artifacts/codex-b675-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować artefakty i zweryfikować kopię.
+- Krok 5. WYNIKI.md z obrazami, diagnostyką, propozycjami wierszy i kontrolą lidera znajduje się w artefaktach worktree oraz w centralnym katalogu. Kopię sprawdzono SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show d9ff2daab`, następnie odbiór Win64 High/60 i świeże kadry według WYNIKI.md.
