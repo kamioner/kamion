@@ -4243,3 +4243,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano CLAUDE, AGENT-RULES, standard anti-slop, raport rundy 134, ADR 0333 i przekazanie HANDOVER. Baza d21163b29, gałąź codex-backlog-r135-s25.
 - Następny krok: `rg -n 't_game_s|def check_ground|def read_rows' tools/pcperf/pacing_attribution.py scripts/gate3_evidence.py tools/pcperf/sweep/analyze.py` i porównanie kandydatów z raportami.
+
+- Krok 2. Zindeksowano 1069 raportów, w tym 125/125 rund. B-648 waliduje czas klatki, B-527 rozstrzyga konflikt dwóch próbek sondy, B-612 sprawdza istniejące wpisy GPS, a B-233 pokrywa kontrolę banku w .NET. Wybrano do próby odrzucanie całego znacznika czasu sondy i zabezpieczenie zapisu banku przed pominięciem wpisu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-backlog-r135-s25/proba.py','artifacts/codex-backlog-r135-s25/dowody')`.
