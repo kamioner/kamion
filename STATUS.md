@@ -4014,3 +4014,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Kwerenda kodu, HANDOVER i centralnych WYNIKI potwierdziła otwarte B-629. Przeczytano ADR 0152 i 0332. Zapisano bazowe PNG B-182 dla śladu oryginalnego i sondy rundy 116. Przy drugim rebase A→B→C przed środkiem sonda zawiera wiersze `before` 0,50 i `after` 0,25 przy 2 s, a kod bazowy ustawia punkt na 0,50.
 - Następny krok po poprawce: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/rendering/cloud-tile-runner/plot.py artifacts/codex-b629-s25/po/sonda`.
+- Krok 2. Wykres odczytuje czas i wagę drugiego `after` z CSV. Przy różnej wadze `before` o tym samym czasie dodaje osobny pusty okrąg. Zachowano znacznik zerowej wagi.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b629-s25/proba.py artifacts/codex-b629-s25`.
