@@ -55,27 +55,52 @@ def load_glb(path):
     return js, bin0
 
 
+def accessor_elements(js, bin0, source, dtype, shape, *, packed=False):
+    bv = js["bufferViews"][source["bufferView"]]
+    view_offset = bv.get("byteOffset", 0)
+    view_end = view_offset + bv.get("byteLength", len(bin0) - view_offset)
+    view = memoryview(bin0)[view_offset:view_end]
+    component_size = np.dtype(dtype).itemsize
+    item_size = component_size * shape[1]
+    stride = item_size if packed else bv.get("byteStride") or item_size
+    if stride < item_size:
+        raise ValueError("byteStride is smaller than one element")
+    # A stride separates element starts. The last element needs only its own bytes.
+    return np.ndarray(shape, dtype=dtype, buffer=view, offset=source.get("byteOffset", 0),
+                      strides=(stride, component_size))
+
+
 def accessor(js, bin0, idx):
     a = js["accessors"][idx]
-    bv = js["bufferViews"][a["bufferView"]]
-    comp = {5120: "i1", 5121: "u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}[a["componentType"]]
+    unsigned_types = {5121: "u1", 5123: "<u2", 5125: "<u4"}
+    component_types = {**unsigned_types, 5120: "i1", 5122: "<i2", 5126: "<f4"}
+    comp = component_types[a["componentType"]]
     n = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[a["type"]]
-    view_offset = bv.get("byteOffset", 0)
-    accessor_offset = a.get("byteOffset", 0)
-    stride = bv.get("byteStride", 0)
-    component_size = np.dtype(comp).itemsize
-    item = component_size * n
-    if stride and stride != item:
-        if stride < item:
-            raise ValueError(f"Accessor {idx} byteStride is smaller than one element")
-        view_end = view_offset + bv.get("byteLength", len(bin0) - view_offset)
-        view = memoryview(bin0)[view_offset:view_end]
-        # A stride separates element starts. The last element needs only its own bytes.
-        arr = np.ndarray((a["count"], n), dtype=comp, buffer=view,
-                         offset=accessor_offset, strides=(stride, component_size))
-    else:
-        arr = np.frombuffer(bin0, dtype=comp, count=n * a["count"], offset=view_offset + accessor_offset)
-    arr = arr.reshape(a["count"], n).astype(np.float64 if comp == "<f4" else np.int64)
+    count = a["count"]
+    shape = (count, n)
+    try:
+        arr = accessor_elements(js, bin0, a, comp, shape) if "bufferView" in a else np.zeros(shape, dtype=comp)
+        if "sparse" in a:
+            sparse = a["sparse"]
+            sparse_count = sparse["count"]
+            if not 0 < sparse_count <= count:
+                raise ValueError(f"sparse count {sparse_count} is outside 1..{count}")
+            indices = sparse["indices"]
+            index_type = unsigned_types.get(indices["componentType"])
+            if index_type is None:
+                raise ValueError("sparse indices must use an unsigned integer componentType")
+            targets = accessor_elements(js, bin0, indices, index_type, (sparse_count, 1), packed=True)[:, 0]
+            if np.any(targets >= count):
+                raise ValueError(f"sparse index {int(targets.max())} is outside [0, {count})")
+            if np.any(targets[1:] <= targets[:-1]):
+                raise ValueError("sparse indices must be strictly increasing")
+            values = accessor_elements(js, bin0, sparse["values"], comp, (sparse_count, n), packed=True)
+            arr = arr.copy()
+            arr[targets] = values
+    except ValueError as exc:
+        raise ValueError(f"Accessor {idx}: {exc}") from exc
+
+    arr = arr.astype(np.float64 if comp == "<f4" else np.int64)
     if a.get("normalized"):
         arr = arr / {"u1": 255.0, "<u2": 65535.0, "i1": 127.0, "<i2": 32767.0}[comp]
     return arr
@@ -211,7 +236,13 @@ def main():
     missing_thin = []
     unexpected_thin = []
     for name, primitives in selected:
-        tris = triangle_positions(js, bin0, primitives)
+        try:
+            tris = triangle_positions(js, bin0, primitives)
+        except ValueError as exc:
+            report.update(measurement_status="no_measurement", glb=a.glb, only=a.only,
+                          empty_reason="invalid_geometry", prototypes=[])
+            write_report(out, report)
+            ap.error(f'GLB "{a.glb}", prototype {name!r}: {exc}')
         size = (tris.reshape(-1, 3).max(0) - tris.reshape(-1, 3).min(0)).tolist()
         m = measure(tris, a.texel, a.normal_bias)
         thin = bool(is_thin(name, size))
