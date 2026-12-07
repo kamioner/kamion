@@ -97,3 +97,9 @@ Pozostałą blokadę `.gps-pack-publishing` usuń po potwierdzeniu, że generato
 Koniec segmentu jest ograniczony do długości wejścia. Pusty sygnał i cyfrowa cisza dają zero segmentów.
 `process_pack.py` podaje nazwę źródła oraz przyczynę odrzucenia przy błędzie dekodowania, braku próbek
 lub braku segmentów. Każdy taki błąd kończy przebieg kodem 1 przed publikacją banku.
+
+## Koniec klipu w audycie głosu (B-702)
+
+`voice_qa.py` mierzy RMS w ramkach 20 ms. RMS niepełnej końcowej ramki obejmuje dostępne próbki.
+Cisza końcowa i tempo korzystają z końca ostatniej aktywnej ramki, ograniczonego długością sygnału.
+Klip z sygnałem krótszym niż jedna pełna ramka nadal podlega diagnostyce B-445.
