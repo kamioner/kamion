@@ -4034,3 +4034,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/telemetry/plot.py tests/scripts/test_telemetry_plot.py` po dodaniu walidacji nagłówka i regresji.
 - Krok 3. Walidacja nagłówka odrzuca zduplikowane nazwy przed odczytem próbek i podaje wszystkie pozycje pola (od 1). Dodano regresje dla `speed_kmh`, `t`, `config_id`, `commit` i zachowania istniejącego PNG.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_telemetry_plot.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Duplikat `speed_kmh`: CLI 0 → 2, wskazane kolumny 2 i 27. Zachowano SHA-256 istniejącego PNG. Kontrola 9 próbek, 80 km/h. Pełne ślady Unity Win64 (5643) i .NET (12 000) dają te same dane i PNG przed/po. Obejrzano wykresy i archiwum High.
+- Następny krok: `Get-Content artifacts/codex-b631-s25/pytest-audio.log -Tail 10`, zakończyć raport i skopiować dowody do centralnych artefaktów.
