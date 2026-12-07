@@ -4534,3 +4534,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b716-s25 · przekazanie
 - 131 testów Runoff/GIS, 400 audio (1 ostrzeżenie SciPy), 259 perf. Dowody i WYNIKI.md w artifacts/codex-b716-s25 w worktree oraz w centralnym katalogu. Świeże kadry #12 pozostają do odbioru. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff d16ec1971..codex-b716-s25`, potem próba High clear/overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-backlog-r157-s25 · zakres
+- Baza 4d1265202, własna gałąź. Odczytano reguły i raport rundy 156 z pozycjami B-718/B-719. Zakres obejmuje propozycje B-720+ z dowodami offline.
+- Następny krok: `rg --files scripts tools -g '*.py'` oraz porównanie kandydatów z raportami i BACKLOG-S21.
