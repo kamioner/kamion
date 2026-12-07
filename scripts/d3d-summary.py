@@ -11,6 +11,7 @@ from pathlib import Path
 DEFAULT_ROOT = Path(r"C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-s23\d3d-ab")
 REQUIRED_APIS = ("Direct3D11", "Direct3D12")
 KNOWN_VERDICTS = ("PASS", "FAIL", "INCOMPLETE", "NO_BUDGET", "INVALID")
+DISPLAY_FIELDS = ("width", "height", "qualityName")
 HASH_FIELDS = (
     # ADR 0276: pierwsze 12 znaków SHA-256 manifestu Kamion_Data.
     ("contentHash", "danych", r"[0-9a-f]{12}", "12 małych znaków szesnastkowych"),
@@ -137,6 +138,41 @@ def report_mode_coverage(mode_counts, plan):
     return incomplete
 
 
+def read_display_settings(report):
+    display = report.get("display")
+    if not isinstance(display, dict):
+        return (None, None, None)
+    width, height, quality = (display.get(field) for field in DISPLAY_FIELDS)
+    return (
+        width if type(width) is int and width > 0 else None,
+        height if type(height) is int and height > 0 else None,
+        (quality.strip() or None) if isinstance(quality, str) else None,
+    )
+
+
+def report_display_agreement(mode_displays):
+    statuses = set()
+    for fps, runs in sorted(mode_displays.items()):
+        for index, field in enumerate(DISPLAY_FIELDS):
+            prefix = f"Zgodność obrazu A/B dla {fps} FPS, display.{field}"
+            known = [(run, api, settings[index]) for run, api, settings in runs
+                     if settings[index] is not None]
+            unknown = [run for run, _, settings in runs if settings[index] is None]
+            if len({api for _, api, _ in known}) == 2:
+                values = {value for _, _, value in known}
+                if len(values) > 1:
+                    statuses.add("NIEZGODNE")
+                    print(f"{prefix}: NIEZGODNE.")
+                    for run, api, value in known:
+                        print(f"- {run} ({api}): display.{field} = {json.dumps(value, ensure_ascii=False)}")
+                elif not unknown:
+                    print(f"{prefix}: ZGODNE. {json.dumps(next(iter(values)), ensure_ascii=False)}.")
+            if unknown:
+                statuses.add("UNVERIFIED")
+                print(f"{prefix}: UNVERIFIED. Brak poprawnej wartości: {', '.join(unknown)}.")
+    return statuses
+
+
 def parse_expected_mode(value):
     try:
         fps, repetitions = map(int, value.split("="))
@@ -153,8 +189,9 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
         epilog="Kod 0: pokrycie obu API, komplet znanych trybów FPS oraz zgodne znane etykiety i skróty danych oraz EXE. "
-               "Brak celu FPS, etykiety lub skrótu: UNVERIFIED. Kod 2: brak wymaganego pomiaru, "
-               "różne etykiety lub skróty albo błędne metadane skrótu.",
+               "Plan sprawdza także zgodność rozdzielczości i tieru dla zadeklarowanych celów FPS. "
+               "Brak danych: UNVERIFIED. Kod 2: brak wymaganego pomiaru, różne ustawienia obrazu, "
+               "etykiety lub skróty albo błędne metadane skrótu.",
     )
     parser.add_argument("root", nargs="?", type=Path, default=DEFAULT_ROOT,
                         help="katalog zestawu A/B zawierający podkatalogi przebiegów")
@@ -166,9 +203,14 @@ def main():
     if len(plan) != len(args.expect):
         parser.error("--expect można podać tylko raz dla danego celu FPS")
     root = args.root
+    columns = ("run", "API (run.json)", "werdykt", "klatki", "p50", "p95", "p99", "max",
+               ">100ms", "private MB", "VRAM MB", "CPU p50", "GPU p50", "cel FPS", "buildLabel")
+    if plan:
+        columns += tuple(f"display.{field}" for field in DISPLAY_FIELDS)
 
     counts = dict.fromkeys(REQUIRED_APIS, 0)
     mode_counts = {}
+    mode_displays = {}
     report_groups = {}
     rows = []
     report_errors = 0
@@ -191,7 +233,7 @@ def main():
         except (OSError, ValueError, RecursionError) as error:
             detail = f"BŁĄD: {report_path} ({type(error).__name__}: {error})"
             detail = " ".join(detail.splitlines()).replace("|", "&#124;")
-            rows.append((run, None, detail) + (None,) * 12)
+            rows.append((run, None, detail) + (None,) * (len(columns) - 3))
             report_errors += 1
             continue
 
@@ -199,7 +241,11 @@ def main():
             " ".join(build_label.splitlines()).replace("|", "&#124;") if build_label else "UNVERIFIED"
         )
         fps_cell = "UNVERIFIED" if target_fps is None else target_fps
-        rows.append((run, api, verdict, *metrics, fps_cell, label_cell))
+        display_settings = read_display_settings(report) if plan else ()
+        display_cells = ["UNVERIFIED" if value is None else value for value in display_settings]
+        if display_settings and display_settings[2] is not None:
+            display_cells[2] = json.dumps(display_settings[2], ensure_ascii=False).replace("|", "&#124;")
+        rows.append((run, api, verdict, *metrics, fps_cell, label_cell, *display_cells))
         if verdict != "INVALID" and isinstance(api, str):
             # Unity zapisuje np. "Direct3D 11.0 [level 11.1]" i "Direct3D 12 [level 12.1]".
             match = re.match(r"Direct3D\s*(11|12)(?=$|[\s.])", api.strip(), re.IGNORECASE)
@@ -222,6 +268,8 @@ def main():
                     counts[api_key] += 1
                     mode = mode_counts.setdefault(target_fps, {})
                     mode[api_key] = mode.get(api_key, 0) + 1
+                    if target_fps in plan:
+                        mode_displays.setdefault(target_fps, []).append((run, api_key, display_settings))
                 runs.append(run)
                 if build_label is None:
                     unlabeled_count += 1
@@ -242,8 +290,8 @@ def main():
                         continue
                     hash_runs[field].setdefault(digest.lower(), []).append(run)
 
-    print("| run | API (run.json) | werdykt | klatki | p50 | p95 | p99 | max | >100ms | private MB | VRAM MB | CPU p50 | GPU p50 | cel FPS | buildLabel |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    print("| " + " | ".join(columns) + " |")
+    print("|" + "---|" * len(columns))
     for row in rows:
         print("| " + " | ".join(map(format_cell, row)) + " |")
     log = root / "d3d-ab.log"
@@ -263,6 +311,7 @@ def main():
             print("Ostrzeżenie: identyczne raporty pc-report.json liczone raz w pokryciu A/B: " + ", ".join(runs))
     print("Pokrycie A/B: " + format_coverage(counts))
     incomplete_modes = report_mode_coverage(mode_counts, plan)
+    display_statuses = report_display_agreement(mode_displays)
     missing = [api for api, count in counts.items() if count == 0]
     mixed = len(build_labels) > 1
     if mixed:
@@ -281,9 +330,12 @@ def main():
         print("Zestaw A/B niekompletny. Brak ważnych pomiarów dla: " + ", ".join(missing))
     elif incomplete_modes:
         print("Zestaw A/B niekompletny. Brak ważnych pomiarów w części trybów FPS.")
-    if mixed or "NIEZGODNE" in hash_statuses or meta_errors or missing or incomplete_modes:
+    if "NIEZGODNE" in display_statuses:
+        print("Zestaw A/B niekompletny. Rozbieżne ustawienia obrazu w planie.")
+    agreement_statuses = hash_statuses | display_statuses
+    if mixed or "NIEZGODNE" in agreement_statuses or meta_errors or missing or incomplete_modes:
         return 2
-    if unlabeled_count or "UNVERIFIED" in hash_statuses or None in mode_counts:
+    if unlabeled_count or "UNVERIFIED" in agreement_statuses or None in mode_counts:
         print("Pokrycie obu API kompletne.")
     else:
         print("Zestaw A/B kompletny.")
