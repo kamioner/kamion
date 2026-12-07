@@ -4267,3 +4267,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 136, raporty centralne, HANDOVER, historia kodu i ADR 0328 potwierdzają otwarte B-674. Punkt wejścia CLI przekazuje dowolną wartość `chars.get()` do analizy.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b674-s25/proba.py przed` po przygotowaniu sondy.
+
+- Krok 2. Sonda przed zmianą: 9 prób. Ujemna liczba, true i ułamek zwracają kod 0 i tempo −40,00, 1,67 i 4,17 zn./s. Tekst daje kod 1, traceback i 0 rekordów.
+- Następny krok: `git diff -- tools/audio/gps/voice_qa.py tools/audio/tests/test_voice_qa.py` po dodaniu walidacji.
