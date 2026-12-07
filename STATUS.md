@@ -3965,3 +3965,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0004/0240/0266/0333/0341 i raport rundy 112. Zindeksowano 995 centralnych WYNIKI.md, w tym 103/103 rund 10–112. Wykluczono odbiór pary startów B-374 i wytypowano trzy osobne pliki do prób CLI.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r113-s25/proba.py
+
+- Krok 2. Próby CLI odtworzyły 13→12/0 czystych klatek, 4→0 wierszy rankingu przy pustym pitch_deg i fikcyjne 2 trójkąty z prymitywu linii. Zachowano wejścia, logi, PNG i sumy czterech archiwalnych kadrów.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_pacing_attribution.py tests/scripts/test_route_jolt.py tests/rendering/test_thin_shadow_audit.py
