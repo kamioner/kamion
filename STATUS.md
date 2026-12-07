@@ -4522,3 +4522,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r156-s25 · rozpoznanie
 - Przeczytano reguły, anti-slop, wstęp HANDOVER i raport rundy 155. Zapisano lokalny inwentarz raportów do deduplikacji.
 - Następny krok: `rg --files scripts tools tests | Select-String 'report|audit|valid|check|lint|score|verify|metric'`.
+
+### codex-backlog-r156-s25 · reprodukcja
+- Dwie niezależne luki odtworzone. Alfa w kadrze zmienia p50 29,3/14,9% na 100,0% bez zmiany widocznego wariantu ani kodu 0. Cichy WAV przy 1200 obr./min pozostawia ext_on complete i kod 0. Wcześniejsze B-706 dotyczy maski, a B-342/B-344/B-345 kompletności, częstotliwości i kanałów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
