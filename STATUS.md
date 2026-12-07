@@ -4380,3 +4380,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0195 i raport rundy 145. Kod oraz historia i raporty potwierdzają otwarte B-697. Znaleziono archiwalne CSV .NET (212 kolumn), Unity (190) i solo (134).
 - Następny krok: git diff -- tools/telemetry/plot.py tests/scripts/test_telemetry_plot.py po ustaleniu kolejności i kolorów kół według ich nazw.
+- Krok 2. Uporządkowano koła według nazw i przypisano paletę według tożsamości koła. Dodano regresje dla ciągnika, naczepy i zestawu niepełnego.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_telemetry_plot.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
