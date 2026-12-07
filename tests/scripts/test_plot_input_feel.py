@@ -83,6 +83,45 @@ def test_invalid_plot_values_block_the_entire_batch(tmp_path, monkeypatch, capsy
     assert not out.exists()
 
 
+@pytest.mark.parametrize(("column", "side", "duplicate_first"), [
+    ("articulation_deg", "po", False),
+    ("articulation_deg", "po", True),
+    ("articulation_deg", "przed", False),
+    ("t", "po", False),
+    ("target_m", "pojedynczy", False),
+])
+def test_duplicate_required_header_blocks_the_entire_batch(
+    tmp_path, monkeypatch, capsys, column, side, duplicate_first
+):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    dirs = [before] if side == "pojedynczy" else [before, after]
+    for directory in dirs:
+        write_trace(directory, "complete", times=(0, 1))
+        write_trace(directory, "ambiguous", value=1, times=(0, 1))
+
+    invalid_dir = after if side == "po" else before
+    invalid_path = invalid_dir / "ambiguous.csv"
+    with invalid_path.open(newline="") as stream:
+        header, *rows = csv.reader(stream)
+    index = header.index(column)
+    position = index if duplicate_first else len(header)
+    header.insert(position, column)
+    for row in rows:
+        row.insert(position, row[index] if column == "t" else "0")
+    with invalid_path.open("w", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(header)
+        writer.writerows(rows)
+
+    with pytest.raises(SystemExit) as result:
+        run_plot(monkeypatch, dirs, "complete,ambiguous", out)
+
+    assert result.value.code == 2
+    assert (f"ambiguous ({side}): {invalid_path}: CSV header at line 1 has "
+            f"duplicate required columns: {column}") in capsys.readouterr().err
+    assert not out.exists()
+
+
 @pytest.mark.parametrize(("before_times", "after_times", "side", "ranges"), [
     ((0, 1, 2), (0, 1), "po", "przed [0.0, 2.0] s, po [0.0, 1.0] s"),
     ((1, 2), (0, 1, 2), "przed", "przed [1.0, 2.0] s, po [0.0, 2.0] s"),
