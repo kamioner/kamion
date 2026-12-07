@@ -4509,3 +4509,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b715-s25 — B-715, reprodukcja
 - Historia, HANDOVER i raporty potwierdzają otwarte B-715. Na bazie dc4602232 ukryta czerń daje kod 0 i p10 19,36% / 14,12% w archiwalnym High clear / overcast. Odczytano ADR 0060.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py`.
+
+### codex-b715-s25 — B-715, walidacja alfy
+- Kontrola natywnej alfy działa przed usunięciem kanału i pomiarem. Odrzucony kadr używa istniejącej ścieżki partial/incomplete, a poprawne kamery zachowują metryki. Dodano regresje obu stron oraz wpis w ADR 0060.
+- Perf 259 i audio 400 zaliczonych (1 ostrzeżenie Welch). Pierwsza próba GIS/CLI: 117 zaliczonych, 2 przypadki ujawniły powielony RGB w danych kontrolnych testu; poprawiono fixture.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

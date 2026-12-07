@@ -134,6 +134,15 @@ Skrypt zapisuje wymiary przed przeskalowaniem do pomiaru. Rozbieżność oznacza
 w kolejności od katalogu bazowego do porównywanego. Rozmiary w JSON są parami
 `[szerokość, wysokość]`. Raport zachowuje metryki obu zestawów.
 
+## Aneks B-715 · nieprzezroczyste kadry N-2
+
+W trybie `--compare` każdy kwalifikujący się PNG musi mieć pełną
+nieprzezroczystość w natywnych wymiarach. Kontrola uwzględnia kanał alfa i
+przezroczystość PNG wynikającą z użytych wpisów palety lub klucza koloru.
+Odrzucony kadr jest opisany w `sets[].errors` oraz na stderr z katalogiem i ID
+kamery. Jest wyłączony ze statystyk, zestaw ma stan `partial`, a porównanie
+zwraca `incomplete` i kod 2. Raport zachowuje pomiary poprawnych kadrów.
+
 ## Aneks B-686 · skalowanie koloru żywopłotu
 
 `scripts/hedge-metrics.py` rozpoznaje piksele maski magenta w rozdzielczości

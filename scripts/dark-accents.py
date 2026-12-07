@@ -6,11 +6,11 @@ usage: uv run --project tools/worldgen python scripts/dark-accents.py <render di
 
 Sets without world frames report n=0 and null for unavailable aggregate values.
 Frames without enough grass pixels report grass_sat as null.
-Sets with unreadable frames report status "partial" and a list of errors.
+Sets with rejected frames report status "partial" and a list of errors.
 The CLI still writes the report and exits with code 2 if any set is partial.
 Comparison requires matching, nonempty sets of measured camera IDs, matching
-native dimensions per ID, and distinct full-resolution RGB frames within each
-directory. Its JSON report contains
+native dimensions per ID, fully opaque frames, and distinct full-resolution RGB
+frames within each directory. Its JSON report contains
 `comparison` and `sets`, even when the comparison is incomplete.
 """
 import argparse
@@ -47,7 +47,18 @@ def frame_stats(im: Image.Image, width=1024):
             "lt28": float((y < 28).mean() * 100), "sat50": float(np.median(sat))}
 
 
-def set_stats(d: Path, *, check_duplicates=False, native_sizes=None):
+def has_transparent_pixels(image: Image.Image):
+    if "A" in image.getbands():
+        return image.getchannel("A").getextrema()[0] < 255
+    if "transparency" in image.info:
+        if image.mode == "I;16":
+            # Compare the native grayscale key before Pillow reduces it to 8 bits.
+            return np.any(np.asarray(image) == image.info["transparency"])
+        return image.convert("RGBA").getchannel("A").getextrema()[0] < 255
+    return False
+
+
+def set_stats(d: Path, *, require_opaque=False, check_duplicates=False, native_sizes=None):
     frames = {}
     errors = []
     ids_by_pixels = {}
@@ -58,6 +69,8 @@ def set_stats(d: Path, *, check_duplicates=False, native_sizes=None):
             continue
         try:
             with Image.open(p) as source:
+                if require_opaque and has_transparent_pixels(source):
+                    raise ValueError("frame contains transparent or translucent pixels")
                 im = source.convert("RGB")
             native_size = im.size
             if check_duplicates:
@@ -132,13 +145,13 @@ if __name__ == "__main__":
     parser.add_argument("dirs", nargs="*", type=Path, metavar="DIR")
     parser.add_argument("--json", type=Path, metavar="OUT")
     parser.add_argument("--compare", action="store_true",
-                        help="compare camera coverage and native dimensions and check for duplicate frames")
+                        help="compare camera coverage and native dimensions, requiring opaque, distinct frames")
     args = parser.parse_intermixed_args()
     if args.compare and len(args.dirs) != 2:
         parser.error("--compare requires exactly two directories: baseline and candidate")
     native_sizes = [{}, {}] if args.compare else [None] * len(args.dirs)
     res = [
-        set_stats(d, check_duplicates=args.compare, native_sizes=sizes)
+        set_stats(d, require_opaque=args.compare, check_duplicates=args.compare, native_sizes=sizes)
         for d, sizes in zip(args.dirs, native_sizes, strict=True)
     ]
     for r in res:
