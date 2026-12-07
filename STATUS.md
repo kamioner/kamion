@@ -4518,3 +4518,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b715-s25 — B-715, pełna precyzja PNG
 - Po poprawie fixture GIS/CLI: 119 zaliczonych. Pillow mapuje alfę 65534 na 255, więc ścieżka 16-bitowa używa istniejącego sterownika PNG rasterio wyłącznie do odczytu natywnej alfy lub klucza. Sześć dodatkowych przypadków zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b715-s25 — B-715, odbiór i przekazanie
+- 22 próby CLI High clear i overcast. Kontrole 2/2, kod 0, p10 38,63% / 28,52%. Przy wadzie 1/2 po dotkniętej stronie A/B, kod 2 i incomplete. Obejrzano PNG przed/po. GIS i CLI 125, perf 259, audio 400 zaliczonych (1 ostrzeżenie Welch).
+- Raport i dowody skopiowano do centralnego artifacts/codex-b715-s25, SHA-256 sprawdzone. Unity uruchomienia 0, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `git diff dc4602232..codex-b715-s25`, następnie kontrola High na istniejącym imporcie według WYNIKI.md.
