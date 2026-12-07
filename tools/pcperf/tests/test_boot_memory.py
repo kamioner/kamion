@@ -54,6 +54,80 @@ def test_gap_can_invalidate_dense_window(tmp_path):
     assert all(values[-1] is None for values in levels.values())
 
 
+@pytest.mark.parametrize("position", ["interior", "start", "end"])
+@pytest.mark.parametrize("gap_ms,exit_code", [(2999, 0), (3000, 0), (3001, 2)])
+def test_cli_boot_gap_boundary(position, gap_ms, exit_code, tmp_path, monkeypatch, capsys):
+    boot = {"interior": "2.010", "start": "9.002", "end": "2.002"}[position]
+    events = tmp_path / "events.csv"
+    events.write_text(
+        "cycle,enter_s,lab_ready_s,return_s,boot_ready_s\n"
+        f"0,,,,{boot}\n"
+        "1,45,48,50,55\n2,88,93,103,108\n3,141,146,156,161\n",
+        encoding="utf-8",
+    )
+    if position == "end":
+        times = [23002, 24002, 25002, 26002, 27002, 28002, 32002 - gap_ms]
+    else:
+        moving_sample = 29002 + gap_ms
+        times = (
+            [23002, 24002, 25002, 26002, 27002, 28002, 29002, moving_sample]
+            if position == "interior"
+            else [moving_sample, 33002, 34002, 35002, 36002, 37002, 38002]
+        )
+    process = tmp_path / "process.csv"
+    with process.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["t_s", *boot_memory.METRICS])
+        for time_ms in times:
+            writer.writerow([f"{time_ms // 1000}.{time_ms % 1000:03d}", 800, 300])
+        for start, ram, vram in [(75, 912, 380), (128, 1008, 460), (181, 1104, 540)]:
+            writer.writerows((time, ram, vram) for time in range(start, start + 11))
+    monkeypatch.setattr(sys, "argv", ["boot_memory.py", str(process), str(events)])
+
+    assert boot_memory.main() == exit_code
+    _, _, ram, vram = capsys.readouterr().out.splitlines()
+    pattern = "PERSISTENT_GROWTH" if exit_code == 0 else "INCOMPLETE"
+    ram_initial, vram_initial = ("800", "300") if exit_code == 0 else ("-", "-")
+    assert ram.split(" | ")[:5] == ["private_mb", ram_initial, "912", "1008", "1104"]
+    assert vram.split(" | ")[:5] == ["gpu_dedicated_mb", vram_initial, "380", "460", "540"]
+    assert ram.endswith(pattern) and vram.endswith(pattern)
+
+
+def test_window_includes_exact_endpoints_and_excludes_samples_just_outside(tmp_path):
+    events = tmp_path / "events.csv"
+    events.write_text(EVENTS.read_text().replace("0,,,,2", "0,,,,2.002"), encoding="utf-8")
+    process = tmp_path / "process.csv"
+    times = [
+        "22.001999999999999", "22.002", "23", "25", "27", "29", "31",
+        "32.002", "32.002000000000001",
+    ]
+    with process.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["t_s", *boot_memory.METRICS])
+        writer.writerow([times[0], "", ""])
+        writer.writerows((time, "800", "300") for time in times[1:-1])
+        writer.writerow([times[-1], "", ""])
+
+    levels = boot_memory.analyze(process, events)
+    assert levels["private_mb"][0] == 800
+    assert levels["gpu_dedicated_mb"][0] == 300
+
+
+@pytest.mark.parametrize("next_time", ["2.0", "1.999"])
+def test_cli_rejects_non_increasing_sample_times(next_time, tmp_path, monkeypatch, capsys):
+    process = tmp_path / "process.csv"
+    process.write_text(
+        "t_s,private_mb,gpu_dedicated_mb\n2,800,300\n"
+        f"{next_time},800,300\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(sys, "argv", ["boot_memory.py", str(process), str(EVENTS)])
+    with pytest.raises(SystemExit) as error:
+        boot_memory.main()
+    assert error.value.code == 2
+    assert "czas próbek procesu musi ściśle rosnąć" in capsys.readouterr().err
+
+
 def test_return_before_lab_ready_is_invalid(tmp_path):
     events = tmp_path / "events.csv"
     events.write_text(EVENTS.read_text().replace(",40,50,", ",50,40,"), encoding="utf-8")

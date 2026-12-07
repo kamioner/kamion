@@ -3,6 +3,8 @@
 import argparse
 import csv
 import math
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from pathlib import Path
 from statistics import median
 
@@ -44,16 +46,27 @@ def number(raw):
     return value
 
 
+def timestamp(raw):
+    try:
+        value = Decimal(raw)
+    except InvalidOperation as error:
+        raise ValueError(f"niepoprawna wartość czasu: {raw!r}") from error
+    if not value.is_finite() or value < 0:
+        raise ValueError(f"niepoprawna wartość czasu: {raw!r}")
+    # Keep CSV timestamps exact through window arithmetic and gap comparisons.
+    return Fraction(value)
+
+
 def boot_times(events):
     if [row["cycle"] for row in events] != ["0", "1", "2", "3"]:
         raise ValueError("oczekiwano bazy Boot i trzech kolejnych powrotów")
     first, *cycles = events
     if any(first[key] for key in LAB_PHASES):
         raise ValueError("wiersz bazy Boot może zawierać tylko boot_ready_s")
-    boots = [number(first["boot_ready_s"])]
+    boots = [timestamp(first["boot_ready_s"])]
     for row in cycles:
         enter, lab_ready, leave, boot = (
-            number(row[key]) for key in (*LAB_PHASES, "boot_ready_s")
+            timestamp(row[key]) for key in (*LAB_PHASES, "boot_ready_s")
         )
         if not boots[-1] + WINDOW_END_S < enter < lab_ready < leave < boot:
             raise ValueError(f"niepełne okno Boot lub błędna kolejność faz cyklu {row['cycle']}")
@@ -88,7 +101,7 @@ def classify(levels):
 def analyze(process_csv, events_csv):
     boots = boot_times(read_csv(events_csv, ("cycle", *LAB_PHASES, "boot_ready_s")))
     samples = [
-        (number(row["t_s"]), row) for row in read_csv(process_csv, ("t_s", *METRICS))
+        (timestamp(row["t_s"]), row) for row in read_csv(process_csv, ("t_s", *METRICS))
     ]
     if any(right[0] <= left[0] for left, right in zip(samples, samples[1:])):
         raise ValueError("czas próbek procesu musi ściśle rosnąć")
