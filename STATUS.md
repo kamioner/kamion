@@ -4064,3 +4064,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, raport rundy 119, HANDOVER i ADR 0240. Do pomiaru wybrano przerwę w mobilnym śladzie FPS oraz decyzje audytu cieni przy granicy zaokrąglenia.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r120-s25/proba.py artifacts/codex-backlog-r120-s25`.
+
+- Krok 2. Sondy CLI odtworzyły `DO ODRZUCENIA → VALID` po jednej końcowej próbce 30 FPS oraz audyt `0` przy 928/1326 pikselach i wyniku poniżej 0,70. Przeliczono cztery archiwalne źródła High i metadane.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/rendering/test_thin_shadow_audit.py tools/perf/tests`.
