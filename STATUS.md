@@ -4431,3 +4431,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b701-s25 — B-701, odbiór i raport
 - Trzy błędne sondy CLI kończą się kodem 2. Partia mieszana zwraca pusty JSON pomiarów i pusty stdout. Kontrolna płyta 98,4% i sygnalizatory 99,0% / 98,7% bez zmian. Obejrzano maski przed/po i archiwum High. Audio 395 zaliczonych, perf 248 zaliczonych.
 - Raport `artifacts/codex-b701-s25/WYNIKI.md`. Kafle do odświeżenia: brak. Następny krok lidera po publikacji #12: `git show 1d0c58967`, następnie audyt GLB wydania według komendy w WYNIKI.md.
+
+### codex-backlog-r149-s25 — zakres i archiwa
+- Baza 77f4335e6. Sprawdzono instrukcje, HANDOVER, raport rundy 148 i ADR 0022, 0080, 0276, 0291. Audyt obejmuje skrypty odbioru offline. Inwentarz raportów zapisano w katalogu rundy.
+- Następny krok: `rg -n 'def read_plan_report|def measure' scripts/d3d-summary.py scripts/wire_gaps.py` i odtworzenie sond CLI na kopiach wejść.
