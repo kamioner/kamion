@@ -4130,3 +4130,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b646-s25 — B-646, wdrożenie i regresje
 - Pełna bramka ocenia osobno oba brzegi i odstępy wewnętrzne. 231 testów raportu i czterech zestawów budżetowych zaliczonych. Sondy CLI obu ucięć zwracają 1 po podaniu granic i zachowują 0 w trybie archiwalnym.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`; następnie perf z katalogu `tools/perf` i plansza wyników offline.
+
+### codex-b646-s25 — B-646, dowody i przekazanie
+- Odbiór offline PASS. Raport i cztery zestawy GIS 231/231, audio 363/363 (jedno ostrzeżenie Welcha), perf 179/179. Obejrzano PNG sondy przed/po i archiwum High clear/overcast. Unity 0 uruchomień, kafle do odświeżenia 0.
+- Raport `artifacts/codex-b646-s25/WYNIKI.md`. Następny krok lidera po publikacji #12: `git diff d9074a410..codex-b646-s25`, integracja oraz przejazd i kontrola VQA według raportu.
