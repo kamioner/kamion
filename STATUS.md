@@ -4191,3 +4191,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_plot_input_feel.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - Krok 3. PASS offline, 112 testów. Pełne PNG ma identyczny SHA-256 z wersją bazową. Świeże luki 0,04 s po obu stronach i archiwalna 10,02 s dają kod 2 oraz 0 PNG. Obejrzano trzy podglądy, raport i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b657-s25/proba.ps1 -Output artifacts/b657-odbior
+
+## codex-b660-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 130 i ADR 0196. Kod, HANDOVER i centralne raporty potwierdzają otwarte B-660. Bazowe CLI zwraca 0 przy samych TXT i przy braku obu ścieżek. Syntetyczna para kontrolna daje 264 px, p99 25,0 i kod 0.
+- Następny krok: `git diff -- scripts/runoff_ab.py tests/scripts/test_runoff_ab.py` po dodaniu warunku i regresji dla pustej automatycznej listy kamer.
