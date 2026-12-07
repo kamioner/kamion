@@ -4081,3 +4081,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono czystą gałąź i przeczytano reguły, anti-slop, HANDOVER oraz wzorzec rundy 120. Baza e2bb58a83, numeracja od B-640.
 - Następny krok: `rg --files scripts tools tests` i porównanie kandydatów z raportami oraz backlogiem.
+
+- Krok 2. Wybrano do sond t_s w p99_spikes i powielony nagłówek wymaganej kolumny w plot_input_feel. Przeczytano ADR 0177 i 0312. Porównano z B-379, B-565, B-569, B-595 i B-615.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r121-s25/proba.py artifacts/codex-backlog-r121-s25/dowody`.
