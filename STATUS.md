@@ -4262,3 +4262,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf z `tools/perf` i skrypt audio.
 - Krok 4. Offline zaliczono 582 PC/GIS, 186 perf i 374 audio. Audio zgłosiło jedno ostrzeżenie Welcha. Obejrzano PNG CLI przed i po oraz archiwalne ujęcia High clear/overcast.
 - Następny krok lidera po publikacji #12: `git show f1cd48363`, następnie odbiór Win64 High/60 i świeże kadry według WYNIKI.md. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
+
+## codex-b672-s25 · B-672
+
+- Krok 1. Raport rundy 136, raporty centralne, HANDOVER, ADR 0195 i historia parsera potwierdzają otwarte B-672. `load_csv` mapuje kolumny według nazwy, a późniejsza kolumna nadpisuje wcześniejszą.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b672-s25/proba.py przed` po przygotowaniu sondy na danych rundy 136.
+- Krok 2. Siedem prób CLI odtworzyło błąd. Druga kolumna vel_y za oryginałem zmieniła Δv z 1,0001 do 0,0600 m/s i obie serie z INCOMPLETE 2/3 na PASS 3/3. Identyczne vel_y, t i powtórzone parking_state także dostały PASS.
+- Następny krok: `git diff -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py docs/adr/0195-autopilot-prosta-0-80-0.md` po dodaniu walidacji nagłówka i regresji.
+- Krok 3. Dodano walidację nazw przed mapowaniem CSV, diagnostykę w JSON i Markdown, pięć przypadków regresji oraz opis w ADR 0195. Sonda po zmianie zaliczyła 7 prób. Gate 1–2 i GIS: 212 testów zaliczonych.
+- Następny krok: z `tools/perf` uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`, potem z katalogu głównego `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+- Krok 4. Perf z tools/perf zaliczył 186 testów. Skrypt test-audio.ps1 zaliczył 374 testy i zgłosił jedno ostrzeżenie Welcha w istniejącym teście krótkiego sygnału.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b672-s25/plansze.ps1` po przygotowaniu plansz, potem obejrzeć PNG i opublikować WYNIKI.md.
+- Krok 5. Obejrzano PNG przed/po i archiwalne ujęcia High clear oraz overcast. Skopiowano WYNIKI.md z dowodami i sprawdzono SHA-256 kopii. Świeże kadry i przejazdy Win64 #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show 6337e2580`, następnie odbiór Win64 i planowa kontrola Unity według `artifacts/codex-b672-s25/WYNIKI.md`.

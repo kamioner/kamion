@@ -27,6 +27,7 @@ Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKIN
   s080_solo_N repeatability of time 0->60 / 0->80 km/h over the three runs: max deviation from the mean <= 3 % (gate 1)
               Both series require runs 1..3 with passing physics checks and finite, positive times for both metrics.
 Frame metrics (p50/p95/p99, PSS, temperature) are copied from metrics.json; physics cost per step from step_us.
+Every CSV header must have unique names. Duplicate diagnostics use 1-based column positions.
 Driving runs require finite samples in all three velocity columns for the step check.
 Velocity diagnostics identify the first bad sample per axis (1-based, excluding the CSV header).
 
@@ -55,12 +56,27 @@ CIRCLE_COMBINATION_RUNS = {'c50_empty', 'c50_40t'}
 STRAIGHT_GATE_COMBINATION_RUNS = {'s080_empty', 's080_40t'}
 
 
+class DuplicateCsvHeaders(ValueError):
+    def __init__(self, duplicates, samples):
+        super().__init__('Duplicate CSV header fields')
+        self.duplicates = duplicates
+        self.samples = samples
+
+
 def load_csv(path, *, preserve_time_cells=False):
     with open(path, newline='', encoding='utf-8') as f:
         rows = list(csv.reader(f))
     if preserve_time_cells and not rows:
         return {}
     head = rows[0]
+    positions = {}
+    for column, field in enumerate(head, 1):
+        positions.setdefault(field, []).append(column)
+    duplicates = [{'field': field, 'columns': columns}
+                  for field, columns in positions.items() if len(columns) > 1]
+    if duplicates:
+        raise DuplicateCsvHeaders(duplicates, len(rows) - 1)
+
     data = {}
     for i, h in enumerate(head):
         if h == 'config_id' or (preserve_time_cells and h == 't'):
@@ -548,9 +564,17 @@ def main(root):
             csvs = sorted(glob.glob(os.path.join(run_dir, 'telemetry', '**', 'drive-*.csv'), recursive=True))
             if csvs:
                 straight = name.lower().startswith('s080')
-                d = load_csv(csvs[-1], preserve_time_cells=straight or name.startswith('park'))
                 r['telemetry_csv'] = csvs[-1]
-                r['physics'] = analyse_straight(name, d) if straight else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0))
+                try:
+                    d = load_csv(r['telemetry_csv'], preserve_time_cells=straight or name.startswith('park'))
+                except DuplicateCsvHeaders as error:
+                    r['physics'] = {
+                        'samples': error.samples, 'pass': False, 'header_errors': error.duplicates,
+                        'checks': [{'metric': 'csv_header', 'value': None, 'limit': 'unique field names', 'pass': False}],
+                    }
+                else:
+                    r['physics'] = (analyse_straight(name, d) if straight
+                                    else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0)))
                 coverage = r['physics'].get('parking_brake_coverage')
                 if coverage and coverage['first_bad_sample']:
                     coverage['first_bad_sample']['file'] = r['telemetry_csv']
@@ -581,6 +605,13 @@ def main(root):
                                                            'max_abs_articulation_deg') if isinstance(ph.get(k), (int, float)))
             if ph.get('error'):
                 note = f"{ph['error']} ({r['telemetry_csv']})"
+            if header_errors := ph.get('header_errors'):
+                details = []
+                for error in header_errors:
+                    columns = ', '.join(map(str, error['columns']))
+                    details.append(f"{error['field']!r} (columns {columns})")
+                note = f"Duplicate CSV header fields: {', '.join(details)}, {r['telemetry_csv']}"
+                note = note.replace('|', r'\|')
             if time_error := (ph.get('straight_time_error') or ph.get('parking_time_error')):
                 reason = time_error['reason'].replace('_', ' ')
                 location = time_error.get('location') or f"sample {time_error['sample']}"

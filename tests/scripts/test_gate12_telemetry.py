@@ -351,6 +351,49 @@ def test_velocity_step_controls_repeatability(tmp_path, prefix, section, diagnos
             assert report_line.endswith('-> PASS')
 
 
+@pytest.mark.parametrize(('field', 'placement', 'spike'), [
+    ('vel_y', 'before', True),
+    ('vel_y', 'after', True),
+    ('vel_y', 'after', False),
+    ('t', 'after', False),
+], ids=['vel-y-before', 'vel-y-after', 'vel-y-identical', 'time-identical'])
+def test_straight_rejects_duplicate_csv_header(tmp_path, field, placement, spike):
+    for index in (1, 2, 3):
+        write_drive(tmp_path, f's080_solo_{index}', proxy=False,
+                    velocity_fault={'vel_y': 1} if index == 3 and spike else None)
+    name = 's080_solo_3'
+    path = tmp_path / 'synthetic' / name / 'telemetry' / 'drive-test.csv'
+    with path.open(newline='', encoding='utf-8') as stream:
+        header, *rows = csv.reader(stream)
+    original = header.index(field)
+    duplicate = 0 if placement == 'before' else len(header)
+    positions = [1, original + 2] if duplicate == 0 else [original + 1, duplicate + 1]
+    header.insert(duplicate, field)
+    for row in rows:
+        row.insert(duplicate, '0' if spike else row[original])
+    with path.open('w', newline='', encoding='utf-8') as stream:
+        csv.writer(stream).writerows([header, *rows])
+
+    device = read_straight_series(tmp_path)
+    third = device[name]['physics']
+    assert Path(device[name]['telemetry_csv']) == path
+    assert third['pass'] is False
+    assert third['samples'] == 2900
+    assert third['header_errors'] == [{'field': field, 'columns': positions}]
+    assert 'max_dv_step_ms' not in third
+    assert all(device[f's080_solo_{index}']['physics']['pass'] for index in (1, 2))
+    for result in device['_repeatability_0_80'].values():
+        assert result['status'] == 'INCOMPLETE'
+        assert len(result['values']) == 2
+        assert result['excluded_runs'] == {name: 'physics FAIL (csv_header)'}
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    run_line = next(line for line in report.splitlines() if line.startswith(f'| {name} |'))
+    assert str(path) in run_line
+    assert f"{field!r} (columns {positions[0]}, {positions[1]})" in run_line
+    assert '| FAIL csv_header |' in run_line
+    assert report.count('2/3 valid runs') == 2
+
+
 def circle_trace(coupled, error):
     t = np.arange(1200) / 100
     theta = t / 6
@@ -378,6 +421,26 @@ def write_trace(root, run, trace):
         writer = csv.writer(f)
         writer.writerow(trace)
         writer.writerows(zip(*trace.values()))
+
+
+def test_parking_rejects_duplicate_csv_header(tmp_path):
+    name = 'park_flat_solo'
+    path = tmp_path / 'synthetic' / name / 'telemetry' / 'drive-test.csv'
+    path.parent.mkdir(parents=True)
+    fields = ['t', 'x', 'z', 'speed_kmh', 'vel_x', 'vel_y', 'vel_z',
+              'parking_in', 'parking_state', 'parking_state']
+    with path.open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(fields)
+        writer.writerows([i, 0, 0, 0, 0, 0, 0, 1, 0, 1] for i in range(10))
+
+    run = read_straight_series(tmp_path)[name]
+    assert Path(run['telemetry_csv']) == path
+    assert run['physics']['pass'] is False
+    assert run['physics']['header_errors'] == [{'field': 'parking_state', 'columns': [9, 10]}]
+    assert 'parking_brake_coverage' not in run['physics']
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    assert f"Duplicate CSV header fields: 'parking_state' (columns 9, 10), {path}" in report
 
 
 @pytest.mark.parametrize(
