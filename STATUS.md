@@ -4036,3 +4036,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_telemetry_plot.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 4. Duplikat `speed_kmh`: CLI 0 → 2, wskazane kolumny 2 i 27. Zachowano SHA-256 istniejącego PNG. Kontrola 9 próbek, 80 km/h. Pełne ślady Unity Win64 (5643) i .NET (12 000) dają te same dane i PNG przed/po. Obejrzano wykresy i archiwum High.
 - Następny krok: `Get-Content artifacts/codex-b631-s25/pytest-audio.log -Tail 10`, zakończyć raport i skopiować dowody do centralnych artefaktów.
+- Krok 5. Zaliczone 87 testów telemetrii i GIS, 147 perf i 348 audio (jedno ostrzeżenie Welch). WYNIKI.md i dowody skopiowane do centralnych artefaktów.
+- Następny krok lidera po publikacji #12: `git diff 2c2ab4f04..codex-b631-s25 -- tools/telemetry/plot.py tests/scripts/test_telemetry_plot.py`, integracja oraz kontrola śladu Win64 według WYNIKI.md. Kafle do odświeżenia: 0.
