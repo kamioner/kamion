@@ -4283,3 +4283,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r138-s25/proba.py artifacts/codex-backlog-r138-s25`.
 - Krok 3. Odtworzono obie luki na kopiach CSV. Obejrzano planszę wyników i cztery zweryfikowane skrótem archiwalne kadry High. Testy rozdzielone według zestawów przeszły 214/214 (w tym 77 budżetowych) i 54/54 audio.
 - Następny krok: `Get-Content artifacts/codex-backlog-r138-s25/WYNIKI.md; git diff --check` i publikacja kopii raportu w katalogu artefaktów lidera.
+- Krok 4. Opublikowano WYNIKI.md, reproduktor i dowody w lokalnych i centralnych artefaktach. Raport zawiera B-677 i B-678, kryteria odbioru oraz dalszą kontrolę po publikacji #12. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r138-s25/WYNIKI.md'` i osobno zlecić oba wpisy z tabeli TOP-20.
