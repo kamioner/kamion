@@ -78,6 +78,9 @@ postój na jałowym 52–70 s (przebieg 32 głosów przesunięty o −1,7 s wg j
   panoramy/źródeł stereo, osobna decyzja; (d) zmiany biegu w kabinie to krótkie spadki do ok. −33 LUFS momentary.
 - Symulacja ADPCM (nie enkoder Unity): `tools/audio/pc_adpcm_sim.py` → SNR gwizdu turbo 25,8 dB, silnik ext on
   1800 38,4 dB, EL gwizd w kabinie 34,2 dB; szum ADPCM ponad sygnałem powyżej ok. 5 kHz.
+- B-680. Pusty WAV i plik odrzucony przez dekoder otrzymują wpis `invalid` z przyczyną i ścieżką w JSON oraz
+  oznaczenie na wykresie. Narzędzie zapisuje bieżącą parę raportów z pomiarami odczytanych klipów i zwraca kod 1.
+  Brak pliku ma wpis `missing`, a zerowa moc sygnału daje SNR `null`.
 
 ## Otwarte
 - **Docelowa głośność miksu PC** — decyzja właściciela (docs/08 §2: „−16 LUFS dla mobile, do ustalenia”). Propozycja
