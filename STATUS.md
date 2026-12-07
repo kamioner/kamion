@@ -4395,3 +4395,27 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b695-s25 — B-695, odbiór archiwum i raport
 - DrivingLab High clear/overcast: poprawna macierz 0/4/9 z identycznymi plikami, dwie podmiany 0/4/9 → 2/0/0, zerowa delta 0/4/9, para doraźna 0/1/3. Obejrzano obie plansze PNG. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git log --oneline 78911a96f^..codex-b695-s25` i kontrola świeżych kadrów według `artifacts/codex-b695-s25/WYNIKI.md`.
+
+### codex-b698-s25 — B-698, audyt
+- ADR 0080 opisuje 3 kontrole. Raport rundy 146 pokazuje akceptację dwóch kopii. Kod, historia, HANDOVER i raporty nie zawierają wdrożonej kontroli tożsamości kadrów dla tej samej kamery.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b698-s25/proba.py przed`.
+
+### codex-b698-s25 — B-698, pomiar bazowy
+- Archiwum High `dw671-tykocin-03`: oryginały, jedna kopia, dwie kopie i PNG po ponownym zapisie zwróciły 0. Ogólne A/B i `scan` również 0. Logi i JSON w `artifacts/codex-b698-s25/dowody/przed/`.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b698-s25/proba.py po`.
+
+### codex-b698-s25 — B-698, kontrola RGB
+- `--require-distinct-frames` sprawdza nieprzezroczystość, wymiary i SHA-256 natywnego RGB według ID kamery. ADR opisuje opcję. Dodano regresje dla ponownego zapisu, wymiarów, piksela traconego przy skalowaniu i alfa.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py`.
+
+### codex-b698-s25 — B-698, testy GIS
+- 177 testów zaliczonych, w tym 4 przypadki B-698 oraz cztery wymagane pliki budżetowe. Log `artifacts/codex-b698-s25/dowody/pytest-gis.txt`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b698-s25/proba.py po`.
+
+### codex-b698-s25 — B-698, odbiór archiwum i dodatkowe testy
+- Oryginały 0 → 0, pokrycie 2/2 w każdym zestawie i ten sam JSON. Jedna kopia, dwie kopie i RGB po ponownym zapisie PNG 0 → 1 z zachowaniem raportu. Ogólne A/B i `scan` 0 → 0. Obejrzano obie plansze High.
+- Dodatkowo audio 395 zaliczonych (1 ostrzeżenie Welch), `tools/perf` 248 zaliczonych. Następny krok po zapisie raportu: `git diff --check 1bdec0c66^ HEAD`.
+
+### codex-b698-s25 — B-698, raport końcowy
+- Zaliczone offline. `artifacts/codex-b698-s25/WYNIKI.md` zawiera plansze High, logi, propozycje wpisów i instrukcję odbioru #12. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git show 31c40169c` i odbiór świeżej pary według WYNIKI.md.

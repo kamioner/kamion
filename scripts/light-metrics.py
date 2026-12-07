@@ -12,7 +12,7 @@ street-level frames, same code for renders and photos).
 
 usage:
   uv run --project tools/worldgen python scripts/light-metrics.py frames <dir> [<dir> ...]
-      [--require-same-cameras] [--require-sky] [--require-opaque] [--json out.json]
+      [--require-same-cameras] [--require-sky] [--require-opaque] [--require-distinct-frames] [--json out.json]
   uv run --project tools/worldgen python scripts/light-metrics.py scan <photo dir> [...] [--top 12]   # overcast candidates
 
 With --require-same-cameras, every directory must have the same qualifying camera IDs
@@ -21,7 +21,11 @@ Frames reports sky coverage as the count of cameras with all sky metrics finite 
 With --require-sky, incomplete coverage in any directory exits with code 1 before writing the JSON.
 With --require-opaque, any transparent or translucent pixel in a frame exits with code 1
 before reporting or writing the JSON. Opacity is checked before resampling.
+With --require-distinct-frames, frames must be opaque and each camera's frames across
+directories must differ in native dimensions or decoded RGB pixels. Duplicates exit with code 1
+before reporting or writing the JSON.
 """
+import hashlib
 import json
 import math
 import sys
@@ -35,7 +39,7 @@ EXT = (".png", ".jpg", ".jpeg")
 SKY_METRICS = ("sky_top", "sky_hor", "sky_sigma", "sky_band_sigma", "sky_sat")
 
 
-def load(p: Path, width=640, *, require_opaque=False):
+def load_rgb(p: Path, *, require_opaque=False):
     with Image.open(p) as source:
         if require_opaque and ("A" in source.getbands() or "transparency" in source.info):
             if source.mode == "I;16":
@@ -47,10 +51,17 @@ def load(p: Path, width=640, *, require_opaque=False):
             if transparent:
                 raise SystemExit(f"{p.parent}: camera {p.stem!r}: "
                                  f"frame contains transparent or translucent pixels ({p.name})")
-        im = source.convert("RGB")
+        return source.convert("RGB")
+
+
+def scaled_pixels(im, width=640):
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.BILINEAR)
     return np.asarray(im, np.float32) / 255.0
+
+
+def load(p: Path, width=640, *, require_opaque=False):
+    return scaled_pixels(load_rgb(p, require_opaque=require_opaque), width)
 
 
 def luma(a):
@@ -97,8 +108,7 @@ def sky_band_sigma(y, mask):
     return float(np.sqrt(np.average(residual**2, weights=weights)))
 
 
-def stats(p: Path, *, require_opaque=False):
-    a = load(p, require_opaque=require_opaque)
+def stats(a):
     y = luma(a)
     mx, mn = a.max(-1), a.min(-1)
     sat = np.where(mx > 1e-6, (mx - mn) / np.maximum(mx, 1e-6), 0) * 100
@@ -159,7 +169,8 @@ def frame_paths(directory: Path):
     return paths
 
 
-def frames(dirs, out_json, require_same_cameras=False, require_sky=False, *, require_opaque=False):
+def frames(dirs, out_json, require_same_cameras=False, require_sky=False, *,
+           require_opaque=False, require_distinct_frames=False):
     res = []
     keys = ("p10", "p50", "p90", "clip", *SKY_METRICS, "grass_sat", "grass_sigma")
     directories = [Path(d) for d in dirs]
@@ -176,8 +187,20 @@ def frames(dirs, out_json, require_same_cameras=False, require_sky=False, *, req
         if mismatches:
             raise SystemExit("\n".join(mismatches))
     missing_sky = []
+    duplicates = []
+    seen = {}
     for d, paths in inputs:
-        fr = {name: stats(path, require_opaque=require_opaque) for name, path in paths.items()}
+        fr = {}
+        for name, path in paths.items():
+            rgb = load_rgb(path, require_opaque=require_opaque or require_distinct_frames)
+            if require_distinct_frames:
+                fingerprint = (name, rgb.size, hashlib.sha256(rgb.tobytes()).digest())
+                previous = seen.get(fingerprint)
+                if previous is None:
+                    seen[fingerprint] = path
+                else:
+                    duplicates.append(f"camera {name!r}: identical frames: {previous} and {path}")
+            fr[name] = stats(scaled_pixels(rgb))
         incomplete = [name for name, metrics in fr.items()
                       if not all(math.isfinite(metrics.get(key, math.nan)) for key in SKY_METRICS)]
         coverage = {"measured": len(fr) - len(incomplete), "total": len(fr)}
@@ -195,8 +218,8 @@ def frames(dirs, out_json, require_same_cameras=False, require_sky=False, *, req
         }
         res.append({"dir": str(d), "n": len(fr), "mean": mean, "frames": rounded_frames,
                     "sky_coverage": coverage})
-    if missing_sky:
-        raise SystemExit("\n".join(missing_sky))
+    if duplicates or missing_sky:
+        raise SystemExit("\n".join(duplicates + missing_sky))
     for row in res:
         coverage = row["sky_coverage"]
         print(f"{row['dir']}: n={row['n']} sky_coverage={coverage['measured']}/{coverage['total']} "
@@ -212,7 +235,7 @@ def scan(dirs, top):
             if p.suffix.lower() not in EXT:
                 continue
             try:
-                s = stats(p)
+                s = stats(load(p))
             except OSError as exc:
                 print(f"Skipping {p}: {exc}", file=sys.stderr)
                 continue
@@ -246,9 +269,10 @@ if __name__ == "__main__":
             opt[flag] = args[i + 1]
             args = args[:i] + args[i + 2:]
     if mode == "frames":
-        frame_flags = ("--require-same-cameras", "--require-sky", "--require-opaque")
+        frame_flags = ("--require-same-cameras", "--require-sky", "--require-opaque", "--require-distinct-frames")
         frames([arg for arg in args if arg not in frame_flags], opt.get("--json"),
                require_same_cameras="--require-same-cameras" in args, require_sky="--require-sky" in args,
-               require_opaque="--require-opaque" in args)
+               require_opaque="--require-opaque" in args,
+               require_distinct_frames="--require-distinct-frames" in args)
     else:
         scan(args, int(opt.get("--top", 12)))
