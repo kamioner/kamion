@@ -1,6 +1,7 @@
 """N-4 berberis metric (review r7 §10 / r8 N-22, ADR 0060): hedge pixels from visual-qa `-Mask ':hedge_'` (<id>_mask.png,
 magenta), eroded 2 px; Rec.709 luma p50 and sigma (% of sRGB), mean R-B (%), median HSV saturation (%), mask share.
-Frames are measured at 1024 px width like the review.
+Frames are measured at 1024 px width like the review. RGB is resized using only source pixels
+inside the mask, with bilinear weights normalized by the local mask coverage.
 Frame and mask must have identical source dimensions. A mismatched pair is reported and skipped.
 An unreadable frame or mask is reported as invalid_image and does not stop the remaining pairs.
 
@@ -22,9 +23,16 @@ IDS = ["photo-biezenstwa-ground", "hedge_a_close", "hedge_c_along", "g3a_eye_s03
 MIN_PIXELS = 50
 
 
-def resize_rgb(im, resample, w=1024):
-    size = (w, round(im.height * w / im.width))
-    return np.asarray(im.resize(size, resample), np.float32) / 255.0
+def masked_rgb(frame, source_mask, sample_mask, size):
+    def bilinear(channel):
+        return np.asarray(Image.fromarray(channel).resize(size, Image.BILINEAR))[sample_mask]
+
+    # Every selected pixel is inside the nearest-neighbor mask, so its bilinear
+    # footprint includes at least one masked source pixel with positive weight.
+    coverage = bilinear(source_mask.astype(np.float32))
+    rgb = np.asarray(frame)
+    channels = [bilinear(rgb[..., band].astype(np.float32) * source_mask) for band in range(3)]
+    return np.column_stack(channels) / coverage[:, None] / 255.0
 
 
 def stats(d: Path, cid: str):
@@ -44,14 +52,15 @@ def stats(d: Path, cid: str):
     if frame.size != mask_image.size:
         return {"status": "dimension_mismatch", "frame_size": list(frame.size),
                 "mask_size": list(mask_image.size)}
-    a = resize_rgb(frame, Image.BILINEAR)
-    k = resize_rgb(mask_image, Image.NEAREST)
-    mask = (k[..., 0] > 0.9) & (k[..., 1] < 0.15) & (k[..., 2] > 0.9)
+    size = (1024, round(mask_image.height * 1024 / mask_image.width))
+    red, green, blue = np.moveaxis(np.asarray(mask_image), -1, 0)
+    source_mask = (red > 0.9 * 255) & (green < 0.15 * 255) & (blue > 0.9 * 255)
+    mask = np.asarray(Image.fromarray(source_mask).resize(size, Image.NEAREST))
     mask = ndimage.binary_erosion(mask, iterations=2)
     count = int(mask.sum())
     if count < MIN_PIXELS:
         return {"px": count}
-    px = a[mask]
+    px = masked_rgb(frame, source_mask, mask, size)
     y = (0.2126 * px[:, 0] + 0.7152 * px[:, 1] + 0.0722 * px[:, 2]) * 100
     mx, mn = px.max(1), px.min(1)
     sat = np.where(mx > 1e-6, (mx - mn) / np.maximum(mx, 1e-6), 0) * 100

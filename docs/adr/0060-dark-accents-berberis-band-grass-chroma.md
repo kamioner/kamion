@@ -123,3 +123,17 @@ Każda grupa powielonych kadrów jest zgłaszana na stderr z katalogiem i listą
 JSON zapisuje grupy w `sets[].duplicate_camera_ids` w dotkniętym katalogu
 i oznacza `comparison.status` jako `incomplete`. Skrypt nadal zapisuje wszystkie
 zmierzone statystyki i zwraca kod 2. Samodzielny pomiar działa jak dotychczas.
+
+## Aneks B-686 · skalowanie koloru żywopłotu
+
+`scripts/hedge-metrics.py` rozpoznaje piksele maski magenta w rozdzielczości
+źródłowej. Kolor próbki powstaje z biliniowego przeskalowania RGB przemnożonego
+przez maskę i podzielenia przez tak samo przeskalowaną maskę. Piksele poza maską
+mają wagę zero także w szczelinach węższych od piksela pomiarowego. Dobór próbek
+nadal wykorzystuje maskę nearest-neighbor, szerokość 1024 px, erozję 2 px i próg
+50 pikseli po erozji.
+
+Historyczne wyniki p50, sigma, R−B i nasycenia mogą obejmować domieszkę tła oraz
+zaokrąglenia z wcześniejszego skalowania RGB w 8 bitach. Przed porównaniem z nowym
+pomiarem przelicz archiwalne pary kadr–maska nową metodą. Raporty bez źródłowych
+PNG pozostają pomiarami historycznymi. Liczba i udział próbek są nadal porównywalne.
