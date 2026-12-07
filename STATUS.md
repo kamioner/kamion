@@ -4314,3 +4314,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b679-s25/plansze.py`, obejrzeć PNG i zapisać raport.
 - Krok 5. Obejrzano PNG wykresów i archiwalne kadry High clear/overcast. WYNIKI.md z dowodami i propozycjami wpisów skopiowano do artefaktów centralnych i zweryfikowano SHA-256. Świeże kadry pozostają do odbioru. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show 4e4e5cd69`, następnie planowa kontrola Unity według WYNIKI.md.
+
+## codex-backlog-r141-s25
+
+- Krok 1. Przeczytano reguły i raport rundy 140. Baza ea81cc8d4, inwentarz 1088 raportów WYNIKI.md, w tym 131/131 rund 10–140.
+- Następny krok: `rg -n 'weather_pairs|def read_rows|def select_report' scripts/gate3_evidence.py tools/pcperf/sweep/analyze.py`, następnie sondy PNG i D83 na lokalnych kopiach.
