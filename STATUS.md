@@ -4488,3 +4488,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b710-s25 — B-710, walidacja maski
 - `--require-ratios` odrzuca maskę z niepełną alfą przed pomiarem. Odrzucony alias daje kod 1, a poprawny alias może dostarczyć pomiar. Regresje obejmują RGB, RGBA 255/254/0, tRNS i zmianę tylko w jednej pogodzie.
 - Skrypt kontrastu i cztery zestawy GIS: 133 zaliczone. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b710-s25/proba.py`.
+
+### codex-b710-s25 — B-710, odbiór offline i przekazanie
+- Sonda CLI: 12 prób. Alfa 0, 254 i tRNS zmieniają kod z 0 na 1 oraz liczbę ilorazów z 2/2 na 1/2 w każdej zmienionej pogodzie. Obejrzano planszę przed/po i archiwum High. Audio 400 z jednym ostrzeżeniem, perf 259. Dowody i WYNIKI.md skopiowano do centralnego artifacts/codex-b710-s25 i zweryfikowano SHA.
+- Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git diff c0dcc46d7..codex-b710-s25`, potem kontrola High clear/overcast na istniejącym imporcie według WYNIKI.md.
