@@ -4311,3 +4311,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tools/audio/tests/test_tyre_slip_scan.py tools/audio/tests/test_wiper_timing.py`.
 - Krok 4. Po rozdzieleniu procesów pytest zaliczono 77 testów budżetowych, 51 testów audytu i 52 testy audio. Obejrzano planszę High clear/overcast oraz oba wykresy trybu 2.
 - Następny krok: `git diff --stat c673399e6..HEAD` i weryfikacja skrótów centralnej kopii raportu.
+- Krok 5. Raport WYNIKI.md z trzema pozycjami B-681–B-683 zapisano w worktree i w centralnych artefaktach. Porównano SHA-256 kopii. Świeże kadry #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r140-s25/sprawdz.ps1 -OutDir artifacts/r140-repro`, następnie osobne zlecenia według WYNIKI.md.
