@@ -2,9 +2,10 @@
 
 import csv
 import json
+import struct
 import sys
 import wave
-import wave
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -214,6 +215,86 @@ def test_el_manifest_repeated_path(tmp_path, monkeypatch, capsys, clips, sfx, lo
         assert float(row["target_lufs"]) == -14
         assert row["seam_jump_fs"]
         assert "lufs_low" in row["flags"].split(";")
+
+
+@pytest.mark.parametrize(
+    ("variant", "errors"),
+    [
+        ("full", ()),
+        ("short", ()),
+        ("odd_chunk", ()),
+        ("truncated", ("RIFF declares 96044 bytes", "file has 48044 bytes",
+                       "data chunk declares 96000 bytes", "48000 bytes available")),
+        ("data_only", ("data chunk declares 96000 bytes", "48000 bytes available")),
+        ("riff_only", ("RIFF declares 96056 bytes", "file has 96044 bytes")),
+        ("header_only", ("RIFF declares 96044 bytes", "file has 12 bytes")),
+    ],
+)
+def test_strict_wav_integrity(tmp_path, monkeypatch, capsys, variant, errors):
+    audio = tmp_path / "Audio"
+    bank = audio / "ElevenLabs"
+    probe = bank / "Clips/sfx/a_probe.wav"
+    reference = probe.with_name("z_reference.wav")
+    ogg = probe.with_name("control.ogg")
+    probe.parent.mkdir(parents=True)
+    (bank / "el_manifest.json").write_text(json.dumps({
+        "clips": [], "sfx": [{"file": p.relative_to(tmp_path).as_posix()} for p in (probe, reference)],
+    }), encoding="utf-8")
+    time = np.arange(RATE) / RATE
+    tone = np.where(time < 0.5, 0.1, 0.5) * np.sin(2 * np.pi * 1000 * time)
+    sf.write(reference, tone, RATE, subtype="PCM_16")
+    sf.write(ogg, tone[:RATE // 2], RATE, subtype="VORBIS")
+    wav = reference.read_bytes()
+    if variant == "short":
+        sf.write(probe, tone[:RATE // 2], RATE, subtype="PCM_16")
+    else:
+        if variant == "odd_chunk":
+            # A three-byte ancillary chunk plus its pad before 'data'.
+            wav = wav[:36] + struct.pack("<4sI", b"JUNK", 3) + b"abc\0" + wav[36:]
+            wav = wav[:4] + struct.pack("<I", len(wav) - 8) + wav[8:]
+        elif variant in ("truncated", "data_only"):
+            wav = wav[:44 + RATE]
+            if variant == "data_only":
+                wav = wav[:4] + struct.pack("<I", len(wav) - 8) + wav[8:]
+        elif variant == "riff_only":
+            wav = wav[:4] + struct.pack("<I", len(wav) + 12 - 8) + wav[8:]
+        elif variant == "header_only":
+            wav = wav[:12]
+        probe.write_bytes(wav)
+
+    output = tmp_path / "audit.csv"
+    monkeypatch.setattr(clip_audit, "ROOT", tmp_path)
+    monkeypatch.setattr(clip_audit, "AUDIO", audio)
+    monkeypatch.setattr(sys, "argv", ["clip_audit.py", "--output", str(output), "--strict"])
+    if errors:
+        with pytest.raises(SystemExit) as exc:
+            clip_audit.main()
+        assert exc.value.code == 1
+    else:
+        clip_audit.main()
+
+    captured = capsys.readouterr()
+    assert "EL manifest: 2/2 present, 0 missing" in captured.out
+    with output.open(encoding="utf-8-sig", newline="") as stream:
+        rows = {Path(row["path"]).name: row for row in csv.DictReader(stream)}
+    assert rows[ogg.name]["format"] == "VORBIS"
+    assert rows[ogg.name]["frames"] == "24000"
+    assert rows[reference.name]["frames"] == "48000"
+    assert float(rows[reference.name]["true_peak_dbtp"]) == pytest.approx(-6.015, abs=0.01)
+    row = rows[probe.name]
+    assert row["el_manifest_status"] == "present"
+    if errors:
+        assert probe.relative_to(tmp_path).as_posix() in captured.err
+        assert "Traceback" not in captured.err
+        assert row["flags"] == "invalid_wav"
+        assert all(error in captured.err and error in row["wav_integrity_error"] for error in errors)
+        assert all(row[field] == "" for field in ("frames", "duration_s", "lufs_i", "true_peak_dbtp", "rms_dbfs", "sha256"))
+    else:
+        assert captured.err == ""
+        short = variant == "short"
+        assert row["frames"] == ("24000" if short else "48000")
+        assert row["duration_s"] == ("0.500000" if short else "1.000000")
+        assert float(row["true_peak_dbtp"]) == pytest.approx(-19.994 if short else -6.015, abs=0.01)
 
 
 @pytest.mark.parametrize("references", [(), ("ext",), ("cab",), ("ext", "cab")],
