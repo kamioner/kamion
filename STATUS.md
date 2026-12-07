@@ -4514,3 +4514,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Plan porównuje system.cpu i system.gpu we wszystkich ważnych przebiegach. Rozbieżności i wadliwe pola dają kod 2. Braki dają UNVERIFIED. Tabela i liczniki są dostępne w każdym z tych przypadków.
 - 177 testów d3d-summary przeszło. Archiwum High/60 zachowało p99 16,67 / 26,08 ms przy kodzie 0 dla zgodnej pary i kodzie 2 dla podmian po obu stronach oraz w powtórzeniu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b714-s25 · odbiór offline
+- 254 testy D3D i GIS przeszły. Obejrzane plansze przed/po i archiwalna para zrzutów. Raport i dowody skopiowane do artifacts/codex-b714-s25 w katalogu głównym.
+- Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1` dla świeżej pary Win64 z jednego komputera. Kafle do odświeżenia: brak.
