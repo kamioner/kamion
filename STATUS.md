@@ -4374,4 +4374,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 3. Zaliczone testy offline — 248 perf, 77 GIS i 395 audio. Audio zgłosiło jedno ostrzeżenie istniejącego testu Welcha. Powtórzono 11 wejść przed i po. Trzy fałszywe diagnozy zniknęły, odcinek 0–32 s skrócił się do 0–30 s.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b693-s25/plansza.py`, obejrzeć plansze i zapisać WYNIKI.md.
 - Krok 4. Archiwalny zapis A16 z 19 próbkami daje kod 0. Podmiana 29,4 na −1 FPS przy t=91 s daje kod 1 i wskazuje próbkę. Obejrzano planszę przed i po oraz archiwalne kadry High clear i overcast. Skopiowano raport i dowody centralnie, potwierdzając zgodność SHA-256 95 plików. Kafle do odświeżenia · 0.
-- Następny krok lidera po publikacji #12 — \git show 840110020\, potem \python -m perfgate check <katalogLogu>\ przez wgpy.cmd według WYNIKI.md.
+- Następny krok lidera po publikacji #12 — `git show 840110020`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m perfgate check $katalogLogu` z tools/perf według WYNIKI.md.
