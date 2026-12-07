@@ -4246,3 +4246,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Zindeksowano 1069 raportów, w tym 125/125 rund. B-648 waliduje czas klatki, B-527 rozstrzyga konflikt dwóch próbek sondy, B-612 sprawdza istniejące wpisy GPS, a B-233 pokrywa kontrolę banku w .NET. Wybrano do próby odrzucanie całego znacznika czasu sondy i zabezpieczenie zapisu banku przed pominięciem wpisu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-backlog-r135-s25/proba.py','artifacts/codex-backlog-r135-s25/dowody')`.
+
+- Krok 3. Sondy potwierdziły dwa przypadki. Wadliwy czas sondy daje 13 → 0 czystych przekroczeń i kod 0. Częściowa aktualizacja GPS pozostawia 99/100 unikalnych kluczy mimo 100 WAV, a aktualizacja obu partii przywraca 100/100. Zweryfikowano SHA czterech archiwalnych klatek.
+- Następny krok: `Get-Content artifacts/codex-backlog-r135-s25/pytest-*.log -Tail 10`, oględziny PNG i publikacja WYNIKI.md.
