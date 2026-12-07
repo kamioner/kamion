@@ -4286,3 +4286,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf i audio.
 - Krok 4. D3D/GIS 192, perf 193, audio 383. Audio zgłosiło jedno ostrzeżenie Welcha. Obejrzano trzy PNG z wynikami CLI i kadrami archiwalnymi. SHA-256 źródeł zgadza się dla czterech kadrów i plików raportów we wszystkich próbach.
 - Następny krok: `Get-Content artifacts/codex-b675-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować artefakty i zweryfikować kopię.
+- Krok 5. WYNIKI.md z obrazami, diagnostyką, propozycjami wierszy i kontrolą lidera znajduje się w artefaktach worktree oraz w centralnym katalogu. Kopię sprawdzono SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show d9ff2daab`, następnie odbiór Win64 High/60 i świeże kadry według WYNIKI.md.
