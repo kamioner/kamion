@@ -85,10 +85,12 @@ spinane przez punkty wejścia).
    Pełna bramka wymaga kolumny `frame` z całkowitymi numerami i przyrostem o jeden między kolejnymi rekordami (B-522).
    Pierwszy rekord może mieć dowolny numer całkowity. Raport wskazuje brak dowodu ciągłości lub fizyczną linię
    pierwszego błędu numeracji i zachowuje statystyki poprawnych czasów klatek.
-   Opcjonalne `--expect-last-frame N` w pełnej bramce porównuje ostatni numer w ciągłym CSV z końcowym
-   licznikiem zapisanym niezależnie dla tego samego przejazdu (B-541). Rozbieżność daje kod 1.
-   Raport tekstowy i pole JSON `frame_end` wskazują stan oraz oczekiwany i odczytany numer.
-   Bez niezależnej wartości koniec ma stan `UNVERIFIED`, a pozostałe kryteria nadal wyznaczają kod wyjścia.
+   Opcjonalne `--expect-first-frame N` (B-664) i `--expect-last-frame N` (B-541) w pełnej bramce porównują
+   granice ciągłego CSV z niezależnymi metadanymi tego samego przejazdu lub scenariusza kontrolnego.
+   Rozbieżność na zadanym brzegu ma stan `MISMATCH` i daje kod 1. Raport tekstowy i pola JSON
+   `frame_start` oraz `frame_end` wskazują stan oraz oczekiwany i odczytany numer.
+   Bez niezależnej wartości dany brzeg ma stan `UNVERIFIED`, a pozostałe kryteria nadal wyznaczają kod wyjścia.
+   Gdy ciągłości śladu nie da się potwierdzić, oba brzegi mają stan `UNVERIFIED`.
    W pełnej bramce `--max-memory-gap-s SECONDS` pozwala zadeklarować maksymalny odstęp według użytego samplera (B-546).
    Wymaga co najmniej dwóch skończonych, nieujemnych, ściśle rosnących wartości `t_s`. Przekroczenie limitu odrzuca odbiór
    i wskazuje oba czasy na krańcach przerwy. W JSON `memory_coverage` oraz w raporcie tekstowym podawany jest maksymalny

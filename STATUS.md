@@ -4216,3 +4216,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Perf: 186 zaliczonych, audio: 367 zaliczonych i jedno ostrzeżenie Welcha. WYNIKI.md, PNG, sonda i logi opublikowane w centralnych artefaktach i zweryfikowane SHA-256. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff a231e7050..codex-b661-s25`, potem próby A/B 0/0 i 0/1 oraz High clear i overcast według WYNIKI.md.
+
+## codex-b664-s25 · B-664
+
+- Krok 1. Przeczytano zasady, raport rundy 132, ADR 0273 i odbiór B-541. Kod, historia, HANDOVER i centralne raporty potwierdzają otwarte B-664. Pełna bramka sprawdza ciągłość i opcjonalnie koniec.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b664-s25/proba.py przed` po przygotowaniu sondy na kopii rundy 132.
+- Krok 2. Siedem prób bazowego CLI potwierdziło lukę. Pełny ślad 0–119 daje kod 1 przy 13 skokach. Usunięcie klatki 0 daje kod 0 przy 12 skokach i zweryfikowanym końcu.
+- Następny krok: `git diff -- scripts/stream-report.py tests/gis/test_stream_report_0273.py` po dopisaniu kontroli początku i regresji.
+- Krok 3. Dodano --expect-first-frame, raport frame_start i regresje. Metadane scenariusza 0–119 ujawniają ubytek początku: kod 0 → 1, przy 12 przekroczeniach i zweryfikowanym końcu. Siedem prób tekstowych i JSON zaliczonych po zmianie. Obejrzano planszę bramki oraz archiwalne ujęcia High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-b664-s25/pytest-*.log -Tail 10` po zakończeniu pytest i przed publikacją WYNIKI.md.
+- Krok 4. Offline zaliczone: 240 testów streamingu i GIS, 186 perf, 367 audio (jedno ostrzeżenie Welcha). Opublikowano WYNIKI.md i dowody, zweryfikowano SHA-256 wszystkich 48 kopii. Świeże kadry i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git cherry-pick 789933839` lub przejęcie gałęzi, potem odbiór obu brzegów i High clear/overcast według WYNIKI.md.
