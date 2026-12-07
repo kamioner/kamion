@@ -4118,3 +4118,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 1034 raporty centralne, w tym 114/114 rund 10–123. Sondy potwierdziły dwie luki. Zestaw D3D zwraca 0 przy różnej rozdzielczości lub tierze. Pełna bramka streamingu daje 1 → 0 po ucięciu brzegu CSV pamięci z pikiem 6500 MB. Oba narzędzia działają offline.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Zapisano B-646 i B-647, kolejność zleceń i proponowane wiersze odbioru. Pytest 300/300 w 63,17 s, w tym cztery bramki budżetowe GIS. Obejrzano kadry archiwalne High clear/overcast i planszę sond. Kopia centralna zweryfikowana SHA-256 dla 66 plików i manifestu, 24 linki działają. Unity/build_world/import: 0. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r124-s25/WYNIKI.md'`; zlecić B-646 i B-647 osobno, potem powtórzyć sondy i planowy odbiór #12.
