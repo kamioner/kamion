@@ -102,6 +102,9 @@ either. What was wrong and what is in place now (evidence `artifacts/world-fixes
   counts wire gaps (> 2 px) per 100 px from the on/off/solid triple.
   Each PNG must be a complete frame with fully opaque decoded pixels. A transparent pixel in any of the three roles
   invalidates the camera and makes the batch exit with status 1 while retaining measurements from valid cameras.
+  With `--require-wire`, pixel-identical decoded RGB in `on` and `solid` also invalidates the camera before
+  measurement, including after lossless re-encoding. The diagnostic names the camera and both paths.
+  An identical `on` and `off` pair can still measure a completely invisible wire if `solid` provides a valid sample.
 - **Measured (editor, 2340 x 1080, tile C, gate3 + control cameras; `artifacts/world-fixes/wires-streaks-v2/`):** wire
   gaps > 2 px against sky / light background: 0 on Low and High, overcast and clear (13.4-16.8 k wire px in 10-11
   frames each). Remaining gaps (2-11 per tier/light, < 3 levels) are where the dark conductor crosses dark foliage,

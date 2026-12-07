@@ -4447,3 +4447,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b704-s25 — B-704, reprodukcja
 - HANDOVER, raporty i historia skryptu potwierdzają otwarte B-704. W bazie d8fbb85ee obie kopie dają kod 0, próbkę 70 px, pokrycie 100% i 0 przerw; kontrola daje 80 px, 87,5% i 1 przerwę.
 - Następny krok po wdrożeniu porównania RGB: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py`.
+
+### codex-b704-s25 — B-704, poprawka i regresje
+- W trybie --require-wire identyczne RGB ról on i solid przerywa pomiar danej kamery. Testy obejmują zmianę kompresji i trybu PNG, zachowanie zdrowej kamery, odrębną pełną linię, on=off i zachowanie kontroli B-606/B-691.
+- Audyt i cztery zestawy budżetowe GIS: 151 zaliczonych. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b704-s25/proba.py scripts/wire_gaps.py`.
