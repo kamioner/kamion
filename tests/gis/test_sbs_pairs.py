@@ -1,8 +1,11 @@
 """ADR 0140: SBS pair composer and world-freshness preflight (synthetic region, no real data)."""
+import hashlib
 import json
 import os
+import struct
 import sys
 import time
+from functools import partial
 from pathlib import Path
 
 import pytest
@@ -12,33 +15,81 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/refs'))
 import sbs_pairs as S  # noqa: E402
 
 REG = 'test-region'
+CHUNK = Path(f'Data/raw/derived/{REG}/world/chunk_0_0.glb')
+MANIFEST = Path(f'Data/Regions/{REG}/generated/world_manifest.json')
 
 
-def _region(tmp: Path, chunk_bytes: int = 4, import_newer: bool = True):
-    gen = tmp / f'Data/Regions/{REG}/generated'
-    gen.mkdir(parents=True)
-    world = tmp / f'Data/raw/derived/{REG}/world'
-    world.mkdir(parents=True)
-    (world / 'chunk_0_0.glb').write_bytes(b'abcd')
+def _glb(marker: bytes) -> bytes:
+    asset = b'{"asset": {"version": "2.0", "generator": "' + marker + b'"}}'
+    asset += b' ' * (-len(asset) % 4)
+    return struct.pack('<4sIIII', b'glTF', 2, 20 + len(asset), len(asset), 0x4E4F534A) + asset
+
+
+def _region(tmp: Path, chunk_bytes: int = 72, import_newer: bool = True):
+    (tmp / MANIFEST).parent.mkdir(parents=True)
+    (tmp / CHUNK).parent.mkdir(parents=True)
+    data = _glb(b'AAAA')
+    (tmp / CHUNK).write_bytes(data)
     (tmp / f'Data/Regions/{REG}/overrides.yaml').write_text('a: 1\n', encoding='utf-8')
-    manifest = {'chunks': [{'file': f'Data/raw/derived/{REG}/world/chunk_0_0.glb', 'bytes': chunk_bytes}],
+    manifest = {'chunks': [{'file': CHUNK.as_posix(), 'bytes': chunk_bytes,
+                            'sha256': hashlib.sha256(data).hexdigest()}],
                 'sources_sha256': {'overrides.yaml': S._sha(tmp / f'Data/Regions/{REG}/overrides.yaml')}}
-    (gen / 'world_manifest.json').write_text(json.dumps(manifest), encoding='utf-8')
+    (tmp / MANIFEST).write_text(json.dumps(manifest), encoding='utf-8')
     inst = tmp / f'game/Assets/_Generated/World/{REG}/Instances.asset'
     inst.parent.mkdir(parents=True)
     inst.write_text('x', encoding='utf-8')
     t = time.time()
-    os.utime(world / 'chunk_0_0.glb', (t, t))
+    os.utime(tmp / CHUNK, (t, t))
     os.utime(inst, (t + 60, t + 60) if import_newer else (t - 600, t - 600))
     return tmp
 
 
-def test_preflight_ok(tmp_path):
-    assert S.preflight(_region(tmp_path), REG) == []
+def test_preflight_cli_detects_same_size_replacement(tmp_path, monkeypatch, capsys):
+    root = _region(tmp_path)
+    chunk = root / CHUNK
+    expected = hashlib.sha256(chunk.read_bytes()).hexdigest()
+    before = chunk.stat()
+    monkeypatch.setattr(S, 'preflight', partial(S.preflight, root, REG))
+    assert S.main(['preflight']) == 0
+    assert capsys.readouterr().out == 'preflight OK\n'
+
+    replacement = _glb(b'BBBB')
+    actual = hashlib.sha256(replacement).hexdigest()
+    assert actual != expected
+    chunk.write_bytes(replacement)
+    os.utime(chunk, ns=(before.st_atime_ns, before.st_mtime_ns))
+    after = chunk.stat()
+    assert after.st_size == before.st_size == 72
+    assert after.st_mtime_ns == before.st_mtime_ns
+    assert S.main(['preflight']) == 1
+    assert capsys.readouterr().out == (
+        f'STALE: derived chunk {CHUNK.name}: SHA-256 on disk {actual}, manifest {expected}\n'
+        'preflight FAIL\n'
+    )
+
+
+@pytest.mark.parametrize(('hash_fields', 'problem'), [
+    ({}, 'missing'),
+    ({'sha256': None}, 'invalid'),
+    ({'sha256': 'a' * 63}, 'invalid'),
+    ({'sha256': 'g' * 64}, 'invalid'),
+])
+def test_preflight_rejects_missing_or_invalid_sha256(tmp_path, hash_fields, problem):
+    root = _region(tmp_path)
+    manifest = {'chunks': [{'file': CHUNK.as_posix(), 'bytes': 72, **hash_fields}]}
+    (root / MANIFEST).write_text(json.dumps(manifest), encoding='utf-8')
+    assert len(problems := S.preflight(root, REG)) == 1
+    assert f'derived chunk {CHUNK.name}: {problem} SHA-256 in world_manifest' in problems[0]
+
+
+def test_preflight_detects_missing_chunk(tmp_path):
+    root = _region(tmp_path)
+    (root / CHUNK).unlink()
+    assert S.preflight(root, REG) == [f'missing derived chunk {CHUNK.as_posix()}']
 
 
 def test_preflight_detects_foreign_derived_build(tmp_path):
-    problems = S.preflight(_region(tmp_path, chunk_bytes=5), REG)
+    problems = S.preflight(_region(tmp_path, chunk_bytes=73), REG)
     assert any('another build' in p for p in problems)
 
 

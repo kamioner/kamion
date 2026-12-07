@@ -4042,3 +4042,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zakończono odbiór offline: 154 perfgate, 77 GIS, 348 audio (jedno ostrzeżenie Welcha). Raport i dowody skopiowano do centralnych artefaktów i sprawdzono hashe.
 - Następny krok lidera po publikacji #12: `git diff 2c2ab4f04..codex-b630-s25`, integracja oraz kontrola według `artifacts/codex-b630-s25/WYNIKI.md`. Świeże kadry #12 i A16 UNVERIFIED, 0 kafli.
+
+## codex-b633-s25 · B-633
+
+- Krok 1. Raport rundy 118, HANDOVER, historia kodu i ADR 0140 potwierdzają otwarte B-633. Preflight porównuje rozmiary chunków. Wytwórca manifestu już zapisuje SHA-256.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b633-s25/proba.py przed`.
+
+- Krok 2. Sonda CLI przed zmianą: zgodny i podmieniony GLB po 72 B dają OK (kod 0) przy identycznym mtime. Brak i wadliwy SHA również przechodzą. GLB o długości 73 B daje FAIL (kod 1).
+- Następny krok: `git diff -- tools/refs/sbs_pairs.py tests/gis/test_sbs_pairs.py docs/adr/0140-sbs-poses-r2.md`.
+
+- Krok 3. Preflight porównuje SHA-256 strumieniowo. Brak lub zły format skrótu daje FAIL. Dodano regresje CLI, przypadki wadliwego manifestu i kontrolę braku chunka. Uzupełniono ADR 0140.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b633-s25/proba.py po`, następnie testy GIS.
+
+- Krok 4. Sonda po zmianie zwróciła kody 0/1/1/1/1 wobec 0/0/0/0/1 przed. 234 GIS/SBS (w tym 77 bramek), 154 perf i 353 audio (jedno ostrzeżenie Welcha). Manifest z Git zawiera 64/64 skrótów. Obejrzano plansze przed i po oraz archiwum High.
+- Następny krok: `Get-Content artifacts/codex-b633-s25/WYNIKI.md` i skopiowanie dowodów do centralnych artefaktów.
+
+- Krok 5. Raport i 10 plików dowodowych zapisano lokalnie i skopiowano do centralnych artefaktów. Sprawdzono skróty kopii. W raporcie są proponowane statusy oraz instrukcja kontroli #12.
+- Następny krok lidera po publikacji #12: `git diff 4ddd169a8..codex-b633-s25`, następnie integracja i odbiór według WYNIKI.md. Kafle do odświeżenia: 0.
