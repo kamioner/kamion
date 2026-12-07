@@ -4196,3 +4196,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Runda 130, HANDOVER, ADR 0177 i historia potwierdzają otwarte B-659. Parser odczytuje CPU/GPU ze wszystkich wierszy przed podsumowaniem. B-379, B-615 i B-640 są już w gałęzi.
 - Następny krok (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B ../../artifacts/codex-b659-s25/proba.py przed`.
+- Krok 2. Sonda archiwalnego Gate 3 Low B potwierdziła traceback, pusty stdout i kod 1 w obu trybach przy wadach CPU/GPU; kontrola dała 2270 klatek, p99 33,57 ms i 5 klatek >40 ms.
+- Następny krok po zmianie parsera (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B ../../artifacts/codex-b659-s25/proba.py po`.
