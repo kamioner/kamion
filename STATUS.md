@@ -4395,3 +4395,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b695-s25 — B-695, odbiór archiwum i raport
 - DrivingLab High clear/overcast: poprawna macierz 0/4/9 z identycznymi plikami, dwie podmiany 0/4/9 → 2/0/0, zerowa delta 0/4/9, para doraźna 0/1/3. Obejrzano obie plansze PNG. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git log --oneline 78911a96f^..codex-b695-s25` i kontrola świeżych kadrów według `artifacts/codex-b695-s25/WYNIKI.md`.
+
+### codex-b700-s25 — B-700, rozpoznanie
+- Runda 146, HANDOVER, ADR 0004 i historia skryptu potwierdzają otwarte B-700. Rejestrator zapisuje SurfaceId jako cyfry dziesiętne, a skrypt pobiera kolumnę bezpośrednio i przerywa przy jej braku.
+- Następny krok po dodaniu próby regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_route_jolt.py -k surface_id`.
