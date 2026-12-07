@@ -4336,3 +4336,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/gate3_evidence.py tests/gate3/test_editor_renders.py docs/adr/0103-gate3-side-by-side.md` po zmianie walidatora i regresji.
 - Krok 3. Gate 3 sprawdza natywne wymiary przed obliczaniem skrótów RGB. Wpis JSON i Markdown zawiera kamerę, tier, względne ścieżki i rozmiary. Regresje CLI obejmują kopię, różną treść oraz odwróconą kolejność.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b684-s25/proba.py po`, potem zestawy Gate 3, GIS, audio i perf.
+- Krok 4. Próba po zmianie daje 4/4 odrzuceń niespójnych par z kodem 1, zachowuje 4 wyniki kontrolne i potwierdza zgodność SHA-256 24 kadrów i plansz raportu. Obejrzano PNG High clear/overcast. Gate 3: 174 zdane, 6 pominiętych.
+- Następny krok: `Get-Content artifacts/codex-b684-s25/pytest-budzety.log,artifacts/codex-b684-s25/pytest-perf.log,artifacts/codex-b684-s25/pytest-audio.log -Tail 10` po zakończeniu bieżącego przebiegu, potem raport i kopia dowodów.
