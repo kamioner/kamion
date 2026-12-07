@@ -4273,3 +4273,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: z `tools/perf` uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`, potem z katalogu głównego `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
 - Krok 4. Perf z tools/perf zaliczył 186 testów. Skrypt test-audio.ps1 zaliczył 374 testy i zgłosił jedno ostrzeżenie Welcha w istniejącym teście krótkiego sygnału.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b672-s25/plansze.ps1` po przygotowaniu plansz, potem obejrzeć PNG i opublikować WYNIKI.md.
+- Krok 5. Obejrzano PNG przed/po i archiwalne ujęcia High clear oraz overcast. Skopiowano WYNIKI.md z dowodami i sprawdzono SHA-256 kopii. Świeże kadry i przejazdy Win64 #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show 6337e2580`, następnie odbiór Win64 i planowa kontrola Unity według `artifacts/codex-b672-s25/WYNIKI.md`.
