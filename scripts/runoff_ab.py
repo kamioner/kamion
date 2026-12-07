@@ -21,24 +21,28 @@ import numpy as np
 from PIL import Image
 
 
-def lum(p):
+LUMA_SCALE = 10_000
+
+
+def read_luminance_units(p):
     try:
         with Image.open(p) as image:
             rgb = image.convert("RGB")
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
         raise ValueError(f"cannot read PNG {p}: {exc}") from exc
-    a = np.asarray(rgb).astype(np.float32)
-    return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+    a = np.asarray(rgb, dtype=np.int32)
+    return 2126 * a[..., 0] + 7152 * a[..., 1] + 722 * a[..., 2]
 
 
 def measure(on, off):
-    on_lum, off_lum = lum(on), lum(off)
+    on_lum, off_lum = read_luminance_units(on), read_luminance_units(off)
     if on_lum.shape != off_lum.shape:
         on_h, on_w = on_lum.shape
         off_h, off_w = off_lum.shape
         raise ValueError(f"image dimensions differ (on {on_w}x{on_h}, off {off_w}x{off_h})")
-    d = off_lum - on_lum
-    m = d >= 3
+    darkening_units = off_lum - on_lum
+    m = darkening_units >= 3 * LUMA_SCALE
+    d = darkening_units / LUMA_SCALE
     gx = np.abs(np.diff(d, axis=1))
     gy = np.abs(np.diff(d, axis=0))
     vr = float(gx.sum() / max(gy.sum(), 1e-6))

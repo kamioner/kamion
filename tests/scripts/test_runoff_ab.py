@@ -10,6 +10,44 @@ from PIL import Image, ImageDraw
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "runoff_ab.py"
 
 
+@pytest.mark.parametrize("background", [153, 154])
+@pytest.mark.parametrize(
+    ("delta_rgb", "expected_pixels", "expected_p99"),
+    [
+        ((2, 2, 2), 0, 0.0),
+        ((3, 3, 3), 60, 3.0),
+        ((4, 4, 4), 60, 4.0),
+        ((-32, 13, 7), 0, 0.0),  # Rec.709 numerator 29_998.
+        ((38, -7, -1), 60, 3.0),  # Rec.709 numerator 30_002.
+    ],
+    ids=["gray-2", "gray-3", "gray-4", "rgb-below", "rgb-above"],
+)
+def test_runoff_cli_uses_exact_luminance_threshold(tmp_path, background, delta_rgb,
+                                                 expected_pixels, expected_p99):
+    on, off = tmp_path / "on", tmp_path / "off"
+    on.mkdir()
+    off.mkdir()
+    frame = Image.new("RGB", (48, 36), (background,) * 3)
+    frame.save(off / "probe.png")
+    color = tuple(background - delta for delta in delta_rgb)
+    ImageDraw.Draw(frame).rectangle((21, 5, 23, 24), fill=color)
+    frame.save(on / "probe.png")
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off), "probe"],
+        capture_output=True, text=True, check=True,
+    )
+    name, payload = result.stdout.strip().split(" ", 1)
+    assert name == "probe"
+    assert result.stderr == ""
+    assert json.loads(payload) == {
+        "px_ge3": expected_pixels,
+        "p99_dark": expected_p99,
+        "vert_ratio": 6.67,
+        "top_share": 0.5 if expected_pixels else 0.0,
+    }
+
+
 @pytest.mark.parametrize(
     ("camera", "streak", "ratio", "top_share"),
     [
