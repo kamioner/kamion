@@ -4492,3 +4492,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b710-s25 — B-710, odbiór offline i przekazanie
 - Sonda CLI: 12 prób. Alfa 0, 254 i tRNS zmieniają kod z 0 na 1 oraz liczbę ilorazów z 2/2 na 1/2 w każdej zmienionej pogodzie. Obejrzano planszę przed/po i archiwum High. Audio 400 z jednym ostrzeżeniem, perf 259. Dowody i WYNIKI.md skopiowano do centralnego artifacts/codex-b710-s25 i zweryfikowano SHA.
 - Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git diff c0dcc46d7..codex-b710-s25`, potem kontrola High clear/overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-b713-s25 — B-713, rozpoznanie
+- Runda 153, raporty i HANDOVER potwierdzają otwarte B-713. Wspólny odczyt ortofoto stosuje granice EPSG:2180 bez sprawdzenia CRS rastra. Przeczytano ADR 0074 i 0314.
+- Następny krok po wdrożeniu kontroli CRS: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
