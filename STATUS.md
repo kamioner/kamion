@@ -4301,3 +4301,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b677-s25/plansze.py` po przygotowaniu plansz. Obejrzeć PNG i zapisać raport.
 - Krok 5. Obejrzano PNG telemetrii i archiwalne kadry High clear oraz overcast. Sprawdzono SHA-256 źródeł i centralnych kopii. Raport WYNIKI.md zawiera dowody oraz proponowane wpisy odbioru. Świeże kadry pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show 56c56e63d`, potem planowy odsłuch i odbiór High według WYNIKI.md.
+
+## codex-backlog-r140-s25
+- Krok 1. Przeczytano reguły, anti-slop, raport rundy 139 i HANDOVER. Zapisano inwentarz raportów. Baza c673399e6.
+- Następny krok: `git log -8 --oneline` i porównanie kandydatów z BACKLOG oraz inwentarzem raportów.
