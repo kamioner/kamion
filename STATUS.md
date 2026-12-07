@@ -4207,3 +4207,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Runda 131, HANDOVER, historia skryptu i raport B-647 potwierdzają otwarte B-661. Tryb planu sprawdza rozdzielczość i tier, a archiwalne próby 0/0 i 0/1 zwracają kod 0.
 - Następny krok: `git diff -- scripts/d3d-summary.py tests/scripts/test_d3d_summary.py docs/adr/0291-d3d11-domyslne-windows.md` po włączeniu VSync do porównania.
+
+- Krok 2. Siedem prób bazowego CLI zwróciło 0. Kontrola 0/0, mutacja 0/1 i brak pola dały identyczne zestawienia.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b661-s25/proba.py po` po aktualizacji walidacji.
