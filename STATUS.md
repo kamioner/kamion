@@ -4488,3 +4488,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b711-s25 — B-711, kontrola wymiarów
 - Dodano porównanie wymiarów natywnych dla wspólnych ID oraz pole dimension_mismatches. Metryki i obsługa błędów odczytu, ID oraz duplikatów mają regresje. Testy narzędzia: 22 zaliczone.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b711-s25 — B-711, odbiór i przekazanie
+- Archiwalne High clear i overcast: 12 porównań z rozbieżnością dało kod 2 także po zamianie stron, 4 zgodne dały kod 0. Metryki 2/2 kamer zachowane. Obejrzano PNG przed i po.
+- Zaliczone offline: 22 narzędzie, 77 GIS, 259 perf i 400 audio (1 ostrzeżenie Welch). WYNIKI.md oraz dowody skopiowane do centralnego artifacts/codex-b711-s25 i sprawdzone sumami SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show 21c035e97`, potem kontrola High clear i overcast na istniejącym imporcie według WYNIKI.md.
