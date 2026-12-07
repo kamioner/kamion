@@ -15,6 +15,7 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
+from datetime import datetime
 from itertools import islice
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -31,6 +32,10 @@ STATUS_RE = re.compile(
     r"(?:status|stan)(?:\s+(?:bieżący|r\d+))?(?:\*\*)?\s*[:：](?:\*\*)?\s*(.+?)\s*$",
     re.IGNORECASE,
 )
+DATED_STATUS_RE = re.compile(
+    r"^Status\s+(do odbioru przez lidera),\s+(\d{2}\.\d{2}\.\d{4})(?=\.?(?:\s|$))",
+    re.IGNORECASE,
+)
 TITLE_PREFIX_RE = re.compile(r"^ADR\s?-?\s*\d{4}[a-z]?\s*[—–:\-]?\s*", re.IGNORECASE)
 
 
@@ -44,11 +49,21 @@ def parse_adr(path):
     date = None
     with open(path, encoding="utf-8-sig") as f:
         head = list(islice(f, 15))
-    for line in head:
+    for index, line in enumerate(head):
         if not title:
             h = H1_RE.match(line.strip())
             if h:
                 title = TITLE_PREFIX_RE.sub("", h.group(1)).strip()
+                # The dated declaration is the first nonblank line after the title.
+                declaration = next((entry.strip() for entry in head[index + 1:] if entry.strip()), "")
+                dated_status = DATED_STATUS_RE.match(declaration)
+                if dated_status:
+                    status, declared_date = dated_status.groups()
+                    try:
+                        date = datetime.strptime(declared_date, "%d.%m.%Y").date().isoformat()
+                    except ValueError:
+                        date = None
+                    break
         if status is None:
             s = STATUS_RE.match(line.strip())
             if s:
