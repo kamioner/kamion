@@ -162,6 +162,72 @@ def test_road_sky_measures_full_box_on_single_pixel(tmp_path, monkeypatch, capsy
     assert not result.err
 
 
+def _write_road_sky_frame(path, sky, horizon=130):
+    image = Image.new("RGB", (400, 200), (80,) * 3)
+    image.paste(sky, (0, 0, 400, horizon))
+    image.paste((20, 90, 15), (0, horizon, 400, horizon + 4))
+    image.save(path)
+
+
+@pytest.mark.parametrize("sky_level", [210, 180])
+def test_road_sky_excludes_masked_sky_from_full_road_box(sky_level, tmp_path, monkeypatch, capsys):
+    _write_road_sky_frame(tmp_path / "route-a.png", (sky_level,) * 3)
+    script = SCRIPTS / "road-sky-metrics.py"
+    args = [str(script), "frames", str(tmp_path), "--only", "route-a", "--require-road", "--box"]
+
+    monkeypatch.setattr(sys, "argv", [*args, "0.30,0.35,0.70,0.85"])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+    assert exc.value.code == 2
+    horizon = capsys.readouterr()
+    assert horizon.err.strip() == f"{tmp_path}: frame 'route-a': road: 36% qualifying pixels (requires > 50%)"
+    assert "median road RGB - (n=0)" in horizon.out
+    assert f"median sky RGB {sky_level}/{sky_level}/{sky_level}" in horizon.out
+
+    monkeypatch.setattr(sys, "argv", [*args, "0.30,0.70,0.70,0.90"])
+    runpy.run_path(str(script), run_name="__main__")
+    asphalt = capsys.readouterr()
+    assert not asphalt.err
+    assert "median road RGB 80/80/80 (mean 80, B-R +0, n=1)" in asphalt.out
+
+
+def test_road_sky_keeps_other_frames_with_the_same_box(tmp_path, monkeypatch, capsys):
+    _write_road_sky_frame(tmp_path / "route-a.png", (180,) * 3)
+    _write_road_sky_frame(tmp_path / "route-b.png", (180,) * 3, horizon=60)
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [
+        str(script), "frames", str(tmp_path), "--only", "route-a,route-b",
+        "--require-road", "--box", "0.30,0.35,0.70,0.85",
+    ])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert result.err.strip() == f"{tmp_path}: frame 'route-a': road: 36% qualifying pixels (requires > 50%)"
+    assert f"{tmp_path}: n=2" in result.out
+    assert "median road RGB 80/80/80 (mean 80, B-R +0, n=1)" in result.out
+    assert "median sky RGB 180/180/180 (mean 180, B-R +0, n=2)" in result.out
+
+
+def test_road_sky_photos_preserves_overcast_selection_and_sky_measurement(tmp_path, monkeypatch, capsys):
+    photos = tmp_path / "nested"
+    photos.mkdir()
+    _write_road_sky_frame(photos / "overcast-horizon.png", (180,) * 3)
+    _write_road_sky_frame(photos / "overcast-road.png", (210,) * 3, horizon=60)
+    _write_road_sky_frame(photos / "clear.png", (80, 140, 210))
+    _write_road_sky_frame(photos / "little-sky.png", (220,) * 3, horizon=20)
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [
+        str(script), "photos", str(tmp_path), "--box", "0.30,0.35,0.70,0.85",
+    ])
+    runpy.run_path(str(script), run_name="__main__")
+    result = capsys.readouterr()
+    assert not result.err
+    assert f"{tmp_path}: n=2" in result.out
+    assert "median sky RGB 195/195/195 (mean 195, B-R +0, n=2)" in result.out
+    assert "median road RGB 80/80/80 (mean 80, B-R +0, n=1)" in result.out
+
+
 @pytest.mark.filterwarnings("error::RuntimeWarning")
 def test_road_sky_reports_empty_box_and_continues_batch(tmp_path, monkeypatch, capsys):
     Image.new("RGB", (1, 1), (80, 80, 80)).save(tmp_path / "a-tiny.png")

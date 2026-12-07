@@ -2,7 +2,7 @@
 
 Per image (sRGB 8-bit, image resized to 640 px wide):
   sky       mean RGB of the sky mask (light-metrics.sky_mask)
-  road      median RGB of the asphalt-like pixels (low chroma, below the horizon) in the road box
+  road      median RGB of asphalt-like pixels outside the sky mask, if they cover > 50% of the road box
             (x 0.30-0.70, y 0.62-0.92 of the frame; --box to change)
   lt16/lt24 share of pixels with luma below 16 / 24 (crushed blacks)
   veg       10th percentile and median luma of the vegetation pixels (green or dark low-chroma pixels touching the sky band)
@@ -61,7 +61,7 @@ def measure(p: Path):
         return out
     bs = sat[roi]
     by = y[roi]
-    k = (bs < 0.14) & (by < 200)      # asphalt-like: grey, not paint
+    k = ~m[roi] & (bs < 0.14) & (by < 200)
     road_share = k.mean()
     out["road_px"] = float(road_share * 100)
     if road_share > MIN_ROAD_SHARE:

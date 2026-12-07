@@ -142,6 +142,10 @@ edytora (WorldC, 2340×1080, 19 kamer świata), **telefon UNVERIFIED** (zakaz ad
 (ten sam kod dla renderów i zdjęć: średni kolor nieba, mediana szarych pikseli w polu jezdni x 0,30–0,70 / y 0,62–0,92,
 udział pikseli o lumie < 16 i < 24, 10. i 50. percentyl roślinności stykającej się z niebem; poziomy sRGB 0–255).
 
+**B-642.** Kandydaci na asfalt w `frames` i `photos` muszą leżeć poza maską nieba. Mediana asfaltu
+powstaje, gdy kandydaci zajmują ponad 50% całego wskazanego okna. W partii `frames --require-road`
+brak próbki dla jednej kamery daje kod 2 i diagnostykę z jej ID. Raport obejmuje dostępne próbki z pozostałych kamer.
+
 ### Pomiar: render a zdjęcia overcast
 | zestaw | niebo RGB (B−R) | asfalt RGB | niebo − asfalt p25/p50/p75 | < 16 śr. | roślinność p10 / p50 |
 |---|---|---|---|---|---|
