@@ -4170,3 +4170,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b653-s25/pomiary.json`, sporządzić i opublikować WYNIKI.md z dowodami.
 - Krok 4. Opublikowano WYNIKI.md, planszę, JSON i logi w centralnych artefaktach. Kopie zweryfikowano przez SHA-256. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: po sprawdzeniu PHONE_RUN wykonać `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b653-odbior`, następnie odbiór opisany w WYNIKI.md.
+
+## codex-b656-s25 · B-656
+- Krok 1. Raport rundy 128, HANDOVER i historia skryptu potwierdzają otwarte B-656. Sonda przed zmianą: komplet 2 JPEG i kod 0. Brak lub ucięcie pierwszej klatki: 0 JPEG, kod 1 i traceback. Odwrócona kolejność: 1 JPEG, kod 1 i traceback.
+- Następny krok: `git diff -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py` po dodaniu obsługi błędu głównego PNG i prób obu kolejności.
