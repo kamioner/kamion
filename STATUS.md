@@ -4249,3 +4249,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sondy potwierdziły dwa przypadki. Wadliwy czas sondy daje 13 → 0 czystych przekroczeń i kod 0. Częściowa aktualizacja GPS pozostawia 99/100 unikalnych kluczy mimo 100 WAV, a aktualizacja obu partii przywraca 100/100. Zweryfikowano SHA czterech archiwalnych klatek.
 - Następny krok: `Get-Content artifacts/codex-backlog-r135-s25/pytest-*.log -Tail 10`, oględziny PNG i publikacja WYNIKI.md.
+
+- Krok 4. Opublikowano WYNIKI.md z B-670 i B-671, wierszami odbiorowymi i wykonalnymi kryteriami. Zaliczone 244 testy, w tym wszystkie cztery zestawy budżetowe GIS. Obejrzano planszę sond i High clear/overcast z archiwum. Potwierdzono sumy SHA kopii. Świeże kadry i wydanie #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r135-s25/WYNIKI.md' -Encoding utf8`, następnie zlecić oba zadania oddzielnie.
