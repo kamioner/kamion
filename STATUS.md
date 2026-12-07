@@ -4009,3 +4009,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')`
 - Krok 4. 425 testów offline OK, kod 0. Sonda potwierdziła odmowę konfliktu (kod 2, 0 zapisów), zgodne SHA kontroli/aliasu oraz oba szczyty ≤ −1 dBTP. Obejrzano PNG. Bank źródłowy w worktree ma 100/100 zgodnych SHA.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b624-s25`, potem kontrola banku i odsłuch Win64 zgodnie z `artifacts/codex-b624-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-backlog-r117-s25
+- Krok 1. Przeczytano zasady, raport rundy 116 i odpowiednie wpisy HANDOVER. Zindeksowano 1010 raportów centralnych, w tym 107 z 107 wymaganych rund 10–116. Baza `bb5d68792`.
+- Następny krok `rg -n 'f0_track|baseline_spread_gpu_p50|def load' tools/audio/gps/voice_qa.py tools/perf/src/perfgate/gpuab.py tools/telemetry/plot.py` i uruchomienie sond offline.
