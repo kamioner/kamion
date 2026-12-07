@@ -111,7 +111,7 @@ def test_finite_control_keeps_all_four_steps(tmp_path, monkeypatch, capsys):
     assert "|dv| median 0.0200, p99 0.040, max 0.040 m/s" in text
 
 
-@pytest.mark.parametrize(("axis", "column"), enumerate(("vel_x", "vel_y", "vel_z")))
+@pytest.mark.parametrize(("axis", "column"), [(0, "vel_x"), (1, "vel_y"), (2, "vel_z")])
 @pytest.mark.parametrize("bad_value", ["", "n/a", "NaN", "Inf", "-Inf"])
 def test_invalid_velocity_excludes_both_pairs(tmp_path, monkeypatch, capsys, axis, column, bad_value):
     velocity = tuple(bad_value if i == axis else 0 for i in range(3))
@@ -211,26 +211,32 @@ def test_invalid_timestamp_splits_wheel_context_even_if_neighbors_are_one_step_a
     assert [line.split()[1] for line in wheel_rows] == ["s=8.0", "s=13.0"]
 
 
-def test_timestamp_diagnostic_counts_physical_lines_with_metadata(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize(("column", "label"), [("t", "timestamp"), ("vel_z", "velocity")])
+def test_diagnostic_counts_physical_lines_with_metadata(tmp_path, monkeypatch, capsys, column, label):
     trace = tmp_path / "drive.csv"
-    bad_time = "NaN\ninvalid"
+    bad_value = "NaN\ninvalid"
+    headers = HEADER.split(",")
     with trace.open("w", newline="", encoding="ascii") as output:
         writer = csv.writer(output)
-        writer.writerow((*HEADER.split(","), "config_id", "commit"))
+        writer.writerow((*headers, "config_id", "commit"))
         writer.writerow(("# run metadata",))
         writer.writerow(())
-        for i, t in enumerate(("+0.00", " .01 ", bad_time, "0.03", "0.04")):
-            writer.writerow((t, i / 100, 0, 0, i, 0, 0, 0, 0, 0, 35000, 0.06, 1, "laden40", "deadbeef"))
+        for i, t in enumerate(("+0.00", " .01 ", "0.02", "0.03", "0.04")):
+            row = [t, i / 100, 0, 0, i, 0, 0, 0, 0, 0, 35000, 0.06, 1, "laden40", "deadbeef"]
+            if i == 2:
+                row[headers.index(column)] = bad_value
+            writer.writerow(row)
 
     monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(trace)])
     with pytest.raises(SystemExit) as exc:
         runpy.run_path(str(SCRIPT), run_name="__main__")
 
     assert exc.value.code == 1
-    text = capsys.readouterr().out
-    assert f"{trace}: CSV line 6: invalid timestamp (t={bad_time!r})" in text
-    assert "partial analysis: 1 invalid timestamp samples" in text
-    assert "2 valid steps, 0 time breaks" in text
+    result = capsys.readouterr()
+    assert result.err == ""
+    assert f"{trace}: CSV line 6: invalid {label} ({column}={bad_value!r})" in result.out
+    assert f"partial analysis: 1 invalid {label} samples" in result.out
+    assert "2 valid steps, 0 time breaks" in result.out
 
 
 @pytest.mark.parametrize(("station", "code", "label"), [
