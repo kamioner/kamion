@@ -4003,3 +4003,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b625-s25
 - Krok 1. Sprawdzono instrukcje, ADR 0271/0286/0328, HANDOVER, raporty i historię audytu. B-625 opisano w rundzie 115, a kod na bazie acce5e510 nadal analizuje komentarze razem z widoczną treścią.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/licenses/tests/test_audit.py -k html_comments`
+- Krok 2. Dziewięć prób CLI z pojedynczym śledzonym PNG dało 5 błędów i 4 wyniki zgodne z kryterium na kodzie bazowym. Log w `artifacts/codex-b625-s25/pytest-before.log`.
+- Następny krok po pominięciu komentarzy w parserze: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/licenses/tests/test_audit.py -k html_comments`
