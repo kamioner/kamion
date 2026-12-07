@@ -4307,3 +4307,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git log -8 --oneline` i porównanie kandydatów z BACKLOG oraz inwentarzem raportów.
 - Krok 2. Po porównaniu historii, ADR 0080/0145/0355 i raportów wybrano trzy osobne parsery do sond. Użyto archiwalnych wejść B-634, B-643 i kadrów delty 2.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r140-s25/sprawdz.ps1` po zapisaniu reproduktora.
+- Krok 3. Sondy odtworzyły trzy luki. Zapisano statusy CLI, kopie wejść, raporty i planszę czterech kadrów High z potwierdzonymi SHA-256.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tools/audio/tests/test_tyre_slip_scan.py tools/audio/tests/test_wiper_timing.py`.
