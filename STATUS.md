@@ -4340,3 +4340,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b684-s25/pytest-budzety.log,artifacts/codex-b684-s25/pytest-perf.log,artifacts/codex-b684-s25/pytest-audio.log -Tail 10` po zakończeniu bieżącego przebiegu, potem raport i kopia dowodów.
 - Krok 5. Zakończono testy offline: 846 zdanych, 6 warunkowo pominiętych, jedno ostrzeżenie audio. WYNIKI.md i dowody skopiowano do artefaktów centralnych; SHA-256 zgodny dla 171 plików. Świeże kadry #12 pozostają UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: git show a4156e06b, następnie planowa kontrola High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r143-s25 · audyt backlogu
+
+- Krok 1. Przeczytano CLAUDE, AGENT-RULES, anti-slop, raport rundy 142 i wpisy HANDOVER dotyczące rundy oraz odbioru #12. Zakres obejmuje wyłącznie diagnozy i propozycje offline.
+- Następny krok: `rg -n 'def |add_argument' scripts/d3d-summary.py tools/pcperf/pacing_attribution.py tools/audio/clip_audit.py` i porównanie kandydatów z raportami.
