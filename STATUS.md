@@ -4476,3 +4476,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b708-s25 — B-708, walidacja maski
 - Walidacja sprawdza pole znormalizowane przed rasterem. Parę z wadą oznacza INVALID_MASK_GEOMETRY i zapisuje panel, maskę oraz indeks. Testy kwalifikacji: 39 zaliczonych, w tym 31/32 px po wyłączeniach.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b708-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts artifacts/codex-b708-s25 po`.
+
+### codex-b708-s25 — B-708, odbiór i przekazanie
+- Obejrzano PNG High clear/overcast przed i po. W obu pogodach poprawne próbki zachowały 161 i 14 651 px. Pięć wadliwych konfiguracji daje INVALID_MASK_GEOMETRY i 0 par. GIS 225, perf 259, audio 400 zaliczonych (1 ostrzeżenie Welch).
+- WYNIKI.md i dowody skopiowano do centralnego artifacts/codex-b708-s25 i porównano SHA. Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git show 2697b18b0`, potem opcjonalna kontrola High według raportu.
