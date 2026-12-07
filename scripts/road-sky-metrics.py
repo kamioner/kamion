@@ -15,7 +15,8 @@ usage:
   In frames, unreadable inputs or directories produce exit code 2, and available measurements
   are still printed. Without --only, each directory must yield at least one measurement.
   With --only, each directory must supply every requested ID.
-  With --require-road, every requested frame must also yield a road sample, or the exit code is 2.
+  With --require-road, every requested frame must be fully opaque before resizing and yield a road sample,
+  or the exit code is 2.
   In frames, multiple inputs for the same ID in a directory are excluded and produce exit code 2.
   Either mode accepts --box x0,y0,x1,y1 (normalized bounds in [0, 1], increasing on both axes).
   Pixel bounds are truncated after scaling. An empty road ROI is reported per image.
@@ -35,8 +36,8 @@ BOX = (0.30, 0.62, 0.70, 0.92)
 MIN_ROAD_SHARE = 0.5
 
 
-def measure(p: Path):
-    a = lm.load(p)
+def measure(p: Path, *, require_opaque=False):
+    a = lm.load(p, require_opaque=require_opaque)
     h, w, _ = a.shape
     y = lm.luma(a) * 2.55
     mx, mn = a.max(-1), a.min(-1)
@@ -172,7 +173,12 @@ if __name__ == "__main__":
         for p in files:
             missing.discard(p.stem)
             try:
-                s = measure(p)
+                s = measure(p, require_opaque=require_road)
+            except SystemExit as exc:
+                # The shared opacity check exits for an invalid frame. Keep measuring the batch.
+                print(exc, file=sys.stderr)
+                incomplete = True
+                continue
             except (OSError, DecompressionBombError) as exc:
                 if mode == "frames":
                     print(f"{d}: frame {p.stem!r}: could not read {p.name}: {exc}", file=sys.stderr)

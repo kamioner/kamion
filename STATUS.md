@@ -4435,3 +4435,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b703-s25 — B-703, reprodukcja
 - Raport rundy 148, HANDOVER i historia audytu potwierdzają otwarte B-703. W bazie `77f4335e6` cztery nowe próby przejrzystości błędnie zaliczyły asfalt, w tym pojedynczy piksel tracony podczas skalowania.
 - Następny krok po podłączeniu kontroli alfa: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py -k native_frame_opacity`.
+
+### codex-b703-s25 — B-703, poprawka i pomiary
+- `frames --require-road` sprawdza alfa przed skalowaniem i wyklucza wadliwą kamerę z pomiaru. Cztery sondy archiwalne dały 0 → 2 i 1 → 0 próbek. Partia mieszana zachowała poprawną kamerę. High clear i overcast zachowały mediany 124/122/117 i 86/84/81. Obejrzano obie plansze PNG.
+- GIS wraz z czterema zestawami budżetowymi: 147 zaliczonych. Perf: 248 zaliczonych. Następny krok po raporcie: `git diff --check 77f4335e6 HEAD`.
