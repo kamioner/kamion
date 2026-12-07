@@ -4175,3 +4175,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 128 i HANDOVER. Zapisano centralny inwentarz do deduplikacji. Runda 129 obejmuje wyłącznie propozycje poprawek narzędzi offline.
 - Następny krok: `rg -n 'median|percentile|isfinite' scripts tools/pcperf tools/audio tools/rendering -g '*.py'`.
+- Krok 2. Inwentarz obejmuje 1050 raportów centralnych i 119/119 rund 10–128. Przeczytano ADR 0312 i ADR 0080. Historia narzędzi i raporty wskazały dwie odrębne hipotezy do reprodukcji offline.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r129-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts' 'artifacts/codex-backlog-r129-s25/dowody'`.
