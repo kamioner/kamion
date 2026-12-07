@@ -4090,3 +4090,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Po osobnym wywołaniu pytest przeszło 77 bramek GIS i 41 testów telemetrii. Obejrzano kontrolę i zmodyfikowany wykres oraz cztery archiwalne ujęcia High clear/overcast z potwierdzonymi SHA-256.
 - Następny krok: `Get-Content artifacts/codex-backlog-r121-s25/WYNIKI.md` i skopiowanie dowodów do centralnych artefaktów.
+
+- Krok 5. WYNIKI.md zawiera B-640 i B-641, TOP-20 oraz kryteria odbioru. Skopiowano 53 plików do centralnych artefaktów, sprawdzono SHA-256 i odsyłacze. Unity i generatory: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r121-s25/WYNIKI.md'` i zlecenie B-640 oraz B-641 na osobnych plikach.
