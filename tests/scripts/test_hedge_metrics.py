@@ -139,3 +139,40 @@ def test_strict_threshold_uses_the_eroded_mask(tmp_path, monkeypatch, capsys):
 
     report = run_cli(tmp_path, monkeypatch, "minimum", "--strict")
     assert report["minimum"]["px"] == 50
+
+
+@pytest.mark.parametrize("size", [(320, 80), (1920, 480)])
+def test_rgb_resampling_ignores_background_and_thin_gaps(tmp_path, monkeypatch, size):
+    width, height = size
+    mask = Image.new("L", size)
+    draw = ImageDraw.Draw(mask)
+    draw.rectangle((8, 8, width - 9, height - 9), fill=255)
+    for x in range(12, width - 9, 12):
+        draw.line((x, 8, x, height - 9), fill=0)
+    black = Image.new("L", size)
+    mask_rgb = Image.merge("RGB", (mask, black, mask))
+
+    backgrounds = {"black": (0, 0, 0), "white": (255, 255, 255), "red": (255, 0, 0)}
+    for camera, background in backgrounds.items():
+        frame = Image.new("RGB", size, background)
+        frame.paste((25, 55, 30), (0, 0, width, height), mask)
+        frame.save(tmp_path / f"{camera}.png")
+        mask_rgb.save(tmp_path / f"{camera}_mask.png")
+
+    frame.paste((55, 25, 30), (0, 0, width, height), mask)
+    frame.save(tmp_path / "changed.png")
+    mask_rgb.save(tmp_path / "changed_mask.png")
+    write_pair(tmp_path, "full", size, (0, 0, width - 1, height - 1),
+               frame_size=size, color=(25, 55, 30))
+
+    report = run_cli(tmp_path, monkeypatch, "--strict", *backgrounds, "changed", "full")
+    assert report["black"] == report["white"] == report["red"]
+    assert report["changed"]["px"] == report["black"]["px"]
+    assert report["changed"]["p50"] == 12.4
+    assert report["changed"]["r_b"] == 9.8
+    for camera in ("black", "full"):
+        assert report[camera]["p50"] == 18.4
+        assert report[camera]["sigma"] == 0.0
+        assert report[camera]["r_b"] == -2.0
+        assert report[camera]["sat"] == 54.5
+    assert report["full"]["px"] == (1024 - 4) * (256 - 4)
