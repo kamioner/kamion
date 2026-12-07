@@ -4089,3 +4089,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 121, HANDOVER, ADR 0177 i historia pliku potwierdzają otwarte B-640. B-379 sprawdza sąsiedztwo skoków, B-615 waliduje frame_ms. Obecny parser t_s nadal podaje NaN do maski i przerywa partię przy tekście.
 - Następny krok (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B p99_spikes.py --summary ../../artifacts/codex-b640-s25/wejscia/nan-skok.csv ../../artifacts/codex-b640-s25/wejscia/kontrola.csv`.
+
+- Krok 2. Sonda przed zmianą odtworzyła ciche odrzucenie skoku w pełnym raporcie i skrócie (5 → 4 klatki, 3 → 2 skoki, p99 54,80 → 49,85 ms). Inf daje kod 0, tekst i fizycznie brakujące pole kończą się tracebackiem. Poprawiono przekazywanie --summary w sondzie i powtórzono bazę.
+- Następny krok po wdrożeniu (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/test_p99_spikes.py`.
