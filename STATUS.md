@@ -3942,3 +3942,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. B-614: na tych samych wejściach `--tol=inf` daje kod 1 → 0, a `--ceiling=inf` kod 2 → 0. B-615: `NaN` w jednym `frame_ms` zmienia p99 54,80 → NaN i liczbę skoków >40 ms 3 → 2 przy kodzie 0. Sprawdzono poprzednie zgłoszenia i historię obu plików.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/perf/tests/test_p99_spikes.py`.
+
+- Krok 3. Cztery bramki GIS 77/77, skoki 4/4, kalibracja 20/20 przez `wgpy.cmd`. Pierwszy łączony przebieg GIS i perf ujawnił konflikt nazw `conftest`; osobne przebiegi zakończyły się kodem 0.
+- Następny krok: `Get-Content artifacts/codex-backlog-r111-s25/proby/pomiary.json -Raw | ConvertFrom-Json`; zestawić dowody i przygotować WYNIKI.md.
