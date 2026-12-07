@@ -4076,3 +4076,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Odbiór offline zakończony. Przeszło 130 testów telemetrii, 77 GIS, 154 perf i 354 audio (jedno istniejące ostrzeżenie Welcha). Raport WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256 wszystkich 114 kopii.
 - Następny krok lidera po publikacji #12: `git diff 11e0b5ce6..codex-b636-s25`, integracja i seria straight080 zgodnie z centralnym `artifacts/codex-b636-s25/WYNIKI.md`. Świeże kadry i wynik playera #12 UNVERIFIED. Kafle do odświeżenia: 0.
+
+## codex-backlog-r121-s25 · nowe luki offline
+
+- Krok 1. Sprawdzono czystą gałąź i przeczytano reguły, anti-slop, HANDOVER oraz wzorzec rundy 120. Baza e2bb58a83, numeracja od B-640.
+- Następny krok: `rg --files scripts tools tests` i porównanie kandydatów z raportami oraz backlogiem.
