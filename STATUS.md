@@ -4345,3 +4345,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 142, HANDOVER, ADR 0060 i historia kodu potwierdzają otwarte B-686. Biliniowe skalowanie kadru miesza kolory tła i wnętrza przed nałożeniem maski. Skopiowano trzy pary źródłowe rundy 142.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/hedge-metrics.py artifacts/codex-b686-s25/wejscia/tlo-jasne hedge --strict --json artifacts/codex-b686-s25/przed/tlo-jasne.json` oraz odpowiedniki dla czerni i czerwieni.
+- Krok 2. Próba bazowa dała trzy kody 0 przy 77 928 pikselach i p50 18,4%. Sigma dla czerni, bieli i czerwieni to 1,82%, 8,03% i 0,27%. R−B odpowiednio −1,9%, −1,9% i +2,0%.
+- Następny krok: `git diff -- scripts/hedge-metrics.py tests/scripts/test_hedge_metrics.py docs/adr/0060-dark-accents-berberis-band-grass-chroma.md` po wprowadzeniu skalowania z maską i regresji.
