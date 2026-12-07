@@ -4256,3 +4256,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 135, HANDOVER oraz kontrakty Gate 1–3 i audytu GPS. Wytypowano trzy przypadki do odtworzenia offline.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r136-s25/proba.py artifacts/codex-backlog-r136-s25/dowody` po przygotowaniu sondy.
+
+- Krok 2. Próby potwierdziły trzy luki. Duplikat vel_y zmienia FAIL na PASS, NaN czasu usuwa klatki z raportu GPU, a wadliwy licznik znaków zmienia tempo lub przerywa audyt GPS. Starszy ślad próbny zastąpiono zgodnym schematem z B-636.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_gate12_telemetry.py tools/perf/tests/test_p99_gpu.py tools/audio/tests/test_voice_qa.py
