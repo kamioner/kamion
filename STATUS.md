@@ -4174,3 +4174,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b656-s25 · B-656
 - Krok 1. Raport rundy 128, HANDOVER i historia skryptu potwierdzają otwarte B-656. Sonda przed zmianą: komplet 2 JPEG i kod 0. Brak lub ucięcie pierwszej klatki: 0 JPEG, kod 1 i traceback. Odwrócona kolejność: 1 JPEG, kod 1 i traceback.
 - Następny krok: `git diff -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py` po dodaniu obsługi błędu głównego PNG i prób obu kolejności.
+- Krok 2. Montaż pomija niedostępny PNG gry z diagnostyką i kontynuuje partię. Sonda: wszystkie 4 wadliwe warianty dają po 1 JPEG, kod 1 i brak tracebacku. Pełny komplet: 2 JPEG, kod 0. Zaliczone 121 testów, łącznie z budżetami GIS, B-523 i B-609. Obejrzane plansze syntetyczne i High clear/overcast z archiwum.
+- Następny krok: `Get-Content artifacts/codex-b656-s25/WYNIKI.md` po zapisaniu raportu, poleceń odbioru #12 i skopiowaniu dowodów do katalogu centralnego.

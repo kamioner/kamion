@@ -325,6 +325,60 @@ def test_montage_keeps_both_weathers_and_rejects_collisions(tag, tmp_path, monke
 
 @pytest.mark.parametrize("damage", ["missing", "header", "pixels"])
 @pytest.mark.parametrize("ids", [("au_first", "au_next"), ("au_next", "au_first")])
+def test_montage_skips_unavailable_game_frame(damage, ids, tmp_path, monkeypatch, capsys):
+    cameras = tmp_path / "cameras"
+    cameras.mkdir()
+    (cameras / "audit_cameras.index.csv").write_text(
+        "id,E,N,heading_deg,kind\n"
+        "au_first,0,0,0,rondo_above\n"
+        "au_next,20,20,0,rondo_above\n",
+        encoding="utf-8",
+    )
+    for camera in ids:
+        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+
+    main = runpy.run_path(str(SCRIPT))["main"]
+    monkeypatch.setitem(main.__globals__, "AUD", tmp_path)
+    monkeypatch.setitem(main.__globals__, "ortho_top", lambda *_: (Image.new("RGB", (300, 210)), 1.0))
+
+    def invoke(output):
+        monkeypatch.setattr(sys, "argv", [
+            str(SCRIPT), "montage", *ids, "--render-dir", str(tmp_path), "--output-dir", str(output),
+        ])
+        return main(), capsys.readouterr()
+
+    control = tmp_path / "control"
+    status, messages = invoke(control)
+    assert status == 0 and messages.err == ""
+    assert {file.name for file in control.glob("*.jpg")} == {"au_first.jpg", "au_next.jpg"}
+    expected_next = hashlib.sha256((control / "au_next.jpg").read_bytes()).digest()
+
+    frame = tmp_path / "au_first.png"
+    if damage == "missing":
+        frame.unlink()
+        reason = "FileNotFoundError"
+    elif damage == "header":
+        frame.write_bytes(frame.read_bytes()[:24])
+        reason = "OSError"
+    else:
+        data = frame.read_bytes()
+        frame.write_bytes(data[:len(data) // 2])
+        with Image.open(frame) as source, pytest.raises(OSError):
+            source.load()
+        reason = "image file is truncated"
+
+    partial = tmp_path / "partial"
+    status, messages = invoke(partial)
+    assert status == 1
+    assert 'camera "au_first"' in messages.err
+    assert str(frame) in messages.err and reason in messages.err
+    assert "montage skipped" in messages.err and "Traceback" not in messages.err
+    assert {file.name for file in partial.glob("*.jpg")} == {"au_next.jpg"}
+    assert hashlib.sha256((partial / "au_next.jpg").read_bytes()).digest() == expected_next
+
+
+@pytest.mark.parametrize("damage", ["missing", "header", "pixels"])
+@pytest.mark.parametrize("ids", [("au_first", "au_next"), ("au_next", "au_first")])
 def test_montage_keeps_processing_after_unavailable_photo(damage, ids, tmp_path, monkeypatch, capsys):
     cameras = tmp_path / "cameras"
     cameras.mkdir()
