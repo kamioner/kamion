@@ -4033,3 +4033,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed zmianą potwierdziła 3 pary, −12 ms i dwa TAK przy 1/120 oraz 99/120 odczytów wariantu. Rozrzedzona baza 1/120 też dawała 3 pary.
 - Następny krok: `git diff -- tools/perf/src/perfgate/gpuab.py tools/perf/tests/test_gpuab.py docs/adr/0241*`.
+
+- Krok 3. Dodano próg 100 odczytów GPU, pokrycie w Markdown, opis ADR i siedem wariantów regresji CLI.
+- Następny krok z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.

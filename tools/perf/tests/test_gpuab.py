@@ -377,6 +377,57 @@ def test_report_flags_adaptive_scale_and_missing_gpu(tmp_path):
     assert "skala renderu zmieniała się" in md and "brak próbek GPU" in md
 
 
+@pytest.mark.parametrize(("base_counts", "variant_counts", "pairs", "significant", "budget"), [
+    ((120, 120, 120), (0, 0, 0), 0, "", ""),
+    ((120, 120, 120), (1, 1, 1), 0, "", ""),
+    ((120, 120, 120), (99, 99, 99), 0, "", ""),
+    ((120, 120, 120), (100, 100, 100), 3, "TAK", "TAK"),
+    ((120, 120, 120), (120, 120, 120), 3, "TAK", "TAK"),
+    ((1, 1, 1), (120, 120, 120), 0, "", "TAK"),
+    ((120, 99, 120), (99, 120, 100), 1, "ZA MAŁO PAR", "TAK"),
+])
+def test_report_requires_gpu_samples_after_warmup(tmp_path, base_counts, variant_counts, pairs, significant, budget):
+    for name, counts, gpu_ms in (("baseline", base_counts, 36), ("shadows-off", variant_counts, 24)):
+        for rep, count in enumerate(counts, 1):
+            run = tmp_path / "runs" / f"{rep}-{name}"
+            run.mkdir(parents=True)
+            (run / "run.json").write_text(json.dumps({
+                "variant": name, "segment": "G3-A", "repeat": rep, "warmupSeconds": 1,
+            }), encoding="utf-8")
+            lines = [HEADER]
+            for frame in range(150):
+                frame_ms = 42 if frame == 149 else 33.333
+                gpu = (gpu_ms if count >= 100 else 80) if frame < 30 + count else 0
+                lines.append(f"{frame},{frame / 30:.6f},{frame_ms},20,{gpu},0.75,1,")
+            (run / "frametimes.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    assert gpuab.main(["report", str(tmp_path)]) == 0
+    with (tmp_path / "summary.csv").open(encoding="utf-8") as f:
+        rows = {r["variant"]: r for r in csv.DictReader(f)}
+    base, variant = rows["baseline"], rows["shadows-off"]
+    assert base["baseline_spread_gpu_p50"] == ("0" if max(base_counts) >= 100 else "")
+    assert base["gpu_p95_within_budget"] == ("NIE" if max(base_counts) >= 100 else "")
+    assert (variant["runs"], variant["rejected"]) == ("3", "0")
+    assert (variant["pairs"], variant["significant"], variant["gpu_p95_within_budget"]) == (str(pairs), significant, budget)
+    assert variant["gpu_p95_ms"] == variant["gpu_p95_max"] == ("24" if budget else "")
+    assert variant["d_gpu_p50_ms"] == variant["d_gpu_p95_ms"] == ("-12" if pairs else "")
+
+    md = (tmp_path / "REPORT.md").read_text(encoding="utf-8")
+    assert "WORKING_VALUE" in md
+    with (tmp_path / "results.csv").open(encoding="utf-8") as f:
+        results = list(csv.DictReader(f))
+    for r in results:
+        counts = base_counts if r["variant"] == "baseline" else variant_counts
+        count = counts[int(r["repeat"]) - 1]
+        assert (r["valid"], r["samples"], r["gpu_samples"]) == ("1", "120", str(count))
+        assert (r["p95_ms"], r["p99_ms"], r["cpu_p50_ms"], r["cpu_p95_ms"]) == ("33.333", "33.333", "20", "20")
+        assert (r["max_ms"], r["over33"], r["over40"]) == ("42", "1", "1")
+        if count < 100:
+            assert r["gpu_p50_ms"] == r["gpu_p95_ms"] == r["gpu_p99_ms"] == ""
+        note = "brak próbek GPU" if count == 0 else "za mało próbek GPU" if count < 100 else "–"
+        assert f"| `{r['name']}` | {count}/120 | {note} |" in md
+
+
 def test_cli(session, capsys):
     assert gpuab.main(["report", str(session)]) == 0
     assert gpuab.main(["catalog", "--sources", str(REPO / "game" / "Assets" / "_Project")]) == 0
