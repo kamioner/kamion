@@ -26,7 +26,7 @@ def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label
         report["run"] = {"buildLabel": build_label}
     if target_fps is not None:
         if display_settings is None:
-            display_settings = {"width": 1920, "height": 1080, "qualityName": "High"}
+            display_settings = {"width": 1920, "height": 1080, "qualityName": "High", "vSyncCount": 0}
         report["display"] = {"targetFrameRate": target_fps, **display_settings}
     (directory / "pc-report.json").write_text(json.dumps(report), encoding="utf-8")
 
@@ -65,7 +65,10 @@ def test_explicit_repetition_plan(tmp_path, monkeypatch, capsys, scenario, expec
                             continue
                         verdict = "FAIL"
                 write_report(tmp_path, run, api, 17.50, verdict, frames=100 + rep,
-                             build_label="abc", target_fps=fps)
+                             build_label="abc", target_fps=fps, display_settings={
+                                 "width": 1920, "height": 1080, "qualityName": "High",
+                                 "vSyncCount": 0 if fps == 60 else 2,
+                             })
                 write_meta(tmp_path, run, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=2", "--expect", "1000=2")
@@ -76,6 +79,8 @@ def test_explicit_repetition_plan(tmp_path, monkeypatch, capsys, scenario, expec
     assert ("Zestaw A/B kompletny." in output) == (expected_code == 0)
     if scenario == "full":
         assert "| Direct3D12-60-r1 | Direct3D12 | FAIL |" in output
+        assert "dla 60 FPS, display.vSyncCount: ZGODNE. 0." in output
+        assert "dla 1000 FPS, display.vSyncCount: ZGODNE. 2." in output
     if scenario == "invalid_and_broken":
         assert "| Direct3D12-60-r1 | Direct3D12 | INVALID |" in output
         assert "| Direct3D12-60-r2 | - | BŁĄD:" in output
@@ -85,9 +90,10 @@ def test_explicit_repetition_plan(tmp_path, monkeypatch, capsys, scenario, expec
     ("width", 1280),
     ("height", 720),
     ("qualityName", "Low"),
+    ("vSyncCount", 1),
 ])
 def test_plan_rejects_different_display_settings(tmp_path, monkeypatch, capsys, field, different):
-    settings = {"width": 1920, "height": 1080, "qualityName": "High"}
+    settings = {"width": 1920, "height": 1080, "qualityName": "High", "vSyncCount": 0}
     write_report(tmp_path, "d3d11", "Direct3D11", 16.67, display_settings=settings)
     write_report(tmp_path, "d3d12", "Direct3D12", 26.08, "FAIL",
                  display_settings={**settings, field: different})
@@ -95,12 +101,15 @@ def test_plan_rejects_different_display_settings(tmp_path, monkeypatch, capsys, 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
 
     assert code == 2
-    assert "| display.width | display.height | display.qualityName |" in output
+    assert "| display.width | display.height | display.qualityName | display.vSyncCount |" in output
     assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
     assert f"Zgodność obrazu A/B dla 60 FPS, display.{field}: NIEZGODNE." in output
     assert f"- d3d11 (Direct3D11): display.{field} = {json.dumps(settings[field])}" in output
     assert f"- d3d12 (Direct3D12): display.{field} = {json.dumps(different)}" in output
     assert "Zestaw A/B niekompletny." in output
+    if field == "vSyncCount":
+        rows = [line for line in output.splitlines() if line.startswith(("| d3d11 |", "| d3d12 |"))]
+        assert [row.rsplit("|", 2)[1].strip() for row in rows] == ["0", "1"]
 
     code, output = run_summary(tmp_path, monkeypatch, capsys)
 
@@ -112,7 +121,7 @@ def test_plan_rejects_different_display_settings(tmp_path, monkeypatch, capsys, 
 def test_plan_reports_unknown_dimensions_and_preserves_archive(tmp_path, monkeypatch, capsys, dimensions):
     write_report(tmp_path, "d3d11", "Direct3D11", 16.67, build_label="abc")
     write_report(tmp_path, "d3d12", "Direct3D12", 26.08, "FAIL", build_label="abc",
-                 display_settings={"qualityName": "High", **dimensions})
+                 display_settings={"qualityName": "High", "vSyncCount": 0, **dimensions})
     for run in ("d3d11", "d3d12"):
         write_meta(tmp_path, run, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
 
@@ -127,10 +136,30 @@ def test_plan_reports_unknown_dimensions_and_preserves_archive(tmp_path, monkeyp
     assert "Zestaw A/B kompletny." not in output
 
 
+@pytest.mark.parametrize("vsync", [{}, *({"vSyncCount": value} for value in (None, True, 0.0, "0", -1))])
+def test_plan_reports_unknown_vsync_and_preserves_coverage(tmp_path, monkeypatch, capsys, vsync):
+    settings = {"width": 1920, "height": 1080, "qualityName": "High"}
+    write_report(tmp_path, "d3d11", "Direct3D11", 16.67, build_label="abc",
+                 display_settings={**settings, "vSyncCount": 0})
+    write_report(tmp_path, "d3d12", "Direct3D12", 26.08, build_label="abc",
+                 display_settings={**settings, **vsync})
+    for run in ("d3d11", "d3d12"):
+        write_meta(tmp_path, run, {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == 0
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    assert "display.vSyncCount: UNVERIFIED. Brak poprawnej wartości: d3d12." in output
+    assert "| 1920 | 1080 | \"High\" | UNVERIFIED |" in output
+    assert "Pokrycie obu API kompletne." in output
+    assert "Zestaw A/B kompletny." not in output
+
+
 def test_display_settings_are_scoped_to_eligible_runs_within_each_planned_mode(
     tmp_path, monkeypatch, capsys,
 ):
-    low = {"width": 1280, "height": 720, "qualityName": "Low"}
+    low = {"width": 1280, "height": 720, "qualityName": "Low", "vSyncCount": 2}
     for api in ("Direct3D11", "Direct3D12"):
         write_report(tmp_path, f"{api}-60", api, 17, "FAIL", build_label="abc")
         write_report(tmp_path, f"{api}-30", api, 34, build_label="abc", target_fps=30, display_settings=low)

@@ -4210,3 +4210,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Siedem prób bazowego CLI zwróciło 0. Kontrola 0/0, mutacja 0/1 i brak pola dały identyczne zestawienia.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b661-s25/proba.py po` po aktualizacji walidacji.
+
+- Krok 3. Plan pokazuje i porównuje VSync w obrębie celu FPS. Sonda potwierdziła 0 → 2 dla obu rozbieżności, brak i błędny typ dają 0 oraz UNVERIFIED. Testy D3D i GIS: 178 zaliczonych. Obejrzano trzy plansze.
+- Następny krok z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`, potem audio skryptem rundy 16.

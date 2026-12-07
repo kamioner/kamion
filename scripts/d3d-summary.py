@@ -11,7 +11,7 @@ from pathlib import Path
 DEFAULT_ROOT = Path(r"C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-s23\d3d-ab")
 REQUIRED_APIS = ("Direct3D11", "Direct3D12")
 KNOWN_VERDICTS = ("PASS", "FAIL", "INCOMPLETE", "NO_BUDGET", "INVALID")
-DISPLAY_FIELDS = ("width", "height", "qualityName")
+DISPLAY_FIELDS = ("width", "height", "qualityName", "vSyncCount")
 HASH_FIELDS = (
     # ADR 0276: pierwsze 12 znaków SHA-256 manifestu Kamion_Data.
     ("contentHash", "danych", r"[0-9a-f]{12}", "12 małych znaków szesnastkowych"),
@@ -141,12 +141,13 @@ def report_mode_coverage(mode_counts, plan):
 def read_display_settings(report):
     display = report.get("display")
     if not isinstance(display, dict):
-        return (None, None, None)
-    width, height, quality = (display.get(field) for field in DISPLAY_FIELDS)
+        return (None,) * len(DISPLAY_FIELDS)
+    width, height, quality, vsync = (display.get(field) for field in DISPLAY_FIELDS)
     return (
         width if type(width) is int and width > 0 else None,
         height if type(height) is int and height > 0 else None,
         (quality.strip() or None) if isinstance(quality, str) else None,
+        vsync if type(vsync) is int and vsync >= 0 else None,
     )
 
 
@@ -189,7 +190,7 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
         epilog="Kod 0: pokrycie obu API, komplet znanych trybów FPS oraz zgodne znane etykiety i skróty danych oraz EXE. "
-               "Plan sprawdza także zgodność rozdzielczości i tieru dla zadeklarowanych celów FPS. "
+               "Plan sprawdza także zgodność rozdzielczości, tieru i VSync dla zadeklarowanych celów FPS. "
                "Brak danych: UNVERIFIED. Kod 2: brak wymaganego pomiaru, różne ustawienia obrazu, "
                "etykiety lub skróty albo błędne metadane skrótu.",
     )

@@ -163,3 +163,10 @@ w pomiarach kwalifikujących się do pokrycia. Gdy oba API mają znane wartości
 daje kod 2 i wskazuje przebiegi oraz wartości. Braki dają `UNVERIFIED` przy danym polu i zachowują
 kod 0, jeśli pozostałe warunki są spełnione. Liczniki nadal pokazują pokrycie prób, także dla
 ważnych pomiarów z werdyktem `FAIL`.
+
+Od B-661 ta sama kontrola obejmuje `display.vSyncCount`. Tabela pokazuje wartość
+dla każdego przebiegu. Poprawna wartość to nieujemna liczba całkowita JSON. Brak
+pola lub wartość spoza tego kontraktu ma status `UNVERIFIED`. Rozbieżność zachowuje
+wiersze i pokrycie prób, wskazuje wartości wraz z nazwami przebiegów i daje kod 2.
+Wszystkie odrębne pomiary w ramach danego celu FPS muszą mieć zgodne znane wartości,
+gdy oba API dostarczyły wartość. Poszczególne cele FPS są sprawdzane niezależnie.
