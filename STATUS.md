@@ -4163,3 +4163,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r128-s25
 - Krok 1. Przeczytano reguły, rundę 127 i HANDOVER. Baza audytu `a47cef378`. Inwentarz centralny: 1047 raportów, w tym 118 rund od 10 do 127.
 - Następny krok: `git log -8 --oneline -- scripts/map-audit-sheets.py tools/rendering/windscreen_measure.py`, następnie deduplikacja i sondy offline na kopiach wejść.
+- Krok 2. B-655 odtworzone na archiwalnym High: zmiana overcast 2340×1080 → 1170×540 podnosi hp-sigma drogi kierowcy 5,20% → 6,36%, kod 0 w obu przebiegach. B-656: brak lub ucięcie pierwszego PNG gry daje 2 → 0 JPEG, kod 1 i traceback. Obejrzano obie plansze.
+- Testy offline przez wgpy.cmd: 140 zaliczonych, w tym cztery wymagane pliki budżetowe GIS. Następny krok: `Get-Content artifacts/codex-backlog-r128-s25/WYNIKI.md` po zapisaniu raportu i przed publikacją dowodów.
