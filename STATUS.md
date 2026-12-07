@@ -4566,3 +4566,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b721-s25 · próby audio
 - 418 testów audio przeszło. Obejrzano oba PNG. Reprodukcja rundy 157 zapisała 2 nowe wiersze CSV o identycznym SHA-256 zarówno na świeżej ścieżce, jak i po zastąpieniu starszego raportu. Silnik zachował 420 857 próbek i −39,895776 LUFS.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b721-s25 · bramki offline
+- Cztery zestawy testów GIS dały 77 wyników PASS. Uruchomione z tools/perf testy dały 259 wyników PASS.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','tools/audio/clip_audit.py','--strict','--output','artifacts/codex-b721-s25/bank.csv')`.
