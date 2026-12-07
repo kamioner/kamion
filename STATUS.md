@@ -4198,3 +4198,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/runoff_ab.py tests/scripts/test_runoff_ab.py` po dodaniu warunku i regresji dla pustej automatycznej listy kamer.
 - Krok 2. Cztery nowe regresje zwróciły 0 na bazie. Dodano kod 1 i diagnostykę obu ścieżek przy pustym wykrywaniu oraz opis w pomocy modułu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py` i osobno cztery pliki budżetowe GIS.
+- Krok 3. Testy po poprawce: A/B 37/37, budżety GIS 77/77, audio 367/367 (jedno ostrzeżenie Welcha), perf 179/179.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b660-s25/proba.py` i obejrzenie PNG przed publikacją dowodów.
