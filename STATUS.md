@@ -4114,3 +4114,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b644-s25 — B-644, odtworzenie offline
 - HANDOVER i kod potwierdzają zakres B-617. W archiwum High clear/overcast kontrola, kopia innej kamery i ponowny zapis dały kod 0, po 4 wiersze i 9 produktów.
 - Następny krok po zmianie walidacji: `pwsh -NoProfile -File artifacts/codex-b644-s25/proba-archiwum.ps1 -Etap po`.
+
+### codex-b644-s25 — B-644, zmiana walidacji
+- Odbiór porównuje wymiary i odcisk RGB wszystkich wymaganych kombinacji osobno w before i after. Zaktualizowano ADR 0341 i dodano 5 prób regresji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
