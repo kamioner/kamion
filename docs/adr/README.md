@@ -4,7 +4,7 @@ Automatycznie generowany przez `tools/docs/adr_index.py` — nie edytuj ręcznie
 Uruchom `uv run --no-project python tools/docs/adr_index.py` z katalogu głównego repo.
 Opcja `--check` sprawdza aktualność indeksu i wyświetla audyt.
 
-Liczba dokumentów ADR: **348**. Zakres numerów: **0001–0360**. Szkice bez numeru: **14**.
+Liczba dokumentów ADR: **349**. Zakres numerów: **0001–0360**. Szkice bez numeru: **15**.
 Brakujące rodziny numerów w zakresie: **30**. Powtórzone numery: **0311, 0317, 0318**.
 Rodziny z dokumentami tylko z sufiksem (0): **brak**.
 Kolumna Status przytacza deklaracje z dokumentów źródłowych.
@@ -341,10 +341,10 @@ Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 | 0354 | Daleki plan jako pierścień za wczytanymi kaflami (przycinanie na piksel, własność najbliższego kafla) | Proposed, 2026-11-26 (agent horizon-ring-s24). Numer do potwierdzenia przez lidera (równoległe ADR). | 2026-11-26 | [0354-daleki-plan-pierscien-za-wczytanymi-kaflami.md](0354-daleki-plan-pierscien-za-wczytanymi-kaflami.md) |
 | 0355 | Wycieraczki i pisk hamulca serwisowego | proposed (codex-audio-wipers-s24, 2026-11-27). | 2026-11-27 | [0355-wycieraczki-i-pisk-hamulca-serwisowego.md](0355-wycieraczki-i-pisk-hamulca-serwisowego.md) |
 | 0356 | Źródła danych mapy KNAV | do odbioru przez lidera, 2026-11-29. Zakres R-P1-1 dla KNAV. Powiązane ADR 0003, 0076, 0230, 0271 i 0274. | 2026-11-29 | [0356-knav-zrodla-osm-bdot10k.md](0356-knav-zrodla-osm-bdot10k.md) |
-| 0357 | S19 po otwarciu i dojazd DK65 do Krynic | ⚠ brak statusu | — | [0357-etap7-otwarcie-s19.md](0357-etap7-otwarcie-s19.md) |
-| 0358 | Skrajnia projektowa i dostęp HGV w grafie | ⚠ brak statusu | — | [0358-skrajnia-i-dostep-hgv.md](0358-skrajnia-i-dostep-hgv.md) |
+| 0357 | S19 po otwarciu i dojazd DK65 do Krynic | do odbioru przez lidera | 2026-12-02 | [0357-etap7-otwarcie-s19.md](0357-etap7-otwarcie-s19.md) |
+| 0358 | Skrajnia projektowa i dostęp HGV w grafie | do odbioru przez lidera | 2026-12-02 | [0358-skrajnia-i-dostep-hgv.md](0358-skrajnia-i-dostep-hgv.md) |
 | 0359 | dopasowanie terenu do przyziemi regionu C | proponowany, 2026-12-03. B-035, runda 2. Powiązane ADR 0012, 0185, 0196, 0238 i 0242. | 2026-12-03 | [0359-przyziemia-regionu-c.md](0359-przyziemia-regionu-c.md) |
-| 0360 | ścisły audyt KRTG z przypiętym PBF | proponowany, 2026-12-05. Bloker #12, uzupełnia ADR 0150 i 0358. | 2026-12-05 | [0360-krtg-audyt-przypietego-pbf.md](0360-krtg-audyt-przypietego-pbf.md) |
+| 0360 | Ścisły audyt KRTG z przypiętym PBF | proponowany, 2026-12-05. Bloker buildu #12. Uzupełnia ADR 0150 i 0358 oraz §5 procedury BUILD-12. | 2026-12-05 | [0360-krtg-audyt-przypietego-pbf.md](0360-krtg-audyt-przypietego-pbf.md) |
 | DRAFT | DRAFT B-018 — Świerk ogrodowy z konarami | propozycja, 2026-12-02. Numer po odbiorze lidera. Powiązane ADR 0124, 0132, 0163, 0170, 0187, 0308. | 2026-12-02 | [DRAFT-b018-swierk-ogrodowy.md](DRAFT-b018-swierk-ogrodowy.md) |
 | DRAFT | B-037 — Równoległe parkowanie z osi drogi i sylwetki LOD2 | ⚠ brak statusu | — | [DRAFT-b037-parkowanie-przykraweznikowe.md](DRAFT-b037-parkowanie-przykraweznikowe.md) |
 | DRAFT | ADR draft — Oznakowanie zamknięć krawędzi świata (B-038) | propozycja po odbiorze offline, do sprawdzenia w Win64 High po przebudowie #12. Powiązane ADR 0082, 0141, 0169 i 0353. | — | [DRAFT-b038-oznakowanie-zamkniec.md](DRAFT-b038-oznakowanie-zamkniec.md) |
@@ -353,6 +353,7 @@ Kolumna Status przytacza deklaracje z dokumentów źródłowych.
 | DRAFT | B-047 — Ogrodzenie i wjazd Kuronia 3 | propozycja do odbioru po eksporcie Dojlid. | — | [DRAFT-b047-ogrodzenie-i-wjazd-kuronia3.md](DRAFT-b047-ogrodzenie-i-wjazd-kuronia3.md) |
 | DRAFT | B-055 — wspólny styk pasa 09R/27L i łąki Krywlany | propozycja do integracji po fali 20. Kontrola offline wykonana. Odbiór High w Unity po odtworzeniu obu kafli. | — | [DRAFT-b055-krywlany-pas.md](DRAFT-b055-krywlany-pas.md) |
 | DRAFT | B-057 · Obróbka i dojście do bram hali przy Kuronia | ⚠ brak statusu | 2023-09-03 | [DRAFT-b057-obrobka-i-podjazd-bram.md](DRAFT-b057-obrobka-i-podjazd-bram.md) |
+| DRAFT | ADR — Kotwice niwelety na szwach buildu 12 | ⚠ brak statusu | — | [DRAFT-build12-kotwice-niwelety.md](DRAFT-build12-kotwice-niwelety.md) |
 | DRAFT | ADR DRAFT (numer nada lider) — D84: pełny model kabiny w każdej scenie jazdy na PC, plastik deski bez skanu skóry | propozycja (gałąź `cabin-pc-s23`), 2026-11-16. Rendery ocenia `visual-critic` — nie autor. | 2026-11-16 | [DRAFT-d84-kabina-pc-jedna-sciezka-instalacji.md](DRAFT-d84-kabina-pc-jedna-sciezka-instalacji.md) |
 | DRAFT | ADR (projekt) — oferty przewozu na drogach etapu 1 | ⚠ brak statusu | — | [DRAFT-etap1-zlecenia.md](DRAFT-etap1-zlecenia.md) |
 | DRAFT | ADR roboczy — dominanta Suchowoli z obwodowej DK8 | propozycja do integracji fali 24. Powiązane ADR 0070, 0203, 0221 i 0320. | — | [DRAFT-hero-dw670-suchowola.md](DRAFT-hero-dw670-suchowola.md) |

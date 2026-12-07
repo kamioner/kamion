@@ -4003,3 +4003,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b626-s25
 - Krok 1. Przeczytano zasady, raport rundy 115, ADR 0357 i 0358, kod oraz HANDOVER. Błąd nadal występuje: 0/2 statusów, 0/2 dat, 17 ADR bez statusu, `--check` zwraca 1. Dowody w `artifacts/codex-b626-s25/`.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_adr_index.py`
+- Krok 2. Dodano odczyt datowanej deklaracji bezpośrednio pod tytułem, regresje parsera i wygenerowano indeks. Oba ADR-y mają status i datę `2026-12-02`, audyt pokazuje 15 ADR bez statusu. Próba przed zmianą odczytywała datę otwarcia w ISO zamiast daty deklaracji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/docs/adr_index.py --check`
