@@ -4168,3 +4168,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie pomiar archiwalnych par z `--compare`.
 - Krok 3. Budżety GIS: 77 zaliczonych. Na archiwalnym High clear/overcast obie kontrole zwracają 0, obie podmiany 2. Pełne wyniki metryk przed i po są identyczne dla tych samych wejść. Obejrzano planszę PNG.
 - Następny krok: `Get-Content artifacts/codex-b653-s25/pomiary.json`, sporządzić i opublikować WYNIKI.md z dowodami.
+- Krok 4. Opublikowano WYNIKI.md, planszę, JSON i logi w centralnych artefaktach. Kopie zweryfikowano przez SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: po sprawdzeniu PHONE_RUN wykonać `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b653-odbior`, następnie odbiór opisany w WYNIKI.md.
