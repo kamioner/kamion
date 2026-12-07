@@ -4500,3 +4500,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b713-s25 — B-713, walidacja i regresja
 - Wspólny odczyt dopuszcza EPSG:2180 przed wyznaczeniem okna. Oba polecenia zwracają kod 1 dla EPSG:3857 i braku CRS, z komunikatem zawierającym ścieżkę rastra. Regresja sprawdza też zachowanie SHA-256 istniejących JPEG-ów.
 - Testy skryptu i cztery zestawy GIS: 123 zaliczone. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b713-s25/proba.py`.
+
+### codex-b713-s25 — B-713, sonda przed i po
+- Na GeoTIFF-ach rundy 153 dwa wadliwe warianty zmieniły wynik z kodu 0 i trzech JPEG-ów na kod 1 i zero nowych JPEG-ów. Trzy SHA-256 kontroli i istniejących plików są zgodne z wersją bazową. Obejrzano planszę PNG.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie pytest z katalogu `tools/perf`.
