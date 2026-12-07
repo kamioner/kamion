@@ -4325,3 +4325,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b683-s25/proba.ps1 -Etap po`, następnie testy GIS, audio i perf.
 - Krok 4. Próby offline spełniły kryteria. Testy: audyty 69, budżety GIS 77, perf 200, audio 390 (jedno ostrzeżenie istniejącego testu Welcha).
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b683-s25/plansze.ps1` po przygotowaniu skryptu, potem obejrzeć PNG i zapisać WYNIKI.md.
+- Krok 5. Obejrzano plansze przed i po dla High clear oraz overcast. Raport WYNIKI.md i dowody skopiowano do artefaktów centralnych i zweryfikowano SHA-256 wszystkich 50 plików. Świeże kadry #12 pozostają do planowej kontroli lidera. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show b9875a073`, potem planowa kontrola Unity według WYNIKI.md.
