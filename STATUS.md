@@ -3965,3 +3965,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Kod, historia, HANDOVER i centralne raporty potwierdzają otwarte B-616. Trzy kopie prób rundy 112 dały przed zmianą kod 0, po 4 wiersze CSV bez pola machine i po dwa dopasowania z rangą 3. Zmiana hosta i p50 zmienia współczynniki z (2, 3, 4) na (−13, 9, 10).
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests/test_sweep_analyze.py`.
+
+- Krok 2. Kontrola całej serii rozpoznaje hosty po przycięciu spacji i ujednoliceniu wielkości liter. CSV zachowuje nazwy i wszystkie 4 wiersze. Obie próby mieszane dają kod 2 i 0 użytych punktów w obu modelach. Kontrola zachowuje kod 0, n=4 i rangę 3. Regresje D83: 74 zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

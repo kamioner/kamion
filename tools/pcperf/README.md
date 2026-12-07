@@ -120,6 +120,17 @@ pełna zgodność daje `CONSISTENT`. Seria z niepełną tożsamością zachowuje
 `fit_exclusion` w CSV podaje pierwszą przyczynę dotyczącą przebiegu. Blokada całej serii pojawia się
 w `fit.json` jako `reason: mixed_player_identity`.
 
+B-616 weryfikuje także `pc-metrics-meta.json.machine` we wszystkich wierszach serii, łącznie
+z konfiguracjami z limitem FPS. Kolumna `machine` w `summary.csv` zachowuje pisownię nazwy bez
+skrajnych spacji. Grupy i przebiegi są wypisywane na stdout, a porównanie nazw pomija wielkość
+liter. Brak wartości, pusta nazwa lub wadliwa wartość dają `UNVERIFIED`. Dwie różne znane nazwy
+dają `machine_status: MIXED`, blokują oba warianty dopasowania z powodem
+`mixed_machine_identity` i kończą analizę kodem 2 po zapisaniu wszystkich wierszy CSV.
+Przy jednorodnej potwierdzonej serii status maszyny to `CONSISTENT`. Przy niepełnych danych i braku
+znanego konfliktu dopasowanie pozostaje opisowe i ma `machine_status: UNVERIFIED`.
+Przy jednoczesnym konflikcie maszyny i playera oba statusy mają wartość `MIXED`, a powód
+dopasowania wskazuje konflikt maszyny. Diagnostyka wypisuje obie grupy konfliktów.
+
 B-552 rozpoznaje kopie na podstawie SHA-256 źródłowego `frames.csv` i tego samego czasu startu
 okna `run.json → recording.windowStartUtc` albo, przy jego braku, czasu startu procesu
 `pc-metrics-meta.json → playerLaunchUtc`. Znaczniki czasu z offsetem są porównywane w UTC,

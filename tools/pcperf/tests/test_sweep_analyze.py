@@ -343,7 +343,7 @@ IDENTITY_A = {"exeSha256": "a" * 64, "contentHash": "b" * 12, "buildGitSha": "c"
 IDENTITY_B = {"exeSha256": "d" * 64, "contentHash": "e" * 12, "buildGitSha": "f" * 10}
 
 
-def identity_series(root, changes, *, last_delay=0, unknown=None):
+def identity_series(root, changes, *, last_delay=0, unknown=None, machines=None):
     for point, tris, draws in [("a", 1, 1), ("b", 3, 1), ("c", 1, 2), ("d", 3, 2)]:
         frame = 2 + 3 * tris + 4 * draws + (last_delay if point == "d" else 0)
         make_report(root, point, tris=tris, draws=draws, frame=frame)
@@ -352,6 +352,8 @@ def identity_series(root, changes, *, last_delay=0, unknown=None):
         if point == "d":
             identity.update(changes)
         meta = dict(timestamp="20261117-062000", **identity)
+        if machines is not None and point in machines:
+            meta["machine"] = machines[point]
         (folder / "pc-metrics-meta.json").write_text(json.dumps(meta), encoding="utf-8")
         (folder / "frames.csv").write_text(f"frame_ms\n{frame}\n", encoding="utf-8")
         report_path = folder / "pc-report.json"
@@ -441,6 +443,69 @@ def test_sweep_player_identity_legacy_descriptive_fit(tmp_path, capsys):
     low = read_fit(tmp_path)["Low"]
     assert low["identity_status"] == "UNVERIFIED"
     assert (low["status"], low["n"], low["rank"]) == ("fitted", 5, 3)
+
+
+@pytest.mark.parametrize(("machines", "delay", "status", "csv_machines"), [
+    (dict.fromkeys("abcd", "host-a"), 0, "CONSISTENT", ["host-a"] * 4),
+    (dict(a="host-a", b=" Host-A ", c="HOST-A", d="\thost-a "), 0, "CONSISTENT",
+     ["host-a", "Host-A", "HOST-A", "host-a"]),
+    (dict(a="host-a", b="host-a", c="host-a", d="host-b"), 0, "MIXED",
+     ["host-a", "host-a", "host-a", "host-b"]),
+    (dict(a="host-a", b="host-a", c="host-a", d="host-b"), 12, "MIXED",
+     ["host-a", "host-a", "host-a", "host-b"]),
+    (dict(a="host-a", c=" ", d={"hostname": "host-a"}), 0, "UNVERIFIED",
+     ["host-a", "UNVERIFIED", "UNVERIFIED", "UNVERIFIED"]),
+    (dict(b=None, c="unverified", d="host\nname"), 0, "UNVERIFIED", ["UNVERIFIED"] * 4),
+    (dict(a="host-a", d="host-b"), 0, "MIXED", ["host-a", "UNVERIFIED", "UNVERIFIED", "host-b"]),
+])
+def test_sweep_cli_machine_identity(tmp_path, machines, delay, status, csv_machines):
+    identity_series(tmp_path, {}, last_delay=delay, machines=machines)
+    (tmp_path / "contention.json").write_text('{"windows": []}', encoding="utf-8")
+    analyzer = Path(__file__).resolve().parents[1] / "sweep" / "analyze.py"
+    result = subprocess.run([sys.executable, "-X", "utf8", "-B", str(analyzer), str(tmp_path)],
+                            capture_output=True, encoding="utf-8", check=False)
+
+    assert result.returncode == (2 if status == "MIXED" else 0), result.stdout
+    with (tmp_path / "summary.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert [row["point"] for row in rows] == list("abcd")
+    assert [row["machine"] for row in rows] == csv_machines
+    assert float(rows[-1]["frame_p50"]) == 19 + delay
+    assert f"Machine identity: {status}" in result.stdout
+    if "UNVERIFIED" in csv_machines:
+        unknown = [f"{row['point']}__unc-High" for row in rows if row["machine"] == "UNVERIFIED"]
+        assert f"UNVERIFIED machine runs: {', '.join(unknown)}" in result.stdout
+    if status == "MIXED":
+        assert "Machine group (host-a): a__unc-High" in result.stdout
+        assert "Machine group (host-b): d__unc-High" in result.stdout
+
+    high = read_fit(tmp_path)["High"]
+    for model in (high, high["without_contention_filter"]):
+        assert model["identity_status"] == "CONSISTENT"
+        assert model["machine_status"] == status
+        assert model["candidates"] == 4
+        if status == "MIXED":
+            assert (model["status"], model["reason"]) == ("not_fitted", "mixed_machine_identity")
+            assert (model["n"], model["rank"]) == (0, 0)
+            assert model["excluded_by_reason"] == {"mixed_machine_identity": 4}
+            assert all(model[key] is None for key in ("frame_ms", "frame_vs_tris_only", "frame_vs_draws_only"))
+        else:
+            assert (model["status"], model["n"], model["rank"]) == ("fitted", 4, 3)
+            assert [model["frame_ms"][key] for key in ("a", "b_per_Mtris", "c_per_kdraws")] == pytest.approx([2, 3, 4])
+    assert high["coefficient_delta"] == (
+        None if status == "MIXED" else dict(a=0, b_per_Mtris=0, c_per_kdraws=0)
+    )
+
+
+def test_sweep_machine_conflict_covers_capped_runs(tmp_path, capsys):
+    identity_series(tmp_path, {}, machines=dict.fromkeys("abcd", "host-a"))
+    make_report(tmp_path, "e", cfg="cap-High", fps=60)
+    path = tmp_path / "runs" / "e__cap-High" / "pc-metrics-meta.json"
+    path.write_text(json.dumps(dict(timestamp="20261117-062000", machine="host-b", **IDENTITY_A)), encoding="utf-8")
+
+    assert main(tmp_path) == 2
+    assert "Machine group (host-b): e__cap-High" in capsys.readouterr().out
+    assert read_fit(tmp_path)["High"]["reason"] == "mixed_machine_identity"
 
 
 @pytest.mark.parametrize("scenario", [
