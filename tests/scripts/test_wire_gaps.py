@@ -257,6 +257,88 @@ def test_cli_reports_unreadable_frame_and_keeps_other_camera(camera_folders, rol
     assert (metrics["wire_px"], metrics["gaps_gt2px"], metrics["coverage_pct"]) == (80, 0, 100.0)
 
 
+@pytest.mark.parametrize(("role", "alpha"), [("on", 0), ("off", 254), ("solid", 128)])
+def test_cli_rejects_non_opaque_rgba_and_keeps_other_camera(camera_folders, role, alpha):
+    folders = camera_folders.values()
+    good = run_cli(folders, "--require-wire", "b-good")
+    assert good.returncode == 0
+    path = camera_folders[role] / "a-gap.png"
+    if role == "on":
+        path.write_bytes((camera_folders[role] / "b-good.png").read_bytes())
+    with Image.open(path) as frame:
+        rgba = frame.convert("RGBA")
+    opacity = rgba.getchannel("A")
+    opacity.paste(alpha, (38, 24, 48, 25))
+    rgba.putalpha(opacity)
+    rgba.save(path)
+
+    result = run_cli(folders, "--require-wire")
+
+    assert result.returncode == 1
+    assert result.stdout == good.stdout
+    assert result.stderr.splitlines() == [
+        f"a-gap: non-opaque {role} PNG: {path} (expected a fully opaque frame)"
+    ]
+
+
+@pytest.mark.parametrize("palette_alpha", [b"\xff\xff\x00", b"\xff\xff\xfe"])
+def test_cli_checks_used_palette_entries(camera_folders, palette_alpha):
+    folders = camera_folders.values()
+    path = camera_folders["on"] / "a-gap.png"
+    indices = np.zeros((48, 96), dtype=np.uint8)
+    indices[24, 8:88] = 1
+    indices[24, 38:48] = 0
+    colors = [180, 180, 180, 40, 40, 40, 40, 40, 40]
+
+    def save_indexed():
+        frame = Image.fromarray(indices)
+        frame.putpalette(colors)
+        frame.save(path, transparency=palette_alpha)
+
+    before = run_cli(folders, "--require-wire")
+    assert before.returncode == 0
+    gap_line, good_line = before.stdout.splitlines()
+    metrics = json.loads(gap_line.split(maxsplit=1)[1])
+    assert (metrics["wire_px"], metrics["gaps_gt2px"], metrics["coverage_pct"]) == (80, 1, 87.5)
+
+    save_indexed()
+    opaque = run_cli(folders, "--require-wire")
+    assert opaque.returncode == 0
+    assert opaque.stderr == ""
+    assert opaque.stdout == before.stdout
+
+    indices[24, 38:48] = 2
+    save_indexed()
+    transparent = run_cli(folders, "--require-wire")
+    assert transparent.returncode == 1
+    assert transparent.stdout.splitlines() == [good_line]
+    assert transparent.stderr.splitlines() == [
+        f"a-gap: non-opaque on PNG: {path} (expected a fully opaque frame)"
+    ]
+
+
+def test_cli_opaque_rgba_matches_rgb(camera_folders):
+    folders = camera_folders.values()
+    paths = [folder / camera for folder in folders for camera in ("a-gap.png", "b-good.png")]
+    for path in paths:
+        with Image.open(path) as frame:
+            rgb = frame.convert("RGB")
+        rgb.save(path)
+    rgb_result = run_cli(folders, "--require-wire")
+    assert rgb_result.returncode == 0
+    assert rgb_result.stderr == ""
+
+    for path in paths:
+        with Image.open(path) as frame:
+            rgba = frame.convert("RGBA")
+        rgba.save(path)
+    rgba_result = run_cli(folders, "--require-wire")
+
+    assert rgba_result.returncode == 0
+    assert rgba_result.stderr == ""
+    assert rgba_result.stdout == rgb_result.stdout
+
+
 def test_cli_checks_only_explicit_cameras(camera_folders):
     missing = camera_folders["solid"] / "a-gap.png"
     missing.unlink()

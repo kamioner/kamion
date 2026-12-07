@@ -4358,3 +4358,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 143, HANDOVER, ADR 0022 i historia skryptu potwierdzają otwarte B-691. Odtworzono trzy kody 0: 80 px w każdej próbie, 87,5% i 1 przerwa w RGB, 100% i 0 przerw po ukryciu odcinka alfą.
 - Następny krok: `git diff -- scripts/wire_gaps.py tests/scripts/test_wire_gaps.py docs/adr/0022-world-pbr-materials-wires-overlaps.md` po wprowadzeniu walidacji kadru i regresji.
+- Krok 2. Kontrola pełnego kadru odrzuca użyte przezroczyste piksele przed pomiarem. W partii z przezroczystą paletą zapisano zdrową kamerę i kod 1. Pierwszy test ujawnił ostrzeżenie Pillow dla poprawnej palety z nieużytą pozycją alfa. Po odczycie alfa skrypt używa tego samego obrazu RGBA do obliczenia luminancji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
