@@ -13,6 +13,9 @@ from scipy import ndimage, signal
 
 CLIPS = Path(__file__).resolve().parents[2] / "game/Assets/_Project/Audio/Generated/Clips/sfx"
 SCENARIOS = ("Off", "Intermittent", "Slow", "Fast", "FastToOff")
+# WiperDrive.SlowSeconds and FastSeconds (ADR 0355). Switching off keeps
+# the duration selected at the start of the active Fast cycle.
+EXPECTED_CYCLE_MS = {"Intermittent": 1200, "Slow": 1200, "Fast": 800, "FastToOff": 800}
 # wiper-runner/Program.cs samples WiperDrive every 1 ms. The first sample
 # at reversal or park can land one step after the nominal event time.
 TRACE_STEP_MS = 1
@@ -86,6 +89,13 @@ def load_cycles(path):
         tail = [event.kind for event in phases[3 * len(complete):]]
         if tail not in ([], ["start"], ["start", "reverse"]):
             raise ValueError(f"{scenario}: unexpected final events {tail}")
+        expected_cycle_ms = EXPECTED_CYCLE_MS[scenario]
+        for offset, event in enumerate(phases):
+            if event.cycle_ms != expected_cycle_ms:
+                raise ValueError(
+                    f"{scenario} cycle {offset // 3 + 1}: declared cycle {event.cycle_ms:g} ms, "
+                    f"expected {expected_cycle_ms:g} ms"
+                )
         if scenario == "FastToOff":
             start, reverse, _ = complete[0]
             if len(switches) != 1 or len(phases) != 3 or not start.ms < switches[0].ms < reverse.ms:
