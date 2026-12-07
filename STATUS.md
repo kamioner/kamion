@@ -4090,3 +4090,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg --files scripts tools -g "*.py" | rg -v "worldgen|tests"`, potem sprawdzenie kandydatów w BACKLOG i raportach.
 - Krok 2. Wytypowano dwa odrębne kontrakty offline na podstawie ADR 0080 i 0355. Wstępna deduplikacja wskazuje wcześniejsze poprawki pokrycia klatek i nawrotu wycieraczek. Procedury reprodukcji użyją kopii wejść.
 - Następny krok: `& "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -X utf8 -B artifacts/codex-backlog-r122-s25/proba.py artifacts/codex-backlog-r122-s25/dowody`.
+- Krok 3. Sondy CLI odtworzyły dwa ciche błędy: fałszywy asfalt 180/180/180 przy rzeczywistym 80/80/80 i zaakceptowaną przerwę 1 ms zamiast 2400 ms. Zapisano wejścia, stdout/stderr, CSV, PNG oraz zweryfikowano źródłowe hashe archiwum High.
+- Następny krok: `& "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py`, następnie osobno testy audio.
