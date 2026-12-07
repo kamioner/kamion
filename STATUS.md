@@ -4009,3 +4009,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')`
 - Krok 4. 425 testów offline OK, kod 0. Sonda potwierdziła odmowę konfliktu (kod 2, 0 zapisów), zgodne SHA kontroli/aliasu oraz oba szczyty ≤ −1 dBTP. Obejrzano PNG. Bank źródłowy w worktree ma 100/100 zgodnych SHA.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b624-s25`, potem kontrola banku i odsłuch Win64 zgodnie z `artifacts/codex-b624-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b629-s25 · B-629
+
+- Krok 1. Kwerenda kodu, HANDOVER i centralnych WYNIKI potwierdziła otwarte B-629. Przeczytano ADR 0152 i 0332. Zapisano bazowe PNG B-182 dla śladu oryginalnego i sondy rundy 116. Przy drugim rebase A→B→C przed środkiem sonda zawiera wiersze `before` 0,50 i `after` 0,25 przy 2 s, a kod bazowy ustawia punkt na 0,50.
+- Następny krok po poprawce: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/rendering/cloud-tile-runner/plot.py artifacts/codex-b629-s25/po/sonda`.
