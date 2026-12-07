@@ -4042,3 +4042,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zakończono odbiór offline: 154 perfgate, 77 GIS, 348 audio (jedno ostrzeżenie Welcha). Raport i dowody skopiowano do centralnych artefaktów i sprawdzono hashe.
 - Następny krok lidera po publikacji #12: `git diff 2c2ab4f04..codex-b630-s25`, integracja oraz kontrola według `artifacts/codex-b630-s25/WYNIKI.md`. Świeże kadry #12 i A16 UNVERIFIED, 0 kafli.
+
+## codex-b634-s25 · B-634
+
+- Krok 1. Raporty rundy 118 i HANDOVER, historia skanera oraz ADR 0145 potwierdzają otwarte B-634. Sonda bazowa odtworzyła 0,00 i kod 0 dla NaN, kod 0 dla obu nieskończoności oraz traceback dla pustego i nienumerycznego pola. Seria mieszana kończy się przed zapisaniem tabeli.
+- Następny krok po wdrożeniu walidacji: `pwsh -NoProfile -File artifacts/codex-b634-s25/proba.ps1 po`.
