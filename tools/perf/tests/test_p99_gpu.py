@@ -111,3 +111,32 @@ def test_invalid_gpu_timing_before_window_is_ignored(tmp_path, capsys):
     assert "gpu 1/1 samples" in captured.out
     assert "spikes gpu>33.3 1/1" in captured.out
     assert captured.err == ""
+
+
+@pytest.mark.parametrize(
+    ("prefix", "bad_row", "line", "raw"),
+    [
+        ("", "1,NaN,16,5,0\n", 2, "'NaN'"),
+        (WARMUP, "3,NaN,50,7,45\n", 4, "'NaN'"),
+        (WARMUP, "3,inf,50,7,45\n", 4, "'inf'"),
+        ("1,0,16,5,0,\"warm\nup\"\n", "2,n/a,50,7,45\n", 4, "'n/a'"),
+        (WARMUP, "3\n", 4, "None"),
+        (WARMUP, "3,,50,7,45\n", 4, "''"),
+        (WARMUP + "3,25,50,7,NaN\n", "4,-inf,16,5,0\n", 5, "'-inf'"),
+    ],
+)
+def test_invalid_elapsed_time_rejects_run_and_keeps_later_runs(
+    tmp_path, capsys, prefix, bad_row, line, raw
+):
+    bad = tmp_path / "bad.csv"
+    bad.write_text(HEADER.rstrip("\n") + ",note\n" + prefix + bad_row, encoding="utf-8")
+    good = tmp_path / "good.csv"
+    good.write_text(HEADER + WARMUP + "3,25,50,7,45\n", encoding="utf-8")
+
+    p99_gpu.main([str(good)])
+    control = capsys.readouterr()
+
+    assert p99_gpu.main([str(bad), str(good)]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == control.out
+    assert captured.err == f"{bad}: line {line}: invalid t_s {raw} (expected a finite time)\n"
