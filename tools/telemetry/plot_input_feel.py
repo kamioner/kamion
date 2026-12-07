@@ -10,7 +10,8 @@ Usage:
 One PNG per case: command, cab wheel, road-wheel angle, lateral offset (and target), yaw rate, lateral acceleration
 (tractor / trailer), articulation; before = grey, after = blue. One measure per panel, no dual axes.
 With one directory, plot a single blue series without an A/B legend. Every requested case must have a CSV
-in each supplied directory. All plotted columns (including the lateral target) must contain finite values.
+in each supplied directory. All required columns must appear exactly once in the CSV header and contain
+finite values, including the lateral target.
 Timestamps must be strictly increasing in CSV order.
 A/B traces must start and end at the same recorded times. Invalid inputs are reported by
 case and side before any PNG is written (exit 2).
@@ -42,6 +43,9 @@ def load(p: Path) -> dict[str, np.ndarray]:
     with p.open(newline="") as f:
         reader = csv.DictReader(f)
         fields = reader.fieldnames or []
+        duplicates = [key for key in REQUIRED_COLUMNS if fields.count(key) > 1]
+        if duplicates:
+            raise ValueError(f"CSV header at line 1 has duplicate required columns: {', '.join(duplicates)}")
         missing = [key for key in REQUIRED_COLUMNS if key not in fields]
         if missing:
             raise ValueError(f"CSV header at line 1 missing required columns: {', '.join(missing)}")

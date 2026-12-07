@@ -53,7 +53,8 @@ wyłącznie klasę II (D70).
 | ostatnia oś naczepy w klasie II, przegub 25–45° | NIE (tylko klasa IV) | TAK (do 60°, sprawdzone siatką co 5°) |
 
 Pełne tabele: `artifacts/drive-feel-s24/input-before|input-after/summary.csv`, wykresy `input-after/png/` (szare = przed).
-Przed zapisem plansz `plot_input_feel.py` sprawdza obecność kolumn wykresu (w tym `target_m`) i skończoność
+Przed zapisem plansz `plot_input_feel.py` sprawdza, czy każda wymagana kolumna (w tym `t` i `target_m`)
+występuje dokładnie raz w nagłówku, oraz sprawdza skończoność
 każdej używanej wartości. Diagnostyka wskazuje przypadek, stronę, plik, kolumnę i pierwszą wadliwą linię CSV.
 Czasy muszą ściśle rosnąć w kolejności CSV również w trybie jednego katalogu. Przy pierwszym cofnięciu
 lub powtórzeniu czasu diagnostyka wskazuje plik,

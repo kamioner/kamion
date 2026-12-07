@@ -4092,3 +4092,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda bazowa na kopiach archiwum `keylc80` odtworzyła oba powielenia z kodem 0. W partii z poprawnym przypadkiem na początku powstały 2 PNG. Odwrócony duplikat dał PNG identyczny z kontrolą.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b641-s25/proba.py po`.
+
+- Krok 3. Dodano sprawdzenie nagłówka przed odczytem wierszy i pięć przypadków regresyjnych. ADR 0312 opisuje wymóg unikalności każdej wymaganej kolumny.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b641-s25/proba.py po`, potem pytest bramek i telemetrii.
