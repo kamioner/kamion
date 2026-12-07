@@ -4526,3 +4526,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b717-s25 · walidacja czasu
 - Pełna bramka sprawdza dokładnie jeden nagłówek t_s oraz skończony, nieujemny i niemalejący czas. Używa porównania dziesiętnego i akceptuje równe wartości po eksporcie F4. Statystyki klatek i weryfikacja numeracji pozostają dostępne przy błędzie czasu.
 - Zaliczone 176 testów stream-report. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b717-s25 · próby CLI
+- 36 wywołań przed i po. Cztery wadliwe warianty zmieniają kod pełnej bramki z 0 na 1. Ślad kontrolny i równe znaczniki F4 nadal dają 119 klatek, 12 przekroczeń i kod 0. Obejrzano planszę PNG.
+- Następny krok po zakończeniu testów: `Copy-Item -LiteralPath 'artifacts/codex-b717-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
