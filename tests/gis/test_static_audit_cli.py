@@ -234,11 +234,54 @@ def test_road_sky_keeps_other_frames_with_the_same_box(tmp_path, monkeypatch, ca
     assert "median sky RGB 180/180/180 (mean 180, B-R +0, n=2)" in result.out
 
 
+@pytest.mark.parametrize("kind", ["zero", "half", "palette", "one-pixel"])
+def test_road_sky_requires_native_frame_opacity(kind, tmp_path, monkeypatch, capsys):
+    bad = tmp_path / "route-a.png"
+    image = Image.new("RGB", (1920, 360), (80,) * 3)
+    if kind == "palette":
+        image.quantize().save(bad, transparency=0)
+    else:
+        image = image.convert("RGBA")
+        if kind == "one-pixel":
+            # This corner becomes fully opaque when resized to the measurement width.
+            image.putpixel((0, 0), (80, 80, 80, 254))
+            assert image.resize((640, 120), Image.BILINEAR).getchannel("A").getextrema() == (255, 255)
+        else:
+            image.putalpha(0 if kind == "zero" else 128)
+        image.save(bad)
+
+    script = SCRIPTS / "road-sky-metrics.py"
+    args = [str(script), "frames", str(tmp_path), "--require-road", "--only"]
+    monkeypatch.setattr(sys, "argv", [*args, "route-a"])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert str(tmp_path) in result.err
+    assert "route-a" in result.err
+    assert "transparent or translucent pixels" in result.err
+    assert f"{tmp_path}: n=0" in result.out
+    assert "median road RGB - (n=0)" in result.out
+
+    Image.new("RGBA", (400, 200), (120, 120, 120, 255)).save(tmp_path / "route-b.png")
+    monkeypatch.setattr(sys, "argv", [*args, "route-a,route-b"])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert f"{tmp_path}: n=1" in result.out
+    assert "median road RGB 120/120/120 (mean 120, B-R +0, n=1)" in result.out
+
+
 def test_road_sky_photos_preserves_overcast_selection_and_sky_measurement(tmp_path, monkeypatch, capsys):
     photos = tmp_path / "nested"
     photos.mkdir()
     _write_road_sky_frame(photos / "overcast-horizon.png", (180,) * 3)
     _write_road_sky_frame(photos / "overcast-road.png", (210,) * 3, horizon=60)
+    with Image.open(photos / "overcast-road.png") as original:
+        transparent_photo = original.convert("RGBA")
+    transparent_photo.putalpha(0)
+    transparent_photo.save(photos / "overcast-road.png")
     _write_road_sky_frame(photos / "clear.png", (80, 140, 210))
     _write_road_sky_frame(photos / "little-sky.png", (220,) * 3, horizon=20)
     script = SCRIPTS / "road-sky-metrics.py"
