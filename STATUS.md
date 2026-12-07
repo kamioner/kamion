@@ -4443,3 +4443,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b703-s25 — B-703, przekazanie
 - Zaliczone offline. `artifacts/codex-b703-s25/WYNIKI.md` zawiera pomiary, obejrzane PNG, instrukcję odbioru #12 i propozycje wpisów. Kopię dowodów zweryfikowano w centralnym katalogu. Audio: 400 zaliczonych, jedno ostrzeżenie Welch. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 77f4335e6 codex-b703-s25 -- scripts/road-sky-metrics.py tests/gis/test_static_audit_cli.py`, następnie odbiór według WYNIKI.md.
+
+### codex-b705-s25 — B-705, reprodukcja
+- Baza d8fbb85ee sprawdza duplikaty ścieżki p99 i metadanych. Raport rundy 149, HANDOVER i historia skryptu potwierdzają otwarte B-705. Na archiwalnym A/B trzy konflikty zapisane przed prawidłową wartością i trzy powtórzenia tej samej wartości dają kod 0.
+- Następny krok po rozszerzeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
