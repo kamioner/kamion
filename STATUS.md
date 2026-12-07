@@ -4338,3 +4338,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b685-s25/proba.ps1 -Faza po`, następnie testy GIS, perf i audio.
 - Krok 4. Próba po zmianie potwierdziła 14/14 odrzuceń i zachowanie zdrowego śladu. Trzy kontrole mają identyczne podsumowania przed i po. Testy: GIS 77, perf 215, audio 395 z jednym ostrzeżeniem Welcha.
 - Następny krok: `Get-Content artifacts/codex-b685-s25/WYNIKI.md` i weryfikacja centralnej kopii raportu oraz dowodów.
+- Krok 5. Obejrzano PNG CLI przed/po i archiwum High clear/overcast. Opublikowano WYNIKI.md w artefaktach centralnych i zweryfikowano SHA-256 97 kopii. Świeże kadry i telemetria #12 mają status UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: git show 7e9941c8e, następnie pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b685-s25/proba.ps1 -Faza po z katalogu gałęzi.
