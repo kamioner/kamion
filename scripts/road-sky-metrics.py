@@ -11,6 +11,7 @@ Photos: only overcast candidates are kept (sky share >= 12 %, sky saturation < 9
 usage:
   uv run --project tools/worldgen python scripts/road-sky-metrics.py photos <dir> [...]
   uv run --project tools/worldgen python scripts/road-sky-metrics.py frames <dir> [...] [--only id,id [--require-road]]
+  A missing or unknown mode produces exit code 2 before scanning any directories.
   In frames, unreadable inputs or directories produce exit code 2, and available measurements
   are still printed. Without --only, each directory must yield at least one measurement.
   With --only, each directory must supply every requested ID.
@@ -99,7 +100,13 @@ def report(rows, title, require_road=False):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if not args:
+        print("Missing mode: expected frames or photos", file=sys.stderr)
+        sys.exit(2)
     mode, args = args[0], args[1:]
+    if mode not in ("frames", "photos"):
+        print(f"Unknown mode {mode!r}: expected frames or photos", file=sys.stderr)
+        sys.exit(2)
     require_road = "--require-road" in args
     args = [arg for arg in args if arg != "--require-road"]
     requested = set()
