@@ -4500,3 +4500,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r154-s25 — reprodukcje CLI
 - Plan D3D zwraca kod 0 i pokrycie 1/1 + 1/1 po podmianie GPU lub CPU. Porównanie N-2 zalicza 2/2 kamery z niewidoczną czernią i zmienia p10 overcast z 28,52% na 14,12%.
 - Następny krok: `Get-Content artifacts/codex-backlog-r154-s25/dowody/pomiary.json`, obejrzeć plansze i zapisać kryteria odbioru.
+
+### codex-backlog-r154-s25 — raport i przekazanie
+- B-714 i B-715 mają oddzielne pliki, reproduktory i kryteria odbioru. Obejrzano obie plansze. GIS i regresje skryptów: 267 PASS. Zweryfikowano SHA-256 80 plików po skopiowaniu raportu i dowodów do centralnego `artifacts/codex-backlog-r154-s25`.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r154-s25/WYNIKI.md'`. Kontrola Unity opisana w raporcie, 0 kafli do odświeżenia.
