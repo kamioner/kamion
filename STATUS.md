@@ -4480,3 +4480,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b708-s25 — B-708, odbiór i przekazanie
 - Obejrzano PNG High clear/overcast przed i po. W obu pogodach poprawne próbki zachowały 161 i 14 651 px. Pięć wadliwych konfiguracji daje INVALID_MASK_GEOMETRY i 0 par. GIS 225, perf 259, audio 400 zaliczonych (1 ostrzeżenie Welch).
 - WYNIKI.md i dowody skopiowano do centralnego artifacts/codex-b708-s25 i porównano SHA. Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git show 2697b18b0`, potem opcjonalna kontrola High według raportu.
+
+### codex-b710-s25 — B-710, reprodukcja
+- Raport rundy 152, HANDOVER i historia skryptu potwierdzają otwarte B-710. Na c0dcc46d7 alfa 0 na magencie daje kod 0 i 2/2 ilorazy w obu pogodach. Odczytano ADR 0049 oraz odbiory B-577 i B-665.
+- Następny krok po wdrożeniu kontroli maski: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_paint_contrast.py`.
