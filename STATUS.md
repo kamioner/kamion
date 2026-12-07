@@ -4332,3 +4332,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 141, HANDOVER, ADR 0177 i historia potwierdzają otwarte B-685. Parser sprawdza t_s i gpu_ms, a frame_ms i cpu_main_ms przekazuje bezpośrednio do float.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b685-s25/proba.ps1 -Faza przed` po przygotowaniu sondy na archiwalnym Low B.
+- Krok 2. Próba CLI na Low B przed zmianą: 8/14 wadliwych wejść dostało kod 0, cztery miały traceback, a dwa skrócone wiersze były odrzucane. Kontrola GPU 2139/2270, udział 1/5, CPU 21,8/28,2 ms.
+- Następny krok: `git diff -- tools/perf/p99_gpu.py tools/perf/tests/test_p99_gpu.py docs/adr/0177-perf-p99-pso-refresh.md` po wprowadzeniu walidacji.
