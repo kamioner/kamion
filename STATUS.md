@@ -4332,3 +4332,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź i czysty punkt wyjścia 0f49c3fd9, reguły repozytorium i raport rundy 141. Inwentarz obejmuje 1092 raporty, w tym 132/132 wymaganych rund 10–141.
 - Następny krok: `rg -n 'def |argparse|add_argument' scripts/road-sky-metrics.py scripts/gate3-segment.py scripts/map-audit-cameras.py tools/refs/sbs_photometry.py` i porównanie kandydatów z raportami.
+
+- Krok 2. Porównano wcześniejsze poprawki B-358/B-589/B-638/B-678 i ADR 0004/0060/0177 z aktualnym kodem. Do odtworzenia pomiar koloru poza maską, kod CLI bez par próbek i status termiczny DIAG.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r142-s25/proba.py artifacts/codex-backlog-r142-s25/dowody`.
