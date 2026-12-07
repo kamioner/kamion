@@ -4138,3 +4138,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b649-s25 — B-649, odtworzenie offline
 - Kod, HANDOVER i raporty potwierdzają otwarte B-649. Sonda rundy 125 odtworzyła 60 → 0 px po zmianie tła 153 → 154 przy tym samym przyciemnieniu o 3 poziomy.
 - Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
+- Krok 2. Maska używa całkowitych wag Rec.709. Regresje CLI obejmują oba tła i wartości 2,9998 oraz 3,0002. Zestaw Runoff zaliczony, sonda potwierdziła 60 px na obu tłach dla różnicy 3.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie perf i audio.
