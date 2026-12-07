@@ -4375,3 +4375,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Odtworzono trzy luki. Szyba: kod 0 i p99 0,27 → 19,88. Zacieki: 264 px przy alfa 255 i 0. Telemetria: zmiana kolorów 10/10 kół po odwróceniu tych samych 212 kolumn. Obejrzano PNG High clear/overcast i trzy plansze prób. Reproduktor po pierwszej próbie podłącza renderer Agg do zapisu wycinków wykresów.
 - Następny krok: `Get-Content artifacts/codex-backlog-r145-s25/WYNIKI.md`, następnie sprawdzić sumy SHA-256 kopii centralnej.
+
+- Krok 4. Opublikowano WYNIKI.md z TOP-20 rundy 145 i wierszami B-695–B-697. Zweryfikowano SHA-256 55 plików w kopii centralnej. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r145-s25/proba.py' artifacts/r145-repro C:/Users/matma/Documents/Claude/kamion/artifacts`, następnie przydzielić trzy pozycje.
