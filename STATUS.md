@@ -4431,3 +4431,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b701-s25 — B-701, odbiór i raport
 - Trzy błędne sondy CLI kończą się kodem 2. Partia mieszana zwraca pusty JSON pomiarów i pusty stdout. Kontrolna płyta 98,4% i sygnalizatory 99,0% / 98,7% bez zmian. Obejrzano maski przed/po i archiwum High. Audio 395 zaliczonych, perf 248 zaliczonych.
 - Raport `artifacts/codex-b701-s25/WYNIKI.md`. Kafle do odświeżenia: brak. Następny krok lidera po publikacji #12: `git show 1d0c58967`, następnie audyt GLB wydania według komendy w WYNIKI.md.
+
+### codex-b703-s25 — B-703, reprodukcja
+- Raport rundy 148, HANDOVER i historia audytu potwierdzają otwarte B-703. W bazie `77f4335e6` cztery nowe próby przejrzystości błędnie zaliczyły asfalt, w tym pojedynczy piksel tracony podczas skalowania.
+- Następny krok po podłączeniu kontroli alfa: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py -k native_frame_opacity`.
