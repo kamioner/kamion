@@ -4003,3 +4003,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r116-s25
 - Krok 1. Przeczytano reguły i rundę 115. Wybrano do sond osobne pliki CLI porównań perfgate, raport okien perfgate i wykres przejść chmur B-182.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r116-s25/proba.py`.
+- Krok 2. Potwierdzono trzy rozbieżności: porównanie 30/60 bierze cel strony A, nagłówek raportu okien pozostaje 10 s dla rzeczywistych 4 s, wykres przejścia chmur po zmianie wagi 0,5 → 0,25 zachowuje znacznik 0,5.
+- Następny krok: `Get-Content artifacts/codex-backlog-r116-s25/pytest-gis.log,artifacts/codex-backlog-r116-s25/pytest-perf.log` i odbiór PNG przed publikacją raportu.
