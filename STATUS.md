@@ -4451,3 +4451,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b705-s25 — B-705, poprawka i testy
 - Plan odrzuca duplikaty na ścieżkach verdict, system.graphicsApi i display.targetFrameRate, korzystając z dotychczasowej diagnostyki dla p99. Testy obejmują 40 nowych prób, także dodatkowy ważny D3D12 i odczyt bez planu. D3D i cztery wymagane pliki GIS: 245 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r149-s25/dowody/d3d/kontrola' --expect 60=1`.
+
+### codex-b705-s25 — B-705, przekazanie
+- Archiwum High 60: 6 z 9 duplikatów zmieniło kod 0 na 2, wszystkie 9 ma D3D12 0/1. Poprawna para zachowała 16,67 / 26,08 ms i identyczny log z planem i bez planu. Obejrzano planszę porównawczą oraz archiwalne PNG High clear/overcast.
+- Audio 400 zaliczonych (jedno ostrzeżenie Welch), perf 248 zaliczonych. Raport `artifacts/codex-b705-s25/WYNIKI.md` i dowody skopiowane do centralnych artifacts. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show 22468266e`, następnie odbiór kopii raportów A/B #12 poleceniem z WYNIKI.md.
