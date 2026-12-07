@@ -4476,3 +4476,7 @@ Następny krok: wdrożyć sprawdzenie pola 3D i uruchomić `cmd /c C:\Users\matm
 ### codex-b709-s25 — walidacja pola 3D
 Sprawdzenie iloczynu wektorowego przed pomiarem całej partii. Przed poprawką 6 nowych prób odrzucenia zawodziło. Po poprawce testy audytu i cztery zestawy budżetowe GIS: 151 PASS.
 Następny krok: uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-b709-s25/porownanie.py` i obejrzeć planszę PNG.
+
+### codex-b709-s25 — odbiór offline i przekazanie
+Porównano i obejrzano rastry przed i po. Odcinek przechodzi z kodu 0 na 2, płyta i mały trójkąt zachowują wyniki, oba signal_mast zachowują pełny raport. WYNIKI.md i dowody skopiowane do artifacts/codex-b709-s25 w repo głównym.
+Następny krok dla lidera po publikacji #12: sprawdzić przypięty katalog poleceniem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/rendering/thin_shadow_audit.py --glb <GLB> --only signal_mast --check --out <JSON>` i wykonać Visual QA według WYNIKI.md.
