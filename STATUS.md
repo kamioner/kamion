@@ -4251,3 +4251,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b668-s25/plansze.py`, potem obejrzeć PNG i opublikować raport.
 - Krok 5. Obejrzano plansze CLI przed/po i archiwalne ujęcia High clear/overcast. Opublikowano WYNIKI.md z dowodami. Odbiór playera #12 i świeże kadry: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git cherry-pick 07c1169cb` lub przejęcie gałęzi, potem odbiór B-226 na High/60 i Low/30 zgodnie z WYNIKI.md.
+
+## codex-backlog-r136-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 135, HANDOVER oraz kontrakty Gate 1–3 i audytu GPS. Wytypowano trzy przypadki do odtworzenia offline.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r136-s25/proba.py artifacts/codex-backlog-r136-s25/dowody` po przygotowaniu sondy.
