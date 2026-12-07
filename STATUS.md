@@ -4407,3 +4407,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b699-s25 — B-699, bramka liczby próbek
 - Walidacja A/B wymaga dwóch próbek na każdej stronie przed porównaniem zakresów i zapisem PNG. Dla obu krótkich śladów zgłasza obie strony. Doprecyzowano ADR 0312.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_plot_input_feel.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b699-s25 — B-699, testy offline
+- Testy wykresów i cztery wymagane pliki GIS zaliczone: 122 passed. Log w `artifacts/codex-b699-s25/pytest.log`.
+- Następny krok po przygotowaniu sondy archiwalnej: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b699-s25/proba.py`.
