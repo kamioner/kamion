@@ -4147,3 +4147,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - PASS offline. Sonda przed/po i kontrola treści JSON: 10/10 wadliwych prób kończy się kodem 2, obie kontrole zachowują 14 klatek i 13 czystych przekroczeń. Testy PCPerf i budżetów GIS 540/540, perf 179/179, audio 363/363 z jednym ostrzeżeniem Welcha.
 - Obejrzano PNG sondy oraz archiwum High clear i overcast. Unity 0 uruchomień, kafle do odświeżenia 0. Dowody i `WYNIKI.md` skopiowano do centralnego `artifacts/codex-b648-s25` i porównano SHA-256.
 - Następny krok lidera po publikacji #12: `git diff 28cfad285..codex-b648-s25`, integracja oraz przyjęcie lub odrzucenie dwóch kopii śladu przejazdu High według komendy w WYNIKI.md.
+
+### codex-b651-s25 — B-651, odtworzenie i dobór tolerancji
+- Kod, HANDOVER i raporty potwierdzają otwarte B-651. Sonda rundy 126 dała maski 40/40/40/0% oraz kody 0/0/0/1. Porównano tolerancje 0/2/4/6% na 14 archiwalnych kadrach High. Przy 4% żaden piksel nie został dodany względem maski bazowej.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b651-s25/proba.py po C:/Users/matma/Documents/Claude/kamion/artifacts`.
