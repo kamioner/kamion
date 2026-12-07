@@ -154,6 +154,10 @@ zamknięciu poprzedniego w tej samej sesji systemowej. Zachowaj te same ustawien
 obraz. Brak dowolnego zdarzenia daje `INCOMPLETE` z nazwą brakującego zdarzenia i `null` dla różnicy wymagającej tego
 zdarzenia. Wadliwy ślad daje `INVALID`. CLI zwraca 0 dla pliku z kompletnymi próbami, 2 dla niepełnych lub wadliwych.
 Odbiór wymaga osobnej kompletnej próby `cold` i `restart`. `COMPLETE` oznacza komplet danych czasowych.
+W trybie odbioru B-666 uruchom `startup_trace.py startup.csv --require-cold-and-restart`. Kod 0 wymaga
+co najmniej jednej kompletnej próby każdego rodzaju. Dodatkowe niekompletne próby pozostają w JSON.
+Brak kompletnej próby danego rodzaju daje kod 2 i wymienia ten rodzaj na stderr. Wadliwy ślad nadal daje
+`INVALID` i kod 2. Bez flagi CLI stosuje dotychczasową kontrolę kompletności wszystkich prób w pliku.
 Wyniki syntetyczne sprawdzają kontrakt i arytmetykę. Progi wydajności dla tych odcinków pozostają `UNVERIFIED`.
 
 Próba offline zawiera dwa kompletne przebiegi i trzeci urwany po wyborze placu.
