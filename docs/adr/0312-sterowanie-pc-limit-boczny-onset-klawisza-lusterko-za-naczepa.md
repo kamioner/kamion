@@ -59,7 +59,11 @@ każdej używanej wartości. Diagnostyka wskazuje przypadek, stronę, plik, kolu
 Czasy muszą ściśle rosnąć w kolejności CSV również w trybie jednego katalogu. Przy pierwszym cofnięciu
 lub powtórzeniu czasu diagnostyka wskazuje plik,
 stronę oraz wiersze i czasy obu sąsiednich próbek. W trybie A/B oba ślady muszą mieć te same czasy początku
-i końca. Czasy próbek wewnątrz okna mogą się różnić. Błąd blokuje zapis całej partii i daje kod wyjścia 2.
+i końca. Czasy próbek wewnątrz okna mogą się różnić. Przy odbiorze A/B opcja
+`--max-gap-seconds 0.02` sprawdza obydwa ślady runnera zapisywane z kadencją 50 Hz.
+Limit jest włącznie i porównuje odstępy na podstawie dziesiętnych znaczników CSV.
+Diagnostyka przekroczenia podaje przypadek, stronę, ścieżkę, dwa sąsiednie wiersze,
+ich czasy oraz odstęp. Błąd blokuje zapis całej partii i daje kod wyjścia 2.
 
 ## Konsekwencje
 
