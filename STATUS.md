@@ -3945,3 +3945,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Cztery bramki GIS 77/77, skoki 4/4, kalibracja 20/20 przez `wgpy.cmd`. Pierwszy łączony przebieg GIS i perf ujawnił konflikt nazw `conftest`; osobne przebiegi zakończyły się kodem 0.
 - Następny krok: `Get-Content artifacts/codex-backlog-r111-s25/proby/pomiary.json -Raw | ConvertFrom-Json`; zestawić dowody i przygotować WYNIKI.md.
+
+- Krok 4. Opublikowano WYNIKI.md i dowody w lokalnych i centralnych artefaktach. Skontrolowano SHA kopii 60 plików i obejrzano planszę prób oraz 4 archiwalne klatki High clear/overcast przed deltą 2 i po niej. Świeży odbiór #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r111-s25/WYNIKI.md`; zlecić B-614 i B-615 osobno.
