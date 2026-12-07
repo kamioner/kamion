@@ -4067,3 +4067,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda rundy 119 odtworzyła bazę na tym worktree. Trzeci ślad 10 ms daje 0,080 s i FAIL, a 5/20 ms daje 0,040 s i PASS. Droga hamowania jest w obu seriach taka sama.
 - Następny krok: `git diff -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py docs/adr/0195*` po poprawce.
+
+- Krok 3. Zsumowano odstępy kończące się w próbkach blokady. Dodano walidację osi straight080, diagnostykę w JSON i Markdown, regresje CLI oraz opis konwencji w ADR 0195.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

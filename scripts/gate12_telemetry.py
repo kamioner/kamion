@@ -20,6 +20,7 @@ Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKIN
               Run directory names are case-sensitive. Unsupported IDs are reported with the source CSV and have no band checks.
               Wheel-lock checks require a recognized recording configuration and finite samples for every recorded wheel
               while moving during the stop. Slip diagnostics use 1-based data rows, excluding the CSV header.
+              Time must be finite and strictly increasing. Each locked moving sample counts the interval ending at it.
   s080_empty, s080_40t
               Require coupled=1 and finite fifth wheel and articulation measurements from the first throttle sample
               through the first stop sample, inclusive. Diagnostics also use 1-based data rows.
@@ -156,12 +157,15 @@ def check_parking_brake(d, out, window):
     return ('parking_brake_confirmed', count, limit, total > 0 and count == total)
 
 
-def parking_time_axis(d):
+def read_time_axis(d, *, strictly_increasing=False):
     if 't' not in d:
         return None, {'field': 't', 'reason': 'missing_column', 'sample': None,
                       'location': 'CSV header', 'value': None}
 
     cells = d['t']
+    if strictly_increasing and not cells.size:
+        return None, {'field': 't', 'reason': 'no_samples', 'sample': None,
+                      'location': 'after CSV header', 'value': None}
     t = np.empty(cells.size)
     for index, cell in enumerate(cells):
         raw = str(cell).strip()
@@ -174,6 +178,10 @@ def parking_time_axis(d):
                 reason = 'non_finite'
             elif index and stamp < t[index - 1]:
                 reason = 'time_reversal'
+            elif strictly_increasing and index and stamp == t[index - 1]:
+                reason = 'duplicate_time'
+            elif strictly_increasing and index and not math.isfinite(stamp - float(t[0])):
+                reason = 'non_finite_span'
             else:
                 t[index] = stamp
                 continue
@@ -184,7 +192,7 @@ def parking_time_axis(d):
 def analyse_run(name, d, target_kmh):
     parking = name.startswith('park')
     if parking:
-        t, time_error = parking_time_axis(d)
+        t, time_error = read_time_axis(d)
         if time_error:
             samples = len(next(iter(d.values()), ()))
             return {'samples': samples, 'span_s': None, 'pass': False,
@@ -292,7 +300,7 @@ def straight_preset(name):
     return STRAIGHT_RUN_PRESETS.get(name)
 
 
-def check_wheel_slip(d, out, preset, moving_rows, dt):
+def check_wheel_slip(d, out, preset, moving_rows, time_steps):
     configs = np.unique(d.get('config_id', []))
     config = str(configs[0]) if configs.size == 1 else None
     expected = None
@@ -328,7 +336,8 @@ def check_wheel_slip(d, out, preset, moving_rows, dt):
             worst = int(magnitude_by_wheel.argmax())
             out['max_abs_slip'] = float(magnitude_by_wheel[worst])
             out['max_abs_slip_wheel'] = available[worst][:-5]
-            observed = float(np.count_nonzero(np.any(finite & (slip < -0.5), axis=1)) * dt)
+            locked_rows = moving_rows[np.any(finite & (slip < -0.5), axis=1)]
+            observed = math.fsum(time_steps[locked_rows - 1])
             out['observed_wheel_lock_time_s' if errors else 'wheel_lock_time_s'] = observed
     if errors:
         out['wheel_slip_data_errors'] = errors
@@ -384,9 +393,12 @@ def analyse_straight(name, d):
             'checks': [],
             'pass': False,
         }
-    t = d['t']
+    t, time_error = read_time_axis(d, strictly_increasing=True)
+    if time_error:
+        return {'preset': preset, 'samples': len(next(iter(d.values()), ())), 'span_s': None,
+                'checks': [], 'pass': False, 'straight_time_error': time_error}
     n = t.size
-    out = {'samples': int(n), 'span_s': float(t[-1] - t[0]) if n else 0.0, 'preset': preset}
+    out = {'samples': int(n), 'span_s': float(t[-1] - t[0]), 'preset': preset}
     out['nan_detected'] = int(sum(int(np.isnan(d[k]).any()) for k in ('x', 'z', 'speed_kmh') if k in d))
     if 'step_us' in d:
         su = d['step_us']
@@ -394,7 +406,8 @@ def analyse_straight(name, d):
     lim = STRAIGHT_LIMITS[preset]
     checks = [check_velocity_step(d, out)]
     checks.append(('nan_detected', out['nan_detected'], '== 0', out['nan_detected'] == 0))
-    dt = float(np.median(np.diff(t))) if n > 1 else 0.01
+    time_steps = np.diff(t)
+    dt = float(np.median(time_steps)) if n > 1 else 0.01
     v = np.abs(d['v_fwd']) if 'v_fwd' in d else d['speed_kmh'] / 3.6
     kmh = v * 3.6
     th, br = d['throttle_in'], d['brake_in']
@@ -450,7 +463,7 @@ def analyse_straight(name, d):
             hn = math.hypot(hx, hz) or 1.0
             lat = np.abs((x[seg] - x[ib - 1]) * (hz / hn) - (z[seg] - z[ib - 1]) * (hx / hn))
             out['stop_lat_dev_m'] = float(np.max(lat))
-            check_wheel_slip(d, out, preset, ib + np.flatnonzero(v[seg] > 1.0), dt)
+            check_wheel_slip(d, out, preset, ib + np.flatnonzero(v[seg] > 1.0), time_steps)
     # checks (runner bands)
     def band(metric, val, lo_hi):
         lo, hi = lo_hi
@@ -463,7 +476,9 @@ def analyse_straight(name, d):
     sl = out.get('stop_lat_dev_m')
     checks.append(('stop_lat_dev_m', sl, f'<= {LAT_DEV_LIMIT}', sl is not None and sl <= LAT_DEV_LIMIT))
     lk = out.get('wheel_lock_time_s')
-    checks.append(('wheel_lock_time_s', lk, f'<= {LOCK_LIMIT_S}', lk is not None and lk <= LOCK_LIMIT_S))
+    # Subtracting timestamps can put an exact 50 ms interval slightly above the limit.
+    lock_pass = lk is not None and (lk <= LOCK_LIMIT_S or math.isclose(lk, LOCK_LIMIT_S, rel_tol=0, abs_tol=1e-12))
+    checks.append(('wheel_lock_time_s', lk, f'<= {LOCK_LIMIT_S}', lock_pass))
     if require_combination:
         checks.extend(check_straight_combination(d, out, i0, ie))
     elif 'fifth_wheel_err_mm' in d and 'coupled' in d and np.nanmax(d['coupled']) > 0.5:
@@ -532,13 +547,14 @@ def main(root):
                 r['build'] = (m.get('gameSummary') or {}).get('build')
             csvs = sorted(glob.glob(os.path.join(run_dir, 'telemetry', '**', 'drive-*.csv'), recursive=True))
             if csvs:
-                d = load_csv(csvs[-1], preserve_time_cells=name.startswith('park'))
+                straight = name.lower().startswith('s080')
+                d = load_csv(csvs[-1], preserve_time_cells=straight or name.startswith('park'))
                 r['telemetry_csv'] = csvs[-1]
-                r['physics'] = analyse_straight(name, d) if name.lower().startswith('s080') else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0))
+                r['physics'] = analyse_straight(name, d) if straight else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0))
                 coverage = r['physics'].get('parking_brake_coverage')
                 if coverage and coverage['first_bad_sample']:
                     coverage['first_bad_sample']['file'] = r['telemetry_csv']
-                if time_error := r['physics'].get('parking_time_error'):
+                if time_error := (r['physics'].get('straight_time_error') or r['physics'].get('parking_time_error')):
                     time_error['file'] = r['telemetry_csv']
             dev[name] = r
         if any(name.startswith('c50_solo_') for name in dev):
@@ -565,7 +581,7 @@ def main(root):
                                                            'max_abs_articulation_deg') if isinstance(ph.get(k), (int, float)))
             if ph.get('error'):
                 note = f"{ph['error']} ({r['telemetry_csv']})"
-            if time_error := ph.get('parking_time_error'):
+            if time_error := (ph.get('straight_time_error') or ph.get('parking_time_error')):
                 reason = time_error['reason'].replace('_', ' ')
                 location = time_error.get('location') or f"sample {time_error['sample']}"
                 note = f"{time_error['field']} ({reason}), {location}, {time_error['file']}"
