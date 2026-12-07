@@ -46,6 +46,46 @@ def test_full_trace_retains_samples_and_literal_metadata(tmp_path):
             assert np.isnan(cols[name]).all()
 
 
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("retarder_lever", ""),
+        ("speed_kmh", ""),
+        ("speed_kmh", "bad"),
+        ("retarder_lever", "NaN"),
+        ("air_park_bar", "inf"),
+        ("T_L_fy", "-Infinity"),
+        ("T_L_slip", "1e999"),
+    ],
+)
+def test_invalid_plot_sample_reports_physical_line_and_skips_png(tmp_path, capsys, name, value):
+    source = tmp_path / "trace.csv"
+    out = tmp_path / "plots"
+    out.mkdir()
+    existing = out / "trace.png"
+    if name == "speed_kmh":
+        existing.write_bytes(b"existing plot")
+
+    fields = ["speed_kmh", "retarder_lever", "air_park_bar", "T_L_fz", "T_L_slip", "T_L_fy"]
+    row = ["0"] * len(fields)
+    bad_row = row.copy()
+    bad_row[fields.index(name)] = value
+    with source.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow([*fields, "config_id"])
+        writer.writerow([*row, "tractor\ntrailer"])
+        writer.writerow([*bad_row, "tractor"])
+
+    assert plot.main([str(source), "--out", str(out)]) == 2
+    captured = capsys.readouterr()
+    assert not captured.out
+    assert captured.err.strip() == f"{source}: line 4: field {name!r} must be a finite number (got {value!r})"
+    if name == "speed_kmh":
+        assert existing.read_bytes() == b"existing plot"
+    else:
+        assert not list(out.glob("*.png"))
+
+
 @pytest.mark.parametrize("name", ["speed_kmh", "t", "config_id", "commit"])
 def test_duplicate_header_reports_column_positions_and_preserves_output(tmp_path, capsys, name):
     source = tmp_path / "trace.csv"
