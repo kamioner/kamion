@@ -4513,3 +4513,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r155-s25 — deduplikacja i reprodukcje
 - Indeks 1136 raportów, w tym 145/145 rund 10–154. B-716: 20 prób na archiwalnych High clear/overcast, zastąpienie jednego kadru obcym daje dwa wiersze z kodem 0. B-717: 8 prób pełnej bramki, cofnięcie czasu lub brak osi przy 119 klatkach zachowuje PASS/0.
 - Obejrzano obie plansze PNG. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tests/scripts/test_runoff_ab.py`.
+
+### codex-backlog-r155-s25 — raport i przekazanie
+- 280 testów przez wgpy.cmd, w tym cztery bramki budżetowe GIS. WYNIKI.md zawiera wyłącznie B-716 i B-717. Obie plansze obejrzano, kopię centralną zweryfikowano sumami SHA-256 i odsyłaczami.
+- Unity, player, import i generatory świata: 0. Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `Get-Content -LiteralPath 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r155-s25/WYNIKI.md' -Encoding utf8` i zlecenie obu pozycji osobno.
