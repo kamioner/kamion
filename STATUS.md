@@ -4550,3 +4550,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b718-s25 · przekazanie
 - 155 testów metryk i GIS, 400 audio (1 ostrzeżenie Welch), 259 perf. WYNIKI.md, PNG i dowody są w artefaktach worktree oraz katalogu centralnym. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 4d1265202..codex-b718-s25`, następnie Visual QA High clear/overcast na istniejącym imporcie C i próba kopii z alfą według WYNIKI.md.
+
+### codex-backlog-r158-s25 · rozpoznanie
+- Baza `08371b2ca`. Przeczytano zasady, raport rundy 157, HANDOVER oraz ADR 0080 i 0266. Do reprodukcji wybrano spójność wymiarów pary w metrykach światła oraz składnię cytowania CSV w analizie pamięci Boot.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r158-s25/proba.py`.
