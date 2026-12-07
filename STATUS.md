@@ -4505,3 +4505,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 9 prób CLI przed i po. Kopia oraz RGBA: kod 0 → 2, 2/2 → 0/2 na pogodę. Kontrola: po 2/2, mediany 122/120/114 oraz 81/80/77. Trzecia kamera: 76/75/73. 153 testy GIS, 400 audio z jednym ostrzeżeniem, 259 perf.
 - Obejrzano planszę High clear/overcast. Raport i dowody skopiowano do centralnego artifacts/codex-b712-s25, SHA-256 sprawdzone. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 1796c973b..codex-b712-s25`, następnie kontrola High na istniejącym imporcie według WYNIKI.md.
+
+### codex-backlog-r155-s25 — zakres i rozpoznanie
+- Baza dc4602232 na własnej gałęzi. Przeczytano reguły, rundę 154 i ADR 0060, 0196, 0266, 0273 oraz 0291. Wytypowano dwie ścieżki do deduplikacji i prób bez Unity.
+- Następny krok: `git log -10 --oneline -- scripts/runoff_ab.py scripts/stream-report.py` i odtworzenie CLI na kopiach wejść.
