@@ -4009,3 +4009,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/licenses/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 4. Pełny pakiet licencji i cztery bramki budżetowe GIS dały 131 zaliczonych (83,95 s).
 - Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b625-s25/proba.py`
+- Krok 5. Audyt całego indeksu przed i po dał identyczny JSON (4581/4581, 0 niepotwierdzonych, 0 podejrzanych). Sprawdzono PNG sondy i skopiowano dowody do centralnych artefaktów. Audio 343 zaliczone (jedno ostrzeżenie Welcha), perf 137 zaliczonych.
+- Gotowe do integracji po publikacji #12. Kontrola B-625 jest offline, kafle do odświeżenia: 0.
+- Następny krok dla lidera po integracji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/licenses/audit.py --json artifacts/codex-b625-s25/odbior-12-audit.json -v`
