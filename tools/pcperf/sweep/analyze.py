@@ -5,7 +5,7 @@ writes contention annotations from <dir>/contention.json or --contention-file PA
 writes <dir>/summary.csv and <dir>/fit.json; prints a markdown table.
 Run directories with reports must be named <point>__<cfg>. Skipping a directory
 with a malformed name yields partial outputs and exit code 2.
-Conflicting player identities suppress all fits and yield exit code 2.
+Conflicting player identities or machine names suppress all fits and yield exit code 2.
 Confirmed duplicate measurements remain in the CSV and yield exit code 2.
 Runs with unreadable or invalid metadata or reports are excluded from fits
 as invalid_metadata or invalid_report, respectively.
@@ -62,7 +62,7 @@ SUMMARY_FIELDS = (
     "point", "cfg", "tier", "start", "contended", "contention_sources", "contention_basis", "frame_p50", "frame_p95", "frame_p99",
     "cpu_p50", "gpu_p50", "gpu_samples", "frames", "draws_p50", "draws_p95", "setpass_p50",
     "tris_p50", "tris_p95", "vram_peak", "verdict", "target_fps", "vsync", "fit_exclusion",
-    *IDENTITY_PATTERNS, "duplicate_of",
+    *IDENTITY_PATTERNS, "duplicate_of", "machine",
 )
 
 
@@ -104,6 +104,38 @@ def report_player_identities(rows):
         print(f"Player identity group {number} ({fields}): {', '.join(runs)}")
     if unknown:
         print(f"UNVERIFIED runs: {', '.join(unknown)}")
+    return status
+
+
+def machine_name(value):
+    name = value.strip() if isinstance(value, str) else ""
+    if not name or not name.isprintable() or name.casefold() == UNVERIFIED.casefold():
+        return UNVERIFIED
+    return name
+
+
+def report_machines(rows):
+    groups = {}
+    unknown = []
+    for row in rows:
+        run = f"{row['point']}__{row['cfg']}"
+        if row["machine"] == UNVERIFIED:
+            unknown.append(run)
+        else:
+            groups.setdefault(row["machine"].casefold(), []).append(run)
+
+    if len(groups) > 1:
+        status = "MIXED"
+    elif unknown or not rows:
+        status = UNVERIFIED
+    else:
+        status = "CONSISTENT"
+
+    print(f"Machine identity: {status}")
+    for name, runs in groups.items():
+        print(f"Machine group ({name}): {', '.join(runs)}")
+    if unknown:
+        print(f"UNVERIFIED machine runs: {', '.join(unknown)}")
     return status
 
 
@@ -286,17 +318,20 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
             continue
         point, cfg = parts
         meta_file = folder / "pc-metrics-meta.json"
+        machine = UNVERIFIED
         try:
             meta = json.loads(meta_file.read_text(encoding="utf-8-sig"))
             if not isinstance(meta, dict):
                 raise ValueError("expected a JSON object")
+            machine = machine_name(meta.get("machine"))
             timestamp = meta.get("timestamp")
             if not isinstance(timestamp, str):
                 raise ValueError("expected a timestamp string (YYYYMMDD-HHMMSS)")
             ts = datetime.strptime(timestamp, "%Y%m%d-%H%M%S")
         except (OSError, ValueError) as error:
             print(f"Excluded run: {meta_file}: {type(error).__name__}: {error}", file=sys.stderr)
-            rows.append(dict(point=point, cfg=cfg, fit_exclusion="invalid_metadata", **player_identity({})))
+            rows.append(dict(point=point, cfg=cfg, machine=machine, fit_exclusion="invalid_metadata",
+                             **player_identity({})))
             continue
 
         identity = player_identity(meta)
@@ -305,7 +340,7 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
         except (OSError, ValueError, RecursionError) as error:
             print(f"Excluded run: {original}: {type(error).__name__}: {error}", file=sys.stderr)
             rows.append(dict(point=point, cfg=cfg, start=ts.isoformat(sep=" "),
-                             fit_exclusion="invalid_report", **identity))
+                             machine=machine, fit_exclusion="invalid_report", **identity))
             continue
         run, recording = read_run_metadata(folder)
         contended, sources, basis = classify_contention(run, recording, meta, metrics, ts, contention_windows)
@@ -325,7 +360,7 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
             tris_p50=metric("tris"), tris_p95=metric("tris", "p95"),
             vram_peak=vram.get("peak"),
             verdict=report.get("verdict"), target_fps=display.get("targetFrameRate"),
-            vsync=display.get("vSyncCount"),
+            vsync=display.get("vSyncCount"), machine=machine,
             **identity,
         )
         row["fit_exclusion"] = fit_exclusion(row, report.get("invalid_reasons"))
@@ -339,23 +374,27 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
     return rows
 
 
-def fit_tier(candidates, rng, identity_status):
+def fit_tier(candidates, rng, identity_status, machine_status):
     excluded = Counter(row["fit_exclusion"] for row in candidates if row["fit_exclusion"])
     sample = [row for row in candidates if row["fit_exclusion"] is None]
-    mixed = identity_status == "MIXED"
-    if mixed and sample:
-        excluded["mixed_player_identity"] = len(sample)
+    blocked_reason = None
+    if machine_status == "MIXED":
+        blocked_reason = "mixed_machine_identity"
+    elif identity_status == "MIXED":
+        blocked_reason = "mixed_player_identity"
+    if blocked_reason and sample:
+        excluded[blocked_reason] = len(sample)
         sample = []
     n, k = len(sample), len(COEFFICIENTS)
     result = dict(
-        status="not_fitted", reason=None, identity_status=identity_status,
+        status="not_fitted", reason=None, identity_status=identity_status, machine_status=machine_status,
         candidates=len(candidates), n=n, rank=0, parameters=k,
         excluded=sum(excluded.values()), excluded_by_reason=dict(sorted(excluded.items())),
         corr_tris_draws=None, frame_ms=None, frame_vs_tris_only=None, frame_vs_draws_only=None,
         cpu_share=None, range=None,
     )
-    if not candidates or mixed:
-        result["reason"] = "mixed_player_identity" if candidates else "no_candidates"
+    if not candidates or blocked_reason:
+        result["reason"] = blocked_reason if candidates else "no_candidates"
         return result
 
     tris = np.array([row["tris_p50"] for row in sample]) / 1e6
@@ -435,6 +474,7 @@ def main(root, contention_windows=None):
 
     print_summary(rows)
     identity_status = report_player_identities(rows)
+    machine_status = report_machines(rows)
     fit = {}
     rng = np.random.default_rng(83)
     for tier in TIERS:
@@ -443,8 +483,8 @@ def main(root, contention_windows=None):
             dict(row, fit_exclusion=None) if row["fit_exclusion"] in CONTENTION_EXCLUSIONS else row
             for row in candidates
         ]
-        baseline = fit_tier(comparison, rng, identity_status)
-        result = (fit_tier(candidates, np.random.default_rng(83), identity_status)
+        baseline = fit_tier(comparison, rng, identity_status, machine_status)
+        result = (fit_tier(candidates, np.random.default_rng(83), identity_status, machine_status)
                   if candidates != comparison else baseline.copy())
         if contention_windows is not None:
             after, before = result["frame_ms"], baseline["frame_ms"]
@@ -458,7 +498,7 @@ def main(root, contention_windows=None):
     (root / "fit.json").write_text(fit_json, encoding="utf-8")
     print(fit_json)
     duplicates = any(row.get("duplicate_of") for row in rows)
-    return 2 if skipped_names or duplicates or identity_status == "MIXED" else 0
+    return 2 if skipped_names or duplicates or "MIXED" in (identity_status, machine_status) else 0
 
 
 if __name__ == "__main__":

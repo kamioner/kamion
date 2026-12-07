@@ -3960,3 +3960,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. PASS offline. Sonda potwierdziła 10 odmów bez katalogu wyjścia, 10 zachowanych SHA raportów i 5 zgodnych poprawnych pomiarów. Obejrzano PNG przed/po i archiwum High clear/overcast. Skopiowano i zweryfikowano 164 pliki oraz manifest SHA-256. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 9dbec1c09..codex-b614-s25`, potem `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b614-s25/WYNIKI.md'` i pomiar Win64 według ADR 0313.
+
+## codex-b616-s25
+
+- Krok 1. Kod, historia, HANDOVER i centralne raporty potwierdzają otwarte B-616. Trzy kopie prób rundy 112 dały przed zmianą kod 0, po 4 wiersze CSV bez pola machine i po dwa dopasowania z rangą 3. Zmiana hosta i p50 zmienia współczynniki z (2, 3, 4) na (−13, 9, 10).
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests/test_sweep_analyze.py`.
+
+- Krok 2. Kontrola całej serii rozpoznaje hosty po przycięciu spacji i ujednoliceniu wielkości liter. CSV zachowuje nazwy i wszystkie 4 wiersze. Obie próby mieszane dają kod 2 i 0 użytych punktów w obu modelach. Kontrola zachowuje kod 0, n=4 i rangę 3. Regresje D83: 74 zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Pełny pakiet PCPerf: 408 zaliczonych (52,46 s). Cztery bramki budżetowe GIS: 77 zaliczonych (65,52 s). Oba kody 0. Logi w artifacts/codex-b616-s25.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b616-s25/plansza.py`, następnie obejrzenie PNG i publikacja WYNIKI.md.
+
+- Krok 4. PASS offline. Potwierdzono 3 pary prób i 12 modeli, obejrzano planszę D83 oraz 4 archiwalne kadry High clear/overcast przed deltą 2 i po niej. Skopiowano i zweryfikowano 97 plików oraz manifest SHA-256. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff a492454e6..codex-b616-s25`, potem `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b616-s25/WYNIKI.md'` i analiza serii Win64 oraz kontrola High według raportu.
