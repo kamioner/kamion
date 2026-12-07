@@ -4064,3 +4064,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raporty rundy 119, HANDOVER, ADR 0195 i historia kodu potwierdzają otwarte B-636. Analizator nadal mnoży liczbę próbek blokady przez globalną medianę. B-558 już sprawdza kanały, a B-621 waliduje czas postoju.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r119-s25/proba.py' artifacts/codex-b636-s25/przed-r119`.
+
+- Krok 2. Sonda rundy 119 odtworzyła bazę na tym worktree. Trzeci ślad 10 ms daje 0,080 s i FAIL, a 5/20 ms daje 0,040 s i PASS. Droga hamowania jest w obu seriach taka sama.
+- Następny krok: `git diff -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py docs/adr/0195*` po poprawce.
