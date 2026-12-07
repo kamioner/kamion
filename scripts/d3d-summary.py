@@ -31,15 +31,19 @@ class JsonObject(dict):
 
 def read_plan_report(payload):
     report = json.loads(payload, object_pairs_hook=JsonObject)
-    parent = report
-    path = []
-    for field in ("metrics", "frame_ms", "p99"):
-        if not isinstance(parent, JsonObject):
-            break
-        path.append(field)
-        if field in parent.duplicate_keys:
-            raise ValueError(f"powielone pole {'.'.join(path)!r}")
-        parent = parent.get(field)
+    for path in (
+        ("metrics", "frame_ms", "p99"),
+        ("verdict",),
+        ("system", "graphicsApi"),
+        ("display", "targetFrameRate"),
+    ):
+        parent = report
+        for index, field in enumerate(path, start=1):
+            if not isinstance(parent, JsonObject):
+                break
+            if field in parent.duplicate_keys:
+                raise ValueError(f"powielone pole {'.'.join(path[:index])!r}")
+            parent = parent.get(field)
     return report
 
 

@@ -259,6 +259,55 @@ def test_plan_excludes_ambiguous_p99_with_a_report_error(
     assert "powielone pole" not in output
 
 
+@pytest.mark.parametrize(("field", "conflict"), [
+    ("verdict", "INVALID"),
+    ("system.graphicsApi", "Direct3D11"),
+    ("display.targetFrameRate", 1000),
+    ("system", {"graphicsApi": "Direct3D11"}),
+    ("display", {"targetFrameRate": 1000}),
+])
+@pytest.mark.parametrize("variant", ["conflict_first", "conflict_last", "equal", "escaped"])
+@pytest.mark.parametrize("has_other_d3d12", [False, True])
+def test_plan_excludes_ambiguous_coverage_fields(
+    tmp_path, monkeypatch, capsys, field, conflict, variant, has_other_d3d12,
+):
+    write_pair(tmp_path)
+    for run in ("d3d11", "d3d12"):
+        write_meta(tmp_path, run, SCENE)
+    broken = tmp_path / "d3d12" / "pc-report.json"
+    payload = broken.read_text(encoding="utf-8")
+    report = json.loads(payload)
+    *parents, key = field.split(".")
+    parent = report[parents[0]] if parents else report
+    valid_pair = f"{json.dumps(key)}: {json.dumps(parent[key])}"
+    duplicate_key = json.dumps(key)
+    if variant == "escaped":
+        duplicate_key = rf'"\u{ord(key[0]):04x}{key[1:]}"'
+    duplicate_value = conflict if variant.startswith("conflict") else parent[key]
+    duplicate_pair = f"{duplicate_key}: {json.dumps(duplicate_value)}"
+    pairs = (valid_pair, duplicate_pair) if variant == "conflict_last" else (duplicate_pair, valid_pair)
+    assert payload.count(valid_pair) == 1
+    broken.write_text(payload.replace(valid_pair, ", ".join(pairs), 1), encoding="utf-8")
+
+    if has_other_d3d12:
+        write_report(tmp_path, "d3d12-valid", "Direct3D12", 26.08, build_label="abc")
+        write_meta(tmp_path, "d3d12-valid", SCENE)
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+    assert code == (0 if has_other_d3d12 else 2)
+    assert f"Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12={int(has_other_d3d12)}/1." in output
+    row, = [line for line in output.splitlines() if line.startswith("| d3d12 |")]
+    assert f"BŁĄD: {broken}" in row
+    assert f"powielone pole {field!r}" in row
+    assert "Ostrzeżenie: liczba błędnych raportów pc-report.json pominiętych w pokryciu A/B: 1." in output
+
+    if variant != "conflict_last":
+        code, output = run_summary(tmp_path, monkeypatch, capsys)
+        assert code == 0
+        assert "| d3d12 | Direct3D12 | PASS |" in output
+        assert "powielone pole" not in output
+
+
 @pytest.mark.parametrize(("field", "conflict", "escaped_key"), [
     ("arguments", ["-scene", "drivinglab"], r"\u0061rguments"),
     ("contentHash", OTHER_CONTENT_HASH, r"content\u0048ash"),
