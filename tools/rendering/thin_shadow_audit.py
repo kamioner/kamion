@@ -21,6 +21,7 @@ CELL = 0.01          # m, raster of the silhouette
 SUN_ELEV_DEG = 35.0  # WORKING_VALUE: typical preset elevation; lower sun = longer, not thinner, shadows
 AZIMUTHS = [0, 45, 90, 135]
 SKIP = ("car_", "van_", "tractor_", "trailer_", "container_")   # bodies, never thin; keep the audit fast
+UNSIGNED_COMPONENT_TYPES = {5121: "u1", 5123: "<u2", 5125: "<u4"}
 
 # --- mirror of game/Assets/_Project/Rendering/Runtime/ThinShadowCasterPolicy.cs (keep in sync; EditMode
 # ThinShadowCasterTests pins the C# side with bounding boxes copied from this audit) ---
@@ -72,8 +73,7 @@ def accessor_elements(js, bin0, source, dtype, shape, *, packed=False):
 
 def accessor(js, bin0, idx):
     a = js["accessors"][idx]
-    unsigned_types = {5121: "u1", 5123: "<u2", 5125: "<u4"}
-    component_types = {**unsigned_types, 5120: "i1", 5122: "<i2", 5126: "<f4"}
+    component_types = {**UNSIGNED_COMPONENT_TYPES, 5120: "i1", 5122: "<i2", 5126: "<f4"}
     comp = component_types[a["componentType"]]
     n = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[a["type"]]
     count = a["count"]
@@ -86,7 +86,7 @@ def accessor(js, bin0, idx):
             if not 0 < sparse_count <= count:
                 raise ValueError(f"sparse count {sparse_count} is outside 1..{count}")
             indices = sparse["indices"]
-            index_type = unsigned_types.get(indices["componentType"])
+            index_type = UNSIGNED_COMPONENT_TYPES.get(indices["componentType"])
             if index_type is None:
                 raise ValueError("sparse indices must use an unsigned integer componentType")
             targets = accessor_elements(js, bin0, indices, index_type, (sparse_count, 1), packed=True)[:, 0]
@@ -116,12 +116,34 @@ def prototypes(js):
             yield name, primitives
 
 
+def triangle_indices(js, bin0, idx, position_count):
+    a = js["accessors"][idx]
+    component_type = a.get("componentType")
+    if a.get("type") != "SCALAR" or a.get("normalized", False) or component_type not in UNSIGNED_COMPONENT_TYPES:
+        raise ValueError(f"index accessor {idx}: expected a non-normalized SCALAR with unsigned integer "
+                         f"componentType (5121, 5123, 5125); got type={a.get('type')!r}, "
+                         f"normalized={a.get('normalized', False)!r}, componentType={component_type!r}")
+
+    indices = accessor(js, bin0, idx)[:, 0]
+    # Check the final indices after the decoder has applied sparse replacements.
+    if indices.size:
+        highest = int(indices.max())
+        if highest >= position_count:
+            raise ValueError(f"index accessor {idx}: vertex index {highest} is outside [0, {position_count})")
+    return indices
+
+
 def triangle_positions(js, bin0, primitives):
     tris = []
-    for prim in primitives:
-        pos = accessor(js, bin0, prim["attributes"]["POSITION"])
-        indices = accessor(js, bin0, prim["indices"]) if "indices" in prim else np.arange(len(pos))
-        tris.append(pos[indices.reshape(-1, 3)])
+    for index, prim in enumerate(primitives):
+        try:
+            pos = accessor(js, bin0, prim["attributes"]["POSITION"])
+            indices = triangle_indices(js, bin0, prim["indices"], len(pos)) if "indices" in prim else np.arange(len(pos))
+            if not len(indices) or len(indices) % 3:
+                raise ValueError(f"TRIANGLES requires a nonzero multiple of 3 vertex indices; got {len(indices)}")
+            tris.append(pos[indices.reshape(-1, 3)])
+        except ValueError as exc:
+            raise ValueError(f"primitive {index}: {exc}") from exc
     return np.concatenate(tris)
 
 
@@ -233,16 +255,20 @@ def main():
                 ap.error(f'GLB "{a.glb}", prototype {name!r}, primitive {index}: '
                          f'unsupported mode {mode!r}; expected 4 (TRIANGLES)')
 
-    missing_thin = []
-    unexpected_thin = []
+    # Decode the entire selection before rasterizing or printing any measurements.
+    geometry = []
     for name, primitives in selected:
         try:
-            tris = triangle_positions(js, bin0, primitives)
+            geometry.append((name, triangle_positions(js, bin0, primitives)))
         except ValueError as exc:
             report.update(measurement_status="no_measurement", glb=a.glb, only=a.only,
-                          empty_reason="invalid_geometry", prototypes=[])
+                          empty_reason="invalid_geometry")
             write_report(out, report)
-            ap.error(f'GLB "{a.glb}", prototype {name!r}: {exc}')
+            ap.error(f'GLB "{a.glb}", prototype {name!r}, {exc}')
+
+    missing_thin = []
+    unexpected_thin = []
+    for name, tris in geometry:
         size = (tris.reshape(-1, 3).max(0) - tris.reshape(-1, 3).min(0)).tolist()
         m = measure(tris, a.texel, a.normal_bias)
         thin = bool(is_thin(name, size))

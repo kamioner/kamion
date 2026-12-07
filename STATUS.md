@@ -4423,3 +4423,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b701-s25 — B-701, reprodukcja
 - Sprawdzono HANDOVER, raporty i historię audytu. B-654 obsługuje nadpisania sparse, a typ i zakres indeksów wierzchołków nadal wymagają walidacji. Lokalnie typ ze znakiem z −1 lub z samymi nieujemnymi wartościami dał 0, indeks 4 dał 1 bez JSON. Płyta dała 98,4%, oba `signal_mast*` 99,0% i 98,7%.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/rendering/test_thin_shadow_audit.py`.
+
+### codex-b701-s25 — B-701, walidacja i regresje
+- Audyt sprawdza typ, normalizację i zakres indeksów po nałożeniu sparse. Cała wybrana geometria przechodzi walidację przed rasteryzacją. W razie błędu kod 2, JSON `no_measurement`, ścieżka GLB, prototyp i numer prymitywu w diagnostyce.
+- Zaliczone 144 testy audytu i czterech wymaganych zestawów GIS. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/rendering/thin_shadow_audit.py --only signal_mast --check --out artifacts/codex-b701-s25/after/street-props/audit.json`.
