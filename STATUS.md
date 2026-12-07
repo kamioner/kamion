@@ -4403,3 +4403,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b698-s25 — B-698, pomiar bazowy
 - Archiwum High `dw671-tykocin-03`: oryginały, jedna kopia, dwie kopie i PNG po ponownym zapisie zwróciły 0. Ogólne A/B i `scan` również 0. Logi i JSON w `artifacts/codex-b698-s25/dowody/przed/`.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b698-s25/proba.py po`.
+
+### codex-b698-s25 — B-698, kontrola RGB
+- `--require-distinct-frames` sprawdza nieprzezroczystość, wymiary i SHA-256 natywnego RGB według ID kamery. ADR opisuje opcję. Dodano regresje dla ponownego zapisu, wymiarów, piksela traconego przy skalowaniu i alfa.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py`.

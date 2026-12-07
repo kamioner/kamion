@@ -36,11 +36,17 @@ Pierwsza opcja sprawdza zgodność ID. Druga wymaga pełnego pokrycia w każdym 
 brakuje dla tej samej kamery w obu zestawach. Przy braku pełnego pokrycia skrypt zwraca kod 1, wypisuje katalog,
 pokrycie, ID i udział maski kamer bez pełnego pomiaru oraz zachowuje poprzedni JSON.
 
-**B-658.** W odbiorze renderów stosuj `frames --require-same-cameras --require-sky --require-opaque <clear> <overcast>`.
+**B-658.** Opcja `--require-opaque` włącza kontrolę nieprzezroczystości renderów.
 `--require-opaque` sprawdza piksele przed skalowaniem i konwersją do RGB, uwzględniając przezroczystość PNG
 zapisaną w palecie. Wykrycie przezroczystego lub półprzezroczystego piksela daje kod 1, wskazuje katalog i ID
 kamery oraz zachowuje poprzedni JSON. RGB i całkowicie nieprzezroczyste RGBA zachowują dotychczasowe metryki.
 Kontrola wymaga jawnego włączenia w `frames`. Skanowanie zdjęć przez `scan` działa jak dotychczas.
+
+**B-698.** W odbiorze pogód stosuj `frames --require-same-cameras --require-sky --require-opaque
+--require-distinct-frames <clear> <overcast>`. Ostatnia opcja także wymaga nieprzezroczystości i sprawdza
+natywne wymiary oraz SHA-256 zdekodowanych pikseli RGB dla każdego ID kamery między katalogami.
+Identyczna para, także po bezstratnym ponownym zapisie PNG, daje kod 1, ID i obie ścieżki, zachowując
+poprzedni JSON. Do ogólnego A/B, w którym identyczne kadry są dopuszczalne, pomiń tę opcję.
 
 **B-651.** W gałęzi od luminancji powyżej 35% kandydat na niebo musi mieć `B > R` i
 `B >= 0,96 × G`. Tolerancja 4% względem zieleni to `WORKING_VALUE` sprawdzona na 14 kadrach
