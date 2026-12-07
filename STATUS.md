@@ -4550,3 +4550,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b718-s25 · przekazanie
 - 155 testów metryk i GIS, 400 audio (1 ostrzeżenie Welch), 259 perf. WYNIKI.md, PNG i dowody są w artefaktach worktree oraz katalogu centralnym. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 4d1265202..codex-b718-s25`, następnie Visual QA High clear/overcast na istniejącym imporcie C i próba kopii z alfą według WYNIKI.md.
+
+### codex-b720-s25 · rozpoznanie
+- B-720 otwarty w bazie 08371b2ca. Kod porównuje pary RGB w ramach jednego ID. HANDOVER i raporty potwierdzają zgłoszenie w rundzie 157 bez wdrożenia. Przeczytano ADR 0049.
+- Następny krok: wdrożyć sprawdzanie par między wymaganymi ID i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`.
