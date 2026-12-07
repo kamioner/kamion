@@ -4349,3 +4349,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/hedge-metrics.py tests/scripts/test_hedge_metrics.py docs/adr/0060-dark-accents-berberis-band-grass-chroma.md` po wprowadzeniu skalowania z maską i regresji.
 - Krok 3. RGB i pokrycie maski są skalowane tym samym filtrem biliniowym w float. Dodano regresje tła i wnętrza maski w dwóch rozmiarach oraz zasady porównywania archiwum w ADR 0060.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_hedge_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Po zmianie wszystkie trzy JSON-y sondy są identyczne: 77 928 px, p50 18,4%, sigma 0,00%, R−B −2,0%. Testy: 16 CLI i 77 GIS, 215 perf oraz 395 audio. Audio zgłosiło ostrzeżenie istniejącego testu Welcha.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b686-s25/plansze.py`, obejrzeć PNG i zapisać raport.
