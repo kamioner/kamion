@@ -4403,3 +4403,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_route_jolt.py`.
 - Wdrożono diagnostykę brakującej kolumny oraz walidację zapisu ID w wyświetlanych komórkach. W obu przypadkach raport zachowuje obliczenia i pozostałe pola kół.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_route_jolt.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Bramki offline: telemetria 183/183 i GIS 77/77, audio 395/395 z ostrzeżeniem Welcha, tools/perf 248/248. Porównanie sondy i kopii rejestratora zachowuje ranking, kompresję i obciążenie. Obejrzano PNG przed/po oraz archiwalne High clear/overcast.
+- Następny krok: `git diff --check 76880276a..HEAD` oraz przekazanie `artifacts/codex-b700-s25/WYNIKI.md` z logami, pomiarami i PNG.
