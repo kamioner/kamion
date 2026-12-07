@@ -231,6 +231,69 @@ def indexed_shadow_probe(component_type, encoding, last_index, **metadata):
     return layout, binary + indices
 
 
+@pytest.mark.parametrize("indexed, coincident", [(False, False), (True, False), (True, True)])
+@pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
+def test_zero_area_prototype_invalidates_batch_before_measurement(
+    tmp_path, monkeypatch, capsys, indexed, coincident, check,
+):
+    layout, binary = shadow_probe([("lamp_plate", (4,)), ("lamp_degenerate", (4,))])
+    vertices = [(0, 0, 0)] * 3 if coincident else [(0, 0, 0), (1, 2, 3), (2, 4, 6)]
+    positions = b"".join(struct.pack("<3f", *vertex) for vertex in vertices)
+    layout["bufferViews"].append({"byteOffset": len(binary), "byteLength": len(positions)})
+    layout["accessors"].append({**layout["accessors"][0], "bufferView": 1, "count": 3})
+    primitive = layout["meshes"][1]["primitives"][0]
+    primitive["attributes"]["POSITION"] = 1
+    binary += positions
+    if indexed:
+        layout["bufferViews"].append({"byteOffset": len(binary), "byteLength": 6})
+        layout["accessors"].append({"bufferView": 2, "componentType": 5123, "type": "SCALAR", "count": 3})
+        primitive["indices"] = 2
+        binary += struct.pack("<3H", 0, 1, 2)
+
+    report = tmp_path / "audit.json"
+    report.write_text('{"measurement_status": "measured"}', encoding="utf-8")
+    monkeypatch.setattr(thin_shadow_audit, "load_glb", lambda path: (layout, binary))
+    monkeypatch.setattr(thin_shadow_audit, "measure", lambda *_: pytest.fail("unexpected rasterization"))
+    args = ["audit", "--glb", "probe.glb", "--out", str(report)]
+    monkeypatch.setattr(sys, "argv", args + (["--check"] if check else []))
+
+    with pytest.raises(SystemExit) as exc:
+        thin_shadow_audit.main()
+
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert 'GLB "probe.glb", prototype \'lamp_degenerate\'' in output.err
+    assert "no triangles with positive 3D area" in output.err
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "no_measurement"
+    assert data["empty_reason"] == "invalid_geometry"
+    assert data["prototypes"] == []
+
+
+def test_positive_area_triangle_allows_measurement_with_degenerate_primitive(tmp_path, monkeypatch):
+    # One small horizontal triangle and one collapsed triangle in a second primitive.
+    layout, _ = shadow_probe([("lamp_probe", (4, 4))])
+    binary = struct.pack("<9f", 0, 0, 0, 0.025, 0, 0, 0, 0, 0.025)
+    layout["bufferViews"] = [{"byteLength": len(binary)}]
+    layout["accessors"][0]["count"] = 3
+    layout["accessors"].append({"componentType": 5126, "type": "VEC3", "count": 3})
+    layout["meshes"][0]["primitives"][1]["attributes"]["POSITION"] = 1
+    report = tmp_path / "audit.json"
+    monkeypatch.setattr(thin_shadow_audit, "load_glb", lambda path: (layout, binary))
+    monkeypatch.setattr(sys, "argv", ["audit", "--out", str(report), "--check"])
+
+    assert thin_shadow_audit.main() == 0
+
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "measured"
+    row, = data["prototypes"]
+    assert row["tris"] == 2
+    assert row["resolved"] == 0.0
+    triangles = thin_shadow_audit.triangle_positions(layout, binary, layout["meshes"][0]["primitives"])
+    assert [int(thin_shadow_audit.silhouette(triangles, az).sum()) for az in thin_shadow_audit.AZIMUTHS] == [3] * 4
+
+
 @pytest.mark.parametrize("component_type, encoding", [(5121, "B"), (5123, "H"), (5125, "I")])
 def test_triangle_indices_match_nonindexed_geometry(component_type, encoding):
     layout, binary = indexed_shadow_probe(component_type, encoding, 3)

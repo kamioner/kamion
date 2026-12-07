@@ -255,11 +255,16 @@ def main():
                 ap.error(f'GLB "{a.glb}", prototype {name!r}, primitive {index}: '
                          f'unsupported mode {mode!r}; expected 4 (TRIANGLES)')
 
-    # Decode the entire selection before rasterizing or printing any measurements.
+    # Validate decoded geometry for the entire selection before measuring any prototype.
     geometry = []
     for name, primitives in selected:
         try:
-            geometry.append((name, triangle_positions(js, bin0, primitives)))
+            tris = triangle_positions(js, bin0, primitives)
+            first, second, third = tris.astype(np.float64, copy=False).transpose(1, 0, 2)
+            # A nonzero cross product means positive 3D area, even below one raster cell.
+            if not np.any(np.abs(np.cross(second - first, third - first)) > 0):
+                raise ValueError("no triangles with positive 3D area")
+            geometry.append((name, tris))
         except ValueError as exc:
             report.update(measurement_status="no_measurement", glb=a.glb, only=a.only,
                           empty_reason="invalid_geometry")

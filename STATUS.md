@@ -4472,3 +4472,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b709-s25 — odtworzenie B-709
 Raport r151, HANDOVER i kod potwierdzają otwartą lukę. Na sondach r151 kody przed zmianą: płyta 1, odcinek 0, mały trójkąt 0, katalog signal_mast 0.
 Następny krok: wdrożyć sprawdzenie pola 3D i uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/rendering/test_thin_shadow_audit.py`.
+
+### codex-b709-s25 — walidacja pola 3D
+Sprawdzenie iloczynu wektorowego przed pomiarem całej partii. Przed poprawką 6 nowych prób odrzucenia zawodziło. Po poprawce testy audytu i cztery zestawy budżetowe GIS: 151 PASS.
+Następny krok: uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-b709-s25/porownanie.py` i obejrzeć planszę PNG.
