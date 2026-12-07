@@ -3978,3 +3978,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b619-s25 · B-619
 - Krok 1. Sprawdzono HANDOVER, raport rundy 113, raporty poprzednich poprawek i historię pliku. B-619 odtworzono na bazie 2a87254d0. Pusty pitch: ranking 0/4, pusta kompresja: koła 0/1, oba z tracebackiem. NaN w obu polach daje kod 0.
 - Następny krok po wdrożeniu formatowania kontekstu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_route_jolt.py`
+
+- Krok 2. Formatowanie sprawdza tylko wyświetlane pola liczbowe i zgłasza plik, linię fizyczną oraz pole. Testy CLI obejmują 7 pól × 5 wadliwych wartości × oba tryby; pakiet route_jolt: 137 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_route_jolt.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
