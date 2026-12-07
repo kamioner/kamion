@@ -4327,3 +4327,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b681-s25/WYNIKI.md` po uzupełnieniu wyników i zweryfikowaniu centralnej kopii.
 - Krok 5. WYNIKI.md z obrazami, propozycją wiersza odbioru i wskazówkami dla lidera skopiowano do artefaktów centralnych. Zgodność SHA-256 potwierdzono dla 136 plików. Świeże kadry i player #12 pozostają UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12: `git diff ea81cc8d4..codex-b681-s25`, potem planowa kontrola TyreScrubTests według WYNIKI.md.
+
+## codex-b684-s25 · B-684
+
+- Krok 1. Raport rundy 141, HANDOVER, ADR 0103, historia i test `dimensions` potwierdzają otwarte B-684. Obecna sygnatura łączy rozmiar i skrót RGB, przez co różne wymiary wykluczają duplikat i dają PASS.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b684-s25/proba.py przed` po przygotowaniu sondy na wejściach rundy 141.
