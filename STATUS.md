@@ -3985,3 +3985,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone 290 testów, w tym cztery wymagane pliki GIS i testy trzech badanych narzędzi. Obejrzano planszę sond oraz cztery archiwalne kadry High clear i overcast. Bieżące kadry #12 mają status UNVERIFIED.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r114-s25/WYNIKI.md` po zapisaniu raportu, następnie publikacja i kontrola SHA-256 kopii.
+
+- Krok 4. Opublikowano WYNIKI.md z B-621–B-623, kryteriami odbioru i planszami. Zweryfikowano SHA-256 92 plików i 19 linków lokalnych raportu. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r114-s25/WYNIKI.md', następnie zlecić trzy osobne pliki i powtórzyć próby według raportu.
