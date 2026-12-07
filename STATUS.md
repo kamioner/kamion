@@ -4110,3 +4110,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie perf z katalogu `tools/perf` i audio przez `test-audio.ps1`.
 - Krok 3. GIS 77/77, perf 179/179, audio 354/354 (ostrzeżenie Welcha). Obejrzano syntetyczne PNG przed/po i archiwum High clear/overcast z oboma oknami. Raport i dowody skopiowano do centralnych artefaktów, SHA-256 zgodne dla 54/54 plików. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12: `git diff 0abb6ac4b..codex-b642-s25`, integracja oraz kontrola High według `artifacts/codex-b642-s25/WYNIKI.md`.
+
+## codex-b645-s25 · B-645
+
+- Krok 1. Raporty, HANDOVER i historia kodu potwierdzają otwarte B-645. Sonda przed zmianą odtworzyła 0 czystych, 13 zakłóconych i 1/1 zakłóconych sekund dla CPU 0% i GPU N/A.
+- Następny krok: rozpoznawać wyłącznie P3+ w atrybucji GPU, następnie `pwsh -NoProfile -File artifacts/codex-b645-s25/proba.ps1 po`.
