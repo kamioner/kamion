@@ -4369,3 +4369,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły projektu, anti-slop, HANDOVER i raport rundy 144. Zapisano centralny indeks raportów do porównania kandydatów.
 - Następny krok: `rg -n 'percentile|isfinite|DictReader|round\(' scripts tools/telemetry tools/rendering tools/audio tools/pcperf`.
+
+- Krok 2. Po porównaniu historii narzędzi i poprzednich raportów wybrano trzy hipotezy do reprodukcji. Łącznie 158 testów, w tym cztery wymagane pliki GIS i regresje badanych narzędzi, zaliczone przez wgpy.cmd.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r145-s25/proba.py artifacts/codex-backlog-r145-s25/dowody C:/Users/matma/Documents/Claude/kamion/artifacts`.
