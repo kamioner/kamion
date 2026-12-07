@@ -3999,3 +3999,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Cztery bramki budżetowe GIS: 77 zaliczonych, kod 0. Łącznie z pakietem D3D: 165 zaliczeń.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b622-s25/plansza.py`, następnie obejrzenie PNG i publikacja WYNIKI.md.
+
+- Krok 4. PASS offline. Obejrzano planszę 8 prób przed/po i archiwalne kadry High clear/overcast przed deltą 2 i po niej. Raport i dowody skopiowano do centralnych artefaktów, zweryfikowano 131 plików i manifest SHA-256. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b622-s25/WYNIKI.md'`, następnie test pary A/B z przypiętego playera i jej roboczej kopii według raportu.
