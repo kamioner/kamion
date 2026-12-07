@@ -18,7 +18,8 @@ Each camera needs all three readable PNGs with matching pixel dimensions and ful
 Missing, unreadable, transparent or mismatched frames are reported to stderr and the affected camera is skipped.
 The command exits with status 1 if any camera fails validation or no cameras are discovered.
 --require-wire also returns status 1 if any checked camera has no measurable wire sample.
-Complete triples are reported even when their sample is empty.
+In that mode, identical decoded RGB in on and solid invalidates the camera before measurement.
+Valid triples are reported even when their sample is empty.
 Usage: uv run --project tools/worldgen --with scipy python scripts/wire_gaps.py [--require-wire] <dir_on> <dir_off> <dir_solid> [cam ...]
 """
 import argparse
@@ -28,7 +29,7 @@ from contextlib import ExitStack
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageChops
 from scipy import ndimage as ndi
 
 LUMA_SCALE = 10_000
@@ -43,13 +44,17 @@ class FrameReadError(ValueError):
     """A camera frame could not be decoded as an opaque image."""
 
 
+class DuplicateWireFrames(ValueError):
+    """The on and solid frames have identical decoded RGB pixels."""
+
+
 def luminance_units(image):
     # Store Rec.709 luma in 1/10000-level units so threshold comparisons are exact.
-    rgb = np.asarray(image.convert("RGB"), dtype=np.int32)
+    rgb = np.asarray(image, dtype=np.int32)
     return 2126 * rgb[..., 0] + 7152 * rgb[..., 1] + 722 * rgb[..., 2]
 
 
-def measure(on, off, solid):
+def measure(on, off, solid, *, require_wire=False):
     with ExitStack() as stack:
         frames = {}
         for role, path in {"on": on, "off": off, "solid": solid}.items():
@@ -63,14 +68,17 @@ def measure(on, off, solid):
                     # Check the pixels that use a palette entry or transparent color.
                     frame = frame.convert("RGBA")
                     alpha = frame.getchannel("A")
+                rgb = frame.convert("RGB")
             except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
                 raise FrameReadError(f"cannot read {role} PNG: {path}: {error}") from error
             if alpha is not None and alpha.getextrema()[0] < 255:
                 raise FrameReadError(f"non-opaque {role} PNG: {path} (expected a fully opaque frame)")
-            frames[role] = frame
+            frames[role] = rgb
         if not (frames["on"].size == frames["off"].size == frames["solid"].size):
             sizes = ", ".join(f"{role}={frame.width}x{frame.height}" for role, frame in frames.items())
             raise FrameSizeMismatch(f"frame dimensions differ: {sizes}")
+        if require_wire and ImageChops.difference(frames["on"], frames["solid"]).getbbox() is None:
+            raise DuplicateWireFrames(f"identical decoded RGB in on PNG: {on} and solid PNG: {solid}")
         lo, lf, ls = map(luminance_units, frames.values())
     solid_darkening = lf - ls
     darkening = lf - lo
@@ -132,7 +140,10 @@ def _gaps(E, D, dark):
 
 def main():
     parser = argparse.ArgumentParser(description="Measure wire continuity in on/off/solid renders.")
-    parser.add_argument("--require-wire", action="store_true", help="fail if any checked camera has no measurable wire sample")
+    parser.add_argument(
+        "--require-wire", action="store_true",
+        help="require a measurable wire sample and distinct on/solid RGB pixels for each camera",
+    )
     parser.add_argument("dir_on", type=Path)
     parser.add_argument("dir_off", type=Path)
     parser.add_argument("dir_solid", type=Path)
@@ -157,8 +168,8 @@ def main():
             status = 1
             continue
         try:
-            result = measure(*frames.values())
-        except (FrameReadError, FrameSizeMismatch) as error:
+            result = measure(*frames.values(), require_wire=args.require_wire)
+        except (FrameReadError, FrameSizeMismatch, DuplicateWireFrames) as error:
             print(f"{cam}: {error}", file=sys.stderr)
             status = 1
             continue

@@ -194,12 +194,14 @@ def camera_folders(tmp_path):
     solid[24, 8:88] = 40
     on = solid.copy()
     on[24, 38:48] = 180
+    full_line = off.copy()
+    full_line[24, 8:88] = 80
     folders = {}
     for role, frame in (("on", on), ("off", off), ("solid", solid)):
         folder = tmp_path / role
         folder.mkdir()
         Image.fromarray(frame).save(folder / "a-gap.png")
-        Image.fromarray(solid if role == "on" else frame).save(folder / "b-good.png")
+        Image.fromarray(full_line if role == "on" else frame).save(folder / "b-good.png")
         folders[role] = folder
     return folders
 
@@ -386,12 +388,10 @@ def test_cli_reports_empty_automatic_selection(tmp_path):
     assert "No camera PNGs found" in result.stderr
 
 
-@pytest.mark.parametrize("empty_sample", ["equal", "solid-off", "short"])
+@pytest.mark.parametrize("empty_sample", ["solid-off", "short"])
 def test_cli_reports_no_wire_sample_and_keeps_other_results(camera_folders, empty_sample):
     with Image.open(camera_folders["off"] / "a-gap.png") as frame:
         off = frame.copy()
-    if empty_sample == "equal":
-        off.save(camera_folders["on"] / "a-gap.png")
     if empty_sample == "short":
         off.paste(40, (8, 24, 19, 25))  # 11 connected pixels
     off.save(camera_folders["solid"] / "a-gap.png")
@@ -427,6 +427,84 @@ def test_cli_reports_no_wire_sample_and_keeps_other_results(camera_folders, empt
     assert measured["wire_px"] == measured["bright_bg_wire_px"] == 80
     assert measured["coverage_pct"] == 100.0
     assert measured["gaps_gt2px"] == measured["gaps_bright_bg"] == 0
+
+
+@pytest.mark.parametrize("encoding", ["copy", "recompressed", "rgba"])
+def test_require_wire_rejects_duplicate_rgb_and_keeps_other_camera(camera_folders, encoding):
+    folders = camera_folders.values()
+    on = camera_folders["on"] / "a-gap.png"
+    solid = camera_folders["solid"] / "a-gap.png"
+    good = run_cli(folders, "--require-wire")
+    assert good.returncode == 0
+    gap_line, full_line = good.stdout.splitlines()
+    for line, expected in ((gap_line, (80, 87.5, 1)), (full_line, (80, 100.0, 0))):
+        metrics = json.loads(line.split(maxsplit=1)[1])
+        assert (metrics["wire_px"], metrics["coverage_pct"], metrics["gaps_bright_bg"]) == expected
+
+    if encoding == "copy":
+        solid.write_bytes(on.read_bytes())
+    else:
+        with Image.open(on) as frame:
+            reencoded = frame.convert("RGBA") if encoding == "rgba" else frame
+            reencoded.save(solid, compress_level=0)
+        assert solid.read_bytes() != on.read_bytes()
+
+    result = run_cli(folders, "--require-wire")
+    assert result.returncode == 1
+    assert result.stdout.splitlines() == [full_line]
+    assert result.stderr.splitlines() == [
+        f"a-gap: identical decoded RGB in on PNG: {on} and solid PNG: {solid}"
+    ]
+
+    diagnostic = run_cli(folders, "a-gap")
+    assert diagnostic.returncode == 0
+    metrics = json.loads(diagnostic.stdout.split(maxsplit=1)[1])
+    assert (metrics["wire_px"], metrics["coverage_pct"], metrics["gaps_bright_bg"]) == (70, 100.0, 0)
+
+
+def test_require_wire_measures_invisible_wire(camera_folders):
+    folders = camera_folders.values()
+    on = camera_folders["on"] / "a-gap.png"
+    off = camera_folders["off"] / "a-gap.png"
+    on.write_bytes(off.read_bytes())
+
+    result = run_cli(folders, "--require-wire", "a-gap")
+    assert result.returncode == 0
+    assert result.stderr == ""
+    metrics = json.loads(result.stdout.split(maxsplit=1)[1])
+    assert (metrics["wire_px"], metrics["coverage_pct"], metrics["gaps_bright_bg"]) == (80, 0.0, 1)
+
+
+def test_require_wire_compares_rgb_even_when_full_frame_luma_matches(camera_folders):
+    solid = camera_folders["solid"] / "b-good.png"
+    with Image.open(solid) as frame:
+        on = frame.convert("RGB")
+    on.putpixel((0, 0), (197, 170, 229))  # Same Rec.709 luma as (180, 180, 180).
+    on.save(camera_folders["on"] / "b-good.png")
+
+    result = run_cli(camera_folders.values(), "--require-wire", "b-good")
+    assert result.returncode == 0
+    assert result.stderr == ""
+    metrics = json.loads(result.stdout.split(maxsplit=1)[1])
+    assert (metrics["wire_px"], metrics["coverage_pct"], metrics["gaps_bright_bg"]) == (80, 100.0, 0)
+
+
+def test_require_wire_rejects_three_identical_frames(camera_folders):
+    off = camera_folders["off"] / "a-gap.png"
+    on = camera_folders["on"] / "a-gap.png"
+    solid = camera_folders["solid"] / "a-gap.png"
+    for path in (on, solid):
+        path.write_bytes(off.read_bytes())
+
+    result = run_cli(camera_folders.values(), "--require-wire", "a-gap")
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert result.stderr.splitlines() == [
+        f"a-gap: identical decoded RGB in on PNG: {on} and solid PNG: {solid}"
+    ]
+    diagnostic = run_cli(camera_folders.values(), "a-gap")
+    assert diagnostic.returncode == 0
+    assert json.loads(diagnostic.stdout.split(maxsplit=1)[1])["sample_status"] == "no_wire_sample"
 
 
 def test_require_wire_accepts_measurable_dark_wire(camera_folders):

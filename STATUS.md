@@ -4443,3 +4443,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b703-s25 — B-703, przekazanie
 - Zaliczone offline. `artifacts/codex-b703-s25/WYNIKI.md` zawiera pomiary, obejrzane PNG, instrukcję odbioru #12 i propozycje wpisów. Kopię dowodów zweryfikowano w centralnym katalogu. Audio: 400 zaliczonych, jedno ostrzeżenie Welch. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 77f4335e6 codex-b703-s25 -- scripts/road-sky-metrics.py tests/gis/test_static_audit_cli.py`, następnie odbiór według WYNIKI.md.
+
+### codex-b704-s25 — B-704, reprodukcja
+- HANDOVER, raporty i historia skryptu potwierdzają otwarte B-704. W bazie d8fbb85ee obie kopie dają kod 0, próbkę 70 px, pokrycie 100% i 0 przerw; kontrola daje 80 px, 87,5% i 1 przerwę.
+- Następny krok po wdrożeniu porównania RGB: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py`.
+
+### codex-b704-s25 — B-704, poprawka i regresje
+- W trybie --require-wire identyczne RGB ról on i solid przerywa pomiar danej kamery. Testy obejmują zmianę kompresji i trybu PNG, zachowanie zdrowej kamery, odrębną pełną linię, on=off i zachowanie kontroli B-606/B-691.
+- Audyt i cztery zestawy budżetowe GIS: 151 zaliczonych. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b704-s25/proba.py scripts/wire_gaps.py`.
+
+### codex-b704-s25 — B-704, odbiór i raport
+- Obie kopie on jako solid dają kod 1 i pusty stdout. Kontrola zachowuje 80 px, 87,5% i 1 przerwę. W partii mieszanej pozostaje pomiar pełnej linii. Obejrzano plansze przed/po i archiwalne High clear/overcast.
+- Audio: 400 zaliczonych, 1 ostrzeżenie Welch. Perf: 248 zaliczonych. Raport i dowody skopiowane do centralnego artifacts/codex-b704-s25. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show 8744cef29`, następnie odbiór trójek High clear/overcast według WYNIKI.md.
