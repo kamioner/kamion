@@ -1,4 +1,5 @@
 import json
+import math
 import struct
 import sys
 
@@ -239,3 +240,37 @@ def test_triangle_list_measures_with_out_of_scope_topologies(tmp_path, monkeypat
     assert row["name"] == "shadow_probe"
     assert row["tris"] == 2
     assert row["resolved"] == 0.996
+
+
+@pytest.mark.parametrize(
+    "name, resolved, width, reported_resolved, expected_code",
+    [
+        ("shadow_probe", 0.70, 0.20, 0.70, 0),
+        ("shadow_probe", math.nextafter(0.70, 0), 0.20, 0.70, 1),
+        ("lamp_probe", 0.90, 0.20, 0.90, 1),
+        ("lamp_probe", math.nextafter(0.90, 0), 0.20, 0.90, 0),
+        ("lamp_probe", 0.90, math.nextafter(0.20, 0), 0.90, 0),
+        ("lamp_old_concrete_9m", 0.90, 0.20, 0.90, 0),
+    ],
+    ids=["at-70", "below-70", "at-90-and-20", "below-90", "below-20", "family-exception"],
+)
+def test_check_uses_unrounded_measurements(
+    tmp_path, monkeypatch, capsys, name, resolved, width, reported_resolved, expected_code,
+):
+    report = tmp_path / "audit.json"
+    probe = shadow_probe([(name, (4,))])
+    monkeypatch.setattr(thin_shadow_audit, "load_glb", lambda path: probe)
+    monkeypatch.setattr(thin_shadow_audit, "measure", lambda *_: {
+        "width": width, "survive_bias": 0.5, "resolved": resolved,
+    })
+    monkeypatch.setattr(sys, "argv", ["audit", "--out", str(report), "--check"])
+
+    assert thin_shadow_audit.main() == expected_code
+
+    row, = json.loads(report.read_text(encoding="utf-8"))["prototypes"]
+    assert row["resolved"] == reported_resolved
+    assert row["shadow_width_m"] == 0.20
+    expected_names = [name] if expected_code else []
+    assert capsys.readouterr().out.splitlines()[-1].endswith(
+        f"{expected_code} disagreements {expected_names}"
+    )

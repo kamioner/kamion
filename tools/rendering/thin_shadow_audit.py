@@ -208,13 +208,22 @@ def main():
                 ap.error(f'GLB "{a.glb}", prototype {name!r}, primitive {index}: '
                          f'unsupported mode {mode!r}; expected 4 (TRIANGLES)')
 
+    missing_thin = []
+    unexpected_thin = []
     for name, primitives in selected:
         tris = triangle_positions(js, bin0, primitives)
         size = (tris.reshape(-1, 3).max(0) - tris.reshape(-1, 3).min(0)).tolist()
         m = measure(tris, a.texel, a.normal_bias)
+        thin = bool(is_thin(name, size))
+        if a.check:
+            # Unresolvable shadows must be thin. Clearly resolvable, wide shadows must cast.
+            if m["resolved"] < 0.70 and not thin:
+                missing_thin.append(name)
+            if m["resolved"] >= 0.90 and m["width"] >= 0.20 and thin and name not in FAMILY_EXCEPTIONS:
+                unexpected_thin.append(name)
         rows.append({"name": name, "tris": int(len(tris)), "bbox_m": [round(s, 3) for s in size], "rod_width_m": round(rod_width(size), 3),
                      "shadow_width_m": round(m["width"], 3), "survive_bias": round(m["survive_bias"], 3),
-                     "resolved": round(m["resolved"], 3), "thin": bool(is_thin(name, size))})
+                     "resolved": round(m["resolved"], 3), "thin": thin})
         r = rows[-1]
         print(f"{r['name']:28s} tris {r['tris']:5d} bbox {r['bbox_m'][0]:6.2f} {r['bbox_m'][1]:6.2f} {r['bbox_m'][2]:6.2f} rod {r['rod_width_m']:5.2f} "
               f"w {r['shadow_width_m']:5.3f} bias {r['survive_bias']:4.2f} res {r['resolved']:4.2f} {'THIN' if r['thin'] else ''}", flush=True)
@@ -232,10 +241,7 @@ def main():
                       if excluded else "no matching LOD0 prototypes")
             prefix = repr(a.only) if a.only else "<none>"
             ap.error(f'no prototypes measured in GLB "{a.glb}" (prefix {prefix}): {reason}')
-        # A: unresolvable (< 70 % of the shadow is >= 2 texels wide) must be thin; B: clearly resolvable and wide must cast.
-        bad = [r["name"] for r in rows if r["resolved"] < 0.70 and not r["thin"]]
-        bad += [r["name"] for r in rows if r["resolved"] >= 0.90 and r["shadow_width_m"] >= 0.20 and r["thin"]
-                and r["name"] not in FAMILY_EXCEPTIONS]
+        bad = missing_thin + unexpected_thin
         n_thin = sum(r["thin"] for r in rows)
         print(f"CHECK: {len(rows)} prototypes, {n_thin} thin, {len(bad)} disagreements {bad}")
         return 1 if bad else 0
