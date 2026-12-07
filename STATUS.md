@@ -4073,3 +4073,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Przeszło 140 testów audytu i GIS (77 bramek GIS), 154 perf i 354 audio (jedno ostrzeżenie Welcha). Sonda przed/po potwierdziła poprawę wyłącznie dla tła 154 na progu 3. Obejrzano planszę syntetyczną i archiwum High w obu pogodach.
 - Następny krok: `Get-Content artifacts/codex-b637-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować artefakty i zweryfikować kopie przez `Get-FileHash`.
+
+- Krok 5. Zapisano WYNIKI.md z propozycjami statusów, poleceniami kontroli #12 i planszami. Zweryfikowano SHA-256 wszystkich 28 kopii centralnych. Kafle do odświeżenia · 0.
+- Następny krok lidera po publikacji #12: `git diff 11e0b5ce6..codex-b637-s25`, następnie integracja i kontrola High clear/overcast według `artifacts/codex-b637-s25/WYNIKI.md`.
