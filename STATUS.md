@@ -4351,3 +4351,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_hedge_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 4. Po zmianie wszystkie trzy JSON-y sondy są identyczne: 77 928 px, p50 18,4%, sigma 0,00%, R−B −2,0%. Testy: 16 CLI i 77 GIS, 215 perf oraz 395 audio. Audio zgłosiło ostrzeżenie istniejącego testu Welcha.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b686-s25/plansze.py`, obejrzeć PNG i zapisać raport.
+- Krok 5. Obejrzano plansze przed i po oraz archiwalne ujęcia High clear/overcast. WYNIKI.md z propozycjami wpisów i dowodami skopiowano do artefaktów centralnych. Potwierdzono SHA-256 dla 33 plików. Świeże kadry #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 53451f914..codex-b686-s25`, potem pomiar High clear i overcast według WYNIKI.md.
