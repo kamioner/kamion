@@ -3946,3 +3946,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio/test_gps_process_pack.py')`.
 - Krok 4. PASS offline, 340 testów audio i 77 GIS. Porównano obie plansze z pomiarów i 4 archiwalne kadry High. Dodatkowe 3 próby na kopii z .meta i demem potwierdziły odmowę i naprawę. Opublikowano i zweryfikowano SHA 201 plików dowodowych. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b612-s25/WYNIKI.md' i kontrola SHA, importu, odsłuchu oraz kadrów według raportu.
+
+## codex-b614-s25
+
+- Krok 1. Kod, historia, HANDOVER i centralne raporty potwierdzają otwarte B-614. Sonda przed zmianą odtworzyła fałszywy kod 0 dla `--tol=inf` i `--ceiling=inf`. Wszystkie 10 wadliwych ustawień utworzyło raport i nadpisało go w powtórce z istniejącym plikiem.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b614-s25/proba.py','po')`.
+
+- Krok 2. CLI odrzuca nieskończone progi i ujemną tolerancję przed odczytem WAV. Dodano regresje dla komunikatów, zachowania raportu i tolerancji zero. Kontrakt zapisano w ADR 0313.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests')` oraz sonda po zmianie i cztery testy GIS.
+
+- Krok 3. Pakiet audio: 343 zaliczone, jedno ostrzeżenie Welch w teście voice_qa. Cztery bramki budżetowe GIS: 77 zaliczonych. Pierwsze wywołanie sondy po zmianie przekazało katalog zamiast ścieżki do skryptu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b614-s25/proba.py','po')`, następnie `pwsh -NoProfile -File artifacts/codex-b614-s25/plansza.ps1`.
+
+- Krok 4. PASS offline. Sonda potwierdziła 10 odmów bez katalogu wyjścia, 10 zachowanych SHA raportów i 5 zgodnych poprawnych pomiarów. Obejrzano PNG przed/po i archiwum High clear/overcast. Skopiowano i zweryfikowano 164 pliki oraz manifest SHA-256. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 9dbec1c09..codex-b614-s25`, potem `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b614-s25/WYNIKI.md'` i pomiar Win64 według ADR 0313.

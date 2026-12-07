@@ -22,7 +22,9 @@ był z rozpędzania do 80 km/h; D92 wymaga pomiaru z playera dla jazdy 50 km/h +
    stara + (−18 − zmierzone), liczona przez `tools/audio/lufs_calibrate.py` (BS.1770-4 z `pc_capture.measure` +
    niezależnie ffmpeg `ebur128`). W granicach tolerancji LUFS skrypt zachowuje bieżący gain i sprawdza
    zmierzony TP. Przy proponowanej regulacji sprawdza przewidywany TP i zakres gainu. Przekroczenie sufitu
-   −1 dBTP lub zakresu proponowanego gainu daje kod 2. Argument playera `-audio_cab_gain_db X`
+   −1 dBTP lub zakresu proponowanego gainu daje kod 2. CLI przed odczytem WAV wymaga skończonych wartości
+   `--target`, `--ceiling` i `--tol`. Tolerancja musi być nieujemna. Przy wadliwym progu CLI zwraca kod 2,
+   wskazuje opcję i przyczynę w stderr i nie zapisuje raportu. Argument playera `-audio_cab_gain_db X`
    (−12…12) nadpisuje oba (A/B; 0 = miks sprzed D92).
 3. **Limiter szyny** (`Game.Core.BusLimiter`): look-ahead 64 ramki (1,3 ms), próg −1,5 dBFS sample peak (0,5 dB zapasu na
    inter-sample), minimum w oknie + release 80 ms + uśrednienie prostokątne tej samej długości → gain na próbce nigdy nad
