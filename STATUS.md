@@ -4480,3 +4480,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b708-s25 — B-708, odbiór i przekazanie
 - Obejrzano PNG High clear/overcast przed i po. W obu pogodach poprawne próbki zachowały 161 i 14 651 px. Pięć wadliwych konfiguracji daje INVALID_MASK_GEOMETRY i 0 par. GIS 225, perf 259, audio 400 zaliczonych (1 ostrzeżenie Welch).
 - WYNIKI.md i dowody skopiowano do centralnego artifacts/codex-b708-s25 i porównano SHA. Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git show 2697b18b0`, potem opcjonalna kontrola High według raportu.
+
+### codex-b711-s25 — B-711, reprodukcja
+- Zasady, ADR 0060, HANDOVER i raporty sprawdzone. Na tej gałęzi kontrola obejmuje ID i duplikaty, ale nie porównuje wymiarów per ID. Wszystkie 8 prób archiwalnych High clear i overcast dało kod 0, w tym 6 par z mniejszym kadrem.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py`.
