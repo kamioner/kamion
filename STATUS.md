@@ -4101,3 +4101,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 354/354 (jedno istniejące ostrzeżenie Welcha). Raport i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 wszystkich 112 kopii.
 - Następny krok lidera po publikacji #12: `git diff 9ffa362e4..codex-b640-s25`, integracja oraz kontrola A16 Low i High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-b643-s25 · B-643
+
+- Krok 1. Runda 122, HANDOVER, ADR 0355 i historia audytu potwierdzają otwarte B-643. Runner próbuje co 1 ms, a WiperDrive deklaruje pauzę 2,40 s. Kod nadal sprawdza jedynie dodatni odstęp między dwiema pełnymi sekwencjami Intermittent.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b643-s25/proba.py przed`.
