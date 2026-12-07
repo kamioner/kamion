@@ -4251,3 +4251,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b668-s25/plansze.py`, potem obejrzeć PNG i opublikować raport.
 - Krok 5. Obejrzano plansze CLI przed/po i archiwalne ujęcia High clear/overcast. Opublikowano WYNIKI.md z dowodami. Odbiór playera #12 i świeże kadry: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git cherry-pick 07c1169cb` lub przejęcie gałęzi, potem odbiór B-226 na High/60 i Low/30 zgodnie z WYNIKI.md.
+
+## codex-b671-s25 · B-671
+
+- Krok 1. Raport rundy 135, HANDOVER i historia process_pack.py potwierdzają otwarte B-671. B-612 sprawdza SHA istniejących rekordów, a publikacja nie sprawdza pełnego zbioru kluczy PACK.
+- Następny krok: uruchomić sondę GPS przez artifacts/codex-backlog-r16-s25/test-audio.ps1 na kopii banku przed poprawką.
