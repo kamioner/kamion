@@ -4053,3 +4053,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Odtworzono dwie luki. Zmienna kadencja obniża raportowaną blokadę 0,080 → 0,040 s. Na progu kontrastu audyt przewodów zmienia pokrycie 100 → 0%. Przeszukano 1019 centralnych raportów, w tym 109 rund 10–118.
 - Następny krok: `Get-Content artifacts/codex-backlog-r119-s25/dowody/pomiary.json,artifacts/codex-backlog-r119-s25/kontrola-sond.txt`, obejrzeć plansze i opublikować raport.
+
+- Krok 4. Opublikowano WYNIKI.md z dwiema pozycjami i kryteriami odbioru. Obejrzano PNG sond i archiwum High clear/overcast. Testy: 235/235, w tym 77/77 GIS. Świeże kadry i ślady #12 UNVERIFIED, 0 kafli.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r119-s25/WYNIKI.md'`; zlecić B-636 i B-637 w osobnych worktree.
