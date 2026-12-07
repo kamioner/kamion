@@ -192,6 +192,56 @@ def test_band_levels_preserves_mono_third_octaves():
     np.testing.assert_array_equal(el_verify.band_levels(samples, FS), expected - expected.mean())
 
 
+@pytest.mark.parametrize(
+    "value,reason",
+    [(0.0, "a varying signal"), (0.25, "a varying signal"), (np.nan, "finite samples"), (np.inf, "finite samples")],
+    ids=["silence", "dc", "nan", "inf"],
+)
+@pytest.mark.parametrize("options", [[], ["--timbre-only"]], ids=["full", "timbre-only"])
+def test_invalid_spectrum_reports_only_affected_row(tmp_path, monkeypatch, capsys, engine_clips, value, reason, options):
+    baseline = el_verify.timbre_steps({"clips": engine_clips}, tmp_path)
+    cell = next(clip for clip in engine_clips
+                if (clip["perspective"], clip["layer"], clip["rpm"]) == ("ext", "on", 1200))
+    bad_clip = tmp_path / "invalid-spectrum.wav"
+    sf.write(bad_clip, np.full(FS, value), FS, subtype="FLOAT")
+    cell["file"] = bad_clip.name
+    manifest = tmp_path / el_verify.MAN.relative_to(el_verify.ROOT)
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text(json.dumps({"clips": engine_clips, "sfx": []}), encoding="utf-8")
+    output = tmp_path / "verify"
+    monkeypatch.setattr(el_verify, "OUT", output)
+    monkeypatch.setattr(sys, "argv", ["el_verify.py", "--root", str(tmp_path), *options])
+    prior_report = json.dumps(baseline)
+    timbre_path = output / "timbre.json"
+    if not options:
+        output.mkdir()
+        timbre_path.write_text(prior_report, encoding="utf-8")
+
+    assert el_verify.main() == 1
+    captured = capsys.readouterr()
+    report = json.loads(captured.out.split(": ", 1)[1])
+    row = report.pop("ext_on")
+    baseline.pop("ext_on")
+    assert report == baseline
+    assert row["status"] == "error"
+    assert row["steps_db"] == []
+    assert row["mean_db"] is None
+    assert row["error"] == f"ext_on/1200 rpm: {bad_clip}: timbre analysis requires {reason}"
+    assert captured.err == f"FAIL: {row['error']}\n"
+    if options:
+        assert not output.exists()
+    else:
+        assert list(output.iterdir()) == [timbre_path]
+        assert timbre_path.read_text(encoding="utf-8") == prior_report
+
+
+@pytest.mark.parametrize("samples,rate", [(np.tile([-1.0, 1.0], 8192), 64), (tone(630) * 1e200, FS)],
+                         ids=["below-bands", "spectral-overflow"])
+def test_band_levels_requires_measurable_band_energy(samples, rate):
+    with pytest.raises(el_verify.TimbreSpectrumError, match="finite, positive energy in the measured bands"):
+        el_verify.band_levels(samples, rate)
+
+
 @pytest.mark.parametrize("right_hz", [630, 2000], ids=["identical", "different"])
 @pytest.mark.parametrize("options", [[], ["--timbre-only"]], ids=["full", "timbre-only"])
 def test_stereo_reports_clip_and_returns_failure(tmp_path, monkeypatch, capsys, engine_clips, right_hz, options):

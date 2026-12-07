@@ -4538,3 +4538,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b719-s25 · reprodukcja offline
 - W historii el_verify.py, HANDOVER.md i raportach nie ma wdrożenia B-719. Na banku bieżącego checkoutu kopia z ciszą dała 4 × `complete`, kod 0 i kroki 5,71 / 5,46 dB wokół 1200 obr./min.
 - Następny krok: zmiana `tools/audio/el_verify.py`, potem `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_el_verify.py','tests/audio/test_el_verify_sample_rate.py')`.
+
+### codex-b719-s25 · walidacja widma
+- Dodano walidację próbek i energii w pasmach przed logarytmem. Wadliwy wiersz dostaje `error` z komórką i plikiem, a pełny tryb zwraca 1 przed zapisem raportów. Zaliczone 23 testy regresji, w tym B-342/B-344/B-345.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/audio','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')`.
