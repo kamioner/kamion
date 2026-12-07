@@ -3982,3 +3982,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sondy CLI potwierdziły trzy luki. Cofnięty czas i NaN dają fałszywy PASS postoju, kolejność dwóch pól p99 zmienia pokrycie D3D12 z 1 na 0, a ucięcie każdego z trzech kadrów przewodów usuwa oba pomiary z raportu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_gate12_telemetry.py tests/scripts/test_d3d_summary.py tests/scripts/test_wire_gaps.py`.
+
+- Krok 3. Zaliczone 290 testów, w tym cztery wymagane pliki GIS i testy trzech badanych narzędzi. Obejrzano planszę sond oraz cztery archiwalne kadry High clear i overcast. Bieżące kadry #12 mają status UNVERIFIED.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r114-s25/WYNIKI.md` po zapisaniu raportu, następnie publikacja i kontrola SHA-256 kopii.
