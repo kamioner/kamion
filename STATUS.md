@@ -4151,3 +4151,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b650-s25
 - Krok 1. Sprawdzono reguły, rundę 126, archiwum raportów, HANDOVER i historię Gate 3. B-650 pozostaje otwarte. Audyt wciąż zmniejsza mapę do 512 × 512 przed maską alfa i pomiarem.
 - Następny krok: `git diff -- scripts/gate3_evidence.py tests/gate3/test_albedo.py` po usunięciu filtrowania i dodaniu sond regresyjnych.
+- Krok 2. Dopisano cztery sondy CLI. Na kodzie bazowym rozproszone RGB oraz RGBA z alfa 128 dały błędny kod 0. Pozostałe 9 przypadków przeszło.
+- Następny krok: `git diff -- scripts/gate3_evidence.py` po przeniesieniu pomiaru na pełną mapę źródłową.
