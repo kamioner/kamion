@@ -4387,3 +4387,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b695-s25 — B-695, walidacja macierzy A/B
 - Odcisk z wymiarów i zdekodowanego RGB obowiązuje dla jednej kombinacji pogoda/kamera na obu stronach. Diagnostyka wskazuje obie ścieżki. Doprecyzowano ADR 0341.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b695-s25 — B-695, bramki offline
+- Testy pomiaru szyby i wszystkie cztery wymagane pliki GIS: 106 zaliczonych, 0 nieudanych. Obie regresje przechodzą.
+- Następny krok po przygotowaniu sondy archiwalnej: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b695-s25/proba.py`.
