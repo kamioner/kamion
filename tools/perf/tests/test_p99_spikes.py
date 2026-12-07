@@ -159,3 +159,48 @@ def test_batch_keeps_valid_runs_before_and_after_invalid_ones(write_csv, invoke)
     assert [line.split(": frame_ms")[0] for line in output.err.splitlines()] == [
         f"{invalid}:3", f"{neighbor}:3"
     ]
+
+
+@pytest.mark.parametrize(("fields", "display", "errors"), [
+    (",n/a,0", ("n/a", "0.0"), [("cpu_main_ms", "n/a")]),
+    (",7,n/a", ("7.0", "n/a"), [("gpu_ms", "n/a")]),
+    (",7,NaN", ("7.0", "n/a"), [("gpu_ms", "NaN")]),
+    (",Inf,-1", ("n/a", "n/a"), [("cpu_main_ms", "Inf"), ("gpu_ms", "-1")]),
+    (",7", ("7.0", "n/a"), [("gpu_ms", "")]),
+    ("", ("n/a", "n/a"), [("cpu_main_ms", ""), ("gpu_ms", "")]),
+    (",7,0", ("7.0", "0.0"), []),
+])
+def test_hardware_times_are_only_required_for_displayed_spikes(
+    tmp_path, write_csv, invoke, fields, display, errors
+):
+    path = tmp_path / "hardware.csv"
+    path.write_text(
+        "frame,t_s,frame_ms,cpu_main_ms,gpu_ms\n"
+        "1,0,15,n/a,n/a\n"
+        "2,24.9,12\n"
+        f"3,25,50{fields}\n"
+        "4,26,16,,n/a\n"
+        "5,27,45,7,0\n",
+        encoding="utf-8",
+    )
+    after = write_csv([(0, 15), (25, 55)], "after.csv")
+    summary_code, summary = invoke("--summary", path, after)
+    full_code, full = invoke(path, after)
+
+    assert summary_code == 0
+    assert summary.err == ""
+    summaries = summary.out.splitlines()
+    assert summaries[0].startswith(f"{path}: n=3 p50=45.00 p95=49.50 p99=49.90 >40:2")
+    assert summaries[1].startswith(f"{after}: n=1 p50=55.00")
+    assert all(line in full.out.splitlines() for line in summaries)
+    spikes = [line.split() for line in full.out.splitlines() if " prev " in line]
+    assert spikes == [
+        ["25.00", "50.0", "cpu", display[0], "gpu", display[1], "prev", "12.0", "next", "16.0"],
+        ["27.00", "45.0", "cpu", "7.0", "gpu", "0.0", "prev", "16.0", "next", "n/a"],
+        ["25.00", "55.0", "cpu", "7.0", "gpu", "3.0", "prev", "15.0", "next", "n/a"],
+    ]
+    assert full_code == bool(errors)
+    assert full.err.splitlines() == [
+        f"{path}:4: {field} must be a finite non-negative number (got {value!r})"
+        for field, value in errors
+    ]

@@ -4198,3 +4198,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B ../../artifacts/codex-b659-s25/proba.py przed`.
 - Krok 2. Sonda archiwalnego Gate 3 Low B potwierdziła traceback, pusty stdout i kod 1 w obu trybach przy wadach CPU/GPU; kontrola dała 2270 klatek, p99 33,57 ms i 5 klatek >40 ms.
 - Następny krok po zmianie parsera (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B ../../artifacts/codex-b659-s25/proba.py po`.
+- Krok 3. CPU/GPU są walidowane dopiero przy drukowaniu skoków. Sonda po zmianie zaliczyła 16 uruchomień, w tym linię 781, krótki wiersz, GPU 0 i kolejny poprawny ślad.
+- Następny krok (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
