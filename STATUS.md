@@ -4319,3 +4319,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły i raport rundy 140. Baza ea81cc8d4, inwentarz 1088 raportów WYNIKI.md, w tym 131/131 rund 10–140.
 - Następny krok: `rg -n 'weather_pairs|def read_rows|def select_report' scripts/gate3_evidence.py tools/pcperf/sweep/analyze.py`, następnie sondy PNG i D83 na lokalnych kopiach.
+- Krok 2. Próby na kopiach archiwum potwierdziły dwie luki. Gate 3 zalicza niespójną parę 960 × 540 i 480 × 270. Raport skoków zalicza NaN w czasie klatki lub CPU i przerywa partię dla tekstu. Przeszukano raporty, BACKLOG, HANDOVER, ADR-y i historię obu plików.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie testy analizatorów i oględziny PNG.
