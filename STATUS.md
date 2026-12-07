@@ -4216,3 +4216,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Perf: 186 zaliczonych, audio: 367 zaliczonych i jedno ostrzeżenie Welcha. WYNIKI.md, PNG, sonda i logi opublikowane w centralnych artefaktach i zweryfikowane SHA-256. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff a231e7050..codex-b661-s25`, potem próby A/B 0/0 i 0/1 oraz High clear i overcast według WYNIKI.md.
+
+## codex-b664-s25 · B-664
+
+- Krok 1. Przeczytano zasady, raport rundy 132, ADR 0273 i odbiór B-541. Kod, historia, HANDOVER i centralne raporty potwierdzają otwarte B-664. Pełna bramka sprawdza ciągłość i opcjonalnie koniec.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b664-s25/proba.py przed` po przygotowaniu sondy na kopii rundy 132.
