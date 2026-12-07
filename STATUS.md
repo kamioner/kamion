@@ -4032,3 +4032,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sprawdzono centralne raporty, archiwum rund 10–117, backlog, HANDOVER i historię plików. Wybrano trzy hipotezy dotyczące niezależnych narzędzi. Kontekst: ADR 0140, 0145, 0266 i B-226.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r118-s25/proba.py artifacts/codex-backlog-r118-s25`.
+
+- Krok 3. Sondy potwierdziły 3 luki. SBS przyjmuje dwa różne GLB po 72 B, NaN w sprzęgu zmienia szuranie 1,00 na 0,00 przy kodzie 0, a dokładnie 3,000 s daje błędne INCOMPLETE obu liczników Boot.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_sbs_pairs.py tools/pcperf/tests/test_boot_memory.py tools/audio/tests/test_tyre_slip_scan.py`.
