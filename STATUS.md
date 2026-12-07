@@ -4319,3 +4319,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0355 i rundę 140. Raporty, HANDOVER i kod potwierdzają otwarte B-682. Archiwalne ślady kontrolny i z zamianą skopiowano do artefaktów zadania.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/audio/wiper_timing.py artifacts/codex-b682-s25/wejscie/zamiana.csv artifacts/codex-b682-s25/przed/zamiana`.
+- Krok 2. Baza odtworzyła kod 0, 52 wiersze i 4 pliki dla kontroli oraz obu mutacji (zamiana etykiet i sam FastToOff z deklaracją 1200 ms).
+- Następny krok: `git diff -- tools/audio/wiper_timing.py tools/audio/tests/test_wiper_timing.py docs/adr/0355-wycieraczki-i-pisk-hamulca-serwisowego.md` po wprowadzeniu walidacji.
