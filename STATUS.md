@@ -4509,3 +4509,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r155-s25 — zakres i rozpoznanie
 - Baza dc4602232 na własnej gałęzi. Przeczytano reguły, rundę 154 i ADR 0060, 0196, 0266, 0273 oraz 0291. Wytypowano dwie ścieżki do deduplikacji i prób bez Unity.
 - Następny krok: `git log -10 --oneline -- scripts/runoff_ab.py scripts/stream-report.py` i odtworzenie CLI na kopiach wejść.
+
+### codex-backlog-r155-s25 — deduplikacja i reprodukcje
+- Indeks 1136 raportów, w tym 145/145 rund 10–154. B-716: 20 prób na archiwalnych High clear/overcast, zastąpienie jednego kadru obcym daje dwa wiersze z kodem 0. B-717: 8 prób pełnej bramki, cofnięcie czasu lub brak osi przy 119 klatkach zachowuje PASS/0.
+- Obejrzano obie plansze PNG. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tests/scripts/test_runoff_ab.py`.
