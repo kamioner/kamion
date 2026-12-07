@@ -4288,3 +4288,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b675-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować artefakty i zweryfikować kopię.
 - Krok 5. WYNIKI.md z obrazami, diagnostyką, propozycjami wierszy i kontrolą lidera znajduje się w artefaktach worktree oraz w centralnym katalogu. Kopię sprawdzono SHA-256. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show d9ff2daab`, następnie odbiór Win64 High/60 i świeże kadry według WYNIKI.md.
+
+## codex-backlog-r139-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 138 i wpisy HANDOVER o buildzie #12. Zapisano centralny inwentarz raportów.
+- Następny krok: `rg -n 'def |add_argument' tools/pcperf scripts/gate3-segment.py tools/telemetry`, następnie deduplikacja i sondy offline.
