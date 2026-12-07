@@ -4301,3 +4301,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b677-s25/plansze.py` po przygotowaniu plansz. Obejrzeć PNG i zapisać raport.
 - Krok 5. Obejrzano PNG telemetrii i archiwalne kadry High clear oraz overcast. Sprawdzono SHA-256 źródeł i centralnych kopii. Raport WYNIKI.md zawiera dowody oraz proponowane wpisy odbioru. Świeże kadry pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show 56c56e63d`, potem planowy odsłuch i odbiór High według WYNIKI.md.
+
+## codex-b679-s25 · B-679
+
+- Krok 1. Raporty WYNIKI.md, HANDOVER, ADR 0312 i historia parsera potwierdzają otwarte B-679. DictReader toleruje nadmiar oraz ubytek pola w nieużywanej kolumnie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b679-s25/proba.py przed` po przygotowaniu sondy na kopiach keylc80.
+- Krok 2. Próba przed zmianą potwierdza kody 0 dla obu nadmiarów i ubytku zadeklarowanego pola. Wstawienie pola przed kątem zmieniło maksimum z 1,770° na 1,542°. Ubytek wymaganego pola już dawał kod 2 jako błąd wartości.
+- Następny krok: `git diff -- tools/telemetry/plot_input_feel.py tests/scripts/test_plot_input_feel.py docs/adr/0312-sterowanie-pc-limit-boczny-onset-klawisza-lusterko-za-naczepa.md` po wprowadzeniu walidacji.
+- Krok 3. Parser porównuje szerokość rekordu z całym nagłówkiem przed przypisaniem pól. Dodano opis ADR 0312 i sześć regresji, także z polem cytowanym i wielowierszowym oraz pustą linią.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b679-s25/proba.py po`, następnie testy sterowania, GIS, perf i audio.
+- Krok 4. Próba po zmianie potwierdziła 4 × kod 2 i 0 PNG w każdej niepoprawnej partii. Kontrola keylc80 zachowała 1500 próbek, 1,770° i identyczny SHA-256 PNG. Testy: sterowanie 41, budżety GIS 77, perf 200, audio 388 (jedno ostrzeżenie istniejącego testu Welcha).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b679-s25/plansze.py`, obejrzeć PNG i zapisać raport.
+- Krok 5. Obejrzano PNG wykresów i archiwalne kadry High clear/overcast. WYNIKI.md z dowodami i propozycjami wpisów skopiowano do artefaktów centralnych i zweryfikowano SHA-256. Świeże kadry pozostają do odbioru. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show 4e4e5cd69`, następnie planowa kontrola Unity według WYNIKI.md.

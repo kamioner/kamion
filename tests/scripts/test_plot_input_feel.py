@@ -122,6 +122,49 @@ def test_duplicate_required_header_blocks_the_entire_batch(
     assert not out.exists()
 
 
+@pytest.mark.parametrize(("mutation", "declared_extra", "field_delta"), [
+    ("before_angle", False, 1),
+    ("trailing", False, 1),
+    ("missing", False, -1),
+    ("before_angle", True, 1),
+    ("trailing", True, 1),
+    ("missing", True, -1),
+])
+def test_record_width_must_match_full_header(
+    tmp_path, monkeypatch, capsys, mutation, declared_extra, field_delta
+):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    for directory in (before, after):
+        write_trace(directory, "complete", times=(0, 1))
+        write_trace(directory, "wrong_width", times=(0, 1))
+
+    path = after / "wrong_width.csv"
+    with path.open(newline="") as stream:
+        header, first, second = csv.reader(stream)
+    if declared_extra:
+        header.append("notes")
+        first.append("quoted, first line\nsecond line")
+        second.append("unused")
+    if mutation == "before_angle":
+        second.insert(header.index("articulation_deg"), "0")
+    elif mutation == "trailing":
+        second.append("0")
+    else:
+        second.pop()
+    with path.open("w", newline="") as stream:
+        csv.writer(stream).writerows([header, first, [], second])
+
+    with pytest.raises(SystemExit) as result:
+        run_plot(monkeypatch, [before, after], "complete,wrong_width", out)
+
+    assert result.value.code == 2
+    expected = len(header)
+    line = 5 if declared_extra else 4
+    assert (f"wrong_width (po): {path}: CSV line {line}: "
+            f"expected {expected} fields, got {expected + field_delta}") in capsys.readouterr().err
+    assert not out.exists()
+
+
 @pytest.mark.parametrize(("before_times", "after_times", "side", "ranges"), [
     ((0, 1, 2), (0, 1), "po", "przed [0.0, 2.0] s, po [0.0, 1.0] s"),
     ((1, 2), (0, 1, 2), "przed", "przed [1.0, 2.0] s, po [0.0, 2.0] s"),

@@ -11,7 +11,7 @@ One PNG per case: command, cab wheel, road-wheel angle, lateral offset (and targ
 (tractor / trailer), articulation; before = grey, after = blue. One measure per panel, no dual axes.
 With one directory, plot a single blue series without an A/B legend. Every requested case must have a CSV
 in each supplied directory. All required columns must appear exactly once in the CSV header and contain
-finite values, including the lateral target.
+finite values, including the lateral target. Each nonblank record must have as many fields as the header.
 Timestamps must be strictly increasing in CSV order.
 A/B traces must start and end at the same recorded times. Invalid inputs are reported by
 case and side before any PNG is written (exit 2).
@@ -55,15 +55,23 @@ def load(p: Path, max_gap_seconds: Decimal | None = None) -> dict[str, np.ndarra
     lines = []
     recorded_times = []
     with p.open(newline="") as f:
-        reader = csv.DictReader(f)
-        fields = reader.fieldnames or []
+        reader = csv.reader(f)
+        fields = next(reader, [])
         duplicates = [key for key in REQUIRED_COLUMNS if fields.count(key) > 1]
         if duplicates:
             raise ValueError(f"CSV header at line 1 has duplicate required columns: {', '.join(duplicates)}")
         missing = [key for key in REQUIRED_COLUMNS if key not in fields]
         if missing:
             raise ValueError(f"CSV header at line 1 missing required columns: {', '.join(missing)}")
-        for row in reader:
+        next_line = reader.line_num + 1
+        for record in reader:
+            record_line = next_line
+            next_line = reader.line_num + 1
+            if not record:
+                continue
+            if len(record) != len(fields):
+                raise ValueError(f"CSV line {record_line}: expected {len(fields)} fields, got {len(record)}")
+            row = dict(zip(fields, record))
             lines.append(reader.line_num)
             for key, values in samples.items():
                 raw = row[key]
