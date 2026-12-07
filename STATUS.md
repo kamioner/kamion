@@ -4138,3 +4138,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b648-s25 — B-648, odtworzenie offline
 - W kodzie, HANDOVER i raportach brak wdrożenia B-648. Sonda rundy 125 potwierdziła 14 klatek / 13 czystych >40 ms w obu kontrolach i 13 / 12 z kodem 0 we wszystkich 10 próbach wadliwego `t_s`.
 - Następny krok po wdrożeniu walidacji źródłowej: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py`.
+
+### codex-b648-s25 — B-648, walidacja i regresje
+- Oba formaty odrzucają wadliwy `t_s` przed wyborem okna z kodem 2 i diagnozą zastępującą JSON. Sprawdzono m.in. linię po pustym wierszu, brak pola, zero na granicy i ujemny czas maskowany przez przesunięcie. Testy atrybucji 152/152.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r125-s25/proba.py' artifacts/codex-b648-s25/po 'C:/Users/matma/Documents/Claude/kamion/artifacts' --check-fix pacing`, następnie pełne regresje offline i oględziny PNG.

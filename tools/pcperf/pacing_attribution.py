@@ -14,8 +14,8 @@ Usage:
   uv run --no-project python tools/pcperf/pacing_attribution.py <run_dir> [--threshold-ms 40] [--other-cpu 10]
       [--offset-s 0.5] [--t-min 10] [--t-max N] [--json out.json]
 Exit: 0 = attribution completed; 2 = input missing, frame-time or other-CPU threshold, offset or frame clock invalid,
-time window invalid or empty, invalid frame duration in the window, duplicate input columns used by attribution,
-or conflicting sysload samples.
+time window invalid or empty, invalid frame timestamp, invalid frame duration in the window,
+duplicate input columns used by attribution, or conflicting sysload samples.
 All thresholds are WORKING_VALUE (s24, one machine: i5-10400F / GTX 1070).
 """
 from __future__ import annotations
@@ -67,6 +67,15 @@ class Result:
 
 class FrameClockError(ValueError):
     pass
+
+
+class FrameTimestampError(ValueError):
+    def __init__(self, path: Path, line: int, value: str | None):
+        self.path = path
+        self.line = line
+        self.value = value
+        super().__init__(f"{path}: CSV line {line}: t_s={value!r} must be a finite, non-negative source "
+                         "timestamp with a finite player time")
 
 
 class DuplicateCsvColumnsError(ValueError):
@@ -128,11 +137,14 @@ def read_frames(run: Path, t_min: float = 0.0, t_max: float = math.inf) -> list[
                 # Boot diagnostics already use the player clock.
                 shift = window_start_s(run) if name == "frames.csv" else 0.0
                 for row in reader:
-                    t = _f(row.get("t_s"))
-                    if t is None:
-                        continue
+                    timestamp = row.get("t_s")
+                    t = _f(timestamp)
+                    if t is None or t < 0:
+                        raise FrameTimestampError(p, reader.line_num, timestamp)
                     t += shift
-                    if not math.isfinite(t) or t < 0 or not t_min <= t <= t_max:
+                    if not math.isfinite(t):
+                        raise FrameTimestampError(p, reader.line_num, timestamp)
+                    if not t_min <= t <= t_max:
                         continue
                     value = row.get("frame_ms")
                     ms = _f(value)
@@ -298,6 +310,9 @@ def main(argv=None) -> int:
         return report_error(a.json, "duplicate_csv_columns", str(exc), path=str(exc.path), fields=exc.fields)
     except FrameClockError as exc:
         return report_error(a.json, "invalid_frame_clock", str(exc))
+    except FrameTimestampError as exc:
+        return report_error(a.json, "invalid_frame_timestamp", str(exc),
+                            path=str(exc.path), line=exc.line, field="t_s", value=exc.value)
     except FrameDurationError as exc:
         return report_error(a.json, "invalid_frame_ms", str(exc),
                             path=str(exc.path), line=exc.line, field="frame_ms", value=exc.value)
