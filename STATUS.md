@@ -4505,3 +4505,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 9 prób CLI przed i po. Kopia oraz RGBA: kod 0 → 2, 2/2 → 0/2 na pogodę. Kontrola: po 2/2, mediany 122/120/114 oraz 81/80/77. Trzecia kamera: 76/75/73. 153 testy GIS, 400 audio z jednym ostrzeżeniem, 259 perf.
 - Obejrzano planszę High clear/overcast. Raport i dowody skopiowano do centralnego artifacts/codex-b712-s25, SHA-256 sprawdzone. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 1796c973b..codex-b712-s25`, następnie kontrola High na istniejącym imporcie według WYNIKI.md.
+
+### codex-b714-s25 · rozpoznanie
+- B-714 nadal otwarty w kodzie i raportach. Na archiwalnym High/60 zgodna para, podmienione CPU lub GPU i brak GPU dają kod 0. Kopie i logi w artifacts/codex-b714-s25.
+- Następny krok: wdrożyć sprawdzanie sprzętu w scripts/d3d-summary.py, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
