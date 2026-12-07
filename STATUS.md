@@ -4468,3 +4468,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r151-s25 — reprodukcja dwóch luk
 - SBS kwalifikuje odcinek o polu zero jako 161 pikseli asfaltu i jedną parę trendu w każdej z dwóch pogód. Audyt cieni zalicza dwa zdegenerowane trójkąty z pustym rastrem w czterech azymutach (kod 0).
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_sbs_photometry.py tests/gis/test_sbs_report.py tests/gis/test_sbs_gate3.py tests/rendering/test_thin_shadow_audit.py`.
+
+### codex-backlog-r151-s25 — weryfikacja offline i PNG
+- 287 testów PASS, w tym cztery bramki budżetowe. Obejrzano plansze próbek High clear/overcast i rastry cieni. Kontrola street_props.glb --only signal_mast zalicza 2 prototypy z 0 niezgodności.
+- Następny krok: `Get-Content artifacts/codex-backlog-r151-s25/WYNIKI.md` po zapisaniu raportu.
