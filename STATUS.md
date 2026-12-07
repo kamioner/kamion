@@ -4142,3 +4142,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r126-s25 — odtworzenie i deduplikacja
 - Trzy sondy CLI potwierdziły luki. Albedo 6,25% poza zakresem znika po pomniejszeniu, szare pole daje pokrycie nieba 1/1, a −0,996 dBTP przechodzi limit −1 dBTP. Sprawdzono indeks 1041 raportów i 116/116 wcześniejszych rund. Obejrzano planszę sondy i archiwum High w obu pogodach.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r126-s25/testy.ps1`. Zestawy GIS, Gate 3 i audio uruchomić w osobnych procesach pytest z powodu rozbieżnych plików conftest.py.
+
+### codex-backlog-r126-s25 — weryfikacja i przekazanie
+- Odbiór offline 191/191 (153 GIS, 7 Gate 3, 31 LUFS), w tym cztery testy budżetowe GIS. Skopiowano 89 artefaktów do głównego katalogu dowodów, sprawdzono ich SHA-256 i 29 odnośników raportu.
+- WYNIKI.md zawiera TOP-20 z trzema pozycjami B-650–B-652, kryteria odbioru i polecenia dla lidera. Unity i generatory świata 0 uruchomień, kafle do odświeżenia 0. Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r126-s25/WYNIKI.md`.
