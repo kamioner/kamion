@@ -34,18 +34,22 @@ def run_report(monkeypatch, output, *directories, expected=None, require_ratios=
     return json.loads(output.read_text(encoding="utf-8"))
 
 
-def test_wrong_size_alias_does_not_hide_valid_camera(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("require_ratios", [False, True])
+@pytest.mark.parametrize("invalid", ["g3a-eye-s0262", "g3a_eye_s0262"])
+def test_wrong_size_alias_does_not_hide_valid_camera(tmp_path, monkeypatch, capsys, invalid, require_ratios):
     frames = tmp_path / "frames"
-    write_frame(frames, "g3a_eye_s0262", 90)
-    write_frame(frames, "g3a-eye-s0262", 60)
-    Image.new("RGB", (99, 100)).save(frames / "g3a-eye-s0262_mask.png")
+    valid = "g3a_eye_s0262" if "-" in invalid else "g3a-eye-s0262"
+    write_frame(frames, valid, 90)
+    write_frame(frames, invalid, 60)
+    Image.new("RGB", (99, 100)).save(frames / f"{invalid}_mask.png")
 
     report = run_report(
-        monkeypatch, tmp_path / "metrics.json", frames, expected="g3a-eye-s0262,g3a_eye_s0262"
+        monkeypatch, tmp_path / "metrics.json", frames, expected="g3a-eye-s0262,g3a_eye_s0262",
+        require_ratios=require_ratios,
     )[str(frames)]
 
-    assert set(report) == {"g3a_eye_s0262", "_summary"}
-    frame = report["g3a_eye_s0262"]
+    assert set(report) == {valid, "_summary"}
+    frame = report[valid]
     assert (frame["paint_px"], frame["asphalt_px"]) == (650, 1520)
     assert frame["ratio_display"] == 2.0
     assert report["_summary"]["frames"] == 1
@@ -99,20 +103,79 @@ def test_unreadable_image_keeps_remaining_measurements(tmp_path, monkeypatch, ca
 
 
 @pytest.mark.parametrize("require_ratios", [False, True])
-def test_unreadable_alias_does_not_hide_valid_camera(tmp_path, monkeypatch, capsys, require_ratios):
-    write_frame(tmp_path, "g3a-eye-s0262", 60)
-    write_frame(tmp_path, "g3a_eye_s0262", 90)
-    (tmp_path / "g3a-eye-s0262_mask.png").write_bytes(b"not a PNG")
+@pytest.mark.parametrize("broken", ["g3a-eye-s0262", "g3a_eye_s0262"])
+@pytest.mark.parametrize("suffix", [".png", "_mask.png"])
+def test_unreadable_alias_does_not_hide_valid_camera(tmp_path, monkeypatch, capsys, require_ratios, broken, suffix):
+    valid = "g3a_eye_s0262" if "-" in broken else "g3a-eye-s0262"
+    write_frame(tmp_path, broken, 60)
+    write_frame(tmp_path, valid, 90)
+    (tmp_path / f"{broken}{suffix}").write_bytes(b"not a PNG")
 
     report = run_report(
         monkeypatch, tmp_path / "metrics.json", tmp_path, expected="g3a-eye-s0262,g3a_eye_s0262",
         require_ratios=require_ratios, exit_code=1,
     )[str(tmp_path)]
 
-    assert set(report) == {"g3a_eye_s0262", "_summary"}
+    assert set(report) == {valid, "_summary"}
     assert report["_summary"]["frames"] == 1
     assert report["_summary"]["ratio_display_median"] == 2.0
-    assert f"{tmp_path}: camera g3a_eye_s0262: cannot read mask g3a-eye-s0262_mask.png:" in capsys.readouterr().err
+    role = "mask" if suffix == "_mask.png" else "frame"
+    assert f"{tmp_path}: camera g3a_eye_s0262: cannot read {role} {broken}{suffix}:" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("changed", ["frame", "mask"])
+@pytest.mark.parametrize("alias", ["g3a-eye-s0262", "g3a_eye_s0262"])
+def test_conflicting_expected_alias_is_excluded(tmp_path, monkeypatch, capsys, changed, alias):
+    clear, overcast = tmp_path / "clear", tmp_path / "overcast"
+    primary = "g3a_eye_s0262" if "-" in alias else "g3a-eye-s0262"
+    other = "g3b_eye_s1582"
+    write_frame(clear, primary, 90)
+    write_frame(clear, alias, 90, paint=130 if changed == "frame" else 180)
+    if changed == "mask":
+        mask = Image.new("RGB", (100, 100))
+        ImageDraw.Draw(mask).rectangle((35, 54, 65, 82), fill=(255, 0, 255))
+        mask.save(clear / f"{alias}_mask.png")
+    write_frame(clear, other, 60)
+    write_frame(overcast, primary, 120)
+    write_frame(overcast, other, 90)
+
+    report = run_report(
+        monkeypatch, tmp_path / "metrics.json", clear, overcast, expected=f"{primary},{other}",
+        require_ratios=True, exit_code=1,
+    )
+
+    assert set(report[str(clear)]) == {other, "_summary"}
+    summary = report[str(clear)]["_summary"]
+    assert (summary["frames"], summary["valid_ratio_frames"], summary["ratio_display_median"]) == (1, 1, 3.0)
+    assert report[str(overcast)]["_summary"]["ratio_display_median"] == 1.75
+    first, second = sorted((primary, alias))
+    assert capsys.readouterr().err.splitlines() == [
+        f"{clear}: camera g3a_eye_s0262: conflicting alias pairs: "
+        f"{first}.png + {first}_mask.png vs {second}.png + {second}_mask.png"
+    ]
+
+
+@pytest.mark.parametrize("compress_level", [6, 0])
+def test_identical_expected_alias_counts_once(tmp_path, monkeypatch, capsys, compress_level):
+    primary, alias = "g3a_eye_s0262", "g3a-eye-s0262"
+    write_frame(tmp_path, primary, 90)
+    write_frame(tmp_path, "g3b_eye_s1582", 60)
+    for suffix in (".png", "_mask.png"):
+        source = tmp_path / f"{primary}{suffix}"
+        duplicate = tmp_path / f"{alias}{suffix}"
+        with Image.open(source) as image:
+            image.save(duplicate, compress_level=compress_level)
+        assert (source.read_bytes() == duplicate.read_bytes()) == (compress_level == 6)
+
+    report = run_report(
+        monkeypatch, tmp_path / "metrics.json", tmp_path, expected=f"{primary},g3b_eye_s1582",
+        require_ratios=True,
+    )[str(tmp_path)]
+
+    assert set(report) == {alias, "g3b_eye_s1582", "_summary"}
+    summary = report["_summary"]
+    assert (summary["frames"], summary["valid_ratio_frames"], summary["ratio_display_median"]) == (2, 2, 2.5)
+    assert capsys.readouterr().err == ""
 
 
 def test_zero_asphalt_keeps_valid_frame_and_next_weather(tmp_path, monkeypatch, capsys):

@@ -12,10 +12,13 @@ The summary counts these frames and uses only available ratios for ratio statist
 Use --expect-cameras ID,ID to require a measured pair for each listed camera in every directory.
 Add --require-ratios to require both contrast ratios for each expected camera.
 In this mode, an expected camera's measured alias with both ratios takes precedence over one without them.
+If multiple aliases have both ratios, their decoded RGB frames and masks must match pixel for pixel.
+Conflicting pairs are reported and that camera is excluded from all summary statistics.
 Incomplete sets still produce available measurements and return exit code 1 with diagnostics on stderr.
 Unreadable images also cause exit code 1, even without --expect-cameras or when an alias supplies a measurement.
 """
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -46,9 +49,13 @@ def read_rgb(path: Path, role: str):
         raise ImageReadError(f"cannot read {role} {path.name}: {error}") from error
 
 
-def measure(img_path: Path, mask_path: Path):
-    im = np.asarray(read_rgb(img_path, "frame"), dtype=np.float64)
-    mk = np.asarray(read_rgb(mask_path, "mask"), dtype=np.int32)
+def pixel_signature(image):
+    return image.size, hashlib.sha256(image.tobytes()).digest()
+
+
+def measure(frame, mask):
+    im = np.asarray(frame, dtype=np.float64)
+    mk = np.asarray(mask, dtype=np.int32)
     if mk.shape != im.shape:
         return None, "frame and mask dimensions differ"
     h = im.shape[0]
@@ -108,29 +115,43 @@ def main():
         measurements = {}
         seen = set()
         unreadable = set()
+        ratio_pairs = {}
+        conflicting = set()
         problems = {key: [] for key in expected}
         for m in sorted(d.glob("*_mask.png")):
             img = m.with_name(m.name.removesuffix("_mask.png") + ".png")
             key = camera_key(img.stem)
-            if key in seen:
-                continue
             if not img.is_file():
                 if key in problems:
                     problems[key].append(f"missing frame {img.name} for {m.name}")
                 continue
             try:
-                r, problem = measure(img, m)
+                frame, mask = read_rgb(img, "frame"), read_rgb(m, "mask")
             except ImageReadError as error:
                 incomplete = True
                 unreadable.add(key)
                 print(f"{d}: camera {key}: {error}", file=sys.stderr)
                 continue
+            if key in seen and key not in required_ratios:
+                continue
+            r, problem = measure(frame, mask)
             if r is not None:
                 if key in required_ratios and (r["ratio_display"] is None or r["ratio_linear"] is None):
                     # Keep the first measurement as a fallback until an alias meets the requirement.
                     measurements.setdefault(key, (img.stem, r))
                     problem = r["status"]
                 else:
+                    if key in required_ratios:
+                        signature = (pixel_signature(frame), pixel_signature(mask))
+                        pair = f"{img.name} + {m.name}"
+                        first_signature, first_pair = ratio_pairs.setdefault(key, (signature, pair))
+                        if signature != first_signature:
+                            incomplete = True
+                            conflicting.add(key)
+                            print(f"{d}: camera {key}: conflicting alias pairs: {first_pair} vs {pair}",
+                                  file=sys.stderr)
+                        if key in seen:
+                            continue
                     measurements[key] = (img.stem, r)
                     seen.add(key)
             if problem is not None and key in problems:
@@ -151,7 +172,7 @@ def main():
                     details = [f"missing frame {key}.png and mask {key}_mask.png"]
                 for detail in details:
                     print(f"{d}: camera {key}: {detail}", file=sys.stderr)
-        per = dict(measurements.values())
+        per = dict(value for key, value in measurements.items() if key not in conflicting)
         if per:
             frames = per.values()
             ratios = [v["ratio_display"] for v in frames if v["ratio_display"] is not None]
