@@ -153,6 +153,9 @@ per-frame paint median; p99 = max channel, worst frame.
 
 For acceptance, run the estimator with `--expect-cameras ID,ID --require-ratios` on the weather directories. It
 returns exit code 1 if any required camera lacks either ratio and still writes the available measurements.
+Masks must be fully opaque, including masks with PNG transparency metadata (B-710). A mask containing any
+transparent pixel is reported with its directory, camera ID and filename, and its pair is skipped before RGB measurement.
+An opaque alias can still supply the camera's measurement. The rejected input still causes exit code 1.
 When aliases of a required camera each yield both ratios, the decoded RGB pixels of their frames and masks must match.
 Matching pairs count once. Conflicting pairs are named in the diagnostic, exclude that camera from the weather
 summary and cause exit code 1 (B-665).

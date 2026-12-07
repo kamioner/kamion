@@ -11,6 +11,7 @@ Frames with zero asphalt median keep their luminance measurements and report bot
 The summary counts these frames and uses only available ratios for ratio statistics.
 Use --expect-cameras ID,ID to require a measured pair for each listed camera in every directory.
 Add --require-ratios to require both contrast ratios for each expected camera.
+In this mode, masks with any transparent pixels are rejected before RGB conversion and cause exit code 1.
 In this mode, an expected camera's measured alias with both ratios takes precedence over one without them.
 If multiple aliases have both ratios, their decoded RGB frames and masks must match pixel for pixel.
 Conflicting pairs are reported and that camera is excluded from all summary statistics.
@@ -41,9 +42,26 @@ class ImageReadError(Exception):
     pass
 
 
-def read_rgb(path: Path, role: str):
+class NonOpaqueMaskError(Exception):
+    pass
+
+
+def has_transparent_pixels(image):
+    if "A" in image.getbands():
+        return image.getchannel("A").getextrema()[0] < 255
+    if "transparency" in image.info:
+        if image.mode == "I;16":
+            # Compare the native grayscale key before Pillow reduces it to 8 bits.
+            return np.any(np.asarray(image) == image.info["transparency"])
+        return image.convert("RGBA").getchannel("A").getextrema()[0] < 255
+    return False
+
+
+def read_rgb(path: Path, role: str, *, require_opaque=False):
     try:
         with Image.open(path) as image:
+            if require_opaque and has_transparent_pixels(image):
+                raise NonOpaqueMaskError(f"mask {path.name} must be fully opaque")
             return image.convert("RGB")
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
         raise ImageReadError(f"cannot read {role} {path.name}: {error}") from error
@@ -98,7 +116,7 @@ def main():
     )
     parser.add_argument(
         "--require-ratios", action="store_true",
-        help="require both contrast ratios for every ID listed in --expect-cameras",
+        help="require opaque masks and both contrast ratios for every ID listed in --expect-cameras",
     )
     args = parser.parse_intermixed_args()
     expected = set()
@@ -114,7 +132,7 @@ def main():
     for d in args.directories:
         measurements = {}
         seen = set()
-        unreadable = set()
+        rejected = set()
         ratio_pairs = {}
         conflicting = set()
         problems = {key: [] for key in expected}
@@ -126,10 +144,11 @@ def main():
                     problems[key].append(f"missing frame {img.name} for {m.name}")
                 continue
             try:
-                frame, mask = read_rgb(img, "frame"), read_rgb(m, "mask")
-            except ImageReadError as error:
+                frame = read_rgb(img, "frame")
+                mask = read_rgb(m, "mask", require_opaque=args.require_ratios)
+            except (ImageReadError, NonOpaqueMaskError) as error:
                 incomplete = True
-                unreadable.add(key)
+                rejected.add(key)
                 print(f"{d}: camera {key}: {error}", file=sys.stderr)
                 continue
             if key in seen and key not in required_ratios:
@@ -168,7 +187,7 @@ def main():
                     problems[key].append(f"missing mask {mask.name} for {img.name}")
             for key in sorted(missing):
                 details = problems[key]
-                if not details and key not in unreadable:
+                if not details and key not in rejected:
                     details = [f"missing frame {key}.png and mask {key}_mask.png"]
                 for detail in details:
                     print(f"{d}: camera {key}: {detail}", file=sys.stderr)

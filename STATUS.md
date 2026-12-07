@@ -4480,3 +4480,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b708-s25 — B-708, odbiór i przekazanie
 - Obejrzano PNG High clear/overcast przed i po. W obu pogodach poprawne próbki zachowały 161 i 14 651 px. Pięć wadliwych konfiguracji daje INVALID_MASK_GEOMETRY i 0 par. GIS 225, perf 259, audio 400 zaliczonych (1 ostrzeżenie Welch).
 - WYNIKI.md i dowody skopiowano do centralnego artifacts/codex-b708-s25 i porównano SHA. Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git show 2697b18b0`, potem opcjonalna kontrola High według raportu.
+
+### codex-b710-s25 — B-710, reprodukcja
+- Raport rundy 152, HANDOVER i historia skryptu potwierdzają otwarte B-710. Na c0dcc46d7 alfa 0 na magencie daje kod 0 i 2/2 ilorazy w obu pogodach. Odczytano ADR 0049 oraz odbiory B-577 i B-665.
+- Następny krok po wdrożeniu kontroli maski: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_paint_contrast.py`.
+
+### codex-b710-s25 — B-710, walidacja maski
+- `--require-ratios` odrzuca maskę z niepełną alfą przed pomiarem. Odrzucony alias daje kod 1, a poprawny alias może dostarczyć pomiar. Regresje obejmują RGB, RGBA 255/254/0, tRNS i zmianę tylko w jednej pogodzie.
+- Skrypt kontrastu i cztery zestawy GIS: 133 zaliczone. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b710-s25/proba.py`.
+
+### codex-b710-s25 — B-710, odbiór offline i przekazanie
+- Sonda CLI: 12 prób. Alfa 0, 254 i tRNS zmieniają kod z 0 na 1 oraz liczbę ilorazów z 2/2 na 1/2 w każdej zmienionej pogodzie. Obejrzano planszę przed/po i archiwum High. Audio 400 z jednym ostrzeżeniem, perf 259. Dowody i WYNIKI.md skopiowano do centralnego artifacts/codex-b710-s25 i zweryfikowano SHA.
+- Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git diff c0dcc46d7..codex-b710-s25`, potem kontrola High clear/overcast na istniejącym imporcie według WYNIKI.md.
