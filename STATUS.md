@@ -4518,3 +4518,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b714-s25 · odbiór offline
 - 254 testy D3D i GIS przeszły. Obejrzane plansze przed/po i archiwalna para zrzutów. Raport i dowody skopiowane do artifacts/codex-b714-s25 w katalogu głównym.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1` dla świeżej pary Win64 z jednego komputera. Kafle do odświeżenia: brak.
+
+### codex-b716-s25 · rozpoznanie
+- B-716 otwarty w bazie d16ec1971. Sprawdzono kod, historię, HANDOVER i raporty. Runda 155 dostarcza natywne kadry High 960 × 540 dla clear i overcast.
+- Następny krok: wdrożyć sprawdzanie duplikatów RGB w scripts/runoff_ab.py i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
