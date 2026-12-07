@@ -4153,3 +4153,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/gate3_evidence.py tests/gate3/test_albedo.py` po usunięciu filtrowania i dodaniu sond regresyjnych.
 - Krok 2. Dopisano cztery sondy CLI. Na kodzie bazowym rozproszone RGB oraz RGBA z alfa 128 dały błędny kod 0. Pozostałe 9 przypadków przeszło.
 - Następny krok: `git diff -- scripts/gate3_evidence.py` po przeniesieniu pomiaru na pełną mapę źródłową.
+- Krok 3. Gate 3 mierzy źródłową mapę RGBA, z maską alfa 128 stosowaną przed pomiarem. Pełny zestaw Gate 3: 172 zaliczone, 6 pominiętych.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
