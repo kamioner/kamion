@@ -4231,3 +4231,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r134-s25
 - Krok 1. Przeczytano zasady, raport rundy 133, ADR 0266 i 0230 oraz kontrakt B-226. Zindeksowano 1066 raportów centralnych, w tym 124/124 rund 10–133. Wytypowano izolację błędu licznika Boot i rozpoznawanie bloków przykładów w audycie licencji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r134-s25/proba.py artifacts/codex-backlog-r134-s25/dowody` po zapisaniu sondy.
+- Krok 2. Odtworzono dwie luki. B-668 traci całą tabelę obu liczników przy jednym `NaN`; B-669 zalicza jedyny zasób dzięki ścieżce albo nagłówkowi w bloku kodu. Zapisano wejścia, stdout, stderr, JSON, PNG i sumy źródeł archiwalnych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_boot_memory.py tools/licenses/tests`.
