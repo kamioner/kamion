@@ -4395,3 +4395,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b695-s25 — B-695, odbiór archiwum i raport
 - DrivingLab High clear/overcast: poprawna macierz 0/4/9 z identycznymi plikami, dwie podmiany 0/4/9 → 2/0/0, zerowa delta 0/4/9, para doraźna 0/1/3. Obejrzano obie plansze PNG. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git log --oneline 78911a96f^..codex-b695-s25` i kontrola świeżych kadrów według `artifacts/codex-b695-s25/WYNIKI.md`.
+
+### codex-b699-s25 — B-699, rozpoznanie
+- Raport rundy 146, HANDOVER, ADR 0312 i historia kodu potwierdzają brak minimalnej liczby próbek A/B. Zebrano archiwalną parę `keylc80` z rundy 129 jako wejście do sondy.
+- Następny krok po dodaniu przypadków regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_plot_input_feel.py -k too_few`.
