@@ -72,7 +72,10 @@ def render_charts(run_dir: Path, out_dir: Path, rows, target_ms: float, windows:
         ax2.set_ylabel("naprzemienność [%]")
         ax.set_xlabel("t [s]")
         ax.set_title(f"Okna przesuwne {width}: p95 / FPS / naprzemienność")
-        ax2.legend(handles=[p95, fps, alternation], fontsize=8)
+        ax2.legend(
+            handles=[p95, fps, alternation], loc="upper center",
+            bbox_to_anchor=(0.5, -0.16), ncols=3, fontsize=8,
+        )
         p = out_dir / "windows.png"
         fig.savefig(p, dpi=110, bbox_inches="tight")
         plt.close(fig)

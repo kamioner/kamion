@@ -4016,3 +4016,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Markdown i PNG korzystają z parametrów analizy okien. PNG ma legendę trzech serii, a Markdown zachowuje ułamkowe granice. Sonda po zmianie zachowała liczby 16 / 22 / 22 / 0. Testy raportu: 17 zaliczonych.
 - Następny krok: z `tools/perf` uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`, sprawdzić GIS i audio oraz obejrzeć PNG.
+
+- Krok 3. Bramki offline: 141 tools/perf, 77 GIS, 348 audio (jedno ostrzeżenie Welch), kody 0. Po obejrzeniu PNG przeniesiono legendę pod osie i ponowiono 141 testów tools/perf z kodem 0. Obejrzano końcowe plansze sondy i archiwalną planszę High.
+- Następny krok: `git diff bb5d68792..HEAD -- tools/perf STATUS.md` oraz publikacja WYNIKI.md z planszami i logami.
