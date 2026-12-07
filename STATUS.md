@@ -4335,3 +4335,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Porównano wcześniejsze poprawki B-358/B-589/B-638/B-678 i ADR 0004/0060/0177 z aktualnym kodem. Do odtworzenia pomiar koloru poza maską, kod CLI bez par próbek i status termiczny DIAG.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r142-s25/proba.py artifacts/codex-backlog-r142-s25/dowody`.
+
+- Krok 3. Odtworzono trzy luki. Zmiana tylko poza maską daje sigma 1,82 → 8,03%. Analiza szarpnięć zwraca 0 przy 0 ważnych kroków. W perfgate status termiczny z sufiksem jest interpretowany jako SEVERE, a dodatnie przepełnienie przerywa CLI wyjątkiem.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
