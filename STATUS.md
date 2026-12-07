@@ -4047,3 +4047,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, raport r118, ADR 0022, 0195 i kontekst 0351. Po wstępnej deduplikacji wybrano do sprawdzenia zegar straight080 i granicę luminancji przewodów.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r119-s25/proba.py artifacts/codex-backlog-r119-s25/dowody`.
+
+- Krok 2. Zakończono testy bazowe przez wgpy.cmd: 235 PASS, łącznie bramki GIS i oba badane skrypty.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r119-s25/proba.py artifacts/codex-backlog-r119-s25/dowody`.
