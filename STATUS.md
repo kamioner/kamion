@@ -4534,3 +4534,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b716-s25 · przekazanie
 - 131 testów Runoff/GIS, 400 audio (1 ostrzeżenie SciPy), 259 perf. Dowody i WYNIKI.md w artifacts/codex-b716-s25 w worktree oraz w centralnym katalogu. Świeże kadry #12 pozostają do odbioru. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff d16ec1971..codex-b716-s25`, potem próba High clear/overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-b718-s25 · rozpoznanie
+- B-718 otwarty w bazie 4d1265202. Kod i B-706 potwierdzają kontrolę tylko maski. HANDOVER i raporty wskazują rundę 156 jako źródło reprodukcji obu wariantów High.
+- Następny krok: wdrożyć kontrolę kadru i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py tests/scripts/test_dark_accents.py`.
