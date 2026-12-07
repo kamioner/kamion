@@ -3965,3 +3965,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Kod, historia, HANDOVER i raport rundy 112 potwierdzają otwarte B-617. Sonda przed zmianą dała kod 0, cztery wiersze i dziewięć plików w kontroli oraz w obu próbach podmiany klatki.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_windscreen_measure.py`.
+
+- Krok 2. Tryb odbioru porównuje wymiary i skróty zdekodowanego RGB w obrębie kamery i strony. Dopisano kontrakt do ADR 0341 oraz regresje dla kopii, innych metadanych, RGBA i zachowania katalogu wyników.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

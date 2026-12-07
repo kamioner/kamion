@@ -3,6 +3,7 @@
 uv run --no-project --with numpy --with pillow python tools/rendering/windscreen_measure.py <before_dir> <after_dir> <out_dir>
 For acceptance, append --tier High --lighting clear overcast --cameras cab-driver cab-dash.
 With these options every selected weather must have both PNGs for every selected
+camera, and each side must use distinct RGB frames across weathers for that
 camera. Without the options, the tool discovers available pairs, including a
 single pair stored under matching <Tier>-<lighting> directories.
 Each dir holds <Tier>-<lighting>/<camera>.png. A pair must have identical
@@ -20,6 +21,7 @@ Output: measure.txt (luma in sRGB %, linear added light), diff_<id>.jpg
 Invalid input exits with status 2 before writing output files.
 """
 import argparse
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -63,13 +65,14 @@ def reg(img, f):
     return img[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
 
 
-def png_size(path):
+def png_info(path, *, fingerprint_pixels):
     try:
         with Image.open(path) as image:
             if image.format != "PNG":
                 raise ValueError(f"{path}: expected a PNG image")
             image.load()
-            return image.size
+            fingerprint = sha256(image.convert("RGB").tobytes()).digest() if fingerprint_pixels else None
+            return image.size, fingerprint
     except (OSError, Image.DecompressionBombError) as error:
         raise ValueError(f"{path}: cannot read PNG ({error})") from error
 
@@ -95,15 +98,28 @@ def validated_pairs(before, after, *, expected_cases=None, cameras=REGIONS):
         raise ValueError("\n".join(missing))
     if not pairs:
         raise ValueError(f"no cab-driver or cab-dash PNG pairs in {before} and {after}")
+    fingerprint_pixels = not discover and len(cases) > 1
+    seen = {}
     for case, cam, pb, pa in pairs:
-        bw, bh = png_size(pb)
-        aw, ah = png_size(pa)
+        before_size, before_pixels = png_info(pb, fingerprint_pixels=fingerprint_pixels)
+        after_size, after_pixels = png_info(pa, fingerprint_pixels=fingerprint_pixels)
+        bw, bh = before_size
+        aw, ah = after_size
         if (bw, bh) != (aw, ah):
             raise ValueError(f"{case}/{cam}: size mismatch (before {bw}x{bh}, after {aw}x{ah})")
         if bw * 6 != bh * 13 and bw * 9 != bh * 16:
             raise ValueError(f"{case}/{cam}: unsupported aspect ratio ({bw}x{bh}); expected 13:6 or 16:9")
         if bh < 10:
             raise ValueError(f"{case}/{cam}: image too small ({bw}x{bh}); expected height >= 10 px")
+        if fingerprint_pixels:
+            for side, path, pixels in (("before", pb, before_pixels), ("after", pa, after_pixels)):
+                key = (side, cam, before_size, pixels)
+                previous = seen.get(key)
+                if previous is not None:
+                    raise ValueError(
+                        f"duplicate RGB frame across lighting presets ({side}, {cam}): {previous} and {path}"
+                    )
+                seen[key] = path
     return pairs
 
 
