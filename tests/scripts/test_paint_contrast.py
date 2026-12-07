@@ -178,6 +178,68 @@ def test_identical_expected_alias_counts_once(tmp_path, monkeypatch, capsys, com
     assert capsys.readouterr().err == ""
 
 
+@pytest.mark.parametrize(
+    ("encoding", "reverse_ids", "extra_camera"),
+    [("bytes", False, False), ("RGBA", True, False), ("bytes", True, True), ("RGBA", False, True)],
+)
+def test_required_cameras_cannot_share_a_pair(tmp_path, monkeypatch, capsys, encoding, reverse_ids, extra_camera):
+    clear, overcast = tmp_path / "clear", tmp_path / "overcast"
+    first, second, third = "g3a_eye_s0262", "g3b_eye_s1582", "g3c_eye"
+    cameras = [first, second]
+    for weather, asphalt_levels in ((clear, (90, 60)), (overcast, (120, 90))):
+        for camera, asphalt in zip(cameras, asphalt_levels):
+            write_frame(weather, camera, asphalt)
+    if extra_camera:
+        cameras.append(third)
+        write_frame(clear, third, 72)
+        write_frame(overcast, third, 100)
+    expected = ",".join(reversed(cameras) if reverse_ids else cameras)
+    output = tmp_path / "metrics.json"
+    control = run_report(monkeypatch, output, clear, overcast, expected=expected, require_ratios=True)
+    assert control[str(clear)]["_summary"]["ratio_display_median"] == 2.5
+    assert control[str(overcast)]["_summary"]["ratio_display_median"] == (1.8 if extra_camera else 1.75)
+    assert capsys.readouterr().err == ""
+
+    for suffix in (".png", "_mask.png"):
+        source = clear / f"{first}{suffix}"
+        duplicate = clear / f"{second}{suffix}"
+        if encoding == "bytes":
+            duplicate.write_bytes(source.read_bytes())
+        else:
+            with Image.open(source) as image:
+                image.convert("RGBA").save(duplicate)
+            assert source.read_bytes() != duplicate.read_bytes()
+
+    report = run_report(
+        monkeypatch, output, clear, overcast, expected=expected, require_ratios=True, exit_code=1,
+    )
+    assert report[str(overcast)] == control[str(overcast)]
+    if extra_camera:
+        assert set(report[str(clear)]) == {third, "_summary"}
+        assert report[str(clear)][third] == control[str(clear)][third]
+        summary = report[str(clear)]["_summary"]
+        assert (summary["frames"], summary["valid_ratio_frames"], summary["ratio_display_median"]) == (1, 1, 2.5)
+    else:
+        assert report[str(clear)] == {}
+    assert capsys.readouterr().err.splitlines() == [
+        f"{clear}: duplicate frame-mask pair across required cameras: "
+        f"{first}: {first}.png + {first}_mask.png; {second}: {second}.png + {second}_mask.png"
+    ]
+
+
+@pytest.mark.parametrize(("expected", "require_ratios"), [("first,second", False), ("first", True)])
+def test_shared_pair_is_allowed_outside_required_ratio_set(tmp_path, monkeypatch, capsys, expected, require_ratios):
+    write_frame(tmp_path, "first", 90)
+    write_frame(tmp_path, "second", 90)
+
+    report = run_report(
+        monkeypatch, tmp_path / "metrics.json", tmp_path, expected=expected, require_ratios=require_ratios,
+    )[str(tmp_path)]
+
+    assert report["_summary"]["valid_ratio_frames"] == 2
+    assert capsys.readouterr().err == ""
+
+
 def test_zero_asphalt_keeps_valid_frame_and_next_weather(tmp_path, monkeypatch, capsys):
     clear = tmp_path / "clear"
     overcast = tmp_path / "overcast"

@@ -4554,3 +4554,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b720-s25 · rozpoznanie
 - B-720 otwarty w bazie 08371b2ca. Kod porównuje pary RGB w ramach jednego ID. HANDOVER i raporty potwierdzają zgłoszenie w rundzie 157 bez wdrożenia. Przeczytano ADR 0049.
 - Następny krok: wdrożyć sprawdzanie par między wymaganymi ID i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`.
+
+### codex-b720-s25 · walidacja par
+- Dodano grupowanie po sygnaturze zdekodowanego RGB kadru i maski w obrębie katalogu. Zduplikowane wymagane ID wypadają z raportu. Dodano regresje kopii RGB/RGBA, niezależnej kamery i zakresu trybu odbioru oraz aneks ADR 0049.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
