@@ -4005,3 +4005,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r116-s25/proba.py`.
 - Krok 2. Potwierdzono trzy rozbieżności: porównanie 30/60 bierze cel strony A, nagłówek raportu okien pozostaje 10 s dla rzeczywistych 4 s, wykres przejścia chmur po zmianie wagi 0,5 → 0,25 zachowuje znacznik 0,5.
 - Następny krok: `Get-Content artifacts/codex-backlog-r116-s25/pytest-gis.log,artifacts/codex-backlog-r116-s25/pytest-perf.log` i odbiór PNG przed publikacją raportu.
+- Krok 3. GIS 77/77, tools/perf 137/137. Obejrzano PNG obu sond oraz archiwalne High clear i overcast. Raport z B-627–B-629 i dowody skopiowano do centralnych artifacts/codex-backlog-r116-s25, z kontrolą SHA-256.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r116-s25/WYNIKI.md` i osobne zlecenie trzech plików. Świeże kadry #12 UNVERIFIED, 0 kafli do odświeżenia.
