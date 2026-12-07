@@ -4187,3 +4187,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r130-s25
 - Krok 1. Przeczytano reguły i raport rundy 129. Zindeksowano 1053 raportów WYNIKI.md, w tym 120 rund 10–129.
 - Następny krok: `rg -n 'argparse|def main' scripts tools/telemetry tools/rendering tools/pcperf -g '*.py'` i sprawdzenie kandydatów w historii.
+- Krok 2. Zestawiono zgłoszenia i historię analizy skoków klatek oraz A/B zacieków. Do prób wybrano odczyt zbędnych pól CPU/GPU i pusty automatyczny wybór kamer. Sprawdzono ADR 0177 i 0196.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r130-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts' artifacts/codex-backlog-r130-s25/dowody`.
