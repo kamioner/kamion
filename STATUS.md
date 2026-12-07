@@ -4369,3 +4369,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. HANDOVER, raport rundy 144 i historia quality.py potwierdzają otwarte B-693. W 11 próbach bazowych ujemny FPS daje trzy fałszywe diagnozy blokady i wydłuża prawidłowy odcinek z 30 do 32 s.
 - Następny krok po wdrożeniu i dodaniu regresji — `git diff -- tools/perf/src/perfgate/quality.py tools/perf/tests/test_compare_quality.py tools/perf/README.md`.
+- Krok 2. Ujemna próbka przerywa odcinek niskiego FPS i daje kod 1 z osobnym powodem oraz dowodem z czasem i wartością. Dodano 7 przypadków regresyjnych CLI i udokumentowano regułę.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Perf uruchomić z tools/perf, audio przez test-audio.ps1.

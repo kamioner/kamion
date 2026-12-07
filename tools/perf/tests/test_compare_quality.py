@@ -156,6 +156,8 @@ def test_quality_screen_off_or_locked(tmp_path):
     [
         ([(t, 0.5) for t in range(0, 31, 2)], "t=0..30s fps max=0.50"),
         ([(t, 0.5) for t in range(0, 31, 2)] + [(32, 30)], "t=0..30s fps max=0.50"),
+        ([(t, 0) for t in range(0, 31, 2)], "t=0..30s fps max=0.00"),
+        ([(t, 1.0) for t in range(0, 31, 2)], None),
         ([(0, 0.5), (29, 0.5), (32, 30)], None),
         ([(0, 30), (4, 0.5), (34, 0.5), (36, 0.8), (38, 30)], "t=4..36s fps max=0.80"),
         ([(0, 0.5), (16, 0.5), (18, 1.0), (20, 0.5), (36, 0.5)], None),
@@ -164,7 +166,8 @@ def test_quality_screen_off_or_locked(tmp_path):
         ([(0, 0.5), (16, 0.5), (18, "-"), (20, 0.5), (36, 0.5)], None),
         ([(0, 0.5), (16, 0.5), (float("inf"), 0.5)], None),
     ],
-    ids=["without-recovery", "recovered", "29-seconds", "middle", "split-at-one-fps",
+    ids=["without-recovery", "recovered", "zero-fps", "exactly-one-fps",
+         "29-seconds", "middle", "split-at-one-fps",
          "time-reset", "repeated-time", "missing-fps", "infinite-time"],
 )
 def test_cli_check_contiguous_low_fps(tmp_path, capsys, samples, evidence):
@@ -181,6 +184,51 @@ def test_cli_check_contiguous_low_fps(tmp_path, capsys, samples, evidence):
     else:
         assert output.startswith("DO ODRZUCENIA:")
         assert f"[DIAG] {evidence}" in output
+
+
+@pytest.mark.parametrize(
+    ("fps_values", "bad_times", "screen_off"),
+    [
+        ([0.5] * 15 + [-1], [30], False),
+        ([-1] * 16, list(range(0, 31, 2)), False),
+        ([0.5] * 16 + [-1], [32], True),
+        ([0.5] * 8 + [-1] + [0.5] * 8, [16], False),
+    ],
+    ids=["negative-at-30", "all-negative", "negative-after-full-interval", "negative-splits-interval"],
+)
+def test_cli_check_rejects_negative_fps(tmp_path, capsys, fps_values, bad_times, screen_off):
+    log = tmp_path / "diag-logcat.txt"
+    log.write_text(
+        "\n".join(diag_line(t * 2, fps=fps) for t, fps in enumerate(fps_values)),
+        encoding="utf-8",
+    )
+
+    assert main(["check", str(tmp_path)]) == 1
+    result = capsys.readouterr()
+    assert result.out.count("- ujemny FPS w [DIAG]") == len(bad_times)
+    assert [line.strip() for line in result.out.splitlines() if "fps=-1" in line] == [
+        f"dowód: [DIAG] t={t}s fps=-1" for t in bad_times
+    ]
+    assert ("ekran wyłączony" in result.out) == screen_off
+    if screen_off:
+        assert "[DIAG] t=0..30s fps max=0.50" in result.out
+    assert result.err == ""
+
+
+def test_cli_check_keeps_independent_rejection_reasons_after_negative_fps(tmp_path, capsys):
+    d = write_run_dir(
+        tmp_path / "r",
+        make_rows([33.333] * 10, start_t=0),
+        diag_lines=["[DIAG] t=0.25s fps=-1.5", diag_line(2, fps=30, thermal=3)],
+    )
+
+    assert main(["check", str(d)]) == 1
+    output = capsys.readouterr().out
+    assert "ujemny FPS w [DIAG]" in output
+    assert "[DIAG] t=0.25s fps=-1.5" in output
+    assert "[DIAG] t=2s thermal=3" in output
+    assert "brak klatek w frametimes.csv po warm-up" in output
+    assert "ekran wyłączony" not in output
 
 
 def test_quality_severe_thermal(tmp_path):
