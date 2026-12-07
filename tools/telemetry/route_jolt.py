@@ -20,6 +20,7 @@ Invalid velocity samples split segments and cause exit 1 after reporting the val
 Invalid timestamps split segments, mark the report as partial and cause exit 1.
 Invalid route stations mark the report as partial and cause exit 1 without excluding steps.
 Invalid numeric context in displayed ranking or wheel rows is shown as n/a and causes exit 1.
+With --wheels, missing surface columns and invalid surface IDs in displayed rows also cause exit 1.
 Reference (A16, 40 t, 50 km/h): median
 |dv| ~0.005 m/s, p99 ~0.07 m/s; a kerb strike shows as 0.5-0.7 m/s plus a wheel Fz spike (several x static load).
 """
@@ -76,6 +77,9 @@ def main() -> int:
         duplicates = [name for name, count in Counter(headers).items() if count > 1 and name in used_columns]
         if duplicates:
             ap.error(f"{a.csv}: duplicate CSV column(s): {', '.join(duplicates)}")
+        missing_surfaces = [wheel + "_surface" for wheel in wheels if wheel + "_surface" not in headers]
+        for column in missing_surfaces:
+            print(f"  {a.csv}: missing CSV column: {column}")
         samples = []
         invalid_widths = 0
         line = reader.line_num + 1
@@ -183,7 +187,8 @@ def main() -> int:
         print(f"  {a.csv}: no valid per-step |dv| samples (expected dt {a.step_seconds:g} s)")
         return 1
 
-    exit_code = int(bool(invalid_widths or invalid_times or invalid_velocities or invalid_stations))
+    exit_code = int(bool(invalid_widths or invalid_times or invalid_velocities or invalid_stations
+                         or missing_surfaces))
     s = sorted(dv for _, dv in changes)
 
     def context_value(i: int, column: str, fmt: str, *, divisor: float = 1) -> str:
@@ -214,12 +219,22 @@ def main() -> int:
         stop = min(bounds[segment], w0 + 10)
         # Keep the five-sample stride anchored at the ranked step.
         for i in range(start + (w0 - start) % 5, stop, 5):
+            line, row = samples[i]
             cells = []
             for wheel in wheels:
                 compression = context_value(i, wheel + "_comp", "{:+.3f}")
                 load = context_value(i, wheel + "_fz", "{:.0f}kN", divisor=1000)
-                surface = rows[i][wheel + "_surface"]
-                cells.append(f"{wheel}:{compression}/{load}/s{surface}")
+                column = wheel + "_surface"
+                raw_surface = row.get(column)
+                surface = "n/a"
+                if raw_surface is not None:
+                    # The recorder writes non-negative SurfaceId integers as ASCII decimal digits.
+                    if raw_surface.isascii() and raw_surface.isdecimal():
+                        surface = f"s{raw_surface}"
+                    else:
+                        print(f"  {a.csv}: CSV line {line}: invalid surface ID ({column}={raw_surface!r})")
+                        exit_code = 1
+                cells.append(f"{wheel}:{compression}/{load}/{surface}")
             print(f"  t={times[i]:.2f} s={station_label(stations[i])} {' '.join(cells)}")
     return exit_code
 

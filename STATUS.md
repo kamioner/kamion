@@ -4401,3 +4401,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po dodaniu próby regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_route_jolt.py -k surface_id`.
 - Próba regresji przed zmianą: 8 niepowodzeń dla brakującej kolumny i wadliwych ID, 12 zaliczeń dla poprawnych ID i wywołań bez `--wheels`.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_route_jolt.py`.
+- Wdrożono diagnostykę brakującej kolumny oraz walidację zapisu ID w wyświetlanych komórkach. W obu przypadkach raport zachowuje obliczenia i pozostałe pola kół.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_route_jolt.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
