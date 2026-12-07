@@ -4050,3 +4050,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda CLI przed zmianą: zgodny i podmieniony GLB po 72 B dają OK (kod 0) przy identycznym mtime. Brak i wadliwy SHA również przechodzą. GLB o długości 73 B daje FAIL (kod 1).
 - Następny krok: `git diff -- tools/refs/sbs_pairs.py tests/gis/test_sbs_pairs.py docs/adr/0140-sbs-poses-r2.md`.
+
+- Krok 3. Preflight porównuje SHA-256 strumieniowo. Brak lub zły format skrótu daje FAIL. Dodano regresje CLI, przypadki wadliwego manifestu i kontrolę braku chunka. Uzupełniono ADR 0140.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b633-s25/proba.py po`, następnie testy GIS.

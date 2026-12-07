@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -21,10 +22,10 @@ MAX_W = 960
 
 
 def _sha(path: Path, normalise_eol: bool = False) -> str:
-    data = path.read_bytes()
     if normalise_eol:
-        data = data.replace(b'\r\n', b'\n')
-    return hashlib.sha256(data).hexdigest()
+        return hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
 def preflight(root: Path = ROOT, region: str = REGION) -> list[str]:
@@ -38,10 +39,21 @@ def preflight(root: Path = ROOT, region: str = REGION) -> list[str]:
         if not f.exists():
             problems.append(f'missing derived chunk {chunk["file"]}')
             continue
-        if f.stat().st_size != chunk['bytes']:
-            problems.append(f'derived chunk {f.name}: {f.stat().st_size} B on disk, manifest {chunk["bytes"]} B '
+        stat = f.stat()
+        same_size = stat.st_size == chunk['bytes']
+        if not same_size:
+            problems.append(f'derived chunk {f.name}: {stat.st_size} B on disk, manifest {chunk["bytes"]} B '
                             '(Data/raw/derived is from another build: run build_world or copy the matching derived world)')
-        newest = max(newest, f.stat().st_mtime)
+        digest = chunk.get('sha256')
+        if 'sha256' not in chunk:
+            problems.append(f'derived chunk {f.name}: missing SHA-256 in world_manifest')
+        elif not isinstance(digest, str) or not re.fullmatch(r'[0-9a-fA-F]{64}', digest):
+            problems.append(f'derived chunk {f.name}: invalid SHA-256 in world_manifest (expected 64 hex digits)')
+        elif same_size:
+            actual = _sha(f)
+            if actual != digest.lower():
+                problems.append(f'derived chunk {f.name}: SHA-256 on disk {actual}, manifest {digest}')
+        newest = max(newest, stat.st_mtime)
     for name, digest in manifest.get('sources_sha256', {}).items():
         if name == 'overrides.yaml':
             f = root / f'Data/Regions/{region}/overrides.yaml'

@@ -69,7 +69,7 @@ the photo has it right of the camera as production does).
 ## Tool: one command for the Low SBS set
 
 `pwsh scripts/sbs-low-pairs.ps1 [-Before <older OutputRoot>] [-OutputRoot artifacts/sbs-low/<sha>] [-SlotOwner <o>]`:
-preflight (`tools/refs/sbs_pairs.py preflight`: derived chunk sizes vs the committed `world_manifest.json`,
+preflight (`tools/refs/sbs_pairs.py preflight`: derived chunk sizes and SHA-256 vs the committed `world_manifest.json`,
 `overrides.yaml` hash vs the manifest sources, Unity `Instances.asset` not older than the GLBs) -> `sbs-gate3.ps1
 -RenderOnly -Tiers Low` once per lighting (overcast, clear; slot + PHONE_RUN + capture hashes + side-effect restore
 inside) -> attributed photo | render pairs, 960 px (with `-Before`: photo | before over photo | after) in
@@ -77,6 +77,11 @@ inside) -> attributed photo | render pairs, 960 px (with `-Before`: photo | befo
 `-SkipPreflight` only for a deliberate historical render. Test: `tests/gis/test_sbs_pairs.py`.
 After `git merge main` (b596efe9) the preflight reports main itself as stale: main's `overrides.yaml` changed
 (frontage merge) without a regenerated world -> regenerate + import before the integration SBS render.
+
+B-633 adds streaming SHA-256 verification for derived chunks of the expected size. The preflight exits 1 for a
+digest mismatch and prints the chunk name, disk digest and manifest digest. Older manifests without a chunk digest
+and manifests with a malformed digest also fail with a per-chunk diagnostic. Use a matching manifest that declares
+SHA-256 for each chunk to verify a historical world.
 
 ## Validation
 
