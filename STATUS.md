@@ -4047,3 +4047,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 118, HANDOVER i historia parsera potwierdzają otwarte B-635. Parser używa `float` dla czasu procesu i zdarzeń Boot.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_boot_memory.py`, następnie odtworzyć macierz 2,999 / 3,000 / 3,001 s.
+
+- Krok 2. Próby bazowe wykazały trzy niepowodzenia: 3,000 s między próbkami i przy końcu okna oraz zlanie różnych czasów na brzegu okna. Pozostałe 33 testy przeszły.
+- Następny krok: zmienić odczyt czasu na dokładny, a następnie wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
