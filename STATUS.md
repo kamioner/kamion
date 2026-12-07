@@ -4262,3 +4262,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Osobne sesje pytest: 207 GIS/Gate 1–2 (w tym 77 budżetowych), 13 GPU i 22 GPS z ostrzeżeniem Welcha. Wspólna sesja miała konflikt conftest.py i importu p99_gpu. Obejrzano planszę prób i archiwum High w obu pogodach. Cztery źródłowe PNG mają zgodne SHA-256.
 - Następny krok: Get-Content artifacts/codex-backlog-r136-s25/WYNIKI.md po zapisaniu raportu, potem porównanie kopii w centralnych artefaktach.
+
+- Krok 4. Opublikowano WYNIKI.md z propozycjami B-672–B-674, kryteriami TOP-20 oraz planem odbioru po #12. Zweryfikowano SHA-256 73 kopii dowodów i wszystkie odsyłacze. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r136-s25/WYNIKI.md przed zleceniem trzech poprawek.
