@@ -184,12 +184,54 @@ def test_full_gate_checks_expected_last_frame(
     assert f"{status} (expected {expected_display}, actual {last_frame})" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize(("first", "last", "spikes", "expected", "expected_last", "status", "code", "failure"), [
+    (0, 119, 13, 0, 119, "VERIFIED", 1, "13 frames > 33.3 ms (limit 12)"),
+    (1, 119, 12, 0, 119, "MISMATCH", 1, "frame trace start mismatch (expected 0, got 1)"),
+    (0, 119, 12, 0, 119, "VERIFIED", 0, None),
+    (42, 161, 12, 42, None, "VERIFIED", 0, None),
+    (41, 161, 12, 42, 161, "MISMATCH", 1, "frame trace start mismatch (expected 42, got 41)"),
+    (1, 119, 12, None, 119, "UNVERIFIED", 0, None),
+    (0, 118, 12, 0, 119, "VERIFIED", 1, "frame trace end mismatch (expected 119, got 118)"),
+])
+def test_full_gate_checks_expected_first_frame(
+        timely_log, tmp_path, capsys, first, last, spikes, expected, expected_last, status, code, failure):
+    frames = tmp_path / "frames.csv"
+    memory = tmp_path / "memory.csv"
+    rows = (f"{i},{40 if i - first < spikes else 16}\n" for i in range(first, last + 1))
+    frames.write_text("frame,frame_ms\n" + "".join(rows), encoding="utf-8")
+    memory.write_text("working_set_mb\n100\n", encoding="utf-8")
+    args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "100", "--full-gate"]
+    if expected is not None:
+        args += ["--expect-first-frame", str(expected)]
+    if expected_last is not None:
+        args += ["--expect-last-frame", str(expected_last)]
+
+    assert sr.main(args + ["--json"]) == code
+    report = json.loads(capsys.readouterr().out)
+    assert report["frames"]["frames"] == last - first + 1
+    assert report["frames"]["over_threshold"] == spikes
+    assert report["frame_start"] == {"status": status, "expected": expected, "actual": first}
+    end_status = "UNVERIFIED" if expected_last is None else ("VERIFIED" if last == expected_last else "MISMATCH")
+    assert report["frame_end"] == {"status": end_status, "expected": expected_last, "actual": last}
+    if failure:
+        [reason] = report["gate_failures"]
+        assert failure in reason
+    else:
+        assert report["gate_failures"] == []
+
+    assert sr.main(args) == code
+    expected_display = "not supplied" if expected is None else str(expected)
+    assert f"start   {status} (expected {expected_display}, actual {first})" in capsys.readouterr().out
+
+
 @pytest.mark.parametrize("mode", [[], ["--gate"]])
-def test_expect_last_frame_requires_full_gate(timely_log, capsys, mode):
+@pytest.mark.parametrize("option", ["--expect-first-frame", "--expect-last-frame"])
+def test_expected_frame_requires_full_gate(timely_log, capsys, mode, option):
     with pytest.raises(SystemExit) as exc_info:
-        sr.main(["--log", str(timely_log), "--expect-last-frame", "0"] + mode)
+        sr.main(["--log", str(timely_log), option, "0"] + mode)
     assert exc_info.value.code == 2
-    assert "--expect-last-frame requires --full-gate" in capsys.readouterr().err
+    assert f"{option} requires --full-gate" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize(("contents", "failure", "sample_count"), [
@@ -222,8 +264,9 @@ def test_full_gate_requires_continuous_frame_counter(timely_log, tmp_path, capsy
         assert report["frames"] == expected_stats
         assert report["gate_failures"] == ([f"--frames {frames}: {failure}"] if full else [])
 
-    assert sr.main(args + ["--full-gate", "--expect-last-frame", "17", "--json"]) == 1
+    assert sr.main(args + ["--full-gate", "--expect-first-frame", "15", "--expect-last-frame", "17", "--json"]) == 1
     report = json.loads(capsys.readouterr().out)
+    assert report["frame_start"] == {"status": "UNVERIFIED", "expected": 15, "actual": None}
     assert report["frame_end"] == {"status": "UNVERIFIED", "expected": 17, "actual": None}
     assert report["gate_failures"] == [f"--frames {frames}: {failure}"]
 
