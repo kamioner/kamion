@@ -6,11 +6,12 @@ import pytest
 from tyre_slip_scan import main, scan
 
 
-def write_trace(path, row):
+def write_trace(path, row, *rest):
     with path.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(row))
         writer.writeheader()
         writer.writerow(row)
+        writer.writerows(rest)
 
 
 @pytest.mark.parametrize(
@@ -82,4 +83,39 @@ def test_cli_keeps_legacy_and_zero_slip_traces_in_mixed_folder(tmp_path, monkeyp
     assert "| a_missing |" not in captured.out
     assert "| b_legacy | 21.6 | 0.0 | 7.00 / 0.00 | 2.78 / 0.00 | 1.00 | 1.00 | 0.16 |" in captured.out
     assert "| c_zero | 21.6 | 0.0 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 | 0.00 | 0.00 |" in captured.out
+    assert output.read_text(encoding="utf-8") == captured.out
+
+
+def test_cli_validates_coupling_in_steady_state_and_keeps_valid_runs(tmp_path, monkeypatch, capsys):
+    coupled = {
+        **BASE, **WHEEL, "v_fwd": 2, "coupled": 1, "rear_alpha_deg": 0, "rear_slip": 0,
+        "T_a_alpha_deg": 7, "T_a_fz": 1000, "T_a_slip": 0,
+    }
+    bad_values = {"nan": "NaN", "inf": "inf", "minus_inf": "-inf", "empty": "", "text": "invalid"}
+    for name, value in bad_values.items():
+        bad = dict(coupled, coupled=value)
+        write_trace(tmp_path / f"a_{name}.csv", *([coupled] * 6 + [bad] + [coupled] * 3))
+
+    write_trace(tmp_path / "b_coupled.csv", *([coupled] * 10))
+    write_trace(tmp_path / "c_solo.csv", *([dict(coupled, coupled=0)] * 10))
+    legacy = {key: value for key, value in coupled.items() if key != "coupled"}
+    write_trace(tmp_path / "d_legacy.csv", *([legacy] * 10))
+    write_trace(tmp_path / "e_before_window.csv", *([dict(coupled, coupled="NaN")] * 6 + [coupled] * 4))
+
+    output = tmp_path / "table.md"
+    monkeypatch.setattr(sys, "argv", ["tyre_slip_scan.py", str(tmp_path), "--out", str(output)])
+
+    assert main() == 1
+    captured = capsys.readouterr()
+    assert captured.err.splitlines() == [
+        f"{tmp_path / f'a_{name}.csv'}: data row 7: missing or invalid coupling state in coupled"
+        for name in sorted(bad_values)
+    ]
+    runs = [line.split("|") for line in captured.out.splitlines()[2::2]]
+    assert [(cells[1].strip(), cells[7].strip()) for cells in runs] == [
+        ("b_coupled", "1.00"),
+        ("c_solo", "0.00"),
+        ("d_legacy", "1.00"),
+        ("e_before_window", "1.00"),
+    ]
     assert output.read_text(encoding="utf-8") == captured.out

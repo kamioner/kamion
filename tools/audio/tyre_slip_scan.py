@@ -9,7 +9,7 @@ Run:
   cd tools/audio; uv run python tyre_slip_scan.py ../../artifacts/tyre-scrub/runner [--out table.md]
 
 The python mirror of the C# mapping lives here (scrub_gain / squeal_gain_v2); TyreScrubTests pin the same numbers.
-Invalid wheel telemetry is reported on stderr. The table keeps valid runs and the CLI exits with status 1.
+Invalid wheel telemetry or coupling state is reported on stderr. The table keeps valid runs and the CLI exits with status 1.
 """
 from __future__ import annotations
 
@@ -26,8 +26,8 @@ REQUIRED_WHEEL_FIELDS = ("_alpha_deg", "_fz", "_slip")
 CONTACT_FIELD = "_contact"
 
 
-class WheelTelemetryError(ValueError):
-    """Wheel telemetry cannot be used to calculate the gains."""
+class TelemetryError(ValueError):
+    """Trace telemetry cannot be used to calculate the gains."""
 
 
 def wheel_names(fieldnames: list[str]) -> list[str]:
@@ -39,22 +39,22 @@ def wheel_names(fieldnames: list[str]) -> list[str]:
         if field.endswith(suffix) and len(field) > len(suffix)
     ))
     if not names:
-        raise WheelTelemetryError("missing wheel telemetry columns (expected <wheel>_alpha_deg, <wheel>_fz, <wheel>_slip)")
+        raise TelemetryError("missing wheel telemetry columns (expected <wheel>_alpha_deg, <wheel>_fz, <wheel>_slip)")
     columns = set(fieldnames)
     missing = [name + field for name in names for field in REQUIRED_WHEEL_FIELDS if name + field not in columns]
     if missing:
-        raise WheelTelemetryError("missing required wheel columns: " + ", ".join(missing))
+        raise TelemetryError("missing required wheel columns: " + ", ".join(missing))
     return names
 
 
-def wheel_value(row: dict, column: str, sample: int) -> float:
+def telemetry_value(row: dict, column: str, sample: int, value_label: str = "wheel value") -> float:
     try:
         value = float(row[column])
         if math.isfinite(value):
             return value
     except (TypeError, ValueError):
         pass
-    raise WheelTelemetryError(f"data row {sample}: missing or invalid wheel value in {column}")
+    raise TelemetryError(f"data row {sample}: missing or invalid {value_label} in {column}")
 
 
 def smooth01(x: float) -> float:
@@ -98,8 +98,9 @@ def scan(path: Path) -> dict:
         names = wheel_names(columns)
         rows = list(reader)
     if not rows:
-        raise WheelTelemetryError("missing wheel telemetry samples")
+        raise TelemetryError("missing wheel telemetry samples")
     columns = set(columns)
+    # Older traces identify the combination by its trailer wheel columns.
     has_trailer_wheels = any(nm.startswith("T_") for nm in names)
     start = int(len(rows) * 0.6)                   # steady state: last 40 %
     tail = rows[start:]
@@ -110,15 +111,18 @@ def scan(path: Path) -> dict:
     per_wheel = {}
     g1 = g_scrub = g_sq2 = 0.0
     for sample, r in enumerate(tail, start=start + 1):
+        coupled = has_trailer_wheels
+        if "coupled" in columns:
+            coupled = telemetry_value(r, "coupled", sample, "coupling state") >= 0.5
         vv = abs(float(r["v_fwd"]))
         s_all = 0.0
         a_trl = a_rear = 0.0
         for nm in names:
-            a = abs(wheel_value(r, nm + "_alpha_deg", sample))
-            k = abs(wheel_value(r, nm + "_slip", sample))
-            load = wheel_value(r, nm + "_fz", sample)
+            a = abs(telemetry_value(r, nm + "_alpha_deg", sample))
+            k = abs(telemetry_value(r, nm + "_slip", sample))
+            load = telemetry_value(r, nm + "_fz", sample)
             contact_column = nm + CONTACT_FIELD
-            contact = wheel_value(r, contact_column, sample) if contact_column in columns else 1.0
+            contact = telemetry_value(r, contact_column, sample) if contact_column in columns else 1.0
             if contact < 0.5 or load <= 0:
                 continue
             s = combined(k, math.radians(a))
@@ -132,8 +136,6 @@ def scan(path: Path) -> dict:
             elif nm.startswith("rear"):
                 a_rear = max(a_rear, a)
         g1 += squeal_gain_v1(s_all, vv)
-        # Older traces identify the combination by its trailer wheel columns.
-        coupled = float(r.get("coupled", has_trailer_wheels)) >= 0.5
         a_scrub = a_trl if coupled else a_rear
         g_scrub += scrub_gain(a_scrub, vv)
         g_sq2 += squeal_gain_v2(s_all, vv)
@@ -154,7 +156,7 @@ def main() -> int:
     for p in sorted(Path(a.dir).glob("*.csv")):
         try:
             r = scan(p)
-        except WheelTelemetryError as exc:
+        except TelemetryError as exc:
             print(f"{p}: {exc}", file=sys.stderr)
             status = 1
             continue
