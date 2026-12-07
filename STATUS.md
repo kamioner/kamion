@@ -4371,3 +4371,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu i dodaniu regresji — `git diff -- tools/perf/src/perfgate/quality.py tools/perf/tests/test_compare_quality.py tools/perf/README.md`.
 - Krok 2. Ujemna próbka przerywa odcinek niskiego FPS i daje kod 1 z osobnym powodem oraz dowodem z czasem i wartością. Dodano 7 przypadków regresyjnych CLI i udokumentowano regułę.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Perf uruchomić z tools/perf, audio przez test-audio.ps1.
+- Krok 3. Zaliczone testy offline — 248 perf, 77 GIS i 395 audio. Audio zgłosiło jedno ostrzeżenie istniejącego testu Welcha. Powtórzono 11 wejść przed i po. Trzy fałszywe diagnozy zniknęły, odcinek 0–32 s skrócił się do 0–30 s.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b693-s25/plansza.py`, obejrzeć plansze i zapisać WYNIKI.md.
