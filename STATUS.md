@@ -4213,3 +4213,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b662-s25/odbior.ps1 po`
 - Krok 4. Odbiór CLI przed/po: pełne PNG .NET i Unity mają identyczne SHA-256, trzy wadliwe pliki wskazują linię 6002 z kodem 2 i bez PNG.
 - Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q; Pop-Location`
+
+- Krok 5. Obejrzano panele telemetrii, wykres Unity i archiwum High w obu pogodach. Perf 186 i audio 367 zaliczonych. Raport i dowody skopiowano do centralnego katalogu zadania.
+- Następny krok lidera po publikacji #12: `git diff a231e7050..codex-b662-s25 -- tools/telemetry/plot.py tests/scripts/test_telemetry_plot.py`
