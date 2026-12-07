@@ -4227,3 +4227,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b664-s25/pytest-*.log -Tail 10` po zakończeniu pytest i przed publikacją WYNIKI.md.
 - Krok 4. Offline zaliczone: 240 testów streamingu i GIS, 186 perf, 367 audio (jedno ostrzeżenie Welcha). Opublikowano WYNIKI.md i dowody, zweryfikowano SHA-256 wszystkich 48 kopii. Świeże kadry i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git cherry-pick 789933839` lub przejęcie gałęzi, potem odbiór obu brzegów i High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r134-s25
+- Krok 1. Przeczytano zasady, raport rundy 133, ADR 0266 i 0230 oraz kontrakt B-226. Zindeksowano 1066 raportów centralnych, w tym 124/124 rund 10–133. Wytypowano izolację błędu licznika Boot i rozpoznawanie bloków przykładów w audycie licencji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r134-s25/proba.py artifacts/codex-backlog-r134-s25/dowody` po zapisaniu sondy.
