@@ -4151,3 +4151,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r127-s25 — przegląd zakresu
 - Przeczytano zasady, raport rundy 126 oraz kontrakty ADR 0240 i 0266. Wykluczono wymóg pary startów z B-374 jako wcześniej zgłoszony. Do pomiaru wybrano kandydatów z audytu cieni i agregatu ciemnych tonów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r127-s25/proba.py`.
+
+### codex-backlog-r127-s25 — odtworzenie CLI
+- Dwie sondy potwierdziły różnice: audyt cieni podaje 94,6% zamiast 0% dla fizycznie tej samej siatki, a zamiana jednej kamery przesuwa średnią p10 z 31,37% na 22,55% przy p50 50,20%. Testy obu narzędzi 54/54.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem oględziny plansz.
