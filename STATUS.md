@@ -4076,3 +4076,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Odbiór offline zakończony. Przeszło 130 testów telemetrii, 77 GIS, 154 perf i 354 audio (jedno istniejące ostrzeżenie Welcha). Raport WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256 wszystkich 114 kopii.
 - Następny krok lidera po publikacji #12: `git diff 11e0b5ce6..codex-b636-s25`, integracja i seria straight080 zgodnie z centralnym `artifacts/codex-b636-s25/WYNIKI.md`. Świeże kadry i wynik playera #12 UNVERIFIED. Kafle do odświeżenia: 0.
+
+### codex-b639-s25 · B-639
+
+- Krok 1. Przeczytano zasady, ADR 0240 i rundę 120. Historia, HANDOVER i raporty nie wykazały wcześniejszej poprawki. Sonda GLB daje kody 0 / 0 / 1, przy 0,1265 m błędnie zalicza 928/1326 px po zaokrągleniu.
+- Następny krok: dodać regresję progów i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py -k unrounded`.
