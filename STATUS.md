@@ -4195,3 +4195,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r131-s25
 - Krok 1. Przeczytano zasady, raport rundy 130 i HANDOVER. Baza audytu: f8c162c20. Kolejka od B-661 obejmuje narzędzia offline.
 - Następny krok: `rg --files scripts tools -g '*.py'` i porównanie kandydatów z raportami poprzednich rund.
+- Krok 2. Zbudowano indeks raportów i sprawdzono wcześniejsze wpisy, kod oraz ADR 0060, 0195, 0266 i 0291. Wybrano trzy hipotezy do sond na kopiach archiwum.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r131-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts artifacts/codex-backlog-r131-s25/dowody`.
