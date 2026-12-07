@@ -4147,3 +4147,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - PASS offline. Sonda przed/po i kontrola treści JSON: 10/10 wadliwych prób kończy się kodem 2, obie kontrole zachowują 14 klatek i 13 czystych przekroczeń. Testy PCPerf i budżetów GIS 540/540, perf 179/179, audio 363/363 z jednym ostrzeżeniem Welcha.
 - Obejrzano PNG sondy oraz archiwum High clear i overcast. Unity 0 uruchomień, kafle do odświeżenia 0. Dowody i `WYNIKI.md` skopiowano do centralnego `artifacts/codex-b648-s25` i porównano SHA-256.
 - Następny krok lidera po publikacji #12: `git diff 28cfad285..codex-b648-s25`, integracja oraz przyjęcie lub odrzucenie dwóch kopii śladu przejazdu High według komendy w WYNIKI.md.
+
+## codex-b650-s25
+- Krok 1. Sprawdzono reguły, rundę 126, archiwum raportów, HANDOVER i historię Gate 3. B-650 pozostaje otwarte. Audyt wciąż zmniejsza mapę do 512 × 512 przed maską alfa i pomiarem.
+- Następny krok: `git diff -- scripts/gate3_evidence.py tests/gate3/test_albedo.py` po usunięciu filtrowania i dodaniu sond regresyjnych.
+- Krok 2. Dopisano cztery sondy CLI. Na kodzie bazowym rozproszone RGB oraz RGBA z alfa 128 dały błędny kod 0. Pozostałe 9 przypadków przeszło.
+- Następny krok: `git diff -- scripts/gate3_evidence.py` po przeniesieniu pomiaru na pełną mapę źródłową.
+- Krok 3. Gate 3 mierzy źródłową mapę RGBA, z maską alfa 128 stosowaną przed pomiarem. Pełny zestaw Gate 3: 172 zaliczone, 6 pominiętych.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Cztery wymagane zestawy budżetowe GIS: 77 zaliczonych.
+- Następny krok: `Get-Content artifacts/codex-b650-s25/pomiary.json` po uruchomieniu obu wersji CLI na tych samych wejściach z rundy 126.
+- Krok 5. Porównano oba CLI na tych samych wejściach z rundy 126. Rozproszone RGB i alfa 128 przeszły z PASS/0 na FAIL/1 przy 65 536 / 1 048 576 wadliwych tekseli. Obejrzano PNG i opublikowano dowody z WYNIKI.md.
+- Następny krok dla lidera po publikacji #12: sprawdzić PHONE_RUN i wykonać `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b650-odbior`, następnie odbiór opisany w WYNIKI.md.

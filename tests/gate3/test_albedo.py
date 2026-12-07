@@ -10,6 +10,8 @@ import pytest
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/gate3_evidence.py"
 BASE_MAP = "Assets/qa_albedo.png"
+SOURCE_SIZE = 1024
+SOURCE_CASES = {"clustered", "scattered", "alpha-127", "alpha-128"}
 
 
 @pytest.mark.parametrize(
@@ -17,6 +19,10 @@ BASE_MAP = "Assets/qa_albedo.png"
     [
         ("in-range", 0, 2, 0, None),
         ("out-of-range", 1, 2, 1, None),
+        ("clustered", 1, 2, 1, None),
+        ("scattered", 1, 2, 1, None),
+        ("alpha-127", 0, 2, 0, None),
+        ("alpha-128", 1, 2, 1, None),
         ("missing", 1, 1, 0, "missing"),
         ("invalid-image", 1, 1, 0, "unreadable"),
         ("directory", 1, 1, 0, "unreadable"),
@@ -41,8 +47,9 @@ def test_albedo_with_complete_editor_renders(tmp_path, valid_audit, case, code, 
     elif case != "flat-colour":
         audit["materials"].append(textured)
     if case != "flat-colour":
-        audit["textures"] = [{"path": BASE_MAP, "est_android_bytes": 16,
-                              "eff_w": 4, "eff_h": 4, "format": "ASTC_4x4"}]
+        size = SOURCE_SIZE if case in SOURCE_CASES else 4
+        audit["textures"] = [{"path": BASE_MAP, "est_android_bytes": size * size,
+                              "eff_w": size, "eff_h": size, "format": "ASTC_4x4"}]
     valid_audit.write_text(json.dumps(audit), encoding="utf-8")
 
     texture = tmp_path / "game" / BASE_MAP
@@ -50,6 +57,20 @@ def test_albedo_with_complete_editor_renders(tmp_path, valid_audit, case, code, 
     if case in ("in-range", "out-of-range"):
         shade = 128 if case == "in-range" else 5
         Image.new("RGB", (4, 4), (shade,) * 3).save(texture)
+    elif case in SOURCE_CASES:
+        image = Image.new("RGB", (SOURCE_SIZE, SOURCE_SIZE), (128,) * 3)
+        if case == "clustered":
+            side = SOURCE_SIZE // 4
+            image.paste((5,) * 3, (0, 0, side, side))
+        else:
+            bad = (5,) * 3
+            if case.startswith("alpha-"):
+                image = image.convert("RGBA")
+                bad += (int(case.removeprefix("alpha-")),)
+            for y in range(0, SOURCE_SIZE, 4):
+                for x in range(0, SOURCE_SIZE, 4):
+                    image.putpixel((x, y), bad)
+        image.save(texture)
     elif case == "invalid-image":
         texture.write_bytes(b"not a PNG")
     elif case == "directory":
@@ -74,8 +95,13 @@ def test_albedo_with_complete_editor_renders(tmp_path, valid_audit, case, code, 
     if reason:
         assert f"FAIL qa_albedo: {reason} albedo texture `{BASE_MAP}`" in report
     if range_failures:
-        assert albedo["failing"][0]["mean_srgb"] == 5
-        assert "FAIL qa_albedo: mean 5.0" in report
+        failure, = albedo["failing"]
+        expected_mean, expected_fraction = (120.3, 0.0625) if case in SOURCE_CASES else (5.0, 1.0)
+        assert failure["mean_srgb"] == expected_mean
+        assert failure["outside_frac"] == expected_fraction
+        assert f"FAIL qa_albedo: mean {expected_mean}" in report
+    elif case == "alpha-127":
+        assert albedo["warn"] == 0
     assert checks["editor_renders_complete"]["rendered"] == checks["editor_renders_complete"]["expected"] == 2
     assert checks["frame_exposure"]["frames_checked"] == 2
     assert checks["frame_exposure"]["verdict"] == "PASS"

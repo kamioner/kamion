@@ -189,8 +189,8 @@ def check_albedo(audit: dict, repo: Path, out: Path) -> dict:
             p = repo / "game" / m["base_map"]
             try:
                 with Image.open(p) as im:
-                    im.thumbnail((512, 512))
-                    a = np.asarray(im.convert("RGBA"), dtype=np.float64)
+                    # Measure source texels before any filtering of colour or alpha.
+                    a = np.asarray(im.convert("RGBA"))
             except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
                 if exempt:
                     rows.append({"name": m["name"], "status": "EXEMPT"})
@@ -227,7 +227,7 @@ def check_albedo(audit: dict, repo: Path, out: Path) -> dict:
     return {"verdict": "FAIL" if fails or texture_errors else "PASS", "exempt": [r["name"] for r in rows if r["status"] == "EXEMPT"],
             "exempt_rule": ALBEDO_EXEMPT.pattern,
             "texture_errors": texture_errors,
-            "rule": f"material albedo (texel x base colour, sRGB luma) mean inside [{ALBEDO_LO},{ALBEDO_HI}] and <= {ALBEDO_FAIL_FRAC:.0%} of texels outside it (WARN above {ALBEDO_WARN_FRAC:.0%}); alpha < 0.5 texels ignored",
+            "rule": f"material albedo (source texel x base colour, sRGB luma) mean inside [{ALBEDO_LO},{ALBEDO_HI}] and <= {ALBEDO_FAIL_FRAC:.0%} of texels outside it (WARN above {ALBEDO_WARN_FRAC:.0%}); source alpha below 128 of 255 ignored",
             "materials_checked": len([r for r in rows if r["status"] not in ("SKIP", "EXEMPT")]), "fail": len(fails), "warn": len(warns),
             "failing": sorted(fails, key=lambda r: -r["outside_frac"])[:25], "warning": sorted(warns, key=lambda r: -r["outside_frac"])[:15],
             "histogram_png": "albedo_histogram.png"}
