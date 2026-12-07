@@ -13,8 +13,9 @@ gaps_bright_bg counts gaps only where the background is sky / light (>= 100 leve
 The sample_status is measured or no_wire_sample. A zero wire_px means the continuity,
 coverage and contrast metrics are null. A zero bright_bg_wire_px means gaps_bright_bg is null.
 With explicit camera IDs, only those cameras are checked. Otherwise, cameras are discovered in all three directories.
-Each camera needs all three PNGs with matching pixel dimensions. Incomplete or mismatched cameras are reported to
-stderr and skipped. The command exits with status 1 if any camera fails validation or no cameras are discovered.
+Each camera needs all three readable PNGs with matching pixel dimensions. Missing, unreadable or mismatched frames
+are reported to stderr and the affected camera is skipped. The command exits with status 1 if any camera fails
+validation or no cameras are discovered.
 --require-wire also returns status 1 if any checked camera has no measurable wire sample.
 Complete triples are reported even when their sample is empty.
 Usage: uv run --project tools/worldgen --with scipy python scripts/wire_gaps.py [--require-wire] <dir_on> <dir_off> <dir_solid> [cam ...]
@@ -22,6 +23,7 @@ Usage: uv run --project tools/worldgen --with scipy python scripts/wire_gaps.py 
 import argparse
 import json
 import sys
+from contextlib import ExitStack
 from pathlib import Path
 
 import numpy as np
@@ -35,15 +37,26 @@ class FrameSizeMismatch(ValueError):
     """The three renders cannot be compared pixel by pixel."""
 
 
+class FrameReadError(ValueError):
+    """A camera frame could not be opened or decoded."""
+
+
 def lum(image):
     a = np.asarray(image.convert("RGB"), dtype=np.float32)
     return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
 
 
 def measure(on, off, solid):
-    with Image.open(on) as on_frame, Image.open(off) as off_frame, Image.open(solid) as solid_frame:
-        frames = {"on": on_frame, "off": off_frame, "solid": solid_frame}
-        if not (on_frame.size == off_frame.size == solid_frame.size):
+    with ExitStack() as stack:
+        frames = {}
+        for role, path in {"on": on, "off": off, "solid": solid}.items():
+            try:
+                frame = stack.enter_context(Image.open(path))
+                frame.load()
+            except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
+                raise FrameReadError(f"cannot read {role} PNG: {path}: {error}") from error
+            frames[role] = frame
+        if not (frames["on"].size == frames["off"].size == frames["solid"].size):
             sizes = ", ".join(f"{role}={frame.width}x{frame.height}" for role, frame in frames.items())
             raise FrameSizeMismatch(f"frame dimensions differ: {sizes}")
         lo, lf, ls = map(lum, frames.values())
@@ -132,7 +145,7 @@ def main():
             continue
         try:
             result = measure(*frames.values())
-        except FrameSizeMismatch as error:
+        except (FrameReadError, FrameSizeMismatch) as error:
             print(f"{cam}: {error}", file=sys.stderr)
             status = 1
             continue
