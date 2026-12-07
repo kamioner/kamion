@@ -4500,3 +4500,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b712-s25 — B-712, poprawka i regresje
 - Odtworzono 9 prób na bazie. Kopia RGB i przepisanie do RGBA dawały kod 0 i po 2 próbki na pogodę. Dodano grupowanie po natywnych wymiarach i RGB w ramach katalogu. Z grupy powtórzeń usuwamy wynik asfaltu każdego ID i zachowujemy pozostałe metryki.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py tests/gis/test_light_metrics_b592.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b712-s25 — B-712, odbiór offline i przekazanie
+- 9 prób CLI przed i po. Kopia oraz RGBA: kod 0 → 2, 2/2 → 0/2 na pogodę. Kontrola: po 2/2, mediany 122/120/114 oraz 81/80/77. Trzecia kamera: 76/75/73. 153 testy GIS, 400 audio z jednym ostrzeżeniem, 259 perf.
+- Obejrzano planszę High clear/overcast. Raport i dowody skopiowano do centralnego artifacts/codex-b712-s25, SHA-256 sprawdzone. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 1796c973b..codex-b712-s25`, następnie kontrola High na istniejącym imporcie według WYNIKI.md.
