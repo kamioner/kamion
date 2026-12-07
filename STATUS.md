@@ -4411,3 +4411,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b699-s25 — B-699, testy offline
 - Testy wykresów i cztery wymagane pliki GIS zaliczone: 122 passed. Log w `artifacts/codex-b699-s25/pytest.log`.
 - Następny krok po przygotowaniu sondy archiwalnej: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b699-s25/proba.py`.
+
+### codex-b699-s25 — B-699, odbiór archiwum zakończony
+- `keylc80`: 1+1 zmienia kod/liczbę PNG z 0/1 na 2/0, obie kolejności partii z 0/2 na 2/0. Asymetryczne pary wskazują krótki ślad. Przy 2+2 i 1500+1500 PNG mają identyczne skróty przed i po. Obejrzano planszę. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git log --oneline 76880276a..codex-b699-s25` i integracja według `artifacts/codex-b699-s25/WYNIKI.md`.
