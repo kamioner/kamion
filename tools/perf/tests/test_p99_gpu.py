@@ -113,6 +113,47 @@ def test_invalid_gpu_timing_before_window_is_ignored(tmp_path, capsys):
     assert captured.err == ""
 
 
+@pytest.mark.parametrize(("field", "index"), [("frame_ms", 2), ("cpu_main_ms", 3)])
+@pytest.mark.parametrize("value", ["NaN", "inf", "-inf", "-1", "n/a", "", None])
+def test_invalid_frame_or_cpu_timing_rejects_run_and_keeps_later_runs(
+    tmp_path, capsys, field, index, value
+):
+    bad = tmp_path / "bad.csv"
+    row = ["3", "25", "50", "7", "45"]
+    if value is None:
+        row = row[:index]
+    else:
+        row[index] = value
+    bad.write_text(
+        HEADER.rstrip("\n") + ',note\n1,0,16,5,0,"warm\nup"\n2,24.9,19,8,0\n'
+        + ",".join(row) + "\n",
+        encoding="utf-8",
+    )
+    good = tmp_path / "good.csv"
+    good.write_text(HEADER + WARMUP + "3,25,50,7,45\n", encoding="utf-8")
+
+    p99_gpu.main([str(good)])
+    control = capsys.readouterr()
+
+    assert p99_gpu.main([str(bad), str(good)]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == control.out
+    assert captured.err.startswith(f"{bad}: line 5: invalid {field} {value!r} (")
+    assert len(captured.err.splitlines()) == 1
+
+
+def test_zero_frame_and_cpu_times_with_invalid_warmup(tmp_path, capsys):
+    path = tmp_path / "frametimes.csv"
+    path.write_text(HEADER + "1,10,NaN,n/a,0\n2,34.9,-1,inf,0\n3,35,0,0,45\n", encoding="utf-8")
+
+    assert p99_gpu.main([str(path)]) is None
+    captured = capsys.readouterr()
+    assert "gpu 1/1 samples" in captured.out
+    assert "cpu p50 0.0 ms p95 0.0 ms" in captured.out
+    assert "spikes gpu>33.3 0/0" in captured.out
+    assert captured.err == ""
+
+
 @pytest.mark.parametrize(
     ("prefix", "bad_row", "line", "raw"),
     [

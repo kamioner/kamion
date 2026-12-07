@@ -4334,3 +4334,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b685-s25/proba.ps1 -Faza przed` po przygotowaniu sondy na archiwalnym Low B.
 - Krok 2. Próba CLI na Low B przed zmianą: 8/14 wadliwych wejść dostało kod 0, cztery miały traceback, a dwa skrócone wiersze były odrzucane. Kontrola GPU 2139/2270, udział 1/5, CPU 21,8/28,2 ms.
 - Następny krok: `git diff -- tools/perf/p99_gpu.py tools/perf/tests/test_p99_gpu.py docs/adr/0177-perf-p99-pso-refresh.md` po wprowadzeniu walidacji.
+- Krok 3. Wspólna walidacja trzech czasów w oknie odrzuca wadliwy przebieg i zachowuje jego fizyczny numer linii. Dodano regresje obu pól, zera oraz rozgrzewkę i doprecyzowano ADR 0177.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b685-s25/proba.ps1 -Faza po`, następnie testy GIS, perf i audio.
