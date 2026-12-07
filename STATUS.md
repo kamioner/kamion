@@ -4256,3 +4256,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 135, HANDOVER i historia process_pack.py potwierdzają otwarte B-671. B-612 sprawdza SHA istniejących rekordów, a publikacja nie sprawdza pełnego zbioru kluczy PACK.
 - Następny krok: uruchomić sondę GPS przez artifacts/codex-backlog-r16-s25/test-audio.ps1 na kopii banku przed poprawką.
+- Krok 2. Sonda przed zmianą: pięć prób z kodem 0, w tym brak B15, duplikat B15, brak B14 i obcy klucz. Każda próba podmieniła manifest, WAV B10 i demo.
+- Następny krok: `git diff -- tools/audio/gps/process_pack.py tests/audio/test_gps_process_pack.py docs/adr/0328-glos-gps-kamion-gps.md` po dodaniu walidacji pod blokadą.
