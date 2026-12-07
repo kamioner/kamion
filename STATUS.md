@@ -4373,3 +4373,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/refs/sbs_photometry.py tests/gis/test_sbs_photometry.py` po zmianie klucza SHA-256 i dodaniu regresji.
 - Krok 3. Zwalidowane skróty tworzą wspólny klucz pary w zapisie małymi literami. Dodano regresje dla obu pól, zmienionej cyfry, wadliwej wartości i duplikatów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b694-s25/proba.py po`, następnie testy SBS, Gate 3, budżety, audio i perf.
+- Krok 4. Sonda daje 870 / 870 px i ten sam podpis dla trzech zapisów SHA-256, `STALE` po zmianie cyfry oraz błąd duplikatu. Obejrzano PNG przed i po oraz archiwalne kadry SBS High clear i overcast. Test tymczasowej kopii adnotacji potwierdził `REVIEWED_SAMPLES` dla clear i `LIGHTING_MISMATCH` dla overcast.
+- Następny krok: `Get-Content artifacts/codex-b694-s25/pytest-*.log -Tail 10` po zakończeniu bieżących testów, następnie zapisać i skopiować WYNIKI.md.
