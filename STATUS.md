@@ -4526,3 +4526,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b716-s25 · walidacja wejścia
 - Dodano grupowanie poprawnych par po stronie A/B, wymiarach i SHA-256 zdekodowanego RGB. Raport pomija wszystkie ID w wykrytych grupach. Testy obejmują kopię on/off/pary, RGBA, obie metody wyboru kamer i zachowanie niezależnej pary.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b716-s25/proba.py`.
+
+### codex-b716-s25 · próby przed i po
+- Zaliczone 131 testów runoff i GIS. 24 porównania CLI potwierdziły wynik dla clear/overcast, auto/jawnie i niezależnej pary. Obejrzano obie plansze PNG. Kontrolne metryki zachowano, kopie dają kod 1.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy z tools/perf.
