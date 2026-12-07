@@ -246,14 +246,20 @@ def load_run(run_dir: Path) -> RunResult:
     for k in ("variant", "segment", "repeat"):
         if k not in meta:
             raise GpuAbError(f"{meta_path}: brak pola {k}")
+    valid = meta.get("valid", True)
+    reject_reason = str(meta.get("rejectReason") or "")
+    if not isinstance(valid, bool):
+        invalid_flag = f"run.json: pole valid wymaga wartości logicznej JSON, otrzymano {json.dumps(valid)}"
+        reject_reason = f"{invalid_flag}. {reject_reason}" if reject_reason else invalid_flag
+        valid = False
     res = RunResult(
         name=run_dir.name,
         variant=str(meta["variant"]),
         segment=str(meta["segment"]),
         repeat=int(meta["repeat"]),
-        valid=bool(meta.get("valid", True)),
+        valid=valid,
         block=str(meta.get("block") or meta["repeat"]),
-        reject_reason=str(meta.get("rejectReason") or ""),
+        reject_reason=reject_reason,
         battery_before_c=meta.get("batteryTempBeforeC"),
         extras=dict(meta.get("extras") or {}),
     )
