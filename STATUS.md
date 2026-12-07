@@ -4468,3 +4468,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b706-s25 — B-706, raport i przekazanie
 - Zaliczone offline: 101 testów metryki i GIS, 248 perf, 400 audio (1 ostrzeżenie Welch). WYNIKI.md, JSON, logi i obejrzane PNG są w artifacts/codex-b706-s25; kopię centralną zweryfikowano sumami plików.
 - Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git show 16fcb7058`, potem odbiór High clear i overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-b709-s25 — odtworzenie B-709
+Raport r151, HANDOVER i kod potwierdzają otwartą lukę. Na sondach r151 kody przed zmianą: płyta 1, odcinek 0, mały trójkąt 0, katalog signal_mast 0.
+Następny krok: wdrożyć sprawdzenie pola 3D i uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/rendering/test_thin_shadow_audit.py`.
