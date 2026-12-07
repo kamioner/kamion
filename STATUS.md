@@ -4165,3 +4165,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git log -8 --oneline -- scripts/map-audit-sheets.py tools/rendering/windscreen_measure.py`, następnie deduplikacja i sondy offline na kopiach wejść.
 - Krok 2. B-655 odtworzone na archiwalnym High: zmiana overcast 2340×1080 → 1170×540 podnosi hp-sigma drogi kierowcy 5,20% → 6,36%, kod 0 w obu przebiegach. B-656: brak lub ucięcie pierwszego PNG gry daje 2 → 0 JPEG, kod 1 i traceback. Obejrzano obie plansze.
 - Testy offline przez wgpy.cmd: 140 zaliczonych, w tym cztery wymagane pliki budżetowe GIS. Następny krok: `Get-Content artifacts/codex-backlog-r128-s25/WYNIKI.md` po zapisaniu raportu i przed publikacją dowodów.
+- Krok 3. Opublikowano WYNIKI.md z B-655 i B-656 oraz dwiema obejrzanymi planszami. Zweryfikowano SHA-256 kopii centralnej i odsyłacze raportu. Unity, import i generatory świata: 0. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r128-s25/WYNIKI.md` i zlecić osobno B-655 oraz B-656.
