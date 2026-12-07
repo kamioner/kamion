@@ -9,8 +9,9 @@ Usage:
     uv run tools/telemetry/plot.py artifacts/physics/<run>/brake_80_0_dry.csv [--out DIR]
 
 One PNG per CSV, written next to the CSV unless --out is given. Small multiples: one measure per
-panel, one y-axis per panel (no dual axes); tractor wheels use a fixed categorical order FL, FR, RL, RR;
-trailer wheels (when present) get their own row of panels in axle order.
+panel, one y-axis per panel (no dual axes); wheel identities determine legend order and color.
+Tractor wheels are ordered front left/right, then rear left/right; trailer wheels have separate
+panels in axle order, left before right.
 Duplicate header fields and rows with a different number of fields than the header are rejected (exit 2).
 Numeric plot fields present in the CSV must contain finite values in every sample (exit 2).
 Batches with colliding PNG paths are rejected before writing any plots (exit 2).
@@ -30,8 +31,16 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-# Fixed categorical order (validated reference palette, light mode): wheel identity.
+# Fixed categorical palette (light mode), reused in the non-wheel panels.
 WHEEL_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#8b5cf6", "#d6336c"]
+WHEEL_PALETTE_INDEX = {
+    wheel: index
+    for group in (
+        ("front_L", "front_R", "rear_L", "rear_R"),
+        ("T_axle1_L", "T_axle1_R", "T_axle2_L", "T_axle2_R", "T_axle3_L", "T_axle3_R"),
+    )
+    for index, wheel in enumerate(group)
+}
 INK = "#3a3a38"
 MUTED = "#8a8980"
 GRID = "#e4e3dd"
@@ -122,7 +131,11 @@ def load(path: Path) -> tuple[dict[str, np.ndarray], dict[str, str]]:
 
 
 def wheel_names(cols: Collection[str]) -> list[str]:
-    return [c[: -len("_fz")] for c in cols if c.endswith("_fz") and f"{c[:-3]}_slip" in cols]
+    wheels = [c[:-3] for c in cols if c.endswith("_fz") and f"{c[:-3]}_slip" in cols]
+    # Older or custom names sort alphabetically after known wheels in each group.
+    return sorted(wheels, key=lambda wheel: (
+        wheel.startswith("T_"), WHEEL_PALETTE_INDEX.get(wheel, len(WHEEL_COLORS)), wheel
+    ))
 
 
 def style(ax, title: str, unit: str) -> None:
@@ -143,7 +156,8 @@ def legend(ax, ncol=1):
 
 def wheel_panel(a, t, c, wheels, key, title, unit, scale):
     for i, w in enumerate(wheels):
-        line(a, t, c[f"{w}_{key}"] * scale, w, WHEEL_COLORS[i % len(WHEEL_COLORS)])
+        palette_index = WHEEL_PALETTE_INDEX.get(w, i)
+        line(a, t, c[f"{w}_{key}"] * scale, w, WHEEL_COLORS[palette_index % len(WHEEL_COLORS)])
     style(a, title, unit)
     legend(a, ncol=3 if len(wheels) > 4 else 4)
 

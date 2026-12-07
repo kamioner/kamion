@@ -7,6 +7,48 @@ import pytest
 from tools.telemetry import plot
 
 
+@pytest.mark.parametrize("wheels, colors", [
+    (["front_L", "front_R", "rear_L", "rear_R"], ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]),
+    (["T_axle1_L", "T_axle1_R", "T_axle2_L", "T_axle2_R", "T_axle3_L", "T_axle3_R"],
+     ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#8b5cf6", "#d6336c"]),
+    (["front_R", "rear_R"], ["#eb6834", "#eda100"]),
+])
+def test_wheel_panel_uses_wheel_identity_for_order_and_color(tmp_path, wheels, colors):
+    source = tmp_path / "trace.csv"
+    fields = [f"{wheel}_{key}" for wheel in wheels for key in ("fz", "slip")]
+    expected_values = dict(zip(fields, range(1, len(fields) + 1)))
+    for order in (fields, fields[::-1]):
+        with source.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(["t", *order])
+            writer.writerow([0, *(expected_values[name] for name in order)])
+            writer.writerow([1, *(expected_values[name] * 2 for name in order)])
+
+        columns, _ = plot.load(source)
+        fig, axis = plot.plt.subplots()
+        try:
+            plot.wheel_panel(axis, columns["t"], columns, plot.wheel_names(columns), "fz", "Load", "kN", 1e-3)
+
+            assert [label.get_text() for label in axis.get_legend().get_texts()] == wheels
+            assert [line.get_color() for line in axis.lines] == colors
+            for wheel, line in zip(wheels, axis.lines):
+                assert line.get_label() == wheel
+                np.testing.assert_array_equal(line.get_xdata(), [0, 1])
+                value = expected_values[f"{wheel}_fz"]
+                np.testing.assert_array_equal(line.get_ydata(), np.array([value, value * 2]) * 1e-3)
+        finally:
+            plot.plt.close(fig)
+
+
+def test_wheel_names_orders_both_groups_and_keeps_custom_names():
+    wheels = ["T_custom_Z", "T_axle3_R", "rear_R", "custom", "T_axle1_L", "front_R", "T_custom_A"]
+    fields = [f"{wheel}_{key}" for wheel in wheels for key in ("slip", "fz")]
+
+    assert plot.wheel_names(fields) == [
+        "front_R", "rear_R", "custom", "T_axle1_L", "T_axle3_R", "T_custom_A", "T_custom_Z",
+    ]
+
+
 @pytest.mark.parametrize(
     ("middle", "field"),
     [("1", "missing field 'speed_kmh'"), ("1,4,9", "unexpected field #3")],
