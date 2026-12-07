@@ -3968,3 +3968,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby CLI odtworzyły 13→12/0 czystych klatek, 4→0 wierszy rankingu przy pustym pitch_deg i fikcyjne 2 trójkąty z prymitywu linii. Zachowano wejścia, logi, PNG i sumy czterech archiwalnych kadrów.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_pacing_attribution.py tests/scripts/test_route_jolt.py tests/rendering/test_thin_shadow_audit.py
+- Krok 3. Zaliczone 288 testów, powtórzone 14 prób CLI, obejrzane PNG sond i cztery archiwalne kadry High clear/overcast przed deltą 2 i po niej. Opublikowano WYNIKI.md z B-618–B-620 i zweryfikowano SHA 79 plików. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r113-s25/WYNIKI.md'
