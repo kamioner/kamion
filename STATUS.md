@@ -3951,3 +3951,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Kod, historia, HANDOVER i centralne raporty potwierdzają otwarte B-615. Sonda przed zmianą odtworzyła 5 klatek, p99 54,80 ms i 3 skoki w kontroli oraz p99 `nan`, 2 skoki i kod 0 dla NaN. Tekst u wadliwego sąsiada przerwał partię tracebackiem.
 - Następny krok po wdrożeniu i dopisaniu regresji: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q; Pop-Location`.
+- Krok 2. Analizator waliduje `frame_ms` w oknie i u sąsiadów skoków przed wypisaniem statystyk. Oba tryby pomijają wadliwy CSV, a kod 1 sygnalizuje błąd całej partii. Dodano regresje i opis do ADR 0177.
+- Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B ../../artifacts/codex-b615-s25/proba.py po; Pop-Location` oraz cztery pliki budżetowe GIS.

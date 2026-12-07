@@ -4,6 +4,7 @@ Arguments: gate3 timestamps (artifacts/gate3/<ts>/RFGL34SJYDZ/drive/frametimes.c
 frametimes.csv (tools/perf/phone-p99.ps1 output) or CSV paths. The window starts 25 s after the first frame (load),
 as in device-metrics.ps1. Spike neighbors are adjacent rows in the full CSV, including warm-up, and are shown in ms
 or as `n/a` when absent. An empty analysis window is reported as `n=0`. `--summary` prints one line per run only.
+Invalid frame_ms in the window or next to a spike rejects that CSV in either mode. The batch continues and exits 1.
 If logcat.txt sits next to the CSV, [SPIKE] lines
 (spike_probe 1) are summarised: count, how many had a GC, positions.
 """
@@ -23,16 +24,47 @@ def resolve(a):
     return os.path.join(BASE, a, 'RFGL34SJYDZ', 'drive', 'frametimes.csv')
 
 
+def parse_frame_ms(value):
+    try:
+        return float(value)
+    except ValueError:
+        return np.nan
+
+
 def main(argv):
     summary = '--summary' in argv
     args = [a for a in argv if a != '--summary']
+    status = 0
     for a in args:
         p = resolve(a)
-        rows = list(csv.reader(open(p)))[1:]
-        t = np.array([float(r[1]) for r in rows]); f = np.array([float(r[2]) for r in rows])
-        c = np.array([float(r[3]) for r in rows]); g = np.array([float(r[4]) for r in rows])
+        rows = []
+        line_numbers = []
+        with open(p, newline='') as file:
+            reader = csv.reader(file)
+            next(reader, None)
+            line_number = reader.line_num + 1
+            for row in reader:
+                rows.append(row)
+                line_numbers.append(line_number)
+                line_number = reader.line_num + 1
+        t = np.array([float(r[1]) for r in rows])
+        frame_fields = [r[2] if len(r) > 2 else '' for r in rows]
+        f = np.array([parse_frame_ms(value) for value in frame_fields])
         t0 = t[0] if rows else 0.0
         m = t >= t0 + 25
+        spikes = m & (f > 40)
+        required = m.copy()
+        required[:-1] |= spikes[1:]
+        required[1:] |= spikes[:-1]
+        invalid = np.flatnonzero(required & (~np.isfinite(f) | (f < 0)))
+        if invalid.size:
+            i = invalid[0]
+            print(f"{p}:{line_numbers[i]}: frame_ms must be a finite non-negative number "
+                  f"(got {frame_fields[i]!r})", file=sys.stderr)
+            status = 1
+            continue
+
+        c = np.array([float(r[3]) for r in rows]); g = np.array([float(r[4]) for r in rows])
         tw, fw = t[m], f[m]
         n = len(fw)
         line = f"{a}: n={n}"
@@ -56,7 +88,7 @@ def main(argv):
             continue
         srt = np.sort(fw)[::-1]
         print(f"  top25={np.round(srt[:25],1).tolist()}")
-        idx = np.flatnonzero(m & (f > 40))
+        idx = np.flatnonzero(spikes)
         print("  spikes (t_rel, frame, cpu, gpu):")
         for i in idx:
             prev_ms = f"{f[i - 1]:.1f}" if i > 0 else "n/a"
@@ -64,7 +96,8 @@ def main(argv):
             print(f"   {t[i]-t0:7.2f} {f[i]:6.1f} cpu {c[i]:6.1f} gpu {g[i]:6.1f}  prev {prev_ms} next {next_ms}")
         if len(idx) > 1:
             print("  intervals:", np.round(np.diff(t[idx]), 2).tolist())
+    return status
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))
