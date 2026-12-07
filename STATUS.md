@@ -4314,3 +4314,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b679-s25/plansze.py`, obejrzeć PNG i zapisać raport.
 - Krok 5. Obejrzano PNG wykresów i archiwalne kadry High clear/overcast. WYNIKI.md z dowodami i propozycjami wpisów skopiowano do artefaktów centralnych i zweryfikowano SHA-256. Świeże kadry pozostają do odbioru. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show 4e4e5cd69`, następnie planowa kontrola Unity według WYNIKI.md.
+
+## codex-b681-s25 · B-681
+
+- Krok 1. Raporty WYNIKI.md, HANDOVER, ADR 0145 i historia kodu potwierdzają otwarte B-681. Prędkość i kąt wchodzą bezpośrednio przez float, poza walidacją kół i sprzęgu.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b681-s25/proba.ps1 -Faza przed` po przygotowaniu sondy na wejściach rundy 140.
