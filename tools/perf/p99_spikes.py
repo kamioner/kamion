@@ -4,7 +4,8 @@ Arguments: gate3 timestamps (artifacts/gate3/<ts>/RFGL34SJYDZ/drive/frametimes.c
 frametimes.csv (tools/perf/phone-p99.ps1 output) or CSV paths. The window starts 25 s after the first frame (load),
 as in device-metrics.ps1. Spike neighbors are adjacent rows in the full CSV, including warm-up, and are shown in ms
 or as `n/a` when absent. An empty analysis window is reported as `n=0`. `--summary` prints one line per run only.
-Invalid frame_ms in the window or next to a spike rejects that CSV in either mode. The batch continues and exits 1.
+Invalid t_s anywhere, or invalid frame_ms in the window or next to a spike, rejects that CSV in either mode.
+The batch continues and exits 1.
 If logcat.txt sits next to the CSV, [SPIKE] lines
 (spike_probe 1) are summarised: count, how many had a GC, positions.
 """
@@ -24,7 +25,7 @@ def resolve(a):
     return os.path.join(BASE, a, 'RFGL34SJYDZ', 'drive', 'frametimes.csv')
 
 
-def parse_frame_ms(value):
+def parse_number(value):
     try:
         return float(value)
     except ValueError:
@@ -47,9 +48,18 @@ def main(argv):
                 rows.append(row)
                 line_numbers.append(line_number)
                 line_number = reader.line_num + 1
-        t = np.array([float(r[1]) for r in rows])
+        time_fields = [r[1] if len(r) > 1 else '' for r in rows]
+        t = np.array([parse_number(value) for value in time_fields])
+        invalid = np.flatnonzero(~np.isfinite(t))
+        if invalid.size:
+            i = invalid[0]
+            print(f"{p}:{line_numbers[i]}: t_s must be a finite number "
+                  f"(got {time_fields[i]!r})", file=sys.stderr)
+            status = 1
+            continue
+
         frame_fields = [r[2] if len(r) > 2 else '' for r in rows]
-        f = np.array([parse_frame_ms(value) for value in frame_fields])
+        f = np.array([parse_number(value) for value in frame_fields])
         t0 = t[0] if rows else 0.0
         m = t >= t0 + 25
         spikes = m & (f > 40)

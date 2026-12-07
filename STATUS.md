@@ -4084,3 +4084,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok (z `tools/perf`): `$env:PYTHONPATH = Join-Path (Get-Location) 'src'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
 - Krok 3. Odbiór offline zakończony. Perfgate 163/163, cztery bramki GIS 77/77. Obejrzano wykresy przed i po oraz archiwalne ujęcia High clear/overcast z delty 2. Raport i 30 plików dowodowych skopiowano do centralnego `artifacts/codex-b638-s25` z weryfikacją SHA-256. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff e2bb58a83..codex-b638-s25 -- tools/perf`, potem `perfgate check <katalog-pomiaru>` przy planowym odbiorze mobilnym.
+
+## codex-b640-s25 · B-640
+
+- Krok 1. Raport rundy 121, HANDOVER, ADR 0177 i historia pliku potwierdzają otwarte B-640. B-379 sprawdza sąsiedztwo skoków, B-615 waliduje frame_ms. Obecny parser t_s nadal podaje NaN do maski i przerywa partię przy tekście.
+- Następny krok (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B p99_spikes.py --summary ../../artifacts/codex-b640-s25/wejscia/nan-skok.csv ../../artifacts/codex-b640-s25/wejscia/kontrola.csv`.
+
+- Krok 2. Sonda przed zmianą odtworzyła ciche odrzucenie skoku w pełnym raporcie i skrócie (5 → 4 klatki, 3 → 2 skoki, p99 54,80 → 49,85 ms). Inf daje kod 0, tekst i fizycznie brakujące pole kończą się tracebackiem. Poprawiono przekazywanie --summary w sondzie i powtórzono bazę.
+- Następny krok po wdrożeniu (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/test_p99_spikes.py`.
+
+- Krok 3. Dodano walidację t_s przed wyznaczeniem okna, diagnostykę CSV i testy obu trybów CLI. ADR 0177 opisuje zachowanie partii.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b640-s25/proba.ps1 po`, następnie pełne perf, cztery bramki GIS i audio przez test-audio.ps1.
+
+- Krok 4. Sonda potwierdziła 10 odrzuceń i 2 kontynuacje partii w obu trybach. Cztery pary plików stdout poprawnych śladów są identyczne. Obejrzano PNG przed/po i archiwum High. Zweryfikowano skróty czterech źródłowych kadrów i ich metadanych. Perf 179/179, GIS 77/77.
+- Następny krok: `Get-Content artifacts/codex-b640-s25/pytest-audio.log -Tail 10` po zakończeniu test-audio.ps1, potem publikacja i sprawdzenie kopii dowodów.
+
+- Krok 5. Audio 354/354 (jedno istniejące ostrzeżenie Welcha). Raport i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 wszystkich 112 kopii.
+- Następny krok lidera po publikacji #12: `git diff 9ffa362e4..codex-b640-s25`, integracja oraz kontrola A16 Low i High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.

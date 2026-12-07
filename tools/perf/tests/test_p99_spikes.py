@@ -76,6 +76,42 @@ def test_empty_window_has_no_spike_rows(report, frames):
 
 
 @pytest.mark.parametrize("options", [(), ("--summary",)])
+@pytest.mark.parametrize(("line", "value"), [
+    (2, "NaN"),
+    (3, "brak"),
+    (8, "NaN"),
+    (8, "Inf"),
+    (8, "-Inf"),
+    (8, "brak"),
+    (8, ""),
+    (8, None),
+])
+def test_invalid_timestamp_rejects_csv_and_continues(write_csv, invoke, line, value, options):
+    frames = [(100, 16), (124.9, 12), (125, 50), (126, 19), (127, 45), (128, 35), (129, 55)]
+    invalid = write_csv(frames, "invalid.csv")
+    valid = write_csv(frames, "valid.csv")
+    lines = invalid.read_text(encoding="utf-8").splitlines()
+    fields = lines[line - 1].split(",")
+    if value is None:
+        lines[line - 1] = fields[0]
+    else:
+        fields[1] = value
+        lines[line - 1] = ",".join(fields)
+    invalid.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    expected_code, expected_output = invoke(*options, valid)
+    code, output = invoke(*options, invalid, valid)
+
+    assert expected_code == 0
+    assert code == 1
+    assert output.out == expected_output.out
+    assert output.out.startswith(f"{valid}: n=5 p50=45.00 p95=54.00 p99=54.80 >40:3")
+    assert output.err.splitlines() == [
+        f"{invalid}:{line}: t_s must be a finite number (got {(value or '')!r})"
+    ]
+
+
+@pytest.mark.parametrize("options", [(), ("--summary",)])
 @pytest.mark.parametrize("value", ["NaN", "brak", "Inf", "-Inf", -1, ""])
 def test_invalid_frame_in_window_rejects_csv(write_csv, invoke, value, options):
     path = write_csv([(100, 16), (124.9, 12), (125, value), (126, 50)])
