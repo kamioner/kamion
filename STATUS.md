@@ -4232,3 +4232,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 133, HANDOVER, raporty centralne, historia parsera i ADR 0266 potwierdzają otwarte B-666. Na bazie istnieje kontrola kompletności poszczególnych prób.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b666-s25/proba.py przed` po przygotowaniu sondy na śladzie B-223.
+- Krok 2. Sonda przed zmianą potwierdziła kod 0 dla obu rodzajów, dla każdego osobno i dla dwóch prób tego samego rodzaju. Próby urwane lub wadliwe zwracają 2.
+- Następny krok: `git diff -- tools/pcperf/startup_trace.py tools/pcperf/tests/test_startup_trace.py docs/adr/0266-bramki-budzety-pc.md` po dodaniu trybu odbioru.
