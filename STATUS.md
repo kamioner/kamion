@@ -3942,3 +3942,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b613-s25/proba.py po`.
 - Krok 2. Błędne kadry trafiają do stderr i listy errors. Dotknięty zestaw ma status partial, a CLI zapisuje raport i zwraca kod 2. Próby po zmianie dają 1/2 clear i 1/1 overcast, a pięć testów skryptu przechodzi.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Testy ciemnych tonów oraz cztery wymagane pliki GIS: 82 zaliczone (63,41 s). Dowód w artifacts/codex-b613-s25/pytest.log.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b613-s25/proba.py plansza`, następnie porównanie archiwum High i publikacja WYNIKI.md.
