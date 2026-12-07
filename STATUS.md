@@ -4130,3 +4130,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r125-s25 — odtworzenie i deduplikacja
 - Sprawdzono indeks 1037 raportów, w tym 115 rund 10–124, oraz historię i reguły obu pomiarów. Sonda potwierdziła 13 → 12 czystych przekroczeń D69 po uszkodzeniu `t_s` i 60 → 0 pikseli zacieków po rozjaśnieniu obu wejść o jeden poziom.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py tests/scripts/test_runoff_ab.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-backlog-r125-s25 — raport gotowy
+- B-648 i B-649 mają osobne pliki zleceń i kryteria odbioru. Pytest 236/236, w tym cztery wymagane zestawy GIS. Obejrzano PNG sond i archiwum High clear/overcast. Kopia centralna zweryfikowana SHA-256 dla 93 plików.
+- Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia 0. Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r125-s25/WYNIKI.md'` i zlecić obie pozycje osobno.
