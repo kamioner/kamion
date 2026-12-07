@@ -4435,3 +4435,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b419r-s25 — B-419/B-648, reprodukcja
 - Na bazie 77f4335e6 wszystkie 11 oryginalnych śladów ADR 0333 odrzucono w domyślnym oknie na pierwszym rekordzie. W E2 ten sam błąd zasłania puste i wąskie okno. Obie kontrole B-648 zwracają 14 klatek i 13 czystych przekroczeń. Wszystkie 10 uszkodzonych kopii odrzucono.
 - W źródle builda #5 (770ea8d900) pierwsza klatka może użyć odczytu zegara z początku Update sprzed odczytu w BeginWindow. Następny krok po poprawce: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
+
+### codex-b419r-s25 — B-419/B-648, poprawka parsera
+- Pierwszy rekord frames.csv może mieć ujemny czas względny, gdy przeliczony czas playera jest skończony i nieujemny. Walidacja dalszych rekordów i frametimes.csv nadal odrzuca ujemne znaczniki.
+- Sonda potwierdziła 11/11 zaliczonych oryginalnych śladów, E2 domyślne 5141/1 zakłócone, wąskie 1/1 zakłócone, puste kod 2 z no_frames_in_window. Wszystkie 10 uszkodzonych kopii B-648 nadal zwracają invalid_frame_timestamp. Następny krok: `git diff --check 77f4335e6 HEAD` po weryfikacji testów i zapisaniu raportu.

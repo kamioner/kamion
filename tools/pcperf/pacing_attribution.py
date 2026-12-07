@@ -74,8 +74,8 @@ class FrameTimestampError(ValueError):
         self.path = path
         self.line = line
         self.value = value
-        super().__init__(f"{path}: CSV line {line}: t_s={value!r} must be a finite, non-negative source "
-                         "timestamp with a finite player time")
+        super().__init__(f"{path}: CSV line {line}: t_s={value!r} must yield a finite, non-negative "
+                         "player time; only the first frames.csv record may precede the recording start")
 
 
 class DuplicateCsvColumnsError(ValueError):
@@ -145,13 +145,15 @@ def read_frames(run: Path, t_min: float = 0.0, t_max: float = math.inf) -> list[
                 validate_csv_columns(reader, p, FRAME_FIELDS)
                 # Boot diagnostics already use the player clock.
                 shift = window_start_s(run) if name == "frames.csv" else 0.0
-                for row in reader:
+                for index, row in enumerate(reader):
                     timestamp = row.get("t_s")
                     t = _f(timestamp)
-                    if t is None or t < 0:
+                    # Older recorders could sample the first frame just before BeginWindow.
+                    first_relative_frame = name == "frames.csv" and index == 0
+                    if t is None or (t < 0 and not first_relative_frame):
                         raise FrameTimestampError(p, reader.line_num, timestamp)
                     t += shift
-                    if not math.isfinite(t):
+                    if not math.isfinite(t) or t < 0:
                         raise FrameTimestampError(p, reader.line_num, timestamp)
                     if not t_min <= t <= t_max:
                         continue

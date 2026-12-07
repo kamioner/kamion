@@ -115,9 +115,12 @@ Wnioski:
   Żądany JSON zastępuje wcześniejszy raport diagnozą bez liczników D69. Walidacja czasu trwania
   obejmuje wyłącznie wiersze z poprawnym znacznikiem czasu w oknie.
 
-- B-648. W obu formatach CSV każdy znacznik `t_s` musi być skończony i nieujemny na zegarze
-  źródłowym. Walidacja poprzedza przesunięcie i wybór okna. Zero jest prawidłowe. Czas na
-  zegarze playera po przesunięciu też musi być skończony. Błąd daje kod 2 i `invalid_frame_timestamp`
+- B-648. Każdy znacznik `t_s` musi być skończony. Walidacja przed wyborem okna wymaga nieujemnego
+  czasu źródłowego i skończonego, nieujemnego czasu na zegarze playera po przesunięciu.
+  Pierwszy rekord `frames.csv` może mieć ujemny czas względny, jeśli czas playera spełnia ten warunek.
+  W archiwum buildu #5 zegar pierwszej klatki mógł zostać odczytany przed ustaleniem początku zapisu.
+  Klatka zachowuje swój przeliczony czas przy wyborze okna B-419.
+  Błąd daje kod 2 i `invalid_frame_timestamp`
   z plikiem, fizyczną linią CSV, polem i wartością. Żądany JSON zastępuje wcześniejszy raport
   diagnozą bez liczników D69.
 

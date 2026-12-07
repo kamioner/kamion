@@ -244,6 +244,27 @@ def test_zero_frame_timestamp_on_inclusive_window_bounds(tmp_path, name, player_
     assert pa.read_frames(tmp_path, player_time, player_time) == [(player_time, 55)]
 
 
+def test_archived_first_relative_frame_is_selected_on_player_clock(tmp_path):
+    start = 5.74002640589569
+    (tmp_path / "frames.csv").write_text("t_s,frame_ms\n\n-0.0002,1551.208\n0.0438,34.811\n",
+                                        encoding="utf-8")
+    (tmp_path / "run.json").write_text(json.dumps({
+        "recording": {"windowStartRealtime_s": start},
+    }), encoding="utf-8")
+    assert pa.read_frames(tmp_path, 5.7398, 5.74) == [(start - 0.0002, 1551.208)]
+    assert pa.read_frames(tmp_path, 0, 3) == []
+
+
+@pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 0)])
+def test_first_frame_before_player_start_is_rejected(tmp_path, name, shift):
+    (tmp_path / name).write_text("t_s,frame_ms\n-0.0002,50\n", encoding="utf-8")
+    (tmp_path / "run.json").write_text(json.dumps({
+        "recording": {"windowStartRealtime_s": shift},
+    }), encoding="utf-8")
+    with pytest.raises(pa.FrameTimestampError, match=r"CSV line 2: t_s='-0.0002'"):
+        pa.read_frames(tmp_path)
+
+
 @pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 20)])
 def test_cli_requires_frames_in_selected_window(tmp_path, capsys, name, shift):
     (tmp_path / name).write_text("t_s,frame_ms\n1,55\n2,60\n4,16\n", encoding="utf-8")
@@ -315,7 +336,8 @@ def test_invalid_frame_timestamp_replaces_gate_report(tmp_path, capsys, name, sh
     assert pa.main(args) == 2
     diagnostic = capsys.readouterr()
     assert not diagnostic.out
-    error = f"{path}: CSV line 9: t_s={bad_value!r} must be a finite, non-negative source timestamp with a finite player time"
+    error = (f"{path}: CSV line 9: t_s={bad_value!r} must yield a finite, non-negative "
+             "player time; only the first frames.csv record may precede the recording start")
     assert diagnostic.err == f"invalid_frame_timestamp: {error}\n"
     assert json.loads(output.read_text(encoding="utf-8")) == {
         "status": "invalid_frame_timestamp", "error": error, "path": str(path),
