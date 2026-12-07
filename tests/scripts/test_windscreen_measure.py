@@ -1,7 +1,7 @@
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, PngImagePlugin
 import pytest
 
 from tools.rendering import windscreen_measure
@@ -107,7 +107,8 @@ def test_acceptance_requires_full_matrix(tmp_path, monkeypatch, capsys, omitted)
             expected_outputs.update(f"{kind}_High-{light}_{cam}.jpg" for kind in ("pair", "diff"))
             for side in ("before", "after"):
                 if (side, light, cam) not in omitted:
-                    write_frame(tmp_path / side, f"High-{light}", cam, (192, 108))
+                    gray = 96 if light == "clear" else 128
+                    write_frame(tmp_path / side, f"High-{light}", cam, (192, 108), gray=gray)
     monkeypatch.setattr(
         sys, "argv",
         ["windscreen_measure", str(tmp_path / "before"), str(tmp_path / "after"), str(out),
@@ -132,6 +133,54 @@ def test_acceptance_requires_full_matrix(tmp_path, monkeypatch, capsys, omitted)
         assert f"High-{light}/{cam}: missing paired PNG ({side}): {path}" in stderr
     assert stderr.count("missing paired PNG") == len(omitted)
     assert not out.exists()
+
+
+@pytest.mark.parametrize("side, encoding", [
+    ("after", "copy"),
+    ("after", "metadata"),
+    ("before", "rgba"),
+])
+def test_acceptance_rejects_repeated_rgb_frames(tmp_path, monkeypatch, capsys, side, encoding):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    paths = {}
+    for root in (before, after):
+        paths[root.name, "clear"] = write_frame(root, "High-clear", "cab-driver", (192, 108))
+        paths[root.name, "overcast"] = write_frame(root, "High-overcast", "cab-driver", (192, 108), gray=128)
+    clear, overcast = (paths[side, light] for light in ("clear", "overcast"))
+    if encoding == "copy":
+        overcast.write_bytes(clear.read_bytes())
+    else:
+        metadata = PngImagePlugin.PngInfo()
+        metadata.add_text("probe", "same RGB frame")
+        with Image.open(clear) as source:
+            frame = source.convert("RGBA" if encoding == "rgba" else "RGB")
+            if encoding == "rgba":
+                frame.putalpha(32)
+            frame.save(overcast, pnginfo=metadata)
+        assert clear.read_bytes() != overcast.read_bytes()
+    argv = ["windscreen_measure", str(before), str(after), str(out)]
+    acceptance = ["--tier", "High", "--lighting", "clear", "overcast", "--cameras", "cab-driver"]
+    monkeypatch.setattr(sys, "argv", [*argv, *acceptance])
+
+    with pytest.raises(SystemExit) as error:
+        windscreen_measure.main()
+
+    assert error.value.code == 2
+    stderr = capsys.readouterr().err
+    assert f"duplicate RGB frame across lighting presets ({side}, cab-driver)" in stderr
+    assert str(clear) in stderr and str(overcast) in stderr
+    assert not out.exists()
+
+    monkeypatch.setattr(sys, "argv", argv)
+    windscreen_measure.main()
+    previous_outputs = {path.name: path.read_bytes() for path in out.iterdir()}
+    assert len(previous_outputs) == 5
+
+    monkeypatch.setattr(sys, "argv", [*argv, *acceptance])
+    with pytest.raises(SystemExit) as error:
+        windscreen_measure.main()
+    assert error.value.code == 2
+    assert {path.name: path.read_bytes() for path in out.iterdir()} == previous_outputs
 
 
 @pytest.mark.parametrize("acceptance", [[], ["--tier", "High", "--lighting", "clear", "--cameras", "cab-dash"]])
