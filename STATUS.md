@@ -4484,3 +4484,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b710-s25 — B-710, reprodukcja
 - Raport rundy 152, HANDOVER i historia skryptu potwierdzają otwarte B-710. Na c0dcc46d7 alfa 0 na magencie daje kod 0 i 2/2 ilorazy w obu pogodach. Odczytano ADR 0049 oraz odbiory B-577 i B-665.
 - Następny krok po wdrożeniu kontroli maski: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_paint_contrast.py`.
+
+### codex-b710-s25 — B-710, walidacja maski
+- `--require-ratios` odrzuca maskę z niepełną alfą przed pomiarem. Odrzucony alias daje kod 1, a poprawny alias może dostarczyć pomiar. Regresje obejmują RGB, RGBA 255/254/0, tRNS i zmianę tylko w jednej pogodzie.
+- Skrypt kontrastu i cztery zestawy GIS: 133 zaliczone. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b710-s25/proba.py`.

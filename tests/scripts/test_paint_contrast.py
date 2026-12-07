@@ -335,3 +335,88 @@ def test_require_ratios_requires_expected_ids(tmp_path, monkeypatch, capsys):
     assert exc.value.code == 2
     assert "--require-ratios requires --expect-cameras" in capsys.readouterr().err
     assert not output.exists()
+
+
+@pytest.mark.parametrize(
+    ("encoding", "changed_weathers"),
+    [
+        ("RGB", (0, 1)),
+        (255, (0, 1)),
+        (0, (0, 1)),
+        (254, (0, 1)),
+        ("tRNS", (0, 1)),
+        ("unused tRNS", (0, 1)),
+        (0, (0,)),
+        (254, (1,)),
+    ],
+)
+def test_require_ratios_rejects_transparent_masks(tmp_path, monkeypatch, capsys, encoding, changed_weathers):
+    weathers = (tmp_path / "clear", tmp_path / "overcast")
+    camera, control = "g3a_eye_s0262", "g3b_eye_s1582"
+    expected = f"{camera},{control}"
+    has_transparency = encoding in (0, 254, "tRNS")
+    diagnostics = []
+    for index, (weather, asphalt, control_asphalt) in enumerate(zip(weathers, (90, 120), (60, 90))):
+        write_frame(weather, camera, asphalt)
+        write_frame(weather, control, control_asphalt)
+        if index not in changed_weathers:
+            continue
+        path = weather / f"{camera}_mask.png"
+        with Image.open(path) as source:
+            mask = source.copy()
+        if isinstance(encoding, int):
+            alpha = Image.new("L", mask.size, 255)
+            ImageDraw.Draw(alpha).rectangle((35, 54, 64, 82), fill=encoding)
+            mask.putalpha(alpha)
+            mask.save(path)
+        elif encoding == "tRNS":
+            mask.save(path, transparency=(255, 0, 255))
+        elif encoding == "unused tRNS":
+            mask.save(path, transparency=(0, 255, 0))
+        if has_transparency:
+            diagnostics.append(f"{weather}: camera {camera}: mask {path.name} must be fully opaque")
+
+    output = tmp_path / "metrics.json"
+    exploratory = run_report(monkeypatch, output, *weathers, expected=expected)
+    assert capsys.readouterr().err == ""
+    accepted = run_report(
+        monkeypatch, output, *weathers, expected=expected, require_ratios=True, exit_code=int(bool(diagnostics)),
+    )
+    assert capsys.readouterr().err.splitlines() == diagnostics
+    for index, (weather, control_ratio, full_median) in enumerate(zip(weathers, (3.0, 2.0), (2.5, 1.75))):
+        original, measured = exploratory[str(weather)], accepted[str(weather)]
+        assert original["_summary"]["valid_ratio_frames"] == 2
+        assert original["_summary"]["ratio_display_median"] == full_median
+        if has_transparency and index in changed_weathers:
+            assert set(measured) == {control, "_summary"}
+            assert measured[control] == original[control]
+            assert measured["_summary"]["valid_ratio_frames"] == 1
+            assert measured["_summary"]["ratio_display_median"] == control_ratio
+        else:
+            assert measured == original
+
+
+@pytest.mark.parametrize("transparent", ["g3a-eye-s0262", "g3a_eye_s0262"])
+def test_transparent_alias_does_not_hide_opaque_camera(tmp_path, monkeypatch, capsys, transparent):
+    aliases = ("g3a-eye-s0262", "g3a_eye_s0262")
+    valid = aliases[1] if transparent == aliases[0] else aliases[0]
+    for alias in aliases:
+        write_frame(tmp_path, alias, 90)
+    path = tmp_path / f"{transparent}_mask.png"
+    with Image.open(path) as source:
+        mask = source.convert("RGBA")
+    # A single transparent background pixel invalidates the mask too.
+    mask.putpixel((0, 0), (0, 0, 0, 254))
+    mask.save(path)
+
+    report = run_report(
+        monkeypatch, tmp_path / "metrics.json", tmp_path,
+        expected="g3a_eye_s0262", require_ratios=True, exit_code=1,
+    )[str(tmp_path)]
+
+    assert set(report) == {valid, "_summary"}
+    assert report["_summary"]["valid_ratio_frames"] == 1
+    assert report[valid]["ratio_display"] == 2.0
+    assert capsys.readouterr().err.splitlines() == [
+        f"{tmp_path}: camera g3a_eye_s0262: mask {path.name} must be fully opaque",
+    ]
