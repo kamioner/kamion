@@ -3996,3 +3996,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. B-624: zmiana tylko `family` obniża zgodność SHA manifestu 1/1 → 0/1 przy kodzie 0. B-625: ukryty wpis lub nagłówek daje fałszywe pokrycie 1/1. B-626: pominięto jawny status i datę ADR 0357 i 0358, dodatkowo pięć szkiców traci deklarację statusu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/audio/tests/test_limit_clip_peaks.py tools/licenses/tests/test_audit.py tests/scripts/test_adr_index.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` z SoundFile i CFFI z istniejącego cache uv na `PYTHONPATH`.
+
+- Krok 3. Wszystkie 101 testów zaliczone (75,44 s), w tym cztery bramki GIS. Obejrzano planszę sond i cztery archiwalne kadry High clear i overcast, zweryfikowano metadane i SHA-256 źródeł.
+- Następny krok: `robocopy artifacts/codex-backlog-r115-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r115-s25 /E /XD .git`, następnie sprawdzić linki i sumy dowodów.
