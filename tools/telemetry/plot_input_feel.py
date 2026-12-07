@@ -15,12 +15,15 @@ finite values, including the lateral target.
 Timestamps must be strictly increasing in CSV order.
 A/B traces must start and end at the same recorded times. Invalid inputs are reported by
 case and side before any PNG is written (exit 2).
+For A/B acceptance, --max-gap-seconds limits the interval between consecutive samples
+on both sides using the decimal timestamps recorded in the CSV.
 """
 from __future__ import annotations
 
 import argparse
 import csv
 import math
+from decimal import Decimal, InvalidOperation, ROUND_CEILING, localcontext
 from pathlib import Path
 
 import matplotlib
@@ -37,9 +40,20 @@ PANELS = [("cmd", "Komenda (klawisz -1/0/1 / gałka) [-]"), ("column_deg", "Kier
 REQUIRED_COLUMNS = ("t", *(key for key, _ in PANELS), "target_m")
 
 
-def load(p: Path) -> dict[str, np.ndarray]:
+def positive_seconds(raw: str) -> Decimal:
+    try:
+        value = Decimal(raw)
+    except InvalidOperation:
+        raise argparse.ArgumentTypeError("expected a finite positive number of seconds") from None
+    if not value.is_finite() or value <= 0:
+        raise argparse.ArgumentTypeError("expected a finite positive number of seconds")
+    return value
+
+
+def load(p: Path, max_gap_seconds: Decimal | None = None) -> dict[str, np.ndarray]:
     samples = {key: [] for key in REQUIRED_COLUMNS}
     lines = []
+    recorded_times = []
     with p.open(newline="") as f:
         reader = csv.DictReader(f)
         fields = reader.fieldnames or []
@@ -62,6 +76,11 @@ def load(p: Path) -> dict[str, np.ndarray]:
                 if not math.isfinite(value):
                     raise ValueError(f"CSV line {reader.line_num}: column {key} has non-finite value {raw!r}")
                 values.append(value)
+            if max_gap_seconds is not None:
+                try:
+                    recorded_times.append(Decimal(row["t"]))
+                except InvalidOperation:
+                    raise ValueError(f"CSV line {reader.line_num}: invalid decimal timestamp {row['t']!r}") from None
     if not lines:
         raise ValueError("no samples")
     trace = {key: np.array(values) for key, values in samples.items()}
@@ -74,6 +93,19 @@ def load(p: Path) -> dict[str, np.ndarray]:
             f"timestamps must strictly increase: CSV line {lines[current]} has {t[current]} s, "
             f"previous sample at line {lines[previous]} has {t[previous]} s"
         )
+    if max_gap_seconds is not None:
+        with localcontext() as context:
+            # Keep the limit representable and round upward so an excess cannot round down to it.
+            context.prec = max(context.prec, len(max_gap_seconds.as_tuple().digits))
+            context.rounding = ROUND_CEILING
+            for current, (start, end) in enumerate(zip(recorded_times, recorded_times[1:]), start=1):
+                gap = end - start
+                if gap > max_gap_seconds:
+                    raise ValueError(
+                        f"timestamp gap {gap} s exceeds limit {max_gap_seconds} s: "
+                        f"CSV line {lines[current - 1]} has {start} s, "
+                        f"CSV line {lines[current]} has {end} s"
+                    )
     return trace
 
 
@@ -82,10 +114,14 @@ def main() -> None:
     ap.add_argument("dirs", nargs="+", type=Path)
     ap.add_argument("--cases", required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--max-gap-seconds", type=positive_seconds,
+                    help="maximum allowed interval between consecutive samples on each side of an A/B comparison")
     a = ap.parse_args()
     if len(a.dirs) > 2:
         ap.error("expected one directory for a single series or two directories for an A/B comparison")
     comparison = len(a.dirs) == 2
+    if a.max_gap_seconds is not None and not comparison:
+        ap.error("--max-gap-seconds requires two directories for an A/B comparison")
     styles = [("#8a8980", "przed"), ("#2a78d6", "po")] if comparison else [("#2a78d6", "")]
     sources = list(zip(styles, a.dirs))
     cases = a.cases.split(",")
@@ -106,7 +142,7 @@ def main() -> None:
         for (_, label), directory in sources:
             path = directory / f"{case}.csv"
             try:
-                trace = load(path)
+                trace = load(path, a.max_gap_seconds)
                 if comparison:
                     t = trace["t"]
                     ranges.append((float(t[0]), float(t[-1])))

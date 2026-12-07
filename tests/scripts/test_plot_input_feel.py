@@ -15,9 +15,9 @@ def write_trace(directory, case, value=0, times=(0,)):
             writer.writerow([time, 0, *[value] * len(plot_input_feel.PANELS)])
 
 
-def run_plot(monkeypatch, dirs, cases, out):
+def run_plot(monkeypatch, dirs, cases, out, *options):
     monkeypatch.setattr(sys, "argv", ["plot_input_feel.py", *map(str, dirs),
-                                     "--cases", cases, "--out", str(out)])
+                                     "--cases", cases, "--out", str(out), *options])
     plot_input_feel.main()
 
 
@@ -199,3 +199,54 @@ def test_complete_traces_publish_the_expected_series(tmp_path, monkeypatch, comp
 
     assert (out / "case.png").is_file()
     assert observed == ([([0, 1], ["przed", "po"])] if comparison else [([1], [])])
+
+
+def test_gap_equal_to_limit_preserves_the_png(tmp_path, monkeypatch):
+    before, after, baseline, checked = (tmp_path / name for name in ("before", "after", "baseline", "checked"))
+    write_trace(before, "case", times=("29.93", "29.95", "29.97", "29.99"))
+    write_trace(after, "case", value=1, times=("29.93", "29.94", "29.95", "29.97", "29.99"))
+
+    run_plot(monkeypatch, [before, after], "case", baseline)
+    run_plot(monkeypatch, [before, after], "case", checked, "--max-gap-seconds", "0.02")
+
+    assert (baseline / "case.png").read_bytes() == (checked / "case.png").read_bytes()
+
+
+@pytest.mark.parametrize(("side", "gap"), [("przed", "0.04"), ("po", "0.04"), ("po", "0.020000000000001")])
+def test_gap_above_limit_blocks_the_entire_batch(tmp_path, monkeypatch, capsys, side, gap):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    invalid_dir = after if side == "po" else before
+    full_times = ("0.01", "0.03", "0.05", "0.07")
+    gap_times = ("0.01", "0.05", "0.07") if gap == "0.04" else ("0.01", "0.030000000000001", "0.05", "0.07")
+    for directory in (before, after):
+        write_trace(directory, "complete", times=full_times)
+        write_trace(directory, "gap", times=gap_times if directory == invalid_dir else full_times)
+    invalid_path = invalid_dir / "gap.csv"
+    lines = invalid_path.read_text().splitlines()
+    lines.insert(2, "")
+    invalid_path.write_text("\n".join(lines) + "\n")
+
+    with pytest.raises(SystemExit) as result:
+        run_plot(monkeypatch, [before, after], "complete,gap", out, "--max-gap-seconds", "0.02")
+
+    assert result.value.code == 2
+    assert (f"gap ({side}): {invalid_path}: timestamp gap {gap} s exceeds limit 0.02 s: "
+            f"CSV line 2 has 0.01 s, CSV line 4 has {gap_times[1]} s") in capsys.readouterr().err
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("limit", ["invalid", "0", "-1", "NaN", "Infinity"])
+def test_invalid_gap_limit_is_rejected(tmp_path, monkeypatch, capsys, limit):
+    with pytest.raises(SystemExit) as result:
+        run_plot(monkeypatch, [tmp_path, tmp_path], "case", tmp_path / "out", f"--max-gap-seconds={limit}")
+
+    assert result.value.code == 2
+    assert "--max-gap-seconds: expected a finite positive number of seconds" in capsys.readouterr().err
+
+
+def test_gap_limit_requires_an_ab_comparison(tmp_path, monkeypatch, capsys):
+    with pytest.raises(SystemExit) as result:
+        run_plot(monkeypatch, [tmp_path], "case", tmp_path / "out", "--max-gap-seconds", "0.02")
+
+    assert result.value.code == 2
+    assert "--max-gap-seconds requires two directories" in capsys.readouterr().err
