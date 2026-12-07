@@ -4029,3 +4029,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r118-s25
 - Krok 1. Przeczytano reguły, anti-slop, raport rundy 117 i sekcję przekazania. Runda 117 kończy się B-632. Zakres audytu ograniczono do prac offline poza ścieżką budowy #12.
 - Następny krok: `git ls-files tools scripts docs/owner/*BACKLOG*` i porównanie kandydatów z WYNIKI.md.
+
+- Krok 2. Sprawdzono centralne raporty, archiwum rund 10–117, backlog, HANDOVER i historię plików. Wybrano trzy hipotezy dotyczące niezależnych narzędzi. Kontekst: ADR 0140, 0145, 0266 i B-226.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r118-s25/proba.py artifacts/codex-backlog-r118-s25`.
