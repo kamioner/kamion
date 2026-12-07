@@ -4262,3 +4262,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf z `tools/perf` i skrypt audio.
 - Krok 4. Offline zaliczono 582 PC/GIS, 186 perf i 374 audio. Audio zgłosiło jedno ostrzeżenie Welcha. Obejrzano PNG CLI przed i po oraz archiwalne ujęcia High clear/overcast.
 - Następny krok lidera po publikacji #12: `git show f1cd48363`, następnie odbiór Win64 High/60 i świeże kadry według WYNIKI.md. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
+
+## codex-b674-s25 · B-674
+
+- Krok 1. Raport rundy 136, raporty centralne, HANDOVER, historia kodu i ADR 0328 potwierdzają otwarte B-674. Punkt wejścia CLI przekazuje dowolną wartość `chars.get()` do analizy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b674-s25/proba.py przed` po przygotowaniu sondy.
