@@ -4216,3 +4216,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Perf: 186 zaliczonych, audio: 367 zaliczonych i jedno ostrzeżenie Welcha. WYNIKI.md, PNG, sonda i logi opublikowane w centralnych artefaktach i zweryfikowane SHA-256. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff a231e7050..codex-b661-s25`, potem próby A/B 0/0 i 0/1 oraz High clear i overcast według WYNIKI.md.
+
+## codex-backlog-r133-s25 · runda 133
+
+- Krok 1. Przeczytano reguły, rundę 132 i kontrakty ADR. Wybrano do sondy pokrycie zimnego i ponownego startu oraz integralność pliku w audycie klipów. Baza `e1854a81d`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r133-s25/proba.py artifacts/codex-backlog-r133-s25/dowody`.
