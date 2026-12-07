@@ -4167,3 +4167,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b654-s25 — implementacja i regresja
 - Wspólny dekoder nakłada sparse na bazę z bufora albo z zer, przed konwersją i normalizacją. Nieprawidłowy indeks przerywa pomiar z numerem akcesora.
 - Pytest: 133/133, w tym 56 testów audytu i 77 testów GIS. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/rendering/thin_shadow_audit.py --glb artifacts/codex-b654-s25/inputs/sparse/test.glb --out artifacts/codex-b654-s25/after/sparse.json --texel 0.125 --check` (oczekiwany kod 1).
+
+### codex-b654-s25 — odbiór offline
+- GLB sparse po poprawce daje 0,203 × 0,203 m, resolved 0,0 i kod 1. Blender potwierdził 0,203125 m; obejrzano planszę PNG. Lokalny street_props ma 0/6976 akcesorów sparse, raport przed i po identyczny.
+- Raport i dowody skopiowane do artifacts/codex-b654-s25 w katalogu repo głównego. Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/rendering/thin_shadow_audit.py --glb '<street_props.glb wydania #12>' --out '<raport.json>' --texel 0.078 --normal-bias 0.3 --check`.
