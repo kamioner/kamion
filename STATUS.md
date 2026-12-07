@@ -4227,3 +4227,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b664-s25/pytest-*.log -Tail 10` po zakończeniu pytest i przed publikacją WYNIKI.md.
 - Krok 4. Offline zaliczone: 240 testów streamingu i GIS, 186 perf, 367 audio (jedno ostrzeżenie Welcha). Opublikowano WYNIKI.md i dowody, zweryfikowano SHA-256 wszystkich 48 kopii. Świeże kadry i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git cherry-pick 789933839` lub przejęcie gałęzi, potem odbiór obu brzegów i High clear/overcast według WYNIKI.md.
+
+## codex-b667-s25 · B-667
+
+- Krok 1. Przeczytano zasady, raport rundy 133 i ADR-y audio. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-667. Kontrola B-346/B-603 rozlicza ścieżki manifestu, a pomiary opierają się na próbkach zwróconych przez dekoder.
+- Następny krok: `git diff -- tools/audio/clip_audit.py tools/audio/tests/test_clip_audit.py` po dodaniu kontroli długości RIFF i regresji.
