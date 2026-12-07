@@ -55,7 +55,10 @@ wyłącznie klasę II (D70).
 Pełne tabele: `artifacts/drive-feel-s24/input-before|input-after/summary.csv`, wykresy `input-after/png/` (szare = przed).
 Przed zapisem plansz `plot_input_feel.py` sprawdza, czy każda wymagana kolumna (w tym `t` i `target_m`)
 występuje dokładnie raz w nagłówku, oraz sprawdza skończoność
-każdej używanej wartości. Diagnostyka wskazuje przypadek, stronę, plik, kolumnę i pierwszą wadliwą linię CSV.
+każdej używanej wartości. Przed przypisaniem wartości do kolumn porównuje liczbę pól rekordu
+z pełnym nagłówkiem, łącznie z kolumnami dodatkowymi. Przy niezgodności podaje przypadek,
+stronę, ścieżkę, fizyczną linię początku rekordu oraz oczekiwaną i odczytaną liczbę pól.
+Diagnostyka błędu wartości wskazuje także kolumnę.
 Czasy muszą ściśle rosnąć w kolejności CSV również w trybie jednego katalogu. Przy pierwszym cofnięciu
 lub powtórzeniu czasu diagnostyka wskazuje plik,
 stronę oraz wiersze i czasy obu sąsiednich próbek. W trybie A/B oba ślady muszą mieć te same czasy początku

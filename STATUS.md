@@ -4308,3 +4308,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b679-s25/proba.py przed` po przygotowaniu sondy na kopiach keylc80.
 - Krok 2. Próba przed zmianą potwierdza kody 0 dla obu nadmiarów i ubytku zadeklarowanego pola. Wstawienie pola przed kątem zmieniło maksimum z 1,770° na 1,542°. Ubytek wymaganego pola już dawał kod 2 jako błąd wartości.
 - Następny krok: `git diff -- tools/telemetry/plot_input_feel.py tests/scripts/test_plot_input_feel.py docs/adr/0312-sterowanie-pc-limit-boczny-onset-klawisza-lusterko-za-naczepa.md` po wprowadzeniu walidacji.
+- Krok 3. Parser porównuje szerokość rekordu z całym nagłówkiem przed przypisaniem pól. Dodano opis ADR 0312 i sześć regresji, także z polem cytowanym i wielowierszowym oraz pustą linią.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b679-s25/proba.py po`, następnie testy sterowania, GIS, perf i audio.
