@@ -4371,3 +4371,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b694-s25/proba.py przed` po przygotowaniu sondy na PNG rundy 144.
 - Krok 2. Próba na przypiętych PNG odtworzyła `STALE` i 5000 / 2596 px przy wielkich i mieszanych literach. Zapis małymi literami daje 870 / 870 px. Para równoważnych wpisów przechodzi bez błędu.
 - Następny krok: `git diff -- tools/refs/sbs_photometry.py tests/gis/test_sbs_photometry.py` po zmianie klucza SHA-256 i dodaniu regresji.
+- Krok 3. Zwalidowane skróty tworzą wspólny klucz pary w zapisie małymi literami. Dodano regresje dla obu pól, zmienionej cyfry, wadliwej wartości i duplikatów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b694-s25/proba.py po`, następnie testy SBS, Gate 3, budżety, audio i perf.
