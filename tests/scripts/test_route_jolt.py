@@ -96,12 +96,42 @@ def test_csv_rounding_and_missing_step(tmp_path, monkeypatch, capsys):
     assert ranked == ["s=1.0", "s=2.0", "s=4.0"]
 
 
-@pytest.mark.parametrize("times", [(0,), (0.01, 0.01, 0, 10)])
-def test_no_valid_steps_even_with_wheels(tmp_path, monkeypatch, capsys, times):
-    text = report(tmp_path, monkeypatch, capsys, zip(times, range(len(times))), "--wheels")
-    assert f"0 valid steps, {len(times) - 1} time breaks" in text
-    assert "no valid per-step |dv| samples" in text
+@pytest.mark.parametrize(("times", "args", "step"), [
+    ((), (), "0.01"),
+    ((0,), (), "0.01"),
+    ((0,), ("--top", "0"), "0.01"),
+    ((0, 0.02, 0.04), (), "0.01"),
+    ((0.01, 0.01, 0, 10), (), "0.01"),
+    ((0, 0.01), ("--step-seconds", "0.02"), "0.02"),
+])
+def test_no_valid_steps_even_with_wheels(tmp_path, monkeypatch, capsys, times, args, step):
+    text = report(tmp_path, monkeypatch, capsys, zip(times, range(len(times))),
+                  "--wheels", *args, exit_code=1)
+    assert f"0 valid steps, {max(0, len(times) - 1)} time breaks" in text
+    assert f"{tmp_path / 'drive.csv'}: no valid per-step |dv| samples (expected dt {step} s)" in text
+    for i in range(len(times) - 1):
+        assert f"s={i:.1f} -> {i + 1:.1f} m" in text
+    assert "|dv| median" not in text
     assert "front:" not in text
+
+
+@pytest.mark.parametrize(("times", "velocities", "args", "steps", "breaks", "maximum"), [
+    ((0, 0.01, 0.02, 0.03, 0.04), (0, 0.01, 0.81, 0.80, 0.79), ("--top", "0"), 4, 0, "0.800"),
+    ((0, 0.02, 0.04), (0, 0.81, 0.79), ("--step-seconds", "0.02"), 2, 0, "0.810"),
+    ((0, 1, 1.01, 2), (0, 0.01, 0.81, 0.80), (), 1, 2, "0.800"),
+])
+def test_valid_steps_keep_statistics(tmp_path, monkeypatch, capsys,
+                                     times, velocities, args, steps, breaks, maximum):
+    text = report(tmp_path, monkeypatch, capsys, zip(times, velocities), "--wheels", *args)
+    assert f"{steps} valid steps, {breaks} time breaks" in text
+    assert f"max {maximum} m/s" in text
+    if args == ("--top", "0"):
+        assert "  |dv|" not in text
+        assert "front:" not in text
+    if breaks:
+        assert "s=0.0 -> 1.0 m" in text
+        assert "s=2.0 -> 3.0 m" in text
+        assert "t=1.01 s=2.0 front:" in text
 
 
 def test_finite_control_keeps_all_four_steps(tmp_path, monkeypatch, capsys):
