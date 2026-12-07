@@ -4249,3 +4249,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf i audio.
 - Krok 4. Testy offline zaliczone: 557 PC/GIS, w tym 77 budżetowych, 186 perf z tools/perf i 374 audio. Audio zgłosiło ostrzeżenie Welcha w istniejącym teście.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b668-s25/plansze.py`, potem obejrzeć PNG i opublikować raport.
+- Krok 5. Obejrzano plansze CLI przed/po i archiwalne ujęcia High clear/overcast. Opublikowano WYNIKI.md z dowodami. Odbiór playera #12 i świeże kadry: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git cherry-pick 07c1169cb` lub przejęcie gałęzi, potem odbiór B-226 na High/60 i Low/30 zgodnie z WYNIKI.md.
