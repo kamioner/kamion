@@ -3981,3 +3981,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Formatowanie sprawdza tylko wyświetlane pola liczbowe i zgłasza plik, linię fizyczną oraz pole. Testy CLI obejmują 7 pól × 5 wadliwych wartości × oba tryby; pakiet route_jolt: 137 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_route_jolt.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 3. Weryfikacja offline: 214 zaliczonych (137 route_jolt, 77 GIS), 18 uruchomień sondy, 7/7 uszkodzonych wariantów po zmianie z pełnym rankingiem, kodem 1 i pustym stderr. Obejrzano PNG przed/po oraz archiwalne High clear/overcast. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show e5aaca795 -- tools/telemetry/route_jolt.py tests/scripts/test_route_jolt.py`. Kontrola śladu Win64 i polecenia odbioru są w `artifacts/codex-b619-s25/WYNIKI.md`.
