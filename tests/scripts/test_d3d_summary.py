@@ -259,6 +259,60 @@ def test_plan_excludes_ambiguous_p99_with_a_report_error(
     assert "powielone pole" not in output
 
 
+@pytest.mark.parametrize(("field", "conflict", "escaped_key"), [
+    ("arguments", ["-scene", "drivinglab"], r"\u0061rguments"),
+    ("contentHash", OTHER_CONTENT_HASH, r"content\u0048ash"),
+    ("exeSha256", OTHER_EXE_SHA, r"exe\u0053ha256"),
+])
+@pytest.mark.parametrize("variant", ["conflict_first", "conflict_last", "same", "escaped"])
+def test_plan_rejects_duplicate_metadata_keys(tmp_path, monkeypatch, capsys, field, conflict,
+                                             escaped_key, variant):
+    write_pair(tmp_path)
+    meta = {**SCENE, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA}
+    write_meta(tmp_path, "d3d11", meta)
+    path = write_meta(tmp_path, "d3d12", meta)
+    expected = json.dumps(meta[field])
+    different = json.dumps(conflict)
+    first = different if variant == "conflict_first" else expected
+    last = different if variant == "conflict_last" else expected
+    second_key = escaped_key if variant == "escaped" else field
+    other_fields = json.dumps({key: value for key, value in meta.items() if key != field})[:-1]
+    path.write_text(f'{other_fields},"{field}":{first},"{second_key}":{last}}}', encoding="utf-8")
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == 2
+    assert "| d3d11 | Direct3D11 | PASS |" in output
+    assert "| d3d12 | Direct3D12 | PASS |" in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    diagnostic, = [line for line in output.splitlines() if f"powielone pole {field!r}" in line]
+    assert f"BŁĄD: {path} (d3d12" in diagnostic
+    if field == "arguments":
+        assert "Zgodność deklaracji sceny A/B dla 60 FPS:" not in output
+    else:
+        label = "danych" if field == "contentHash" else "EXE"
+        assert f"Zgodność {label} A/B: UNVERIFIED." in output
+
+
+def test_plan_ignores_duplicate_metadata_keys_outside_checked_fields(tmp_path, monkeypatch, capsys):
+    write_pair(tmp_path)
+    original = json.dumps({**SCENE, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})[:-1]
+    write_meta(tmp_path, "d3d11", {**SCENE, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+    write_meta(tmp_path, "d3d12",
+               (original + ',"nested":{"exeSha256":null,"exeSha256":0},"extra":0,"extra":1}').encode())
+    write_report(tmp_path, "d3d11-30", "Direct3D11", 33, target_fps=30, build_label="abc")
+    write_report(tmp_path, "d3d12-30", "Direct3D12", 33, target_fps=30, build_label="abc")
+    for run in ("d3d11-30", "d3d12-30"):
+        write_meta(tmp_path, run, b'{"arguments":[],"arguments":null}')
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == 0
+    assert "powielone pole" not in output
+    assert "Pokrycie trybu 30 FPS: Direct3D11=1, Direct3D12=1. komplet." in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+
+
 @pytest.mark.parametrize("verdict", ["FAIL", "INCOMPLETE", "NO_BUDGET"])
 def test_plan_counts_valid_p99_for_nonpassing_verdicts(tmp_path, monkeypatch, capsys, verdict):
     write_report(tmp_path, "d3d11", "Direct3D11", 17)

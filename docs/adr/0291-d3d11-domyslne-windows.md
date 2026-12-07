@@ -178,3 +178,9 @@ Rozbieżność wskazuje wartości i przebiegi, a wadliwa deklaracja wskazuje pli
 W obu przypadkach skrypt zachowuje wiersze pomiarów i liczniki pokrycia oraz zwraca kod 2.
 Bez `--expect` można podsumować archiwum bez deklaracji sceny. Załadowaną scenę potwierdza się osobno
 zgodnie z ADR 0266.
+
+Od B-689 w trybie `--expect` każde używane pole głównego obiektu `pc-metrics-meta.json`
+może wystąpić tylko raz. Dotyczy to `arguments` dla zadeklarowanego celu FPS oraz skrótów
+`contentHash` i `exeSha256` we wszystkich ważnych przebiegach A/B. Powtórzenie daje kod 2
+i wskazuje plik, przebieg oraz pole, także przy równych wartościach i kluczach zapisanych
+z ucieczkami JSON. Tabela i liczniki pokrycia nadal pokazują pomiary.

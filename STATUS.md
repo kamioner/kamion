@@ -4353,3 +4353,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b686-s25/plansze.py`, obejrzeć PNG i zapisać raport.
 - Krok 5. Obejrzano plansze przed i po oraz archiwalne ujęcia High clear/overcast. WYNIKI.md z propozycjami wpisów i dowodami skopiowano do artefaktów centralnych. Potwierdzono SHA-256 dla 33 plików. Świeże kadry #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 53451f914..codex-b686-s25`, potem pomiar High clear i overcast według WYNIKI.md.
+
+## codex-b689-s25 · B-689
+
+- Krok 1. HANDOVER, raport rundy 143 i kod potwierdzają otwarte B-689. W siedmiu próbach bazowych dwa duplikaty z ostatnią zgodną wartością dają kod 0 przy pokryciu 1/1 + 1/1.
+- Następny krok: `git diff -- scripts/d3d-summary.py tests/scripts/test_d3d_summary.py docs/adr/0291-d3d11-domyslne-windows.md` po wprowadzeniu walidacji.
+- Krok 2. Czytnik metadanych wykrywa powtórzone używane klucze w planie i zachowuje liczniki. Dodano regresje obu kolejności, równych wartości, ucieczek JSON i zakresu walidacji. Zapisano kontrakt w ADR 0291.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Zaliczone testy offline: 205 D3D/GIS, 395 audio, 233 perf. Audio zgłosiło jedno ostrzeżenie istniejącego testu Welcha.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b689-s25/proba.py` dla porównania raportów i kopii rzeczywistych metadanych.
+- Krok 4. Sprawdzono 13 przypadków przed i po. Odrzucono 7/7 duplikatów zamiast 2/7 przy zachowaniu pokrycia. Obejrzano planszę wyników i archiwalne kadry High clear/overcast. Skopiowano WYNIKI.md i dowody, potwierdzając zgodność SHA-256 108 plików. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show 3758404f8`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1` na zapisanej parze High/60 i jej kopii z duplikatem metadanych.
