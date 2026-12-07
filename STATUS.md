@@ -4403,3 +4403,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r147-s25 — reprodukcja
 - Dwie sondy potwierdziły mierzalne luki. Audyt cieni akceptuje indeks −1 i podpisany typ, dając raport identyczny z poprawną siatką. Audyt GPS pomija ostatnie 10 ms w metrykach RMS do oceny ciszy i tempa.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/rendering/test_thin_shadow_audit.py tools/audio/tests/test_voice_qa.py`.
+
+### codex-backlog-r147-s25 — weryfikacja i raport
+- B-701 i B-702 przekazane w `artifacts/codex-backlog-r147-s25/WYNIKI.md`. Obejrzano trzy plansze, w tym archiwalne High clear/overcast. Testy `wgpy.cmd` w oddzielnych sesjach GIS/cienie i GPS: 133 + 31 zaliczone. Wspólna sesja miała konflikt `conftest.py`. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r147-s25/WYNIKI.md'` i przydzielenie dwóch oddzielnych zleceń.
