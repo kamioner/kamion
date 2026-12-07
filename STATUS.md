@@ -4309,3 +4309,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r140-s25/sprawdz.ps1` po zapisaniu reproduktora.
 - Krok 3. Sondy odtworzyły trzy luki. Zapisano statusy CLI, kopie wejść, raporty i planszę czterech kadrów High z potwierdzonymi SHA-256.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tools/audio/tests/test_tyre_slip_scan.py tools/audio/tests/test_wiper_timing.py`.
+- Krok 4. Po rozdzieleniu procesów pytest zaliczono 77 testów budżetowych, 51 testów audytu i 52 testy audio. Obejrzano planszę High clear/overcast oraz oba wykresy trybu 2.
+- Następny krok: `git diff --stat c673399e6..HEAD` i weryfikacja skrótów centralnej kopii raportu.
