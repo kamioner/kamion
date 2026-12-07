@@ -4213,3 +4213,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Plan pokazuje i porównuje VSync w obrębie celu FPS. Sonda potwierdziła 0 → 2 dla obu rozbieżności, brak i błędny typ dają 0 oraz UNVERIFIED. Testy D3D i GIS: 178 zaliczonych. Obejrzano trzy plansze.
 - Następny krok z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`, potem audio skryptem rundy 16.
+
+- Krok 4. Perf: 186 zaliczonych, audio: 367 zaliczonych i jedno ostrzeżenie Welcha. WYNIKI.md, PNG, sonda i logi opublikowane w centralnych artefaktach i zweryfikowane SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff a231e7050..codex-b661-s25`, potem próby A/B 0/0 i 0/1 oraz High clear i overcast według WYNIKI.md.
