@@ -4280,3 +4280,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0291 z rundy 137 i kontrakt perfgate. Raporty centralne, HANDOVER i historia CLI potwierdzają otwarte B-676. Kod podstawia cały ślad, jeśli okno po rozgrzewce jest puste.
 - Następny krok po przygotowaniu sondy, z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B ../../artifacts/codex-b676-s25/proba.py przed`.
+- Krok 2. Sonda przed poprawką odtworzyła zapis dla pustego A, B i obu okien. B przy 7 s dało fałszywe +64 ms. Na archiwalnej parze mobilnej 30 FPS próg B za końcem śladu także przepuszcza porównanie.
+- Następny krok po wdrożeniu i dodaniu regresji, z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`.
