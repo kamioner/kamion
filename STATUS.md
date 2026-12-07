@@ -4310,3 +4310,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/telemetry/plot_input_feel.py tests/scripts/test_plot_input_feel.py docs/adr/0312-sterowanie-pc-limit-boczny-onset-klawisza-lusterko-za-naczepa.md` po wprowadzeniu walidacji.
 - Krok 3. Parser porównuje szerokość rekordu z całym nagłówkiem przed przypisaniem pól. Dodano opis ADR 0312 i sześć regresji, także z polem cytowanym i wielowierszowym oraz pustą linią.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b679-s25/proba.py po`, następnie testy sterowania, GIS, perf i audio.
+- Krok 4. Próba po zmianie potwierdziła 4 × kod 2 i 0 PNG w każdej niepoprawnej partii. Kontrola keylc80 zachowała 1500 próbek, 1,770° i identyczny SHA-256 PNG. Testy: sterowanie 41, budżety GIS 77, perf 200, audio 388 (jedno ostrzeżenie istniejącego testu Welcha).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b679-s25/plansze.py`, obejrzeć PNG i zapisać raport.
