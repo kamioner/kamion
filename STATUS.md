@@ -4147,3 +4147,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - PASS offline. Sonda przed/po i kontrola treści JSON: 10/10 wadliwych prób kończy się kodem 2, obie kontrole zachowują 14 klatek i 13 czystych przekroczeń. Testy PCPerf i budżetów GIS 540/540, perf 179/179, audio 363/363 z jednym ostrzeżeniem Welcha.
 - Obejrzano PNG sondy oraz archiwum High clear i overcast. Unity 0 uruchomień, kafle do odświeżenia 0. Dowody i `WYNIKI.md` skopiowano do centralnego `artifacts/codex-b648-s25` i porównano SHA-256.
 - Następny krok lidera po publikacji #12: `git diff 28cfad285..codex-b648-s25`, integracja oraz przyjęcie lub odrzucenie dwóch kopii śladu przejazdu High według komendy w WYNIKI.md.
+
+### codex-b652-s25 — B-652, odtworzenie offline
+- Raport rundy 126, HANDOVER i kod potwierdzają otwarte B-652. Na oryginalnych WAV sonda odtworzyła 0/0/2. Obie próby z korektą zwróciły 1/1 mimo przewidywanych wartości po obu stronach własnego sufitu. Testy kalibracji przed zmianą 31/31.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_lufs_calibrate.py','tools/audio/tests/test_capture_windows.py')`.
