@@ -1,7 +1,9 @@
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
+from matplotlib.figure import Figure
 
 from perfgate.cli import main
 from perfgate.metrics import campose_alternation
@@ -31,6 +33,45 @@ def test_report_end_to_end(tmp_path):
     assert "throttling: nie wykryto" in md
     for png in ("frametimes.png", "windows.png", "thermal_pss.png"):
         assert (out / png).exists() and (out / png).stat().st_size > 1000
+
+
+@pytest.mark.parametrize("options,width,count", [
+    ([], "10", 16),
+    (["--window-s", "4"], "4", 22),
+    (["--window-s", "4.25"], "4.25", 22),
+    (["--window-s", "30"], "30", 0),
+])
+def test_cli_report_window_labels(tmp_path, monkeypatch, options, width, count):
+    run = write_run_dir(tmp_path / "run", make_rows([32.0] * 800))
+    out = tmp_path / "out"
+    saved = []
+    savefig = Figure.savefig
+
+    def capture(figure, path, *args, **kwargs):
+        if Path(path).name == "windows.png":
+            saved.append(figure)
+        return savefig(figure, path, *args, **kwargs)
+
+    monkeypatch.setattr(Figure, "savefig", capture)
+    assert main(["report", str(run), "--out", str(out), "--warmup-s", "0", *options]) == 0
+    md = (out / "report.md").read_text(encoding="utf-8")
+    assert f"## Okna przesuwne ({width} s, krok 1 s)" in md
+    assert (out / "frametimes.png").exists()
+    if not count:
+        assert not saved
+        assert not (out / "windows.png").exists()
+        assert "windows.png" not in md
+        assert "najgorsze okno" not in md
+        return
+
+    assert f"najgorsze okno wg p95: t=0–{width} s" in md
+    assert (out / "windows.png").exists()
+    (figure,) = saved
+    ax, ax2 = figure.axes
+    assert ax.get_title() == f"Okna przesuwne {width} s: p95 / FPS / naprzemienność"
+    labels = [f"{metric} w oknie {width} s" for metric in ("p95", "FPS", "naprzemienność")]
+    assert [item.get_text() for item in ax2.get_legend().get_texts()] == labels
+    assert [len(line.get_xdata()) for axis in figure.axes for line in axis.lines] == [count] * 3
 
 
 @pytest.mark.parametrize("samples,fraction,percentage", [

@@ -4013,3 +4013,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b628-s25 · B-628
 - Krok 1. Reguły, ADR 0152 i 0332, HANDOVER, raport rundy 116 i historia kodu potwierdzają otwarte B-628. Sonda przed zmianą dała 16 okien dla 10 s, 22 dla 4 s i 4.25 s oraz 0 dla 30 s. Wszystkie nagłówki MD i istniejące tytuły PNG podają 10 s.
 - Następny krok: `git diff -- tools/perf/src/perfgate/report.py tools/perf/tests/test_report.py` po wprowadzeniu podpisów z analizy okien.
+
+- Krok 2. Markdown i PNG korzystają z parametrów analizy okien. PNG ma legendę trzech serii, a Markdown zachowuje ułamkowe granice. Sonda po zmianie zachowała liczby 16 / 22 / 22 / 0. Testy raportu: 17 zaliczonych.
+- Następny krok: z `tools/perf` uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`, sprawdzić GIS i audio oraz obejrzeć PNG.
