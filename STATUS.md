@@ -4534,3 +4534,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b716-s25 · przekazanie
 - 131 testów Runoff/GIS, 400 audio (1 ostrzeżenie SciPy), 259 perf. Dowody i WYNIKI.md w artifacts/codex-b716-s25 w worktree oraz w centralnym katalogu. Świeże kadry #12 pozostają do odbioru. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff d16ec1971..codex-b716-s25`, potem próba High clear/overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-b719-s25 · reprodukcja offline
+- W historii el_verify.py, HANDOVER.md i raportach nie ma wdrożenia B-719. Na banku bieżącego checkoutu kopia z ciszą dała 4 × `complete`, kod 0 i kroki 5,71 / 5,46 dB wokół 1200 obr./min.
+- Następny krok: zmiana `tools/audio/el_verify.py`, potem `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_el_verify.py','tests/audio/test_el_verify_sample_rate.py')`.
