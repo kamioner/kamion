@@ -4496,3 +4496,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b712-s25 — B-712, rozpoznanie
 - W bazie 1796c973b istnieją kontrole nazw i alfy. Kod oraz historia i raporty potwierdzają brak kontroli identycznego RGB między różnymi ID w katalogu. Runda 153 dostarcza kadry High i kryterium offline.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py`.
+
+### codex-b712-s25 — B-712, poprawka i regresje
+- Odtworzono 9 prób na bazie. Kopia RGB i przepisanie do RGBA dawały kod 0 i po 2 próbki na pogodę. Dodano grupowanie po natywnych wymiarach i RGB w ramach katalogu. Z grupy powtórzeń usuwamy wynik asfaltu każdego ID i zachowujemy pozostałe metryki.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py tests/gis/test_light_metrics_b592.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

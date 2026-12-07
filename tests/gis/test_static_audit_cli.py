@@ -455,6 +455,64 @@ def test_road_sky_excludes_duplicate_frame_inputs_per_directory(selection, tmp_p
     assert sum(line.startswith("  route-a ") for line in result.out.splitlines()) == 1
 
 
+@pytest.mark.parametrize("encoding", ["copy", "rgba"])
+def test_road_sky_rejects_repeated_pixels_only_in_the_affected_directory(
+    encoding, tmp_path, monkeypatch, capsys,
+):
+    clear = tmp_path / "clear"
+    overcast = tmp_path / "overcast"
+    for directory in (clear, overcast):
+        directory.mkdir()
+        for camera, level in (("route-a", 80), ("route-b", 100), ("route-c", 140)):
+            Image.new("RGB", (1920, 360), (level,) * 3).save(directory / f"{camera}.png")
+    original = overcast / "route-a.png"
+    duplicate = overcast / "route-b.png"
+    if encoding == "copy":
+        duplicate.write_bytes(original.read_bytes())
+    else:
+        with Image.open(original) as image:
+            image.convert("RGBA").save(duplicate)
+
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [
+        str(script), "frames", str(clear), str(overcast), "--only", "route-c,route-b,route-a",
+        "--require-road",
+    ])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert result.err.strip() == (
+        f"{overcast}: road: identical frame pixels for different camera IDs: "
+        f"'route-a' ({original}), 'route-b' ({duplicate})"
+    )
+    assert f"{clear}: n=3\n  median road RGB 100/100/100 (mean 100, B-R +0, n=3)" in result.out
+    assert f"{overcast}: n=3\n  median road RGB 140/140/140 (mean 140, B-R +0, n=1)" in result.out
+
+
+def test_road_sky_accepts_native_differences_lost_in_scaling(tmp_path, monkeypatch, capsys):
+    original = Image.new("RGB", (1920, 360), (80,) * 3)
+    original.save(tmp_path / "route-a.png")
+    original.resize((640, 120), Image.BILINEAR).save(tmp_path / "route-b.png")
+    changed = original.copy()
+    changed.putpixel((0, 0), (81, 80, 80))
+    changed.save(tmp_path / "route-c.png")
+    assert changed.resize((640, 120), Image.BILINEAR).tobytes() == (
+        original.resize((640, 120), Image.BILINEAR).tobytes()
+    )
+
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [
+        str(script), "frames", str(tmp_path), "--only", "route-a,route-b,route-c", "--require-road",
+    ])
+    runpy.run_path(str(script), run_name="__main__")
+
+    result = capsys.readouterr()
+    assert not result.err
+    assert "median road RGB 80/80/80 (mean 80, B-R +0, n=3)" in result.out
+
+
 def test_road_sky_requires_a_road_sample_for_every_requested_frame(tmp_path, monkeypatch, capsys):
     complete = tmp_path / "complete"
     mixed = tmp_path / "mixed"

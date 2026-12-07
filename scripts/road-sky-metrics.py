@@ -17,10 +17,13 @@ usage:
   With --only, each directory must supply every requested ID.
   With --require-road, every requested frame must be fully opaque before resizing and yield a road sample,
   or the exit code is 2.
+  In that mode, different requested IDs in one directory with the same native dimensions and decoded RGB
+  are all excluded from road metrics and produce exit code 2.
   In frames, multiple inputs for the same ID in a directory are excluded and produce exit code 2.
   Either mode accepts --box x0,y0,x1,y1 (normalized bounds in [0, 1], increasing on both axes).
   Pixel bounds are truncated after scaling. An empty road ROI is reported per image.
 """
+import hashlib
 import importlib.util
 import sys
 from pathlib import Path
@@ -37,7 +40,10 @@ MIN_ROAD_SHARE = 0.5
 
 
 def measure(p: Path, *, require_opaque=False):
-    a = lm.load(p, require_opaque=require_opaque)
+    return measure_pixels(lm.load(p, require_opaque=require_opaque))
+
+
+def measure_pixels(a):
     h, w, _ = a.shape
     y = lm.luma(a) * 2.55
     mx, mn = a.max(-1), a.min(-1)
@@ -170,10 +176,18 @@ if __name__ == "__main__":
                 missing.discard(frame_id)
                 incomplete = True
 
+        measured = {}
+        by_pixels = {}
         for p in files:
             missing.discard(p.stem)
             try:
-                s = measure(p, require_opaque=require_road)
+                if require_road:
+                    rgb = lm.load_rgb(p, require_opaque=True)
+                    fingerprint = (rgb.size, hashlib.sha256(rgb.tobytes()).digest())
+                    s = measure_pixels(lm.scaled_pixels(rgb))
+                    by_pixels.setdefault(fingerprint, []).append(p)
+                else:
+                    s = measure(p)
             except SystemExit as exc:
                 # The shared opacity check exits for an invalid frame. Keep measuring the batch.
                 print(exc, file=sys.stderr)
@@ -186,7 +200,20 @@ if __name__ == "__main__":
                 else:
                     print(f"Skipping {p}: {exc}", file=sys.stderr)
                 continue
-            if require_road and "road" not in s:
+            measured[p] = s
+
+        duplicates = set()
+        for paths in by_pixels.values():
+            if len(paths) > 1:
+                cameras = ", ".join(f"{p.stem!r} ({p})" for p in paths)
+                print(f"{d}: road: identical frame pixels for different camera IDs: {cameras}", file=sys.stderr)
+                duplicates.update(paths)
+                incomplete = True
+
+        for p, s in measured.items():
+            if p in duplicates:
+                s.pop("road", None)
+            elif require_road and "road" not in s:
                 reason = s.get("road_status")
                 if reason is None:
                     reason = f"{s['road_px']:.6g}% qualifying pixels (requires > {MIN_ROAD_SHARE:.0%})"
