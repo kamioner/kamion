@@ -82,6 +82,10 @@ Wnioski:
 
 ## Konsekwencje
 
+- B-645. Sygnał zakłócenia GPU wymaga zapisu `P` z numerem stanu co najmniej 3, np. `P3`, `P8`, `P12`.
+  Puste pole, `N/A` i inne znaczniki niedostępności nie podnoszą liczników zakłóceń.
+  Przy braku odczytu CPU nadal obowiązuje reguła B-252, a opcjonalna kontrola fokusu działa niezależnie.
+
 - B-487. Próg `--threshold-ms` musi być skończony. Dla `inf`, `-inf` i `nan` CLI zwraca kod 2
   oraz `invalid_threshold` w komunikacie i w żądanym raporcie JSON. Diagnostyka podaje wartość progu jako tekst.
 

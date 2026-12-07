@@ -3,7 +3,8 @@
 Joins the player's per-frame CSV (frametimes.csv v1 from -shot/-quit_t runs, or frames.csv from -metrics runs) with
 sysload.csv written next to it by scripts/sysload-sampler.ps1 (CPU of the game / everything else, foreground window,
 GPU P-state). A frame is "contended" when the sysload sample covering it shows other processes at or above --other-cpu
-(% of the whole machine), a GPU P-state outside P0–P2, or a recorded game_fg of 0 when --require-foreground is enabled.
+(% of the whole machine), a GPU P-state of P3 or higher, or a recorded game_fg of 0 when --require-foreground is enabled.
+Unavailable or malformed P-state readings supply no contention signal.
 Without any contention signal, clean requires a valid other-CPU reading and, with --require-foreground, game_fg of 1.
 The sysload second counters count sample intervals that cover any time in the selected window.
 Gate 3 (D69: <= 12 frames > 40 ms per trip) should be judged on the clean part;
@@ -24,6 +25,7 @@ import bisect
 import csv
 import json
 import math
+import re
 import sys
 from collections import Counter
 from dataclasses import dataclass, field
@@ -185,7 +187,7 @@ def contention_reasons(s: Sample, other_cpu: float, require_fg: bool) -> list[st
         r.append(f"other_cpu>={other_cpu:g}%")
     if require_fg and s.game_fg is False:
         r.append("not_foreground")
-    if s.pstate and s.pstate not in ("P0", "P1", "P2"):
+    if re.fullmatch(r"P(?:[3-9]|[1-9][0-9]+)", s.pstate):
         r.append(f"gpu_{s.pstate}")
     return r
 
