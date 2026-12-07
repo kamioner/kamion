@@ -4306,3 +4306,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 139, HANDOVER, ADR 0286, raport B-369 i historia kodu potwierdzają otwarte B-680. Symulacja wywołuje dekoder i enkoder bez obsługi obu wadliwych wejść.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b680-s25/proba.py','przed')` po przygotowaniu sondy.
+- Krok 2. Sonda przed zmianą potwierdziła 49,0 i 34,2 dB w kontroli. Pusty WAV i plik bez nagłówka dają kod 1 z tracebackiem i 0 nowych plików. Powtórzenia zachowały oba skróty SHA-256 kontroli.
+- Następny krok: `git diff -- tools/audio/pc_adpcm_sim.py tools/audio/tests/test_pc_adpcm_sim.py docs/adr/0286-audio-pc-pcm-wyjscie.md` po wprowadzeniu raportu częściowego.
