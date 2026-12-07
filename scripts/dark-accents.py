@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import json
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -47,15 +48,34 @@ def frame_stats(im: Image.Image, width=1024):
             "lt28": float((y < 28).mean() * 100), "sat50": float(np.median(sat))}
 
 
-def has_transparent_pixels(image: Image.Image):
-    if "A" in image.getbands():
+def has_transparent_pixels_16bit(path: Path, color_key):
+    # Pillow reduces 16-bit RGB and alpha samples to 8 bits on load.
+    # Use the worldgen PNG driver for this uncommon input.
+    import rasterio
+    from rasterio.errors import NotGeoreferencedWarning
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", NotGeoreferencedWarning)
+        with rasterio.open(path, driver="PNG") as png:
+            if color_key is None:
+                alpha = png.read(png.count)
+                return np.any(alpha != np.iinfo(alpha.dtype).max)
+            rgb = png.read((1, 2, 3))
+            return np.any(np.all(rgb == np.asarray(color_key)[:, None, None], axis=0))
+
+
+def has_transparent_pixels(image: Image.Image, path: Path, *, native_16bit):
+    has_alpha = "A" in image.getbands()
+    color_key = image.info.get("transparency")
+    if color_key is None and not has_alpha:
+        return False
+    if image.mode == "I;16":
+        return np.any(np.asarray(image) == color_key)
+    if native_16bit:
+        return has_transparent_pixels_16bit(path, color_key)
+    if has_alpha:
         return image.getchannel("A").getextrema()[0] < 255
-    if "transparency" in image.info:
-        if image.mode == "I;16":
-            # Compare the native grayscale key before Pillow reduces it to 8 bits.
-            return np.any(np.asarray(image) == image.info["transparency"])
-        return image.convert("RGBA").getchannel("A").getextrema()[0] < 255
-    return False
+    return image.convert("RGBA").getchannel("A").getextrema()[0] < 255
 
 
 def set_stats(d: Path, *, require_opaque=False, check_duplicates=False, native_sizes=None):
@@ -68,10 +88,14 @@ def set_stats(d: Path, *, require_opaque=False, check_duplicates=False, native_s
                 or camera_id.endswith("_mask") or "envcube" in camera_id):
             continue
         try:
-            with Image.open(p) as source:
-                if require_opaque and has_transparent_pixels(source):
-                    raise ValueError("frame contains transparent or translucent pixels")
-                im = source.convert("RGB")
+            with p.open("rb") as stream:
+                # The PNG IHDR bit depth is the first byte after the dimensions.
+                header = stream.read(25) if require_opaque else b""
+                native_16bit = header[:8] == b"\x89PNG\r\n\x1a\n" and header[24:25] == b"\x10"
+                with Image.open(stream) as source:
+                    if require_opaque and has_transparent_pixels(source, p, native_16bit=native_16bit):
+                        raise ValueError("frame contains transparent or translucent pixels")
+                    im = source.convert("RGB")
             native_size = im.size
             if check_duplicates:
                 pixel_key = (native_size, hashlib.sha256(im.tobytes()).digest())

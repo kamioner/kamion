@@ -1,8 +1,10 @@
 import json
 import runpy
+import struct
 import subprocess
 import sys
 import warnings
+import zlib
 from pathlib import Path
 
 import pytest
@@ -361,6 +363,35 @@ def test_compare_requires_effective_opacity_at_native_size(
     else:
         assert result.stderr == ""
         assert report["sets"] == measured_sets
+
+
+@pytest.mark.parametrize(
+    "color_type,samples,color_key,rejected",
+    [
+        (6, (100, 200, 300, 65534), None, True),
+        (6, (100, 200, 300, 65535), None, False),
+        (4, (300, 65534), None, True),
+        (4, (300, 65535), None, False),
+        (2, (100, 200, 300), (100, 200, 300), True),
+        (2, (100, 200, 300), (101, 200, 300), False),
+    ],
+)
+def test_opacity_uses_full_precision_for_16bit_png(tmp_path, color_type, samples, color_key, rejected):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    header = struct.pack(">IIBBBBB", 1, 1, 16, color_type, 0, 0, 0)
+    trns = chunk(b"tRNS", struct.pack(">3H", *color_key)) if color_key else b""
+    pixels = zlib.compress(b"\x00" + struct.pack(f">{len(samples)}H", *samples))
+    (tmp_path / "edge.png").write_bytes(
+        b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + trns + chunk(b"IDAT", pixels) + chunk(b"IEND", b"")
+    )
+    set_stats = runpy.run_path(str(SCRIPT))["set_stats"]
+
+    result = set_stats(tmp_path, require_opaque=True)
+
+    assert result["n"] == (0 if rejected else 1)
+    assert bool(result.get("errors")) == rejected
 
 
 def test_compare_uses_full_resolution_pixels_and_dimensions(tmp_path):

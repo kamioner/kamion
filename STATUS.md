@@ -4514,3 +4514,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Kontrola natywnej alfy działa przed usunięciem kanału i pomiarem. Odrzucony kadr używa istniejącej ścieżki partial/incomplete, a poprawne kamery zachowują metryki. Dodano regresje obu stron oraz wpis w ADR 0060.
 - Perf 259 i audio 400 zaliczonych (1 ostrzeżenie Welch). Pierwsza próba GIS/CLI: 117 zaliczonych, 2 przypadki ujawniły powielony RGB w danych kontrolnych testu; poprawiono fixture.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b715-s25 — B-715, pełna precyzja PNG
+- Po poprawie fixture GIS/CLI: 119 zaliczonych. Pillow mapuje alfę 65534 na 255, więc ścieżka 16-bitowa używa istniejącego sterownika PNG rasterio wyłącznie do odczytu natywnej alfy lub klucza. Sześć dodatkowych przypadków zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
