@@ -4530,3 +4530,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b717-s25 · próby CLI
 - 36 wywołań przed i po. Cztery wadliwe warianty zmieniają kod pełnej bramki z 0 na 1. Ślad kontrolny i równe znaczniki F4 nadal dają 119 klatek, 12 przekroczeń i kod 0. Obejrzano planszę PNG.
 - Następny krok po zakończeniu testów: `Copy-Item -LiteralPath 'artifacts/codex-b717-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
+
+### codex-b717-s25 · przekazanie
+- 253 testy stream-report i GIS, 400 audio z jednym ostrzeżeniem SciPy oraz 259 perf zaliczone. WYNIKI.md, plansza i logi skopiowane do centralnego artifacts/codex-b717-s25, sumy SHA-256 zgodne.
+- Next dla lidera po publikacji #12: `git show 7b7e730da`, następnie sonda pełnej bramki na świeżym przejeździe C → Knyszyn High/60 według WYNIKI.md. Kafle do odświeżenia: 0.
