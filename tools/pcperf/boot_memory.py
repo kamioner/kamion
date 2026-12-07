@@ -3,6 +3,7 @@
 import argparse
 import csv
 import math
+import sys
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from pathlib import Path
@@ -17,7 +18,7 @@ METRICS = ("private_mb", "gpu_dedicated_mb")
 LAB_PHASES = ("enter_s", "lab_ready_s", "return_s")
 
 
-def read_csv(path, measurement_fields=()):
+def read_csv_records(path, measurement_fields):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.reader(stream)
         header = next(reader, [])
@@ -25,7 +26,6 @@ def read_csv(path, measurement_fields=()):
             if header.count(field) > 1:
                 raise ValueError(f"{path}: powielony nagłówek CSV {field!r}")
         expected = len(header)
-        rows = []
         for row in reader:
             if not row:
                 continue
@@ -35,8 +35,11 @@ def read_csv(path, measurement_fields=()):
                     f"{path}: wiersz {reader.line_num}: "
                     f"oczekiwano {expected} pól, odczytano {actual}"
                 )
-            rows.append(dict(zip(header, row)))
-        return rows
+            yield reader.line_num, dict(zip(header, row))
+
+
+def read_csv(path, measurement_fields=()):
+    return [row for _, row in read_csv_records(path, measurement_fields)]
 
 
 def number(raw):
@@ -74,15 +77,31 @@ def boot_times(events):
     return boots
 
 
-def boot_median(samples, boot, key):
+def boot_median(samples, boot, key, process_csv, diagnostics):
     start, end = boot + WINDOW_START_S, boot + WINDOW_END_S
-    window = [(time, row[key]) for time, row in samples if start <= time <= end]
-    if len(window) < MIN_SAMPLES or any(not raw for _, raw in window):
+    times = [start]
+    values = []
+    for time, line, row in samples:
+        if not start <= time <= end:
+            continue
+        times.append(time)
+        raw = row[key]
+        value = None
+        if raw:
+            try:
+                value = number(raw)
+            except ValueError:
+                diagnostics.append(
+                    f"{process_csv}: wiersz {line}: kolumna {key!r}: "
+                    f"niepoprawna wartość licznika {raw!r}"
+                )
+        values.append(value)
+    if len(values) < MIN_SAMPLES or None in values:
         return None
-    times = [start, *(time for time, _ in window), end]
+    times.append(end)
     if any(right - left > MAX_GAP_S for left, right in zip(times, times[1:])):
         return None
-    return median(number(raw) for _, raw in window)
+    return median(values)
 
 
 def classify(levels):
@@ -98,15 +117,19 @@ def classify(levels):
     return "STABLE"
 
 
-def analyze(process_csv, events_csv):
+def analyze(process_csv, events_csv, *, diagnostics=None):
     boots = boot_times(read_csv(events_csv, ("cycle", *LAB_PHASES, "boot_ready_s")))
+    records = list(read_csv_records(process_csv, ("t_s", *METRICS)))
     samples = [
-        (timestamp(row["t_s"]), row) for row in read_csv(process_csv, ("t_s", *METRICS))
+        (timestamp(row["t_s"]), line, row) for line, row in records
     ]
     if any(right[0] <= left[0] for left, right in zip(samples, samples[1:])):
         raise ValueError("czas próbek procesu musi ściśle rosnąć")
+    if diagnostics is None:
+        diagnostics = []
     return {
-        key: [boot_median(samples, boot, key) for boot in boots] for key in METRICS
+        key: [boot_median(samples, boot, key, process_csv, diagnostics) for boot in boots]
+        for key in METRICS
     }
 
 
@@ -118,10 +141,13 @@ def main() -> int:
     parser.add_argument("process_csv", type=Path)
     parser.add_argument("events_csv", type=Path)
     args = parser.parse_args()
+    diagnostics = []
     try:
-        levels_by_metric = analyze(args.process_csv, args.events_csv)
+        levels_by_metric = analyze(args.process_csv, args.events_csv, diagnostics=diagnostics)
     except (OSError, KeyError, TypeError, ValueError) as error:
         parser.exit(2, f"{error}\n")
+    for diagnostic in diagnostics:
+        print(diagnostic, file=sys.stderr)
     print(f"Limit WORKING_VALUE: {THRESHOLD_MIB} MiB")
     print("Licznik | Boot 0 | Boot 1 | Boot 2 | Boot 3 | Zmiana 0-1 | Zmiana 1-2 | Zmiana 2-3 | Wzorzec")
     exit_code = 0
