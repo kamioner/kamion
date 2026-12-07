@@ -23,6 +23,7 @@ Wzorce występujące wyłącznie w sekcji z nagłówkiem „UNVERIFIED” nie po
 liczą się jako „unverified” (do uzupełnienia przez lidera).
 Sekcja obejmuje zagnieżdżone podsekcje i kończy się przy nagłówku tego samego
 lub wyższego poziomu.
+Komentarze HTML są pomijane przy odczycie wpisów i nagłówków.
 
 Uruchomienie:
   uv run --project tools/licenses python tools/licenses/audit.py [--json artifacts/licenses-audit.json] [-v]
@@ -72,6 +73,7 @@ LFS_POINTER_MAGIC = b"version https://git-lfs.github.com/spec/v1"
 
 BACKTICK = re.compile(r"`([^`\n]+)`")
 HEADING = re.compile(r"^(#{1,6})\s")
+HTML_COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.DOTALL)
 
 
 @dataclass
@@ -128,7 +130,10 @@ def load_patterns() -> list[Pattern]:
     patterns: list[Pattern] = []
     seen: set[tuple[str, bool]] = set()
     unverified_level: int | None = None
-    for line in LICENSES.read_text(encoding="utf-8").splitlines():
+    registry = LICENSES.read_text(encoding="utf-8")
+    # Zachowaj podziały wierszy rozdzielające widoczne wpisy i nagłówki.
+    visible = HTML_COMMENT.sub(lambda match: "\n" * match.group().count("\n"), registry)
+    for line in visible.splitlines():
         if heading := HEADING.match(line):
             level = len(heading.group(1))
             if unverified_level is not None and level <= unverified_level:
