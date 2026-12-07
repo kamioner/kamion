@@ -4202,3 +4202,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
 - Krok 4. Offline zaliczone: 186 testów perf, 77 GIS i 367 audio (jedno ostrzeżenie Welcha). Obejrzano PNG przed/po i skopiowano raport z dowodami do centralnych artefaktów. Kafle do odświeżenia: 0. Unity i visual-qa nieuruchamiane.
 - Następny krok dla lidera po publikacji #12: `git cherry-pick b43a72dcf`, potem sonda z tools/perf według WYNIKI.md.
+
+## codex-b663-s25 · B-663
+
+- Krok 1. Runda 131, HANDOVER, historia i ADR 0060 potwierdzają otwarte B-663. Obecne porównanie sprawdza listy ID i odczyt PNG, a archiwalne raporty duplikatów mają kod 0 w obu pogodach.
+- Następny krok: `git diff -- scripts/dark-accents.py tests/scripts/test_dark_accents.py docs/adr/0060-dark-accents-berberis-band-grass-chroma.md`.
