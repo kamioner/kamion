@@ -4138,3 +4138,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r126-s25 — przegląd kandydatów
 - Przeczytano reguły, rundę 125, ADR 0080 i 0313. Wybrano do odtworzenia trzy niezależne hipotezy dotyczące audytu albedo, maski nieba i bramki true peak.
 - Następny krok po zapisaniu sondy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-backlog-r126-s25/proba.py`.
+
+### codex-backlog-r126-s25 — odtworzenie i deduplikacja
+- Trzy sondy CLI potwierdziły luki. Albedo 6,25% poza zakresem znika po pomniejszeniu, szare pole daje pokrycie nieba 1/1, a −0,996 dBTP przechodzi limit −1 dBTP. Sprawdzono indeks 1041 raportów i 116/116 wcześniejszych rund. Obejrzano planszę sondy i archiwum High w obu pogodach.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r126-s25/testy.ps1`. Zestawy GIS, Gate 3 i audio uruchomić w osobnych procesach pytest z powodu rozbieżnych plików conftest.py.
