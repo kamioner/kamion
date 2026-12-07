@@ -94,3 +94,11 @@ frames in `artifacts/world-r8/{before,after1..after4}/<Tier>-<light>/`, montages
 przy obliczaniu metryk świata. Dotychczasowe filtry obejmują `cab-`, `truck-`, `hedge_`, końcówkę `_mask`
 i identyfikatory zawierające `envcube`. Pusty zbiór kwalifikujących się kamer ma `n=0` i wartości `null`
 dla niedostępnych metryk.
+
+## Aneks B-613 · częściowy pomiar
+
+Jeśli kwalifikujący się PNG jest nieczytelny, skrypt wypisuje katalog, ID kamery i przyczynę na stderr.
+Podsumowanie podaje liczbę zmierzonych kadrów spośród kwalifikujących się PNG. W JSON każdy dotknięty
+zestaw ma dodatkowe pola `status: "partial"` i `errors` z parami `camera_id` oraz `reason`.
+Metryki obejmują zdrowe klatki. Przy samych błędach metryki zachowują format pustej próbki.
+Skrypt kończy pomiar wszystkich katalogów i zapis JSON przed zwróceniem kodu 2. Bez błędów zwraca kod 0.
