@@ -4361,3 +4361,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `pwsh -NoProfile -File artifacts/codex-b690-s25/powtorz.ps1 -Etap po`.
 - Krok 3. Powtórzono trzy sesje. Tekstowe `"false"`: 2 ważne próby wariantu, 1 odrzucona, 2 pary, −8 ms i ZA MAŁO PAR. Testy perfgate 241/241, GIS 77/77, audio 395/395 z jednym ostrzeżeniem.
 - Następny krok `Import-Csv artifacts/codex-b690-s25/po/tekst-false/results.csv` i przygotowanie porównania PNG.
+- Krok 4. Sprawdzono PNG z porównaniem CSV i opublikowano `artifacts/codex-b690-s25/WYNIKI.md` z danymi i logami. Unity i generatory nieuruchamiane. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12 `git show 2e2af4e5f`, potem odbiór zapisanej sesji komendą z WYNIKI.md.
