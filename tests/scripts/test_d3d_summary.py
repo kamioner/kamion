@@ -112,6 +112,46 @@ def test_plan_excludes_invalid_p99_but_keeps_report_visible(tmp_path, monkeypatc
     assert "metrics.frame_ms.p99" not in output
 
 
+@pytest.mark.parametrize(("frame_metrics", "field"), [
+    ('"metrics":{"frame_ms":{"p99":-1,"p99":26.08}}', "metrics.frame_ms.p99"),
+    ('"metrics":{"frame_ms":{"p99":26.08,"p99":-1}}', "metrics.frame_ms.p99"),
+    (r'"metrics":{"frame_ms":{"p99":26.08,"p\u00399":26.08}}', "metrics.frame_ms.p99"),
+    ('"metrics":{"frame_ms":{"p99":26.08},"frame_ms":{"p99":26.08}}', "metrics.frame_ms"),
+    ('"metrics":{},"metrics":{"frame_ms":{"p99":26.08}}', "metrics"),
+])
+@pytest.mark.parametrize("has_other_d3d12", [False, True])
+def test_plan_excludes_ambiguous_p99_with_a_report_error(
+    tmp_path, monkeypatch, capsys, frame_metrics, field, has_other_d3d12,
+):
+    write_pair(tmp_path)
+    meta = {"contentHash": CONTENT_HASH, "exeSha256": EXE_SHA}
+    for run in ("d3d11", "d3d12"):
+        write_meta(tmp_path, run, meta)
+    broken = tmp_path / "d3d12" / "pc-report.json"
+    original = json.loads(broken.read_text(encoding="utf-8"))
+    del original["metrics"]
+    prefix = json.dumps(original)[:-1]
+    broken.write_text(f"{prefix},{frame_metrics}}}", encoding="utf-8")
+    if has_other_d3d12:
+        write_report(tmp_path, "d3d12-valid", "Direct3D12", 26.08, build_label="abc")
+        write_meta(tmp_path, "d3d12-valid", meta)
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == (0 if has_other_d3d12 else 2)
+    assert f"Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12={int(has_other_d3d12)}/1." in output
+    row, = [line for line in output.splitlines() if line.startswith("| d3d12 |")]
+    assert f"BŁĄD: {broken}" in row
+    assert f"powielone pole {field!r}" in row
+    assert "Ostrzeżenie: liczba błędnych raportów pc-report.json pominiętych w pokryciu A/B: 1." in output
+    assert ("Zestaw A/B kompletny." in output) == has_other_d3d12
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 0
+    assert "| d3d12 | Direct3D12 | PASS |" in output
+    assert "powielone pole" not in output
+
+
 @pytest.mark.parametrize("verdict", ["FAIL", "INCOMPLETE", "NO_BUDGET"])
 def test_plan_counts_valid_p99_for_nonpassing_verdicts(tmp_path, monkeypatch, capsys, verdict):
     write_report(tmp_path, "d3d11", "Direct3D11", 17)

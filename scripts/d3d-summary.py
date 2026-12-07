@@ -18,6 +18,30 @@ HASH_FIELDS = (
 )
 
 
+class JsonObject(dict):
+    def __init__(self, pairs):
+        super().__init__()
+        self.duplicate_keys = set()
+        for key, value in pairs:
+            if key in self:
+                self.duplicate_keys.add(key)
+            self[key] = value
+
+
+def read_plan_report(payload):
+    report = json.loads(payload, object_pairs_hook=JsonObject)
+    parent = report
+    path = []
+    for field in ("metrics", "frame_ms", "p99"):
+        if not isinstance(parent, JsonObject):
+            break
+        path.append(field)
+        if field in parent.duplicate_keys:
+            raise ValueError(f"powielone pole {'.'.join(path)!r}")
+        parent = parent.get(field)
+    return report
+
+
 def format_cell(value):
     if value is None:
         return "-"
@@ -136,7 +160,7 @@ def main():
                         help="katalog zestawu A/B zawierający podkatalogi przebiegów")
     parser.add_argument("--expect", action="append", type=parse_expected_mode, default=[],
                         metavar="FPS=POWTÓRZENIA",
-                        help="minimum odrębnych pomiarów z dodatnim, skończonym p99 na API i cel FPS, opcję można powtarzać")
+                        help="minimum odrębnych pomiarów z jednoznacznym, dodatnim i skończonym p99 na API i cel FPS")
     args = parser.parse_args()
     plan = dict(args.expect)
     if len(plan) != len(args.expect):
@@ -157,7 +181,8 @@ def main():
     for report_path in sorted(root.glob("*/pc-report.json")):
         run = report_path.parent.name
         try:
-            report = json.loads(report_path.read_text(encoding="utf-8"))
+            payload = report_path.read_text(encoding="utf-8")
+            report = read_plan_report(payload) if plan else json.loads(payload)
             api, verdict, build_label, target_fps, *metrics = read_measurement(report)
             if plan:
                 # Pełna treść raportu, niezależnie od nazwy katalogu i formatowania JSON.
