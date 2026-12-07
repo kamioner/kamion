@@ -4353,3 +4353,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b686-s25/plansze.py`, obejrzeć PNG i zapisać raport.
 - Krok 5. Obejrzano plansze przed i po oraz archiwalne ujęcia High clear/overcast. WYNIKI.md z propozycjami wpisów i dowodami skopiowano do artefaktów centralnych. Potwierdzono SHA-256 dla 33 plików. Świeże kadry #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 53451f914..codex-b686-s25`, potem pomiar High clear i overcast według WYNIKI.md.
+
+## codex-backlog-r144-s25 · 1
+- Przeczytano reguły i raport rundy 143, potwierdzono bazę 03c257ceb. Zinwentaryzowano 1099 raportów w katalogu wspólnym.
+- Następny krok: `rg --files scripts tools/refs tools/pcperf tools/perf tools/audio` i deduplikacja kandydatów.
