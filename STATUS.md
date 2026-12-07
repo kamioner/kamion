@@ -4019,3 +4019,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Bramki offline: 141 tools/perf, 77 GIS, 348 audio (jedno ostrzeżenie Welch), kody 0. Po obejrzeniu PNG przeniesiono legendę pod osie i ponowiono 141 testów tools/perf z kodem 0. Obejrzano końcowe plansze sondy i archiwalną planszę High.
 - Następny krok: `git diff bb5d68792..HEAD -- tools/perf STATUS.md` oraz publikacja WYNIKI.md z planszami i logami.
+
+- Krok 4. PASS offline. Opublikowano WYNIKI.md w worktree i w centralnym artifacts/codex-b628-s25. Sprawdzono zgodność SHA-256 45 kopii. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff bb5d68792..codex-b628-s25 -- tools/perf STATUS.md`, następnie `perfgate report <katalog-pomiaru> --window-s 4 --out <katalog-raportu>` i kontrola według WYNIKI.md.
