@@ -4472,3 +4472,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b708-s25 — B-708, reprodukcja
 - HANDOVER, raport rundy 151 i historia narzędzia potwierdzają otwarte B-708. Na cb13b53be odcinek asfaltu daje 161 px i 1 parę w każdej pogodzie High. Wadliwe niebo tylko na zdjęciu daje 79 px i też 1 parę.
 - Następny krok po wdrożeniu kontroli pola: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_photometry.py`.
+
+### codex-b708-s25 — B-708, walidacja maski
+- Walidacja sprawdza pole znormalizowane przed rasterem. Parę z wadą oznacza INVALID_MASK_GEOMETRY i zapisuje panel, maskę oraz indeks. Testy kwalifikacji: 39 zaliczonych, w tym 31/32 px po wyłączeniach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b708-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts artifacts/codex-b708-s25 po`.

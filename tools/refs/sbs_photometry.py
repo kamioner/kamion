@@ -1,5 +1,6 @@
 """SBS image measurements and hash-bound manual sample annotations (not a D51 gate)."""
 from __future__ import annotations
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -19,13 +20,32 @@ def valid_sha(value):
     return isinstance(value,str) and len(value)==64 and all(c in '0123456789abcdef' for c in value.lower())
 
 
+def _has_polygon_area(polygon):
+    if len(polygon) < 3 or any(
+        len(point) != 2 or any(
+            isinstance(value, bool) or not isinstance(value, (int, float))
+            or not math.isfinite(value) or not 0 <= value <= 1
+            for value in point
+        )
+        for point in polygon
+    ):
+        raise ValueError('mask polygons require >=3 normalized finite points')
+    # Use the decimal coordinates exactly so cancellation cannot turn a line
+    # into a sample or erase the area of a very narrow polygon.
+    points = [(Fraction(str(x)), Fraction(str(y))) for x, y in polygon]
+    twice_area = sum(
+        x0 * y1 - x1 * y0
+        for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1])
+    )
+    return twice_area != 0
+
+
 def polygon_mask(polygons,size):
     mask=Image.new('1',size)
     draw=ImageDraw.Draw(mask)
     for polygon in polygons:
-        if len(polygon)<3 or any(len(p)!=2 or any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or not 0<=v<=1 for v in p) for p in polygon):
-            raise ValueError('mask polygons require >=3 normalized finite points')
-        draw.polygon([(x*(size[0]-1),y*(size[1]-1)) for x,y in polygon],fill=1)
+        if _has_polygon_area(polygon):
+            draw.polygon([(x*(size[0]-1),y*(size[1]-1)) for x,y in polygon],fill=1)
     return np.asarray(mask,dtype=bool)
 
 
@@ -134,10 +154,16 @@ def _paired_annotation(annotations,ref,render_sha,lighting):
     if len(matching)!=1:raise ValueError('duplicate photometry annotation for the same image pair')
     record=matching[0];masks=record.get('masks')
     if not isinstance(masks,dict) or set(masks)!={'photo','render'}:raise ValueError('photometry needs photo/render masks')
+    invalid_polygons = []
     for panel in ('photo','render'):
         if not {'sky','asphalt'}<=set(masks[panel]):raise ValueError('photometry needs both sky and asphalt samples')
-        for polygons in masks[panel].values():polygon_mask(polygons,(32,32))
+        for label, polygons in masks[panel].items():
+            for index, polygon in enumerate(polygons):
+                if not _has_polygon_area(polygon):
+                    invalid_polygons.append(f'{panel}.{label}[{index}] has zero area')
     result.update(masks=masks,mask_signature=digest_json(masks),review_note=record.get('review_note',''))
+    if invalid_polygons:
+        return {**result, 'status': 'INVALID_MASK_GEOMETRY', 'invalid_polygons': invalid_polygons}
     if ref.get('pose_confidence') not in ('A','B'):return {**result,'status':'EXCLUDED_POSE'}
     if record.get('reviewed') is not True:return {**result,'status':'UNREVIEWED'}
     if not record.get('review_note'):return {**result,'status':'MISSING_REVIEW_NOTE'}

@@ -6,6 +6,7 @@ import pytest
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools/refs'))
 import sbs_photometry as photometry
+from sbs_report import trend_between
 
 
 def annotation():
@@ -141,14 +142,55 @@ def test_reviewed_samples_require_coverage_in_each_panel(side, failure):
     assert panels[other_side]['asphalt_samples']['pixels'] == 3100
 
 
+@pytest.mark.parametrize(('side', 'label', 'polygon'), [
+    ('photo', 'sky', [(0.2, 0.1), (0.4, 0.2), (0.6, 0.3)]),
+    ('render', 'asphalt', [(0.2, 0.8), (0.4, 0.8), (0.6, 0.8)]),
+    ('photo', 'asphalt', [(0.3, 0.8)] * 3),
+    ('render', 'sky', [(0.3, 0.2)] * 3),
+])
+def test_zero_area_authored_polygon_cannot_enter_trend(side, label, polygon):
+    ref = {'camera': 'sbs-test', 'comparison_sha256': 'a'*64, 'pose_confidence': 'B'}
+    record = annotation()
+    record['masks'][side][label] = [polygon]
+    rows = []
+    for render_sha in ('b'*64, 'c'*64):
+        bound_record = {**record, 'render_sha256': render_sha}
+        result, panels = measure_pair([bound_record], ref, render_sha)
+        assert result['status'] == 'INVALID_MASK_GEOMETRY'
+        assert result['use'] is False
+        assert result['invalid_polygons'] == [f'{side}.{label}[0] has zero area']
+        assert panels[side][f'{label}_samples']['pixels'] == 0
+        other_side = 'render' if side == 'photo' else 'photo'
+        assert panels[other_side][f'{label}_samples']['pixels'] >= photometry.MIN_SAMPLE_PIXELS
+        rows.append({
+            **ref, **panels, 'pose_signature': 'd'*64, 'metric_definition': photometry.DEFINITION,
+            'tier': 'High', 'lighting': 'clear', 'photometric_use': result['use'],
+            'photometry': result, 'mask_signature': result['mask_signature'],
+        })
+    trend = trend_between([rows[0]], [rows[1]])
+    assert trend['pairs'] == 0
+    assert trend['skipped'] == {'UNQUALIFIED_SAMPLES': 1}
+
+
+def test_very_narrow_polygon_with_reverse_winding_can_qualify():
+    ref = {'camera': 'sbs-test', 'comparison_sha256': 'a'*64, 'pose_confidence': 'B'}
+    record = annotation()
+    record['masks']['photo']['asphalt'] = [[(0.4375, 0.875), (0.5625, 0.875),
+                                           (0.5625, 0.8749999999999999), (0.4375, 0.8749999999999999)]]
+    result, panels = measure_pair([record], ref, size=(1280, 720))
+    assert result['status'] == 'REVIEWED_SAMPLES'
+    assert panels['photo']['asphalt_samples']['pixels'] == 161
+
+
 @pytest.mark.parametrize('coverage, eligible', [(31, False), (32, True)])
 def test_reviewed_sample_threshold_uses_resized_analysis_pixels(coverage, eligible):
     ref = {'camera': 'sbs-test', 'comparison_sha256': 'a'*64, 'pose_confidence': 'B'}
     record = annotation()
     # This rectangle spans exactly one raster row at 1280 × 72.
-    x0, x1 = 0.25 / 1279, (coverage - 0.75) / 1279
+    x0, x1 = 0.25 / 1279, (coverage + 5.25) / 1279
     y0, y1 = 0.25 / 71, 0.75 / 71
     record['masks']['photo']['sky'] = [[[x0,y0], [x1,y0], [x1,y1], [x0,y1]]]
+    assert photometry.polygon_mask(record['masks']['photo']['sky'], (1280, 72)).sum() == coverage + 6
     cutoff = (coverage + 0.5) / 1279
     record['masks']['photo']['exclude'] = [[[cutoff, 0], [1, 0], [1, 1], [cutoff, 1]]]
     result, panels = measure_pair([record], ref, size=(2560, 144))
