@@ -23,7 +23,8 @@ Wzorce występujące wyłącznie w sekcji z nagłówkiem „UNVERIFIED” nie po
 liczą się jako „unverified” (do uzupełnienia przez lidera).
 Sekcja obejmuje zagnieżdżone podsekcje i kończy się przy nagłówku tego samego
 lub wyższego poziomu.
-Komentarze HTML są pomijane przy odczycie wpisów i nagłówków.
+Komentarze HTML i ogrodzone bloki kodu na poziomie dokumentu są pomijane przy
+odczycie wpisów i nagłówków.
 
 Uruchomienie:
   uv run --project tools/licenses python tools/licenses/audit.py [--json artifacts/licenses-audit.json] [-v]
@@ -73,7 +74,10 @@ LFS_POINTER_MAGIC = b"version https://git-lfs.github.com/spec/v1"
 
 BACKTICK = re.compile(r"`([^`\n]+)`")
 HEADING = re.compile(r"^(#{1,6})\s")
-HTML_COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.DOTALL)
+IGNORED_MARKDOWN_START = re.compile(
+    r"<!--|^ {0,3}(?P<fence>`{3,}(?=[^`\n]*$)|~{3,})[^\n]*$",
+    re.MULTILINE,
+)
 
 
 @dataclass
@@ -126,14 +130,32 @@ def list_assets() -> list[Asset]:
     return assets
 
 
+def visible_registry(registry: str) -> str:
+    """Pomiń przykłady i komentarze, zachowując podziały wierszy."""
+    parts = []
+    offset = 0
+    while start := IGNORED_MARKDOWN_START.search(registry, offset):
+        parts.append(registry[offset:start.start()])
+        # Znaczniki wewnątrz pomijanego fragmentu są jego treścią.
+        if fence := start.group("fence"):
+            marker = re.escape(fence[0])
+            closing = re.compile(rf"^ {{0,3}}{marker}{{{len(fence)},}}[ \t]*$", re.MULTILINE)
+            end = closing.search(registry, start.end())
+            offset = end.end() if end else len(registry)
+        else:
+            end_comment = registry.find("-->", start.end())
+            offset = end_comment + len("-->") if end_comment != -1 else len(registry)
+        parts.append("\n" * registry.count("\n", start.start(), offset))
+    parts.append(registry[offset:])
+    return "".join(parts)
+
+
 def load_patterns() -> list[Pattern]:
     patterns: list[Pattern] = []
     seen: set[tuple[str, bool]] = set()
     unverified_level: int | None = None
     registry = LICENSES.read_text(encoding="utf-8")
-    # Zachowaj podziały wierszy rozdzielające widoczne wpisy i nagłówki.
-    visible = HTML_COMMENT.sub(lambda match: "\n" * match.group().count("\n"), registry)
-    for line in visible.splitlines():
+    for line in visible_registry(registry).splitlines():
         if heading := HEADING.match(line):
             level = len(heading.group(1))
             if unverified_level is not None and level <= unverified_level:

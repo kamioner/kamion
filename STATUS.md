@@ -4245,3 +4245,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/licenses/tests/test_audit.py -k fenced` po dopisaniu regresji.
 - Krok 2. Odtworzono błąd w 8 z 12 nowych prób JSON. Pełny audyt bazy d21163b29: 4581/4581 pokrytych, 0 do weryfikacji, 0 podejrzanych, kod 0.
 - Następny krok: `git diff -- tools/licenses/audit.py` po dodaniu pomijania ogrodzeń i komentarzy w kolejności wystąpienia.
+- Krok 3. Audyt pomija przykłady i komentarze HTML przed interpretacją wpisów i nagłówków. Pakiet licencji: 66 zaliczonych, w tym 12 nowych prób. Pełne audyty przed i po mają identyczne SHA-256.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf i audio z rundy 16.
