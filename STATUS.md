@@ -4439,3 +4439,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r149-s25 — reprodukcja
 - B-704: `wire_gaps --require-wire` przy kopii on w roli solid zmienia 80 px / 87,5% / 1 przerwę na 70 px / 100% / 0, kod 0 w obu wariantach. B-705: w 13 próbach D3D powielone klucze verdict, targetFrameRate i graphicsApi przy zgodnej wartości na końcu przywracają niezmieniony raport i kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_wire_gaps.py tests/scripts/test_d3d_summary.py`.
+
+### codex-backlog-r149-s25 — weryfikacja offline
+- 274 testy zaliczone przez wgpy.cmd, w tym cztery wymagane bramki GIS. Obejrzano planszę przewodu oraz archiwalne ujęcia High clear/overcast. Świeży odbiór #12 pozostaje po stronie lidera. Kafle do odświeżenia: 0.
+- Następny krok: `git diff --check 77f4335e6 HEAD` i skopiowanie dowodów do centralnego katalogu rundy.
