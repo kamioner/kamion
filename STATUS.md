@@ -4235,3 +4235,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Tryb `--strict` sprawdza długości RIFF i chunków przed dekodowaniem, oznacza wadliwy WAV w CSV i zachowuje poprawne rekordy. Zaliczone 48 testów audytu i korektora, w tym osobne uszkodzenia RIFF i `data`, wyrównany chunk oraz OGG.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','tools/audio/clip_audit.py','--strict','--output','artifacts/codex-b667-s25/bank.csv')`.
+
+- Krok 3. Powtórzono sondę rundy 133. Ubytek połowy PCM daje 0 → 1, a próba 12-bajtowa zachowuje teraz CSV. Obejrzano planszę przed/po i archiwalne ujęcia High clear/overcast. Lokalny bank zwrócił kod 0 dla 398 klipów i 89/89 ścieżek EL.
+- Następny krok: `Get-Content artifacts/codex-b667-s25/pytest-*.log -Tail 10` po zakończeniu pełnej weryfikacji.
