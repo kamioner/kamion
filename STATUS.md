@@ -4319,3 +4319,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raporty WYNIKI.md, HANDOVER, ADR 0145 i historia kodu potwierdzają otwarte B-681. Prędkość i kąt wchodzą bezpośrednio przez float, poza walidacją kół i sprzęgu.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b681-s25/proba.ps1 -Faza przed` po przygotowaniu sondy na wejściach rundy 140.
+- Krok 2. Próba przed zmianą: sześć niepoprawnych przebiegów z NaN lub nieskończonością przeszło z kodem 0, sześć z wyjątkiem przerwało zapis całej tabeli. Cztery kontrole dały kod 0.
+- Następny krok: `git diff -- tools/audio/tyre_slip_scan.py tools/audio/tests/test_tyre_slip_scan.py docs/adr/0145-tyre-scrub-squeal.md` po wdrożeniu walidacji.
