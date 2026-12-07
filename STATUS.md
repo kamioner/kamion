@@ -4047,3 +4047,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 118, HANDOVER, historia kodu i ADR 0140 potwierdzają otwarte B-633. Preflight porównuje rozmiary chunków. Wytwórca manifestu już zapisuje SHA-256.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b633-s25/proba.py przed`.
+
+- Krok 2. Sonda CLI przed zmianą: zgodny i podmieniony GLB po 72 B dają OK (kod 0) przy identycznym mtime. Brak i wadliwy SHA również przechodzą. GLB o długości 73 B daje FAIL (kod 1).
+- Następny krok: `git diff -- tools/refs/sbs_pairs.py tests/gis/test_sbs_pairs.py docs/adr/0140-sbs-poses-r2.md`.
