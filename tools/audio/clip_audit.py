@@ -8,7 +8,8 @@ The el_manifest_status field is present, missing, unlisted, or conflict. Repeate
 paths list every record location in el_manifest_locations (1-based), even if the
 file is missing. Conflicts omit declaration-dependent results. Missing entries
 have no audio measurements. --strict writes the report and exits 1 for missing
-or repeated EL manifest paths.
+or repeated EL manifest paths or invalid RIFF/WAVE lengths. A WAV with an
+integrity error has an invalid_wav flag and wav_integrity_error instead of measurements.
 For generated surface clips, rms_reference gives the expected path for that perspective.
 rms_comparison is compared or missing_reference. Missing references leave rms_delta_db blank.
 """
@@ -18,6 +19,8 @@ import argparse
 import csv
 import hashlib
 import json
+import os
+import struct
 import sys
 from pathlib import Path
 
@@ -119,6 +122,46 @@ def import_info(path: Path, loop: bool | None, bank: str) -> dict:
         "pc_load_type": pc.get("loadType"),
         "pc_format": pc.get("compressionFormat"),
     }
+
+
+def wav_integrity_error(path: Path) -> str | None:
+    with path.open("rb") as stream:
+        header = stream.read(12)
+        if len(header) < 12:
+            if b"RIFF".startswith(header) or (
+                header.startswith(b"RIFF") and b"WAVE".startswith(header[8:])
+            ):
+                return f"RIFF/WAVE header requires 12 bytes, found {len(header)} bytes"
+            return None
+        if header[:4] != b"RIFF" or header[8:] != b"WAVE":
+            return None
+
+        file_size = os.fstat(stream.fileno()).st_size
+        riff_end = struct.unpack_from("<I", header, 4)[0] + 8
+        errors = []
+        if riff_end > file_size:
+            errors.append(f"RIFF declares {riff_end} bytes including its header, file has {file_size} bytes")
+
+        # Walk chunk headers without decoding PCM or reading metadata bodies.
+        # Odd-sized chunks are followed by a pad byte outside their declared size.
+        chunk_offset = 12
+        riff_available = min(riff_end, file_size)
+        while chunk_offset + 8 <= riff_available:
+            stream.seek(chunk_offset)
+            chunk_id, size = struct.unpack("<4sI", stream.read(8))
+            payload = chunk_offset + 8
+            available = riff_available - payload
+            if size > available:
+                label = chunk_id.decode("ascii", errors="backslashreplace")
+                errors.append(f"{label} chunk declares {size} bytes, {available} bytes available in RIFF")
+                break
+            if chunk_id == b"data":
+                break
+            chunk_offset = payload + size + size % 2
+        else:
+            if not errors:
+                errors.append("RIFF/WAVE has no complete data chunk header")
+        return " | ".join(errors) if errors else None
 
 
 def audit(path: Path, manifest: dict, conflict: bool = False) -> dict:
@@ -236,7 +279,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--strict", action="store_true",
-                        help="exit 1 for missing or repeated EL manifest paths after writing the CSV")
+                        help="exit 1 for EL manifest or RIFF/WAVE integrity errors after writing the CSV")
     args = parser.parse_args()
     paths = sorted(p for p in AUDIO.rglob("*") if p.is_file() and p.suffix.lower() in (".wav", ".ogg"))
     entries, conflicts = el_entries()
@@ -245,17 +288,33 @@ def main() -> None:
         print(f"EL manifest conflict: {path} (1-based records: {records})", file=sys.stderr)
     path_keys = {path.relative_to(ROOT).as_posix(): path for path in paths}
     rows = []
+    measured_rows = []
     for key, path in path_keys.items():
-        row = audit(path, entries, conflict=key in conflicts)
-        if key in conflicts:
+        conflict = key in conflicts
+        error = wav_integrity_error(path) if args.strict and path.suffix.lower() == ".wav" else None
+        if error:
+            rel = path.relative_to(AUDIO)
+            print(f"WAV integrity error: {key}: {error}", file=sys.stderr)
+            row = {
+                "path": rel.as_posix(), "bank": rel.parts[0], "playback": None,
+                "flags": ["invalid_wav"],
+                "el_manifest_status": "conflict" if conflict else "present" if key in entries else "unlisted",
+                "wav_integrity_error": error,
+            }
+            if conflict:
+                row["flags"].append("el_manifest_conflict")
+        else:
+            row = audit(path, entries, conflict=conflict)
+            measured_rows.append(row)
+        if conflict:
             row["el_manifest_locations"] = conflict_locations[key]
         rows.append(row)
     required = entries.keys() | conflicts.keys()
     missing = sorted(required - path_keys.keys())
     if not rows and not missing:
         parser.error(f"No clips found in {AUDIO}")
-    compare_surfaces(rows)
-    counts = {key: sum(row["playback"] == key for row in rows) for key in ("loop", "cycle_one_shot", "one_shot")}
+    compare_surfaces(measured_rows)
+    counts = {key: sum(row["playback"] == key for row in measured_rows) for key in ("loop", "cycle_one_shot", "one_shot")}
     audio_root = AUDIO.relative_to(ROOT)
     for path in missing:
         row = {
@@ -280,7 +339,7 @@ def main() -> None:
     print(f"{len(paths)} clips: {counts}; {args.output}")
     coverage = f"EL manifest: {len(required) - len(missing)}/{len(required)} present, {len(missing)} missing"
     print(f"{coverage}, {len(conflicts)} conflicting paths" if conflicts else coverage)
-    if args.strict and (missing or conflicts):
+    if args.strict and (missing or conflicts or len(measured_rows) != len(paths)):
         raise SystemExit(1)
 
 

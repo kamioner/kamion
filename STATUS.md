@@ -4232,3 +4232,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 133 i ADR-y audio. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-667. Kontrola B-346/B-603 rozlicza ścieżki manifestu, a pomiary opierają się na próbkach zwróconych przez dekoder.
 - Następny krok: `git diff -- tools/audio/clip_audit.py tools/audio/tests/test_clip_audit.py` po dodaniu kontroli długości RIFF i regresji.
+
+- Krok 2. Tryb `--strict` sprawdza długości RIFF i chunków przed dekodowaniem, oznacza wadliwy WAV w CSV i zachowuje poprawne rekordy. Zaliczone 48 testów audytu i korektora, w tym osobne uszkodzenia RIFF i `data`, wyrównany chunk oraz OGG.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','tools/audio/clip_audit.py','--strict','--output','artifacts/codex-b667-s25/bank.csv')`.
