@@ -3935,3 +3935,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b610-s25/plansza.py`, potem obejrzenie PNG i publikacja WYNIKI.md.
 - Krok 4. Obejrzano planszę porównawczą i archiwum High clear/overcast przed deltą 2 i po niej. Zweryfikowano SHA-256 110 plików skopiowanych do centralnych artefaktów. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: git diff e40361004..codex-b610-s25, potem pełna bramka przejazdu Win64 według WYNIKI.md w centralnych artefaktach.
+
+## codex-backlog-r111-s25
+- Krok 1. Przeczytano reguły i raport r110, zinwentaryzowano 989 raportów centralnych i potwierdzono obecność wszystkich 101 wymaganych rund 10–110. Wybrano do sprawdzenia wejście analizy skoków klatek i kalibracji głośności kabiny.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r111-s25/proba.py artifacts/codex-backlog-r111-s25/proby`.
