@@ -4050,3 +4050,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Zakończono testy bazowe przez wgpy.cmd: 235 PASS, łącznie bramki GIS i oba badane skrypty.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r119-s25/proba.py artifacts/codex-backlog-r119-s25/dowody`.
+
+- Krok 3. Odtworzono dwie luki. Zmienna kadencja obniża raportowaną blokadę 0,080 → 0,040 s. Na progu kontrastu audyt przewodów zmienia pokrycie 100 → 0%. Przeszukano 1019 centralnych raportów, w tym 109 rund 10–118.
+- Następny krok: `Get-Content artifacts/codex-backlog-r119-s25/dowody/pomiary.json,artifacts/codex-backlog-r119-s25/kontrola-sond.txt`, obejrzeć plansze i opublikować raport.
