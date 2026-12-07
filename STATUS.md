@@ -4351,3 +4351,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b687-s25/proba.py po`, następnie pytest CLI, GIS, audio i perfgate.
 - Krok 4. Dziewięć prób CLI po zmianie spełnia kryteria. Pięć raportów z ważnymi krokami jest bajtowo identycznych. Zdano 163 testy CLI, 77 budżetów GIS, 215 perfgate i 395 audio. Obejrzano PNG CLI przed/po i archiwum High clear/overcast po sprawdzeniu skrótów źródeł.
 - Następny krok: `Get-Content artifacts/codex-b687-s25/WYNIKI.md` po zapisaniu raportu, następnie weryfikacja kopii centralnej.
+- Krok 5. WYNIKI.md z obrazami, logami i propozycjami wpisów skopiowano do artefaktów centralnych. Zweryfikowano SHA-256 55 plików. Świeże kadry i przejazd #12 pozostają UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: git diff 53451f914..codex-b687-s25, następnie próba pełnego i jednowierszowego CSV z playera według WYNIKI.md.
