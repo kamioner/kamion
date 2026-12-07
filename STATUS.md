@@ -4382,3 +4382,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git diff -- tools/telemetry/plot.py tests/scripts/test_telemetry_plot.py po ustaleniu kolejności i kolorów kół według ich nazw.
 - Krok 2. Uporządkowano koła według nazw i przypisano paletę według tożsamości koła. Dodano regresje dla ciągnika, naczepy i zestawu niepełnego.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_telemetry_plot.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- Krok 3. Zaliczone 97 testów telemetrii i GIS, w tym cztery wymagane pliki bramek. Testy walidacji zachowały kody wyjścia, diagnostykę CSV i ochronę istniejących PNG.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b697-s25/proba.py artifacts/codex-b697-s25/dowody C:/Users/matma/Documents/Claude/kamion/artifacts
