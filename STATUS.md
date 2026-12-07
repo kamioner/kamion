@@ -3999,3 +3999,13 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór offline zakończony: 194 telemetria/GIS, 343 audio (1 ostrzeżenie Welch), 137 tools/perf. Obejrzano PNG sondy i cztery ujęcia archiwalne High clear/overcast.
 - WYNIKI.md i dowody skopiowane do centralnych artifacts/codex-b621-s25. Świeży pomiar #12 UNVERIFIED, 0 kafli do odświeżenia.
 - Następny krok lidera po publikacji #12: `git diff 3faa34124..codex-b621-s25 -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py` i kontrola postoju według WYNIKI.md.
+
+## codex-b624-s25
+- Krok 1. Przeczytano zasady, raport rundy 115, HANDOVER i ADR 0286, 0328 oraz 0271. Kod nadal wybiera tryb GPS z pola `family` i odczytuje rekord po surowym zapisie ścieżki. Raporty potwierdzają zgłoszenie B-624.
+- Następny krok: `git diff -- tools/audio/limit_clip_peaks.py tools/audio/tests/test_limit_clip_peaks.py`
+- Krok 2. Sonda przed zmianą: sprzeczne `family` kończy się kodem 0, zapisuje 2 WAV i daje 0/1 zgodnych SHA. Poprawnie opisany alias kończy się `KeyError`.
+- Następny krok: `git diff -- tools/audio/limit_clip_peaks.py tools/audio/tests/test_limit_clip_peaks.py`
+- Krok 3. Dopasowanie GPS po rozwiązanej ścieżce manifestu, odrzucanie konfliktów przed zapisem i regresje aliasów, sprzeczności oraz efektu spoza banku.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')`
+- Krok 4. 425 testów offline OK, kod 0. Sonda potwierdziła odmowę konfliktu (kod 2, 0 zapisów), zgodne SHA kontroli/aliasu oraz oba szczyty ≤ −1 dBTP. Obejrzano PNG. Bank źródłowy w worktree ma 100/100 zgodnych SHA.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b624-s25`, potem kontrola banku i odsłuch Win64 zgodnie z `artifacts/codex-b624-s25/WYNIKI.md`. Kafle do odświeżenia: 0.

@@ -94,6 +94,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audit_csv", type=Path)
     args = parser.parse_args()
+    audio = AUDIO.resolve()
+    manifest_path = audio / "Voice/gps_manifest.json"
+    gps_records = None
     targets = {}
     with args.audit_csv.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
@@ -101,9 +104,17 @@ def main() -> None:
                 continue
             if Path(row["path"]).suffix.lower() != ".wav" or row.get("format", "PCM_16") != "PCM_16":
                 continue
-            path = (AUDIO / row["path"]).resolve()
-            if not path.is_relative_to(AUDIO):
+            path = (audio / row["path"]).resolve()
+            if not path.is_relative_to(audio):
                 raise ValueError(f"{row['path']}: expected a one-shot inside the audio asset directory")
+            if gps_records is None:
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                gps_records = {(manifest_path.parent / clip["file"]).resolve(): clip for clip in manifest["clips"]}
+            gps_record = gps_records.get(path)
+            audit_family = row.get("family")
+            if (audit_family == "gps") != (gps_record is not None):
+                bank_family = "gps" if gps_record is not None else "non-gps (no GPS manifest record)"
+                parser.error(f"{row['path']!r}: audit family={audit_family!r} conflicts with manifest family={bank_family}")
             original = path.read_bytes()
             if hashlib.sha256(original).hexdigest() != row["sha256"]:
                 raise ValueError(f"{path}: clip differs from input audit")
@@ -116,35 +127,32 @@ def main() -> None:
             if path in targets:
                 first_row, *_ = targets[path]
                 parser.error(f"duplicate correction target: {row['path']!r} matches {first_row['path']!r}")
-            targets[path] = row, original, samples, rate
+            targets[path] = row, original, samples, rate, gps_record
     if not targets:
         print("No clips above -1 dBTP")
         return
 
-    manifest_path = AUDIO / "Voice/gps_manifest.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    gps_records = {f"Voice/{clip['file']}": clip for clip in manifest["clips"]}
     pending = {}
     summaries = []
-    for path, (row, original, samples, rate) in targets.items():
+    manifest_updated = False
+    for path, (row, original, samples, rate, gps_record) in targets.items():
         if original[36:40] != b"data" or len(original) != 44 + 2 * samples.size:
             raise ValueError(f"{path}: expected a 44-byte PCM16 WAV header with no extra chunks")
-        gps = row["family"] == "gps"
-        pcm, metrics = correct(samples, rate, gps)
+        pcm, metrics = correct(samples, rate, gps_record is not None)
         corrected = original[:44] + pcm.tobytes()
         pending[path] = corrected
         summaries.append({"path": row["path"], **metrics})
-        if gps:
-            clip = gps_records[row["path"]]
-            clip.update(
+        if gps_record is not None:
+            gps_record.update(
                 sha256=hashlib.sha256(corrected).hexdigest(),
                 lufs=round(metrics["lufs_i"], 2),
                 peak_dbfs=round(metrics["sample_peak_dbfs"], 2),
                 true_peak_dbtp=round(metrics["true_peak_dbtp"], 4),
             )
+            manifest_updated = True
     for path, contents in pending.items():
         path.write_bytes(contents)
-    if any(row["family"] == "gps" for row, *_ in targets.values()):
+    if manifest_updated:
         manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     writer = csv.DictWriter(sys.stdout, fieldnames=list(summaries[0]), lineterminator="\n")
     writer.writeheader()

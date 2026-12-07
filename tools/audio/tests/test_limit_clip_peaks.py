@@ -74,10 +74,14 @@ def test_duplicate_target_refuses_entire_audit(audit_bank, duplicate_path, capsy
     assert [sha(path) for path in (*clips, manifest)] == before
 
 
-@pytest.mark.parametrize("missing_el", [False, True])
-def test_unique_targets_report_each_correction_and_update_gps_manifest(audit_bank, capsys, missing_el):
+@pytest.mark.parametrize(
+    "gps_path, missing_el",
+    [("Voice/Gps/first.wav", False), ("Voice/Gps/first.wav", True), ("Voice/Gps/../Gps/first.wav", False)],
+)
+def test_unique_targets_report_each_correction_and_update_gps_manifest(audit_bank, capsys, gps_path, missing_el):
     clips, manifest, rows, run = audit_bank
     before = [sha(path) for path in clips]
+    rows[0]["path"] = gps_path
     missing = {"path": "ElevenLabs/Clips/sfx/missing.wav", "el_manifest_status": "missing"}
     run([*rows, missing] if missing_el else rows)
 
@@ -88,6 +92,43 @@ def test_unique_targets_report_each_correction_and_update_gps_manifest(audit_ban
         assert float(row["true_peak_dbtp"]) <= limiter.CEILING_DBTP
         assert float(row["true_peak_16x_dbtp"]) <= limiter.CEILING_DBTP
     assert json.loads(manifest.read_text(encoding="utf-8"))["clips"][0]["sha256"] == sha(clips[0])
+
+
+@pytest.mark.parametrize(
+    "path, family, manifest_family",
+    [
+        ("Voice/Gps/first.wav", "synth", "gps"),
+        ("Voice/Gps/../Gps/first.wav", "synth", "gps"),
+        ("Effects/second.wav", "gps", "non-gps (no GPS manifest record)"),
+    ],
+)
+def test_conflicting_family_refuses_entire_audit(audit_bank, capsys, path, family, manifest_family):
+    clips, manifest, rows, run = audit_bank
+    gps, effect = rows
+    row, valid = (effect, gps) if family == "gps" else (gps, effect)
+    before = [sha(asset) for asset in (*clips, manifest)]
+
+    with pytest.raises(SystemExit) as exc:
+        run([valid, dict(row, path=path, family=family)])
+
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert f"{path!r}: audit family={family!r} conflicts with manifest family={manifest_family}" in output.err
+    assert [sha(asset) for asset in (*clips, manifest)] == before
+
+
+def test_unlisted_effect_can_be_corrected_without_changing_manifest(audit_bank, capsys):
+    (gps, effect), manifest, rows, run = audit_bank
+    before = sha(gps), sha(manifest), sha(effect)
+
+    run([rows[1]])
+
+    report, = csv.DictReader(io.StringIO(capsys.readouterr().out))
+    assert report["method"] == "gain"
+    assert sha(gps) == before[0]
+    assert sha(manifest) == before[1]
+    assert sha(effect) != before[2]
 
 
 def test_full_audit_selects_16x_crossing_and_preserves_gps_loudness(audit_bank, monkeypatch, capsys):
