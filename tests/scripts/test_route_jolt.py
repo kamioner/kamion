@@ -254,6 +254,56 @@ def test_missing_stations_at_time_break_and_in_coverage(tmp_path, monkeypatch, c
     assert "|dv| 0.800 m/s  s=n/a m  t=0.01 s" in text
 
 
+@pytest.mark.parametrize(("column", "label", "fallback"), [
+    ("speed_kmh", "v=50.0", "v=n/a"),
+    ("pitch_deg", "pitch=-1.25", "pitch=n/a"),
+    ("x", "pos=(2.0,", "pos=(n/a,"),
+    ("y", ", 3.25,", ", n/a,"),
+    ("z", ", 4.5)", ", n/a)"),
+    ("front_comp", "+0.060/", "n/a/"),
+    ("front_fz", "35kN", "n/a"),
+])
+@pytest.mark.parametrize("bad_value", ["", "broken", "NaN", "Inf", "-Inf"])
+@pytest.mark.parametrize("wheels", [False, True])
+def test_invalid_display_context_keeps_jolt_ranking(
+    tmp_path, monkeypatch, capsys, column, label, fallback, bad_value, wheels,
+):
+    trace = tmp_path / "drive.csv"
+    headers = HEADER.split(",")
+    with trace.open("w", newline="", encoding="ascii") as output:
+        writer = csv.writer(output)
+        writer.writerow(headers)
+        for i, velocity in enumerate((13.89, 13.90, 14.70, 14.71, 14.72)):
+            row = [i / 100, velocity, 0, 0, 100 + i, 50, -1.25, i, 3.25, 4.5, 35000, 0.06, 1]
+            if i == 2:
+                row[headers.index(column)] = bad_value
+            writer.writerow(row)
+
+    args = ["--wheels"] if wheels else []
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(trace), *args])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+
+    wheel_column = column.startswith("front_")
+    displayed = wheels or not wheel_column
+    assert exc.value.code == int(displayed)
+    result = capsys.readouterr()
+    assert result.err == ""
+    diagnostic = f"{trace}: CSV line 4: invalid numeric context ({column}={bad_value!r})"
+    assert result.out.count(diagnostic) == int(displayed)
+    assert "4 valid steps, 0 time breaks" in result.out
+    assert "max 0.800 m/s" in result.out
+    ranked = [line for line in result.out.splitlines() if line.startswith("  |dv|")]
+    assert [line.split()[3] for line in ranked] == ["s=102.0", "s=103.0", "s=101.0", "s=104.0"]
+    top = ("  |dv| 0.800 m/s  s=102.0 m  t=0.02 s  "
+           "v=50.0 km/h  pitch=-1.25  pos=(2.0, 3.25, 4.5)")
+    assert ranked[0] == (top.replace(label, fallback) if not wheel_column else top)
+    wheel_row = "  t=0.02 s=102.0 front:+0.060/35kN/s1"
+    if wheel_column:
+        wheel_row = wheel_row.replace(label, fallback)
+    assert [line for line in result.out.splitlines() if line.startswith("  t=")] == ([wheel_row] if wheels else [])
+
+
 @pytest.mark.parametrize(("bad_index", "ranked_stations", "valid_steps", "last_time"), [
     (None, ["102.0", "103.0", "101.0", "104.0"], 4, "0.04"),
     (0, ["102.0", "103.0", "104.0"], 3, "0.04"),

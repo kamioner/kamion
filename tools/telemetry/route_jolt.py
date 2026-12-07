@@ -18,6 +18,7 @@ Rows with a different field count than the header split segments and cause exit 
 Non-finite velocity samples split segments and cause exit 1 after reporting the valid steps.
 Invalid timestamps split segments, mark the report as partial and cause exit 1.
 Invalid route stations mark the report as partial and cause exit 1 without excluding steps.
+Invalid numeric context in displayed ranking or wheel rows is shown as n/a and causes exit 1.
 Reference (A16, 40 t, 50 km/h): median
 |dv| ~0.005 m/s, p99 ~0.07 m/s; a kerb strike shows as 0.5-0.7 m/s plus a wheel Fz spike (several x static load).
 """
@@ -181,12 +182,28 @@ def main() -> int:
     if not s:
         print("  no valid per-step |dv| samples")
         return exit_code
+
+    def context_value(i: int, column: str, fmt: str, *, divisor: float = 1) -> str:
+        nonlocal exit_code
+        line, row = samples[i]
+        raw = row.get(column)
+        value = finite_float(raw)
+        if value is None:
+            print(f"  {a.csv}: CSV line {line}: invalid numeric context ({column}={raw!r})")
+            exit_code = 1
+            return "n/a"
+        return fmt.format(value / divisor)
+
     print(f"|dv| median {statistics.median(s):.4f}, p99 {s[int(len(s) * 0.99)]:.3f}, max {s[-1]:.3f} m/s")
     order = sorted(changes, key=lambda change: change[1], reverse=True)[:a.top]
     for i, dv in order:
-        r = rows[i]
-        print(f"  |dv| {dv:.3f} m/s  s={station_label(stations[i])} m  t={float(r['t']):.2f} s  "
-              f"v={float(r['speed_kmh']):.1f} km/h  pitch={float(r['pitch_deg']):.2f}  pos=({float(r['x']):.1f}, {float(r['y']):.2f}, {float(r['z']):.1f})")
+        speed = context_value(i, "speed_kmh", "{:.1f}")
+        pitch = context_value(i, "pitch_deg", "{:.2f}")
+        x = context_value(i, "x", "{:.1f}")
+        y = context_value(i, "y", "{:.2f}")
+        z = context_value(i, "z", "{:.1f}")
+        print(f"  |dv| {dv:.3f} m/s  s={station_label(stations[i])} m  t={times[i]:.2f} s  "
+              f"v={speed} km/h  pitch={pitch}  pos=({x}, {y}, {z})")
     if a.wheels and order:
         w0 = order[0][0]
         segment = bisect_right(bounds, w0)
@@ -194,9 +211,13 @@ def main() -> int:
         stop = min(bounds[segment], w0 + 10)
         # Keep the five-sample stride anchored at the ranked step.
         for i in range(start + (w0 - start) % 5, stop, 5):
-            r = rows[i]
-            cells = " ".join(f"{w}:{float(r[w + '_comp']):+.3f}/{float(r[w + '_fz']) / 1000:.0f}kN/s{r[w + '_surface']}" for w in wheels)
-            print(f"  t={float(r['t']):.2f} s={station_label(stations[i])} {cells}")
+            cells = []
+            for wheel in wheels:
+                compression = context_value(i, wheel + "_comp", "{:+.3f}")
+                load = context_value(i, wheel + "_fz", "{:.0f}kN", divisor=1000)
+                surface = rows[i][wheel + "_surface"]
+                cells.append(f"{wheel}:{compression}/{load}/s{surface}")
+            print(f"  t={times[i]:.2f} s={station_label(stations[i])} {' '.join(cells)}")
     return exit_code
 
 
