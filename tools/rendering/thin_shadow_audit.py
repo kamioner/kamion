@@ -81,18 +81,23 @@ def accessor(js, bin0, idx):
     return arr
 
 
-def prototypes(js, bin0):
+def prototypes(js):
     for node in js.get("nodes", []):
         name = node.get("name", "")
         if "mesh" not in node or "." in name:
             continue   # .lod1 / .lod2 / .col / .contact
-        tris = []
-        for prim in js["meshes"][node["mesh"]]["primitives"]:
-            pos = accessor(js, bin0, prim["attributes"]["POSITION"])
-            idx = accessor(js, bin0, prim["indices"]).reshape(-1, 3) if "indices" in prim else np.arange(len(pos)).reshape(-1, 3)
-            tris.append(pos[idx])
-        if tris:
-            yield name, np.concatenate(tris)
+        primitives = js["meshes"][node["mesh"]]["primitives"]
+        if primitives:
+            yield name, primitives
+
+
+def triangle_positions(js, bin0, primitives):
+    tris = []
+    for prim in primitives:
+        pos = accessor(js, bin0, prim["attributes"]["POSITION"])
+        indices = accessor(js, bin0, prim["indices"]) if "indices" in prim else np.arange(len(pos))
+        tris.append(pos[indices.reshape(-1, 3)])
+    return np.concatenate(tris)
 
 
 def silhouette(tris, az_deg):
@@ -158,6 +163,11 @@ def join_negative_float_options(argv):
     return [arg for arg in args if arg is not None]
 
 
+def write_report(path, report):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=1), encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--glb", default=str(ROOT / "art-source/world/props/street_props.glb"))
@@ -173,13 +183,33 @@ def main():
         ap.error("--normal-bias: expected a finite number >= 0")
     js, bin0 = load_glb(a.glb)
     rows = []
+    report = {"schema": "kamion/thin-shadow-audit/1", "texel_m": a.texel, "normal_bias": a.normal_bias,
+              "sun_elev_deg": SUN_ELEV_DEG, "cell_m": CELL, "prototypes": rows}
+    out = Path(a.out)
+    selected = []
     excluded = 0
-    for name, tris in prototypes(js, bin0):
+    for name, primitives in prototypes(js):
         if not name.startswith(a.only):
             continue
         if name.startswith(SKIP):
             excluded += 1
             continue
+        selected.append((name, primitives))
+
+    # Validate the entire selection before decoding or measuring any triangles.
+    for name, primitives in selected:
+        for index, prim in enumerate(primitives):
+            mode = prim.get("mode", 4)
+            if mode != 4:
+                report.update(measurement_status="no_measurement", glb=a.glb, only=a.only,
+                              empty_reason="unsupported_topology",
+                              unsupported_primitive={"prototype": name, "index": index, "mode": mode})
+                write_report(out, report)
+                ap.error(f'GLB "{a.glb}", prototype {name!r}, primitive {index}: '
+                         f'unsupported mode {mode!r}; expected 4 (TRIANGLES)')
+
+    for name, primitives in selected:
+        tris = triangle_positions(js, bin0, primitives)
         size = (tris.reshape(-1, 3).max(0) - tris.reshape(-1, 3).min(0)).tolist()
         m = measure(tris, a.texel, a.normal_bias)
         rows.append({"name": name, "tris": int(len(tris)), "bbox_m": [round(s, 3) for s in size], "rod_width_m": round(rod_width(size), 3),
@@ -188,16 +218,13 @@ def main():
         r = rows[-1]
         print(f"{r['name']:28s} tris {r['tris']:5d} bbox {r['bbox_m'][0]:6.2f} {r['bbox_m'][1]:6.2f} {r['bbox_m'][2]:6.2f} rod {r['rod_width_m']:5.2f} "
               f"w {r['shadow_width_m']:5.3f} bias {r['survive_bias']:4.2f} res {r['resolved']:4.2f} {'THIN' if r['thin'] else ''}", flush=True)
-    report = {"schema": "kamion/thin-shadow-audit/1", "texel_m": a.texel, "normal_bias": a.normal_bias,
-              "sun_elev_deg": SUN_ELEV_DEG, "cell_m": CELL, "prototypes": rows,
-              "measurement_status": "measured" if rows else "no_measurement"}
+    report["measurement_status"] = "measured" if rows else "no_measurement"
     if not rows:
         report["glb"] = a.glb
         report["only"] = a.only
         report["empty_reason"] = "excluded_by_scope" if excluded else "no_matching_prototypes"
         report["excluded_prototypes"] = excluded
-    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text(json.dumps(report, indent=1), encoding="utf-8")
+    write_report(out, report)
 
     if a.check:
         if not rows:

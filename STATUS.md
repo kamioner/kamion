@@ -3979,3 +3979,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. HANDOVER, raporty i kod potwierdzają otwarte B-620. W 10 próbach bazowych oba tryby CLI dają kod 0. Same linie dają 2 rzekome trójkąty, prototyp mieszany 4, oba z rozdzielalnością 99,6%. Repozytoryjny prefiks signal_mast daje 2 prototypy po 170 trójkątów.
 - Następny krok po wdrożeniu: `pwsh -NoProfile -File artifacts/codex-b620-s25/sonda.ps1 after`.
+
+- Krok 2. Kontrola trybu wszystkich wybranych prymitywów poprzedza pomiar. Nieobsługiwany tryb daje diagnozę i zastępuje wcześniejszy JSON wynikiem no_measurement. Dodano regresje dla linii, prototypu mieszanego, zakresu i obu poprawnych wariantów trybu 4.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
