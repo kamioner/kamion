@@ -4299,3 +4299,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy GIS i perf przez wgpy.cmd.
 - Krok 4. Testy offline przeszły: audio 388 (jedno ostrzeżenie Welcha), budżety GIS 77, perf 200.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b677-s25/plansze.py` po przygotowaniu plansz. Obejrzeć PNG i zapisać raport.
+- Krok 5. Obejrzano PNG telemetrii i archiwalne kadry High clear oraz overcast. Sprawdzono SHA-256 źródeł i centralnych kopii. Raport WYNIKI.md zawiera dowody oraz proponowane wpisy odbioru. Świeże kadry pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show 56c56e63d`, potem planowy odsłuch i odbiór High według WYNIKI.md.
