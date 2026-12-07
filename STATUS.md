@@ -4005,3 +4005,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/audio/limit_clip_peaks.py tools/audio/tests/test_limit_clip_peaks.py`
 - Krok 2. Sonda przed zmianą: sprzeczne `family` kończy się kodem 0, zapisuje 2 WAV i daje 0/1 zgodnych SHA. Poprawnie opisany alias kończy się `KeyError`.
 - Następny krok: `git diff -- tools/audio/limit_clip_peaks.py tools/audio/tests/test_limit_clip_peaks.py`
+- Krok 3. Dopasowanie GPS po rozwiązanej ścieżce manifestu, odrzucanie konfliktów przed zapisem i regresje aliasów, sprzeczności oraz efektu spoza banku.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')`
