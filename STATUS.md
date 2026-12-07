@@ -4293,3 +4293,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 138, HANDOVER, ADR 0004 i historia potwierdzają otwarte B-678. Konwersja `float()` wyprzedza sprawdzanie wadliwych składowych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/telemetry/route_jolt.py <kopia-sondy.csv> --wheels` dla czterech wejść z rundy 138.
+- Krok 2. Przed zmianą kontrola dała 4 kroki i 0,800 m/s, NaN dało 2 kroki i 0,010 m/s, a puste pole oraz `n/a` przerwały raport z tracebackiem.
+- Następny krok: `git diff -- tools/telemetry/route_jolt.py tests/scripts/test_route_jolt.py` po podłączeniu `finite_float` i dodaniu regresji.
