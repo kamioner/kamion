@@ -4216,3 +4216,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Perf: 186 zaliczonych, audio: 367 zaliczonych i jedno ostrzeżenie Welcha. WYNIKI.md, PNG, sonda i logi opublikowane w centralnych artefaktach i zweryfikowane SHA-256. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff a231e7050..codex-b661-s25`, potem próby A/B 0/0 i 0/1 oraz High clear i overcast według WYNIKI.md.
+
+## codex-b665-s25 · B-665
+
+- Krok 1. Runda 132, ADR 0049, HANDOVER i historia skryptu potwierdzają otwarte B-665. Bramka przyjmuje pierwszy mierzalny alias i może pominąć późniejszy uszkodzony PNG.
+- Następny krok: `git diff -- scripts/paint-contrast.py tests/scripts/test_paint_contrast.py` po wdrożeniu kontroli sprzeczności.
