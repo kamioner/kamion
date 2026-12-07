@@ -4558,3 +4558,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r158-s25 · reprodukcje
 - Zindeksowano 1145 raportów i komplet 148 rund 10–157. Obejrzano oba PNG. B-722: kopia clear 1920 × 1080 odrzucona, po zmianie do 480 × 270 przyjęta. B-723: 12 wadliwych pól przesuwa VRAM z narastania do plateau przy kodzie 0.
 - Następny krok: `Get-Content artifacts/codex-backlog-r158-s25/pytest-*.log -Tail 10`, zapisać WYNIKI.md i skopiować dowody do katalogu centralnego.
+
+### codex-backlog-r158-s25 · przekazanie
+- 123 testy GIS i światła oraz 62 testy Boot przeszły przez wgpy.cmd. Raport, pomiary, reproduktor i oba PNG zapisano w artefaktach worktree i zweryfikowano kopię centralną. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r158-s25/WYNIKI.md'`, następnie zlecić osobno B-722 i B-723.
