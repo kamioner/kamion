@@ -4447,3 +4447,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b705-s25 — B-705, reprodukcja
 - Baza d8fbb85ee sprawdza duplikaty ścieżki p99 i metadanych. Raport rundy 149, HANDOVER i historia skryptu potwierdzają otwarte B-705. Na archiwalnym A/B trzy konflikty zapisane przed prawidłową wartością i trzy powtórzenia tej samej wartości dają kod 0.
 - Następny krok po rozszerzeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
+
+### codex-b705-s25 — B-705, poprawka i testy
+- Plan odrzuca duplikaty na ścieżkach verdict, system.graphicsApi i display.targetFrameRate, korzystając z dotychczasowej diagnostyki dla p99. Testy obejmują 40 nowych prób, także dodatkowy ważny D3D12 i odczyt bez planu. D3D i cztery wymagane pliki GIS: 245 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r149-s25/dowody/d3d/kontrola' --expect 60=1`.

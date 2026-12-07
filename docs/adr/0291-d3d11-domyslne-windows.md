@@ -184,3 +184,9 @@ może wystąpić tylko raz. Dotyczy to `arguments` dla zadeklarowanego celu FPS 
 `contentHash` i `exeSha256` we wszystkich ważnych przebiegach A/B. Powtórzenie daje kod 2
 i wskazuje plik, przebieg oraz pole, także przy równych wartościach i kluczach zapisanych
 z ucieczkami JSON. Tabela i liczniki pokrycia nadal pokazują pomiary.
+
+Od B-705 w trybie `--expect` ta sama kontrola raportu `pc-report.json` co dla p99
+obejmuje `verdict`, `system.graphicsApi` i `display.targetFrameRate`, w tym klucze
+`system` i `display`. Powielenie daje wiersz błędu ze ścieżką i polem oraz wyklucza
+pomiar z pokrycia. Brak wymaganej próby daje kod 2. Jeśli pozostałe próby spełniają
+plan i warunki zgodności, podsumowanie zwraca kod 0 z ostrzeżeniem.
