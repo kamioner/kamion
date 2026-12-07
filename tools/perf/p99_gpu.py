@@ -12,45 +12,75 @@ BASE = Path(r"C:\Users\matma\Documents\Claude\kamion\artifacts\gate3")
 TIMING_FIELDS = ("t_s", "frame_ms", "cpu_main_ms", "gpu_ms")
 
 
+def read_timings(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream)
+        header = next(reader, [])
+        for name in TIMING_FIELDS:
+            count = header.count(name)
+            if count != 1:
+                problem = "missing" if count == 0 else "duplicate"
+                print(f"{path}: {problem} CSV field {name!r}", file=sys.stderr)
+                return None
+        elapsed_index, frame_index, cpu_index, gpu_index = [
+            header.index(name) for name in TIMING_FIELDS
+        ]
+        timed_rows = []
+        next_line = reader.line_num + 1
+        for row in reader:
+            line, next_line = next_line, reader.line_num + 1
+            raw_elapsed = row[elapsed_index] if elapsed_index < len(row) else None
+            try:
+                elapsed = float(raw_elapsed)
+            except (TypeError, ValueError):
+                elapsed = math.nan
+            if not math.isfinite(elapsed):
+                print(
+                    f"{path}: line {line}: invalid t_s {raw_elapsed!r} (expected a finite time)",
+                    file=sys.stderr,
+                )
+                return None
+            timed_rows.append((elapsed, line, row))
+
+    if not timed_rows:
+        return None, []
+
+    window_start = timed_rows[0][0] + 25
+    samples = []
+    for elapsed, line, row in timed_rows:
+        if elapsed < window_start:
+            continue
+        for field, index in zip(TIMING_FIELDS[1:], (frame_index, cpu_index, gpu_index)):
+            if index >= len(row):
+                print(f"{path}: line {line}: invalid {field} None (missing value)", file=sys.stderr)
+                return None
+        raw_gpu = row[gpu_index]
+        try:
+            gpu_ms = float(raw_gpu)
+        except ValueError:
+            gpu_ms = math.nan
+        if not math.isfinite(gpu_ms) or gpu_ms < 0:
+            print(
+                f"{path}: line {line}: invalid gpu_ms {raw_gpu!r}"
+                " (expected a finite non-negative time)",
+                file=sys.stderr,
+            )
+            return None
+        samples.append((float(row[frame_index]), float(row[cpu_index]), gpu_ms))
+    return window_start, samples
+
+
 def main(args):
+    status = None
     for run in args:
         path = Path(run)
         if not path.is_file():
             path = BASE / run / "RFGL34SJYDZ" / "drive" / "frametimes.csv"
-        with path.open(encoding="utf-8-sig", newline="") as stream:
-            reader = csv.reader(stream)
-            header = next(reader, [])
-            for name in TIMING_FIELDS:
-                count = header.count(name)
-                if count != 1:
-                    problem = "missing" if count == 0 else "duplicate"
-                    print(f"{path}: {problem} CSV field {name!r}", file=sys.stderr)
-                    return 1
-            elapsed_index, frame_index, cpu_index, gpu_index = [
-                header.index(name) for name in TIMING_FIELDS
-            ]
-            window_start = None
-            rows = []
-            next_line = reader.line_num + 1
-            for row in reader:
-                line, next_line = next_line, reader.line_num + 1
-                elapsed = float(row[elapsed_index])
-                if window_start is None:
-                    window_start = elapsed + 25
-                if elapsed >= window_start:
-                    raw_gpu = row[gpu_index]
-                    try:
-                        gpu_ms = float(raw_gpu)
-                    except ValueError:
-                        gpu_ms = math.nan
-                    if not math.isfinite(gpu_ms) or gpu_ms < 0:
-                        print(
-                            f"{path}: line {line}: invalid gpu_ms {raw_gpu!r}"
-                            " (expected a finite non-negative time)",
-                            file=sys.stderr,
-                        )
-                        return 1
-                    rows.append((float(row[frame_index]), float(row[cpu_index]), gpu_ms))
+        timings = read_timings(path)
+        if timings is None:
+            status = 1
+            continue
+        window_start, rows = timings
         if window_start is None:
             print(f"{run} no frame samples")
             continue
@@ -79,6 +109,7 @@ def main(args):
             f" gpu0 {(gpu_ms[spikes] == 0).sum()} cpu>30 {(cpu_ms[spikes] > 30).sum()}"
             f" | gpu0 frames total {(gpu_ms == 0).sum()}"
         )
+    return status
 
 
 if __name__ == "__main__":

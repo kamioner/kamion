@@ -4267,3 +4267,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. HANDOVER, raport rundy 136, historia i kod potwierdzają brak walidacji `t_s` w `p99_gpu.py`. Sonda offline odtworzyła wynik Low B i błędy.
 - Następny krok: wdrożyć walidację, następnie z `tools/perf` uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/test_p99_gpu.py`.
+
+- Krok 2. Analizator sprawdza wszystkie `t_s` przed wyborem okna. Pięć mutacji odrzucono z diagnozą i kodem 1, zawsze raportując kontrolę. Pełny pakiet perf: 193 zaliczone.
+- Następny krok: sprawdzić wyniki `Get-Content artifacts/codex-b673-s25/pytest-*.log -Tail 4`, obejrzeć plansze i opublikować raport.
