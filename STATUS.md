@@ -4472,3 +4472,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r152-s25 — przegląd i deduplikacja
 - Przeczytano zasady, raport rundy 151 i ADR 0049/0060. Zindeksowano 1127 raportów, w tym 142 rundy 10–151. Wstępnie wybrano pomiar kontrastu farby oraz porównanie ciemnych tonów.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r152-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts' artifacts/codex-backlog-r152-s25/dowody`.
+
+### codex-backlog-r152-s25 — odtworzenie
+- B-710: 870 pikseli magenty z alfą 0 lub 254 daje te same 650 pikseli farby i 2/2 ilorazy w każdej pogodzie. B-711: zmiana jednego kadru z 1920 × 1080 na 480 × 270 zachowuje kod 0 i status complete w obu pogodach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_paint_contrast.py tests/scripts/test_dark_accents.py`.
