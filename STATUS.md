@@ -4323,3 +4323,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie testy analizatorów i oględziny PNG.
 - Krok 3. Zaliczone testy: 77 GIS, 32 Gate 3 i 20 p99 GPU. W pierwszej próbie p99 brakowało tools/perf na PYTHONPATH. Obejrzano PNG kontroli i mutacji oraz cztery archiwalne kadry High, potwierdzając SHA-256 źródeł.
 - Następny krok: `git diff --check`, następnie WYNIKI.md z kryteriami B-684/B-685 oraz kopia dowodów do centralnych artefaktów.
+- Krok 4. WYNIKI.md z kryteriami odbioru B-684 i B-685 oraz dowody zapisano lokalnie i w centralnych artefaktach. Potwierdzono identyczny SHA-256 86 plików. Świeże rendery i wdrożenie poprawek są otwarte. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r141-s25/WYNIKI.md'` i zlecić B-684 i B-685 osobno.
