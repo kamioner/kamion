@@ -4262,3 +4262,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf z `tools/perf` i skrypt audio.
 - Krok 4. Offline zaliczono 582 PC/GIS, 186 perf i 374 audio. Audio zgłosiło jedno ostrzeżenie Welcha. Obejrzano PNG CLI przed i po oraz archiwalne ujęcia High clear/overcast.
 - Następny krok lidera po publikacji #12: `git show f1cd48363`, następnie odbiór Win64 High/60 i świeże kadry według WYNIKI.md. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
+
+## codex-b673-s25 · B-673
+
+- Krok 1. HANDOVER, raport rundy 136, historia i kod potwierdzają brak walidacji `t_s` w `p99_gpu.py`. Sonda offline odtworzyła wynik Low B i błędy.
+- Następny krok: wdrożyć walidację, następnie z `tools/perf` uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/test_p99_gpu.py`.
