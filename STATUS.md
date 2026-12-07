@@ -4190,3 +4190,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/light-metrics.py docs/adr/0080-lighting-atmosphere-r10.md` po dodaniu kontroli pełnej nieprzezroczystości.
 - Krok 2. Dodano `frames --require-opaque`, kontrolę przed skalowaniem, ADR 0080 i testy regresji nieprzezroczystości.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b658.py tests/gis/test_light_metrics_b592.py tests/gis/test_light_metrics_b525.py tests/gis/test_light_metrics_b423.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. GIS i audyt CLI: 170 zaliczonych. Perf: 179 zaliczonych. Archiwalna para High zalicza RGB i RGBA 255, odrzuca cztery warianty przezroczyste. Obejrzano planszę PNG.
+- Następny krok: `Get-Content artifacts/codex-b658-s25/audio.log -Tail 10`, finalizacja i publikacja WYNIKI.md.
