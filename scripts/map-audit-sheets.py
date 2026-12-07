@@ -20,6 +20,7 @@ If a selected Mapillary photo is unavailable, the montage includes the game and 
 panels with a note, continues with the remaining cameras and returns 1.
 Ortho panels with partial coverage show a hatched NoData area and its coverage.
 Frames with zero ortho coverage are skipped and cause exit 1.
+Montage and ortho reject rasters with a missing or incompatible CRS before cropping.
 """
 from __future__ import annotations
 
@@ -165,13 +166,25 @@ def _write_sheets(files, run_dir, cols, rows, tw):
 _ORTHO = None
 
 
+class OrthoCRSError(ValueError):
+    pass
+
+
 def _read_ortho(bounds):
     global _ORTHO
     import rasterio
+    from rasterio.crs import CRS
     from rasterio.windows import from_bounds
 
     if _ORTHO is None:
-        _ORTHO = rasterio.open(raw(f"Data/raw/derived/{REGION}/ortho_0p25m.tif"))
+        path = raw(f"Data/raw/derived/{REGION}/ortho_0p25m.tif")
+        dataset = rasterio.open(path)
+        expected = CRS.from_epsg(2180)
+        actual = dataset.crs
+        if actual != expected:
+            dataset.close()
+            raise OrthoCRSError(f'GeoTIFF "{path}" has CRS {actual or "missing"}; expected {expected}')
+        _ORTHO = dataset
     win = from_bounds(*bounds, _ORTHO.transform)
     bands = [1, 2, 3]
     rgb = _ORTHO.read(bands, window=win, boundless=True, fill_value=0)
@@ -279,7 +292,11 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
         game.thumbnail((960, 960))
         e, n, hd = float(r["E"]), float(r["N"]), float(r["heading_deg"])
         top = r["kind"] == "rondo_above"
-        orth, coverage = ortho_top(e, n) if top else ortho_crop(e, n, hd)
+        try:
+            orth, coverage = ortho_top(e, n) if top else ortho_crop(e, n, hd)
+        except OrthoCRSError as error:
+            print(f"montage: {error}", file=sys.stderr)
+            return 1
         coverage_text = _coverage_caption("montage", cid, coverage)
         if coverage_text is None:
             status = 1
@@ -357,7 +374,11 @@ def main():
         status = 0
         for cid in a.ids:
             r = idx[cid]
-            im, coverage = ortho_crop(float(r["E"]), float(r["N"]), float(r["heading_deg"]))
+            try:
+                im, coverage = ortho_crop(float(r["E"]), float(r["N"]), float(r["heading_deg"]))
+            except OrthoCRSError as error:
+                print(f"ortho: {error}", file=sys.stderr)
+                return 1
             coverage_text = _coverage_caption("ortho", cid, coverage)
             if coverage_text is None:
                 status = 1

@@ -4496,3 +4496,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b713-s25 — B-713, rozpoznanie
 - Runda 153, raporty i HANDOVER potwierdzają otwarte B-713. Wspólny odczyt ortofoto stosuje granice EPSG:2180 bez sprawdzenia CRS rastra. Przeczytano ADR 0074 i 0314.
 - Następny krok po wdrożeniu kontroli CRS: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
+
+### codex-b713-s25 — B-713, walidacja i regresja
+- Wspólny odczyt dopuszcza EPSG:2180 przed wyznaczeniem okna. Oba polecenia zwracają kod 1 dla EPSG:3857 i braku CRS, z komunikatem zawierającym ścieżkę rastra. Regresja sprawdza też zachowanie SHA-256 istniejących JPEG-ów.
+- Testy skryptu i cztery zestawy GIS: 123 zaliczone. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b713-s25/proba.py`.
