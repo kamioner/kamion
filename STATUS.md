@@ -4359,3 +4359,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `rg -n 'def load_run|valid=bool' tools/perf/src/perfgate/gpuab.py`.
 - Krok 2. Parser odrzuca błędne typy `valid` i zapisuje diagnostykę w `results.csv`. Uzupełniono ADR 0241 i testy regresji. Testy GPU A/B 41/41.
 - Następny krok `pwsh -NoProfile -File artifacts/codex-b690-s25/powtorz.ps1 -Etap po`.
+- Krok 3. Powtórzono trzy sesje. Tekstowe `"false"`: 2 ważne próby wariantu, 1 odrzucona, 2 pary, −8 ms i ZA MAŁO PAR. Testy perfgate 241/241, GIS 77/77, audio 395/395 z jednym ostrzeżeniem.
+- Następny krok `Import-Csv artifacts/codex-b690-s25/po/tekst-false/results.csv` i przygotowanie porównania PNG.
