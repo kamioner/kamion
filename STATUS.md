@@ -4325,3 +4325,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie testy GIS i próby CLI na śladzie .NET.
 - Krok 4. Próby CLI po zmianie: obie mutacje kod 1 i 0 plików. Kontrola zachowała 52 wiersze oraz 4 identyczne pliki według SHA-256. Testy: audio 393 (istniejące ostrzeżenie Welcha), budżety GIS 77.
 - Następny krok: obejrzeć wykresy i archiwalną planszę, zapisać WYNIKI.md i skopiować dowody poleceniem `Copy-Item -LiteralPath artifacts/codex-b682-s25 -Destination C:/Users/matma/Documents/Claude/kamion/artifacts -Recurse`.
+- Krok 5. Obejrzano wykresy i archiwalną planszę High clear/overcast. Testy perf uruchomione z tools/perf: 200 zaliczonych. Raport WYNIKI.md i dowody skopiowano do artefaktów centralnych i zweryfikowano SHA-256. Świeże kadry i odsłuch Win64 do odbioru. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `git log --oneline codex-b682-s25 -5`, potem scalenie i planowy odbiór zgodnie z WYNIKI.md.
