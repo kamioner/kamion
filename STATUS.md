@@ -4431,3 +4431,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r148-s25 — weryfikacja
 - Zielone 146 testów GIS i 177 testów atrybucji. Obejrzano trzy plansze PNG, w tym archiwalną parę High clear/overcast.
 - Następny krok: `Get-Content -Raw artifacts/codex-backlog-r148-s25/WYNIKI.md` po zapisaniu raportu, następnie przekazanie dowodów do centralnego katalogu zadania.
+
+### codex-backlog-r148-s25 — przekazanie
+- Raport WYNIKI.md opublikowano w katalogu artefaktów zadania. B-703 jest jedyną nową propozycją. Ujemny zapis pierwszej klatki jest regresją B-419/B-648 z dowodami dla 11 archiwalnych śladów.
+- Następny krok lidera po publikacji #12: `Get-Content -Raw 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r148-s25/WYNIKI.md'` i przydzielenie B-703.
