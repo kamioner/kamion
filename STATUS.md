@@ -4166,3 +4166,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: wdrożyć `--compare`, następnie uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.
 - Krok 2. Dodano tryb `--compare`, opisano format raportu w ADR 0060 i sprawdzono 6 przypadków porównania. Testy narzędzia: 11 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie pomiar archiwalnych par z `--compare`.
+- Krok 3. Budżety GIS: 77 zaliczonych. Na archiwalnym High clear/overcast obie kontrole zwracają 0, obie podmiany 2. Pełne wyniki metryk przed i po są identyczne dla tych samych wejść. Obejrzano planszę PNG.
+- Następny krok: `Get-Content artifacts/codex-b653-s25/pomiary.json`, sporządzić i opublikować WYNIKI.md z dowodami.
