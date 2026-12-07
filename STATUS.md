@@ -4109,3 +4109,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed zmianą dała kod 0, 52 wiersze i 4 pliki dla wszystkich 9 wejść, także przy przerwie 1 ms i odstępie 2402 ms przed niepełnym cyklem.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b643-s25/proba.py po`.
+
+- Krok 3. Audyt porównuje pauzę z deklaracją WiperDrive i uwzględnia ostatni rozpoczęty cykl. Dodano regresje CLI, próby obu granic oraz opis kontraktu w ADR 0355.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b643-s25/proba.py po`, następnie testy audio, GIS i perf.
