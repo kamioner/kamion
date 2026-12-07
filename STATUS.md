@@ -4399,3 +4399,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b700-s25 — B-700, rozpoznanie
 - Runda 146, HANDOVER, ADR 0004 i historia skryptu potwierdzają otwarte B-700. Rejestrator zapisuje SurfaceId jako cyfry dziesiętne, a skrypt pobiera kolumnę bezpośrednio i przerywa przy jej braku.
 - Następny krok po dodaniu próby regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_route_jolt.py -k surface_id`.
+- Próba regresji przed zmianą: 8 niepowodzeń dla brakującej kolumny i wadliwych ID, 12 zaliczeń dla poprawnych ID i wywołań bez `--wheels`.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_route_jolt.py`.
