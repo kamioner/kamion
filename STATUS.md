@@ -3955,3 +3955,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. Zaliczone 77 testów GIS i 89 testów narzędzi. Obejrzano planszę szyby oraz cztery archiwalne kadry bokiny-cab-east (High clear i overcast, przed deltą 2 i po niej). SHA czterech źródeł i czterech podglądów zgodne.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r112-s25/WYNIKI.md` i porównanie kopii centralnej ze źródłem.
+- Krok 4. Opublikowano WYNIKI.md z B-616 i B-617, kryteriami offline i wierszami do odbioru. Zweryfikowano SHA 123 plików w kopii centralnej. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r112-s25/WYNIKI.md'` i zlecenie obu pozycji osobno.
