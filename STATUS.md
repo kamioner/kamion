@@ -4207,3 +4207,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Runda 131, HANDOVER, historia i ADR 0060 potwierdzają otwarte B-663. Obecne porównanie sprawdza listy ID i odczyt PNG, a archiwalne raporty duplikatów mają kod 0 w obu pogodach.
 - Następny krok: `git diff -- scripts/dark-accents.py tests/scripts/test_dark_accents.py docs/adr/0060-dark-accents-berberis-band-grass-chroma.md`.
+- Krok 2. Tryb porównania grupuje ID według wymiarów i SHA-256 pełnego RGB. Dodano diagnostykę, aneks ADR oraz regresje dla kopii, rekompresji, RGB/RGBA, różnicy przed skalowaniem i wymiarów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
