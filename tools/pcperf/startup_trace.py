@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 HEADER = ("run_id", "start_kind", "event", "t_ms")
+START_KINDS = ("cold", "restart")
 EVENTS = ("shortcut_start", "process_start", "menu_ready", "driving_lab_selected", "driving_ready")
 
 
@@ -21,7 +22,7 @@ def analyze(path: Path) -> list[dict]:
             if len(row) != len(HEADER):
                 raise ValueError(f"Wiersz {line}: oczekiwano czterech pól")
             run_id, start_kind, event, raw_ms = row
-            if not run_id.strip() or start_kind not in ("cold", "restart") or event not in EVENTS:
+            if not run_id.strip() or start_kind not in START_KINDS or event not in EVENTS:
                 raise ValueError(f"Wiersz {line}: niepoprawne run_id, start_kind lub event")
             if not raw_ms.isascii() or not raw_ms.isdecimal():
                 raise ValueError(f"Wiersz {line}: t_ms musi być nieujemną liczbą całkowitą")
@@ -65,6 +66,11 @@ def summarize(run_id: str, kind: str, timestamps: dict[str, int]) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trace", type=Path)
+    parser.add_argument(
+        "--require-cold-and-restart",
+        action="store_true",
+        help="Sprawdź, czy zestaw zawiera co najmniej jedną kompletną próbę cold i restart.",
+    )
     args = parser.parse_args()
     try:
         results = analyze(args.trace)
@@ -72,6 +78,13 @@ def main() -> int:
         print(f"INVALID: {error}", file=sys.stderr)
         return 2
     print(json.dumps(results, indent=2))
+    if args.require_cold_and_restart:
+        complete_kinds = {result["start_kind"] for result in results if result["status"] == "COMPLETE"}
+        missing_kinds = [kind for kind in START_KINDS if kind not in complete_kinds]
+        if missing_kinds:
+            print(f"INCOMPLETE: brak kompletnej próby dla: {', '.join(missing_kinds)}", file=sys.stderr)
+            return 2
+        return 0
     return 2 if any(result["missing"] for result in results) else 0
 
 
