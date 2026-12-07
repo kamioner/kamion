@@ -4025,3 +4025,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Raport i dowody skopiowano do centralnych artefaktów. Odświeżenie kafli: 0. Świeże kadry i próbki builda #12: UNVERIFIED.
 - Odtworzenie sondy z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b627-s25/proba.py' po`.
 - Następny krok lidera po publikacji #12: `git diff bb5d68792..codex-b627-s25`, następnie integracja i kontrola według WYNIKI.md.
+
+## codex-backlog-r118-s25
+- Krok 1. Przeczytano reguły, anti-slop, raport rundy 117 i sekcję przekazania. Runda 117 kończy się B-632. Zakres audytu ograniczono do prac offline poza ścieżką budowy #12.
+- Następny krok: `git ls-files tools scripts docs/owner/*BACKLOG*` i porównanie kandydatów z WYNIKI.md.
