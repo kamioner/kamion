@@ -4431,3 +4431,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b701-s25 — B-701, odbiór i raport
 - Trzy błędne sondy CLI kończą się kodem 2. Partia mieszana zwraca pusty JSON pomiarów i pusty stdout. Kontrolna płyta 98,4% i sygnalizatory 99,0% / 98,7% bez zmian. Obejrzano maski przed/po i archiwum High. Audio 395 zaliczonych, perf 248 zaliczonych.
 - Raport `artifacts/codex-b701-s25/WYNIKI.md`. Kafle do odświeżenia: brak. Następny krok lidera po publikacji #12: `git show 1d0c58967`, następnie audyt GLB wydania według komendy w WYNIKI.md.
+
+### codex-b419r-s25 — B-419/B-648, reprodukcja
+- Na bazie 77f4335e6 wszystkie 11 oryginalnych śladów ADR 0333 odrzucono w domyślnym oknie na pierwszym rekordzie. W E2 ten sam błąd zasłania puste i wąskie okno. Obie kontrole B-648 zwracają 14 klatek i 13 czystych przekroczeń. Wszystkie 10 uszkodzonych kopii odrzucono.
+- W źródle builda #5 (770ea8d900) pierwsza klatka może użyć odczytu zegara z początku Update sprzed odczytu w BeginWindow. Następny krok po poprawce: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
