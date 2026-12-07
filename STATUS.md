@@ -4518,3 +4518,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b714-s25 · odbiór offline
 - 254 testy D3D i GIS przeszły. Obejrzane plansze przed/po i archiwalna para zrzutów. Raport i dowody skopiowane do artifacts/codex-b714-s25 w katalogu głównym.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1` dla świeżej pary Win64 z jednego komputera. Kafle do odświeżenia: brak.
+
+### codex-b717-s25 · rozpoznanie
+- W bazie d16ec1971 historia, HANDOVER i raporty potwierdzają, że B-717 pozostaje otwarty. Odtworzono FULL GATE PASS na śladzie z cofniętym t_s przy 119 klatkach i 12 przekroczeniach.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py`.
