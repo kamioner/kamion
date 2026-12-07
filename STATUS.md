@@ -4159,3 +4159,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b650-s25/pomiary.json` po uruchomieniu obu wersji CLI na tych samych wejściach z rundy 126.
 - Krok 5. Porównano oba CLI na tych samych wejściach z rundy 126. Rozproszone RGB i alfa 128 przeszły z PASS/0 na FAIL/1 przy 65 536 / 1 048 576 wadliwych tekseli. Obejrzano PNG i opublikowano dowody z WYNIKI.md.
 - Następny krok dla lidera po publikacji #12: sprawdzić PHONE_RUN i wykonać `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b650-odbior`, następnie odbiór opisany w WYNIKI.md.
+
+## codex-backlog-r128-s25
+- Krok 1. Przeczytano reguły, rundę 127 i HANDOVER. Baza audytu `a47cef378`. Inwentarz centralny: 1047 raportów, w tym 118 rund od 10 do 127.
+- Następny krok: `git log -8 --oneline -- scripts/map-audit-sheets.py tools/rendering/windscreen_measure.py`, następnie deduplikacja i sondy offline na kopiach wejść.
