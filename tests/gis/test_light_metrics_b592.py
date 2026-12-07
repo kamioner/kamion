@@ -1,4 +1,4 @@
-"""Regression tests for requiring complete sky measurements."""
+"""Regression tests for sky classification and coverage."""
 
 import json
 import runpy
@@ -87,3 +87,41 @@ def test_coverage_follows_stats_at_mask_threshold(
         with pytest.raises(SystemExit, match=rf"sky_coverage=1/2.*route-b \(sky_px={mask_pct}%\)"):
             run_frames(monkeypatch, report, directory, require_sky=True)
         assert not report.exists()
+
+
+@pytest.mark.parametrize("color, is_sky", [
+    ((70, 118, 155), True),
+    ((180, 180, 180), True),
+    ((110, 110, 110), False),
+    ((85, 85, 85), False),
+    ((110, 112, 110), False),
+    ((108, 115, 111), True),
+    ((108, 115, 110), False),
+    ((190, 240, 232), True),
+    ((190, 240, 230), False),
+])
+def test_sky_coverage_filters_neutral_and_green_dominant_pixels(
+    tmp_path, monkeypatch, color, is_sky
+):
+    directory = tmp_path / "frames"
+    directory.mkdir()
+    path = directory / "route.png"
+    image = Image.new("RGB", (320, 180), (35, 40, 35))
+    image.paste(color, (0, 0, 320, 72))
+    image.save(path)
+    report = tmp_path / "metrics.json"
+
+    if is_sky:
+        run_frames(monkeypatch, report, directory, require_sky=True)
+        [row] = json.loads(report.read_bytes())
+        assert row["sky_coverage"] == {"measured": 1, "total": 1}
+        assert row["frames"]["route"]["sky_px"] == 40
+    else:
+        with pytest.raises(SystemExit, match=r"sky_coverage=0/1.*route \(sky_px=0%\)"):
+            run_frames(monkeypatch, report, directory, require_sky=True)
+        assert not report.exists()
+
+    measure = runpy.run_path(str(SCRIPT.with_name("road-sky-metrics.py")))["measure"]
+    road_sky = measure(path)
+    assert road_sky["sky_px"] == (40 if is_sky else 0)
+    assert ("sky" in road_sky) == is_sky

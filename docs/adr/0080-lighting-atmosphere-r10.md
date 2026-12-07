@@ -36,6 +36,12 @@ Pierwsza opcja sprawdza zgodność ID. Druga wymaga pełnego pokrycia w każdym 
 brakuje dla tej samej kamery w obu zestawach. Przy braku pełnego pokrycia skrypt zwraca kod 1, wypisuje katalog,
 pokrycie, ID i udział maski kamer bez pełnego pomiaru oraz zachowuje poprzedni JSON.
 
+**B-651.** W gałęzi od luminancji powyżej 35% kandydat na niebo musi mieć `B > R` i
+`B >= 0,96 × G`. Tolerancja 4% względem zieleni to `WORKING_VALUE` sprawdzona na 14 kadrach
+High clear i overcast z `dw671-tykocin-03`. Neutralna szarość może wejść do maski przez
+gałąź luminancji powyżej 55% i nasycenia poniżej 16%. Tej samej maski używa
+`road-sky-metrics.py` do pomiaru nieba oraz wykluczania pikseli nieba z próbki asfaltu.
+
 ## Decyzje
 1. **Pokład chmur w `Kamion/Sky`** (tekstura szumu; 2 / 3 / 5 próbek na piksel nieba wg `cloudQuality` 0/1/2 = Low /
    Medium i High / Ultra; `cloudsOff`, `rq_clouds=-1` = płaska kopuła). `cloudContrast` 0,21 (0,30 → 0,26 → 0,21: zdjęcia

@@ -48,7 +48,9 @@ def sky_mask(a):
     y = luma(a)
     mx, mn = a.max(-1), a.min(-1)
     sat = np.where(mx > 1e-6, (mx - mn) / np.maximum(mx, 1e-6), 0)
-    blue = (a[..., 2] >= a[..., 0]) & (a[..., 2] >= a[..., 1] - 0.02)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    green_tolerance = 0.04  # WORKING_VALUE, checked on archived High clear and overcast (ADR 0080).
+    blue = (b > r) & (b >= g * (1 - green_tolerance))
     cand = ((y > 55) & (sat < 0.16)) | ((y > 35) & blue & (sat < 0.75))
     h, w = y.shape
     m = np.zeros_like(cand)
