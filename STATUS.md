@@ -4015,3 +4015,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `rg -n 'f0_track|baseline_spread_gpu_p50|def load' tools/audio/gps/voice_qa.py tools/perf/src/perfgate/gpuab.py tools/telemetry/plot.py` i uruchomienie sond offline.
 - Krok 2. Odtworzono trzy luki CLI. GPU A/B uznaje po 1/120 próbek za 3 istotne pary, wykres telemetrii z duplikatem kończy się na 320 zamiast 80 km/h, a F0 tonu pojawia się dopiero po 1765. próbce. GIS 77/77, perf i telemetria 32/32, audio 17/17.
 - Następny krok `Get-Content artifacts/codex-backlog-r117-s25/pomiary.json` i przegląd plansz PNG przed zapisaniem WYNIKI.md.
+- Krok 3. Zapisano WYNIKI.md z B-630–B-632, TOP-20 oraz propozycjami odbioru. Obejrzano trzy plansze PNG. Artefakty skopiowano do wspólnego katalogu; raport ma identyczny SHA-256, a wszystkie odsyłacze lokalne wskazują istniejące pliki. Kafle do odświeżenia: 0.
+- Następny krok lidera po wydaniu #12 `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r117-s25/WYNIKI.md'` i osobne zlecenia według tabeli.
