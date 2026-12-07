@@ -4542,3 +4542,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r157-s25 · deduplikacja
 - Zinwentaryzowano 1142 raporty, w tym 147 wymaganych rund 10–156. Wybrano rozłączne kandydatury dotyczące niezależności par kadr–maska oraz zachowania wyników banku audio po błędzie dekodowania jednego WAV.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-backlog-r157-s25/proba.py','C:/Users/matma/Documents/Claude/kamion/artifacts','artifacts/codex-backlog-r157-s25')`.
+
+### codex-backlog-r157-s25 · reprodukcje
+- B-720: kopia pary pod innym ID daje 1 unikat, 2 pomiary i kod 0 w clear oraz overcast. B-721: wadliwy znacznik formatu WAV daje wyjątek, 0 nowych wierszy i pozostawia poprzedni CSV bez zmian.
+- Obejrzano plansze dowodowe i archiwalną planszę High. Wspólna kolekcja pytest ujawniła kolizję nazw conftest; uruchomiono GIS i kontrast w osobnym procesie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests/test_clip_audit.py')`.
