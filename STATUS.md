@@ -4431,3 +4431,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b702-s25 — B-702, implementacja
 - RMS końcowej ramki wykorzystuje dostępne próbki. Cisza i tempo są liczone z granic próbek. Regresje obejmują 720/730/740 ms, częściową ramkę z zerami i RMS jednej próbki. ADR 0328 opisuje regułę.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+### codex-b702-s25 — B-702, bramki offline
+- Audio przez test-audio.ps1: 400 zaliczonych (ostrzeżenie Welch dla 882 próbek). Cztery wymagane pliki GIS: 77 zaliczonych. tools/perf uruchomione z jego katalogu: 248 zaliczonych. Wszystkie kody 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b702-s25/proba.py po`.
