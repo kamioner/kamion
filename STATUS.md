@@ -4202,3 +4202,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
 - Krok 4. Offline zaliczone: 186 testów perf, 77 GIS i 367 audio (jedno ostrzeżenie Welcha). Obejrzano PNG przed/po i skopiowano raport z dowodami do centralnych artefaktów. Kafle do odświeżenia: 0. Unity i visual-qa nieuruchamiane.
 - Następny krok dla lidera po publikacji #12: `git cherry-pick b43a72dcf`, potem sonda z tools/perf według WYNIKI.md.
+
+## codex-b662-s25 · B-662
+
+- Krok 1. Przeczytano zasady, standard grafiki, ADR 0195 i raport rundy 131. Kod, HANDOVER i raporty potwierdzają otwarte B-662 oraz wdrożone B-387, B-572 i B-631.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/telemetry/plot.py '<archiwalny CSV>' --out artifacts/codex-b662-s25/przed`
