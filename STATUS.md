@@ -4087,3 +4087,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Porównania polityki wykonują się na medianach przed zaokrągleniem, z dotychczasową kolejnością listy niezgodności. Raport JSON i tabela nadal używają zaokrąglonych wartości.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie sonda i pełny audyt po zmianie.
+
+- Krok 4. Przeszło 49 testów audytu, 77 GIS, 154 perf i 354 audio. Sonda GLB daje po zmianie 0 / 1 / 1. Obejrzano planszę sondy i zweryfikowane archiwum High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-b639-s25/po/street_props.log -Tail 1` po zakończeniu pełnego audytu, następnie weryfikacja SHA-256 i publikacja dowodów lokalnie.
