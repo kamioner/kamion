@@ -4211,3 +4211,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_telemetry_plot.py` po dodaniu walidacji.
 - Krok 3. Dodano walidację skończonych wartości w seriach wykresu i regresje diagnostyki fizycznej linii CSV. Telemetria i cztery bramki GIS: 94 testy zaliczone.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b662-s25/odbior.ps1 po`
+- Krok 4. Odbiór CLI przed/po: pełne PNG .NET i Unity mają identyczne SHA-256, trzy wadliwe pliki wskazują linię 6002 z kodem 2 i bez PNG.
+- Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q; Pop-Location`
