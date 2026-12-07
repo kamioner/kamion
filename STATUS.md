@@ -4238,3 +4238,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b666-s25/proba.py po`, potem pytest PC/GIS, perf i audio.
 - Krok 4. Sonda zaliczyła 36 wywołań CLI. Obejrzano PNG przed/po i archiwalne kadry High clear oraz overcast. Testy: 549 PC/GIS (77 budżetowych), 186 perf i 367 audio (jedno ostrzeżenie Welcha). Opublikowano WYNIKI.md z dowodami i sprawdzono SHA-256 kopii. Próby Win64 buildu #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff c5de78220..codex-b666-s25`, potem próby High clear i overcast zgodnie z WYNIKI.md.
+
+## codex-backlog-r135-s25
+
+- Krok 1. Przeczytano CLAUDE, AGENT-RULES, standard anti-slop, raport rundy 134, ADR 0333 i przekazanie HANDOVER. Baza d21163b29, gałąź codex-backlog-r135-s25.
+- Następny krok: `rg -n 't_game_s|def check_ground|def read_rows' tools/pcperf/pacing_attribution.py scripts/gate3_evidence.py tools/pcperf/sweep/analyze.py` i porównanie kandydatów z raportami.
