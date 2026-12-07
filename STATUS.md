@@ -4423,3 +4423,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r148-s25 — przegląd zakresu
 - Baza `687faf3e4`. Przeczytano reguły, rundę 147 i ADR 0080/0333. Inwentarz ma 1115 raportów, w tym 138/138 rund 10–147.
 - Następny krok: `rg -n 'def measure|DictReader|validate_csv_columns' scripts/road-sky-metrics.py tools/pcperf/pacing_attribution.py` i próby CLI na kopiach wejść.
+
+### codex-backlog-r148-s25 — reprodukcje
+- Potwierdzono odrzucenie 11 oryginalnych śladów ADR 0333 przy pierwszej klatce przed początkiem względnego zegara. Audyt asfaltu akceptuje klatkę z całkowicie przezroczystym ROI i podaje niezmienione RGB.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
