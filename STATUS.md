@@ -4451,3 +4451,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b704-s25 — B-704, poprawka i regresje
 - W trybie --require-wire identyczne RGB ról on i solid przerywa pomiar danej kamery. Testy obejmują zmianę kompresji i trybu PNG, zachowanie zdrowej kamery, odrębną pełną linię, on=off i zachowanie kontroli B-606/B-691.
 - Audyt i cztery zestawy budżetowe GIS: 151 zaliczonych. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b704-s25/proba.py scripts/wire_gaps.py`.
+
+### codex-b704-s25 — B-704, odbiór i raport
+- Obie kopie on jako solid dają kod 1 i pusty stdout. Kontrola zachowuje 80 px, 87,5% i 1 przerwę. W partii mieszanej pozostaje pomiar pełnej linii. Obejrzano plansze przed/po i archiwalne High clear/overcast.
+- Audio: 400 zaliczonych, 1 ostrzeżenie Welch. Perf: 248 zaliczonych. Raport i dowody skopiowane do centralnego artifacts/codex-b704-s25. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show 8744cef29`, następnie odbiór trójek High clear/overcast według WYNIKI.md.
