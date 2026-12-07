@@ -4159,3 +4159,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b650-s25/pomiary.json` po uruchomieniu obu wersji CLI na tych samych wejściach z rundy 126.
 - Krok 5. Porównano oba CLI na tych samych wejściach z rundy 126. Rozproszone RGB i alfa 128 przeszły z PASS/0 na FAIL/1 przy 65 536 / 1 048 576 wadliwych tekseli. Obejrzano PNG i opublikowano dowody z WYNIKI.md.
 - Następny krok dla lidera po publikacji #12: sprawdzić PHONE_RUN i wykonać `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b650-odbior`, następnie odbiór opisany w WYNIKI.md.
+
+## codex-b653-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 127 i ADR 0060. Kod, HANDOVER i raporty potwierdzają, że B-653 jest otwarte. Odtworzono kod 0 na podmienionej parze High clear i overcast.
+- Następny krok: wdrożyć `--compare`, następnie uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.
+- Krok 2. Dodano tryb `--compare`, opisano format raportu w ADR 0060 i sprawdzono 6 przypadków porównania. Testy narzędzia: 11 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie pomiar archiwalnych par z `--compare`.
+- Krok 3. Budżety GIS: 77 zaliczonych. Na archiwalnym High clear/overcast obie kontrole zwracają 0, obie podmiany 2. Pełne wyniki metryk przed i po są identyczne dla tych samych wejść. Obejrzano planszę PNG.
+- Następny krok: `Get-Content artifacts/codex-b653-s25/pomiary.json`, sporządzić i opublikować WYNIKI.md z dowodami.
+- Krok 4. Opublikowano WYNIKI.md, planszę, JSON i logi w centralnych artefaktach. Kopie zweryfikowano przez SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: po sprawdzeniu PHONE_RUN wykonać `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b653-odbior`, następnie odbiór opisany w WYNIKI.md.

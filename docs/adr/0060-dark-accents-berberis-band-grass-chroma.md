@@ -102,3 +102,12 @@ Podsumowanie podaje liczbę zmierzonych kadrów spośród kwalifikujących się 
 zestaw ma dodatkowe pola `status: "partial"` i `errors` z parami `camera_id` oraz `reason`.
 Metryki obejmują zdrowe klatki. Przy samych błędach metryki zachowują format pustej próbki.
 Skrypt kończy pomiar wszystkich katalogów i zapis JSON przed zwróceniem kodu 2. Bez błędów zwraca kod 0.
+
+## Aneks B-653 · porównanie zestawów kamer N-2
+
+Do odbioru N-2 użyj `scripts/dark-accents.py --compare <przed> <po> --json <raport>` osobno dla każdej pogody
+i każdego profilu. Kod 0 potwierdza, że oba katalogi mają ten sam niepusty zbiór zmierzonych ID po filtracji
+i wszystkie kwalifikujące się PNG odczytano. Progi p10 i p50 stosuje się do kompletnego porównania.
+Kod 2 oznacza niekompletną próbę. Diagnostyka wskazuje oba katalogi oraz brakujące i nadmiarowe ID w katalogu
+`<po>` względem `<przed>`. JSON zawiera stan w `comparison.status` oraz dostępne statystyki obu katalogów
+w `sets`. Samodzielny pomiar bez `--compare` zachowuje dotychczasową listę zestawów w JSON.
