@@ -4095,3 +4095,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano sprawdzenie nagłówka przed odczytem wierszy i pięć przypadków regresyjnych. ADR 0312 opisuje wymóg unikalności każdej wymaganej kolumny.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b641-s25/proba.py po`, potem pytest bramek i telemetrii.
+
+- Krok 4. Sonda przed/po: sześć wadliwych wywołań 0 → 2, partia 2 → 0 PNG, cztery poprawne wywołania zachowały kod 0 i identyczne PNG. Zielone 35 testów telemetrii, 77 GIS, 354 audio i 163 perf. Audio zgłosiło jedno ostrzeżenie Welcha. Obejrzano wykresy i archiwum High.
+- Następny krok: `Get-Content artifacts/codex-b641-s25/WYNIKI.md` po zapisaniu raportu, następnie weryfikacja skrótów centralnej kopii.
