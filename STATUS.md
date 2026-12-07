@@ -4461,3 +4461,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Raport rundy 150, HANDOVER i historia perfgate potwierdzają otwarte B-707. Na kopii telemetrii z rundy 150 błędne wartości przechodzą do konwersji float. Wartość null przerywa serię bez produktów.
 - Dane bazowe są w artifacts/codex-b707-s25/before. Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/perf/tests/test_gpuab.py`.
+
+### codex-b707-s25 — B-707, walidacja i regresje
+
+- Walidacja pola warmupSeconds działa przed czytaniem CSV. Jeden błędny wariant daje 2 pary i trzy produkty. Trzy błędne warianty dają 0 par i zachowują bazę. Kontrole 25 s, brak pola, 0 s i 25,5 s mają identyczne produkty przed i po.
+- Pełny pakiet perf: 259 zaliczonych, w tym 11 nowych przypadków. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b707-s25/plansza.py`.
