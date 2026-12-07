@@ -4327,3 +4327,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b681-s25/WYNIKI.md` po uzupełnieniu wyników i zweryfikowaniu centralnej kopii.
 - Krok 5. WYNIKI.md z obrazami, propozycją wiersza odbioru i wskazówkami dla lidera skopiowano do artefaktów centralnych. Zgodność SHA-256 potwierdzono dla 136 plików. Świeże kadry i player #12 pozostają UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12: `git diff ea81cc8d4..codex-b681-s25`, potem planowa kontrola TyreScrubTests według WYNIKI.md.
+
+## codex-b685-s25 · B-685
+
+- Krok 1. Raport rundy 141, HANDOVER, ADR 0177 i historia potwierdzają otwarte B-685. Parser sprawdza t_s i gpu_ms, a frame_ms i cpu_main_ms przekazuje bezpośrednio do float.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b685-s25/proba.ps1 -Faza przed` po przygotowaniu sondy na archiwalnym Low B.
