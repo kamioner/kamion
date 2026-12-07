@@ -4084,3 +4084,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok (z `tools/perf`): `$env:PYTHONPATH = Join-Path (Get-Location) 'src'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
 - Krok 3. Odbiór offline zakończony. Perfgate 163/163, cztery bramki GIS 77/77. Obejrzano wykresy przed i po oraz archiwalne ujęcia High clear/overcast z delty 2. Raport i 30 plików dowodowych skopiowano do centralnego `artifacts/codex-b638-s25` z weryfikacją SHA-256. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff e2bb58a83..codex-b638-s25 -- tools/perf`, potem `perfgate check <katalog-pomiaru>` przy planowym odbiorze mobilnym.
+
+## codex-backlog-r122-s25
+- Krok 1. Przeczytano zasady, raport rundy 121 i wpis HANDOVER o rundzie 121. Zapisano inwentarz 1028 raportów centralnych, w tym 112 rund 10–121.
+- Następny krok: `rg --files scripts tools -g "*.py" | rg -v "worldgen|tests"`, potem sprawdzenie kandydatów w BACKLOG i raportach.
