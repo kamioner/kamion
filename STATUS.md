@@ -4371,3 +4371,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/pcperf/boot_memory.py tools/pcperf/tests/test_boot_memory.py docs/owner/B-226.md` po wprowadzeniu dokładnej arytmetyki pamięci.
 - Krok 2. Wspólny parser liczb zachowuje dokładną wartość CSV dla czasu i pamięci. Dodano 18 przypadków CLI dla trzech granic pamięci i obu parzystości liczby próbek. Cały pcperf: 523 testy zaliczone.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Bramki GIS 77/77, audio 395/395 z ostrzeżeniem Welcha, tools/perf 241/241 z katalogu narzędzia.
+- Następny krok: `git diff 97908b6f6..HEAD --stat` oraz porównanie czterech wyjść CLI z bazą w `artifacts/codex-b692-s25/dowody/r144`.
