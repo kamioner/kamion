@@ -4351,3 +4351,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b688-s25/proba.py po, następnie testy perf, budżety GIS i audio.
 - Krok 4. Próba po zmianie potwierdziła 6/6 odrzuceń bez tracebacku, cztery poprawne kontrole z kodem 0 i SEVERE w 70 s w próbie mieszanej. Zaliczone testy: perf 233, GIS 77, audio 395 z jednym ostrzeżeniem Welcha.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b688-s25/plansza.py, obejrzeć PNG i zapisać raport.
+- Krok 5. Obejrzano planszę CLI, wykres i archiwalną parę High w obu warunkach. Raport i dowody skopiowano do artefaktów centralnych, SHA-256 zgodny dla 34 plików. Świeże kadry pozostają UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: git diff 53451f914..codex-b688-s25, następnie planowa kontrola według WYNIKI.md.
