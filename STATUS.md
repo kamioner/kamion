@@ -4554,3 +4554,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r158-s25 · rozpoznanie
 - Baza `08371b2ca`. Przeczytano zasady, raport rundy 157, HANDOVER oraz ADR 0080 i 0266. Do reprodukcji wybrano spójność wymiarów pary w metrykach światła oraz składnię cytowania CSV w analizie pamięci Boot.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r158-s25/proba.py`.
+
+### codex-backlog-r158-s25 · reprodukcje
+- Zindeksowano 1145 raportów i komplet 148 rund 10–157. Obejrzano oba PNG. B-722: kopia clear 1920 × 1080 odrzucona, po zmianie do 480 × 270 przyjęta. B-723: 12 wadliwych pól przesuwa VRAM z narastania do plateau przy kodzie 0.
+- Następny krok: `Get-Content artifacts/codex-backlog-r158-s25/pytest-*.log -Tail 10`, zapisać WYNIKI.md i skopiować dowody do katalogu centralnego.
