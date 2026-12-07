@@ -4338,3 +4338,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Odtworzono trzy luki. Zmiana tylko poza maską daje sigma 1,82 → 8,03%. Analiza szarpnięć zwraca 0 przy 0 ważnych kroków. W perfgate status termiczny z sufiksem jest interpretowany jako SEVERE, a dodatnie przepełnienie przerywa CLI wyjątkiem.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Budżety GIS 77/77, regresje CLI żywopłotu i szarpnięć 170/170, zestaw perfgate 200/200. Obejrzano PNG sondy oraz archiwalne High clear i overcast, zweryfikowano cztery źródłowe SHA-256.
+- Następny krok: `Get-Content artifacts/codex-backlog-r142-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować artefakty rundy i sprawdzić sumy.
