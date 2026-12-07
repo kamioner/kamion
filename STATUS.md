@@ -4276,3 +4276,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda po zmianie zaliczyła 9 prób. Każda publikuje 2 rekordy w ścisłym JSON i 2 spektrogramy. Siedem wadliwych wpisów daje kod 1 bez tracebacku, obie kontrole kod 0.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie perf z tools/perf i cztery testy GIS.
+
+- Krok 5. Zaliczone 383 testy audio, 186 perf i 77 budżetów GIS. Audio zgłosiło jedno istniejące ostrzeżenie Welcha. Obejrzano spektrogramy przed/po i archiwalną planszę High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-b674-s25/WYNIKI.md` po publikacji raportu lokalnego i centralnego.
