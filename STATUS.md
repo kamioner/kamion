@@ -4098,3 +4098,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda potwierdziła 10 odrzuceń i 2 kontynuacje partii w obu trybach. Cztery pary plików stdout poprawnych śladów są identyczne. Obejrzano PNG przed/po i archiwum High. Zweryfikowano skróty czterech źródłowych kadrów i ich metadanych. Perf 179/179, GIS 77/77.
 - Następny krok: `Get-Content artifacts/codex-b640-s25/pytest-audio.log -Tail 10` po zakończeniu test-audio.ps1, potem publikacja i sprawdzenie kopii dowodów.
+
+- Krok 5. Audio 354/354 (jedno istniejące ostrzeżenie Welcha). Raport i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 wszystkich 112 kopii.
+- Następny krok lidera po publikacji #12: `git diff 9ffa362e4..codex-b640-s25`, integracja oraz kontrola A16 Low i High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
