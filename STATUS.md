@@ -3988,3 +3988,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Kontrola nagłówków, diagnoza JSON i regresje wdrożone. Sonda po zmianie: 10 odmów z kodem 2 i 2 zgodne kontrole z kodem 0. Testy atrybucji: 125 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b622-s25
+
+- Krok 1. Kod, historia, HANDOVER i centralne WYNIKI potwierdzają otwarte B-622. Przeczytano ADR 0022, 0266 i 0291. W sondzie przed zmianą D3D12 zalicza 1/1 z kodem 0, gdy ujemne p99 jest pierwsze, a po odwróceniu kolejności daje 0/1 i kod 2. Równe wpisy oraz powtórzone frame_ms także dają 1/1 i kod 0.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b622-s25/proba.py po`.
