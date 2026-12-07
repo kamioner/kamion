@@ -4009,3 +4009,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')`
 - Krok 4. 425 testów offline OK, kod 0. Sonda potwierdziła odmowę konfliktu (kod 2, 0 zapisów), zgodne SHA kontroli/aliasu oraz oba szczyty ≤ −1 dBTP. Obejrzano PNG. Bank źródłowy w worktree ma 100/100 zgodnych SHA.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b624-s25`, potem kontrola banku i odsłuch Win64 zgodnie z `artifacts/codex-b624-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b628-s25 · B-628
+- Krok 1. Reguły, ADR 0152 i 0332, HANDOVER, raport rundy 116 i historia kodu potwierdzają otwarte B-628. Sonda przed zmianą dała 16 okien dla 10 s, 22 dla 4 s i 4.25 s oraz 0 dla 30 s. Wszystkie nagłówki MD i istniejące tytuły PNG podają 10 s.
+- Następny krok: `git diff -- tools/perf/src/perfgate/report.py tools/perf/tests/test_report.py` po wprowadzeniu podpisów z analizy okien.
