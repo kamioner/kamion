@@ -4484,3 +4484,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b711-s25 — B-711, reprodukcja
 - Zasady, ADR 0060, HANDOVER i raporty sprawdzone. Na tej gałęzi kontrola obejmuje ID i duplikaty, ale nie porównuje wymiarów per ID. Wszystkie 8 prób archiwalnych High clear i overcast dało kod 0, w tym 6 par z mniejszym kadrem.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py`.
+
+### codex-b711-s25 — B-711, kontrola wymiarów
+- Dodano porównanie wymiarów natywnych dla wspólnych ID oraz pole dimension_mismatches. Metryki i obsługa błędów odczytu, ID oraz duplikatów mają regresje. Testy narzędzia: 22 zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
