@@ -3968,3 +3968,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Kontrola całej serii rozpoznaje hosty po przycięciu spacji i ujednoliceniu wielkości liter. CSV zachowuje nazwy i wszystkie 4 wiersze. Obie próby mieszane dają kod 2 i 0 użytych punktów w obu modelach. Kontrola zachowuje kod 0, n=4 i rangę 3. Regresje D83: 74 zaliczone.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Pełny pakiet PCPerf: 408 zaliczonych (52,46 s). Cztery bramki budżetowe GIS: 77 zaliczonych (65,52 s). Oba kody 0. Logi w artifacts/codex-b616-s25.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b616-s25/plansza.py`, następnie obejrzenie PNG i publikacja WYNIKI.md.
