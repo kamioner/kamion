@@ -4056,3 +4056,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda po zmianie zwróciła kody 0/1/1/1/1 wobec 0/0/0/0/1 przed. 234 GIS/SBS (w tym 77 bramek), 154 perf i 353 audio (jedno ostrzeżenie Welcha). Manifest z Git zawiera 64/64 skrótów. Obejrzano plansze przed i po oraz archiwum High.
 - Następny krok: `Get-Content artifacts/codex-b633-s25/WYNIKI.md` i skopiowanie dowodów do centralnych artefaktów.
+
+- Krok 5. Raport i 10 plików dowodowych zapisano lokalnie i skopiowano do centralnych artefaktów. Sprawdzono skróty kopii. W raporcie są proponowane statusy oraz instrukcja kontroli #12.
+- Następny krok lidera po publikacji #12: `git diff 4ddd169a8..codex-b633-s25`, następnie integracja i odbiór według WYNIKI.md. Kafle do odświeżenia: 0.
