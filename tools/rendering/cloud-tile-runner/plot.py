@@ -28,22 +28,31 @@ def plot(output: Path) -> None:
             wall = [float(row["wall_s"]) for row in samples]
             weights = [float(row["coverage"]) for row in samples]
             phase = [phases[int(row["phase"])] for row in samples]
-            rebases = [float(row["wall_s"]) for row in samples if row["event"] == "after"]
+            rebases = [row for row in samples if row["event"] == "after"]
+            rebase_time = float(rebases[-1]["wall_s"])
+            rebase_weight = float(rebases[-1]["coverage"])
+            before_weight = next((
+                float(row["coverage"]) for row in samples
+                if row["event"] == "before" and float(row["wall_s"]) == rebase_time
+            ), rebase_weight)
             pause, resume = (
                 float(row["wall_s"]) for row in samples if row["event"] in ("pause", "resume")
             )
             switch = next(
                 float(row["wall_s"]) for row in samples
-                if float(row["wall_s"]) > rebases[-1] and float(row["coverage"]) == 0
+                if float(row["wall_s"]) > rebase_time and float(row["coverage"]) == 0
             )
             for ax in (weight_ax, phase_ax):
                 ax.axvspan(pause, resume, color="#e5e9f1", zorder=0)
                 for rebase in rebases:
-                    ax.axvline(rebase, color="#6a7180", linestyle=":", linewidth=1)
+                    ax.axvline(float(rebase["wall_s"]), color="#6a7180", linestyle=":", linewidth=1)
                 ax.grid(axis="y", alpha=0.25)
             weight_ax.set_title(f"{' → '.join(route)}, {label}")
             weight_ax.plot(wall, weights, color="#007674", linewidth=2)
-            weight_ax.scatter([rebases[-1], switch], [0.5, 0], color="#007674", zorder=3)
+            weight_ax.scatter([rebase_time, switch], [rebase_weight, 0], color="#007674", zorder=3)
+            if before_weight != rebase_weight:
+                weight_ax.scatter(rebase_time, before_weight, facecolors="white",
+                                  edgecolors="#007674", zorder=4)
             weight_ax.text((pause + resume) / 2, 0.85, "pauza", ha="center", color="#3f4b60")
             weight_ax.set(ylim=(-0.08, 1.08), yticks=[0, 0.5, 1])
             phase_ax.step(wall, phase, where="post", color="#775191", linewidth=1.6)
