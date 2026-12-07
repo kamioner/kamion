@@ -4225,3 +4225,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/stream-report.py tests/gis/test_stream_report_0273.py` po dopisaniu kontroli początku i regresji.
 - Krok 3. Dodano --expect-first-frame, raport frame_start i regresje. Metadane scenariusza 0–119 ujawniają ubytek początku: kod 0 → 1, przy 12 przekroczeniach i zweryfikowanym końcu. Siedem prób tekstowych i JSON zaliczonych po zmianie. Obejrzano planszę bramki oraz archiwalne ujęcia High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-b664-s25/pytest-*.log -Tail 10` po zakończeniu pytest i przed publikacją WYNIKI.md.
+- Krok 4. Offline zaliczone: 240 testów streamingu i GIS, 186 perf, 367 audio (jedno ostrzeżenie Welcha). Opublikowano WYNIKI.md i dowody, zweryfikowano SHA-256 wszystkich 48 kopii. Świeże kadry i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git cherry-pick 789933839` lub przejęcie gałęzi, potem odbiór obu brzegów i High clear/overcast według WYNIKI.md.
