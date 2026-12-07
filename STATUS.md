@@ -4456,3 +4456,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Obie kopie on jako solid dają kod 1 i pusty stdout. Kontrola zachowuje 80 px, 87,5% i 1 przerwę. W partii mieszanej pozostaje pomiar pełnej linii. Obejrzano plansze przed/po i archiwalne High clear/overcast.
 - Audio: 400 zaliczonych, 1 ostrzeżenie Welch. Perf: 248 zaliczonych. Raport i dowody skopiowane do centralnego artifacts/codex-b704-s25. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show 8744cef29`, następnie odbiór trójek High clear/overcast według WYNIKI.md.
+
+### codex-backlog-r151-s25 — zakres audytu
+- Przeczytano zasady, raport rundy 150 i stan gałęzi a7252c8b9. Katalog audytu zawiera inwentarz 1124 raportów, w tym 141 rund 10–150.
+- Następny krok: `rg -n 'metrics|audit|valid|report' docs/owner/BACKLOG-S21.md` i weryfikacja kandydatów na wejściach offline.
