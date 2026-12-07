@@ -4282,3 +4282,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po przygotowaniu sondy, z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B ../../artifacts/codex-b676-s25/proba.py przed`.
 - Krok 2. Sonda przed poprawką odtworzyła zapis dla pustego A, B i obu okien. B przy 7 s dało fałszywe +64 ms. Na archiwalnej parze mobilnej 30 FPS próg B za końcem śladu także przepuszcza porównanie.
 - Następny krok po wdrożeniu i dodaniu regresji, z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`.
+- Krok 3. CLI zgłasza każde puste okno przed bootstrapem i zapisem. Dodano regresje oraz kontrakt w README. Pierwsze uruchomienie znalazło błąd danych testowych: `make_rows` używa czasu klatki do wyznaczania osi czasu. Poprawiono próbkę, ustawiając czasy jawnie.
+- Następny krok, z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`; po nim uruchomić `proba.py po`.
