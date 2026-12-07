@@ -4053,3 +4053,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Preflight porównuje SHA-256 strumieniowo. Brak lub zły format skrótu daje FAIL. Dodano regresje CLI, przypadki wadliwego manifestu i kontrolę braku chunka. Uzupełniono ADR 0140.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b633-s25/proba.py po`, następnie testy GIS.
+
+- Krok 4. Sonda po zmianie zwróciła kody 0/1/1/1/1 wobec 0/0/0/0/1 przed. 234 GIS/SBS (w tym 77 bramek), 154 perf i 353 audio (jedno ostrzeżenie Welcha). Manifest z Git zawiera 64/64 skrótów. Obejrzano plansze przed i po oraz archiwum High.
+- Następny krok: `Get-Content artifacts/codex-b633-s25/WYNIKI.md` i skopiowanie dowodów do centralnych artefaktów.
