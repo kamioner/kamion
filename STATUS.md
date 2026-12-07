@@ -4542,3 +4542,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b719-s25 · walidacja widma
 - Dodano walidację próbek i energii w pasmach przed logarytmem. Wadliwy wiersz dostaje `error` z komórką i plikiem, a pełny tryb zwraca 1 przed zapisem raportów. Zaliczone 23 testy regresji, w tym B-342/B-344/B-345.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/audio','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')`.
+
+### codex-b719-s25 · przekazanie
+- Bank kontrolny: 4 × `complete`, kod 0, pełny audyt 61/61. Cisza, DC, NaN i Inf: 3 × `complete` i 1 × `error`, kod 1 w obu trybach, bez plików z pełnej próby. Zaliczone 500 testów audio/GIS i 259 perf. Dowody i WYNIKI.md w worktree i w centralnych artefaktach. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 4d1265202..codex-b719-s25`, potem próba banku docelowego według WYNIKI.md.
