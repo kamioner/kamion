@@ -4395,3 +4395,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b695-s25 — B-695, odbiór archiwum i raport
 - DrivingLab High clear/overcast: poprawna macierz 0/4/9 z identycznymi plikami, dwie podmiany 0/4/9 → 2/0/0, zerowa delta 0/4/9, para doraźna 0/1/3. Obejrzano obie plansze PNG. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git log --oneline 78911a96f^..codex-b695-s25` i kontrola świeżych kadrów według `artifacts/codex-b695-s25/WYNIKI.md`.
+
+### codex-backlog-r147-s25 — zakres audytu
+- Baza `76880276a`. Przeczytano reguły, wynik rundy 146, HANDOVER i ADR 0240/0328. Do sond wybrano odczyt indeksów trójkątów audytu cieni i ostatnią niepełną ramkę RMS audytu GPS.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r147-s25/proba.py artifacts/codex-backlog-r147-s25 'C:/Users/matma/Documents/Claude/kamion/artifacts'`.
