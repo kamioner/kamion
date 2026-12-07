@@ -4306,3 +4306,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raporty WYNIKI.md, HANDOVER, ADR 0312 i historia parsera potwierdzają otwarte B-679. DictReader toleruje nadmiar oraz ubytek pola w nieużywanej kolumnie.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b679-s25/proba.py przed` po przygotowaniu sondy na kopiach keylc80.
+- Krok 2. Próba przed zmianą potwierdza kody 0 dla obu nadmiarów i ubytku zadeklarowanego pola. Wstawienie pola przed kątem zmieniło maksimum z 1,770° na 1,542°. Ubytek wymaganego pola już dawał kod 2 jako błąd wartości.
+- Następny krok: `git diff -- tools/telemetry/plot_input_feel.py tests/scripts/test_plot_input_feel.py docs/adr/0312-sterowanie-pc-limit-boczny-onset-klawisza-lusterko-za-naczepa.md` po wprowadzeniu walidacji.
