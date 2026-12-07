@@ -4399,3 +4399,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r147-s25 — zakres audytu
 - Baza `76880276a`. Przeczytano reguły, wynik rundy 146, HANDOVER i ADR 0240/0328. Do sond wybrano odczyt indeksów trójkątów audytu cieni i ostatnią niepełną ramkę RMS audytu GPS.
 - Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r147-s25/proba.py artifacts/codex-backlog-r147-s25 'C:/Users/matma/Documents/Claude/kamion/artifacts'`.
+
+### codex-backlog-r147-s25 — reprodukcja
+- Dwie sondy potwierdziły mierzalne luki. Audyt cieni akceptuje indeks −1 i podpisany typ, dając raport identyczny z poprawną siatką. Audyt GPS pomija ostatnie 10 ms w metrykach RMS do oceny ciszy i tempa.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/rendering/test_thin_shadow_audit.py tools/audio/tests/test_voice_qa.py`.
