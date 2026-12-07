@@ -4468,3 +4468,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b706-s25 — B-706, raport i przekazanie
 - Zaliczone offline: 101 testów metryki i GIS, 248 perf, 400 audio (1 ostrzeżenie Welch). WYNIKI.md, JSON, logi i obejrzane PNG są w artifacts/codex-b706-s25; kopię centralną zweryfikowano sumami plików.
 - Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git show 16fcb7058`, potem odbiór High clear i overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-b708-s25 — B-708, reprodukcja
+- HANDOVER, raport rundy 151 i historia narzędzia potwierdzają otwarte B-708. Na cb13b53be odcinek asfaltu daje 161 px i 1 parę w każdej pogodzie High. Wadliwe niebo tylko na zdjęciu daje 79 px i też 1 parę.
+- Następny krok po wdrożeniu kontroli pola: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_photometry.py`.
