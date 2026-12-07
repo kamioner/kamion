@@ -10,18 +10,37 @@ SCRIPT = Path(__file__).resolve().parents[1] / "p99_spikes.py"
 
 
 @pytest.fixture
-def report(tmp_path, monkeypatch, capsys):
-    def run(frames, *options):
-        path = tmp_path / "frametimes.csv"
+def write_csv(tmp_path):
+    def write(frames, name="frametimes.csv"):
+        path = tmp_path / name
         with path.open("w", newline="", encoding="utf-8") as file:
             writer = csv.writer(file)
             writer.writerow(("frame", "t_s", "frame_ms", "cpu_main_ms", "gpu_ms"))
             for frame, (time_s, frame_ms) in enumerate(frames, start=1):
                 writer.writerow((frame, time_s, frame_ms, 7, 3))
+        return path
 
-        monkeypatch.setattr(sys, "argv", [str(SCRIPT), *options, str(path)])
-        runpy.run_path(str(SCRIPT), run_name="__main__")
-        return capsys.readouterr().out.splitlines()
+    return write
+
+
+@pytest.fixture
+def invoke(monkeypatch, capsys):
+    def run(*args):
+        monkeypatch.setattr(sys, "argv", [str(SCRIPT), *map(str, args)])
+        with pytest.raises(SystemExit) as result:
+            runpy.run_path(str(SCRIPT), run_name="__main__")
+        return result.value.code, capsys.readouterr()
+
+    return run
+
+
+@pytest.fixture
+def report(write_csv, invoke):
+    def run(frames, *options):
+        code, output = invoke(*options, write_csv(frames))
+        assert code == 0
+        assert output.err == ""
+        return output.out.splitlines()
 
     return run
 
@@ -48,9 +67,59 @@ def test_single_frame_after_warmup(report):
     assert lines[-1].endswith("prev 12.0 next n/a")
 
 
-@pytest.mark.parametrize("frames", [[], [(0, 50)]])
+@pytest.mark.parametrize("frames", [[], [(0, 50)], [(0, "brak"), (24.9, "NaN")]])
 def test_empty_window_has_no_spike_rows(report, frames):
     lines = report(frames)
 
     assert len(lines) == 1
     assert lines[0].endswith("n=0 (no frames after warm-up)")
+
+
+@pytest.mark.parametrize("options", [(), ("--summary",)])
+@pytest.mark.parametrize("value", ["NaN", "brak", "Inf", "-Inf", -1, ""])
+def test_invalid_frame_in_window_rejects_csv(write_csv, invoke, value, options):
+    path = write_csv([(100, 16), (124.9, 12), (125, value), (126, 50)])
+
+    code, output = invoke(*options, path)
+
+    assert code == 1
+    assert output.out == ""
+    assert output.err.splitlines() == [
+        f"{path}:4: frame_ms must be a finite non-negative number (got {str(value)!r})"
+    ]
+
+
+@pytest.mark.parametrize("options", [(), ("--summary",)])
+def test_invalid_warmup_neighbor_rejects_csv(write_csv, invoke, options):
+    path = write_csv([(100, 16), (124.9, "brak"), (125, 50)])
+
+    code, output = invoke(*options, path)
+
+    assert code == 1
+    assert output.out == ""
+    assert f"{path}:3: frame_ms" in output.err
+
+
+def test_unused_warmup_frame_keeps_valid_window(report):
+    lines = report([(100, "brak"), (124.9, 12), (125, 50), (126, 0)])
+
+    assert "n=2 p50=25.00" in lines[0]
+    assert lines[-1].endswith("prev 12.0 next 0.0")
+
+
+def test_batch_keeps_valid_runs_before_and_after_invalid_ones(write_csv, invoke):
+    before = write_csv([(0, 15), (25, 45)], "before.csv")
+    invalid = write_csv([(0, 15), (25, "NaN")], "invalid.csv")
+    neighbor = write_csv([(0, 15), (24.9, "brak"), (25, 50)], "neighbor.csv")
+    after = write_csv([(0, 15), (25, 55)], "after.csv")
+
+    code, output = invoke("--summary", before, invalid, neighbor, after)
+
+    assert code == 1
+    lines = output.out.splitlines()
+    assert len(lines) == 2
+    assert lines[0].startswith(f"{before}: n=1 p50=45.00")
+    assert lines[1].startswith(f"{after}: n=1 p50=55.00")
+    assert [line.split(": frame_ms")[0] for line in output.err.splitlines()] == [
+        f"{invalid}:3", f"{neighbor}:3"
+    ]

@@ -29,6 +29,9 @@ Bramka 3, A16 (SM-A165F, Mali-G57 MC2, Vulkan), Low 30 FPS, odcinki G3-A i G3-B:
    `pwsh tools/perf/pso-refresh.ps1 -BeforeApk <czysty APK po regeneracji>` (build Development, trace na A16, kopia do
    `Rendering/Resources/Pso/`, build release, przed/po ×2 przeplatane, podsumowanie).
 3. Narzędzia: `tools/perf/phone-p99.ps1` (przejazdy A16 z blokadą PHONE_RUN), `tools/perf/p99_spikes.py` (rozkład skoków).
+   Analizator wymaga skończonego, nieujemnego `frame_ms` w oknie i w wierszach sąsiadujących ze skokami,
+   także w trybie `--summary`. Błąd podaje ścieżkę CSV, numer wiersza i pole w stderr. Dla tego przebiegu
+   statystyki są pomijane, pozostałe poprawne przebiegi są raportowane, a kod wyjścia partii wynosi 1 (B-615).
 
 ## Wyniki przed/po (A16, Low 30 FPS, okno od 25 s; dowody `artifacts/perf-p99-0177/{s17-probe,trace,ab}`)
 Nowe kolekcje (build Development `7208ebff1a`, świat s17): g3a 85 wariantów / 159 stanów (stare 78/140), g3b 78/154 (stare 67/134)
