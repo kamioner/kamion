@@ -2,7 +2,6 @@
 
 import argparse
 import csv
-import math
 import sys
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
@@ -42,21 +41,14 @@ def read_csv(path, measurement_fields=()):
     return [row for _, row in read_csv_records(path, measurement_fields)]
 
 
-def number(raw):
-    value = float(raw)
-    if not math.isfinite(value) or value < 0:
-        raise ValueError(f"niepoprawna wartość licznika lub czasu: {raw!r}")
-    return value
-
-
-def timestamp(raw):
+def exact_nonnegative(raw, field):
     try:
         value = Decimal(raw)
     except InvalidOperation as error:
-        raise ValueError(f"niepoprawna wartość czasu: {raw!r}") from error
+        raise ValueError(f"niepoprawna wartość {field}: {raw!r}") from error
     if not value.is_finite() or value < 0:
-        raise ValueError(f"niepoprawna wartość czasu: {raw!r}")
-    # Keep CSV timestamps exact through window arithmetic and gap comparisons.
+        raise ValueError(f"niepoprawna wartość {field}: {raw!r}")
+    # Keep CSV values exact through time gaps, even-sample medians and memory deltas.
     return Fraction(value)
 
 
@@ -66,10 +58,10 @@ def boot_times(events):
     first, *cycles = events
     if any(first[key] for key in LAB_PHASES):
         raise ValueError("wiersz bazy Boot może zawierać tylko boot_ready_s")
-    boots = [timestamp(first["boot_ready_s"])]
+    boots = [exact_nonnegative(first["boot_ready_s"], "czasu")]
     for row in cycles:
         enter, lab_ready, leave, boot = (
-            timestamp(row[key]) for key in (*LAB_PHASES, "boot_ready_s")
+            exact_nonnegative(row[key], "czasu") for key in (*LAB_PHASES, "boot_ready_s")
         )
         if not boots[-1] + WINDOW_END_S < enter < lab_ready < leave < boot:
             raise ValueError(f"niepełne okno Boot lub błędna kolejność faz cyklu {row['cycle']}")
@@ -89,7 +81,7 @@ def boot_median(samples, boot, key, process_csv, diagnostics):
         value = None
         if raw:
             try:
-                value = number(raw)
+                value = exact_nonnegative(raw, "licznika")
             except ValueError:
                 diagnostics.append(
                     f"{process_csv}: wiersz {line}: kolumna {key!r}: "
@@ -121,7 +113,7 @@ def analyze(process_csv, events_csv, *, diagnostics=None):
     boots = boot_times(read_csv(events_csv, ("cycle", *LAB_PHASES, "boot_ready_s")))
     records = list(read_csv_records(process_csv, ("t_s", *METRICS)))
     samples = [
-        (timestamp(row["t_s"]), line, row) for line, row in records
+        (exact_nonnegative(row["t_s"], "czasu"), line, row) for line, row in records
     ]
     if any(right[0] <= left[0] for left, right in zip(samples, samples[1:])):
         raise ValueError("czas próbek procesu musi ściśle rosnąć")

@@ -4369,3 +4369,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, B-226, ADR 0266 i raporty rund 118 oraz 144. HANDOVER i kod potwierdzają otwarte B-692. Cztery CSV z rundy 144 dają kod 0. Po przesunięciu RAM o 0,1 MiB dokładne przyrosty 112 / 64 / 64 zmieniają wzorzec z PERSISTENT_GROWTH na INCONCLUSIVE.
 - Następny krok: `git diff -- tools/pcperf/boot_memory.py tools/pcperf/tests/test_boot_memory.py docs/owner/B-226.md` po wprowadzeniu dokładnej arytmetyki pamięci.
+- Krok 2. Wspólny parser liczb zachowuje dokładną wartość CSV dla czasu i pamięci. Dodano 18 przypadków CLI dla trzech granic pamięci i obu parzystości liczby próbek. Cały pcperf: 523 testy zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

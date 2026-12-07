@@ -1,4 +1,6 @@
 import csv
+from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 import sys
 
@@ -26,6 +28,42 @@ def test_identical_peaks_distinguished_by_boot_levels(fixture, ram, vram, expect
     rows = boot_memory.read_csv(process)
     assert max(float(row["private_mb"]) for row in rows) == 1240
     assert max(float(row["gpu_dedicated_mb"]) for row in rows) == 680
+
+
+@pytest.mark.parametrize("sample_count", [10, 11])
+@pytest.mark.parametrize(
+    "levels,expected_deltas,pattern",
+    [
+        (("800.1", "912.1", "976.1", "1040"), ("112", "64", "63.9"), "INCONCLUSIVE"),
+        (("800.1", "912.1", "976.1", "1040.1"), ("112", "64", "64"), "PERSISTENT_GROWTH"),
+        (("800.1", "912.1", "976.1", "1040.2"), ("112", "64", "64.1"), "PERSISTENT_GROWTH"),
+        (("800.1", "976.1", "1000.1", "1040"), ("176", "24", "39.9"), "WARMUP_PLATEAU"),
+        (("800.1", "976.1", "1000.1", "1040.1"), ("176", "24", "40"), "INCONCLUSIVE"),
+        (("800.1", "976.1", "1000.1", "1040.2"), ("176", "24", "40.1"), "INCONCLUSIVE"),
+        (("976.1", "1040", "1040", "1040"), ("63.9", "0", "0"), "STABLE"),
+        (("976.1", "1040.1", "1040.1", "1040.1"), ("64", "0", "0"), "WARMUP_PLATEAU"),
+        (("976.1", "1040.2", "1040.2", "1040.2"), ("64.1", "0", "0"), "WARMUP_PLATEAU"),
+    ],
+)
+def test_cli_exact_memory_thresholds(levels, expected_deltas, pattern, sample_count, tmp_path, monkeypatch, capsys):
+    process = tmp_path / "process.csv"
+    with process.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["t_s", *boot_memory.METRICS])
+        for start, level in zip((22, 75, 128, 181), levels):
+            midpoint = Decimal(level)
+            samples = [midpoint - Decimal("0.1")] * 5
+            if sample_count == 11:
+                samples.append(midpoint)
+            samples.extend([midpoint + Decimal("0.1")] * 5)
+            writer.writerows((start + index, sample, 300) for index, sample in enumerate(samples))
+
+    assert boot_memory.analyze(process, EVENTS)["private_mb"] == [Fraction(level) for level in levels]
+    monkeypatch.setattr(sys, "argv", ["boot_memory.py", str(process), str(EVENTS)])
+    assert boot_memory.main() == 0
+    _, _, ram, vram = capsys.readouterr().out.splitlines()
+    assert ram.split(" | ") == ["private_mb", *levels, *expected_deltas, pattern]
+    assert vram == "gpu_dedicated_mb | 300 | 300 | 300 | 300 | 0 | 0 | 0 | STABLE"
 
 
 def test_blank_gpu_counter_does_not_replace_valid_ram(tmp_path):
