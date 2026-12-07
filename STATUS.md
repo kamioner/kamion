@@ -3951,3 +3951,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 111 oraz kontrakty D83 i ADR 0341. Inwentarz zawiera 992 centralne raporty, w tym 102/102 rund 10–111. Do odtworzenia wybrano mieszanie maszyn w D83 oraz ponowne użycie tego samego kadru w dwóch pogodach ADR 0341.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r112-s25/proba.py artifacts/codex-backlog-r112-s25/proby`.
+- Krok 2. CLI odtworzyło obie luki. D83 przyjmuje dwa hosty, nadal dopasowuje cztery punkty i zwraca 0. Pomiar szyby przyjmuje kopię bajtową i ponownie zapisane identyczne piksele pod nazwą overcast, zwraca 0 i publikuje cztery wiersze.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
