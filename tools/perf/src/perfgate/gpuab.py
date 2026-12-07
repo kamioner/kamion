@@ -40,6 +40,7 @@ EST_STATUSES = ("REFERENCE", "ESTIMATED", "UNVERIFIED")
 ROLES = ("baseline", "lever", "ceiling", "control", "diagnostic")
 AB_SETTLE_S = 0.75  # ExtraViewCostMonitor: klatki 0,75 s po przełączeniu A/B nie są liczone
 MIN_SAMPLES = 100   # jak gate3-run.ps1: przebieg z mniejszą liczbą klatek nie jest pomiarem
+MIN_GPU_SAMPLES = MIN_SAMPLES  # WORKING_VALUE dla dodatnich odczytów GPU po rozgrzewce
 BUDGET_GPU_P95_MS = 33.3  # B-113: GPU p95 A16 Low 34,3-34,5 > 33,3
 
 
@@ -226,7 +227,7 @@ def analyse_frames(rows: list[FrameRow], warmup_s: float) -> dict:
         "render_scale_min": min(scales),
         "render_scale_max": max(scales),
     }
-    if gpu:
+    if len(gpu) >= MIN_GPU_SAMPLES:
         out.update(gpu_p50_ms=percentile(gpu, 0.50), gpu_p95_ms=percentile(gpu, 0.95), gpu_p99_ms=percentile(gpu, 0.99))
     if cpu:
         out.update(cpu_p50_ms=percentile(cpu, 0.50), cpu_p95_ms=percentile(cpu, 0.95))
@@ -489,7 +490,10 @@ def render_report(runs: list[RunResult], rows: list[SummaryRow], session: dict |
         "znak, ≥ 3 pary i |mediana| > rozrzut bazy (max − min GPU p50 bazy na tym odcinku).",
         "- Para wymaga zgodnego zakresu zmierzonej skali renderu, z wyjątkiem jawnych prób `rq_scale`. "
         "Bloki wykluczone przez różnicę skali pomija się także w rozrzucie bazy używanym w werdykcie danego wariantu.",
-        f"- Budżet: GPU p95 ≤ {BUDGET_GPU_P95_MS} ms (kolumna „p95 ≤ budżet” liczona z NAJGORSZEGO powtórzenia; ma sens tylko przy limicie 30 FPS).",
+        f"- Percentyle GPU przebiegu, rozrzut bazy i pary wymagają co najmniej {MIN_GPU_SAMPLES} dodatnich odczytów GPU "
+        "po rozgrzewce w każdym uwzględnianym przebiegu (WORKING_VALUE).",
+        f"- Budżet GPU p95 ≤ {BUDGET_GPU_P95_MS} ms ocenia najgorsze powtórzenie z dostępnym percentylem GPU. "
+        "Próg budżetu dotyczy limitu 30 FPS.",
         "- Kolumna „szacunek” to liczba SPRZED pomiaru (katalog wariantów: ESTIMATED / UNVERIFIED ze źródłem), nie wynik tej sesji.",
         "",
     ]
@@ -509,7 +513,7 @@ def render_report(runs: list[RunResult], rows: list[SummaryRow], session: dict |
                 f"{_md(r.over40)} | {_md(r.cpu_p50_ms)} | {_md(r.pss_mb)} | {_md(r.battery_before_c)} / {_md(r.battery_after_c)} | "
                 f"{_md(r.thermal_max)} | {r.estimate or '–'} |"
             )
-        # Wiersz bazy zawsze obejmuje pełny zbiór, a rozrzut po wykluczeniach może tylko zmaleć.
+        # Wiersz bazy obejmuje wszystkie dostępne percentyle GPU, a rozrzut po wykluczeniach może tylko zmaleć.
         spread = max((x.baseline_spread_gpu_p50 for x in rows
                       if x.segment == seg and x.baseline_spread_gpu_p50 is not None), default=None)
         lines += ["", f"Rozrzut bazy (GPU p50, max − min): {_md(spread)} ms.", ""]
@@ -546,9 +550,20 @@ def render_report(runs: list[RunResult], rows: list[SummaryRow], session: dict |
     bad = [r for r in runs if not r.valid]
     if bad:
         lines += ["## Odrzucone przebiegi", ""] + [f"- `{r.name}` ({r.variant}, {r.segment}, powt. {r.repeat}): {r.reject_reason}" for r in bad] + [""]
-    gpu_missing = [r.name for r in ok if r.gpu_samples == 0]
-    if gpu_missing:
-        lines += [f"**Uwaga:** brak próbek GPU (FrameTimingManager zwrócił 0) w: {', '.join(gpu_missing)}.", ""]
+    if ok:
+        lines += [
+            "## Pokrycie GPU po rozgrzewce", "",
+            "| przebieg | dodatnie odczyty / klatki | uwagi |",
+            "|---|---:|---|",
+        ]
+        for r in ok:
+            note = "–"
+            if r.gpu_samples == 0:
+                note = "brak próbek GPU"
+            elif r.gpu_samples < MIN_GPU_SAMPLES:
+                note = "za mało próbek GPU"
+            lines.append(f"| `{r.name}` | {r.gpu_samples}/{r.samples} | {note} |")
+        lines.append("")
     scaled = [r.name for r in ok if r.render_scale_min is not None and r.render_scale_max - r.render_scale_min > 1e-3]
     if scaled:
         lines += [f"**Uwaga:** skala renderu zmieniała się w trakcie przebiegu (adaptacyjna skala zafałszowuje A/B): {', '.join(scaled)}.", ""]

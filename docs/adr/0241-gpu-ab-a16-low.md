@@ -65,6 +65,14 @@ Identyfikatory bloków, nazwy przebiegów i oba zakresy trafiają do `REPORT.md`
 `summary.csv`. Statystyki opisowe nadal obejmują wszystkie ważne przebiegi. Ostrzeżenie o adaptacyjnej skali nadal dotyczy
 zmian w obrębie pojedynczego przebiegu.
 
+### Pokrycie GPU w przebiegu (B-630)
+
+`REPORT.md` pokazuje dla każdego ważnego przebiegu liczbę dodatnich odczytów GPU na liczbę klatek po rozgrzewce.
+W `results.csv` odpowiadają im pola `gpu_samples` i `samples`. Percentyle GPU przebiegu wymagają co najmniej 100 dodatnich
+odczytów (WORKING_VALUE, wartość początkowa z `MIN_SAMPLES`). Próg dotyczy obu stron pary. Zestawienie GPU, rozrzut bazy
+i werdykt budżetu korzystają z dostępnych percentyli. W serii mieszanej werdykt budżetu opiera się na najgorszym dostępnym
+p95, a ważność przebiegu, statystyki klatek, CPU i liczniki wynikają z dotychczasowych reguł.
+
 ## Oczekiwany zysk per wariant (ŻADNA liczba nie jest pomiarem tej rundy)
 Δ GPU p50 w ms, ujemna = zysk. „0106” = `docs/adr/0106-perf-low-a16-r1.md`, tabela „Rozkład GPU klatki”: A16 Low, G3-B, **bez limitu
 FPS**, okna `rq_ab`, treść sprzed s11 — przy limicie 30 FPS i dzisiejszej treści wartości mogą być wyraźnie mniejsze (R8 REVIEW P1-1).

@@ -4025,3 +4025,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Raport i dowody skopiowano do centralnych artefaktów. Odświeżenie kafli: 0. Świeże kadry i próbki builda #12: UNVERIFIED.
 - Odtworzenie sondy z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b627-s25/proba.py' po`.
 - Następny krok lidera po publikacji #12: `git diff bb5d68792..codex-b627-s25`, następnie integracja i kontrola według WYNIKI.md.
+
+## codex-b630-s25 · B-630
+
+- Krok 1. Raport rundy 117, HANDOVER, historia kodu i ADR 0241 potwierdzają otwarte B-630. `analyse_frames` przekazuje dalej percentyle z pojedynczego dodatniego odczytu.
+- Następny krok z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B ../../artifacts/codex-b630-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą potwierdziła 3 pary, −12 ms i dwa TAK przy 1/120 oraz 99/120 odczytów wariantu. Rozrzedzona baza 1/120 też dawała 3 pary.
+- Następny krok: `git diff -- tools/perf/src/perfgate/gpuab.py tools/perf/tests/test_gpuab.py docs/adr/0241*`.
+
+- Krok 3. Dodano próg 100 odczytów GPU, pokrycie w Markdown, opis ADR i siedem wariantów regresji CLI.
+- Następny krok z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+
+- Krok 4. Przeszło 154 testów perfgate. Sonda przed/po potwierdziła granicę 99/100, rozrzedzoną bazę i serię mieszaną. Porównano 84 hashe wejść, obejrzano planszę i archiwum High.
+- Następny krok: `Get-Content artifacts/codex-b630-s25/pytest-gis.log,artifacts/codex-b630-s25/pytest-audio.log` po zakończeniu obu testów, następnie spisać odbiór.
+
+- Krok 5. Zakończono odbiór offline: 154 perfgate, 77 GIS, 348 audio (jedno ostrzeżenie Welcha). Raport i dowody skopiowano do centralnych artefaktów i sprawdzono hashe.
+- Następny krok lidera po publikacji #12: `git diff 2c2ab4f04..codex-b630-s25`, integracja oraz kontrola według `artifacts/codex-b630-s25/WYNIKI.md`. Świeże kadry #12 i A16 UNVERIFIED, 0 kafli.
