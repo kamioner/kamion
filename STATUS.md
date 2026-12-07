@@ -4035,3 +4035,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Włączono końcowy indeks pełnej ramki F0. Dodano regresję dla pięciu długości, bez zmiany progu głosowości.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b632-s25/proba.py po`, następnie pełne testy audio i cztery bramki GIS.
+
+- Krok 4. Sonda po zmianie potwierdziła 0/1/1/2/2 ramek, medianę 220,5 Hz i IQR 0,0 Hz od 1764 próbek oraz zachowane LUFS, JSON, diagnostykę ciszy i 5 identycznych par PNG. Audio 353/353 (jedno istniejące ostrzeżenie Welch), GIS 77/77.
+- Obejrzano spektrogram przed/po i archiwum High clear/overcast. Raport i dowody skopiowano do centralnych artefaktów. Kafle 0, świeże kadry i odsłuch #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git diff 2c2ab4f04..codex-b632-s25`, następnie integracja i kontrola według WYNIKI.md.
