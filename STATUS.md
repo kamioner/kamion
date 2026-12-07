@@ -4518,3 +4518,19 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b714-s25 · odbiór offline
 - 254 testy D3D i GIS przeszły. Obejrzane plansze przed/po i archiwalna para zrzutów. Raport i dowody skopiowane do artifacts/codex-b714-s25 w katalogu głównym.
 - Następny krok lidera po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=1` dla świeżej pary Win64 z jednego komputera. Kafle do odświeżenia: brak.
+
+### codex-b716-s25 · rozpoznanie
+- B-716 otwarty w bazie d16ec1971. Sprawdzono kod, historię, HANDOVER i raporty. Runda 155 dostarcza natywne kadry High 960 × 540 dla clear i overcast.
+- Następny krok: wdrożyć sprawdzanie duplikatów RGB w scripts/runoff_ab.py i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
+
+### codex-b716-s25 · walidacja wejścia
+- Dodano grupowanie poprawnych par po stronie A/B, wymiarach i SHA-256 zdekodowanego RGB. Raport pomija wszystkie ID w wykrytych grupach. Testy obejmują kopię on/off/pary, RGBA, obie metody wyboru kamer i zachowanie niezależnej pary.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b716-s25/proba.py`.
+
+### codex-b716-s25 · próby przed i po
+- Zaliczone 131 testów runoff i GIS. 24 porównania CLI potwierdziły wynik dla clear/overcast, auto/jawnie i niezależnej pary. Obejrzano obie plansze PNG. Kontrolne metryki zachowano, kopie dają kod 1.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy z tools/perf.
+
+### codex-b716-s25 · przekazanie
+- 131 testów Runoff/GIS, 400 audio (1 ostrzeżenie SciPy), 259 perf. Dowody i WYNIKI.md w artifacts/codex-b716-s25 w worktree oraz w centralnym katalogu. Świeże kadry #12 pozostają do odbioru. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff d16ec1971..codex-b716-s25`, potem próba High clear/overcast na istniejącym imporcie według WYNIKI.md.
