@@ -4059,3 +4059,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Raport i 10 plików dowodowych zapisano lokalnie i skopiowano do centralnych artefaktów. Sprawdzono skróty kopii. W raporcie są proponowane statusy oraz instrukcja kontroli #12.
 - Następny krok lidera po publikacji #12: `git diff 4ddd169a8..codex-b633-s25`, następnie integracja i odbiór według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-b637-s25 · B-637
+
+- Krok 1. Raport rundy 119, HANDOVER, historia i ADR 0022 potwierdzają otwarte B-637. Audyt nadal odejmuje luminancje obliczane w float32.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/wire_gaps.py --require-wire "$r119/on" "$r119/off" "$r119/solid"`, gdzie `$r119 = 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r119-s25/dowody/przewody'`.
