@@ -4546,3 +4546,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b718-s25 · próby przed i po
 - Obejrzano obie plansze z archiwum High. Cztery kopie z alfą 0 zmieniły kod 0 na 2. Kontrole zachowały w `side` 66 980 / 67 373 px i p50 29,3% / 14,9%. We wszystkich próbach zachowano `approach`. Tryb zwykły odtworzył wyniki sprzed poprawki.
 - Następny krok: `Get-Content artifacts/codex-b718-s25/pytest-*.log -Tail 10`, uzupełnić WYNIKI.md po zakończeniu pytest i skopiować dowody do centralnych artefaktów.
+
+### codex-b718-s25 · przekazanie
+- 155 testów metryk i GIS, 400 audio (1 ostrzeżenie Welch), 259 perf. WYNIKI.md, PNG i dowody są w artefaktach worktree oraz katalogu centralnym. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 4d1265202..codex-b718-s25`, następnie Visual QA High clear/overcast na istniejącym imporcie C i próba kopii z alfą według WYNIKI.md.
