@@ -4419,3 +4419,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b698-s25 — B-698, raport końcowy
 - Zaliczone offline. `artifacts/codex-b698-s25/WYNIKI.md` zawiera plansze High, logi, propozycje wpisów i instrukcję odbioru #12. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git show 31c40169c` i odbiór świeżej pary według WYNIKI.md.
+
+### codex-b702-s25 — B-702, sprawdzenie zakresu
+- Raport rundy 147, HANDOVER, historia i kod potwierdzają brak obsługi niepełnego końca w audycie GPS. B-304 dotyczy dzielenia nagrań, B-445 utrzymuje wymóg jednej pełnej ramki audytu. Źródło zasad pomiaru: ADR 0328.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b702-s25/proba.py przed`.
