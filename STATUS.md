@@ -4550,3 +4550,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b718-s25 · przekazanie
 - 155 testów metryk i GIS, 400 audio (1 ostrzeżenie Welch), 259 perf. WYNIKI.md, PNG i dowody są w artefaktach worktree oraz katalogu centralnym. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 4d1265202..codex-b718-s25`, następnie Visual QA High clear/overcast na istniejącym imporcie C i próba kopii z alfą według WYNIKI.md.
+
+### codex-b721-s25 · rozpoznanie
+- B-721 otwarty w bazie 08371b2ca. Raport rundy 157 jest jedynym trafieniem w WYNIKI.md. HANDOVER potwierdza wcześniejsze B-603 i B-667. W kodzie wyjątek libsndfile opuszcza pętlę przed zapisem CSV.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_clip_audit.py')`.
