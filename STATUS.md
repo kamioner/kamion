@@ -4456,3 +4456,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Obie kopie on jako solid dają kod 1 i pusty stdout. Kontrola zachowuje 80 px, 87,5% i 1 przerwę. W partii mieszanej pozostaje pomiar pełnej linii. Obejrzano plansze przed/po i archiwalne High clear/overcast.
 - Audio: 400 zaliczonych, 1 ostrzeżenie Welch. Perf: 248 zaliczonych. Raport i dowody skopiowane do centralnego artifacts/codex-b704-s25. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show 8744cef29`, następnie odbiór trójek High clear/overcast według WYNIKI.md.
+
+### codex-b706-s25 — B-706, reprodukcja
+- HANDOVER, raport rundy 150 i historia skryptu potwierdzają otwarte B-706. Na a7252c8b9 oba przezroczyste pasy dają kod 0 w obu pogodach. W overcast ukryta magenta zmienia 67 373 px / 14,9% na 161 213 px / 76,2%.
+- Następny krok po wdrożeniu kontroli maski: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_hedge_metrics.py`.
