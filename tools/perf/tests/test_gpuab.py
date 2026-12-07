@@ -271,6 +271,81 @@ def test_report_returns_one_when_only_run_has_invalid_flag(tmp_path):
     assert result["reject_reason"] == "run.json: pole valid wymaga wartości logicznej JSON, otrzymano null"
 
 
+@pytest.mark.parametrize(("warmup_json", "reported_value", "bad_repeats"), [
+    ("false", "false", (3,)),
+    ("true", "true", (3,)),
+    ("-1", "-1", (3,)),
+    ("null", "null", (3,)),
+    ('"25"', '"25"', (3,)),
+    ("1e999", "Infinity", (3,)),
+    ("NaN", "NaN", (3,)),
+    ("false", "false", (1, 2, 3)),
+])
+def test_report_rejects_bad_warmup_per_run(tmp_path, warmup_json, reported_value, bad_repeats):
+    baselines = []
+    variants = []
+    for repeat in (1, 2, 3):
+        baselines.append(make_run(tmp_path, "baseline", "G3-A", repeat, 32, jitter=0))
+        variant_gpu = 28 if repeat == 3 else 24
+        variant = make_run(tmp_path, "msaa-1", "G3-A", repeat, variant_gpu, jitter=0)
+        variants.append(variant)
+        if repeat in bad_repeats:
+            meta_path = variant / "run.json"
+            meta_path.write_text(meta_path.read_text(encoding="utf-8").replace(
+                '"warmupSeconds": 25', f'"warmupSeconds": {warmup_json}'), encoding="utf-8")
+
+    assert gpuab.main(["report", str(tmp_path)]) == 0
+    with (tmp_path / "summary.csv").open(encoding="utf-8") as f:
+        summary = {row["variant"]: row for row in csv.DictReader(f)}
+    with (tmp_path / "results.csv").open(encoding="utf-8") as f:
+        results = {row["name"]: row for row in csv.DictReader(f)}
+    report = (tmp_path / "REPORT.md").read_text(encoding="utf-8")
+    assert len(results) == 6
+    for baseline in baselines:
+        assert results[baseline.name]["valid"] == "1"
+        assert results[baseline.name]["gpu_p50_ms"] == "32"
+        assert f"| `{baseline.name}` |" in report
+    assert (summary["baseline"]["runs"], summary["baseline"]["gpu_p50_ms"]) == ("3", "32")
+
+    kept = str(3 - len(bad_repeats))
+    variant_summary = summary["msaa-1"]
+    assert (variant_summary["runs"], variant_summary["pairs"], variant_summary["rejected"]) == (
+        kept, kept, str(len(bad_repeats)))
+    assert (variant_summary["d_gpu_p50_ms"], variant_summary["gpu_p95_max"]) == (
+        ("-8", "24") if kept == "2" else ("", ""))
+    if kept == "2":
+        assert variant_summary["significant"] == "ZA MAŁO PAR"
+        assert "ZA MAŁO PAR" in report
+    for repeat, variant in enumerate(variants, start=1):
+        result = results[variant.name]
+        if repeat in bad_repeats:
+            assert (result["valid"], result["samples"], result["gpu_p50_ms"]) == ("0", "0", "")
+            assert "warmupSeconds" in result["reject_reason"]
+            assert result["reject_reason"].endswith(f"otrzymano {reported_value}")
+            assert f"- `{variant.name}`" in report and result["reject_reason"] in report
+        else:
+            assert (result["valid"], result["gpu_p50_ms"]) == ("1", "24")
+            assert f"| `{variant.name}` |" in report
+
+
+@pytest.mark.parametrize(("warmup", "expected_frames"), [
+    ({}, 449),
+    ({"warmupSeconds": 0}, 1200),
+    ({"warmupSeconds": 25.5}, 434),
+])
+def test_load_run_keeps_valid_warmup_windows(tmp_path, warmup, expected_frames):
+    run = make_run(tmp_path, "baseline", "G3-A", 1, 32, seconds=39.999)
+    meta_path = run / "run.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    del meta["warmupSeconds"]
+    meta.update(warmup)
+    meta_path.write_text(json.dumps(meta), encoding="utf-8")
+
+    result = gpuab.load_run(run)
+    assert result.valid
+    assert result.samples == expected_frames
+
+
 def test_block_pairs_a_variant_with_the_baseline_measured_next_to_it(tmp_path):
     # jedna runda = kilka bloków; baza grzeje się z bloku na blok o 1 ms - para po "block", nie po "repeat"
     s = tmp_path / "s"

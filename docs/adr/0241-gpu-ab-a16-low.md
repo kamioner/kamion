@@ -54,6 +54,12 @@ Pole `valid` w `run.json` przyjmuje wartości logiczne JSON `true` i `false`. St
 do kontroli telemetrii tak jak `true`. Każdy inny typ wyklucza przebieg z par i statystyk. `results.csv` podaje pole
 i otrzymaną wartość, a także oryginalny powód odrzucenia, jeśli został zapisany. Sesja bez ważnych przebiegów zwraca kod 1.
 
+### Czas rozgrzewki w metadanych (B-707)
+
+Opcjonalne pole `warmupSeconds` w `run.json` przyjmuje skończoną, nieujemną liczbę JSON, w tym zero i wartości ułamkowe.
+Przy braku pola parser stosuje 25 s. Błędna wartość wyklucza dany przebieg przed analizą klatek. Nazwa pola i otrzymana
+wartość trafiają do `results.csv` oraz do sekcji odrzuceń w `REPORT.md`. Pozostałe przebiegi trafiają do podsumowania.
+
 ### Krotność przebiegów w bloku (B-371)
 
 Dla danego odcinka i wariantu blok wnosi najwyżej jedną parę. Wymaga jednego ważnego przebiegu bazy, jednego ważnego przebiegu

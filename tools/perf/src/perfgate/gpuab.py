@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import re
 import statistics
 import sys
@@ -252,6 +253,15 @@ def load_run(run_dir: Path) -> RunResult:
         invalid_flag = f"run.json: pole valid wymaga wartości logicznej JSON, otrzymano {json.dumps(valid)}"
         reject_reason = f"{invalid_flag}. {reject_reason}" if reject_reason else invalid_flag
         valid = False
+    warmup_s = meta.get("warmupSeconds", 25)
+    if (type(warmup_s) not in (int, float) or warmup_s < 0
+            or (isinstance(warmup_s, float) and not math.isfinite(warmup_s))):
+        invalid_warmup = (
+            "run.json: pole warmupSeconds wymaga skończonej, nieujemnej liczby JSON, "
+            f"otrzymano {json.dumps(warmup_s)}"
+        )
+        reject_reason = f"{reject_reason}. {invalid_warmup}" if reject_reason else invalid_warmup
+        valid = False
     res = RunResult(
         name=run_dir.name,
         variant=str(meta["variant"]),
@@ -275,7 +285,7 @@ def load_run(run_dir: Path) -> RunResult:
     except ParseError as e:
         res.valid, res.reject_reason = False, f"frametimes.csv: {e}"
         return res
-    for k, v in analyse_frames(rows, float(meta.get("warmupSeconds", 25))).items():
+    for k, v in analyse_frames(rows, warmup_s).items():
         setattr(res, k, v)
     if res.samples < MIN_SAMPLES:
         res.valid, res.reject_reason = False, f"za mało klatek po rozgrzewce ({res.samples} < {MIN_SAMPLES})"
