@@ -4373,3 +4373,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. Bramki GIS 77/77, audio 395/395 z ostrzeżeniem Welcha, tools/perf 241/241 z katalogu narzędzia.
 - Następny krok: `git diff 97908b6f6..HEAD --stat` oraz porównanie czterech wyjść CLI z bazą w `artifacts/codex-b692-s25/dowody/r144`.
+- Krok 4. Powtórzono cztery próby rundy 144 przed i po. Zmienił się wyłącznie wzorzec RAM dla dwóch dokładnych przyrostów po 64 MiB w wariancie dziesiętnym. Obejrzano planszę CLI i archiwum High w clear/overcast. Raport i dowody przygotowano do przekazania. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git show 7f56d3f6e`, następnie pomiar B-226 i `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/pcperf/boot_memory.py "$out/process.csv" "$out/events.csv"`.
