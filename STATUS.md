@@ -3957,3 +3957,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pakiet audio: 343 zaliczone, jedno ostrzeżenie Welch w teście voice_qa. Cztery bramki budżetowe GIS: 77 zaliczonych. Pierwsze wywołanie sondy po zmianie przekazało katalog zamiast ścieżki do skryptu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b614-s25/proba.py','po')`, następnie `pwsh -NoProfile -File artifacts/codex-b614-s25/plansza.ps1`.
+
+- Krok 4. PASS offline. Sonda potwierdziła 10 odmów bez katalogu wyjścia, 10 zachowanych SHA raportów i 5 zgodnych poprawnych pomiarów. Obejrzano PNG przed/po i archiwum High clear/overcast. Skopiowano i zweryfikowano 164 pliki oraz manifest SHA-256. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 9dbec1c09..codex-b614-s25`, potem `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b614-s25/WYNIKI.md'` i pomiar Win64 według ADR 0313.
