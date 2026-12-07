@@ -4207,3 +4207,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard grafiki, ADR 0195 i raport rundy 131. Kod, HANDOVER i raporty potwierdzają otwarte B-662 oraz wdrożone B-387, B-572 i B-631.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/telemetry/plot.py '<archiwalny CSV>' --out artifacts/codex-b662-s25/przed`
+- Krok 2. Lokalny pomiar przed poprawką odtworzył kody 0 dla pustego retarderu i NaN oraz 1 dla pustej prędkości. Ślady .NET i Unity dały po jednym PNG.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_telemetry_plot.py` po dodaniu walidacji.
