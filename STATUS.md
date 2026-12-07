@@ -4076,3 +4076,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Odbiór offline zakończony. Przeszło 130 testów telemetrii, 77 GIS, 154 perf i 354 audio (jedno istniejące ostrzeżenie Welcha). Raport WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256 wszystkich 114 kopii.
 - Następny krok lidera po publikacji #12: `git diff 11e0b5ce6..codex-b636-s25`, integracja i seria straight080 zgodnie z centralnym `artifacts/codex-b636-s25/WYNIKI.md`. Świeże kadry i wynik playera #12 UNVERIFIED. Kafle do odświeżenia: 0.
+
+## codex-b638-s25
+- Krok 1. Raport rundy 120 i HANDOVER potwierdzają zgłoszenie, a kod na gałęzi wciąż oceniał całą serię. Sonda przed zmianą dała kody `1, 0, 0, 0, 0`, w tym fałszywy `VALID` po powrocie do 30 FPS i przy odcinku pośrodku logu.
+- Następny krok po wdrożeniu (z `tools/perf`): `$env:PYTHONPATH = Join-Path (Get-Location) 'src'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/test_compare_quality.py`.
