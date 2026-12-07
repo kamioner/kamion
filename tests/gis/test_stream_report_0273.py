@@ -81,7 +81,7 @@ def test_gate_names_explicit_unreadable_inputs(timely_log, tmp_path, capsys, opt
         args.extend(["--memory", str(memory)])
     if mode == "--full-gate" and "--frames" not in options:
         frames = tmp_path / "frames.csv"
-        frames.write_text("frame,frame_ms\n1,16\n", encoding="utf-8")
+        frames.write_text("frame,t_s,frame_ms\n1,0,16\n", encoding="utf-8")
         args.extend(["--frames", str(frames)])
 
     assert sr.main(args) == 1
@@ -128,8 +128,8 @@ def test_full_gate_requires_frame_evidence_and_checks_spike_limit(
     if frame_ms is not None:
         frames = tmp_path / "frames.csv"
         rows = ["NaN"] if frame_ms == "NaN" else ["50"] * 12 + [str(frame_ms), "16"]
-        frames.write_text("frame,frame_ms\n" + "".join(f"{i},{ms}\n" for i, ms in enumerate(rows, 42)),
-                          encoding="utf-8")
+        records = (f"{i},{i / 60:.4f},{ms}\n" for i, ms in enumerate(rows, 42))
+        frames.write_text("frame,t_s,frame_ms\n" + "".join(records), encoding="utf-8")
         args.extend(["--frames", str(frames)])
 
     assert sr.main(args) == int(failure is not None)
@@ -161,8 +161,8 @@ def test_full_gate_checks_expected_last_frame(
     frames = tmp_path / "frames.csv"
     memory = tmp_path / "memory.csv"
     first_frame = 42
-    rows = (f"{i},{40 if i - first_frame < spikes else 16}\n" for i in range(first_frame, last_frame + 1))
-    frames.write_text("frame,frame_ms\n" + "".join(rows), encoding="utf-8")
+    rows = (f"{i},{i / 60:.4f},{40 if i - first_frame < spikes else 16}\n" for i in range(first_frame, last_frame + 1))
+    frames.write_text("frame,t_s,frame_ms\n" + "".join(rows), encoding="utf-8")
     memory.write_text("working_set_mb\n100\n", encoding="utf-8")
     args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
             "--memory-limit-mb", "100", "--full-gate"]
@@ -197,8 +197,8 @@ def test_full_gate_checks_expected_first_frame(
         timely_log, tmp_path, capsys, first, last, spikes, expected, expected_last, status, code, failure):
     frames = tmp_path / "frames.csv"
     memory = tmp_path / "memory.csv"
-    rows = (f"{i},{40 if i - first < spikes else 16}\n" for i in range(first, last + 1))
-    frames.write_text("frame,frame_ms\n" + "".join(rows), encoding="utf-8")
+    rows = (f"{i},{i / 60:.4f},{40 if i - first < spikes else 16}\n" for i in range(first, last + 1))
+    frames.write_text("frame,t_s,frame_ms\n" + "".join(rows), encoding="utf-8")
     memory.write_text("working_set_mb\n100\n", encoding="utf-8")
     args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
             "--memory-limit-mb", "100", "--full-gate"]
@@ -235,16 +235,16 @@ def test_expected_frame_requires_full_gate(timely_log, capsys, mode, option):
 
 
 @pytest.mark.parametrize(("contents", "failure", "sample_count"), [
-    ("frame,frame_ms\n15,16\n17,40\n", "line 3: frame gap (previous 15, expected 16, got 17)", 2),
-    ("frame,frame_ms\n15,16\n16,40\n16,40\n",
+    ("frame,t_s,frame_ms\n15,0,16\n17,1,40\n", "line 3: frame gap (previous 15, expected 16, got 17)", 2),
+    ("frame,t_s,frame_ms\n15,0,16\n16,1,40\n16,2,40\n",
      "line 4: repeated frame (previous 16, expected 17, got 16)", 3),
-    ("frame,frame_ms\n15,16\n16,40\n14,40\n",
+    ("frame,t_s,frame_ms\n15,0,16\n16,1,40\n14,2,40\n",
      "line 4: frame counter went backwards (previous 16, expected 17, got 14)", 3),
-    ("frame,frame_ms\n15,16\n16.0,40\n", "line 3: expected an integer frame number, got '16.0'", 2),
-    ("frame,frame_ms\n,16\n", "line 2: expected an integer frame number, got ''", 1),
-    ("frame_ms\n16\n", "missing frame continuity evidence: missing 'frame' column", 1),
-    ("frame, frame ,frame_ms\n15,16,16\n", "missing frame continuity evidence: duplicate 'frame' columns", 1),
-    ('frame,frame_ms,ab\n15,16,"quoted\nfield"\n\n17,40,no\n',
+    ("frame,t_s,frame_ms\n15,0,16\n16.0,1,40\n", "line 3: expected an integer frame number, got '16.0'", 2),
+    ("frame,t_s,frame_ms\n,0,16\n", "line 2: expected an integer frame number, got ''", 1),
+    ("t_s,frame_ms\n0,16\n", "missing frame continuity evidence: missing 'frame' column", 1),
+    ("frame, frame ,t_s,frame_ms\n15,16,0,16\n", "missing frame continuity evidence: duplicate 'frame' columns", 1),
+    ('frame,t_s,frame_ms,ab\n15,0,16,"quoted\nfield"\n\n17,1,40,no\n',
      "line 5: frame gap (previous 15, expected 16, got 17)", 2),
 ])
 def test_full_gate_requires_continuous_frame_counter(timely_log, tmp_path, capsys, contents, failure, sample_count):
@@ -274,6 +274,59 @@ def test_full_gate_requires_continuous_frame_counter(timely_log, tmp_path, capsy
     assert f"FULL GATE  FAIL: --frames {frames}: {failure}" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize(("columns", "middle_time", "failure"), [
+    (["t_s"], "1.0001", None),
+    (["t_s"], "1.0000", None),
+    (["t_s"], "0.0333", "line 61: t_s went backwards"),
+    (["t_s"], "0.9999", "line 61: t_s went backwards"),
+    (["t_s"], "0.99999999999999999999", "line 61: t_s went backwards"),
+    (["t_s"], "NaN", "line 61: expected a finite, non-negative t_s"),
+    (["t_s"], "Infinity", "line 61: expected a finite, non-negative t_s"),
+    (["t_s"], "-0.0001", "line 61: expected a finite, non-negative t_s"),
+    (["t_s"], "", "line 61: expected a finite, non-negative t_s"),
+    (["t_s"], "bad", "line 61: expected a finite, non-negative t_s"),
+    ([], "1.0001", "missing 't_s' column"),
+    (["t_s", "t_s"], "1.0001", "duplicate 't_s' columns"),
+    (["t_s", " t_s "], "1.0001", "duplicate 't_s' columns"),
+])
+def test_full_gate_checks_frame_timestamps(timely_log, tmp_path, capsys, columns, middle_time, failure):
+    frames = tmp_path / "frametimes.csv"
+    memory = tmp_path / "memory.csv"
+    with frames.open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["frame", *columns, "frame_ms"])
+        for frame in range(1, 120):
+            time = middle_time if frame == 60 else f"{(frame + 1) / 60:.4f}"
+            writer.writerow([frame, *([time] * len(columns)), 40 if frame <= 12 else 16.667])
+    memory.write_text("t_s,working_set_mb\n0,5000\n1,5050\n2,5020\n", encoding="utf-8")
+    args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "6144"]
+    stats = sr.parse_frames(frames, 33.3)
+    assert (stats["frames"], stats["over_threshold"], stats["rejected_frames"]) == (119, 12, 0)
+    full_options = ["--full-gate", "--expect-first-frame", "1", "--expect-last-frame", "119",
+                    "--expect-ready-scene", "World_bialystok-maczka_High_Tile", "--max-memory-gap-s", "1"]
+
+    for mode in ([], ["--gate"], full_options):
+        full = mode == full_options
+        assert sr.main(args + mode + ["--json"]) == int(full and failure is not None)
+        report = json.loads(capsys.readouterr().out)
+        assert report["frames"] == stats
+        assert report["memory"]["peak_working_set_mb"] == 5050
+        assert len(report["log"]["ready"]) == 1
+        if full:
+            assert report["frame_start"]["status"] == report["frame_end"]["status"] == "VERIFIED"
+            assert report["memory_coverage"]["status"] == "VERIFIED"
+        if full and failure:
+            [message] = report["gate_failures"]
+            assert message.startswith(f"--frames {frames}: {failure}")
+        else:
+            assert report["gate_failures"] == []
+
+    if failure:
+        assert sr.main(args + full_options) == 1
+        assert f"FULL GATE  FAIL: --frames {frames}: {failure}" in capsys.readouterr().out
+
+
 @pytest.mark.parametrize(("csv_contents", "limit", "code", "status", "gap", "peak", "reason"), [
     ("t_s,working_set_mb\n0,5000\n12,5000\n", "2", 1, "FAIL", 12, 5000, "t_s from 0.0 s to 12.0 s"),
     ("t_s,working_set_mb\n0,5000\n1,5000\n2,5000\n", "2", 0, "VERIFIED", 1, 5000, None),
@@ -300,7 +353,7 @@ def test_full_gate_requires_continuous_frame_counter(timely_log, tmp_path, capsy
 ])
 def test_full_gate_memory_coverage(timely_log, tmp_path, capsys, csv_contents, limit, code, status, gap, peak, reason):
     frames = tmp_path / "frames.csv"
-    frames.write_text("frame,frame_ms\n0,16\n1,16\n", encoding="utf-8")
+    frames.write_text("frame,t_s,frame_ms\n0,0,16\n1,1,16\n", encoding="utf-8")
     memory = tmp_path / "mem.csv"
     memory.write_text(csv_contents, encoding="utf-8")
     args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
@@ -366,7 +419,7 @@ def test_invalid_memory_gap_option(timely_log, capsys, mode, limit, reason):
 ])
 def test_full_gate_memory_edges(timely_log, tmp_path, capsys, times, bounds, start_status, end_status, inner_status):
     frames = tmp_path / "frames.csv"
-    frames.write_text("frame,frame_ms\n0,16\n1,16\n", encoding="utf-8")
+    frames.write_text("frame,t_s,frame_ms\n0,0,16\n1,1,16\n", encoding="utf-8")
     memory = tmp_path / "mem.csv"
     memory.write_text("t_s,working_set_mb\n" + "".join(f"{time},5000\n" for time in times), encoding="utf-8")
     args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
@@ -421,7 +474,7 @@ def test_invalid_memory_edges(timely_log, capsys, options, reason):
 
 def test_full_gate_requires_memory_evidence_and_limit(timely_log, tmp_path, capsys):
     frames = tmp_path / "frames.csv"
-    frames.write_text("frame,frame_ms\n1,16\n", encoding="utf-8")
+    frames.write_text("frame,t_s,frame_ms\n1,0,16\n", encoding="utf-8")
     assert sr.main(["--log", str(timely_log), "--frames", str(frames), "--full-gate", "--json"]) == 1
     report = json.loads(capsys.readouterr().out)
     assert len(report["gate_failures"]) == 2
@@ -429,13 +482,15 @@ def test_full_gate_requires_memory_evidence_and_limit(timely_log, tmp_path, caps
     assert any("--memory with working_set_mb" in failure for failure in report["gate_failures"])
 
 
-@pytest.mark.parametrize("bad_row", ["1,NaN\n", "1,\n"])
+@pytest.mark.parametrize("bad_value", ["NaN", ""])
 @pytest.mark.parametrize("option", ["frames", "memory"])
-def test_full_gate_rejects_mixed_required_samples(timely_log, tmp_path, capsys, option, bad_row):
+def test_full_gate_rejects_mixed_required_samples(timely_log, tmp_path, capsys, option, bad_value):
     frames = tmp_path / "frametimes.csv"
     memory = tmp_path / "mem.csv"
-    frames.write_text("frame,frame_ms\n0,16\n" + (bad_row if option == "frames" else ""), encoding="utf-8")
-    memory.write_text("t_s,working_set_mb\n0,5000\n" + (bad_row if option == "memory" else ""), encoding="utf-8")
+    frame_row = f"1,1,{bad_value}\n" if option == "frames" else ""
+    memory_row = f"1,{bad_value}\n" if option == "memory" else ""
+    frames.write_text("frame,t_s,frame_ms\n0,0,16\n" + frame_row, encoding="utf-8")
+    memory.write_text("t_s,working_set_mb\n0,5000\n" + memory_row, encoding="utf-8")
     args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
             "--memory-limit-mb", "6144"]
     path, field = (frames, "frame_ms") if option == "frames" else (memory, "working_set_mb")
@@ -460,7 +515,7 @@ def test_full_gate_rejects_mixed_required_samples(timely_log, tmp_path, capsys, 
 
 def test_full_gate_keeps_invalid_private_memory_diagnostic(timely_log, tmp_path, capsys):
     frames = tmp_path / "frametimes.csv"
-    frames.write_text("frame,frame_ms\n1,16\n", encoding="utf-8")
+    frames.write_text("frame,t_s,frame_ms\n1,0,16\n", encoding="utf-8")
     memory = tmp_path / "mem.csv"
     memory.write_text("working_set_mb,private_mb\n5000,NaN\n", encoding="utf-8")
     args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
@@ -523,7 +578,7 @@ def test_full_gate_rejects_duplicate_metric_headers(
         timely_log, tmp_path, capsys, option, column, prefix, values, padding, encoding):
     frames = tmp_path / "frametimes.csv"
     memory = tmp_path / "mem.csv"
-    frames.write_text("frame,frame_ms\n1,16\n", encoding="utf-8")
+    frames.write_text("frame,t_s,frame_ms\n1,0,16\n", encoding="utf-8")
     memory.write_text("working_set_mb,private_mb\n5000,4500\n", encoding="utf-8")
     path = frames if option == "frames" else memory
     path.write_text(f"{prefix}{column},{padding.format(column)}\n{values}\n", encoding=encoding)
@@ -627,7 +682,7 @@ def test_full_gate_requires_timely_ready_for_each_expected_scene(tmp_path, capsy
     log.write_text("\n".join([LOG.splitlines()[0], first_ready, *selected_ready[variant],
                               "[STREAM] on: another attempt", first_ready, second_ready]), encoding="utf-8")
     frames = tmp_path / "frames.csv"
-    frames.write_text("frame,frame_ms\n1,16.6\n", encoding="utf-8")
+    frames.write_text("frame,t_s,frame_ms\n1,0,16.6\n", encoding="utf-8")
     memory = tmp_path / "memory.csv"
     memory.write_text("working_set_mb\n90\n", encoding="utf-8")
     args = ["--log", str(log), "--frames", str(frames), "--memory", str(memory),
@@ -667,10 +722,10 @@ def test_full_gate_rejects_unterminated_quotes(
         timely_log, tmp_path, capsys, option, valid_field, bad_field, line, valid_failures):
     frames = tmp_path / "frames.csv"
     memory = tmp_path / "memory.csv"
-    frames.write_text("frame,frame_ms,ab\n1,16.6,no\n", encoding="utf-8")
+    frames.write_text("frame,t_s,frame_ms,ab\n1,0,16.6,no\n", encoding="utf-8")
     memory.write_text("working_set_mb,private_mb\n5000,4900\n", encoding="utf-8")
     path = frames if option == "frames" else memory
-    contents = ("frame,frame_ms,ab\n1,16.6,no\n2,40,{field}\n" + "".join(f"{i},40,no\n" for i in range(3, 15))
+    contents = ("frame,t_s,frame_ms,ab\n1,0,16.6,no\n2,1,40,{field}\n" + "".join(f"{i},{i},40,no\n" for i in range(3, 15))
                 if option == "frames"
                 else "working_set_mb,private_mb\n5000,{field}\n6500,6000\n")
     args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
@@ -930,7 +985,7 @@ def test_gate_checks_scene_rejections_after_ready(timely_log, tmp_path, capsys, 
         args += ["--required-scene", required]
     if mode == "--full-gate":
         frames = tmp_path / "frames.csv"
-        frames.write_text("frame,frame_ms\n0,16.6\n1,16.6\n", encoding="utf-8")
+        frames.write_text("frame,t_s,frame_ms\n0,0,16.6\n1,1,16.6\n", encoding="utf-8")
         memory = tmp_path / "memory.csv"
         memory.write_text("t_s,working_set_mb\n0,5000\n1,5000\n", encoding="utf-8")
         args += ["--frames", str(frames), "--memory", str(memory), "--memory-limit-mb", "6144"]

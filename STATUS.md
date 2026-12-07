@@ -4522,3 +4522,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b717-s25 · rozpoznanie
 - W bazie d16ec1971 historia, HANDOVER i raporty potwierdzają, że B-717 pozostaje otwarty. Odtworzono FULL GATE PASS na śladzie z cofniętym t_s przy 119 klatkach i 12 przekroczeniach.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py`.
+
+### codex-b717-s25 · walidacja czasu
+- Pełna bramka sprawdza dokładnie jeden nagłówek t_s oraz skończony, nieujemny i niemalejący czas. Używa porównania dziesiętnego i akceptuje równe wartości po eksporcie F4. Statystyki klatek i weryfikacja numeracji pozostają dostępne przy błędzie czasu.
+- Zaliczone 176 testów stream-report. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
