@@ -4181,3 +4181,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b655-s25/proba.py` po przygotowaniu porównania na kadrach z rundy 128.
 - Krok 4. Sześć prób CLI na kadrach archiwalnych potwierdziło kryteria. Kontrole 2340×1080 i 1920×1080 dają po 4 wiersze i 9 plików o identycznych SHA-256 przed i po. Obie mieszane serie kończą się kodem 2 i bez plików. Obejrzano obie plansze PNG.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`, potem testy z `tools/perf` i publikacja WYNIKI.md.
+- Krok 5. Perf: 179 zaliczonych. Audio: 367 zaliczonych, jedno ostrzeżenie Welcha. Opublikowano WYNIKI.md, plansze PNG i logi, a 91 plików dowodowych sprawdzono przez SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 'd268fcbac^..codex-b655-s25'`, integracja oraz kontrola High clear i overcast zgodnie z WYNIKI.md.
