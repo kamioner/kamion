@@ -4247,3 +4247,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/licenses/audit.py` po dodaniu pomijania ogrodzeń i komentarzy w kolejności wystąpienia.
 - Krok 3. Audyt pomija przykłady i komentarze HTML przed interpretacją wpisów i nagłówków. Pakiet licencji: 66 zaliczonych, w tym 12 nowych prób. Pełne audyty przed i po mają identyczne SHA-256.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf i audio z rundy 16.
+- Krok 4. GIS 77, perf 186, audio 374 zaliczonych. Sonda 16 prób, obejrzano planszę przed/po i archiwum High w obu pogodach. WYNIKI.md i dowody skopiowane i zweryfikowane SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff d21163b29..codex-b669-s25`, potem pełny audyt rewizji wydania i kontrola High według WYNIKI.md.
