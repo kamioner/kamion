@@ -264,3 +264,61 @@ def test_runoff_cli_checks_dimensions_and_keeps_valid_metrics(tmp_path):
     first, second = mixed.stderr.splitlines()
     assert all(value in first for value in ("a_mismatch", "16x1", "16x4"))
     assert all(value in second for value in ("b_transposed", "4x8", "8x4"))
+
+
+@pytest.mark.parametrize("side", ["on", "off"])
+def test_runoff_cli_rejects_non_opaque_frames_and_keeps_valid_pairs(runoff_pair, side):
+    on, off, camera = runoff_pair
+    cases = ("a-zero", "b-partial", "c-palette", "d-color-key")
+    for folder in (on, off):
+        source = folder / f"{camera}.png"
+        with Image.open(source) as frame:
+            if folder.name != side:
+                for case in cases:
+                    (folder / f"{case}.png").write_bytes(source.read_bytes())
+                continue
+            rgba = frame.convert("RGBA")
+            rgba.putalpha(0)
+            rgba.save(folder / "a-zero.png")
+            rgba.putalpha(255)
+            rgba.putpixel((0, 0), (*frame.getpixel((0, 0)), 254))
+            rgba.save(folder / "b-partial.png")
+            palette = frame.quantize()
+            palette.save(folder / "c-palette.png", transparency=palette.getpixel((0, 0)))
+            frame.save(folder / "d-color-key.png", transparency=frame.getpixel((0, 0)))
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off)],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 1
+    name, payload = result.stdout.strip().split(" ", 1)
+    assert name == camera
+    assert json.loads(payload) == {
+        "px_ge3": 264, "p99_dark": 25.0, "vert_ratio": 9.78, "top_share": 0.5,
+    }
+    assert result.stderr.splitlines() == [
+        f"{case}: non-opaque {side} PNG {on.parent / side / (case + '.png')}: "
+        "expected a fully opaque frame"
+        for case in cases
+    ]
+
+
+def test_runoff_cli_accepts_opaque_rgba_and_unused_palette_transparency(runoff_pair):
+    on, off, camera = runoff_pair
+    for folder in (on, off):
+        with Image.open(folder / f"{camera}.png") as frame:
+            frame.convert("RGBA").save(folder / "opaque-rgba.png")
+            palette = frame.quantize()
+            palette.save(folder / "opaque-palette.png", transparency=255)
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off),
+         camera, "opaque-rgba", "opaque-palette"],
+        capture_output=True, text=True, check=True,
+    )
+    assert result.stderr == ""
+    rows = [line.split(" ", 1) for line in result.stdout.splitlines()]
+    assert [name for name, _ in rows] == [camera, "opaque-rgba", "opaque-palette"]
+    expected = {"px_ge3": 264, "p99_dark": 25.0, "vert_ratio": 9.78, "top_share": 0.5}
+    assert [json.loads(payload) for _, payload in rows] == [expected] * 3

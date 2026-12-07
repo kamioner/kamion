@@ -4380,3 +4380,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 145 i ADR 0196. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-696. Przed zmianą `convert("RGB")` odrzuca informację o alfa.
 - Następny krok: `git diff -- scripts/runoff_ab.py tests/scripts/test_runoff_ab.py` po dodaniu walidacji obu stron i regresji CLI.
+- Krok 2. Walidacja sprawdza alfa klatek on i off, w tym przezroczystość rozwiązaną z palety i klucza koloru. Regresje obejmują pojedynczy częściowo przezroczysty piksel, pełną przezroczystość i zgodność metryk dla klatek nieprzezroczystych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_runoff_ab.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
