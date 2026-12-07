@@ -4295,3 +4295,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg -n 'def |add_argument' tools/pcperf scripts/gate3-segment.py tools/telemetry`, następnie deduplikacja i sondy offline.
 - Krok 2. Wybrano dwie sondy po deduplikacji raportów, BACKLOG, ODBIOR-12, HANDOVER i historii zmian. Sprawdzono kontrakty ADR 0312 i ADR 0286.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r139-s25/sprawdz.ps1` po przygotowaniu reproduktora.
+- Krok 3. Sondy potwierdziły dwie luki. CSV z 12 zamiast 11 pól obniżył pokazywane maksimum 1,770 → 1,542°. WAV o 0 ramkach przerwał raport dwóch klipów i w powtórzeniu pozostawił parę starych plików. Skorygowano w reproduktorze rozbieżność ścieżek C: i D:.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_plot_input_feel.py`, następnie osobno ADPCM i oględziny PNG.
