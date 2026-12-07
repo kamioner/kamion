@@ -4323,3 +4323,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/audio/wiper_timing.py tools/audio/tests/test_wiper_timing.py docs/adr/0355-wycieraczki-i-pisk-hamulca-serwisowego.md` po wprowadzeniu walidacji.
 - Krok 3. Dodano do audytu czasy scenariuszy z ADR 0355 i testy regresji dla zamiany etykiet, FastToOff oraz ostatniego nieukończonego cyklu. Dostosowano dane istniejących testów do deklaracji z ADR.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie testy GIS i próby CLI na śladzie .NET.
+- Krok 4. Próby CLI po zmianie: obie mutacje kod 1 i 0 plików. Kontrola zachowała 52 wiersze oraz 4 identyczne pliki według SHA-256. Testy: audio 393 (istniejące ostrzeżenie Welcha), budżety GIS 77.
+- Następny krok: obejrzeć wykresy i archiwalną planszę, zapisać WYNIKI.md i skopiować dowody poleceniem `Copy-Item -LiteralPath artifacts/codex-b682-s25 -Destination C:/Users/matma/Documents/Claude/kamion/artifacts -Recurse`.
