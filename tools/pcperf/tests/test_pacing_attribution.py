@@ -444,9 +444,20 @@ def test_missing_other_cpu_is_explicit_in_pacing_report(tmp_path, capsys):
     (None, "0", "P0", False, (13, 0, 0), {}, {}),
     ("0", "", "P0", True, (0, 13, 0), {"not_foreground": 13}, {}),
     ("", "", "P0", True, (0, 0, 13), {}, {"cpu_other_unavailable": 13, "game_fg_unavailable": 13}),
+    ("1", "0", "", False, (13, 0, 0), {}, {}),
+    ("1", "0", "N/A", False, (13, 0, 0), {}, {}),
+    ("1", "0", "[Not Supported]", False, (13, 0, 0), {}, {}),
+    ("1", "0", "P3-invalid", False, (13, 0, 0), {}, {}),
+    ("1", "", "N/A", False, (0, 0, 13), {}, {"cpu_other_unavailable": 13}),
+    ("1", "35", "N/A", False, (0, 13, 0), {"other_cpu>=10%": 13}, {}),
+    ("1", "0", "P2", False, (13, 0, 0), {}, {}),
+    ("1", "0", "P3", False, (0, 13, 0), {"gpu_P3": 13}, {}),
+    ("1", "0", "P12", False, (0, 13, 0), {"gpu_P12": 13}, {}),
+    ("0", "0", "N/A", False, (13, 0, 0), {}, {}),
+    ("0", "0", "N/A", True, (0, 13, 0), {"not_foreground": 13}, {}),
 ])
-def test_cli_attributes_foreground_readings(tmp_path, capsys, fg, cpu, pstate, strict, counts, contention, unavailable):
-    _write(tmp_path, [(10 + i / 20, 50) for i in range(1, 14)] + [(10.72, 20)], [])
+def test_cli_attributes_sysload_signals(tmp_path, capsys, fg, cpu, pstate, strict, counts, contention, unavailable):
+    _write(tmp_path, [(10 + i / 20, 50) for i in range(1, 14)] + [(10.72, 40)], [])
     header = "t_game_s,cpu_other_pct,gpu_pstate"
     row = f"11,{cpu},{pstate}"
     if fg is not None:

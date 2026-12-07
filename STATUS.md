@@ -4115,3 +4115,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raporty, HANDOVER i historia kodu potwierdzają otwarte B-645. Sonda przed zmianą odtworzyła 0 czystych, 13 zakłóconych i 1/1 zakłóconych sekund dla CPU 0% i GPU N/A.
 - Następny krok: rozpoznawać wyłącznie P3+ w atrybucji GPU, następnie `pwsh -NoProfile -File artifacts/codex-b645-s25/proba.ps1 po`.
+- Krok 2. Atrybucja GPU uznaje zapis P3+. Dla CPU 0% i N/A wynik to 13 czystych, 0 zakłóconych i 0/1 zakłóconych sekund. Regresje CLI obejmują brak CPU, CPU 35%, próg 40 ms, fokus i stany GPU. Zestaw pcperf zielony.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf z tools/perf i test-audio.ps1.
