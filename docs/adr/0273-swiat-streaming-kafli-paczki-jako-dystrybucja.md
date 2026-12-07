@@ -93,6 +93,7 @@ spinane przez punkty wejścia).
    Wymaga co najmniej dwóch skończonych, nieujemnych, ściśle rosnących wartości `t_s`. Przekroczenie limitu odrzuca odbiór
    i wskazuje oba czasy na krańcach przerwy. W JSON `memory_coverage` oraz w raporcie tekstowym podawany jest maksymalny
    zmierzony odstęp. Szczyt working set pozostaje dostępny do diagnostyki. Bez limitu pokrycie ma stan `UNVERIFIED`.
+   B-610 porównuje odstępy na podstawie dziesiętnych zapisów `t_s` i limitu. Odstęp równy limitowi spełnia warunek.
    Kontrola odstępów dotyczy wnętrza dostarczonego śladu. Przy odbiorze trzeba powiązać `mem.csv` z przejazdem i sprawdzić
    jego początek oraz koniec względem czasu pracy procesu. Dla syntetycznej sondy odbioru B-546 użyto 2 s (`WORKING_VALUE`).
    W pełnej bramce lider może wskazać sceny ładowane na trasie, powtarzając `--expect-ready-scene World_<id>_High_Tile`

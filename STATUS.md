@@ -3924,3 +3924,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_route_jolt.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. PASS offline, 144 testy zaliczone (64,79 s). Obejrzano planszę pięciu prób CLI i archiwum High clear/overcast przed deltą 2 i po niej. Skopiowano i zweryfikowano SHA-256 51 plików w centralnych artefaktach. Świeży odbiór #12 pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 9c6657de1..codex-b608-s25`, a następnie `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b608-s25/WYNIKI.md'` i kontrola przejazdu oraz obu pogód według raportu.
+
+## codex-b610-s25
+
+- Krok 1. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-610. Sonda przed zmianą odtworzyła kod 1 dla 1,14 → 2,14 s przy limicie 1,00 s i kod 0 dla odstępu 1,00 s przy dokładnym limicie poniżej 1 s. Oba formaty raportu są zgodne.
+- Następny krok po wdrożeniu porównania dziesiętnego: `pwsh -NoProfile -File artifacts/codex-b610-s25/proba.ps1 po`.
+- Krok 2. Bramka porównuje dokładne odstępy dziesiętne zapisane w CSV z dziesiętnym limitem CLI. Sonda po zmianie daje kod 0 na przesuniętej granicy i kod 1 powyżej granicy w tekście oraz JSON. Dopisano regresje i kontrakt do ADR 0273.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Raport streamingu i cztery testy budżetowe GIS: 212 zaliczonych (71,75 s). Log: artifacts/codex-b610-s25/pytest.log.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b610-s25/plansza.py`, potem obejrzenie PNG i publikacja WYNIKI.md.
+- Krok 4. Obejrzano planszę porównawczą i archiwum High clear/overcast przed deltą 2 i po niej. Zweryfikowano SHA-256 110 plików skopiowanych do centralnych artefaktów. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: git diff e40361004..codex-b610-s25, potem pełna bramka przejazdu Win64 według WYNIKI.md w centralnych artefaktach.
