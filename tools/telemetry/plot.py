@@ -12,13 +12,16 @@ One PNG per CSV, written next to the CSV unless --out is given. Small multiples:
 panel, one y-axis per panel (no dual axes); tractor wheels use a fixed categorical order FL, FR, RL, RR;
 trailer wheels (when present) get their own row of panels in axle order.
 Duplicate header fields and rows with a different number of fields than the header are rejected (exit 2).
+Numeric plot fields present in the CSV must contain finite values in every sample (exit 2).
 Batches with colliding PNG paths are rejected before writing any plots (exit 2).
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import math
 import sys
+from collections.abc import Collection
 from pathlib import Path
 
 import matplotlib
@@ -32,15 +35,32 @@ WHEEL_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#8b5cf6", "#d6336c"
 INK = "#3a3a38"
 MUTED = "#8a8980"
 GRID = "#e4e3dd"
-WHEEL_KEYS = ("fz", "fx", "fy", "slip", "alpha_deg", "comp", "omega", "brake_t", "p_bar")
+WHEEL_KEYS = ("fz", "fx", "fy", "slip", "alpha_deg", "comp", "p_bar")
 
 
 RUNNER_ONLY_COLUMNS = ("air_park_bar", "air_yellow_bar", "clutch_temp_c", "retarder_power_kw", "trailer_a_lat",
                        "trailer_roll_deg", "trailer_yaw_rate_dps")
+PLOT_COLUMNS = frozenset({
+    "t", "speed_kmh", "throttle_in", "throttle_eff", "brake_in", "brake_demand", "clutch_cmd", "retarder_lever",
+    "rpm", "gear", "engine_torque", "clutch_torque", "engine_brake_torque", "retarder_torque", "a_long", "a_lat",
+    "yaw_rate_dps", "pitch_deg", "roll_deg", "cab_pitch_deg", "cab_roll_deg", "x", "z", "trailer_x", "trailer_z",
+    "air_front_bar", "air_rear_bar", "air_trailer_res_bar", "articulation_deg", "kingpin_fz", "kingpin_fx",
+    *RUNNER_ONLY_COLUMNS,
+})
 
 
 class TelemetryFormatError(ValueError):
     """The CSV cannot be plotted without losing sample alignment."""
+
+
+def finite_sample(path: Path, line_number: int, name: str, raw: str) -> float:
+    try:
+        value = float(raw)
+    except ValueError:
+        value = math.nan
+    if not math.isfinite(value):
+        raise TelemetryFormatError(f"{path}: line {line_number}: field {name!r} must be a finite number (got {raw!r})")
+    return value
 
 
 def load(path: Path) -> tuple[dict[str, np.ndarray], dict[str, str]]:
@@ -59,6 +79,7 @@ def load(path: Path) -> tuple[dict[str, np.ndarray], dict[str, str]]:
                     f"{path}: line 1: duplicate CSV header field {name!r} (columns {columns})"
                 )
         body = []
+        line_numbers = []
         width = len(header)
         line_number = reader.line_num + 1
         for row in reader:
@@ -69,14 +90,24 @@ def load(path: Path) -> tuple[dict[str, np.ndarray], dict[str, str]]:
                     f"{path}: line {line_number}: {field} (expected {width} fields, got {len(row)})"
                 )
             body.append(row)
+            line_numbers.append(line_number)
             line_number = reader.line_num + 1
 
+    numeric_fields = PLOT_COLUMNS | {
+        f"{wheel}_{key}" for wheel in wheel_names(positions_by_name) for key in WHEEL_KEYS
+    }
     cols: dict[str, np.ndarray] = {}
     meta: dict[str, str] = {}
     for j, name in enumerate(header):
         vals = [r[j] for r in body]
         if name in ("config_id", "commit"):
             meta[name] = vals[0] if vals else ""
+            continue
+        if name in numeric_fields:
+            cols[name] = np.array([
+                finite_sample(path, line_number, name, raw)
+                for line_number, raw in zip(line_numbers, vals)
+            ])
             continue
         try:
             cols[name] = np.array([float(v) for v in vals])
@@ -90,7 +121,7 @@ def load(path: Path) -> tuple[dict[str, np.ndarray], dict[str, str]]:
     return cols, meta
 
 
-def wheel_names(cols: dict[str, np.ndarray]) -> list[str]:
+def wheel_names(cols: Collection[str]) -> list[str]:
     return [c[: -len("_fz")] for c in cols if c.endswith("_fz") and f"{c[:-3]}_slip" in cols]
 
 
