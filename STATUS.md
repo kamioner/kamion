@@ -4357,3 +4357,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r144-s25 · 1
 - Przeczytano reguły i raport rundy 143, potwierdzono bazę 03c257ceb. Zinwentaryzowano 1099 raportów w katalogu wspólnym.
 - Następny krok: `rg --files scripts tools/refs tools/pcperf tools/perf tools/audio` i deduplikacja kandydatów.
+
+## codex-backlog-r144-s25 · 2
+- Odtworzono trzy kandydatury na CSV Boot, mobilnym logu DIAG i adnotacjach fotometrii SBS. Zapisano wyniki sond i pochodzenie archiwalnych PNG.
+- Następny krok: `Get-Content artifacts/codex-backlog-r144-s25/pytest-*.log`, oględziny PNG i raport.
