@@ -4361,3 +4361,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r144-s25 · 2
 - Odtworzono trzy kandydatury na CSV Boot, mobilnym logu DIAG i adnotacjach fotometrii SBS. Zapisano wyniki sond i pochodzenie archiwalnych PNG.
 - Następny krok: `Get-Content artifacts/codex-backlog-r144-s25/pytest-*.log`, oględziny PNG i raport.
+
+## codex-backlog-r144-s25 · 3
+- Gotowe B-692–B-694 w WYNIKI.md. Budżety 77/77, regresje 382/382. Obejrzano planszę SBS i cztery archiwalne ujęcia High clear/overcast przed i po delcie 2. Skopiowano i sprawdzono 50 plików dowodowych. Unity 0, kafle 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r144-s25/WYNIKI.md` i zlecić B-692–B-694 osobno.
