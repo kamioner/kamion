@@ -4372,3 +4372,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Po porównaniu historii narzędzi i poprzednich raportów wybrano trzy hipotezy do reprodukcji. Łącznie 158 testów, w tym cztery wymagane pliki GIS i regresje badanych narzędzi, zaliczone przez wgpy.cmd.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r145-s25/proba.py artifacts/codex-backlog-r145-s25/dowody C:/Users/matma/Documents/Claude/kamion/artifacts`.
+
+- Krok 3. Odtworzono trzy luki. Szyba: kod 0 i p99 0,27 → 19,88. Zacieki: 264 px przy alfa 255 i 0. Telemetria: zmiana kolorów 10/10 kół po odwróceniu tych samych 212 kolumn. Obejrzano PNG High clear/overcast i trzy plansze prób. Reproduktor po pierwszej próbie podłącza renderer Agg do zapisu wycinków wykresów.
+- Następny krok: `Get-Content artifacts/codex-backlog-r145-s25/WYNIKI.md`, następnie sprawdzić sumy SHA-256 kopii centralnej.
