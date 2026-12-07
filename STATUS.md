@@ -4530,3 +4530,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b716-s25 · próby przed i po
 - Zaliczone 131 testów runoff i GIS. 24 porównania CLI potwierdziły wynik dla clear/overcast, auto/jawnie i niezależnej pary. Obejrzano obie plansze PNG. Kontrolne metryki zachowano, kopie dają kod 1.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy z tools/perf.
+
+### codex-b716-s25 · przekazanie
+- 131 testów Runoff/GIS, 400 audio (1 ostrzeżenie SciPy), 259 perf. Dowody i WYNIKI.md w artifacts/codex-b716-s25 w worktree oraz w centralnym katalogu. Świeże kadry #12 pozostają do odbioru. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff d16ec1971..codex-b716-s25`, potem próba High clear/overcast na istniejącym imporcie według WYNIKI.md.
