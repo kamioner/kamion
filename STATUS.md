@@ -4547,3 +4547,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - B-720: kopia pary pod innym ID daje 1 unikat, 2 pomiary i kod 0 w clear oraz overcast. B-721: wadliwy znacznik formatu WAV daje wyjątek, 0 nowych wierszy i pozostawia poprzedni CSV bez zmian.
 - Obejrzano plansze dowodowe i archiwalną planszę High. Wspólna kolekcja pytest ujawniła kolizję nazw conftest; uruchomiono GIS i kontrast w osobnym procesie.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests/test_clip_audit.py')`.
+
+### codex-backlog-r157-s25 · przekazanie
+- WYNIKI.md zawiera dwie pozycje TOP-20 oraz propozycje wpisów do BACKLOG-S21 i ODBIOR-12. W osobnych procesach przeszło 133 testy GIS i kontrastu oraz 37 testów audytu audio. Obejrzano PNG i zweryfikowano kopię centralną.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r157-s25/WYNIKI.md'`; zlecić B-720 i B-721 jako odrębne zadania. Kafle do odświeżenia: 0.
