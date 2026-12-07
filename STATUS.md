@@ -4207,3 +4207,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły projektu, anti-slop, HANDOVER i raport rundy 131. Zakres to propozycje offline w osobnych plikach, z wyłączeniem ścieżki budowy #12.
 - Następny krok: `git ls-files scripts tools | rg '\.py$|\.ps1$'` oraz kwerenda wcześniejszych raportów dla znalezionych kandydatów.
+- Krok 2. Przejrzano ADR 0273 i 0049, kod, rejestry i historię. Wytypowano ucięcie początku śladu klatek oraz konflikt pełnych aliasów kamery w pomiarze farby. Inwentarz i trafienia zapisano w artefaktach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r132-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts artifacts/codex-backlog-r132-s25/dowody`.
