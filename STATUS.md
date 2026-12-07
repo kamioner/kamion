@@ -4323,3 +4323,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/road-sky-metrics.py tests/gis/test_static_audit_cli.py` po wprowadzeniu walidacji.
 - Krok 3. Skrypt odrzuca brakujący i nieznany tryb przed opcjami oraz katalogami. Dodano trzy regresje CLI.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b683-s25/proba.ps1 -Etap po`, następnie testy GIS, audio i perf.
+- Krok 4. Próby offline spełniły kryteria. Testy: audyty 69, budżety GIS 77, perf 200, audio 390 (jedno ostrzeżenie istniejącego testu Welcha).
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b683-s25/plansze.ps1` po przygotowaniu skryptu, potem obejrzeć PNG i zapisać WYNIKI.md.
