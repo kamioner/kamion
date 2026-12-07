@@ -4279,3 +4279,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r138-s25
 - Krok 1. Przeczytano zasady, raport rundy 137 i powiązany ADR 0291. Zapisano lokalny inwentarz centralnych raportów i potwierdzono czystą gałąź startową `ad3e9c44a`.
 - Następny krok: `git ls-files scripts tools` i deduplikacja kandydatów przez `rg -n -g WYNIKI.md <wzorzec> C:/Users/matma/Documents/Claude/kamion/artifacts`.
+- Krok 2. Przejrzano kandydatów w historii i wcześniejszych raportach. Do reprodukcji wybrano przerwę wewnątrz okna audio ADR 0232 oraz puste lub tekstowe pole prędkości w analizie szarpnięć ADR 0004.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r138-s25/proba.py artifacts/codex-backlog-r138-s25`.
