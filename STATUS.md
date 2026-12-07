@@ -4419,3 +4419,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b698-s25 — B-698, raport końcowy
 - Zaliczone offline. `artifacts/codex-b698-s25/WYNIKI.md` zawiera plansze High, logi, propozycje wpisów i instrukcję odbioru #12. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git show 31c40169c` i odbiór świeżej pary według WYNIKI.md.
+
+### codex-backlog-r148-s25 — przegląd zakresu
+- Baza `687faf3e4`. Przeczytano reguły, rundę 147 i ADR 0080/0333. Inwentarz ma 1115 raportów, w tym 138/138 rund 10–147.
+- Następny krok: `rg -n 'def measure|DictReader|validate_csv_columns' scripts/road-sky-metrics.py tools/pcperf/pacing_attribution.py` i próby CLI na kopiach wejść.
