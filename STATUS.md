@@ -4349,3 +4349,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: git diff -- tools/perf docs/adr/0177-perf-p99-pso-refresh.md po wdrożeniu wspólnego odczytu statusu i regresji.
 - Krok 3. Wspólny dekoder waliduje całą liczbę w formacie Int32 rejestratora. Bramka raportuje wadliwe odczyty i pierwszy rzeczywisty SEVERE. Statystyki i wykres korzystają z tego samego dekodera. Dodano regresje CLI i opis kontraktu.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b688-s25/proba.py po, następnie testy perf, budżety GIS i audio.
+- Krok 4. Próba po zmianie potwierdziła 6/6 odrzuceń bez tracebacku, cztery poprawne kontrole z kodem 0 i SEVERE w 70 s w próbie mieszanej. Zaliczone testy: perf 233, GIS 77, audio 395 z jednym ostrzeżeniem Welcha.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b688-s25/plansza.py, obejrzeć PNG i zapisać raport.
