@@ -4447,3 +4447,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r150-s25
 - Krok 1. Sprawdzono czystą gałąź na d8fbb85ee, przeczytano reguły i raport rundy 149. Zakres badania obejmuje narzędzia offline poza wstrzymaną ścieżką #12.
 - Następny krok: rg --files scripts tools tests | rg 'audit|qa|report|metrics'
+- Krok 2. Zindeksowano dostępne raporty i porównano kod z ADR 0060 i 0241 oraz wcześniejszymi odbiorami. Wytypowano maskę żywopłotu z alfa i wadliwą rozgrzewkę mobilnego A/B.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r150-s25/proba.py artifacts/codex-backlog-r150-s25/dowody 'C:/Users/matma/Documents/Claude/kamion/artifacts'
