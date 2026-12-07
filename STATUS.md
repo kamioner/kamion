@@ -4095,3 +4095,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano walidację t_s przed wyznaczeniem okna, diagnostykę CSV i testy obu trybów CLI. ADR 0177 opisuje zachowanie partii.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b640-s25/proba.ps1 po`, następnie pełne perf, cztery bramki GIS i audio przez test-audio.ps1.
+
+- Krok 4. Sonda potwierdziła 10 odrzuceń i 2 kontynuacje partii w obu trybach. Cztery pary plików stdout poprawnych śladów są identyczne. Obejrzano PNG przed/po i archiwum High. Zweryfikowano skróty czterech źródłowych kadrów i ich metadanych. Perf 179/179, GIS 77/77.
+- Następny krok: `Get-Content artifacts/codex-b640-s25/pytest-audio.log -Tail 10` po zakończeniu test-audio.ps1, potem publikacja i sprawdzenie kopii dowodów.
