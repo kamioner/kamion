@@ -153,6 +153,9 @@ per-frame paint median; p99 = max channel, worst frame.
 
 For acceptance, run the estimator with `--expect-cameras ID,ID --require-ratios` on the weather directories. It
 returns exit code 1 if any required camera lacks either ratio and still writes the available measurements.
+When aliases of a required camera each yield both ratios, the decoded RGB pixels of their frames and masks must match.
+Matching pairs count once. Conflicting pairs are named in the diagnostic, exclude that camera from the weather
+summary and cause exit code 1 (B-665).
 
 | tier / light | ratio before | ratio after | paint median before -> after | paint p99 max ch. before -> after | asphalt before -> after |
 |---|---|---|---|---|---|
