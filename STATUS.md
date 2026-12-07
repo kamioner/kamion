@@ -4005,3 +4005,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_adr_index.py`
 - Krok 2. Dodano odczyt datowanej deklaracji bezpośrednio pod tytułem, regresje parsera i wygenerowano indeks. Oba ADR-y mają status i datę `2026-12-02`, audyt pokazuje 15 ADR bez statusu. Próba przed zmianą odczytywała datę otwarcia w ISO zamiast daty deklaracji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/docs/adr_index.py --check`
+- Krok 3. `--check` zwraca 0. Testy indeksu i cztery wymagane pliki GIS: 85 passed. Obejrzano 2 PNG z porównaniem indeksu i zapisano `artifacts/codex-b626-s25/WYNIKI.md`. Unity, przebudowa i import: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po integracji po publikacji #12: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/docs/adr_index.py` i to samo z `--check`.
