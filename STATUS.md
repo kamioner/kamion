@@ -4256,3 +4256,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 135, HANDOVER, raporty centralne, historia parsera i ADR 0333 potwierdzają otwarte B-670. Parser pomija wiersz sondy, gdy `_f(t_game_s)` zwraca `None`.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b670-s25/proba.ps1 -Etap przed` po przygotowaniu sondy obu formatów CSV.
+- Krok 2. Sonda przed zmianą odtworzyła 28 wywołań CLI. Wszystkie 20 mutacji miało kod 0. Z następną próbką wynik to 0/13/0, bez niej 0/0/13. Kontrole obu formatów dały po 14 klatek i 13/0/0.
+- Następny krok: `git diff -- tools/pcperf/pacing_attribution.py tools/pcperf/tests/test_pacing_attribution.py docs/adr/0333-pomiar-plynnosci-sonda-obciazenia-systemu.md` po dodaniu diagnostyki.
