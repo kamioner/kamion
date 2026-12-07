@@ -42,6 +42,10 @@ Bramka 3, A16 (SM-A165F, Mali-G57 MC2, Vulkan), Low 30 FPS, odcinki G3-A i G3-B:
    W oknie od 25 s względem pierwszego zapisu te same zasady odrzucania przebiegu
    obowiązują dla `frame_ms` oraz `cpu_main_ms` (B-685). Oba pola muszą zawierać
    skończony, nieujemny czas. Zero jest poprawnym odczytem.
+   Bramka `perfgate check` waliduje całą wartość `[DIAG] thermal` przed użyciem
+   progu SEVERE (B-688). Wadliwy odczyt odrzuca przebieg z kodem 1 i dowodem
+   zawierającym czas oraz wartość pola. Skan zachowuje dowód pierwszego poprawnego
+   statusu SEVERE lub wyższego. Brak pola oraz znaczniki `-` i `-1` są dozwolone.
 
 ## Wyniki przed/po (A16, Low 30 FPS, okno od 25 s; dowody `artifacts/perf-p99-0177/{s17-probe,trace,ab}`)
 Nowe kolekcje (build Development `7208ebff1a`, świat s17): g3a 85 wariantów / 159 stanów (stare 78/140), g3b 78/154 (stare 67/134)
