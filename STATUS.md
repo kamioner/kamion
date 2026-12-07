@@ -4029,3 +4029,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 117, HANDOVER i historia audytu potwierdzają otwarte B-632. `f0_track` pomija początek ramki równy `len(x) - n`. Przeczytano ADR 0195, 0241 i 0328.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b632-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą zmierzyła 0/0/1/1/2 ramek dla 1763/1764/1765/2205/2206 próbek. CLI dla 1764 podał null/null i −25,95 LUFS. Zapisano JSON i PNG.
+- Następny krok: `git diff -- tools/audio/gps/voice_qa.py tools/audio/tests/test_voice_qa.py` po włączeniu końcowego indeksu i dodaniu regresji.
