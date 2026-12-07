@@ -190,3 +190,12 @@ obejmuje `verdict`, `system.graphicsApi` i `display.targetFrameRate`, w tym kluc
 `system` i `display`. Powielenie daje wiersz błędu ze ścieżką i polem oraz wyklucza
 pomiar z pokrycia. Brak wymaganej próby daje kod 2. Jeśli pozostałe próby spełniają
 plan i warunki zgodności, podsumowanie zwraca kod 0 z ostrzeżeniem.
+
+Od B-714 plan `--expect` porównuje `system.cpu` i `system.gpu` w całym zbiorze ważnych
+przebiegów, także w powtórzeniach, kopiach i dodatkowych trybach FPS. Nazwy są porównywane
+po usunięciu skrajnych białych znaków. Różne wartości dają kod 2 i listę wartości z przebiegami.
+Powtórzony klucz lub wartość innego typu niż tekst daje kod 2 z nazwą pliku i pola. Tabela
+p99 i liczniki pokrycia pozostają widoczne. Brak pola lub pusta nazwa dają `UNVERIFIED`
+i pozwalają potwierdzić pokrycie z kodem 0, gdy pozostałe warunki są spełnione.
+Tryb bez planu pozostaje dostępny do odczytu archiwów. Odbiór wymaga potwierdzenia, że pomiary
+wykonano na tym samym komputerze.

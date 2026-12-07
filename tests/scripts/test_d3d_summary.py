@@ -12,6 +12,7 @@ OTHER_CONTENT_HASH = "dd0c952ff66d"
 EXE_SHA = "a1" * 32
 OTHER_EXE_SHA = "b2" * 32
 SCENE = {"arguments": ["-scene", "knyszyn"]}
+HARDWARE = {"cpu": "Test CPU", "gpu": "Test GPU"}
 
 
 def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label=None,
@@ -19,7 +20,7 @@ def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label
     directory = root / run
     directory.mkdir()
     report = {
-        "system": {} if api is None else {"graphicsApi": api},
+        "system": {} if api is None else {"graphicsApi": api, **HARDWARE},
         "metrics": {"frames_window": frames, "frame_ms": {"p99": p99}},
         "verdict": verdict,
     }
@@ -37,6 +38,76 @@ def run_summary(root, monkeypatch, capsys, *args):
     with pytest.raises(SystemExit) as result:
         runpy.run_path(str(SCRIPT), run_name="__main__")
     return result.value.code, capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("field", "changed_run"), [
+    ("gpu", "d3d11-r1"),
+    ("cpu", "d3d12-r1"),
+    ("gpu", "d3d12-r2"),
+])
+def test_plan_checks_hardware_on_both_apis_and_every_repetition(
+    tmp_path, monkeypatch, capsys, field, changed_run,
+):
+    repetitions = 2 if changed_run.endswith("r2") else 1
+    for api in ("d3d11", "d3d12"):
+        for rep in range(1, repetitions + 1):
+            run = f"{api}-r{rep}"
+            p99 = 16.67 if api == "d3d11" else 26.08
+            write_report(tmp_path, run, f"Direct3D{api[-2:]}", p99, frames=100 + rep, build_label="abc")
+            write_meta(tmp_path, run, {**SCENE, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+
+    plan = ("--expect", f"60={repetitions}")
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *plan)
+    assert code == 0
+    assert "Zestaw A/B kompletny." in output
+
+    path = tmp_path / changed_run / "pc-report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    report["system"][field] = "Different hardware"
+    path.write_text(json.dumps(report), encoding="utf-8")
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *plan)
+    assert code == 2
+    assert f"system.{field}: NIEZGODNE." in output
+    assert f'"Different hardware": {changed_run}' in output
+    matching_run = "d3d12-r1" if changed_run == "d3d11-r1" else "d3d11-r1"
+    assert f'"{HARDWARE[field]}": {matching_run}' in output
+    assert "| 16.67 |" in output and "| 26.08 |" in output
+    assert f"Direct3D11={repetitions}/{repetitions}, Direct3D12={repetitions}/{repetitions}" in output
+    assert run_summary(tmp_path, monkeypatch, capsys)[0] == 0
+
+
+@pytest.mark.parametrize(("system_fields", "field", "diagnostic", "expected"), [
+    ('"cpu":"Test CPU"', "gpu", "UNVERIFIED", 0),
+    ('"gpu":"Test GPU","cpu":"  "', "cpu", "UNVERIFIED", 0),
+    ('"gpu":null,"cpu":"Test CPU"', "gpu", "musi być tekstem", 2),
+    ('"gpu":"Test GPU","cpu":7', "cpu", "musi być tekstem", 2),
+    (r'"gpu":"Test GPU","g\u0070u":"Test GPU","cpu":"Test CPU"', "gpu", "powielone pole", 2),
+    ('"gpu":"Test GPU","cpu":"Test CPU","cpu":"Test CPU"', "cpu", "powielone pole", 2),
+])
+def test_plan_hardware_validates_fields_and_accepts_historical_absence(
+    tmp_path, monkeypatch, capsys, system_fields, field, diagnostic, expected,
+):
+    for api in ("d3d11", "d3d12"):
+        write_report(tmp_path, api, f"Direct3D{api[-2:]}", 17.50, build_label="abc")
+        write_meta(tmp_path, api, {**SCENE, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+    path = tmp_path / "d3d12" / "pc-report.json"
+    payload = path.read_text(encoding="utf-8")
+    system = json.dumps({"graphicsApi": "Direct3D12", **HARDWARE})
+    payload = payload.replace(system, '{"graphicsApi":"Direct3D12",' + system_fields + "}", 1)
+    path.write_text(payload, encoding="utf-8")
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == expected
+    assert "Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    if expected:
+        assert any(str(path) in line and f"system.{field}" in line and diagnostic in line
+                   for line in output.splitlines())
+    else:
+        assert f"system.{field}: UNVERIFIED. Brak wartości: d3d12." in output
+        assert "Pokrycie obu API kompletne." in output
+        assert "Zestaw A/B kompletny." not in output
 
 
 @pytest.mark.parametrize(("scenario", "expected_counts", "expected_code"), [
