@@ -149,6 +149,31 @@ def runoff_pair(tmp_path):
     return on, off, camera
 
 
+@pytest.mark.parametrize(
+    ("on_contents", "off_contents"),
+    [("empty", "empty"), ("text", "text"), ("missing", "missing"), ("empty", "missing")],
+    ids=["empty", "text-only", "both-missing", "one-missing"],
+)
+def test_runoff_cli_rejects_empty_camera_discovery(tmp_path, on_contents, off_contents):
+    on, off = tmp_path / "on", tmp_path / "off"
+    for path, contents in ((on, on_contents), (off, off_contents)):
+        if contents != "missing":
+            path.mkdir()
+        if contents == "text":
+            (path / "capture.txt").write_text("no images", encoding="utf-8")
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off)],
+        capture_output=True, text=True,
+    )
+
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert "no camera PNGs found" in result.stderr
+    assert str(on) in result.stderr
+    assert str(off) in result.stderr
+
+
 @pytest.mark.parametrize("explicit", [True, False], ids=["explicit", "auto"])
 def test_runoff_cli_reports_missing_sides_and_keeps_valid_metrics(runoff_pair, explicit):
     on, off, camera = runoff_pair

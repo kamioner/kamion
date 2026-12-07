@@ -9,6 +9,7 @@ diff = luminance(off) - luminance(on) (> 0 where the streak layer darkens the wa
                 including the middle pixel of odd-length runs
 Usage: uv run --project tools/worldgen python scripts/runoff_ab.py <dir_on> <dir_off> [cam ...]
 Without camera IDs, PNGs on either side determine which cameras to check.
+If neither directory contains camera PNGs, the command reports both paths and exits with status 1.
 Missing or unreadable PNGs and pairs with different dimensions are reported on stderr.
 Valid pairs still produce metrics, and the command exits with status 1 if any pair
 was rejected.
@@ -62,6 +63,10 @@ def main():
     d_on, d_off = Path(sys.argv[1]), Path(sys.argv[2])
     cams = sys.argv[3:] or sorted({p.stem for directory in (d_on, d_off)
                                   for p in directory.glob("*.png") if p.is_file()})
+    if not cams:
+        print(f"no camera PNGs found in on directory '{d_on}' or off directory '{d_off}'",
+              file=sys.stderr)
+        return 1
     status = 0
     for cam in cams:
         a, b = d_on / f"{cam}.png", d_off / f"{cam}.png"

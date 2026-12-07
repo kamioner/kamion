@@ -4196,3 +4196,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 130 i ADR 0196. Kod, HANDOVER i centralne raporty potwierdzają otwarte B-660. Bazowe CLI zwraca 0 przy samych TXT i przy braku obu ścieżek. Syntetyczna para kontrolna daje 264 px, p99 25,0 i kod 0.
 - Następny krok: `git diff -- scripts/runoff_ab.py tests/scripts/test_runoff_ab.py` po dodaniu warunku i regresji dla pustej automatycznej listy kamer.
+- Krok 2. Cztery nowe regresje zwróciły 0 na bazie. Dodano kod 1 i diagnostykę obu ścieżek przy pustym wykrywaniu oraz opis w pomocy modułu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py` i osobno cztery pliki budżetowe GIS.
