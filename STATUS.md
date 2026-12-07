@@ -3935,3 +3935,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b610-s25/plansza.py`, potem obejrzenie PNG i publikacja WYNIKI.md.
 - Krok 4. Obejrzano planszę porównawczą i archiwum High clear/overcast przed deltą 2 i po niej. Zweryfikowano SHA-256 110 plików skopiowanych do centralnych artefaktów. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: git diff e40361004..codex-b610-s25, potem pełna bramka przejazdu Win64 według WYNIKI.md w centralnych artefaktach.
+
+## codex-b612-s25
+
+- Krok 1. Kod, HANDOVER i raporty potwierdzają otwarte B-612. Sonda przed zmianą odtworzyła kod 0 i 1/2 zgodnych klipów dla braku i podmiany WAV. Z opcją demo brak daje kod 1 z tracebackiem już po zapisaniu banku.
+- Następny krok po wdrożeniu kontroli pod blokadą: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b612-s25/proba.py','artifacts/codex-b612-s25/po')`.
