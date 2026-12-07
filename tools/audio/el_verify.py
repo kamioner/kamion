@@ -7,7 +7,7 @@ Reads game/Assets/_Project/Audio/ElevenLabs/el_manifest.json and its WAVs from t
 in this checkout.
 Per loop: dominant 20-120 Hz line vs rpm_exact/20 (error %), seam jump ratio (|x[0]-x[-1]| / p99.9 |dx|),
 HF spike at the wrap of the loop played twice (dB over median), LUFS and peak. The timbre report identifies
-incomplete engine rows in both modes. Exit 1 when the engine grid is incomplete or a loop fails
+incomplete engine rows and unmeasurable spectra in both modes. Exit 1 when a timbre row or a loop fails
 (pitch error > 4 %, seam ratio >= 1, wrap spike >= 6 dB, peak > -1 dBFS).
 The timbre check requires mono engine clips (ADR 0137). Multichannel input exits 1 with the clip path.
 """
@@ -54,18 +54,31 @@ class TimbreChannelError(ValueError):
     """A timbre comparison received samples outside the mono bank format."""
 
 
+class TimbreSpectrumError(ValueError):
+    """A mono clip has no measurable spectrum for timbre comparison."""
+
+
 def band_levels(x: np.ndarray, fs: int, *, clip: Path | None = None) -> np.ndarray:
     """1/3-octave band levels 50 Hz-12.5 kHz (dB) after removing the broadband level (mean over bands)."""
+    source = f"{clip}: " if clip is not None else ""
     if x.ndim != 1:
-        source = f"{clip}: " if clip is not None else ""
         raise TimbreChannelError(f"{source}timbre analysis requires mono (sample shape: {x.shape})")
-    f, p = signal.welch(x, fs, nperseg=1 << 14)
+    if not np.isfinite(x).all():
+        raise TimbreSpectrumError(f"{source}timbre analysis requires finite samples")
+    # Welch detrending can leave a rounding residual for a constant signal.
+    if x.size == 0 or np.all(x == x[0]):
+        raise TimbreSpectrumError(f"{source}timbre analysis requires a varying signal")
     centers = 1000 * 2 ** (np.arange(-13, 12) / 3)
-    lv = []
-    for c in centers:
-        k = (f >= c * 2 ** (-1 / 6)) & (f < c * 2 ** (1 / 6))
-        lv.append(10 * np.log10(p[k].sum() + 1e-20))
-    lv = np.array(lv)
+    energy = []
+    with np.errstate(over="ignore", invalid="ignore"):
+        f, p = signal.welch(x, fs, nperseg=1 << 14)
+        for c in centers:
+            k = (f >= c * 2 ** (-1 / 6)) & (f < c * 2 ** (1 / 6))
+            energy.append(p[k].sum())
+    energy = np.asarray(energy)
+    if not np.isfinite(energy).all() or not (energy > 0).any():
+        raise TimbreSpectrumError(f"{source}timbre analysis requires finite, positive energy in the measured bands")
+    lv = 10 * np.log10(energy + 1e-20)
     return lv - lv.mean()
 
 
@@ -97,10 +110,16 @@ def timbre_steps(man: dict, root: Path) -> dict:
                 for cell in cells:
                     clip = root / cell["file"]
                     samples, fs = sf.read(clip)
-                    bl.append(band_levels(samples, fs, clip=clip))
-                steps = [float(np.mean(np.abs(right - left))) for left, right in zip(bl, bl[1:])]
-                row["steps_db"] = [round(v, 2) for v in steps]
-                row["mean_db"] = round(float(np.mean(steps)), 2)
+                    try:
+                        bl.append(band_levels(samples, fs, clip=clip))
+                    except TimbreSpectrumError as error:
+                        row["status"] = "error"
+                        row["error"] = f"{persp}_{layer}/{cell['rpm']} rpm: {error}"
+                        break
+                else:
+                    steps = [float(np.mean(np.abs(right - left))) for left, right in zip(bl, bl[1:])]
+                    row["steps_db"] = [round(v, 2) for v in steps]
+                    row["mean_db"] = round(float(np.mean(steps)), 2)
             out[f"{persp}_{layer}"] = row
     return out
 
@@ -120,7 +139,10 @@ def main() -> int:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
     print("timbre steps between adjacent cells:", json.dumps(ts, allow_nan=False))
-    if any(row["status"] == "incomplete" for row in ts.values()):
+    for row in ts.values():
+        if row["status"] == "error":
+            print(f"FAIL: {row['error']}", file=sys.stderr)
+    if any(row["status"] != "complete" for row in ts.values()):
         return 1
     if a.timbre_only:
         return 0
