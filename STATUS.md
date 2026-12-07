@@ -4115,3 +4115,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Wszystkie 9 par wejść ma zgodne SHA-256. Po zmianie 5 wadliwych śladów kończy się kodem 1 i bez raportu. W 4 poprawnych przypadkach raporty są identyczne. Świeży ślad .NET odpowiada archiwum. Audio 363/363, GIS 77/77, perf 179/179. Obejrzano wykresy przed i po oraz archiwum DrivingLab High clear i overcast.
 - Następny krok: `Get-Content artifacts/codex-b643-s25/WYNIKI.md`, następnie publikacja raportu i weryfikacja skrótów centralnych kopii.
+
+- Krok 5. WYNIKI.md z pomiarami, obrazami i propozycjami statusów opublikowano w centralnym artifacts/codex-b643-s25. Zweryfikowano SHA-256 wszystkich 124 kopii. Świeże kadry i pomiar playera #12 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 0abb6ac4b..codex-b643-s25`, integracja oraz pomiar w playerze i High clear/overcast według WYNIKI.md.
