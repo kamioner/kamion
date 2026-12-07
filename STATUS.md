@@ -4484,3 +4484,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r153-s25 — przegląd i deduplikacja
 - Sprawdzono instrukcje, BACKLOG-S21, ODBIOR-12, HANDOVER i historię dwóch narzędzi. Zindeksowano 1130 raportów, w tym 143/143 rund 10–152.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r153-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts artifacts/codex-backlog-r153-s25/dowody`.
+
+### codex-backlog-r153-s25 — reprodukcja dwóch luk
+- Sześć przebiegów audytu asfaltu potwierdziło podwójne zaliczenie jednego obrazu pod odrębnymi ID. Sześć przebiegów audytu mapy potwierdziło publikację identycznych wyników dla zgodnego, innego i brakującego CRS.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tests/scripts/test_map_audit_sheets.py`.
