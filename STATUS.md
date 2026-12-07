@@ -4084,3 +4084,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok (z `tools/perf`): `$env:PYTHONPATH = Join-Path (Get-Location) 'src'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
 - Krok 3. Odbiór offline zakończony. Perfgate 163/163, cztery bramki GIS 77/77. Obejrzano wykresy przed i po oraz archiwalne ujęcia High clear/overcast z delty 2. Raport i 30 plików dowodowych skopiowano do centralnego `artifacts/codex-b638-s25` z weryfikacją SHA-256. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff e2bb58a83..codex-b638-s25 -- tools/perf`, potem `perfgate check <katalog-pomiaru>` przy planowym odbiorze mobilnym.
+
+## codex-b641-s25 · B-641
+
+- Krok 1. Raport rundy 121, HANDOVER, ADR 0312 i historia kodu potwierdzają otwarte B-641. B-631 dotyczy osobnego narzędzia `plot.py`. `plot_input_feel.py` sprawdza obecność pól, więc `DictReader` nadal wybiera ostatnią kolumnę o danej nazwie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b641-s25/proba.py przed` po przygotowaniu sondy na śladach `keylc80`.
