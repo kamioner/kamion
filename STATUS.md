@@ -4134,3 +4134,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b646-s25 — B-646, dowody i przekazanie
 - Odbiór offline PASS. Raport i cztery zestawy GIS 231/231, audio 363/363 (jedno ostrzeżenie Welcha), perf 179/179. Obejrzano PNG sondy przed/po i archiwum High clear/overcast. Unity 0 uruchomień, kafle do odświeżenia 0.
 - Raport `artifacts/codex-b646-s25/WYNIKI.md`. Następny krok lidera po publikacji #12: `git diff d9074a410..codex-b646-s25`, integracja oraz przejazd i kontrola VQA według raportu.
+
+### codex-backlog-r126-s25 — przegląd kandydatów
+- Przeczytano reguły, rundę 125, ADR 0080 i 0313. Wybrano do odtworzenia trzy niezależne hipotezy dotyczące audytu albedo, maski nieba i bramki true peak.
+- Następny krok po zapisaniu sondy: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-backlog-r126-s25/proba.py`.
