@@ -4280,3 +4280,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 137, HANDOVER, ADR 0291/0266 i historia kodu potwierdzają otwarte B-675. Plan D3D sprawdza ekran, tier i VSync, a skrypt pomiarowy zapisuje scenę w arguments.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b675-s25/proba.py przed` po przygotowaniu sondy na parze ADR 0291.
+- Krok 2. Sonda przed zmianą dała kod 0 w sześciu próbach, w tym przy innej scenie, braku flagi lub wartości oraz powtórzeniu flagi. Planowe próby zachowały pokrycie 1/1 + 1/1 i p99 16,67 / 26,08 ms.
+- Następny krok: `git diff -- scripts/d3d-summary.py tests/scripts/test_d3d_summary.py docs/adr/0291-d3d11-domyslne-windows.md` po wprowadzeniu walidacji.
