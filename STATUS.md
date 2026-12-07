@@ -4423,3 +4423,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b702-s25 — B-702, sprawdzenie zakresu
 - Raport rundy 147, HANDOVER, historia i kod potwierdzają brak obsługi niepełnego końca w audycie GPS. B-304 dotyczy dzielenia nagrań, B-445 utrzymuje wymóg jednej pełnej ramki audytu. Źródło zasad pomiaru: ADR 0328.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b702-s25/proba.py przed`.
+
+### codex-b702-s25 — B-702, pomiar przed poprawką
+- Końcówka aktywna przy 730 ms: 120 ms ciszy, 40,00 zn./s. Dopełnienie do 740 ms: 0 ms, 32,43 zn./s. Dodatkowe 10 ms samych zer: nadal 120 ms. Bank repozytorium: 100 wierszy. B-445: kod 1 i diagnostyka dla 441 próbek.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/audio/tests/test_voice_qa.py`.
