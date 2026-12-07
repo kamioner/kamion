@@ -331,6 +331,28 @@ def test_rejects_incomplete_telemetry_before_mixing(tmp_path, monkeypatch, rows,
     assert actual in str(error.value)
 
 
+@pytest.mark.parametrize("removed,inserted,expected,actual", [
+    (1, slice(1, 1), "3", "3.01"),             # single gap
+    (100, slice(1, 1), "3", "4"),              # one-second gap
+    (0, slice(0, 1), "3.01", "3"),             # duplicate
+    (2, slice(1, None, -1), "3", "3.01"),      # adjacent swap
+    (100, slice(100, 200), "3", "4"),          # gap masked by duplicates
+])
+def test_rejects_discontinuous_telemetry_before_mixing(tmp_path, monkeypatch, removed, inserted, expected, actual):
+    sc = tel.SCENES[0]
+    filename = f"{sc.scenario.replace('@', '_')}.csv"
+    header, *samples = (tel.TELE_DIR / filename).read_text(encoding="utf-8").splitlines()
+    start = next(i for i, row in enumerate(samples) if float(row.split(",", 1)[0]) == 3.0)
+    samples[start:start + removed] = samples[start:][inserted]
+    (tmp_path / filename).write_text("\n".join([header, *samples]) + "\n", encoding="utf-8")
+    monkeypatch.setattr(tel, "TELE_DIR", tmp_path)
+
+    with pytest.raises(ValueError) as error:
+        ab.render_scene(None, sc.name, "ext")
+
+    assert str(error.value) == f"{sc.scenario}: expected 100 Hz sample at {expected} s, got {actual} s"
+
+
 def test_cli_checks_all_scenes_before_bank_synthesis(tmp_path, monkeypatch):
     for source in tel.TELE_DIR.glob("*.csv"):
         (tmp_path / source.name).write_bytes(source.read_bytes())

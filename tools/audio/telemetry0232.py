@@ -220,6 +220,7 @@ def load(name: str) -> Frames:
     sc = scene(name)
     c = read_csv(sc.scenario)
     start, end = sc.window
+    # Six significant digits preserve the centisecond grid in these CSV windows.
     tolerance = 1e-9
     m = (c["t"] >= start - tolerance) & (c["t"] < end + DT - tolerance)
     c = {k: v[m] for k, v in c.items()}
@@ -229,6 +230,14 @@ def load(name: str) -> Frames:
     if not t.size or not np.allclose((t[0], t[-1]), (expected_start, end), rtol=0, atol=tolerance):
         actual = f"[{t[0]:.12g}, {t[-1]:.12g}] s" if t.size else "empty"
         raise ValueError(f"{sc.scenario}: expected [{expected_start:.12g}, {end:.12g}] s, actual {actual}")
+    expected_times = expected_start + np.arange(t.size) * DT
+    mismatches = np.flatnonzero(~np.isclose(t, expected_times, rtol=0, atol=tolerance))
+    if mismatches.size:
+        first = mismatches[0]
+        raise ValueError(
+            f"{sc.scenario}: expected 100 Hz sample at {expected_times[first]:.12g} s, "
+            f"got {t[first]:.12g} s"
+        )
     rpm = c["rpm"]
     amt = c["amt_state"].astype(int)
     eb_extra = np.maximum(pp.engine_brake_extra(rpm), 1.0)

@@ -38,6 +38,9 @@ uruchomienie 2026-11-15 dało identyczne pliki). Render A/B jest deterministyczn
 z zaznaczonymi zdarzeniami, `metrics.json`, `README.md` ze znacznikami czasu). Sceny: ruszanie 40 t pod górę 3 %, biegi pustym
 zestawem, zjazd z hamulcem silnikowym i retarderem, postój z pneumatyką.
 
+Przed miksem `load` sprawdza końce okna i zgodność kolejnych znaczników z siatką 100 Hz. Okno zaczynające się od zera
+ma pierwszą próbkę w 0,01 s. Przy rozbieżności wewnątrz okna komunikat podaje scenariusz oraz pierwszy oczekiwany i odczytany czas.
+
 `--refresh` przygotowuje i sprawdza wszystkie cztery CSV z jednego wywołania runnera przed publikacją. Przy błędzie podmiany
 przywraca już podmienione pliki. Katalog `telemetry/.refresh` serializuje odświeżenia i zachowuje kopie przy błędzie przywracania.
 Render A/B uruchamiamy po zakończeniu odświeżenia, ponieważ poszczególne pliki są podmieniane kolejno.
