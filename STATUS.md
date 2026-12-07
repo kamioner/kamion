@@ -4224,3 +4224,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Bramka porównuje zdekodowane pary RGB wymaganych kamer z dwoma ilorazami, odrzuca z mediany sprzeczne ID i zgłasza nieczytelny alias w obu kolejnościach. Dodano regresje dla klatek, masek, kompresji i niepoprawnych par.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. PASS offline, 123 testy (46 skryptu, 77 GIS) i 10 wywołań CLI na pięciu wejściach rundy 132. Dwie kolejności sprzecznej pary dają kod 1 i medianę clear 3,000. Obejrzano PNG syntetyczny i archiwalny High clear/overcast.
+- Następny krok (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`; potem testy audio skryptem rundy 16.
