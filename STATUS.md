@@ -4558,3 +4558,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b720-s25 · walidacja par
 - Dodano grupowanie po sygnaturze zdekodowanego RGB kadru i maski w obrębie katalogu. Zduplikowane wymagane ID wypadają z raportu. Dodano regresje kopii RGB/RGBA, niezależnej kamery i zakresu trybu odbioru oraz aneks ADR 0049.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b720-s25 · testy offline
+- Przeszło 139 testów kontrastu i GIS, 410 audio (1 ostrzeżenie Welch) oraz 259 perf. Procesy testowe zakończyły się kodem 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b720-s25/proba.py` i obejrzeć plansze dowodowe.
