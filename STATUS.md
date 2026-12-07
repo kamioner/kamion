@@ -4340,3 +4340,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b684-s25/pytest-budzety.log,artifacts/codex-b684-s25/pytest-perf.log,artifacts/codex-b684-s25/pytest-audio.log -Tail 10` po zakończeniu bieżącego przebiegu, potem raport i kopia dowodów.
 - Krok 5. Zakończono testy offline: 846 zdanych, 6 warunkowo pominiętych, jedno ostrzeżenie audio. WYNIKI.md i dowody skopiowano do artefaktów centralnych; SHA-256 zgodny dla 171 plików. Świeże kadry #12 pozostają UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: git show a4156e06b, następnie planowa kontrola High clear/overcast według WYNIKI.md.
+
+## codex-b686-s25 · B-686
+
+- Krok 1. Raport rundy 142, HANDOVER, ADR 0060 i historia kodu potwierdzają otwarte B-686. Biliniowe skalowanie kadru miesza kolory tła i wnętrza przed nałożeniem maski. Skopiowano trzy pary źródłowe rundy 142.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/hedge-metrics.py artifacts/codex-b686-s25/wejscia/tlo-jasne hedge --strict --json artifacts/codex-b686-s25/przed/tlo-jasne.json` oraz odpowiedniki dla czerni i czerwieni.
