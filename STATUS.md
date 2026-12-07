@@ -4453,3 +4453,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_hedge_metrics.py tools/perf/tests/test_gpuab.py
 - Krok 4. Obejrzano cztery plansze PNG. Po rozdzieleniu sesji pytest ze względu na konflikt modułów conftest cztery bramki GIS i testy żywopłotu dały 93 PASS, a GPU A/B 41 PASS.
 - Następny krok: Get-Content -Encoding utf8 artifacts/codex-backlog-r150-s25/dowody/pomiary.json
+- Krok 5. Zapisano WYNIKI.md z B-706 i B-707 oraz zweryfikowano SHA-256 wszystkich 145 plików skopiowanych do katalogu nadrzędnego. Stan offline gotowy do przydzielenia po publikacji #12.
+- Następny krok dla lidera: Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r150-s25/WYNIKI.md'
