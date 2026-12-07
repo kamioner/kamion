@@ -4299,3 +4299,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_plot_input_feel.py`, następnie osobno ADPCM i oględziny PNG.
 - Krok 4. Pytest przez wgpy.cmd: 77 budżetów GIS, 35 testów wykresów sterowania, 1 test ADPCM. Obejrzano trzy plansze PNG. Cztery archiwalne kadry High sprawdzono według SHA-256.
 - Następny krok: `Get-Content artifacts/codex-backlog-r139-s25/WYNIKI.md` po zapisie i porównanie kopii dowodów w centralnym katalogu.
+- Krok 5. Opublikowano WYNIKI.md z B-679 i B-680, kryteriami odbioru i planszami przed/po. Porównano SHA-256 49 kopii i sprawdzono 21 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r139-s25/sprawdz.ps1 -OutDir artifacts/r139-repro`, następnie zlecić B-679 i B-680 osobno.
