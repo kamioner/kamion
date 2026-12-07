@@ -4492,3 +4492,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b710-s25 — B-710, odbiór offline i przekazanie
 - Sonda CLI: 12 prób. Alfa 0, 254 i tRNS zmieniają kod z 0 na 1 oraz liczbę ilorazów z 2/2 na 1/2 w każdej zmienionej pogodzie. Obejrzano planszę przed/po i archiwum High. Audio 400 z jednym ostrzeżeniem, perf 259. Dowody i WYNIKI.md skopiowano do centralnego artifacts/codex-b710-s25 i zweryfikowano SHA.
 - Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git diff c0dcc46d7..codex-b710-s25`, potem kontrola High clear/overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-b712-s25 — B-712, rozpoznanie
+- W bazie 1796c973b istnieją kontrole nazw i alfy. Kod oraz historia i raporty potwierdzają brak kontroli identycznego RGB między różnymi ID w katalogu. Runda 153 dostarcza kadry High i kryterium offline.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py`.
