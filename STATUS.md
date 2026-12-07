@@ -3993,3 +3993,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Na bazie `3faa34124` zinwentaryzowano 105/105 rund 10–114, centralne WYNIKI, HANDOVER i oba backlogi. Wytypowano trzy mechanizmy do odtworzenia w audycie licencji, korekcie audio i indeksie ADR.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r115-s25/proba.py artifacts/codex-backlog-r115-s25/proby`.
+
+- Krok 2. B-624: zmiana tylko `family` obniża zgodność SHA manifestu 1/1 → 0/1 przy kodzie 0. B-625: ukryty wpis lub nagłówek daje fałszywe pokrycie 1/1. B-626: pominięto jawny status i datę ADR 0357 i 0358, dodatkowo pięć szkiców traci deklarację statusu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/audio/tests/test_limit_clip_peaks.py tools/licenses/tests/test_audit.py tests/scripts/test_adr_index.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` z SoundFile i CFFI z istniejącego cache uv na `PYTHONPATH`.
