@@ -4227,3 +4227,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. PASS offline, 123 testy (46 skryptu, 77 GIS) i 10 wywołań CLI na pięciu wejściach rundy 132. Dwie kolejności sprzecznej pary dają kod 1 i medianę clear 3,000. Obejrzano PNG syntetyczny i archiwalny High clear/overcast.
 - Następny krok (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`; potem testy audio skryptem rundy 16.
+
+- Krok 4. Perf: 186 testów zaliczonych z katalogu tools/perf.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`.
