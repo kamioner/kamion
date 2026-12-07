@@ -4030,3 +4030,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 117, HANDOVER, historia kodu i ADR 0241 potwierdzają otwarte B-630. `analyse_frames` przekazuje dalej percentyle z pojedynczego dodatniego odczytu.
 - Następny krok z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B ../../artifacts/codex-b630-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą potwierdziła 3 pary, −12 ms i dwa TAK przy 1/120 oraz 99/120 odczytów wariantu. Rozrzedzona baza 1/120 też dawała 3 pary.
+- Następny krok: `git diff -- tools/perf/src/perfgate/gpuab.py tools/perf/tests/test_gpuab.py docs/adr/0241*`.
