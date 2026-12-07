@@ -4439,3 +4439,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b419r-s25 — B-419/B-648, poprawka parsera
 - Pierwszy rekord frames.csv może mieć ujemny czas względny, gdy przeliczony czas playera jest skończony i nieujemny. Walidacja dalszych rekordów i frametimes.csv nadal odrzuca ujemne znaczniki.
 - Sonda potwierdziła 11/11 zaliczonych oryginalnych śladów, E2 domyślne 5141/1 zakłócone, wąskie 1/1 zakłócone, puste kod 2 z no_frames_in_window. Wszystkie 10 uszkodzonych kopii B-648 nadal zwracają invalid_frame_timestamp. Następny krok: `git diff --check 77f4335e6 HEAD` po weryfikacji testów i zapisaniu raportu.
+
+### codex-b419r-s25 — B-419/B-648, odbiór offline
+- Zaliczone PCPerf 526, budżety GIS 77, perf 248 i audio 400 (jedno ostrzeżenie Welcha). Obejrzano plansze porównawcze oraz archiwalne High clear i overcast. Raport i dowody skopiowane do artifacts/codex-b419r-s25.
+- Kafle do odświeżenia: 0. Następny krok lidera po publikacji #12: `git show 7545d56a4`, potem próby na śladzie #12 i Visual QA według WYNIKI.md.
