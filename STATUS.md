@@ -4305,3 +4305,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r140-s25
 - Krok 1. Przeczytano reguły, anti-slop, raport rundy 139 i HANDOVER. Zapisano inwentarz raportów. Baza c673399e6.
 - Następny krok: `git log -8 --oneline` i porównanie kandydatów z BACKLOG oraz inwentarzem raportów.
+- Krok 2. Po porównaniu historii, ADR 0080/0145/0355 i raportów wybrano trzy osobne parsery do sond. Użyto archiwalnych wejść B-634, B-643 i kadrów delty 2.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r140-s25/sprawdz.ps1` po zapisaniu reproduktora.
