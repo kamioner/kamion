@@ -4084,3 +4084,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Wybrano do sond t_s w p99_spikes i powielony nagłówek wymaganej kolumny w plot_input_feel. Przeczytano ADR 0177 i 0312. Porównano z B-379, B-565, B-569, B-595 i B-615.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r121-s25/proba.py artifacts/codex-backlog-r121-s25/dowody`.
+
+- Krok 3. Sondy odtworzyły obie luki. P99 54,80 → 49,85 ms przy jednej zmianie t_s, nadal kod 0. Duplikat nagłówka zeruje maks. moduł przegubu 1,770 → 0,000° przy kodzie 0. Sprawdzono deduplikację w poprzednich rundach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/perf/tests/test_p99_spikes.py tests/scripts/test_plot_input_feel.py`.
