@@ -43,6 +43,37 @@ def test_blank_gpu_counter_does_not_replace_valid_ram(tmp_path):
     assert boot_memory.classify(levels["gpu_dedicated_mb"]) == "INCOMPLETE"
 
 
+@pytest.mark.parametrize("field", boot_memory.METRICS)
+@pytest.mark.parametrize("raw", ["NaN", "n/a", "-1", "Inf"])
+def test_cli_preserves_other_boot_medians_for_invalid_counter(field, raw, tmp_path, monkeypatch, capsys):
+    process = tmp_path / "process.csv"
+    rows = boot_memory.read_csv(FIXTURES / "wzrost.csv")
+    sample_index = next(index for index, row in enumerate(rows) if row["t_s"] == "185")
+    rows[sample_index][field] = raw
+    with process.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=[*rows[0], "note"])
+        writer.writeheader()
+        writer.writerow(dict(rows[0], note="synthetic\ntrace"))
+        writer.writerows(rows[1:])
+    monkeypatch.setattr(sys, "argv", ["boot_memory.py", str(process), str(EVENTS)])
+
+    assert boot_memory.main() == 2
+    output = capsys.readouterr()
+    assert f"{process}: wiersz {sample_index + 3}: kolumna {field!r}:" in output.err
+    assert repr(raw) in output.err
+    _, _, ram, vram = output.out.splitlines()
+    for report, metric, levels in [
+        (ram, "private_mb", ["800", "912", "1008", "1104"]),
+        (vram, "gpu_dedicated_mb", ["300", "380", "460", "540"]),
+    ]:
+        pattern = "PERSISTENT_GROWTH"
+        if metric == field:
+            levels[-1] = "-"
+            pattern = "INCOMPLETE"
+        assert report.split(" | ")[:5] == [metric, *levels]
+        assert report.endswith(pattern)
+
+
 def test_gap_can_invalidate_dense_window(tmp_path):
     process = tmp_path / "process.csv"
     rows = boot_memory.read_csv(FIXTURES / "cache.csv")

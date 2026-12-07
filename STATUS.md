@@ -4238,3 +4238,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b666-s25/proba.py po`, potem pytest PC/GIS, perf i audio.
 - Krok 4. Sonda zaliczyła 36 wywołań CLI. Obejrzano PNG przed/po i archiwalne kadry High clear oraz overcast. Testy: 549 PC/GIS (77 budżetowych), 186 perf i 367 audio (jedno ostrzeżenie Welcha). Opublikowano WYNIKI.md z dowodami i sprawdzono SHA-256 kopii. Próby Win64 buildu #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff c5de78220..codex-b666-s25`, potem próby High clear i overcast zgodnie z WYNIKI.md.
+
+## codex-b668-s25 · B-668
+
+- Krok 1. Raport rundy 134, HANDOVER, historia parsera i ADR 0266 potwierdzają otwarte B-668. Parser zachowuje tabelę przy pustej próbce, a wadliwy odczyt przerywa analizę.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b668-s25/proba.py przed` na syntetycznym śladzie B-226.
+- Krok 2. Sonda przed zmianą potwierdziła 13 prób na 192 rekordach. Każda z ośmiu mutacji RAM/VRAM w oknie Boot daje 0 wierszy i kod 2. Pełny ślad i ślad z pustym polem dają po 2 wiersze.
+- Następny krok: `git diff -- tools/pcperf/boot_memory.py tools/pcperf/tests/test_boot_memory.py docs/owner/B-226.md` po dodaniu diagnostyki per licznik i regresji.
+- Krok 3. Wadliwy odczyt oznacza jedno okno licznika. CLI zachowuje oba wiersze i wypisuje lokalizację próbki na stderr. Dla RAM i VRAM zaliczono 8 mutacji z kontrolą fizycznego numeru linii CSV. Sonda przed/po i 44 testy Boot zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf i audio.
+- Krok 4. Testy offline zaliczone: 557 PC/GIS, w tym 77 budżetowych, 186 perf z tools/perf i 374 audio. Audio zgłosiło ostrzeżenie Welcha w istniejącym teście.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b668-s25/plansze.py`, potem obejrzeć PNG i opublikować raport.
+- Krok 5. Obejrzano plansze CLI przed/po i archiwalne ujęcia High clear/overcast. Opublikowano WYNIKI.md z dowodami. Odbiór playera #12 i świeże kadry: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git cherry-pick 07c1169cb` lub przejęcie gałęzi, potem odbiór B-226 na High/60 i Low/30 zgodnie z WYNIKI.md.
