@@ -101,6 +101,42 @@ def read_metadata(path):
     return meta
 
 
+def read_declared_scene(meta):
+    if "arguments" not in meta:
+        raise ValueError("brak pola 'arguments' z flagą -scene")
+    arguments = meta["arguments"]
+    if not isinstance(arguments, list):
+        raise ValueError("pole 'arguments' musi być tablicą")
+    # Wrapper zapisuje null po bezwartościowych flagach Extra (np. -force-d3d12).
+    flags = [index for index, arg in enumerate(arguments)
+             if isinstance(arg, str) and arg.casefold() == "-scene"]
+    if not flags:
+        raise ValueError("brak flagi -scene w 'arguments'")
+    if len(flags) > 1:
+        raise ValueError("powtórzona flaga -scene w 'arguments'")
+    value_index = flags[0] + 1
+    value = arguments[value_index] if value_index < len(arguments) else None
+    if value is None or (isinstance(value, str) and (value.startswith("-") or not value.strip())):
+        raise ValueError("brak wartości po fladze -scene w 'arguments'")
+    if not isinstance(value, str):
+        raise ValueError("wartość po fladze -scene w 'arguments' musi być tekstem")
+    return value
+
+
+def report_scene_agreement(mode_scenes, scene_errors):
+    mismatch = False
+    for fps, runs in sorted(mode_scenes.items()):
+        prefix = f"Zgodność deklaracji sceny A/B dla {fps} FPS"
+        if len({scene.casefold() for _, _, scene in runs}) > 1:
+            mismatch = True
+            print(f"{prefix}: NIEZGODNE.")
+            for run, api, scene in runs:
+                print(f"- {run} ({api}): -scene {json.dumps(scene, ensure_ascii=False)}")
+        elif fps not in scene_errors and len({api for _, api, _ in runs}) == len(REQUIRED_APIS):
+            print(f"{prefix}: ZGODNE. {json.dumps(runs[0][2], ensure_ascii=False)}.")
+    return mismatch
+
+
 def report_hash_agreement(field, label, groups, report_count, complete):
     prefix = f"Zgodność {label} A/B"
     if len(groups) > 1:
@@ -190,9 +226,10 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
         epilog="Kod 0: pokrycie obu API, komplet znanych trybów FPS oraz zgodne znane etykiety i skróty danych oraz EXE. "
-               "Plan sprawdza także zgodność rozdzielczości, tieru i VSync dla zadeklarowanych celów FPS. "
-               "Brak danych: UNVERIFIED. Kod 2: brak wymaganego pomiaru, różne ustawienia obrazu, "
-               "etykiety lub skróty albo błędne metadane skrótu.",
+               "Plan sprawdza także zgodność rozdzielczości, tieru, VSync i wymaganej deklaracji "
+               "-scene dla zadeklarowanych celów FPS. Brak danych opcjonalnych: UNVERIFIED. "
+               "Kod 2: brak wymaganego pomiaru, różne ustawienia obrazu, sceny, etykiety lub skróty "
+               "albo błędne metadane.",
     )
     parser.add_argument("root", nargs="?", type=Path, default=DEFAULT_ROOT,
                         help="katalog zestawu A/B zawierający podkatalogi przebiegów")
@@ -212,6 +249,8 @@ def main():
     counts = dict.fromkeys(REQUIRED_APIS, 0)
     mode_counts = {}
     mode_displays = {}
+    mode_scenes = {}
+    scene_errors = {}
     report_groups = {}
     rows = []
     report_errors = 0
@@ -282,6 +321,15 @@ def main():
                 except (OSError, ValueError, RecursionError) as error:
                     meta_errors.append(f"BŁĄD: {meta_path} ({type(error).__name__}: {error})")
                     continue
+                if target_fps in plan:
+                    try:
+                        scene = read_declared_scene(meta)
+                    except ValueError as error:
+                        scene_errors.setdefault(target_fps, []).append(
+                            f"BŁĄD: {meta_path} ({run}, {target_fps} FPS): {error}."
+                        )
+                    else:
+                        mode_scenes.setdefault(target_fps, []).append((run, api_key, scene))
                 for field, _, pattern, requirement in HASH_FIELDS:
                     if field not in meta:
                         continue
@@ -323,6 +371,10 @@ def main():
         print("Zgodność etykiet A/B: ZGODNE.")
     for error in meta_errors:
         print(error)
+    for errors in scene_errors.values():
+        for error in errors:
+            print(error)
+    mixed_scenes = report_scene_agreement(mode_scenes, scene_errors)
     hash_statuses = {
         report_hash_agreement(field, label, hash_runs[field], valid_report_count, not missing)
         for field, label, *_ in HASH_FIELDS
@@ -333,8 +385,11 @@ def main():
         print("Zestaw A/B niekompletny. Brak ważnych pomiarów w części trybów FPS.")
     if "NIEZGODNE" in display_statuses:
         print("Zestaw A/B niekompletny. Rozbieżne ustawienia obrazu w planie.")
+    if mixed_scenes or scene_errors:
+        print("Zestaw A/B niekompletny. Rozbieżna lub błędna deklaracja sceny w planie.")
     agreement_statuses = hash_statuses | display_statuses
-    if mixed or "NIEZGODNE" in agreement_statuses or meta_errors or missing or incomplete_modes:
+    if (mixed or mixed_scenes or "NIEZGODNE" in agreement_statuses or meta_errors or scene_errors
+            or missing or incomplete_modes):
         return 2
     if unlabeled_count or "UNVERIFIED" in agreement_statuses or None in mode_counts:
         print("Pokrycie obu API kompletne.")

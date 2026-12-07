@@ -170,3 +170,11 @@ pola lub wartość spoza tego kontraktu ma status `UNVERIFIED`. Rozbieżność z
 wiersze i pokrycie prób, wskazuje wartości wraz z nazwami przebiegów i daje kod 2.
 Wszystkie odrębne pomiary w ramach danego celu FPS muszą mieć zgodne znane wartości,
 gdy oba API dostarczyły wartość. Poszczególne cele FPS są sprawdzane niezależnie.
+
+Od B-675 plan `--expect` dodatkowo wymaga jednej flagi `-scene` z niepustą wartością w tablicy
+`arguments` pliku `pc-metrics-meta.json`. Dla każdego zadeklarowanego celu FPS sceny są porównywane
+bez rozróżniania wielkości liter. Kontrola obejmuje ważne przebiegi i ich kopie ujęte w tabeli.
+Rozbieżność wskazuje wartości i przebiegi, a wadliwa deklaracja wskazuje plik oraz przyczynę.
+W obu przypadkach skrypt zachowuje wiersze pomiarów i liczniki pokrycia oraz zwraca kod 2.
+Bez `--expect` można podsumować archiwum bez deklaracji sceny. Załadowaną scenę potwierdza się osobno
+zgodnie z ADR 0266.
