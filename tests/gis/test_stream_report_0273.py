@@ -308,6 +308,74 @@ def test_invalid_memory_gap_option(timely_log, capsys, mode, limit, reason):
     assert f"--max-memory-gap-s {reason}" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize(("times", "bounds", "start_status", "end_status", "inner_status"), [
+    (["1.14", "2.14", "3.14"], ("0.14", "4.14"), "VERIFIED", "VERIFIED", "VERIFIED"),
+    (["1.14", "2.14", "3.14"], ("0.13999999999999999999999999999", "4.14"), "FAIL", "VERIFIED", "VERIFIED"),
+    (["1.14", "2.14", "3.14"], ("0.14", "4.14000000000000000000000000001"), "VERIFIED", "FAIL", "VERIFIED"),
+    (["0", "1", "2"], ("0", "5"), "VERIFIED", "FAIL", "VERIFIED"),
+    (["3", "4", "5"], ("0", "5"), "FAIL", "VERIFIED", "VERIFIED"),
+    (["0", "2"], ("0", "2"), "VERIFIED", "VERIFIED", "FAIL"),
+    (["0", "1", "2"], ("0.5", "1.5"), "VERIFIED", "VERIFIED", "VERIFIED"),
+    (["3", "4"], ("0", None), "FAIL", "UNVERIFIED", "VERIFIED"),
+    (["0", "1"], (None, "5"), "UNVERIFIED", "FAIL", "VERIFIED"),
+    (["3", "4"], (None, None), "UNVERIFIED", "UNVERIFIED", "VERIFIED"),
+    (["0", "nan"], ("0", "2"), "FAIL", "FAIL", "FAIL"),
+])
+def test_full_gate_memory_edges(timely_log, tmp_path, capsys, times, bounds, start_status, end_status, inner_status):
+    frames = tmp_path / "frames.csv"
+    frames.write_text("frame,frame_ms\n0,16\n1,16\n", encoding="utf-8")
+    memory = tmp_path / "mem.csv"
+    memory.write_text("t_s,working_set_mb\n" + "".join(f"{time},5000\n" for time in times), encoding="utf-8")
+    args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "6144", "--full-gate", "--max-memory-gap-s", "1", "--expect-last-frame", "1"]
+    for edge, bound in zip(("start", "end"), bounds):
+        if bound is not None:
+            args.extend((f"--expect-memory-{edge}-s", bound))
+    code = int("FAIL" in (start_status, end_status, inner_status))
+    assert sr.main(args + ["--json"]) == code
+    report = json.loads(capsys.readouterr().out)
+    assert report["frame_end"]["status"] == "VERIFIED"
+    assert report["memory"]["peak_working_set_mb"] == 5000
+    assert report["memory_coverage"]["status"] == inner_status
+    assert sr.main(args) == code
+    output = capsys.readouterr().out
+    for edge, status, bound, actual in zip(("start", "end"), (start_status, end_status), bounds, (times[0], times[-1])):
+        result = report["memory_edges"][edge]
+        assert result["status"] == status
+        assert f"memory {edge} edge {status}" in output
+        if times[-1] == "nan":
+            assert result["actual_s"] is None
+        else:
+            assert float(result["actual_s"]) == float(actual)
+        if bound is None:
+            assert result["expected_s"] is None
+        else:
+            assert float(result["expected_s"]) == float(bound)
+        assert (f"memory {edge} edge:" in " ".join(report["gate_failures"])) == (status == "FAIL")
+        if status == "FAIL" and len(bound) > 10:
+            assert bound in output
+            assert result["gap_s"] == "1.00000000000000000000000000001"
+
+
+@pytest.mark.parametrize(("options", "reason"), [
+    (["--expect-memory-start-s", "0"], "requires --full-gate and --max-memory-gap-s"),
+    (["--full-gate", "--expect-memory-end-s", "12"], "requires --full-gate and --max-memory-gap-s"),
+    (["--expect-memory-start-s", "-1"], "must be finite and non-negative"),
+    (["--expect-memory-start-s", "garbage"], "must be finite and non-negative"),
+    (["--expect-memory-end-s", "inf"], "must be finite and non-negative"),
+    (["--expect-memory-end-s", "nan"], "must be finite and non-negative"),
+    (["--expect-memory-start-s", "2", "--expect-memory-end-s", "1"], "must be less than"),
+    (["--expect-memory-start-s", "2", "--expect-memory-end-s", "2"], "must be less than"),
+])
+def test_invalid_memory_edges(timely_log, capsys, options, reason):
+    if "requires" not in reason:
+        options = ["--full-gate", "--max-memory-gap-s", "1", *options]
+    with pytest.raises(SystemExit) as exc:
+        sr.main(["--log", str(timely_log), *options])
+    assert exc.value.code == 2
+    assert reason in capsys.readouterr().err
+
+
 def test_full_gate_requires_memory_evidence_and_limit(timely_log, tmp_path, capsys):
     frames = tmp_path / "frames.csv"
     frames.write_text("frame,frame_ms\n1,16\n", encoding="utf-8")

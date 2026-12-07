@@ -4126,3 +4126,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b646-s25 — B-646, odtworzenie offline
 - HANDOVER, raporty i kod potwierdzają brak kontroli brzegów. Sonda rundy 124 odtworzona z niezależnym ostatnim numerem klatki 720. Oba ucięcia 13 → 10 próbek zmieniają 6500 → 5000 MB i kod 1 → 0. Luka w środku daje kod 1.
 - Następny krok po wdrożeniu kontroli: `pwsh -NoProfile -File artifacts/codex-b646-s25/proba.ps1 -Etap po`.
+
+### codex-b646-s25 — B-646, wdrożenie i regresje
+- Pełna bramka ocenia osobno oba brzegi i odstępy wewnętrzne. 231 testów raportu i czterech zestawów budżetowych zaliczonych. Sondy CLI obu ucięć zwracają 1 po podaniu granic i zachowują 0 w trybie archiwalnym.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`; następnie perf z katalogu `tools/perf` i plansza wyników offline.
