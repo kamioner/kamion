@@ -202,6 +202,17 @@ def replace_bank_files(staging: Path, clips: list[dict], only: set[int] | None) 
     if only is not None:
         old = json.loads(MANIFEST.read_text(encoding="utf-8"))
         keep = [c for c in old["clips"] if c["block"] not in only]
+        for clip in keep:
+            path = MANIFEST.parent / clip["file"]
+            try:
+                digest = sha256(path)
+            except FileNotFoundError as exc:
+                raise OSError(f"{clip['key']}: retained WAV missing: {path}") from exc
+            except OSError as exc:
+                raise OSError(f"{clip['key']}: cannot read retained WAV {path}: {exc}") from exc
+            if digest != clip["sha256"]:
+                raise OSError(f"{clip['key']}: retained WAV SHA-256 mismatch: {path} "
+                              f"(expected {clip['sha256']}, got {digest})")
         clips = sorted(keep + clips, key=lambda c: (c["block"], c["index"]))
     manifest = {
         "generator": "tools/audio/gps/process_pack.py (ADR 0328)", "pack": "docs/owner/ELEVENLABS-GPS-VOICE.md",

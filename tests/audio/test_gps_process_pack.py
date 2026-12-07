@@ -115,6 +115,47 @@ def test_publish_error_restores_existing_files_and_removes_new_ones(bank, monkey
     }
 
 
+@pytest.mark.parametrize("damage,diagnostic", [("missing", "WAV missing"), ("replaced", "SHA-256 mismatch")])
+def test_partial_checks_retained_wav_before_publishing(bank, monkeypatch, capsys, damage, diagnostic):
+    directory, raw, demo, run = bank
+    retained = gps.OUT_DIR / "GPS_B03_01.wav"
+    meta = retained.with_suffix(".wav.meta")
+    meta.write_text("test meta for retained clip", encoding="utf-8")
+    if damage == "missing":
+        retained.unlink()
+    else:
+        write_take(retained, (720, 1))
+    write_take(raw / "b1.wav", (480, 1))
+    before = snapshot(directory)
+    demo_before = snapshot(demo)
+    capsys.readouterr()
+
+    hash_file = gps.sha256
+
+    def hash_under_lock(path):
+        if path == retained:
+            assert (directory / ".gps-pack-publishing").is_dir()
+        return hash_file(path)
+
+    monkeypatch.setattr(gps, "sha256", hash_under_lock)
+    assert run("--only", "1") == 1
+    output = capsys.readouterr()
+    assert diagnostic in output.err
+    assert "GPS_B03_01" in output.err and str(retained) in output.err
+    assert "Traceback" not in output.err
+    assert snapshot(directory) == before
+    assert snapshot(demo) == demo_before
+    assert sorted(p.name for p in directory.iterdir()) == ["Gps", "gps_manifest.json"]
+
+    assert run("--only", "1", "3") == 0
+    after = snapshot(directory)
+    clips = json.loads(gps.MANIFEST.read_text(encoding="utf-8"))["clips"]
+    assert len(clips) == 4
+    assert all(after[c["file"]] == c["sha256"] for c in clips)
+    assert after["Gps/GPS_B03_01.wav.meta"] == before["Gps/GPS_B03_01.wav.meta"]
+    assert snapshot(demo) != demo_before
+
+
 def test_active_publisher_blocks_second_publish(bank, capsys):
     directory, raw, demo, run = bank
     write_take(raw / "b1.wav", (480, 1))

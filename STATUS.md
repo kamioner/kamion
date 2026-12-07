@@ -3940,3 +3940,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Kod, HANDOVER i raporty potwierdzają otwarte B-612. Sonda przed zmianą odtworzyła kod 0 i 1/2 zgodnych klipów dla braku i podmiany WAV. Z opcją demo brak daje kod 1 z tracebackiem już po zapisaniu banku.
 - Następny krok po wdrożeniu kontroli pod blokadą: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b612-s25/proba.py','artifacts/codex-b612-s25/po')`.
+- Krok 2. Walidacja pliku i SHA-256 zachowanych wpisów odbywa się pod blokadą przed zapisem. Dodano regresje dla braku i podmiany z demo i .meta. ADR 0328 opisuje odmowę i ponowienie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio/test_gps_process_pack.py')` oraz sonda i cztery testy GIS.

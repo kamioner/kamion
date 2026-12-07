@@ -78,6 +78,11 @@ tempa lub redukcji limitera zwraca kod 1 i zachowuje opublikowane WAV, manifest 
 dla importera, manifest jest podmieniany jako ostatni, a błąd podmiany przywraca wcześniej podmienione
 pliki z kopii. Dema powstają po publikacji banku.
 
+Od B-612 przebieg `--only` sprawdza pod tą samą blokadą plik i SHA-256 każdego zachowanego wpisu
+manifestu. Brak pliku, błąd odczytu lub rozbieżność SHA daje kod 1 i diagnostykę z kluczem oraz
+ścieżką klipu. Manifest, WAV i dema zachowują stan sprzed tego wywołania. Aby odtworzyć wadliwy
+klip, dołącz jego partię do listy `--only`.
+
 Import uruchamiaj po zakończeniu generatora. Po wymuszonym przerwaniu procesu w trakcie publikacji sprawdź
 SHA klipów względem manifestu i zachowaj katalog roboczy `.gps-pack-*` z kopiami w `previous/`.
 Pozostałą blokadę `.gps-pack-publishing` usuń po potwierdzeniu, że generator już nie działa.
