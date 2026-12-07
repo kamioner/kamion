@@ -7,7 +7,8 @@ filter when ffmpeg is on PATH, and prints the gain that puts the segment on the 
     uv run python lufs_calibrate.py <capture.wav> --seg drive:8:62 --current-db 0 [--target -18] [--out dir --label x]
 
 Within the LUFS tolerance, keep the current gain and check the measured true peak against the ceiling (-1 dBTP).
-Outside the tolerance, propose current_db + (target - measured_integrated) and check the estimated true peak.
+Outside the tolerance, round the proposed gain to 0.01 dB and predict true peak using that gain.
+Both checks use the measured true peak at full precision.
 Exit 0 = current level and peak accepted, 1 = adjustment within the gain range and peak ceiling,
 2 = the measured or predicted peak exceeds the ceiling, the proposed gain is out of range, or the arguments are invalid.
 """
@@ -51,16 +52,19 @@ def ffmpeg_ebur128(wav: Path, first: int, stop: int) -> dict | None:
 
 def plan(measured_i: float, measured_tp: float, current_db: float, target: float, tol: float, ceiling: float) -> dict:
     """Pure decision (unit-tested): new gain, predicted level / true peak, verdict code."""
-    delta = target - measured_i
-    if abs(delta) <= tol:
-        delta = 0.0
+    requested_delta = target - measured_i
+    if abs(requested_delta) <= tol:
         new_db = current_db
-        code = 0 if measured_tp <= ceiling else 2
+        code = 0
     else:
-        new_db = round(current_db + delta, 2)
-        code = 1 if measured_tp + delta <= ceiling and GAIN_RANGE_DB[0] <= new_db <= GAIN_RANGE_DB[1] else 2
-    return {"delta_db": round(delta, 2), "new_gain_db": new_db, "predicted_lufs": round(measured_i + delta, 2),
-            "predicted_true_peak_dbtp": round(measured_tp + delta, 2), "code": code}
+        new_db = round(current_db + requested_delta, 2)
+        code = 1 if GAIN_RANGE_DB[0] <= new_db <= GAIN_RANGE_DB[1] else 2
+    delta = new_db - current_db
+    predicted_tp = measured_tp + delta
+    if not predicted_tp <= ceiling:
+        code = 2
+    return {"delta_db": delta, "new_gain_db": new_db, "predicted_lufs": round(measured_i + delta, 2),
+            "predicted_true_peak_dbtp": predicted_tp, "code": code}
 
 
 def main() -> int:
@@ -102,7 +106,7 @@ def main() -> int:
         fs = r
         parts.append(x[first:stop])
     seg = np.concatenate(parts)
-    m = pc_capture.measure(seg, fs)
+    m = pc_capture.measure(seg, fs, round_true_peak=False)
     if len(a.wav) == 1:
         ff = ffmpeg_ebur128(a.wav[0], first, stop)
     else:

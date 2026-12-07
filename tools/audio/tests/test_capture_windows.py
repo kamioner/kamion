@@ -91,7 +91,7 @@ def test_calibration_uses_same_frames_for_independent_measurement(capture, tmp_p
 
     report = json.loads((out / "calib_calib.json").read_text(encoding="utf-8"))
     audio, _ = sf.read(capture, always_2d=True)
-    assert report["bs1770"] == pc_capture.measure(audio[4:], RATE)
+    assert report["bs1770"] == pc_capture.measure(audio[4:], RATE, round_true_peak=False)
     assert calls == [(capture, 4, 4 * RATE)]
 
 
