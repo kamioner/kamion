@@ -13,7 +13,8 @@ Usage:
   uv run --no-project python tools/pcperf/pacing_attribution.py <run_dir> [--threshold-ms 40] [--other-cpu 10]
       [--offset-s 0.5] [--t-min 10] [--t-max N] [--json out.json]
 Exit: 0 = attribution completed; 2 = input missing, frame-time or other-CPU threshold, offset or frame clock invalid,
-time window invalid or empty, invalid frame duration in the window, or conflicting sysload samples.
+time window invalid or empty, invalid frame duration in the window, duplicate input columns used by attribution,
+or conflicting sysload samples.
 All thresholds are WORKING_VALUE (s24, one machine: i5-10400F / GTX 1070).
 """
 from __future__ import annotations
@@ -30,6 +31,9 @@ from pathlib import Path
 
 
 FRAME_FILES = ("frames.csv", "frametimes.csv")
+FRAME_FIELDS = ("t_s", "frame_ms")
+SYSLOAD_FIELDS = ("t_game_s", "cpu_other_pct", "cpu_game_pct", "game_fg", "fg_name",
+                  "gpu_pstate", "gpu_util_pct", "top_other")
 
 
 @dataclass
@@ -63,6 +67,13 @@ class FrameClockError(ValueError):
     pass
 
 
+class DuplicateCsvColumnsError(ValueError):
+    def __init__(self, path: Path, fields: list[str]):
+        self.path = path
+        self.fields = fields
+        super().__init__(f"{path}: duplicate CSV column(s): {', '.join(fields)}")
+
+
 class FrameDurationError(ValueError):
     def __init__(self, path: Path, line: int, value: str | None):
         self.path = path
@@ -78,6 +89,13 @@ class SysloadConflictError(ValueError):
         self.lines = [first_line, conflicting_line]
         super().__init__(f"{path}: conflicting samples at t_game_s={t_game_s!r} "
                          f"(CSV lines {first_line} and {conflicting_line})")
+
+
+def validate_csv_columns(reader: csv.DictReader, path: Path, fields: tuple[str, ...]) -> None:
+    counts = Counter(reader.fieldnames or ())
+    duplicates = [field for field in fields if counts[field] > 1]
+    if duplicates:
+        raise DuplicateCsvColumnsError(path, duplicates)
 
 
 def window_start_s(run: Path) -> float:
@@ -101,11 +119,12 @@ def read_frames(run: Path, t_min: float = 0.0, t_max: float = math.inf) -> list[
     for name in FRAME_FILES:
         p = run / name
         if p.exists():
-            # Boot diagnostics already use the player clock.
-            shift = window_start_s(run) if name == "frames.csv" else 0.0
             out = []
-            with p.open(newline="", encoding="utf-8") as f:
+            with p.open(newline="", encoding="utf-8-sig") as f:
                 reader = csv.DictReader(f)
+                validate_csv_columns(reader, p, FRAME_FIELDS)
+                # Boot diagnostics already use the player clock.
+                shift = window_start_s(run) if name == "frames.csv" else 0.0
                 for row in reader:
                     t = _f(row.get("t_s"))
                     if t is None:
@@ -133,8 +152,9 @@ def _f(x: str | None) -> float | None:
 def read_sysload(path: Path, offset_s: float) -> list[Sample]:
     seen: dict[float, tuple[int, Sample]] = {}
     foreground_values = {"0": False, "1": True}
-    with path.open(newline="", encoding="utf-8") as f:
+    with path.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
+        validate_csv_columns(reader, path, SYSLOAD_FIELDS)
         for row in reader:
             t = _f(row.get("t_game_s"))
             if t is None:
@@ -265,19 +285,20 @@ def main(argv=None) -> int:
     if not math.isfinite(a.t_min) or math.isnan(a.t_max) or a.t_min > a.t_max:
         return report_error(a.json, "invalid_time_window",
                             f"{window}: expected finite --t-min and --t-max >= --t-min", **bounds)
+    sl = a.sysload or (a.run_dir / "sysload.csv")
     try:
         frames = read_frames(a.run_dir, a.t_min, a.t_max)
+        if not sl.exists() or (not frames and not any((a.run_dir / name).exists() for name in FRAME_FILES)):
+            print(f"missing frames.csv/frametimes.csv or {sl}", file=sys.stderr)
+            return 2
+        samples = read_sysload(sl, a.offset_s)
+    except DuplicateCsvColumnsError as exc:
+        return report_error(a.json, "duplicate_csv_columns", str(exc), path=str(exc.path), fields=exc.fields)
     except FrameClockError as exc:
         return report_error(a.json, "invalid_frame_clock", str(exc))
     except FrameDurationError as exc:
         return report_error(a.json, "invalid_frame_ms", str(exc),
                             path=str(exc.path), line=exc.line, field="frame_ms", value=exc.value)
-    sl = a.sysload or (a.run_dir / "sysload.csv")
-    if not sl.exists() or (not frames and not any((a.run_dir / name).exists() for name in FRAME_FILES)):
-        print(f"missing frames.csv/frametimes.csv or {sl}", file=sys.stderr)
-        return 2
-    try:
-        samples = read_sysload(sl, a.offset_s)
     except SysloadConflictError as exc:
         return report_error(a.json, "conflicting_sysload_samples", str(exc),
                             path=str(exc.path), t_game_s=exc.t_game_s, lines=exc.lines)

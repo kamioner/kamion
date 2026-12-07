@@ -21,6 +21,64 @@ def _write(run: Path, frames, sysload_rows):
         for t, o, fg in sysload_rows), encoding="utf-8")
 
 
+@pytest.mark.parametrize(("filename", "field", "values"), [
+    ("frames.csv", "frame_ms", ("16", "50")),
+    ("frametimes.csv", "frame_ms", ("16", "50")),
+    ("frames.csv", "t_s", ("9", "10.1")),
+    ("frametimes.csv", "t_s", ("9", "10.1")),
+    ("sysload.csv", "cpu_other_pct", ("2", "35")),
+    ("sysload.csv", "t_game_s", ("11.5", "50")),
+    ("sysload.csv", "game_fg", ("0", "1")),
+])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_duplicate_csv_columns_replace_gate_report(tmp_path, capsys, filename, field, values, reverse):
+    _write(tmp_path, [(10.1, 50)], [(11.5, 2, 1)])
+    output = tmp_path / "pacing.json"
+    args = [str(tmp_path), "--require-foreground", "--json", str(output)]
+    assert pa.main(args) == 0
+    assert json.loads(output.read_text(encoding="utf-8"))["slow_clean"] == 1
+    capsys.readouterr()
+
+    path = tmp_path / filename
+    context = {"frame_ms": ("t_s", "10.1"), "t_s": ("frame_ms", "50")}
+    other_field, other_value = context.get(field, ("t_game_s", "11.5"))
+    if field == other_field:
+        other_field, other_value = "cpu_other_pct", "2"
+    first, second = values[::-1] if reverse else values
+    path.write_text(f'{field},{other_field},"{field}"\n{first},{other_value},{second}\n', encoding="utf-8-sig")
+    if filename == "frames.csv":
+        (tmp_path / "run.json").write_text('{"recording":{"windowStartRealtime_s":0}}', encoding="utf-8")
+
+    assert pa.main(args) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    error = f"{path}: duplicate CSV column(s): {field}"
+    assert captured.err == f"duplicate_csv_columns: {error}\n"
+    assert json.loads(output.read_text(encoding="utf-8")) == {
+        "status": "duplicate_csv_columns", "error": error, "path": str(path), "fields": [field],
+    }
+
+
+def test_unused_duplicate_csv_columns_do_not_affect_attribution(tmp_path, capsys):
+    _write(tmp_path, [(10.1, 50)], [(11.5, 2, 1)])
+    (tmp_path / "frametimes.csv").write_text("frame,t_s,frame_ms,frame\n0,10.1,50,5\n", encoding="utf-8")
+    (tmp_path / "sysload.csv").write_text(
+        "t_game_s,cpu_other_pct,wall,wall\n11.5,2,first,second\n", encoding="utf-8",
+    )
+    assert pa.main([str(tmp_path)]) == 0
+    assert "clean 1  contended 0  unsampled 0" in capsys.readouterr().out
+
+
+def test_duplicate_csv_columns_without_json_name_every_field(tmp_path, capsys):
+    _write(tmp_path, [(10.1, 50)], [(11.5, 2, 1)])
+    path = tmp_path / "sysload.csv"
+    path.write_text("t_game_s,game_fg,cpu_other_pct,t_game_s,game_fg\n", encoding="utf-8")
+    assert pa.main([str(tmp_path)]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err == f"duplicate_csv_columns: {path}: duplicate CSV column(s): t_game_s, game_fg\n"
+
+
 def test_clean_vs_contended(tmp_path):
     frames = [(10.0 + i * 0.5, 16.7) for i in range(40)] + [(12.2, 55.0), (20.2, 48.0), (25.2, 45.0)]
     frames.sort()

@@ -3844,6 +3844,12 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Parser sprawdza każdą parę znaczników w `loads[]`, podaje obie wartości przy sprzeczności i kończy kodem 2. Próby precyzji, zgodności wstecznej, sentinela oraz błędnych wartości przeszły w zestawie 18/18 testów celowanych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 
+- Krok 3. Pełny pakiet PCPerf i cztery wymagane pliki GIS: 501 zaliczonych, kod 0. Ponowna sonda potwierdziła zgodne SHA-256 obu poprawnych raportów i dokładne diagnozy dla 10 wadliwych wejść.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b618-s25/WYNIKI.md`, następnie publikacja i porównanie kopii artefaktów przez `Get-FileHash`.
+
+- Krok 4. PASS offline. Obejrzano PNG porównania prób i cztery archiwalne kadry High clear/overcast przed deltą 2 i po niej. WYNIKI.md zawiera dowody, propozycje statusów oraz kontrolę Win64 i Unity dla lidera. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 2a87254d0..codex-b618-s25`, potem `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b618-s25/WYNIKI.md'` i porównanie śladu Win64 #12 z kopiami z powielonym nagłówkiem.
+
 ## codex-b594-s25 — odbiór offline zaliczony
 
 - Zaliczone 893 testy (384 PC, 77 GIS, 114 perf, 318 audio). Sonda przed/po: zgodne 8,5 s PASS/0, zgodne 25,0 s FAIL/1, sprzeczne 8,5/25,0 s przechodzi z PASS/0 na kod 2. Obejrzano PNG sondy oraz archiwalne High clear/overcast. Skopiowano i zweryfikowano 89 plików dowodowych. Świeży odbiór #12 pozostaje `UNVERIFIED`, kafle do odświeżenia: 0.
@@ -3974,3 +3980,11 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. PASS offline. Potwierdzono 3 pary prób i 12 modeli, obejrzano planszę D83 oraz 4 archiwalne kadry High clear/overcast przed deltą 2 i po niej. Skopiowano i zweryfikowano 97 plików oraz manifest SHA-256. Świeży odbiór #12 UNVERIFIED, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff a492454e6..codex-b616-s25`, potem `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b616-s25/WYNIKI.md'` i analiza serii Win64 oraz kontrola High według raportu.
+
+## codex-b618-s25
+
+- Krok 1. Kod, historia, HANDOVER i centralne WYNIKI potwierdzają otwarte B-618. Odczytano ADR 0333 i 0266. Sonda przed zmianą: obie kontrole 14 klatek i 13 czystych przekroczeń. Powtórzony `frame_ms` obniża licznik do 12, a `cpu_other_pct` do 0, przy kodzie 0.
+- Następny krok po wdrożeniu: `pwsh -NoProfile -File artifacts/codex-b618-s25/proba.ps1 po`.
+
+- Krok 2. Kontrola nagłówków, diagnoza JSON i regresje wdrożone. Sonda po zmianie: 10 odmów z kodem 2 i 2 zgodne kontrole z kodem 0. Testy atrybucji: 125 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

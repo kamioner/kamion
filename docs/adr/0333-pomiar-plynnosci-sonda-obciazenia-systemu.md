@@ -111,6 +111,11 @@ Wnioski:
   Żądany JSON zastępuje wcześniejszy raport diagnozą bez liczników D69. Walidacja czasu trwania
   obejmuje wyłącznie wiersze z poprawnym znacznikiem czasu w oknie.
 
+- B-618. W wybranym pliku klatek (`frames.csv` albo `frametimes.csv`) i w CSV sondy każde pole odczytywane
+  przez atrybucję może wystąpić w nagłówku najwyżej raz. Walidacja każdego nagłówka poprzedza odczyt
+  jego wierszy. Powtórzenie zwraca kod 2 i `duplicate_csv_columns` z nazwą pliku i listą powielonych pól.
+  Żądany JSON zastępuje poprzedni raport diagnozą bez liczników D69.
+
 - B-441. `seconds_sampled` oraz `seconds_contended` liczą po jednej jednostce na przedział sondy pokrywający
   dowolny moment wybranego okna na zegarze playera. Raport używa tej samej reguły co atrybucja klatki: obowiązuje
   pierwsza próbka kończąca się w tym momencie lub później, z tolerancją do 2,5 s. Próbka z końcem po `--t-max`
