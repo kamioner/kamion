@@ -4347,3 +4347,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg -n 'def |add_argument' scripts/d3d-summary.py tools/pcperf/pacing_attribution.py tools/audio/clip_audit.py` i porównanie kandydatów z raportami.
 - Krok 2. Inwentarz ma 1095 raportów i komplet 133 rund 10–142. Porównano ADR 0022, 0241 i 0291, historię oraz BACKLOG. Do odtworzenia wybrano trzy osobne pliki: pomiar przewodów, metadane D3D i ważność przebiegu GPU.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r143-s25/proba.py artifacts/codex-backlog-r143-s25/dowody`.
+- Krok 3. Sondy CLI odtworzyły trzy luki. Przezroczysta przerwa 10 px znika z pomiaru, 2/4 niejednoznacznych metadanych przechodzą plan D3D, tekstowe false przywraca odrzuconą parę GPU i zmienia istotność.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Potem regresje narzędzi i oględziny PNG.
