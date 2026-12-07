@@ -4115,3 +4115,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 123 i zapis integracji w HANDOVER. Baza audytu `d179685ec`. Zakres obejmuje propozycje offline z reprodukcją.
 - Następny krok: `git ls-files 'scripts/*.py' 'tools/pcperf/*.py' 'tools/rendering/*.py'`, następnie porównanie kandydatów z raportami i sondy na kopiach wejść.
+
+- Krok 2. Przeszukano 1034 raporty centralne, w tym 114/114 rund 10–123. Sondy potwierdziły dwie luki. Zestaw D3D zwraca 0 przy różnej rozdzielczości lub tierze. Pełna bramka streamingu daje 1 → 0 po ucięciu brzegu CSV pamięci z pikiem 6500 MB. Oba narzędzia działają offline.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
