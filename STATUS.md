@@ -4089,3 +4089,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 121, HANDOVER, ADR 0312 i historia kodu potwierdzają otwarte B-641. B-631 dotyczy osobnego narzędzia `plot.py`. `plot_input_feel.py` sprawdza obecność pól, więc `DictReader` nadal wybiera ostatnią kolumnę o danej nazwie.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b641-s25/proba.py przed` po przygotowaniu sondy na śladach `keylc80`.
+
+- Krok 2. Sonda bazowa na kopiach archiwum `keylc80` odtworzyła oba powielenia z kodem 0. W partii z poprawnym przypadkiem na początku powstały 2 PNG. Odwrócony duplikat dał PNG identyczny z kontrolą.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b641-s25/proba.py po`.
