@@ -4183,3 +4183,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`, potem testy z `tools/perf` i publikacja WYNIKI.md.
 - Krok 5. Perf: 179 zaliczonych. Audio: 367 zaliczonych, jedno ostrzeżenie Welcha. Opublikowano WYNIKI.md, plansze PNG i logi, a 91 plików dowodowych sprawdzono przez SHA-256. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 'd268fcbac^..codex-b655-s25'`, integracja oraz kontrola High clear i overcast zgodnie z WYNIKI.md.
+
+## codex-backlog-r130-s25
+- Krok 1. Przeczytano reguły i raport rundy 129. Zindeksowano 1053 raportów WYNIKI.md, w tym 120 rund 10–129.
+- Następny krok: `rg -n 'argparse|def main' scripts tools/telemetry tools/rendering tools/pcperf -g '*.py'` i sprawdzenie kandydatów w historii.
