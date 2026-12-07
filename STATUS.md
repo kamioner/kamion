@@ -3954,3 +3954,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI odrzuca nieskończone progi i ujemną tolerancję przed odczytem WAV. Dodano regresje dla komunikatów, zachowania raportu i tolerancji zero. Kontrakt zapisano w ADR 0313.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests')` oraz sonda po zmianie i cztery testy GIS.
+
+- Krok 3. Pakiet audio: 343 zaliczone, jedno ostrzeżenie Welch w teście voice_qa. Cztery bramki budżetowe GIS: 77 zaliczonych. Pierwsze wywołanie sondy po zmianie przekazało katalog zamiast ścieżki do skryptu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b614-s25/proba.py','po')`, następnie `pwsh -NoProfile -File artifacts/codex-b614-s25/plansza.ps1`.
