@@ -202,15 +202,16 @@ def test_compare_measured_camera_ids(
     tmp_path, baseline_ids, candidate_ids, missing, extra, empty_dirs, broken,
 ):
     baseline, candidate = (tmp_path / name for name in ("baseline", "candidate"))
-    image = Image.new("RGB", (32, 32), (64, 64, 64))
     for folder, ids in ((baseline, baseline_ids), (candidate, candidate_ids)):
         folder.mkdir()
         for camera_id in ids:
+            gray = 64 + ord(camera_id) - ord("a")
+            image = Image.new("RGB", (32, 32), (gray,) * 3)
             image.save(folder / f"{camera_id}.png")
         if folder.name in broken:
             (folder / "b.png").write_bytes(b"invalid")
     (candidate / "cab-invalid.png").write_bytes(b"invalid")
-    image.save(baseline / "preview_mask.png")
+    Image.new("RGB", (32, 32), (64, 64, 64)).save(baseline / "preview_mask.png")
 
     output = tmp_path / "report.json"
     result = subprocess.run(
@@ -238,9 +239,70 @@ def test_compare_measured_camera_ids(
         assert row["dir"] == str(folder)
         assert list(row["frames"]) == list(ids)
         assert row["n"] == len(ids)
-        assert row["mean"]["p10"] == row["mean"]["p50"] == (25.1 if ids else None)
+        expected = round(sum((64 + ord(i) - ord("a")) * 100 / 255 for i in ids) / len(ids), 2) if ids else None
+        assert row["mean"]["p10"] == row["mean"]["p50"] == expected
         if folder.name in broken:
             assert row["status"] == "partial"
             assert [error["camera_id"] for error in row["errors"]] == ["b"]
             assert f"{folder}: b.png:" in result.stderr
     assert "cab-invalid" not in result.stderr
+
+
+@pytest.mark.parametrize("side", ["baseline", "candidate"])
+@pytest.mark.parametrize("copy_kind", ["copy", "recompressed", "rgba"])
+def test_compare_reports_duplicate_rgb_frames_and_keeps_metrics(tmp_path, side, copy_kind):
+    baseline, candidate = (tmp_path / name for name in ("baseline", "candidate"))
+    image = Image.new("RGB", (64, 32), (64, 64, 64))
+    for folder in (baseline, candidate):
+        folder.mkdir()
+        image.save(folder / "edge-a.png", compress_level=0)
+        Image.new("RGB", image.size, "white").save(folder / "edge-b.png")
+
+    folder = tmp_path / side
+    original, duplicate = (folder / f"edge-{camera}.png" for camera in ("a", "b"))
+    if copy_kind == "copy":
+        duplicate.write_bytes(original.read_bytes())
+    else:
+        if copy_kind == "rgba":
+            image = image.convert("RGBA")
+            image.putalpha(0)
+        image.save(duplicate, compress_level=9)
+        assert duplicate.read_bytes() != original.read_bytes()
+
+    output = tmp_path / "report.json"
+    command = [sys.executable, "-X", "utf8", "-B", str(SCRIPT), str(baseline), str(candidate),
+               "--json", str(output)]
+    measured = subprocess.run(command, capture_output=True, encoding="utf-8", check=False)
+    assert measured.returncode == 0
+    assert measured.stderr == ""
+    measured_sets = json.loads(output.read_bytes(), parse_constant=reject_nonfinite)
+    assert all("duplicate_camera_ids" not in row for row in measured_sets)
+
+    compared = subprocess.run([*command, "--compare"], capture_output=True, encoding="utf-8", check=False)
+    assert compared.returncode == 2
+    assert f"{folder}: duplicate RGB frames for camera IDs: edge-a, edge-b" in compared.stderr
+    report = json.loads(output.read_bytes(), parse_constant=reject_nonfinite)
+    assert report["comparison"] == {
+        "status": "incomplete", "missing_ids": [], "extra_ids": [], "empty_dirs": [],
+    }
+    for row in report["sets"]:
+        assert row.pop("duplicate_camera_ids", None) == ([["edge-a", "edge-b"]] if row["dir"] == str(folder) else None)
+        assert row["n"] == 2
+    assert report["sets"] == measured_sets
+
+
+def test_compare_uses_full_resolution_pixels_and_dimensions(tmp_path):
+    set_stats = runpy.run_path(str(SCRIPT))["set_stats"]
+    original = Image.new("RGB", (2048, 32), (64, 64, 64))
+    changed = original.copy()
+    changed.putpixel((0, 0), (65, 64, 64))
+    assert original.resize((1024, 16), Image.Resampling.BILINEAR).tobytes() == (
+        changed.resize((1024, 16), Image.Resampling.BILINEAR).tobytes()
+    )
+    reshaped = Image.frombytes("RGB", (1024, 64), original.tobytes())
+    for name, image in (("original", original), ("changed", changed), ("reshaped", reshaped)):
+        image.save(tmp_path / f"{name}.png")
+
+    result = set_stats(tmp_path, check_duplicates=True)
+    assert result["n"] == 3
+    assert "duplicate_camera_ids" not in result

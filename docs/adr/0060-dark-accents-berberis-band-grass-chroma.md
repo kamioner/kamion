@@ -111,3 +111,15 @@ i wszystkie kwalifikujące się PNG odczytano. Progi p10 i p50 stosuje się do k
 Kod 2 oznacza niekompletną próbę. Diagnostyka wskazuje oba katalogi oraz brakujące i nadmiarowe ID w katalogu
 `<po>` względem `<przed>`. JSON zawiera stan w `comparison.status` oraz dostępne statystyki obu katalogów
 w `sets`. Samodzielny pomiar bez `--compare` zachowuje dotychczasową listę zestawów w JSON.
+
+## Aneks B-663 · powielone kadry pod różnymi ID
+
+W trybie `--compare` każdy katalog musi zawierać różne kadry dla różnych ID. Skrypt
+sprawdza wymiary oraz odcisk SHA-256 zdekodowanych pikseli RGB przed skalowaniem do
+pomiaru. Ponowny zapis obrazu z inną kompresją PNG daje ten sam odcisk. Te same
+kadry mogą wystąpić po obu stronach porównania.
+
+Każda grupa powielonych kadrów jest zgłaszana na stderr z katalogiem i listą ID.
+JSON zapisuje grupy w `sets[].duplicate_camera_ids` w dotkniętym katalogu
+i oznacza `comparison.status` jako `incomplete`. Skrypt nadal zapisuje wszystkie
+zmierzone statystyki i zwraca kod 2. Samodzielny pomiar działa jak dotychczas.

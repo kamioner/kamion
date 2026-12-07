@@ -8,10 +8,12 @@ Sets without world frames report n=0 and null for unavailable aggregate values.
 Frames without enough grass pixels report grass_sat as null.
 Sets with unreadable frames report status "partial" and a list of errors.
 The CLI still writes the report and exits with code 2 if any set is partial.
-Comparison requires two identical, nonempty sets of measured camera IDs. Its JSON
-report contains `comparison` and `sets`, even when the comparison is incomplete.
+Comparison requires matching, nonempty sets of measured camera IDs and distinct
+full-resolution RGB frames within each directory. Its JSON report contains
+`comparison` and `sets`, even when the comparison is incomplete.
 """
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -27,9 +29,7 @@ def luma(a):
     return (0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]) * 100.0
 
 
-def frame_stats(p: Path, width=1024):
-    with Image.open(p) as source:
-        im = source.convert("RGB")
+def frame_stats(im: Image.Image, width=1024):
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.BILINEAR)
     a = np.asarray(im, np.float32) / 255.0
@@ -46,21 +46,33 @@ def frame_stats(p: Path, width=1024):
             "lt28": float((y < 28).mean() * 100), "sat50": float(np.median(sat))}
 
 
-def set_stats(d: Path):
+def set_stats(d: Path, *, check_duplicates=False):
     frames = {}
     errors = []
+    ids_by_pixels = {}
     for p in sorted(d.glob("*.png")):
         camera_id = p.stem
         if (camera_id in SKIP_CAMERA_IDS or camera_id.startswith(SKIP_PREFIXES)
                 or camera_id.endswith("_mask") or "envcube" in camera_id):
             continue
         try:
-            frames[camera_id] = frame_stats(p)
+            with Image.open(p) as source:
+                im = source.convert("RGB")
+            if check_duplicates:
+                pixel_key = (im.size, hashlib.sha256(im.tobytes()).digest())
+            frames[camera_id] = frame_stats(im)
         except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
             errors.append({"camera_id": camera_id, "reason": f"{type(exc).__name__}: {exc}"})
+            continue
+        if check_duplicates:
+            ids_by_pixels.setdefault(pixel_key, []).append(camera_id)
+
     result = {"dir": str(d), "n": len(frames)}
     if errors:
         result.update(status="partial", errors=errors)
+    duplicates = [ids for ids in ids_by_pixels.values() if len(ids) > 1]
+    if duplicates:
+        result["duplicate_camera_ids"] = duplicates
     keys = ["p05", "p10", "p50", "lt28", "sat50"]
     if not frames:
         return {
@@ -88,9 +100,9 @@ def compare_sets(baseline, candidate):
     missing_ids = sorted(baseline_ids - candidate_ids)
     extra_ids = sorted(candidate_ids - baseline_ids)
     empty_dirs = [r["dir"] for r in (baseline, candidate) if not r["frames"]]
-    has_errors = any(r.get("errors") for r in (baseline, candidate))
+    invalid_frames = any(r.get("errors") or r.get("duplicate_camera_ids") for r in (baseline, candidate))
     return {
-        "status": "incomplete" if missing_ids or extra_ids or empty_dirs or has_errors else "complete",
+        "status": "incomplete" if missing_ids or extra_ids or empty_dirs or invalid_frames else "complete",
         "missing_ids": missing_ids,
         "extra_ids": extra_ids,
         "empty_dirs": empty_dirs,
@@ -101,15 +113,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Measure dark accents in WorldC control frames.", allow_abbrev=False)
     parser.add_argument("dirs", nargs="*", type=Path, metavar="DIR")
     parser.add_argument("--json", type=Path, metavar="OUT")
-    parser.add_argument("--compare", action="store_true", help="compare measured camera IDs in two directories")
+    parser.add_argument("--compare", action="store_true", help="compare camera coverage and check for duplicate frames")
     args = parser.parse_intermixed_args()
     if args.compare and len(args.dirs) != 2:
         parser.error("--compare requires exactly two directories: baseline and candidate")
-    res = [set_stats(d) for d in args.dirs]
+    res = [set_stats(d, check_duplicates=args.compare) for d in args.dirs]
     for r in res:
         errors = r.get("errors", [])
         for error in errors:
             print(f"{r['dir']}: {error['camera_id']}.png: {error['reason']}", file=sys.stderr)
+        for ids in r.get("duplicate_camera_ids", []):
+            print(f"{r['dir']}: duplicate RGB frames for camera IDs: {', '.join(ids)}", file=sys.stderr)
         if errors:
             print(f"{r['dir']}: n={r['n']}/{r['n'] + len(errors)} (partial)"
                   f" mean {r['mean']} p50 {r['p50_min']}-{r['p50_max']}")
