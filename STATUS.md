@@ -4076,3 +4076,11 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Odbiór offline zakończony. Przeszło 130 testów telemetrii, 77 GIS, 154 perf i 354 audio (jedno istniejące ostrzeżenie Welcha). Raport WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256 wszystkich 114 kopii.
 - Następny krok lidera po publikacji #12: `git diff 11e0b5ce6..codex-b636-s25`, integracja i seria straight080 zgodnie z centralnym `artifacts/codex-b636-s25/WYNIKI.md`. Świeże kadry i wynik playera #12 UNVERIFIED. Kafle do odświeżenia: 0.
+
+## codex-b638-s25
+- Krok 1. Raport rundy 120 i HANDOVER potwierdzają zgłoszenie, a kod na gałęzi wciąż oceniał całą serię. Sonda przed zmianą dała kody `1, 0, 0, 0, 0`, w tym fałszywy `VALID` po powrocie do 30 FPS i przy odcinku pośrodku logu.
+- Następny krok po wdrożeniu (z `tools/perf`): `$env:PYTHONPATH = Join-Path (Get-Location) 'src'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/test_compare_quality.py`.
+- Krok 2. Analizator wykrywa pierwszy odcinek poniżej 1 FPS trwający co najmniej 30 s. Sonda po zmianie dała `1, 1, 0, 1, 0`; dodano dziewięć regresji CLI. W pierwszym przebiegu suite jeden przypadek zatrzymał się w fabryce danych, która konwertowała czas nieskończony na int; przypadek korzysta teraz z surowej linii DIAG.
+- Następny krok (z `tools/perf`): `$env:PYTHONPATH = Join-Path (Get-Location) 'src'; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
+- Krok 3. Odbiór offline zakończony. Perfgate 163/163, cztery bramki GIS 77/77. Obejrzano wykresy przed i po oraz archiwalne ujęcia High clear/overcast z delty 2. Raport i 30 plików dowodowych skopiowano do centralnego `artifacts/codex-b638-s25` z weryfikacją SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff e2bb58a83..codex-b638-s25 -- tools/perf`, potem `perfgate check <katalog-pomiaru>` przy planowym odbiorze mobilnym.
