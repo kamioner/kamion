@@ -61,8 +61,9 @@ stronę, ścieżkę, fizyczną linię początku rekordu oraz oczekiwaną i odczy
 Diagnostyka błędu wartości wskazuje także kolumnę.
 Czasy muszą ściśle rosnąć w kolejności CSV również w trybie jednego katalogu. Przy pierwszym cofnięciu
 lub powtórzeniu czasu diagnostyka wskazuje plik,
-stronę oraz wiersze i czasy obu sąsiednich próbek. W trybie A/B oba ślady muszą mieć te same czasy początku
-i końca. Czasy próbek wewnątrz okna mogą się różnić. Przy odbiorze A/B opcja
+stronę oraz wiersze i czasy obu sąsiednich próbek. W trybie A/B każdy ślad musi zawierać co najmniej
+dwie próbki, a oba ślady muszą mieć te same czasy początku i końca. Diagnostyka zbyt krótkiego śladu
+podaje przypadek, stronę, ścieżkę i liczbę próbek. Czasy próbek wewnątrz okna mogą się różnić. Przy odbiorze A/B opcja
 `--max-gap-seconds 0.02` sprawdza obydwa ślady runnera zapisywane z kadencją 50 Hz.
 Limit jest włącznie i porównuje odstępy na podstawie dziesiętnych znaczników CSV.
 Diagnostyka przekroczenia podaje przypadek, stronę, ścieżkę, dwa sąsiednie wiersze,

@@ -13,8 +13,8 @@ With one directory, plot a single blue series without an A/B legend. Every reque
 in each supplied directory. All required columns must appear exactly once in the CSV header and contain
 finite values, including the lateral target. Each nonblank record must have as many fields as the header.
 Timestamps must be strictly increasing in CSV order.
-A/B traces must start and end at the same recorded times. Invalid inputs are reported by
-case and side before any PNG is written (exit 2).
+A/B traces must have at least two samples per side and start and end at the same
+recorded times. Invalid inputs are reported by case and side before any PNG is written (exit 2).
 For A/B acceptance, --max-gap-seconds limits the interval between consecutive samples
 on both sides using the decimal timestamps recorded in the CSV.
 """
@@ -89,8 +89,6 @@ def load(p: Path, max_gap_seconds: Decimal | None = None) -> dict[str, np.ndarra
                     recorded_times.append(Decimal(row["t"]))
                 except InvalidOperation:
                     raise ValueError(f"CSV line {reader.line_num}: invalid decimal timestamp {row['t']!r}") from None
-    if not lines:
-        raise ValueError("no samples")
     trace = {key: np.array(values) for key, values in samples.items()}
     t = trace["t"]
     violations = np.flatnonzero(t[1:] <= t[:-1])
@@ -149,16 +147,22 @@ def main() -> None:
         ranges = []
         for (_, label), directory in sources:
             path = directory / f"{case}.csv"
+            source = f"{case} ({label or 'pojedynczy'}): {path}"
             try:
                 trace = load(path, a.max_gap_seconds)
-                if comparison:
-                    t = trace["t"]
-                    ranges.append((float(t[0]), float(t[-1])))
             except ValueError as exc:
-                ap.error(f"{case} ({label or 'pojedynczy'}): {path}: {exc}")
+                ap.error(f"{source}: {exc}")
+            t = trace["t"]
+            if comparison:
+                if t.size < 2:
+                    coverage_errors.append(f"{source}: expected at least 2 samples, got {t.size}")
+                    continue
+                ranges.append((float(t[0]), float(t[-1])))
+            elif not t.size:
+                ap.error(f"{source}: no samples")
             case_traces.append(trace)
         traces[case] = case_traces
-        if comparison and ranges[0] != ranges[1]:
+        if len(ranges) == 2 and ranges[0] != ranges[1]:
             (before_start, before_end), (after_start, after_end) = ranges
             uncovered_sides = []
             if before_start > after_start or before_end < after_end:
