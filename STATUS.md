@@ -4312,3 +4312,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie budżety GIS i testy z tools/perf przez wgpy.cmd.
 - Krok 4. Audio 390 testów (jedno istniejące ostrzeżenie Welcha), budżety GIS 77 testów, perf 200 testów. Wszystkie zestawy zakończyły się kodem 0.
 - Następny krok: `Get-Content artifacts/codex-b680-s25/po/pomiary.json`, obejrzeć PNG z obu wadliwych wejść i archiwum High, opublikować WYNIKI.md.
+- Krok 5. Obejrzano widma przed i po dla obu wadliwych WAV oraz archiwalne pary High clear i overcast. Raport i dowody skopiowano do centralnego katalogu, zweryfikowano SHA-256 57 plików. Świeże kadry #12 pozostają UNVERIFIED. Kafle do odświeżenia · 0.
+- Następny krok lidera po publikacji #12 · `git show 942437c9e`, następnie regresja audio i planowa kontrola Unity według `artifacts/codex-b680-s25/WYNIKI.md`.
