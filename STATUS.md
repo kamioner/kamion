@@ -4155,3 +4155,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b651-s25 — B-651, wdrożenie i regresje
 - Wdrożono `B > R` i `B >= 0,96 × G` w gałęzi od luminancji powyżej 35%. ADR 0080 opisuje regułę, a dziewięć regresji sprawdza bramkę i współdzieloną maskę. Zaliczono 162 testy GIS, w tym cztery wymagane moduły budżetowe.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b651-s25/proba.py po C:/Users/matma/Documents/Claude/kamion/artifacts`.
+
+### codex-b651-s25 — B-651, odbiór i przekazanie
+- PASS offline. Neutralne RGB 110 i 85 dają 0% i kod 1, obie kontrole 40% i kod 0. Archiwum High daje po 7/7 dla clear i overcast, z tymi samymi próbkami asfaltu. Audio 363/363, perf 179/179. Obejrzano trzy PNG. Unity 0 uruchomień, kafle do odświeżenia 0.
+- Raport i dowody skopiowano do centralnego `artifacts/codex-b651-s25` i sprawdzono SHA-256. Następny krok lidera po publikacji #12: `git diff a2ed70dd5..codex-b651-s25`, integracja oraz kontrola High na istniejącym imporcie według komend w WYNIKI.md.
