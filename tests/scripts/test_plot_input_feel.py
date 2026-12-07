@@ -60,7 +60,7 @@ def test_missing_single_trace_does_not_produce_an_empty_plot(tmp_path, monkeypat
 def test_invalid_plot_values_block_the_entire_batch(tmp_path, monkeypatch, capsys, column, bad_value, diagnostic):
     before, after, out = (tmp_path / name for name in ("before", "after", "out"))
     for directory in (before, after):
-        write_trace(directory, "complete")
+        write_trace(directory, "complete", times=(0, 1))
         write_trace(directory, "invalid", times=range(102))
     invalid_path = after / "invalid.csv"
     with invalid_path.open(newline="") as stream:
@@ -217,10 +217,37 @@ def test_non_increasing_timestamps_block_the_entire_batch(
     assert not list(out.glob("*.png"))
 
 
-@pytest.mark.parametrize("comparison", [False, True])
-@pytest.mark.parametrize(("before_times", "after_times"), [
-    ((0, 1, 2), (0, 0.5, 1, 1.5, 2)),
-    ((0,), (0,)),
+@pytest.mark.parametrize(("before_times", "after_times", "invalid_sides"), [
+    ((0,), (0,), ("przed", "po")),
+    ((0,), range(1500), ("przed",)),
+    (range(1500), (0,), ("po",)),
+    ((), (0, 1), ("przed",)),
+])
+def test_too_few_comparison_samples_block_the_entire_batch(
+    tmp_path, monkeypatch, capsys, before_times, after_times, invalid_sides
+):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    write_trace(before, "short", times=before_times)
+    write_trace(after, "short", times=after_times)
+    for directory in (before, after):
+        write_trace(directory, "complete", times=(0, 1))
+
+    with pytest.raises(SystemExit) as result:
+        run_plot(monkeypatch, [before, after], "complete,short", out)
+
+    assert result.value.code == 2
+    error = capsys.readouterr().err
+    for side in invalid_sides:
+        directory, times = (before, before_times) if side == "przed" else (after, after_times)
+        assert f"short ({side}): {directory / 'short.csv'}: expected at least 2 samples, got {len(times)}" in error
+    assert not out.exists()
+
+
+@pytest.mark.parametrize(("comparison", "before_times", "after_times"), [
+    (False, (0,), (0,)),
+    (False, (0, 1, 2), (0, 0.5, 1, 1.5, 2)),
+    (True, ("0.01", "0.03"), ("0.01", "0.03")),
+    (True, (0, 1, 2), (0, 0.5, 1, 1.5, 2)),
 ])
 def test_complete_traces_publish_the_expected_series(tmp_path, monkeypatch, comparison, before_times, after_times):
     before, after, out = (tmp_path / name for name in ("before", "after", "out"))
@@ -238,7 +265,8 @@ def test_complete_traces_publish_the_expected_series(tmp_path, monkeypatch, comp
         return savefig(fig, *args, **kwargs)
 
     monkeypatch.setattr(plot_input_feel.plt.Figure, "savefig", inspect_plot)
-    run_plot(monkeypatch, dirs, "case", out)
+    options = ("--max-gap-seconds", "0.02") if comparison and len(before_times) == 2 else ()
+    run_plot(monkeypatch, dirs, "case", out, *options)
 
     assert (out / "case.png").is_file()
     assert observed == ([([0, 1], ["przed", "po"])] if comparison else [([1], [])])

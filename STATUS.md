@@ -4399,3 +4399,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b699-s25 — B-699, rozpoznanie
 - Raport rundy 146, HANDOVER, ADR 0312 i historia kodu potwierdzają brak minimalnej liczby próbek A/B. Zebrano archiwalną parę `keylc80` z rundy 129 jako wejście do sondy.
 - Następny krok po dodaniu przypadków regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_plot_input_feel.py -k too_few`.
+
+### codex-b699-s25 — B-699, odtworzenie regresji
+- Cztery nowe próby potwierdziły brak wymaganej bramki lub diagnostyki dla wejść 1+1, 1+1500, 1500+1 i 0+2. Log w `artifacts/codex-b699-s25/pytest-przed.log`.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_plot_input_feel.py`.
