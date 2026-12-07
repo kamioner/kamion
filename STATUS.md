@@ -4017,3 +4017,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed zmianą odtworzyła 0% (30/60) i 100% (60/30) klatek powyżej 1,5× celu. Obie pary podały kod 0 i zapisały raport. Pierwszą próbę sondy uzupełniono o wymagane metadane fixture.
 - Następny krok: `git diff -- tools/perf/src/perfgate/cli.py tools/perf/tests/test_report.py`.
+
+- Krok 3. CLI porównuje oba cele przed bootstrapem. Sonda po zmianie potwierdziła 2 odmowy bez tabeli i zapisu oraz 4 zgodne raporty z identycznymi wierszami metryk. Dodano regresje CLI.
+- Następny krok: z `tools/perf` uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`, potem z katalogu worktree bramki GIS i audio.

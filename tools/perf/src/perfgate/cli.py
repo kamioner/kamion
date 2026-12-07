@@ -54,11 +54,18 @@ def cmd_report(args) -> int:
 
 
 def cmd_compare(args) -> int:
-    run_a, tf, ft_a, gpu_a = _load_frames(Path(args.dir_a), args.warmup_s)
-    run_b, _, ft_b, gpu_b = _load_frames(Path(args.dir_b), args.warmup_s)
-    target_ms = 1000.0 / tf
+    _, target_a, ft_a, gpu_a = _load_frames(Path(args.dir_a), args.warmup_s)
+    _, target_b, ft_b, gpu_b = _load_frames(Path(args.dir_b), args.warmup_s)
+    if target_a != target_b:
+        print(
+            f"BŁĄD: porównanie wymaga zgodnych celów FPS. "
+            f"A ({args.dir_a}): {target_a} FPS, B ({args.dir_b}): {target_b} FPS.",
+            file=sys.stderr,
+        )
+        return 2
+    target_ms = 1000.0 / target_a
     comps = compare_runs(ft_a, ft_b, target_ms, gpu_a, gpu_b, boot=args.boot, seed=args.seed)
-    print(f"# porównanie: A = {args.dir_a}  vs  B = {args.dir_b}  (cel {tf} FPS = {target_ms:.3f} ms)")
+    print(f"# porównanie: A = {args.dir_a}  vs  B = {args.dir_b}  (cel {target_a} FPS = {target_ms:.3f} ms)")
     print(f"# bootstrap B={args.boot}, seed={args.seed}; CI 95 % różnicy B - A")
     print("")
     print(f"| metryka | A | B | diff (B-A) | CI95 lo | CI95 hi | werdykt |")

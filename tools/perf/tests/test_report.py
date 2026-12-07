@@ -89,6 +89,59 @@ def test_cli_compare(tmp_path):
     assert main(["compare", str(da), str(db), "--boot", "1000", "--warmup-s", "0"]) == 0
 
 
+def _write_compare_run(path, target):
+    run = write_run_dir(path, make_rows([32.0] * 800))
+    (run / "metrics.json").write_text(
+        json.dumps({"serial": "fixture", "timestamp": "fixture", "requestedFps": target}),
+        encoding="utf-8",
+    )
+    return run
+
+
+@pytest.mark.parametrize("target_a,target_b", [(30, 60), (60, 30)])
+def test_cli_compare_rejects_different_targets_before_bootstrap(
+    tmp_path, capsys, monkeypatch, target_a, target_b,
+):
+    a = _write_compare_run(tmp_path / "A", target_a)
+    b = _write_compare_run(tmp_path / "B", target_b)
+    out = tmp_path / "compare.md"
+
+    def unexpected_bootstrap(*args, **kwargs):
+        pytest.fail("Wywołano bootstrap dla różnych celów FPS")
+
+    monkeypatch.setattr("perfgate.cli.compare_runs", unexpected_bootstrap)
+    assert main(["compare", str(a), str(b), "--warmup-s", "0", "--out", str(out)]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert f"A ({a}): {target_a} FPS" in captured.err
+    assert f"B ({b}): {target_b} FPS" in captured.err
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("target,over,pacing,fallback_side", [
+    (30, "0.000", "1.333", None),
+    (60, "100.000", "15.333", None),
+    (60, "100.000", "15.333", "A"),
+    (60, "100.000", "15.333", "B"),
+])
+def test_cli_compare_uses_equal_requested_targets(tmp_path, capsys, target, over, pacing, fallback_side):
+    a = _write_compare_run(tmp_path / "A", target)
+    b = _write_compare_run(tmp_path / "B", target)
+    if fallback_side:
+        (tmp_path / fallback_side / "summary.json").write_text(
+            json.dumps({"targetFps": 30, "capFallback": "thermal"}), encoding="utf-8",
+        )
+    out = tmp_path / "compare.md"
+
+    assert main(["compare", str(a), str(b), "--warmup-s", "0", "--boot", "32", "--out", str(out)]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert f"cel {target} FPS" in captured.out
+    assert f"| over_1_5x_pct | {over} | {over} |" in captured.out
+    assert f"| pacing_mad_ms | {pacing} | {pacing} |" in captured.out
+    assert out.exists()
+
+
 def test_cli_history(tmp_path):
     root = tmp_path / "hist"
     write_run_dir(root / "r1", make_rows([33.333] * 300))
