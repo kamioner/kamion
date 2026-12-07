@@ -4005,3 +4005,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/licenses/tests/test_audit.py -k html_comments`
 - Krok 2. Dziewięć prób CLI z pojedynczym śledzonym PNG dało 5 błędów i 4 wyniki zgodne z kryterium na kodzie bazowym. Log w `artifacts/codex-b625-s25/pytest-before.log`.
 - Następny krok po pominięciu komentarzy w parserze: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/licenses/tests/test_audit.py -k html_comments`
+- Krok 3. Audyt filtruje komentarze HTML przed wykrywaniem nagłówków i wpisów, zachowując podziały wierszy. Regresje CLI: 9/9.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/licenses/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
