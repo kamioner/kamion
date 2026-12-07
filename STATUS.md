@@ -4122,3 +4122,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b644-s25 — B-644, odbiór offline
 - Po zmianie kontrola zachowuje kod 0, 4 wiersze i 9 plików o tych samych SHA-256. Kopia i ponowny zapis wracają z kodem 2, wskazują obie kamery i ścieżki, tworzą 0 produktów. Pytest 102/102, w tym cztery zestawy budżetowe. Obejrzano PNG High clear i overcast.
 - Unity i kafle: 0 uruchomień, 0 do odświeżenia. Raport: `artifacts/codex-b644-s25/WYNIKI.md`. Następny krok lidera po publikacji #12: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b644-odbior` po sprawdzeniu PHONE_RUN.
+
+### codex-b647-s25 — B-647, odtworzenie offline
+- Runda 124, HANDOVER i historia skryptu potwierdzają otwarte B-647. Na kopiach pary ADR 0291 kontrola, różna szerokość, różna wysokość, tier Low i brak wymiarów dały kod 0.
+- Następny krok po wdrożeniu kontroli: `pwsh -NoProfile -File artifacts/codex-b647-s25/proba.ps1 -Etap po`.
