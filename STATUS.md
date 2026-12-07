@@ -4323,3 +4323,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tools/audio/tyre_slip_scan.py tools/audio/tests/test_tyre_slip_scan.py docs/adr/0145-tyre-scrub-squeal.md` po wdrożeniu walidacji.
 - Krok 3. Skaner sprawdza oba nagłówki i waliduje wartości w tym samym oknie co koła i sprzęg. Dodano regresje CLI obu kolumn oraz opis kontraktu w ADR 0145.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b681-s25/proba.ps1 -Faza po`, potem audio, GIS i perf przez wgpy.cmd.
+- Krok 4. Próba po zmianie spełnia 12/12 odrzuceń i zachowuje poprawny przebieg. Cztery kontrole i raport z archiwalnego śladu runnera (6000 rekordów) są zgodne bajtowo. Audio 392, GIS 77 i perf 200 zdanych. Audio zgłosiło jedno ostrzeżenie Welcha. Obejrzano PNG CLI oraz archiwum High w obu warunkach.
+- Następny krok: `Get-Content artifacts/codex-b681-s25/WYNIKI.md` po uzupełnieniu wyników i zweryfikowaniu centralnej kopii.
