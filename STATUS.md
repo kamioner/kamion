@@ -4059,3 +4059,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Raport i 10 plików dowodowych zapisano lokalnie i skopiowano do centralnych artefaktów. Sprawdzono skróty kopii. W raporcie są proponowane statusy oraz instrukcja kontroli #12.
 - Następny krok lidera po publikacji #12: `git diff 4ddd169a8..codex-b633-s25`, następnie integracja i odbiór według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-b636-s25 · B-636
+
+- Krok 1. Raporty rundy 119, HANDOVER, ADR 0195 i historia kodu potwierdzają otwarte B-636. Analizator nadal mnoży liczbę próbek blokady przez globalną medianę. B-558 już sprawdza kanały, a B-621 waliduje czas postoju.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r119-s25/proba.py' artifacts/codex-b636-s25/przed-r119`.
+
+- Krok 2. Sonda rundy 119 odtworzyła bazę na tym worktree. Trzeci ślad 10 ms daje 0,080 s i FAIL, a 5/20 ms daje 0,040 s i PASS. Droga hamowania jest w obu seriach taka sama.
+- Następny krok: `git diff -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py docs/adr/0195*` po poprawce.
+
+- Krok 3. Zsumowano odstępy kończące się w próbkach blokady. Dodano walidację osi straight080, diagnostykę w JSON i Markdown, regresje CLI oraz opis konwencji w ADR 0195.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Sonda przed/po potwierdziła 0,040 → 0,085 s i PASS → FAIL dla nieregularnego śladu oraz kompletność 2/3 w obu zakresach. Zgodne są hashe 15 par wejść. Obejrzano obie plansze i archiwum High. Pierwszy test duplikatu używał zaokrąglonego znacznika, który oznaczał cofnięcie. Poprawiono wejście, kopiując dokładny znacznik poprzedniego wiersza.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie perf i audio.
+
+- Krok 5. Odbiór offline zakończony. Przeszło 130 testów telemetrii, 77 GIS, 154 perf i 354 audio (jedno istniejące ostrzeżenie Welcha). Raport WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256 wszystkich 114 kopii.
+- Następny krok lidera po publikacji #12: `git diff 11e0b5ce6..codex-b636-s25`, integracja i seria straight080 zgodnie z centralnym `artifacts/codex-b636-s25/WYNIKI.md`. Świeże kadry i wynik playera #12 UNVERIFIED. Kafle do odświeżenia: 0.

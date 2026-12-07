@@ -79,6 +79,100 @@ def write_drive(root, name, *, proxy, variation=0, fault=None, velocity_fault=No
                              *(velocity[axis] for axis in columns), *config])
 
 
+def read_straight_series(root):
+    completed = subprocess.run(
+        [sys.executable, '-B', gate12_telemetry.__file__, str(root)],
+        capture_output=True, check=False,
+    )
+    assert completed.returncode == 0, completed.stderr
+    assert not completed.stderr
+    report = (root / 'gate12-summary.json').read_text(encoding='utf-8')
+    return json.loads(report, parse_constant=lambda value: pytest.fail(value))['devices']['synthetic']
+
+
+@pytest.mark.parametrize(('irregular', 'lock_rows', 'expected_lock', 'passed'), [
+    (False, 8, 0.080, False),
+    (True, 8, 0.085, False),
+    (False, 0, 0.000, True),
+    (True, 0, 0.000, True),
+    (False, 5, 0.050, True),
+])
+def test_straight_lock_time_uses_sample_intervals(tmp_path, irregular, lock_rows, expected_lock, passed):
+    for index in range(1, 4):
+        write_drive(tmp_path, f's080_solo_{index}', proxy=False)
+    trace = tmp_path / 'synthetic/s080_solo_3/telemetry/drive-test.csv'
+    with trace.open(newline='', encoding='utf-8') as stream:
+        header, *rows = csv.reader(stream)
+    front_left = header.index('front_L_slip')
+    front_right = header.index('front_R_slip')
+    for index, row in enumerate(rows):
+        stamp_ms = index * 10 - (index % 3) * 5 if irregular else index * 10
+        row[0] = f'{stamp_ms / 1000:.3f}'
+        if 2000 <= index < 2000 + lock_rows:
+            row[front_left] = row[front_right] = '-0.75'
+    with trace.open('w', newline='', encoding='utf-8') as stream:
+        csv.writer(stream).writerows([header, *rows])
+
+    series = read_straight_series(tmp_path)
+    physics = series['s080_solo_3']['physics']
+    assert physics['pass'] is passed
+    assert physics['wheel_lock_time_s'] == pytest.approx(expected_lock)
+    assert physics['max_abs_slip'] == (0.75 if lock_rows else 0)
+    assert physics['wheel_slip_coverage'] == 'COMPLETE'
+    assert physics['stop_distance_m'] == series['s080_solo_1']['physics']['stop_distance_m']
+    for repeat in series['_repeatability_0_80'].values():
+        assert repeat['status'] == ('PASS' if passed else 'INCOMPLETE')
+        assert len(repeat['values']) == (3 if passed else 2)
+
+
+@pytest.mark.parametrize(('stamp', 'reason', 'location'), [
+    ('', 'empty_value', 'sample 2001'),
+    ('broken', 'invalid_number', 'sample 2001'),
+    ('NaN', 'non_finite', 'sample 2001'),
+    ('inf', 'non_finite', 'sample 2001'),
+    ('19.99', 'duplicate_time', 'sample 2001'),
+    ('19.98', 'time_reversal', 'sample 2001'),
+    (None, 'missing_column', 'CSV header'),
+    (None, 'no_samples', 'after CSV header'),
+])
+def test_invalid_straight_time_excludes_only_bad_run(tmp_path, stamp, reason, location):
+    for index in range(1, 4):
+        write_drive(tmp_path, f's080_solo_{index}', proxy=False)
+    trace = tmp_path / 'synthetic/s080_solo_3/telemetry/drive-test.csv'
+    with trace.open(newline='', encoding='utf-8') as stream:
+        header, *rows = csv.reader(stream)
+    if reason == 'missing_column':
+        header = header[1:]
+        rows = [row[1:] for row in rows]
+    elif reason == 'no_samples':
+        rows = []
+    else:
+        if reason == 'duplicate_time':
+            stamp = rows[1999][0]
+        rows[2000][0] = stamp
+    with trace.open('w', newline='', encoding='utf-8') as stream:
+        csv.writer(stream).writerows([header, *rows])
+
+    series = read_straight_series(tmp_path)
+    assert all(series[f's080_solo_{index}']['physics']['pass'] for index in (1, 2))
+    bad_run = series['s080_solo_3']
+    physics = bad_run['physics']
+    assert not physics['pass']
+    assert 'wheel_lock_time_s' not in physics
+    assert physics['samples'] == len(rows)
+    sample = 2001 if stamp is not None else None
+    expected = {'field': 't', 'reason': reason, 'sample': sample, 'value': stamp,
+                'file': bad_run['telemetry_csv']}
+    if sample is None:
+        expected['location'] = location
+    assert physics['straight_time_error'] == expected
+    for repeat in series['_repeatability_0_80'].values():
+        assert repeat['status'] == 'INCOMPLETE'
+        assert len(repeat['values']) == 2
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    assert f"| FAIL | t ({reason.replace('_', ' ')}), {location}, {bad_run['telemetry_csv']} |" in report
+
+
 @pytest.mark.parametrize(
     ('prefix', 'section', 'metric'),
     [
