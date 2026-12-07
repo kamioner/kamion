@@ -523,6 +523,74 @@ def test_montage_uses_ortho_coverage_in_camera_window(kind, heading, case, tmp_p
             globals_["_ORTHO"].close()
 
 
+@pytest.mark.parametrize("crs", ["EPSG:3857", None])
+def test_ortho_commands_reject_wrong_crs_and_keep_published_jpegs(crs, tmp_path, monkeypatch, capsys):
+    cameras = tmp_path / "cameras"
+    cameras.mkdir()
+    (cameras / "audit_cameras.index.csv").write_text(
+        "id,E,N,heading_deg,kind,lat,lon\n"
+        "au_road,0,0,45,road,53,23\n"
+        "au_top,0,0,0,rondo_above,53,23\n",
+        encoding="utf-8",
+    )
+    manifest = tmp_path / "manifest.jsonl"
+    manifest.write_text("", encoding="utf-8")
+    for camera in ("au_road", "au_top"):
+        Image.new("RGB", (480, 270), (83, 97, 112)).save(tmp_path / f"{camera}.png")
+
+    def write_raster(name, raster_crs):
+        path = tmp_path / name
+        with rasterio.open(
+            path, "w", driver="GTiff", width=512, height=512, count=3, dtype="uint8",
+            crs=raster_crs, transform=from_origin(777995 - 128, 596223 + 128, 0.5, 0.5),
+        ) as dataset:
+            dataset.write(np.full((3, 512, 512), 110, dtype=np.uint8))
+        return path
+
+    valid = write_raster("valid.tif", "EPSG:2180")
+    invalid = write_raster("invalid.tif", crs)
+
+    def invoke(command, raster):
+        main = runpy.run_path(str(SCRIPT))["main"]
+        globals_ = main.__globals__
+        monkeypatch.setitem(globals_, "AUD", tmp_path)
+        monkeypatch.setitem(globals_, "raw", lambda path: raster if path.endswith(".tif") else manifest)
+        args = ["au_road", "au_top", "--render-dir", str(tmp_path)] if command == "montage" else ["au_road"]
+        monkeypatch.setattr(sys, "argv", [str(SCRIPT), command, *args])
+        try:
+            return main(), capsys.readouterr()
+        finally:
+            if globals_["_ORTHO"] is not None:
+                globals_["_ORTHO"].close()
+
+    def jpeg_hashes():
+        return {p.relative_to(tmp_path).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in tmp_path.glob("*/*.jpg")}
+
+    def check_rejection(command):
+        code, messages = invoke(command, invalid)
+        assert code == 1
+        assert not messages.out
+        assert messages.err.startswith(f"{command}: ")
+        assert str(invalid) in messages.err
+        assert f"has CRS {crs or 'missing'}; expected EPSG:2180" in messages.err
+
+    for command in ("montage", "ortho"):
+        check_rejection(command)
+    assert jpeg_hashes() == {}
+
+    code, messages = invoke("montage", valid)
+    assert code == 0
+    assert messages.out.count("coverage=100%") == 2
+    assert invoke("ortho", valid)[0] == 0
+    published = jpeg_hashes()
+    assert published.keys() == {"montage/au_road.jpg", "montage/au_top.jpg", "ortho/au_road.jpg"}
+
+    for command in ("montage", "ortho"):
+        check_rejection(command)
+        assert jpeg_hashes() == published
+
+
 def test_ortho_coverage_excludes_pixels_outside_rotated_crop(tmp_path, monkeypatch, capsys):
     main = runpy.run_path(str(SCRIPT))["main"]
     globals_ = main.__globals__
