@@ -6,17 +6,18 @@ usage: uv run --project tools/worldgen python scripts/dark-accents.py <render di
 
 Sets without world frames report n=0 and null for unavailable aggregate values.
 Frames without enough grass pixels report grass_sat as null.
-Sets with unreadable frames report status "partial" and a list of errors.
+Sets with rejected frames report status "partial" and a list of errors.
 The CLI still writes the report and exits with code 2 if any set is partial.
 Comparison requires matching, nonempty sets of measured camera IDs, matching
-native dimensions per ID, and distinct full-resolution RGB frames within each
-directory. Its JSON report contains
+native dimensions per ID, fully opaque frames, and distinct full-resolution RGB
+frames within each directory. Its JSON report contains
 `comparison` and `sets`, even when the comparison is incomplete.
 """
 import argparse
 import hashlib
 import json
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -47,7 +48,37 @@ def frame_stats(im: Image.Image, width=1024):
             "lt28": float((y < 28).mean() * 100), "sat50": float(np.median(sat))}
 
 
-def set_stats(d: Path, *, check_duplicates=False, native_sizes=None):
+def has_transparent_pixels_16bit(path: Path, color_key):
+    # Pillow reduces 16-bit RGB and alpha samples to 8 bits on load.
+    # Use the worldgen PNG driver for this uncommon input.
+    import rasterio
+    from rasterio.errors import NotGeoreferencedWarning
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", NotGeoreferencedWarning)
+        with rasterio.open(path, driver="PNG") as png:
+            if color_key is None:
+                alpha = png.read(png.count)
+                return np.any(alpha != np.iinfo(alpha.dtype).max)
+            rgb = png.read((1, 2, 3))
+            return np.any(np.all(rgb == np.asarray(color_key)[:, None, None], axis=0))
+
+
+def has_transparent_pixels(image: Image.Image, path: Path, *, native_16bit):
+    has_alpha = "A" in image.getbands()
+    color_key = image.info.get("transparency")
+    if color_key is None and not has_alpha:
+        return False
+    if image.mode == "I;16":
+        return np.any(np.asarray(image) == color_key)
+    if native_16bit:
+        return has_transparent_pixels_16bit(path, color_key)
+    if has_alpha:
+        return image.getchannel("A").getextrema()[0] < 255
+    return image.convert("RGBA").getchannel("A").getextrema()[0] < 255
+
+
+def set_stats(d: Path, *, require_opaque=False, check_duplicates=False, native_sizes=None):
     frames = {}
     errors = []
     ids_by_pixels = {}
@@ -57,8 +88,14 @@ def set_stats(d: Path, *, check_duplicates=False, native_sizes=None):
                 or camera_id.endswith("_mask") or "envcube" in camera_id):
             continue
         try:
-            with Image.open(p) as source:
-                im = source.convert("RGB")
+            with p.open("rb") as stream:
+                # The PNG IHDR bit depth is the first byte after the dimensions.
+                header = stream.read(25) if require_opaque else b""
+                native_16bit = header[:8] == b"\x89PNG\r\n\x1a\n" and header[24:25] == b"\x10"
+                with Image.open(stream) as source:
+                    if require_opaque and has_transparent_pixels(source, p, native_16bit=native_16bit):
+                        raise ValueError("frame contains transparent or translucent pixels")
+                    im = source.convert("RGB")
             native_size = im.size
             if check_duplicates:
                 pixel_key = (native_size, hashlib.sha256(im.tobytes()).digest())
@@ -132,13 +169,13 @@ if __name__ == "__main__":
     parser.add_argument("dirs", nargs="*", type=Path, metavar="DIR")
     parser.add_argument("--json", type=Path, metavar="OUT")
     parser.add_argument("--compare", action="store_true",
-                        help="compare camera coverage and native dimensions and check for duplicate frames")
+                        help="compare camera coverage and native dimensions, requiring opaque, distinct frames")
     args = parser.parse_intermixed_args()
     if args.compare and len(args.dirs) != 2:
         parser.error("--compare requires exactly two directories: baseline and candidate")
     native_sizes = [{}, {}] if args.compare else [None] * len(args.dirs)
     res = [
-        set_stats(d, check_duplicates=args.compare, native_sizes=sizes)
+        set_stats(d, require_opaque=args.compare, check_duplicates=args.compare, native_sizes=sizes)
         for d, sizes in zip(args.dirs, native_sizes, strict=True)
     ]
     for r in res:

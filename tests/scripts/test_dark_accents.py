@@ -1,8 +1,10 @@
 import json
 import runpy
+import struct
 import subprocess
 import sys
 import warnings
+import zlib
 from pathlib import Path
 
 import pytest
@@ -266,7 +268,6 @@ def test_compare_reports_duplicate_rgb_frames_and_keeps_metrics(tmp_path, side, 
     else:
         if copy_kind == "rgba":
             image = image.convert("RGBA")
-            image.putalpha(0)
         image.save(duplicate, compress_level=9)
         assert duplicate.read_bytes() != original.read_bytes()
 
@@ -291,6 +292,106 @@ def test_compare_reports_duplicate_rgb_frames_and_keeps_metrics(tmp_path, side, 
         assert row.pop("duplicate_camera_ids", None) == ([["edge-a", "edge-b"]] if row["dir"] == str(folder) else None)
         assert row["n"] == 2
     assert report["sets"] == measured_sets
+
+
+@pytest.mark.parametrize("side", ["baseline", "candidate"])
+@pytest.mark.parametrize(
+    "mode,color,transparency,rejected",
+    [
+        ("RGBA", (64, 64, 64, 0), None, True),
+        ("RGBA", (64, 64, 64, 254), None, True),
+        ("RGBA", (64, 64, 64, 255), None, False),
+        ("LA", (64, 254), None, True),
+        ("P", 1, bytes([255, 254]), True),
+        ("P", 1, bytes([0, 255]), False),
+        ("RGB", (64, 64, 64), (64, 64, 64), True),
+        ("RGB", (64, 64, 64), (65, 65, 65), False),
+        ("I;16", 1024, 1024, True),
+        ("I;16", 1024, 1025, False),
+    ],
+)
+def test_compare_requires_effective_opacity_at_native_size(
+    tmp_path, side, mode, color, transparency, rejected,
+):
+    baseline, candidate = (tmp_path / name for name in ("baseline", "candidate"))
+    size = (2048, 32)
+    for folder in (baseline, candidate):
+        folder.mkdir()
+        Image.new("RGB", size, (64, 64, 64)).save(folder / "edge-a.png")
+        Image.new("RGB", size, (128, 128, 128)).save(folder / "edge-b.png")
+
+    folder = tmp_path / side
+    image = Image.new(mode, size)
+    if mode == "P":
+        image.putpalette([0, 0, 0, 64, 64, 64, 32, 32, 32])
+    opaque = {
+        "RGBA": (64, 64, 64, 255), "LA": (64, 255), "P": 2,
+        "RGB": (32, 32, 32), "I;16": 1030,
+    }
+    image.paste(opaque[mode], (0, 0, *size))
+    image.putpixel((0, 0), color)
+    save_options = {} if transparency is None else {"transparency": transparency}
+    image.save(folder / "edge-a.png", **save_options)
+
+    output = tmp_path / "report.json"
+    command = [sys.executable, "-X", "utf8", "-B", str(SCRIPT), str(baseline), str(candidate),
+               "--json", str(output)]
+    measured = subprocess.run(command, capture_output=True, encoding="utf-8", check=False)
+    assert measured.returncode == 0
+    measured_sets = json.loads(output.read_bytes(), parse_constant=reject_nonfinite)
+    assert [row["n"] for row in measured_sets] == [2, 2]
+
+    result = subprocess.run([*command, "--compare"], capture_output=True, encoding="utf-8", check=False)
+    assert result.returncode == (2 if rejected else 0)
+    report = json.loads(output.read_bytes(), parse_constant=reject_nonfinite)
+    status = "incomplete" if rejected else "complete"
+    assert report["comparison"] == {
+        "status": status, "missing_ids": ["edge-a"] if rejected and side == "candidate" else [],
+        "extra_ids": ["edge-a"] if rejected and side == "baseline" else [],
+        "empty_dirs": [], "dimension_mismatches": [],
+    }
+    if rejected:
+        assert f"{folder}: edge-a.png: ValueError: frame contains transparent or translucent pixels" in result.stderr
+        affected = next(row for row in report["sets"] if row["dir"] == str(folder))
+        assert affected["status"] == "partial"
+        assert affected["n"] == 1
+        assert [error["camera_id"] for error in affected["errors"]] == ["edge-a"]
+        assert list(affected["frames"]) == ["edge-b"]
+        assert affected["mean"]["p10"] == affected["mean"]["p50"] == 50.20
+        other_index = 1 if side == "baseline" else 0
+        assert report["sets"][other_index] == measured_sets[other_index]
+    else:
+        assert result.stderr == ""
+        assert report["sets"] == measured_sets
+
+
+@pytest.mark.parametrize(
+    "color_type,samples,color_key,rejected",
+    [
+        (6, (100, 200, 300, 65534), None, True),
+        (6, (100, 200, 300, 65535), None, False),
+        (4, (300, 65534), None, True),
+        (4, (300, 65535), None, False),
+        (2, (100, 200, 300), (100, 200, 300), True),
+        (2, (100, 200, 300), (101, 200, 300), False),
+    ],
+)
+def test_opacity_uses_full_precision_for_16bit_png(tmp_path, color_type, samples, color_key, rejected):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    header = struct.pack(">IIBBBBB", 1, 1, 16, color_type, 0, 0, 0)
+    trns = chunk(b"tRNS", struct.pack(">3H", *color_key)) if color_key else b""
+    pixels = zlib.compress(b"\x00" + struct.pack(f">{len(samples)}H", *samples))
+    (tmp_path / "edge.png").write_bytes(
+        b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + trns + chunk(b"IDAT", pixels) + chunk(b"IEND", b"")
+    )
+    set_stats = runpy.run_path(str(SCRIPT))["set_stats"]
+
+    result = set_stats(tmp_path, require_opaque=True)
+
+    assert result["n"] == (0 if rejected else 1)
+    assert bool(result.get("errors")) == rejected
 
 
 def test_compare_uses_full_resolution_pixels_and_dimensions(tmp_path):
