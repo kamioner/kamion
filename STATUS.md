@@ -4036,3 +4036,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano próg 100 odczytów GPU, pokrycie w Markdown, opis ADR i siedem wariantów regresji CLI.
 - Następny krok z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+
+- Krok 4. Przeszło 154 testów perfgate. Sonda przed/po potwierdziła granicę 99/100, rozrzedzoną bazę i serię mieszaną. Porównano 84 hashe wejść, obejrzano planszę i archiwum High.
+- Następny krok: `Get-Content artifacts/codex-b630-s25/pytest-gis.log,artifacts/codex-b630-s25/pytest-audio.log` po zakończeniu obu testów, następnie spisać odbiór.
