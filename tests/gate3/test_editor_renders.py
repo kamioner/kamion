@@ -78,7 +78,8 @@ def test_required_editor_renders(tmp_path, overcast, reused, code, covered, miss
 
 @pytest.mark.parametrize(
     "case, code, pairs_checked",
-    [("different", 0, 1), ("copy", 1, 1), ("reencoded", 1, 1), ("dimensions", 0, 1),
+    [("different", 0, 1), ("copy", 1, 1), ("reencoded", 1, 1),
+     ("dimensions-copy", 1, 0), ("dimensions-different", 1, 0), ("dimensions-different-reversed", 1, 0),
      ("missing", 1, 0), ("unreadable", 1, 0), ("clear_only", 0, None), ("overcast_only", 0, None)],
 )
 @pytest.mark.usefixtures("valid_audit")
@@ -99,14 +100,16 @@ def test_editor_weather_evidence(tmp_path, case, code, pairs_checked):
         with Image.open(clear) as image:
             image.convert("RGBA").save(overcast, compress_level=0, pnginfo=metadata)
         assert clear.read_bytes() != overcast.read_bytes()
-    elif case == "dimensions":
-        Image.new("RGB", (2, 8), "gray").save(overcast)
+    elif case.startswith("dimensions"):
+        Image.new("RGB", (2, 8), "gray" if case == "dimensions-copy" else "silver").save(overcast)
     elif case == "unreadable":
         overcast.write_bytes(b"broken PNG")
     elif case != "missing":
         Image.new("RGB", (4, 4), "silver").save(overcast)
 
     lights = case.removesuffix("_only") if case.endswith("_only") else "clear,overcast"
+    if case.endswith("-reversed"):
+        lights = "overcast,clear"
     if pairs_checked is None:
         # A matching file for an unrequested weather must have no effect.
         shutil.copyfile(clear, overcast)
@@ -129,17 +132,29 @@ def test_editor_weather_evidence(tmp_path, case, code, pairs_checked):
         return
     check = checks["editor_weather_pairs"]
     assert check["pairs_checked"] == pairs_checked
+    pair = {
+        "camera": "Route_A", "tier": "High",
+        "clear": "High-clear/route-a.png", "overcast": "High-overcast/route-a.png",
+    }
     if case in ("copy", "reencoded"):
         assert check["verdict"] == "FAIL"
-        assert check["duplicates"] == [{
-            "camera": "Route_A", "tier": "High",
-            "clear": "High-clear/route-a.png", "overcast": "High-overcast/route-a.png",
-        }]
+        assert check["duplicates"] == [pair]
+        assert check["dimension_mismatches"] == []
         assert "no independent weather evidence" in report
         assert all(f"`{path}`" in report for path in ("High-clear/route-a.png", "High-overcast/route-a.png"))
+    elif case.startswith("dimensions"):
+        assert check["verdict"] == "FAIL"
+        assert check["duplicates"] == []
+        assert check["dimension_mismatches"] == [dict(pair, clear_size=[4, 4], overcast_size=[2, 8])]
+        assert "`Route_A:High`: different native dimensions" in report
+        assert "`High-clear/route-a.png` (4 × 4)" in report
+        assert "`High-overcast/route-a.png` (2 × 8)" in report
+        assert result["sheets"]["Route_A"]["editor_renders"] == 2
+        assert checks["frame_exposure"]["frames_checked"] == 2
     else:
         assert check["verdict"] == "PASS"
         assert check["duplicates"] == []
+        assert check["dimension_mismatches"] == []
 
 
 @pytest.mark.parametrize(

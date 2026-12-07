@@ -22,6 +22,7 @@ import math
 import re
 import subprocess
 import sys
+from contextlib import ExitStack
 from pathlib import Path, PureWindowsPath
 
 import numpy as np
@@ -494,9 +495,10 @@ def collect_editor_renders(out: Path, cams, tiers, lights):
 
 
 def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, read_errors: dict) -> dict:
-    """Compare decoded RGB pixels of matched clear/overcast renders at native resolution."""
+    """Require matching native dimensions before comparing clear/overcast RGB pixels."""
     pairs_checked = 0
     duplicates = []
+    dimension_mismatches = []
     for camera in cams:
         matches = renders.get(norm(camera), {})
         for tier in dict.fromkeys(tiers):
@@ -504,31 +506,40 @@ def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, read_err
             overcast = matches.get((tier, "overcast"))
             if clear is None or overcast is None or clear in read_errors or overcast in read_errors:
                 continue
-            signatures = []
-            for path in (clear, overcast):
-                try:
-                    with Image.open(path) as im:
-                        rgb = im.convert("RGB")
-                        signatures.append((rgb.size, hashlib.sha256(rgb.tobytes()).digest()))
-                except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
-                    # Keep decoding failures in the existing exposure diagnostic.
-                    read_errors[path] = f"{type(exc).__name__}: {exc}"
-                    break
-            if len(signatures) != 2:
+            pair = {
+                "camera": camera,
+                "tier": tier,
+                "clear": clear.relative_to(render_root).as_posix(),
+                "overcast": overcast.relative_to(render_root).as_posix(),
+            }
+            paths = (clear, overcast)
+            try:
+                with ExitStack() as stack:
+                    images = []
+                    for path in paths:
+                        images.append(stack.enter_context(Image.open(path)))
+                    clear_size, overcast_size = (image.size for image in images)
+                    if clear_size != overcast_size:
+                        dimension_mismatches.append(dict(pair, clear_size=list(clear_size),
+                                                         overcast_size=list(overcast_size)))
+                        continue
+                    signatures = []
+                    for path, image in zip(paths, images):
+                        signatures.append(hashlib.sha256(image.convert("RGB").tobytes()).digest())
+            except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+                # Keep decoding failures in the existing exposure diagnostic.
+                read_errors[path] = f"{type(exc).__name__}: {exc}"
                 continue
             pairs_checked += 1
             if signatures[0] == signatures[1]:
-                duplicates.append({
-                    "camera": camera,
-                    "tier": tier,
-                    "clear": clear.relative_to(render_root).as_posix(),
-                    "overcast": overcast.relative_to(render_root).as_posix(),
-                })
+                duplicates.append(pair)
     return {
-        "verdict": "FAIL" if duplicates else "PASS",
-        "rule": "clear and overcast must have different decoded RGB pixels for the same camera and tier",
+        "verdict": "FAIL" if dimension_mismatches or duplicates else "PASS",
+        "rule": "clear and overcast must have matching native dimensions and different decoded RGB pixels "
+                "for the same camera and tier",
         "pairs_checked": pairs_checked,
         "duplicates": duplicates,
+        "dimension_mismatches": dimension_mismatches,
     }
 
 
@@ -850,6 +861,12 @@ def write_md(res: dict, out: Path):
                 L.append("- camera ID collision (" + ", ".join(f"`{camera}`" for camera in ids) + ")")
         elif k == "editor_weather_pairs":
             L.append(f"{c['pairs_checked']} readable clear/overcast pairs compared.")
+            for pair in c["dimension_mismatches"]:
+                clear_w, clear_h = pair["clear_size"]
+                overcast_w, overcast_h = pair["overcast_size"]
+                L.append(f"- FAIL `{pair['camera']}:{pair['tier']}`: different native dimensions in "
+                         f"`{pair['clear']}` ({clear_w} × {clear_h}) and "
+                         f"`{pair['overcast']}` ({overcast_w} × {overcast_h}).")
             for pair in c["duplicates"]:
                 L.append(f"- FAIL `{pair['camera']}:{pair['tier']}`: identical RGB pixels in "
                          f"`{pair['clear']}` and `{pair['overcast']}`; no independent weather evidence.")

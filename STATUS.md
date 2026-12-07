@@ -4334,3 +4334,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b684-s25/proba.py przed` po przygotowaniu sondy na wejściach rundy 141.
 - Krok 2. Próba CLI na wejściach rundy 141 odtworzyła 4 fałszywe PASS (2 wejścia × 2 kolejności pogód). Kontrola i tryby pojedynczej pogody dały PASS/0, kopia 1:1 dała FAIL/1. Sonda uwzględnia komunikat o braku APK w archiwalnym wejściu.
 - Następny krok: `git diff -- scripts/gate3_evidence.py tests/gate3/test_editor_renders.py docs/adr/0103-gate3-side-by-side.md` po zmianie walidatora i regresji.
+- Krok 3. Gate 3 sprawdza natywne wymiary przed obliczaniem skrótów RGB. Wpis JSON i Markdown zawiera kamerę, tier, względne ścieżki i rozmiary. Regresje CLI obejmują kopię, różną treść oraz odwróconą kolejność.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b684-s25/proba.py po`, potem zestawy Gate 3, GIS, audio i perf.
