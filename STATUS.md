@@ -4562,3 +4562,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b720-s25 · testy offline
 - Przeszło 139 testów kontrastu i GIS, 410 audio (1 ostrzeżenie Welch) oraz 259 perf. Procesy testowe zakończyły się kodem 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b720-s25/proba.py` i obejrzeć plansze dowodowe.
+
+### codex-b720-s25 · przekazanie
+- Obejrzano PNG przed/po dla syntetycznych par clear i overcast oraz archiwalne kadry High. Kontrola zachowuje 2/2 i mediany 2,50 / 1,75. Kopie zmieniają kod 0 na 1 i odpadają z raportu, a trzecia kamera zachowuje 2,50.
+- Raport WYNIKI.md, logi i PNG są w artifacts/codex-b720-s25 w worktree oraz katalogu centralnym. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 08371b2ca..codex-b720-s25`, następnie odbiór High clear / overcast na istniejącym imporcie C według WYNIKI.md.
