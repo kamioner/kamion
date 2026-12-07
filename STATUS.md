@@ -4151,3 +4151,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b651-s25 — B-651, odtworzenie i dobór tolerancji
 - Kod, HANDOVER i raporty potwierdzają otwarte B-651. Sonda rundy 126 dała maski 40/40/40/0% oraz kody 0/0/0/1. Porównano tolerancje 0/2/4/6% na 14 archiwalnych kadrach High. Przy 4% żaden piksel nie został dodany względem maski bazowej.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b651-s25/proba.py po C:/Users/matma/Documents/Claude/kamion/artifacts`.
+
+### codex-b651-s25 — B-651, wdrożenie i regresje
+- Wdrożono `B > R` i `B >= 0,96 × G` w gałęzi od luminancji powyżej 35%. ADR 0080 opisuje regułę, a dziewięć regresji sprawdza bramkę i współdzieloną maskę. Zaliczono 162 testy GIS, w tym cztery wymagane moduły budżetowe.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b651-s25/proba.py po C:/Users/matma/Documents/Claude/kamion/artifacts`.
