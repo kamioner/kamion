@@ -4238,3 +4238,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b666-s25/proba.py po`, potem pytest PC/GIS, perf i audio.
 - Krok 4. Sonda zaliczyła 36 wywołań CLI. Obejrzano PNG przed/po i archiwalne kadry High clear oraz overcast. Testy: 549 PC/GIS (77 budżetowych), 186 perf i 367 audio (jedno ostrzeżenie Welcha). Opublikowano WYNIKI.md z dowodami i sprawdzono SHA-256 kopii. Próby Win64 buildu #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff c5de78220..codex-b666-s25`, potem próby High clear i overcast zgodnie z WYNIKI.md.
+
+## codex-b668-s25 · B-668
+
+- Krok 1. Raport rundy 134, HANDOVER, historia parsera i ADR 0266 potwierdzają otwarte B-668. Parser zachowuje tabelę przy pustej próbce, a wadliwy odczyt przerywa analizę.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b668-s25/proba.py przed` na syntetycznym śladzie B-226.
