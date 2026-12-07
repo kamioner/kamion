@@ -192,6 +192,51 @@ def test_cli_rejects_conflicting_sysload_samples(tmp_path, capsys, name, shift, 
     }
 
 
+@pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
+@pytest.mark.parametrize("bad_value", ["", "NaN", "n/a", "inf", "-inf", None])
+@pytest.mark.parametrize("has_next_sample", [False, True])
+def test_invalid_sysload_timestamp_replaces_gate_report(tmp_path, capsys, name, shift, bad_value, has_next_sample):
+    (tmp_path / name).write_text(
+        "t_s,frame_ms\n" + "".join(f"{10 + i / 20 - shift:.2f},{50 if i < 13 else 17}\n" for i in range(14)),
+        encoding="utf-8",
+    )
+    if shift:
+        (tmp_path / "run.json").write_text(json.dumps({
+            "recording": {"windowStartRealtime_s": shift},
+        }), encoding="utf-8")
+    sysload = tmp_path / "probe.csv"
+    output = tmp_path / "pacing.json"
+    args = [str(tmp_path), "--sysload", str(sysload), "--offset-s", "0", "--json", str(output)]
+    header = "cpu_other_pct,t_game_s\n\n"
+    next_sample = "35,12.000\n" if has_next_sample else ""
+    sysload.write_text(header + "0,11.000\n" + next_sample, encoding="utf-8")
+    assert pa.main(args) == 0
+    valid = json.loads(output.read_text(encoding="utf-8"))
+    assert tuple(valid[key] for key in ("frames", "slow", "slow_clean", "slow_contended", "slow_unsampled")) == (
+        14, 13, 13, 0, 0,
+    )
+    assert not capsys.readouterr().err
+
+    bad_row = "0" if bad_value is None else f"0,{bad_value}"
+    sysload.write_text(header + bad_row + "\n" + next_sample, encoding="utf-8")
+    assert pa.main(args) == 2
+    captured = capsys.readouterr()
+    assert not captured.out
+    error = f"{sysload}: CSV line 3: t_game_s={bad_value!r} must be a finite source timestamp with a finite player time"
+    assert captured.err == f"invalid_sysload_timestamp: {error}\n"
+    assert json.loads(output.read_text(encoding="utf-8")) == {
+        "status": "invalid_sysload_timestamp", "error": error, "path": str(sysload),
+        "line": 3, "field": "t_game_s", "value": bad_value,
+    }
+
+
+def test_sysload_timestamp_that_overflows_player_clock_is_rejected(tmp_path):
+    sysload = tmp_path / "sysload.csv"
+    sysload.write_text("t_game_s,cpu_other_pct\n1e308,0\n", encoding="utf-8")
+    with pytest.raises(pa.SysloadTimestampError, match=r"t_game_s='1e308'"):
+        pa.read_sysload(sysload, -1e308)
+
+
 @pytest.mark.parametrize("name, player_time", [("frametimes.csv", 0), ("frames.csv", 20)])
 def test_zero_frame_timestamp_on_inclusive_window_bounds(tmp_path, name, player_time):
     (tmp_path / name).write_text("t_s,frame_ms\n0,55\n", encoding="utf-8")

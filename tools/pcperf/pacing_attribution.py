@@ -14,7 +14,7 @@ Usage:
   uv run --no-project python tools/pcperf/pacing_attribution.py <run_dir> [--threshold-ms 40] [--other-cpu 10]
       [--offset-s 0.5] [--t-min 10] [--t-max N] [--json out.json]
 Exit: 0 = attribution completed; 2 = input missing, frame-time or other-CPU threshold, offset or frame clock invalid,
-time window invalid or empty, invalid frame timestamp, invalid frame duration in the window,
+time window invalid or empty, invalid frame or sysload timestamp, invalid frame duration in the window,
 duplicate input columns used by attribution, or conflicting sysload samples.
 All thresholds are WORKING_VALUE (s24, one machine: i5-10400F / GTX 1070).
 """
@@ -91,6 +91,15 @@ class FrameDurationError(ValueError):
         self.line = line
         self.value = value
         super().__init__(f"{path}: CSV line {line}: frame_ms={value!r} must be a finite, positive duration")
+
+
+class SysloadTimestampError(ValueError):
+    def __init__(self, path: Path, line: int, value: str | None):
+        self.path = path
+        self.line = line
+        self.value = value
+        super().__init__(f"{path}: CSV line {line}: t_game_s={value!r} must be a finite source timestamp "
+                         "with a finite player time")
 
 
 class SysloadConflictError(ValueError):
@@ -170,11 +179,12 @@ def read_sysload(path: Path, offset_s: float) -> list[Sample]:
         reader = csv.DictReader(f)
         validate_csv_columns(reader, path, SYSLOAD_FIELDS)
         for row in reader:
-            t = _f(row.get("t_game_s"))
-            if t is None:
-                continue
+            timestamp = row.get("t_game_s")
+            t = _f(timestamp)
+            if t is None or not math.isfinite(player_time := t - offset_s):
+                raise SysloadTimestampError(path, reader.line_num, timestamp)
             sample = Sample(
-                t=t - offset_s,
+                t=player_time,
                 cpu_other=_f(row.get("cpu_other_pct")),
                 cpu_game=_f(row.get("cpu_game_pct")),
                 game_fg=foreground_values.get(row.get("game_fg") or ""),
@@ -316,6 +326,9 @@ def main(argv=None) -> int:
     except FrameDurationError as exc:
         return report_error(a.json, "invalid_frame_ms", str(exc),
                             path=str(exc.path), line=exc.line, field="frame_ms", value=exc.value)
+    except SysloadTimestampError as exc:
+        return report_error(a.json, "invalid_sysload_timestamp", str(exc),
+                            path=str(exc.path), line=exc.line, field="t_game_s", value=exc.value)
     except SysloadConflictError as exc:
         return report_error(a.json, "conflicting_sysload_samples", str(exc),
                             path=str(exc.path), t_game_s=exc.t_game_s, lines=exc.lines)

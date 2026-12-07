@@ -137,6 +137,11 @@ Wnioski:
   `conflicting_sysload_samples`. Diagnostyka wskazuje plik, czas na zegarze sondy i linie CSV obu wpisów.
   Przy `--json` diagnoza zastępuje także raport z wcześniejszego udanego uruchomienia.
 
+- B-670. Każdy odczyt sondy musi mieć skończony `t_game_s` na zegarze źródłowym i po odjęciu przesunięcia.
+  CLI przerywa przed atrybucją z kodem 2 oraz `invalid_sysload_timestamp`. Diagnoza podaje ścieżkę,
+  fizyczny numer linii CSV, pole `t_game_s` i wartość źródłową. Przy `--json` zastępuje poprzedni raport.
+  Rzeczywista luka w pokryciu poprawnymi próbkami nadal daje `no_covering_sample`.
+
 - B-559. Zapis `game_fg=1` potwierdza fokus, `game_fg=0` potwierdza jego brak, a pozostałe wartości
   oraz brak pola oznaczają nieznany stan. Przy `--require-foreground` jawne zero daje `not_foreground`.
   Jeśli stan jest nieznany i brak sygnału zakłócenia z CPU lub GPU, przycięcie wchodzi do
