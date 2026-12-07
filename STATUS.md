@@ -4327,3 +4327,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b681-s25/WYNIKI.md` po uzupełnieniu wyników i zweryfikowaniu centralnej kopii.
 - Krok 5. WYNIKI.md z obrazami, propozycją wiersza odbioru i wskazówkami dla lidera skopiowano do artefaktów centralnych. Zgodność SHA-256 potwierdzono dla 136 plików. Świeże kadry i player #12 pozostają UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12: `git diff ea81cc8d4..codex-b681-s25`, potem planowa kontrola TyreScrubTests według WYNIKI.md.
+
+## codex-backlog-r142-s25 · audyt luk offline
+
+- Krok 1. Sprawdzono gałąź i czysty punkt wyjścia 0f49c3fd9, reguły repozytorium i raport rundy 141. Inwentarz obejmuje 1092 raporty, w tym 132/132 wymaganych rund 10–141.
+- Następny krok: `rg -n 'def |argparse|add_argument' scripts/road-sky-metrics.py scripts/gate3-segment.py scripts/map-audit-cameras.py tools/refs/sbs_photometry.py` i porównanie kandydatów z raportami.
