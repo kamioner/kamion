@@ -4275,3 +4275,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b672-s25/plansze.ps1` po przygotowaniu plansz, potem obejrzeć PNG i opublikować WYNIKI.md.
 - Krok 5. Obejrzano PNG przed/po i archiwalne ujęcia High clear oraz overcast. Skopiowano WYNIKI.md z dowodami i sprawdzono SHA-256 kopii. Świeże kadry i przejazdy Win64 #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show 6337e2580`, następnie odbiór Win64 i planowa kontrola Unity według `artifacts/codex-b672-s25/WYNIKI.md`.
+
+## codex-b676-s25 · B-676
+
+- Krok 1. Przeczytano reguły, ADR 0291 z rundy 137 i kontrakt perfgate. Raporty centralne, HANDOVER i historia CLI potwierdzają otwarte B-676. Kod podstawia cały ślad, jeśli okno po rozgrzewce jest puste.
+- Następny krok po przygotowaniu sondy, z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B ../../artifacts/codex-b676-s25/proba.py przed`.
