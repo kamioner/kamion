@@ -4443,3 +4443,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b703-s25 — B-703, przekazanie
 - Zaliczone offline. `artifacts/codex-b703-s25/WYNIKI.md` zawiera pomiary, obejrzane PNG, instrukcję odbioru #12 i propozycje wpisów. Kopię dowodów zweryfikowano w centralnym katalogu. Audio: 400 zaliczonych, jedno ostrzeżenie Welch. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 77f4335e6 codex-b703-s25 -- scripts/road-sky-metrics.py tests/gis/test_static_audit_cli.py`, następnie odbiór według WYNIKI.md.
+
+## codex-backlog-r150-s25
+- Krok 1. Sprawdzono czystą gałąź na d8fbb85ee, przeczytano reguły i raport rundy 149. Zakres badania obejmuje narzędzia offline poza wstrzymaną ścieżką #12.
+- Następny krok: rg --files scripts tools tests | rg 'audit|qa|report|metrics'
