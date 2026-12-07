@@ -4039,3 +4039,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Przeszło 154 testów perfgate. Sonda przed/po potwierdziła granicę 99/100, rozrzedzoną bazę i serię mieszaną. Porównano 84 hashe wejść, obejrzano planszę i archiwum High.
 - Następny krok: `Get-Content artifacts/codex-b630-s25/pytest-gis.log,artifacts/codex-b630-s25/pytest-audio.log` po zakończeniu obu testów, następnie spisać odbiór.
+
+- Krok 5. Zakończono odbiór offline: 154 perfgate, 77 GIS, 348 audio (jedno ostrzeżenie Welcha). Raport i dowody skopiowano do centralnych artefaktów i sprawdzono hashe.
+- Następny krok lidera po publikacji #12: `git diff 2c2ab4f04..codex-b630-s25`, integracja oraz kontrola według `artifacts/codex-b630-s25/WYNIKI.md`. Świeże kadry #12 i A16 UNVERIFIED, 0 kafli.
