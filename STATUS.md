@@ -4014,3 +4014,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 116, HANDOVER i historia perfgate potwierdzają otwarte B-627. `cmd_compare` odrzuca wykryty cel wejścia B. Sprawdzono kontekst ADR 0152, 0266 i 0332.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b627-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą odtworzyła 0% (30/60) i 100% (60/30) klatek powyżej 1,5× celu. Obie pary podały kod 0 i zapisały raport. Pierwszą próbę sondy uzupełniono o wymagane metadane fixture.
+- Następny krok: `git diff -- tools/perf/src/perfgate/cli.py tools/perf/tests/test_report.py`.
