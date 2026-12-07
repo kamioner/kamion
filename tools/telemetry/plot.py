@@ -11,7 +11,7 @@ Usage:
 One PNG per CSV, written next to the CSV unless --out is given. Small multiples: one measure per
 panel, one y-axis per panel (no dual axes); tractor wheels use a fixed categorical order FL, FR, RL, RR;
 trailer wheels (when present) get their own row of panels in axle order.
-Rows with a different number of fields than the header are rejected (exit 2).
+Duplicate header fields and rows with a different number of fields than the header are rejected (exit 2).
 Batches with colliding PNG paths are rejected before writing any plots (exit 2).
 """
 from __future__ import annotations
@@ -49,6 +49,15 @@ def load(path: Path) -> tuple[dict[str, np.ndarray], dict[str, str]]:
         header = next(reader, [])
         if not header:
             raise TelemetryFormatError(f"{path}: line 1: missing CSV header")
+        positions_by_name: dict[str, list[int]] = {}
+        for position, name in enumerate(header, start=1):
+            positions_by_name.setdefault(name, []).append(position)
+        for name, positions in positions_by_name.items():
+            if len(positions) > 1:
+                columns = ", ".join(str(position) for position in positions)
+                raise TelemetryFormatError(
+                    f"{path}: line 1: duplicate CSV header field {name!r} (columns {columns})"
+                )
         body = []
         width = len(header)
         line_number = reader.line_num + 1

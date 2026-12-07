@@ -1,3 +1,4 @@
+import csv
 import os
 
 import numpy as np
@@ -43,6 +44,24 @@ def test_full_trace_retains_samples_and_literal_metadata(tmp_path):
         assert len(cols[name]) == 3
         if name != "trailer_a_lat":
             assert np.isnan(cols[name]).all()
+
+
+@pytest.mark.parametrize("name", ["speed_kmh", "t", "config_id", "commit"])
+def test_duplicate_header_reports_column_positions_and_preserves_output(tmp_path, capsys, name):
+    source = tmp_path / "trace.csv"
+    with source.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow([name, "other", name, name])
+        writer.writerow([1, 2, 3, 4])
+    out = tmp_path / "trace.png"
+    out.write_bytes(b"existing plot")
+
+    assert plot.main([str(source)]) == 2
+
+    captured = capsys.readouterr()
+    assert not captured.out
+    assert captured.err.strip() == f"{source}: line 1: duplicate CSV header field {name!r} (columns 1, 3, 4)"
+    assert out.read_bytes() == b"existing plot"
 
 
 @pytest.mark.parametrize("mode", [
