@@ -4117,3 +4117,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: rozpoznawać wyłącznie P3+ w atrybucji GPU, następnie `pwsh -NoProfile -File artifacts/codex-b645-s25/proba.ps1 po`.
 - Krok 2. Atrybucja GPU uznaje zapis P3+. Dla CPU 0% i N/A wynik to 13 czystych, 0 zakłóconych i 0/1 zakłóconych sekund. Regresje CLI obejmują brak CPU, CPU 35%, próg 40 ms, fokus i stany GPU. Zestaw pcperf zielony.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf z tools/perf i test-audio.ps1.
+- Krok 3. Budżety GIS 77/77, tools/perf 179/179, audio 363/363 (jedno ostrzeżenie Welcha). Obejrzano PNG przed/po i zweryfikowano SHA-256 lokalnej oraz centralnej kopii raportu i dowodów. Kafle do odświeżenia: 0. Dane przejazdu #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git diff d179685ec..codex-b645-s25`, potem analiza kopii śladu playera według `artifacts/codex-b645-s25/WYNIKI.md`.
