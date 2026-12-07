@@ -4042,3 +4042,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zakończono odbiór offline: 154 perfgate, 77 GIS, 348 audio (jedno ostrzeżenie Welcha). Raport i dowody skopiowano do centralnych artefaktów i sprawdzono hashe.
 - Następny krok lidera po publikacji #12: `git diff 2c2ab4f04..codex-b630-s25`, integracja oraz kontrola według `artifacts/codex-b630-s25/WYNIKI.md`. Świeże kadry #12 i A16 UNVERIFIED, 0 kafli.
+
+## codex-backlog-r119-s25 · nowe luki
+
+- Krok 1. Przeczytano reguły, raport r118, ADR 0022, 0195 i kontekst 0351. Po wstępnej deduplikacji wybrano do sprawdzenia zegar straight080 i granicę luminancji przewodów.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r119-s25/proba.py artifacts/codex-backlog-r119-s25/dowody`.
