@@ -4288,3 +4288,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b675-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować artefakty i zweryfikować kopię.
 - Krok 5. WYNIKI.md z obrazami, diagnostyką, propozycjami wierszy i kontrolą lidera znajduje się w artefaktach worktree oraz w centralnym katalogu. Kopię sprawdzono SHA-256. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git show d9ff2daab`, następnie odbiór Win64 High/60 i świeże kadry według WYNIKI.md.
+
+## codex-b678-s25 · B-678
+
+- Krok 1. Raport rundy 138, HANDOVER, ADR 0004 i historia potwierdzają otwarte B-678. Konwersja `float()` wyprzedza sprawdzanie wadliwych składowych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/telemetry/route_jolt.py <kopia-sondy.csv> --wheels` dla czterech wejść z rundy 138.
