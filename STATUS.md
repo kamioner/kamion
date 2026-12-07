@@ -4267,3 +4267,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 136, ADR 0291 i 0266. Zinwentaryzowano 1075 raportów i 127 rund (10–136). Do sondy wybrano porównywalność sceny D3D oraz okno rozgrzewki w perfgate compare.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r137-s25/proba.py artifacts/codex-backlog-r137-s25/dowody`.
+- Krok 2. Sonda potwierdziła dwa wyniki. D3D kończy z kodem 0 przy różnej albo brakującej scenie. perfgate po opróżnieniu okna B publikuje p50 16 → 80 ms i regresję z kodem 0. Pierwsze dwie próby perfgate odrzucono przy budowie syntetycznej próbki, do której dodano wymagane pola.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py`.
