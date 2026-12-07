@@ -4243,3 +4243,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Runda 134, historia audytu i HANDOVER potwierdzają otwarte B-669. Audyt pomija komentarze HTML i nadal odczytuje przykłady w ogrodzeniach Markdown. Przejrzano ADR 0002 i 0271.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/licenses/tests/test_audit.py -k fenced` po dopisaniu regresji.
+- Krok 2. Odtworzono błąd w 8 z 12 nowych prób JSON. Pełny audyt bazy d21163b29: 4581/4581 pokrytych, 0 do weryfikacji, 0 podejrzanych, kod 0.
+- Następny krok: `git diff -- tools/licenses/audit.py` po dodaniu pomijania ogrodzeń i komentarzy w kolejności wystąpienia.

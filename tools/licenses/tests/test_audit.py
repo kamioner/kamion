@@ -180,6 +180,40 @@ def test_audit_json_ignores_html_comments(tmp_path, monkeypatch, registry, statu
     assert result["assets"][0]["unverified_by"] == ([asset] if pending else [])
 
 
+@pytest.mark.parametrize(("body", "covered", "pending"), [
+    pytest.param("```markdown\n`{asset}`\n```\n", False, False, id="backticks"),
+    pytest.param("~~~markdown\n`{asset}`\n~~~\n", False, False, id="tildes"),
+    pytest.param("## UNVERIFIED\n```md\n## Zasoby\n```\n`{asset}`\n",
+                 False, True, id="heading-inside"),
+    pytest.param("## UNVERIFIED\n```md\n## Przykład\n```\n## Zasoby\n`{asset}`\n",
+                 True, False, id="heading-outside"),
+    pytest.param("   ````md\n```\n`{asset}`\n  ````` \t\n", False, False, id="shorter-close"),
+    pytest.param("````\n`````\n`{asset}`\n", True, False, id="longer-close"),
+    pytest.param("~~~~\n````\n~~~~ tekst\n`{asset}`\n~~~~\n", False, False, id="invalid-close"),
+    pytest.param("~~~\n## Zasoby\n`{asset}`", False, False, id="unclosed"),
+    pytest.param("```html\n<!--\n```\n`{asset}`\n", True, False, id="comment-in-fence"),
+    pytest.param("<!--\n```\n-->\n`{asset}`\n", True, False, id="fence-in-comment"),
+    pytest.param("``` tekst `kod`\n`{asset}`\n", True, False, id="invalid-backtick-info"),
+    pytest.param("~~~ tekst `{asset}`\n~~~\n", False, False, id="tilde-info"),
+])
+def test_audit_json_ignores_fenced_code(tmp_path, monkeypatch, body, covered, pending):
+    asset = "art-source/fixture.png"
+    licenses = tmp_path / "LICENSES.md"
+    licenses.write_text("# Licencje\n" + body.format(asset=asset), encoding="utf-8")
+    report = tmp_path / "report.json"
+    monkeypatch.setattr(A, "LICENSES", licenses)
+    monkeypatch.setattr(A, "tracked_files", lambda: [asset])
+    monkeypatch.setattr(sys, "argv", ["audit.py", "--json", str(report)])
+
+    assert A.main() == 0
+    result = json.loads(report.read_text(encoding="utf-8"))
+    assert result["total"] == 1
+    assert result["covered"] == ([asset] if covered else [])
+    assert result["unverified"] == ([] if covered else [asset])
+    assert result["assets"][0]["covered_by"] == ([asset] if covered else [])
+    assert result["assets"][0]["unverified_by"] == ([asset] if pending else [])
+
+
 def test_unverified_section_patterns_do_not_cover(tmp_path, monkeypatch):
     lic = tmp_path / "LICENSES.md"
     lic.write_text(
