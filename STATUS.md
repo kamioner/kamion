@@ -4293,3 +4293,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 138, HANDOVER, ADR 0232 i historia kodu potwierdzają otwarte B-677. Odczyt sprawdza końce okna i przepuszcza przerwy wewnątrz.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b677-s25/proba.py przed` po przygotowaniu sondy.
+- Krok 2. Sonda przed zmianą przyjęła wszystkie pięć mutacji. Luka 1,01 s dała 2600 próbek i indeks 299 dla 4 s. Powtórzenia przywróciły 2700 próbek, zachowując przesunięcie.
+- Następny krok: `git diff -- tools/audio/telemetry0232.py tools/audio/tests/test_synth0232.py docs/adr/0232-dzwiek-silnika-sterowany-fizyka-ab.md` po walidacji siatki.
