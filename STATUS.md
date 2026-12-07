@@ -4009,3 +4009,19 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')`
 - Krok 4. 425 testów offline OK, kod 0. Sonda potwierdziła odmowę konfliktu (kod 2, 0 zapisów), zgodne SHA kontroli/aliasu oraz oba szczyty ≤ −1 dBTP. Obejrzano PNG. Bank źródłowy w worktree ma 100/100 zgodnych SHA.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b624-s25`, potem kontrola banku i odsłuch Win64 zgodnie z `artifacts/codex-b624-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b627-s25 · B-627
+
+- Krok 1. Raport rundy 116, HANDOVER i historia perfgate potwierdzają otwarte B-627. `cmd_compare` odrzuca wykryty cel wejścia B. Sprawdzono kontekst ADR 0152, 0266 i 0332.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b627-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą odtworzyła 0% (30/60) i 100% (60/30) klatek powyżej 1,5× celu. Obie pary podały kod 0 i zapisały raport. Pierwszą próbę sondy uzupełniono o wymagane metadane fixture.
+- Następny krok: `git diff -- tools/perf/src/perfgate/cli.py tools/perf/tests/test_report.py`.
+
+- Krok 3. CLI porównuje oba cele przed bootstrapem. Sonda po zmianie potwierdziła 2 odmowy bez tabeli i zapisu oraz 4 zgodne raporty z identycznymi wierszami metryk. Dodano regresje CLI.
+- Następny krok: z `tools/perf` uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`, potem z katalogu worktree bramki GIS i audio.
+
+- Krok 4. 143 perfgate, 77 GIS, 348 audio (jedno ostrzeżenie Welch). Przejrzano plansze PNG przed/po i archiwum High clear/overcast. Moduł CLI potwierdził zachowanie istniejącego `--out` przy odmowie.
+- Raport i dowody skopiowano do centralnych artefaktów. Odświeżenie kafli: 0. Świeże kadry i próbki builda #12: UNVERIFIED.
+- Odtworzenie sondy z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b627-s25/proba.py' po`.
+- Następny krok lidera po publikacji #12: `git diff bb5d68792..codex-b627-s25`, następnie integracja i kontrola według WYNIKI.md.
