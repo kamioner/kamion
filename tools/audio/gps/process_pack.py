@@ -17,6 +17,7 @@ import hashlib
 import json
 import shutil
 import sys
+from collections import Counter
 from pathlib import Path
 from subprocess import CalledProcessError
 from tempfile import TemporaryDirectory
@@ -202,6 +203,20 @@ def replace_bank_files(staging: Path, clips: list[dict], only: set[int] | None) 
     if only is not None:
         old = json.loads(MANIFEST.read_text(encoding="utf-8"))
         keep = [c for c in old["clips"] if c["block"] not in only]
+        clips = keep + clips
+        expected = {key(block, index) for block, items in PACK.items() for index, _ in items}
+        counts = Counter(clip["key"] for clip in clips)
+        problems = []
+        for label, keys in (
+            ("missing", expected - counts.keys()),
+            ("duplicate", {k for k, count in counts.items() if count > 1}),
+            ("unexpected", counts.keys() - expected),
+        ):
+            if keys:
+                problems.append(f"{label} keys: {', '.join(sorted(keys))}")
+        if problems:
+            raise OSError("merged manifest does not match PACK: " + "; ".join(problems))
+
         for clip in keep:
             path = MANIFEST.parent / clip["file"]
             try:
@@ -213,7 +228,7 @@ def replace_bank_files(staging: Path, clips: list[dict], only: set[int] | None) 
             if digest != clip["sha256"]:
                 raise OSError(f"{clip['key']}: retained WAV SHA-256 mismatch: {path} "
                               f"(expected {clip['sha256']}, got {digest})")
-        clips = sorted(keep + clips, key=lambda c: (c["block"], c["index"]))
+        clips.sort(key=lambda c: (c["block"], c["index"]))
     manifest = {
         "generator": "tools/audio/gps/process_pack.py (ADR 0328)", "pack": "docs/owner/ELEVENLABS-GPS-VOICE.md",
         "voice": VOICE, "target_lufs": TARGET_LUFS, "peak_ceiling_dbfs": PEAK_CEIL_DBFS, "sample_rate": SR,

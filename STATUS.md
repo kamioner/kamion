@@ -4258,3 +4258,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: uruchomić sondę GPS przez artifacts/codex-backlog-r16-s25/test-audio.ps1 na kopii banku przed poprawką.
 - Krok 2. Sonda przed zmianą: pięć prób z kodem 0, w tym brak B15, duplikat B15, brak B14 i obcy klucz. Każda próba podmieniła manifest, WAV B10 i demo.
 - Następny krok: `git diff -- tools/audio/gps/process_pack.py tests/audio/test_gps_process_pack.py docs/adr/0328-glos-gps-kamion-gps.md` po dodaniu walidacji pod blokadą.
+- Krok 3. Pod blokadą publikacji scalony manifest sprawdza brakujące, powtórzone i obce klucze PACK. Dodano regresje oraz kontrakt w ADR 0328.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b671-s25/proba.py','po')` oraz zestawy pytest audio, GIS i perf.

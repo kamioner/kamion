@@ -83,6 +83,10 @@ manifestu. Brak pliku, błąd odczytu lub rozbieżność SHA daje kod 1 i diagno
 ścieżką klipu. Manifest, WAV i dema zachowują stan sprzed tego wywołania. Aby odtworzyć wadliwy
 klip, dołącz jego partię do listy `--only`.
 
+Od B-671 `--only` sprawdza pod blokadą komplet kluczy w scalonym manifeście względem `PACK`,
+w tym historyczne klipy B14. Brakujący, powtórzony lub obcy klucz daje kod 1 i diagnostykę z kluczem
+przed podmianą jakiegokolwiek pliku. Ponowienie z partią zawierającą uszkodzony wpis pozwala go odbudować.
+
 Import uruchamiaj po zakończeniu generatora. Po wymuszonym przerwaniu procesu w trakcie publikacji sprawdź
 SHA klipów względem manifestu i zachowaj katalog roboczy `.gps-pack-*` z kopiami w `previous/`.
 Pozostałą blokadę `.gps-pack-publishing` usuń po potwierdzeniu, że generator już nie działa.
