@@ -4295,3 +4295,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/telemetry/route_jolt.py <kopia-sondy.csv> --wheels` dla czterech wejść z rundy 138.
 - Krok 2. Przed zmianą kontrola dała 4 kroki i 0,800 m/s, NaN dało 2 kroki i 0,010 m/s, a puste pole oraz `n/a` przerwały raport z tracebackiem.
 - Następny krok: `git diff -- tools/telemetry/route_jolt.py tests/scripts/test_route_jolt.py` po podłączeniu `finite_float` i dodaniu regresji.
+- Krok 3. Analizator używa wspólnego `finite_float` dla trzech osi. Diagnostyka podaje ścieżkę, linię i zapis wartości. Regresje obejmują trzy osie, oba brzegi i zasięg kontekstu koła.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_route_jolt.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

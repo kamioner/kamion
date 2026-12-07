@@ -15,7 +15,7 @@ Prints the largest per-step body velocity changes |dv| (m/s per physics step) wi
 Time breaks are listed separately. With --wheels, shows compression / load / surface in the worst step's segment.
 Duplicate headers for columns used by the report cause exit 2 before any samples are analyzed.
 Rows with a different field count than the header split segments and cause exit 1 after reporting valid steps.
-Non-finite velocity samples split segments and cause exit 1 after reporting the valid steps.
+Invalid velocity samples split segments and cause exit 1 after reporting the valid steps.
 Invalid timestamps split segments, mark the report as partial and cause exit 1.
 Invalid route stations mark the report as partial and cause exit 1 without excluding steps.
 Invalid numeric context in displayed ranking or wheel rows is shown as n/a and causes exit 1.
@@ -126,11 +126,11 @@ def main() -> int:
             continue
         times.append(timestamp)
         last_timed_index = i
-        velocity = tuple(float(row[column]) for column in velocity_columns)
-        invalid = [column for column, value in zip(velocity_columns, velocity) if not math.isfinite(value)]
+        velocity = tuple(finite_float(row[column]) for column in velocity_columns)
+        invalid = [column for column, value in zip(velocity_columns, velocity) if value is None]
         if invalid:
-            details = ", ".join(f"{column}={row[column]}" for column in invalid)
-            print(f"  CSV line {line}: non-finite velocity ({details})")
+            details = ", ".join(f"{column}={row[column]!r}" for column in invalid)
+            print(f"  {a.csv}: CSV line {line}: invalid velocity ({details})")
             invalid_velocities += 1
             vel.append(None)
         else:
@@ -169,7 +169,8 @@ def main() -> int:
     if invalid_times:
         print(f"  partial analysis: {invalid_times} invalid timestamp samples, {untimed_steps} adjacent steps excluded")
     if invalid_velocities:
-        print(f"  {invalid_velocities} invalid velocity samples, {invalid_steps} otherwise continuous steps excluded")
+        print(f"  partial analysis: {invalid_velocities} invalid velocity samples, "
+              f"{invalid_steps} otherwise continuous steps excluded")
     if invalid_stations:
         print(f"  partial analysis: {invalid_stations} invalid route station samples")
     for i in breaks:
