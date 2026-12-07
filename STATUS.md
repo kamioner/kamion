@@ -4534,3 +4534,19 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b716-s25 · przekazanie
 - 131 testów Runoff/GIS, 400 audio (1 ostrzeżenie SciPy), 259 perf. Dowody i WYNIKI.md w artifacts/codex-b716-s25 w worktree oraz w centralnym katalogu. Świeże kadry #12 pozostają do odbioru. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff d16ec1971..codex-b716-s25`, potem próba High clear/overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-b718-s25 · rozpoznanie
+- B-718 otwarty w bazie 4d1265202. Kod i B-706 potwierdzają kontrolę tylko maski. HANDOVER i raporty wskazują rundę 156 jako źródło reprodukcji obu wariantów High.
+- Następny krok: wdrożyć kontrolę kadru i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py tests/scripts/test_dark_accents.py`.
+
+### codex-b718-s25 · walidacja wejścia
+- `--strict` sprawdza kadr i maskę przed RGB. Statusy `non_opaque_frame` i `non_opaque_mask` wskazują plik. Współdzielony odczyt PNG zachowuje precyzję 16 bitów. Dodano regresje kadru i aneks ADR 0060.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b718-s25/proba.py` i porównać obie pogody.
+
+### codex-b718-s25 · próby przed i po
+- Obejrzano obie plansze z archiwum High. Cztery kopie z alfą 0 zmieniły kod 0 na 2. Kontrole zachowały w `side` 66 980 / 67 373 px i p50 29,3% / 14,9%. We wszystkich próbach zachowano `approach`. Tryb zwykły odtworzył wyniki sprzed poprawki.
+- Następny krok: `Get-Content artifacts/codex-b718-s25/pytest-*.log -Tail 10`, uzupełnić WYNIKI.md po zakończeniu pytest i skopiować dowody do centralnych artefaktów.
+
+### codex-b718-s25 · przekazanie
+- 155 testów metryk i GIS, 400 audio (1 ostrzeżenie Welch), 259 perf. WYNIKI.md, PNG i dowody są w artefaktach worktree oraz katalogu centralnym. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 4d1265202..codex-b718-s25`, następnie Visual QA High clear/overcast na istniejącym imporcie C i próba kopii z alfą według WYNIKI.md.

@@ -5,7 +5,7 @@ inside the mask, with bilinear weights normalized by the local mask coverage.
 Frame and mask must have identical source dimensions. A mismatched pair is reported and skipped.
 An unreadable frame or mask is reported as invalid_image and does not stop the remaining pairs.
 
-With --strict, every selected camera must have a measurement and its mask must be fully opaque.
+With --strict, every selected camera must have a measurement and both its frame and mask must be fully opaque.
 Incomplete runs still emit all results and exit with code 2.
 
 usage: python scripts/hedge-metrics.py <render dir> [ids...] [--json out] [--strict]
@@ -18,6 +18,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+
+try:
+    from png_opacity import has_transparent_pixels
+except ModuleNotFoundError:
+    from scripts.png_opacity import has_transparent_pixels
 
 IDS = ["photo-biezenstwa-ground", "hedge_a_close", "hedge_c_along", "g3a_eye_s0362", "g3a_rondo_bie_approach"]
 MIN_PIXELS = 50
@@ -35,17 +40,6 @@ def masked_rgb(frame, source_mask, sample_mask, size):
     return np.column_stack(channels) / coverage[:, None] / 255.0
 
 
-def has_transparent_pixels(image):
-    if "A" in image.getbands():
-        return image.getchannel("A").getextrema()[0] < 255
-    if "transparency" in image.info:
-        if image.mode == "I;16":
-            # Compare the native grayscale key before Pillow reduces it to 8 bits.
-            return np.any(np.asarray(image) == image.info["transparency"])
-        return image.convert("RGBA").getchannel("A").getextrema()[0] < 255
-    return False
-
-
 def stats(d: Path, cid: str, *, strict=False):
     f, m = d / f"{cid}.png", d / f"{cid}_mask.png"
     missing = [path.name for path in (f, m) if not path.exists()]
@@ -54,9 +48,9 @@ def stats(d: Path, cid: str, *, strict=False):
     images = []
     for role, path in (("frame", f), ("mask", m)):
         try:
-            with Image.open(path) as image:
-                if strict and role == "mask" and has_transparent_pixels(image):
-                    return {"status": "non_opaque_mask", "role": role, "file": path.name}
+            with path.open("rb") as stream, Image.open(stream) as image:
+                if strict and has_transparent_pixels(image, stream, path):
+                    return {"status": f"non_opaque_{role}", "role": role, "file": path.name}
                 # convert() decodes the full image and returns a copy independent of the file.
                 images.append(image.convert("RGB"))
         except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
@@ -88,7 +82,7 @@ if __name__ == "__main__":
     parser.add_argument("ids", nargs="*", help="camera IDs (defaults to the standard review cameras)")
     parser.add_argument("--json", type=Path, help="write the per-camera report to this file")
     parser.add_argument("--strict", action="store_true",
-                        help="require an opaque mask and a measurement for every selected camera (exit 2 on failure)")
+                        help="require an opaque frame and mask and a measurement for every camera (exit 2 on failure)")
     args = parser.parse_intermixed_args()
 
     results = {}

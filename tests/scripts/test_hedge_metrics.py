@@ -154,6 +154,53 @@ def test_strict_accepts_mask_with_only_opaque_pixels(tmp_path, monkeypatch, caps
     assert capsys.readouterr().err == ""
 
 
+@pytest.mark.parametrize("kind", ["hidden_rgb", "hidden_white", "partial_alpha", "used_rgb_trns",
+                                 "opaque_rgba", "unused_rgb_trns"])
+def test_strict_frame_opacity_preserves_other_camera_and_regular_mode(tmp_path, monkeypatch, capsys, kind):
+    size = (128, 64)
+    area = (20, 12, 107, 51)
+    write_pair(tmp_path, "side", size, area)
+    write_pair(tmp_path, "approach", size, area, color=(70, 47, 42))
+    control = run_cli(tmp_path, monkeypatch, "--strict", "side", "approach")
+    capsys.readouterr()
+
+    path = tmp_path / "side.png"
+    color = (90, 60, 50)
+    if kind.endswith("_trns"):
+        key = color if kind == "used_rgb_trns" else (1, 2, 3)
+        Image.new("RGB", size, color).save(path, transparency=key)
+    else:
+        frame = Image.new("RGBA", size, (*color, 255))
+        if kind.startswith("hidden_"):
+            fill = (255, 255, 255) if kind == "hidden_white" else color
+            ImageDraw.Draw(frame).rectangle(area, fill=(*fill, 0))
+        elif kind == "partial_alpha":
+            # Even a pixel outside of the hedge samples makes the input non-opaque.
+            frame.putpixel((0, 0), (*color, 254))
+        frame.save(path)
+
+    accepted = kind in {"opaque_rgba", "unused_rgb_trns"}
+    report = run_cli(tmp_path, monkeypatch, "--strict", "side", "approach", exit_code=0 if accepted else 2)
+    stderr = capsys.readouterr().err
+    if accepted:
+        assert report == control
+        assert stderr == ""
+    else:
+        assert report == {
+            "side": {"status": "non_opaque_frame", "role": "frame", "file": path.name},
+            "approach": control["approach"],
+        }
+        assert "side:" in stderr and path.name in stderr and "non_opaque_frame" in stderr
+
+    regular = run_cli(tmp_path, monkeypatch, "side", "approach")
+    if kind == "hidden_white":
+        assert regular["side"] == {**control["side"], "p50": 100.0, "r_b": 0.0, "sat": 0.0}
+        assert regular["approach"] == control["approach"]
+    else:
+        assert regular == control
+    assert capsys.readouterr().err == ""
+
+
 @pytest.mark.parametrize("strict", [False, True])
 def test_missing_frame_mask_or_both_without_any_measurements(tmp_path, monkeypatch, capsys, strict):
     Image.new("RGB", (128, 64)).save(tmp_path / "no-frame_mask.png")

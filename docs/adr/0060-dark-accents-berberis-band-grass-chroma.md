@@ -157,3 +157,12 @@ Historyczne wyniki p50, sigma, R−B i nasycenia mogą obejmować domieszkę tł
 zaokrąglenia z wcześniejszego skalowania RGB w 8 bitach. Przed porównaniem z nowym
 pomiarem przelicz archiwalne pary kadr–maska nową metodą. Raporty bez źródłowych
 PNG pozostają pomiarami historycznymi. Liczba i udział próbek są nadal porównywalne.
+
+## Aneks B-718 · nieprzezroczyste kadry żywopłotu
+
+`scripts/hedge-metrics.py --strict` wymaga pełnej nieprzezroczystości kadru
+i maski w natywnych wymiarach, przed konwersją do RGB. Uwzględnia kanał alfa i
+użyte klucze przezroczystości PNG. Odrzucony kadr ma status `non_opaque_frame`
+i pola `role` oraz `file`. Maska zachowuje status `non_opaque_mask`. Skrypt
+wypisuje ID i plik na stderr, zachowuje pomiary poprawnych par i zwraca kod 2.
+W trybie zwykłym obowiązuje dotychczasowe przeliczanie RGB.
