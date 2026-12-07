@@ -4267,3 +4267,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 136, raporty centralne, HANDOVER, ADR 0195 i historia parsera potwierdzają otwarte B-672. `load_csv` mapuje kolumny według nazwy, a późniejsza kolumna nadpisuje wcześniejszą.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b672-s25/proba.py przed` po przygotowaniu sondy na danych rundy 136.
+- Krok 2. Siedem prób CLI odtworzyło błąd. Druga kolumna vel_y za oryginałem zmieniła Δv z 1,0001 do 0,0600 m/s i obie serie z INCOMPLETE 2/3 na PASS 3/3. Identyczne vel_y, t i powtórzone parking_state także dostały PASS.
+- Następny krok: `git diff -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py docs/adr/0195-autopilot-prosta-0-80-0.md` po dodaniu walidacji nagłówka i regresji.
