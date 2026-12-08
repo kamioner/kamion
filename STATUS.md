@@ -5291,3 +5291,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Walidacja sprawdza `POSITION` użyte przez trójkąty po rozwiązaniu indeksów i danych sparse. Dodano regresje dla obu trybów CLI, świeżego i starego JSON, z poprawnym prototypem na początku, oraz pozycję nieużywaną.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/rendering/test_thin_shadow_audit.py`.
+
+- Krok 3. Sonda GLB po poprawce daje 6/6 kodów 2 i 6/6 aktualnych JSON `no_measurement`, bez tracebacków. Cztery wymagane pliki GIS i testy audytu zakończone wynikiem 175/175.
+- Następny krok. `Get-Content artifacts/codex-b801-s25/dowody/przed.log,artifacts/codex-b801-s25/dowody/po.log` i porównać przebiegi na planszy PNG.
