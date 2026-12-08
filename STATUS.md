@@ -4622,3 +4622,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b728-s25 · korekta danych testowych
 - Cztery warianty testu rewizji kopiowały przechwycenie Low-clear do innych katalogów. Dane testowe teraz zachowują deklaracje właściwe dla każdego katalogu, a test nadal izoluje konflikt SHA.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.
+
+### codex-b728-s25 · bramki SBS i GIS
+- Po korekcie danych testowych 259 zaliczonych w 66,11 s. Przebieg objął cztery bramki budżetowe GIS i testy SBS.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b728-s25/proba.ps1 -Out artifacts/codex-b728-s25/dowody`.
