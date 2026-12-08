@@ -4884,3 +4884,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Runda 174, HANDOVER, raporty i kod potwierdzają otwarte B-754. ADR 0266 opisuje tę samą sesję Windows dla obu startów. Baza `ecdf4b898` porównuje tylko nierówność tożsamości.
 - Następny krok po dodaniu regresji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_startup_trace.py`.
+- Krok 2. Nowe regresje odtworzyły cztery fałszywe zaliczenia na bazie (4 niezaliczone, 31 zaliczonych). Sprawdzają także analizę bez flagi, cząstkowy dowód i alternatywną parę.
+- Następny krok po wdrożeniu kontroli: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_startup_trace.py`.

@@ -170,3 +170,72 @@ def test_cli_acceptance_checks_process_evidence(tmp_path, monkeypatch, capsys, e
         assert error in acceptance.err
     else:
         assert not acceptance.err
+
+
+@pytest.mark.parametrize(
+    ("session", "pid", "created_offset", "equal_times", "alternative", "reason"),
+    [
+        ("boot-a", 43, 300_000_000, False, False, ""),
+        ("boot-b", 43, 300_000_000, False, False, "różne sesje Windows"),
+        ("boot-a", 43, -300_000_000, False, False, "restart ma wcześniejszy FILETIME"),
+        ("boot-a", 43, 0, False, False, "identyczny FILETIME"),
+        ("boot-a", 42, 0, False, False, "wspólna tożsamość"),
+        ("boot-b", 43, 300_000_000, True, False, "różne sesje Windows"),
+        (None, None, None, False, False, ""),
+        ("boot-a", None, None, False, False, ""),
+        ("boot-b", 43, 300_000_000, False, True, ""),
+    ],
+)
+def test_cli_acceptance_checks_process_session_and_order(
+    tmp_path, monkeypatch, capsys, session, pid, created_offset, equal_times, alternative, reason
+):
+    with TRACE.open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.reader(stream))
+    cold = [row for row in rows if row[0] == "cold-01"]
+    restart = [row for row in rows if row[0] == "restart-01"]
+    if equal_times:
+        restart = [["restart-01", "restart", event, time] for _, _, event, time in cold]
+    trace = tmp_path / "startup.csv"
+    with trace.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(startup_trace.HEADER)
+        writer.writerows(cold + restart)
+        if alternative:
+            writer.writerows(["restart-alt", *row[1:]] for row in restart)
+
+    argv = ["startup_trace.py", str(trace)]
+    if session is not None:
+        created = 134_411_040_000_000_000
+        evidence = tmp_path / "processes.csv"
+        with evidence.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(startup_trace.PROCESS_HEADER)
+            writer.writerow(("cold-01", "boot-a", 42, created))
+            if created_offset is not None:
+                writer.writerow(("restart-01", session, pid, created + created_offset))
+            if alternative:
+                # PID może zostać ponownie użyty; odstęp jednego taktu FILETIME wystarcza.
+                writer.writerow(("restart-alt", "boot-a", 42, created + 1))
+        argv.extend(["--process-evidence", str(evidence)])
+
+    monkeypatch.setattr(sys, "argv", argv)
+    assert startup_trace.main() == 0
+    analysis = capsys.readouterr()
+    assert not analysis.err
+    runs = json.loads(analysis.out)
+    expected_ids = ["cold-01", "restart-01", "restart-alt"] if alternative else ["cold-01", "restart-01"]
+    assert [run["run_id"] for run in runs] == expected_ids
+    assert all(run["status"] == "COMPLETE" for run in runs)
+
+    monkeypatch.setattr(sys, "argv", [*argv, "--require-cold-and-restart"])
+    code = startup_trace.main()
+    acceptance = capsys.readouterr()
+    assert acceptance.out == analysis.out
+    assert code == (2 if reason else 0)
+    if reason:
+        assert acceptance.err.startswith("INCOMPLETE:")
+        assert reason in acceptance.err
+        assert "'cold-01'" in acceptance.err
+        assert "'restart-01'" in acceptance.err
+    else:
+        assert not acceptance.err
