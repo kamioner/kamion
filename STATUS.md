@@ -4707,3 +4707,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b739-s25 · reprodukcja
 - Dwie regresje potwierdziły kod 0 i ponowną publikację banku oraz dema dla zamiany i wspólnego WAV mimo poprawnych SHA.
 - Następny krok — `git diff -- tools/audio/gps/process_pack.py docs/adr/0328-glos-gps-kamion-gps.md` po dodaniu kontroli pod blokadą.
+
+### codex-b739-s25 · poprawka
+- Walidacja wymaga dokładnego Gps/<key>.wav pod blokadą przed SHA. Regresje, stan banku i dem oraz ponowienie przechodzą. Plik testowy GPS daje 13 zaliczeń.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio')`.
