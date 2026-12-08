@@ -4649,3 +4649,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 12/12 mutacji zmieniło kod 0 na 2. W obu formatach kontrolnych wynik to 14 klatek i 13 czystych przycięć. Raport archiwalnego E1 pozostaje identyczny dla 5099 klatek. Obejrzano plansze PNG przed i po.
 - 1319 testów zaliczonych w PCPerf/GIS, perf i audio. Audio zgłosiło jedno ostrzeżenie Welch. Lista kafli do odświeżenia jest pusta, a odbiór na śladach #12 pozostaje do wykonania po publikacji.
 - Następny krok lidera po publikacji #12 — `git show 9e90006e0 -- tools/pcperf/pacing_attribution.py tools/pcperf/tests/test_pacing_attribution.py docs/adr/0333-pomiar-plynnosci-sonda-obciazenia-systemu.md`, następnie próba Win64 według `artifacts/codex-b730-s25/WYNIKI.md`.
+
+### codex-backlog-r164-s25 · zakres
+- Przeczytano reguły, anti-slop, ADR 0266 i 0333, HANDOVER oraz wynik rundy 163. Audyt offline na bazie 2eca0ccb3, z wyłączeniem ścieżki budowy #12.
+- Następny krok: `rg -n 'def |DictReader|json.load' tools/pcperf/boot_memory.py tools/pcperf/startup_trace.py scripts/stream-report.py`.
+
