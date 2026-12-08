@@ -108,6 +108,11 @@ spinane przez punkty wejścia).
    (B-479). Każda wskazana scena wymaga wpisu `[STREAM] ready` z odległością pojazdu większą od 0 m w wybranej sesji.
    Braki są wypisywane z nazwami scen w raporcie tekstowym i tablicy JSON `gate_failures`. Filtr zamknięć szwów i odrzuceń
    `--required-scene` jest odrębnym kryterium.
+   Od B-766 każdy zalogowany `[STREAM] load` sceny z `--expect-ready-scene` wymaga własnego wyniku
+   przed wyładowaniem, kolejną próbą tej sceny lub końcem wybranej sesji. `ready` i jawne odrzucenie
+   zamykają próbę. Odrzucenie podlega dotychczasowemu filtrowi. Brak wyniku daje kod 1 oraz nazwę sceny
+   i numer linii `load` w pełnym logu. JSON zawiera również `log.unfinished_loads` z polami `scene` i `line`.
+   Log z samymi wpisami `ready` nadal podlega ocenie terminowej gotowości.
    Próbki opcjonalnego `private_mb` służą do diagnostyki. `--gate` ocenia log i dostarczoną telemetrię w trybie częściowym.
    Bez obu przełączników skrypt wypisuje ocenę diagnostyczną i po odczycie wejść kończy kodem 0.
 8. **Odrodzenie nigdy nad pustką** (recenzja #114 P1-2) — warunek tylko po stronie streamera, bez zmian spawn/route_start:
