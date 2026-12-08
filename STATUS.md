@@ -5150,3 +5150,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i historię parsera. B-789 otwarty. Lokalna sonda potwierdziła kody 0 dla 3/0 i 0/0 oraz 1 dla 0/3.
 - Następny krok po wdrożeniu parsera: `pwsh -NoProfile -File artifacts/codex-b789-s25/proba.ps1 po`.
+
+- Krok 2. Parser DIAG odrzuca powtórzone pole thermal przed nadpisaniem i raportuje fizyczny wiersz. Dodano trzy regresje CLI.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b789-s25/proba.ps1 po`, następnie testy perf z tools/perf oraz GIS i audio z katalogu worktree.

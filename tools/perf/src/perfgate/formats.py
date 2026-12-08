@@ -42,6 +42,7 @@ import csv
 import json
 import math
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -189,20 +190,19 @@ _BOOT_RE = re.compile(r"\[BOOT\]\s*(.*)")
 _KV_RE = re.compile(r"(\w+)=('[^']*'(?=\s|$)|\S*)")
 
 
-def _parse_kv(text: str) -> dict[str, str]:
-    out: dict[str, str] = {}
+def _iter_kv(text: str) -> Iterator[tuple[str, str]]:
     for m in _KV_RE.finditer(text):
         key, value = m.groups()
         if len(value) >= 2 and value.startswith("'") and value.endswith("'"):
             value = value[1:-1]
-        out[key] = value
-    return out
+        yield key, value
 
 
 def parse_logcat(path: Path) -> tuple[list[BootInfo], list[DiagSample]]:
     """diag-logcat.txt v1 / logcat.txt v1 (`-v threadtime`).
 
-    Zwraca (linie [BOOT], próbki [DIAG]). Linia DIAG bez pola t= -> ParseError.
+    Zwraca (linie [BOOT], próbki [DIAG]).
+    Linia DIAG bez pola t= lub z powtórzonym polem thermal -> ParseError.
     """
     path = Path(path)
     boots: list[BootInfo] = []
@@ -212,7 +212,11 @@ def parse_logcat(path: Path) -> tuple[list[BootInfo], list[DiagSample]]:
             line = line.rstrip("\n")
             m = _DIAG_RE.search(line)
             if m:
-                kv = _parse_kv(m.group(1))
+                kv: dict[str, str] = {}
+                for key, value in _iter_kv(m.group(1)):
+                    if key == "thermal" and key in kv:
+                        raise _err(path, f"wiersz {lineno}: [DIAG] powtórzone pole {key!r}")
+                    kv[key] = value
                 if "t" not in kv:
                     raise _err(path, f"wiersz {lineno}: [DIAG] bez pola t=: {line!r}")
                 t_raw = kv["t"]
@@ -230,7 +234,7 @@ def parse_logcat(path: Path) -> tuple[list[BootInfo], list[DiagSample]]:
             if m:
                 wall = line.split(" ", 2)
                 wall_time = f"{wall[0]} {wall[1]}" if len(wall) >= 2 else ""
-                boots.append(BootInfo(wall_time=wall_time, fields=_parse_kv(m.group(1))))
+                boots.append(BootInfo(wall_time=wall_time, fields=dict(_iter_kv(m.group(1)))))
     return boots, diags
 
 
