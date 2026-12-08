@@ -5077,3 +5077,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. GIS 77/77, audio 603/603 (1 ostrzeżenie w teście voice_qa). WYNIKI.md z PNG, porównaniem SHA-256, logami i proponowanym wpisem opublikowano w centralnym katalogu dowodów i sprawdzono zgodność plików. Unity High clear/overcast ma status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `git log --oneline 90e72b795..codex-b778-s25`, następnie integracja i planowa kontrola sterowania i lusterka według WYNIKI.md.
+
+## codex-b782-s25 · integralność PNG w odbiorze szyby
+
+- Krok 1. Przeczytano zasady, ADR 0341, HANDOVER i raport rundy 185. Na bazie `f35393953` B-782 jest otwarty. Analizator dekoduje przez Pillow, ale nie sprawdza CRC IDAT ani kompletności IEND. Gate 3 ma osobny, węższy walidator przechwytów playera.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-b782-s25/proba.py przed` na trzech macierzach rundy 185.
