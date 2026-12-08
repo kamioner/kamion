@@ -5218,3 +5218,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Obejrzano PNG przed/po i archiwalną planszę High. WYNIKI.md i dowody są w obu katalogach artefaktów. Unity i regeneracja kafli: 0.
 - Następny krok lidera po publikacji #12. `git show 0cd3266f7`, potem próba Win64 według WYNIKI.md i ADR 0266.
+
+## codex-b797-s25
+
+- Krok 1. Raporty, HANDOVER i kod potwierdzają otwarte B-797. Na kopii 100 WAV zamiana, wspólny indeks i obcy blok dały kod 0 oraz po 3 zmienione pliki. Błędny blok wskazujący selekcję dał kod 1 z brakiem klucza. Ponowienie po obcym bloku dało duplikat.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b797-s25/proba.py','artifacts/codex-b797-s25/dowody/po','po')`.
