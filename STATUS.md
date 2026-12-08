@@ -5401,3 +5401,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. PASS offline. Cztery niekryjące kadry High clear i overcast zmieniły kod 0 na 1, zachowując po jednej niezależnej parze w JSON i podsumowaniu. Obie kryjące kontrole zachowały wyniki. Pytest 150/150, w tym cztery pliki budżetowe GIS.
 - Obejrzano obie plansze PNG. WYNIKI i dowody skopiowano centralnie, sprawdzono 92 kopie SHA-256 i 9 odsyłaczy. Świeże kadry #12 mają status UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git log --oneline 60cc78e10^..codex-b813-s25` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b813-s25/WYNIKI.md'`.
+
+## codex-backlog-r205-s25 · nowe luki
+
+- Krok 1. Przeczytano reguły, rundę 204, ADR 0022, 0065 i kontekst ADR 0341/0080. Inwentarz centralny obejmuje 195/195 rund 10–204. Wybrano do odtworzenia dwie hipotezy dotyczące audytów offline.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r205-s25/proba.py`
