@@ -176,6 +176,41 @@ def test_active_publisher_blocks_second_publish(bank, capsys):
     assert snapshot(directory)["Gps/GPS_B01_01.wav"] != before["Gps/GPS_B01_01.wav"]
 
 
+@pytest.mark.parametrize("damage", ["swapped", "shared"])
+def test_partial_checks_retained_path_before_publishing(bank, capsys, damage):
+    directory, raw, demo, run = bank
+    data = json.loads(gps.MANIFEST.read_text(encoding="utf-8"))
+    first, second = [clip for clip in data["clips"] if clip["block"] == 2]
+    invalid = first if damage == "swapped" else second
+    expected = invalid["file"]
+    for field in ("file", "sha256"):
+        if damage == "swapped":
+            first[field], second[field] = second[field], first[field]
+        else:
+            second[field] = first[field]
+    assert all(gps.sha256(directory / clip["file"]) == clip["sha256"] for clip in data["clips"])
+    gps.MANIFEST.write_text(json.dumps(data), encoding="utf-8")
+    write_take(raw / "b1.wav", (480, 1))
+    write_take(raw / "b2.wav", (520, 1), (560, 1))
+    bank_before, demo_before = snapshot(directory), snapshot(demo)
+
+    assert run("--only", "1") == 1
+    stderr = capsys.readouterr().err
+    assert all(value in stderr for value in (invalid["key"], invalid["file"], expected))
+    assert snapshot(directory) == bank_before
+    assert snapshot(demo) == demo_before
+    assert sorted(p.name for p in directory.iterdir()) == ["Gps", "gps_manifest.json"]
+
+    assert run("--only", "1", "2") == 0
+    clips = json.loads(gps.MANIFEST.read_text(encoding="utf-8"))["clips"]
+    assert len(clips) == 4
+    for clip in clips:
+        assert clip["file"] == f"Gps/{clip['key']}.wav"
+        assert gps.sha256(directory / clip["file"]) == clip["sha256"]
+        if clip["block"] == 2:
+            assert clip["sha256"] != bank_before[clip["file"]]
+
+
 @pytest.mark.parametrize("damage,diagnostics", [
     ("missing", ["missing keys: GPS_B03_01"]),
     ("duplicate", ["duplicate keys: GPS_B03_01"]),

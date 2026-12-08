@@ -4703,3 +4703,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b739-s25 · rozpoznanie
 - B-739 jest otwarte. HANDOVER i raporty potwierdzają B-612 oraz B-671, a kod pod blokadą nadal sprawdza SHA pod ścieżką z manifestu bez porównania jej z kluczem. Runda 166 zmierzyła kod 0 dla zamiany i wspólnego WAV.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tests/audio/test_gps_process_pack.py','-k','retained_path')` po dodaniu regresji.
+
+### codex-b739-s25 · reprodukcja
+- Dwie regresje potwierdziły kod 0 i ponowną publikację banku oraz dema dla zamiany i wspólnego WAV mimo poprawnych SHA.
+- Następny krok — `git diff -- tools/audio/gps/process_pack.py docs/adr/0328-glos-gps-kamion-gps.md` po dodaniu kontroli pod blokadą.
