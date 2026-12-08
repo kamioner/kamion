@@ -5336,3 +5336,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, anti-slop, rundę 199 oraz ADR 0066, 0103 i 0111. Na bazie `3adbbd416` wytypowano spójność atrybucji SBS i fizyczne pokrycie listy zdjęć. Wstępnie odróżniono je od B-238, B-373, B-384, B-417, B-728 oraz B-804.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r200-s25/proba.py artifacts/codex-backlog-r200-s25/dowody`.
+
+- Krok 2. Przejrzano 1271 raportów, w tym 190 rund 10–199, oraz kod, historię i statusy. Sonda B-806 zmieniła zgodność SHA zdjęcia i podpisu 8/8 → 0/8, pozostawiając 8 publikacji. B-807 zachowuje identyczny JSON pokrycia przy 2 → 1 dostępnych montażach.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_sbs_report.py tests/refs`.
