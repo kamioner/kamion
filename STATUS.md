@@ -5401,3 +5401,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. PASS offline. Cztery niekryjące kadry High clear i overcast zmieniły kod 0 na 1, zachowując po jednej niezależnej parze w JSON i podsumowaniu. Obie kryjące kontrole zachowały wyniki. Pytest 150/150, w tym cztery pliki budżetowe GIS.
 - Obejrzano obie plansze PNG. WYNIKI i dowody skopiowano centralnie, sprawdzono 92 kopie SHA-256 i 9 odsyłaczy. Świeże kadry #12 mają status UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git log --oneline 60cc78e10^..codex-b813-s25` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b813-s25/WYNIKI.md'`.
+
+## codex-b815-s25 · B-815
+
+- Krok 1. Raport rundy 204, HANDOVER, ADR 0341 i 0080 oraz historia kodu potwierdzają otwarte B-815. Pomiar i odcisk konwertują natywne I;16 bezpośrednio do RGB.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b815-s25/proba.py przed`.
