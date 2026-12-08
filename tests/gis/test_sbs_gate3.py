@@ -1,6 +1,9 @@
 """Geometry and evidence integrity checks for ADR 0103 (no Unity/network)."""
 import importlib.util
 import json
+import struct
+import zlib
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -194,6 +197,120 @@ def test_capture_hashes_bind_the_actual_render_pixels(tmp_path,monkeypatch):
     Image.new('RGB',(40,30),'white').save(render)
     with pytest.raises(ValueError,match='render hash/provenance mismatch'):
         sbs.compose(renders,tmp_path/'out')
+
+
+def save_render_variant(path, variant, size, color):
+    if variant == 'rgba16':
+        def chunk(kind, payload):
+            return (struct.pack('>I', len(payload)) + kind + payload
+                    + struct.pack('>I', zlib.crc32(kind + payload)))
+
+        width, height = size
+        pixel = struct.pack('>4H', *(component * 257 for component in color), 65534)
+        path.write_bytes(b'\x89PNG\r\n\x1a\n'
+                         + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 16, 6, 0, 0, 0))
+                         + chunk(b'IDAT', zlib.compress((b'\0' + pixel * width) * height))
+                         + chunk(b'IEND', b''))
+        return
+    if variant in ('rgb', 'used-key', 'unused-key'):
+        options = {
+            'rgb': {},
+            'used-key': {'transparency': color},
+            'unused-key': {'transparency': (0, 0, 0)},
+        }
+        Image.new('RGB', size, color).save(path, **options[variant])
+        return
+    alpha = {'rgba': 255, 'alpha0': 0, 'alpha128': 128, 'one-pixel': 255}[variant]
+    image = Image.new('RGBA', size, (*color, alpha))
+    if variant == 'one-pixel':
+        image.putpixel((size[0] - 1, size[1] - 1), (*color, 254))
+    image.save(path)
+
+
+@pytest.mark.parametrize('historical', [False, True], ids=['recorded', 'historical'])
+@pytest.mark.parametrize('lighting', ['clear', 'overcast'])
+@pytest.mark.parametrize('variant', [
+    'rgba', 'unused-key', 'alpha0', 'alpha128', 'one-pixel', 'rgba16', 'used-key',
+])
+def test_compose_render_opacity(tmp_path, monkeypatch, historical, lighting, variant):
+    monkeypatch.setattr(sbs, 'ROOT', tmp_path)
+    monkeypatch.setattr(sbs, 'REGION', tmp_path)
+    camera = 'sbs-test'
+    size = (40, 30)
+    color = (80, 120, 160)
+    photo = tmp_path / 'photo.png'
+    Image.new('RGB', size, color).save(photo)
+    photo_hash = sha256(photo.read_bytes()).hexdigest()
+    references = tmp_path / 'sbs_references.json'
+    sbs.write(references, {'references': [{
+        'camera': camera, 'pose_confidence': 'B', 'pose_status': 'WORKING_VALUE',
+        'photo': photo.name, 'sha256': photo_hash, 'comparison_sha256': photo_hash,
+        'width': size[0], 'height': size[1], 'horizon_y_fraction': 0.5,
+        'author': 'Fixture', 'license': 'CC0', 'captured_at': '2020', 'page_url': 'Fixture',
+    }]})
+    world = tmp_path / ('world_manifest.json' if historical else 'generated/world_manifest.json')
+    material = tmp_path / ('materials_spec.json' if historical else 'art-source/world/materials/materials_spec.json')
+    sbs.write(world, {'world': 'fixture'})
+    sbs.write(material, {'materials': 'fixture'})
+    masks = {
+        'sky': [[[0.1, 0.1], [0.8, 0.1], [0.8, 0.35], [0.1, 0.35]]],
+        'asphalt': [[[0.1, 0.6], [0.8, 0.6], [0.8, 0.9], [0.1, 0.9]]],
+    }
+
+    def prepare(encoding):
+        run = tmp_path / encoding
+        render = run / 'renders' / f'{camera}.png'
+        render.parent.mkdir(parents=True)
+        save_render_variant(render, encoding, size, color)
+        render_hash = sha256(render.read_bytes()).hexdigest()
+        sbs.write(render.parent / 'capture-test.json', {
+            'status': 'OK', 'cameras': [camera], 'git_sha': 'a' * 40, 'main_sha': 'b' * 40,
+            'tier': 'High', 'lighting': lighting, 'width': size[0], 'height': size[1],
+            'world_manifest_sha256': sha256(world.read_bytes()).hexdigest(),
+            'materials_spec_sha256': sha256(material.read_bytes()).hexdigest(),
+            'references_sha256': sha256(references.read_bytes()).hexdigest(),
+            'render_sha256': {camera: render_hash},
+        })
+        annotations = run / 'photometry.json'
+        sbs.write(annotations, {'annotations': [{
+            'camera': camera, 'comparison_sha256': photo_hash, 'render_sha256': render_hash,
+            'reference_lighting': lighting, 'reviewed': True, 'review_note': 'Fixture',
+            'masks': {'photo': masks, 'render': masks},
+        }]})
+        return render, run / 'out', annotations
+
+    def compose(render, out, annotations):
+        sbs.compose(render.parent, out, historical=historical, inputs=tmp_path if historical else None,
+                    photometry_file=annotations)
+
+    render, out, annotations = prepare(variant)
+    if variant not in ('rgba', 'unused-key'):
+        with pytest.raises(ValueError, match='fully opaque') as error:
+            compose(render, out, annotations)
+        assert camera in str(error.value)
+        assert str(render) in str(error.value)
+        assert list(out.iterdir()) == []
+        return
+
+    control, control_out, control_annotations = prepare('rgb')
+    compose(control, control_out, control_annotations)
+    compose(render, out, annotations)
+    report = sbs.read(out / 'metrics.json')
+    assert report['provenance_status'] == ('HISTORICAL_VERIFIED' if historical else 'RECORDED')
+    pair, = report['pairs']
+    baseline, = sbs.read(control_out / 'metrics.json')['pairs']
+    assert pair['photometry']['status'] == 'REVIEWED_SAMPLES'
+    assert pair['photometric_use'] is True
+    assert pair['render'] == baseline['render']
+    assert pair['histogram_l1_distance'] == baseline['histogram_l1_distance']
+    assert (out / f'{camera}.png').read_bytes() == (control_out / f'{camera}.png').read_bytes()
+
+    control.write_bytes(render.read_bytes())
+    with pytest.raises(ValueError, match='render hash/provenance mismatch'):
+        compose(control, control_out, control_annotations)
+    Image.new('RGB', size, 'white').save(photo)
+    with pytest.raises(ValueError, match='photo hash mismatch'):
+        compose(render, out, annotations)
 
 
 def test_early_route_commons_candidates_keep_licenses_and_uncertainty():

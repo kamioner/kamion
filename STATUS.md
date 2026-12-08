@@ -5377,3 +5377,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 202 oraz ADR 0103 i 0111. W HANDOVER i centralnych raportach brak ukończonego B-812. Kompozytor nadal odrzuca kanał alfa przez konwersję do RGB. Zachowano bazowe pomiary i plansze obu pogód.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_sbs_gate3.py -k render_opacity` po dodaniu prób regresji.
+
+- Krok 2. Test przed zmianą odtworzył błąd we wszystkich 20 próbach niepełnego krycia. Zaliczone 8 kontroli z pełnym kryciem lub nieużytym kluczem, przy wiążących SHA wejść.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_sbs_gate3.py -k render_opacity`.
