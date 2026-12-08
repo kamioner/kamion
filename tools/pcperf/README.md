@@ -92,6 +92,9 @@ wewnątrz znanego okna. Pozostałe historyczne starty mają stan nieznany.
 `contended=1` oznacza przecięcie z udokumentowanym oknem, a `contention_sources` podaje jego źródła.
 `0` oznacza brak przecięcia lub jawną pustą listę `windows`. Stan nieznany ma puste pole w CSV i `?` w tabeli.
 Błędny opis lub brak jawnie wskazanego pliku kończy analizę kodem 2 przed zapisem wyników.
+Powtórzenie `windows` w obiekcie głównym lub `start`, `end` albo `source` w oknie również daje kod 2,
+także przy identycznych wartościach i przy zapisie nazwy pola z użyciem ucieczki JSON.
+Komunikat wskazuje plik, powtórzone pole i numer okna liczony od 1, jeśli pole należy do okna.
 
 ## Sweep D83 i dopasowanie kosztu klatki (B-287)
 
