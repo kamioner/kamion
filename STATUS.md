@@ -5128,3 +5128,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. GIS 77/77, perf 285/285. Porównano 54 pary SHA-256 wejść i obejrzano plansze przed/po z archiwalnym High clear i overcast. Świeże rendery czekają na lidera, kafle 0.
 - Następny krok: `Get-Content artifacts/codex-b786-s25/dowody/audio.log -Tail 10`, po zakończeniu testów zweryfikować kopię raportu i dowodów w katalogu centralnym.
+
+- Krok 4. Audio 615/615, jedno ostrzeżenie istniejącego testu Welch. WYNIKI.md i dowody skopiowane do centralnych artefaktów. SHA-256 zgodny dla 330 plików oraz manifestu.
+- Następny krok lidera po publikacji #12: git log --oneline af5ae4ff7..codex-b786-s25, następnie świeży audyt Gate 3 i oględziny High clear/overcast według WYNIKI.md.
