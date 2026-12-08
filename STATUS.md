@@ -4693,3 +4693,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r166-s25 · reprodukcje
 - Gate 3: po cofnięciu jednego t_s odtworzono zmianę 1/5 → 0/4 przycięć z GPU ponad próg, przy kodzie 0. GPS: obie mutacje zachowują 100 kluczy i zgodnych SHA, a liczba stałych ścieżek spada do 99 lub 98 przy kodzie 0.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/perf/tests/test_p99_gpu.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-backlog-r166-s25 · weryfikacja i przekazanie
+- 130 testów zaliczonych w 68,46 s przez wgpy.cmd, w tym wszystkie cztery bramki GIS. Obejrzano obie plansze przed/po i archiwalne High clear/overcast. Brak uruchomień Unity; 0 kafli do odświeżenia.
+- Raport B-738 i B-739 z dowodami zapisano w worktree i w centralnych artefaktach. Propozycje zajmują dwa różne pliki, a backlog i ODBIOR-12 pozostały bez zmian.
+- Następny krok lidera po publikacji #12 — `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r166-s25/WYNIKI.md'`, następnie zlecić oba ID osobno według kryteriów odbioru.
