@@ -5412,3 +5412,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano natywny limit udziału kandydatów w trybie ścisłym, pomiar czerni w ROI i testy granic. Sonda obu pogód po zmianie odrzuca wzory w obu rozmiarach, a poprawne kamery zachowują mediany. W teście syntetycznej większości zmierzono medianę 5/5/5 i zapisano tę wartość w asercji.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py tests/gis/test_light_metrics_b592.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. PASS offline. 161 testów zaliczonych, w tym cztery pliki budżetowe GIS. W obu pogodach wzór 1920 × 1080 zmienił wynik z kodu 0 i n=1 na kod 2 i n=0. Wzór 640 × 360 nadal daje kod 2 i n=0. Kontrole zachowały mediany, a partia zachowała niezależną próbkę poprawnej kamery.
+- Obejrzano obie plansze PNG. Zweryfikowano 49 kopii w centralnym katalogu oraz SHA-256 sześciu wejść przed i po. Unity, importy i przebudowy kafli: 0. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git show 6a87fd934; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b816-s25/WYNIKI.md'` i odbiór High clear/overcast według raportu.
