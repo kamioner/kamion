@@ -7,11 +7,12 @@ import sys
 from pathlib import Path
 
 HEADER = ("run_id", "start_kind", "event", "t_ms")
+PROCESS_HEADER = ("run_id", "session_id", "pid", "process_start_filetime")
 START_KINDS = ("cold", "restart")
 EVENTS = ("shortcut_start", "process_start", "menu_ready", "driving_lab_selected", "driving_ready")
 
 
-def analyze(path: Path) -> list[dict]:
+def read_runs(path: Path) -> dict[str, tuple[str, dict[str, int]]]:
     runs = {}
     with path.open(encoding="utf-8-sig", newline="") as stream:
         rows = csv.reader(stream, strict=True)
@@ -42,6 +43,14 @@ def analyze(path: Path) -> list[dict]:
     if not runs:
         raise ValueError("Brak prób")
 
+    return runs
+
+
+def analyze(path: Path) -> list[dict]:
+    return summarize_runs(read_runs(path))
+
+
+def summarize_runs(runs: dict[str, tuple[str, dict[str, int]]]) -> list[dict]:
     return [summarize(run_id, kind, timestamps) for run_id, (kind, timestamps) in runs.items()]
 
 
@@ -63,26 +72,88 @@ def summarize(run_id: str, kind: str, timestamps: dict[str, int]) -> dict:
     }
 
 
+def read_process_evidence(path: Path, run_ids: set[str]) -> dict[str, tuple[str, int, int]]:
+    identities = {}
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = csv.reader(stream, strict=True)
+        if next(rows, []) != list(PROCESS_HEADER):
+            raise ValueError(f"Oczekiwano nagłówka {','.join(PROCESS_HEADER)}")
+        for line, row in enumerate(rows, start=2):
+            if len(row) != len(PROCESS_HEADER):
+                raise ValueError(f"Wiersz {line}: oczekiwano czterech pól")
+            run_id, session_id, pid, created = row
+            if run_id not in run_ids or run_id in identities:
+                raise ValueError(f"Wiersz {line}: nieznany lub powtórzony run_id {run_id!r}")
+            if not session_id.strip() or not all(
+                field.isascii() and field.isdecimal() and int(field) > 0 for field in (pid, created)
+            ):
+                raise ValueError(f"Wiersz {line}: niepoprawne session_id, pid lub process_start_filetime")
+            identities[run_id] = (session_id.strip(), int(pid), int(created))
+    return identities
+
+
+def acceptance_error(
+    runs: dict[str, tuple[str, dict[str, int]]],
+    identities: dict[str, tuple[str, int, int]],
+) -> str | None:
+    complete = {kind: {} for kind in START_KINDS}
+    for run_id, (kind, times) in runs.items():
+        if len(times) == len(EVENTS):
+            complete[kind][run_id] = tuple(times[event] for event in EVENTS)
+
+    missing_kinds = [kind for kind in START_KINDS if not complete[kind]]
+    if missing_kinds:
+        return f"INCOMPLETE: brak kompletnej próby dla: {', '.join(missing_kinds)}"
+
+    cold, restart = (complete[kind] for kind in START_KINDS)
+    for cold_id, cold_times in cold.items():
+        for restart_id, restart_times in restart.items():
+            cold_process = identities.get(cold_id)
+            restart_process = identities.get(restart_id)
+            if cold_process is not None and restart_process is not None:
+                if cold_process != restart_process:
+                    return None
+            elif cold_times != restart_times:
+                return None
+
+    return (
+        "INCOMPLETE: brak niezależnej pary cold/restart "
+        "(identyczne czasy bez odrębnych dowodów lub wspólna tożsamość procesu). "
+        f"Kompletne cold: {', '.join(map(repr, cold))}. "
+        f"Kompletne restart: {', '.join(map(repr, restart))}."
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trace", type=Path)
     parser.add_argument(
         "--require-cold-and-restart",
         action="store_true",
-        help="Sprawdź, czy zestaw zawiera co najmniej jedną kompletną próbę cold i restart.",
+        help="Wymagaj niezależnej pary kompletnych prób cold i restart.",
+    )
+    parser.add_argument(
+        "--process-evidence",
+        type=Path,
+        help=f"CSV z dowodami utworzenia procesów w trybie pary ({','.join(PROCESS_HEADER)}).",
     )
     args = parser.parse_args()
     try:
-        results = analyze(args.trace)
+        runs = read_runs(args.trace)
     except (OSError, ValueError, csv.Error) as error:
         print(f"INVALID: {error}", file=sys.stderr)
         return 2
+    results = summarize_runs(runs)
     print(json.dumps(results, indent=2))
     if args.require_cold_and_restart:
-        complete_kinds = {result["start_kind"] for result in results if result["status"] == "COMPLETE"}
-        missing_kinds = [kind for kind in START_KINDS if kind not in complete_kinds]
-        if missing_kinds:
-            print(f"INCOMPLETE: brak kompletnej próby dla: {', '.join(missing_kinds)}", file=sys.stderr)
+        try:
+            identities = read_process_evidence(args.process_evidence, set(runs)) if args.process_evidence else {}
+        except (OSError, ValueError, csv.Error) as error:
+            print(f"INVALID: {args.process_evidence}: {error}", file=sys.stderr)
+            return 2
+        error = acceptance_error(runs, identities)
+        if error:
+            print(error, file=sys.stderr)
             return 2
         return 0
     return 2 if any(result["missing"] for result in results) else 0
