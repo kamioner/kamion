@@ -5345,3 +5345,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed/po dała 1/2 → 2/2 w obu kolejnościach. Sprawdzono URL, autorów i SHA-256, obejrzano planszę. Testy: GIS i refs 145/145, perf 288/288, audio 640/640 z jednym ostrzeżeniem Welch. Odbiór Unity poza zakresem B-804, kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12. `git show 1f1f7fc34` oraz `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b804-s25/WYNIKI.md'`. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono ich SHA-256.
+
+## codex-backlog-r201-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 200 oraz ADR 0022, 0291 i 0328. Inwentarz zawiera 191 rund 10–200. Wybrano do sprawdzenia normalizację GPS, natywną alfę audytu przewodów i liczność próbki zestawienia D3D.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r201-s25/proba.py artifacts/codex-backlog-r201-s25/dowody`.
