@@ -4954,3 +4954,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pełny audio 492/492, GIS 77/77. Raport WYNIKI.md z porównaniem przed/po i planem odsłuchu Win64 jest gotowy. Unity i generator świata 0 uruchomień, kafle 0.
 - Następny krok lidera po publikacji #12: `git log --oneline be2c3c44a..codex-b760-s25`, następnie integracja i odsłuch według WYNIKI.md.
+
+## codex-b762-s25 · B-762
+
+- Krok 1. Sprawdzono HANDOVER, raport rundy 178 i ADR 0195. Baza 981667cf9 nadal używa pierwszej wartości `config_id` i `commit` bez walidacji. Zapisano kopię skryptu do porównania.
+- Następny krok po wdrożeniu walidacji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/scripts/test_telemetry_plot.py`.
+
+- Krok 2. Dodano porównanie dosłownych wartości metadanych i regresje dla zmian, pustych komórek, fizycznych linii CSV oraz ochrony PNG.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/scripts/test_telemetry_plot.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Siedem par CLI na śladzie 40 t po 12 000 rekordów. Pięć odrzuceń w linii 6002 i pięć zachowanych PNG przy ponowieniu. Kontrola i wariant bez obu pól są identyczne bajtowo przed i po. Obejrzano plansze, pełny wykres i archiwum High.
+- Testy: telemetria 29/29, GIS 77/77, perf 263/263, audio 492/492 z jednym ostrzeżeniem Welch z testu voice_qa. Następny krok: `Get-Content artifacts/codex-b762-s25/WYNIKI.md` i skopiowanie dowodów do centralnego katalogu.
+
+- Krok 4. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Zweryfikowano SHA-256 71 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0. Świeże kadry i przejazd Win64 mają status UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git log --oneline 981667cf9..codex-b762-s25`, następnie planowy przejazd DrivingLab straight080 według WYNIKI.md.
