@@ -5031,3 +5031,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 182, HANDOVER i ADR 0195 potwierdzają otwartą pozycję. Analizator wybiera ostatnią ścieżkę z rekurencyjnego wyszukiwania. B-732 obejmuje duplikaty rekordów pomiędzy próbami.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_gate12_telemetry.py -k ambiguous`.
+
+- Krok 2. Próby bazowe przez wgpy.cmd: cztery warianty dwóch kandydatów zawiodły zgodnie z oczekiwaniem, oba testy pojedynczego śladu przeszły. Log `artifacts/codex-b771-s25/pytest-przed.log`.
+- Następny krok po wdrożeniu odrzucenia wielu kandydatów: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_gate12_telemetry.py`.
