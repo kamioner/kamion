@@ -5372,3 +5372,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio i cztery wymagane pliki GIS 749/749 z jednym ostrzeżeniem Welch, perf 288/288. WYNIKI i dowody skopiowano centralnie. Zweryfikowano SHA-256 kopii i wszystkie odsyłacze w raporcie. Unity i player #12 mają status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. `git log --oneline 29ac76e43..codex-b808-s25` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b808-s25/WYNIKI.md'`.
+
+## codex-b812-s25 · B-812
+
+- Krok 1. Przeczytano zasady, raport rundy 202 oraz ADR 0103 i 0111. W HANDOVER i centralnych raportach brak ukończonego B-812. Kompozytor nadal odrzuca kanał alfa przez konwersję do RGB. Zachowano bazowe pomiary i plansze obu pogód.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_sbs_gate3.py -k render_opacity` po dodaniu prób regresji.
