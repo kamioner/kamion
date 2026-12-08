@@ -4798,3 +4798,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b744-s25 · przekazanie
 - Bezpośrednie CLI bez atlasu potwierdziło kod procesu 1 dla obu wadliwych FBX. WYNIKI.md i pozostałe dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 54 kopii. Kafle do odświeżenia: 0. Świeże kadry Unity: UNVERIFIED.
 - Następny krok lidera po publikacji #12 — `git diff 4000a627d..codex-b744-s25`, potem kontrola DrivingLab High clear/overcast według WYNIKI.md.
+
+### codex-b747-s25 · rozpoznanie
+- B-747 jest otwarte. Historia `regs_check.py`, HANDOVER i raporty potwierdzają brak walidacji wejść CLI. Przejrzano ADR 0175 i kryteria rundy 170.
+- Następny krok — odtworzyć bazę poleceniem `pwsh -NoProfile -File artifacts/codex-b747-s25/proba.ps1 -Etap przed`.
