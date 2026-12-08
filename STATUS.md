@@ -5012,3 +5012,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md, PNG i dowody w centralnych artefaktach. Zweryfikowano SHA-256 163 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0. Świeże kadry i odsłuch pozostają do odbioru.
 - Następny krok lidera po publikacji #12: git log --oneline a318ec6cf..codex-b767-s25, następnie integracja i odsłuch według WYNIKI.md.
+
+## codex-b770-s25 · B-770
+
+- Krok 1. Sprawdzono instrukcje, ADR 0286, HANDOVER i raporty odbioru. Na bazie `89aba89fe` symulator nadal odczytuje PCM24 i FLOAT jako int16 przed sprawdzeniem formatu. B-763 dotyczy liczby kanałów.
+- Następny krok: `Get-Content tools/audio/tests/test_pc_adpcm_sim.py`, następnie pomiar odniesienia i walidacja nagłówka na otwartym strumieniu.
