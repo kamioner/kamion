@@ -4681,3 +4681,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Siedem przypadków przed i po. Obie próby 720p oraz konflikty pojedynczych osi zachowują 4 wiersze CSV, dają 3/4, rangę 3, współczynniki (2, 3, 4) i kod 2 w agregacji. Archiwum pozostaje opisowe (`UNVERIFIED`), 4/4 i kod 0.
 - Obejrzano PNG przed/po i archiwalne High clear/overcast. Raport i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: brak. Unity, player i generatory świata: 0 uruchomień.
 - Następny krok lidera po publikacji #12 — `git show b196b2a7a`, następnie porównanie kopii serii playera #12 według `artifacts/codex-b734-s25/WYNIKI.md`.
+
+### codex-b737-s25 · rozpoznanie
+- Runda 165, HANDOVER i historia analizatora potwierdzają reprodukcję i brak poprawki. B-666 sprawdza jedynie obecność etykiet kompletnych prób. ADR 0266 opisuje dowody źródłowe dla B-223.
+- Następny krok — `git diff -- tools/pcperf/startup_trace.py tools/pcperf/tests/test_startup_trace.py docs/adr/0266-bramki-budzety-pc.md` po dodaniu kontroli wektora zdarzeń i tożsamości procesu.
