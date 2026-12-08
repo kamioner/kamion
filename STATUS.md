@@ -5012,3 +5012,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md, PNG i dowody w centralnych artefaktach. Zweryfikowano SHA-256 163 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0. Świeże kadry i odsłuch pozostają do odbioru.
 - Następny krok lidera po publikacji #12: git log --oneline a318ec6cf..codex-b767-s25, następnie integracja i odsłuch według WYNIKI.md.
+
+## Backlog S25 · runda 182
+
+- Krok 1. Sprawdzono instrukcje, gałąź i raport rundy 181. Baza audytu to 89aba89fe. Kolejka zaczyna się od B-771.
+- Następny krok: `rg -n 'voice_qa|p99_gpu|gate12_telemetry|sweep/analyze' docs/owner/BACKLOG-S21.md HANDOVER.md` oraz deduplikacja względem archiwum.
