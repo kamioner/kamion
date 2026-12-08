@@ -4855,3 +4855,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b750-s25 · bramki offline
 - Cztery bramki GIS: 77 zaliczonych. Audio: 453 zaliczone i jedno ostrzeżenie Welch. Perf: 263 zaliczone. Wszystkie zestawy zwróciły kod 0.
 - Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-b750-s25/plansze.py`, potem obejrzeć plansze i archiwum High.
+
+### codex-b750-s25 · przekazanie
+- Obejrzano plansze audytu przed i po oraz archiwalne kadry High clear i overcast. Raport i dowody skopiowano do centralnych artefaktów i zweryfikowano SHA-256. Świeże kadry Unity pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 — `git show 31071ac18`, potem `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b750-s25/odbior-unity.ps1 -Etap przed` i analogicznie `-Etap po` na zintegrowanej rewizji.
