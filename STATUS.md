@@ -5409,3 +5409,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby potwierdziły utratę dwóch przerw na jasnym tle oraz zmianę 415 ważnych pikseli po obrocie rastra. Obejrzano trzy plansze PNG. Porównano wyniki z wcześniejszymi rundami, testami i historią obu plików.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 3. 214/214 testów zaliczonych (149,32 s), w tym cztery wymagane pliki GIS. WYNIKI i dowody skopiowano centralnie. Zweryfikowano 82 pliki przez SHA-256 i odsyłacze w raporcie. Unity, import i przebudowy kafli: 0.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r205-s25/WYNIKI.md'`; zlecić B-817 i B-818 osobno według tabeli odbioru.
