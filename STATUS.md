@@ -5201,3 +5201,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda D67 zaliczona w 6 wariantach. Oba uszkodzenia dają kod 1, przy poprawnych danych indeks zachowuje 275 wpisów i SHA-256. Obejrzano PNG przed/po i archiwalne kadry High clear oraz overcast.
 - Następny krok: `Get-Content artifacts/codex-b793-s25/dowody/pytest-licenses-gis.log, artifacts/codex-b793-s25/dowody/pytest-perf.log, artifacts/codex-b793-s25/dowody/pytest-audio.log -Tail 10`, po zakończeniu opublikować WYNIKI.md.
+
+- Krok 4. Licencje 96/96, GIS 77/77, perf 288/288, audio 624/624 z jednym ostrzeżeniem Welch. Raport i dowody są w obu katalogach artefaktów. Zweryfikowano SHA-256 62 plików. Unity i regeneracja kafli: 0.
+- Następny krok lidera po publikacji #12: git log --oneline e28111930..codex-b793-s25, następnie sonda po i kontrola sekcji GUGiK w playerze Win64 według WYNIKI.md.
