@@ -5204,3 +5204,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Licencje 96/96, GIS 77/77, perf 288/288, audio 624/624 z jednym ostrzeżeniem Welch. Raport i dowody są w obu katalogach artefaktów. Zweryfikowano SHA-256 62 plików. Unity i regeneracja kafli: 0.
 - Następny krok lidera po publikacji #12: git log --oneline e28111930..codex-b793-s25, następnie sonda po i kontrola sekcji GUGiK w playerze Win64 według WYNIKI.md.
+
+## codex-b796-s25
+
+- Krok 1. Raporty, HANDOVER i kod potwierdzają otwarte B-796. Sonda przed zmianą przyjmuje 3.9, 7 i pojedyncze 2.0000001. Dla 3.9 aktywność hamulca spada z 1505 do 0 próbek. Wszystkie wadliwe warianty publikują 4 CSV w pustym banku.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b796-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r192-s25/dowody/telemetria artifacts/codex-b796-s25/dowody/po`.
