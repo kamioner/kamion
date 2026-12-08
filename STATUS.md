@@ -5232,3 +5232,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pełne audio ujawniło, że naprawa powinna usuwać również nieoczekiwany indeks z wybranej partii. Selekcja czyta teraz blok z klucza. Dodano regresję dla obcego klucza ze sfałszowanym polem block.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio')`, następnie opublikować raport.
+
+- Krok 5. Pełne audio 664/664 po korekcie, jedno ostrzeżenie Welch. Zweryfikowano SHA kopii 12 artefaktów w katalogu centralnym. Unity, import i odświeżanie kafli: 0.
+- Następny krok lidera po publikacji #12: `git log --oneline 079ebc34f..codex-b797-s25`, po integracji użyć `pwsh scripts/record-drive.ps1 -Exe '<Kamion.exe po integracji>'` i sprawdzić B15#3 oraz B15#4 w logu i odsłuchu.
