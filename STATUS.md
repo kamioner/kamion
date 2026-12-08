@@ -4806,3 +4806,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b746-s25 · próby przed poprawką
 - Blender odtworzył cztery fałszywe PASS. Raport odwróconych obu osi wpisał 72 357 zamiast 0 wykonanych promieni na oko. Poprawne wejścia dały po 73 437 i 1 promieniu na każde z sześciu oczu.
 - Następny krok — dodać walidację, potem uruchomić `pwsh -NoProfile -File artifacts/codex-b746-s25/proba.ps1 -Etap po`.
+
+### codex-b746-s25 · walidacja przed importem
+- 11 niepoprawnych wejść zwraca kod 1 z diagnozą i bez importu ani raportu. Domyślna strefa i pojedynczy punkt mają identyczne JSON-y przed i po.
+- Następny krok — `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem test-audio.ps1 i pytest z tools/perf.

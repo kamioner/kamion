@@ -12,9 +12,12 @@ corners, the lamps and the cowl. Per ray the first surface decides: exterior gla
 count only when they face the eye (the game culls back faces), interior faces count from both sides (strictest
 reading). A ray leaks when it reaches the interior without having passed through a window (GLASS_*; a clear lamp
 lens is no window).
+Zone bounds must be finite and ordered (equal bounds sample one point along that axis).
+Invalid zone input exits before importing meshes or writing a report.
 Exit code 1 when any eye point has a leaking ray inside the zone.
 """
 import json
+import math
 import os
 import sys
 
@@ -79,12 +82,33 @@ def first_surface(bvh, owner, eye, d, far=40.0):
     return None
 
 
+def parse_zone(argv):
+    if "--zone" not in argv:
+        return ZONE
+    try:
+        raw_zone = CF.arg(argv, "--zone", "")
+    except IndexError:
+        sys.exit("[front_leak] --zone: missing value; expected x0,x1,z0,z1")
+
+    error = f"[front_leak] --zone {raw_zone!r}"
+    try:
+        zone = tuple(float(value) for value in raw_zone.split(","))
+    except ValueError:
+        sys.exit(f"{error}: expected four finite numbers (x0,x1,z0,z1)")
+    if len(zone) != 4 or not all(math.isfinite(value) for value in zone):
+        sys.exit(f"{error}: expected four finite numbers (x0,x1,z0,z1)")
+    x0, x1, z0, z1 = zone
+    if x0 > x1 or z0 > z1:
+        sys.exit(f"{error}: expected x0 <= x1 and z0 <= z1")
+    return zone
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    zone = parse_zone(argv)
     ext = os.path.join(CF.REPO, CF.arg(argv, "--exterior", "art-source/truck/exterior/export/SM_TruckExterior_LOD0.fbx"))
     itr = os.path.join(CF.REPO, CF.arg(argv, "--interior", "art-source/truck/interior/export/SM_CabInterior_LOD0.fbx"))
     rep = CF.arg(argv, "--report", "")
-    zone = tuple(float(v) for v in CF.arg(argv, "--zone", ",".join(str(v) for v in ZONE)).split(","))
     bpy.ops.wm.read_factory_settings(use_empty=True)
     objs = [(o, "EXT") for o in CF.import_fbx(ext, EXT_ORIGIN) if o.type == "MESH" and not o.name.startswith("COL_")]
     objs += [(o, "INT") for o in CF.import_fbx(itr, CF.CAB_MOUNT_A2)
