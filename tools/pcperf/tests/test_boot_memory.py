@@ -247,7 +247,7 @@ def append_csv_column(source, target, field):
                 index = header.index(field)
                 writer.writerows([*row, row[index]] for row in rows)
             else:
-                notes = ("synthetic, quoted\nsecond line", "")
+                notes = ('synthetic, "quoted"\nsecond line', "")
                 writer.writerows([*row, notes[index % len(notes)]] for index, row in enumerate(rows))
 
 
@@ -320,3 +320,48 @@ def test_cli_rejects_wrong_record_width(filename, source, remove_at, extra, tmp_
         f"{modified}: wiersz {len(rows)}: oczekiwano {expected} pól, odczytano {len(rows[-1])}"
         in output.err
     )
+
+
+@pytest.mark.parametrize(
+    "filename,source,row_index,original,replacement,reason",
+    [
+        ("process.csv", "wzrost.csv", 127, ",460,", ',"38"0,', "expected after"),
+        ("events.csv", "events.csv", 4, ",161", ',"16"1', "expected after"),
+        ("events.csv", "events.csv", 4, ",161", ',"161', "unexpected end of data"),
+        ("events.csv", "events.csv", 0, "cycle,", '"cycl"e,', "expected after"),
+    ],
+)
+def test_cli_rejects_malformed_quoting(
+    filename, source, row_index, original, replacement, reason, tmp_path, monkeypatch, capsys
+):
+    rows = (FIXTURES / source).read_text(encoding="utf-8-sig").splitlines()
+    assert original in rows[row_index]
+    rows[row_index] = rows[row_index].replace(original, replacement, 1)
+    modified = tmp_path / filename
+    modified.write_text("\n".join(rows), encoding="utf-8")
+    process, events = (modified, EVENTS) if filename == "process.csv" else (FIXTURES / "wzrost.csv", modified)
+    monkeypatch.setattr(sys, "argv", ["boot_memory.py", str(process), str(events)])
+
+    with pytest.raises(SystemExit) as error:
+        boot_memory.main()
+    assert error.value.code == 2
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert f"{modified}: wiersz {row_index + 1}: błąd składni CSV:" in output.err
+    assert reason in output.err
+
+
+def test_cli_accepts_quoted_vram_plateau(tmp_path, monkeypatch, capsys):
+    process = tmp_path / "process.csv"
+    original = (FIXTURES / "wzrost.csv").read_text(encoding="utf-8-sig")
+    process.write_text(
+        original.replace(",1008,460,", ',1008,"380",').replace(",1104,540,", ',1104,"380",'),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(sys, "argv", ["boot_memory.py", str(process), str(EVENTS)])
+
+    assert boot_memory.main() == 0
+    output = capsys.readouterr()
+    assert output.err == ""
+    assert "private_mb | 800 | 912 | 1008 | 1104 | 112 | 96 | 96 | PERSISTENT_GROWTH" in output.out
+    assert "gpu_dedicated_mb | 300 | 380 | 380 | 380 | 80 | 0 | 0 | WARMUP_PLATEAU" in output.out
