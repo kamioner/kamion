@@ -4732,3 +4732,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b740-s25 · walidacja PCM
 - Wspólny odczyt suwu i stuku porównuje licznik bajtów przed konwersją próbek. Obie ścieżki kończą audyt kodem 1 przed zapisem. ADR 0355 opisuje warunek. Testy audytu: 45 zaliczonych.
 - Następny krok — `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie bramki GIS i testy z `tools/perf`.
+
+### codex-b740-s25 · bramki offline
+- Audio przez test-audio.ps1: 434 zaliczone, jedno ostrzeżenie Welch. Cztery bramki GIS: 77 zaliczonych. tools/perf: 263 zaliczone. Wszystkie kody 0.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b740-s25/proba.py artifacts/codex-b740-s25/dowody`.
