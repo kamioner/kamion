@@ -564,6 +564,16 @@ def test_montage_uses_ortho_coverage_in_camera_window(kind, heading, case, tmp_p
     output = tmp_path / "montage"
     monkeypatch.setitem(globals_, "AUD", audit)
     monkeypatch.setitem(globals_, "raw", lambda path: tmp_path / Path(path).name)
+    if case == "edge":
+        mark = globals_["_mark_nodata"]
+
+        def check_edge_rgb(image, mask):
+            valid = np.asarray(mask, dtype=bool)
+            assert valid.any() and not valid.all()
+            np.testing.assert_array_equal(np.asarray(image)[valid], 110)
+            return mark(image, mask)
+
+        monkeypatch.setitem(globals_, "_mark_nodata", check_edge_rgb)
     monkeypatch.setattr(sys, "argv", [
         str(SCRIPT), "montage", camera, "--render-dir", str(tmp_path), "--output-dir", str(output),
     ])
@@ -590,6 +600,36 @@ def test_montage_uses_ortho_coverage_in_camera_window(kind, heading, case, tmp_p
     finally:
         if globals_["_ORTHO"] is not None:
             globals_["_ORTHO"].close()
+
+
+def test_ortho_rotation_uses_only_valid_rgb_at_mask_edges():
+    rotate = runpy.run_path(str(SCRIPT))["_rotate_ortho"]
+    valid = np.ones((100, 100), dtype=bool)
+    valid[35:65, 35:65] = False
+    mask = Image.fromarray(valid)
+    center, box = (50, 50), (25, 25, 75, 75)
+    expected_mask = np.asarray(mask.rotate(37, resample=Image.NEAREST, center=center).crop(box))
+    for valid_color in [(0, 0, 0), (111, 130, 102)]:
+        for invalid_color in [(0, 0, 0), (255, 0, 255)]:
+            rgb = np.empty((100, 100, 3), dtype=np.uint8)
+            rgb[valid] = valid_color
+            rgb[~valid] = invalid_color
+            panel, rotated_mask = rotate(Image.fromarray(rgb), mask, 37, center, box)
+            np.testing.assert_array_equal(rotated_mask, expected_mask)
+            colors = np.asarray(panel)[expected_mask]
+            np.testing.assert_array_equal(colors, np.broadcast_to(valid_color, colors.shape))
+
+
+def test_ortho_rotation_preserves_bicubic_for_full_coverage():
+    rotate = runpy.run_path(str(SCRIPT))["_rotate_ortho"]
+    rng = np.random.default_rng(42)
+    frame = Image.fromarray(rng.integers(0, 256, size=(100, 100, 3), dtype=np.uint8))
+    full_mask = Image.new("1", frame.size, 1)
+    center, box = (50, 50), (25, 25, 75, 75)
+    panel, mask = rotate(frame, full_mask, 37, center, box)
+    assert np.asarray(mask).all()
+    expected = frame.rotate(37, resample=Image.BICUBIC, center=center).crop(box)
+    np.testing.assert_array_equal(panel, expected)
 
 
 @pytest.mark.parametrize("crs", ["EPSG:3857", None])

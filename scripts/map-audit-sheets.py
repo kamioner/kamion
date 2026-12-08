@@ -37,7 +37,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 try:
     from png_opacity import has_transparent_pixels
@@ -227,6 +227,33 @@ def _mark_nodata(im, valid):
     return coverage
 
 
+def _rotate_ortho(im, valid, heading, center, box):
+    def rotate(layer, resample):
+        return layer.rotate(heading, resample=resample, center=center).crop(box)
+
+    panel = rotate(im, Image.BICUBIC)
+    panel_valid = rotate(valid, Image.NEAREST)
+    if heading % 360 == 0 or valid.getextrema()[0] != 0:
+        return panel, panel_valid
+
+    # A bicubic footprint can reach two pixels from the nearest source sample.
+    safe = rotate(valid.convert("L").filter(ImageFilter.MinFilter(5)), Image.NEAREST)
+    edge = np.asarray(panel_valid, dtype=bool) & (np.asarray(safe) == 0)
+    if not edge.any():
+        return panel, panel_valid
+
+    # At mask edges, normalize positive bilinear weights over valid samples only.
+    # A valid nearest sample guarantees a positive weight.
+    weights = np.asarray(valid, dtype=np.float32)
+    weight_sum = np.asarray(rotate(Image.fromarray(weights), Image.BILINEAR))[edge]
+    rgb = np.array(panel)
+    for channel, band in enumerate(im.split()):
+        weighted_band = Image.fromarray(np.asarray(band, dtype=np.float32) * weights)
+        color_sum = np.asarray(rotate(weighted_band, Image.BILINEAR))[edge]
+        rgb[edge, channel] = np.rint(color_sum / weight_sum)
+    return Image.fromarray(rgb), panel_valid
+
+
 def ortho_crop(e, n, heading_deg, ahead=70.0, behind=15.0, half_w=35.0, px_per_m=4.0):
     """Return the rotated image with camera marker and the valid fraction of its final window."""
     r = math.hypot(max(ahead, behind), half_w) + 2
@@ -235,9 +262,7 @@ def ortho_crop(e, n, heading_deg, ahead=70.0, behind=15.0, half_w=35.0, px_per_m
     s = im.width / (2 * r)
     cx, cy = im.width / 2, im.height / 2
     box = (int(cx - half_w * s), int(cy - ahead * s), int(cx + half_w * s), int(cy + behind * s))
-    # Apply the same geometry to both layers. Nearest-neighbor keeps validity binary.
-    im = im.rotate(heading_deg, resample=Image.BICUBIC, center=(cx, cy)).crop(box)
-    valid = valid.rotate(heading_deg, resample=Image.NEAREST, center=(cx, cy)).crop(box)
+    im, valid = _rotate_ortho(im, valid, heading_deg, (cx, cy), box)
     coverage = _mark_nodata(im, valid)
     d = ImageDraw.Draw(im)
     px, py = half_w * s, ahead * s
