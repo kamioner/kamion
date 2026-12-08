@@ -712,6 +712,56 @@ def test_expect_ready_scene_requires_full_gate(timely_log, capsys, mode):
     assert "--expect-ready-scene requires --full-gate" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize(("events", "session", "missing", "reject_line"), [
+    ("a A u a A", None, (), None),
+    ("a A u a", None, ((5, "a"),), None),
+    ("a A u a r", None, (), 6),
+    ("A", None, (), None),
+    ("a b B A u a A", None, (), None),
+    ("a b B u a A", None, ((2, "a"),), None),
+    ("a b B a A", None, ((2, "a"),), None),
+    ("a b A B u a b A", None, ((8, "b"),), None),
+    ("a A u a | A", "1", ((5, "a"),), None),
+    ("a A u a | A", "2", (), None),
+    ("a A | A a", "2", ((6, "a"),), None),
+], ids=["reload", "missing", "rejection", "ready-only", "interleaved",
+        "unload-before-ready", "retry-before-ready", "other-scene-missing",
+        "ready-in-next-session", "second-session", "ready-before-load"])
+def test_full_gate_matches_each_load_to_its_outcome(
+        timely_log, tmp_path, capsys, events, session, missing, reject_line):
+    a = "World_bialystok-maczka_High_Tile"
+    b = "World_bialystok-kleeberga_High_Tile"
+    on, _, load, ready = LOG.splitlines()[:4]
+    lines = {"a": load, "b": load.replace(a, b), "A": ready, "B": ready.replace(a, b),
+             "u": f"[STREAM] unload {a}", "r": f"[STREAM] {a} has no WorldRegionRoot: unloading", "|": on}
+    timely_log.write_text("\n".join([on, *(f"I Unity: {lines[event]}" for event in events.split())]), encoding="utf-8")
+    frames = tmp_path / "frames.csv"
+    frames.write_text("frame,t_s,frame_ms\n1,0,16.6\n", encoding="utf-8")
+    memory = tmp_path / "memory.csv"
+    memory.write_text("working_set_mb\n90\n", encoding="utf-8")
+    args = ["--log", str(timely_log), "--full-gate", "--frames", str(frames),
+            "--memory", str(memory), "--memory-limit-mb", "100", "--required-scene", a,
+            "--expect-ready-scene", a]
+    if "b" in events:
+        args += ["--expect-ready-scene", b]
+    if session:
+        args += ["--session", session]
+
+    scenes = {"a": a, "b": b}
+    failures = [f"unfinished load for expected scene {scenes[key]} (log line {line})" for line, key in missing]
+    if reject_line:
+        failures.append(f"rejected scene {a}: has no WorldRegionRoot (log line {reject_line})")
+    code = int(bool(failures))
+    assert sr.main(args + ["--json"]) == code
+    result = json.loads(capsys.readouterr().out)
+    assert result["gate_failures"] == failures
+    assert result["log"]["unfinished_loads"] == [{"scene": scenes[key], "line": line} for line, key in missing]
+
+    assert sr.main(args) == code
+    text = capsys.readouterr().out
+    assert ("FULL GATE  FAIL: " + "; ".join(failures) if failures else "FULL GATE  PASS") in text
+
+
 @pytest.mark.parametrize("option, valid_field, bad_field, line, valid_failures", [
     ("frames", '"quoted, ""AB""\nsecond line"', '"AB', 15,
      ["13 frames > 33.3 ms (limit 12)"]),

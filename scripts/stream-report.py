@@ -15,6 +15,7 @@ Frame timestamps (t_s) must be finite, non-negative and non-decreasing in --full
 It fails if any frame_ms or working_set_mb samples were rejected or if the frame counter is missing
 or discontinuous.
 Each --expect-ready-scene requires a [STREAM] ready with vehicle_m > 0 in the selected session.
+Each logged load of an expected scene also needs its own ready or explicit rejection in that session.
 Use --expect-first-frame N and/or --expect-last-frame N with --full-gate to compare the CSV endpoints
 with independent metadata for the same run. An endpoint without an expected frame number is UNVERIFIED.
 Use --max-memory-gap-s with --full-gate to check successive memory timestamps against the sampler's limit.
@@ -50,6 +51,8 @@ from pathlib import Path
 
 RE_READY = re.compile(r"\[STREAM\] ready (\S+): load (\d+) ms, activation (\d+) ms \((\d+) chunks\), vehicle (-?\d+) m from the tile, "
                       r"resident (\d+) tiles / (\d+) MB")
+RE_LOAD = re.compile(r"\[STREAM\] load (\S+)")
+RE_UNLOAD = re.compile(r"\[STREAM\] unload (\S+)\s*$")
 RE_ON = re.compile(r"\[STREAM\] on: (.*)")
 RE_OFF = re.compile(r"\[STREAM\] off: (.*)")
 RE_PIN = re.compile(r"\[STREAM\] pinned (\S+) \((.*)\)")
@@ -87,24 +90,35 @@ def parse_log(text: str, session: int | None = None) -> dict:
     r: dict = {"on": None, "off": None, "ready": [], "loads": 0, "unloads": 0, "over_budget": 0, "closed_seams": 0,
                "closed_seam_details": [], "rejected_scenes": [], "pins": [], "resets": [],
                "packs_acquire": 0, "packs_release": 0, "packs_errors": 0, "session": selected}
+    pending_loads: dict[str, int] = {}
+    unfinished_loads: dict[int, str] = {}
     for line_number, line in enumerate(lines, start + 1):
         if "[STREAM]" in line:
+            completed_scene = None
             if m := RE_ON.search(line):
                 r["on"] = m.group(1).strip()
             elif m := RE_OFF.search(line):
                 r["off"] = m.group(1).strip()
             elif m := RE_READY.search(line):
-                r["ready"].append({"scene": m.group(1), "load_ms": int(m.group(2)), "activation_ms": int(m.group(3)),
+                completed_scene = m.group(1)
+                r["ready"].append({"scene": completed_scene, "load_ms": int(m.group(2)), "activation_ms": int(m.group(3)),
                                    "chunks": int(m.group(4)), "vehicle_m": int(m.group(5)), "resident": int(m.group(6)),
                                    "resident_mb": int(m.group(7))})
             elif m := RE_PIN.search(line):
                 r["pins"].append({"tile": m.group(1), "why": m.group(2)})
             elif m := RE_REJECTED_SCENE.search(line):
+                completed_scene = m.group("scene")
                 r["rejected_scenes"].append({**m.groupdict(), "line": line_number})
-            elif "[STREAM] load " in line:
+            elif m := RE_LOAD.search(line):
                 r["loads"] += 1
+                scene = m.group(1)
+                # The streamer has one active attempt per scene. Keep any earlier unmatched load for reporting.
+                pending_loads[scene] = line_number
+                unfinished_loads[line_number] = scene
             elif "[STREAM] unload" in line:
                 r["unloads"] += 1
+                if m := RE_UNLOAD.search(line):
+                    pending_loads.pop(m.group(1), None)
             elif "over budget" in line:
                 r["over_budget"] += 1
             elif "seam stays closed" in line:
@@ -116,6 +130,10 @@ def parse_log(text: str, session: int | None = None) -> dict:
                         "kind": "pack_not_usable" if pack_reason else "not_in_build",
                         "reason": pack_reason or m.group("build"),
                     })
+            if completed_scene is not None:
+                load_line = pending_loads.pop(completed_scene, None)
+                if load_line is not None:
+                    del unfinished_loads[load_line]
         elif "[PACKS]" in line:
             if "[PACKS] acquire " in line:
                 r["packs_acquire"] += 1
@@ -125,6 +143,7 @@ def parse_log(text: str, session: int | None = None) -> dict:
                 r["packs_errors"] += 1
         elif m := RE_RESET.search(line):
             r["resets"].append({"n": int(m.group(1)), "reason": m.group(2)})
+    r["unfinished_loads"] = [{"scene": scene, "line": line} for line, scene in unfinished_loads.items()]
     return r
 
 
@@ -431,8 +450,8 @@ def main(argv: list[str] | None = None) -> int:
                        help="check ADR 0273 §7; requires --frames, --memory and --memory-limit-mb "
                             "with a consecutive frame counter and no rejected frame_ms or working_set_mb samples")
     ap.add_argument("--expect-ready-scene", action="append", metavar="SCENE",
-                    help="Require a timely ready (vehicle distance > 0 m) for this exact scene "
-                         "in the selected session (repeatable, requires --full-gate).")
+                    help="Require a timely ready (vehicle distance > 0 m) and an outcome for every "
+                         "logged load of this exact scene in the selected session (repeatable, requires --full-gate).")
     ap.add_argument("--expect-first-frame", type=int, metavar="N",
                     help="First frame number from independent metadata for the selected run (requires --full-gate).")
     ap.add_argument("--expect-last-frame", type=int, metavar="N",
@@ -537,10 +556,14 @@ def main(argv: list[str] | None = None) -> int:
     fails = input_failures + gate(log, frames, mem, a.max_spikes, a.memory_limit_mb,
                                    frozenset(a.required_scene or ()), memory_path=a.memory)
     if a.expect_ready_scene:
+        expected_scenes = set(a.expect_ready_scene)
         timely_scenes = {ready["scene"] for ready in log["ready"] if ready["vehicle_m"] > 0}
-        missing_scenes = sorted(set(a.expect_ready_scene) - timely_scenes)
+        missing_scenes = sorted(expected_scenes - timely_scenes)
         if missing_scenes:
             fails.append(f"missing timely ready for expected scene(s): {', '.join(missing_scenes)}")
+        for load in log["unfinished_loads"]:
+            if load["scene"] in expected_scenes:
+                fails.append(f"unfinished load for expected scene {load['scene']} (log line {load['line']})")
     mode = "full_gate" if a.full_gate else "gate" if a.gate else "diagnostic"
     frame_status = "assessed" if frames is not None and frames["frames"] else "not_assessed"
     if a.json:

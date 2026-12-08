@@ -4973,3 +4973,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raport rundy 179 i ADR 0273. Baza 18146e673 wciąż wystawia PASS/0 po usunięciu drugiego ready Maczki (load w linii 5). Kontrola 0, odrzucenie 1.
 - Następny krok po wdrożeniu powiązania prób: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py`.
+
+- Krok 2. Każdy load sceny z --expect-ready-scene wymaga wyniku w tej samej sesji. Dodano 11 regresji i opis kontraktu w ADR 0273.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
