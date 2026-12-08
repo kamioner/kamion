@@ -4602,3 +4602,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odtworzono B-728: raport SBS deklaruje COMPLETE przy czterech katalogach i trzech różnych planszach. Odtworzono B-729: zmiana trybu okna po obu stronach A/B i usunięcie pola zachowują kod 0 i identyczny stdout.
 - 363 testy zaliczone, w tym cztery wymagane bramki GIS. Zindeksowano 1154 raporty i komplet 151 rund 10–160.
 - Następny krok: `Get-Content artifacts/codex-backlog-r161-s25/dowody/pomiary.json` i zestawić wyniki z dwiema planszami przed/po w raporcie.
+
+### codex-backlog-r161-s25 · przekazanie
+- WYNIKI.md zawiera dwa osobne zlecenia B-728 i B-729, kryteria odbioru oraz instrukcję dla lidera. Obejrzano obie plansze PNG. Kopia centralna zawiera 94 pliki z potwierdzonymi SHA-256.
+- Unity, player, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0. Zmieniono tylko STATUS.md w Git.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r161-s25/WYNIKI.md'` i przydzielić oba ID według TOP-20.
