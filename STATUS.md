@@ -5131,3 +5131,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 615/615, jedno ostrzeżenie istniejącego testu Welch. WYNIKI.md i dowody skopiowane do centralnych artefaktów. SHA-256 zgodny dla 330 plików oraz manifestu.
 - Następny krok lidera po publikacji #12: git log --oneline af5ae4ff7..codex-b786-s25, następnie świeży audyt Gate 3 i oględziny High clear/overcast według WYNIKI.md.
+
+## codex-b787-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty i historię Gate 1–2. B-787 jest otwarty. Lokalna sonda wykazała, że dopisanie pola zmienia wynik obu czasów z INCOMPLETE (2/3) na PASS (3/3).
+- Następny krok: po dodaniu walidacji uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_gate12_telemetry.py`.
+
+- Krok 2. Wspólna ścieżka odczytu sprawdza szerokość każdego rekordu przed analizą i haszowaniem. Dodano regresje dla obu kierunków odchylenia w prostej, łuku i postoju oraz zapis w ADR 0195.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda przed/po użyła 17 par identycznych CSV. W próbie 2001 warianty 16/15 i 14/15 kończą się FAIL csv_width i 2/3 INCOMPLETE. Poprawna kopia nadal daje 2/3, a odrębne ślady 3/3 PASS. Obejrzano obie plansze z archiwalnymi High clear i overcast.
+- Następny krok: `Get-Content artifacts/codex-b787-s25/dowody/gate12-gis.log, artifacts/codex-b787-s25/dowody/perf.log, artifacts/codex-b787-s25/dowody/audio.log -Tail 10`, następnie publikacja raportu i dowodów.
+
+- Krok 4. Gate 1–2 156/156, GIS 77/77, perf 285/285, audio 615/615 (jedno ostrzeżenie Welch). Dane fizyki 13 poprawnych przebiegów identyczne przed i po. Raport i dowody zapisano w obu katalogach artefaktów i zweryfikowano SHA-256.
+- Następny krok lidera po publikacji #12: `git log --oneline 1eaeea197..codex-b787-s25`, potem sonda CLI i oględziny DrivingLab High clear/overcast według WYNIKI.md. Kafle 0.

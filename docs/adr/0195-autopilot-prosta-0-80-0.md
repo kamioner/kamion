@@ -64,6 +64,8 @@ Od B-732 w obrębie jednej serii danego urządzenia powtarzalność liczy każdy
 
 Od B-771 obecność kilku plików `drive-*.csv` w katalogu `telemetry` przebiegu lub jego podkatalogach daje FAIL (`ambiguous_telemetry`). JSON podaje listę `telemetry_candidates`, a Markdown pokazuje wszystkie ścieżki. Analizator pomija ten przebieg przy obliczaniu powtarzalności i kontynuuje analizę pozostałych. CLI zwraca 0 po zapisaniu raportów.
 
+Od B-787 analizator porównuje liczbę pól każdej próbki z nagłówkiem przed analizą fizyki i obliczeniem skrótu śladu. Pierwsza niezgodność oznacza FAIL (`csv_width`) danego przebiegu. JSON i Markdown podają ścieżkę CSV, numer próbki od 1 bez nagłówka oraz oczekiwaną i odczytaną liczbę pól. Reguła obejmuje prostą, łuk i postój. CLI nadal publikuje raport dla całej serii i zwraca 0 po jego zapisaniu.
+
 ## Otwarte
 - **Pomiar na telefonie** (lider): APK z tej gałęzi + `pwsh scripts/gate12-phone.ps1 -Apk <apk> -UseExistingLock -Only s080_solo_1,s080_solo_2,s080_solo_3,s080_empty,s080_40t`,
   potem `uv run --project tools/perf python scripts/gate12_telemetry.py <OutDir>`; liczby z telefonu do GATE-1/GATE-2 (zastąpić PROXY).

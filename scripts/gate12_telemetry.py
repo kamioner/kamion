@@ -28,6 +28,7 @@ Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKIN
               Both series require runs 1..3 with passing physics checks and finite, positive times for both metrics.
 Frame metrics (p50/p95/p99, PSS, temperature) are copied from metrics.json; physics cost per step from step_us.
 Every CSV header must have unique names. Duplicate diagnostics use 1-based column positions.
+Every CSV sample must have the header's field count. Width diagnostics use 1-based data rows.
 Driving runs require finite samples in all three velocity columns for the step check.
 Velocity diagnostics identify the first bad sample per axis (1-based, excluding the CSV header).
 
@@ -64,6 +65,15 @@ class DuplicateCsvHeaders(ValueError):
         self.samples = samples
 
 
+class CsvRecordWidthError(ValueError):
+    def __init__(self, sample, expected, actual, samples):
+        super().__init__('Wrong CSV record width')
+        self.sample = sample
+        self.expected = expected
+        self.actual = actual
+        self.samples = samples
+
+
 def decode_csv(rows, *, preserve_time_cells=False):
     if preserve_time_cells and not rows:
         return {}
@@ -76,16 +86,21 @@ def decode_csv(rows, *, preserve_time_cells=False):
     if duplicates:
         raise DuplicateCsvHeaders(duplicates, len(rows) - 1)
 
+    expected = len(head)
+    for sample, row in enumerate(rows[1:], 1):
+        if len(row) != expected:
+            raise CsvRecordWidthError(sample, expected, len(row), len(rows) - 1)
+
     data = {}
     for i, h in enumerate(head):
         if h == 'config_id' or (preserve_time_cells and h == 't'):
-            data[h] = np.array([r[i] if i < len(r) else '' for r in rows[1:]], dtype=str)
+            data[h] = np.array([r[i] for r in rows[1:]], dtype=str)
             continue
         col = []
         for r in rows[1:]:
             try:
                 col.append(float(r[i]))
-            except (ValueError, IndexError):
+            except ValueError:
                 col.append(float('nan'))
         data[h] = np.array(col)
     return data
@@ -590,6 +605,15 @@ def main(root):
                         'samples': error.samples, 'pass': False, 'header_errors': error.duplicates,
                         'checks': [{'metric': 'csv_header', 'value': None, 'limit': 'unique field names', 'pass': False}],
                     }
+                except CsvRecordWidthError as error:
+                    r['physics'] = {
+                        'samples': error.samples, 'pass': False,
+                        'csv_width_error': {
+                            'file': r['telemetry_csv'], 'sample': error.sample,
+                            'expected_fields': error.expected, 'actual_fields': error.actual,
+                        },
+                        'checks': [{'metric': 'csv_width', 'value': error.actual, 'limit': error.expected, 'pass': False}],
+                    }
                 else:
                     r['physics'] = (analyse_straight(name, d) if straight
                                     else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0)))
@@ -638,6 +662,10 @@ def main(root):
                     details.append(f"{error['field']!r} (columns {columns})")
                 note = f"Duplicate CSV header fields: {', '.join(details)}, {r['telemetry_csv']}"
                 note = note.replace('|', r'\|')
+            if width_error := ph.get('csv_width_error'):
+                note = (f"Wrong CSV record width, sample {width_error['sample']}: "
+                        f"expected {width_error['expected_fields']} fields, read {width_error['actual_fields']}, "
+                        f"{width_error['file']}").replace('|', r'\|')
             if time_error := (ph.get('straight_time_error') or ph.get('parking_time_error')):
                 reason = time_error['reason'].replace('_', ' ')
                 location = time_error.get('location') or f"sample {time_error['sample']}"
