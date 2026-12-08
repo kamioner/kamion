@@ -5212,3 +5212,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Analizator porównuje odstępy po stronie FILETIME i stosuje rozdzielczość CSV opisaną w ADR 0266. Sonda po zmianie potwierdza 8 wariantów i identyczny stdout w każdym.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`
+
+- Krok 3. Zaliczone pcperf 696, GIS 77, perf 288 i audio 624 (jedno ostrzeżenie Welch). Wygenerowano PNG obu wyników sondy oraz kopię planszy archiwalnej High clear/overcast.
+- Następny krok. Obejrzeć PNG i zapisać raport, następnie `git diff --check HEAD~3`.
