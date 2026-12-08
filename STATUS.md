@@ -4879,3 +4879,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b752-s25 · przekazanie
 - Obejrzano planszę PNG. Raport WYNIKI.md, sześć CSV, logi i PNG trafiły do centralnych artefaktów. Kopie zweryfikowano SHA-256. Unity i odsłuch Win64 pozostają UNVERIFIED, kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12 — `git show ea126f00b`, następnie procedura PlayMode, odsłuch i kadry High clear oraz overcast z WYNIKI.md.
+
+## codex-b754-s25
+
+- Krok 1. Runda 174, HANDOVER, raporty i kod potwierdzają otwarte B-754. ADR 0266 opisuje tę samą sesję Windows dla obu startów. Baza `ecdf4b898` porównuje tylko nierówność tożsamości.
+- Następny krok po dodaniu regresji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_startup_trace.py`.
+- Krok 2. Nowe regresje odtworzyły cztery fałszywe zaliczenia na bazie (4 niezaliczone, 31 zaliczonych). Sprawdzają także analizę bez flagi, cząstkowy dowód i alternatywną parę.
+- Następny krok po wdrożeniu kontroli: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_startup_trace.py`.
+- Krok 3. Parser wymaga zgodności sesji i późniejszego FILETIME przy dwóch dowodach. Diagnoza podaje pierwszą odrzuconą parę oraz jej powód. Zaktualizowano ADR 0266. Testy startu: 35 zaliczonych.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Powtórzono CLI na bazie i aktualnym parserze. Kody siedmiu par po zmianie: 0/2/2/2/2/2/0. Alternatywna para zaliczona. Obejrzano oba PNG diagnostyczne.
+- Następny krok po zakończeniu pełnego pytest: uzupełnić WYNIKI.md i skopiować dowody poleceniem `Copy-Item -Recurse artifacts/codex-b754-s25/dowody C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b754-s25`.
+- Krok 5. Pełny pytest: 683 zaliczone, w tym 77 bramek GIS. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Kontrola B-223 w playerze Win64 pozostaje do odbioru.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b754-s25`. Kafle do odświeżenia: 0.

@@ -156,19 +156,20 @@ zdarzenia. Wadliwy ślad daje `INVALID`. CLI zwraca 0 dla pliku z kompletnymi pr
 Odbiór wymaga osobnej kompletnej próby `cold` i `restart`. `COMPLETE` oznacza komplet danych czasowych.
 W trybie odbioru B-666/B-737 uruchom `startup_trace.py startup.csv --require-cold-and-restart`. Kod 0
 wymaga co najmniej jednej niezależnej pary kompletnych prób `cold` i `restart`. Parser porównuje czasy
-wszystkich pięciu zdarzeń w kolejności z tabeli. Dwa różne wektory wystarczają przy braku wspólnej
-udokumentowanej tożsamości procesu. Identyczne wektory wymagają odrębnych tożsamości obu procesów.
+wszystkich pięciu zdarzeń w kolejności z tabeli. Jeżeli dla co najmniej jednej próby brakuje dowodu procesu,
+parser wymaga różnych wektorów zdarzeń.
 
 Opcjonalny argument `--process-evidence processes.csv` w trybie pary wczytuje UTF-8 CSV o nagłówku
 `run_id,session_id,pid,process_start_filetime`. Przypisz najwyżej jeden wiersz do znanego `run_id`.
 `session_id` pochodzi z zapisu sesji systemowej, `pid` jest dodatnią liczbą dziesiętną, a
 `process_start_filetime` to dodatni dziesiętny znacznik utworzenia procesu w Windows FILETIME (UTC,
 jednostki 100 ns). Uzupełnij je z zapisu źródłowego utworzenia procesu powiązanego ze zdarzeniem
-`process_start`. Parser porównuje zadeklarowane tożsamości. Weryfikacja ich pochodzenia należy do odbioru
-źródłowych dowodów B-223. Wspólna tożsamość wyklucza parę także przy różnych wektorach.
+`process_start`. Przy dwóch dowodach parser wymaga zgodności `session_id` oraz ściśle późniejszego FILETIME
+restartu (B-754). Ta reguła obowiązuje dla równych i różnych wektorów zdarzeń. Weryfikacja pochodzenia
+dowodów i zakończenia procesu cold przed uruchomieniem restartu należy do odbioru B-223.
 
-Brak niezależnej pary daje `INCOMPLETE` i kod 2. Stderr wskazuje brakujący rodzaj próby lub identyfikatory
-kompletnych prób. Dodatkowe próby pozostają w JSON z własnymi czasami i statusem. Wadliwy ślad lub plik
+Brak niezależnej pary daje `INCOMPLETE` i kod 2. Stderr wskazuje brakujący rodzaj próby albo identyfikatory
+kompletnych prób wraz z powodem odrzucenia pierwszej pary. Dodatkowe próby pozostają w JSON z własnymi czasami i statusem. Wadliwy ślad lub plik
 dowodów w trybie pary daje `INVALID` i kod 2. Bez flagi CLI stosuje dotychczasową kontrolę kompletności
 wszystkich prób w pliku.
 Wyniki syntetyczne sprawdzają kontrakt i arytmetykę. Progi wydajności dla tych odcinków pozostają `UNVERIFIED`.

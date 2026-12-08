@@ -106,19 +106,35 @@ def acceptance_error(
         return f"INCOMPLETE: brak kompletnej próby dla: {', '.join(missing_kinds)}"
 
     cold, restart = (complete[kind] for kind in START_KINDS)
+    first_rejection = None
     for cold_id, cold_times in cold.items():
+        cold_process = identities.get(cold_id)
         for restart_id, restart_times in restart.items():
-            cold_process = identities.get(cold_id)
             restart_process = identities.get(restart_id)
             if cold_process is not None and restart_process is not None:
-                if cold_process != restart_process:
+                cold_session, _, cold_created = cold_process
+                restart_session, _, restart_created = restart_process
+                if cold_session != restart_session:
+                    reason = f"różne sesje Windows ({cold_session!r} i {restart_session!r})"
+                elif cold_process == restart_process:
+                    reason = "wspólna tożsamość procesu"
+                elif restart_created < cold_created:
+                    reason = f"restart ma wcześniejszy FILETIME ({restart_created} < {cold_created})"
+                elif restart_created == cold_created:
+                    reason = f"identyczny FILETIME ({cold_created})"
+                else:
                     return None
             elif cold_times != restart_times:
                 return None
+            else:
+                reason = "identyczne czasy bez odrębnych dowodów"
+
+            if first_rejection is None:
+                first_rejection = f"cold {cold_id!r}, restart {restart_id!r}: {reason}"
 
     return (
-        "INCOMPLETE: brak niezależnej pary cold/restart "
-        "(identyczne czasy bez odrębnych dowodów lub wspólna tożsamość procesu). "
+        "INCOMPLETE: brak niezależnej pary cold/restart. "
+        f"Pierwsza odrzucona para ({first_rejection}). "
         f"Kompletne cold: {', '.join(map(repr, cold))}. "
         f"Kompletne restart: {', '.join(map(repr, restart))}."
     )
