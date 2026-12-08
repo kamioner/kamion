@@ -5212,3 +5212,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Potwierdzono kod 0 w obu wadliwych CSV i w obu wadliwych bankach. Niedomknięte pole obniża maksimum 0,800 → 0,050 m/s, a zamiana indeksów zostawia 98/100 prawidłowych adresów GPS. Porównano 1255 raportów oraz 183/183 rund 10–192.
 - Następny krok: `Get-Content artifacts/codex-backlog-r193-s25/dowody/pytest-gis.log -Tail 10`, po czym sprawdzić testy obu CLI i obejrzeć plansze.
+
+- Krok 3. GIS 77/77, CLI GPS i raportu szarpnięć 203/203. Obejrzano planszę pomiarów i cztery archiwalne ujęcia DrivingLab High clear/overcast. WYNIKI.md i dowody opublikowano w obu katalogach artefaktów. SHA-256 zgodny dla 36 plików. Unity i regeneracja kafli: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding UTF8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r193-s25/WYNIKI.md'`; zlecić B-797 i B-798 osobno według TOP-20.
