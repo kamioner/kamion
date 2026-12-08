@@ -4774,3 +4774,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b742-s25 · przekazanie
 - Bramki zielone: szyba 39, pozostałe walidatory PNG 129, GIS 77, perf 263, audio 434 z jednym ostrzeżeniem Welch. Raport i 92 pozostałe pliki dowodowe zweryfikowane SHA-256 po skopiowaniu do centralnych artefaktów.
 - Następny krok lidera po publikacji #12 — `git diff 79109c88e..codex-b742-s25`, potem kontrola DrivingLab High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+### codex-b745-s25 · rozpoznanie
+- B-745 otwarty w bazie `4000a627d`. Raport rundy 169 potwierdza stały początek promieni; brak śladu poprawki w HANDOVER i WYNIKI. ADR 0014 i 0047 określają źródło danych i metodę pomiaru.
+- Następny krok — `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/pillar_obstruction.py -- --report artifacts/codex-b745-s25/dowody/przed-oryginal.json`, następnie walidacja punktu oka i próby z kopią dims.
