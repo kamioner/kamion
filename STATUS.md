@@ -4968,3 +4968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Zweryfikowano SHA-256 71 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0. Świeże kadry i przejazd Win64 mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 981667cf9..codex-b762-s25`, następnie planowy przejazd DrivingLab straight080 według WYNIKI.md.
+
+## codex-b766-s25 · B-766
+
+- Krok 1. Sprawdzono HANDOVER, raport rundy 179 i ADR 0273. Baza 18146e673 wciąż wystawia PASS/0 po usunięciu drugiego ready Maczki (load w linii 5). Kontrola 0, odrzucenie 1.
+- Następny krok po wdrożeniu powiązania prób: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py`.
