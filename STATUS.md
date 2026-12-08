@@ -5260,3 +5260,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. B-528 obejmuje transformacje w preflight, więc pominięto tę hipotezę. Na kopii biblioteki potwierdzono odrębny błąd audytu cieni. NaN i oba znaki nieskończoności w pozycji używanego wierzchołka dają kod 1 i traceback. Przy ponowieniu 3/3 stare raporty nadal mają status measured.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/rendering/test_thin_shadow_audit.py`.
+
+- Krok 3. GIS i audyt cieni 162/162 przez wgpy.cmd. Obejrzano planszę sondy oraz archiwalne before/after High clear i overcast kamery route-putry-approach. Deduplikacja objęła 1263 raporty, w tym 186/186 rund 10–195.
+- Następny krok. `Get-Content artifacts/codex-backlog-r196-s25/WYNIKI.md`, następnie opublikować raport i zweryfikować kopie dowodów.
