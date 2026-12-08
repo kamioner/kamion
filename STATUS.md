@@ -4711,3 +4711,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b738-s25 · walidacja analizatora
 - `p99_gpu.py` odrzuca malejący `t_s` na całej osi czasu i podaje oba surowe znaczniki. ADR 0177 opisuje warunek. Testy analizatora: 39 zaliczonych.
 - Następny krok — z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`. Następnie audio, cztery bramki GIS i próba CLI na archiwalnym Low B.
+
+### codex-b738-s25 · bramki offline
+- `tools/perf`: 263 zaliczone. Audio: 426 zaliczonych, jedno ostrzeżenie Welch dla krótkiej próbki. Cztery bramki budżetowe GIS: 77 zaliczonych. Wszystkie kody 0.
+- Następny krok — `pwsh -NoProfile -File artifacts/codex-b738-s25/proba.ps1` z katalogu worktree.
