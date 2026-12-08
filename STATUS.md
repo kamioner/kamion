@@ -5300,3 +5300,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio przez skrypt rundy 16: 640/640, jedno ostrzeżenie Welch. WYNIKI.md i dowody skopiowano do katalogu centralnego. SHA-256 zgodny dla 75 plików. Świeże kadry High i wynik #12 pozostają UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12. `git log --oneline 1fd295a7e^..codex-b801-s25`; wykonać kontrolę z WYNIKI.md na istniejącej scenie WorldC.
+
+## codex-b802-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 197 i ADR 0232. HANDOVER, raporty i kod wskazują otwarte B-802. Git wykazuje 16 nagrań, a lista rozszerzeń audytu pomija FLAC.
+- Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/licenses/tests`.
