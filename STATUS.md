@@ -5218,3 +5218,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Obejrzano PNG przed/po i archiwalną planszę High. WYNIKI.md i dowody są w obu katalogach artefaktów. Unity i regeneracja kafli: 0.
 - Następny krok lidera po publikacji #12. `git show 0cd3266f7`, potem próba Win64 według WYNIKI.md i ADR 0266.
+
+## codex-b797-s25
+
+- Krok 1. Raporty, HANDOVER i kod potwierdzają otwarte B-797. Na kopii 100 WAV zamiana, wspólny indeks i obcy blok dały kod 0 oraz po 3 zmienione pliki. Błędny blok wskazujący selekcję dał kod 1 z brakiem klucza. Ponowienie po obcym bloku dało duplikat.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b797-s25/proba.py','artifacts/codex-b797-s25/dowody/po','po')`.
+
+- Krok 2. Selekcja według kluczy i walidacja całkowitej pary z PACK odbywają się pod blokadą. Dodano 8 przypadków regresji oraz wpis ADR 0328.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio')`.
+
+- Krok 3. Sonda przed/po potwierdza cztery odmowy z diagnostyką i 106/106 identycznych SHA. Cztery ponowienia oraz kontrola mają 100/100 adresów i SHA WAV. Obejrzano PNG. GIS 77/77, tools/perf 288/288.
+- Następny krok: `Get-Content artifacts/codex-b797-s25/dowody/pytest-audio.log -Tail 10`, po zakończeniu pełnych testów audio.
+
+- Krok 4. Pełne audio ujawniło, że naprawa powinna usuwać również nieoczekiwany indeks z wybranej partii. Selekcja czyta teraz blok z klucza. Dodano regresję dla obcego klucza ze sfałszowanym polem block.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio')`, następnie opublikować raport.
+
+- Krok 5. Pełne audio 664/664 po korekcie, jedno ostrzeżenie Welch. Zweryfikowano SHA kopii 12 artefaktów w katalogu centralnym. Unity, import i odświeżanie kafli: 0.
+- Następny krok lidera po publikacji #12: `git log --oneline 079ebc34f..codex-b797-s25`, po integracji użyć `pwsh scripts/record-drive.ps1 -Exe '<Kamion.exe po integracji>'` i sprawdzić B15#3 oraz B15#4 w logu i odsłuchu.

@@ -215,6 +215,7 @@ def test_partial_checks_retained_path_before_publishing(bank, capsys, damage):
     ("missing", ["missing keys: GPS_B03_01"]),
     ("duplicate", ["duplicate keys: GPS_B03_01"]),
     ("unexpected", ["missing keys: GPS_B03_01", "unexpected keys: GPS_B03_99"]),
+    ("unexpected-selected-block", ["missing keys: GPS_B03_01", "unexpected keys: GPS_B03_99"]),
 ])
 def test_partial_checks_merged_manifest_before_publishing(bank, capsys, damage, diagnostics):
     directory, raw, demo, run = bank
@@ -227,6 +228,8 @@ def test_partial_checks_merged_manifest_before_publishing(bank, capsys, damage, 
         data["clips"].append(retained)
     else:
         retained["key"] = "GPS_B03_99"
+        if damage == "unexpected-selected-block":
+            retained["block"] = 1
     data["clip_count"] = len(data["clips"])
     gps.MANIFEST.write_text(json.dumps(data), encoding="utf-8")
     write_take(raw / "b1.wav", (480, 1))
@@ -247,3 +250,44 @@ def test_partial_checks_merged_manifest_before_publishing(bank, capsys, damage, 
         "GPS_B01_01", "GPS_B02_01", "GPS_B02_02", "GPS_B03_01",
     ]
     assert all(gps.sha256(directory / clip["file"]) == clip["sha256"] for clip in repaired["clips"])
+
+
+@pytest.mark.parametrize("addresses,invalid", [
+    (((2, 2), (2, 1)), 0),
+    (((2, 1), (2, 1)), 1),
+    (((2, 1), (3, 2)), 1),
+    (((2, 1), (1, 2)), 1),
+    (((2.0, 1), (2, 2)), 0),
+    (((2, True), (2, 2)), 0),
+    (((2, "1"), (2, 2)), 0),
+    (((None, 1), (2, 2)), 0),
+], ids=["swapped", "shared", "other-block", "selected-block", "float", "bool", "string", "null"])
+def test_partial_checks_retained_address_before_publishing(bank, capsys, addresses, invalid):
+    directory, raw, demo, run = bank
+    data = json.loads(gps.MANIFEST.read_text(encoding="utf-8"))
+    retained = [clip for clip in data["clips"] if clip["block"] == 2]
+    for clip, (block, index) in zip(retained, addresses):
+        clip.update(block=block, index=index)
+    gps.MANIFEST.write_text(json.dumps(data), encoding="utf-8")
+    write_take(raw / "b1.wav", (480, 1))
+    write_take(raw / "b2.wav", (520, 1), (560, 1))
+    bank_before, demo_before = snapshot(directory), snapshot(demo)
+
+    assert run("--only", "1") == 1
+    stderr = capsys.readouterr().err
+    assert (f"{retained[invalid]['key']}: retained playback address {addresses[invalid]!r}, "
+            f"expected {(2, invalid + 1)!r}") in stderr
+    assert snapshot(directory) == bank_before
+    assert snapshot(demo) == demo_before
+    assert sorted(p.name for p in directory.iterdir()) == ["Gps", "gps_manifest.json"]
+
+    assert run("--only", "1", "2") == 0
+    repaired = json.loads(gps.MANIFEST.read_text(encoding="utf-8"))
+    assert repaired["clip_count"] == 4
+    assert [(clip["block"], clip["index"], clip["key"]) for clip in repaired["clips"]] == [
+        (block, index, gps.key(block, index))
+        for block, items in gps.PACK.items() for index, _ in items
+    ]
+    for clip in repaired["clips"]:
+        assert clip["file"] == f"Gps/{clip['key']}.wav"
+        assert gps.sha256(directory / clip["file"]) == clip["sha256"]
