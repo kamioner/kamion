@@ -5319,3 +5319,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 198 i ADR 0230. Historia, HANDOVER i raporty wskazują otwarte B-803. Generator pomija brak pliku dostępności przed sprawdzeniem metadanych produktu.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r198-s25/proba.py' artifacts/codex-b803-s25/dowody/przed`.
+
+- Krok 2. Sonda rundy 198 na kopii 36 tabel i 610 manifestów odtworzyła kod 0 oraz spadek 275 → 273. Generator offline nadaje identyfikatory `wave-offline-{product}-{tile}`, zapisywane jako `source_manifest` w metadanych produktów.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/licenses/tests/test_stage_sources.py`.
