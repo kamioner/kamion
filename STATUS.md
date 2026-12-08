@@ -5350,3 +5350,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 200, HANDOVER, historia i kod potwierdzają otwarte B-807. Raport nadal zalicza wpis bez sprawdzenia obrazu. Przeczytano ADR 0066, 0065 i 0002 oraz zasady repozytorium.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/refs/test_open_sources.py`.
+
+- Krok 2. Raport dekoduje obrazy przed naliczeniem pokrycia. JSON i stderr wskazują pominięte pliki. Dane miejskie pozostają w inwentarzu. Testy źródeł 58/58, w tym ucięte piksele po poprawnym nagłówku, dodatkowe zdjęcie i aktywne ID.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/refs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
