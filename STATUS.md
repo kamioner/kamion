@@ -4643,3 +4643,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b731-s25 · walidacja wejścia
 - `sheets` i `montage` sprawdzają przezroczystość PNG przed usunięciem alfy. `sheets` odrzuca przebieg przed publikacją, a `montage` pomija kamerę i kontynuuje. Dodano regresje dla pięciu wariantów przezroczystości oraz równoważności RGB i RGBA 255.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b731-s25 · bramki GIS
+- Audyt mapy i cztery wymagane bramki GIS dały 128 zaliczonych w 65,04 s.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, potem pytest z katalogu `tools/perf` i próba High clear oraz overcast.
