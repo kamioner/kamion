@@ -5034,3 +5034,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby bazowe przez wgpy.cmd: cztery warianty dwóch kandydatów zawiodły zgodnie z oczekiwaniem, oba testy pojedynczego śladu przeszły. Log `artifacts/codex-b771-s25/pytest-przed.log`.
 - Następny krok po wdrożeniu odrzucenia wielu kandydatów: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_gate12_telemetry.py`.
+
+- Krok 3. Analizator raportuje `FAIL ambiguous_telemetry` i wszystkie ścieżki w JSON/Markdown. Pozostałe przebiegi i pojedyncze CSV zachowują dotychczasową obsługę. Testy celowane 150/150. Zaktualizowano ADR 0195.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
