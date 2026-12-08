@@ -4998,3 +4998,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 495/495, jedno ostrzeżenie Welch z testu voice_qa. Opublikowano WYNIKI.md i dowody z weryfikacją SHA-256. Kafle do odświeżenia: 0. Kontrola playera Win64 pozostaje UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 18146e673..codex-b765-s25`, potem kontrola „Informacji” według WYNIKI.md.
+
+## codex-b767-s25 · B-767
+
+- Krok 1. Sprawdzono CLAUDE, zasady agentów, anti-slop, ADR 0232, HANDOVER, raport rundy 180 i raporty B-331/B-677. Na bazie a318ec6cf walidacja okna nadal następuje po podmianie CSV.
+- Następny krok po wdrożeniu wspólnej walidacji: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 2. `--refresh` i `load` korzystają z jednej walidacji końców i siatki 100 Hz. Dodano 14 regresji sprawdzających podmiany, SHA, puste katalogi i ponowienia.
+- Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie próby CLI przed i po oraz rzeczywisty runner .NET na kopiach CSV.
+
+- Krok 3. Próby CLI 32/32 zgodne z asercjami. Każde wadliwe wejście po poprawce daje kod 1 i 0/4 zmian. Po odrzuceniu poprawne ponowienie publikuje 4/4. Runner .NET daje 4/4 identycznych SHA przed i po.
+- Testy audio 515/515, GIS 77/77, perf 263/263. Obejrzano PNG telemetrii oraz archiwum High w obu pogodach. Następny krok: `Get-Content artifacts/codex-b767-s25/WYNIKI.md` i kopiowanie dowodów do centralnych artefaktów.
+
+- Krok 4. Opublikowano WYNIKI.md, PNG i dowody w centralnych artefaktach. Zweryfikowano SHA-256 163 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0. Świeże kadry i odsłuch pozostają do odbioru.
+- Następny krok lidera po publikacji #12: git log --oneline a318ec6cf..codex-b767-s25, następnie integracja i odsłuch według WYNIKI.md.

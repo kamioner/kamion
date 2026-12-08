@@ -41,8 +41,9 @@ zestawem, zjazd z hamulcem silnikowym i retarderem, postój z pneumatyką.
 Przed miksem `load` sprawdza końce okna i zgodność kolejnych znaczników z siatką 100 Hz. Okno zaczynające się od zera
 ma pierwszą próbkę w 0,01 s. Przy rozbieżności wewnątrz okna komunikat podaje scenariusz oraz pierwszy oczekiwany i odczytany czas.
 
-`--refresh` przygotowuje i sprawdza wszystkie cztery CSV z jednego wywołania runnera przed publikacją. Przy błędzie podmiany
-przywraca już podmienione pliki. Katalog `telemetry/.refresh` serializuje odświeżenia i zachowuje kopie przy błędzie przywracania.
+`--refresh` przygotowuje wszystkie cztery CSV z jednego wywołania runnera. Przed pierwszą podmianą sprawdza strukturę CSV,
+skończoność liczb oraz końce i siatkę 100 Hz każdego przygotowanego okna według tej samej reguły co `load`.
+Przy błędzie podmiany przywraca już podmienione pliki. Katalog `telemetry/.refresh` serializuje odświeżenia i zachowuje kopie przy błędzie przywracania.
 Render A/B uruchamiamy po zakończeniu odświeżenia, ponieważ poszczególne pliki są podmieniane kolejno.
 
 ## Dowody (pomiar)
