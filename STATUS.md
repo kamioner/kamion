@@ -1,3 +1,20 @@
+## codex-b800-s25 · zgodność obrazu w planie A/B
+
+- Krok 1. Przeczytano zasady, raport rundy 195 i ADR 0291/0266. HANDOVER, raporty i historia kodu potwierdzają otwarte B-800. Warunek obu API maskuje cztery konflikty metadanych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r195-s25/proba.py' 'C:/Users/matma/Documents/Claude/kamion/artifacts/d3d-ab' 'artifacts/codex-b800-s25/dowody/przed'`.
+
+- Krok 2. Próba bazowa z archiwum ADR 0291 potwierdziła 8/8 błędnych kodów 0 przy komplecie 2/2 na API. Osiem nowych przypadków pytest odtworzyło problem.
+- Następny krok po poprawce: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
+
+- Krok 3. Konflikt znanych wartości wszystkich pól obrazu daje kod 2 także między próbami jednego API. Zaktualizowano ADR 0291. Testy D3D 259/259.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. GIS 77/77, perf 288/288, audio 640/640 z jednym ostrzeżeniem istniejącego testu voice_qa. Sonda po poprawce daje 2 we wszystkich ośmiu wariantach B-800.
+- Następny krok: `Get-Content artifacts/codex-b800-s25/dowody/przed/pomiary.json, artifacts/codex-b800-s25/dowody/po/pomiary.json` dla obu etapów, porównać diagnostykę i zapisać planszę PNG.
+
+- Krok 5. Porównano 21 prób, w tym 8/8 kodów 0 → 2 i 13/13 identycznych stdout w kontroli. Archiwum bez planu daje 0. Obejrzano trzy PNG. WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b800-s25`, następnie planowy odbiór Win64 i High clear/overcast według `artifacts/codex-b800-s25/WYNIKI.md`.
+
 ## codex-b790-s25 · walidacja śladu wycieraczek
 
 - Krok 1. Przeczytano zasady, raport rundy 189 i ADR 0355. Raporty, HANDOVER i historia potwierdzają otwarte B-790. `zip` kończy walidację faz i nawrotu na ostatnim pełnym cyklu.
