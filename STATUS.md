@@ -4810,3 +4810,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r171-s25 · próby CLI
 - Blender dał kod 0 dla sześciu, pięciu i zera ról przy niezmienionych FBX. Renderer miksu daje kod 0 bez zakresu i kod 2 dla obu opcji czasu, osobno i razem.
 - Następny krok — `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/physics/test_truck_regs.py`.
+
+### codex-backlog-r171-s25 · bramki
+- Oddzielne przebiegi GIS z testami wyposażenia i audio zakończyły się kodem 0. Pierwsza wspólna kolekcja kolidowała na nazwie conftest.
+- Następny krok — `pwsh -NoProfile -File artifacts/codex-backlog-r171-s25/plansze.ps1`, obejrzeć PNG i domknąć WYNIKI.md.
