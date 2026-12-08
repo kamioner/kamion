@@ -5322,3 +5322,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda rundy 198 na kopii 36 tabel i 610 manifestów odtworzyła kod 0 oraz spadek 275 → 273. Generator offline nadaje identyfikatory `wave-offline-{product}-{tile}`, zapisywane jako `source_manifest` w metadanych produktów.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/licenses/tests/test_stage_sources.py`.
+
+- Krok 3. Generator sprawdza metadane NMT i ORTO przy braku pliku dostępności. Regresje obejmują każde przypięcie osobno, zachowanie starego indeksu, świeże uruchomienie, kafel z cache i nieprzypięty manifest.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/licenses/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

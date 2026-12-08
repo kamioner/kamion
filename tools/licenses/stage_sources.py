@@ -84,6 +84,16 @@ def availability_source_ids(path, tile):
     return datasets.values()
 
 
+def offline_source_pins(tile):
+    region = ROOT / "Data/Regions" / tile
+    for product, filename in (("nmt", "terrain.json"), ("orto", "ortho.json")):
+        metadata = region / filename
+        # Match the identifiers emitted by worldgen/wave_inputs.py.
+        source = f"wave-offline-{product}-{tile}"
+        if metadata.is_file() and read_json(metadata).get("source_manifest") == source:
+            yield source
+
+
 def stage_sources():
     stages_by_id = defaultdict(set)
     for source, stages in EXTRA_SOURCES.items():
@@ -97,6 +107,12 @@ def stage_sources():
             availability = MANIFESTS / f"{tile}.gugik-availability.json"
             if availability.is_file():
                 ids.update(availability_source_ids(availability, tile))
+            else:
+                pins = ", ".join(offline_source_pins(tile))
+                if pins:
+                    raise ValueError(
+                        f"{availability}: stage {stage}, tile {tile}: missing availability for offline sources {pins}"
+                    )
         for source in ids:
             stages_by_id[source].add(stage)
     return dict(sorted(stages_by_id.items()))
