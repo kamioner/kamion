@@ -11,6 +11,7 @@ Usage: uv run --project tools/worldgen python scripts/runoff_ab.py <dir_on> <dir
 Without camera IDs, PNGs on either side determine which cameras to check.
 If neither directory contains camera PNGs, the command reports both paths and exits with status 1.
 Missing, unreadable or non-opaque PNGs and pairs with different dimensions are reported on stderr.
+Both roles must be opaque at the native PNG bit depth before conversion to RGB for measurement.
 Among valid pairs, identical RGB frames under distinct camera IDs on the same side
 are reported on stderr, and all affected pairs are rejected.
 Valid pairs still produce metrics, and the command exits with status 1 if any pair
@@ -24,26 +25,27 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+try:
+    from png_opacity import has_transparent_pixels
+except ModuleNotFoundError:
+    from scripts.png_opacity import has_transparent_pixels
+
 
 LUMA_SCALE = 10_000
 
 
 def read_rgb(p, role):
     try:
-        with Image.open(p) as image:
-            alpha = None
-            frame = image
-            if "A" not in frame.getbands() and "transparency" in frame.info:
-                # Resolve transparency only for pixels that use the palette or color key.
-                frame = frame.convert("RGBA")
-            if "A" in frame.getbands():
-                alpha = frame.getchannel("A")
-            rgb = frame.convert("RGB")
-    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
+        with p.open("rb") as stream, Image.open(stream) as image:
+            image.load()
+            if not has_transparent_pixels(image, stream, p):
+                if image.mode == "P" and "transparency" in image.info:
+                    # Pillow expects palette transparency to go through RGBA.
+                    image = image.convert("RGBA")
+                return image.convert("RGB")
+    except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
         raise ValueError(f"cannot read PNG {p}: {exc}") from exc
-    if alpha is not None and alpha.getextrema()[0] < 255:
-        raise ValueError(f"non-opaque {role} PNG {p}: expected a fully opaque frame")
-    return rgb
+    raise ValueError(f"non-opaque {role} PNG {p}: expected a fully opaque frame")
 
 
 def luminance_units(rgb):
