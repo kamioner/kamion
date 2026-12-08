@@ -4655,3 +4655,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b731-s25 · próba High przed i po
 - 56 wywołań ścieżki CLI na dwóch archiwalnych kadrach High. Dla każdej pogody pięć podmian zmienia kod obu poleceń z 0 na 1. `sheets` zachowuje SHA-256 opublikowanych plików, `montage` zachowuje kompletny JPEG drugiej kamery. Obejrzano oba PNG porównawcze.
 - Następny krok: `Get-Content artifacts/codex-b731-s25/WYNIKI.md`, potem porównanie kopii dowodów w katalogu centralnym i `git diff --check 09ddfa84d..HEAD`.
+
+### codex-b731-s25 · przekazanie
+- 805 testów zaliczonych. Raport WYNIKI.md i dowody skopiowano do centralnego `artifacts/codex-b731-s25`, potwierdzając zgodność SHA-256 dziewięciu plików. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 09ddfa84d..codex-b731-s25 -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py`, potem odbiór High clear i overcast na istniejącym imporcie według WYNIKI.md.
