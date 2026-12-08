@@ -5026,3 +5026,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 544/544, jedno ostrzeżenie Welch z testu `voice_qa`. Potwierdzono rzeczywiste kody procesu 0 → 1 i zgodność zapisanych tabel. Opublikowano i sprawdzono SHA-256 raportu oraz dowodów. Kafle do odświeżenia 0. Świeże kadry i odsłuch Win64 mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 89aba89fe..codex-b769-s25`, następnie integracja oraz kontrola według WYNIKI.md.
+
+## codex-backlog-r183-s25 · runda 183
+
+- Krok 1. Przeczytano zasady, raport rundy 182 i wpisy HANDOVER dotyczące #12. Baza audytu da6c0867e. Zakres obejmuje propozycje B-775+ dla narzędzi offline.
+- Następny krok: `rg -n 'DictReader|json.load|glob\(' scripts tools/pcperf tools/perf tools/audio` i porównanie kandydatów z wcześniejszymi rundami.
