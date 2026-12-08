@@ -5386,3 +5386,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. PASS offline: pięć fałszywych PASS/0 zmieniło się na FAIL/1, kontrole bez zmian. Test celowany 25/25; Gate 3 i budżety GIS 330 PASS, 6 SKIP. Obejrzano syntetyczne PNG High clear/overcast o identycznych SHA przed i po. Unity nieuruchomione; kafle: 0.
 - Następny krok lidera po publikacji #12: `git show 26837218c; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b811-s25/WYNIKI.md'` i odbiór na istniejącym imporcie według raportu.
+
+## 2026-12-08 · codex-b814-s25
+
+- Krok 1. Raport rundy 203, HANDOVER i historia audytu potwierdzają otwarte B-814. Odtworzono kod 0 i 93,9% rozdzielanej powierzchni przy użyciu obcego bufora. Osadzona wąska kontrola zwróciła kod 1 i 0%, szeroka kod 0, a kontrola signal_mast kod 0.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/rendering/test_thin_shadow_audit.py`.
