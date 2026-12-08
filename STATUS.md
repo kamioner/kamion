@@ -5355,3 +5355,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b806-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r200-s25/dowody/sbs` równolegle z ponownym pełnym pytest.
 - Odbiór offline PASS. Pytest: 334/334 w 89,52 s. CLI: kontrola 8/8, zamiana i zmiana autora 0/8, pojedyncza para 7/8, ponowny eksport po zamianie 0/8. Obejrzano PNG High clear i overcast. WYNIKI i dowody skopiowane centralnie oraz sprawdzone przez SHA-256.
 - Następny krok dla lidera po publikacji #12: `git log --oneline d608164f6..codex-b806-s25` i odbiór SBS według `artifacts/codex-b806-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b808-s25 · B-808
+
+- Krok 1. Przeczytano zasady, raport rundy 201 i ADR 0328. Kod, HANDOVER i centralne raporty potwierdzają otwarte B-808. Generator wciąż oblicza wzmocnienie przy wyniku zastępczym −99 LUFS.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b808-s25/proba.py','przed')`.
