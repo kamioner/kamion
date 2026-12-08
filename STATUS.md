@@ -4917,3 +4917,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Runda 175, HANDOVER, raporty i historia kodu potwierdzają otwarte B-757. `idle_spec.py` wycina zakres przez indeksy Pythona i ignoruje pojedynczą granicę.
 - Następny krok po zapisaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_idle_spec.py')`.
+
+- Krok 2. Regresja CLI na bazie dała 10 oczekiwanych porażek i 1 poprawną kontrolę zakresu na granicy EOF.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_idle_spec.py')`.
