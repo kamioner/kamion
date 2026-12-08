@@ -4945,3 +4945,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, HANDOVER, raport rundy 177 i ADR 0286. Baza be2c3c44a uśrednia kanały przed filtrem. Skopiowano kod bazowy i sześć wejść WAV rundy 177.
 - Następny krok po wdrożeniu detekcji per kanał: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_capture_segments.py')`.
+
+- Krok 2. Wdrożono detekcję z osobnym progiem względnym kanału i wspólnym scalaniem trafień. Dodano 9 przypadków regresyjnych oraz opis w ADR 0286.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie porównanie CLI przed i po dla WAV rundy 177.

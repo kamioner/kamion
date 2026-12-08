@@ -27,6 +27,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from numpy.lib.stride_tricks import sliding_window_view  # noqa: E402
 import soundfile as sf  # noqa: E402
 from scipy import signal  # noqa: E402
 
@@ -116,28 +117,33 @@ def true_peak(x: np.ndarray) -> float:
 
 
 def clicks(x: np.ndarray, fs: int, rise_db: float = 20.0, floor_db: float = -70.0) -> list[float]:
-    """Discontinuity scan: a click is broadband, so the mono sum is high-passed at 12 kHz (4th-order Butterworth, where the
-    truck mix has little energy) and cut into 128-sample frames; a frame whose RMS is ``rise_db`` above the median of the
-    surrounding 1 s and above ``floor_db`` dBFS is a hit; hits closer than 20 ms are one event. Returns event times [s].
+    """Scan each channel with a 12 kHz, fourth-order Butterworth high-pass filter.
+
+    A 128-sample frame is a hit if its RMS in any channel exceeds both that channel's surrounding 1 s
+    median by ``rise_db`` and the absolute ``floor_db`` dBFS threshold. Report the first hit in each
+    20 ms window once, across all channels. Times are in seconds, relative to the scanned segment.
     A real broadband transient (air valve, door) can trigger it too - every hit is listed for listening, not counted
     as a defect."""
-    m = x.mean(axis=1)
-    h = signal.sosfilt(signal.butter(4, 12000 / (fs / 2), "highpass", output="sos"), m)
     fr = 128
-    n = len(h) // fr
+    n = len(x) // fr
     if n < 10:
         return []
-    e = np.sqrt(np.mean(h[: n * fr].reshape(n, fr) ** 2, axis=1) + 1e-20)
+    sos = signal.butter(4, 12000 / (fs / 2), "highpass", output="sos")
     w = max(3, int(fs / fr))
-    pad = np.pad(e, w // 2, mode="edge")
-    from numpy.lib.stride_tricks import sliding_window_view
-    med = np.median(sliding_window_view(pad, w)[: n], axis=1)
-    hit = np.flatnonzero((20 * np.log10(e / (med + 1e-20)) > rise_db) & (20 * np.log10(e) > floor_db))
+    hits = np.zeros(n, dtype=bool)
+    for channel in x.T:
+        h = signal.sosfilt(sos, channel[: n * fr])
+        e = np.sqrt(np.mean(h.reshape(n, fr) ** 2, axis=1) + 1e-20)
+        pad = np.pad(e, w // 2, mode="edge")
+        med = np.median(sliding_window_view(pad, w)[: n], axis=1)
+        hits |= (20 * np.log10(e / (med + 1e-20)) > rise_db) & (20 * np.log10(e) > floor_db)
     ev: list[float] = []
-    for i in hit:
-        t = i * fr / fs
-        if not ev or t - ev[-1] > 0.02:
-            ev.append(round(t, 3))
+    last_event_sample = -fs
+    for i in np.flatnonzero(hits):
+        sample = i * fr
+        if sample - last_event_sample > 0.02 * fs:
+            ev.append(round(sample / fs, 3))
+            last_event_sample = sample
     return ev
 
 
