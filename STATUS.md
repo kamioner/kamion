@@ -5359,3 +5359,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b809-s25 · B-809
 - Rozpoznanie: ADR 0291, HANDOVER, raport rundy 201 i historia kodu potwierdzają lukę. D3D12 z pustym oknem nadal zalicza p99 i zamyka plan High/60.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
+
+- Wdrożenie: plan sprawdza dodatnią całkowitą liczność okna przed zaliczeniem próby. Diagnostyka braków i wadliwych wartości zachowuje wiersz, a powielony klucz daje wiersz błędu. Dodano regresje i opis w ADR 0291.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

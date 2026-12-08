@@ -372,6 +372,39 @@ def test_plan_excludes_invalid_p99_but_keeps_report_visible(tmp_path, monkeypatc
     assert "metrics.frame_ms.p99" not in output
 
 
+@pytest.mark.parametrize(("fields", "cell", "diagnostic"), [
+    ({}, "-", "(brak pola)"),
+    ({"frames_window": None}, "-", "null"),
+    ({"frames_window": 0}, "0", "0"),
+    ({"frames_window": -1}, "-1", "-1"),
+    ({"frames_window": True}, "True", "true"),
+    ({"frames_window": 4983.0}, "4983.00", "4983.0"),
+    ({"frames_window": "4983"}, "4983", '"4983"'),
+])
+def test_plan_excludes_invalid_window_but_keeps_report_visible(
+    tmp_path, monkeypatch, capsys, fields, cell, diagnostic,
+):
+    write_report(tmp_path, "d3d11", "Direct3D11", 16.67, frames=1)
+    write_report(tmp_path, "d3d12", "Direct3D12", 26.08, "FAIL", frames=4983)
+    path = tmp_path / "d3d12" / "pc-report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    report["metrics"] = {"frame_ms": {"p99": 26.08}, **fields}
+    path.write_text(json.dumps(report), encoding="utf-8")
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == 2
+    assert f"| d3d12 | Direct3D12 | FAIL | {cell} | - | - | 26.08 |" in output
+    assert f"{path} pominięto w pokryciu A/B" in output
+    assert f"metrics.frames_window = {diagnostic}. Wymagana dodatnia liczba całkowita." in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=0/1. brak Direct3D12." in output
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 0
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1, Direct3D12=1. komplet." in output
+    assert "metrics.frames_window" not in output
+
+
 @pytest.mark.parametrize(("frame_metrics", "field"), [
     ('"metrics":{"frame_ms":{"p99":-1,"p99":26.08}}', "metrics.frame_ms.p99"),
     ('"metrics":{"frame_ms":{"p99":26.08,"p99":-1}}', "metrics.frame_ms.p99"),
@@ -413,6 +446,7 @@ def test_plan_excludes_ambiguous_p99_with_a_report_error(
 
 
 @pytest.mark.parametrize(("field", "conflict"), [
+    ("metrics.frames_window", 0),
     ("verdict", "INVALID"),
     ("system.graphicsApi", "Direct3D11"),
     ("display.targetFrameRate", 1000),
