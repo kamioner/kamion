@@ -4584,3 +4584,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b724-s25 · rozpoznanie
 - B-724 otwarte na bazie 9dc50d124. Historia, HANDOVER i raporty potwierdzają tylko B-704. Lokalna próba z PNG rundy 159 dała kod 0 i trzy wyniki po podmianie.
 - Następny krok po wdrożeniu grupowania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py`.
+
+### codex-b724-s25 · poprawka
+- Tryb rygorystyczny grupuje trójki po wymiarach i RGB w kolejności ról, odrzuca całą grupę kopii i wypisuje wszystkie ID oraz ścieżki. Dopisano kontrakt do ADR 0022 i regresje RGB/RGBA, wykrywania i jawnej listy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
