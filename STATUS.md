@@ -4774,3 +4774,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b742-s25 · przekazanie
 - Bramki zielone: szyba 39, pozostałe walidatory PNG 129, GIS 77, perf 263, audio 434 z jednym ostrzeżeniem Welch. Raport i 92 pozostałe pliki dowodowe zweryfikowane SHA-256 po skopiowaniu do centralnych artefaktów.
 - Następny krok lidera po publikacji #12 — `git diff 79109c88e..codex-b742-s25`, potem kontrola DrivingLab High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+### codex-backlog-r170-s25 · rozpoznanie
+- Przeczytano zasady, standard grafiki oraz r169. Utworzono indeks 1181 raportów centralnych, obejmujący 160 rund 10–169. Bazą audytu jest `4000a627d`.
+- Następny krok — `git log -8 --oneline -- tools/blender/truck/mirror_visibility.py tools/blender/truck/front_leak.py tools/blender/truck/check_fit.py`, a następnie porównanie kandydatów z raportami i reprodukcje na kopiach.
