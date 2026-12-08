@@ -5065,3 +5065,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 184, ADR 0312 i HANDOVER. Na bazie `90e72b795` pozycja jest otwarta. Parser nie włącza trybu ścisłego.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b778-s25/proba.py przed` na wejściach rundy 184.
+
+- Krok 2. Próba bazowa na kopiach `keylc80` z rundy 184. Wszystkie cztery warianty dały kod 0, pusty stderr i ten sam SHA-256 PNG.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_plot_input_feel.py`.
