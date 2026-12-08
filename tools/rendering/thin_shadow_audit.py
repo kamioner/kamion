@@ -49,10 +49,56 @@ def rod_width(size):
 
 def load_glb(path):
     data = Path(path).read_bytes()
-    assert data[:4] == b"glTF", "not a GLB (git lfs pull --include=art-source/world/props/street_props.glb)"
-    jl = struct.unpack_from("<I", data, 12)[0]
-    js = json.loads(data[20:20 + jl])
-    bin0 = data[20 + jl + 8:]
+    if data[:4] != b"glTF":
+        raise ValueError("not a GLB (git lfs pull --include=art-source/world/props/street_props.glb)")
+    if len(data) < 12:
+        raise ValueError(f"incomplete GLB header: {len(data)} of 12 bytes")
+    _, version, size = struct.unpack_from("<4sII", data)
+    if version != 2:
+        raise ValueError(f"expected GLB version 2, got {version}")
+    if size != len(data):
+        raise ValueError(f"GLB header declares {size} bytes, file contains {len(data)} bytes")
+
+    def read_chunk(offset):
+        if size - offset < 8:
+            raise ValueError(f"incomplete chunk header at byte {offset}: {size - offset} of 8 bytes")
+        length, kind = struct.unpack_from("<I4s", data, offset)
+        start = offset + 8
+        end = start + length
+        if end > size:
+            raise ValueError(f"chunk {kind!r} declares {length} bytes, only {size - start} fit in the GLB")
+        if length % 4:
+            raise ValueError(f"chunk {kind!r} length {length} is not aligned to 4 bytes")
+        return kind, start, end
+
+    kind, start, offset = read_chunk(12)
+    if kind != b"JSON":
+        raise ValueError(f"expected JSON as the first chunk, got {kind!r}")
+    js = json.loads(data[start:offset])
+    if not isinstance(js, dict):
+        raise ValueError("GLB JSON must be an object")
+
+    bin0 = b""
+    json_end = offset
+    while offset < size:
+        kind, start, end = read_chunk(offset)
+        if kind == b"JSON" or (kind == b"BIN\0" and offset != json_end):
+            raise ValueError(f"unexpected chunk {kind!r} at byte {offset}")
+        if kind == b"BIN\0":
+            bin0 = data[start:end]
+        offset = end
+
+    buffers = js.get("buffers", [])
+    if not isinstance(buffers, list) or (buffers and not isinstance(buffers[0], dict)):
+        raise ValueError("invalid GLB buffers array")
+    if buffers and "uri" not in buffers[0]:
+        # The embedded buffer excludes the chunk's optional alignment padding.
+        length = buffers[0].get("byteLength")
+        if type(length) is not int or length < 0:
+            raise ValueError(f"invalid embedded buffer byteLength: {length!r}")
+        if not 0 <= len(bin0) - length <= 3:
+            raise ValueError(f"embedded buffer declares {length} bytes, BIN chunk contains {len(bin0)} bytes")
+        bin0 = bin0[:length]
     return js, bin0
 
 
@@ -60,6 +106,8 @@ def accessor_elements(js, bin0, source, dtype, shape, *, packed=False):
     bv = js["bufferViews"][source["bufferView"]]
     view_offset = bv.get("byteOffset", 0)
     view_end = view_offset + bv.get("byteLength", len(bin0) - view_offset)
+    if not 0 <= view_offset <= view_end <= len(bin0):
+        raise ValueError(f"bufferView range [{view_offset}, {view_end}) is outside the {len(bin0)}-byte BIN buffer")
     view = memoryview(bin0)[view_offset:view_end]
     component_size = np.dtype(dtype).itemsize
     item_size = component_size * shape[1]
@@ -228,11 +276,17 @@ def main():
         ap.error("--texel: expected a finite number > 0")
     if not math.isfinite(a.normal_bias) or a.normal_bias < 0:
         ap.error("--normal-bias: expected a finite number >= 0")
-    js, bin0 = load_glb(a.glb)
     rows = []
     report = {"schema": "kamion/thin-shadow-audit/1", "texel_m": a.texel, "normal_bias": a.normal_bias,
               "sun_elev_deg": SUN_ELEV_DEG, "cell_m": CELL, "prototypes": rows}
     out = Path(a.out)
+    try:
+        js, bin0 = load_glb(a.glb)
+    except (OSError, ValueError) as exc:
+        report.update(measurement_status="no_measurement", glb=a.glb, only=a.only,
+                      empty_reason="invalid_glb", error=str(exc))
+        write_report(out, report)
+        ap.error(f'GLB "{a.glb}": {exc}')
     selected = []
     excluded = 0
     for name, primitives in prototypes(js):

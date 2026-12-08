@@ -194,6 +194,61 @@ def shadow_probe(prototypes):
     return layout, binary
 
 
+def glb_bytes(layout, binary, *, bin_length=None, tail=b""):
+    payload = json.dumps(layout).encode("utf-8")
+    payload += b" " * (-len(payload) % 4)
+    chunks = struct.pack("<I4s", len(payload), b"JSON") + payload
+    chunks += struct.pack("<I4s", len(binary) if bin_length is None else bin_length, b"BIN\0") + binary + tail
+    return struct.pack("<4sII", b"glTF", 2, 12 + len(chunks)) + chunks
+
+
+@pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
+@pytest.mark.parametrize(
+    "bin_length, physical_length, tail, buffer_length, reason",
+    [
+        (68, 72, b"", 72, "incomplete chunk header"),
+        (68, 68, b"", 72, "embedded buffer declares 72 bytes, BIN chunk contains 68 bytes"),
+        (76, 72, b"", 72, "declares 76 bytes, only 72 fit"),
+        (70, 70, b"", 70, "length 70 is not aligned to 4 bytes"),
+        (68, 68, struct.pack("<I4sI", 4, b"TEST", 0), 68, "outside the 68-byte BIN buffer"),
+    ],
+    ids=["short-declaration", "short-payload", "past-eof", "unaligned", "following-chunk"],
+)
+def test_invalid_glb_chunk_bounds(
+    tmp_path, monkeypatch, capsys, check, bin_length, physical_length, tail, buffer_length, reason,
+):
+    layout, binary = shadow_probe([("audit_square", (4,))])
+    layout["buffers"] = [{"byteLength": buffer_length}]
+    source = tmp_path / "bounds.glb"
+    source.write_bytes(glb_bytes(layout, binary[:physical_length], bin_length=bin_length, tail=tail))
+    report = tmp_path / "audit.json"
+    args = ["audit", "--glb", str(source), "--out", str(report)]
+    monkeypatch.setattr(sys, "argv", args + (["--check"] if check else []))
+    monkeypatch.setattr(thin_shadow_audit, "measure", lambda *_: pytest.fail("unexpected rasterization"))
+
+    with pytest.raises(SystemExit) as exc:
+        thin_shadow_audit.main()
+
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert str(source) in output.err
+    assert reason in output.err
+    assert "Traceback" not in output.err
+    assert not output.out
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "no_measurement"
+    assert data["prototypes"] == []
+
+
+def test_load_glb_excludes_padding_and_following_chunk(tmp_path):
+    source = tmp_path / "padded.glb"
+    layout = {"buffers": [{"byteLength": 6}]}
+    payload = bytes(range(6))
+    source.write_bytes(glb_bytes(layout, payload + b"\0\0", tail=struct.pack("<I4sI", 4, b"TEST", 0)))
+
+    assert thin_shadow_audit.load_glb(source) == (layout, payload)
+
+
 def add_sparse(layout, binary, accessor_index, indices, values, *, component_type=5121):
     indices_view = len(layout["bufferViews"])
     # Nonzero offsets inside the sparse views as well as inside the GLB buffer.
@@ -372,8 +427,11 @@ def test_shadow_check_measures_sparse_geometry(tmp_path, monkeypatch, capsys, en
                             struct.pack("<5H", 1, 2, 3, 4, 5), component_type=5125)
 
     report = tmp_path / "audit.json"
-    monkeypatch.setattr(thin_shadow_audit, "load_glb", lambda path: (layout, binary))
-    monkeypatch.setattr(sys, "argv", ["audit", "--out", str(report), "--texel", "0.125", "--check"])
+    source = tmp_path / "shadow.glb"
+    layout["buffers"] = [{"byteLength": len(binary)}]
+    source.write_bytes(glb_bytes(layout, binary + b"\0" * (-len(binary) % 4)))
+    monkeypatch.setattr(sys, "argv",
+                        ["audit", "--glb", str(source), "--out", str(report), "--texel", "0.125", "--check"])
 
     is_wide = encoding == "wide"
     assert thin_shadow_audit.main() == (0 if is_wide else 1)
