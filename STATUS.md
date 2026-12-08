@@ -4618,3 +4618,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b729-s25 · poprawka
 - Plan pokazuje i porównuje tryb okna osobno dla każdego celu FPS. Sprzeczne znane wartości dają kod 2, a brak lub nierozpoznana wartość ma status UNVERIFIED. Powielony klucz raportu jest odrzucany z diagnozą.
 - Zaliczone 189 testów podsumowania. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b729-s25 · odbiór i przekazanie
+- 8 przypadków CLI przed i po. Obie zamiany przy 1/1 + 1/1 oraz konflikt powtórzenia przy 2/2 + 2/2 zmieniły kod 0 na 2. Kontrola zachowała 0, brak i nieznany tryb zgłaszają UNVERIFIED, a stdout bez planu jest identyczny.
+- Zaliczone 266 D3D/GIS, 259 perf i 418 audio (jedno ostrzeżenie Welch). Obejrzano PNG przed/po i archiwum High obu pogód. Raport i dowody skopiowano do centralnego artifacts/codex-b729-s25 i sprawdzono SHA-256 42 plików. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `git show a717a7b3c`, następnie kontrola świeżej pary High/60 według WYNIKI.md.
