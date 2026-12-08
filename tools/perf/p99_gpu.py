@@ -82,9 +82,16 @@ def main(args):
     status = None
     for run in args:
         path = Path(run)
-        if not path.is_file():
-            path = BASE / run / "RFGL34SJYDZ" / "drive" / "frametimes.csv"
-        timings = read_timings(path)
+        try:
+            if not path.is_file():
+                legacy_path = BASE / run / "RFGL34SJYDZ" / "drive" / "frametimes.csv"
+                if path.suffix.lower() != ".csv" or legacy_path.is_file():
+                    path = legacy_path
+            timings = read_timings(path)
+        except OSError as error:
+            print(f"{run!r}: cannot read CSV {path}: {error.strerror or error}", file=sys.stderr)
+            status = 1
+            continue
         if timings is None:
             status = 1
             continue

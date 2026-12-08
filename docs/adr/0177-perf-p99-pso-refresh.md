@@ -45,6 +45,9 @@ Bramka 3, A16 (SM-A165F, Mali-G57 MC2, Vulkan), Low 30 FPS, odcinki G3-A i G3-B:
    W oknie od 25 s względem pierwszego zapisu te same zasady odrzucania przebiegu
    obowiązują dla `frame_ms` oraz `cpu_main_ms` (B-685). Oba pola muszą zawierać
    skończony, nieujemny czas. Zero jest poprawnym odczytem.
+   Gdy pliku CSV nie da się otworzyć lub odczytać (B-773), analizator podaje argument CLI,
+   oczekiwaną ścieżkę i przyczynę na stderr. Analizuje pozostałe wejścia w kolejności argumentów
+   i zwraca kod 1 po zakończeniu partii.
    Bramka `perfgate check` waliduje całą wartość `[DIAG] thermal` przed użyciem
    progu SEVERE (B-688). Wadliwy odczyt odrzuca przebieg z kodem 1 i dowodem
    zawierającym czas oraz wartość pola. Skan zachowuje dowód pierwszego poprawnego
