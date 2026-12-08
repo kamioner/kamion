@@ -4848,3 +4848,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - B-752: pisk po 1,00 dla obu stanów sprzęgu przy kontakcie koła naczepy. B-753: 25/25 i kod 0 także dla ciszy i stałego sygnału, z `-Infinity` w JSON.
 - Sprawdzono 1191 raportów w inwentarzu, w tym 163 rundy od 10 do 172. Cztery bramki GIS 77/77, pokrewne testy audio 41/41. Obejrzano dwie plansze diagnostyczne i cztery ujęcia archiwalne High.
 - Następny krok po zapisaniu raportu — `robocopy artifacts/codex-backlog-r173-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r173-s25 /E`.
+
+### codex-backlog-r173-s25 · przekazanie
+- WYNIKI.md w obu katalogach artefaktów zawiera B-752 i B-753, kryteria TOP-20 oraz propozycje do ODBIOR-12. Sprawdzono cel każdego odsyłacza i zgodność SHA kopii raportu. Kafle 0, świeże kadry i odsłuch Win64 UNVERIFIED.
+- Następny krok lidera po publikacji #12 — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r173-s25/WYNIKI.md`, następnie zlecić B-752 i B-753 na osobnych gałęziach.
