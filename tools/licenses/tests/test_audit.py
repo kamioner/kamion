@@ -214,6 +214,45 @@ def test_audit_json_ignores_fenced_code(tmp_path, monkeypatch, body, covered, pe
     assert result["assets"][0]["unverified_by"] == ([asset] if pending else [])
 
 
+@pytest.mark.parametrize("spaces", range(5))
+@pytest.mark.parametrize("indented_heading", ["opening", "closing"])
+def test_audit_json_handles_atx_heading_indent(tmp_path, monkeypatch, spaces, indented_heading):
+    pending = "art-source/fixture-pending.png"
+    reviewed = "art-source/fixture-reviewed.png"
+    opening_indent = " " * spaces if indented_heading == "opening" else ""
+    closing_indent = " " * spaces if indented_heading == "closing" else ""
+    licenses = tmp_path / "LICENSES.md"
+    licenses.write_text(
+        "# Licencje\n\n"
+        f"{opening_indent}## UNVERIFIED\n\n"
+        "  ### Szczegóły\n\n"
+        "<!--\n   ## Przykład w komentarzu\n-->\n\n"
+        "  ~~~markdown\n   ## Przykład w bloku kodu\n  ~~~\n\n"
+        f"`{pending}`\n\n"
+        f"{closing_indent}## Sprawdzone\n\n"
+        f"`{reviewed}`\n",
+        encoding="utf-8",
+    )
+    report = tmp_path / "report.json"
+    monkeypatch.setattr(A, "LICENSES", licenses)
+    monkeypatch.setattr(A, "tracked_files", lambda: [pending, reviewed])
+    monkeypatch.setattr(sys, "argv", ["audit.py", "--json", str(report)])
+
+    assert A.main() == 0
+    result = json.loads(report.read_text(encoding="utf-8"))
+    pending_paths = [pending]
+    if spaces == 4:
+        pending_paths = [] if indented_heading == "opening" else [pending, reviewed]
+    assert result["total"] == 2
+    assert result["unverified"] == pending_paths
+    assert result["covered"] == [path for path in (pending, reviewed) if path not in pending_paths]
+    assert result["suspicious"] == []
+    for asset in result["assets"]:
+        path = asset["path"]
+        assert asset["unverified_by"] == ([path] if path in pending_paths else [])
+        assert asset["covered_by"] == ([] if path in pending_paths else [path])
+
+
 def test_unverified_section_patterns_do_not_cover(tmp_path, monkeypatch):
     lic = tmp_path / "LICENSES.md"
     lic.write_text(

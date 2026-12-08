@@ -5136,3 +5136,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raport rundy 188, centralne WYNIKI.md i historię audytu. B-788 jest otwarty. Powtórzenie prób dało pokrycie 2/2 przy wcięciu otwarcia o 1–3 spacje i 0/2 przy wcięciu zamknięcia o 3. Audyt bieżącego repozytorium dał 4581/4581.
 - Następny krok: `rg -n 'HEADING|unverified_level' tools/licenses/audit.py`, następnie dodać testy granicy 0–4 spacji.
+
+- Krok 2. Test JSON pokrywa otwarcie i zamknięcie dla 0–4 spacji oraz nagłówek niższego poziomu, komentarz HTML i ogrodzony blok kodu. Przed poprawką 6 oczekiwanych niepowodzeń dla 1–3 spacji, 4 kontrole zaliczone.
+- Następny krok: rozszerzyć wzorzec HEADING i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/licenses/tests`.
