@@ -5263,3 +5263,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. GIS i audyt cieni 162/162 przez wgpy.cmd. Obejrzano planszę sondy oraz archiwalne before/after High clear i overcast kamery route-putry-approach. Deduplikacja objęła 1263 raporty, w tym 186/186 rund 10–195.
 - Następny krok. `Get-Content artifacts/codex-backlog-r196-s25/WYNIKI.md`, następnie opublikować raport i zweryfikować kopie dowodów.
+
+- Krok 4. Opublikowano WYNIKI.md z B-801, kryteriami odbioru i TOP-20 rundy 196. Zweryfikowano SHA-256 kopii raportu i dowodów. Kafle do odświeżenia 0. Świeże kadry #12 mają status UNVERIFIED.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r196-s25/WYNIKI.md'` i zlecić B-801 w osobnym worktree.
