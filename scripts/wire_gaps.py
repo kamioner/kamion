@@ -68,6 +68,9 @@ def _read_frames(on, off, solid, *, require_wire):
                 frame.load()
                 transparent = has_transparent_pixels(frame, stream, path)
                 if not transparent:
+                    if frame.mode == "P" and "transparency" in frame.info:
+                        # Pillow expects palette transparency to go through RGBA.
+                        frame = frame.convert("RGBA")
                     frames[role] = frame.convert("RGB")
         except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
             raise FrameReadError(f"cannot read {role} PNG: {path}: {error}") from error
