@@ -776,6 +776,7 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
     }
     verdict = "NO_BUDGET"
     checks = []
+    class_mismatches = []
     if budget is not None and cls_name:
         report["invalid_reasons"].extend(unconfirmed_recording)
         report["recording_warnings"] = []
@@ -783,9 +784,9 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
         if cls_name not in classes:
             raise KeyError(f"brak klasy {cls_name!r} w budżecie (są: {', '.join(classes)})")
         cls = classes[cls_name]
-        mism = context_mismatch(r.run, cls)
+        class_mismatches = context_mismatch(r.run, cls)
         report["class"] = {"name": cls_name, "label": cls.get("label"), "status": cls.get("status", budget.get("status")),
-                           "context_mismatch": mism}
+                           "context_mismatch": class_mismatches}
         report["reference_machine"] = is_reference_machine(r.run, budget)
         for c in cls.get("checks", []):
             metric = c["metric"]
@@ -804,7 +805,7 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
                            **({"reason": reason} if reason else {}),
                            **({"max_effective": eff} if eff != lim else {}),
                            "value_status": c.get("status", cls.get("status", budget.get("status", "WORKING_VALUE")))})
-        if report["invalid_reasons"] or (mism and not allow_mismatch):
+        if report["invalid_reasons"] or (class_mismatches and not allow_mismatch):
             verdict = "INVALID"
         elif any(c["status"] == "FAIL" for c in checks):
             verdict = "FAIL"
@@ -817,6 +818,9 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
     report["checks"] = checks
     report["verdict"] = verdict
     meas = classify_measurement(r.run, budget, machines, cls_name)
+    if allow_mismatch and class_mismatches:
+        meas.update(kind="informational", annotation=None)
+        meas["reasons"].extend(f"konfiguracja niezgodna z klasą budżetu: {issue}" for issue in class_mismatches)
     if r.player_exit_code is None:
         meas["reasons"].append(f"brak {PROCESS_META_NAME} — kod zakończenia procesu playera niepotwierdzony")
     if verdict != "PASS" and meas["kind"] != "informational":

@@ -4689,3 +4689,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b736-s25 · reprodukcja
 - CLI odtworzyło błędne zaliczenie dla 720p, Low i 30 FPS. Macierz regresji przed zmianą dała 6 niepowodzeń i 6 zaliczeń dla obu rejestrów.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py -k reference_class_context_controls_gate` po poprawce.
+
+### codex-b736-s25 · poprawka parsera
+- Dopuszczona rozbieżność klasy oznacza pomiar informacyjny. Raport zachowuje metryki, wynik porównania i wypisuje warunek niespełniony przez konfigurację.
+- Macierz CLI: 12/12 zaliczonych. Sonda przed/po potwierdziła te same metryki i kody wyjścia w 10 próbach.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
