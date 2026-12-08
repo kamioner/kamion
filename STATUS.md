@@ -5060,3 +5060,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano `artifacts/codex-b775-s25/WYNIKI.md` z obrazami, pomiarami, proponowanym wpisem i instrukcją odbioru po #12. Porównano SHA-256 wszystkich 181 plików z kopią centralną. Kafle do odświeżenia 0. Świeże renderowanie oraz odbiór playera mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline fdd59e91c..codex-b775-s25`, następnie integracja i kontrola High clear/overcast według WYNIKI.md.
+
+## codex-b779-s25 — B-779
+
+- Krok 1. Sprawdzono HANDOVER, raporty i historię kodu. Cztery próby z rundy 184 odtworzone przed zmianą: oba uszkodzone WAV-y kończą się kodem 0 i zapisują parę raportów.
+- Następny krok po wdrożeniu walidacji RIFF i regresji: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_capture_segments.py')`.
