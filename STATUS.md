@@ -4998,3 +4998,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 495/495, jedno ostrzeżenie Welch z testu voice_qa. Opublikowano WYNIKI.md i dowody z weryfikacją SHA-256. Kafle do odświeżenia: 0. Kontrola playera Win64 pozostaje UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 18146e673..codex-b765-s25`, potem kontrola „Informacji” według WYNIKI.md.
+
+## codex-backlog-r181-s25 · nowe luki
+
+- Krok 1. Sprawdzono gałąź i czysty stan bazy a318ec6cf, CLAUDE, AGENT-RULES, anti-slop, HANDOVER i raport rundy 180. Wstępny inwentarz wskazał 1215 raportów.
+- Następny krok: `rg --files scripts tools -g '*.py'`, potem porównanie kandydatów z raportami i BACKLOG.
