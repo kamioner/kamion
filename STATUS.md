@@ -4654,3 +4654,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Przeczytano reguły, anti-slop, ADR 0266 i 0333, HANDOVER oraz wynik rundy 163. Audyt offline na bazie 2eca0ccb3, z wyłączeniem ścieżki budowy #12.
 - Następny krok: `rg -n 'def |DictReader|json.load' tools/pcperf/boot_memory.py tools/pcperf/startup_trace.py scripts/stream-report.py`.
 
+
+### codex-backlog-r164-s25 · deduplikacja
+- Zindeksowano 1163 raporty i komplet 154 rund 10–163. Wybrano do prób rozdzielczość punktu D83 oraz sprzeczne wpisy tempa audytu GPS. Przejrzano historię obu plików i ADR 0269 oraz 0328.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r164-s25/proba.py`.
+
