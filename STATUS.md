@@ -4724,3 +4724,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r168-s25 · zakres
 - Przeczytano reguły repozytorium i raport rundy 167. Zindeksowano raporty centralne; w tej rundzie wyłącznie badanie offline i propozycje backlogu.
 - Następny krok — `rg -n "B-74[0-9]" docs/owner/BACKLOG-S21.md HANDOVER.md` i porównanie kandydatów z raportami.
+
+### codex-backlog-r168-s25 · kandydaci
+- Indeks obejmuje 1175 raportów i wszystkie 158 rund 10–167. Wytypowano pomiar ukrytego RGB szyby i pomijanie wpisu Android w audycie importu. ADR 0341, 0286 i 0328 określają kontekst odbioru.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r168-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts artifacts/codex-backlog-r168-s25/dowody`.
