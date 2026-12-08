@@ -5006,3 +5006,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby offline potwierdziły utratę pisku 1,00 → 0,00 przy 12 → 13 kolumnach oraz zmianę SNR 25,8 → 85,0 dB po zapisaniu tej samej pętli jako WAV FLOAT. Oba warianty kończą się kodem 0. Zapisano wejścia, raporty i inwentarz deduplikacji.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem obejrzeć plansze.
+
+- Krok 3. Bramki GIS 77/77 i adekwatne regresje audio 34/34. Ponowiono próbę z asercjami. Obejrzano dwie plansze diagnostyczne i archiwum High clear oraz overcast.
+- Następny krok: `Get-Content artifacts/codex-backlog-r181-s25/WYNIKI.md`, skopiować raport i dowody do centralnych artefaktów oraz zweryfikować SHA-256.
