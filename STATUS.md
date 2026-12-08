@@ -3,6 +3,9 @@
 - Krok 1. Przeczytano zasady, raport rundy 189 i ADR 0355. Raporty, HANDOVER i historia potwierdzają otwarte B-790. `zip` kończy walidację faz i nawrotu na ostatnim pełnym cyklu.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_wiper_timing.py')`.
 
+- Krok 2. Próba bazowa: 48 zaliczonych, 6 oczekiwanych porażek. Wszystkie trzy uszkodzenia końcówki przepuszczono zarówno przy nowym, jak i istniejącym katalogu. Log: `artifacts/codex-b790-s25/pytest-przed.log`.
+- Następny krok po wdrożeniu wspólnej walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_wiper_timing.py')`.
+
 ## codex-b764-s25 · korektor GPS
 
 - Krok 1. Przeczytano zasady, raport rundy 179 i ADR 0328. HANDOVER, raporty i historia kodu potwierdzają otwartą pozycję. Korektor publikuje WAV przed bezpośrednim zapisem manifestu. Generator GPS ma blokadę publikacji i przywraca podmienione pliki po błędzie.
