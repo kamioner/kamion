@@ -4715,3 +4715,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b738-s25 · bramki offline
 - `tools/perf`: 263 zaliczone. Audio: 426 zaliczonych, jedno ostrzeżenie Welch dla krótkiej próbki. Cztery bramki budżetowe GIS: 77 zaliczonych. Wszystkie kody 0.
 - Następny krok — `pwsh -NoProfile -File artifacts/codex-b738-s25/proba.ps1` z katalogu worktree.
+
+### codex-b738-s25 · odbiór i przekazanie
+- Sześć prób CLI przed i po. Kontrola zachowuje 2139/2270 i 1/5. Oba cofnięcia dają kod 1, fizyczną linię 781 i oba znaczniki. Mieszana partia nadal raportuje poprawny ślad.
+- Obejrzano planszę CLI i archiwalne High clear/overcast. Zweryfikowano 15 centralnych artefaktów. Kafle do odświeżenia: 0. Świeże Unity i player #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12 — `git show 6732532a2`, następnie próba na kopii CSV playera według `artifacts/codex-b738-s25/WYNIKI.md`.
