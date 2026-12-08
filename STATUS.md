@@ -5114,3 +5114,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Próby CLI E3 po poprawce: jedna i dziewięć kopii dają kod 2 dla klatki 97, linie 96/97. Zmieniona kopia poza oknem daje kod 2 i linie 96/5153. JSON kontroli jest bajtowo identyczny, 5126 klatek i 4/1/0 przekroczeń.
 - Następny krok `magick identify artifacts/codex-b783-s25/dowody/przed.png artifacts/codex-b783-s25/dowody/po.png`, przegląd plansz oraz zapis wyników testów i raportu.
+
+- Krok 4. GIS 77/77, perf 285/285, audio 615/615 (jedno ostrzeżenie testu Welch), atrybucja 240/240 w ponownej próbie. Obejrzano PNG przed/po z archiwalnym High clear i overcast. Raport i dowody skopiowano do centralnego katalogu zadania, SHA-256 zgodny dla 44 plików oraz manifestu.
+- Następny krok lidera po publikacji #12: git log --oneline 89454b458..codex-b783-s25 i odbiór zapisanego przejazdu oraz czterech PNG według WYNIKI.md. Kafle 0.
