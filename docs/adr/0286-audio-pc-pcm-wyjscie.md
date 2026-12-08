@@ -86,6 +86,8 @@ postój na jałowym 52–70 s (przebieg 32 głosów przesunięty o −1,7 s wg j
   Brak pliku ma wpis `missing`, a zerowa moc sygnału daje SNR `null`.
 - B-763. Symulacja przyjmuje wyłącznie źródła mono. WAV z inną liczbą kanałów otrzymuje wpis `invalid` ze ścieżką
   i wykrytą liczbą kanałów. Pozostałe klipy są mierzone w tej samej parze raportów, a narzędzie zwraca kod 1.
+- B-770. Przed odczytem próbek jako int16 symulacja sprawdza kontener WAV lub WAVEX i kodowanie PCM16.
+  Raport częściowy wskazuje plik oraz wykryty format i kodowanie odrzuconych źródeł, w tym WAV PCM24 i FLOAT.
 
 ## Otwarte
 - **Docelowa głośność miksu PC** — decyzja właściciela (docs/08 §2: „−16 LUFS dla mobile, do ustalenia”). Propozycja

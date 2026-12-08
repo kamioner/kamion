@@ -1,4 +1,4 @@
-"""Strict JSON, partial reports and mono input in the ADPCM simulation."""
+"""Strict JSON, partial reports and mono PCM16 WAV input in the ADPCM simulation."""
 
 import json
 import math
@@ -22,7 +22,8 @@ def test_silence_and_tones_in_full_report(tmp_path, monkeypatch, capsys):
     tone = tmp_path / "tone.wav"
     low_rate_tone = tmp_path / "low_rate_tone.wav"
     sf.write(silence, np.zeros(rate), rate, subtype="PCM_16")
-    sf.write(tone, 0.25 * np.sin(2 * np.pi * 6000 * np.arange(rate) / rate), rate, subtype="PCM_16")
+    sf.write(tone, 0.25 * np.sin(2 * np.pi * 6000 * np.arange(rate) / rate), rate,
+             format="WAVEX", subtype="PCM_16")
     low_rate = 8000
     sf.write(low_rate_tone, 0.25 * np.sin(2 * np.pi * 1000 * np.arange(low_rate) / low_rate),
              low_rate, subtype="PCM_16")
@@ -32,7 +33,8 @@ def test_silence_and_tones_in_full_report(tmp_path, monkeypatch, capsys):
         "cisza PCM16 (48 kHz)": silence,
         "ton 6 kHz (48 kHz)": tone,
         "ton 1 kHz (8 kHz)": low_rate_tone,
-        "brak pliku": None,
+        "brak pliku": tmp_path / "missing.wav",
+        "brak dopasowania": None,
     })
     monkeypatch.setattr(sys, "argv", ["pc_adpcm_sim.py", str(out)])
 
@@ -50,10 +52,14 @@ def test_silence_and_tones_in_full_report(tmp_path, monkeypatch, capsys):
         assert isinstance(measurement, (int, float)) and math.isfinite(measurement)
     assert clips["ton 1 kHz (8 kHz)"]["snr_above_4k_db"] is None
     assert clips["brak pliku"] == "missing"
+    assert clips["brak dopasowania"] == "missing"
     assert (out / "adpcm_sim_spectra.png").is_file()
 
 
-@pytest.mark.parametrize("invalid", ["zero-frames", "decoder-error", "stereo-left", "stereo-right", "dual-mono"])
+@pytest.mark.parametrize("invalid", [
+    "zero-frames", "decoder-error", "stereo-left", "stereo-right", "dual-mono",
+    "PCM_24", "FLOAT", "AIFF",
+])
 def test_invalid_wav_replaces_previous_report(tmp_path, monkeypatch, capsys, invalid):
     replaced = tmp_path / "replaced.wav"
     valid = tmp_path / "valid.wav"
@@ -77,6 +83,14 @@ def test_invalid_wav_replaces_previous_report(tmp_path, monkeypatch, capsys, inv
     elif invalid == "decoder-error":
         replaced.write_bytes(b"fixture without a WAV header\n")
         expected_error = None
+    elif invalid in {"PCM_24", "FLOAT"}:
+        source, _ = sf.read(valid, dtype="float64")
+        sf.write(replaced, source, rate, subtype=invalid)
+        np.testing.assert_array_equal(sf.read(replaced, dtype="float64")[0], source)
+        expected_error = f"WAV / {invalid}"
+    elif invalid == "AIFF":
+        sf.write(replaced, tone, rate, format="AIFF", subtype="PCM_16")
+        expected_error = "AIFF / PCM_16"
     else:
         silence = np.zeros_like(tone)
         stereo = {
@@ -96,6 +110,7 @@ def test_invalid_wav_replaces_previous_report(tmp_path, monkeypatch, capsys, inv
     assert failed["status"] == "invalid"
     assert failed["file"] == replaced.name
     assert failed["error"]
+    assert "snr_db" not in failed
     if expected_error is not None:
         assert expected_error in failed["error"]
     assert "podmieniony klip" in captured.err

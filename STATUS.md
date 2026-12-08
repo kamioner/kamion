@@ -5017,3 +5017,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0286, HANDOVER i raporty odbioru. Na bazie `89aba89fe` symulator nadal odczytuje PCM24 i FLOAT jako int16 przed sprawdzeniem formatu. B-763 dotyczy liczby kanałów.
 - Następny krok: `Get-Content tools/audio/tests/test_pc_adpcm_sim.py`, następnie pomiar odniesienia i walidacja nagłówka na otwartym strumieniu.
+
+- Krok 2. Próba odniesienia potwierdziła 25,8 dB (PCM16 i PCM24) oraz 85,0 dB (FLOAT). Dodano sprawdzenie nagłówka na tym samym strumieniu, regresje PCM24, FLOAT i AIFF oraz wpis w ADR 0286.
+- Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie powtórzenie próby i testy GIS oraz perf.

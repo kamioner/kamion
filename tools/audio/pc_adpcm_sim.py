@@ -9,7 +9,7 @@ order of magnitude of the quantisation noise, not the exact Unity output.
 
 In adpcm_sim.json and stdout, snr_db and snr_above_4k_db are numbers in dB or null
 when signal power is zero in the measured band (including an empty band).
-Clips rejected by the decoder, with a channel count other than one, or with zero frames are reported as invalid.
+Only mono PCM16 WAV sources are accepted. Unsupported, empty or undecodable clips are reported as invalid.
 The script writes both report files and exits with status 1 if any clip is invalid.
 """
 from __future__ import annotations
@@ -89,15 +89,17 @@ def main() -> int:
         path = Path(path)
         report_path = str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path)
         try:
-            x, fs = sf.read(path, dtype="int16", always_2d=True)
+            with sf.SoundFile(path) as source:
+                if source.format not in {"WAV", "WAVEX"} or source.subtype != "PCM_16":
+                    reason = f"Wymagany WAV PCM16; wykryto {source.format} / {source.subtype}"
+                elif source.channels != 1:
+                    reason = f"Wymagany WAV mono (1 kanał); wykryto {source.channels} kanałów"
+                else:
+                    fs = source.samplerate
+                    x = source.read(dtype="int16")
+                    reason = "WAV ma 0 ramek" if x.size == 0 else None
         except sf.LibsndfileError as error:
             reason = error.error_string
-        else:
-            frames, channels = x.shape
-            if channels != 1:
-                reason = f"Wymagany WAV mono (1 kanał); wykryto {channels} kanałów"
-            else:
-                reason = "WAV ma 0 ramek" if frames == 0 else None
         if reason is not None:
             has_invalid_clip = True
             print(f"{name} ({path}): {reason}", file=sys.stderr)
@@ -105,7 +107,7 @@ def main() -> int:
             ax.set_title(f"{name}: nieprawidłowy WAV", fontsize=9)
             ax.set_yticks([])
             continue
-        x = x[:, 0].astype(np.int64)[: fs * 4]
+        x = x.astype(np.int64)[: fs * 4]
         y = ima_roundtrip(x)
         e = (y - x).astype(np.float64) / 32768
         xs = x.astype(np.float64) / 32768
