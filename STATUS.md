@@ -5026,3 +5026,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 544/544, jedno ostrzeżenie Welch z testu `voice_qa`. Potwierdzono rzeczywiste kody procesu 0 → 1 i zgodność zapisanych tabel. Opublikowano i sprawdzono SHA-256 raportu oraz dowodów. Kafle do odświeżenia 0. Świeże kadry i odsłuch Win64 mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 89aba89fe..codex-b769-s25`, następnie integracja oraz kontrola według WYNIKI.md.
+
+## codex-b772-s25 · B-772
+
+- Krok 1. Sprawdzono HANDOVER, raporty i historię. B-772 jest otwarte. W `da6c0867e` zwykły odczyt JSON zachowuje ostatnią wartość powtórzonego pola. Runda 182 dokumentuje zmianę `contended` z 1 na 0 i liczbę prób High z 3 na 4.
+- Następny krok: `git diff -- tools/pcperf/sweep/analyze.py tools/pcperf/tests/test_sweep_contention.py tools/pcperf/README.md` po dodaniu walidacji opisu i prób CLI.
