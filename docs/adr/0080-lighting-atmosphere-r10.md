@@ -168,6 +168,10 @@ udział pikseli o lumie < 16 i < 24, 10. i 50. percentyl roślinności stykając
 powstaje, gdy kandydaci zajmują ponad 50% całego wskazanego okna. W partii `frames --require-road`
 brak próbki dla jednej kamery daje kod 2 i diagnostykę z jej ID. Raport obejmuje dostępne próbki z pozostałych kamer.
 
+**B-727.** W trybie `frames --require-road` piksele RGB 0/0/0 po przeskalowaniu nie kwalifikują się do mediany
+asfaltu. Ich powierzchnia nadal wlicza się do całego okna, więc dokładnie 50% kandydatów daje kod 2.
+Przy braku próbki diagnostyka podaje udział wykluczonej czerni, jeśli występuje w oknie.
+
 ### Pomiar: render a zdjęcia overcast
 | zestaw | niebo RGB (B−R) | asfalt RGB | niebo − asfalt p25/p50/p75 | < 16 śr. | roślinność p10 / p50 |
 |---|---|---|---|---|---|

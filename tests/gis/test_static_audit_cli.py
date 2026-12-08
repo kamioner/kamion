@@ -234,6 +234,62 @@ def test_road_sky_keeps_other_frames_with_the_same_box(tmp_path, monkeypatch, ca
     assert "median sky RGB 180/180/180 (mean 180, B-R +0, n=2)" in result.out
 
 
+@pytest.mark.parametrize(
+    "sky_level, qualifying_width",
+    [(0, 0), (180, 0), (180, 50), (180, 51)],
+    ids=["black-frame", "black-box", "exactly-half", "majority"],
+)
+def test_road_sky_strict_excludes_black_from_asphalt_candidates(
+    sky_level, qualifying_width, tmp_path, monkeypatch, capsys,
+):
+    image = Image.new("RGB", (100, 100))
+    image.paste((sky_level,) * 3, (0, 0, 100, 50))
+    if qualifying_width:
+        image.paste((1, 1, 1), (0, 50, qualifying_width, 100))
+    image.save(tmp_path / "route-a.png")
+    script = SCRIPTS / "road-sky-metrics.py"
+    args = [str(script), "frames", str(tmp_path), "--only", "route-a", "--require-road", "--box", "0,0.5,1,1"]
+    monkeypatch.setattr(sys, "argv", args)
+
+    if qualifying_width <= 50:
+        with pytest.raises(SystemExit) as exc:
+            runpy.run_path(str(script), run_name="__main__")
+        assert exc.value.code == 2
+        result = capsys.readouterr()
+        assert "median road RGB - (n=0)" in result.out
+        assert f"frame 'route-a': road: {qualifying_width}% qualifying pixels (requires > 50%)" in result.err
+        assert f"RGB 0/0/0 excluded ({100 - qualifying_width:.6f}% of road box)" in result.err
+        dark_share = 50.0 if sky_level else 100.0
+        assert f"lt16 {dark_share:.1f}" in result.out
+    else:
+        runpy.run_path(str(script), run_name="__main__")
+        result = capsys.readouterr()
+        assert "median road RGB 1/1/1 (mean 1, B-R +0, n=1)" in result.out
+        assert not result.err
+    if sky_level:
+        assert "median sky RGB 180/180/180" in result.out
+
+
+def test_road_sky_strict_preserves_valid_camera_with_black_box_in_batch(tmp_path, monkeypatch, capsys):
+    _write_road_sky_frame(tmp_path / "route-b.png", (180,) * 3, horizon=60)
+    with Image.open(tmp_path / "route-b.png") as image:
+        image.paste((0, 0, 0), (0, 120, 400, 200))
+        image.save(tmp_path / "route-a.png")
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [
+        str(script), "frames", str(tmp_path), "--only", "route-a,route-b", "--require-road",
+    ])
+
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert "frame 'route-a': road: 0% qualifying pixels" in result.err
+    assert "route-b" not in result.err
+    assert "median road RGB 80/80/80 (mean 80, B-R +0, n=1)" in result.out
+    assert "median sky RGB 180/180/180 (mean 180, B-R +0, n=2)" in result.out
+
+
 @pytest.mark.parametrize("kind", ["zero", "half", "palette", "one-pixel"])
 def test_road_sky_requires_native_frame_opacity(kind, tmp_path, monkeypatch, capsys):
     bad = tmp_path / "route-a.png"

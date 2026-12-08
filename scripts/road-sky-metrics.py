@@ -16,7 +16,7 @@ usage:
   are still printed. Without --only, each directory must yield at least one measurement.
   With --only, each directory must supply every requested ID.
   With --require-road, every requested frame must be fully opaque before resizing and yield a road sample,
-  or the exit code is 2.
+  or the exit code is 2. Exactly black pixels do not qualify as asphalt, but count toward the road box area.
   In that mode, different requested IDs in one directory with the same native dimensions and decoded RGB
   are all excluded from road metrics and produce exit code 2.
   In frames, multiple inputs for the same ID in a directory are excluded and produce exit code 2.
@@ -43,7 +43,7 @@ def measure(p: Path, *, require_opaque=False):
     return measure_pixels(lm.load(p, require_opaque=require_opaque))
 
 
-def measure_pixels(a):
+def measure_pixels(a, *, exclude_black=False):
     h, w, _ = a.shape
     y = lm.luma(a) * 2.55
     mx, mn = a.max(-1), a.min(-1)
@@ -70,10 +70,15 @@ def measure_pixels(a):
     bs = sat[roi]
     by = y[roi]
     k = ~m[roi] & (bs < 0.14) & (by < 200)
+    if exclude_black:
+        black = mx[roi] == 0
+        k &= ~black
     road_share = k.mean()
     out["road_px"] = float(road_share * 100)
     if road_share > MIN_ROAD_SHARE:
         out["road"] = np.median(box[k], 0) * 255
+    elif exclude_black:
+        out["road_black_share"] = float(black.mean())
     return out
 
 
@@ -184,7 +189,7 @@ if __name__ == "__main__":
                 if require_road:
                     rgb = lm.load_rgb(p, require_opaque=True)
                     fingerprint = (rgb.size, hashlib.sha256(rgb.tobytes()).digest())
-                    s = measure_pixels(lm.scaled_pixels(rgb))
+                    s = measure_pixels(lm.scaled_pixels(rgb), exclude_black=True)
                     by_pixels.setdefault(fingerprint, []).append(p)
                 else:
                     s = measure(p)
@@ -217,6 +222,8 @@ if __name__ == "__main__":
                 reason = s.get("road_status")
                 if reason is None:
                     reason = f"{s['road_px']:.6g}% qualifying pixels (requires > {MIN_ROAD_SHARE:.0%})"
+                    if s.get("road_black_share"):
+                        reason += f"; RGB 0/0/0 excluded ({s['road_black_share']:.6%} of road box)"
                 print(f"{d}: frame {p.stem!r}: road: {reason}", file=sys.stderr)
                 incomplete = True
             elif "road_status" in s:

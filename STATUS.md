@@ -4597,3 +4597,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b727-s25 · rozpoznanie
 - B-727 otwarte na bazie a5e1a58c8. Osiem prób High clear i overcast potwierdziło kod 0 i n=1 dla czarnego pola i czarnego kadru oraz kod 2 dla białego kadru.
 - Następny krok: `rg -n 'def measure_pixels|road_share|require_road' scripts/road-sky-metrics.py`.
+
+### codex-b727-s25 · poprawka
+- Maska trybu ścisłego wyklucza RGB 0/0/0 z licznika i zachowuje pełne pole w mianowniku. Brak próbki przy czerni podaje procent pola zajętego przez RGB 0/0/0.
+- Regresje CLI: 56 zaliczonych, w tym 5 nowych przypadków czerni, granicy 50/51% i poprawnej kamery w mieszanej partii.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
