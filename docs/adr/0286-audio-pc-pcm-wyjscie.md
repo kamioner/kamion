@@ -39,6 +39,8 @@ częstotliwość = domyślna urządzenia.
    `-audio_stats 1` loguje co 1 s liczbę źródeł grających / wirtualnych / słyszalnych-wirtualnych; na końcu pamięć
    klipów (`Profiler.GetRuntimeMemorySizeLong`). Analiza: `tools/audio/pc_capture.py` (BS.1770-4: LUFS zintegrowane,
    short-term, LRA, true peak 4×, próbki ≥ 0 dBFS, spektrogram).
+   B-779. Analizator sprawdza przed dekodowaniem, czy blok danych float32 mieści się w pliku i kontenerze RIFF
+   oraz zawiera całe ramki. Błąd kończy pomiar kodem 2 przed zapisem raportów.
    B-760. Skan kliknięć mierzy RMS po filtracji 12 kHz w każdym kanale względem jego lokalnej mediany
    (+20 dB) i progu bezwzględnego (−70 dBFS). Trafienia kanałów łączy na wspólnej osi ramek
    128 próbek i podaje czas pierwszego trafienia w oknie 20 ms, względem początku odcinka.

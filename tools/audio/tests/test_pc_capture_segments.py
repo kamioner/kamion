@@ -1,6 +1,7 @@
 """Validate capture inputs and the resulting named windows in the CLI report."""
 
 import json
+import struct
 import sys
 
 import numpy as np
@@ -109,6 +110,58 @@ def test_click_times_merge_across_channels_and_remain_segment_relative(tmp_path,
     assert report["whole"]["click_events_s"] == [1.0, 2.0]
     assert report["segments"]["early"]["click_events_s"] == [0.8]
     assert report["segments"]["late"]["click_events_s"] == [0.4]
+
+
+def player_wave(payload, *, data_size=None, riff_size=None, metadata=b""):
+    """Build the stereo float32 layout used by PcAudioRuntime."""
+    data_size = len(payload) if data_size is None else data_size
+    riff_size = 36 + len(metadata) + data_size if riff_size is None else riff_size
+    fmt = struct.pack("<4sIHHIIHH", b"fmt ", 16, 3, 2, 48000, 48000 * 8, 8, 32)
+    return (
+        struct.pack("<4sI4s", b"RIFF", riff_size, b"WAVE") + fmt + metadata
+        + struct.pack("<4sI", b"data", data_size) + payload
+    )
+
+
+@pytest.mark.parametrize(("payload_size", "data_size", "riff_size", "available", "reason"), [
+    (768000, 1536000, None, 768000, "exceeds RIFF or file bounds"),
+    (1535999, 1536000, None, 1535999, "exceeds RIFF or file bounds"),
+    (1536000, 1536000, 36 + 768000, 768000, "exceeds RIFF or file bounds"),
+    (767999, 767999, None, 767999, "whole 8-byte frames"),
+])
+def test_invalid_float32_data_is_rejected_before_decode(
+    payload_size, data_size, riff_size, available, reason, tmp_path, monkeypatch, capsys,
+):
+    wav = tmp_path / "capture.wav"
+    wav.write_bytes(player_wave(bytes(payload_size), data_size=data_size, riff_size=riff_size))
+    out = tmp_path / "report"
+    monkeypatch.setattr(sys, "argv", ["pc_capture.py", str(wav), str(out)])
+    monkeypatch.setattr(sf, "read", lambda *_, **__: pytest.fail("decoded an invalid WAV"))
+
+    with pytest.raises(SystemExit) as exc:
+        pc_capture.main()
+
+    assert exc.value.code == 2
+    error = capsys.readouterr().err
+    assert str(wav) in error
+    assert f"declares {data_size} bytes, {available} bytes available" in error
+    assert reason in error
+    assert not out.exists()
+
+
+def test_player_capture_with_padded_metadata_keeps_measurements(tmp_path, monkeypatch):
+    rate = 48000
+    tone = (0.1 * np.sin(2 * np.pi * 997 * np.arange(2 * rate) / rate)).astype("<f4")
+    samples = np.repeat(tone[:, None], 2, axis=1)
+    wav = tmp_path / "capture.wav"
+    wav.write_bytes(player_wave(samples.tobytes(), metadata=b"JUNK\x01\x00\x00\x00x\x00"))
+    out = tmp_path / "report"
+    monkeypatch.setattr(sys, "argv", ["pc_capture.py", str(wav), str(out)])
+
+    assert pc_capture.main() == 0
+
+    report = json.loads((out / "capture_report.json").read_text(encoding="utf-8"))
+    assert report["whole"] == pc_capture.measure(samples.astype(np.float64), rate)
 
 
 @pytest.mark.parametrize(("sample", "channel"), [(np.nan, 0), (np.inf, 1), (-np.inf, 1)])

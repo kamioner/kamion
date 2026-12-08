@@ -5065,3 +5065,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i historię kodu. Cztery próby z rundy 184 odtworzone przed zmianą: oba uszkodzone WAV-y kończą się kodem 0 i zapisują parę raportów.
 - Następny krok po wdrożeniu walidacji RIFF i regresji: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_capture_segments.py')`.
+
+- Krok 2. Analizator sprawdza blok float32 przed dekodowaniem. 46 testów przechwytu zaliczonych, 6 prób CLI po zmianie zgodnych z kryteriami. Wejścia poprawne zachowują SHA-256 JSON i PNG, obie sondy ucięcia zwracają kod 2.
+- Następny krok: zebrać wyniki pełnych zestawów audio, GIS i perf, następnie skopiować raport i dowody poleceniem `Copy-Item -LiteralPath 'artifacts/codex-b779-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
