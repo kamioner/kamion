@@ -5103,3 +5103,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Raport i dowody opublikowano w centralnym katalogu `artifacts/codex-b781-s25`. SHA-256 zgodny dla 106 plików. Świeży visual QA i nagrania Win64 czekają na odbiór lidera. Kafle 0.
 - Następny krok lidera po publikacji #12: `git log --oneline f35393953..codex-b781-s25`, następnie integracja i kontrola z WYNIKI.md.
+
+## codex-b783-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty i parser D69. B-783 jest otwarty. Na wejściach E3 kontrola i warianty z 1 i 9 kopiami dały kody 0 oraz 5126/5127/5135 klatek i 4/5/13 czystych przekroczeń.
+- Następny krok `rg -n 'FRAME_FIELDS|read_frames|report_error' tools/pcperf/pacing_attribution.py` i dodanie walidacji numeru przed filtrem czasu.
+
+- Krok 2. W obu formatach klatek dodano kontrolę numerów przed filtrem czasu i JSON diagnostyczny. Testy obejmują kopie, zmienione dane, powtórzenie poza oknem, fizyczne linie CSV oraz zgodność uproszczonego wejścia. Pełny pcperf 664/664.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Próby CLI E3 po poprawce: jedna i dziewięć kopii dają kod 2 dla klatki 97, linie 96/97. Zmieniona kopia poza oknem daje kod 2 i linie 96/5153. JSON kontroli jest bajtowo identyczny, 5126 klatek i 4/1/0 przekroczeń.
+- Następny krok `magick identify artifacts/codex-b783-s25/dowody/przed.png artifacts/codex-b783-s25/dowody/po.png`, przegląd plansz oraz zapis wyników testów i raportu.
+
+- Krok 4. GIS 77/77, perf 285/285, audio 615/615 (jedno ostrzeżenie testu Welch), atrybucja 240/240 w ponownej próbie. Obejrzano PNG przed/po z archiwalnym High clear i overcast. Raport i dowody skopiowano do centralnego katalogu zadania, SHA-256 zgodny dla 44 plików oraz manifestu.
+- Następny krok lidera po publikacji #12: git log --oneline 89454b458..codex-b783-s25 i odbiór zapisanego przejazdu oraz czterech PNG według WYNIKI.md. Kafle 0.
