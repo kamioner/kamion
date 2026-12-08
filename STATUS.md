@@ -4741,3 +4741,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - CLI odrzuca każdy z czterech wariantów ucięcia w obu stanach katalogu. Kontrola zachowuje 52 wiersze, cztery wcześniejsze sumy SHA-256, pitch 1,50 i stuk 2,75 ms.
 - Obejrzano wykresy i archiwalne kadry DrivingLab High clear/overcast. WYNIKI.md, skrypt, logi i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0. Świeże Unity i player #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12 — `git diff dcd302d99..codex-b740-s25`, potem odsłuch w DrivingLab i porównanie High clear/overcast według WYNIKI.md.
+
+### codex-b742-s25 · rozpoznanie
+- B-742 potwierdzony w gałęzi `79109c88e`, HANDOVER i raportach. Odbiór szyby przekazuje zdekodowane RGB bez sprawdzenia alfy. ADR 0341 i raport rundy 168 wyznaczają macierz High clear/overcast.
+- Następny krok — dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_windscreen_measure.py`.
+
+### codex-b742-s25 · regresje
+- Przed zmianą 6 oczekiwanych odrzuceń zakończyło się pomiarem, 33 kontrole przeszły. Test duplikatów RGB używa pełnej alfy, żeby dalej mierzył odrębną bramkę.
+- Następny krok — podłączyć `scripts/png_opacity.py` i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_windscreen_measure.py`.
+
+### codex-b742-s25 · walidacja PNG
+- Odbiór sprawdza każdą stronę A/B przed konwersją RGB i zapisem wyników. Używa wspólnego odczytu natywnych próbek. ADR 0341 opisuje nową bramkę. Testy szyby: 39 zaliczonych.
+- Następny krok — uruchomić bramki GIS przez `wgpy.cmd`, `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` i `wgpy.cmd -X utf8 -B -m pytest -q` z `tools/perf`.
+
+### codex-b742-s25 · próba archiwalna
+- Obejrzano planszę DrivingLab High clear/overcast. Poprawne RGB i RGBA 255 zachowują 0/4/9 i wszystkie skróty. Dwa kadry z alfą 0 zmieniają 0/4/9 na 2/0/0. Przy istniejących wynikach każdy z dziewięciu skrótów jest zachowany. Doraźna para: 0/1/3.
+- Następny krok — zapisać `artifacts/codex-b742-s25/WYNIKI.md`, skopiować artefakty do katalogu centralnego i uruchomić `git diff --check 79109c88e..HEAD`.
+
+### codex-b742-s25 · przekazanie
+- Bramki zielone: szyba 39, pozostałe walidatory PNG 129, GIS 77, perf 263, audio 434 z jednym ostrzeżeniem Welch. Raport i 92 pozostałe pliki dowodowe zweryfikowane SHA-256 po skopiowaniu do centralnych artefaktów.
+- Następny krok lidera po publikacji #12 — `git diff 79109c88e..codex-b742-s25`, potem kontrola DrivingLab High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
