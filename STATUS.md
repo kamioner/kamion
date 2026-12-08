@@ -5040,3 +5040,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77, perf 263/263, audio 547/547 (jedno ostrzeżenie Welch w teście krótkiej próbki). Wszystkie trzy zestawy zwróciły kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b771-s25/pomiar.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r182-s25/dowody/bramki'`.
+
+- Krok 5. Sonda porównała sześć wejść na obu wersjach CLI. Wszystkie cztery wejścia niejednoznaczne po zmianie dają FAIL i powtarzalność INCOMPLETE. Kontrole pojedyncze i pozostałe próby mieszane zachowały wyniki. Obejrzano PNG przed/po i zweryfikowano kopię WYNIKI.md oraz dowodów w centralnych artifacts. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b771-s25`. Planową kontrolę 0–80–0 i Visual QA DrivingLab High clear/overcast opisano w `artifacts/codex-b771-s25/WYNIKI.md`.
