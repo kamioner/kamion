@@ -5026,3 +5026,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 544/544, jedno ostrzeżenie Welch z testu `voice_qa`. Potwierdzono rzeczywiste kody procesu 0 → 1 i zgodność zapisanych tabel. Opublikowano i sprawdzono SHA-256 raportu oraz dowodów. Kafle do odświeżenia 0. Świeże kadry i odsłuch Win64 mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 89aba89fe..codex-b769-s25`, następnie integracja oraz kontrola według WYNIKI.md.
+
+## codex-b773-s25 · B-773
+
+- Krok 1. Przeczytano reguły, ADR 0177, HANDOVER i raport rundy 182. B-773 nadal występuje na bazie `da6c0867e`. Zebrano pomiar bazowy CLI na archiwalnym Low B i przebiegu w starszym układzie katalogów.
+- Następny krok: `Get-Content tools/perf/p99_gpu.py`, następnie obsługa błędu wejścia w pętli partii i regresje dla obu rodzajów argumentu.
