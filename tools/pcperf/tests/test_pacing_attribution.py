@@ -541,8 +541,13 @@ def test_missing_other_cpu_is_explicit_in_pacing_report(tmp_path, capsys):
     assert "unsampled reasons: cpu_other_unavailable=4, no_covering_sample=1" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("name,shift", [("frametimes.csv", 0), ("frames.csv", 10)])
 @pytest.mark.parametrize("fg,cpu,pstate,strict,counts,contention,unavailable", [
     ("1", "0", "P0", True, (13, 0, 0), {}, {}),
+    ("1", "10", "P0", True, (0, 13, 0), {"other_cpu>=10%": 13}, {}),
+    ("1", "-1", "P0", True, (0, 0, 13), {}, {"cpu_other_unavailable": 13}),
+    ("1", "-1", "P8", True, (0, 13, 0), {"gpu_P8": 13}, {}),
+    ("0", "-1", "P0", True, (0, 13, 0), {"not_foreground": 13}, {}),
     ("0", "0", "P0", True, (0, 13, 0), {"not_foreground": 13}, {}),
     ("", "0", "P0", True, (0, 0, 13), {}, {"game_fg_unavailable": 13}),
     (None, "0", "P0", True, (0, 0, 13), {}, {"game_fg_unavailable": 13}),
@@ -564,8 +569,16 @@ def test_missing_other_cpu_is_explicit_in_pacing_report(tmp_path, capsys):
     ("0", "0", "N/A", False, (13, 0, 0), {}, {}),
     ("0", "0", "N/A", True, (0, 13, 0), {"not_foreground": 13}, {}),
 ])
-def test_cli_attributes_sysload_signals(tmp_path, capsys, fg, cpu, pstate, strict, counts, contention, unavailable):
-    _write(tmp_path, [(10 + i / 20, 50) for i in range(1, 14)] + [(10.72, 40)], [])
+def test_cli_attributes_sysload_signals(tmp_path, capsys, name, shift, fg, cpu, pstate, strict,
+                                       counts, contention, unavailable):
+    frames = [(10 + i / 20, 50) for i in range(1, 14)] + [(10.72, 40)]
+    (tmp_path / name).write_text(
+        "t_s,frame_ms\n" + "".join(f"{t - shift:.2f},{ms}\n" for t, ms in frames), encoding="utf-8",
+    )
+    if name == "frames.csv":
+        (tmp_path / "run.json").write_text(
+            json.dumps({"recording": {"windowStartRealtime_s": shift}}), encoding="utf-8",
+        )
     header = "t_game_s,cpu_other_pct,gpu_pstate"
     row = f"11,{cpu},{pstate}"
     if fg is not None:

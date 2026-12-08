@@ -5,7 +5,8 @@ sysload.csv written next to it by scripts/sysload-sampler.ps1 (CPU of the game /
 GPU P-state). A frame is "contended" when the sysload sample covering it shows other processes at or above --other-cpu
 (% of the whole machine), a GPU P-state of P3 or higher, or a recorded game_fg of 0 when --require-foreground is enabled.
 Unavailable or malformed P-state readings supply no contention signal.
-Without any contention signal, clean requires a valid other-CPU reading and, with --require-foreground, game_fg of 1.
+Without any contention signal, clean requires a finite, non-negative other-CPU reading and,
+with --require-foreground, game_fg of 1.
 The sysload second counters count sample intervals that cover any time in the selected window.
 Gate 3 (D69: <= 12 frames > 40 ms per trip) should be judged on the clean part;
 the contended part says the measurement was disturbed, not that the game hitched.
@@ -185,9 +186,12 @@ def read_sysload(path: Path, offset_s: float) -> list[Sample]:
             t = _f(timestamp)
             if t is None or not math.isfinite(player_time := t - offset_s):
                 raise SysloadTimestampError(path, reader.line_num, timestamp)
+            cpu_other = _f(row.get("cpu_other_pct"))
+            if cpu_other is not None and cpu_other < 0:
+                cpu_other = None
             sample = Sample(
                 t=player_time,
-                cpu_other=_f(row.get("cpu_other_pct")),
+                cpu_other=cpu_other,
                 cpu_game=_f(row.get("cpu_game_pct")),
                 game_fg=foreground_values.get(row.get("game_fg") or ""),
                 fg_name=row.get("fg_name") or "",

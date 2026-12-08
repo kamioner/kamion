@@ -71,10 +71,12 @@ Wnioski:
 4. `tools/pcperf/pacing_attribution.py` dzieli klatki > progu na **czyste / zakłócone / bez próbki** (`pacing.json`).
    Zakłócona sekunda: inne procesy ≥ 10 % CPU maszyny albo GPU w stanie P3+ (WORKING_VALUE); reguła „gra nie na
    pierwszym planie” tylko na żądanie (`--require-foreground`) — sam brak fokusu w trybie bez ramki nie szkodził (E1/E2).
-   Doprecyzowanie B-252. Klatka czysta wymaga skończonego odczytu `cpu_other_pct`, w tym poprawnego 0%.
+   Doprecyzowanie B-252 i B-725. Klatka czysta wymaga skończonego, nieujemnego odczytu `cpu_other_pct`.
+   0% jest poprawnym odczytem. Ujemna wartość oznacza niedostępny odczyt.
    Przy braku takiego odczytu wystarczający sygnał GPU lub opcjonalnej reguły fokusu nadal oznacza zakłócenie.
    Brak odczytu bez sygnału zakłócenia oraz brak pasującego wiersza wchodzą do `slow_unsampled`.
    Raport rozlicza oba powody w `unsampled_reasons` jako `cpu_other_unavailable` i `no_covering_sample`.
+   Przedział pasującej próbki liczy się do `seconds_sampled` także przy niedostępnym odczycie CPU.
 5. **Protokół bramki 3 (propozycja dla lidera/właściciela):** przejazd bez ramki, z sondą; ważny, gdy ≤ 2 % sekund
    zakłóconych (WORKING_VALUE); liczenie klatek > 40 ms do zdarzenia „Cel” (bez postoju). Na czas przejazdu bramkowego
    lider nie startuje agentów ani worktree.
