@@ -11,7 +11,8 @@ from pathlib import Path
 DEFAULT_ROOT = Path(r"C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-s23\d3d-ab")
 REQUIRED_APIS = ("Direct3D11", "Direct3D12")
 KNOWN_VERDICTS = ("PASS", "FAIL", "INCOMPLETE", "NO_BUDGET", "INVALID")
-DISPLAY_FIELDS = ("width", "height", "qualityName", "vSyncCount")
+DISPLAY_FIELDS = ("width", "height", "qualityName", "vSyncCount", "fullScreenMode")
+KNOWN_FULLSCREEN_MODES = ("ExclusiveFullScreen", "FullScreenWindow", "MaximizedWindow", "Windowed")
 HASH_FIELDS = (
     # ADR 0276: pierwsze 12 znaków SHA-256 manifestu Kamion_Data.
     ("contentHash", "danych", r"[0-9a-f]{12}", "12 małych znaków szesnastkowych"),
@@ -36,6 +37,7 @@ def read_plan_report(payload):
         ("verdict",),
         ("system", "graphicsApi"),
         ("display", "targetFrameRate"),
+        ("display", "fullScreenMode"),
     ):
         parent = report
         for index, field in enumerate(path, start=1):
@@ -221,12 +223,13 @@ def read_display_settings(report):
     display = report.get("display")
     if not isinstance(display, dict):
         return (None,) * len(DISPLAY_FIELDS)
-    width, height, quality, vsync = (display.get(field) for field in DISPLAY_FIELDS)
+    width, height, quality, vsync, fullscreen = (display.get(field) for field in DISPLAY_FIELDS)
     return (
         width if type(width) is int and width > 0 else None,
         height if type(height) is int and height > 0 else None,
         (quality.strip() or None) if isinstance(quality, str) else None,
         vsync if type(vsync) is int and vsync >= 0 else None,
+        fullscreen if fullscreen in KNOWN_FULLSCREEN_MODES else None,
     )
 
 
@@ -238,15 +241,15 @@ def report_display_agreement(mode_displays):
             known = [(run, api, settings[index]) for run, api, settings in runs
                      if settings[index] is not None]
             unknown = [run for run, _, settings in runs if settings[index] is None]
-            if len({api for _, api, _ in known}) == 2:
-                values = {value for _, _, value in known}
-                if len(values) > 1:
-                    statuses.add("NIEZGODNE")
-                    print(f"{prefix}: NIEZGODNE.")
-                    for run, api, value in known:
-                        print(f"- {run} ({api}): display.{field} = {json.dumps(value, ensure_ascii=False)}")
-                elif not unknown:
-                    print(f"{prefix}: ZGODNE. {json.dumps(next(iter(values)), ensure_ascii=False)}.")
+            both_apis = len({api for _, api, _ in known}) == len(REQUIRED_APIS)
+            values = {value for _, _, value in known}
+            if len(values) > 1 and (both_apis or field == "fullScreenMode"):
+                statuses.add("NIEZGODNE")
+                print(f"{prefix}: NIEZGODNE.")
+                for run, api, value in known:
+                    print(f"- {run} ({api}): display.{field} = {json.dumps(value, ensure_ascii=False)}")
+            elif both_apis and not unknown:
+                print(f"{prefix}: ZGODNE. {json.dumps(next(iter(values)), ensure_ascii=False)}.")
             if unknown:
                 statuses.add("UNVERIFIED")
                 print(f"{prefix}: UNVERIFIED. Brak poprawnej wartości: {', '.join(unknown)}.")
@@ -269,7 +272,7 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
         epilog="Kod 0: pokrycie obu API, komplet znanych trybów FPS oraz zgodne znane etykiety i skróty danych oraz EXE. "
-               "Plan sprawdza także zgodność rozdzielczości, tieru, VSync i wymaganej deklaracji "
+               "Plan sprawdza także zgodność rozdzielczości, tieru, VSync, trybu okna i wymaganej deklaracji "
                "-scene dla zadeklarowanych celów FPS oraz CPU i GPU całego zestawu. "
                "Brak danych opcjonalnych: UNVERIFIED. "
                "Kod 2: brak wymaganego pomiaru, różne ustawienia obrazu, sceny, etykiety, skróty lub sprzęt "
