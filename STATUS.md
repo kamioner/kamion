@@ -5218,3 +5218,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Obejrzano PNG przed/po i archiwalną planszę High. WYNIKI.md i dowody są w obu katalogach artefaktów. Unity i regeneracja kafli: 0.
 - Następny krok lidera po publikacji #12. `git show 0cd3266f7`, potem próba Win64 według WYNIKI.md i ADR 0266.
+
+## codex-b798-s25
+
+- Krok 1. Przeczytano zasady, ADR 0004 i rundę 193. Historia kodu, HANDOVER i raporty potwierdzają otwarte B-798. Sonda bazowa przepuszcza 4 wadliwe cytowania z kodem 0. Niedomknięte pole ukrywa 2 próbki i obniża maksimum z 0,800 do 0,050 m/s.
+- Następny krok po wdrożeniu parsera i regresji. `pwsh -NoProfile -File artifacts/codex-b798-s25/proba.ps1 po`
