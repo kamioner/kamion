@@ -4596,3 +4596,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b725-s25 · bramki offline
 - Zaliczone 77 GIS w czterech bramkach, 259 perf oraz 418 audio (1 ostrzeżenie Welch). Wszystkie trzy zestawy zwróciły kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b725-s25/proba.py` i obejrzenie PNG atrybucji przed/po.
+
+### codex-b725-s25 · przekazanie
+- 28 prób CLI przed/po zgodnych z oczekiwaniami. Obejrzano PNG. Pełny PCPerf 560 zaliczeń. Raport i dowody skopiowano do centralnego artifacts/codex-b725-s25 i sprawdzono SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 9dc50d124..codex-b725-s25` i odbiór na kopii śladu playera #12 według WYNIKI.md.
