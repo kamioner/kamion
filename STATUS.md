@@ -1,3 +1,8 @@
+## codex-b755-s25 · odbiór offline
+
+- Krok 4. Audio 466/466, GIS 77/77, perf 263/263. Slot heavy zwolniony. Obejrzano PNG przed/po i archiwum High w obu pogodach. WYNIKI.md i dowody skopiowane do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b755-s25`. Po sprawdzeniu PHONE_RUN i zajęciu slotu wykonać `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.IdleAudioCaptureTests.FoldDrive_Capture_Synth`.
+
 ## codex-b755-s25 · poprawka
 
 - Krok 3. Wspólny pomiar am() daje [0.0, null] dla cyfrowej ciszy. Cztery testy celowane przeszły. Porównanie trzech prób potwierdziło identyczne WAV, widma i RMS.
