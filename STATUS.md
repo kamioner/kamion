@@ -5212,3 +5212,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Ta sama reguła dla surowego pola amt_state przed zapisem i przy odczycie. Porównanie dziesiętne wykrywa nawet ułamek ukryty przez float. Regresje sprawdzają błąd z ostatniego śladu przed pierwszą podmianą i przed wyborem okna.
 - Następny krok: `Get-Content artifacts/codex-b796-s25/dowody/pytest-audio.log, artifacts/codex-b796-s25/dowody/pytest-gis.log, artifacts/codex-b796-s25/dowody/pytest-perf.log, artifacts/codex-b796-s25/dowody/runner-dotnet.log -Tail 10`.
+
+- Krok 3. Sonda przed/po potwierdza kody 0 → 1, zachowanie SHA 4/4 i publikację 0 CSV w pustym banku. Rzeczywisty runner .NET wyprodukował 4/4 identyczne CSV przed/po. Przejrzano wykresy i archiwalną planszę High. GIS 77/77, perf 288/288, audio celowane 89/89.
+- Następny krok: `Get-Content artifacts/codex-b796-s25/dowody/pytest-audio.log -Tail 12`, potem opublikować raport i porównać SHA-256 kopii dowodów.
