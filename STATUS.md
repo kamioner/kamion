@@ -4782,3 +4782,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b744-s25 · próby przed poprawką
 - Blender 4.2.16 LTS: oryginał 22 933 / 14 490, brak kół 0 / 0, zerowy Trim 22 933 / 0. Wszystkie trzy dały kod 0. Kontrole nakładania i czerwieni dały kod 1.
 - Następny krok — dodać bramkę pokrycia i uruchomić `blender -b --factory-startup --python-exit-code 2 --python artifacts/codex-b744-s25/proba.py -- po`.
+
+### codex-b744-s25 · bramka pokrycia
+- Audyt podaje ścieżkę FBX i każdy pusty slot. Blender: brak kół i zerowy Trim kod 1, oryginał kod 0 i 22 933 / 14 490. Kontrole czerwieni i nakładania zachowały kod 1.
+- Następny krok — uruchomić `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio przez `test-audio.ps1` i perf z `tools/perf`.

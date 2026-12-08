@@ -6,7 +6,8 @@
 Rasterises the 'Atlas' UV of every face per baked material at the texture resolution and reports, for the wheel
 objects (WHEEL_*), the texels shared with any non-wheel object, plus the 3D centres of the non-wheel faces that land
 on wheel texels (to find the culprit piece), and - with --tex - the wheel texels whose albedo is red (R - G > 0.2,
-docs/06 §5: no red / text from other islands on a rim). Exit code 1 if overlap or red texels > 0.
+docs/06 §5: no red / text from other islands on a rim). Exit code 1 if no wheel meshes are found, either required
+slot has zero wheel texels, or there are overlapping or red wheel texels.
 """
 import json
 import math
@@ -65,6 +66,7 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.fbx(filepath=fbx)
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+    wheel_names = {o.name for o in meshes if o.name.startswith("WHEEL_")}
     out = {"fbx": os.path.relpath(fbx, REPO), "res": res, "slots": {}}
     fail = 0
     img = None
@@ -83,12 +85,16 @@ def main():
             if mname not in names:
                 continue
             m, tp = raster(o.data, names.index(mname), res)
-            if o.name.startswith("WHEEL_"):
+            if o.name in wheel_names:
                 wheel |= m
             else:
                 others[o.name] = m
                 tri_cache[o.name] = tp
         rep = {"wheel_texels": int(wheel.sum()), "overlap": {}, "culprits": {}}
+        if rep["wheel_texels"] == 0:
+            reason = "zero wheel UV coverage" if wheel_names else "no WHEEL_ mesh objects"
+            print(f"UVAUDIT ERROR {fbx} [{mname}]: {reason}")
+            fail += 1
         for n, m in others.items():
             ov = int((wheel & m).sum())
             if not ov:
