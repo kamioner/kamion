@@ -5377,3 +5377,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, HANDOVER, raport rundy 202 oraz ADR 0049 i 0240. Inwentarz zawiera 1281 raportów i komplet 193 rund 10–202. Kod i poprzednie propozycje wskazują dwa odrębne przypadki do odtworzenia.
 - Następny krok. Uruchomić sondy przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r203-s25/proba.py artifacts/codex-backlog-r203-s25/dowody`.
+
+- Krok 2. CLI przyjęło wszystkie 6 kadrów w próbie farby, w tym 4 bez w pełni kryjących pikseli. Audyt cieni zmierzył 93,9% i zwrócił 0 dla zewnętrznych współrzędnych, które w bloku BIN dają 0% i kod 1. Obejrzano planszę PNG.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_paint_contrast.py tests/rendering/test_thin_shadow_audit.py`.
