@@ -4571,3 +4571,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r159-s25 · rozpoznanie
 - Zweryfikowano czystą gałąź i bazę 6a4480c2d. Przeczytano zasady, raport rundy 158 i ADR 0266. Wyłączono ścieżkę budowy #12, generatory świata i C# gry z zakresu audytu.
 - Następny krok: `rg -n '^(class |def )' scripts/road-sky-metrics.py tools/pcperf/pacing_attribution.py tools/pcperf/startup_trace.py tools/audio/gps/voice_qa.py`.
+
+### codex-backlog-r159-s25 · reprodukcje
+- Zindeksowano 1148 centralnych WYNIKI.md, w tym 149/149 rund 10–158. Sonda potwierdziła dwa odrębne przypadki: kopia trójki ukrywa 1 → 0 przerw oraz odczyt CPU −1% zmienia 0 → 13 czystych przycięć. W obu przypadkach kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_wire_gaps.py tools/pcperf/tests/test_pacing_attribution.py`.
