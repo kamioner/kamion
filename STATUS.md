@@ -5380,3 +5380,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI przed zmianą: pięć niespójnych audytów dało PASS/0; pełne próbki uszkodzonego słupka i dodatni licznik renderera dały FAIL/1.
 - Następny krok: po dodaniu bilansu uruchomić `pwsh -NoProfile -File artifacts/codex-b811-s25/proba.ps1 -Etap po`.
+
+- Krok 3. Dodano niezależny bilans floating/sunk z całej listy oraz diagnostykę podpisanej różnicy w JSON i Markdown. Dodano regresje CLI i kontrolę limitu prezentacji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -m pytest -q tests/gate3/test_ground_coverage.py`.
