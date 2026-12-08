@@ -5128,3 +5128,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. GIS 77/77, analizator Gate 1–2 i audyt licencji 232/232. Obejrzano obie plansze z archiwalnym High clear/overcast i sprawdzono SHA-256 podglądów. WYNIKI.md zawiera dwa wpisy BACKLOG i ODBIOR-12 oraz polecenia odbioru.
 - Następny krok `Copy-Item 'artifacts/codex-backlog-r188-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r188-s25' -Recurse -Force`, następnie porównanie SHA-256.
+
+- Krok 4. Opublikowano WYNIKI.md i dowody w centralnych artefaktach zadania. Sumy SHA-256 są zgodne dla 51 plików, w tym manifestu. Świeży visual QA pozostaje UNVERIFIED. Kafle 0.
+- Następny krok lidera po publikacji #12 `git log --oneline af5ae4ff7..codex-backlog-r188-s25`. Zlecić osobno B-787 i B-788 według kryteriów w WYNIKI.md.
