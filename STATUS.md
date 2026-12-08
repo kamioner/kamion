@@ -5300,3 +5300,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio przez skrypt rundy 16: 640/640, jedno ostrzeżenie Welch. WYNIKI.md i dowody skopiowano do katalogu centralnego. SHA-256 zgodny dla 75 plików. Świeże kadry High i wynik #12 pozostają UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12. `git log --oneline 1fd295a7e^..codex-b801-s25`; wykonać kontrolę z WYNIKI.md na istniejącej scenie WorldC.
+
+## codex-b802-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 197 i ADR 0232. HANDOVER, raporty i kod wskazują otwarte B-802. Git wykazuje 16 nagrań, a lista rozszerzeń audytu pomija FLAC.
+- Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/licenses/tests`.
+
+- Krok 2. Dopisano FLAC do kategorii audio i opisu audytu. Dodano regresję dla obu wielkości rozszerzenia, wpisu z samą nazwą, wykluczenia katalogu generowanego i statusu bez wpisu.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/licenses/tests`.
+
+- Krok 3. Zaliczone testy licencji 98/98, GIS 77/77, tools/perf 288/288, audio 640/640 przez skrypt rundy 16. Audio zgłosiło jedno ostrzeżenie Welch.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b802-s25/proba.py HEAD~2`.
+
+- Krok 4. Porównano audyt z 7ca8dfda5 na tym samym inwentarzu. FLAC 0/16 → 16/16, audio 237 → 253, zasoby 4581 → 4597. Przy pełnym rejestrze 16 potwierdzonych, przy kopii bez wzorców 16 unverified. Obejrzano planszę i archiwum High w obu pogodach.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b802-s25/WYNIKI.md'` i przejrzeć commit efbe9dfcf. Raport i dowody skopiowano oraz porównano SHA-256. Kafle do odświeżenia 0.

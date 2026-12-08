@@ -105,6 +105,28 @@ def test_pattern_matching_braces_dir_suffix():
     assert not A.pattern_matches("docs/reports/map/*.png", "docs/reports/visual/world-c/x.png")
 
 
+@pytest.mark.parametrize("extension", [".flac", ".FLAC"])
+def test_audit_flac_with_basename_entry(tmp_path, monkeypatch, extension):
+    name = f"engine{extension}"
+    asset = f"artifacts/listening/{name}"
+    generated = f"game/Assets/_Generated/Audio/{name}"
+    licenses = tmp_path / "LICENSES.md"
+    monkeypatch.setattr(A, "LICENSES", licenses)
+    monkeypatch.setattr(A, "tracked_files", lambda: [asset, generated])
+
+    licenses.write_text(f"# Licencje\n\n| `{name}` | własna synteza |\n", encoding="utf-8")
+    report = A.audit()
+    assert report["total"] == 1
+    assert report["by_category"] == {"audio": 1}
+    assert report["covered"] == [asset]
+    assert report["assets"][0]["covered_by"] == [name]
+
+    licenses.write_text("# Licencje\n", encoding="utf-8")
+    report = A.audit()
+    assert report["total"] == 1
+    assert report["unverified"] == [asset]
+
+
 @pytest.mark.parametrize(("pattern", "path"), [
     ("game/Assets/T_Sky.png", "game/Assets/T_Sky.png"),
     ("game/Assets/T_*.png", "game/Assets/T_Sky.png"),
