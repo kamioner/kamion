@@ -5201,3 +5201,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. GIS 77/77, startup 35/35, audio 73/73. Rozdzielono testy po błędzie zbierania w łącznym przebiegu. Obejrzano planszę prób i cztery archiwalne kadry Unity High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-backlog-r192-s25/WYNIKI.md`, następnie publikacja dowodów i sprawdzenie SHA-256 kopii.
+
+- Krok 4. Opublikowano WYNIKI.md z B-795 i B-796, propozycjami do ODBIOR-12, logami i obrazami. Zweryfikowano SHA-256 kopii centralnej. Unity i generatory świata: 0. Kafle: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r192-s25/WYNIKI.md'`, następnie zlecić B-795 i B-796 na osobnych gałęziach.
