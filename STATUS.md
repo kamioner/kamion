@@ -5051,3 +5051,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby bazowe: kanoniczny ślad daje 2270 klatek, p99 33,57 ms i 5 skoków >40 ms, a zamiana kolumn daje 2270 klatek, p99 43,05 ms i 33 skoki. Nowe regresje: 16 oczekiwanych porażek, dotychczasowe 44 testy zaliczone.
 - Następny krok po wdrożeniu (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/test_p99_spikes.py`.
+
+- Krok 3. Skaner odczytuje pola po nazwach i odrzuca błędny nagłówek danego przebiegu, zachowując wyniki pozostałych. Testy celowane 60/60. Kontrakt opisano w ADR 0177.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie pełne zestawy perf i audio.
