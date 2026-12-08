@@ -4814,3 +4814,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b747-s25 · dowody wizualne offline
 - Obejrzano PNG z porównaniem werdyktów B-747 oraz archiwalne ujęcia `lamp-trailer` DrivingLab High clear i overcast z B-063. W obu wariantach widać tylne lampy, trójkątne odblaski i tablice. Świeży odbiór Unity pozostaje do wykonania po publikacji #12.
 - Następny krok — zapisać `artifacts/codex-b747-s25/WYNIKI.md` po odczytaniu logów bramek i porównać kopie dowodów przez `Get-FileHash`.
+
+### codex-b747-s25 · bramki offline
+- GIS 77, audio 437 (jedno ostrzeżenie Welch), perf 263, audyt wyposażenia 38. Wszystkie polecenia zakończone kodem 0. Testy CLI potwierdzają pełną ścieżkę wejścia i zachowanie istniejących raportów.
+- Następny krok — skopiować `artifacts/codex-b747-s25` do centralnych artefaktów i porównać kopie przez `Get-FileHash`.

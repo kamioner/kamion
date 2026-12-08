@@ -369,11 +369,11 @@ def load_vehicle_input(parser, vehicle, path):
         with open(path, encoding="utf-8") as source:
             data = json.load(source)
     except (OSError, ValueError) as err:
-        parser.error(f"--{vehicle} {path!r}: {err}")
+        parser.error(f"--{vehicle} '{path}': {err}")
 
     section = data.get(vehicle) if isinstance(data, dict) else None
     if not isinstance(section, dict) or not section:
-        parser.error(f"--{vehicle} {path!r}: expected a non-empty JSON object in section {vehicle!r}")
+        parser.error(f"--{vehicle} '{path}': expected a non-empty JSON object in section {vehicle!r}")
     return section
 
 

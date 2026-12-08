@@ -102,7 +102,7 @@ def test_cli_rejects_invalid_explicit_input(tmp_path, monkeypatch, capsys, vehic
     assert exc.value.code == 2
     stdout, stderr = capsys.readouterr()
     assert not stdout
-    assert f"--{vehicle}" in stderr and invalid.name in stderr
+    assert f"--{vehicle}" in stderr and str(invalid) in stderr
     for path in report_paths:
         if with_other:
             assert path.read_bytes() == b"existing report"
