@@ -4886,3 +4886,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po dodaniu regresji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_startup_trace.py`.
 - Krok 2. Nowe regresje odtworzyły cztery fałszywe zaliczenia na bazie (4 niezaliczone, 31 zaliczonych). Sprawdzają także analizę bez flagi, cząstkowy dowód i alternatywną parę.
 - Następny krok po wdrożeniu kontroli: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_startup_trace.py`.
+- Krok 3. Parser wymaga zgodności sesji i późniejszego FILETIME przy dwóch dowodach. Diagnoza podaje pierwszą odrzuconą parę oraz jej powód. Zaktualizowano ADR 0266. Testy startu: 35 zaliczonych.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
