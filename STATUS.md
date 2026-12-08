@@ -4871,3 +4871,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r174-s25 · bramki i plansze
 - Cztery bramki GIS wraz z testami startu PC dały 103 zaliczone. Test raportu miksu dał 1 zaliczony. Obejrzano obie plansze diagnostyczne oraz cztery archiwalne ujęcia High clear/overcast o zgodnych SHA-256.
 - Następny krok — `Get-Content artifacts/codex-backlog-r174-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować artefakty do katalogu centralnego i porównać sumy.
+
+### codex-backlog-r174-s25 · przekazanie
+- WYNIKI.md zawiera dwie osobne pozycje B-754 i B-755 oraz kroki odbioru po publikacji #12. Przekazano 61 plików do artefaktów centralnych i sprawdzono SHA-256. Kafle do odświeżenia: 0. Świeże kadry i pomiary playera pozostają UNVERIFIED.
+- Następny krok lidera po publikacji #12 — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r174-s25/WYNIKI.md`, potem zlecić obie pozycje według tabeli TOP-20.
