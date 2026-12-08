@@ -5209,3 +5209,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 192, HANDOVER i ADR 0004/0328. Do sondy wybrano składnię CSV raportu szarpnięć oraz zgodność adresów odtwarzania w częściowej publikacji banku GPS.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r193-s25/proba.py artifacts/codex-backlog-r193-s25/dowody`.
+
+- Krok 2. Potwierdzono kod 0 w obu wadliwych CSV i w obu wadliwych bankach. Niedomknięte pole obniża maksimum 0,800 → 0,050 m/s, a zamiana indeksów zostawia 98/100 prawidłowych adresów GPS. Porównano 1255 raportów oraz 183/183 rund 10–192.
+- Następny krok: `Get-Content artifacts/codex-backlog-r193-s25/dowody/pytest-gis.log -Tail 10`, po czym sprawdzić testy obu CLI i obejrzeć plansze.
