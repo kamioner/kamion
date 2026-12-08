@@ -20,7 +20,8 @@ Invalid velocity samples split segments and cause exit 1 after reporting the val
 Invalid timestamps split segments, mark the report as partial and cause exit 1.
 Invalid route stations mark the report as partial and cause exit 1 without excluding steps.
 Invalid numeric context in displayed ranking or wheel rows is shown as n/a and causes exit 1.
-With --wheels, missing surface columns and invalid surface IDs in displayed rows also cause exit 1.
+With --wheels, missing wheel context columns, no detected wheel columns, and invalid surface IDs in
+displayed rows also cause exit 1. Available wheel fields still appear, with missing values shown as n/a.
 Reference (A16, 40 t, 50 km/h): median
 |dv| ~0.005 m/s, p99 ~0.07 m/s; a kerb strike shows as 0.5-0.7 m/s plus a wheel Fz spike (several x static load).
 """
@@ -39,6 +40,12 @@ from collections import Counter
 # so a difference can accumulate up to one unit of the CSV time resolution in rounding error.
 DEFAULT_STEP_S = 0.01
 CSV_TIME_RESOLUTION_S = 0.0001
+WHEEL_CONTEXT_SUFFIXES = ("_comp", "_fz", "_surface")
+# Additional wheel fields from VehicleTelemetryRecorder can identify a wheel even when
+# all three columns needed for the context display are missing.
+WHEEL_SUFFIXES = (*WHEEL_CONTEXT_SUFFIXES, "_fx", "_fy", "_slip", "_alpha_deg", "_omega",
+                  "_brake_t", "_abs", "_drive_t", "_tire_defl", "_contact")
+COUPLING_COLUMNS = {"kingpin_fx", "kingpin_fy", "kingpin_fz"}
 
 
 def finite_float(raw: str | None) -> float | None:
@@ -72,14 +79,22 @@ def main() -> int:
         used_columns = {"t", *velocity_columns, "route_s", "speed_kmh", "pitch_deg", "x", "y", "z"}
         wheels = []
         if a.wheels:
-            wheels = [name[:-3] for name in headers if name.endswith("_fz") and name != "kingpin_fz"]
-            used_columns.update(wheel + suffix for wheel in wheels for suffix in ("_comp", "_fz", "_surface"))
+            wheels = list(dict.fromkeys(
+                name[:-len(suffix)]
+                for name in headers if name not in COUPLING_COLUMNS
+                for suffix in WHEEL_SUFFIXES if name.endswith(suffix) and len(name) > len(suffix)
+            ))
+        wheel_context_columns = [wheel + suffix for wheel in wheels for suffix in WHEEL_CONTEXT_SUFFIXES]
+        used_columns.update(wheel_context_columns)
         duplicates = [name for name, count in Counter(headers).items() if count > 1 and name in used_columns]
         if duplicates:
             ap.error(f"{a.csv}: duplicate CSV column(s): {', '.join(duplicates)}")
-        missing_surfaces = [wheel + "_surface" for wheel in wheels if wheel + "_surface" not in headers]
-        for column in missing_surfaces:
+        missing_wheel_columns = [column for column in wheel_context_columns if column not in headers]
+        for column in missing_wheel_columns:
             print(f"  {a.csv}: missing CSV column: {column}")
+        no_wheel_data = a.wheels and not wheels
+        if no_wheel_data:
+            print(f"  {a.csv}: no wheel data for --wheels")
         samples = []
         invalid_widths = 0
         line = reader.line_num + 1
@@ -188,11 +203,13 @@ def main() -> int:
         return 1
 
     exit_code = int(bool(invalid_widths or invalid_times or invalid_velocities or invalid_stations
-                         or missing_surfaces))
+                         or missing_wheel_columns or no_wheel_data))
     s = sorted(dv for _, dv in changes)
 
     def context_value(i: int, column: str, fmt: str, *, divisor: float = 1) -> str:
         nonlocal exit_code
+        if column in missing_wheel_columns:
+            return "n/a"
         line, row = samples[i]
         raw = row.get(column)
         value = finite_float(raw)
@@ -212,7 +229,7 @@ def main() -> int:
         z = context_value(i, "z", "{:.1f}")
         print(f"  |dv| {dv:.3f} m/s  s={station_label(stations[i])} m  t={times[i]:.2f} s  "
               f"v={speed} km/h  pitch={pitch}  pos=({x}, {y}, {z})")
-    if a.wheels and order:
+    if wheels and order:
         w0 = order[0][0]
         segment = bisect_right(bounds, w0)
         start = max(bounds[segment - 1], w0 - 60)
