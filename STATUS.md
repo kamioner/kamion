@@ -5153,3 +5153,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Parser DIAG odrzuca powtórzone pole thermal przed nadpisaniem i raportuje fizyczny wiersz. Dodano trzy regresje CLI.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b789-s25/proba.ps1 po`, następnie testy perf z tools/perf oraz GIS i audio z katalogu worktree.
+
+- Krok 3. Sonda 8/8. Duplikaty 3/0, 0/3 i 0/0 dają kod 2, pięć kontroli zachowuje identyczny stdout i stderr. Perf 288/288. Obejrzano PNG CLI przed/po i archiwalne kadry High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-b789-s25/dowody/pytest-gis.log, artifacts/codex-b789-s25/dowody/pytest-audio.log -Tail 10`, po zakończeniu opublikować WYNIKI.md z dowodami.
