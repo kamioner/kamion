@@ -5339,3 +5339,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przejrzano 1271 raportów, w tym 190 rund 10–199, oraz kod, historię i statusy. Sonda B-806 zmieniła zgodność SHA zdjęcia i podpisu 8/8 → 0/8, pozostawiając 8 publikacji. B-807 zachowuje identyczny JSON pokrycia przy 2 → 1 dostępnych montażach.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_sbs_report.py tests/refs`.
+
+- Krok 3. Zapisano WYNIKI.md z B-806 i B-807 oraz obejrzano obie plansze, w tym archiwalne High clear i overcast. Testy GIS, SBS i refs 204/204. Zweryfikowano 79 kopii artefaktów. Świeże kadry #12 pozostają UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r200-s25/WYNIKI.md'` i zlecić B-806 oraz B-807 na osobnych plikach.
