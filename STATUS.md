@@ -5418,3 +5418,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Pytest: 137/137, w tym cztery wymagane pliki GIS. Raport i oglądane PNG zapisano lokalnie i centralnie; sprawdzono 86 kopii SHA-256 i 6 odsyłaczy. Świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git show e1d55a153` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b815-s25/WYNIKI.md'`; odbiór High clear i overcast według raportu.
+
+## codex-backlog-r206-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 205 i aktualne wpisy HANDOVER. Baza audytu `1a0a50460`; analizowane będą narzędzia odbioru uruchamiane offline. Indeks wcześniejszych raportów zapisano w artefaktach zadania.
+- Następny krok. `rg -n 'def |add_argument' scripts/hedge-metrics.py scripts/light-metrics.py scripts/road-sky-metrics.py scripts/dark-accents.py tools/pcperf/pacing_attribution.py`.
