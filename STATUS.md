@@ -5243,3 +5243,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Parser zachowuje powtórzenia zdekodowanych nazw w każdym obiekcie. Sprawdza tylko `recording` i `recording.windowStartRealtime_s`. Dodano osiem przypadków regresji oraz dopisek w ADR 0333.
 - Następny krok. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r194-s25/proba.ps1 -OutputDir artifacts/codex-b799-s25/dowody/po`
+
+- Krok 3. W próbie CLI wszystkie sześć powtórzeń dało kod 2 i samą diagnozę; dwie kontrole zachowały po 14 klatek i podziały 13/0 oraz 0/13. Sprawdzono zgodność SHA wejść CSV oraz obejrzano plansze wyników i archiwum High.
+- Następny krok. `Get-Content artifacts/codex-b799-s25/dowody/pytest*.log -Tail 10`
