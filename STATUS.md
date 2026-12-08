@@ -5023,3 +5023,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zestaw mieszany po zmianie zwraca 1, zachowuje 25,8/15,6 dB dla PCM16 i opisuje oba odrzucenia. JSON i PNG pełnego banku są identyczne bajtowo. Obejrzano widma i archiwum High.
 - GIS 77/77, perf 263/263. Następny krok: `Get-Content artifacts/codex-b770-s25/dowody/test-audio.log -Tail 12`, potem zapis WYNIKI.md i publikacja dowodów.
+
+- Krok 4. Audio 518/518 z jednym znanym ostrzeżeniem Welch. Zapisano WYNIKI.md i dowody w centralnych artefaktach. Potwierdzono SHA-256 36 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `git log --oneline 89aba89fe..codex-b770-s25`, potem integracja, sprawdzenie importu i odsłuch Win64 według WYNIKI.md.
