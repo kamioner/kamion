@@ -4711,3 +4711,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b739-s25 · poprawka
 - Walidacja wymaga dokładnego Gps/<key>.wav pod blokadą przed SHA. Regresje, stan banku i dem oraz ponowienie przechodzą. Plik testowy GPS daje 13 zaliczeń.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio')`.
+
+### codex-b739-s25 · pełny bank
+- Sonda na 100 WAV wykazała kod 0 → 1 dla obu wadliwych manifestów i zachowanie wszystkich bajtów. Kontrola i ponowienia B10+B15 dały kod 0 oraz 100/100 zgodnych ścieżek i SHA. PNG przed/po obejrzany.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio')`.
