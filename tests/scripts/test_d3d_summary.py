@@ -297,6 +297,47 @@ def test_plan_checks_fullscreen_repetitions_with_unverified_other_api(
     assert '- Direct3D11-r2 (Direct3D11): display.fullScreenMode = "MaximizedWindow"' in output
 
 
+@pytest.mark.parametrize(("field", "different"), [
+    ("width", 1280),
+    ("height", 720),
+    ("qualityName", "Low"),
+    ("vSyncCount", 1),
+])
+@pytest.mark.parametrize("conflicting_api", ["Direct3D11", "Direct3D12"])
+def test_plan_checks_display_repetitions_with_missing_field_on_other_api(
+    tmp_path, monkeypatch, capsys, field, different, conflicting_api,
+):
+    missing_api = "Direct3D12" if conflicting_api == "Direct3D11" else "Direct3D11"
+    incomplete_display = {key: value for key, value in DISPLAY.items() if key != field}
+    for api in (conflicting_api, missing_api):
+        for rep in (1, 2):
+            run = f"{api}-r{rep}"
+            settings = DISPLAY if api == conflicting_api else incomplete_display
+            write_report(tmp_path, run, api, 17, frames=100 + rep, display_settings=settings)
+            write_meta(tmp_path, run, SCENE)
+
+    plan = ("--expect", "60=2")
+    prefix = f"Zgodność obrazu A/B dla 60 FPS, display.{field}"
+    missing = f"{prefix}: UNVERIFIED. Brak poprawnej wartości: {missing_api}-r1, {missing_api}-r2."
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *plan)
+    assert code == 0
+    assert missing in output
+
+    path = tmp_path / f"{conflicting_api}-r2" / "pc-report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    report["display"][field] = different
+    path.write_text(json.dumps(report), encoding="utf-8")
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *plan)
+    assert code == 2
+    assert f"{prefix}: NIEZGODNE." in output
+    assert f"- {conflicting_api}-r1 ({conflicting_api}): display.{field} = {json.dumps(DISPLAY[field])}" in output
+    assert f"- {conflicting_api}-r2 ({conflicting_api}): display.{field} = {json.dumps(different)}" in output
+    assert missing in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=2/2, Direct3D12=2/2. komplet." in output
+    assert run_summary(tmp_path, monkeypatch, capsys)[0] == 0
+
+
 @pytest.mark.parametrize(("p99", "diagnostic"), [
     (None, "(brak pola)"),
     (None, "null"),
