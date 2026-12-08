@@ -12,6 +12,8 @@ Use separate output dirs for each weather, such as artifacts/map-audit-r9/High-c
 artifacts/map-audit-r9/High-overcast. For sheets, latest.json lists the last successful run
 in the output dir (default: artifacts/map-audit-r9). Each run also has its own manifest.json.
 Paths to runs, sheets and thumbnails in both manifests are relative to the output dir.
+Game frames must be fully opaque. A frame with transparency aborts sheets without
+publishing a new run, or is skipped in montage while the other cameras are processed.
 Montage writes JPEGs directly to the output dir (default: artifacts/map-audit-r9/montage)
 and returns 1 if a target already exists, preserving the existing file.
 If a game frame is unavailable, its montage is skipped, the other cameras are
@@ -36,6 +38,11 @@ from uuid import uuid4
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+try:
+    from png_opacity import has_transparent_pixels
+except ModuleNotFoundError:
+    from scripts.png_opacity import has_transparent_pixels
 
 REPO = Path(__file__).resolve().parents[1]
 MAIN = Path(r"C:\Users\matma\Documents\Claude\kamion")
@@ -76,6 +83,19 @@ def label(im, text, sz=20, *, y=0, fit=False):
     return im
 
 
+class NonOpaqueFrameError(ValueError):
+    def __init__(self, path: Path):
+        super().__init__("game frame must be fully opaque (contains transparent pixels)")
+        self.path = path
+
+
+def _load_game_frame(path: Path) -> Image.Image:
+    with path.open("rb") as stream, Image.open(stream) as source:
+        if has_transparent_pixels(source, stream, path):
+            raise NonOpaqueFrameError(path)
+        return source.convert("RGB")
+
+
 def sheets(render_dir: Path, prefix: str, cols=2, rows=3, tw=800, *, output_dir: Path | None = None) -> int:
     files = sorted(
         p for p in render_dir.glob(f"{prefix}*.png")
@@ -98,7 +118,12 @@ def sheets(render_dir: Path, prefix: str, cols=2, rows=3, tw=800, *, output_dir:
     with TemporaryDirectory(prefix=".staging-", dir=root) as temp_dir:
         staging = Path(temp_dir)
         staged_run = staging / "run"
-        pages = _write_sheets(files, staged_run, cols, rows, tw)
+        try:
+            pages = _write_sheets(files, staged_run, cols, rows, tw)
+        except NonOpaqueFrameError as error:
+            print(f'sheets: camera "{error.path.stem}": "{error.path}": {error}; no new sheets created',
+                  file=sys.stderr)
+            return 1
         manifest = {
             "render_dir": str(render_dir.resolve()),
             "prefix": prefix,
@@ -130,8 +155,7 @@ def _write_sheets(files, run_dir, cols, rows, tw):
         chunk = files[k:k + per]
         ims = []
         for p in chunk:
-            with Image.open(p) as source:
-                thumbnail = source.convert("RGB")
+            thumbnail = _load_game_frame(p)
             thumbnail.thumbnail((960, 960))
             # Use this run's JPEG for the sheet and export it for standalone review.
             with BytesIO() as jpeg:
@@ -279,8 +303,7 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
         r = idx[cid]
         frame = rd / f"{cid}.png"
         try:
-            with Image.open(frame) as source:
-                game = source.convert("RGB")
+            game = _load_game_frame(frame)
         except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
             print(
                 f'montage: camera "{cid}": game frame "{frame}" unavailable '
