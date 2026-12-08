@@ -4693,3 +4693,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b737-s25 · bramki budżetowe
 - PCPerf i cztery testy budżetowe GIS: 662 zaliczone w 117,70 s, kod 0.
 - Następny krok — `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie `wgpy.cmd -X utf8 -B -m pytest -q` z `tools/perf` z `PYTHONPATH` ustawionym na `tools/perf/src`.
+
+### codex-b737-s25 · audio i perf
+- Audio: 426 zaliczonych, jedno ostrzeżenie Welch dla krótkiej próbki. `tools/perf`: 259 zaliczonych. Obie komendy zakończyły się kodem 0.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b737-s25/proba.py`.
