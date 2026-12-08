@@ -4580,3 +4580,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 16 prób CLI na archiwalnym High. Cztery rozbieżności wymiarów zmieniły kod 0 na 1 i zachowały JSON. Oryginały zachowały 2/2 w każdej pogodzie i wszystkie metryki. Obejrzano PNG przed/po.
 - Zaliczone 125 światła/GIS, 259 perf i 418 audio (1 ostrzeżenie Welch). WYNIKI.md i dowody skopiowano do centralnego katalogu artifacts/codex-b722-s25 i sprawdzono SHA-256. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `git show c4c593f92`, a następnie kontrola High clear/overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-b725-s25 · rozpoznanie
+- B-725 otwarty w bazie 9dc50d124. Raport rundy 159 i ADR 0333 wskazują lukę przy odczycie `cpu_other_pct`: kod przyjmuje skończone liczby ujemne jako dowód niskiego obciążenia.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py` po dodaniu regresji.
