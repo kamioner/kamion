@@ -5103,3 +5103,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Raport i dowody opublikowano w centralnym katalogu `artifacts/codex-b781-s25`. SHA-256 zgodny dla 106 plików. Świeży visual QA i nagrania Win64 czekają na odbiór lidera. Kafle 0.
 - Następny krok lidera po publikacji #12: `git log --oneline f35393953..codex-b781-s25`, następnie integracja i kontrola z WYNIKI.md.
+
+## codex-b783-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty i parser D69. B-783 jest otwarty. Na wejściach E3 kontrola i warianty z 1 i 9 kopiami dały kody 0 oraz 5126/5127/5135 klatek i 4/5/13 czystych przekroczeń.
+- Następny krok `rg -n 'FRAME_FIELDS|read_frames|report_error' tools/pcperf/pacing_attribution.py` i dodanie walidacji numeru przed filtrem czasu.
