@@ -5043,3 +5043,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda porównała sześć wejść na obu wersjach CLI. Wszystkie cztery wejścia niejednoznaczne po zmianie dają FAIL i powtarzalność INCOMPLETE. Kontrole pojedyncze i pozostałe próby mieszane zachowały wyniki. Obejrzano PNG przed/po i zweryfikowano kopię WYNIKI.md oraz dowodów w centralnych artifacts. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b771-s25`. Planową kontrolę 0–80–0 i Visual QA DrivingLab High clear/overcast opisano w `artifacts/codex-b771-s25/WYNIKI.md`.
+
+## codex-b776-s25 · odczyt kolumn w analizie skoków klatek
+
+- Krok 1. Raport rundy 183, HANDOVER, ADR 0177 i kod potwierdzają otwarte B-776. Skaner nadal pomija nagłówek i czyta pomiary według pozycji.
+- Następny krok po dodaniu regresji (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/test_p99_spikes.py`.
