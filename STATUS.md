@@ -5031,3 +5031,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0328, HANDOVER i raporty rundy 182 oraz B-674/B-735. Baza da6c0867e nadal przerywa audyt przed pierwszym WAV przy błędzie całych metadanych. Raporty potwierdzają tylko odbiór walidacji pojedynczych wpisów.
 - Następny krok: git show da6c0867e:tools/audio/gps/voice_qa.py jako baza offline przed walidacją metadanych.
+
+- Krok 2. Walidacja pliku metadanych zachowuje audyt WAV po błędzie odczytu, dekodowania lub typu głównego. Uzupełniono ADR 0328 i dodano regresję dla ośmiu wariantów.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' oraz próby CLI na WAV rundy 182.

@@ -123,6 +123,11 @@ znaków muszą być dodatnimi liczbami całkowitymi (B-674). Powtórzenie nazwy 
 i wskazuje plik metadanych oraz klip na stderr. Audyt zachowuje pozostałe metryki i opcjonalny
 spektrogram klipu, pomija jego `chars_per_s` i mierzy tempo klipów z poprawnymi wpisami.
 
+Od B-774 plik `--chars-json` musi być czytelnym obiektem JSON na poziomie głównym. Gdy odczyt,
+dekodowanie lub sprawdzenie typu zawiedzie, audyt zgłasza ścieżkę i przyczynę na stderr,
+zwraca kod 1 i zapisuje komplet możliwych pomiarów oraz zamówione spektrogramy. W całej partii
+pomija wtedy pole `chars_per_s`.
+
 ## Ucięte dane WAV w audycie głosu (B-758)
 
 `voice_qa.py` sprawdza długość zadeklarowanego bloku `data` w WAV RIFF/RIFX względem
