@@ -5443,3 +5443,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa pięciu regresji dała cztery oczekiwane porażki i zaliczoną kontrolę wymiarów. CLI zwraca kod 0 dla trzech rodzajów kopii i dla identycznych próbek RGB16 pod różnymi ID.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py`
+
+- Krok 3. Wdrożono odciski pełnego kadru w natywnej rozdzielczości i z precyzją RGB16. Grupy duplikatów mają status dla każdego ID. Uzupełniono ADR 0060. Testy hedge, dark accents i wire gaps: 184 zaliczone w 131,88 s.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

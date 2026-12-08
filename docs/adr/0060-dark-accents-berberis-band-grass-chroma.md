@@ -166,3 +166,13 @@ użyte klucze przezroczystości PNG. Odrzucony kadr ma status `non_opaque_frame`
 i pola `role` oraz `file`. Maska zachowuje status `non_opaque_mask`. Skrypt
 wypisuje ID i plik na stderr, zachowuje pomiary poprawnych par i zwraca kod 2.
 W trybie zwykłym obowiązuje dotychczasowe przeliczanie RGB.
+
+## Aneks B-819 · powielone kadry żywopłotu
+
+`scripts/hedge-metrics.py --strict` porównuje wymiary i odciski natywnych
+próbek RGB przed skalowaniem. Odcisk uwzględnia pełną precyzję PNG 16-bit
+i cały kadr. Ponowny zapis z inną kompresją lub z pełną alfą zachowuje
+tożsamość kadru. Każda poprawna para w grupie kopii dostaje status
+`duplicate_frame`, ścieżkę `file` i listę `camera_ids`. Stderr podaje ID
+i ścieżki całej grupy, a CLI zwraca kod 2. Pozostałe pary zachowują
+dotychczasowe metryki lub statusy błędów. Tryb zwykły działa jak dotychczas.

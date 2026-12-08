@@ -319,7 +319,8 @@ def test_strict_rejects_all_duplicate_frames_keeps_independent_camera(
     }
     stderr = capsys.readouterr().err
     for camera in duplicates:
-        assert report[camera]["status"] == "duplicate_frame"
+        assert report[camera] == {"status": "duplicate_frame", "file": str(tmp_path / f"{camera}.png"),
+                                  "camera_ids": duplicates}
         assert camera in stderr
         assert str(tmp_path / f"{camera}.png") in stderr
     assert "independent" not in stderr
@@ -332,6 +333,7 @@ def test_strict_includes_native_dimensions_in_frame_identity(tmp_path, monkeypat
     assert run_cli(tmp_path, monkeypatch, "--strict", *sizes) == run_cli(tmp_path, monkeypatch, *sizes)
 
 
+@pytest.mark.filterwarnings("ignore::rasterio.errors.NotGeoreferencedWarning")
 def test_strict_compares_full_precision_of_16bit_rgb(tmp_path, monkeypatch):
     import rasterio
 
