@@ -4819,3 +4819,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Obejrzano mapy trafień przed/po i archiwum DrivingLab High clear/overcast. Mapa porównawcza identyczna bajt w bajt. Licznik potwierdził 440 622 promienie domyślnie i 0 dla odwróconych obu osi, teraz z kodem 1.
 - Raport i dowody skopiowane do centralnych artefaktów. SHA-256 zgodny dla 52 kopii. Świeże kadry Unity UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 — `git show 34b3ce428 -- tools/blender/truck/front_leak.py`, potem odbiór truck-34 High clear i overcast według WYNIKI.md.
+
+### codex-b748-s25 · rozpoznanie
+- Historia audytu, HANDOVER i raporty rund 17 i 171 oraz B-375 potwierdzają otwarte B-748. ADR 0042 i 0175 określają sześć ról oraz obie metody pomiaru.
+- Następny krok — `pwsh -NoProfile -File artifacts/codex-b748-s25/proba.ps1 -Etap przed`.
+
+### codex-b748-s25 · próby przed poprawką
+- Blender 4.2.16 odtworzył trzy fałszywe sukcesy. Brak Kerb dał 5 ról i 9 pól, brak wszystkich dał 0 i 0, duplikat Kerb dał 6 i 10. Każda próba wykonała 3 importy i opublikowała JSON z kodem 0.
+- Następny krok po wdrożeniu kontroli ról — `pwsh -NoProfile -File artifacts/codex-b748-s25/proba.ps1 -Etap po`.
+
+### codex-b748-s25 · walidacja przed importem
+- Trzy mutacje są odrzucane kodem 2 i z nazwą manifestu oraz rolami, bez importu i zapisu. Trzy powtórki bez FBX zachowały istniejący raport. Kontrolne JSON-y z 6 rolami i 10 polami są identyczne bajtowo.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem wrapper audio i pytest w tools/perf.
+
+### codex-b748-s25 · bramki offline
+- Cztery bramki GIS: 77 zaliczonych. Audio: 437 zaliczonych i jedno ostrzeżenie Welch. Perf: 263 zaliczone. Wszystkie zestawy zwróciły kod 0.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-b748-s25/plansze.py`, potem obejrzeć plansze i archiwum High.
+
+### codex-b748-s25 · przekazanie
+- Obejrzano plansze przed i po oraz archiwum DrivingLab High clear/overcast. Dwie siatki 41 × 41 w każdym z 10 pól. Dowody i WYNIKI.md w artefaktach. Kafle do odświeżenia: 0. Świeże kadry RT pozostają UNVERIFIED.
+- Następny krok lidera po publikacji #12 — `git show f96acda26 -- tools/blender/truck/mirror_set_audit.py`, potem `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b748-s25/odbior-unity.ps1 -Etap przed` i analogicznie `-Etap po` na zintegrowanej rewizji.
