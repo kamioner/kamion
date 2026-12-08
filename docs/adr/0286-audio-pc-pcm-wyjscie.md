@@ -84,6 +84,8 @@ postój na jałowym 52–70 s (przebieg 32 głosów przesunięty o −1,7 s wg j
 - B-680. Pusty WAV i plik odrzucony przez dekoder otrzymują wpis `invalid` z przyczyną i ścieżką w JSON oraz
   oznaczenie na wykresie. Narzędzie zapisuje bieżącą parę raportów z pomiarami odczytanych klipów i zwraca kod 1.
   Brak pliku ma wpis `missing`, a zerowa moc sygnału daje SNR `null`.
+- B-763. Symulacja przyjmuje wyłącznie źródła mono. WAV z inną liczbą kanałów otrzymuje wpis `invalid` ze ścieżką
+  i wykrytą liczbą kanałów. Pozostałe klipy są mierzone w tej samej parze raportów, a narzędzie zwraca kod 1.
 
 ## Otwarte
 - **Docelowa głośność miksu PC** — decyzja właściciela (docs/08 §2: „−16 LUFS dla mobile, do ustalenia”). Propozycja

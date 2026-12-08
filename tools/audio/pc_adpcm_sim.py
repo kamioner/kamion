@@ -9,7 +9,7 @@ order of magnitude of the quantisation noise, not the exact Unity output.
 
 In adpcm_sim.json and stdout, snr_db and snr_above_4k_db are numbers in dB or null
 when signal power is zero in the measured band (including an empty band).
-Clips rejected by the decoder or containing zero frames are reported as invalid.
+Clips rejected by the decoder, with a channel count other than one, or with zero frames are reported as invalid.
 The script writes both report files and exits with status 1 if any clip is invalid.
 """
 from __future__ import annotations
@@ -93,7 +93,11 @@ def main() -> int:
         except sf.LibsndfileError as error:
             reason = error.error_string
         else:
-            reason = "WAV ma 0 ramek" if x.shape[0] == 0 else None
+            frames, channels = x.shape
+            if channels != 1:
+                reason = f"Wymagany WAV mono (1 kanał); wykryto {channels} kanałów"
+            else:
+                reason = "WAV ma 0 ramek" if frames == 0 else None
         if reason is not None:
             has_invalid_clip = True
             print(f"{name} ({path}): {reason}", file=sys.stderr)

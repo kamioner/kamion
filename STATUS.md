@@ -4959,3 +4959,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i ADR 0286. Baza `981667cf9` mierzy pierwszy kanał każdego WAV, a runda 178 zapisała 3 przyjęte warianty stereo.
 - Następny krok po wdrożeniu walidacji mono: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_adpcm_sim.py')`.
+
+- Krok 2. Symulator kieruje WAV wielokanałowy do istniejącej ścieżki `invalid` z liczbą wykrytych kanałów. Dopisano kontrakt do ADR 0286 i trzy warianty do regresji raportu częściowego.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie sprawdzić cztery WAV rundy 178 i bramki GIS.
