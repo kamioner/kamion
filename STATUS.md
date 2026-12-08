@@ -4965,3 +4965,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Siedem par CLI na śladzie 40 t po 12 000 rekordów. Pięć odrzuceń w linii 6002 i pięć zachowanych PNG przy ponowieniu. Kontrola i wariant bez obu pól są identyczne bajtowo przed i po. Obejrzano plansze, pełny wykres i archiwum High.
 - Testy: telemetria 29/29, GIS 77/77, perf 263/263, audio 492/492 z jednym ostrzeżeniem Welch z testu voice_qa. Następny krok: `Get-Content artifacts/codex-b762-s25/WYNIKI.md` i skopiowanie dowodów do centralnego katalogu.
+
+- Krok 4. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Zweryfikowano SHA-256 71 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0. Świeże kadry i przejazd Win64 mają status UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git log --oneline 981667cf9..codex-b762-s25`, następnie planowy przejazd DrivingLab straight080 według WYNIKI.md.
