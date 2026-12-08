@@ -4685,3 +4685,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b736-s25 · rozpoznanie
 - B-736 jest otwarte. Sprawdzono HANDOVER, raport rundy 165 i ADR 0266. Parser dopuszcza rozbieżność w werdykcie, a klasyfikacja sprzętu referencyjnego nadal kwalifikuje taki pomiar.
 - Następny krok — `git diff -- tools/pcperf/pc_metrics.py tools/pcperf/tests/test_pc_metrics.py` po dodaniu regresji i powiązaniu kwalifikacji z rozbieżnością klasy.
+
+### codex-b736-s25 · reprodukcja
+- CLI odtworzyło błędne zaliczenie dla 720p, Low i 30 FPS. Macierz regresji przed zmianą dała 6 niepowodzeń i 6 zaliczeń dla obu rejestrów.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py -k reference_class_context_controls_gate` po poprawce.
