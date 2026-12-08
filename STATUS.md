@@ -1,3 +1,19 @@
+## codex-b764-s25 · korektor GPS
+
+- Krok 1. Przeczytano zasady, raport rundy 179 i ADR 0328. HANDOVER, raporty i historia kodu potwierdzają otwartą pozycję. Korektor publikuje WAV przed bezpośrednim zapisem manifestu. Generator GPS ma blokadę publikacji i przywraca podmienione pliki po błędzie.
+- Następny krok po dodaniu regresji: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs -B,-m,pytest,-q,tools/audio/tests/test_limit_clip_peaks.py`.
+- Krok 2. Próby bazowe przez test-audio.ps1: 11 dotychczasowych testów przeszło, 5 nowych zakończyło się oczekiwaną porażką. Zapisano pytest-przed.log.
+- Następny krok po wdrożeniu zapisu etapowego: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_limit_clip_peaks.py')`.
+
+- Krok 3. Korektor przygotowuje WAV, manifest i kopie wejść pod wspólną blokadą z generatorem, umieszcza manifest na końcu i przywraca podmienione WAV po błędzie. Dopisano regułę do ADR 0328. Testy celowane 17/17.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`. Wykonać cztery budżety GIS i testy z katalogu `tools/perf` przez wgpy.cmd.
+
+- Krok 4. Audio 501/501, GIS 77/77, perf 263/263. Zwolniono slot heavy. Logi w artifacts/codex-b764-s25.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','artifacts/codex-b764-s25/pomiar.py','artifacts/codex-b764-s25')`.
+
+- Krok 5. Sonda CLI porównała dwa WAV GPS i manifest. Pięć wymuszonych awarii po poprawce daje kod 1, zachowuje 3/3 wejścia i pozwala ponowić CSV z kodem 0. Obejrzano PNG pomiarów i archiwum High w obu pogodach. WYNIKI.md wraz z dowodami skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b764-s25`. Przy planowym odbiorze porównać `Get-FileHash -Algorithm SHA256` z manifestem, potem wykonać import `Game.Editor.Audio.GpsVoiceImporter.ImportBatch` i odsłuch Win64 zgodnie z WYNIKI.md.
+
 ## codex-b755-s25 · odbiór offline
 
 - Krok 4. Audio 466/466, GIS 77/77, perf 263/263. Slot heavy zwolniony. Obejrzano PNG przed/po i archiwum High w obu pogodach. WYNIKI.md i dowody skopiowane do centralnych artefaktów. Kafle do odświeżenia: 0.

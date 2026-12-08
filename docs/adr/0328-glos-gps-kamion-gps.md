@@ -69,6 +69,13 @@ LUFS oraz szczyty zmienionych klipów w manifeście. Pola `gain_db` i `limiter_g
 Każdy WAV powyżej progu może wystąpić tylko raz na liście celów audytu (B-332). Korektor porównuje
 rozwiązane ścieżki. Duplikat kończy przebieg kodem 2 przed obróbką i zapisem WAV lub manifestu.
 
+Od B-764 korektor używa blokady `.gps-pack-publishing` od odczytu banku do zakończenia zapisu.
+Przygotowuje wszystkie wyniki i kopie wejść w katalogu `.clip-peaks-*` pod katalogiem audio,
+po czym podmienia WAV i na końcu manifest. Błąd przygotowania lub podmiany zwraca kod 1
+z nazwą pliku. Po błędzie podmiany korektor przywraca wcześniej podmienione WAV, dzięki czemu
+można ponowić próbę z tym samym CSV. Jeśli system odmówi również przywrócenia, korektor zgłasza
+ścieżki wadliwych plików i zachowanych kopii do ręcznego odzyskania. Import uruchamiaj po zakończeniu korektora.
+
 ## Publikacja banku (B-302)
 
 `process_pack.py` przygotowuje WAV w tymczasowym katalogu obok manifestu. Pełny przebieg oraz
