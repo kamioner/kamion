@@ -239,6 +239,75 @@ def test_sheets_does_not_publish_partial_run(tmp_path):
     assert list((output / "runs").iterdir()) == [output / latest["run"]]
 
 
+@pytest.mark.parametrize("variant", ["alpha-0", "alpha-128", "single-pixel", "palette-key", "rgb-key"])
+def test_transparent_game_frame_is_not_published(variant, tmp_path, monkeypatch, capsys):
+    renders = tmp_path / "renders"
+    renders.mkdir()
+    cameras = tmp_path / "cameras"
+    cameras.mkdir()
+    (cameras / "audit_cameras.index.csv").write_text(
+        "id,E,N,heading_deg,kind\n"
+        "au_keep,0,0,0,rondo_above\n"
+        "au_probe,0,0,0,rondo_above\n",
+        encoding="utf-8",
+    )
+    frame = renders / "au_probe.png"
+    rgb = Image.new("RGB", (320, 160), (10, 30, 60))
+    rgb.save(frame)
+    rgb.save(renders / "au_keep.png")
+    main = runpy.run_path(str(SCRIPT))["main"]
+    monkeypatch.setitem(main.__globals__, "AUD", tmp_path)
+    monkeypatch.setitem(main.__globals__, "ortho_top", lambda *_: (Image.new("RGB", (300, 160)), 1.0))
+
+    def invoke(command, output, *ids):
+        monkeypatch.setattr(sys, "argv", [
+            str(SCRIPT), command, *ids, "--render-dir", str(renders), "--output-dir", str(output),
+        ])
+        return main(), capsys.readouterr()
+
+    def jpeg_bytes(folder):
+        return {p.name: p.read_bytes() for p in folder.rglob("*.jpg")}
+
+    ids = ("au_probe", "au_keep")
+    sheets_out = tmp_path / "sheets"
+    control = tmp_path / "montage-rgb"
+    assert invoke("sheets", sheets_out)[0] == 0
+    assert invoke("montage", control, *ids)[0] == 0
+    rgb_sheets = jpeg_bytes(sheets_out)
+
+    rgba = rgb.convert("RGBA")
+    rgba.save(frame)
+    assert invoke("sheets", sheets_out)[0] == 0
+    assert jpeg_bytes(sheets_out / latest_manifest(sheets_out)["run"]) == rgb_sheets
+    opaque = tmp_path / "montage-rgba"
+    assert invoke("montage", opaque, *ids)[0] == 0
+    assert jpeg_bytes(opaque) == jpeg_bytes(control)
+    previous_files = {p: p.read_bytes() for p in sheets_out.rglob("*") if p.is_file()}
+
+    if variant == "palette-key":
+        rgb.quantize().save(frame, transparency=0)
+    elif variant == "rgb-key":
+        rgb.save(frame, transparency=rgb.getpixel((0, 0)))
+    else:
+        if variant == "single-pixel":
+            rgba.putpixel((0, 0), (*rgb.getpixel((0, 0)), 0))
+        else:
+            rgba.putalpha(int(variant.removeprefix("alpha-")))
+        rgba.save(frame)
+
+    partial = tmp_path / "montage-partial"
+    for command, output, cameras in [("sheets", sheets_out, ()), ("montage", partial, ids)]:
+        status, messages = invoke(command, output, *cameras)
+        assert status == 1
+        assert 'camera "au_probe"' in messages.err
+        assert str(frame) in messages.err
+        assert "contains transparent pixels" in messages.err
+        assert "Traceback" not in messages.err
+
+    assert {p: p.read_bytes() for p in sheets_out.rglob("*") if p.is_file()} == previous_files
+    assert jpeg_bytes(partial) == {"au_keep.jpg": (control / "au_keep.jpg").read_bytes()}
+
+
 @pytest.mark.parametrize("tag", ["B-523", None], ids=["tagged", "untagged"])
 def test_montage_keeps_both_weathers_and_rejects_collisions(tag, tmp_path, monkeypatch, capsys):
     repo = tmp_path / "repo"
