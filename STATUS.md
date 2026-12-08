@@ -5114,3 +5114,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pięć niejednoznacznych raportów daje kod 2 i D3D12 0/1. Kontrola, pojedynczy konflikt i brak etykiety zachowały kody oraz SHA-256 stdout. Poprawny dodatkowy D3D12 uzupełnił plan mimo ostrzeżenia. Obejrzano obie plansze z archiwalnym High clear/overcast.
 - Następny krok: sprawdzić wyniki `Get-Content artifacts/codex-b784-s25/pytest-*.log -Tail 10` i opublikować WYNIKI.md z dowodami.
+
+- Krok 4. D3D i wszystkie cztery testy GIS 328/328, audio 615/615 z jednym ostrzeżeniem Welcha, perf 285/285. Raport i dowody skopiowane do centralnego artifacts/codex-b784-s25, skróty kopii zweryfikowane. Kafle 0.
+- Następny krok lidera po publikacji #12: `git log --oneline 89454b458..codex-b784-s25`, następnie odbiór A/B i Visual QA według WYNIKI.md.
