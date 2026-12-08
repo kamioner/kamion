@@ -4,6 +4,8 @@ Arguments: gate3 timestamps (artifacts/gate3/<ts>/RFGL34SJYDZ/drive/frametimes.c
 frametimes.csv (tools/perf/phone-p99.ps1 output) or CSV paths. The window starts 25 s after the first frame (load),
 as in device-metrics.ps1. Spike neighbors are adjacent rows in the full CSV, including warm-up, and are shown in ms
 or as `n/a` when absent. An empty analysis window is reported as `n=0`. `--summary` prints one line per run only.
+Timing columns are located by name. A missing or duplicate timing column rejects that CSV;
+`--summary` requires only t_s and frame_ms.
 Invalid t_s anywhere, or invalid frame_ms in the window or next to a spike, rejects that CSV in either mode.
 The batch continues and exits 1.
 CPU and GPU times are read only for displayed spikes. Invalid times are shown as `n/a` and diagnosed
@@ -15,6 +17,8 @@ import csv, os, re, sys
 import numpy as np
 
 BASE = r'C:\Users\matma\Documents\Claude\kamion\artifacts\gate3'
+FRAME_FIELDS = ("t_s", "frame_ms")
+HARDWARE_FIELDS = ("cpu_main_ms", "gpu_ms")
 
 
 def resolve(a):
@@ -34,23 +38,43 @@ def parse_number(value):
         return np.nan
 
 
+def timing_columns(path, header, fields):
+    columns = {}
+    for field in fields:
+        count = header.count(field)
+        if count != 1:
+            problem = "missing" if count == 0 else "duplicate"
+            print(f"{path}: {problem} CSV field {field!r}", file=sys.stderr)
+            return None
+        columns[field] = header.index(field)
+    return columns
+
+
+def read_cell(row, column):
+    return row[column] if column < len(row) else ''
+
+
 def main(argv):
     summary = '--summary' in argv
     args = [a for a in argv if a != '--summary']
+    fields = FRAME_FIELDS if summary else FRAME_FIELDS + HARDWARE_FIELDS
     status = 0
     for a in args:
         p = resolve(a)
         rows = []
         line_numbers = []
-        with open(p, newline='') as file:
+        with open(p, encoding='utf-8-sig', newline='') as file:
             reader = csv.reader(file)
-            next(reader, None)
+            columns = timing_columns(p, next(reader, []), fields)
+            if columns is None:
+                status = 1
+                continue
             line_number = reader.line_num + 1
             for row in reader:
                 rows.append(row)
                 line_numbers.append(line_number)
                 line_number = reader.line_num + 1
-        time_fields = [r[1] if len(r) > 1 else '' for r in rows]
+        time_fields = [read_cell(row, columns["t_s"]) for row in rows]
         t = np.array([parse_number(value) for value in time_fields])
         invalid = np.flatnonzero(~np.isfinite(t))
         if invalid.size:
@@ -60,7 +84,7 @@ def main(argv):
             status = 1
             continue
 
-        frame_fields = [r[2] if len(r) > 2 else '' for r in rows]
+        frame_fields = [read_cell(row, columns["frame_ms"]) for row in rows]
         f = np.array([parse_number(value) for value in frame_fields])
         t0 = t[0] if rows else 0.0
         m = t >= t0 + 25
@@ -104,8 +128,8 @@ def main(argv):
         for i in idx:
             row = rows[i]
             hardware_times = []
-            for column, field in ((3, "cpu_main_ms"), (4, "gpu_ms")):
-                raw = row[column] if len(row) > column else ''
+            for field in HARDWARE_FIELDS:
+                raw = read_cell(row, columns[field])
                 value = parse_number(raw)
                 if np.isfinite(value) and value >= 0:
                     hardware_times.append(f"{value:.1f}")

@@ -204,3 +204,77 @@ def test_hardware_times_are_only_required_for_displayed_spikes(
         f"{path}:4: {field} must be a finite non-negative number (got {value!r})"
         for field, value in errors
     ]
+
+
+@pytest.mark.parametrize("options", [(), ("--summary",)])
+def test_timing_columns_can_be_reordered_with_short_context_rows(tmp_path, invoke, options):
+    canonical = tmp_path / "canonical.csv"
+    canonical.write_text(
+        "frame,t_s,frame_ms,cpu_main_ms,gpu_ms,render_scale,mirror_n,ab\n"
+        "1,0,15,7,3,0.7\n"
+        "2,24.9,12,8,4,0.7\n"
+        "3,25,50,9,5,0.7\n"
+        "4,26,16,6,2,0.7\n",
+        encoding="utf-8",
+    )
+    reordered = tmp_path / "reordered.csv"
+    reordered.write_text(
+        "t_s,gpu_ms,cpu_main_ms,frame,frame_ms,render_scale,mirror_n,ab\n"
+        "0,3,7,1,15,0.7\n"
+        "24.9,4,8,2,12,0.7\n"
+        "25,5,9,3,50,0.7\n"
+        "26,2,6,4,16,0.7\n",
+        encoding="utf-8-sig",
+    )
+
+    canonical_code, canonical_output = invoke(*options, canonical)
+    reordered_code, reordered_output = invoke(*options, reordered)
+
+    assert canonical_code == reordered_code == 0
+    assert canonical_output.err == reordered_output.err == ""
+    assert reordered_output.out == canonical_output.out.replace(str(canonical), str(reordered))
+    assert "n=2 p50=33.00 p95=48.30 p99=49.66 >40:1" in reordered_output.out
+    if not options:
+        spike = next(line for line in reordered_output.out.splitlines() if " prev " in line)
+        assert spike.split() == [
+            "25.00", "50.0", "cpu", "9.0", "gpu", "5.0", "prev", "12.0", "next", "16.0",
+        ]
+
+
+@pytest.mark.parametrize(("field", "options"), [
+    ("t_s", ()), ("frame_ms", ()), ("cpu_main_ms", ()), ("gpu_ms", ()),
+    ("t_s", ("--summary",)), ("frame_ms", ("--summary",)),
+])
+@pytest.mark.parametrize("problem", ["missing", "duplicate"])
+def test_invalid_required_column_rejects_csv_and_continues(
+    write_csv, invoke, field, options, problem
+):
+    invalid = write_csv([(0, 15), (25, 45)], "invalid.csv")
+    valid = write_csv([(0, 15), (25, 55)], "valid.csv")
+    lines = invalid.read_text(encoding="utf-8").splitlines()
+    header = lines[0].split(",")
+    if problem == "missing":
+        header[header.index(field)] = "unused"
+    else:
+        header[0] = field
+    invalid.write_text(",".join(header) + "\n" + "\n".join(lines[1:]) + "\n", encoding="utf-8")
+
+    expected_code, expected_output = invoke(*options, valid)
+    code, output = invoke(*options, invalid, valid)
+
+    assert expected_code == 0
+    assert code == 1
+    assert output.out == expected_output.out
+    assert output.err.splitlines() == [f"{invalid}: {problem} CSV field {field!r}"]
+
+
+@pytest.mark.parametrize("hardware_header", ["", ",cpu_main_ms,cpu_main_ms"])
+def test_summary_ignores_hardware_columns(tmp_path, invoke, hardware_header):
+    path = tmp_path / "summary.csv"
+    path.write_text(f"t_s,frame_ms{hardware_header}\n0,15\n25,50\n", encoding="utf-8")
+
+    code, output = invoke("--summary", path)
+
+    assert code == 0
+    assert output.err == ""
+    assert "n=1 p50=50.00 p95=50.00 p99=50.00 >40:1" in output.out
