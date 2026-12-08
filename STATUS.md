@@ -5145,3 +5145,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Gate 1–2 156/156, GIS 77/77, perf 285/285, audio 615/615 (jedno ostrzeżenie Welch). Dane fizyki 13 poprawnych przebiegów identyczne przed i po. Raport i dowody zapisano w obu katalogach artefaktów i zweryfikowano SHA-256.
 - Następny krok lidera po publikacji #12: `git log --oneline 1eaeea197..codex-b787-s25`, potem sonda CLI i oględziny DrivingLab High clear/overcast według WYNIKI.md. Kafle 0.
+
+## codex-b789-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty i historię parsera. B-789 otwarty. Lokalna sonda potwierdziła kody 0 dla 3/0 i 0/0 oraz 1 dla 0/3.
+- Następny krok po wdrożeniu parsera: `pwsh -NoProfile -File artifacts/codex-b789-s25/proba.ps1 po`.
