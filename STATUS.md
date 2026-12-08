@@ -4720,3 +4720,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Sześć prób CLI przed i po. Kontrola zachowuje 2139/2270 i 1/5. Oba cofnięcia dają kod 1, fizyczną linię 781 i oba znaczniki. Mieszana partia nadal raportuje poprawny ślad.
 - Obejrzano planszę CLI i archiwalne High clear/overcast. Zweryfikowano 15 centralnych artefaktów. Kafle do odświeżenia: 0. Świeże Unity i player #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12 — `git show 6732532a2`, następnie próba na kopii CSV playera według `artifacts/codex-b738-s25/WYNIKI.md`.
+
+### codex-b740-s25 · rozpoznanie
+- B-740 jest otwarte. Runda 167 dokumentuje wadę, a `load_pcm` nadal przyjmuje krótki odczyt bez sprawdzenia liczby bajtów. HANDOVER i pozostałe raporty nie zawierają odbioru poprawki.
+- Następny krok — po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/audio/tests/test_wiper_timing.py -k truncated`.
