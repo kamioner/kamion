@@ -8,6 +8,8 @@
 - Następny krok: po regresji audio uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 4. Testy audio 437/437, testy budżetowe 77/77.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','artifacts/codex-b743-s25/pomiar.py')`.
+- Krok 5. Porównano 7 prób na kopiach oraz 398 wierszy pełnego audytu. Zapisano i obejrzano PNG diagnostyki przed/po. WYNIKI.md zawiera instrukcję kontroli `AudioImportera` i propozycje wpisów.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b743-s25`.
 
 # STATUS neon-avenue-s24 (szpalery drzew przy drodze — koniec „klonów bliźniaków”, dopisek ADR 0352)
 
