@@ -5336,3 +5336,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 199 i ADR 0313. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-805. Walidacja pełnego bloku B-781 już istnieje.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b805-s25/proba.py','przed')`.
+
+- Krok 2. Próba bazowa, po 12 wywołań z FFmpeg i bez niego. Cisza i cichy ton dały kody 2/0/1 i plany +81/0/+9 dB. Ton i program mieszany: −17,90 i −18,24 LUFS. Dodano regresje przed poprawką.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests/test_lufs_calibrate.py')`.
