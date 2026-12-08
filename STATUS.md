@@ -5108,3 +5108,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono czystą gałąź i bazę `89454b458`, zasady repozytorium i raport rundy 186. Zakres to propozycje offline z dowodami.
 - Następny krok: `git ls-files 'scripts/*.py' 'tools/pcperf/*.py'`; sprawdzić kontrakty wejść i deduplikację w raportach.
+
+- Krok 2. Porównano kontrakty D83 i Gate 3 z poprzednimi rundami. Pominięto częściowy dowód startu, bo ADR 0266 dopuszcza zastępcze porównanie wektorów zdarzeń.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-backlog-r187-s25/proba.py artifacts/codex-backlog-r187-s25/dowody`.
