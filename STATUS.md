@@ -4934,3 +4934,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby potwierdziły dwie odrębne luki: impuls przeciwfazowy daje 0 zamiast 1 zdarzenia, a literówka w pojedynczym wierszu usuwa etap 1 z przypisania BDOT10k, przy niezmienionych 275 rekordach. Sprawdzono komplet 167 rund 10–176 i 1202 raporty.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Bramki GIS 77/77, przechwyt audio 32/32, licencje 66/66. Obejrzano archiwum High w obu pogodach i bazowe plansze. Skorygowano kolumnę z listą etapów na planszy atrybucji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-backlog-r177-s25/proba.py')`, następnie sprawdzić PNG i kopię raportu.
