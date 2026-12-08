@@ -4922,3 +4922,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI przyjmuje WAV z ubytkiem 44 100 próbek i bez diagnozy traci całe koło po usunięciu samego obciążenia. Zapisano dane wejściowe, wyjścia i porównania PNG.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_route_jolt.py tools/audio/tests/test_voice_qa.py`.
+
+## codex-backlog-r176-s25 · przekazanie
+
+- Krok 3. B-758 i B-759 opisane w WYNIKI.md z kryteriami i dowodami. Sprawdzono komplet rund 10–175. Testy celowane 227/227 i bramki GIS 77/77. Obejrzano PNG diagnostyczne i archiwum High w obu pogodach. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content -Encoding utf8 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r176-s25/WYNIKI.md`. Zlecić B-758 i B-759 osobno.
