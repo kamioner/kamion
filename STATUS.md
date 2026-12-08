@@ -4699,3 +4699,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - PCPerf i cztery bramki budżetowe GIS: 662 zaliczone. Audio: 426 i jedno ostrzeżenie Welch. `tools/perf`: 259. Wszystkie trzy zestawy zwróciły kod 0.
 - Obejrzano PNG przed/po i archiwalne High clear/overcast. WYNIKI.md, pomiary i logi skopiowano do centralnych artefaktów. Kafle do odświeżenia: brak. Unity, player i generatory świata: 0 uruchomień.
 - Następny krok lidera po publikacji #12 — `git show ca5466975`, potem próba na kopii pomiaru playera według `artifacts/codex-b736-s25/WYNIKI.md`.
+
+### codex-b739-s25 · rozpoznanie
+- B-739 jest otwarte. HANDOVER i raporty potwierdzają B-612 oraz B-671, a kod pod blokadą nadal sprawdza SHA pod ścieżką z manifestu bez porównania jej z kluczem. Runda 166 zmierzyła kod 0 dla zamiany i wspólnego WAV.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tests/audio/test_gps_process_pack.py','-k','retained_path')` po dodaniu regresji.
