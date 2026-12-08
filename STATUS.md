@@ -4851,3 +4851,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b751-s25 · walidacja okien WAV
 - Walidacja wszystkich okien poprzedza analizę. WAV 23 s z domyślnym lift daje kod 1 i 0 produktów. Jawne 16,5–23,0 s oraz domyślne okna WAV 26 s dają po 2 produkty. Kontrola 26 s zachowuje identyczny SHA-256 obu plików. Pięć dodatkowych wadliwych zakresów odrzucono.
 - Następny krok — `magick artifacts/codex-b751-s25/po/jawne/segments_spectrum.png -resize 960x artifacts/codex-b751-s25/po-23s.png` i porównanie z wykresem bazowym po zakończeniu bramek GIS, audio i perf.
+
+### codex-b751-s25 · bramki i przekazanie
+- GIS 77/77, audio 454/454 z jednym ostrzeżeniem Welch w voice QA, perf 263/263. Obejrzano trzy PNG. Raport i dowody skopiowano do centralnego artifacts/codex-b751-s25. Kafle do odświeżenia: 0. Świeże kadry Unity i odsłuch Win64 są UNVERIFIED.
+- Następny krok lidera po publikacji #12 — `git show 4e5218f40 -- tools/audio`, potem integracja i planowy odsłuch zgodnie z WYNIKI.md.
