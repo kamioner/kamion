@@ -5017,3 +5017,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, gałąź i raport rundy 181. Baza audytu to 89aba89fe. Kolejka zaczyna się od B-771.
 - Następny krok: `rg -n 'voice_qa|p99_gpu|gate12_telemetry|sweep/analyze' docs/owner/BACKLOG-S21.md HANDOVER.md` oraz deduplikacja względem archiwum.
+
+- Krok 2. Próby CLI potwierdziły cztery luki. Zmiana nazw dwóch śladów zmienia werdykt fizyki, powtórzenie pola D83 zwiększa próbę modelu z 3 do 4, a brak CSV i błędne metadane GPS przerywają pracę narzędzi. Sprawdzono 172/172 rund 10–181.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i oględziny PNG.
