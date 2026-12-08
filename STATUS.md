@@ -4774,3 +4774,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b742-s25 · przekazanie
 - Bramki zielone: szyba 39, pozostałe walidatory PNG 129, GIS 77, perf 263, audio 434 z jednym ostrzeżeniem Welch. Raport i 92 pozostałe pliki dowodowe zweryfikowane SHA-256 po skopiowaniu do centralnych artefaktów.
 - Następny krok lidera po publikacji #12 — `git diff 79109c88e..codex-b742-s25`, potem kontrola DrivingLab High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+### codex-b744-s25 · rozpoznanie
+- Historia audytu, HANDOVER i raporty potwierdzają otwarte B-744. Runda 169 odtworzyła pustą maskę zaliczaną jako PASS. Przejrzano ADR 0280 i przegląd felg s23.
+- Następny krok — przygotować próbki FBX i odtworzyć wynik bazowy poleceniem `blender -b --factory-startup --python-exit-code 2 --python artifacts/codex-b744-s25/proba.py -- przed`.
