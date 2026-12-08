@@ -4567,3 +4567,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Obejrzano PNG przed/po dla syntetycznych par clear i overcast oraz archiwalne kadry High. Kontrola zachowuje 2/2 i mediany 2,50 / 1,75. Kopie zmieniają kod 0 na 1 i odpadają z raportu, a trzecia kamera zachowuje 2,50.
 - Raport WYNIKI.md, logi i PNG są w artifacts/codex-b720-s25 w worktree oraz katalogu centralnym. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 08371b2ca..codex-b720-s25`, następnie odbiór High clear / overcast na istniejącym imporcie C według WYNIKI.md.
+
+### codex-b723-s25 · rozpoznanie i pomiar wejściowy
+- B-723 zgłoszono w rundzie 158. Historia kodu, HANDOVER i raporty nie wykazały wdrożenia. Sprawdzono ADR 0266 i B-226. Cztery próby dały kod 0. Wadliwe pole procesu zmieniło mediany VRAM 300 / 380 / 460 / 540 na 300 / 380 / 380 / 380 MiB.
+- Następny krok: włączyć ścisły odczyt obu CSV i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_boot_memory.py`.
