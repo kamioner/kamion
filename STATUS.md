@@ -5429,3 +5429,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Audyt etykietuje i rzutuje pełne składowe raz. Próg 100 dotyczy próbek w obrębie składowej. Zaktualizowano ADR 0022. Audyt i cztery bramki GIS: 178 zaliczonych (162,39 s).
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie `Push-Location tools/perf` i pytest przez wgpy.cmd.
+
+- Krok 4. Audio: 644 zaliczone, ostrzeżenie istniejącego testu voice_qa. Perf uruchomiony z tools/perf: 288 zaliczonych.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b817-s25/proba.py`.
