@@ -5088,3 +5088,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano strumieniową kontrolę struktury PNG i CRC do końca IEND, przed dekodowaniem przez Pillow. Testy analizatora 52/52, w tym obie strony i tryby, niepełny IEND i błędne piksele przy zgodnym CRC.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b782-s25/proba.ps1 po`, następnie testy GIS, perf i audio oraz przegląd archiwalnych PNG.
+
+- Krok 4. Po zmianie obie sondy archiwalne zwróciły 2 / 0 / 0 i zachowały po 9/9 SHA-256 istniejących wyników. Kontrola 0 / 4 / 9 zachowała 9/9 SHA-256 między rewizjami. Obejrzano osiem archiwalnych kadrów na dwóch planszach. Szyba i GIS 129/129, perf 285/285.
+- Następny krok po zakończeniu audio i zapisaniu raportu: `Copy-Item artifacts/codex-b782-s25 -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse` i porównanie SHA-256.
