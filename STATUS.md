@@ -4962,3 +4962,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Symulator kieruje WAV wielokanałowy do istniejącej ścieżki `invalid` z liczbą wykrytych kanałów. Dopisano kontrakt do ADR 0286 i trzy warianty do regresji raportu częściowego.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie sprawdzić cztery WAV rundy 178 i bramki GIS.
+
+- Krok 3. Odtworzono 4 próby na WAV rundy 178. Stereo 0 → 1, pomiary 6 → 5. Mono 25,8 dB / 15,6 dB i PNG identyczny bajtowo. Obejrzano raporty przed i po oraz archiwalne kadry High clear i overcast.
+- Następny krok: odebrać wyniki pytest audio i GIS, następnie zapisać `artifacts/codex-b763-s25/WYNIKI.md` i skopiować dowody do centralnych artefaktów.
