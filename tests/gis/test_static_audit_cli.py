@@ -290,6 +290,39 @@ def test_road_sky_strict_preserves_valid_camera_with_black_box_in_batch(tmp_path
     assert "median sky RGB 180/180/180 (mean 180, B-R +0, n=2)" in result.out
 
 
+@pytest.mark.parametrize("nonblack", [(0, 4), (0, 2, 4, 6), (0, 2, 4, 6, 7)],
+                         ids=["minority", "half", "majority"])
+def test_road_sky_caps_filtered_coverage_at_native_roi(nonblack, tmp_path, monkeypatch, capsys):
+    image = Image.new("RGB", (1280, 720), (80,) * 3)
+    tile = Image.new("RGB", (8, 180))
+    for column in nonblack:
+        tile.paste((8,) * 3, (column, 0, column + 1, tile.height))
+    # Nonblack pixels outside every edge of the ROI must not count.
+    for x in range(320, 960, tile.width):
+        image.paste(tile, (x, 360))
+    image.save(tmp_path / "route-a.png")
+
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [
+        str(script), "frames", str(tmp_path), "--only", "route-a", "--require-road",
+        "--box", "0.25,0.5,0.75,0.75",
+    ])
+    native_share = len(nonblack) / tile.width
+    if native_share <= 0.5:
+        with pytest.raises(SystemExit) as exc:
+            runpy.run_path(str(script), run_name="__main__")
+        assert exc.value.code == 2
+        result = capsys.readouterr()
+        assert "median road RGB - (n=0)" in result.out
+        assert f"{tmp_path}: frame 'route-a': road: {native_share:.0%} qualifying pixels" in result.err
+        assert f"RGB 0/0/0 excluded ({1 - native_share:.6%} of road box)" in result.err
+    else:
+        runpy.run_path(str(script), run_name="__main__")
+        result = capsys.readouterr()
+        assert "median road RGB 5/5/5 (mean 5, B-R +0, n=1)" in result.out
+        assert not result.err
+
+
 @pytest.mark.parametrize("kind", ["zero", "half", "palette", "one-pixel"])
 def test_road_sky_requires_native_frame_opacity(kind, tmp_path, monkeypatch, capsys):
     bad = tmp_path / "route-a.png"
