@@ -4871,3 +4871,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b753-s25 · walidacja sygnału
 - el_verify sprawdza próbki przed pomiarem. Odrzucony efekt ma nazwę, ścieżkę i diagnozę w verify.json. Zapis wymaga ścisłego JSON. Dodano regresję nadpisania raportu oraz przypadku zerowej energii HF na szwie poprawnej pętli.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b753-s25/proba.py','po')`, potem pełny zestaw audio, cztery bramki GIS i tools/perf.
+
+### codex-b753-s25 · próba po poprawce
+- Cisza, stały sygnał i WAV z NaN: kod 1, po 24/25 i 25 rekordów w ścisłym JSON bez metryk szwu w rekordzie błędu. Próby stałego sygnału i NaN zastąpiły poprawny raport. Kontrola 25/25 z identycznym SHA-256 verify.json, cztery wiersze barwy i poprawny --timbre-only.
+- Następny krok — odczytać `Get-Content artifacts/codex-b753-s25/kody.txt` po zakończeniu pełnej sekwencji testów.
