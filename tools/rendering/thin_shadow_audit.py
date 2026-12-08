@@ -103,7 +103,21 @@ def load_glb(path):
 
 
 def accessor_elements(js, bin0, source, dtype, shape, *, packed=False):
-    bv = js["bufferViews"][source["bufferView"]]
+    view_index = source.get("bufferView")
+    views = js.get("bufferViews", [])
+    if type(view_index) is not int or not 0 <= view_index < len(views):
+        raise ValueError(f"invalid bufferView index {view_index!r}")
+    bv = views[view_index]
+    buffer_index = bv.get("buffer")
+    buffers = js.get("buffers", [])
+    ref = f"bufferView {view_index}, buffer index {buffer_index!r}"
+    if type(buffer_index) is not int:
+        raise ValueError(f"{ref}: expected an integer")
+    if not 0 <= buffer_index < len(buffers):
+        raise ValueError(f"{ref}: outside [0, {len(buffers)})")
+    if buffer_index != 0 or "uri" in buffers[0] or not bin0:
+        raise ValueError(f"{ref}: expected the embedded BIN buffer (index 0 without URI)")
+
     view_offset = bv.get("byteOffset", 0)
     view_end = view_offset + bv.get("byteLength", len(bin0) - view_offset)
     if not 0 <= view_offset <= view_end <= len(bin0):
@@ -323,10 +337,11 @@ def main():
                 raise ValueError("no triangles with positive 3D area")
             geometry.append((name, tris))
         except ValueError as exc:
+            error = f'GLB "{a.glb}", prototype {name!r}, {exc}'
             report.update(measurement_status="no_measurement", glb=a.glb, only=a.only,
-                          empty_reason="invalid_geometry")
+                          empty_reason="invalid_geometry", error=error)
             write_report(out, report)
-            ap.error(f'GLB "{a.glb}", prototype {name!r}, {exc}')
+            ap.error(error)
 
     missing_thin = []
     unexpected_thin = []
