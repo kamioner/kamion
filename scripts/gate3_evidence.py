@@ -166,17 +166,23 @@ def srgb_luma(rgb: np.ndarray) -> np.ndarray:
     return rgb[..., 0] * 0.2126 + rgb[..., 1] * 0.7152 + rgb[..., 2] * 0.0722
 
 
+def valid_albedo_color(color: object) -> bool:
+    if not isinstance(color, list) or len(color) != 3:
+        return False
+    try:
+        return all(type(component) in (int, float) and math.isfinite(component) for component in color)
+    except OverflowError:
+        return False  # An integer outside the float range cannot be measured.
+
+
 # ---------------------------------------------------------------- checks
 def check_albedo(audit: dict, repo: Path, out: Path) -> dict:
     mats = audit["materials"]
     rows, glob_hist, glob_w = [], np.zeros(256), 0.0
-    texture_errors = []
+    texture_errors, color_errors = [], []
     def enc(x):
         return np.where(x <= 0.0031308, x * 12.92, 1.055 * np.power(np.maximum(x, 1e-9), 1 / 2.4) - 0.055) * 255
     for m in mats:
-        base = np.array(m["base_color_srgb"], dtype=np.float64)
-        if m["shader"] in LINEAR_BASECOLOR_SHADERS:            # stored value is linear: encode (0.11 linear = sRGB 92)
-            base = enc(base / 255)
         if m["name"] in PROCEDURAL_LINEAR:                     # evaluate the shader's own colours, not the white _BaseColor
             e = enc(np.array(PROCEDURAL_LINEAR[m["name"]]))
             lum = srgb_luma(e)
@@ -184,6 +190,14 @@ def check_albedo(audit: dict, repo: Path, out: Path) -> dict:
             rows.append({"name": m["name"], "shader": m["shader"], "textured": False, "procedural": True, "mean_srgb": round(float(lum.mean()), 1),
                          "p1": round(float(lum.min()), 1), "p99": round(float(lum.max()), 1), "outside_frac": 0.0, "status": "PASS" if ok else "FAIL"})
             continue
+        color = m.get("base_color_srgb")
+        if not valid_albedo_color(color):
+            color_errors.append({"name": m["name"], "path": m.get("path", ""), "field": "base_color_srgb",
+                                 "reason": "expected an array of three finite JSON numbers"})
+            continue
+        base = np.array(color, dtype=np.float64)
+        if m["shader"] in LINEAR_BASECOLOR_SHADERS:            # stored value is linear: encode (0.11 linear = sRGB 92)
+            base = enc(base / 255)
         weight = max(float(m["area_m2"]), 1.0)
         exempt = bool(ALBEDO_EXEMPT.search(m["name"]))
         if m["base_map"]:
@@ -225,9 +239,10 @@ def check_albedo(audit: dict, repo: Path, out: Path) -> dict:
     draw_histogram(glob_hist / max(glob_w, 1e-9), out / "albedo_histogram.png")
     fails = [r for r in rows if r["status"] == "FAIL"]
     warns = [r for r in rows if r["status"] == "WARN"]
-    return {"verdict": "FAIL" if fails or texture_errors else "PASS", "exempt": [r["name"] for r in rows if r["status"] == "EXEMPT"],
+    return {"verdict": "FAIL" if fails or texture_errors or color_errors else "PASS", "exempt": [r["name"] for r in rows if r["status"] == "EXEMPT"],
             "exempt_rule": ALBEDO_EXEMPT.pattern,
             "texture_errors": texture_errors,
+            "color_errors": color_errors,
             "rule": f"material albedo (source texel x base colour, sRGB luma) mean inside [{ALBEDO_LO},{ALBEDO_HI}] and <= {ALBEDO_FAIL_FRAC:.0%} of texels outside it (WARN above {ALBEDO_WARN_FRAC:.0%}); source alpha below 128 of 255 ignored",
             "materials_checked": len([r for r in rows if r["status"] not in ("SKIP", "EXEMPT")]), "fail": len(fails), "warn": len(warns),
             "failing": sorted(fails, key=lambda r: -r["outside_frac"])[:25], "warning": sorted(warns, key=lambda r: -r["outside_frac"])[:15],
@@ -839,9 +854,11 @@ def write_md(res: dict, out: Path):
         elif k == "albedo_histogram":
             L += [f"{c['materials_checked']} materials measured, {c['fail']} outside the limit, {c['warn']} WARN, "
                   f"{len(c['texture_errors'])} required maps unavailable, {len(c['exempt'])} exempt (`{c['exempt_rule']}`). "
-                  f"Histogram: `{c['histogram_png']}`.", ""]
+                  f"{len(c['color_errors'])} invalid material colours. Histogram: `{c['histogram_png']}`.", ""]
             for r in c["texture_errors"]:
                 L.append(f"- FAIL {r['name']}: {r['reason']} albedo texture `{r['path']}`")
+            for r in c["color_errors"]:
+                L.append(f"- FAIL {r['name']} (`{r['path'] or '(no asset path)'}`), field `{r['field']}`: {r['reason']}.")
             for r in c["failing"][:12]:
                 L.append(f"- FAIL {r['name']}: mean {r['mean_srgb']}, p1 {r['p1']}, p99 {r['p99']}, {r['outside_frac']:.1%} outside")
         elif k == "texel_density":
