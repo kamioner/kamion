@@ -5150,3 +5150,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły projektu, rozdział 06 i raport rundy 189. Inwentarz zawiera 1246 wcześniejszych raportów. Zakres obejmuje narzędzia offline poza ścieżką budowy #12.
 - Następny krok: `rg -n 'DictReader|isfinite|def ' tools/pcperf scripts/gate3_evidence.py tools/audio/gps/voice_qa.py`.
+
+- Krok 2. B-305 już pokrywa pusty katalog audytu GPS. Kandydaci do prób CLI obejmują próg klatek w PCPerf (ADR 0266) i uszkodzoną składową koloru w audycie Gate 3 (docs/06 i ADR 0103).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r190-s25/proba.py artifacts/codex-backlog-r190-s25/dowody`.
