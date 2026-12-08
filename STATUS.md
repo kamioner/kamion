@@ -5082,3 +5082,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 185, HANDOVER i ADR 0313. Na bazie `f35393953` kalibrator przekazuje sklejone okna do pomiaru bez kontroli 400 ms.
 - Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B', '-X', 'utf8', 'artifacts/codex-b781-s25/proba.py', 'przed')`.
+
+- Krok 2. Próba bazowa na WAV float32 dała kod 0 we wszystkich 15 przebiegach, również poniżej 400 ms i bez FFmpeg.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B', '-X', 'utf8', 'artifacts/codex-b781-s25/proba.py', 'po')`.
