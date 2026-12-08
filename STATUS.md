@@ -1,3 +1,8 @@
+## codex-b755-s25 · poprawka
+
+- Krok 3. Wspólny pomiar am() daje [0.0, null] dla cyfrowej ciszy. Cztery testy celowane przeszły. Porównanie trzech prób potwierdziło identyczne WAV, widma i RMS.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, potem bramki GIS w slocie heavy i pytest z tools/perf.
+
 ## codex-b755-s25 · regresja
 
 - Krok 2. Baza odtwarza 1,953125 Hz w niemym turbo, miksie i referencji. Nowe próby: 3 oczekiwane porażki, B-567 zielone.
