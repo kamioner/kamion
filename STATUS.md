@@ -5074,3 +5074,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Próby na śladzie `keylc80` dały po poprawce 6 odrzuceń (kod 2, linia 1501, 0 PNG) i 2 poprawne przebiegi (kod 0, PNG z SHA-256 jak w bazie). Obejrzano oba wykresy. Perf 285/285.
 - Następny krok: odbierz wyniki uruchomionych testów GIS i audio, następnie `Copy-Item artifacts/codex-b778-s25 -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` po zapisaniu WYNIKI.md.
+
+- Krok 5. GIS 77/77, audio 603/603 (1 ostrzeżenie w teście voice_qa). WYNIKI.md z PNG, porównaniem SHA-256, logami i proponowanym wpisem opublikowano w centralnym katalogu dowodów i sprawdzono zgodność plików. Unity High clear/overcast ma status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `git log --oneline 90e72b795..codex-b778-s25`, następnie integracja i planowa kontrola sterowania i lusterka według WYNIKI.md.
