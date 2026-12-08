@@ -4948,3 +4948,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Walidacja statusu wskazuje początek fizycznego rekordu CSV. Dodano regresje dla literówki i pustego pola, z poprzednim indeksem i bez niego, także po pustej linii i rekordzie wieloliniowym.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/licenses/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Dziesięć prób CLI na kopiach D67 zaliczonych. Kod dla literówki i pustego pola 0 → 1, poprawny indeks 275 rekordów zachował SHA-256. Pytest licencji, dystrybucji i bramek GIS: 767 zaliczonych. Obejrzano PNG przed/po i archiwum High clear/overcast, porównano SHA-256 wszystkich 45 plików przekazanych do centralnych artefaktów.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b761-s25`, potem odbiór atrybucji Win64 według `artifacts/codex-b761-s25/WYNIKI.md`. Świeże kadry #12 i player UNVERIFIED. Kafle do odświeżenia: 0.
