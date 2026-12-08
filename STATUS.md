@@ -5037,3 +5037,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. W siedmiu partiach z brakiem zachowano 2/2 podsumowania i usunięto 7/7 tracebacków. Wszystkie dziewięć wyjść stdout po zmianie zgadza się z kontrolą. Obejrzano PNG przed/po i archiwalną planszę High w obu pogodach.
 - Perf 269/269. Następny krok: `Get-Content artifacts/codex-b773-s25/dowody/pytest-gis.log,artifacts/codex-b773-s25/dowody/pytest-audio.log -Tail 10`, a następnie publikacja raportu.
+
+- Krok 4. GIS 77/77, audio 547/547 z jednym ostrzeżeniem Welch w test_voice_qa. Opublikowano WYNIKI.md i dowody z weryfikacją SHA-256. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0. Świeże kadry i telemetria #12 mają status UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git log --oneline da6c0867e..codex-b773-s25`, potem integracja i powtórzenie skanu na zachowanym CSV według WYNIKI.md.
