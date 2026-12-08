@@ -4827,3 +4827,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b749-s25 · obsługa zakresu CLI
 - Granice sprawdzane przed renderem, odcinek wycinany z pełnego miksu na siatce 48 kHz. 16 prób regresyjnych sprawdza PCM, granice, filtry i odrzucanie błędnych żądań przed zapisem.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem pełne audio, perf i dowody WAV.
+
+### codex-b749-s25 · bramki offline
+- GIS 77, audio 453 (jedno ostrzeżenie Welch), perf 263. Wszystkie zestawy zakończyły się kodem 0.
+- Następny krok — uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','tools/audio/idle_render.py','artifacts/codex-b749-s25/dowody/miks.csv','artifacts/codex-b749-s25/dowody/po/zakres.wav','--t0','0.50','--t1','1.50')`, następnie porównać WAV i obejrzeć planszę PNG.
