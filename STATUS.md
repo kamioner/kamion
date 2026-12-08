@@ -4635,3 +4635,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b728-s25 · przekazanie
 - Łącznie 936 testów zaliczonych (SBS/GIS 259, audio 418, perf 259). Audio zgłosiło jedno ostrzeżenie Welch. WYNIKI.md zawiera dowody, kroki odbioru i propozycje wpisów. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `git diff f3e08e8c3..codex-b728-s25 -- tools/refs/sbs_report.py tools/refs/sbs_report_template.html tests/gis/test_sbs_report.py docs/adr/0111-sbs-evidence-confidence.md`, następnie odbiór na istniejącym imporcie C według WYNIKI.md.
+
+### codex-backlog-r163-s25 · rozpoznanie
+- Przeczytano zasady, raport rundy 162 oraz ADR 0195 i 0291. Zindeksowano 1160 raportów, w tym 153 rundy. Do prób wybrano powtórzenia straight080 i jednoznaczność deklaracji obrazu w planie D3D.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r163-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts' artifacts/codex-backlog-r163-s25/dowody`.
