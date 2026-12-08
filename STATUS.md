@@ -4663,3 +4663,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r165-s25
 - Krok 1. Przeczytano reguły i raport rundy 164. Zindeksowano 1166 raportów, w tym 155 wymaganych rund 10–164. Zakres obejmuje propozycje do backlogu, bez zmian produktu.
 - Następny krok: `rg -n 'add_argument|def main|DictReader|json.load' tools/pcperf tools/perf tools/audio scripts` i porównanie kandydatów z wcześniejszymi pozycjami.
+- Krok 2. Próby istniejących CLI odtworzyły B-736 (referencyjne 720p z flagą ma PASS i zaliczenie bramki) oraz B-737 (pięć skopiowanych zdarzeń zalicza drugi rodzaj startu). Zapisano 15 reprodukcji, historię i porównanie z wcześniejszymi pozycjami.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
