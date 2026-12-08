@@ -5065,3 +5065,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Na bazie `90e72b795` pozycja otwarta. Raport rundy 184 to jedyny znaleziony raport z B-780. HANDOVER nie potwierdza realizacji, a `load_glb` przekazuje akcesorom cały ogon pliku.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-b780-s25/proba.py przed` po zapisaniu reproduktora.
+
+- Krok 2. Próby przed zmianą potwierdziły kod 0 i 94,6% dla 68/72 B. Zapisano oba tryby CLI oraz wynik kontrolny `signal_mast`.
+- Następny krok po wdrożeniu walidacji chunków: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/rendering/test_thin_shadow_audit.py`.
