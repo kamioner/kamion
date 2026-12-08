@@ -398,9 +398,14 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
     mpath = out_dir / MANIFEST_NAME
     if mpath.is_file():
         try:
-            manifest = json.loads(mpath.read_text(encoding="utf-8-sig"))
+            payload = json.loads(mpath.read_text(encoding="utf-8-sig"))
         except (ValueError, OSError) as e:
             problems.append(f"{MANIFEST_NAME} unreadable: {e}")
+        else:
+            if isinstance(payload, dict):
+                manifest = payload
+            else:
+                problems.append(f"{MANIFEST_NAME}: expected a JSON object at the root")
     else:
         problems.append(f"{MANIFEST_NAME} missing")
     settle_timeouts = 0
@@ -419,8 +424,16 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
                 problems.append(f"manifest lighting mismatch: got {manifest_lighting!r}, expected {lighting!r}")
         if manifest.get("run") != run_id:
             problems.append(f"manifest run {manifest.get('run')!r} != {run_id!r} (stale folder?)")
-        shots = manifest.get("shots") or []
-        ok_shots = [s for s in shots if s.get("status") in ("OK", "TIMEOUT") and s.get("file")]
+        shots = manifest.get("shots")
+        if not isinstance(shots, list):
+            problems.append(f"{MANIFEST_NAME}: shots must be a JSON array")
+            shots = []
+        ok_shots = []
+        for index, shot in enumerate(shots):
+            if not isinstance(shot, dict):
+                problems.append(f"{MANIFEST_NAME}: shots[{index}] must be a JSON object")
+            elif shot.get("status") in ("OK", "TIMEOUT") and shot.get("file"):
+                ok_shots.append(shot)
         ok_files = sorted(s["file"] for s in ok_shots)
         if ok_files != sorted(png_sizes):
             problems.append(f"manifest lists {len(ok_files)} frame(s), folder holds {len(png_sizes)} PNG")

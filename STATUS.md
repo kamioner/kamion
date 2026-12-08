@@ -5043,3 +5043,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda porównała sześć wejść na obu wersjach CLI. Wszystkie cztery wejścia niejednoznaczne po zmianie dają FAIL i powtarzalność INCOMPLETE. Kontrole pojedyncze i pozostałe próby mieszane zachowały wyniki. Obejrzano PNG przed/po i zweryfikowano kopię WYNIKI.md oraz dowodów w centralnych artifacts. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b771-s25`. Planową kontrolę 0–80–0 i Visual QA DrivingLab High clear/overcast opisano w `artifacts/codex-b771-s25/WYNIKI.md`.
+
+## codex-b775-s25 · walidacja manifestu Gate 3
+
+- Krok 1. Przeczytano zasady, ADR 0246, HANDOVER i raport rundy 183. Na bazie `fdd59e91c` pozycja jest otwarta. `null` omija sprawdzenie manifestu, a tablica i element `shots` równy `null` wywołują wyjątek.
+- Następny krok: `git show fdd59e91c:scripts/g3_poses.py` jako baza prób CLI z wejściami rundy 183 i dodatkowymi wariantami struktury manifestu.
+
+- Krok 2. Sonda CLI przed zmianą na 17 wejściach. `null` zwrócił kod 0 przy 1 PNG, 11 błędnych struktur zakończyło się tracebackiem, brak i urwany manifest zachowały kod 6. Wyniki w `artifacts/codex-b775-s25/dowody/przed/wyniki.json`.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gate3/test_g3_poses.py`.
+
+- Krok 3. Wdrożono walidację obiektu manifestu, tablicy `shots` i obiektów ujęć. Testy `test_g3_poses.py` 61 zaliczonych, 6 pominiętych. Sonda potwierdziła 16 kodów 6 i kod 0 dla kontroli, wszystkie z 1 PNG i pustym stderr.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie testy perf i audio.
+
+- Krok 4. Gate 3 215 zaliczonych, 6 pominiętych na Windows. GIS 77/77, perf 269/269, audio 555/555. Obejrzano obie plansze przed i po oraz archiwalne ujęcia High clear/overcast z tej samej pozy G3.
+- Następny krok po zapisaniu raportu: `Copy-Item artifacts/codex-b775-s25 -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` i porównanie SHA-256 plików.
+
+- Krok 5. Opublikowano `artifacts/codex-b775-s25/WYNIKI.md` z obrazami, pomiarami, proponowanym wpisem i instrukcją odbioru po #12. Porównano SHA-256 wszystkich 181 plików z kopią centralną. Kafle do odświeżenia 0. Świeże renderowanie oraz odbiór playera mają status UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git log --oneline fdd59e91c..codex-b775-s25`, następnie integracja i kontrola High clear/overcast według WYNIKI.md.

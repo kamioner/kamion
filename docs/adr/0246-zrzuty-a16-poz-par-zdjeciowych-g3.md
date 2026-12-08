@@ -106,6 +106,9 @@ i było identyczne z `--lighting`. Brak, nieznana wartość i rozbieżność maj
 Kontrola B-476 porównuje wymiary z IHDR poprawnego PNG z `shots[].width` i `shots[].height` wpisu o tej samej
 nazwie pliku (`OK` lub `TIMEOUT`). Brak, nieprawidłowa wartość lub rozbieżność daje kod 6 i komunikat w `problems`.
 Rozmiar z manifestu uwzględnia szerokość wybraną przez `-Width`.
+Kontrola B-775 wymaga obiektu JSON w `manifest.json`, tablicy `shots` i obiektu w każdym jej elemencie.
+Błąd struktury daje werdykt JSON i kod 6. `problems` wskazuje plik oraz pole `shots` lub indeks liczony od zera,
+gdy błąd dotyczy ujęcia. Werdykt nadal podaje liczbę znalezionych PNG.
 `-DryRun` drukuje plan i linie poleceń bez exe i bez Windows.
 
 P2 z recenzji s22 (`REVIEW-2026-11-15-s22-code-116.md`):
