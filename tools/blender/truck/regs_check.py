@@ -5,7 +5,7 @@
 Input = the dumps of tools/blender/truck/regs_audit.py. Requirements = the artist table in
 docs/reports/REVIEW-2026-11-13-s17-mistral-r8-p4.md par. 5 + research/gptpro/p4-truck-regulations/manifest.csv (ids
 P4-nnn below). Rows marked O / UNVERIFIED in that table are NOT checked here (ADR 0175 lists them). Exit code 1 when a
-row fails. Pure Python (no bpy): also imported by tests/physics/test_truck_regs.py.
+row fails, 2 when input validation fails. Pure Python (no bpy): also imported by tests/physics/test_truck_regs.py.
 """
 import argparse
 import json
@@ -364,6 +364,19 @@ def to_md(rows):
     return "\n".join(out) + "\n"
 
 
+def load_vehicle_input(parser, vehicle, path):
+    try:
+        with open(path, encoding="utf-8") as source:
+            data = json.load(source)
+    except (OSError, ValueError) as err:
+        parser.error(f"--{vehicle} {path!r}: {err}")
+
+    section = data.get(vehicle) if isinstance(data, dict) else None
+    if not isinstance(section, dict) or not section:
+        parser.error(f"--{vehicle} {path!r}: expected a non-empty JSON object in section {vehicle!r}")
+    return section
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--tractor")
@@ -371,8 +384,10 @@ def main():
     p.add_argument("--md")
     p.add_argument("--json")
     a = p.parse_args()
-    tr = json.load(open(a.tractor, encoding="utf-8"))["tractor"] if a.tractor else None
-    tl = json.load(open(a.trailer, encoding="utf-8"))["trailer"] if a.trailer else None
+    if a.tractor is None and a.trailer is None:
+        p.error("provide at least one of --tractor or --trailer")
+    tr = load_vehicle_input(p, "tractor", a.tractor) if a.tractor is not None else None
+    tl = load_vehicle_input(p, "trailer", a.trailer) if a.trailer is not None else None
     rows = run(tr, tl)
     bad = [x for x in rows if not x["ok"]]
     if a.md:

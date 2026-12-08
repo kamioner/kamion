@@ -4806,3 +4806,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b747-s25 · próby przed poprawką
 - CLI zwróciło 0 dla pustego ciągnika z poprawną naczepą (107/107), pustej naczepy z poprawnym ciągnikiem (76/76) i braku wejść (0/0). We wszystkich przypadkach zapisało oba raporty. Próba braku lampy dała kod 1 i 106/107.
 - Następny krok — dodać walidację na wejściu CLI i uruchomić `pwsh -NoProfile -File artifacts/codex-b747-s25/proba.ps1 -Etap po`.
+
+### codex-b747-s25 · walidacja CLI
+- Walidacja odrzuciła 29/29 niepoprawnych wywołań kodem 2 przed zapisem. Raporty trzech poprawnych konfiguracji i próby braku lampy są identyczne bajtowo z bazą. Pytest wyposażenia: 38 zaliczonych.
+- Następny krok — uruchomić `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, audio skryptem rundy 16 i perf z tools/perf.
