@@ -1,3 +1,4 @@
+import json
 import runpy
 import shutil
 
@@ -43,6 +44,49 @@ def test_invalid_county_status_stops_cli_before_index_write(tmp_path, status, pr
         runpy.run_path(str(script), run_name="__main__")
 
     assert failure.value.code == f"{table}:5: invalid status {status!r}; expected 'LOKALNIE'"
+    if previous_index is None:
+        assert not index.exists()
+    else:
+        assert index.read_bytes() == previous_index
+
+
+@pytest.mark.parametrize(("datasets", "diagnostic"), [
+    (None, "missing required keys: datasets.NMT, datasets.ORTO"),
+    ({}, "missing required keys: datasets.NMT, datasets.ORTO"),
+    ({"NMT": "nmt"}, "missing required keys: datasets.ORTO"),
+    ({"ORTO": "orto"}, "missing required keys: datasets.NMT"),
+    ({"NMT": "nmt", "ORTO": ""}, "datasets.ORTO must name a source manifest"),
+    ({"NMT": "nmt", "ORTO": "absent"}, "datasets.ORTO references missing source manifest absent.json"),
+])
+@pytest.mark.parametrize("previous_index", [None, b"previous index\r\n"])
+def test_invalid_availability_stops_cli_before_index_write(tmp_path, datasets, diagnostic, previous_index):
+    script = tmp_path / "tools/licenses/stage_sources.py"
+    script.parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / "tools/licenses/stage_sources.py", script)
+
+    plan = tmp_path / "Data/Plans/d67-etap1"
+    plan.mkdir(parents=True)
+    (plan / "cache.csv").write_text("manifest\n", encoding="utf-8")
+    (plan / "paczki-powiatowe.csv").write_text("status\n", encoding="utf-8")
+    (plan / "queue.csv").write_text("tile\nawaiting-data\noffline\n", encoding="utf-8")
+
+    manifest = tmp_path / "Data/SourceManifests/offline.gugik-availability.json"
+    manifest.parent.mkdir()
+    payload = {"products": {"NMT": [{}], "ORTO": [{}], "NMPT": []}}
+    if datasets is not None:
+        payload["datasets"] = datasets
+    manifest.write_text(json.dumps(payload), encoding="utf-8")
+    (manifest.parent / "nmt.json").write_text("{}", encoding="utf-8")
+
+    index = tmp_path / "docs/LICENSES-ETAPY.md"
+    index.parent.mkdir()
+    if previous_index is not None:
+        index.write_bytes(previous_index)
+
+    with pytest.raises(SystemExit) as failure:
+        runpy.run_path(str(script), run_name="__main__")
+
+    assert failure.value.code == f"{manifest}: {diagnostic}"
     if previous_index is None:
         assert not index.exists()
     else:

@@ -55,6 +55,26 @@ def county_source_ids(path):
             yield f'gugik-{row["paczka"]}-{row["teryt"]}'
 
 
+def availability_source_ids(path):
+    availability = read_json(path)
+    products = availability.get("products", {})
+    datasets = availability.get("datasets", {})
+    if not isinstance(datasets, dict):
+        raise ValueError(f"{path}: 'datasets' must be a mapping")
+
+    missing = [product for product, records in products.items() if records and product not in datasets]
+    if missing:
+        keys = ", ".join(f"datasets.{product}" for product in sorted(missing))
+        raise ValueError(f"{path}: missing required keys: {keys}")
+
+    for product, source in datasets.items():
+        if not isinstance(source, str) or not source.strip():
+            raise ValueError(f"{path}: datasets.{product} must name a source manifest")
+        if not (MANIFESTS / f"{source}.json").is_file():
+            raise ValueError(f"{path}: datasets.{product} references missing source manifest {source}.json")
+    return datasets.values()
+
+
 def stage_sources():
     stages_by_id = defaultdict(set)
     for source, stages in EXTRA_SOURCES.items():
@@ -66,7 +86,7 @@ def stage_sources():
         for row in read_csv(plan / "queue.csv"):
             availability = MANIFESTS / f'{row["tile"]}.gugik-availability.json'
             if availability.is_file():
-                ids.update(read_json(availability).get("datasets", {}).values())
+                ids.update(availability_source_ids(availability))
         for source in ids:
             stages_by_id[source].add(stage)
     return dict(sorted(stages_by_id.items()))

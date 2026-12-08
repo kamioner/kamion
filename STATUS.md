@@ -4984,3 +4984,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Zweryfikowano SHA-256 71 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0. Świeże kadry i przejazd Win64 mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 981667cf9..codex-b762-s25`, następnie planowy przejazd DrivingLab straight080 według WYNIKI.md.
+
+## codex-b765-s25 · B-765
+
+- Krok 1. Raport rundy 179, B-334, HANDOVER i ADR 0230 sprawdzone. Baza 18146e673 wciąż pomija 2 przypięcia przy braku mapy w manifeście DW678.
+- Następny krok po dodaniu walidacji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tools/licenses/tests/test_stage_sources.py`.
+
+- Krok 2. Generator sprawdza klucze produktów z danymi i rozwiązywalność wskazanych manifestów przed zapisem indeksu. Dodano regresje dla wywołania CLI z wcześniejszym indeksem i bez niego.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tools/licenses/tests`.
+
+- Krok 3. Zapisano 20 prób CLI na kopiach metadanych. Wadliwe warianty dawały 0 i 273–274 wiersze, po poprawce dają 1 i zachowują poprzedni plik albo nie tworzą nowego. Pełne dane dają identyczne 275 wierszy. Obejrzano planszę i archiwum High w obu pogodach.
+- Licencje 82/82, GIS 77/77, perf 263/263. Następny krok: `Get-Content artifacts/codex-b765-s25/dowody/pytest-audio.log -Tail 10`, potem publikacja WYNIKI.md.
+
+- Krok 4. Audio 495/495, jedno ostrzeżenie Welch z testu voice_qa. Opublikowano WYNIKI.md i dowody z weryfikacją SHA-256. Kafle do odświeżenia: 0. Kontrola playera Win64 pozostaje UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git log --oneline 18146e673..codex-b765-s25`, potem kontrola „Informacji” według WYNIKI.md.
