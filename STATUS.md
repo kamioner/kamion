@@ -5145,3 +5145,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zweryfikowano sześć wejść i wyników, obejrzano plansze PNG przed/po i sprawdzono SHA-256 źródłowych kadrów High clear/overcast. GIS 77/77, perf 285/285. Kafle 0.
 - Następny krok: `Get-Content artifacts/codex-b788-s25/dowody/pytest-audio.log -Tail 10`, po zakończeniu audio uzupełnić WYNIKI.md i skopiować artefakty.
+
+- Krok 5. Audio 615/615, jedno ostrzeżenie Welch. WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono według SHA256SUMS.txt.
+- Następny krok lidera po publikacji #12: `git diff 1eaeea197..codex-b788-s25 -- tools/licenses`, następnie odbiór audytu i planowa kontrola Unity według WYNIKI.md. Kafle 0.
