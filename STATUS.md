@@ -5026,3 +5026,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 544/544, jedno ostrzeżenie Welch z testu `voice_qa`. Potwierdzono rzeczywiste kody procesu 0 → 1 i zgodność zapisanych tabel. Opublikowano i sprawdzono SHA-256 raportu oraz dowodów. Kafle do odświeżenia 0. Świeże kadry i odsłuch Win64 mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 89aba89fe..codex-b769-s25`, następnie integracja oraz kontrola według WYNIKI.md.
+
+## codex-b774-s25 · B-774
+
+- Krok 1. Przeczytano reguły, ADR 0328, HANDOVER i raporty rundy 182 oraz B-674/B-735. Baza da6c0867e nadal przerywa audyt przed pierwszym WAV przy błędzie całych metadanych. Raporty potwierdzają tylko odbiór walidacji pojedynczych wpisów.
+- Następny krok: git show da6c0867e:tools/audio/gps/voice_qa.py jako baza offline przed walidacją metadanych.
