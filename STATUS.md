@@ -4875,3 +4875,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b753-s25 · próba po poprawce
 - Cisza, stały sygnał i WAV z NaN: kod 1, po 24/25 i 25 rekordów w ścisłym JSON bez metryk szwu w rekordzie błędu. Próby stałego sygnału i NaN zastąpiły poprawny raport. Kontrola 25/25 z identycznym SHA-256 verify.json, cztery wiersze barwy i poprawny --timbre-only.
 - Następny krok — odczytać `Get-Content artifacts/codex-b753-s25/kody.txt` po zakończeniu pełnej sekwencji testów.
+
+### codex-b753-s25 · bramki i przekazanie
+- Audio 455 (jedno ostrzeżenie Welch), cztery bramki GIS 77 i perf 263. Wszystkie zakończone kodem 0.
+- Obejrzano PNG przebiegów przed i po oraz archiwalne High clear/overcast. Świeży odbiór Win64 UNVERIFIED. Kafle do odświeżenia: 0. Centralny WYNIKI.md z dowodami, zweryfikowano SHA-256 115 kopii.
+- Następny krok lidera po publikacji #12 — git show 1c5730889, potem uruchomić odbior-unity.ps1 -Etap przed i -Etap po według WYNIKI.md.
