@@ -94,6 +94,11 @@ Jeśli liczba bajtów różni się od iloczynu deklarowanej liczby ramek, liczby
 kanałów i szerokości próbki, audyt podaje nazwę WAV oraz oba rozmiary
 i kończy działanie przed zapisem CSV i wykresów.
 
+Audyt B-790 sprawdza fazę 0 dla każdego `start` oraz czas i fazę obecnego
+`reverse`, również gdy ślad kończy się przed parkowaniem. Okno nawrotu
+zaczyna się w połowie cyklu i obejmuje dodatkową próbkę 1 ms. Błędne
+zdarzenie przerywa audyt przed zapisem. Pomiary WAV nadal obejmują pełne cykle.
+
 Pełny PlayMode na tej bazie wymagał lokalnej regeneracji brakującej mapy
 `bialystok-krywlany` poleceniem
 `& $python tools/ui/build_nav_map.py --region bialystok-krywlany`.
