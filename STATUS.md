@@ -5031,3 +5031,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0177, HANDOVER i raport rundy 182. B-773 nadal występuje na bazie `da6c0867e`. Zebrano pomiar bazowy CLI na archiwalnym Low B i przebiegu w starszym układzie katalogów.
 - Następny krok: `Get-Content tools/perf/p99_gpu.py`, następnie obsługa błędu wejścia w pętli partii i regresje dla obu rodzajów argumentu.
+
+- Krok 2. Obsłużono błędy wejścia osobno dla każdego argumentu. Dodano sześć regresji pozycji brakującego pliku lub ID oraz zapis kontraktu w ADR 0177.
+- Następny krok: `cd tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q`.

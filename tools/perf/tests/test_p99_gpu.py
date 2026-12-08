@@ -59,6 +59,37 @@ def test_empty_window_and_legacy_gate3_run_id(tmp_path, monkeypatch, capsys):
     ]
 
 
+@pytest.mark.parametrize("position", [0, 1, 2])
+@pytest.mark.parametrize("is_run_id", [False, True])
+def test_missing_input_keeps_all_valid_summaries(tmp_path, monkeypatch, capsys, position, is_run_id):
+    gate3 = tmp_path / "gate3"
+    monkeypatch.setattr(p99_gpu, "BASE", gate3)
+    relative_csv = "RFGL34SJYDZ/drive/frametimes.csv"
+    saved_run = "saved-run.csv"
+    legacy_csv = gate3 / saved_run / relative_csv
+    legacy_csv.parent.mkdir(parents=True)
+    legacy_csv.write_text(HEADER + WARMUP + "3,25,50,7,45\n", encoding="utf-8")
+    direct_csv = tmp_path / "direct.csv"
+    direct_csv.write_text(HEADER + WARMUP + "3,25,33,12,30\n", encoding="utf-8")
+    good_args = [str(direct_csv), saved_run]
+
+    assert p99_gpu.main(good_args) is None
+    control = capsys.readouterr()
+    assert len(control.out.splitlines()) == 2
+    assert control.err == ""
+
+    missing_csv = tmp_path / "missing" / "trace.CSV"
+    missing_arg = "missing-run" if is_run_id else str(missing_csv)
+    expected_csv = gate3 / missing_arg / relative_csv if is_run_id else missing_csv
+    good_args.insert(position, missing_arg)
+
+    assert p99_gpu.main(good_args) == 1
+    captured = capsys.readouterr()
+    assert captured.out == control.out
+    assert captured.err.startswith(f"{missing_arg!r}: cannot read CSV {expected_csv}: ")
+    assert len(captured.err.splitlines()) == 1
+
+
 def test_timing_report_is_independent_of_column_order(tmp_path, capsys):
     rows = list(csv.reader(
         (HEADER + WARMUP + "3,25,50,8,36\n4,26,19,9,18\n5,27,45,10,38\n").splitlines()
