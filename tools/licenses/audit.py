@@ -6,7 +6,7 @@ Fab/Megascans files in git; no Google Maps/Street View/Earth/3D Tiles.
 Zasób (reguła, używana też w raporcie i testach):
   plik śledzony przez git (`git ls-files`) o rozszerzeniu binarnego zasobu:
   tekstura/obraz/HDRI/zdjęcie (png jpg jpeg webp tga tif tiff exr hdr psd bmp),
-  audio (wav ogg mp3 aiff aif), model 3D (glb fbx obj blend), font (ttf otf woff woff2).
+  audio (wav ogg mp3 aiff aif flac), model 3D (glb fbx obj blend), font (ttf otf woff woff2).
   POMIJANE jako generowane kodem: każda ścieżka, której którykolwiek segment
   katalogu (nazwa między „/”) to „generated” albo „_Generated” (bez względu na
   wielkość liter) — tam są wyłącznie wyniki generatorów (Data/**/generated/**,
@@ -46,7 +46,7 @@ LICENSES = REPO / "docs" / "LICENSES.md"
 
 CATEGORY_EXTENSIONS = {
     "texture/photo/hdri": {".png", ".jpg", ".jpeg", ".webp", ".tga", ".tif", ".tiff", ".exr", ".hdr", ".psd", ".bmp"},
-    "audio": {".wav", ".ogg", ".mp3", ".aiff", ".aif"},
+    "audio": {".wav", ".ogg", ".mp3", ".aiff", ".aif", ".flac"},
     "model": {".glb", ".fbx", ".obj", ".blend"},
     "font": {".ttf", ".otf", ".woff", ".woff2"},
 }

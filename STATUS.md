@@ -5305,3 +5305,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 197 i ADR 0232. HANDOVER, raporty i kod wskazują otwarte B-802. Git wykazuje 16 nagrań, a lista rozszerzeń audytu pomija FLAC.
 - Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/licenses/tests`.
+
+- Krok 2. Dopisano FLAC do kategorii audio i opisu audytu. Dodano regresję dla obu wielkości rozszerzenia, wpisu z samą nazwą, wykluczenia katalogu generowanego i statusu bez wpisu.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/licenses/tests`.
