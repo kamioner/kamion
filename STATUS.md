@@ -5103,3 +5103,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Raport i dowody opublikowano w centralnym katalogu `artifacts/codex-b781-s25`. SHA-256 zgodny dla 106 plików. Świeży visual QA i nagrania Win64 czekają na odbiór lidera. Kafle 0.
 - Następny krok lidera po publikacji #12: `git log --oneline f35393953..codex-b781-s25`, następnie integracja i kontrola z WYNIKI.md.
+
+## codex-b784-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty i parser. Na archiwalnym High/60 pięć wariantów z duplikatami daje D3D12 1/1, a kody zależą od ostatniej wartości. Kopie wejść i pomiary są w artifacts/codex-b784-s25.
+- Następny krok: rozszerzyć read_plan_report i test parametryczny, następnie `pwsh -NoProfile -File artifacts/codex-b784-s25/proba.ps1 -Etap po`.
