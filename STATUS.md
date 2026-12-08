@@ -4823,3 +4823,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b749-s25 · próba bazowa
 - Wpis rundy 171 i ADR 0148. W kodzie i raportach brak poprawki. Pełny przebieg na śladzie rundy 171 ma kod 0, próby z zakresem i każdą granicą zwracają kod 2.
 - Następny krok — dodać granice CLI i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_idle_render.py')`.
+
+### codex-b749-s25 · obsługa zakresu CLI
+- Granice sprawdzane przed renderem, odcinek wycinany z pełnego miksu na siatce 48 kHz. 16 prób regresyjnych sprawdza PCM, granice, filtry i odrzucanie błędnych żądań przed zapisem.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem pełne audio, perf i dowody WAV.
