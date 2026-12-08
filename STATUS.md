@@ -5359,3 +5359,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r202-s25 · rozpoznanie
 - Baza 29ac76e43. Odczytano reguły i raport r201. Inwentarz zawiera 1277 raportów, w tym 192/192 rund 10–201.
 - Następny krok: rg -n 'instances_probed|unfinished_loads|paired_photometry' scripts/gate3_evidence.py scripts/stream-report.py tools/refs.
+
+- Próby offline potwierdziły brak kwalifikacji szczegółów instancji w Gate 3 i akceptację krycia 0/128 w kompozycji SBS. Dane wejściowe, raporty i planszę zapisano w artefaktach rundy.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3 tests/gis/test_sbs_gate3.py tests/gis/test_sbs_photometry.py.
