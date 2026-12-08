@@ -5406,3 +5406,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 204, HANDOVER, ADR 0341 i 0080 oraz historia kodu potwierdzają otwarte B-815. Pomiar i odcisk konwertują natywne I;16 bezpośrednio do RGB.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b815-s25/proba.py przed`.
+
+- Krok 2. Próba na archiwalnych kadrach High wykazała po 2 527 200 białych pikseli po podmianie każdej pogody. Obie podmiany razem dały fałszywy duplikat, kod 2 i 0 plików. Obejrzano PNG odczytu przed poprawką.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b815-s25/proba.py po`.
