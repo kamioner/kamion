@@ -5122,3 +5122,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 187, HANDOVER i ADR 0195. Wytypowano dwie próby offline na bazie `af5ae4ff7`: nadmiarowe pole próbki Gate 1–2 oraz wcięty nagłówek UNVERIFIED w audycie licencji.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-backlog-r188-s25/proba.py`.
+
+- Krok 2. Próby potwierdziły `INCOMPLETE → PASS` dla kopii straight080 przy 16 polach zamiast 15 oraz `1/2 → 2/2` pokrytych zasobów przy wcięciu nagłówka o 1–3 spacje. Wcięty nagłówek zamykający daje błąd w drugą stronę, `1/2 → 0/2`. Przeszukano 1240 raportów, w tym 178/178 rund.
+- Następny krok `magick identify artifacts/codex-backlog-r188-s25/dowody/przed.png artifacts/codex-backlog-r188-s25/dowody/po.png` po złożeniu plansz z zachowanych PNG High.
