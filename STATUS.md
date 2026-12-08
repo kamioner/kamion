@@ -4712,3 +4712,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Ucięty suw: 57 600 deklarowanych i 48 000 odczytanych próbek, pitch 1,50 → 1,25, 52 wiersze i kod 0. Ucięty stuk także daje kod 0.
 - Katalog 81 regionów po usunięciu znacznika lub wpisaniu false publikuje brak blokady przy startS 7,78 m, a kolejny --check daje 0.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_region_catalog_0267.py tests/gis/test_start_clear_0262.py tools/audio/tests/test_wiper_timing.py`.
+
+### codex-backlog-r167-s25 · odbiór i przekazanie
+- 327 testów GIS, w tym cztery bramki budżetowe, oraz 37 testów audytu WAV zaliczone w osobnych przebiegach. Obejrzano PNG prób i archiwalne High clear/overcast.
+- WYNIKI.md zawiera dwie osobne pozycje, B-740 i B-741. Zweryfikowano SHA-256 36 plików po skopiowaniu do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 — `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r167-s25/WYNIKI.md'`; do zlecenia najpierw B-741, osobno B-740.
