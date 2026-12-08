@@ -4610,3 +4610,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 42 wywołania CLI na High clear i overcast. 12 wejść zmieniło PASS/0 na FAIL/1, dziewięć zachowało PASS/0. Obejrzano PNG przed i po. Gate 3 i GIS 275 zaliczonych, audio 418, perf 259. Kafle do odświeżenia: brak.
 - WYNIKI.md i dowody skopiowano do centralnych artifacts/codex-b726-s25. Sprawdzono SHA-256 17 plików oraz obecność 42 raportów JSON.
 - Następny krok lidera po publikacji #12: `git diff a5e1a58c8..codex-b726-s25 -- scripts/gate3_evidence.py tests/gate3/test_editor_renders.py docs/adr/0103-gate3-side-by-side.md`, potem odbiór Unity High clear i overcast według WYNIKI.md.
+
+### codex-b728-s25 · rozpoznanie
+- B-728 otwarte na f3e08e8c3. HANDOVER i centralne WYNIKI wskazują diagnozę w rundzie 161. Publikator liczy katalogi, a przed kopiowaniem nie porównuje `tier` ani `lighting`.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.
