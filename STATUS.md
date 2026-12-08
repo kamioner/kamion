@@ -5240,3 +5240,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raporty rundy 194, HANDOVER i kod potwierdzają otwarte B-799. Próba przed zmianą dała kod 0 w sześciu przypadkach powtórzeń; wszystkie wydały liczniki D69, zależne od ostatniego wpisu.
 - Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/pcperf/tests/test_pacing_attribution.py`
+
+- Krok 2. Parser zachowuje powtórzenia zdekodowanych nazw w każdym obiekcie. Sprawdza tylko `recording` i `recording.windowStartRealtime_s`. Dodano osiem przypadków regresji oraz dopisek w ADR 0333.
+- Następny krok. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r194-s25/proba.ps1 -OutputDir artifacts/codex-b799-s25/dowody/po`
