@@ -5,7 +5,8 @@ For acceptance, append --tier High --lighting clear overcast --cameras cab-drive
 With these options every selected weather must have both PNGs for every selected
 camera, and all selected frames must be fully opaque and have the same
 dimensions. For 16-bit RGB PNGs with tRNS or 16-bit PNGs with an alpha channel,
-add --with rasterio before python in the uv command. Identical RGB
+add --with rasterio before python in the uv command. Native 16-bit grayscale
+samples are scaled to the nearest 8-bit value for comparison. Identical RGB
 frames may appear on both sides only within the same weather and camera pair.
 Without the options, the tool discovers available pairs,
 including a single pair stored under matching <Tier>-<lighting> directories.
@@ -49,9 +50,18 @@ REGIONS = {
 }
 
 
+def comparison_rgb(image):
+    if image.mode == "I;16":
+        # Scale the full range; Pillow's direct conversion clips above 255.
+        native = np.asarray(image, dtype=np.uint32)
+        gray = ((native + 128) // 257).astype(np.uint8)
+        return Image.fromarray(gray).convert("RGB")
+    return image.convert("RGB")
+
+
 def load(p):
     with Image.open(p) as image:
-        return np.asarray(image.convert("RGB"), dtype=np.float32) / 255.0
+        return np.asarray(comparison_rgb(image), dtype=np.float32) / 255.0
 
 
 def lin(a):
@@ -133,7 +143,7 @@ def png_info(path, *, fingerprint_pixels, require_opaque):
                 image.load()
                 if require_opaque and has_transparent_pixels(image, stream, path):
                     raise ValueError("PNG must be fully opaque")
-                fingerprint = sha256(image.convert("RGB").tobytes()).digest() if fingerprint_pixels else None
+                fingerprint = sha256(comparison_rgb(image).tobytes()).digest() if fingerprint_pixels else None
                 return image.size, fingerprint
     except (OSError, SyntaxError, Image.DecompressionBombError) as error:
         raise ValueError(f"cannot read PNG ({error})") from error

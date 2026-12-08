@@ -86,6 +86,8 @@ kamery i pogody w `before` i `after` jest dopuszczalny.
 Każdy PNG w macierzy odbioru musi być w pełni nieprzezroczysty (B-742). Próbka z alfą poniżej
 maksimum lub rzeczywiście użyty klucz przezroczystości `tRNS` daje kod 2 z pogodą, kamerą,
 stroną `before` albo `after` oraz ścieżką. Kontrola poprzedza konwersję kadru do RGB i zapis wyników.
+W 16-bitowej skali szarości (B-815) kontrola `tRNS` używa natywnych próbek, a odcisk RGB,
+metryki i podglądy używają wartości podzielonych przez 257 i zaokrąglonych do najbliższego poziomu 8-bit.
 Do pomiaru doraźnego jednej pary umieść po jednym PNG tej samej kamery w odpowiadających sobie
 podkatalogach `before` i `after`, po czym wywołaj skrypt z samymi argumentami `before after out`.
 Takie wywołanie wykrywa dostępne pary na podstawie zawartości katalogów.

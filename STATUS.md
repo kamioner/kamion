@@ -5409,3 +5409,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba na archiwalnych kadrach High wykazała po 2 527 200 białych pikseli po podmianie każdej pogody. Obie podmiany razem dały fałszywy duplikat, kod 2 i 0 plików. Obejrzano PNG odczytu przed poprawką.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b815-s25/proba.py po`.
+
+- Krok 3. Odcisk RGB, metryki i podglądy korzystają ze wspólnej normalizacji do najbliższego poziomu 8-bit. Pytest pomiaru szyby: 60/60, w tym progi zaokrąglenia, obie strony A/B, powtórzenie między pogodami i natywny tRNS.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b815-s25/proba.py po`.

@@ -17,6 +17,54 @@ def write_frame(root, case, camera, size, gray=96):
     return path
 
 
+def reencode_grayscale_16bit(source, target):
+    with Image.open(source) as image:
+        native = np.asarray(image.convert("L"), dtype=np.uint16) * 257
+    Image.fromarray(native).save(target)
+
+
+def test_native_grayscale_16bit_rounds_to_nearest_8bit_level(tmp_path):
+    path = tmp_path / "gray16.png"
+    native = np.array([[0, 1, 128, 129, 255, 256, 32767, 32768, 65535]], dtype=np.uint16)
+    Image.fromarray(native).save(path)
+
+    expected_gray = np.array([[0, 0, 0, 1, 1, 1, 127, 128, 255]], dtype=np.uint8)
+    expected = Image.fromarray(expected_gray).convert("RGB")
+    _, fingerprint = windscreen_measure.png_info(path, fingerprint_pixels=True, require_opaque=True)
+    assert fingerprint == sha256(expected.tobytes()).digest()
+    np.testing.assert_array_equal(windscreen_measure.load(path), np.asarray(expected, dtype=np.float32) / 255)
+
+
+@pytest.mark.parametrize("side", ["before", "after", "both"])
+def test_acceptance_grayscale_16bit_matches_8bit(tmp_path, monkeypatch, side):
+    before, after, control, result = (tmp_path / name for name in ("before", "after", "control", "result"))
+    lighting = ("clear", "overcast")
+    cameras = ("cab-driver", "cab-dash")
+    for side_index, root in enumerate((before, after)):
+        for light_index, light in enumerate(lighting):
+            for camera_index, camera in enumerate(cameras):
+                path = write_frame(root, f"High-{light}", camera, (192, 108))
+                y, x = np.indices((108, 192))
+                gray = ((x + y) % 40 + 60 + 12 * light_index + 4 * camera_index + side_index)
+                Image.fromarray(gray.astype(np.uint8)).save(path)
+    args = ["windscreen_measure", str(before), str(after), str(control), "--tier", "High",
+            "--lighting", *lighting, "--cameras", *cameras]
+    monkeypatch.setattr(sys, "argv", args)
+    windscreen_measure.main()
+
+    for root in (before, after):
+        if side in (root.name, "both"):
+            for light in lighting:
+                path = root / f"High-{light}" / "cab-driver.png"
+                reencode_grayscale_16bit(path, path)
+    monkeypatch.setattr(sys, "argv", [*args[:3], str(result), *args[4:]])
+    windscreen_measure.main()
+
+    expected = {path.name: path.read_bytes() for path in control.iterdir()}
+    assert len(expected) == 9
+    assert {path.name: path.read_bytes() for path in result.iterdir()} == expected
+
+
 @pytest.mark.parametrize(
     "size, preview_size, crop_size",
     [
@@ -176,6 +224,8 @@ def test_acceptance_rejects_mixed_frame_sizes(
     ("after", "copy"),
     ("after", "metadata"),
     ("before", "rgba"),
+    ("before", "gray16"),
+    ("after", "gray16"),
 ])
 def test_acceptance_rejects_repeated_rgb_frames(tmp_path, monkeypatch, capsys, side, encoding):
     before, after, out = (tmp_path / name for name in ("before", "after", "out"))
@@ -186,6 +236,8 @@ def test_acceptance_rejects_repeated_rgb_frames(tmp_path, monkeypatch, capsys, s
     clear, overcast = (paths[side, light] for light in ("clear", "overcast"))
     if encoding == "copy":
         overcast.write_bytes(clear.read_bytes())
+    elif encoding == "gray16":
+        reencode_grayscale_16bit(clear, overcast)
     else:
         metadata = PngImagePlugin.PngInfo()
         metadata.add_text("probe", "same RGB frame")
@@ -242,6 +294,8 @@ def write_16bit_frame(path, size, samples, *, alpha=False, color_key=None):
     ("alpha16-full", "after", True),
     ("used-trns16", "after", False),
     ("unused-trns16-same-high-byte", "after", True),
+    ("used-gray16-key", "before", False),
+    ("unused-gray16-key-same-normalized-value", "after", True),
 ])
 def test_acceptance_png_opacity(tmp_path, monkeypatch, capsys, encoding, side, accepted):
     before, after, out, fresh = (tmp_path / name for name in ("before", "after", "out", "fresh"))
@@ -265,7 +319,11 @@ def test_acceptance_png_opacity(tmp_path, monkeypatch, capsys, encoding, side, a
     path = tmp_path / side / "High-overcast" / "cab-driver.png"
     color = (128, 128, 128)
     native_color = (0x8080,) * 3
-    if encoding.startswith("alpha16"):
+    if "gray16-key" in encoding:
+        sample = 128 * 257
+        key = sample if encoding == "used-gray16-key" else sample + 1
+        Image.fromarray(np.full(size[::-1], sample, dtype=np.uint16)).save(path, transparency=key)
+    elif encoding.startswith("alpha16"):
         alpha = 65534 if encoding == "alpha16-below-full" else 65535
         write_16bit_frame(path, size, (*native_color, alpha), alpha=True)
     elif encoding.endswith("trns16") or encoding == "unused-trns16-same-high-byte":
