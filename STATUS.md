@@ -4610,3 +4610,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 42 wywołania CLI na High clear i overcast. 12 wejść zmieniło PASS/0 na FAIL/1, dziewięć zachowało PASS/0. Obejrzano PNG przed i po. Gate 3 i GIS 275 zaliczonych, audio 418, perf 259. Kafle do odświeżenia: brak.
 - WYNIKI.md i dowody skopiowano do centralnych artifacts/codex-b726-s25. Sprawdzono SHA-256 17 plików oraz obecność 42 raportów JSON.
 - Następny krok lidera po publikacji #12: `git diff a5e1a58c8..codex-b726-s25 -- scripts/gate3_evidence.py tests/gate3/test_editor_renders.py docs/adr/0103-gate3-side-by-side.md`, potem odbiór Unity High clear i overcast według WYNIKI.md.
+
+### codex-backlog-r162-s25 · rozpoznanie
+- Baza f3e08e8c3. Zindeksowano 1157 WYNIKI.md i potwierdzono obecność wszystkich 152 rund od 10 do 161. Zawężono audyt do publikatora plansz mapy i atrybucji przycięć PC po sprawdzeniu BACKLOG, ODBIOR-12, HANDOVER, historii i raportów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r162-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts artifacts/codex-backlog-r162-s25/dowody`.
