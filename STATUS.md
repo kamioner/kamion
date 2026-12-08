@@ -5355,3 +5355,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b806-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r200-s25/dowody/sbs` równolegle z ponownym pełnym pytest.
 - Odbiór offline PASS. Pytest: 334/334 w 89,52 s. CLI: kontrola 8/8, zamiana i zmiana autora 0/8, pojedyncza para 7/8, ponowny eksport po zamianie 0/8. Obejrzano PNG High clear i overcast. WYNIKI i dowody skopiowane centralnie oraz sprawdzone przez SHA-256.
 - Następny krok dla lidera po publikacji #12: `git log --oneline d608164f6..codex-b806-s25` i odbiór SBS według `artifacts/codex-b806-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b808-s25 · B-808
+
+- Krok 1. Przeczytano zasady, raport rundy 201 i ADR 0328. Kod, HANDOVER i centralne raporty potwierdzają otwarte B-808. Generator wciąż oblicza wzmocnienie przy wyniku zastępczym −99 LUFS.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b808-s25/proba.py','przed')`.
+
+- Krok 2. Sonda przed poprawką odtworzyła błąd w pełnej publikacji i `--only`. Dwa niemierzalne klipy zyskały +83 dB i osiągnęły −5,75 LUFS. Partia mieszana również zwróciła 0 i zmieniła bank. Cisza zwróciła 1 bez zmian.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tests/audio/test_gps_process_pack.py')`.
+
+- Krok 3. Dodano pomiar po cięciu i przed normalizacją oraz diagnostykę z kluczem, ścieżką i progiem. Błąd korzysta z istniejącej blokady publikacji po błędzie etapu. Dodano testy regresji dla partii cichej i mieszanej w obu trybach.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')`.
+
+- Krok 4. Sonda po poprawce potwierdziła kod 1 i 0 zmian SHA-256 dla partii poniżej bramki, mieszanej oraz ciszy w obu trybach. Kontrola i ponowienie zapisały dwa klipy po −16,00 LUFS w banku 100 wpisów. Obejrzano planszę PNG i archiwalne kadry High clear i overcast.
+- Następny krok. `Get-Content artifacts/codex-b808-s25/dowody/pytest.log -Tail 12` po zakończeniu bieżącego procesu.
+
+- Krok 5. Audio i cztery wymagane pliki GIS 749/749 z jednym ostrzeżeniem Welch, perf 288/288. WYNIKI i dowody skopiowano centralnie. Zweryfikowano SHA-256 kopii i wszystkie odsyłacze w raporcie. Unity i player #12 mają status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12. `git log --oneline 29ac76e43..codex-b808-s25` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b808-s25/WYNIKI.md'`.

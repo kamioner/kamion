@@ -10,12 +10,13 @@ import soundfile as sf
 from tools.audio.gps import process_pack as gps
 
 
-def write_take(path, *tones):
+def write_take(path, *tones, amplitudes=None):
     parts = [np.zeros(gps.SR)]
-    for hz, seconds in tones:
+    for (hz, seconds), amplitude in zip(tones, amplitudes if amplitudes is not None else [0.2] * len(tones),
+                                        strict=True):
         t = np.arange(round(seconds * gps.SR)) / gps.SR
-        parts += [0.2 * np.sin(2 * np.pi * hz * t), np.zeros(gps.SR)]
-    sf.write(path, np.concatenate(parts), gps.SR, subtype="PCM_16")
+        parts += [amplitude * np.sin(2 * np.pi * hz * t), np.zeros(gps.SR)]
+    sf.write(path, np.concatenate(parts), gps.SR, subtype="FLOAT" if amplitudes is not None else "PCM_16")
 
 
 def snapshot(bank):
@@ -84,6 +85,36 @@ def test_rejected_take_keeps_bank_and_retry_publishes(bank, selection, bad_take,
     assert after["Gps/GPS_B01_01.wav.meta"] == before["Gps/GPS_B01_01.wav.meta"]
     assert after["gps_manifest.json"] != before["gps_manifest.json"]
     assert snapshot(demo) != demo_before
+
+
+@pytest.mark.parametrize("selection", [(), ("--only", "2")], ids=["full", "partial"])
+@pytest.mark.parametrize("levels,bad_keys", [
+    ((-85, -85), ("GPS_B02_01", "GPS_B02_02")),
+    ((-50, -85), ("GPS_B02_02",)),
+], ids=["below-gate", "mixed"])
+def test_unmeasurable_segment_keeps_bank_and_demos_until_retry(bank, selection, levels, bad_keys, capsys):
+    directory, raw, demo, run = bank
+    before, demo_before = snapshot(directory), snapshot(demo)
+    take = raw / "b2.wav"
+    write_take(take, (520, 1), (560, 1), amplitudes=[10 ** (db / 20) for db in levels])
+    capsys.readouterr()
+
+    assert run(*selection) == 1
+    diagnostics = capsys.readouterr().out.splitlines()
+    assert [line.split(":")[0].strip() for line in diagnostics if "loudness gate" in line] == list(bad_keys)
+    assert all(str(take) in line for line in diagnostics if "loudness gate" in line)
+    assert snapshot(directory) == before
+    assert snapshot(demo) == demo_before
+
+    write_take(take, (520, 1), (560, 1))
+    assert run(*selection) == 0
+    after = snapshot(directory)
+    clips = json.loads(gps.MANIFEST.read_text(encoding="utf-8"))["clips"]
+    assert len(clips) == 4
+    assert all(after[c["file"]] == c["sha256"] for c in clips)
+    for clip in (c for c in clips if c["block"] == 2):
+        assert clip["lufs"] == -16.0
+        assert after[clip["file"]] != before[clip["file"]]
 
 
 def test_publish_error_restores_existing_files_and_removes_new_ones(bank, monkeypatch, capsys):
