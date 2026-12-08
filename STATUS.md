@@ -5054,3 +5054,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Budżety GIS 77/77, analizatory 136/136. Obejrzano plansze przed i po oraz archiwalne High clear i overcast. Świeże ujęcia #12 mają status UNVERIFIED.
 - Następny krok: `Get-Content artifacts/codex-backlog-r184-s25/WYNIKI.md`, następnie publikacja i kontrola skrótów kopii.
+
+- Krok 4. Opublikowano WYNIKI.md oraz dowody w centralnych artefaktach. Kopie zweryfikowano przez SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r184-s25/WYNIKI.md'` i zlecenie B-779, B-780, B-778 w tej kolejności.
