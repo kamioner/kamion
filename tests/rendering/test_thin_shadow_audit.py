@@ -17,7 +17,8 @@ PACKED = struct.pack("<6f", 1, 2, 3, 4, 5, 6)
 
 def position_layout(view, *, offset=0):
     return {
-        "bufferViews": [view],
+        "buffers": [{"byteLength": view.get("byteOffset", 0) + view["byteLength"]}],
+        "bufferViews": [{"buffer": 0, **view}],
         "accessors": [{
             "bufferView": 0,
             "byteOffset": offset,
@@ -260,8 +261,8 @@ def add_sparse(layout, binary, accessor_index, indices, values, *, component_typ
     values_offset = len(binary)
     binary += prefix + values
     layout["bufferViews"].extend([
-        {"byteOffset": indices_offset, "byteLength": len(prefix + indices)},
-        {"byteOffset": values_offset, "byteLength": len(prefix + values)},
+        {"buffer": 0, "byteOffset": indices_offset, "byteLength": len(prefix + indices)},
+        {"buffer": 0, "byteOffset": values_offset, "byteLength": len(prefix + values)},
     ])
     index_size = {5121: 1, 5123: 2, 5125: 4}[component_type]
     layout["accessors"][accessor_index]["sparse"] = {
@@ -274,16 +275,88 @@ def add_sparse(layout, binary, accessor_index, indices, values, *, component_typ
 
 def indexed_shadow_probe(component_type, encoding, last_index, **metadata):
     layout, binary = shadow_probe([("earlier_plate", (4,)), ("indexed_plate", (4, 4))])
-    layout["bufferViews"].append({"byteOffset": len(binary), "byteLength": 48})
+    layout["bufferViews"].append({"buffer": 0, "byteOffset": len(binary), "byteLength": 48})
     layout["accessors"].append({**layout["accessors"][0], "bufferView": 1, "count": 4})
     binary += binary[:36] + binary[-12:]
     indices = struct.pack(f"<6{encoding}", 0, 1, 2, 0, 2, last_index)
-    layout["bufferViews"].append({"byteOffset": len(binary), "byteLength": len(indices)})
+    layout["bufferViews"].append({"buffer": 0, "byteOffset": len(binary), "byteLength": len(indices)})
     layout["accessors"].append({
         "bufferView": 2, "componentType": component_type, "type": "SCALAR", "count": 6, **metadata,
     })
     layout["meshes"][1]["primitives"][1] = {"attributes": {"POSITION": 1}, "indices": 2}
     return layout, binary + indices
+
+
+@pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
+@pytest.mark.parametrize("view_role", ["positions", "triangle-indices", "sparse-indices", "sparse-values"])
+@pytest.mark.parametrize(
+    "buffer_index, reason",
+    [
+        pytest.param(1, "expected the embedded BIN buffer", id="external"),
+        pytest.param(2, "outside [0, 2)", id="past-end"),
+        pytest.param(-1, "outside [0, 2)", id="negative"),
+        pytest.param(0.0, "expected an integer", id="float"),
+        pytest.param("0", "expected an integer", id="string"),
+        pytest.param(False, "expected an integer", id="boolean"),
+        pytest.param(None, "expected an integer", id="null"),
+    ],
+)
+def test_buffer_views_must_reference_embedded_bin(
+    tmp_path, monkeypatch, capsys, check, view_role, buffer_index, reason,
+):
+    layout, binary = indexed_shadow_probe(5123, "H", 3)
+    binary = add_sparse(layout, binary, 1, b"\x01", struct.pack("<3f", 1, 0, 0))
+    view_index = {"positions": 1, "triangle-indices": 2, "sparse-indices": 3, "sparse-values": 4}[view_role]
+    layout["bufferViews"][view_index]["buffer"] = buffer_index
+    layout["buffers"] = [{"byteLength": len(binary)}, {"byteLength": len(binary), "uri": "other.bin"}]
+    source = tmp_path / "props.glb"
+    source.write_bytes(glb_bytes(layout, binary + b"\0" * (-len(binary) % 4)))
+    report = tmp_path / "audit.json"
+    report.write_text('{"measurement_status": "measured"}', encoding="utf-8")
+    args = ["audit", "--glb", str(source), "--out", str(report)]
+    monkeypatch.setattr(sys, "argv", args + (["--check"] if check else []))
+    monkeypatch.setattr(thin_shadow_audit, "measure", lambda *_: pytest.fail("unexpected rasterization"))
+
+    with pytest.raises(SystemExit) as exc:
+        thin_shadow_audit.main()
+
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert output.out == ""
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "no_measurement"
+    assert data["prototypes"] == []
+    assert "prototype 'indexed_plate', primitive 1:" in data["error"]
+    assert f"bufferView {view_index}, buffer index {buffer_index!r}: {reason}" in data["error"]
+    assert data["error"] in output.err
+
+
+@pytest.mark.parametrize("uri_on_zero", [False, True], ids=["unselected-external", "selected-external"])
+def test_check_with_extra_buffer_view(tmp_path, monkeypatch, uri_on_zero):
+    layout, binary = indexed_shadow_probe(5123, "H", 3)
+    layout["bufferViews"][1]["buffer"] = 1
+    layout["buffers"] = [{"byteLength": len(binary)}, {"byteLength": len(binary), "uri": "other.bin"}]
+    if uri_on_zero:
+        layout["buffers"][0]["uri"] = "zero.bin"
+    source = tmp_path / "props.glb"
+    source.write_bytes(glb_bytes(layout, binary + b"\0" * (-len(binary) % 4)))
+    report = tmp_path / "audit.json"
+    monkeypatch.setattr(sys, "argv", [
+        "audit", "--glb", str(source), "--out", str(report), "--only", "earlier_plate", "--check",
+    ])
+
+    if uri_on_zero:
+        with pytest.raises(SystemExit) as exc:
+            thin_shadow_audit.main()
+        assert exc.value.code == 2
+        data = json.loads(report.read_text(encoding="utf-8"))
+        assert data["measurement_status"] == "no_measurement"
+        assert "primitive 0: Accessor 0: bufferView 0, buffer index 0: expected the embedded BIN" in data["error"]
+    else:
+        assert thin_shadow_audit.main() == 0
+        data = json.loads(report.read_text(encoding="utf-8"))
+        assert data["measurement_status"] == "measured"
+        assert [row["name"] for row in data["prototypes"]] == ["earlier_plate"]
 
 
 @pytest.mark.parametrize("indexed, coincident", [(False, False), (True, False), (True, True)])
@@ -294,13 +367,13 @@ def test_zero_area_prototype_invalidates_batch_before_measurement(
     layout, binary = shadow_probe([("lamp_plate", (4,)), ("lamp_degenerate", (4,))])
     vertices = [(0, 0, 0)] * 3 if coincident else [(0, 0, 0), (1, 2, 3), (2, 4, 6)]
     positions = b"".join(struct.pack("<3f", *vertex) for vertex in vertices)
-    layout["bufferViews"].append({"byteOffset": len(binary), "byteLength": len(positions)})
+    layout["bufferViews"].append({"buffer": 0, "byteOffset": len(binary), "byteLength": len(positions)})
     layout["accessors"].append({**layout["accessors"][0], "bufferView": 1, "count": 3})
     primitive = layout["meshes"][1]["primitives"][0]
     primitive["attributes"]["POSITION"] = 1
     binary += positions
     if indexed:
-        layout["bufferViews"].append({"byteOffset": len(binary), "byteLength": 6})
+        layout["bufferViews"].append({"buffer": 0, "byteOffset": len(binary), "byteLength": 6})
         layout["accessors"].append({"bufferView": 2, "componentType": 5123, "type": "SCALAR", "count": 3})
         primitive["indices"] = 2
         binary += struct.pack("<3H", 0, 1, 2)
@@ -330,7 +403,7 @@ def test_positive_area_triangle_allows_measurement_with_degenerate_primitive(tmp
     # One small horizontal triangle and one collapsed triangle in a second primitive.
     layout, _ = shadow_probe([("lamp_probe", (4, 4))])
     binary = struct.pack("<9f", 0, 0, 0, 0.025, 0, 0, 0, 0, 0.025)
-    layout["bufferViews"] = [{"byteLength": len(binary)}]
+    layout["bufferViews"] = [{"buffer": 0, "byteLength": len(binary)}]
     layout["accessors"][0]["count"] = 3
     layout["accessors"].append({"componentType": 5126, "type": "VEC3", "count": 3})
     layout["meshes"][0]["primitives"][1]["attributes"]["POSITION"] = 1

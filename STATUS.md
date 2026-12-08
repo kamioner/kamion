@@ -5391,3 +5391,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 203, HANDOVER i historia audytu potwierdzają otwarte B-814. Odtworzono kod 0 i 93,9% rozdzielanej powierzchni przy użyciu obcego bufora. Osadzona wąska kontrola zwróciła kod 1 i 0%, szeroka kod 0, a kontrola signal_mast kod 0.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/rendering/test_thin_shadow_audit.py`.
+
+- Krok 2. Wspólny dekoder sprawdza widok, zakres i typ indeksu oraz przypisanie bloku BIN do bufora 0 bez URI. Diagnostyka selekcji trafia do stderr i JSON. Dodano regresje dla czterech ścieżek odczytu.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
