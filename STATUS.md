@@ -4948,3 +4948,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby offline dały identyczne 4 PNG mimo podmian metadanych w 6000 z 12000 rekordów oraz SNR ADPCM 25,8 dB → null po zamianie kanałów WAV. Obejrzano obie plansze diagnostyczne i archiwalną parę High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-backlog-r178-s25/pytest-gis-telemetria.log,artifacts/codex-backlog-r178-s25/pytest-adpcm.log`, uzupełnić WYNIKI.md i opublikować artefakty.
+
+- Krok 3. GIS i telemetria 98/98, ADPCM 3/3. WYNIKI.md z B-762/B-763, kopiami wejść i planszami opublikowano w centralnych artefaktach. Sprawdzono SHA-256 i odsyłacze. Unity 0, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r178-s25/WYNIKI.md`, następnie zlecić B-762 i B-763 jako osobne zadania.
