@@ -5235,3 +5235,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Pełne audio 664/664 po korekcie, jedno ostrzeżenie Welch. Zweryfikowano SHA kopii 12 artefaktów w katalogu centralnym. Unity, import i odświeżanie kafli: 0.
 - Następny krok lidera po publikacji #12: `git log --oneline 079ebc34f..codex-b797-s25`, po integracji użyć `pwsh scripts/record-drive.ps1 -Exe '<Kamion.exe po integracji>'` i sprawdzić B15#3 oraz B15#4 w logu i odsłuchu.
+
+## codex-backlog-r195-s25
+
+- Krok 1. Przeczytano reguły repozytorium i raport rundy 194. Zinwentaryzowano 1261 raportów centralnych, w tym 185/185 rund 10–194. Rewizja bazowa: `573880bc2`.
+- Następny krok: `git log --oneline -12 -- scripts/d3d-summary.py tools/docs/adr_index.py`, potem powtórzyć próby na kopiach wejść i odsiać duplikaty z wcześniejszych rund.
