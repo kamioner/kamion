@@ -1,3 +1,8 @@
+## codex-b743-s25
+
+- Krok 1. Sprawdzono rundę 168, wcześniejsze raporty, HANDOVER, ADR 0328/0286 i kod. Audyt czyta ustawienia domyślne i Standalone. B-743 pozostaje otwarte.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` po zapisaniu regresji w `tools/audio/tests/test_clip_audit.py`.
+
 # STATUS neon-avenue-s24 (szpalery drzew przy drodze — koniec „klonów bliźniaków”, dopisek ADR 0352)
 
 - Worktree `neon-avenue-s24`, gałąź `neon-avenue-s24`. Nie scalane ani nie pushowane.
