@@ -6,8 +6,11 @@ import csv
 import hashlib
 import io
 import json
+import shutil
 import sys
+from contextlib import ExitStack
 from pathlib import Path
+from tempfile import mkdtemp
 
 import numpy as np
 import soundfile as sf
@@ -90,15 +93,69 @@ def correct(samples: np.ndarray, rate: int, gps: bool) -> tuple[np.ndarray, dict
     }
 
 
-def main() -> None:
+def publish_corrections(audio: Path, pending: dict[Path, bytes]) -> None:
+    staging = Path(mkdtemp(prefix=".clip-peaks-", dir=audio))
+    retain_backups = False
+    try:
+        pairs = []
+        for index, (target, contents) in enumerate(pending.items()):
+            entry = staging / str(index)
+            source = entry / target.name
+            backup = entry / "original"
+            try:
+                # Honor write restrictions even on filesystems that allow replacing a read-only file.
+                with target.open("r+b"):
+                    pass
+                entry.mkdir()
+                source.write_bytes(contents)
+                shutil.copymode(target, source)
+                shutil.copy2(target, backup)
+            except OSError as exc:
+                raise OSError(f"{target}: cannot prepare correction: {exc}") from exc
+            pairs.append((source, target, backup))
+
+        replaced = []
+        try:
+            for source, target, backup in pairs:
+                source.replace(target)
+                replaced.append((target, backup))
+        except OSError as exc:
+            failed_target = target
+            rollback_errors = []
+            for target, backup in reversed(replaced):
+                try:
+                    backup.replace(target)
+                except OSError as error:
+                    rollback_errors.append(f"{target}: {error} (backup: {backup})")
+            message = f"{failed_target}: cannot replace with correction: {exc}"
+            if rollback_errors:
+                retain_backups = True
+                message += "\nCannot restore original files:\n" + "\n".join(rollback_errors)
+            raise OSError(message) from exc
+    finally:
+        if not retain_backups:
+            shutil.rmtree(staging)
+
+
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audit_csv", type=Path)
     args = parser.parse_args()
+    try:
+        with ExitStack() as cleanup:
+            correct_audit(args.audit_csv, parser, cleanup)
+    except OSError as exc:
+        print(f"Peak correction: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def correct_audit(audit_csv: Path, parser: argparse.ArgumentParser, cleanup: ExitStack) -> None:
     audio = AUDIO.resolve()
     manifest_path = audio / "Voice/gps_manifest.json"
     gps_records = None
     targets = {}
-    with args.audit_csv.open(encoding="utf-8-sig", newline="") as stream:
+    with audit_csv.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
             if row.get("el_manifest_status") == "missing" or row["playback"] != "one_shot":
                 continue
@@ -108,6 +165,10 @@ def main() -> None:
             if not path.is_relative_to(audio):
                 raise ValueError(f"{row['path']}: expected a one-shot inside the audio asset directory")
             if gps_records is None:
+                # Serialize with gps/process_pack.py before reading any bank data.
+                lock = manifest_path.parent / ".gps-pack-publishing"
+                lock.mkdir()
+                cleanup.callback(lock.rmdir)
                 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
                 gps_records = {(manifest_path.parent / clip["file"]).resolve(): clip for clip in manifest["clips"]}
             gps_record = gps_records.get(path)
@@ -150,14 +211,14 @@ def main() -> None:
                 true_peak_dbtp=round(metrics["true_peak_dbtp"], 4),
             )
             manifest_updated = True
-    for path, contents in pending.items():
-        path.write_bytes(contents)
     if manifest_updated:
-        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        # Publish the manifest only after every corrected WAV is in place.
+        pending[manifest_path] = (json.dumps(manifest, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+    publish_corrections(audio, pending)
     writer = csv.DictWriter(sys.stdout, fieldnames=list(summaries[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(summaries)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

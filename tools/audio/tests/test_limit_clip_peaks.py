@@ -201,11 +201,13 @@ def test_stale_sha_below_audit_ceiling_refuses_before_writing(audit_bank):
     assert [sha(path) for path in (*clips, manifest)] == before
 
 
-@pytest.mark.parametrize("failure", ["manifest_readonly", "manifest_replace", "second_wav_write", "second_wav_replace"])
+@pytest.mark.parametrize(
+    "failure", ["manifest_readonly", "manifest_write", "manifest_replace", "second_wav_write", "second_wav_replace"]
+)
 def test_publication_failure_preserves_bank_and_allows_retry(audit_bank, monkeypatch, capsys, failure):
     clips, manifest, rows, run = audit_bank
     files = (*clips, manifest)
-    original = [path.read_bytes() for path in files]
+    original = {path: path.read_bytes() for path in files}
     target = manifest if failure.startswith("manifest") else clips[1]
     original_write = Path.write_bytes
     original_replace = Path.replace
@@ -229,19 +231,20 @@ def test_publication_failure_preserves_bank_and_allows_retry(audit_bank, monkeyp
             finally:
                 target.chmod(mode)
         else:
-            if failure == "second_wav_write":
+            if failure.endswith("_write"):
                 blocked.setattr(Path, "write_bytes", write)
             else:
                 blocked.setattr(Path, "replace", replace)
             status = run(rows)
 
-    assert [path.read_bytes() for path in files] == original
+    assert {path: path.read_bytes() for path in files} == original
     output = capsys.readouterr()
     assert status == 1
     assert target.name in output.err
     assert not output.out
     assert run(rows) == 0
-    for path, before in zip(clips, original, strict=False):
+    for path in clips:
+        before = original[path]
         assert path.read_bytes() != before
         assert sf.info(path).frames == sf.info(io.BytesIO(before)).frames
     assert json.loads(manifest.read_text(encoding="utf-8"))["clips"][0]["sha256"] == sha(clips[0])
