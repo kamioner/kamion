@@ -87,6 +87,11 @@ Od B-671 `--only` sprawdza pod blokadą komplet kluczy w scalonym manifeście wz
 w tym historyczne klipy B14. Brakujący, powtórzony lub obcy klucz daje kod 1 i diagnostykę z kluczem
 przed podmianą jakiegokolwiek pliku. Ponowienie z partią zawierającą uszkodzony wpis pozwala go odbudować.
 
+Od B-739 przed obliczeniem SHA generator wymaga dla każdego zachowanego klipu dokładnej ścieżki
+`Gps/<key>.wav`. Rozbieżność daje kod 1 i diagnostykę z kluczem oraz rzeczywistą i oczekiwaną
+ścieżką. Kontrola odbywa się pod blokadą publikacji. Ponowienie z partią wadliwego wpisu odtwarza
+jego ścieżkę, plik WAV i SHA.
+
 Import uruchamiaj po zakończeniu generatora. Po wymuszonym przerwaniu procesu w trakcie publikacji sprawdź
 SHA klipów względem manifestu i zachowaj katalog roboczy `.gps-pack-*` z kopiami w `previous/`.
 Pozostałą blokadę `.gps-pack-publishing` usuń po potwierdzeniu, że generator już nie działa.

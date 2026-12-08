@@ -218,7 +218,11 @@ def replace_bank_files(staging: Path, clips: list[dict], only: set[int] | None) 
             raise OSError("merged manifest does not match PACK: " + "; ".join(problems))
 
         for clip in keep:
-            path = MANIFEST.parent / clip["file"]
+            expected_file = f"Gps/{clip['key']}.wav"
+            actual_file = clip.get("file")
+            if actual_file != expected_file:
+                raise OSError(f"{clip['key']}: retained WAV path {actual_file!r}, expected {expected_file!r}")
+            path = MANIFEST.parent / expected_file
             try:
                 digest = sha256(path)
             except FileNotFoundError as exc:
