@@ -5097,3 +5097,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Cztery wskazane zestawy GIS zaliczone 77/77.
 - Następny krok: `Push-Location tools/perf`, następnie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q`.
+
+- Krok 7. Perf 285/285. Obejrzano obie plansze wyników i dwa archiwalne kadry High clear/overcast. Przygotowano WYNIKI.md z planem odbioru D92 i proponowanymi wpisami.
+- Następny krok: `Copy-Item 'artifacts/codex-b781-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b781-s25' -Recurse -Force`, następnie sprawdzić SHA-256 dowodów.
