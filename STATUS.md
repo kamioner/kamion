@@ -5345,3 +5345,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed/po dała 1/2 → 2/2 w obu kolejnościach. Sprawdzono URL, autorów i SHA-256, obejrzano planszę. Testy: GIS i refs 145/145, perf 288/288, audio 640/640 z jednym ostrzeżeniem Welch. Odbiór Unity poza zakresem B-804, kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12. `git show 1f1f7fc34` oraz `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b804-s25/WYNIKI.md'`. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono ich SHA-256.
+
+## codex-b806-s25 · B-806
+- Rozpoznanie: ADR 0111, HANDOVER, raport rundy 200 i historia `sbs_report.py` potwierdzają lukę. Raport sprawdza kompletność atrybucji bez porównania SHA migawki i zdjęć.
+- Następny krok: `git diff -- tools/refs/sbs_report.py tools/refs/sbs_report_template.html tests/gis/test_sbs_report.py` po dodaniu walidacji publikacji.
