@@ -5440,3 +5440,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 206 i ADR 0080. Znaleziono ścieżkę wspólnego odczytu klatek oświetlenia i asfaltu, która sprawdza alfę po redukcji próbek przez Pillow. B-658 i B-703 włączają kontrolę, a B-820 dotyczy osobnego odczytu zacieków.
 - Następny krok po zapisaniu sondy. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r207-s25/proba.py`.
+
+- Krok 2. Próba na High clear i overcast: 6144 próbek alfy 65534 daje ten sam JSON światła i po dwa pomiary asfaltu co 65535. Poziomy 65279 i 0 dają odmowę światła i jeden pomiar asfaltu. Obejrzano planszę PNG.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
