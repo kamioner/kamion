@@ -5091,3 +5091,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Po zmianie obie sondy archiwalne zwróciły 2 / 0 / 0 i zachowały po 9/9 SHA-256 istniejących wyników. Kontrola 0 / 4 / 9 zachowała 9/9 SHA-256 między rewizjami. Obejrzano osiem archiwalnych kadrów na dwóch planszach. Szyba i GIS 129/129, perf 285/285.
 - Następny krok po zakończeniu audio i zapisaniu raportu: `Copy-Item artifacts/codex-b782-s25 -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse` i porównanie SHA-256.
+
+- Krok 5. Audio 608/608 z jednym ostrzeżeniem okna Welcha w test_voice_qa. Opublikowano WYNIKI.md z obrazami, logami i proponowanymi wpisami. Zweryfikowano odnośniki i SHA-256 wszystkich 113 skopiowanych plików. Świeże Unity i player #12 mają status UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12 to `git log --oneline f35393953..codex-b782-s25`, następnie integracja i planowa kontrola High clear/overcast według WYNIKI.md.
