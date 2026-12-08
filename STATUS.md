@@ -5156,3 +5156,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sondy CLI odtworzyły B-791 (125 ms, FAIL/1 → PASS/0 przy progu 1e309) i B-792 (albedo 5,0, FAIL/1 → PASS/0 po wpisaniu null). Przeszukano 1246 wcześniejszych raportów, w tym 180/180 rund 10–189.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3 tools/pcperf/tests`.
+
+- Krok 4. GIS 77/77, PCPerf 669/669, Gate 3 230 zaliczonych i 6 pominiętych przez warunek POSIX. Obejrzano histogramy przed i po oraz archiwalną parę High clear/overcast. Gotowy WYNIKI.md zawiera dwa wpisy i odbiór po publikacji #12. Kafle 0.
+- Następny krok: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r190-s25/WYNIKI.md'`; po publikacji #12 zlecić B-791 i B-792 na osobnych gałęziach.
