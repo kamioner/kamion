@@ -5057,3 +5057,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 603/603 (jedno ostrzeżenie Welch), budżety GIS 77/77, perf 269/269 z `tools/perf`. Wszystkie zwróciły kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-X','utf8','artifacts/codex-b777-s25/proba.py')`.
+
+- Krok 5. Porównano 13 par prób CLI na kopiach dwóch klipów GPS. Powtórzenia wykryte 0 → 9 i kody 1 w `--strict` 0 → 9. Oba klipy zachowały SHA-256 i pomiary. Obejrzano PNG przed/po i archiwalne ujęcia High clear/overcast. Zweryfikowano kopię WYNIKI.md i dowodów w centralnych artifacts. Kafle 0.
+- Następny krok lidera po publikacji #12: `git log --oneline fdd59e91c..codex-b777-s25`, następnie integracja oraz kontrola importera GPS i kadrów High clear/overcast według WYNIKI.md.
