@@ -5181,3 +5181,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 190 i sprawdzono zakres HANDOVER. Zinwentaryzowano 1249 raportów, w tym 181 rund 10–190.
 - Następny krok: `git ls-files scripts tools`, potem sondy offline i deduplikacja potwierdzonych przypadków.
+
+- Krok 2. B-793 potwierdzone: błędne przypięcie NMT usuwa 1 z 275 atrybucji bez błędu. B-794 potwierdzone: indeks przypisuje szkicowi datę fotografii 2023-09-03. Zapisano próby i porównano z wcześniejszymi rundami.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
