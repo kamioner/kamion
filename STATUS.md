@@ -4626,3 +4626,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b728-s25 · bramki SBS i GIS
 - Po korekcie danych testowych 259 zaliczonych w 66,11 s. Przebieg objął cztery bramki budżetowe GIS i testy SBS.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b728-s25/proba.ps1 -Out artifacts/codex-b728-s25/dowody`.
+
+### codex-b728-s25 · próby publikacji
+- 25 wywołań SBS CLI. Trzy podmiany stanu i trzy izolowane konflikty przeszły z kodu 0 do 1. Konflikt tylko w capture C nadal daje 1 i ma dokładniejszy komunikat. Wszystkie siedem ponownych prób zachowało SHA-256 sześciu plików publikacji.
+- Zgodne wejście ma 4/4 i cztery różne plansze. Archiwalne High-clear zachowuje planszę z ostrzeżeniem `UNVERIFIED`, także po uruchomieniu JS raportu. Obejrzano PNG High clear/overcast przed i po.
+- Następny krok: `Get-Content artifacts/codex-b728-s25/pytest-audio.log, artifacts/codex-b728-s25/pytest-perf.log -Tail 10`.
