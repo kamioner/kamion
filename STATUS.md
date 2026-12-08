@@ -5114,3 +5114,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sondy CLI potwierdziły dwie luki. D83 dla sprzecznego pola hosta daje 0 lub 2 zależnie od kolejności. Gate 3 zmienia wynik tekstury 4096 × 1024 z FAIL/1 na PASS/0 po wpisaniu zera w szerokości.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3 tools/pcperf/tests`.
+
+- Krok 4. Zestawy offline dały 77/77 GIS oraz 861 zaliczonych i 6 pominiętych testów analizatorów. Obejrzano plansze, a sondę D83 potwierdzono ponownie z zadeklarowaną rozdzielczością 1920 × 1080 we wszystkich wariantach.
+- Następny krok: `Copy-Item 'artifacts/codex-backlog-r187-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r187-s25' -Recurse -Force`, następnie porównać SHA-256 plików.
