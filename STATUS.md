@@ -5071,3 +5071,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Audyt sprawdza długość pliku i granice chunków oraz odcina wyrównanie BIN. Sondy 68/72 B, 68/68 B i 76/72 B dają 2 w obu trybach. Kontrola 72/72 B i BIN z wyrównaniem zachowują 94,6% i 0 niezgodności. Zestaw audytu po zmianie 85/85 przed końcową kontrolą tablicy buforów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie perf i audio.
+
+- Krok 4. Weryfikacja końcowa zielona. Audyt 85/85, GIS 77/77, perf 285/285, audio 603/603 z jednym ostrzeżeniem Welch. Oba tryby sond potwierdziły kody 2 i identyczne SHA-256 kontroli 72/72 B, wyrównania i `signal_mast`. Obejrzano plansze przed i po oraz archiwalne ujęcia G3 High clear i overcast.
+- Następny krok: `Copy-Item -Recurse artifacts/codex-b780-s25/* 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b780-s25'`, następnie weryfikacja SHA-256 kopii.
