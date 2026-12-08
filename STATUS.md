@@ -4998,3 +4998,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 495/495, jedno ostrzeżenie Welch z testu voice_qa. Opublikowano WYNIKI.md i dowody z weryfikacją SHA-256. Kafle do odświeżenia: 0. Kontrola playera Win64 pozostaje UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 18146e673..codex-b765-s25`, potem kontrola „Informacji” według WYNIKI.md.
+
+## codex-b767-s25 · B-767
+
+- Krok 1. Sprawdzono CLAUDE, zasady agentów, anti-slop, ADR 0232, HANDOVER, raport rundy 180 i raporty B-331/B-677. Na bazie a318ec6cf walidacja okna nadal następuje po podmianie CSV.
+- Następny krok po wdrożeniu wspólnej walidacji: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
