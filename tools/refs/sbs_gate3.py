@@ -20,6 +20,9 @@ from pyproj import Geod, Transformer
 from shapely.geometry import LineString, Point
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from scripts.png_opacity import has_transparent_pixels
+
 REGION = ROOT / 'Data/Regions/bialystok-industrial-c'
 OUTPUT = ROOT / 'artifacts/sbs-gate3'
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -510,7 +513,11 @@ def compose(render_dir, outdir, strict=True, include_rejected=False, historical=
             digest=hashlib.sha256(render.read_bytes()).hexdigest()
             if len(matching)!=1 or matching[0].get('render_sha256',{}).get(r['camera'])!=digest:
                 raise ValueError(f'render hash/provenance mismatch: {r["camera"]}')
-        with Image.open(ROOT/r.get('comparison_photo',r['photo'])) as src, Image.open(render) as dst:
+        with (
+            Image.open(ROOT/r.get('comparison_photo',r['photo'])) as src,
+            render.open('rb') as stream,
+            Image.open(stream) as dst,
+        ):
             if r.get('sha256') and hashlib.sha256((ROOT/r['photo']).read_bytes()).hexdigest()!=r['sha256']:
                 raise ValueError(f"photo hash mismatch: {r['camera']}")
             if r.get('comparison_sha256') and hashlib.sha256((ROOT/r.get('comparison_photo',r['photo'])).read_bytes()).hexdigest()!=r['comparison_sha256']:
@@ -519,6 +526,8 @@ def compose(render_dir, outdir, strict=True, include_rejected=False, historical=
                 raise ValueError(f'capture dimensions mismatch: {r["camera"]}')
             if src.width*dst.height != dst.width*src.height:
                 raise ValueError(f"aspect mismatch: {r['camera']}; render at photo aspect ratio")
+            if has_transparent_pixels(dst, stream, render):
+                raise ValueError(f"render must be fully opaque: {r['camera']}: {render}")
             left,right=src.convert('RGB'),dst.convert('RGB')
         render_digest=hashlib.sha256(render.read_bytes()).hexdigest()
         observed_photo_sha=hashlib.sha256((ROOT/r.get('comparison_photo',r['photo'])).read_bytes()).hexdigest()
