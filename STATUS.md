@@ -4786,3 +4786,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b744-s25 · bramka pokrycia
 - Audyt podaje ścieżkę FBX i każdy pusty slot. Blender: brak kół i zerowy Trim kod 1, oryginał kod 0 i 22 933 / 14 490. Kontrole czerwieni i nakładania zachowały kod 1.
 - Następny krok — uruchomić `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio przez `test-audio.ps1` i perf z `tools/perf`.
+
+### codex-b744-s25 · dowody wizualne offline
+- Obejrzano maski A/B Blender i archiwum DrivingLab PC High clear/overcast. Sześć masek i pięć raportów JSON ma identyczne SHA-256 przed i po. Zmiana dotyczy werdyktu audytu.
+- Następny krok — po zakończeniu pytest uruchomić `blender -b --factory-startup --python-exit-code 2 --python tools/blender/truck/trailer/uv_wheel_audit.py -- --fbx artifacts/codex-b744-s25/dowody/naczepa-bez-kol.fbx` i sprawdzić kod procesu.
