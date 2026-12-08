@@ -4778,3 +4778,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b745-s25 · rozpoznanie
 - B-745 otwarty w bazie `4000a627d`. Raport rundy 169 potwierdza stały początek promieni; brak śladu poprawki w HANDOVER i WYNIKI. ADR 0014 i 0047 określają źródło danych i metodę pomiaru.
 - Następny krok — `blender -b --factory-startup --python-exit-code 1 --python tools/blender/truck/pillar_obstruction.py -- --report artifacts/codex-b745-s25/dowody/przed-oryginal.json`, następnie walidacja punktu oka i próby z kopią dims.
+
+### codex-b745-s25 · próba przed zmianą
+- Blender odtworzył pełny JSON rundy 169. W obu wariantach punktu oka sumy wyniosły 17,75° / 18,25° / 18,00°.
+- Następny krok — podłączyć odczyt A2, następnie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b745-s25/proba.py po C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r169-s25/dowody`.
