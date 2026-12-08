@@ -5394,3 +5394,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Wspólny dekoder sprawdza widok, zakres i typ indeksu oraz przypisanie bloku BIN do bufora 0 bez URI. Diagnostyka selekcji trafia do stderr i JSON. Dodano regresje dla czterech ścieżek odczytu.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Zaliczone 233 testy audytu i czterech zestawów budżetowych GIS. Próbka z buforem zewnętrznym zwraca 2 i no_measurement. Kontrole osadzone i selekcja signal_mast mają identyczne raporty JSON przed i po. Obejrzano planszę PNG.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/rendering/thin_shadow_audit.py --check --out artifacts/codex-b814-s25/po/street-props-full.json`.
