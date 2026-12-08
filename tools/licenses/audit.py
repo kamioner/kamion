@@ -22,7 +22,7 @@ po rozwinięciu nawiasów klamrowych.
 Wzorce występujące wyłącznie w sekcji z nagłówkiem „UNVERIFIED” nie pokrywają —
 liczą się jako „unverified” (do uzupełnienia przez lidera).
 Sekcja obejmuje zagnieżdżone podsekcje i kończy się przy nagłówku tego samego
-lub wyższego poziomu.
+lub wyższego poziomu. Nagłówki ATX mogą mieć wcięcie do trzech spacji.
 Komentarze HTML i ogrodzone bloki kodu na poziomie dokumentu są pomijane przy
 odczycie wpisów i nagłówków.
 
@@ -73,7 +73,7 @@ GOOGLE_CONTENT_TOKENS = (b"google maps", b"street view", b"google earth", b"3d t
 LFS_POINTER_MAGIC = b"version https://git-lfs.github.com/spec/v1"
 
 BACKTICK = re.compile(r"`([^`\n]+)`")
-HEADING = re.compile(r"^(#{1,6})\s")
+HEADING = re.compile(r"^ {0,3}(#{1,6})\s")
 IGNORED_MARKDOWN_START = re.compile(
     r"<!--|^ {0,3}(?P<fence>`{3,}(?=[^`\n]*$)|~{3,})[^\n]*$",
     re.MULTILINE,
