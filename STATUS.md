@@ -4653,3 +4653,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b733-s25 · rozpoznanie
 - Runda 163, HANDOVER i historia parsera potwierdzają otwarte B-733. Kontrola B-729 obejmuje już `display.fullScreenMode`, a cztery pozostałe pola obrazu nie podlegają kontroli powtórzeń.
 - Następny krok — `git diff -- scripts/d3d-summary.py tests/scripts/test_d3d_summary.py docs/adr/0291-d3d11-domyslne-windows.md` po podpięciu pól obrazu do walidacji planu.
+
+### codex-b733-s25 · walidacja pól obrazu
+- Parser planu używa wspólnej listy `DISPLAY_FIELDS` do walidacji duplikatów. Dodano 32 przypadki regresji i zapis w ADR 0291.
+- Przed zmianą 32/32 nowych przypadków nie przeszło. Po zmianie cały pakiet D3D przeszedł, 221 zaliczonych.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie porównanie archiwalnego A/B i raport.
