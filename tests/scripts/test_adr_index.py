@@ -1,4 +1,5 @@
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -17,6 +18,11 @@ from tools.docs import adr_index
         ("Status do odbioru przez lidera, 31.02.2026.", "do odbioru przez lidera", "—"),
         ("**Status:** Accepted, 2026-11-09", "Accepted, 2026-11-09", "2026-11-09"),
         ("Data: 2026-11-09\nStatus: Accepted", "Accepted", "2026-11-09"),
+        ("**Date**: 2026-11-09. Decision: accepted.", None, "2026-11-09"),
+        ("Data rozpoczęcia: 2026-11-09. Status: Proposed", "Proposed", "2026-11-09"),
+        ("Status: Proposed (world-builder),\n2026-11-09. Kontekst.", "Proposed (world-builder),", "2026-11-09"),
+        ("~~~markdown\nData: 2023-09-03\n~~~\nStatus: Proposed", "Proposed", "—"),
+        ("## Źródła\nData: 2023-09-03", None, "—"),
         (
             "## Kontekst\n\nStatus do odbioru przez lidera, 20.10.2026.",
             None,
@@ -32,6 +38,24 @@ def test_parse_adr_status_and_date(tmp_path, body, status, date):
     adr = adr_index.parse_adr(path)
 
     assert (adr["status"], adr["date"]) == (status, date)
+
+
+@pytest.mark.parametrize("position", ["original", "before_metadata", "in_section"])
+@pytest.mark.parametrize("declared_date", [None, "2026-12-02"])
+def test_b057_date_ignores_photo_credit(tmp_path, position, declared_date):
+    source = Path(adr_index.ADR_DIR) / "DRAFT-b057-obrobka-i-podjazd-bram.md"
+    title, body = source.read_text(encoding="utf-8").split("\n\n", 1)
+    if position != "original":
+        body, credit = body.rstrip().rsplit("\n\n", 1)
+    metadata = f"Data: {declared_date}\n\n" if declared_date else ""
+    if position == "before_metadata":
+        metadata = f"> {credit}\n\n{metadata}"
+    if position == "in_section":
+        body += f"\n\n## Źródła\n\n> {credit}"
+    path = tmp_path / source.name
+    path.write_text(f"{title}\n\n{metadata}{body}\n", encoding="utf-8")
+
+    assert adr_index.parse_adr(path)["date"] == (declared_date or "—")
 
 
 @pytest.mark.parametrize(
