@@ -4839,3 +4839,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b748-s25 · przekazanie
 - Obejrzano plansze przed i po oraz archiwum DrivingLab High clear/overcast. Dwie siatki 41 × 41 w każdym z 10 pól. Dowody i WYNIKI.md w artefaktach. Kafle do odświeżenia: 0. Świeże kadry RT pozostają UNVERIFIED.
 - Następny krok lidera po publikacji #12 — `git show f96acda26 -- tools/blender/truck/mirror_set_audit.py`, potem `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b748-s25/odbior-unity.ps1 -Etap przed` i analogicznie `-Etap po` na zintegrowanej rewizji.
+
+### codex-b750-s25 · rozpoznanie
+- ADR 0175, HANDOVER i raporty rundy 172 oraz B-747 wskazują otwarte B-750. W audycie trzy pomiary nadal wywołują min() na pustym zbiorze par.
+- Następny krok — `pwsh -NoProfile -File artifacts/codex-b750-s25/proba.ps1 -Etap przed`.
+
+### codex-b750-s25 · próby przed poprawką
+- Powtórzono pięć prób z rundy 172. Kontrola 183/183 i jedna komora 182/183 dały po dwa raporty. Każda z trzech prób bez pary STOP dała ValueError i zero raportów.
+- Następny krok po wdrożeniu obsługi pustych par — `pwsh -NoProfile -File artifacts/codex-b750-s25/proba.ps1 -Etap po`.
+
+### codex-b750-s25 · poprawka i regresja
+- CLI zapisuje obie postacie raportu przy braku wyposażenia i podaje „brak danych” dla pomiaru bez pary obiektów. Wyniki po zmianie: 176/178 dla ciągnika bez STOP, 177/180 dla naczepy bez STOP i 175/179 po usunięciu też FOG. Kontrola i jedna komora dały raporty identyczne bajtowo. Testy audytu 45/45.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem wrapper audio i pytest w tools/perf.
+
+### codex-b750-s25 · bramki offline
+- Cztery bramki GIS: 77 zaliczonych. Audio: 453 zaliczone i jedno ostrzeżenie Welch. Perf: 263 zaliczone. Wszystkie zestawy zwróciły kod 0.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-b750-s25/plansze.py`, potem obejrzeć plansze i archiwum High.
+
+### codex-b750-s25 · przekazanie
+- Obejrzano plansze audytu przed i po oraz archiwalne kadry High clear i overcast. Raport i dowody skopiowano do centralnych artefaktów i zweryfikowano SHA-256. Świeże kadry Unity pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 — `git show 31071ac18`, potem `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b750-s25/odbior-unity.ps1 -Etap przed` i analogicznie `-Etap po` na zintegrowanej rewizji.
