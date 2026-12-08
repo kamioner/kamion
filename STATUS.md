@@ -5085,3 +5085,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Wybrano dwie sondy: powtórzenie istniejącego numeru klatki w atrybucji D69 i podwójną deklarację rewizji w planie D3D. Przeczytano ADR 0333 i 0291 oraz wcześniejsze zgłoszenia dotyczące tych analizatorów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-backlog-r186-s25/proba.py artifacts/codex-backlog-r186-s25/dowody`.
+
+- Krok 3. Odtworzono liczenie kopii klatki 97 (4 → 5 → 13 czystych klatek ponad 40 ms) oraz akceptację sprzecznych etykiet D3D12 zależną od kolejności kluczy (0 albo 2). Weryfikacja analizatorów 457/457. Deduplikacja objęła 176/176 rund 10–185.
+- Następny krok: `Get-Content artifacts/codex-backlog-r186-s25/dowody/pytest-gis.log`, obejrzeć plansze i domknąć WYNIKI.md.
