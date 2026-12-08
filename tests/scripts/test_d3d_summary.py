@@ -12,6 +12,7 @@ OTHER_CONTENT_HASH = "dd0c952ff66d"
 EXE_SHA = "a1" * 32
 OTHER_EXE_SHA = "b2" * 32
 SCENE = {"arguments": ["-scene", "knyszyn"]}
+DRIVE_ARGS = ["-stream", "1", "-autopilot", "route", "-speed", "50"]
 HARDWARE = {"cpu": "Test CPU", "gpu": "Test GPU"}
 DISPLAY = {"width": 1920, "height": 1080, "qualityName": "High", "vSyncCount": 0,
            "fullScreenMode": "FullScreenWindow"}
@@ -61,7 +62,7 @@ def test_plan_checks_hardware_on_both_apis_and_every_repetition(
     plan = ("--expect", f"60={repetitions}")
     code, output = run_summary(tmp_path, monkeypatch, capsys, *plan)
     assert code == 0
-    assert "Zestaw A/B kompletny." in output
+    assert "Pokrycie obu API kompletne." in output
 
     path = tmp_path / changed_run / "pc-report.json"
     report = json.loads(path.read_text(encoding="utf-8"))
@@ -151,7 +152,7 @@ def test_explicit_repetition_plan(tmp_path, monkeypatch, capsys, scenario, expec
     assert code == expected_code
     assert f"Pokrycie trybu 60 FPS: {expected_counts}" in output
     assert "Pokrycie trybu 1000 FPS: Direct3D11=2/2, Direct3D12=2/2. komplet." in output
-    assert ("Zestaw A/B kompletny." in output) == (expected_code == 0)
+    assert ("Pokrycie obu API kompletne." in output) == (expected_code == 0)
     if scenario == "full":
         assert "| Direct3D12-60-r1 | Direct3D12 | FAIL |" in output
         assert 'sceny A/B dla 60 FPS: ZGODNE. "knyszyn".' in output
@@ -262,7 +263,7 @@ def test_display_settings_are_scoped_to_eligible_runs_within_each_planned_mode(
     assert 'dla 60 FPS, display.fullScreenMode: ZGODNE. "FullScreenWindow".' in output
     assert 'dla 30 FPS, display.fullScreenMode: ZGODNE. "ExclusiveFullScreen".' in output
     assert "Zgodność obrazu A/B dla 1000 FPS" not in output
-    assert "Zestaw A/B kompletny." in output
+    assert "Pokrycie obu API kompletne." in output
 
 
 @pytest.mark.parametrize("other_mode", [{}, {"fullScreenMode": "Unknown"}, {"fullScreenMode": 3}])
@@ -362,7 +363,7 @@ def test_plan_excludes_ambiguous_p99_with_a_report_error(
     assert f"BŁĄD: {broken}" in row
     assert f"powielone pole {field!r}" in row
     assert "Ostrzeżenie: liczba błędnych raportów pc-report.json pominiętych w pokryciu A/B: 1." in output
-    assert ("Zestaw A/B kompletny." in output) == has_other_d3d12
+    assert ("Pokrycie obu API kompletne." in output) == has_other_d3d12
 
     code, output = run_summary(tmp_path, monkeypatch, capsys)
     assert code == 0
@@ -502,13 +503,15 @@ def test_plan_counts_valid_p99_for_nonpassing_verdicts(tmp_path, monkeypatch, ca
     ("conflicting_meta", "Direct3D11=2/2, Direct3D12=2/2", 2),
     ("missing_hashes", "Direct3D11=2/2, Direct3D12=2/2", 0),
     ("conflicting_scene", "Direct3D11=2/2, Direct3D12=2/2", 2),
+    ("conflicting_drive", "Direct3D11=2/2, Direct3D12=2/2", 2),
     ("missing_scene", "Direct3D11=2/2, Direct3D12=2/2", 2),
     ("no_plan", "Direct3D11=2, Direct3D12=3", 0),
 ])
 def test_duplicate_report_preserves_rows_and_metadata_checks(
     tmp_path, monkeypatch, capsys, scenario, coverage, expected_code,
 ):
-    meta = {**SCENE, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA}
+    meta = {"arguments": SCENE["arguments"] + DRIVE_ARGS,
+            "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA}
     for api in ("Direct3D11", "Direct3D12"):
         write_report(tmp_path, f"{api}-r2", api, 16.67, build_label="abc")
         write_meta(tmp_path, f"{api}-r2", meta)
@@ -530,9 +533,12 @@ def test_duplicate_report_preserves_rows_and_metadata_checks(
         overrides = {
             "conflicting_meta": {"exeSha256": OTHER_EXE_SHA},
             "conflicting_scene": {"arguments": ["-scene", "drivinglab"]},
+            "conflicting_drive": {"arguments": SCENE["arguments"] + DRIVE_ARGS[:-1] + ["30"]},
             "missing_scene": {"arguments": []},
         }
-        copy_meta = SCENE if scenario == "missing_hashes" else {**meta, **overrides.get(scenario, {})}
+        copy_meta = {"arguments": meta["arguments"]} if scenario == "missing_hashes" else {
+            **meta, **overrides.get(scenario, {}),
+        }
         write_meta(tmp_path, name, copy_meta)
 
     args = () if scenario == "no_plan" else ("--expect", "60=2")
@@ -560,6 +566,9 @@ def test_duplicate_report_preserves_rows_and_metadata_checks(
         assert "Zgodność EXE A/B: ZGODNE." in output
     if scenario == "conflicting_scene":
         assert 'renamed-copy (Direct3D12): -scene "drivinglab"' in output
+    elif scenario == "conflicting_drive":
+        assert "dla 60 FPS, -speed: NIEZGODNE." in output
+        assert "renamed-copy (Direct3D12): -speed = 30.0" in output
     elif scenario == "missing_scene":
         assert "brak flagi -scene" in output
 
@@ -619,7 +628,7 @@ def test_plan_checks_scene_without_changing_coverage(tmp_path, monkeypatch, caps
     assert "| d3d11 | Direct3D11 | PASS | 100 | - | - | 16.67 |" in output
     assert "| d3d12 | Direct3D12 | FAIL | 100 | - | - | 26.08 |" in output
     assert diagnostic in output
-    assert ("Zestaw A/B kompletny." in output) == (code == 0)
+    assert ("Pokrycie obu API kompletne." in output) == (code == 0)
     if "NIEZGODNE" in diagnostic:
         assert '- d3d11 (Direct3D11): -scene "knyszyn"' in output
         assert '- d3d12 (Direct3D12): -scene "drivinglab"' in output
@@ -630,6 +639,83 @@ def test_plan_checks_scene_without_changing_coverage(tmp_path, monkeypatch, caps
     assert archive_code == 0
     assert "deklaracji sceny" not in archive_output
     assert "BŁĄD" not in archive_output
+
+
+@pytest.mark.parametrize(("field", "replacement", "diagnostic"), [
+    ("-stream", ["-stream", "0"], "NIEZGODNE"),
+    ("-stream", ["-stream", "01"], "NIEZGODNE"),
+    ("-autopilot", ["-autopilot", "circle50"], "NIEZGODNE"),
+    ("-speed", ["-speed", "30"], "NIEZGODNE"),
+    ("-stream", [], "NIEZGODNE"),
+    ("-autopilot", [], "NIEZGODNE"),
+    ("-speed", [], "NIEZGODNE"),
+    ("-stream", ["-stream", "1", "-Stream", "1"], "powtórzona flaga"),
+    ("-autopilot", ["-autopilot", "route", "-Autopilot", "route"], "powtórzona flaga"),
+    ("-speed", ["-speed", "50", "-Speed", "50.0"], "powtórzona flaga"),
+    ("-stream", ["-stream", None], "brak wartości"),
+    ("-speed", ["-speed", "1e999"], "skończoną liczbą"),
+])
+def test_plan_rejects_bad_drive_declarations(tmp_path, monkeypatch, capsys, field, replacement, diagnostic):
+    offset = DRIVE_ARGS.index(field)
+    changed = DRIVE_ARGS[:offset] + replacement + DRIVE_ARGS[offset + 2:]
+    for api, p99, drive in (("11", 16.67, DRIVE_ARGS), ("12", 26.08, changed)):
+        run = f"d3d{api}"
+        write_report(tmp_path, run, f"Direct3D{api}", p99, build_label="abc")
+        write_meta(tmp_path, run, {"arguments": SCENE["arguments"] + drive})
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == 2
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    assert "| 16.67 |" in output and "| 26.08 |" in output
+    if diagnostic == "NIEZGODNE":
+        assert f"dla 60 FPS, {field}: NIEZGODNE." in output
+        assert f"d3d11 (Direct3D11): {field} =" in output
+        assert f"d3d12 (Direct3D12): {field} =" in output
+        if not replacement:
+            assert f"d3d12 (Direct3D12): {field} = (brak flagi)" in output
+    else:
+        assert any("pc-metrics-meta.json" in line and "d3d12, 60 FPS" in line
+                   and field in line and diagnostic in line for line in output.splitlines())
+    assert run_summary(tmp_path, monkeypatch, capsys)[0] == 0
+
+
+def test_plan_compares_drive_declarations_within_each_fps_mode(tmp_path, monkeypatch, capsys):
+    for api, p99, speed in (("11", 16.67, "50"), ("12", 26.08, "5.0e1")):
+        for fps, drive in (
+            (60, DRIVE_ARGS[:-1] + [speed]),
+            (1000, ["-stream", "0", "-speed", "30"] if api == "11" else ["-stream", "0"]),
+            (30, []),
+        ):
+            run = f"d3d{api}-{fps}"
+            write_report(tmp_path, run, f"Direct3D{api}", p99, target_fps=fps, build_label="abc")
+            write_meta(tmp_path, run, {"arguments": SCENE["arguments"] + ["-force-d3d" + api, None] + drive,
+                                      "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1",
+                              "--expect", "1000=1", "--expect", "30=1")
+
+    assert code == 0
+    for fps in (30, 60, 1000):
+        assert f"Pokrycie trybu {fps} FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    assert 'dla 60 FPS, -stream: ZGODNE. "1".' in output
+    assert 'dla 60 FPS, -autopilot: ZGODNE. "route".' in output
+    assert "dla 60 FPS, -speed: ZGODNE. 50.0." in output
+    assert 'dla 1000 FPS, -stream: ZGODNE. "0".' in output
+    assert "dla 1000 FPS, -autopilot: UNVERIFIED." in output
+    assert "dla 1000 FPS, -speed:" not in output
+    assert "dla 30 FPS, -stream: UNVERIFIED." in output
+    assert "dla 30 FPS, -autopilot: UNVERIFIED." in output
+    assert "Pokrycie obu API kompletne." in output
+
+    write_meta(tmp_path, "d3d12-1000", {
+        "arguments": SCENE["arguments"] + ["-stream", "0", "-speed", "30", "-Speed", "30"],
+        "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA,
+    })
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1", "--expect", "1000=1")
+    assert code == 2
+    assert "(d3d12-1000, 1000 FPS): powtórzona flaga -speed" in output
+    assert "dla 60 FPS, -speed: ZGODNE. 50.0." in output
 
 
 @pytest.mark.parametrize(("api", "counts", "missing"), [

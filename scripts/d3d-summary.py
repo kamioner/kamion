@@ -12,6 +12,7 @@ DEFAULT_ROOT = Path(r"C:\Users\matma\Documents\Claude\kamion\artifacts\full-buil
 REQUIRED_APIS = ("Direct3D11", "Direct3D12")
 KNOWN_VERDICTS = ("PASS", "FAIL", "INCOMPLETE", "NO_BUDGET", "INVALID")
 DISPLAY_FIELDS = ("width", "height", "qualityName", "vSyncCount", "fullScreenMode")
+DRIVE_FLAGS = ("-stream", "-autopilot", "-speed")
 KNOWN_FULLSCREEN_MODES = ("ExclusiveFullScreen", "FullScreenWindow", "MaximizedWindow", "Windowed")
 HASH_FIELDS = (
     # ADR 0276: pierwsze 12 znaków SHA-256 manifestu Kamion_Data.
@@ -107,7 +108,7 @@ def read_metadata(path):
     return meta
 
 
-def read_declared_scene(meta):
+def read_declared_arguments(meta):
     if "arguments" in meta.duplicate_keys:
         raise ValueError("powielone pole 'arguments'")
     if "arguments" not in meta:
@@ -115,20 +116,67 @@ def read_declared_scene(meta):
     arguments = meta["arguments"]
     if not isinstance(arguments, list):
         raise ValueError("pole 'arguments' musi być tablicą")
+    return arguments
+
+
+def read_flag(arguments, flag, *, required=False, read_value=True):
     # Wrapper zapisuje null po bezwartościowych flagach Extra (np. -force-d3d12).
     flags = [index for index, arg in enumerate(arguments)
-             if isinstance(arg, str) and arg.casefold() == "-scene"]
+             if isinstance(arg, str) and arg.casefold() == flag]
     if not flags:
-        raise ValueError("brak flagi -scene w 'arguments'")
+        if required:
+            raise ValueError(f"brak flagi {flag} w 'arguments'")
+        return None
     if len(flags) > 1:
-        raise ValueError("powtórzona flaga -scene w 'arguments'")
+        raise ValueError(f"powtórzona flaga {flag} w 'arguments'")
+    if not read_value:
+        return None
     value_index = flags[0] + 1
     value = arguments[value_index] if value_index < len(arguments) else None
     if value is None or (isinstance(value, str) and (value.startswith("-") or not value.strip())):
-        raise ValueError("brak wartości po fladze -scene w 'arguments'")
+        raise ValueError(f"brak wartości po fladze {flag} w 'arguments'")
     if not isinstance(value, str):
-        raise ValueError("wartość po fladze -scene w 'arguments' musi być tekstem")
+        raise ValueError(f"wartość po fladze {flag} w 'arguments' musi być tekstem")
     return value
+
+
+def read_drive_settings(arguments):
+    stream = read_flag(arguments, "-stream")
+    autopilot = read_flag(arguments, "-autopilot")
+    speed = read_flag(arguments, "-speed", read_value=autopilot is not None)
+    if speed is not None:
+        if not re.fullmatch(r"[+]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?", speed.strip()):
+            raise ValueError("wartość po fladze -speed musi być dodatnią liczbą w km/h")
+        speed = float(speed)
+        if speed <= 0 or not math.isfinite(speed):
+            raise ValueError("wartość po fladze -speed musi być dodatnią, skończoną liczbą w km/h")
+    return stream, autopilot, speed
+
+
+def report_drive_agreement(mode_drives):
+    statuses = set()
+    for fps, runs in sorted(mode_drives.items()):
+        for index, flag in enumerate(DRIVE_FLAGS):
+            applicable = [(run, api, settings[index]) for run, api, settings in runs
+                          if flag != "-speed" or settings[1] is not None]
+            if not applicable:
+                continue
+            values = {value for _, _, value in applicable}
+            prefix = f"Zgodność warunków jazdy A/B dla {fps} FPS, {flag}"
+            if len(values) > 1:
+                statuses.add("NIEZGODNE")
+                print(f"{prefix}: NIEZGODNE.")
+                for run, api, value in applicable:
+                    detail = "(brak flagi)" if value is None else json.dumps(value, ensure_ascii=False)
+                    print(f"- {run} ({api}): {flag} = {detail}")
+            elif len({api for _, api, _ in applicable}) == len(REQUIRED_APIS):
+                value = applicable[0][2]
+                if value is None:
+                    statuses.add("UNVERIFIED")
+                    print(f"{prefix}: UNVERIFIED. Brak deklaracji.")
+                else:
+                    print(f"{prefix}: ZGODNE. {json.dumps(value, ensure_ascii=False)}.")
+    return statuses
 
 
 def report_scene_agreement(mode_scenes, scene_errors):
@@ -273,9 +321,10 @@ def main():
         description=__doc__,
         epilog="Kod 0: pokrycie obu API, komplet znanych trybów FPS oraz zgodne znane etykiety i skróty danych oraz EXE. "
                "Plan sprawdza także zgodność rozdzielczości, tieru, VSync, trybu okna i wymaganej deklaracji "
-               "-scene dla zadeklarowanych celów FPS oraz CPU i GPU całego zestawu. "
+               "-scene i warunków jazdy (-stream, -autopilot, -speed) dla zadeklarowanych celów FPS "
+               "oraz CPU i GPU całego zestawu. "
                "Brak danych opcjonalnych: UNVERIFIED. "
-               "Kod 2: brak wymaganego pomiaru, różne ustawienia obrazu, sceny, etykiety, skróty lub sprzęt "
+               "Kod 2: brak wymaganego pomiaru, różne ustawienia obrazu, sceny lub jazdy, etykiety, skróty lub sprzęt "
                "albo błędne metadane.",
     )
     parser.add_argument("root", nargs="?", type=Path, default=DEFAULT_ROOT,
@@ -297,6 +346,7 @@ def main():
     mode_counts = {}
     mode_displays = {}
     mode_scenes = {}
+    mode_drives = {}
     scene_errors = {}
     report_groups = {}
     rows = []
@@ -373,13 +423,20 @@ def main():
                     continue
                 if target_fps in plan:
                     try:
-                        scene = read_declared_scene(meta)
+                        arguments = read_declared_arguments(meta)
+                        scene = read_flag(arguments, "-scene", required=True)
                     except ValueError as error:
                         scene_errors.setdefault(target_fps, []).append(
                             f"BŁĄD: {meta_path} ({run}, {target_fps} FPS): {error}."
                         )
                     else:
                         mode_scenes.setdefault(target_fps, []).append((run, api_key, scene))
+                        try:
+                            drive = read_drive_settings(arguments)
+                        except ValueError as error:
+                            meta_errors.append(f"BŁĄD: {meta_path} ({run}, {target_fps} FPS): {error}.")
+                        else:
+                            mode_drives.setdefault(target_fps, []).append((run, api_key, drive))
                 for field, _, pattern, requirement in HASH_FIELDS:
                     if plan and field in meta.duplicate_keys:
                         meta_errors.append(f"BŁĄD: {meta_path} ({run}): powielone pole {field!r}.")
@@ -428,6 +485,7 @@ def main():
         for error in errors:
             print(error)
     mixed_scenes = report_scene_agreement(mode_scenes, scene_errors)
+    drive_statuses = report_drive_agreement(mode_drives)
     hash_statuses = {
         report_hash_agreement(field, label, hash_runs[field], valid_report_count, not missing)
         for field, label, *_ in HASH_FIELDS
@@ -441,9 +499,11 @@ def main():
         print("Zestaw A/B niekompletny. Rozbieżne ustawienia obrazu w planie.")
     if mixed_scenes or scene_errors:
         print("Zestaw A/B niekompletny. Rozbieżna lub błędna deklaracja sceny w planie.")
+    if "NIEZGODNE" in drive_statuses:
+        print("Zestaw A/B niekompletny. Rozbieżne deklaracje warunków jazdy w planie.")
     if hardware_statuses & {"NIEZGODNE", "BŁĄD"}:
         print("Zestaw A/B niekompletny. Rozbieżne lub błędne dane sprzętu w planie.")
-    agreement_statuses = hash_statuses | display_statuses | hardware_statuses
+    agreement_statuses = hash_statuses | display_statuses | hardware_statuses | drive_statuses
     if (mixed or mixed_scenes or agreement_statuses & {"NIEZGODNE", "BŁĄD"} or meta_errors or scene_errors
             or missing or incomplete_modes):
         return 2

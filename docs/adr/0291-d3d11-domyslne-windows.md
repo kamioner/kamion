@@ -212,3 +212,12 @@ Od B-733 ta sama kontrola w trybie `--expect` obejmuje `display.width`, `display
 `display.qualityName` i `display.vSyncCount`. Powtórzenie klucza wyklucza pomiar z pokrycia
 i wskazuje ścieżkę raportu oraz nazwę pola, także przy identycznych wartościach i kluczach
 zapisanych z ucieczkami JSON. Tryb bez planu zachowuje odczyt archiwów.
+
+Od B-768 plan `--expect` porównuje także deklaracje `-stream`, `-autopilot` i `-speed` z
+tablicy `arguments` w metadanych każdej ważnej próby, w tym kopii, osobno dla każdego
+zadeklarowanego celu FPS. Sprzeczne wartości, zestawienie jawnej wartości z brakiem flagi
+i powtórzenie flagi dają kod 2 ze wskazaniem pola i przebiegów. Tabela i liczniki pokrycia
+nadal pokazują pomiary. Zgodność pola pominiętego w całej parze ma status `UNVERIFIED`.
+Prędkość jest porównywana liczbowo w przebiegach z autopilotem. W przejazdach ręcznych jej
+wartość nie bierze udziału w porównaniu. Rzeczywiste uruchomienie streamingu i autopilota
+potwierdza się w logach playera przy odbiorze.
