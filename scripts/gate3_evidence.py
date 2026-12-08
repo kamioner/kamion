@@ -289,16 +289,29 @@ def check_texture_budget(audit: dict) -> dict:
         if m["base_map"] and m["base_map"] not in texture_paths
     ]
     valid_sizes = []
+    valid_dimensions = []
     texture_byte_errors = []
+    texture_dimension_errors = []
     for index, texture in enumerate(tex):
+        error_count = len(texture_dimension_errors)
+        for field in ("eff_w", "eff_h"):
+            dimension = texture.get(field)
+            if type(dimension) is not int or dimension <= 0:
+                texture_dimension_errors.append({"index": index, "path": texture["path"],
+                                                 "field": field, "reason": "expected a positive integer"})
+        size_label = "invalid dimensions"
+        if len(texture_dimension_errors) == error_count:
+            valid_dimensions.append(texture)
+            size_label = f"{texture['eff_w']}x{texture['eff_h']}"
+
         size = texture.get("est_android_bytes")
         # Gate3Audit exports a C# long. JSON booleans are not byte counts.
         if type(size) is int and 0 <= size < 2**63:
-            valid_sizes.append(texture)
+            valid_sizes.append((texture, size_label))
         else:
             texture_byte_errors.append({"index": index, "path": texture["path"],
                                         "field": "est_android_bytes", "reason": "expected a nonnegative Int64"})
-    total = sum(t["est_android_bytes"] for t in valid_sizes) / 1e6
+    total = sum(t["est_android_bytes"] for t, _ in valid_sizes) / 1e6
     tier_errors = []
     tier_indices = {name: [] for name in TIER_ORDER}
     budgets = {}
@@ -329,28 +342,31 @@ def check_texture_budget(audit: dict) -> dict:
             limit = budgets[name]
             per_tier.append({"tier": name, "budget_mb": limit, "corridor_textures_mb": round(total, 1),
                              "status": "PASS" if total <= limit else "FAIL"})
-    big = [t for t in tex if max(t["eff_w"], t["eff_h"]) > TEX_MAX_DIM]
+    big = [t for t in valid_dimensions if max(t["eff_w"], t["eff_h"]) > TEX_MAX_DIM]
     raw = []
-    for t in tex:
+    for t in valid_dimensions:
         fmt = t["format"]
         m = re.search(r"ASTC_(\d+)x(\d+)", fmt)
         bpp = 128.0 / (int(m[1]) * int(m[2])) if m else (4 if re.search(r"ETC2_RGB$|DXT1|ETC_RGB4", fmt) else (8 if re.search(r"ETC2_RGBA8|DXT5|BC7", fmt) else 32))
         if bpp >= UNCOMPRESSED_BPP and max(t["eff_w"], t["eff_h"]) > UNCOMPRESSED_MIN_DIM:
             raw.append({"path": t["path"], "format": fmt, "size": f"{t['eff_w']}x{t['eff_h']}"})
-    top = sorted(valid_sizes, key=lambda t: -t["est_android_bytes"])[:12]
-    bad = (missing_base_maps or texture_byte_errors or tier_errors or
+    top = sorted(valid_sizes, key=lambda entry: -entry[0]["est_android_bytes"])[:12]
+    bad = (missing_base_maps or texture_byte_errors or texture_dimension_errors or tier_errors or
            any(r["status"] == "FAIL" for r in per_tier) or big or raw)
     return {"verdict": "FAIL" if bad else "PASS",
             "rule": "one positive finite budgetTextureMB per QualityProfile.asset tier (Low, Medium, High, Ultra); "
                     "every nonempty material base-map path must be present in the texture inventory; "
                     "every est_android_bytes value must be a nonnegative Int64; "
+                    "eff_w and eff_h must be positive JSON integers; "
                     "unique textures of corridor materials, estimated Android memory (importer max size and format, mips) vs each tier's budget (the same world texture set serves every tier); no texture above "
                     f"{TEX_MAX_DIM} px; no uncompressed texture above {UNCOMPRESSED_MIN_DIM} px. Scope: corridor only, not the whole region and not the truck",
             "textures": len(tex), "estimated_mb": round(total, 1), "per_tier": per_tier, "tier_errors": tier_errors,
             "missing_base_maps": missing_base_maps, "texture_byte_errors": texture_byte_errors,
+            "texture_dimension_errors": texture_dimension_errors,
             "over_max_dim": [{"path": t["path"], "size": f"{t['eff_w']}x{t['eff_h']}"} for t in big],
             "uncompressed_large": raw[:20], "uncompressed_large_count": len(raw),
-            "largest": [{"path": t["path"], "size": f"{t['eff_w']}x{t['eff_h']}", "format": t["format"], "mb": round(t["est_android_bytes"] / 1e6, 2)} for t in top]}
+            "largest": [{"path": t["path"], "size": size_label, "format": t["format"],
+                         "mb": round(t["est_android_bytes"] / 1e6, 2)} for t, size_label in top]}
 
 
 def check_meshes(audit: dict) -> dict:
@@ -847,9 +863,15 @@ def write_md(res: dict, out: Path):
             for r in c["texture_byte_errors"]:
                 L.append(f"- FAIL textures[{r['index']}] (`{r['path']}`): `{r['field']}` {r['reason']}. "
                          "Excluded from the byte estimate.")
+            for r in c["texture_dimension_errors"]:
+                L.append(f"- FAIL textures[{r['index']}] (`{r['path']}`): `{r['field']}` {r['reason']}.")
             L += [f"- FAIL {error}" for error in c["tier_errors"]]
             L += [f"- {t['tier']}: {t['corridor_textures_mb']} MB vs budget {t['budget_mb']} MB: {t['status']}" for t in c["per_tier"]]
-            L += [f"- over {TEX_MAX_DIM} px: {len(c['over_max_dim'])}; uncompressed large: {c['uncompressed_large_count']}", "", "Largest:"]
+            L.append(f"- over {TEX_MAX_DIM} px: {len(c['over_max_dim'])}; uncompressed large: {c['uncompressed_large_count']}")
+            L += [f"- FAIL `{t['path']}`: {t['size']} exceeds {TEX_MAX_DIM} px." for t in c["over_max_dim"]]
+            L += [f"- FAIL `{t['path']}`: uncompressed {t['size']} {t['format']} exceeds {UNCOMPRESSED_MIN_DIM} px."
+                  for t in c["uncompressed_large"]]
+            L += ["", "Largest:"]
             L += [f"- {t['path'].split('/')[-1]}: {t['size']} {t['format']} {t['mb']} MB" for t in c["largest"][:6]]
         elif k == "meshes_normals_uv":
             L += [f"{c['meshes_checked']} meshes: missing normals {c['missing_normals']}, NaN {c['nan']}, missing UV0 {c['missing_uv0_total']} (flat-colour only: {c['note_flat_colour_without_uv0_count']}).", ""]

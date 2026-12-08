@@ -22,6 +22,15 @@ INVALID_BYTE_COUNTS = {
     "out-of-range-bytes": 2**63,
     "invalid-within-budget": False,
 }
+INVALID_DIMENSIONS = {
+    f"{field}-{name}": {field: value}
+    for field in ("eff_w", "eff_h")
+    for name, value in {
+        "zero": 0, "negative": -1, "missing": None, "text": "1024",
+        "fractional": 1.5, "float": 1024.0, "boolean": True,
+    }.items()
+}
+INVALID_DIMENSIONS["mixed-dimensions"] = {"eff_w": 0, "eff_h": False}
 
 
 @pytest.mark.parametrize(("case", "mb", "errors", "over_budget", "missing_materials"), [
@@ -37,6 +46,7 @@ INVALID_BYTE_COUNTS = {
     ("invalid-within-budget", 64, (), (), ()),
     ("oversized", 64, (), (), ()),
     ("uncompressed", 64, (), (), ()),
+    *((case, 64, (), (), ()) for case in INVALID_DIMENSIONS),
     ("missing-map", 0, (), (), ("wall",)),
     ("unrelated-map", 1, (), (), ("wall",)),
     ("matching-map", 1, (), (), ()),
@@ -91,6 +101,15 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
         audit["textures"][0]["eff_w"] = 4096
     elif case == "uncompressed":
         audit["textures"][0]["format"] = "RGBA32"
+    invalid_dimensions = INVALID_DIMENSIONS.get(case, {})
+    for field, value in invalid_dimensions.items():
+        if value is None:
+            del audit["textures"][0][field]
+        else:
+            audit["textures"][0][field] = value
+    if case == "mixed-dimensions":
+        audit["textures"][1]["eff_w"] = 4096
+        audit["textures"][2]["format"] = "RGBA32"
     valid_audit.write_text(json.dumps(audit), encoding="utf-8")
 
     cli = subprocess.run(
@@ -120,13 +139,28 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
         assert f"- FAIL textures[{mb}] (`Assets/extra.png`): `{BYTE_FIELD}`" in markdown
         assert "Excluded from the byte estimate." in markdown
         assert all(row["path"] != "Assets/extra.png" for row in budget["largest"])
+    assert budget["texture_dimension_errors"] == [
+        {"index": 0, "path": "tex-0.png", "field": field, "reason": "expected a positive integer"}
+        for field in invalid_dimensions
+    ]
+    for field in invalid_dimensions:
+        assert f"- FAIL textures[0] (`tex-0.png`): `{field}` expected a positive integer." in markdown
+    if invalid_dimensions:
+        assert budget["largest"][0] == {
+            "path": "tex-0.png", "size": "invalid dimensions", "format": "ASTC_4x4", "mb": 1.0,
+        }
     assert budget["missing_base_maps"] == [{"name": name, "path": BASE_MAP} for name in missing_materials]
     for name in missing_materials:
         assert f"- FAIL {name}: base map `{BASE_MAP}` missing from texture inventory." in markdown
     assert budget["tier_errors"] == list(errors)
     assert [row["tier"] for row in budget["per_tier"] if row["status"] == "FAIL"] == list(over_budget)
-    assert len(budget["over_max_dim"]) == int(case == "oversized")
-    assert budget["uncompressed_large_count"] == int(case == "uncompressed")
+    assert len(budget["over_max_dim"]) == int(case in ("oversized", "mixed-dimensions"))
+    assert budget["uncompressed_large_count"] == int(case in ("uncompressed", "mixed-dimensions"))
+    if case == "mixed-dimensions":
+        assert budget["over_max_dim"] == [{"path": "tex-1.png", "size": "4096x1024"}]
+        assert budget["uncompressed_large"] == [{"path": "tex-2.png", "size": "1024x1024", "format": "RGBA32"}]
+        assert "- FAIL `tex-1.png`: 4096x1024 exceeds 2048 px." in markdown
+        assert "- FAIL `tex-2.png`: uncompressed 1024x1024 RGBA32 exceeds" in markdown
     for error in errors:
         assert f"- FAIL {error}" in markdown
     for row in budget["per_tier"]:
