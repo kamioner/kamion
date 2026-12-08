@@ -5383,3 +5383,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano niezależny bilans floating/sunk z całej listy oraz diagnostykę podpisanej różnicy w JSON i Markdown. Dodano regresje CLI i kontrolę limitu prezentacji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -m pytest -q tests/gate3/test_ground_coverage.py`.
+
+- Krok 4. PASS offline: pięć fałszywych PASS/0 zmieniło się na FAIL/1, kontrole bez zmian. Test celowany 25/25; Gate 3 i budżety GIS 330 PASS, 6 SKIP. Obejrzano syntetyczne PNG High clear/overcast o identycznych SHA przed i po. Unity nieuruchomione; kafle: 0.
+- Następny krok lidera po publikacji #12: `git show 26837218c; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b811-s25/WYNIKI.md'` i odbiór na istniejącym imporcie według raportu.
