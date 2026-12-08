@@ -5294,3 +5294,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Oddzielne przebiegi przez wgpy.cmd zaliczyły 77/77 testów GIS i 96/96 testów licencji. Obejrzano PNG sondy oraz archiwalne ujęcia DrivingLab High clear i overcast, przed i po B-062/B-064.
 - Następny krok. `Get-Content artifacts/codex-backlog-r197-s25/dowody/proba.log`, zapisać WYNIKI.md i porównać SHA-256 kopii centralnej.
+
+- Krok 4. Opublikowano WYNIKI.md z B-802, TOP-20, kryteriami odbioru i dowodami. Kopię centralną zweryfikowano przez SHA-256. Kafle do odświeżenia 0. Świeże kadry #12 mają status UNVERIFIED.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r197-s25/WYNIKI.md'` i zlecić B-802 w osobnym worktree.
