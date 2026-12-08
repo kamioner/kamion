@@ -65,7 +65,7 @@ def test_box_matches_direct_edge_replicated_average_for_low_contrast():
         ("aspect", "unsupported aspect ratio (160x100)"),
         ("tiny", "image too small (16x9)"),
         ("missing", "missing paired PNG"),
-        ("corrupt", "cannot read PNG"),
+        ("corrupt", "incomplete PNG IDAT chunk payload"),
     ],
 )
 def test_invalid_later_pair_leaves_no_partial_output(tmp_path, monkeypatch, capsys, problem, expected):
@@ -294,6 +294,81 @@ def test_acceptance_png_opacity(tmp_path, monkeypatch, capsys, encoding, side, a
                     in capsys.readouterr().err)
             assert not fresh.exists()
             assert {p.name: sha256(p.read_bytes()).digest() for p in out.iterdir()} == baseline
+
+
+@pytest.mark.parametrize("side", ["before", "after"])
+@pytest.mark.parametrize("acceptance", [False, True], ids=["single-pair", "matrix"])
+@pytest.mark.parametrize("problem, diagnostic", [
+    ("idat-crc", "PNG IDAT chunk CRC mismatch"),
+    ("missing-iend", "missing PNG IEND chunk"),
+])
+def test_invalid_png_preserves_outputs(tmp_path, monkeypatch, capsys, side, acceptance, problem, diagnostic):
+    before, after, out, fresh = (tmp_path / name for name in ("before", "after", "out", "fresh"))
+    lighting = ("clear", "overcast") if acceptance else ("overcast",)
+    cameras = ("cab-driver", "cab-dash") if acceptance else ("cab-driver",)
+    for root in (before, after):
+        for light_index, light in enumerate(lighting):
+            for camera_index, camera in enumerate(cameras):
+                gray = 96 + 32 * light_index + camera_index
+                write_frame(root, f"High-{light}", camera, (192, 108), gray=gray)
+    args = ["windscreen_measure", str(before), str(after), str(out)]
+    if acceptance:
+        args += ["--tier", "High", "--lighting", *lighting, "--cameras", *cameras]
+    monkeypatch.setattr(sys, "argv", args)
+    windscreen_measure.main()
+    capsys.readouterr()
+    baseline = {path.name: sha256(path.read_bytes()).digest() for path in out.iterdir()}
+    assert len(baseline) == (9 if acceptance else 3)
+
+    path = tmp_path / side / "High-overcast" / "cab-driver.png"
+    data = bytearray(path.read_bytes())
+    if problem == "idat-crc":
+        # write_frame emits IHDR (25 bytes including framing), then IDAT.
+        length, kind = struct.unpack_from(">I4s", data, 33)
+        assert kind == b"IDAT"
+        data[41 + length] ^= 1
+    else:
+        del data[-12:]
+    path.write_bytes(data)
+
+    for destination in (fresh, out):
+        monkeypatch.setattr(sys, "argv", [*args[:3], str(destination), *args[4:]])
+        with pytest.raises(SystemExit) as error:
+            windscreen_measure.main()
+        assert error.value.code == 2
+        captured = capsys.readouterr()
+        assert not captured.out
+        assert f"High-overcast/cab-driver: {diagnostic} ({side}): {path}" in captured.err
+        assert not fresh.exists()
+        assert {p.name: sha256(p.read_bytes()).digest() for p in out.iterdir()} == baseline
+
+
+@pytest.mark.parametrize("problem, diagnostic", [
+    ("incomplete-iend", "incomplete PNG IEND chunk CRC"),
+    ("iend-crc", "PNG IEND chunk CRC mismatch"),
+    ("nonempty-iend", "PNG IEND must be empty"),
+    ("after-iend", "unexpected data after PNG IEND chunk"),
+    ("undecodable", "cannot read PNG"),
+])
+def test_png_structure_and_decoding(tmp_path, problem, diagnostic):
+    path = write_frame(tmp_path, "High-clear", "cab-driver", (192, 108))
+    data = bytearray(path.read_bytes())
+    if problem == "incomplete-iend":
+        del data[-1:]
+    elif problem == "iend-crc":
+        data[-1] ^= 1
+    elif problem == "nonempty-iend":
+        data[-12:] = struct.pack(">I", 1) + b"IEND\0" + struct.pack(">I", zlib.crc32(b"IEND\0"))
+    elif problem == "after-iend":
+        data += b"extra"
+    else:
+        length, kind = struct.unpack_from(">I4s", data, 33)
+        assert kind == b"IDAT"
+        data[41:41 + length] = bytes(length)
+        struct.pack_into(">I", data, 41 + length, zlib.crc32(data[37:41 + length]))
+    path.write_bytes(data)
+    with pytest.raises(ValueError, match=diagnostic):
+        windscreen_measure.png_info(path, fingerprint_pixels=False, require_opaque=True)
 
 
 @pytest.mark.parametrize("side, source_light, target_light, single_weather, reencode", [
