@@ -240,6 +240,7 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
     checks = result["checks"]
     assert checks["editor_renders_complete"]["verdict"] == "PASS"
     assert checks["editor_renders_complete"]["rendered"] == 2
+    assert checks["editor_renders_opaque"]["verdict"] == "PASS"
     assert checks["frame_exposure"]["verdict"] == "PASS"
     assert "2/2 required renders." in report
     sheet = result["sheets"]["eye"]
@@ -257,7 +258,7 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
         assert "audit_input" not in checks
         mesh_check = checks["meshes_normals_uv"]
         assert mesh_check["verdict"] == overall
-        assert len(checks) == 8
+        assert len(checks) == 9
         assert mesh_check["meshes_checked"] == summary["checked"]
         assert mesh_check["missing_normals"] == summary["missing_normals"]
         assert mesh_check["nan"] == summary["nan"]

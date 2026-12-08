@@ -494,7 +494,7 @@ def collect_editor_renders(out: Path, cams, tiers, lights):
     }
 
 
-def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, read_errors: dict) -> dict:
+def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, excluded_paths, read_errors: dict) -> dict:
     """Require matching native dimensions before comparing clear/overcast RGB pixels."""
     pairs_checked = 0
     duplicates = []
@@ -504,7 +504,7 @@ def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, read_err
         for tier in dict.fromkeys(tiers):
             clear = matches.get((tier, "clear"))
             overcast = matches.get((tier, "overcast"))
-            if clear is None or overcast is None or clear in read_errors or overcast in read_errors:
+            if clear is None or overcast is None or clear in excluded_paths or overcast in excluded_paths:
                 continue
             pair = {
                 "camera": camera,
@@ -743,8 +743,7 @@ def main():
     opacity_failures = []
     frames = {}
     for cid in cams:
-        matches = renders.get(norm(cid), {})
-        for (tier, light), path in list(matches.items()):
+        for (tier, light), path in renders.get(norm(cid), {}).items():
             if path in non_opaque:
                 opacity_failures.append({
                     "camera": cid, "tier": tier, "lighting": light,
@@ -752,7 +751,6 @@ def main():
                     "reason": "non-opaque editor render",
                     "min_alpha": non_opaque[path],
                 })
-                del matches[(tier, light)]
             else:
                 frames[f"editor {tier}-{light} {cid}"] = path
     checks["editor_renders_opaque"] = {
@@ -761,7 +759,9 @@ def main():
         "failures": opacity_failures,
     }
     if "clear" in lights and "overcast" in lights:
-        checks["editor_weather_pairs"] = check_editor_weather_pairs(cams, renders, tiers, render_root, read_errors)
+        excluded_paths = read_errors.keys() | non_opaque.keys()
+        checks["editor_weather_pairs"] = check_editor_weather_pairs(
+            cams, renders, tiers, render_root, excluded_paths, read_errors)
     missing_phone = [c for c, v in sheets.items() if not v["phone"]]
     if phone_dir.exists():   # every phone frame in the folder, also truck-34 / cab-dash ones that are not gate3 cameras
         for f in sorted(phone_dir.rglob("*")):
