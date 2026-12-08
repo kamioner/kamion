@@ -5043,3 +5043,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda porównała sześć wejść na obu wersjach CLI. Wszystkie cztery wejścia niejednoznaczne po zmianie dają FAIL i powtarzalność INCOMPLETE. Kontrole pojedyncze i pozostałe próby mieszane zachowały wyniki. Obejrzano PNG przed/po i zweryfikowano kopię WYNIKI.md oraz dowodów w centralnych artifacts. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b771-s25`. Planową kontrolę 0–80–0 i Visual QA DrivingLab High clear/overcast opisano w `artifacts/codex-b771-s25/WYNIKI.md`.
+
+## codex-backlog-r184-s25 · nowe luki offline
+
+- Krok 1. Przeczytano zasady, raport rundy 183, HANDOVER i ADR 0240, 0286, 0312. Wybrano do sprawdzenia trzy niezależne wejścia narzędzi raportowych.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-X','utf8','artifacts/codex-backlog-r184-s25/proba.py')`.
