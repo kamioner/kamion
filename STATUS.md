@@ -5440,3 +5440,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 206 i ADR 0060. HANDOVER, raporty i historia kodu potwierdzają otwarte B-819. Zachowano kopię skryptu bazowego do porównania offline.
 - Następny krok po dodaniu regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py`
+
+- Krok 2. Próba bazowa pięciu regresji dała cztery oczekiwane porażki i zaliczoną kontrolę wymiarów. CLI zwraca kod 0 dla trzech rodzajów kopii i dla identycznych próbek RGB16 pod różnymi ID.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py`

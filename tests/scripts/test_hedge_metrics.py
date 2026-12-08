@@ -1,8 +1,10 @@
 import json
 import runpy
+import shutil
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 from PIL import Image, ImageDraw
 
@@ -279,3 +281,75 @@ def test_rgb_resampling_ignores_background_and_thin_gaps(tmp_path, monkeypatch, 
         assert report[camera]["r_b"] == -2.0
         assert report[camera]["sat"] == 54.5
     assert report["full"]["px"] == (1024 - 4) * (256 - 4)
+
+
+@pytest.mark.parametrize("copy_kind", ["frame_only", "rgb_pair", "rgba_pair"])
+def test_strict_rejects_all_duplicate_frames_keeps_independent_camera(
+        tmp_path, monkeypatch, capsys, copy_kind):
+    size = (128, 64)
+    duplicates = ["side", "approach", "third"]
+    for camera in duplicates:
+        write_pair(tmp_path, camera, size, (20, 12, 107, 51))
+    write_pair(tmp_path, "approach", size, (10, 10, 50, 50))
+    if copy_kind != "frame_only":
+        shutil.copyfile(tmp_path / "side_mask.png", tmp_path / "approach_mask.png")
+    if copy_kind == "rgba_pair":
+        with Image.open(tmp_path / "side.png") as original:
+            original.convert("RGBA").save(tmp_path / "approach.png", compress_level=0)
+
+    write_pair(tmp_path, "independent", size, (20, 12, 107, 51))
+    # This pixel is outside the hedge. The image differs, the statistics do not.
+    with Image.open(tmp_path / "independent.png") as original:
+        independent = original.copy()
+    independent.putpixel((0, 0), (0, 0, 0))
+    independent.save(tmp_path / "independent.png")
+    # A bad mask retains its existing status even if the frame belongs to the group.
+    write_pair(tmp_path, "bad", (128, 32))
+    cameras = ["side", "independent", "approach", "bad", "third", "side"]
+    regular = run_cli(tmp_path, monkeypatch, *cameras)
+    assert regular["side"] == regular["independent"]
+    assert capsys.readouterr().err == ""
+    assert run_cli(tmp_path, monkeypatch, "--strict", "side", "side") == {"side": regular["side"]}
+
+    report = run_cli(tmp_path, monkeypatch, "--strict", *cameras, exit_code=2)
+    assert list(report) == list(dict.fromkeys(cameras))
+    assert report["independent"] == regular["independent"]
+    assert report["bad"] == regular["bad"] == {
+        "status": "dimension_mismatch", "frame_size": [128, 64], "mask_size": [128, 32],
+    }
+    stderr = capsys.readouterr().err
+    for camera in duplicates:
+        assert report[camera]["status"] == "duplicate_frame"
+        assert camera in stderr
+        assert str(tmp_path / f"{camera}.png") in stderr
+    assert "independent" not in stderr
+
+
+def test_strict_includes_native_dimensions_in_frame_identity(tmp_path, monkeypatch):
+    sizes = {"wide": (128, 64), "tall": (64, 128)}
+    for name, size in sizes.items():
+        write_pair(tmp_path, name, size, (0, 0, size[0] - 1, size[1] - 1), frame_size=size)
+    assert run_cli(tmp_path, monkeypatch, "--strict", *sizes) == run_cli(tmp_path, monkeypatch, *sizes)
+
+
+def test_strict_compares_full_precision_of_16bit_rgb(tmp_path, monkeypatch):
+    import rasterio
+
+    size = (128, 64)
+    names = ("rgb", "rgba", "different_low_bit")
+    for name in names:
+        write_pair(tmp_path, name, size, (20, 12, 107, 51))
+        bands = [90 * 256, 60 * 256, 50 * 256]
+        if name == "rgba":
+            bands.append(65535)
+        if name == "different_low_bit":
+            bands[0] += 1
+        with rasterio.open(tmp_path / f"{name}.png", "w", driver="PNG", dtype="uint16",
+                           width=size[0], height=size[1], count=len(bands)) as png:
+            png.write(np.broadcast_to(np.array(bands, dtype=np.uint16)[:, None, None],
+                                      (len(bands), size[1], size[0])))
+    regular = run_cli(tmp_path, monkeypatch, *names)
+    assert regular["rgb"] == regular["rgba"] == regular["different_low_bit"]
+    report = run_cli(tmp_path, monkeypatch, "--strict", *names, exit_code=2)
+    assert report["rgb"]["status"] == report["rgba"]["status"] == "duplicate_frame"
+    assert report["different_low_bit"] == regular["different_low_bit"]
