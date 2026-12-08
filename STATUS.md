@@ -5366,3 +5366,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano pomiar po cięciu i przed normalizacją oraz diagnostykę z kluczem, ścieżką i progiem. Błąd korzysta z istniejącej blokady publikacji po błędzie etapu. Dodano testy regresji dla partii cichej i mieszanej w obu trybach.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')`.
+
+- Krok 4. Sonda po poprawce potwierdziła kod 1 i 0 zmian SHA-256 dla partii poniżej bramki, mieszanej oraz ciszy w obu trybach. Kontrola i ponowienie zapisały dwa klipy po −16,00 LUFS w banku 100 wpisów. Obejrzano planszę PNG i archiwalne kadry High clear i overcast.
+- Następny krok. `Get-Content artifacts/codex-b808-s25/dowody/pytest.log -Tail 12` po zakończeniu bieżącego procesu.
