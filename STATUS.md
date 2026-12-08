@@ -5181,3 +5181,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. HANDOVER, raporty i historia kodu potwierdzają otwarte B-791. Powtórzono sondę rundy 190 na tej samej próbce. Próg 100 ms daje FAIL/1, 125 ms daje PASS/0, a 1e309 błędnie daje PASS/0.
 - Następny krok po wdrożeniu i dodaniu regresji: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py -k frame_threshold`.
+
+- Krok 2. Dodano walidację progów obu metryk w wybranej klasie i 20 regresji CLI. Przebieg celowany 20/20.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests`, następnie testy GIS, perf i audio oraz ponowna sonda rundy 190.
