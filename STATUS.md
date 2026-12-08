@@ -5249,3 +5249,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS i pcperf 781/781 przez wgpy.cmd, tools/perf 288/288 z katalogu narzędzia. Osobna próba frametimes.csv bez run.json dała kod 0, dwie klatki i jedno czyste przycięcie.
 - Następny krok po zakończeniu testów audio. `Get-Content artifacts/codex-b799-s25/dowody/pytest-audio.log -Tail 10`
+
+- Krok 5. Audio 664/664, jedno ostrzeżenie Welch. Zweryfikowano SHA kopii 112 plików dowodowych w katalogu centralnym. Świeże kadry High i przejazd Win64 mają status UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12. `git show 6ab94eae3`, następnie użyć istniejącego lub planowo nagranego przejazdu Win64 High zgodnie z WYNIKI.md.
