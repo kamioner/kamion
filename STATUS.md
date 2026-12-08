@@ -5319,3 +5319,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 198, HANDOVER i ADR 0066/0313. Wytypowano dwa przypadki do odtworzenia offline: kolizję identyfikatorów kategorii Commons i kalibrację kabiny przy sygnale poniżej bramki pomiarowej.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r199-s25/proba.py artifacts/codex-backlog-r199-s25/dowody`.
+
+- Krok 2. Sonda offline potwierdziła utratę wpisu Commons 2 → 1 i zmianę autora po odwróceniu kolejności. Kalibrator na pełnym WAV bez mierzalnego LUFS wydał plany +81 dB i +9 dB oraz zaakceptował ciszę przy celu −99 LUFS.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/refs`.
