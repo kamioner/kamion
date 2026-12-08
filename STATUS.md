@@ -5068,3 +5068,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Analizator sprawdza blok float32 przed dekodowaniem. 46 testów przechwytu zaliczonych, 6 prób CLI po zmianie zgodnych z kryteriami. Wejścia poprawne zachowują SHA-256 JSON i PNG, obie sondy ucięcia zwracają kod 2.
 - Następny krok: zebrać wyniki pełnych zestawów audio, GIS i perf, następnie skopiować raport i dowody poleceniem `Copy-Item -LiteralPath 'artifacts/codex-b779-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
+
+- Krok 3. Audio 608/608 (jedno ostrzeżenie w teście GPS), GIS 77/77, perf 285/285. Obejrzano spektrogramy i archiwalną planszę High clear/overcast. Skopiowano raport z dowodami, sprawdzono odnośniki i SHA-256 wszystkich 51 plików. Kafle 0, świeże Unity i Win64 mają status UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git log --oneline 90e72b795..codex-b779-s25`, następnie integracja i planowy odbiór Win64 według `artifacts/codex-b779-s25/WYNIKI.md`.
