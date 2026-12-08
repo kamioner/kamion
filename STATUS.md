@@ -5257,3 +5257,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 195, aktualny wpis HANDOVER i ADR 0240/0266. Wstępny przegląd poprzednich rund wskazuje nową hipotezę dotyczącą skali węzła w audycie cienkich cieni.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r196-s25/proba.py artifacts/codex-backlog-r196-s25/dowody`.
+
+- Krok 2. B-528 obejmuje transformacje w preflight, więc pominięto tę hipotezę. Na kopii biblioteki potwierdzono odrębny błąd audytu cieni. NaN i oba znaki nieskończoności w pozycji używanego wierzchołka dają kod 1 i traceback. Przy ponowieniu 3/3 stare raporty nadal mają status measured.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/rendering/test_thin_shadow_audit.py`.
