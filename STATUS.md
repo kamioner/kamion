@@ -5353,3 +5353,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda potwierdziła trzy luki na izolowanych danych. GPS publikuje dwa klipy przy braku wejściowego LUFS, audyt przewodów przyjmuje alfa 65534, a plan D3D zalicza p99 po wyzerowaniu liczby klatek. Zapisano inwentarz, wyniki CLI i plansze.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py','tests/scripts/test_wire_gaps.py','tests/scripts/test_d3d_summary.py','tests/audio/test_gps_process_pack.py')`.
+
+- Krok 3. Zaliczone 434/434 testy razem z czterema bramkami GIS. Obejrzano PNG dowodowe i archiwalne High clear/overcast. Opublikowano WYNIKI.md z B-808–B-810. Zweryfikowano 374 zgodne SHA-256 i 20 odsyłaczy. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r201-s25/WYNIKI.md' -Encoding UTF8` i zlecić trzy pozycje w kolejności z TOP-20.
