@@ -5353,3 +5353,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Raport dekoduje obrazy przed naliczeniem pokrycia. JSON i stderr wskazują pominięte pliki. Dane miejskie pozostają w inwentarzu. Testy źródeł 58/58, w tym ucięte piksele po poprawnym nagłówku, dodatkowe zdjęcie i aktywne ID.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/refs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda przed/po z rundy 200 wykazała 2/55 → 1/55 w obu wadach i 2/55 przy drugim zdjęciu. Pełny odczyt zachował 54/55 dla Commons i 11 warstw miejskich. SHA-256 manifestów zgodne. Obejrzano PNG. GIS i refs 149/149, perf 288/288, audio w toku.
+- Następny krok po testach. `robocopy artifacts/codex-b807-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b807-s25 /E`.
