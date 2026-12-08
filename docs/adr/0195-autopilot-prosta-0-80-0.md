@@ -60,6 +60,8 @@ Czas blokady to suma `t[i] − t[i−1]` dla próbek okna hamowania z prędkośc
 
 Od B-672 analizator bramek 1–2 sprawdza unikalność nazw nagłówków CSV przed mapowaniem kolumn. Powtórzenie nazwy, także przy identycznych wartościach, oznacza dany przejazd jako FAIL i wyklucza go z powtarzalności. JSON i Markdown wskazują ścieżkę CSV, pole oraz pozycje kolumn (od 1). CLI nadal publikuje raport dla całej serii i zwraca 0 po jego zapisaniu.
 
+Od B-732 w obrębie jednej serii danego urządzenia powtarzalność liczy każdy zestaw zdekodowanych rekordów CSV najwyżej raz. Obowiązuje kolejność numerów prób. Zmiana nazwy pliku, cytowania pól lub końców wierszy CSV nie tworzy nowego śladu. Raporty JSON i Markdown wskazują wykluczoną próbę, jej CSV oraz pierwszą zaliczoną próbę z tymi rekordami i jej CSV. Kontrole fizyki są publikowane dla wszystkich prób. Reguła dotyczy osobno serii `s080_solo_` i `c50_solo_`.
+
 ## Otwarte
 - **Pomiar na telefonie** (lider): APK z tej gałęzi + `pwsh scripts/gate12-phone.ps1 -Apk <apk> -UseExistingLock -Only s080_solo_1,s080_solo_2,s080_solo_3,s080_empty,s080_40t`,
   potem `uv run --project tools/perf python scripts/gate12_telemetry.py <OutDir>`; liczby z telefonu do GATE-1/GATE-2 (zastąpić PROXY).

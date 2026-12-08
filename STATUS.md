@@ -4653,3 +4653,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b732-s25
 - Krok 1. Audyt ADR 0195, HANDOVER, historii i raportów wskazał reprodukcję w rundzie 163 oraz brak poprawki w analizatorze. Przed zmianą kopie podnoszą pokrycie z 2/3 do 3/3.
 - Następny krok: `git diff -- scripts/gate12_telemetry.py tests/scripts/test_gate12_telemetry.py` po dodaniu deduplikacji rekordów CSV w obrębie serii.
+- Krok 2. Analizator deduplikuje zdekodowane rekordy w obrębie serii i urządzenia. Dodano regresje kopii oraz kontroli z równymi czasami.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
