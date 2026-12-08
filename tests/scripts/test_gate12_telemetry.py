@@ -306,6 +306,64 @@ def test_repeatability_scopes_shared_trace_digests_to_each_series():
         assert result['t_0_60_s']['status'] == 'PASS'
 
 
+@pytest.mark.parametrize('bad_name', ['drive-a.csv', 'drive-z.csv'])
+@pytest.mark.parametrize('nested', [False, True])
+def test_ambiguous_telemetry_excludes_only_affected_run(tmp_path, bad_name, nested):
+    for index in (1, 2, 3):
+        write_drive(tmp_path, f's080_solo_{index}', proxy=False, variation=index)
+    write_drive(tmp_path, 's080_empty', proxy=False, fault='failed')
+    telemetry = tmp_path / 'synthetic/s080_solo_1/telemetry'
+    good_name = 'drive-z.csv' if bad_name == 'drive-a.csv' else 'drive-a.csv'
+    candidate_dir = telemetry / 'pull' if nested else telemetry
+    candidate_dir.mkdir(exist_ok=True)
+    candidates = [
+        telemetry.joinpath('drive-test.csv').rename(telemetry / good_name),
+        candidate_dir / bad_name,
+    ]
+    shutil.copyfile(tmp_path / 'synthetic/s080_empty/telemetry/drive-test.csv', candidates[1])
+    (telemetry.parent / 'metrics.json').write_text('{"pssMb": 42}', encoding='utf-8')
+
+    device = read_synthetic_device(tmp_path)
+    run = device['s080_solo_1']
+    assert run['pssMb'] == 42
+    assert 'telemetry_csv' not in run
+    assert run['telemetry_candidates'] == sorted(map(str, candidates))
+    assert run['physics']['pass'] is False
+    assert 'stop_distance_m' not in run['physics']
+    for metric, result in device['_repeatability_0_80'].items():
+        assert result['status'] == 'INCOMPLETE'
+        assert result['values'] == [device[f's080_solo_{i}']['physics'][metric] for i in (2, 3)]
+        assert result['excluded_runs'] == {'s080_solo_1': 'physics FAIL (ambiguous_telemetry)'}
+    assert all(device[f's080_solo_{i}']['physics']['pass'] for i in (2, 3))
+    assert 'telemetry_csv' in device['s080_empty']
+
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    line = next(line for line in report.splitlines() if line.startswith('| s080_solo_1 |'))
+    assert 'FAIL ambiguous_telemetry' in line
+    assert 'Ambiguous telemetry' in line
+    assert all(str(path) in line for path in candidates)
+
+
+@pytest.mark.parametrize(('fault', 'distance', 'passed'), [
+    ('failed', 61.62, False),
+    (None, 41.04, True),
+])
+def test_single_nested_telemetry_keeps_physics_verdict(tmp_path, fault, distance, passed):
+    name = 's080_solo_1'
+    write_drive(tmp_path, name, proxy=False, fault=fault)
+    telemetry = tmp_path / 'synthetic' / name / 'telemetry'
+    nested = telemetry / 'pull'
+    nested.mkdir()
+    trace = (telemetry / 'drive-test.csv').rename(nested / 'drive-test.csv')
+    (telemetry / 'drive-directory.csv').mkdir()
+
+    run = read_synthetic_device(tmp_path)[name]
+    assert run['telemetry_csv'] == str(trace)
+    assert run['physics']['samples'] == 2900
+    assert run['physics']['pass'] is passed
+    assert round(run['physics']['stop_distance_m'], 2) == distance
+
+
 @pytest.mark.parametrize(('config_id', 'fault', 'lock_time', 'error', 'note'), [
     ('straight_0_80_0', None, 0, None, ''),
     ('straight_0_80_0', 'lock', 0.08, None, ''),

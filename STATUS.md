@@ -5026,3 +5026,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 544/544, jedno ostrzeżenie Welch z testu `voice_qa`. Potwierdzono rzeczywiste kody procesu 0 → 1 i zgodność zapisanych tabel. Opublikowano i sprawdzono SHA-256 raportu oraz dowodów. Kafle do odświeżenia 0. Świeże kadry i odsłuch Win64 mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 89aba89fe..codex-b769-s25`, następnie integracja oraz kontrola według WYNIKI.md.
+
+## codex-b771-s25 · wybór telemetrii bramek 1–2
+
+- Krok 1. Raport rundy 182, HANDOVER i ADR 0195 potwierdzają otwartą pozycję. Analizator wybiera ostatnią ścieżkę z rekurencyjnego wyszukiwania. B-732 obejmuje duplikaty rekordów pomiędzy próbami.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_gate12_telemetry.py -k ambiguous`.
+
+- Krok 2. Próby bazowe przez wgpy.cmd: cztery warianty dwóch kandydatów zawiodły zgodnie z oczekiwaniem, oba testy pojedynczego śladu przeszły. Log `artifacts/codex-b771-s25/pytest-przed.log`.
+- Następny krok po wdrożeniu odrzucenia wielu kandydatów: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_gate12_telemetry.py`.
+
+- Krok 3. Analizator raportuje `FAIL ambiguous_telemetry` i wszystkie ścieżki w JSON/Markdown. Pozostałe przebiegi i pojedyncze CSV zachowują dotychczasową obsługę. Testy celowane 150/150. Zaktualizowano ADR 0195.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
+
+- Krok 4. Budżety GIS 77/77, perf 263/263, audio 547/547 (jedno ostrzeżenie Welch w teście krótkiej próbki). Wszystkie trzy zestawy zwróciły kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b771-s25/pomiar.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r182-s25/dowody/bramki'`.
+
+- Krok 5. Sonda porównała sześć wejść na obu wersjach CLI. Wszystkie cztery wejścia niejednoznaczne po zmianie dają FAIL i powtarzalność INCOMPLETE. Kontrole pojedyncze i pozostałe próby mieszane zachowały wyniki. Obejrzano PNG przed/po i zweryfikowano kopię WYNIKI.md oraz dowodów w centralnych artifacts. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b771-s25`. Planową kontrolę 0–80–0 i Visual QA DrivingLab High clear/overcast opisano w `artifacts/codex-b771-s25/WYNIKI.md`.

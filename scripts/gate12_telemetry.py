@@ -570,10 +570,17 @@ def main(root):
                 r['frame'] = m.get('frameTime'); r['gpuMs'] = m.get('gpuMs'); r['cpuMainMs'] = m.get('cpuMainMs')
                 r['pssMb'] = m.get('pssMb'); r['batteryTempC'] = m.get('batteryTempC'); r['thermalStatus'] = m.get('thermalStatus')
                 r['build'] = (m.get('gameSummary') or {}).get('build')
-            csvs = sorted(glob.glob(os.path.join(run_dir, 'telemetry', '**', 'drive-*.csv'), recursive=True))
-            if csvs:
+            pattern = os.path.join(run_dir, 'telemetry', '**', 'drive-*.csv')
+            csvs = sorted(path for path in glob.iglob(pattern, recursive=True) if os.path.isfile(path))
+            if len(csvs) > 1:
+                r['telemetry_candidates'] = csvs
+                r['physics'] = {
+                    'pass': False,
+                    'checks': [{'metric': 'ambiguous_telemetry', 'value': len(csvs), 'limit': 'one CSV', 'pass': False}],
+                }
+            elif csvs:
                 straight = name.lower().startswith('s080')
-                r['telemetry_csv'] = csvs[-1]
+                r['telemetry_csv'] = csvs[0]
                 with open(r['telemetry_csv'], newline='', encoding='utf-8') as f:
                     rows = list(csv.reader(f))
                 try:
@@ -619,6 +626,9 @@ def main(root):
                                                            'observed_wheel_lock_time_s',
                                                            'stop_lat_dev_m', 'max_dv_step_ms', 'fifth_wheel_err_mm_max',
                                                            'max_abs_articulation_deg') if isinstance(ph.get(k), (int, float)))
+            if candidates := r.get('telemetry_candidates'):
+                note = f"Ambiguous telemetry ({len(candidates)} CSV files): {', '.join(candidates)}"
+                note = note.replace('|', r'\|')
             if ph.get('error'):
                 note = f"{ph['error']} ({r['telemetry_csv']})"
             if header_errors := ph.get('header_errors'):
