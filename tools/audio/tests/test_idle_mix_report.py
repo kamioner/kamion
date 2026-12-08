@@ -2,6 +2,7 @@ import json
 import sys
 
 import numpy as np
+import pytest
 import soundfile as sf
 
 import idle_mix_report
@@ -41,3 +42,50 @@ def test_stereo_reference_matches_pcm_downmix_in_both_windows(tmp_path, monkeypa
     assert outputs["stereo"].keys() == {"mix.wav", "levels.json", "spectra.png"}
     assert outputs["stereo"] == outputs["mono"]
     assert json.loads(outputs["stereo"]["levels.json"])["owner"].keys() == {"gas_am", "lift_am"}
+
+
+@pytest.mark.parametrize(
+    ("engine_on_coast", "turbo_on_coast"),
+    [(True, True), (True, False), (False, False)],
+    ids=["active", "silent-turbo", "silent-mix"],
+)
+def test_am_reports_no_frequency_for_silent_windows(
+    tmp_path, monkeypatch, capsys, engine_on_coast, turbo_on_coast
+):
+    fs = idle_render.FS
+    t = np.arange(25 * fs) / fs
+    tone = 0.2 * (1 + 0.4 * np.sin(2 * np.pi * 14 * t)) * np.sin(2 * np.pi * 92 * t)
+    sf.write(tmp_path / "tone.wav", tone[:fs], fs)
+    tone[17 * fs:] = 0
+    owner = tmp_path / "owner.wav"
+    sf.write(owner, tone, fs)
+
+    capture = tmp_path / "capture.csv"
+    rows = ["sources;engCabFixture;turboFixture", "fields"]
+    for frame in range(900):
+        pulling = frame < 400
+        phase = "pull" if pulling else "coast"
+        engine = f"tone|{0.3 if pulling or engine_on_coast else 0}|1|1|0|0"
+        turbo = f"tone|{0.3 if pulling or turbo_on_coast else 0}|1|1|0|0"
+        rows.append(f"{frame / 100:.2f};{phase};1100;0;0;0;0;9;36;11|0;{engine};{turbo}")
+    capture.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    monkeypatch.setattr(idle_render, "DIRS", [tmp_path])
+    monkeypatch.setattr(idle_render, "_cache", {})
+
+    out = tmp_path / "report"
+    monkeypatch.setattr(sys, "argv", ["idle_mix_report.py", str(capture), str(out), "--owner", str(owner)])
+    idle_mix_report.main()
+
+    assert {product.name for product in out.iterdir()} == {"mix.wav", "levels.json", "spectra.png"}
+    report = json.loads((out / "levels.json").read_text())
+    assert json.loads(capsys.readouterr().out) == report
+    json.dumps(report, allow_nan=False)
+    assert report["mix"]["pull_am"][1] == 14.16015625
+    assert report["owner"]["gas_am"][1] == 14.16015625
+    for group, active in (("mix", engine_on_coast), ("turbo", turbo_on_coast)):
+        if active:
+            assert report[group]["coast_am"][1] == 14.16015625
+        else:
+            assert report[group]["coast_db"] == -240.0
+            assert report[group]["coast_am"] == [0.0, None]
+    assert report["owner"]["lift_am"] == [0.0, None]
