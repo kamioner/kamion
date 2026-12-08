@@ -9,6 +9,9 @@
 - Krok 3. Konflikt znanych wartości wszystkich pól obrazu daje kod 2 także między próbami jednego API. Zaktualizowano ADR 0291. Testy D3D 259/259.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 
+- Krok 4. GIS 77/77, perf 288/288, audio 640/640 z jednym ostrzeżeniem istniejącego testu voice_qa. Sonda po poprawce daje 2 we wszystkich ośmiu wariantach B-800.
+- Następny krok: `Get-Content artifacts/codex-b800-s25/dowody/przed/pomiary.json, artifacts/codex-b800-s25/dowody/po/pomiary.json` dla obu etapów, porównać diagnostykę i zapisać planszę PNG.
+
 ## codex-b790-s25 · walidacja śladu wycieraczek
 
 - Krok 1. Przeczytano zasady, raport rundy 189 i ADR 0355. Raporty, HANDOVER i historia potwierdzają otwarte B-790. `zip` kończy walidację faz i nawrotu na ostatnim pełnym cyklu.
