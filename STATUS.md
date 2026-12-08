@@ -5131,3 +5131,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 615/615, jedno ostrzeżenie istniejącego testu Welch. WYNIKI.md i dowody skopiowane do centralnych artefaktów. SHA-256 zgodny dla 330 plików oraz manifestu.
 - Następny krok lidera po publikacji #12: git log --oneline af5ae4ff7..codex-b786-s25, następnie świeży audyt Gate 3 i oględziny High clear/overcast według WYNIKI.md.
+
+## codex-b788-s25
+
+- Krok 1. Sprawdzono HANDOVER, raport rundy 188, centralne WYNIKI.md i historię audytu. B-788 jest otwarty. Powtórzenie prób dało pokrycie 2/2 przy wcięciu otwarcia o 1–3 spacje i 0/2 przy wcięciu zamknięcia o 3. Audyt bieżącego repozytorium dał 4581/4581.
+- Następny krok: `rg -n 'HEADING|unverified_level' tools/licenses/audit.py`, następnie dodać testy granicy 0–4 spacji.
