@@ -5342,3 +5342,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Kategorie i geosearch używają klucza `cm<pageid>`, a brak identyfikatora obsługuje skrót pełnego tytułu. Przejście ze starszego klucza zachowuje zgodny plik i ujęcia. Testy `test_open_sources.py` przeszły 54/54.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/refs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Sonda przed/po dała 1/2 → 2/2 w obu kolejnościach. Sprawdzono URL, autorów i SHA-256, obejrzano planszę. Testy: GIS i refs 145/145, perf 288/288, audio 640/640 z jednym ostrzeżeniem Welch. Odbiór Unity poza zakresem B-804, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12. `git show 1f1f7fc34` oraz `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b804-s25/WYNIKI.md'`. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono ich SHA-256.
