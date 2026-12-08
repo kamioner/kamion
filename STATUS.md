@@ -5006,3 +5006,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Plan porównuje flagi jazdy w każdym zadeklarowanym FPS, także w kopiach prób. Prędkość porównywana liczbowo przy autopilocie. Dodano regresje CLI i uzupełniono ADR 0291.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Zarchiwizowano wyniki przed/po. Kontrola 0 → 0, trzy mutacje 0 → 2, pokrycie 1/1 na API i obie wartości p99 zachowane. D3D/GIS 312, audio 501, perf 263 zaliczonych.
+- Następny krok: `Get-Item artifacts/codex-b768-s25/dowody/d3d-przed-po.png`, oględziny PNG i publikacja WYNIKI.md.
