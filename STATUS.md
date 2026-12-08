@@ -4697,3 +4697,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b737-s25 · audio i perf
 - Audio: 426 zaliczonych, jedno ostrzeżenie Welch dla krótkiej próbki. `tools/perf`: 259 zaliczonych. Obie komendy zakończyły się kodem 0.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b737-s25/proba.py`.
+
+### codex-b737-s25 · odbiór i przekazanie
+- Dziewięć prób CLI z identycznym JSON przed i po. Trzy warianty kopii dają 0 → 2. Kontrola, dodatkowa odrębna próba i identyczne czasy dwóch udokumentowanych procesów dają 0. Obejrzano planszę przed/po i archiwalne High clear/overcast.
+- Raport i dowody skopiowano do centralnego katalogu artefaktów. Kafle do odświeżenia: brak. Unity, player, import i generatory świata: 0 uruchomień.
+- Następny krok lidera po publikacji #12 — `git show 632ccf798`, następnie odbiór dwóch procesów playera #12 według `artifacts/codex-b737-s25/WYNIKI.md`.
