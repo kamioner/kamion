@@ -5377,3 +5377,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 202, HANDOVER i kod potwierdzają otwarte B-811: eksporter liczy usterki równolegle, a raport nie uzgadnia sum przed zwolnieniami.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b811-s25/proba.ps1 -Etap przed`.
+
+- Krok 2. CLI przed zmianą: pięć niespójnych audytów dało PASS/0; pełne próbki uszkodzonego słupka i dodatni licznik renderera dały FAIL/1.
+- Następny krok: po dodaniu bilansu uruchomić `pwsh -NoProfile -File artifacts/codex-b811-s25/proba.ps1 -Etap po`.
