@@ -5328,3 +5328,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Porównano CLI na kopiach wejścia. Kod 0/273 → 1/275 przy starym indeksie i 0/273 → 1/bez pliku przy pierwszym uruchomieniu. Pełne wejście zachowało 275 wpisów i 46 pozycji bez dostępności. Licencje 102/102, perf 288/288, obejrzano planszę i archiwum High.
 - Następny krok. `Get-Content artifacts/codex-b803-s25/dowody/pytest-gis.log,artifacts/codex-b803-s25/dowody/pytest-audio.log -Tail 10` po zakończeniu bieżących procesów i skopiować raport z dowodami.
+
+- Krok 5. GIS 77/77, audio 640/640 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 28 plików i cele odsyłaczy raportu. Świeże kadry High i wynik w playerze #12 mają status UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12. `git show 9b7bf8451` oraz `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b803-s25/WYNIKI.md'`.
