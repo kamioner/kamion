@@ -4614,3 +4614,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r162-s25 · rozpoznanie
 - Baza f3e08e8c3. Zindeksowano 1157 WYNIKI.md i potwierdzono obecność wszystkich 152 rund od 10 do 161. Zawężono audyt do publikatora plansz mapy i atrybucji przycięć PC po sprawdzeniu BACKLOG, ODBIOR-12, HANDOVER, historii i raportów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r162-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts artifacts/codex-backlog-r162-s25/dowody`.
+
+### codex-backlog-r162-s25 · reprodukcja
+- B-730 do zgłoszenia. W obu formatach klatek dodatkowe pole zmienia liczbę czystych przekroczeń 13 → 12, a dodatkowe pole sondy 13 → 0. B-731 do zgłoszenia. W obu pogodach przy alfa 0 lub 128 SHA-256 planszy, miniatury i montażu pozostają identyczne z kontrolą. Obejrzano obie plansze.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tools/pcperf/tests/test_pacing_attribution.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
