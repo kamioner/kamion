@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import io
 from pathlib import Path
 from typing import NamedTuple
 import wave
@@ -35,10 +36,17 @@ class Event(NamedTuple):
 
 def load_pcm(path):
     data = path.read_bytes()
-    with wave.open(str(path), "rb") as wav:
-        if (wav.getnchannels(), wav.getsampwidth()) != (1, 2):
+    with wave.open(io.BytesIO(data), "rb") as wav:
+        channels = wav.getnchannels()
+        sample_width = wav.getsampwidth()
+        if (channels, sample_width) != (1, 2):
             raise ValueError(f"{path}: expected mono PCM16")
-        samples = np.frombuffer(wav.readframes(wav.getnframes()), dtype="<i2") / 32768
+        frames = wav.getnframes()
+        expected = frames * channels * sample_width
+        pcm = wav.readframes(frames)
+        if len(pcm) != expected:
+            raise ValueError(f"{path}: expected {expected} PCM bytes, read {len(pcm)}")
+        samples = np.frombuffer(pcm, dtype="<i2") / 32768
         return wav.getframerate(), samples, hashlib.sha256(data).hexdigest()
 
 
@@ -241,7 +249,10 @@ def main():
     inputs = []
 
     def read(name):
-        rate, samples, sha256 = load_pcm(CLIPS / (name + ".wav"))
+        try:
+            rate, samples, sha256 = load_pcm(CLIPS / (name + ".wav"))
+        except ValueError as exc:
+            parser.exit(1, f"{exc}\n")
         inputs.append({"wav": name + ".wav", "rate_hz": rate, "samples": len(samples),
                        "sha256": sha256})
         return rate, samples
@@ -256,8 +267,8 @@ def main():
         clicks[suffix] = rate, samples
         for weather in ("dry", "wet"):
             name = f"wiper_{weather}{suffix}"
+            rate, samples = read(name)
             try:
-                rate, samples = read(name)
                 sweeps[weather, suffix] = rate, sweep_envelope(samples, rate)
             except ValueError as exc:
                 parser.exit(1, f"{CLIPS / (name + '.wav')}: {exc}\n")
