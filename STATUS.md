@@ -4707,3 +4707,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r167-s25 · kandydaci
 - Wczytano ADR 0355 i 0231 oraz kontekst menu z ADR 0229. Wcześniejsze zgłoszenia o cyklach i obwiedni WAV oraz katalogu nie obejmują krótkiego odczytu PCM i zdjęcia blokady startu z trasy narożnej.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r167-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts artifacts/codex-backlog-r167-s25`.
+
+### codex-backlog-r167-s25 · reprodukcja
+- Ucięty suw: 57 600 deklarowanych i 48 000 odczytanych próbek, pitch 1,50 → 1,25, 52 wiersze i kod 0. Ucięty stuk także daje kod 0.
+- Katalog 81 regionów po usunięciu znacznika lub wpisaniu false publikuje brak blokady przy startS 7,78 m, a kolejny --check daje 0.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_region_catalog_0267.py tests/gis/test_start_clear_0262.py tools/audio/tests/test_wiper_timing.py`.
