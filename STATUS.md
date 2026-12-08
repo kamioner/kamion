@@ -4580,3 +4580,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 16 prób CLI na archiwalnym High. Cztery rozbieżności wymiarów zmieniły kod 0 na 1 i zachowały JSON. Oryginały zachowały 2/2 w każdej pogodzie i wszystkie metryki. Obejrzano PNG przed/po.
 - Zaliczone 125 światła/GIS, 259 perf i 418 audio (1 ostrzeżenie Welch). WYNIKI.md i dowody skopiowano do centralnego katalogu artifacts/codex-b722-s25 i sprawdzono SHA-256. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `git show c4c593f92`, a następnie kontrola High clear/overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-backlog-r160-s25 · rozpoznanie
+- Przeczytano reguły, przekazanie, rundę 159 i ADR 0103 / 0080. Zindeksowano dostępne raporty, sprawdzono komplet rund 10–159 i odniesienia do obu narzędzi.
+- Następny krok: `rg -n 'frame_exposure|check_editor_weather_pairs|require_road|road_share' scripts/gate3_evidence.py scripts/road-sky-metrics.py` i próby CLI na kopiach archiwalnych PNG High.
