@@ -5136,3 +5136,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 188 oraz kontrakty perfgate i ADR 0355. Wytypowano sprzeczne pola w pojedynczej próbce DIAG i walidację dostępnych zdarzeń końcowego cyklu wycieraczek. Przejrzano powiązane zgłoszenia i aktualny kod.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-backlog-r189-s25/proba.py`, następnie deduplikacja odtworzonych przypadków i testy budżetowe.
+
+- Krok 2. Potwierdzono dwa przypadki na różnych plikach. Sprzeczne pola thermal zmieniają werdykt wraz z kolejnością, a trzy wadliwe warianty końcówki Fast przechodzą z identycznym raportem 52 wierszy i 4 plików. Sprawdzono 1243 raporty, w tym 179/179 rund 10–188. GIS 77/77, wycieraczki 45/45. Obejrzano PNG audytu oraz archiwalne High clear i overcast.
+- Następny krok: `Get-Content artifacts/codex-backlog-r189-s25/pytest-perf.log -Tail 4`, potem zapisać WYNIKI.md, zweryfikować kopię centralną i przejrzeć diff.
