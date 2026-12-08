@@ -83,6 +83,9 @@ lub dla różnych kamer (B-644) dają kod 2 i ścieżki obu PNG przed zapisem wy
 powtórzenia wewnątrz strony i między stronami `before` i `after` (B-695).
 Komunikat dla różnych kamer wskazuje oba ID oraz odpowiadające im pogody. Identyczny kadr tej samej
 kamery i pogody w `before` i `after` jest dopuszczalny.
+Każdy PNG w macierzy odbioru musi być w pełni nieprzezroczysty (B-742). Próbka z alfą poniżej
+maksimum lub rzeczywiście użyty klucz przezroczystości `tRNS` daje kod 2 z pogodą, kamerą,
+stroną `before` albo `after` oraz ścieżką. Kontrola poprzedza konwersję kadru do RGB i zapis wyników.
 Do pomiaru doraźnego jednej pary umieść po jednym PNG tej samej kamery w odpowiadających sobie
 podkatalogach `before` i `after`, po czym wywołaj skrypt z samymi argumentami `before after out`.
 Takie wywołanie wykrywa dostępne pary na podstawie zawartości katalogów.

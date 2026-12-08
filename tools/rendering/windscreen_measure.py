@@ -3,7 +3,9 @@
 uv run --no-project --with numpy --with pillow python tools/rendering/windscreen_measure.py <before_dir> <after_dir> <out_dir>
 For acceptance, append --tier High --lighting clear overcast --cameras cab-driver cab-dash.
 With these options every selected weather must have both PNGs for every selected
-camera, and all selected frames must have the same dimensions. Identical RGB
+camera, and all selected frames must be fully opaque and have the same
+dimensions. For 16-bit RGB PNGs with tRNS or 16-bit PNGs with an alpha channel,
+add --with rasterio before python in the uv command. Identical RGB
 frames may appear on both sides only within the same weather and camera pair.
 Without the options, the tool discovers available pairs,
 including a single pair stored under matching <Tier>-<lighting> directories.
@@ -24,9 +26,15 @@ Invalid input exits with status 2 before writing output files.
 import argparse
 from hashlib import sha256
 from pathlib import Path
+import sys
 
 import numpy as np
 from PIL import Image
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from scripts.png_opacity import has_transparent_pixels
 
 REFERENCE_WIDTH, REFERENCE_HEIGHT = 2340, 1080
 
@@ -66,16 +74,20 @@ def reg(img, f):
     return img[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
 
 
-def png_info(path, *, fingerprint_pixels):
+def png_info(path, *, fingerprint_pixels, require_opaque):
     try:
-        with Image.open(path) as image:
+        with path.open("rb") as stream, Image.open(stream) as image:
             if image.format != "PNG":
-                raise ValueError(f"{path}: expected a PNG image")
+                raise ValueError("expected a PNG image")
             image.load()
+            if require_opaque and has_transparent_pixels(image, stream, path):
+                raise ValueError("PNG must be fully opaque")
             fingerprint = sha256(image.convert("RGB").tobytes()).digest() if fingerprint_pixels else None
             return image.size, fingerprint
-    except (OSError, Image.DecompressionBombError) as error:
-        raise ValueError(f"{path}: cannot read PNG ({error})") from error
+    except (OSError, SyntaxError, Image.DecompressionBombError) as error:
+        raise ValueError(f"cannot read PNG ({error})") from error
+    except ImportError as error:
+        raise ValueError("native 16-bit PNG opacity check requires rasterio") from error
 
 
 def validated_pairs(before, after, *, expected_cases=None, cameras=REGIONS):
@@ -103,8 +115,13 @@ def validated_pairs(before, after, *, expected_cases=None, cameras=REGIONS):
     reference = None
     seen = {}
     for case, cam, pb, pa in pairs:
-        before_size, before_pixels = png_info(pb, fingerprint_pixels=fingerprint_pixels)
-        after_size, after_pixels = png_info(pa, fingerprint_pixels=fingerprint_pixels)
+        frames = []
+        for side, path in (("before", pb), ("after", pa)):
+            try:
+                frames.append(png_info(path, fingerprint_pixels=fingerprint_pixels, require_opaque=not discover))
+            except ValueError as error:
+                raise ValueError(f"{case}/{cam}: {error} ({side}): {path}") from error
+        (before_size, before_pixels), (after_size, after_pixels) = frames
         bw, bh = before_size
         aw, ah = after_size
         if (bw, bh) != (aw, ah):

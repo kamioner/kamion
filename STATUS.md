@@ -4749,3 +4749,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b742-s25 · regresje
 - Przed zmianą 6 oczekiwanych odrzuceń zakończyło się pomiarem, 33 kontrole przeszły. Test duplikatów RGB używa pełnej alfy, żeby dalej mierzył odrębną bramkę.
 - Następny krok — podłączyć `scripts/png_opacity.py` i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_windscreen_measure.py`.
+
+### codex-b742-s25 · walidacja PNG
+- Odbiór sprawdza każdą stronę A/B przed konwersją RGB i zapisem wyników. Używa wspólnego odczytu natywnych próbek. ADR 0341 opisuje nową bramkę. Testy szyby: 39 zaliczonych.
+- Następny krok — uruchomić bramki GIS przez `wgpy.cmd`, `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` i `wgpy.cmd -X utf8 -B -m pytest -q` z `tools/perf`.
