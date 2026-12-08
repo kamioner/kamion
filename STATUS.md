@@ -4823,3 +4823,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b748-s25 · rozpoznanie
 - Historia audytu, HANDOVER i raporty rund 17 i 171 oraz B-375 potwierdzają otwarte B-748. ADR 0042 i 0175 określają sześć ról oraz obie metody pomiaru.
 - Następny krok — `pwsh -NoProfile -File artifacts/codex-b748-s25/proba.ps1 -Etap przed`.
+
+### codex-b748-s25 · próby przed poprawką
+- Blender 4.2.16 odtworzył trzy fałszywe sukcesy. Brak Kerb dał 5 ról i 9 pól, brak wszystkich dał 0 i 0, duplikat Kerb dał 6 i 10. Każda próba wykonała 3 importy i opublikowała JSON z kodem 0.
+- Następny krok po wdrożeniu kontroli ról — `pwsh -NoProfile -File artifacts/codex-b748-s25/proba.ps1 -Etap po`.
