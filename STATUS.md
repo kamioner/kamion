@@ -5139,3 +5139,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Wspólna ścieżka odczytu sprawdza szerokość każdego rekordu przed analizą i haszowaniem. Dodano regresje dla obu kierunków odchylenia w prostej, łuku i postoju oraz zapis w ADR 0195.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda przed/po użyła 17 par identycznych CSV. W próbie 2001 warianty 16/15 i 14/15 kończą się FAIL csv_width i 2/3 INCOMPLETE. Poprawna kopia nadal daje 2/3, a odrębne ślady 3/3 PASS. Obejrzano obie plansze z archiwalnymi High clear i overcast.
+- Następny krok: `Get-Content artifacts/codex-b787-s25/dowody/gate12-gis.log, artifacts/codex-b787-s25/dowody/perf.log, artifacts/codex-b787-s25/dowody/audio.log -Tail 10`, następnie publikacja raportu i dowodów.
