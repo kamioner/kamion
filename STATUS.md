@@ -4614,3 +4614,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b729-s25 · rozpoznanie
 - B-729 otwarte w f3e08e8c3. Wpis rundy 161, HANDOVER i ADR 0266/0291 potwierdzają zakres. Lokalna reprodukcja daje kod 0 w kontroli, przy obu kierunkach konfliktu i po usunięciu pola.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+### codex-b729-s25 · poprawka
+- Plan pokazuje i porównuje tryb okna osobno dla każdego celu FPS. Sprzeczne znane wartości dają kod 2, a brak lub nierozpoznana wartość ma status UNVERIFIED. Powielony klucz raportu jest odrzucany z diagnozą.
+- Zaliczone 189 testów podsumowania. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

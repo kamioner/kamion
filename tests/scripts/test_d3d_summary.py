@@ -13,6 +13,8 @@ EXE_SHA = "a1" * 32
 OTHER_EXE_SHA = "b2" * 32
 SCENE = {"arguments": ["-scene", "knyszyn"]}
 HARDWARE = {"cpu": "Test CPU", "gpu": "Test GPU"}
+DISPLAY = {"width": 1920, "height": 1080, "qualityName": "High", "vSyncCount": 0,
+           "fullScreenMode": "FullScreenWindow"}
 
 
 def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label=None,
@@ -28,7 +30,7 @@ def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label
         report["run"] = {"buildLabel": build_label}
     if target_fps is not None:
         if display_settings is None:
-            display_settings = {"width": 1920, "height": 1080, "qualityName": "High", "vSyncCount": 0}
+            display_settings = DISPLAY
         report["display"] = {"targetFrameRate": target_fps, **display_settings}
     (directory / "pc-report.json").write_text(json.dumps(report), encoding="utf-8")
 
@@ -138,7 +140,7 @@ def test_explicit_repetition_plan(tmp_path, monkeypatch, capsys, scenario, expec
                         verdict = "FAIL"
                 write_report(tmp_path, run, api, 17.50, verdict, frames=100 + rep,
                              build_label="abc", target_fps=fps, display_settings={
-                                 "width": 1920, "height": 1080, "qualityName": "High",
+                                 **DISPLAY,
                                  "vSyncCount": 0 if fps == 60 else 2,
                              })
                 scene = SCENE if fps == 60 else {"arguments": ["-scene", "drivinglab"]}
@@ -166,9 +168,10 @@ def test_explicit_repetition_plan(tmp_path, monkeypatch, capsys, scenario, expec
     ("height", 720),
     ("qualityName", "Low"),
     ("vSyncCount", 1),
+    ("fullScreenMode", "Windowed"),
 ])
 def test_plan_rejects_different_display_settings(tmp_path, monkeypatch, capsys, field, different):
-    settings = {"width": 1920, "height": 1080, "qualityName": "High", "vSyncCount": 0}
+    settings = DISPLAY
     write_report(tmp_path, "d3d11", "Direct3D11", 16.67, display_settings=settings)
     write_report(tmp_path, "d3d12", "Direct3D12", 26.08, "FAIL",
                  display_settings={**settings, field: different})
@@ -178,7 +181,7 @@ def test_plan_rejects_different_display_settings(tmp_path, monkeypatch, capsys, 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
 
     assert code == 2
-    assert "| display.width | display.height | display.qualityName | display.vSyncCount |" in output
+    assert "| display.width | display.height | display.qualityName | display.vSyncCount | display.fullScreenMode |" in output
     assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
     assert f"Zgodność obrazu A/B dla 60 FPS, display.{field}: NIEZGODNE." in output
     assert f"- d3d11 (Direct3D11): display.{field} = {json.dumps(settings[field])}" in output
@@ -186,7 +189,10 @@ def test_plan_rejects_different_display_settings(tmp_path, monkeypatch, capsys, 
     assert "Zestaw A/B niekompletny." in output
     if field == "vSyncCount":
         rows = [line for line in output.splitlines() if line.startswith(("| d3d11 |", "| d3d12 |"))]
-        assert [row.rsplit("|", 2)[1].strip() for row in rows] == ["0", "1"]
+        assert [row.rsplit("|", 3)[1].strip() for row in rows] == ["0", "1"]
+    if field == "fullScreenMode":
+        rows = [line for line in output.splitlines() if line.startswith(("| d3d11 |", "| d3d12 |"))]
+        assert [row.rsplit("|", 2)[1].strip() for row in rows] == ["FullScreenWindow", "Windowed"]
 
     code, output = run_summary(tmp_path, monkeypatch, capsys)
 
@@ -236,7 +242,8 @@ def test_plan_reports_unknown_vsync_and_preserves_coverage(tmp_path, monkeypatch
 def test_display_settings_are_scoped_to_eligible_runs_within_each_planned_mode(
     tmp_path, monkeypatch, capsys,
 ):
-    low = {"width": 1280, "height": 720, "qualityName": "Low", "vSyncCount": 2}
+    low = {**DISPLAY, "width": 1280, "height": 720, "qualityName": "Low", "vSyncCount": 2,
+           "fullScreenMode": "ExclusiveFullScreen"}
     for api in ("Direct3D11", "Direct3D12"):
         write_report(tmp_path, f"{api}-60", api, 17, "FAIL", build_label="abc")
         write_report(tmp_path, f"{api}-30", api, 34, build_label="abc", target_fps=30, display_settings=low)
@@ -252,8 +259,41 @@ def test_display_settings_are_scoped_to_eligible_runs_within_each_planned_mode(
     assert code == 0
     assert 'dla 60 FPS, display.qualityName: ZGODNE. "High".' in output
     assert 'dla 30 FPS, display.qualityName: ZGODNE. "Low".' in output
+    assert 'dla 60 FPS, display.fullScreenMode: ZGODNE. "FullScreenWindow".' in output
+    assert 'dla 30 FPS, display.fullScreenMode: ZGODNE. "ExclusiveFullScreen".' in output
     assert "Zgodność obrazu A/B dla 1000 FPS" not in output
     assert "Zestaw A/B kompletny." in output
+
+
+@pytest.mark.parametrize("other_mode", [{}, {"fullScreenMode": "Unknown"}, {"fullScreenMode": 3}])
+def test_plan_checks_fullscreen_repetitions_with_unverified_other_api(
+    tmp_path, monkeypatch, capsys, other_mode,
+):
+    archived_display = {key: value for key, value in DISPLAY.items() if key != "fullScreenMode"}
+    for api in ("Direct3D11", "Direct3D12"):
+        settings = DISPLAY if api == "Direct3D11" else archived_display | other_mode
+        for rep in (1, 2):
+            run = f"{api}-r{rep}"
+            write_report(tmp_path, run, api, 17, frames=100 + rep, display_settings=settings)
+            write_meta(tmp_path, run, SCENE)
+
+    plan = ("--expect", "60=2")
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *plan)
+    assert code == 0
+    assert "display.fullScreenMode: UNVERIFIED. Brak poprawnej wartości: Direct3D12-r1, Direct3D12-r2." in output
+    assert '| "High" | 0 | UNVERIFIED |' in output
+
+    path = tmp_path / "Direct3D11-r2" / "pc-report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    report["display"]["fullScreenMode"] = "MaximizedWindow"
+    path.write_text(json.dumps(report), encoding="utf-8")
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *plan)
+    assert code == 2
+    assert "Pokrycie trybu 60 FPS: Direct3D11=2/2, Direct3D12=2/2. komplet." in output
+    assert "display.fullScreenMode: NIEZGODNE." in output
+    assert '- Direct3D11-r1 (Direct3D11): display.fullScreenMode = "FullScreenWindow"' in output
+    assert '- Direct3D11-r2 (Direct3D11): display.fullScreenMode = "MaximizedWindow"' in output
 
 
 @pytest.mark.parametrize(("p99", "diagnostic"), [
@@ -334,6 +374,7 @@ def test_plan_excludes_ambiguous_p99_with_a_report_error(
     ("verdict", "INVALID"),
     ("system.graphicsApi", "Direct3D11"),
     ("display.targetFrameRate", 1000),
+    ("display.fullScreenMode", "Windowed"),
     ("system", {"graphicsApi": "Direct3D11"}),
     ("display", {"targetFrameRate": 1000}),
 ])

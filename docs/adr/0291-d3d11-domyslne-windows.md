@@ -199,3 +199,11 @@ p99 i liczniki pokrycia pozostają widoczne. Brak pola lub pusta nazwa dają `UN
 i pozwalają potwierdzić pokrycie z kodem 0, gdy pozostałe warunki są spełnione.
 Tryb bez planu pozostaje dostępny do odczytu archiwów. Odbiór wymaga potwierdzenia, że pomiary
 wykonano na tym samym komputerze.
+
+Od B-729 tabela w trybie `--expect` pokazuje `display.fullScreenMode`. W każdym celu FPS
+objętym planem wszystkie znane tryby okna w pomiarach kwalifikujących się do pokrycia muszą
+być zgodne, także między powtórzeniami. Rozbieżność wskazuje pole, wartości i przebiegi,
+zachowuje liczniki prób i daje kod 2. Skrypt rozpoznaje wartości Unity
+`ExclusiveFullScreen`, `FullScreenWindow`, `MaximizedWindow` i `Windowed`. Brak pola lub
+inna wartość daje `UNVERIFIED` i pozwala potwierdzić pokrycie. Powielony klucz w raporcie
+podlega tej samej kontroli co `display.targetFrameRate`. Tryb bez planu zachowuje odczyt archiwów.
