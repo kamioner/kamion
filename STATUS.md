@@ -5122,3 +5122,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i historię Gate 3. B-786 jest otwarty. W 18 próbach CLI wymiar zerowy, ujemny, ułamkowy, zapisany jako float lub logiczny dawał PASS/0 dla obu pól. Brak lub tekst kończył się kodem 1 bez raportu.
 - Następny krok: `rg -n 'eff_w|eff_h|texture_byte_errors' scripts/gate3_evidence.py` i walidacja przed sprawdzeniem progów.
+
+- Krok 2. Dodano walidację dodatnich liczb całkowitych w eff_w i eff_h. Gate 3 230 zaliczonych, 6 pominiętych. Próby CLI po zmianie zachowują poprawne kontrole, a wszystkie 14 wadliwych pojedynczych pól daje FAIL/1 z diagnozą. Próba mieszana rozlicza 16,8 MB i oba przekroczenia innych tekstur.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-b786-s25/plansze.py`, przegląd PNG i publikacja raportu po zamknięciu testów.
