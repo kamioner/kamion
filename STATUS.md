@@ -4867,3 +4867,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r174-s25 · reprodukcje
 - Parser startów zalicza cztery warianty sprzeczne z kontraktem sesji lub kolejności. Audyt miksu zgłasza 1,953125 Hz przy CV 0 w próbce ciszy, z kodem 0 i kompletem plików. Proponowane pozycje B-754 i B-755 dotyczą dwóch różnych narzędzi.
 - Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a potem testy obu analizatorów.
+
+### codex-backlog-r174-s25 · bramki i plansze
+- Cztery bramki GIS wraz z testami startu PC dały 103 zaliczone. Test raportu miksu dał 1 zaliczony. Obejrzano obie plansze diagnostyczne oraz cztery archiwalne ujęcia High clear/overcast o zgodnych SHA-256.
+- Następny krok — `Get-Content artifacts/codex-backlog-r174-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować artefakty do katalogu centralnego i porównać sumy.
