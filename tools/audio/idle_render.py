@@ -1,6 +1,9 @@
 """ADR 0148: offline mix of a Unity AudioSource capture (IdleAudioCaptureTests -> capture_<set>.csv).
 
-    uv run --project tools/audio python tools/audio/idle_render.py <capture.csv> <out.wav> [--t0 S --t1 S] [--only SUBSTR]
+    uv run --project tools/audio python tools/audio/idle_render.py <capture.csv> <out.wav> [--t0 S] [--t1 S] [--only SUBSTR] [--exclude SUBSTR]
+
+The range is in seconds from the start of the capture. Each bound rounds to the nearest sample.
+The start is inclusive and defaults to zero. The end is exclusive and defaults to the end of the capture.
 
 Every frame (0.01 s) the capture lists, for each AudioSource on the truck, the clip, volume, pitch and timeSamples.
 The renderer plays the clips like Unity does (loop, linear-interpolation resampling, pitch, clip rate / 48 kHz),
@@ -11,6 +14,7 @@ silent). Clip files are looked up by name in the ElevenLabs clips, game Generate
 from __future__ import annotations
 
 import argparse
+import math
 from pathlib import Path
 
 import numpy as np
@@ -18,6 +22,7 @@ import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[2]
 FS = 48000
+CAPTURE_DT = 0.01
 DIRS = [ROOT / "game" / "Assets" / "_Project" / "Audio" / "ElevenLabs" / "Clips",
         ROOT / "game" / "Assets" / "_Project" / "Audio" / "Generated" / "Clips",
         ROOT / "art-source" / "audio" / "generated"]
@@ -64,7 +69,7 @@ def parse(path: Path):
     return names, rows
 
 
-def render(names, rows, dt=0.01, only: str | None = None, exclude: str | None = None, override=None,
+def render(names, rows, dt=CAPTURE_DT, only: str | None = None, exclude: str | None = None, override=None,
            realign: bool = False) -> np.ndarray:
     n = int(round(dt * FS))
     out = np.zeros(n * len(rows))
@@ -105,11 +110,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("csv")
     ap.add_argument("out")
+    ap.add_argument("--t0", type=float, default=0.0, help="start in seconds, inclusive (default: 0)")
+    ap.add_argument("--t1", type=float, help="end in seconds, exclusive (default: end of capture)")
     ap.add_argument("--only")
     ap.add_argument("--exclude")
     a = ap.parse_args()
     names, rows = parse(Path(a.csv))
-    y = render(names, rows, only=a.only, exclude=a.exclude)
+    duration = len(rows) * round(CAPTURE_DT * FS) / FS
+    t1 = duration if a.t1 is None else a.t1
+    if not (math.isfinite(a.t0) and math.isfinite(t1)):
+        ap.error("--t0 and --t1 must be finite seconds")
+    if not 0 <= a.t0 <= duration or not 0 <= t1 <= duration:
+        ap.error(f"--t0 and --t1 must be within the capture (0 to {duration:g} s)")
+    if a.t0 >= t1:
+        ap.error("--t0 must be less than --t1")
+    start, end = round(a.t0 * FS), round(t1 * FS)
+    if start == end:
+        ap.error("--t0 and --t1 select no samples after rounding")
+    y = render(names, rows, only=a.only, exclude=a.exclude)[start:end]
     sf.write(a.out, y.astype(np.float32), FS)
     print(f"{a.out}: {len(y) / FS:.1f} s, peak {np.max(np.abs(y)):.3f}")
 
