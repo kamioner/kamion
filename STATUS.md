@@ -5391,3 +5391,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Runda 203, HANDOVER i kod potwierdzają otwarte B-813. Ścisły pomiar sprawdza krycie maski, a kadr główny konwertuje bez kontroli krycia. ADR 0049 i wspólny walidator `scripts/png_opacity.py` wyznaczają zakres zmiany.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b813-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą odtworzyła błąd w High clear i overcast. Przy alfa 128 lub 0 kadr miał 0 kryjących pikseli, kod 0 i odpowiednio Y′ 1,001 lub 1,008. W obu katalogach raport przyjął również niezależną kontrolę.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b813-s25/proba.py po`.
