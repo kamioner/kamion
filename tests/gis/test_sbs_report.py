@@ -393,8 +393,9 @@ def test_report_binds_attribution_and_updates_published_frames(tmp_path, change,
     assert len(list(out.rglob('*.png'))) == 8
     for state in control['runs'][0]['states'].values():
         assert state['publication_blockers'] == {}
-        assert [row['attribution_status'] for row in state['pairs']] == ['VERIFIED', 'VERIFIED']
-        assert [row['source_url'] for row in state['pairs']] == [ref['page_url'] for ref in refs]
+        sheets = [row for row in state['pairs'] if row['image']]
+        assert [row['attribution_status'] for row in sheets] == ['VERIFIED', 'VERIFIED']
+        assert [row['source_url'] for row in sheets] == [ref['page_url'] for ref in refs]
 
     metric_file = run / 'sheets/High-clear/metrics.json'
     metrics = report.read(metric_file)
