@@ -5131,3 +5131,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zweryfikowano 7 prób CLI. Trzy kontrole zachowały bajtowo CSV i fit.json, a w każdym duplikacie wskazano p4, zachowano p50=28 ms i wyłączono oba modele. Obejrzano plansze przed/po z archiwalnym High clear/overcast. Przygotowano WYNIKI.md.
 - Następny krok po zakończeniu bieżących testów: `Get-Content artifacts/codex-b785-s25/dowody/kody-testow.txt`, uzupełnić wyniki i skopiować dowody do centralnych artifacts.
+
+- Krok 5. PCPerf 669/669, GIS 77/77, perf 285/285, audio 615/615. Wszystkie kody 0. Raport i dowody skopiowano do centralnego katalogu zadania i zweryfikowano SHA-256. Świeży visual QA pozostaje UNVERIFIED. Kafle 0.
+- Następny krok lidera po publikacji #12: `git log --oneline af5ae4ff7..codex-b785-s25`, integracja oraz przeliczenie zapisanej serii i kontrola High clear/overcast według WYNIKI.md.
