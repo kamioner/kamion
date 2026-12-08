@@ -4976,3 +4976,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Każdy load sceny z --expect-ready-scene wymaga wyniku w tej samej sesji. Dodano 11 regresji i opis kontraktu w ADR 0273.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/gis/test_stream_report_0273.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda CLI przed i po dała 0 → 1 dla brakującego ready Maczki w linii 5. Kontrola 0 → 0, odrzucenie 1 → 1. Sprawdzono 8 par sond w JSON i tekście, obejrzano planszę i archiwalne kadry High.
+- Testy streamingu i GIS: 264/264. Następny krok: `Push-Location tools/perf; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q; Pop-Location`.
