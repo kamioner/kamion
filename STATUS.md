@@ -5386,3 +5386,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. PASS offline: pięć fałszywych PASS/0 zmieniło się na FAIL/1, kontrole bez zmian. Test celowany 25/25; Gate 3 i budżety GIS 330 PASS, 6 SKIP. Obejrzano syntetyczne PNG High clear/overcast o identycznych SHA przed i po. Unity nieuruchomione; kafle: 0.
 - Następny krok lidera po publikacji #12: `git show 26837218c; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b811-s25/WYNIKI.md'` i odbiór na istniejącym imporcie według raportu.
+
+## codex-b813-s25 · B-813
+
+- Krok 1. Runda 203, HANDOVER i kod potwierdzają otwarte B-813. Ścisły pomiar sprawdza krycie maski, a kadr główny konwertuje bez kontroli krycia. ADR 0049 i wspólny walidator `scripts/png_opacity.py` wyznaczają zakres zmiany.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b813-s25/proba.py przed`.
