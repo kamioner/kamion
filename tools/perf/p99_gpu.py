@@ -39,6 +39,13 @@ def read_timings(path):
                     file=sys.stderr,
                 )
                 return None
+            if timed_rows and elapsed < timed_rows[-1][0]:
+                previous_raw = timed_rows[-1][2][elapsed_index]
+                print(
+                    f"{path}: line {line}: t_s moved backwards from {previous_raw!r} to {raw_elapsed!r}",
+                    file=sys.stderr,
+                )
+                return None
             timed_rows.append((elapsed, line, row))
 
     if not timed_rows:

@@ -4699,3 +4699,24 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - PCPerf i cztery bramki budżetowe GIS: 662 zaliczone. Audio: 426 i jedno ostrzeżenie Welch. `tools/perf`: 259. Wszystkie trzy zestawy zwróciły kod 0.
 - Obejrzano PNG przed/po i archiwalne High clear/overcast. WYNIKI.md, pomiary i logi skopiowano do centralnych artefaktów. Kafle do odświeżenia: brak. Unity, player i generatory świata: 0 uruchomień.
 - Następny krok lidera po publikacji #12 — `git show ca5466975`, potem próba na kopii pomiaru playera według `artifacts/codex-b736-s25/WYNIKI.md`.
+
+### codex-b738-s25 · rozpoznanie
+- B-738 jest otwarte. HANDOVER, raport rundy 166, historia pliku i ADR 0177 potwierdzają obsługę skończonych wartości bez sprawdzania kolejności.
+- Następny krok — z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/test_p99_gpu.py -k elapsed_order`.
+
+### codex-b738-s25 · reprodukcja
+- Przed poprawką trzy regresje kolejności nie przeszły. Równe znaczniki przeszły. Test cofnięcia używa również rekordu wieloliniowego przed wadliwą linią.
+- Następny krok — po dodaniu walidacji z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/test_p99_gpu.py`.
+
+### codex-b738-s25 · walidacja analizatora
+- `p99_gpu.py` odrzuca malejący `t_s` na całej osi czasu i podaje oba surowe znaczniki. ADR 0177 opisuje warunek. Testy analizatora: 39 zaliczonych.
+- Następny krok — z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`. Następnie audio, cztery bramki GIS i próba CLI na archiwalnym Low B.
+
+### codex-b738-s25 · bramki offline
+- `tools/perf`: 263 zaliczone. Audio: 426 zaliczonych, jedno ostrzeżenie Welch dla krótkiej próbki. Cztery bramki budżetowe GIS: 77 zaliczonych. Wszystkie kody 0.
+- Następny krok — `pwsh -NoProfile -File artifacts/codex-b738-s25/proba.ps1` z katalogu worktree.
+
+### codex-b738-s25 · odbiór i przekazanie
+- Sześć prób CLI przed i po. Kontrola zachowuje 2139/2270 i 1/5. Oba cofnięcia dają kod 1, fizyczną linię 781 i oba znaczniki. Mieszana partia nadal raportuje poprawny ślad.
+- Obejrzano planszę CLI i archiwalne High clear/overcast. Zweryfikowano 15 centralnych artefaktów. Kafle do odświeżenia: 0. Świeże Unity i player #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12 — `git show 6732532a2`, następnie próba na kopii CSV playera według `artifacts/codex-b738-s25/WYNIKI.md`.
