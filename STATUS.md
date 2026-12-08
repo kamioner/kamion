@@ -4847,3 +4847,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b751-s25 · próba przed poprawką
 - Przy 48 kHz WAV 26 s i 23 s zwróciły kod 0 i po dwa produkty. Krótszy WAV ma 312 000 próbek od 16,5 s, a raport nadal podpisuje je zakresem 16,5–26,0 s.
 - Następny krok po wdrożeniu walidacji — `pwsh -NoProfile -File artifacts/codex-b751-s25/proba.ps1 -Etap po`.
+
+### codex-b751-s25 · walidacja okien WAV
+- Walidacja wszystkich okien poprzedza analizę. WAV 23 s z domyślnym lift daje kod 1 i 0 produktów. Jawne 16,5–23,0 s oraz domyślne okna WAV 26 s dają po 2 produkty. Kontrola 26 s zachowuje identyczny SHA-256 obu plików. Pięć dodatkowych wadliwych zakresów odrzucono.
+- Następny krok — `magick artifacts/codex-b751-s25/po/jawne/segments_spectrum.png -resize 960x artifacts/codex-b751-s25/po-23s.png` i porównanie z wykresem bazowym po zakończeniu bramek GIS, audio i perf.
