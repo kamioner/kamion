@@ -4887,3 +4887,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r175-s25 · próby bazowe
 - Odtworzono utratę klatki lub próbki sondy przez niedomknięte pole CSV w obu formatach i ciche przyjęcie nieprawidłowego zakresu spektrogramu WAV. Inwentarz obejmuje komplet 165 rund (10–174).
 - Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_pacing_attribution.py`.
+
+### codex-backlog-r175-s25 · bramki i dowody
+- Cztery bramki GIS i analizator płynności: 291 testów zaliczonych (60,79 s). Powtórzono mutacje pojedynczych cudzysłowów. Obejrzano dwie plansze diagnostyczne oraz archiwalne PNG High clear i overcast.
+- Następny krok — `Get-Content artifacts/codex-backlog-r175-s25/WYNIKI.md` po zapisaniu propozycji B-756 i B-757, potem skopiować raport i dowody do centralnych artefaktów.
