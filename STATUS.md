@@ -4831,3 +4831,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b749-s25 · bramki offline
 - GIS 77, audio 453 (jedno ostrzeżenie Welch), perf 263. Wszystkie zestawy zakończyły się kodem 0.
 - Następny krok — uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','tools/audio/idle_render.py','artifacts/codex-b749-s25/dowody/miks.csv','artifacts/codex-b749-s25/dowody/po/zakres.wav','--t0','0.50','--t1','1.50')`, następnie porównać WAV i obejrzeć planszę PNG.
+
+### codex-b749-s25 · przekazanie
+- Pełny WAV zachował SHA-256. Zakres 0,50–1,50 s ma 48 000 próbek, obie próby jednostronne po 72 000, wszystkie z zerową różnicą PCM. Obejrzano planszę przebiegów i archiwum High clear/overcast. Raport i dowody skopiowane z kontrolą SHA-256. Świeże Unity UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 — `git show 946eead9f`, potem świeży ślad i odsłuch Win64 według `artifacts/codex-b749-s25/WYNIKI.md`.
