@@ -4835,3 +4835,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r172-s25 · bramki i obrazy
 - Cztery bramki GIS i testy wyposażenia: 115 zaliczonych. Test raportu miksu: 1 zaliczony. Obejrzano obie plansze prób oraz cztery archiwalne kadry DrivingLab PC High clear/overcast.
 - Następny krok — `Get-Content artifacts/codex-backlog-r172-s25/WYNIKI.md` i porównać kopię centralną po przekazaniu.
+
+### codex-backlog-r172-s25 · przekazanie
+- WYNIKI.md zawiera B-750/B-751, odtwarzalne próby, dowody przed/po i plan odbioru. Skopiowano raport i dowody do centralnych artefaktów oraz porównano ich SHA-256. Kafle do odświeżenia: 0. Świeże kadry i odsłuch Win64: UNVERIFIED.
+- Następny krok lidera po publikacji #12 — `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r172-s25/WYNIKI.md'`, następnie zlecić osobno B-750 i B-751 według tabeli TOP-20.
