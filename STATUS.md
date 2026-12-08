@@ -5037,3 +5037,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda potwierdziła trzy luki. Zachowano pliki kontrolne, kopie zmienionych wejść, kody procesów, wyjścia i SHA-256. PNG diagnostyczne są w katalogu dowodów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Cztery bramki budżetowe GIS 77/77. Obejrzano plansze przed i po zmianie wejścia oraz archiwum DrivingLab High clear i overcast.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tests/gate3/test_g3_poses.py','tools/perf/tests/test_p99_spikes.py','tools/audio/tests/test_clip_audit.py')`.
