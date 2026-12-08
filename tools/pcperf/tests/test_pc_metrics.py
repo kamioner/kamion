@@ -948,6 +948,43 @@ def test_legacy_reference_machines_in_budget_still_work(tmp_path):
     assert rep["measurement_kind"] == "reference" and rep["gate_eligible"] is True
 
 
+@pytest.mark.parametrize("registry", ["machines", "legacy"])
+@pytest.mark.parametrize("display,allow,reason,kind,verdict,code", [
+    ({}, False, None, "reference", "PASS", 0),
+    ({}, True, None, "reference", "PASS", 0),
+    ({"width": 1280, "height": 720}, False, None, "reference", "INVALID", 2),
+    ({"width": 1280, "height": 720}, True, "1280x720 != klasa 1920x1080", "informational", "PASS", 0),
+    ({"tier": "Low"}, True, "tier Low != klasa High", "informational", "PASS", 0),
+    ({"target_fps": 30}, True, "limit FPS 30 != klasa 60", "informational", "PASS", 0),
+])
+def test_reference_class_context_controls_gate(tmp_path, registry, display, allow, reason, kind, verdict, code):
+    d = make_run(tmp_path, steady(1000, 15.0), gpu="Ref GPU", cpu="Ref CPU", **display)
+    if registry == "machines":
+        machines = pm.load_machines(MACHINES)
+        machines["reference"] = [{"id": "test-ref", "classes": ["zalecany"],
+                                  "match": {"gpuContains": ["Ref GPU"], "cpuContains": ["Ref CPU"]}}]
+        registry_path = tmp_path / "machines.json"
+        registry_path.write_text(json.dumps(machines), encoding="utf-8")
+        registry_args = ["--machines", str(registry_path)]
+    else:
+        budget = pm.load_budget(BUDGET)
+        budget["referenceMachines"] = [{"gpu": "Ref GPU", "cpu": "Ref CPU", "class": "zalecany"}]
+        registry_path = tmp_path / "budget.json"
+        registry_path.write_text(json.dumps(budget), encoding="utf-8")
+        registry_args = ["--budget", str(registry_path)]
+    override = ["--allow-context-mismatch"] if allow else []
+
+    assert pm.main([str(d), "--class", "zalecany", *registry_args, *override]) == code
+    report = json.loads((d / "pc-report.json").read_text(encoding="utf-8"))
+    assert report["verdict"] == verdict
+    assert report["measurement_kind"] == report["measurement"]["kind"] == kind
+    assert report["gate_eligible"] is (verdict == "PASS" and kind == "reference")
+    assert report["metrics"]["frame_ms"]["p95"] == 15
+    assert report["checks"] and {check["status"] for check in report["checks"]} == {"PASS"}
+    if reason:
+        assert any(reason in item for item in report["measurement"]["reasons"])
+
+
 def test_old_run_json_without_display_fields(tmp_path):
     """Stary / niepełny run.json: brak vSyncCount, fullScreenMode i gpuVendor -> nie wywraca się, emulacja niepotwierdzona."""
     d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU, **REC_EMU)
