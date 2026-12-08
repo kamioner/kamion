@@ -4567,3 +4567,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Obejrzano PNG przed/po dla syntetycznych par clear i overcast oraz archiwalne kadry High. Kontrola zachowuje 2/2 i mediany 2,50 / 1,75. Kopie zmieniają kod 0 na 1 i odpadają z raportu, a trzecia kamera zachowuje 2,50.
 - Raport WYNIKI.md, logi i PNG są w artifacts/codex-b720-s25 w worktree oraz katalogu centralnym. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 08371b2ca..codex-b720-s25`, następnie odbiór High clear / overcast na istniejącym imporcie C według WYNIKI.md.
+
+### codex-b722-s25 · rozpoznanie
+- B-722 otwarty na bazie 6a4480c2d. HANDOVER i raporty wskazują rundę 158. B-698 rozpoznaje duplikaty, a rozbieżne wymiary uważa za dowód odrębności.
+- Następny krok: wdrożyć kontrolę wymiarów w `scripts/light-metrics.py` i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b698.py`.
