@@ -4605,3 +4605,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b726-s25 · korekta regresji
 - Pierwszy przebieg ujawnił 10 asercji ze sztywną liczbą sekcji raportu. Test audytu wymaga teraz także sekcji nieprzezroczystości. Filtrowanie par zachowuje pierwotną mapę plików.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b726-s25 · odbiór offline i przekazanie
+- 42 wywołania CLI na High clear i overcast. 12 wejść zmieniło PASS/0 na FAIL/1, dziewięć zachowało PASS/0. Obejrzano PNG przed i po. Gate 3 i GIS 275 zaliczonych, audio 418, perf 259. Kafle do odświeżenia: brak.
+- WYNIKI.md i dowody skopiowano do centralnych artifacts/codex-b726-s25. Sprawdzono SHA-256 17 plików oraz obecność 42 raportów JSON.
+- Następny krok lidera po publikacji #12: `git diff a5e1a58c8..codex-b726-s25 -- scripts/gate3_evidence.py tests/gate3/test_editor_renders.py docs/adr/0103-gate3-side-by-side.md`, potem odbiór Unity High clear i overcast według WYNIKI.md.
