@@ -57,6 +57,14 @@ def test_invalid_county_status_stops_cli_before_index_write(tmp_path, status, pr
     ({"ORTO": "orto"}, "missing required keys: datasets.NMT"),
     ({"NMT": "nmt", "ORTO": ""}, "datasets.ORTO must name a source manifest"),
     ({"NMT": "nmt", "ORTO": "absent"}, "datasets.ORTO references missing source manifest absent.json"),
+    (
+        {"NMT": "neighbor", "ORTO": "orto"},
+        "datasets.NMT references neighbor.json with region 'neighbor'; expected 'offline'",
+    ),
+    (
+        {"NMT": "orto", "ORTO": "nmt"},
+        "datasets.NMT references orto.json with product 'ORTO'; expected 'NMT'",
+    ),
 ])
 @pytest.mark.parametrize("previous_index", [None, b"previous index\r\n"])
 def test_invalid_availability_stops_cli_before_index_write(tmp_path, datasets, diagnostic, previous_index):
@@ -72,11 +80,18 @@ def test_invalid_availability_stops_cli_before_index_write(tmp_path, datasets, d
 
     manifest = tmp_path / "Data/SourceManifests/offline.gugik-availability.json"
     manifest.parent.mkdir()
-    payload = {"products": {"NMT": [{}], "ORTO": [{}], "NMPT": []}}
+    payload = {"region": "neighbor", "products": {"NMT": [{}], "ORTO": [{}], "NMPT": []}}
     if datasets is not None:
         payload["datasets"] = datasets
     manifest.write_text(json.dumps(payload), encoding="utf-8")
-    (manifest.parent / "nmt.json").write_text("{}", encoding="utf-8")
+    for source, product, region in (
+        ("nmt", "NMT", "offline"),
+        ("orto", "ORTO", "offline"),
+        ("neighbor", "NMT", "neighbor"),
+    ):
+        (manifest.parent / f"{source}.json").write_text(
+            json.dumps({"product": product, "region": region}), encoding="utf-8"
+        )
 
     index = tmp_path / "docs/LICENSES-ETAPY.md"
     index.parent.mkdir()

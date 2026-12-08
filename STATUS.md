@@ -5195,3 +5195,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. HANDOVER, raporty i kod potwierdzają otwarte B-793. W sondzie wyjściowej oba błędne przypięcia dają kod 0. Podstawienie sąsiedniego NMT zmniejsza indeks z 275 do 274 wpisów.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b793-s25/proba.py artifacts/codex-b793-s25/dowody/po po`.
+
+- Krok 2. Walidator porównuje produkt i region źródła z kluczem datasets i kaflem kolejki. Dodano regresje dla obu błędnych przypięć, przy braku indeksu i z wcześniejszym plikiem.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/licenses/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

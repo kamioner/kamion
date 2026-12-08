@@ -55,7 +55,7 @@ def county_source_ids(path):
             yield f'gugik-{row["paczka"]}-{row["teryt"]}'
 
 
-def availability_source_ids(path):
+def availability_source_ids(path, tile):
     availability = read_json(path)
     products = availability.get("products", {})
     datasets = availability.get("datasets", {})
@@ -70,8 +70,17 @@ def availability_source_ids(path):
     for product, source in datasets.items():
         if not isinstance(source, str) or not source.strip():
             raise ValueError(f"{path}: datasets.{product} must name a source manifest")
-        if not (MANIFESTS / f"{source}.json").is_file():
-            raise ValueError(f"{path}: datasets.{product} references missing source manifest {source}.json")
+        source_path = MANIFESTS / f"{source}.json"
+        if not source_path.is_file():
+            raise ValueError(f"{path}: datasets.{product} references missing source manifest {source_path.name}")
+        manifest = read_json(source_path)
+        for field, expected in (("product", product), ("region", tile)):
+            actual = manifest.get(field)
+            if actual != expected:
+                raise ValueError(
+                    f"{path}: datasets.{product} references {source_path.name} "
+                    f"with {field} {actual!r}; expected {expected!r}"
+                )
     return datasets.values()
 
 
@@ -84,9 +93,10 @@ def stage_sources():
         ids = {row["manifest"] for row in read_csv(plan / "cache.csv")}
         ids.update(county_source_ids(plan / "paczki-powiatowe.csv"))
         for row in read_csv(plan / "queue.csv"):
-            availability = MANIFESTS / f'{row["tile"]}.gugik-availability.json'
+            tile = row["tile"]
+            availability = MANIFESTS / f"{tile}.gugik-availability.json"
             if availability.is_file():
-                ids.update(availability_source_ids(availability))
+                ids.update(availability_source_ids(availability, tile))
         for source in ids:
             stages_by_id[source].add(stage)
     return dict(sorted(stages_by_id.items()))
