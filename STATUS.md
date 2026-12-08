@@ -4948,3 +4948,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Wdrożono detekcję z osobnym progiem względnym kanału i wspólnym scalaniem trafień. Dodano 9 przypadków regresyjnych oraz opis w ADR 0286.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie porównanie CLI przed i po dla WAV rundy 177.
+
+- Krok 3. Porównano 16 raportów pomiarowych i 2 odrzucenia CLI. Impulsy przeciwne i prawie przeciwne: [] → [1.0] s. GIS 77/77. Obejrzano przebiegi przed/po, spektrogram i archiwalne kadry High clear oraz overcast.
+- Następny krok: odebrać kod zakończenia `test-audio.ps1`, zapisać WYNIKI.md i opublikować dowody w centralnych artefaktach.
