@@ -5131,3 +5131,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 615/615, jedno ostrzeżenie istniejącego testu Welch. WYNIKI.md i dowody skopiowane do centralnych artefaktów. SHA-256 zgodny dla 330 plików oraz manifestu.
 - Następny krok lidera po publikacji #12: git log --oneline af5ae4ff7..codex-b786-s25, następnie świeży audyt Gate 3 i oględziny High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r189-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 188 oraz kontrakty perfgate i ADR 0355. Wytypowano sprzeczne pola w pojedynczej próbce DIAG i walidację dostępnych zdarzeń końcowego cyklu wycieraczek. Przejrzano powiązane zgłoszenia i aktualny kod.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-backlog-r189-s25/proba.py`, następnie deduplikacja odtworzonych przypadków i testy budżetowe.
