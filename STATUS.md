@@ -4843,3 +4843,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b751-s25 · rozpoznanie
 - Runda 172 i ADR 0148 opisują domyślne okna. Przegląd HANDOVER, raportów i kodu potwierdził otwarte B-751. Wycięcie NumPy nadal skraca okno bez aktualizacji podpisu.
 - Następny krok — `pwsh -NoProfile -File artifacts/codex-b751-s25/proba.ps1 -Etap przed` na WAV 23 i 26 s z rundy 172.
+
+### codex-b751-s25 · próba przed poprawką
+- Przy 48 kHz WAV 26 s i 23 s zwróciły kod 0 i po dwa produkty. Krótszy WAV ma 312 000 próbek od 16,5 s, a raport nadal podpisuje je zakresem 16,5–26,0 s.
+- Następny krok po wdrożeniu walidacji — `pwsh -NoProfile -File artifacts/codex-b751-s25/proba.ps1 -Etap po`.
