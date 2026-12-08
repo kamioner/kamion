@@ -4802,3 +4802,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r171-s25 · zakres
 - Przeczytano reguły i raport rundy 170. Zakres obejmuje odtwarzalne próby offline oraz propozycje B-748+.
 - Następny krok — `rg --files tools/blender/truck tools/audio tools/pcperf scripts` oraz sprawdzenie historii kandydatów w BACKLOG, HANDOVER i raportach.
+
+### codex-backlog-r171-s25 · deduplikacja
+- Wykluczono pusty katalog GPS (B-305). Pozostały próby pokrycia ról lusterek i zakresu CLI miksu. Przejrzano ADR 0042, 0175 i 0148 pod kątem ich kontraktów.
+- Następny krok — `pwsh -NoProfile -File artifacts/codex-backlog-r171-s25/proba.ps1`.
