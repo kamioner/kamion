@@ -189,7 +189,10 @@ def triangle_positions(js, bin0, primitives):
             indices = triangle_indices(js, bin0, prim["indices"], len(pos)) if "indices" in prim else np.arange(len(pos))
             if not len(indices) or len(indices) % 3:
                 raise ValueError(f"TRIANGLES requires a nonzero multiple of 3 vertex indices; got {len(indices)}")
-            tris.append(pos[indices.reshape(-1, 3)])
+            triangles = pos[indices.reshape(-1, 3)]
+            if not np.isfinite(triangles).all():
+                raise ValueError("POSITION contains non-finite coordinates in referenced vertices")
+            tris.append(triangles)
         except ValueError as exc:
             raise ValueError(f"primitive {index}: {exc}") from exc
     return np.concatenate(tris)
