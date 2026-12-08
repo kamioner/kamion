@@ -5252,3 +5252,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 664/664, jedno ostrzeżenie Welch. Zweryfikowano SHA kopii 112 plików dowodowych w katalogu centralnym. Świeże kadry High i przejazd Win64 mają status UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12. `git show 6ab94eae3`, następnie użyć istniejącego lub planowo nagranego przejazdu Win64 High zgodnie z WYNIKI.md.
+
+## codex-backlog-r196-s25
+
+- Krok 1. Przeczytano reguły, rundę 195, aktualny wpis HANDOVER i ADR 0240/0266. Wstępny przegląd poprzednich rund wskazuje nową hipotezę dotyczącą skali węzła w audycie cienkich cieni.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r196-s25/proba.py artifacts/codex-backlog-r196-s25/dowody`.
