@@ -5218,3 +5218,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Obejrzano PNG przed/po i archiwalną planszę High. WYNIKI.md i dowody są w obu katalogach artefaktów. Unity i regeneracja kafli: 0.
 - Następny krok lidera po publikacji #12. `git show 0cd3266f7`, potem próba Win64 według WYNIKI.md i ADR 0266.
+
+## codex-backlog-r194-s25 · nowe luki offline
+
+- Krok 1. Przeczytano reguły repozytorium i raport rundy 193. Przygotowano inwentarz raportów do deduplikacji.
+- Następny krok: `git ls-files scripts tools` i porównanie kandydatów z raportami oraz HANDOVER.
