@@ -4659,3 +4659,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b732-s25/porownaj.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r163-s25/dowody'`
 - Krok 4. Powtórzono 6 prób z rundy 163. Kopie dają 2/3 albo 1/3 i INCOMPLETE. Wszystkie uruchomienia zwróciły 0. Obejrzano planszę przed/po i archiwalne High clear/overcast. Raport i dowody skopiowano do centralnego katalogu artefaktów.
 - Następny krok dla lidera po publikacji #12: `git show 5013de698 -- scripts/gate12_telemetry.py`, następnie odbiór z trzema przejazdami DrivingLab według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-backlog-r165-s25
+- Krok 1. Przeczytano reguły i raport rundy 164. Zindeksowano 1166 raportów, w tym 155 wymaganych rund 10–164. Zakres obejmuje propozycje do backlogu, bez zmian produktu.
+- Następny krok: `rg -n 'add_argument|def main|DictReader|json.load' tools/pcperf tools/perf tools/audio scripts` i porównanie kandydatów z wcześniejszymi pozycjami.
