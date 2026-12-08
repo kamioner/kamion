@@ -16,7 +16,7 @@ Usage:
       [--offset-s 0.5] [--t-min 10] [--t-max N] [--json out.json]
 Exit: 0 = attribution completed; 2 = input missing, frame-time or other-CPU threshold, offset or frame clock invalid,
 time window invalid or empty, invalid frame or sysload timestamp, invalid frame duration in the window,
-duplicate input columns used by attribution, or conflicting sysload samples.
+duplicate input columns used by attribution, mismatched CSV record width, or conflicting sysload samples.
 All thresholds are WORKING_VALUE (s24, one machine: i5-10400F / GTX 1070).
 """
 from __future__ import annotations
@@ -29,6 +29,7 @@ import math
 import re
 import sys
 from collections import Counter
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -86,6 +87,16 @@ class DuplicateCsvColumnsError(ValueError):
         super().__init__(f"{path}: duplicate CSV column(s): {', '.join(fields)}")
 
 
+class CsvRecordWidthError(ValueError):
+    def __init__(self, path: Path, line: int, expected_fields: int, actual_fields: int):
+        self.path = path
+        self.line = line
+        self.expected_fields = expected_fields
+        self.actual_fields = actual_fields
+        super().__init__(f"{path}: CSV line {line}: expected {expected_fields} fields from the header, "
+                         f"got {actual_fields}")
+
+
 class FrameDurationError(ValueError):
     def __init__(self, path: Path, line: int, value: str | None):
         self.path = path
@@ -112,11 +123,23 @@ class SysloadConflictError(ValueError):
                          f"(CSV lines {first_line} and {conflicting_line})")
 
 
-def validate_csv_columns(reader: csv.DictReader, path: Path, fields: tuple[str, ...]) -> None:
-    counts = Counter(reader.fieldnames or ())
+def validate_csv_columns(header: list[str], path: Path, fields: tuple[str, ...]) -> None:
+    counts = Counter(header)
     duplicates = [field for field in fields if counts[field] > 1]
     if duplicates:
         raise DuplicateCsvColumnsError(path, duplicates)
+
+
+def read_csv_records(reader, path: Path, header: list[str]) -> Iterator[tuple[int, dict[str, str]]]:
+    expected_fields = len(header)
+    line = reader.line_num + 1
+    for fields in reader:
+        # Preserve empty-line separators, while keeping explicit empty fields in each record.
+        if fields:
+            if len(fields) != expected_fields:
+                raise CsvRecordWidthError(path, line, expected_fields, len(fields))
+            yield line, dict(zip(header, fields))
+        line = reader.line_num + 1
 
 
 def window_start_s(run: Path) -> float:
@@ -142,26 +165,27 @@ def read_frames(run: Path, t_min: float = 0.0, t_max: float = math.inf) -> list[
         if p.exists():
             out = []
             with p.open(newline="", encoding="utf-8-sig") as f:
-                reader = csv.DictReader(f)
-                validate_csv_columns(reader, p, FRAME_FIELDS)
+                reader = csv.reader(f)
+                header = next(reader, [])
+                validate_csv_columns(header, p, FRAME_FIELDS)
                 # Boot diagnostics already use the player clock.
                 shift = window_start_s(run) if name == "frames.csv" else 0.0
-                for index, row in enumerate(reader):
+                for index, (line, row) in enumerate(read_csv_records(reader, p, header)):
                     timestamp = row.get("t_s")
                     t = _f(timestamp)
                     # Older recorders could sample the first frame just before BeginWindow.
                     first_relative_frame = name == "frames.csv" and index == 0
                     if t is None or (t < 0 and not first_relative_frame):
-                        raise FrameTimestampError(p, reader.line_num, timestamp)
+                        raise FrameTimestampError(p, line, timestamp)
                     t += shift
                     if not math.isfinite(t) or t < 0:
-                        raise FrameTimestampError(p, reader.line_num, timestamp)
+                        raise FrameTimestampError(p, line, timestamp)
                     if not t_min <= t <= t_max:
                         continue
                     value = row.get("frame_ms")
                     ms = _f(value)
                     if ms is None or ms <= 0:
-                        raise FrameDurationError(p, reader.line_num, value)
+                        raise FrameDurationError(p, line, value)
                     out.append((t, ms))
             return out
     return []
@@ -179,13 +203,14 @@ def read_sysload(path: Path, offset_s: float) -> list[Sample]:
     seen: dict[float, tuple[int, Sample]] = {}
     foreground_values = {"0": False, "1": True}
     with path.open(newline="", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        validate_csv_columns(reader, path, SYSLOAD_FIELDS)
-        for row in reader:
+        reader = csv.reader(f)
+        header = next(reader, [])
+        validate_csv_columns(header, path, SYSLOAD_FIELDS)
+        for line, row in read_csv_records(reader, path, header):
             timestamp = row.get("t_game_s")
             t = _f(timestamp)
             if t is None or not math.isfinite(player_time := t - offset_s):
-                raise SysloadTimestampError(path, reader.line_num, timestamp)
+                raise SysloadTimestampError(path, line, timestamp)
             cpu_other = _f(row.get("cpu_other_pct"))
             if cpu_other is not None and cpu_other < 0:
                 cpu_other = None
@@ -203,9 +228,9 @@ def read_sysload(path: Path, offset_s: float) -> list[Sample]:
             if previous is not None:
                 first_line, first_sample = previous
                 if sample != first_sample:
-                    raise SysloadConflictError(path, t, first_line, reader.line_num)
+                    raise SysloadConflictError(path, t, first_line, line)
                 continue
-            seen[t] = (reader.line_num, sample)
+            seen[t] = (line, sample)
     return sorted((sample for _, sample in seen.values()), key=lambda s: s.t)
 
 
@@ -324,6 +349,9 @@ def main(argv=None) -> int:
         samples = read_sysload(sl, a.offset_s)
     except DuplicateCsvColumnsError as exc:
         return report_error(a.json, "duplicate_csv_columns", str(exc), path=str(exc.path), fields=exc.fields)
+    except CsvRecordWidthError as exc:
+        return report_error(a.json, "invalid_csv_width", str(exc), path=str(exc.path), line=exc.line,
+                            expected_fields=exc.expected_fields, actual_fields=exc.actual_fields)
     except FrameClockError as exc:
         return report_error(a.json, "invalid_frame_clock", str(exc))
     except FrameTimestampError as exc:

@@ -79,6 +79,66 @@ def test_duplicate_csv_columns_without_json_name_every_field(tmp_path, capsys):
     assert captured.err == f"duplicate_csv_columns: {path}: duplicate CSV column(s): t_game_s, game_fg\n"
 
 
+@pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
+@pytest.mark.parametrize("source", ["frames", "sysload"])
+@pytest.mark.parametrize("mutation, difference", [("before_metric", 1), ("extra_tail", 1), ("short", -1)])
+def test_csv_record_width_replaces_gate_report(tmp_path, capsys, name, shift, source, mutation, difference):
+    frame_path = tmp_path / name
+    sysload_path = tmp_path / "sysload.csv"
+    if shift:
+        (tmp_path / "run.json").write_text(json.dumps({
+            "recording": {"windowStartRealtime_s": shift},
+        }), encoding="utf-8")
+    frame_rows = [["t_s", "frame_ms", "note", "unused"]]
+    frame_rows += [[10.1 + i * 0.05 - shift, 50 if i < 13 else 16, "left, right\nnext line", ""]
+                   for i in range(14)]
+    sysload_rows = [
+        ["t_game_s", "cpu_other_pct", "top_other", "unused"],
+        [11.5, 0, "worker, helper\nnext line", ""],
+        [12.5, 0, "worker", ""],
+    ]
+    for path, rows in [(frame_path, frame_rows), (sysload_path, sysload_rows)]:
+        with path.open("w", encoding="utf-8-sig", newline="") as stream:
+            csv.writer(stream).writerows(rows)
+
+    output = tmp_path / "pacing.json"
+    args = [str(tmp_path), "--json", str(output)]
+    assert pa.main(args) == 0
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert (report["frames"], report["slow_clean"]) == (14, 13)
+    assert not capsys.readouterr().err
+
+    # The second data record starts on physical line 4, after a quoted multiline field.
+    path, rows = (frame_path, frame_rows) if source == "frames" else (sysload_path, sysload_rows)
+    record = rows[2]
+    if mutation == "before_metric":
+        record.insert(1, 16 if source == "frames" else 35)
+    elif mutation == "extra_tail":
+        record.append("extra")
+    else:
+        record.pop()
+    with path.open("w", encoding="utf-8-sig", newline="") as stream:
+        csv.writer(stream).writerows(rows)
+
+    assert pa.main(args) == 2
+    captured = capsys.readouterr()
+    error = f"{path}: CSV line 4: expected 4 fields from the header, got {4 + difference}"
+    assert not captured.out
+    assert captured.err == f"invalid_csv_width: {error}\n"
+    assert json.loads(output.read_text(encoding="utf-8")) == {
+        "status": "invalid_csv_width", "error": error, "path": str(path),
+        "line": 4, "expected_fields": 4, "actual_fields": 4 + difference,
+    }
+
+
+def test_short_frame_outside_window_is_rejected(tmp_path):
+    _write(tmp_path, [(10.1, 50)], [(11.5, 2, 1)])
+    with (tmp_path / "frametimes.csv").open("a", encoding="utf-8") as stream:
+        stream.write("1,9,16\n")
+    with pytest.raises(pa.CsvRecordWidthError, match="CSV line 3: expected 8 fields from the header, got 3"):
+        pa.read_frames(tmp_path, t_min=10)
+
+
 def test_clean_vs_contended(tmp_path):
     frames = [(10.0 + i * 0.5, 16.7) for i in range(40)] + [(12.2, 55.0), (20.2, 48.0), (25.2, 45.0)]
     frames.sort()
@@ -193,7 +253,7 @@ def test_cli_rejects_conflicting_sysload_samples(tmp_path, capsys, name, shift, 
 
 
 @pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
-@pytest.mark.parametrize("bad_value", ["", "NaN", "n/a", "inf", "-inf", None])
+@pytest.mark.parametrize("bad_value", ["", "NaN", "n/a", "inf", "-inf"])
 @pytest.mark.parametrize("has_next_sample", [False, True])
 def test_invalid_sysload_timestamp_replaces_gate_report(tmp_path, capsys, name, shift, bad_value, has_next_sample):
     (tmp_path / name).write_text(
@@ -217,7 +277,7 @@ def test_invalid_sysload_timestamp_replaces_gate_report(tmp_path, capsys, name, 
     )
     assert not capsys.readouterr().err
 
-    bad_row = "0" if bad_value is None else f"0,{bad_value}"
+    bad_row = f"0,{bad_value}"
     sysload.write_text(header + bad_row + "\n" + next_sample, encoding="utf-8")
     assert pa.main(args) == 2
     captured = capsys.readouterr()
@@ -302,7 +362,7 @@ def test_cli_requires_frames_in_selected_window(tmp_path, capsys, name, shift):
     assert "status" not in report
 
 
-@pytest.mark.parametrize("rows", ["", "9,NaN\n9,Inf\n9,0\n9,-1\n9\n"])
+@pytest.mark.parametrize("rows", ["", "9,NaN\n9,Inf\n9,0\n9,-1\n9,\n"])
 def test_no_usable_frames_is_an_empty_window(tmp_path, rows):
     (tmp_path / "frametimes.csv").write_text("t_s,frame_ms\n" + rows, encoding="utf-8")
     (tmp_path / "sysload.csv").write_text("t_game_s,cpu_other_pct\n11,1\n", encoding="utf-8")
@@ -312,7 +372,7 @@ def test_no_usable_frames_is_an_empty_window(tmp_path, rows):
 
 
 @pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
-@pytest.mark.parametrize("bad_value", ["", "broken", "NaN", "inf", "-inf", "-0.0002", None])
+@pytest.mark.parametrize("bad_value", ["", "broken", "NaN", "inf", "-inf", "-0.0002"])
 def test_invalid_frame_timestamp_replaces_gate_report(tmp_path, capsys, name, shift, bad_value):
     path = tmp_path / name
     header = "frame,t_s,frame_ms\n"
@@ -331,7 +391,7 @@ def test_invalid_frame_timestamp_replaces_gate_report(tmp_path, capsys, name, sh
     assert (report["frames"], report["slow_clean"]) == (14, 13)
     assert not capsys.readouterr().err
 
-    rows[7] = "7\n" if bad_value is None else f"7,{bad_value},50\n"
+    rows[7] = f"7,{bad_value},50\n"
     path.write_text(header + "".join(rows), encoding="utf-8")
     assert pa.main(args) == 2
     diagnostic = capsys.readouterr()
@@ -353,7 +413,7 @@ def test_frame_timestamp_that_overflows_player_clock_is_rejected(tmp_path):
 
 
 @pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
-@pytest.mark.parametrize("bad_value", ["", "broken", "NaN", "inf", "-inf", "0", "-1", None])
+@pytest.mark.parametrize("bad_value", ["", "broken", "NaN", "inf", "-inf", "0", "-1"])
 def test_invalid_frame_duration_replaces_gate_report(tmp_path, capsys, name, shift, bad_value):
     path = tmp_path / name
     header = "frame,t_s,frame_ms\n"
@@ -373,7 +433,7 @@ def test_invalid_frame_duration_replaces_gate_report(tmp_path, capsys, name, shi
     assert not capsys.readouterr().err
 
     frame_prefix = f"7,{10.35 - shift:.2f}"
-    rows[6] = frame_prefix + (f",{bad_value}" if bad_value is not None else "") + "\n"
+    rows[6] = f"{frame_prefix},{bad_value}\n"
     path.write_text(header + "".join(rows) + outside_window, encoding="utf-8")
     assert pa.main(args) == 2
     diagnostic = capsys.readouterr()
