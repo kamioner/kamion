@@ -5440,3 +5440,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 206, HANDOVER, ADR 0022 i historia kodu potwierdzają otwarte B-820. `runoff_ab.py` kontroluje alfę po redukcji do 8 bitów przez Pillow. Wspólny walidator `png_opacity.py` jest już używany w audycie przewodów.
 - Następny krok po dodaniu macierzy regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py -k native`.
+
+- Krok 2. Baza odtworzyła dwie porażki dla alfy 65534 (`on` i `off`), obie z kodem 0 zamiast 1. Osiem pozostałych kontroli przeszło, w tym 65279, 0 i klucze RGB16. Log i kopia skryptu bazowego są w artefaktach zadania.
+- Następny krok po podłączeniu wspólnego walidatora. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
