@@ -29,13 +29,31 @@ if not __package__:
 from pc_metrics import file_sha256, report_input_hashes
 
 
+class ContentionObject(dict):
+    """Keep repeated decoded names at each object level for schema validation."""
+
+    def __init__(self, pairs):
+        super().__init__(pairs)
+        self.duplicate_names = {name for name, count in Counter(name for name, _ in pairs).items() if count > 1}
+
+
 def load_contention_windows(path):
-    data = json.loads(path.read_text(encoding="utf-8-sig"))
-    if not isinstance(data, dict) or not isinstance(data.get("windows"), list):
+    data = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=ContentionObject)
+    if not isinstance(data, ContentionObject):
+        raise ValueError("expected an object with a windows list")
+    if "windows" in data.duplicate_names:
+        raise ValueError("duplicate field 'windows'")
+    if not isinstance(data.get("windows"), list):
         raise ValueError("expected an object with a windows list")
 
     windows = []
     for index, window in enumerate(data["windows"], start=1):
+        if not isinstance(window, ContentionObject):
+            raise ValueError(f"window {index}: expected start, end and source")
+        duplicates = window.duplicate_names.intersection(("start", "end", "source"))
+        if duplicates:
+            fields = ", ".join(repr(name) for name in sorted(duplicates))
+            raise ValueError(f"window {index}: duplicate field(s) {fields}")
         try:
             start = datetime.fromisoformat(window["start"])
             end = datetime.fromisoformat(window["end"])

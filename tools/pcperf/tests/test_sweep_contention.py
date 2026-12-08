@@ -123,3 +123,38 @@ def test_invalid_or_explicitly_missing_description_fails_before_output(series, a
     assert ("missing.json" if arguments else "window 1") in result.stderr
     assert not (series / "summary.csv").exists()
     assert not (series / "fit.json").exists()
+
+
+@pytest.mark.parametrize("explicit", [False, True], ids=["default", "explicit"])
+@pytest.mark.parametrize("field", ["windows", "start", "end", "source"])
+@pytest.mark.parametrize("variant", ["forward", "reverse", "same", "escaped"])
+def test_duplicate_contention_field_fails_before_output(tmp_path, explicit, field, variant):
+    window = {"start": "2026-11-17T02:41:00Z", "end": "2026-11-17T03:41:00Z", "source": "import"}
+    alternatives = {"windows": [], "start": "2026-11-17T02:42:00Z",
+                    "end": "2026-11-17T03:42:00Z", "source": "build"}
+    value = [window] if field == "windows" else window[field]
+    name = json.dumps(field)
+    duplicate_name = f'"\\u{ord(field[0]):04x}{field[1:]}"' if variant == "escaped" else name
+    duplicate_value = value if variant == "same" else alternatives[field]
+    members = [f"{name}: {json.dumps(value)}", f"{duplicate_name}: {json.dumps(duplicate_value)}"]
+    if variant == "reverse":
+        members.reverse()
+    if field == "windows":
+        description = "{" + ", ".join(members) + "}"
+    else:
+        members.extend(f"{json.dumps(key)}: {json.dumps(val)}" for key, val in window.items() if key != field)
+        description = '{"windows": [' + json.dumps(window) + ", {" + ", ".join(members) + "}]}"
+
+    path = tmp_path / ("explicit.json" if explicit else "contention.json")
+    path.write_text(description, encoding="utf-8")
+    arguments = ("--contention-file", str(path)) if explicit else ()
+    result = analyze(tmp_path, *arguments)
+
+    assert result.returncode == 2, result.stderr
+    assert str(path) in result.stderr
+    assert "duplicate field" in result.stderr
+    assert repr(field) in result.stderr
+    assert ("window 2" in result.stderr) == (field != "windows")
+    assert not result.stdout
+    assert not (tmp_path / "summary.csv").exists()
+    assert not (tmp_path / "fit.json").exists()

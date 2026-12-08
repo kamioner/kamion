@@ -5031,3 +5031,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i historię. B-772 jest otwarte. W `da6c0867e` zwykły odczyt JSON zachowuje ostatnią wartość powtórzonego pola. Runda 182 dokumentuje zmianę `contended` z 1 na 0 i liczbę prób High z 3 na 4.
 - Następny krok: `git diff -- tools/pcperf/sweep/analyze.py tools/pcperf/tests/test_sweep_contention.py tools/pcperf/README.md` po dodaniu walidacji opisu i prób CLI.
+
+- Krok 2. Dodano wykrywanie powtórzeń czterech pól kontraktu D83 i próby CLI dla obu ścieżek konfiguracji. Okna w diagnostyce są numerowane od 1.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
