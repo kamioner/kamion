@@ -4934,3 +4934,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano wspólną walidację WAV dla mono, kanałów i spektrogramu oraz regresje zbiorczego audytu i cięcia na granicy pakietu.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_voice_qa.py')`.
+
+- Krok 3. Audyt WAV 0 → 1, rekordy i PNG 3 → 2. Kontrola MP3 zwróciła 0, ucięcie po pełnym pakiecie 1. GIS 77/77, audio 483/483. Dodano do syntetycznej próbki testowej stały szum kwantyzacji, żeby wyeliminować ostrzeżenie log10(0) na spektrogramie.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie obejrzeć planszę i przekazać WYNIKI.md.

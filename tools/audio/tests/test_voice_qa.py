@@ -241,7 +241,9 @@ def test_truncated_wav_is_skipped_but_identical_valid_pcm_is_measured(tmp_path, 
     full = source / "a-full.wav"
     truncated = source / "b-truncated.WAV"
     short = source / "c-short.wav"
-    tone = np.rint(10000 * np.sin(2 * np.pi * 220 * np.arange(2 * voice_qa.SR) / voice_qa.SR)).astype(np.int16)
+    time = np.arange(2 * voice_qa.SR) / voice_qa.SR
+    noise = np.random.default_rng(758).integers(-8, 9, size=time.size)
+    tone = np.rint(10000 * np.sin(2 * np.pi * 220 * time) + noise).astype(np.int16)
     wavfile.write(full, voice_qa.SR, tone)
     wavfile.write(short, voice_qa.SR, tone[:voice_qa.SR])
     truncated.write_bytes(full.read_bytes()[:short.stat().st_size])
