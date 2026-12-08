@@ -4863,3 +4863,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b753-s25 · rozpoznanie
 - ADR 0137/0138, HANDOVER, historia el_verify i raport rundy 173 potwierdzają otwarte B-753. B-719 obejmuje tylko widma siatki silnika.
 - Następny krok — uruchomić sondę bazową przez `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` z argumentami Pythona dla sondy B-753.
+
+### codex-b753-s25 · próba bazowa
+- Ton, cisza, stały sygnał i niepusty WAV z NaN dały 25/25, 4 pliki i kod 0. Ścisły parser odrzucił trzy raporty odpowiednio za -Infinity, -Infinity i NaN. Stałą amplitudę i NaN badano w katalogu z wcześniej poprawnym raportem.
+- Następny krok po wdrożeniu walidacji — `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b753-s25/proba.py','po')`.
