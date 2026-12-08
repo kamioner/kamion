@@ -5235,3 +5235,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Pełne audio 664/664 po korekcie, jedno ostrzeżenie Welch. Zweryfikowano SHA kopii 12 artefaktów w katalogu centralnym. Unity, import i odświeżanie kafli: 0.
 - Następny krok lidera po publikacji #12: `git log --oneline 079ebc34f..codex-b797-s25`, po integracji użyć `pwsh scripts/record-drive.ps1 -Exe '<Kamion.exe po integracji>'` i sprawdzić B15#3 oraz B15#4 w logu i odsłuchu.
+
+## codex-b799-s25
+
+- Krok 1. Raporty rundy 194, HANDOVER i kod potwierdzają otwarte B-799. Próba przed zmianą dała kod 0 w sześciu przypadkach powtórzeń; wszystkie wydały liczniki D69, zależne od ostatniego wpisu.
+- Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/pcperf/tests/test_pacing_attribution.py`
