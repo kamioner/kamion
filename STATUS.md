@@ -4962,3 +4962,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby potwierdziły rozjazd SHA WAV GPS po odmowie zapisu manifestu, utratę dwóch źródeł D67 po usunięciu mapy datasets i PASS pełnej bramki po usunięciu ready ponownego ładowania. Sprawdzono wcześniejsze raporty, BACKLOG, ODBIOR-12, HANDOVER i historię kodu.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tools/licenses/tests/test_stage_sources.py`.
+
+- Krok 3. Zaliczone cztery bramki GIS wraz ze streamingiem 253/253, licencje 15/15, audio 11/11. Rozdzielono pytest po kolizji modułów conftest przy wspólnym zbieraniu. Obejrzano trzy plansze i archiwalne kadry High clear oraz overcast.
+- WYNIKI.md zawiera B-764, B-765 i B-766, kryteria odbioru oraz propozycje do ODBIOR-12. Centralną kopię zweryfikowano przez SHA-256 i sprawdzenie odsyłaczy. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r179-s25/WYNIKI.md`, następnie zlecić trzy pozycje osobno.
