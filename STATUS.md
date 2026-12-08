@@ -4926,3 +4926,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline B-756 zaliczony. Pełny zestaw PC i cztery bramki GIS: 691, perf: 263, audio: 466. Zapisano WYNIKI.md, PNG i dowody CLI. Unity i świat: 0 uruchomień, brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12: `git log --oneline fd109b5f1..codex-b756-s25`, następnie przeliczyć komplet Win64 według WYNIKI.md.
+
+## codex-backlog-r177-s25
+
+- Krok 1. Przeczytano zasady, standard grafiki i raport rundy 176. Backlog zawiera już B-758 i B-759. Audyt obejmuje wyłącznie narzędzia offline poza zamrożoną ścieżką budowy #12.
+- Następny krok: `rg --files tools scripts -g '*.py' -g '!tools/worldgen/**'` i sprawdzenie kandydatów względem raportów oraz historii Git.
