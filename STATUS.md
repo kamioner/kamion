@@ -4890,3 +4890,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 4. Powtórzono CLI na bazie i aktualnym parserze. Kody siedmiu par po zmianie: 0/2/2/2/2/2/0. Alternatywna para zaliczona. Obejrzano oba PNG diagnostyczne.
 - Następny krok po zakończeniu pełnego pytest: uzupełnić WYNIKI.md i skopiować dowody poleceniem `Copy-Item -Recurse artifacts/codex-b754-s25/dowody C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b754-s25`.
+- Krok 5. Pełny pytest: 683 zaliczone, w tym 77 bramek GIS. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Kontrola B-223 w playerze Win64 pozostaje do odbioru.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b754-s25`. Kafle do odświeżenia: 0.
