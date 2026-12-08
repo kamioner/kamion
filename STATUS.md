@@ -4720,3 +4720,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Sześć prób CLI przed i po. Kontrola zachowuje 2139/2270 i 1/5. Oba cofnięcia dają kod 1, fizyczną linię 781 i oba znaczniki. Mieszana partia nadal raportuje poprawny ślad.
 - Obejrzano planszę CLI i archiwalne High clear/overcast. Zweryfikowano 15 centralnych artefaktów. Kafle do odświeżenia: 0. Świeże Unity i player #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12 — `git show 6732532a2`, następnie próba na kopii CSV playera według `artifacts/codex-b738-s25/WYNIKI.md`.
+
+### codex-b741-s25 · rozpoznanie
+- B-741 otwarte. Runda 167 dokumentuje wadliwy eksport, a bieżący eksporter przycina start bez sprawdzenia dolnej granicy po utracie znacznika. HANDOVER i pozostałe raporty nie zawierają odbioru B-741.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_region_catalog_0267.py -k edge_start_limit` po dodaniu regresji.
