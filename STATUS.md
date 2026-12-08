@@ -4965,3 +4965,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Odtworzono 4 próby na WAV rundy 178. Stereo 0 → 1, pomiary 6 → 5. Mono 25,8 dB / 15,6 dB i PNG identyczny bajtowo. Obejrzano raporty przed i po oraz archiwalne kadry High clear i overcast.
 - Następny krok: odebrać wyniki pytest audio i GIS, następnie zapisać `artifacts/codex-b763-s25/WYNIKI.md` i skopiować dowody do centralnych artefaktów.
+
+- Krok 4. Odbiór offline B-763 zaliczony. Audio 495/495, GIS 77/77. Raport WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Unity i generator świata 0 uruchomień, kafle 0.
+- Następny krok lidera po publikacji #12: `git log --oneline 981667cf9..codex-b763-s25`, następnie integracja i odsłuch Win64 według WYNIKI.md.
