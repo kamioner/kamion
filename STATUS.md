@@ -5345,3 +5345,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Próba CLI 48 wywołań spełniła kryteria z FFmpeg i bez niego. Poniżej bramki nowe JSON 8 → 0, zachowany SHA-256 0/8 → 8/8. GIS 77/77, perf 288/288. Obejrzano PNG pomiarów i archiwum High.
 - Następny krok. `Get-Content artifacts/codex-b805-s25/dowody/pytest-audio.log -Tail 10` po zakończeniu bieżącego procesu, uzupełnić raport i skopiować dowody.
+
+- Krok 5. Audio 644/644, jedno istniejące ostrzeżenie Welch. Raport i dowody skopiowano do centralnych artefaktów, zweryfikowano SHA-256 143 plików i cele odsyłaczy. Odbiór Win64 #12 pozostaje UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12. `git log --oneline 3adbbd416..codex-b805-s25` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b805-s25/WYNIKI.md'`.
