@@ -4926,3 +4926,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline B-756 zaliczony. Pełny zestaw PC i cztery bramki GIS: 691, perf: 263, audio: 466. Zapisano WYNIKI.md, PNG i dowody CLI. Unity i świat: 0 uruchomień, brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12: `git log --oneline fd109b5f1..codex-b756-s25`, następnie przeliczyć komplet Win64 według WYNIKI.md.
+
+## codex-b758-s25 · B-758
+
+- Krok 1. Sprawdzono HANDOVER, raporty i ADR 0328. Baza 059e3b90e przyjęła trzy WAV i poprawny MP3. Samo `-xerror` zwróciło 0 na WAV uciętym po pełnym pakiecie.
+- Następny krok po wdrożeniu kontroli długości danych: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_voice_qa.py')`.
