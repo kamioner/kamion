@@ -105,6 +105,12 @@ Od B-739 przed obliczeniem SHA generator wymaga dla każdego zachowanego klipu d
 ścieżką. Kontrola odbywa się pod blokadą publikacji. Ponowienie z partią wadliwego wpisu odtwarza
 jego ścieżkę, plik WAV i SHA.
 
+Od B-797 generator wybiera wpisy do odtworzenia na podstawie kluczy wybranych partii z `PACK`.
+Pod blokadą publikacji sprawdza, czy oba pola adresu odtwarzania każdego zachowanego klipu
+są liczbami całkowitymi i odpowiadają parze `block/index` przypisanej jego kluczowi w `PACK`.
+Rozbieżność daje kod 1 z kluczem oraz rzeczywistą i oczekiwaną parą. Bank, manifest i dema
+zachowują stan sprzed próby. Dołączenie właściwej partii do `--only` odtwarza adres z `PACK`.
+
 Import uruchamiaj po zakończeniu generatora. Po wymuszonym przerwaniu procesu w trakcie publikacji sprawdź
 SHA klipów względem manifestu i zachowaj katalog roboczy `.gps-pack-*` z kopiami w `previous/`.
 Pozostałą blokadę `.gps-pack-publishing` usuń po potwierdzeniu, że generator już nie działa.

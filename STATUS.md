@@ -5223,3 +5223,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raporty, HANDOVER i kod potwierdzają otwarte B-797. Na kopii 100 WAV zamiana, wspólny indeks i obcy blok dały kod 0 oraz po 3 zmienione pliki. Błędny blok wskazujący selekcję dał kod 1 z brakiem klucza. Ponowienie po obcym bloku dało duplikat.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b797-s25/proba.py','artifacts/codex-b797-s25/dowody/po','po')`.
+
+- Krok 2. Selekcja według kluczy i walidacja całkowitej pary z PACK odbywają się pod blokadą. Dodano 8 przypadków regresji oraz wpis ADR 0328.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio')`.

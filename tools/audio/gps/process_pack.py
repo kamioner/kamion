@@ -202,15 +202,17 @@ def replace_bank_files(staging: Path, clips: list[dict], only: set[int] | None) 
     wav_names = [f"{c['key']}.wav" for c in clips]
     if only is not None:
         old = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        keep = [c for c in old["clips"] if c["block"] not in only]
+        expected = {key(block, index): (block, index)
+                    for block, items in PACK.items() for index, _ in items}
+        selected_keys = {k for k, (block, _) in expected.items() if block in only}
+        keep = [c for c in old["clips"] if c["key"] not in selected_keys]
         clips = keep + clips
-        expected = {key(block, index) for block, items in PACK.items() for index, _ in items}
         counts = Counter(clip["key"] for clip in clips)
         problems = []
         for label, keys in (
-            ("missing", expected - counts.keys()),
+            ("missing", expected.keys() - counts.keys()),
             ("duplicate", {k for k, count in counts.items() if count > 1}),
-            ("unexpected", counts.keys() - expected),
+            ("unexpected", counts.keys() - expected.keys()),
         ):
             if keys:
                 problems.append(f"{label} keys: {', '.join(sorted(keys))}")
@@ -218,6 +220,10 @@ def replace_bank_files(staging: Path, clips: list[dict], only: set[int] | None) 
             raise OSError("merged manifest does not match PACK: " + "; ".join(problems))
 
         for clip in keep:
+            address = (clip.get("block"), clip.get("index"))
+            expected_address = expected[clip["key"]]
+            if address != expected_address or any(type(value) is not int for value in address):
+                raise OSError(f"{clip['key']}: retained playback address {address!r}, expected {expected_address!r}")
             expected_file = f"Gps/{clip['key']}.wav"
             actual_file = clip.get("file")
             if actual_file != expected_file:
