@@ -4593,3 +4593,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 24 wywołania CLI. Obie kopie w clear i overcast dają kod 1 zamiast 0 i jeden wynik zamiast trzech. Kontrola zachowuje 87,5% i jedną przerwę. Obejrzano plansze przed i po oraz archiwum High.
 - 830 zaliczonych (audyt i GIS 153, audio 418, perf 259). WYNIKI.md i dowody skopiowane do centralnych artifacts/codex-b724-s25. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `git show edb7d8d14`, następnie odbiór High clear i overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-b726-s25 · rozpoznanie
+- B-726 jest otwarte. Runda 160 wykazała PASS/0 dla alfa 0 i 128 w High clear i overcast. Kod przed poprawką przekazuje PNG do RGB bez sprawdzenia alfa. ADR 0103 opisuje powiązaną kontrolę wymiarów pary.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_editor_renders.py`.
