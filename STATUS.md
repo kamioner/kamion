@@ -5043,3 +5043,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda porównała sześć wejść na obu wersjach CLI. Wszystkie cztery wejścia niejednoznaczne po zmianie dają FAIL i powtarzalność INCOMPLETE. Kontrole pojedyncze i pozostałe próby mieszane zachowały wyniki. Obejrzano PNG przed/po i zweryfikowano kopię WYNIKI.md oraz dowodów w centralnych artifacts. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b771-s25`. Planową kontrolę 0–80–0 i Visual QA DrivingLab High clear/overcast opisano w `artifacts/codex-b771-s25/WYNIKI.md`.
+
+## codex-b777-s25 · B-777
+
+- Krok 1. Raport rundy 183, HANDOVER i historia `clip_audit.py` potwierdzają otwartą pozycję na bazie `fdd59e91c`. Przeczytano ADR 0328, ADR 0286 i odbiór B-743. Parser nadpisuje poprzednią wartość pola.
+- Następny krok po dodaniu prób: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_clip_audit.py','-k','gps_import')`.
