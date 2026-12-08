@@ -4954,3 +4954,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pełny audio 492/492, GIS 77/77. Raport WYNIKI.md z porównaniem przed/po i planem odsłuchu Win64 jest gotowy. Unity i generator świata 0 uruchomień, kafle 0.
 - Następny krok lidera po publikacji #12: `git log --oneline be2c3c44a..codex-b760-s25`, następnie integracja i odsłuch według WYNIKI.md.
+
+## codex-b763-s25 · B-763
+
+- Krok 1. Sprawdzono HANDOVER, raporty i ADR 0286. Baza `981667cf9` mierzy pierwszy kanał każdego WAV, a runda 178 zapisała 3 przyjęte warianty stereo.
+- Następny krok po wdrożeniu walidacji mono: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_adpcm_sim.py')`.
