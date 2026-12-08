@@ -4843,3 +4843,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b750-s25 · rozpoznanie
 - ADR 0175, HANDOVER i raporty rundy 172 oraz B-747 wskazują otwarte B-750. W audycie trzy pomiary nadal wywołują min() na pustym zbiorze par.
 - Następny krok — `pwsh -NoProfile -File artifacts/codex-b750-s25/proba.ps1 -Etap przed`.
+
+### codex-b750-s25 · próby przed poprawką
+- Powtórzono pięć prób z rundy 172. Kontrola 183/183 i jedna komora 182/183 dały po dwa raporty. Każda z trzech prób bez pary STOP dała ValueError i zero raportów.
+- Następny krok po wdrożeniu obsługi pustych par — `pwsh -NoProfile -File artifacts/codex-b750-s25/proba.ps1 -Etap po`.
