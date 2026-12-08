@@ -4681,3 +4681,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Siedem przypadków przed i po. Obie próby 720p oraz konflikty pojedynczych osi zachowują 4 wiersze CSV, dają 3/4, rangę 3, współczynniki (2, 3, 4) i kod 2 w agregacji. Archiwum pozostaje opisowe (`UNVERIFIED`), 4/4 i kod 0.
 - Obejrzano PNG przed/po i archiwalne High clear/overcast. Raport i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: brak. Unity, player i generatory świata: 0 uruchomień.
 - Następny krok lidera po publikacji #12 — `git show b196b2a7a`, następnie porównanie kopii serii playera #12 według `artifacts/codex-b734-s25/WYNIKI.md`.
+
+### codex-backlog-r166-s25 · zakres i inwentarz
+- Przeczytano reguły projektu, anti-slop i raport rundy 165. Zapisano indeks 1169 raportów do porównania.
+- Następny krok — `rg --files scripts tools/pcperf tools/perf tools/audio tools/refs` i przegląd pod kątem odtwarzalnych luk offline.
