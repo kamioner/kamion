@@ -71,6 +71,12 @@ Rundy mieszane lub niezweryfikowane pozostają dostępne do przeglądu arkuszy. 
 
 Raport sprawdza wynikowe identyfikatory wszystkich przebiegów przed utworzeniem katalogu docelowego, kopiowaniem lub usuwaniem plansz. Porównanie pomija wielkość liter, aby katalogi plansz pozostały rozłączne także na Windows. Komunikat o kolizji wskazuje obie ścieżki wejściowe, a istniejąca publikacja zachowuje dotychczasowe pliki.
 
+## Zgodność etykiety stanu SBS (B-728)
+
+Raport porównuje `tier` i `lighting` każdej pary i każdego przechwycenia z katalogiem stanu, również w diagnostyce C. Konflikt w dowolnym przebiegu przerywa eksport przed zapisem raportu lub zmianą plansz. Komunikat wskazuje przebieg, plik metryk, pozycję rekordu i rozbieżną wartość.
+
+Brak przechwyceń lub deklaracji (brak pola albo `null` w metrykach historycznych) daje status zgodności `UNVERIFIED` dla danego stanu. Plansze pozostają dostępne do przeglądu, a raport HTML wskazuje stany z niepełnymi deklaracjami. Pokrycie katalogów i spójność rewizji mają własne statusy.
+
 ## Wykluczenia przed resamplingiem (B-418)
 
 Metryka `srgb-luma-v3-width1280-gradient640-mask-aware` rasteruje `exclude` w obrazie źródłowym przed zmianą skali do analizy. Przy skalowaniu z wykluczeniami filtr biliniowy uśrednia wyłącznie ważne piksele i normalizuje ich wagi. W rozdzielczości analizy ponownie obowiązuje raster maski i wymagane jest wsparcie ważnych pikseli źródłowych. Przy skalowaniu do gradientu używana jest ta sama metoda z maską analizy. Gradient liczy tylko pary sąsiadujących ważnych pikseli. Obrazy w całości ważne na danym etapie zachowują filtr Lanczosa.

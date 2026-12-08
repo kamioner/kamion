@@ -4610,3 +4610,28 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 42 wywołania CLI na High clear i overcast. 12 wejść zmieniło PASS/0 na FAIL/1, dziewięć zachowało PASS/0. Obejrzano PNG przed i po. Gate 3 i GIS 275 zaliczonych, audio 418, perf 259. Kafle do odświeżenia: brak.
 - WYNIKI.md i dowody skopiowano do centralnych artifacts/codex-b726-s25. Sprawdzono SHA-256 17 plików oraz obecność 42 raportów JSON.
 - Następny krok lidera po publikacji #12: `git diff a5e1a58c8..codex-b726-s25 -- scripts/gate3_evidence.py tests/gate3/test_editor_renders.py docs/adr/0103-gate3-side-by-side.md`, potem odbiór Unity High clear i overcast według WYNIKI.md.
+
+### codex-b728-s25 · rozpoznanie
+- B-728 otwarte na f3e08e8c3. HANDOVER i centralne WYNIKI wskazują diagnozę w rundzie 161. Publikator liczy katalogi, a przed kopiowaniem nie porównuje `tier` ani `lighting`.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.
+
+### codex-b728-s25 · poprawka
+- Walidacja deklaracji pogody i tieru obejmuje pary, przechwycenia i diagnostykę C. Zapis plansz jest odroczony do końca walidacji wszystkich przebiegów. Starsze dane z brakami mają status `UNVERIFIED` w JSON i HTML.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.
+
+### codex-b728-s25 · korekta danych testowych
+- Cztery warianty testu rewizji kopiowały przechwycenie Low-clear do innych katalogów. Dane testowe teraz zachowują deklaracje właściwe dla każdego katalogu, a test nadal izoluje konflikt SHA.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.
+
+### codex-b728-s25 · bramki SBS i GIS
+- Po korekcie danych testowych 259 zaliczonych w 66,11 s. Przebieg objął cztery bramki budżetowe GIS i testy SBS.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b728-s25/proba.ps1 -Out artifacts/codex-b728-s25/dowody`.
+
+### codex-b728-s25 · próby publikacji
+- 25 wywołań SBS CLI. Trzy podmiany stanu i trzy izolowane konflikty przeszły z kodu 0 do 1. Konflikt tylko w capture C nadal daje 1 i ma dokładniejszy komunikat. Wszystkie siedem ponownych prób zachowało SHA-256 sześciu plików publikacji.
+- Zgodne wejście ma 4/4 i cztery różne plansze. Archiwalne High-clear zachowuje planszę z ostrzeżeniem `UNVERIFIED`, także po uruchomieniu JS raportu. Obejrzano PNG High clear/overcast przed i po.
+- Następny krok: `Get-Content artifacts/codex-b728-s25/pytest-audio.log, artifacts/codex-b728-s25/pytest-perf.log -Tail 10`.
+
+### codex-b728-s25 · przekazanie
+- Łącznie 936 testów zaliczonych (SBS/GIS 259, audio 418, perf 259). Audio zgłosiło jedno ostrzeżenie Welch. WYNIKI.md zawiera dowody, kroki odbioru i propozycje wpisów. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `git diff f3e08e8c3..codex-b728-s25 -- tools/refs/sbs_report.py tools/refs/sbs_report_template.html tests/gis/test_sbs_report.py docs/adr/0111-sbs-evidence-confidence.md`, następnie odbiór na istniejącym imporcie C według WYNIKI.md.

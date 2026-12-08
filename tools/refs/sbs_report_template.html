@@ -30,10 +30,13 @@ function chooseState(){
     for(const s of available){const o=el('option',s);o.value=s;$('state').append(o)}
     if(r.states[old])$('state').value=old;
     const incomplete=coverage.status==='INCOMPLETE';
-    const label=incomplete?'Niepełny odbiór — podgląd częściowy':'Kompletny zestaw stanów SBS';
+    const unverified=available.filter(s=>r.states[s].render_state_status==='UNVERIFIED');
+    const label=incomplete?'Niepełny odbiór — podgląd częściowy':unverified.length?'Dostępne wszystkie katalogi SBS':'Kompletny zestaw stanów SBS';
     const summary=`${label}. Dostępne (${available.length}/${available.length+missing.length}): ${available.join(', ')}.`;
-    $('coverage').className=incomplete?'status':'muted';
-    $('coverage').textContent=incomplete?`${summary} Brakujące stany: ${missing.join(', ')}.`:summary;
+    $('coverage').className=incomplete||unverified.length?'status':'muted';
+    $('coverage').textContent=summary
+        +(incomplete?` Brakujące stany: ${missing.join(', ')}.`:'')
+        +(unverified.length?` Zgodność stanu UNVERIFIED (brak deklaracji tieru lub pogody): ${unverified.join(', ')}.`:'');
     draw();
 }
 function sourceLink(url){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))return null;const a=el('a','Źródło zdjęcia');a.href=u.href;a.rel='noreferrer';return a}catch{return null}}

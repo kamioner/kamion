@@ -91,7 +91,8 @@ def fixture_run(tmp_path,*,name='sbs-r2',states=('Low-clear',),captured_at='2026
         (sheets/'sbs-test.png').write_bytes(b'image-fixture')
         (sheets/'metrics.json').write_text(json.dumps({'pairs':[dict(pair(),tier=tier,lighting=lighting)],'missing_renders':[],
             'rejected_poses':[{'camera':'sbs-rejected','reason':'Uncalibrated'}],
-            'render_captures':[{'captured_at_utc':captured_at,'git_sha':'e'*40,'main_sha':'f'*40}]}),encoding='utf-8')
+            'render_captures':[{'captured_at_utc':captured_at,'git_sha':'e'*40,'main_sha':'f'*40,
+                                'tier':tier,'lighting':lighting}]}),encoding='utf-8')
     inputs=run/'inputs';inputs.mkdir()
     (inputs/'sbs_references.json').write_text(json.dumps({'references':[{'camera':'sbs-test','author':'</script><script>alert(1)</script>','license':'CC0','page_url':'https://example.com/photo'}]}),encoding='utf-8')
     return run
@@ -149,6 +150,7 @@ def test_report_qualifies_only_consistent_run_revisions(tmp_path, field, within_
         (folder / 'sbs-test.png').write_bytes(b'image-fixture')
         state_metrics = copy.deepcopy(metrics)
         state_metrics['pairs'][0].update(tier=tier, lighting=lighting)
+        state_metrics['render_captures'][0].update(tier=tier, lighting=lighting)
         (folder / 'metrics.json').write_text(json.dumps(state_metrics))
 
     changed = baseline.with_name('sbs-changed')
@@ -197,7 +199,9 @@ def test_report_qualifies_only_consistent_run_revisions(tmp_path, field, within_
     for state_name in report.STATES:
         path = changed / 'sheets' / state_name / 'metrics.json'
         state_metrics = report.read(path)
-        state_metrics.update(render_captures=[{**changed_capture, 'cameras': ['sbs-test']}],
+        tier, lighting = state_name.split('-')
+        state_metrics.update(render_captures=[{**changed_capture, 'cameras': ['sbs-test'],
+                                               'tier': tier, 'lighting': lighting}],
                              provenance_status='RECORDED')
         path.write_text(json.dumps(state_metrics))
     data = report.build_report([baseline, changed], tmp_path / 'out-coherent', review_file)
@@ -212,10 +216,80 @@ def test_legacy_revision_remains_visible_but_unverified(tmp_path, captures):
     metrics = report.read(path)
     metrics.update(render_captures=captures, provenance_status='HISTORICAL_UNVERIFIED')
     path.write_text(json.dumps(metrics))
-    result = report.collect_run(run, tmp_path / 'out')
+    result = report.build_report([run], tmp_path / 'out')['runs'][0]
     assert result['revision_status'] == 'UNVERIFIED'
     assert result['states']['Low-clear']['provenance_status'] == 'HISTORICAL_UNVERIFIED'
     assert result['states']['Low-clear']['pairs'][0]['image']
+
+
+@pytest.mark.parametrize('target,donor', [
+    ('High-overcast', 'High-clear'), ('High-clear', 'High-overcast'), ('High-clear', 'Low-clear'),
+])
+def test_report_rejects_relabelled_sheets_before_creating_output(tmp_path, target, donor):
+    run = fixture_run(tmp_path, states=report.STATES)
+    sheets = run / 'sheets'
+    for filename in ('metrics.json', 'sbs-test.png'):
+        shutil.copy2(sheets / donor / filename, sheets / target / filename)
+    out = tmp_path / 'out'
+    with pytest.raises(ValueError) as error:
+        report.build_report([run], out)
+    message = str(error.value)
+    assert 'sbs-r2' in message and str(sheets / target / 'metrics.json') in message
+    assert f'expected {target}' in message
+    expected_tier, expected_lighting = target.split('-')
+    donor_tier, donor_lighting = donor.split('-')
+    field, value = ('tier', donor_tier) if donor_tier != expected_tier else ('lighting', donor_lighting)
+    assert f'read {field}={value!r}' in message
+    assert not out.exists()
+
+
+@pytest.mark.parametrize('directory,collection', [
+    ('sheets', 'pairs'), ('sheets', 'render_captures'),
+    ('diagnostics', 'pairs'), ('diagnostics', 'render_captures'),
+])
+def test_state_conflict_preserves_all_existing_report_files(tmp_path, directory, collection):
+    first = fixture_run(tmp_path, states=report.STATES)
+    last = fixture_run(tmp_path, name='sbs-r3', states=report.STATES)
+    out = tmp_path / 'out'
+    data = report.build_report([first, last], out)
+    for run in data['runs']:
+        assert run['state_coverage']['status'] == 'COMPLETE'
+        assert all(state['render_state_status'] == 'VERIFIED' for state in run['states'].values())
+    published = {p.relative_to(out): p.read_bytes() for p in out.rglob('*') if p.is_file()}
+    # Earlier updates would overwrite one frame and remove another before the final conflict.
+    (first / 'sheets/Low-clear/sbs-test.png').write_bytes(b'changed-image')
+    (last / 'inputs/sbs_references.json').write_text('{"references":[]}', encoding='utf-8')
+    path = last / directory / 'High-clear/metrics.json'
+    metrics = report.read(last / 'sheets/High-clear/metrics.json')
+    if directory == 'diagnostics':
+        path.parent.mkdir(parents=True)
+        metrics['pairs'][0].update(camera='sbs-rejected', pose_confidence='C')
+    metrics[collection][0]['lighting'] = 'overcast'
+    path.write_text(json.dumps(metrics), encoding='utf-8')
+    with pytest.raises(ValueError) as error:
+        report.build_report([first, last], out)
+    message = str(error.value)
+    assert 'sbs-r3' in message and str(path) in message and f'{collection}#1' in message
+    assert "expected High-clear (lighting='clear'), read lighting='overcast'" in message
+    assert {p.relative_to(out): p.read_bytes() for p in out.rglob('*') if p.is_file()} == published
+
+
+def test_report_keeps_legacy_state_browsable_with_unverified_declarations(tmp_path):
+    run = fixture_run(tmp_path, states=report.STATES)
+    path = run / 'sheets/High-clear/metrics.json'
+    metrics = report.read(path)
+    del metrics['pairs'][0]['lighting']
+    metrics['render_captures'][0]['tier'] = None
+    path.write_text(json.dumps(metrics), encoding='utf-8')
+    out = tmp_path / 'out'
+    result = report.build_report([run], out)['runs'][0]
+    assert result['state_coverage']['status'] == 'COMPLETE'
+    assert result['revision_status'] == 'CONSISTENT'
+    state = result['states']['High-clear']
+    assert state['render_state_status'] == 'UNVERIFIED'
+    assert result['states']['High-overcast']['render_state_status'] == 'VERIFIED'
+    assert (out / state['pairs'][0]['image']).is_file()
+    assert 'Zgodność stanu UNVERIFIED' in (out / 'index.html').read_text(encoding='utf-8')
 
 
 def test_report_lists_attribution_blockers_and_exports_only_complete_sheets(tmp_path):
