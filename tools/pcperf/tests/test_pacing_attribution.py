@@ -131,6 +131,51 @@ def test_csv_record_width_replaces_gate_report(tmp_path, capsys, name, shift, so
     }
 
 
+@pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
+@pytest.mark.parametrize("source", ["frames", "sysload"])
+@pytest.mark.parametrize("location", ["header", "record"])
+def test_csv_syntax_replaces_gate_report(tmp_path, capsys, name, shift, source, location):
+    frame_path = tmp_path / name
+    (tmp_path / "run.json").write_text(json.dumps({
+        "recording": {"windowStartRealtime_s": shift},
+    }), encoding="utf-8")
+    frame_rows = [f'{10.1 + i * 0.05 - shift:.3f},{16 if i == 0 else 50},"frame, {i}"\n'
+                  for i in range(14)]
+    frame_rows[0] = frame_rows[0].replace('0"\n', '0\ncontinued"\n')
+    frame_rows[-1] = frame_rows[-1].replace('"frame, 13"', "last")
+    frame_path.write_text('t_s,frame_ms,"note"\n' + "".join(frame_rows), encoding="utf-8-sig")
+    sysload_path = tmp_path / "sysload.csv"
+    sysload_path.write_text(
+        't_game_s,cpu_other_pct,"fg_name"\n10,0,"start, HUD"\n11,0,HUD\n', encoding="utf-8-sig",
+    )
+    output = tmp_path / "pacing.json"
+    args = [str(tmp_path), "--offset-s", "0", "--t-min", "10", "--t-max", "11", "--json", str(output)]
+    assert pa.main(args) == 0
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert (report["frames"], report["slow_clean"], report["slow_unsampled"], report["seconds_sampled"]) == (
+        14, 13, 0, 2,
+    )
+    assert not capsys.readouterr().err
+
+    path = frame_path if source == "frames" else sysload_path
+    if location == "header":
+        field, line = ("note" if source == "frames" else "fg_name"), 1
+    else:
+        field, line = ("frame, 12", 15) if source == "frames" else ("start, HUD", 2)
+    original = path.read_text(encoding="utf-8-sig")
+    path.write_text(original.replace(f'"{field}"\n', f'"{field}\n', 1), encoding="utf-8-sig")
+
+    assert pa.main(args) == 2
+    captured = capsys.readouterr()
+    reason = """',' expected after '"'""" if location == "header" else "unexpected end of data"
+    error = f"{path}: CSV line {line}: {reason}"
+    assert not captured.out
+    assert captured.err == f"invalid_csv_syntax: {error}\n"
+    assert json.loads(output.read_text(encoding="utf-8")) == {
+        "status": "invalid_csv_syntax", "error": error, "path": str(path), "line": line,
+    }
+
+
 def test_short_frame_outside_window_is_rejected(tmp_path):
     _write(tmp_path, [(10.1, 50)], [(11.5, 2, 1)])
     with (tmp_path / "frametimes.csv").open("a", encoding="utf-8") as stream:
