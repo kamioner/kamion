@@ -4644,3 +4644,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Wspólny czytnik sprawdza długość przed mapowaniem kolumn i filtrowaniem czasu. Kod 2 zapisuje `invalid_csv_width` z początkiem rekordu oraz obiema szerokościami. ADR 0333 opisuje regułę.
 - Pakiet atrybucji: 214 testów zaliczonych, w tym 12 kombinacji formatu, źródła i mutacji, kontrola cytowania oraz skrócony rekord poza oknem.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b730-s25 · odbiór offline
+- 12/12 mutacji zmieniło kod 0 na 2. W obu formatach kontrolnych wynik to 14 klatek i 13 czystych przycięć. Raport archiwalnego E1 pozostaje identyczny dla 5099 klatek. Obejrzano plansze PNG przed i po.
+- 1319 testów zaliczonych w PCPerf/GIS, perf i audio. Audio zgłosiło jedno ostrzeżenie Welch. Lista kafli do odświeżenia jest pusta, a odbiór na śladach #12 pozostaje do wykonania po publikacji.
+- Następny krok lidera po publikacji #12 — `git show 9e90006e0 -- tools/pcperf/pacing_attribution.py tools/pcperf/tests/test_pacing_attribution.py docs/adr/0333-pomiar-plynnosci-sonda-obciazenia-systemu.md`, następnie próba Win64 według `artifacts/codex-b730-s25/WYNIKI.md`.
