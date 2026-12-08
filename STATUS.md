@@ -4851,3 +4851,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b750-s25 · poprawka i regresja
 - CLI zapisuje obie postacie raportu przy braku wyposażenia i podaje „brak danych” dla pomiaru bez pary obiektów. Wyniki po zmianie: 176/178 dla ciągnika bez STOP, 177/180 dla naczepy bez STOP i 175/179 po usunięciu też FOG. Kontrola i jedna komora dały raporty identyczne bajtowo. Testy audytu 45/45.
 - Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem wrapper audio i pytest w tools/perf.
+
+### codex-b750-s25 · bramki offline
+- Cztery bramki GIS: 77 zaliczonych. Audio: 453 zaliczone i jedno ostrzeżenie Welch. Perf: 263 zaliczone. Wszystkie zestawy zwróciły kod 0.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-b750-s25/plansze.py`, potem obejrzeć plansze i archiwum High.
