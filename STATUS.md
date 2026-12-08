@@ -4732,3 +4732,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r168-s25 · próby offline
 - Odtworzono oba przypadki: 196 800 pikseli z alfą 0 zmienia p99 światła z 0,27 do 96,04 przy identycznym obrazie po kompozycji dwóch kopii. Niezgodny wpis Android zostawia import_check=ok dla niezmienionego WAV. Obejrzano planszę High clear i overcast.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-backlog-r168-s25 · przekazanie
+- Raport centralny: artifacts/codex-backlog-r168-s25/WYNIKI.md. B-742 i B-743 dotyczą dwóch osobnych plików. Testy: GIS 77, szyba 29, audio 45 zaliczonych. Świeże Unity i player #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r168-s25/WYNIKI.md`, następnie osobne zlecenia B-742 i B-743 według tabeli odbioru.
