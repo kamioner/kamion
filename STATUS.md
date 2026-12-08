@@ -4737,3 +4737,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Na kopii 81 regionów wykonano 24 wywołania. Oba wadliwe wejścia po poprawce dają kod 1 w każdym trybie, z tym samym SHA-256 i zachowanym noStart. Obejrzano PNG przed/po i archiwalne High clear/overcast.
 - Pełny przebieg GIS przerwano po wykryciu wywołania build_region.py przez test idempotencji. Przywrócono trzy lokalne metadane regionu C. Daty plików pochodnych regionu C pozostały z listopada.
 - Następny krok — `Get-Content artifacts/codex-b741-s25/pytest-gis.log -Tail 30`, następnie raport i kopia dowodów do centralnych artefaktów.
+
+### codex-b741-s25 · odbiór i przekazanie
+- 338 testów GIS (w tym wszystkie cztery bramki budżetowe), 426 testów audio z jednym ostrzeżeniem Welch i 263 testy tools/perf zaliczone. Katalog śledzony w Git zachował zawartość.
+- Raport, pomiary, logi i obejrzane PNG są w centralnym artifacts/codex-b741-s25. Kafle do odświeżenia: 0. Odbiór menu i przejazdu w playerze oraz świeże High clear/overcast po stronie lidera.
+- Następny krok lidera po publikacji #12 — `git show f3c4a56f5` i kontrola według WYNIKI.md.
