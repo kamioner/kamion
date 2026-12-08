@@ -66,6 +66,50 @@ def test_checker_catches_a_missing_reversing_lamp():
     assert any("cofania" in f for f in _fails(regs_check.run(trailer=broken)))
 
 
+def test_cli_requires_at_least_one_input(tmp_path, monkeypatch, capsys):
+    json_out, md_out = tmp_path / "report.json", tmp_path / "report.md"
+    monkeypatch.setattr(sys, "argv", ["regs_check.py", "--json", str(json_out), "--md", str(md_out)])
+
+    with pytest.raises(SystemExit) as exc:
+        regs_check.main()
+
+    assert exc.value.code == 2
+    stdout, stderr = capsys.readouterr()
+    assert not stdout
+    assert "--tractor" in stderr and "--trailer" in stderr
+    assert not json_out.exists() and not md_out.exists()
+
+
+@pytest.mark.parametrize("vehicle, other", [("tractor", "trailer"), ("trailer", "tractor")])
+@pytest.mark.parametrize("with_other", [False, True])
+@pytest.mark.parametrize("sample", ['{"vehicle": {}}', '{"vehicle": null}', '{"vehicle": [1]}', '{"meta": {}}',
+                                   '{}', 'null', '{'])
+def test_cli_rejects_invalid_explicit_input(tmp_path, monkeypatch, capsys, vehicle, other, with_other, sample):
+    invalid = tmp_path / "invalid dump.json"
+    invalid.write_text(sample.replace('"vehicle"', f'"{vehicle}"'), encoding="utf-8")
+    report_paths = (tmp_path / "report.json", tmp_path / "report.md")
+    args = ["regs_check.py", f"--{vehicle}", str(invalid),
+            "--json", str(report_paths[0]), "--md", str(report_paths[1])]
+    if with_other:
+        args += [f"--{other}", str(REGS / f"{other}.json")]
+        for path in report_paths:
+            path.write_bytes(b"existing report")
+    monkeypatch.setattr(sys, "argv", args)
+
+    with pytest.raises(SystemExit) as exc:
+        regs_check.main()
+
+    assert exc.value.code == 2
+    stdout, stderr = capsys.readouterr()
+    assert not stdout
+    assert f"--{vehicle}" in stderr and str(invalid) in stderr
+    for path in report_paths:
+        if with_other:
+            assert path.read_bytes() == b"existing report"
+        else:
+            assert not path.exists()
+
+
 def test_checker_catches_a_side_guard_that_starts_too_far_behind_the_support_axis():
     broken = json.loads(json.dumps(trailer))
     for name, part in broken["objects"].items():
