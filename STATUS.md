@@ -5142,3 +5142,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda przed/po użyła 17 par identycznych CSV. W próbie 2001 warianty 16/15 i 14/15 kończą się FAIL csv_width i 2/3 INCOMPLETE. Poprawna kopia nadal daje 2/3, a odrębne ślady 3/3 PASS. Obejrzano obie plansze z archiwalnymi High clear i overcast.
 - Następny krok: `Get-Content artifacts/codex-b787-s25/dowody/gate12-gis.log, artifacts/codex-b787-s25/dowody/perf.log, artifacts/codex-b787-s25/dowody/audio.log -Tail 10`, następnie publikacja raportu i dowodów.
+
+- Krok 4. Gate 1–2 156/156, GIS 77/77, perf 285/285, audio 615/615 (jedno ostrzeżenie Welch). Dane fizyki 13 poprawnych przebiegów identyczne przed i po. Raport i dowody zapisano w obu katalogach artefaktów i zweryfikowano SHA-256.
+- Następny krok lidera po publikacji #12: `git log --oneline 1eaeea197..codex-b787-s25`, potem sonda CLI i oględziny DrivingLab High clear/overcast według WYNIKI.md. Kafle 0.
