@@ -5429,3 +5429,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Obrót zachowuje bikubikę w pełnym sąsiedztwie i waży tylko ważne próbki przy masce. Próba po zmianie dała 0/17 799 zmienionych pikseli, identyczną maskę i identyczne JPEG w obu pogodach oraz ortho. Testy skryptu 53/53.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b818-s25/pytest-tmp tests/scripts/test_map_audit_sheets.py tests/scripts/test_map_audit_cameras.py tests/scripts/test_map_audit_near.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. PASS offline, pytest 182/182 (90,05 s), w tym cztery wymagane pliki GIS. Obejrzano pięć plansz PNG przed/po i kontrolnych. Zweryfikowano 60 centralnych kopii SHA-256 i 10 odsyłaczy raportu. Świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git show 4ba83a85b` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b818-s25/WYNIKI.md'`; odbiór High clear i overcast na istniejącym imporcie C według raportu.
