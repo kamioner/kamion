@@ -1,3 +1,8 @@
+## codex-b800-s25 · zgodność obrazu w planie A/B
+
+- Krok 1. Przeczytano zasady, raport rundy 195 i ADR 0291/0266. HANDOVER, raporty i historia kodu potwierdzają otwarte B-800. Warunek obu API maskuje cztery konflikty metadanych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r195-s25/proba.py' 'C:/Users/matma/Documents/Claude/kamion/artifacts/d3d-ab' 'artifacts/codex-b800-s25/dowody/przed'`.
+
 ## codex-b790-s25 · walidacja śladu wycieraczek
 
 - Krok 1. Przeczytano zasady, raport rundy 189 i ADR 0355. Raporty, HANDOVER i historia potwierdzają otwarte B-790. `zip` kończy walidację faz i nawrotu na ostatnim pełnym cyklu.
