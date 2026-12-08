@@ -221,3 +221,9 @@ nadal pokazują pomiary. Zgodność pola pominiętego w całej parze ma status `
 Prędkość jest porównywana liczbowo w przebiegach z autopilotem. W przejazdach ręcznych jej
 wartość nie bierze udziału w porównaniu. Rzeczywiste uruchomienie streamingu i autopilota
 potwierdza się w logach playera przy odbiorze.
+
+Od B-784 kontrola powielonych kluczy w trybie `--expect` obejmuje również
+`run` i `run.buildLabel`. Raport z powtórzeniem wskazuje ścieżkę i pole
+oraz wypada z pokrycia, także przy identycznych wartościach i kluczach
+zapisanych z ucieczkami JSON. Brak etykiety zachowuje status `UNVERIFIED`.
+Tryb bez planu zachowuje dotychczasowy odczyt archiwów.

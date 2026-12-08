@@ -37,6 +37,7 @@ def read_plan_report(payload):
         ("metrics", "frame_ms", "p99"),
         ("verdict",),
         ("system", "graphicsApi"),
+        ("run", "buildLabel"),
         ("display", "targetFrameRate"),
         *(("display", field) for field in DISPLAY_FIELDS),
     ):
