@@ -1,4 +1,4 @@
-"""B-369 and B-680: strict JSON and partial reports from the ADPCM simulation."""
+"""Strict JSON, partial reports and mono input in the ADPCM simulation."""
 
 import json
 import math
@@ -53,8 +53,8 @@ def test_silence_and_tones_in_full_report(tmp_path, monkeypatch, capsys):
     assert (out / "adpcm_sim_spectra.png").is_file()
 
 
-@pytest.mark.parametrize("empty", [True, False], ids=["zero-frames", "decoder-error"])
-def test_invalid_wav_replaces_previous_report(tmp_path, monkeypatch, capsys, empty):
+@pytest.mark.parametrize("invalid", ["zero-frames", "decoder-error", "stereo-left", "stereo-right", "dual-mono"])
+def test_invalid_wav_replaces_previous_report(tmp_path, monkeypatch, capsys, invalid):
     replaced = tmp_path / "replaced.wav"
     valid = tmp_path / "valid.wav"
     rate = 48000
@@ -70,11 +70,22 @@ def test_invalid_wav_replaces_previous_report(tmp_path, monkeypatch, capsys, emp
     control = json.loads(capsys.readouterr().out, parse_constant=reject_non_json_constant)
     spectrum = out / "adpcm_sim_spectra.png"
     previous_png = spectrum.read_bytes()
-    if empty:
+    if invalid == "zero-frames":
         with wave.open(str(replaced), "wb") as stream:
             stream.setparams((1, 2, rate, 0, "NONE", "not compressed"))
-    else:
+        expected_error = "0 ramek"
+    elif invalid == "decoder-error":
         replaced.write_bytes(b"fixture without a WAV header\n")
+        expected_error = None
+    else:
+        silence = np.zeros_like(tone)
+        stereo = {
+            "stereo-left": (tone, silence),
+            "stereo-right": (silence, tone),
+            "dual-mono": (tone, tone),
+        }
+        sf.write(replaced, np.column_stack(stereo[invalid]), rate, subtype="PCM_16")
+        expected_error = "wykryto 2 kanałów"
 
     assert pc_adpcm_sim.main() == 1
     captured = capsys.readouterr()
@@ -85,8 +96,8 @@ def test_invalid_wav_replaces_previous_report(tmp_path, monkeypatch, capsys, emp
     assert failed["status"] == "invalid"
     assert failed["file"] == replaced.name
     assert failed["error"]
-    if empty:
-        assert "0 ramek" in failed["error"]
+    if expected_error is not None:
+        assert expected_error in failed["error"]
     assert "podmieniony klip" in captured.err
     assert str(replaced) in captured.err
     assert failed["error"] in captured.err
