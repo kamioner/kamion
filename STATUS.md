@@ -5081,4 +5081,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b782-s25 · integralność PNG w odbiorze szyby
 
 - Krok 1. Przeczytano zasady, ADR 0341, HANDOVER i raport rundy 185. Na bazie `f35393953` B-782 jest otwarty. Analizator dekoduje przez Pillow, ale nie sprawdza CRC IDAT ani kompletności IEND. Gate 3 ma osobny, węższy walidator przechwytów playera.
-- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-b782-s25/proba.py przed` na trzech macierzach rundy 185.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b782-s25/proba.ps1 przed` na trzech macierzach rundy 185.
+
+- Krok 2. Kontrola i obie uszkodzone macierze High przed poprawką zwróciły kod 0, cztery wiersze pomiarów i dziewięć plików. W świeżych i istniejących katalogach wszystkie SHA-256 zgadzały się z kontrolą.
+- Następny krok po wdrożeniu walidacji chunków: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py`.
