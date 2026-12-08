@@ -4597,3 +4597,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r161-s25 · rozpoznanie
 - Baza a5e1a58c8, poprzednia runda B-726–B-727. Przeczytano zasady, raport rundy 160 i właściwe ADR-y. Zakres: wyłącznie propozycje poparte próbami offline.
 - Następny krok: `rg -n '^(def |class )' scripts/hedge-metrics.py scripts/stream-report.py scripts/map-audit-sheets.py tools/pcperf/pc_metrics.py` i sprawdzić pokrycie kandydatów w archiwum.
+
+### codex-backlog-r161-s25 · próby offline
+- Odtworzono B-728: raport SBS deklaruje COMPLETE przy czterech katalogach i trzech różnych planszach. Odtworzono B-729: zmiana trybu okna po obu stronach A/B i usunięcie pola zachowują kod 0 i identyczny stdout.
+- 363 testy zaliczone, w tym cztery wymagane bramki GIS. Zindeksowano 1154 raporty i komplet 151 rund 10–160.
+- Następny krok: `Get-Content artifacts/codex-backlog-r161-s25/dowody/pomiary.json` i zestawić wyniki z dwiema planszami przed/po w raporcie.
