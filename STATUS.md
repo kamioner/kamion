@@ -9,6 +9,9 @@
 - Krok 3. Wprowadzono wspólną walidację dostępnych startów i nawrotów. Dopisano regułę do ADR 0355. Testy celowane 54/54.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`. Wykonać bramki GIS i perf przez `wgpy.cmd`, potem powtórzyć próby z rundy 189.
 
+- Krok 4. Audio 624/624, GIS 77/77, perf 285/285. Audio zgłasza jedno ostrzeżenie istniejącego testu `voice_qa`. Logi w `artifacts/codex-b790-s25`.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b790-s25/proba.ps1`.
+
 ## codex-b764-s25 · korektor GPS
 
 - Krok 1. Przeczytano zasady, raport rundy 179 i ADR 0328. HANDOVER, raporty i historia kodu potwierdzają otwartą pozycję. Korektor publikuje WAV przed bezpośrednim zapisem manifestu. Generator GPS ma blokadę publikacji i przywraca podmienione pliki po błędzie.
