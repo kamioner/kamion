@@ -5372,3 +5372,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio i cztery wymagane pliki GIS 749/749 z jednym ostrzeżeniem Welch, perf 288/288. WYNIKI i dowody skopiowano centralnie. Zweryfikowano SHA-256 kopii i wszystkie odsyłacze w raporcie. Unity i player #12 mają status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. `git log --oneline 29ac76e43..codex-b808-s25` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b808-s25/WYNIKI.md'`.
+
+## codex-backlog-r203-s25
+
+- Krok 1. Przeczytano reguły, HANDOVER, raport rundy 202 oraz ADR 0049 i 0240. Inwentarz zawiera 1281 raportów i komplet 193 rund 10–202. Kod i poprzednie propozycje wskazują dwa odrębne przypadki do odtworzenia.
+- Następny krok. Uruchomić sondy przez `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r203-s25/proba.py artifacts/codex-backlog-r203-s25/dowody`.
