@@ -5418,3 +5418,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Pytest: 137/137, w tym cztery wymagane pliki GIS. Raport i oglądane PNG zapisano lokalnie i centralnie; sprawdzono 86 kopii SHA-256 i 6 odsyłaczy. Świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git show e1d55a153` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b815-s25/WYNIKI.md'`; odbiór High clear i overcast według raportu.
+
+## codex-b817-s25 · audyt przewodów na jasnym tle
+
+- Krok 1. Przeczytano zasady, raport rundy 205 i ADR 0022, 0351 oraz 0065. HANDOVER, raporty i historia kodu potwierdzają otwarte B-817. Maska jasnego tła jest dziś etykietowana i filtrowana niezależnie od pełnego śladu. Zapisano lokalną kopię skryptu bazowego z 1a0a50460.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py -k 'mixed_background or full_trace'`.
+
+- Krok 2. Próba bazowa na 15 nowych przypadkach: 11 oczekiwanych porażek i 4 zaliczone kontrole. W gałęzi pionowej stare rzutowanie zwróciło 12 jasnych kroków wobec 4 kroków na osi pełnej składowej.
+- Następny krok po wdrożeniu wspólnego rzutowania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py`.
+
+- Krok 3. Audyt etykietuje i rzutuje pełne składowe raz. Próg 100 dotyczy próbek w obrębie składowej. Zaktualizowano ADR 0022. Audyt i cztery bramki GIS: 178 zaliczonych (162,39 s).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie `Push-Location tools/perf` i pytest przez wgpy.cmd.
+
+- Krok 4. Audio: 644 zaliczone, ostrzeżenie istniejącego testu voice_qa. Perf uruchomiony z tools/perf: 288 zaliczonych.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b817-s25/proba.py`.
+
+- Krok 5. Na ośmiu identycznych parach wejść CLI w clear i overcast uzyskano 80/2 → 80/2, 20/0 → 36/2, 0/null → 16/2, 20/0 → 36/0. Metryki ogólne zgodne we wszystkich próbach. Obejrzano dwie plansze przed/po i archiwalną planszę High. WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b817-s25`, potem próba High clear i overcast na istniejącym imporcie C według `artifacts/codex-b817-s25/WYNIKI.md`.

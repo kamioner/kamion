@@ -100,6 +100,10 @@ either. What was wrong and what is in place now (evidence `artifacts/world-fixes
   measured data); structured streaks from the joint layout, no free noise (docs/06 §2).
 - QA switches: `visual-qa.ps1 -Wires on|off|solid -Runoff on|off -Gate3 <gate3_cameras.json>`; `scripts/wire_gaps.py`
   counts wire gaps (> 2 px) per 100 px from the on/off/solid triple.
+  The full solid-reference trace determines 8-connected components, the 12-pixel minimum and each component's
+  projection axis. The bright-background metric uses the same components and axes. A step contributes if it
+  contains a reference pixel with background luma ≥ 100, and only drawn bright-background pixels cover it.
+  Steps without bright samples end a bright-background gap. With no bright steps the gap count is null.
   Each PNG must be a complete frame with fully opaque pixels at the native PNG bit depth. The audit checks alpha
   samples and uses native samples to match color keys before converting to 8-bit RGB for measurement.
   A pixel with any transparency in any of the three roles invalidates the camera and makes the batch exit with

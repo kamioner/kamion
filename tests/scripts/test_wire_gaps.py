@@ -21,7 +21,7 @@ def run_cli(folders, *cameras):
 
 
 def measure_frames(tmp_path, expected, drawn, *, background=180, solid_darkening=50):
-    off = np.full(expected.shape, background, dtype=np.uint8)
+    off = np.broadcast_to(np.asarray(background, dtype=np.uint8), expected.shape)
     solid = off.copy()
     solid[expected] -= solid_darkening
     on = off - drawn
@@ -63,6 +63,73 @@ def test_wire_gaps(tmp_path, layout, gap_length, wire_px, gaps, transpose):
     assert result["gaps_gt2px"] == result["gaps_alpha"] == result["gaps_bright_bg"] == gaps
     assert result["gaps_per_100px"] == round(100 * gaps / wire_px, 3)
     assert result["coverage_pct"] == round(100 * np.count_nonzero(drawn) / expected.sum(), 1)
+
+
+@pytest.mark.parametrize("transpose", [False, True])
+@pytest.mark.parametrize(
+    ("bright_sections", "holes", "bright_metrics", "overall_gaps"),
+    [
+        ([(8, 88)], [(42, 46), (58, 62)], (80, 2), 2),
+        ([(12, 32), (40, 48), (56, 64)], [(42, 46), (58, 62)], (36, 2), 2),
+        ([(40, 48), (56, 64)], [(42, 46), (58, 62)], (16, 2), 2),
+        ([(12, 32), (40, 48), (56, 64)], [], (36, 0), 0),
+        ([(40, 42), (43, 45)], [(40, 45)], (4, 0), 1),
+        ([(40, 42), (43, 46)], [(40, 46)], (5, 1), 1),
+    ],
+)
+def test_mixed_background_projects_bright_steps(tmp_path, transpose, bright_sections, holes, bright_metrics, overall_gaps):
+    background = np.full((48, 96), 99, dtype=np.uint8)
+    expected = np.zeros_like(background, dtype=bool)
+    expected[24, 8:88] = True
+    drawn = expected.astype(np.uint8) * 18
+    for start, end in bright_sections:
+        background[:, start:end] = 100
+    for start, end in holes:
+        drawn[24, start:end] = 0
+    if transpose:
+        expected, drawn, background = expected.T, drawn.T, background.T
+
+    result = measure_frames(tmp_path, expected, drawn, background=background)
+
+    assert (result["bright_bg_wire_px"], result["gaps_bright_bg"]) == bright_metrics
+    assert result["sample_status"] == "measured"
+    assert result["wire_px"] == 80
+    assert result["gaps_gt2px"] == result["gaps_alpha"] == overall_gaps
+    assert result["coverage_pct"] == round(100 * np.count_nonzero(drawn) / 80, 1)
+
+
+@pytest.mark.parametrize("length", [11, 12])
+def test_mixed_background_still_filters_short_full_trace(tmp_path, length):
+    background = np.full((8, 40), 99, dtype=np.uint8)
+    background[5, 4:4 + length] = 100
+    expected = np.zeros_like(background, dtype=bool)
+    expected[2, 4:36] = expected[5, 4:4 + length] = True
+    drawn = expected.astype(np.uint8) * 18
+    drawn[5, 8:11] = 0
+
+    result = measure_frames(tmp_path, expected, drawn, background=background)
+
+    bright_metrics = (0, None) if length == 11 else (12, 1)
+    assert (result["bright_bg_wire_px"], result["gaps_bright_bg"]) == bright_metrics
+    assert result["wire_px"] == 32 + bright_metrics[0]
+    assert result["gaps_gt2px"] == int(length == 12)
+
+
+def test_full_trace_axis_and_bright_coverage(tmp_path):
+    background = np.full((24, 44), 99, dtype=np.uint8)
+    background[3:15, 20] = 100
+    background[15, 26:29] = 100
+    expected = np.zeros_like(background, dtype=bool)
+    expected[3:15, 20] = expected[15:17, 2:42] = True
+    drawn = expected.astype(np.uint8) * 18
+    drawn[3:15, 20] = 0
+    drawn[15, 26:29] = 0
+
+    result = measure_frames(tmp_path, expected, drawn, background=background)
+
+    assert result["wire_px"] == 40
+    assert result["gaps_gt2px"] == 0
+    assert (result["bright_bg_wire_px"], result["gaps_bright_bg"]) == (4, 1)
 
 
 @pytest.mark.parametrize(
