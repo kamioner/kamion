@@ -120,6 +120,7 @@ def refresh() -> None:
             for sc in SCENES:
                 name = f"{sc.scenario.replace('@', '_')}.csv"
                 published_counts[name] = stage_csv(Path(tmp) / f"{sc.scenario}.csv", staged / name)
+                _window_mask(sc, read_csv(sc.scenario, directory=staged)["t"])
 
         backups = work / "backups"
         backups.mkdir()
@@ -196,8 +197,8 @@ class Frames:
         return len(self.t)
 
 
-def read_csv(scenario: str) -> dict[str, np.ndarray]:
-    path = TELE_DIR / f"{scenario.replace('@', '_')}.csv"
+def read_csv(scenario: str, *, directory: Path | None = None) -> dict[str, np.ndarray]:
+    path = (TELE_DIR if directory is None else directory) / f"{scenario.replace('@', '_')}.csv"
     with path.open(encoding="utf-8") as source:
         next(source, None)  # header
         if not any(line.strip() for line in source):
@@ -216,15 +217,12 @@ def retarder_available_torque(shaft_rpm):
     return np.where(w > 1e-3, np.minimum(t, r["maxPowerKW"] * 1000.0 / np.maximum(w, 1e-3)), t)
 
 
-def load(name: str) -> Frames:
-    sc = scene(name)
-    c = read_csv(sc.scenario)
+def _window_mask(sc: Scene, times: np.ndarray) -> np.ndarray:
     start, end = sc.window
     # Six significant digits preserve the centisecond grid in these CSV windows.
     tolerance = 1e-9
-    m = (c["t"] >= start - tolerance) & (c["t"] < end + DT - tolerance)
-    c = {k: v[m] for k, v in c.items()}
-    t = c["t"]
+    mask = (times >= start - tolerance) & (times < end + DT - tolerance)
+    t = times[mask]
     # The runner records its first sample after the first physics step.
     expected_start = max(start, DT)
     if not t.size or not np.allclose((t[0], t[-1]), (expected_start, end), rtol=0, atol=tolerance):
@@ -238,6 +236,14 @@ def load(name: str) -> Frames:
             f"{sc.scenario}: expected 100 Hz sample at {expected_times[first]:.12g} s, "
             f"got {t[first]:.12g} s"
         )
+    return mask
+
+
+def load(name: str) -> Frames:
+    sc = scene(name)
+    c = read_csv(sc.scenario)
+    mask = _window_mask(sc, c["t"])
+    c = {k: v[mask] for k, v in c.items()}
     rpm = c["rpm"]
     amt = c["amt_state"].astype(int)
     eb_extra = np.maximum(pp.engine_brake_extra(rpm), 1.0)
@@ -246,7 +252,7 @@ def load(name: str) -> Frames:
     shaft = pp.shaft_rpm(speed)
     fill = np.clip(c["retarder_torque"] / np.maximum(retarder_available_torque(shaft), 1.0), 0.0, 1.0)
     return Frames(
-        t=t - start,
+        t=c["t"] - sc.window[0],
         rpm=rpm,
         load=pp.load_from_torque(rpm, c["engine_torque"], c["engine_brake_torque"]),
         throttle=np.clip(c["throttle_eff"], 0.0, 1.0),

@@ -77,3 +77,72 @@ def test_refresh_preserves_previous_set_then_publishes_all(tmp_path, monkeypatch
             assert next(csv.reader(f)) == tel.COLUMNS
         assert len(tel.load(sc.name)) > 0
     print(f"{failure}: published={len(expected)}/{len(names)} on retry")
+
+
+@pytest.mark.parametrize("existing", [True, False], ids=["existing-set", "empty-destination"])
+@pytest.mark.parametrize("scene_index, time, mutation, diagnostic", [
+    (0, "0.01", "drop", "expected [0.01, 27] s, actual [0.02, 27] s"),
+    (1, "0.01", "drop", "expected [0.01, 25] s, actual [0.02, 25] s"),
+    (2, "0.01", "drop", "expected [0.01, 26] s, actual [0.02, 26] s"),
+    (3, "32", "drop", "expected [32, 60] s, actual [32.01, 60] s"),
+    (3, "40", "drop", "expected 100 Hz sample at 40 s, got 40.01 s"),
+    (3, "40", "duplicate", "expected 100 Hz sample at 40.01 s, got 40 s"),
+    (3, "60", "drop", "expected [32, 60] s, actual [32, 59.99] s"),
+])
+def test_refresh_validates_staged_windows_before_replacing(
+    tmp_path, monkeypatch, existing, scene_index, time, mutation, diagnostic
+):
+    dest = tmp_path / "telemetry"
+    dest.mkdir()
+    names = [f"{sc.scenario.replace('@', '_')}.csv" for sc in tel.SCENES]
+    original = {name: (tel.TELE_DIR / name).read_bytes() for name in names}
+    if existing:
+        for name, data in original.items():
+            (dest / name).write_bytes(data)
+
+    def hashes():
+        return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in dest.glob("*.csv")}
+
+    before = hashes()
+    expected = {}
+    affected = tel.SCENES[scene_index]
+    inject_fault = True
+
+    def runner(cmd, **kwargs):
+        assert kwargs["check"]
+        runner_out = Path(cmd[cmd.index("--out") + 1])
+        for sc, name in zip(tel.SCENES, names):
+            lines = original[name].decode("utf-8").splitlines()
+            row = lines[1].split(",")
+            row[tel.COLUMNS.index("rpm")] = "601"
+            lines[1] = ",".join(row)
+            expected[name] = hashlib.sha256(("\n".join(lines) + "\n").encode()).hexdigest()
+            if inject_fault and sc == affected:
+                index = next(i for i, line in enumerate(lines) if line.split(",", 1)[0] == time)
+                lines[index:index + 1] = [lines[index]] * 2 if mutation == "duplicate" else []
+            (runner_out / f"{sc.scenario}.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    replacements = []
+    replace = tel.os.replace
+
+    def record_replace(source, target):
+        replacements.append(Path(target).name)
+        return replace(source, target)
+
+    monkeypatch.setattr(tel, "TELE_DIR", dest)
+    monkeypatch.setenv("DOTNET", "synthetic-runner")
+    monkeypatch.setattr(tel.subprocess, "run", runner)
+    monkeypatch.setattr(tel.os, "replace", record_replace)
+    with pytest.raises(ValueError) as error:
+        tel.refresh()
+    assert str(error.value) == f"{affected.scenario}: {diagnostic}"
+    assert replacements == []
+    assert hashes() == before
+    assert sorted(p.name for p in dest.iterdir()) == sorted(before)
+
+    inject_fault = False
+    tel.refresh()
+    assert replacements == names
+    assert hashes() == expected
+    assert all(before.get(name) != expected[name] for name in names)
+    assert [len(tel.load(sc.name)) for sc in tel.SCENES] == [2700, 2500, 2600, 2801]

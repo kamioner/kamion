@@ -5003,3 +5003,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono CLAUDE, zasady agentów, anti-slop, ADR 0232, HANDOVER, raport rundy 180 i raporty B-331/B-677. Na bazie a318ec6cf walidacja okna nadal następuje po podmianie CSV.
 - Następny krok po wdrożeniu wspólnej walidacji: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 2. `--refresh` i `load` korzystają z jednej walidacji końców i siatki 100 Hz. Dodano 14 regresji sprawdzających podmiany, SHA, puste katalogi i ponowienia.
+- Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie próby CLI przed i po oraz rzeczywisty runner .NET na kopiach CSV.
