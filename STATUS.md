@@ -5297,3 +5297,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzono sondę bez `--check` (6/6 kod 2), sprawdzono diagnostykę w 12 próbach i zgodność wyników kontroli oraz SHA-256 źródła. Obejrzano planszę B-801 i archiwum High clear/overcast. Testy tools/perf 288/288.
 - Następny krok. `Get-Content artifacts/codex-b801-s25/dowody/pytest-audio.log -Tail 10` i opublikować WYNIKI.md w obu katalogach artefaktów.
+
+- Krok 5. Audio przez skrypt rundy 16: 640/640, jedno ostrzeżenie Welch. WYNIKI.md i dowody skopiowano do katalogu centralnego. SHA-256 zgodny dla 75 plików. Świeże kadry High i wynik #12 pozostają UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12. `git log --oneline 1fd295a7e^..codex-b801-s25`; wykonać kontrolę z WYNIKI.md na istniejącej scenie WorldC.
