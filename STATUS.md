@@ -5068,3 +5068,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Odtworzono B-781 w 6 programach WAV i B-782 w 3 macierzach PNG. Skrócone programy zachowały kod 0 pomimo rozbieżności z FFmpeg, a oba uszkodzone PNG dały 9 wyników identycznych z kontrolą. Wyniki w `artifacts/codex-backlog-r185-s25/dowody/pomiary.json`.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a następnie testy audio i szyby.
+
+- Krok 3. Testy: GIS 77/77 i analizatory 115/115. Obejrzano PNG przed/po z archiwalnym DrivingLab High clear i overcast. Raport WYNIKI.md z TOP-20 oraz pozostałe dowody mają zgodne SHA-256 dla wszystkich 96 plików zadania w kopii centralnej. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r185-s25/WYNIKI.md'`; zlecić B-781 i B-782 osobno, następnie odebrać według raportu.
