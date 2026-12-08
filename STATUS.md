@@ -5003,3 +5003,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź i czysty stan bazy a318ec6cf, CLAUDE, AGENT-RULES, anti-slop, HANDOVER i raport rundy 180. Wstępny inwentarz wskazał 1215 raportów.
 - Następny krok: `rg --files scripts tools -g '*.py'`, potem porównanie kandydatów z raportami i BACKLOG.
+
+- Krok 2. Próby offline potwierdziły utratę pisku 1,00 → 0,00 przy 12 → 13 kolumnach oraz zmianę SNR 25,8 → 85,0 dB po zapisaniu tej samej pętli jako WAV FLOAT. Oba warianty kończą się kodem 0. Zapisano wejścia, raporty i inwentarz deduplikacji.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem obejrzeć plansze.
