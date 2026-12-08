@@ -5103,3 +5103,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Raport i dowody opublikowano w centralnym katalogu `artifacts/codex-b781-s25`. SHA-256 zgodny dla 106 plików. Świeży visual QA i nagrania Win64 czekają na odbiór lidera. Kafle 0.
 - Następny krok lidera po publikacji #12: `git log --oneline f35393953..codex-b781-s25`, następnie integracja i kontrola z WYNIKI.md.
+
+## codex-backlog-r187-s25
+
+- Krok 1. Sprawdzono czystą gałąź i bazę `89454b458`, zasady repozytorium i raport rundy 186. Zakres to propozycje offline z dowodami.
+- Następny krok: `git ls-files 'scripts/*.py' 'tools/pcperf/*.py'`; sprawdzić kontrakty wejść i deduplikację w raportach.
