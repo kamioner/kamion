@@ -4663,3 +4663,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b734-s25 · rozpoznanie
 - Runda 164 zawiera reprodukcję B-734. HANDOVER, historia analizatora i raporty artefaktów nie wskazują wdrożonej poprawki. Runner D83 deklaruje 1920 × 1080, a agregator czyta tier, FPS i VSync, pomijając wymiary wybranego raportu.
 - Następny krok — `git diff -- tools/pcperf/sweep/analyze.py tools/pcperf/tests/test_sweep_analyze.py docs/adr/0266-bramki-budzety-pc.md` po dodaniu walidacji i regresji.
+
+### codex-b734-s25 · walidacja w agregatorze
+- D83 sprawdza wymiary wybranego raportu, zapisuje je w CSV i wyklucza konflikt z obu dopasowań. ADR 0266 opisuje kod 2 oraz ścieżkę `UNVERIFIED` dla archiwów.
+- Dodano osiem przypadków CLI, w tym oba warianty 720p, konflikty pojedynczych osi i braki deklaracji.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

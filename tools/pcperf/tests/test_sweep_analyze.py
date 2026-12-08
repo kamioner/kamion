@@ -24,6 +24,8 @@ def make_report(root, point, tier="High", *, cfg=None, verdict="NO_BUDGET",
             "qualityName": measured_tier or tier,
             "targetFrameRate": fps,
             "vSyncCount": vsync,
+            "width": 1920,
+            "height": 1080,
         },
         "verdict": verdict,
         "invalid_reasons": list(invalid_reasons),
@@ -64,6 +66,63 @@ def read_fit(path):
         pytest.fail(f"Not valid JSON: {value}")
     return json.loads((path / "fit.json").read_text(encoding="utf-8"),
                       parse_constant=invalid_constant)
+
+
+@pytest.mark.parametrize(("width", "height", "frame", "status"), [
+    (1920, 1080, 16, "VERIFIED"),
+    (1280, 720, 16, "MISMATCH"),
+    (1280, 720, 8, "MISMATCH"),
+    (1280, 1080, 16, "MISMATCH"),
+    (1920, 720, 16, "MISMATCH"),
+    (None, 720, 16, "MISMATCH"),
+    (None, None, 16, "UNVERIFIED"),
+    (1920, None, 16, "UNVERIFIED"),
+])
+def test_sweep_resolution_contract(tmp_path, width, height, frame, status):
+    root = tmp_path / "series"
+    for point, tris, draws in [("a", 1, 1), ("b", 2, 1), ("c", 1, 2), ("d", 2, 2)]:
+        make_report(root, point, tris=tris, draws=draws,
+                    frame=frame if point == "d" else 2 + 3 * tris + 4 * draws)
+    report = root / "runs" / "d__unc-High" / "pc-report.json"
+    data = json.loads(report.read_text(encoding="utf-8"))
+    for key, value in (("width", width), ("height", height)):
+        if value is None:
+            del data["display"][key]
+        else:
+            data["display"][key] = value
+    report.write_text(json.dumps(data), encoding="utf-8")
+    (root / "contention.json").write_text('{"windows": []}', encoding="utf-8")
+
+    analyzer = Path(__file__).resolve().parents[1] / "sweep" / "analyze.py"
+    result = subprocess.run([sys.executable, "-X", "utf8", "-B", str(analyzer), str(root)],
+                            capture_output=True, encoding="utf-8", check=False)
+
+    mismatch = status == "MISMATCH"
+    assert result.returncode == (2 if mismatch else 0), result.stderr
+    with (root / "summary.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert [row["point"] for row in rows] == list("abcd")
+    assert rows[-1]["frame_p50"] == str(frame)
+    assert rows[-1]["resolution_status"] == status
+    assert rows[-1]["fit_exclusion"] == ("resolution_mismatch" if mismatch else "")
+    assert rows[-1]["width"] == (str(width) if width is not None else "")
+    assert rows[-1]["height"] == (str(height) if height is not None else "")
+    details = f"d__unc-High: observed width={width}, height={height}; expected width=1920, height=1080"
+    if mismatch:
+        assert details in result.stderr
+        assert "resolution_mismatch" in result.stderr
+    else:
+        assert not result.stderr
+    if status == "UNVERIFIED":
+        assert f"Resolution UNVERIFIED: {details}" in result.stdout
+        assert "descriptive analysis" in result.stdout
+
+    fit = read_fit(root)["High"]
+    for model in (fit, fit["without_contention_filter"]):
+        assert (model["candidates"], model["n"], model["rank"]) == (4, 3 if mismatch else 4, 3)
+        assert model["excluded_by_reason"] == ({"resolution_mismatch": 1} if mismatch else {})
+        assert model["unverified_resolution"] == (1 if status == "UNVERIFIED" else 0)
+        assert [model["frame_ms"][key] for key in ("a", "b_per_Mtris", "c_per_kdraws")] == pytest.approx([2, 3, 4])
 
 
 @pytest.mark.parametrize("third_name", [

@@ -232,3 +232,13 @@ Sprzeczny rekord daje kod 2 oraz komunikat z `run.json`, indeksem, sceną i wart
 Budżet korzysta z `seconds` dla spójnego wpisu oraz dla historycznego wpisu z samym czasem lub
 niepełną parą znaczników. Sentinel `seconds=-1` z brakiem pary lub `firstFrameEnd_s=-1` pomija
 pomiar w budżecie i zachowuje pozycję wpisu przy identyfikacji sceny.
+
+## Uzupełnienie s25 (B-734) — rozdzielczość serii D83
+
+Runner D83 w `tools/pcperf/sweep/run.ps1` żąda 1920 × 1080. Agregator dla konfiguracji `unc-*` sprawdza
+`display.width` i `display.height` w raporcie wybranym przez istniejącą kontrolę pochodzenia. Każdy zadeklarowany
+wymiar musi być liczbą całkowitą i mieć oczekiwaną wartość. Konflikt dowolnego wymiaru zachowuje wiersz w `summary.csv`,
+wyklucza obserwację z obu wariantów modelu (`resolution_mismatch`) i daje kod wyjścia 2. Diagnostyka podaje punkt
+oraz zastane i oczekiwane wymiary. Brak lub `null` bez sprzecznej deklaracji oznacza `UNVERIFIED` i dopuszcza próbę
+do analizy opisowej zgodnie z pozostałymi filtrami. `fit.json` podaje liczbę takich obserwacji w każdej próbie modelu
+w `unverified_resolution`.
