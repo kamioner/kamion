@@ -33,6 +33,28 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def county_source_ids(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream)
+        fields = next(reader, [])
+        if "status" not in fields:
+            raise ValueError(f"{path}:1: missing 'status' column")
+
+        # Track the start of each record, including after blank or multiline rows.
+        next_line = reader.line_num + 1
+        for values in reader:
+            line = next_line
+            next_line = reader.line_num + 1
+            if not values:
+                continue
+            row = dict(zip(fields, values))
+            status = row.get("status")
+            # The D67 county inventories currently define only LOKALNIE.
+            if status != "LOKALNIE":
+                raise ValueError(f"{path}:{line}: invalid status {status!r}; expected 'LOKALNIE'")
+            yield f'gugik-{row["paczka"]}-{row["teryt"]}'
+
+
 def stage_sources():
     stages_by_id = defaultdict(set)
     for source, stages in EXTRA_SOURCES.items():
@@ -40,11 +62,7 @@ def stage_sources():
     for stage in STAGES:
         plan = PLANS / f"d67-etap{stage}"
         ids = {row["manifest"] for row in read_csv(plan / "cache.csv")}
-        ids.update(
-            f'gugik-{row["paczka"]}-{row["teryt"]}'
-            for row in read_csv(plan / "paczki-powiatowe.csv")
-            if row["status"] == "LOKALNIE"
-        )
+        ids.update(county_source_ids(plan / "paczki-powiatowe.csv"))
         for row in read_csv(plan / "queue.csv"):
             availability = MANIFESTS / f'{row["tile"]}.gugik-availability.json'
             if availability.is_file():
@@ -84,4 +102,8 @@ def render_index(stages_by_id):
 
 
 if __name__ == "__main__":
-    INDEX.write_text(render_index(stage_sources()), encoding="utf-8", newline="\n")
+    try:
+        index = render_index(stage_sources())
+    except ValueError as error:
+        raise SystemExit(str(error)) from None
+    INDEX.write_text(index, encoding="utf-8", newline="\n")

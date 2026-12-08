@@ -1,3 +1,6 @@
+import runpy
+import shutil
+
 import pytest
 
 from stage_sources import INDEX, MANIFESTS, PLANS, ROOT, STAGES, read_csv, read_json, render_index, stage_sources
@@ -13,6 +16,37 @@ PRODUCT_NOTICES = {
     "Budynki3D LoD2": "LoD2 (2017)",
     "PRG": "Państwowy Rejestr Granic (PRG)",
 }
+
+
+@pytest.mark.parametrize("status", ["LOKLANIE", ""])
+@pytest.mark.parametrize("previous_index", [None, b"previous index\r\n"])
+def test_invalid_county_status_stops_cli_before_index_write(tmp_path, status, previous_index):
+    script = tmp_path / "tools/licenses/stage_sources.py"
+    script.parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / "tools/licenses/stage_sources.py", script)
+
+    plan = tmp_path / "Data/Plans/d67-etap1"
+    plan.mkdir(parents=True)
+    (plan / "cache.csv").write_text("manifest\n", encoding="utf-8")
+    table = plan / "paczki-powiatowe.csv"
+    table.write_text(
+        'region,teryt,paczka,status\n"first\ntile",2002,bdot10k,LOKALNIE\n\n'
+        f'"second\ntile",2008,bdot10k,{status}\n',
+        encoding="utf-8-sig",
+    )
+    index = tmp_path / "docs/LICENSES-ETAPY.md"
+    index.parent.mkdir()
+    if previous_index is not None:
+        index.write_bytes(previous_index)
+
+    with pytest.raises(SystemExit) as failure:
+        runpy.run_path(str(script), run_name="__main__")
+
+    assert failure.value.code == f"{table}:5: invalid status {status!r}; expected 'LOKALNIE'"
+    if previous_index is None:
+        assert not index.exists()
+    else:
+        assert index.read_bytes() == previous_index
 
 
 def test_stage_manifests_have_registered_and_visible_attributions():
