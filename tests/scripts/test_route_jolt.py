@@ -58,6 +58,38 @@ def test_duplicate_csv_header_rejects_ranking(tmp_path, monkeypatch, capsys, col
     assert f"{trace}: duplicate CSV column(s): {column}" in result.err
 
 
+@pytest.mark.parametrize(("header_extra", "first_extra", "third_extra", "error_line"), [
+    ("retarder_cmd", '0', '0', None),
+    ("retarder_cmd", '"0"', '"0"', None),
+    ("retarder_cmd", '"meta,1\nsecond ""line"""', '0', None),
+    ("retarder_cmd", '0', '"0', 4),
+    ("retarder_cmd", '0', '"0.0"2', 4),
+    ("retarder_cmd", '"meta,1\nsecond ""line"""', '"broken\nrecord"x', 5),
+    ('"retarder_cmd"x', '0', '0', 1),
+])
+def test_csv_quoting(tmp_path, monkeypatch, capsys, header_extra, first_extra, third_extra, error_line):
+    trace = tmp_path / "quoted drive.csv"
+    extras = (first_extra, "0", third_extra, "0", "0")
+    rows = (f"{i / 100:.2f},{velocity},0,0,{100 + i},36,0,0,0,0,35000,0.06,1,{extra}"
+            for i, (velocity, extra) in enumerate(zip((10, 10.05, 10.10, 10.90, 10.95), extras)))
+    trace.write_text("\n".join((f"{HEADER},{header_extra}", *rows)) + "\n", encoding="ascii")
+
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(trace)])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+
+    result = capsys.readouterr()
+    if error_line is not None:
+        assert exc.value.code == 2
+        assert result.out == ""
+        assert f"{trace}: CSV line {error_line}: invalid CSV syntax:" in result.err
+    else:
+        assert exc.value.code == 0
+        assert result.err == ""
+        assert "5 samples, t 0.04 s, route_s 104 m; 4 valid steps" in result.out
+        assert "max 0.800 m/s" in result.out
+
+
 @pytest.mark.parametrize(("times", "args"), [
     (("0.01", "0.02", "10.02", "10.03"), ()),
     (("0.02", "0.04", "10.04", "10.06"), ("--step-seconds", "0.02")),

@@ -15,6 +15,7 @@ Prints the largest per-step body velocity changes |dv| (m/s per physics step) wi
 Time breaks are listed separately. With --wheels, shows compression / load / surface in the worst step's segment.
 If there are no valid steps, reports the CSV path and expected time step and exits 1.
 Duplicate headers for columns used by the report cause exit 2 before any samples are analyzed.
+Malformed CSV quoting causes exit 2 with the physical line where the record starts, before ranking.
 Rows with a different field count than the header split segments and cause exit 1 after reporting valid steps.
 Invalid velocity samples split segments and cause exit 1 after reporting the valid steps.
 Invalid timestamps split segments, mark the report as partial and cause exit 1.
@@ -72,10 +73,22 @@ def main() -> int:
         ap.error(f"--step-seconds must be finite and at least {CSV_TIME_RESOLUTION_S} s")
     if a.top < 0:
         ap.error("--top must be non-negative")
+
+    def csv_records(reader):
+        while True:
+            line = reader.line_num + 1
+            try:
+                fields = next(reader, None)
+            except csv.Error as exc:
+                ap.error(f"{a.csv}: CSV line {line}: invalid CSV syntax: {exc}")
+            if fields is None:
+                return
+            yield line, fields
+
     velocity_columns = ("vel_x", "vel_y", "vel_z")
     with open(a.csv, newline="") as f:
-        reader = csv.reader(f)
-        headers = next(reader, [])
+        records = csv_records(csv.reader(f, strict=True))
+        _, headers = next(records, (1, []))
         used_columns = {"t", *velocity_columns, "route_s", "speed_kmh", "pitch_deg", "x", "y", "z"}
         wheels = []
         if a.wheels:
@@ -97,8 +110,7 @@ def main() -> int:
             print(f"  {a.csv}: no wheel data for --wheels")
         samples = []
         invalid_widths = 0
-        line = reader.line_num + 1
-        for fields in reader:
+        for line, fields in records:
             # Skip blank and comment-only records. A timestamp with sample data must be checked.
             if fields and not (fields[0].lstrip().startswith("#") and not any(fields[1:])):
                 if len(fields) == len(headers):
@@ -108,7 +120,6 @@ def main() -> int:
                     # Preserve the sample position so analysis cannot bridge this row.
                     samples.append((line, None))
                     invalid_widths += 1
-            line = reader.line_num + 1
     if not all(column in headers for column in velocity_columns):
         raise SystemExit("no vel_x/vel_y/vel_z columns - record with a build that has them (telemetry=1)")
     if "t" not in headers:
