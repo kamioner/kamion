@@ -5372,3 +5372,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio i cztery wymagane pliki GIS 749/749 z jednym ostrzeżeniem Welch, perf 288/288. WYNIKI i dowody skopiowano centralnie. Zweryfikowano SHA-256 kopii i wszystkie odsyłacze w raporcie. Unity i player #12 mają status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. `git log --oneline 29ac76e43..codex-b808-s25` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b808-s25/WYNIKI.md'`.
+
+## codex-b811-s25 · B-811
+
+- Krok 1. Raport rundy 202, HANDOVER i kod potwierdzają otwarte B-811: eksporter liczy usterki równolegle, a raport nie uzgadnia sum przed zwolnieniami.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b811-s25/proba.ps1 -Etap przed`.
+
+- Krok 2. CLI przed zmianą: pięć niespójnych audytów dało PASS/0; pełne próbki uszkodzonego słupka i dodatni licznik renderera dały FAIL/1.
+- Następny krok: po dodaniu bilansu uruchomić `pwsh -NoProfile -File artifacts/codex-b811-s25/proba.ps1 -Etap po`.
+
+- Krok 3. Dodano niezależny bilans floating/sunk z całej listy oraz diagnostykę podpisanej różnicy w JSON i Markdown. Dodano regresje CLI i kontrolę limitu prezentacji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -m pytest -q tests/gate3/test_ground_coverage.py`.
+
+- Krok 4. PASS offline: pięć fałszywych PASS/0 zmieniło się na FAIL/1, kontrole bez zmian. Test celowany 25/25; Gate 3 i budżety GIS 330 PASS, 6 SKIP. Obejrzano syntetyczne PNG High clear/overcast o identycznych SHA przed i po. Unity nieuruchomione; kafle: 0.
+- Następny krok lidera po publikacji #12: `git show 26837218c; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b811-s25/WYNIKI.md'` i odbiór na istniejącym imporcie według raportu.

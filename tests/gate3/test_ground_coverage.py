@@ -1,10 +1,13 @@
 """Ground-probe coverage and object placement are independent Gate 3 checks."""
 import importlib.util
+import json
 from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
-pytest.importorskip("PIL.Image")
+Image = pytest.importorskip("PIL.Image")
 REPO = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("gate3_evidence", REPO / "scripts" / "gate3_evidence.py")
 ge = importlib.util.module_from_spec(spec)
@@ -81,3 +84,76 @@ def test_renderer_counts_fail_independently_of_examples(audit, kind, example_ret
     assert result["verdict"] == "FAIL"
     assert result[f"renderers_{kind}"] == 1
     assert result["failing_renderers"] == audit["offenders"]
+
+
+@pytest.mark.parametrize(("kind", "total", "names", "code", "difference"), [
+    ("floating", 1, [], 1, -1),
+    ("sunk", 1, [], 1, -1),
+    ("floating", 1, None, 1, -1),
+    ("floating", 0, ["signal_head"], 1, 1),
+    ("floating", 2, ["signal_head"], 1, -1),
+    ("floating", 2, ["signal_head", "bollard"], 1, 0),
+    ("sunk", 1, ["bollard"], 1, 0),
+    ("floating", 1, ["signal_head"], 0, 0),
+    ("sunk", 1, ["tree_oak"], 0, 0),
+    ("floating", 0, None, 0, 0),
+])
+def test_instance_defect_totals_in_cli(tmp_path, valid_audit, kind, total, names, code, difference):
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "eye"}]}', encoding="utf-8")
+    for light, colour in (("clear", "gray"), ("overcast", "silver")):
+        render = tmp_path / "renders" / f"High-{light}" / "eye.png"
+        render.parent.mkdir(parents=True)
+        Image.new("RGB", (4, 4), colour).save(render)
+
+    audit = json.loads(valid_audit.read_text(encoding="utf-8"))
+    counter = f"instances_{kind}"
+    audit["ground_check"].update(instances_probed=2 if total or names else 0)
+    audit["ground_check"][counter] = total
+    if names is not None:
+        audit["prototype_ground"] = [
+            {"name": name, "floating": int(kind == "floating"), "sunk": int(kind == "sunk"),
+             "max_bottom_above_ground_m": 0.4 if kind == "floating" else 0.0,
+             "max_sunk_depth_m": 0.8 if kind == "sunk" else 0.0}
+            for name in names
+        ]
+    valid_audit.write_text(json.dumps(audit), encoding="utf-8")
+
+    cli = subprocess.run(
+        [sys.executable, "-B", str(REPO / "scripts/gate3_evidence.py"), "--repo", str(tmp_path),
+         "--out", str(tmp_path), "--phone-dir", str(tmp_path / "phone"), "--region", "test",
+         "--tiers", "High", "--lightings", "clear,overcast"],
+        capture_output=True, text=True, check=False,
+    )
+    assert cli.returncode == code, cli.stderr
+    result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
+    markdown = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
+    ground = result["checks"]["objects_vs_terrain"]
+    assert result["overall"] == ground["verdict"] == ("FAIL" if code else "PASS")
+    assert all(verdict == "PASS" for key, verdict in result["verdicts"].items() if key != "objects_vs_terrain")
+    assert ground["instances_ground_hits"] == audit["ground_check"]["instances_probed"]
+    if difference:
+        assert ground["instance_count_mismatches"] == {
+            counter: {"audit_total": total, "prototype_sum": total + difference, "difference": difference},
+        }
+        assert f"`{counter}`: audit total {total}, `prototype_ground` sum {total + difference}" in markdown
+        assert f"difference (prototype sum − audit total) {difference:+d}" in markdown
+        assert ground["exempt_prototypes"] == []
+    else:
+        assert ground["instance_count_mismatches"] == {}
+        assert "FAIL instance count mismatch" not in markdown
+
+
+def test_instance_defect_totals_use_rows_beyond_report_cap(audit):
+    audit["ground_check"].update(instances_probed=41, instances_floating=41)
+    audit["prototype_ground"] = [
+        {"name": f"signal_head_{index}", "floating": 1, "sunk": 0, "max_bottom_above_ground_m": 0.4}
+        for index in range(41)
+    ]
+
+    result = ge.check_ground(audit)
+
+    assert result["verdict"] == "PASS"
+    assert result["instance_count_mismatches"] == {}
+    assert len(result["exempt_prototypes"]) == 40

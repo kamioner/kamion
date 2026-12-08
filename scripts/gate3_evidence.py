@@ -415,13 +415,23 @@ def check_meshes(audit: dict) -> dict:
 def check_ground(audit: dict) -> dict:
     g = audit["ground_check"]
     rows = audit.get("prototype_ground", [])
+    instance_count_mismatches = {}
+    for kind in ("floating", "sunk"):
+        counter = f"instances_{kind}"
+        prototype_sum = sum(row[kind] for row in rows)
+        if prototype_sum != g[counter]:
+            instance_count_mismatches[counter] = {
+                "audit_total": g[counter], "prototype_sum": prototype_sum,
+                "difference": prototype_sum - g[counter],
+            }
     bad_protos, exempt = [], []
-    for r in rows:
-        if r["floating"] + r["sunk"] == 0:
-            continue
-        mounted = ELEVATED_BY_DESIGN.search(r["name"]) and r["sunk"] == 0
-        planted = VEGETATION.search(r["name"]) and r["floating"] == 0 and r.get("max_sunk_depth_m", 99) <= VEGETATION_SUNK_OK_M
-        (exempt if mounted or planted else bad_protos).append(r)
+    if not instance_count_mismatches:
+        for r in rows:
+            if r["floating"] + r["sunk"] == 0:
+                continue
+            mounted = ELEVATED_BY_DESIGN.search(r["name"]) and r["sunk"] == 0
+            planted = VEGETATION.search(r["name"]) and r["floating"] == 0 and r.get("max_sunk_depth_m", 99) <= VEGETATION_SUNK_OK_M
+            (exempt if mounted or planted else bad_protos).append(r)
     ren_bad = [o for o in audit["offenders"] if o["kind"].startswith("renderer_")]
     exempt_names = {r["name"] for r in exempt}
     inst_bad = [o for o in audit["offenders"] if o["kind"].startswith("instance_") and o["name"] not in exempt_names]
@@ -429,10 +439,11 @@ def check_ground(audit: dict) -> dict:
     instance_coverage_failed = g["instances_probed"] > 0 and instance_hits == 0
     # The audit shares a capped example list between renderers and instances.
     renderer_placement_failed = g["renderers_floating"] > 0 or g["renderers_sunk"] > 0
-    fail = bool(bad_protos or renderer_placement_failed or g["renderers_no_ground"] == g["renderers_checked"] > 0
+    fail = bool(instance_count_mismatches or bad_protos or renderer_placement_failed or g["renderers_no_ground"] == g["renderers_checked"] > 0
                 or instance_coverage_failed)
     return {"verdict": "FAIL" if fail else "PASS",
             "rule": "ground = terrain + road-surface colliders (cooked like the player does); floating = lowest point > 0.30 m above the surface below it (renderers: no probe of 5 touches); sunk = ground above the lowest point by > 0.60 m with nothing below. "
+                    "Instance defect totals must match the full prototype list before exemptions. "
                     "Exempt: prototypes mounted by design (" + ELEVATED_BY_DESIGN.pattern + f") from 'floating'; planted vegetation sunk <= {VEGETATION_SUNK_OK_M} m. Chunk-wide merged meshes (> 60 m) cannot be tested per building and are skipped. "
                     "Renderer placement uses the full audit counts. The audit caps the shared list of examples. "
                     "Coverage fails if any sampled group (renderers or instances) has zero ground hits.",
@@ -440,7 +451,7 @@ def check_ground(audit: dict) -> dict:
             "probe": g.get("probe"), "renderers_checked": g["renderers_checked"], "renderers_floating": g["renderers_floating"], "renderers_sunk": g["renderers_sunk"],
             "renderers_no_ground": g["renderers_no_ground"], "instances_probed": g["instances_probed"], "instances_floating": g["instances_floating"],
             "instances_sunk": g["instances_sunk"], "instances_no_ground": g["instances_no_ground"],
-            "instances_ground_hits": instance_hits,
+            "instances_ground_hits": instance_hits, "instance_count_mismatches": instance_count_mismatches,
             "failing_prototypes": bad_protos[:25], "exempt_prototypes": [{"name": r["name"], "floating": r["floating"], "sunk": r["sunk"], "max_above_m": r["max_bottom_above_ground_m"], "max_sunk_m": r.get("max_sunk_depth_m", 0)} for r in exempt][:40],
             "failing_renderers": ren_bad[:25], "failing_instance_examples": inst_bad[:15]}
 
@@ -904,6 +915,10 @@ def write_md(res: dict, out: Path):
                   f"{c['instances_no_ground']} without ground, {c['instances_floating']} floating, {c['instances_sunk']} sunk.", ""]
             if c["instances_probed"] > 0 and c["instances_ground_hits"] == 0:
                 L.append("- FAIL instance coverage: no ground hit in any instance probe.")
+            for counter, counts in c["instance_count_mismatches"].items():
+                L.append(f"- FAIL instance count mismatch `{counter}`: audit total {counts['audit_total']}, "
+                         f"`prototype_ground` sum {counts['prototype_sum']}, "
+                         f"difference (prototype sum − audit total) {counts['difference']:+d}.")
             L += [f"- FAIL prototype {r['name']}: floating {r['floating']}, sunk {r['sunk']}, max above ground {r['max_bottom_above_ground_m']} m" for r in c["failing_prototypes"][:12]]
             L += [f"- FAIL renderer {r['name']}: {r['detail']}" for r in c["failing_renderers"][:12]]
             if c["exempt_prototypes"]:
