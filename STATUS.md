@@ -5034,3 +5034,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano wykrywanie powtórzeń czterech pól kontraktu D83 i próby CLI dla obu ścieżek konfiguracji. Okna w diagnostyce są numerowane od 1.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy pcperf i cztery bramki budżetowe GIS dały 723/723. Odtworzono 20 prób CLI przed i po. Obejrzano planszę D83 oraz archiwalne kadry High clear i overcast. Pierwszą próbę przerwał brak NumPy w podprocesie, po zachowaniu PYTHONPATH z wgpy porównanie przeszło.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'` oraz `Push-Location tools/perf` i uruchomienie `wgpy.cmd -B -m pytest -q` z PYTHONPATH obejmującym `tools/perf` i `tools/perf/src`.
