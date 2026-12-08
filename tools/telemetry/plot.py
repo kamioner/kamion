@@ -14,6 +14,7 @@ Tractor wheels are ordered front left/right, then rear left/right; trailer wheel
 panels in axle order, left before right.
 Duplicate header fields and rows with a different number of fields than the header are rejected (exit 2).
 Numeric plot fields present in the CSV must contain finite values in every sample (exit 2).
+If present, config_id and commit must each stay constant throughout the trace (exit 2).
 Batches with colliding PNG paths are rejected before writing any plots (exit 2).
 """
 from __future__ import annotations
@@ -59,7 +60,7 @@ PLOT_COLUMNS = frozenset({
 
 
 class TelemetryFormatError(ValueError):
-    """The CSV cannot be plotted without losing sample alignment."""
+    """The CSV does not meet the plotting format requirements."""
 
 
 def finite_sample(path: Path, line_number: int, name: str, raw: str) -> float:
@@ -110,7 +111,13 @@ def load(path: Path) -> tuple[dict[str, np.ndarray], dict[str, str]]:
     for j, name in enumerate(header):
         vals = [r[j] for r in body]
         if name in ("config_id", "commit"):
-            meta[name] = vals[0] if vals else ""
+            first = vals[0] if vals else ""
+            for line_number, value in zip(line_numbers, vals):
+                if value != first:
+                    raise TelemetryFormatError(
+                        f"{path}: line {line_number}: field {name!r} differs from its first sample"
+                    )
+            meta[name] = first
             continue
         if name in numeric_fields:
             cols[name] = np.array([

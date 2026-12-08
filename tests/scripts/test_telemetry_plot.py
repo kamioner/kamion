@@ -89,6 +89,53 @@ def test_full_trace_retains_samples_and_literal_metadata(tmp_path):
 
 
 @pytest.mark.parametrize(
+    ("config", "commit", "field"),
+    [
+        ("other", "0012345", "config_id"),
+        ("tractor\ntrailer", "12345", "commit"),
+        ("other", "12345", "config_id"),
+        ("", "0012345", "config_id"),
+        ("tractor\ntrailer", "", "commit"),
+    ],
+)
+def test_changed_metadata_reports_physical_line_and_preserves_output(tmp_path, capsys, config, commit, field):
+    source = tmp_path / "trace.csv"
+    with source.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["t", "config_id", "commit"])
+        writer.writerow([0, "tractor\ntrailer", "0012345"])
+        writer.writerow([1, config, commit])
+        writer.writerow([2, "tractor\ntrailer", "0012345"])
+
+    out = source.with_suffix(".png")
+    assert plot.main([str(source)]) == 2
+    captured = capsys.readouterr()
+    assert not captured.out
+    assert captured.err.strip() == f"{source}: line 4: field {field!r} differs from its first sample"
+    assert not out.exists()
+
+    out.write_bytes(b"existing plot")
+    assert plot.main([str(source)]) == 2
+    assert out.read_bytes() == b"existing plot"
+
+
+@pytest.mark.parametrize(
+    ("csv_text", "metadata"),
+    [
+        ("t\n0\n1\n", {}),
+        ("t,commit\n0,0012345\n1,0012345\n", {"commit": "0012345"}),
+        ("t,config_id,commit\n0,,\n1,,\n", {"config_id": "", "commit": ""}),
+    ],
+)
+def test_optional_metadata_preserves_constant_literal_values(tmp_path, csv_text, metadata):
+    source = tmp_path / "trace.csv"
+    source.write_text(csv_text, encoding="utf-8")
+
+    _, meta = plot.load(source)
+    assert meta == metadata
+
+
+@pytest.mark.parametrize(
     ("name", "value"),
     [
         ("retarder_lever", ""),
