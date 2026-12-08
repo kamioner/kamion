@@ -5190,3 +5190,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 624/624 z jednym ostrzeżeniem Welch. Raport i dowody opublikowano w obu katalogach artefaktów. SHA-256 zweryfikowano dla 61 plików. Unity i regeneracja kafli: 0.
 - Następny krok lidera po publikacji #12: git log --oneline 09c7933ba..codex-b791-s25, po integracji pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b791-s25/proba.ps1 -RunDir '<zapis Win64 High60 #12>' -OutDir artifacts/b791-odbior-12.
+
+## codex-b793-s25
+
+- Krok 1. HANDOVER, raporty i kod potwierdzają otwarte B-793. W sondzie wyjściowej oba błędne przypięcia dają kod 0. Podstawienie sąsiedniego NMT zmniejsza indeks z 275 do 274 wpisów.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b793-s25/proba.py artifacts/codex-b793-s25/dowody/po po`.
+
+- Krok 2. Walidator porównuje produkt i region źródła z kluczem datasets i kaflem kolejki. Dodano regresje dla obu błędnych przypięć, przy braku indeksu i z wcześniejszym plikiem.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/licenses/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda D67 zaliczona w 6 wariantach. Oba uszkodzenia dają kod 1, przy poprawnych danych indeks zachowuje 275 wpisów i SHA-256. Obejrzano PNG przed/po i archiwalne kadry High clear oraz overcast.
+- Następny krok: `Get-Content artifacts/codex-b793-s25/dowody/pytest-licenses-gis.log, artifacts/codex-b793-s25/dowody/pytest-perf.log, artifacts/codex-b793-s25/dowody/pytest-audio.log -Tail 10`, po zakończeniu opublikować WYNIKI.md.
+
+- Krok 4. Licencje 96/96, GIS 77/77, perf 288/288, audio 624/624 z jednym ostrzeżeniem Welch. Raport i dowody są w obu katalogach artefaktów. Zweryfikowano SHA-256 62 plików. Unity i regeneracja kafli: 0.
+- Następny krok lidera po publikacji #12: git log --oneline e28111930..codex-b793-s25, następnie sonda po i kontrola sekcji GUGiK w playerze Win64 według WYNIKI.md.
