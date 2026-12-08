@@ -4917,3 +4917,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 175 i ADR 0004/0328. W bazie fd109b5f1 wytypowano dwa przypadki do odtworzenia: utrata kontekstu koła i fizycznie ucięty kontener WAV.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r176-s25/proba.py`.
+
+## codex-backlog-r176-s25 · próby bazowe
+
+- Krok 2. CLI przyjmuje WAV z ubytkiem 44 100 próbek i bez diagnozy traci całe koło po usunięciu samego obciążenia. Zapisano dane wejściowe, wyjścia i porównania PNG.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_route_jolt.py tools/audio/tests/test_voice_qa.py`.
