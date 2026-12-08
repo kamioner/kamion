@@ -2,7 +2,8 @@ r"""Summary of all open reference manifests: images per source, licences, author
 
   uv run --project tools/refs python tools/refs/summarize.py [--md]  # --md prints the per-source Markdown rows
 Writes artifacts/refs/open_sources_coverage.json (shot nr -> {source: count}) for the lead.
-Shot coverage follows PHOTO-LIST.md and counts each manifest image once per active shot.
+Shot coverage follows PHOTO-LIST.md and counts each readable local image once per active shot.
+The inventory counts manifest records, including municipal GeoJSON layers.
 """
 from __future__ import annotations
 
@@ -12,21 +13,47 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from PIL import Image
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import refs_common as rc  # noqa: E402
 
-SOURCES = ["kartaview", "panoramax", "commons", "openverse", "gugik-ortho", "bialystok-open-data"]
+IMAGE_SOURCES = ("kartaview", "panoramax", "commons", "openverse", "gugik-ortho")
+SOURCES = (*IMAGE_SOURCES, "bialystok-open-data")
+
+
+def image_issue(source_dir: Path, filename: str | None) -> str | None:
+    if not isinstance(filename, str) or not filename.strip():
+        return "missing_file_path"
+    try:
+        with Image.open(source_dir / filename) as image:
+            image.load()
+    except FileNotFoundError:
+        return "missing_file"
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+        return "unreadable_image"
+    return None
 
 
 def summarize(raw_root: Path = rc.RAW_ROOT):
     pts = rc.parse_photo_list()
     out, cov = {}, {p["nr"]: {} for p in pts}
     for s in SOURCES:
-        ents = rc.load_manifest(raw_root / s / "manifest.jsonl")
+        source_dir = raw_root / s
+        ents = rc.load_manifest(source_dir / "manifest.jsonl")
         lic = Counter(e.get("license_key") for e in ents.values())
-        shot_counts = rc.coverage_row(pts, ents)
+        images, issues = {}, []
+        if s in IMAGE_SOURCES:
+            for entry_id, entry in ents.items():
+                filename = entry.get("file")
+                reason = image_issue(source_dir, filename)
+                if reason:
+                    issues.append({"id": entry_id, "file": filename, "reason": reason})
+                else:
+                    images[entry_id] = entry
+        shot_counts = rc.coverage_row(pts, images)
         out[s] = {"count": len(ents), "licenses": dict(lic), "authors": len({e.get("author") for e in ents.values()}),
-                  "shots_with_images": sorted(n for n, count in shot_counts.items() if count)}
+                  "shots_with_images": sorted(n for n, count in shot_counts.items() if count), "image_issues": issues}
         for n in out[s]["shots_with_images"]:
             cov[n][s] = shot_counts[n]
     return out, cov
@@ -39,6 +66,8 @@ def main(argv=None):
     out, cov = summarize()
     for s, v in out.items():
         print(f"{s}: {v['count']} items, licences {v['licenses']}, {v['authors']} authors, shots {len(v['shots_with_images'])}/{len(cov)}")
+        for issue in v["image_issues"]:
+            print(f"[{s}] file {issue['file']!r} (id {issue['id']}): {issue['reason']}", file=sys.stderr)
     street = [s for s in ("kartaview", "panoramax", "commons")]
     none = [n for n, c in cov.items() if not any(c.get(s) for s in street)]
     print("shots without street-level/Commons image:", none)

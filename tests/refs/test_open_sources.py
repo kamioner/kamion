@@ -136,13 +136,15 @@ def test_summary_counts_unique_images_for_active_shots(tmp_path, monkeypatch, ca
     monkeypatch.setattr(rc, "parse_photo_list", lambda: points)
     raw_root = tmp_path / "raw"
     rc.write_manifest(raw_root / "commons" / "manifest.jsonl", {
-        "shared": {"id": "shared", "shots": [4, 4, 88, 101], "license_key": "cc0", "author": "A"},
-        "extra": {"id": "extra", "shots": [101], "license_key": "cc0", "author": "A"},
-        "historical": {"id": "historical", "shots": [88], "license_key": "by", "author": "B"},
+        "shared": {"id": "shared", "file": "shared.jpg", "shots": [4, 4, 88, 101], "license_key": "cc0", "author": "A"},
+        "extra": {"id": "extra", "file": "extra.jpg", "shots": [101], "license_key": "cc0", "author": "A"},
+        "historical": {"id": "historical", "file": "old.jpg", "shots": [88], "license_key": "by", "author": "B"},
     })
     rc.write_manifest(raw_root / "panoramax" / "manifest.jsonl", {
-        "one": {"id": "one", "shots": [101], "license_key": "by", "author": "C"},
+        "one": {"id": "one", "file": "one.jpg", "shots": [101], "license_key": "by", "author": "C"},
     })
+    for relative_path in ("commons/shared.jpg", "commons/extra.jpg", "commons/old.jpg", "panoramax/one.jpg"):
+        (raw_root / relative_path).write_bytes(jpg_bytes())
     summarize = summary.summarize
     monkeypatch.setattr(summary, "summarize", lambda: summarize(raw_root))
     monkeypatch.setattr(rc, "ART_ROOT", tmp_path)
@@ -152,6 +154,7 @@ def test_summary_counts_unique_images_for_active_shots(tmp_path, monkeypatch, ca
     report = json.loads((tmp_path / "open_sources_coverage.json").read_text(encoding="utf-8"))
     assert report["summary"]["commons"] == {
         "count": 3, "licenses": {"cc0": 2, "by": 1}, "authors": 2, "shots_with_images": [4, 101],
+        "image_issues": [],
     }
     assert report["per_shot"] == {"4": {"commons": 1}, "101": {"commons": 2, "panoramax": 1}, "103": {}}
     for source, stats in report["summary"].items():
@@ -160,6 +163,69 @@ def test_summary_counts_unique_images_for_active_shots(tmp_path, monkeypatch, ca
         ]
     assert report["no_street_or_commons"] == [103]
     assert "shots 2/3" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("damage", "extra_photo", "reason"), [
+    ("missing", False, "missing_file"),
+    ("short_header", False, "unreadable_image"),
+    ("short_pixels", False, "unreadable_image"),
+    ("missing", True, "missing_file"),
+])
+def test_summary_coverage_uses_readable_images(tmp_path, monkeypatch, capsys, damage, extra_photo, reason):
+    from PIL import Image
+
+    raw_root = tmp_path / "raw"
+    commons = raw_root / "commons"
+    entries = {
+        "4": {"id": "4", "file": "foto-4.jpg", "shots": [4], "license_key": "cc0"},
+        "33": {"id": "33", "file": "foto-33.jpg", "shots": [33], "license_key": "cc0"},
+    }
+    if extra_photo:
+        entries["extra"] = {"id": "extra", "file": "extra.jpg", "shots": [4], "license_key": "cc0"}
+    manifest = commons / "manifest.jsonl"
+    rc.write_manifest(manifest, entries)
+    original = manifest.read_bytes()
+    for entry in entries.values():
+        (commons / entry["file"]).write_bytes(jpg_bytes())
+    damaged = commons / "foto-4.jpg"
+    if damage == "missing":
+        damaged.unlink()
+    elif damage == "short_header":
+        damaged.write_bytes(jpg_bytes()[:24])
+    else:
+        damaged.write_bytes(jpg_bytes()[:-16])
+        with Image.open(damaged) as image:
+            with pytest.raises(OSError):
+                image.load()
+
+    city = raw_root / "bialystok-open-data"
+    city_manifest = city / "manifest.jsonl"
+    rc.write_manifest(city_manifest, {
+        "parki": {"id": "parki", "file": "parki.geojson", "author": "Miasto", "license_key": "unspecified"},
+    })
+    (city / "parki.geojson").write_text('{"type":"FeatureCollection","features":[]}', encoding="utf-8")
+    city_original = city_manifest.read_bytes()
+    summarize = summary.summarize
+    monkeypatch.setattr(summary, "summarize", lambda: summarize(raw_root))
+    monkeypatch.setattr(rc, "ART_ROOT", tmp_path)
+
+    summary.main([])
+
+    report = json.loads((tmp_path / "open_sources_coverage.json").read_text(encoding="utf-8"))
+    commons_stats = report["summary"]["commons"]
+    assert commons_stats["count"] == len(entries)
+    assert commons_stats["shots_with_images"] == ([4, 33] if extra_photo else [33])
+    assert commons_stats["image_issues"] == [{"id": "4", "file": "foto-4.jpg", "reason": reason}]
+    assert report["per_shot"]["33"] == {"commons": 1}
+    assert report["per_shot"]["4"] == ({"commons": 1} if extra_photo else {})
+    assert (4 in report["no_street_or_commons"]) == (not extra_photo)
+    assert len(report["per_shot"]) == 55
+    assert report["summary"]["bialystok-open-data"] == {
+        "count": 1, "licenses": {"unspecified": 1}, "authors": 1, "shots_with_images": [], "image_issues": [],
+    }
+    assert f"[commons] file 'foto-4.jpg' (id 4): {reason}" in capsys.readouterr().err
+    assert manifest.read_bytes() == original
+    assert city_manifest.read_bytes() == city_original
 
 
 def test_weak_shots(tmp_path):
