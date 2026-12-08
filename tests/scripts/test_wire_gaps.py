@@ -1,6 +1,8 @@
 import json
+import struct
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -339,6 +341,71 @@ def test_cli_opaque_rgba_matches_rgb(camera_folders):
     assert rgba_result.returncode == 0
     assert rgba_result.stderr == ""
     assert rgba_result.stdout == rgb_result.stdout
+
+
+def save_png16(path, samples, *, color_key=None):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    height, width, channels = samples.shape
+    header = struct.pack(">IIBBBBB", width, height, 16, 6 if channels == 4 else 2, 0, 0, 0)
+    trns = chunk(b"tRNS", struct.pack(">3H", *color_key)) if color_key is not None else b""
+    pixels = b"".join(b"\x00" + row.tobytes() for row in samples.astype(">u2"))
+    path.write_bytes(
+        b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + trns
+        + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b"")
+    )
+
+
+@pytest.mark.parametrize("role", ["on", "off", "solid"])
+@pytest.mark.parametrize("alpha", [65535, 65534, 65279])
+def test_cli_checks_native_alpha_in_each_role(camera_folders, role, alpha):
+    folders = camera_folders.values()
+    control = run_cli(folders, "--require-wire")
+    assert control.returncode == 0
+    _, good_line = control.stdout.splitlines()
+    path = camera_folders[role] / "a-gap.png"
+    with Image.open(path) as frame:
+        samples = np.asarray(frame.convert("RGBA"), dtype=np.uint16) * 257
+    samples[24, 38:48, 3] = alpha
+    save_png16(path, samples)
+
+    result = run_cli(folders, "--require-wire")
+    if alpha == 65535:
+        assert result.returncode == 0
+        assert result.stderr == ""
+        assert result.stdout == control.stdout
+    else:
+        assert result.returncode == 1
+        assert result.stdout.splitlines() == [good_line]
+        assert result.stderr.splitlines() == [
+            f"a-gap: non-opaque {role} PNG: {path} (expected a fully opaque frame)"
+        ]
+
+
+def test_cli_checks_native_rgb_color_key(camera_folders):
+    folders = camera_folders.values()
+    control = run_cli(folders, "--require-wire")
+    assert control.returncode == 0
+    _, good_line = control.stdout.splitlines()
+    path = camera_folders["off"] / "a-gap.png"
+    with Image.open(path) as frame:
+        samples = np.asarray(frame.convert("RGB"), dtype=np.uint16) << 8
+    color_key = (180 << 8, 180 << 8, (180 << 8) + 1)
+    save_png16(path, samples, color_key=color_key)
+    unused = run_cli(folders, "--require-wire")
+    assert unused.returncode == 0
+    assert unused.stderr == ""
+    assert unused.stdout == control.stdout
+
+    samples[24, 38:48] = color_key
+    save_png16(path, samples, color_key=color_key)
+    used = run_cli(folders, "--require-wire")
+    assert used.returncode == 1
+    assert used.stdout.splitlines() == [good_line]
+    assert used.stderr.splitlines() == [
+        f"a-gap: non-opaque off PNG: {path} (expected a fully opaque frame)"
+    ]
 
 
 def test_cli_checks_only_explicit_cameras(camera_folders):

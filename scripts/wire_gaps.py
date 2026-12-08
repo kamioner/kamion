@@ -14,7 +14,7 @@ gaps_bright_bg counts gaps only where the background is sky / light (>= 100 leve
 The sample_status is measured or no_wire_sample. A zero wire_px means the continuity,
 coverage and contrast metrics are null. A zero bright_bg_wire_px means gaps_bright_bg is null.
 With explicit camera IDs, only those cameras are checked. Otherwise, cameras are discovered in all three directories.
-Each camera needs all three readable PNGs with matching pixel dimensions and fully opaque decoded pixels.
+Each camera needs all three readable PNGs with matching pixel dimensions and fully opaque native pixels.
 Missing, unreadable, transparent or mismatched frames are reported to stderr and the affected camera is skipped.
 The command exits with status 1 if any camera fails validation or no cameras are discovered.
 --require-wire also returns status 1 if any checked camera has no measurable wire sample.
@@ -27,12 +27,16 @@ import argparse
 import hashlib
 import json
 import sys
-from contextlib import ExitStack
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageChops
 from scipy import ndimage as ndi
+
+try:
+    from png_opacity import has_transparent_pixels
+except ModuleNotFoundError:
+    from scripts.png_opacity import has_transparent_pixels
 
 LUMA_SCALE = 10_000
 DRAWN_MIN = 3 * LUMA_SCALE
@@ -57,31 +61,27 @@ def luminance_units(image):
 
 
 def _read_frames(on, off, solid, *, require_wire):
-    with ExitStack() as stack:
-        frames = {}
-        for role, path in {"on": on, "off": off, "solid": solid}.items():
-            try:
-                frame = stack.enter_context(Image.open(path))
+    frames = {}
+    for role, path in {"on": on, "off": off, "solid": solid}.items():
+        try:
+            with path.open("rb") as stream, Image.open(stream) as frame:
                 frame.load()
-                alpha = None
-                if "A" in frame.getbands():
-                    alpha = frame.getchannel("A")
-                elif "transparency" in frame.info:
-                    # Check the pixels that use a palette entry or transparent color.
-                    frame = frame.convert("RGBA")
-                    alpha = frame.getchannel("A")
-                rgb = frame.convert("RGB")
-            except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
-                raise FrameReadError(f"cannot read {role} PNG: {path}: {error}") from error
-            if alpha is not None and alpha.getextrema()[0] < 255:
-                raise FrameReadError(f"non-opaque {role} PNG: {path} (expected a fully opaque frame)")
-            frames[role] = rgb
-        if not (frames["on"].size == frames["off"].size == frames["solid"].size):
-            sizes = ", ".join(f"{role}={frame.width}x{frame.height}" for role, frame in frames.items())
-            raise FrameSizeMismatch(f"frame dimensions differ: {sizes}")
-        if require_wire and ImageChops.difference(frames["on"], frames["solid"]).getbbox() is None:
-            raise DuplicateWireFrames(f"identical decoded RGB in on PNG: {on} and solid PNG: {solid}")
-        return frames
+                transparent = has_transparent_pixels(frame, stream, path)
+                if not transparent:
+                    if frame.mode == "P" and "transparency" in frame.info:
+                        # Pillow expects palette transparency to go through RGBA.
+                        frame = frame.convert("RGBA")
+                    frames[role] = frame.convert("RGB")
+        except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
+            raise FrameReadError(f"cannot read {role} PNG: {path}: {error}") from error
+        if transparent:
+            raise FrameReadError(f"non-opaque {role} PNG: {path} (expected a fully opaque frame)")
+    if not (frames["on"].size == frames["off"].size == frames["solid"].size):
+        sizes = ", ".join(f"{role}={frame.width}x{frame.height}" for role, frame in frames.items())
+        raise FrameSizeMismatch(f"frame dimensions differ: {sizes}")
+    if require_wire and ImageChops.difference(frames["on"], frames["solid"]).getbbox() is None:
+        raise DuplicateWireFrames(f"identical decoded RGB in on PNG: {on} and solid PNG: {solid}")
+    return frames
 
 
 def measure(on, off, solid, *, require_wire=False):
