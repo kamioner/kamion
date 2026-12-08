@@ -4778,3 +4778,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b744-s25 · rozpoznanie
 - Historia audytu, HANDOVER i raporty potwierdzają otwarte B-744. Runda 169 odtworzyła pustą maskę zaliczaną jako PASS. Przejrzano ADR 0280 i przegląd felg s23.
 - Następny krok — przygotować próbki FBX i odtworzyć wynik bazowy poleceniem `blender -b --factory-startup --python-exit-code 2 --python artifacts/codex-b744-s25/proba.py -- przed`.
+
+### codex-b744-s25 · próby przed poprawką
+- Blender 4.2.16 LTS: oryginał 22 933 / 14 490, brak kół 0 / 0, zerowy Trim 22 933 / 0. Wszystkie trzy dały kod 0. Kontrole nakładania i czerwieni dały kod 1.
+- Następny krok — dodać bramkę pokrycia i uruchomić `blender -b --factory-startup --python-exit-code 2 --python artifacts/codex-b744-s25/proba.py -- po`.
