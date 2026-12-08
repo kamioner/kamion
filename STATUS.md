@@ -6,6 +6,8 @@
 - Następny krok: uzupełnić `import_info`, następnie `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
 - Krok 3. Audyt wybiera jawny Android lub ustawienia domyślne. Dla banków pojazdu zgłasza samą obecność override zgodnie z ADR 0286.
 - Następny krok: po regresji audio uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Testy audio 437/437, testy budżetowe 77/77.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','artifacts/codex-b743-s25/pomiar.py')`.
 
 # STATUS neon-avenue-s24 (szpalery drzew przy drodze — koniec „klonów bliźniaków”, dopisek ADR 0352)
 
