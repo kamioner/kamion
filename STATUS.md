@@ -5401,3 +5401,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. PASS offline. Cztery niekryjące kadry High clear i overcast zmieniły kod 0 na 1, zachowując po jednej niezależnej parze w JSON i podsumowaniu. Obie kryjące kontrole zachowały wyniki. Pytest 150/150, w tym cztery pliki budżetowe GIS.
 - Obejrzano obie plansze PNG. WYNIKI i dowody skopiowano centralnie, sprawdzono 92 kopie SHA-256 i 9 odsyłaczy. Świeże kadry #12 mają status UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git log --oneline 60cc78e10^..codex-b813-s25` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b813-s25/WYNIKI.md'`.
+
+## codex-b815-s25 · B-815
+
+- Krok 1. Raport rundy 204, HANDOVER, ADR 0341 i 0080 oraz historia kodu potwierdzają otwarte B-815. Pomiar i odcisk konwertują natywne I;16 bezpośrednio do RGB.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b815-s25/proba.py przed`.
+
+- Krok 2. Próba na archiwalnych kadrach High wykazała po 2 527 200 białych pikseli po podmianie każdej pogody. Obie podmiany razem dały fałszywy duplikat, kod 2 i 0 plików. Obejrzano PNG odczytu przed poprawką.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b815-s25/proba.py po`.
+
+- Krok 3. Odcisk RGB, metryki i podglądy korzystają ze wspólnej normalizacji do najbliższego poziomu 8-bit. Pytest pomiaru szyby: 60/60, w tym progi zaokrąglenia, obie strony A/B, powtórzenie między pogodami i natywny tRNS.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b815-s25/proba.py po`.
+
+- Krok 4. Próba po zmianie: każde z czterech wejść dało kod 0, cztery wiersze i te same SHA-256 dziewięciu plików. High clear i overcast zachowały 0 i 38 białych pikseli. Obejrzano PNG obu pogód.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b815-s25/pytest-budget-tmp tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Pytest: 137/137, w tym cztery wymagane pliki GIS. Raport i oglądane PNG zapisano lokalnie i centralnie; sprawdzono 86 kopii SHA-256 i 6 odsyłaczy. Świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git show e1d55a153` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b815-s25/WYNIKI.md'`; odbiór High clear i overcast według raportu.
