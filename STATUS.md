@@ -5176,3 +5176,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77, audio 615/615 z jednym ostrzeżeniem Welch. Raport i dowody opublikowano w obu katalogach artefaktów. SHA-256 zgodny dla 61 plików. Unity i regeneracja kafli: 0.
 - Następny krok lidera po publikacji #12: `git log --oneline 125ed79cf..codex-b789-s25`, a po integracji `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b789-s25/proba.ps1 po`. Odbiór logcat i planowe ujęcia High opisano w WYNIKI.md.
+
+## codex-b792-s25
+
+- Krok 1. Sprawdzono instrukcje, raporty i HANDOVER. B-792 otwarty. Lokalna sonda Gate 3 potwierdziła `PASS/0` i 1 zmierzony materiał dla `[null,5,5]`, `FAIL/1` dla `[5,5,5]` i `PASS/0` dla `[128,128,128]`.
+- Następny krok po wdrożeniu walidacji: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gate3/test_albedo.py`.
