@@ -5068,3 +5068,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa na kopiach `keylc80` z rundy 184. Wszystkie cztery warianty dały kod 0, pusty stderr i ten sam SHA-256 PNG.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_plot_input_feel.py`.
+
+- Krok 3. Włączono `csv.reader(strict=True)`, błędy składni raportują początek rekordu także przy nagłówku i polu wieloliniowym. Uzupełniono ADR 0312. Testy telemetrii 49/49.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-b778-s25/proba.py po`, następnie testy GIS, perf i audio.

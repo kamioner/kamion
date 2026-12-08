@@ -83,6 +83,34 @@ def test_invalid_plot_values_block_the_entire_batch(tmp_path, monkeypatch, capsy
     assert not out.exists()
 
 
+@pytest.mark.parametrize(("bad_field", "side", "line"), [
+    ('"0', "po", 1501),
+    ('"0"0', "po", 1501),
+    ('"0\n', "pojedynczy", 1501),
+    ('"kmh"0', "przed", 1),
+])
+def test_invalid_csv_syntax_blocks_the_entire_batch(tmp_path, monkeypatch, capsys, bad_field, side, line):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    dirs = [before] if side == "pojedynczy" else [before, after]
+    for directory in dirs:
+        write_trace(directory, "complete", times=(0, 1))
+        write_trace(directory, "invalid", times=range(1500))
+    path = (after if side == "po" else before) / "invalid.csv"
+    records = path.read_text().splitlines()
+    prefix, _ = records[line - 1].rsplit(",", 1)
+    records[line - 1] = f"{prefix},{bad_field}"
+    path.write_text("\n".join(records) + "\n")
+
+    with pytest.raises(SystemExit) as result:
+        run_plot(monkeypatch, dirs, "complete,invalid", out)
+
+    assert result.value.code == 2
+    error = capsys.readouterr().err
+    assert f"invalid ({side}): {path}: CSV line {line}: invalid CSV syntax:" in error
+    assert "Traceback" not in error
+    assert not out.exists()
+
+
 @pytest.mark.parametrize(("column", "side", "duplicate_first"), [
     ("articulation_deg", "po", False),
     ("articulation_deg", "po", True),
