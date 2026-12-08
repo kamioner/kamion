@@ -12,6 +12,9 @@
 - Krok 4. GIS 77/77, perf 288/288, audio 640/640 z jednym ostrzeżeniem istniejącego testu voice_qa. Sonda po poprawce daje 2 we wszystkich ośmiu wariantach B-800.
 - Następny krok: `Get-Content artifacts/codex-b800-s25/dowody/przed/pomiary.json, artifacts/codex-b800-s25/dowody/po/pomiary.json` dla obu etapów, porównać diagnostykę i zapisać planszę PNG.
 
+- Krok 5. Porównano 21 prób, w tym 8/8 kodów 0 → 2 i 13/13 identycznych stdout w kontroli. Archiwum bez planu daje 0. Obejrzano trzy PNG. WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b800-s25`, następnie planowy odbiór Win64 i High clear/overcast według `artifacts/codex-b800-s25/WYNIKI.md`.
+
 ## codex-b790-s25 · walidacja śladu wycieraczek
 
 - Krok 1. Przeczytano zasady, raport rundy 189 i ADR 0355. Raporty, HANDOVER i historia potwierdzają otwarte B-790. `zip` kończy walidację faz i nawrotu na ostatnim pełnym cyklu.
