@@ -4806,3 +4806,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r171-s25 · deduplikacja
 - Wykluczono pusty katalog GPS (B-305). Pozostały próby pokrycia ról lusterek i zakresu CLI miksu. Przejrzano ADR 0042, 0175 i 0148 pod kątem ich kontraktów.
 - Następny krok — `pwsh -NoProfile -File artifacts/codex-backlog-r171-s25/proba.ps1`.
+
+### codex-backlog-r171-s25 · próby CLI
+- Blender dał kod 0 dla sześciu, pięciu i zera ról przy niezmienionych FBX. Renderer miksu daje kod 0 bez zakresu i kod 2 dla obu opcji czasu, osobno i razem.
+- Następny krok — `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/physics/test_truck_regs.py`.
