@@ -5314,3 +5314,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Porównano audyt z 7ca8dfda5 na tym samym inwentarzu. FLAC 0/16 → 16/16, audio 237 → 253, zasoby 4581 → 4597. Przy pełnym rejestrze 16 potwierdzonych, przy kopii bez wzorców 16 unverified. Obejrzano planszę i archiwum High w obu pogodach.
 - Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b802-s25/WYNIKI.md'` i przejrzeć commit efbe9dfcf. Raport i dowody skopiowano oraz porównano SHA-256. Kafle do odświeżenia 0.
+
+## codex-b803-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 198 i ADR 0230. Historia, HANDOVER i raporty wskazują otwarte B-803. Generator pomija brak pliku dostępności przed sprawdzeniem metadanych produktu.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r198-s25/proba.py' artifacts/codex-b803-s25/dowody/przed`.
+
+- Krok 2. Sonda rundy 198 na kopii 36 tabel i 610 manifestów odtworzyła kod 0 oraz spadek 275 → 273. Generator offline nadaje identyfikatory `wave-offline-{product}-{tile}`, zapisywane jako `source_manifest` w metadanych produktów.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/licenses/tests/test_stage_sources.py`.
+
+- Krok 3. Generator sprawdza metadane NMT i ORTO przy braku pliku dostępności. Regresje obejmują każde przypięcie osobno, zachowanie starego indeksu, świeże uruchomienie, kafel z cache i nieprzypięty manifest.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/licenses/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Porównano CLI na kopiach wejścia. Kod 0/273 → 1/275 przy starym indeksie i 0/273 → 1/bez pliku przy pierwszym uruchomieniu. Pełne wejście zachowało 275 wpisów i 46 pozycji bez dostępności. Licencje 102/102, perf 288/288, obejrzano planszę i archiwum High.
+- Następny krok. `Get-Content artifacts/codex-b803-s25/dowody/pytest-gis.log,artifacts/codex-b803-s25/dowody/pytest-audio.log -Tail 10` po zakończeniu bieżących procesów i skopiować raport z dowodami.
+
+- Krok 5. GIS 77/77, audio 640/640 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 28 plików i cele odsyłaczy raportu. Świeże kadry High i wynik w playerze #12 mają status UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12. `git show 9b7bf8451` oraz `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b803-s25/WYNIKI.md'`.

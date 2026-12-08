@@ -108,6 +108,49 @@ def test_invalid_availability_stops_cli_before_index_write(tmp_path, datasets, d
         assert index.read_bytes() == previous_index
 
 
+@pytest.mark.parametrize(("filename", "product"), [("terrain.json", "nmt"), ("ortho.json", "orto")])
+@pytest.mark.parametrize("previous_index", [None, b"previous index\r\n"])
+def test_missing_availability_with_offline_pin_stops_cli_before_index_write(tmp_path, filename, product, previous_index):
+    script = tmp_path / "tools/licenses/stage_sources.py"
+    script.parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / "tools/licenses/stage_sources.py", script)
+
+    plan = tmp_path / "Data/Plans/d67-etap1"
+    plan.mkdir(parents=True)
+    (plan / "cache.csv").write_text("manifest\ngugik-nmt-cache\n", encoding="utf-8")
+    (plan / "paczki-powiatowe.csv").write_text("status\n", encoding="utf-8")
+    (plan / "queue.csv").write_text("tile\nawaiting-data\ncached\noffline\n", encoding="utf-8")
+
+    manifests = tmp_path / "Data/SourceManifests"
+    manifests.mkdir()
+    (manifests / "wave-offline-nmt-awaiting-data.json").write_text("{}", encoding="utf-8")
+    for tile, name, source in (
+        ("cached", "terrain.json", "gugik-nmt-cache"),
+        ("offline", filename, f"wave-offline-{product}-offline"),
+    ):
+        metadata = tmp_path / "Data/Regions" / tile / name
+        metadata.parent.mkdir(parents=True)
+        metadata.write_text(json.dumps({"source_manifest": source}), encoding="utf-8")
+
+    index = tmp_path / "docs/LICENSES-ETAPY.md"
+    index.parent.mkdir()
+    if previous_index is not None:
+        index.write_bytes(previous_index)
+
+    with pytest.raises(SystemExit) as failure:
+        runpy.run_path(str(script), run_name="__main__")
+
+    availability = manifests / "offline.gugik-availability.json"
+    assert failure.value.code == (
+        f"{availability}: stage 1, tile offline: missing availability for offline sources "
+        f"wave-offline-{product}-offline"
+    )
+    if previous_index is None:
+        assert not index.exists()
+    else:
+        assert index.read_bytes() == previous_index
+
+
 def test_stage_manifests_have_registered_and_visible_attributions():
     sources = stage_sources()
     assert INDEX.read_text(encoding="utf-8") == render_index(sources)
