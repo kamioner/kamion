@@ -5051,3 +5051,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby bazowe na parach WAV. 46 przypadków ujawniło brak diagnostyki, dwie kontrole zakresu przeszły. Log `artifacts/codex-b777-s25/dowody/pytest-przed.log`.
 - Następny krok po wdrożeniu parsera: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_clip_audit.py')`.
+
+- Krok 3. Audyt zapisuje diagnostykę powtórzeń w skutecznych ustawieniach GPS i zwraca kod 1 w trybie ścisłym po zapisie CSV. Testy celowane 96/96. Uzupełniono ADR 0328.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie bramki budżetowe GIS i testy perf z `tools/perf`.
