@@ -5054,3 +5054,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Skaner odczytuje pola po nazwach i odrzuca błędny nagłówek danego przebiegu, zachowując wyniki pozostałych. Testy celowane 60/60. Kontrakt opisano w ADR 0177.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie pełne zestawy perf i audio.
+
+- Krok 4. Powtórzono archiwalny Gate 3 Low B. Po poprawce pełne raporty zgadzają się dla obu układów, łącznie z czasami CPU/GPU i sąsiadami 5 skoków. Próby mieszane dają kod 1 i pełny raport kolejnego śladu. Obejrzano PNG przed/po i archiwum High.
+- Powtórzenie dowodu (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B ../../artifacts/codex-b776-s25/pomiar.py 'C:/Users/matma/Documents/Claude/kamion/artifacts'`. Następny krok: dopisać wynik końcowy audio po zakończeniu bieżącego procesu.
