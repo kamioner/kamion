@@ -4923,3 +4923,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Powtórzono 24 wywołania CLI i obejrzano plansze przed i po. W próbie nagłówka parser trafia na następny cudzysłów i zgłasza brak przecinka w linii 1. Skorygowano oczekiwany tekst w czterech próbach nagłówka.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Odbiór offline B-756 zaliczony. Pełny zestaw PC i cztery bramki GIS: 691, perf: 263, audio: 466. Zapisano WYNIKI.md, PNG i dowody CLI. Unity i świat: 0 uruchomień, brak kafli do odświeżenia.
+- Następny krok lidera po publikacji #12: `git log --oneline fd109b5f1..codex-b756-s25`, następnie przeliczyć komplet Win64 według WYNIKI.md.
