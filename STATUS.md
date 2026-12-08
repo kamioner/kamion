@@ -5088,3 +5088,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano bramkę długości sklejonego programu przed alokacją, pomiarem i zapisem, z dokumentacją ADR 0313 i testami wybranych okien WAV.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B', '-m', 'pytest', '-q', 'tools/audio/tests')`.
+
+- Krok 4. Pełny zestaw audio 615/615. Jedno ostrzeżenie z istniejącego testu voice_qa dotyczy rozmiaru okna Welch.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B', '-X', 'utf8', 'artifacts/codex-b781-s25/proba.py', 'po')`.
