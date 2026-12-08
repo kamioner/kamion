@@ -5034,3 +5034,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Walidacja pliku metadanych zachowuje audyt WAV po błędzie odczytu, dekodowania lub typu głównego. Uzupełniono ADR 0328 i dodano regresję dla ośmiu wariantów.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' oraz próby CLI na WAV rundy 182.
+
+- Krok 3. Testy audio 555/555, GIS 77/77, perf 263/263. Jedno ostrzeżenie Welch przy krótkiej próbie. Obejrzano archiwalne kadry DrivingLab High clear i overcast.
+- Następny krok: pwsh -NoProfile -File artifacts/codex-b774-s25/dowody/proba.ps1
