@@ -4926,3 +4926,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pomiar CLI w 11 wariantach potwierdził 9 diagnoz z kodem 2 i bez PNG oraz identyczne SHA-256 dla 2 poprawnych wykresów. Obejrzano PNG przed/po.
 - Następny krok po zakończeniu bieżących testów: `Get-Content artifacts/codex-b757-s25/pytest-audio.log,artifacts/codex-b757-s25/pytest-gis.log,artifacts/codex-b757-s25/pytest-perf.log -Tail 8`, następnie uzupełnić WYNIKI.md.
+
+- Krok 5. Pełne audio 479/479, GIS 77/77, perf 263/263. Slot heavy zwolniony. Raport i dowody skopiowane do centralnych artefaktów i sprawdzone przez SHA-256. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b757-s25`. Planowy odbiór kabiny Win64 i polecenia High clear/overcast zapisano w `artifacts/codex-b757-s25/WYNIKI.md`.
