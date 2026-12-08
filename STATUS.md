@@ -5198,3 +5198,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Walidator porównuje produkt i region źródła z kluczem datasets i kaflem kolejki. Dodano regresje dla obu błędnych przypięć, przy braku indeksu i z wcześniejszym plikiem.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/licenses/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda D67 zaliczona w 6 wariantach. Oba uszkodzenia dają kod 1, przy poprawnych danych indeks zachowuje 275 wpisów i SHA-256. Obejrzano PNG przed/po i archiwalne kadry High clear oraz overcast.
+- Następny krok: `Get-Content artifacts/codex-b793-s25/dowody/pytest-licenses-gis.log, artifacts/codex-b793-s25/dowody/pytest-perf.log, artifacts/codex-b793-s25/dowody/pytest-audio.log -Tail 10`, po zakończeniu opublikować WYNIKI.md.
