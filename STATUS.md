@@ -4867,3 +4867,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b752-s25 · próba bazowa
 - Sześć CSV dało kod 0. Odpięta naczepa pod obciążeniem oraz zmiana stanu w połowie okna dały po 1,00 w kolumnie squeal_v2.
 - Następny krok po wdrożeniu bramki sprzęgu — `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+### codex-b752-s25 · poprawka i regresja
+- squeal_v2 uwzględnia koła naczepy tylko w sprzęgniętych próbkach. Sześć śladów dało oczekiwane wyniki po poprawce. Osiem przypadków regresji obejmuje też obciążenie i kontakt, diagnostykę oraz historyczny pisk.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem wrapper audio i pytest w tools/perf.
