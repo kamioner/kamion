@@ -5009,3 +5009,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zarchiwizowano wyniki przed/po. Kontrola 0 → 0, trzy mutacje 0 → 2, pokrycie 1/1 na API i obie wartości p99 zachowane. D3D/GIS 312, audio 501, perf 263 zaliczonych.
 - Następny krok: `Get-Item artifacts/codex-b768-s25/dowody/d3d-przed-po.png`, oględziny PNG i publikacja WYNIKI.md.
+
+- Krok 4. Obejrzano planszę PNG i przygotowano raport z dowodami. Odbiór offline zaliczony, odświeżenie kafli 0. Pomiar playera oraz High clear/overcast pozostają do planowego odbioru lidera.
+- Następny krok lidera po publikacji #12: `git log --oneline a318ec6cf..codex-b768-s25`, następnie odbiór pary D3D według WYNIKI.md.
