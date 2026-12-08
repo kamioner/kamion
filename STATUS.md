@@ -5283,3 +5283,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md z B-801, kryteriami odbioru i TOP-20 rundy 196. Zweryfikowano SHA-256 kopii raportu i dowodów. Kafle do odświeżenia 0. Świeże kadry #12 mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r196-s25/WYNIKI.md'` i zlecić B-801 w osobnym worktree.
+
+## codex-b801-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 196 i ADR 0240/0174. HANDOVER, raporty i kod wskazują otwarte B-801. Sonda przed zmianą potwierdziła 6/6 kodów 1 z tracebackiem i 3/3 zachowane stare raporty `measured`.
+- Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/rendering/test_thin_shadow_audit.py`.
+
+- Krok 2. Walidacja sprawdza `POSITION` użyte przez trójkąty po rozwiązaniu indeksów i danych sparse. Dodano regresje dla obu trybów CLI, świeżego i starego JSON, z poprawnym prototypem na początku, oraz pozycję nieużywaną.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/rendering/test_thin_shadow_audit.py`.
+
+- Krok 3. Sonda GLB po poprawce daje 6/6 kodów 2 i 6/6 aktualnych JSON `no_measurement`, bez tracebacków. Cztery wymagane pliki GIS i testy audytu zakończone wynikiem 175/175.
+- Następny krok. `Get-Content artifacts/codex-b801-s25/dowody/przed.log,artifacts/codex-b801-s25/dowody/po.log` i porównać przebiegi na planszy PNG.
+
+- Krok 4. Powtórzono sondę bez `--check` (6/6 kod 2), sprawdzono diagnostykę w 12 próbach i zgodność wyników kontroli oraz SHA-256 źródła. Obejrzano planszę B-801 i archiwum High clear/overcast. Testy tools/perf 288/288.
+- Następny krok. `Get-Content artifacts/codex-b801-s25/dowody/pytest-audio.log -Tail 10` i opublikować WYNIKI.md w obu katalogach artefaktów.
+
+- Krok 5. Audio przez skrypt rundy 16: 640/640, jedno ostrzeżenie Welch. WYNIKI.md i dowody skopiowano do katalogu centralnego. SHA-256 zgodny dla 75 plików. Świeże kadry High i wynik #12 pozostają UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12. `git log --oneline 1fd295a7e^..codex-b801-s25`; wykonać kontrolę z WYNIKI.md na istniejącej scenie WorldC.

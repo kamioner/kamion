@@ -358,6 +358,54 @@ def test_triangle_indices_match_nonindexed_geometry(component_type, encoding):
     np.testing.assert_array_equal(thin_shadow_audit.triangle_positions(layout, binary, [indexed]), expected)
 
 
+@pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
+@pytest.mark.parametrize("prior_report", [False, True], ids=["fresh", "rerun"])
+@pytest.mark.parametrize("coordinate", [math.nan, math.inf, -math.inf], ids=["nan", "posinf", "neginf"])
+def test_nonfinite_positions_invalidate_batch_before_rasterization(
+    tmp_path, monkeypatch, capsys, check, prior_report, coordinate,
+):
+    layout, binary = indexed_shadow_probe(5123, "H", 3)
+    position_view = layout["bufferViews"][1]
+    changed = bytearray(binary)
+    struct.pack_into("<f", changed, position_view["byteOffset"] + 3 * 12, coordinate)
+    layout["buffers"] = [{"byteLength": len(changed)}]
+    source = tmp_path / "props.glb"
+    source.write_bytes(glb_bytes(layout, changed))
+    report = tmp_path / "audit.json"
+    if prior_report:
+        report.write_text('{"measurement_status": "measured", "prototypes": [{"name": "stale"}]}', encoding="utf-8")
+    args = ["audit", "--glb", str(source), "--out", str(report)]
+    monkeypatch.setattr(sys, "argv", args + (["--check"] if check else []))
+    monkeypatch.setattr(thin_shadow_audit, "measure", lambda *_: pytest.fail("unexpected rasterization"))
+
+    with pytest.raises(SystemExit) as exc:
+        thin_shadow_audit.main()
+
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert str(source) in output.err
+    assert "prototype 'indexed_plate', primitive 1: POSITION" in output.err
+    assert "non-finite" in output.err
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "no_measurement"
+    assert data["empty_reason"] == "invalid_geometry"
+    assert data["glb"] == str(source)
+    assert data["prototypes"] == []
+
+
+def test_nonfinite_unreferenced_position_does_not_invalidate_triangles():
+    layout, binary = indexed_shadow_probe(5123, "H", 2)
+    unused_vertex = 3
+    binary = add_sparse(layout, binary, 1, bytes([unused_vertex]), struct.pack("<3f", math.nan, 0, 0))
+    primitive = layout["meshes"][1]["primitives"][1]
+
+    triangles = thin_shadow_audit.triangle_positions(layout, binary, [primitive])
+
+    assert triangles.shape == (2, 3, 3)
+    assert np.isfinite(triangles).all()
+
+
 @pytest.mark.parametrize(
     "component_type, encoding, last_index, metadata, sparse_value, reason",
     [
