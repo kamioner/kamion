@@ -7,11 +7,14 @@ nonzero signals with no block above the absolute gate. Both have blank lufs_i an
 The el_manifest_status field is present, missing, unlisted, or conflict. Repeated
 paths list every record location in el_manifest_locations (1-based), even if the
 file is missing. Conflicts omit declaration-dependent results. Missing entries
-have no audio measurements. --strict writes the report and exits 1 for missing
-or repeated EL manifest paths or invalid RIFF/WAVE lengths. A WAV with an
+have no audio measurements. Clips that cannot be opened or decoded have a
+decode_error flag and audio_decode_error instead of measurements. A WAV with an
 integrity error has an invalid_wav flag and wav_integrity_error instead of measurements.
+--strict writes the report and exits 1 for any of these errors, including missing
+or repeated EL manifest paths.
 For generated surface clips, rms_reference gives the expected path for that perspective.
-rms_comparison is compared or missing_reference. Missing references leave rms_delta_db blank.
+rms_comparison is compared or missing_reference. If the reference has no measurements,
+rms_delta_db is blank.
 """
 from __future__ import annotations
 
@@ -164,7 +167,40 @@ def wav_integrity_error(path: Path) -> str | None:
         return " | ".join(errors) if errors else None
 
 
-def audit(path: Path, manifest: dict, conflict: bool = False) -> dict:
+class ClipReadError(Exception):
+    label = "Audio decode error"
+    flag = "decode_error"
+    field = "audio_decode_error"
+
+
+class WavIntegrityError(ClipReadError):
+    label = "WAV integrity error"
+    flag = "invalid_wav"
+    field = "wav_integrity_error"
+
+
+def read_clip(path: Path, strict: bool):
+    try:
+        if strict and path.suffix.lower() == ".wav":
+            error = wav_integrity_error(path)
+            if error:
+                raise WavIntegrityError(error)
+        info = sf.info(path)
+        samples, rate = sf.read(path, always_2d=True)
+        with path.open("rb") as stream:
+            sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
+    except OSError as error:
+        raise ClipReadError(error.strerror or str(error)) from error
+    except sf.LibsndfileError as error:
+        raise ClipReadError(error.error_string) from error
+    except sf.SoundFileError as error:
+        raise ClipReadError(str(error)) from error
+    if not len(samples) or not np.isfinite(samples).all() or samples.shape[1] > 2:
+        raise ClipReadError("expected nonempty finite mono/stereo audio")
+    return info, samples, rate, sha256
+
+
+def audit(path: Path, manifest: dict, conflict: bool = False, *, strict: bool = False) -> dict:
     rel = path.relative_to(AUDIO)
     name = rel.stem
     bank = rel.parts[0]
@@ -175,10 +211,7 @@ def audit(path: Path, manifest: dict, conflict: bool = False) -> dict:
         "loop", name.endswith("_loop") or rel.parts[2:3] in (("engine",), ("ebrake",))
     )
     cab = "cab" in name.split("_")
-    info = sf.info(path)
-    samples, rate = sf.read(path, always_2d=True)
-    if not len(samples) or not np.isfinite(samples).all() or samples.shape[1] > 2:
-        raise ValueError(f"{rel}: expected finite mono/stereo audio")
+    info, samples, rate, sha256 = read_clip(path, strict)
     frames, channels = samples.shape
     peak = np.abs(samples).max()
     bits = PCM_BITS.get(info.subtype)
@@ -194,8 +227,6 @@ def audit(path: Path, manifest: dict, conflict: bool = False) -> dict:
     else:
         loudness = measured_loudness
         loudness_window = "short_estimate" if frames < 0.4 * rate else "400ms"
-    with path.open("rb") as stream:
-        sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
     flags = ["el_manifest_conflict"] if conflict else []
     if rails:
         flags.append("sample_at_full_scale")
@@ -279,7 +310,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--strict", action="store_true",
-                        help="exit 1 for EL manifest or RIFF/WAVE integrity errors after writing the CSV")
+                        help="exit 1 for EL manifest, audio decode, or RIFF/WAVE integrity errors after writing the CSV")
     args = parser.parse_args()
     paths = sorted(p for p in AUDIO.rglob("*") if p.is_file() and p.suffix.lower() in (".wav", ".ogg"))
     entries, conflicts = el_entries()
@@ -291,20 +322,20 @@ def main() -> None:
     measured_rows = []
     for key, path in path_keys.items():
         conflict = key in conflicts
-        error = wav_integrity_error(path) if args.strict and path.suffix.lower() == ".wav" else None
-        if error:
+        try:
+            row = audit(path, entries, conflict=conflict, strict=args.strict)
+        except ClipReadError as error:
             rel = path.relative_to(AUDIO)
-            print(f"WAV integrity error: {key}: {error}", file=sys.stderr)
+            print(f"{error.label}: {key}: {error}", file=sys.stderr)
             row = {
                 "path": rel.as_posix(), "bank": rel.parts[0], "playback": None,
-                "flags": ["invalid_wav"],
+                "flags": [error.flag],
                 "el_manifest_status": "conflict" if conflict else "present" if key in entries else "unlisted",
-                "wav_integrity_error": error,
+                error.field: str(error),
             }
             if conflict:
                 row["flags"].append("el_manifest_conflict")
         else:
-            row = audit(path, entries, conflict=conflict)
             measured_rows.append(row)
         if conflict:
             row["el_manifest_locations"] = conflict_locations[key]
