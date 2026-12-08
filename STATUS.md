@@ -4575,3 +4575,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b722-s25 · walidacja natywnych wymiarów
 - Przed skalowaniem czytamy wymiary obrazów i sprawdzamy pary po ID w trybie `--require-distinct-frames`. Dodano regresje rozbieżności obu osi i każdej osi osobno oraz zaktualizowano ADR 0080.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b698.py` i próby CLI na archiwalnym High.
+
+### codex-b722-s25 · odbiór offline i przekazanie
+- 16 prób CLI na archiwalnym High. Cztery rozbieżności wymiarów zmieniły kod 0 na 1 i zachowały JSON. Oryginały zachowały 2/2 w każdej pogodzie i wszystkie metryki. Obejrzano PNG przed/po.
+- Zaliczone 125 światła/GIS, 259 perf i 418 audio (1 ostrzeżenie Welch). WYNIKI.md i dowody skopiowano do centralnego katalogu artifacts/codex-b722-s25 i sprawdzono SHA-256. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `git show c4c593f92`, a następnie kontrola High clear/overcast na istniejącym imporcie według WYNIKI.md.
