@@ -5057,3 +5057,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Gate 3 215 zaliczonych, 6 pominiętych na Windows. GIS 77/77, perf 269/269, audio 555/555. Obejrzano obie plansze przed i po oraz archiwalne ujęcia High clear/overcast z tej samej pozy G3.
 - Następny krok po zapisaniu raportu: `Copy-Item artifacts/codex-b775-s25 -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` i porównanie SHA-256 plików.
+
+- Krok 5. Opublikowano `artifacts/codex-b775-s25/WYNIKI.md` z obrazami, pomiarami, proponowanym wpisem i instrukcją odbioru po #12. Porównano SHA-256 wszystkich 181 plików z kopią centralną. Kafle do odświeżenia 0. Świeże renderowanie oraz odbiór playera mają status UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git log --oneline fdd59e91c..codex-b775-s25`, następnie integracja i kontrola High clear/overcast według WYNIKI.md.
