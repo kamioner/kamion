@@ -4827,3 +4827,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b748-s25 · próby przed poprawką
 - Blender 4.2.16 odtworzył trzy fałszywe sukcesy. Brak Kerb dał 5 ról i 9 pól, brak wszystkich dał 0 i 0, duplikat Kerb dał 6 i 10. Każda próba wykonała 3 importy i opublikowała JSON z kodem 0.
 - Następny krok po wdrożeniu kontroli ról — `pwsh -NoProfile -File artifacts/codex-b748-s25/proba.ps1 -Etap po`.
+
+### codex-b748-s25 · walidacja przed importem
+- Trzy mutacje są odrzucane kodem 2 i z nazwą manifestu oraz rolami, bez importu i zapisu. Trzy powtórki bez FBX zachowały istniejący raport. Kontrolne JSON-y z 6 rolami i 10 polami są identyczne bajtowo.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem wrapper audio i pytest w tools/perf.

@@ -3,6 +3,8 @@
 Run from the repo root:
     blender -b --factory-startup --python-exit-code 1 -P tools/blender/truck/mirror_set_audit.py -- --report OUTPUT.json
 
+The exterior LOD0 manifest must declare each of the six mirror roles once.
+
 Frustum follows MirrorFieldOfVisionTests and the builder's adjustment. Two
 visibility estimates cast rays from the virtual camera and from the reflective
 surface against the three LOD0 FBXs, excluding glazing, colliders and the mirror
@@ -34,6 +36,10 @@ ROOT = Path(CF.REPO)
 ART = ROOT / "art-source/truck"
 EXT = ART / "exterior/export"
 N = 41
+MIRROR_ROLES = {
+    "MIRROR_MainL", "MIRROR_MainR", "MIRROR_WideL", "MIRROR_WideR",
+    "MIRROR_Kerb", "MIRROR_Front",
+}
 VISIBILITY_SYMBOLS = {
     (True, True): ".",
     (True, False): "C",
@@ -183,13 +189,26 @@ def main():
     parser.add_argument("--exterior", type=Path, default=EXT / "SM_TruckExterior_LOD0.fbx")
     parser.add_argument("--trailer", type=Path, default=ART / "trailer/export/SM_Trailer_LOD0.fbx")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    manifest = args.exterior.with_name("truck_exterior_manifest.json")
+    lod = json.loads(manifest.read_text(encoding="utf-8"))["lods"]["LOD0"]
+    mirrors = [part for part in lod["objects"].values() if part["role"].startswith("MIRROR_")]
+    counts = Counter(part["role"] for part in mirrors)
+    problems = []
+    for label, roles in (
+        ("missing", MIRROR_ROLES - counts.keys()),
+        ("duplicate", [role for role, count in counts.items() if count > 1]),
+        ("unexpected", counts.keys() - MIRROR_ROLES),
+    ):
+        if roles:
+            problems.append(f"{label} roles: {', '.join(sorted(roles))}")
+    if problems:
+        parser.error(f"{manifest} (LOD0): " + "; ".join(problems))
+
     dims = json.loads((ART / "dims.json").read_text(encoding="utf-8"))["values"]
     wheelbase = dims["wheelbase_m"]["value"]
     front = dims["front_overhang_m"]["value"]
     side = dims["max_width_m"]["value"] / 2
     hitch = dims["fifth_wheel_lead_m"]["value"] - wheelbase
-    manifest = args.exterior.with_name("truck_exterior_manifest.json")
-    lod = json.loads(manifest.read_text(encoding="utf-8"))["lods"]["LOD0"]
     eye = u2a(lod["empties"]["EYE_POINT"]["position_unity_vehicle"]) - Vector((0, wheelbase, 0))
     code = (ROOT / "game/Assets/_Project/Editor/Setup/TruckAssetBuilder.cs").read_text(encoding="utf-8")
     aims = {key: (float(yaw), float(pitch)) for key, yaw, pitch in
@@ -202,10 +221,8 @@ def main():
         ("naczepa", args.trailer, (0, hitch, 0), ()),
     ])
     results = {}
-    for part in lod["objects"].values():
+    for part in mirrors:
         role = part["role"]
-        if not role.startswith("MIRROR_"):
-            continue
         view = mirror_view(role, part, eye, wheelbase, aims, adjust_limit, bounds[role])
         cone = [round(math.degrees(2 * a), 2) for a in view[4]]
         measures = [field(view, r, role, side, front, bvh, owners) for r in regions(role, eye, side, front)]
