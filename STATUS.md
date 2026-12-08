@@ -4651,3 +4651,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b731-s25 · bramki audio i perf
 - Audio 418 zaliczonych (jedno ostrzeżenie Welch w `test_voice_qa.py`). Perf z `tools/perf` 259 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b731-s25/proba.py` z katalogu worktree.
+
+### codex-b731-s25 · próba High przed i po
+- 56 wywołań ścieżki CLI na dwóch archiwalnych kadrach High. Dla każdej pogody pięć podmian zmienia kod obu poleceń z 0 na 1. `sheets` zachowuje SHA-256 opublikowanych plików, `montage` zachowuje kompletny JPEG drugiej kamery. Obejrzano oba PNG porównawcze.
+- Następny krok: `Get-Content artifacts/codex-b731-s25/WYNIKI.md`, potem porównanie kopii dowodów w katalogu centralnym i `git diff --check 09ddfa84d..HEAD`.
