@@ -4871,3 +4871,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b752-s25 · poprawka i regresja
 - squeal_v2 uwzględnia koła naczepy tylko w sprzęgniętych próbkach. Sześć śladów dało oczekiwane wyniki po poprawce. Osiem przypadków regresji obejmuje też obciążenie i kontakt, diagnostykę oraz historyczny pisk.
 - Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem wrapper audio i pytest w tools/perf.
+
+### codex-b752-s25 · pełne bramki offline
+- Cztery bramki GIS 77/77, audio 462/462 z jednym ostrzeżeniem Welch, perf 263/263. Wszystkie zestawy zwróciły kod 0.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-b752-s25/plansza.py`, potem obejrzeć PNG i przekazać WYNIKI.md.
