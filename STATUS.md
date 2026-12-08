@@ -4968,3 +4968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Zweryfikowano SHA-256 71 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0. Świeże kadry i przejazd Win64 mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 981667cf9..codex-b762-s25`, następnie planowy przejazd DrivingLab straight080 według WYNIKI.md.
+
+## codex-b765-s25 · B-765
+
+- Krok 1. Raport rundy 179, B-334, HANDOVER i ADR 0230 sprawdzone. Baza 18146e673 wciąż pomija 2 przypięcia przy braku mapy w manifeście DW678.
+- Następny krok po dodaniu walidacji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tools/licenses/tests/test_stage_sources.py`.
