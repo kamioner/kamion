@@ -4891,3 +4891,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r175-s25 · bramki i dowody
 - Cztery bramki GIS i analizator płynności: 291 testów zaliczonych (60,79 s). Powtórzono mutacje pojedynczych cudzysłowów. Obejrzano dwie plansze diagnostyczne oraz archiwalne PNG High clear i overcast.
 - Następny krok — `Get-Content artifacts/codex-backlog-r175-s25/WYNIKI.md` po zapisaniu propozycji B-756 i B-757, potem skopiować raport i dowody do centralnych artefaktów.
+
+### codex-backlog-r175-s25 · przekazanie
+- B-756 i B-757 zapisano w TOP-20 oraz jako propozycje do BACKLOG-S21 i ODBIOR-12. WYNIKI.md i dowody skopiowano do centralnych artefaktów. Zweryfikowano 82 pliki przez SHA-256 i 25 odsyłaczy. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r175-s25/WYNIKI.md` i zlecić B-756 oraz B-757 osobno.
