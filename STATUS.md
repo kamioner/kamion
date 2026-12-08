@@ -5195,3 +5195,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 191, ADR 0266 i 0232 oraz sprawdzono 1252 raporty. Odrzucono m.in. kolizję ZIP jako powtórkę B-325. Do prób wybrano chronologię startu PC i reprezentację faz AMT.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r192-s25/proba.py artifacts/codex-backlog-r192-s25/dowody`.
+
+- Krok 2. Próby potwierdziły kod 0 przy restarcie wyprzedzającym gotowość do jazdy o 1000 ms oraz kod 0 i wyciszenie 1505 próbek hamulca dla fazy AMT 3.9. Wejścia i kody zapisano lokalnie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_startup_trace.py tools/audio/tests/test_telemetry0232_refresh.py tools/audio/tests/test_synth0232.py`.
