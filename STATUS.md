@@ -5322,3 +5322,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda offline potwierdziła utratę wpisu Commons 2 → 1 i zmianę autora po odwróceniu kolejności. Kalibrator na pełnym WAV bez mierzalnego LUFS wydał plany +81 dB i +9 dB oraz zaakceptował ciszę przy celu −99 LUFS.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/refs`.
+
+- Krok 3. Przeszukano 1269 raportów (189/189 rund 10–198), BACKLOG-S21, ODBIOR-12, HANDOVER i historię kodu. Cztery bramki GIS i testy refs 139/139, testy kalibracji 66/66. Obejrzano obie plansze z sondy i cztery archiwalne kadry High.
+- Następny krok. `Get-Content -Encoding UTF8 artifacts/codex-backlog-r199-s25/WYNIKI.md` i porównać SHA-256 kopii centralnej z worktree.
