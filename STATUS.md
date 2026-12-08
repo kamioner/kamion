@@ -4937,3 +4937,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Audyt WAV 0 → 1, rekordy i PNG 3 → 2. Kontrola MP3 zwróciła 0, ucięcie po pełnym pakiecie 1. GIS 77/77, audio 483/483. Dodano do syntetycznej próbki testowej stały szum kwantyzacji, żeby wyeliminować ostrzeżenie log10(0) na spektrogramie.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie obejrzeć planszę i przekazać WYNIKI.md.
+
+- Krok 4. Po korekcie próbki testowej voice_qa 48/48. Obejrzano planszę spektrogramów i archiwalne kadry High clear oraz overcast. Skopiowano WYNIKI.md i dowody do centralnych artefaktów i sprawdzono SHA-256. Unity/Win64 i świeże kadry #12 pozostają UNVERIFIED. Kafle 0.
+- Następny krok lidera po publikacji #12: `git log --oneline 059e3b90e..codex-b758-s25`, następnie integracja i odsłuch Win64 według WYNIKI.md.
