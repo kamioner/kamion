@@ -4665,3 +4665,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg -n 'add_argument|def main|DictReader|json.load' tools/pcperf tools/perf tools/audio scripts` i porównanie kandydatów z wcześniejszymi pozycjami.
 - Krok 2. Próby istniejących CLI odtworzyły B-736 (referencyjne 720p z flagą ma PASS i zaliczenie bramki) oraz B-737 (pięć skopiowanych zdarzeń zalicza drugi rodzaj startu). Zapisano 15 reprodukcji, historię i porównanie z wcześniejszymi pozycjami.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 3. Zaliczone 642 testy PCPerf i cztery bramki GIS. Obejrzano dwie plansze przed/po i archiwalną parę High clear/overcast. Gotowy WYNIKI.md z B-736 i B-737 i dowodami skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r165-s25/WYNIKI.md'` i zlecenie obu ID z osobnymi kryteriami odbioru.
