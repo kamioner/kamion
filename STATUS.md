@@ -4584,3 +4584,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b725-s25 · rozpoznanie
 - B-725 otwarty w bazie 9dc50d124. Raport rundy 159 i ADR 0333 wskazują lukę przy odczycie `cpu_other_pct`: kod przyjmuje skończone liczby ujemne jako dowód niskiego obciążenia.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py` po dodaniu regresji.
+
+### codex-b725-s25 · reprodukcja
+- Macierz CLI przed zmianą dała 2 oczekiwane błędy i 48 zaliczeń. Odczyt −1% uznał wszystkie 13 przycięć za czyste w obu formatach klatek.
+- Następny krok: potraktować ujemny `cpu_other_pct` jak brak odczytu i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py`.
