@@ -150,6 +150,7 @@ def test_report_qualifies_only_consistent_run_revisions(tmp_path, field, within_
         (folder / 'sbs-test.png').write_bytes(b'image-fixture')
         state_metrics = copy.deepcopy(metrics)
         state_metrics['pairs'][0].update(tier=tier, lighting=lighting)
+        state_metrics['render_captures'][0].update(tier=tier, lighting=lighting)
         (folder / 'metrics.json').write_text(json.dumps(state_metrics))
 
     changed = baseline.with_name('sbs-changed')
@@ -198,7 +199,9 @@ def test_report_qualifies_only_consistent_run_revisions(tmp_path, field, within_
     for state_name in report.STATES:
         path = changed / 'sheets' / state_name / 'metrics.json'
         state_metrics = report.read(path)
-        state_metrics.update(render_captures=[{**changed_capture, 'cameras': ['sbs-test']}],
+        tier, lighting = state_name.split('-')
+        state_metrics.update(render_captures=[{**changed_capture, 'cameras': ['sbs-test'],
+                                               'tier': tier, 'lighting': lighting}],
                              provenance_status='RECORDED')
         path.write_text(json.dumps(state_metrics))
     data = report.build_report([baseline, changed], tmp_path / 'out-coherent', review_file)

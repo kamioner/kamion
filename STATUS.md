@@ -4618,3 +4618,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b728-s25 · poprawka
 - Walidacja deklaracji pogody i tieru obejmuje pary, przechwycenia i diagnostykę C. Zapis plansz jest odroczony do końca walidacji wszystkich przebiegów. Starsze dane z brakami mają status `UNVERIFIED` w JSON i HTML.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.
+
+### codex-b728-s25 · korekta danych testowych
+- Cztery warianty testu rewizji kopiowały przechwycenie Low-clear do innych katalogów. Dane testowe teraz zachowują deklaracje właściwe dla każdego katalogu, a test nadal izoluje konflikt SHA.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.
