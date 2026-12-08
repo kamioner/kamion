@@ -4926,3 +4926,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline B-756 zaliczony. Pełny zestaw PC i cztery bramki GIS: 691, perf: 263, audio: 466. Zapisano WYNIKI.md, PNG i dowody CLI. Unity i świat: 0 uruchomień, brak kafli do odświeżenia.
 - Następny krok lidera po publikacji #12: `git log --oneline fd109b5f1..codex-b756-s25`, następnie przeliczyć komplet Win64 według WYNIKI.md.
+
+## codex-b759-s25 · B-759
+
+- Krok 1. Raport rundy 176, HANDOVER, historia analizatora i ADR 0004 potwierdzają otwarte B-759. W bazie 059e3b90e lista kół zależy od kolumn obciążenia. Skopiowano pięć wejściowych CSV rundy 176.
+- Następny krok po przygotowaniu regresji — `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_route_jolt.py -k wheel_header`.
