@@ -5026,3 +5026,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 544/544, jedno ostrzeżenie Welch z testu `voice_qa`. Potwierdzono rzeczywiste kody procesu 0 → 1 i zgodność zapisanych tabel. Opublikowano i sprawdzono SHA-256 raportu oraz dowodów. Kafle do odświeżenia 0. Świeże kadry i odsłuch Win64 mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 89aba89fe..codex-b769-s25`, następnie integracja oraz kontrola według WYNIKI.md.
+
+## codex-b771-s25 · wybór telemetrii bramek 1–2
+
+- Krok 1. Raport rundy 182, HANDOVER i ADR 0195 potwierdzają otwartą pozycję. Analizator wybiera ostatnią ścieżkę z rekurencyjnego wyszukiwania. B-732 obejmuje duplikaty rekordów pomiędzy próbami.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_gate12_telemetry.py -k ambiguous`.
