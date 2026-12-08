@@ -28,7 +28,7 @@ import soundfile as sf
 sys.path.insert(0, str(Path(__file__).parent))
 from pack import PACK, key  # noqa: E402
 from split_take import cut, speech_segments  # noqa: E402
-from voice_qa import SR, decode, integrated_lufs  # noqa: E402
+from voice_qa import ABSOLUTE_GATE_LUFS, SR, _gated_lufs, decode, integrated_lufs  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[3]
 MAIN_RAW = Path(r"C:\Users\matma\Documents\Claude\kamion\art-source\audio\elevenlabs\gps\raw")
@@ -165,11 +165,15 @@ def stage_clips(raw: Path, only: set[int] | None, staging: Path) -> tuple[list[d
             else:
                 y = cut(x, SR, segs[si])
                 speech_s = (segs[si][1] - segs[si][0]) / SR
+            lufs = _gated_lufs(y, SR)
+            if lufs is None or not np.isfinite(lufs):
+                errors.append(f"{k}: {raw / src}: no measurable input LUFS "
+                              f"(absolute loudness gate at {ABSOLUTE_GATE_LUFS} LUFS)")
+                continue
             rate = syllables(text) / speech_s
             if rate > MAX_SYL_PER_S:
                 errors.append(f"{k}: {rate:.1f} syl/s > {MAX_SYL_PER_S} (swallowed words?) '{text}'")
                 continue
-            lufs = integrated_lufs(y, SR)
             gain_db = TARGET_LUFS - lufs
             y = y * 10 ** (gain_db / 20)
             y, gr_db = limit(y, PEAK_CEIL_DBFS)

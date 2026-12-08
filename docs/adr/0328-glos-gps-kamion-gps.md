@@ -112,6 +112,11 @@ są liczbami całkowitymi i odpowiadają parze `block/index` przypisanej jego kl
 Rozbieżność daje kod 1 z kluczem oraz rzeczywistą i oczekiwaną parą. Bank, manifest i dema
 zachowują stan sprzed próby. Dołączenie właściwej partii do `--only` odtwarza adres z `PACK`.
 
+Od B-808 generator mierzy głośność każdego wyciętego segmentu przed obliczeniem wzmocnienia.
+Brak mierzalnego LUFS kończy pełny przebieg lub `--only` kodem 1. Diagnostyka podaje klucz,
+ścieżkę źródła i próg bramki pomiarowej. Opublikowane WAV, manifest i dema zachowują dotychczasowe
+sumy SHA-256. Po podmianie materiału źródłowego można ponowić próbę.
+
 Import uruchamiaj po zakończeniu generatora. Po wymuszonym przerwaniu procesu w trakcie publikacji sprawdź
 SHA klipów względem manifestu i zachowaj katalog roboczy `.gps-pack-*` z kopiami w `previous/`.
 Pozostałą blokadę `.gps-pack-publishing` usuń po potwierdzeniu, że generator już nie działa.

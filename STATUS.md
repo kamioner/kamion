@@ -5363,3 +5363,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed poprawką odtworzyła błąd w pełnej publikacji i `--only`. Dwa niemierzalne klipy zyskały +83 dB i osiągnęły −5,75 LUFS. Partia mieszana również zwróciła 0 i zmieniła bank. Cisza zwróciła 1 bez zmian.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tests/audio/test_gps_process_pack.py')`.
+
+- Krok 3. Dodano pomiar po cięciu i przed normalizacją oraz diagnostykę z kluczem, ścieżką i progiem. Błąd korzysta z istniejącej blokady publikacji po błędzie etapu. Dodano testy regresji dla partii cichej i mieszanej w obu trybach.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')`.
