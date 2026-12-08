@@ -5145,3 +5145,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Gate 1–2 156/156, GIS 77/77, perf 285/285, audio 615/615 (jedno ostrzeżenie Welch). Dane fizyki 13 poprawnych przebiegów identyczne przed i po. Raport i dowody zapisano w obu katalogach artefaktów i zweryfikowano SHA-256.
 - Następny krok lidera po publikacji #12: `git log --oneline 1eaeea197..codex-b787-s25`, potem sonda CLI i oględziny DrivingLab High clear/overcast według WYNIKI.md. Kafle 0.
+
+## codex-b789-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty i historię parsera. B-789 otwarty. Lokalna sonda potwierdziła kody 0 dla 3/0 i 0/0 oraz 1 dla 0/3.
+- Następny krok po wdrożeniu parsera: `pwsh -NoProfile -File artifacts/codex-b789-s25/proba.ps1 po`.
+
+- Krok 2. Parser DIAG odrzuca powtórzone pole thermal przed nadpisaniem i raportuje fizyczny wiersz. Dodano trzy regresje CLI.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b789-s25/proba.ps1 po`, następnie testy perf z tools/perf oraz GIS i audio z katalogu worktree.
+
+- Krok 3. Sonda 8/8. Duplikaty 3/0, 0/3 i 0/0 dają kod 2, pięć kontroli zachowuje identyczny stdout i stderr. Perf 288/288. Obejrzano PNG CLI przed/po i archiwalne kadry High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-b789-s25/dowody/pytest-gis.log, artifacts/codex-b789-s25/dowody/pytest-audio.log -Tail 10`, po zakończeniu opublikować WYNIKI.md z dowodami.
+
+- Krok 4. GIS 77/77, audio 615/615 z jednym ostrzeżeniem Welch. Raport i dowody opublikowano w obu katalogach artefaktów. SHA-256 zgodny dla 61 plików. Unity i regeneracja kafli: 0.
+- Następny krok lidera po publikacji #12: `git log --oneline 125ed79cf..codex-b789-s25`, a po integracji `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b789-s25/proba.ps1 po`. Odbiór logcat i planowe ujęcia High opisano w WYNIKI.md.

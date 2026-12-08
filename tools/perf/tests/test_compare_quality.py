@@ -244,6 +244,21 @@ def test_quality_severe_thermal(tmp_path):
     assert any("SEVERE" in r for r in q.reasons)
 
 
+@pytest.mark.parametrize(("first", "second"), [(3, 0), (0, 3), (0, 0)])
+def test_cli_check_rejects_duplicate_diag_thermal(tmp_path, capsys, first, second):
+    log = tmp_path / "diag-logcat.txt"
+    log.write_text(
+        "--------- beginning of main\n\n"
+        f"{diag_line(0)}\n{diag_line(10, thermal=first)} thermal={second}\n",
+        encoding="utf-8",
+    )
+
+    assert main(["check", str(tmp_path)]) == 2
+    result = capsys.readouterr()
+    assert result.out == ""
+    assert result.err == f"BŁĄD parsowania: {log}: wiersz 4: [DIAG] powtórzone pole 'thermal'\n"
+
+
 @pytest.mark.parametrize(
     "raw",
     ["1e999", "-1e999", "3x", "3.5", "3.0", "tekst", "", "3'", "'3'x", "-2", "2147483648", "9" * 5000],
