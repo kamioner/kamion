@@ -4976,3 +4976,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Generator sprawdza klucze produktów z danymi i rozwiązywalność wskazanych manifestów przed zapisem indeksu. Dodano regresje dla wywołania CLI z wcześniejszym indeksem i bez niego.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tools/licenses/tests`.
+
+- Krok 3. Zapisano 20 prób CLI na kopiach metadanych. Wadliwe warianty dawały 0 i 273–274 wiersze, po poprawce dają 1 i zachowują poprzedni plik albo nie tworzą nowego. Pełne dane dają identyczne 275 wierszy. Obejrzano planszę i archiwum High w obu pogodach.
+- Licencje 82/82, GIS 77/77, perf 263/263. Następny krok: `Get-Content artifacts/codex-b765-s25/dowody/pytest-audio.log -Tail 10`, potem publikacja WYNIKI.md.
