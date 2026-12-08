@@ -5423,3 +5423,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 205 i aktualne wpisy HANDOVER. Baza audytu `1a0a50460`; analizowane będą narzędzia odbioru uruchamiane offline. Indeks wcześniejszych raportów zapisano w artefaktach zadania.
 - Następny krok. `rg -n 'def |add_argument' scripts/hedge-metrics.py scripts/light-metrics.py scripts/road-sky-metrics.py scripts/dark-accents.py tools/pcperf/pacing_attribution.py`.
+
+- Krok 2. Przejrzano ADR 0060 i 0022, historię narzędzi oraz trafienia w 1290 raportach, obejmujących 196/196 rund 10–205. Do próby wybrano powtórzony kadr w `hedge-metrics.py --strict` i natywną alfę 16-bit w `runoff_ab.py`.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r206-s25/proba.py artifacts/codex-backlog-r206-s25`.
