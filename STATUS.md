@@ -4787,3 +4787,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r170-s25 · bramki i dowody
 - Cztery pliki bramek GIS oraz testy wyposażenia: 86 zaliczonych w 63,17 s. Obejrzano planszę pomiarów oraz cztery archiwalne kadry DrivingLab High clear/overcast z odbioru B-063.
 - Następny krok — zapisać `artifacts/codex-backlog-r170-s25/WYNIKI.md`, skopiować raport i dowody do centralnych artefaktów oraz wykonać `git diff --check 4000a627d..HEAD`.
+
+### codex-backlog-r170-s25 · przekazanie
+- WYNIKI.md zawiera dwie osobne propozycje B-746/B-747 i kryteria odbioru. Zweryfikowano SHA-256 wszystkich 42 kopii centralnych. Unity i stan #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 — `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r170-s25/WYNIKI.md'` i zlecić najpierw B-746 według tabeli TOP-20.
