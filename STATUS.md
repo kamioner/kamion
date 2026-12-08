@@ -5037,3 +5037,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy audio 555/555, GIS 77/77, perf 263/263. Jedno ostrzeżenie Welch przy krótkiej próbie. Obejrzano archiwalne kadry DrivingLab High clear i overcast.
 - Następny krok: pwsh -NoProfile -File artifacts/codex-b774-s25/dowody/proba.ps1
+
+- Krok 4. Opublikowano WYNIKI.md i dowody. Zweryfikowano SHA-256 156 plików oraz 14 linków z raportu. W 26 próbach CLI każdy z dziewięciu błędów metadanych daje po poprawce 2 rekordy i 2 PNG bez tempa, kod 1. Kontrola daje 40,00 / 30,00 zn./s, kod 0. Obejrzano planszę i widma przed/po. Unity, odświeżanie kafli i import 0 uruchomień.
+- Następny krok lidera po publikacji #12: git log --oneline da6c0867e..codex-b774-s25, następnie integracja oraz odbiór Win64 według WYNIKI.md.
