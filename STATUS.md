@@ -4998,3 +4998,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 495/495, jedno ostrzeżenie Welch z testu voice_qa. Opublikowano WYNIKI.md i dowody z weryfikacją SHA-256. Kafle do odświeżenia: 0. Kontrola playera Win64 pozostaje UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 18146e673..codex-b765-s25`, potem kontrola „Informacji” według WYNIKI.md.
+
+## codex-b768-s25 · B-768
+
+- Krok 1. Sprawdzono HANDOVER, raport rundy 180, ADR 0291/0266 i kod. B-675 przykrywa tylko scenę. W archiwalnej parze każda z trzech mutacji warunków jazdy nadal daje kod 0.
+- Następny krok po wdrożeniu kontroli: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
