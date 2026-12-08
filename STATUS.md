@@ -4937,3 +4937,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Analizator wykrywa koła po polach rejestratora, pomija siodło i podaje braki w nagłówku. Ranking pozostaje dostępny z kodem 1 przy brakach. Testy telemetrii: 190 zaliczonych, w tym przypadki B-700.
 - Następny krok — `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem wrapper audio i pytest z tools/perf.
+
+- Krok 4. GIS 77/77, audio 479/479 z jednym ostrzeżeniem Welch, perf 263/263. Wszystkie trzy zestawy zwróciły kod 0.
+- Następny krok — `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b759-s25/proba.py`, potem obejrzeć plansze.
