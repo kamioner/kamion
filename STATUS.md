@@ -4567,3 +4567,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Obejrzano PNG przed/po dla syntetycznych par clear i overcast oraz archiwalne kadry High. Kontrola zachowuje 2/2 i mediany 2,50 / 1,75. Kopie zmieniają kod 0 na 1 i odpadają z raportu, a trzecia kamera zachowuje 2,50.
 - Raport WYNIKI.md, logi i PNG są w artifacts/codex-b720-s25 w worktree oraz katalogu centralnym. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 08371b2ca..codex-b720-s25`, następnie odbiór High clear / overcast na istniejącym imporcie C według WYNIKI.md.
+
+### codex-backlog-r159-s25 · rozpoznanie
+- Zweryfikowano czystą gałąź i bazę 6a4480c2d. Przeczytano zasady, raport rundy 158 i ADR 0266. Wyłączono ścieżkę budowy #12, generatory świata i C# gry z zakresu audytu.
+- Następny krok: `rg -n '^(class |def )' scripts/road-sky-metrics.py tools/pcperf/pacing_attribution.py tools/pcperf/startup_trace.py tools/audio/gps/voice_qa.py`.
