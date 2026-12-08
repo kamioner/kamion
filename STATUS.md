@@ -5380,3 +5380,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI przyjęło wszystkie 6 kadrów w próbie farby, w tym 4 bez w pełni kryjących pikseli. Audyt cieni zmierzył 93,9% i zwrócił 0 dla zewnętrznych współrzędnych, które w bloku BIN dają 0% i kod 1. Obejrzano planszę PNG.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_paint_contrast.py tests/rendering/test_thin_shadow_audit.py`.
+
+- Krok 3. Zaliczone 237 testów offline, w tym cztery wymagane pliki GIS. Blender potwierdził identyczne rozmiary obu wąskich siatek. Bieżące propsy zaliczyły kontrolę 2 prototypów z 0 niezgodności. Dostarczono centralne WYNIKI i dowody z weryfikacją SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r203-s25/WYNIKI.md'`; zlecić B-813 i B-814 jako dwa osobne zadania.
