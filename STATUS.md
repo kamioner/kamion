@@ -4863,3 +4863,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r174-s25 · rozpoznanie
 - Przeczytano zasady, raport rundy 173, HANDOVER oraz ADR 0148 i 0266. Inwentarz zawiera 1193 raporty centralne, w tym 164 rundy 10–173. Wybrano do prób pomiar modulacji warstw kabiny i reguły parowania startów PC.
 - Następny krok — `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-X','utf8','-B','artifacts/codex-backlog-r174-s25/proba.py')`.
+
+### codex-backlog-r174-s25 · reprodukcje
+- Parser startów zalicza cztery warianty sprzeczne z kontraktem sesji lub kolejności. Audyt miksu zgłasza 1,953125 Hz przy CV 0 w próbce ciszy, z kodem 0 i kompletem plików. Proponowane pozycje B-754 i B-755 dotyczą dwóch różnych narzędzi.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a potem testy obu analizatorów.
