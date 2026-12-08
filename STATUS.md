@@ -5077,3 +5077,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. GIS 77/77, audio 603/603 (1 ostrzeżenie w teście voice_qa). WYNIKI.md z PNG, porównaniem SHA-256, logami i proponowanym wpisem opublikowano w centralnym katalogu dowodów i sprawdzono zgodność plików. Unity High clear/overcast ma status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `git log --oneline 90e72b795..codex-b778-s25`, następnie integracja i planowa kontrola sterowania i lusterka według WYNIKI.md.
+
+## codex-backlog-r186-s25 · nowe luki offline
+
+- Krok 1. Przeczytano zasady, HANDOVER i raport rundy 185. Baza f35393953. Zakres obejmuje propozycje B-783+ z dowodami offline.
+- Następny krok: `rg --files scripts tools tests` i porównanie kandydatów z BACKLOG oraz dotychczasowymi WYNIKI.md.
