@@ -4689,3 +4689,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b737-s25 · kontrola niezależności
 - Tryb pary używa czasów pięciu zdarzeń i opcjonalnego CSV z tożsamościami procesów. Wyniki opisowe zachowują dotychczasowe pola i kody. ADR 0266 opisuje format dowodów. Testy celowane: 26 zaliczonych.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b737-s25 · bramki budżetowe
+- PCPerf i cztery testy budżetowe GIS: 662 zaliczone w 117,70 s, kod 0.
+- Następny krok — `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie `wgpy.cmd -X utf8 -B -m pytest -q` z `tools/perf` z `PYTHONPATH` ustawionym na `tools/perf/src`.
