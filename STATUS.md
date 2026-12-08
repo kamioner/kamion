@@ -5204,3 +5204,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Licencje 96/96, GIS 77/77, perf 288/288, audio 624/624 z jednym ostrzeżeniem Welch. Raport i dowody są w obu katalogach artefaktów. Zweryfikowano SHA-256 62 plików. Unity i regeneracja kafli: 0.
 - Następny krok lidera po publikacji #12: git log --oneline e28111930..codex-b793-s25, następnie sonda po i kontrola sekcji GUGiK w playerze Win64 według WYNIKI.md.
+
+## codex-b795-s25
+
+- Krok 1. Raport rundy 192, HANDOVER i kod potwierdzają otwarte B-795. Sonda przed zmianą potwierdza kod 0 przy restarcie 1000 ms przed `driving_ready`.
+- Następny krok po wdrożeniu. `& artifacts/codex-b795-s25/proba.ps1 po`
