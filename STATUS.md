@@ -5305,3 +5305,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono czystą gałąź, reguły, stan wydania #12 i raport rundy 197. Zakres to propozycje offline po publikacji #12.
 - Następny krok. `rg --files tools scripts tests` i porównać kandydatów z raportami oraz historią plików.
+
+- Krok 2. B-803 odtworzono na kopii 36 tabel i 610 manifestów JSON. Usunięcie jednego pliku dostępności usuwa 2/275 atrybucji przy kodzie 0. Przywrócenie pliku odtwarza bajtowo pierwotny indeks. Sprawdzono 1267 raportów, w tym 188/188 wcześniejszych rund z zakresu 10–197.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
