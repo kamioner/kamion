@@ -5391,3 +5391,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły repozytorium, ADR 0080 i 0341, raport rundy 203, historię plików i indeks dotychczasowych propozycji. Wybrano do próby odczyt 16-bitowej luminancji szyby oraz wpływ skalowania na wykluczanie czerni z asfaltu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r204-s25/proba.py artifacts/codex-backlog-r204-s25/dowody`.
+
+- Krok 2. Próby High clear i overcast potwierdziły dwie luki. Zapis 16-bit szarości dał pełną biel przy kodzie 0 dla pojedynczej podmiany. Wzór asfaltu wzrósł z 11,11% kwalifikujących się pikseli natywnych do 100% po skalowaniu. Obejrzano PNG planszy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tests/scripts/test_windscreen_measure.py`.
