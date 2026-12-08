@@ -5020,3 +5020,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano sprawdzanie powtórzeń używanych kolumn przed odczytem próbek, uzupełniono ADR 0145 i dodano regresje dla siedmiu pól, obu kolejności oraz partii mieszanej.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_tyre_slip_scan.py')`.
+
+- Krok 3. Zebrano wyniki 56 osobnych prób i dwóch skanów partii. Wadliwe wiersze 28 → 0, diagnostyka 0 → 28, kod 0 → 1. Kontrola i ślad historyczny zachowują 1,00. Obejrzano planszę offline oraz archiwalne kadry High clear i overcast.
+- Skaner 57/57, GIS 77/77, perf 263/263. Następny krok: `Get-Content artifacts/codex-b769-s25/dowody/pytest-audio.log -Tail 10` i publikacja zweryfikowanego raportu.
