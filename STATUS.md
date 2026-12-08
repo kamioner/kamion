@@ -4973,3 +4973,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 179, B-334, HANDOVER i ADR 0230 sprawdzone. Baza 18146e673 wciąż pomija 2 przypięcia przy braku mapy w manifeście DW678.
 - Następny krok po dodaniu walidacji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tools/licenses/tests/test_stage_sources.py`.
+
+- Krok 2. Generator sprawdza klucze produktów z danymi i rozwiązywalność wskazanych manifestów przed zapisem indeksu. Dodano regresje dla wywołania CLI z wcześniejszym indeksem i bez niego.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tools/licenses/tests`.
