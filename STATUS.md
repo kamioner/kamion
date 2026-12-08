@@ -5409,3 +5409,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przed zmianą oba wzory 1920 × 1080 z 221 184 / 248 832 czarnych pikseli dały RGB 13/13/13, n=1 i kod 0. Wzory 640 × 360 dały n=0 i kod 2. Zachowano wejścia, logi i PNG obu pogód.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b816-s25/proba.py po`.
+
+- Krok 3. Dodano natywny limit udziału kandydatów w trybie ścisłym, pomiar czerni w ROI i testy granic. Sonda obu pogód po zmianie odrzuca wzory w obu rozmiarach, a poprawne kamery zachowują mediany. W teście syntetycznej większości zmierzono medianę 5/5/5 i zapisano tę wartość w asercji.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py tests/gis/test_light_metrics_b592.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

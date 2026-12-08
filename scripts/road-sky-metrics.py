@@ -16,12 +16,13 @@ usage:
   are still printed. Without --only, each directory must yield at least one measurement.
   With --only, each directory must supply every requested ID.
   With --require-road, every requested frame must be fully opaque before resizing and yield a road sample,
-  or the exit code is 2. Exactly black pixels do not qualify as asphalt, but count toward the road box area.
+  or the exit code is 2. Exactly black pixels count toward the road box area and never qualify as asphalt.
+  The qualifying share is capped by the nonblack share of the native road box before resizing.
   In that mode, different requested IDs in one directory with the same native dimensions and decoded RGB
   are all excluded from road metrics and produce exit code 2.
   In frames, multiple inputs for the same ID in a directory are excluded and produce exit code 2.
   Either mode accepts --box x0,y0,x1,y1 (normalized bounds in [0, 1], increasing on both axes).
-  Pixel bounds are truncated after scaling. An empty road ROI is reported per image.
+  Pixel bounds are truncated at the resolution being measured. An empty road ROI is reported per image.
 """
 import hashlib
 import importlib.util
@@ -43,7 +44,12 @@ def measure(p: Path, *, require_opaque=False):
     return measure_pixels(lm.load(p, require_opaque=require_opaque))
 
 
-def measure_pixels(a, *, exclude_black=False):
+def road_bounds(width, height):
+    x0, y0, x1, y1 = BOX
+    return int(x0 * width), int(y0 * height), int(x1 * width), int(y1 * height)
+
+
+def measure_pixels(a, *, native_rgb=None):
     h, w, _ = a.shape
     y = lm.luma(a) * 2.55
     mx, mn = a.max(-1), a.min(-1)
@@ -61,8 +67,8 @@ def measure_pixels(a, *, exclude_black=False):
         veg = below & ~m & (((g >= r) & (g >= b) & (mx - mn > 0.03)) | (y < 70)) & (y < 150)
         if veg.sum() > 400:
             out["veg_p10"], out["veg_p50"] = float(np.percentile(y[veg], 10)), float(np.percentile(y[veg], 50))
-    x0, y0, x1, y1 = BOX
-    roi = (slice(int(y0 * h), int(y1 * h)), slice(int(x0 * w), int(x1 * w)))
+    left, top, right, bottom = road_bounds(w, h)
+    roi = (slice(top, bottom), slice(left, right))
     box = a[roi]
     if box.size == 0:
         out["road_status"] = "empty ROI after rounding"
@@ -70,15 +76,21 @@ def measure_pixels(a, *, exclude_black=False):
     bs = sat[roi]
     by = y[roi]
     k = ~m[roi] & (bs < 0.14) & (by < 200)
-    if exclude_black:
-        black = mx[roi] == 0
-        k &= ~black
+    if native_rgb is not None:
+        k &= mx[roi] != 0
     road_share = k.mean()
+    if native_rgb is not None:
+        native_box = np.asarray(native_rgb.crop(road_bounds(*native_rgb.size)))
+        if native_box.size == 0:
+            out["road_status"] = "empty native ROI after rounding"
+            return out
+        native_nonblack = np.any(native_box != 0, axis=-1).mean()
+        # Bilinear mixing must not recover coverage lost to source pixels with RGB 0/0/0.
+        road_share = min(road_share, native_nonblack)
+        out["road_black_share"] = float(1 - native_nonblack)
     out["road_px"] = float(road_share * 100)
     if road_share > MIN_ROAD_SHARE:
         out["road"] = np.median(box[k], 0) * 255
-    elif exclude_black:
-        out["road_black_share"] = float(black.mean())
     return out
 
 
@@ -189,7 +201,7 @@ if __name__ == "__main__":
                 if require_road:
                     rgb = lm.load_rgb(p, require_opaque=True)
                     fingerprint = (rgb.size, hashlib.sha256(rgb.tobytes()).digest())
-                    s = measure_pixels(lm.scaled_pixels(rgb), exclude_black=True)
+                    s = measure_pixels(lm.scaled_pixels(rgb), native_rgb=rgb)
                     by_pixels.setdefault(fingerprint, []).append(p)
                 else:
                     s = measure(p)

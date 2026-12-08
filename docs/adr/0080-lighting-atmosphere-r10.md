@@ -172,6 +172,11 @@ brak próbki dla jednej kamery daje kod 2 i diagnostykę z jej ID. Raport obejmu
 asfaltu. Ich powierzchnia nadal wlicza się do całego okna, więc dokładnie 50% kandydatów daje kod 2.
 Przy braku próbki diagnostyka podaje udział wykluczonej czerni, jeśli występuje w oknie.
 
+**B-816.** Tryb ścisły uwzględnia czerń również w natywnym oknie RGB. Udział kandydatów w oknie
+pomniejszonym do 640 px ma górną granicę równą udziałowi pikseli innych niż RGB 0/0/0 w natywnym oknie.
+Oba udziały odnoszą się do całej powierzchni odpowiedniego okna. Obowiązuje próg ściśle powyżej 50%.
+Medianę liczymy na pomniejszonym RGB, a diagnostyka podaje udział czerni sprzed skalowania.
+
 ### Pomiar: render a zdjęcia overcast
 | zestaw | niebo RGB (B−R) | asfalt RGB | niebo − asfalt p25/p50/p75 | < 16 śr. | roślinność p10 / p50 |
 |---|---|---|---|---|---|
