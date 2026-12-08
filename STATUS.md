@@ -4954,3 +4954,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pełny audio 492/492, GIS 77/77. Raport WYNIKI.md z porównaniem przed/po i planem odsłuchu Win64 jest gotowy. Unity i generator świata 0 uruchomień, kafle 0.
 - Następny krok lidera po publikacji #12: `git log --oneline be2c3c44a..codex-b760-s25`, następnie integracja i odsłuch według WYNIKI.md.
+
+## codex-backlog-r179-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 178 i HANDOVER. Zinwentaryzowano 1208 raportów, w tym 169 wcześniejszych rund 10–178.
+- Następny krok: `rg -n 'stage_sources|limit_clip_peaks|stream-report' docs/owner/BACKLOG-S21.md HANDOVER.md` i odtworzyć wybrane luki w osobnym katalogu dowodów.
