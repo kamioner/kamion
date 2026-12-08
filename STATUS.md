@@ -4575,3 +4575,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r159-s25 · reprodukcje
 - Zindeksowano 1148 centralnych WYNIKI.md, w tym 149/149 rund 10–158. Sonda potwierdziła dwa odrębne przypadki: kopia trójki ukrywa 1 → 0 przerw oraz odczyt CPU −1% zmienia 0 → 13 czystych przycięć. W obu przypadkach kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_wire_gaps.py tools/pcperf/tests/test_pacing_attribution.py`.
+
+### codex-backlog-r159-s25 · przekazanie
+- 331 testów GIS i regresji przeszło przez wgpy.cmd w 106,18 s. Obejrzano trzy PNG, sprawdzono odsyłacze i skopiowano raport z dowodami do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r159-s25/WYNIKI.md'`, następnie zlecić B-724 i B-725 osobno według kryteriów odbioru.
