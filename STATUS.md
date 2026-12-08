@@ -5111,3 +5111,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Walidacja planu sprawdza run i run.buildLabel przed odczytem pomiaru. Rozszerzono istniejącą macierz testów o oba pola i opisano kontrakt w ADR 0291.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b784-s25/proba.ps1 -Etap po`, następnie pytest D3D, GIS, audio i perf.
+
+- Krok 3. Pięć niejednoznacznych raportów daje kod 2 i D3D12 0/1. Kontrola, pojedynczy konflikt i brak etykiety zachowały kody oraz SHA-256 stdout. Poprawny dodatkowy D3D12 uzupełnił plan mimo ostrzeżenia. Obejrzano obie plansze z archiwalnym High clear/overcast.
+- Następny krok: sprawdzić wyniki `Get-Content artifacts/codex-b784-s25/pytest-*.log -Tail 10` i opublikować WYNIKI.md z dowodami.
