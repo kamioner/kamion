@@ -129,6 +129,9 @@ Budowa (`highway=construction|proposed`) w kaflach pierścienia: 0 m.
    narożne z p. 5 = `noStart`. `dw671-tykocin-04`: start reguły 90 m stał na łuku → `start_s_m` 92 m (WORKING_VALUE).
    Zmierzone `WORLD_MEMORY` Low/High kafli pierścienia (import r3, Win64) wpisane do `tile_graph.py` (p. 4).
    Także: `tykocin` ma 3,95 % bboxa w powiecie 2008 (PRG) → `teryt_powiat_extra=('2008',)` w `regions.py`.
+   Dopisek B-741: eksporter odrzuca trasę zaczynającą się na krawędzi bez aktywnego znacznika, jeśli
+   `length_m - MIN_AHEAD_M < EDGE_START_S_M` (poniżej 190 m przed zaokrągleniem). Eksport, kontrola i rejestracja
+   etapu stosują tę samą walidację przed zapisem. Granica 450 m nadal określa dopuszczalność znacznika.
 6. **Kolej:** od ADR 0217 generator ma etap kolei opt-in (`rail=True` we wpisie regionu). Wpisy pierścienia mają
    `rail=False`; przejazd w `monki` i tory w `dk65-monki-04/-06/-07`, `dw671-tykocin-02` — włączyć po scaleniu
    prac kolejowych DK65 (#102), decyzja lidera (zastępuje „Otwarte 3” w części „generator nie ma torów”).
