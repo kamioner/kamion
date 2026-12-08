@@ -5051,3 +5051,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda CLI przed zmianą na 17 wejściach. `null` zwrócił kod 0 przy 1 PNG, 11 błędnych struktur zakończyło się tracebackiem, brak i urwany manifest zachowały kod 6. Wyniki w `artifacts/codex-b775-s25/dowody/przed/wyniki.json`.
 - Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gate3/test_g3_poses.py`.
+
+- Krok 3. Wdrożono walidację obiektu manifestu, tablicy `shots` i obiektów ujęć. Testy `test_g3_poses.py` 61 zaliczonych, 6 pominiętych. Sonda potwierdziła 16 kodów 6 i kod 0 dla kontroli, wszystkie z 1 PNG i pustym stderr.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie testy perf i audio.

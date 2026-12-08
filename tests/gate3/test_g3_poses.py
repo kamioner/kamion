@@ -244,6 +244,66 @@ def test_cli_winargs_and_verify(tmp_path, capsys):
     assert v["planned"] == 46 and len(v["missing"]) == 46 and "player log missing" in v["problems"][0]
 
 
+@pytest.mark.parametrize(("target", "value", "expected_problem"), [
+    ("valid", None, None),
+    ("root", None, "expected a JSON object at the root"),
+    ("root", [], "expected a JSON object at the root"),
+    ("root", "capture", "expected a JSON object at the root"),
+    ("root", 42, "expected a JSON object at the root"),
+    ("root", False, "expected a JSON object at the root"),
+    ("shots", None, "shots must be a JSON array"),
+    ("shots", {}, "shots must be a JSON array"),
+    ("shots", "capture", "shots must be a JSON array"),
+    ("shots", 42, "shots must be a JSON array"),
+    ("shots", False, "shots must be a JSON array"),
+    ("shots_missing", None, "shots must be a JSON array"),
+    ("shot", None, "shots[1] must be a JSON object"),
+    ("shot", [], "shots[1] must be a JSON object"),
+    ("shot", "capture", "shots[1] must be a JSON object"),
+    ("truncated", None, "unreadable"),
+    ("missing", None, "missing"),
+])
+def test_cli_verify_manifest_structure(tmp_path, capsys, monkeypatch, target, value, expected_problem):
+    folder, poses, log = make_run(tmp_path, n=1)
+    pose_file = tmp_path / "poses.json"
+    pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
+    monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
+    log_path = tmp_path / "Player.log"
+    log_path.write_text(log, encoding="utf-8")
+    manifest_path = folder / gp.MANIFEST_NAME
+    manifest = load(manifest_path)
+    if target == "root":
+        manifest = value
+    elif target == "shots":
+        manifest["shots"] = value
+    elif target == "shots_missing":
+        del manifest["shots"]
+    elif target == "shot":
+        manifest["shots"].append(value)
+    if target == "missing":
+        manifest_path.unlink()
+    else:
+        data = '{"schema":' if target == "truncated" else json.dumps(manifest)
+        manifest_path.write_text(data, encoding="utf-8")
+
+    exit_code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path), "--run", RUN, "--lighting", "overcast"])
+    output = capsys.readouterr()
+    verdict = json.loads(output.out)
+    assert output.err == ""
+    assert verdict["pngs"] == verdict["planned"] == verdict["log"]["done"]["captured"] == 1
+    assert verdict["badPng"] == []
+    assert verdict["manifest"] is (target not in {"root", "missing", "truncated"})
+    assert verdict["ok"] is (expected_problem is None)
+    assert exit_code == (0 if expected_problem is None else 6)
+    if expected_problem is None:
+        assert verdict["problems"] == []
+    else:
+        assert gp.MANIFEST_NAME in verdict["problems"][0]
+        assert expected_problem in verdict["problems"][0]
+        if target == "shot":
+            assert len(verdict["problems"]) == 1
+
+
 @pytest.mark.parametrize(("lighting", "recorded", "problem"), [
     ("clear", "clear", None),
     ("overcast", "overcast", None),
