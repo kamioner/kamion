@@ -5065,3 +5065,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, raport r184, HANDOVER i ADR 0313/0341. Inwentarz obejmuje rundy 10–184 i pozostałe raporty. Do sond wybrano wejście krótsze niż blok LUFS i kontrolę integralności PNG szyby.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-X','utf8','artifacts/codex-backlog-r185-s25/proba.py','artifacts/codex-backlog-r185-s25/dowody')`.
+
+- Krok 2. Odtworzono B-781 w 6 programach WAV i B-782 w 3 macierzach PNG. Skrócone programy zachowały kod 0 pomimo rozbieżności z FFmpeg, a oba uszkodzone PNG dały 9 wyników identycznych z kontrolą. Wyniki w `artifacts/codex-backlog-r185-s25/dowody/pomiary.json`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a następnie testy audio i szyby.
