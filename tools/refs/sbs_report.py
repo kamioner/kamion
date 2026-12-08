@@ -2,6 +2,7 @@
 from __future__ import annotations
 from collections import Counter
 from datetime import datetime,timezone
+from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -117,6 +118,30 @@ def attribution_issues(ref, record_count):
     return [*issues, 'INVALID_SOURCE_URL']
 
 
+def attribution_binding(ref, pair, captures, snapshot_sha):
+    camera = pair['camera']
+    matched = [capture for capture in captures if camera in (capture.get('cameras') or [])]
+    # Older captures can declare a snapshot without naming the cameras it covers.
+    unscoped = [capture for capture in captures if not capture.get('cameras')]
+    issues = []
+    if any(valid_sha(digest) and digest.lower() != snapshot_sha
+           for digest in (capture.get('references_sha256') for capture in matched + unscoped)):
+        issues.append('REFERENCE_SNAPSHOT_SHA_MISMATCH')
+
+    verified = len(matched) == 1 and valid_sha(matched[0].get('references_sha256'))
+    for pair_key, ref_key, reason in (
+        ('photo_sha256', 'sha256', 'ORIGINAL_PHOTO_SHA_MISMATCH'),
+        ('comparison_sha256', 'comparison_sha256', 'COMPARISON_PHOTO_SHA_MISMATCH'),
+    ):
+        recorded, declared = pair.get(pair_key), ref.get(ref_key)
+        if valid_sha(recorded) and valid_sha(declared):
+            if recorded.lower() != declared.lower():
+                issues.append(reason)
+        else:
+            verified = False
+    return issues, verified
+
+
 def verify_render_state(run, state, metric_file, metrics):
     expected = dict(zip(('tier', 'lighting'), state.split('-')))
     captures = metrics.get('render_captures', [])
@@ -139,13 +164,16 @@ def verify_render_state(run, state, metric_file, metrics):
 def collect_run(path,frame_updates):
     path=Path(path);name=run_id(path);states={};times=[];revisions=[]
     ref_path=path/'inputs/sbs_references.json'
-    references=read(ref_path).get('references',[]) if ref_path.exists() else []
+    snapshot = ref_path.read_bytes() if ref_path.exists() else None
+    snapshot_sha = sha256(snapshot).hexdigest() if snapshot is not None else None
+    references = json.loads(snapshot.decode('utf-8-sig')).get('references', []) if snapshot is not None else []
     refs={r['camera']:r for r in references}
     reference_counts = Counter(r['camera'] for r in references)
     for state in STATES:
         metric_file=path/'sheets'/state/'metrics.json'
         if not metric_file.exists():continue
         metrics=read(metric_file)
+        captures=metrics.get('render_captures',[])
         state_verified=verify_render_state(name,state,metric_file,metrics)
         if metrics.get('missing_renders'):raise ValueError(f'incomplete SBS run: {path} {state}')
         if len({p['camera'] for p in metrics.get('pairs',[])})!=len(metrics.get('pairs',[])):raise ValueError('duplicate metric camera')
@@ -176,18 +204,23 @@ def collect_run(path,frame_updates):
                 if not source.is_file():raise ValueError(f'missing report sheet: {source}')
                 relative=Path('frames')/name/state/(camera+'.png')
                 issues = attribution_issues(ref, reference_counts[camera])
+                verified = False
+                if reference_counts[camera] == 1:
+                    binding_issues, verified = attribution_binding(ref, pair, captures, snapshot_sha)
+                    issues.extend(binding_issues)
                 if issues:
+                    pair['attribution_status'] = 'BLOCKED'
                     publication_blockers[camera] = issues
                     for field in ('author', 'license', 'source_url'):
                         pair[field] = ''
                     # A repeated export can have a copy from an earlier, complete snapshot.
                     frame_updates.append((relative,None))
                 else:
+                    pair['attribution_status'] = 'VERIFIED' if verified else 'UNVERIFIED'
                     frame_updates.append((relative,source))
                     pair['image']=relative.as_posix()
             if pair.get('pose_confidence') not in ('A','B','C'):raise ValueError('invalid report pose confidence')
             pairs.append(pair)
-        captures=metrics.get('render_captures',[])
         state_revisions=[]
         for index,capture in enumerate(captures,1):
             if capture.get('captured_at_utc'):times.append(capture['captured_at_utc'])
@@ -295,5 +328,6 @@ def build_report(run_paths,outdir,recognition_file=None):
             shutil.copy2(source,target)
     (outdir/'data.json').write_text(serialized+'\n',encoding='utf-8')
     (outdir/'index.html').write_text(page,encoding='utf-8')
-    print(f'Report: {len(runs)} runs, {len(trends)} state comparisons; {outdir / "index.html"}')
+    blocked = sum(len(state['publication_blockers']) for run in runs for state in run['states'].values())
+    print(f'Report: {len(runs)} runs, {len(trends)} state comparisons, {blocked} blocked sheets; {outdir / "index.html"}')
     return data
