@@ -44,6 +44,9 @@ Player Windows (`-noWorld`, Medium, 1600×900, 60 FPS, maszyna deweloperska — 
   awaryjne (50,6 km/h → 0, 17,8 m), bieg jałowy do końca (≈38 s, −38 LUFS; bramka względna −10 LU go odcina);
 - **circle** = `-autopilot circle50`: start i stała jazda 50 km/h po okręgu placu.
 **Miara kalibracji: LUFS zintegrowane programu straight + circle sklejonego** (jeden program, BS.1770-4).
+Kalibrator wymaga co najmniej 400 ms łącznie po wycięciu okien ze wszystkich WAV (B-781).
+Próg w ramkach zaokrągla w górę według częstotliwości próbkowania. Krótszy program daje kod 2
+z długością i minimum w stderr. Walidacja poprzedza pomiar, wywołanie FFmpeg i zapis raportu.
 
 ## Pomiary
 Buildy: przed = `83226d958` (main, kod gry bez zmian), pośredni = `f8176c049` (synteza +6,2), końcowy = `7eadff67d`
