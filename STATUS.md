@@ -4940,3 +4940,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Po korekcie próbki testowej voice_qa 48/48. Obejrzano planszę spektrogramów i archiwalne kadry High clear oraz overcast. Skopiowano WYNIKI.md i dowody do centralnych artefaktów i sprawdzono SHA-256. Unity/Win64 i świeże kadry #12 pozostają UNVERIFIED. Kafle 0.
 - Następny krok lidera po publikacji #12: `git log --oneline 059e3b90e..codex-b758-s25`, następnie integracja i odsłuch Win64 według WYNIKI.md.
+
+## codex-b760-s25 · B-760
+
+- Krok 1. Sprawdzono zasady, HANDOVER, raport rundy 177 i ADR 0286. Baza be2c3c44a uśrednia kanały przed filtrem. Skopiowano kod bazowy i sześć wejść WAV rundy 177.
+- Następny krok po wdrożeniu detekcji per kanał: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_pc_capture_segments.py')`.
+
+- Krok 2. Wdrożono detekcję z osobnym progiem względnym kanału i wspólnym scalaniem trafień. Dodano 9 przypadków regresyjnych oraz opis w ADR 0286.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie porównanie CLI przed i po dla WAV rundy 177.
+
+- Krok 3. Porównano 16 raportów pomiarowych i 2 odrzucenia CLI. Impulsy przeciwne i prawie przeciwne: [] → [1.0] s. GIS 77/77. Obejrzano przebiegi przed/po, spektrogram i archiwalne kadry High clear oraz overcast.
+- Następny krok: odebrać kod zakończenia `test-audio.ps1`, zapisać WYNIKI.md i opublikować dowody w centralnych artefaktach.
+
+- Krok 4. Pełny audio 492/492, GIS 77/77. Raport WYNIKI.md z porównaniem przed/po i planem odsłuchu Win64 jest gotowy. Unity i generator świata 0 uruchomień, kafle 0.
+- Następny krok lidera po publikacji #12: `git log --oneline be2c3c44a..codex-b760-s25`, następnie integracja i odsłuch według WYNIKI.md.

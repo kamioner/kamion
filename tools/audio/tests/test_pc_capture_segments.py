@@ -58,6 +58,59 @@ def test_unique_segment_names_keep_order_and_metrics(capture, tmp_path, monkeypa
     assert (out / "capture_spectrogram.png").is_file()
 
 
+@pytest.mark.parametrize(("amplitudes", "events"), [
+    ((0.0, 0.0), []),
+    ((0.4, 0.0), [1.0]),
+    ((0.0, 0.4), [1.0]),
+    ((0.4, 0.4), [1.0]),
+    ((0.4, -0.4), [1.0]),
+    ((0.4, -0.399), [1.0]),
+    ((0.4,), [1.0]),
+])
+def test_click_detection_is_independent_of_channel_polarity(amplitudes, events):
+    rate = 48000
+    time = np.arange(4 * rate) / rate
+    tone = 0.1 * np.sin(2 * np.pi * 997 * time)
+    samples = np.repeat(tone[:, None], len(amplitudes), axis=1)
+    samples[rate] += amplitudes
+
+    assert pc_capture.clicks(samples, rate) == events
+
+
+def test_clicks_use_each_channels_local_median():
+    rate = 48000
+    time = np.arange(4 * rate) / rate
+    samples = np.column_stack((0.1 * np.sin(2 * np.pi * 997 * time), 0.1 * np.sin(2 * np.pi * 15000 * time)))
+    samples[rate, 0] += 0.4
+    samples[2 * rate, 0] += 0.001  # Clears the relative threshold, but falls below -70 dBFS RMS.
+
+    assert pc_capture.clicks(samples, rate) == [1.0]
+    assert pc_capture.clicks(samples, rate, floor_db=-100) == [1.0, 2.0]
+
+
+def test_click_times_merge_across_channels_and_remain_segment_relative(tmp_path, monkeypatch):
+    rate = 48000
+    time = np.arange(4 * rate) / rate
+    tone = 0.1 * np.sin(2 * np.pi * 997 * time)
+    samples = np.repeat(tone[:, None], 2, axis=1)
+    samples[rate, 0] += 0.4
+    samples[rate + 6 * 128, 1] -= 0.4  # 16 ms after the first hit.
+    samples[2 * rate] += (0.4, -0.4)
+    wav = tmp_path / "capture.wav"
+    sf.write(wav, samples, rate, subtype="FLOAT")
+    out = tmp_path / "report"
+    monkeypatch.setattr(sys, "argv", [
+        "pc_capture.py", str(wav), str(out), "--seg", "early:0.2:1.6", "--seg", "late:1.6:4",
+    ])
+
+    assert pc_capture.main() == 0
+
+    report = json.loads((out / "capture_report.json").read_text(encoding="utf-8"))
+    assert report["whole"]["click_events_s"] == [1.0, 2.0]
+    assert report["segments"]["early"]["click_events_s"] == [0.8]
+    assert report["segments"]["late"]["click_events_s"] == [0.4]
+
+
 @pytest.mark.parametrize(("sample", "channel"), [(np.nan, 0), (np.inf, 1), (-np.inf, 1)])
 @pytest.mark.parametrize("rerun", [False, True])
 def test_nonfinite_capture_is_rejected_before_measurement(
