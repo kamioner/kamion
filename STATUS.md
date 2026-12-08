@@ -5359,3 +5359,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b810-s25 · B-810
 - Rozpoznanie: ADR 0022, HANDOVER, raporty i kod potwierdzają otwarte B-810. Próba na danych rundy 201: alfa 65535 i 65534 daje kod 0 i 2 pomiary, alfa 65279 daje kod 1 i 1 pomiar.
 - Następny krok: `git diff -- scripts/wire_gaps.py tests/scripts/test_wire_gaps.py` po podłączeniu wspólnego walidatora i dodaniu regresji.
+- Implementacja: audyt każdej roli korzysta z has_transparent_pixels przed konwersją RGB. Dodano regresje trzech wartości alfy w trzech rolach oraz użytego i nieużytego klucza tRNS.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/scripts/test_dark_accents.py tests/scripts/test_hedge_metrics.py tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
