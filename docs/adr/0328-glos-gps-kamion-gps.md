@@ -105,7 +105,8 @@ Od B-739 przed obliczeniem SHA generator wymaga dla każdego zachowanego klipu d
 ścieżką. Kontrola odbywa się pod blokadą publikacji. Ponowienie z partią wadliwego wpisu odtwarza
 jego ścieżkę, plik WAV i SHA.
 
-Od B-797 generator wybiera wpisy do odtworzenia na podstawie kluczy wybranych partii z `PACK`.
+Od B-797 generator wybiera wpisy do odtworzenia na podstawie bloku zapisanego w kluczu.
+Ponowienie odtwarza całą wybraną partię z `PACK`, w tym usuwa nieoczekiwane indeksy tej partii.
 Pod blokadą publikacji sprawdza, czy oba pola adresu odtwarzania każdego zachowanego klipu
 są liczbami całkowitymi i odpowiadają parze `block/index` przypisanej jego kluczowi w `PACK`.
 Rozbieżność daje kod 1 z kluczem oraz rzeczywistą i oczekiwaną parą. Bank, manifest i dema

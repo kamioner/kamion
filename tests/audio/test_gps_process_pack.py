@@ -215,6 +215,7 @@ def test_partial_checks_retained_path_before_publishing(bank, capsys, damage):
     ("missing", ["missing keys: GPS_B03_01"]),
     ("duplicate", ["duplicate keys: GPS_B03_01"]),
     ("unexpected", ["missing keys: GPS_B03_01", "unexpected keys: GPS_B03_99"]),
+    ("unexpected-selected-block", ["missing keys: GPS_B03_01", "unexpected keys: GPS_B03_99"]),
 ])
 def test_partial_checks_merged_manifest_before_publishing(bank, capsys, damage, diagnostics):
     directory, raw, demo, run = bank
@@ -227,6 +228,8 @@ def test_partial_checks_merged_manifest_before_publishing(bank, capsys, damage, 
         data["clips"].append(retained)
     else:
         retained["key"] = "GPS_B03_99"
+        if damage == "unexpected-selected-block":
+            retained["block"] = 1
     data["clip_count"] = len(data["clips"])
     gps.MANIFEST.write_text(json.dumps(data), encoding="utf-8")
     write_take(raw / "b1.wav", (480, 1))

@@ -204,8 +204,9 @@ def replace_bank_files(staging: Path, clips: list[dict], only: set[int] | None) 
         old = json.loads(MANIFEST.read_text(encoding="utf-8"))
         expected = {key(block, index): (block, index)
                     for block, items in PACK.items() for index, _ in items}
-        selected_keys = {k for k, (block, _) in expected.items() if block in only}
-        keep = [c for c in old["clips"] if c["key"] not in selected_keys]
+        # A retry replaces all old keys in the selected blocks, including obsolete indices.
+        selected_blocks = {key(block, 0).rpartition("_")[0] for block in only}
+        keep = [c for c in old["clips"] if c["key"].rpartition("_")[0] not in selected_blocks]
         clips = keep + clips
         counts = Counter(clip["key"] for clip in clips)
         problems = []

@@ -5229,3 +5229,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda przed/po potwierdza cztery odmowy z diagnostyką i 106/106 identycznych SHA. Cztery ponowienia oraz kontrola mają 100/100 adresów i SHA WAV. Obejrzano PNG. GIS 77/77, tools/perf 288/288.
 - Następny krok: `Get-Content artifacts/codex-b797-s25/dowody/pytest-audio.log -Tail 10`, po zakończeniu pełnych testów audio.
+
+- Krok 4. Pełne audio ujawniło, że naprawa powinna usuwać również nieoczekiwany indeks z wybranej partii. Selekcja czyta teraz blok z klucza. Dodano regresję dla obcego klucza ze sfałszowanym polem block.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio')`, następnie opublikować raport.
