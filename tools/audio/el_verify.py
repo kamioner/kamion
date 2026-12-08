@@ -10,6 +10,8 @@ HF spike at the wrap of the loop played twice (dB over median), LUFS and peak. T
 incomplete engine rows and unmeasurable spectra in both modes. Exit 1 when a timbre row or a loop fails
 (pitch error > 4 %, seam ratio >= 1, wrap spike >= 6 dB, peak > -1 dBFS).
 The timbre check requires mono engine clips (ADR 0137). Multichannel input exits 1 with the clip path.
+An empty, non-finite or constant loop is reported with its file and an error in place of measurements.
+For a varying loop with zero HF energy at the wrap, the HF spike is reported as null.
 """
 
 from __future__ import annotations
@@ -58,16 +60,22 @@ class TimbreSpectrumError(ValueError):
     """A mono clip has no measurable spectrum for timbre comparison."""
 
 
+def loop_signal_error(x: np.ndarray) -> str | None:
+    if not np.isfinite(x).all():
+        return "requires finite samples"
+    # Welch detrending can leave a rounding residual for a constant signal.
+    if x.size == 0 or np.all(x == x[0]):
+        return "requires a varying signal"
+    return None
+
+
 def band_levels(x: np.ndarray, fs: int, *, clip: Path | None = None) -> np.ndarray:
     """1/3-octave band levels 50 Hz-12.5 kHz (dB) after removing the broadband level (mean over bands)."""
     source = f"{clip}: " if clip is not None else ""
     if x.ndim != 1:
         raise TimbreChannelError(f"{source}timbre analysis requires mono (sample shape: {x.shape})")
-    if not np.isfinite(x).all():
-        raise TimbreSpectrumError(f"{source}timbre analysis requires finite samples")
-    # Welch detrending can leave a rounding residual for a constant signal.
-    if x.size == 0 or np.all(x == x[0]):
-        raise TimbreSpectrumError(f"{source}timbre analysis requires a varying signal")
+    if error := loop_signal_error(x):
+        raise TimbreSpectrumError(f"{source}timbre analysis {error}")
     centers = 1000 * 2 ** (np.arange(-13, 12) / 3)
     energy = []
     with np.errstate(over="ignore", invalid="ignore"):
@@ -146,14 +154,22 @@ def main() -> int:
         return 1
     if a.timbre_only:
         return 0
-    (OUT).mkdir(parents=True, exist_ok=True)
-    (OUT / "timbre.json").write_text(json.dumps(ts, indent=1, allow_nan=False), encoding="utf-8")
     OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "timbre.json").write_text(json.dumps(ts, indent=1, allow_nan=False), encoding="utf-8")
     res, bad = [], []
     loops = [dict(c, loop=True) for c in man["clips"]] + [s for s in man["sfx"] if s["loop"]]
     for c in loops:
-        x, fs = sf.read(root / c["file"])
-        s = seam(x, fs)
+        clip = root / c["file"]
+        x, fs = sf.read(clip)
+        if error := loop_signal_error(x):
+            message = f"loop analysis {error}"
+            print(f"FAIL: {c['name']}: {clip}: {message}", file=sys.stderr)
+            res.append({"name": c["name"], "file": c["file"], "pass": False, "error": message})
+            bad.append(c["name"])
+            continue
+        # Zero HF energy at the wrap is possible even in a varying signal.
+        with np.errstate(divide="ignore"):
+            s = seam(x, fs)
         r = {"name": c["name"], "lufs": lufs(x, fs), "peak_dbfs": db(np.abs(x).max()), **s, "dur_s": len(x) / fs}
         if "rpm_exact" in c:
             f_exp = c["rpm_exact"] / 20
@@ -165,6 +181,8 @@ def main() -> int:
         fail = (abs(r.get("pitch_err_pct", 0)) > 4 or s["seam_jump_ratio"] >= 1 or s["seam_hf_spike_db"] >= 6
                 or r["peak_dbfs"] > -1)
         r["pass"] = not fail
+        if s["seam_hf_spike_db"] == -np.inf:
+            r["seam_hf_spike_db"] = None
         if fail:
             bad.append(c["name"])
         res.append(r)
@@ -172,7 +190,7 @@ def main() -> int:
               f"wrapHF {s['seam_hf_spike_db']:4.1f} dB  pitch {r.get('pitch_err_pct', 0):+5.1f}%  "
               f"yin {r.get('yin_ratio', 0):4.2f} ap {r.get('yin_aperiodicity', 0):4.2f}{' OCTAVE-LOW' if r.get('octave_low') else ''}  "
               f"{'OK' if not fail else 'FAIL'}")
-    (OUT / "verify.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    (OUT / "verify.json").write_text(json.dumps(res, indent=1, allow_nan=False), encoding="utf-8")
 
     # grid sheet: every engine cell, loop played twice (wrap in the middle), 0-300 Hz with rpm/20 harmonics
     for persp in ("ext", "cab"):
