@@ -138,7 +138,7 @@ def test_cli_acceptance_uses_full_event_times(
 @pytest.mark.parametrize(
     ("evidence_rows", "expected", "error"),
     [
-        ("restart-equal,boot-a,42,101\n", 0, ""),
+        ("restart-equal,boot-a,42,61000100\n", 0, ""),
         ("restart-equal,boot-a,00042,0100\n", 2, "wspólna tożsamość"),
         ("", 2, "identyczne czasy"),
         ("restart-equal,boot-a,42,0\n", 2, "process_start_filetime"),
@@ -176,6 +176,12 @@ def test_cli_acceptance_checks_process_evidence(tmp_path, monkeypatch, capsys, e
     ("session", "pid", "created_offset", "equal_times", "alternative", "reason"),
     [
         ("boot-a", 43, 300_000_000, False, False, ""),
+        ("boot-a", 43, 50_900_000, False, False, "odstęp FILETIME 50900000 taktów"),
+        ("boot-a", 43, 50_900_000, True, False, "cold process_start → driving_ready 6090 ms"),
+        ("boot-a", 43, 60_890_000, False, False, "restart przed cold driving_ready"),
+        ("boot-a", 43, 60_890_001, False, False, ""),
+        ("boot-a", 43, 60_899_999, False, False, ""),
+        ("boot-a", 43, 60_900_000, False, False, ""),
         ("boot-b", 43, 300_000_000, False, False, "różne sesje Windows"),
         ("boot-a", 43, -300_000_000, False, False, "restart ma wcześniejszy FILETIME"),
         ("boot-a", 43, 0, False, False, "identyczny FILETIME"),
@@ -184,6 +190,7 @@ def test_cli_acceptance_checks_process_evidence(tmp_path, monkeypatch, capsys, e
         (None, None, None, False, False, ""),
         ("boot-a", None, None, False, False, ""),
         ("boot-b", 43, 300_000_000, False, True, ""),
+        ("boot-a", 43, 50_900_000, False, True, ""),
     ],
 )
 def test_cli_acceptance_checks_process_session_and_order(
@@ -214,8 +221,8 @@ def test_cli_acceptance_checks_process_session_and_order(
             if created_offset is not None:
                 writer.writerow(("restart-01", session, pid, created + created_offset))
             if alternative:
-                # PID może zostać ponownie użyty; odstęp jednego taktu FILETIME wystarcza.
-                writer.writerow(("restart-alt", "boot-a", 42, created + 1))
+                # PID może zostać ponownie użyty w prawidłowej parze.
+                writer.writerow(("restart-alt", "boot-a", 42, created + 110_900_000))
         argv.extend(["--process-evidence", str(evidence)])
 
     monkeypatch.setattr(sys, "argv", argv)

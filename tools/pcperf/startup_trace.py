@@ -10,6 +10,7 @@ HEADER = ("run_id", "start_kind", "event", "t_ms")
 PROCESS_HEADER = ("run_id", "session_id", "pid", "process_start_filetime")
 START_KINDS = ("cold", "restart")
 EVENTS = ("shortcut_start", "process_start", "menu_ready", "driving_lab_selected", "driving_ready")
+FILETIME_TICKS_PER_MS = 10_000
 
 
 def read_runs(path: Path) -> dict[str, tuple[str, dict[str, int]]]:
@@ -99,7 +100,7 @@ def acceptance_error(
     complete = {kind: {} for kind in START_KINDS}
     for run_id, (kind, times) in runs.items():
         if len(times) == len(EVENTS):
-            complete[kind][run_id] = tuple(times[event] for event in EVENTS)
+            complete[kind][run_id] = times
 
     missing_kinds = [kind for kind in START_KINDS if not complete[kind]]
     if missing_kinds:
@@ -109,6 +110,9 @@ def acceptance_error(
     first_rejection = None
     for cold_id, cold_times in cold.items():
         cold_process = identities.get(cold_id)
+        cold_ready_ms = cold_times["driving_ready"] - cold_times["process_start"]
+        # Różnica dwóch czasów z CSV może zawyżać rzeczywisty odstęp o mniej niż 1 ms.
+        earliest_ready_ticks = (cold_ready_ms - 1) * FILETIME_TICKS_PER_MS
         for restart_id, restart_times in restart.items():
             restart_process = identities.get(restart_id)
             if cold_process is not None and restart_process is not None:
@@ -123,7 +127,14 @@ def acceptance_error(
                 elif restart_created == cold_created:
                     reason = f"identyczny FILETIME ({cold_created})"
                 else:
-                    return None
+                    restart_offset_ticks = restart_created - cold_created
+                    if restart_offset_ticks > earliest_ready_ticks:
+                        return None
+                    reason = (
+                        f"restart przed cold driving_ready: odstęp FILETIME {restart_offset_ticks} taktów, "
+                        f"cold process_start → driving_ready {cold_ready_ms} ms w CSV "
+                        f"(wymagany odstęp > {earliest_ready_ticks} taktów przy rozdzielczości 1 ms)"
+                    )
             elif cold_times != restart_times:
                 return None
             else:

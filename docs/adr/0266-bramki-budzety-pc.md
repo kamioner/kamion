@@ -165,8 +165,12 @@ Opcjonalny argument `--process-evidence processes.csv` w trybie pary wczytuje UT
 `process_start_filetime` to dodatni dziesiętny znacznik utworzenia procesu w Windows FILETIME (UTC,
 jednostki 100 ns). Uzupełnij je z zapisu źródłowego utworzenia procesu powiązanego ze zdarzeniem
 `process_start`. Przy dwóch dowodach parser wymaga zgodności `session_id` oraz ściśle późniejszego FILETIME
-restartu (B-754). Ta reguła obowiązuje dla równych i różnych wektorów zdarzeń. Weryfikacja pochodzenia
-dowodów i zakończenia procesu cold przed uruchomieniem restartu należy do odbioru B-223.
+restartu (B-754). B-795 porównuje także odstęp między utworzeniem procesów z czasem cold od
+`process_start` do `driving_ready`. Para odpada, gdy odstęp FILETIME w taktach jest mniejszy
+lub równy `(driving_ready_ms - process_start_ms - 1) × 10 000`. Przy spójnej kwantyzacji obu
+zdarzeń do pełnych milisekund różnica czasów CSV może zawyżać odstęp o mniej niż 1 ms.
+Reguły obowiązują dla równych i różnych wektorów zdarzeń. Weryfikacja pochodzenia dowodów
+i zakończenia procesu cold przed uruchomieniem restartu należy do odbioru B-223.
 
 Brak niezależnej pary daje `INCOMPLETE` i kod 2. Stderr wskazuje brakujący rodzaj próby albo identyfikatory
 kompletnych prób wraz z powodem odrzucenia pierwszej pary. Dodatkowe próby pozostają w JSON z własnymi czasami i statusem. Wadliwy ślad lub plik

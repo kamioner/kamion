@@ -5209,3 +5209,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 192, HANDOVER i kod potwierdzają otwarte B-795. Sonda przed zmianą potwierdza kod 0 przy restarcie 1000 ms przed `driving_ready`.
 - Następny krok po wdrożeniu. `& artifacts/codex-b795-s25/proba.ps1 po`
+
+- Krok 2. Analizator porównuje odstępy po stronie FILETIME i stosuje rozdzielczość CSV opisaną w ADR 0266. Sonda po zmianie potwierdza 8 wariantów i identyczny stdout w każdym.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`
