@@ -5331,3 +5331,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. GIS 77/77, audio 640/640 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 28 plików i cele odsyłaczy raportu. Świeże kadry High i wynik w playerze #12 mają status UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12. `git show 9b7bf8451` oraz `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b803-s25/WYNIKI.md'`.
+
+## codex-backlog-r200-s25
+
+- Krok 1. Przeczytano reguły, anti-slop, rundę 199 oraz ADR 0066, 0103 i 0111. Na bazie `3adbbd416` wytypowano spójność atrybucji SBS i fizyczne pokrycie listy zdjęć. Wstępnie odróżniono je od B-238, B-373, B-384, B-417, B-728 oraz B-804.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r200-s25/proba.py artifacts/codex-backlog-r200-s25/dowody`.
