@@ -4724,3 +4724,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b741-s25 · rozpoznanie
 - B-741 otwarte. Runda 167 dokumentuje wadliwy eksport, a bieżący eksporter przycina start bez sprawdzenia dolnej granicy po utracie znacznika. HANDOVER i pozostałe raporty nie zawierają odbioru B-741.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_region_catalog_0267.py -k edge_start_limit` po dodaniu regresji.
+
+### codex-b741-s25 · reprodukcja
+- Wybrano 11 regresji w izolacji. Przed poprawką 7 błędów (trzy tryby z brakującym lub fałszywym znacznikiem oraz długość poniżej 190 m) i 4 zaliczenia.
+- Następny krok — po dodaniu walidacji `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_region_catalog_0267.py`.

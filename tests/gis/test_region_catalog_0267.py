@@ -247,6 +247,70 @@ def test_valid_route_length_refreshes_strict_json(catalog_export):
     assert mod.main(["--check"]) == 0
 
 
+@pytest.mark.parametrize("endpoints", [{}, {"no_standalone_start": False}], ids=["missing", "false"])
+@pytest.mark.parametrize("args", [[], ["--check"], ["--register-stage", "1"]],
+                         ids=["write", "check", "register"])
+def test_edge_start_limit_rejects_lost_transit_marker(catalog_export, endpoints, args, monkeypatch):
+    mod, route = catalog_export
+    route.write_text('{"length_m":107.78,"graph_nodes":[1,2]}', encoding="utf-8")
+    route.with_name("roads.graph.json").write_text(
+        '{"nodes":[{"id":1,"boundary":true},{"id":2,"boundary":true}]}', encoding="utf-8"
+    )
+    marker = route.with_name("route_endpoints.json")
+    marker.write_text('{"no_standalone_start":true}', encoding="utf-8")
+    assert mod.main([]) == 0
+    entry, = json.loads(mod.CATALOG.read_bytes())["regions"]
+    assert (entry["routeLengthM"], entry["startS"], entry["noStart"]) == (107.78, 7.78, True)
+    assert mod.main(["--check"]) == 0
+
+    plan = mod.REPO / "plans/d67-etap1"
+    plan.mkdir(parents=True)
+    (plan / "queue.csv").write_text("tile,chain\ntest-tile,DK65\n", encoding="utf-8")
+    (plan / mod.MENU_TEXT.name).write_text(
+        "stage,id,label,description\n1,test-tile,Odcinek,Opis\n", encoding="utf-8"
+    )
+    scenes = mod.REPO / "scenes"
+    (scenes / "test-tile").mkdir(parents=True)
+    for suffix in ("", "_Tile"):
+        (scenes / "test-tile" / f"World_test-tile{suffix}.unity").write_text("%YAML 1.1", encoding="utf-8")
+    monkeypatch.setattr(mod, "PLANS", plan.parent)
+    monkeypatch.setattr(mod, "SCENES", scenes)
+
+    before = hashlib.sha256(mod.CATALOG.read_bytes()).digest()
+    marker.write_text(json.dumps(endpoints), encoding="utf-8")
+    with pytest.raises(SystemExit, match=r"test-tile:.*no_standalone_start.*107\.78 m.*90\.0 m.*100\.0 m"):
+        mod.main(args)
+    assert hashlib.sha256(mod.CATALOG.read_bytes()).digest() == before
+    assert not mod.CATALOG.with_suffix(".tmp").exists()
+
+
+@pytest.mark.parametrize(
+    ("length", "boundary", "authored", "expected_start"),
+    [(189.999, True, None, None), (190, True, None, 90), (250, True, None, 90),
+     (250, True, 180, 150), (107.78, False, None, 7.78)],
+    ids=["below-before-rounding", "exact", "longer", "authored-clamp", "interior"],
+)
+def test_edge_start_limit_boundary(catalog_export, capsys, length, boundary, authored, expected_start):
+    mod, route = catalog_export
+    route.write_text(json.dumps({"length_m": length, "graph_nodes": [1]}), encoding="utf-8")
+    route.with_name("roads.graph.json").write_text(
+        json.dumps({"nodes": [{"id": 1, "boundary": boundary}]}), encoding="utf-8"
+    )
+    if authored is not None:
+        route.with_name("route_endpoints.json").write_text(json.dumps({"start_s_m": authored}), encoding="utf-8")
+
+    if expected_start is None:
+        with pytest.raises(SystemExit, match=r"no_standalone_start.*189\.999 m"):
+            mod.derived("test-tile")
+    else:
+        assert mod.derived("test-tile") == {"routeLengthM": round(length, 2), "startS": expected_start}
+        warning = capsys.readouterr().err
+        if authored is not None:
+            assert "start_s_m requested 180.0 m -> effective 150.0 m" in warning
+        else:
+            assert not warning
+
+
 @pytest.mark.parametrize("start", ['1e309', '"inf"', '"nan"', 'Infinity'])
 @pytest.mark.parametrize("args", [[], ["--check"]], ids=["write", "check"])
 def test_nonfinite_authored_start_preserves_catalog(catalog_export, start, args):
