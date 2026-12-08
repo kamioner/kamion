@@ -4667,3 +4667,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b735-s25 · poprawka
 - `object_pairs_hook` zachowuje powtórzenia zdekodowanych kluczy. Audyt zgłasza każdy powielony klucz i usuwa jego liczbę znaków przed analizą. Dodano regresje oraz kontrakt w ADR 0328.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'` oraz próby CLI przed i po na WAV z rundy 164.
+
+### codex-b735-s25 · próby CLI i korekta testu
+- Dziewięć par prób syntetycznych potwierdziło wynik przed i po. Dwa lokalne klipy z hashami zgodnymi z manifestem dają 13,51 / 12,50 zn./s w kontroli i brak tempa / 12,50 zn./s dla duplikatu. Obejrzano plansze i spektrogramy. GIS 77 i perf 259 zaliczone.
+- Pierwszy przebieg audio ujawnił przeniesioną asercję z istniejącego testu PNG. Przywrócono ją w pierwotnym teście. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.

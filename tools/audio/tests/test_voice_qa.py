@@ -139,6 +139,7 @@ def test_character_counts_only_affect_the_rate(tmp_path, monkeypatch, capsys, me
         expected_rows.append(row)
     assert [json.loads(line) for line in output.out.splitlines()] == expected_rows
     assert json.loads(report.read_text(encoding="utf-8")) == expected_rows
+    assert rendered == [(path, plots / f"{path.name}.png") for path in files]
 
 
 @pytest.mark.parametrize(("entries", "duplicate", "with_png"), [
@@ -190,7 +191,6 @@ def test_duplicate_character_counts_do_not_choose_a_rate(
     assert rendered == expected_plots
     assert [json.loads(line) for line in output.out.splitlines()] == expected_rows
     assert json.loads(report.read_text(encoding="utf-8")) == expected_rows
-    assert rendered == [(path, plots / f"{path.name}.png") for path in files]
 
 
 @pytest.mark.parametrize(("stderr", "reason"), [
