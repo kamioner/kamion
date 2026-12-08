@@ -4664,3 +4664,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 4 próby D83 i 6 prób GPS potwierdziły dwie luki. Zmiana samej rozdzielczości zachowuje identyczny model, a sprzeczny wpis GPS pozwala opublikować 40 albo 80 zn./s przy tym samym WAV.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_sweep_analyze.py tools/audio/tests/test_voice_qa.py`.
 
+### codex-backlog-r164-s25 · przekazanie
+- B-734 i B-735 odtworzone w 10 próbach. Zaliczone 187 testów w dwóch przebiegach, w tym cztery bramki budżetowe GIS. Obejrzano plansze dowodowe i archiwalne High clear/overcast. Unity, player i generatory uruchomiono 0 razy. Kafle do odświeżenia: 0.
+- Zweryfikowano 93 pliki kopii i 30 odnośników w raporcie. Następny krok lidera po publikacji #12 — `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r164-s25/WYNIKI.md'`, następnie zlecić B-734 i B-735 osobno.
