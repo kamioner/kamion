@@ -5017,3 +5017,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0145, HANDOVER i raporty rundy 181 oraz B-752. Na bazie `89aba89fe` `DictReader` nadal może nadpisać używaną kolumnę, a raporty opisują B-769 jako zadanie otwarte.
 - Następny krok: `git show 89aba89fe:tools/audio/tyre_slip_scan.py` jako baza prób CLI przed dodaniem walidacji nagłówka.
+
+- Krok 2. Dodano sprawdzanie powtórzeń używanych kolumn przed odczytem próbek, uzupełniono ADR 0145 i dodano regresje dla siedmiu pól, obu kolejności oraz partii mieszanej.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_tyre_slip_scan.py')`.

@@ -189,3 +189,57 @@ def test_cli_validates_coupling_in_steady_state_and_keeps_valid_runs(tmp_path, m
         ("e_before_window", "1.00"),
     ]
     assert output.read_text(encoding="utf-8") == captured.out
+
+
+DUPLICATE_HEADER_CONTROL = {
+    **BASE, **WHEEL, "v_fwd": 9, "coupled": 1, "rear_slip": 0, "rear_contact": 1,
+    "T_a_alpha_deg": 0, "T_a_fz": 1000, "T_a_slip": 0.36, "T_a_contact": 1,
+}
+
+
+@pytest.mark.parametrize("column, conflict", [
+    ("coupled", 0), ("v_fwd", 0), ("articulation_deg", 5), ("T_a_slip", 0),
+    ("T_a_alpha_deg", 6), ("T_a_fz", 0), ("T_a_contact", 0),
+])
+@pytest.mark.parametrize("matching", [False, True], ids=["conflicting", "matching"])
+@pytest.mark.parametrize("reverse", [False, True], ids=["original-order", "reversed-order"])
+def test_cli_rejects_duplicate_used_columns(tmp_path, monkeypatch, capsys, column, conflict, matching, reverse):
+    control = list(DUPLICATE_HEADER_CONTROL.items())
+    duplicate = DUPLICATE_HEADER_CONTROL[column] if matching else conflict
+    entries = [*control, (column, duplicate)]
+    if reverse:
+        entries.reverse()
+    headers, values = zip(*entries)
+    trace = tmp_path / "duplicate.csv"
+    with trace.open("w", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(headers)
+        writer.writerows([values] * 10)
+    monkeypatch.setattr(sys, "argv", ["tyre_slip_scan.py", str(tmp_path)])
+
+    assert main() == 1
+    captured = capsys.readouterr()
+    assert captured.err.splitlines() == [f"{trace}: duplicate telemetry columns: {column}"]
+    assert len(captured.out.splitlines()) == 2
+
+
+def test_cli_reports_all_used_duplicates_before_samples_and_preserves_valid_runs(tmp_path, monkeypatch, capsys):
+    bad = tmp_path / "bad.csv"
+    bad.write_text(",".join(["coupled", *DUPLICATE_HEADER_CONTROL, "T_a_contact", "kingpin_fz"]) + "\n")
+    write_trace(tmp_path / "control.csv", *([DUPLICATE_HEADER_CONTROL] * 10))
+    legacy = {key: value for key, value in DUPLICATE_HEADER_CONTROL.items()
+              if key != "coupled" and not key.endswith("_contact")}
+    with (tmp_path / "legacy.csv").open("w", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow([*legacy, "kingpin_fz"])
+        writer.writerows([[*legacy.values(), 1]] * 10)
+    output = tmp_path / "table.md"
+    monkeypatch.setattr(sys, "argv", ["tyre_slip_scan.py", str(tmp_path), "--out", str(output)])
+
+    assert main() == 1
+    captured = capsys.readouterr()
+    assert captured.err.splitlines() == [f"{bad}: duplicate telemetry columns: coupled, T_a_contact"]
+    control, legacy = captured.out.splitlines()[2::2]
+    assert control == "| control | 32.4 | 0.0 | 7.00 / 0.00 | 1.22 / 3.00 | 1.00 | 0.00 | 1.00 |"
+    assert legacy == control.replace("| control |", "| legacy |", 1)
+    assert output.read_text(encoding="utf-8") == captured.out
