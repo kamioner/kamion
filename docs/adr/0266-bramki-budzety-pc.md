@@ -154,10 +154,23 @@ zamknięciu poprzedniego w tej samej sesji systemowej. Zachowaj te same ustawien
 obraz. Brak dowolnego zdarzenia daje `INCOMPLETE` z nazwą brakującego zdarzenia i `null` dla różnicy wymagającej tego
 zdarzenia. Wadliwy ślad daje `INVALID`. CLI zwraca 0 dla pliku z kompletnymi próbami, 2 dla niepełnych lub wadliwych.
 Odbiór wymaga osobnej kompletnej próby `cold` i `restart`. `COMPLETE` oznacza komplet danych czasowych.
-W trybie odbioru B-666 uruchom `startup_trace.py startup.csv --require-cold-and-restart`. Kod 0 wymaga
-co najmniej jednej kompletnej próby każdego rodzaju. Dodatkowe niekompletne próby pozostają w JSON.
-Brak kompletnej próby danego rodzaju daje kod 2 i wymienia ten rodzaj na stderr. Wadliwy ślad nadal daje
-`INVALID` i kod 2. Bez flagi CLI stosuje dotychczasową kontrolę kompletności wszystkich prób w pliku.
+W trybie odbioru B-666/B-737 uruchom `startup_trace.py startup.csv --require-cold-and-restart`. Kod 0
+wymaga co najmniej jednej niezależnej pary kompletnych prób `cold` i `restart`. Parser porównuje czasy
+wszystkich pięciu zdarzeń w kolejności z tabeli. Dwa różne wektory wystarczają przy braku wspólnej
+udokumentowanej tożsamości procesu. Identyczne wektory wymagają odrębnych tożsamości obu procesów.
+
+Opcjonalny argument `--process-evidence processes.csv` w trybie pary wczytuje UTF-8 CSV o nagłówku
+`run_id,session_id,pid,process_start_filetime`. Przypisz najwyżej jeden wiersz do znanego `run_id`.
+`session_id` pochodzi z zapisu sesji systemowej, `pid` jest dodatnią liczbą dziesiętną, a
+`process_start_filetime` to dodatni dziesiętny znacznik utworzenia procesu w Windows FILETIME (UTC,
+jednostki 100 ns). Uzupełnij je z zapisu źródłowego utworzenia procesu powiązanego ze zdarzeniem
+`process_start`. Parser porównuje zadeklarowane tożsamości. Weryfikacja ich pochodzenia należy do odbioru
+źródłowych dowodów B-223. Wspólna tożsamość wyklucza parę także przy różnych wektorach.
+
+Brak niezależnej pary daje `INCOMPLETE` i kod 2. Stderr wskazuje brakujący rodzaj próby lub identyfikatory
+kompletnych prób. Dodatkowe próby pozostają w JSON z własnymi czasami i statusem. Wadliwy ślad lub plik
+dowodów w trybie pary daje `INVALID` i kod 2. Bez flagi CLI stosuje dotychczasową kontrolę kompletności
+wszystkich prób w pliku.
 Wyniki syntetyczne sprawdzają kontrakt i arytmetykę. Progi wydajności dla tych odcinków pozostają `UNVERIFIED`.
 
 Próba offline zawiera dwa kompletne przebiegi i trzeci urwany po wyborze placu.

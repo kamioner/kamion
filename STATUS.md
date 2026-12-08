@@ -4685,3 +4685,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b737-s25 · rozpoznanie
 - Runda 165, HANDOVER i historia analizatora potwierdzają reprodukcję i brak poprawki. B-666 sprawdza jedynie obecność etykiet kompletnych prób. ADR 0266 opisuje dowody źródłowe dla B-223.
 - Następny krok — `git diff -- tools/pcperf/startup_trace.py tools/pcperf/tests/test_startup_trace.py docs/adr/0266-bramki-budzety-pc.md` po dodaniu kontroli wektora zdarzeń i tożsamości procesu.
+
+### codex-b737-s25 · kontrola niezależności
+- Tryb pary używa czasów pięciu zdarzeń i opcjonalnego CSV z tożsamościami procesów. Wyniki opisowe zachowują dotychczasowe pola i kody. ADR 0266 opisuje format dowodów. Testy celowane: 26 zaliczonych.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

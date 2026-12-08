@@ -1,3 +1,4 @@
+import csv
 import json
 from pathlib import Path
 import sys
@@ -84,3 +85,88 @@ def test_cli_acceptance_rejects_invalid_trace(monkeypatch, capsys, tmp_path):
     output = capsys.readouterr()
     assert not output.out
     assert output.err.startswith("INVALID:")
+
+
+@pytest.mark.parametrize(
+    ("source_kind", "quoted_interleaved", "third_run", "selection_shift", "expected"),
+    [
+        ("cold", False, False, 0, 2),
+        ("restart", False, False, 0, 2),
+        ("cold", True, False, 0, 2),
+        ("cold", True, True, 0, 0),
+        ("restart", True, True, 0, 0),
+        ("cold", False, False, 1, 0),
+    ],
+)
+def test_cli_acceptance_uses_full_event_times(
+    tmp_path, monkeypatch, capsys, source_kind, quoted_interleaved, third_run, selection_shift, expected
+):
+    trace = tmp_path / "startup.csv"
+    other_kind = "restart" if source_kind == "cold" else "cold"
+    with TRACE.open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.reader(stream))[1:]
+    source = [row for row in rows if row[0] == f"{source_kind}-01"]
+    copied = [
+        ["copy,01", other_kind, event, int(time) + (selection_shift if event in startup_trace.EVENTS[-2:] else 0)]
+        for _, _, event, time in source
+    ]
+    with trace.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, quoting=csv.QUOTE_ALL if quoted_interleaved else csv.QUOTE_MINIMAL)
+        writer.writerow(startup_trace.HEADER)
+        writer.writerows([row for pair in zip(source, copied) for row in pair] if quoted_interleaved else source + copied)
+        if third_run:
+            writer.writerows(row for row in rows if row[0] == f"{other_kind}-01")
+
+    argv = ["startup_trace.py", str(trace)]
+    monkeypatch.setattr(sys, "argv", argv)
+    assert startup_trace.main() == 0
+    descriptive = capsys.readouterr()
+
+    monkeypatch.setattr(sys, "argv", [*argv, "--require-cold-and-restart"])
+    assert startup_trace.main() == expected
+    acceptance = capsys.readouterr()
+    assert acceptance.out == descriptive.out
+    runs = json.loads(acceptance.out)
+    assert runs[0] | {"run_id": "copy,01", "start_kind": other_kind} == runs[1]
+    if expected == 2:
+        assert repr(source[0][0]) in acceptance.err
+        assert repr("copy,01") in acceptance.err
+    else:
+        assert not acceptance.err
+
+
+@pytest.mark.parametrize(
+    ("evidence_rows", "expected", "error"),
+    [
+        ("restart-equal,boot-a,42,101\n", 0, ""),
+        ("restart-equal,boot-a,00042,0100\n", 2, "wspólna tożsamość"),
+        ("", 2, "identyczne czasy"),
+        ("restart-equal,boot-a,42,0\n", 2, "process_start_filetime"),
+        ("restart-equal,boot-a,42,101\ncold-01,boot-a,42,102\n", 2, "powtórzony"),
+        ("unknown,boot-a,42,101\n", 2, "nieznany"),
+    ],
+)
+def test_cli_acceptance_checks_process_evidence(tmp_path, monkeypatch, capsys, evidence_rows, expected, error):
+    header, *rows = TRACE.read_text(encoding="utf-8").splitlines()
+    cold = [row for row in rows if row.startswith("cold-01,")]
+    restart = [row.replace("cold-01,cold,", "restart-equal,restart,", 1) for row in cold]
+    trace = tmp_path / "startup.csv"
+    trace.write_text("\n".join([header, *cold, *restart, ""]), encoding="utf-8")
+    evidence = tmp_path / "processes.csv"
+    evidence.write_text(
+        ",".join(startup_trace.PROCESS_HEADER) + "\ncold-01,boot-a,42,100\n" + evidence_rows,
+        encoding="utf-8",
+    )
+    argv = ["startup_trace.py", str(trace), "--process-evidence", str(evidence)]
+    monkeypatch.setattr(sys, "argv", argv)
+    assert startup_trace.main() == 0
+    descriptive = capsys.readouterr()
+
+    monkeypatch.setattr(sys, "argv", [*argv, "--require-cold-and-restart"])
+    assert startup_trace.main() == expected
+    acceptance = capsys.readouterr()
+    assert acceptance.out == descriptive.out
+    if error:
+        assert error in acceptance.err
+    else:
+        assert not acceptance.err
