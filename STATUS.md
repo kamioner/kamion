@@ -5153,3 +5153,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. B-305 już pokrywa pusty katalog audytu GPS. Kandydaci do prób CLI obejmują próg klatek w PCPerf (ADR 0266) i uszkodzoną składową koloru w audycie Gate 3 (docs/06 i ADR 0103).
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r190-s25/proba.py artifacts/codex-backlog-r190-s25/dowody`.
+
+- Krok 3. Sondy CLI odtworzyły B-791 (125 ms, FAIL/1 → PASS/0 przy progu 1e309) i B-792 (albedo 5,0, FAIL/1 → PASS/0 po wpisaniu null). Przeszukano 1246 wcześniejszych raportów, w tym 180/180 rund 10–189.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3 tools/pcperf/tests`.
