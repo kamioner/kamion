@@ -5288,3 +5288,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 196, aktualne wpisy HANDOVER i ADR 0230/0232/0266. ADR 0266 dopuszcza niepełne dowody procesu przy różnych czasach, więc odrzucono tę hipotezę. Audyt licencji pomija rozszerzenie FLAC, choć Git wykazuje 16 nagrań z wpisem w rejestrze.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r197-s25/proba.py artifacts/codex-backlog-r197-s25/dowody`.
+
+- Krok 2. Próba B-802 na bieżącym inwentarzu wykazała 0/16 FLAC w audycie. Symulacja klasyfikacji rozszerzenia daje 16/16, a usunięcie trzech pasujących wzorców z kopii rejestru ujawnia 16/16 niezweryfikowanych. Sprawdzono 1265 raportów i wszystkie 187 rund 10–196.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Testy licencji uruchomić osobno z powodu kolizji conftest.py w łącznym przebiegu.
