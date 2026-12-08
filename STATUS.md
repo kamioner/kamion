@@ -4689,3 +4689,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r166-s25 · kandydaci
 - Po przeglądzie kodu, ADR 0241 i 0328 oraz poprzednich raportów wybrano cofnięcie skończonego czasu klatki Gate 3 i błędne powiązanie klucza GPS z plikiem WAV.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r166-s25/proba.py`.
+
+### codex-backlog-r166-s25 · reprodukcje
+- Gate 3: po cofnięciu jednego t_s odtworzono zmianę 1/5 → 0/4 przycięć z GPU ponad próg, przy kodzie 0. GPS: obie mutacje zachowują 100 kluczy i zgodnych SHA, a liczba stałych ścieżek spada do 99 lub 98 przy kodzie 0.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/perf/tests/test_p99_gpu.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
