@@ -19,22 +19,25 @@ LAB_PHASES = ("enter_s", "lab_ready_s", "return_s")
 
 def read_csv_records(path, measurement_fields):
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        reader = csv.reader(stream)
-        header = next(reader, [])
-        for field in measurement_fields:
-            if header.count(field) > 1:
-                raise ValueError(f"{path}: powielony nagłówek CSV {field!r}")
-        expected = len(header)
-        for row in reader:
-            if not row:
-                continue
-            actual = len(row)
-            if actual != expected:
-                raise ValueError(
-                    f"{path}: wiersz {reader.line_num}: "
-                    f"oczekiwano {expected} pól, odczytano {actual}"
-                )
-            yield reader.line_num, dict(zip(header, row))
+        reader = csv.reader(stream, strict=True)
+        try:
+            header = next(reader, [])
+            for field in measurement_fields:
+                if header.count(field) > 1:
+                    raise ValueError(f"{path}: powielony nagłówek CSV {field!r}")
+            expected = len(header)
+            for row in reader:
+                if not row:
+                    continue
+                actual = len(row)
+                if actual != expected:
+                    raise ValueError(
+                        f"{path}: wiersz {reader.line_num}: "
+                        f"oczekiwano {expected} pól, odczytano {actual}"
+                    )
+                yield reader.line_num, dict(zip(header, row))
+        except csv.Error as error:
+            raise ValueError(f"{path}: wiersz {reader.line_num}: błąd składni CSV: {error}") from error
 
 
 def read_csv(path, measurement_fields=()):

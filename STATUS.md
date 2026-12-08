@@ -4571,3 +4571,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b723-s25 · rozpoznanie i pomiar wejściowy
 - B-723 zgłoszono w rundzie 158. Historia kodu, HANDOVER i raporty nie wykazały wdrożenia. Sprawdzono ADR 0266 i B-226. Cztery próby dały kod 0. Wadliwe pole procesu zmieniło mediany VRAM 300 / 380 / 460 / 540 na 300 / 380 / 380 / 380 MiB.
 - Następny krok: włączyć ścisły odczyt obu CSV i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_boot_memory.py`.
+
+### codex-b723-s25 · walidacja składni CSV
+- Włączono ścisły odczyt process.csv i events.csv. Błędy składni kończą CLI kodem 2 przed tabelą, ze ścieżką i numerem linii. Testy parsera Boot: 67 zaliczonych, w tym 5 nowych przypadków.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
