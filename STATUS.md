@@ -4951,3 +4951,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Porównano 16 raportów pomiarowych i 2 odrzucenia CLI. Impulsy przeciwne i prawie przeciwne: [] → [1.0] s. GIS 77/77. Obejrzano przebiegi przed/po, spektrogram i archiwalne kadry High clear oraz overcast.
 - Następny krok: odebrać kod zakończenia `test-audio.ps1`, zapisać WYNIKI.md i opublikować dowody w centralnych artefaktach.
+
+- Krok 4. Pełny audio 492/492, GIS 77/77. Raport WYNIKI.md z porównaniem przed/po i planem odsłuchu Win64 jest gotowy. Unity i generator świata 0 uruchomień, kafle 0.
+- Następny krok lidera po publikacji #12: `git log --oneline be2c3c44a..codex-b760-s25`, następnie integracja i odsłuch według WYNIKI.md.
