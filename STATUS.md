@@ -4786,3 +4786,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b745-s25 · odczyt punktu A2
 - Pomiar pobiera punkt z dims.json przed importem geometrii. Blender porównał cztery pełne raporty z kontrolą rundy 169. Wszystkie 32 błędne wywołania zakończyły się kodem 1 i zachowały stan ścieżki raportu.
 - Następny krok — wygenerować planszę kątów, obejrzeć PNG i zebrać logi GIS/audio/perf w `artifacts/codex-b745-s25/WYNIKI.md`.
+
+### codex-b745-s25 · przekazanie
+- Odbiór offline zaliczony. GIS 77, audio 437 i jedno ostrzeżenie Welch, perf 263. Obejrzano PNG pomiarów i archiwalną planszę DrivingLab High clear/overcast. Zweryfikowano kopię 51 plików dowodowych wraz z WYNIKI.md.
+- Następny krok lidera po publikacji #12 — `git diff 4000a627d..codex-b745-s25`, potem kontrola DrivingLab High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
