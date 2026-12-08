@@ -494,7 +494,7 @@ def collect_editor_renders(out: Path, cams, tiers, lights):
     }
 
 
-def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, read_errors: dict) -> dict:
+def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, excluded_paths, read_errors: dict) -> dict:
     """Require matching native dimensions before comparing clear/overcast RGB pixels."""
     pairs_checked = 0
     duplicates = []
@@ -504,7 +504,7 @@ def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, read_err
         for tier in dict.fromkeys(tiers):
             clear = matches.get((tier, "clear"))
             overcast = matches.get((tier, "overcast"))
-            if clear is None or overcast is None or clear in read_errors or overcast in read_errors:
+            if clear is None or overcast is None or clear in excluded_paths or overcast in excluded_paths:
                 continue
             pair = {
                 "camera": camera,
@@ -593,19 +593,27 @@ def fit(im: Image.Image, w: int, h: int) -> Image.Image:
     return canvas
 
 
-def editor_panel(path, w, h, title, read_errors, sub=""):
-    if path not in read_errors:
+def editor_panel(path, w, h, title, read_errors, non_opaque, sub=""):
+    if path not in read_errors and path not in non_opaque:
         try:
             with Image.open(path) as im:
-                panel = fit(im, w, h)
-        except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+                im.load()
+                if "A" in im.getbands():
+                    min_alpha, _ = im.getchannel("A").getextrema()
+                elif "transparency" in im.info:
+                    min_alpha, _ = im.convert("RGBA").getchannel("A").getextrema()
+                else:
+                    min_alpha = 255
+                if min_alpha == 255:
+                    return caption(fit(im, w, h), title, sub)
+                non_opaque[path] = min_alpha
+        except (OSError, EOFError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
             read_errors[path] = f"{type(exc).__name__}: {exc}"
-        else:
-            return caption(panel, title, sub)
-    return caption(placeholder(w, h, "Unreadable editor render"), title, sub, (230, 120, 100))
+    message = "Non-opaque editor render" if path in non_opaque else "Unreadable editor render"
+    return caption(placeholder(w, h, message), title, sub, (230, 120, 100))
 
 
-def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, lights, meta) -> tuple[dict, dict]:
+def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, lights, meta) -> tuple[dict, dict, dict]:
     sdir = out / "sheets"
     sdir.mkdir(exist_ok=True)
     TW, TH = 760, 351
@@ -613,6 +621,7 @@ def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, l
     primary = ("Medium", "overcast")
     report = {}
     read_errors = {}
+    non_opaque = {}
     for cid in cams:
         n = norm(cid)
         r = renders.get(n, {})
@@ -620,7 +629,8 @@ def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, l
         prim = r.get(primary) or (next(iter(r.values())) if r else None)
         pkey = primary if primary in r else (next(iter(r.keys())) if r else None)
         if prim:
-            row1.append(editor_panel(prim, TW, TH, f"EDITOR render, {pkey[0]} / {pkey[1]}", read_errors, meta["editor"]))
+            row1.append(editor_panel(prim, TW, TH, f"EDITOR render, {pkey[0]} / {pkey[1]}", read_errors,
+                                     non_opaque, meta["editor"]))
         else:
             row1.append(caption(placeholder(TW, TH, "EDITOR render missing"), "EDITOR render", "not produced", (230, 120, 100)))
         ph = find_phone(phone_dir, cid)
@@ -644,7 +654,7 @@ def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, l
             for l in lights:
                 f = r.get((t, l))
                 title = f"EDITOR {t} / {l}"
-                row2.append(editor_panel(f, SW, SH, title, read_errors) if f else
+                row2.append(editor_panel(f, SW, SH, title, read_errors, non_opaque) if f else
                             caption(placeholder(SW, SH, "missing"), title, color=(230, 120, 100)))
         W = max(sum(t.width for t in row1), sum(t.width for t in row2)) + 20
         H = max(t.height for t in row1) + max(t.height for t in row2) + 62
@@ -658,7 +668,7 @@ def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, l
             sheet.paste(t, (x, y)); x += t.width
         sheet.save(sdir / f"{cid}.png")
         report[cid] = {"sheet": f"sheets/{cid}.png", "editor_renders": len(r), "phone": [str(p) for p in ph[:3]], "reference": refstat}
-    return report, read_errors
+    return report, read_errors, non_opaque
 
 
 def load_audit(path: Path) -> tuple[dict | None, dict | None]:
@@ -728,14 +738,31 @@ def main():
 
     renders, checks["editor_renders_complete"] = collect_editor_renders(out, cams, tiers, lights)
     meta = {"title": f"gate 3, region {a.region}, repo {a.git_sha}", "editor": f"Unity editor batchmode, repo {a.git_sha} (not a phone)"}
-    sheets, read_errors = make_sheets(cams, renders, phone_dir, refs, photos_root, out, tiers, lights, meta)
-    if "clear" in lights and "overcast" in lights:
-        checks["editor_weather_pairs"] = check_editor_weather_pairs(cams, renders, tiers, out / "renders", read_errors)
-    missing_phone = [c for c, v in sheets.items() if not v["phone"]]
+    sheets, read_errors, non_opaque = make_sheets(cams, renders, phone_dir, refs, photos_root, out, tiers, lights, meta)
+    render_root = out / "renders"
+    opacity_failures = []
     frames = {}
     for cid in cams:
         for (tier, light), path in renders.get(norm(cid), {}).items():
-            frames[f"editor {tier}-{light} {cid}"] = path
+            if path in non_opaque:
+                opacity_failures.append({
+                    "camera": cid, "tier": tier, "lighting": light,
+                    "path": path.relative_to(render_root).as_posix(),
+                    "reason": "non-opaque editor render",
+                    "min_alpha": non_opaque[path],
+                })
+            else:
+                frames[f"editor {tier}-{light} {cid}"] = path
+    checks["editor_renders_opaque"] = {
+        "verdict": "FAIL" if opacity_failures else "PASS",
+        "rule": "every required editor render must be fully opaque",
+        "failures": opacity_failures,
+    }
+    if "clear" in lights and "overcast" in lights:
+        excluded_paths = read_errors.keys() | non_opaque.keys()
+        checks["editor_weather_pairs"] = check_editor_weather_pairs(
+            cams, renders, tiers, render_root, excluded_paths, read_errors)
+    missing_phone = [c for c, v in sheets.items() if not v["phone"]]
     if phone_dir.exists():   # every phone frame in the folder, also truck-34 / cab-dash ones that are not gate3 cameras
         for f in sorted(phone_dir.rglob("*")):
             if f.suffix.lower() in (".png", ".jpg", ".jpeg") and "small" not in f.parts:
@@ -859,6 +886,11 @@ def write_md(res: dict, out: Path):
                 L.append(f"- render name collision for `{collision['key']}` ({paths})")
             for ids in c["camera_id_collisions"]:
                 L.append("- camera ID collision (" + ", ".join(f"`{camera}`" for camera in ids) + ")")
+        elif k == "editor_renders_opaque":
+            L.append(f"{len(c['failures'])} non-opaque editor renders.")
+            for frame in c["failures"]:
+                L.append(f"- FAIL `{frame['camera']}:{frame['tier']}-{frame['lighting']}`: "
+                         f"{frame['reason']} `{frame['path']}` (minimum alpha {frame['min_alpha']}/255).")
         elif k == "editor_weather_pairs":
             L.append(f"{c['pairs_checked']} readable clear/overcast pairs compared.")
             for pair in c["dimension_mismatches"]:

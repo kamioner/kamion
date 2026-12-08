@@ -130,6 +130,13 @@ matching native dimensions for each editor camera and tier before comparing deco
 RGB pixels. A mismatch fails the report and lists both relative paths and sizes in
 JSON and Markdown. Both panels and their exposure diagnostics remain available.
 
+Every required editor render must be fully opaque, including in single-weather
+reports. The report checks alpha at the original resolution before RGB conversion
+and resolves PNG transparency keys and palette alpha against the pixels in use.
+A non-opaque render fails Gate 3. Both reports identify the camera, tier, lighting,
+relative path and minimum alpha. The sheet marks the rejected panel and the report
+omits that render from exposure and weather-pair measurements.
+
 ## Licences, coverage and consequences
 
 Every photo is recorded in `docs/refs/sbs-gate3-attribution.md`, linked by LICENSES

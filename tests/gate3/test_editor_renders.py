@@ -240,6 +240,7 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
     checks = result["checks"]
     assert checks["editor_renders_complete"]["verdict"] == "PASS"
     assert checks["editor_renders_complete"]["rendered"] == 2
+    assert checks["editor_renders_opaque"]["verdict"] == "PASS"
     assert checks["frame_exposure"]["verdict"] == "PASS"
     assert "2/2 required renders." in report
     sheet = result["sheets"]["eye"]
@@ -257,7 +258,7 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
         assert "audit_input" not in checks
         mesh_check = checks["meshes_normals_uv"]
         assert mesh_check["verdict"] == overall
-        assert len(checks) == 8
+        assert len(checks) == 9
         assert mesh_check["meshes_checked"] == summary["checked"]
         assert mesh_check["missing_normals"] == summary["missing_normals"]
         assert mesh_check["nan"] == summary["nan"]
@@ -333,3 +334,67 @@ def test_truncated_editor_render_produces_fresh_evidence(tmp_path, lights, reuse
     else:
         assert (first_tile, second_tile) == (clear_color, (40, 40, 40))
         assert primary == clear_color
+
+
+@pytest.mark.parametrize("lighting, lights", [
+    ("clear", "clear,overcast"), ("overcast", "clear,overcast"), ("overcast", "overcast"),
+])
+@pytest.mark.parametrize("variant, min_alpha", [
+    ("rgb", 255), ("rgba", 255), ("rgba-zero", 0), ("rgba-half", 128),
+    ("rgba-one-pixel", 254), ("rgb-trns", 0), ("palette-trns", 128), ("unused-trns", 255),
+])
+@pytest.mark.usefixtures("valid_audit")
+def test_required_editor_render_opacity(tmp_path, lighting, lights, variant, min_alpha):
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "Route_A"}]}', encoding="utf-8")
+    for light in lights.split(","):
+        path = tmp_path / "renders" / f"High-{light}" / "route-a.png"
+        path.parent.mkdir(parents=True)
+        color = (128, 128, 128) if light == "clear" else (192, 192, 192)
+        image = Image.new("RGB", (4, 4), color)
+        options = {}
+        if light == lighting:
+            if variant.startswith("rgba"):
+                image = image.convert("RGBA")
+                if variant == "rgba-one-pixel":
+                    image.putpixel((3, 3), (*color, min_alpha))
+                else:
+                    image.putalpha(min_alpha)
+            elif variant == "rgb-trns":
+                options["transparency"] = color
+            elif variant in ("palette-trns", "unused-trns"):
+                image = Image.new("P", (4, 4), int(variant == "unused-trns"))
+                image.putpalette([*color, *color])
+                options["transparency"] = bytes([128, 255])
+        image.save(path, **options)
+
+    cli = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), "--repo", str(tmp_path), "--out", str(tmp_path),
+         "--phone-dir", str(tmp_path / "phone"), "--region", "test",
+         "--tiers", "High", "--lightings", lights],
+        capture_output=True, text=True, check=False,
+    )
+    rejected = min_alpha < 255
+    assert cli.returncode == int(rejected), cli.stderr
+    result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
+    report = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
+    verdict = "FAIL" if rejected else "PASS"
+    checks = result["checks"]
+    assert result["overall"] == checks["editor_renders_opaque"]["verdict"] == verdict
+    assert checks["editor_renders_complete"]["rendered"] == len(lights.split(","))
+    assert checks["frame_exposure"]["frames_checked"] == len(lights.split(",")) - int(rejected)
+    if "," in lights:
+        assert checks["editor_weather_pairs"]["pairs_checked"] == int(not rejected)
+    else:
+        assert "editor_weather_pairs" not in checks
+
+    failures = checks["editor_renders_opaque"]["failures"]
+    if rejected:
+        relative_path = f"High-{lighting}/route-a.png"
+        reason = "non-opaque editor render"
+        assert failures == [{"camera": "Route_A", "tier": "High", "lighting": lighting,
+                             "path": relative_path, "reason": reason, "min_alpha": min_alpha}]
+        assert f"FAIL `Route_A:High-{lighting}`: {reason} `{relative_path}` (minimum alpha {min_alpha}/255)" in report
+    else:
+        assert failures == []
