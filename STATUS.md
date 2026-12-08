@@ -4783,3 +4783,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - B-746: front_leak na tych samych FBX podaje 73 437 promieni na oko dla domyślnej strefy, −72 891 po odwróceniu X i 72 357 po odwróceniu X/Z. Dwa ostatnie warianty wykonują zero iteracji promieni. Wszystkie zwracają PASS.
 - B-747: regs_check zwraca 183/183 dla kompletu, 76/76 po zastąpieniu jawnie podanej naczepy pustym obiektem i 0/0 dla samej pustej naczepy. Kody 0. Porównano z B-409 i B-414 oraz 160 wcześniejszymi rundami.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/physics/test_truck_regs.py`.
+
+### codex-backlog-r170-s25 · bramki i dowody
+- Cztery pliki bramek GIS oraz testy wyposażenia: 86 zaliczonych w 63,17 s. Obejrzano planszę pomiarów oraz cztery archiwalne kadry DrivingLab High clear/overcast z odbioru B-063.
+- Następny krok — zapisać `artifacts/codex-backlog-r170-s25/WYNIKI.md`, skopiować raport i dowody do centralnych artefaktów oraz wykonać `git diff --check 4000a627d..HEAD`.
