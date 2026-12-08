@@ -4962,3 +4962,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano porównanie dosłownych wartości metadanych i regresje dla zmian, pustych komórek, fizycznych linii CSV oraz ochrony PNG.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/scripts/test_telemetry_plot.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Siedem par CLI na śladzie 40 t po 12 000 rekordów. Pięć odrzuceń w linii 6002 i pięć zachowanych PNG przy ponowieniu. Kontrola i wariant bez obu pól są identyczne bajtowo przed i po. Obejrzano plansze, pełny wykres i archiwum High.
+- Testy: telemetria 29/29, GIS 77/77, perf 263/263, audio 492/492 z jednym ostrzeżeniem Welch z testu voice_qa. Następny krok: `Get-Content artifacts/codex-b762-s25/WYNIKI.md` i skopiowanie dowodów do centralnego katalogu.
