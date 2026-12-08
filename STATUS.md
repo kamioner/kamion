@@ -5342,3 +5342,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Kalibrator odrzuca złożony program bez mierzalnego LUFS zaraz po pomiarze BS.1770 i przed FFmpeg, planem oraz zapisem. Kontrakt dopisano do ADR 0313.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b805-s25/proba.py','po')` oraz testy audio, GIS i perf.
+
+- Krok 4. Próba CLI 48 wywołań spełniła kryteria z FFmpeg i bez niego. Poniżej bramki nowe JSON 8 → 0, zachowany SHA-256 0/8 → 8/8. GIS 77/77, perf 288/288. Obejrzano PNG pomiarów i archiwum High.
+- Następny krok. `Get-Content artifacts/codex-b805-s25/dowody/pytest-audio.log -Tail 10` po zakończeniu bieżącego procesu, uzupełnić raport i skopiować dowody.
