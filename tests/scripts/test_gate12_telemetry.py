@@ -501,7 +501,7 @@ def test_parking_rejects_duplicate_csv_header(tmp_path):
         writer.writerow(fields)
         writer.writerows([i, 0, 0, 0, 0, 0, 0, 1, 0, 1] for i in range(10))
 
-    run = read_straight_series(tmp_path)[name]
+    run = read_synthetic_device(tmp_path)[name]
     assert Path(run['telemetry_csv']) == path
     assert run['physics']['pass'] is False
     assert run['physics']['header_errors'] == [{'field': 'parking_state', 'columns': [9, 10]}]
