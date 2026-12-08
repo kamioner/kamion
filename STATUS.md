@@ -5060,3 +5060,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano `artifacts/codex-b775-s25/WYNIKI.md` z obrazami, pomiarami, proponowanym wpisem i instrukcją odbioru po #12. Porównano SHA-256 wszystkich 181 plików z kopią centralną. Kafle do odświeżenia 0. Świeże renderowanie oraz odbiór playera mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline fdd59e91c..codex-b775-s25`, następnie integracja i kontrola High clear/overcast według WYNIKI.md.
+
+## codex-b780-s25 · granice BIN w audycie cienkich cieni
+
+- Krok 1. Na bazie `90e72b795` pozycja otwarta. Raport rundy 184 to jedyny znaleziony raport z B-780. HANDOVER nie potwierdza realizacji, a `load_glb` przekazuje akcesorom cały ogon pliku.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-b780-s25/proba.py przed` po zapisaniu reproduktora.
