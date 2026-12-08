@@ -5356,3 +5356,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda przed/po z rundy 200 wykazała 2/55 → 1/55 w obu wadach i 2/55 przy drugim zdjęciu. Pełny odczyt zachował 54/55 dla Commons i 11 warstw miejskich. SHA-256 manifestów zgodne. Obejrzano PNG. GIS i refs 149/149, perf 288/288, audio w toku.
 - Następny krok po testach. `robocopy artifacts/codex-b807-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b807-s25 /E`.
+
+- Krok 4. GIS i refs 149/149, perf 288/288, audio 644/644 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 34 plików i cele odsyłaczy. Odbiór offline PASS. Kafle 0.
+- Następny krok lidera po publikacji #12. `git show 826c15361` oraz `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b807-s25/WYNIKI.md'`.
