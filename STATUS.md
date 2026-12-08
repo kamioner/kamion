@@ -5223,3 +5223,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0004 i rundę 193. Historia kodu, HANDOVER i raporty potwierdzają otwarte B-798. Sonda bazowa przepuszcza 4 wadliwe cytowania z kodem 0. Niedomknięte pole ukrywa 2 próbki i obniża maksimum z 0,800 do 0,050 m/s.
 - Następny krok po wdrożeniu parsera i regresji. `pwsh -NoProfile -File artifacts/codex-b798-s25/proba.ps1 po`
+
+- Krok 2. Włączono ścisły odczyt CSV i dodano 7 regresji. Testy route_jolt 197/197, sonda 9/9. Cztery uszkodzenia zwracają kod 2 z liniami 4, 4, 5 i 1. Raporty trzech poprawnych wejść i dwóch częściowych są identyczne bajtowo.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
