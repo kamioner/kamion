@@ -4715,3 +4715,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b739-s25 · pełny bank
 - Sonda na 100 WAV wykazała kod 0 → 1 dla obu wadliwych manifestów i zachowanie wszystkich bajtów. Kontrola i ponowienia B10+B15 dały kod 0 oraz 100/100 zgodnych ścieżek i SHA. PNG przed/po obejrzany.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests','tests/audio')`.
+
+### codex-b739-s25 · przekazanie
+- Pełne zestawy zaliczone: audio 441 (jedno ostrzeżenie Welch), budżety GIS 77, perf 259. Raport, pomiary, logi i obejrzany PNG skopiowano do centralnych artefaktów i sprawdzono ich SHA.
+- Unity i High clear/overcast do odbioru przez lidera po publikacji #12. Kafle do odświeżenia: brak.
+- Następny krok lidera — `git show cf8245eca`, następnie próba na kopii banku z #12 i kontrola importu według `artifacts/codex-b739-s25/WYNIKI.md`.
