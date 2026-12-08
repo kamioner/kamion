@@ -4663,3 +4663,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b735-s25 · rozpoznanie
 - Runda 164 dokumentuje reprodukcję B-735. Sprawdzono HANDOVER, raporty i historię `voice_qa.py`. Dekoder traci powielone klucze przed walidacją B-674.
 - Następny krok: `git diff -- tools/audio/gps/voice_qa.py tools/audio/tests/test_voice_qa.py docs/adr/0328-glos-gps-kamion-gps.md` po dodaniu wykrywania duplikatów.
+
+### codex-b735-s25 · poprawka
+- `object_pairs_hook` zachowuje powtórzenia zdekodowanych kluczy. Audyt zgłasza każdy powielony klucz i usuwa jego liczbę znaków przed analizą. Dodano regresje oraz kontrakt w ADR 0328.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'` oraz próby CLI przed i po na WAV z rundy 164.

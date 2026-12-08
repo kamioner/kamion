@@ -9,8 +9,8 @@ With --png, each row includes the absolute spectrogram_png path to <input filena
 Undecodable files and files without measurable signal, a full RMS frame, or a block above the
 absolute loudness gate are reported on stderr and omitted. The audit continues with the remaining
 files and exits with status 1 if any file was omitted.
-Invalid character counts are reported on stderr and also cause status 1.
-The affected clip is still reported without chars_per_s.
+Invalid character counts and duplicate clip names in character metadata are reported on stderr
+and also cause status 1. The affected clip is still reported without chars_per_s.
 """
 from __future__ import annotations
 
@@ -35,6 +35,18 @@ class NoMeasurableSignal(ValueError):
 
 class IncompleteRmsFrame(ValueError):
     """The decoded signal is shorter than one RMS analysis window."""
+
+
+class MetadataObject(dict):
+    """Keep repeated decoded keys at each JSON object level."""
+
+    def __init__(self, pairs):
+        super().__init__()
+        self.duplicate_names = set()
+        for name, value in pairs:
+            if name in self:
+                self.duplicate_names.add(name)
+            self[name] = value
 
 
 def decode(path: Path, sr: int = SR) -> np.ndarray:
@@ -216,10 +228,16 @@ def main() -> int:
     a = ap.parse_args()
     p = Path(a.path)
     files = sorted([f for f in p.iterdir() if f.suffix.lower() in (".wav", ".mp3")]) if p.is_dir() else [p]
-    chars = json.loads(Path(a.chars_json).read_text(encoding="utf-8")) if a.chars_json else {}
     png_dir = Path(a.png).absolute() if a.png else None
     rows = []
     exit_code = 0
+    chars = {}
+    if a.chars_json:
+        chars = json.loads(Path(a.chars_json).read_text(encoding="utf-8"), object_pairs_hook=MetadataObject)
+        for name in sorted(chars.duplicate_names):
+            print(f"{a.chars_json}: {name}: duplicate clip name", file=sys.stderr)
+            del chars[name]
+            exit_code = 1
     for f in files:
         char_count = chars.get(f.name)
         if f.name in chars and (type(char_count) is not int or char_count <= 0):
