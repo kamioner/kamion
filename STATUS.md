@@ -5380,3 +5380,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Test przed zmianą odtworzył błąd we wszystkich 20 próbach niepełnego krycia. Zaliczone 8 kontroli z pełnym kryciem lub nieużytym kluczem, przy wiążących SHA wejść.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_sbs_gate3.py -k render_opacity`.
+
+- Krok 3. Kompozytor sprawdza natywne krycie wspólnym walidatorem przed konwersją RGB. Projekt refs ma zadeklarowaną zależność Rasterio, weryfikacja locka zaliczona. Testy celowane 28/28.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -m pytest -q tests/gis/test_sbs_gate3.py tests/gis/test_sbs_photometry.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

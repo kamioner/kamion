@@ -88,3 +88,7 @@ Próg 32 pikseli dla każdej próbki nadal obowiązuje w rozdzielczości analizy
 Raport porównuje SHA bajtów migawki referencji z zapisem capture dla kamery. Porównuje też osobno SHA oryginalnego i porównawczego zdjęcia w metrykach pary z rekordem referencji. Rozbieżność wstrzymuje planszę dla danej kamery i stanu, usuwa jej wcześniejszą kopię przy ponownym eksporcie oraz ukrywa podpis i odnośnik w raporcie. Reguła obowiązuje również w diagnostyce C.
 
 Kompletna atrybucja z niepełnym powiązaniem SHA pozostaje dostępna jako `UNVERIFIED`, także dla przebiegów historycznych. Stan atrybucji jest niezależny od zgodności pogody, spójności rewizji, oceny pozy i werdyktu D51.
+
+## Krycie renderu w kompozycji SBS (B-812)
+
+Kompozytor wymaga pełnego krycia każdego piksela renderu przed konwersją RGB i kwalifikacją adnotacji. Wspólny walidator sprawdza natywną głębię alfa i użycie klucza przezroczystości. Błąd wskazuje kamerę i ścieżkę renderu. Odrzucona para nie otrzymuje nowej planszy ani wpisu w metrykach. Reguła obowiązuje również w trybie historycznym.
