@@ -5394,3 +5394,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby High clear i overcast potwierdziły dwie luki. Zapis 16-bit szarości dał pełną biel przy kodzie 0 dla pojedynczej podmiany. Wzór asfaltu wzrósł z 11,11% kwalifikujących się pikseli natywnych do 100% po skalowaniu. Obejrzano PNG planszy.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tests/scripts/test_windscreen_measure.py`.
+
+- Krok 3. Zaliczone 195 testów, w tym cztery wymagane pliki GIS. Raport B-815 i B-816 wraz z dowodami skopiowano centralnie. Zweryfikowano SHA-256 104 plików i odsyłacze raportu. Świeże kadry #12 mają status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r204-s25/WYNIKI.md'` i zlecić B-815 oraz B-816 osobno według kryteriów w raporcie.
