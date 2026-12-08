@@ -4588,3 +4588,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b725-s25 · reprodukcja
 - Macierz CLI przed zmianą dała 2 oczekiwane błędy i 48 zaliczeń. Odczyt −1% uznał wszystkie 13 przycięć za czyste w obu formatach klatek.
 - Następny krok: potraktować ujemny `cpu_other_pct` jak brak odczytu i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py`.
+
+### codex-b725-s25 · poprawka
+- Ujemny CPU tła jest odczytywany jako brak wartości. ADR 0333 opisuje klasyfikację i pokrycie sondy. Zaliczone 209 testów atrybucji, w tym 50 przypadków macierzy CLI.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf, audio i dowody CLI.
