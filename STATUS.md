@@ -4643,3 +4643,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r163-s25 · odtworzenie
 - 19 prób CLI potwierdza dwie luki. Powtarzalność straight080 przyjmuje kopię śladu pod inną nazwą i po zmianie zapisu CSV. Sprzeczne klucze szerokości, wysokości, tieru i VSync przy zgodnej wartości na końcu dają identyczny stdout planu D3D.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_gate12_telemetry.py tests/scripts/test_d3d_summary.py`.
+
+### codex-backlog-r163-s25 · przekazanie
+- Propozycje B-732 i B-733 z kryteriami odbioru zapisano w WYNIKI.md. Przeszło 401 testów w 84,42 s. Obejrzano dwie plansze przed/po i archiwalną parę High clear/overcast. Zweryfikowano SHA-256 131 plików skopiowanych do centralnego katalogu.
+- Unity, player, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r163-s25/WYNIKI.md'` i zlecić oba ID osobno.
