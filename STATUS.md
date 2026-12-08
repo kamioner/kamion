@@ -8,6 +8,9 @@
 - Krok 3. Korektor przygotowuje WAV, manifest i kopie wejść pod wspólną blokadą z generatorem, umieszcza manifest na końcu i przywraca podmienione WAV po błędzie. Dopisano regułę do ADR 0328. Testy celowane 17/17.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`. Wykonać cztery budżety GIS i testy z katalogu `tools/perf` przez wgpy.cmd.
 
+- Krok 4. Audio 501/501, GIS 77/77, perf 263/263. Zwolniono slot heavy. Logi w artifacts/codex-b764-s25.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','artifacts/codex-b764-s25/pomiar.py','artifacts/codex-b764-s25')`.
+
 ## codex-b755-s25 · odbiór offline
 
 - Krok 4. Audio 466/466, GIS 77/77, perf 263/263. Slot heavy zwolniony. Obejrzano PNG przed/po i archiwum High w obu pogodach. WYNIKI.md i dowody skopiowane do centralnych artefaktów. Kafle do odświeżenia: 0.
