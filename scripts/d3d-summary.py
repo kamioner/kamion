@@ -37,7 +37,7 @@ def read_plan_report(payload):
         ("verdict",),
         ("system", "graphicsApi"),
         ("display", "targetFrameRate"),
-        ("display", "fullScreenMode"),
+        *(("display", field) for field in DISPLAY_FIELDS),
     ):
         parent = report
         for index, field in enumerate(path, start=1):

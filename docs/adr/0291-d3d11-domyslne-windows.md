@@ -207,3 +207,8 @@ zachowuje liczniki prób i daje kod 2. Skrypt rozpoznaje wartości Unity
 `ExclusiveFullScreen`, `FullScreenWindow`, `MaximizedWindow` i `Windowed`. Brak pola lub
 inna wartość daje `UNVERIFIED` i pozwala potwierdzić pokrycie. Powielony klucz w raporcie
 podlega tej samej kontroli co `display.targetFrameRate`. Tryb bez planu zachowuje odczyt archiwów.
+
+Od B-733 ta sama kontrola w trybie `--expect` obejmuje `display.width`, `display.height`,
+`display.qualityName` i `display.vSyncCount`. Powtórzenie klucza wyklucza pomiar z pokrycia
+i wskazuje ścieżkę raportu oraz nazwę pola, także przy identycznych wartościach i kluczach
+zapisanych z ucieczkami JSON. Tryb bez planu zachowuje odczyt archiwów.
