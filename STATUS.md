@@ -5125,3 +5125,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano walidację dodatnich liczb całkowitych w eff_w i eff_h. Gate 3 230 zaliczonych, 6 pominiętych. Próby CLI po zmianie zachowują poprawne kontrole, a wszystkie 14 wadliwych pojedynczych pól daje FAIL/1 z diagnozą. Próba mieszana rozlicza 16,8 MB i oba przekroczenia innych tekstur.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-b786-s25/plansze.py`, przegląd PNG i publikacja raportu po zamknięciu testów.
+
+- Krok 3. GIS 77/77, perf 285/285. Porównano 54 pary SHA-256 wejść i obejrzano plansze przed/po z archiwalnym High clear i overcast. Świeże rendery czekają na lidera, kafle 0.
+- Następny krok: `Get-Content artifacts/codex-b786-s25/dowody/audio.log -Tail 10`, po zakończeniu testów zweryfikować kopię raportu i dowodów w katalogu centralnym.
