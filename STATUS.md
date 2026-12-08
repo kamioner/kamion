@@ -5091,3 +5091,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pełny zestaw audio 615/615. Jedno ostrzeżenie z istniejącego testu voice_qa dotyczy rozmiaru okna Welch.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B', '-X', 'utf8', 'artifacts/codex-b781-s25/proba.py', 'po')`.
+
+- Krok 5. Próba CLI po poprawce. 10/10 krótkich przebiegów daje kod 2, pięć świeżych katalogów bez JSON i pięć raportów o tym samym SHA-256. Pięć pełnych kontroli daje kod 0 i te same pomiary. Porównanie pomija zmienne logi FFmpeg z adresem i czasem procesu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
