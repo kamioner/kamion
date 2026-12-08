@@ -4923,3 +4923,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. CLI przyjmuje cały WAV albo dwie skończone granice w nagraniu. Krótsze od 7713 próbek okno zwraca kod 2. Regresja 13/13, w tym dokładna granica EOF z zaokrągleniem i najkrótszy obsługiwany WAV.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie cztery bramki GIS w slocie heavy i `wgpy.cmd -B -m pytest -q` z `tools/perf`.
+
+- Krok 4. Pomiar CLI w 11 wariantach potwierdził 9 diagnoz z kodem 2 i bez PNG oraz identyczne SHA-256 dla 2 poprawnych wykresów. Obejrzano PNG przed/po.
+- Następny krok po zakończeniu bieżących testów: `Get-Content artifacts/codex-b757-s25/pytest-audio.log,artifacts/codex-b757-s25/pytest-gis.log,artifacts/codex-b757-s25/pytest-perf.log -Tail 8`, następnie uzupełnić WYNIKI.md.
