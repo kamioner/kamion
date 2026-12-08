@@ -5131,3 +5131,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 615/615, jedno ostrzeżenie istniejącego testu Welch. WYNIKI.md i dowody skopiowane do centralnych artefaktów. SHA-256 zgodny dla 330 plików oraz manifestu.
 - Następny krok lidera po publikacji #12: git log --oneline af5ae4ff7..codex-b786-s25, następnie świeży audyt Gate 3 i oględziny High clear/overcast według WYNIKI.md.
+
+## codex-b787-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty i historię Gate 1–2. B-787 jest otwarty. Lokalna sonda wykazała, że dopisanie pola zmienia wynik obu czasów z INCOMPLETE (2/3) na PASS (3/3).
+- Następny krok: po dodaniu walidacji uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_gate12_telemetry.py`.
