@@ -5012,3 +5012,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md, PNG i dowody w centralnych artefaktach. Zweryfikowano SHA-256 163 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0. Świeże kadry i odsłuch pozostają do odbioru.
 - Następny krok lidera po publikacji #12: git log --oneline a318ec6cf..codex-b767-s25, następnie integracja i odsłuch według WYNIKI.md.
+
+## codex-b769-s25 · B-769
+
+- Krok 1. Przeczytano reguły, ADR 0145, HANDOVER i raporty rundy 181 oraz B-752. Na bazie `89aba89fe` `DictReader` nadal może nadpisać używaną kolumnę, a raporty opisują B-769 jako zadanie otwarte.
+- Następny krok: `git show 89aba89fe:tools/audio/tyre_slip_scan.py` jako baza prób CLI przed dodaniem walidacji nagłówka.
