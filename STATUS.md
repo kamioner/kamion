@@ -5204,3 +5204,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Licencje 96/96, GIS 77/77, perf 288/288, audio 624/624 z jednym ostrzeżeniem Welch. Raport i dowody są w obu katalogach artefaktów. Zweryfikowano SHA-256 62 plików. Unity i regeneracja kafli: 0.
 - Następny krok lidera po publikacji #12: git log --oneline e28111930..codex-b793-s25, następnie sonda po i kontrola sekcji GUGiK w playerze Win64 według WYNIKI.md.
+
+## codex-backlog-r193-s25
+
+- Krok 1. Przeczytano reguły, rundę 192, HANDOVER i ADR 0004/0328. Do sondy wybrano składnię CSV raportu szarpnięć oraz zgodność adresów odtwarzania w częściowej publikacji banku GPS.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r193-s25/proba.py artifacts/codex-backlog-r193-s25/dowody`.
