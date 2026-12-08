@@ -5060,3 +5060,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano `artifacts/codex-b775-s25/WYNIKI.md` z obrazami, pomiarami, proponowanym wpisem i instrukcją odbioru po #12. Porównano SHA-256 wszystkich 181 plików z kopią centralną. Kafle do odświeżenia 0. Świeże renderowanie oraz odbiór playera mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline fdd59e91c..codex-b775-s25`, następnie integracja i kontrola High clear/overcast według WYNIKI.md.
+
+## codex-b778-s25 · składnia CSV w wykresach sterowania
+
+- Krok 1. Przeczytano zasady, raport rundy 184, ADR 0312 i HANDOVER. Na bazie `90e72b795` pozycja jest otwarta. Parser nie włącza trybu ścisłego.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b778-s25/proba.py przed` na wejściach rundy 184.
+
+- Krok 2. Próba bazowa na kopiach `keylc80` z rundy 184. Wszystkie cztery warianty dały kod 0, pusty stderr i ten sam SHA-256 PNG.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_plot_input_feel.py`.
+
+- Krok 3. Włączono `csv.reader(strict=True)`, błędy składni raportują początek rekordu także przy nagłówku i polu wieloliniowym. Uzupełniono ADR 0312. Testy telemetrii 49/49.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-b778-s25/proba.py po`, następnie testy GIS, perf i audio.
+
+- Krok 4. Próby na śladzie `keylc80` dały po poprawce 6 odrzuceń (kod 2, linia 1501, 0 PNG) i 2 poprawne przebiegi (kod 0, PNG z SHA-256 jak w bazie). Obejrzano oba wykresy. Perf 285/285.
+- Następny krok: odbierz wyniki uruchomionych testów GIS i audio, następnie `Copy-Item artifacts/codex-b778-s25 -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` po zapisaniu WYNIKI.md.
+
+- Krok 5. GIS 77/77, audio 603/603 (1 ostrzeżenie w teście voice_qa). WYNIKI.md z PNG, porównaniem SHA-256, logami i proponowanym wpisem opublikowano w centralnym katalogu dowodów i sprawdzono zgodność plików. Unity High clear/overcast ma status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `git log --oneline 90e72b795..codex-b778-s25`, następnie integracja i planowa kontrola sterowania i lusterka według WYNIKI.md.

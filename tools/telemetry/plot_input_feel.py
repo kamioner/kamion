@@ -11,7 +11,8 @@ One PNG per case: command, cab wheel, road-wheel angle, lateral offset (and targ
 (tractor / trailer), articulation; before = grey, after = blue. One measure per panel, no dual axes.
 With one directory, plot a single blue series without an A/B legend. Every requested case must have a CSV
 in each supplied directory. All required columns must appear exactly once in the CSV header and contain
-finite values, including the lateral target. Each nonblank record must have as many fields as the header.
+finite values, including the lateral target. CSV quoting is checked in strict mode.
+Each nonblank record must have as many fields as the header.
 Timestamps must be strictly increasing in CSV order.
 A/B traces must have at least two samples per side and start and end at the same
 recorded times. Invalid inputs are reported by case and side before any PNG is written (exit 2).
@@ -50,23 +51,33 @@ def positive_seconds(raw: str) -> Decimal:
     return value
 
 
+def csv_records(reader):
+    while True:
+        start_line = reader.line_num + 1
+        try:
+            record = next(reader, None)
+        except csv.Error as exc:
+            raise ValueError(f"CSV line {start_line}: invalid CSV syntax: {exc}") from None
+        if record is None:
+            return
+        yield start_line, record
+
+
 def load(p: Path, max_gap_seconds: Decimal | None = None) -> dict[str, np.ndarray]:
     samples = {key: [] for key in REQUIRED_COLUMNS}
     lines = []
     recorded_times = []
     with p.open(newline="") as f:
-        reader = csv.reader(f)
-        fields = next(reader, [])
+        reader = csv.reader(f, strict=True)
+        records = csv_records(reader)
+        _, fields = next(records, (1, []))
         duplicates = [key for key in REQUIRED_COLUMNS if fields.count(key) > 1]
         if duplicates:
             raise ValueError(f"CSV header at line 1 has duplicate required columns: {', '.join(duplicates)}")
         missing = [key for key in REQUIRED_COLUMNS if key not in fields]
         if missing:
             raise ValueError(f"CSV header at line 1 missing required columns: {', '.join(missing)}")
-        next_line = reader.line_num + 1
-        for record in reader:
-            record_line = next_line
-            next_line = reader.line_num + 1
+        for record_line, record in records:
             if not record:
                 continue
             if len(record) != len(fields):

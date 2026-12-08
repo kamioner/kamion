@@ -55,7 +55,10 @@ wyłącznie klasę II (D70).
 Pełne tabele: `artifacts/drive-feel-s24/input-before|input-after/summary.csv`, wykresy `input-after/png/` (szare = przed).
 Przed zapisem plansz `plot_input_feel.py` sprawdza, czy każda wymagana kolumna (w tym `t` i `target_m`)
 występuje dokładnie raz w nagłówku, oraz sprawdza skończoność
-każdej używanej wartości. Przed przypisaniem wartości do kolumn porównuje liczbę pól rekordu
+każdej używanej wartości. Ścisły parser CSV odrzuca m.in. niedomknięte pole cytowane i znaki
+po jego domknięciu. Diagnostyka składni podaje przypadek, stronę, ścieżkę i fizyczną linię początku
+rekordu, także dla nagłówka i w trybie jednego katalogu (B-778).
+Przed przypisaniem wartości do kolumn skrypt porównuje liczbę pól rekordu
 z pełnym nagłówkiem, łącznie z kolumnami dodatkowymi. Przy niezgodności podaje przypadek,
 stronę, ścieżkę, fizyczną linię początku rekordu oraz oczekiwaną i odczytaną liczbę pól.
 Diagnostyka błędu wartości wskazuje także kolumnę.
