@@ -5201,3 +5201,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sześć wariantów CLI przed i po, 24 wywołania z kodem 0 i pustym stderr. Pełny `--check` 0. GIS 77/77, perf 288/288, audio 624/624 z jednym ostrzeżeniem Welch. Obejrzano plansze wyników CLI i archiwum B-057 High clear/overcast.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b794-s25/dowody/roznice-dat.tsv`, następnie opublikować WYNIKI.md i zweryfikować kopie dowodów.
+
+- Krok 4. Opublikowano WYNIKI.md, sondę i dowody w obu katalogach artefaktów. SHA-256 zgodny dla 127 plików. Unity i regeneracja kafli: 0.
+- Następny krok lidera po publikacji #12: git log --oneline e28111930..codex-b794-s25. Po integracji odtworzyć i sprawdzić indeks poleceniami z WYNIKI.md.
