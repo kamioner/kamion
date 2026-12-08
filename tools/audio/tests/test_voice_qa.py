@@ -90,6 +90,53 @@ def test_analysis_without_spectrogram_keeps_report_shape(tmp_path, monkeypatch, 
     assert json.loads(capsys.readouterr().out) == {"file": "take.wav"}
 
 
+@pytest.mark.parametrize(("contents", "reason"), [
+    (b'{"a.wav": 24,', "Expecting property name"),
+    (b'[{"a.wav": 24}]', "expected a top-level JSON object"),
+    (b'null', "expected a top-level JSON object"),
+    (b'12', "expected a top-level JSON object"),
+    (b'true', "expected a top-level JSON object"),
+    (b'"a.wav"', "expected a top-level JSON object"),
+    (bytes([255]), "invalid start byte"),
+    (None, "No such file or directory"),
+])
+def test_invalid_metadata_file_keeps_the_audio_audit(tmp_path, monkeypatch, capsys, contents, reason):
+    source = tmp_path / "takes"
+    source.mkdir()
+    files = [source / name for name in ("a.wav", "b.wav")]
+    for path in files:
+        path.touch()
+    tone = 0.25 * np.sin(2 * np.pi * 220 * np.arange(26460) / voice_qa.SR)
+    monkeypatch.setattr(voice_qa, "decode", lambda path: tone)
+    monkeypatch.setattr(voice_qa, "source_channel_metrics", lambda path: [])
+
+    chars = tmp_path / "chars.json"
+    if contents is not None:
+        chars.write_bytes(contents)
+    report = tmp_path / "report.json"
+    plots = tmp_path / "plots"
+    rendered = []
+    monkeypatch.setattr(voice_qa, "spectrogram_png", lambda path, output: rendered.append((path, output)))
+    monkeypatch.setattr(sys, "argv", [
+        "voice_qa.py", str(source), "--chars-json", str(chars), "--png", str(plots), "--out-json", str(report),
+    ])
+
+    assert voice_qa.main() == 1
+
+    output = capsys.readouterr()
+    diagnostics = output.err.splitlines()
+    assert len(diagnostics) == 1
+    assert diagnostics[0].startswith(f"{chars}: invalid character metadata: ")
+    assert reason in diagnostics[0]
+    expected_plots = [(path, plots / f"{path.name}.png") for path in files]
+    expected_rows = [
+        {**voice_qa.analyse(path), "spectrogram_png": str(plot)} for path, plot in expected_plots
+    ]
+    assert rendered == expected_plots
+    assert [json.loads(line) for line in output.out.splitlines()] == expected_rows
+    assert json.loads(report.read_text(encoding="utf-8")) == expected_rows
+
+
 @pytest.mark.parametrize(("metadata", "expected_rate", "invalid_value"), [
     ({"a.wav": 24}, 40.0, None),
     ({}, None, None),
