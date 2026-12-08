@@ -348,6 +348,120 @@ def test_attribution_issues(ref, count, expected):
     assert report.attribution_issues(ref, count) == expected
 
 
+@pytest.mark.parametrize(('change', 'blocked_count', 'reason'), [
+    ('swap', 8, 'REFERENCE_SNAPSHOT_SHA_MISMATCH'),
+    ('author', 8, 'REFERENCE_SNAPSHOT_SHA_MISMATCH'),
+    ('original', 1, 'ORIGINAL_PHOTO_SHA_MISMATCH'),
+    ('comparison', 1, 'COMPARISON_PHOTO_SHA_MISMATCH'),
+    ('capture', 1, 'REFERENCE_SNAPSHOT_SHA_MISMATCH'),
+    ('historical', 0, None),
+])
+def test_report_binds_attribution_and_updates_published_frames(tmp_path, change, blocked_count, reason):
+    run = fixture_run(tmp_path, states=report.STATES)
+    snapshot = run / 'inputs/sbs_references.json'
+    refs = [
+        {'camera': camera, 'author': author, 'license': license_name,
+         'page_url': f'https://example.com/{camera}', 'sha256': original * 64,
+         'comparison_sha256': comparison * 64}
+        for camera, author, license_name, original, comparison in (
+            ('sbs-test', 'Autor A', 'CC0', 'b', 'a'),
+            ('sbs-other', 'Autor B', 'CC BY 4.0', 'd', 'c'),
+        )
+    ]
+    snapshot.write_text(json.dumps({'references': refs}), encoding='utf-8-sig')
+    snapshot_sha = sha256(snapshot.read_bytes()).hexdigest().upper()
+    for state in report.STATES:
+        sheets = run / 'sheets' / state
+        metric_file = sheets / 'metrics.json'
+        metrics = report.read(metric_file)
+        first = metrics['pairs'][0]
+        first['photo_sha256'] = refs[0]['sha256'].upper()
+        metrics['pairs'].append(dict(first, camera=refs[1]['camera'], photo_sha256=refs[1]['sha256'],
+                                     comparison_sha256=refs[1]['comparison_sha256']))
+        metrics['render_captures'] = [
+            dict(metrics['render_captures'][0], cameras=[ref['camera']], references_sha256=snapshot_sha)
+            for ref in refs
+        ]
+        metric_file.write_text(json.dumps(metrics), encoding='utf-8')
+        (sheets / 'sbs-other.png').write_bytes(b'other-image')
+
+    review = tmp_path / 'review.json'
+    verdict = {'gate_result': 'FAIL', 'assessments': []}
+    review.write_text(json.dumps(verdict), encoding='utf-8')
+    out = tmp_path / 'out'
+    control = report.build_report([run], out, review)
+    assert len(list(out.rglob('*.png'))) == 8
+    for state in control['runs'][0]['states'].values():
+        assert state['publication_blockers'] == {}
+        sheets = [row for row in state['pairs'] if row['image']]
+        assert [row['attribution_status'] for row in sheets] == ['VERIFIED', 'VERIFIED']
+        assert [row['source_url'] for row in sheets] == [ref['page_url'] for ref in refs]
+
+    metric_file = run / 'sheets/High-clear/metrics.json'
+    metrics = report.read(metric_file)
+    if change == 'swap':
+        swapped = [dict(donor, camera=target['camera']) for target, donor in zip(refs, reversed(refs))]
+        snapshot.write_text(json.dumps({'references': swapped}), encoding='utf-8-sig')
+    elif change == 'author':
+        refs[0]['author'] = 'Inny autor'
+        snapshot.write_text(json.dumps({'references': refs}), encoding='utf-8-sig')
+    elif change == 'capture':
+        metrics['render_captures'][0]['references_sha256'] = 'f' * 64
+    elif change == 'historical':
+        metrics['render_captures'] = []
+        metrics['pairs'][0].pop('photo_sha256')
+        metrics['provenance_status'] = 'HISTORICAL_UNVERIFIED'
+    else:
+        key = 'photo_sha256' if change == 'original' else 'comparison_sha256'
+        metrics['pairs'][0][key] = 'f' * 64
+    metric_file.write_text(json.dumps(metrics), encoding='utf-8')
+
+    data = report.build_report([run], out, review)
+    states = data['runs'][0]['states']
+    assert data['recognition'] == verdict
+    assert sum(len(state['publication_blockers']) for state in states.values()) == blocked_count
+    assert len(list(out.rglob('*.png'))) == 8 - blocked_count
+    first = states['High-clear']['pairs'][0]
+    if change == 'historical':
+        assert first['attribution_status'] == 'UNVERIFIED'
+        assert (out / first['image']).is_file()
+    else:
+        assert reason in states['High-clear']['publication_blockers']['sbs-test']
+        assert first['attribution_status'] == 'BLOCKED'
+        assert first['image'] is None
+        assert [first[field] for field in ('author', 'license', 'source_url')] == ['', '', '']
+    if change == 'author':
+        assert states['High-clear']['publication_blockers']['sbs-test'] == [reason]
+    if change == 'swap':
+        assert states['High-clear']['publication_blockers']['sbs-test'] == [
+            reason, 'ORIGINAL_PHOTO_SHA_MISMATCH', 'COMPARISON_PHOTO_SHA_MISMATCH',
+        ]
+
+
+def test_diagnostic_sheet_uses_same_attribution_binding(tmp_path):
+    run = fixture_run(tmp_path)
+    snapshot = run / 'inputs/sbs_references.json'
+    refs = report.read(snapshot)['references']
+    refs.append(dict(refs[0], camera='sbs-rejected', sha256='d' * 64, comparison_sha256='e' * 64))
+    snapshot.write_text(json.dumps({'references': refs}), encoding='utf-8')
+    metric_file = run / 'sheets/Low-clear/metrics.json'
+    metrics = report.read(metric_file)
+    metrics['render_captures'][0].update(cameras=['sbs-test', 'sbs-rejected'],
+                                         references_sha256=sha256(snapshot.read_bytes()).hexdigest())
+    metric_file.write_text(json.dumps(metrics), encoding='utf-8')
+    diagnostic = run / 'diagnostics/Low-clear'
+    diagnostic.mkdir(parents=True)
+    (diagnostic / 'sbs-rejected.png').write_bytes(b'diagnostic-image')
+    metrics['pairs'] = [dict(pair(), camera='sbs-rejected', pose_confidence='C', photo_sha256='d' * 64)]
+    (diagnostic / 'metrics.json').write_text(json.dumps(metrics), encoding='utf-8')
+
+    out = tmp_path / 'out'
+    state = report.build_report([run], out)['runs'][0]['states']['Low-clear']
+    assert state['publication_blockers'] == {'sbs-rejected': ['COMPARISON_PHOTO_SHA_MISMATCH']}
+    assert state['excluded'] == 1
+    assert {path.name for path in out.rglob('*.png')} == {'sbs-test.png'}
+
+
 @pytest.mark.parametrize(('first_name', 'second_name'), [
     ('sbs-proba', 'sbs-proba'),
     ('sbs-proba a', 'sbs-proba-a'),

@@ -5345,3 +5345,13 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed/po dała 1/2 → 2/2 w obu kolejnościach. Sprawdzono URL, autorów i SHA-256, obejrzano planszę. Testy: GIS i refs 145/145, perf 288/288, audio 640/640 z jednym ostrzeżeniem Welch. Odbiór Unity poza zakresem B-804, kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12. `git show 1f1f7fc34` oraz `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b804-s25/WYNIKI.md'`. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono ich SHA-256.
+
+## codex-b806-s25 · B-806
+- Rozpoznanie: ADR 0111, HANDOVER, raport rundy 200 i historia `sbs_report.py` potwierdzają lukę. Raport sprawdza kompletność atrybucji bez porównania SHA migawki i zdjęć.
+- Następny krok: `git diff -- tools/refs/sbs_report.py tools/refs/sbs_report_template.html tests/gis/test_sbs_report.py` po dodaniu walidacji publikacji.
+- Implementacja: raport porównuje SHA migawki capture i obu zdjęć pary. Blokada usuwa wcześniejszy PNG i ukrywa błędny podpis. Dodano regresje macierzy czterech stanów oraz diagnostyki C.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -m pytest -q tests/gis/test_sbs_report.py tests/gis/test_sbs_gate3.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_photometry.py tests/refs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Pierwszy pełny przebieg: 328 zaliczonych, 6 porażek w nowej asercji obejmującej rekord C bez planszy. Poprawiono zakres asercji. Powtórka SBS: 72 zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b806-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r200-s25/dowody/sbs` równolegle z ponownym pełnym pytest.
+- Odbiór offline PASS. Pytest: 334/334 w 89,52 s. CLI: kontrola 8/8, zamiana i zmiana autora 0/8, pojedyncza para 7/8, ponowny eksport po zamianie 0/8. Obejrzano PNG High clear i overcast. WYNIKI i dowody skopiowane centralnie oraz sprawdzone przez SHA-256.
+- Następny krok dla lidera po publikacji #12: `git log --oneline d608164f6..codex-b806-s25` i odbiór SBS według `artifacts/codex-b806-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
