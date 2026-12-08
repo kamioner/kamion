@@ -5037,3 +5037,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy pcperf i cztery bramki budżetowe GIS dały 723/723. Odtworzono 20 prób CLI przed i po. Obejrzano planszę D83 oraz archiwalne kadry High clear i overcast. Pierwszą próbę przerwał brak NumPy w podprocesie, po zachowaniu PYTHONPATH z wgpy porównanie przeszło.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'` oraz `Push-Location tools/perf` i uruchomienie `wgpy.cmd -B -m pytest -q` z PYTHONPATH obejmującym `tools/perf` i `tools/perf/src`.
+
+- Krok 4. Audio 547/547 z istniejącym ostrzeżeniem Welcha, perf 263/263. Kontrole CSV i fit mają zgodne SHA-256 przed i po. Opublikowano WYNIKI.md i zweryfikowano SHA-256 355 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: git log --oneline da6c0867e..codex-b772-s25, następnie odbiór planowej serii Win64 według WYNIKI.md.
