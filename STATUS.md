@@ -5184,3 +5184,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. B-793 potwierdzone: błędne przypięcie NMT usuwa 1 z 275 atrybucji bez błędu. B-794 potwierdzone: indeks przypisuje szkicowi datę fotografii 2023-09-03. Zapisano próby i porównano z wcześniejszymi rundami.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Bramki GIS 77/77 oraz testy atrybucji i indeksu ADR 100/100. Sprawdzono 192 przypięcia w 96 kaflach D67, 0 rozbieżności. Obejrzano cztery archiwalne ujęcia B-057 z Blendera, High clear i overcast, przed i po.
+- Następny krok: `Get-Content artifacts/codex-backlog-r191-s25/dowody/pomiary.json`, następnie publikacja WYNIKI.md i porównanie kopii dowodów.
