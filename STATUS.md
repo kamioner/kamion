@@ -4728,3 +4728,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r168-s25 · kandydaci
 - Indeks obejmuje 1175 raportów i wszystkie 158 rund 10–167. Wytypowano pomiar ukrytego RGB szyby i pomijanie wpisu Android w audycie importu. ADR 0341, 0286 i 0328 określają kontekst odbioru.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r168-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts artifacts/codex-backlog-r168-s25/dowody`.
+
+### codex-backlog-r168-s25 · próby offline
+- Odtworzono oba przypadki: 196 800 pikseli z alfą 0 zmienia p99 światła z 0,27 do 96,04 przy identycznym obrazie po kompozycji dwóch kopii. Niezgodny wpis Android zostawia import_check=ok dla niezmienionego WAV. Obejrzano planszę High clear i overcast.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
