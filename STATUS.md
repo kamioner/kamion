@@ -4879,3 +4879,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b752-s25 · przekazanie
 - Obejrzano planszę PNG. Raport WYNIKI.md, sześć CSV, logi i PNG trafiły do centralnych artefaktów. Kopie zweryfikowano SHA-256. Unity i odsłuch Win64 pozostają UNVERIFIED, kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12 — `git show ea126f00b`, następnie procedura PlayMode, odsłuch i kadry High clear oraz overcast z WYNIKI.md.
+
+## codex-b754-s25
+
+- Krok 1. Runda 174, HANDOVER, raporty i kod potwierdzają otwarte B-754. ADR 0266 opisuje tę samą sesję Windows dla obu startów. Baza `ecdf4b898` porównuje tylko nierówność tożsamości.
+- Następny krok po dodaniu regresji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_startup_trace.py`.
