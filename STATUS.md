@@ -4823,3 +4823,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r172-s25 · rozpoznanie
 - Przeczytano reguły i raport rundy 171. Zapisano inwentarz centralnych raportów do porównania.
 - Następny krok — `git log -10 --oneline` dla plików kandydatów i porównanie trafień z wcześniejszymi rundami.
+
+### codex-backlog-r172-s25 · deduplikacja
+- Porównano audyt wyposażenia i analizę krótkiego nagrania z historią, ADR 0175 i ADR 0148. B-409/B-747 oraz B-567/B-749 dotyczą innych warunków wejściowych.
+- Następny krok — `pwsh -NoProfile -File artifacts/codex-backlog-r172-s25/proba.ps1`.
