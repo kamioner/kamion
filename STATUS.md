@@ -5314,3 +5314,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Porównano audyt z 7ca8dfda5 na tym samym inwentarzu. FLAC 0/16 → 16/16, audio 237 → 253, zasoby 4581 → 4597. Przy pełnym rejestrze 16 potwierdzonych, przy kopii bez wzorców 16 unverified. Obejrzano planszę i archiwum High w obu pogodach.
 - Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b802-s25/WYNIKI.md'` i przejrzeć commit efbe9dfcf. Raport i dowody skopiowano oraz porównano SHA-256. Kafle do odświeżenia 0.
+
+## codex-b803-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 198 i ADR 0230. Historia, HANDOVER i raporty wskazują otwarte B-803. Generator pomija brak pliku dostępności przed sprawdzeniem metadanych produktu.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r198-s25/proba.py' artifacts/codex-b803-s25/dowody/przed`.
