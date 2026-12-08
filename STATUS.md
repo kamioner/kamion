@@ -4732,3 +4732,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b741-s25 · walidacja eksportera
 - Wspólny bezpiecznik odrzuca zbyt krótki odcinek od krawędzi przed zapisem i podaje ID, pole, długość oraz wymaganą stację i zapas. ADR 0231 opisuje regułę. 96 testów katalogu zaliczonych.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis`, potem próba CLI, testy audio i tools/perf.
+
+### codex-b741-s25 · próba CLI i zakres GIS
+- Na kopii 81 regionów wykonano 24 wywołania. Oba wadliwe wejścia po poprawce dają kod 1 w każdym trybie, z tym samym SHA-256 i zachowanym noStart. Obejrzano PNG przed/po i archiwalne High clear/overcast.
+- Pełny przebieg GIS przerwano po wykryciu wywołania build_region.py przez test idempotencji. Przywrócono trzy lokalne metadane regionu C. Daty plików pochodnych regionu C pozostały z listopada.
+- Następny krok — `Get-Content artifacts/codex-b741-s25/pytest-gis.log -Tail 30`, następnie raport i kopia dowodów do centralnych artefaktów.
