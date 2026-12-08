@@ -5355,3 +5355,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b806-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r200-s25/dowody/sbs` równolegle z ponownym pełnym pytest.
 - Odbiór offline PASS. Pytest: 334/334 w 89,52 s. CLI: kontrola 8/8, zamiana i zmiana autora 0/8, pojedyncza para 7/8, ponowny eksport po zamianie 0/8. Obejrzano PNG High clear i overcast. WYNIKI i dowody skopiowane centralnie oraz sprawdzone przez SHA-256.
 - Następny krok dla lidera po publikacji #12: `git log --oneline d608164f6..codex-b806-s25` i odbiór SBS według `artifacts/codex-b806-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b809-s25 · B-809
+- Rozpoznanie: ADR 0291, HANDOVER, raport rundy 201 i historia kodu potwierdzają lukę. D3D12 z pustym oknem nadal zalicza p99 i zamyka plan High/60.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
