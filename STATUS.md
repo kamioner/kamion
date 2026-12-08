@@ -4979,3 +4979,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zapisano 20 prób CLI na kopiach metadanych. Wadliwe warianty dawały 0 i 273–274 wiersze, po poprawce dają 1 i zachowują poprzedni plik albo nie tworzą nowego. Pełne dane dają identyczne 275 wierszy. Obejrzano planszę i archiwum High w obu pogodach.
 - Licencje 82/82, GIS 77/77, perf 263/263. Następny krok: `Get-Content artifacts/codex-b765-s25/dowody/pytest-audio.log -Tail 10`, potem publikacja WYNIKI.md.
+
+- Krok 4. Audio 495/495, jedno ostrzeżenie Welch z testu voice_qa. Opublikowano WYNIKI.md i dowody z weryfikacją SHA-256. Kafle do odświeżenia: 0. Kontrola playera Win64 pozostaje UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git log --oneline 18146e673..codex-b765-s25`, potem kontrola „Informacji” według WYNIKI.md.
