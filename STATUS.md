@@ -5037,3 +5037,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Analizator raportuje `FAIL ambiguous_telemetry` i wszystkie ścieżki w JSON/Markdown. Pozostałe przebiegi i pojedyncze CSV zachowują dotychczasową obsługę. Testy celowane 150/150. Zaktualizowano ADR 0195.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
+
+- Krok 4. Budżety GIS 77/77, perf 263/263, audio 547/547 (jedno ostrzeżenie Welch w teście krótkiej próbki). Wszystkie trzy zestawy zwróciły kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/codex-b771-s25/pomiar.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r182-s25/dowody/bramki'`.
