@@ -4753,3 +4753,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b742-s25 · walidacja PNG
 - Odbiór sprawdza każdą stronę A/B przed konwersją RGB i zapisem wyników. Używa wspólnego odczytu natywnych próbek. ADR 0341 opisuje nową bramkę. Testy szyby: 39 zaliczonych.
 - Następny krok — uruchomić bramki GIS przez `wgpy.cmd`, `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` i `wgpy.cmd -X utf8 -B -m pytest -q` z `tools/perf`.
+
+### codex-b742-s25 · próba archiwalna
+- Obejrzano planszę DrivingLab High clear/overcast. Poprawne RGB i RGBA 255 zachowują 0/4/9 i wszystkie skróty. Dwa kadry z alfą 0 zmieniają 0/4/9 na 2/0/0. Przy istniejących wynikach każdy z dziewięciu skrótów jest zachowany. Doraźna para: 0/1/3.
+- Następny krok — zapisać `artifacts/codex-b742-s25/WYNIKI.md`, skopiować artefakty do katalogu centralnego i uruchomić `git diff --check 79109c88e..HEAD`.
