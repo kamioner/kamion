@@ -5215,3 +5215,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone pcperf 696, GIS 77, perf 288 i audio 624 (jedno ostrzeżenie Welch). Wygenerowano PNG obu wyników sondy oraz kopię planszy archiwalnej High clear/overcast.
 - Następny krok. Obejrzeć PNG i zapisać raport, następnie `git diff --check HEAD~3`.
+
+- Krok 4. Obejrzano PNG przed/po i archiwalną planszę High. WYNIKI.md i dowody są w obu katalogach artefaktów. Unity i regeneracja kafli: 0.
+- Następny krok lidera po publikacji #12. `git show 0cd3266f7`, potem próba Win64 według WYNIKI.md i ADR 0266.
