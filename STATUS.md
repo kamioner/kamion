@@ -4814,3 +4814,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r171-s25 · bramki
 - Oddzielne przebiegi GIS z testami wyposażenia i audio zakończyły się kodem 0. Pierwsza wspólna kolekcja kolidowała na nazwie conftest.
 - Następny krok — `pwsh -NoProfile -File artifacts/codex-backlog-r171-s25/plansze.ps1`, obejrzeć PNG i domknąć WYNIKI.md.
+
+### codex-backlog-r171-s25 · przekazanie
+- B-748 i B-749 mają odtwarzalne próby, kryteria odbioru i zweryfikowane dowody w centralnych artefaktach. 86 testów GIS i wyposażenia oraz 1 test audio zaliczone. Obejrzano trzy plansze PNG. Kafle do odświeżenia: 0. Świeży odbiór #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12 — `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r171-s25/WYNIKI.md`, następnie zlecić B-748 i B-749 osobno.
