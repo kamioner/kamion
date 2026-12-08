@@ -5397,3 +5397,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone 233 testy audytu i czterech zestawów budżetowych GIS. Próbka z buforem zewnętrznym zwraca 2 i no_measurement. Kontrole osadzone i selekcja signal_mast mają identyczne raporty JSON przed i po. Obejrzano planszę PNG.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/rendering/thin_shadow_audit.py --check --out artifacts/codex-b814-s25/po/street-props-full.json`.
+
+- Krok 4. Odbiór offline B-814 zakończony. Pełny audyt propsów przed i po identyczny bajtowo, kod 1 w obu przebiegach (173 prototypy, 2 zastane niezgodności). Unity i odświeżanie kafli pominięte zgodnie ze zleceniem.
+- Następny krok lidera po publikacji #12. `git show 886ae9e8c` oraz `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b814-s25/WYNIKI.md'`.
