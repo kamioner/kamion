@@ -5426,3 +5426,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przejrzano ADR 0060 i 0022, historię narzędzi oraz trafienia w 1290 raportach, obejmujących 196/196 rund 10–205. Do próby wybrano powtórzony kadr w `hedge-metrics.py --strict` i natywną alfę 16-bit w `runoff_ab.py`.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r206-s25/proba.py artifacts/codex-backlog-r206-s25`.
+
+- Krok 3. Odtworzono dwie luki na archiwalnym High i obejrzano obie plansze. Sam duplikat kadru przesuwa p50 żywopłotu 29,3→49,3% w clear oraz 14,9→38,8% w overcast przy kodzie 0. Zacieki akceptują alfę 65534 w 912/869 pikselach Clear/Overcast przy kodzie 0.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-backlog-r206-s25/pytest-tmp tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_hedge_metrics.py tests/scripts/test_runoff_ab.py`.
