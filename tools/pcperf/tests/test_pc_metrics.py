@@ -536,6 +536,63 @@ def test_cli_refuses_to_publish_if_report_input_changes(tmp_path, monkeypatch, c
     assert not (d / "pc-report.json").exists()
 
 
+@pytest.mark.parametrize("metric", ["frames_over_count", "frames_over_pct"])
+@pytest.mark.parametrize("token", ["1e309", "-1e309", "NaN", "null", '"100"', "true", "false", "9" * 309])
+def test_cli_rejects_bad_frame_threshold(tmp_path, capsys, metric, token):
+    run = make_run(tmp_path, steady(1600, 15.0) + [125.0])
+    budget = tmp_path / "budzet.json"
+    budget.write_text(
+        '{"format":"kamion/pc-budgets/1","classes":{"zalecany":{"checks":['
+        f'{{"metric":"{metric}","threshold_ms":{token},"max":0}}]}}}}}}',
+        encoding="utf-8",
+    )
+    args = [str(run), "--budget", str(budget), "--class", "zalecany"]
+    reports = [run / "pc-report.json", run / "pc-report.md"]
+    assert pm.main(args) == 2
+    result = capsys.readouterr()
+    assert result.out == ""
+    assert f"{budget}: klasa 'zalecany', metryka {metric}: threshold_ms" in result.err
+    assert not any(path.exists() for path in reports)
+
+    for path in reports:
+        path.write_bytes(path.name.encode())
+    assert pm.main(args) == 2
+    assert all(path.read_bytes() == path.name.encode() for path in reports)
+
+
+@pytest.mark.parametrize("metric", ["frames_over_count", "frames_over_pct"])
+@pytest.mark.parametrize(("threshold", "verdict", "code"), [(100, "FAIL", 1), (125.0, "PASS", 0)])
+def test_cli_frame_threshold_compares_strictly_in_selected_class(tmp_path, metric, threshold, verdict, code):
+    run = make_run(tmp_path, steady(1600, 15.0) + [125.0])
+    budget = tmp_path / "budzet.json"
+    budget.write_text(json.dumps({
+        "format": pm.BUDGET_FORMAT,
+        "classes": {
+            "zalecany": {"checks": [{"metric": metric, "threshold_ms": threshold, "max": 0}]},
+            "min": {"checks": [{"metric": metric, "threshold_ms": None, "max": 0}]},
+        },
+    }), encoding="utf-8")
+    args = [str(run), "--budget", str(budget)]
+    assert pm.main([*args, "--class", "zalecany"]) == code
+    path = run / "pc-report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    assert report["verdict"] == verdict
+    assert report["metrics"]["frames_over"]["100"]["count"] == 1
+    check, = report["checks"]
+    assert check["metric"] == f"{metric}>{threshold:g}ms"
+    assert check["status"] == verdict
+    count = int(threshold < 125)
+    expected = count if metric == "frames_over_count" else 100 * count / report["metrics"]["frames_window"]
+    assert check["value"] == expected
+
+    budget.write_text("invalid JSON", encoding="utf-8")
+    assert pm.main(args) == 0
+    diagnostics = json.loads(path.read_text(encoding="utf-8"))
+    assert diagnostics["verdict"] == "NO_BUDGET"
+    assert diagnostics["checks"] == []
+    assert diagnostics["metrics"] == report["metrics"]
+
+
 def test_budget_file_all_working_value_and_classes():
     b = pm.load_budget(BUDGET)
     assert b["status"] == "WORKING_VALUE"

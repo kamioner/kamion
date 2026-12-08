@@ -754,7 +754,8 @@ def classify_measurement(run: dict[str, Any], budget: dict[str, Any] | None, mac
 
 
 def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup_s: float | None = None,
-             allow_mismatch: bool = False, machines: dict[str, Any] | None = None) -> dict[str, Any]:
+             allow_mismatch: bool = False, machines: dict[str, Any] | None = None, *,
+             budget_path: Path | None = None) -> dict[str, Any]:
     if warmup_s is None and budget is not None and "warmupSeconds" not in (r.run.get("options") or {}):
         warmup_s = float(budget.get("warmupSeconds", 5.0))
     a = analyze(r, warmup_s)
@@ -790,6 +791,14 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
         report["reference_machine"] = is_reference_machine(r.run, budget)
         for c in cls.get("checks", []):
             metric = c["metric"]
+            if metric in ("frames_over_count", "frames_over_pct"):
+                threshold = c.get("threshold_ms")
+                if type(threshold) not in (int, float) or not -sys.float_info.max <= threshold <= sys.float_info.max:
+                    source = f"{budget_path}: " if budget_path is not None else ""
+                    raise FormatError(
+                        f"{source}klasa {cls_name!r}, metryka {metric}: "
+                        "threshold_ms musi być skończoną liczbą JSON"
+                    )
             v = metric_value(a, c)
             counter, _, statistic = metric.partition(".")
             coverage = a["render_counter_coverage"].get(counter) if statistic == "p95" else None
@@ -995,7 +1004,7 @@ def main(argv: list[str] | None = None) -> int:
         machines = None
         if args.cls and (args.machines != DEFAULT_MACHINES or DEFAULT_MACHINES.exists()):
             machines = load_machines(args.machines)
-        rep = evaluate(r, budget, args.cls, args.warmup, args.allow_context_mismatch, machines)
+        rep = evaluate(r, budget, args.cls, args.warmup, args.allow_context_mismatch, machines, budget_path=args.budget)
         if inputs != report_input_hashes(args.run_dir):
             raise FormatError("pliki pomiaru zmieniły się podczas przygotowania raportu")
         rep["inputs_sha256"] = inputs
