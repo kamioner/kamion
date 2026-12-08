@@ -37,6 +37,7 @@ import dsp  # noqa: E402
 
 
 NO_INTEGRATED_LOUDNESS = -99.0
+INTEGRATED_BLOCK_SECONDS = 0.4
 IEEE_FLOAT_SUBFORMAT = bytes.fromhex("03000000 0000 1000 8000 00aa00389b71")
 
 
@@ -133,7 +134,7 @@ def _lk(ms: np.ndarray) -> np.ndarray:
 
 def integrated(y: np.ndarray, fs: int) -> float:
     """Return integrated LUFS or NO_INTEGRATED_LOUDNESS if no block clears the absolute gate."""
-    ms = _blocks(y, fs, 0.4, 0.1)
+    ms = _blocks(y, fs, INTEGRATED_BLOCK_SECONDS, 0.1)
     g = ms[_lk(ms) > -70]
     if len(g) == 0:
         return NO_INTEGRATED_LOUDNESS
@@ -191,7 +192,7 @@ def measure(x: np.ndarray, fs: int, *, round_true_peak: bool = True) -> dict:
     """Measure the capture, optionally retaining full true-peak precision for ceiling checks."""
     y = k_weight(x, fs)
     st = _lk(_blocks(y, fs, 3.0, 1.0))
-    mo = _lk(_blocks(y, fs, 0.4, 0.1))
+    mo = _lk(_blocks(y, fs, INTEGRATED_BLOCK_SECONDS, 0.1))
     peak = float(np.max(np.abs(x)))
     tp_dbtp = dsp.db(true_peak(x))
     corr = float(np.corrcoef(x[:, 0], x[:, 1])[0, 1]) if x.shape[1] > 1 and np.std(x[:, 0]) > 0 and np.std(x[:, 1]) > 0 else 1.0

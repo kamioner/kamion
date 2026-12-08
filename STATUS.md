@@ -5077,3 +5077,29 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. GIS 77/77, audio 603/603 (1 ostrzeżenie w teście voice_qa). WYNIKI.md z PNG, porównaniem SHA-256, logami i proponowanym wpisem opublikowano w centralnym katalogu dowodów i sprawdzono zgodność plików. Unity High clear/overcast ma status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `git log --oneline 90e72b795..codex-b778-s25`, następnie integracja i planowa kontrola sterowania i lusterka według WYNIKI.md.
+
+## codex-b781-s25 · minimalny program kalibracji kabiny
+
+- Krok 1. Przeczytano zasady, raport rundy 185, HANDOVER i ADR 0313. Na bazie `f35393953` kalibrator przekazuje sklejone okna do pomiaru bez kontroli 400 ms.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B', '-X', 'utf8', 'artifacts/codex-b781-s25/proba.py', 'przed')`.
+
+- Krok 2. Próba bazowa na WAV float32 dała kod 0 we wszystkich 15 przebiegach, również poniżej 400 ms i bez FFmpeg.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B', '-X', 'utf8', 'artifacts/codex-b781-s25/proba.py', 'po')`.
+
+- Krok 3. Dodano bramkę długości sklejonego programu przed alokacją, pomiarem i zapisem, z dokumentacją ADR 0313 i testami wybranych okien WAV.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B', '-m', 'pytest', '-q', 'tools/audio/tests')`.
+
+- Krok 4. Pełny zestaw audio 615/615. Jedno ostrzeżenie z istniejącego testu voice_qa dotyczy rozmiaru okna Welch.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B', '-X', 'utf8', 'artifacts/codex-b781-s25/proba.py', 'po')`.
+
+- Krok 5. Próba CLI po poprawce. 10/10 krótkich przebiegów daje kod 2, pięć świeżych katalogów bez JSON i pięć raportów o tym samym SHA-256. Pięć pełnych kontroli daje kod 0 i te same pomiary. Porównanie pomija zmienne logi FFmpeg z adresem i czasem procesu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 6. Cztery wskazane zestawy GIS zaliczone 77/77.
+- Następny krok: `Push-Location tools/perf`, następnie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q`.
+
+- Krok 7. Perf 285/285. Obejrzano obie plansze wyników i dwa archiwalne kadry High clear/overcast. Przygotowano WYNIKI.md z planem odbioru D92 i proponowanymi wpisami.
+- Następny krok: `Copy-Item 'artifacts/codex-b781-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b781-s25' -Recurse -Force`, następnie sprawdzić SHA-256 dowodów.
+
+- Krok 8. Raport i dowody opublikowano w centralnym katalogu `artifacts/codex-b781-s25`. SHA-256 zgodny dla 106 plików. Świeży visual QA i nagrania Win64 czekają na odbiór lidera. Kafle 0.
+- Następny krok lidera po publikacji #12: `git log --oneline f35393953..codex-b781-s25`, następnie integracja i kontrola z WYNIKI.md.

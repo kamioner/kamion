@@ -99,6 +99,67 @@ def test_cli_accepts_current_gain_at_target(gain, threshold_args, tmp_path, monk
     assert report["plan"]["new_gain_db"] == gain
 
 
+@pytest.mark.parametrize(("rate", "frames", "parts", "minimum"), [
+    (48000, 19199, 1, 19200),
+    (48000, 9600, 1, 19200),
+    (48000, 4800, 2, 19200),
+    (48000, 19200, 1, 19200),
+    (48000, 9600, 2, 19200),
+    (44100, 17639, 1, 17640),
+    (44100, 17640, 1, 17640),
+])
+def test_cli_requires_full_loudness_block_after_trimming(
+    rate, frames, parts, minimum, tmp_path, monkeypatch, capsys,
+):
+    wavefiles = []
+    start = rate // 10
+    for index in range(parts):
+        wav = tmp_path / f"part-{index}.wav"
+        # A long capture with a short selected window and phase continuity across windows.
+        t = (np.arange(rate) - start + index * frames) / rate
+        sf.write(wav, 0.18 * np.sin(2 * np.pi * 997 * t), rate, subtype="FLOAT")
+        wavefiles.append(str(wav))
+    out = tmp_path / "out"
+    monkeypatch.setattr(sys, "argv", [
+        "lufs_calibrate", *wavefiles, "--seg", f"cab:{start / rate}:{(start + frames + 0.5) / rate}",
+        "--current-db", "0", "--out", str(out),
+    ])
+    report = out / "calib_calib.json"
+    programme_frames = frames * parts
+
+    if programme_frames >= minimum:
+        monkeypatch.setattr(lufs_calibrate.shutil, "which", lambda name: None)
+        assert lufs_calibrate.main() == 0
+        result = json.loads(report.read_bytes())
+        assert result["bs1770"]["lufs_integrated"] == pytest.approx(-17.90, abs=0.01)
+        assert result["plan"]["new_gain_db"] == 0
+        assert result["ffmpeg_ebur128"] is None
+        return
+
+    def unexpected_measure(*args, **kwargs):
+        pytest.fail("Loudness measured before programme length validation")
+
+    monkeypatch.setattr(lufs_calibrate.pc_capture, "measure", unexpected_measure)
+    monkeypatch.setattr(lufs_calibrate, "ffmpeg_ebur128", unexpected_measure)
+    with pytest.raises(SystemExit) as exc:
+        lufs_calibrate.main()
+    assert exc.value.code == 2
+    captured = capsys.readouterr()
+    assert f"{programme_frames} frames" in captured.err
+    assert f"{minimum} frames" in captured.err
+    assert "400 ms" in captured.err
+    assert not captured.out
+    assert not out.exists()
+
+    out.mkdir()
+    previous = b'{"previous": true}\n'
+    report.write_bytes(previous)
+    with pytest.raises(SystemExit) as exc:
+        lufs_calibrate.main()
+    assert exc.value.code == 2
+    assert report.read_bytes() == previous
+
+
 @pytest.mark.parametrize("ffmpeg_fails", [False, True])
 def test_cli_preserves_existing_wav_and_cleans_up_programme(ffmpeg_fails, tmp_path, monkeypatch):
     fs = 48000

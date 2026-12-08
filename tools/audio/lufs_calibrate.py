@@ -9,6 +9,7 @@ filter when ffmpeg is on PATH, and prints the gain that puts the segment on the 
 Within the LUFS tolerance, keep the current gain and check the measured true peak against the ceiling (-1 dBTP).
 Outside the tolerance, round the proposed gain to 0.01 dB and predict true peak using that gain.
 Both checks use the measured true peak at full precision.
+The concatenated programme must cover at least one 400 ms integrated loudness block.
 Exit 0 = current level and peak accepted, 1 = adjustment within the gain range and peak ceiling,
 2 = the measured or predicted peak exceeds the ceiling, the proposed gain is out of range, or the arguments are invalid.
 """
@@ -105,6 +106,12 @@ def main() -> int:
             raise SystemExit(f"rate mismatch: {w}")
         fs = r
         parts.append(x[first:stop])
+    programme_frames = sum(len(part) for part in parts)
+    block_seconds = pc_capture.INTEGRATED_BLOCK_SECONDS
+    minimum_frames = math.ceil(block_seconds * fs)
+    if programme_frames < minimum_frames:
+        ap.error(f"programme has {programme_frames} frames ({programme_frames / fs * 1000:.6f} ms) at {fs} Hz, "
+                 f"requires at least {minimum_frames} frames ({block_seconds * 1000:g} ms minimum)")
     seg = np.concatenate(parts)
     m = pc_capture.measure(seg, fs, round_true_peak=False)
     if len(a.wav) == 1:
