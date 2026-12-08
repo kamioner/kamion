@@ -4959,3 +4959,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 178 i HANDOVER. Zinwentaryzowano 1208 raportów, w tym 169 wcześniejszych rund 10–178.
 - Następny krok: `rg -n 'stage_sources|limit_clip_peaks|stream-report' docs/owner/BACKLOG-S21.md HANDOVER.md` i odtworzyć wybrane luki w osobnym katalogu dowodów.
+
+- Krok 2. Próby potwierdziły rozjazd SHA WAV GPS po odmowie zapisu manifestu, utratę dwóch źródeł D67 po usunięciu mapy datasets i PASS pełnej bramki po usunięciu ready ponownego ładowania. Sprawdzono wcześniejsze raporty, BACKLOG, ODBIOR-12, HANDOVER i historię kodu.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py tools/licenses/tests/test_stage_sources.py`.
