@@ -439,6 +439,55 @@ def test_surface_id_preserves_ranking_and_other_wheel_context(
         assert "front_surface" not in result.out
 
 
+@pytest.mark.parametrize(("wheel_fields", "args", "missing", "context"), [
+    (("w0_fz", "w0_comp", "w0_surface", "w1_fz", "w1_comp", "w1_surface"), ("--wheels",), (),
+     "w0:+0.280/78kN/s2 w1:+0.060/24kN/s0"),
+    (("w0_comp", "w0_surface", "w1_fz", "w1_comp", "w1_surface"), ("--wheels",), ("w0_fz",),
+     "w0:+0.280/n/a/s2 w1:+0.060/24kN/s0"),
+    (("w0_comp", "w0_surface", "w1_comp", "w1_surface"), ("--wheels",), ("w0_fz", "w1_fz"),
+     "w0:+0.280/n/a/s2 w1:+0.060/n/a/s0"),
+    (("w0_surface", "w1_comp"), ("--wheels",), ("w0_comp", "w0_fz", "w1_fz", "w1_surface"),
+     "w0:n/a/n/a/s2 w1:+0.060/n/a/n/a"),
+    (("w0_fx",), ("--wheels",), ("w0_comp", "w0_fz", "w0_surface"), "w0:n/a/n/a/n/a"),
+    ((), ("--wheels",), (), None),
+    ((), (), (), None),
+])
+def test_wheel_header_keeps_ranking_when_context_is_incomplete(
+    tmp_path, monkeypatch, capsys, wheel_fields, args, missing, context,
+):
+    trace = tmp_path / "drive.csv"
+    headers = HEADER.split(",")[:10]
+    with trace.open("w", newline="", encoding="ascii") as output:
+        writer = csv.writer(output)
+        writer.writerow((*headers, "kingpin_fz", "kingpin_fx", "kingpin_fy", *wheel_fields))
+        values = {"w0_fz": 78000, "w0_comp": 0.28, "w0_surface": 2, "w0_fx": 300,
+                  "w1_fz": 24000, "w1_comp": 0.06, "w1_surface": 0}
+        for i, velocity in enumerate((13.89, 13.90, 14.70, 14.71, 14.72)):
+            writer.writerow((i / 100, velocity, 0, 0, 100 + i, 50, 0, i, 0, 0,
+                             20000, 0, 0, *(values[field] for field in wheel_fields)))
+
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(trace), *args])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+
+    no_wheel_data = args == ("--wheels",) and not wheel_fields
+    assert exc.value.code == int(bool(missing) or no_wheel_data)
+    result = capsys.readouterr()
+    assert result.err == ""
+    assert "kingpin" not in result.out
+    assert "4 valid steps, 0 time breaks" in result.out
+    assert "max 0.800 m/s" in result.out
+    ranked = [line for line in result.out.splitlines() if line.startswith("  |dv|")]
+    assert len(ranked) == 4
+    assert ranked[0].startswith("  |dv| 0.800 m/s  s=102.0 m")
+    assert result.out.count("no wheel data for --wheels") == int(no_wheel_data)
+    assert result.out.count("missing CSV column:") == len(missing)
+    for column in missing:
+        assert f"{trace}: missing CSV column: {column}" in result.out
+    wheel_rows = [line for line in result.out.splitlines() if line.startswith("  t=")]
+    assert wheel_rows == ([f"  t=0.02 s=102.0 {context}"] if context else [])
+
+
 def test_wrong_width_splits_wheel_context_and_counts_physical_lines(tmp_path, monkeypatch, capsys):
     trace = tmp_path / "drive.csv"
     with trace.open("w", newline="", encoding="ascii") as output:

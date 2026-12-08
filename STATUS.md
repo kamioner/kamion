@@ -4931,3 +4931,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 176, HANDOVER, historia analizatora i ADR 0004 potwierdzają otwarte B-759. W bazie 059e3b90e lista kół zależy od kolumn obciążenia. Skopiowano pięć wejściowych CSV rundy 176.
 - Następny krok po przygotowaniu regresji — `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_route_jolt.py -k wheel_header`.
+
+- Krok 2. Regresja nagłówka na bazie dała 5 niezaliczonych i 2 zaliczone próby. Przypadki obejmują pojedyncze pole koła i samą telemetrię siodła.
+- Następny krok po wdrożeniu — `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_route_jolt.py`.
