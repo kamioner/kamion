@@ -5122,3 +5122,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 187, HANDOVER i ADR 0266. Na bazie `af5ae4ff7` odczyt metadanych wybiera ostatnią wartość `machine`. Wcześniejsze raporty opisują reprodukcję i pokrewne poprawki w innych wejściach.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-b785-s25/proba.py przed`.
+
+- Krok 2. Próba bazowa na siedmiu kopiach serii D83. Trzy z czterech powtórzeń przeszły z kodem 0 i n=4 w obu modelach. Jawnie mieszana seria dała kod 2. Każdy wariant zapisał 4 wiersze CSV.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/pcperf/tests/test_sweep_analyze.py`.
