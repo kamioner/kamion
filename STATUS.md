@@ -4819,3 +4819,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Obejrzano mapy trafień przed/po i archiwum DrivingLab High clear/overcast. Mapa porównawcza identyczna bajt w bajt. Licznik potwierdził 440 622 promienie domyślnie i 0 dla odwróconych obu osi, teraz z kodem 1.
 - Raport i dowody skopiowane do centralnych artefaktów. SHA-256 zgodny dla 52 kopii. Świeże kadry Unity UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 — `git show 34b3ce428 -- tools/blender/truck/front_leak.py`, potem odbiór truck-34 High clear i overcast według WYNIKI.md.
+
+### codex-b749-s25 · próba bazowa
+- Wpis rundy 171 i ADR 0148. W kodzie i raportach brak poprawki. Pełny przebieg na śladzie rundy 171 ma kod 0, próby z zakresem i każdą granicą zwracają kod 2.
+- Następny krok — dodać granice CLI i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_idle_render.py')`.
