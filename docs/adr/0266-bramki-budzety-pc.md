@@ -256,3 +256,13 @@ wyklucza obserwację z obu wariantów modelu (`resolution_mismatch`) i daje kod 
 oraz zastane i oczekiwane wymiary. Brak lub `null` bez sprzecznej deklaracji oznacza `UNVERIFIED` i dopuszcza próbę
 do analizy opisowej zgodnie z pozostałymi filtrami. `fit.json` podaje liczbę takich obserwacji w każdej próbie modelu
 w `unverified_resolution`.
+
+## Uzupełnienie s25 (B-785) — jednoznaczność hosta serii D83
+
+Agregator sprawdza powtórzenia zdekodowanej nazwy `machine` na głównym poziomie
+`pc-metrics-meta.json` przed grupowaniem hostów. Powtórzenie pola daje kod 2 także wtedy,
+gdy wartości są identyczne. Diagnostyka podaje ścieżkę i nazwę pola. Wiersz próby pozostaje
+w `summary.csv` z hostem `UNVERIFIED` i powodem `ambiguous_machine_identity`.
+Status hosta serii w `fit.json` to `INVALID`. Oba warianty modelu wykluczają całą serię,
+również gdy powtórzenie wystąpiło w próbie z limitem FPS. Jawnie różne hosty nadal dają
+`MIXED`. Archiwa bez nazwy hosta zachowują `UNVERIFIED` i mogą zasilać analizę opisową.

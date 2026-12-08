@@ -5125,3 +5125,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa na siedmiu kopiach serii D83. Trzy z czterech powtórzeń przeszły z kodem 0 i n=4 w obu modelach. Jawnie mieszana seria dała kod 2. Każdy wariant zapisał 4 wiersze CSV.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/pcperf/tests/test_sweep_analyze.py`.
+
+- Krok 3. Wykrywanie powtórzeń działa przed grupowaniem hostów. Sonda po poprawce daje `INVALID`, kod 2 i 0 próbek w obu modelach dla 4/4 duplikatów. Dodano regresje CLI, próbę z limitem FPS i opis ADR 0266.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/pcperf/tests`, następnie GIS, perf i audio.
