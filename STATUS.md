@@ -5111,3 +5111,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. W obu formatach klatek dodano kontrolę numerów przed filtrem czasu i JSON diagnostyczny. Testy obejmują kopie, zmienione dane, powtórzenie poza oknem, fizyczne linie CSV oraz zgodność uproszczonego wejścia. Pełny pcperf 664/664.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Próby CLI E3 po poprawce: jedna i dziewięć kopii dają kod 2 dla klatki 97, linie 96/97. Zmieniona kopia poza oknem daje kod 2 i linie 96/5153. JSON kontroli jest bajtowo identyczny, 5126 klatek i 4/1/0 przekroczeń.
+- Następny krok `magick identify artifacts/codex-b783-s25/dowody/przed.png artifacts/codex-b783-s25/dowody/po.png`, przegląd plansz oraz zapis wyników testów i raportu.
