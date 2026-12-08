@@ -5117,3 +5117,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77, perf 285/285, audio 615/615 (jedno ostrzeżenie testu Welch), atrybucja 240/240 w ponownej próbie. Obejrzano PNG przed/po z archiwalnym High clear i overcast. Raport i dowody skopiowano do centralnego katalogu zadania, SHA-256 zgodny dla 44 plików oraz manifestu.
 - Następny krok lidera po publikacji #12: git log --oneline 89454b458..codex-b783-s25 i odbiór zapisanego przejazdu oraz czterech PNG według WYNIKI.md. Kafle 0.
+
+## codex-backlog-r188-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 187, HANDOVER i ADR 0195. Wytypowano dwie próby offline na bazie `af5ae4ff7`: nadmiarowe pole próbki Gate 1–2 oraz wcięty nagłówek UNVERIFIED w audycie licencji.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-backlog-r188-s25/proba.py`.
