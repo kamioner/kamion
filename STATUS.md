@@ -5128,3 +5128,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wykrywanie powtórzeń działa przed grupowaniem hostów. Sonda po poprawce daje `INVALID`, kod 2 i 0 próbek w obu modelach dla 4/4 duplikatów. Dodano regresje CLI, próbę z limitem FPS i opis ADR 0266.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tools/pcperf/tests`, następnie GIS, perf i audio.
+
+- Krok 4. Zweryfikowano 7 prób CLI. Trzy kontrole zachowały bajtowo CSV i fit.json, a w każdym duplikacie wskazano p4, zachowano p50=28 ms i wyłączono oba modele. Obejrzano plansze przed/po z archiwalnym High clear/overcast. Przygotowano WYNIKI.md.
+- Następny krok po zakończeniu bieżących testów: `Get-Content artifacts/codex-b785-s25/dowody/kody-testow.txt`, uzupełnić wyniki i skopiować dowody do centralnych artifacts.
