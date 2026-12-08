@@ -380,6 +380,8 @@ def test_plan_excludes_ambiguous_p99_with_a_report_error(
     ("display.qualityName", "Low"),
     ("display.vSyncCount", 1),
     ("display.fullScreenMode", "Windowed"),
+    ("run.buildLabel", "other"),
+    ("run", {"buildLabel": "other"}),
     ("system", {"graphicsApi": "Direct3D11"}),
     ("display", {"targetFrameRate": 1000}),
 ])

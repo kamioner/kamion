@@ -5108,3 +5108,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i parser. Na archiwalnym High/60 pięć wariantów z duplikatami daje D3D12 1/1, a kody zależą od ostatniej wartości. Kopie wejść i pomiary są w artifacts/codex-b784-s25.
 - Następny krok: rozszerzyć read_plan_report i test parametryczny, następnie `pwsh -NoProfile -File artifacts/codex-b784-s25/proba.ps1 -Etap po`.
+
+- Krok 2. Walidacja planu sprawdza run i run.buildLabel przed odczytem pomiaru. Rozszerzono istniejącą macierz testów o oba pola i opisano kontrakt w ADR 0291.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b784-s25/proba.ps1 -Etap po`, następnie pytest D3D, GIS, audio i perf.
