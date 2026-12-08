@@ -5360,3 +5360,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 201 i ADR 0328. Kod, HANDOVER i centralne raporty potwierdzają otwarte B-808. Generator wciąż oblicza wzmocnienie przy wyniku zastępczym −99 LUFS.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b808-s25/proba.py','przed')`.
+
+- Krok 2. Sonda przed poprawką odtworzyła błąd w pełnej publikacji i `--only`. Dwa niemierzalne klipy zyskały +83 dB i osiągnęły −5,75 LUFS. Partia mieszana również zwróciła 0 i zmieniła bank. Cisza zwróciła 1 bez zmian.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tests/audio/test_gps_process_pack.py')`.
