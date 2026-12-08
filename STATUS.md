@@ -4863,3 +4863,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b752-s25 · rozpoznanie
 - ADR 0145, HANDOVER i raport rundy 173 wskazują otwarte B-752. Kod gry sprawdza sprzęg przed dodaniem kół naczepy, a skaner podaje wspólne maksimum obu wersjom pisku.
 - Następny krok — `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','tools/audio/tyre_slip_scan.py','artifacts/codex-b752-s25/csv','--out','artifacts/codex-b752-s25/przed.md')`.
+
+### codex-b752-s25 · próba bazowa
+- Sześć CSV dało kod 0. Odpięta naczepa pod obciążeniem oraz zmiana stanu w połowie okna dały po 1,00 w kolumnie squeal_v2.
+- Następny krok po wdrożeniu bramki sprzęgu — `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
