@@ -4703,3 +4703,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r167-s25 · rozpoznanie
 - Przeczytano reguły i raport rundy 166. Zindeksowano centralne WYNIKI.md do sprawdzenia powtórek.
 - Następny krok — `rg --files tools scripts tests`, potem próby offline na kopiach wejść.
+
+### codex-backlog-r167-s25 · kandydaci
+- Wczytano ADR 0355 i 0231 oraz kontekst menu z ADR 0229. Wcześniejsze zgłoszenia o cyklach i obwiedni WAV oraz katalogu nie obejmują krótkiego odczytu PCM i zdjęcia blokady startu z trasy narożnej.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r167-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts artifacts/codex-backlog-r167-s25`.
