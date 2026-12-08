@@ -4774,3 +4774,27 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b742-s25 · przekazanie
 - Bramki zielone: szyba 39, pozostałe walidatory PNG 129, GIS 77, perf 263, audio 434 z jednym ostrzeżeniem Welch. Raport i 92 pozostałe pliki dowodowe zweryfikowane SHA-256 po skopiowaniu do centralnych artefaktów.
 - Następny krok lidera po publikacji #12 — `git diff 79109c88e..codex-b742-s25`, potem kontrola DrivingLab High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+### codex-b744-s25 · rozpoznanie
+- Historia audytu, HANDOVER i raporty potwierdzają otwarte B-744. Runda 169 odtworzyła pustą maskę zaliczaną jako PASS. Przejrzano ADR 0280 i przegląd felg s23.
+- Następny krok — przygotować próbki FBX i odtworzyć wynik bazowy poleceniem `blender -b --factory-startup --python-exit-code 2 --python artifacts/codex-b744-s25/proba.py -- przed`.
+
+### codex-b744-s25 · próby przed poprawką
+- Blender 4.2.16 LTS: oryginał 22 933 / 14 490, brak kół 0 / 0, zerowy Trim 22 933 / 0. Wszystkie trzy dały kod 0. Kontrole nakładania i czerwieni dały kod 1.
+- Następny krok — dodać bramkę pokrycia i uruchomić `blender -b --factory-startup --python-exit-code 2 --python artifacts/codex-b744-s25/proba.py -- po`.
+
+### codex-b744-s25 · bramka pokrycia
+- Audyt podaje ścieżkę FBX i każdy pusty slot. Blender: brak kół i zerowy Trim kod 1, oryginał kod 0 i 22 933 / 14 490. Kontrole czerwieni i nakładania zachowały kod 1.
+- Następny krok — uruchomić `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio przez `test-audio.ps1` i perf z `tools/perf`.
+
+### codex-b744-s25 · dowody wizualne offline
+- Obejrzano maski A/B Blender i archiwum DrivingLab PC High clear/overcast. Sześć masek i pięć raportów JSON ma identyczne SHA-256 przed i po. Zmiana dotyczy werdyktu audytu.
+- Następny krok — po zakończeniu pytest uruchomić `blender -b --factory-startup --python-exit-code 2 --python tools/blender/truck/trailer/uv_wheel_audit.py -- --fbx artifacts/codex-b744-s25/dowody/naczepa-bez-kol.fbx` i sprawdzić kod procesu.
+
+### codex-b744-s25 · bramki offline
+- GIS 77, audio 437 (jedno ostrzeżenie Welch), perf 263. Wszystkie trzy polecenia zakończone kodem 0.
+- Następny krok — sprawdzić kod bezpośredniego CLI `blender -b --factory-startup --python-exit-code 2 --python tools/blender/truck/trailer/uv_wheel_audit.py -- --fbx artifacts/codex-b744-s25/dowody/naczepa-bez-kol.fbx`, potem skopiować raport i dowody.
+
+### codex-b744-s25 · przekazanie
+- Bezpośrednie CLI bez atlasu potwierdziło kod procesu 1 dla obu wadliwych FBX. WYNIKI.md i pozostałe dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 54 kopii. Kafle do odświeżenia: 0. Świeże kadry Unity: UNVERIFIED.
+- Następny krok lidera po publikacji #12 — `git diff 4000a627d..codex-b744-s25`, potem kontrola DrivingLab High clear/overcast według WYNIKI.md.
