@@ -4631,3 +4631,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 25 wywołań SBS CLI. Trzy podmiany stanu i trzy izolowane konflikty przeszły z kodu 0 do 1. Konflikt tylko w capture C nadal daje 1 i ma dokładniejszy komunikat. Wszystkie siedem ponownych prób zachowało SHA-256 sześciu plików publikacji.
 - Zgodne wejście ma 4/4 i cztery różne plansze. Archiwalne High-clear zachowuje planszę z ostrzeżeniem `UNVERIFIED`, także po uruchomieniu JS raportu. Obejrzano PNG High clear/overcast przed i po.
 - Następny krok: `Get-Content artifacts/codex-b728-s25/pytest-audio.log, artifacts/codex-b728-s25/pytest-perf.log -Tail 10`.
+
+### codex-b728-s25 · przekazanie
+- Łącznie 936 testów zaliczonych (SBS/GIS 259, audio 418, perf 259). Audio zgłosiło jedno ostrzeżenie Welch. WYNIKI.md zawiera dowody, kroki odbioru i propozycje wpisów. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `git diff f3e08e8c3..codex-b728-s25 -- tools/refs/sbs_report.py tools/refs/sbs_report_template.html tests/gis/test_sbs_report.py docs/adr/0111-sbs-evidence-confidence.md`, następnie odbiór na istniejącym imporcie C według WYNIKI.md.
