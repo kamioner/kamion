@@ -4647,3 +4647,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b731-s25 · bramki GIS
 - Audyt mapy i cztery wymagane bramki GIS dały 128 zaliczonych w 65,04 s.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, potem pytest z katalogu `tools/perf` i próba High clear oraz overcast.
+
+### codex-b731-s25 · bramki audio i perf
+- Audio 418 zaliczonych (jedno ostrzeżenie Welch w `test_voice_qa.py`). Perf z `tools/perf` 259 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b731-s25/proba.py` z katalogu worktree.
