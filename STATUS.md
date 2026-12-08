@@ -4575,3 +4575,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b723-s25 · walidacja składni CSV
 - Włączono ścisły odczyt process.csv i events.csv. Błędy składni kończą CLI kodem 2 przed tabelą, ze ścieżką i numerem linii. Testy parsera Boot: 67 zaliczonych, w tym 5 nowych przypadków.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b723-s25 · dowody przed i po
+- Oryginał i poprawnie cytowane 380 zachowują identyczny stdout. Dwa wadliwe świadectwa dają kod 2 w liniach 128 i 5. Ucięte pole kończy się kodem 2, opcjonalna cytowana kolumna kodem 0, a NaN zachowuje tabelę częściową. Obejrzano planszę i archiwum High w obu pogodach.
+- Następny krok: `Get-Content artifacts/codex-b723-s25/pytest-*.log -Tail 10`, po zakończeniu testów wpisać liczby do WYNIKI.md i skopiować artefakty do katalogu centralnego.
