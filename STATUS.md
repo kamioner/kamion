@@ -5048,3 +5048,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 183, HANDOVER i historia `clip_audit.py` potwierdzają otwartą pozycję na bazie `fdd59e91c`. Przeczytano ADR 0328, ADR 0286 i odbiór B-743. Parser nadpisuje poprzednią wartość pola.
 - Następny krok po dodaniu prób: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_clip_audit.py','-k','gps_import')`.
+
+- Krok 2. Próby bazowe na parach WAV. 46 przypadków ujawniło brak diagnostyki, dwie kontrole zakresu przeszły. Log `artifacts/codex-b777-s25/dowody/pytest-przed.log`.
+- Następny krok po wdrożeniu parsera: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_clip_audit.py')`.

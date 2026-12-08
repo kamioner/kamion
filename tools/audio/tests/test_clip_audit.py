@@ -2,6 +2,7 @@
 
 import csv
 import json
+import shutil
 import struct
 import sys
 import wave
@@ -75,6 +76,102 @@ def test_android_import_policy_csv(tmp_path, monkeypatch, bank):
         assert run(android=(0, 1, 1))["import_check"] == (
             "Android.loadType=0 (expected 1) | Android.compressionFormat=1 (expected 2) | " + message
         )
+
+
+@pytest.mark.parametrize("section", ["defaultSettings", "Android", "Standalone"])
+@pytest.mark.parametrize("field,expected,other", [
+    ("compressionFormat", "1", "2"),
+    ("loadType", "0", "1"),
+    ("sampleRateSetting", "0", "1"),
+    ("preloadAudioData", "1", "0"),
+    ("quality", "0.6", "0.4"),
+])
+@pytest.mark.parametrize("order", ["forward", "reverse", "identical"])
+def test_gps_import_duplicate_settings(tmp_path, monkeypatch, capsys, section, field, expected, other, order):
+    if section == "Standalone":
+        expected = {"compressionFormat": "0", "quality": "1"}.get(field, expected)
+    values = {"forward": (expected, other), "reverse": (other, expected), "identical": (expected, expected)}[order]
+    check_gps_import_duplicate(tmp_path, monkeypatch, capsys, section, field, values)
+
+
+@pytest.mark.parametrize("section,field,override,strict,ambiguous", [
+    ("defaultSettings", "compressionFormat", True, True, False),
+    ("Standalone", "sampleRateOverride", True, True, False),
+    ("Android", "compressionFormat", True, False, True),
+])
+def test_gps_import_duplicate_scope(tmp_path, monkeypatch, capsys, section, field, override, strict, ambiguous):
+    check_gps_import_duplicate(tmp_path, monkeypatch, capsys, section, field, ("2", "1"),
+                               override=override, strict=strict, ambiguous=ambiguous)
+
+
+def check_gps_import_duplicate(tmp_path, monkeypatch, capsys, section, field, values,
+                               *, override=False, strict=True, ambiguous=True):
+    audio = tmp_path / "Audio"
+    clip = audio / "Voice/Gps/probe.wav"
+    clip.parent.mkdir(parents=True)
+    manifest = audio / "ElevenLabs/el_manifest.json"
+    manifest.parent.mkdir()
+    manifest.write_text('{"clips": [], "sfx": []}', encoding="utf-8")
+    tone = 0.1 * np.sin(2 * np.pi * 1000 * np.arange(RATE // 2) / RATE)
+    sf.write(clip, tone, RATE, subtype="PCM_16")
+    reference = clip.with_name("reference.wav")
+    shutil.copyfile(clip, reference)
+
+    def settings(name, indent, codec, quality, duplicate):
+        fields = {"loadType": "0", "compressionFormat": codec, "quality": quality,
+                  "sampleRateSetting": "0", "preloadAudioData": "1", "sampleRateOverride": "44100"}
+        lines = []
+        for key, value in fields.items():
+            lines.extend(f"{' ' * (indent + 2)}{key}: {item}\n"
+                         for item in (values if duplicate and key == field else (value,)))
+        return f"{' ' * indent}{name}:\n" + "".join(lines)
+
+    def metadata(duplicate):
+        return (
+            "AudioImporter:\n" + settings("defaultSettings", 2, "1", "0.6",
+                                            duplicate and section == "defaultSettings")
+            + "  platformSettingOverrides:\n"
+            + settings("Standalone", 4, "0", "1", duplicate and section == "Standalone")
+            + (settings("Android", 4, "1", "0.6", duplicate and section == "Android")
+               if override or section == "Android" else "")
+            + "  forceToMono: 1\n  loadInBackground: 0\n"
+        )
+
+    meta = clip.with_suffix(".wav.meta")
+    meta.write_text(metadata(True), encoding="utf-8")
+    reference.with_suffix(".wav.meta").write_text(metadata(False), encoding="utf-8")
+    output = tmp_path / "audit.csv"
+    output.write_text("stale CSV", encoding="utf-8")
+    monkeypatch.setattr(clip_audit, "ROOT", tmp_path)
+    monkeypatch.setattr(clip_audit, "AUDIO", audio)
+    args = ["clip_audit.py", "--output", str(output)]
+    monkeypatch.setattr(sys, "argv", args + (["--strict"] if strict else []))
+    if strict and ambiguous:
+        with pytest.raises(SystemExit) as exc:
+            clip_audit.main()
+        assert exc.value.code == 1
+    else:
+        clip_audit.main()
+
+    stderr = capsys.readouterr().err
+    with output.open(encoding="utf-8-sig", newline="") as stream:
+        row, control = sorted(csv.DictReader(stream), key=lambda row: row["path"])
+    assert row["path"] == "Voice/Gps/probe.wav"
+    assert control["path"] == "Voice/Gps/reference.wav"
+    assert control["import_check"] == "ok"
+    assert row["frames"] == control["frames"] == str(RATE // 2)
+    assert row["lufs_i"] == control["lufs_i"] and row["lufs_i"]
+    assert row["sha256"] == control["sha256"] and row["sha256"]
+    if ambiguous:
+        diagnostic = f"Audio/Voice/Gps/probe.wav.meta: {section}.{field} repeated: {', '.join(values)}"
+        assert diagnostic in stderr
+        assert diagnostic in row["import_check"]
+        assert row["import_meta_error"] == diagnostic
+        assert not control["import_meta_error"]
+    else:
+        assert not stderr
+        assert row["import_check"] == "ok"
+        assert "import_meta_error" not in row
 
 
 @pytest.mark.parametrize("channels", [1, 2], ids=["mono", "stereo"])
