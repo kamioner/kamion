@@ -21,9 +21,9 @@ Frames reports sky coverage as the count of cameras with all sky metrics finite 
 With --require-sky, incomplete coverage in any directory exits with code 1 before writing the JSON.
 With --require-opaque, any transparent or translucent pixel in a frame exits with code 1
 before reporting or writing the JSON. Opacity is checked before resampling.
-With --require-distinct-frames, frames must be opaque and each camera's frames across
-directories must differ in native dimensions or decoded RGB pixels. Duplicates exit with code 1
-before reporting or writing the JSON.
+With --require-distinct-frames, each camera's frames across directories must have matching
+native dimensions, be opaque, and differ in decoded RGB pixels. A mismatch or duplicate
+exits with code 1 before reporting or writing the JSON.
 """
 import hashlib
 import json
@@ -169,6 +169,18 @@ def frame_paths(directory: Path):
     return paths
 
 
+def require_matching_dimensions(inputs):
+    references = {}
+    for _, paths in inputs:
+        for name, path in paths.items():
+            with Image.open(path) as source:
+                width, height = source.size
+            ref_path, ref_width, ref_height = references.setdefault(name, (path, width, height))
+            if (width, height) != (ref_width, ref_height):
+                raise SystemExit(f"camera {name!r}: native frame dimensions differ: "
+                                 f"{ref_path} ({ref_width}x{ref_height}) and {path} ({width}x{height})")
+
+
 def frames(dirs, out_json, require_same_cameras=False, require_sky=False, *,
            require_opaque=False, require_distinct_frames=False):
     res = []
@@ -186,6 +198,8 @@ def frames(dirs, out_json, require_same_cameras=False, require_sky=False, *,
                                   f"missing camera IDs: {missing}; extra camera IDs: {extra}")
         if mismatches:
             raise SystemExit("\n".join(mismatches))
+    if require_distinct_frames:
+        require_matching_dimensions(inputs)
     missing_sky = []
     duplicates = []
     seen = {}
@@ -194,7 +208,7 @@ def frames(dirs, out_json, require_same_cameras=False, require_sky=False, *,
         for name, path in paths.items():
             rgb = load_rgb(path, require_opaque=require_opaque or require_distinct_frames)
             if require_distinct_frames:
-                fingerprint = (name, rgb.size, hashlib.sha256(rgb.tobytes()).digest())
+                fingerprint = (name, hashlib.sha256(rgb.tobytes()).digest())
                 previous = seen.get(fingerprint)
                 if previous is None:
                     seen[fingerprint] = path
