@@ -5176,3 +5176,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77, audio 615/615 z jednym ostrzeżeniem Welch. Raport i dowody opublikowano w obu katalogach artefaktów. SHA-256 zgodny dla 61 plików. Unity i regeneracja kafli: 0.
 - Następny krok lidera po publikacji #12: `git log --oneline 125ed79cf..codex-b789-s25`, a po integracji `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b789-s25/proba.ps1 po`. Odbiór logcat i planowe ujęcia High opisano w WYNIKI.md.
+
+## codex-backlog-r191-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 190 i sprawdzono zakres HANDOVER. Zinwentaryzowano 1249 raportów, w tym 181 rund 10–190.
+- Następny krok: `git ls-files scripts tools`, potem sondy offline i deduplikacja potwierdzonych przypadków.
