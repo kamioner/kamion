@@ -5187,3 +5187,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Bramki GIS 77/77 oraz testy atrybucji i indeksu ADR 100/100. Sprawdzono 192 przypięcia w 96 kaflach D67, 0 rozbieżności. Obejrzano cztery archiwalne ujęcia B-057 z Blendera, High clear i overcast, przed i po.
 - Następny krok: `Get-Content artifacts/codex-backlog-r191-s25/dowody/pomiary.json`, następnie publikacja WYNIKI.md i porównanie kopii dowodów.
+
+- Krok 4. Opublikowano WYNIKI.md z B-793/B-794 i listą TOP-20 (2 pozycje). Sprawdzono odsyłacze oraz zgodność SHA-256 dla 43 plików. Kod produkcyjny bez zmian.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r191-s25/WYNIKI.md'`, następnie zlecić B-793 i B-794. Unity i kafle w tej rundzie: 0.
