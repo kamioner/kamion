@@ -4635,3 +4635,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b728-s25 · przekazanie
 - Łącznie 936 testów zaliczonych (SBS/GIS 259, audio 418, perf 259). Audio zgłosiło jedno ostrzeżenie Welch. WYNIKI.md zawiera dowody, kroki odbioru i propozycje wpisów. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `git diff f3e08e8c3..codex-b728-s25 -- tools/refs/sbs_report.py tools/refs/sbs_report_template.html tests/gis/test_sbs_report.py docs/adr/0111-sbs-evidence-confidence.md`, następnie odbiór na istniejącym imporcie C według WYNIKI.md.
+
+### codex-b730-s25 · rozpoznanie
+- Raport rundy 162 i HANDOVER potwierdzają otwarte B-730. Oba czytniki atrybucji używają `DictReader`, który uzupełnia krótkie rekordy i przyjmuje nadmiarowe pola.
+- Następny krok: `git diff -- tools/pcperf/pacing_attribution.py tools/pcperf/tests/test_pacing_attribution.py docs/adr/0333-pomiar-plynnosci-sonda-obciazenia-systemu.md` po dodaniu wspólnej walidacji szerokości.
