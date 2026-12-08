@@ -4749,3 +4749,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r169-s25 · reprodukcje
 - Blender 4.2.16 odtworzył dwa przypadki po sprawdzeniu 159 wcześniejszych rund. Zmiana punktu oka w kopii danych pozostawia pomiar identyczny. Eksport naczepy bez kół nadal daje PASS.
 - Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-backlog-r169-s25 · przekazanie
+- B-744 i B-745 na dwóch plikach. Obejrzano PNG dowodowe i archiwalne DrivingLab High clear/overcast. Cztery bramki GIS przeszły, 77 zaliczonych. Unity i player #12: UNVERIFIED. Kafle: 0.
+- WYNIKI.md, reprodukcje i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256.
+- Następny krok lidera po publikacji #12 — `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r169-s25/WYNIKI.md'`, następnie zlecić oba ID osobno.
