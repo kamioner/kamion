@@ -336,6 +336,135 @@ def test_commons_category_missing_reports_not_exists(tmp_path):
     assert ok is False and c == []
 
 
+class CommonsCategories:
+    titles = {101: "File:Park Ł detal.jpg", 102: "File:Park Ś detal.jpg"}
+    images = {101: jpg_bytes((41, 111, 150)), 102: jpg_bytes((182, 132, 57))}
+
+    def __init__(self, categories, geosearch=(), missing_ids=False, license_102="CC BY 4.0"):
+        self.categories = categories
+        self.geosearch = geosearch
+        self.missing_ids = missing_ids
+        self.license_102 = license_102
+        self.downloads = []
+        self.requests_made = 0
+
+    def get_json(self, url, params):
+        assert url == osrc.CM_API
+        self.requests_made += 1
+        if params.get("prop") == "imageinfo":
+            pages = {
+                pid: {"title": title, "imageinfo": [{
+                    "mime": "image/jpeg",
+                    "url": f"https://upload.test/{pid}.jpg",
+                    "descriptionurl": f"https://commons.test/wiki/{pid}",
+                    "extmetadata": {
+                        "LicenseShortName": {"value": self.license_102 if pid == 102 else "CC BY 4.0"},
+                        "Artist": {"value": f"Autor {pid}"},
+                    },
+                }]}
+                for pid, title in self.titles.items() if title in params["titles"].split("|")
+            }
+            return {"query": {"pages": pages}}
+        search = params["list"]
+        ids = self.geosearch if search == "geosearch" else self.categories[params["cmtitle"]]
+        hits = [{"title": self.titles[pid]} | ({} if self.missing_ids else {"pageid": pid}) for pid in ids]
+        return {"query": {search: hits}}
+
+    def download(self, url, dest):
+        self.downloads.append(url)
+        image = self.images[int(Path(url).stem)]
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(image)
+        return hashlib.sha256(image).hexdigest(), len(image)
+
+    def run(self, path, points=(), *options):
+        args = osrc.build_parser().parse_args([
+            "--source", "commons", "--categories", "--category",
+            *(category.removeprefix("Category:") for category in self.categories),
+            "--out", str(path / "raw"), "--art", str(path / "art"), *options,
+        ])
+        entries = osrc.run(args, http=self, points=points)
+        assert entries == rc.load_manifest(path / "raw/manifest.jsonl")
+        return entries
+
+
+@pytest.mark.parametrize("ids", [(101, 102), (102, 101)])
+def test_commons_category_collision_keeps_both_files_and_metadata(tmp_path, ids):
+    http = CommonsCategories({"Category:Park": ids})
+    entries = http.run(tmp_path)
+    assert set(entries) == {"cm101", "cm102"}
+    for pid in ids:
+        entry = entries[f"cm{pid}"]
+        assert entry["author"] == f"Autor {pid}"
+        assert entry["page_url"] == f"https://commons.test/wiki/{pid}"
+        assert entry["file_url"] == f"https://upload.test/{pid}.jpg"
+        assert entry["sha256"] == hashlib.sha256(http.images[pid]).hexdigest()
+        assert (tmp_path / "raw" / entry["file"]).read_bytes() == http.images[pid]
+    assert len({entry["sha256"] for entry in entries.values()}) == 2
+    assert http.downloads == [f"https://upload.test/{pid}.jpg" for pid in ids]
+
+
+@pytest.mark.parametrize("from_geosearch", [False, True])
+def test_commons_combines_shots_across_categories_and_geosearch_on_rerun(tmp_path, from_geosearch):
+    geosearch = (101,) if from_geosearch else ()
+    points = [POINT] if from_geosearch else []
+    categories = {"Category:Park": (101, 101, 102), "Category:Ulica": (101,)}
+    http = CommonsCategories(categories, geosearch, license_102="CC BY pending review")
+    entries = http.run(tmp_path, points, "--max", "1")
+    assert set(entries) == {"cm101"}
+    assert entries["cm101"]["shots"] == ([7, 100, 101] if from_geosearch else [100, 101])
+    assert len(list((tmp_path / "raw").glob("*.jpg"))) == 1
+    assert http.downloads == ["https://upload.test/101.jpg"]
+
+    retry = CommonsCategories(categories, geosearch, license_102="CC BY pending review")
+    assert retry.run(tmp_path, points, "--max", "1") == entries
+    assert retry.downloads == []
+
+
+def test_commons_upgrades_legacy_key_without_using_it_for_the_colliding_title(tmp_path):
+    http = CommonsCategories({"Category:Park": (102, 101)})
+    _, imageinfos = osrc.commons_category_candidates(http, "Park")
+    original = next(c for c in imageinfos if c["id"] == "cm101")
+    legacy_id = "cm" + rc.safe_name(original["title"])
+    original.update(id=legacy_id, file=legacy_id + ".jpg")
+    raw = tmp_path / "raw"
+    sha, size = http.download(original["file_url"], raw / original["file"])
+    old_entry = rc.make_entry("commons", original, "by", sha, size, {105})
+    rc.write_manifest(raw / "manifest.jsonl", {legacy_id: old_entry})
+    http.downloads.clear()
+
+    entries = http.run(tmp_path)
+    assert http.downloads == ["https://upload.test/102.jpg"]
+    assert set(entries) == {"cm101", "cm102"}
+    assert entries["cm101"] == dict(old_entry, id="cm101", shots=[100, 105])
+    assert entries["cm102"]["author"] == "Autor 102"
+    assert (raw / entries["cm101"]["file"]).read_bytes() == http.images[101]
+    assert len(list(raw.glob("*.jpg"))) == 2
+    http.downloads.clear()
+    assert http.run(tmp_path) == entries
+    assert http.downloads == []
+
+
+def test_commons_missing_pageids_uses_full_titles_and_reuses_files_when_ids_appear(tmp_path):
+    categories = {"Category:Park": (101, 102), "Category:Ulica": (102,)}
+    missing = CommonsCategories(categories, missing_ids=True)
+    entries = missing.run(tmp_path)
+    assert len(entries) == 2 and all(cid.startswith("cm-title-") for cid in entries)
+    files = {entry["file"] for entry in entries.values()}
+    assert len(files) == len(missing.downloads) == 2
+
+    known = CommonsCategories(categories, geosearch=(102,))
+    upgraded = known.run(tmp_path, [POINT])
+    assert set(upgraded) == {"cm101", "cm102"}
+    assert upgraded["cm102"]["shots"] == [7, 100, 101]
+    assert {entry["file"] for entry in upgraded.values()} == files
+    assert known.downloads == []
+    missing.downloads.clear()
+    assert missing.run(tmp_path) == upgraded
+    assert missing.downloads == []
+    assert len(list((tmp_path / "raw").glob("*.jpg"))) == 2
+
+
 # ---------------------------------------------------------------- Openverse
 
 def test_openverse_rejects_nc_nd_even_if_server_returns_them(tmp_path, capsys):

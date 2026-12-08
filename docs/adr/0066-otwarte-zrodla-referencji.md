@@ -65,6 +65,9 @@ Dodane po przyjęciu:
 - `object_refs.py` + `curation/<obiekt>.json`: referencje per obiekt z jawną listą odrzuceń po przeglądzie. Kwadrat Park: 11 zdjęć Commons + 3 kadry ortofoto + plan budynków; straż pożarna (JRG nr 2, OSM way/211035271): 17 zdjęć + 2 ortofoto + plan.
 - `summarize.py`: zbiorcze pokrycie ze wszystkich manifestów.
 - Manifest przyrostowy (zapis co 3 pobrania) i adopcja plików już pobranych: przerwany przebieg wznawia się bez duplikatów.
+- B-804: geosearch i kategorie Commons w głównym CLI używają klucza `cm<pageid>`. Przy braku `pageid` klucz zawiera
+  SHA-256 pełnego tytułu. Starszy wpis można przepiąć na wspólny klucz przy zgodnym tytule, URL strony i URL obrazu.
+  Manifest zachowuje używany plik i sumę numerów ujęć. Operacja jest przyrostowa, podczas ponownego zebrania danej strony.
 - Klient HTTP: błędy sieci (reset, timeout) ponawiane jak 5xx, 2 ponowienia, `Retry-After` ograniczony do 120 s (Commons potrafił zatrzymać przebieg na długo); błędy programu nie są połykane (testy).
 
 Otwarte:
