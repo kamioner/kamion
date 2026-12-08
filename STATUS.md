@@ -4550,3 +4550,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b718-s25 · przekazanie
 - 155 testów metryk i GIS, 400 audio (1 ostrzeżenie Welch), 259 perf. WYNIKI.md, PNG i dowody są w artefaktach worktree oraz katalogu centralnym. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git diff 4d1265202..codex-b718-s25`, następnie Visual QA High clear/overcast na istniejącym imporcie C i próba kopii z alfą według WYNIKI.md.
+
+### codex-b720-s25 · rozpoznanie
+- B-720 otwarty w bazie 08371b2ca. Kod porównuje pary RGB w ramach jednego ID. HANDOVER i raporty potwierdzają zgłoszenie w rundzie 157 bez wdrożenia. Przeczytano ADR 0049.
+- Następny krok: wdrożyć sprawdzanie par między wymaganymi ID i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`.
+
+### codex-b720-s25 · walidacja par
+- Dodano grupowanie po sygnaturze zdekodowanego RGB kadru i maski w obrębie katalogu. Zduplikowane wymagane ID wypadają z raportu. Dodano regresje kopii RGB/RGBA, niezależnej kamery i zakresu trybu odbioru oraz aneks ADR 0049.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b720-s25 · testy offline
+- Przeszło 139 testów kontrastu i GIS, 410 audio (1 ostrzeżenie Welch) oraz 259 perf. Procesy testowe zakończyły się kodem 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b720-s25/proba.py` i obejrzeć plansze dowodowe.
+
+### codex-b720-s25 · przekazanie
+- Obejrzano PNG przed/po dla syntetycznych par clear i overcast oraz archiwalne kadry High. Kontrola zachowuje 2/2 i mediany 2,50 / 1,75. Kopie zmieniają kod 0 na 1 i odpadają z raportu, a trzecia kamera zachowuje 2,50.
+- Raport WYNIKI.md, logi i PNG są w artifacts/codex-b720-s25 w worktree oraz katalogu centralnym. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 08371b2ca..codex-b720-s25`, następnie odbiór High clear / overcast na istniejącym imporcie C według WYNIKI.md.

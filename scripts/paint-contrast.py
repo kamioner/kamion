@@ -14,7 +14,8 @@ Add --require-ratios to require both contrast ratios for each expected camera.
 In this mode, masks with any transparent pixels are rejected before RGB conversion and cause exit code 1.
 In this mode, an expected camera's measured alias with both ratios takes precedence over one without them.
 If multiple aliases have both ratios, their decoded RGB frames and masks must match pixel for pixel.
-Conflicting pairs are reported and that camera is excluded from all summary statistics.
+Conflicting aliases are reported and that camera is excluded from all summary statistics.
+Within each directory, a decoded RGB pair shared by multiple required cameras excludes all those cameras.
 Incomplete sets still produce available measurements and return exit code 1 with diagnostics on stderr.
 Unreadable images also cause exit code 1, even without --expect-cameras or when an alias supplies a measurement.
 """
@@ -116,7 +117,7 @@ def main():
     )
     parser.add_argument(
         "--require-ratios", action="store_true",
-        help="require opaque masks and both contrast ratios for every ID listed in --expect-cameras",
+        help="require distinct frame-mask pairs, opaque masks and both ratios for IDs in --expect-cameras",
     )
     args = parser.parse_intermixed_args()
     expected = set()
@@ -134,7 +135,8 @@ def main():
         seen = set()
         rejected = set()
         ratio_pairs = {}
-        conflicting = set()
+        cameras_by_pair = {}
+        excluded = set()
         problems = {key: [] for key in expected}
         for m in sorted(d.glob("*_mask.png")):
             img = m.with_name(m.name.removesuffix("_mask.png") + ".png")
@@ -163,10 +165,11 @@ def main():
                     if key in required_ratios:
                         signature = (pixel_signature(frame), pixel_signature(mask))
                         pair = f"{img.name} + {m.name}"
+                        cameras_by_pair.setdefault(signature, {}).setdefault(key, pair)
                         first_signature, first_pair = ratio_pairs.setdefault(key, (signature, pair))
                         if signature != first_signature:
                             incomplete = True
-                            conflicting.add(key)
+                            excluded.add(key)
                             print(f"{d}: camera {key}: conflicting alias pairs: {first_pair} vs {pair}",
                                   file=sys.stderr)
                         if key in seen:
@@ -175,6 +178,12 @@ def main():
                     seen.add(key)
             if problem is not None and key in problems:
                 problems[key].append(f"{img.name} + {m.name}: {problem}")
+        for cameras in cameras_by_pair.values():
+            if len(cameras) > 1:
+                incomplete = True
+                excluded.update(cameras)
+                pairs = "; ".join(f"{key}: {pair}" for key, pair in sorted(cameras.items()))
+                print(f"{d}: duplicate frame-mask pair across required cameras: {pairs}", file=sys.stderr)
         missing = expected - seen
         if missing:
             incomplete = True
@@ -191,7 +200,7 @@ def main():
                     details = [f"missing frame {key}.png and mask {key}_mask.png"]
                 for detail in details:
                     print(f"{d}: camera {key}: {detail}", file=sys.stderr)
-        per = dict(value for key, value in measurements.items() if key not in conflicting)
+        per = dict(value for key, value in measurements.items() if key not in excluded)
         if per:
             frames = per.values()
             ratios = [v["ratio_display"] for v in frames if v["ratio_display"] is not None]

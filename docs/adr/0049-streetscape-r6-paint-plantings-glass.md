@@ -159,6 +159,9 @@ An opaque alias can still supply the camera's measurement. The rejected input st
 When aliases of a required camera each yield both ratios, the decoded RGB pixels of their frames and masks must match.
 Matching pairs count once. Conflicting pairs are named in the diagnostic, exclude that camera from the weather
 summary and cause exit code 1 (B-665).
+Within each weather directory, a decoded RGB frame-mask pair shared by different required camera IDs
+causes exit code 1. The diagnostic names the directory, IDs and filenames, and all IDs sharing that
+pair are excluded from the JSON report and the summary. Independent pairs remain available (B-720).
 
 | tier / light | ratio before | ratio after | paint median before -> after | paint p99 max ch. before -> after | asphalt before -> after |
 |---|---|---|---|---|---|
