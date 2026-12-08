@@ -4798,3 +4798,24 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b744-s25 · przekazanie
 - Bezpośrednie CLI bez atlasu potwierdziło kod procesu 1 dla obu wadliwych FBX. WYNIKI.md i pozostałe dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 54 kopii. Kafle do odświeżenia: 0. Świeże kadry Unity: UNVERIFIED.
 - Następny krok lidera po publikacji #12 — `git diff 4000a627d..codex-b744-s25`, potem kontrola DrivingLab High clear/overcast według WYNIKI.md.
+
+### codex-b746-s25 · rozpoznanie
+- Runda 170, HANDOVER i historia front_leak.py potwierdzają otwarte B-746. ADR 0047 i 0061 opisują domyślną siatkę i zakres audytu.
+- Następny krok — uruchomić macierz bazową: `pwsh -NoProfile -File artifacts/codex-b746-s25/proba.ps1 -Etap przed`.
+
+### codex-b746-s25 · próby przed poprawką
+- Blender odtworzył cztery fałszywe PASS. Raport odwróconych obu osi wpisał 72 357 zamiast 0 wykonanych promieni na oko. Poprawne wejścia dały po 73 437 i 1 promieniu na każde z sześciu oczu.
+- Następny krok — dodać walidację, potem uruchomić `pwsh -NoProfile -File artifacts/codex-b746-s25/proba.ps1 -Etap po`.
+
+### codex-b746-s25 · walidacja przed importem
+- 11 niepoprawnych wejść zwraca kod 1 z diagnozą i bez importu ani raportu. Domyślna strefa i pojedynczy punkt mają identyczne JSON-y przed i po.
+- Następny krok — `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem test-audio.ps1 i pytest z tools/perf.
+
+### codex-b746-s25 · bramki offline
+- GIS 77, audio 437 (jedno ostrzeżenie Welch), perf 263. Wszystkie trzy zestawy zakończyły się kodem 0.
+- Następny krok — zapisać obrazy siatki promieni i obejrzeć archiwalne kadry truck-34 High clear i overcast.
+
+### codex-b746-s25 · przekazanie
+- Obejrzano mapy trafień przed/po i archiwum DrivingLab High clear/overcast. Mapa porównawcza identyczna bajt w bajt. Licznik potwierdził 440 622 promienie domyślnie i 0 dla odwróconych obu osi, teraz z kodem 1.
+- Raport i dowody skopiowane do centralnych artefaktów. SHA-256 zgodny dla 52 kopii. Świeże kadry Unity UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 — `git show 34b3ce428 -- tools/blender/truck/front_leak.py`, potem odbiór truck-34 High clear i overcast według WYNIKI.md.
