@@ -5117,3 +5117,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77, perf 285/285, audio 615/615 (jedno ostrzeżenie testu Welch), atrybucja 240/240 w ponownej próbie. Obejrzano PNG przed/po z archiwalnym High clear i overcast. Raport i dowody skopiowano do centralnego katalogu zadania, SHA-256 zgodny dla 44 plików oraz manifestu.
 - Następny krok lidera po publikacji #12: git log --oneline 89454b458..codex-b783-s25 i odbiór zapisanego przejazdu oraz czterech PNG według WYNIKI.md. Kafle 0.
+
+## codex-b786-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty i historię Gate 3. B-786 jest otwarty. W 18 próbach CLI wymiar zerowy, ujemny, ułamkowy, zapisany jako float lub logiczny dawał PASS/0 dla obu pól. Brak lub tekst kończył się kodem 1 bez raportu.
+- Następny krok: `rg -n 'eff_w|eff_h|texture_byte_errors' scripts/gate3_evidence.py` i walidacja przed sprawdzeniem progów.
