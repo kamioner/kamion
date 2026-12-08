@@ -115,3 +115,11 @@ W opcjonalnym `--chars-json` nazwy klipów muszą być unikalne po zdekodowaniu 
 znaków muszą być dodatnimi liczbami całkowitymi (B-674). Powtórzenie nazwy zwraca kod 1
 i wskazuje plik metadanych oraz klip na stderr. Audyt zachowuje pozostałe metryki i opcjonalny
 spektrogram klipu, pomija jego `chars_per_s` i mierzy tempo klipów z poprawnymi wpisami.
+
+## Ucięte dane WAV w audycie głosu (B-758)
+
+`voice_qa.py` sprawdza długość zadeklarowanego bloku `data` w WAV RIFF/RIFX względem
+fizycznego końca pliku. Kontrola wykrywa również ucięcie po pełnym pakiecie dekodera.
+FFmpeg przerywa dekodowanie WAV po błędzie wejścia. Obie kontrole dotyczą miksu mono,
+kanałów źródłowych i spektrogramu. Audyt zgłasza nazwę wadliwego pliku i przyczynę na
+stderr, zwraca kod 1 i zapisuje rekordy oraz spektrogramy pozostałych klipów.
