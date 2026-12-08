@@ -556,15 +556,65 @@ def test_sweep_cli_machine_identity(tmp_path, machines, delay, status, csv_machi
     )
 
 
-def test_sweep_machine_conflict_covers_capped_runs(tmp_path, capsys):
+@pytest.mark.parametrize("machine_fields", [
+    '"machine": "host-b", "machine": "host-a"',
+    '"machine": "host-a", "machine": "host-b"',
+    '"machine": "host-a", "machine": "host-a"',
+    r'"mach\u0069ne": "host-b", "machine": "host-a"',
+])
+def test_sweep_cli_rejects_repeated_machine(tmp_path, machine_fields):
+    identity_series(tmp_path, {}, last_delay=12, machines=dict.fromkeys("abcd", "host-a"))
+    meta = tmp_path / "runs" / "d__unc-High" / "pc-metrics-meta.json"
+    original = meta.read_text(encoding="utf-8")
+    meta.write_text(original.replace('"machine": "host-a"', machine_fields), encoding="utf-8-sig")
+    for path in meta.parent.glob("pc-report*.json"):
+        report = json.loads(path.read_bytes())
+        report["inputs_sha256"] = report_input_hashes(meta.parent)
+        path.write_text(json.dumps(report), encoding="utf-8")
+    (tmp_path / "contention.json").write_text('{"windows": []}', encoding="utf-8")
+    analyzer = Path(__file__).resolve().parents[1] / "sweep" / "analyze.py"
+    result = subprocess.run([sys.executable, "-X", "utf8", "-B", str(analyzer), str(tmp_path)],
+                            capture_output=True, encoding="utf-8", check=False)
+
+    assert result.returncode == 2, result.stdout
+    assert str(meta) in result.stderr
+    assert "duplicate field 'machine'" in result.stderr
+    with (tmp_path / "summary.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert [row["point"] for row in rows] == list("abcd")
+    assert rows[-1]["machine"] == "UNVERIFIED"
+    assert rows[-1]["fit_exclusion"] == "ambiguous_machine_identity"
+    assert float(rows[-1]["frame_p50"]) == 31
+
+    high = read_fit(tmp_path)["High"]
+    for model in (high, high["without_contention_filter"]):
+        assert model["machine_status"] == "INVALID"
+        assert model["status"] == "not_fitted"
+        assert model["reason"] == "ambiguous_machine_identity"
+        assert (model["candidates"], model["n"], model["rank"]) == (4, 0, 0)
+        assert model["excluded_by_reason"] == {"ambiguous_machine_identity": 4}
+        assert all(model[key] is None for key in ("frame_ms", "frame_vs_tris_only", "frame_vs_draws_only"))
+    assert high["coefficient_delta"] is None
+
+
+@pytest.mark.parametrize(("machine_fields", "reason"), [
+    ('"machine": "host-b"', "mixed_machine_identity"),
+    ('"machine": "host-a", "machine": "host-a"', "ambiguous_machine_identity"),
+])
+def test_sweep_machine_conflict_covers_capped_runs(tmp_path, capsys, machine_fields, reason):
     identity_series(tmp_path, {}, machines=dict.fromkeys("abcd", "host-a"))
     make_report(tmp_path, "e", cfg="cap-High", fps=60)
     path = tmp_path / "runs" / "e__cap-High" / "pc-metrics-meta.json"
-    path.write_text(json.dumps(dict(timestamp="20261117-062000", machine="host-b", **IDENTITY_A)), encoding="utf-8")
+    meta = json.dumps(dict(timestamp="20261117-062000", **IDENTITY_A))
+    path.write_text(meta[:-1] + ", " + machine_fields + "}", encoding="utf-8")
 
     assert main(tmp_path) == 2
-    assert "Machine group (host-b): e__cap-High" in capsys.readouterr().out
-    assert read_fit(tmp_path)["High"]["reason"] == "mixed_machine_identity"
+    output = capsys.readouterr()
+    if reason == "mixed_machine_identity":
+        assert "Machine group (host-b): e__cap-High" in output.out
+    else:
+        assert "e__cap-High" in output.err
+    assert read_fit(tmp_path)["High"]["reason"] == reason
 
 
 @pytest.mark.parametrize("scenario", [

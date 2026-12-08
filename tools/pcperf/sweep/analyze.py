@@ -6,6 +6,7 @@ writes <dir>/summary.csv and <dir>/fit.json; prints a markdown table.
 Run directories with reports must be named <point>__<cfg>. Skipping a directory
 with a malformed name yields partial outputs and exit code 2.
 Conflicting player identities or machine names suppress all fits and yield exit code 2.
+Repeated machine fields preserve the run in the CSV, suppress all fits and yield exit code 2.
 Confirmed duplicate measurements remain in the CSV and yield exit code 2.
 Uncapped runs with a resolution mismatch remain in the CSV, are excluded from
 both fits and yield exit code 2. Missing dimensions allow a descriptive fit.
@@ -29,7 +30,7 @@ if not __package__:
 from pc_metrics import file_sha256, report_input_hashes
 
 
-class ContentionObject(dict):
+class JsonObject(dict):
     """Keep repeated decoded names at each object level for schema validation."""
 
     def __init__(self, pairs):
@@ -38,8 +39,8 @@ class ContentionObject(dict):
 
 
 def load_contention_windows(path):
-    data = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=ContentionObject)
-    if not isinstance(data, ContentionObject):
+    data = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=JsonObject)
+    if not isinstance(data, JsonObject):
         raise ValueError("expected an object with a windows list")
     if "windows" in data.duplicate_names:
         raise ValueError("duplicate field 'windows'")
@@ -48,7 +49,7 @@ def load_contention_windows(path):
 
     windows = []
     for index, window in enumerate(data["windows"], start=1):
-        if not isinstance(window, ContentionObject):
+        if not isinstance(window, JsonObject):
             raise ValueError(f"window {index}: expected start, end and source")
         duplicates = window.duplicate_names.intersection(("start", "end", "source"))
         if duplicates:
@@ -79,6 +80,7 @@ IDENTITY_PATTERNS = {
     "buildGitSha": re.compile(r"[0-9a-f]{7,40}(?:-dirty)?", re.IGNORECASE | re.ASCII),
 }
 UNVERIFIED = "UNVERIFIED"
+AMBIGUOUS_MACHINE = "ambiguous_machine_identity"
 CONTENTION_EXCLUSIONS = ("contended", "unknown_contention")
 SUMMARY_FIELDS = (
     "point", "cfg", "tier", "start", "contended", "contention_sources", "contention_basis", "frame_p50", "frame_p95", "frame_p99",
@@ -146,7 +148,9 @@ def report_machines(rows):
         else:
             groups.setdefault(row["machine"].casefold(), []).append(run)
 
-    if len(groups) > 1:
+    if any(row["fit_exclusion"] == AMBIGUOUS_MACHINE for row in rows):
+        status = "INVALID"
+    elif len(groups) > 1:
         status = "MIXED"
     elif unknown or not rows:
         status = UNVERIFIED
@@ -360,18 +364,24 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
         point, cfg = parts
         meta_file = folder / "pc-metrics-meta.json"
         machine = UNVERIFIED
+        machine_exclusion = None
         try:
-            meta = json.loads(meta_file.read_text(encoding="utf-8-sig"))
-            if not isinstance(meta, dict):
+            meta = json.loads(meta_file.read_text(encoding="utf-8-sig"), object_pairs_hook=JsonObject)
+            if not isinstance(meta, JsonObject):
                 raise ValueError("expected a JSON object")
-            machine = machine_name(meta.get("machine"))
+            if "machine" in meta.duplicate_names:
+                machine_exclusion = AMBIGUOUS_MACHINE
+                print(f"Excluded run: {meta_file}: duplicate field 'machine'", file=sys.stderr)
+            else:
+                machine = machine_name(meta.get("machine"))
             timestamp = meta.get("timestamp")
             if not isinstance(timestamp, str):
                 raise ValueError("expected a timestamp string (YYYYMMDD-HHMMSS)")
             ts = datetime.strptime(timestamp, "%Y%m%d-%H%M%S")
         except (OSError, ValueError) as error:
             print(f"Excluded run: {meta_file}: {type(error).__name__}: {error}", file=sys.stderr)
-            rows.append(dict(point=point, cfg=cfg, machine=machine, fit_exclusion="invalid_metadata",
+            rows.append(dict(point=point, cfg=cfg, machine=machine,
+                             fit_exclusion=machine_exclusion or "invalid_metadata",
                              **player_identity({})))
             continue
 
@@ -381,7 +391,7 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
         except (OSError, ValueError, RecursionError) as error:
             print(f"Excluded run: {original}: {type(error).__name__}: {error}", file=sys.stderr)
             rows.append(dict(point=point, cfg=cfg, start=ts.isoformat(sep=" "),
-                             machine=machine, fit_exclusion="invalid_report", **identity))
+                             machine=machine, fit_exclusion=machine_exclusion or "invalid_report", **identity))
             continue
         run, recording = read_run_metadata(folder)
         contended, sources, basis = classify_contention(run, recording, meta, metrics, ts, contention_windows)
@@ -406,10 +416,12 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
             width=width, height=height, resolution_status=resolution_status(point, cfg, width, height),
             **identity,
         )
-        row["fit_exclusion"] = fit_exclusion(row, report.get("invalid_reasons"))
+        row["fit_exclusion"] = machine_exclusion or fit_exclusion(row, report.get("invalid_reasons"))
         if contention_windows is not None and row["fit_exclusion"] is None:
             row["fit_exclusion"] = {1: "contended", 0: None, None: "unknown_contention"}[contended]
         rows.append(row)
+        if machine_exclusion:
+            continue
         measurement = measurement_identity(folder, frames_hash, meta, recording)
         if measurement is not None:
             measurement_groups.setdefault(measurement, []).append(row)
@@ -421,12 +433,14 @@ def fit_tier(candidates, rng, identity_status, machine_status):
     excluded = Counter(row["fit_exclusion"] for row in candidates if row["fit_exclusion"])
     sample = [row for row in candidates if row["fit_exclusion"] is None]
     blocked_reason = None
-    if machine_status == "MIXED":
+    if machine_status == "INVALID":
+        blocked_reason = AMBIGUOUS_MACHINE
+    elif machine_status == "MIXED":
         blocked_reason = "mixed_machine_identity"
     elif identity_status == "MIXED":
         blocked_reason = "mixed_player_identity"
     if blocked_reason and sample:
-        excluded[blocked_reason] = len(sample)
+        excluded[blocked_reason] += len(sample)
         sample = []
     n, k = len(sample), len(COEFFICIENTS)
     result = dict(
@@ -543,7 +557,8 @@ def main(root, contention_windows=None):
     print(fit_json)
     duplicates = any(row.get("duplicate_of") for row in rows)
     resolution_mismatch = any(row.get("resolution_status") == "MISMATCH" for row in rows)
-    return 2 if skipped_names or duplicates or resolution_mismatch or "MIXED" in (identity_status, machine_status) else 0
+    invalid_identity = identity_status == "MIXED" or machine_status in ("MIXED", "INVALID")
+    return 2 if skipped_names or duplicates or resolution_mismatch or invalid_identity else 0
 
 
 if __name__ == "__main__":
