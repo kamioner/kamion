@@ -4940,3 +4940,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Po korekcie próbki testowej voice_qa 48/48. Obejrzano planszę spektrogramów i archiwalne kadry High clear oraz overcast. Skopiowano WYNIKI.md i dowody do centralnych artefaktów i sprawdzono SHA-256. Unity/Win64 i świeże kadry #12 pozostają UNVERIFIED. Kafle 0.
 - Następny krok lidera po publikacji #12: `git log --oneline 059e3b90e..codex-b758-s25`, następnie integracja i odsłuch Win64 według WYNIKI.md.
+
+## codex-backlog-r178-s25
+
+- Krok 1. Na bazie be2c3c44a zinwentaryzowano 1205 raportów i komplet 168 rund 10–177. Wytypowano dwa osobne audyty offline, sprawdzono ich historię oraz ADR 0195 i 0286.
+- Następny krok po zapisaniu sondy: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r178-s25/proba.py`.
