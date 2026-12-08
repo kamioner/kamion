@@ -4659,3 +4659,25 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b732-s25/porownaj.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r163-s25/dowody'`
 - Krok 4. Powtórzono 6 prób z rundy 163. Kopie dają 2/3 albo 1/3 i INCOMPLETE. Wszystkie uruchomienia zwróciły 0. Obejrzano planszę przed/po i archiwalne High clear/overcast. Raport i dowody skopiowano do centralnego katalogu artefaktów.
 - Następny krok dla lidera po publikacji #12: `git show 5013de698 -- scripts/gate12_telemetry.py`, następnie odbiór z trzema przejazdami DrivingLab według WYNIKI.md. Kafle do odświeżenia: 0.
+
+### codex-b734-s25 · rozpoznanie
+- Runda 164 zawiera reprodukcję B-734. HANDOVER, historia analizatora i raporty artefaktów nie wskazują wdrożonej poprawki. Runner D83 deklaruje 1920 × 1080, a agregator czyta tier, FPS i VSync, pomijając wymiary wybranego raportu.
+- Następny krok — `git diff -- tools/pcperf/sweep/analyze.py tools/pcperf/tests/test_sweep_analyze.py docs/adr/0266-bramki-budzety-pc.md` po dodaniu walidacji i regresji.
+
+### codex-b734-s25 · walidacja w agregatorze
+- D83 sprawdza wymiary wybranego raportu, zapisuje je w CSV i wyklucza konflikt z obu dopasowań. ADR 0266 opisuje kod 2 oraz ścieżkę `UNVERIFIED` dla archiwów.
+- Dodano osiem przypadków CLI, w tym oba warianty 720p, konflikty pojedynczych osi i braki deklaracji.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b734-s25 · bramki offline
+- PCPerf i cztery bramki budżetowe GIS: 650 zaliczonych w 122,08 s. Do wyniku wchodzi osiem nowych przypadków regresji.
+- Następny krok — `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie `wgpy.cmd -X utf8 -B -m pytest -q` z `tools/perf` z `PYTHONPATH` ustawionym na `tools/perf/src`.
+
+### codex-b734-s25 · testy audio i perf
+- Audio: 418 zaliczonych, jedno ostrzeżenie Welch dla krótkiej próbki. `tools/perf`: 259 zaliczonych. Obie komendy zakończyły się kodem 0.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b734-s25/proba.py`.
+
+### codex-b734-s25 · odbiór i przekazanie
+- Siedem przypadków przed i po. Obie próby 720p oraz konflikty pojedynczych osi zachowują 4 wiersze CSV, dają 3/4, rangę 3, współczynniki (2, 3, 4) i kod 2 w agregacji. Archiwum pozostaje opisowe (`UNVERIFIED`), 4/4 i kod 0.
+- Obejrzano PNG przed/po i archiwalne High clear/overcast. Raport i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: brak. Unity, player i generatory świata: 0 uruchomień.
+- Następny krok lidera po publikacji #12 — `git show b196b2a7a`, następnie porównanie kopii serii playera #12 według `artifacts/codex-b734-s25/WYNIKI.md`.

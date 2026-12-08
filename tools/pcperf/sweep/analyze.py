@@ -7,6 +7,8 @@ Run directories with reports must be named <point>__<cfg>. Skipping a directory
 with a malformed name yields partial outputs and exit code 2.
 Conflicting player identities or machine names suppress all fits and yield exit code 2.
 Confirmed duplicate measurements remain in the CSV and yield exit code 2.
+Uncapped runs with a resolution mismatch remain in the CSV, are excluded from
+both fits and yield exit code 2. Missing dimensions allow a descriptive fit.
 Runs with unreadable or invalid metadata or reports are excluded from fits
 as invalid_metadata or invalid_report, respectively.
 """
@@ -49,6 +51,8 @@ def load_contention_windows(path):
 
 TIERS = ("Low", "Medium", "High", "Ultra")
 UNCAPPED_CONFIGS = {f"unc-{tier}" for tier in TIERS}
+# All configurations in sweep/run.ps1 request this display resolution.
+SWEEP_RESOLUTION = (1920, 1080)
 COEFFICIENTS = ("a", "b", "c")
 BOOTSTRAP_DRAWS = 2000
 IDENTITY_PATTERNS = {
@@ -62,7 +66,7 @@ SUMMARY_FIELDS = (
     "point", "cfg", "tier", "start", "contended", "contention_sources", "contention_basis", "frame_p50", "frame_p95", "frame_p99",
     "cpu_p50", "gpu_p50", "gpu_samples", "frames", "draws_p50", "draws_p95", "setpass_p50",
     "tris_p50", "tris_p95", "vram_peak", "verdict", "target_fps", "vsync", "fit_exclusion",
-    *IDENTITY_PATTERNS, "duplicate_of", "machine",
+    *IDENTITY_PATTERNS, "duplicate_of", "machine", "width", "height", "resolution_status",
 )
 
 
@@ -232,9 +236,28 @@ def classify_contention(run, recording, meta, metrics, ts, windows):
     return (1 if sources else None), sources, "legacy_timestamp"
 
 
+def resolution_status(point, cfg, width, height):
+    if cfg not in UNCAPPED_CONFIGS:
+        return None
+    dimensions = (width, height)
+    mismatch = any(actual is not None and (type(actual) is not int or actual != expected)
+                   for actual, expected in zip(dimensions, SWEEP_RESOLUTION))
+    if mismatch or None in dimensions:
+        details = (f"{point}__{cfg}: observed width={width!r}, height={height!r}; "
+                   f"expected width={SWEEP_RESOLUTION[0]}, height={SWEEP_RESOLUTION[1]}")
+        if mismatch:
+            print(f"Excluded run: {details}; resolution_mismatch", file=sys.stderr)
+            return "MISMATCH"
+        print(f"Resolution {UNVERIFIED}: {details}; missing display dimensions, descriptive analysis")
+        return UNVERIFIED
+    return "VERIFIED"
+
+
 def fit_exclusion(row, invalid_reasons):
     if row["cfg"] not in UNCAPPED_CONFIGS:
         return "outside_uncapped_config"
+    if row["resolution_status"] == "MISMATCH":
+        return "resolution_mismatch"
     if invalid_reasons or row["verdict"] not in ("NO_BUDGET", "PASS", "FAIL"):
         return "invalid_verdict"
     if row["cfg"] != f"unc-{row['tier']}":
@@ -348,6 +371,7 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
         def metric(name, key="p50"):
             return (metrics.get(name) or {}).get(key)
 
+        width, height = display.get("width"), display.get("height")
         row = dict(
             point=point, cfg=cfg, tier=display.get("qualityName"), start=ts.isoformat(sep=" "),
             contended=contended, contention_sources=" | ".join(dict.fromkeys(sources)),
@@ -361,6 +385,7 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
             vram_peak=vram.get("peak"),
             verdict=report.get("verdict"), target_fps=display.get("targetFrameRate"),
             vsync=display.get("vSyncCount"), machine=machine,
+            width=width, height=height, resolution_status=resolution_status(point, cfg, width, height),
             **identity,
         )
         row["fit_exclusion"] = fit_exclusion(row, report.get("invalid_reasons"))
@@ -389,6 +414,7 @@ def fit_tier(candidates, rng, identity_status, machine_status):
     result = dict(
         status="not_fitted", reason=None, identity_status=identity_status, machine_status=machine_status,
         candidates=len(candidates), n=n, rank=0, parameters=k,
+        unverified_resolution=sum(row["resolution_status"] == UNVERIFIED for row in sample),
         excluded=sum(excluded.values()), excluded_by_reason=dict(sorted(excluded.items())),
         corr_tris_draws=None, frame_ms=None, frame_vs_tris_only=None, frame_vs_draws_only=None,
         cpu_share=None, range=None,
@@ -498,7 +524,8 @@ def main(root, contention_windows=None):
     (root / "fit.json").write_text(fit_json, encoding="utf-8")
     print(fit_json)
     duplicates = any(row.get("duplicate_of") for row in rows)
-    return 2 if skipped_names or duplicates or "MIXED" in (identity_status, machine_status) else 0
+    resolution_mismatch = any(row.get("resolution_status") == "MISMATCH" for row in rows)
+    return 2 if skipped_names or duplicates or resolution_mismatch or "MIXED" in (identity_status, machine_status) else 0
 
 
 if __name__ == "__main__":
