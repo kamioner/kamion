@@ -4968,3 +4968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Zweryfikowano SHA-256 71 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0. Świeże kadry i przejazd Win64 mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline 981667cf9..codex-b762-s25`, następnie planowy przejazd DrivingLab straight080 według WYNIKI.md.
+
+## codex-backlog-r180-s25 · runda 180
+
+- Krok 1. Sprawdzono gałąź, zasady repozytorium i raport rundy 179. Wyznaczono zakres audytu offline i wyłączono ścieżkę budowy #12.
+- Następny krok: `rg --files scripts tools/pcperf tools/audio tools/licenses tests/scripts` i sprawdzenie kontraktów CLI oraz poprzednich zgłoszeń.
