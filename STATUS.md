@@ -5362,3 +5362,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Wdrożenie: plan sprawdza dodatnią całkowitą liczność okna przed zaliczeniem próby. Diagnostyka braków i wadliwych wartości zachowuje wiersz, a powielony klucz daje wiersz błędu. Dodano regresje i opis w ADR 0291.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Testy agregatora D3D i cztery wymagane pliki GIS zaliczone 351/351 w 73,90 s.
+- Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests; Pop-Location`.
