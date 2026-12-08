@@ -5034,3 +5034,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Inwentarz obejmuje 1221 raportów i 173/173 rund 10–182. Wybrano trzy osobne pliki. ADR 0266 jawnie dopuszcza analizę czasów przy częściowych dowodach procesu, więc ten przypadek odrzucono.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-X','utf8','artifacts/codex-backlog-r183-s25/proba.py','artifacts/codex-backlog-r183-s25/dowody')`.
+
+- Krok 3. Sonda potwierdziła trzy luki. Zachowano pliki kontrolne, kopie zmienionych wejść, kody procesów, wyjścia i SHA-256. PNG diagnostyczne są w katalogu dowodów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
