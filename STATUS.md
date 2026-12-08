@@ -4639,3 +4639,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r163-s25 · rozpoznanie
 - Przeczytano zasady, raport rundy 162 oraz ADR 0195 i 0291. Zindeksowano 1160 raportów, w tym 153 rundy. Do prób wybrano powtórzenia straight080 i jednoznaczność deklaracji obrazu w planie D3D.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r163-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts' artifacts/codex-backlog-r163-s25/dowody`.
+
+### codex-backlog-r163-s25 · odtworzenie
+- 19 prób CLI potwierdza dwie luki. Powtarzalność straight080 przyjmuje kopię śladu pod inną nazwą i po zmianie zapisu CSV. Sprzeczne klucze szerokości, wysokości, tieru i VSync przy zgodnej wartości na końcu dają identyczny stdout planu D3D.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_gate12_telemetry.py tests/scripts/test_d3d_summary.py`.
