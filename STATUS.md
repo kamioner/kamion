@@ -5034,3 +5034,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Obsłużono błędy wejścia osobno dla każdego argumentu. Dodano sześć regresji pozycji brakującego pliku lub ID oraz zapis kontraktu w ADR 0177.
 - Następny krok: `cd tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q`.
+
+- Krok 3. W siedmiu partiach z brakiem zachowano 2/2 podsumowania i usunięto 7/7 tracebacków. Wszystkie dziewięć wyjść stdout po zmianie zgadza się z kontrolą. Obejrzano PNG przed/po i archiwalną planszę High w obu pogodach.
+- Perf 269/269. Następny krok: `Get-Content artifacts/codex-b773-s25/dowody/pytest-gis.log,artifacts/codex-b773-s25/dowody/pytest-audio.log -Tail 10`, a następnie publikacja raportu.
