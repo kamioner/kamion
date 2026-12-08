@@ -4827,3 +4827,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r172-s25 · deduplikacja
 - Porównano audyt wyposażenia i analizę krótkiego nagrania z historią, ADR 0175 i ADR 0148. B-409/B-747 oraz B-567/B-749 dotyczą innych warunków wejściowych.
 - Następny krok — `pwsh -NoProfile -File artifacts/codex-backlog-r172-s25/proba.ps1`.
+
+### codex-backlog-r172-s25 · reprodukcje
+- Pełny audyt 183/183. Brak jednego STOP daje 182/183. Brak obu kasuje wynik audytu przez wyjątek w trzech wariantach. Nagranie 23 s daje kod 0 i podpis odcinka do 26 s.
+- Następny krok — `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/physics/test_truck_regs.py`.
