@@ -1,6 +1,8 @@
 import json
 import runpy
+import struct
 import sys
+import zlib
 from pathlib import Path
 
 import pytest
@@ -458,18 +460,93 @@ def test_require_ratios_rejects_transparent_masks(tmp_path, monkeypatch, capsys,
             assert measured == original
 
 
+def write_rgba16(path, frame, alpha):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    width, height = frame.size
+    header = struct.pack(">IIBBBBB", width, height, 16, 6, 0, 0, 0)
+    samples = bytearray()
+    for y in range(height):
+        samples.append(0)  # PNG filter None
+        for x in range(width):
+            rgb = tuple(value * 257 for value in frame.getpixel((x, y)))
+            samples.extend(struct.pack(">4H", *rgb, alpha if (x, y) == (0, 0) else 65535))
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
+                     + chunk(b"IDAT", zlib.compress(samples)) + chunk(b"IEND", b""))
+
+
+@pytest.mark.parametrize(
+    ("encoding", "rejected"),
+    [("RGB", False), ("RGBA", False), (0, True), (128, True), ("single-pixel", True),
+     (65534, True), (65535, False), ("used-tRNS", True), ("unused-tRNS", False)],
+)
+def test_require_ratios_checks_native_frame_opacity(tmp_path, monkeypatch, capsys, encoding, rejected):
+    clear, overcast = tmp_path / "clear", tmp_path / "overcast"
+    camera, control = "g3a-eye-s0262", "g3b_eye_s1582"
+    expected = f"{camera},{control}"
+    output = tmp_path / "metrics.json"
+    for directory, asphalt in ((clear, 90), (overcast, 120)):
+        write_frame(directory, camera, asphalt)
+        write_frame(directory, control, asphalt - 30)
+
+    baseline = run_report(monkeypatch, output, clear, overcast, expected=expected, require_ratios=True)
+    assert capsys.readouterr().err == ""
+    for directory in (clear, overcast):
+        path = directory / f"{camera}.png"
+        with Image.open(path) as source:
+            frame = source.copy()
+        if encoding in (65534, 65535):
+            write_rgba16(path, frame, encoding)
+        elif encoding in ("used-tRNS", "unused-tRNS"):
+            color_key = frame.getpixel((0, 0)) if encoding == "used-tRNS" else (0, 255, 0)
+            frame.save(path, transparency=color_key)
+        elif encoding != "RGB":
+            rgba = frame.convert("RGBA")
+            if encoding == "single-pixel":
+                rgba.putpixel((0, 0), (*frame.getpixel((0, 0)), 254))
+            else:
+                rgba.putalpha(255 if encoding == "RGBA" else encoding)
+            rgba.save(path)
+
+    exploratory = run_report(monkeypatch, output, clear, overcast, expected=expected)
+    assert exploratory == baseline
+    assert capsys.readouterr().err == ""
+    actual = run_report(
+        monkeypatch, output, clear, overcast, expected=expected, require_ratios=True, exit_code=int(rejected),
+    )
+    messages = capsys.readouterr()
+    if rejected:
+        assert messages.err.splitlines() == [
+            f"{directory}: camera g3a_eye_s0262: frame {camera}.png must be fully opaque"
+            for directory in (clear, overcast)
+        ]
+        assert camera not in messages.out
+        assert control in messages.out
+        for directory in (clear, overcast):
+            measured = actual[str(directory)]
+            assert set(measured) == {control, "_summary"}
+            assert measured[control] == baseline[str(directory)][control]
+            assert measured["_summary"]["valid_ratio_frames"] == 1
+            assert measured["_summary"]["ratio_display_median"] == measured[control]["ratio_display"]
+    else:
+        assert messages.err == ""
+        assert actual == baseline
+
+
+@pytest.mark.parametrize("role", ["frame", "mask"])
 @pytest.mark.parametrize("transparent", ["g3a-eye-s0262", "g3a_eye_s0262"])
-def test_transparent_alias_does_not_hide_opaque_camera(tmp_path, monkeypatch, capsys, transparent):
+def test_transparent_alias_does_not_hide_opaque_camera(tmp_path, monkeypatch, capsys, transparent, role):
     aliases = ("g3a-eye-s0262", "g3a_eye_s0262")
     valid = aliases[1] if transparent == aliases[0] else aliases[0]
     for alias in aliases:
         write_frame(tmp_path, alias, 90)
-    path = tmp_path / f"{transparent}_mask.png"
+    suffix = "_mask" if role == "mask" else ""
+    path = tmp_path / f"{transparent}{suffix}.png"
     with Image.open(path) as source:
-        mask = source.convert("RGBA")
-    # A single transparent background pixel invalidates the mask too.
-    mask.putpixel((0, 0), (0, 0, 0, 254))
-    mask.save(path)
+        image = source.convert("RGBA")
+    image.putpixel((0, 0), (*image.getpixel((0, 0))[:3], 254))
+    image.save(path)
 
     report = run_report(
         monkeypatch, tmp_path / "metrics.json", tmp_path,
@@ -480,5 +557,5 @@ def test_transparent_alias_does_not_hide_opaque_camera(tmp_path, monkeypatch, ca
     assert report["_summary"]["valid_ratio_frames"] == 1
     assert report[valid]["ratio_display"] == 2.0
     assert capsys.readouterr().err.splitlines() == [
-        f"{tmp_path}: camera g3a_eye_s0262: mask {path.name} must be fully opaque",
+        f"{tmp_path}: camera g3a_eye_s0262: {role} {path.name} must be fully opaque",
     ]

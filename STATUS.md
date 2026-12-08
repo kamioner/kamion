@@ -5394,3 +5394,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed zmianą odtworzyła błąd w High clear i overcast. Przy alfa 128 lub 0 kadr miał 0 kryjących pikseli, kod 0 i odpowiednio Y′ 1,001 lub 1,008. W obu katalogach raport przyjął również niezależną kontrolę.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b813-s25/proba.py po`.
+
+- Krok 3. Wprowadzono walidację pełnego natywnego krycia kadru i maski przed konwersją każdego pliku do RGB. Dodano regresje obu pogód, trybu doraźnego, aliasów, pojedynczego piksela, 16-bit i klucza tRNS. Uzupełniono ADR 0049.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
