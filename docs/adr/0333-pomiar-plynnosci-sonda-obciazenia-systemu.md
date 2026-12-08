@@ -138,6 +138,12 @@ Wnioski:
   oraz JSON podają ścieżkę, fizyczną linię początku rekordu oraz oczekiwaną i odczytaną liczbę pól.
   Raport błędu zastępuje wcześniejszy JSON wskazany przez `--json`.
 
+- B-756. Nagłówek i rekordy w obu formatach klatek oraz w CSV sondy są odczytywane przez rygorystyczny
+  parser CSV. Błąd składni, np. niedomknięte pole cytowane, daje kod 2 i `invalid_csv_syntax`.
+  Komunikat i JSON wskazują ścieżkę oraz fizyczną linię początku wadliwego nagłówka lub rekordu.
+  Żądany JSON zastępuje wcześniejszy raport diagnozą bez liczników D69. Poprawne cytowanie przecinków
+  i pól wielowierszowych jest obsługiwane.
+
 - B-441. `seconds_sampled` oraz `seconds_contended` liczą po jednej jednostce na przedział sondy pokrywający
   dowolny moment wybranego okna na zegarze playera. Raport używa tej samej reguły co atrybucja klatki: obowiązuje
   pierwsza próbka kończąca się w tym momencie lub później, z tolerancją do 2,5 s. Próbka z końcem po `--t-max`
