@@ -235,3 +235,9 @@ wszystkich próbach drugiego API. Rozbieżność daje kod 2 i `NIEZGODNE` z wart
 i nazwami przebiegów. Próby z brakami nadal otrzymują `UNVERIFIED`, także przy
 rozbieżności tego samego pola. Same braki pozwalają potwierdzić pokrycie z kodem 0
 przy spełnieniu pozostałych warunków.
+
+Od B-809 plan `--expect` dodatkowo wymaga dodatniej liczby całkowitej JSON w
+`metrics.frames_window`. Brak lub wadliwa wartość zachowuje wiersz pomiaru, daje
+ostrzeżenie ze ścieżką i przyczyną oraz wyklucza próbę z pokrycia. Powielony klucz
+podlega tej samej kontroli co `metrics.frame_ms.p99` i daje wiersz błędu.
+Niedobór prób daje kod 2. Tryb bez planu zachowuje odczyt archiwów.
