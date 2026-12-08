@@ -5020,3 +5020,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby CLI potwierdziły cztery luki. Zmiana nazw dwóch śladów zmienia werdykt fizyki, powtórzenie pola D83 zwiększa próbę modelu z 3 do 4, a brak CSV i błędne metadane GPS przerywają pracę narzędzi. Sprawdzono 172/172 rund 10–181.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i oględziny PNG.
+
+- Krok 3. Budżety GIS 77/77, analizatory 237/237 po ustawieniu PYTHONPATH. Obejrzano cztery PNG prób oraz archiwalne High clear/overcast. Skopiowano raport z dowodami i potwierdzono sumy 171 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r182-s25/WYNIKI.md` i zlecenie B-771–B-774 z osobnymi plikami docelowymi.
