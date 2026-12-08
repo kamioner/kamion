@@ -4839,3 +4839,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b748-s25 · przekazanie
 - Obejrzano plansze przed i po oraz archiwum DrivingLab High clear/overcast. Dwie siatki 41 × 41 w każdym z 10 pól. Dowody i WYNIKI.md w artefaktach. Kafle do odświeżenia: 0. Świeże kadry RT pozostają UNVERIFIED.
 - Następny krok lidera po publikacji #12 — `git show f96acda26 -- tools/blender/truck/mirror_set_audit.py`, potem `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b748-s25/odbior-unity.ps1 -Etap przed` i analogicznie `-Etap po` na zintegrowanej rewizji.
+
+### codex-backlog-r173-s25 · zakres i kandydaci
+- Baza `470524c99`. Przeczytano reguły, rundę 172, HANDOVER i ADR 0137/0138/0145. Wybrano do sondy skan poślizgu po rozpięciu zestawu oraz pełny audyt pętli efektów audio.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-backlog-r173-s25/proba.py`.
