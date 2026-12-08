@@ -5184,3 +5184,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Audyt waliduje `base_color_srgb` przed pomiarem. JSON i Markdown wskazują nazwę, ścieżkę i pole, a błędny kolor jest pomijany w statystykach. Dodano regresje CLI.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gate3`.
+
+- Krok 3. Gate 3 242 zaliczone i 6 pominiętych, GIS 77/77, perf 288/288, audio 624/624 z ostrzeżeniem Welch. Powtórzono trzy próby CLI na tych samych wejściach High clear/overcast. Obejrzano histogramy i archiwalną parę Ronda Putry.
+- Następny krok: `Get-Content artifacts/codex-b792-s25/WYNIKI.md` po przygotowaniu raportu i skopiowaniu dowodów do katalogu centralnego.
