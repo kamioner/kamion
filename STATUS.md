@@ -4920,3 +4920,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Regresja CLI na bazie dała 10 oczekiwanych porażek i 1 poprawną kontrolę zakresu na granicy EOF.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_idle_spec.py')`.
+
+- Krok 3. CLI przyjmuje cały WAV albo dwie skończone granice w nagraniu. Krótsze od 7713 próbek okno zwraca kod 2. Regresja 13/13, w tym dokładna granica EOF z zaokrągleniem i najkrótszy obsługiwany WAV.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie cztery bramki GIS w slocie heavy i `wgpy.cmd -B -m pytest -q` z `tools/perf`.
