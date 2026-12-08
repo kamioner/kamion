@@ -4676,3 +4676,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b734-s25 · testy audio i perf
 - Audio: 418 zaliczonych, jedno ostrzeżenie Welch dla krótkiej próbki. `tools/perf`: 259 zaliczonych. Obie komendy zakończyły się kodem 0.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b734-s25/proba.py`.
+
+### codex-b734-s25 · odbiór i przekazanie
+- Siedem przypadków przed i po. Obie próby 720p oraz konflikty pojedynczych osi zachowują 4 wiersze CSV, dają 3/4, rangę 3, współczynniki (2, 3, 4) i kod 2 w agregacji. Archiwum pozostaje opisowe (`UNVERIFIED`), 4/4 i kod 0.
+- Obejrzano PNG przed/po i archiwalne High clear/overcast. Raport i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: brak. Unity, player i generatory świata: 0 uruchomień.
+- Następny krok lidera po publikacji #12 — `git show b196b2a7a`, następnie porównanie kopii serii playera #12 według `artifacts/codex-b734-s25/WYNIKI.md`.
