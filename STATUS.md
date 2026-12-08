@@ -4790,3 +4790,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b744-s25 · dowody wizualne offline
 - Obejrzano maski A/B Blender i archiwum DrivingLab PC High clear/overcast. Sześć masek i pięć raportów JSON ma identyczne SHA-256 przed i po. Zmiana dotyczy werdyktu audytu.
 - Następny krok — po zakończeniu pytest uruchomić `blender -b --factory-startup --python-exit-code 2 --python tools/blender/truck/trailer/uv_wheel_audit.py -- --fbx artifacts/codex-b744-s25/dowody/naczepa-bez-kol.fbx` i sprawdzić kod procesu.
+
+### codex-b744-s25 · bramki offline
+- GIS 77, audio 437 (jedno ostrzeżenie Welch), perf 263. Wszystkie trzy polecenia zakończone kodem 0.
+- Następny krok — sprawdzić kod bezpośredniego CLI `blender -b --factory-startup --python-exit-code 2 --python tools/blender/truck/trailer/uv_wheel_audit.py -- --fbx artifacts/codex-b744-s25/dowody/naczepa-bez-kol.fbx`, potem skopiować raport i dowody.
