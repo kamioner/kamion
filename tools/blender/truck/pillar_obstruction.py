@@ -3,10 +3,10 @@
     blender -b --factory-startup --python tools/blender/truck/pillar_obstruction.py -- \
         [--exterior .../SM_TruckExterior_LOD0.fbx] [--interior .../SM_CabInterior_LOD1.fbx] [--report OUT.json]
 
-Imports the exported exterior + interior exactly as check_fit.py nests them and casts rays from the eye point
-(dims.json driver_eye_point_m) in the horizontal plane and at +-6 deg pitch, azimuth -90 (left) .. +20 deg, step
-0.25 deg. A ray is blocked when its first non-glass hit lies within 3.5 m (cab, trims, mirrors). Reports, per pitch,
-the blocked spans in the left-front sector (-80 .. -10 deg) with the objects that block, and the total blocked angle.
+Imports the exported exterior + interior exactly as check_fit.py nests them and casts rays from the A2 eye point
+in art-source/truck/dims.json. It scans the left-front sector (-80 .. -10 deg) in 0.25 deg steps at pitch -6, 0
+and +6 deg. A ray is blocked when its first non-glass hit lies within 3.5 m (cab, trims, mirrors). Reports, per pitch,
+the blocked spans with the objects that block and the total blocked angle.
 """
 import json
 import math
@@ -21,8 +21,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import check_fit as CF  # noqa: E402
 
-EYE = V((-0.55, 0.45, 2.50))
 SECTOR = (-80.0, -10.0)
+
+
+def load_eye_point(path):
+    field = "values.driver_eye_point_m.value"
+    try:
+        with open(path, encoding="utf-8") as source:
+            point = json.load(source)["values"]["driver_eye_point_m"]["value"]
+        if not isinstance(point, list) or len(point) != 3:
+            raise ValueError("expected an array of three coordinates")
+        if any(type(coordinate) not in (int, float) for coordinate in point):
+            raise ValueError("coordinates must be JSON numbers")
+        eye = V(point)
+        if not all(math.isfinite(coordinate) for coordinate in eye):
+            raise ValueError("coordinates must be finite in Blender")
+        return eye
+    except (OSError, KeyError, TypeError, ValueError, OverflowError) as exc:
+        raise SystemExit(f"{path}: {field}: invalid A2 eye point ({exc})") from None
 
 
 def main():
@@ -30,6 +46,7 @@ def main():
     ext = os.path.join(CF.REPO, CF.arg(argv, "--exterior", "art-source/truck/exterior/export/SM_TruckExterior_LOD0.fbx"))
     itr = os.path.join(CF.REPO, CF.arg(argv, "--interior", "art-source/truck/interior/export/SM_CabInterior_LOD1.fbx"))
     rep = CF.arg(argv, "--report", "")
+    eye = load_eye_point(os.path.join(CF.REPO, "art-source", "truck", "dims.json"))
     bpy.ops.wm.read_factory_settings(use_empty=True)
     objs = [o for o in CF.import_fbx(ext, (0.0, -3.70, 0.0)) if o.type == "MESH" and not o.name.startswith("COL_")]
     objs += [o for o in CF.import_fbx(itr, CF.CAB_MOUNT_A2) if o.type == "MESH" and not o.name.startswith(CF.INT_SKIP)]
@@ -55,7 +72,7 @@ def main():
         while a <= SECTOR[1] + 1e-6:
             ra, rp = math.radians(a), math.radians(pitch)
             d = V((math.sin(ra) * math.cos(rp), math.cos(ra) * math.cos(rp), math.sin(rp)))
-            loc, nrm, idx, dist = bvh.ray_cast(EYE, d, 3.5)
+            loc, nrm, idx, dist = bvh.ray_cast(eye, d, 3.5)
             if idx is not None:
                 total += 0.25
                 if cur is None:

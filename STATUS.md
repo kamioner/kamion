@@ -4782,3 +4782,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b745-s25 · próba przed zmianą
 - Blender odtworzył pełny JSON rundy 169. W obu wariantach punktu oka sumy wyniosły 17,75° / 18,25° / 18,00°.
 - Następny krok — podłączyć odczyt A2, następnie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b745-s25/proba.py po C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r169-s25/dowody`.
+
+### codex-b745-s25 · odczyt punktu A2
+- Pomiar pobiera punkt z dims.json przed importem geometrii. Blender porównał cztery pełne raporty z kontrolą rundy 169. Wszystkie 32 błędne wywołania zakończyły się kodem 1 i zachowały stan ścieżki raportu.
+- Następny krok — wygenerować planszę kątów, obejrzeć PNG i zebrać logi GIS/audio/perf w `artifacts/codex-b745-s25/WYNIKI.md`.
