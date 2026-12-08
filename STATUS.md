@@ -5372,3 +5372,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio i cztery wymagane pliki GIS 749/749 z jednym ostrzeżeniem Welch, perf 288/288. WYNIKI i dowody skopiowano centralnie. Zweryfikowano SHA-256 kopii i wszystkie odsyłacze w raporcie. Unity i player #12 mają status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12. `git log --oneline 29ac76e43..codex-b808-s25` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b808-s25/WYNIKI.md'`.
+
+## codex-b811-s25 · B-811
+
+- Krok 1. Raport rundy 202, HANDOVER i kod potwierdzają otwarte B-811: eksporter liczy usterki równolegle, a raport nie uzgadnia sum przed zwolnieniami.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b811-s25/proba.ps1 -Etap przed`.
