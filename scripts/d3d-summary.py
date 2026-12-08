@@ -292,7 +292,7 @@ def report_display_agreement(mode_displays):
             unknown = [run for run, _, settings in runs if settings[index] is None]
             both_apis = len({api for _, api, _ in known}) == len(REQUIRED_APIS)
             values = {value for _, _, value in known}
-            if len(values) > 1 and (both_apis or field == "fullScreenMode"):
+            if len(values) > 1:
                 statuses.add("NIEZGODNE")
                 print(f"{prefix}: NIEZGODNE.")
                 for run, api, value in known:

@@ -227,3 +227,11 @@ Od B-784 kontrola powielonych kluczy w trybie `--expect` obejmuje również
 oraz wypada z pokrycia, także przy identycznych wartościach i kluczach
 zapisanych z ucieczkami JSON. Brak etykiety zachowuje status `UNVERIFIED`.
 Tryb bez planu zachowuje dotychczasowy odczyt archiwów.
+
+Od B-800 wymaganie zgodności znanych wartości z B-729 obejmuje wszystkie pięć pól
+obrazu. W każdym zadeklarowanym celu FPS skrypt porównuje odrębne pomiary
+kwalifikujące się do pokrycia, także powtórzenia jednego API przy braku pola we
+wszystkich próbach drugiego API. Rozbieżność daje kod 2 i `NIEZGODNE` z wartościami
+i nazwami przebiegów. Próby z brakami nadal otrzymują `UNVERIFIED`, także przy
+rozbieżności tego samego pola. Same braki pozwalają potwierdzić pokrycie z kodem 0
+przy spełnieniu pozostałych warunków.

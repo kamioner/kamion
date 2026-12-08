@@ -6,6 +6,9 @@
 - Krok 2. Próba bazowa z archiwum ADR 0291 potwierdziła 8/8 błędnych kodów 0 przy komplecie 2/2 na API. Osiem nowych przypadków pytest odtworzyło problem.
 - Następny krok po poprawce: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
 
+- Krok 3. Konflikt znanych wartości wszystkich pól obrazu daje kod 2 także między próbami jednego API. Zaktualizowano ADR 0291. Testy D3D 259/259.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
 ## codex-b790-s25 · walidacja śladu wycieraczek
 
 - Krok 1. Przeczytano zasady, raport rundy 189 i ADR 0355. Raporty, HANDOVER i historia potwierdzają otwarte B-790. `zip` kończy walidację faz i nawrotu na ostatnim pełnym cyklu.
