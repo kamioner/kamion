@@ -5184,3 +5184,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano walidację progów obu metryk w wybranej klasie i 20 regresji CLI. Przebieg celowany 20/20.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests`, następnie testy GIS, perf i audio oraz ponowna sonda rundy 190.
+
+- Krok 3. Sonda przed/po potwierdza PASS/0 → kod 2 dla 1e309. Raporty dla 100 i 125 ms są identyczne bajtowo. PCPerf 689/689, wymagane GIS 77/77, tools/perf 288/288. Obejrzano PNG CLI przed/po i archiwum High clear/overcast. Starsze oryginalne ślady playera odrzucono wcześniej w walidacji wejścia.
+- Następny krok: `Get-Content artifacts/codex-b791-s25/dowody/pytest-audio.log -Tail 12`, potem opublikować WYNIKI.md w obu katalogach artefaktów.
