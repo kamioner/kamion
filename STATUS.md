@@ -5054,3 +5054,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Audyt zapisuje diagnostykę powtórzeń w skutecznych ustawieniach GPS i zwraca kod 1 w trybie ścisłym po zapisie CSV. Testy celowane 96/96. Uzupełniono ADR 0328.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie bramki budżetowe GIS i testy perf z `tools/perf`.
+
+- Krok 4. Audio 603/603 (jedno ostrzeżenie Welch), budżety GIS 77/77, perf 269/269 z `tools/perf`. Wszystkie zwróciły kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-X','utf8','artifacts/codex-b777-s25/proba.py')`.
