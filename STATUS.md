@@ -5012,3 +5012,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md, PNG i dowody w centralnych artefaktach. Zweryfikowano SHA-256 163 plików. Unity i generator świata 0 uruchomień, kafle do odświeżenia 0. Świeże kadry i odsłuch pozostają do odbioru.
 - Następny krok lidera po publikacji #12: git log --oneline a318ec6cf..codex-b767-s25, następnie integracja i odsłuch według WYNIKI.md.
+
+## codex-b769-s25 · B-769
+
+- Krok 1. Przeczytano reguły, ADR 0145, HANDOVER i raporty rundy 181 oraz B-752. Na bazie `89aba89fe` `DictReader` nadal może nadpisać używaną kolumnę, a raporty opisują B-769 jako zadanie otwarte.
+- Następny krok: `git show 89aba89fe:tools/audio/tyre_slip_scan.py` jako baza prób CLI przed dodaniem walidacji nagłówka.
+
+- Krok 2. Dodano sprawdzanie powtórzeń używanych kolumn przed odczytem próbek, uzupełniono ADR 0145 i dodano regresje dla siedmiu pól, obu kolejności oraz partii mieszanej.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_tyre_slip_scan.py')`.
+
+- Krok 3. Zebrano wyniki 56 osobnych prób i dwóch skanów partii. Wadliwe wiersze 28 → 0, diagnostyka 0 → 28, kod 0 → 1. Kontrola i ślad historyczny zachowują 1,00. Obejrzano planszę offline oraz archiwalne kadry High clear i overcast.
+- Skaner 57/57, GIS 77/77, perf 263/263. Następny krok: `Get-Content artifacts/codex-b769-s25/dowody/pytest-audio.log -Tail 10` i publikacja zweryfikowanego raportu.
+
+- Krok 4. Audio 544/544, jedno ostrzeżenie Welch z testu `voice_qa`. Potwierdzono rzeczywiste kody procesu 0 → 1 i zgodność zapisanych tabel. Opublikowano i sprawdzono SHA-256 raportu oraz dowodów. Kafle do odświeżenia 0. Świeże kadry i odsłuch Win64 mają status UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git log --oneline 89aba89fe..codex-b769-s25`, następnie integracja oraz kontrola według WYNIKI.md.

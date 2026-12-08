@@ -17,6 +17,7 @@ import argparse
 import csv
 import math
 import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -96,11 +97,16 @@ def scan(path: Path) -> dict:
     with path.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames or []
-        columns = set(fieldnames)
+        columns = Counter(fieldnames)
         missing = [field for field in REQUIRED_TRACE_FIELDS if field not in columns]
         if missing:
             raise TelemetryError("missing required telemetry columns: " + ", ".join(missing))
         names = wheel_names(fieldnames)
+        used_columns = {*REQUIRED_TRACE_FIELDS, "coupled"}
+        used_columns.update(name + suffix for name in names for suffix in (*REQUIRED_WHEEL_FIELDS, CONTACT_FIELD))
+        duplicates = [field for field, count in columns.items() if count > 1 and field in used_columns]
+        if duplicates:
+            raise TelemetryError("duplicate telemetry columns: " + ", ".join(duplicates))
         rows = list(reader)
     if not rows:
         raise TelemetryError("missing wheel telemetry samples")

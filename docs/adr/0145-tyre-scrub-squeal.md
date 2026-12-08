@@ -26,6 +26,10 @@ sprzęgniętą naczepę. Wadliwe pole daje na stderr ścieżkę, numer rekordu d
 kolumny. Skaner pomija taki przebieg zgodnie z tą samą procedurą. Jeśli nagłówek pomija `coupled`, skaner
 wnioskuje o sprzęgnięciu z obecności kolumn kół naczepy (`T_`).
 
+Przed odczytem próbek skaner odrzuca powtórzone nazwy używanych kolumn: `v_fwd`, `articulation_deg`, `coupled`
+oraz pól kół `_alpha_deg`, `_fz`, `_slip` i `_contact`. Dotyczy to również duplikatów o identycznych wartościach.
+Na stderr podaje ścieżkę i nazwy powtórzonych kolumn, pomija przebieg i zwraca kod 1 po zapisaniu poprawnych przebiegów.
+
 | przejazd (40 t) | maks. kąt znoszenia ciągnik / naczepa | poślizg kombinowany (norm.) ciągnik / naczepa | pisk przed | szuranie po | pisk po |
 |---|---|---|---|---|---|
 | R 9 m, 5 km/h | 0,8° / 21,7° | 0,18 / 3,78 | 0,00 (bramka 1,5 m/s) | 1,00 | 0 |
