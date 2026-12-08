@@ -5048,3 +5048,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0246, HANDOVER i raport rundy 183. Na bazie `fdd59e91c` pozycja jest otwarta. `null` omija sprawdzenie manifestu, a tablica i element `shots` równy `null` wywołują wyjątek.
 - Następny krok: `git show fdd59e91c:scripts/g3_poses.py` jako baza prób CLI z wejściami rundy 183 i dodatkowymi wariantami struktury manifestu.
+
+- Krok 2. Sonda CLI przed zmianą na 17 wejściach. `null` zwrócił kod 0 przy 1 PNG, 11 błędnych struktur zakończyło się tracebackiem, brak i urwany manifest zachowały kod 6. Wyniki w `artifacts/codex-b775-s25/dowody/przed/wyniki.json`.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gate3/test_g3_poses.py`.
