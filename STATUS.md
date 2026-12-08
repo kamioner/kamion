@@ -4579,3 +4579,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b723-s25 · dowody przed i po
 - Oryginał i poprawnie cytowane 380 zachowują identyczny stdout. Dwa wadliwe świadectwa dają kod 2 w liniach 128 i 5. Ucięte pole kończy się kodem 2, opcjonalna cytowana kolumna kodem 0, a NaN zachowuje tabelę częściową. Obejrzano planszę i archiwum High w obu pogodach.
 - Następny krok: `Get-Content artifacts/codex-b723-s25/pytest-*.log -Tail 10`, po zakończeniu testów wpisać liczby do WYNIKI.md i skopiować artefakty do katalogu centralnego.
+
+### codex-b723-s25 · przekazanie
+- PASS offline: 608 testów PC/GIS, 418 audio (1 ostrzeżenie Welch) i 259 perf. WYNIKI.md, logi i PNG skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git diff 6a4480c2d..codex-b723-s25`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/pcperf/boot_memory.py $process $events` na wpisach B-226 z playera i ich kopiach według WYNIKI.md.
