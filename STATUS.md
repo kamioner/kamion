@@ -4649,3 +4649,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 12/12 mutacji zmieniło kod 0 na 2. W obu formatach kontrolnych wynik to 14 klatek i 13 czystych przycięć. Raport archiwalnego E1 pozostaje identyczny dla 5099 klatek. Obejrzano plansze PNG przed i po.
 - 1319 testów zaliczonych w PCPerf/GIS, perf i audio. Audio zgłosiło jedno ostrzeżenie Welch. Lista kafli do odświeżenia jest pusta, a odbiór na śladach #12 pozostaje do wykonania po publikacji.
 - Następny krok lidera po publikacji #12 — `git show 9e90006e0 -- tools/pcperf/pacing_attribution.py tools/pcperf/tests/test_pacing_attribution.py docs/adr/0333-pomiar-plynnosci-sonda-obciazenia-systemu.md`, następnie próba Win64 według `artifacts/codex-b730-s25/WYNIKI.md`.
+
+### codex-b733-s25 · rozpoznanie
+- Runda 163, HANDOVER i historia parsera potwierdzają otwarte B-733. Kontrola B-729 obejmuje już `display.fullScreenMode`, a cztery pozostałe pola obrazu nie podlegają kontroli powtórzeń.
+- Następny krok — `git diff -- scripts/d3d-summary.py tests/scripts/test_d3d_summary.py docs/adr/0291-d3d11-domyslne-windows.md` po podpięciu pól obrazu do walidacji planu.
