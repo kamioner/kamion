@@ -5100,3 +5100,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Perf 285/285. Obejrzano obie plansze wyników i dwa archiwalne kadry High clear/overcast. Przygotowano WYNIKI.md z planem odbioru D92 i proponowanymi wpisami.
 - Następny krok: `Copy-Item 'artifacts/codex-b781-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b781-s25' -Recurse -Force`, następnie sprawdzić SHA-256 dowodów.
+
+- Krok 8. Raport i dowody opublikowano w centralnym katalogu `artifacts/codex-b781-s25`. SHA-256 zgodny dla 106 plików. Świeży visual QA i nagrania Win64 czekają na odbiór lidera. Kafle 0.
+- Następny krok lidera po publikacji #12: `git log --oneline f35393953..codex-b781-s25`, następnie integracja i kontrola z WYNIKI.md.
