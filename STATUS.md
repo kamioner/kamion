@@ -5311,3 +5311,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. GIS 77/77, licencje 96/96. W aktualnej kolejce 46 pozycji bez pliku dostępności nie ma przypięć NMT/ORTO w metadanych produktów. Obejrzano planszę B-803 i archiwalną parę High clear/overcast z Wiaduktu.
 - Następny krok. `Get-Content artifacts/codex-backlog-r198-s25/dowody/atrybucja/pomiary.json` i zapisać kryteria odbioru B-803 w WYNIKI.md.
+
+- Krok 4. Opublikowano WYNIKI.md z jednym zleceniem B-803. Zweryfikowano odsyłacze oraz zgodność SHA-256 wszystkich 26 plików zadania. Kafle do odświeżenia 0. Świeże kadry High i wynik w #12 pozostają UNVERIFIED.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r198-s25/WYNIKI.md'` i zlecić B-803 w osobnym worktree.
