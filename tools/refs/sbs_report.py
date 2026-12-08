@@ -117,7 +117,26 @@ def attribution_issues(ref, record_count):
     return [*issues, 'INVALID_SOURCE_URL']
 
 
-def collect_run(path,outdir):
+def verify_render_state(run, state, metric_file, metrics):
+    expected = dict(zip(('tier', 'lighting'), state.split('-')))
+    captures = metrics.get('render_captures', [])
+    verified = bool(captures)
+    for collection in ('pairs', 'render_captures'):
+        for index, record in enumerate(metrics.get(collection, []), 1):
+            for field, value in expected.items():
+                declared = record.get(field)
+                if declared is None:
+                    verified = False
+                elif declared != value:
+                    raise ValueError(
+                        f"SBS render state mismatch in run {run!r}, {metric_file}, "
+                        f"{collection}#{index}: expected {state} ({field}={value!r}), "
+                        f"read {field}={declared!r}"
+                    )
+    return verified
+
+
+def collect_run(path,frame_updates):
     path=Path(path);name=run_id(path);states={};times=[];revisions=[]
     ref_path=path/'inputs/sbs_references.json'
     references=read(ref_path).get('references',[]) if ref_path.exists() else []
@@ -127,6 +146,7 @@ def collect_run(path,outdir):
         metric_file=path/'sheets'/state/'metrics.json'
         if not metric_file.exists():continue
         metrics=read(metric_file)
+        state_verified=verify_render_state(name,state,metric_file,metrics)
         if metrics.get('missing_renders'):raise ValueError(f'incomplete SBS run: {path} {state}')
         if len({p['camera'] for p in metrics.get('pairs',[])})!=len(metrics.get('pairs',[])):raise ValueError('duplicate metric camera')
         rejected={r['camera']:r.get('reason','') for r in metrics.get('rejected_poses',[])}
@@ -135,6 +155,8 @@ def collect_run(path,outdir):
         diagnostic_file=path/'diagnostics'/state/'metrics.json'
         if diagnostic_file.exists():
             diagnostic=read(diagnostic_file)
+            diagnostic_verified=verify_render_state(name,state,diagnostic_file,diagnostic)
+            state_verified=state_verified and diagnostic_verified
             for key in ('render_captures','cameras_sha256','metric_definition'):
                 if diagnostic.get(key)!=metrics.get(key):raise ValueError('diagnostic provenance differs from qualified metrics')
             for p in diagnostic.get('pairs',[]):
@@ -153,17 +175,15 @@ def collect_run(path,outdir):
                 source=sheet_root/(camera+'.png')
                 if not source.is_file():raise ValueError(f'missing report sheet: {source}')
                 relative=Path('frames')/name/state/(camera+'.png')
-                target=outdir/relative
                 issues = attribution_issues(ref, reference_counts[camera])
                 if issues:
                     publication_blockers[camera] = issues
                     for field in ('author', 'license', 'source_url'):
                         pair[field] = ''
                     # A repeated export can have a copy from an earlier, complete snapshot.
-                    target.unlink(missing_ok=True)
+                    frame_updates.append((relative,None))
                 else:
-                    target.parent.mkdir(parents=True,exist_ok=True)
-                    if source.resolve()!=target.resolve():shutil.copy2(source,target)
+                    frame_updates.append((relative,source))
                     pair['image']=relative.as_posix()
             if pair.get('pose_confidence') not in ('A','B','C'):raise ValueError('invalid report pose confidence')
             pairs.append(pair)
@@ -175,6 +195,7 @@ def collect_run(path,outdir):
             state_revisions.append({'state':state,'capture_index':index,'cameras':capture.get('cameras',[]),**revision})
         revisions.extend(state_revisions)
         states[state]={'pairs':pairs,'publication_blockers':publication_blockers,
+            'render_state_status':'VERIFIED' if state_verified else 'UNVERIFIED',
             'eligible':sum(p.get('pose_confidence') in ('A','B') for p in pairs),
             'excluded':sum(p.get('pose_confidence')=='C' for p in pairs),'photometric_samples':sum(p.get('photometric_use') is True for p in pairs),
             'provenance_status':metrics.get('provenance_status','UNVERIFIED'),'metric_definition':metrics.get('metric_definition'),
@@ -232,8 +253,8 @@ def build_report(run_paths,outdir,recognition_file=None):
             raise ValueError(f'duplicate report run IDs for {name!r}: {seen[key]} and {path}')
         seen[key] = path
 
-    outdir=Path(outdir);outdir.mkdir(parents=True,exist_ok=True)
-    runs=[collect_run(path,outdir) for path in paths]
+    frame_updates=[]
+    runs=[collect_run(path,frame_updates) for path in paths]
     runs.sort(key=lambda r:r.get('captured_at_utc') or '')
     recognition_path=Path(recognition_file) if recognition_file is not None else ROOT/'Data/Regions/bialystok-industrial-c/sbs_recognition.json'
     if not recognition_path.is_file():raise ValueError('recognition review file required; refusing to hide existing D51 verdict')
@@ -261,9 +282,18 @@ def build_report(run_paths,outdir,recognition_file=None):
         'gate_note':'D51 recognisability is independent of image contrast, sky, grass tone and textures. Metrics never grant gate PASS.',
         'recognition':recognition,'runs':runs,'trends':trends}
     serialized=json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)
-    (outdir/'data.json').write_text(serialized+'\n',encoding='utf-8')
     template=Path(__file__).with_name('sbs_report_template.html').read_text(encoding='utf-8-sig')
     page=template.replace('__SBS_DATA_JSON__',serialized.replace('<',r'\u003c'))
+    # All runs must pass validation before replacing or removing any published frame.
+    outdir=Path(outdir);outdir.mkdir(parents=True,exist_ok=True)
+    for relative,source in frame_updates:
+        target=outdir/relative
+        if source is None:
+            target.unlink(missing_ok=True)
+        elif source.resolve()!=target.resolve():
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(source,target)
+    (outdir/'data.json').write_text(serialized+'\n',encoding='utf-8')
     (outdir/'index.html').write_text(page,encoding='utf-8')
     print(f'Report: {len(runs)} runs, {len(trends)} state comparisons; {outdir / "index.html"}')
     return data
