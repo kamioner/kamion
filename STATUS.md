@@ -5226,3 +5226,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba CLI B-799. Przy identycznych CSV powtórzenie pola początku zegara lub całej sekcji zmienia 13 czystych skoków na 13 zakłóconych. Osiem wariantów zwróciło 0. ADR 0333, HANDOVER i wcześniejsze raporty rozliczone w dowodach.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_pacing_attribution.py`.
+
+- Krok 3. Zaliczone 317 testów obejmujących cztery obowiązkowe bramki GIS i atrybucję. Obejrzano wykres prób i archiwum High clear/overcast. WYNIKI.md, reproduktor i dowody skopiowano do centralnych artefaktów z kontrolą SHA-256. Kafle do odświeżenia · 0.
+- Następny krok lidera po publikacji #12: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r194-s25/proba.ps1 -OutputDir artifacts/r194-repro`, następnie zlecić B-799 według WYNIKI.md.
