@@ -4592,3 +4592,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b725-s25 · poprawka
 - Ujemny CPU tła jest odczytywany jako brak wartości. ADR 0333 opisuje klasyfikację i pokrycie sondy. Zaliczone 209 testów atrybucji, w tym 50 przypadków macierzy CLI.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf, audio i dowody CLI.
+
+### codex-b725-s25 · bramki offline
+- Zaliczone 77 GIS w czterech bramkach, 259 perf oraz 418 audio (1 ostrzeżenie Welch). Wszystkie trzy zestawy zwróciły kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b725-s25/proba.py` i obejrzenie PNG atrybucji przed/po.
