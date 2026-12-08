@@ -5054,3 +5054,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wdrożono walidację obiektu manifestu, tablicy `shots` i obiektów ujęć. Testy `test_g3_poses.py` 61 zaliczonych, 6 pominiętych. Sonda potwierdziła 16 kodów 6 i kod 0 dla kontroli, wszystkie z 1 PNG i pustym stderr.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie testy perf i audio.
+
+- Krok 4. Gate 3 215 zaliczonych, 6 pominiętych na Windows. GIS 77/77, perf 269/269, audio 555/555. Obejrzano obie plansze przed i po oraz archiwalne ujęcia High clear/overcast z tej samej pozy G3.
+- Następny krok po zapisaniu raportu: `Copy-Item artifacts/codex-b775-s25 -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` i porównanie SHA-256 plików.
