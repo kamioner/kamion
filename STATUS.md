@@ -5435,3 +5435,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na ośmiu identycznych parach wejść CLI w clear i overcast uzyskano 80/2 → 80/2, 20/0 → 36/2, 0/null → 16/2, 20/0 → 36/0. Metryki ogólne zgodne we wszystkich próbach. Obejrzano dwie plansze przed/po i archiwalną planszę High. WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b817-s25`, potem próba High clear i overcast na istniejącym imporcie C według `artifacts/codex-b817-s25/WYNIKI.md`.
+
+## codex-backlog-r207-s25 · audyt nowych luk
+
+- Krok 1. Przeczytano reguły, rundę 206 i ADR 0080. Znaleziono ścieżkę wspólnego odczytu klatek oświetlenia i asfaltu, która sprawdza alfę po redukcji próbek przez Pillow. B-658 i B-703 włączają kontrolę, a B-820 dotyczy osobnego odczytu zacieków.
+- Następny krok po zapisaniu sondy. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r207-s25/proba.py`.
