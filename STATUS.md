@@ -4839,3 +4839,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b748-s25 · przekazanie
 - Obejrzano plansze przed i po oraz archiwum DrivingLab High clear/overcast. Dwie siatki 41 × 41 w każdym z 10 pól. Dowody i WYNIKI.md w artefaktach. Kafle do odświeżenia: 0. Świeże kadry RT pozostają UNVERIFIED.
 - Następny krok lidera po publikacji #12 — `git show f96acda26 -- tools/blender/truck/mirror_set_audit.py`, potem `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b748-s25/odbior-unity.ps1 -Etap przed` i analogicznie `-Etap po` na zintegrowanej rewizji.
+
+### codex-b750-s25 · rozpoznanie
+- ADR 0175, HANDOVER i raporty rundy 172 oraz B-747 wskazują otwarte B-750. W audycie trzy pomiary nadal wywołują min() na pustym zbiorze par.
+- Następny krok — `pwsh -NoProfile -File artifacts/codex-b750-s25/proba.ps1 -Etap przed`.
