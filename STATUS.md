@@ -5048,3 +5048,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 183, HANDOVER, ADR 0177 i kod potwierdzają otwarte B-776. Skaner nadal pomija nagłówek i czyta pomiary według pozycji.
 - Następny krok po dodaniu regresji (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/test_p99_spikes.py`.
+
+- Krok 2. Próby bazowe: kanoniczny ślad daje 2270 klatek, p99 33,57 ms i 5 skoków >40 ms, a zamiana kolumn daje 2270 klatek, p99 43,05 ms i 33 skoki. Nowe regresje: 16 oczekiwanych porażek, dotychczasowe 44 testy zaliczone.
+- Następny krok po wdrożeniu (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/test_p99_spikes.py`.
