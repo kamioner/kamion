@@ -160,6 +160,50 @@ def test_cli_requires_full_loudness_block_after_trimming(
     assert report.read_bytes() == previous
 
 
+@pytest.mark.parametrize(("amplitudes", "target"), [
+    ((0.0,), -18),
+    ((0.0,), -99),
+    ((0.00018,), -90),
+    ((0.0, 0.00018), -18),
+])
+def test_cli_refuses_programme_below_absolute_gate(amplitudes, target, tmp_path, monkeypatch, capsys):
+    fs = 48000
+    tone = np.sin(2 * np.pi * 997 * np.arange(2 * fs) / fs)
+    wavefiles = []
+    for index, amplitude in enumerate(amplitudes):
+        wav = tmp_path / f"part-{index}.wav"
+        sf.write(wav, tone * amplitude, fs, subtype="FLOAT")
+        wavefiles.append(str(wav))
+    out = tmp_path / "out"
+    monkeypatch.setattr(sys, "argv", [
+        "lufs_calibrate", *wavefiles, "--seg", "cab:0:2", "--current-db", "0",
+        "--target", str(target), "--out", str(out),
+    ])
+
+    def unexpected_call(*args, **kwargs):
+        pytest.fail("A programme below the gate must be rejected before FFmpeg and gain planning")
+
+    monkeypatch.setattr(lufs_calibrate, "ffmpeg_ebur128", unexpected_call)
+    monkeypatch.setattr(lufs_calibrate, "plan", unexpected_call)
+
+    with pytest.raises(SystemExit) as exc:
+        lufs_calibrate.main()
+    assert exc.value.code == 2
+    captured = capsys.readouterr()
+    assert "absolute loudness gate" in captured.err
+    assert not captured.out
+    assert not out.exists()
+
+    out.mkdir()
+    report = out / "calib_calib.json"
+    previous = b'{"previous": true}\n'
+    report.write_bytes(previous)
+    with pytest.raises(SystemExit) as exc:
+        lufs_calibrate.main()
+    assert exc.value.code == 2
+    assert report.read_bytes() == previous
+
+
 @pytest.mark.parametrize("ffmpeg_fails", [False, True])
 def test_cli_preserves_existing_wav_and_cleans_up_programme(ffmpeg_fails, tmp_path, monkeypatch):
     fs = 48000

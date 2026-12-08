@@ -10,8 +10,9 @@ Within the LUFS tolerance, keep the current gain and check the measured true pea
 Outside the tolerance, round the proposed gain to 0.01 dB and predict true peak using that gain.
 Both checks use the measured true peak at full precision.
 The concatenated programme must cover at least one 400 ms integrated loudness block.
+If no block clears the absolute loudness gate, exit 2 without a gain plan or report.
 Exit 0 = current level and peak accepted, 1 = adjustment within the gain range and peak ceiling,
-2 = the measured or predicted peak exceeds the ceiling, the proposed gain is out of range, or the arguments are invalid.
+2 = no measurable integrated loudness, peak above the ceiling, gain out of range, or invalid arguments.
 """
 from __future__ import annotations
 
@@ -114,6 +115,8 @@ def main() -> int:
                  f"requires at least {minimum_frames} frames ({block_seconds * 1000:g} ms minimum)")
     seg = np.concatenate(parts)
     m = pc_capture.measure(seg, fs, round_true_peak=False)
+    if m["lufs_integrated"] == pc_capture.NO_INTEGRATED_LOUDNESS:
+        ap.error("programme has no measurable integrated loudness: no block clears the absolute loudness gate")
     if len(a.wav) == 1:
         ff = ffmpeg_ebur128(a.wav[0], first, stop)
     else:
