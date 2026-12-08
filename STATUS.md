@@ -5235,3 +5235,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Pełne audio 664/664 po korekcie, jedno ostrzeżenie Welch. Zweryfikowano SHA kopii 12 artefaktów w katalogu centralnym. Unity, import i odświeżanie kafli: 0.
 - Następny krok lidera po publikacji #12: `git log --oneline 079ebc34f..codex-b797-s25`, po integracji użyć `pwsh scripts/record-drive.ps1 -Exe '<Kamion.exe po integracji>'` i sprawdzić B15#3 oraz B15#4 w logu i odsłuchu.
+
+## codex-b799-s25
+
+- Krok 1. Raporty rundy 194, HANDOVER i kod potwierdzają otwarte B-799. Próba przed zmianą dała kod 0 w sześciu przypadkach powtórzeń; wszystkie wydały liczniki D69, zależne od ostatniego wpisu.
+- Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tools/pcperf/tests/test_pacing_attribution.py`
+
+- Krok 2. Parser zachowuje powtórzenia zdekodowanych nazw w każdym obiekcie. Sprawdza tylko `recording` i `recording.windowStartRealtime_s`. Dodano osiem przypadków regresji oraz dopisek w ADR 0333.
+- Następny krok. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r194-s25/proba.ps1 -OutputDir artifacts/codex-b799-s25/dowody/po`
+
+- Krok 3. W próbie CLI wszystkie sześć powtórzeń dało kod 2 i samą diagnozę; dwie kontrole zachowały po 14 klatek i podziały 13/0 oraz 0/13. Sprawdzono zgodność SHA wejść CSV oraz obejrzano plansze wyników i archiwum High.
+- Następny krok. `Get-Content artifacts/codex-b799-s25/dowody/pytest*.log -Tail 10`
+
+- Krok 4. GIS i pcperf 781/781 przez wgpy.cmd, tools/perf 288/288 z katalogu narzędzia. Osobna próba frametimes.csv bez run.json dała kod 0, dwie klatki i jedno czyste przycięcie.
+- Następny krok po zakończeniu testów audio. `Get-Content artifacts/codex-b799-s25/dowody/pytest-audio.log -Tail 10`
+
+- Krok 5. Audio 664/664, jedno ostrzeżenie Welch. Zweryfikowano SHA kopii 112 plików dowodowych w katalogu centralnym. Świeże kadry High i przejazd Win64 mają status UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12. `git show 6ab94eae3`, następnie użyć istniejącego lub planowo nagranego przejazdu Win64 High zgodnie z WYNIKI.md.

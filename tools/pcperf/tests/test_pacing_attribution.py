@@ -678,6 +678,47 @@ def test_frames_csv_rejects_unusable_window_start(tmp_path, capsys, metadata):
     assert report["error"] in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("metadata, field_path", [
+    *[(f'{{"recording":{{"windowStartRealtime_s":{start},"windowStartRealtime_s":{end}}}}}',
+       "recording.windowStartRealtime_s") for start, end in [(20, 30), (30, 20), (20, 20)]],
+    *[(f'{{"recording":{{"windowStartRealtime_s":{start}}},"recording":{{"windowStartRealtime_s":{end}}}}}',
+       "recording") for start, end in [(20, 30), (30, 20)]],
+    (r'{"recording":{"windowStartRealtime_s":20,"windowStartRealtime_\u0073":30}}',
+     "recording.windowStartRealtime_s"),
+    (r'{"recording":{"windowStartRealtime_s":20},"recordin\u0067":{"windowStartRealtime_s":30}}',
+     "recording"),
+])
+def test_frames_csv_rejects_repeated_clock_members(tmp_path, capsys, metadata, field_path):
+    frames = tmp_path / "frames.csv"
+    frames.write_text("frame,t_s,frame_ms\n1,0.5,50\n", encoding="utf-8")
+    (tmp_path / "sysload.csv").write_text("t_game_s,cpu_other_pct\n21,2\n31,35\n", encoding="utf-8")
+    run_json = tmp_path / "run.json"
+    run_json.write_text('{"recording":{"windowStartRealtime_s":20}}', encoding="utf-8")
+    report_path = tmp_path / "pacing.json"
+    args = [str(tmp_path), "--offset-s", "0", "--json", str(report_path)]
+    assert pa.main(args) == 0
+    assert json.loads(report_path.read_text(encoding="utf-8"))["slow_clean"] == 1
+    capsys.readouterr()
+
+    run_json.write_text(metadata, encoding="utf-8")
+    assert pa.main(args) == 2
+    error = f"{run_json}: duplicate field {field_path}"
+    assert json.loads(report_path.read_text(encoding="utf-8")) == {
+        "status": "invalid_frame_clock", "error": error,
+    }
+    assert f"invalid_frame_clock: {error}" in capsys.readouterr().err
+
+
+def test_frames_csv_clock_validation_is_scoped_to_the_clock_path(tmp_path):
+    (tmp_path / "run.json").write_text(
+        r'{"recording":{"windowStartRealtime_\u0073":20,"notes":1,"notes":2},'
+        r'"windowStartRealtime_s":1,"windowStartRealtime_s":2,'
+        r'"extra":{"recording":1,"recording":2}}',
+        encoding="utf-8",
+    )
+    assert pa.window_start_s(tmp_path) == 20
+
+
 def test_missing_other_cpu_is_explicit_in_pacing_report(tmp_path, capsys):
     (tmp_path / "frametimes.csv").write_text(
         "t_s,frame_ms\n" + "".join(f"{t},50\n" for t in (10.2, 11.2, 12.2, 13.2, 14.2, 15.2, 16.2, 20.2)),

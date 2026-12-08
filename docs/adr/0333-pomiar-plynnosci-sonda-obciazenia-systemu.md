@@ -105,6 +105,11 @@ Wnioski:
   Przy braku lub błędzie metadanych CLI zwraca 2 oraz `invalid_frame_clock` w komunikacie i w żądanym raporcie JSON.
   Taki raport zawiera diagnozę pola. Starszy `frametimes.csv` ma już czas playera i działa bez `run.json`.
 
+- B-799. Dla `frames.csv` metadane muszą zawierać dokładnie jedno pole `recording` w korzeniu
+  i dokładnie jedno pole `windowStartRealtime_s` w tym obiekcie. Nazwy porównujemy po zdekodowaniu JSON.
+  Powtórzenie zwraca kod 2 i `invalid_frame_clock` z nazwą pliku oraz ścieżką powtórzonego pola.
+  Żądany JSON zastępuje wcześniejszy raport samą diagnozą.
+
 - B-419. Przed atrybucją CLI sprawdza granice okna na zegarze playera. Dolna granica musi być skończona,
   a górna może być nieograniczona. Błędne granice dają kod 2 i `invalid_time_window`. Poprawne okno bez
   prawidłowych klatek po korekcie zegara daje kod 2 i `no_frames_in_window`. Komunikat i żądany JSON

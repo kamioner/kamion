@@ -74,6 +74,14 @@ class FrameClockError(ValueError):
     pass
 
 
+class JsonObject(dict):
+    """Keep repeated decoded names for validation at the relevant object level."""
+
+    def __init__(self, pairs):
+        super().__init__(pairs)
+        self.duplicate_names = {name for name, count in Counter(name for name, _ in pairs).items() if count > 1}
+
+
 class FrameTimestampError(ValueError):
     def __init__(self, path: Path, line: int, value: str | None):
         self.path = path
@@ -182,13 +190,28 @@ def read_csv_records(
 def window_start_s(run: Path) -> float:
     """Return the -metrics recording start on the Unity realtimeSinceStartup clock."""
     p = run / "run.json"
-    error = f"{p}: frames.csv requires a finite, non-negative recording.windowStartRealtime_s"
+    clock_field = "windowStartRealtime_s"
+    clock_path = f"recording.{clock_field}"
+    error = f"{p}: frames.csv requires a finite, non-negative {clock_path}"
     try:
-        value = json.loads(p.read_text(encoding="utf-8"))["recording"]["windowStartRealtime_s"]
+        metadata = json.loads(p.read_text(encoding="utf-8"), object_pairs_hook=JsonObject)
+    except (OSError, ValueError) as exc:
+        raise FrameClockError(error) from exc
+    if not isinstance(metadata, JsonObject):
+        raise FrameClockError(error)
+    if "recording" in metadata.duplicate_names:
+        raise FrameClockError(f"{p}: duplicate field recording")
+    recording = metadata.get("recording")
+    if not isinstance(recording, JsonObject):
+        raise FrameClockError(error)
+    if clock_field in recording.duplicate_names:
+        raise FrameClockError(f"{p}: duplicate field {clock_path}")
+    value = recording.get(clock_field)
+    try:
         if isinstance(value, bool):
             raise TypeError("boolean recording start")
         start = float(value)
-    except (OSError, KeyError, ValueError, TypeError, OverflowError) as exc:
+    except (ValueError, TypeError, OverflowError) as exc:
         raise FrameClockError(error) from exc
     if not math.isfinite(start) or start < 0:
         raise FrameClockError(error)
