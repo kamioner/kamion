@@ -1,4 +1,7 @@
+from hashlib import sha256
+import struct
 import sys
+import zlib
 
 import numpy as np
 from PIL import Image, PngImagePlugin
@@ -188,8 +191,6 @@ def test_acceptance_rejects_repeated_rgb_frames(tmp_path, monkeypatch, capsys, s
         metadata.add_text("probe", "same RGB frame")
         with Image.open(clear) as source:
             frame = source.convert("RGBA" if encoding == "rgba" else "RGB")
-            if encoding == "rgba":
-                frame.putalpha(32)
             frame.save(overcast, pnginfo=metadata)
         assert clear.read_bytes() != overcast.read_bytes()
     argv = ["windscreen_measure", str(before), str(after), str(out)]
@@ -215,6 +216,84 @@ def test_acceptance_rejects_repeated_rgb_frames(tmp_path, monkeypatch, capsys, s
         windscreen_measure.main()
     assert error.value.code == 2
     assert {path.name: path.read_bytes() for path in out.iterdir()} == previous_outputs
+
+
+def write_16bit_frame(path, size, samples, *, alpha=False, color_key=None):
+    def chunk(name, data):
+        return struct.pack(">I", len(data)) + name + data + struct.pack(">I", zlib.crc32(name + data))
+
+    width, height = size
+    header = struct.pack(">IIBBBBB", width, height, 16, 6 if alpha else 2, 0, 0, 0)
+    trns = chunk(b"tRNS", struct.pack(">3H", *color_key)) if color_key else b""
+    pixel = struct.pack(f">{len(samples)}H", *samples)
+    pixels = zlib.compress((b"\x00" + pixel * width) * height)
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + trns
+                     + chunk(b"IDAT", pixels) + chunk(b"IEND", b""))
+
+
+@pytest.mark.parametrize("encoding, side, accepted", [
+    ("hidden-black", "after", False),
+    ("hidden-white", "after", False),
+    ("partial-alpha", "before", False),
+    ("used-trns", "after", False),
+    ("unused-trns", "after", True),
+    ("opaque-rgba", "after", True),
+    ("alpha16-below-full", "after", False),
+    ("alpha16-full", "after", True),
+    ("used-trns16", "after", False),
+    ("unused-trns16-same-high-byte", "after", True),
+])
+def test_acceptance_png_opacity(tmp_path, monkeypatch, capsys, encoding, side, accepted):
+    before, after, out, fresh = (tmp_path / name for name in ("before", "after", "out", "fresh"))
+    size = (192, 108)
+    lighting = ("clear", "overcast")
+    cameras = ("cab-driver", "cab-dash")
+    for root in (before, after):
+        for light_index, light in enumerate(lighting):
+            for camera_index, camera in enumerate(cameras):
+                gray = 96 + 32 * light_index + camera_index
+                write_frame(root, f"High-{light}", camera, size, gray=gray)
+    args = ["windscreen_measure", str(before), str(after), str(out), "--tier", "High",
+            "--lighting", *lighting, "--cameras", *cameras]
+    monkeypatch.setattr(sys, "argv", args)
+    windscreen_measure.main()
+    capsys.readouterr()
+    baseline = {path.name: sha256(path.read_bytes()).digest() for path in out.iterdir()}
+    assert len(baseline) == 9
+    assert len((out / "measure.txt").read_text(encoding="utf-8").splitlines()[1:]) == 4
+
+    path = tmp_path / side / "High-overcast" / "cab-driver.png"
+    color = (128, 128, 128)
+    native_color = (0x8080,) * 3
+    if encoding.startswith("alpha16"):
+        alpha = 65534 if encoding == "alpha16-below-full" else 65535
+        write_16bit_frame(path, size, (*native_color, alpha), alpha=True)
+    elif encoding.endswith("trns16") or encoding == "unused-trns16-same-high-byte":
+        key = native_color if encoding == "used-trns16" else (0x8081,) * 3
+        write_16bit_frame(path, size, native_color, color_key=key)
+    elif encoding.endswith("-trns"):
+        key = color if encoding == "used-trns" else (129, 128, 128)
+        Image.new("RGB", size, color).save(path, transparency=key)
+    else:
+        frame = Image.new("RGBA", size, (*color, 255))
+        altered_pixel = {"hidden-black": (0, 0, 0, 0), "hidden-white": (255, 255, 255, 0),
+                         "partial-alpha": (*color, 254), "opaque-rgba": (*color, 255)}
+        frame.putpixel((91, 61), altered_pixel[encoding])
+        frame.save(path)
+
+    for destination in (fresh, out):
+        monkeypatch.setattr(sys, "argv", [*args[:3], str(destination), *args[4:]])
+        if accepted:
+            windscreen_measure.main()
+            assert {p.name: sha256(p.read_bytes()).digest() for p in destination.iterdir()} == baseline
+        else:
+            with pytest.raises(SystemExit) as error:
+                windscreen_measure.main()
+            assert error.value.code == 2
+            assert (f"High-overcast/cab-driver: PNG must be fully opaque ({side}): {path}"
+                    in capsys.readouterr().err)
+            assert not fresh.exists()
+            assert {p.name: sha256(p.read_bytes()).digest() for p in out.iterdir()} == baseline
 
 
 @pytest.mark.parametrize("side, source_light, target_light, single_weather, reencode", [

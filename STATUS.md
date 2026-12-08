@@ -4745,3 +4745,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b742-s25 · rozpoznanie
 - B-742 potwierdzony w gałęzi `79109c88e`, HANDOVER i raportach. Odbiór szyby przekazuje zdekodowane RGB bez sprawdzenia alfy. ADR 0341 i raport rundy 168 wyznaczają macierz High clear/overcast.
 - Następny krok — dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_windscreen_measure.py`.
+
+### codex-b742-s25 · regresje
+- Przed zmianą 6 oczekiwanych odrzuceń zakończyło się pomiarem, 33 kontrole przeszły. Test duplikatów RGB używa pełnej alfy, żeby dalej mierzył odrębną bramkę.
+- Następny krok — podłączyć `scripts/png_opacity.py` i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_windscreen_measure.py`.
