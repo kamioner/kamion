@@ -167,7 +167,8 @@ def test_csv_syntax_replaces_gate_report(tmp_path, capsys, name, shift, source, 
 
     assert pa.main(args) == 2
     captured = capsys.readouterr()
-    error = f"{path}: CSV line {line}: unexpected end of data"
+    reason = """',' expected after '"'""" if location == "header" else "unexpected end of data"
+    error = f"{path}: CSV line {line}: {reason}"
     assert not captured.out
     assert captured.err == f"invalid_csv_syntax: {error}\n"
     assert json.loads(output.read_text(encoding="utf-8")) == {

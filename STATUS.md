@@ -4920,3 +4920,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Wspólny iterator CSV waliduje składnię nagłówka i rekordów oraz zapamiętuje fizyczną linię początku. Dodano 8 prób regresyjnych i zapisano kontrakt w ADR 0333.
 - Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Powtórzono 24 wywołania CLI i obejrzano plansze przed i po. W próbie nagłówka parser trafia na następny cudzysłów i zgłasza brak przecinka w linii 1. Skorygowano oczekiwany tekst w czterech próbach nagłówka.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
