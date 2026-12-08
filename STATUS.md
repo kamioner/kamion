@@ -4839,3 +4839,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b748-s25 · przekazanie
 - Obejrzano plansze przed i po oraz archiwum DrivingLab High clear/overcast. Dwie siatki 41 × 41 w każdym z 10 pól. Dowody i WYNIKI.md w artefaktach. Kafle do odświeżenia: 0. Świeże kadry RT pozostają UNVERIFIED.
 - Następny krok lidera po publikacji #12 — `git show f96acda26 -- tools/blender/truck/mirror_set_audit.py`, potem `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b748-s25/odbior-unity.ps1 -Etap przed` i analogicznie `-Etap po` na zintegrowanej rewizji.
+
+### codex-b751-s25 · rozpoznanie
+- Runda 172 i ADR 0148 opisują domyślne okna. Przegląd HANDOVER, raportów i kodu potwierdził otwarte B-751. Wycięcie NumPy nadal skraca okno bez aktualizacji podpisu.
+- Następny krok — `pwsh -NoProfile -File artifacts/codex-b751-s25/proba.ps1 -Etap przed` na WAV 23 i 26 s z rundy 172.
