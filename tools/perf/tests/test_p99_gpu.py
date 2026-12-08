@@ -181,3 +181,44 @@ def test_invalid_elapsed_time_rejects_run_and_keeps_later_runs(
     captured = capsys.readouterr()
     assert captured.out == control.out
     assert captured.err == f"{bad}: line {line}: invalid t_s {raw} (expected a finite time)\n"
+
+
+@pytest.mark.parametrize(
+    ("previous", "current"),
+    [("24.9000", "24.8000"), ("27.3673", "27.3600"), ("27.3673", "24.9000")],
+)
+def test_elapsed_order_rejects_backwards_time_and_keeps_later_runs(
+    tmp_path, capsys, previous, current
+):
+    bad = tmp_path / "bad.csv"
+    bad.write_text(
+        HEADER.rstrip("\n") + ',note\n1,0,16,5,0,"warm\nup"\n'
+        f"2,{previous},50,7,45\n3,{current},50,7,45\n4,28,16,5,30\n",
+        encoding="utf-8",
+    )
+    good = tmp_path / "good.csv"
+    good.write_text(HEADER + WARMUP + "3,25,50,7,45\n", encoding="utf-8")
+
+    p99_gpu.main([str(good)])
+    control = capsys.readouterr()
+
+    assert p99_gpu.main([str(bad), str(good)]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == control.out
+    assert captured.err == (
+        f"{bad}: line 5: t_s moved backwards from {previous!r} to {current!r}\n"
+    )
+
+
+def test_elapsed_order_accepts_equal_times_after_csv_rounding(tmp_path, capsys):
+    path = tmp_path / "frametimes.csv"
+    path.write_text(
+        HEADER + WARMUP + "3,24.9000,16,5,0\n4,25.0000,50,7,45\n5,25.0000,16,5,30\n",
+        encoding="utf-8",
+    )
+
+    assert p99_gpu.main([str(path)]) is None
+    captured = capsys.readouterr()
+    assert "gpu 2/2 samples" in captured.out
+    assert "spikes gpu>33.3 1/1" in captured.out
+    assert captured.err == ""

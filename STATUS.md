@@ -4703,3 +4703,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b738-s25 · rozpoznanie
 - B-738 jest otwarte. HANDOVER, raport rundy 166, historia pliku i ADR 0177 potwierdzają obsługę skończonych wartości bez sprawdzania kolejności.
 - Następny krok — z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/test_p99_gpu.py -k elapsed_order`.
+
+### codex-b738-s25 · reprodukcja
+- Przed poprawką trzy regresje kolejności nie przeszły. Równe znaczniki przeszły. Test cofnięcia używa również rekordu wieloliniowego przed wadliwą linią.
+- Następny krok — po dodaniu walidacji z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/test_p99_gpu.py`.
