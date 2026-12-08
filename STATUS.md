@@ -4940,3 +4940,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Po korekcie próbki testowej voice_qa 48/48. Obejrzano planszę spektrogramów i archiwalne kadry High clear oraz overcast. Skopiowano WYNIKI.md i dowody do centralnych artefaktów i sprawdzono SHA-256. Unity/Win64 i świeże kadry #12 pozostają UNVERIFIED. Kafle 0.
 - Następny krok lidera po publikacji #12: `git log --oneline 059e3b90e..codex-b758-s25`, następnie integracja i odsłuch Win64 według WYNIKI.md.
+
+## codex-b761-s25 · B-761
+
+- Krok 1. Sprawdzono HANDOVER, raporty i ADR 0230/0271. Kod na bazie be2c3c44a pomija każdy status inny niż `LOKALNIE`. Generatory tabel D67 i dane z rundy 177 potwierdzają tylko ten status.
+- Następny krok po wdrożeniu walidacji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/licenses/tests/test_stage_sources.py`.
