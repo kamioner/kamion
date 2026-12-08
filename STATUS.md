@@ -5365,3 +5365,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Testy agregatora D3D i cztery wymagane pliki GIS zaliczone 351/351 w 73,90 s.
 - Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests; Pop-Location`.
+
+- Testy perf uruchomione z tools/perf zaliczone 288/288, a testy audio przez test-audio.ps1 zaliczone 644/644 z jednym ostrzeżeniem okna Welch.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b809-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r201-s25/dowody/d3d/kontrola'`.
