@@ -5082,3 +5082,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, HANDOVER i raport rundy 185. Baza f35393953. Zakres obejmuje propozycje B-783+ z dowodami offline.
 - Następny krok: `rg --files scripts tools tests` i porównanie kandydatów z BACKLOG oraz dotychczasowymi WYNIKI.md.
+
+- Krok 2. Wybrano dwie sondy: powtórzenie istniejącego numeru klatki w atrybucji D69 i podwójną deklarację rewizji w planie D3D. Przeczytano ADR 0333 i 0291 oraz wcześniejsze zgłoszenia dotyczące tych analizatorów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-backlog-r186-s25/proba.py artifacts/codex-backlog-r186-s25/dowody`.
