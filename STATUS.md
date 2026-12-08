@@ -4694,3 +4694,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Dopuszczona rozbieżność klasy oznacza pomiar informacyjny. Raport zachowuje metryki, wynik porównania i wypisuje warunek niespełniony przez konfigurację.
 - Macierz CLI: 12/12 zaliczonych. Sonda przed/po potwierdziła te same metryki i kody wyjścia w 10 próbach.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b736-s25 · odbiór i przekazanie
+- PCPerf i cztery bramki budżetowe GIS: 662 zaliczone. Audio: 426 i jedno ostrzeżenie Welch. `tools/perf`: 259. Wszystkie trzy zestawy zwróciły kod 0.
+- Obejrzano PNG przed/po i archiwalne High clear/overcast. WYNIKI.md, pomiary i logi skopiowano do centralnych artefaktów. Kafle do odświeżenia: brak. Unity, player i generatory świata: 0 uruchomień.
+- Następny krok lidera po publikacji #12 — `git show ca5466975`, potem próba na kopii pomiaru playera według `artifacts/codex-b736-s25/WYNIKI.md`.
