@@ -5142,3 +5142,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Audyt rozpoznaje 0–3 spacje w obu kierunkach. Pakiet licencji 92/92. Sześć prób rundy 188 dało oczekiwane wyniki po poprawce. Audyt repozytorium 4581/4581 i bajtowo identyczny JSON przed/po.
 - Następny krok: `Get-Content artifacts/codex-b788-s25/dowody/pytest-*.log -Tail 10`, zakończyć testy i obejrzeć plansze dowodowe.
+
+- Krok 4. Zweryfikowano sześć wejść i wyników, obejrzano plansze PNG przed/po i sprawdzono SHA-256 źródłowych kadrów High clear/overcast. GIS 77/77, perf 285/285. Kafle 0.
+- Następny krok: `Get-Content artifacts/codex-b788-s25/dowody/pytest-audio.log -Tail 10`, po zakończeniu audio uzupełnić WYNIKI.md i skopiować artefakty.
