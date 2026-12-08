@@ -4736,3 +4736,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b740-s25 · bramki offline
 - Audio przez test-audio.ps1: 434 zaliczone, jedno ostrzeżenie Welch. Cztery bramki GIS: 77 zaliczonych. tools/perf: 263 zaliczone. Wszystkie kody 0.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b740-s25/proba.py artifacts/codex-b740-s25/dowody`.
+
+### codex-b740-s25 · odbiór i przekazanie
+- CLI odrzuca każdy z czterech wariantów ucięcia w obu stanach katalogu. Kontrola zachowuje 52 wiersze, cztery wcześniejsze sumy SHA-256, pitch 1,50 i stuk 2,75 ms.
+- Obejrzano wykresy i archiwalne kadry DrivingLab High clear/overcast. WYNIKI.md, skrypt, logi i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0. Świeże Unity i player #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12 — `git diff dcd302d99..codex-b740-s25`, potem odsłuch w DrivingLab i porównanie High clear/overcast według WYNIKI.md.
