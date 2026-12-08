@@ -4819,3 +4819,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Obejrzano mapy trafień przed/po i archiwum DrivingLab High clear/overcast. Mapa porównawcza identyczna bajt w bajt. Licznik potwierdził 440 622 promienie domyślnie i 0 dla odwróconych obu osi, teraz z kodem 1.
 - Raport i dowody skopiowane do centralnych artefaktów. SHA-256 zgodny dla 52 kopii. Świeże kadry Unity UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 — `git show 34b3ce428 -- tools/blender/truck/front_leak.py`, potem odbiór truck-34 High clear i overcast według WYNIKI.md.
+
+### codex-backlog-r172-s25 · rozpoznanie
+- Przeczytano reguły i raport rundy 171. Zapisano inwentarz centralnych raportów do porównania.
+- Następny krok — `git log -10 --oneline` dla plików kandydatów i porównanie trafień z wcześniejszymi rundami.
