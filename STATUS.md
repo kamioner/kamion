@@ -5187,3 +5187,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda przed/po potwierdza PASS/0 → kod 2 dla 1e309. Raporty dla 100 i 125 ms są identyczne bajtowo. PCPerf 689/689, wymagane GIS 77/77, tools/perf 288/288. Obejrzano PNG CLI przed/po i archiwum High clear/overcast. Starsze oryginalne ślady playera odrzucono wcześniej w walidacji wejścia.
 - Następny krok: `Get-Content artifacts/codex-b791-s25/dowody/pytest-audio.log -Tail 12`, potem opublikować WYNIKI.md w obu katalogach artefaktów.
+
+- Krok 4. Audio 624/624 z jednym ostrzeżeniem Welch. Raport i dowody opublikowano w obu katalogach artefaktów. SHA-256 zweryfikowano dla 61 plików. Unity i regeneracja kafli: 0.
+- Następny krok lidera po publikacji #12: git log --oneline 09c7933ba..codex-b791-s25, po integracji pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b791-s25/proba.ps1 -RunDir '<zapis Win64 High60 #12>' -OutDir artifacts/b791-odbior-12.
