@@ -5283,3 +5283,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md z B-801, kryteriami odbioru i TOP-20 rundy 196. Zweryfikowano SHA-256 kopii raportu i dowodów. Kafle do odświeżenia 0. Świeże kadry #12 mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r196-s25/WYNIKI.md'` i zlecić B-801 w osobnym worktree.
+
+## codex-b801-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 196 i ADR 0240/0174. HANDOVER, raporty i kod wskazują otwarte B-801. Sonda przed zmianą potwierdziła 6/6 kodów 1 z tracebackiem i 3/3 zachowane stare raporty `measured`.
+- Następny krok po wdrożeniu. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/rendering/test_thin_shadow_audit.py`.
