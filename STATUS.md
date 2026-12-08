@@ -4593,3 +4593,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 24 wywołania CLI. Obie kopie w clear i overcast dają kod 1 zamiast 0 i jeden wynik zamiast trzech. Kontrola zachowuje 87,5% i jedną przerwę. Obejrzano plansze przed i po oraz archiwum High.
 - 830 zaliczonych (audyt i GIS 153, audio 418, perf 259). WYNIKI.md i dowody skopiowane do centralnych artifacts/codex-b724-s25. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `git show edb7d8d14`, następnie odbiór High clear i overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-b727-s25 · rozpoznanie
+- B-727 otwarte na bazie a5e1a58c8. Osiem prób High clear i overcast potwierdziło kod 0 i n=1 dla czarnego pola i czarnego kadru oraz kod 2 dla białego kadru.
+- Następny krok: `rg -n 'def measure_pixels|road_share|require_road' scripts/road-sky-metrics.py`.
