@@ -5181,3 +5181,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, raporty i HANDOVER. B-792 otwarty. Lokalna sonda Gate 3 potwierdziła `PASS/0` i 1 zmierzony materiał dla `[null,5,5]`, `FAIL/1` dla `[5,5,5]` i `PASS/0` dla `[128,128,128]`.
 - Następny krok po wdrożeniu walidacji: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gate3/test_albedo.py`.
+
+- Krok 2. Audyt waliduje `base_color_srgb` przed pomiarem. JSON i Markdown wskazują nazwę, ścieżkę i pole, a błędny kolor jest pomijany w statystykach. Dodano regresje CLI.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tests/gate3`.
