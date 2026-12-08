@@ -12,6 +12,8 @@ decode_error flag and audio_decode_error instead of measurements. A WAV with an
 integrity error has an invalid_wav flag and wav_integrity_error instead of measurements.
 --strict writes the report and exits 1 for any of these errors, including missing
 or repeated EL manifest paths.
+Import checks are informational. Android inherits defaultSettings when its platform
+override is absent. Vehicle clip banks are expected to use that inheritance.
 For generated surface clips, rms_reference gives the expected path for that perspective.
 rms_comparison is compared or missing_reference. If the reference has no measurements,
 rms_delta_db is blank.
@@ -72,11 +74,11 @@ def family(path: Path) -> str:
     return "vehicle_fx"
 
 
-def sample_settings(meta: str, indent: int, key: str) -> dict:
+def sample_settings(meta: str, indent: int, key: str) -> dict[str, str] | None:
     lines = meta.splitlines()
     header = " " * indent + key + ":"
     if header not in lines:
-        return {}
+        return None
     settings = {}
     for line in lines[lines.index(header) + 1:]:
         if not line.startswith(" " * (indent + 2)):
@@ -91,29 +93,33 @@ def import_info(path: Path, loop: bool | None, bank: str) -> dict:
     if not meta_path.is_file():
         return {"import_check": "missing_meta"}
     meta = meta_path.read_text(encoding="utf-8")
-    default = sample_settings(meta, 2, "defaultSettings")
-    pc = sample_settings(meta, 4, "Standalone")
+    default = sample_settings(meta, 2, "defaultSettings") or {}
+    pc = sample_settings(meta, 4, "Standalone") or {}
     formats = {"ElevenLabs": "1", "Generated": "2", "Voice": "1"}
     vehicle_clip = path.relative_to(AUDIO).parts[1:2] == ("Clips",)
     gps_clip = path.relative_to(AUDIO).parts[:2] == ("Voice", "Gps")
     expected_bank = (vehicle_clip and bank in ("ElevenLabs", "Generated")) or gps_clip
     result = "manifest_conflict" if loop is None else "policy_unknown"
     if expected_bank and loop is not None:
+        android_override = sample_settings(meta, 4, "Android")
+        android = default if android_override is None else android_override
         expected_shared = {"sampleRateSetting": "0", "preloadAudioData": "1"}
-        expected_default = {
+        expected_android = {
             **expected_shared,
             "loadType": "1" if loop else "0",
             "compressionFormat": "2" if loop else formats[bank],
         }
         if not loop and bank in ("ElevenLabs", "Voice"):
-            expected_default["quality"] = "0.7" if bank == "ElevenLabs" else "0.6"
+            expected_android["quality"] = "0.7" if bank == "ElevenLabs" else "0.6"
         expected_pc = {**expected_shared, "loadType": "0", "compressionFormat": "0", "quality": "1"}
         mismatches = [
             f"{label}.{field}={actual.get(field, 'missing')} (expected {value})"
-            for label, actual, expected in (("default", default, expected_default), ("pc", pc, expected_pc))
+            for label, actual, expected in (("Android", android, expected_android), ("pc", pc, expected_pc))
             for field, value in expected.items()
             if actual.get(field) != value
         ]
+        if vehicle_clip and android_override is not None:
+            mismatches.append("Android override present (expected inheritance from defaultSettings)")
         for field, value in (("forceToMono", "1"), ("loadInBackground", "0")):
             if f"  {field}: {value}" not in meta.splitlines():
                 mismatches.append(f"{field} (expected {value})")
