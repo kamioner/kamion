@@ -4818,3 +4818,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b747-s25 · bramki offline
 - GIS 77, audio 437 (jedno ostrzeżenie Welch), perf 263, audyt wyposażenia 38. Wszystkie polecenia zakończone kodem 0. Testy CLI potwierdzają pełną ścieżkę wejścia i zachowanie istniejących raportów.
 - Następny krok — skopiować `artifacts/codex-b747-s25` do centralnych artefaktów i porównać kopie przez `Get-FileHash`.
+
+### codex-b747-s25 · przekazanie
+- WYNIKI.md i dowody skopiowane do centralnych artefaktów. Zweryfikowano SHA-256 129 kopii. Offline PASS. Świeże kadry Unity UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 — `git diff 695df6162..codex-b747-s25`, potem odbiór DrivingLab High clear/overcast według WYNIKI.md.
