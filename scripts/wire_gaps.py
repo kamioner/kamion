@@ -19,10 +19,12 @@ Missing, unreadable, transparent or mismatched frames are reported to stderr and
 The command exits with status 1 if any camera fails validation or no cameras are discovered.
 --require-wire also returns status 1 if any checked camera has no measurable wire sample.
 In that mode, identical decoded RGB in on and solid invalidates the camera before measurement.
+Identical ordered triples of decoded RGB across camera IDs invalidate every camera in the group.
 Valid triples are reported even when their sample is empty.
 Usage: uv run --project tools/worldgen --with scipy python scripts/wire_gaps.py [--require-wire] <dir_on> <dir_off> <dir_solid> [cam ...]
 """
 import argparse
+import hashlib
 import json
 import sys
 from contextlib import ExitStack
@@ -54,7 +56,7 @@ def luminance_units(image):
     return 2126 * rgb[..., 0] + 7152 * rgb[..., 1] + 722 * rgb[..., 2]
 
 
-def measure(on, off, solid, *, require_wire=False):
+def _read_frames(on, off, solid, *, require_wire):
     with ExitStack() as stack:
         frames = {}
         for role, path in {"on": on, "off": off, "solid": solid}.items():
@@ -79,7 +81,15 @@ def measure(on, off, solid, *, require_wire=False):
             raise FrameSizeMismatch(f"frame dimensions differ: {sizes}")
         if require_wire and ImageChops.difference(frames["on"], frames["solid"]).getbbox() is None:
             raise DuplicateWireFrames(f"identical decoded RGB in on PNG: {on} and solid PNG: {solid}")
-        lo, lf, ls = map(luminance_units, frames.values())
+        return frames
+
+
+def measure(on, off, solid, *, require_wire=False):
+    return _measure_frames(_read_frames(on, off, solid, require_wire=require_wire))
+
+
+def _measure_frames(frames):
+    lo, lf, ls = map(luminance_units, frames.values())
     solid_darkening = lf - ls
     darkening = lf - lo
     expected = (solid_darkening > 12 * LUMA_SCALE) & (5 * solid_darkening > lf)
@@ -142,7 +152,7 @@ def main():
     parser = argparse.ArgumentParser(description="Measure wire continuity in on/off/solid renders.")
     parser.add_argument(
         "--require-wire", action="store_true",
-        help="require a measurable wire sample and distinct on/solid RGB pixels for each camera",
+        help="require a measurable wire sample, distinct on/solid RGB pixels, and independent camera triples",
     )
     parser.add_argument("dir_on", type=Path)
     parser.add_argument("dir_off", type=Path)
@@ -159,6 +169,10 @@ def main():
         return 1
 
     status = 0
+    results = []
+    camera_groups = {}
+    if args.require_wire:
+        cams = dict.fromkeys(cams)
     for cam in cams:
         frames = {role: directory / f"{cam}.png" for role, directory in directories.items()}
         missing = {role: path for role, path in frames.items() if not path.is_file()}
@@ -168,10 +182,31 @@ def main():
             status = 1
             continue
         try:
-            result = measure(*frames.values(), require_wire=args.require_wire)
+            images = _read_frames(*frames.values(), require_wire=args.require_wire)
         except (FrameReadError, FrameSizeMismatch, DuplicateWireFrames) as error:
             print(f"{cam}: {error}", file=sys.stderr)
             status = 1
+            continue
+        if args.require_wire:
+            # Keep compact fingerprints in role order and compare decoded content, including dimensions.
+            signature = tuple((image.size, hashlib.sha256(image.tobytes()).digest()) for image in images.values())
+            camera_groups.setdefault(signature, {})[cam] = frames
+        results.append((cam, _measure_frames(images)))
+
+    duplicates = set()
+    for group in camera_groups.values():
+        if len(group) < 2:
+            continue
+        duplicates.update(group)
+        details = "; ".join(
+            f"{cam}: " + ", ".join(f"{role} PNG: {path}" for role, path in paths.items())
+            for cam, paths in group.items()
+        )
+        print(f"duplicate decoded RGB on/off/solid triple across cameras: {details}", file=sys.stderr)
+        status = 1
+
+    for cam, result in results:
+        if cam in duplicates:
             continue
         print(cam, json.dumps(result))
         if args.require_wire and result["wire_px"] == 0:

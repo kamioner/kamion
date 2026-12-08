@@ -475,6 +475,63 @@ def test_require_wire_measures_invisible_wire(camera_folders):
     assert (metrics["wire_px"], metrics["coverage_pct"], metrics["gaps_bright_bg"]) == (80, 0.0, 1)
 
 
+@pytest.mark.parametrize(
+    ("encoding", "cameras", "distinct_by"),
+    [
+        ("RGB", (), "role_order"),
+        ("RGBA", ("c-independent", "a-gap", "b-good"), "rgb"),
+    ],
+)
+def test_require_wire_rejects_duplicate_camera_triples(camera_folders, encoding, cameras, distinct_by):
+    folders = camera_folders.values()
+    for role, folder in camera_folders.items():
+        source_role = {"on": "solid", "solid": "on"}.get(role, role) if distinct_by == "role_order" else role
+        with Image.open(camera_folders[source_role] / "b-good.png") as frame:
+            independent = frame.convert("RGB")
+        if distinct_by == "rgb" and role == "on":
+            # Change full RGB without changing the luma of this background pixel.
+            independent.putpixel((0, 0), (197, 170, 229))
+        independent.save(folder / "c-independent.png")
+        for camera in ("a-gap", "b-good"):
+            path = folder / f"{camera}.png"
+            with Image.open(path) as frame:
+                rgb = frame.convert("RGB")
+            rgb.save(path)
+
+    control = run_cli(folders, "--require-wire", *cameras)
+    assert control.returncode == 0
+    assert control.stderr == ""
+    control_metrics = dict(line.split(maxsplit=1) for line in control.stdout.splitlines())
+    assert set(control_metrics) == {"a-gap", "b-good", "c-independent"}
+    gap = json.loads(control_metrics["a-gap"])
+    assert (gap["wire_px"], gap["coverage_pct"], gap["gaps_bright_bg"]) == (80, 87.5, 1)
+
+    for folder in folders:
+        source = folder / "b-good.png"
+        target = folder / "a-gap.png"
+        if encoding == "RGB":
+            target.write_bytes(source.read_bytes())
+        else:
+            with Image.open(source) as frame:
+                frame.convert("RGBA").save(target)
+
+    rejected = run_cli(folders, "--require-wire", *cameras)
+    assert rejected.returncode == 1
+    assert rejected.stdout.splitlines() == [f"c-independent {control_metrics['c-independent']}"]
+    (diagnostic,) = rejected.stderr.splitlines()
+    assert "duplicate decoded RGB on/off/solid triple across cameras" in diagnostic
+    for camera in ("a-gap", "b-good"):
+        assert f"{camera}:" in diagnostic
+        for role, folder in camera_folders.items():
+            assert f"{role} PNG: {folder / (camera + '.png')}" in diagnostic
+    assert "c-independent" not in diagnostic
+
+    diagnostic_mode = run_cli(folders, *cameras)
+    assert diagnostic_mode.returncode == 0
+    assert diagnostic_mode.stderr == ""
+    assert len(diagnostic_mode.stdout.splitlines()) == 3
+
+
 def test_require_wire_compares_rgb_even_when_full_frame_luma_matches(camera_folders):
     solid = camera_folders["solid"] / "b-good.png"
     with Image.open(solid) as frame:

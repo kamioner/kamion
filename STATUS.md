@@ -4580,3 +4580,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - 16 prób CLI na archiwalnym High. Cztery rozbieżności wymiarów zmieniły kod 0 na 1 i zachowały JSON. Oryginały zachowały 2/2 w każdej pogodzie i wszystkie metryki. Obejrzano PNG przed/po.
 - Zaliczone 125 światła/GIS, 259 perf i 418 audio (1 ostrzeżenie Welch). WYNIKI.md i dowody skopiowano do centralnego katalogu artifacts/codex-b722-s25 i sprawdzono SHA-256. Kafle do odświeżenia: brak.
 - Następny krok lidera po publikacji #12: `git show c4c593f92`, a następnie kontrola High clear/overcast na istniejącym imporcie według WYNIKI.md.
+
+### codex-b724-s25 · rozpoznanie
+- B-724 otwarte na bazie 9dc50d124. Historia, HANDOVER i raporty potwierdzają tylko B-704. Lokalna próba z PNG rundy 159 dała kod 0 i trzy wyniki po podmianie.
+- Następny krok po wdrożeniu grupowania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py`.
+
+### codex-b724-s25 · poprawka
+- Tryb rygorystyczny grupuje trójki po wymiarach i RGB w kolejności ról, odrzuca całą grupę kopii i wypisuje wszystkie ID oraz ścieżki. Dopisano kontrakt do ADR 0022 i regresje RGB/RGBA, wykrywania i jawnej listy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b724-s25 · odbiór i przekazanie
+- 24 wywołania CLI. Obie kopie w clear i overcast dają kod 1 zamiast 0 i jeden wynik zamiast trzech. Kontrola zachowuje 87,5% i jedną przerwę. Obejrzano plansze przed i po oraz archiwum High.
+- 830 zaliczonych (audyt i GIS 153, audio 418, perf 259). WYNIKI.md i dowody skopiowane do centralnych artifacts/codex-b724-s25. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `git show edb7d8d14`, następnie odbiór High clear i overcast na istniejącym imporcie według WYNIKI.md.
