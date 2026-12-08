@@ -4728,3 +4728,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b740-s25 · reprodukcja
 - Osiem regresji przed zmianą nie przeszło. Większe ucięcia publikują raport, pojedynczy brakujący bajt daje ogólny błąd NumPy dla suwu i traceback dla stuku.
 - Następny krok — po dodaniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/audio/tests/test_wiper_timing.py`.
+
+### codex-b740-s25 · walidacja PCM
+- Wspólny odczyt suwu i stuku porównuje licznik bajtów przed konwersją próbek. Obie ścieżki kończą audyt kodem 1 przed zapisem. ADR 0355 opisuje warunek. Testy audytu: 45 zaliczonych.
+- Następny krok — `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie bramki GIS i testy z `tools/perf`.
