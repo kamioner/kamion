@@ -5198,3 +5198,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby potwierdziły kod 0 przy restarcie wyprzedzającym gotowość do jazdy o 1000 ms oraz kod 0 i wyciszenie 1505 próbek hamulca dla fazy AMT 3.9. Wejścia i kody zapisano lokalnie.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_startup_trace.py tools/audio/tests/test_telemetry0232_refresh.py tools/audio/tests/test_synth0232.py`.
+
+- Krok 3. GIS 77/77, startup 35/35, audio 73/73. Rozdzielono testy po błędzie zbierania w łącznym przebiegu. Obejrzano planszę prób i cztery archiwalne kadry Unity High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-backlog-r192-s25/WYNIKI.md`, następnie publikacja dowodów i sprawdzenie SHA-256 kopii.
