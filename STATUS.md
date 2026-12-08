@@ -4937,3 +4937,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Bramki GIS 77/77, przechwyt audio 32/32, licencje 66/66. Obejrzano archiwum High w obu pogodach i bazowe plansze. Skorygowano kolumnę z listą etapów na planszy atrybucji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-backlog-r177-s25/proba.py')`, następnie sprawdzić PNG i kopię raportu.
+
+- Krok 4. Powtórzono próbę i obejrzano poprawioną planszę. Raport, reproduktor i dowody skopiowano do centralnych artefaktów. SHA-256 kopii potwierdzono. Świeże kadry i odbiór Win64 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -LiteralPath 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r177-s25/WYNIKI.md'`, następnie zlecić B-760 i B-761 oddzielnie.
