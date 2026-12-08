@@ -5246,3 +5246,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. W próbie CLI wszystkie sześć powtórzeń dało kod 2 i samą diagnozę; dwie kontrole zachowały po 14 klatek i podziały 13/0 oraz 0/13. Sprawdzono zgodność SHA wejść CSV oraz obejrzano plansze wyników i archiwum High.
 - Następny krok. `Get-Content artifacts/codex-b799-s25/dowody/pytest*.log -Tail 10`
+
+- Krok 4. GIS i pcperf 781/781 przez wgpy.cmd, tools/perf 288/288 z katalogu narzędzia. Osobna próba frametimes.csv bez run.json dała kod 0, dwie klatki i jedno czyste przycięcie.
+- Następny krok po zakończeniu testów audio. `Get-Content artifacts/codex-b799-s25/dowody/pytest-audio.log -Tail 10`
