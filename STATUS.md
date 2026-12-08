@@ -5339,3 +5339,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda lokalna odtworzyła 2 rekordy w kontroli i 1 w każdej kolejności tytułów z kolizją. Zamiana kolejności zmienia zachowanego autora z 101 na 102.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/refs/test_open_sources.py`.
+
+- Krok 3. Kategorie i geosearch używają klucza `cm<pageid>`, a brak identyfikatora obsługuje skrót pełnego tytułu. Przejście ze starszego klucza zachowuje zgodny plik i ujęcia. Testy `test_open_sources.py` przeszły 54/54.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/refs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

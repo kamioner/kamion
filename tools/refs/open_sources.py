@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from hashlib import sha256
 from html import unescape
 from pathlib import Path
 
@@ -204,6 +205,42 @@ def _commons_cand(title, ii, lat=None, lon=None, pageid=None):
     }
 
 
+def _commons_title_id(title):
+    return "cm-title-" + sha256(title.encode("utf-8")).hexdigest()
+
+
+def _commons_hit_candidate(hit, infos):
+    title = hit["title"]
+    if title not in infos:
+        return None
+    pageid = hit.get("pageid")
+    candidate = _commons_cand(title, infos[title], hit.get("lat"), hit.get("lon"), pageid)
+    if candidate and not pageid:
+        candidate["id"] = _commons_title_id(title)
+    return candidate
+
+
+def _resolve_commons_id(candidate, entries):
+    """Reuse an older key only when the manifest identifies the same file."""
+    title = candidate["title"]
+    title_id = _commons_title_id(title)
+    cid = candidate["id"]
+
+    def same_file(entry):
+        return (entry.get("license_key") in rc.LICENSES
+                and entry.get("title") == title
+                and entry.get("page_url") == candidate["page_url"]
+                and candidate["file_url"] and entry.get("file_url") == candidate["file_url"])
+
+    if cid == title_id:
+        page_ids = [key for key, entry in entries.items() if re.fullmatch(r"cm[0-9]+", key) and same_file(entry)]
+        if len(page_ids) == 1:
+            cid = page_ids[0]
+    aliases = [key for key in (title_id, "cm" + rc.safe_name(title))
+               if key != cid and key in entries and same_file(entries[key])]
+    return cid, aliases
+
+
 def commons_candidates(p, http, radius=700):
     """list=geosearch around the shot (File: namespace) + imageinfo/extmetadata per file."""
     body = http.get_json(CM_API, {
@@ -211,29 +248,26 @@ def commons_candidates(p, http, radius=700):
         "gsradius": min(int(radius), 10000), "gslimit": 50, "gsnamespace": 6})
     hits = (body.get("query") or {}).get("geosearch", [])
     infos = _commons_imageinfo(http, [h["title"] for h in hits])
-    out = []
-    for h in hits:
-        ii = infos.get(h["title"])
-        c = _commons_cand(h["title"], ii, h.get("lat"), h.get("lon"), h.get("pageid")) if ii else None
-        if c:
-            out.append(c)
-    return out
+    return [candidate for hit in hits if (candidate := _commons_hit_candidate(hit, infos))]
 
 
 def commons_category_candidates(http, category, limit=200):
     """Files of Category:<name> (cmtype=file), licence from extmetadata. Returns (exists, [cand])."""
-    titles, cont = [], {}
-    while len(titles) < limit:
+    hits, cont = [], {}
+    while len(hits) < limit:
         body = http.get_json(CM_API, {"action": "query", "format": "json", "list": "categorymembers",
                                       "cmtitle": f"Category:{category}", "cmtype": "file", "cmlimit": 100, **cont})
-        titles += [m["title"] for m in (body.get("query") or {}).get("categorymembers", [])]
+        hits.extend((body.get("query") or {}).get("categorymembers", []))
         cont = body.get("continue") or {}
         if not cont:
             break
-    infos = _commons_imageinfo(http, titles[:limit])
-    pid = {}
-    out = [c for t in titles[:limit] if t in infos and (c := _commons_cand(t, infos[t])) and pid.setdefault(c["id"], 1)]
-    return bool(titles), out
+    hits = hits[:limit]
+    infos = _commons_imageinfo(http, [hit["title"] for hit in hits])
+    out = {}
+    for hit in hits:
+        if candidate := _commons_hit_candidate(hit, infos):
+            out.setdefault(candidate["id"], candidate)
+    return bool(hits), list(out.values())
 
 
 # ---------------------------------------------------------------- Openverse (CC only)
@@ -258,7 +292,10 @@ def openverse_candidates_for_query(http, q, page_size=20):
 
 def fetch_text_source(source, items, fn, http, outdir, per_item=8, max_total=150, now=None, log=print):
     """items: [(label, fn(http) -> [cand])]. Pseudo shots (nr 100+i) = query/category; manifest as usual."""
-    entries = rc.load_manifest(Path(outdir) / "manifest.jsonl")
+    outdir = Path(outdir)
+    manifest_path = outdir / "manifest.jsonl"
+    entries = rc.load_manifest(manifest_path)
+    resolve_id = _resolve_commons_id if source == "commons" else None
     pseudo, n_rej, n_new = [], 0, 0
     for i, (label, getter) in enumerate(items):
         shot = {"nr": 100 + i, "type": "query", "place": label}
@@ -276,23 +313,18 @@ def fetch_text_source(source, items, fn, http, outdir, per_item=8, max_total=150
                 if key == rc.LICENSE_REVIEW_REQUIRED:
                     log(f"[{source}] skip {c['id']!r}: {key}")
                 continue
-            if taken >= per_item or n_new >= max_total:
+            if taken >= per_item or (n_new >= max_total and resolve_id is None):
                 break
             taken += 1
-            c["file"] = f"{rc.safe_name(c['id'])}{c.get('ext', '.jpg')}"
-            dest = Path(outdir) / c["file"]
-            if c["id"] in entries and dest.exists():
-                entries[c["id"]]["shots"] = sorted(set(entries[c["id"]].get("shots", [])) | {shot["nr"]})
+            entry, downloaded = rc.store_candidate(source, c, key, {shot["nr"]}, entries, outdir, http, log, now,
+                                                   resolve_id=resolve_id, allow_download=n_new < max_total)
+            if not downloaded:
                 continue
-            sha, size = rc.adopt_or_download(http, c, dest, log, source)
-            if sha is None:
-                continue
-            entries[c["id"]] = rc.make_entry(source, c, key, sha, size, {shot["nr"]}, now)
-            entries[c["id"]]["query"] = label
+            entry["query"] = label
             n_new += 1
             if n_new % 3 == 0:
-                rc.write_manifest(Path(outdir) / "manifest.jsonl", entries)
-    rc.write_manifest(Path(outdir) / "manifest.jsonl", entries)
+                rc.write_manifest(manifest_path, entries)
+    rc.write_manifest(manifest_path, entries)
     log(f"[{source}] licence-rejected {n_rej}, new downloads {n_new}, requests {http.requests_made}")
     return entries, pseudo
 
@@ -316,15 +348,16 @@ def run(args, http=None, points=None, now=None):
               "panoramax": lambda p, h: panoramax_candidates(p, h, args.radius or 80),
               "commons": lambda p, h: commons_candidates(p, h, args.radius or 700)}[src]
         entries, _ = rc.fetch_for_points(src, pts, fn, http, outdir, per_point=args.per_point, max_total=args.max,
-                                         azimuth_tol=args.azimuth_tol if src != "commons" else None, now=now)
+                                         azimuth_tol=args.azimuth_tol if src != "commons" else None, now=now,
+                                         resolve_id=_resolve_commons_id if src == "commons" else None)
         n = rc.montages_for(src, pts, entries, outdir, art)
         print(f"montages: {n} -> {art}")
         if src == "commons" and args.categories:
             cats = []
             for c in args.category or COMMONS_CATEGORIES:
                 cats.append((f"Category:{c}", lambda h, c=c: commons_category_candidates(h, c)[1]))
-            e2, pseudo = fetch_text_source("commons", cats, None, http, outdir, per_item=args.per_item, max_total=args.max, now=now)
-            print(f"category montages: {rc.montages_for('commons-cat', pseudo, e2, outdir, art / 'categories')}")
+            entries, pseudo = fetch_text_source("commons", cats, None, http, outdir, per_item=args.per_item, max_total=args.max, now=now)
+            print(f"category montages: {rc.montages_for('commons-cat', pseudo, entries, outdir, art / 'categories')}")
         return entries
     if src == "openverse":
         qs = args.query or OPENVERSE_QUERIES

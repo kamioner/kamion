@@ -299,8 +299,33 @@ def adopt_or_download(http, cand, dest: Path, log, source, stats=None):
         return None, 0
 
 
+def store_candidate(source, cand, lic_key, shots, entries, outdir, http, log, now, stats=None,
+                    *, resolve_id=None, allow_download=True):
+    """Reuse an existing file or store an accepted candidate, preserving its shot links."""
+    cid, aliases = resolve_id(cand, entries) if resolve_id else (str(cand["id"]), [])
+    previous = [entries[key] for key in (cid, *aliases) if key in entries]
+    for old in previous:
+        shots = shots.union(old.get("shots", []))
+    entry = next((old for old in previous if (outdir / old["file"]).is_file()), None)
+    downloaded = entry is None
+    if downloaded:
+        if not allow_download:
+            return None, False
+        cand = dict(cand, id=cid, file=f"{safe_name(cid)}{cand.get('ext', '.jpg')}")
+        sha, size = adopt_or_download(http, cand, outdir / cand["file"], log, source, stats)
+        if sha is None:
+            return None, False
+        entry = make_entry(source, cand, lic_key, sha, size, shots, now)
+    else:
+        entry = dict(entry, id=cid, shots=sorted(shots))
+    for alias in aliases:
+        del entries[alias]
+    entries[cid] = entry
+    return entry, downloaded
+
+
 def fetch_for_points(source, points, candidates_fn, http, outdir: Path, per_point=3, max_total=150,
-                     azimuth_tol=None, now=None, log=print):
+                     azimuth_tol=None, now=None, log=print, resolve_id=None):
     """For each shot: candidates -> licence gate -> nearest/best `per_point` -> download once -> manifest.
 
     candidates_fn(point, http) -> [cand] with id, lat, lon, heading, date, author, license (raw text), license_url,
@@ -332,17 +357,11 @@ def fetch_for_points(source, points, candidates_fn, http, outdir: Path, per_poin
             stats["points_with_hits"] += 1
         for _, cid, c, key in good[:per_point]:
             chosen.setdefault(cid, (c, key, set()))[2].add(p["nr"])
-    for cid, (c, key, shots) in sorted(chosen.items())[:max_total]:
-        c["file"] = f"{safe_name(cid)}{c.get('ext', '.jpg')}"
-        dest = outdir / c["file"]
-        old = entries.get(cid)
-        if old and dest.exists():
-            old["shots"] = sorted(set(old.get("shots", [])) | shots)
+    for _, (c, key, shots) in sorted(chosen.items())[:max_total]:
+        _, downloaded = store_candidate(source, c, key, shots, entries, outdir, http, log, now, stats,
+                                        resolve_id=resolve_id)
+        if not downloaded:
             continue
-        sha, size = adopt_or_download(http, c, dest, log, source, stats)
-        if sha is None:
-            continue
-        entries[cid] = make_entry(source, c, key, sha, size, shots, now)
         stats["downloaded"] += 1
         if stats["downloaded"] % 10 == 0:
             write_manifest(manifest_path, entries)  # survive a killed run
