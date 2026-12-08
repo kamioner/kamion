@@ -56,6 +56,12 @@ przed miksem i resamplingiem. Licznik w obu torach uwzględnia próbki o amplitu
 
 ## Korekta true peak (s25)
 
+Audyt `clip_audit.py` wykrywa powtórzone pola sprawdzanej polityki importu GPS (B-777).
+Sprawdza jawny `Android` lub dziedziczone `defaultSettings` oraz `Standalone`.
+Także przy identycznych wartościach podaje ścieżkę .meta, sekcję, pole i wszystkie wartości
+w kolejności zapisu. Diagnostyka trafia na stderr oraz do `import_check` i `import_meta_error` w CSV.
+`--strict` zwraca kod 1 po zapisaniu pomiarów możliwych do odczytania klipów.
+
 Po wygenerowaniu lub odtworzeniu klipów wykonaj `tools/audio/clip_audit.py --output <CSV>`, przekaż CSV do
 `tools/audio/limit_clip_peaks.py <CSV>` i powtórz audyt. Dla jednorazowych WAV PCM16 próg wynosi −1 dBTP.
 Użyj pełnego CSV. Korektor sprawdza SHA-256 kwalifikujących się plików i stosuje maksimum z pomiaru 4×

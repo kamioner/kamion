@@ -11,9 +11,11 @@ have no audio measurements. Clips that cannot be opened or decoded have a
 decode_error flag and audio_decode_error instead of measurements. A WAV with an
 integrity error has an invalid_wav flag and wav_integrity_error instead of measurements.
 --strict writes the report and exits 1 for any of these errors, including missing
-or repeated EL manifest paths.
-Import checks are informational. Android inherits defaultSettings when its platform
-override is absent. Vehicle clip banks are expected to use that inheritance.
+or repeated EL manifest paths and ambiguous GPS import metadata.
+Repeated checked GPS fields are reported in import_check and import_meta_error
+alongside the audio measurements. Other import policy mismatches are informational.
+Android inherits defaultSettings when its platform override is absent. Vehicle clip
+banks are expected to use that inheritance.
 For generated surface clips, rms_reference gives the expected path for that perspective.
 rms_comparison is compared or missing_reference. If the reference has no measurements,
 rms_delta_db is blank.
@@ -74,35 +76,49 @@ def family(path: Path) -> str:
     return "vehicle_fx"
 
 
-def sample_settings(meta: str, indent: int, key: str) -> dict[str, str] | None:
-    lines = meta.splitlines()
+def sample_settings(
+    lines: list[str], indent: int, key: str
+) -> tuple[dict[str, str], dict[str, list[str]]] | None:
     header = " " * indent + key + ":"
     if header not in lines:
         return None
     settings = {}
+    repeated = {}
+    field_indent = " " * (indent + 2)
     for line in lines[lines.index(header) + 1:]:
-        if not line.startswith(" " * (indent + 2)):
+        if not line or line.lstrip().startswith("#"):
+            continue
+        if not line.startswith(field_indent):
             break
-        field, _, value = line.strip().partition(": ")
+        if line.startswith(field_indent + " "):
+            continue
+        field, separator, value = line[len(field_indent):].partition(":")
+        if not separator:
+            continue
+        value = value.strip()
+        if field in settings:
+            repeated.setdefault(field, [settings[field]]).append(value)
         settings[field] = value
-    return settings
+    return settings, repeated
 
 
 def import_info(path: Path, loop: bool | None, bank: str) -> dict:
     meta_path = path.with_name(path.name + ".meta")
     if not meta_path.is_file():
         return {"import_check": "missing_meta"}
-    meta = meta_path.read_text(encoding="utf-8")
-    default = sample_settings(meta, 2, "defaultSettings") or {}
-    pc = sample_settings(meta, 4, "Standalone") or {}
+    lines = [line.rstrip() for line in meta_path.read_text(encoding="utf-8").splitlines()]
+    default, default_repeated = sample_settings(lines, 2, "defaultSettings") or ({}, {})
+    pc, pc_repeated = sample_settings(lines, 4, "Standalone") or ({}, {})
     formats = {"ElevenLabs": "1", "Generated": "2", "Voice": "1"}
     vehicle_clip = path.relative_to(AUDIO).parts[1:2] == ("Clips",)
     gps_clip = path.relative_to(AUDIO).parts[:2] == ("Voice", "Gps")
     expected_bank = (vehicle_clip and bank in ("ElevenLabs", "Generated")) or gps_clip
     result = "manifest_conflict" if loop is None else "policy_unknown"
+    import_errors = []
     if expected_bank and loop is not None:
-        android_override = sample_settings(meta, 4, "Android")
-        android = default if android_override is None else android_override
+        android_override = sample_settings(lines, 4, "Android")
+        android, android_repeated = (default, default_repeated) if android_override is None else android_override
+        android_section = "defaultSettings" if android_override is None else "Android"
         expected_shared = {"sampleRateSetting": "0", "preloadAudioData": "1"}
         expected_android = {
             **expected_shared,
@@ -112,25 +128,34 @@ def import_info(path: Path, loop: bool | None, bank: str) -> dict:
         if not loop and bank in ("ElevenLabs", "Voice"):
             expected_android["quality"] = "0.7" if bank == "ElevenLabs" else "0.6"
         expected_pc = {**expected_shared, "loadType": "0", "compressionFormat": "0", "quality": "1"}
-        mismatches = [
-            f"{label}.{field}={actual.get(field, 'missing')} (expected {value})"
-            for label, actual, expected in (("Android", android, expected_android), ("pc", pc, expected_pc))
-            for field, value in expected.items()
-            if actual.get(field) != value
-        ]
+        mismatches = []
+        for label, section, actual, repeated, expected in (
+            ("Android", android_section, android, android_repeated, expected_android),
+            ("pc", "Standalone", pc, pc_repeated, expected_pc),
+        ):
+            for field, value in expected.items():
+                if gps_clip and field in repeated:
+                    values = ", ".join(repeated[field])
+                    import_errors.append(f"{meta_path.relative_to(ROOT).as_posix()}: {section}.{field} repeated: {values}")
+                    del actual[field]
+                elif actual.get(field) != value:
+                    mismatches.append(f"{label}.{field}={actual.get(field, 'missing')} (expected {value})")
         if vehicle_clip and android_override is not None:
             mismatches.append("Android override present (expected inheritance from defaultSettings)")
         for field, value in (("forceToMono", "1"), ("loadInBackground", "0")):
-            if f"  {field}: {value}" not in meta.splitlines():
+            if f"  {field}: {value}" not in lines:
                 mismatches.append(f"{field} (expected {value})")
-        result = " | ".join(mismatches) or "ok"
-    return {
+        result = " | ".join(import_errors + mismatches) or "ok"
+    info = {
         "import_check": result,
         "default_load_type": default.get("loadType"),
         "default_format": default.get("compressionFormat"),
         "pc_load_type": pc.get("loadType"),
         "pc_format": pc.get("compressionFormat"),
     }
+    if import_errors:
+        info["import_meta_error"] = " | ".join(import_errors)
+    return info
 
 
 def wav_integrity_error(path: Path) -> str | None:
@@ -316,7 +341,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--strict", action="store_true",
-                        help="exit 1 for EL manifest, audio decode, or RIFF/WAVE integrity errors after writing the CSV")
+                        help="exit 1 for EL manifest, audio decode, RIFF/WAVE integrity, or ambiguous GPS import "
+                             "metadata errors after writing the CSV")
     args = parser.parse_args()
     paths = sorted(p for p in AUDIO.rglob("*") if p.is_file() and p.suffix.lower() in (".wav", ".ogg"))
     entries, conflicts = el_entries()
@@ -326,6 +352,7 @@ def main() -> None:
     path_keys = {path.relative_to(ROOT).as_posix(): path for path in paths}
     rows = []
     measured_rows = []
+    import_errors = False
     for key, path in path_keys.items():
         conflict = key in conflicts
         try:
@@ -343,6 +370,9 @@ def main() -> None:
                 row["flags"].append("el_manifest_conflict")
         else:
             measured_rows.append(row)
+            if error := row.get("import_meta_error"):
+                print(f"GPS import metadata error: {error}", file=sys.stderr)
+                import_errors = True
         if conflict:
             row["el_manifest_locations"] = conflict_locations[key]
         rows.append(row)
@@ -376,7 +406,7 @@ def main() -> None:
     print(f"{len(paths)} clips: {counts}; {args.output}")
     coverage = f"EL manifest: {len(required) - len(missing)}/{len(required)} present, {len(missing)} missing"
     print(f"{coverage}, {len(conflicts)} conflicting paths" if conflicts else coverage)
-    if args.strict and (missing or conflicts or len(measured_rows) != len(paths)):
+    if args.strict and (missing or conflicts or import_errors or len(measured_rows) != len(paths)):
         raise SystemExit(1)
 
 
