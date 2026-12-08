@@ -24,11 +24,11 @@ Przy każdym kroku zapisz `OK` albo `BŁĄD`. Przy błędzie opisz miejsce, kier
 
 | Pozycja | Wynik |
 |---|---|
-| Wariant, rewizja, hash treści i SHA paczki oraz oferty ODbL | `UNVERIFIED` |
-| Komplet scen w logu playera, sucha próba pakowania i próba rozpakowania | `UNVERIFIED` |
+| Wariant, rewizja, hash treści i SHA paczki oraz oferty ODbL | 81 kafli (etapy 1 i 2), rewizja `c4ba86cd503d`, hash treści `326a5ef9fd32`, oferta ODbL SHA-256 `24aff831…c9a4` (5 326 565 B). Planowana paczka `kamion-0.1.0-c4ba86cd50-regions-326a5ef9fd32-win64.zip` (268 plików, 42 535,8 MB przed kompresją); SHA ZIP `UNVERIFIED` do zapisu paczki po odbiorze. |
+| Komplet scen w logu playera, sucha próba pakowania i próba rozpakowania | Build 08.12 02:37: `Succeeded`, 0 błędów, 6 ostrzeżeń, 12 804 s. `build12-scope.py --mode scenes`: 81/81, `missingInLog` i `unexpectedInLog` puste. Sucha próba OK (`artifacts/build12-s25/package-build12-dry-run.txt`). Rozpakowanie `UNVERIFIED`. |
 | B-218, pierwsza jazda na placu. Wynik sześciu kroków dla klawiatury i sześciu dla pada | `UNVERIFIED` |
 | Szwy, ciągłość korytarzy, KRTG i cztery bramki budżetowe na danych końcowych | `UNVERIFIED` |
-| High clear/overcast przed i po, lista kamer i oceny | `UNVERIFIED` |
+| High clear/overcast przed i po, lista kamer i oceny | VQA etapu 2 po reimporcie 07.12 22:40: 12 punktów × clear/overcast × bez sąsiada/z sąsiadem, fail=0; przegląd szwów integ4 i trzech UNVERIFIED bez dziur i uskoków. Uwaga: w `dk8-s8-jeroniki/edge-north` pas trawy między S8 a łącznicą (właściwość kafla). Ocena właściciela `UNVERIFIED`. |
 | 34 przebiegi porównawcze #11 i dodatkowe przejazdy #12. Podać sprzęt, klasyfikację i liczbę PASS/FAIL/INVALID. | `UNVERIFIED` |
 
 Procedura integracji, komendy i warunki pomiaru są w [planie buildu #12](BUILD-12.md).
