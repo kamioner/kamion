@@ -5362,3 +5362,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Próby offline potwierdziły brak kwalifikacji szczegółów instancji w Gate 3 i akceptację krycia 0/128 w kompozycji SBS. Dane wejściowe, raporty i planszę zapisano w artefaktach rundy.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3 tests/gis/test_sbs_gate3.py tests/gis/test_sbs_photometry.py.
+
+- Odbiór offline zakończony. GIS/SBS 168 zaliczonych, Gate 3 242 zaliczone i 6 pominiętych przez warunek POSIX. Obejrzano PNG High clear/overcast po zmianie wejścia. Raport i 141 plików towarzyszących skopiowano centralnie, 142/142 zgodnych SHA-256.
+- B-811 i B-812 są gotowe do osobnego zlecenia po publikacji #12. Kafle do odświeżenia: 0. Następny krok lidera: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r202-s25/WYNIKI.md'.
