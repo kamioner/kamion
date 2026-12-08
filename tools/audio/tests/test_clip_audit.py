@@ -17,6 +17,66 @@ import clip_audit
 RATE = 48_000
 
 
+@pytest.mark.parametrize("bank", ["Voice/Gps", "Generated/Clips/sfx", "ElevenLabs/Clips/engine/ext"])
+def test_android_import_policy_csv(tmp_path, monkeypatch, bank):
+    audio = tmp_path / "Audio"
+    gps = bank == "Voice/Gps"
+    clip = audio / bank / ("probe.wav" if gps else "probe_loop.wav")
+    clip.parent.mkdir(parents=True)
+    manifest = audio / "ElevenLabs/el_manifest.json"
+    manifest.parent.mkdir(exist_ok=True)
+    manifest.write_text('{"clips": [], "sfx": []}', encoding="utf-8")
+    time = np.arange(RATE // 10) / RATE
+    sf.write(clip, 0.1 * np.sin(2 * np.pi * 1000 * time), RATE, subtype="PCM_16")
+    meta = clip.with_suffix(".wav.meta")
+    output = tmp_path / "audit.csv"
+    monkeypatch.setattr(clip_audit, "ROOT", tmp_path)
+    monkeypatch.setattr(clip_audit, "AUDIO", audio)
+    monkeypatch.setattr(sys, "argv", ["clip_audit.py", "--output", str(output), "--strict"])
+
+    def settings(indent, load, codec, quality):
+        return "".join(" " * indent + line + "\n" for line in (
+            "sampleRateSetting: 0", "preloadAudioData: 1", f"loadType: {load}",
+            f"compressionFormat: {codec}", f"quality: {quality}",
+        ))
+
+    default_values = (0, 1, 0.6) if gps else (1, 2, 1)
+
+    def run(android=None, default=default_values, pc_codec=0):
+        meta.write_text(
+            "AudioImporter:\n  defaultSettings:\n" + settings(4, *default)
+            + "  platformSettingOverrides:\n    Standalone:\n" + settings(6, 0, pc_codec, 1)
+            + ("    Android:\n" + settings(6, *android) if android is not None else "")
+            + "  forceToMono: 1\n  loadInBackground: 0\n",
+            encoding="utf-8",
+        )
+        clip_audit.main()
+        with output.open(encoding="utf-8-sig", newline="") as stream:
+            row, = csv.DictReader(stream)
+        return row
+
+    inherited = run()
+    assert inherited["import_check"] == "ok"
+    assert run(pc_codec=2)["import_check"] == "pc.compressionFormat=2 (expected 0)"
+    if gps:
+        assert run(android=(0, 1, 0.6)) == inherited
+        assert run(android=(0, 1, 0.6), default=(1, 2, 1))["import_check"] == "ok"
+        assert run(default=(0, 1, 0.4))["import_check"] == "Android.quality=0.4 (expected 0.6)"
+        assert run(android=(0, 1, 0.4))["import_check"] == "Android.quality=0.4 (expected 0.6)"
+        bad = run(android=(1, 2, 0.6))
+        assert bad.pop("import_check") == (
+            "Android.loadType=1 (expected 0) | Android.compressionFormat=2 (expected 1)"
+        )
+        inherited.pop("import_check")
+        assert bad == inherited
+    else:
+        message = "Android override present (expected inheritance from defaultSettings)"
+        assert run(android=default_values)["import_check"] == message
+        assert run(android=(0, 1, 1))["import_check"] == (
+            "Android.loadType=0 (expected 1) | Android.compressionFormat=1 (expected 2) | " + message
+        )
+
+
 @pytest.mark.parametrize("channels", [1, 2], ids=["mono", "stereo"])
 @pytest.mark.parametrize(
     ("amplitude", "seconds", "window", "lufs_range"),
