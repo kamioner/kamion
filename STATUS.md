@@ -5085,3 +5085,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Kontrola i obie uszkodzone macierze High przed poprawką zwróciły kod 0, cztery wiersze pomiarów i dziewięć plików. W świeżych i istniejących katalogach wszystkie SHA-256 zgadzały się z kontrolą.
 - Następny krok po wdrożeniu walidacji chunków: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py`.
+
+- Krok 3. Dodano strumieniową kontrolę struktury PNG i CRC do końca IEND, przed dekodowaniem przez Pillow. Testy analizatora 52/52, w tym obie strony i tryby, niepełny IEND i błędne piksele przy zgodnym CRC.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b782-s25/proba.ps1 po`, następnie testy GIS, perf i audio oraz przegląd archiwalnych PNG.

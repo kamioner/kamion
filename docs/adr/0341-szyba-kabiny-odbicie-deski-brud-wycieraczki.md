@@ -222,3 +222,11 @@ Odtworzenie wizualne: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -Tier Hi
 Fazy 0,25, 0,50 i 0,75 obejmują suw w górę, nawrót i powrót. Diagnostyka
 `-Rq 'rq_wet=1,rq_glassdbg=4'` pokazuje film w R i krople w G. Pomiar i kadry są w
 `artifacts/codex-wiper-phase-s25/WYNIKI.md`.
+
+## Dopisek B-782 · integralność PNG na wejściu pomiaru
+
+`tools/rendering/windscreen_measure.py` sprawdza strukturę i CRC wszystkich chunków
+oraz kompletność ostatniego chunku IEND. Następnie dekoduje piksele przez Pillow
+i w trybie odbioru sprawdza również nieprzezroczystość (B-742). Błędny kadr
+w macierzy lub pojedynczej parze kończy pomiar kodem 2 przed zapisem wyników.
+Komunikat wskazuje pogodę, kamerę, stronę porównania, ścieżkę i przyczynę.
