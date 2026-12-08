@@ -4639,3 +4639,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b730-s25 · rozpoznanie
 - Raport rundy 162 i HANDOVER potwierdzają otwarte B-730. Oba czytniki atrybucji używają `DictReader`, który uzupełnia krótkie rekordy i przyjmuje nadmiarowe pola.
 - Następny krok: `git diff -- tools/pcperf/pacing_attribution.py tools/pcperf/tests/test_pacing_attribution.py docs/adr/0333-pomiar-plynnosci-sonda-obciazenia-systemu.md` po dodaniu wspólnej walidacji szerokości.
+
+### codex-b730-s25 · walidacja rekordów
+- Wspólny czytnik sprawdza długość przed mapowaniem kolumn i filtrowaniem czasu. Kod 2 zapisuje `invalid_csv_width` z początkiem rekordu oraz obiema szerokościami. ADR 0333 opisuje regułę.
+- Pakiet atrybucji: 214 testów zaliczonych, w tym 12 kombinacji formatu, źródła i mutacji, kontrola cytowania oraz skrócony rekord poza oknem.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

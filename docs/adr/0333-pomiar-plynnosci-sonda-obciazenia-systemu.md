@@ -131,6 +131,13 @@ Wnioski:
   jego wierszy. Powtórzenie zwraca kod 2 i `duplicate_csv_columns` z nazwą pliku i listą powielonych pól.
   Żądany JSON zastępuje poprzedni raport diagnozą bez liczników D69.
 
+- B-730. Każdy rekord w wybranym CSV klatek i w pliku sondy musi mieć tyle pól, ile nagłówek.
+  Walidacja szerokości odbywa się przed interpretacją pól, także przed wyborem okna klatek.
+  Puste linie pozostają separatorami. Cytowany przecinek i jawne puste pole wchodzą do szerokości
+  rekordu zgodnie ze składnią CSV. Niezgodność daje kod 2 i `invalid_csv_width`. Komunikat
+  oraz JSON podają ścieżkę, fizyczną linię początku rekordu oraz oczekiwaną i odczytaną liczbę pól.
+  Raport błędu zastępuje wcześniejszy JSON wskazany przez `--json`.
+
 - B-441. `seconds_sampled` oraz `seconds_contended` liczą po jednej jednostce na przedział sondy pokrywający
   dowolny moment wybranego okna na zegarze playera. Raport używa tej samej reguły co atrybucja klatki: obowiązuje
   pierwsza próbka kończąca się w tym momencie lub później, z tolerancją do 2,5 s. Próbka z końcem po `--t-max`
