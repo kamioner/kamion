@@ -4979,3 +4979,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda CLI przed i po dała 0 → 1 dla brakującego ready Maczki w linii 5. Kontrola 0 → 0, odrzucenie 1 → 1. Sprawdzono 8 par sond w JSON i tekście, obejrzano planszę i archiwalne kadry High.
 - Testy streamingu i GIS: 264/264. Następny krok: `Push-Location tools/perf; cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q; Pop-Location`.
+
+- Krok 4. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Perf 263/263, audio 495/495 z ostrzeżeniem Welch. Unity i generator 0 uruchomień, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `git log --oneline 18146e673..codex-b766-s25`, następnie odbiór High/60 i visual-qa według WYNIKI.md.
