@@ -15,7 +15,8 @@ Usage:
   uv run --no-project python tools/pcperf/pacing_attribution.py <run_dir> [--threshold-ms 40] [--other-cpu 10]
       [--offset-s 0.5] [--t-min 10] [--t-max N] [--json out.json]
 Exit: 0 = attribution completed; 2 = input missing, frame-time or other-CPU threshold, offset or frame clock invalid,
-time window invalid or empty, invalid frame or sysload timestamp, invalid frame duration in the window,
+time window invalid or empty, invalid frame or sysload timestamp, invalid or duplicate frame number,
+invalid frame duration in the window,
 duplicate input columns used by attribution, invalid CSV syntax, mismatched CSV record width,
 or conflicting sysload samples.
 All thresholds are WORKING_VALUE (s24, one machine: i5-10400F / GTX 1070).
@@ -37,7 +38,7 @@ from typing import TextIO
 
 
 FRAME_FILES = ("frames.csv", "frametimes.csv")
-FRAME_FIELDS = ("t_s", "frame_ms")
+FRAME_FIELDS = ("t_s", "frame_ms", "frame")
 SYSLOAD_FIELDS = ("t_game_s", "cpu_other_pct", "cpu_game_pct", "game_fg", "fg_name",
                   "gpu_pstate", "gpu_util_pct", "top_other")
 
@@ -112,6 +113,22 @@ class FrameDurationError(ValueError):
         self.line = line
         self.value = value
         super().__init__(f"{path}: CSV line {line}: frame_ms={value!r} must be a finite, positive duration")
+
+
+class FrameNumberError(ValueError):
+    def __init__(self, path: Path, line: int, value: str):
+        self.path = path
+        self.line = line
+        self.value = value
+        super().__init__(f"{path}: CSV line {line}: frame={value!r} must be an integer")
+
+
+class DuplicateFrameError(ValueError):
+    def __init__(self, path: Path, frame: int, first_line: int, repeated_line: int):
+        self.path = path
+        self.frame = frame
+        self.lines = [first_line, repeated_line]
+        super().__init__(f"{path}: duplicate frame={frame} (CSV lines {first_line} and {repeated_line})")
 
 
 class SysloadTimestampError(ValueError):
@@ -190,7 +207,17 @@ def read_frames(run: Path, t_min: float = 0.0, t_max: float = math.inf) -> list[
                 validate_csv_columns(header, p, FRAME_FIELDS)
                 # Boot diagnostics already use the player clock.
                 shift = window_start_s(run) if name == "frames.csv" else 0.0
+                first_lines: dict[int, int] = {}
                 for index, (line, row) in enumerate(read_csv_records(rows, p, header)):
+                    if "frame" in row:
+                        frame_value = row["frame"]
+                        try:
+                            frame = int(frame_value)
+                        except ValueError as exc:
+                            raise FrameNumberError(p, line, frame_value) from exc
+                        first_line = first_lines.setdefault(frame, line)
+                        if first_line != line:
+                            raise DuplicateFrameError(p, frame, first_line, line)
                     timestamp = row.get("t_s")
                     t = _f(timestamp)
                     # Older recorders could sample the first frame just before BeginWindow.
@@ -376,6 +403,12 @@ def main(argv=None) -> int:
                             expected_fields=exc.expected_fields, actual_fields=exc.actual_fields)
     except FrameClockError as exc:
         return report_error(a.json, "invalid_frame_clock", str(exc))
+    except FrameNumberError as exc:
+        return report_error(a.json, "invalid_frame_number", str(exc),
+                            path=str(exc.path), line=exc.line, field="frame", value=exc.value)
+    except DuplicateFrameError as exc:
+        return report_error(a.json, "duplicate_frame", str(exc),
+                            path=str(exc.path), frame=exc.frame, lines=exc.lines)
     except FrameTimestampError as exc:
         return report_error(a.json, "invalid_frame_timestamp", str(exc),
                             path=str(exc.path), line=exc.line, field="t_s", value=exc.value)

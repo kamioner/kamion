@@ -5108,3 +5108,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i parser D69. B-783 jest otwarty. Na wejściach E3 kontrola i warianty z 1 i 9 kopiami dały kody 0 oraz 5126/5127/5135 klatek i 4/5/13 czystych przekroczeń.
 - Następny krok `rg -n 'FRAME_FIELDS|read_frames|report_error' tools/pcperf/pacing_attribution.py` i dodanie walidacji numeru przed filtrem czasu.
+
+- Krok 2. W obu formatach klatek dodano kontrolę numerów przed filtrem czasu i JSON diagnostyczny. Testy obejmują kopie, zmienione dane, powtórzenie poza oknem, fizyczne linie CSV oraz zgodność uproszczonego wejścia. Pełny pcperf 664/664.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

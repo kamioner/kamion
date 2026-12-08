@@ -144,6 +144,13 @@ Wnioski:
   Żądany JSON zastępuje wcześniejszy raport diagnozą bez liczników D69. Poprawne cytowanie przecinków
   i pól wielowierszowych jest obsługiwane.
 
+- B-783. Gdy wybrany plik klatek zawiera kolumnę `frame`, każda wartość musi być liczbą całkowitą
+  i wystąpić tylko raz w całym pliku, także poza oknem analizy. Powtórzenie zwraca kod 2 oraz
+  `duplicate_frame` ze ścieżką, numerem klatki i fizycznymi liniami początku obu rekordów.
+  Błędna wartość zwraca kod 2 oraz `invalid_frame_number` z linią i wartością pola.
+  Żądany JSON zastępuje wcześniejszy raport diagnozą bez liczników D69. Uproszczone CSV bez
+  `frame` pozostają obsługiwane. Różne numery klatek mogą mieć ten sam zaokrąglony czas `t_s`.
+
 - B-441. `seconds_sampled` oraz `seconds_contended` liczą po jednej jednostce na przedział sondy pokrywający
   dowolny moment wybranego okna na zegarze playera. Raport używa tej samej reguły co atrybucja klatki: obowiązuje
   pierwsza próbka kończąca się w tym momencie lub później, z tolerancją do 2,5 s. Próbka z końcem po `--t-max`

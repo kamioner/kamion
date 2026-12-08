@@ -26,6 +26,8 @@ def _write(run: Path, frames, sysload_rows):
     ("frametimes.csv", "frame_ms", ("16", "50")),
     ("frames.csv", "t_s", ("9", "10.1")),
     ("frametimes.csv", "t_s", ("9", "10.1")),
+    ("frames.csv", "frame", ("0", "1")),
+    ("frametimes.csv", "frame", ("0", "1")),
     ("sysload.csv", "cpu_other_pct", ("2", "35")),
     ("sysload.csv", "t_game_s", ("11.5", "50")),
     ("sysload.csv", "game_fg", ("0", "1")),
@@ -61,7 +63,9 @@ def test_duplicate_csv_columns_replace_gate_report(tmp_path, capsys, filename, f
 
 def test_unused_duplicate_csv_columns_do_not_affect_attribution(tmp_path, capsys):
     _write(tmp_path, [(10.1, 50)], [(11.5, 2, 1)])
-    (tmp_path / "frametimes.csv").write_text("frame,t_s,frame_ms,frame\n0,10.1,50,5\n", encoding="utf-8")
+    (tmp_path / "frametimes.csv").write_text(
+        "frame,t_s,frame_ms,gpu_ms,gpu_ms\n0,10.1,50,5,7\n", encoding="utf-8",
+    )
     (tmp_path / "sysload.csv").write_text(
         "t_game_s,cpu_other_pct,wall,wall\n11.5,2,first,second\n", encoding="utf-8",
     )
@@ -77,6 +81,69 @@ def test_duplicate_csv_columns_without_json_name_every_field(tmp_path, capsys):
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err == f"duplicate_csv_columns: {path}: duplicate CSV column(s): t_game_s, game_fg\n"
+
+
+@pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
+@pytest.mark.parametrize("copies, player_time, duration, frame", [
+    (1, 10.1, 50, "97"),
+    (9, 10.1, 50, "97"),
+    (1, 10.1, 16, "97"),
+    (1, 12, 16, "097"),
+])
+def test_duplicate_frame_anywhere_replaces_gate_report(tmp_path, capsys, name, shift, copies,
+                                                       player_time, duration, frame):
+    _write(tmp_path, [(10.1, 50)], [(11.5, 2, 1)])
+    if name == "frames.csv":
+        (tmp_path / "run.json").write_text(
+            json.dumps({"recording": {"windowStartRealtime_s": shift}}), encoding="utf-8",
+        )
+    path = tmp_path / name
+    valid = f'frame,t_s,frame_ms,note\n97,{10.1-shift:.4f},50,"start\ncontinued"\n\n'
+    path.write_text(valid, encoding="utf-8")
+    output = tmp_path / "pacing.json"
+    args = [str(tmp_path), "--t-max", "11", "--json", str(output)]
+    assert pa.main(args) == 0
+    assert json.loads(output.read_text(encoding="utf-8"))["slow_clean"] == 1
+    capsys.readouterr()
+
+    path.write_text(valid + f"{frame},{player_time-shift:.4f},{duration},copy\n" * copies, encoding="utf-8")
+    assert pa.main(args) == 2
+    captured = capsys.readouterr()
+    error = f"{path}: duplicate frame=97 (CSV lines 2 and 5)"
+    assert captured.out == ""
+    assert captured.err == f"duplicate_frame: {error}\n"
+    assert json.loads(output.read_text(encoding="utf-8")) == {
+        "status": "duplicate_frame", "error": error, "path": str(path), "frame": 97, "lines": [2, 5],
+    }
+
+
+@pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
+@pytest.mark.parametrize("has_frame", [False, True])
+def test_equal_timestamps_remain_distinct_frames(tmp_path, name, shift, has_frame):
+    if name == "frames.csv":
+        (tmp_path / "run.json").write_text(
+            json.dumps({"recording": {"windowStartRealtime_s": shift}}), encoding="utf-8",
+        )
+    prefix = "frame," if has_frame else ""
+    (tmp_path / name).write_text(
+        f"{prefix}t_s,frame_ms\n"
+        + "".join(f"{str(frame) + ',' if has_frame else ''}{10.1-shift:.4f},50\n" for frame in (97, 98)),
+        encoding="utf-8",
+    )
+    assert pa.read_frames(tmp_path) == [(10.1, 50), (10.1, 50)]
+
+
+@pytest.mark.parametrize("frame", ["", "97.5"])
+def test_invalid_frame_number_is_reported(tmp_path, frame, capsys):
+    path = tmp_path / "frametimes.csv"
+    path.write_text(f"frame,t_s,frame_ms\n{frame},10.1,50\n", encoding="utf-8")
+    output = tmp_path / "pacing.json"
+    assert pa.main([str(tmp_path), "--json", str(output)]) == 2
+    assert capsys.readouterr().err.startswith("invalid_frame_number: ")
+    assert json.loads(output.read_text(encoding="utf-8")) == {
+        "status": "invalid_frame_number", "error": f"{path}: CSV line 2: frame={frame!r} must be an integer",
+        "path": str(path), "line": 2, "field": "frame", "value": frame,
+    }
 
 
 @pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
