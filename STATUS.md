@@ -5020,3 +5020,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba odniesienia potwierdziła 25,8 dB (PCM16 i PCM24) oraz 85,0 dB (FLOAT). Dodano sprawdzenie nagłówka na tym samym strumieniu, regresje PCM24, FLOAT i AIFF oraz wpis w ADR 0286.
 - Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie powtórzenie próby i testy GIS oraz perf.
+
+- Krok 3. Zestaw mieszany po zmianie zwraca 1, zachowuje 25,8/15,6 dB dla PCM16 i opisuje oba odrzucenia. JSON i PNG pełnego banku są identyczne bajtowo. Obejrzano widma i archiwum High.
+- GIS 77/77, perf 263/263. Następny krok: `Get-Content artifacts/codex-b770-s25/dowody/test-audio.log -Tail 12`, potem zapis WYNIKI.md i publikacja dowodów.
