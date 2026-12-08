@@ -10,9 +10,10 @@ from PIL import Image
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "light-metrics.py"
 
 
-def run_frames(monkeypatch, report, *dirs):
+def run_frames(monkeypatch, report, *dirs, strict=True):
+    flags = ["--require-distinct-frames"] if strict else []
     monkeypatch.setattr(sys, "argv", [str(SCRIPT), "frames", *map(str, dirs),
-                                      "--require-distinct-frames", "--json", str(report)])
+                                      *flags, "--json", str(report)])
     runpy.run_path(str(SCRIPT), run_name="__main__")
 
 
@@ -40,16 +41,42 @@ def test_duplicate_checks_all_sets_by_camera_after_lossless_reencoding(tmp_path,
     assert capsys.readouterr().out == ""
 
 
-@pytest.mark.parametrize("change", ["dimensions", "native-pixel", "alpha"])
-def test_distinct_frames_uses_native_dimensions_and_colors_after_opacity(tmp_path, monkeypatch, change):
+@pytest.mark.parametrize("size", [(320, 100), (1280, 25), (320, 25)])
+def test_distinct_frames_requires_matching_native_dimensions(tmp_path, monkeypatch, capsys, size):
+    clear, overcast = (tmp_path / name for name in ("clear", "overcast"))
+    clear.mkdir()
+    overcast.mkdir()
+    source, candidate = clear / "route-a.png", overcast / "route-a.png"
+    Image.new("RGB", (1280, 100), (210, 210, 210)).save(source)
+    Image.new("RGB", size, (180, 180, 180)).save(candidate)
+    report = tmp_path / "metrics.json"
+    before = b'[{"previous": true}]'
+    report.write_bytes(before)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Image.Image, "resize", lambda *args: pytest.fail("resampling before validation"))
+        with pytest.raises(SystemExit) as exc:
+            run_frames(patch, report, clear, overcast)
+
+    width, height = size
+    assert str(exc.value.code) == (
+        f"camera 'route-a': native frame dimensions differ: "
+        f"{source} (1280x100) and {candidate} ({width}x{height})"
+    )
+    assert report.read_bytes() == before
+    assert capsys.readouterr().out == ""
+    run_frames(monkeypatch, report, clear, overcast, strict=False)
+    assert report.read_bytes() != before
+
+
+@pytest.mark.parametrize("change", ["native-pixel", "alpha"])
+def test_distinct_frames_uses_native_colors_after_opacity(tmp_path, monkeypatch, change):
     clear, overcast = tmp_path / "clear", tmp_path / "overcast"
     clear.mkdir()
     overcast.mkdir()
     source = Image.new("RGB", (1280, 100), (180, 180, 180))
     source.save(clear / "route-a.png")
-    if change == "dimensions":
-        candidate = Image.frombytes("RGB", (640, 200), source.tobytes())
-    elif change == "native-pixel":
+    if change == "native-pixel":
         candidate = source.copy()
         candidate.putpixel((1279, 99), (181, 180, 180))
         assert candidate.resize((640, 50), Image.BILINEAR).tobytes() == source.resize(

@@ -4571,3 +4571,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b722-s25 · rozpoznanie
 - B-722 otwarty na bazie 6a4480c2d. HANDOVER i raporty wskazują rundę 158. B-698 rozpoznaje duplikaty, a rozbieżne wymiary uważa za dowód odrębności.
 - Następny krok: wdrożyć kontrolę wymiarów w `scripts/light-metrics.py` i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b698.py`.
+
+### codex-b722-s25 · walidacja natywnych wymiarów
+- Przed skalowaniem czytamy wymiary obrazów i sprawdzamy pary po ID w trybie `--require-distinct-frames`. Dodano regresje rozbieżności obu osi i każdej osi osobno oraz zaktualizowano ADR 0080.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b698.py` i próby CLI na archiwalnym High.

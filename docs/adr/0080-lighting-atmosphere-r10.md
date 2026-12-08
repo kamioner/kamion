@@ -43,10 +43,14 @@ kamery oraz zachowuje poprzedni JSON. RGB i całkowicie nieprzezroczyste RGBA za
 Kontrola wymaga jawnego włączenia w `frames`. Skanowanie zdjęć przez `scan` działa jak dotychczas.
 
 **B-698.** W odbiorze pogód stosuj `frames --require-same-cameras --require-sky --require-opaque
---require-distinct-frames <clear> <overcast>`. Ostatnia opcja także wymaga nieprzezroczystości i sprawdza
-natywne wymiary oraz SHA-256 zdekodowanych pikseli RGB dla każdego ID kamery między katalogami.
+--require-distinct-frames <clear> <overcast>`. Ostatnia opcja także wymaga nieprzezroczystości i porównuje
+SHA-256 zdekodowanych pikseli RGB dla każdego ID kamery między katalogami.
 Identyczna para, także po bezstratnym ponownym zapisie PNG, daje kod 1, ID i obie ścieżki, zachowując
 poprzedni JSON. Do ogólnego A/B, w którym identyczne kadry są dopuszczalne, pomiń tę opcję.
+
+**B-722.** Opcja `--require-distinct-frames` wymaga również zgodnych natywnych wymiarów dla każdego ID
+kamery między katalogami. Kontrola odbywa się przed skalowaniem. Rozbieżność daje kod 1, podaje ID,
+obie ścieżki i wymiary oraz zachowuje poprzedni JSON.
 
 **B-651.** W gałęzi od luminancji powyżej 35% kandydat na niebo musi mieć `B > R` i
 `B >= 0,96 × G`. Tolerancja 4% względem zieleni to `WORKING_VALUE` sprawdzona na 14 kadrach
