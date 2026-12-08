@@ -4954,3 +4954,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pełny audio 492/492, GIS 77/77. Raport WYNIKI.md z porównaniem przed/po i planem odsłuchu Win64 jest gotowy. Unity i generator świata 0 uruchomień, kafle 0.
 - Następny krok lidera po publikacji #12: `git log --oneline be2c3c44a..codex-b760-s25`, następnie integracja i odsłuch według WYNIKI.md.
+
+## codex-b762-s25 · B-762
+
+- Krok 1. Sprawdzono HANDOVER, raport rundy 178 i ADR 0195. Baza 981667cf9 nadal używa pierwszej wartości `config_id` i `commit` bez walidacji. Zapisano kopię skryptu do porównania.
+- Następny krok po wdrożeniu walidacji: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B -m pytest -q tests/scripts/test_telemetry_plot.py`.
