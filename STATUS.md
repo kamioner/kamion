@@ -5418,3 +5418,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Pytest: 137/137, w tym cztery wymagane pliki GIS. Raport i oglądane PNG zapisano lokalnie i centralnie; sprawdzono 86 kopii SHA-256 i 6 odsyłaczy. Świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git show e1d55a153` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b815-s25/WYNIKI.md'`; odbiór High clear i overcast według raportu.
+
+## codex-b817-s25 · audyt przewodów na jasnym tle
+
+- Krok 1. Przeczytano zasady, raport rundy 205 i ADR 0022, 0351 oraz 0065. HANDOVER, raporty i historia kodu potwierdzają otwarte B-817. Maska jasnego tła jest dziś etykietowana i filtrowana niezależnie od pełnego śladu. Zapisano lokalną kopię skryptu bazowego z 1a0a50460.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py -k 'mixed_background or full_trace'`.
