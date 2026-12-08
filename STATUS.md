@@ -4699,3 +4699,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - PCPerf i cztery bramki budżetowe GIS: 662 zaliczone. Audio: 426 i jedno ostrzeżenie Welch. `tools/perf`: 259. Wszystkie trzy zestawy zwróciły kod 0.
 - Obejrzano PNG przed/po i archiwalne High clear/overcast. WYNIKI.md, pomiary i logi skopiowano do centralnych artefaktów. Kafle do odświeżenia: brak. Unity, player i generatory świata: 0 uruchomień.
 - Następny krok lidera po publikacji #12 — `git show ca5466975`, potem próba na kopii pomiaru playera według `artifacts/codex-b736-s25/WYNIKI.md`.
+
+### codex-backlog-r167-s25 · rozpoznanie
+- Przeczytano reguły i raport rundy 166. Zindeksowano centralne WYNIKI.md do sprawdzenia powtórek.
+- Następny krok — `rg --files tools scripts tests`, potem próby offline na kopiach wejść.
