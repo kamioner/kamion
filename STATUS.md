@@ -4831,3 +4831,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b748-s25 · walidacja przed importem
 - Trzy mutacje są odrzucane kodem 2 i z nazwą manifestu oraz rolami, bez importu i zapisu. Trzy powtórki bez FBX zachowały istniejący raport. Kontrolne JSON-y z 6 rolami i 10 polami są identyczne bajtowo.
 - Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem wrapper audio i pytest w tools/perf.
+
+### codex-b748-s25 · bramki offline
+- Cztery bramki GIS: 77 zaliczonych. Audio: 437 zaliczonych i jedno ostrzeżenie Welch. Perf: 263 zaliczone. Wszystkie zestawy zwróciły kod 0.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-b748-s25/plansze.py`, potem obejrzeć plansze i archiwum High.
