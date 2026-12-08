@@ -4802,3 +4802,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b747-s25 · rozpoznanie
 - B-747 jest otwarte. Historia `regs_check.py`, HANDOVER i raporty potwierdzają brak walidacji wejść CLI. Przejrzano ADR 0175 i kryteria rundy 170.
 - Następny krok — odtworzyć bazę poleceniem `pwsh -NoProfile -File artifacts/codex-b747-s25/proba.ps1 -Etap przed`.
+
+### codex-b747-s25 · próby przed poprawką
+- CLI zwróciło 0 dla pustego ciągnika z poprawną naczepą (107/107), pustej naczepy z poprawnym ciągnikiem (76/76) i braku wejść (0/0). We wszystkich przypadkach zapisało oba raporty. Próba braku lampy dała kod 1 i 106/107.
+- Następny krok — dodać walidację na wejściu CLI i uruchomić `pwsh -NoProfile -File artifacts/codex-b747-s25/proba.ps1 -Etap po`.
