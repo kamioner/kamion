@@ -5426,3 +5426,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa na 15 nowych przypadkach: 11 oczekiwanych porażek i 4 zaliczone kontrole. W gałęzi pionowej stare rzutowanie zwróciło 12 jasnych kroków wobec 4 kroków na osi pełnej składowej.
 - Następny krok po wdrożeniu wspólnego rzutowania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py`.
+
+- Krok 3. Audyt etykietuje i rzutuje pełne składowe raz. Próg 100 dotyczy próbek w obrębie składowej. Zaktualizowano ADR 0022. Audyt i cztery bramki GIS: 178 zaliczonych (162,39 s).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie `Push-Location tools/perf` i pytest przez wgpy.cmd.

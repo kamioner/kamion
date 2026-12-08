@@ -10,7 +10,8 @@ are ignored. Touching traces (including crossings) share a run, so this measures
 Reports gaps per 100 px of wire, coverage and contrast (levels darker than the frame without wires). A second count
 (gaps_alpha) uses D = drawn darkening >= 10 % of the solid wire's darkening, i.e. the line is drawn with >= 10 % of
 full opacity: it separates rendering breaks from a continuous wire that is merely < 3 levels over a dark background;
-gaps_bright_bg counts gaps only where the background is sky / light (>= 100 levels).
+gaps_bright_bg projects only pixels over light background (>= 100 levels) on the same qualified run's axis.
+A step with no bright pixels ends a bright-background gap. Only bright pixels can cover a bright step.
 The sample_status is measured or no_wire_sample. A zero wire_px means the continuity,
 coverage and contrast metrics are null. A zero bright_bg_wire_px means gaps_bright_bg is null.
 With explicit camera IDs, only those cameras are checked. Otherwise, cameras are discovered in all three directories.
@@ -93,59 +94,61 @@ def _measure_frames(frames):
     solid_darkening = lf - ls
     darkening = lf - lo
     expected = (solid_darkening > 12 * LUMA_SCALE) & (5 * solid_darkening > lf)
-    drawn = darkening >= DRAWN_MIN
-    result = _gaps(expected, drawn, darkening)
-    result["sample_status"] = "no_wire_sample"
-    result["gaps_alpha"] = None
-    result["bright_bg_wire_px"] = 0
-    result["gaps_bright_bg"] = None
-    if result["wire_px"] == 0:
-        return result
-
-    result["sample_status"] = "measured"
-    result["gaps_alpha"] = _gaps(expected, 10 * darkening >= solid_darkening, darkening)["gaps_gt2px"]
-    # against sky / light background only (off >= 100 levels): where a dark conductor must read as a line
-    bright = _gaps(expected & (lf >= 100 * LUMA_SCALE), drawn, darkening)
-    result["bright_bg_wire_px"] = bright["wire_px"]
-    result["gaps_bright_bg"] = bright["gaps_gt2px"]
-    return result
+    return _wire_metrics(expected, darkening, solid_darkening, lf)
 
 
-def _gaps(E, D, dark):
+def _count_gaps(missing):
+    edges = np.flatnonzero(np.diff(missing, prepend=False, append=False))
+    return int(np.count_nonzero(edges[1::2] - edges[::2] > 2))
+
+
+def _wire_metrics(expected, darkening, solid_darkening, background):
     # Keep the original mask topology: dilation lets a parallel wire cover a gap in its neighbour.
-    labels, _ = ndi.label(E, structure=np.ones((3, 3)))
-    total_len, gaps, contrast = 0, 0, []
+    labels, _ = ndi.label(expected, structure=np.ones((3, 3)))
+    wire_px = bright_px = gaps = alpha_gaps = bright_gaps = 0
+    contrast = []
     for label, bounds in enumerate(ndi.find_objects(labels), start=1):
         ys, xs = np.nonzero(labels[bounds] == label)
         if len(xs) < 12:
             continue
-        horiz = (xs.max() - xs.min()) >= (ys.max() - ys.min())
-        a = xs if horiz else ys
-        m = int(a.max() - a.min() + 1)
-        cov = np.zeros(m, bool)
-        present = np.zeros(m, bool)
-        present[a - a.min()] = True
-        cov[a[D[bounds][ys, xs]] - a.min()] = True
-        run = 0
-        for c, p in zip(cov, present):
-            if p and not c:
-                run += 1
-                continue
-            if run > 2:
-                gaps += 1
-            run = 0
-        if run > 2:
-            gaps += 1
-        total_len += int(present.sum())
-        contrast += list(dark[bounds][ys, xs])
-    if total_len == 0:
+        axis = xs if np.ptp(xs) >= np.ptp(ys) else ys
+        steps = axis - axis.min()
+        span = int(steps.max()) + 1
+        dark = darkening[bounds][ys, xs]
+        drawn = dark >= DRAWN_MIN
+        alpha_drawn = 10 * dark >= solid_darkening[bounds][ys, xs]
+        bright = background[bounds][ys, xs] >= 100 * LUMA_SCALE
+
+        present = np.zeros(span, bool)
+        covered = np.zeros_like(present)
+        alpha_covered = np.zeros_like(present)
+        bright_present = np.zeros_like(present)
+        bright_covered = np.zeros_like(present)
+        present[steps] = True
+        covered[steps[drawn]] = True
+        alpha_covered[steps[alpha_drawn]] = True
+        bright_present[steps[bright]] = True
+        bright_covered[steps[bright & drawn]] = True
+
+        wire_px += int(present.sum())
+        bright_px += int(bright_present.sum())
+        gaps += _count_gaps(present & ~covered)
+        alpha_gaps += _count_gaps(present & ~alpha_covered)
+        bright_gaps += _count_gaps(bright_present & ~bright_covered)
+        contrast.append(dark)
+
+    if wire_px == 0:
         return {"wire_px": 0, "gaps_gt2px": None, "gaps_per_100px": None,
-                "coverage_pct": None, "contrast_p50": None, "contrast_p10": None}
-    c = np.asarray(contrast)
-    return {"wire_px": total_len, "gaps_gt2px": gaps, "gaps_per_100px": round(100.0 * gaps / total_len, 3),
-            "coverage_pct": round(100.0 * float((c >= DRAWN_MIN).mean()), 1),
-            "contrast_p50": round(float(np.median(c)) / LUMA_SCALE, 1),
-            "contrast_p10": round(float(np.percentile(c, 10)) / LUMA_SCALE, 1)}
+                "coverage_pct": None, "contrast_p50": None, "contrast_p10": None,
+                "sample_status": "no_wire_sample", "gaps_alpha": None,
+                "bright_bg_wire_px": 0, "gaps_bright_bg": None}
+    samples = np.concatenate(contrast)
+    return {"wire_px": wire_px, "gaps_gt2px": gaps, "gaps_per_100px": round(100.0 * gaps / wire_px, 3),
+            "coverage_pct": round(100.0 * float((samples >= DRAWN_MIN).mean()), 1),
+            "contrast_p50": round(float(np.median(samples)) / LUMA_SCALE, 1),
+            "contrast_p10": round(float(np.percentile(samples, 10)) / LUMA_SCALE, 1),
+            "sample_status": "measured", "gaps_alpha": alpha_gaps,
+            "bright_bg_wire_px": bright_px, "gaps_bright_bg": bright_gaps if bright_px else None}
 
 
 def main():
