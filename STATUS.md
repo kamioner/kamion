@@ -5139,3 +5139,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Potwierdzono dwa przypadki na różnych plikach. Sprzeczne pola thermal zmieniają werdykt wraz z kolejnością, a trzy wadliwe warianty końcówki Fast przechodzą z identycznym raportem 52 wierszy i 4 plików. Sprawdzono 1243 raporty, w tym 179/179 rund 10–188. GIS 77/77, wycieraczki 45/45. Obejrzano PNG audytu oraz archiwalne High clear i overcast.
 - Następny krok: `Get-Content artifacts/codex-backlog-r189-s25/pytest-perf.log -Tail 4`, potem zapisać WYNIKI.md, zweryfikować kopię centralną i przejrzeć diff.
+
+- Krok 3. Zapisano WYNIKI.md z B-789 i B-790 oraz kryteriami odbioru. Ostateczne testy przez wgpy.cmd: GIS 77/77, perf 285/285, wycieraczki 45/45. Kopia centralna zweryfikowana SHA-256 dla 74 plików oraz manifestu. Świeże renderowanie pozostaje po stronie lidera, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r189-s25/WYNIKI.md'` i zlecenie B-789, następnie B-790.
