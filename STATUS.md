@@ -4671,3 +4671,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b735-s25 · próby CLI i korekta testu
 - Dziewięć par prób syntetycznych potwierdziło wynik przed i po. Dwa lokalne klipy z hashami zgodnymi z manifestem dają 13,51 / 12,50 zn./s w kontroli i brak tempa / 12,50 zn./s dla duplikatu. Obejrzano plansze i spektrogramy. GIS 77 i perf 259 zaliczone.
 - Pierwszy przebieg audio ujawnił przeniesioną asercję z istniejącego testu PNG. Przywrócono ją w pierwotnym teście. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
+
+### codex-b735-s25 · przekazanie
+- PASS offline. Audio 426 testów, perf 259, budżety GIS 77. Jedno znane ostrzeżenie Welch przy krótkiej próbce. Raport i PNG w `artifacts/codex-b735-s25/WYNIKI.md`. Unity i przebudowa świata: 0 uruchomień. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `git diff b4b3ceef7..codex-b735-s25 -- tools/audio/gps/voice_qa.py tools/audio/tests/test_voice_qa.py docs/adr/0328-glos-gps-kamion-gps.md`, następnie audyt kopii dwóch WAV z wydania i odsłuch w playerze zgodnie z raportem.
