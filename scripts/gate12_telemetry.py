@@ -35,6 +35,7 @@ Usage: uv run --project tools/perf python scripts/gate12_telemetry.py artifacts/
 """
 import csv
 import glob
+import hashlib
 import json
 import math
 import os
@@ -63,9 +64,7 @@ class DuplicateCsvHeaders(ValueError):
         self.samples = samples
 
 
-def load_csv(path, *, preserve_time_cells=False):
-    with open(path, newline='', encoding='utf-8') as f:
-        rows = list(csv.reader(f))
+def decode_csv(rows, *, preserve_time_cells=False):
     if preserve_time_cells and not rows:
         return {}
     head = rows[0]
@@ -508,9 +507,10 @@ def analyse_straight(name, d):
     return out
 
 
-def analyse_repeatability(device, prefix, metrics):
+def analyse_repeatability(device, prefix, metrics, trace_digests):
     qualified = []
     excluded = {}
+    first_runs = {}
     for index in range(1, REPEAT_RUN_COUNT + 1):
         name = f'{prefix}{index}'
         if name not in device:
@@ -528,6 +528,14 @@ def analyse_repeatability(device, prefix, metrics):
                          if physics.get(key) is None or not math.isfinite(physics[key]) or physics[key] <= 0]
         if missing_times:
             excluded[name] = f'missing or invalid time ({", ".join(missing_times)})'
+            continue
+        digest = trace_digests[name]
+        first = first_runs.setdefault(digest, name)
+        if first != name:
+            excluded[name] = (
+                f"duplicate CSV records ({device[name]['telemetry_csv']}); "
+                f"first occurrence: {first} ({device[first]['telemetry_csv']})"
+            )
             continue
         qualified.append(physics)
 
@@ -552,6 +560,7 @@ def main(root):
     for serial_dir in sorted(glob.glob(os.path.join(root, '*', ''))):
         serial = os.path.basename(os.path.dirname(serial_dir))
         dev = {}
+        trace_digests = {}
         for run_dir in sorted(glob.glob(os.path.join(serial_dir, '*', ''))):
             name = os.path.basename(os.path.dirname(run_dir))
             r = {}
@@ -565,8 +574,10 @@ def main(root):
             if csvs:
                 straight = name.lower().startswith('s080')
                 r['telemetry_csv'] = csvs[-1]
+                with open(r['telemetry_csv'], newline='', encoding='utf-8') as f:
+                    rows = list(csv.reader(f))
                 try:
-                    d = load_csv(r['telemetry_csv'], preserve_time_cells=straight or name.startswith('park'))
+                    d = decode_csv(rows, preserve_time_cells=straight or name.startswith('park'))
                 except DuplicateCsvHeaders as error:
                     r['physics'] = {
                         'samples': error.samples, 'pass': False, 'header_errors': error.duplicates,
@@ -575,6 +586,9 @@ def main(root):
                 else:
                     r['physics'] = (analyse_straight(name, d) if straight
                                     else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0)))
+                    if r['physics']['pass'] and name.startswith(('c50_solo_', 's080_solo_')):
+                        # Encode decoded cells and record boundaries, independent of CSV quoting and line endings.
+                        trace_digests[name] = hashlib.sha256(json.dumps(rows).encode('utf-8')).digest()
                 coverage = r['physics'].get('parking_brake_coverage')
                 if coverage and coverage['first_bad_sample']:
                     coverage['first_bad_sample']['file'] = r['telemetry_csv']
@@ -582,9 +596,11 @@ def main(root):
                     time_error['file'] = r['telemetry_csv']
             dev[name] = r
         if any(name.startswith('c50_solo_') for name in dev):
-            dev['_repeatability_proxy'] = analyse_repeatability(dev, 'c50_solo_', ('t_0_30_s', 't_0_target95_s'))
+            dev['_repeatability_proxy'] = analyse_repeatability(
+                dev, 'c50_solo_', ('t_0_30_s', 't_0_target95_s'), trace_digests)
         if any(name.startswith('s080_solo_') for name in dev):
-            dev['_repeatability_0_80'] = analyse_repeatability(dev, 's080_solo_', ('t_0_60_s', 't_0_80_s'))
+            dev['_repeatability_0_80'] = analyse_repeatability(
+                dev, 's080_solo_', ('t_0_60_s', 't_0_80_s'), trace_digests)
         summary['devices'][serial] = dev
     with open(os.path.join(root, 'gate12-summary.json'), 'w', encoding='utf-8') as f:
         json.dump(summary, f, indent=2)

@@ -1,6 +1,7 @@
 import csv
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -17,7 +18,7 @@ TRAILER_SLIPS = ('T_axle1_L_slip', 'T_axle1_R_slip', 'T_axle2_L_slip', 'T_axle2_
 
 
 def write_drive(root, name, *, proxy, variation=0, fault=None, velocity_fault=None,
-                slip_fault=None, config_id='straight_0_80_0'):
+                slip_fault=None, config_id='straight_0_80_0', step_us=10):
     telemetry = root / 'synthetic' / name / 'telemetry'
     telemetry.mkdir(parents=True, exist_ok=True)
     if fault == 'no_csv':
@@ -37,7 +38,8 @@ def write_drive(root, name, *, proxy, variation=0, fault=None, velocity_fault=No
     config_columns = ['config_id'] if config_id is not None else []
     with (telemetry / 'drive-test.csv').open('w', newline='', encoding='utf-8') as stream:
         writer = csv.writer(stream)
-        writer.writerow(['t', 'x', 'z', 'speed_kmh', 'throttle_in', 'brake_in', *slip_columns, *columns, *config_columns])
+        writer.writerow(['t', 'x', 'z', 'speed_kmh', 'throttle_in', 'brake_in', 'step_us',
+                         *slip_columns, *columns, *config_columns])
         if proxy:
             end = 400 if fault == 'failed' else 1500
         else:
@@ -74,12 +76,12 @@ def write_drive(root, name, *, proxy, variation=0, fault=None, velocity_fault=No
             if slip_fault == 'outside_window' and i in (0, 1000, 2899):
                 slip['front_L_slip'] = 'NaN'
             config = ['' if slip_fault == 'missing_config_sample' and i == 2000 else config_id] if config_columns else []
-            writer.writerow([i * dt, x, z, speed, int(i >= throttle_at), int(braking),
+            writer.writerow([i * dt, x, z, speed, int(i >= throttle_at), int(braking), step_us,
                              *(slip[channel] for channel in slip_columns),
                              *(velocity[axis] for axis in columns), *config])
 
 
-def read_straight_series(root):
+def read_synthetic_device(root):
     completed = subprocess.run(
         [sys.executable, '-B', gate12_telemetry.__file__, str(root)],
         capture_output=True, check=False,
@@ -99,7 +101,7 @@ def read_straight_series(root):
 ])
 def test_straight_lock_time_uses_sample_intervals(tmp_path, irregular, lock_rows, expected_lock, passed):
     for index in range(1, 4):
-        write_drive(tmp_path, f's080_solo_{index}', proxy=False)
+        write_drive(tmp_path, f's080_solo_{index}', proxy=False, step_us=10 + index)
     trace = tmp_path / 'synthetic/s080_solo_3/telemetry/drive-test.csv'
     with trace.open(newline='', encoding='utf-8') as stream:
         header, *rows = csv.reader(stream)
@@ -113,7 +115,7 @@ def test_straight_lock_time_uses_sample_intervals(tmp_path, irregular, lock_rows
     with trace.open('w', newline='', encoding='utf-8') as stream:
         csv.writer(stream).writerows([header, *rows])
 
-    series = read_straight_series(tmp_path)
+    series = read_synthetic_device(tmp_path)
     physics = series['s080_solo_3']['physics']
     assert physics['pass'] is passed
     assert physics['wheel_lock_time_s'] == pytest.approx(expected_lock)
@@ -137,7 +139,7 @@ def test_straight_lock_time_uses_sample_intervals(tmp_path, irregular, lock_rows
 ])
 def test_invalid_straight_time_excludes_only_bad_run(tmp_path, stamp, reason, location):
     for index in range(1, 4):
-        write_drive(tmp_path, f's080_solo_{index}', proxy=False)
+        write_drive(tmp_path, f's080_solo_{index}', proxy=False, step_us=10 + index)
     trace = tmp_path / 'synthetic/s080_solo_3/telemetry/drive-test.csv'
     with trace.open(newline='', encoding='utf-8') as stream:
         header, *rows = csv.reader(stream)
@@ -153,7 +155,7 @@ def test_invalid_straight_time_excludes_only_bad_run(tmp_path, stamp, reason, lo
     with trace.open('w', newline='', encoding='utf-8') as stream:
         csv.writer(stream).writerows([header, *rows])
 
-    series = read_straight_series(tmp_path)
+    series = read_synthetic_device(tmp_path)
     assert all(series[f's080_solo_{index}']['physics']['pass'] for index in (1, 2))
     bad_run = series['s080_solo_3']
     physics = bad_run['physics']
@@ -194,7 +196,7 @@ def test_invalid_straight_time_excludes_only_bad_run(tmp_path, stamp, reason, lo
 def test_repeatability_complete_set(tmp_path, prefix, section, metric, case, expected):
     proxy = prefix == 'c50_solo'
     for index in (1, 2):
-        write_drive(tmp_path, f'{prefix}_{index}', proxy=proxy)
+        write_drive(tmp_path, f'{prefix}_{index}', proxy=proxy, step_us=10 + index)
     if case == 'extra':
         write_drive(tmp_path, f'{prefix}_4', proxy=proxy)
     elif case != 'two':
@@ -228,7 +230,7 @@ def test_repeatability_complete_set(tmp_path, prefix, section, metric, case, exp
 def test_straight_missing_80_time_excludes_run(tmp_path):
     for index in (1, 2, 3):
         write_drive(tmp_path, f's080_solo_{index}', proxy=False,
-                    fault='no_time' if index == 3 else None)
+                    fault='no_time' if index == 3 else None, step_us=10 + index)
 
     gate12_telemetry.main(str(tmp_path))
 
@@ -237,6 +239,71 @@ def test_straight_missing_80_time_excludes_run(tmp_path):
     assert device['s080_solo_3']['physics']['t_0_80_s'] is None
     assert device['_repeatability_0_80']['t_0_80_s']['status'] == 'INCOMPLETE'
     assert device['_repeatability_0_80']['t_0_60_s']['status'] == 'INCOMPLETE'
+
+
+@pytest.mark.parametrize(('prefix', 'section'), [
+    ('c50_solo', '_repeatability_proxy'),
+    ('s080_solo', '_repeatability_0_80'),
+])
+@pytest.mark.parametrize(('case', 'valid_runs'), [
+    ('distinct', 3), ('renamed', 2), ('reserialized', 2), ('all-copied', 1),
+])
+def test_repeatability_counts_decoded_csv_once(tmp_path, prefix, section, case, valid_runs):
+    names = [f'{prefix}_{index}' for index in range(1, 4)]
+    for index, name in enumerate(names):
+        write_drive(tmp_path, name, proxy=prefix == 'c50_solo', step_us=10 + index)
+    paths = [tmp_path / 'synthetic' / name / 'telemetry/drive-test.csv' for name in names]
+    shutil.copytree(tmp_path / 'synthetic', tmp_path / 'another-device')
+    if case != 'distinct':
+        paths[2] = paths[2].rename(paths[2].with_name('drive-renamed.csv'))
+        if case == 'reserialized':
+            with paths[0].open(newline='', encoding='utf-8') as stream:
+                rows = list(csv.reader(stream))
+            with paths[2].open('w', newline='', encoding='utf-8') as stream:
+                csv.writer(stream, quoting=csv.QUOTE_ALL, lineterminator='\n').writerows(rows)
+            assert paths[0].read_bytes() != paths[2].read_bytes()
+        else:
+            shutil.copyfile(paths[0], paths[2])
+    if case == 'all-copied':
+        shutil.copyfile(paths[0], paths[1])
+
+    device = read_synthetic_device(tmp_path)
+    for name in names:
+        assert device[name]['physics']['pass']
+    statuses = {3: 'PASS', 2: 'INCOMPLETE', 1: 'INCOMPLETE'}
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    device_report = report.split('## synthetic\n', 1)[1]
+    for metric, result in device[section].items():
+        assert result['status'] == statuses[valid_runs]
+        assert len(result['values']) == valid_runs
+        assert len(set(result['values'])) == 1
+        excluded = {
+            names[index]: f'duplicate CSV records ({paths[index]}); first occurrence: {names[0]} ({paths[0]})'
+            for index in range(valid_runs, 3)
+        }
+        assert result['excluded_runs'] == excluded
+        line = next(line for line in device_report.splitlines() if line.startswith(f'- {metric}:'))
+        if excluded:
+            assert f'{valid_runs}/3 valid runs' in line
+            assert all(f'{name}: {reason}' in line for name, reason in excluded.items())
+    summary = json.loads((tmp_path / 'gate12-summary.json').read_text(encoding='utf-8'))
+    assert all(result['status'] == 'PASS'
+               for result in summary['devices']['another-device'][section].values())
+
+
+def test_repeatability_scopes_shared_trace_digests_to_each_series():
+    device = {}
+    trace_digests = {}
+    prefixes = ('c50_solo_', 's080_solo_')
+    for prefix in prefixes:
+        for index in range(1, 4):
+            name = f'{prefix}{index}'
+            device[name] = {'telemetry_csv': name, 'physics': {'pass': True, 't_0_60_s': 10}}
+            trace_digests[name] = bytes([index])
+
+    for prefix in prefixes:
+        result = gate12_telemetry.analyse_repeatability(device, prefix, ('t_0_60_s',), trace_digests)
+        assert result['t_0_60_s']['status'] == 'PASS'
 
 
 @pytest.mark.parametrize(('config_id', 'fault', 'lock_time', 'error', 'note'), [
@@ -269,7 +336,7 @@ def test_straight_missing_80_time_excludes_run(tmp_path):
 ])
 def test_straight_wheel_slip_evidence(tmp_path, config_id, fault, lock_time, error, note):
     for index in (1, 2):
-        write_drive(tmp_path, f's080_solo_{index}', proxy=False)
+        write_drive(tmp_path, f's080_solo_{index}', proxy=False, step_us=10 + index)
     write_drive(tmp_path, 's080_solo_3', proxy=False, slip_fault=fault, config_id=config_id)
 
     gate12_telemetry.main(str(tmp_path))
@@ -318,7 +385,7 @@ def test_straight_wheel_slip_evidence(tmp_path, config_id, fault, lock_time, err
 def test_velocity_step_controls_repeatability(tmp_path, prefix, section, diagnostic, fault, errors, notes):
     for index in (1, 2, 3):
         write_drive(tmp_path, f'{prefix}_{index}', proxy=prefix == 'c50_solo',
-                    velocity_fault=fault if index == 3 else None)
+                    velocity_fault=fault if index == 3 else None, step_us=10 + index)
 
     gate12_telemetry.main(str(tmp_path))
 
@@ -360,7 +427,7 @@ def test_velocity_step_controls_repeatability(tmp_path, prefix, section, diagnos
 def test_straight_rejects_duplicate_csv_header(tmp_path, field, placement, spike):
     for index in (1, 2, 3):
         write_drive(tmp_path, f's080_solo_{index}', proxy=False,
-                    velocity_fault={'vel_y': 1} if index == 3 and spike else None)
+                    velocity_fault={'vel_y': 1} if index == 3 and spike else None, step_us=10 + index)
     name = 's080_solo_3'
     path = tmp_path / 'synthetic' / name / 'telemetry' / 'drive-test.csv'
     with path.open(newline='', encoding='utf-8') as stream:
@@ -374,7 +441,7 @@ def test_straight_rejects_duplicate_csv_header(tmp_path, field, placement, spike
     with path.open('w', newline='', encoding='utf-8') as stream:
         csv.writer(stream).writerows([header, *rows])
 
-    device = read_straight_series(tmp_path)
+    device = read_synthetic_device(tmp_path)
     third = device[name]['physics']
     assert Path(device[name]['telemetry_csv']) == path
     assert third['pass'] is False
@@ -434,7 +501,7 @@ def test_parking_rejects_duplicate_csv_header(tmp_path):
         writer.writerow(fields)
         writer.writerows([i, 0, 0, 0, 0, 0, 0, 1, 0, 1] for i in range(10))
 
-    run = read_straight_series(tmp_path)[name]
+    run = read_synthetic_device(tmp_path)[name]
     assert Path(run['telemetry_csv']) == path
     assert run['physics']['pass'] is False
     assert run['physics']['header_errors'] == [{'field': 'parking_state', 'columns': [9, 10]}]
