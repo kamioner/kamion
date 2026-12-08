@@ -5386,3 +5386,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. PASS offline: pięć fałszywych PASS/0 zmieniło się na FAIL/1, kontrole bez zmian. Test celowany 25/25; Gate 3 i budżety GIS 330 PASS, 6 SKIP. Obejrzano syntetyczne PNG High clear/overcast o identycznych SHA przed i po. Unity nieuruchomione; kafle: 0.
 - Następny krok lidera po publikacji #12: `git show 26837218c; Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b811-s25/WYNIKI.md'` i odbiór na istniejącym imporcie według raportu.
+
+## codex-backlog-r204-s25 · nowe luki
+
+- Krok 1. Przeczytano reguły repozytorium, ADR 0080 i 0341, raport rundy 203, historię plików i indeks dotychczasowych propozycji. Wybrano do próby odczyt 16-bitowej luminancji szyby oraz wpływ skalowania na wykluczanie czerni z asfaltu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r204-s25/proba.py artifacts/codex-backlog-r204-s25/dowody`.
