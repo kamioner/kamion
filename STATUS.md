@@ -5198,3 +5198,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Parser rozpoznaje deklaracje daty i statusu. Odtworzono indeks. Testy celowane 19/19. Przejrzano 10 zmienionych dat, w tym 0100 z datą deklaracji Status i B-044 z podpisem fotografii.
 - Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B tools/docs/adr_index.py --check`, następnie sonda CLI oraz bramki GIS, perf i audio.
+
+- Krok 3. Sześć wariantów CLI przed i po, 24 wywołania z kodem 0 i pustym stderr. Pełny `--check` 0. GIS 77/77, perf 288/288, audio 624/624 z jednym ostrzeżeniem Welch. Obejrzano plansze wyników CLI i archiwum B-057 High clear/overcast.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-b794-s25/dowody/roznice-dat.tsv`, następnie opublikować WYNIKI.md i zweryfikować kopie dowodów.
