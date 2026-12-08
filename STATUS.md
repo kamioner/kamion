@@ -5283,3 +5283,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md z B-801, kryteriami odbioru i TOP-20 rundy 196. Zweryfikowano SHA-256 kopii raportu i dowodów. Kafle do odświeżenia 0. Świeże kadry #12 mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r196-s25/WYNIKI.md'` i zlecić B-801 w osobnym worktree.
+
+## codex-backlog-r197-s25
+
+- Krok 1. Przeczytano reguły, rundę 196, aktualne wpisy HANDOVER i ADR 0230/0232/0266. ADR 0266 dopuszcza niepełne dowody procesu przy różnych czasach, więc odrzucono tę hipotezę. Audyt licencji pomija rozszerzenie FLAC, choć Git wykazuje 16 nagrań z wpisem w rejestrze.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r197-s25/proba.py artifacts/codex-backlog-r197-s25/dowody`.
