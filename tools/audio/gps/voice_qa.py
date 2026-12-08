@@ -6,9 +6,9 @@ source_channels lists those metrics in decoded channel order before mixing and r
 Both sample counts use an absolute amplitude threshold of 0.999 full scale.
 A silent source channel has peak_dbfs null and clip_samples 0.
 With --png, each row includes the absolute spectrogram_png path to <input filename>.png.
-Undecodable files and files without measurable signal, a full RMS frame, or a block above the
-absolute loudness gate are reported on stderr and omitted. The audit continues with the remaining
-files and exits with status 1 if any file was omitted.
+Truncated WAV data, undecodable files and files without measurable signal, a full RMS frame,
+or a block above the absolute loudness gate are reported on stderr and omitted.
+The audit continues with the remaining files and exits with status 1 if any file was omitted.
 Invalid character counts and duplicate clip names in character metadata are reported on stderr
 and also cause status 1. The affected clip is still reported without chars_per_s.
 """
@@ -37,6 +37,10 @@ class IncompleteRmsFrame(ValueError):
     """The decoded signal is shorter than one RMS analysis window."""
 
 
+class TruncatedWavData(ValueError):
+    """The WAV data chunk extends past the physical end of the file."""
+
+
 class MetadataObject(dict):
     """Keep repeated decoded keys at each JSON object level."""
 
@@ -49,8 +53,41 @@ class MetadataObject(dict):
             self[name] = value
 
 
+def check_wav_data(path: Path) -> None:
+    with path.open("rb") as wav:
+        header = wav.read(12)
+        if header[8:12] != b"WAVE" or header[:4] not in (b"RIFF", b"RIFX"):
+            return
+        byte_order = "big" if header[:4] == b"RIFX" else "little"
+        file_size = wav.seek(0, 2)
+        wav.seek(12)
+        while len(chunk := wav.read(8)) == 8:
+            size = int.from_bytes(chunk[4:], byte_order)
+            if chunk[:4] == b"data":
+                # FFmpeg also accepts streamed WAVs with an unspecified data size.
+                available = file_size - wav.tell()
+                if size != 0xFFFFFFFF and size > available:
+                    raise TruncatedWavData(
+                        f"truncated WAV data: header declares {size} bytes, only {available} available"
+                    )
+                return
+            wav.seek(size + size % 2, 1)
+
+
+def ffmpeg_input(path: Path) -> list[str]:
+    command = ["ffmpeg", "-v", "error"]
+    if path.suffix.lower() == ".wav":
+        try:
+            check_wav_data(path)
+        except OSError:
+            # Keep FFmpeg's diagnostics for missing or unreadable files.
+            pass
+        command.append("-xerror")
+    return [*command, "-i", str(path)]
+
+
 def decode(path: Path, sr: int = SR) -> np.ndarray:
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+    raw = subprocess.run([*ffmpeg_input(path), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
                          check=True, capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32).astype(np.float64)
 
@@ -62,7 +99,7 @@ def source_channel_metrics(path: Path) -> list[dict]:
     with tempfile.TemporaryDirectory(prefix="gps-voice-qa-") as directory:
         decoded = Path(directory) / "source.wav"
         subprocess.run(
-            ["ffmpeg", "-v", "error", "-i", str(path), "-c:a", "pcm_f64le", str(decoded)],
+            [*ffmpeg_input(path), "-c:a", "pcm_f64le", str(decoded)],
             check=True, capture_output=True,
         )
         _, samples = wavfile.read(decoded)
@@ -256,7 +293,7 @@ def main() -> int:
             print(f"{f.name}: ffmpeg decode failed: {reason or f'exit code {exc.returncode}'}", file=sys.stderr)
             exit_code = 1
             continue
-        except (NoMeasurableSignal, IncompleteRmsFrame) as exc:
+        except (NoMeasurableSignal, IncompleteRmsFrame, TruncatedWavData) as exc:
             print(f"{f.name}: {exc}", file=sys.stderr)
             exit_code = 1
             continue

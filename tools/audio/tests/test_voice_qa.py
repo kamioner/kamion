@@ -234,6 +234,65 @@ def test_decode_failure_keeps_valid_report(tmp_path, monkeypatch, capsys, stderr
     assert rendered == [(source / name, plots / f"{name}.png") for name in valid_names]
 
 
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg is required to decode the WAV fixtures")
+def test_truncated_wav_is_skipped_but_identical_valid_pcm_is_measured(tmp_path, monkeypatch, capsys):
+    source = tmp_path / "takes"
+    source.mkdir()
+    full = source / "a-full.wav"
+    truncated = source / "b-truncated.WAV"
+    short = source / "c-short.wav"
+    tone = np.rint(10000 * np.sin(2 * np.pi * 220 * np.arange(2 * voice_qa.SR) / voice_qa.SR)).astype(np.int16)
+    wavfile.write(full, voice_qa.SR, tone)
+    wavfile.write(short, voice_qa.SR, tone[:voice_qa.SR])
+    truncated.write_bytes(full.read_bytes()[:short.stat().st_size])
+    assert truncated.read_bytes()[44:] == short.read_bytes()[44:]
+
+    chars = tmp_path / "chars.json"
+    chars.write_text(json.dumps({path.name: 40 for path in source.iterdir()}), encoding="utf-8")
+    report = tmp_path / "report.json"
+    plots = tmp_path / "plots"
+    monkeypatch.setattr(sys, "argv", [
+        "voice_qa.py", str(source), "--chars-json", str(chars), "--png", str(plots), "--out-json", str(report),
+    ])
+
+    assert voice_qa.main() == 1
+    output = capsys.readouterr()
+    assert output.err == "b-truncated.WAV: truncated WAV data: header declares 176400 bytes, only 88200 available\n"
+    rows = json.loads(report.read_text(encoding="utf-8"))
+    assert rows == [json.loads(line) for line in output.out.splitlines()]
+    assert [(row["file"], row["dur_s"], row["chars_per_s"]) for row in rows] == [
+        (full.name, 2.0, 20.0), (short.name, 1.0, 40.0),
+    ]
+    assert {path.name for path in plots.iterdir()} == {f"{full.name}.png", f"{short.name}.png"}
+    for row in rows:
+        assert row["source_channels"] == [{"peak_dbfs": row["peak_dbfs"], "clip_samples": 0}]
+        assert Path(row["spectrogram_png"]).read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+
+@pytest.mark.parametrize("extract", ["mono", "channels", "spectrogram"])
+def test_wav_truncated_at_packet_boundary_is_rejected_by_each_extraction(tmp_path, extract):
+    path = tmp_path / "partial.wav"
+    samples = np.zeros(88200, dtype=np.int16)
+    wavfile.write(path, voice_qa.SR, samples)
+
+    # An odd-sized metadata chunk (with padding) precedes the data chunk.
+    original = path.read_bytes()
+    metadata = b"JUNK\x03\x00\x00\x00abc\x00"
+    riff_size = int.from_bytes(original[4:8], "little") + len(metadata)
+    header = original[:4] + riff_size.to_bytes(4, "little") + original[8:36] + metadata + original[36:44]
+    path.write_bytes(header + original[44:44 + 81920])
+    output = tmp_path / "partial.png"
+
+    with pytest.raises(voice_qa.TruncatedWavData, match="only 81920 available"):
+        if extract == "mono":
+            voice_qa.decode(path)
+        elif extract == "channels":
+            voice_qa.source_channel_metrics(path)
+        else:
+            voice_qa.spectrogram_png(path, output)
+    assert not output.exists()
+
+
 @pytest.mark.parametrize("sample_count", [441, 881])
 def test_incomplete_rms_frame_keeps_valid_report(tmp_path, monkeypatch, capsys, sample_count):
     source = tmp_path / "takes"
