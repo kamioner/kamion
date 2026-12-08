@@ -4757,3 +4757,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b742-s25 · próba archiwalna
 - Obejrzano planszę DrivingLab High clear/overcast. Poprawne RGB i RGBA 255 zachowują 0/4/9 i wszystkie skróty. Dwa kadry z alfą 0 zmieniają 0/4/9 na 2/0/0. Przy istniejących wynikach każdy z dziewięciu skrótów jest zachowany. Doraźna para: 0/1/3.
 - Następny krok — zapisać `artifacts/codex-b742-s25/WYNIKI.md`, skopiować artefakty do katalogu centralnego i uruchomić `git diff --check 79109c88e..HEAD`.
+
+### codex-b742-s25 · przekazanie
+- Bramki zielone: szyba 39, pozostałe walidatory PNG 129, GIS 77, perf 263, audio 434 z jednym ostrzeżeniem Welch. Raport i 92 pozostałe pliki dowodowe zweryfikowane SHA-256 po skopiowaniu do centralnych artefaktów.
+- Następny krok lidera po publikacji #12 — `git diff 79109c88e..codex-b742-s25`, potem kontrola DrivingLab High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
