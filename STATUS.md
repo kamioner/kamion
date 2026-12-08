@@ -5156,3 +5156,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda 8/8. Duplikaty 3/0, 0/3 i 0/0 dają kod 2, pięć kontroli zachowuje identyczny stdout i stderr. Perf 288/288. Obejrzano PNG CLI przed/po i archiwalne kadry High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-b789-s25/dowody/pytest-gis.log, artifacts/codex-b789-s25/dowody/pytest-audio.log -Tail 10`, po zakończeniu opublikować WYNIKI.md z dowodami.
+
+- Krok 4. GIS 77/77, audio 615/615 z jednym ostrzeżeniem Welch. Raport i dowody opublikowano w obu katalogach artefaktów. SHA-256 zgodny dla 61 plików. Unity i regeneracja kafli: 0.
+- Następny krok lidera po publikacji #12: `git log --oneline 125ed79cf..codex-b789-s25`, a po integracji `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b789-s25/proba.ps1 po`. Odbiór logcat i planowe ujęcia High opisano w WYNIKI.md.
