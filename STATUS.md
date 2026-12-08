@@ -5190,3 +5190,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 624/624 z jednym ostrzeżeniem Welch. Raport i dowody opublikowano w obu katalogach artefaktów. SHA-256 zweryfikowano dla 61 plików. Unity i regeneracja kafli: 0.
 - Następny krok lidera po publikacji #12: git log --oneline 09c7933ba..codex-b791-s25, po integracji pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b791-s25/proba.ps1 -RunDir '<zapis Win64 High60 #12>' -OutDir artifacts/b791-odbior-12.
+
+## codex-b794-s25
+
+- Krok 1. Raport rundy 191, HANDOVER i historia wskazują otwarte B-794. Bazowe `--check` daje 0, a wiersz szkicu B-057 zawiera 2023-09-03 z podpisu. ADR 0357 i 0358 mają datę 2026-12-02.
+- Następny krok po zmianie parsera: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/scripts/test_adr_index.py`.
