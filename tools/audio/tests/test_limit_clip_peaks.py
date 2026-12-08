@@ -3,7 +3,9 @@ import csv
 import hashlib
 import io
 import json
+import stat
 import sys
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -52,7 +54,7 @@ def audit_bank(tmp_path, monkeypatch):
             writer = csv.DictWriter(stream, fieldnames=fields)
             writer.writeheader()
             writer.writerows(input_rows)
-        limiter.main()
+        return limiter.main()
 
     return (gps, effect), manifest, rows, run
 
@@ -197,3 +199,64 @@ def test_stale_sha_below_audit_ceiling_refuses_before_writing(audit_bank):
         run([rows[0], stale])
 
     assert [sha(path) for path in (*clips, manifest)] == before
+
+
+@pytest.mark.parametrize("failure", ["manifest_readonly", "manifest_replace", "second_wav_write", "second_wav_replace"])
+def test_publication_failure_preserves_bank_and_allows_retry(audit_bank, monkeypatch, capsys, failure):
+    clips, manifest, rows, run = audit_bank
+    files = (*clips, manifest)
+    original = [path.read_bytes() for path in files]
+    target = manifest if failure.startswith("manifest") else clips[1]
+    original_write = Path.write_bytes
+    original_replace = Path.replace
+
+    def write(path, data):
+        if path.name == target.name:
+            raise PermissionError("test write denied")
+        return original_write(path, data)
+
+    def replace(path, destination):
+        if destination == target:
+            raise PermissionError("test replace denied")
+        return original_replace(path, destination)
+
+    with monkeypatch.context() as blocked:
+        if failure == "manifest_readonly":
+            mode = target.stat().st_mode
+            target.chmod(stat.S_IREAD)
+            try:
+                status = run(rows)
+            finally:
+                target.chmod(mode)
+        else:
+            if failure == "second_wav_write":
+                blocked.setattr(Path, "write_bytes", write)
+            else:
+                blocked.setattr(Path, "replace", replace)
+            status = run(rows)
+
+    assert [path.read_bytes() for path in files] == original
+    output = capsys.readouterr()
+    assert status == 1
+    assert target.name in output.err
+    assert not output.out
+    assert run(rows) == 0
+    for path, before in zip(clips, original, strict=False):
+        assert path.read_bytes() != before
+        assert sf.info(path).frames == sf.info(io.BytesIO(before)).frames
+    assert json.loads(manifest.read_text(encoding="utf-8"))["clips"][0]["sha256"] == sha(clips[0])
+
+
+def test_corrector_respects_gps_publisher_lock(audit_bank, capsys):
+    clips, manifest, rows, run = audit_bank
+    files = (*clips, manifest)
+    original = [path.read_bytes() for path in files]
+    lock = manifest.parent / ".gps-pack-publishing"
+    lock.mkdir()
+
+    assert run(rows) == 1
+    assert lock.name in capsys.readouterr().err
+    assert lock.is_dir()
+    assert [path.read_bytes() for path in files] == original
+    lock.rmdir()
+    assert run(rows) == 0
