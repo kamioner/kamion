@@ -4945,3 +4945,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Na bazie be2c3c44a zinwentaryzowano 1205 raportów i komplet 168 rund 10–177. Wytypowano dwa osobne audyty offline, sprawdzono ich historię oraz ADR 0195 i 0286.
 - Następny krok po zapisaniu sondy: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r178-s25/proba.py`.
+
+- Krok 2. Próby offline dały identyczne 4 PNG mimo podmian metadanych w 6000 z 12000 rekordów oraz SNR ADPCM 25,8 dB → null po zamianie kanałów WAV. Obejrzano obie plansze diagnostyczne i archiwalną parę High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-backlog-r178-s25/pytest-gis-telemetria.log,artifacts/codex-backlog-r178-s25/pytest-adpcm.log`, uzupełnić WYNIKI.md i opublikować artefakty.
