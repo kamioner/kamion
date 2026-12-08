@@ -4843,3 +4843,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r173-s25 · zakres i kandydaci
 - Baza `470524c99`. Przeczytano reguły, rundę 172, HANDOVER i ADR 0137/0138/0145. Wybrano do sondy skan poślizgu po rozpięciu zestawu oraz pełny audyt pętli efektów audio.
 - Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-backlog-r173-s25/proba.py`.
+
+### codex-backlog-r173-s25 · próby i bramki offline
+- B-752: pisk po 1,00 dla obu stanów sprzęgu przy kontakcie koła naczepy. B-753: 25/25 i kod 0 także dla ciszy i stałego sygnału, z `-Infinity` w JSON.
+- Sprawdzono 1191 raportów w inwentarzu, w tym 163 rundy od 10 do 172. Cztery bramki GIS 77/77, pokrewne testy audio 41/41. Obejrzano dwie plansze diagnostyczne i cztery ujęcia archiwalne High.
+- Następny krok po zapisaniu raportu — `robocopy artifacts/codex-backlog-r173-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r173-s25 /E`.
