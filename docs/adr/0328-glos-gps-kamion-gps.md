@@ -103,3 +103,10 @@ lub braku segmentów. Każdy taki błąd kończy przebieg kodem 1 przed publikac
 `voice_qa.py` mierzy RMS w ramkach 20 ms. RMS niepełnej końcowej ramki obejmuje dostępne próbki.
 Cisza końcowa i tempo korzystają z końca ostatniej aktywnej ramki, ograniczonego długością sygnału.
 Klip z sygnałem krótszym niż jedna pełna ramka nadal podlega diagnostyce B-445.
+
+## Metadane tempa w audycie głosu (B-735)
+
+W opcjonalnym `--chars-json` nazwy klipów muszą być unikalne po zdekodowaniu JSON, a liczby
+znaków muszą być dodatnimi liczbami całkowitymi (B-674). Powtórzenie nazwy zwraca kod 1
+i wskazuje plik metadanych oraz klip na stderr. Audyt zachowuje pozostałe metryki i opcjonalny
+spektrogram klipu, pomija jego `chars_per_s` i mierzy tempo klipów z poprawnymi wpisami.

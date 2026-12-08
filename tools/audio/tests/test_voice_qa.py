@@ -100,6 +100,7 @@ def test_analysis_without_spectrogram_keeps_report_shape(tmp_path, monkeypatch, 
     ({"a.wav": 0}, None, "0"),
     ({"a.wav": None}, None, "null"),
     ({"a.wav": 24.0}, None, "24.0"),
+    ({"a.wav": {"count": 24}}, None, '{"count": 24}'),
 ])
 def test_character_counts_only_affect_the_rate(tmp_path, monkeypatch, capsys, metadata, expected_rate, invalid_value):
     source = tmp_path / "takes"
@@ -139,6 +140,57 @@ def test_character_counts_only_affect_the_rate(tmp_path, monkeypatch, capsys, me
     assert [json.loads(line) for line in output.out.splitlines()] == expected_rows
     assert json.loads(report.read_text(encoding="utf-8")) == expected_rows
     assert rendered == [(path, plots / f"{path.name}.png") for path in files]
+
+
+@pytest.mark.parametrize(("entries", "duplicate", "with_png"), [
+    ('"a.wav": 24', False, True),
+    ('"a.wav": 48, "a.wav": 24', True, True),
+    ('"a.wav": 24, "a.wav": 48', True, True),
+    ('"a.wav": 24, "a.wav": 24', True, True),
+    (r'"a.wav": 24, "\u0061.wav": 24', True, True),
+    ('"a.wav": "24", "a.wav": 24', True, True),
+    ('"a.wav": 48, "a.wav": 24', True, False),
+])
+def test_duplicate_character_counts_do_not_choose_a_rate(
+    tmp_path, monkeypatch, capsys, entries, duplicate, with_png,
+):
+    source = tmp_path / "takes"
+    source.mkdir()
+    files = [source / name for name in ("a.wav", "b.wav")]
+    for path in files:
+        path.touch()
+    tone = 0.25 * np.sin(2 * np.pi * 220 * np.arange(26460) / voice_qa.SR)
+    monkeypatch.setattr(voice_qa, "decode", lambda path: tone)
+    monkeypatch.setattr(voice_qa, "source_channel_metrics", lambda path: [])
+
+    chars = tmp_path / "chars.json"
+    chars.write_text('{' + entries + ', "b.wav": 18}', encoding="utf-8")
+    report = tmp_path / "report.json"
+    plots = tmp_path / "plots"
+    rendered = []
+    monkeypatch.setattr(voice_qa, "spectrogram_png", lambda path, output: rendered.append((path, output)))
+    args = ["voice_qa.py", str(source), "--chars-json", str(chars), "--out-json", str(report)]
+    if with_png:
+        args.extend(["--png", str(plots)])
+    monkeypatch.setattr(sys, "argv", args)
+
+    assert voice_qa.main() == int(duplicate)
+
+    output = capsys.readouterr()
+    assert output.err == (f"{chars}: a.wav: duplicate clip name\n" if duplicate else "")
+    expected_rows = [voice_qa.analyse(path) for path in files]
+    if not duplicate:
+        expected_rows[0]["chars_per_s"] = 40.0
+    expected_rows[1]["chars_per_s"] = 30.0
+    expected_plots = []
+    if with_png:
+        for path, row in zip(files, expected_rows):
+            plot = plots / f"{path.name}.png"
+            row["spectrogram_png"] = str(plot)
+            expected_plots.append((path, plot))
+    assert rendered == expected_plots
+    assert [json.loads(line) for line in output.out.splitlines()] == expected_rows
+    assert json.loads(report.read_text(encoding="utf-8")) == expected_rows
 
 
 @pytest.mark.parametrize(("stderr", "reason"), [
