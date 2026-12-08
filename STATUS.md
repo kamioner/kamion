@@ -5088,3 +5088,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Odtworzono liczenie kopii klatki 97 (4 → 5 → 13 czystych klatek ponad 40 ms) oraz akceptację sprzecznych etykiet D3D12 zależną od kolejności kluczy (0 albo 2). Weryfikacja analizatorów 457/457. Deduplikacja objęła 176/176 rund 10–185.
 - Następny krok: `Get-Content artifacts/codex-backlog-r186-s25/dowody/pytest-gis.log`, obejrzeć plansze i domknąć WYNIKI.md.
+
+- Krok 4. Opublikowano raport z B-783/B-784, TOP-20, reproduktorem i dowodami. Porównano SHA-256 56 plików publikacji. Obejrzano plansze z archiwalnym High clear/overcast. GIS 77/77. Unity i player #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r186-s25/WYNIKI.md'` i zlecić B-783, następnie B-784.
