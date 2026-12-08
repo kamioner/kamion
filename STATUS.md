@@ -5331,3 +5331,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. GIS 77/77, audio 640/640 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 28 plików i cele odsyłaczy raportu. Świeże kadry High i wynik w playerze #12 mają status UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12. `git show 9b7bf8451` oraz `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b803-s25/WYNIKI.md'`.
+
+## codex-b804-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 199 i ADR 0066. Historia `tools/refs/open_sources.py`, HANDOVER i raporty potwierdzają otwarte B-804. Geosearch używa `pageid`, a kategorie nadal zapisują skrócony klucz z tytułu.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b804-s25/proba.py przed`.
