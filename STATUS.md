@@ -4940,3 +4940,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77, audio 479/479 z jednym ostrzeżeniem Welch, perf 263/263. Wszystkie trzy zestawy zwróciły kod 0.
 - Następny krok — `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b759-s25/proba.py`, potem obejrzeć plansze.
+
+- Krok 5. Dziesięć prób CLI zachowało identyczny ranking. Obejrzano PNG przed/po i archiwalne kadry High clear oraz overcast. Skopiowano i zweryfikowano dowody oraz raport w centralnych artefaktach. Świeży odbiór Win64 pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 — `git log --oneline 059e3b90e..codex-b759-s25`, potem próba Win64 opisana w WYNIKI.md.
