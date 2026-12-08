@@ -4859,3 +4859,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b750-s25 · przekazanie
 - Obejrzano plansze audytu przed i po oraz archiwalne kadry High clear i overcast. Raport i dowody skopiowano do centralnych artefaktów i zweryfikowano SHA-256. Świeże kadry Unity pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 — `git show 31071ac18`, potem `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b750-s25/odbior-unity.ps1 -Etap przed` i analogicznie `-Etap po` na zintegrowanej rewizji.
+
+### codex-b752-s25 · rozpoznanie
+- ADR 0145, HANDOVER i raport rundy 173 wskazują otwarte B-752. Kod gry sprawdza sprzęg przed dodaniem kół naczepy, a skaner podaje wspólne maksimum obu wersjom pisku.
+- Następny krok — `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','tools/audio/tyre_slip_scan.py','artifacts/codex-b752-s25/csv','--out','artifacts/codex-b752-s25/przed.md')`.
+
+### codex-b752-s25 · próba bazowa
+- Sześć CSV dało kod 0. Odpięta naczepa pod obciążeniem oraz zmiana stanu w połowie okna dały po 1,00 w kolumnie squeal_v2.
+- Następny krok po wdrożeniu bramki sprzęgu — `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+### codex-b752-s25 · poprawka i regresja
+- squeal_v2 uwzględnia koła naczepy tylko w sprzęgniętych próbkach. Sześć śladów dało oczekiwane wyniki po poprawce. Osiem przypadków regresji obejmuje też obciążenie i kontakt, diagnostykę oraz historyczny pisk.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem wrapper audio i pytest w tools/perf.
+
+### codex-b752-s25 · pełne bramki offline
+- Cztery bramki GIS 77/77, audio 462/462 z jednym ostrzeżeniem Welch, perf 263/263. Wszystkie zestawy zwróciły kod 0.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-b752-s25/plansza.py`, potem obejrzeć PNG i przekazać WYNIKI.md.
+
+### codex-b752-s25 · przekazanie
+- Obejrzano planszę PNG. Raport WYNIKI.md, sześć CSV, logi i PNG trafiły do centralnych artefaktów. Kopie zweryfikowano SHA-256. Unity i odsłuch Win64 pozostają UNVERIFIED, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12 — `git show ea126f00b`, następnie procedura PlayMode, odsłuch i kadry High clear oraz overcast z WYNIKI.md.

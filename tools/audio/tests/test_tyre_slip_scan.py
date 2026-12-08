@@ -47,6 +47,43 @@ WHEEL = {"rear_alpha_deg": 7, "rear_fz": 1000, "rear_slip": 0.3}
 
 
 @pytest.mark.parametrize(
+    ("coupling", "trailer_contact", "trailer_load", "tractor_slip", "expected_v1", "expected_v2"),
+    [
+        pytest.param([1] * 4, 1, 1000, 0, 1, 1, id="coupled"),
+        pytest.param([0] * 4, 1, 1000, 0, 1, 0, id="uncoupled"),
+        pytest.param([0] * 4, 0, 1000, 0, 0, 0, id="uncoupled-airborne"),
+        pytest.param([1] * 4, 0, 1000, 0, 0, 0, id="coupled-airborne"),
+        pytest.param([1] * 4, 1, 0, 0, 0, 0, id="coupled-unloaded"),
+        pytest.param([1, 1, 0, 0], 1, 1000, 0, 1, 0.5, id="changes-within-window"),
+        pytest.param([None] * 4, 1, 1000, 0, 1, 1, id="legacy-trailer-columns"),
+        pytest.param([0] * 4, 1, 1000, 0.36, 1, 1, id="tractor-slip-while-uncoupled"),
+    ],
+)
+def test_squeal_uses_sample_coupling_without_changing_legacy_gain(
+    tmp_path, coupling, trailer_contact, trailer_load, tractor_slip, expected_v1, expected_v2,
+):
+    row = {
+        "v_fwd": 9, "articulation_deg": 0,
+        "front_alpha_deg": 0, "front_fz": 1000, "front_slip": tractor_slip, "front_contact": 1,
+        "T_a_alpha_deg": 2, "T_a_fz": trailer_load, "T_a_slip": 0.36, "T_a_contact": trailer_contact,
+    }
+    tail = [row if state is None else dict(row, coupled=state) for state in coupling]
+    trace = tmp_path / "trace.csv"
+    write_trace(trace, *([tail[0]] * 6 + tail))
+
+    result = scan(trace)
+
+    assert result["squeal_v1"] == expected_v1
+    assert result["squeal_v2"] == expected_v2
+    if trailer_contact and trailer_load:
+        assert result["wheels"]["T_a"] == 2
+        assert result["worst_trailer"] > 3
+    else:
+        assert "T_a" not in result["wheels"]
+        assert result["worst_trailer"] == 0
+
+
+@pytest.mark.parametrize(
     ("wheel_data", "expected_error"),
     [
         ({}, "missing wheel telemetry columns"),

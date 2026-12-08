@@ -52,7 +52,9 @@ dawał pełny gwizd w każdym ciasnym skręcie powyżej ~15 km/h i połowę już
   Udział nawierzchni `SurfaceScrubbable` = sucha 1,0, mokra 0,7, beton 1,0, kostka 0,8, żwir 0,5, trawa 0,3.
   Wygładzanie 0,12 s w górę i 0,25 s w dół. Po ciszy pętla startuje z losowego miejsca (`PerspectiveLoop.Rephase`),
   więc 6-sekundowe nagranie nie zaczyna się za każdym razem tak samo.
-- **Pisk** `SquealGain(s, v)`: s = największy poślizg kombinowany (wszystkie koła, jak dotąd). Włącza się od 1,3, pełny
+- **Pisk** `SquealGain(s, v)`: s = największy poślizg kombinowany kół ciągnika oraz kół naczepy w próbkach ze sprzęgiem.
+  Skaner stosuje stan sprzęgu osobno dla każdej próbki. Historyczne porównanie `squeal_v1` nadal obejmuje wszystkie
+  koła spełniające filtry kontaktu i obciążenia. Pisk włącza się od 1,3, pełny
   od 2,0. Bramka prędkości 5 → 9 m/s (18–32 km/h). Poniżej tej prędkości poślizg jest słyszany jako szuranie.
   Wysokość 0,9–1,15.
 - Źródło szurania na zewnątrz stoi przy osiach naczepy (z = −6 m od tylnej osi ciągnika).

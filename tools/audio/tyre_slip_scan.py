@@ -1,7 +1,7 @@
 """ADR 0145: where does the tyre squeal switch on? Reads physics-runner telemetry CSVs (per-wheel transient slip ratio
 kappa' and slip angle alpha', the same WheelState fields TruckAudioController reads) and evaluates the audio mapping
 before (LayerMath.SquealGain on the worst combined slip of all wheels) and after (scrub from the trailer / tandem
-lateral slip at low speed, squeal from tractor + trailer combined slip with a speed gate).
+lateral slip at low speed, squeal from the tractor and any coupled trailer with a speed gate).
 
 Run:
   dotnet run -c Release --project tools/physics-runner/Runner -- --scenarios artifacts/tyre-scrub/scenarios \
@@ -121,7 +121,7 @@ def scan(path: Path) -> dict:
         coupled = has_trailer_wheels
         if "coupled" in columns:
             coupled = telemetry_value(r, "coupled", sample, "coupling state") >= 0.5
-        s_all = 0.0
+        s_tractor = s_trailer = 0.0
         a_trl = a_rear = 0.0
         for nm in names:
             a = abs(telemetry_value(r, nm + "_alpha_deg", sample))
@@ -136,15 +136,18 @@ def scan(path: Path) -> dict:
             grp = "trailer" if nm.startswith("T_") else "tractor"
             worst[grp] = max(worst[grp], s)
             alpha_max[grp] = max(alpha_max[grp], a)
-            s_all = max(s_all, s)
             if grp == "trailer":
+                s_trailer = max(s_trailer, s)
                 a_trl = max(a_trl, a)
-            elif nm.startswith("rear"):
-                a_rear = max(a_rear, a)
+            else:
+                s_tractor = max(s_tractor, s)
+                if nm.startswith("rear"):
+                    a_rear = max(a_rear, a)
+        s_all = max(s_tractor, s_trailer)
         g1 += squeal_gain_v1(s_all, vv)
         a_scrub = a_trl if coupled else a_rear
         g_scrub += scrub_gain(a_scrub, vv)
-        g_sq2 += squeal_gain_v2(s_all, vv)
+        g_sq2 += squeal_gain_v2(s_all if coupled else s_tractor, vv)
     m = len(tail)
     out = {"id": path.stem, "v_kmh": float(np.mean(speeds) * 3.6), "art_deg": float(np.mean(articulation_angles))}
     out.update(worst_tractor=worst["tractor"], worst_trailer=worst["trailer"], alpha_tractor=alpha_max["tractor"],
