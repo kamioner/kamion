@@ -4794,3 +4794,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b744-s25 · bramki offline
 - GIS 77, audio 437 (jedno ostrzeżenie Welch), perf 263. Wszystkie trzy polecenia zakończone kodem 0.
 - Następny krok — sprawdzić kod bezpośredniego CLI `blender -b --factory-startup --python-exit-code 2 --python tools/blender/truck/trailer/uv_wheel_audit.py -- --fbx artifacts/codex-b744-s25/dowody/naczepa-bez-kol.fbx`, potem skopiować raport i dowody.
+
+### codex-b744-s25 · przekazanie
+- Bezpośrednie CLI bez atlasu potwierdziło kod procesu 1 dla obu wadliwych FBX. WYNIKI.md i pozostałe dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 54 kopii. Kafle do odświeżenia: 0. Świeże kadry Unity: UNVERIFIED.
+- Następny krok lidera po publikacji #12 — `git diff 4000a627d..codex-b744-s25`, potem kontrola DrivingLab High clear/overcast według WYNIKI.md.
