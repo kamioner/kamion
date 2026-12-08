@@ -4912,3 +4912,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zakończeniu pełnego pytest: uzupełnić WYNIKI.md i skopiować dowody poleceniem `Copy-Item -Recurse artifacts/codex-b754-s25/dowody C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b754-s25`.
 - Krok 5. Pełny pytest: 683 zaliczone, w tym 77 bramek GIS. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Kontrola B-223 w playerze Win64 pozostaje do odbioru.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b754-s25`. Kafle do odświeżenia: 0.
+
+## codex-b756-s25 · B-756
+
+- Krok 1. Sprawdzono HANDOVER, raport rundy 175, zasady repozytorium i ADR 0333. Na bazie fd109b5f1 oba punkty odczytu używają tolerancyjnego CSV. Zapisano lokalną kopię kodu do pomiaru bazowego.
+- Następny krok: wdrożyć rygorystyczny odczyt i sprawdzić go poleceniem `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py`.
