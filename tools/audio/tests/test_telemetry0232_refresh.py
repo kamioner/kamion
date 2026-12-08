@@ -146,3 +146,52 @@ def test_refresh_validates_staged_windows_before_replacing(
     assert hashes() == expected
     assert all(before.get(name) != expected[name] for name in names)
     assert [len(tel.load(sc.name)) for sc in tel.SCENES] == [2700, 2500, 2600, 2801]
+
+
+@pytest.mark.parametrize("existing", [True, False], ids=["existing-set", "empty-destination"])
+@pytest.mark.parametrize("value", ["3.9", "7", "2.0000001", "2.00000000000000001", "-1", "nan", "2_", ""])
+def test_invalid_amt_state_rejected_before_publication_and_mixing(tmp_path, monkeypatch, existing, value):
+    dest = tmp_path / "telemetry"
+    dest.mkdir()
+    original = tel.TELE_DIR
+    if existing:
+        for path in original.glob("*.csv"):
+            shutil.copyfile(path, dest / path.name)
+
+    def hashes():
+        return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in dest.glob("*.csv")}
+
+    before = hashes()
+    # The last scenario is staged after the first three. Its first row falls outside the mix window.
+    affected = tel.SCENES[-1]
+    mutated = tmp_path / f"{affected.scenario}.csv"
+    with (original / f"{affected.scenario.replace('@', '_')}.csv").open(newline="", encoding="utf-8") as stream:
+        header, *rows = csv.reader(stream)
+    rows[0][header.index("amt_state")] = value
+    with mutated.open("w", newline="", encoding="utf-8") as stream:
+        csv.writer(stream, lineterminator="\n").writerows([header, *rows])
+
+    def runner(cmd, **kwargs):
+        output = Path(cmd[cmd.index("--out") + 1])
+        for sc in tel.SCENES[:-1]:
+            shutil.copyfile(original / f"{sc.scenario.replace('@', '_')}.csv", output / f"{sc.scenario}.csv")
+        shutil.copyfile(mutated, output / mutated.name)
+
+    def unexpected_replace(*args):
+        pytest.fail("invalid AMT code reached publication")
+
+    monkeypatch.setattr(tel, "TELE_DIR", dest)
+    monkeypatch.setenv("DOTNET", "synthetic-runner")
+    monkeypatch.setattr(tel.subprocess, "run", runner)
+    monkeypatch.setattr(tel.os, "replace", unexpected_replace)
+    with pytest.raises(ValueError) as error:
+        tel.refresh()
+    assert f"{mutated.name}:2: invalid amt_state {value!r}" in str(error.value)
+    assert hashes() == before
+    assert sorted(p.name for p in dest.iterdir()) == sorted(before)
+
+    archived = dest / f"{affected.scenario.replace('@', '_')}.csv"
+    shutil.copyfile(mutated, archived)
+    with pytest.raises(ValueError) as error:
+        tel.load(affected.name)
+    assert f"{archived.name}:2: invalid amt_state {value!r}" in str(error.value)

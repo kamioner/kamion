@@ -40,6 +40,8 @@ zestawem, zjazd z hamulcem silnikowym i retarderem, postój z pneumatyką.
 
 Przed miksem `load` sprawdza końce okna i zgodność kolejnych znaczników z siatką 100 Hz. Okno zaczynające się od zera
 ma pierwszą próbkę w 0,01 s. Przy rozbieżności wewnątrz okna komunikat podaje scenariusz oraz pierwszy oczekiwany i odczytany czas.
+Odczyt i odświeżanie dopuszczają w `amt_state` wyłącznie całkowite kody faz 0–6 z `AmtController.cs`.
+Sprawdzają surową wartość przed konwersją w mikserze lub zaokrągleniem przy zapisie i podają plik scenariusza, wiersz, kolumnę oraz wartość błędu.
 
 `--refresh` przygotowuje wszystkie cztery CSV z jednego wywołania runnera. Przed pierwszą podmianą sprawdza strukturę CSV,
 skończoność liczb oraz końce i siatkę 100 Hz każdego przygotowanego okna według tej samej reguły co `load`.
