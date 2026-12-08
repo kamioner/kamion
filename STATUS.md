@@ -4659,3 +4659,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Zindeksowano 1163 raporty i komplet 154 rund 10–163. Wybrano do prób rozdzielczość punktu D83 oraz sprzeczne wpisy tempa audytu GPS. Przejrzano historię obu plików i ADR 0269 oraz 0328.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r164-s25/proba.py`.
 
+
+### codex-backlog-r164-s25 · próby CLI
+- 4 próby D83 i 6 prób GPS potwierdziły dwie luki. Zmiana samej rozdzielczości zachowuje identyczny model, a sprzeczny wpis GPS pozwala opublikować 40 albo 80 zn./s przy tym samym WAV.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_sweep_analyze.py tools/audio/tests/test_voice_qa.py`.
+
