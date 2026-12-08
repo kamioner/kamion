@@ -4912,3 +4912,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zakończeniu pełnego pytest: uzupełnić WYNIKI.md i skopiować dowody poleceniem `Copy-Item -Recurse artifacts/codex-b754-s25/dowody C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b754-s25`.
 - Krok 5. Pełny pytest: 683 zaliczone, w tym 77 bramek GIS. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Kontrola B-223 w playerze Win64 pozostaje do odbioru.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b754-s25`. Kafle do odświeżenia: 0.
+
+## codex-backlog-r176-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 175 i ADR 0004/0328. W bazie fd109b5f1 wytypowano dwa przypadki do odtworzenia: utrata kontekstu koła i fizycznie ucięty kontener WAV.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r176-s25/proba.py`.
