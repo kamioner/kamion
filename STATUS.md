@@ -4875,3 +4875,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b752-s25 · pełne bramki offline
 - Cztery bramki GIS 77/77, audio 462/462 z jednym ostrzeżeniem Welch, perf 263/263. Wszystkie zestawy zwróciły kod 0.
 - Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-b752-s25/plansza.py`, potem obejrzeć PNG i przekazać WYNIKI.md.
+
+### codex-b752-s25 · przekazanie
+- Obejrzano planszę PNG. Raport WYNIKI.md, sześć CSV, logi i PNG trafiły do centralnych artefaktów. Kopie zweryfikowano SHA-256. Unity i odsłuch Win64 pozostają UNVERIFIED, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12 — `git show ea126f00b`, następnie procedura PlayMode, odsłuch i kadry High clear oraz overcast z WYNIKI.md.
