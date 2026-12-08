@@ -4588,3 +4588,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r160-s25 · odtworzenie CLI
 - Odtworzono dwie luki. Gate 3 daje PASS/0 dla alfa 128 i 0 w obu pogodach przy 2/2 renderów. Surowo czarne pole asfaltu liczy się jako 1 próbka RGB 0/0/0, a ścisłe CLI zwraca 0.
 - Obejrzano obie plansze PNG. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-backlog-r160-s25 · przekazanie
+- 312 testów zaliczonych, 6 pominiętych na Windows. Cztery bramki GIS zielone. TOP-20 zawiera B-726 i B-727 na różnych plikach. Kafle do odświeżenia: 0.
+- Skopiowano raport i dowody do centralnych artifacts/codex-backlog-r160-s25 oraz zweryfikowano SHA-256 kopii.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r160-s25/WYNIKI.md'` i zlecić obie poprawki według kryteriów offline.
