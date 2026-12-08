@@ -4945,3 +4945,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i ADR 0230/0271. Kod na bazie be2c3c44a pomija każdy status inny niż `LOKALNIE`. Generatory tabel D67 i dane z rundy 177 potwierdzają tylko ten status.
 - Następny krok po wdrożeniu walidacji: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/licenses/tests/test_stage_sources.py`.
+
+- Krok 2. Walidacja statusu wskazuje początek fizycznego rekordu CSV. Dodano regresje dla literówki i pustego pola, z poprzednim indeksem i bez niego, także po pustej linii i rekordzie wieloliniowym.
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/licenses/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
