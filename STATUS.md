@@ -4720,3 +4720,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Sześć prób CLI przed i po. Kontrola zachowuje 2139/2270 i 1/5. Oba cofnięcia dają kod 1, fizyczną linię 781 i oba znaczniki. Mieszana partia nadal raportuje poprawny ślad.
 - Obejrzano planszę CLI i archiwalne High clear/overcast. Zweryfikowano 15 centralnych artefaktów. Kafle do odświeżenia: 0. Świeże Unity i player #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12 — `git show 6732532a2`, następnie próba na kopii CSV playera według `artifacts/codex-b738-s25/WYNIKI.md`.
+
+### codex-backlog-r168-s25 · zakres
+- Przeczytano reguły repozytorium i raport rundy 167. Zindeksowano raporty centralne; w tej rundzie wyłącznie badanie offline i propozycje backlogu.
+- Następny krok — `rg -n "B-74[0-9]" docs/owner/BACKLOG-S21.md HANDOVER.md` i porównanie kandydatów z raportami.
