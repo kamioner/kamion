@@ -5269,3 +5269,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 664/664, jedno ostrzeżenie Welch. Zweryfikowano SHA kopii 112 plików dowodowych w katalogu centralnym. Świeże kadry High i przejazd Win64 mają status UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12. `git show 6ab94eae3`, następnie użyć istniejącego lub planowo nagranego przejazdu Win64 High zgodnie z WYNIKI.md.
+
+## codex-backlog-r196-s25
+
+- Krok 1. Przeczytano reguły, rundę 195, aktualny wpis HANDOVER i ADR 0240/0266. Wstępny przegląd poprzednich rund wskazuje nową hipotezę dotyczącą skali węzła w audycie cienkich cieni.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r196-s25/proba.py artifacts/codex-backlog-r196-s25/dowody`.
+
+- Krok 2. B-528 obejmuje transformacje w preflight, więc pominięto tę hipotezę. Na kopii biblioteki potwierdzono odrębny błąd audytu cieni. NaN i oba znaki nieskończoności w pozycji używanego wierzchołka dają kod 1 i traceback. Przy ponowieniu 3/3 stare raporty nadal mają status measured.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/rendering/test_thin_shadow_audit.py`.
+
+- Krok 3. GIS i audyt cieni 162/162 przez wgpy.cmd. Obejrzano planszę sondy oraz archiwalne before/after High clear i overcast kamery route-putry-approach. Deduplikacja objęła 1263 raporty, w tym 186/186 rund 10–195.
+- Następny krok. `Get-Content artifacts/codex-backlog-r196-s25/WYNIKI.md`, następnie opublikować raport i zweryfikować kopie dowodów.
+
+- Krok 4. Opublikowano WYNIKI.md z B-801, kryteriami odbioru i TOP-20 rundy 196. Zweryfikowano SHA-256 kopii raportu i dowodów. Kafle do odświeżenia 0. Świeże kadry #12 mają status UNVERIFIED.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r196-s25/WYNIKI.md'` i zlecić B-801 w osobnym worktree.
