@@ -4859,3 +4859,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b750-s25 · przekazanie
 - Obejrzano plansze audytu przed i po oraz archiwalne kadry High clear i overcast. Raport i dowody skopiowano do centralnych artefaktów i zweryfikowano SHA-256. Świeże kadry Unity pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 — `git show 31071ac18`, potem `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b750-s25/odbior-unity.ps1 -Etap przed` i analogicznie `-Etap po` na zintegrowanej rewizji.
+
+### codex-b753-s25 · rozpoznanie
+- ADR 0137/0138, HANDOVER, historia el_verify i raport rundy 173 potwierdzają otwarte B-753. B-719 obejmuje tylko widma siatki silnika.
+- Następny krok — uruchomić sondę bazową przez `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` z argumentami Pythona dla sondy B-753.
