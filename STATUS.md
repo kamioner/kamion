@@ -5308,3 +5308,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dopisano FLAC do kategorii audio i opisu audytu. Dodano regresję dla obu wielkości rozszerzenia, wpisu z samą nazwą, wykluczenia katalogu generowanego i statusu bez wpisu.
 - Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/licenses/tests`.
+
+- Krok 3. Zaliczone testy licencji 98/98, GIS 77/77, tools/perf 288/288, audio 640/640 przez skrypt rundy 16. Audio zgłosiło jedno ostrzeżenie Welch.
+- Następny krok. `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-b802-s25/proba.py HEAD~2`.
