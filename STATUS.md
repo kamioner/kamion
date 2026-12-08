@@ -4707,3 +4707,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b738-s25 · reprodukcja
 - Przed poprawką trzy regresje kolejności nie przeszły. Równe znaczniki przeszły. Test cofnięcia używa również rekordu wieloliniowego przed wadliwą linią.
 - Następny krok — po dodaniu walidacji z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/test_p99_gpu.py`.
+
+### codex-b738-s25 · walidacja analizatora
+- `p99_gpu.py` odrzuca malejący `t_s` na całej osi czasu i podaje oba surowe znaczniki. ADR 0177 opisuje warunek. Testy analizatora: 39 zaliczonych.
+- Następny krok — z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`. Następnie audio, cztery bramki GIS i próba CLI na archiwalnym Low B.
