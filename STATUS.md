@@ -5339,3 +5339,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa, po 12 wywołań z FFmpeg i bez niego. Cisza i cichy ton dały kody 2/0/1 i plany +81/0/+9 dB. Ton i program mieszany: −17,90 i −18,24 LUFS. Dodano regresje przed poprawką.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','tools/audio/tests/test_lufs_calibrate.py')`.
+
+- Krok 3. Kalibrator odrzuca złożony program bez mierzalnego LUFS zaraz po pomiarze BS.1770 i przed FFmpeg, planem oraz zapisem. Kontrakt dopisano do ADR 0313.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b805-s25/proba.py','po')` oraz testy audio, GIS i perf.

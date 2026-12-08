@@ -47,6 +47,8 @@ Player Windows (`-noWorld`, Medium, 1600×900, 60 FPS, maszyna deweloperska — 
 Kalibrator wymaga co najmniej 400 ms łącznie po wycięciu okien ze wszystkich WAV (B-781).
 Próg w ramkach zaokrągla w górę według częstotliwości próbkowania. Krótszy program daje kod 2
 z długością i minimum w stderr. Walidacja poprzedza pomiar, wywołanie FFmpeg i zapis raportu.
+Jeżeli żaden blok całego złożonego programu nie przekracza absolutnej bramki −70 LUFS (B-805),
+kalibrator zwraca kod 2 z diagnozą w stderr przed wywołaniem FFmpeg, planowaniem gainu i zapisem raportu.
 
 ## Pomiary
 Buildy: przed = `83226d958` (main, kod gry bez zmian), pośredni = `f8176c049` (synteza +6,2), końcowy = `7eadff67d`
