@@ -100,8 +100,10 @@ either. What was wrong and what is in place now (evidence `artifacts/world-fixes
   measured data); structured streaks from the joint layout, no free noise (docs/06 §2).
 - QA switches: `visual-qa.ps1 -Wires on|off|solid -Runoff on|off -Gate3 <gate3_cameras.json>`; `scripts/wire_gaps.py`
   counts wire gaps (> 2 px) per 100 px from the on/off/solid triple.
-  Each PNG must be a complete frame with fully opaque decoded pixels. A transparent pixel in any of the three roles
-  invalidates the camera and makes the batch exit with status 1 while retaining measurements from valid cameras.
+  Each PNG must be a complete frame with fully opaque pixels at the native PNG bit depth. The audit checks alpha
+  samples and uses native samples to match color keys before converting to 8-bit RGB for measurement.
+  A pixel with any transparency in any of the three roles invalidates the camera and makes the batch exit with
+  status 1 while retaining measurements from valid cameras.
   With `--require-wire`, pixel-identical decoded RGB in `on` and `solid` also invalidates the camera before
   measurement, including after lossless re-encoding. The diagnostic names the camera and both paths.
   An identical `on` and `off` pair can still measure a completely invisible wire if `solid` provides a valid sample.

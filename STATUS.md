@@ -5361,3 +5361,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- scripts/wire_gaps.py tests/scripts/test_wire_gaps.py` po podłączeniu wspólnego walidatora i dodaniu regresji.
 - Implementacja: audyt każdej roli korzysta z has_transparent_pixels przed konwersją RGB. Dodano regresje trzech wartości alfy w trzech rolach oraz użytego i nieużytego klucza tRNS.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/scripts/test_dark_accents.py tests/scripts/test_hedge_metrics.py tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Dowody: na wejściach rundy 201 alfa 65534 daje po poprawce kod 1 i 1 pomiar. Kontrola 65535 i wynik zdrowej kamery zachowały metryki. Obejrzano planszę przed/po i archiwalne kadry High clear oraz overcast.
+- Następny krok: `Get-Content artifacts/codex-b810-s25/dowody/pytest.log -Tail 30` i zamknięcie weryfikacji offline. Celowane przypadki natywnego krycia 10/10.
