@@ -5336,3 +5336,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 199 i ADR 0066. Historia `tools/refs/open_sources.py`, HANDOVER i raporty potwierdzają otwarte B-804. Geosearch używa `pageid`, a kategorie nadal zapisują skrócony klucz z tytułu.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b804-s25/proba.py przed`.
+
+- Krok 2. Sonda lokalna odtworzyła 2 rekordy w kontroli i 1 w każdej kolejności tytułów z kolizją. Zamiana kolejności zmienia zachowanego autora z 101 na 102.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/refs/test_open_sources.py`.
