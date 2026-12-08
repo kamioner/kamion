@@ -5294,3 +5294,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda GLB po poprawce daje 6/6 kodów 2 i 6/6 aktualnych JSON `no_measurement`, bez tracebacków. Cztery wymagane pliki GIS i testy audytu zakończone wynikiem 175/175.
 - Następny krok. `Get-Content artifacts/codex-b801-s25/dowody/przed.log,artifacts/codex-b801-s25/dowody/po.log` i porównać przebiegi na planszy PNG.
+
+- Krok 4. Powtórzono sondę bez `--check` (6/6 kod 2), sprawdzono diagnostykę w 12 próbach i zgodność wyników kontroli oraz SHA-256 źródła. Obejrzano planszę B-801 i archiwum High clear/overcast. Testy tools/perf 288/288.
+- Następny krok. `Get-Content artifacts/codex-b801-s25/dowody/pytest-audio.log -Tail 10` i opublikować WYNIKI.md w obu katalogach artefaktów.
