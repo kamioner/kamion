@@ -25,7 +25,14 @@ OUT_FILE = os.path.join(ADR_DIR, "README.md")
 REF_EXTENSIONS = (".md", ".py", ".cs", ".ps1")
 NUMBER_RE = re.compile(r"^(\d{4}[a-z]?)-")
 REF_RE = re.compile(r"\bADR[ \-]?(\d{4}[a-z]?)\b")
-DATE_RE = re.compile(r"(20\d{2}-\d{2}-\d{2})")
+ISO_DATE = r"\b(20\d{2}-\d{2}-\d{2})\b"
+DATE_RE = re.compile(ISO_DATE)
+DATE_FIELD_RE = re.compile(
+    r"^(?:[-*]\s+)?(?:\*\*)?(?:Data(?: rozpoczęcia)?|Date)(?:\*\*)?\s*[:：]"
+    r"(?:\*\*)?\s*" + ISO_DATE,
+    re.IGNORECASE,
+)
+FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 H1_RE = re.compile(r"^#\s+(.*)$")
 STATUS_RE = re.compile(
     r"^(?:[-*]\s+)?(?:\*\*)?(?:(?:Data|Date)(?: rozpoczęcia)?:[^.]+\.\s+)?"
@@ -47,11 +54,25 @@ def parse_adr(path):
     title = ""
     status = None
     date = None
+    status_date = None
+    in_header = True
+    fence = None
     with open(path, encoding="utf-8-sig") as f:
         head = list(islice(f, 15))
     for index, line in enumerate(head):
+        marker = FENCE_RE.match(line)
+        if fence:
+            if marker and marker.group(1).startswith(fence) and not line[marker.end():].strip():
+                fence = None
+            continue
+        if marker:
+            fence = marker.group(1)
+            continue
+        if line.startswith(("    ", "\t")):
+            continue
+        line = line.strip()
         if not title:
-            h = H1_RE.match(line.strip())
+            h = H1_RE.match(line)
             if h:
                 title = TITLE_PREFIX_RE.sub("", h.group(1)).strip()
                 # The dated declaration is the first nonblank line after the title.
@@ -64,14 +85,22 @@ def parse_adr(path):
                     except ValueError:
                         date = None
                     break
+        if re.match(r"^#{2,6}\s", line):
+            in_header = False
+        if in_header and date is None:
+            declared_date = DATE_FIELD_RE.match(line)
+            if declared_date:
+                date = declared_date.group(1)
         if status is None:
-            s = STATUS_RE.match(line.strip())
+            s = STATUS_RE.match(line)
             if s:
                 status = s.group(1)
-        if date is None:
-            d = DATE_RE.search(line)
-            if d:
-                date = d.group(1)
+                declared_date = DATE_RE.search(status)
+                if not declared_date and status.endswith(",") and index + 1 < len(head):
+                    # Some older status declarations wrap immediately before the date.
+                    declared_date = DATE_RE.match(head[index + 1].lstrip(" "))
+                if declared_date:
+                    status_date = declared_date.group(1)
     if not title:
         title = os.path.basename(path)
     return {
@@ -79,7 +108,7 @@ def parse_adr(path):
         "file": os.path.basename(path),
         "title": title,
         "status": status,
-        "date": date or "—",
+        "date": date or status_date or "—",
     }
 
 

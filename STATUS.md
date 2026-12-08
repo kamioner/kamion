@@ -5195,3 +5195,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 191, HANDOVER i historia wskazują otwarte B-794. Bazowe `--check` daje 0, a wiersz szkicu B-057 zawiera 2023-09-03 z podpisu. ADR 0357 i 0358 mają datę 2026-12-02.
 - Następny krok po zmianie parsera: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tests/scripts/test_adr_index.py`.
+
+- Krok 2. Parser rozpoznaje deklaracje daty i statusu. Odtworzono indeks. Testy celowane 19/19. Przejrzano 10 zmienionych dat, w tym 0100 z datą deklaracji Status i B-044 z podpisem fotografii.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B tools/docs/adr_index.py --check`, następnie sonda CLI oraz bramki GIS, perf i audio.
