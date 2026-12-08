@@ -4931,3 +4931,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard grafiki i raport rundy 176. Backlog zawiera już B-758 i B-759. Audyt obejmuje wyłącznie narzędzia offline poza zamrożoną ścieżką budowy #12.
 - Następny krok: `rg --files tools scripts -g '*.py' -g '!tools/worldgen/**'` i sprawdzenie kandydatów względem raportów oraz historii Git.
+
+- Krok 2. Próby potwierdziły dwie odrębne luki: impuls przeciwfazowy daje 0 zamiast 1 zdarzenia, a literówka w pojedynczym wierszu usuwa etap 1 z przypisania BDOT10k, przy niezmienionych 275 rekordach. Sprawdzono komplet 167 rund 10–176 i 1202 raporty.
+- Następny krok: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
