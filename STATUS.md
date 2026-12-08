@@ -5229,3 +5229,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. GIS 77/77, tools/perf 288/288, audio 640/640 z jednym ostrzeżeniem Welch. Obejrzano PNG sondy przed/po i archiwalną planszę DrivingLab High clear/overcast.
 - Następny krok po zapisaniu raportu. `git diff --check 079ebc34f..HEAD` i porównanie SHA-256 obu kopii dowodów.
+
+- Krok 4. Opublikowano WYNIKI.md i dowody w worktree oraz katalogu centralnym. Zweryfikowano SHA-256 58 plików. Odbiór Win64 i świeże kadry High pozostają UNVERIFIED. Unity, import i odświeżenie kafli: 0.
+- Następny krok lidera po publikacji #12. `git show 696ed830c`, następnie `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b798-s25/proba.ps1' po -OutDir 'artifacts/b798-odbior-12/sonda'` i odbiór opisany w WYNIKI.md.
