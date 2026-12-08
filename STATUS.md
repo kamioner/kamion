@@ -4724,3 +4724,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b740-s25 · rozpoznanie
 - B-740 jest otwarte. Runda 167 dokumentuje wadę, a `load_pcm` nadal przyjmuje krótki odczyt bez sprawdzenia liczby bajtów. HANDOVER i pozostałe raporty nie zawierają odbioru poprawki.
 - Następny krok — po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/audio/tests/test_wiper_timing.py -k truncated`.
+
+### codex-b740-s25 · reprodukcja
+- Osiem regresji przed zmianą nie przeszło. Większe ucięcia publikują raport, pojedynczy brakujący bajt daje ogólny błąd NumPy dla suwu i traceback dla stuku.
+- Następny krok — po dodaniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/audio/tests/test_wiper_timing.py`.

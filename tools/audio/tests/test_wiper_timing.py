@@ -67,6 +67,44 @@ def test_cli_rejects_silent_park_clip_without_publishing(audit, capsys, name):
     assert not output.exists()
 
 
+@pytest.mark.parametrize(("name", "missing_bytes"), (
+    ("wiper_dry_cab.wav", 19200),
+    ("wiper_park_cab.wav", 4800),
+    ("wiper_dry_cab.wav", 1),
+    ("wiper_park_cab.wav", 1),
+))
+@pytest.mark.parametrize("existing_report", (False, True))
+def test_cli_rejects_truncated_pcm_without_publishing(
+        audit, capsys, name, missing_bytes, existing_report):
+    clips, output = audit
+    wav = clips / name
+    with wave.open(str(wav), "rb") as source:
+        expected = source.getnframes() * source.getnchannels() * source.getsampwidth()
+    wav.write_bytes(wav.read_bytes()[:-missing_bytes])
+    previous = {}
+    if existing_report:
+        output.mkdir()
+        previous = {name: name.encode() for name in (
+            "wav-inputs.csv", "wav-timing.csv", "01-przed-pitch.png", "02-po-pitch.png",
+        )}
+        for filename, contents in previous.items():
+            (output / filename).write_bytes(contents)
+
+    with pytest.raises(SystemExit) as exc:
+        wiper_timing.main()
+
+    assert exc.value.code == 1
+    captured = capsys.readouterr()
+    assert captured.err == (
+        f"{wav}: expected {expected} PCM bytes, read {expected - missing_bytes}\n"
+    )
+    assert not captured.out
+    if existing_report:
+        assert {path.name: path.read_bytes() for path in output.iterdir()} == previous
+    else:
+        assert not output.exists()
+
+
 @pytest.mark.parametrize(("pcm", "stroke", "reason"), (
     ("silent", "outbound", "no non-zero PCM samples"),
     ("outbound-only", "return", "no non-zero PCM samples"),
