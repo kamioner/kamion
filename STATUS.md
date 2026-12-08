@@ -4802,3 +4802,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b746-s25 · rozpoznanie
 - Runda 170, HANDOVER i historia front_leak.py potwierdzają otwarte B-746. ADR 0047 i 0061 opisują domyślną siatkę i zakres audytu.
 - Następny krok — uruchomić macierz bazową: `pwsh -NoProfile -File artifacts/codex-b746-s25/proba.ps1 -Etap przed`.
+
+### codex-b746-s25 · próby przed poprawką
+- Blender odtworzył cztery fałszywe PASS. Raport odwróconych obu osi wpisał 72 357 zamiast 0 wykonanych promieni na oko. Poprawne wejścia dały po 73 437 i 1 promieniu na każde z sześciu oczu.
+- Następny krok — dodać walidację, potem uruchomić `pwsh -NoProfile -File artifacts/codex-b746-s25/proba.ps1 -Etap po`.
