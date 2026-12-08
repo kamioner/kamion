@@ -5125,3 +5125,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby potwierdziły `INCOMPLETE → PASS` dla kopii straight080 przy 16 polach zamiast 15 oraz `1/2 → 2/2` pokrytych zasobów przy wcięciu nagłówka o 1–3 spacje. Wcięty nagłówek zamykający daje błąd w drugą stronę, `1/2 → 0/2`. Przeszukano 1240 raportów, w tym 178/178 rund.
 - Następny krok `magick identify artifacts/codex-backlog-r188-s25/dowody/przed.png artifacts/codex-backlog-r188-s25/dowody/po.png` po złożeniu plansz z zachowanych PNG High.
+
+- Krok 3. GIS 77/77, analizator Gate 1–2 i audyt licencji 232/232. Obejrzano obie plansze z archiwalnym High clear/overcast i sprawdzono SHA-256 podglądów. WYNIKI.md zawiera dwa wpisy BACKLOG i ODBIOR-12 oraz polecenia odbioru.
+- Następny krok `Copy-Item 'artifacts/codex-backlog-r188-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r188-s25' -Recurse -Force`, następnie porównanie SHA-256.
