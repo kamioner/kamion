@@ -5060,3 +5060,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano `artifacts/codex-b775-s25/WYNIKI.md` z obrazami, pomiarami, proponowanym wpisem i instrukcją odbioru po #12. Porównano SHA-256 wszystkich 181 plików z kopią centralną. Kafle do odświeżenia 0. Świeże renderowanie oraz odbiór playera mają status UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git log --oneline fdd59e91c..codex-b775-s25`, następnie integracja i kontrola High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r185-s25 · nowe luki offline
+
+- Krok 1. Przeczytano reguły, raport r184, HANDOVER i ADR 0313/0341. Inwentarz obejmuje rundy 10–184 i pozostałe raporty. Do sond wybrano wejście krótsze niż blok LUFS i kontrolę integralności PNG szyby.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-X','utf8','artifacts/codex-backlog-r185-s25/proba.py','artifacts/codex-backlog-r185-s25/dowody')`.
