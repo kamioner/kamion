@@ -5243,3 +5243,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba A/B High/60 na kopiach archiwum objęła 21 wariantów. W 8 wariantach brak pola w drugim API pozostawia kod 0 mimo sprzecznych wartości w powtórzeniach pierwszego. Kontrole trybu okna zwracają 2. Odrzucono sugestię dotyczącą statusów ADR, ponieważ przykłady zawierają sekcje z faktycznym statusem.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py`.
+
+- Krok 3. Zaliczone 328 testów GIS i D3D. Obejrzano trzy plansze PNG. WYNIKI.md zawiera B-800, TOP-20 z jedną pozycją i kryteria odbioru. Obie kopie 224 artefaktów mają zgodne SHA-256. Unity, import i odświeżanie kafli: 0.
+- Następny krok lidera po publikacji #12. `git log --oneline 573880bc2..codex-backlog-r195-s25`, następnie zlecić B-800 i powtórzyć sondę z WYNIKI.md.
