@@ -5077,3 +5077,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. GIS 77/77, audio 603/603 (1 ostrzeżenie w teście voice_qa). WYNIKI.md z PNG, porównaniem SHA-256, logami i proponowanym wpisem opublikowano w centralnym katalogu dowodów i sprawdzono zgodność plików. Unity High clear/overcast ma status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `git log --oneline 90e72b795..codex-b778-s25`, następnie integracja i planowa kontrola sterowania i lusterka według WYNIKI.md.
+
+## codex-b781-s25 · minimalny program kalibracji kabiny
+
+- Krok 1. Przeczytano zasady, raport rundy 185, HANDOVER i ADR 0313. Na bazie `f35393953` kalibrator przekazuje sklejone okna do pomiaru bez kontroli 400 ms.
+- Następny krok: uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B', '-X', 'utf8', 'artifacts/codex-b781-s25/proba.py', 'przed')`.
