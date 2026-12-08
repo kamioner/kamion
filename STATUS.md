@@ -4584,3 +4584,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r160-s25 · rozpoznanie
 - Przeczytano reguły, przekazanie, rundę 159 i ADR 0103 / 0080. Zindeksowano dostępne raporty, sprawdzono komplet rund 10–159 i odniesienia do obu narzędzi.
 - Następny krok: `rg -n 'frame_exposure|check_editor_weather_pairs|require_road|road_share' scripts/gate3_evidence.py scripts/road-sky-metrics.py` i próby CLI na kopiach archiwalnych PNG High.
+
+### codex-backlog-r160-s25 · odtworzenie CLI
+- Odtworzono dwie luki. Gate 3 daje PASS/0 dla alfa 128 i 0 w obu pogodach przy 2/2 renderów. Surowo czarne pole asfaltu liczy się jako 1 próbka RGB 0/0/0, a ścisłe CLI zwraca 0.
+- Obejrzano obie plansze PNG. Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
