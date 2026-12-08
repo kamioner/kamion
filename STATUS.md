@@ -5176,3 +5176,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77, audio 615/615 z jednym ostrzeżeniem Welch. Raport i dowody opublikowano w obu katalogach artefaktów. SHA-256 zgodny dla 61 plików. Unity i regeneracja kafli: 0.
 - Następny krok lidera po publikacji #12: `git log --oneline 125ed79cf..codex-b789-s25`, a po integracji `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b789-s25/proba.ps1 po`. Odbiór logcat i planowe ujęcia High opisano w WYNIKI.md.
+
+## codex-b791-s25
+
+- Krok 1. HANDOVER, raporty i historia kodu potwierdzają otwarte B-791. Powtórzono sondę rundy 190 na tej samej próbce. Próg 100 ms daje FAIL/1, 125 ms daje PASS/0, a 1e309 błędnie daje PASS/0.
+- Następny krok po wdrożeniu i dodaniu regresji: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py -k frame_threshold`.
