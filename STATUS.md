@@ -5423,3 +5423,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 205 i ADR 0022, 0351 oraz 0065. HANDOVER, raporty i historia kodu potwierdzają otwarte B-817. Maska jasnego tła jest dziś etykietowana i filtrowana niezależnie od pełnego śladu. Zapisano lokalną kopię skryptu bazowego z 1a0a50460.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py -k 'mixed_background or full_trace'`.
+
+- Krok 2. Próba bazowa na 15 nowych przypadkach: 11 oczekiwanych porażek i 4 zaliczone kontrole. W gałęzi pionowej stare rzutowanie zwróciło 12 jasnych kroków wobec 4 kroków na osi pełnej składowej.
+- Następny krok po wdrożeniu wspólnego rzutowania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py`.
