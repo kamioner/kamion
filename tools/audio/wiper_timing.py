@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import io
+from itertools import zip_longest
 from pathlib import Path
 from typing import NamedTuple
 import wave
@@ -63,10 +64,9 @@ def load_cycles(path):
         switches = [event for event in events[scenario] if event.kind == "switch_off"]
         phases = [event for event in events[scenario] if event.kind != "switch_off"]
         complete = []
-        for index, (start, reverse, park) in enumerate(
-                zip(phases[::3], phases[1::3], phases[2::3]), start=1):
+        for start, reverse, park in zip(phases[::3], phases[1::3], phases[2::3]):
             if ((start.kind, reverse.kind, park.kind) != ("start", "reverse", "park")
-                    or not start.phase == park.phase == 0
+                    or park.phase != 0
                     or not start.ms < reverse.ms < park.ms
                     or not start.cycle_ms == reverse.cycle_ms == park.cycle_ms):
                 raise ValueError(f"{scenario}: invalid cycle {start, reverse, park}")
@@ -77,19 +77,6 @@ def load_cycles(path):
                     f"{scenario} at {start.ms:g} ms: declared cycle {declared_ms:g} ms, "
                     f"observed start-to-park {observed_ms:g} ms "
                     f"(trace tolerance {TRACE_STEP_MS:g} ms)"
-                )
-            # The runner records the first sample at or above phase 0.5.
-            midpoint_ms = start.ms + declared_ms / 2
-            latest_reverse_ms = midpoint_ms + TRACE_STEP_MS
-            latest_reverse_phase = 0.5 + TRACE_STEP_MS / declared_ms
-            if not (midpoint_ms <= reverse.ms <= latest_reverse_ms
-                    and 0.5 <= reverse.phase <= latest_reverse_phase and reverse.phase < 1):
-                raise ValueError(
-                    f"{scenario} cycle {index}: reverse at {reverse.ms:g} ms "
-                    f"(phase {reverse.phase:g}), expected [{midpoint_ms:g}, "
-                    f"{latest_reverse_ms:g}] ms at the half-cycle crossing "
-                    f"(phase 0.5 to {latest_reverse_phase:g}, below 1) "
-                    f"(trace step {TRACE_STEP_MS:g} ms)"
                 )
             complete.append((start, reverse, park))
         if len(complete) < (1 if scenario == "FastToOff" else 2):
@@ -103,6 +90,28 @@ def load_cycles(path):
                 raise ValueError(
                     f"{scenario} cycle {offset // 3 + 1}: declared cycle {event.cycle_ms:g} ms, "
                     f"expected {expected_cycle_ms:g} ms"
+                )
+        # Check the events present even if the runner stopped before park.
+        for index, (start, reverse) in enumerate(zip_longest(phases[::3], phases[1::3]), start=1):
+            if start.phase != 0:
+                raise ValueError(
+                    f"{scenario} cycle {index}: start at {start.ms:g} ms "
+                    f"(phase {start.phase:g}), expected phase 0"
+                )
+            if reverse is None:
+                continue
+            # The runner records the first sample at or above phase 0.5.
+            midpoint_ms = start.ms + expected_cycle_ms / 2
+            latest_reverse_ms = midpoint_ms + TRACE_STEP_MS
+            latest_reverse_phase = 0.5 + TRACE_STEP_MS / expected_cycle_ms
+            if not (midpoint_ms <= reverse.ms <= latest_reverse_ms
+                    and 0.5 <= reverse.phase <= latest_reverse_phase and reverse.phase < 1):
+                raise ValueError(
+                    f"{scenario} cycle {index}: reverse at {reverse.ms:g} ms "
+                    f"(phase {reverse.phase:g}), expected [{midpoint_ms:g}, "
+                    f"{latest_reverse_ms:g}] ms at the half-cycle crossing "
+                    f"(phase 0.5 to {latest_reverse_phase:g}, below 1) "
+                    f"(trace step {TRACE_STEP_MS:g} ms)"
                 )
         if scenario == "FastToOff":
             start, reverse, _ = complete[0]

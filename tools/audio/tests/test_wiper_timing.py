@@ -240,6 +240,52 @@ def test_reversal_accepts_both_window_boundaries(tmp_path, observed_ms, phase):
     assert cycles["Fast"][1][1].ms == observed_ms
 
 
+@pytest.mark.parametrize(("start_phase", "reverse_event", "error"), (
+    ("0.2", "", "start at 1600 ms (phase 0.2), expected phase 0"),
+    ("0", "Fast,reverse,1700,0.5,800\n", "reverse at 1700 ms (phase 0.5)"),
+    ("0", "Fast,reverse,2001,0.1,800\n", "reverse at 2001 ms (phase 0.1)"),
+))
+@pytest.mark.parametrize("existing_report", (False, True))
+def test_cli_rejects_invalid_final_cycle_without_publishing(
+        audit, capsys, start_phase, reverse_event, error, existing_report):
+    _, output = audit
+    trace = output.parent / "events.csv"
+    with trace.open("a", encoding="utf-8") as stream:
+        stream.write(f"Fast,start,1600,{start_phase},800\n{reverse_event}")
+    if existing_report:
+        output.mkdir()
+        (output / "wav-timing.csv").write_bytes(b"existing measurement")
+
+    with pytest.raises(SystemExit) as exc:
+        wiper_timing.main()
+
+    assert exc.value.code == 1
+    captured = capsys.readouterr()
+    assert f"{trace}: Fast cycle 3: {error}" in captured.err
+    if reverse_event:
+        assert "expected [2000, 2001] ms" in captured.err
+        assert "phase 0.5 to 0.50125" in captured.err
+    assert not captured.out
+    if existing_report:
+        assert {file.name: file.read_bytes() for file in output.iterdir()} == {
+            "wav-timing.csv": b"existing measurement",
+        }
+    else:
+        assert not output.exists()
+
+
+@pytest.mark.parametrize("reverse_event", (
+    "", "Fast,reverse,2000,0.5,800\n", "Fast,reverse,2001,0.50125,800\n",
+))
+def test_valid_final_cycle_keeps_only_complete_cycles(tmp_path, reverse_event):
+    trace = write_cycle_trace(tmp_path)
+    expected = load_cycles(trace)
+    with trace.open("a", encoding="utf-8") as stream:
+        stream.write(f"Fast,start,1600,0,800\n{reverse_event}")
+
+    assert load_cycles(trace) == expected
+
+
 @pytest.mark.parametrize("dwell_ms", (2399, 2400, 2401))
 def test_intermittent_accepts_nominal_pause_and_one_sample_on_either_side(tmp_path, dwell_ms):
     trace = write_cycle_trace(tmp_path, dwell_ms=dwell_ms)

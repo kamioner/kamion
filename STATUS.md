@@ -1,3 +1,20 @@
+## codex-b790-s25 · walidacja śladu wycieraczek
+
+- Krok 1. Przeczytano zasady, raport rundy 189 i ADR 0355. Raporty, HANDOVER i historia potwierdzają otwarte B-790. `zip` kończy walidację faz i nawrotu na ostatnim pełnym cyklu.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_wiper_timing.py')`.
+
+- Krok 2. Próba bazowa: 48 zaliczonych, 6 oczekiwanych porażek. Wszystkie trzy uszkodzenia końcówki przepuszczono zarówno przy nowym, jak i istniejącym katalogu. Log: `artifacts/codex-b790-s25/pytest-przed.log`.
+- Następny krok po wdrożeniu wspólnej walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_wiper_timing.py')`.
+
+- Krok 3. Wprowadzono wspólną walidację dostępnych startów i nawrotów. Dopisano regułę do ADR 0355. Testy celowane 54/54.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`. Wykonać bramki GIS i perf przez `wgpy.cmd`, potem powtórzyć próby z rundy 189.
+
+- Krok 4. Audio 624/624, GIS 77/77, perf 285/285. Audio zgłasza jedno ostrzeżenie istniejącego testu `voice_qa`. Logi w `artifacts/codex-b790-s25`.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b790-s25/proba.ps1`.
+
+- Krok 5. Na śladzie .NET trzy wadliwe końcówki Fast 7 dają 1 zamiast 0 i nie tworzą raportu. Przy istniejącym raporcie każda zachowuje 4/4 SHA-256. Poprawne kopie dają 52 wiersze, 4 pliki i identyczne SHA-256. Obejrzano wykresy i archiwum DrivingLab High clear/overcast. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b790-s25`. Potem `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -BuildTarget Win64 -Pc -Tier High -Lighting $pogoda -Cameras cab-driver -WiperPhase 0.5 -OutputDir "artifacts/b790-odbior-12/$etap/$pogoda"` zgodnie z raportem `artifacts/codex-b790-s25/WYNIKI.md`.
+
 ## codex-b764-s25 · korektor GPS
 
 - Krok 1. Przeczytano zasady, raport rundy 179 i ADR 0328. HANDOVER, raporty i historia kodu potwierdzają otwartą pozycję. Korektor publikuje WAV przed bezpośrednim zapisem manifestu. Generator GPS ma blokadę publikacji i przywraca podmienione pliki po błędzie.
