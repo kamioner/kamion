@@ -4618,3 +4618,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r162-s25 · reprodukcja
 - B-730 do zgłoszenia. W obu formatach klatek dodatkowe pole zmienia liczbę czystych przekroczeń 13 → 12, a dodatkowe pole sondy 13 → 0. B-731 do zgłoszenia. W obu pogodach przy alfa 0 lub 128 SHA-256 planszy, miniatury i montażu pozostają identyczne z kontrolą. Obejrzano obie plansze.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tools/pcperf/tests/test_pacing_attribution.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-backlog-r162-s25 · przekazanie
+- 332 testy zaliczone w 67,77 s, w tym cztery bramki budżetowe GIS. WYNIKI.md, sonda i dowody są w lokalnych i centralnych artifacts/codex-backlog-r162-s25. Zweryfikowano SHA-256 141 plików i wszystkie odnośniki raportu.
+- W Git zmienił się tylko STATUS.md. Unity, player, import i generatory świata nie były uruchamiane. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r162-s25/WYNIKI.md' -Encoding utf8`, potem zlecić B-730 i B-731 osobno według kryteriów w raporcie.
