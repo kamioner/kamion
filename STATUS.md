@@ -5117,3 +5117,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zestawy offline dały 77/77 GIS oraz 861 zaliczonych i 6 pominiętych testów analizatorów. Obejrzano plansze, a sondę D83 potwierdzono ponownie z zadeklarowaną rozdzielczością 1920 × 1080 we wszystkich wariantach.
 - Następny krok: `Copy-Item 'artifacts/codex-backlog-r187-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r187-s25' -Recurse -Force`, następnie porównać SHA-256 plików.
+
+- Krok 5. Opublikowano WYNIKI.md, reproduktor i dowody. SHA-256 zgodny dla 113 plików i cele odnośników istnieją. Kontrola #12 pozostaje UNVERIFIED. Kafle 0.
+- Następny krok lidera po publikacji #12: git log --oneline 89454b458..codex-backlog-r187-s25, następnie zlecić B-785 i B-786 według WYNIKI.md.
