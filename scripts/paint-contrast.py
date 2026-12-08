@@ -11,7 +11,8 @@ Frames with zero asphalt median keep their luminance measurements and report bot
 The summary counts these frames and uses only available ratios for ratio statistics.
 Use --expect-cameras ID,ID to require a measured pair for each listed camera in every directory.
 Add --require-ratios to require both contrast ratios for each expected camera.
-In this mode, masks with any transparent pixels are rejected before RGB conversion and cause exit code 1.
+In this mode, frames and masks must be fully opaque at native precision before RGB conversion.
+A non-opaque image causes exit code 1 and its pair is skipped.
 In this mode, an expected camera's measured alias with both ratios takes precedence over one without them.
 If multiple aliases have both ratios, their decoded RGB frames and masks must match pixel for pixel.
 Conflicting aliases are reported and that camera is excluded from all summary statistics.
@@ -29,6 +30,11 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
+try:
+    from png_opacity import has_transparent_pixels
+except ModuleNotFoundError:
+    from scripts.png_opacity import has_transparent_pixels
+
 
 def srgb_to_lin(v):
     v = v / 255.0
@@ -43,26 +49,15 @@ class ImageReadError(Exception):
     pass
 
 
-class NonOpaqueMaskError(Exception):
+class NonOpaqueImageError(Exception):
     pass
-
-
-def has_transparent_pixels(image):
-    if "A" in image.getbands():
-        return image.getchannel("A").getextrema()[0] < 255
-    if "transparency" in image.info:
-        if image.mode == "I;16":
-            # Compare the native grayscale key before Pillow reduces it to 8 bits.
-            return np.any(np.asarray(image) == image.info["transparency"])
-        return image.convert("RGBA").getchannel("A").getextrema()[0] < 255
-    return False
 
 
 def read_rgb(path: Path, role: str, *, require_opaque=False):
     try:
-        with Image.open(path) as image:
-            if require_opaque and has_transparent_pixels(image):
-                raise NonOpaqueMaskError(f"mask {path.name} must be fully opaque")
+        with path.open("rb") as stream, Image.open(stream) as image:
+            if require_opaque and has_transparent_pixels(image, stream, path):
+                raise NonOpaqueImageError(f"{role} {path.name} must be fully opaque")
             return image.convert("RGB")
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
         raise ImageReadError(f"cannot read {role} {path.name}: {error}") from error
@@ -117,7 +112,7 @@ def main():
     )
     parser.add_argument(
         "--require-ratios", action="store_true",
-        help="require distinct frame-mask pairs, opaque masks and both ratios for IDs in --expect-cameras",
+        help="require fully opaque frames and masks, distinct required pairs and both ratios",
     )
     args = parser.parse_intermixed_args()
     expected = set()
@@ -146,9 +141,9 @@ def main():
                     problems[key].append(f"missing frame {img.name} for {m.name}")
                 continue
             try:
-                frame = read_rgb(img, "frame")
+                frame = read_rgb(img, "frame", require_opaque=args.require_ratios)
                 mask = read_rgb(m, "mask", require_opaque=args.require_ratios)
-            except (ImageReadError, NonOpaqueMaskError) as error:
+            except (ImageReadError, NonOpaqueImageError) as error:
                 incomplete = True
                 rejected.add(key)
                 print(f"{d}: camera {key}: {error}", file=sys.stderr)
