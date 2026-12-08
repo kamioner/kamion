@@ -66,6 +66,66 @@ def test_checker_catches_a_missing_reversing_lamp():
     assert any("cofania" in f for f in _fails(regs_check.run(trailer=broken)))
 
 
+FOG_DISTANCE = "przeciwmgłowe tylne: odległość od stop"
+CONTOUR_DISTANCE = "kontur tył: odległość od stop"
+TRACTOR_STOPS = ("rear_lens_-1_1", "rear_lens_1_1")
+TRAILER_STOPS = ("rear_lens_stop_L", "rear_lens_stop_R")
+TRAILER_FOG = ("rear_lens_fog_L", "rear_lens_fog_R")
+
+
+@pytest.mark.parametrize("vehicle, removed, expected_failures", [
+    ("trailer", (), {}),
+    ("trailer", TRAILER_STOPS[:1], {"stop: liczba": "1"}),
+    ("tractor", TRACTOR_STOPS, {"stop + pozycyjne tył": "brak", FOG_DISTANCE: "brak danych"}),
+    ("trailer", TRAILER_STOPS, {"stop": "brak", FOG_DISTANCE: "brak danych", CONTOUR_DISTANCE: "brak danych"}),
+    ("trailer", TRAILER_STOPS + TRAILER_FOG, {
+        "stop": "brak", "przeciwmgłowe tylne: liczba": "0", FOG_DISTANCE: "brak danych",
+        CONTOUR_DISTANCE: "brak danych",
+    }),
+    ("trailer", TRAILER_FOG + tuple(name for name in trailer["objects"] if name.startswith("contour_rear_")), {
+        "przeciwmgłowe tylne: liczba": "0", FOG_DISTANCE: "brak danych",
+        "kontur tył: pełny (góra + dół + 2 pionowe)": "góra 0, dół 0, pion 0", CONTOUR_DISTANCE: "brak danych",
+    }),
+    ("trailer", ("contour_rear_post_-1", "contour_rear_post_1"), {
+        "kontur tył: pełny (góra + dół + 2 pionowe)": "góra 1, dół 5, pion 0",
+        "kontur tył: szerokość taśmy": "brak",
+    }),
+])
+def test_cli_publishes_equipment_reports(vehicle, removed, expected_failures, tmp_path, monkeypatch, capsys):
+    source = deepcopy(tractor if vehicle == "tractor" else trailer)
+    for name in removed:
+        del source["objects"][name]
+    mutated = tmp_path / f"{vehicle}.json"
+    mutated.write_text(json.dumps({vehicle: source}), encoding="utf-8")
+    json_out, md_out = tmp_path / "report.json", tmp_path / "report.md"
+    args = ["regs_check.py", "--json", str(json_out), "--md", str(md_out)]
+    for kind in ("tractor", "trailer"):
+        args += [f"--{kind}", str(mutated if kind == vehicle else REGS / f"{kind}.json")]
+    monkeypatch.setattr(sys, "argv", args)
+
+    assert regs_check.main() == int(bool(expected_failures))
+    rows = json.loads(json_out.read_text(encoding="utf-8"))
+    failures = [row for row in rows if not row["ok"]]
+    assert {row["item"]: row["measured"] for row in failures} == expected_failures
+    label = "ciągnik" if vehicle == "tractor" else "naczepa"
+    stdout, stderr = capsys.readouterr()
+    assert not stderr
+    md = md_out.read_text(encoding="utf-8")
+    for row in failures:
+        assert row["vehicle"] == label
+        assert f"FAIL {label}: {row['item']} | {row['requirement']} | {row['measured']} |" in stdout
+        assert f"| {row['item']} | {row['requirement']} | {row['measured']} | **RÓŻNICA** |" in md
+    assert {row["vehicle"] for row in rows} == {"ciągnik", "naczepa"}
+    assert [row["vehicle"] for row in rows if row["item"] == "oświetlenie tablicy" and row["ok"]] == [
+        "ciągnik", "naczepa",
+    ]
+    if len(removed) <= 1:
+        assert len(rows) == 183
+        assert [row["measured"] for row in rows if row["item"] in {FOG_DISTANCE, CONTOUR_DISTANCE}] == [
+            "239 mm", "106 mm", "227 mm",
+        ]
+
+
 def test_cli_requires_at_least_one_input(tmp_path, monkeypatch, capsys):
     json_out, md_out = tmp_path / "report.json", tmp_path / "report.md"
     monkeypatch.setattr(sys, "argv", ["regs_check.py", "--json", str(json_out), "--md", str(md_out)])

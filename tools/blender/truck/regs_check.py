@@ -53,6 +53,14 @@ class Report:
         ok = val is not None and (lo is None or val >= lo - 1e-6) and (hi is None or val <= hi + 1e-6)
         self.add(veh, item, req, "brak" if val is None else fmt.format(val) + " " + unit, ok, src)
 
+    def stop_distance(self, veh, item, src, boxes, stop_boxes, threshold_mm):
+        requirement = f"> {threshold_mm} mm"
+        distance = min((dist3(a, b) for a in boxes for b in stop_boxes), default=None)
+        if distance is None:
+            self.add(veh, item, requirement, "brak danych", False, src)
+        else:
+            self.rng(veh, item, requirement, src, distance * MM, lo=threshold_mm + 0.001)
+
 
 def lamp_checks(r, veh, half_w, bb, name, src, edge=None, h=(None, None), n=2, sep=None):
     """Check count, distance from each vehicle side, height band and inner separation."""
@@ -148,8 +156,8 @@ def check_tractor(r, T):
         u = union(fog.values())
         r.rng(v, "przeciwmgłowe tylne: górna krawędź", "<= 1000 mm", "R48 6.11.4.2 (P4-036)", u[5] * MM, hi=1000)
         r.rng(v, "przeciwmgłowe tylne: dolna krawędź", ">= 250 mm", "R48 6.11.4.2 (P4-036)", u[4] * MM, lo=250)
-        r.rng(v, "przeciwmgłowe tylne: odległość od stop", "> 100 mm", "R48 6.11.9 (P4-031)",
-              min(dist3(a, b) for a in fog.values() for b in stop.values()) * MM, lo=100.001)
+    r.stop_distance(v, "przeciwmgłowe tylne: odległość od stop", "R48 6.11.9 (P4-031)",
+                    fog.values(), stop.values(), 100)
     sr = T.get(r"side_reflex_.*")
     for s, nm in ((-1, "L"), (1, "P")):
         ys = [(b[2] + b[3]) / 2 for b in sr.values() if (b[0] + b[1]) * s > 0]
@@ -200,7 +208,8 @@ def check_trailer(r, T):
     r.rng(v, "sworzeń - tył", "<= 12,00 m", "96/53 zał. I 1.6", -rear, hi=12.0, unit="m", fmt="{:.2f}")
     lens = lambda nm: T.get(rf"rear_lens_{nm}_[LR]")     # noqa: E731
     lamp_checks(r, v, half, lens("ind"), "kierunkowskazy tył", "R48 6.5", edge=400, h=(350, 1500), sep=600)
-    lamp_checks(r, v, half, lens("stop"), "stop", "R48 6.7", h=(350, 1500), sep=600)
+    stop = lens("stop")
+    lamp_checks(r, v, half, stop, "stop", "R48 6.7", h=(350, 1500), sep=600)
     lamp_checks(r, v, half, lens("tail"), "pozycyjne tył", "R48 6.10", edge=400, h=(350, 1500))
     lamp_checks(r, v, half, lens("rev"), "światła cofania", "R48 6.4.2.2 (P4-060)", h=(250, 1200))
     fog = lens("fog")
@@ -209,8 +218,8 @@ def check_trailer(r, T):
     if fog:
         u = union(fog.values())
         r.rng(v, "przeciwmgłowe tylne: górna krawędź", "<= 1000 mm", "R48 6.11.4.2 (P4-036)", u[5] * MM, hi=1000)
-        r.rng(v, "przeciwmgłowe tylne: odległość od stop", "> 100 mm", "R48 6.11.9 (P4-031)",
-              min(dist3(a, b) for a in fog.values() for b in lens("stop").values()) * MM, lo=100.001)
+    r.stop_distance(v, "przeciwmgłowe tylne: odległość od stop", "R48 6.11.9 (P4-031)",
+                    fog.values(), stop.values(), 100)
     pos = {n: b for n, b in T.get(r"front_lamp_lens.*").items() if b[5] <= 1.5 + 1e-6}
     lamp_checks(r, v, half, pos, "pozycyjne przód (białe, <= 1500 mm)", "R48 6.9 (P4-053..055)", edge=150,
                 h=(250, 1500))
@@ -235,6 +244,7 @@ def check_trailer(r, T):
     posts = T.get(r"contour_rear_post_-?1")
     r.add(v, "kontur tył: pełny (góra + dół + 2 pionowe)", "pełny kontur", f"góra {len(hor_top)}, dół {len(sill)}, "
           f"pion {len(posts)}", bool(hor_top) and bool(sill) and len(posts) == 2, "R48 6.21.1.1 (P4-071)")
+    contour = []
     if sill and hor_top:
         cum = sum(b[1] - b[0] for b in sill.values())
         r.rng(v, "kontur tył: łączna długość dolnej linii", ">= 70 % szerokości", "R48 6.21.4.1.2 (P4-074)",
@@ -243,12 +253,14 @@ def check_trailer(r, T):
         r.rng(v, "kontur tył: dolna krawędź", "250-1500 mm", "R48 6.21.4 (P4-075)", u[4] * MM, lo=250, hi=1500)
         r.rng(v, "kontur tył: góra od górnej krawędzi pojazdu", "<= 400 mm", "R48 6.21.4",
               (roof - union(hor_top.values())[5]) * MM, hi=400)
-        allr = list(sill.values()) + list(hor_top.values()) + list(posts.values())
-        r.rng(v, "kontur tył: odległość od stop", "> 200 mm", "R48 6.21.7.3 (P4-077)",
-              min(dist3(a, b) for a in allr for b in lens("stop").values()) * MM, lo=200.001)
-        w = min(min(b[5] - b[4] for b in sill.values()), min(b[1] - b[0] for b in posts.values()))
-        r.rng(v, "kontur tył: szerokość taśmy", ">= 60 mm (R104: 50 +10/-0)", "R48 6.21.7.5 (P4-079)", w * MM, lo=59.9,
-              hi=60.1)
+        contour = [*sill.values(), *hor_top.values(), *posts.values()]
+    r.stop_distance(v, "kontur tył: odległość od stop", "R48 6.21.7.3 (P4-077)", contour, stop.values(), 200)
+    if sill and hor_top:
+        width_mm = None
+        if posts:
+            width_mm = min(min(b[5] - b[4] for b in sill.values()), min(b[1] - b[0] for b in posts.values())) * MM
+        r.rng(v, "kontur tył: szerokość taśmy", ">= 60 mm (R104: 50 +10/-0)", "R48 6.21.7.5 (P4-079)",
+              width_mm, lo=59.9, hi=60.1)
     # R104 side: partial contour = line + upper corners
     for s, nm in ((-1, "L"), (1, "P")):
         line = T.side(r"contour_side_-?1_\d+", s)

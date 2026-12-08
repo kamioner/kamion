@@ -4847,3 +4847,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b750-s25 · próby przed poprawką
 - Powtórzono pięć prób z rundy 172. Kontrola 183/183 i jedna komora 182/183 dały po dwa raporty. Każda z trzech prób bez pary STOP dała ValueError i zero raportów.
 - Następny krok po wdrożeniu obsługi pustych par — `pwsh -NoProfile -File artifacts/codex-b750-s25/proba.ps1 -Etap po`.
+
+### codex-b750-s25 · poprawka i regresja
+- CLI zapisuje obie postacie raportu przy braku wyposażenia i podaje „brak danych” dla pomiaru bez pary obiektów. Wyniki po zmianie: 176/178 dla ciągnika bez STOP, 177/180 dla naczepy bez STOP i 175/179 po usunięciu też FOG. Kontrola i jedna komora dały raporty identyczne bajtowo. Testy audytu 45/45.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem wrapper audio i pytest w tools/perf.
