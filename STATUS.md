@@ -4699,3 +4699,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - PCPerf i cztery bramki budżetowe GIS: 662 zaliczone. Audio: 426 i jedno ostrzeżenie Welch. `tools/perf`: 259. Wszystkie trzy zestawy zwróciły kod 0.
 - Obejrzano PNG przed/po i archiwalne High clear/overcast. WYNIKI.md, pomiary i logi skopiowano do centralnych artefaktów. Kafle do odświeżenia: brak. Unity, player i generatory świata: 0 uruchomień.
 - Następny krok lidera po publikacji #12 — `git show ca5466975`, potem próba na kopii pomiaru playera według `artifacts/codex-b736-s25/WYNIKI.md`.
+
+### codex-b738-s25 · rozpoznanie
+- B-738 jest otwarte. HANDOVER, raport rundy 166, historia pliku i ADR 0177 potwierdzają obsługę skończonych wartości bez sprawdzania kolejności.
+- Następny krok — z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/test_p99_gpu.py -k elapsed_order`.
