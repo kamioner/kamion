@@ -5009,3 +5009,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Bramki GIS 77/77 i adekwatne regresje audio 34/34. Ponowiono próbę z asercjami. Obejrzano dwie plansze diagnostyczne i archiwum High clear oraz overcast.
 - Następny krok: `Get-Content artifacts/codex-backlog-r181-s25/WYNIKI.md`, skopiować raport i dowody do centralnych artefaktów oraz zweryfikować SHA-256.
+
+- Krok 4. Opublikowano WYNIKI.md z B-769 i B-770. Zweryfikowano SHA-256 45 plików. Świeże kadry i odsłuch Win64 pozostają UNVERIFIED. Unity, generator świata i odświeżenie kafli: 0.
+- Po publikacji #12 przeczytać raport poleceniem `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r181-s25/WYNIKI.md'` i zlecić oba ID osobno.
