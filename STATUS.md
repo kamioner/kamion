@@ -4668,3 +4668,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - D83 sprawdza wymiary wybranego raportu, zapisuje je w CSV i wyklucza konflikt z obu dopasowań. ADR 0266 opisuje kod 2 oraz ścieżkę `UNVERIFIED` dla archiwów.
 - Dodano osiem przypadków CLI, w tym oba warianty 720p, konflikty pojedynczych osi i braki deklaracji.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b734-s25 · bramki offline
+- PCPerf i cztery bramki budżetowe GIS: 650 zaliczonych w 122,08 s. Do wyniku wchodzi osiem nowych przypadków regresji.
+- Następny krok — `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie `wgpy.cmd -X utf8 -B -m pytest -q` z `tools/perf` z `PYTHONPATH` ustawionym na `tools/perf/src`.
