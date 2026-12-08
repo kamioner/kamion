@@ -5023,3 +5023,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zebrano wyniki 56 osobnych prób i dwóch skanów partii. Wadliwe wiersze 28 → 0, diagnostyka 0 → 28, kod 0 → 1. Kontrola i ślad historyczny zachowują 1,00. Obejrzano planszę offline oraz archiwalne kadry High clear i overcast.
 - Skaner 57/57, GIS 77/77, perf 263/263. Następny krok: `Get-Content artifacts/codex-b769-s25/dowody/pytest-audio.log -Tail 10` i publikacja zweryfikowanego raportu.
+
+- Krok 4. Audio 544/544, jedno ostrzeżenie Welch z testu `voice_qa`. Potwierdzono rzeczywiste kody procesu 0 → 1 i zgodność zapisanych tabel. Opublikowano i sprawdzono SHA-256 raportu oraz dowodów. Kafle do odświeżenia 0. Świeże kadry i odsłuch Win64 mają status UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git log --oneline 89aba89fe..codex-b769-s25`, następnie integracja oraz kontrola według WYNIKI.md.
