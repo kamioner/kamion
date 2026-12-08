@@ -5300,3 +5300,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio przez skrypt rundy 16: 640/640, jedno ostrzeżenie Welch. WYNIKI.md i dowody skopiowano do katalogu centralnego. SHA-256 zgodny dla 75 plików. Świeże kadry High i wynik #12 pozostają UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12. `git log --oneline 1fd295a7e^..codex-b801-s25`; wykonać kontrolę z WYNIKI.md na istniejącej scenie WorldC.
+
+## codex-backlog-r198-s25
+
+- Krok 1. Sprawdzono czystą gałąź, reguły, stan wydania #12 i raport rundy 197. Zakres to propozycje offline po publikacji #12.
+- Następny krok. `rg --files tools scripts tests` i porównać kandydatów z raportami oraz historią plików.
