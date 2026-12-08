@@ -5074,3 +5074,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Weryfikacja końcowa zielona. Audyt 85/85, GIS 77/77, perf 285/285, audio 603/603 z jednym ostrzeżeniem Welch. Oba tryby sond potwierdziły kody 2 i identyczne SHA-256 kontroli 72/72 B, wyrównania i `signal_mast`. Obejrzano plansze przed i po oraz archiwalne ujęcia G3 High clear i overcast.
 - Następny krok: `Copy-Item -Recurse artifacts/codex-b780-s25/* 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b780-s25'`, następnie weryfikacja SHA-256 kopii.
+
+- Krok 5. Raport WYNIKI.md, reproduktor i dowody skopiowano do centralnego katalogu rtifacts/codex-b780-s25. Potwierdzono SHA-256 104 plików. Świeże kadry Unity pozostają UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: git log --oneline 90e72b795..codex-b780-s25, następnie integracja i kontrola G3 według WYNIKI.md.
