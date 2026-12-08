@@ -5226,3 +5226,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Włączono ścisły odczyt CSV i dodano 7 regresji. Testy route_jolt 197/197, sonda 9/9. Cztery uszkodzenia zwracają kod 2 z liniami 4, 4, 5 i 1. Raporty trzech poprawnych wejść i dwóch częściowych są identyczne bajtowo.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 3. GIS 77/77, tools/perf 288/288, audio 640/640 z jednym ostrzeżeniem Welch. Obejrzano PNG sondy przed/po i archiwalną planszę DrivingLab High clear/overcast.
+- Następny krok po zapisaniu raportu. `git diff --check 079ebc34f..HEAD` i porównanie SHA-256 obu kopii dowodów.
