@@ -4728,3 +4728,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b741-s25 · reprodukcja
 - Wybrano 11 regresji w izolacji. Przed poprawką 7 błędów (trzy tryby z brakującym lub fałszywym znacznikiem oraz długość poniżej 190 m) i 4 zaliczenia.
 - Następny krok — po dodaniu walidacji `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_region_catalog_0267.py`.
+
+### codex-b741-s25 · walidacja eksportera
+- Wspólny bezpiecznik odrzuca zbyt krótki odcinek od krawędzi przed zapisem i podaje ID, pole, długość oraz wymaganą stację i zapas. ADR 0231 opisuje regułę. 96 testów katalogu zaliczonych.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis`, potem próba CLI, testy audio i tools/perf.
