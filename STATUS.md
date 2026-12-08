@@ -1,3 +1,8 @@
+## codex-b755-s25
+
+- Krok 1. Sprawdzono rundę 174, HANDOVER, raport B-567 i historię kodu. B-755 pozostaje otwarte: am() wybiera pierwszy prążek także w cyfrowej ciszy.
+- Następny krok: po dodaniu regresji uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_idle_mix_report.py')`.
+
 ## codex-b743-s25
 
 - Krok 1. Sprawdzono rundę 168, wcześniejsze raporty, HANDOVER, ADR 0328/0286 i kod. Audyt czyta ustawienia domyślne i Standalone. B-743 pozostaje otwarte.
