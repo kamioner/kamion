@@ -4658,3 +4658,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Parser planu używa wspólnej listy `DISPLAY_FIELDS` do walidacji duplikatów. Dodano 32 przypadki regresji i zapis w ADR 0291.
 - Przed zmianą 32/32 nowych przypadków nie przeszło. Po zmianie cały pakiet D3D przeszedł, 221 zaliczonych.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie porównanie archiwalnego A/B i raport.
+
+### codex-b733-s25 · odbiór offline
+- Archiwalne High/60: 16/16 wadliwych raportów daje kod 2 oraz D3D12 0/1 po poprawce. Kontrola zachowuje kod 0 i 1/1 na API. Zgodne stdout we wszystkich 17 próbach bez planu.
+- 975 testów zaliczonych (D3D 221, GIS 77, perf 259, audio 418). Audio zgłosiło jedno ostrzeżenie Welch. Obejrzano plansze PNG przed i po oraz archiwalne kadry High. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 — `git show 990eef889` i kontrola pary Win64 High/60 według `artifacts/codex-b733-s25/WYNIKI.md`.
