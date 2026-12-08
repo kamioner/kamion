@@ -5,8 +5,8 @@ The player records the AudioListener mix with ``-audio_capture out.wav`` (game/A
 
     uv run python pc_capture.py <capture.wav> <out_dir> [--seg cab:0:28 --seg chase:32:60] [--label run]
 
-Each ``--seg`` name must be unique within the capture report. NaN and infinity in any input sample
-cause an exit with code 2 before measurement or writing the report.
+Each ``--seg`` name must be unique within the capture report. Truncated or incomplete float32 RIFF/WAVE
+data, NaN and infinity cause an exit with code 2 before measurement or writing the report.
 
 Per segment: ITU-R BS.1770-4 integrated loudness (multichannel sum, K-weighting designed for the file rate, absolute
 -70 LUFS and relative -10 LU gates), max short-term (3 s) and momentary (0.4 s) loudness, loudness range (EBU Tech 3342:
@@ -21,6 +21,8 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import struct
+from typing import BinaryIO
 
 import matplotlib
 
@@ -35,6 +37,44 @@ import dsp  # noqa: E402
 
 
 NO_INTEGRATED_LOUDNESS = -99.0
+IEEE_FLOAT_SUBFORMAT = bytes.fromhex("03000000 0000 1000 8000 00aa00389b71")
+
+
+def validate_float32_wave(stream: BinaryIO) -> None:
+    """Check the declared payload before libsndfile can clamp it to whole frames."""
+    header = stream.read(12)
+    if header[:4] != b"RIFF" or header[8:] != b"WAVE":
+        return
+
+    riff_end = struct.unpack_from("<I", header, 4)[0] + 8
+    file_end = stream.seek(0, 2)
+    stream.seek(12)
+    frame_bytes = 0
+    while len(chunk := stream.read(8)) == 8:
+        chunk_id, size = struct.unpack("<4sI", chunk)
+        payload = stream.tell()
+        if chunk_id == b"fmt " and min(size, file_end - payload) >= 16:
+            fmt = stream.read(min(size, 40))
+            encoding, channels, _, _, alignment, bits = struct.unpack_from("<HHIIHH", fmt)
+            is_float = encoding == 3 or (encoding == 0xFFFE and fmt[24:40] == IEEE_FLOAT_SUBFORMAT)
+            if not is_float or bits != 32:
+                return
+            frame_bytes = channels * 4
+            if not frame_bytes or alignment != frame_bytes:
+                raise ValueError(f"WAV float32 fmt has {channels} channels and invalid block alignment {alignment}")
+        if chunk_id == b"data" and frame_bytes:
+            limit = min(riff_end, file_end)
+            available = max(0, limit - payload)
+            lengths = f"WAV data chunk declares {size} bytes, {available} bytes available within RIFF and file"
+            if size > available or payload > limit:
+                raise ValueError(f"{lengths}; data exceeds RIFF or file bounds")
+            if size % frame_bytes:
+                raise ValueError(f"{lengths}; expected whole {frame_bytes}-byte frames")
+            return
+        stream.seek(payload + size + size % 2)
+
+    if frame_bytes:
+        raise ValueError("WAV float32 has no complete data chunk header")
 
 
 def parse_segment(spec: str) -> tuple[str, float, float]:
@@ -214,7 +254,13 @@ def main() -> int:
             ap.error(f"duplicate --seg name {name!r}; use a unique name for each segment")
         seen_names.add(name)
 
-    x, fs = sf.read(a.wav, always_2d=True, dtype="float64")
+    try:
+        with a.wav.open("rb") as stream:
+            validate_float32_wave(stream)
+            stream.seek(0)
+            x, fs = sf.read(stream, always_2d=True, dtype="float64")
+    except (OSError, ValueError, sf.LibsndfileError) as exc:
+        ap.error(f"{a.wav}: {exc}")
     finite = np.isfinite(x)
     if not finite.all():
         frame, channel = divmod(finite.argmin(), x.shape[1])
