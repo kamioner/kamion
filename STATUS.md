@@ -4778,3 +4778,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r170-s25 · rozpoznanie
 - Przeczytano zasady, standard grafiki oraz r169. Utworzono indeks 1181 raportów centralnych, obejmujący 160 rund 10–169. Bazą audytu jest `4000a627d`.
 - Następny krok — `git log -8 --oneline -- tools/blender/truck/mirror_visibility.py tools/blender/truck/front_leak.py tools/blender/truck/check_fit.py`, a następnie porównanie kandydatów z raportami i reprodukcje na kopiach.
+
+### codex-backlog-r170-s25 · reprodukcje
+- B-746: front_leak na tych samych FBX podaje 73 437 promieni na oko dla domyślnej strefy, −72 891 po odwróceniu X i 72 357 po odwróceniu X/Z. Dwa ostatnie warianty wykonują zero iteracji promieni. Wszystkie zwracają PASS.
+- B-747: regs_check zwraca 183/183 dla kompletu, 76/76 po zastąpieniu jawnie podanej naczepy pustym obiektem i 0/0 dla samej pustej naczepy. Kody 0. Porównano z B-409 i B-414 oraz 160 wcześniejszymi rundami.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/physics/test_truck_regs.py`.
