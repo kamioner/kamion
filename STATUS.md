@@ -5031,3 +5031,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 182 i wpisy HANDOVER dotyczące #12. Baza audytu da6c0867e. Zakres obejmuje propozycje B-775+ dla narzędzi offline.
 - Następny krok: `rg -n 'DictReader|json.load|glob\(' scripts tools/pcperf tools/perf tools/audio` i porównanie kandydatów z wcześniejszymi rundami.
+
+- Krok 2. Inwentarz obejmuje 1221 raportów i 173/173 rund 10–182. Wybrano trzy osobne pliki. ADR 0266 jawnie dopuszcza analizę czasów przy częściowych dowodach procesu, więc ten przypadek odrzucono.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-X','utf8','artifacts/codex-backlog-r183-s25/proba.py','artifacts/codex-backlog-r183-s25/dowody')`.
