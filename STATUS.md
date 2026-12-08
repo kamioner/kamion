@@ -4597,3 +4597,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b726-s25 · rozpoznanie
 - B-726 jest otwarte. Runda 160 wykazała PASS/0 dla alfa 0 i 128 w High clear i overcast. Kod przed poprawką przekazuje PNG do RGB bez sprawdzenia alfa. ADR 0103 opisuje powiązaną kontrolę wymiarów pary.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_editor_renders.py`.
+
+### codex-b726-s25 · poprawka
+- Gate 3 sprawdza alfa przed konwersją RGB i oznacza wadliwy panel. Powód, ID, tier, pogoda, ścieżka i minimum alfa trafiają do JSON oraz Markdown. Dodano 24 regresje CLI i dopisano kontrakt do ADR 0103.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
