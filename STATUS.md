@@ -4810,3 +4810,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b746-s25 · walidacja przed importem
 - 11 niepoprawnych wejść zwraca kod 1 z diagnozą i bez importu ani raportu. Domyślna strefa i pojedynczy punkt mają identyczne JSON-y przed i po.
 - Następny krok — `wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem test-audio.ps1 i pytest z tools/perf.
+
+### codex-b746-s25 · bramki offline
+- GIS 77, audio 437 (jedno ostrzeżenie Welch), perf 263. Wszystkie trzy zestawy zakończyły się kodem 0.
+- Następny krok — zapisać obrazy siatki promieni i obejrzeć archiwalne kadry truck-34 High clear i overcast.
