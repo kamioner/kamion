@@ -5369,3 +5369,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda po poprawce potwierdziła kod 1 i 0 zmian SHA-256 dla partii poniżej bramki, mieszanej oraz ciszy w obu trybach. Kontrola i ponowienie zapisały dwa klipy po −16,00 LUFS w banku 100 wpisów. Obejrzano planszę PNG i archiwalne kadry High clear i overcast.
 - Następny krok. `Get-Content artifacts/codex-b808-s25/dowody/pytest.log -Tail 12` po zakończeniu bieżącego procesu.
+
+- Krok 5. Audio i cztery wymagane pliki GIS 749/749 z jednym ostrzeżeniem Welch, perf 288/288. WYNIKI i dowody skopiowano centralnie. Zweryfikowano SHA-256 kopii i wszystkie odsyłacze w raporcie. Unity i player #12 mają status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12. `git log --oneline 29ac76e43..codex-b808-s25` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b808-s25/WYNIKI.md'`.
