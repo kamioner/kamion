@@ -5057,3 +5057,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzono archiwalny Gate 3 Low B. Po poprawce pełne raporty zgadzają się dla obu układów, łącznie z czasami CPU/GPU i sąsiadami 5 skoków. Próby mieszane dają kod 1 i pełny raport kolejnego śladu. Obejrzano PNG przed/po i archiwum High.
 - Powtórzenie dowodu (z tools/perf): `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B ../../artifacts/codex-b776-s25/pomiar.py 'C:/Users/matma/Documents/Claude/kamion/artifacts'`. Następny krok: dopisać wynik końcowy audio po zakończeniu bieżącego procesu.
+
+- Krok 5. Zestawy końcowe: GIS 77/77, perf 285/285, audio 555/555, jedno ostrzeżenie Welch. Skopiowano i zweryfikowano raport z dowodami w centralnym artifacts. Unity i player bez uruchomień, kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b776-s25`. Planowe porównanie śladów i Visual QA High clear/overcast opisano w `artifacts/codex-b776-s25/WYNIKI.md`.
