@@ -5215,3 +5215,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda przed/po potwierdza kody 0 → 1, zachowanie SHA 4/4 i publikację 0 CSV w pustym banku. Rzeczywisty runner .NET wyprodukował 4/4 identyczne CSV przed/po. Przejrzano wykresy i archiwalną planszę High. GIS 77/77, perf 288/288, audio celowane 89/89.
 - Następny krok: `Get-Content artifacts/codex-b796-s25/dowody/pytest-audio.log -Tail 12`, potem opublikować raport i porównać SHA-256 kopii dowodów.
+
+- Krok 4. Finalne audio 640/640 z jednym ostrzeżeniem Welch. Raport i dowody w obu katalogach artefaktów. Unity, importy i przebudowy kafli: 0.
+- Następny krok lidera po publikacji #12: `git log --oneline ceb573995..codex-b796-s25`, po integracji powtórzyć sondę i odbiór Win64 według WYNIKI.md.
