@@ -5397,3 +5397,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wprowadzono walidację pełnego natywnego krycia kadru i maski przed konwersją każdego pliku do RGB. Dodano regresje obu pogód, trybu doraźnego, aliasów, pojedynczego piksela, 16-bit i klucza tRNS. Uzupełniono ADR 0049.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. PASS offline. Cztery niekryjące kadry High clear i overcast zmieniły kod 0 na 1, zachowując po jednej niezależnej parze w JSON i podsumowaniu. Obie kryjące kontrole zachowały wyniki. Pytest 150/150, w tym cztery pliki budżetowe GIS.
+- Obejrzano obie plansze PNG. WYNIKI i dowody skopiowano centralnie, sprawdzono 92 kopie SHA-256 i 9 odsyłaczy. Świeże kadry #12 mają status UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git log --oneline 60cc78e10^..codex-b813-s25` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b813-s25/WYNIKI.md'`.
