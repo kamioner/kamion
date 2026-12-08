@@ -4859,3 +4859,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b750-s25 · przekazanie
 - Obejrzano plansze audytu przed i po oraz archiwalne kadry High clear i overcast. Raport i dowody skopiowano do centralnych artefaktów i zweryfikowano SHA-256. Świeże kadry Unity pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 — `git show 31071ac18`, potem `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b750-s25/odbior-unity.ps1 -Etap przed` i analogicznie `-Etap po` na zintegrowanej rewizji.
+
+### codex-b752-s25 · rozpoznanie
+- ADR 0145, HANDOVER i raport rundy 173 wskazują otwarte B-752. Kod gry sprawdza sprzęg przed dodaniem kół naczepy, a skaner podaje wspólne maksimum obu wersjom pisku.
+- Następny krok — `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1 -PythonArgs @('-B','tools/audio/tyre_slip_scan.py','artifacts/codex-b752-s25/csv','--out','artifacts/codex-b752-s25/przed.md')`.
