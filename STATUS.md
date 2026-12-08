@@ -4867,3 +4867,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b753-s25 · próba bazowa
 - Ton, cisza, stały sygnał i niepusty WAV z NaN dały 25/25, 4 pliki i kod 0. Ścisły parser odrzucił trzy raporty odpowiednio za -Infinity, -Infinity i NaN. Stałą amplitudę i NaN badano w katalogu z wcześniej poprawnym raportem.
 - Następny krok po wdrożeniu walidacji — `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b753-s25/proba.py','po')`.
+
+### codex-b753-s25 · walidacja sygnału
+- el_verify sprawdza próbki przed pomiarem. Odrzucony efekt ma nazwę, ścieżkę i diagnozę w verify.json. Zapis wymaga ścisłego JSON. Dodano regresję nadpisania raportu oraz przypadku zerowej energii HF na szwie poprawnej pętli.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b753-s25/proba.py','po')`, potem pełny zestaw audio, cztery bramki GIS i tools/perf.

@@ -90,6 +90,53 @@ def test_full_report_reads_only_the_selected_root(tmp_path, monkeypatch):
     assert alt_timbre["ext_off"]["mean_db"] > default_timbre["ext_off"]["mean_db"]
 
 
+def test_full_report_replaces_previous_report_for_unmeasurable_sfx(tmp_path, monkeypatch, capsys):
+    root = tmp_path / "bank"
+    out = tmp_path / "verify"
+    clip = root / "Clips/loop.wav"
+    write_bank(root, el_verify.MAN.relative_to(el_verify.ROOT), "test", 0.1)
+    monkeypatch.setattr(el_verify, "OUT", out)
+    monkeypatch.setattr(sys, "argv", ["el_verify.py", "--root", str(root)])
+    verify = out / "verify.json"
+
+    def reject_constant(value):
+        pytest.fail(f"Invalid JSON constant: {value}")
+
+    assert el_verify.main() == 0
+    valid_report = verify.read_bytes()
+    control = json.loads(valid_report, parse_constant=reject_constant)
+    assert len(control) == 25 and all(row["pass"] for row in control)
+    samples, rate = sf.read(clip)
+    nonfinite = samples.copy()
+    nonfinite[rate // 2] = np.nan
+    cases = (
+        (np.zeros_like(samples), "requires a varying signal"),
+        (np.full_like(samples, 0.1), "requires a varying signal"),
+        (nonfinite, "requires finite samples"),
+    )
+    for invalid, reason in cases:
+        verify.write_bytes(valid_report)
+        sf.write(clip, invalid, rate, subtype="FLOAT")
+        assert el_verify.main() == 1
+        rows = json.loads(verify.read_bytes(), parse_constant=reject_constant)
+        assert rows[:-1] == control[:-1]
+        assert rows[-1] == {
+            "name": "test_loop",
+            "file": "Clips/loop.wav",
+            "pass": False,
+            "error": f"loop analysis {reason}",
+        }
+        diagnostic = capsys.readouterr().err
+        assert "test_loop" in diagnostic and str(clip) in diagnostic and reason in diagnostic
+
+    # A varying signal can have zero HF energy in the wrap window.
+    samples[:rate] = samples[2 * rate:] = 0
+    sf.write(clip, samples, rate, subtype="FLOAT")
+    assert el_verify.main() == 0
+    rows = json.loads(verify.read_bytes(), parse_constant=reject_constant)
+    assert rows[-1]["pass"] and rows[-1]["seam_hf_spike_db"] is None
+
+
 RPM_GRID = [600, 900, 1200, 1500, 1800, 2100]
 ROWS = ("ext_off", "ext_on", "cab_off", "cab_on")
 
