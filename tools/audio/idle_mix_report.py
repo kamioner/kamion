@@ -42,7 +42,11 @@ def rms_db(x: np.ndarray) -> float:
     return float(20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12))
 
 
-def am(x: np.ndarray, fs: int = 48000, band=(60, 130)) -> tuple[float, float]:
+def am(x: np.ndarray, fs: int = 48000, band=(60, 130)) -> tuple[float, float | None]:
+    """Measure envelope variation and its dominant frequency, absent in digital silence."""
+    if not np.any(x):
+        return 0.0, None
+
     sos = signal.butter(4, band, btype="band", fs=fs, output="sos")
     e = np.abs(signal.hilbert(signal.sosfiltfilt(sos, x)))
     e = signal.decimate(signal.decimate(e, 8), 6)

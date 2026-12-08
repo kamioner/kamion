@@ -1,3 +1,23 @@
+## codex-b755-s25 · odbiór offline
+
+- Krok 4. Audio 466/466, GIS 77/77, perf 263/263. Slot heavy zwolniony. Obejrzano PNG przed/po i archiwum High w obu pogodach. WYNIKI.md i dowody skopiowane do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b755-s25`. Po sprawdzeniu PHONE_RUN i zajęciu slotu wykonać `pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.IdleAudioCaptureTests.FoldDrive_Capture_Synth`.
+
+## codex-b755-s25 · poprawka
+
+- Krok 3. Wspólny pomiar am() daje [0.0, null] dla cyfrowej ciszy. Cztery testy celowane przeszły. Porównanie trzech prób potwierdziło identyczne WAV, widma i RMS.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, potem bramki GIS w slocie heavy i pytest z tools/perf.
+
+## codex-b755-s25 · regresja
+
+- Krok 2. Baza odtwarza 1,953125 Hz w niemym turbo, miksie i referencji. Nowe próby: 3 oczekiwane porażki, B-567 zielone.
+- Następny krok: po poprawce am() uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_idle_mix_report.py')`.
+
+## codex-b755-s25
+
+- Krok 1. Sprawdzono rundę 174, HANDOVER, raport B-567 i historię kodu. B-755 pozostaje otwarte: am() wybiera pierwszy prążek także w cyfrowej ciszy.
+- Następny krok: po dodaniu regresji uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_idle_mix_report.py')`.
+
 ## codex-b743-s25
 
 - Krok 1. Sprawdzono rundę 168, wcześniejsze raporty, HANDOVER, ADR 0328/0286 i kod. Audyt czyta ustawienia domyślne i Standalone. B-743 pozostaje otwarte.
