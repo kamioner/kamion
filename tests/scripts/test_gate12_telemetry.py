@@ -291,6 +291,64 @@ def test_repeatability_counts_decoded_csv_once(tmp_path, prefix, section, case, 
                for result in summary['devices']['another-device'][section].values())
 
 
+@pytest.mark.parametrize(('prefix', 'section', 'sample'), [
+    ('s080_solo', '_repeatability_0_80', 2001),
+    ('c50_solo', '_repeatability_proxy', 1001),
+    ('park_flat_solo', None, 2),
+])
+@pytest.mark.parametrize('delta', [1, -1])
+def test_wrong_csv_record_width_excludes_only_affected_run(tmp_path, prefix, section, sample, delta):
+    if section:
+        names = [f'{prefix}_{index}' for index in range(1, 4)]
+        for variation, name in enumerate(names):
+            write_drive(tmp_path, name, proxy=prefix == 'c50_solo', variation=variation)
+        first = tmp_path / 'synthetic' / names[0] / 'telemetry/drive-test.csv'
+        path = tmp_path / 'synthetic' / names[2] / 'telemetry/drive-test.csv'
+        shutil.copyfile(first, path)
+    else:
+        names = ['park_flat_empty', prefix]
+        trace = {
+            't': range(10), 'x': [0] * 10, 'z': [0] * 10, 'speed_kmh': [0] * 10,
+            'parking_in': [1] * 10, 'parking_state': [1] * 10,
+        }
+        for name in names:
+            write_trace(tmp_path, name, trace)
+        path = tmp_path / 'synthetic' / prefix / 'telemetry/drive-test.csv'
+
+    with path.open(newline='', encoding='utf-8') as stream:
+        rows = list(csv.reader(stream))
+    expected = len(rows[0])
+    if delta > 0:
+        rows[sample].append('0')
+    else:
+        rows[sample].pop()
+    with path.open('w', newline='', encoding='utf-8') as stream:
+        csv.writer(stream).writerows(rows)
+
+    device = read_synthetic_device(tmp_path)
+    assert all(device[name]['physics']['pass'] for name in names[:-1])
+    physics = device[names[-1]]['physics']
+    assert physics['pass'] is False
+    assert physics['checks'] == [
+        {'metric': 'csv_width', 'value': expected + delta, 'limit': expected, 'pass': False},
+    ]
+    assert physics['csv_width_error'] == {
+        'file': str(path), 'sample': sample, 'expected_fields': expected, 'actual_fields': expected + delta,
+    }
+
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    run_line = next(line for line in report.splitlines() if line.startswith(f'| {names[-1]} |'))
+    assert f'FAIL csv_width | Wrong CSV record width, sample {sample}: ' in run_line
+    assert f'expected {expected} fields, read {expected + delta}, {path}' in run_line
+    if section:
+        for metric, result in device[section].items():
+            assert result['status'] == 'INCOMPLETE'
+            assert len(result['values']) == 2
+            assert result['excluded_runs'] == {names[-1]: 'physics FAIL (csv_width)'}
+            line = next(line for line in report.splitlines() if line.startswith(f'- {metric}:'))
+            assert '2/3 valid runs' in line and line.endswith('-> INCOMPLETE')
+
+
 def test_repeatability_scopes_shared_trace_digests_to_each_series():
     device = {}
     trace_digests = {}
