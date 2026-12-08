@@ -4745,3 +4745,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r169-s25 · zakres
 - Przeczytano reguły, anti-slop, przekazanie i raport rundy 168. Audyt obejmie narzędzia offline i wcześniejsze zgłoszenia.
 - Następny krok — `rg --files tools/audio tools/perf tools/pcperf tools/rendering` i porównanie kandydatów z raportami.
+
+### codex-backlog-r169-s25 · reprodukcje
+- Blender 4.2.16 odtworzył dwa przypadki po sprawdzeniu 159 wcześniejszych rund. Zmiana punktu oka w kopii danych pozostawia pomiar identyczny. Eksport naczepy bez kół nadal daje PASS.
+- Następny krok — `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
