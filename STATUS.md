@@ -5209,3 +5209,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raporty, HANDOVER i kod potwierdzają otwarte B-796. Sonda przed zmianą przyjmuje 3.9, 7 i pojedyncze 2.0000001. Dla 3.9 aktywność hamulca spada z 1505 do 0 próbek. Wszystkie wadliwe warianty publikują 4 CSV w pustym banku.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b796-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r192-s25/dowody/telemetria artifacts/codex-b796-s25/dowody/po`.
+
+- Krok 2. Ta sama reguła dla surowego pola amt_state przed zapisem i przy odczycie. Porównanie dziesiętne wykrywa nawet ułamek ukryty przez float. Regresje sprawdzają błąd z ostatniego śladu przed pierwszą podmianą i przed wyborem okna.
+- Następny krok: `Get-Content artifacts/codex-b796-s25/dowody/pytest-audio.log, artifacts/codex-b796-s25/dowody/pytest-gis.log, artifacts/codex-b796-s25/dowody/pytest-perf.log, artifacts/codex-b796-s25/dowody/runner-dotnet.log -Tail 10`.

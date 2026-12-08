@@ -24,6 +24,7 @@ import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import numpy as np
@@ -43,6 +44,7 @@ COLUMNS = ["t", "speed_kmh", "throttle_in", "brake_in", "parking_in", "retarder_
 # AmtState (AmtController.cs)
 AMT_IDLE, AMT_LAUNCH, AMT_DRIVE, AMT_TORQUE_RAMP, AMT_NEUTRAL, AMT_SYNC, AMT_ENGAGE = range(7)
 SHIFT_STATES = (AMT_TORQUE_RAMP, AMT_NEUTRAL, AMT_SYNC, AMT_ENGAGE)
+AMT_STATES = (AMT_IDLE, AMT_LAUNCH, AMT_DRIVE, *SHIFT_STATES)
 
 
 @dataclass(frozen=True)
@@ -70,6 +72,17 @@ def scene(name: str) -> Scene:
     return next(s for s in SCENES if s.name == name)
 
 
+def _validate_amt_state(raw: str, source: Path, line: int) -> None:
+    # Check the CSV value before floating-point conversion can hide a fraction.
+    message = f"{source}:{line}: invalid amt_state {raw!r}, expected an integer code 0–6"
+    try:
+        value = Decimal(raw)
+    except InvalidOperation as error:
+        raise ValueError(message) from error
+    if "_" in raw or not value.is_finite() or value not in AMT_STATES:
+        raise ValueError(message)
+
+
 # --------------------------------------------------------------------------- refresh (physics runner)
 def stage_csv(source: Path, target: Path) -> int:
     with source.open(newline="", encoding="utf-8") as src, target.open("w", newline="\n", encoding="utf-8") as dst:
@@ -86,6 +99,8 @@ def stage_csv(source: Path, target: Path) -> int:
                 raise ValueError(f"{source}:{rows.line_num}: expected {len(header)} fields, got {len(row)}")
             fields = []
             for column, index in zip(COLUMNS, indices):
+                if column == "amt_state":
+                    _validate_amt_state(row[index], source, rows.line_num)
                 try:
                     value = float(row[index])
                 except ValueError as error:
@@ -203,6 +218,20 @@ def read_csv(scenario: str, *, directory: Path | None = None) -> dict[str, np.nd
         next(source, None)  # header
         if not any(line.strip() for line in source):
             return {column: np.empty(0) for column in COLUMNS}
+        source.seek(0)
+        header_line = next(source).strip().lstrip("#").partition("#")[0]
+        header = [column.strip() for column in header_line.split(",")]
+        if header.count("amt_state") != 1:
+            raise ValueError(f"{path}: expected exactly one 'amt_state' column")
+        index = header.index("amt_state")
+        for line_num, line in enumerate(source, start=2):
+            # Match genfromtxt's unquoted fields and inline comments.
+            fields = line.partition("#")[0].strip()
+            if not fields:
+                continue
+            row = fields.split(",")
+            raw = row[index] if index < len(row) else ""
+            _validate_amt_state(raw, path, line_num)
         source.seek(0)
         data = np.genfromtxt(source, delimiter=",", names=True, ndmin=1)
     return {n: np.asarray(data[n], dtype=float) for n in data.dtype.names}
