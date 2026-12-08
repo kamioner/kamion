@@ -11,6 +11,9 @@
 - Krok 4. Audio 501/501, GIS 77/77, perf 263/263. Zwolniono slot heavy. Logi w artifacts/codex-b764-s25.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','artifacts/codex-b764-s25/pomiar.py','artifacts/codex-b764-s25')`.
 
+- Krok 5. Sonda CLI porównała dwa WAV GPS i manifest. Pięć wymuszonych awarii po poprawce daje kod 1, zachowuje 3/3 wejścia i pozwala ponowić CSV z kodem 0. Obejrzano PNG pomiarów i archiwum High w obu pogodach. WYNIKI.md wraz z dowodami skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b764-s25`. Przy planowym odbiorze porównać `Get-FileHash -Algorithm SHA256` z manifestem, potem wykonać import `Game.Editor.Audio.GpsVoiceImporter.ImportBatch` i odsłuch Win64 zgodnie z WYNIKI.md.
+
 ## codex-b755-s25 · odbiór offline
 
 - Krok 4. Audio 466/466, GIS 77/77, perf 263/263. Slot heavy zwolniony. Obejrzano PNG przed/po i archiwum High w obu pogodach. WYNIKI.md i dowody skopiowane do centralnych artefaktów. Kafle do odświeżenia: 0.
