@@ -5368,3 +5368,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Testy perf uruchomione z tools/perf zaliczone 288/288, a testy audio przez test-audio.ps1 zaliczone 644/644 z jednym ostrzeżeniem okna Welch.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b809-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r201-s25/dowody/d3d/kontrola'`.
+
+- Odbiór offline PASS. Pięć wadliwych wariantów High/60 zmieniło pokrycie z 1/1 + 1/1 na 1/1 + 0/1 i kod z 0 na 2. Kontrola D3D12 FAIL i archiwum bez planu zachowały kod 0. Obejrzano oba PNG, a 51 plików raportu i dowodów potwierdzono przez SHA-256 po skopiowaniu.
+- Następny krok lidera po publikacji #12. `git show a302ed379` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b809-s25/WYNIKI.md'`. Kontrolę playera opisano w raporcie. Kafle do odświeżenia 0.
