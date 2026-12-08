@@ -4602,3 +4602,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Maska trybu ścisłego wyklucza RGB 0/0/0 z licznika i zachowuje pełne pole w mianowniku. Brak próbki przy czerni podaje procent pola zajętego przez RGB 0/0/0.
 - Regresje CLI: 56 zaliczonych, w tym 5 nowych przypadków czerni, granicy 50/51% i poprawnej kamery w mieszanej partii.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+### codex-b727-s25 · odbiór i przekazanie
+- 16 prób CLI High clear i overcast. Czarne wejścia dają kod 2 i n=0 zamiast kodu 0 i n=1. Oryginały zachowują 124/122/116 i 86/84/82. Obejrzano obie plansze.
+- 820 zaliczonych (GIS 143, perf 259, audio 418 z ostrzeżeniem Welch). Raport i dowody skopiowano do centralnego artifacts/codex-b727-s25, 23 kopie zgodne według SHA-256. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `git show cf55b405f`, potem kontrola świeżych High clear i overcast według WYNIKI.md.
