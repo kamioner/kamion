@@ -4659,3 +4659,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b732-s25/porownaj.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r163-s25/dowody'`
 - Krok 4. Powtórzono 6 prób z rundy 163. Kopie dają 2/3 albo 1/3 i INCOMPLETE. Wszystkie uruchomienia zwróciły 0. Obejrzano planszę przed/po i archiwalne High clear/overcast. Raport i dowody skopiowano do centralnego katalogu artefaktów.
 - Następny krok dla lidera po publikacji #12: `git show 5013de698 -- scripts/gate12_telemetry.py`, następnie odbiór z trzema przejazdami DrivingLab według WYNIKI.md. Kafle do odświeżenia: 0.
+
+### codex-b734-s25 · rozpoznanie
+- Runda 164 zawiera reprodukcję B-734. HANDOVER, historia analizatora i raporty artefaktów nie wskazują wdrożonej poprawki. Runner D83 deklaruje 1920 × 1080, a agregator czyta tier, FPS i VSync, pomijając wymiary wybranego raportu.
+- Następny krok — `git diff -- tools/pcperf/sweep/analyze.py tools/pcperf/tests/test_sweep_analyze.py docs/adr/0266-bramki-budzety-pc.md` po dodaniu walidacji i regresji.
