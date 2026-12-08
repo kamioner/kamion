@@ -5040,3 +5040,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Cztery bramki budżetowe GIS 77/77. Obejrzano plansze przed i po zmianie wejścia oraz archiwum DrivingLab High clear i overcast.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tests/gate3/test_g3_poses.py','tools/perf/tests/test_p99_spikes.py','tools/audio/tests/test_clip_audit.py')`.
+
+- Krok 5. Testy analizatorów 136 zaliczonych, 6 pominiętych z powodu atrap POSIX. Opublikowano WYNIKI.md, reproduktor i dowody. Zgodność SHA-256 92 plików i cele linków zweryfikowane.
+- Następny krok lidera po publikacji #12: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r183-s25/WYNIKI.md i osobne zlecenia B-775–B-777 według TOP-20.
