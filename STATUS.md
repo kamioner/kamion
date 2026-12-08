@@ -5423,3 +5423,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 205, HANDOVER, ADR 0065 i historia skryptu potwierdzają otwarte B-818. Obrót RGB jest niezależny od maski, a kreskowanie powstaje po obrocie.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b818-s25/proba.py przed`.
+
+- Krok 2. Próba przed zmianą odtworzyła 415 zmienionych z 17 799 ważnych pikseli przy 37°, różnicę do 129/255 i różne JPEG w High clear, overcast oraz w ortho. Pokrycie 74,8% w obu wariantach.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b818-s25/proba.py po`.
