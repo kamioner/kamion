@@ -5187,3 +5187,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Gate 3 242 zaliczone i 6 pominiętych, GIS 77/77, perf 288/288, audio 624/624 z ostrzeżeniem Welch. Powtórzono trzy próby CLI na tych samych wejściach High clear/overcast. Obejrzano histogramy i archiwalną parę Ronda Putry.
 - Następny krok: `Get-Content artifacts/codex-b792-s25/WYNIKI.md` po przygotowaniu raportu i skopiowaniu dowodów do katalogu centralnego.
+
+- Krok 4. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Unity nie uruchamiano. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git log --oneline 09c7933ba..codex-b792-s25`, potem odbiór Gate 3 High clear i overcast według WYNIKI.md.
