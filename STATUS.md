@@ -5071,3 +5071,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Włączono `csv.reader(strict=True)`, błędy składni raportują początek rekordu także przy nagłówku i polu wieloliniowym. Uzupełniono ADR 0312. Testy telemetrii 49/49.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -X utf8 artifacts/codex-b778-s25/proba.py po`, następnie testy GIS, perf i audio.
+
+- Krok 4. Próby na śladzie `keylc80` dały po poprawce 6 odrzuceń (kod 2, linia 1501, 0 PNG) i 2 poprawne przebiegi (kod 0, PNG z SHA-256 jak w bazie). Obejrzano oba wykresy. Perf 285/285.
+- Następny krok: odbierz wyniki uruchomionych testów GIS i audio, następnie `Copy-Item artifacts/codex-b778-s25 -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` po zapisaniu WYNIKI.md.
