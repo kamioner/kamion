@@ -5325,3 +5325,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Przeszukano 1269 raportów (189/189 rund 10–198), BACKLOG-S21, ODBIOR-12, HANDOVER i historię kodu. Cztery bramki GIS i testy refs 139/139, testy kalibracji 66/66. Obejrzano obie plansze z sondy i cztery archiwalne kadry High.
 - Następny krok. `Get-Content -Encoding UTF8 artifacts/codex-backlog-r199-s25/WYNIKI.md` i porównać SHA-256 kopii centralnej z worktree.
+
+- Krok 4. Opublikowano WYNIKI.md z B-804 i B-805, TOP-20 oraz kryteriami odbioru. SHA-256 zgodny dla 54 plików. Świeże kadry High i wynik #12 mają status UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12. `Get-Content -Encoding UTF8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r199-s25/WYNIKI.md'` i zlecić B-804 oraz B-805 w osobnych worktree.
