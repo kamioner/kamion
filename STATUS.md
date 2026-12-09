@@ -5760,3 +5760,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Eksporter odrzuca zduplikowane `start_s_m` przed zapisem, z regionem, ścieżką i polem. Przeszło 116 testów katalogu, w tym 9 prób odmowy i kontrola zakresu pola.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio, perf i próba CLI na kopii katalogu.
+
+- Krok 4. GIS 77, audio 695 z istniejącym ostrzeżeniem Welcha, perf 288. Próba CLI wykonała 24 wywołania na kopii 81 wpisów. Po zmianie 9 odmów zachowało SHA-256; poprawne dane dały 340 m. Obejrzano obie plansze z archiwalnym High clear i overcast.
+- Następny krok po napisaniu raportu: `Copy-Item -Recurse -Force artifacts/codex-b852-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/`, potem porównanie SHA-256 artefaktów.
