@@ -5853,3 +5853,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed/po wykonała 52 kompozycje. Po zmianie 22 wadliwe notatki dają 0 par, a 4 poprawne dają 1 parę. Metryki i podpisy masek zachowały zgodność. Obejrzano obie plansze PNG. Perf: 288 zaliczonych.
 - Następny krok: `Get-Content artifacts/codex-b864-s25/dowody/pytest-sbs-gis.log,artifacts/codex-b864-s25/dowody/pytest-audio.log -Tail 10`, następnie publikacja raportu i weryfikacja kopii.
+
+- Krok 5. SBS i cztery bramki budżetowe GIS: 324 zaliczone. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha. Perf: 288 zaliczonych. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256 wszystkich 196 plików.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b864-s25`, potem odbiór High clear i overcast na istniejącym imporcie według `artifacts/codex-b864-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
