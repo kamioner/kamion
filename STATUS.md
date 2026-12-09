@@ -5861,3 +5861,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Tryb ścisły sprawdza kontener PNG przed dekodowaniem obu ról. ADR 0049 opisuje kontrakt, a 16 przypadków regresji obejmuje obie pogody i zachowanie zdrowych pomiarów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy kontrastu i cztery bramki budżetowe GIS: 178 zaliczonych, w tym 16 nowych prób kontenera.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b866-s25/proba.py`, następnie testy perf i audio oraz obejrzenie plansz.
