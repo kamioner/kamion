@@ -5604,3 +5604,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sondy CLI potwierdziły trzy luki. Audyt przyjął tekstowe `loop`, Gate 1–2 policzył kopię po zmianie zapisu `step_us`, a indeks D67 stracił etap przy kolizji `teryt`.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','-p','no:cacheprovider','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py','tests/scripts/test_gate12_telemetry.py','tools/audio/tests/test_clip_audit.py','tools/licenses/tests/test_stage_sources.py')`.
+
+- Krok 4. Osobne przebiegi pytest przez wgpy dały 0/0/0/0: GIS 77, Gate 1–2 166, audyt audio 106, D67 35. Obejrzano trzy plansze CLI i archiwalne DrivingLab High clear/overcast. Raport i dowody skopiowano do centralnych artefaktów oraz porównano SHA-256. Unity, świeże visual-qa i kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r214-s25/WYNIKI.md` i zlecenie B-833–B-835 według tabeli odbioru.
