@@ -6022,3 +6022,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Porównano pełne ślady 12 000 / 5 643 / 12 000 próbek, trzy identyczne pary PNG. Dwie kopie z wadliwym czasem dają kod 2, 0 nowych PNG i 2/2 zachowane skróty. Obejrzano wykresy i archiwum High w obu pogodach. Raport i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b879-s25`, potem próba Win64 według `artifacts/codex-b879-s25/WYNIKI.md`.
+
+## codex-backlog-r238-s25 · runda 238
+
+- Krok 1. Przeczytano reguły, ADR 0005 i raport rundy 237. Wstępny przegląd wskazał dwie próby odbioru offline. Baza kodu 9ac7b947a.
+- Następny krok: `git log -8 --oneline -- scripts/g3_poses.py scripts/stream-report.py` i porównanie z wcześniejszymi raportami.
