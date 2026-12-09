@@ -5780,3 +5780,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda potwierdziła mediany 1,000 → 1,913 i 2,779 oraz nadpisanie 1/3 plików publikacji SBS przy kodzie 1 w obu pogodach. Obejrzano oba PNG przed/po.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_paint_contrast.py tests/gis/test_sbs_gate3.py tests/gis/test_sbs_photometry.py`.
+
+- Krok 4. GIS 77/77 i testy celowane 200/200. Raport i dowody skopiowano do centralnych artefaktów. Zgodność SHA-256 143/143 plików. Propozycje B-855 i B-856 są w WYNIKI.md. Unity, import, generatory świata i kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r224-s25/WYNIKI.md'`, dopisać obie pozycje i zlecić je na oddzielnych gałęziach.
