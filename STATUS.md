@@ -5947,3 +5947,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 233, HANDOVER i ADR 0291. Inwentarz zawiera 1373 raporty i wszystkie 231 rund 3–233.
 - Następny krok `rg -n "def |argparse" scripts/road-sky-metrics.py tools/rendering/thin_shadow_audit.py` i deduplikacja kandydatów w archiwum.
+
+- Krok 2. Zawężono sondy do krytycznego bloku PNG i nieprawidłowego cytowania bramek 1–2. Sprawdzono ADR 0060 i 0195, raporty i historię kodu.
+- Następny krok `& "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -X utf8 -B artifacts/codex-backlog-r234-s25/proba.py`.
