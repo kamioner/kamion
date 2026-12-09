@@ -5598,3 +5598,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, ADR 0266, protokół D83, HANDOVER i raporty. W bazie `cf35125b6` parser sprawdza duplikat `machine`, lecz przy polach playera przyjmuje ostatnią wartość. Runda 213 udokumentowała 4/4 w obu modelach i kod 0 dla zgodnego skrótu zapisanego jako drugi.
 - Następny krok. Rozszerzyć walidację metadanych i sprawdzić zmiany poleceniem `git diff -- tools/pcperf/sweep/analyze.py`.
+
+- Krok 2. Analizator oznacza powtórzone pola playera jako `UNVERIFIED` w CSV, zgłasza pole i ścieżkę, ustawia status serii `INVALID` i blokuje oba modele.
+- Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_sweep_analyze.py`.
