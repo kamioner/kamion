@@ -5621,3 +5621,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano 26 wariantów regresji CLI. Pełny pakiet audio: 680 zaliczonych, jedno ostrzeżenie Welch w teście GPS.
 - Następny krok. Uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a potem testy z `tools/perf`.
+
+- Krok 4. Cztery bramki budżetowe GIS: 77 zaliczonych. Uruchomione z `tools/perf`: 288 zaliczonych.
+- Następny krok. Odtworzyć sondy przed i po przez `test-audio.ps1` i porównać CSV, stderr, kody oraz PNG.
