@@ -5980,3 +5980,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 12. Zestaw tools/perf zaliczony z katalogu pakietu.
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b871-s25/WYNIKI.md','artifacts/codex-b871-s25/proba.py','artifacts/codex-b871-s25/dowody' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b871-s25' -Recurse -Force` po uzupełnieniu raportu.
+
+- Krok 13. Opublikowano WYNIKI.md, sondę i dowody. Testy: 754 klientów PNG, 77 budżetowych GIS, 695 audio, 288 tools/perf. Kandydat po walidacji zachowuje jedną zdrową kamerę we wszystkich sześciu wadliwych próbach.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b871-s25` i odbiór High clear oraz overcast według `artifacts/codex-b871-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
