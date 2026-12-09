@@ -5615,3 +5615,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 214 oraz ADR 0137 i 0142. Sprawdzono HANDOVER, raporty i historię audytu. B-603 i B-721 są w bazie, a B-833 nadal występuje w `clip_audit.py`.
 - Następny krok. Zmienić `tools/audio/clip_audit.py`, uruchomić `git diff --check` i dodać regresje deklaracji manifestu.
+
+- Krok 2. Audyt sprawdza typ i skończoność deklaracji, zachowuje pomiary WAV i zapisuje lokalizację błędu w stderr oraz CSV.
+- Następny krok. Dodać regresje w `tools/audio/tests/test_clip_audit.py`, potem uruchomić `test-audio.ps1`.
