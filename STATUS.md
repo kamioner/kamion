@@ -5728,3 +5728,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Testy offline: GIS 77, audio 695 (jedno ostrzeżenie istniejącego testu Welcha), perf 288, fotometria .NET 187. Cztery bramki z kodem 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b847-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r220-s25/dowody/cli/lampy' artifacts/codex-b847-s25/dowody/cli`.
+
+- Krok 5. Na dwóch kadrach High B-063 poprawne CSV przed i po jest identyczne bajtowo (4 wiersze). Trzy błędy: kod 1, brak nowego CSV, 3/3 powtórki zachowały SHA-256 i mtime. Obejrzano źródłowe PNG oraz plansze przed i po. Raport i dowody skopiowane do centralnych artefaktów i sprawdzone SHA-256. Unity i generatory świata: 0 uruchomień. Do odświeżenia: 0 kafli.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b847-s25` z kontrolą High clear i overcast według `artifacts/codex-b847-s25/WYNIKI.md`.
