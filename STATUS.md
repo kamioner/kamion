@@ -5618,3 +5618,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI przed zmianą: dokładna kopia 2/3, zapisy `10.0` i `1e1` dają 3/3 w obu seriach; wszystkie próby mają fizykę PASS.
 - Następny krok. Zmienić wejście skrótu w `scripts/gate12_telemetry.py` i powtórzyć `wgpy.cmd -X utf8 -B artifacts/codex-b834-s25/proba.py <wejścia rundy 214> scripts/gate12_telemetry.py artifacts/codex-b834-s25/dowody/po`.
+
+- Krok 3. Skrót porównuje liczby, włącznie z osią czasu, i zachowuje tekst konfiguracji oraz rewizji. Po zmianie oba zapisy alternatywne dają 2/3, a odrębne ślady 3/3. Testy analizatora: 176 zaliczonych.
+- Następny krok. Uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

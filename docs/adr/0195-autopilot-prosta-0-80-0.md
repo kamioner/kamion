@@ -68,6 +68,8 @@ Od B-787 analizator porównuje liczbę pól każdej próbki z nagłówkiem przed
 
 Od B-823 łuki C50 i C25 korzystają ze wspólnej walidacji osi `t` przed wyborem okna jazdy i pomiarem czasów. Ślad musi mieć co najmniej jedną próbkę, a znaczniki muszą być skończone i ściśle rosnące. JSON i Markdown wskazują próbę, plik CSV, pole, pozycję i przyczynę błędu. Błędna próba C50 solo wypada z obu metryk powtarzalności PROXY. CLI publikuje wyniki pozostałych prób i zwraca 0 po zapisaniu raportów.
 
+Od B-834 skrót śladu powtarzalności porównuje wartości liczbowe próbek, w tym znaczniki `t`. Zapisy `10`, `10.0` i `1e1` są równoważne. Pola `config_id` i `commit` zachowują dokładną treść. Komórki liczbowe, których parser nie może odczytać, zachowują zapis źródłowy w skrócie.
+
 ## Otwarte
 - **Pomiar na telefonie** (lider): APK z tej gałęzi + `pwsh scripts/gate12-phone.ps1 -Apk <apk> -UseExistingLock -Only s080_solo_1,s080_solo_2,s080_solo_3,s080_empty,s080_40t`,
   potem `uv run --project tools/perf python scripts/gate12_telemetry.py <OutDir>`; liczby z telefonu do GATE-1/GATE-2 (zastąpić PROXY).
