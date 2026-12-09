@@ -176,3 +176,11 @@ tożsamość kadru. Każda poprawna para w grupie kopii dostaje status
 `duplicate_frame`, ścieżkę `file` i listę `camera_ids`. Stderr podaje ID
 i ścieżki całej grupy, a CLI zwraca kod 2. Pozostałe pary zachowują
 dotychczasowe metryki lub statusy błędów. Tryb zwykły działa jak dotychczas.
+
+## Aneks B-858 · struktura PNG żywopłotu
+
+W `scripts/hedge-metrics.py --strict` wspólny walidator `validate_png_chunks`
+sprawdza kadr i maskę przed dekodowaniem. Brak końcowego IEND lub błędna suma
+kontrolna bloku PNG oznacza `invalid_image` z rolą, nazwą pliku i przyczyną.
+Skrypt pomija wadliwą parę, zachowuje wyniki poprawnych par i zwraca kod 2.
+Tryb zwykły nadal odczytuje obrazy bez tej kontroli struktury.

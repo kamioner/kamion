@@ -100,6 +100,40 @@ def test_strict_complete_pairs_keep_review_medians(tmp_path, monkeypatch, capsys
     assert capsys.readouterr().err == ""
 
 
+@pytest.mark.parametrize(("role", "filename"), [("frame", "side.png"), ("mask", "side_mask.png")])
+@pytest.mark.parametrize("bad_crc_chunk", [None, "IEND", "IDAT"])
+def test_strict_png_structure_preserves_only_valid_pair(tmp_path, monkeypatch, capsys, role, filename,
+                                                       bad_crc_chunk):
+    size = (128, 64)
+    area = (20, 12, 107, 51)
+    write_pair(tmp_path, "side", size, area)
+    write_pair(tmp_path, "approach", size, area, color=(70, 47, 42))
+    control = run_cli(tmp_path, monkeypatch, "--strict", "side", "approach")
+    assert capsys.readouterr().err == ""
+
+    path = tmp_path / filename
+    contents = bytearray(path.read_bytes())
+    if bad_crc_chunk is None:
+        del contents[-12:]
+        reason = "missing PNG IEND chunk"
+    else:
+        chunk_type = contents.index(bad_crc_chunk.encode("ascii"))
+        length = int.from_bytes(contents[chunk_type - 4:chunk_type], "big")
+        contents[chunk_type + 4 + length] ^= 1
+        reason = f"PNG {bad_crc_chunk} chunk CRC mismatch"
+    path.write_bytes(contents)
+
+    assert run_cli(tmp_path, monkeypatch, "side", "approach") == control
+    assert capsys.readouterr().err == ""
+    assert run_cli(tmp_path, monkeypatch, "--strict", "side", "approach", exit_code=2) == {
+        "side": {"status": "invalid_image", "role": role, "file": filename, "error": reason},
+        "approach": control["approach"],
+    }
+    stderr = capsys.readouterr().err
+    assert "side:" in stderr and "invalid_image" in stderr
+    assert role in stderr and filename in stderr and reason in stderr
+
+
 @pytest.mark.parametrize("kind", ["hidden_magenta", "hidden_black", "partial_alpha", "rgb_trns", "palette_trns",
                                  "gray16_trns"])
 def test_strict_rejects_non_opaque_mask_and_keeps_other_camera(tmp_path, monkeypatch, capsys, kind):
