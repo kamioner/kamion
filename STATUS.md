@@ -5661,3 +5661,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 680/680 (ostrzeżenie Welch w teście GPS), tools/perf 288/288. Obejrzano obie plansze PNG przed/po i archiwalną parę High clear/overcast. Raport, pomiary, logi i PNG skopiowano do centralnych artefaktów i sprawdzono SHA-256 kopii. Unity i generowanie kafli: 0 uruchomień.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b839-s25`, potem sprawdzić eksporty na docelowym R16 i High clear/overcast zgodnie z `artifacts/codex-b839-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b841-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 217 oraz dowody B-422 i B-524. Raporty, HANDOVER i kod wskazują, że B-841 pozostaje otwarte. Plansza dekoduje pierwszy zrzut bez obsługi błędu, przed kontrolą ekspozycji.
+- Następny krok. Dodać regresję CLI i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_frame_exposure.py`.
