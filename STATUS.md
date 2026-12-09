@@ -5644,3 +5644,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na kopii 81 wpisów wykonano 24 wywołania CLI. Wszystkie 9 odrzuconych prób po poprawce zachowało SHA-256. Poprawne wejście zachowało 90 m dla Knyszyna-W. Obejrzano PNG pomiarów i archiwalną parę High. Raport i dowody skopiowano do centralnych artefaktów.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b836-s25`, potem odbiór na istniejącym imporcie według artifacts/codex-b836-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-b839-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 216, ADR 0103 i raport B-453. HANDOVER i raporty nie wykazują wdrożenia B-839. `Height.z` ogranicza indeks komórki, a wagi poza siatką nadal ekstrapolują.
+- Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py`.
