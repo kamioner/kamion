@@ -5774,3 +5774,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, ADR 0074, HANDOVER i raporty artefaktów. B-853 występuje jako otwarte zgłoszenie rundy 223. Kod nadal nadpisuje wcześniejsze rekordy CSV, a B-849 obsługuje brak rekordu.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py -k duplicate_camera`.
+
+- Krok 2. Dodano regresję dla trzech odmian duplikatu, obu kolejności ID i obu poleceń. Przed poprawką 12/12 przypadków regresji nie przeszło.
+- Następny krok po wdrożeniu walidacji indeksu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
