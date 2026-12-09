@@ -5641,3 +5641,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio: 680 zaliczonych (jedno ostrzeżenie Welch w teście GPS). Tools/perf: 288 zaliczonych.
 - Następny krok. Uruchomić `wgpy.cmd -X utf8 -B artifacts/codex-b836-s25/proba.py` na kopiach 81 wpisów i obejrzeć PNG z wynikami.
+
+- Krok 5. Na kopii 81 wpisów wykonano 24 wywołania CLI. Wszystkie 9 odrzuconych prób po poprawce zachowało SHA-256. Poprawne wejście zachowało 90 m dla Knyszyna-W. Obejrzano PNG pomiarów i archiwalną parę High. Raport i dowody skopiowano do centralnych artefaktów.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b836-s25`, potem odbiór na istniejącym imporcie według artifacts/codex-b836-s25/WYNIKI.md. Kafle do odświeżenia: 0.
