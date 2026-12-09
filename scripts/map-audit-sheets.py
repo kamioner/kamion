@@ -1,6 +1,6 @@
 """Map audit r9 helpers: 960 px copies, contact sheets, ortho crops and game|ortho|Mapillary montages.
 
-    uv run --project tools/worldgen python scripts/map-audit-sheets.py sheets [--render-dir D] [--prefix au_f_] [--output-dir OUT]
+    uv run --project tools/worldgen python scripts/map-audit-sheets.py sheets [--render-dir D] [--prefix au_f_] [--output-dir OUT] [--expect-camera ID ...]
     uv run --project tools/worldgen python scripts/map-audit-sheets.py montage <cam_id> [<cam_id> ...] [--render-dir D] [--output-dir OUT] [--tag BUG-001]
     uv run --project tools/worldgen python scripts/map-audit-sheets.py ortho <cam_id>
 
@@ -12,6 +12,9 @@ Use separate output dirs for each weather, such as artifacts/map-audit-r9/High-c
 artifacts/map-audit-r9/High-overcast. For sheets, latest.json lists the last successful run
 in the output dir (default: artifacts/map-audit-r9). Each run also has its own manifest.json.
 Paths to runs, sheets and thumbnails in both manifests are relative to the output dir.
+Repeat --expect-camera for each requested camera ID (PNG stem). The expected set must
+match all frames selected by --prefix, excluding *_mask.png. A mismatch returns 1
+before publishing any output.
 Game frames must be fully opaque. A frame with transparency aborts sheets without
 publishing a new run, or is skipped in montage while the other cameras are processed.
 Montage writes JPEGs directly to the output dir (default: artifacts/map-audit-r9/montage)
@@ -96,11 +99,26 @@ def _load_game_frame(path: Path) -> Image.Image:
         return source.convert("RGB")
 
 
-def sheets(render_dir: Path, prefix: str, cols=2, rows=3, tw=800, *, output_dir: Path | None = None) -> int:
+def sheets(
+    render_dir: Path, prefix: str, cols=2, rows=3, tw=800, *,
+    output_dir: Path | None = None, expected_cameras: list[str] | None = None,
+) -> int:
     files = sorted(
         p for p in render_dir.glob(f"{prefix}*.png")
         if not p.name.endswith("_mask.png") and p.is_file()
     )
+    if expected_cameras is not None:
+        expected = set(expected_cameras)
+        actual = {p.stem for p in files}
+        missing = sorted(expected - actual)
+        unexpected = sorted(actual - expected)
+        if missing or unexpected:
+            print(
+                f'sheets: camera IDs differ in "{render_dir}" for prefix {prefix!r}; '
+                f'missing: {missing}; unexpected: {unexpected}; no new sheets created',
+                file=sys.stderr,
+            )
+            return 1
     if not files:
         reason = "no matching PNG frames" if render_dir.is_dir() else "render directory not found"
         print(
@@ -407,14 +425,20 @@ def main():
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--render-dir")
     ap.add_argument("--prefix", default="au_")
+    ap.add_argument(
+        "--expect-camera", action="append", metavar="ID",
+        help="exact camera ID required by sheets (repeat for each ID matching --prefix)",
+    )
     ap.add_argument("--output-dir", type=Path, help="output directory for sheets or montage")
     ap.add_argument("--tag")
     a = ap.parse_args()
     if a.output_dir is not None and a.cmd == "ortho":
         ap.error("--output-dir applies only to sheets and montage")
+    if a.expect_camera is not None and a.cmd != "sheets":
+        ap.error("--expect-camera applies only to sheets")
     rd = Path(a.render_dir) if a.render_dir else AUD / "renders/High-overcast"
     if a.cmd == "sheets":
-        return sheets(rd, a.prefix, output_dir=a.output_dir)
+        return sheets(rd, a.prefix, output_dir=a.output_dir, expected_cameras=a.expect_camera)
     elif a.cmd == "montage":
         return montage(a.ids, a.tag, rd, output_dir=a.output_dir)
     else:

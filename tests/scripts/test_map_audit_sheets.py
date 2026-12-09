@@ -239,6 +239,72 @@ def test_sheets_does_not_publish_partial_run(tmp_path):
     assert list((output / "runs").iterdir()) == [output / latest["run"]]
 
 
+@pytest.mark.parametrize(
+    "removed, extra",
+    [
+        (("au_f_02",), None),
+        (("au_f_01", "au_f_02"), None),
+        (("au_f_02",), "au_f_other"),
+        ((), "au_f_other"),
+    ],
+    ids=["missing-one", "missing-all", "foreign-replacement", "foreign-extra"],
+)
+def test_sheets_requires_exact_expected_camera_set(removed, extra, tmp_path, monkeypatch, capsys):
+    renders = tmp_path / "input frames"
+    renders.mkdir()
+    output = tmp_path / "audit"
+    cameras = ["au_f_01", "au_f_02"]
+    with Image.new("RGB", (320, 160), "blue") as image:
+        for camera in cameras:
+            image.save(renders / f"{camera}.png")
+    # Neither a helper mask nor a file outside the prefix is eligible.
+    (renders / "au_f_02_mask.png").touch()
+    (renders / "au_other.png").touch()
+    (renders / "au_f_directory.png").mkdir()
+
+    argv = [
+        str(SCRIPT), "sheets", "--render-dir", str(renders), "--prefix", "au_f_",
+        "--expect-camera", "au_f_02", "--expect-camera", "au_f_01",
+        "--output-dir", str(output),
+    ]
+    main = runpy.run_path(str(SCRIPT))["main"]
+    monkeypatch.setattr(sys, "argv", argv)
+    assert main() == 0
+    manifest = latest_manifest(output)
+    assert len(manifest["sheets"]) == 1
+    assert [Path(path).stem for path in manifest["thumbnails"]] == cameras
+    assert capsys.readouterr().err == ""
+
+    def snapshot():
+        return {
+            path.relative_to(output): hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+            for path in output.rglob("*")
+        }
+
+    before = snapshot()
+    for camera in removed:
+        (renders / f"{camera}.png").unlink()
+    if extra:
+        (renders / f"{extra}.png").touch()
+    assert main() == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert str(renders) in captured.err
+    assert f"missing: {list(removed)}" in captured.err
+    assert f"unexpected: {[extra] if extra else []}" in captured.err
+    assert snapshot() == before
+
+
+@pytest.mark.parametrize("command", ["montage", "ortho"])
+def test_expect_camera_applies_only_to_sheets(command, monkeypatch, capsys):
+    main = runpy.run_path(str(SCRIPT))["main"]
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), command, "--expect-camera", "au_f_01"])
+    with pytest.raises(SystemExit) as error:
+        main()
+    assert error.value.code == 2
+    assert "--expect-camera applies only to sheets" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize("variant", ["alpha-0", "alpha-128", "single-pixel", "palette-key", "rgb-key"])
 def test_transparent_game_frame_is_not_published(variant, tmp_path, monkeypatch, capsys):
     renders = tmp_path / "renders"

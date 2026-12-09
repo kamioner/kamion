@@ -5532,3 +5532,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i kod. B-826 występuje jako propozycja rundy 210. `sheets` wybiera dowolny niepusty zestaw pasujący do prefiksu.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`
+
+- Krok 2. Dodano powtarzalne `--expect-camera`. Kontrola zbioru działa przed utworzeniem katalogu wyników. Dodano 6 przypadków testowych obejmujących diagnostykę CLI i zachowanie opublikowanych plików.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`
