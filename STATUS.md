@@ -6081,3 +6081,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Streaming: zatrzymanie jednego kroku daje 0/VERIFIED, całej osi 0/UNVERIFIED. Audyt: VEC2/VEC4 już odrzuca z kodem 2. Potwierdzono inną lukę w tym samym pliku: FLOAT z normalized=true zostawia poprzedni JSON, a UBYTE bez rozszerzenia daje 0/measured.
 - Następny krok: `Get-Content artifacts/codex-backlog-r241-s25/dowody/pytest.log -Tail 8`, obejrzeć PNG i domknąć deduplikację.
+
+- Krok 3. Zaliczone 461 testów, w tym cztery budżety GIS. Obejrzano obie plansze z archiwalnym High clear i overcast. B-888 i B-889 przekazano w WYNIKI.md po porównaniu 58 kopii SHA-256 i 21 odnośników. Unity i generatory świata 0, lista kafli do odświeżenia pusta.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r241-s25/WYNIKI.md` i zlecić B-888 oraz B-889 zgodnie z tabelą.
