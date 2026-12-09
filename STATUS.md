@@ -5819,3 +5819,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda potwierdziła B-861 i B-862 w 24 wywołaniach CLI. Indeks deduplikacji obejmuje 1353 raporty i wszystkie dostępne rundy 3–226. W 16 modyfikacjach A/B zacieków kod pozostał 0 mimo odrzucenia przez walidator PNG. W 4 kopiach pojedynczego kadru przewodów zniknęła przerwa, a wszystkie trójki pozostały unikalne.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_runoff_ab.py tests/scripts/test_wire_gaps.py`.
+
+- Krok 3. Bramki GIS i testy dwóch skryptów: 266 zaliczonych. Obejrzano trzy plansze, skopiowano raport z dowodami i potwierdzono zgodność 187 SHA-256. Kafle do odświeżenia: 0.
+- Odtworzenie sondy z worktree: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r227-s25/proba.py "artifacts/r227-repro-$(Get-Date -Format yyyyMMdd-HHmmss)" 'C:/Users/matma/Documents/Claude/kamion/artifacts'`.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r227-s25/WYNIKI.md'`, następnie zlecić B-861 i B-862 oddzielnie i odebrać zgodnie z raportem.
