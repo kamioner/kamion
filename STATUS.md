@@ -5913,3 +5913,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wszystkie testy `test_light_metrics*.py`, regresje CLI audytu i cztery bramki budżetowe GIS zaliczone (249 testów).
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b869-s25/proba.py artifacts/codex-b869-s25/dowody`.
+
+- Krok 4. Sonda przed/po na kadrach High clear i overcast: 3/3 różnic dolnych bitów zmieniły kod 1 na 0 i zapisały JSON z pełnym pokryciem. 9/9 kopii odrzucono z zachowaniem SHA-256. Obejrzano planszę PNG.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
