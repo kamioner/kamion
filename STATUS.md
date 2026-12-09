@@ -5704,3 +5704,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Po sprawdzeniu wcześniejszych raportów wybrano pomiar lamp i metadane odświeżania w planie D3D. Runner używa zera jako braku celu w części manewrów, więc obserwację z wykresu sterowania pominięto.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r220-s25/proba.py artifacts/codex-backlog-r220-s25/dowody/cli`.
+
+- Krok 3. Sondy CLI odtworzyły B-847 (4 → 2 pomiary pomimo kodu 1, także nadpisanie pełnego CSV) i B-848 (60/60, 60/144 i brak Hz po stronie D3D12 zachowują kod 0 i ten sam stdout).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py`.
