@@ -5797,3 +5797,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda High clear/overcast potwierdziła pełną zgodność podsumowań dla 0/1/3 dodatkowych par, po 2 kamery na pogodę. Kontrast i GIS: 162 zaliczone, perf: 288, audio: 695 (1 ostrzeżenie). Obejrzano cztery PNG i sprawdzono SHA-256 36 skopiowanych plików raportu i dowodów.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b855-s25` i odbiór WorldC High clear/overcast według `artifacts/codex-b855-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-backlog-r226-s25 · nowe luki offline
+
+- Krok 1. Przeczytano reguły i ADR 0060/0080. Zindeksowano dostępne raporty i odszukano kontrole pokrewne. Do sondy wybrano powielenie kamery wewnątrz jednej pogody i integralność PNG przy odbiorze N-2.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r226-s25/proba.py artifacts/codex-backlog-r226-s25/dowody/proby` po zapisaniu reproduktora.
