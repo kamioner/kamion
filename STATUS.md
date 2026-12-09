@@ -5947,3 +5947,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono rundę 233, HANDOVER, raporty i historię kodu. B-873 pozostaje otwarte na bazie `344181d05`. Eksporter używa nazw `TextureImporterFormat` oraz `GraphicsFormat`, a konsument nadal dzieli przez niezweryfikowany iloczyn boków bloku.
 - Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b873-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą: 3 próby przerwane przez dzielenie przez zero, ASTC_999x999 dał PASS / 0. Poprawne HDR i GraphicsFormat były klasyfikowane jako duże nieskompresowane tekstury.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_texture_budget.py`.
