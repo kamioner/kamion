@@ -5985,3 +5985,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sprawdzono cztery zestawy rundy 234, archiwalny ślad playera Win64 40 t i dwie jego mutacje, obejrzano plansze DrivingLab High clear i overcast. WYNIKI.md, pomiary, wejścia i logi skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 81 kopii i 18 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b876-s25` i odbiór śladów oraz kadrów według WYNIKI.md.
+
+## codex-backlog-r236-s25 · nowe luki offline
+
+- Krok 1. Przeczytano reguły, anti-slop, raport rundy 235 i status integracji. Punkt wyjścia `21c7e87a5`, czysta gałąź zadania.
+- Następny krok: `rg --files scripts tools | rg '\.(py|ps1)$'` i porównanie kandydatów z raportami, backlogiem i historią Git.
