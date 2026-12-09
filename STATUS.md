@@ -6090,3 +6090,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 722 zaliczone, jedno istniejące ostrzeżenie Welch. Perf 288 zaliczone. Ponowiono sondę z jawnym katalogiem wyników. Opublikowano WYNIKI.md i dowody, potwierdzono 177/177 SHA-256 oraz 15/15 odnośników do plików. Unity, importy i generatory świata 0, kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b886-s25`, a potem odbiór High clear i overcast na istniejącym imporcie według `artifacts/codex-b886-s25/WYNIKI.md`.
+
+## codex-b889-s25 · format POSITION w audycie cieni
+
+- Krok 1. Raport rundy 241, HANDOVER, historia i kod potwierdzają otwarte B-889. Przeczytano ADR 0240 i wymagania glTF 2.0 dla POSITION.
+- Następny krok `Get-Content tests/rendering/test_thin_shadow_audit.py | Select-Object -Skip 180 -First 30`, następnie sonda bazowa i test regresji formatu.
