@@ -6056,3 +6056,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Końcowy odbiór Gate 3 i czterech budżetów GIS: 216 zaliczonych, 6 pominiętych na Windows. Pełny zestaw Gate 3 z budżetami: 475 zaliczonych, 6 pominiętych. Audio: 738 zaliczonych. Perf: 288 zaliczonych. Raport i dowody skopiowano do centralnych artefaktów, sprawdzono 10/10 SHA-256 kopii. Świeże kadry Win64 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b883-s25`, potem próba Development Win64 według `artifacts/codex-b883-s25/WYNIKI.md`.
+
+## codex-backlog-r240-s25 · nowe luki offline
+
+- Krok 1. Przeczytano zasady, raport rundy 239 i powiązane ADR 0060 oraz 0267. Zindeksowano 1392 raporty, w tym 237 rund. Wytypowano niejednoznaczną paletę PNG i wielokrotne wystąpienie identyfikatora węzła startowego w grafie.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r240-s25/proba.py`.
