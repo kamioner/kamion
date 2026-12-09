@@ -6039,3 +6039,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 735/735 z istniejącym ostrzeżeniem Welcha. WYNIKI.md z kryterium odbioru, dowodami i dwiema propozycjami statusu skopiowano do centralnych artefaktów i sprawdzono SHA. Unity 0, lista kafli do odświeżenia pusta.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b881-s25`, potem odbiór Win64 według `artifacts/codex-b881-s25/WYNIKI.md`.
+
+## codex-b884-s25 · nagłówek śladu wycieraczek
+
+- Krok 1. Sprawdzono instrukcje, ADR 0355, HANDOVER, raport rundy 238 i historię audytu. B-884 pozostaje otwarte: `DictReader` nadpisuje wartość powtórzonej kolumny. Zlokalizowano ślad .NET i archiwum DrivingLab High.
+- Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` z argumentami sondy porównawczej oraz zestawu audio.
