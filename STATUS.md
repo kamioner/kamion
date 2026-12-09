@@ -5802,3 +5802,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły i ADR 0060/0080. Zindeksowano dostępne raporty i odszukano kontrole pokrewne. Do sondy wybrano powielenie kamery wewnątrz jednej pogody i integralność PNG przy odbiorze N-2.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r226-s25/proba.py artifacts/codex-backlog-r226-s25/dowody/proby` po zapisaniu reproduktora.
+
+- Krok 2. Sonda wykonała 12 wywołań CLI. Odtworzono fałszywy sukces wewnątrz jednej pogody i przy sześciu uszkodzonych PNG N-2. Obejrzano obie plansze High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-backlog-r226-s25/dowody/pytest-gis.log,artifacts/codex-backlog-r226-s25/dowody/pytest-celowane.log -Tail 6` i domknięcie WYNIKI.md.
