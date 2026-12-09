@@ -1,6 +1,7 @@
-"""Check opacity before Pillow converts native PNG samples to RGB."""
+"""Inspect native PNG samples for opacity and RGB identity."""
 
 import warnings
+from hashlib import sha256
 
 import numpy as np
 
@@ -27,6 +28,22 @@ def is_16bit_png(stream):
     header = stream.read(25)
     stream.seek(position)
     return header[:8] == b"\x89PNG\r\n\x1a\n" and header[24:25] == b"\x10"
+
+
+def native_rgb_signature(frame, path, native_16bit):
+    if not native_16bit:
+        return frame.size, 8, sha256(frame.tobytes()).digest()
+
+    # Pillow drops the low bytes of RGB16 during decode. Keep them for identity only.
+    import rasterio
+    from rasterio.errors import NotGeoreferencedWarning
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", NotGeoreferencedWarning)
+        with rasterio.open(path, driver="PNG") as png:
+            bands = (1, 1, 1) if png.count < 3 else (1, 2, 3)
+            rgb = png.read(bands)
+    return frame.size, 16, sha256(rgb.tobytes()).digest()
 
 
 def _has_transparent_pixels_16bit(path, color_key):
