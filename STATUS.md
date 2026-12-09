@@ -6005,3 +6005,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Próba na kopiach rundy 172: plany 0/4/4 → 0/4/2. Po wykonaniu pozostały 3/3 podlinkowane dowody ze zgodnym SHA-256 i 2/2 odczyty WAV. Obejrzano planszę pomiarów i archiwalne kadry High clear oraz overcast.
 - Następny krok: skopiować raport i dowody do centralnych artefaktów poleceniem `Copy-Item -LiteralPath $pliki -Destination $cel` i porównać SHA-256.
+
+- Krok 7. Opublikowano WYNIKI.md, skrypt próby i dowody. Zweryfikowano 10/10 SHA-256 kopii i 10/10 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b877-s25`, potem próba odbiorowa według WYNIKI.md.
