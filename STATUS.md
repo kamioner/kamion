@@ -5925,3 +5925,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md, reproduktor i dowody. Porównano SHA-256 86 artefaktów, sprawdzono 13 odnośników i `git diff --check`. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b869-s25` i odbiór High clear oraz overcast na istniejącym imporcie według `artifacts/codex-b869-s25/WYNIKI.md`.
+
+## codex-backlog-r233-s25
+
+- Krok 1. Przeczytano reguły projektu, HANDOVER i raport rundy 232. Zakres audytu obejmuje samodzielne narzędzia odbioru offline na bazie `675b65de3`.
+- Następny krok: `rg -n 'ASTC_|metricsSeconds|metricsWarmup' scripts/gate3_evidence.py scripts/d3d-summary.py scripts/d3d-ab.ps1 scripts/pc-metrics-run.ps1`.
