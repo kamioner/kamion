@@ -5786,3 +5786,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda High clear/overcast wykonała 86 prób. W 24 mieszanych próbach po poprawce powstał tylko poprawny JPEG z kontrolnym SHA-256, a w 24 próbach z istniejącym plikiem zachowano jego SHA-256. Obejrzano obie plansze. Raport i dowody skopiowano do centralnych artefaktów, zgodność 246 SHA-256.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b853-s25`, następnie kontrola WorldC High clear i overcast według `artifacts/codex-b853-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-backlog-r225-s25 · rozpoznanie
+
+- Krok 1. Baza `69a2b16f4`. Przeczytano zasady, standard grafiki oraz raport rundy 224. Zakres obejmuje propozycje B-857+ z odtwarzalnymi dowodami offline.
+- Następny krok: `git ls-files scripts/*.py tools/refs/*.py tools/pcperf/*.py` i deduplikacja kandydatów w BACKLOG, HANDOVER i raportach.
