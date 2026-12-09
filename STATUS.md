@@ -5593,3 +5593,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Obejrzano PNG przed/po i archiwalne High clear/overcast. Poprawne raporty są identyczne bajtowo. WYNIKI.md i dowody przekazano w centralnym katalogu `artifacts/codex-b829-s25/`. Unity, player i kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b829-s25`, potem uruchomić `proba.ps1 -RunDir <zapis Win64 High/60 z #12> -OutDir artifacts/b829-odbior-12` według WYNIKI.md.
+
+## codex-backlog-r214-s25
+
+- Krok 1. Sprawdzono czystą gałąź, CLAUDE.md, AGENT-RULES, anti-slop, raport rundy 213 i ADR 0266 wskazany w raporcie.
+- Następny krok. `rg --files tools/refs tools/licenses tools/telemetry tools/audio tools/perf tests/scripts` i sprawdzenie kontraktów offline.
