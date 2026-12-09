@@ -6106,3 +6106,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 242, HANDOVER, raport B-554 i historia kodu potwierdzają otwarte B-890. Cztery nowe przypadki nie przechodzą na bazie, 16 kontroli przechodzi.
 - Następny krok po wdrożeniu walidacji eksportu to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`.
+
+- Krok 2. Dekoder tworzy słownik osobno dla każdego obiektu i odrzuca zduplikowany odkodowany klucz. Błąd wykorzystuje istniejącą ścieżkę `audit_input=FAIL / invalid`.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`, następnie budżety GIS, audio i perf.
