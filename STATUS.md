@@ -5636,3 +5636,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. `tools/perf`: 288 zaliczonych (24,06 s), kod 0. Testy uruchomiono z katalogu narzędzia.
 - Następny krok. Sprawdzić `Get-Content -Tail 10 artifacts/codex-b835-s25/dowody/pytest-audio.log`, uzupełnić WYNIKI.md i skopiować artefakty do katalogu centralnego.
+
+- Krok 9. Audio przez skrypt rundy 16: 654 zaliczone (163,56 s), jedno ostrzeżenie Welch przy krótkiej próbce. Raport i dowody skopiowano do centralnych artefaktów `codex-b835-s25` i porównano SHA-256. Odbiór offline zaliczony, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b835-s25`, potem uruchomić `proba.py` według WYNIKI.md i porównać GUGiK w „Informacje” z `THIRD_PARTY_NOTICES.txt` w paczce Win64.
