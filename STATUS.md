@@ -5621,3 +5621,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy: cztery bramki budżetowe GIS 77/77, katalog i starty 261/261, start PC i A/B Direct3D 334/334. Obejrzano trzy PNG porównawcze i archiwalną parę High po sprawdzeniu skrótów źródeł.
 - Następny krok. Sprawdzić raport `Get-Content artifacts/codex-backlog-r215-s25/WYNIKI.md` i porównać skróty kopii centralnej przez `Get-FileHash`.
+
+- Krok 4. WYNIKI.md z B-836–B-838, TOP-20 i proponowanym odbiorem skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 wszystkich plików kopii (88) i odsyłacze. Unity, import i kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. Otworzyć raport przez `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r215-s25/WYNIKI.md` i zlecić trzy pozycje według tabeli.
