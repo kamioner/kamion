@@ -6104,3 +6104,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. CLI po zmianie daje 2/no_measurement w 6/6 wadliwych prób, bez tracebacku. Raporty kontroli, `signal_mast` i całej biblioteki mają identyczne SHA-256 przed i po. Obejrzano obie plansze. Audyt i cztery budżety GIS 277 zaliczonych.
 - Następny krok `Get-Content artifacts/codex-b889-s25/dowody/pytest-audio.log,artifacts/codex-b889-s25/dowody/pytest-perf.log -Tail 10` po zakończeniu bieżących testów, następnie publikacja raportu.
+
+- Krok 5. Audio 722 zaliczone, jedno istniejące ostrzeżenie Welch. Perf 288 zaliczonych. Opublikowano WYNIKI.md i dowody, potwierdzono 78/78 SHA-256 kopii oraz 14/14 lokalnych odnośników. Unity, importy i generatory świata 0, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12 `git merge --no-ff codex-b889-s25`, potem audyt biblioteki #12 i odbiór High/Low według `artifacts/codex-b889-s25/WYNIKI.md`.
