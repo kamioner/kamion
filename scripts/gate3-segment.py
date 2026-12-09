@@ -126,8 +126,18 @@ def main() -> int:
         d = at(s + 2) - at(s - 2)
         return d / max(np.linalg.norm(d), 1e-9)
 
+    # Height.z anchors the 1 m raster at the northwest sample.
+    west, north = bbox[0], bbox[3]
+    east, south = west + HEIGHTMAP_SIDE - 1, north - (HEIGHTMAP_SIDE - 1)
+
     def ground(en):
-        return H.z(en[0] + ox, en[1] + oy)
+        x, y = en[0] + ox, en[1] + oy
+        if not (west <= x <= east and south <= y <= north):
+            ap.error(
+                f"{hm_path}: sample (E={x}, N={y}) outside R16 grid bounds in EPSG:2180 "
+                f"(E=[{west}, {east}], N=[{south}, {north}])"
+            )
+        return H.z(x, y)
 
     node_s = {n: project_s(nodes[n]["x"], nodes[n]["y"]) for n in route["graph_nodes"]}
     ring_fit = {}

@@ -5652,3 +5652,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Baseline pytest: 12 prób z punktem poza siatką wróciło z kodem 0; pozostałe 17 testów, w tym 4 krawędzie i 4 narożniki, zaliczone.
 - Następny krok. Dodać kontrolę w `ground` i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py`.
+
+- Krok 3. Eksporter sprawdza każdą próbkę wysokości na domkniętej siatce odmierzanej od północno-zachodniej próbki. 106/106 testów, w tym cztery zestawy budżetowe, zaliczone. Kontrakt `Height` bez zmian.
+- Następny krok. Porównać eksporty poleceniem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b839-s25/proba.py` i uruchomić testy audytu mapy.
