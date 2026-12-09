@@ -5547,3 +5547,26 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Perf: 288 zaliczonych (20,88 s). Raport, pomiar z playera #10, logi testów i obejrzane PNG przekazano w `artifacts/codex-b825-s25/`. Odbiór #12 pozostaje po publikacji, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b825-s25`, potem przejazd C → Knyszyn na High i polecenie odbioru z `artifacts/codex-b825-s25/WYNIKI.md`.
+
+## codex-b827-s25 · B-827
+
+- Krok 1. Przeczytano zasady, ADR 0291, HANDOVER i raport rundy 211. Kod sprawdza p99 i liczność okna, ale nie porównuje statystyk. Obie sprzeczne próby z archiwum odtworzyły komplet i kod 0.
+- Następny krok. Wdrożyć walidację dostępnych statystyk w trybie planu, potem `git diff -- scripts/d3d-summary.py`.
+
+- Krok 2. Tryb planu sprawdza typ, skończoność, powielenie i kolejność statystyk czasu klatki przed zaliczeniem próby. Kontrakt zapisano w ADR 0291.
+- Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+- Krok 3. Regresje sprawdzają oba przypadki z rundy 211, pola opcjonalne, równość, błędne wartości i klucze, zapasową próbę oraz tryb archiwalny. Testy D3D: 292 zaliczone (9,60 s).
+- Następny krok. Uruchomić bramki GIS: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Archiwalne próby High/60: obie sprzeczności dają 1/1 + 0/1 i kod 2. Kontrola, obie równości, zapasowa próba i odczyt bez planu dają kod 0. GIS: 77 zaliczonych (58,45 s).
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
+
+- Krok 5. Skrypt testowy audio: 644 zaliczone (156,35 s), ostrzeżenie Welch przy krótkim sygnale.
+- Następny krok. `Push-Location tools/perf`, `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`, `Pop-Location`.
+
+- Krok 6. Testy z katalogu `tools/perf`: 288 zaliczonych (21,45 s).
+- Następny krok. Sporządzić i obejrzeć plansze z logów, zapisać `artifacts/codex-b827-s25/WYNIKI.md`, potem `git diff --check`.
+
+- Krok 7. Obejrzano PNG przed/po i skopiowano raport z dowodami do centralnego katalogu `artifacts/codex-b827-s25/`. Unity i przebudowy kafli: 0. W raporcie są proponowane wpisy backlogu i odbioru #12.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b827-s25`, potem `pwsh scripts/d3d-ab.ps1 -Exe <player-12> -Repo <checkout-integracyjny> -Out <nowy-katalog> -Reps 1 -QuitCycles 0`.

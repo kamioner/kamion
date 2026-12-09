@@ -406,6 +406,9 @@ def test_plan_excludes_invalid_window_but_keeps_report_visible(
 
 
 @pytest.mark.parametrize(("frame_metrics", "field"), [
+    (r'"metrics":{"frame_ms":{"p50":16,"p\u00350":16,"p99":26.08}}', "metrics.frame_ms.p50"),
+    ('"metrics":{"frame_ms":{"p95":16,"p95":16,"p99":26.08}}', "metrics.frame_ms.p95"),
+    ('"metrics":{"frame_ms":{"p99":26.08,"max":30,"max":30}}', "metrics.frame_ms.max"),
     ('"metrics":{"frame_ms":{"p99":-1,"p99":26.08}}', "metrics.frame_ms.p99"),
     ('"metrics":{"frame_ms":{"p99":26.08,"p99":-1}}', "metrics.frame_ms.p99"),
     (r'"metrics":{"frame_ms":{"p99":26.08,"p\u00399":26.08}}', "metrics.frame_ms.p99"),
@@ -413,7 +416,7 @@ def test_plan_excludes_invalid_window_but_keeps_report_visible(
     ('"metrics":{},"metrics":{"frame_ms":{"p99":26.08}}', "metrics"),
 ])
 @pytest.mark.parametrize("has_other_d3d12", [False, True])
-def test_plan_excludes_ambiguous_p99_with_a_report_error(
+def test_plan_excludes_ambiguous_frame_statistics_with_a_report_error(
     tmp_path, monkeypatch, capsys, frame_metrics, field, has_other_d3d12,
 ):
     write_pair(tmp_path)
@@ -443,6 +446,50 @@ def test_plan_excludes_ambiguous_p99_with_a_report_error(
     assert code == 0
     assert "| d3d12 | Direct3D12 | PASS |" in output
     assert "powielone pole" not in output
+
+
+@pytest.mark.parametrize(("frame", "diagnostic"), [
+    ({"p50": 16.66, "p95": 16.669, "p99": 26.080, "max": 155.971}, None),
+    ({"p50": 16.669, "p95": 16.669, "p99": 16.669, "max": 16.669}, None),
+    ({"p99": 26.08}, None),
+    ({"p95": 16.669, "p99": 10, "max": 155.971}, "p95 = 16.669 > metrics.frame_ms.p99 = 10"),
+    ({"p95": 16.669, "p99": 200, "max": 155.971}, "p99 = 200 > metrics.frame_ms.max = 155.971"),
+    ({"p50": 30, "p99": 26.08}, "p50 = 30 > metrics.frame_ms.p99 = 26.08"),
+    ({"p50": 17, "p95": 16, "p99": 26.08}, "p50 = 17 > metrics.frame_ms.p95 = 16"),
+    ({"p50": True, "p99": 26.08}, "p50 = true."),
+    ({"p95": "16.669", "p99": 26.08}, 'p95 = "16.669".'),
+    ({"p95": float("nan"), "p99": 26.08}, "p95 = NaN."),
+    ({"p99": 26.08, "max": float("inf")}, "max = Infinity."),
+    ({"p99": 26.08, "max": None}, "max = null."),
+])
+def test_plan_checks_available_frame_statistics(tmp_path, monkeypatch, capsys, frame, diagnostic):
+    write_pair(tmp_path)
+    for run in ("d3d11", "d3d12"):
+        write_meta(tmp_path, run, SCENE)
+    path = tmp_path / "d3d12" / "pc-report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    report["verdict"] = "FAIL"
+    report["metrics"] = {"frames_window": 4983, "frame_ms": frame}
+    path.write_text(json.dumps(report), encoding="utf-8")
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert "| d3d12 | Direct3D12 | FAIL | 4983 |" in output
+    if diagnostic is None:
+        assert code == 0
+        assert "Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+        return
+    assert code == 2
+    assert "Direct3D11=1/1, Direct3D12=0/1." in output
+    assert f"{path} pominięto w pokryciu A/B. metrics.frame_ms.{diagnostic}" in output
+    assert run_summary(tmp_path, monkeypatch, capsys)[0] == 0
+
+    write_report(tmp_path, "d3d12-valid", "Direct3D12", 26.08, build_label="abc")
+    write_meta(tmp_path, "d3d12-valid", SCENE)
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+    assert code == 0
+    assert "Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    assert f"{path} pominięto w pokryciu A/B" in output
 
 
 @pytest.mark.parametrize(("field", "conflict"), [
