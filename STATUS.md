@@ -5884,3 +5884,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Tryb ścisły porównuje natywne próbki, ze wspólnym odciskiem dla RGB8 i jego dokładnego rozwinięcia. Dodano regresje RGB16 i JPEG oraz zapis kontraktu w ADR 0080.
 - Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Zaliczone 273 testy GIS i CLI, w tym wszystkie cztery bramki budżetowe, oraz 288 testów perf. Sonda na archiwalnych PNG High clear i overcast dała dla różnych dolnych bitów kod 2 → 0 i 0/2 → 2/2 próbek. Kontrole RGB16 zachowały mediany 122/120/114 i 81/80/77. Obejrzano PNG przed/po.
+- Następny krok — po zakończeniu audio odczytać wynik przez `Get-Content artifacts/codex-b868-s25/dowody/audio.log -Tail 10` i zweryfikować kopię centralną poleceniem `Get-FileHash`.
