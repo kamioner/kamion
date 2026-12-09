@@ -5507,3 +5507,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 210, krok 1. Przeczytano reguły projektu, HANDOVER i wzorzec rundy 209. Zakres to propozycje offline na odrębnych plikach, z wyłączeniem ścieżki budowy #12.
 - Następny krok. `git ls-files scripts tools tests` i porównanie kandydatów z WYNIKI.md, BACKLOG-S21 i historią Git.
+
+- Runda 210, krok 2. Wybrano do odtworzenia dwie luki. Plansze audytu mapy publikują dowolny niepusty podzbiór, a pełna bramka streamingu sprawdza monotoniczność zegara bez zestawienia długich przerw z czasem klatki.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r210-s25/proba.py`.
