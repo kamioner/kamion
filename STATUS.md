@@ -5527,3 +5527,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Testy z katalogu `tools/perf`: 288 zaliczonych, 19,64 s. Zapisano WYNIKI.md, logi i PNG dla lidera. Kafle do odświeżenia · 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b824-s25`, potem odbiór High clear i overcast według `artifacts/codex-b824-s25/WYNIKI.md`.
+
+## codex-backlog-r211-s25
+
+- Krok 1. Przeczytano reguły, anti-slop, raport rundy 210 oraz ADR 0074 i 0273. Baza audytu `844a6c74e`.
+- Następny krok. `rg -n "native_rgb_signature|cpu_other_pct|max_gap_s" scripts tools/pcperf`, potem porównanie kandydatów z raportami i BACKLOG.
