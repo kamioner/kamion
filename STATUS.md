@@ -5833,3 +5833,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano archiwum, BACKLOG-S21, GPT-BACKLOG, ODBIOR-12, HANDOVER i historię kodu. Do reprodukcji wybrano kopię kadru pod drugim ID audytu i kwalifikację SBS bez tekstowej notatki. Kontekst opisują ADR 0074 i 0111.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r228-s25/proba.py artifacts/codex-backlog-r228-s25/dowody/proby 'C:/Users/matma/Documents/Claude/kamion/artifacts'`.
+
+- Krok 3. Sonda potwierdziła B-863 i B-864 w High clear oraz overcast w 20 wywołaniach CLI. Obejrzano dwie plansze, zapisano propozycje, kryteria odbioru i listę kafli (0).
+- Następny krok: `Get-Content artifacts/codex-backlog-r228-s25/dowody/pytest.log -Tail 10`, następnie uzupełnienie wyniku i weryfikacja kopii raportu.
