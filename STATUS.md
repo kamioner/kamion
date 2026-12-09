@@ -5655,3 +5655,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano sprawdzenie niemalejącego czasu playera po przeliczeniu zegara, przed wyborem okna. Sonda CLI odrzuciła wszystkie 5 kopii z cofnięciem. Archiwalny ślad zachował 5397 klatek i wynik D69.
 - Następny krok. Sprawdzić logi `Get-Content artifacts/codex-b840-s25/dowody/pytest-*.txt -Tail 6`, przygotować PNG i raport.
+
+- Krok 4. PCPerf: 761 zaliczonych, GIS: 77, tools/perf: 288. Obejrzano PNG przed i po. Pięć ważnych raportów ma zgodne SHA-256, pięć błędnych zawiera samą diagnozę.
+- Następny krok. Sprawdzić wynik audio przez `Get-Content artifacts/codex-b840-s25/dowody/pytest-audio.txt -Tail 8` i skopiować raport z dowodami do centralnych artefaktów.
