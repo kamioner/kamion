@@ -19,8 +19,8 @@ Game frames must be fully opaque. A frame with transparency aborts sheets withou
 publishing a new run, or is skipped in montage while the other cameras are processed.
 Montage writes JPEGs directly to the output dir (default: artifacts/map-audit-r9/montage)
 and returns 1 if a target already exists, preserving the existing file.
-If a game frame is unavailable, its montage is skipped, the other cameras are
-processed and montage returns 1.
+Montage and ortho report unknown camera IDs with the index path, process the
+remaining cameras and return 1. Montage also skips unavailable game frames.
 If a selected Mapillary photo is unavailable, the montage includes the game and ortho
 panels with a note, continues with the remaining cameras and returns 1.
 Ortho panels with partial coverage show a hatched NoData area and its coverage.
@@ -51,6 +51,7 @@ REPO = Path(__file__).resolve().parents[1]
 MAIN = Path(r"C:\Users\matma\Documents\Claude\kamion")
 REGION = "bialystok-industrial-c"
 AUD = REPO / "artifacts/map-audit-r9"
+INDEX_FILE = "cameras/audit_cameras.index.csv"
 OX, OY = 777995.0, 596223.0
 
 
@@ -63,8 +64,15 @@ def raw(rel):
 
 
 def index():
-    with open(AUD / "cameras/audit_cameras.index.csv", encoding="utf-8") as f:
+    with open(AUD / INDEX_FILE, encoding="utf-8") as f:
         return {r["id"]: r for r in csv.DictReader(f)}
+
+
+def _camera_row(command, idx, cid):
+    row = idx.get(cid)
+    if row is None:
+        print(f'{command}: unknown camera "{cid}" in index "{AUD / INDEX_FILE}"; camera skipped', file=sys.stderr)
+    return row
 
 
 def font(sz):
@@ -343,7 +351,10 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
     rd = render_dir or (AUD / "renders/High-overcast")
     status = 0
     for cid in ids:
-        r = idx[cid]
+        r = _camera_row("montage", idx, cid)
+        if r is None:
+            status = 1
+            continue
         frame = rd / f"{cid}.png"
         try:
             game = _load_game_frame(frame)
@@ -445,7 +456,10 @@ def main():
         idx = index()
         status = 0
         for cid in a.ids:
-            r = idx[cid]
+            r = _camera_row("ortho", idx, cid)
+            if r is None:
+                status = 1
+                continue
             try:
                 im, coverage = ortho_crop(float(r["E"]), float(r["N"]), float(r["heading_deg"]))
             except OrthoCRSError as error:

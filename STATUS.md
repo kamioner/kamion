@@ -5739,3 +5739,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Baza odtwarza `KeyError` w 6/6 regresjach `montage` i `ortho`; komplet dwóch poprawnych ID przechodzi przed każdą próbą. Log w `artifacts/codex-b849-s25/dowody/pytest-przed.log`.
 - Następny krok po wdrożeniu diagnostyki: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 3. Wspólny odczyt wpisu kamery podaje polecenie, nieznane ID i ścieżkę indeksu, po czym partia idzie dalej z kodem końcowym 1. Testy mapy: 65 zaliczonych, w tym wadliwe PNG i ochrona istniejących montaży.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio, perf oraz porównanie archiwum High.
