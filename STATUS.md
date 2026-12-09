@@ -6087,3 +6087,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Kandydat z dwiema paletami daje 2 / incomplete / 2→1 w 6/6 prób i ich ponowieniach. Cztery poprawne kontrole dają 0. Obejrzano dwie plansze z klatkami High clear i overcast. Testy PNG, N-2 i N-4 zaliczyły 136 przypadków, a budżety GIS 77.
 - Następny krok to `Get-Content artifacts/codex-b886-s25/dowody/kody.txt` po zakończeniu bieżących testów audio i perf, a potem publikacja raportu i weryfikacja dowodów.
+
+- Krok 5. Audio 722 zaliczone, jedno istniejące ostrzeżenie Welch. Perf 288 zaliczone. Ponowiono sondę z jawnym katalogiem wyników. Opublikowano WYNIKI.md i dowody, potwierdzono 177/177 SHA-256 oraz 15/15 odnośników do plików. Unity, importy i generatory świata 0, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b886-s25`, a potem odbiór High clear i overcast na istniejącym imporcie według `artifacts/codex-b886-s25/WYNIKI.md`.
