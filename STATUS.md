@@ -6098,3 +6098,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI przed poprawką odtworzył `FLOAT normalized:true` 1/traceback i stary raport przy ponowieniu. `UNSIGNED_BYTE` dał 0/measured w obu próbach. `signal_mast` 0, pełna biblioteka 1/173 zmierzone.
 - Następny krok `git diff -- tools/rendering/thin_shadow_audit.py tests/rendering/test_thin_shadow_audit.py docs/adr/0240-cienie-cienkich-obiektow-low.md` po dodaniu walidacji i regresji.
+
+- Krok 3. Dodano sprawdzenie FLOAT/VEC3 i `normalized` przed odczytem współrzędnych. Regresje sprawdzają kontekst, brak rasteryzacji, zapis od zera i zastąpienie pomiaru. Kontrakt zapisano w ADR 0240.
+- Następny krok `pwsh -NoProfile -File artifacts/codex-b889-s25/proba.ps1 po`, następnie testy audytu, budżetów, audio i perf.

@@ -92,3 +92,11 @@ wygląda jak ubytki asfaltu. Low: 1 kaskada 1024 px na 35 m, twarde cienie, bias
 2. Medium: A/B `rq_thinshadow=0` na A16 Medium, gdy będzie zrzut referencyjny.
 3. Schodkowy cień bariery na `g3a_eye_s0412` — słupki `barrier_post` znikną z shadow passu po reimporcie; krawędź
    cienia przyczółka zostaje schodkowa (twarde cienie 7,8 cm/texel) — poza zakresem.
+
+## Walidacja POSITION w audycie offline (B-889)
+
+Audyt akceptuje pozycje `FLOAT/VEC3` z pominiętym `normalized` albo wartością `false`, również z akcesorami
+sparse. Rozszerzenie `KHR_mesh_quantization` wymaga dekwantyzacji pozycji, której audyt nie wykonuje.
+Nieobsługiwany format pozycji kończy przebieg kodem 2 i zapisuje `no_measurement` z kontekstem GLB, prototypu,
+prymitywu i akcesora. [Specyfikacja glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#meshes-primitives-attributes)
+· [KHR_mesh_quantization](https://raw.githubusercontent.com/KhronosGroup/glTF/main/extensions/2.0/Khronos/KHR_mesh_quantization/README.md)

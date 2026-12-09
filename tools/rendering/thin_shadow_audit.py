@@ -213,11 +213,24 @@ def triangle_indices(js, bin0, idx, position_count):
     return indices
 
 
+def vertex_positions(js, bin0, idx):
+    a = js["accessors"][idx]
+    component_type = a.get("componentType")
+    if a.get("type") != "VEC3" or type(component_type) is not int or component_type != 5126:
+        raise ValueError(f"POSITION accessor {idx}: expected FLOAT/VEC3; got type={a.get('type')!r}, "
+                         f"componentType={component_type!r} (KHR_mesh_quantization is unsupported)")
+    normalized = a.get("normalized", False)
+    if normalized is not False:
+        raise ValueError(f"POSITION accessor {idx}: FLOAT requires normalized to be absent or false; "
+                         f"got normalized={normalized!r}")
+    return accessor(js, bin0, idx)
+
+
 def triangle_positions(js, bin0, primitives):
     tris = []
     for index, prim in enumerate(primitives):
         try:
-            pos = accessor(js, bin0, prim["attributes"]["POSITION"])
+            pos = vertex_positions(js, bin0, prim["attributes"]["POSITION"])
             indices = triangle_indices(js, bin0, prim["indices"], len(pos)) if "indices" in prim else np.arange(len(pos))
             if not len(indices) or len(indices) % 3:
                 raise ValueError(f"TRIANGLES requires a nonzero multiple of 3 vertex indices; got {len(indices)}")
