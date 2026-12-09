@@ -5933,3 +5933,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Walidator obu grup raportuje surowe liczniki i nie wylicza trafień z wadliwej pary. Zestaw pokrycia Gate 3 zaliczony, 45 testów, w tym 20 nowych prób CLI.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3` oraz uruchomić oddzielnie cztery testy budżetowe GIS.
+
+- Krok 3. Sonda przed/po wykonała 14 wywołań CLI na identycznych archiwalnych kadrach High clear i overcast. Trzy wadliwe przypadki zmieniły kod 0 na 1. Cztery kontrole zachowały wyniki. Obejrzano planszę PNG.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`.
