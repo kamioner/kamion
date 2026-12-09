@@ -5613,3 +5613,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. GIS — kod 0, 77 passed in 72.69s (0:01:12).
 - Następny krok. Uruchomić pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1.
+
+- Krok 7. audio — kod 0, 654 passed, 1 warning in 175.86s (0:02:55).
+- Następny krok. W tools/perf uruchomić wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests.
