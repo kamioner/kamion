@@ -20,7 +20,7 @@ With --require-same-cameras, every directory must have the same qualifying camer
 Frames reports sky coverage as the count of cameras with all sky metrics finite over all qualifying cameras.
 With --require-sky, incomplete coverage in any directory exits with code 1 before writing the JSON.
 With --require-opaque, any transparent or translucent pixel in a frame exits with code 1
-before reporting or writing the JSON. Opacity is checked before resampling.
+before reporting or writing the JSON. Opacity is checked at the native sample depth.
 With --require-distinct-frames, each camera's frames across directories must have matching
 native dimensions, be opaque, and differ in decoded RGB pixels. A mismatch or duplicate
 exits with code 1 before reporting or writing the JSON.
@@ -34,23 +34,21 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+try:
+    from png_opacity import has_transparent_pixels
+except ModuleNotFoundError:
+    from scripts.png_opacity import has_transparent_pixels
+
 SKIP = ("cab-", "truck-", "trailer-", "hedge_")
 EXT = (".png", ".jpg", ".jpeg")
 SKY_METRICS = ("sky_top", "sky_hor", "sky_sigma", "sky_band_sigma", "sky_sat")
 
 
 def load_rgb(p: Path, *, require_opaque=False):
-    with Image.open(p) as source:
-        if require_opaque and ("A" in source.getbands() or "transparency" in source.info):
-            if source.mode == "I;16":
-                # Compare the PNG transparency key before Pillow reduces grayscale to 8 bits.
-                transparent = np.any(np.asarray(source) == source.info["transparency"])
-            else:
-                alpha = source.convert("RGBA").getchannel("A")
-                transparent = alpha.getextrema()[0] < 255
-            if transparent:
-                raise SystemExit(f"{p.parent}: camera {p.stem!r}: "
-                                 f"frame contains transparent or translucent pixels ({p.name})")
+    with p.open("rb") as stream, Image.open(stream) as source:
+        if require_opaque and has_transparent_pixels(source, stream, p):
+            raise SystemExit(f"{p.parent}: camera {p.stem!r}: "
+                             f"frame contains transparent or translucent pixels ({p.name})")
         return source.convert("RGB")
 
 

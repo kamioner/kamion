@@ -5458,3 +5458,26 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Na archiwalnych PNG High clear i overcast kontrola zachowała pełne metryki. Obie kopie na każdą pogodę zmieniły kod 0 na 2 i dwa pomiary na dwa statusy duplicate_frame. Obejrzano obie plansze przed/po. Unity, import i przebudowy kafli pominięto zgodnie ze zleceniem.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b819-s25`, potem odbiór High clear i overcast według `artifacts/codex-b819-s25/WYNIKI.md`. Kafle do odświeżenia · 0.
+
+## codex-b821-s25 · natywna alfa bramek światła i asfaltu
+
+- Krok 1. Przeczytano zasady, raport rundy 207 i ADR 0080. Raporty, HANDOVER i historia potwierdzają otwarte B-821. `load_rgb()` nadal sprawdza alfę po konwersji Pillow, mimo że `png_opacity.py` obsługuje natywne próbki.
+- Następny krok po dodaniu regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b658.py`
+
+- Krok 2. Próba bazowa: 15 testów zaliczonych, 3 oczekiwane porażki. Alfa 65534 przechodzi obie bramki, a trafiony klucz RGB16 `tRNS` przechodzi kontrolę krycia.
+- Następny krok po podłączeniu wspólnego dekodera. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b658.py tests/gis/test_static_audit_cli.py`
+
+- Krok 3. Podłączono `png_opacity.py` przed konwersją w `load_rgb()` i uzupełniono ADR 0080. Sześć zestawów testów światła i asfaltu zaliczyło 127 przypadków.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 4. Cztery bramki budżetowe GIS zaliczyły 77 przypadków w 67,73 s. Przygotowano sondę do odtworzenia macierzy odbioru z archiwalnych kadrów.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b821-s25/proba.py`
+
+- Krok 5. Na dwóch archiwalnych zestawach High alfa 65534 daje teraz kody 1 i 2, zachowuje JSON światła i jedną poprawną próbkę asfaltu. Pozostałe poziomy przeszły zgodnie z kryterium. Obejrzano PNG obu pogód i sprawdzono identyczność RGB piksel po pikselu.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
+
+- Krok 6. `test-audio.ps1` zaliczył 644 testy w 165,55 s. Zgłoszono istniejące ostrzeżenie Welch w `test_voice_qa.py`.
+- Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
+
+- Krok 7. `tools/perf` zaliczył 288 testów w 22,17 s. WYNIKI.md zawiera macierz przed/po, dowody, propozycje wpisów i procedurę kontroli świeżych kadrów. Kafle do odświeżenia · 0.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b821-s25`, potem odbiór High clear i overcast na istniejącym imporcie według `artifacts/codex-b821-s25/WYNIKI.md`.

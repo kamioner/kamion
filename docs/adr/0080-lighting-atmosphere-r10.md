@@ -42,6 +42,11 @@ zapisaną w palecie. Wykrycie przezroczystego lub półprzezroczystego piksela d
 kamery oraz zachowuje poprzedni JSON. RGB i całkowicie nieprzezroczyste RGBA zachowują dotychczasowe metryki.
 Kontrola wymaga jawnego włączenia w `frames`. Skanowanie zdjęć przez `scan` działa jak dotychczas.
 
+**B-821.** Wspólny odczyt dla światła i asfaltu sprawdza natywne próbki PNG przez `scripts/png_opacity.py`.
+W RGBA 16-bit pełne krycie oznacza alfę 65535 w każdym pikselu. Klucz `tRNS` jest porównywany
+z próbkami przed konwersją do 8-bit RGB. `frames --require-road` pomija wadliwą kamerę,
+zwraca kod 2 i raportuje próbki z pozostałych poprawnych kamer.
+
 **B-698.** W odbiorze pogód stosuj `frames --require-same-cameras --require-sky --require-opaque
 --require-distinct-frames <clear> <overcast>`. Ostatnia opcja także wymaga nieprzezroczystości i porównuje
 SHA-256 zdekodowanych pikseli RGB dla każdego ID kamery między katalogami.

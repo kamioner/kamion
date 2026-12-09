@@ -1,9 +1,12 @@
 """Regression tests for the opaque-frame lighting gate."""
 
 import runpy
+import struct
 import sys
+import zlib
 from pathlib import Path
 
+import numpy as np
 import pytest
 from PIL import Image, ImageDraw
 
@@ -91,3 +94,78 @@ def test_scan_still_measures_transparent_photos(monkeypatch, frame, capsys):
     image.save(path)
     run_cli(monkeypatch, "scan", path.parent)
     assert capsys.readouterr().out == expected
+
+
+def save_png16(path, samples, *, color_key=None):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    height, width, channels = samples.shape
+    header = struct.pack(">IIBBBBB", width, height, 16, 6 if channels == 4 else 2, 0, 0, 0)
+    transparency = chunk(b"tRNS", struct.pack(">3H", *color_key)) if color_key else b""
+    data = zlib.compress(b"".join(b"\0" + row.tobytes() for row in samples))
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + transparency
+                     + chunk(b"IDAT", data) + chunk(b"IEND", b""))
+
+
+@pytest.mark.parametrize("alpha", [65535, 65534, 65279, 0])
+@pytest.mark.parametrize("gate", ["light", "road"])
+def test_native_rgba16_opacity(alpha, gate, monkeypatch, tmp_path, frame, capsys):
+    path, image = frame
+    other = image.copy()
+    other.paste((80, 80, 80), (0, 40, image.width, image.height))
+    other.save(path.with_name("route-s0470.png"))
+    samples = np.full((image.height, image.width, 4), 65535, dtype=">u2")
+    samples[..., :3] = np.asarray(image, dtype=np.uint16) * 257
+    samples[-1, -1, 3] = alpha
+    save_png16(path, samples)
+
+    if gate == "light":
+        report = tmp_path / "metrics.json"
+        args = ("frames", path.parent, "--require-sky", "--json", report)
+        run_cli(monkeypatch, *args)
+        expected = report.read_bytes()
+        capsys.readouterr()
+        if alpha == 65535:
+            run_cli(monkeypatch, *args, "--require-opaque")
+        else:
+            with pytest.raises(SystemExit, match="transparent or translucent pixels") as exc:
+                run_cli(monkeypatch, *args, "--require-opaque")
+            assert str(path.parent) in str(exc.value)
+            assert path.name in str(exc.value)
+            assert not capsys.readouterr().out
+        assert report.read_bytes() == expected
+    else:
+        script = SCRIPT.with_name("road-sky-metrics.py")
+        monkeypatch.setattr(sys, "argv", [str(script), "frames", str(path.parent),
+                                          "--only", "route-s0470,route-s0783", "--require-road"])
+        if alpha == 65535:
+            runpy.run_path(str(script), run_name="__main__")
+            result = capsys.readouterr()
+            assert "n=2)" in next(line for line in result.out.splitlines() if "median road RGB" in line)
+            assert not result.err
+        else:
+            with pytest.raises(SystemExit) as exc:
+                runpy.run_path(str(script), run_name="__main__")
+            assert exc.value.code == 2
+            result = capsys.readouterr()
+            assert str(path.parent) in result.err
+            assert path.name in result.err
+            assert "median road RGB 80/80/80 (mean 80, B-R +0, n=1)" in result.out
+
+
+@pytest.mark.parametrize("key_matches", [True, False])
+def test_native_rgb16_transparency_key(key_matches, frame):
+    path, image = frame
+    samples = np.asarray(image, dtype=">u2") * 257
+    samples = samples.astype(">u2")
+    samples[-1, -1] = (5120, 5121, 5122)
+    color_key = (5120, 5121, 5122 if key_matches else 5123)
+    save_png16(path, samples, color_key=color_key)
+
+    load_rgb = runpy.run_path(str(SCRIPT))["load_rgb"]
+    if key_matches:
+        with pytest.raises(SystemExit, match="transparent or translucent pixels"):
+            load_rgb(path, require_opaque=True)
+    else:
+        assert load_rgb(path, require_opaque=True).tobytes() == load_rgb(path).tobytes()
