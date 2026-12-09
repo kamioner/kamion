@@ -6008,3 +6008,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md, skrypt próby i dowody. Zweryfikowano 10/10 SHA-256 kopii i 10/10 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b877-s25`, potem próba odbiorowa według WYNIKI.md.
+
+## codex-b879-s25 · B-879
+
+- Krok 1. Sprawdzono instrukcje, ADR 0195, HANDOVER, raport rundy 236 i historię `plot.py`. Wykres fizyki nie sprawdza jeszcze kolejności `t`. Zlokalizowano pełne ślady 40 t z runnera .NET i Unity Win64.
+- Następny krok: `git diff -- tools/telemetry/plot.py tests/scripts/test_telemetry_plot.py docs/adr/0195-autopilot-prosta-0-80-0.md` po dodaniu walidacji i testu.
