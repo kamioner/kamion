@@ -5836,3 +5836,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda przed/po na archiwalnych kadrach Dojlid High clear i overcast potwierdziła 16 odrzuceń i dwie identyczne kontrole. Obejrzano planszę. Testy zacieków i cztery bramki GIS: 149 zaliczonych. Perf: 288 zaliczonych.
 - Następny krok po zakończeniu audio: `Get-Content artifacts/codex-b861-s25/dowody/pytest-audio.log -Tail 10`, następnie publikacja raportu i porównanie SHA-256 dowodów.
+
+- Krok 4. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki. WYNIKI.md i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 8 plików. Świeże rendery pozostają do odbioru przez lidera. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b861-s25`, potem kontrola Unity na istniejącym imporcie Dojlid według `artifacts/codex-b861-s25/WYNIKI.md`.
