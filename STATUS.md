@@ -5601,3 +5601,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Analizator oznacza powtórzone pola playera jako `UNVERIFIED` w CSV, zgłasza pole i ścieżkę, ustawia status serii `INVALID` i blokuje oba modele.
 - Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_sweep_analyze.py`.
+
+- Krok 3. Testy D83: 113 zaliczonych (24,44 s), w tym 26 regresji B-832. Macierz obejmuje 3 pola, 4 zapisy duplikatu, 2 rodzaje raportu, próbę z limitem FPS i wspólny przypadek B-785.
+- Następny krok. Uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
