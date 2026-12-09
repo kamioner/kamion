@@ -5607,3 +5607,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Gate 3: 277 zaliczonych, 6 pominiętych. Cztery bramki GIS: 77 zaliczonych. `tools/perf`: 288 zaliczonych. Obejrzano trzy PNG, w tym archiwalną parę pogód DrivingLab.
 - Następny krok. Sprawdzić `Get-Content -Tail 10 artifacts/codex-b831-s25/dowody/pytest-audio.log` po zakończeniu pytest i zapisać `WYNIKI.md`.
+
+- Krok 5. Audio: 654 zaliczone i jedno ostrzeżenie Welch. WYNIKI.md oraz dowody skopiowano do centralnych artefaktów `codex-b831-s25`. Odbiór offline zaliczony. Unity i kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b831-s25`, potem kontrola `& ./scripts/gate3-evidence.ps1 -Region bialystok-industrial-c -Tiers High -Lightings clear,overcast -SkipReport -OutDir artifacts/b831-odbior-12` według WYNIKI.md.
