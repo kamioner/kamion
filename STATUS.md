@@ -6036,3 +6036,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Gate 3 i cztery bramki budżetowe GIS: 192 zaliczone, 6 pominiętych prób POSIX. Wycieraczki: 66 zaliczonych. Obejrzano trzy plansze, w tym archiwum High w obu pogodach.
 - Następny krok: `Copy-Item -LiteralPath artifacts/codex-backlog-r238-s25/WYNIKI.md, artifacts/codex-backlog-r238-s25/proba.py, artifacts/codex-backlog-r238-s25/dowody -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r238-s25' -Recurse -Force` i weryfikacja kopii.
+
+- Krok 5. Zapisano WYNIKI.md z B-883 i B-884. Zweryfikowano 56 kopii SHA-256 i 20 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r238-s25/WYNIKI.md'` i zlecić oba zadania oddzielnie.
