@@ -5853,3 +5853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda High clear i overcast: 4 odrzucone podmiany i 4 puste cele, zachowane SHA-256 poprzednich publikacji. Obejrzano PNG przed/po. WYNIKI.md, sondę i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 7 plików.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b863-s25`, potem kontrola Unity High clear i overcast według `artifacts/codex-b863-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b865-s25 · B-865
+
+- Krok 1. Przeczytano zasady, raport rundy 229, ADR 0080 i odbiór B-850. HANDOVER, raporty i kod potwierdzają otwarte B-865. Walidator struktury działa w pomiarze asfaltu, a ścisłe `frames` oświetlenia sprawdza wymiary ogólnym dekoderem.
+- Następny krok po wdrożeniu kontroli i regresji: `git diff --check`.
