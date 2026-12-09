@@ -5807,3 +5807,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sześć przypadków pytest potwierdza brak kodu 2 po usunięciu IEND lub zmianie CRC IEND/IDAT w każdej z dwóch ról.
 - Następny krok: wywołać `validate_png_chunks` przed `Image.open`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_hedge_metrics.py`.
+
+## codex-b858-s25 · walidacja przed dekodowaniem
+
+- Krok 3. Obie role w `--strict` używają `validate_png_chunks` i dalej zgłaszają błędy przez `invalid_image`. Zaktualizowano ADR 0060. Testy pomiaru żywopłotu 41/41.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

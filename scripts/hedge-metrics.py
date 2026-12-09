@@ -5,7 +5,7 @@ inside the mask, with bilinear weights normalized by the local mask coverage.
 Frame and mask must have identical source dimensions. A mismatched pair is reported and skipped.
 An unreadable frame or mask is reported as invalid_image and does not stop the remaining pairs.
 
-With --strict, every selected camera must have a measurement and both its frame and mask must be fully opaque.
+With --strict, every selected camera must have a measurement and both its frame and mask must be valid, fully opaque PNGs.
 Valid pairs for distinct camera IDs must have different native RGB frames.
 Incomplete runs still emit all results and exit with code 2.
 
@@ -22,8 +22,10 @@ from scipy import ndimage
 
 try:
     from png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
+    from png_structure import validate_png_chunks
 except ModuleNotFoundError:
     from scripts.png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
+    from scripts.png_structure import validate_png_chunks
 
 IDS = ["photo-biezenstwa-ground", "hedge_a_close", "hedge_c_along", "g3a_eye_s0362", "g3a_rondo_bie_approach"]
 MIN_PIXELS = 50
@@ -50,16 +52,20 @@ def measure_pair(d: Path, cid: str, *, strict=False):
     key = None
     for role, path in (("frame", f), ("mask", m)):
         try:
-            with path.open("rb") as stream, Image.open(stream) as image:
-                if strict and has_transparent_pixels(image, stream, path):
-                    return {"status": f"non_opaque_{role}", "role": role, "file": path.name}, None
-                check_identity = strict and role == "frame"
-                native_16bit = check_identity and is_16bit_png(stream)
-                # convert() decodes the full image and returns a copy independent of the file.
-                rgb = image.convert("RGB")
-                images.append(rgb)
-                if check_identity:
-                    key = native_rgb_signature(rgb, path, native_16bit)
+            with path.open("rb") as stream:
+                if strict:
+                    validate_png_chunks(stream)
+                    stream.seek(0)
+                with Image.open(stream) as image:
+                    if strict and has_transparent_pixels(image, stream, path):
+                        return {"status": f"non_opaque_{role}", "role": role, "file": path.name}, None
+                    check_identity = strict and role == "frame"
+                    native_16bit = check_identity and is_16bit_png(stream)
+                    # convert() decodes the full image and returns a copy independent of the file.
+                    rgb = image.convert("RGB")
+                    images.append(rgb)
+                    if check_identity:
+                        key = native_rgb_signature(rgb, path, native_16bit)
         except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
             return {"status": "invalid_image", "role": role, "file": path.name, "error": str(error)}, None
     frame, mask_image = images
@@ -93,7 +99,7 @@ if __name__ == "__main__":
     parser.add_argument("ids", nargs="*", help="camera IDs (defaults to the standard review cameras)")
     parser.add_argument("--json", type=Path, help="write the per-camera report to this file")
     parser.add_argument("--strict", action="store_true",
-                        help="require distinct opaque frames, opaque masks and a measurement per camera (exit 2 on failure)")
+                        help="require valid opaque PNGs, distinct frames and a measurement per camera (exit 2 on failure)")
     args = parser.parse_intermixed_args()
 
     results = {}
