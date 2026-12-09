@@ -353,6 +353,70 @@ def test_compare_reports_duplicate_rgb_frames_and_keeps_metrics(tmp_path, side, 
     assert report["sets"] == measured_sets
 
 
+@pytest.mark.parametrize(
+    "first,second,duplicate",
+    [
+        pytest.param("rgb16-low-bit", "rgb16-low-bit", True, id="rgb16-copy"),
+        pytest.param("rgb16", "rgb16-low-bit", False, id="rgb16-distinct"),
+        pytest.param("rgb8", "rgb16", True, id="mixed-depth-copy"),
+        pytest.param("rgb8", "rgb16-low-bit", False, id="mixed-depth-distinct"),
+        pytest.param("rgb16-low-bit", "rgba16-low-bit", True, id="opaque-rgba16-copy"),
+        pytest.param("rgb16", "rgba16-low-bit", False, id="opaque-rgba16-distinct"),
+    ],
+)
+def test_compare_uses_native_rgb_precision(tmp_path, first, second, duplicate):
+    baseline, candidate = (tmp_path / name for name in ("baseline", "candidate"))
+    baseline.mkdir()
+    candidate.mkdir()
+    rgb8 = (64, 128, 192)
+    Image.new("RGB", (2, 1), rgb8).save(baseline / "edge-a.png")
+    Image.new("RGB", (2, 1), "white").save(baseline / "edge-b.png")
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    for camera, kind in zip(("edge-a", "edge-b"), (first, second), strict=True):
+        path = candidate / f"{camera}.png"
+        if kind == "rgb8":
+            Image.new("RGB", (2, 1), rgb8).save(path)
+            continue
+        rgb16 = tuple(value * 257 for value in rgb8)
+        first_pixel = rgb16
+        if kind.endswith("low-bit"):
+            first_pixel = (rgb16[0] ^ 1, *rgb16[1:])
+        rgba = kind.startswith("rgba")
+        alpha = (65535,) if rgba else ()
+        header = struct.pack(">IIBBBBB", 2, 1, 16, 6 if rgba else 2, 0, 0, 0)
+        samples = (*first_pixel, *alpha, *rgb16, *alpha)
+        pixels = zlib.compress(b"\x00" + struct.pack(f">{len(samples)}H", *samples))
+        path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
+                         + chunk(b"IDAT", pixels) + chunk(b"IEND", b""))
+
+    output = tmp_path / "report.json"
+    command = [sys.executable, "-X", "utf8", "-B", str(SCRIPT), str(baseline), str(candidate),
+               "--json", str(output)]
+    measured = subprocess.run(command, capture_output=True, encoding="utf-8", check=False)
+    assert measured.returncode == 0
+    assert measured.stderr == ""
+    measured_sets = json.loads(output.read_bytes(), parse_constant=reject_nonfinite)
+    assert measured_sets[1]["frames"]["edge-a"] == measured_sets[1]["frames"]["edge-b"]
+    assert all("duplicate_camera_ids" not in row for row in measured_sets)
+
+    compared = subprocess.run([*command, "--compare"], capture_output=True, encoding="utf-8", check=False)
+    assert compared.returncode == (2 if duplicate else 0)
+    report = json.loads(output.read_bytes(), parse_constant=reject_nonfinite)
+    assert report["comparison"] == {
+        "status": "incomplete" if duplicate else "complete",
+        "missing_ids": [], "extra_ids": [], "empty_dirs": [], "dimension_mismatches": [],
+    }
+    if duplicate:
+        assert report["sets"][1].pop("duplicate_camera_ids") == [["edge-a", "edge-b"]]
+        assert f"{candidate}: duplicate RGB frames for camera IDs: edge-a, edge-b" in compared.stderr
+    else:
+        assert compared.stderr == ""
+    assert report["sets"] == measured_sets
+
+
 @pytest.mark.parametrize("side", ["baseline", "candidate"])
 @pytest.mark.parametrize(
     "mode,color,transparency,rejected",
