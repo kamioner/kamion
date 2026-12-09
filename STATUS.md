@@ -6022,3 +6022,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Porównano pełne ślady 12 000 / 5 643 / 12 000 próbek, trzy identyczne pary PNG. Dwie kopie z wadliwym czasem dają kod 2, 0 nowych PNG i 2/2 zachowane skróty. Obejrzano wykresy i archiwum High w obu pogodach. Raport i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b879-s25`, potem próba Win64 według `artifacts/codex-b879-s25/WYNIKI.md`.
+
+## codex-b881-s25 · tekst zachowanego klipu GPS
+
+- Krok 1. Przeczytano zasady, raport rundy 237 i ADR 0328/0329. Historia kodu, HANDOVER i centralne WYNIKI wskazują otwarte B-881. Pod blokadą są kontrole adresu, ścieżki i SHA, a tekst nie jest sprawdzany.
+- Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` z argumentami sondy banku przed poprawką.
