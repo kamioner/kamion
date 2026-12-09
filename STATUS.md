@@ -6109,3 +6109,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sondy N-2 odtworzyły 4/4 fałszywe zaliczenia palety i 2/2 fałszywe odrzucenia odrębnych RGB16 na kopiach kadrów High. Obie kontrole z oryginalnymi kadrami przeszły.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Zaliczone 77 testów budżetowych GIS i 321 testów PNG oraz ich klientów. Deduplikacja objęła 1400 raportów, w tym 240 rund 3–242. Obejrzano obie plansze High.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r243-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r240-s25/dowody/png artifacts/codex-backlog-r243-s25/dowody` i publikacja zweryfikowanego WYNIKI.md.
