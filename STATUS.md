@@ -6112,3 +6112,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone 77 testów budżetowych GIS i 321 testów PNG oraz ich klientów. Deduplikacja objęła 1400 raportów, w tym 240 rund 3–242. Obejrzano obie plansze High.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r243-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r240-s25/dowody/png artifacts/codex-backlog-r243-s25/dowody` i publikacja zweryfikowanego WYNIKI.md.
+
+- Krok 4. Opublikowano WYNIKI.md z B-892 i B-893, kryteriami odbioru, reproduktorem i dowodami. Sprawdzono centralne kopie przez SHA-256. Unity i generatory świata 0 uruchomień, kafle do odświeżenia 0.
+- Następny krok lidera po #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r243-s25/WYNIKI.md'` i osobne zlecenia dla B-892 i B-893.
