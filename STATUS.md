@@ -6126,3 +6126,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólny walidator wymaga PLTE dla typu indeksowanego i odrzuca blok po IDAT. Diagnostyka CRC i duplikatów jest sprawdzana przed kolejnością palety.
 - Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b892-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r243-s25/dowody' artifacts/codex-b892-s25/dowody/ab`.
+
+- Krok 4. Sonda archiwalna High clear i overcast potwierdziła 4/4 odrzuceń i ponowień, 4/4 poprawnych kontroli oraz identyczny pomiar route-s0783. Obejrzano obie plansze PNG. Po poprawce wadliwy zestaw ma 1/2 zmierzonych kadrów.
+- Następny krok to `Get-Content artifacts/codex-b892-s25/dowody/kody-testow.txt`, a po zakończeniu testów publikacja raportu i dowodów w katalogu centralnym.
