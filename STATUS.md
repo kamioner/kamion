@@ -6081,3 +6081,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano 9 przypadków regresji dla trzech trybów, obu kolejności sprzecznych rekordów i identycznej pary. Wszystkie 9 prób na kodzie bazowym wykazało brak diagnozy.
 - Następny krok: `git diff -- scripts/export-region-catalog.py docs/adr/0262-start-poza-zaporami.md` po sprawdzeniu unikalności węzła przed odczytem `boundary`.
+
+- Krok 3. Eksporter zbiera indeksy rekordów dla wybranego ID przed odczytem `boundary`. Zachowano diagnozę B-836. Kontrakt opisano w ADR 0262.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_start_clear_0262.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
