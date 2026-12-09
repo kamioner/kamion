@@ -5587,3 +5587,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Skrypt testowy audio: 644 zaliczone (209,45 s), jedno ostrzeżenie Welch przy krótkiej próbce.
 - Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
+
+- Krok 6. `tools/perf`: 288 zaliczonych (27,42 s), testy uruchomiono z katalogu narzędzia.
+- Następny krok. Porównać SHA-256 poprawnych raportów poleceniem `Get-FileHash -Path artifacts/codex-b829-s25/dowody/*/maks-*/pc-report.*` i przygotować PNG oraz WYNIKI.md.
