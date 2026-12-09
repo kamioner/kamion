@@ -6098,3 +6098,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano porównanie zerowych odstępów powyżej granicy zaokrąglenia F4/F3 (0,1005 ms), regresje CLI oraz aktualizację ADR 0273. Dwa testy zatrzymania potwierdziły defekt przed poprawką. Raport streamingu i zestawy budżetowe GIS po poprawce: 282 zaliczone.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, potem pytest z `tools/perf` i powtórzenie prób rundy 241.
+
+- Krok 3. Odbiór offline zakończony. Kopie rundy 241 z zatrzymaniem dają 1 / FAIL (16,7 ms i 40 ms), kontrola i zaokrąglenie F4 dają 0 / VERIFIED. Statystyki klatek zgodne przed/po w 4/4 prób. Audio 722 zaliczone (istniejące ostrzeżenie Welch), perf 288. Obejrzano planszę z wynikami i archiwalnym High clear/overcast. WYNIKI.md i dowody opublikowane w głównym katalogu artifacts, sprawdzono 32 skróty SHA-256 i 12 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b888-s25`, potem przejazd High ze streamingiem i kontrola Maczki w dwóch pogodach zgodnie z `artifacts/codex-b888-s25/WYNIKI.md`.
