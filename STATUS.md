@@ -5881,3 +5881,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 230, ADR 0060 i 0080. Wytypowano dwa przypadki w kontroli tożsamości kadrów i sprawdzono ich ścieżki w kodzie oraz ostatnie wpisy HANDOVER.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r231-s25/proba.py`.
+
+- Krok 2. Przeszukano 1365 raportów i 228 rund, backlog, ODBIOR-12, HANDOVER i historię kodu. Sonda potwierdziła 3/3 błędne odrzucenia różnych RGB16 przez pomiar oświetlenia i 2/2 akceptacje kopii RGB8 → RGB16 przez ścisły pomiar żywopłotu. Obejrzano obie plansze High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-backlog-r231-s25/dowody/pytest.log -Tail 10`, potem zweryfikować raport WYNIKI.md i opublikować dowody w centralnych artefaktach.
