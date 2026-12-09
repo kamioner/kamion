@@ -6123,3 +6123,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. B-894 potwierdzone w sheets i montage dla 4 wadliwych wejść. B-895 potwierdzone dla 4 par RGB16 różniących się dolnym bitem. Deduplikacja objęła 1403 raporty, w tym 241 dostępnych rund 1–243.
 - Następny krok: Get-Content artifacts/codex-backlog-r244-s25/dowody/pytest.log, następnie zapisać i skopiować WYNIKI.md z dowodami.
+
+- Krok 3. Zakończono rundę 244. Testy GIS, PNG, audytu mapy i przewodów: 329 zaliczonych, kod 0. Obejrzano plansze High clear i overcast, opublikowano WYNIKI.md i dowody, potwierdzono 204 skróty plików i 29 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r244-s25/WYNIKI.md', następnie zlecić B-894 i B-895 oddzielnie.
