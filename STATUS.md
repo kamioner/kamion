@@ -5808,3 +5808,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy Gate 3 i GIS: 192 zaliczone, 6 testów POSIX pominiętych na Windows. Audio: 695 zaliczonych, 1 ostrzeżenie Welcha. Perf: 288 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b857-s25/proba.py` i `pwsh -NoProfile -File artifacts/codex-b857-s25/proba-launchera.ps1`.
+
+- Krok 4. Sonda przed/po na czterech archiwalnych PNG High potwierdziła 24 odrzucenia z pełnym JSON i 4 zgodne kontrole. Obejrzano planszę clear i overcast. Atrapa launchera Windows dała kody 0/6/6 dla spójnego zapisu, rozbieżności i limitu procesu. Raport i dowody skopiowano do centralnych artefaktów, zgodność 33 SHA-256.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b857-s25`, następnie odbiór playera Development i WorldC High clear/overcast według `artifacts/codex-b857-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
