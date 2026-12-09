@@ -5993,3 +5993,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Wybrano wykres fizyki i pokrycie Commons. Porównano ADR 0195 i 0066, wcześniejsze zgłoszenia i historię kodu. W katalogu Commons potwierdzono dwa wpisy z tym samym SHA-256, obecnie z rozłącznymi numerami ujęć.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r236-s25/proba.py artifacts/codex-backlog-r236-s25` po przygotowaniu sondy.
+
+- Krok 3. Sonda potwierdziła B-879 (dwa wadliwe znaczniki przechodzą z kodem 0 i PNG) oraz B-880 (2 obrazy raportowane przy 1 unikalnym SHA-256). Obejrzano 3 plansze. Pytest przez `wgpy.cmd`: 164 zaliczone razem z czterema obowiązkowymi zestawami GIS.
+- Następny krok: `robocopy artifacts/codex-backlog-r236-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r236-s25 /E /XD raw /XF *.csv` i sprawdzenie skrótów kopii oraz odnośników.
