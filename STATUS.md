@@ -5942,3 +5942,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Skopiowano raport, reproduktor i dowody do centralnych artefaktów. Sprawdzono skróty 83 plików i 11 odnośników raportu. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b872-s25` i odbiór świeżego audytu oraz High clear i overcast według WYNIKI.md.
+
+## codex-backlog-r234-s25 · nowe luki offline
+
+- Krok 1. Przeczytano zasady, raport rundy 233, HANDOVER i ADR 0291. Inwentarz zawiera 1373 raporty i wszystkie 231 rund 3–233.
+- Następny krok `rg -n "def |argparse" scripts/road-sky-metrics.py tools/rendering/thin_shadow_audit.py` i deduplikacja kandydatów w archiwum.
