@@ -27,6 +27,7 @@ def test_silence_and_tones_in_full_report(tmp_path, monkeypatch, capsys):
              format="WAVEX", subtype="PCM_16")
     wavex = bytearray(tone.read_bytes())
     wavex[12:12] = b"JUNK" + struct.pack("<I", 3) + b"abc\0"
+    wavex.extend(b"JUNK" + struct.pack("<I", 3) + b"xyz\0")
     struct.pack_into("<I", wavex, 4, len(wavex) - 8)
     tone.write_bytes(wavex)
     low_rate = 8000
@@ -65,6 +66,7 @@ def test_silence_and_tones_in_full_report(tmp_path, monkeypatch, capsys):
     "zero-frames", "decoder-error", "stereo-left", "stereo-right", "dual-mono",
     "PCM_24", "FLOAT", "AIFF",
     "truncated-riff", "truncated-data", "truncated-one-byte",
+    "trailing-chunk-overrun", "trailing-chunk-header", "trailing-chunk-pad",
 ])
 def test_invalid_wav_replaces_previous_report(tmp_path, monkeypatch, capsys, invalid):
     replaced = tmp_path / "replaced.wav"
@@ -97,6 +99,21 @@ def test_invalid_wav_replaces_previous_report(tmp_path, monkeypatch, capsys, inv
     elif invalid == "AIFF":
         sf.write(replaced, tone, rate, format="AIFF", subtype="PCM_16")
         expected_error = "AIFF / PCM_16"
+    elif invalid.startswith("trailing-chunk-"):
+        tail, expected_error = {
+            "trailing-chunk-overrun": (
+                struct.pack("<4sI", b"JUNK", 64) + b"abcd",
+                "JUNK chunk declares 64 bytes, 4 bytes available in RIFF",
+            ),
+            "trailing-chunk-header": (b"JUNK\0", "chunk header requires 8 bytes, 5 bytes available"),
+            "trailing-chunk-pad": (
+                struct.pack("<4sI", b"JUNK", 3) + b"abc",
+                "JUNK chunk declares 3 bytes and requires a pad byte",
+            ),
+        }[invalid]
+        wav = bytearray(replaced.read_bytes() + tail)
+        struct.pack_into("<I", wav, 4, len(wav) - 8)
+        replaced.write_bytes(wav)
     elif invalid.startswith("truncated-"):
         full = replaced.read_bytes()
         assert full[36:40] == b"data"

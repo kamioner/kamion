@@ -454,6 +454,11 @@ def test_el_manifest_repeated_path(tmp_path, monkeypatch, capsys, clips, sfx, lo
         ("full", ()),
         ("short", ()),
         ("odd_chunk", ()),
+        ("odd_chunk_after_data", ()),
+        ("short_chunk_after_data", ("JUNK chunk declares 64 bytes, 4 bytes available in RIFF",)),
+        ("short_header_after_data", ("chunk header requires 8 bytes, 5 bytes available",)),
+        ("missing_pad_after_data", ("JUNK chunk declares 3 bytes and requires a pad byte",)),
+        ("pad_outside_riff", ("JUNK chunk declares 3 bytes and requires a pad byte",)),
         ("truncated", ("RIFF declares 96044 bytes", "file has 48044 bytes",
                        "data chunk declares 96000 bytes", "48000 bytes available")),
         ("data_only", ("data chunk declares 96000 bytes", "48000 bytes available")),
@@ -491,6 +496,18 @@ def test_strict_wav_integrity(tmp_path, monkeypatch, capsys, variant, errors):
             wav = wav[:4] + struct.pack("<I", len(wav) + 12 - 8) + wav[8:]
         elif variant == "header_only":
             wav = wav[:12]
+        elif variant.endswith("_after_data") or variant == "pad_outside_riff":
+            tail = {
+                "odd_chunk_after_data": struct.pack("<4sI", b"JUNK", 3) + b"abc\0",
+                "short_chunk_after_data": struct.pack("<4sI", b"JUNK", 64) + b"abcd",
+                "short_header_after_data": b"JUNK\0",
+                "missing_pad_after_data": struct.pack("<4sI", b"JUNK", 3) + b"abc",
+                "pad_outside_riff": struct.pack("<4sI", b"JUNK", 3) + b"abc",
+            }[variant]
+            wav += tail
+            wav = wav[:4] + struct.pack("<I", len(wav) - 8) + wav[8:]
+            if variant == "pad_outside_riff":
+                wav += b"\0"
         probe.write_bytes(wav)
 
     output = tmp_path / "audit.csv"

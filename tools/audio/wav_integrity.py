@@ -34,6 +34,7 @@ def wav_integrity_error(path: Path) -> str | None:
         chunk_offset = 12
         riff_available = min(riff_end, file_size)
         pcm_frame_size = None
+        found_data = False
         while chunk_offset + 8 <= riff_available:
             stream.seek(chunk_offset)
             chunk_id, size = struct.unpack("<4sI", stream.read(8))
@@ -43,7 +44,7 @@ def wav_integrity_error(path: Path) -> str | None:
                 label = chunk_id.decode("ascii", errors="backslashreplace")
                 errors.append(f"{label} chunk declares {size} bytes, {available} bytes available in RIFF")
                 break
-            if chunk_id == b"fmt " and size >= 16:
+            if not found_data and chunk_id == b"fmt " and size >= 16:
                 fmt = stream.read(min(size, 40))
                 format_tag, channels, _, _, block_align, bits = struct.unpack_from("<HHIIHH", fmt)
                 if format_tag == 1 or (format_tag == 0xFFFE and fmt[24:40] == WAV_PCM_SUBFORMAT):
@@ -56,14 +57,23 @@ def wav_integrity_error(path: Path) -> str | None:
                         )
                     else:
                         pcm_frame_size = expected_size
-            elif chunk_id == b"data":
+            elif not found_data and chunk_id == b"data":
+                found_data = True
                 if pcm_frame_size and size % pcm_frame_size:
                     errors.append(
                         f"data chunk declares {size} bytes, not a multiple of PCM frame size {pcm_frame_size} bytes"
                     )
+            if size % 2 and size == available:
+                label = chunk_id.decode("ascii", errors="backslashreplace")
+                errors.append(f"{label} chunk declares {size} bytes and requires a pad byte within RIFF")
                 break
             chunk_offset = payload + size + size % 2
         else:
-            if not errors:
+            if chunk_offset < riff_available:
+                errors.append(
+                    f"RIFF chunk header requires 8 bytes, {riff_available - chunk_offset} bytes available "
+                    f"at offset {chunk_offset}"
+                )
+            elif not found_data and not errors:
                 errors.append("RIFF/WAVE has no complete data chunk header")
         return " | ".join(errors) if errors else None

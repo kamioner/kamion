@@ -6064,3 +6064,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa na kopiach turbo i wiatru dała 0/0 dla trzech wad za PCM: deklaracji 64/4 B, nagłówka 5/8 B i braku wyrównania. Wszystkie raporty zawierały pomiary obu klipów, także po ponowieniu.
 - Następny krok: `git diff -- tools/audio/wav_integrity.py tools/audio/tests docs/adr/0286-audio-pc-pcm-wyjscie.md` po walidacji i dodaniu regresji.
+
+- Krok 3. Walidator skanuje nagłówki i granice danych do końca RIFF. Dodano regresje obu raportów, WAVEX z legalnym blokiem za PCM i przypadek bajtu wyrównania poza RIFF. Kontrakt zapisano w ADR 0286.
+- Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` z argumentami sondy po poprawce, potem testy audio, GIS i perf.
