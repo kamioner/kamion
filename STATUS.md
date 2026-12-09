@@ -5830,3 +5830,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0022 i 0196 oraz raport rundy 227. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-861. `runoff_ab.py` ogranicza obecnie wejście według rozszerzenia, z ogólnym dekoderem Pillow.
 - Następny krok: wdrożyć walidację struktury obu ról, następnie `git diff -- scripts/runoff_ab.py tests/scripts/test_runoff_ab.py docs/adr/0022-world-pbr-materials-wires-overlaps.md`.
+
+- Krok 2. Dodano wspólną walidację struktury przed dekodowaniem PNG, diagnostykę z rolą oraz osiem przypadków regresji. ADR 0022 opisuje obsługę wadliwego wejścia.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_runoff_ab.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
