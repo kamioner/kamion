@@ -5979,3 +5979,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólny walidator odrzuca nieznane bloki krytyczne i podaje nazwę typu. Dodano regresje dla obu pozycji `VpAG` i palety `PLTE` z pomocniczym `vpAG`. Testy PNG i N-2: 65 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b875-s25/proba.py po`.
+
+- Krok 4. Po zmianie 4/4 prób `VpAG` dało `incomplete`, kod 2 i 2/2 → 1/2. Cztery kontrole dały `complete`, kod 0 i 2/2 → 2/2. Sprawdzono ID, zachowane metryki drugiej kamery i obejrzano planszę High clear / overcast.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py tests/scripts/test_hedge_metrics.py tests/scripts/test_paint_contrast.py tests/scripts/test_runoff_ab.py tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
