@@ -6078,3 +6078,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 240, HANDOVER, historia i walidator potwierdzają otwarte B-886. ADR 0060 opisuje istniejącą diagnostykę N-2. W3C PNG §11.2.2 dopuszcza co najwyżej jeden blok PLTE.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b886-s25/proba.py przed` po przygotowaniu sondy na kopiach archiwalnych kadrów.
+
+- Krok 2. Próba bazowa na wejściach High clear i overcast dała 0 / complete / 2→2 w 6/6 wariantów z drugim PLTE i po 6 ponowieniach. Cztery poprawne kontrole dały kod 0.
+- Następny krok: `git diff -- scripts/png_structure.py tests/scripts/test_png_structure.py docs/adr/0060-dark-accents-berberis-band-grass-chroma.md` po wprowadzeniu kontroli drugiego PLTE.
