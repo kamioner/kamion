@@ -5678,3 +5678,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 680/680 (ostrzeżenie Welch w teście GPS), tools/perf 288/288. WYNIKI.md, PNG przed i po, pomiary oraz logi są w lokalnych i centralnych artefaktach. Unity, player, import i generatory świata: 0 uruchomień.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b841-s25`, z kontrolą High clear/overcast przed i po według `artifacts/codex-b841-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+## codex-b844-s25
+
+- Krok 1. ADR 0240, raport rundy 218, HANDOVER i historia audytu potwierdzają otwarte B-844. Obecny kod indeksuje tablicę `meshes` przed zastosowaniem filtrów zakresu.
+- Następny krok. Dodać regresję i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py -k mesh_reference`.
