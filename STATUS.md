@@ -6126,3 +6126,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. N-2 używa wspólnego native_rgb_signature przed obliczeniem metryk, po kontroli struktury i krycia. ADR 0060 opisuje pełną precyzję odcisku i metryki RGB8.
 - Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/scripts/test_png_structure.py`, potem budżety GIS, audio, perf i próba archiwalna po poprawce.
+
+- Krok 4. Testy N-2/PNG 100 zaliczonych, budżety GIS 77, audio 722 z istniejącym ostrzeżeniem Welch, perf 288. Wszystkie cztery polecenia zwróciły 0.
+- Następny krok to `pwsh -NoProfile -File artifacts/codex-b893-s25/proba.ps1 -Etap po`, następnie weryfikacja metryk, obejrzenie PNG w obu pogodach i publikacja WYNIKI.md.
