@@ -6129,3 +6129,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Testy N-2/PNG 100 zaliczonych, budżety GIS 77, audio 722 z istniejącym ostrzeżeniem Welch, perf 288. Wszystkie cztery polecenia zwróciły 0.
 - Następny krok to `pwsh -NoProfile -File artifacts/codex-b893-s25/proba.ps1 -Etap po`, następnie weryfikacja metryk, obejrzenie PNG w obu pogodach i publikacja WYNIKI.md.
+
+- Krok 5. Różne RGB16 dają 0 / complete w obu pogodach przy 2/2 → 2/2. Sześć kontroli kopii daje 2 z oboma ID, metryki zachowano w 10/10 porównaniach. Obejrzano PNG High clear i overcast. Raport i dowody opublikowano, sprawdzono 74 skróty SHA-256 i 18 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b893-s25`, potem odbiór obu pogodowych par High na istniejącym imporcie według centralnego `artifacts/codex-b893-s25/WYNIKI.md`.
