@@ -392,8 +392,12 @@ def test_voice_audit_keeps_valid_wavs_after_container_and_frame_errors(tmp_path,
         + wav[8:36] + metadata + wav[36:]
     )
     streamed = source / "strumien.wav"
+    stream_control = tmp_path / "strumien-z-dlugoscia.wav"
+    # End on a full FFmpeg packet so its existing -xerror mode accepts unknown lengths.
+    wavfile.write(stream_control, voice_qa.SR, np.column_stack((tone[:40960], tone[:40960])))
+    stream_wav = stream_control.read_bytes()
     unknown = b"\xff" * 4
-    streamed.write_bytes(wav[:4] + unknown + wav[8:40] + unknown + wav[44:])
+    streamed.write_bytes(stream_wav[:4] + unknown + stream_wav[8:40] + unknown + stream_wav[44:])
 
     assert voice_qa.main() == 1
     result = capsys.readouterr()
@@ -401,9 +405,8 @@ def test_voice_audit_keeps_valid_wavs_after_container_and_frame_errors(tmp_path,
     rows = json.loads(report.read_text(encoding="utf-8"))
     assert [row["file"] for row in rows] == [control.name, streamed.name, with_chunk.name]
     assert {path.name for path in plots.iterdir()} == {f"{row['file']}.png" for row in rows}
-    for row in rows:
-        metrics = {key: value for key, value in row.items() if key not in {"file", "spectrogram_png"}}
-        assert metrics == {key: value for key, value in rows[0].items() if key not in {"file", "spectrogram_png"}}
+    for row, reference in zip(rows, (rows[0], voice_qa.analyse(stream_control), rows[0]), strict=True):
+        assert row == {**reference, "file": row["file"], "spectrogram_png": row["spectrogram_png"]}
 
 
 @pytest.mark.parametrize("sample_count", [441, 881])

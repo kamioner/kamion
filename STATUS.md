@@ -6033,3 +6033,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Audyt przed FFmpeg sprawdza długość RIFF/RIFX z zachowaniem kontroli `data` i długości strumieniowej. Dodano regresje oraz uzupełniono ADR 0328.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` i testy budżetowe GIS przez `wgpy.cmd`.
+
+- Krok 4. Pierwszy pełny przebieg audio wykazał błąd w danych testu strumieniowego: FFmpeg z dotychczasowym `-xerror` odrzuca końcowy niepełny pakiet przy nieznanej długości. Próbka kończy się teraz na pełnym pakiecie i ma kontrolę o identycznym PCM.
+- Następny krok: ponowić `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
