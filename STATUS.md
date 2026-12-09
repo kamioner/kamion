@@ -6022,3 +6022,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Porównano pełne ślady 12 000 / 5 643 / 12 000 próbek, trzy identyczne pary PNG. Dwie kopie z wadliwym czasem dają kod 2, 0 nowych PNG i 2/2 zachowane skróty. Obejrzano wykresy i archiwum High w obu pogodach. Raport i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b879-s25`, potem próba Win64 według `artifacts/codex-b879-s25/WYNIKI.md`.
+
+## codex-b882-s25 · B-882
+
+- Krok 1. Sprawdzono instrukcje, ADR 0328/0329, HANDOVER, raporty i historię kodu. Kontrola B-758 ogranicza długość bloku `data`. Audyt GPS wciąż pomija rozmiar RIFF/RIFX z nagłówka.
+- Następny krok: uruchomić audyt przed zmianą na parze WAV w `artifacts/codex-b882-s25/wejscie` przez `test-audio.ps1` z rundy 16.
