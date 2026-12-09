@@ -5513,3 +5513,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 210, krok 3. Sonda plansz opublikowała brak ujęcia i obce ID z kodem 0 w obu pogodach. W sondzie streamingu krok zegara 16,7 → 2516,7 ms pozostawił 119 klatek, 12 przekroczeń i kod 0. Zapis tego samego skoku w czasie klatki dał 13 przekroczeń i kod 1.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py`.
+
+- Runda 210, krok 4. Obejrzano PNG plansz High clear i overcast oraz wykres śladu. Porównano 1301 raportów centralnych i komplet 200 rund 10–209. Testy GIS razem z raportem streamingu zaliczyły 264 przypadki.
+- Następny krok. `Get-Content artifacts/codex-backlog-r210-s25/dowody/pytest-mapa.log`, zapisać WYNIKI.md i skopiować dowody do katalogu centralnego.
