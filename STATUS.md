@@ -5641,3 +5641,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Przed/po: trzy niepełne pliki 0 → 2, pozostałe kody bez zmian, SHA-256 JSON identyczne we wszystkich siedmiu parach plików. PC i GIS: 830, audio: 680, perfgate: 288 zaliczonych.
 - Następny krok. Wygenerować i obejrzeć PNG z wyników sondy, zapisać `artifacts/codex-b837-s25/WYNIKI.md` oraz skopiować dowody do centralnych artefaktów.
+
+- Krok 5. Obejrzano PNG przed/po i zweryfikowano kopię raportu oraz dowodów. Odbiór offline B-837 zakończony. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git diff a691368c7..codex-b837-s25 -- tools/pcperf docs/adr/0266-bramki-budzety-pc.md`, potem pomiar B-223 i próba obu plików dowodów według `artifacts/codex-b837-s25/WYNIKI.md`.
