@@ -5722,3 +5722,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Regresja CLI na bazie: 1 próba poprawna, 6 porażek. Każdy z trzech błędów opublikował niepełny plik albo nadpisał pełny. Dowód w `artifacts/codex-b847-s25/dowody/pytest-przed.log`.
 - Następny krok po wdrożeniu zapisu atomowego: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/rendering/test_b067_measure.py`.
+
+- Krok 3. CSV publikowany atomowo z pliku tymczasowego w tym samym katalogu. Diagnostyka wskazuje numer próbki ROI, kamerę, komorę, prostokąt i ścieżkę lub wzorzec wejścia. Regresja CLI 7/7.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio, perf, fotometria i porównanie archiwum.
