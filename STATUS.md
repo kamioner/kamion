@@ -5907,3 +5907,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 231 i stan gałęzi potwierdzają otwarte B-869. `light-metrics.py` nadal haszuje RGB po konwersji Pillow. Skrypt asfaltu ma już wspólną sygnaturę z `match_rgb8=True`, którą można wykorzystać.
 - Następny krok: `git diff -- scripts/light-metrics.py tests/gis/test_light_metrics_b698.py docs/adr/0080-lighting-atmosphere-r10.md` po wdrożeniu i dodaniu regresji.
+
+- Krok 2. Tryb ścisły porównuje natywne RGB przez wspólną funkcję z `match_rgb8=True`. Dodano osiem przypadków regresyjnych i opis do ADR 0080.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py tests/gis/test_light_metrics_b658.py tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

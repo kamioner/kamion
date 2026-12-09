@@ -68,6 +68,10 @@ daje kod 1, oba ID i obie ścieżki oraz zachowuje poprzedni JSON.
 błędne CRC dają kod 1, ID kamery, ścieżkę i przyczynę. Zapis JSON odbywa się dopiero po
 pomyślnej walidacji. Ścisłe `frames` obsługuje także JPEG.
 
+**B-869.** W pomiarze oświetlenia odcisk wykorzystuje natywne próbki RGB PNG. Dokładne rozwinięcie
+RGB8 do RGB16 (`v × 257`) zachowuje odcisk. Różnice w dolnych bitach rozróżniają kadry nawet wtedy,
+gdy konwersja do RGB8 daje te same wartości. Metryki nadal korzystają z odczytu sRGB 8-bit.
+
 **B-722.** Opcja `--require-distinct-frames` wymaga również zgodnych natywnych wymiarów dla każdego ID
 kamery między katalogami. Kontrola odbywa się przed skalowaniem. Rozbieżność daje kod 1, podaje ID,
 obie ścieżki i wymiary oraz zachowuje poprzedni JSON.

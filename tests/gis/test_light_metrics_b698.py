@@ -1,10 +1,13 @@
 """Regression tests for strict weather comparisons."""
 
 import hashlib
+import json
 import runpy
 import sys
+import warnings
 from pathlib import Path
 
+import numpy as np
 import pytest
 from PIL import Image
 
@@ -242,3 +245,56 @@ def test_distinct_frames_preserves_jpeg_metrics(tmp_path, monkeypatch, capsys):
 
     assert report.read_bytes() == baseline
     assert capsys.readouterr().out == stdout
+
+
+@pytest.mark.parametrize("layout", ["same-weather", "cross-weather"])
+@pytest.mark.parametrize("variant", ["low-bit", "reencoded", "expanded-rgb8", "mixed-low-bit"])
+def test_distinct_frames_compares_native_rgb16(tmp_path, monkeypatch, layout, variant):
+    import rasterio
+    from rasterio.errors import NotGeoreferencedWarning
+
+    clear, overcast = (tmp_path / name for name in ("clear", "overcast"))
+    clear.mkdir()
+    overcast.mkdir()
+    first = clear / "route-a.png"
+    second = (clear if layout == "same-weather" else overcast) / "route-b.png"
+    color = (180, 191, 203)
+    samples = np.empty((3, 64, 64), dtype=np.uint16)
+    samples[:] = np.asarray(color, dtype=np.uint16)[:, None, None] * 257
+
+    def write_rgb16(path, compression):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", NotGeoreferencedWarning)
+            with rasterio.open(path, "w", driver="PNG", width=64, height=64,
+                               count=3, dtype="uint16", zlevel=compression) as image:
+                image.write(samples)
+
+    if variant in ("expanded-rgb8", "mixed-low-bit"):
+        Image.new("RGB", (64, 64), color).save(first)
+    else:
+        samples[0, 0, 0] ^= 1
+        write_rgb16(first, 1)
+    if variant in ("low-bit", "mixed-low-bit"):
+        samples[0, 0, 0] ^= 1
+    write_rgb16(second, 9)
+
+    assert first.read_bytes() != second.read_bytes()
+    with Image.open(first) as a, Image.open(second) as b:
+        assert a.convert("RGB").tobytes() == b.convert("RGB").tobytes()
+
+    dirs = (clear,) if layout == "same-weather" else (clear, overcast)
+    report = tmp_path / "metrics.json"
+    run_frames(monkeypatch, report, *dirs, strict=False)
+    baseline = report.read_bytes()
+    if variant in ("reencoded", "expanded-rgb8"):
+        with pytest.raises(SystemExit) as exc:
+            run_frames(monkeypatch, report, *dirs)
+        assert str(exc.value.code) == (
+            f"identical frames: camera 'route-a' ({first}) and camera 'route-b' ({second})"
+        )
+    else:
+        report.unlink()
+        run_frames(monkeypatch, report, *dirs)
+        for row in json.loads(report.read_bytes()):
+            assert row["sky_coverage"] == {"measured": row["n"], "total": row["n"]}
+    assert report.read_bytes() == baseline
