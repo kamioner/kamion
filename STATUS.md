@@ -5463,3 +5463,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 207 i ADR 0080. Raporty, HANDOVER i historia potwierdzają otwarte B-821. `load_rgb()` nadal sprawdza alfę po konwersji Pillow, mimo że `png_opacity.py` obsługuje natywne próbki.
 - Następny krok po dodaniu regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b658.py`
+
+- Krok 2. Próba bazowa: 15 testów zaliczonych, 3 oczekiwane porażki. Alfa 65534 przechodzi obie bramki, a trafiony klucz RGB16 `tRNS` przechodzi kontrolę krycia.
+- Następny krok po podłączeniu wspólnego dekodera. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b658.py tests/gis/test_static_audit_cli.py`
