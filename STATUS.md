@@ -5610,3 +5610,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio: 654 zaliczone i jedno ostrzeżenie Welch. WYNIKI.md oraz dowody skopiowano do centralnych artefaktów `codex-b831-s25`. Odbiór offline zaliczony. Unity i kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b831-s25`, potem kontrola `& ./scripts/gate3-evidence.ps1 -Region bialystok-industrial-c -Tiers High -Lightings clear,overcast -SkipReport -OutDir artifacts/b831-odbior-12` według WYNIKI.md.
+
+## codex-b833-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 214 oraz ADR 0137 i 0142. Sprawdzono HANDOVER, raporty i historię audytu. B-603 i B-721 są w bazie, a B-833 nadal występuje w `clip_audit.py`.
+- Następny krok. Zmienić `tools/audio/clip_audit.py`, uruchomić `git diff --check` i dodać regresje deklaracji manifestu.
