@@ -6157,3 +6157,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda High clear i overcast dała 4/6 zaliczeń dla wadliwej kolejności lub liczby bloków `tRNS`. Przy późnym bloku pełny odczyt ujawnił 10 480 i 41 712 przezroczystych pikseli. Obejrzano obie plansze. Materiał do deduplikacji obejmuje 243 dostępne rundy do 245.
 - Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_png_structure.py tests/gis/test_light_metrics_b658.py tests/gis/test_light_metrics_b698.py`.
+
+- Krok 3. B-898 zgłoszono z kryterium offline i kontrolą lidera po buildzie #12. Zaliczone 182 testy, w tym cztery wymagane zestawy budżetowe GIS. Opublikowano WYNIKI.md, sondę i dowody. Sprawdzono skróty 98 kopii i 18 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 to `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r246-s25/WYNIKI.md'`, wpisanie i zlecenie B-898 według tabeli odbioru.
