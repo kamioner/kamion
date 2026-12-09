@@ -5749,3 +5749,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 5. Na archiwalnym High clear/overcast po zmianie oba polecenia dają komplet 0/2 JPEG, obie partie mieszane 1/1 i dwa obce ID 1/0. Zdrowe JPEG mają SHA-256 zgodny z kontrolą, pełne montaże są bajtowo zgodne z bazą. Obejrzano PNG przed/po.
 - Raport, sonda i dowody skopiowane do centralnych artefaktów; zgodność SHA-256 wszystkich 73 plików. Unity, import i przebudowy kafli: 0. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b849-s25` z kontrolą High clear i overcast według `artifacts/codex-b849-s25/WYNIKI.md`.
+
+## codex-b851-s25 · duplikaty pikseli Gate 3
+
+- Krok 1. Przeczytano zasady, ADR 0246, rundę 222 i raport B-372. Raporty, HANDOVER i kod wskazują otwarte B-851. Weryfikator oblicza MD5 pliku po walidacji PNG.
+- Następny krok po dodaniu przypadków regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py -k identical_pixels`.
