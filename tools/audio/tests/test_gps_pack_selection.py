@@ -40,7 +40,8 @@ def gps_bank(monkeypatch, tmp_path):
         key = process_pack.key(block, 1)
         wav = out / f"{key}.wav"
         wav.write_bytes(seed_bytes)
-        entries.append({"block": block, "index": 1, "key": key, "file": f"Gps/{key}.wav",
+        entries.append({"block": block, "index": 1, "key": key, "text": process_pack.PACK[block][0][1],
+                        "file": f"Gps/{key}.wav",
                         "sha256": process_pack.sha256(wav)})
     manifest.write_text(json.dumps({"clips": entries}), encoding="utf-8")
     return out, manifest, demo, raw, decoded_paths

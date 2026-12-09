@@ -206,8 +206,8 @@ def replace_bank_files(staging: Path, clips: list[dict], only: set[int] | None) 
     wav_names = [f"{c['key']}.wav" for c in clips]
     if only is not None:
         old = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        expected = {key(block, index): (block, index)
-                    for block, items in PACK.items() for index, _ in items}
+        expected = {key(block, index): ((block, index), text)
+                    for block, items in PACK.items() for index, text in items}
         # A retry replaces all old keys in the selected blocks, including obsolete indices.
         selected_blocks = {key(block, 0).rpartition("_")[0] for block in only}
         keep = [c for c in old["clips"] if c["key"].rpartition("_")[0] not in selected_blocks]
@@ -226,9 +226,13 @@ def replace_bank_files(staging: Path, clips: list[dict], only: set[int] | None) 
 
         for clip in keep:
             address = (clip.get("block"), clip.get("index"))
-            expected_address = expected[clip["key"]]
+            expected_address, expected_text = expected[clip["key"]]
             if address != expected_address or any(type(value) is not int for value in address):
                 raise OSError(f"{clip['key']}: retained playback address {address!r}, expected {expected_address!r}")
+            actual_text = clip.get("text")
+            if not isinstance(actual_text, str) or not actual_text.strip() or actual_text != expected_text:
+                found = repr(actual_text) if "text" in clip else "<missing>"
+                raise OSError(f"{clip['key']}: retained text {found}, expected {expected_text!r}")
             expected_file = f"Gps/{clip['key']}.wav"
             actual_file = clip.get("file")
             if actual_file != expected_file:

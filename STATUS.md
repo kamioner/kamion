@@ -6030,3 +6030,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa na kopiach 100 klipów wykazała kod 0 w sześciu wadliwych przypadkach. Manifest, dwa WAV B10 i demo zostały zapisane mimo 99/100 zgodnych tekstów.
 - Następny krok: `git diff -- tools/audio/gps/process_pack.py tests/audio/test_gps_process_pack.py tools/audio/tests/test_gps_pack_selection.py` po dodaniu walidacji tekstu i regresji.
+
+- Krok 3. Dodano sprawdzenie tekstu pod blokadą i sześć regresji. Sonda po poprawce daje 1 i 102/102 niezmienione SHA dla siedmiu odrzuconych wariantów. Dwie próby naprawy przywracają 100/100 zgodnych tekstów i WAV.
+- Następny krok: `Get-Content artifacts/codex-b881-s25/dowody/pytest-audio.log, artifacts/codex-b881-s25/dowody/pytest-gis.log` i przygotowanie plansz PNG z pomiarów.
