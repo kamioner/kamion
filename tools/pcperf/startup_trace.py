@@ -95,7 +95,7 @@ def read_process_evidence(path: Path, run_ids: set[str]) -> dict[str, tuple[str,
 
 def acceptance_error(
     runs: dict[str, tuple[str, dict[str, int]]],
-    identities: dict[str, tuple[str, int, int]],
+    identities: dict[str, tuple[str, int, int]] | None,
 ) -> str | None:
     complete = {kind: {} for kind in START_KINDS}
     for run_id, (kind, times) in runs.items():
@@ -109,13 +109,20 @@ def acceptance_error(
     cold, restart = (complete[kind] for kind in START_KINDS)
     first_rejection = None
     for cold_id, cold_times in cold.items():
-        cold_process = identities.get(cold_id)
         cold_ready_ms = cold_times["driving_ready"] - cold_times["process_start"]
         # Różnica dwóch czasów z CSV może zawyżać rzeczywisty odstęp o mniej niż 1 ms.
         earliest_ready_ticks = (cold_ready_ms - 1) * FILETIME_TICKS_PER_MS
         for restart_id, restart_times in restart.items():
-            restart_process = identities.get(restart_id)
-            if cold_process is not None and restart_process is not None:
+            if identities is None:
+                if cold_times != restart_times:
+                    return None
+                reason = "identyczne czasy bez odrębnych dowodów"
+            elif cold_id not in identities or restart_id not in identities:
+                missing_ids = ", ".join(repr(run_id) for run_id in (cold_id, restart_id) if run_id not in identities)
+                reason = f"brak dowodu procesu dla run_id: {missing_ids}"
+            else:
+                cold_process = identities[cold_id]
+                restart_process = identities[restart_id]
                 cold_session, _, cold_created = cold_process
                 restart_session, _, restart_created = restart_process
                 if cold_session != restart_session:
@@ -135,11 +142,6 @@ def acceptance_error(
                         f"cold process_start → driving_ready {cold_ready_ms} ms w CSV "
                         f"(wymagany odstęp > {earliest_ready_ticks} taktów przy rozdzielczości 1 ms)"
                     )
-            elif cold_times != restart_times:
-                return None
-            else:
-                reason = "identyczne czasy bez odrębnych dowodów"
-
             if first_rejection is None:
                 first_rejection = f"cold {cold_id!r}, restart {restart_id!r}: {reason}"
 
@@ -162,7 +164,7 @@ def main() -> int:
     parser.add_argument(
         "--process-evidence",
         type=Path,
-        help=f"CSV z dowodami utworzenia procesów w trybie pary ({','.join(PROCESS_HEADER)}).",
+        help=f"CSV z dowodami utworzenia obu procesów wybranej pary ({','.join(PROCESS_HEADER)}).",
     )
     args = parser.parse_args()
     try:
@@ -174,7 +176,7 @@ def main() -> int:
     print(json.dumps(results, indent=2))
     if args.require_cold_and_restart:
         try:
-            identities = read_process_evidence(args.process_evidence, set(runs)) if args.process_evidence else {}
+            identities = read_process_evidence(args.process_evidence, set(runs)) if args.process_evidence else None
         except (OSError, ValueError, csv.Error) as error:
             print(f"INVALID: {args.process_evidence}: {error}", file=sys.stderr)
             return 2

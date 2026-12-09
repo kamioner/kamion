@@ -5632,3 +5632,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0266, raport rundy 215, HANDOVER, raporty i historię kodu. Sonda przed zmianą potwierdza lukę B-837: trzy niepełne pliki dają kod 0.
 - Następny krok. Poprawić warunek wyboru pary w `tools/pcperf/startup_trace.py` i uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_startup_trace.py`.
+
+- Krok 2. Analizator rozróżnia pominięcie flagi i jawnie przekazany plik. Pary bez obu wpisów są odrzucane. Zaktualizowano kontrakt ADR 0266.
+- Następny krok. Dodać regresje i uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_startup_trace.py`.
