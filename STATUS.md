@@ -5587,3 +5587,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Pełne audio: 654 zaliczone (210,95 s), jedno ostrzeżenie Welcha. Budżety GIS: 77 zaliczonych (75,84 s). Testy `tools/perf`: 288 zaliczonych (22,83 s). Lokalny bank: 398 WAV-ów, 0 błędów integralności.
 - Następny krok. Sprawdzić raport `Get-Content artifacts/codex-b830-s25/WYNIKI.md`, skopiować dowody do centralnych artefaktów i porównać SHA-256.
+
+- Krok 6. Obejrzano PNG przed/po i archiwalne kadry High clear oraz overcast. Raport i dowody skopiowano do centralnego `artifacts/codex-b830-s25/`, wszystkie pliki zweryfikowano przez SHA-256. Unity i przebudowy kafli: 0.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b830-s25`, potem audyt banku wydania, odsłuch Win64 High i visual-qa DrivingLab według `WYNIKI.md`.
