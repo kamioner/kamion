@@ -5538,3 +5538,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Regresje B-825 oraz dotychczasowe testy raportu streamingu: 202 zaliczone (2,92 s). Znaleziono archiwalny ślad Windows #10 z aktywnym streamingiem na High.
 - Następny krok. Odtworzyć sondy z rundy 210, skalibrować limit na śladzie #10 i uruchomić cztery testy budżetowe GIS przez wgpy.cmd.
+
+- Krok 4. GIS: 77 zaliczonych (71,72 s). Sondy rundy 210: kody 0/1/1/1. Archiwalny ślad #10 High: 14 038 par, maksimum 42,344 ms, limit próbny 50 ms (WORKING_VALUE).
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
