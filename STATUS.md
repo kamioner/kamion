@@ -6047,3 +6047,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa na kopiach śladu .NET potwierdziła obejście: trzy z czterech wariantów z duplikatem dały kod 0 i opublikowały po 52 pomiary. Brak `cycle_ms` wywołał `KeyError`.
 - Następny krok: `git diff -- tools/audio/wiper_timing.py tools/audio/tests/test_wiper_timing.py` po dodaniu walidacji nagłówka i regresji.
+
+- Krok 3. Audyt wymaga jednego wystąpienia każdej z pięciu wymaganych kolumn przed odczytem zdarzeń. Dodano 10 przypadków regresji i aktualizację ADR 0355.
+- Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie sonda `proba.py po` i testy GIS oraz perf przez `wgpy.cmd`.
