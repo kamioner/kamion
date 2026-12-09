@@ -31,6 +31,25 @@ INVALID_DIMENSIONS = {
     }.items()
 }
 INVALID_DIMENSIONS["mixed-dimensions"] = {"eff_w": 0, "eff_h": False}
+VALID_ASTC_FORMATS = {
+    "astc-auto": "Automatic(ASTC_6x6)",
+    "astc-explicit": "ASTC_12x12",
+    "astc-hdr": "ASTC_HDR_4x4",
+    "astc-legacy": "ASTC_RGBA_5x5",
+    "astc-graphics": "RGBA_ASTC8X8_UNorm",
+    "astc-graphics-hdr": "RGBA_ASTC10X10_UFloat",
+    "astc-graphics-suffix": "ASTC_6x6_SRGB",
+}
+INVALID_ASTC_FORMATS = {
+    "astc-zero-width": "ASTC_0x6",
+    "astc-zero-height": "ASTC_6x0",
+    "astc-too-large": "ASTC_999x999",
+    "astc-rectangular": "ASTC_5x4",
+    "astc-incomplete": "Automatic(ASTC_6x)",
+    "astc-bad-wrapper": "Automatic(ASTC_6x6",
+    "astc-bad-graphics": "RGBA_ASTC0X6_UNorm",
+    "astc-mixed": "ASTC_0x6",
+}
 
 
 @pytest.mark.parametrize(("case", "mb", "errors", "over_budget", "missing_materials"), [
@@ -46,6 +65,8 @@ INVALID_DIMENSIONS["mixed-dimensions"] = {"eff_w": 0, "eff_h": False}
     ("invalid-within-budget", 64, (), (), ()),
     ("oversized", 64, (), (), ()),
     ("uncompressed", 64, (), (), ()),
+    *((case, 1, (), (), ()) for case in VALID_ASTC_FORMATS),
+    *((case, 2 if case == "astc-mixed" else 1, (), (), ()) for case in INVALID_ASTC_FORMATS),
     *((case, 64, (), (), ()) for case in INVALID_DIMENSIONS),
     ("missing-map", 0, (), (), ("wall",)),
     ("unrelated-map", 1, (), (), ("wall",)),
@@ -101,6 +122,12 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
         audit["textures"][0]["eff_w"] = 4096
     elif case == "uncompressed":
         audit["textures"][0]["format"] = "RGBA32"
+    elif case in VALID_ASTC_FORMATS:
+        audit["textures"][0]["format"] = VALID_ASTC_FORMATS[case]
+    elif case in INVALID_ASTC_FORMATS:
+        audit["textures"][0]["format"] = INVALID_ASTC_FORMATS[case]
+    if case == "astc-mixed":
+        audit["textures"][1]["eff_w"] = 4096
     invalid_dimensions = INVALID_DIMENSIONS.get(case, {})
     for field, value in invalid_dimensions.items():
         if value is None:
@@ -118,7 +145,8 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
          "--tiers", "High", "--lightings", "clear,overcast"],
         capture_output=True, text=True, check=False,
     )
-    expected = "PASS" if case in ("within-budget", "zero-bytes", "matching-map", "shared-map") else "FAIL"
+    passing = ("within-budget", "zero-bytes", "matching-map", "shared-map", *VALID_ASTC_FORMATS)
+    expected = "PASS" if case in passing else "FAIL"
     assert cli.returncode == int(expected == "FAIL"), cli.stderr
     report = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
     markdown = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
@@ -145,6 +173,16 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
     ]
     for field in invalid_dimensions:
         assert f"- FAIL textures[0] (`tex-0.png`): `{field}` expected a positive integer." in markdown
+    format_errors = budget["texture_format_errors"]
+    if case in INVALID_ASTC_FORMATS:
+        fmt = INVALID_ASTC_FORMATS[case]
+        reason = ("expected a Unity ASTC format with a complete block size"
+                  if case in ("astc-incomplete", "astc-bad-wrapper")
+                  else "unsupported Unity ASTC block size (expected 4x4, 5x5, 6x6, 8x8, 10x10 or 12x12)")
+        assert format_errors == [{"index": 0, "path": "tex-0.png", "format": fmt, "reason": reason}]
+        assert f"- FAIL textures[0] (`tex-0.png`): `format` `{fmt!r}`: {reason}." in markdown
+    else:
+        assert not format_errors
     if invalid_dimensions:
         assert budget["largest"][0] == {
             "path": "tex-0.png", "size": "invalid dimensions", "format": "ASTC_4x4", "mb": 1.0,
@@ -154,12 +192,13 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
         assert f"- FAIL {name}: base map `{BASE_MAP}` missing from texture inventory." in markdown
     assert budget["tier_errors"] == list(errors)
     assert [row["tier"] for row in budget["per_tier"] if row["status"] == "FAIL"] == list(over_budget)
-    assert len(budget["over_max_dim"]) == int(case in ("oversized", "mixed-dimensions"))
+    assert len(budget["over_max_dim"]) == int(case in ("oversized", "mixed-dimensions", "astc-mixed"))
     assert budget["uncompressed_large_count"] == int(case in ("uncompressed", "mixed-dimensions"))
-    if case == "mixed-dimensions":
+    if case in ("mixed-dimensions", "astc-mixed"):
         assert budget["over_max_dim"] == [{"path": "tex-1.png", "size": "4096x1024"}]
-        assert budget["uncompressed_large"] == [{"path": "tex-2.png", "size": "1024x1024", "format": "RGBA32"}]
         assert "- FAIL `tex-1.png`: 4096x1024 exceeds 2048 px." in markdown
+    if case == "mixed-dimensions":
+        assert budget["uncompressed_large"] == [{"path": "tex-2.png", "size": "1024x1024", "format": "RGBA32"}]
         assert "- FAIL `tex-2.png`: uncompressed 1024x1024 RGBA32 exceeds" in markdown
     for error in errors:
         assert f"- FAIL {error}" in markdown

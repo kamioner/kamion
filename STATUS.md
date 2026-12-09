@@ -5950,3 +5950,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed zmianą: 3 próby przerwane przez dzielenie przez zero, ASTC_999x999 dał PASS / 0. Poprawne HDR i GraphicsFormat były klasyfikowane jako duże nieskompresowane tekstury.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_texture_budget.py`.
+
+- Krok 3. Gate 3 rozpoznaje formaty ASTC i waliduje boki przed obliczeniem bpp. Błędy trafiają do JSON i Markdown, a bilans bajtów i progi wymiarów biegną niezależnie. Zaliczone 53 testy budżetu tekstur, w tym 15 nowych prób CLI.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b873-s25/proba.py po`.

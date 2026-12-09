@@ -37,6 +37,10 @@ TEXEL_EXPORT_STEP = Decimal("0.001")
 TEXEL_STAT_FIELDS = ("texel_per_m_min", "texel_per_m_mean", "texel_per_m_max")
 TEX_MAX_DIM = 2048                      # no world texture larger than this after the Android max-size override
 UNCOMPRESSED_BPP, UNCOMPRESSED_MIN_DIM = 24, 256   # a >= 24 bpp texture larger than 256 px on Android = not compressed
+# Gate3Audit exports Unity's TextureImporterFormat or GraphicsFormat enum names.
+ASTC_BLOCK_SIDES = {"4", "5", "6", "8", "10", "12"}
+ASTC_IMPORT_FORMAT = re.compile(r"ASTC_(?:(?:HDR|RGB|RGBA)_)?([0-9]+)x([0-9]+)")
+ASTC_GRAPHICS_FORMAT = re.compile(r"(?:RGBA_ASTC_?|ASTC_)([0-9]+)[xX]([0-9]+)_(?:SRGB|UNorm|UFloat)")
 # Prototypes whose origin is not at their base on purpose (mounted on a pole / facade / gantry / hanging): a floating
 # origin is expected for them.  Everything else must touch the ground (0.30 m) and not be buried (0.60 m).
 ELEVATED_BY_DESIGN = re.compile(
@@ -315,6 +319,25 @@ def check_texel(audit: dict) -> dict:
             "untextured_materials": len([m for m in audit["materials"] if not m["base_map"]])}
 
 
+def texture_bpp(fmt: object) -> tuple[float | None, str | None]:
+    if not isinstance(fmt, str):
+        return None, "expected a format string"
+    if "ASTC" in fmt.upper():
+        name = fmt[len("Automatic("):-1] if fmt.startswith("Automatic(") and fmt.endswith(")") else fmt
+        block = ASTC_IMPORT_FORMAT.fullmatch(name) or ASTC_GRAPHICS_FORMAT.fullmatch(name)
+        if block is None:
+            return None, "expected a Unity ASTC format with a complete block size"
+        width, height = block.groups()
+        if width != height or width not in ASTC_BLOCK_SIDES:
+            return None, "unsupported Unity ASTC block size (expected 4x4, 5x5, 6x6, 8x8, 10x10 or 12x12)"
+        return 128.0 / int(width)**2, None
+    if re.search(r"ETC2_RGB$|DXT1|ETC_RGB4", fmt):
+        return 4, None
+    if re.search(r"ETC2_RGBA8|DXT5|BC7", fmt):
+        return 8, None
+    return 32, None
+
+
 def check_texture_budget(audit: dict) -> dict:
     tex = audit["textures"]
     texture_paths = {t["path"] for t in tex}
@@ -324,10 +347,18 @@ def check_texture_budget(audit: dict) -> dict:
         if m["base_map"] and m["base_map"] not in texture_paths
     ]
     valid_sizes = []
-    valid_dimensions = []
+    big = []
+    raw = []
     texture_byte_errors = []
     texture_dimension_errors = []
+    texture_format_errors = []
     for index, texture in enumerate(tex):
+        fmt = texture.get("format")
+        bpp, format_error = texture_bpp(fmt)
+        if format_error:
+            texture_format_errors.append({"index": index, "path": texture["path"],
+                                          "format": fmt, "reason": format_error})
+
         error_count = len(texture_dimension_errors)
         for field in ("eff_w", "eff_h"):
             dimension = texture.get(field)
@@ -336,8 +367,12 @@ def check_texture_budget(audit: dict) -> dict:
                                                  "field": field, "reason": "expected a positive integer"})
         size_label = "invalid dimensions"
         if len(texture_dimension_errors) == error_count:
-            valid_dimensions.append(texture)
             size_label = f"{texture['eff_w']}x{texture['eff_h']}"
+            max_dim = max(texture["eff_w"], texture["eff_h"])
+            if max_dim > TEX_MAX_DIM:
+                big.append({"path": texture["path"], "size": size_label})
+            if bpp is not None and bpp >= UNCOMPRESSED_BPP and max_dim > UNCOMPRESSED_MIN_DIM:
+                raw.append({"path": texture["path"], "format": fmt, "size": size_label})
 
         size = texture.get("est_android_bytes")
         # Gate3Audit exports a C# long. JSON booleans are not byte counts.
@@ -377,30 +412,24 @@ def check_texture_budget(audit: dict) -> dict:
             limit = budgets[name]
             per_tier.append({"tier": name, "budget_mb": limit, "corridor_textures_mb": round(total, 1),
                              "status": "PASS" if total <= limit else "FAIL"})
-    big = [t for t in valid_dimensions if max(t["eff_w"], t["eff_h"]) > TEX_MAX_DIM]
-    raw = []
-    for t in valid_dimensions:
-        fmt = t["format"]
-        m = re.search(r"ASTC_(\d+)x(\d+)", fmt)
-        bpp = 128.0 / (int(m[1]) * int(m[2])) if m else (4 if re.search(r"ETC2_RGB$|DXT1|ETC_RGB4", fmt) else (8 if re.search(r"ETC2_RGBA8|DXT5|BC7", fmt) else 32))
-        if bpp >= UNCOMPRESSED_BPP and max(t["eff_w"], t["eff_h"]) > UNCOMPRESSED_MIN_DIM:
-            raw.append({"path": t["path"], "format": fmt, "size": f"{t['eff_w']}x{t['eff_h']}"})
     top = sorted(valid_sizes, key=lambda entry: -entry[0]["est_android_bytes"])[:12]
-    bad = (missing_base_maps or texture_byte_errors or texture_dimension_errors or tier_errors or
+    bad = (missing_base_maps or texture_byte_errors or texture_dimension_errors or texture_format_errors or tier_errors or
            any(r["status"] == "FAIL" for r in per_tier) or big or raw)
     return {"verdict": "FAIL" if bad else "PASS",
             "rule": "one positive finite budgetTextureMB per QualityProfile.asset tier (Low, Medium, High, Ultra); "
                     "every nonempty material base-map path must be present in the texture inventory; "
                     "every est_android_bytes value must be a nonnegative Int64; "
                     "eff_w and eff_h must be positive JSON integers; "
+                    "ASTC formats must name a block size supported by Unity; "
                     "unique textures of corridor materials, estimated Android memory (importer max size and format, mips) vs each tier's budget (the same world texture set serves every tier); no texture above "
                     f"{TEX_MAX_DIM} px; no uncompressed texture above {UNCOMPRESSED_MIN_DIM} px. Scope: corridor only, not the whole region and not the truck",
             "textures": len(tex), "estimated_mb": round(total, 1), "per_tier": per_tier, "tier_errors": tier_errors,
             "missing_base_maps": missing_base_maps, "texture_byte_errors": texture_byte_errors,
             "texture_dimension_errors": texture_dimension_errors,
-            "over_max_dim": [{"path": t["path"], "size": f"{t['eff_w']}x{t['eff_h']}"} for t in big],
+            "texture_format_errors": texture_format_errors,
+            "over_max_dim": big,
             "uncompressed_large": raw[:20], "uncompressed_large_count": len(raw),
-            "largest": [{"path": t["path"], "size": size_label, "format": t["format"],
+            "largest": [{"path": t["path"], "size": size_label, "format": t.get("format"),
                          "mb": round(t["est_android_bytes"] / 1e6, 2)} for t, size_label in top]}
 
 
@@ -972,6 +1001,8 @@ def write_md(res: dict, out: Path):
                          "Excluded from the byte estimate.")
             for r in c["texture_dimension_errors"]:
                 L.append(f"- FAIL textures[{r['index']}] (`{r['path']}`): `{r['field']}` {r['reason']}.")
+            for r in c["texture_format_errors"]:
+                L.append(f"- FAIL textures[{r['index']}] (`{r['path']}`): `format` `{r['format']!r}`: {r['reason']}.")
             L += [f"- FAIL {error}" for error in c["tier_errors"]]
             L += [f"- {t['tier']}: {t['corridor_textures_mb']} MB vs budget {t['budget_mb']} MB: {t['status']}" for t in c["per_tier"]]
             L.append(f"- over {TEX_MAX_DIM} px: {len(c['over_max_dim'])}; uncompressed large: {c['uncompressed_large_count']}")
