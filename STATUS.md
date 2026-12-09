@@ -6149,3 +6149,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audyt i walidator PNG z czterema zestawami budżetów GIS: 214 zaliczonych. Audio: 722 zaliczone i jedno ostrzeżenie Welch. Próba CLI: kod 1, pusty katalog. Raport i dowody opublikowano centralnie, sprawdzono 14 odnośników i zgodność SHA-256 233 plików. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b894-s25`, następnie odbiór High clear i overcast według centralnego `artifacts/codex-b894-s25/WYNIKI.md`.
+
+## codex-b896-s25 · B-896
+
+- Krok 1. Sprawdzono HANDOVER, raport rundy 245, historię i walidator. B-892 wymaga palety i jej kolejności. B-896 pozostaje otwarte: długość PLTE nie jest sprawdzana. Źródła: ADR 0060 i W3C PNG §11.2.2.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b896-s25/proba.py przed`.
