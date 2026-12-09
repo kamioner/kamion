@@ -5618,3 +5618,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Odtworzono trzy niezależne luki, zebrano stdout, stderr i metryki. Knyszyn-W: 90 → 12 m po dodaniu drugiego boundary. Start PC: 2 → 0 po usunięciu dowodu procesu. D3D: mediana −1 ms z kompletnym A/B. Pusty katalog GPS odrzucono jako B-305.
 - Następny krok. Uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_region_catalog_0267.py tests/gis/test_start_clear_0262.py`.
+
+- Krok 3. Testy: cztery bramki budżetowe GIS 77/77, katalog i starty 261/261, start PC i A/B Direct3D 334/334. Obejrzano trzy PNG porównawcze i archiwalną parę High po sprawdzeniu skrótów źródeł.
+- Następny krok. Sprawdzić raport `Get-Content artifacts/codex-backlog-r215-s25/WYNIKI.md` i porównać skróty kopii centralnej przez `Get-FileHash`.
