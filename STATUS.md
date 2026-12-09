@@ -5812,3 +5812,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Obie role w `--strict` używają `validate_png_chunks` i dalej zgłaszają błędy przez `invalid_image`. Zaktualizowano ADR 0060. Testy pomiaru żywopłotu 41/41.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+## codex-b858-s25 · porównanie archiwalnych PNG
+
+- Krok 4. High clear i overcast: 12/12 uszkodzeń uzyskało 0 → 2 oraz 2 → 1 pomiar. Dwie poprawne kontrole zachowały cały JSON. Tryb zwykły zgodny w 14/14 prób. Obejrzano obie plansze PNG.
+- Następny krok: `Get-Content artifacts/codex-b858-s25/dowody/pytest-gis.txt, artifacts/codex-b858-s25/dowody/pytest-perf.txt, artifacts/codex-b858-s25/dowody/pytest-audio.txt -Tail 10` po zakończeniu bieżących testów.
