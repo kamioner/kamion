@@ -5604,3 +5604,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano regresje CLI. Powtórka pięciu wejść z rundy 213 potwierdziła 9/10 PASS i kod 1 dla obu sprzeczności oraz `1e309`. W obu wersjach wszystkie wejścia i plansze mają zgodne SHA-256.
 - Następny krok. Obejrzeć `artifacts/codex-b831-s25/dowody/{przed,po,archiwum-high}.png` i zebrać logi pytest.
+
+- Krok 4. Gate 3: 277 zaliczonych, 6 pominiętych. Cztery bramki GIS: 77 zaliczonych. `tools/perf`: 288 zaliczonych. Obejrzano trzy PNG, w tym archiwalną parę pogód DrivingLab.
+- Następny krok. Sprawdzić `Get-Content -Tail 10 artifacts/codex-b831-s25/dowody/pytest-audio.log` po zakończeniu pytest i zapisać `WYNIKI.md`.
