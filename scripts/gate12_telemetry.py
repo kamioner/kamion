@@ -8,6 +8,7 @@ Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKIN
               Parking diagnostics use 1-based data rows, excluding the CSV header, and the original CSV time.
   c*_*        max |dv| per physics step <= 0.35 m/s (no teleport / solver explosion, docs/04 s6.11), no NaN,
               speed hold after reaching the target: std <= 1.5 km/h, mean within +/-1.5 km/h of the target
+              The complete time axis must be finite and strictly increasing before any circle metrics.
   c50_solo_N  repeatability of time 0->30 km/h and 0->38 km/h over the three runs: max deviation from the mean <= 3 %
               (circle50 is a PROXY for the straight 0->80 km/h gate)
   c50_empty, c50_40t
@@ -74,8 +75,8 @@ class CsvRecordWidthError(ValueError):
         self.samples = samples
 
 
-def decode_csv(rows, *, preserve_time_cells=False):
-    if preserve_time_cells and not rows:
+def decode_csv(rows):
+    if not rows:
         return {}
     head = rows[0]
     positions = {}
@@ -93,7 +94,7 @@ def decode_csv(rows, *, preserve_time_cells=False):
 
     data = {}
     for i, h in enumerate(head):
-        if h == 'config_id' or (preserve_time_cells and h == 't'):
+        if h in ('config_id', 't'):
             data[h] = np.array([r[i] for r in rows[1:]], dtype=str)
             continue
         col = []
@@ -221,14 +222,17 @@ def read_time_axis(d, *, strictly_increasing=False):
 
 def analyse_run(name, d, target_kmh):
     parking = name.startswith('park')
-    if parking:
-        t, time_error = read_time_axis(d)
-        if time_error:
-            samples = len(next(iter(d.values()), ()))
-            return {'samples': samples, 'span_s': None, 'pass': False,
-                    'parking_time_error': time_error}
-    else:
-        t = d['t']
+    t, time_error = read_time_axis(d, strictly_increasing=not parking)
+    if time_error:
+        samples = len(next(iter(d.values()), ()))
+        out = {'samples': samples, 'span_s': None, 'pass': False}
+        if parking:
+            out['parking_time_error'] = time_error
+        else:
+            out['circle_time_error'] = time_error
+            out['checks'] = [{'metric': 'time_axis', 'value': None,
+                              'limit': 'complete, finite and strictly increasing t', 'pass': False}]
+        return out
     out = {'samples': int(t.size), 'span_s': float(t[-1] - t[0]) if t.size else 0.0}
     out['nan_detected'] = int(sum(int(np.isnan(d[k]).any()) for k in ('x', 'z', 'speed_kmh') if k in d))
     if 'step_us' in d:
@@ -599,7 +603,7 @@ def main(root):
                 with open(r['telemetry_csv'], newline='', encoding='utf-8') as f:
                     rows = list(csv.reader(f))
                 try:
-                    d = decode_csv(rows, preserve_time_cells=straight or name.startswith('park'))
+                    d = decode_csv(rows)
                 except DuplicateCsvHeaders as error:
                     r['physics'] = {
                         'samples': error.samples, 'pass': False, 'header_errors': error.duplicates,
@@ -623,7 +627,8 @@ def main(root):
                 coverage = r['physics'].get('parking_brake_coverage')
                 if coverage and coverage['first_bad_sample']:
                     coverage['first_bad_sample']['file'] = r['telemetry_csv']
-                if time_error := (r['physics'].get('straight_time_error') or r['physics'].get('parking_time_error')):
+                if time_error := (r['physics'].get('straight_time_error') or r['physics'].get('parking_time_error')
+                                  or r['physics'].get('circle_time_error')):
                     time_error['file'] = r['telemetry_csv']
             dev[name] = r
         if any(name.startswith('c50_solo_') for name in dev):
@@ -666,10 +671,11 @@ def main(root):
                 note = (f"Wrong CSV record width, sample {width_error['sample']}: "
                         f"expected {width_error['expected_fields']} fields, read {width_error['actual_fields']}, "
                         f"{width_error['file']}").replace('|', r'\|')
-            if time_error := (ph.get('straight_time_error') or ph.get('parking_time_error')):
+            if time_error := (ph.get('straight_time_error') or ph.get('parking_time_error')
+                              or ph.get('circle_time_error')):
                 reason = time_error['reason'].replace('_', ' ')
                 location = time_error.get('location') or f"sample {time_error['sample']}"
-                note = f"{time_error['field']} ({reason}), {location}, {time_error['file']}"
+                note = f"{time_error['field']} ({reason}), {location}, {time_error['file']}".replace('|', r'\|')
             if coverage := ph.get('parking_brake_coverage'):
                 details = [f"parking brake {coverage['confirmed_samples']}/{coverage['window_samples']} confirmed"]
                 if bad := coverage['first_bad_sample']:
