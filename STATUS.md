@@ -5780,3 +5780,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Klucz kopii obejmuje natywne wymiary i SHA-256 zdekodowanego RGB. Diagnostyka wskazuje oba ID i ścieżki. Zaktualizowano ADR 0080. Testy celowane: 139/139.
 - Następny krok: `Get-Content artifacts/codex-b854-s25/dowody/pytest-gis.log -Tail 10`, potem próby na archiwalnych High clear i overcast, audio i perf.
+
+- Krok 4. Próby High potwierdziły kody 0 dla oryginałów i trybu bez flagi oraz 1 dla pięciu wariantów kopii. Każde odrzucenie zachowało SHA-256 raportu. Obejrzano obie plansze.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie perf z `tools/perf` i raport.
