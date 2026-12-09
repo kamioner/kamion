@@ -313,6 +313,7 @@ def test_straight_missing_80_time_excludes_run(tmp_path):
 ])
 @pytest.mark.parametrize(('case', 'valid_runs'), [
     ('distinct', 3), ('renamed', 2), ('reserialized', 2), ('all-copied', 1),
+    ('decimal', 2), ('exponent', 2), ('signed-zero-time', 2), ('different-number', 3),
 ])
 def test_repeatability_counts_decoded_csv_once(tmp_path, prefix, section, case, valid_runs):
     names = [f'{prefix}_{index}' for index in range(1, 4)]
@@ -322,9 +323,17 @@ def test_repeatability_counts_decoded_csv_once(tmp_path, prefix, section, case, 
     shutil.copytree(tmp_path / 'synthetic', tmp_path / 'another-device')
     if case != 'distinct':
         paths[2] = paths[2].rename(paths[2].with_name('drive-renamed.csv'))
-        if case == 'reserialized':
+        if case in {'reserialized', 'decimal', 'exponent', 'signed-zero-time', 'different-number'}:
             with paths[0].open(newline='', encoding='utf-8') as stream:
                 rows = list(csv.reader(stream))
+            if case != 'reserialized':
+                field, value = {
+                    'decimal': ('step_us', '10.0'),
+                    'exponent': ('step_us', '1e1'),
+                    'signed-zero-time': ('t', '-0e0'),
+                    'different-number': ('step_us', '10.000000000000002'),
+                }[case]
+                rows[1][rows[0].index(field)] = value
             with paths[2].open('w', newline='', encoding='utf-8') as stream:
                 csv.writer(stream, quoting=csv.QUOTE_ALL, lineterminator='\n').writerows(rows)
             assert paths[0].read_bytes() != paths[2].read_bytes()
@@ -336,6 +345,8 @@ def test_repeatability_counts_decoded_csv_once(tmp_path, prefix, section, case, 
     device = read_synthetic_device(tmp_path)
     for name in names:
         assert device[name]['physics']['pass']
+    if valid_runs < 3:
+        assert device[names[0]]['physics'] == device[names[2]]['physics']
     statuses = {3: 'PASS', 2: 'INCOMPLETE', 1: 'INCOMPLETE'}
     report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
     device_report = report.split('## synthetic\n', 1)[1]
@@ -355,6 +366,14 @@ def test_repeatability_counts_decoded_csv_once(tmp_path, prefix, section, case, 
     summary = json.loads((tmp_path / 'gate12-summary.json').read_text(encoding='utf-8'))
     assert all(result['status'] == 'PASS'
                for result in summary['devices']['another-device'][section].values())
+
+
+@pytest.mark.parametrize('field', ['config_id', 'commit'])
+def test_trace_digest_preserves_numeric_looking_text(field):
+    header = ['t', 'step_us', field]
+    original = [header, ['0', '10', '0123456']]
+    rewritten = [header, ['-0e0', '1e1', '123456']]
+    assert gate12_telemetry.trace_digest(original) != gate12_telemetry.trace_digest(rewritten)
 
 
 @pytest.mark.parametrize(('prefix', 'section', 'sample'), [

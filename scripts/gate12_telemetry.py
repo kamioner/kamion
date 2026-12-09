@@ -30,6 +30,7 @@ Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKIN
 Frame metrics (p50/p95/p99, PSS, temperature) are copied from metrics.json; physics cost per step from step_us.
 Every CSV header must have unique names. Duplicate diagnostics use 1-based column positions.
 Every CSV sample must have the header's field count. Width diagnostics use 1-based data rows.
+Repeatability compares numeric CSV values and preserves text fields, row order and column order.
 Driving runs require finite samples in all three velocity columns for the step check.
 Velocity diagnostics identify the first bad sample per axis (1-based, excluding the CSV header).
 
@@ -57,6 +58,7 @@ FW_ERR_LIMIT = 5.0
 STRAIGHT_ARTICULATION_LIMIT = 2.0
 CIRCLE_COMBINATION_RUNS = {'c50_empty', 'c50_40t'}
 STRAIGHT_GATE_COMBINATION_RUNS = {'s080_empty', 's080_40t'}
+TEXT_COLUMNS = {'config_id', 'commit'}
 
 
 class DuplicateCsvHeaders(ValueError):
@@ -105,6 +107,25 @@ def decode_csv(rows):
                 col.append(float('nan'))
         data[h] = np.array(col)
     return data
+
+
+def canonical_numeric_cell(cell):
+    try:
+        value = float(cell)
+    except ValueError:
+        # Preserve unparseable cells so missing or malformed data cannot mask a difference.
+        return cell
+    return 0.0 if value == 0 else value
+
+
+def trace_digest(rows):
+    header = rows[0]
+    numeric = [field not in TEXT_COLUMNS for field in header]
+    records = [header]
+    for row in rows[1:]:
+        records.append([canonical_numeric_cell(cell) if is_numeric else cell
+                        for cell, is_numeric in zip(row, numeric)])
+    return hashlib.sha256(json.dumps(records).encode('utf-8')).digest()
 
 
 def pct(a, q):
@@ -622,8 +643,7 @@ def main(root):
                     r['physics'] = (analyse_straight(name, d) if straight
                                     else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0)))
                     if r['physics']['pass'] and name.startswith(('c50_solo_', 's080_solo_')):
-                        # Encode decoded cells and record boundaries, independent of CSV quoting and line endings.
-                        trace_digests[name] = hashlib.sha256(json.dumps(rows).encode('utf-8')).digest()
+                        trace_digests[name] = trace_digest(rows)
                 coverage = r['physics'].get('parking_brake_coverage')
                 if coverage and coverage['first_bad_sample']:
                     coverage['first_bad_sample']['file'] = r['telemetry_csv']
