@@ -5627,3 +5627,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sondy przed i po potwierdziły 2/2 wiersze po każdym błędzie deklaracji i zgodność pomiarów WAV. Bank repo: 398 wierszy, 89/89 wpisów, kod 0 i identyczny CSV. Obejrzano trzy PNG. Raport i dowody skopiowano do centralnych artefaktów.
 - Następny krok lidera po publikacji #12. `git diff 1851f6518..codex-b833-s25 -- tools/audio`, potem audyt i odsłuch według `artifacts/codex-b833-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b838-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 215 i ADR 0291. Git, HANDOVER i raporty potwierdzają B-827 oraz otwarte B-838. Na kopiach High/60 wszystkie trzy wadliwe próby dają 1/1 + 1/1 i kod 0.
+- Następny krok. Zmienić walidację w `scripts/d3d-summary.py`, rozszerzyć regresję B-827 i uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
