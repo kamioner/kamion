@@ -3,8 +3,8 @@
 - APK: keep the 5 newest nonempty regular build APKs + every build named in HANDOVER.md
   (owner's test APKs); delete other recognized build files and their sidecars. Tracked files are never touched.
 - Other artifacts: delete UNTRACKED files older than --days (default 3), except reports and evidence:
-  *.md/*.txt/*.json/*.csv/*.xml/*.log, local PNG/JPEG images linked inline from Markdown under artifacts/
-  or listed in the latest.json of a map audit, and
+  *.md/*.txt/*.json/*.csv/*.xml/*.log, local PNG/JPEG/WAV evidence linked inline from Markdown under
+  artifacts/, PNG/JPEG images listed in the latest.json of a map audit, and
   anything under live/, locks/, owner-feedback/, apk/, or a path containing 'pairs', 'gate3', 'sbs',
   'REPORT'.  Paths used by active worktrees are not under artifacts/.
 
@@ -29,6 +29,7 @@ APK_ARTIFACT = re.compile(rf"({APK_STEM})({APK_SUFFIX})")
 HANDOVER_APK = re.compile(rf"(?<![\w-])({APK_STEM})(?:{APK_SUFFIX})?(?![\w/-]|\.[\w.])")
 KEEP_EXT = {".md", ".txt", ".json", ".csv", ".xml", ".log", ".ps1", ".py"}
 LINKED_IMAGE_EXT = {".png", ".jpg", ".jpeg"}
+MARKDOWN_EVIDENCE_EXT = LINKED_IMAGE_EXT | {".wav"}
 KEEP_TOP = {"live", "locks", "owner-feedback", "apk"}
 KEEP_SUB = ("pairs", "gate3", "sbs", "REPORT")
 INLINE_LINK = re.compile(
@@ -44,7 +45,7 @@ def tracked() -> set[str]:
     return {path for path in out.stdout.decode("utf-8", errors="surrogateescape").split("\0") if path}
 
 
-def linked_images(report: Path) -> set[Path]:
+def linked_evidence(report: Path) -> set[Path]:
     links = set()
     for match in INLINE_LINK.finditer(report.read_text(encoding="utf-8-sig", errors="replace")):
         destination = match["angle"] or re.sub(r"\\([()])", r"\1", match["bare"])
@@ -53,7 +54,7 @@ def linked_images(report: Path) -> set[Path]:
         except ValueError:
             continue
         path = Path(unquote(url.path))
-        if url.scheme or url.netloc or path.anchor or path.suffix.lower() not in LINKED_IMAGE_EXT:
+        if url.scheme or url.netloc or path.anchor or path.suffix.lower() not in MARKDOWN_EVIDENCE_EXT:
             continue
         target = Path(os.path.abspath(report.parent / path))
         if target.is_relative_to(ART):
@@ -104,7 +105,7 @@ def retention_plan(cutoff: float, tr: set[str]) -> tuple[set[Path], list[tuple[P
             p = d / f
             ext = p.suffix.lower()
             if ext == ".md":
-                evidence.update(linked_images(p))
+                evidence.update(linked_evidence(p))
             elif f == "latest.json":
                 evidence.update(latest_audit_images(p))
             if keep_dir or ext in KEEP_EXT or "REPORT" in f:

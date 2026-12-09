@@ -176,8 +176,9 @@ def test_cleanup_preserves_tracked_artifact_paths(tmp_path, quote_path):
     ("png", "png"),
     ("jpg", "jpeg"),
     ("jpeg", "jpg"),
+    ("wav", "wav"),
 ])
-def test_cleanup_preserves_images_linked_from_retained_markdown(tmp_path, extension, alternate):
+def test_cleanup_preserves_evidence_linked_from_retained_markdown(tmp_path, extension, alternate):
     script = tmp_path / "scripts" / SCRIPT.name
     script.parent.mkdir()
     shutil.copyfile(SCRIPT, script)
@@ -199,8 +200,8 @@ def test_cleanup_preserves_images_linked_from_retained_markdown(tmp_path, extens
         path.write_bytes(b"fixture")
         os.utime(path, (old, old))
     report.write_text(
-        f"![Clear](clear.{extension})\n"
-        f"![Overcast](<frames/over cast.{alternate}>)\n"
+        f"[Pierwszy dowód](clear.{extension})\n"
+        f"[Drugi dowód](<frames/over cast.{alternate}>)\n"
         f'[Kabina](./frames/uj%C4%99cie%20kabiny.{extension.upper()} "Kadr")\n'
         f"![Tył](frames/rear view.{alternate.upper()})\n"
         f"![Zdalne](https://example.com/remote.{extension})\n"
@@ -291,16 +292,17 @@ def test_cleanup_filters_invalid_latest_image_paths(tmp_path, apk_cleanup):
     kept = output / "ujęcie #100%.jpg"
     unrelated = output / "unrelated.jpg"
     binary = output / "binary.bin"
-    paths = [outside, kept, unrelated, binary]
+    wav = output / "unrelated.wav"
+    paths = [outside, kept, unrelated, binary, wav]
     old = time.time() - 4 * 86400
     for path in paths:
         path.write_bytes(b"fixture")
         os.utime(path, (old, old))
     (output / "latest.json").write_text(json.dumps({
-        "sheets": [kept.name, None, 1, "", "bad\x00.jpg", binary.name],
+        "sheets": [kept.name, None, 1, "", "bad\x00.jpg", binary.name, wav.name],
         "thumbnails": ["../../outside.jpg", str(unrelated), outside.as_uri()],
     }), encoding="utf-8")
 
-    assert "other: 2 files" in cleanup()
+    assert "other: 3 files" in cleanup()
     assert outside.read_bytes() == kept.read_bytes() == b"fixture"
-    assert not unrelated.exists() and not binary.exists()
+    assert all(not path.exists() for path in (unrelated, binary, wav))

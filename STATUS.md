@@ -5985,3 +5985,26 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sprawdzono cztery zestawy rundy 234, archiwalny ślad playera Win64 40 t i dwie jego mutacje, obejrzano plansze DrivingLab High clear i overcast. WYNIKI.md, pomiary, wejścia i logi skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 81 kopii i 18 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b876-s25` i odbiór śladów oraz kadrów według WYNIKI.md.
+
+## codex-b877-s25 · retencja dowodów WAV
+
+- Krok 1. Przeczytano reguły, rundę 235, decyzję o retencji w HANDOVER i historię skryptu. B-877 jest otwarte. Parser Markdown obejmuje PNG/JPEG, a rejestr audytu mapy ma osobną regułę.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_cleanup_artifacts.py -k wav` po dodaniu próby regresji.
+
+- Krok 2. Próba CLI WAV wykazała przed poprawką 7 kandydatów przy oczekiwanych 3. Obejmuje zwykły odnośnik, spacje, kodowanie procentowe, .WAV, zdalny URL i wyjście poza artifacts/.
+- Następny krok: rozszerzyć parser Markdown o WAV i wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_cleanup_artifacts.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Markdown chroni WAV obok PNG/JPEG. Rejestr audytu mapy zachowuje zakres obrazów. Retencja i cztery bramki GIS: 97 zaliczonych, 1 pominięty test dowiązania Windows.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 4. Zestaw audio z rundy 16: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki.
+- Następny krok z katalogu tools/perf: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
+
+- Krok 5. Zestaw tools/perf: 288 zaliczonych, kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b877-s25/proba.py` po przygotowaniu odtwarzalnej próby z nagraniami rundy 172.
+
+- Krok 6. Próba na kopiach rundy 172: plany 0/4/4 → 0/4/2. Po wykonaniu pozostały 3/3 podlinkowane dowody ze zgodnym SHA-256 i 2/2 odczyty WAV. Obejrzano planszę pomiarów i archiwalne kadry High clear oraz overcast.
+- Następny krok: skopiować raport i dowody do centralnych artefaktów poleceniem `Copy-Item -LiteralPath $pliki -Destination $cel` i porównać SHA-256.
+
+- Krok 7. Opublikowano WYNIKI.md, skrypt próby i dowody. Zweryfikowano 10/10 SHA-256 kopii i 10/10 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b877-s25`, potem próba odbiorowa według WYNIKI.md.
