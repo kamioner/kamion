@@ -5800,3 +5800,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77. Testy celowane 247 zaliczonych, 6 pominiętych. Obejrzano obie plansze porównawcze High clear i overcast, również po poprawieniu czytelności podpisów.
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-backlog-r225-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` i porównanie SHA-256 kopii.
+
+- Krok 5. Zapisano WYNIKI.md z B-857 i B-858, kryteriami odbioru i poleceniami dla lidera. Kopia centralna zgodna dla 208 plików według SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r225-s25/WYNIKI.md'` i zlecenie B-857 oraz B-858 na osobnych gałęziach.
