@@ -161,12 +161,14 @@ def _paired_annotation(annotations,ref,render_sha,lighting):
             for index, polygon in enumerate(polygons):
                 if not _has_polygon_area(polygon):
                     invalid_polygons.append(f'{panel}.{label}[{index}] has zero area')
-    result.update(masks=masks,mask_signature=digest_json(masks),review_note=record.get('review_note',''))
+    review_note = record.get('review_note', '')
+    result.update(masks=masks,mask_signature=digest_json(masks),review_note=review_note)
     if invalid_polygons:
         return {**result, 'status': 'INVALID_MASK_GEOMETRY', 'invalid_polygons': invalid_polygons}
     if ref.get('pose_confidence') not in ('A','B'):return {**result,'status':'EXCLUDED_POSE'}
     if record.get('reviewed') is not True:return {**result,'status':'UNREVIEWED'}
-    if not record.get('review_note'):return {**result,'status':'MISSING_REVIEW_NOTE'}
+    if not isinstance(review_note, str) or not review_note.strip():
+        return {**result, 'status': 'MISSING_REVIEW_NOTE'}
     if lighting not in ('clear','overcast','lowsun','dusk') or record.get('reference_lighting')!=lighting:
         return {**result,'status':'LIGHTING_MISMATCH'}
     return {**result,'status':None}

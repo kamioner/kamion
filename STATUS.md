@@ -5847,3 +5847,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Regresja na bazie: 12 błędnych kwalifikacji, 14 kontroli poprawnych. Sonda CLI potwierdziła te wyniki w 26 kompozycjach High clear i overcast na archiwalnych kadrach Dojlid.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b864-s25/proba.py po`.
+
+- Krok 3. Kwalifikacja wymaga tekstu z treścią po `strip()`. Diagnostyka zachowuje wartość wejściową i pomiary. Zaktualizowano ADR 0111.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_photometry.py tests/gis/test_sbs_gate3.py tests/gis/test_sbs_report.py tests/gis/test_sbs_pairs.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie audio, perf i sonda po poprawce.
