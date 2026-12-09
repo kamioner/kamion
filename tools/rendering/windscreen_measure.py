@@ -4,9 +4,10 @@ uv run --no-project --with numpy --with pillow python tools/rendering/windscreen
 For acceptance, append --tier High --lighting clear overcast --cameras cab-driver cab-dash.
 With these options every selected weather must have both PNGs for every selected
 camera, and all selected frames must be fully opaque and have the same
-dimensions. For 16-bit RGB PNGs with tRNS or 16-bit PNGs with an alpha channel,
-add --with rasterio before python in the uv command. Native 16-bit grayscale
-samples are scaled to the nearest 8-bit value for comparison. Identical RGB
+dimensions. For 16-bit PNGs other than plain grayscale, add --with rasterio
+before python in the uv command. Native 16-bit color samples are rounded to the
+nearest 8-bit value using (v + 128) // 257 for fingerprints, metrics and previews.
+Grayscale is expanded to three identical channels. Identical normalized RGB
 frames may appear on both sides only within the same weather and camera pair.
 Without the options, the tool discovers available pairs,
 including a single pair stored under matching <Tier>-<lighting> directories.
@@ -38,7 +39,7 @@ from PIL import Image
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.png_opacity import has_transparent_pixels
+from scripts.png_opacity import has_transparent_pixels, is_16bit_png, read_native_rgb16
 
 REFERENCE_WIDTH, REFERENCE_HEIGHT = 2340, 1080
 
@@ -50,18 +51,23 @@ REGIONS = {
 }
 
 
-def comparison_rgb(image):
+def comparison_rgb(image, path, native_16bit):
+    if not native_16bit:
+        return np.asarray(image.convert("RGB"))
     if image.mode == "I;16":
-        # Scale the full range; Pillow's direct conversion clips above 255.
-        native = np.asarray(image, dtype=np.uint32)
-        gray = ((native + 128) // 257).astype(np.uint8)
-        return Image.fromarray(gray).convert("RGB")
-    return image.convert("RGB")
+        native = np.asarray(image)[..., None]
+    else:
+        native = read_native_rgb16(path).transpose(1, 2, 0)
+    # Promote before adding 128 to avoid overflowing the brightest samples.
+    rgb = ((native.astype(np.uint32) + 128) // 257).astype(np.uint8)
+    return np.broadcast_to(rgb, (*rgb.shape[:2], 3))
 
 
 def load(p):
-    with Image.open(p) as image:
-        return np.asarray(comparison_rgb(image), dtype=np.float32) / 255.0
+    with p.open("rb") as stream:
+        native_16bit = is_16bit_png(stream)
+        with Image.open(stream, formats=("PNG",)) as image:
+            return comparison_rgb(image, p, native_16bit).astype(np.float32) / 255.0
 
 
 def lin(a):
@@ -139,16 +145,21 @@ def png_info(path, *, fingerprint_pixels, require_opaque):
         with path.open("rb") as stream:
             validate_png_chunks(stream)
             stream.seek(0)
+            native_16bit = is_16bit_png(stream)
             with Image.open(stream, formats=("PNG",)) as image:
                 image.load()
                 if require_opaque and has_transparent_pixels(image, stream, path):
                     raise ValueError("PNG must be fully opaque")
-                fingerprint = sha256(comparison_rgb(image).tobytes()).digest() if fingerprint_pixels else None
+                fingerprint = None
+                if fingerprint_pixels or native_16bit:
+                    rgb = comparison_rgb(image, path, native_16bit)
+                    if fingerprint_pixels:
+                        fingerprint = sha256(rgb.tobytes()).digest()
                 return image.size, fingerprint
     except (OSError, SyntaxError, Image.DecompressionBombError) as error:
         raise ValueError(f"cannot read PNG ({error})") from error
     except ImportError as error:
-        raise ValueError("native 16-bit PNG opacity check requires rasterio") from error
+        raise ValueError("native 16-bit PNG decoding requires rasterio") from error
 
 
 def validated_pairs(before, after, *, expected_cases=None, cameras=REGIONS):

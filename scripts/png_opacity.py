@@ -35,6 +35,12 @@ def native_rgb_signature(frame, path, native_16bit):
         return frame.size, 8, sha256(frame.tobytes()).digest()
 
     # Pillow drops the low bytes of RGB16 during decode. Keep them for identity only.
+    rgb = read_native_rgb16(path)
+    return frame.size, 16, sha256(rgb.tobytes()).digest()
+
+
+def read_native_rgb16(path):
+    """Return native RGB bands in planar order, expanding grayscale to RGB."""
     import rasterio
     from rasterio.errors import NotGeoreferencedWarning
 
@@ -42,8 +48,7 @@ def native_rgb_signature(frame, path, native_16bit):
         warnings.simplefilter("ignore", NotGeoreferencedWarning)
         with rasterio.open(path, driver="PNG") as png:
             bands = (1, 1, 1) if png.count < 3 else (1, 2, 3)
-            rgb = png.read(bands)
-    return frame.size, 16, sha256(rgb.tobytes()).digest()
+            return png.read(bands)
 
 
 def _has_transparent_pixels_16bit(path, color_key):

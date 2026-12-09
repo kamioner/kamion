@@ -283,6 +283,65 @@ def write_16bit_frame(path, size, samples, *, alpha=False, color_key=None):
                      + chunk(b"IDAT", pixels) + chunk(b"IEND", b""))
 
 
+@pytest.mark.parametrize("alpha", [False, True], ids=["rgb16", "rgba16"])
+def test_native_color_16bit_rounds_each_channel(tmp_path, alpha):
+    path = tmp_path / "color.png"
+    samples = (129, 32768, 65535)
+    write_16bit_frame(path, (2, 1), (*samples, 65535) if alpha else samples, alpha=alpha)
+
+    expected = np.array([[[1, 128, 255], [1, 128, 255]]], dtype=np.uint8)
+    _, fingerprint = windscreen_measure.png_info(path, fingerprint_pixels=True, require_opaque=True)
+    assert fingerprint == sha256(expected.tobytes()).digest()
+    np.testing.assert_array_equal(windscreen_measure.load(path), expected.astype(np.float32) / 255)
+
+
+@pytest.mark.parametrize("source_light,target_light", [("clear", "overcast"), ("overcast", "clear")])
+@pytest.mark.parametrize("alpha", [False, True], ids=["rgb16", "rgba16"])
+def test_acceptance_normalizes_color_and_grayscale_png16(
+    tmp_path, monkeypatch, capsys, source_light, target_light, alpha
+):
+    before, after, out, fresh = (tmp_path / name for name in ("before", "after", "out", "fresh"))
+    size = (192, 108)
+    lighting = ("clear", "overcast")
+    cameras = ("cab-driver", "cab-dash")
+    samples = {light: gray * 257 - 100 for light, gray in zip(lighting, (96, 128))}
+    for light in lighting:
+        for root in (before, after):
+            driver = write_frame(root, f"High-{light}", "cab-driver", size)
+            sample = samples[light] + (514 if root == before and light == source_light else 0)
+            Image.fromarray(np.full(size[::-1], sample, dtype=np.uint16)).save(driver)
+            write_frame(root, f"High-{light}", "cab-dash", size, gray=150 + lighting.index(light))
+
+    args = ["windscreen_measure", str(before), str(after), str(out), "--tier", "High",
+            "--lighting", *lighting, "--cameras", *cameras]
+    monkeypatch.setattr(sys, "argv", args)
+    windscreen_measure.main()
+    baseline = {path.name: sha256(path.read_bytes()).digest() for path in out.iterdir()}
+    assert len(baseline) == 9
+    assert len((out / "measure.txt").read_text(encoding="utf-8").splitlines()) == 5
+
+    target = after / f"High-{target_light}" / "cab-driver.png"
+    opacity = (65535,) if alpha else ()
+    write_16bit_frame(target, size, (samples[target_light],) * 3 + opacity, alpha=alpha)
+    windscreen_measure.main()
+    assert {path.name: sha256(path.read_bytes()).digest() for path in out.iterdir()} == baseline
+    capsys.readouterr()
+
+    source = after / f"High-{source_light}" / "cab-driver.png"
+    write_16bit_frame(target, size, (samples[source_light],) * 3 + opacity, alpha=alpha)
+    for destination in (fresh, out):
+        monkeypatch.setattr(sys, "argv", [*args[:3], str(destination), *args[4:]])
+        with pytest.raises(SystemExit) as error:
+            windscreen_measure.main()
+        assert error.value.code == 2
+        captured = capsys.readouterr()
+        assert not captured.out
+        assert "duplicate RGB frame across lighting presets (after, cab-driver)" in captured.err
+        assert str(source) in captured.err and str(target) in captured.err
+        assert not fresh.exists()
+        assert {path.name: sha256(path.read_bytes()).digest() for path in out.iterdir()} == baseline
+
+
 @pytest.mark.parametrize("encoding, side, accepted", [
     ("hidden-black", "after", False),
     ("hidden-white", "after", False),
