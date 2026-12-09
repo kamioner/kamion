@@ -5458,3 +5458,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Na archiwalnych PNG High clear i overcast kontrola zachowała pełne metryki. Obie kopie na każdą pogodę zmieniły kod 0 na 2 i dwa pomiary na dwa statusy duplicate_frame. Obejrzano obie plansze przed/po. Unity, import i przebudowy kafli pominięto zgodnie ze zleceniem.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b819-s25`, potem odbiór High clear i overcast według `artifacts/codex-b819-s25/WYNIKI.md`. Kafle do odświeżenia · 0.
+
+## codex-backlog-r208-s25
+
+- Krok 1. Przeczytano zasady, standard grafiki, ADR 0080 i raport rundy 207. Punkt wyjścia `cbe0226f8`, gałąź `codex-backlog-r208-s25`, zakres wyłącznie offline.
+- Następny krok. `rg --files scripts tools tests | rg 'qa|audit|metrics|check'`
