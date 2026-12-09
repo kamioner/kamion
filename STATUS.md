@@ -5890,3 +5890,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Testy walidatora, klientów CLI i cztery bramki budżetowe GIS: 588 zaliczonych (310,53 s).
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 5. Audio przez wskazany skrypt: 695 zaliczonych (174,56 s), jedno ostrzeżenie istniejącego testu Welcha dla krótkiej próbki.
+- Następny krok w `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`.
