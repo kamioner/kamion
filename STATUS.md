@@ -5455,3 +5455,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Zestaw tools/perf zaliczył 288 testów w 22,25 s.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b819-s25/proba.py`
+
+- Krok 7. Na archiwalnych PNG High clear i overcast kontrola zachowała pełne metryki. Obie kopie na każdą pogodę zmieniły kod 0 na 2 i dwa pomiary na dwa statusy duplicate_frame. Obejrzano obie plansze przed/po. Unity, import i przebudowy kafli pominięto zgodnie ze zleceniem.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b819-s25`, potem odbiór High clear i overcast według `artifacts/codex-b819-s25/WYNIKI.md`. Kafle do odświeżenia · 0.
