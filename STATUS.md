@@ -5532,3 +5532,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, ADR 0273, kod, testy, HANDOVER i raporty. W bazie `844a6c74e` jest walidacja monotoniczności, brak kontroli zgodności zegara z czasem klatki. Zapisano punkt odniesienia rundy 210.
 - Następny krok. Wdrożyć opcję w `scripts/stream-report.py`, potem `git diff -- scripts/stream-report.py`.
+
+- Krok 2. Pełna bramka przyjmuje jawny limit rozbieżności, zachowuje statystyki i raportuje największą różnicę wraz z miejscem w CSV.
+- Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_stream_report_0273.py`.
