@@ -6120,3 +6120,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, wynik rundy 243 i powiązane prace. Wytypowano do sond kontrolę integralności PNG w planszach audytu mapy oraz identyfikację klatek w pomiarze przewodów.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r244-s25/proba.py.
+
+- Krok 2. B-894 potwierdzone w sheets i montage dla 4 wadliwych wejść. B-895 potwierdzone dla 4 par RGB16 różniących się dolnym bitem. Deduplikacja objęła 1403 raporty, w tym 241 dostępnych rund 1–243.
+- Następny krok: Get-Content artifacts/codex-backlog-r244-s25/dowody/pytest.log, następnie zapisać i skopiować WYNIKI.md z dowodami.
