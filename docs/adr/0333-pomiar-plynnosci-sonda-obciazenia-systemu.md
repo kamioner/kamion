@@ -131,6 +131,11 @@ Wnioski:
   z plikiem, fizyczną linią CSV, polem i wartością. Żądany JSON zastępuje wcześniejszy raport
   diagnozą bez liczników D69.
 
+- B-840. W obu formatach CSV znaczniki `t_s` na zegarze playera muszą być niemalejące w kolejności
+  rekordów, także poza oknem analizy. Równe znaczniki są poprawne. Cofnięcie daje kod 2 oraz
+  `nonmonotonic_frame_timestamp` ze ścieżką, fizyczną linią początku bieżącego rekordu oraz poprzednim
+  i bieżącym czasem na zegarze playera. Żądany JSON zastępuje wcześniejszy raport samą diagnozą.
+
 - B-618. W wybranym pliku klatek (`frames.csv` albo `frametimes.csv`) i w CSV sondy każde pole odczytywane
   przez atrybucję może wystąpić w nagłówku najwyżej raz. Walidacja każdego nagłówka poprzedza odczyt
   jego wierszy. Powtórzenie zwraca kod 2 i `duplicate_csv_columns` z nazwą pliku i listą powielonych pól.

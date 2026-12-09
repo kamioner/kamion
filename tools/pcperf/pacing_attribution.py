@@ -91,6 +91,16 @@ class FrameTimestampError(ValueError):
                          "player time; only the first frames.csv record may precede the recording start")
 
 
+class FrameTimestampOrderError(ValueError):
+    def __init__(self, path: Path, line: int, previous_t_s: float, current_t_s: float):
+        self.path = path
+        self.line = line
+        self.previous_t_s = previous_t_s
+        self.current_t_s = current_t_s
+        super().__init__(f"{path}: CSV line {line}: t_s moved backwards from {previous_t_s!r} s "
+                         f"to {current_t_s!r} s on the player clock")
+
+
 class DuplicateCsvColumnsError(ValueError):
     def __init__(self, path: Path, fields: list[str]):
         self.path = path
@@ -231,6 +241,7 @@ def read_frames(run: Path, t_min: float = 0.0, t_max: float = math.inf) -> list[
                 # Boot diagnostics already use the player clock.
                 shift = window_start_s(run) if name == "frames.csv" else 0.0
                 first_lines: dict[int, int] = {}
+                previous_t = None
                 for index, (line, row) in enumerate(read_csv_records(rows, p, header)):
                     if "frame" in row:
                         frame_value = row["frame"]
@@ -250,6 +261,9 @@ def read_frames(run: Path, t_min: float = 0.0, t_max: float = math.inf) -> list[
                     t += shift
                     if not math.isfinite(t) or t < 0:
                         raise FrameTimestampError(p, line, timestamp)
+                    if previous_t is not None and t < previous_t:
+                        raise FrameTimestampOrderError(p, line, previous_t, t)
+                    previous_t = t
                     if not t_min <= t <= t_max:
                         continue
                     value = row.get("frame_ms")
@@ -435,6 +449,10 @@ def main(argv=None) -> int:
     except FrameTimestampError as exc:
         return report_error(a.json, "invalid_frame_timestamp", str(exc),
                             path=str(exc.path), line=exc.line, field="t_s", value=exc.value)
+    except FrameTimestampOrderError as exc:
+        return report_error(a.json, "nonmonotonic_frame_timestamp", str(exc),
+                            path=str(exc.path), line=exc.line, field="t_s",
+                            previous_t_s=exc.previous_t_s, current_t_s=exc.current_t_s)
     except FrameDurationError as exc:
         return report_error(a.json, "invalid_frame_ms", str(exc),
                             path=str(exc.path), line=exc.line, field="frame_ms", value=exc.value)

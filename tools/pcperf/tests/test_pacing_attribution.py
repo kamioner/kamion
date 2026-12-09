@@ -119,6 +119,41 @@ def test_duplicate_frame_anywhere_replaces_gate_report(tmp_path, capsys, name, s
 
 @pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
 @pytest.mark.parametrize("has_frame", [False, True])
+@pytest.mark.parametrize("t_min, contended", [("10", 1), ("11.1", 0)])
+def test_backwards_frame_timestamp_replaces_gate_report(tmp_path, capsys, name, shift, has_frame,
+                                                       t_min, contended):
+    _write(tmp_path, [], [(11, 1, 1), (12, 25, 1)])
+    if name == "frames.csv":
+        (tmp_path / "run.json").write_text(
+            json.dumps({"recording": {"windowStartRealtime_s": shift}}), encoding="utf-8",
+        )
+    path = tmp_path / name
+    header = ("frame," if has_frame else "") + "t_s,frame_ms,note\n"
+    first = ("101," if has_frame else "") + f'{10.95 - shift:.3f},16,"start\ncontinued"\n\n'
+    second = ("102," if has_frame else "") + "{:.3f},100,slow\n"
+    third = ("103," if has_frame else "") + f"{11.5 - shift:.3f},16,end\n"
+    path.write_text(header + first + second.format(11.05 - shift) + third, encoding="utf-8")
+    output = tmp_path / "pacing.json"
+    args = [str(tmp_path), "--offset-s", "0", "--t-min", t_min, "--json", str(output)]
+    assert pa.main(args) == 0
+    valid_report = json.loads(output.read_text(encoding="utf-8"))
+    assert (valid_report["slow_clean"], valid_report["slow_contended"]) == (0, contended)
+    capsys.readouterr()
+
+    path.write_text(header + first + second.format(10.94 - shift) + third, encoding="utf-8")
+    assert pa.main(args) == 2
+    captured = capsys.readouterr()
+    error = f"{path}: CSV line 5: t_s moved backwards from 10.95 s to 10.94 s on the player clock"
+    assert captured.out == ""
+    assert captured.err == f"nonmonotonic_frame_timestamp: {error}\n"
+    assert json.loads(output.read_text(encoding="utf-8")) == {
+        "status": "nonmonotonic_frame_timestamp", "error": error, "path": str(path),
+        "line": 5, "field": "t_s", "previous_t_s": 10.95, "current_t_s": 10.94,
+    }
+
+
+@pytest.mark.parametrize("name, shift", [("frametimes.csv", 0), ("frames.csv", 10)])
+@pytest.mark.parametrize("has_frame", [False, True])
 def test_equal_timestamps_remain_distinct_frames(tmp_path, name, shift, has_frame):
     if name == "frames.csv":
         (tmp_path / "run.json").write_text(
