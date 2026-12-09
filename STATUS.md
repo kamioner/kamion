@@ -5619,3 +5619,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. tools-perf — kod 0, 288 passed in 23.89s.
 - Następny krok. Sprawdzić git diff --check cf35125b6, sporządzić raport WYNIKI.md i skopiować dowody do centralnych artifacts.
+
+- Krok 9. Opublikowano raport i dowody w `artifacts/codex-b832-s25/`, sprawdzono kopie SHA-256 i `git diff --check`. Unity i przebudowy kafli: 0. Odbiór offline zaliczony.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b832-s25`, potem `wgpy.cmd -X utf8 -B tools/pcperf/sweep/analyze.py <kopia-serii-D83>` dla kontroli i obu kolejności powtórzonego skrótu według WYNIKI.md.
