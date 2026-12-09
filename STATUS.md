@@ -5714,3 +5714,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 5. Gate 3: 294 zaliczone, 6 warunkowo pominiętych. GIS: 77 zaliczonych. Audio: 683, ostrzeżenie Welcha w istniejącym teście `voice_qa`. Perf: 288 zaliczonych. `check` widzi 46 póz, `list` podaje 1280 × 960 px. Obejrzano też archiwalną parę High tej samej kamery.
 - Raport, sonda i dowody skopiowane do `artifacts/codex-b845-s25/` w katalogu głównym i sprawdzone SHA-256. Unity, player, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b845-s25`, z kontrolą High clear/overcast przed i po według `artifacts/codex-b845-s25/WYNIKI.md`.
+
+## codex-b847-s25 · publikacja pomiarów lamp
+
+- Krok 1. Sprawdzono rundę 220, raporty i HANDOVER, historię skryptu, procedurę B-067 i ADR 0197/0297. B-847 jest otwarty. Skrypt otwiera docelowy CSV przed pomiarem.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/rendering/test_b067_measure.py` na kodzie bazowym.
