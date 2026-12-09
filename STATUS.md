@@ -6106,3 +6106,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono czystą gałąź na bazie `a03b6f74d`, zasady repozytorium i raport rundy 242. Rozpoczęto przegląd walidatorów offline i deduplikację w archiwum.
 - Następny krok: `rg -n 'native_rgb_signature|pixel_key|PLTE' scripts` i porównanie kandydatów z raportami.
+
+- Krok 2. Sondy N-2 odtworzyły 4/4 fałszywe zaliczenia palety i 2/2 fałszywe odrzucenia odrębnych RGB16 na kopiach kadrów High. Obie kontrole z oryginalnymi kadrami przeszły.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
