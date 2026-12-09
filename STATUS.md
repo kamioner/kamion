@@ -5509,3 +5509,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raporty i historię. B-824 występuje w raporcie rundy 209. Kod Gate 3 kontroluje kopie między pogodami, a poprawka B-822 dotyczy osobnego narzędzia.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_editor_renders.py`
+
+- Krok 2. Dodano grupowanie kopii RGB w obrębie tieru i pogody, diagnostykę w JSON i Markdown, testy CLI i aktualizację ADR 0103.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`

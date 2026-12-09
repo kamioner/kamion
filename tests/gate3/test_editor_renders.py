@@ -158,6 +158,94 @@ def test_editor_weather_evidence(tmp_path, case, code, pairs_checked):
 
 
 @pytest.mark.parametrize(
+    "tiers, lights, copied_lights, third_render",
+    [
+        ("High", "clear,overcast", (), None),
+        ("High", "clear,overcast", ("clear",), None),
+        ("High", "clear,overcast", ("overcast",), None),
+        ("High", "clear,overcast", ("clear", "overcast"), None),
+        ("High", "overcast", ("overcast",), "different"),
+        ("High", "overcast", ("overcast",), "copy"),
+        ("High", "clear", (), "dimensions"),
+        ("High", "clear", (), "transparent"),
+        ("High", "clear", (), "unreadable"),
+        ("Low,High", "clear", (), None),
+    ],
+)
+@pytest.mark.usefixtures("valid_audit")
+def test_unique_editor_frames(tmp_path, tiers, lights, copied_lights, third_render):
+    cameras = ["Route_A", "Route_B"] + (["Route_C"] if third_render else [])
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text(json.dumps({
+        "cameras": [{"id": camera} for camera in cameras],
+    }), encoding="utf-8")
+    for tier in tiers.split(","):
+        for light in lights.split(","):
+            folder = tmp_path / "renders" / f"{tier}-{light}"
+            folder.mkdir(parents=True)
+            shade = 128 if light == "clear" else 196
+            original = Image.new("RGB", (4, 4), (shade,) * 3)
+            original.save(folder / "route-a.png")
+            if light in copied_lights:
+                original.convert("RGBA").save(folder / "route-b.png", compress_level=0)
+            else:
+                Image.new("RGB", (4, 4), (shade + 15,) * 3).save(folder / "route-b.png")
+            third = folder / "route-c.png"
+            if third_render == "unreadable":
+                third.write_bytes(b"broken PNG")
+            elif third_render == "transparent":
+                Image.new("RGBA", (4, 4), (shade, shade, shade, 254)).save(third)
+            elif third_render == "dimensions":
+                Image.new("RGB", (2, 8), (shade,) * 3).save(third)
+            elif third_render == "copy":
+                original.save(third)
+            elif third_render == "different":
+                Image.new("RGB", (4, 4), (shade + 30,) * 3).save(third)
+
+    cli = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), "--repo", str(tmp_path), "--out", str(tmp_path),
+         "--phone-dir", str(tmp_path / "phone"), "--region", "test",
+         "--tiers", tiers, "--lightings", lights],
+        capture_output=True, text=True, check=False,
+    )
+    skipped = third_render in ("transparent", "unreadable")
+    assert cli.returncode == int(bool(copied_lights) or skipped), cli.stdout + cli.stderr
+    result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
+    report = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
+    checks = result["checks"]
+    expected_count = len(cameras) * len(lights.split(",")) * len(tiers.split(","))
+    assert checks["editor_renders_complete"]["rendered"] == expected_count
+    assert checks["editor_renders_opaque"]["verdict"] == ("FAIL" if third_render == "transparent" else "PASS")
+    assert checks["frame_exposure"]["verdict"] == ("FAIL" if third_render == "unreadable" else "PASS")
+    if "clear,overcast" == lights:
+        assert checks["editor_weather_pairs"]["pairs_checked"] == len(cameras)
+        assert checks["editor_weather_pairs"]["verdict"] == "PASS"
+    else:
+        assert "editor_weather_pairs" not in checks
+    assert all((tmp_path / result["sheets"][camera]["sheet"]).is_file() for camera in cameras)
+
+    check = checks["unique_editor_frames"]
+    assert check["frames_checked"] == expected_count - int(skipped)
+    assert check["verdict"] == ("FAIL" if copied_lights else "PASS")
+    duplicate_ids = cameras if third_render == "copy" else cameras[:2]
+    assert check["duplicates"] == [
+        {"tier": "High", "lighting": light, "size": [4, 4], "frames": [
+            {"camera": camera, "path": f"High-{light}/{camera.lower().replace('_', '-')}.png"}
+            for camera in duplicate_ids
+        ]}
+        for light in copied_lights
+    ]
+    for light in copied_lights:
+        line, = [line for line in report.splitlines() if f"FAIL `High-{light}`: identical RGB" in line]
+        for camera in duplicate_ids:
+            path = f"High-{light}/{camera.lower().replace('_', '-')}.png"
+            assert f"`{camera}` (`{path}`)" in line
+        if third_render == "different":
+            assert "Route_C" not in line
+
+
+@pytest.mark.parametrize(
     "case, audit_status, code",
     [
         ("valid", None, 0),
@@ -258,7 +346,7 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
         assert "audit_input" not in checks
         mesh_check = checks["meshes_normals_uv"]
         assert mesh_check["verdict"] == overall
-        assert len(checks) == 9
+        assert len(checks) == 10
         assert mesh_check["meshes_checked"] == summary["checked"]
         assert mesh_check["missing_normals"] == summary["missing_normals"]
         assert mesh_check["nan"] == summary["nan"]

@@ -137,6 +137,14 @@ A non-opaque render fails Gate 3. Both reports identify the camera, tier, lighti
 relative path and minimum alpha. The sheet marks the rejected panel and the report
 omits that render from exposure and weather-pair measurements.
 
+For each requested tier and lighting, the report also groups readable, opaque
+required editor renders by native dimensions and decoded RGB pixels before
+resizing. A group shared by multiple camera IDs fails Gate 3, including in
+single-weather reports. JSON and Markdown list each group with its tier,
+lighting, dimensions, camera IDs and relative paths. Matching frames across
+tiers are allowed. The presence counts and comparison sheets still include
+the duplicate renders.
+
 ## Licences, coverage and consequences
 
 Every photo is recorded in `docs/refs/sbs-gate3-attribution.md`, linked by LICENSES
