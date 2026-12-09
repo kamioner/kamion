@@ -5578,3 +5578,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed zmianą: przy `data` 96 001 B (ramka 2 B) i 192 002 B (ramka 4 B) oba tryby zwróciły kod 0. Poprawne kontrole PCM16 i PCM8 także dały 0.
 - Następny krok. Sprawdzić format i rozmiar ramki w `tools/audio/clip_audit.py`, potem `git diff --check`.
+
+- Krok 3. Ścisły audyt sprawdza poprawność rozmiaru ramki w `fmt ` oraz podzielność `data` dla PCM i WAVE_FORMAT_EXTENSIBLE PCM. Testy `test_clip_audit.py`: 106 zaliczonych (10,71 s), w tym regresje PCM8 z padem, OGG i ucięcia B-667.
+- Następny krok. `pwsh -File artifacts/codex-b830-s25/proba.ps1 po`, następnie pełne testy audio, GIS i perf.

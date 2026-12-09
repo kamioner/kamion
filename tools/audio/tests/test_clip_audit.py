@@ -455,6 +455,87 @@ def test_strict_wav_integrity(tmp_path, monkeypatch, capsys, variant, errors):
 
 
 @pytest.mark.parametrize(
+    ("wav_format", "subtype", "channels", "frames", "remainder", "bad_align", "error"),
+    [
+        ("WAV", "PCM_16", 1, 48000, 0, None, ""),
+        ("WAV", "PCM_16", 2, 48000, 0, None, ""),
+        ("WAV", "PCM_U8", 1, 47999, 0, None, ""),
+        ("WAV", "PCM_16", 1, 48000, 1, None,
+         "data chunk declares 96001 bytes, not a multiple of PCM frame size 2 bytes"),
+        ("WAV", "PCM_16", 2, 48000, 2, None,
+         "data chunk declares 192002 bytes, not a multiple of PCM frame size 4 bytes"),
+        ("WAVEX", "PCM_16", 2, 48000, 2, None,
+         "data chunk declares 192002 bytes, not a multiple of PCM frame size 4 bytes"),
+        ("WAVEX", "PCM_24", 2, 48000, 0, None, ""),
+        ("WAV", "PCM_16", 2, 48000, 2, 2,
+         "fmt chunk declares a PCM frame size of 2 bytes, expected 4 bytes"),
+        ("WAV", "PCM_16", 1, 48000, 0, 0,
+         "fmt chunk declares a PCM frame size of 0 bytes, expected 2 bytes"),
+        ("WAVEX", "FLOAT", 2, 48000, 0, None, ""),
+    ],
+)
+def test_wav_pcm_frame_integrity(
+    tmp_path, monkeypatch, capsys, wav_format, subtype, channels, frames, remainder, bad_align, error,
+):
+    audio = tmp_path / "Audio"
+    probe = audio / "Generated/Clips/sfx/a_probe.wav"
+    reference = probe.with_name("z_reference.wav")
+    probe.parent.mkdir(parents=True)
+    manifest = audio / "ElevenLabs/el_manifest.json"
+    manifest.parent.mkdir()
+    manifest.write_text('{"clips": [], "sfx": []}', encoding="utf-8")
+    sf.write(probe, np.zeros((frames, channels)), RATE, format=wav_format, subtype=subtype)
+    sf.write(reference, np.zeros(RATE), RATE, subtype="PCM_16")
+    wav = bytearray(probe.read_bytes())
+    if remainder:
+        data_offset = wav.index(b"data", 36)
+        size = struct.unpack_from("<I", wav, data_offset + 4)[0] + remainder
+        wav.extend(bytes(remainder + size % 2))
+        struct.pack_into("<I", wav, data_offset + 4, size)
+        struct.pack_into("<I", wav, 4, len(wav) - 8)
+    if bad_align is not None:
+        assert wav[12:16] == b"fmt "
+        struct.pack_into("<H", wav, 32, bad_align)
+    probe.write_bytes(wav)
+
+    output = tmp_path / "audit.csv"
+    args = ["clip_audit.py", "--output", str(output)]
+    monkeypatch.setattr(clip_audit, "ROOT", tmp_path)
+    monkeypatch.setattr(clip_audit, "AUDIO", audio)
+    monkeypatch.setattr(sys, "argv", args + ["--strict"])
+    if error:
+        with pytest.raises(SystemExit) as exc:
+            clip_audit.main()
+        assert exc.value.code == 1
+    else:
+        clip_audit.main()
+
+    captured = capsys.readouterr()
+    with output.open(encoding="utf-8-sig", newline="") as stream:
+        rows = {Path(row["path"]).name: row for row in csv.DictReader(stream)}
+    assert rows[reference.name]["frames"] == "48000"
+    row = rows[probe.name]
+    if error:
+        assert f"{probe.relative_to(tmp_path).as_posix()}: {error}" in captured.err
+        assert error in row["wav_integrity_error"]
+        assert row["flags"] == "invalid_wav"
+        assert all(not row[field] for field in ("frames", "duration_s", "true_peak_dbtp", "rms_dbfs", "sha256"))
+    else:
+        assert captured.err == ""
+        assert row["frames"] == str(frames)
+
+    if remainder and bad_align is None:
+        monkeypatch.setattr(sys, "argv", args)
+        clip_audit.main()
+        assert capsys.readouterr().err == ""
+        with output.open(encoding="utf-8-sig", newline="") as stream:
+            row = next(csv.DictReader(stream))
+        assert Path(row["path"]).name == probe.name
+        assert row["frames"] == str(frames)
+        assert "invalid_wav" not in row["flags"]
+
+
+@pytest.mark.parametrize(
     ("failure", "strict", "stale_output", "with_reference"),
     [
         ("fmt", True, False, True),
