@@ -24,7 +24,8 @@ def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label
     directory.mkdir()
     report = {
         "system": {} if api is None else {"graphicsApi": api, **HARDWARE},
-        "metrics": {"frames_window": frames, "frame_ms": {"p99": p99}},
+        "metrics": {"frames_window": frames, "frame_ms": {"p99": p99}, "warmup_s": 5},
+        "options": {"seconds": 90},
         "verdict": verdict,
     }
     if build_label is not None:
@@ -1251,3 +1252,95 @@ def test_exe_identity_is_checked_independently_of_content(
         assert "pole 'exeSha256'" in output
     if exe_status != "ZGODNE":
         assert "Zestaw A/B kompletny." not in output
+
+
+@pytest.mark.parametrize(("field", "difference", "repetitions"), [
+    ("options.seconds", 45, 1),
+    ("metrics.warmup_s", 15, 1),
+    ("options.seconds", 45, 2),
+    ("metrics.warmup_s", 15, 2),
+])
+def test_plan_compares_window_within_each_fps(tmp_path, monkeypatch, capsys, field, difference, repetitions):
+    for fps, seconds, warmup in ((60, 90, 5), (1000, 45, 0)):
+        for api in ("d3d11", "d3d12"):
+            for rep in range(1, repetitions + 1):
+                run = f"{api}-{fps}-r{rep}"
+                write_report(tmp_path, run, f"Direct3D{api[-2:]}", 17.5, "FAIL" if api == "d3d12" else "PASS",
+                             frames=100 + rep, build_label="abc", target_fps=fps)
+                write_meta(tmp_path, run, {**SCENE, "arguments": SCENE["arguments"] + DRIVE_ARGS,
+                                           "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+                path = tmp_path / run / "pc-report.json"
+                report = json.loads(path.read_text(encoding="utf-8"))
+                report["options"].update(seconds=seconds, warmupSeconds=2 if api == "d3d12" else 3)
+                report["metrics"]["warmup_s"] = warmup
+                path.write_text(json.dumps(report), encoding="utf-8")
+    plan = ("--expect", f"60={repetitions}", "--expect", f"1000={repetitions}")
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *plan)
+    assert code == 0
+    assert "Zestaw A/B kompletny." in output
+    assert "dla 60 FPS, options.seconds: ZGODNE. 90." in output
+    assert "dla 1000 FPS, metrics.warmup_s: ZGODNE. 0." in output
+
+    changed = f"d3d12-60-r{repetitions}"
+    path = tmp_path / changed / "pc-report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    section, key = field.split(".")
+    original = report[section][key]
+    report[section][key] = difference
+    path.write_text(json.dumps(report), encoding="utf-8")
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *plan)
+    assert code == 2
+    for fps in (60, 1000):
+        assert f"Pokrycie trybu {fps} FPS: Direct3D11={repetitions}/{repetitions}, Direct3D12={repetitions}/{repetitions}. komplet." in output
+    assert f"dla 60 FPS, {field}: NIEZGODNE." in output
+    assert f"dla 1000 FPS, {field}: ZGODNE." in output
+    assert f"- d3d11-60-r1 (Direct3D11): {field} = {original}" in output
+    assert f"- {changed} (Direct3D12): {field} = {difference}" in output
+    assert "| d3d11-60-r1 | Direct3D11 | PASS |" in output
+    assert f"| {changed} | Direct3D12 | FAIL |" in output
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 0
+    assert field not in output
+
+
+@pytest.mark.parametrize(("before", "after", "diagnostic", "expected"), [
+    ('"options": {"seconds": 90}, ', "", "options.seconds: UNVERIFIED", 0),
+    ('"options": {"seconds": 90}', '"options": null', "options.seconds: UNVERIFIED", 0),
+    (', "warmup_s": 5', "", "metrics.warmup_s: UNVERIFIED", 0),
+    ('"options": {"seconds": 90}', '"options": []', "pole 'options' musi być obiektem", 2),
+    ('"seconds": 90', '"seconds": true', "options.seconds = true", 2),
+    ('"seconds": 90', '"seconds": 0', "options.seconds = 0", 2),
+    ('"seconds": 90', '"seconds": -4', "options.seconds = -4", 2),
+    ('"seconds": 90', '"seconds": 1e1000', "options.seconds = Infinity", 2),
+    ('"seconds": 90', '"seconds": null', "options.seconds = null", 2),
+    ('"warmup_s": 5', '"warmup_s": "5"', 'metrics.warmup_s = "5"', 2),
+    ('"warmup_s": 5', '"warmup_s": -1', "metrics.warmup_s = -1", 2),
+    ('"warmup_s": 5', '"warmup_s": NaN', "metrics.warmup_s = NaN", 2),
+    ('"warmup_s": 5', '"warmup_s": 90', "metrics.warmup_s = 90, options.seconds = 90", 2),
+    ('"warmup_s": 5', '"warmup_s": 91', "metrics.warmup_s = 91, options.seconds = 90", 2),
+    ('"options": {"seconds": 90}', '"options": {}, "options": {"seconds": 90}', "powielone pole 'options'", 2),
+    ('"seconds": 90', r'"s\u0065conds": 90, "seconds": 90', "powielone pole 'options.seconds'", 2),
+    ('"warmup_s": 5', '"warmup_s": 15, "warmup_s": 5', "powielone pole 'metrics.warmup_s'", 2),
+])
+def test_plan_validates_window_declarations(tmp_path, monkeypatch, capsys, before, after, diagnostic, expected):
+    for api in ("d3d11", "d3d12"):
+        write_report(tmp_path, api, f"Direct3D{api[-2:]}", 17.5)
+        write_meta(tmp_path, api, SCENE)
+    path = tmp_path / "d3d12/pc-report.json"
+    payload = path.read_text(encoding="utf-8")
+    assert before in payload
+    path.write_text(payload.replace(before, after, 1), encoding="utf-8")
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+    assert code == expected
+    assert diagnostic in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    assert "| d3d12 | Direct3D12 | PASS |" in output
+    if expected:
+        assert any(str(path) in line and diagnostic in line for line in output.splitlines())
+    else:
+        assert "Brak poprawnej wartości: d3d12." in output
+        assert "Pokrycie obu API kompletne." in output
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 0
+    assert diagnostic not in output

@@ -5947,3 +5947,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0291 i 0266 oraz odbiór rundy 233. W raportach, HANDOVER i historii skryptu brak wdrożenia B-874. Plan sprawdza ekran, scenę i jazdę, ale pomija czas całkowity i efektywną rozgrzewkę.
 - Następny krok po wdrożeniu porównania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
+
+- Krok 2. Plan porównuje czas i efektywną rozgrzewkę w obrębie celu FPS. Raportuje rozbieżności, brak deklaracji, wadliwe wartości i powielone klucze z zachowaniem tabeli i pokrycia. Uzupełniono ADR 0291. Testy D3D: 346 zaliczonych, w tym 21 nowych przypadków.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

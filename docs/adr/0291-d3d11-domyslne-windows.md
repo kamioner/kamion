@@ -263,3 +263,11 @@ skończoną liczbą JSON i może być ułamkowa. Brak lub nieprawidłowa wartoś
 daje kod 2 i pozostaje widoczna przy brakach w pozostałych próbach. Powielony klucz
 podlega tej samej kontroli co `display.targetFrameRate`. Tryb bez planu zachowuje
 odczyt archiwów.
+
+Od B-874 plan `--expect` porównuje `options.seconds` i efektywną rozgrzewkę
+`metrics.warmup_s` z raportów PC. Zgodność jest oceniana osobno dla każdego znanego
+celu FPS, także między powtórzeniami. Czas całkowity musi być dodatni, a rozgrzewka
+nieujemna i krótsza od czasu całkowitego. Obie wartości muszą być skończonymi liczbami
+JSON. Brak deklaracji w archiwum daje `UNVERIFIED`. Rozbieżne lub wadliwe wartości
+i powielone klucze deklaracji dają kod 2 z diagnostyką przebiegu, zachowując pokrycie
+ważnych prób i ich werdykty. Odczyt bez planu pomija tę kontrolę.
