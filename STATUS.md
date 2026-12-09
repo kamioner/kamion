@@ -5435,3 +5435,26 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na ośmiu identycznych parach wejść CLI w clear i overcast uzyskano 80/2 → 80/2, 20/0 → 36/2, 0/null → 16/2, 20/0 → 36/0. Metryki ogólne zgodne we wszystkich próbach. Obejrzano dwie plansze przed/po i archiwalną planszę High. WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b817-s25`, potem próba High clear i overcast na istniejącym imporcie C według `artifacts/codex-b817-s25/WYNIKI.md`.
+
+## codex-b819-s25 · duplikaty kadrów w pomiarze żywopłotu
+
+- Krok 1. Przeczytano zasady, raport rundy 206 i ADR 0060. HANDOVER, raporty i historia kodu potwierdzają otwarte B-819. Zachowano kopię skryptu bazowego do porównania offline.
+- Następny krok po dodaniu regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py`
+
+- Krok 2. Próba bazowa pięciu regresji dała cztery oczekiwane porażki i zaliczoną kontrolę wymiarów. CLI zwraca kod 0 dla trzech rodzajów kopii i dla identycznych próbek RGB16 pod różnymi ID.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py`
+
+- Krok 3. Wdrożono odciski pełnego kadru w natywnej rozdzielczości i z precyzją RGB16. Grupy duplikatów mają status dla każdego ID. Uzupełniono ADR 0060. Testy hedge, dark accents i wire gaps: 184 zaliczone w 131,88 s.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 4. Cztery bramki budżetowe GIS zaliczone, 77 testów w 79,41 s. Zapisano lokalny reproduktor używający archiwalnych wejść High z rundy 206.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
+
+- Krok 5. Zestaw audio przez test-audio.ps1 zaliczył 644 testy w 166,64 s, z ostrzeżeniem istniejącego przypadku voice_qa.
+- Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
+
+- Krok 6. Zestaw tools/perf zaliczył 288 testów w 22,25 s.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b819-s25/proba.py`
+
+- Krok 7. Na archiwalnych PNG High clear i overcast kontrola zachowała pełne metryki. Obie kopie na każdą pogodę zmieniły kod 0 na 2 i dwa pomiary na dwa statusy duplicate_frame. Obejrzano obie plansze przed/po. Unity, import i przebudowy kafli pominięto zgodnie ze zleceniem.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b819-s25`, potem odbiór High clear i overcast według `artifacts/codex-b819-s25/WYNIKI.md`. Kafle do odświeżenia · 0.

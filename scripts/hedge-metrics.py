@@ -6,6 +6,7 @@ Frame and mask must have identical source dimensions. A mismatched pair is repor
 An unreadable frame or mask is reported as invalid_image and does not stop the remaining pairs.
 
 With --strict, every selected camera must have a measurement and both its frame and mask must be fully opaque.
+Valid pairs for distinct camera IDs must have different native RGB frames.
 Incomplete runs still emit all results and exit with code 2.
 
 usage: python scripts/hedge-metrics.py <render dir> [ids...] [--json out] [--strict]
@@ -13,6 +14,8 @@ usage: python scripts/hedge-metrics.py <render dir> [ids...] [--json out] [--str
 import argparse
 import json
 import sys
+import warnings
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -20,9 +23,9 @@ from PIL import Image
 from scipy import ndimage
 
 try:
-    from png_opacity import has_transparent_pixels
+    from png_opacity import has_transparent_pixels, is_16bit_png
 except ModuleNotFoundError:
-    from scripts.png_opacity import has_transparent_pixels
+    from scripts.png_opacity import has_transparent_pixels, is_16bit_png
 
 IDS = ["photo-biezenstwa-ground", "hedge_a_close", "hedge_c_along", "g3a_eye_s0362", "g3a_rondo_bie_approach"]
 MIN_PIXELS = 50
@@ -40,25 +43,51 @@ def masked_rgb(frame, source_mask, sample_mask, size):
     return np.column_stack(channels) / coverage[:, None] / 255.0
 
 
-def stats(d: Path, cid: str, *, strict=False):
+def frame_fingerprint(frame, path, native_16bit):
+    if not native_16bit:
+        return frame.size, 8, sha256(frame.tobytes()).digest()
+
+    # Pillow drops the low bytes of RGB16 during decode. Keep them for identity only.
+    import rasterio
+    from rasterio.errors import NotGeoreferencedWarning
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", NotGeoreferencedWarning)
+        with rasterio.open(path, driver="PNG") as png:
+            bands = (1, 1, 1) if png.count < 3 else (1, 2, 3)
+            rgb = png.read(bands)
+    return frame.size, 16, sha256(rgb.tobytes()).digest()
+
+
+def measure_pair(d: Path, cid: str, *, strict=False):
     f, m = d / f"{cid}.png", d / f"{cid}_mask.png"
     missing = [path.name for path in (f, m) if not path.exists()]
     if missing:
-        return {"status": "missing_files", "missing_files": missing}
+        return {"status": "missing_files", "missing_files": missing}, None
     images = []
+    key = None
     for role, path in (("frame", f), ("mask", m)):
         try:
             with path.open("rb") as stream, Image.open(stream) as image:
                 if strict and has_transparent_pixels(image, stream, path):
-                    return {"status": f"non_opaque_{role}", "role": role, "file": path.name}
+                    return {"status": f"non_opaque_{role}", "role": role, "file": path.name}, None
+                check_identity = strict and role == "frame"
+                native_16bit = check_identity and is_16bit_png(stream)
                 # convert() decodes the full image and returns a copy independent of the file.
-                images.append(image.convert("RGB"))
+                rgb = image.convert("RGB")
+                images.append(rgb)
+                if check_identity:
+                    key = frame_fingerprint(rgb, path, native_16bit)
         except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
-            return {"status": "invalid_image", "role": role, "file": path.name, "error": str(error)}
+            return {"status": "invalid_image", "role": role, "file": path.name, "error": str(error)}, None
     frame, mask_image = images
     if frame.size != mask_image.size:
         return {"status": "dimension_mismatch", "frame_size": list(frame.size),
-                "mask_size": list(mask_image.size)}
+                "mask_size": list(mask_image.size)}, None
+    return stats(frame, mask_image), key
+
+
+def stats(frame, mask_image):
     size = (1024, round(mask_image.height * 1024 / mask_image.width))
     red, green, blue = np.moveaxis(np.asarray(mask_image), -1, 0)
     source_mask = (red > 0.9 * 255) & (green < 0.15 * 255) & (blue > 0.9 * 255)
@@ -82,13 +111,14 @@ if __name__ == "__main__":
     parser.add_argument("ids", nargs="*", help="camera IDs (defaults to the standard review cameras)")
     parser.add_argument("--json", type=Path, help="write the per-camera report to this file")
     parser.add_argument("--strict", action="store_true",
-                        help="require an opaque frame and mask and a measurement for every camera (exit 2 on failure)")
+                        help="require distinct opaque frames, opaque masks and a measurement per camera (exit 2 on failure)")
     args = parser.parse_intermixed_args()
 
     results = {}
+    frames = {}
     incomplete = False
     for cid in dict.fromkeys(args.ids or IDS):
-        result = stats(args.directory, cid, strict=args.strict)
+        result, key = measure_pair(args.directory, cid, strict=args.strict)
         if args.strict and "p50" not in result:
             incomplete = True
             diagnostic = result
@@ -98,7 +128,20 @@ if __name__ == "__main__":
             print(f"{cid}: {diagnostic}", file=sys.stderr)
         elif result.get("status") == "missing_files":
             result = None
+        elif key is not None:
+            frames.setdefault(key, []).append(cid)
         results[cid] = result
+
+    for cameras in frames.values():
+        if len(cameras) > 1:
+            incomplete = True
+            paths = [str(args.directory / f"{cid}.png") for cid in cameras]
+            details = ", ".join(f"{cid} ({path})" for cid, path in zip(cameras, paths))
+            print(f"duplicate RGB frames: {details}", file=sys.stderr)
+            for cid, path in zip(cameras, paths):
+                results[cid] = {"status": "duplicate_frame", "file": path, "camera_ids": cameras}
+
+    for cid, result in results.items():
         print(f"{args.directory.name:16s} {cid:26s} {result}")
     if args.json:
         args.json.write_text(json.dumps(results, indent=1), encoding="utf-8")
