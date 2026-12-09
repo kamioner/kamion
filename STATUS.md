@@ -5936,3 +5936,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Obejrzano dwie plansze High clear i overcast. Testy przez wgpy.cmd: lokalne bramki GIS 77/77, Gate 3 i D3D 363/363.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r233-s25/WYNIKI.md` i opublikować raport z dowodami w centralnych artefaktach.
+
+- Krok 4. Opublikowano WYNIKI.md z B-873 i B-874 w centralnych artefaktach. Porównano SHA-256 66 plików, sprawdzono 29 odnośników i git diff --check. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r233-s25/WYNIKI.md'`, dopisać propozycje i zlecić dwa odrębne zadania.
