@@ -5512,3 +5512,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano grupowanie kopii RGB w obrębie tieru i pogody, diagnostykę w JSON i Markdown, testy CLI i aktualizację ADR 0103.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`
+
+- Krok 3. Cały zestaw Gate 3: 263 zaliczone, 6 pominiętych, 79,05 s.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b824-s25/porownaj.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r209-s25/dowody/gate3'`
