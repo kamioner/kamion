@@ -5800,3 +5800,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77, audio 695/695 (jedno ostrzeżenie Welcha), perf 288/288.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b856-s25/sonda.py`.
+
+- Krok 5. Sonda rzeczywistego CLI wykonała 56 prób High clear/overcast przed i po poprawce. Po fatalnym błędzie nowe wyjście ma 0 plików, istniejące zachowuje 3/3 SHA-256 oraz wcześniejszą planszę odrzuconej pozy. Przy poprawnej publikacji z częściowym wykluczeniem zmieniają się 3/3 SHA-256, druga para ma `INSUFFICIENT_SAMPLE_PIXELS`. Obejrzano obie plansze porównawcze.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b856-s25`, potem kontrola High clear i High overcast według `artifacts/codex-b856-s25/WYNIKI.md`. Raport i dowody skopiowano do centralnych artefaktów, zgodność 306 SHA-256. Kafle do odświeżenia: 0.
