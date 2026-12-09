@@ -6039,3 +6039,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 735/735 z istniejącym ostrzeżeniem Welcha. WYNIKI.md z kryterium odbioru, dowodami i dwiema propozycjami statusu skopiowano do centralnych artefaktów i sprawdzono SHA. Unity 0, lista kafli do odświeżenia pusta.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b881-s25`, potem odbiór Win64 według `artifacts/codex-b881-s25/WYNIKI.md`.
+
+## codex-b883-s25 · tożsamość ujęcia Gate 3
+
+- Krok 1. Sprawdzono instrukcje, ADR 0246, HANDOVER i centralne WYNIKI. B-883 jest otwarte. Archiwalna próba w clear i overcast daje kod 0 zarówno przy poprawnym manifeście, jak i po zamianie obu par metadanych. Każdy werdykt zawiera 2 PNG i 0 problemów. Obie atrapy w tests/gate3 już zapisują pola emitowane przez runner.
+- Następny krok: `git diff -- scripts/g3_poses.py tests/gate3/test_g3_poses.py` po walidacji tożsamości i dodaniu regresji.
+
+- Krok 2. Weryfikator kojarzy wpisy OK i TIMEOUT po oczekiwanej nazwie PNG oraz sprawdza typ i wartość id i index. Dodano regresje CLI dla obu pogód i udokumentowano kontrakt w ADR 0246.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Skorygowano zdublowany dekorator parametryzacji. Ponowna próba archiwalna w obu pogodach daje kod 0 dla kontroli oraz 6 po zamianie, 2 PNG i 4 diagnozy pól na pogodę. Zweryfikowano SHA-256 PNG i logów oraz obejrzano plansze High clear i overcast.
+- Następny krok: `Get-Content artifacts/codex-b883-s25/pytest*.log -Tail 12` po zakończeniu testów.
+
+- Krok 4. Powtórzono próbę CLI po zawężeniu mapowania do tekstowej nazwy. Werdykty i SHA są zgodne z krokiem 3. Sprawdzono składnię komend odbiorowych i działanie zamiany pól w PowerShell.
+- Następny krok: `Get-Content artifacts/codex-b883-s25/pytest*.log -Tail 12`, potem opublikować WYNIKI.md wraz z dowodami.
+
+- Krok 5. Końcowy odbiór Gate 3 i czterech budżetów GIS: 216 zaliczonych, 6 pominiętych na Windows. Pełny zestaw Gate 3 z budżetami: 475 zaliczonych, 6 pominiętych. Audio: 738 zaliczonych. Perf: 288 zaliczonych. Raport i dowody skopiowano do centralnych artefaktów, sprawdzono 10/10 SHA-256 kopii. Świeże kadry Win64 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b883-s25`, potem próba Development Win64 według `artifacts/codex-b883-s25/WYNIKI.md`.
