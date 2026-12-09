@@ -6008,3 +6008,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md, skrypt próby i dowody. Zweryfikowano 10/10 SHA-256 kopii i 10/10 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b877-s25`, potem próba odbiorowa według WYNIKI.md.
+
+## codex-b880-s25
+
+- Krok 1. Przeczytano zasady, ADR 0066 i raport rundy 236. B-880 pozostaje otwarte: `summarize.py` liczy czytelne rekordy per ujęcie, a raporty opisują reprodukcję.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b880-s25/proba.py przed` po przygotowaniu kopii wejść Commons.
