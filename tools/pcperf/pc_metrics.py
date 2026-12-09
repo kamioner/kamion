@@ -791,13 +791,16 @@ def evaluate(r: Run, budget: dict[str, Any] | None, cls_name: str | None, warmup
         report["reference_machine"] = is_reference_machine(r.run, budget)
         for c in cls.get("checks", []):
             metric = c["metric"]
+            number_fields = ("max",)
             if metric in ("frames_over_count", "frames_over_pct"):
-                threshold = c.get("threshold_ms")
-                if type(threshold) not in (int, float) or not -sys.float_info.max <= threshold <= sys.float_info.max:
+                number_fields = ("threshold_ms", "max")
+            for field in number_fields:
+                number = c.get(field)
+                if type(number) not in (int, float) or not -sys.float_info.max <= number <= sys.float_info.max:
                     source = f"{budget_path}: " if budget_path is not None else ""
                     raise FormatError(
                         f"{source}klasa {cls_name!r}, metryka {metric}: "
-                        "threshold_ms musi być skończoną liczbą JSON"
+                        f"{field} musi być skończoną liczbą JSON"
                     )
             v = metric_value(a, c)
             counter, _, statistic = metric.partition(".")
