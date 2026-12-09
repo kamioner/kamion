@@ -5575,3 +5575,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0266, HANDOVER i raport rundy 212. B-829 nadal otwarte w kodzie. Na próbce 5666 klatek odtworzono `max=1e309` jako PASS/0 i `max=null` jako wyjątek z kodem 1.
 - Następny krok. Współdzielić walidację pól liczbowych w `tools/pcperf/pc_metrics.py`, potem `git diff -- tools/pcperf/pc_metrics.py`.
+
+- Krok 2. `checks[].max` dzieli walidację z `threshold_ms`. Powtórka sondy na tych samych danych dała FAIL/1 dla 0, PASS/0 dla 1 oraz kod 2 dla `1e309` i `null`.
+- Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
