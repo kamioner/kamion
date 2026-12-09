@@ -5481,3 +5481,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. `tools/perf` zaliczył 288 testów w 22,17 s. WYNIKI.md zawiera macierz przed/po, dowody, propozycje wpisów i procedurę kontroli świeżych kadrów. Kafle do odświeżenia · 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b821-s25`, potem odbiór High clear i overcast na istniejącym imporcie według `artifacts/codex-b821-s25/WYNIKI.md`.
+
+## codex-b823-s25 — B-823
+
+- Krok 1. Raport r208, HANDOVER i historia potwierdzają otwarte B-823. Łuk pobiera `t` bezpośrednio, a straight080 i postój używają `read_time_axis`. ADR 0195 opisuje wspólny kontrakt.
+- Następny krok po dodaniu regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py -k invalid_circle_time`
