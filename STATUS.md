@@ -5575,3 +5575,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0138, HANDOVER i raporty rundy 212 oraz B-667. Kontrola B-667 sprawdza fizyczną długość chunków, a nie podzielność `data` przez rozmiar ramki. B-830 nie jest wdrożone na gałęzi.
 - Następny krok. Odtworzyć sondy z rundy 212 przez `pwsh -File artifacts/codex-b830-s25/proba.ps1 przed`, potem uzupełnić ścisłą kontrolę PCM.
+
+- Krok 2. Sonda przed zmianą: przy `data` 96 001 B (ramka 2 B) i 192 002 B (ramka 4 B) oba tryby zwróciły kod 0. Poprawne kontrole PCM16 i PCM8 także dały 0.
+- Następny krok. Sprawdzić format i rozmiar ramki w `tools/audio/clip_audit.py`, potem `git diff --check`.
