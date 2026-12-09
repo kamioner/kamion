@@ -5797,3 +5797,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda High clear/overcast potwierdziła pełną zgodność podsumowań dla 0/1/3 dodatkowych par, po 2 kamery na pogodę. Kontrast i GIS: 162 zaliczone, perf: 288, audio: 695 (1 ostrzeżenie). Obejrzano cztery PNG i sprawdzono SHA-256 36 skopiowanych plików raportu i dowodów.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b855-s25` i odbiór WorldC High clear/overcast według `artifacts/codex-b855-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b857-s25 · B-857
+
+- Krok 1. Przeczytano zasady, raport rundy 225 i ADR 0246. HANDOVER i raporty potwierdzają zgłoszenie bez odbioru poprawki. Weryfikator nadal konwertuje `manifest.timeout` bez porównania go ze statusem ujęć i licznikiem DONE.
+- Następny krok: `git diff -- scripts/g3_poses.py tests/gate3/test_g3_poses.py docs/adr/0246-zrzuty-a16-poz-par-zdjeciowych-g3.md` po dodaniu kontroli i regresji.
+
+- Krok 2. Dodano walidację limitu stabilizacji dla bieżącego schematu oraz diagnostykę obu rozbieżności. Regresje obejmują clear i overcast, kontrolę sesji DONE oraz niepoprawne typy. Zaktualizowano ADR 0246.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy Gate 3 i GIS: 192 zaliczone, 6 testów POSIX pominiętych na Windows. Audio: 695 zaliczonych, 1 ostrzeżenie Welcha. Perf: 288 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b857-s25/proba.py` i `pwsh -NoProfile -File artifacts/codex-b857-s25/proba-launchera.ps1`.
+
+- Krok 4. Sonda przed/po na czterech archiwalnych PNG High potwierdziła 24 odrzucenia z pełnym JSON i 4 zgodne kontrole. Obejrzano planszę clear i overcast. Atrapa launchera Windows dała kody 0/6/6 dla spójnego zapisu, rozbieżności i limitu procesu. Raport i dowody skopiowano do centralnych artefaktów, zgodność 33 SHA-256.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b857-s25`, następnie odbiór playera Development i WorldC High clear/overcast według `artifacts/codex-b857-s25/WYNIKI.md`. Kafle do odświeżenia: 0.

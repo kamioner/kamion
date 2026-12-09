@@ -530,7 +530,6 @@ def test_cli_verify_manifest_dimensions(tmp_path, capsys, monkeypatch, actual, r
     pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
     monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
     log_path = tmp_path / "Player.log"
-    log_path.write_text(log, encoding="utf-8")
     manifest_path = folder / gp.MANIFEST_NAME
     manifest = load(manifest_path)
     shot = manifest["shots"][0]
@@ -539,7 +538,9 @@ def test_cli_verify_manifest_dimensions(tmp_path, capsys, monkeypatch, actual, r
     del shot["width"], shot["height"]
     shot.update(recorded, status="TIMEOUT")
     manifest["shots"].reverse()
+    manifest["timeout"] = 1
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    log_path.write_text(log.replace(" timeout=0 ", " timeout=1 "), encoding="utf-8")
     (folder / filename).write_bytes(png(1, *actual))
 
     exit_code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path), "--run", RUN, "--lighting", "clear"])
@@ -551,6 +552,58 @@ def test_cli_verify_manifest_dimensions(tmp_path, capsys, monkeypatch, actual, r
     else:
         assert len(verdict["problems"]) == 1
         assert filename in verdict["problems"][0] and problem in verdict["problems"][0]
+
+
+@pytest.mark.parametrize("lighting", ["clear", "overcast"])
+@pytest.mark.parametrize(("shot_timeouts", "manifest_timeout", "done_timeout", "expected_problems"), [
+    (0, 0, 0, []),
+    (1, 1, 1, []),
+    (1, 0, 1, ["manifest.json: timeout=0"]),
+    (1, 1, 0, [f"DONE run={RUN} timeout=0"]),
+    (1, 0, 0, ["manifest.json: timeout=0", f"DONE run={RUN} timeout=0"]),
+    (0, 1, 1, ["manifest.json: timeout=1", f"DONE run={RUN} timeout=1"]),
+    (1, "missing", 1, ["manifest.json: missing timeout"]),
+    (1, -1, 1, ["manifest.json: invalid timeout -1"]),
+    (1, "1", 1, ["manifest.json: invalid timeout '1'"]),
+    (1, "bad", 1, ["manifest.json: invalid timeout 'bad'"]),
+    (1, True, 1, ["manifest.json: invalid timeout True"]),
+    (0, False, 0, ["manifest.json: invalid timeout False"]),
+    (1, 1.0, 1, ["manifest.json: invalid timeout 1.0"]),
+    (0, None, 0, ["manifest.json: invalid timeout None"]),
+])
+def test_cli_verify_settle_timeout_counts(tmp_path, capsys, monkeypatch, lighting, shot_timeouts,
+                                          manifest_timeout, done_timeout, expected_problems):
+    folder, poses, log = make_run(tmp_path, n=2, lighting=lighting)
+    pose_file = tmp_path / "poses.json"
+    pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
+    monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
+    manifest_path = folder / gp.MANIFEST_NAME
+    manifest = load(manifest_path)
+    if shot_timeouts:
+        manifest["shots"][1]["status"] = "TIMEOUT"
+    if manifest_timeout == "missing":
+        del manifest["timeout"]
+    else:
+        manifest["timeout"] = manifest_timeout
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    log_path = tmp_path / "Player.log"
+    # A later DONE from another run must not influence the verdict.
+    log_path.write_text(log.replace(" timeout=0 ", f" timeout={done_timeout} ") +
+                        "\n[G3POSE] DONE run=other captured=2 failed=0 timeout=9 dir=x", encoding="utf-8")
+
+    exit_code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path), "--run", RUN, "--lighting", lighting])
+    output = capsys.readouterr()
+    verdict = json.loads(output.out)
+    assert not output.err
+    assert verdict["planned"] == verdict["pngs"] == 2
+    assert verdict["manifest"] and verdict["badPng"] == [] and verdict["duplicateFrames"] == []
+    assert verdict["log"]["done"]["timeout"] == done_timeout
+    assert verdict["settleTimeouts"] == shot_timeouts
+    assert verdict["ok"] is (not expected_problems)
+    assert exit_code == (6 if expected_problems else 0)
+    assert len(verdict["problems"]) == len(expected_problems)
+    for problem, expected in zip(verdict["problems"], expected_problems):
+        assert expected in problem
 
 
 def test_verify_png_rgba_with_split_idat_and_partial_rows():

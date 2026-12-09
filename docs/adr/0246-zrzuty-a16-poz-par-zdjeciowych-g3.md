@@ -116,6 +116,10 @@ Rozmiar z manifestu uwzględnia szerokość wybraną przez `-Width`.
 Kontrola B-775 wymaga obiektu JSON w `manifest.json`, tablicy `shots` i obiektu w każdym jej elemencie.
 Błąd struktury daje werdykt JSON i kod 6. `problems` wskazuje plik oraz pole `shots` lub indeks liczony od zera,
 gdy błąd dotyczy ujęcia. Werdykt nadal podaje liczbę znalezionych PNG.
+Kontrola B-857 wymaga nieujemnej liczby całkowitej JSON w `manifest.json: timeout`. Weryfikator porównuje
+licznik manifestu i `DONE timeout` bieżącej sesji z liczbą zapisanych ujęć o statusie `TIMEOUT`.
+Rozbieżność lub wadliwy licznik daje kod 6 i opis źródła w `problems`. Raportowane `settleTimeouts` pochodzi
+ze statusów ujęć. Spójny dodatni licznik zachowuje kod 0 i ostrzeżenie Windows o stabilizacji mipów.
 `-DryRun` drukuje plan i linie poleceń bez exe i bez Windows.
 
 P2 z recenzji s22 (`REVIEW-2026-11-15-s22-code-116.md`):
