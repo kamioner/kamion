@@ -5853,3 +5853,26 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda High clear i overcast: 4 odrzucone podmiany i 4 puste cele, zachowane SHA-256 poprzednich publikacji. Obejrzano PNG przed/po. WYNIKI.md, sondę i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 7 plików.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b863-s25`, potem kontrola Unity High clear i overcast według `artifacts/codex-b863-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b865-s25 · B-865
+
+- Krok 1. Przeczytano zasady, raport rundy 229, ADR 0080 i odbiór B-850. HANDOVER, raporty i kod potwierdzają otwarte B-865. Walidator struktury działa w pomiarze asfaltu, a ścisłe `frames` oświetlenia sprawdza wymiary ogólnym dekoderem.
+- Następny krok po wdrożeniu kontroli i regresji: `git diff --check`.
+
+- Krok 2. Tryb ścisły sprawdza strukturę PNG przed odczytem wymiarów i pomiarem. Dodano regresje dla czterech wariantów w obu pogodach, ochrony JSON i JPEG. Zapisano kontrakt w ADR 0080.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy pomiaru oświetlenia, CLI i cztery bramki budżetowe GIS: 235 zaliczonych.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy tools/perf z jego katalogu.
+
+- Krok 4. Audio przez wskazany skrypt: 695 zaliczonych, jedno ostrzeżenie istniejącego testu Welcha dla krótkiej próbki.
+- Następny krok w `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q` z `src` na PYTHONPATH.
+
+- Krok 5. tools/perf z własnego katalogu: 288 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b865-s25/proba.py artifacts/codex-b865-s25/dowody/cli`.
+
+- Krok 6. Sonda przed/po na archiwalnych kadrach High clear i overcast: 8/8 podmian odrzuconych po poprawce. Osiem poprzednich JSON zachowało SHA-256, osiem świeżych celów pozostało pustych, a kontrole dały identyczne metryki i pokrycie 2/2 w obu pogodach. Obejrzano dwie plansze PNG.
+- Następny krok: skopiować raport i dowody do centralnych artefaktów, sprawdzić je poleceniem `Get-FileHash` i wykonać `git diff --check 6e524019d`.
+
+- Krok 7. Opublikowano WYNIKI.md, sondę i dowody w centralnych artefaktach. Porównano SHA-256 wszystkich 84 plików. Świeże rendery High clear i overcast pozostają do odbioru lidera. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b865-s25` i kontrola istniejącego importu według `artifacts/codex-b865-s25/WYNIKI.md`.
