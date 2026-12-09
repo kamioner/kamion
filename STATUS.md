@@ -5976,3 +5976,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby potwierdziły B-877: 4/5 pozycji w suchym planie pomimo podlinkowania dwóch WAV; B-878: przerwany ślad podmienia WAV na 288 000 próbek i zostawia dwa pliki z wcześniejszego raportu. Inwentarz zawiera 1377 raportów i rundy 3–234. Obejrzano trzy plansze. Testy celowane audio 21/21.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r235-s25/proba.ps1 -Output artifacts/r235-kontrola`, potem zebrać wynik GIS i zapisać WYNIKI.md.
+
+- Krok 3. Zapisano WYNIKI.md z B-877 i B-878 oraz odbiorem po #12. GIS 77/77, retencja 19 zaliczonych i 1 pominięty przez uprawnienia Windows, audio 21/21. Centralne artefakty: 49/49 zgodnych SHA-256, wszystkie odnośniki działają. Unity i odświeżone kafle: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Raw 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r235-s25/WYNIKI.md'` i zlecić B-877 oraz B-878 osobno według tabeli.
