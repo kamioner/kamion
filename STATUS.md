@@ -5919,3 +5919,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Regresje CLI i cztery bramki budżetowe GIS: 393 zaliczone (83,64 s). Obejrzano obie plansze PNG.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 6. Audio przez wskazany skrypt: 695 zaliczonych (153,81 s), jedno ostrzeżenie Welcha przy krótkiej próbce.
+- Następny krok w `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`.
