@@ -6002,3 +6002,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zestaw tools/perf: 288 zaliczonych, kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b877-s25/proba.py` po przygotowaniu odtwarzalnej próby z nagraniami rundy 172.
+
+- Krok 6. Próba na kopiach rundy 172: plany 0/4/4 → 0/4/2. Po wykonaniu pozostały 3/3 podlinkowane dowody ze zgodnym SHA-256 i 2/2 odczyty WAV. Obejrzano planszę pomiarów i archiwalne kadry High clear oraz overcast.
+- Następny krok: skopiować raport i dowody do centralnych artefaktów poleceniem `Copy-Item -LiteralPath $pliki -Destination $cel` i porównać SHA-256.
