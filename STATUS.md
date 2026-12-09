@@ -5638,3 +5638,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Eksporter zachowuje informację o powtórzeniu pola do momentu wyboru węzła. 348 testów GIS (łącznie z czterema bramkami budżetowymi) zaliczonych, kontrola śledzonego katalogu zwróciła 0.
 - Następny krok. Uruchomić skrypt artifacts/codex-backlog-r16-s25/test-audio.ps1 oraz pytest z tools/perf, potem zebrać pomiary CLI na kopii katalogu.
+
+- Krok 4. Audio: 680 zaliczonych (jedno ostrzeżenie Welch w teście GPS). Tools/perf: 288 zaliczonych.
+- Następny krok. Uruchomić `wgpy.cmd -X utf8 -B artifacts/codex-b836-s25/proba.py` na kopiach 81 wpisów i obejrzeć PNG z wynikami.
