@@ -22,12 +22,12 @@ With --require-sky, incomplete coverage in any directory exits with code 1 befor
 With --require-opaque, any transparent or translucent pixel in a frame exits with code 1
 before reporting or writing the JSON. Opacity is checked at the native sample depth.
 With --require-distinct-frames, frames must be opaque and each camera's native dimensions
-must match across directories. A frame matching both native dimensions and decoded RGB
-pixels of another frame is rejected regardless of directory or camera ID. A mismatch or duplicate
+must match across directories. A frame matching both native dimensions and native RGB
+samples of another frame is rejected regardless of directory or camera ID. Exact RGB8
+expansion to RGB16 counts as the same samples. A mismatch or duplicate
 exits with code 1 before reporting or writing the JSON.
 Files named .png must also pass PNG chunk validation before measurement.
 """
-import hashlib
 import json
 import math
 import sys
@@ -37,10 +37,10 @@ import numpy as np
 from PIL import Image
 
 try:
-    from png_opacity import has_transparent_pixels
+    from png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
     from png_structure import PNG_SIGNATURE, validate_png_chunks
 except ModuleNotFoundError:
-    from scripts.png_opacity import has_transparent_pixels
+    from scripts.png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
     from scripts.png_structure import PNG_SIGNATURE, validate_png_chunks
 
 SKIP = ("cab-", "truck-", "trailer-", "hedge_")
@@ -227,7 +227,8 @@ def frames(dirs, out_json, require_same_cameras=False, require_sky=False, *,
         for name, path in paths.items():
             rgb = load_rgb(path, require_opaque=require_opaque or require_distinct_frames)
             if require_distinct_frames:
-                fingerprint = (rgb.size, hashlib.sha256(rgb.tobytes()).digest())
+                with path.open("rb") as stream:
+                    fingerprint = native_rgb_signature(rgb, path, is_16bit_png(stream), match_rgb8=True)
                 first_path = seen.get(fingerprint)
                 if first_path is None:
                     seen[fingerprint] = path

@@ -5902,3 +5902,26 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Opublikowano WYNIKI.md, reproduktor i dowody w centralnych artefaktach. Zweryfikowano SHA-256 304 plików i 17 odnośników. Odbiór świeżych kadrów Unity pozostaje do wykonania po publikacji #12. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b867-s25` i kontrola istniejącego importu według `artifacts/codex-b867-s25/WYNIKI.md`.
+
+## codex-b869-s25 · B-869
+
+- Krok 1. Raport rundy 231 i stan gałęzi potwierdzają otwarte B-869. `light-metrics.py` nadal haszuje RGB po konwersji Pillow. Skrypt asfaltu ma już wspólną sygnaturę z `match_rgb8=True`, którą można wykorzystać.
+- Następny krok: `git diff -- scripts/light-metrics.py tests/gis/test_light_metrics_b698.py docs/adr/0080-lighting-atmosphere-r10.md` po wdrożeniu i dodaniu regresji.
+
+- Krok 2. Tryb ścisły porównuje natywne RGB przez wspólną funkcję z `match_rgb8=True`. Dodano osiem przypadków regresyjnych i opis do ADR 0080.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py tests/gis/test_light_metrics_b658.py tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Wszystkie testy `test_light_metrics*.py`, regresje CLI audytu i cztery bramki budżetowe GIS zaliczone (249 testów).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b869-s25/proba.py artifacts/codex-b869-s25/dowody`.
+
+- Krok 4. Sonda przed/po na kadrach High clear i overcast: 3/3 różnic dolnych bitów zmieniły kod 1 na 0 i zapisały JSON z pełnym pokryciem. 9/9 kopii odrzucono z zachowaniem SHA-256. Obejrzano planszę PNG.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 5. Wskazany zestaw audio zaliczony (695 testów, jedno ostrzeżenie istniejącego testu Welcha dla krótkiej próbki).
+- Następny krok w `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`.
+
+- Krok 6. Zestaw `tools/perf` zaliczony z własnego katalogu (288 testów).
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b869-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` i porównać skróty kopii.
+
+- Krok 7. Opublikowano WYNIKI.md, reproduktor i dowody. Porównano SHA-256 86 artefaktów, sprawdzono 13 odnośników i `git diff --check`. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b869-s25` i odbiór High clear oraz overcast na istniejącym imporcie według `artifacts/codex-b869-s25/WYNIKI.md`.
