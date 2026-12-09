@@ -6101,3 +6101,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Obejrzano planszę kontrola–zmienione wejście oraz archiwalne kadry High clear i overcast. Testy uruchomione osobnymi poleceniami przez wgpy.cmd: GIS 77 zaliczonych, bramki 577 zaliczonych i 6 pominiętych na Windows. Oba kody 0.
 - Następny krok: `Get-Content artifacts/codex-backlog-r242-s25/WYNIKI.md`, następnie skopiować raport, reproduktor i zweryfikowane dowody do centralnych artefaktów rundy.
+
+- Krok 4. Raport WYNIKI.md, reproduktor i dowody skopiowano do centralnych artefaktów rundy. Potwierdzono sumy plików i odnośniki do dowodów. Dwie pozycje B-890 i B-891 są gotowe do osobnego zlecenia po publikacji #12.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r242-s25/WYNIKI.md'`; użyć sekcji TOP-20 oraz ODBIOR-12.
