@@ -5748,3 +5748,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na dwóch archiwalnych kamerach High w obu pogodach 12/12 prób uszkodzenia dało 0 → 2. Kontrole mają identyczny stdout, a poprawna kamera w partii zachowała pomiar. Dopisano do diagnostyki pełną ścieżkę wejścia (76/76 CLI w ponownym przebiegu). Obejrzano obie plansze, a powtórka zachowała ich SHA-256.
 - Następny krok: `Get-Content artifacts/codex-b850-s25/WYNIKI.md`, skopiować raport, sondę i dowody do centralnych artefaktów oraz porównać SHA-256.
+
+- Krok 6. WYNIKI.md, sonda, plansze i logi są w lokalnych i centralnych artefaktach. 43 pliki zweryfikowano przez SHA-256. Unity, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b850-s25`, potem kontrola High clear i overcast na istniejącym imporcie według `artifacts/codex-b850-s25/WYNIKI.md`.
