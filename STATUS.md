@@ -5446,3 +5446,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone 194 testy w 99,24 s, w tym cztery wymagane pliki GIS. Deduplikacja objęła 197 rund i centralne WYNIKI.md. B-821 opisuje jedno wejście współdzielone przez dwie bramki.
 - Następny krok po zapisaniu raportu. `Get-Content artifacts/codex-backlog-r207-s25/WYNIKI.md` i skopiowanie dowodów do centralnych artefaktów.
+
+- Krok 4. Zapisano WYNIKI.md z B-821 i kryterium TOP-20 oraz planem odbioru po #12. Zweryfikowano SHA-256 113 kopii i 13 odsyłaczy. Świeże kadry #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r207-s25/WYNIKI.md'` i zlecenie B-821 z kryteriami raportu.
