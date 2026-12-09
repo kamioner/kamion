@@ -6115,3 +6115,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Przed/po potwierdza cztery świeże FAIL/invalid, zachowane kontrole i 2/2 renderów we wszystkich 14 raportach. Obejrzano PNG syntetyczne i archiwalne High clear/overcast. Opublikowano WYNIKI.md i dowody, potwierdzono 156 skrótów SHA-256 i 17 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b890-s25`, potem odbiór kamery `g3b_eye_s1482` i świeżego eksportu zgodnie z centralnym `artifacts/codex-b890-s25/WYNIKI.md`.
+
+## codex-b892-s25 · kolejność palety PNG w N-2
+
+- Krok 1. Raport rundy 243, HANDOVER i historia walidatora potwierdzają otwarte B-892. B-886 odrzuca drugi PLTE, a brak jedynej palety i jej późna pozycja nadal przechodzą.
+- Następny krok po dodaniu regresji to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py`.
