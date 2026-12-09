@@ -45,3 +45,27 @@ def test_accepts_apng_chunk_names_inside_static_png_metadata():
     Image.new("RGB", (4, 4), "white").save(png, "PNG", pnginfo=metadata)
     png.seek(0)
     validate_png_chunks(png)
+
+
+@pytest.mark.parametrize("after_idat", [False, True], ids=["before-IDAT", "after-IDAT"])
+def test_rejects_unknown_critical_chunk(after_idat):
+    png = io.BytesIO()
+    metadata = PngImagePlugin.PngInfo()
+    metadata.add(b"VpAG", b"test metadata", after_idat=after_idat)
+    Image.new("RGB", (4, 4), "white").save(png, "PNG", pnginfo=metadata)
+    png.seek(0)
+    with pytest.raises(ValueError, match="unknown critical PNG chunk VpAG"):
+        validate_png_chunks(png)
+
+
+@pytest.mark.parametrize("bits", [1, 8])
+def test_accepts_palette_with_unknown_ancillary_chunk(bits):
+    png = io.BytesIO()
+    metadata = PngImagePlugin.PngInfo()
+    metadata.add(b"vpAG", b"test metadata")
+    image = Image.new("P", (4, 4), 1)
+    image.putpalette([0, 0, 0, 255, 255, 255])
+    image.save(png, "PNG", pnginfo=metadata, bits=bits)
+    assert b"PLTE" in png.getvalue() and b"vpAG" in png.getvalue()
+    png.seek(0)
+    validate_png_chunks(png)

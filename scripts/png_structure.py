@@ -7,7 +7,7 @@ PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
 def validate_png_chunks(stream):
-    """Check chunk framing and CRCs, require terminal IEND and reject APNG."""
+    """Check framing and CRCs, rejecting APNG and unknown critical chunks."""
     if stream.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE:
         raise ValueError("expected a PNG image (invalid signature)")
 
@@ -47,6 +47,9 @@ def validate_png_chunks(stream):
             raise ValueError(f"PNG {name} chunk CRC mismatch")
         if kind in (b"acTL", b"fcTL", b"fdAT"):
             raise ValueError(f"APNG {name} chunk is not allowed in a static PNG")
+        # PNG marks critical chunks with an uppercase first letter.
+        if kind[:1].isupper() and kind not in (b"IHDR", b"PLTE", b"IDAT", b"IEND"):
+            raise ValueError(f"unknown critical PNG chunk {name}")
         if kind == b"IEND":
             if stream.read(1):
                 raise ValueError("unexpected data after PNG IEND chunk")

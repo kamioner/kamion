@@ -5976,3 +5976,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed zmianą potwierdziła `complete`, kod 0 i pokrycie 2/2 → 2/2 w ośmiu próbach, w tym w czterech wariantach z `VpAG`.
 - Następny krok po dodaniu kontroli krytycznych bloków PNG: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
+
+- Krok 3. Wspólny walidator odrzuca nieznane bloki krytyczne i podaje nazwę typu. Dodano regresje dla obu pozycji `VpAG` i palety `PLTE` z pomocniczym `vpAG`. Testy PNG i N-2: 65 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b875-s25/proba.py po`.

@@ -212,3 +212,11 @@ przez mnożenie przez 257. Pozostałe kadry RGB16 są porównywane z pełną
 precyzją próbek. Pełna alfa nie wpływa na odcisk. Reguła obowiązuje
 w pomiarach żywopłotu, kontrastu oznakowania i asfaltu oraz w planszach
 audytu mapy. Kontrola krycia poprzedza porównanie w tych trybach.
+
+## Aneks B-875 · nieznane bloki krytyczne PNG
+
+Wspólny walidator statycznych PNG odrzuca blok z wielką pierwszą literą typu,
+jeśli typ nie należy do `IHDR`, `PLTE`, `IDAT` lub `IEND`. Diagnostyka podaje
+nazwę odrzuconego typu. Nieznane bloki pomocnicze nadal przechodzą kontrolę
+struktury i CRC. W N-2 z `--compare` odrzucony kadr trafia do `sets[].errors`
+pod ID kamery, a pomiary zdrowych kadrów pozostają w raporcie.
