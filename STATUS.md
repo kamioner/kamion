@@ -5968,3 +5968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Opublikowano WYNIKI.md, sondę i dowody. Zweryfikowano SHA-256 125 skopiowanych plików i 14 odnośników raportu. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b873-s25` i odbiór świeżego audytu oraz PNG High clear i overcast na istniejącym imporcie według WYNIKI.md.
+
+## codex-b876-s25 · składnia CSV bramek 1–2
+
+- Krok 1. Sprawdzono rundę 234, ADR 0195, HANDOVER, raporty i historię kodu. B-876 jest otwarte. Wspólny czytnik Gate 1–2 nadal akceptuje obie wadliwe próbki rundy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_gate12_telemetry.py -k csv_syntax` po dodaniu regresji.
