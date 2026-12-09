@@ -11,6 +11,7 @@ from pathlib import Path
 DEFAULT_ROOT = Path(r"C:\Users\matma\Documents\Claude\kamion\artifacts\full-build-s23\d3d-ab")
 REQUIRED_APIS = ("Direct3D11", "Direct3D12")
 KNOWN_VERDICTS = ("PASS", "FAIL", "INCOMPLETE", "NO_BUDGET", "INVALID")
+FRAME_FIELDS = ("p50", "p95", "p99", "max")
 DISPLAY_FIELDS = ("width", "height", "qualityName", "vSyncCount", "fullScreenMode")
 DRIVE_FLAGS = ("-stream", "-autopilot", "-speed")
 KNOWN_FULLSCREEN_MODES = ("ExclusiveFullScreen", "FullScreenWindow", "MaximizedWindow", "Windowed")
@@ -34,7 +35,7 @@ class JsonObject(dict):
 def read_plan_report(payload):
     report = json.loads(payload, object_pairs_hook=JsonObject)
     for path in (
-        ("metrics", "frame_ms", "p99"),
+        *(("metrics", "frame_ms", field) for field in FRAME_FIELDS),
         ("metrics", "frames_window"),
         ("verdict",),
         ("system", "graphicsApi"),
@@ -50,6 +51,25 @@ def read_plan_report(payload):
                 raise ValueError(f"powielone pole {'.'.join(path[:index])!r}")
             parent = parent.get(field)
     return report
+
+
+def frame_statistics_error(frame):
+    previous_field = None
+    previous_value = None
+    for field in FRAME_FIELDS:
+        if field != "p99" and field not in frame:
+            continue
+        value = frame.get(field)
+        finite_number = type(value) is int or (type(value) is float and math.isfinite(value))
+        if not finite_number or (field == "p99" and value <= 0):
+            shown = json.dumps(value) if field in frame else "(brak pola)"
+            requirement = "dodatnia, skończona liczba" if field == "p99" else "skończona liczba"
+            return f"metrics.frame_ms.{field} = {shown}. Wymagana {requirement}."
+        if previous_field is not None and previous_value > value:
+            return (f"metrics.frame_ms.{previous_field} = {previous_value} > "
+                    f"metrics.frame_ms.{field} = {value}. Wymagana kolejność niemalejąca.")
+        previous_field, previous_value = field, value
+    return None
 
 
 def format_cell(value):
@@ -91,7 +111,7 @@ def read_measurement(report):
     process = report_object(metrics, "process", optional=True)
     return (
         api, verdict, build_label, target_fps, metrics.get("frames_window"),
-        frame.get("p50"), frame.get("p95"), frame.get("p99"), frame.get("max"),
+        *(frame.get(field) for field in FRAME_FIELDS),
         report_object(over, "100", optional=True).get("count"),
         report_object(process, "private_mb", optional=True).get("peak"),
         report_object(process, "gpu_dedicated_mb", optional=True).get("peak"),
@@ -333,8 +353,8 @@ def main():
                         help="katalog zestawu A/B zawierający podkatalogi przebiegów")
     parser.add_argument("--expect", action="append", type=parse_expected_mode, default=[],
                         metavar="FPS=POWTÓRZENIA",
-                        help="minimum odrębnych pomiarów z poprawnym p99 i dodatnią całkowitą liczbą klatek "
-                             "w oknie na API i cel FPS")
+                        help="minimum odrębnych pomiarów ze spójnymi statystykami czasu klatki, "
+                             "poprawnym p99 i dodatnią całkowitą liczbą klatek w oknie na API i cel FPS")
     args = parser.parse_args()
     plan = dict(args.expect)
     if len(plan) != len(args.expect):
@@ -401,17 +421,12 @@ def main():
                             f"Ostrzeżenie: {report_path} pominięto w pokryciu A/B. "
                             f"metrics.frames_window = {value}. Wymagana dodatnia liczba całkowita."
                         )
-                    frame = window.get("frame_ms") or {}
-                    p99 = frame.get("p99")
-                    invalid_p99 = (type(p99) not in (int, float) or p99 <= 0
-                                   or (isinstance(p99, float) and not math.isfinite(p99)))
-                    if invalid_p99:
-                        value = json.dumps(p99) if "p99" in frame else "(brak pola)"
+                    frame_error = frame_statistics_error(window.get("frame_ms") or {})
+                    if frame_error:
                         sample_errors.append(
-                            f"Ostrzeżenie: {report_path} pominięto w pokryciu A/B. "
-                            f"metrics.frame_ms.p99 = {value}. Wymagana dodatnia, skończona liczba."
+                            f"Ostrzeżenie: {report_path} pominięto w pokryciu A/B. {frame_error}"
                         )
-                    if invalid_frames or invalid_p99:
+                    if invalid_frames or frame_error:
                         continue
                 api_key = f"Direct3D{match[1]}"
                 valid_report_count += 1

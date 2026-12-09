@@ -241,3 +241,10 @@ Od B-809 plan `--expect` dodatkowo wymaga dodatniej liczby całkowitej JSON w
 ostrzeżenie ze ścieżką i przyczyną oraz wyklucza próbę z pokrycia. Powielony klucz
 podlega tej samej kontroli co `metrics.frame_ms.p99` i daje wiersz błędu.
 Niedobór prób daje kod 2. Tryb bez planu zachowuje odczyt archiwów.
+
+Od B-827 plan `--expect` wymaga niemalejącej kolejności dostępnych statystyk
+`metrics.frame_ms` w kolejności p50, p95, p99, max. p99 jest nadal wymagane i dodatnie.
+Brak opcjonalnego pola pomija je w porównaniu. Każde obecne pole musi być pojedynczą,
+skończoną liczbą JSON. Sprzeczność wskazuje raport oraz oba pola i ich wartości.
+Sprzeczny raport wypada z pokrycia. Poprawne powtórzenie może uzupełnić plan,
+a tryb bez planu zachowuje odczyt archiwów.

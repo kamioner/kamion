@@ -5552,3 +5552,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0291, HANDOVER i raport rundy 211. Kod sprawdza p99 i liczność okna, ale nie porównuje statystyk. Obie sprzeczne próby z archiwum odtworzyły komplet i kod 0.
 - Następny krok. Wdrożyć walidację dostępnych statystyk w trybie planu, potem `git diff -- scripts/d3d-summary.py`.
+
+- Krok 2. Tryb planu sprawdza typ, skończoność, powielenie i kolejność statystyk czasu klatki przed zaliczeniem próby. Kontrakt zapisano w ADR 0291.
+- Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
