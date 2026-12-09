@@ -5510,3 +5510,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 210, krok 2. Wybrano do odtworzenia dwie luki. Plansze audytu mapy publikują dowolny niepusty podzbiór, a pełna bramka streamingu sprawdza monotoniczność zegara bez zestawienia długich przerw z czasem klatki.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r210-s25/proba.py`.
+
+- Runda 210, krok 3. Sonda plansz opublikowała brak ujęcia i obce ID z kodem 0 w obu pogodach. W sondzie streamingu krok zegara 16,7 → 2516,7 ms pozostawił 119 klatek, 12 przekroczeń i kod 0. Zapis tego samego skoku w czasie klatki dał 13 przekroczeń i kod 1.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_stream_report_0273.py`.
