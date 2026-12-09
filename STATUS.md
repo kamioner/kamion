@@ -5873,3 +5873,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Sonda przed/po na archiwalnych kadrach High clear i overcast: 8/8 podmian odrzuconych po poprawce. Osiem poprzednich JSON zachowało SHA-256, osiem świeżych celów pozostało pustych, a kontrole dały identyczne metryki i pokrycie 2/2 w obu pogodach. Obejrzano dwie plansze PNG.
 - Następny krok: skopiować raport i dowody do centralnych artefaktów, sprawdzić je poleceniem `Get-FileHash` i wykonać `git diff --check 6e524019d`.
+
+- Krok 7. Opublikowano WYNIKI.md, sondę i dowody w centralnych artefaktach. Porównano SHA-256 wszystkich 84 plików. Świeże rendery High clear i overcast pozostają do odbioru lidera. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b865-s25` i kontrola istniejącego importu według `artifacts/codex-b865-s25/WYNIKI.md`.
