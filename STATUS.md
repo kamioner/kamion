@@ -5638,3 +5638,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Bramki GIS: 77 zaliczonych. Pakiet z `tools/perf`: 288 zaliczonych. Audio przez `test-audio.ps1`: 680 zaliczonych, jedno ostrzeżenie Welch.
 - Następny krok. Porównać logi i PNG dla `wgpy.cmd -X utf8 -B scripts/d3d-summary.py artifacts/codex-b838-s25/dowody/wejscia/ujemne-p50 --expect 60=1` oraz pozostałych kopii High/60.
+
+- Krok 4. Trzy wadliwe próby High/60 zmieniły pokrycie z 1/1 + 1/1 na 1/1 + 0/1 i kod z 0 na 2. Kontrole zgodne, obejrzano PNG przed/po i archiwum obu pogód. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256.
+- Następny krok lidera po #12. `git diff a691368c7..codex-b838-s25 -- scripts/d3d-summary.py tests/scripts/test_d3d_summary.py docs/adr/0291-d3d11-domyslne-windows.md`, następnie odbiór na kopii serii High/60 według `artifacts/codex-b838-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
