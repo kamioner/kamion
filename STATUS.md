@@ -5707,3 +5707,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Audyt sprawdza fazę znacznika `switch_off` w otwartym przedziale i porównuje jego `cycle_ms` z aktywnym cyklem. Diagnostyka wskazuje scenariusz, zdarzenie i naruszony warunek. Opisano kontrakt w ADR 0355.
 - Następny krok. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, cztery bramki budżetowe GIS i pytest z `tools/perf`, potem próba CLI na archiwalnym śladzie .NET.
+
+- Krok 4. Budżety GIS 77/77, tools/perf 288/288. Próba na śladzie .NET objęła 20 wywołań CLI. Kontrola zachowała 52/4 wiersze i 4/4 SHA-256, wszystkie 6 wadliwych znaczników odrzucono przed zapisem. Przy ponowieniu zachowano 4/4 produktów oraz czasy modyfikacji. Obejrzano wykresy przed i po oraz archiwalne kadry High clear i overcast.
+- Następny krok. Sprawdzić wynik `Get-Content artifacts/codex-b846-s25/pytest-audio.log -Tail 16` po zakończeniu biegu audio i skopiować raport wraz z dowodami do centralnych artefaktów.
