@@ -6036,3 +6036,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pierwszy pełny przebieg audio wykazał błąd w danych testu strumieniowego: FFmpeg z dotychczasowym `-xerror` odrzuca końcowy niepełny pakiet przy nieznanej długości. Próbka kończy się teraz na pełnym pakiecie i ma kontrolę o identycznym PCM.
 - Następny krok: ponowić `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 5. Regresje celowane 7/7, budżety GIS 77/77 i tools/perf 288/288. Sonda przed/po: dla pary WAV kod 0 i 2 rekordy/PNG → kod 1 i 1 rekord/PNG. Kontrolne WAV, WAV strumieniowy i MP3 mają identyczne metryki oraz PNG. Klip z `process_pack.py` ma identyczny SHA-256. Obejrzano planszę i archiwalne kadry High.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` i zapis końcowego raportu.
