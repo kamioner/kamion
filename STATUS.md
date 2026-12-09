@@ -5658,3 +5658,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. PCPerf: 761 zaliczonych, GIS: 77, tools/perf: 288. Obejrzano PNG przed i po. Pięć ważnych raportów ma zgodne SHA-256, pięć błędnych zawiera samą diagnozę.
 - Następny krok. Sprawdzić wynik audio przez `Get-Content artifacts/codex-b840-s25/dowody/pytest-audio.txt -Tail 8` i skopiować raport z dowodami do centralnych artefaktów.
+
+- Krok 5. Audio: 680 zaliczonych, jedno ostrzeżenie Welch w teście GPS. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b840-s25`, potem próba D69 na śladzie High/60 według `artifacts/codex-b840-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
