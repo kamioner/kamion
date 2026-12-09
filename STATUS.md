@@ -5990,3 +5990,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 235, decyzję o retencji w HANDOVER i historię skryptu. B-877 jest otwarte. Parser Markdown obejmuje PNG/JPEG, a rejestr audytu mapy ma osobną regułę.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_cleanup_artifacts.py -k wav` po dodaniu próby regresji.
+
+- Krok 2. Próba CLI WAV wykazała przed poprawką 7 kandydatów przy oczekiwanych 3. Obejmuje zwykły odnośnik, spacje, kodowanie procentowe, .WAV, zdalny URL i wyjście poza artifacts/.
+- Następny krok: rozszerzyć parser Markdown o WAV i wykonać `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_cleanup_artifacts.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
