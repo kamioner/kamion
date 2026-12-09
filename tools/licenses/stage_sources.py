@@ -37,6 +37,10 @@ def county_source_ids(path):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.reader(stream)
         fields = next(reader, [])
+        for field in ("teryt", "paczka", "status"):
+            positions = [str(column) for column, name in enumerate(fields, start=1) if name == field]
+            if len(positions) > 1:
+                raise ValueError(f"{path}:1: duplicate {field!r} header at columns {', '.join(positions)}")
         if "status" not in fields:
             raise ValueError(f"{path}:1: missing 'status' column")
 
