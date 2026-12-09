@@ -5853,3 +5853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda High clear i overcast: 4 odrzucone podmiany i 4 puste cele, zachowane SHA-256 poprzednich publikacji. Obejrzano PNG przed/po. WYNIKI.md, sondę i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 7 plików.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b863-s25`, potem kontrola Unity High clear i overcast według `artifacts/codex-b863-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b866-s25 · B-866
+
+- Krok 1. Przeczytano zasady, raport rundy 229 i ADR 0049. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-866. Odczyt obu ról w trybie ścisłym sprawdza krycie, lecz nie waliduje kontenera PNG.
+- Następny krok po wdrożeniu i dodaniu regresji: `git diff -- scripts/paint-contrast.py tests/scripts/test_paint_contrast.py docs/adr/0049-streetscape-r6-paint-plantings-glass.md`.
