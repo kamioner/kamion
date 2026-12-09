@@ -5644,3 +5644,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na kopii 81 wpisów wykonano 24 wywołania CLI. Wszystkie 9 odrzuconych prób po poprawce zachowało SHA-256. Poprawne wejście zachowało 90 m dla Knyszyna-W. Obejrzano PNG pomiarów i archiwalną parę High. Raport i dowody skopiowano do centralnych artefaktów.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b836-s25`, potem odbiór na istniejącym imporcie według artifacts/codex-b836-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-backlog-r217-s25
+
+- Krok 1. Przeczytano reguły, anti-slop, HANDOVER i raport rundy 216. Baza audytu `c5caab1bf`, gałąź `codex-backlog-r217-s25`.
+- Następny krok. `rg -n '^(def|class)|argparse' tools/telemetry tools/rendering tools/blender/truck scripts` i porównanie kandydatów z wcześniejszymi WYNIKI.md.
