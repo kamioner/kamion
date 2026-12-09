@@ -5555,3 +5555,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Tryb planu sprawdza typ, skończoność, powielenie i kolejność statystyk czasu klatki przed zaliczeniem próby. Kontrakt zapisano w ADR 0291.
 - Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+- Krok 3. Regresje sprawdzają oba przypadki z rundy 211, pola opcjonalne, równość, błędne wartości i klucze, zapasową próbę oraz tryb archiwalny. Testy D3D: 292 zaliczone (9,60 s).
+- Następny krok. Uruchomić bramki GIS: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
