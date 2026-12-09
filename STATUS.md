@@ -5728,3 +5728,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77, audio 695 zaliczonych (jedno ostrzeżenie istniejącego testu Welcha), perf 288/288. Sonda High/60: 60/60 Hz 0→0, 60/144 Hz 0→2, brak Hz 0→0 z UNVERIFIED. Bez planu identyczny stdout i kod 0.
 - Następny krok: `magick identify artifacts/codex-b848-s25/dowody/*.png`, przegląd PNG, raport i kopia do centralnych artefaktów.
+
+- Krok 5. Obejrzano PNG stdout przed i po oraz archiwalne ujęcia Bokiny High clear i overcast. Raport i dowody skopiowano do centralnych artefaktów, SHA-256 zgodne dla 20 plików. Świeże A/B i visual-qa #12 pozostają otwarte. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b848-s25`, potem pomiar na przypiętym playerze i kontrola visual-qa według `artifacts/codex-b848-s25/WYNIKI.md`.
