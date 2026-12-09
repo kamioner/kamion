@@ -5805,3 +5805,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano walidację limitu stabilizacji dla bieżącego schematu oraz diagnostykę obu rozbieżności. Regresje obejmują clear i overcast, kontrolę sesji DONE oraz niepoprawne typy. Zaktualizowano ADR 0246.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy Gate 3 i GIS: 192 zaliczone, 6 testów POSIX pominiętych na Windows. Audio: 695 zaliczonych, 1 ostrzeżenie Welcha. Perf: 288 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b857-s25/proba.py` i `pwsh -NoProfile -File artifacts/codex-b857-s25/proba-launchera.ps1`.
