@@ -222,3 +222,11 @@ Odczyt i dekompresja pracują na porcjach do 64 KiB. Walidator toleruje
 końcowe wypełnienie w tym samym bloku IDAT, w którym kończy się strumień.
 Przy błędzie strumienia N-2 zapisuje przyczynę IDAT i ID kamery
 w `sets[].errors`, zachowuje poprawne pomiary i zwraca kod 2.
+
+## Aneks B-875 · nieznane bloki krytyczne PNG
+
+Wspólny walidator statycznych PNG odrzuca blok z wielką pierwszą literą typu,
+jeśli typ nie należy do `IHDR`, `PLTE`, `IDAT` lub `IEND`. Diagnostyka podaje
+nazwę odrzuconego typu. Nieznane bloki pomocnicze nadal przechodzą kontrolę
+struktury i CRC. W N-2 z `--compare` odrzucony kadr trafia do `sets[].errors`
+pod ID kamery, a pomiary zdrowych kadrów pozostają w raporcie.
