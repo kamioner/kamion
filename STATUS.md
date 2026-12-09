@@ -5786,3 +5786,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda High clear/overcast wykonała 86 prób. W 24 mieszanych próbach po poprawce powstał tylko poprawny JPEG z kontrolnym SHA-256, a w 24 próbach z istniejącym plikiem zachowano jego SHA-256. Obejrzano obie plansze. Raport i dowody skopiowano do centralnych artefaktów, zgodność 246 SHA-256.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b853-s25`, następnie kontrola WorldC High clear i overcast według `artifacts/codex-b853-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b855-s25 · B-855
+
+- Krok 1. Sprawdzono zasady, raport rundy 224, ADR 0049, HANDOVER i historię skryptu. B-855 pozostaje otwarte: `_summary` agreguje wszystkie pomiary także w trybie wymagającym obu ilorazów.
+- Następny krok: `git diff -- scripts/paint-contrast.py tests/scripts/test_paint_contrast.py` po ograniczeniu agregacji i dopisaniu regresji.
+
+- Krok 2. W trybie odbiorowym `_summary` korzysta z wymaganych, poprawnie zmierzonych kamer po normalizacji aliasów i odrzuceniu konfliktów. Dodano regresje dla 0/1/3 par spoza listy i uszkodzonej pary dodatkowej. Sonda przed zmianą potwierdziła 5 par i mediany 1,913/2,779 dla 3 dodatkowych par.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda High clear/overcast potwierdziła pełną zgodność podsumowań dla 0/1/3 dodatkowych par, po 2 kamery na pogodę. Kontrast i GIS: 162 zaliczone, perf: 288, audio: 695 (1 ostrzeżenie). Obejrzano cztery PNG i sprawdzono SHA-256 36 skopiowanych plików raportu i dowodów.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b855-s25` i odbiór WorldC High clear/overcast według `artifacts/codex-b855-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
