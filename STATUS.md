@@ -5666,3 +5666,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły repozytorium, raport rundy 217 oraz ADR 0010, 0022 i 0240. Wytypowano kontrolę kompletności PNG w audycie przewodów i referencji węzła do siatki w audycie cieni.
 - Następny krok. Sprawdzić duplikaty w raportach i uruchomić sondę: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r218-s25/proba.py
+
+- Krok 2. Sonda potwierdziła dwa wyniki: PNG bez IEND i z błędnym CRC IEND nadal daje 2 pomiary i kod 0, a GLB z mesh=-1 daje identyczny JSON jak poprawny mesh=1. Sprawdzono 1326 raportów, w tym 215/215 dostępnych rund 3–217.
+- Następny krok. Uruchomić bramki budżetowe: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
