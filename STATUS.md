@@ -6013,3 +6013,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, raport r236 i ADR 0066, 0195 oraz 0328. Zawężono przegląd do narzędzi offline. B-305 i B-758 są już opisane we wcześniejszych rundach.
 - Następny krok: `git log -8 --oneline -- tools/audio/gps/process_pack.py tools/audio/gps/voice_qa.py` i odtworzenie pozostałych kandydatów na kopiach wejść.
+
+- Krok 2. Próby offline dały 100 → 99 zgodnych tekstów przy 100/100 zgodnych SHA WAV oraz kod 0 w audycie pliku RIFF z zawyżonym rozmiarem. Zebrano inwentarz 1383 raportów, w tym 234 rundy 3–236. Wspólna kolekcja pytest wykazała konflikt modułów conftest, więc uruchomiono GIS i audio osobno.
+- Następny krok: `Get-Content artifacts/codex-backlog-r237-s25/dowody/pytest-gis.log,artifacts/codex-backlog-r237-s25/dowody/pytest-audio.log` oraz porównanie obrazów i spisanie kryteriów odbioru.
