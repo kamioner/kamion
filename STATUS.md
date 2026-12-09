@@ -5896,3 +5896,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. tools/perf z własnego katalogu: 288 zaliczonych (21,30 s).
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b867-s25/proba.py po`.
+
+- Krok 7. Sonda po poprawce: 18/18 podmian odrzuconych z kodem 2 i pokryciem 1/2, z poprawną diagnostyką i zachowanym zdrowym pomiarem. Porównano SHA-256 18 wejść i 24 kontrolnych JSON. Obejrzano sześć plansz przed/po.
+- Następny krok: skopiować raport, reproduktor i dowody do centralnych artefaktów, sprawdzić `Get-FileHash` i wykonać `git diff --check HEAD~6`.
