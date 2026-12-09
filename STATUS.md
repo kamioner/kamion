@@ -5627,3 +5627,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Pakiet `tools/perf`: 288 testów zaliczonych z katalogu narzędzia.
 - Następny krok. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 6. Porównano 24 obiekty wyników fizyki przed i po. Obejrzano obie plansze z wynikami i archiwalną parę High clear/overcast z DrivingLab.
+- Następny krok. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
