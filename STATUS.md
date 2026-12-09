@@ -5489,3 +5489,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Kontrola bazowa zaliczona. Dziewięć regresji potwierdziło wadliwy werdykt lub przerwanie raportu przy uszkodzonym wejściu, także dla C50 z naczepą i C25.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`
+
+- Krok 3. Wspólny walidator używany przed pomiarem łuków. Raporty identyfikują wadliwy ślad i zachowują poprawne próby. Zaktualizowano ADR 0195. Telemetria: 166/166.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
