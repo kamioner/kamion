@@ -5819,3 +5819,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Kontrola odrzuca zbieżny rozmiar i RGB bez względu na katalog. Testy obejmują kopię bajtową i ponowny zapis po każdej stronie, odwróconą kolejność i pojedynczy katalog. Zaktualizowano ADR 0080.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy pomiaru oświetlenia i cztery bramki budżetowe GIS: 226 zaliczonych. Perf: 288 zaliczonych. Obejrzano planszę High clear i overcast. Sonda potwierdziła 12 odrzuceń z zachowaniem JSON oraz 6 kontroli zgodnych przed i po.
+- Następny krok po zakończeniu audio: `Get-Content artifacts/codex-b859-s25/dowody/pytest-audio.log -Tail 10`, następnie publikacja raportu i weryfikacja SHA-256 skopiowanych dowodów.
