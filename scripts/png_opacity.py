@@ -30,17 +30,17 @@ def is_16bit_png(stream):
     return header[:8] == b"\x89PNG\r\n\x1a\n" and header[24:25] == b"\x10"
 
 
-def native_rgb_signature(frame, path, native_16bit, *, match_rgb8=False):
+def native_rgb_signature(frame, path, native_16bit):
+    """Identify native RGB samples, treating exact RGB8 expansions as RGB8."""
     if not native_16bit:
         return frame.size, 8, sha256(frame.tobytes()).digest()
 
     # Pillow drops the low bytes of RGB16 during decode. Keep them for identity only.
     rgb = read_native_rgb16(path)
-    if match_rgb8:
-        upper = (rgb >> 8).astype(np.uint8)
-        if np.array_equal(upper, rgb & 0xFF):
-            # An exact 8-to-16-bit expansion repeats each byte. Hash interleaved RGB8.
-            return frame.size, 8, sha256(upper.transpose(1, 2, 0).tobytes()).digest()
+    upper = (rgb >> 8).astype(np.uint8)
+    if np.array_equal(upper, rgb & 0xFF):
+        # An exact 8-to-16-bit expansion repeats each byte. Hash interleaved RGB8.
+        return frame.size, 8, sha256(upper.transpose(1, 2, 0).tobytes()).digest()
     return frame.size, 16, sha256(rgb.tobytes()).digest()
 
 

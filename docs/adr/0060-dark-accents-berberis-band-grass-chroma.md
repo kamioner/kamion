@@ -203,3 +203,12 @@ i przyczyną. Katalog zestawu i ID wyznaczają plik `<camera_id>.png`.
 W N-4 z `--strict` JSON zapisuje pod ID kamery status `invalid_image`, rolę,
 nazwę pliku i przyczynę. Oba polecenia zachowują poprawne pomiary i zwracają
 kod 2. Tryby zwykłe nadal odczytują obraz pod indeksem 0.
+
+## Aneks B-870 · odcisk między głębiami RGB
+
+Wspólny odcisk natywnego RGB uznaje RGB8 i RGB16 za ten sam kadr, gdy wymiary
+są zgodne, a każda próbka RGB16 jest dokładnym rozwinięciem próbki RGB8
+przez mnożenie przez 257. Pozostałe kadry RGB16 są porównywane z pełną
+precyzją próbek. Pełna alfa nie wpływa na odcisk. Reguła obowiązuje
+w pomiarach żywopłotu, kontrastu oznakowania i asfaltu oraz w planszach
+audytu mapy. Kontrola krycia poprzedza porównanie w tych trybach.

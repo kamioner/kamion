@@ -368,14 +368,20 @@ def test_strict_includes_native_dimensions_in_frame_identity(tmp_path, monkeypat
 
 
 @pytest.mark.filterwarnings("ignore::rasterio.errors.NotGeoreferencedWarning")
-def test_strict_compares_full_precision_of_16bit_rgb(tmp_path, monkeypatch):
+@pytest.mark.parametrize("mixed_depth", [False, True])
+def test_strict_compares_full_precision_of_16bit_rgb(tmp_path, monkeypatch, mixed_depth):
     import rasterio
 
     size = (128, 64)
     names = ("rgb", "rgba", "different_low_bit")
+    if mixed_depth:
+        names = ("rgb8", *names)
     for name in names:
         write_pair(tmp_path, name, size, (20, 12, 107, 51))
-        bands = [90 * 256, 60 * 256, 50 * 256]
+        if name == "rgb8":
+            continue
+        scale = 257 if mixed_depth else 256
+        bands = [90 * scale, 60 * scale, 50 * scale]
         if name == "rgba":
             bands.append(65535)
         if name == "different_low_bit":
@@ -385,7 +391,10 @@ def test_strict_compares_full_precision_of_16bit_rgb(tmp_path, monkeypatch):
             png.write(np.broadcast_to(np.array(bands, dtype=np.uint16)[:, None, None],
                                       (len(bands), size[1], size[0])))
     regular = run_cli(tmp_path, monkeypatch, *names)
-    assert regular["rgb"] == regular["rgba"] == regular["different_low_bit"]
+    assert all(regular[name] == regular["rgb"] for name in names)
     report = run_cli(tmp_path, monkeypatch, "--strict", *names, exit_code=2)
-    assert report["rgb"]["status"] == report["rgba"]["status"] == "duplicate_frame"
+    duplicates = list(names[:-1])
+    for name in duplicates:
+        assert report[name] == {"status": "duplicate_frame", "file": str(tmp_path / f"{name}.png"),
+                                "camera_ids": duplicates}
     assert report["different_low_bit"] == regular["different_low_bit"]
