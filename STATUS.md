@@ -5864,3 +5864,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy pomiaru oświetlenia, CLI i cztery bramki budżetowe GIS: 235 zaliczonych.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy tools/perf z jego katalogu.
+
+- Krok 4. Audio przez wskazany skrypt: 695 zaliczonych, jedno ostrzeżenie istniejącego testu Welcha dla krótkiej próbki.
+- Następny krok w `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q` z `src` na PYTHONPATH.
