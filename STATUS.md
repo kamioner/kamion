@@ -5452,3 +5452,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zestaw audio przez test-audio.ps1 zaliczył 644 testy w 166,64 s, z ostrzeżeniem istniejącego przypadku voice_qa.
 - Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
+
+- Krok 6. Zestaw tools/perf zaliczył 288 testów w 22,25 s.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b819-s25/proba.py`
