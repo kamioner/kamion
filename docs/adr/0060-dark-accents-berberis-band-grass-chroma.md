@@ -193,3 +193,13 @@ niezgodne CRC wykluczają kadr z pomiaru. Stderr i `sets[].errors` podają ID
 kamery i przyczynę. Zestaw ma stan `partial`, porównanie `incomplete`, a CLI
 zapisuje pomiary poprawnych kadrów i zwraca kod 2. Tryb bez `--compare`
 zachowuje dotychczasowe zasady odczytu.
+
+## Aneks B-867 · statyczny PNG w odbiorze N-2 i N-4
+
+Wspólny walidator odrzuca każdy blok animacji APNG (`acTL`, `fcTL`, `fdAT`).
+Dotyczy to również APNG z osobnym obrazem domyślnym i jedną klatką animacji.
+W N-2 z `--compare` odrzucony kadr trafia do `sets[].errors` z ID kamery
+i przyczyną. Katalog zestawu i ID wyznaczają plik `<camera_id>.png`.
+W N-4 z `--strict` JSON zapisuje pod ID kamery status `invalid_image`, rolę,
+nazwę pliku i przyczynę. Oba polecenia zachowują poprawne pomiary i zwracają
+kod 2. Tryby zwykłe nadal odczytują obraz pod indeksem 0.

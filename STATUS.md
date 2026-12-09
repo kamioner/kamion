@@ -5876,3 +5876,29 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md, sondę i dowody w centralnych artefaktach. Porównano SHA-256 wszystkich 84 plików. Świeże rendery High clear i overcast pozostają do odbioru lidera. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b865-s25` i kontrola istniejącego importu według `artifacts/codex-b865-s25/WYNIKI.md`.
+
+## codex-b867-s25 · B-867
+
+- Krok 1. Przeczytano zasady, raport rundy 230 i ADR 0060. Kod, HANDOVER i raporty potwierdzają otwarte B-867. Oba tryby odbiorowe wywołują wspólny walidator, który przepuszcza chunki APNG.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b867-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą: 18/18 podmian (w tym 8 z rundy 230) przyjętych z kodem 0, pokryciem 2/2 i JSON identycznym z kontrolą. Zapisano oddzielne plansze High clear i overcast dla N-2, maski N-4 i kadru N-4.
+- Następny krok po wdrożeniu kontroli i regresji: `git diff --check`.
+
+- Krok 3. Wspólny walidator odrzuca każdy z trzech bloków APNG po sprawdzeniu jego CRC, przed dekodowaniem przez odbiory. Dodano regresje walidatora i opis istniejących kontraktów JSON w ADR 0060.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py tests/scripts/test_hedge_metrics.py tests/scripts/test_paint_contrast.py tests/scripts/test_runoff_ab.py tests/scripts/test_wire_gaps.py tests/gis/test_light_metrics_b698.py tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Testy walidatora, klientów CLI i cztery bramki budżetowe GIS: 588 zaliczonych (310,53 s).
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 5. Audio przez wskazany skrypt: 695 zaliczonych (174,56 s), jedno ostrzeżenie istniejącego testu Welcha dla krótkiej próbki.
+- Następny krok w `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`.
+
+- Krok 6. tools/perf z własnego katalogu: 288 zaliczonych (21,30 s).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b867-s25/proba.py po`.
+
+- Krok 7. Sonda po poprawce: 18/18 podmian odrzuconych z kodem 2 i pokryciem 1/2, z poprawną diagnostyką i zachowanym zdrowym pomiarem. Porównano SHA-256 18 wejść i 24 kontrolnych JSON. Obejrzano sześć plansz przed/po.
+- Następny krok: skopiować raport, reproduktor i dowody do centralnych artefaktów, sprawdzić `Get-FileHash` i wykonać `git diff --check HEAD~6`.
+
+- Krok 8. Opublikowano WYNIKI.md, reproduktor i dowody w centralnych artefaktach. Zweryfikowano SHA-256 304 plików i 17 odnośników. Odbiór świeżych kadrów Unity pozostaje do wykonania po publikacji #12. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b867-s25` i kontrola istniejącego importu według `artifacts/codex-b867-s25/WYNIKI.md`.

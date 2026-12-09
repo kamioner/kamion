@@ -1,4 +1,4 @@
-"""Validate PNG chunk framing and checksums before decoding pixels."""
+"""Validate static PNG chunk framing and checksums before decoding pixels."""
 
 import struct
 from zlib import crc32
@@ -7,7 +7,7 @@ PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
 def validate_png_chunks(stream):
-    """Check chunk framing and CRCs, including the terminal IEND."""
+    """Check chunk framing and CRCs, require terminal IEND and reject APNG."""
     if stream.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE:
         raise ValueError("expected a PNG image (invalid signature)")
 
@@ -45,6 +45,8 @@ def validate_png_chunks(stream):
             raise ValueError(f"incomplete PNG {name} chunk CRC")
         if checksum != int.from_bytes(stored, "big"):
             raise ValueError(f"PNG {name} chunk CRC mismatch")
+        if kind in (b"acTL", b"fcTL", b"fdAT"):
+            raise ValueError(f"APNG {name} chunk is not allowed in a static PNG")
         if kind == b"IEND":
             if stream.read(1):
                 raise ValueError("unexpected data after PNG IEND chunk")
