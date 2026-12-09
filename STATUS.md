@@ -5974,3 +5974,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 10. Cztery bramki budżetowe GIS zaliczone.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
+
+- Krok 11. Zestaw audio zaliczony przez skrypt z rundy 16.
+- Następny krok: `Push-Location tools/perf; try { & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q } finally { Pop-Location }`.
