@@ -168,14 +168,32 @@ def accessor(js, bin0, idx):
     return arr
 
 
-def prototypes(js):
+def select_prototypes(js, prefix):
+    meshes = js.get("meshes", [])
+    selected = []
+    excluded = 0
     for node in js.get("nodes", []):
         name = node.get("name", "")
-        if "mesh" not in node or "." in name:
+        if "mesh" not in node or "." in name or not name.startswith(prefix):
             continue   # .lod1 / .lod2 / .col / .contact
-        primitives = js["meshes"][node["mesh"]]["primitives"]
+        if name.startswith(SKIP):
+            excluded += 1
+            continue
+        mesh_index = node["mesh"]
+        ref = f"node {name!r}, mesh index {mesh_index!r}"
+        if type(mesh_index) is not int:
+            raise ValueError(f"{ref}: expected an integer")
+        if not isinstance(meshes, list):
+            raise ValueError(f"{ref}: expected a meshes array")
+        if not 0 <= mesh_index < len(meshes):
+            raise ValueError(f"{ref}: outside [0, {len(meshes)})")
+        mesh = meshes[mesh_index]
+        if not isinstance(mesh, dict) or not isinstance(mesh.get("primitives"), list):
+            raise ValueError(f"{ref}: expected a mesh with a primitives array")
+        primitives = mesh["primitives"]
         if primitives:
-            yield name, primitives
+            selected.append((name, primitives))
+    return selected, excluded
 
 
 def triangle_indices(js, bin0, idx, position_count):
@@ -299,21 +317,12 @@ def main():
     out = Path(a.out)
     try:
         js, bin0 = load_glb(a.glb)
+        selected, excluded = select_prototypes(js, a.only)
     except (OSError, ValueError) as exc:
         report.update(measurement_status="no_measurement", glb=a.glb, only=a.only,
                       empty_reason="invalid_glb", error=str(exc))
         write_report(out, report)
         ap.error(f'GLB "{a.glb}": {exc}')
-    selected = []
-    excluded = 0
-    for name, primitives in prototypes(js):
-        if not name.startswith(a.only):
-            continue
-        if name.startswith(SKIP):
-            excluded += 1
-            continue
-        selected.append((name, primitives))
-
     # Validate the entire selection before decoding or measuring any triangles.
     for name, primitives in selected:
         for index, prim in enumerate(primitives):

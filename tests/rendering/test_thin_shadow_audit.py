@@ -204,6 +204,77 @@ def glb_bytes(layout, binary, *, bin_length=None, tail=b""):
 
 
 @pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
+@pytest.mark.parametrize("prior_report", [False, True], ids=["fresh", "rerun"])
+@pytest.mark.parametrize(
+    "mesh_index, target",
+    [(-1, "present"), (2, "present"), (True, "present"), (1.0, "present"),
+     (0, "missing-array"), (1, "missing-entry")],
+    ids=["negative", "too-large", "boolean", "float", "missing-array", "missing-entry"],
+)
+def test_invalid_mesh_reference_discards_report_before_measurement(
+    tmp_path, monkeypatch, capsys, check, prior_report, mesh_index, target,
+):
+    source = tmp_path / "props.glb"
+    report = tmp_path / "audit.json"
+    layout, binary = shadow_probe([("board_good", (4,)), ("board_bad", (4,))])
+    source.write_bytes(glb_bytes(layout, binary))
+    args = ["audit", "--glb", str(source), "--out", str(report), "--only", "board"]
+    monkeypatch.setattr(sys, "argv", args + (["--check"] if check else []))
+    if prior_report:
+        assert thin_shadow_audit.main() == 0
+        assert json.loads(report.read_text(encoding="utf-8"))["measurement_status"] == "measured"
+        capsys.readouterr()
+
+    layout["nodes"][1]["mesh"] = mesh_index
+    if target == "missing-array":
+        layout["nodes"].pop(0)
+        del layout["meshes"]
+    elif target == "missing-entry":
+        layout["meshes"][1] = None
+    source.write_bytes(glb_bytes(layout, binary))
+    monkeypatch.setattr(thin_shadow_audit, "triangle_positions", lambda *_: pytest.fail("unexpected decoding"))
+
+    with pytest.raises(SystemExit) as exc:
+        thin_shadow_audit.main()
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert str(source) in output.err
+    assert f"node 'board_bad', mesh index {mesh_index!r}" in output.err
+    assert "Traceback" not in output.err
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "no_measurement"
+    assert data["prototypes"] == []
+    assert data["empty_reason"] == "invalid_glb"
+    assert f"node 'board_bad', mesh index {mesh_index!r}" in data["error"]
+
+
+@pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
+def test_mesh_reference_validation_keeps_lod0_and_scope_filters(tmp_path, monkeypatch, check):
+    source = tmp_path / "props.glb"
+    report = tmp_path / "audit.json"
+    layout, binary = shadow_probe([("car_sample", (4,)), ("board_probe", (4,))])
+    layout["nodes"][0]["mesh"] = 2
+    layout["nodes"] += [
+        {"name": "car_sample.lod1", "mesh": 2},
+        {"name": "car_group", "children": [0]},
+    ]
+    args = ["audit", "--glb", str(source), "--out", str(report)]
+    if check:
+        args.append("--check")
+    for prefix in ("", "board"):
+        if prefix:
+            layout["nodes"].append({"name": "other", "mesh": 2})
+        source.write_bytes(glb_bytes(layout, binary))
+        monkeypatch.setattr(sys, "argv", args + ["--only", prefix])
+        assert thin_shadow_audit.main() == 0
+        data = json.loads(report.read_text(encoding="utf-8"))
+        row, = data["prototypes"]
+        assert row["name"] == "board_probe"
+        assert row["resolved"] == 0.996
+
+
+@pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
 @pytest.mark.parametrize(
     "bin_length, physical_length, tail, buffer_length, reason",
     [
