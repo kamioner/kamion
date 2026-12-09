@@ -5570,3 +5570,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Obejrzano PNG przed/po i skopiowano raport z dowodami do centralnego katalogu `artifacts/codex-b827-s25/`. Unity i przebudowy kafli: 0. W raporcie są proponowane wpisy backlogu i odbioru #12.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b827-s25`, potem `pwsh scripts/d3d-ab.ps1 -Exe <player-12> -Repo <checkout-integracyjny> -Out <nowy-katalog> -Reps 1 -QuitCycles 0`.
+
+## Backlog S25 · runda 213
+
+- Krok 1. Przeczytano reguły projektu, anti-slop, HANDOVER i raport rundy 212. Punkt wyjścia `1779f17ae`, bez lokalnych zmian. Zakres to propozycje offline B-831+, każda w osobnym pliku.
+- Następny krok. `rg -n 'def |^## ' tools/audio/gps/voice_qa.py scripts/gate3_evidence.py tools/pcperf/sweep/analyze.py docs/adr/0266-bramki-budzety-pc.md`.
