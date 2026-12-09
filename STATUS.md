@@ -6101,3 +6101,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Odbiór offline zakończony. Kopie rundy 241 z zatrzymaniem dają 1 / FAIL (16,7 ms i 40 ms), kontrola i zaokrąglenie F4 dają 0 / VERIFIED. Statystyki klatek zgodne przed/po w 4/4 prób. Audio 722 zaliczone (istniejące ostrzeżenie Welch), perf 288. Obejrzano planszę z wynikami i archiwalnym High clear/overcast. WYNIKI.md i dowody opublikowane w głównym katalogu artifacts, sprawdzono 32 skróty SHA-256 i 12 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b888-s25`, potem przejazd High ze streamingiem i kontrola Maczki w dwóch pogodach zgodnie z `artifacts/codex-b888-s25/WYNIKI.md`.
+
+## codex-b890-s25 · powtórzone klucze w eksporcie Gate 3
+
+- Krok 1. Raport rundy 242, HANDOVER, raport B-554 i historia kodu potwierdzają otwarte B-890. Cztery nowe przypadki nie przechodzą na bazie, 16 kontroli przechodzi.
+- Następny krok po wdrożeniu walidacji eksportu to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`.

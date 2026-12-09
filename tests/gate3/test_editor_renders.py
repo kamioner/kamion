@@ -258,6 +258,11 @@ def test_unique_editor_frames(tmp_path, tiers, lights, copied_lights, third_rend
         ("partial_mesh_rows", None, 1),
         ("flat_without_uv", None, 0),
         ("textured_without_uv", None, 1),
+        ("keys_in_distinct_list_objects", None, 0),
+        ("duplicate_normals_1_0", "invalid", 1),
+        ("duplicate_normals_0_1", "invalid", 1),
+        ("duplicate_normals_0_0", "invalid", 1),
+        ("duplicate_section", "invalid", 1),
         ("missing", "missing", 1),
         ("bad_json", "invalid", 1),
         ("bad_encoding", "invalid", 1),
@@ -275,6 +280,7 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
         Image.new("RGB", (4, 4), "gray" if light == "clear" else "silver").save(render)
 
     expected_gaps = {}
+    duplicate_key = None
     if audit_status is None:
         audit = json.loads(valid_audit.read_text(encoding="utf-8"))
         summary = audit["mesh_summary"]
@@ -301,7 +307,22 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
         elif case in ("flat_without_uv", "textured_without_uv"):
             summary["missing_uv0"] = 1
             audit["meshes"].append(dict(mesh, has_uv0=False, textured_without_uv0=case == "textured_without_uv"))
+        elif case == "keys_in_distinct_list_objects":
+            summary["checked"] = 2
+            audit["meshes"] = [mesh, dict(mesh, name="wall", path="wall.asset")]
         valid_audit.write_text(json.dumps(audit), encoding="utf-8")
+    elif case.startswith("duplicate_"):
+        raw = valid_audit.read_text(encoding="utf-8")
+        if case == "duplicate_section":
+            duplicate_key = "mesh_summary"
+            summary = json.dumps(json.loads(raw)[duplicate_key])
+            raw = raw[:-1] + f', "mesh_summary": {summary}}}'
+        else:
+            duplicate_key = "missing_normals"
+            first, second = case.rsplit("_", 2)[-2:]
+            raw = raw.replace('"missing_normals": 0',
+                              rf'"missing_normals": {first}, "missing\u005fnormals": {second}', 1)
+        valid_audit.write_text(raw, encoding="utf-8")
     elif case in ("missing", "unreadable"):
         valid_audit.unlink()
         if case == "unreadable":
@@ -330,6 +351,7 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
     assert checks["editor_renders_complete"]["rendered"] == 2
     assert checks["editor_renders_opaque"]["verdict"] == "PASS"
     assert checks["frame_exposure"]["verdict"] == "PASS"
+    assert checks["frame_exposure"]["frames_checked"] == 2
     assert "2/2 required renders." in report
     sheet = result["sheets"]["eye"]
     assert sheet["editor_renders"] == 2
@@ -342,6 +364,12 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
         assert "## audit_input: FAIL" in report
         assert f"`{valid_audit}`: **{audit_status}**" in report
         assert "Geometry and material checks were not run." in report
+        if duplicate_key:
+            detail = f"duplicate key {duplicate_key!r}"
+            assert checks["audit_input"]["detail"] == detail
+            assert detail in report
+            assert str(valid_audit) in cli.stderr
+            assert detail in cli.stderr
     else:
         assert "audit_input" not in checks
         mesh_check = checks["meshes_normals_uv"]
