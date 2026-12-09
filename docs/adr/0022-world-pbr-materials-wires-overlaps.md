@@ -114,6 +114,9 @@ either. What was wrong and what is in place now (evidence `artifacts/world-fixes
   In the same mode, matching dimensions and decoded RGB in all three corresponding roles across camera IDs
   invalidate the entire duplicate group. The diagnostic lists every affected ID and its three paths.
   Independent triples still yield measurements, including triples that share only an `off` frame.
+- Run-off A/B (`scripts/runoff_ab.py`) uses the same native PNG opacity check for both `on` and `off` before
+  converting to RGB. Transparency invalidates that camera and yields batch status 1. The diagnostic includes
+  the role, camera ID and path. Valid independent pairs still yield measurements.
 - **Measured (editor, 2340 x 1080, tile C, gate3 + control cameras; `artifacts/world-fixes/wires-streaks-v2/`):** wire
   gaps > 2 px against sky / light background: 0 on Low and High, overcast and clear (13.4-16.8 k wire px in 10-11
   frames each). Remaining gaps (2-11 per tier/light, < 3 levels) are where the dark conductor crosses dark foliage,

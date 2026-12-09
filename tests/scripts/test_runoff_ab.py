@@ -1,8 +1,11 @@
 import json
+import struct
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 
+import numpy as np
 import pytest
 from PIL import Image, ImageDraw
 
@@ -325,6 +328,80 @@ def test_runoff_cli_accepts_opaque_rgba_and_unused_palette_transparency(runoff_p
     assert json.loads(payload) == {
         "px_ge3": 264, "p99_dark": 25.0, "vert_ratio": 9.78, "top_share": 0.5,
     }
+
+
+def save_png16(path, samples, *, color_key=None):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    height, width, channels = samples.shape
+    header = struct.pack(">IIBBBBB", width, height, 16, 6 if channels == 4 else 2, 0, 0, 0)
+    transparency = chunk(b"tRNS", struct.pack(">3H", *color_key)) if color_key else b""
+    pixels = b"".join(b"\x00" + row.tobytes() for row in samples.astype(">u2"))
+    path.write_bytes(
+        b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + transparency
+        + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b"")
+    )
+
+
+@pytest.mark.parametrize("side", ["on", "off"])
+@pytest.mark.parametrize("alpha", [65535, 65534, 65279, 0])
+def test_runoff_cli_checks_native_alpha_in_each_role(runoff_pair, side, alpha):
+    on, off, independent = runoff_pair
+    Image.new("RGB", (32, 24), (100, 100, 100)).save(off / "panel.png")
+    frame = Image.new("RGB", (32, 24), (100, 100, 100))
+    ImageDraw.Draw(frame).rectangle((10, 5, 15, 16), fill=(80, 80, 80))
+    frame.save(on / "panel.png")
+    command = [sys.executable, "-B", str(SCRIPT), str(on), str(off), "panel", independent]
+    control = subprocess.run(command, capture_output=True, text=True, check=True)
+    panel_line, independent_line = control.stdout.splitlines()
+    assert json.loads(panel_line.split(" ", 1)[1])["px_ge3"] == 72
+
+    path = on.parent / side / "panel.png"
+    with Image.open(path) as image:
+        samples = np.asarray(image.convert("RGBA"), dtype=np.uint16) * 257
+    samples[5:17, 10:16, 3] = alpha
+    save_png16(path, samples)
+
+    result = subprocess.run(command, capture_output=True, text=True)
+    if alpha == 65535:
+        assert result.returncode == 0
+        assert result.stderr == ""
+        assert result.stdout == control.stdout
+    else:
+        assert result.returncode == 1
+        assert result.stdout.splitlines() == [independent_line]
+        assert result.stderr.splitlines() == [
+            f"panel: non-opaque {side} PNG {path}: expected a fully opaque frame"
+        ]
+
+
+@pytest.mark.parametrize(("key", "status"), [(20561, 0), (20560, 1)])
+def test_runoff_cli_checks_native_rgb_color_key(tmp_path, key, status):
+    on, off = tmp_path / "on", tmp_path / "off"
+    on.mkdir()
+    off.mkdir()
+    samples = np.full((24, 32, 3), 100 * 257, dtype=np.uint16)
+    samples[5:17, 10:16] = 80 * 257
+    path = on / "panel.png"
+    save_png16(path, samples, color_key=(key, key, key))
+    Image.new("RGB", (32, 24), (100, 100, 100)).save(off / "panel.png")
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off), "panel"],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == status
+    if status == 0:
+        camera, metrics = result.stdout.split(" ", 1)
+        assert camera == "panel"
+        assert json.loads(metrics)["px_ge3"] == 72
+        assert result.stderr == ""
+    else:
+        assert result.stdout == ""
+        assert result.stderr.splitlines() == [
+            f"panel: non-opaque on PNG {path}: expected a fully opaque frame"
+        ]
 
 
 @pytest.mark.parametrize("copied_sides", [("on",), ("off",), ("on", "off")])
