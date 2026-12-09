@@ -5754,3 +5754,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 222 i ADR 0229/0262. Raporty, HANDOVER i eksporter potwierdzają otwarte B-852. Odczyt `route_endpoints.json` nadpisuje wcześniejsze `start_s_m`.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_region_catalog_0267.py -k duplicate_authored_start`.
+
+- Krok 2. Baza nie odrzuciła duplikatu w 9/9 prób regresji (trzy kombinacje wartości i trzy tryby). Log w `artifacts/codex-b852-s25/dowody/pytest-przed.log`.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_region_catalog_0267.py`.

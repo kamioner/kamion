@@ -289,6 +289,42 @@ def test_duplicate_start_boundary_preserves_catalog(catalog_stage, first, second
     assert not mod.CATALOG.with_suffix(".tmp").exists()
 
 
+@pytest.mark.parametrize(("first", "second"), [(340, 90), (90, 340), (340, 340)])
+@pytest.mark.parametrize("args", [[], ["--check"], ["--register-stage", "1"]],
+                         ids=["write", "check", "register"])
+def test_duplicate_authored_start_preserves_catalog(catalog_stage, first, second, args):
+    mod, route = catalog_stage
+    route.write_text('{"length_m":500,"graph_nodes":[1]}', encoding="utf-8")
+    route.with_name("roads.graph.json").write_text(
+        '{"nodes":[{"id":1,"boundary":true}]}', encoding="utf-8"
+    )
+    endpoints = route.with_name("route_endpoints.json")
+    endpoints.write_text('{"start_s_m":340}', encoding="utf-8")
+    assert mod.main(["--register-stage", "1"]) == 0
+    assert mod.main(["--check"]) == 0
+    assert json.loads(mod.CATALOG.read_bytes())["regions"][0]["startS"] == 340
+    before = hashlib.sha256(mod.CATALOG.read_bytes()).digest()
+
+    endpoints.write_text(f'{{"start_s_m":{first},"start_s_m":{second}}}', encoding="utf-8")
+
+    with pytest.raises(SystemExit) as exc:
+        mod.main(args)
+    message = str(exc.value)
+    for token in (str(endpoints), "test-tile", "duplicate key 'start_s_m'"):
+        assert token in message
+    assert hashlib.sha256(mod.CATALOG.read_bytes()).digest() == before
+    assert not mod.CATALOG.with_suffix(".tmp").exists()
+
+
+def test_authored_start_uses_only_top_level_field(catalog_export):
+    mod, route = catalog_export
+    route.write_text('{"length_m":500,"graph_nodes":[1]}', encoding="utf-8")
+    route.with_name("route_endpoints.json").write_text(
+        '{"start_s_m":340,"metadata":{"start_s_m":90,"start_s_m":180}}', encoding="utf-8"
+    )
+    assert mod.derived("test-tile")["startS"] == 340
+
+
 def test_boundary_validation_uses_only_direct_fields_of_first_route_node(catalog_export):
     mod, route = catalog_export
     route.write_text('{"length_m":400,"graph_nodes":[2,1]}', encoding="utf-8")
