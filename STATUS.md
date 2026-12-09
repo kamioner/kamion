@@ -5760,3 +5760,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda potwierdziła B-853 i B-854 w 19 wywołaniach. Zmienione przypisanie ortofoto i zamiana ID kadrów zachowują kod 0. Zapisano PNG, logi i sumy SHA-256.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Przez wgpy.cmd zaliczono 77 testów budżetowych GIS oraz 123 testy celowane. Obejrzano dwie plansze z archiwalnym High clear i overcast. Unity, import i generatory świata: 0 uruchomień.
+- Następny krok po zapisie raportu: `Copy-Item -LiteralPath artifacts/codex-backlog-r223-s25 -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse` i kontrola SHA-256 kopii.
