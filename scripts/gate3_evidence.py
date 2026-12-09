@@ -490,9 +490,10 @@ def frame_exposure(im, interior: bool = False) -> dict:
     return {"p50": round(p50, 4), "dark_frac": round(dark, 4), "ok": bool(ok), "interior": interior}
 
 
-def check_frame_exposure(files: dict, read_errors: dict | None = None) -> dict:
+def check_frame_exposure(files: dict, read_errors: dict | None = None, *, phone_cameras: dict | None = None) -> dict:
     """files: label -> Path of a png/jpg frame. FAIL when any frame has p50 <= 15 % or > 20 % of pixels < 3 % luma."""
     read_errors = read_errors or {}
+    phone_cameras = phone_cameras or {}
     rows, bad = [], []
     for label, f in sorted(files.items()):
         if f in read_errors:
@@ -504,7 +505,10 @@ def check_frame_exposure(files: dict, read_errors: dict | None = None) -> dict:
                     camera_label = label.rsplit("/", 1)[-1] if label.startswith("phone ") else norm(label)
                     r = frame_exposure(im, interior=bool(FRAME_INTERIOR.search(camera_label)))
             except Exception as e:  # unreadable frame is a failure, never silently skipped
-                r = {"p50": None, "dark_frac": None, "ok": False, "error": str(e)}
+                r = {"p50": None, "dark_frac": None, "ok": False, "error": f"{type(e).__name__}: {e}"}
+        if "error" in r and label.startswith("phone "):
+            r["relative_path"] = label.removeprefix("phone ")
+            r["cameras"] = phone_cameras.get(f, [])
         r["frame"] = label
         r["path"] = str(f)
         rows.append(r)
@@ -692,7 +696,7 @@ def editor_panel(path, w, h, title, read_errors, non_opaque, signatures, sub="")
     return caption(placeholder(w, h, message), title, sub, (230, 120, 100))
 
 
-def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, lights, meta) -> tuple[dict, dict, dict, dict]:
+def make_sheets(cams, renders, phone_dir, phone_matches, refs, photos_root, out: Path, tiers, lights, meta) -> tuple[dict, dict, dict, dict]:
     sdir = out / "sheets"
     sdir.mkdir(exist_ok=True)
     TW, TH = 760, 351
@@ -713,10 +717,19 @@ def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, l
                                      non_opaque, signatures, meta["editor"]))
         else:
             row1.append(caption(placeholder(TW, TH, "EDITOR render missing"), "EDITOR render", "not produced", (230, 120, 100)))
-        ph = find_phone(phone_dir, cid)
+        ph = phone_matches[cid]
         if ph:
-            rel = ph[0].relative_to(phone_dir) if phone_dir in ph[0].parents else ph[0].name
-            row1.append(caption(fit(Image.open(ph[0]), TW, TH), "PHONE screencap", f"{rel}" + (f"  (+{len(ph) - 1} more)" if len(ph) > 1 else "")))
+            path = ph[0]
+            rel = path.relative_to(phone_dir).as_posix()
+            sub = rel + (f"  (+{len(ph) - 1} more)" if len(ph) > 1 else "")
+            try:
+                with Image.open(path) as im:
+                    preview = fit(im, TW, TH)
+                row1.append(caption(preview, "PHONE screencap", sub))
+            except (OSError, EOFError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+                read_errors[path] = f"{type(exc).__name__}: {exc}"
+                row1.append(caption(placeholder(TW, TH, "Unreadable phone screencap"),
+                                    "PHONE screencap", sub, (230, 120, 100)))
         else:
             row1.append(caption(placeholder(TW, TH, "no phone screencap yet"), "PHONE screencap", f"none matching '{cid}' under {phone_dir.name}/", (230, 120, 100)))
         ref = refs.get(n)
@@ -818,8 +831,13 @@ def main():
 
     renders, checks["editor_renders_complete"] = collect_editor_renders(out, cams, tiers, lights)
     meta = {"title": f"gate 3, region {a.region}, repo {a.git_sha}", "editor": f"Unity editor batchmode, repo {a.git_sha} (not a phone)"}
+    phone_matches = {cid: find_phone(phone_dir, cid) for cid in cams}
+    phone_cameras: dict[Path, list[str]] = {}
+    for cid, captures in phone_matches.items():
+        for path in captures:
+            phone_cameras.setdefault(path, []).append(cid)
     sheets, read_errors, non_opaque, signatures = make_sheets(
-        cams, renders, phone_dir, refs, photos_root, out, tiers, lights, meta)
+        cams, renders, phone_dir, phone_matches, refs, photos_root, out, tiers, lights, meta)
     render_root = out / "renders"
     opacity_failures = []
     frames = {}
@@ -848,7 +866,7 @@ def main():
         for f in sorted(phone_dir.rglob("*")):
             if f.suffix.lower() in (".png", ".jpg", ".jpeg") and "small" not in f.parts:
                 frames[f"phone {f.relative_to(phone_dir).as_posix()}"] = f
-    checks["frame_exposure"] = check_frame_exposure(frames, read_errors)
+    checks["frame_exposure"] = check_frame_exposure(frames, read_errors, phone_cameras=phone_cameras)
     phone_frames = {k: v for k, v in frames.items() if k.startswith("phone ")}
     if phone_frames:
         checks["unique_phone_frames"] = check_unique_frames(phone_frames)
@@ -970,7 +988,10 @@ def write_md(res: dict, out: Path):
             L.append(f"{c['frames_checked']} frames checked, {c['failing_count']} FAIL.")
             for r in c["failing"][:25]:
                 if "error" in r:
-                    L.append(f"- FAIL {r['frame']}: unreadable frame `{r['path']}` ({r['error']})")
+                    camera_names = ", ".join(f"`{cid}`" for cid in r.get("cameras", []))
+                    camera_note = f" (camera: {camera_names})" if camera_names else ""
+                    path = r.get("relative_path", r["path"])
+                    L.append(f"- FAIL {r['frame']}{camera_note}: unreadable frame `{path}` ({r['error']})")
                 else:
                     L.append(f"- FAIL {r['frame']}: p50 {r['p50']}, dark {r['dark_frac']}")
             L += ["", "Lowest p50: " + ", ".join(f"{r['frame']} ({r['p50']})" for r in c["worst_p50"])]

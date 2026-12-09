@@ -5661,3 +5661,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 680/680 (ostrzeżenie Welch w teście GPS), tools/perf 288/288. Obejrzano obie plansze PNG przed/po i archiwalną parę High clear/overcast. Raport, pomiary, logi i PNG skopiowano do centralnych artefaktów i sprawdzono SHA-256 kopii. Unity i generowanie kafli: 0 uruchomień.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b839-s25`, potem sprawdzić eksporty na docelowym R16 i High clear/overcast zgodnie z `artifacts/codex-b839-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b841-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 217 oraz dowody B-422 i B-524. Raporty, HANDOVER i kod wskazują, że B-841 pozostaje otwarte. Plansza dekoduje pierwszy zrzut bez obsługi błędu, przed kontrolą ekspozycji.
+- Następny krok. Dodać regresję CLI i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_frame_exposure.py`.
+
+- Krok 2. Baseline: 15 testów zaliczonych, 8 nowych prób wykazało problem. Pierwszy uszkodzony zrzut daje traceback, drugi daje FAIL bez jawnego ID kamery.
+- Następny krok. Poprawić ścieżkę podglądu telefonu i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b841-s25/po tests/gate3/test_frame_exposure.py`.
+
+- Krok 3. Plansza oznacza nieczytelny użyty zrzut, a JSON i Markdown przypisują błędy odczytu do ID kamer oraz względnych ścieżek. Gate 3: 285 zaliczonych, 6 warunkowo pominiętych, w tym 8 nowych zaliczonych prób.
+- Następny krok. Uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a następnie audio, perf i zebranie plansz.
+
+- Krok 4. Budżety GIS 77/77. Na archiwalnym komplecie High z syntetycznym audytem i zrzutami skrócenie 338 → 43 B przed poprawką zachowało stary PASS i 0/3 zmian SHA-256. Po poprawce uzyskano FAIL/1 bez tracebacku i 3/3 zmian. Obejrzano PNG, porównanie obu miniatur dało 0 różnych pikseli.
+- Następny krok. Sprawdzić `Get-Content artifacts/codex-b841-s25/pytest-audio.log, artifacts/codex-b841-s25/pytest-perf.log -Tail 10` po zakończeniu testów, zapisać WYNIKI.md i skopiować dowody do centralnych artefaktów.
+
+- Krok 5. Audio 680/680 (ostrzeżenie Welch w teście GPS), tools/perf 288/288. WYNIKI.md, PNG przed i po, pomiary oraz logi są w lokalnych i centralnych artefaktach. Unity, player, import i generatory świata: 0 uruchomień.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b841-s25`, z kontrolą High clear/overcast przed i po według `artifacts/codex-b841-s25/WYNIKI.md`. Kafle do odświeżenia: 0.

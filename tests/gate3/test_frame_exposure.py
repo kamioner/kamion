@@ -137,6 +137,81 @@ def test_phone_frames_with_same_basename(tmp_path, first, second):
         assert "phone a/road.png, phone b/road.png" in report
 
 
+@pytest.mark.parametrize("capture", ["a", "b"], ids=["first", "second"])
+@pytest.mark.parametrize("damage, diagnosis", [
+    ("truncated", "image file is truncated"),
+    ("unrecognized", "cannot identify image file"),
+])
+@pytest.mark.parametrize("retry", [False, True], ids=["fresh", "after-pass"])
+@pytest.mark.usefixtures("valid_audit")
+def test_unreadable_phone_capture_refreshes_report(tmp_path, capture, damage, diagnosis, retry):
+    camera = "Route_A"
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text(json.dumps({"cameras": [{"id": camera}]}), encoding="utf-8")
+    for light, value in [("clear", 172), ("overcast", 128)]:
+        render = tmp_path / "renders" / f"High-{light}" / "route-a.png"
+        render.parent.mkdir(parents=True)
+        frame(render, value)
+    phone = tmp_path / "phone"
+    for folder, value in [("a", 145), ("b", 190)]:
+        path = phone / folder / "route-a.png"
+        path.parent.mkdir(parents=True)
+        frame(path, value)
+
+    args = [sys.executable, "-B", ge.__file__, "--repo", str(tmp_path), "--out", str(tmp_path),
+            "--phone-dir", str(phone), "--region", "test", "--tiers", "High", "--lightings", "clear,overcast"]
+    json_path = tmp_path / "gate3-evidence.json"
+    md_path = tmp_path / "gate3-evidence.md"
+    sheet_path = tmp_path / "sheets" / f"{camera}.png"
+    if retry:
+        cli = subprocess.run(args, capture_output=True, text=True, check=False)
+        assert cli.returncode == 0, cli.stderr
+        assert json.loads(json_path.read_text(encoding="utf-8"))["overall"] == "PASS"
+        assert "Overall: **PASS**" in md_path.read_text(encoding="utf-8")
+        previous_sheet = sheet_path.read_bytes()
+    else:
+        assert not any(path.exists() for path in (json_path, md_path, sheet_path))
+
+    relative = f"{capture}/route-a.png"
+    damaged = phone / relative
+    data = damaged.read_bytes()
+    if damage == "truncated":
+        # Keep the header and cut inside the IDAT payload so Image.open still succeeds.
+        damaged.write_bytes(data[:data.index(b"IDAT") + 6])
+        with PIL.open(damaged) as image, pytest.raises(OSError, match=diagnosis):
+            image.load()
+    else:
+        damaged.write_bytes(b"not an image")
+
+    cli = subprocess.run(args, capture_output=True, text=True, check=False)
+    assert cli.returncode == 1, cli.stdout + cli.stderr
+    assert "Traceback" not in cli.stderr
+    result = json.loads(json_path.read_text(encoding="utf-8"))
+    assert result["overall"] == "FAIL"
+    checks = result["checks"]
+    assert checks["editor_renders_complete"]["rendered"] == checks["editor_renders_complete"]["expected"] == 2
+    assert checks["editor_weather_pairs"]["pairs_checked"] == 1
+    exposure = checks["frame_exposure"]
+    assert exposure["frames_checked"] == 4
+    assert exposure["failing_count"] == 1
+    failure, = exposure["failing"]
+    assert failure["cameras"] == [camera]
+    assert failure["relative_path"] == relative
+    assert failure["frame"] == f"phone {relative}"
+    assert diagnosis in failure["error"]
+    assert sum(row["ok"] for row in exposure["worst_p50"]) == 3
+    report = md_path.read_text(encoding="utf-8")
+    assert "Overall: **FAIL**" in report
+    assert all(value in report for value in (camera, relative, diagnosis))
+    with PIL.open(sheet_path) as sheet:
+        assert sheet.getpixel((190, 550)) == (172,) * 3
+        assert sheet.getpixel((560, 550)) == (128,) * 3
+        assert sheet.getpixel((1100, 250)) == ((40,) * 3 if capture == "a" else (145,) * 3)
+    if retry and capture == "a":
+        assert sheet_path.read_bytes() != previous_sheet
+
+
 def test_find_phone_matches_prefixed_and_suffixed_names(tmp_path):
     for n in ("a16_low_g3a_eye_s0012.png", "a16_low_g3a_eye_s0062.png", "cab-dash_lowsun.png", "g3a_eye_s0012_1024.jpg"):
         frame(tmp_path / n, 100)
