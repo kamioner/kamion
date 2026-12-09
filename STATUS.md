@@ -5581,3 +5581,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. PCPerf: 724 zaliczone (82,52 s), w tym 20 regresji B-829. Sprawdzono także drugą metrykę, brak klasy, ochronę istniejących raportów, brak nowych plików, B-791 i tolerancję FPS.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Cztery bramki budżetowe GIS: 77 zaliczonych (76,70 s).
+- Następny krok. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
