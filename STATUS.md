@@ -5615,3 +5615,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 214, ADR 0229/0230/0271 oraz HANDOVER. Raporty i historia nie wykazały wdrożenia B-835. Generator nadal mapuje powtórzony nagłówek na ostatnią kolumnę.
 - Następny krok. Sprawdzić trzy nagłówki przed mapowaniem w `tools/licenses/stage_sources.py`, potem uruchomić `git diff --check`.
+
+- Krok 2. Walidacja wykrywa powtórzenia `teryt`, `paczka` i `status` przed odczytem wierszy oraz podaje wszystkie pozycje wybranego nagłówka, liczone od 1.
+- Następny krok. Dodać regresje w `tools/licenses/tests/test_stage_sources.py`, potem uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/licenses/tests tests/dist`.
