@@ -5794,3 +5794,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Zindeksowano 1347 raportów, w tym 222 rundy 3–224. Sprawdzono BACKLOG, ODBIOR-12, HANDOVER, ADR 0246 i 0060 oraz historię. B-775 nie rozlicza liczników timeoutów, a B-850 i B-843 chronią inne wejścia PNG.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r225-s25/proba.py artifacts/codex-backlog-r225-s25/dowody/proby`.
+
+- Krok 3. Sonda zakończyła 30 wywołań. Gate 3 zwraca kod 0 przy rozbieżnych licznikach, a ścisły pomiar żywopłotu przyjmuje 12 uszkodzonych kopii. Zapisano JSON, wejścia i dwie plansze.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a po nim testy Gate 3 i pomiaru PNG.
