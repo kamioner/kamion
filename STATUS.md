@@ -5757,3 +5757,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sprawdzono indeks historycznych raportów i kod. Kandydaci dotyczą niejednoznacznego ID w CSV audytu (ADR 0074) oraz podmiany klatek pomiędzy ID przy zachowaniu rozmiarów i kompletu pogód (ADR 0080).
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r223-s25/proba.py artifacts/codex-backlog-r223-s25/dowody/proby`.
+
+- Krok 3. Sonda potwierdziła B-853 i B-854 w 19 wywołaniach. Zmienione przypisanie ortofoto i zamiana ID kadrów zachowują kod 0. Zapisano PNG, logi i sumy SHA-256.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
