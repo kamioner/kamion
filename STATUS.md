@@ -5541,3 +5541,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS: 77 zaliczonych (71,72 s). Sondy rundy 210: kody 0/1/1/1. Archiwalny ślad #10 High: 14 038 par, maksimum 42,344 ms, limit próbny 50 ms (WORKING_VALUE).
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
+
+- Krok 5. Skrypt audio: 644 zaliczone (168,77 s), jedno istniejące ostrzeżenie Welch. Zweryfikowano oba PNG i opisano opcję w ADR 0273.
+- Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
