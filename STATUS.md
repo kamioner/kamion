@@ -5876,3 +5876,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md, sondę i dowody w centralnych artefaktach. Porównano SHA-256 wszystkich 84 plików. Świeże rendery High clear i overcast pozostają do odbioru lidera. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b865-s25` i kontrola istniejącego importu według `artifacts/codex-b865-s25/WYNIKI.md`.
+
+## codex-backlog-r231-s25 · nowe luki w odbiorze offline
+
+- Krok 1. Przeczytano zasady, raport rundy 230, ADR 0060 i 0080. Wytypowano dwa przypadki w kontroli tożsamości kadrów i sprawdzono ich ścieżki w kodzie oraz ostatnie wpisy HANDOVER.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r231-s25/proba.py`.
