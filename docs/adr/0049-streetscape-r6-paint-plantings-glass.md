@@ -156,6 +156,8 @@ returns exit code 1 if any required camera lacks either ratio and still writes t
 Frames (B-813) and masks (B-710) must be fully opaque at native PNG precision, including when a pixel uses a PNG
 transparency key. A non-opaque image is reported with its directory, camera ID and filename, and its pair is skipped
 before RGB measurement.
+Strict acceptance also checks the PNG signature, chunk framing and CRCs through the terminal IEND before decoding
+either role (B-866). A bad container skips the pair and reports the directory, camera ID, role, filename and reason.
 An opaque alias can still supply the camera's measurement. The rejected input still causes exit code 1.
 When aliases of a required camera each yield both ratios, the decoded RGB pixels of their frames and masks must match.
 Matching pairs count once. Conflicting pairs are named in the diagnostic, exclude that camera from the weather
