@@ -6027,3 +6027,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 237 i ADR 0328/0329. Historia kodu, HANDOVER i centralne WYNIKI wskazują otwarte B-881. Pod blokadą są kontrole adresu, ścieżki i SHA, a tekst nie jest sprawdzany.
 - Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` z argumentami sondy banku przed poprawką.
+
+- Krok 2. Próba bazowa na kopiach 100 klipów wykazała kod 0 w sześciu wadliwych przypadkach. Manifest, dwa WAV B10 i demo zostały zapisane mimo 99/100 zgodnych tekstów.
+- Następny krok: `git diff -- tools/audio/gps/process_pack.py tests/audio/test_gps_process_pack.py tools/audio/tests/test_gps_pack_selection.py` po dodaniu walidacji tekstu i regresji.
