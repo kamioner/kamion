@@ -5794,3 +5794,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Regresja przed poprawką ujawniła przeciek planszy we wszystkich czterech wariantach: oba panele × obie kolejności kamer.
 - Następny krok po wdrożeniu przygotowania plików: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_gate3.py tests/gis/test_sbs_photometry.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_report.py`.
+
+- Krok 3. Zapis PNG i JSON odbywa się w katalogu tymczasowym. Udana kompozycja aktualizuje plansze i metryki oraz usuwa stare pliki odrzuconych póz. Błąd fotometrii wskazuje kamerę i panel. Testy SBS: 221 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio, perf i próba High clear/overcast.

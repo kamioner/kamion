@@ -92,3 +92,9 @@ Kompletna atrybucja z niepełnym powiązaniem SHA pozostaje dostępna jako `UNVE
 ## Krycie renderu w kompozycji SBS (B-812)
 
 Kompozytor wymaga pełnego krycia każdego piksela renderu przed konwersją RGB i kwalifikacją adnotacji. Wspólny walidator sprawdza natywną głębię alfa i użycie klucza przezroczystości. Błąd wskazuje kamerę i ścieżkę renderu. Odrzucona para nie otrzymuje nowej planszy ani wpisu w metrykach. Reguła obowiązuje również w trybie historycznym.
+
+## Publikacja kompozycji SBS (B-856)
+
+`compose` przygotowuje wszystkie plansze PNG i `metrics.json` w katalogu tymczasowym na tym samym woluminie co wynik. Dopiero po przygotowaniu całego zestawu podmienia plansze, usuwa stare plansze odrzuconych póz i podmienia metryki. Błąd pary na etapie przygotowania pozostawia wcześniej opublikowane pliki z tymi samymi SHA-256. Pełne wykluczenie pikseli daje kod 1 i wskazuje kamerę oraz panel `photo` lub `render`.
+
+Próbki o zbyt małym pokryciu nadal mogą otrzymać status `INSUFFICIENT_SAMPLE_PIXELS`. Brak pliku renderu zachowuje dotychczasową publikację diagnostyczną i kod 2 w trybie ścisłym.
