@@ -6160,3 +6160,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano walidację pełnych wpisów RGB oraz limitu głębi indeksów po CRC, z testami granic i aneksem ADR 0060.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b896-s25/proba.py po` i pytest.
+
+- Krok 4. High clear i overcast: 6/6 odrzuceń i 6/6 identycznych ponowień. Kontrole poprawnej palety i pełne metryki zdrowej kamery zgodne przed/po. Obejrzano oba PNG 960 px.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
