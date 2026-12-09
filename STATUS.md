@@ -5811,3 +5811,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed/po na czterech archiwalnych PNG High potwierdziła 24 odrzucenia z pełnym JSON i 4 zgodne kontrole. Obejrzano planszę clear i overcast. Atrapa launchera Windows dała kody 0/6/6 dla spójnego zapisu, rozbieżności i limitu procesu. Raport i dowody skopiowano do centralnych artefaktów, zgodność 33 SHA-256.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b857-s25`, następnie odbiór playera Development i WorldC High clear/overcast według `artifacts/codex-b857-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-backlog-r227-s25 · nowe luki
+
+- Krok 1. Przeczytano reguły, anti-slop, ADR 0022, HANDOVER i raport rundy 226. Potwierdzono bazę `4aec8192f`. Wybrano do sondy strukturę PNG dla zacieków i kopię samej roli `on` w trójkach przewodów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r227-s25/proba.py artifacts/codex-backlog-r227-s25/dowody/proby` po przygotowaniu sondy.
