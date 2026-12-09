@@ -5999,3 +5999,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pełne pakiety offline zaliczone: audio 701 (jedno ostrzeżenie Welcha w voice_qa), GIS 77, perf 288.
 - Następny krok: uruchomić test-audio.ps1 z argumentami -X utf8 -B artifacts/codex-b878-s25/dowody.py i obejrzeć plansze.
+
+- Krok 5. Powtórzono próby rundy 235 oraz próbę bez pull. Wszystkie niepełne wejścia dały kod 2, 0/3 nowych produktów i zgodne SHA-256 3/3. Pełny ślad dał 432 000 próbek oraz 3/3 identycznych produktów. Obejrzano plansze, skopiowano raport i zweryfikowano 72 kopie SHA-256 oraz 9 odnośników. Odbiór Unity pozostaje UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: git merge --no-ff codex-b878-s25 i odbiór według artifacts/codex-b878-s25/WYNIKI.md w centralnych artefaktach.
