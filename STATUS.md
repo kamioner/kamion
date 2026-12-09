@@ -5547,3 +5547,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Perf: 288 zaliczonych (20,88 s). Raport, pomiar z playera #10, logi testów i obejrzane PNG przekazano w `artifacts/codex-b825-s25/`. Odbiór #12 pozostaje po publikacji, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b825-s25`, potem przejazd C → Knyszyn na High i polecenie odbioru z `artifacts/codex-b825-s25/WYNIKI.md`.
+
+## codex-b828-s25 · B-828
+
+- Krok 1. Przeczytano reguły, ADR 0341, rundę 211, HANDOVER i raporty. W bazie f49e47434 poprawka B-815 obejmuje tylko PNG16 w skali szarości. Brak wdrożenia B-828.
+- Następny krok. Ujednolicić normalizację i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py`.
