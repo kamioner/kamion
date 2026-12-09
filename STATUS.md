@@ -5719,3 +5719,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, anti-slop, HANDOVER i raport rundy 220. Zadanie nie wskazuje obowiązkowego numeru ADR. Zakres badania ograniczono do narzędzi offline poza wstrzymaną ścieżką budowy #12.
 - Następny krok: `git ls-files 'scripts/*.py' 'tools/audio/*.py' 'tools/pcperf/*.py'` oraz porównanie kandydatów z wcześniejszymi raportami.
+
+- Krok 2. Przejrzano kandydatów w BACKLOG, ODBIOR-12, HANDOVER, raportach i historii plików. ADR 0074 i 0080 opisują zastosowanie audytu, ADR 0022 istniejącą walidację PNG. Kandydat audio odpadł, bo obsługę `missing` obecny kontrakt i test wymagają jawnie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r221-s25/proba.py artifacts/codex-backlog-r221-s25/dowody/proby`.
