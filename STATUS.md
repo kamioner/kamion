@@ -5968,3 +5968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Opublikowano WYNIKI.md, sondę i dowody. Zweryfikowano SHA-256 125 skopiowanych plików i 14 odnośników raportu. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b873-s25` i odbiór świeżego audytu oraz PNG High clear i overcast na istniejącym imporcie według WYNIKI.md.
+
+## codex-b875-s25 · krytyczne bloki statycznego PNG
+
+- Krok 1. Sprawdzono rundę 234, ADR 0060, HANDOVER, raporty i historię walidatora na bazie `3f93ad9e1`. B-875 pozostaje otwarte. Wspólny walidator sprawdza CRC i APNG, ale nadal dopuszcza `VpAG`.
+- Następny krok po przygotowaniu sondy na archiwalnych wejściach: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b875-s25/proba.py przed`.
