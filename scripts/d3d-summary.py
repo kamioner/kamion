@@ -13,6 +13,7 @@ REQUIRED_APIS = ("Direct3D11", "Direct3D12")
 KNOWN_VERDICTS = ("PASS", "FAIL", "INCOMPLETE", "NO_BUDGET", "INVALID")
 FRAME_FIELDS = ("p50", "p95", "p99", "max")
 DISPLAY_FIELDS = ("width", "height", "qualityName", "vSyncCount", "fullScreenMode", "refreshRateHz")
+WINDOW_FIELDS = ("options.seconds", "metrics.warmup_s")
 DRIVE_FLAGS = ("-stream", "-autopilot", "-speed")
 KNOWN_FULLSCREEN_MODES = ("ExclusiveFullScreen", "FullScreenWindow", "MaximizedWindow", "Windowed")
 HASH_FIELDS = (
@@ -53,8 +54,12 @@ def read_plan_report(payload):
     return report
 
 
+def is_finite_number(value):
+    return type(value) is int or (type(value) is float and math.isfinite(value))
+
+
 def is_positive_finite_number(value):
-    return (type(value) is int or (type(value) is float and math.isfinite(value))) and value > 0
+    return is_finite_number(value) and value > 0
 
 
 def frame_statistics_error(frame):
@@ -306,11 +311,31 @@ def read_display_settings(report):
     )
 
 
-def report_display_agreement(mode_displays):
+def read_window_settings(report):
+    if "options" in report.duplicate_keys:
+        raise ValueError("powielone pole 'options'")
+    # Parser PC zapisuje options: null, gdy run.json nie zawiera deklaracji.
+    options = report_object(report, "options", optional=True)
+    metrics = report["metrics"]
+    seconds, warmup = options.get("seconds"), metrics.get("warmup_s")
+    for source, field, key in zip((options, metrics), ("seconds", "warmup_s"), WINDOW_FIELDS):
+        if field in getattr(source, "duplicate_keys", ()):
+            raise ValueError(f"powielone pole {key!r}")
+    if "seconds" in options and not is_positive_finite_number(seconds):
+        raise ValueError(f"options.seconds = {json.dumps(seconds)}. Wymagana dodatnia, skończona liczba")
+    if "warmup_s" in metrics and not (is_finite_number(warmup) and warmup >= 0):
+        raise ValueError(f"metrics.warmup_s = {json.dumps(warmup)}. Wymagana nieujemna, skończona liczba")
+    if seconds is not None and warmup is not None and warmup >= seconds:
+        raise ValueError(f"metrics.warmup_s = {warmup}, options.seconds = {seconds}. "
+                         "Rozgrzewka musi być krótsza od całego pomiaru")
+    return seconds, warmup
+
+
+def report_settings_agreement(mode_settings, fields, label):
     statuses = set()
-    for fps, runs in sorted(mode_displays.items()):
-        for index, field in enumerate(DISPLAY_FIELDS):
-            prefix = f"Zgodność obrazu A/B dla {fps} FPS, display.{field}"
+    for fps, runs in sorted(mode_settings.items()):
+        for index, field in enumerate(fields):
+            prefix = f"Zgodność {label} A/B dla {fps} FPS, {field}"
             known = [(run, api, settings[index]) for run, api, settings in runs
                      if settings[index] is not None]
             unknown = [run for run, _, settings in runs if settings[index] is None]
@@ -320,7 +345,7 @@ def report_display_agreement(mode_displays):
                 statuses.add("NIEZGODNE")
                 print(f"{prefix}: NIEZGODNE.")
                 for run, api, value in known:
-                    print(f"- {run} ({api}): display.{field} = {json.dumps(value, ensure_ascii=False)}")
+                    print(f"- {run} ({api}): {field} = {json.dumps(value, ensure_ascii=False)}")
             elif both_apis and not unknown:
                 print(f"{prefix}: ZGODNE. {json.dumps(next(iter(values)), ensure_ascii=False)}.")
             if unknown:
@@ -346,11 +371,12 @@ def main():
         description=__doc__,
         epilog="Kod 0: pokrycie obu API, komplet znanych trybów FPS oraz zgodne znane etykiety i skróty danych oraz EXE. "
                "Plan sprawdza także zgodność rozdzielczości, tieru, VSync, trybu okna, odświeżania (Hz) i wymaganej deklaracji "
-               "-scene i warunków jazdy (-stream, -autopilot, -speed) dla zadeklarowanych celów FPS "
+               "-scene i warunków jazdy (-stream, -autopilot, -speed) dla zadeklarowanych celów FPS, "
+               "czas całkowity i efektywną rozgrzewkę dla każdego znanego celu FPS "
                "oraz CPU i GPU całego zestawu. "
                "Brak danych opcjonalnych: UNVERIFIED. "
                "Kod 2: brak wymaganego pomiaru, różne ustawienia obrazu, sceny lub jazdy, etykiety, skróty lub sprzęt "
-               "albo błędne metadane.",
+               "albo rozbieżne lub błędne deklaracje okna lub metadane.",
     )
     parser.add_argument("root", nargs="?", type=Path, default=DEFAULT_ROOT,
                         help="katalog zestawu A/B zawierający podkatalogi przebiegów")
@@ -374,6 +400,8 @@ def main():
     mode_displays = {}
     mode_scenes = {}
     mode_drives = {}
+    mode_windows = {}
+    window_errors = []
     scene_errors = {}
     report_groups = {}
     rows = []
@@ -436,6 +464,13 @@ def main():
                 valid_report_count += 1
                 if plan:
                     hardware_runs.append((report_path, api_key, report["system"]))
+                    if target_fps is not None:
+                        try:
+                            window_settings = read_window_settings(report)
+                        except ValueError as error:
+                            window_errors.append(f"BŁĄD: {report_path} ({run}, {target_fps} FPS): {error}.")
+                        else:
+                            mode_windows.setdefault(target_fps, []).append((run, api_key, window_settings))
                 runs = report_groups.setdefault(report_digest, []) if plan else []
                 if not runs:
                     counts[api_key] += 1
@@ -503,7 +538,12 @@ def main():
             print("Ostrzeżenie: identyczne raporty pc-report.json liczone raz w pokryciu A/B: " + ", ".join(runs))
     print("Pokrycie A/B: " + format_coverage(counts))
     incomplete_modes = report_mode_coverage(mode_counts, plan)
-    display_statuses = report_display_agreement(mode_displays)
+    display_statuses = report_settings_agreement(
+        mode_displays, tuple(f"display.{field}" for field in DISPLAY_FIELDS), "obrazu"
+    )
+    for error in window_errors:
+        print(error)
+    window_statuses = report_settings_agreement(mode_windows, WINDOW_FIELDS, "okna pomiarowego")
     missing = [api for api, count in counts.items() if count == 0]
     mixed = len(build_labels) > 1
     if mixed:
@@ -534,11 +574,13 @@ def main():
         print("Zestaw A/B niekompletny. Rozbieżna lub błędna deklaracja sceny w planie.")
     if "NIEZGODNE" in drive_statuses:
         print("Zestaw A/B niekompletny. Rozbieżne deklaracje warunków jazdy w planie.")
+    if "NIEZGODNE" in window_statuses or window_errors:
+        print("Zestaw A/B niekompletny. Rozbieżne lub błędne deklaracje okna pomiarowego w planie.")
     if hardware_statuses & {"NIEZGODNE", "BŁĄD"}:
         print("Zestaw A/B niekompletny. Rozbieżne lub błędne dane sprzętu w planie.")
-    agreement_statuses = hash_statuses | display_statuses | hardware_statuses | drive_statuses
+    agreement_statuses = hash_statuses | display_statuses | hardware_statuses | drive_statuses | window_statuses
     if (mixed or mixed_scenes or agreement_statuses & {"NIEZGODNE", "BŁĄD"} or meta_errors or scene_errors
-            or missing or incomplete_modes):
+            or window_errors or missing or incomplete_modes):
         return 2
     if unlabeled_count or "UNVERIFIED" in agreement_statuses or None in mode_counts:
         print("Pokrycie obu API kompletne.")
