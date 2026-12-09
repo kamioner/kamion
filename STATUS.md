@@ -5864,3 +5864,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda odtworzyła 8/8 akceptacji APNG z identycznym JSON i dwie błędne odmowy pomiaru dla różnych natywnych RGB16. Dokładne kopie RGB16 nadal są odrzucane.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tests/scripts/test_dark_accents.py tests/scripts/test_hedge_metrics.py tests/scripts/test_wire_gaps.py tests/scripts/test_runoff_ab.py tests/scripts/test_windscreen_measure.py` i obejrzenie PNG.
+
+- Krok 4. Cztery bramki budżetowe GIS i testy narzędzi odbiorowych: 516 zaliczonych. Obejrzano trzy plansze PNG. Raport B-867 i B-868, reproduktor i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 61 plików i cele odnośników w raporcie.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r230-s25/WYNIKI.md'`, następnie zlecić oba wpisy na osobnych gałęziach i powtórzyć kontrolę High clear i overcast na istniejących importach. Kafle do odświeżenia: 0.
