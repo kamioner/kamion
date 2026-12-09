@@ -5618,3 +5618,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Walidacja wykrywa powtórzenia `teryt`, `paczka` i `status` przed odczytem wierszy oraz podaje wszystkie pozycje wybranego nagłówka, liczone od 1.
 - Następny krok. Dodać regresje w `tools/licenses/tests/test_stage_sources.py`, potem uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/licenses/tests tests/dist`.
+
+- Krok 3. Dodano 10 przypadków regresji dla obu kolejności `teryt`, identycznych kolumn i kolizji pozostałych nagłówków, z poprzednim indeksem i bez niego.
+- Następny krok. Uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/licenses/tests tests/dist` oraz porównać generator z bazą `1851f6518` na kopiach rzeczywistych tabel.
