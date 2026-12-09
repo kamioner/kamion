@@ -54,6 +54,9 @@ słupy) się zgadzają; każda była poprawna „sama w sobie”.
 - `map-audit-sheets.py sheets --expect-camera` wymaga zgodnego zestawu nazw i osobnego kadru dla każdej kamery.
   Sygnatura obejmuje wymiary i zdekodowane RGB w natywnej precyzji, przed skalowaniem. Podwójny kadr
   kończy przebieg kodem 1, wskazuje oba wejścia i zachowuje poprzednią publikację.
+- Przed dekodowaniem kadru gry `map-audit-sheets.py` waliduje strukturę statycznego PNG, w tym obecność
+  i CRC `IEND`. Przy wadliwym kadrze `sheets` zachowuje poprzednią publikację, a `montage` pomija tę kamerę
+  i przetwarza pozostałe. Oba tryby zgłaszają kamerę, plik i przyczynę oraz zwracają kod 1.
 
 ## Konsekwencje
 - Kafel: przed 222 przypadki (na G3: 26), wynik po zmianach i ratchet — `artifacts/roadgeo-r9/STATUS.md` i test.

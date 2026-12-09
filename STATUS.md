@@ -6132,3 +6132,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone testy PNG i pomiarów 598, budżety GIS 77, audio 722 z istniejącym ostrzeżeniem Welch, perf 288. Raport i dowody opublikowano centralnie. Zweryfikowano zgodność skrótów 80 kopii i 14 lokalnych odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b892-s25`, potem odbiór High clear i overcast według centralnego `artifacts/codex-b892-s25/WYNIKI.md`.
+
+## codex-b894-s25 · walidacja końca PNG w audycie mapy
+
+- Krok 1. Raport rundy 244, HANDOVER i historia audytu potwierdzają otwarte B-894. Wspólny odczyt kadru gry wywołuje Pillow bez walidacji chunków.
+- Następny krok po dopisaniu regresji to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 2. Próba bazowa zgłosiła 11 niezaliczonych przypadków i 77 zaliczonych. Siedem przypadków pokazało błędne zaliczenie wadliwego wejścia, cztery dotyczyły zmiany diagnozy uciętych danych w montażu.
+- Następny krok po wdrożeniu walidacji to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/scripts/test_png_structure.py`.
+
+- Krok 3. Wspólny odczyt kadru waliduje strukturę przed dekodowaniem przez Pillow w trybie PNG. Plansze zachowują poprzednią publikację, montaż kontynuuje dla poprawnych kamer. Reguła jest zapisana w ADR 0074.
+- Następny krok to `Get-Content artifacts/codex-b894-s25/dowody/pytest-po.log -Tail 30`, następnie A/B na archiwalnych kadrach High.
+
+- Krok 4. Próba A/B High clear i overcast potwierdziła 4/4 odrzuceń plansz bez zmiany latest.json ani nowych przebiegów, 4/4 odrzuceń przy pustym wyjściu i 8/8 częściowych montaży z takim samym JPEG poprawnej kamery. Obejrzano obie plansze PNG. Perf: 288 zaliczonych.
+- Następny krok to `Get-Content artifacts/codex-b894-s25/dowody/pytest-po.log,artifacts/codex-b894-s25/dowody/pytest-audio.log -Tail 15`, następnie publikacja WYNIKI.md.
+
+- Krok 5. Audyt i walidator PNG z czterema zestawami budżetów GIS: 214 zaliczonych. Audio: 722 zaliczone i jedno ostrzeżenie Welch. Próba CLI: kod 1, pusty katalog. Raport i dowody opublikowano centralnie, sprawdzono 14 odnośników i zgodność SHA-256 233 plików. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b894-s25`, następnie odbiór High clear i overcast według centralnego `artifacts/codex-b894-s25/WYNIKI.md`.

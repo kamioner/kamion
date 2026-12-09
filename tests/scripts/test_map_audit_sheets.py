@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 import rasterio
-from PIL import Image, ImageDraw, UnidentifiedImageError
+from PIL import Image, ImageDraw
 from rasterio.transform import from_origin
 
 
@@ -221,22 +221,53 @@ def test_sheets_publish_complete_run(layout, tmp_path, monkeypatch, capsys):
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
 
 
-def test_sheets_does_not_publish_partial_run(tmp_path):
+@pytest.mark.parametrize(("damage", "reason"), [
+    ("header", "expected a PNG image"),
+    ("missing-iend", "missing PNG IEND chunk"),
+    ("iend-crc", "PNG IEND chunk CRC mismatch"),
+])
+def test_sheets_does_not_publish_partial_run(damage, reason, tmp_path, monkeypatch, capsys):
     renders = tmp_path / "renders"
     renders.mkdir()
     output = tmp_path / "audit"
     Image.new("RGB", (320, 160), "blue").save(renders / "au_01.png")
-    sheets = runpy.run_path(str(SCRIPT))["sheets"]
-    assert sheets(renders, "au_", output_dir=output) == 0
+    broken = renders / "au_02.png"
+    Image.new("RGB", (320, 160), "orange").save(broken)
+    main = runpy.run_path(str(SCRIPT))["main"]
+
+    def invoke(destination):
+        monkeypatch.setattr(sys, "argv", [
+            str(SCRIPT), "sheets", "--render-dir", str(renders), "--output-dir", str(destination),
+            "--expect-camera", "au_01", "--expect-camera", "au_02",
+        ])
+        return main(), capsys.readouterr()
+
+    status, messages = invoke(output)
+    assert status == 0 and messages.err == ""
     latest = latest_manifest(output)
     previous_files = {path: path.read_bytes() for path in output.rglob("*") if path.is_file()}
 
-    (renders / "au_02.png").write_bytes(b"broken PNG")
-    with pytest.raises(UnidentifiedImageError):
-        sheets(renders, "au_", output_dir=output)
+    if damage == "header":
+        Image.new("RGB", (320, 160), "orange").save(broken, format="JPEG")
+    else:
+        damage_iend(broken, damage)
+    empty = tmp_path / "empty"
+    for destination in (output, empty):
+        status, messages = invoke(destination)
+        assert status == 1 and messages.out == ""
+        assert 'camera "au_02"' in messages.err and str(broken) in messages.err
+        assert reason in messages.err and "Traceback" not in messages.err
+
+    assert list(empty.rglob("*")) == []
     assert latest_manifest(output) == latest
     assert {path: path.read_bytes() for path in output.rglob("*") if path.is_file()} == previous_files
     assert list((output / "runs").iterdir()) == [output / latest["run"]]
+
+
+def damage_iend(path, damage):
+    data = path.read_bytes()
+    assert data[-8:-4] == b"IEND"
+    path.write_bytes(data[:-12] if damage == "missing-iend" else data[:-1] + bytes([data[-1] ^ 1]))
 
 
 @pytest.mark.parametrize(
@@ -649,7 +680,7 @@ def test_duplicate_camera_is_skipped_without_aborting_batch(
     })
 
 
-@pytest.mark.parametrize("damage", ["missing", "header", "pixels"])
+@pytest.mark.parametrize("damage", ["missing", "header", "pixels", "missing-iend", "iend-crc"])
 @pytest.mark.parametrize("ids", [("au_first", "au_next"), ("au_next", "au_first")])
 def test_montage_skips_unavailable_game_frame(damage, ids, tmp_path, monkeypatch, capsys):
     cameras = tmp_path / "cameras"
@@ -685,13 +716,18 @@ def test_montage_skips_unavailable_game_frame(damage, ids, tmp_path, monkeypatch
         reason = "FileNotFoundError"
     elif damage == "header":
         frame.write_bytes(frame.read_bytes()[:24])
-        reason = "OSError"
-    else:
+        reason = "incomplete PNG IHDR chunk payload"
+    elif damage == "pixels":
         data = frame.read_bytes()
         frame.write_bytes(data[:len(data) // 2])
         with Image.open(frame) as source, pytest.raises(OSError):
             source.load()
-        reason = "image file is truncated"
+        reason = "incomplete PNG IDAT chunk payload"
+    else:
+        damage_iend(frame, damage)
+        reason = (
+            "missing PNG IEND chunk" if damage == "missing-iend" else "PNG IEND chunk CRC mismatch"
+        )
 
     partial = tmp_path / "partial"
     status, messages = invoke(partial)
