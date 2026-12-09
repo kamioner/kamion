@@ -6050,3 +6050,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda potwierdziła B-885: JUNK 64/4 B za PCM daje 0/0 w ścisłym audycie i symulacji, przy 144 000 niezmienionych ramkach. Próba wadliwego bloku przed PCM daje 1/1. Użyto środowiska wgpy z zależnościami z cache według rundy 16.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_clip_audit.py','tools/audio/tests/test_pc_adpcm_sim.py','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')` i przegląd PNG.
+
+- Krok 4. Pytest audio i cztery zestawy budżetowe GIS: 221 zaliczonych, kod 0. Bank worktree: 298/298 WAV z blokiem data, 0 plików z dalszym blokiem w RIFF. Obejrzano widma i archiwalne PNG High clear/overcast. Skopiowano i sprawdzono SHA-256 68 artefaktów rundy. Unity 0, lista kafli do odświeżenia pusta.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r239-s25/WYNIKI.md'` i zlecenie B-885 według tabeli odbioru.
