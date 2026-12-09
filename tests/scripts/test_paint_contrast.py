@@ -184,13 +184,22 @@ def test_identical_expected_alias_counts_once(tmp_path, monkeypatch, capsys, com
     ("encoding", "reverse_ids", "extra_camera"),
     [("bytes", False, False), ("RGBA", True, False), ("bytes", True, True), ("RGBA", False, True)],
 )
-def test_required_cameras_cannot_share_a_pair(tmp_path, monkeypatch, capsys, encoding, reverse_ids, extra_camera):
+@pytest.mark.parametrize("shared_mask", [False, True])
+def test_required_cameras_cannot_share_a_frame(
+    tmp_path, monkeypatch, capsys, encoding, reverse_ids, extra_camera, shared_mask,
+):
     clear, overcast = tmp_path / "clear", tmp_path / "overcast"
     first, second, third = "g3a_eye_s0262", "g3b_eye_s1582", "g3c_eye"
     cameras = [first, second]
     for weather, asphalt_levels in ((clear, (90, 60)), (overcast, (120, 90))):
         for camera, asphalt in zip(cameras, asphalt_levels):
             write_frame(weather, camera, asphalt)
+        if not shared_mask:
+            path = weather / f"{second}_mask.png"
+            with Image.open(path) as source:
+                mask = source.copy()
+            mask.putpixel((0, 0), (255, 0, 255))
+            mask.save(path)
     if extra_camera:
         cameras.append(third)
         write_frame(clear, third, 72)
@@ -200,9 +209,10 @@ def test_required_cameras_cannot_share_a_pair(tmp_path, monkeypatch, capsys, enc
     control = run_report(monkeypatch, output, clear, overcast, expected=expected, require_ratios=True)
     assert control[str(clear)]["_summary"]["ratio_display_median"] == 2.5
     assert control[str(overcast)]["_summary"]["ratio_display_median"] == (1.8 if extra_camera else 1.75)
+    assert all(report["_summary"]["valid_ratio_frames"] == len(cameras) for report in control.values())
     assert capsys.readouterr().err == ""
 
-    for suffix in (".png", "_mask.png"):
+    for suffix in ((".png", "_mask.png") if shared_mask else (".png",)):
         source = clear / f"{first}{suffix}"
         duplicate = clear / f"{second}{suffix}"
         if encoding == "bytes":
@@ -223,16 +233,26 @@ def test_required_cameras_cannot_share_a_pair(tmp_path, monkeypatch, capsys, enc
         assert (summary["frames"], summary["valid_ratio_frames"], summary["ratio_display_median"]) == (1, 1, 2.5)
     else:
         assert report[str(clear)] == {}
+    duplicate_kind = "frame-mask pair" if shared_mask else "frame"
     assert capsys.readouterr().err.splitlines() == [
-        f"{clear}: duplicate frame-mask pair across required cameras: "
+        f"{clear}: duplicate {duplicate_kind} across required cameras: "
         f"{first}: {first}.png + {first}_mask.png; {second}: {second}.png + {second}_mask.png"
     ]
 
 
 @pytest.mark.parametrize(("expected", "require_ratios"), [("first,second", False), ("first", True)])
-def test_shared_pair_is_allowed_outside_required_ratio_set(tmp_path, monkeypatch, capsys, expected, require_ratios):
+@pytest.mark.parametrize("shared_mask", [False, True])
+def test_shared_frame_is_allowed_outside_required_ratio_set(
+    tmp_path, monkeypatch, capsys, expected, require_ratios, shared_mask,
+):
     write_frame(tmp_path, "first", 90)
     write_frame(tmp_path, "second", 90)
+    if not shared_mask:
+        path = tmp_path / "second_mask.png"
+        with Image.open(path) as source:
+            mask = source.copy()
+        mask.putpixel((0, 0), (255, 0, 255))
+        mask.save(path)
 
     report = run_report(
         monkeypatch, tmp_path / "metrics.json", tmp_path, expected=expected, require_ratios=require_ratios,
@@ -460,7 +480,7 @@ def test_require_ratios_rejects_transparent_masks(tmp_path, monkeypatch, capsys,
             assert measured == original
 
 
-def write_rgba16(path, frame, alpha):
+def write_rgba16(path, frame, alpha, low_bit=0):
     def chunk(kind, data):
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
 
@@ -471,9 +491,33 @@ def write_rgba16(path, frame, alpha):
         samples.append(0)  # PNG filter None
         for x in range(width):
             rgb = tuple(value * 257 for value in frame.getpixel((x, y)))
+            if low_bit and (x, y) == (0, 0):
+                rgb = (rgb[0] + low_bit, *rgb[1:])
             samples.extend(struct.pack(">4H", *rgb, alpha if (x, y) == (0, 0) else 65535))
     path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
                      + chunk(b"IDAT", zlib.compress(samples)) + chunk(b"IEND", b""))
+
+
+@pytest.mark.parametrize("low_bit", [0, 1])
+def test_required_frame_identity_uses_native_rgb16(tmp_path, monkeypatch, capsys, low_bit):
+    for camera in ("first", "second"):
+        write_frame(tmp_path, camera, 90)
+        path = tmp_path / f"{camera}.png"
+        with Image.open(path) as source:
+            frame = source.copy()
+        write_rgba16(path, frame, 65535, low_bit=low_bit if camera == "second" else 0)
+
+    report = run_report(
+        monkeypatch, tmp_path / "metrics.json", tmp_path, expected="first,second", require_ratios=True,
+        exit_code=int(low_bit == 0),
+    )[str(tmp_path)]
+
+    if low_bit:
+        assert report["_summary"]["valid_ratio_frames"] == 2
+        assert capsys.readouterr().err == ""
+    else:
+        assert report == {}
+        assert "duplicate frame-mask pair across required cameras" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize(

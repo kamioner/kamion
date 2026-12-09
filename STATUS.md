@@ -5486,3 +5486,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Runda 208, HANDOVER i ADR 0049 potwierdzają lukę. Na bazie `7d5c80f70` B-720 grupuje po parze kadr–maska, więc podmiana samego kadru przechodzi.
 - Następny krok po dodaniu prób regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`
+
+- Krok 2. Próby na dotychczasowym kodzie dały 76 zaliczonych testów i 5 oczekiwanych porażek. Cztery kopie samego kadru przechodzą mimo różnych masek. Dwie klatki różniące się dolnym bitem RGB16 zlewają się po konwersji Pillow.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/gis/test_hedge_metrics.py`
