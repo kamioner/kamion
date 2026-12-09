@@ -5564,3 +5564,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Skrypt testowy audio: 644 zaliczone (156,35 s), ostrzeżenie Welch przy krótkim sygnale.
 - Następny krok. `Push-Location tools/perf`, `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`, `Pop-Location`.
+
+- Krok 6. Testy z katalogu `tools/perf`: 288 zaliczonych (21,45 s).
+- Następny krok. Sporządzić i obejrzeć plansze z logów, zapisać `artifacts/codex-b827-s25/WYNIKI.md`, potem `git diff --check`.
