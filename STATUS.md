@@ -5774,3 +5774,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 223 oraz powiązane ADR-y. Sprawdzono indeks wcześniejszych raportów, BACKLOG, ODBIOR-12, HANDOVER i historię kodu. Wybrano do odtworzenia skład podsumowania W-H6 i całkowite wykluczenie panelu SBS.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r224-s25/proba.py artifacts/codex-backlog-r224-s25/dowody/proby`.
+
+- Krok 2. Próby High clear i overcast na kopiach potwierdziły zmianę mediany W-H6 po dodaniu kamer spoza listy oraz zapis 1/2 plansz SBS bez metrics.json mimo błędu drugiej pary. B-418 świadomie rozlicza błąd pełnego wykluczenia w fotometrii. Propozycja dotyczy publikacji w compose.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r224-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts' artifacts/codex-backlog-r224-s25/dowody/proby` po dodaniu próby nadpisania istniejącej planszy SBS.
