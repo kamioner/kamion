@@ -5763,3 +5763,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77, audio 695 z istniejącym ostrzeżeniem Welcha, perf 288. Próba CLI wykonała 24 wywołania na kopii 81 wpisów. Po zmianie 9 odmów zachowało SHA-256; poprawne dane dały 340 m. Obejrzano obie plansze z archiwalnym High clear i overcast.
 - Następny krok po napisaniu raportu: `Copy-Item -Recurse -Force artifacts/codex-b852-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/`, potem porównanie SHA-256 artefaktów.
+
+- Krok 5. Raport `artifacts/codex-b852-s25/WYNIKI.md`, odtwarzalna próba CLI, logi i PNG zostały skopiowane do centralnych artefaktów i sprawdzone SHA-256. Unity, player i import: 0. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b852-s25`, potem kontrola High clear, overcast i `[START]` dla DK65-06 według `WYNIKI.md`.
