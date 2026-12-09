@@ -6050,3 +6050,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Skorygowano zdublowany dekorator parametryzacji. Ponowna próba archiwalna w obu pogodach daje kod 0 dla kontroli oraz 6 po zamianie, 2 PNG i 4 diagnozy pól na pogodę. Zweryfikowano SHA-256 PNG i logów oraz obejrzano plansze High clear i overcast.
 - Następny krok: `Get-Content artifacts/codex-b883-s25/pytest*.log -Tail 12` po zakończeniu testów.
+
+- Krok 4. Powtórzono próbę CLI po zawężeniu mapowania do tekstowej nazwy. Werdykty i SHA są zgodne z krokiem 3. Sprawdzono składnię komend odbiorowych i działanie zamiany pól w PowerShell.
+- Następny krok: `Get-Content artifacts/codex-b883-s25/pytest*.log -Tail 12`, potem opublikować WYNIKI.md wraz z dowodami.

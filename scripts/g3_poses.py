@@ -532,8 +532,8 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
                                 f"but {MANIFEST_NAME} shots list {settle_timeouts} TIMEOUT frame(s)")
             for shot in ok_shots:
                 name = shot["file"]
-                pose = expected.get(name)
-                if pose is not None:
+                if isinstance(name, str) and name in expected:
+                    pose = expected[name]
                     for field, value_type, json_type in (("id", str, "string"), ("index", int, "integer")):
                         planned = pose[field]
                         recorded = shot.get(field)
