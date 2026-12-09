@@ -5581,3 +5581,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sondy CLI potwierdziły 10/10 PASS dla dwóch sprzecznych zakresów gęstości oraz `Infinity` w raporcie dla `1e309`. W D83 powtórzenie `exeSha256` w kolejności obcy → zgodny zmienia MIXED/2/0 punktów na CONSISTENT/0/4. Sprawdzono 1309 raportów, w tym 203/203 rund 10–212.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Przebiegi `wgpy.cmd` dały kody 0/0/0. GIS 77 zaliczonych, Gate 3 263 zaliczone i 6 pominiętych, D83 125 zaliczonych. Obejrzano dwie plansze z sond i archiwalną parę High clear/overcast.
+- Następny krok. Sprawdzić `git diff --check`, zapisać `artifacts/codex-backlog-r213-s25/WYNIKI.md` i skopiować dowody do centralnych artefaktów.
