@@ -6137,3 +6137,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Runda 244, HANDOVER i historia potwierdzają otwarte B-895. Oba porównania w `wire_gaps.py` korzystają z RGB8. Wspólny odcisk natywnego RGB jest już dostępny.
 - Następny krok po dodaniu regresji to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py -k native_identity`.
+
+- Krok 2. Baza odtwarza 6 regresji. Cztery dotyczą odrzucenia różnych klatek, dwie błędnej diagnozy kopii całej trójki.
+- Następny krok po wdrożeniu odcisku to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py`.
