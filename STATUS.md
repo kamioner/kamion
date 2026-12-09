@@ -5652,3 +5652,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Osiem regresji potwierdziło kod 0 dla cofnięcia czasu w oknie i przed oknem, dla obu CSV z identyfikatorem `frame` i bez niego.
 - Następny krok. Dodać sprawdzenie po przeliczeniu zegara i przed filtrem, potem powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py`.
+
+- Krok 3. Dodano sprawdzenie niemalejącego czasu playera po przeliczeniu zegara, przed wyborem okna. Sonda CLI odrzuciła wszystkie 5 kopii z cofnięciem. Archiwalny ślad zachował 5397 klatek i wynik D69.
+- Następny krok. Sprawdzić logi `Get-Content artifacts/codex-b840-s25/dowody/pytest-*.txt -Tail 6`, przygotować PNG i raport.
