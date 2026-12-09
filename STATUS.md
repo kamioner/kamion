@@ -5736,3 +5736,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono reguły, rundę 221, ADR 0080, HANDOVER, raporty i historię kodu. B-850 jest otwarty. Ścieżka ścisłego pomiaru sprawdza krycie po otwarciu przez Pillow, bez kontroli IEND i CRC.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py -k 'png_structure or accepts_jpeg'`.
+
+- Krok 2. Próba bazowa ujawniła 6/6 oczekiwanych porażek w regresji PNG (trzy uszkodzenia osobno i w partii). Legalny JPEG przeszedł. Log: `artifacts/codex-b850-s25/dowody/pytest-przed.log`.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py`.
