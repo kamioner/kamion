@@ -5985,3 +5985,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sprawdzono cztery zestawy rundy 234, archiwalny ślad playera Win64 40 t i dwie jego mutacje, obejrzano plansze DrivingLab High clear i overcast. WYNIKI.md, pomiary, wejścia i logi skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 81 kopii i 18 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b876-s25` i odbiór śladów oraz kadrów według WYNIKI.md.
+
+## codex-b878-s25 · walidacja śladu raportu miksu
+
+- Krok 1. Sprawdzono rundę 235, ADR 0148, historię kodu, HANDOVER i raporty. B-878 jest otwarte. Zapis WAV nadal wyprzedza sprawdzenie okien, a początek coast jest wyszukiwany bez obsługi jego braku.
+- Następny krok: dodać regresje i uruchomić przez test-audio.ps1 test tools/audio/tests/test_idle_mix_report.py.
