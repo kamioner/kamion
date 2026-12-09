@@ -6030,3 +6030,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba przed zmianą: para WAV daje kod 0, 2 rekordy i 2 PNG. MP3 daje kod 0, 1 rekord i 1 PNG. Wyniki zapisano w `artifacts/codex-b882-s25/przed`.
 - Następny krok: dodać kontrolę końca RIFF/RIFX w `voice_qa.py` i odtworzyć próbę po zmianie.
+
+- Krok 3. Audyt przed FFmpeg sprawdza długość RIFF/RIFX z zachowaniem kontroli `data` i długości strumieniowej. Dodano regresje oraz uzupełniono ADR 0328.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` i testy budżetowe GIS przez `wgpy.cmd`.

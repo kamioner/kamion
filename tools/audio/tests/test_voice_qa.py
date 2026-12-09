@@ -342,6 +342,70 @@ def test_wav_truncated_at_packet_boundary_is_rejected_by_each_extraction(tmp_pat
     assert not output.exists()
 
 
+@pytest.mark.parametrize(("container", "byte_order"), [(b"RIFF", "little"), (b"RIFX", "big")])
+def test_oversized_wav_container_is_rejected_before_decode(tmp_path, monkeypatch, container, byte_order):
+    source = tmp_path / "oversized.wav"
+    source.write_bytes(
+        container + (180440 - 8).to_bytes(4, byte_order) + b"WAVE"
+        + b"JUNK" + (176424).to_bytes(4, byte_order) + bytes(176424)
+    )
+    monkeypatch.setattr(voice_qa.subprocess, "run", lambda *args, **kwargs: pytest.fail("FFmpeg started"))
+
+    with pytest.raises(voice_qa.TruncatedWavData, match="declares 180440 bytes, file has 176444 bytes"):
+        voice_qa.decode(source)
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg is required to decode the WAV fixtures")
+def test_voice_audit_keeps_valid_wavs_after_container_and_frame_errors(tmp_path, monkeypatch, capsys):
+    source = tmp_path / "takes"
+    source.mkdir()
+    control = source / "kontrola.wav"
+    tone = np.rint(10000 * np.sin(2 * np.pi * 220 * np.arange(voice_qa.SR) / voice_qa.SR)).astype(np.int16)
+    wavfile.write(control, voice_qa.SR, np.column_stack((tone, tone)))
+    wav = control.read_bytes()
+    oversized = source / "uciety-riff.wav"
+    oversized.write_bytes(wav[:4] + (180440 - 8).to_bytes(4, "little") + wav[8:])
+
+    report = tmp_path / "report.json"
+    plots = tmp_path / "plots"
+    monkeypatch.setattr(sys, "argv", [
+        "voice_qa.py", str(source), "--png", str(plots), "--out-json", str(report),
+    ])
+    assert voice_qa.main() == 1
+    result = capsys.readouterr()
+    assert result.err == "uciety-riff.wav: RIFF declares 180440 bytes, file has 176444 bytes\n"
+    rows = json.loads(report.read_text(encoding="utf-8"))
+    assert rows == [json.loads(result.out)]
+    assert [row["file"] for row in rows] == [control.name]
+    assert {path.name for path in plots.iterdir()} == {"kontrola.wav.png"}
+
+    # Keep the actual data length aligned with the declared length but end mid-PCM frame.
+    half_frame = source / "pol-ramki.wav"
+    half_frame.write_bytes(
+        wav[:4] + (len(wav) - 10).to_bytes(4, "little") + wav[8:40]
+        + (len(wav) - 46).to_bytes(4, "little") + wav[44:-2]
+    )
+    metadata = b"JUNK\x03\x00\x00\x00abc\x00"
+    with_chunk = source / "z-chunkiem.wav"
+    with_chunk.write_bytes(
+        wav[:4] + (len(wav) - 8 + len(metadata)).to_bytes(4, "little")
+        + wav[8:36] + metadata + wav[36:]
+    )
+    streamed = source / "strumien.wav"
+    unknown = b"\xff" * 4
+    streamed.write_bytes(wav[:4] + unknown + wav[8:40] + unknown + wav[44:])
+
+    assert voice_qa.main() == 1
+    result = capsys.readouterr()
+    assert "pol-ramki.wav: ffmpeg decode failed:" in result.err
+    rows = json.loads(report.read_text(encoding="utf-8"))
+    assert [row["file"] for row in rows] == [control.name, streamed.name, with_chunk.name]
+    assert {path.name for path in plots.iterdir()} == {f"{row['file']}.png" for row in rows}
+    for row in rows:
+        metrics = {key: value for key, value in row.items() if key not in {"file", "spectrogram_png"}}
+        assert metrics == {key: value for key, value in rows[0].items() if key not in {"file", "spectrogram_png"}}
+
+
 @pytest.mark.parametrize("sample_count", [441, 881])
 def test_incomplete_rms_frame_keeps_valid_report(tmp_path, monkeypatch, capsys, sample_count):
     source = tmp_path / "takes"

@@ -6,7 +6,7 @@ source_channels lists those metrics in decoded channel order before mixing and r
 Both sample counts use an absolute amplitude threshold of 0.999 full scale.
 A silent source channel has peak_dbfs null and clip_samples 0.
 With --png, each row includes the absolute spectrogram_png path to <input filename>.png.
-Truncated WAV data, undecodable files and files without measurable signal, a full RMS frame,
+Truncated WAV containers or data, undecodable files and files without measurable signal, a full RMS frame,
 or a block above the absolute loudness gate are reported on stderr and omitted.
 The audit continues with the remaining files and exits with status 1 if any file was omitted.
 Invalid character counts and duplicate clip names in character metadata are reported on stderr
@@ -29,6 +29,7 @@ SR = 44100
 RMS_FRAME_S = 0.02
 CLIP_THRESHOLD = 0.999
 ABSOLUTE_GATE_LUFS = -70
+UNKNOWN_WAV_SIZE = 0xFFFFFFFF
 
 
 class NoMeasurableSignal(ValueError):
@@ -40,7 +41,7 @@ class IncompleteRmsFrame(ValueError):
 
 
 class TruncatedWavData(ValueError):
-    """The WAV data chunk extends past the physical end of the file."""
+    """The WAV container or its data chunk extends past the physical end of the file."""
 
 
 class MetadataObject(dict):
@@ -61,19 +62,25 @@ def check_wav_data(path: Path) -> None:
         if header[8:12] != b"WAVE" or header[:4] not in (b"RIFF", b"RIFX"):
             return
         byte_order = "big" if header[:4] == b"RIFX" else "little"
+        riff_size = int.from_bytes(header[4:8], byte_order)
         file_size = wav.seek(0, 2)
         wav.seek(12)
         while len(chunk := wav.read(8)) == 8:
             size = int.from_bytes(chunk[4:], byte_order)
             if chunk[:4] == b"data":
-                # FFmpeg also accepts streamed WAVs with an unspecified data size.
                 available = file_size - wav.tell()
-                if size != 0xFFFFFFFF and size > available:
+                if size != UNKNOWN_WAV_SIZE and size > available:
                     raise TruncatedWavData(
                         f"truncated WAV data: header declares {size} bytes, only {available} available"
                     )
-                return
+                break
             wav.seek(size + size % 2, 1)
+
+        # Keep the more specific data diagnostic when both lengths exceed EOF.
+        # FFmpeg also accepts streamed WAVs with unspecified RIFF and data sizes.
+        if riff_size != UNKNOWN_WAV_SIZE and riff_size + 8 > file_size:
+            container = header[:4].decode("ascii")
+            raise TruncatedWavData(f"{container} declares {riff_size + 8} bytes, file has {file_size} bytes")
 
 
 def ffmpeg_input(path: Path) -> list[str]:
