@@ -36,20 +36,32 @@ from PIL import Image
 
 try:
     from png_opacity import has_transparent_pixels
+    from png_structure import PNG_SIGNATURE, validate_png_chunks
 except ModuleNotFoundError:
     from scripts.png_opacity import has_transparent_pixels
+    from scripts.png_structure import PNG_SIGNATURE, validate_png_chunks
 
 SKIP = ("cab-", "truck-", "trailer-", "hedge_")
 EXT = (".png", ".jpg", ".jpeg")
 SKY_METRICS = ("sky_top", "sky_hor", "sky_sigma", "sky_band_sigma", "sky_sat")
 
 
-def load_rgb(p: Path, *, require_opaque=False):
-    with p.open("rb") as stream, Image.open(stream) as source:
-        if require_opaque and has_transparent_pixels(source, stream, p):
-            raise SystemExit(f"{p.parent}: camera {p.stem!r}: "
-                             f"frame contains transparent or translucent pixels ({p.name})")
-        return source.convert("RGB")
+def load_rgb(p: Path, *, require_opaque=False, check_png_structure=False):
+    with p.open("rb") as stream:
+        if check_png_structure:
+            is_png = stream.read(len(PNG_SIGNATURE)) == PNG_SIGNATURE
+            stream.seek(0)
+            if is_png:
+                try:
+                    validate_png_chunks(stream)
+                except ValueError as exc:
+                    raise OSError(f"{exc} ({p})") from exc
+                stream.seek(0)
+        with Image.open(stream) as source:
+            if require_opaque and has_transparent_pixels(source, stream, p):
+                raise SystemExit(f"{p.parent}: camera {p.stem!r}: "
+                                 f"frame contains transparent or translucent pixels ({p.name})")
+            return source.convert("RGB")
 
 
 def scaled_pixels(im, width=640):

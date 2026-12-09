@@ -16,7 +16,8 @@ usage:
   are still printed. Without --only, each directory must yield at least one measurement.
   With --only, each directory must supply every requested ID.
   With --require-road, every requested frame must be fully opaque before resizing and yield a road sample,
-  or the exit code is 2. Exactly black pixels count toward the road box area and never qualify as asphalt.
+  or the exit code is 2. PNG chunk framing and CRCs are also checked in that mode.
+  Exactly black pixels count toward the road box area and never qualify as asphalt.
   The qualifying share is capped by the nonblack share of the native road box before resizing.
   In that mode, different requested IDs in one directory with the same native dimensions and decoded RGB
   are all excluded from road metrics and produce exit code 2.
@@ -199,7 +200,7 @@ if __name__ == "__main__":
             missing.discard(p.stem)
             try:
                 if require_road:
-                    rgb = lm.load_rgb(p, require_opaque=True)
+                    rgb = lm.load_rgb(p, require_opaque=True, check_png_structure=True)
                     fingerprint = (rgb.size, hashlib.sha256(rgb.tobytes()).digest())
                     s = measure_pixels(lm.scaled_pixels(rgb), native_rgb=rgb)
                     by_pixels.setdefault(fingerprint, []).append(p)

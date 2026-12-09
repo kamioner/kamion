@@ -446,6 +446,54 @@ def test_road_sky_requires_requested_frames_in_each_directory(problem, road_gate
         assert "median road RGB 80/80/80" in result.out
 
 
+@pytest.mark.parametrize(("damage", "reason"), [
+    ("missing IEND", "missing PNG IEND chunk"),
+    ("IEND", "PNG IEND chunk CRC mismatch"),
+    ("IDAT", "PNG IDAT chunk CRC mismatch"),
+])
+@pytest.mark.parametrize("mixed", [False, True], ids=["single", "mixed"])
+def test_road_sky_requires_png_structure(damage, reason, mixed, tmp_path, monkeypatch, capsys):
+    damaged = tmp_path / "route-a.PNG"
+    Image.new("RGB", (160, 90), (80,) * 3).save(damaged)
+    data = bytearray(damaged.read_bytes())
+    if damage == "missing IEND":
+        del data[-12:]
+    else:
+        chunk_type = data.index(damage.encode("ascii"))
+        payload_length = int.from_bytes(data[chunk_type - 4:chunk_type], "big")
+        data[chunk_type + 7 + payload_length] ^= 1
+    damaged.write_bytes(data)
+    if mixed:
+        Image.new("RGB", (160, 90), (140,) * 3).save(tmp_path / "route-b.png")
+
+    script = SCRIPTS / "road-sky-metrics.py"
+    selection = "route-a,route-b" if mixed else "route-a"
+    monkeypatch.setattr(sys, "argv", [str(script), "frames", str(tmp_path),
+                                     "--only", selection, "--require-road"])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert f"frame 'route-a': could not read {damaged.name}: {reason} ({damaged})" in result.err
+    assert "route-a" not in result.out
+    if mixed:
+        assert "route-b" in result.out
+        assert "median road RGB 140/140/140 (mean 140, B-R +0, n=1)" in result.out
+    else:
+        assert "median road RGB - (n=0)" in result.out
+
+
+def test_road_sky_strict_accepts_jpeg(tmp_path, monkeypatch, capsys):
+    Image.new("RGB", (160, 90), (80,) * 3).save(tmp_path / "route-a.jpg")
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [str(script), "frames", str(tmp_path),
+                                     "--only", "route-a", "--require-road"])
+    runpy.run_path(str(script), run_name="__main__")
+    result = capsys.readouterr()
+    assert "median road RGB 80/80/80 (mean 80, B-R +0, n=1)" in result.out
+    assert not result.err
+
+
 @pytest.mark.parametrize("case", ["complete", "empty", "empty second", "corrupt", "mixed", "missing first"])
 def test_road_sky_unfiltered_frames_report_incomplete_directories(case, tmp_path, monkeypatch, capsys):
     complete = tmp_path / "complete"
