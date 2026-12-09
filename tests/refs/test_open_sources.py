@@ -124,27 +124,39 @@ def test_photo_list_parses_55_shots_in_route_order():
     assert [p["s_m"] for p in pts] == sorted(p["s_m"] for p in pts)
 
 
-def test_summary_counts_unique_images_for_active_shots(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize(("extra_color", "extra_sha256", "shared_shot_count"), [
+    ((90, 120, 90), "b" * 64, 1),
+    ((40, 50, 60), "a" * 64, 2),
+])
+def test_summary_counts_unique_images_for_active_shots(
+    tmp_path, monkeypatch, capsys, extra_color, extra_sha256, shared_shot_count,
+):
     photo_list = tmp_path / "PHOTO-LIST.md"
     photo_list.write_text(
         "| 4 | test | A<br>`53.15, 23.17` (s=0 m) | azymut 90 |\n"
         "| 101 | test | B<br>`53.16, 23.18` (s=1 m) | azymut 90 |\n"
+        "| 102 | test | B<br>`53.16, 23.18` (s=1 m) | azymut 90 |\n"
         "| 103 | test | C<br>`53.17, 23.19` (s=2 m) | azymut 90 |\n",
         encoding="utf-8",
     )
     points = rc.parse_photo_list(photo_list)
     monkeypatch.setattr(rc, "parse_photo_list", lambda: points)
     raw_root = tmp_path / "raw"
-    rc.write_manifest(raw_root / "commons" / "manifest.jsonl", {
-        "shared": {"id": "shared", "file": "shared.jpg", "shots": [4, 4, 88, 101], "license_key": "cc0", "author": "A"},
-        "extra": {"id": "extra", "file": "extra.jpg", "shots": [101], "license_key": "cc0", "author": "A"},
+    manifest = raw_root / "commons" / "manifest.jsonl"
+    rc.write_manifest(manifest, {
+        "shared": {"id": "shared", "file": "shared.jpg", "shots": [4, 4, 88, 101],
+                   "license_key": "cc0", "author": "A", "sha256": "a" * 64},
+        "extra": {"id": "extra", "file": "extra.jpg", "shots": [101, 102],
+                  "license_key": "cc0", "author": "A", "sha256": extra_sha256},
         "historical": {"id": "historical", "file": "old.jpg", "shots": [88], "license_key": "by", "author": "B"},
     })
+    original = manifest.read_bytes()
     rc.write_manifest(raw_root / "panoramax" / "manifest.jsonl", {
         "one": {"id": "one", "file": "one.jpg", "shots": [101], "license_key": "by", "author": "C"},
     })
-    for relative_path in ("commons/shared.jpg", "commons/extra.jpg", "commons/old.jpg", "panoramax/one.jpg"):
+    for relative_path in ("commons/shared.jpg", "commons/old.jpg", "panoramax/one.jpg"):
         (raw_root / relative_path).write_bytes(jpg_bytes())
+    (raw_root / "commons/extra.jpg").write_bytes(jpg_bytes(extra_color))
     summarize = summary.summarize
     monkeypatch.setattr(summary, "summarize", lambda: summarize(raw_root))
     monkeypatch.setattr(rc, "ART_ROOT", tmp_path)
@@ -153,16 +165,20 @@ def test_summary_counts_unique_images_for_active_shots(tmp_path, monkeypatch, ca
 
     report = json.loads((tmp_path / "open_sources_coverage.json").read_text(encoding="utf-8"))
     assert report["summary"]["commons"] == {
-        "count": 3, "licenses": {"cc0": 2, "by": 1}, "authors": 2, "shots_with_images": [4, 101],
+        "count": 3, "licenses": {"cc0": 2, "by": 1}, "authors": 2, "shots_with_images": [4, 101, 102],
         "image_issues": [],
     }
-    assert report["per_shot"] == {"4": {"commons": 1}, "101": {"commons": 2, "panoramax": 1}, "103": {}}
+    assert report["per_shot"] == {
+        "4": {"commons": 1}, "101": {"commons": shared_shot_count, "panoramax": 1},
+        "102": {"commons": 1}, "103": {},
+    }
     for source, stats in report["summary"].items():
         assert stats["shots_with_images"] == [
             int(nr) for nr, counts in report["per_shot"].items() if source in counts
         ]
     assert report["no_street_or_commons"] == [103]
-    assert "shots 2/3" in capsys.readouterr().out
+    assert "shots 3/4" in capsys.readouterr().out
+    assert manifest.read_bytes() == original
 
 
 @pytest.mark.parametrize(("damage", "extra_photo", "reason"), [

@@ -6016,3 +6016,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba CLI na kopiach Commons potwierdziła przed zmianą 1/2/2 dla ujęcia 4. W każdej z ośmiu prób zachowano dwa rekordy, 11 aktywnych ujęć i skrót kopii manifestu.
 - Następny krok: po poprawce uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b880-s25/proba.py po`.
+
+- Krok 3. Pokrycie liczy SHA-256 z lokalnych bajtów per źródło i ujęcie. Osiem prób CLI dało 1/1/2 dla głównych wariantów. `tests/refs` i cztery bramki GIS przeszły razem 150/150.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.

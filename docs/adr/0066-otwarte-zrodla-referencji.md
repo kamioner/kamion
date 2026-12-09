@@ -67,6 +67,8 @@ Dodane po przyjęciu:
 - B-807: pokrycie aktywnych ujęć uwzględnia wyłącznie lokalne obrazy, które można zdekodować.
   Lista `image_issues` w JSON oraz komunikaty CLI wskazują wpis, plik i przyczynę pominięcia.
   Liczby rekordów, autorów i licencji pochodzą z manifestów. Warstwy miejskie GeoJSON wchodzą do inwentarza.
+- B-880: w raporcie pokrycia kopie o identycznym SHA-256 lokalnych bajtów liczą się raz w obrębie źródła i ujęcia.
+  Każde aktywne ujęcie przypisane do dowolnej czytelnej kopii zachowuje pokrycie. Inwentarz obejmuje wszystkie wpisy manifestu.
 - Manifest przyrostowy (zapis co 3 pobrania) i adopcja plików już pobranych: przerwany przebieg wznawia się bez duplikatów.
 - B-804: geosearch i kategorie Commons w głównym CLI używają klucza `cm<pageid>`. Przy braku `pageid` klucz zawiera
   SHA-256 pełnego tytułu. Starszy wpis można przepiąć na wspólny klucz przy zgodnym tytule, URL strony i URL obrazu.

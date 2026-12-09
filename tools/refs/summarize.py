@@ -2,12 +2,14 @@ r"""Summary of all open reference manifests: images per source, licences, author
 
   uv run --project tools/refs python tools/refs/summarize.py [--md]  # --md prints the per-source Markdown rows
 Writes artifacts/refs/open_sources_coverage.json (shot nr -> {source: count}) for the lead.
-Shot coverage follows PHOTO-LIST.md and counts each readable local image once per active shot.
+Shot coverage follows PHOTO-LIST.md and counts each readable local image by its SHA-256 per source and active shot.
 The inventory counts manifest records, including municipal GeoJSON layers.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
+import io
 import json
 import sys
 from collections import Counter
@@ -22,17 +24,19 @@ IMAGE_SOURCES = ("kartaview", "panoramax", "commons", "openverse", "gugik-ortho"
 SOURCES = (*IMAGE_SOURCES, "bialystok-open-data")
 
 
-def image_issue(source_dir: Path, filename: str | None) -> str | None:
+def image_digest(source_dir: Path, filename: str | None) -> tuple[str | None, str | None]:
+    """Return the digest of the decoded file's bytes, or the reason it could not be read."""
     if not isinstance(filename, str) or not filename.strip():
-        return "missing_file_path"
+        return None, "missing_file_path"
     try:
-        with Image.open(source_dir / filename) as image:
+        content = (source_dir / filename).read_bytes()
+        with Image.open(io.BytesIO(content)) as image:
             image.load()
     except FileNotFoundError:
-        return "missing_file"
+        return None, "missing_file"
     except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
-        return "unreadable_image"
-    return None
+        return None, "unreadable_image"
+    return hashlib.sha256(content).hexdigest(), None
 
 
 def summarize(raw_root: Path = rc.RAW_ROOT):
@@ -42,18 +46,18 @@ def summarize(raw_root: Path = rc.RAW_ROOT):
         source_dir = raw_root / s
         ents = rc.load_manifest(source_dir / "manifest.jsonl")
         lic = Counter(e.get("license_key") for e in ents.values())
-        images, issues = {}, []
+        shots_by_digest, issues = {}, []
         if s in IMAGE_SOURCES:
             for entry_id, entry in ents.items():
                 filename = entry.get("file")
-                reason = image_issue(source_dir, filename)
+                digest, reason = image_digest(source_dir, filename)
                 if reason:
                     issues.append({"id": entry_id, "file": filename, "reason": reason})
                 else:
-                    images[entry_id] = entry
-        shot_counts = rc.coverage_row(pts, images)
+                    shots_by_digest.setdefault(digest, set()).update(entry.get("shots", []))
+        shot_counts = Counter(n for shots in shots_by_digest.values() for n in shots)
         out[s] = {"count": len(ents), "licenses": dict(lic), "authors": len({e.get("author") for e in ents.values()}),
-                  "shots_with_images": sorted(n for n, count in shot_counts.items() if count), "image_issues": issues}
+                  "shots_with_images": sorted(n for n in cov if shot_counts[n]), "image_issues": issues}
         for n in out[s]["shots_with_images"]:
             cov[n][s] = shot_counts[n]
     return out, cov
