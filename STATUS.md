@@ -5616,3 +5616,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. audio — kod 0, 654 passed, 1 warning in 175.86s (0:02:55).
 - Następny krok. W tools/perf uruchomić wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests.
+
+- Krok 8. tools-perf — kod 0, 288 passed in 23.89s.
+- Następny krok. Sprawdzić git diff --check cf35125b6, sporządzić raport WYNIKI.md i skopiować dowody do centralnych artifacts.
