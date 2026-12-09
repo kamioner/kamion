@@ -5538,3 +5538,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Obejrzano obie plansze PNG. Cztery bramki budżetowe GIS razem z testami D3D i szyby: 411 zaliczonych, 82,55 s.
 - Następny krok. `Copy-Item -Path 'artifacts/codex-backlog-r211-s25/dowody','artifacts/codex-backlog-r211-s25/proba.py','artifacts/codex-backlog-r211-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r211-s25' -Recurse -Force`
+
+- Krok 4. Przekazano B-827 i B-828 z kryteriami odbioru. Zweryfikowano SHA-256 wszystkich 140 skopiowanych plików. Kafle do odświeżenia · 0.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r211-s25/WYNIKI.md'`, następnie osobne zlecenia B-827 i B-828.
