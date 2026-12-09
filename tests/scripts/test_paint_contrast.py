@@ -71,6 +71,69 @@ def test_first_measured_alias_wins_in_sorted_order(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("role", ["frame", "mask"])
+@pytest.mark.parametrize("weather", ["clear", "overcast"])
+@pytest.mark.parametrize(
+    ("defect", "reason"),
+    [
+        ("missing-iend", "missing PNG IEND chunk"),
+        ("IEND", "PNG IEND chunk CRC mismatch"),
+        ("IDAT", "PNG IDAT chunk CRC mismatch"),
+        ("BMP", "expected a PNG image (invalid signature)"),
+    ],
+)
+def test_strict_png_integrity_keeps_healthy_pairs(tmp_path, monkeypatch, capsys, role, weather, defect, reason):
+    clear, overcast = tmp_path / "clear", tmp_path / "overcast"
+    first, second = "g3a_eye_s0262", "g3b_eye_s1582"
+    write_frame(clear, first, 90)
+    write_frame(clear, second, 60)
+    write_frame(overcast, first, 120)
+    write_frame(overcast, second, 90)
+    output = tmp_path / "metrics.json"
+    expected = f"{first},{second}"
+    control = run_report(monkeypatch, output, clear, overcast, expected=expected, require_ratios=True)
+    assert capsys.readouterr().err == ""
+
+    changed = tmp_path / weather
+    healthy = overcast if changed == clear else clear
+    filename = f"{first}.png" if role == "frame" else f"{first}_mask.png"
+    target = changed / filename
+    data = target.read_bytes()
+    if defect == "BMP":
+        with Image.open(target) as image:
+            rgb = image.convert("RGB")
+        rgb.save(target, format="BMP")
+    elif defect == "missing-iend":
+        target.write_bytes(data[:-12])
+    else:
+        offset = 8
+        while offset < len(data):
+            length, kind = struct.unpack_from(">I4s", data, offset)
+            offset += length + 12
+            if kind == defect.encode("ascii"):
+                target.write_bytes(data[:offset - 1] + bytes([data[offset - 1] ^ 1]) + data[offset:])
+                break
+        else:
+            pytest.fail(f"missing {defect} in test input")
+
+    # Outside strict acceptance, Pillow still reads all four variants with the original pixels.
+    assert run_report(monkeypatch, output, clear, overcast, expected=expected) == control
+    assert capsys.readouterr().err == ""
+    report = run_report(
+        monkeypatch, output, clear, overcast, expected=expected, require_ratios=True, exit_code=1,
+    )
+    assert set(report[str(changed)]) == {second, "_summary"}
+    assert report[str(changed)][second] == control[str(changed)][second]
+    summary = report[str(changed)]["_summary"]
+    assert (summary["frames"], summary["valid_ratio_frames"]) == (1, 1)
+    assert summary["ratio_display_median"] == control[str(changed)][second]["ratio_display"]
+    assert report[str(healthy)] == control[str(healthy)]
+    assert report[str(healthy)]["_summary"]["valid_ratio_frames"] == 2
+    assert capsys.readouterr().err.splitlines() == [
+        f"{changed}: camera {first}: cannot read {role} {filename}: {reason}",
+    ]
+
+
+@pytest.mark.parametrize("role", ["frame", "mask"])
 @pytest.mark.parametrize("expected", [None, "g3a-eye-s0262,g3b_eye_s1582"])
 @pytest.mark.parametrize("reuse_report", [False, True])
 def test_unreadable_image_keeps_remaining_measurements(tmp_path, monkeypatch, capsys, role, expected, reuse_report):

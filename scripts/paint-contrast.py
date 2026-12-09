@@ -11,8 +11,8 @@ Frames with zero asphalt median keep their luminance measurements and report bot
 The summary counts these frames and uses only available ratios for ratio statistics.
 Use --expect-cameras ID,ID to require a measured pair for each listed camera in every directory.
 Add --require-ratios to require both contrast ratios for each expected camera.
-In this mode, frames and masks must be fully opaque at native precision before RGB conversion.
-A non-opaque image causes exit code 1 and its pair is skipped.
+In this mode, frames and masks must be complete PNGs with valid chunk CRCs and fully opaque at native precision.
+An invalid image causes exit code 1 and its pair is skipped.
 In this mode, an expected camera's measured alias with both ratios takes precedence over one without them.
 In this mode, the summary includes only expected cameras with both ratios that pass the alias and frame checks.
 Other available measurements remain in the per-camera report.
@@ -35,8 +35,10 @@ from scipy import ndimage
 
 try:
     from png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
+    from png_structure import validate_png_chunks
 except ModuleNotFoundError:
     from scripts.png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
+    from scripts.png_structure import validate_png_chunks
 
 
 def srgb_to_lin(v):
@@ -56,14 +58,18 @@ class NonOpaqueImageError(Exception):
     pass
 
 
-def read_rgb(path: Path, role: str, *, require_opaque=False, identify_frame=False):
+def read_rgb(path: Path, role: str, *, strict=False, identify_frame=False):
     try:
-        with path.open("rb") as stream, Image.open(stream) as image:
-            if require_opaque and has_transparent_pixels(image, stream, path):
-                raise NonOpaqueImageError(f"{role} {path.name} must be fully opaque")
-            rgb = image.convert("RGB")
-            signature = native_rgb_signature(rgb, path, is_16bit_png(stream)) if identify_frame else None
-            return rgb, signature
+        with path.open("rb") as stream:
+            if strict:
+                validate_png_chunks(stream)
+                stream.seek(0)
+            with Image.open(stream) as image:
+                if strict and has_transparent_pixels(image, stream, path):
+                    raise NonOpaqueImageError(f"{role} {path.name} must be fully opaque")
+                rgb = image.convert("RGB")
+                signature = native_rgb_signature(rgb, path, is_16bit_png(stream)) if identify_frame else None
+                return rgb, signature
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
         raise ImageReadError(f"cannot read {role} {path.name}: {error}") from error
 
@@ -117,7 +123,8 @@ def main():
     )
     parser.add_argument(
         "--require-ratios", action="store_true",
-        help="require opaque images, distinct required frames and both ratios; summarize only valid required cameras",
+        help="require complete opaque PNGs, distinct required frames and both ratios; "
+             "summarize only valid required cameras",
     )
     args = parser.parse_intermixed_args()
     expected = set()
@@ -147,9 +154,9 @@ def main():
                 continue
             try:
                 frame, frame_signature = read_rgb(
-                    img, "frame", require_opaque=args.require_ratios, identify_frame=key in required_ratios,
+                    img, "frame", strict=args.require_ratios, identify_frame=key in required_ratios,
                 )
-                mask, _ = read_rgb(m, "mask", require_opaque=args.require_ratios)
+                mask, _ = read_rgb(m, "mask", strict=args.require_ratios)
             except (ImageReadError, NonOpaqueImageError) as error:
                 incomplete = True
                 rejected.add(key)
