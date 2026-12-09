@@ -6146,3 +6146,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Próba A/B High clear i overcast potwierdziła 4/4 odrzuceń plansz bez zmiany latest.json ani nowych przebiegów, 4/4 odrzuceń przy pustym wyjściu i 8/8 częściowych montaży z takim samym JPEG poprawnej kamery. Obejrzano obie plansze PNG. Perf: 288 zaliczonych.
 - Następny krok to `Get-Content artifacts/codex-b894-s25/dowody/pytest-po.log,artifacts/codex-b894-s25/dowody/pytest-audio.log -Tail 15`, następnie publikacja WYNIKI.md.
+
+- Krok 5. Audyt i walidator PNG z czterema zestawami budżetów GIS: 214 zaliczonych. Audio: 722 zaliczone i jedno ostrzeżenie Welch. Próba CLI: kod 1, pusty katalog. Raport i dowody opublikowano centralnie, sprawdzono 14 odnośników i zgodność SHA-256 233 plików. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b894-s25`, następnie odbiór High clear i overcast według centralnego `artifacts/codex-b894-s25/WYNIKI.md`.
