@@ -9,7 +9,7 @@ order of magnitude of the quantisation noise, not the exact Unity output.
 
 In adpcm_sim.json and stdout, snr_db and snr_above_4k_db are numbers in dB or null
 when signal power is zero in the measured band (including an empty band).
-Only mono PCM16 WAV sources are accepted. Unsupported, empty or undecodable clips are reported as invalid.
+Only mono PCM16 WAV sources are accepted. Unsupported, empty, truncated or undecodable clips are reported as invalid.
 The script writes both report files and exits with status 1 if any clip is invalid.
 """
 from __future__ import annotations
@@ -27,6 +27,7 @@ import soundfile as sf  # noqa: E402
 from scipy import signal  # noqa: E402
 
 import dsp  # noqa: E402
+from wav_integrity import wav_integrity_error  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 GEN = ROOT / "game/Assets/_Project/Audio/Generated/Clips"
@@ -89,17 +90,21 @@ def main() -> int:
         path = Path(path)
         report_path = str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path)
         try:
-            with sf.SoundFile(path) as source:
-                if source.format not in {"WAV", "WAVEX"} or source.subtype != "PCM_16":
-                    reason = f"Wymagany WAV PCM16; wykryto {source.format} / {source.subtype}"
-                elif source.channels != 1:
-                    reason = f"Wymagany WAV mono (1 kanał); wykryto {source.channels} kanałów"
-                else:
-                    fs = source.samplerate
-                    x = source.read(dtype="int16")
-                    reason = "WAV ma 0 ramek" if x.size == 0 else None
+            reason = wav_integrity_error(path)
+            if reason is None:
+                with sf.SoundFile(path) as source:
+                    if source.format not in {"WAV", "WAVEX"} or source.subtype != "PCM_16":
+                        reason = f"Wymagany WAV PCM16; wykryto {source.format} / {source.subtype}"
+                    elif source.channels != 1:
+                        reason = f"Wymagany WAV mono (1 kanał); wykryto {source.channels} kanałów"
+                    else:
+                        fs = source.samplerate
+                        x = source.read(dtype="int16")
+                        reason = "WAV ma 0 ramek" if x.size == 0 else None
         except sf.LibsndfileError as error:
             reason = error.error_string
+        except OSError as error:
+            reason = str(error)
         if reason is not None:
             has_invalid_clip = True
             print(f"{name} ({path}): {reason}", file=sys.stderr)

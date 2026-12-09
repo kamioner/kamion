@@ -5669,3 +5669,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Baseline: wszystkie trzy próby ucięcia zwróciły 0 zamiast 1; pozostałe 9 testów zaliczono, w tym WAVEX PCM16 z wyrównanym JUNK.
 - Następny krok. Włączyć walidację z audytu przed dekodowaniem i powtórzyć `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 3. Wspólny walidator RIFF sprawdza długość kontenera, dane i ramki PCM przed pomiarami. Symulator kieruje błędy do istniejącej ścieżki raportu częściowego. Audyt zachowuje tę samą funkcję.
+- Następny krok. Uruchomić `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, bramki GIS i pytest z `tools/perf`.
