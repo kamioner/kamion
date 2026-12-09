@@ -5959,3 +5959,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Scalono main cc3d3655f do gałęzi zadania. Zachowano oba wpisy STATUS.md, a klient oświetlenia jest zgodny z poprawką 8a0da95ed.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b871-s25/proba.py po`.
+
+- Krok 6. Powtórzono sondę High clear i overcast po scaleniu. Odrzucono 6/6 wadliwych wejść i zaliczono 2/2 kontrole. Obejrzano obie plansze.
+- Następny krok po testach klientów: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
