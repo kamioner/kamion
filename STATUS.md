@@ -5797,3 +5797,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda zakończyła 30 wywołań. Gate 3 zwraca kod 0 przy rozbieżnych licznikach, a ścisły pomiar żywopłotu przyjmuje 12 uszkodzonych kopii. Zapisano JSON, wejścia i dwie plansze.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a po nim testy Gate 3 i pomiaru PNG.
+
+- Krok 4. Budżety GIS 77/77. Testy celowane 247 zaliczonych, 6 pominiętych. Obejrzano obie plansze porównawcze High clear i overcast, również po poprawieniu czytelności podpisów.
+- Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-backlog-r225-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` i porównanie SHA-256 kopii.
