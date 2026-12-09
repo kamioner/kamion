@@ -5610,3 +5610,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio: 654 zaliczone i jedno ostrzeżenie Welch. WYNIKI.md oraz dowody skopiowano do centralnych artefaktów `codex-b831-s25`. Odbiór offline zaliczony. Unity i kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b831-s25`, potem kontrola `& ./scripts/gate3-evidence.ps1 -Region bialystok-industrial-c -Tiers High -Lightings clear,overcast -SkipReport -OutDir artifacts/b831-odbior-12` według WYNIKI.md.
+
+## codex-b834-s25 · B-834
+
+- Krok 1. Przeczytano reguły, ADR 0195 i raport rundy 214. Raporty, HANDOVER i kod potwierdzają B-732 i B-787. Skrót śladu nadal zależy od tekstowej reprezentacji liczb.
+- Następny krok. Odtworzyć sondę z rundy 214 za pomocą `wgpy.cmd -X utf8 -B <proba.py>` na kopiach wejść przed zmianą.
