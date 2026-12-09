@@ -5661,3 +5661,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 680/680 (ostrzeżenie Welch w teście GPS), tools/perf 288/288. Obejrzano obie plansze PNG przed/po i archiwalną parę High clear/overcast. Raport, pomiary, logi i PNG skopiowano do centralnych artefaktów i sprawdzono SHA-256 kopii. Unity i generowanie kafli: 0 uruchomień.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b839-s25`, potem sprawdzić eksporty na docelowym R16 i High clear/overcast zgodnie z `artifacts/codex-b839-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b842-s25
+
+- Krok 1. Raport rundy 217, ADR 0286, przeszukanie HANDOVER i raportów oraz kod potwierdzają, że B-842 pozostaje otwarte. Audyt klipów ma walidator RIFF, a symulator jeszcze go nie wywołuje.
+- Następny krok. Dodać regresje i uruchomić `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
