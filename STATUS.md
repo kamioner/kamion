@@ -5492,3 +5492,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Bramkę oparto na sygnaturze natywnego RGB i wymiarach samej klatki w obrębie pogody. Zachowano komunikat B-720 dla identycznych par. Testy kontrastu i żywopłotu: 116 zaliczonych w 14,62 s.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 4. Powtórzono próbę CLI na archiwalnych renderach High i obejrzano plansze PNG. Kontrola i wspólna maska mają 2/2 w obu pogodach. Kopia RGBA z różnymi maskami zmieniła wynik z 2/2 i kodu 0 na 0/2 i kod 1 w obu pogodach.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
