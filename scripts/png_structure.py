@@ -5,10 +5,11 @@ import zlib
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 BLOCK_SIZE = 64 * 1024
+INDEXED_COLOR = 3
 COLOR_FORMATS = {
     0: (1, (1, 2, 4, 8, 16)),
     2: (3, (8, 16)),
-    3: (1, (1, 2, 4, 8)),
+    INDEXED_COLOR: (1, (1, 2, 4, 8)),
     4: (2, (8, 16)),
     6: (4, (8, 16)),
 }
@@ -110,9 +111,12 @@ def validate_png_chunks(stream):
             raise ValueError(f"PNG {name} chunk CRC mismatch")
         if kind == b"IHDR":
             image_remaining = _image_data_size(ihdr)
+            color_type = ihdr[9]
         if kind == b"PLTE":
             if has_plte:
                 raise ValueError("duplicate PNG PLTE chunk")
+            if has_idat:
+                raise ValueError("PNG PLTE chunk must precede IDAT")
             has_plte = True
         if kind in (b"acTL", b"fcTL", b"fdAT"):
             raise ValueError(f"APNG {name} chunk is not allowed in a static PNG")
@@ -128,6 +132,8 @@ def validate_png_chunks(stream):
                 raise ValueError("incomplete PNG IDAT zlib stream (missing end or Adler-32)")
             if image_remaining:
                 raise ValueError("PNG IDAT zlib output is shorter than the IHDR image size")
+            if color_type == INDEXED_COLOR and not has_plte:
+                raise ValueError("missing PNG PLTE chunk for indexed image (required before IDAT)")
             return
         has_idat |= kind == b"IDAT"
         previous = kind

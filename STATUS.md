@@ -6123,3 +6123,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Na bazie 4 regresje odtworzyły wadę, 45 kontroli przeszło, w tym CRC spóźnionego PLTE i duplikaty z B-886.
 - Następny krok po poprawce to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
+
+- Krok 3. Wspólny walidator wymaga PLTE dla typu indeksowanego i odrzuca blok po IDAT. Diagnostyka CRC i duplikatów jest sprawdzana przed kolejnością palety.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b892-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r243-s25/dowody' artifacts/codex-b892-s25/dowody/ab`.
