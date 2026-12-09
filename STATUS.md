@@ -5719,3 +5719,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono rundę 220, raporty i HANDOVER, historię skryptu, procedurę B-067 i ADR 0197/0297. B-847 jest otwarty. Skrypt otwiera docelowy CSV przed pomiarem.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/rendering/test_b067_measure.py` na kodzie bazowym.
+
+- Krok 2. Regresja CLI na bazie: 1 próba poprawna, 6 porażek. Każdy z trzech błędów opublikował niepełny plik albo nadpisał pełny. Dowód w `artifacts/codex-b847-s25/dowody/pytest-przed.log`.
+- Następny krok po wdrożeniu zapisu atomowego: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/rendering/test_b067_measure.py`.
