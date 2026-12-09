@@ -186,6 +186,31 @@ def test_off_rejects_audio_triggers(tmp_path):
         load_cycles(trace)
 
 
+@pytest.mark.parametrize(("column", "duplicate"), [
+    (column, duplicate)
+    for column in ("scenario", "event", "t_ms", "phase", "cycle_ms")
+    for duplicate in (False, True)
+])
+def test_cli_validates_required_trace_columns_before_records(audit, capsys, column, duplicate):
+    _, output = audit
+    trace = output.parent / "events.csv"
+    columns = ["scenario", "event", "t_ms", "phase", "cycle_ms"]
+    if duplicate:
+        columns.append(column)
+    else:
+        columns.remove(column)
+    trace.write_text(",".join(columns) + "\ninvalid record\n", encoding="utf-8")
+
+    with pytest.raises(SystemExit) as exc:
+        wiper_timing.main()
+
+    assert exc.value.code == 1
+    assert capsys.readouterr().err == (
+        f"{trace}: expected exactly one trace column {column!r}, found {2 if duplicate else 0}\n"
+    )
+    assert not output.exists()
+
+
 @pytest.mark.parametrize("observed_ms", (800, 799, 801))
 def test_complete_cycles_allow_one_trace_sample_of_rounding(tmp_path, observed_ms):
     cycles = load_cycles(write_cycle_trace(tmp_path, fast_observed_ms=observed_ms))

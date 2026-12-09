@@ -14,6 +14,7 @@ from scipy import ndimage, signal
 
 
 CLIPS = Path(__file__).resolve().parents[2] / "game/Assets/_Project/Audio/Generated/Clips/sfx"
+TRACE_COLUMNS = ("scenario", "event", "t_ms", "phase", "cycle_ms")
 SCENARIOS = ("Off", "Intermittent", "Slow", "Fast", "FastToOff")
 # WiperDrive.SlowSeconds and FastSeconds (ADR 0355). Switching off keeps
 # the duration selected at the start of the active Fast cycle.
@@ -54,7 +55,13 @@ def load_pcm(path):
 def load_cycles(path):
     events = {scenario: [] for scenario in SCENARIOS}
     with path.open(newline="", encoding="utf-8") as trace:
-        for row in csv.DictReader(trace):
+        reader = csv.DictReader(trace)
+        columns = reader.fieldnames or []
+        for column in TRACE_COLUMNS:
+            count = columns.count(column)
+            if count != 1:
+                raise ValueError(f"expected exactly one trace column {column!r}, found {count}")
+        for row in reader:
             events[row["scenario"]].append(Event(row["event"], float(row["t_ms"]),
                                                 float(row["phase"]), float(row["cycle_ms"])))
     if events["Off"]:

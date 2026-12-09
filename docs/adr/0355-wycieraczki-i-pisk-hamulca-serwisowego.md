@@ -104,6 +104,12 @@ Znacznik musi wypaść między startem a nawrotem, mieć skończoną fazę
 z przedziału (0, 0,5) i deklarować czas aktywnego cyklu (800 ms).
 Błędny znacznik przerywa audyt przed zapisem CSV i wykresów.
 
+Audyt B-884 wymaga dokładnie jednego wystąpienia każdej z kolumn
+`scenario`, `event`, `t_ms`, `phase` i `cycle_ms` w nagłówku CSV.
+Brak lub powtórzenie wymaganej kolumny daje kod 1 z nazwą śladu i kolumny
+przed odczytem zdarzeń i przed zapisem raportu. Wcześniejsze wyniki pozostają
+na dysku bez zmian.
+
 Pełny PlayMode na tej bazie wymagał lokalnej regeneracji brakującej mapy
 `bialystok-krywlany` poleceniem
 `& $python tools/ui/build_nav_map.py --region bialystok-krywlany`.
