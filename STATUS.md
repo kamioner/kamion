@@ -6022,3 +6022,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio przez skrypt rundy 16: 701/701, jedno ostrzeżenie Welcha o krótkiej próbce.
 - Następny krok z `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
+
+- Krok 5. Zestaw `tools/perf`: 288/288, kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b880-s25/porownaj.py` po przygotowaniu porównania raportów i PNG.
