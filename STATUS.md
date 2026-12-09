@@ -5996,3 +5996,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Markdown chroni WAV obok PNG/JPEG. Rejestr audytu mapy zachowuje zakres obrazów. Retencja i cztery bramki GIS: 97 zaliczonych, 1 pominięty test dowiązania Windows.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 4. Zestaw audio z rundy 16: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki.
+- Następny krok z katalogu tools/perf: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
