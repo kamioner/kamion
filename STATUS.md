@@ -6160,3 +6160,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Kontrola wymiarów waliduje strukturę po sygnaturze PNG lub rozszerzeniu `.png`. Regułę opisano w ADR 0080.
 - Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py tests/scripts/test_png_structure.py`, potem próba CLI na archiwalnych kadrach High.
+
+- Krok 4. GIS, ścisły pomiar światła i walidator PNG: 224 zaliczone. Próba CLI High: 8/8 wcześniej zaliczanych uszkodzonych PNG pod końcówkami JPEG teraz odrzuconych. Obejrzano obie plansze przed/po.
+- Następny krok to `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy z `tools/perf` i publikacja raportu.
