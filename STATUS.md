@@ -6039,3 +6039,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 735/735 z istniejącym ostrzeżeniem Welcha. WYNIKI.md z kryterium odbioru, dowodami i dwiema propozycjami statusu skopiowano do centralnych artefaktów i sprawdzono SHA. Unity 0, lista kafli do odświeżenia pusta.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b881-s25`, potem odbiór Win64 według `artifacts/codex-b881-s25/WYNIKI.md`.
+
+## codex-b883-s25 · tożsamość ujęcia Gate 3
+
+- Krok 1. Sprawdzono instrukcje, ADR 0246, HANDOVER i centralne WYNIKI. B-883 jest otwarte. Archiwalna próba w clear i overcast daje kod 0 zarówno przy poprawnym manifeście, jak i po zamianie obu par metadanych. Każdy werdykt zawiera 2 PNG i 0 problemów. Obie atrapy w tests/gate3 już zapisują pola emitowane przez runner.
+- Następny krok: `git diff -- scripts/g3_poses.py tests/gate3/test_g3_poses.py` po walidacji tożsamości i dodaniu regresji.
