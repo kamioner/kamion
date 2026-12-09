@@ -5635,3 +5635,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Analizator rozróżnia pominięcie flagi i jawnie przekazany plik. Pary bez obu wpisów są odrzucane. Zaktualizowano kontrakt ADR 0266.
 - Następny krok. Dodać regresje i uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_startup_trace.py`.
+
+- Krok 3. Regresje obejmują trzy niepełne pliki, archiwalną analizę, identyczny JSON i wybór kolejnej poprawnej pary. Test analizatora: 45 zaliczonych.
+- Następny krok. Uruchomić `pwsh -NoProfile -File artifacts/codex-b837-s25/proba.ps1 -Etap po` oraz pełne testy PC, GIS, audio i perfgate.
