@@ -6013,3 +6013,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0066 i raport rundy 236. B-880 pozostaje otwarte: `summarize.py` liczy czytelne rekordy per ujęcie, a raporty opisują reprodukcję.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b880-s25/proba.py przed` po przygotowaniu kopii wejść Commons.
+
+- Krok 2. Próba CLI na kopiach Commons potwierdziła przed zmianą 1/2/2 dla ujęcia 4. W każdej z ośmiu prób zachowano dwa rekordy, 11 aktywnych ujęć i skrót kopii manifestu.
+- Następny krok: po poprawce uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b880-s25/proba.py po`.
