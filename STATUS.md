@@ -5722,3 +5722,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przejrzano kandydatów w BACKLOG, ODBIOR-12, HANDOVER, raportach i historii plików. ADR 0074 i 0080 opisują zastosowanie audytu, ADR 0022 istniejącą walidację PNG. Kandydat audio odpadł, bo obsługę `missing` obecny kontrakt i test wymagają jawnie.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r221-s25/proba.py artifacts/codex-backlog-r221-s25/dowody/proby`.
+
+- Krok 3. Sonda potwierdziła dwa przypadki w obu pogodach High. B-849 daje 2 → 0 JPEG przy nieznanym ID na początku. B-850 przepuszcza 6/6 naruszeń IEND/CRC z identycznym pomiarem. Obejrzano obie plansze PNG.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie testy narzędzi i raport.
