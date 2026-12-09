@@ -5933,3 +5933,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed zmianą potwierdza 4/4 zaakceptowane ucięcia i 2/2 zaakceptowane błędne sumy. Dwie kontrole przechodzą z pełnym pokryciem.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py`.
+
+- Krok 3. Wspólny walidator sprawdza zakończenie jednego strumienia i rozmiar danych obrazu w blokach do 64 KiB. 33 testy walidatora zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b871-s25/proba.py po`. Potem uruchomić testy klientów i cztery bramki budżetowe.

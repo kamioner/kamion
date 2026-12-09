@@ -1,11 +1,78 @@
 import io
+import random
 import struct
-from zlib import crc32
+from zlib import compress, crc32
 
 import pytest
 from PIL import Image, PngImagePlugin
 
 from scripts.png_structure import PNG_SIGNATURE, validate_png_chunks
+
+
+def _chunk(kind, payload):
+    return struct.pack(">I", len(payload)) + kind + payload + struct.pack(">I", crc32(kind + payload))
+
+
+def _png(parts, *, width=3, height=2, color=2, depth=8, interlace=0):
+    header = struct.pack(">IIBBBBB", width, height, depth, color, 0, 0, interlace)
+    palette = _chunk(b"PLTE", b"\0\0\0") if color == 3 else b""
+    return io.BytesIO(
+        PNG_SIGNATURE + _chunk(b"IHDR", header) + palette
+        + b"".join(_chunk(b"IDAT", part) for part in parts) + _chunk(b"IEND", b"")
+    )
+
+
+@pytest.mark.parametrize("removed", [1, 4])
+def test_rejects_missing_adler_bytes_even_with_correct_chunk_crcs(removed):
+    payload = compress(bytes(20))
+    with pytest.raises(ValueError, match="incomplete PNG IDAT zlib stream"):
+        validate_png_chunks(_png([payload[:2], payload[2:-removed]]))
+
+
+def test_rejects_wrong_adler_with_correct_chunk_crc():
+    payload = compress(bytes(20))
+    wrong_tail = bytes([payload[-1] ^ 1])
+    with pytest.raises(ValueError, match="invalid PNG IDAT zlib stream"):
+        validate_png_chunks(_png([payload[:-1], wrong_tail]))
+
+
+@pytest.mark.parametrize(
+    ("color", "depth", "row_bytes"),
+    [(0, 1, 2), (0, 2, 2), (0, 4, 3), (0, 8, 4), (0, 16, 7),
+     (2, 8, 10), (2, 16, 19), (3, 1, 2), (3, 2, 2), (3, 4, 3), (3, 8, 4),
+     (4, 8, 7), (4, 16, 13), (6, 8, 13), (6, 16, 25)],
+)
+def test_accepts_png_formats_with_checksum_split_across_idat(color, depth, row_bytes):
+    payload = compress(bytes(2 * row_bytes))
+    validate_png_chunks(_png([payload[:-2], b"", payload[-2:]], color=color, depth=depth))
+
+
+@pytest.mark.parametrize(("color", "depth", "size"), [(0, 1, 8), (6, 16, 52)])
+def test_accepts_adam7_with_empty_passes(color, depth, size):
+    # A 3x2 image has nonempty passes 1, 4, 6 and 7, with 1, 1, 1 and 3 pixels.
+    validate_png_chunks(_png([compress(bytes(size))], color=color, depth=depth, interlace=1))
+
+
+@pytest.mark.parametrize(("size", "reason"), [(19, "shorter"), (1_000_000, "exceeds")])
+def test_rejects_streams_with_wrong_decompressed_size(size, reason):
+    with pytest.raises(ValueError, match=f"PNG IDAT zlib output .*{reason}"):
+        validate_png_chunks(_png([compress(bytes(size))]))
+
+
+@pytest.mark.parametrize("compressible", [False, True])
+def test_consumes_input_and_output_across_internal_blocks(compressible):
+    size = 1024 * (1024 + 1)
+    raw = bytes(size) if compressible else random.Random(871).randbytes(size)
+    validate_png_chunks(_png([compress(raw)], width=1024, height=1024, color=0))
+
+
+def test_accepts_unused_bytes_at_end_of_final_idat():
+    validate_png_chunks(_png([compress(bytes(20)) + b"\0" * (64 * 1024)]))
+
+
+def test_rejects_additional_stream_in_a_later_idat():
+    with pytest.raises(ValueError, match="PNG IDAT chunk data after the zlib stream end"):
+        validate_png_chunks(_png([compress(bytes(20)), compress(bytes(20))]))
 
 
 @pytest.mark.parametrize("kind", [b"acTL", b"fcTL", b"fdAT"])

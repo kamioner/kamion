@@ -1,18 +1,68 @@
-"""Validate static PNG chunk framing and checksums before decoding pixels."""
+"""Validate static PNG chunks and the image data stream before decoding pixels."""
 
 import struct
-from zlib import crc32
+import zlib
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+BLOCK_SIZE = 64 * 1024
+COLOR_FORMATS = {
+    0: (1, (1, 2, 4, 8, 16)),
+    2: (3, (8, 16)),
+    3: (1, (1, 2, 4, 8)),
+    4: (2, (8, 16)),
+    6: (4, (8, 16)),
+}
+ADAM7_PASSES = (
+    (0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4),
+    (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2),
+)
+
+
+def _image_data_size(ihdr):
+    width, height, depth, color, compression, filtering, interlace = struct.unpack(">IIBBBBB", ihdr)
+    if not (0 < width < 2**31 and 0 < height < 2**31):
+        raise ValueError("invalid PNG IHDR dimensions")
+    channels, depths = COLOR_FORMATS.get(color, (0, ()))
+    if depth not in depths or compression or filtering or interlace not in (0, 1):
+        raise ValueError("invalid PNG IHDR image format")
+
+    size = 0
+    passes = ADAM7_PASSES if interlace else ((0, 0, 1, 1),)
+    for x, y, dx, dy in passes:
+        if x < width and y < height:
+            columns = (width - x + dx - 1) // dx
+            rows = (height - y + dy - 1) // dy
+            # Each nonempty scanline has a filter byte and byte-aligned samples.
+            size += rows * (1 + (columns * channels * depth + 7) // 8)
+    return size
+
+
+def _consume_idat(inflater, payload, remaining):
+    while True:
+        limit = min(BLOCK_SIZE, remaining + 1)
+        try:
+            produced = len(inflater.decompress(payload, limit))
+        except zlib.error as exc:
+            raise ValueError(f"invalid PNG IDAT zlib stream ({exc})") from exc
+        remaining -= produced
+        if remaining < 0:
+            raise ValueError("PNG IDAT zlib output exceeds the IHDR image size")
+        payload = inflater.unconsumed_tail
+        if inflater.eof or (not payload and produced < limit):
+            return remaining
 
 
 def validate_png_chunks(stream):
-    """Check chunk framing and CRCs, require terminal IEND and reject APNG."""
+    """Check framing, CRCs and the zlib stream, require IEND and reject APNG."""
     if stream.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE:
         raise ValueError("expected a PNG image (invalid signature)")
 
     previous = None
     has_idat = False
+    inflater = zlib.decompressobj()
+    idat_error = None
+    image_remaining = 0
+    ihdr = bytearray()
     while True:
         header = stream.read(8)
         if not header:
@@ -32,24 +82,44 @@ def validate_png_chunks(stream):
         if kind == b"IEND" and (length != 0 or not has_idat):
             raise ValueError("PNG IEND must be empty and follow image data")
 
-        checksum = crc32(kind)
+        if kind == b"IDAT" and length and inflater.eof:
+            idat_error = "unexpected PNG IDAT chunk data after the zlib stream end"
+
+        checksum = zlib.crc32(kind)
         remaining = length
         while remaining:
-            block = stream.read(min(remaining, 64 * 1024))
+            block = stream.read(min(remaining, BLOCK_SIZE))
             if not block:
                 raise ValueError(f"incomplete PNG {name} chunk payload")
-            checksum = crc32(block, checksum)
+            checksum = zlib.crc32(block, checksum)
             remaining -= len(block)
+            if kind == b"IHDR":
+                ihdr.extend(block)
+            elif kind == b"IDAT" and idat_error is None and not inflater.eof:
+                # The PNG specification permits unused bytes at the end of the final IDAT.
+                try:
+                    image_remaining = _consume_idat(inflater, block, image_remaining)
+                except ValueError as exc:
+                    # Preserve chunk diagnostics, including CRC, before reporting zlib failures.
+                    idat_error = str(exc)
         stored = stream.read(4)
         if len(stored) != 4:
             raise ValueError(f"incomplete PNG {name} chunk CRC")
         if checksum != int.from_bytes(stored, "big"):
             raise ValueError(f"PNG {name} chunk CRC mismatch")
+        if kind == b"IHDR":
+            image_remaining = _image_data_size(ihdr)
         if kind in (b"acTL", b"fcTL", b"fdAT"):
             raise ValueError(f"APNG {name} chunk is not allowed in a static PNG")
         if kind == b"IEND":
             if stream.read(1):
                 raise ValueError("unexpected data after PNG IEND chunk")
+            if idat_error is not None:
+                raise ValueError(idat_error)
+            if not inflater.eof:
+                raise ValueError("incomplete PNG IDAT zlib stream (missing end or Adler-32)")
+            if image_remaining:
+                raise ValueError("PNG IDAT zlib output is shorter than the IHDR image size")
             return
         has_idat |= kind == b"IDAT"
         previous = kind

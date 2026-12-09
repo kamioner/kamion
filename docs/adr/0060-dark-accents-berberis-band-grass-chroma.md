@@ -212,3 +212,13 @@ przez mnożenie przez 257. Pozostałe kadry RGB16 są porównywane z pełną
 precyzją próbek. Pełna alfa nie wpływa na odcisk. Reguła obowiązuje
 w pomiarach żywopłotu, kontrastu oznakowania i asfaltu oraz w planszach
 audytu mapy. Kontrola krycia poprzedza porównanie w tych trybach.
+
+## Aneks B-871 · kompletność danych obrazu PNG
+
+Wspólny walidator sprawdza jeden strumień zlib w kolejnych blokach IDAT.
+Wymaga końca strumienia z poprawną sumą Adler-32 i liczby rozpakowanych
+bajtów zgodnej z IHDR, łącznie z bajtami filtrów i przejściami Adam7.
+Odczyt i dekompresja pracują na porcjach do 64 KiB. Walidator toleruje
+końcowe wypełnienie w tym samym bloku IDAT, w którym kończy się strumień.
+Przy błędzie strumienia N-2 zapisuje przyczynę IDAT i ID kamery
+w `sets[].errors`, zachowuje poprawne pomiary i zwraca kod 2.
