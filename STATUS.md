@@ -5899,3 +5899,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Sonda po poprawce: 18/18 podmian odrzuconych z kodem 2 i pokryciem 1/2, z poprawną diagnostyką i zachowanym zdrowym pomiarem. Porównano SHA-256 18 wejść i 24 kontrolnych JSON. Obejrzano sześć plansz przed/po.
 - Następny krok: skopiować raport, reproduktor i dowody do centralnych artefaktów, sprawdzić `Get-FileHash` i wykonać `git diff --check HEAD~6`.
+
+- Krok 8. Opublikowano WYNIKI.md, reproduktor i dowody w centralnych artefaktach. Zweryfikowano SHA-256 304 plików i 17 odnośników. Odbiór świeżych kadrów Unity pozostaje do wykonania po publikacji #12. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b867-s25` i kontrola istniejącego importu według `artifacts/codex-b867-s25/WYNIKI.md`.
