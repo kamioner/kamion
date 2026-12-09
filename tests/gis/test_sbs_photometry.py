@@ -97,6 +97,38 @@ def test_reviewed_matching_samples_are_diagnostics_not_pose_approval():
         assert panel['asphalt_samples']['pixels'] == 3100
 
 
+@pytest.mark.parametrize('lighting', ['clear', 'overcast'])
+@pytest.mark.parametrize(('note_field', 'eligible'), [
+    ({}, False),
+    ({'review_note': ''}, False),
+    ({'review_note': ' \t\r\n'}, False),
+    ({'review_note': '\u00a0'}, False),
+    ({'review_note': None}, False),
+    ({'review_note': True}, False),
+    ({'review_note': False}, False),
+    ({'review_note': 1}, False),
+    ({'review_note': []}, False),
+    ({'review_note': ['checked']}, False),
+    ({'review_note': {'text': 'checked'}}, False),
+    ({'review_note': 'checked'}, True),
+    ({'review_note': '\u00a0 checked \t\n'}, True),
+])
+def test_review_note_must_be_nonblank_text(lighting, note_field, eligible):
+    ref = {'camera': 'sbs-test', 'comparison_sha256': 'a' * 64, 'pose_confidence': 'B'}
+    record = {**annotation(), 'reference_lighting': lighting}
+    baseline, baseline_panels = measure_pair([record], ref, lighting=lighting)
+    assert baseline['status'] == 'REVIEWED_SAMPLES' and baseline['use'] is True
+    del record['review_note']
+    record.update(note_field)
+
+    result, panels = measure_pair([record], ref, lighting=lighting)
+
+    assert panels == baseline_panels
+    assert result['mask_signature'] == baseline['mask_signature']
+    assert result['status'] == ('REVIEWED_SAMPLES' if eligible else 'MISSING_REVIEW_NOTE')
+    assert result['use'] is eligible
+
+
 @pytest.mark.parametrize(('photo_sha', 'render_sha'), [
     ('A'*64, 'b'*64),
     ('a'*64, 'B'*64),

@@ -5844,3 +5844,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, raport rundy 228, ADR 0111, HANDOVER i historię kodu. B-864 pozostaje otwarte: kwalifikacja sprawdza wartość logiczną `review_note`.
 - Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b864-s25/proba.py przed`.
+
+- Krok 2. Regresja na bazie: 12 błędnych kwalifikacji, 14 kontroli poprawnych. Sonda CLI potwierdziła te wyniki w 26 kompozycjach High clear i overcast na archiwalnych kadrach Dojlid.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b864-s25/proba.py po`.
