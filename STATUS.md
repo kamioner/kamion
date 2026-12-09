@@ -5598,3 +5598,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono czystą gałąź, CLAUDE.md, AGENT-RULES, anti-slop, raport rundy 213 i ADR 0266 wskazany w raporcie.
 - Następny krok. `rg --files tools/refs tools/licenses tools/telemetry tools/audio tools/perf tests/scripts` i sprawdzenie kontraktów offline.
+
+- Krok 2. Przeszukano 1312 raportów, w tym 204/204 rund 10–213, oraz backlog, HANDOVER i historię. Kandydaci dotyczą deklaracji audio, semantyki śladu i nagłówka tabeli D67.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-backlog-r214-s25/proba.py','artifacts/codex-backlog-r214-s25/dowody/cli')`.
