@@ -47,6 +47,11 @@ W RGBA 16-bit pełne krycie oznacza alfę 65535 w każdym pikselu. Klucz `tRNS` 
 z próbkami przed konwersją do 8-bit RGB. `frames --require-road` pomija wadliwą kamerę,
 zwraca kod 2 i raportuje próbki z pozostałych poprawnych kamer.
 
+**B-850.** W pomiarze asfaltu `frames --require-road` sprawdza strukturę PNG przez
+`scripts/png_structure.py` przed dekodowaniem pikseli. Błędne CRC i brak IEND wykluczają
+kadr z pomiaru. Skrypt zwraca kod 2, wskazuje ID, ścieżkę i przyczynę oraz raportuje pomiary
+pozostałych kamer. Tryb ścisły nadal obsługuje JPEG.
+
 **B-698.** W odbiorze pogód stosuj `frames --require-same-cameras --require-sky --require-opaque
 --require-distinct-frames <clear> <overcast>`. Ostatnia opcja także wymaga nieprzezroczystości i porównuje
 SHA-256 zdekodowanych pikseli RGB dla każdego ID kamery między katalogami.

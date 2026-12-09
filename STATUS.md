@@ -5739,3 +5739,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa ujawniła 6/6 oczekiwanych porażek w regresji PNG (trzy uszkodzenia osobno i w partii). Legalny JPEG przeszedł. Log: `artifacts/codex-b850-s25/dowody/pytest-przed.log`.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py`.
+
+- Krok 3. Ścisły odbiór sprawdza strukturę PNG po sygnaturze i przed otwarciem dekodera, na tym samym strumieniu. Uzupełniono ADR 0080. Regresje CLI, przewodów i szyby: 267 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio, perf i próba porównawcza na klatkach High.

@@ -3,10 +3,12 @@
 import struct
 from zlib import crc32
 
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
 
 def validate_png_chunks(stream):
     """Check chunk framing and CRCs, including the terminal IEND."""
-    if stream.read(8) != b"\x89PNG\r\n\x1a\n":
+    if stream.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE:
         raise ValueError("expected a PNG image (invalid signature)")
 
     previous = None
