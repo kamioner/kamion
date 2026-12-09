@@ -14,6 +14,7 @@ Tractor wheels are ordered front left/right, then rear left/right; trailer wheel
 panels in axle order, left before right.
 Duplicate header fields and rows with a different number of fields than the header are rejected (exit 2).
 Numeric plot fields present in the CSV must contain finite values in every sample (exit 2).
+Timestamps must be strictly increasing in CSV order (exit 2).
 If present, config_id and commit must each stay constant throughout the trace (exit 2).
 Batches with colliding PNG paths are rejected before writing any plots (exit 2).
 """
@@ -120,10 +121,20 @@ def load(path: Path) -> tuple[dict[str, np.ndarray], dict[str, str]]:
             meta[name] = first
             continue
         if name in numeric_fields:
-            cols[name] = np.array([
+            samples = np.array([
                 finite_sample(path, line_number, name, raw)
                 for line_number, raw in zip(line_numbers, vals)
             ])
+            if name == "t":
+                violations = np.flatnonzero(samples[1:] <= samples[:-1])
+                if violations.size:
+                    previous = violations[0]
+                    current = previous + 1
+                    raise TelemetryFormatError(
+                        f"{path}: line {line_numbers[current]}: field 't' must strictly increase "
+                        f"(got {vals[current]!r}, previous value {vals[previous]!r} at line {line_numbers[previous]})"
+                    )
+            cols[name] = samples
             continue
         try:
             cols[name] = np.array([float(v) for v in vals])

@@ -6008,3 +6008,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md, skrypt próby i dowody. Zweryfikowano 10/10 SHA-256 kopii i 10/10 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b877-s25`, potem próba odbiorowa według WYNIKI.md.
+
+## codex-b879-s25 · B-879
+
+- Krok 1. Sprawdzono instrukcje, ADR 0195, HANDOVER, raport rundy 236 i historię `plot.py`. Wykres fizyki nie sprawdza jeszcze kolejności `t`. Zlokalizowano pełne ślady 40 t z runnera .NET i Unity Win64.
+- Następny krok: `git diff -- tools/telemetry/plot.py tests/scripts/test_telemetry_plot.py docs/adr/0195-autopilot-prosta-0-80-0.md` po dodaniu walidacji i testu.
+
+- Krok 2. Dodano walidację ścisłego wzrostu `t` przed rysowaniem i testy cofnięcia, powtórzenia oraz wartości niefinitywnej. ADR 0195 opisuje kod wyjścia i zachowanie PNG.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/scripts/test_telemetry_plot.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Pytest wykresu i czterech budżetów GIS: 109 zaliczonych, kod 0. Runner .NET wygenerował pełny ślad 40 t, 14/14 kontroli PASS.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b879-s25/proba.py` i przegląd PNG oraz skrótów.
+
+- Krok 4. Porównano pełne ślady 12 000 / 5 643 / 12 000 próbek, trzy identyczne pary PNG. Dwie kopie z wadliwym czasem dają kod 2, 0 nowych PNG i 2/2 zachowane skróty. Obejrzano wykresy i archiwum High w obu pogodach. Raport i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b879-s25`, potem próba Win64 według `artifacts/codex-b879-s25/WYNIKI.md`.
