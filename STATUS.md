@@ -5822,3 +5822,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy pomiaru oświetlenia i cztery bramki budżetowe GIS: 226 zaliczonych. Perf: 288 zaliczonych. Obejrzano planszę High clear i overcast. Sonda potwierdziła 12 odrzuceń z zachowaniem JSON oraz 6 kontroli zgodnych przed i po.
 - Następny krok po zakończeniu audio: `Get-Content artifacts/codex-b859-s25/dowody/pytest-audio.log -Tail 10`, następnie publikacja raportu i weryfikacja SHA-256 skopiowanych dowodów.
+
+- Krok 4. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki. WYNIKI.md, planszę, logi i sondę skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 51 plików.
+- Następny krok lidera po publikacji #12: git merge --no-ff codex-b859-s25 i kontrola istniejącego importu High clear i overcast według WYNIKI.md. Kafle do odświeżenia: 0.
