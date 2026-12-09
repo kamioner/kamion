@@ -6053,3 +6053,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda po poprawce daje kod 1 dla obu kolejności `t_ms`, duplikatów identycznych oraz braku kolumny. Poprawny ślad daje 52 pomiary i 4/4 zgodne SHA-256. Sześć odrzuconych wariantów zachowuje po 4/4 pliki. Obejrzano wykresy i archiwum High w obu pogodach.
 - Następny krok: `Get-Content artifacts/codex-b884-s25/dowody/pytest-*.log -Tail 10` po zakończeniu testów oraz zapis WYNIKI.md.
+
+- Krok 5. Proces CLI potwierdził pięć błędów nagłówka i poprawną kontrolę. Wycieraczki 76/76, budżety GIS 77/77, perf 288/288. Pełny zestaw audio trwa.
+- Następny krok: `Get-Content artifacts/codex-b884-s25/dowody/pytest-audio.log -Tail 10`, uzupełnić WYNIKI.md i skopiować raport wraz z dowodami.
