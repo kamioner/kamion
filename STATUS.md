@@ -5485,3 +5485,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r209-s25 · rozpoznanie
 Przeczytano zasady, standard grafiki i raport rundy 208. Zakres to deduplikacja oraz reprodukcja offline, bez zmian produktu i bez Unity.
 Następny krok: `rg --files scripts tools tests` i porównanie kandydatów z centralnymi WYNIKI.md.
+
+### codex-backlog-r209-s25 · reprodukcja
+B-824 potwierdzone w pięciu wariantach Gate 3. W każdej zmienionej pogodzie po podmianie kadru zostaje 1 zamiast 2 różnych RGB. Raport nadal podaje 4/4 pliki i PASS.
+Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3`.
