@@ -6095,3 +6095,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły repozytorium, HANDOVER, raport rundy 241 i ADR 0103, 0195, 0266 oraz 0341. Wybrano dwie hipotezy do weryfikacji offline w różnych skryptach: powtórzone pole eksportu Gate 3 i sprzeczne oznaczenia buildu w serii Gate 1–2.
 - Następny krok jako komenda po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r242-s25/proba.py artifacts/codex-backlog-r242-s25/dowody/pomiary`.
+
+- Krok 2. Sonda CLI odtworzyła 0/PASS przy powtórzeniu licznika 1→0 w Gate 3 i PASS 3/3 przy dwóch znanych oznaczeniach buildu w Gate 1–2. Sprawdzono 1397 centralnych raportów, w tym rundy 3–241, dokumenty właściciela, testy i historię plików.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3 tests/scripts/test_gate12_telemetry.py`.
