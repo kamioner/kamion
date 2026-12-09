@@ -6146,3 +6146,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Na identycznych plikach z rundy 244 zaliczono 10 porównań przed/po i 4 kontrole bez `--require-wire`. Warianty różne o bit przeszły z 1 / 1 lub 1 / 2 do 0 / 3. Obejrzano obie plansze porównawcze oraz archiwum High clear i overcast.
 - Następny krok to `Get-Content artifacts/codex-b895-s25/dowody/kody-testow.txt`, następnie publikacja pełnego raportu i dowodów.
+
+- Krok 5. Zaliczone testy: audyt przewodów i PNG 185, budżety GIS 77, audio 722 z istniejącym ostrzeżeniem Welcha, perf 288. Raport i dowody opublikowano centralnie. Zweryfikowano 90 skrótów klatek wejściowych, 151 skopiowanych plików i 12 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b895-s25`, potem odbiór WorldC High clear i overcast na istniejącym imporcie według `artifacts/codex-b895-s25/WYNIKI.md`.
