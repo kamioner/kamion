@@ -5701,3 +5701,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły i raport rundy 219. Kolejny wolny identyfikator to B-847.
 - Następny krok: `rg --files scripts tools tests/scripts` i porównanie kandydatów z raportami wcześniejszych rund.
+
+- Krok 2. Po sprawdzeniu wcześniejszych raportów wybrano pomiar lamp i metadane odświeżania w planie D3D. Runner używa zera jako braku celu w części manewrów, więc obserwację z wykresu sterowania pominięto.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r220-s25/proba.py artifacts/codex-backlog-r220-s25/dowody/cli`.
