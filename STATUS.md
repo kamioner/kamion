@@ -5769,3 +5769,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Gate 3: 311 zaliczonych, 6 pominiętych przez warunek POSIX. GIS 77/77, audio 695/695 z ostrzeżeniem Welcha, perf 288/288. `git diff --check` czysty. Raport i dowody skopiowano do centralnych artefaktów, zgodność SHA-256 dla 13 plików.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b851-s25`, potem `pwsh scripts/g3-poses.ps1 -Exe <Kamion.exe> -Tier High -Only 1-2 -Lighting clear,overcast` według `artifacts/codex-b851-s25/WYNIKI.md`. Kafle do odświeżenia: lista pusta.
+
+## codex-b854-s25
+
+- Krok 1. Przeczytano zasady, ADR 0080 i raport rundy 223. HANDOVER i pozostałe raporty nie potwierdzają wdrożenia B-854. Kod wiąże skrót RGB z ID kamery.
+- Następny krok po dodaniu przypadków regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py`.
