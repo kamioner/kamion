@@ -5830,3 +5830,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, raport rundy 227, ADR 0022, HANDOVER i historię skryptu. B-862 jest otwarte. Tryb odbiorowy grupuje całe trójki, więc przepuszcza kopię samego kadru on.
 - Następny krok: `git diff -- scripts/wire_gaps.py tests/scripts/test_wire_gaps.py docs/adr/0022-world-pbr-materials-wires-overlaps.md` po dodaniu kontroli RGB roli on i regresji.
+
+- Krok 2. Tryb odbiorowy grupuje po rozmiarze i zdekodowanym RGB kadru `on`. Wspólna pełna trójka zachowuje diagnostykę wszystkich ról. Dodano regresje dla kopii bajtowej i RGBA, jawnego i automatycznego wyboru kamer oraz różnych wymiarów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

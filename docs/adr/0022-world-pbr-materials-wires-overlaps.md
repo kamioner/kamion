@@ -113,8 +113,9 @@ either. What was wrong and what is in place now (evidence `artifacts/world-fixes
   With `--require-wire`, pixel-identical decoded RGB in `on` and `solid` also invalidates the camera before
   measurement, including after lossless re-encoding. The diagnostic names the camera and both paths.
   An identical `on` and `off` pair can still measure a completely invisible wire if `solid` provides a valid sample.
-  In the same mode, matching dimensions and decoded RGB in all three corresponding roles across camera IDs
-  invalidate the entire duplicate group. The diagnostic lists every affected ID and its three paths.
+  In the same mode, matching dimensions and decoded RGB in the `on` role across camera IDs invalidate the entire
+  duplicate group. The diagnostic lists every affected ID and its `on` path. When the group shares the full triple,
+  it lists all three paths for each camera.
   Independent triples still yield measurements, including triples that share only an `off` frame.
 - Run-off A/B (`scripts/runoff_ab.py`) uses the same native PNG opacity check for both `on` and `off` before
   converting to RGB. Transparency invalidates that camera and yields batch status 1. The diagnostic includes

@@ -653,6 +653,72 @@ def test_require_wire_measures_invisible_wire(camera_folders):
     assert (metrics["wire_px"], metrics["coverage_pct"], metrics["gaps_bright_bg"]) == (80, 0.0, 1)
 
 
+def test_require_wire_distinguishes_on_frame_dimensions(camera_folders):
+    for camera, size in (("a-gap", (96, 48)), ("b-good", (48, 96))):
+        on = Image.new("RGB", size, (180, 180, 180))
+        solid = on.copy()
+        solid.paste((40, 40, 40), (8, 24, 40, 25))
+        for role, frame in (("on", on), ("off", on), ("solid", solid)):
+            frame.save(camera_folders[role] / f"{camera}.png")
+
+    result = run_cli(camera_folders.values(), "--require-wire")
+    assert result.returncode == 0
+    assert result.stderr == ""
+    rows = dict(line.split(maxsplit=1) for line in result.stdout.splitlines())
+    assert set(rows) == {"a-gap", "b-good"}
+    for payload in rows.values():
+        metrics = json.loads(payload)
+        assert (metrics["wire_px"], metrics["coverage_pct"], metrics["gaps_bright_bg"]) == (32, 0.0, 1)
+
+
+@pytest.mark.parametrize("encoding", ["copy", "rgba"])
+@pytest.mark.parametrize("cameras", [(), ("b-good", "c-independent", "a-gap")])
+def test_require_wire_rejects_shared_on_frame(camera_folders, encoding, cameras):
+    folders = camera_folders.values()
+    for role, folder in camera_folders.items():
+        with Image.open(folder / "b-good.png") as frame:
+            rgb = frame.convert("RGB")
+        # Camera c shares only the off frame with b. In a, solid differs outside the wire.
+        independent = rgb.copy()
+        if role != "off":
+            independent.putpixel((0, 0), (181, 181, 181))
+        independent.save(folder / "c-independent.png")
+        if role == "solid":
+            rgb.putpixel((1, 0), (181, 181, 181))
+            rgb.save(folder / "a-gap.png")
+
+    control = run_cli(folders, "--require-wire", *cameras)
+    assert control.returncode == 0
+    assert control.stderr == ""
+    control_metrics = dict(line.split(maxsplit=1) for line in control.stdout.splitlines())
+    assert set(control_metrics) == {"a-gap", "b-good", "c-independent"}
+    gap = json.loads(control_metrics["a-gap"])
+    assert (gap["wire_px"], gap["coverage_pct"], gap["gaps_bright_bg"]) == (80, 87.5, 1)
+
+    source = camera_folders["on"] / "b-good.png"
+    target = camera_folders["on"] / "a-gap.png"
+    if encoding == "copy":
+        target.write_bytes(source.read_bytes())
+    else:
+        with Image.open(source) as frame:
+            frame.convert("RGBA").save(target)
+
+    result = run_cli(folders, "--require-wire", *cameras)
+    assert result.returncode == 1
+    assert result.stdout.splitlines() == [f"c-independent {control_metrics['c-independent']}"]
+    (diagnostic,) = result.stderr.splitlines()
+    assert "duplicate decoded RGB on frame across cameras" in diagnostic
+    assert f"a-gap: on PNG: {target}" in diagnostic
+    assert f"b-good: on PNG: {source}" in diagnostic
+    assert "c-independent" not in diagnostic
+
+    unrestricted = run_cli(folders, *cameras)
+    assert unrestricted.returncode == 0
+    assert unrestricted.stderr == ""
+    metrics = dict(line.split(maxsplit=1) for line in unrestricted.stdout.splitlines())
+    assert metrics == {**control_metrics, "a-gap": control_metrics["b-good"]}
+
+
 @pytest.mark.parametrize(
     ("encoding", "cameras", "distinct_by"),
     [

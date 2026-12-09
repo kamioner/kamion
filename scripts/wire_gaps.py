@@ -20,7 +20,8 @@ Missing, unreadable, transparent or mismatched frames are reported to stderr and
 The command exits with status 1 if any camera fails validation or no cameras are discovered.
 --require-wire also returns status 1 if any checked camera has no measurable wire sample.
 In that mode, identical decoded RGB in on and solid invalidates the camera before measurement.
-Identical ordered triples of decoded RGB across camera IDs invalidate every camera in the group.
+Identical on dimensions and decoded RGB across camera IDs invalidate every camera in the group,
+including copies of complete triples.
 Valid triples are reported even when their sample is empty.
 Usage: uv run --project tools/worldgen --with scipy python scripts/wire_gaps.py [--require-wire] <dir_on> <dir_off> <dir_solid> [cam ...]
 """
@@ -160,7 +161,7 @@ def main():
     parser = argparse.ArgumentParser(description="Measure wire continuity in on/off/solid renders.")
     parser.add_argument(
         "--require-wire", action="store_true",
-        help="require a measurable wire sample, distinct on/solid RGB pixels, and independent camera triples",
+        help="require a measurable wire sample, distinct on/solid RGB pixels, and unique on frames across cameras",
     )
     parser.add_argument("dir_on", type=Path)
     parser.add_argument("dir_off", type=Path)
@@ -178,7 +179,7 @@ def main():
 
     status = 0
     results = []
-    camera_groups = {}
+    on_groups = {}
     if args.require_wire:
         cams = dict.fromkeys(cams)
     for cam in cams:
@@ -198,19 +199,23 @@ def main():
         if args.require_wire:
             # Keep compact fingerprints in role order and compare decoded content, including dimensions.
             signature = tuple((image.size, hashlib.sha256(image.tobytes()).digest()) for image in images.values())
-            camera_groups.setdefault(signature, {})[cam] = frames
+            on_groups.setdefault(signature[0], {})[cam] = (signature, frames)
         results.append((cam, _measure_frames(images)))
 
     duplicates = set()
-    for group in camera_groups.values():
+    for group in on_groups.values():
         if len(group) < 2:
             continue
         duplicates.update(group)
+        # Preserve the detailed diagnostic when the entire group shares one triple.
+        same_triple = len({signature for signature, _ in group.values()}) == 1
+        roles = directories if same_triple else ("on",)
         details = "; ".join(
-            f"{cam}: " + ", ".join(f"{role} PNG: {path}" for role, path in paths.items())
-            for cam, paths in group.items()
+            f"{cam}: " + ", ".join(f"{role} PNG: {paths[role]}" for role in roles)
+            for cam, (_, paths) in group.items()
         )
-        print(f"duplicate decoded RGB on/off/solid triple across cameras: {details}", file=sys.stderr)
+        subject = "on/off/solid triple" if same_triple else "on frame"
+        print(f"duplicate decoded RGB {subject} across cameras: {details}", file=sys.stderr)
         status = 1
 
     for cam, result in results:
