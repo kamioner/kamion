@@ -177,10 +177,12 @@ def paired_photometry(annotations, ref, render_sha, lighting, *, photo, render):
     annotation = _paired_annotation(annotations, ref, render_sha, lighting)
     masks = annotation['masks'] or ref.get('authored_overrides', {}).get('masks', {})
     horizon = ref['horizon_y_fraction']
-    panels = {
-        'photo': image_measurements(photo, horizon, masks.get('photo')),
-        'render': image_measurements(render, horizon, masks.get('render')),
-    }
+    panels = {}
+    for panel, image in (('photo', photo), ('render', render)):
+        try:
+            panels[panel] = image_measurements(image, horizon, masks.get(panel))
+        except ValueError as exc:
+            raise ValueError(f"{ref['camera']}: {panel}: {exc}") from exc
     if annotation['status'] is None:
         enough_pixels = all(
             panel[sample]['pixels'] >= MIN_SAMPLE_PIXELS

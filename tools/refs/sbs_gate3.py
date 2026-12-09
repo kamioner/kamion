@@ -12,6 +12,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import yaml
@@ -456,6 +457,24 @@ def landmark_report(annotations, ref, render_digest, render_size):
 
 def compose(render_dir, outdir, strict=True, include_rejected=False, historical=False, inputs=None, landmarks_file=None, photometry_file=None):
     if inputs is not None and not historical: raise ValueError("custom input snapshots require --historical")
+    outdir.mkdir(parents=True, exist_ok=True)
+    # Validate all pairs and encode the complete result before touching published files.
+    with TemporaryDirectory(prefix='.compose-', dir=outdir) as directory:
+        staging = Path(directory)
+        metrics, missing, rejected = _stage_composition(
+            render_dir, staging, include_rejected, historical, inputs, landmarks_file, photometry_file,
+        )
+        for sheet in staging.glob('*.png'):
+            sheet.replace(outdir / sheet.name)
+        for pose in rejected:
+            (outdir / (pose['camera'] + '.png')).unlink(missing_ok=True)
+        (staging / 'metrics.json').replace(outdir / 'metrics.json')
+    print(f'Composed {len(metrics)} pairs; missing {len(missing)} renders.')
+    if strict and missing:
+        raise SystemExit(2)
+
+
+def _stage_composition(render_dir, staging, include_rejected, historical, inputs, landmarks_file, photometry_file):
     input_dir=Path(inputs) if inputs is not None else REGION
     refs=read(input_dir/'sbs_references.json')['references']
     cameras_by_id={c['id']:c for c in read(input_dir/'sbs_cameras.json').get('cameras',[])} if (input_dir/'sbs_cameras.json').exists() else {}
@@ -465,7 +484,6 @@ def compose(render_dir, outdir, strict=True, include_rejected=False, historical=
     landmark_path=Path(landmarks_file) if landmarks_file is not None else input_dir/'sbs_landmarks.json'
     annotations=read(landmark_path).get('annotations',[]) if landmark_path.exists() else []
     landmark_hash=hashlib.sha256(landmark_path.read_bytes()).hexdigest() if landmark_path.exists() else None
-    outdir.mkdir(parents=True,exist_ok=True)
     metrics=[]
     missing=[]
     rejected=[]
@@ -501,8 +519,6 @@ def compose(render_dir, outdir, strict=True, include_rejected=False, historical=
         confidence=r.get('pose_confidence','C')
         if confidence not in ('A','B','C'): raise ValueError(f'invalid pose_confidence: {r["camera"]}')
         if confidence not in ('A','B') and not include_rejected:
-            stale=outdir/(r['camera']+'.png')
-            if stale.exists(): stale.unlink()
             rejected.append({'camera':r['camera'], 'reason':r.get('pose_reason','Unreviewed pose')})
             continue
         render=render_dir/(r['camera']+'.png')
@@ -581,12 +597,10 @@ def compose(render_dir, outdir, strict=True, include_rejected=False, historical=
             points=[(24+i*28,height+198-float(value)/peak*65) for i,value in enumerate(hist)]
             d.line(points,fill=color,width=2)
         d.text((24,height+119),'sRGB luma histogram: blue PHOTO / orange RENDER (32 bins, normalized)',fill='white')
-        save_png(sheet,outdir/(r['camera']+'.png'))
-    write(outdir/'metrics.json',{'schema':'kamion/sbs-metrics/2','metric_definition':DEFINITION,'photometry_sha256':photometry_hash,'pairs':metrics,'missing_renders':missing,'rejected_poses':rejected,'render_captures':captures,'provenance_status':provenance,'provenance_warnings':warnings,'landmarks_sha256':landmark_hash,'gate_status':'UNVERIFIED',
+        save_png(sheet,staging/(r['camera']+'.png'))
+    write(staging/'metrics.json',{'schema':'kamion/sbs-metrics/2','metric_definition':DEFINITION,'photometry_sha256':photometry_hash,'pairs':metrics,'missing_renders':missing,'rejected_poses':rejected,'render_captures':captures,'provenance_status':provenance,'provenance_warnings':warnings,'landmarks_sha256':landmark_hash,'gate_status':'UNVERIFIED',
           'cameras_sha256':camera_hash})
-    print(f'Composed {len(metrics)} pairs; missing {len(missing)} renders.')
-    if strict and missing:
-        raise SystemExit(2)
+    return metrics, missing, rejected
 
 
 def main():
