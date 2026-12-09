@@ -6073,3 +6073,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Końcowa sonda: w trzech wadliwych przypadkach 0/0 → 1/1, obie poprawne kopie 0/0 → 0/0, ponowienie 1/1 z identycznym CSV, JSON i PNG. Bank worktree: 298 WAV, 0 błędów integralności. Opublikowano WYNIKI.md i dowody, sprawdzono 112/112 SHA-256 i 18/18 odnośników. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b885-s25`, potem audyt źródeł paczki i odbiór Win64 High według `artifacts/codex-b885-s25/WYNIKI.md`.
+
+## codex-b887-s25 · powtórzony rekord węzła startowego
+
+- Krok 1. Przeczytano zasady, raport rundy 240, ADR 0262 i dowody B-836. HANDOVER, centralne raporty i kod wskazują otwarte B-887. Eksporter odczytuje `boundary` z pierwszego pasującego rekordu.
+- Następny krok: `git diff -- tests/gis/test_region_catalog_0267.py` po dodaniu próby regresji trzech trybów eksportera.
