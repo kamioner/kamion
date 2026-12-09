@@ -5581,3 +5581,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Ścisły audyt sprawdza poprawność rozmiaru ramki w `fmt ` oraz podzielność `data` dla PCM i WAVE_FORMAT_EXTENSIBLE PCM. Testy `test_clip_audit.py`: 106 zaliczonych (10,71 s), w tym regresje PCM8 z padem, OGG i ucięcia B-667.
 - Następny krok. `pwsh -File artifacts/codex-b830-s25/proba.ps1 po`, następnie pełne testy audio, GIS i perf.
+
+- Krok 4. Powtórzenie pięciu sond: wadliwe mono i stereo dają kod 1, `invalid_wav` i puste metryki. Każdy klip odniesienia ma 48 000 ramek. Pięć CSV bez `--strict` i trzy poprawne CSV z `--strict` są identyczne bajtowo przed i po.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie bramki budżetowe GIS i testy w `tools/perf`.
