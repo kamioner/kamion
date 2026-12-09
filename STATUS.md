@@ -5833,3 +5833,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Tryb odbiorowy grupuje po rozmiarze i zdekodowanym RGB kadru `on`. Wspólna pełna trójka zachowuje diagnostykę wszystkich ról. Dodano regresje dla kopii bajtowej i RGBA, jawnego i automatycznego wyboru kamer oraz różnych wymiarów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Audyt przewodów i cztery bramki budżetowe GIS: 207 zaliczonych. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha. Perf z `tools/perf`: 288 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b862-s25/proba.py (git rev-parse '2c71bebf2^')`.
