@@ -5452,3 +5452,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio przez skrypt rundy 16: 644 zaliczone (jedno ostrzeżenie istniejącego testu `voice_qa`). Perf z `tools/perf`: 288 zaliczonych.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b820-s25/proba.py`.
+
+- Krok 6. High clear i overcast na archiwalnych kadrach: we wszystkich czterech próbach 65534 kod/pomiary 0/2 → 1/1. Kontrole 65535 i RGB zachowały pełne metryki, klucze RGB16 zachowały 0/72 oraz 1/0. Obejrzano PNG przed/po i zweryfikowano kopię centralną dowodów.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b820-s25` i `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b820-s25/WYNIKI.md'`. Świeże kadry #12 mają status UNVERIFIED. Kafle do odświeżenia: 0.
