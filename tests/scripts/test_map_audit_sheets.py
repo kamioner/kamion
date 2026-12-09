@@ -254,9 +254,8 @@ def test_sheets_requires_exact_expected_camera_set(removed, extra, tmp_path, mon
     renders.mkdir()
     output = tmp_path / "audit"
     cameras = ["au_f_01", "au_f_02"]
-    with Image.new("RGB", (320, 160), "blue") as image:
-        for camera in cameras:
-            image.save(renders / f"{camera}.png")
+    for camera, color in zip(cameras, ["blue", "orange"]):
+        Image.new("RGB", (320, 160), color).save(renders / f"{camera}.png")
     # Neither a helper mask nor a file outside the prefix is eligible.
     (renders / "au_f_02_mask.png").touch()
     (renders / "au_other.png").touch()
@@ -293,6 +292,72 @@ def test_sheets_requires_exact_expected_camera_set(removed, extra, tmp_path, mon
     assert f"missing: {list(removed)}" in captured.err
     assert f"unexpected: {[extra] if extra else []}" in captured.err
     assert snapshot() == before
+
+
+@pytest.mark.parametrize("variant", ["bytes", "opaque-rgba", "rgb16", "transparent"])
+def test_sheets_requires_distinct_native_frames(variant, tmp_path, monkeypatch, capsys):
+    renders = tmp_path / "input frames"
+    renders.mkdir()
+    first = renders / "au_first.png"
+    second = renders / "au_next.png"
+    output = tmp_path / "audit"
+    main = runpy.run_path(str(SCRIPT))["main"]
+    argv = [
+        str(SCRIPT), "sheets", "--render-dir", str(renders),
+        "--expect-camera", first.stem, "--expect-camera", second.stem,
+        "--output-dir", str(output),
+    ]
+    monkeypatch.setattr(sys, "argv", argv)
+
+    if variant == "rgb16":
+        rgb = np.full((3, 8, 8), 0x4000, dtype=np.uint16)
+        for path in (first, second):
+            with rasterio.open(path, "w", driver="PNG", dtype="uint16", count=3,
+                               width=8, height=8, transform=from_origin(1, 1, 1, 1)) as png:
+                png.write(rgb)
+            rgb[0, 0, 0] += 1
+        with Image.open(first) as a, Image.open(second) as b:
+            assert a.tobytes() == b.tobytes()
+    else:
+        image = Image.new("RGB", (1024, 512), (20, 40, 60))
+        image.save(first)
+        image.putpixel((0, 0), (21, 40, 60))
+        image.save(second)
+    assert main() == 0
+    latest = latest_manifest(output)
+    assert len(latest["sheets"]) == 1
+    assert len(latest["thumbnails"]) == 2
+    published = [output / part for part in ["latest.json", *latest["sheets"], *latest["thumbnails"]]]
+    previous = {path: hashlib.sha256(path.read_bytes()).digest() for path in published}
+    capsys.readouterr()
+
+    if variant in ("bytes", "rgb16"):
+        second.write_bytes(first.read_bytes())
+    else:
+        with Image.open(first) as source:
+            rgba = source.convert("RGBA")
+            if variant == "transparent":
+                rgba.putpixel((0, 0), (20, 40, 60, 254))
+            rgba.save(second)
+
+    assert main() == 1
+    diagnostic = capsys.readouterr().err
+    assert f'camera "{second.stem}"' in diagnostic
+    assert str(second) in diagnostic
+    if variant == "transparent":
+        assert "contains transparent pixels" in diagnostic
+    else:
+        assert f'camera "{first.stem}"' in diagnostic
+        assert str(first) in diagnostic
+        assert "identical native RGB and dimensions" in diagnostic
+    assert list((output / "runs").iterdir()) == [output / latest["run"]]
+    assert {path: hashlib.sha256(path.read_bytes()).digest() for path in published} == previous
+
+    empty = tmp_path / "empty audit"
+    empty.mkdir()
+    argv[-1] = str(empty)
+    assert main() == 1
+    assert not list(empty.iterdir())
 
 
 @pytest.mark.parametrize("command", ["montage", "ortho"])

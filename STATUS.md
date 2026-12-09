@@ -5844,3 +5844,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 228 i ADR 0074. Raporty, HANDOVER i historia potwierdzają otwarte B-863. `sheets --expect-camera` sprawdza nazwy, ale publikuje powtórzone RGB pod dwoma podpisami.
 - Następny krok: wdrożyć kontrolę z użyciem `native_rgb_signature` i sprawdzić zmiany przez `git diff -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py docs/adr/0074-road-surface-consistency.md`.
+
+- Krok 2. Kontrola zestawu kamer porównuje przed skalowaniem natywne sygnatury RGB. Błąd zatrzymuje publikację. Dodano regresje kopii bajtowej, RGBA, różnicy w niskich bitach RGB16 i przezroczystości oraz zapisano kontrakt w ADR 0074.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
