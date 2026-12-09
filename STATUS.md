@@ -5907,3 +5907,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 231, HANDOVER i ADR 0060, 0080, 0033 oraz 0103. Wybrano do sprawdzenia integralność strumienia IDAT i zakres liczników sond terenu Gate 3.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r232-s25/proba.py`.
+
+- Krok 2. Pierwsza sonda potwierdziła oba mechanizmy na High clear i overcast. Sprawdzono deduplikację w 1368 raportach, w tym 229 rundach 3–231, oraz historię i HANDOVER. B-372 zabezpiecza osobny parser, B-364 obsługuje równość licznika prób i chybień.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r232-s25/proba.py` z drugim wariantem niepełnej sumy IDAT.
