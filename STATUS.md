@@ -5902,3 +5902,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Opublikowano WYNIKI.md, reproduktor i dowody w centralnych artefaktach. Zweryfikowano SHA-256 304 plików i 17 odnośników. Odbiór świeżych kadrów Unity pozostaje do wykonania po publikacji #12. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b867-s25` i kontrola istniejącego importu według `artifacts/codex-b867-s25/WYNIKI.md`.
+
+## codex-backlog-r232-s25 · audyt offline
+
+- Krok 1. Przeczytano zasady, raport rundy 231, HANDOVER i ADR 0060, 0080, 0033 oraz 0103. Wybrano do sprawdzenia integralność strumienia IDAT i zakres liczników sond terenu Gate 3.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r232-s25/proba.py`.
