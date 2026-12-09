@@ -5876,3 +5876,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md, sondę i dowody w centralnych artefaktach. Porównano SHA-256 wszystkich 84 plików. Świeże rendery High clear i overcast pozostają do odbioru lidera. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b865-s25` i kontrola istniejącego importu według `artifacts/codex-b865-s25/WYNIKI.md`.
+
+## codex-b868-s25 · B-868
+
+- Krok 1. Przeczytano zasady, raport rundy 230, ADR 0080 i odbiór B-712. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-868. Tryb ścisły nadal oblicza SHA-256 po redukcji RGB16 przez Pillow. Wspólny dekoder natywny jest dostępny w `scripts/png_opacity.py`.
+- Następny krok po wdrożeniu i dodaniu regresji — `git diff --check`.
