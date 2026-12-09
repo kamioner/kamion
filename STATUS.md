@@ -6084,3 +6084,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólny walidator pamięta pierwszy PLTE i po sprawdzeniu CRC odrzuca drugi. Dodano trzy regresje położenia i treści palety oraz aneks ADR 0060.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b886-s25/proba.py po`, następnie pytest PNG, N-2, N-4, GIS, audio i perf.
+
+- Krok 4. Kandydat z dwiema paletami daje 2 / incomplete / 2→1 w 6/6 prób i ich ponowieniach. Cztery poprawne kontrole dają 0. Obejrzano dwie plansze z klatkami High clear i overcast. Testy PNG, N-2 i N-4 zaliczyły 136 przypadków, a budżety GIS 77.
+- Następny krok to `Get-Content artifacts/codex-b886-s25/dowody/kody.txt` po zakończeniu bieżących testów audio i perf, a potem publikacja raportu i weryfikacja dowodów.
