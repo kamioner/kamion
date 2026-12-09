@@ -5870,3 +5870,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. tools/perf z własnego katalogu: 288 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b865-s25/proba.py artifacts/codex-b865-s25/dowody/cli`.
+
+- Krok 6. Sonda przed/po na archiwalnych kadrach High clear i overcast: 8/8 podmian odrzuconych po poprawce. Osiem poprzednich JSON zachowało SHA-256, osiem świeżych celów pozostało pustych, a kontrole dały identyczne metryki i pokrycie 2/2 w obu pogodach. Obejrzano dwie plansze PNG.
+- Następny krok: skopiować raport i dowody do centralnych artefaktów, sprawdzić je poleceniem `Get-FileHash` i wykonać `git diff --check 6e524019d`.
