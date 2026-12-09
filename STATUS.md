@@ -5661,3 +5661,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 680/680 (ostrzeżenie Welch w teście GPS), tools/perf 288/288. Obejrzano obie plansze PNG przed/po i archiwalną parę High clear/overcast. Raport, pomiary, logi i PNG skopiowano do centralnych artefaktów i sprawdzono SHA-256 kopii. Unity i generowanie kafli: 0 uruchomień.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b839-s25`, potem sprawdzić eksporty na docelowym R16 i High clear/overcast zgodnie z `artifacts/codex-b839-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-backlog-r218-s25
+
+- Krok 1. Przeczytano reguły repozytorium, raport rundy 217 oraz ADR 0010, 0022 i 0240. Wytypowano kontrolę kompletności PNG w audycie przewodów i referencji węzła do siatki w audycie cieni.
+- Następny krok. Sprawdzić duplikaty w raportach i uruchomić sondę: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r218-s25/proba.py
