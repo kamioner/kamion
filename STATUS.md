@@ -6137,3 +6137,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, raport rundy 244, HANDOVER i bieżący kod. Wytypowano paletę PLTE o nieprawidłowym rozmiarze i pominięcie walidacji PNG pod rozszerzeniem JPEG w pomiarze światła.
 - Następny krok po przygotowaniu sondy to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r245-s25/proba.py`.
+
+- Krok 2. N-2 zaliczył 6/6 wariantów nieprawidłowej palety. Pomiar światła odrzucił 4/4 wadliwych wejść z końcówką .png i zaliczył te same cztery wejścia jako .jpg lub .jpeg.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py tests/gis/test_light_metrics_b698.py`.
