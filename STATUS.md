@@ -5867,3 +5867,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Na archiwalnych kadrach `dw671-tykocin-03` High clear i overcast z syntetycznymi maskami wszystkie 16 prób zmieniło kod 0 na 1. Pokrycie zmienionej pogody spadło z 2/2 do 1/2, druga pogoda i metryki zdrowej pary pozostały identyczne. Obejrzano obie plansze PNG.
 - Następny krok po testach perf i audio: `Get-Content artifacts/codex-b866-s25/dowody/pytest-perf.log,artifacts/codex-b866-s25/dowody/pytest-audio.log -Tail 10`, opublikować WYNIKI.md i porównać SHA-256 po skopiowaniu dowodów.
+
+- Krok 5. Perf: 288 zaliczonych. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki. WYNIKI.md, sonda i dowody skopiowane do centralnych artefaktów. Potwierdzono SHA-256 119 plików.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b866-s25` i odbiór High clear i overcast na istniejącym imporcie WorldC według WYNIKI.md. Kafle do odświeżenia: 0.
