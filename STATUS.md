@@ -5658,3 +5658,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Próba na kopii regionu: 18 wywołań CLI, zgodne SHA-256 obu poprawnych eksportów i 30 kamer. Wszystkie 8 prób spoza siatki po poprawce daje kod 2 i zachowuje stan plików. Audyt kamer: 30/30.
 - Następny krok. Uruchomić `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, pytest z `tools/perf` i obejrzeć plansze dowodowe.
+
+- Krok 5. Audio 680/680 (ostrzeżenie Welch w teście GPS), tools/perf 288/288. Obejrzano obie plansze PNG przed/po i archiwalną parę High clear/overcast. Raport, pomiary, logi i PNG skopiowano do centralnych artefaktów i sprawdzono SHA-256 kopii. Unity i generowanie kafli: 0 uruchomień.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b839-s25`, potem sprawdzić eksporty na docelowym R16 i High clear/overcast zgodnie z `artifacts/codex-b839-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
