@@ -6028,3 +6028,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Porównano 8/8 par JSON. Różnice ograniczają się do dwóch oczekiwanych korekt licznika w ujęciu 4. Obejrzano wykres pomiarów i archiwalną planszę Unity High clear/overcast.
 - Następny krok: opublikować raport i dowody przez `Copy-Item -LiteralPath $pliki -Destination $cel` oraz porównać SHA-256 kopii.
+
+- Krok 7. Opublikowano WYNIKI.md i dowody. Zweryfikowano 12/12 SHA-256 kopii oraz 11/11 odnośników. Odbiór offline PASS. Kafle do odświeżenia: 0. Świeże kadry Unity oczekują na planowy odbiór #12.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b880-s25` i próba według WYNIKI.md.
