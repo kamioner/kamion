@@ -5731,3 +5731,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na dwóch kadrach High B-063 poprawne CSV przed i po jest identyczne bajtowo (4 wiersze). Trzy błędy: kod 1, brak nowego CSV, 3/3 powtórki zachowały SHA-256 i mtime. Obejrzano źródłowe PNG oraz plansze przed i po. Raport i dowody skopiowane do centralnych artefaktów i sprawdzone SHA-256. Unity i generatory świata: 0 uruchomień. Do odświeżenia: 0 kafli.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b847-s25` z kontrolą High clear i overcast według `artifacts/codex-b847-s25/WYNIKI.md`.
+
+## codex-b849-s25 · nieznane ID kamery audytu
+
+- Krok 1. Przeczytano reguły, rundę 221 i ADR 0074. Raporty, HANDOVER i kod potwierdzają otwarte B-849. `montage` i `ortho` pobierają `idx[cid]` bez obsługi nieznanego ID.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py -k unknown_camera`.
