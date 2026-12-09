@@ -6115,3 +6115,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. W porównaniu A/B 6 serii konfliktowych zmieniło PASS na INCOMPLETE dla obu czasów. Wszystkie 14 serii zachowało 3/3 PASS fizyki, a 11 publikacji na etap zwróciło 0. Obejrzano obie plansze z archiwalnym High clear/overcast. Gate 1–2: 200 zaliczonych. GIS: 77 zaliczonych.
 - Następny krok po zakończeniu audio i perf: `Get-Content artifacts/codex-b891-s25/dowody/kody.txt`, potem weryfikacja odtwarzania i publikacja WYNIKI.md.
+
+- Krok 5. Audio 722 zaliczone (istniejące ostrzeżenie Welch), perf 288 zaliczone. Ponowiono obie sondy z parserem bazowym i bieżącym. WYNIKI.md i dowody opublikowano centralnie. Zweryfikowano 308 sum SHA-256 i 16 odnośników. Unity, importy, generatory świata i kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b891-s25`, potem trzy przejazdy w playerze Win64 i odbiór High clear/overcast według `artifacts/codex-b891-s25/WYNIKI.md`.
