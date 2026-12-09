@@ -5644,3 +5644,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na kopii 81 wpisów wykonano 24 wywołania CLI. Wszystkie 9 odrzuconych prób po poprawce zachowało SHA-256. Poprawne wejście zachowało 90 m dla Knyszyna-W. Obejrzano PNG pomiarów i archiwalną parę High. Raport i dowody skopiowano do centralnych artefaktów.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b836-s25`, potem odbiór na istniejącym imporcie według artifacts/codex-b836-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-b839-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 216, ADR 0103 i raport B-453. HANDOVER i raporty nie wykazują wdrożenia B-839. `Height.z` ogranicza indeks komórki, a wagi poza siatką nadal ekstrapolują.
+- Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py`.
+
+- Krok 2. Baseline pytest: 12 prób z punktem poza siatką wróciło z kodem 0; pozostałe 17 testów, w tym 4 krawędzie i 4 narożniki, zaliczone.
+- Następny krok. Dodać kontrolę w `ground` i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py`.
+
+- Krok 3. Eksporter sprawdza każdą próbkę wysokości na domkniętej siatce odmierzanej od północno-zachodniej próbki. 106/106 testów, w tym cztery zestawy budżetowe, zaliczone. Kontrakt `Height` bez zmian.
+- Następny krok. Porównać eksporty poleceniem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b839-s25/proba.py` i uruchomić testy audytu mapy.
+
+- Krok 4. Próba na kopii regionu: 18 wywołań CLI, zgodne SHA-256 obu poprawnych eksportów i 30 kamer. Wszystkie 8 prób spoza siatki po poprawce daje kod 2 i zachowuje stan plików. Audyt kamer: 30/30.
+- Następny krok. Uruchomić `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, pytest z `tools/perf` i obejrzeć plansze dowodowe.
+
+- Krok 5. Audio 680/680 (ostrzeżenie Welch w teście GPS), tools/perf 288/288. Obejrzano obie plansze PNG przed/po i archiwalną parę High clear/overcast. Raport, pomiary, logi i PNG skopiowano do centralnych artefaktów i sprawdzono SHA-256 kopii. Unity i generowanie kafli: 0 uruchomień.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b839-s25`, potem sprawdzić eksporty na docelowym R16 i High clear/overcast zgodnie z `artifacts/codex-b839-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
