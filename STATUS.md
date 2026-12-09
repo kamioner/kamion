@@ -5769,3 +5769,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Gate 3: 311 zaliczonych, 6 pominiętych przez warunek POSIX. GIS 77/77, audio 695/695 z ostrzeżeniem Welcha, perf 288/288. `git diff --check` czysty. Raport i dowody skopiowano do centralnych artefaktów, zgodność SHA-256 dla 13 plików.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b851-s25`, potem `pwsh scripts/g3-poses.ps1 -Exe <Kamion.exe> -Tier High -Only 1-2 -Lighting clear,overcast` według `artifacts/codex-b851-s25/WYNIKI.md`. Kafle do odświeżenia: lista pusta.
+
+## codex-b853-s25 · wieloznaczne ID kamer audytu
+
+- Krok 1. Sprawdzono zasady, ADR 0074, HANDOVER i raporty artefaktów. B-853 występuje jako otwarte zgłoszenie rundy 223. Kod nadal nadpisuje wcześniejsze rekordy CSV, a B-849 obsługuje brak rekordu.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py -k duplicate_camera`.
+
+- Krok 2. Dodano regresję dla trzech odmian duplikatu, obu kolejności ID i obu poleceń. Przed poprawką 12/12 przypadków regresji nie przeszło.
+- Następny krok po wdrożeniu walidacji indeksu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 3. Wspólny odczyt indeksu zachowuje wszystkie wiersze przypisane do ID. `montage` i `ortho` pomijają powtórzone żądanie z diagnostyką ścieżki i numerów wierszy. Pakiet testów audytu i cztery bramki GIS: 206 zaliczonych.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy `tools/perf` i sonda High clear/overcast.
+
+- Krok 4. Audio przez skrypt rundy 16: 695 zaliczonych, jedno ostrzeżenie Welcha. Perf z `tools/perf`: 288 zaliczonych.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b853-s25/sonda.py artifacts/codex-b853-s25/dowody/proby`.
+
+- Krok 5. Sonda High clear/overcast wykonała 86 prób. W 24 mieszanych próbach po poprawce powstał tylko poprawny JPEG z kontrolnym SHA-256, a w 24 próbach z istniejącym plikiem zachowano jego SHA-256. Obejrzano obie plansze. Raport i dowody skopiowano do centralnych artefaktów, zgodność 246 SHA-256.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b853-s25`, następnie kontrola WorldC High clear i overcast według `artifacts/codex-b853-s25/WYNIKI.md`. Kafle do odświeżenia: 0.

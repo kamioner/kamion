@@ -512,6 +512,71 @@ def test_unknown_camera_is_reported_without_aborting_batch(command, ids, tmp_pat
     assert outputs == ({"au_next.jpg": control["au_next.jpg"]} if "au_next" in ids else {})
 
 
+@pytest.mark.parametrize("command", ["montage", "ortho"])
+@pytest.mark.parametrize("ids", [("au_first", "au_next"), ("au_next", "au_first")])
+@pytest.mark.parametrize(("records", "lines"), [
+    (("first", "next", "conflict"), "2, 4"),
+    (("conflict", "first", "next"), "2, 3"),
+    (("first", "next", "first"), "2, 4"),
+])
+def test_duplicate_camera_is_skipped_without_aborting_batch(
+    command, ids, records, lines, tmp_path, monkeypatch, capsys,
+):
+    rows = {
+        "first": "au_first,0,0,0,rondo_above",
+        "next": "au_next,20,20,0,rondo_above",
+        "conflict": "au_first,20,20,0,rondo_above",
+    }
+    for camera in ("au_first", "au_next"):
+        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+
+    main = runpy.run_path(str(SCRIPT))["main"]
+
+    def crop(east, *_):
+        return Image.new("RGB", (300, 210), (int(east), 80, 120)), 1.0
+
+    monkeypatch.setitem(main.__globals__, "ortho_top", crop)
+    monkeypatch.setitem(main.__globals__, "ortho_crop", crop)
+
+    def invoke(audit, keys, requested, existing=None):
+        monkeypatch.setitem(main.__globals__, "AUD", audit)
+        index_path = audit / "cameras/audit_cameras.index.csv"
+        index_path.parent.mkdir(parents=True)
+        index_path.write_text(
+            "id,E,N,heading_deg,kind\n" + "\n".join(rows[key] for key in keys) + "\n",
+            encoding="utf-8",
+        )
+        out = audit / command
+        if existing is not None:
+            out.mkdir()
+            (out / "au_first.jpg").write_bytes(existing)
+        argv = [str(SCRIPT), command, *requested, "--render-dir", str(tmp_path)]
+        monkeypatch.setattr(sys, "argv", argv)
+        status = main()
+        return status, capsys.readouterr().err, {p.name: p.read_bytes() for p in out.glob("*.jpg")}
+
+    status, stderr, control = invoke(tmp_path / "control", ("first", "next"), ids)
+    assert (status, stderr) == (0, "")
+    assert set(control) == {"au_first.jpg", "au_next.jpg"}
+
+    partial = tmp_path / "partial"
+    status, stderr, outputs = invoke(partial, records, ids)
+    assert status == 1
+    assert stderr == (
+        f'{command}: duplicate camera "au_first" in index "{partial / "cameras/audit_cameras.index.csv"}" '
+        f"at lines {lines}; camera skipped\n"
+    )
+    assert outputs == {"au_next.jpg": control["au_next.jpg"]}
+
+    status, _, outputs = invoke(tmp_path / "existing", records, ids, control["au_first.jpg"])
+    assert status == 1
+    assert outputs == control
+
+    assert invoke(tmp_path / "unrequested", records, ["au_next"]) == (0, "", {
+        "au_next.jpg": control["au_next.jpg"],
+    })
+
+
 @pytest.mark.parametrize("damage", ["missing", "header", "pixels"])
 @pytest.mark.parametrize("ids", [("au_first", "au_next"), ("au_next", "au_first")])
 def test_montage_skips_unavailable_game_frame(damage, ids, tmp_path, monkeypatch, capsys):
