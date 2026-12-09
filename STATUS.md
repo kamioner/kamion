@@ -5996,3 +5996,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda potwierdziła B-879 (dwa wadliwe znaczniki przechodzą z kodem 0 i PNG) oraz B-880 (2 obrazy raportowane przy 1 unikalnym SHA-256). Obejrzano 3 plansze. Pytest przez `wgpy.cmd`: 164 zaliczone razem z czterema obowiązkowymi zestawami GIS.
 - Następny krok: `robocopy artifacts/codex-backlog-r236-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r236-s25 /E /XD raw /XF *.csv` i sprawdzenie skrótów kopii oraz odnośników.
+
+- Krok 4. Przekazano WYNIKI.md z TOP-20 zawierającym 2 pozycje, z kryteriami odbioru i 0 kafli do odświeżenia. Sprawdzono 30 skrótów skopiowanych plików, 22 cele odnośników i zgodność źródłowego manifestu Commons.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r236-s25/WYNIKI.md'` i oddzielne zlecenie B-879 oraz B-880 według tabeli.
