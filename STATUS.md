@@ -5722,3 +5722,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa regresji dała 26 oczekiwanych porażek w testach Hz, w tym przy odwróceniu API, brakach i duplikatach.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
+
+- Krok 3. Dodano Hz do tabeli, porównania w planie i kontroli powielonych kluczy. Zgodność porównuje liczby bez zaokrąglania, a wartości spoza kontraktu dają UNVERIFIED. ADR 0291 uzupełniony. D3D: 325 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio, perf i sonda na raportach High/60.

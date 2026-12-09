@@ -12,7 +12,7 @@ DEFAULT_ROOT = Path(r"C:\Users\matma\Documents\Claude\kamion\artifacts\full-buil
 REQUIRED_APIS = ("Direct3D11", "Direct3D12")
 KNOWN_VERDICTS = ("PASS", "FAIL", "INCOMPLETE", "NO_BUDGET", "INVALID")
 FRAME_FIELDS = ("p50", "p95", "p99", "max")
-DISPLAY_FIELDS = ("width", "height", "qualityName", "vSyncCount", "fullScreenMode")
+DISPLAY_FIELDS = ("width", "height", "qualityName", "vSyncCount", "fullScreenMode", "refreshRateHz")
 DRIVE_FLAGS = ("-stream", "-autopilot", "-speed")
 KNOWN_FULLSCREEN_MODES = ("ExclusiveFullScreen", "FullScreenWindow", "MaximizedWindow", "Windowed")
 HASH_FIELDS = (
@@ -53,6 +53,10 @@ def read_plan_report(payload):
     return report
 
 
+def is_positive_finite_number(value):
+    return (type(value) is int or (type(value) is float and math.isfinite(value))) and value > 0
+
+
 def frame_statistics_error(frame):
     previous_field = None
     previous_value = None
@@ -60,8 +64,7 @@ def frame_statistics_error(frame):
         if field != "p99" and field not in frame:
             continue
         value = frame.get(field)
-        finite_number = type(value) is int or (type(value) is float and math.isfinite(value))
-        if not finite_number or value <= 0:
+        if not is_positive_finite_number(value):
             shown = json.dumps(value) if field in frame else "(brak pola)"
             return f"metrics.frame_ms.{field} = {shown}. Wymagana dodatnia, skończona liczba."
         if previous_field is not None and previous_value > value:
@@ -292,13 +295,14 @@ def read_display_settings(report):
     display = report.get("display")
     if not isinstance(display, dict):
         return (None,) * len(DISPLAY_FIELDS)
-    width, height, quality, vsync, fullscreen = (display.get(field) for field in DISPLAY_FIELDS)
+    width, height, quality, vsync, fullscreen, refresh_rate = (display.get(field) for field in DISPLAY_FIELDS)
     return (
         width if type(width) is int and width > 0 else None,
         height if type(height) is int and height > 0 else None,
         (quality.strip() or None) if isinstance(quality, str) else None,
         vsync if type(vsync) is int and vsync >= 0 else None,
         fullscreen if fullscreen in KNOWN_FULLSCREEN_MODES else None,
+        refresh_rate if is_positive_finite_number(refresh_rate) else None,
     )
 
 
@@ -341,7 +345,7 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
         epilog="Kod 0: pokrycie obu API, komplet znanych trybów FPS oraz zgodne znane etykiety i skróty danych oraz EXE. "
-               "Plan sprawdza także zgodność rozdzielczości, tieru, VSync, trybu okna i wymaganej deklaracji "
+               "Plan sprawdza także zgodność rozdzielczości, tieru, VSync, trybu okna, odświeżania (Hz) i wymaganej deklaracji "
                "-scene i warunków jazdy (-stream, -autopilot, -speed) dla zadeklarowanych celów FPS "
                "oraz CPU i GPU całego zestawu. "
                "Brak danych opcjonalnych: UNVERIFIED. "
@@ -403,7 +407,7 @@ def main():
         )
         fps_cell = "UNVERIFIED" if target_fps is None else target_fps
         display_settings = read_display_settings(report) if plan else ()
-        display_cells = ["UNVERIFIED" if value is None else value for value in display_settings]
+        display_cells = ["UNVERIFIED" if value is None else str(value) for value in display_settings]
         if display_settings and display_settings[2] is not None:
             display_cells[2] = json.dumps(display_settings[2], ensure_ascii=False).replace("|", "&#124;")
         rows.append((run, api, verdict, *metrics, fps_cell, label_cell, *display_cells))

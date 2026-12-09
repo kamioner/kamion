@@ -354,7 +354,8 @@ def test_plan_compares_refresh_rate_as_hz(tmp_path, monkeypatch, capsys, left, r
         run = f"d3d{api}"
         write_report(tmp_path, run, f"Direct3D{api}", p99, verdict, build_label="abc",
                      display_settings={**DISPLAY, "refreshRateHz": hz})
-        write_meta(tmp_path, run, {**SCENE, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+        write_meta(tmp_path, run, {"arguments": SCENE["arguments"] + DRIVE_ARGS,
+                                   "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
 
