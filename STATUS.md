@@ -5615,3 +5615,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, przekazanie lidera i WYNIKI rundy 214. Gałąź startowa 1851f6518. Zinwentaryzowano centralne WYNIKI.md.
 - Następny krok. Sprawdzić ścieżki narzędzi offline przez `rg -n 'def main|argparse|DictReader' tools/audio/gps tools/pcperf scripts` oraz porównać z raportami.
+
+- Krok 2. Odtworzono trzy niezależne luki, zebrano stdout, stderr i metryki. Knyszyn-W: 90 → 12 m po dodaniu drugiego boundary. Start PC: 2 → 0 po usunięciu dowodu procesu. D3D: mediana −1 ms z kompletnym A/B. Pusty katalog GPS odrzucono jako B-305.
+- Następny krok. Uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_region_catalog_0267.py tests/gis/test_start_clear_0262.py`.
