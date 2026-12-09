@@ -327,6 +327,93 @@ def test_full_gate_checks_frame_timestamps(timely_log, tmp_path, capsys, columns
         assert f"FULL GATE  FAIL: --frames {frames}: {failure}" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("measured_pause", [False, True])
+def test_full_gate_frame_clock_jump(timely_log, tmp_path, capsys, measured_pause):
+    frames = tmp_path / "frametimes.csv"
+    memory = tmp_path / "memory.csv"
+    memory.write_text("t_s,working_set_mb\n0,5000\n", encoding="utf-8")
+    times = (40 if frame <= 12 else 16.7 for frame in range(1, 120))
+    clock = 0.0
+    with frames.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["frame", "t_s", "frame_ms"])
+        for frame, ms in enumerate(times, 1):
+            pause = 2500 if frame == 60 else 0
+            clock += ms + pause
+            writer.writerow([frame, f"{clock / 1000:.4f}", f"{ms + pause * measured_pause:.3f}"])
+    args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "6144"]
+    stats = sr.parse_frames(frames, 33.3)
+    assert (stats["frames"], stats["over_threshold"]) == (119, 12 + measured_pause)
+    for mode in ([], ["--gate"], ["--full-gate"]):
+        assert sr.main(args + mode + ["--json"]) == int(bool(mode) and measured_pause)
+        report = json.loads(capsys.readouterr().out)
+        assert report["frames"] == stats
+        assert "frame_clock" not in report
+
+    checked = args + ["--full-gate", "--max-frame-clock-diff-ms", "1"]
+    assert sr.main(checked + ["--json"]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["frames"] == stats
+    if measured_pause:
+        assert report["frame_clock"]["status"] == "VERIFIED"
+        assert report["gate_failures"] == ["13 frames > 33.3 ms (limit 12)"]
+    else:
+        assert report["frame_clock"] == {
+            "status": "FAIL", "limit_ms": "1.0", "worst_pair": {
+                "path": str(frames), "line": 61, "previous_frame": 59, "frame": 60,
+                "gap_ms": "2516.7", "frame_ms": "16.7", "diff_ms": "2500.0",
+            },
+        }
+        assert sr.main(checked) == 1
+        assert (f"{frames}: line 61: frames 59 -> 60, t_s gap 2516.7 ms, "
+                "frame_ms 16.7 ms, difference 2500.0 ms") in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("rows", "limit", "code", "status", "line"), [
+    ("10,0.1000,9\n11,0.1167,16.600\n", "0.100", 0, "VERIFIED", 3),
+    ("10,0.1000,9\n11,0.1167,16.600\n", "0.09999999999999999999", 1, "FAIL", 3),
+    ("10,0.1000,9\n11,0.1167,16.800\n", "0.100", 0, "VERIFIED", 3),
+    ("10,0.1000,9\n11,0.1167,16.800\n", "0.099", 1, "FAIL", 3),
+    ("10,0.1000,9\n11,0.1000,0.040\n", "0", 0, "UNVERIFIED", None),
+    ("10,0.1000,9\n11,0.0999,16.600\n", "0", 1, "UNVERIFIED", None),
+    ("10,0.1000,9\n", "0", 0, "UNVERIFIED", None),
+    ("10,0.1000,9\n\n11,0.1167,16.600\n", "0", 1, "FAIL", 4),
+])
+def test_full_gate_frame_clock_limit_and_unpaired_rows(timely_log, tmp_path, capsys, rows, limit, code, status, line):
+    frames = tmp_path / "frametimes.csv"
+    frames.write_text("frame,t_s,frame_ms\n" + rows, encoding="utf-8")
+    memory = tmp_path / "memory.csv"
+    memory.write_text("t_s,working_set_mb\n0,5000\n", encoding="utf-8")
+    args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "6144", "--full-gate", "--max-frame-clock-diff-ms", limit, "--json"]
+    assert sr.main(args) == code
+    report = json.loads(capsys.readouterr().out)
+    clock = report["frame_clock"]
+    assert clock["status"] == status
+    if line is None:
+        assert clock["worst_pair"] is None
+    else:
+        assert clock["worst_pair"]["line"] == line
+        assert clock["worst_pair"]["diff_ms"] == "0.1"
+    if "0.0999," in rows:
+        assert "t_s went backwards" in report["gate_failures"][0]
+
+
+@pytest.mark.parametrize(("args", "message"), [
+    (["--max-frame-clock-diff-ms", "1"], "requires --full-gate"),
+    (["--gate", "--max-frame-clock-diff-ms", "1"], "requires --full-gate"),
+    (["--full-gate", "--max-frame-clock-diff-ms", "-1"], "must be finite and non-negative"),
+    (["--full-gate", "--max-frame-clock-diff-ms", "NaN"], "must be finite and non-negative"),
+    (["--full-gate", "--max-frame-clock-diff-ms", "Infinity"], "must be finite and non-negative"),
+])
+def test_frame_clock_limit_argument(timely_log, capsys, args, message):
+    with pytest.raises(SystemExit) as exc:
+        sr.main(["--log", str(timely_log), *args])
+    assert exc.value.code == 2
+    assert f"--max-frame-clock-diff-ms {message}" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize(("csv_contents", "limit", "code", "status", "gap", "peak", "reason"), [
     ("t_s,working_set_mb\n0,5000\n12,5000\n", "2", 1, "FAIL", 12, 5000, "t_s from 0.0 s to 12.0 s"),
     ("t_s,working_set_mb\n0,5000\n1,5000\n2,5000\n", "2", 0, "VERIFIED", 1, 5000, None),

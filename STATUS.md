@@ -5535,3 +5535,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Pełna bramka przyjmuje jawny limit rozbieżności, zachowuje statystyki i raportuje największą różnicę wraz z miejscem w CSV.
 - Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_stream_report_0273.py`.
+
+- Krok 3. Regresje B-825 oraz dotychczasowe testy raportu streamingu: 202 zaliczone (2,92 s). Znaleziono archiwalny ślad Windows #10 z aktywnym streamingiem na High.
+- Następny krok. Odtworzyć sondy z rundy 210, skalibrować limit na śladzie #10 i uruchomić cztery testy budżetowe GIS przez wgpy.cmd.
