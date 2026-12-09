@@ -285,6 +285,80 @@ def test_el_manifest_coverage(tmp_path, monkeypatch, capsys, with_clip, with_sfx
 
 
 @pytest.mark.parametrize(
+    ("section", "declaration", "invalid_field", "playback", "has_target"),
+    [
+        ("sfx", '"loop": false, "target_lufs": -23', None, "one_shot", True),
+        ("sfx", "", None, "loop", False),
+        ("clips", '"loop": "false"', None, "loop", False),
+        ("sfx", '"loop": "false", "target_lufs": -23', "loop", "", True),
+        ("sfx", '"loop": 0, "target_lufs": -23', "loop", "", True),
+        ("sfx", '"loop": null', "loop", "", False),
+        ("sfx", '"loop": true, "target_lufs": "-23"', "target_lufs", "loop", False),
+        ("sfx", '"loop": true, "target_lufs": true', "target_lufs", "loop", False),
+        ("sfx", '"loop": true, "target_lufs": 1e309', "target_lufs", "loop", False),
+        ("clips", '"target_lufs": "-23"', "target_lufs", "loop", False),
+        ("clips", '"target_lufs": false', "target_lufs", "loop", False),
+        ("clips", '"target_lufs": 1e309', "target_lufs", "loop", False),
+        ("clips", '"target_lufs": null', "target_lufs", "loop", False),
+    ],
+)
+@pytest.mark.parametrize("strict", [False, True])
+def test_el_manifest_field_errors(
+    tmp_path, monkeypatch, capsys, section, declaration, invalid_field, playback, has_target, strict,
+):
+    audio = tmp_path / "Audio"
+    bank = audio / "ElevenLabs"
+    probe = bank / "Clips/sfx/a_probe_loop.wav"
+    reference = bank / "Clips/sfx/z_reference.wav"
+    probe.parent.mkdir(parents=True)
+    tone = 0.1 * np.sin(2 * np.pi * 440 * np.arange(RATE) / RATE)
+    sf.write(probe, tone, RATE, subtype="PCM_16")
+    shutil.copyfile(probe, reference)
+    path_key = probe.relative_to(tmp_path).as_posix()
+    probe_record = '{"file": ' + json.dumps(path_key) + (", " + declaration if declaration else "") + "}"
+    reference_record = json.dumps({
+        "file": reference.relative_to(tmp_path).as_posix(), "loop": True, "target_lufs": -23,
+    })
+    clips = probe_record if section == "clips" else ""
+    sfx = f"{reference_record}, {probe_record}" if section == "sfx" else reference_record
+    (bank / "el_manifest.json").write_text(f'{{"clips": [{clips}], "sfx": [{sfx}]}}', encoding="utf-8")
+
+    output = tmp_path / "audit.csv"
+    monkeypatch.setattr(clip_audit, "ROOT", tmp_path)
+    monkeypatch.setattr(clip_audit, "AUDIO", audio)
+    args = ["clip_audit.py", "--output", str(output)]
+    monkeypatch.setattr(sys, "argv", args + (["--strict"] if strict else []))
+    if strict and invalid_field:
+        with pytest.raises(SystemExit) as exc:
+            clip_audit.main()
+        assert exc.value.code == 1
+    else:
+        clip_audit.main()
+
+    captured = capsys.readouterr()
+    with output.open(encoding="utf-8-sig", newline="") as stream:
+        row, other = csv.DictReader(stream)
+    assert row["path"] == probe.relative_to(audio).as_posix()
+    assert other["path"] == reference.relative_to(audio).as_posix()
+    assert row["el_manifest_status"] == other["el_manifest_status"] == "present"
+    for metric in ("lufs_i", "true_peak_dbtp", "rms_dbfs", "sha256", "rate_hz", "frames"):
+        assert row[metric] and row[metric] == other[metric]
+    assert other["playback"] == "loop" and other["delta_lu"] and other["seam_jump_ratio"]
+    assert not other.get("el_manifest_field_error")
+    assert row["playback"] == playback
+    assert bool(row["seam_jump_ratio"]) == (playback == "loop")
+    assert bool(row["target_lufs"]) == bool(row["target_source"]) == bool(row["delta_lu"]) == has_target
+
+    if invalid_field:
+        location = "sfx[2]" if section == "sfx" else "clips[1]"
+        assert f"{path_key}: {location}.{invalid_field}:" in row["el_manifest_field_error"]
+        assert row["el_manifest_field_error"] in captured.err
+        assert "el_manifest_field_error" in row["flags"].split(";")
+    else:
+        assert captured.err == ""
+
+
+@pytest.mark.parametrize(
     ("clips", "sfx", "locations", "exists"),
     [
         (["loop"], [], "", True),

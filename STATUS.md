@@ -5618,3 +5618,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Audyt sprawdza typ i skończoność deklaracji, zachowuje pomiary WAV i zapisuje lokalizację błędu w stderr oraz CSV.
 - Następny krok. Dodać regresje w `tools/audio/tests/test_clip_audit.py`, potem uruchomić `test-audio.ps1`.
+
+- Krok 3. Dodano 26 wariantów regresji CLI. Pełny pakiet audio: 680 zaliczonych, jedno ostrzeżenie Welch w teście GPS.
+- Następny krok. Uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a potem testy z `tools/perf`.
