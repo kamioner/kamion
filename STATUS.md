@@ -6061,3 +6061,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 239 i powiązane ADR 0060 oraz 0267. Zindeksowano 1392 raporty, w tym 237 rund. Wytypowano niejednoznaczną paletę PNG i wielokrotne wystąpienie identyfikatora węzła startowego w grafie.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r240-s25/proba.py`.
+
+- Krok 2. Odtworzono 6/6 fałszywie kompletnych prób z powtórzoną paletą PNG oraz eksport startS 90 → 12 m przez zmianę kolejności powtórzonego węzła. Obejrzano obie plansze. Wszystkie 81 par tras i grafów mają pojedynczy rekord startowy w bieżącym worktree.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_region_catalog_0267.py tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
