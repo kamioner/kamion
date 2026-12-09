@@ -5891,9 +5891,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. Testy walidatora, klientów CLI i cztery bramki budżetowe GIS: 588 zaliczonych (310,53 s).
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
 
-- Krok 6. Wskazany zestaw audio zaliczył 695 testów. Jedno ostrzeżenie dotyczy skrócenia okna Welcha w teście krótkiej próbki.
-- Następny krok z `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
-
 - Krok 5. Audio przez wskazany skrypt: 695 zaliczonych (174,56 s), jedno ostrzeżenie istniejącego testu Welcha dla krótkiej próbki.
 - Następny krok w `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`.
 
@@ -5988,3 +5985,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone 661 testów wspólnego walidatora, klientów QA, audytu statycznego i czterech bramek budżetowych GIS. Polecenie zwróciło 0.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 6. Wskazany zestaw audio zaliczył 695 testów. Jedno ostrzeżenie dotyczy skrócenia okna Welcha w teście krótkiej próbki.
+- Następny krok z `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
