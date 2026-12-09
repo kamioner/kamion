@@ -5610,3 +5610,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio: 654 zaliczone i jedno ostrzeżenie Welch. WYNIKI.md oraz dowody skopiowano do centralnych artefaktów `codex-b831-s25`. Odbiór offline zaliczony. Unity i kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b831-s25`, potem kontrola `& ./scripts/gate3-evidence.ps1 -Region bialystok-industrial-c -Tiers High -Lightings clear,overcast -SkipReport -OutDir artifacts/b831-odbior-12` według WYNIKI.md.
+
+## codex-b835-s25 · B-835
+
+- Krok 1. Przeczytano zasady, raport rundy 214, ADR 0229/0230/0271 oraz HANDOVER. Raporty i historia nie wykazały wdrożenia B-835. Generator nadal mapuje powtórzony nagłówek na ostatnią kolumnę.
+- Następny krok. Sprawdzić trzy nagłówki przed mapowaniem w `tools/licenses/stage_sources.py`, potem uruchomić `git diff --check`.
