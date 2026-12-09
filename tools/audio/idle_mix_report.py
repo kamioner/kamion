@@ -65,21 +65,33 @@ def main():
     ap.add_argument("--owner")
     a = ap.parse_args()
     out = Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
-    names, rows = ir.parse(Path(a.csv))
-    fs, n = ir.FS, int(0.01 * ir.FS)
-    phase = np.repeat(np.array([r[0]["phase"] for r in rows]), n)
-    t_coast0 = next(r[0]["t"] for r in rows if r[0]["phase"] == "coast")
+    capture = Path(a.csv)
+    names, rows = ir.parse(capture)
+    tel = [r[0] for r in rows]
+    t_coast0 = next((r["t"] for r in tel if r["phase"] == "coast"), None)
+    if t_coast0 is None:
+        ap.error(f"{capture}: missing coast phase; record rows with phase=coast after lifting off")
+
+    fs = ir.FS
+    phase = np.repeat([r["phase"] for r in tel], round(ir.CAPTURE_DT * fs))
+    sample_time = np.arange(len(phase)) / fs
     # steady windows: last 3.5 s of the pull, coast from +2 s
-    pull = (np.arange(len(phase)) / fs > t_coast0 - 3.5) & (phase == "pull")
-    coast = (np.arange(len(phase)) / fs > t_coast0 + 2.0) & (phase == "coast")
+    pull_start = t_coast0 - 3.5
+    coast_start = t_coast0 + 2.0
+    pull = (sample_time > pull_start) & (phase == "pull")
+    coast = (sample_time > coast_start) & (phase == "coast")
+    co = [r for r in tel if r["phase"] == "coast" and r["t"] > coast_start]
+    if not pull.any():
+        ap.error(f"{capture}: empty pull window; need phase=pull samples at t > {pull_start:.2f} s "
+                 "(coast start minus 3.5 s)")
+    if not coast.any() or not co:
+        ap.error(f"{capture}: empty coast window; need phase=coast samples and telemetry rows "
+                 f"at t > {coast_start:.2f} s (2 s after coast start)")
+
     groups = sorted({group_of(nm) for nm in names})
     mix = ir.render(names, rows)
-    sf.write(out / "mix.wav", mix.astype(np.float32), fs)
     rep = {"t_coast0": t_coast0, "mix": {"pull_db": rms_db(mix[pull]), "coast_db": rms_db(mix[coast]),
                                          "coast_am": am(mix[coast]), "pull_am": am(mix[pull])}}
-    tel = [r[0] for r in rows]
-    co = [r for r in tel if r["phase"] == "coast" and r["t"] > t_coast0 + 2]
     rep["coast_tel"] = {"rpm": [min(r["rpm"] for r in co), max(r["rpm"] for r in co)],
                         "load_max": max(r["load"] for r in co), "kmh": [min(r["kmh"] for r in co), max(r["kmh"] for r in co)],
                         "gear": sorted({r["gear"] for r in co}), "compressor_loaded_frac": float(np.mean([r["comp"] for r in co])),
@@ -117,6 +129,8 @@ def main():
         ax.set_xlabel("Hz")
     axs[0].set_ylabel("dB")
     fig.tight_layout()
+    out.mkdir(parents=True, exist_ok=True)
+    sf.write(out / "mix.wav", mix.astype(np.float32), fs)
     fig.savefig(out / "spectra.png", dpi=80)
     (out / "levels.json").write_text(json.dumps(rep, indent=1))
     print(json.dumps(rep, indent=1))

@@ -1,5 +1,6 @@
 import json
 import sys
+from hashlib import sha256
 
 import numpy as np
 import pytest
@@ -7,6 +8,45 @@ import soundfile as sf
 
 import idle_mix_report
 import idle_render
+
+
+@pytest.mark.parametrize("existing", [False, True], ids=["new", "existing"])
+@pytest.mark.parametrize(
+    ("frame_count", "has_pull", "missing", "condition"),
+    [
+        (600, True, "coast window", "> 6.00 s"),
+        (400, True, "coast phase", "phase=coast"),
+        (900, False, "pull window", "> 0.50 s"),
+    ],
+    ids=["interrupted-coast", "no-coast", "no-pull"],
+)
+def test_incomplete_capture_preserves_report(
+    tmp_path, monkeypatch, capsys, frame_count, has_pull, missing, condition, existing
+):
+    capture = tmp_path / "interrupted.csv"
+    rows = ["sources;engCabFixture", "fields"]
+    for frame in range(frame_count):
+        phase = ("pull" if has_pull else "idle") if frame < 400 else "coast"
+        rows.append(f"{frame / 100:.2f};{phase};1100;0;0;0;0;9;36;11|0;-")
+    capture.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    out = tmp_path / "report"
+    if existing:
+        out.mkdir()
+        for product in ("mix.wav", "levels.json", "spectra.png"):
+            (out / product).write_bytes(product.encode("ascii"))
+    before = {p.name: sha256(p.read_bytes()).hexdigest() for p in out.glob("*")}
+    monkeypatch.setattr(sys, "argv", ["idle_mix_report.py", str(capture), str(out)])
+
+    with pytest.raises(SystemExit) as exc:
+        idle_mix_report.main()
+
+    assert exc.value.code == 2
+    error = capsys.readouterr().err
+    assert capture.name in error
+    assert missing in error
+    assert condition in error
+    assert out.exists() == existing
+    assert {p.name: sha256(p.read_bytes()).hexdigest() for p in out.glob("*")} == before
 
 
 def test_stereo_reference_matches_pcm_downmix_in_both_windows(tmp_path, monkeypatch):
