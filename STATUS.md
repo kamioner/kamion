@@ -5916,3 +5916,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed/po na kadrach High clear i overcast: 3/3 różnic dolnych bitów zmieniły kod 1 na 0 i zapisały JSON z pełnym pokryciem. 9/9 kopii odrzucono z zachowaniem SHA-256. Obejrzano planszę PNG.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 5. Wskazany zestaw audio zaliczony (695 testów, jedno ostrzeżenie istniejącego testu Welcha dla krótkiej próbki).
+- Następny krok w `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`.
