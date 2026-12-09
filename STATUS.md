@@ -5930,3 +5930,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0033 i odbiór z rundy 232. W raportach i HANDOVER brak wdrożenia B-872. Kod nadal odejmuje niezwalidowane chybienia, a bilans usterek prototypów z B-811 dotyczy osobnych liczników.
 - Następny krok po zmianie walidatora: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_ground_coverage.py`.
+
+- Krok 2. Walidator obu grup raportuje surowe liczniki i nie wylicza trafień z wadliwej pary. Zestaw pokrycia Gate 3 zaliczony, 45 testów, w tym 20 nowych prób CLI.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3` oraz uruchomić oddzielnie cztery testy budżetowe GIS.
