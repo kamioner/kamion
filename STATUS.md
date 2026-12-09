@@ -5532,3 +5532,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, anti-slop, raport rundy 210 oraz ADR 0074 i 0273. Baza audytu `844a6c74e`.
 - Następny krok. `rg -n "native_rgb_signature|cpu_other_pct|max_gap_s" scripts tools/pcperf`, potem porównanie kandydatów z raportami i BACKLOG.
+
+- Krok 2. Próby D3D i szyby odtworzone. Zapisano wejścia, stdout, stderr, JSON, historię i indeks raportów.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/scripts/test_windscreen_measure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
