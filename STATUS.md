@@ -5965,3 +5965,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Pierwsze uruchomienie klientów dało 753 zaliczone i 1 regresję diagnostyki pomiaru szyby. Przywrócono prefiks komunikatu dekodowania, zachowując przyczynę IDAT.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_windscreen_measure.py`, następnie pełny zestaw klientów i bramki budżetowe.
+
+- Krok 8. Testy walidatora i klienta pomiaru szyby oraz komplet ośmiu porównań sondy PNG zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py tests/scripts/test_hedge_metrics.py tests/scripts/test_map_audit_sheets.py tests/scripts/test_paint_contrast.py tests/scripts/test_runoff_ab.py tests/scripts/test_wire_gaps.py tests/scripts/test_windscreen_measure.py tests/gis/test_static_audit_cli.py @(Get-ChildItem tests/gis/test_light_metrics_*.py | ForEach-Object FullName)`.
