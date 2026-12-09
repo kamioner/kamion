@@ -5836,3 +5836,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda potwierdziła B-863 i B-864 w High clear oraz overcast w 20 wywołaniach CLI. Obejrzano dwie plansze, zapisano propozycje, kryteria odbioru i listę kafli (0).
 - Następny krok: `Get-Content artifacts/codex-backlog-r228-s25/dowody/pytest.log -Tail 10`, następnie uzupełnienie wyniku i weryfikacja kopii raportu.
+
+- Krok 4. Cztery bramki budżetowe GIS i testy obu narzędzi: 193 zaliczone. Raport i dowody skopiowano do centralnych artefaktów. Zweryfikowano zgodność SHA-256 147 plików.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r228-s25/WYNIKI.md'`, następnie osobne zlecenia B-863 i B-864 z kryteriami odbioru z raportu.
