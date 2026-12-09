@@ -5930,3 +5930,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły projektu, HANDOVER i raport rundy 232. Zakres audytu obejmuje samodzielne narzędzia odbioru offline na bazie `675b65de3`.
 - Następny krok: `rg -n 'ASTC_|metricsSeconds|metricsWarmup' scripts/gate3_evidence.py scripts/d3d-summary.py scripts/d3d-ab.ps1 scripts/pc-metrics-run.ps1`.
+
+- Krok 2. Przejrzano 1371 raportów i odtworzono dwie luki. Gate 3 przerwał zapis raportów w 2 próbach i zaliczył niemożliwy format w kolejnej. Podsumowanie D3D zwróciło 0 przy dwóch rozbieżnych deklaracjach okna.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
