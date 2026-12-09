@@ -5825,3 +5825,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki. WYNIKI.md, planszę, logi i sondę skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 51 plików.
 - Następny krok lidera po publikacji #12: git merge --no-ff codex-b859-s25 i kontrola istniejącego importu High clear i overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-b861-s25 · B-861
+
+- Krok 1. Przeczytano reguły, ADR 0022 i 0196 oraz raport rundy 227. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-861. `runoff_ab.py` ogranicza obecnie wejście według rozszerzenia, z ogólnym dekoderem Pillow.
+- Następny krok: wdrożyć walidację struktury obu ról, następnie `git diff -- scripts/runoff_ab.py tests/scripts/test_runoff_ab.py docs/adr/0022-world-pbr-materials-wires-overlaps.md`.
