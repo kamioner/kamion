@@ -156,15 +156,18 @@ zdarzenia. Wadliwy ślad daje `INVALID`. CLI zwraca 0 dla pliku z kompletnymi pr
 Odbiór wymaga osobnej kompletnej próby `cold` i `restart`. `COMPLETE` oznacza komplet danych czasowych.
 W trybie odbioru B-666/B-737 uruchom `startup_trace.py startup.csv --require-cold-and-restart`. Kod 0
 wymaga co najmniej jednej niezależnej pary kompletnych prób `cold` i `restart`. Parser porównuje czasy
-wszystkich pięciu zdarzeń w kolejności z tabeli. Jeżeli dla co najmniej jednej próby brakuje dowodu procesu,
-parser wymaga różnych wektorów zdarzeń.
+wszystkich pięciu zdarzeń w kolejności z tabeli. W historycznym odczycie pary bez flagi
+`--process-evidence` parser wymaga różnych wektorów zdarzeń.
 
 Opcjonalny argument `--process-evidence processes.csv` w trybie pary wczytuje UTF-8 CSV o nagłówku
 `run_id,session_id,pid,process_start_filetime`. Przypisz najwyżej jeden wiersz do znanego `run_id`.
 `session_id` pochodzi z zapisu sesji systemowej, `pid` jest dodatnią liczbą dziesiętną, a
 `process_start_filetime` to dodatni dziesiętny znacznik utworzenia procesu w Windows FILETIME (UTC,
 jednostki 100 ns). Uzupełnij je z zapisu źródłowego utworzenia procesu powiązanego ze zdarzeniem
-`process_start`. Przy dwóch dowodach parser wymaga zgodności `session_id` oraz ściśle późniejszego FILETIME
+`process_start`. Po podaniu pliku parser wymaga wpisu dla obu prób wybranej pary (B-837).
+Brak wpisu odrzuca tę parę i wskazuje brakujące `run_id` w diagnozie. Parser może
+zaliczyć inną parę z oboma wpisami. Kompletność dowodów pozostawia statusy i czasy prób w JSON bez zmian.
+Przy dwóch dowodach parser wymaga zgodności `session_id` oraz ściśle późniejszego FILETIME
 restartu (B-754). B-795 porównuje także odstęp między utworzeniem procesów z czasem cold od
 `process_start` do `driving_ready`. Para odpada, gdy odstęp FILETIME w taktach jest mniejszy
 lub równy `(driving_ready_ms - process_start_ms - 1) × 10 000`. Przy spójnej kwantyzacji obu

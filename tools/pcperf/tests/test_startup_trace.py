@@ -140,7 +140,7 @@ def test_cli_acceptance_uses_full_event_times(
     [
         ("restart-equal,boot-a,42,61000100\n", 0, ""),
         ("restart-equal,boot-a,00042,0100\n", 2, "wspólna tożsamość"),
-        ("", 2, "identyczne czasy"),
+        ("", 2, "brak dowodu procesu dla run_id: 'restart-equal'"),
         ("restart-equal,boot-a,42,0\n", 2, "process_start_filetime"),
         ("restart-equal,boot-a,42,101\ncold-01,boot-a,42,102\n", 2, "powtórzony"),
         ("unknown,boot-a,42,101\n", 2, "nieznany"),
@@ -188,7 +188,8 @@ def test_cli_acceptance_checks_process_evidence(tmp_path, monkeypatch, capsys, e
         ("boot-a", 42, 0, False, False, "wspólna tożsamość"),
         ("boot-b", 43, 300_000_000, True, False, "różne sesje Windows"),
         (None, None, None, False, False, ""),
-        ("boot-a", None, None, False, False, ""),
+        ("boot-a", None, None, False, False, "brak dowodu procesu dla run_id: 'restart-01'"),
+        ("boot-a", None, None, False, True, ""),
         ("boot-b", 43, 300_000_000, False, True, ""),
         ("boot-a", 43, 50_900_000, False, True, ""),
     ],
@@ -246,3 +247,33 @@ def test_cli_acceptance_checks_process_session_and_order(
         assert "'restart-01'" in acceptance.err
     else:
         assert not acceptance.err
+
+
+@pytest.mark.parametrize(
+    ("evidence_rows", "missing_ids"),
+    [
+        ("restart-01,boot-a,43,134411040050900000\n", "'cold-01'"),
+        ("", "'cold-01', 'restart-01'"),
+    ],
+)
+def test_cli_acceptance_rejects_missing_process_evidence(tmp_path, monkeypatch, capsys, evidence_rows, missing_ids):
+    header, *rows = TRACE.read_text(encoding="utf-8").splitlines()
+    trace = tmp_path / "startup.csv"
+    selected_rows = [row for row in rows if row.startswith(("cold-01,", "restart-01,"))]
+    trace.write_text("\n".join([header, *selected_rows, ""]), encoding="utf-8")
+    evidence = tmp_path / "processes.csv"
+    evidence.write_text(",".join(startup_trace.PROCESS_HEADER) + "\n" + evidence_rows, encoding="utf-8")
+    argv = ["startup_trace.py", str(trace), "--require-cold-and-restart"]
+
+    monkeypatch.setattr(sys, "argv", argv)
+    assert startup_trace.main() == 0
+    historical = capsys.readouterr()
+    assert not historical.err
+    assert [run["status"] for run in json.loads(historical.out)] == ["COMPLETE", "COMPLETE"]
+
+    monkeypatch.setattr(sys, "argv", [*argv, "--process-evidence", str(evidence)])
+    assert startup_trace.main() == 2
+    acceptance = capsys.readouterr()
+    assert acceptance.out == historical.out
+    assert acceptance.err.startswith("INCOMPLETE:")
+    assert f"brak dowodu procesu dla run_id: {missing_ids})" in acceptance.err
