@@ -5615,3 +5615,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0195 i raport rundy 214. Raporty, HANDOVER i kod potwierdzają B-732 i B-787. Skrót śladu nadal zależy od tekstowej reprezentacji liczb.
 - Następny krok. Odtworzyć sondę z rundy 214 za pomocą `wgpy.cmd -X utf8 -B <proba.py>` na kopiach wejść przed zmianą.
+
+- Krok 2. CLI przed zmianą: dokładna kopia 2/3, zapisy `10.0` i `1e1` dają 3/3 w obu seriach; wszystkie próby mają fizykę PASS.
+- Następny krok. Zmienić wejście skrótu w `scripts/gate12_telemetry.py` i powtórzyć `wgpy.cmd -X utf8 -B artifacts/codex-b834-s25/proba.py <wejścia rundy 214> scripts/gate12_telemetry.py artifacts/codex-b834-s25/dowody/po`.
