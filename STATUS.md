@@ -5632,3 +5632,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 215 i ADR 0262 oraz powiązane ADR-y. HANDOVER i wcześniejsze raporty nie zawierają wdrożenia B-836. Eksporter odczytuje graf przez json.loads, które zachowuje ostatnią wartość powtórzonego pola.
 - Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py -k duplicate_start_boundary`.
+
+- Krok 2. Dziewięć regresji potwierdziło brak odrzucenia przed poprawką (dwa porządki sprzecznych wartości i powtórzenie true w trzech trybach).
+- Następny krok. Poprawić odczyt wybranego węzła w scripts/export-region-catalog.py, powtórzyć regresje.
