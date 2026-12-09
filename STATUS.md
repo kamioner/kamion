@@ -6081,3 +6081,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa na wejściach High clear i overcast dała 0 / complete / 2→2 w 6/6 wariantów z drugim PLTE i po 6 ponowieniach. Cztery poprawne kontrole dały kod 0.
 - Następny krok: `git diff -- scripts/png_structure.py tests/scripts/test_png_structure.py docs/adr/0060-dark-accents-berberis-band-grass-chroma.md` po wprowadzeniu kontroli drugiego PLTE.
+
+- Krok 3. Wspólny walidator pamięta pierwszy PLTE i po sprawdzeniu CRC odrzuca drugi. Dodano trzy regresje położenia i treści palety oraz aneks ADR 0060.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b886-s25/proba.py po`, następnie pytest PNG, N-2, N-4, GIS, audio i perf.

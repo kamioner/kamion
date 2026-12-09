@@ -136,3 +136,19 @@ def test_accepts_palette_with_unknown_ancillary_chunk(bits):
     assert b"PLTE" in png.getvalue() and b"vpAG" in png.getvalue()
     png.seek(0)
     validate_png_chunks(png)
+
+
+@pytest.mark.parametrize(
+    ("palette", "after_idat"),
+    [(b"\0\0\0", False), (b"\xff\xff\xff", False), (b"\xff\xff\xff", True)],
+    ids=["identical-before-IDAT", "different-before-IDAT", "different-after-IDAT"],
+)
+def test_rejects_duplicate_palette(palette, after_idat):
+    payload = compress(bytes(8))
+    png = _png([payload], color=3).getvalue()
+    offset = len(png) - len(_chunk(b"IEND", b""))
+    if not after_idat:
+        offset -= len(_chunk(b"IDAT", payload))
+    duplicate = png[:offset] + _chunk(b"PLTE", palette) + png[offset:]
+    with pytest.raises(ValueError, match="duplicate PNG PLTE chunk"):
+        validate_png_chunks(io.BytesIO(duplicate))

@@ -53,11 +53,12 @@ def _consume_idat(inflater, payload, remaining):
 
 
 def validate_png_chunks(stream):
-    """Check framing, CRCs and the zlib stream, require IEND, reject APNG and unknown critical chunks."""
+    """Check static PNG framing, CRCs, critical chunks and the zlib stream."""
     if stream.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE:
         raise ValueError("expected a PNG image (invalid signature)")
 
     previous = None
+    has_plte = False
     has_idat = False
     inflater = zlib.decompressobj()
     idat_error = None
@@ -109,6 +110,10 @@ def validate_png_chunks(stream):
             raise ValueError(f"PNG {name} chunk CRC mismatch")
         if kind == b"IHDR":
             image_remaining = _image_data_size(ihdr)
+        if kind == b"PLTE":
+            if has_plte:
+                raise ValueError("duplicate PNG PLTE chunk")
+            has_plte = True
         if kind in (b"acTL", b"fcTL", b"fdAT"):
             raise ValueError(f"APNG {name} chunk is not allowed in a static PNG")
         # PNG marks critical chunks with an uppercase first letter.

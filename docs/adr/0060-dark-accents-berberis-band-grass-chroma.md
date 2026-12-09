@@ -230,3 +230,10 @@ jeśli typ nie należy do `IHDR`, `PLTE`, `IDAT` lub `IEND`. Diagnostyka podaje
 nazwę odrzuconego typu. Nieznane bloki pomocnicze nadal przechodzą kontrolę
 struktury i CRC. W N-2 z `--compare` odrzucony kadr trafia do `sets[].errors`
 pod ID kamery, a pomiary zdrowych kadrów pozostają w raporcie.
+
+## Aneks B-886 · jednokrotny blok palety PNG
+
+Wspólny walidator statycznych PNG odrzuca drugi blok `PLTE` również przy
+identycznej zawartości lub po danych `IDAT`. Porównanie N-2 podaje ID kamery
+i przyczynę w JSON oraz na stderr. Raport zachowuje pomiary poprawnych kadrów,
+oznacza porównanie jako `incomplete` i polecenie zwraca kod 2.
