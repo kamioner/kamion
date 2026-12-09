@@ -5731,3 +5731,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na dwóch kadrach High B-063 poprawne CSV przed i po jest identyczne bajtowo (4 wiersze). Trzy błędy: kod 1, brak nowego CSV, 3/3 powtórki zachowały SHA-256 i mtime. Obejrzano źródłowe PNG oraz plansze przed i po. Raport i dowody skopiowane do centralnych artefaktów i sprawdzone SHA-256. Unity i generatory świata: 0 uruchomień. Do odświeżenia: 0 kafli.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b847-s25` z kontrolą High clear i overcast według `artifacts/codex-b847-s25/WYNIKI.md`.
+
+## codex-backlog-r222-s25 · nowe luki offline
+
+- Krok 1. Przeczytano zasady, raport rundy 221 i kontekst ADR 0246/0262. Spisano 1338 raportów. Do odtworzenia wybrano duplikat pikseli w `g3_poses.py verify` oraz powtórzone `start_s_m` w eksporcie katalogu.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r222-s25/proba.py`.
