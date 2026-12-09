@@ -6027,3 +6027,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0005 i raport rundy 237. Wstępny przegląd wskazał dwie próby odbioru offline. Baza kodu 9ac7b947a.
 - Następny krok: `git log -8 --oneline -- scripts/g3_poses.py scripts/stream-report.py` i porównanie z wcześniejszymi raportami.
+
+- Krok 2. Sprawdzono ADR 0246, 0273 i 0355, archiwa oraz historię. Gotowość na podstawie samego ready jest dopuszczona przez ADR 0273. Wybrano spójność ID i indeksu w G3 oraz jednoznaczność nagłówka śladu wycieraczek.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r238-s25/proba.py` po zapisaniu sondy.
