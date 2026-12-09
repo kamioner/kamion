@@ -5825,3 +5825,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki. WYNIKI.md, planszę, logi i sondę skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 51 plików.
 - Następny krok lidera po publikacji #12: git merge --no-ff codex-b859-s25 i kontrola istniejącego importu High clear i overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-backlog-r228-s25 · nowe luki
+
+- Krok 1. Przeczytano reguły i raport rundy 227, zapisano inwentarz 1356 raportów. Zakres obejmuje narzędzia offline poza wstrzymaną ścieżką budowy #12.
+- Następny krok: `rg --files scripts tools/refs tools/pcperf` i porównanie podejrzanych ścieżek z wcześniejszymi wynikami.
