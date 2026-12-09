@@ -5535,3 +5535,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano powtarzalne `--expect-camera`. Kontrola zbioru działa przed utworzeniem katalogu wyników. Dodano 6 przypadków testowych obejmujących diagnostykę CLI i zachowanie opublikowanych plików.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`
+
+- Krok 3. Testy plansz audytu zaliczyły 59 przypadków w 6,99 s.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b826-s25/proba.py`
