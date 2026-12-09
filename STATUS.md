@@ -6109,3 +6109,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Ponowiono cztery wejścia straight080 z rundy 242 i odpowiedniki C50. Sondy zmiany metryk lub CSV dają PASS dla obu czasów w obu seriach. Raporty i plansza bazowa są w `artifacts/codex-b891-s25/dowody/przed`.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_gate12_telemetry.py`.
+
+- Krok 3. Dodano porównanie pełnych etykiet w seriach danego urządzenia, diagnostykę w JSON i Markdown, regresje CLI i uzupełnienie ADR 0195. `git diff --check` czysty.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b891-s25/proba.py po`, potem pytest GIS, audio i perf.
