@@ -253,3 +253,13 @@ Od B-838 w trybie `--expect` każda podana wartość p50, p95, p99 i max musi by
 większa od zera. Niedodatnia wartość pozostaje widoczna w tabeli, a ostrzeżenie
 wskazuje ścieżkę raportu, pole i wartość. Pomiar wypada z pokrycia. p99 pozostaje
 wymagane, a p50, p95 i max można pominąć w raportach historycznych.
+
+Od B-848 tabela planu `--expect` pokazuje odświeżanie monitora z
+`display.refreshRateHz` w Hz i osobno cel FPS z `display.targetFrameRate`.
+Dla każdego zadeklarowanego celu FPS skrypt porównuje dokładnie znane wartości Hz
+w odrębnych próbach, także w powtórzeniach tego samego API. Wartość musi być dodatnią,
+skończoną liczbą JSON i może być ułamkowa. Brak lub nieprawidłowa wartość daje
+`UNVERIFIED` i zachowuje pokrycie. Rozbieżność wskazuje wartości i przebiegi,
+daje kod 2 i pozostaje widoczna przy brakach w pozostałych próbach. Powielony klucz
+podlega tej samej kontroli co `display.targetFrameRate`. Tryb bez planu zachowuje
+odczyt archiwów.

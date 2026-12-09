@@ -15,7 +15,7 @@ SCENE = {"arguments": ["-scene", "knyszyn"]}
 DRIVE_ARGS = ["-stream", "1", "-autopilot", "route", "-speed", "50"]
 HARDWARE = {"cpu": "Test CPU", "gpu": "Test GPU"}
 DISPLAY = {"width": 1920, "height": 1080, "qualityName": "High", "vSyncCount": 0,
-           "fullScreenMode": "FullScreenWindow"}
+           "fullScreenMode": "FullScreenWindow", "refreshRateHz": 60}
 
 
 def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label=None,
@@ -182,7 +182,7 @@ def test_plan_rejects_different_display_settings(tmp_path, monkeypatch, capsys, 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
 
     assert code == 2
-    assert "| display.width | display.height | display.qualityName | display.vSyncCount | display.fullScreenMode |" in output
+    assert "| display.vSyncCount | display.fullScreenMode | display.refreshRateHz |" in output
     assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
     assert f"Zgodność obrazu A/B dla 60 FPS, display.{field}: NIEZGODNE." in output
     assert f"- d3d11 (Direct3D11): display.{field} = {json.dumps(settings[field])}" in output
@@ -190,10 +190,10 @@ def test_plan_rejects_different_display_settings(tmp_path, monkeypatch, capsys, 
     assert "Zestaw A/B niekompletny." in output
     if field == "vSyncCount":
         rows = [line for line in output.splitlines() if line.startswith(("| d3d11 |", "| d3d12 |"))]
-        assert [row.rsplit("|", 3)[1].strip() for row in rows] == ["0", "1"]
+        assert [row.rsplit("|", 4)[1].strip() for row in rows] == ["0", "1"]
     if field == "fullScreenMode":
         rows = [line for line in output.splitlines() if line.startswith(("| d3d11 |", "| d3d12 |"))]
-        assert [row.rsplit("|", 2)[1].strip() for row in rows] == ["FullScreenWindow", "Windowed"]
+        assert [row.rsplit("|", 3)[1].strip() for row in rows] == ["FullScreenWindow", "Windowed"]
 
     code, output = run_summary(tmp_path, monkeypatch, capsys)
 
@@ -244,7 +244,7 @@ def test_display_settings_are_scoped_to_eligible_runs_within_each_planned_mode(
     tmp_path, monkeypatch, capsys,
 ):
     low = {**DISPLAY, "width": 1280, "height": 720, "qualityName": "Low", "vSyncCount": 2,
-           "fullScreenMode": "ExclusiveFullScreen"}
+           "fullScreenMode": "ExclusiveFullScreen", "refreshRateHz": 144}
     for api in ("Direct3D11", "Direct3D12"):
         write_report(tmp_path, f"{api}-60", api, 17, "FAIL", build_label="abc")
         write_report(tmp_path, f"{api}-30", api, 34, build_label="abc", target_fps=30, display_settings=low)
@@ -262,6 +262,8 @@ def test_display_settings_are_scoped_to_eligible_runs_within_each_planned_mode(
     assert 'dla 30 FPS, display.qualityName: ZGODNE. "Low".' in output
     assert 'dla 60 FPS, display.fullScreenMode: ZGODNE. "FullScreenWindow".' in output
     assert 'dla 30 FPS, display.fullScreenMode: ZGODNE. "ExclusiveFullScreen".' in output
+    assert "dla 60 FPS, display.refreshRateHz: ZGODNE. 60." in output
+    assert "dla 30 FPS, display.refreshRateHz: ZGODNE. 144." in output
     assert "Zgodność obrazu A/B dla 1000 FPS" not in output
     assert "Pokrycie obu API kompletne." in output
 
@@ -302,6 +304,7 @@ def test_plan_checks_fullscreen_repetitions_with_unverified_other_api(
     ("height", 720),
     ("qualityName", "Low"),
     ("vSyncCount", 1),
+    ("refreshRateHz", 144),
 ])
 @pytest.mark.parametrize("conflicting_api", ["Direct3D11", "Direct3D12"])
 def test_plan_checks_display_repetitions_with_missing_field_on_other_api(
@@ -336,6 +339,68 @@ def test_plan_checks_display_repetitions_with_missing_field_on_other_api(
     assert missing in output
     assert "Pokrycie trybu 60 FPS: Direct3D11=2/2, Direct3D12=2/2. komplet." in output
     assert run_summary(tmp_path, monkeypatch, capsys)[0] == 0
+
+
+@pytest.mark.parametrize(("left", "right", "expected"), [
+    (60, 60, 0),
+    (60, 60.0, 0),
+    (59.94006, 59.94006, 0),
+    (60, 144, 2),
+    (144, 60, 2),
+    (59.94006, 59.94007, 2),
+])
+def test_plan_compares_refresh_rate_as_hz(tmp_path, monkeypatch, capsys, left, right, expected):
+    for api, hz, verdict, p99 in (("11", left, "PASS", 16.67), ("12", right, "FAIL", 26.08)):
+        run = f"d3d{api}"
+        write_report(tmp_path, run, f"Direct3D{api}", p99, verdict, build_label="abc",
+                     display_settings={**DISPLAY, "refreshRateHz": hz})
+        write_meta(tmp_path, run, {"arguments": SCENE["arguments"] + DRIVE_ARGS,
+                                   "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == expected
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    rows = [line for line in output.splitlines() if line.startswith(("| d3d11 |", "| d3d12 |"))]
+    assert [row.rsplit("|", 2)[1].strip() for row in rows] == [str(left), str(right)]
+    assert "| d3d12 | Direct3D12 | FAIL |" in output
+    prefix = "Zgodność obrazu A/B dla 60 FPS, display.refreshRateHz"
+    if expected == 2:
+        assert f"{prefix}: NIEZGODNE." in output
+        assert f"- d3d11 (Direct3D11): display.refreshRateHz = {left}" in output
+        assert f"- d3d12 (Direct3D12): display.refreshRateHz = {right}" in output
+    else:
+        assert f"{prefix}: ZGODNE. {left}." in output
+        assert "Zestaw A/B kompletny." in output
+    code, archive = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 0
+    assert "display.refreshRateHz" not in archive
+
+
+@pytest.mark.parametrize("declaration", [
+    {},
+    *({"refreshRateHz": value} for value in (None, float("inf"), float("-inf"), float("nan"),
+                                             True, False, 0, -60, "60")),
+])
+def test_plan_reports_invalid_or_missing_refresh_rate_as_unverified(
+    tmp_path, monkeypatch, capsys, declaration,
+):
+    archived_display = {key: value for key, value in DISPLAY.items() if key != "refreshRateHz"}
+    write_report(tmp_path, "d3d11", "Direct3D11", 16.67, build_label="abc")
+    write_report(tmp_path, "d3d12", "Direct3D12", 26.08, "FAIL", build_label="abc",
+                 display_settings=archived_display | declaration)
+    for run in ("d3d11", "d3d12"):
+        write_meta(tmp_path, run, {**SCENE, "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert code == 0
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    assert "display.refreshRateHz: UNVERIFIED. Brak poprawnej wartości: d3d12." in output
+    row, = [line for line in output.splitlines() if line.startswith("| d3d12 | Direct3D12 | FAIL |")]
+    assert row.endswith("| UNVERIFIED |")
+    assert "Pokrycie obu API kompletne." in output
+    assert "Zestaw A/B kompletny." not in output
 
 
 @pytest.mark.parametrize(("p99", "diagnostic"), [
@@ -509,6 +574,7 @@ def test_plan_checks_available_frame_statistics(tmp_path, monkeypatch, capsys, f
     ("display.qualityName", "Low"),
     ("display.vSyncCount", 1),
     ("display.fullScreenMode", "Windowed"),
+    ("display.refreshRateHz", 144),
     ("run.buildLabel", "other"),
     ("run", {"buildLabel": "other"}),
     ("system", {"graphicsApi": "Direct3D11"}),
