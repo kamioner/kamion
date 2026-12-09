@@ -5610,3 +5610,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio: 654 zaliczone i jedno ostrzeżenie Welch. WYNIKI.md oraz dowody skopiowano do centralnych artefaktów `codex-b831-s25`. Odbiór offline zaliczony. Unity i kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b831-s25`, potem kontrola `& ./scripts/gate3-evidence.ps1 -Region bialystok-industrial-c -Tiers High -Lightings clear,overcast -SkipReport -OutDir artifacts/b831-odbior-12` według WYNIKI.md.
+
+## codex-backlog-r215-s25 · runda 215
+
+- Krok 1. Przeczytano reguły, przekazanie lidera i WYNIKI rundy 214. Gałąź startowa 1851f6518. Zinwentaryzowano centralne WYNIKI.md.
+- Następny krok. Sprawdzić ścieżki narzędzi offline przez `rg -n 'def main|argparse|DictReader' tools/audio/gps tools/pcperf scripts` oraz porównać z raportami.
