@@ -5902,3 +5902,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Opublikowano WYNIKI.md, reproduktor i dowody w centralnych artefaktach. Zweryfikowano SHA-256 304 plików i 17 odnośników. Odbiór świeżych kadrów Unity pozostaje do wykonania po publikacji #12. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b867-s25` i kontrola istniejącego importu według `artifacts/codex-b867-s25/WYNIKI.md`.
+
+## codex-b870-s25 · B-870
+
+- Krok 1. Raport rundy 231 i HANDOVER potwierdzają otwarte B-870. B-868 wprowadził już normalizację opt-in dla asfaltu. Pozostali trzej klienci używają ustawienia, które rozdziela równoważne głębie.
+- Następny krok: `rg -n 'native_rgb_signature|match_rgb8' scripts tests`. Ujednolicić kontrakt i sprawdzić regresję na danych High clear i overcast.
