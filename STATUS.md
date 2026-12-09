@@ -5710,3 +5710,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda CLI przed i po potwierdziła 8/8 zmian kodów 0/0 → 1/1. W czterech próbach na pustych wynikach 2 → 0 plików. W czterech z istniejącymi wynikami 0/2 → 2/2 kopii z zachowanymi SHA-256 i mtime. Obejrzano obie plansze i archiwalną parę High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-b845-s25/dowody/pytest-*.log -Tail 10` po zakończeniu bramek i uzupełnienie WYNIKI.md.
+
+- Krok 5. Gate 3: 294 zaliczone, 6 warunkowo pominiętych. GIS: 77 zaliczonych. Audio: 683, ostrzeżenie Welcha w istniejącym teście `voice_qa`. Perf: 288 zaliczonych. `check` widzi 46 póz, `list` podaje 1280 × 960 px. Obejrzano też archiwalną parę High tej samej kamery.
+- Raport, sonda i dowody skopiowane do `artifacts/codex-b845-s25/` w katalogu głównym i sprawdzone SHA-256. Unity, player, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b845-s25`, z kontrolą High clear/overcast przed i po według `artifacts/codex-b845-s25/WYNIKI.md`.
