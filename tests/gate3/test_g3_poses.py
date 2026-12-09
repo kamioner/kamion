@@ -9,6 +9,7 @@ wait / collect / exit-code path, NOT the game: the real Kamion.exe is exercised 
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -331,7 +332,9 @@ def encode_test_rgb_png(pixels, *, level=6, split_idat=False, filters=(0,)):
 
 
 @pytest.mark.parametrize("lighting", ["clear", "overcast"])
-@pytest.mark.parametrize("variant", ["byte_copy", "compression", "split_idat", "filters", "changed_pixel"])
+@pytest.mark.parametrize("variant", [
+    "byte_copy", "compression", "split_idat", "filters", "changed_pixel", "changed_dimensions",
+])
 def test_cli_verify_identical_pixels(tmp_path, capsys, monkeypatch, lighting, variant):
     folder, poses, log = make_run(tmp_path, n=2, lighting=lighting)
     pose_file = tmp_path / "poses.json"
@@ -345,6 +348,12 @@ def test_cli_verify_identical_pixels(tmp_path, capsys, monkeypatch, lighting, va
     original = encode_test_rgb_png(pixels)
     if variant == "changed_pixel":
         pixels[-1] = pixels[-1][:-1] + bytes([pixels[-1][-1] ^ 1])
+    if variant == "changed_dimensions":
+        pixels = [half for row in pixels for half in (row[:12], row[12:])]
+        manifest_path = folder / gp.MANIFEST_NAME
+        manifest = load(manifest_path)
+        manifest["shots"][1].update(width=4, height=16)
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
     replacement = encode_test_rgb_png(
         pixels,
         level=0 if variant == "compression" else 6,
@@ -358,7 +367,7 @@ def test_cli_verify_identical_pixels(tmp_path, capsys, monkeypatch, lighting, va
     code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path),
                     "--run", RUN, "--lighting", lighting])
     verdict = json.loads(capsys.readouterr().out)
-    distinct = variant == "changed_pixel"
+    distinct = variant in ("changed_pixel", "changed_dimensions")
     assert verdict["pngs"] == verdict["planned"] == 2
     assert verdict["badPng"] == []
     assert code == (0 if distinct else 6)
@@ -547,11 +556,12 @@ def test_cli_verify_manifest_dimensions(tmp_path, capsys, monkeypatch, actual, r
 def test_verify_png_rgba_with_split_idat_and_partial_rows():
     width, height = 257, 129
     header = png_chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
-    rows = (b"\x04" + bytes(width * 4)) * height
+    row = b"\xff\x22\xab\x80" * width
+    rows = b"\x00" + row + (b"\x02" + bytes(width * 4)) * (height - 1)
     compressed = zlib.compress(rows)
     png_data = (gp.PNG_MAGIC + header + png_chunk(b"IDAT", compressed[:5])
                 + png_chunk(b"IDAT", compressed[5:]) + png_chunk(b"IEND", b""))
-    assert gp.capture_png_size(png_data) == (width, height)
+    assert gp.capture_png_signature(png_data) == ((width, height), 4, hashlib.sha256(row * height).digest())
 
 
 # ---------------------------------------------------------------- scripts/g3-poses.ps1 -Exe against a stand-in player

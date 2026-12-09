@@ -5757,3 +5757,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba wykazała 6 fałszywych akceptacji dla zmiany kompresji, podziału IDAT i filtrów w clear oraz overcast. Kontrole kopii bajtowej i zmienionego piksela zaliczyły 4/4. Log w `artifacts/codex-b851-s25/dowody/pytest-przed.log`.
 - Następny krok po wdrożeniu dekodowania filtrów: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py`.
+
+- Krok 3. `verify` porównuje wymiary, układ kanałów i SHA-256 próbek po odwróceniu wszystkich pięciu filtrów, z zachowaniem walidacji strumienia. Testy celowane G3: 82 zaliczone i 6 pominiętych przez warunek POSIX. Zaktualizowano ADR 0246.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio, perf i próba High przed/po.
