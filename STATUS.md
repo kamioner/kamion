@@ -6090,3 +6090,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 722 zaliczone, jedno istniejące ostrzeżenie Welch. Perf 288 zaliczone. Ponowiono sondę z jawnym katalogiem wyników. Opublikowano WYNIKI.md i dowody, potwierdzono 177/177 SHA-256 oraz 15/15 odnośników do plików. Unity, importy i generatory świata 0, kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b886-s25`, a potem odbiór High clear i overcast na istniejącym imporcie według `artifacts/codex-b886-s25/WYNIKI.md`.
+
+## codex-b888-s25 · zerowy krok zegara klatek
+
+- Krok 1. Raporty rund 241 i 210, HANDOVER, ADR 0273 oraz kod potwierdzają otwarte B-888. Próba bazowa przy limicie 1 ms daje 0 / VERIFIED dla jednego zatrzymania oraz 0 / UNVERIFIED dla całego zamrożonego śladu.
+- Następny krok po wdrożeniu porównania zerowych kroków: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_stream_report_0273.py`.
