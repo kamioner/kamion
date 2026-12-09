@@ -5830,3 +5830,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły i raport rundy 227, zapisano inwentarz 1356 raportów. Zakres obejmuje narzędzia offline poza wstrzymaną ścieżką budowy #12.
 - Następny krok: `rg --files scripts tools/refs tools/pcperf` i porównanie podejrzanych ścieżek z wcześniejszymi wynikami.
+
+- Krok 2. Przeszukano archiwum, BACKLOG-S21, GPT-BACKLOG, ODBIOR-12, HANDOVER i historię kodu. Do reprodukcji wybrano kopię kadru pod drugim ID audytu i kwalifikację SBS bez tekstowej notatki. Kontekst opisują ADR 0074 i 0111.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r228-s25/proba.py artifacts/codex-backlog-r228-s25/dowody/proby 'C:/Users/matma/Documents/Claude/kamion/artifacts'`.
