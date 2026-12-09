@@ -5990,3 +5990,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, anti-slop, raport rundy 235 i status integracji. Punkt wyjścia `21c7e87a5`, czysta gałąź zadania.
 - Następny krok: `rg --files scripts tools | rg '\.(py|ps1)$'` i porównanie kandydatów z raportami, backlogiem i historią Git.
+
+- Krok 2. Wybrano wykres fizyki i pokrycie Commons. Porównano ADR 0195 i 0066, wcześniejsze zgłoszenia i historię kodu. W katalogu Commons potwierdzono dwa wpisy z tym samym SHA-256, obecnie z rozłącznymi numerami ujęć.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r236-s25/proba.py artifacts/codex-backlog-r236-s25` po przygotowaniu sondy.
