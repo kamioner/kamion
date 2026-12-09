@@ -5942,3 +5942,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Skopiowano raport, reproduktor i dowody do centralnych artefaktów. Sprawdzono skróty 83 plików i 11 odnośników raportu. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b872-s25` i odbiór świeżego audytu oraz High clear i overcast według WYNIKI.md.
+
+## codex-b873-s25 · format ASTC w Gate 3
+
+- Krok 1. Sprawdzono rundę 233, HANDOVER, raporty i historię kodu. B-873 pozostaje otwarte na bazie `344181d05`. Eksporter używa nazw `TextureImporterFormat` oraz `GraphicsFormat`, a konsument nadal dzieli przez niezweryfikowany iloczyn boków bloku.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b873-s25/proba.py przed`.
