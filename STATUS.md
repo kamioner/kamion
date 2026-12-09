@@ -5552,3 +5552,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0341, rundę 211, HANDOVER i raporty. W bazie f49e47434 poprawka B-815 obejmuje tylko PNG16 w skali szarości. Brak wdrożenia B-828.
 - Następny krok. Ujednolicić normalizację i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_windscreen_measure.py`.
+
+- Krok 2. PNG16 normalizuje trzy kanały przed odciskiem i pomiarem. Regresje obejmują RGB16, RGBA16, obie pogody, wyniki równoważnych par i ochronę SHA-256. Pakiet testów PNG: 182 zaliczone (19,10 s).
+- Następny krok. Porównać obie wersje na wejściach z rundy 211 i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
