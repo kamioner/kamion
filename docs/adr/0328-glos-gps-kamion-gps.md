@@ -117,6 +117,11 @@ Brak mierzalnego LUFS kończy pełny przebieg lub `--only` kodem 1. Diagnostyka 
 ścieżkę źródła i próg bramki pomiarowej. Opublikowane WAV, manifest i dema zachowują dotychczasowe
 sumy SHA-256. Po podmianie materiału źródłowego można ponowić próbę.
 
+Od B-881 generator porównuje tekst każdego zachowanego klipu z bieżącym `PACK` pod blokadą
+publikacji. Brak pola, pusty tekst, błędny typ lub rozbieżność zwracają kod 1 przed podmianą
+plików. Diagnostyka podaje klucz, tekst oczekiwany i zastaną wartość lub brak pola. Dołącz
+partię klipu do `--only`, aby odtworzyć wpis. Po zmianie zdania użyj nagrania z jego nowym brzmieniem.
+
 Import uruchamiaj po zakończeniu generatora. Po wymuszonym przerwaniu procesu w trakcie publikacji sprawdź
 SHA klipów względem manifestu i zachowaj katalog roboczy `.gps-pack-*` z kopiami w `previous/`.
 Pozostałą blokadę `.gps-pack-publishing` usuń po potwierdzeniu, że generator już nie działa.

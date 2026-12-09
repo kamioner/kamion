@@ -6022,3 +6022,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Porównano pełne ślady 12 000 / 5 643 / 12 000 próbek, trzy identyczne pary PNG. Dwie kopie z wadliwym czasem dają kod 2, 0 nowych PNG i 2/2 zachowane skróty. Obejrzano wykresy i archiwum High w obu pogodach. Raport i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b879-s25`, potem próba Win64 według `artifacts/codex-b879-s25/WYNIKI.md`.
+
+## codex-b881-s25 · tekst zachowanego klipu GPS
+
+- Krok 1. Przeczytano zasady, raport rundy 237 i ADR 0328/0329. Historia kodu, HANDOVER i centralne WYNIKI wskazują otwarte B-881. Pod blokadą są kontrole adresu, ścieżki i SHA, a tekst nie jest sprawdzany.
+- Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` z argumentami sondy banku przed poprawką.
+
+- Krok 2. Próba bazowa na kopiach 100 klipów wykazała kod 0 w sześciu wadliwych przypadkach. Manifest, dwa WAV B10 i demo zostały zapisane mimo 99/100 zgodnych tekstów.
+- Następny krok: `git diff -- tools/audio/gps/process_pack.py tests/audio/test_gps_process_pack.py tools/audio/tests/test_gps_pack_selection.py` po dodaniu walidacji tekstu i regresji.
+
+- Krok 3. Dodano sprawdzenie tekstu pod blokadą i sześć regresji. Sonda po poprawce daje 1 i 102/102 niezmienione SHA dla siedmiu odrzuconych wariantów. Dwie próby naprawy przywracają 100/100 zgodnych tekstów i WAV.
+- Następny krok: `Get-Content artifacts/codex-b881-s25/dowody/pytest-audio.log, artifacts/codex-b881-s25/dowody/pytest-gis.log` i przygotowanie plansz PNG z pomiarów.
+
+- Krok 4. GIS 77/77, tools/perf 288/288. Porównano i obejrzano dwie plansze 960 px. Skopiowano pomiary, plansze, próbki i zakończone logi do centralnych artefaktów po sprawdzeniu SHA.
+- Następny krok: `Get-Content artifacts/codex-b881-s25/dowody/pytest-audio.log -Tail 12` po zakończeniu pełnego zestawu audio i zapis WYNIKI.md.
+
+- Krok 5. Audio 735/735 z istniejącym ostrzeżeniem Welcha. WYNIKI.md z kryterium odbioru, dowodami i dwiema propozycjami statusu skopiowano do centralnych artefaktów i sprawdzono SHA. Unity 0, lista kafli do odświeżenia pusta.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b881-s25`, potem odbiór Win64 według `artifacts/codex-b881-s25/WYNIKI.md`.

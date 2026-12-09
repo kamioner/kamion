@@ -322,3 +322,45 @@ def test_partial_checks_retained_address_before_publishing(bank, capsys, address
     for clip in repaired["clips"]:
         assert clip["file"] == f"Gps/{clip['key']}.wav"
         assert gps.sha256(directory / clip["file"]) == clip["sha256"]
+
+
+@pytest.mark.parametrize("damage,found", [
+    ("pack", "'Cel.'"),
+    ("missing", "<missing>"),
+    ("empty", "''"),
+    ("spaces", "'  '"),
+    ("null", "None"),
+    ("number", "42"),
+])
+def test_partial_checks_retained_text_before_publishing(bank, capsys, damage, found):
+    directory, raw, demo, run = bank
+    data = json.loads(gps.MANIFEST.read_text(encoding="utf-8"))
+    retained = next(clip for clip in data["clips"] if clip["key"] == "GPS_B03_01")
+    expected_text = "Cel."
+    if damage == "pack":
+        expected_text = "Jesteś u celu."
+        gps.PACK[3] = [(1, expected_text)]
+        write_take(raw / "b3.wav", (640, 1))
+    else:
+        if damage == "missing":
+            del retained["text"]
+        else:
+            retained["text"] = {"empty": "", "spaces": "  ", "null": None, "number": 42}[damage]
+        gps.MANIFEST.write_text(json.dumps(data), encoding="utf-8")
+    write_take(raw / "b1.wav", (480, 1))
+    bank_before, demo_before = snapshot(directory), snapshot(demo)
+
+    assert run("--only", "1") == 1
+    assert f"GPS_B03_01: retained text {found}, expected {expected_text!r}" in capsys.readouterr().err
+    assert snapshot(directory) == bank_before
+    assert snapshot(demo) == demo_before
+    assert sorted(p.name for p in directory.iterdir()) == ["Gps", "gps_manifest.json"]
+
+    assert run("--only", "1", "3") == 0
+    repaired = json.loads(gps.MANIFEST.read_text(encoding="utf-8"))
+    assert {clip["key"]: clip["text"] for clip in repaired["clips"]} == {
+        gps.key(block, index): text for block, items in gps.PACK.items() for index, text in items
+    }
+    assert all(gps.sha256(directory / clip["file"]) == clip["sha256"] for clip in repaired["clips"])
+    if damage == "pack":
+        assert gps.sha256(gps.OUT_DIR / "GPS_B03_01.wav") != bank_before["Gps/GPS_B03_01.wav"]
