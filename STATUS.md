@@ -5858,3 +5858,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono czystą gałąź na bazie `6e524019d`. Przeczytano zasady, standard grafiki i raport rundy 229, który kończy numerację na B-866.
 - Następny krok: `rg --files scripts tools tests | rg 'metrics|audit|contrast|check'` i sprawdzenie kontraktów kandydatów w ADR, backlogu, HANDOVER i raportach.
+
+- Krok 2. Sprawdzono użycia walidatora PNG i odcisku RGB, raporty i historię oraz ADR 0060 i 0080. Wybrano do odtworzenia animowany PNG i odcisk asfaltu po redukcji RGB16 do 8 bitów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r230-s25/proba.py`.
