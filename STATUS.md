@@ -5515,3 +5515,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Cały zestaw Gate 3: 263 zaliczone, 6 pominiętych, 79,05 s.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b824-s25/porownaj.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r209-s25/dowody/gate3'`
+
+- Krok 4. Powtórzono 5 przypadków CLI na archiwalnych renderach High i obejrzano PNG przed/po. Wynik zmienił się w 3 wariantach z kopią między kamerami. Wszystkie 10 plansz jest identycznych bajtowo z rundą 209.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
