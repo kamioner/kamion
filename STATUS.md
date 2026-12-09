@@ -5633,3 +5633,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Cztery bramki budżetowe GIS: 77 zaliczonych (74,00 s), kod 0.
 - Następny krok. Sprawdzić `Get-Content -Tail 6 artifacts/codex-b835-s25/dowody/pytest-perf.log` po zakończeniu pytest uruchomionego z `tools/perf`.
+
+- Krok 8. `tools/perf`: 288 zaliczonych (24,06 s), kod 0. Testy uruchomiono z katalogu narzędzia.
+- Następny krok. Sprawdzić `Get-Content -Tail 10 artifacts/codex-b835-s25/dowody/pytest-audio.log`, uzupełnić WYNIKI.md i skopiować artefakty do katalogu centralnego.
