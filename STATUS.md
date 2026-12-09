@@ -6140,3 +6140,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa zgłosiła 11 niezaliczonych przypadków i 77 zaliczonych. Siedem przypadków pokazało błędne zaliczenie wadliwego wejścia, cztery dotyczyły zmiany diagnozy uciętych danych w montażu.
 - Następny krok po wdrożeniu walidacji to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/scripts/test_png_structure.py`.
+
+- Krok 3. Wspólny odczyt kadru waliduje strukturę przed dekodowaniem przez Pillow w trybie PNG. Plansze zachowują poprzednią publikację, montaż kontynuuje dla poprawnych kamer. Reguła jest zapisana w ADR 0074.
+- Następny krok to `Get-Content artifacts/codex-b894-s25/dowody/pytest-po.log -Tail 30`, następnie A/B na archiwalnych kadrach High.

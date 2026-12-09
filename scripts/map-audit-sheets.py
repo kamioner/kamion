@@ -16,8 +16,8 @@ Repeat --expect-camera for each requested camera ID (PNG stem). The expected set
 match all frames selected by --prefix, excluding *_mask.png. Each expected camera
 must have distinct native RGB samples or dimensions. A mismatch or duplicate
 returns 1 before publishing any output.
-Game frames must be fully opaque. A frame with transparency aborts sheets without
-publishing a new run, or is skipped in montage while the other cameras are processed.
+Game frames must be structurally valid, fully opaque PNGs. An invalid frame aborts sheets
+without publishing a new run, or is skipped in montage while the other cameras are processed.
 Montage writes JPEGs directly to the output dir (default: artifacts/map-audit-r9/montage)
 and returns 1 if a target already exists, preserving the existing file.
 Montage and ortho skip requested camera IDs missing from the index or listed more
@@ -46,8 +46,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 try:
     from png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
+    from png_structure import validate_png_chunks
 except ModuleNotFoundError:
     from scripts.png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
+    from scripts.png_structure import validate_png_chunks
 
 REPO = Path(__file__).resolve().parents[1]
 MAIN = Path(r"C:\Users\matma\Documents\Claude\kamion")
@@ -109,19 +111,25 @@ def label(im, text, sz=20, *, y=0, fit=False):
     return im
 
 
-class NonOpaqueFrameError(ValueError):
-    def __init__(self, path: Path):
-        super().__init__("game frame must be fully opaque (contains transparent pixels)")
+class GameFrameError(Exception):
+    def __init__(self, path: Path, reason: str):
+        super().__init__(reason)
         self.path = path
 
 
 def _load_game_frame(path: Path, *, identify_frame=False):
-    with path.open("rb") as stream, Image.open(stream) as source:
-        if has_transparent_pixels(source, stream, path):
-            raise NonOpaqueFrameError(path)
-        rgb = source.convert("RGB")
-        signature = native_rgb_signature(rgb, path, is_16bit_png(stream)) if identify_frame else None
-        return rgb, signature
+    try:
+        with path.open("rb") as stream:
+            validate_png_chunks(stream)
+            stream.seek(0)
+            with Image.open(stream, formats=("PNG",)) as source:
+                if has_transparent_pixels(source, stream, path):
+                    raise GameFrameError(path, "game frame must be fully opaque (contains transparent pixels)")
+                rgb = source.convert("RGB")
+                signature = native_rgb_signature(rgb, path, is_16bit_png(stream)) if identify_frame else None
+                return rgb, signature
+    except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
+        raise GameFrameError(path, f"{type(error).__name__}: {error}") from error
 
 
 class DuplicateFrameError(ValueError):
@@ -169,7 +177,7 @@ def sheets(
         staged_run = staging / "run"
         try:
             pages = _write_sheets(files, staged_run, cols, rows, tw, require_distinct=expected_cameras is not None)
-        except (NonOpaqueFrameError, DuplicateFrameError) as error:
+        except (GameFrameError, DuplicateFrameError) as error:
             print(f'sheets: camera "{error.path.stem}": "{error.path}": {error}; no new sheets created',
                   file=sys.stderr)
             return 1
@@ -387,10 +395,10 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
         frame = rd / f"{cid}.png"
         try:
             game, _ = _load_game_frame(frame)
-        except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
+        except GameFrameError as error:
             print(
                 f'montage: camera "{cid}": game frame "{frame}" unavailable '
-                f'({type(error).__name__}: {error}); montage skipped',
+                f'({error}); montage skipped',
                 file=sys.stderr,
             )
             status = 1
