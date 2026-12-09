@@ -207,7 +207,7 @@ if __name__ == "__main__":
                 if require_road:
                     rgb = lm.load_rgb(p, require_opaque=True, check_png_structure=True)
                     with p.open("rb") as stream:
-                        fingerprint = native_rgb_signature(rgb, p, is_16bit_png(stream), match_rgb8=True)
+                        fingerprint = native_rgb_signature(rgb, p, is_16bit_png(stream))
                     s = measure_pixels(lm.scaled_pixels(rgb), native_rgb=rgb)
                     by_pixels.setdefault(fingerprint, []).append(p)
                 else:

@@ -294,7 +294,7 @@ def test_sheets_requires_exact_expected_camera_set(removed, extra, tmp_path, mon
     assert snapshot() == before
 
 
-@pytest.mark.parametrize("variant", ["bytes", "opaque-rgba", "rgb16", "transparent"])
+@pytest.mark.parametrize("variant", ["bytes", "opaque-rgba", "rgb16", "mixed-depth", "transparent"])
 def test_sheets_requires_distinct_native_frames(variant, tmp_path, monkeypatch, capsys):
     renders = tmp_path / "input frames"
     renders.mkdir()
@@ -309,13 +309,16 @@ def test_sheets_requires_distinct_native_frames(variant, tmp_path, monkeypatch, 
     ]
     monkeypatch.setattr(sys, "argv", argv)
 
-    if variant == "rgb16":
-        rgb = np.full((3, 8, 8), 0x4000, dtype=np.uint16)
+    if variant in ("rgb16", "mixed-depth"):
+        sample = 0x4040 if variant == "mixed-depth" else 0x4000
+        rgb = np.full((3, 8, 8), sample, dtype=np.uint16)
         for path in (first, second):
             with rasterio.open(path, "w", driver="PNG", dtype="uint16", count=3,
                                width=8, height=8, transform=from_origin(1, 1, 1, 1)) as png:
                 png.write(rgb)
             rgb[0, 0, 0] += 1
+        if variant == "mixed-depth":
+            Image.new("RGB", (8, 8), (64, 64, 64)).save(first)
         with Image.open(first) as a, Image.open(second) as b:
             assert a.tobytes() == b.tobytes()
     else:
@@ -331,7 +334,11 @@ def test_sheets_requires_distinct_native_frames(variant, tmp_path, monkeypatch, 
     previous = {path: hashlib.sha256(path.read_bytes()).digest() for path in published}
     capsys.readouterr()
 
-    if variant in ("bytes", "rgb16"):
+    if variant == "mixed-depth":
+        with rasterio.open(second, "w", driver="PNG", dtype="uint16", count=3,
+                           width=8, height=8, transform=from_origin(1, 1, 1, 1)) as png:
+            png.write(np.full((3, 8, 8), 0x4040, dtype=np.uint16))
+    elif variant in ("bytes", "rgb16"):
         second.write_bytes(first.read_bytes())
     else:
         with Image.open(first) as source:

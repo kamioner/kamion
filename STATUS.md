@@ -5910,3 +5910,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed zmianą na kadrach High clear i overcast: kopie RGB16 i RGBA16 przeszły z kodem 0 i pokryciem 2/2 w obu pogodach. Ponownie zapisany RGB8 dał kod 2 i 0/2.
 - Następny krok: `git diff -- scripts/png_opacity.py scripts/road-sky-metrics.py` po wprowadzeniu wspólnej normalizacji.
+
+- Krok 3. Wspólny odcisk wykorzystuje normalizację wdrożoną w B-868. Rozszerzono regresje żywopłotu, kontrastu i plansz audytu o mieszaną głębię.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b870-s25/proba.py po`.

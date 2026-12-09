@@ -608,9 +608,12 @@ def write_rgba16(path, frame, alpha, low_bit=0):
 
 
 @pytest.mark.parametrize("low_bit", [0, 1])
-def test_required_frame_identity_uses_native_rgb16(tmp_path, monkeypatch, capsys, low_bit):
+@pytest.mark.parametrize("mixed_depth", [False, True])
+def test_required_frame_identity_uses_native_rgb16(tmp_path, monkeypatch, capsys, low_bit, mixed_depth):
     for camera in ("first", "second"):
         write_frame(tmp_path, camera, 90)
+        if mixed_depth and camera == "first":
+            continue
         path = tmp_path / f"{camera}.png"
         with Image.open(path) as source:
             frame = source.copy()
