@@ -5988,3 +5988,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Wskazany zestaw audio zaliczył 695 testów. Jedno ostrzeżenie dotyczy skrócenia okna Welcha w teście krótkiej próbki.
 - Następny krok z `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
+
+- Krok 7. Testy z katalogu `tools/perf` zaliczyły 288 przypadków, kod 0.
+- Następny krok po zapisaniu WYNIKI.md: `Copy-Item -LiteralPath 'artifacts/codex-b875-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
