@@ -5678,3 +5678,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 680/680 (ostrzeżenie Welch w teście GPS), tools/perf 288/288. WYNIKI.md, PNG przed i po, pomiary oraz logi są w lokalnych i centralnych artefaktach. Unity, player, import i generatory świata: 0 uruchomień.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b841-s25`, z kontrolą High clear/overcast przed i po według `artifacts/codex-b841-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b843-s25 · integralność PNG w audycie przewodów
+
+- Krok 1. Przeczytano zasady, raport rundy 218 i ADR 0022. Raporty, HANDOVER i historia wskazują otwarte B-843. Audyt dekoduje piksele bez kontroli obramowania i CRC chunków. Walidator B-782 obejmuje te wymogi.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py -k complete_png_chunks`.
