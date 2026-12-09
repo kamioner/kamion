@@ -19,7 +19,8 @@ Game frames must be fully opaque. A frame with transparency aborts sheets withou
 publishing a new run, or is skipped in montage while the other cameras are processed.
 Montage writes JPEGs directly to the output dir (default: artifacts/map-audit-r9/montage)
 and returns 1 if a target already exists, preserving the existing file.
-Montage and ortho report unknown camera IDs with the index path, process the
+Montage and ortho skip requested camera IDs missing from the index or listed more
+than once. They report the index path and duplicate line numbers, process the
 remaining cameras and return 1. Montage also skips unavailable game frames.
 If a selected Mapillary photo is unavailable, the montage includes the game and ortho
 panels with a note, continues with the remaining cameras and returns 1.
@@ -64,15 +65,28 @@ def raw(rel):
 
 
 def index():
-    with open(AUD / INDEX_FILE, encoding="utf-8") as f:
-        return {r["id"]: r for r in csv.DictReader(f)}
+    by_id = {}
+    with open(AUD / INDEX_FILE, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            by_id.setdefault(row["id"], []).append((reader.line_num, row))
+    return by_id
 
 
 def _camera_row(command, idx, cid):
-    row = idx.get(cid)
-    if row is None:
+    matches = idx.get(cid)
+    if matches is None:
         print(f'{command}: unknown camera "{cid}" in index "{AUD / INDEX_FILE}"; camera skipped', file=sys.stderr)
-    return row
+        return None
+    if len(matches) > 1:
+        lines = ", ".join(str(line) for line, _ in matches)
+        print(
+            f'{command}: duplicate camera "{cid}" in index "{AUD / INDEX_FILE}" '
+            f'at lines {lines}; camera skipped',
+            file=sys.stderr,
+        )
+        return None
+    return matches[0][1]
 
 
 def font(sz):

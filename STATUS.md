@@ -5777,3 +5777,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano regresję dla trzech odmian duplikatu, obu kolejności ID i obu poleceń. Przed poprawką 12/12 przypadków regresji nie przeszło.
 - Następny krok po wdrożeniu walidacji indeksu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 3. Wspólny odczyt indeksu zachowuje wszystkie wiersze przypisane do ID. `montage` i `ortho` pomijają powtórzone żądanie z diagnostyką ścieżki i numerów wierszy. Pakiet testów audytu i cztery bramki GIS: 206 zaliczonych.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy `tools/perf` i sonda High clear/overcast.
