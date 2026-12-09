@@ -5683,3 +5683,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 218 i ADR 0266. Baza audytu bd2205435. B-843 i B-844 mają już osobne gałęzie.
 - Następny krok. Sprawdzić kandydatów poleceniem `rg -n "def |argparse" tools/pcperf scripts tools/audio -g "*.py"` i porównać z raportami i BACKLOG-S21.
+
+- Krok 2. Przeszukano 1329 raportów, w tym 216 rund od 3 do 218, oraz BACKLOG-S21, ODBIOR-12, HANDOVER i historię kodu. Przygotowano izolowane sondy duplikatu referencji Gate 3 oraz pól switch_off w śladzie wycieraczek.
+- Następny krok. Uruchomić `& "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -X utf8 -B artifacts/codex-backlog-r219-s25/proba.py artifacts/codex-backlog-r219-s25/dowody/cli`.
