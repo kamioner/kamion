@@ -5630,3 +5630,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Pakiety `tools/licenses/tests` i `tests/dist`: 732 zaliczone (225,70 s), kod 0.
 - Następny krok. Sprawdzić `Get-Content -Tail 6 artifacts/codex-b835-s25/dowody/pytest-gis.log` po zakończeniu czterech bramek GIS.
+
+- Krok 7. Cztery bramki budżetowe GIS: 77 zaliczonych (74,00 s), kod 0.
+- Następny krok. Sprawdzić `Get-Content -Tail 6 artifacts/codex-b835-s25/dowody/pytest-perf.log` po zakończeniu pytest uruchomionego z `tools/perf`.
