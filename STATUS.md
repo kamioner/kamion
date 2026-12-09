@@ -6073,3 +6073,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Końcowa sonda: w trzech wadliwych przypadkach 0/0 → 1/1, obie poprawne kopie 0/0 → 0/0, ponowienie 1/1 z identycznym CSV, JSON i PNG. Bank worktree: 298 WAV, 0 błędów integralności. Opublikowano WYNIKI.md i dowody, sprawdzono 112/112 SHA-256 i 18/18 odnośników. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b885-s25`, potem audyt źródeł paczki i odbiór Win64 High według `artifacts/codex-b885-s25/WYNIKI.md`.
+
+## codex-b886-s25 · powtórzony blok PLTE
+
+- Krok 1. Raport rundy 240, HANDOVER, historia i walidator potwierdzają otwarte B-886. ADR 0060 opisuje istniejącą diagnostykę N-2. W3C PNG §11.2.2 dopuszcza co najwyżej jeden blok PLTE.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b886-s25/proba.py przed` po przygotowaniu sondy na kopiach archiwalnych kadrów.
