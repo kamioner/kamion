@@ -5749,3 +5749,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 5. Na archiwalnym High clear/overcast po zmianie oba polecenia dają komplet 0/2 JPEG, obie partie mieszane 1/1 i dwa obce ID 1/0. Zdrowe JPEG mają SHA-256 zgodny z kontrolą, pełne montaże są bajtowo zgodne z bazą. Obejrzano PNG przed/po.
 - Raport, sonda i dowody skopiowane do centralnych artefaktów; zgodność SHA-256 wszystkich 73 plików. Unity, import i przebudowy kafli: 0. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b849-s25` z kontrolą High clear i overcast według `artifacts/codex-b849-s25/WYNIKI.md`.
+
+## codex-backlog-r223-s25 · nowe luki offline
+
+- Krok 1. Przeczytano zasady, raport rundy 222 i HANDOVER. Baza `9a0652f9c`, czyste worktree. Zakres to propozycje B-853+ poza generatorami świata, C# gry i skryptami ścieżki #12.
+- Następny krok: `rg -n 'DictReader|isfinite|strict=|zip\(' scripts tools/telemetry tools/pcperf` i porównanie kandydatów z raportami.
