@@ -5446,3 +5446,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. `runoff_ab.py` waliduje natywne krycie obu ról przez `png_opacity.py` przed konwersją do RGB. ADR 0022 opisuje kontrakt błędu i zachowanie niezależnych kamer.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Pytest audytu A/B i czterech bramek GIS: 141 zaliczonych (125,87 s). Zachowano próg Rec.709, wykrywanie kopii oraz obsługę palety, RGBA8 i kluczy `tRNS`.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie `Push-Location tools/perf` i pytest przez `wgpy.cmd`.
