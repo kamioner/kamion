@@ -99,6 +99,15 @@ def apply_derived_sets(cat: dict, changes: list[str]) -> list[str]:
 
 
 NO_START_BELOW_M = EDGE_START_S_M + AHEAD_FREE_M + CLOSURE_SETBACK_M   # ADR 0231 §5a: 450 m
+DUPLICATE_BOUNDARY = object()
+
+
+def graph_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    """Keep duplicate boundary fields visible until the start node is selected."""
+    fields = {}
+    for key, value in pairs:
+        fields[key] = DUPLICATE_BOUNDARY if key == "boundary" and key in fields else value
+    return fields
 
 
 def starts_on_region_edge(region_id: str, route: dict) -> bool:
@@ -108,9 +117,12 @@ def starts_on_region_edge(region_id: str, route: dict) -> bool:
     if not nodes or not graph.exists():
         raise SystemExit(f"{region_id}: route_start.json graph_nodes or roads.graph.json missing")
     first = nodes[0]
-    for n in json.loads(graph.read_text(encoding="utf-8"))["nodes"]:
-        if n["id"] == first:
-            return bool(n.get("boundary"))
+    for node in json.loads(graph.read_text(encoding="utf-8"), object_pairs_hook=graph_object)["nodes"]:
+        if node["id"] == first:
+            boundary = node.get("boundary")
+            if boundary is DUPLICATE_BOUNDARY:
+                raise SystemExit(f"{graph}: {region_id}: route node {first}: duplicate key 'boundary'")
+            return bool(boundary)
     raise SystemExit(f"{region_id}: route node {first} is not in roads.graph.json (route_start.json stale: scripts/export-route.py)")
 
 

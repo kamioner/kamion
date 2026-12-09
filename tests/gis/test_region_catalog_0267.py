@@ -247,11 +247,66 @@ def test_valid_route_length_refreshes_strict_json(catalog_export):
     assert mod.main(["--check"]) == 0
 
 
+@pytest.fixture
+def catalog_stage(catalog_export, monkeypatch):
+    mod, route = catalog_export
+    plan = mod.PLANS / "d67-etap1"
+    plan.mkdir(parents=True)
+    (plan / "queue.csv").write_text("tile,chain\ntest-tile,DK65\n", encoding="utf-8")
+    (plan / mod.MENU_TEXT.name).write_text(
+        "stage,id,label,description\n1,test-tile,Odcinek,Opis\n", encoding="utf-8"
+    )
+    scenes = mod.REPO / "scenes"
+    (scenes / "test-tile").mkdir(parents=True)
+    for suffix in ("", "_Tile"):
+        (scenes / "test-tile" / f"World_test-tile{suffix}.unity").write_text("%YAML 1.1", encoding="utf-8")
+    monkeypatch.setattr(mod, "SCENES", scenes)
+    return mod, route
+
+
+@pytest.mark.parametrize(("first", "second"), [("true", "false"), ("false", "true"), ("true", "true")])
+@pytest.mark.parametrize("args", [[], ["--check"], ["--register-stage", "1"]],
+                         ids=["write", "check", "register"])
+def test_duplicate_start_boundary_preserves_catalog(catalog_stage, first, second, args):
+    mod, route = catalog_stage
+    route.write_text('{"length_m":400,"graph_nodes":[2,1]}', encoding="utf-8")
+    graph = route.with_name("roads.graph.json")
+    graph.write_text('{"nodes":[{"id":1},{"id":2,"boundary":true}]}', encoding="utf-8")
+    assert mod.main([]) == 0
+    assert mod.main(["--check"]) == 0
+    assert json.loads(mod.CATALOG.read_bytes())["regions"][0]["startS"] == 90
+    before = hashlib.sha256(mod.CATALOG.read_bytes()).digest()
+
+    graph.write_text(
+        f'{{"nodes":[{{"id":1}},{{"boundary":{first},"id":2,"boundary":{second}}}]}}', encoding="utf-8"
+    )
+    with pytest.raises(SystemExit) as exc:
+        mod.main(args)
+    message = str(exc.value)
+    for token in (str(graph), "test-tile", "node 2", "boundary"):
+        assert token in message
+    assert hashlib.sha256(mod.CATALOG.read_bytes()).digest() == before
+    assert not mod.CATALOG.with_suffix(".tmp").exists()
+
+
+def test_boundary_validation_uses_only_direct_fields_of_first_route_node(catalog_export):
+    mod, route = catalog_export
+    route.write_text('{"length_m":400,"graph_nodes":[2,1]}', encoding="utf-8")
+    route.with_name("roads.graph.json").write_text(
+        '{"nodes":[{"id":1,"boundary":true,"boundary":false},'
+        '{"id":2,"metadata":{"boundary":true,"boundary":false}}]}',
+        encoding="utf-8",
+    )
+    assert mod.main([]) == 0
+    assert mod.main(["--check"]) == 0
+    assert json.loads(mod.CATALOG.read_bytes())["regions"][0]["startS"] == 12
+
+
 @pytest.mark.parametrize("endpoints", [{}, {"no_standalone_start": False}], ids=["missing", "false"])
 @pytest.mark.parametrize("args", [[], ["--check"], ["--register-stage", "1"]],
                          ids=["write", "check", "register"])
-def test_edge_start_limit_rejects_lost_transit_marker(catalog_export, endpoints, args, monkeypatch):
-    mod, route = catalog_export
+def test_edge_start_limit_rejects_lost_transit_marker(catalog_stage, endpoints, args):
+    mod, route = catalog_stage
     route.write_text('{"length_m":107.78,"graph_nodes":[1,2]}', encoding="utf-8")
     route.with_name("roads.graph.json").write_text(
         '{"nodes":[{"id":1,"boundary":true},{"id":2,"boundary":true}]}', encoding="utf-8"
@@ -262,19 +317,6 @@ def test_edge_start_limit_rejects_lost_transit_marker(catalog_export, endpoints,
     entry, = json.loads(mod.CATALOG.read_bytes())["regions"]
     assert (entry["routeLengthM"], entry["startS"], entry["noStart"]) == (107.78, 7.78, True)
     assert mod.main(["--check"]) == 0
-
-    plan = mod.REPO / "plans/d67-etap1"
-    plan.mkdir(parents=True)
-    (plan / "queue.csv").write_text("tile,chain\ntest-tile,DK65\n", encoding="utf-8")
-    (plan / mod.MENU_TEXT.name).write_text(
-        "stage,id,label,description\n1,test-tile,Odcinek,Opis\n", encoding="utf-8"
-    )
-    scenes = mod.REPO / "scenes"
-    (scenes / "test-tile").mkdir(parents=True)
-    for suffix in ("", "_Tile"):
-        (scenes / "test-tile" / f"World_test-tile{suffix}.unity").write_text("%YAML 1.1", encoding="utf-8")
-    monkeypatch.setattr(mod, "PLANS", plan.parent)
-    monkeypatch.setattr(mod, "SCENES", scenes)
 
     before = hashlib.sha256(mod.CATALOG.read_bytes()).digest()
     marker.write_text(json.dumps(endpoints), encoding="utf-8")

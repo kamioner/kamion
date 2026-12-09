@@ -33,6 +33,9 @@ trasy nie używają dróg wyciętych z grafu — test). Przed ADR 0229 w APK by�
    przecina go do 1,2 m dalej niż oś drogi, zmierzone w bialystok-maczka), inaczej 12 m; nadal z zapasem
    `MIN_AHEAD_M` = 100 m do końca trasy. Dokładna geometria zamknięć nie jest kopiowana do Pythona (ADR 0169 p. 2) —
    sędzią jest test EditMode na prawdziwych zamknięciach. `route_start.json` i dane regionów się nie zmieniają.
+   B-836. Eksport, kontrola i rejestracja etapu odrzucają powtórzone pole `boundary` na węźle wybranym przez
+   pierwszy wpis `graph_nodes`. Diagnoza podaje ścieżkę grafu, region, ID węzła i nazwę klucza.
+   Brak pola na pierwszym węźle nadal oznacza start wewnątrz regionu.
    W dk65-05 start 90 m wypada za skrzyżowaniem z wysepką (zamknięcie 14 m, skrzyżowanie tuż za nim).
 3. **Importer** (`WorldSceneBuilder`): zapieczony spawn sceny = `startS` z katalogu, a potem `SafeStartS` na
    zamknięciach zbudowanych w tym samym imporcie (ostrzeżenie w logu, gdy katalog jest nieaktualny). Kamery kontrolne

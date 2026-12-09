@@ -5627,3 +5627,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sondy przed i po potwierdziły 2/2 wiersze po każdym błędzie deklaracji i zgodność pomiarów WAV. Bank repo: 398 wierszy, 89/89 wpisów, kod 0 i identyczny CSV. Obejrzano trzy PNG. Raport i dowody skopiowano do centralnych artefaktów.
 - Następny krok lidera po publikacji #12. `git diff 1851f6518..codex-b833-s25 -- tools/audio`, potem audyt i odsłuch według `artifacts/codex-b833-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b836-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 215 i ADR 0262 oraz powiązane ADR-y. HANDOVER i wcześniejsze raporty nie zawierają wdrożenia B-836. Eksporter odczytuje graf przez json.loads, które zachowuje ostatnią wartość powtórzonego pola.
+- Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py -k duplicate_start_boundary`.
+
+- Krok 2. Dziewięć regresji potwierdziło brak odrzucenia przed poprawką (dwa porządki sprzecznych wartości i powtórzenie true w trzech trybach).
+- Następny krok. Poprawić odczyt wybranego węzła w scripts/export-region-catalog.py, powtórzyć regresje.
+
+- Krok 3. Eksporter zachowuje informację o powtórzeniu pola do momentu wyboru węzła. 348 testów GIS (łącznie z czterema bramkami budżetowymi) zaliczonych, kontrola śledzonego katalogu zwróciła 0.
+- Następny krok. Uruchomić skrypt artifacts/codex-backlog-r16-s25/test-audio.ps1 oraz pytest z tools/perf, potem zebrać pomiary CLI na kopii katalogu.
+
+- Krok 4. Audio: 680 zaliczonych (jedno ostrzeżenie Welch w teście GPS). Tools/perf: 288 zaliczonych.
+- Następny krok. Uruchomić `wgpy.cmd -X utf8 -B artifacts/codex-b836-s25/proba.py` na kopiach 81 wpisów i obejrzeć PNG z wynikami.
+
+- Krok 5. Na kopii 81 wpisów wykonano 24 wywołania CLI. Wszystkie 9 odrzuconych prób po poprawce zachowało SHA-256. Poprawne wejście zachowało 90 m dla Knyszyna-W. Obejrzano PNG pomiarów i archiwalną parę High. Raport i dowody skopiowano do centralnych artefaktów.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b836-s25`, potem odbiór na istniejącym imporcie według artifacts/codex-b836-s25/WYNIKI.md. Kafle do odświeżenia: 0.
