@@ -6143,3 +6143,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Audyt używa wspólnego `native_rgb_signature` dla pary, grupy `on` i całej trójki. ADR opisuje równoważne rozszerzenia RGB8 oraz odrębne metryki ciągłości w RGB8.
 - Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/scripts/test_png_structure.py`, potem budżety GIS, audio i perf.
+
+- Krok 4. Na identycznych plikach z rundy 244 zaliczono 10 porównań przed/po i 4 kontrole bez `--require-wire`. Warianty różne o bit przeszły z 1 / 1 lub 1 / 2 do 0 / 3. Obejrzano obie plansze porównawcze oraz archiwum High clear i overcast.
+- Następny krok to `Get-Content artifacts/codex-b895-s25/dowody/kody-testow.txt`, następnie publikacja pełnego raportu i dowodów.
