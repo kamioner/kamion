@@ -9,6 +9,7 @@ wait / collect / exit-code path, NOT the game: the real Kamion.exe is exercised 
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -307,6 +308,72 @@ def test_verify_duplicates_bad_png_manifest_refused(tmp_path):
     assert not v["ok"] and v["log"]["suspiciousLines"] == [] and len(v["log"]["failLines"]) == 1
 
 
+def encode_test_rgb_png(pixels, *, level=6, split_idat=False, filters=(0,)):
+    width = len(pixels[0]) // 3
+    header = png_chunk(b"IHDR", struct.pack(">IIBBBBB", width, len(pixels), 8, 2, 0, 0, 0))
+    encoded = bytearray()
+    above = bytes(width * 3)
+    for y, row in enumerate(pixels):
+        filter_type = filters[y % len(filters)]
+        encoded.append(filter_type)
+        for i, sample in enumerate(row):
+            left = row[i - 3] if i >= 3 else 0
+            upper_left = above[i - 3] if i >= 3 else 0
+            up = above[i]
+            estimate = left + up - upper_left
+            paeth = min((left, up, upper_left), key=lambda candidate: abs(estimate - candidate))
+            prediction = (0, left, up, (left + up) // 2, paeth)[filter_type]
+            encoded.append((sample - prediction) % 256)
+        above = row
+    compressed = zlib.compress(encoded, level)
+    parts = (compressed[:5], compressed[5:]) if split_idat else (compressed,)
+    return (gp.PNG_MAGIC + header + b"".join(png_chunk(b"IDAT", part) for part in parts)
+            + png_chunk(b"IEND", b""))
+
+
+@pytest.mark.parametrize("lighting", ["clear", "overcast"])
+@pytest.mark.parametrize("variant", [
+    "byte_copy", "compression", "split_idat", "filters", "changed_pixel", "changed_dimensions",
+])
+def test_cli_verify_identical_pixels(tmp_path, capsys, monkeypatch, lighting, variant):
+    folder, poses, log = make_run(tmp_path, n=2, lighting=lighting)
+    pose_file = tmp_path / "poses.json"
+    pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
+    monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
+    log_path = tmp_path / "Player.log"
+    log_path.write_text(log, encoding="utf-8")
+    first, second = [gp.frame_name(pose, lighting) for pose in poses]
+
+    pixels = [bytes((x * 53 + y * 71 + x * y * 11) % 256 for x in range(24)) for y in range(8)]
+    original = encode_test_rgb_png(pixels)
+    if variant == "changed_pixel":
+        pixels[-1] = pixels[-1][:-1] + bytes([pixels[-1][-1] ^ 1])
+    if variant == "changed_dimensions":
+        pixels = [half for row in pixels for half in (row[:12], row[12:])]
+        manifest_path = folder / gp.MANIFEST_NAME
+        manifest = load(manifest_path)
+        manifest["shots"][1].update(width=4, height=16)
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    replacement = encode_test_rgb_png(
+        pixels,
+        level=0 if variant == "compression" else 6,
+        split_idat=variant == "split_idat",
+        filters=(4, 1, 2, 3, 0) if variant in ("filters", "changed_pixel") else (0,),
+    )
+    assert (original == replacement) is (variant == "byte_copy")
+    (folder / first).write_bytes(original)
+    (folder / second).write_bytes(replacement)
+
+    code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path),
+                    "--run", RUN, "--lighting", lighting])
+    verdict = json.loads(capsys.readouterr().out)
+    distinct = variant in ("changed_pixel", "changed_dimensions")
+    assert verdict["pngs"] == verdict["planned"] == 2
+    assert verdict["badPng"] == []
+    assert code == (0 if distinct else 6)
+    assert verdict["duplicateFrames"] == ([] if distinct else [f"{second} == {first}"])
+
+
 def test_cli_winargs_and_verify(tmp_path, capsys):
     assert gp.main(["winargs", "--run", "r-overcast", "--lighting", "overcast", "--out-dir", "/o/overcast", "--log", "/o/p.log"]) == 0
     out = json.loads(capsys.readouterr().out)
@@ -489,11 +556,31 @@ def test_cli_verify_manifest_dimensions(tmp_path, capsys, monkeypatch, actual, r
 def test_verify_png_rgba_with_split_idat_and_partial_rows():
     width, height = 257, 129
     header = png_chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
-    rows = (b"\x04" + bytes(width * 4)) * height
+    row = b"\xff\x22\xab\x80" * width
+    rows = b"\x00" + row + (b"\x02" + bytes(width * 4)) * (height - 1)
     compressed = zlib.compress(rows)
     png_data = (gp.PNG_MAGIC + header + png_chunk(b"IDAT", compressed[:5])
                 + png_chunk(b"IDAT", compressed[5:]) + png_chunk(b"IEND", b""))
-    assert gp.capture_png_size(png_data) == (width, height)
+    assert gp.capture_png_signature(png_data) == ((width, height), hashlib.sha256(row * height).digest())
+
+
+@pytest.mark.parametrize(("color", "samples", "color_key", "rgba"), [
+    (0, (17, 91), None, (17, 17, 17, 255, 91, 91, 91, 255)),
+    (0, (17, 91), (91,), (17, 17, 17, 255, 91, 91, 91, 0)),
+    (2, (17, 91, 88, 17, 90, 88), None, (17, 91, 88, 255, 17, 90, 88, 255)),
+    (2, (17, 91, 88, 17, 90, 88), (17, 91, 88), (17, 91, 88, 0, 17, 90, 88, 255)),
+    (4, (17, 42, 91, 255), None, (17, 17, 17, 42, 91, 91, 91, 255)),
+])
+def test_verify_png_normalizes_channel_layout_and_preserves_alpha(color, samples, color_key, rgba):
+    def frame(color_type, row, transparency=b""):
+        header = png_chunk(b"IHDR", struct.pack(">IIBBBBB", 2, 1, 8, color_type, 0, 0, 0))
+        return (gp.PNG_MAGIC + header + transparency + png_chunk(b"IDAT", zlib.compress(b"\x00" + bytes(row)))
+                + png_chunk(b"IEND", b""))
+
+    trns = png_chunk(b"tRNS", struct.pack(">" + "H" * len(color_key), *color_key)) if color_key else b""
+    signature = gp.capture_png_signature(frame(color, samples, trns))
+    assert signature == gp.capture_png_signature(frame(6, rgba))
+    assert signature != gp.capture_png_signature(frame(6, (*rgba[:-1], rgba[-1] ^ 1)))
 
 
 # ---------------------------------------------------------------- scripts/g3-poses.ps1 -Exe against a stand-in player

@@ -317,12 +317,66 @@ def parse_player_log(text: str, run_id: str) -> dict:
     }
 
 
-def capture_png_size(data: bytes) -> tuple[int, int] | None:
-    """Return the IHDR dimensions after validating the player's PNG through its filtered pixel rows."""
+def unfilter_png_row(filtered: bytearray, previous: bytes | bytearray, channels: int) -> bytearray | None:
+    filter_type = filtered[0]
+    if filter_type > 4:
+        return None
+    row = filtered[1:]
+    if filter_type == 0:
+        return row
+    if filter_type == 2:
+        return bytearray((sample + up) & 255 for sample, up in zip(row, previous))
+    for i, sample in enumerate(row):
+        left = row[i - channels] if i >= channels else 0
+        if filter_type == 1:
+            predictor = left
+        elif filter_type == 3:
+            predictor = (left + previous[i]) // 2
+        else:
+            up = previous[i]
+            upper_left = previous[i - channels] if i >= channels else 0
+            left_distance = abs(up - upper_left)
+            up_distance = abs(left - upper_left)
+            diagonal_distance = abs(left + up - 2 * upper_left)
+            if left_distance <= up_distance and left_distance <= diagonal_distance:
+                predictor = left
+            elif up_distance <= diagonal_distance:
+                predictor = up
+            else:
+                predictor = upper_left
+        row[i] = (sample + predictor) & 255
+    return row
+
+
+def png_row_rgba(row: bytearray, width: int, channels: int, transparent: bytes | None) -> bytearray:
+    if channels == 4:
+        return row
+    rgba = bytearray(width * 4)
+    if channels == 3:
+        rgba[0::4] = row[0::3]
+        rgba[1::4] = row[1::3]
+        rgba[2::4] = row[2::3]
+    else:
+        gray = row[::channels]
+        rgba[0::4] = rgba[1::4] = rgba[2::4] = gray
+    rgba[3::4] = row[1::2] if channels == 2 else b"\xff" * width
+    if transparent is not None:
+        for i in range(0, len(rgba), 4):
+            if rgba[i:i + 3] == transparent:
+                rgba[i + 3] = 0
+    return rgba
+
+
+def capture_png_signature(data: bytes) -> tuple[tuple[int, int], bytes] | None:
+    """Validate a player PNG and fingerprint its dimensions and unfiltered RGBA pixels."""
     if not data.startswith(PNG_MAGIC):
         return None
     view = memoryview(data)
     inflater = zlib.decompressobj()
+    pixels = hashlib.sha256()
+    previous = b""
+    filtered = bytearray()
+    transparent = None
     offset = len(PNG_MAGIC)
     stride = expected = decoded = 0
     in_idat = after_idat = False
@@ -344,6 +398,13 @@ def capture_png_size(data: bytes) -> tuple[int, int] | None:
                 return None
             stride = 1 + width * channels
             expected = stride * height
+        elif kind == b"tRNS":
+            if in_idat or transparent is not None or channels not in (1, 3) or length != 2 * channels:
+                return None
+            samples = struct.unpack(">" + "H" * channels, payload)
+            if max(samples) > 255:
+                return None
+            transparent = bytes(samples) * (3 if channels == 1 else 1)
         elif kind == b"IDAT":
             if after_idat:
                 return None
@@ -351,21 +412,31 @@ def capture_png_size(data: bytes) -> tuple[int, int] | None:
             pending = payload
             try:
                 while True:
-                    rows = inflater.decompress(pending, min(block_size, expected - decoded + 1))
-                    if inflater.unused_data or decoded + len(rows) > expected:
+                    block = inflater.decompress(pending, min(block_size, expected - decoded + 1))
+                    if inflater.unused_data or decoded + len(block) > expected:
                         return None
-                    # Every row starts with a filter byte, including rows split across inflate blocks.
-                    if max(rows[(-decoded) % stride::stride], default=0) > 4:
-                        return None
-                    decoded += len(rows)
+                    # A scanline can span inflate blocks or IDAT chunks. Hash it once it is complete.
+                    start = 0
+                    while start < len(block):
+                        end_of_row = min(start + stride - len(filtered), len(block))
+                        filtered.extend(block[start:end_of_row])
+                        start = end_of_row
+                        if len(filtered) == stride:
+                            row = unfilter_png_row(filtered, previous or bytes(stride - 1), channels)
+                            if row is None:
+                                return None
+                            pixels.update(png_row_rgba(row, width, channels, transparent))
+                            previous = row
+                            filtered.clear()
+                    decoded += len(block)
                     pending = inflater.unconsumed_tail
-                    if not pending and (len(rows) < block_size or inflater.eof):
+                    if not pending and (len(block) < block_size or inflater.eof):
                         break
             except zlib.error:
                 return None
         elif kind == b"IEND":
             if length == 0 and end + 4 == len(data) and inflater.eof and decoded == expected:
-                return width, height
+                return (width, height), pixels.digest()
             return None
         else:
             if not kind.isalpha() or not kind[2:3].isupper() or not kind[:1].islower():
@@ -393,16 +464,15 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
         except OSError:
             bad_png.append(n)
             continue
-        size = capture_png_size(data)
-        if size is None:
+        signature = capture_png_signature(data)
+        if signature is None:
             bad_png.append(n)
             continue
-        png_sizes[n] = size
-        h = hashlib.md5(data).hexdigest()
-        if h in seen:
-            dups.append(f"{n} == {seen[h]}")
+        png_sizes[n] = signature[0]
+        if signature in seen:
+            dups.append(f"{n} == {seen[signature]}")
         else:
-            seen[h] = n
+            seen[signature] = n
     log = parse_player_log(log_text, run_id)
     manifest = None
     mpath = out_dir / MANIFEST_NAME

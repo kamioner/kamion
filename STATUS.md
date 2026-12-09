@@ -5749,3 +5749,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 5. Na archiwalnym High clear/overcast po zmianie oba polecenia dają komplet 0/2 JPEG, obie partie mieszane 1/1 i dwa obce ID 1/0. Zdrowe JPEG mają SHA-256 zgodny z kontrolą, pełne montaże są bajtowo zgodne z bazą. Obejrzano PNG przed/po.
 - Raport, sonda i dowody skopiowane do centralnych artefaktów; zgodność SHA-256 wszystkich 73 plików. Unity, import i przebudowy kafli: 0. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b849-s25` z kontrolą High clear i overcast według `artifacts/codex-b849-s25/WYNIKI.md`.
+
+## codex-b851-s25 · duplikaty pikseli Gate 3
+
+- Krok 1. Przeczytano zasady, ADR 0246, rundę 222 i raport B-372. Raporty, HANDOVER i kod wskazują otwarte B-851. Weryfikator oblicza MD5 pliku po walidacji PNG.
+- Następny krok po dodaniu przypadków regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py -k identical_pixels`.
+
+- Krok 2. Próba wykazała 6 fałszywych akceptacji dla zmiany kompresji, podziału IDAT i filtrów w clear oraz overcast. Kontrole kopii bajtowej i zmienionego piksela zaliczyły 4/4. Log w `artifacts/codex-b851-s25/dowody/pytest-przed.log`.
+- Następny krok po wdrożeniu dekodowania filtrów: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py`.
+
+- Krok 3. `verify` porównuje wymiary, układ kanałów i SHA-256 próbek po odwróceniu wszystkich pięciu filtrów, z zachowaniem walidacji strumienia. Testy celowane G3: 82 zaliczone i 6 pominiętych przez warunek POSIX. Zaktualizowano ADR 0246.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio, perf i próba High przed/po.
+
+- Krok 4. Próba na wejściach rundy 222 ujawniła zmianę reprezentacji: obie rekompresje zapisano jako RGB, a 10 pozostałych PNG jako RGBA z alfą 255. Porównanie układu kanałów pomijałoby przypadek z rundy 222.
+- Następny krok po ujednoliceniu do RGBA: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py`.
+
+- Krok 5. Weryfikator sprowadza piksele do RGBA i uwzględnia alfę oraz klucze przezroczystości. Na wejściach rundy 222 próba izolowanego CLI daje clear i overcast: osobny kadr 0→0, kopia bajtowa 6→6, rekompresja 0→6. Obejrzano cztery plansze.
+- Następny krok: `Get-Content artifacts/codex-b851-s25/dowody/pytest-*.log -Tail 10`, potem raport i kopia dowodów do centralnych artefaktów.
+
+- Krok 6. Gate 3: 311 zaliczonych, 6 pominiętych przez warunek POSIX. GIS 77/77, audio 695/695 z ostrzeżeniem Welcha, perf 288/288. `git diff --check` czysty. Raport i dowody skopiowano do centralnych artefaktów, zgodność SHA-256 dla 13 plików.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b851-s25`, potem `pwsh scripts/g3-poses.ps1 -Exe <Kamion.exe> -Tier High -Only 1-2 -Lighting clear,overcast` według `artifacts/codex-b851-s25/WYNIKI.md`. Kafle do odświeżenia: lista pusta.

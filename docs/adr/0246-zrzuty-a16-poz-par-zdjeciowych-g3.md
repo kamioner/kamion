@@ -99,11 +99,15 @@ Skrypt (bez adb, bez Unity; zestaw parametrów `-Exe` wyklucza `-Serial`/`-Build
 launchery ADR 0261 — rozmiar okna nie wpływa na kadr (render poza ekranem). Czeka na `[G3POSE] DONE` w logu, po
 `-TimeoutSeconds` (900 s, WORKING_VALUE) zabija proces (TIMEOUT); gracza, który nie zamknął się 20 s po DONE, zamyka sam.
 Linia poleceń i werdykt pochodzą z `scripts/g3_poses.py` (`winargs`, `verify`): exit 6, gdy brakuje PNG / PNG jest
-uszkodzony lub nieczytelny / dwa kadry identyczne (MD5) / brak lub niespójny manifest / brak DONE / linia FAIL lub REFUSED / wyjątek lub
+uszkodzony lub nieczytelny / dwa kadry o identycznych pikselach / brak lub niespójny manifest / brak DONE / linia FAIL lub REFUSED / wyjątek lub
 crash w `Player.log` (`\w*Exception`, `Crash!!!`, `Shader error`) / kod wyjścia gracza ≠ 0 / TIMEOUT.
 Kontrola B-372 obejmuje bloki i ich CRC, koniec pliku oraz pełne rozpakowanie i sprawdzenie wierszy pikseli.
 Obsługiwany format zrzutu to 8-bitowy PNG bez przeplotu, z kanałami RGB lub skali szarości, z alfą lub bez.
 Nazwy odrzuconych plików trafiają do `badPng`.
+Kontrola B-851 porównuje w obrębie jednego przebiegu wymiary i SHA-256 pikseli po odwróceniu filtrów PNG
+i sprowadzeniu kanałów do RGBA. RGB i RGBA o pełnej nieprzezroczystości mają ten sam podpis. Wartość alfy i klucz
+przezroczystości wpływają na podpis. Kompresja, podział IDAT i wybór filtrów nie zmieniają wyniku.
+Obie nazwy duplikatu trafiają do `duplicateFrames`.
 Kontrola B-424 wymaga, aby `lighting` w manifeście `kamion/g3-poses-capture/1` zawierało rozpoznany preset
 i było identyczne z `--lighting`. Brak, nieznana wartość i rozbieżność mają osobne komunikaty w `problems`.
 Kontrola B-476 porównuje wymiary z IHDR poprawnego PNG z `shots[].width` i `shots[].height` wpisu o tej samej
