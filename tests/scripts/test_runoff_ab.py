@@ -229,7 +229,56 @@ def test_runoff_cli_reports_corrupt_path_and_keeps_valid_metrics(runoff_pair, si
     }
     diagnostic, = result.stderr.splitlines()
     bad_path = on.parent / side / f"{broken}.png"
-    assert diagnostic.startswith(f"{broken}: cannot read PNG {bad_path}: ")
+    assert diagnostic.startswith(f"{broken}: cannot read {side} PNG {bad_path}: ")
+
+
+@pytest.mark.parametrize("role", ["on", "off"])
+@pytest.mark.parametrize(
+    ("defect", "reason"),
+    [
+        ("missing-iend", "missing PNG IEND chunk"),
+        ("iend-crc", "PNG IEND chunk CRC mismatch"),
+        ("idat-crc", "PNG IDAT chunk CRC mismatch"),
+        ("bmp", "invalid signature"),
+    ],
+)
+def test_runoff_cli_checks_png_structure_and_keeps_valid_pair(runoff_pair, role, defect, reason):
+    on, off, camera = runoff_pair
+    cmd = [sys.executable, "-B", str(SCRIPT), str(on), str(off)]
+    control = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    assert control.stderr == ""
+
+    broken = "photo_P11-063"
+    for folder in (on, off):
+        source = folder / f"{camera}.png"
+        target = folder / f"{broken}.png"
+        data = bytearray(source.read_bytes())
+        if folder.name == role:
+            if defect == "bmp":
+                with Image.open(source) as image:
+                    image.save(target, format="BMP")
+                continue
+            if defect == "missing-iend":
+                del data[-12:]
+            elif defect == "iend-crc":
+                data[-1] ^= 1
+            else:
+                offset = 8
+                while True:
+                    length, chunk = struct.unpack_from(">I4s", data, offset)
+                    offset += length + 12
+                    if chunk == b"IDAT":
+                        data[offset - 1] ^= 1
+                        break
+        target.write_bytes(data)
+
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    assert result.returncode == 1
+    assert result.stdout == control.stdout
+    diagnostic, = result.stderr.splitlines()
+    bad_path = on.parent / role / f"{broken}.png"
+    assert diagnostic.startswith(f"{broken}: cannot read {role} PNG {bad_path}: ")
+    assert reason in diagnostic
 
 
 def test_runoff_cli_checks_dimensions_and_keeps_valid_metrics(tmp_path):

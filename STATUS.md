@@ -5825,3 +5825,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki. WYNIKI.md, planszę, logi i sondę skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 51 plików.
 - Następny krok lidera po publikacji #12: git merge --no-ff codex-b859-s25 i kontrola istniejącego importu High clear i overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-b861-s25 · B-861
+
+- Krok 1. Przeczytano reguły, ADR 0022 i 0196 oraz raport rundy 227. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-861. `runoff_ab.py` ogranicza obecnie wejście według rozszerzenia, z ogólnym dekoderem Pillow.
+- Następny krok: wdrożyć walidację struktury obu ról, następnie `git diff -- scripts/runoff_ab.py tests/scripts/test_runoff_ab.py docs/adr/0022-world-pbr-materials-wires-overlaps.md`.
+
+- Krok 2. Dodano wspólną walidację struktury przed dekodowaniem PNG, diagnostykę z rolą oraz osiem przypadków regresji. ADR 0022 opisuje obsługę wadliwego wejścia.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_runoff_ab.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda przed/po na archiwalnych kadrach Dojlid High clear i overcast potwierdziła 16 odrzuceń i dwie identyczne kontrole. Obejrzano planszę. Testy zacieków i cztery bramki GIS: 149 zaliczonych. Perf: 288 zaliczonych.
+- Następny krok po zakończeniu audio: `Get-Content artifacts/codex-b861-s25/dowody/pytest-audio.log -Tail 10`, następnie publikacja raportu i porównanie SHA-256 dowodów.
+
+- Krok 4. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki. WYNIKI.md i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 8 plików. Świeże rendery pozostają do odbioru przez lidera. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b861-s25`, potem kontrola Unity na istniejącym imporcie Dojlid według `artifacts/codex-b861-s25/WYNIKI.md`.
