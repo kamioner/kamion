@@ -5644,3 +5644,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na kopii 81 wpisów wykonano 24 wywołania CLI. Wszystkie 9 odrzuconych prób po poprawce zachowało SHA-256. Poprawne wejście zachowało 90 m dla Knyszyna-W. Obejrzano PNG pomiarów i archiwalną parę High. Raport i dowody skopiowano do centralnych artefaktów.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b836-s25`, potem odbiór na istniejącym imporcie według artifacts/codex-b836-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-b840-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 216 i ADR 0333. Raporty i HANDOVER nie potwierdzają wdrożenia B-840. Czytnik po przeliczeniu `t_s` od razu wybiera okno, bez sprawdzania kolejności.
+- Następny krok. Dodać regresję CLI i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py -k backwards`.
