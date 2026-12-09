@@ -5649,3 +5649,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, anti-slop, HANDOVER i raport rundy 216. Baza audytu `c5caab1bf`, gałąź `codex-backlog-r217-s25`.
 - Następny krok. `rg -n '^(def|class)|argparse' tools/telemetry tools/rendering tools/blender/truck scripts` i porównanie kandydatów z wcześniejszymi WYNIKI.md.
+
+- Krok 2. Przeszukano 1323 raporty, z kompletem 207 rund 10–216. Sondy potwierdziły stary PASS po ucięciu pierwszego zrzutu telefonu w Gate 3 i SNR 20,5 → 37,2 dB przy zaakceptowanym ucięciu danych WAV w ADPCM.
+- Następny krok. Sprawdzić `Get-Content artifacts/codex-backlog-r217-s25/dowody/pytest-*.log -Tail 4` i domknąć WYNIKI.md z kryteriami odbioru.
