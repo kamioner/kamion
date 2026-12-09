@@ -5766,3 +5766,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Weryfikator sprowadza piksele do RGBA i uwzględnia alfę oraz klucze przezroczystości. Na wejściach rundy 222 próba izolowanego CLI daje clear i overcast: osobny kadr 0→0, kopia bajtowa 6→6, rekompresja 0→6. Obejrzano cztery plansze.
 - Następny krok: `Get-Content artifacts/codex-b851-s25/dowody/pytest-*.log -Tail 10`, potem raport i kopia dowodów do centralnych artefaktów.
+
+- Krok 6. Gate 3: 311 zaliczonych, 6 pominiętych przez warunek POSIX. GIS 77/77, audio 695/695 z ostrzeżeniem Welcha, perf 288/288. `git diff --check` czysty. Raport i dowody skopiowano do centralnych artefaktów, zgodność SHA-256 dla 13 plików.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b851-s25`, potem `pwsh scripts/g3-poses.ps1 -Exe <Kamion.exe> -Tier High -Only 1-2 -Lighting clear,overcast` według `artifacts/codex-b851-s25/WYNIKI.md`. Kafle do odświeżenia: lista pusta.
