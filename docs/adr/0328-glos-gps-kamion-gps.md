@@ -158,3 +158,8 @@ fizycznego końca pliku. Kontrola wykrywa również ucięcie po pełnym pakiecie
 FFmpeg przerywa dekodowanie WAV po błędzie wejścia. Obie kontrole dotyczą miksu mono,
 kanałów źródłowych i spektrogramu. Audyt zgłasza nazwę wadliwego pliku i przyczynę na
 stderr, zwraca kod 1 i zapisuje rekordy oraz spektrogramy pozostałych klipów.
+
+Od B-882 audyt przed dekodowaniem porównuje także zadeklarowany koniec kontenera RIFF/RIFX
+z fizycznym rozmiarem pliku. Przekroczenie końca pliku daje kod 1 z nazwą WAV i oboma
+rozmiarami. Audyt zachowuje szczegółową diagnostykę uciętego bloku `data` oraz obsługę
+WAV strumieniowego z rozmiarem `0xFFFFFFFF`.
