@@ -22,6 +22,7 @@ import math
 import re
 import subprocess
 import sys
+from decimal import Decimal
 from pathlib import Path, PureWindowsPath
 
 import numpy as np
@@ -31,6 +32,9 @@ from PIL import Image, ImageDraw, ImageFont
 ALBEDO_LO, ALBEDO_HI = 30, 240          # docs/06 section 2: sRGB albedo range (no pure black / pure white)
 ALBEDO_FAIL_FRAC, ALBEDO_WARN_FRAC = 0.05, 0.01   # share of texels outside the range per material
 TEXEL_BAND = (100.0, 1500.0)            # texels per metre of any corridor material (mean, area weighted)
+# Gate3Audit.F exports 0.###. Allow one last-place unit for the accumulated weighted mean.
+TEXEL_EXPORT_STEP = Decimal("0.001")
+TEXEL_STAT_FIELDS = ("texel_per_m_min", "texel_per_m_mean", "texel_per_m_max")
 TEX_MAX_DIM = 2048                      # no world texture larger than this after the Android max-size override
 UNCOMPRESSED_BPP, UNCOMPRESSED_MIN_DIM = 24, 256   # a >= 24 bpp texture larger than 256 px on Android = not compressed
 # Prototypes whose origin is not at their base on purpose (mounted on a pole / facade / gantry / hanging): a floating
@@ -263,16 +267,16 @@ def draw_histogram(h: np.ndarray, path: Path):
 
 
 def check_texel(audit: dict) -> dict:
-    rows, exempt, coverage_errors = [], [], []
+    rows, exempt, coverage_errors, statistic_errors = [], [], [], []
     for m in audit["materials"]:
         if not m["base_map"]:
             continue
         if TEXEL_EXEMPT.search(m["name"]):
             exempt.append(m["name"])
             continue
+        material = {"name": m["name"], "path": m.get("path", ""), "base_map": m["base_map"]}
         if m["area_m2"] <= 0:
-            row = {"name": m["name"], "path": m.get("path", ""), "base_map": m["base_map"],
-                   "reason": "no_measurement_area"}
+            row = dict(material, reason="no_measurement_area")
             # Gate3Audit exports the shader name but does not export the World PBR UV keywords.
             if m.get("shader") == "Kamion/World Surface":
                 row["projection"] = "world_planar"
@@ -280,15 +284,32 @@ def check_texel(audit: dict) -> dict:
                 row["projection"] = "undetermined"
             coverage_errors.append(row)
             continue
-        d = float(m["texel_per_m_mean"])
-        rows.append({"name": m["name"], "mean": round(d, 1), "min": round(m["texel_per_m_min"], 1), "max": round(m["texel_per_m_max"], 1),
-                     "area_m2": round(m["area_m2"], 1), "status": "PASS" if TEXEL_BAND[0] <= d <= TEXEL_BAND[1] else "FAIL"})
+        invalid_fields = []
+        for field in TEXEL_STAT_FIELDS:
+            value = m.get(field)
+            if (type(value) not in (int, float) or value < 0
+                    or (type(value) is float and not math.isfinite(value))):
+                invalid_fields.append(field)
+        if invalid_fields:
+            statistic_errors.append(dict(material, fields=invalid_fields, reason="expected finite nonnegative JSON numbers"))
+            continue
+        minimum, mean, maximum = (m[field] for field in TEXEL_STAT_FIELDS)
+        if (minimum > maximum
+                or (minimum > mean and Decimal(str(minimum)) - Decimal(str(mean)) > TEXEL_EXPORT_STEP)
+                or (mean > maximum and Decimal(str(mean)) - Decimal(str(maximum)) > TEXEL_EXPORT_STEP)):
+            statistic_errors.append(dict(material, fields=list(TEXEL_STAT_FIELDS),
+                                         reason="expected min <= mean <= max within exporter precision",
+                                         min=minimum, mean=mean, max=maximum))
+            continue
+        rows.append({"name": m["name"], "mean": round(mean, 1), "min": round(minimum, 1), "max": round(maximum, 1),
+                     "area_m2": round(m["area_m2"], 1), "status": "PASS" if TEXEL_BAND[0] <= mean <= TEXEL_BAND[1] else "FAIL"})
     fails = [r for r in rows if r["status"] == "FAIL"]
-    fail_count = len(fails) + len(coverage_errors)
+    fail_count = len(fails) + len(coverage_errors) + len(statistic_errors)
     return {"verdict": "FAIL" if fail_count else "PASS",
-            "rule": f"each non-exempt corridor material with a base map requires a measurement area and an area-weighted mean inside {TEXEL_BAND} texels/m (WORKING_VALUE; mesh UV area, material tiling and base map size)",
+            "rule": f"each non-exempt corridor material with a base map requires a measurement area, finite nonnegative min/mean/max in order (mean tolerance: {TEXEL_EXPORT_STEP} texels/m), and an area-weighted mean inside {TEXEL_BAND} texels/m (WORKING_VALUE; mesh UV area, material tiling and base map size)",
             "materials_measured": len(rows), "fail": fail_count, "range_failures": len(fails),
-            "coverage_errors": coverage_errors, "exempt": exempt, "exempt_rule": TEXEL_EXEMPT.pattern,
+            "coverage_errors": coverage_errors, "statistic_errors": statistic_errors,
+            "exempt": exempt, "exempt_rule": TEXEL_EXEMPT.pattern,
             "failing": sorted(fails, key=lambda r: r["mean"])[:25],
             "all": sorted(rows, key=lambda r: -r["area_m2"])[:40],
             "untextured_materials": len([m for m in audit["materials"] if not m["base_map"]])}
@@ -893,11 +914,15 @@ def write_md(res: dict, out: Path):
         elif k == "texel_density":
             L += [f"{c['materials_measured']} textured materials measured, {c['untextured_materials']} without a base map, "
                   f"{len(c['exempt'])} exempt, {c['range_failures']} outside the band, "
-                  f"{len(c['coverage_errors'])} without measurement area.", ""]
+                  f"{len(c['coverage_errors'])} without measurement area, "
+                  f"{len(c['statistic_errors'])} with invalid statistics.", ""]
             for r in c["coverage_errors"]:
                 projection = f" (projection: `{r['projection']}`)" if "projection" in r else ""
                 L.append(f"- FAIL {r['name']}: {r['reason']} for material `{r['path'] or '(no asset path)'}` "
                          f"with base map `{r['base_map']}`{projection}")
+            for r in c["statistic_errors"]:
+                fields = ", ".join(r["fields"])
+                L.append(f"- FAIL {r['name']} (`{r['path'] or '(no asset path)'}`), fields `{fields}`: {r['reason']}.")
             L.extend(f"- EXEMPT {name} (`{c['exempt_rule']}`)" for name in c["exempt"])
             for r in c["failing"][:12]:
                 L.append(f"- FAIL {r['name']}: {r['mean']} texel/m (min {r['min']}, max {r['max']}, {r['area_m2']} m2)")
