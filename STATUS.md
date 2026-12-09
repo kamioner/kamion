@@ -6039,3 +6039,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 735/735 z istniejącym ostrzeżeniem Welcha. WYNIKI.md z kryterium odbioru, dowodami i dwiema propozycjami statusu skopiowano do centralnych artefaktów i sprawdzono SHA. Unity 0, lista kafli do odświeżenia pusta.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b881-s25`, potem odbiór Win64 według `artifacts/codex-b881-s25/WYNIKI.md`.
+
+## codex-backlog-r239-s25
+
+- Krok 1. Przeczytano reguły, anti-slop, raport rundy 238 i HANDOVER. Baza 883ed4718. Kolejny wolny identyfikator według rundy 238 to B-885.
+- Następny krok: `git log -8 --oneline -- scripts tools` i selekcja kandydatów offline przed sondami.
