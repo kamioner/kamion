@@ -5850,3 +5850,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Kwalifikacja wymaga tekstu z treścią po `strip()`. Diagnostyka zachowuje wartość wejściową i pomiary. Zaktualizowano ADR 0111.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_photometry.py tests/gis/test_sbs_gate3.py tests/gis/test_sbs_report.py tests/gis/test_sbs_pairs.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie audio, perf i sonda po poprawce.
+
+- Krok 4. Sonda przed/po wykonała 52 kompozycje. Po zmianie 22 wadliwe notatki dają 0 par, a 4 poprawne dają 1 parę. Metryki i podpisy masek zachowały zgodność. Obejrzano obie plansze PNG. Perf: 288 zaliczonych.
+- Następny krok: `Get-Content artifacts/codex-b864-s25/dowody/pytest-sbs-gis.log,artifacts/codex-b864-s25/dowody/pytest-audio.log -Tail 10`, następnie publikacja raportu i weryfikacja kopii.
