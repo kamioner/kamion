@@ -5555,3 +5555,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. PNG16 normalizuje trzy kanały przed odciskiem i pomiarem. Regresje obejmują RGB16, RGBA16, obie pogody, wyniki równoważnych par i ochronę SHA-256. Pakiet testów PNG: 182 zaliczone (19,10 s).
 - Następny krok. Porównać obie wersje na wejściach z rundy 211 i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Budżety GIS: 77 zaliczonych (59,94 s). Archiwalne kopie clear → overcast i overcast → clear przeszły z 0/4/9 na 2/0/0. SHA-256 wszystkich 9 wcześniejszych wyników każdej macierzy zachowane. Obejrzano PNG przed/po.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie pytest z katalogu `tools/perf`.
