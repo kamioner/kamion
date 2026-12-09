@@ -5584,3 +5584,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzenie pięciu sond: wadliwe mono i stereo dają kod 1, `invalid_wav` i puste metryki. Każdy klip odniesienia ma 48 000 ramek. Pięć CSV bez `--strict` i trzy poprawne CSV z `--strict` są identyczne bajtowo przed i po.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie bramki budżetowe GIS i testy w `tools/perf`.
+
+- Krok 5. Pełne audio: 654 zaliczone (210,95 s), jedno ostrzeżenie Welcha. Budżety GIS: 77 zaliczonych (75,84 s). Testy `tools/perf`: 288 zaliczonych (22,83 s). Lokalny bank: 398 WAV-ów, 0 błędów integralności.
+- Następny krok. Sprawdzić raport `Get-Content artifacts/codex-b830-s25/WYNIKI.md`, skopiować dowody do centralnych artefaktów i porównać SHA-256.
