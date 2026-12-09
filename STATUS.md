@@ -6132,3 +6132,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone testy PNG i pomiarów 598, budżety GIS 77, audio 722 z istniejącym ostrzeżeniem Welch, perf 288. Raport i dowody opublikowano centralnie. Zweryfikowano zgodność skrótów 80 kopii i 14 lokalnych odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b892-s25`, potem odbiór High clear i overcast według centralnego `artifacts/codex-b892-s25/WYNIKI.md`.
+
+## codex-b895-s25 · natywne RGB w audycie przewodów
+
+- Krok 1. Runda 244, HANDOVER i historia potwierdzają otwarte B-895. Oba porównania w `wire_gaps.py` korzystają z RGB8. Wspólny odcisk natywnego RGB jest już dostępny.
+- Następny krok po dodaniu regresji to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py -k native_identity`.
