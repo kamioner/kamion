@@ -5675,3 +5675,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Testy po poprawce: audio 683/683, cztery bramki GIS 77/77, tools/perf 288/288, wszystkie kody 0. Audio zgłosiło jedno ostrzeżenie Welch w teście GPS.
 - Następny krok. Uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b842-s25/proba.py','artifacts/codex-b842-s25/dowody','454f7a014')` i obejrzeć PNG.
+
+- Krok 5. Sonda CLI przed i po: cztery próby ucięcia zmieniły kod 0 na 1, legalne WAV zachowały 20,5 i 37,2 dB, a kontrola 37,2 dB. Bank worktree 6/6, kod 0. Obejrzano widma przed/po i archiwalne High clear/overcast. Zweryfikowano SHA-256 64 plików przekazanych do centralnych artefaktów.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b842-s25`, następnie symulacja na banku #12 i kontrola DrivingLab według `artifacts/codex-b842-s25/WYNIKI.md`. Unity w worktree: 0 uruchomień. Kafle do odświeżenia: 0.
