@@ -5527,3 +5527,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Testy z katalogu `tools/perf`: 288 zaliczonych, 19,64 s. Zapisano WYNIKI.md, logi i PNG dla lidera. Kafle do odświeżenia · 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b824-s25`, potem odbiór High clear i overcast według `artifacts/codex-b824-s25/WYNIKI.md`.
+
+## codex-b825-s25 · B-825
+
+- Krok 1. Sprawdzono zasady, ADR 0273, kod, testy, HANDOVER i raporty. W bazie `844a6c74e` jest walidacja monotoniczności, brak kontroli zgodności zegara z czasem klatki. Zapisano punkt odniesienia rundy 210.
+- Następny krok. Wdrożyć opcję w `scripts/stream-report.py`, potem `git diff -- scripts/stream-report.py`.
