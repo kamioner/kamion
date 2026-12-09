@@ -5763,3 +5763,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Przez wgpy.cmd zaliczono 77 testów budżetowych GIS oraz 123 testy celowane. Obejrzano dwie plansze z archiwalnym High clear i overcast. Unity, import i generatory świata: 0 uruchomień.
 - Następny krok po zapisie raportu: `Copy-Item -LiteralPath artifacts/codex-backlog-r223-s25 -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse` i kontrola SHA-256 kopii.
+
+- Krok 5. WYNIKI.md zawiera B-853 i B-854, kryteria odbioru i wskazówki do kontroli High clear/overcast po publikacji #12. Centralną kopię zweryfikowano dla 172 artefaktów. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r223-s25/WYNIKI.md'` i zlecenie obu pozycji na osobnych gałęziach.
