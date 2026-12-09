@@ -5492,3 +5492,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólny walidator używany przed pomiarem łuków. Raporty identyfikują wadliwy ślad i zachowują poprawne próby. Zaktualizowano ADR 0195. Telemetria: 166/166.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 4. Cztery bramki budżetowe GIS zaliczyły 77 testów. Na tych samych CSV r208 porównano raporty przed i po, obejrzano planszę wyników oraz archiwalne kadry DrivingLab High clear i overcast.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
