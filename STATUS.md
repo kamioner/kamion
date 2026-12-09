@@ -6078,3 +6078,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 240, ADR 0240 i 0273. Wybrano do sondy zerowy krok zegara w stream-report oraz składową W pozycji GLB w audycie cieni.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r241-s25/proba.py artifacts/codex-backlog-r241-s25/dowody`.
+
+- Krok 2. Streaming: zatrzymanie jednego kroku daje 0/VERIFIED, całej osi 0/UNVERIFIED. Audyt: VEC2/VEC4 już odrzuca z kodem 2. Potwierdzono inną lukę w tym samym pliku: FLOAT z normalized=true zostawia poprzedni JSON, a UBYTE bez rozszerzenia daje 0/measured.
+- Następny krok: `Get-Content artifacts/codex-backlog-r241-s25/dowody/pytest.log -Tail 8`, obejrzeć PNG i domknąć deduplikację.
