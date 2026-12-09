@@ -5754,3 +5754,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 222 i HANDOVER. Baza `9a0652f9c`, czyste worktree. Zakres to propozycje B-853+ poza generatorami świata, C# gry i skryptami ścieżki #12.
 - Następny krok: `rg -n 'DictReader|isfinite|strict=|zip\(' scripts tools/telemetry tools/pcperf` i porównanie kandydatów z raportami.
+
+- Krok 2. Sprawdzono indeks historycznych raportów i kod. Kandydaci dotyczą niejednoznacznego ID w CSV audytu (ADR 0074) oraz podmiany klatek pomiędzy ID przy zachowaniu rozmiarów i kompletu pogód (ADR 0080).
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r223-s25/proba.py artifacts/codex-backlog-r223-s25/dowody/proby`.
