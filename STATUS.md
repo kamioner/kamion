@@ -5558,3 +5558,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Regresje sprawdzają oba przypadki z rundy 211, pola opcjonalne, równość, błędne wartości i klucze, zapasową próbę oraz tryb archiwalny. Testy D3D: 292 zaliczone (9,60 s).
 - Następny krok. Uruchomić bramki GIS: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Archiwalne próby High/60: obie sprzeczności dają 1/1 + 0/1 i kod 2. Kontrola, obie równości, zapasowa próba i odczyt bez planu dają kod 0. GIS: 77 zaliczonych (58,45 s).
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
