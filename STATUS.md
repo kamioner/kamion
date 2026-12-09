@@ -5819,3 +5819,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Włączono `validate_png_chunks` na tym samym strumieniu przed dekodowaniem tylko w `--compare`. Dodano sześć przypadków regresji obu stron i aneks ADR 0060.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda przed/po potwierdziła 12 odrzuceń, 2 identyczne poprawne kontrole i 6 identycznych pomiarów bez `--compare`. Obejrzano obie plansze High i sprawdzono odciski RGB. Perf: 288 zaliczonych.
+- Następny krok: `Get-Content artifacts/codex-b860-s25/dowody/metryki-gis.log, artifacts/codex-b860-s25/dowody/audio.log` po zakończeniu bieżących procesów, następnie skopiować raport i dowody do centralnych artefaktów.
