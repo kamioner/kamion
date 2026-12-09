@@ -5575,3 +5575,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły projektu, anti-slop, HANDOVER i raport rundy 212. Punkt wyjścia `1779f17ae`, bez lokalnych zmian. Zakres to propozycje offline B-831+, każda w osobnym pliku.
 - Następny krok. `rg -n 'def |^## ' tools/audio/gps/voice_qa.py scripts/gate3_evidence.py tools/pcperf/sweep/analyze.py docs/adr/0266-bramki-budzety-pc.md`.
+
+- Krok 2. Wykluczono pusty audyt GPS (B-305) oraz niepełny dowód procesu (zachowanie opisane w ADR 0266). Do sond CLI wybrano spójność statystyk gęstości tekstur Gate 3 i jednoznaczność tożsamości playera w D83.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r213-s25/proba.py artifacts/codex-backlog-r213-s25/dowody/cli`.
