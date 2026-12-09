@@ -6143,3 +6143,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólny odczyt kadru waliduje strukturę przed dekodowaniem przez Pillow w trybie PNG. Plansze zachowują poprzednią publikację, montaż kontynuuje dla poprawnych kamer. Reguła jest zapisana w ADR 0074.
 - Następny krok to `Get-Content artifacts/codex-b894-s25/dowody/pytest-po.log -Tail 30`, następnie A/B na archiwalnych kadrach High.
+
+- Krok 4. Próba A/B High clear i overcast potwierdziła 4/4 odrzuceń plansz bez zmiany latest.json ani nowych przebiegów, 4/4 odrzuceń przy pustym wyjściu i 8/8 częściowych montaży z takim samym JPEG poprawnej kamery. Obejrzano obie plansze PNG. Perf: 288 zaliczonych.
+- Następny krok to `Get-Content artifacts/codex-b894-s25/dowody/pytest-po.log,artifacts/codex-b894-s25/dowody/pytest-audio.log -Tail 15`, następnie publikacja WYNIKI.md.
