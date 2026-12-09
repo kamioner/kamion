@@ -72,7 +72,7 @@ def test_distinct_frames_rejects_cross_camera_copies(tmp_path, monkeypatch, caps
         if reverse:
             source, copy = copy, source
         messages.append(f"identical frames: camera {source.stem!r} ({source}) and camera {copy.stem!r} ({copy})")
-    assert str(exc.value.code).splitlines() == sorted(messages)
+    assert sorted(str(exc.value.code).splitlines()) == sorted(messages)
     assert report.read_bytes() == before
     assert capsys.readouterr().out == ""
     run_frames(monkeypatch, report, *dirs, strict=False)

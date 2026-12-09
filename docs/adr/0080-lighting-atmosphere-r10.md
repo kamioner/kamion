@@ -53,10 +53,12 @@ kadr z pomiaru. Skrypt zwraca kod 2, wskazuje ID, ścieżkę i przyczynę oraz r
 pozostałych kamer. Tryb ścisły nadal obsługuje JPEG.
 
 **B-698.** W odbiorze pogód stosuj `frames --require-same-cameras --require-sky --require-opaque
---require-distinct-frames <clear> <overcast>`. Ostatnia opcja także wymaga nieprzezroczystości i porównuje
-SHA-256 zdekodowanych pikseli RGB dla każdego ID kamery między katalogami.
-Identyczna para, także po bezstratnym ponownym zapisie PNG, daje kod 1, ID i obie ścieżki, zachowując
-poprzedni JSON. Do ogólnego A/B, w którym identyczne kadry są dopuszczalne, pomiń tę opcję.
+--require-distinct-frames <clear> <overcast>`. Ostatnia opcja także wymaga nieprzezroczystości.
+Do ogólnego A/B, w którym identyczne kadry są dopuszczalne, pomiń tę opcję.
+
+**B-854.** Wykrywanie kopii między katalogami porównuje natywne wymiary i SHA-256 zdekodowanych
+pikseli RGB niezależnie od ID kamery. Identyczna para, także po bezstratnym ponownym zapisie PNG,
+daje kod 1, oba ID i obie ścieżki oraz zachowuje poprzedni JSON.
 
 **B-722.** Opcja `--require-distinct-frames` wymaga również zgodnych natywnych wymiarów dla każdego ID
 kamery między katalogami. Kontrola odbywa się przed skalowaniem. Rozbieżność daje kod 1, podaje ID,

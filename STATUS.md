@@ -5777,3 +5777,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przed poprawką cztery próby kopii pod innym ID zostały przyjęte. Archiwalna zamiana High clear dała kod 0, pokrycie 2/2 w obu katalogach i zapisała 18,45% jako sky_sat overcast. Test samego ID odrzucił kopię ze starszą diagnostyką.
 - Następny krok po poprawce: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py`.
+
+- Krok 3. Klucz kopii obejmuje natywne wymiary i SHA-256 zdekodowanego RGB. Diagnostyka wskazuje oba ID i ścieżki. Zaktualizowano ADR 0080. Testy celowane: 139/139.
+- Następny krok: `Get-Content artifacts/codex-b854-s25/dowody/pytest-gis.log -Tail 10`, potem próby na archiwalnych High clear i overcast, audio i perf.
