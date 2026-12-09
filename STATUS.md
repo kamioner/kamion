@@ -5833,3 +5833,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano wspólną walidację struktury przed dekodowaniem PNG, diagnostykę z rolą oraz osiem przypadków regresji. ADR 0022 opisuje obsługę wadliwego wejścia.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_runoff_ab.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda przed/po na archiwalnych kadrach Dojlid High clear i overcast potwierdziła 16 odrzuceń i dwie identyczne kontrole. Obejrzano planszę. Testy zacieków i cztery bramki GIS: 149 zaliczonych. Perf: 288 zaliczonych.
+- Następny krok po zakończeniu audio: `Get-Content artifacts/codex-b861-s25/dowody/pytest-audio.log -Tail 10`, następnie publikacja raportu i porównanie SHA-256 dowodów.
