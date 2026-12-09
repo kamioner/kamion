@@ -6087,3 +6087,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS: 367 zaliczonych, w tym cztery bramki budżetowe i regresja B-836. Sonda na kopii Knyszyn-W wykazała 15/15 odrzuceń i zachowanie bajtów. Obejrzano schematy oraz archiwalne ujęcia High clear i overcast.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b887-s25/proba.py` z kodami procesów, następnie odczytać końcowe logi audio i perf.
+
+- Krok 5. Procesy sondy potwierdziły 15/15 odrzuceń i zachowanie bajtów katalogu. Audio: 722 zaliczone, jedno ostrzeżenie Welch. Perf: 288 zaliczonych. Centralne WYNIKI.md i dowody sprawdzono przez 12/12 SHA-256, 12/12 linków i parser PowerShell. Świeże kadry i odbiór Unity są UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b887-s25/WYNIKI.md`, potem odbiór na istniejącym imporcie i `git merge --no-ff codex-b887-s25` zgodnie z kolejnością w raporcie.
