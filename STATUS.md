@@ -5696,3 +5696,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 5. Na dwóch trójkach z rundy 218 pełny zestaw daje kod 0 i dwa identyczne pomiary. Brak IEND i błędne CRC dają 1 zamiast 0. Ucięty IDAT nadal daje 1. Wszystkie cztery uszkodzenia zachowują wyłącznie wynik zdrowej kamery.
 - Obejrzano plansze przed i po oraz archiwalną parę High clear/overcast. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b843-s25`, potem WorldC High clear i overcast na istniejącym imporcie według `artifacts/codex-b843-s25/WYNIKI.md`.
+
+## codex-b846-s25 · audyt FastToOff
+
+- Krok 1. Przeczytano zasady, raport rundy 219, ADR 0355 oraz raporty B-682 i B-790. Historia, HANDOVER i kod potwierdzają otwarte B-846. Znacznik `switch_off` przechodzi kontrolę liczby zdarzeń i czasu, ale jego faza oraz zadeklarowany cykl są pomijane.
+- Następny krok po dodaniu regresji. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
