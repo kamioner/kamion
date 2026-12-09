@@ -6109,3 +6109,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dekoder tworzy słownik osobno dla każdego obiektu i odrzuca zduplikowany odkodowany klucz. Błąd wykorzystuje istniejącą ścieżkę `audit_input=FAIL / invalid`.
 - Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`, następnie budżety GIS, audio i perf.
+
+- Krok 3. Gate 3 403 zaliczone i 6 pominiętych, GIS 77 zaliczonych, audio 722 zaliczone z ostrzeżeniem Welch, perf 288 zaliczonych.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b890-s25/proba.py artifacts/codex-b890-s25/dowody/ab`.
