@@ -5982,3 +5982,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pełny przebieg offline: 256 testów telemetrii i GIS, w tym 77 budżetowych. Audio: 695 zaliczonych, jedno istniejące ostrzeżenie Welcha. Perf z `tools/perf`: 288 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b876-s25/dowody.py` po przygotowaniu weryfikatora dowodów.
+
+- Krok 5. Sprawdzono cztery zestawy rundy 234, archiwalny ślad playera Win64 40 t i dwie jego mutacje, obejrzano plansze DrivingLab High clear i overcast. WYNIKI.md, pomiary, wejścia i logi skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 81 kopii i 18 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b876-s25` i odbiór śladów oraz kadrów według WYNIKI.md.
