@@ -5864,3 +5864,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy kontrastu i cztery bramki budżetowe GIS: 178 zaliczonych, w tym 16 nowych prób kontenera.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b866-s25/proba.py`, następnie testy perf i audio oraz obejrzenie plansz.
+
+- Krok 4. Na archiwalnych kadrach `dw671-tykocin-03` High clear i overcast z syntetycznymi maskami wszystkie 16 prób zmieniło kod 0 na 1. Pokrycie zmienionej pogody spadło z 2/2 do 1/2, druga pogoda i metryki zdrowej pary pozostały identyczne. Obejrzano obie plansze PNG.
+- Następny krok po testach perf i audio: `Get-Content artifacts/codex-b866-s25/dowody/pytest-perf.log,artifacts/codex-b866-s25/dowody/pytest-audio.log -Tail 10`, opublikować WYNIKI.md i porównać SHA-256 po skopiowaniu dowodów.
