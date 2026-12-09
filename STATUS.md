@@ -6154,3 +6154,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 245, historię odbioru w HANDOVER i ADR-y 0060 oraz 0080. Wybrano do sprawdzenia kolejność i powtarzalność `tRNS` w ścisłym pomiarze światła na kopiach archiwalnych klatek High.
 - Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r246-s25/proba.py` po zapisaniu sondy.
+
+- Krok 2. Sonda High clear i overcast dała 4/6 zaliczeń dla wadliwej kolejności lub liczby bloków `tRNS`. Przy późnym bloku pełny odczyt ujawnił 10 480 i 41 712 przezroczystych pikseli. Obejrzano obie plansze. Materiał do deduplikacji obejmuje 243 dostępne rundy do 245.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_png_structure.py tests/gis/test_light_metrics_b658.py tests/gis/test_light_metrics_b698.py`.
