@@ -5624,3 +5624,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda wykonała 28 wywołań CLI na kopiach 27 tabel i 610 manifestów. Poprawne wejście odtworzyło 275 wpisów bajt w bajt. Wszystkie powtórzone nagłówki po poprawce dały kod 1 przed zapisem.
 - Następny krok. Obejrzeć `artifacts/codex-b835-s25/dowody/{przed,po,archiwum-high}.png` i zebrać logi pytest.
+
+- Krok 5. Obejrzano plansze przed i po oraz archiwalne kadry High clear i overcast. Przygotowano roboczy raport i polecenie ponowienia sondy dla lidera.
+- Następny krok. Sprawdzić `Get-Content -Tail 6 artifacts/codex-b835-s25/dowody/pytest-*.log` po zakończeniu bieżących testów.
