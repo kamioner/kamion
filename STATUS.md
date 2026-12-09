@@ -5825,3 +5825,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki. WYNIKI.md, planszę, logi i sondę skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 51 plików.
 - Następny krok lidera po publikacji #12: git merge --no-ff codex-b859-s25 i kontrola istniejącego importu High clear i overcast według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-b862-s25 · B-862
+
+- Krok 1. Sprawdzono zasady, raport rundy 227, ADR 0022, HANDOVER i historię skryptu. B-862 jest otwarte. Tryb odbiorowy grupuje całe trójki, więc przepuszcza kopię samego kadru on.
+- Następny krok: `git diff -- scripts/wire_gaps.py tests/scripts/test_wire_gaps.py docs/adr/0022-world-pbr-materials-wires-overlaps.md` po dodaniu kontroli RGB roli on i regresji.
