@@ -228,7 +228,7 @@ def frames(dirs, out_json, require_same_cameras=False, require_sky=False, *,
             rgb = load_rgb(path, require_opaque=require_opaque or require_distinct_frames)
             if require_distinct_frames:
                 with path.open("rb") as stream:
-                    fingerprint = native_rgb_signature(rgb, path, is_16bit_png(stream), match_rgb8=True)
+                    fingerprint = native_rgb_signature(rgb, path, is_16bit_png(stream))
                 first_path = seen.get(fingerprint)
                 if first_path is None:
                     seen[fingerprint] = path

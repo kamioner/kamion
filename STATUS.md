@@ -5936,3 +5936,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólny walidator sprawdza zakończenie jednego strumienia i rozmiar danych obrazu w blokach do 64 KiB. 33 testy walidatora zaliczone.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b871-s25/proba.py po`. Potem uruchomić testy klientów i cztery bramki budżetowe.
+
+- Krok 4. Sonda po zmianie odrzuca 4/4 ucięcia i 2/2 błędne sumy, z zachowaniem zdrowej kamery. Obejrzano obie plansze. W tagowanej kontroli oświetlenia usunięto argument `match_rgb8` pozostawiony przez konflikt interfejsów B-869 i B-870. Aktualna funkcja zawsze stosuje tę regułę.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py`, następnie pełny zestaw klientów i GIS.
