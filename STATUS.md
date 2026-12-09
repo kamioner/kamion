@@ -5604,3 +5604,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy D83: 113 zaliczonych (24,44 s), w tym 26 regresji B-832. Macierz obejmuje 3 pola, 4 zapisy duplikatu, 2 rodzaje raportu, próbę z limitem FPS i wspólny przypadek B-785.
 - Następny krok. Uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
+
+- Krok 4. Powtórzono CLI przed i po na wejściach rundy 213. Obejrzano obie plansze i archiwalny High clear/overcast. Poprawna kontrola i jawnie mieszana seria zachowały bajtowo identyczne CSV i fit.json, a wszystkie źródłowe raporty i metadane zachowały SHA-256.
+- Następny krok. Uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`, cztery zestawy GIS, skrypt audio i pytest w `tools/perf`.
