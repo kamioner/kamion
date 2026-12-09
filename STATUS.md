@@ -5481,3 +5481,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. `tools/perf` zaliczył 288 testów w 22,17 s. WYNIKI.md zawiera macierz przed/po, dowody, propozycje wpisów i procedurę kontroli świeżych kadrów. Kafle do odświeżenia · 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b821-s25`, potem odbiór High clear i overcast na istniejącym imporcie według `artifacts/codex-b821-s25/WYNIKI.md`.
+
+## codex-b822-s25 · B-822
+
+- Krok 1. Runda 208, HANDOVER i ADR 0049 potwierdzają lukę. Na bazie `7d5c80f70` B-720 grupuje po parze kadr–maska, więc podmiana samego kadru przechodzi.
+- Następny krok po dodaniu prób regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`
