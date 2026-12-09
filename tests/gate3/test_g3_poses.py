@@ -555,7 +555,6 @@ def test_cli_verify_manifest_dimensions(tmp_path, capsys, monkeypatch, actual, r
 
 
 @pytest.mark.parametrize("lighting", ["clear", "overcast"])
-@pytest.mark.parametrize("lighting", ["clear", "overcast"])
 @pytest.mark.parametrize("case", [
     "reordered", "swapped", "id_mismatch", "index_mismatch", "id_missing", "index_missing",
     "id_number", "id_null", "index_string", "index_float", "index_bool", "index_null",

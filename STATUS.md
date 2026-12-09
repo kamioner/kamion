@@ -6047,3 +6047,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Weryfikator kojarzy wpisy OK i TIMEOUT po oczekiwanej nazwie PNG oraz sprawdza typ i wartość id i index. Dodano regresje CLI dla obu pogód i udokumentowano kontrakt w ADR 0246.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Skorygowano zdublowany dekorator parametryzacji. Ponowna próba archiwalna w obu pogodach daje kod 0 dla kontroli oraz 6 po zamianie, 2 PNG i 4 diagnozy pól na pogodę. Zweryfikowano SHA-256 PNG i logów oraz obejrzano plansze High clear i overcast.
+- Następny krok: `Get-Content artifacts/codex-b883-s25/pytest*.log -Tail 12` po zakończeniu testów.
