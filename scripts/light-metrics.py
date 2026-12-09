@@ -25,6 +25,7 @@ With --require-distinct-frames, frames must be opaque and each camera's native d
 must match across directories. A frame matching both native dimensions and decoded RGB
 pixels of another frame is rejected regardless of directory or camera ID. A mismatch or duplicate
 exits with code 1 before reporting or writing the JSON.
+Files named .png must also pass PNG chunk validation before measurement.
 """
 import hashlib
 import json
@@ -184,8 +185,15 @@ def require_matching_dimensions(inputs):
     references = {}
     for _, paths in inputs:
         for name, path in paths.items():
-            with Image.open(path) as source:
-                width, height = source.size
+            try:
+                with path.open("rb") as stream:
+                    if path.suffix.lower() == ".png":
+                        validate_png_chunks(stream)
+                        stream.seek(0)
+                    with Image.open(stream) as source:
+                        width, height = source.size
+            except (OSError, ValueError) as exc:
+                raise SystemExit(f"camera {name!r}: {path}: {exc}") from exc
             ref_path, ref_width, ref_height = references.setdefault(name, (path, width, height))
             if (width, height) != (ref_width, ref_height):
                 raise SystemExit(f"camera {name!r}: native frame dimensions differ: "

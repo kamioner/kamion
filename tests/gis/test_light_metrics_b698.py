@@ -1,5 +1,6 @@
-"""Regression tests for duplicate frames in strict weather comparisons."""
+"""Regression tests for strict weather comparisons."""
 
+import hashlib
 import runpy
 import sys
 from pathlib import Path
@@ -182,3 +183,62 @@ def test_distinct_frames_uses_native_colors_after_opacity(tmp_path, monkeypatch,
     else:
         run_frames(monkeypatch, report, clear, overcast)
         assert report.exists()
+
+
+@pytest.mark.parametrize("weather", ["clear", "overcast"])
+@pytest.mark.parametrize(("damage", "reason"), [
+    ("missing IEND", "missing PNG IEND chunk"),
+    ("IEND", "PNG IEND chunk CRC mismatch"),
+    ("IDAT", "PNG IDAT chunk CRC mismatch"),
+    ("BMP", "expected a PNG image (invalid signature)"),
+])
+def test_distinct_frames_rejects_bad_png_before_measurement(
+        tmp_path, monkeypatch, capsys, weather, damage, reason):
+    clear, overcast = (tmp_path / name for name in ("clear", "overcast"))
+    for directory, value in ((clear, 180), (overcast, 210)):
+        directory.mkdir()
+        Image.new("RGB", (800, 100), (value,) * 3).save(directory / "route-a.PNG")
+    frame = tmp_path / weather / "route-a.PNG"
+    if damage == "BMP":
+        Image.new("RGB", (800, 100), (180,) * 3).save(frame, format="BMP")
+    else:
+        data = bytearray(frame.read_bytes())
+        if damage == "missing IEND":
+            del data[-12:]
+        else:
+            kind = data.index(damage.encode(), 12)
+            length = int.from_bytes(data[kind - 4:kind], "big")
+            data[kind + 4 + length] ^= 1
+        frame.write_bytes(data)
+    previous = tmp_path / "previous.json"
+    previous.write_bytes(b'[{"previous": true}]')
+    digest = hashlib.sha256(previous.read_bytes()).digest()
+    fresh = tmp_path / "fresh.json"
+
+    def unexpected_resize(*args):
+        pytest.fail("resampling before validation")
+
+    monkeypatch.setattr(Image.Image, "resize", unexpected_resize)
+    for report in (previous, fresh):
+        with pytest.raises(SystemExit) as exc:
+            run_frames(monkeypatch, report, clear, overcast)
+        assert exc.value.code == f"camera 'route-a': {frame}: {reason}"
+    assert hashlib.sha256(previous.read_bytes()).digest() == digest
+    assert not fresh.exists()
+    assert capsys.readouterr().out == ""
+
+
+def test_distinct_frames_preserves_jpeg_metrics(tmp_path, monkeypatch, capsys):
+    clear, overcast = (tmp_path / name for name in ("clear", "overcast"))
+    for directory, value in ((clear, 180), (overcast, 210)):
+        directory.mkdir()
+        Image.new("RGB", (800, 100), (value,) * 3).save(directory / "route-a.jpeg")
+    report = tmp_path / "metrics.json"
+
+    run_frames(monkeypatch, report, clear, overcast, strict=False)
+    baseline = report.read_bytes()
+    stdout = capsys.readouterr().out
+    run_frames(monkeypatch, report, clear, overcast)
+
+    assert report.read_bytes() == baseline
+    assert capsys.readouterr().out == stdout
