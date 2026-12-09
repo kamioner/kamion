@@ -5524,3 +5524,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Wskazany skrypt audio: 644 zaliczone, 139,79 s, jedno istniejące ostrzeżenie Welch w `test_voice_qa.py`.
 - Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
+
+- Krok 7. Testy z katalogu `tools/perf`: 288 zaliczonych, 19,64 s. Zapisano WYNIKI.md, logi i PNG dla lidera. Kafle do odświeżenia · 0.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b824-s25`, potem odbiór High clear i overcast według `artifacts/codex-b824-s25/WYNIKI.md`.
