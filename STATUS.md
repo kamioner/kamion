@@ -5689,3 +5689,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sondy CLI: Gate 3 akceptuje 43 referencje przy 46 pozach; zamiana kolejności sprzecznej referencji zmienia format 1280 × 960 na 1280 × 540. Trzy mutacje switch_off dają po 52 wiersze i 4/4 zgodne SHA-256. Próba czasu po nawrocie daje kod 1.
 - Następny krok. Uruchomić `& "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3/test_g3_poses.py tools/audio/tests/test_wiper_timing.py` i obejrzeć PNG.
+
+- Krok 4. Budżety GIS 77/77. Gate 3 i wycieraczki: 115 zaliczonych, 6 pominiętych. Obejrzano plansze dowodowe i archiwalne kadry High clear i overcast.
+- Następny krok. Sprawdzić raport przez `Get-Content artifacts/codex-backlog-r219-s25/WYNIKI.md` i skopiować dowody do centralnych artefaktów.
