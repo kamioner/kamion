@@ -811,9 +811,19 @@ def make_sheets(cams, renders, phone_dir, phone_matches, refs, photos_root, out:
     return report, read_errors, non_opaque, signatures
 
 
+def unique_audit_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    # The decoder supplies decoded keys and calls this separately for each object.
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate key {key!r}")
+        result[key] = value
+    return result
+
+
 def load_audit(path: Path) -> tuple[dict | None, dict | None]:
     try:
-        audit = json.loads(path.read_text(encoding="utf-8-sig"))
+        audit = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_audit_object)
         sections = {"materials": list, "textures": list, "tiers": list, "mesh_summary": dict,
                     "meshes": list, "ground_check": dict, "offenders": list}
         if not isinstance(audit, dict):
