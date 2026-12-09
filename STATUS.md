@@ -6044,3 +6044,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, anti-slop, raport rundy 238 i HANDOVER. Baza 883ed4718. Kolejny wolny identyfikator według rundy 238 to B-885.
 - Następny krok: `git log -8 --oneline -- scripts tools` i selekcja kandydatów offline przed sondami.
+
+- Krok 2. Po porównaniu wcześniejszych zgłoszeń pozostawiono do próby kontrolę granicy bloku WAV leżącego za PCM. ADR 0286 i B-842 opisują ścieżkę symulacji. Kandydat ze streamingu odpadł, ponieważ runtime celowo zalicza usunięcie regionu startowego do licznika wyładowań.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r239-s25/proba.py artifacts/codex-backlog-r239-s25/dowody`.
