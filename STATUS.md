@@ -5710,3 +5710,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Bramki offline zaliczone przez wgpy.cmd: 77 GIS i 299 D3D. Obejrzano plansze porównawcze obu sond i archiwalną parę High clear/overcast dla lamp.
 - Następny krok: `Get-Content artifacts/codex-backlog-r220-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować dowody do centralnych artefaktów i porównać SHA-256.
+
+- Krok 5. Zapisano WYNIKI.md, sondę i dowody w worktree i w centralnych artefaktach. Potwierdzono SHA-256 46 kopii i 22 odnośniki raportu. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r220-s25/WYNIKI.md'`, następnie dopisać B-847 i B-848 do backlogu i zlecić je osobno.
