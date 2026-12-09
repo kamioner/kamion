@@ -5725,3 +5725,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda potwierdziła dwa przypadki w obu pogodach High. B-849 daje 2 → 0 JPEG przy nieznanym ID na początku. B-850 przepuszcza 6/6 naruszeń IEND/CRC z identycznym pomiarem. Obejrzano obie plansze PNG.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie testy narzędzi i raport.
+
+- Krok 4. Przeszło 77 testów budżetowych GIS i 161 testów audytu. Raport z B-849 i B-850, sonda i dowody są w `artifacts/codex-backlog-r221-s25/` oraz w centralnym katalogu artefaktów. Zweryfikowano SHA-256 89 kopii i wszystkie odsyłacze raportu.
+- Unity, player, import i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0. Zmiany w Git obejmują STATUS.md.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r221-s25/WYNIKI.md'`; zlecić B-849 i B-850 na oddzielnych gałęziach i przeprowadzić odbiór według tabeli.
