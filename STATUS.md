@@ -6157,3 +6157,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa przed poprawką: 8 przypadków końcówek `.jpg` i `.jpeg` ominęło walidację, 38 testów zaliczonych.
 - Następny krok po wdrożeniu kontroli sygnatury to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py`.
+
+- Krok 3. Kontrola wymiarów waliduje strukturę po sygnaturze PNG lub rozszerzeniu `.png`. Regułę opisano w ADR 0080.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py tests/scripts/test_png_structure.py`, potem próba CLI na archiwalnych kadrach High.

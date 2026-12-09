@@ -187,7 +187,9 @@ def require_matching_dimensions(inputs):
         for name, path in paths.items():
             try:
                 with path.open("rb") as stream:
-                    if path.suffix.lower() == ".png":
+                    is_png = stream.read(len(PNG_SIGNATURE)) == PNG_SIGNATURE
+                    stream.seek(0)
+                    if is_png or path.suffix.lower() == ".png":
                         validate_png_chunks(stream)
                         stream.seek(0)
                     with Image.open(stream) as source:
