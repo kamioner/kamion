@@ -5652,3 +5652,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 1323 raporty, z kompletem 207 rund 10–216. Sondy potwierdziły stary PASS po ucięciu pierwszego zrzutu telefonu w Gate 3 i SNR 20,5 → 37,2 dB przy zaakceptowanym ucięciu danych WAV w ADPCM.
 - Następny krok. Sprawdzić `Get-Content artifacts/codex-backlog-r217-s25/dowody/pytest-*.log -Tail 4` i domknąć WYNIKI.md z kryteriami odbioru.
+
+- Krok 3. Bramki budżetowe GIS 77 zaliczonych, Gate 3 277 zaliczonych i 6 pominiętych, audio 165 zaliczonych. Obejrzano PNG obu sond i archiwalną parę High clear/overcast. Raport i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r217-s25/WYNIKI.md` i osobne zlecenia B-841 oraz B-842 według tabeli TOP-20.
