@@ -6084,3 +6084,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Eksporter zbiera indeksy rekordów dla wybranego ID przed odczytem `boundary`. Zachowano diagnozę B-836. Kontrakt opisano w ADR 0262.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_start_clear_0262.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. GIS: 367 zaliczonych, w tym cztery bramki budżetowe i regresja B-836. Sonda na kopii Knyszyn-W wykazała 15/15 odrzuceń i zachowanie bajtów. Obejrzano schematy oraz archiwalne ujęcia High clear i overcast.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b887-s25/proba.py` z kodami procesów, następnie odczytać końcowe logi audio i perf.
