@@ -5446,3 +5446,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wdrożono odciski pełnego kadru w natywnej rozdzielczości i z precyzją RGB16. Grupy duplikatów mają status dla każdego ID. Uzupełniono ADR 0060. Testy hedge, dark accents i wire gaps: 184 zaliczone w 131,88 s.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 4. Cztery bramki budżetowe GIS zaliczone, 77 testów w 79,41 s. Zapisano lokalny reproduktor używający archiwalnych wejść High z rundy 206.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
