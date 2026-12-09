@@ -5607,3 +5607,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzono CLI przed i po na wejściach rundy 213. Obejrzano obie plansze i archiwalny High clear/overcast. Poprawna kontrola i jawnie mieszana seria zachowały bajtowo identyczne CSV i fit.json, a wszystkie źródłowe raporty i metadane zachowały SHA-256.
 - Następny krok. Uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`, cztery zestawy GIS, skrypt audio i pytest w `tools/perf`.
+
+- Krok 5. PCPerf — kod 0, 750 passed in 91.76s (0:01:31).
+- Następny krok. Uruchomić wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py.
