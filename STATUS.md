@@ -5578,3 +5578,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. `checks[].max` dzieli walidację z `threshold_ms`. Powtórka sondy na tych samych danych dała FAIL/1 dla 0, PASS/0 dla 1 oraz kod 2 dla `1e309` i `null`.
 - Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.
+
+- Krok 3. PCPerf: 724 zaliczone (82,52 s), w tym 20 regresji B-829. Sprawdzono także drugą metrykę, brak klasy, ochronę istniejących raportów, brak nowych plików, B-791 i tolerancję FPS.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

@@ -560,6 +560,69 @@ def test_cli_rejects_bad_frame_threshold(tmp_path, capsys, metric, token):
     assert all(path.read_bytes() == path.name.encode() for path in reports)
 
 
+@pytest.mark.parametrize("metric", ["frames_over_count", "draw_calls.p95"])
+@pytest.mark.parametrize("max_field", [
+    ',"max":1e309', ',"max":-1e309', ',"max":NaN', ',"max":null', '',
+    ',"max":"1"', ',"max":false', ',"max":true', ',"max":' + "9" * 309,
+], ids=["overflow", "negative-overflow", "nan", "null", "missing", "text", "false", "true", "large-int"])
+def test_cli_rejects_bad_max_before_writing_reports(tmp_path, capsys, metric, max_field):
+    run = make_run(tmp_path, steady(1600, 15.0) + [125.0], draws=-1)
+    budget = tmp_path / "budzet.json"
+    first_check = '{"metric":"frame_ms.p50","max":16.7}'
+    threshold = ',"threshold_ms":100' if metric == "frames_over_count" else ""
+    second_check = f'{{"metric":"{metric}"{threshold}{max_field}}}'
+    budget.write_text(
+        f'{{"format":"{pm.BUDGET_FORMAT}","classes":{{"zalecany":{{"checks":[{first_check},{second_check}]}}}}}}',
+        encoding="utf-8",
+    )
+    args = [str(run), "--budget", str(budget), "--class", "zalecany"]
+    prefix = tmp_path / "output" / "report"
+    assert pm.main([*args, "--out", str(prefix)]) == 2
+    result = capsys.readouterr()
+    assert result.out == ""
+    assert f"{budget}: klasa 'zalecany', metryka {metric}: max musi być skończoną liczbą JSON" in result.err
+    assert not prefix.parent.exists()
+
+    reports = {run / "pc-report.json": b'{"previous":true}', run / "pc-report.md": b"# Raport poprzedni\n"}
+    for path, content in reports.items():
+        path.write_bytes(content)
+    assert pm.main(args) == 2
+    assert all(path.read_bytes() == content for path, content in reports.items())
+
+
+@pytest.mark.parametrize(("limit", "verdict", "code"), [(0, "FAIL", 1), (1, "PASS", 0)])
+def test_cli_compares_finite_max_in_selected_class(tmp_path, capsys, limit, verdict, code):
+    run = make_run(tmp_path, steady(1600, 15.0) + [125.0])
+    budget = tmp_path / "budzet.json"
+    budget.write_text(json.dumps({
+        "format": pm.BUDGET_FORMAT,
+        "classes": {
+            "zalecany": {"checks": [{"metric": "frames_over_count", "threshold_ms": 100, "max": limit}]},
+            "min": {"checks": [{"metric": "frames_over_count", "threshold_ms": 100, "max": None}]},
+        },
+    }), encoding="utf-8")
+    args = [str(run), "--budget", str(budget)]
+    path = run / "pc-report.json"
+    assert pm.main([*args, "--class", "zalecany"]) == code
+    saved = path.read_bytes()
+    report = json.loads(saved)
+    assert report["verdict"] == verdict
+    check, = report["checks"]
+    assert (check["metric"], check["value"], check["max"], check["status"]) == (
+        "frames_over_count>100ms", 1, limit, verdict,
+    )
+    capsys.readouterr()
+
+    assert pm.main([*args, "--class", "nieznana"]) == 2
+    assert "brak klasy 'nieznana'" in capsys.readouterr().err
+    assert path.read_bytes() == saved
+
+    assert pm.main(args) == 0
+    diagnostics = json.loads(path.read_bytes())
+    assert diagnostics["verdict"] == "NO_BUDGET"
+    assert diagnostics["checks"] == []
+
+
 @pytest.mark.parametrize("metric", ["frames_over_count", "frames_over_pct"])
 @pytest.mark.parametrize(("threshold", "verdict", "code"), [(100, "FAIL", 1), (125.0, "PASS", 0)])
 def test_cli_frame_threshold_compares_strictly_in_selected_class(tmp_path, metric, threshold, verdict, code):
