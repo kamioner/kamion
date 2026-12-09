@@ -5547,3 +5547,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Wskazany skrypt audio zaliczył 644 testy w 159,92 s z istniejącym ostrzeżeniem Welch.
 - Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
+
+- Krok 7. Testy z katalogu `tools/perf` zaliczyły 288 przypadków w 25,30 s. Skopiowano raport z dowodami do artefaktów centralnych i sprawdzono SHA-256 wszystkich 79 plików. Kafle do odświeżenia · 0.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b826-s25`, potem kontrola High clear i High overcast według `artifacts/codex-b826-s25/WYNIKI.md`.
