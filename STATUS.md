@@ -5518,3 +5518,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzono 5 przypadków CLI na archiwalnych renderach High i obejrzano PNG przed/po. Wynik zmienił się w 3 wariantach z kopią między kamerami. Wszystkie 10 plansz jest identycznych bajtowo z rundą 209.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 5. Cztery bramki budżetowe GIS: 77 zaliczonych, 55,89 s.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
