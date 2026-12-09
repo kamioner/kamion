@@ -5936,3 +5936,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda przed/po wykonała 14 wywołań CLI na identycznych archiwalnych kadrach High clear i overcast. Trzy wadliwe przypadki zmieniły kod 0 na 1. Cztery kontrole zachowały wyniki. Obejrzano planszę PNG.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`.
+
+- Krok 4. Testy offline: Gate 3 359 zaliczonych, 6 pominiętych na Windows; bramki budżetowe GIS 77 zaliczonych; audio 695 zaliczonych, jedno ostrzeżenie Welcha; tools/perf 288 zaliczonych. Wszystkie cztery polecenia zwróciły 0.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b872-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` po zapisaniu WYNIKI.md.
