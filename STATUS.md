@@ -5973,3 +5973,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono rundę 234, ADR 0195, HANDOVER, raporty i historię kodu. B-876 jest otwarte. Wspólny czytnik Gate 1–2 nadal akceptuje obie wadliwe próbki rundy.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_gate12_telemetry.py -k csv_syntax` po dodaniu regresji.
+
+- Krok 2. Odtworzono cztery próby rundy 234, wszystkie z PASS 3/3 dla obu czasów i kodem 0. Dodano trzy przypadki regresji CLI (dwie mutacje prostej, jedna łuku). Przed poprawką wszystkie trzy oblewają asercję odrzucenia wadliwego przejazdu.
+- Następny krok: wdrożyć tryb strict i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_gate12_telemetry.py -k csv_syntax`.
