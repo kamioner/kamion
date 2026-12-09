@@ -6137,3 +6137,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 244, HANDOVER i historia audytu potwierdzają otwarte B-894. Wspólny odczyt kadru gry wywołuje Pillow bez walidacji chunków.
 - Następny krok po dopisaniu regresji to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 2. Próba bazowa zgłosiła 11 niezaliczonych przypadków i 77 zaliczonych. Siedem przypadków pokazało błędne zaliczenie wadliwego wejścia, cztery dotyczyły zmiany diagnozy uciętych danych w montażu.
+- Następny krok po wdrożeniu walidacji to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/scripts/test_png_structure.py`.
