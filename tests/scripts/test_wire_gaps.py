@@ -328,6 +328,50 @@ def test_cli_reports_unreadable_frame_and_keeps_other_camera(camera_folders, rol
     assert (metrics["wire_px"], metrics["gaps_gt2px"], metrics["coverage_pct"]) == (80, 0, 100.0)
 
 
+@pytest.mark.parametrize("role", ["on", "off", "solid"])
+@pytest.mark.parametrize("mode", [(), ("--require-wire",)], ids=["default", "required"])
+@pytest.mark.parametrize(
+    ("damage", "reason"),
+    [
+        ("missing-iend", "missing PNG IEND chunk"),
+        ("iend-crc", "PNG IEND chunk CRC mismatch"),
+        ("idat-crc", "PNG IDAT chunk CRC mismatch"),
+        ("truncated-idat", "incomplete PNG IDAT chunk payload"),
+    ],
+)
+def test_cli_requires_complete_png_chunks(camera_folders, role, mode, damage, reason):
+    folders = camera_folders.values()
+    full = run_cli(folders, *mode)
+    assert full.returncode == 0
+    assert full.stderr == ""
+    gap_line, good_line = full.stdout.splitlines()
+    camera, payload = gap_line.split(maxsplit=1)
+    assert camera == "a-gap"
+    metrics = json.loads(payload)
+    assert (metrics["wire_px"], metrics["coverage_pct"], metrics["gaps_bright_bg"]) == (80, 87.5, 1)
+
+    path = camera_folders[role] / "a-gap.png"
+    data = bytearray(path.read_bytes())
+    assert data[-8:-4] == b"IEND"
+    idat_length, kind = struct.unpack_from(">I4s", data, 33)
+    assert kind == b"IDAT" and idat_length > 1
+    if damage == "missing-iend":
+        del data[-12:]
+    elif damage == "iend-crc":
+        data[-1] ^= 1
+    elif damage == "idat-crc":
+        data[41 + idat_length] ^= 1
+    else:
+        del data[41 + idat_length // 2:]
+    path.write_bytes(data)
+
+    result = run_cli(folders, *mode)
+
+    assert result.returncode == 1
+    assert result.stdout.splitlines() == [good_line]
+    assert result.stderr.splitlines() == [f"a-gap: cannot read {role} PNG: {path}: {reason}"]
+
+
 @pytest.mark.parametrize(("role", "alpha"), [("on", 0), ("off", 254), ("solid", 128)])
 def test_cli_rejects_non_opaque_rgba_and_keeps_other_camera(camera_folders, role, alpha):
     folders = camera_folders.values()

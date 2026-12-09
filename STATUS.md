@@ -5683,3 +5683,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 218 i ADR 0022. Raporty, HANDOVER i historia wskazują otwarte B-843. Audyt dekoduje piksele bez kontroli obramowania i CRC chunków. Walidator B-782 obejmuje te wymogi.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py -k complete_png_chunks`.
+
+- Krok 2. Próba bazowa z 24 wariantami dała 24 oczekiwane porażki. Brak IEND i błędne CRC IEND/IDAT przepuszczały kamerę. Ucięty IDAT odrzucano z komunikatem dekodera. Log: `artifacts/codex-b843-s25/dowody/pytest-przed.log`.
+- Następny krok po wydzieleniu walidatora: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/scripts/test_windscreen_measure.py`.
