@@ -5666,3 +5666,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 217 oraz dowody B-422 i B-524. Raporty, HANDOVER i kod wskazują, że B-841 pozostaje otwarte. Plansza dekoduje pierwszy zrzut bez obsługi błędu, przed kontrolą ekspozycji.
 - Następny krok. Dodać regresję CLI i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_frame_exposure.py`.
+
+- Krok 2. Baseline: 15 testów zaliczonych, 8 nowych prób wykazało problem. Pierwszy uszkodzony zrzut daje traceback, drugi daje FAIL bez jawnego ID kamery.
+- Następny krok. Poprawić ścieżkę podglądu telefonu i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b841-s25/po tests/gate3/test_frame_exposure.py`.
