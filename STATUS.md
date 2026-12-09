@@ -5725,3 +5725,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano Hz do tabeli, porównania w planie i kontroli powielonych kluczy. Zgodność porównuje liczby bez zaokrąglania, a wartości spoza kontraktu dają UNVERIFIED. ADR 0291 uzupełniony. D3D: 325 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio, perf i sonda na raportach High/60.
+
+- Krok 4. Budżety GIS 77/77, audio 695 zaliczonych (jedno ostrzeżenie istniejącego testu Welcha), perf 288/288. Sonda High/60: 60/60 Hz 0→0, 60/144 Hz 0→2, brak Hz 0→0 z UNVERIFIED. Bez planu identyczny stdout i kod 0.
+- Następny krok: `magick identify artifacts/codex-b848-s25/dowody/*.png`, przegląd PNG, raport i kopia do centralnych artefaktów.
