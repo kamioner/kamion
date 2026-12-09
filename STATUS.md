@@ -5791,3 +5791,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Baza `69a2b16f4`. Przeczytano zasady, standard grafiki oraz raport rundy 224. Zakres obejmuje propozycje B-857+ z odtwarzalnymi dowodami offline.
 - Następny krok: `git ls-files scripts/*.py tools/refs/*.py tools/pcperf/*.py` i deduplikacja kandydatów w BACKLOG, HANDOVER i raportach.
+
+- Krok 2. Zindeksowano 1347 raportów, w tym 222 rundy 3–224. Sprawdzono BACKLOG, ODBIOR-12, HANDOVER, ADR 0246 i 0060 oraz historię. B-775 nie rozlicza liczników timeoutów, a B-850 i B-843 chronią inne wejścia PNG.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r225-s25/proba.py artifacts/codex-backlog-r225-s25/dowody/proby`.
