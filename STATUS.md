@@ -5707,3 +5707,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. `build()` odrzuca zduplikowane ID przed złożeniem mapy SBS. Diagnostyka podaje ścieżkę, ID i dwie pozycje liczone od 1. Uzupełniono ADR 0246.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`, następnie bramki GIS, audio i perf.
+
+- Krok 4. Sonda CLI przed i po potwierdziła 8/8 zmian kodów 0/0 → 1/1. W czterech próbach na pustych wynikach 2 → 0 plików. W czterech z istniejącymi wynikami 0/2 → 2/2 kopii z zachowanymi SHA-256 i mtime. Obejrzano obie plansze i archiwalną parę High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-b845-s25/dowody/pytest-*.log -Tail 10` po zakończeniu bramek i uzupełnienie WYNIKI.md.
