@@ -5996,3 +5996,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Raport odrzuca brak coast lub puste okno przed renderowaniem. Zaliczone 10 testów raportu, w tym 6 nowych regresji oraz dotychczasowe próby ciszy i downmiksu.
 - Następny krok: uruchomić test-audio.ps1 oraz wgpy.cmd -B -m pytest -q dla czterech bramek GIS i z katalogu tools/perf.
+
+- Krok 4. Pełne pakiety offline zaliczone: audio 701 (jedno ostrzeżenie Welcha w voice_qa), GIS 77, perf 288.
+- Następny krok: uruchomić test-audio.ps1 z argumentami -X utf8 -B artifacts/codex-b878-s25/dowody.py i obejrzeć plansze.
