@@ -5802,3 +5802,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda High clear/overcast potwierdziła pełną zgodność podsumowań dla 0/1/3 dodatkowych par, po 2 kamery na pogodę. Kontrast i GIS: 162 zaliczone, perf: 288, audio: 695 (1 ostrzeżenie). Obejrzano cztery PNG i sprawdzono SHA-256 36 skopiowanych plików raportu i dowodów.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b855-s25` i odbiór WorldC High clear/overcast według `artifacts/codex-b855-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b858-s25 · regresja przed poprawką
+
+- Krok 2. Sześć przypadków pytest potwierdza brak kodu 2 po usunięciu IEND lub zmianie CRC IEND/IDAT w każdej z dwóch ról.
+- Następny krok: wywołać `validate_png_chunks` przed `Image.open`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_hedge_metrics.py`.
