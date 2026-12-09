@@ -5678,3 +5678,21 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 680/680 (ostrzeżenie Welch w teście GPS), tools/perf 288/288. WYNIKI.md, PNG przed i po, pomiary oraz logi są w lokalnych i centralnych artefaktach. Unity, player, import i generatory świata: 0 uruchomień.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b841-s25`, z kontrolą High clear/overcast przed i po według `artifacts/codex-b841-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b843-s25 · integralność PNG w audycie przewodów
+
+- Krok 1. Przeczytano zasady, raport rundy 218 i ADR 0022. Raporty, HANDOVER i historia wskazują otwarte B-843. Audyt dekoduje piksele bez kontroli obramowania i CRC chunków. Walidator B-782 obejmuje te wymogi.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py -k complete_png_chunks`.
+
+- Krok 2. Próba bazowa z 24 wariantami dała 24 oczekiwane porażki. Brak IEND i błędne CRC IEND/IDAT przepuszczały kamerę. Ucięty IDAT odrzucano z komunikatem dekodera. Log: `artifacts/codex-b843-s25/dowody/pytest-przed.log`.
+- Następny krok po wydzieleniu walidatora: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/scripts/test_windscreen_measure.py`.
+
+- Krok 3. Wydzielono walidator B-782 do `scripts/png_structure.py`. Audyt przewodów sprawdza każdą rolę przed dekodowaniem i zachowuje obsługę błędu na poziomie kamery. Zaktualizowano ADR 0022.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/scripts/test_windscreen_measure.py tests/scripts/test_runoff_ab.py`, następnie bramki GIS, audio i perf.
+
+- Krok 4. Wszystkie bramki zakończyły się kodem 0: PNG 255, GIS 77, audio 683, perf 288. Audio zgłosiło jedno ostrzeżenie istniejącego testu `voice_qa`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b843-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r218-s25/dowody/cli/przewody' artifacts/codex-b843-s25/dowody`.
+
+- Krok 5. Na dwóch trójkach z rundy 218 pełny zestaw daje kod 0 i dwa identyczne pomiary. Brak IEND i błędne CRC dają 1 zamiast 0. Ucięty IDAT nadal daje 1. Wszystkie cztery uszkodzenia zachowują wyłącznie wynik zdrowej kamery.
+- Obejrzano plansze przed i po oraz archiwalną parę High clear/overcast. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b843-s25`, potem WorldC High clear i overcast na istniejącym imporcie według `artifacts/codex-b843-s25/WYNIKI.md`.
