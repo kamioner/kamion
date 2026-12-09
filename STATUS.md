@@ -5968,3 +5968,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Opublikowano WYNIKI.md, sondę i dowody. Zweryfikowano SHA-256 125 skopiowanych plików i 14 odnośników raportu. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b873-s25` i odbiór świeżego audytu oraz PNG High clear i overcast na istniejącym imporcie według WYNIKI.md.
+
+## codex-backlog-r235-s25 · nowe luki offline
+
+- Krok 1. Przeczytano reguły, anti-slop, rundę 234, ADR 0148 i decyzję o retencji z HANDOVER. Na czystej bazie `3f93ad9e1` wytypowano ochronę WAV w sprzątaniu oraz obsługę przerwanego śladu w raporcie miksu. Wstępnie odróżniono B-485, B-513, B-550, B-567, B-751 i B-755.
+- Następny krok po zapisaniu sondy: `pwsh -NoProfile -File artifacts/codex-backlog-r235-s25/proba.ps1`.
