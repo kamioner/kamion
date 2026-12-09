@@ -6157,3 +6157,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba przed zmianą na High clear i overcast: 6/6 wadliwych palet otrzymało kod 0 i stan complete. Zapisano JSON i logi obu pogód.
 - Następny krok: `git diff -- scripts/png_structure.py tests/scripts/test_png_structure.py` po dodaniu kontroli długości i granic PLTE.
+
+- Krok 3. Dodano walidację pełnych wpisów RGB oraz limitu głębi indeksów po CRC, z testami granic i aneksem ADR 0060.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b896-s25/proba.py po` i pytest.

@@ -111,12 +111,17 @@ def validate_png_chunks(stream):
             raise ValueError(f"PNG {name} chunk CRC mismatch")
         if kind == b"IHDR":
             image_remaining = _image_data_size(ihdr)
-            color_type = ihdr[9]
+            bit_depth, color_type = ihdr[8:10]
         if kind == b"PLTE":
             if has_plte:
                 raise ValueError("duplicate PNG PLTE chunk")
             if has_idat:
                 raise ValueError("PNG PLTE chunk must precede IDAT")
+            entries, remainder = divmod(length, 3)
+            if remainder or not 1 <= entries <= 256:
+                raise ValueError(f"PNG PLTE must contain 1 to 256 complete RGB entries (got {length} bytes)")
+            if color_type == INDEXED_COLOR and entries > (1 << bit_depth):
+                raise ValueError(f"PNG PLTE has {entries} entries, exceeding the {bit_depth}-bit depth limit")
             has_plte = True
         if kind in (b"acTL", b"fcTL", b"fdAT"):
             raise ValueError(f"APNG {name} chunk is not allowed in a static PNG")
