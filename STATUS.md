@@ -6044,3 +6044,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0246, HANDOVER i centralne WYNIKI. B-883 jest otwarte. Archiwalna próba w clear i overcast daje kod 0 zarówno przy poprawnym manifeście, jak i po zamianie obu par metadanych. Każdy werdykt zawiera 2 PNG i 0 problemów. Obie atrapy w tests/gate3 już zapisują pola emitowane przez runner.
 - Następny krok: `git diff -- scripts/g3_poses.py tests/gate3/test_g3_poses.py` po walidacji tożsamości i dodaniu regresji.
+
+- Krok 2. Weryfikator kojarzy wpisy OK i TIMEOUT po oczekiwanej nazwie PNG oraz sprawdza typ i wartość id i index. Dodano regresje CLI dla obu pogód i udokumentowano kontrakt w ADR 0246.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

@@ -120,6 +120,10 @@ Kontrola B-857 wymaga nieujemnej liczby całkowitej JSON w `manifest.json: timeo
 licznik manifestu i `DONE timeout` bieżącej sesji z liczbą zapisanych ujęć o statusie `TIMEOUT`.
 Rozbieżność lub wadliwy licznik daje kod 6 i opis źródła w `problems`. Raportowane `settleTimeouts` pochodzi
 ze statusów ujęć. Spójny dodatni licznik zachowuje kod 0 i ostrzeżenie Windows o stabilizacji mipów.
+Kontrola B-883 kojarzy wpis `OK` lub `TIMEOUT` bieżącego schematu z wybraną pozą po oczekiwanej nazwie pliku.
+Wpis wymaga oryginalnego tekstowego `id` i całkowitego `index` zgodnych z planem. Kolejność wpisów jest dowolna.
+Brak pola, nieprawidłowy typ lub rozbieżność daje kod 6. Werdykt JSON zachowuje liczbę znalezionych PNG,
+a `problems` podaje nazwę pliku, pole oraz wartość zapisaną (jeśli jest dostępna) i oczekiwaną.
 `-DryRun` drukuje plan i linie poleceń bez exe i bez Windows.
 
 P2 z recenzji s22 (`REVIEW-2026-11-15-s22-code-116.md`):

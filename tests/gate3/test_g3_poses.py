@@ -555,6 +555,62 @@ def test_cli_verify_manifest_dimensions(tmp_path, capsys, monkeypatch, actual, r
 
 
 @pytest.mark.parametrize("lighting", ["clear", "overcast"])
+@pytest.mark.parametrize("lighting", ["clear", "overcast"])
+@pytest.mark.parametrize("case", [
+    "reordered", "swapped", "id_mismatch", "index_mismatch", "id_missing", "index_missing",
+    "id_number", "id_null", "index_string", "index_float", "index_bool", "index_null",
+])
+def test_cli_verify_manifest_shot_identity(tmp_path, capsys, monkeypatch, lighting, case):
+    folder, poses, log = make_run(tmp_path, n=2, lighting=lighting)
+    pose_file = tmp_path / "poses.json"
+    pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
+    monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
+    log_path = tmp_path / "Player.log"
+    log_path.write_text(log.replace(" timeout=0 ", " timeout=1 "), encoding="utf-8")
+    manifest_path = folder / gp.MANIFEST_NAME
+    manifest = load(manifest_path)
+    first, second = manifest["shots"]
+    second["status"] = "TIMEOUT"
+    manifest["timeout"] = 1
+    problems = []
+    if case == "swapped":
+        for field in ("id", "index"):
+            first[field], second[field] = second[field], first[field]
+        for shot, pose in ((second, poses[1]), (first, poses[0])):
+            for field in ("id", "index"):
+                problems.append(f"{shot['file']}: manifest shot {field} mismatch: "
+                                f"got {shot[field]!r}, expected {pose[field]!r}")
+    elif case != "reordered":
+        field, variant = case.split("_", 1)
+        planned = poses[0][field]
+        prefix = f"{first['file']}: "
+        if variant == "missing":
+            del first[field]
+            problems.append(f"{prefix}manifest shot {field} missing (expected {planned!r})")
+        elif variant == "mismatch":
+            first[field] = poses[1][field]
+            problems.append(f"{prefix}manifest shot {field} mismatch: got {first[field]!r}, expected {planned!r}")
+        else:
+            first[field] = {"number": 100, "null": None, "string": "1", "float": 1.0, "bool": True}[variant]
+            json_type = "string" if field == "id" else "integer"
+            problems.append(f"{prefix}invalid manifest shot {field}: got {first[field]!r}, "
+                            f"expected {planned!r} (JSON {json_type})")
+    manifest["shots"].reverse()
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    exit_code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path), "--run", RUN,
+                         "--lighting", lighting, "--only", "1-2"])
+    output = capsys.readouterr()
+    verdict = json.loads(output.out)
+    assert output.err == ""
+    assert exit_code == (6 if problems else 0)
+    assert verdict["ok"] is (not problems)
+    assert verdict["pngs"] == verdict["planned"] == verdict["log"]["done"]["captured"] == 2
+    assert verdict["manifest"] and verdict["settleTimeouts"] == 1
+    assert verdict["problems"] == problems
+
+
+@pytest.mark.parametrize("lighting", ["clear", "overcast"])
 @pytest.mark.parametrize(("shot_timeouts", "manifest_timeout", "done_timeout", "expected_problems"), [
     (0, 0, 0, []),
     (1, 1, 1, []),

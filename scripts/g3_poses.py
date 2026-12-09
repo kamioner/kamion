@@ -451,7 +451,7 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
     """Verdict of one Windows capture run: every planned frame present, a real PNG, no two frames identical, manifest
     consistent, DONE marker clean, no exception in the log. ok=False => scripts/g3-poses.ps1 exits 6."""
     out_dir = Path(out_dir)
-    expected = [frame_name(p, lighting) for p in poses]
+    expected = {frame_name(p, lighting): p for p in poses}
     found = sorted(f.name for f in out_dir.glob("*.png")) if out_dir.is_dir() else []
     problems: list[str] = []
     missing = [n for n in expected if n not in found]
@@ -532,6 +532,18 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
                                 f"but {MANIFEST_NAME} shots list {settle_timeouts} TIMEOUT frame(s)")
             for shot in ok_shots:
                 name = shot["file"]
+                pose = expected.get(name)
+                if pose is not None:
+                    for field, value_type, json_type in (("id", str, "string"), ("index", int, "integer")):
+                        planned = pose[field]
+                        recorded = shot.get(field)
+                        if field not in shot:
+                            problems.append(f"{name}: manifest shot {field} missing (expected {planned!r})")
+                        elif type(recorded) is not value_type:
+                            problems.append(f"{name}: invalid manifest shot {field}: got {recorded!r}, "
+                                            f"expected {planned!r} (JSON {json_type})")
+                        elif recorded != planned:
+                            problems.append(f"{name}: manifest shot {field} mismatch: got {recorded!r}, expected {planned!r}")
                 width, height = shot.get("width"), shot.get("height")
                 if "width" not in shot or "height" not in shot:
                     problems.append(f"{name}: manifest shot dimensions missing (width and height required)")
