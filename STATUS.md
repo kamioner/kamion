@@ -5475,3 +5475,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na dwóch archiwalnych zestawach High alfa 65534 daje teraz kody 1 i 2, zachowuje JSON światła i jedną poprawną próbkę asfaltu. Pozostałe poziomy przeszły zgodnie z kryterium. Obejrzano PNG obu pogód i sprawdzono identyczność RGB piksel po pikselu.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
+
+- Krok 6. `test-audio.ps1` zaliczył 644 testy w 165,55 s. Zgłoszono istniejące ostrzeżenie Welch w `test_voice_qa.py`.
+- Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
