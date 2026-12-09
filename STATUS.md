@@ -5672,3 +5672,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Plansza oznacza nieczytelny użyty zrzut, a JSON i Markdown przypisują błędy odczytu do ID kamer oraz względnych ścieżek. Gate 3: 285 zaliczonych, 6 warunkowo pominiętych, w tym 8 nowych zaliczonych prób.
 - Następny krok. Uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a następnie audio, perf i zebranie plansz.
+
+- Krok 4. Budżety GIS 77/77. Na archiwalnym komplecie High z syntetycznym audytem i zrzutami skrócenie 338 → 43 B przed poprawką zachowało stary PASS i 0/3 zmian SHA-256. Po poprawce uzyskano FAIL/1 bez tracebacku i 3/3 zmian. Obejrzano PNG, porównanie obu miniatur dało 0 różnych pikseli.
+- Następny krok. Sprawdzić `Get-Content artifacts/codex-b841-s25/pytest-audio.log, artifacts/codex-b841-s25/pytest-perf.log -Tail 10` po zakończeniu testów, zapisać WYNIKI.md i skopiować dowody do centralnych artefaktów.
