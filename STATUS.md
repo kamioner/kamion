@@ -5710,3 +5710,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77, tools/perf 288/288. Próba na śladzie .NET objęła 20 wywołań CLI. Kontrola zachowała 52/4 wiersze i 4/4 SHA-256, wszystkie 6 wadliwych znaczników odrzucono przed zapisem. Przy ponowieniu zachowano 4/4 produktów oraz czasy modyfikacji. Obejrzano wykresy przed i po oraz archiwalne kadry High clear i overcast.
 - Następny krok. Sprawdzić wynik `Get-Content artifacts/codex-b846-s25/pytest-audio.log -Tail 16` po zakończeniu biegu audio i skopiować raport wraz z dowodami do centralnych artefaktów.
+
+- Krok 5. Audyt 66/66, pełne audio 695/695 (jedno ostrzeżenie Welch w istniejącym teście `voice_qa`). Raport WYNIKI.md i dowody skopiowano do centralnych artefaktów oraz zweryfikowano SHA-256 kopii. Unity i generowanie kafli: 0 uruchomień.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b846-s25`, następnie odbiór DrivingLab High clear i overcast oraz odsłuch Win64 zgodnie z `artifacts/codex-b846-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
