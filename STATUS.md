@@ -5933,3 +5933,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przejrzano 1371 raportów i odtworzono dwie luki. Gate 3 przerwał zapis raportów w 2 próbach i zaliczył niemożliwy format w kolejnej. Podsumowanie D3D zwróciło 0 przy dwóch rozbieżnych deklaracjach okna.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Obejrzano dwie plansze High clear i overcast. Testy przez wgpy.cmd: lokalne bramki GIS 77/77, Gate 3 i D3D 363/363.
+- Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r233-s25/WYNIKI.md` i opublikować raport z dowodami w centralnych artefaktach.
