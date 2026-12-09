@@ -5621,3 +5621,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano 10 przypadków regresji dla obu kolejności `teryt`, identycznych kolumn i kolizji pozostałych nagłówków, z poprzednim indeksem i bez niego.
 - Następny krok. Uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tools/licenses/tests tests/dist` oraz porównać generator z bazą `1851f6518` na kopiach rzeczywistych tabel.
+
+- Krok 4. Sonda wykonała 28 wywołań CLI na kopiach 27 tabel i 610 manifestów. Poprawne wejście odtworzyło 275 wpisów bajt w bajt. Wszystkie powtórzone nagłówki po poprawce dały kod 1 przed zapisem.
+- Następny krok. Obejrzeć `artifacts/codex-b835-s25/dowody/{przed,po,archiwum-high}.png` i zebrać logi pytest.
