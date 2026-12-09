@@ -5811,3 +5811,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed/po na czterech archiwalnych PNG High potwierdziła 24 odrzucenia z pełnym JSON i 4 zgodne kontrole. Obejrzano planszę clear i overcast. Atrapa launchera Windows dała kody 0/6/6 dla spójnego zapisu, rozbieżności i limitu procesu. Raport i dowody skopiowano do centralnych artefaktów, zgodność 33 SHA-256.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b857-s25`, następnie odbiór playera Development i WorldC High clear/overcast według `artifacts/codex-b857-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b859-s25 · B-859
+
+- Krok 1. Przeczytano zasady, raport rundy 226 i ADR 0080. Raporty, HANDOVER i kod potwierdzają otwarte B-859: obecny warunek pomija powtórzenia RGB w jednym katalogu.
+- Następny krok: `git diff -- scripts/light-metrics.py tests/gis/test_light_metrics_b698.py docs/adr/0080-lighting-atmosphere-r10.md` po zmianie kontroli i dodaniu regresji.
