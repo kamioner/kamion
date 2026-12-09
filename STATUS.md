@@ -5973,3 +5973,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono rundę 234, ADR 0060, HANDOVER, raporty i historię walidatora na bazie `3f93ad9e1`. B-875 pozostaje otwarte. Wspólny walidator sprawdza CRC i APNG, ale nadal dopuszcza `VpAG`.
 - Następny krok po przygotowaniu sondy na archiwalnych wejściach: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b875-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą potwierdziła `complete`, kod 0 i pokrycie 2/2 → 2/2 w ośmiu próbach, w tym w czterech wariantach z `VpAG`.
+- Następny krok po dodaniu kontroli krytycznych bloków PNG: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
