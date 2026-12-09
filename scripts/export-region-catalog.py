@@ -121,13 +121,16 @@ def starts_on_region_edge(region_id: str, route: dict) -> bool:
         graph.read_text(encoding="utf-8"),
         object_pairs_hook=lambda pairs: mark_duplicate_field(pairs, "boundary"),
     )
-    for node in data["nodes"]:
-        if node["id"] == first:
-            boundary = node.get("boundary")
-            if boundary is DUPLICATE_FIELD:
-                raise SystemExit(f"{graph}: {region_id}: route node {first}: duplicate key 'boundary'")
-            return bool(boundary)
-    raise SystemExit(f"{region_id}: route node {first} is not in roads.graph.json (route_start.json stale: scripts/export-route.py)")
+    matches = [index for index, node in enumerate(data["nodes"]) if node["id"] == first]
+    if not matches:
+        raise SystemExit(f"{region_id}: route node {first} is not in roads.graph.json (route_start.json stale: scripts/export-route.py)")
+    if len(matches) > 1:
+        records = ", ".join(f"nodes[{index}]" for index in matches)
+        raise SystemExit(f"{graph}: {region_id}: route node {first}: duplicate records at {records}")
+    boundary = data["nodes"][matches[0]].get("boundary")
+    if boundary is DUPLICATE_FIELD:
+        raise SystemExit(f"{graph}: {region_id}: route node {first}: duplicate key 'boundary'")
+    return bool(boundary)
 
 
 def derived(region_id: str) -> dict:
