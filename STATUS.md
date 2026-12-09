@@ -5916,3 +5916,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Wspólna kolekcja pytest zakończyła się błędem importu `conftest` między `tests/gate3` i `tests/gis`. Rozdzielono wywołania bez zmian w repozytorium.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Rozdzielone wywołania pytest zakończyły się kodem 0. GIS 77/77, regresje QA 201 zaliczonych i 6 pominiętych na Windows przez warunek POSIX.
+- Następny krok: `Get-Content artifacts/codex-backlog-r232-s25/dowody/pomiary.json -Raw | ConvertFrom-Json` i publikacja WYNIKI.md wraz z wybranymi dowodami.
