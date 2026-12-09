@@ -6101,3 +6101,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Odbiór offline zakończony. Kopie rundy 241 z zatrzymaniem dają 1 / FAIL (16,7 ms i 40 ms), kontrola i zaokrąglenie F4 dają 0 / VERIFIED. Statystyki klatek zgodne przed/po w 4/4 prób. Audio 722 zaliczone (istniejące ostrzeżenie Welch), perf 288. Obejrzano planszę z wynikami i archiwalnym High clear/overcast. WYNIKI.md i dowody opublikowane w głównym katalogu artifacts, sprawdzono 32 skróty SHA-256 i 12 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b888-s25`, potem przejazd High ze streamingiem i kontrola Maczki w dwóch pogodach zgodnie z `artifacts/codex-b888-s25/WYNIKI.md`.
+
+## codex-b891-s25 · oznaczenia buildu w Gate 1–2
+
+- Krok 1. Raporty centralne, HANDOVER i historia parsera potwierdzają otwarte B-891. ADR 0195 i 0276 oraz oba miejsca zapisu potwierdzają wspólny `BuildInfo.ShortLabel`.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b891-s25/proba.py przed`.
