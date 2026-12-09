@@ -6030,3 +6030,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sprawdzono ADR 0246, 0273 i 0355, archiwa oraz historię. Gotowość na podstawie samego ready jest dopuszczona przez ADR 0273. Wybrano spójność ID i indeksu w G3 oraz jednoznaczność nagłówka śladu wycieraczek.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r238-s25/proba.py` po zapisaniu sondy.
+
+- Krok 3. Sonda CLI odtworzyła B-883 w obu pogodach (2/2 → 0/2 zgodnych metadanych pozy, kod 0) i B-884 (52 wiersze z dwuznacznym czasem, zależność od kolejności nagłówka).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i osobny pytest audytu WAV.
