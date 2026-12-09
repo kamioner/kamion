@@ -5675,3 +5675,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77. Na archiwalnym komplecie High z syntetycznym audytem i zrzutami skrócenie 338 → 43 B przed poprawką zachowało stary PASS i 0/3 zmian SHA-256. Po poprawce uzyskano FAIL/1 bez tracebacku i 3/3 zmian. Obejrzano PNG, porównanie obu miniatur dało 0 różnych pikseli.
 - Następny krok. Sprawdzić `Get-Content artifacts/codex-b841-s25/pytest-audio.log, artifacts/codex-b841-s25/pytest-perf.log -Tail 10` po zakończeniu testów, zapisać WYNIKI.md i skopiować dowody do centralnych artefaktów.
+
+- Krok 5. Audio 680/680 (ostrzeżenie Welch w teście GPS), tools/perf 288/288. WYNIKI.md, PNG przed i po, pomiary oraz logi są w lokalnych i centralnych artefaktach. Unity, player, import i generatory świata: 0 uruchomień.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b841-s25`, z kontrolą High clear/overcast przed i po według `artifacts/codex-b841-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
