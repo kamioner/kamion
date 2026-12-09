@@ -5930,3 +5930,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 232 odtwarza błąd. Historia `scripts/png_structure.py`, HANDOVER i raporty potwierdzają, że wspólny walidator nadal przyjmuje niedomknięty IDAT.
 - Następny krok: `git show HEAD:scripts/png_structure.py` i odtworzyć sześć wariantów High clear i overcast na stanie bazowym.
+
+- Krok 2. Sonda przed zmianą potwierdza 4/4 zaakceptowane ucięcia i 2/2 zaakceptowane błędne sumy. Dwie kontrole przechodzą z pełnym pokryciem.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py`.
