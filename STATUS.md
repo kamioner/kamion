@@ -5962,3 +5962,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Wskazany zestaw audio zaliczony, 695 testów, jedno ostrzeżenie istniejącego przypadku Welcha dla krótkiej próbki.
 - Następny krok z katalogu `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
+
+- Krok 7. Testy z katalogu `tools/perf` zaliczone, 288 testów, kod 0.
+- Następny krok: `robocopy artifacts/codex-b873-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b873-s25 /E /XD renders sheets` i sprawdzić linki oraz skróty kopii po uzupełnieniu WYNIKI.md.
