@@ -5678,3 +5678,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 680/680 (ostrzeżenie Welch w teście GPS), tools/perf 288/288. WYNIKI.md, PNG przed i po, pomiary oraz logi są w lokalnych i centralnych artefaktach. Unity, player, import i generatory świata: 0 uruchomień.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b841-s25`, z kontrolą High clear/overcast przed i po według `artifacts/codex-b841-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-backlog-r219-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 218 i ADR 0266. Baza audytu bd2205435. B-843 i B-844 mają już osobne gałęzie.
+- Następny krok. Sprawdzić kandydatów poleceniem `rg -n "def |argparse" tools/pcperf scripts tools/audio -g "*.py"` i porównać z raportami i BACKLOG-S21.
