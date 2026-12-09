@@ -19,19 +19,24 @@ usage:
   or the exit code is 2. PNG chunk framing and CRCs are also checked in that mode.
   Exactly black pixels count toward the road box area and never qualify as asphalt.
   The qualifying share is capped by the nonblack share of the native road box before resizing.
-  In that mode, different requested IDs in one directory with the same native dimensions and decoded RGB
-  are all excluded from road metrics and produce exit code 2.
+  In that mode, different requested IDs in one directory with identical native dimensions and RGB
+  samples are all excluded from road metrics and produce exit code 2. Exact RGB8 expansions to RGB16
+  count as identical.
   In frames, multiple inputs for the same ID in a directory are excluded and produce exit code 2.
   Either mode accepts --box x0,y0,x1,y1 (normalized bounds in [0, 1], increasing on both axes).
   Pixel bounds are truncated at the resolution being measured. An empty road ROI is reported per image.
 """
-import hashlib
 import importlib.util
 import sys
 from pathlib import Path
 
 import numpy as np
 from PIL.Image import DecompressionBombError
+
+try:
+    from png_opacity import is_16bit_png, native_rgb_signature
+except ModuleNotFoundError:
+    from scripts.png_opacity import is_16bit_png, native_rgb_signature
 
 spec = importlib.util.spec_from_file_location("lm", Path(__file__).with_name("light-metrics.py"))
 lm = importlib.util.module_from_spec(spec)
@@ -201,7 +206,8 @@ if __name__ == "__main__":
             try:
                 if require_road:
                     rgb = lm.load_rgb(p, require_opaque=True, check_png_structure=True)
-                    fingerprint = (rgb.size, hashlib.sha256(rgb.tobytes()).digest())
+                    with p.open("rb") as stream:
+                        fingerprint = native_rgb_signature(rgb, p, is_16bit_png(stream), match_rgb8=True)
                     s = measure_pixels(lm.scaled_pixels(rgb), native_rgb=rgb)
                     by_pixels.setdefault(fingerprint, []).append(p)
                 else:

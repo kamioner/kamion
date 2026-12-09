@@ -5881,3 +5881,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 230, ADR 0080 i odbiór B-712. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-868. Tryb ścisły nadal oblicza SHA-256 po redukcji RGB16 przez Pillow. Wspólny dekoder natywny jest dostępny w `scripts/png_opacity.py`.
 - Następny krok po wdrożeniu i dodaniu regresji — `git diff --check`.
+
+- Krok 2. Tryb ścisły porównuje natywne próbki, ze wspólnym odciskiem dla RGB8 i jego dokładnego rozwinięcia. Dodano regresje RGB16 i JPEG oraz zapis kontraktu w ADR 0080.
+- Następny krok — `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

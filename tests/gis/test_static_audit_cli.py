@@ -592,7 +592,7 @@ def test_road_sky_excludes_duplicate_frame_inputs_per_directory(selection, tmp_p
     assert sum(line.startswith("  route-a ") for line in result.out.splitlines()) == 1
 
 
-@pytest.mark.parametrize("encoding", ["copy", "rgba"])
+@pytest.mark.parametrize("encoding", ["copy", "rgba", "jpeg"])
 def test_road_sky_rejects_repeated_pixels_only_in_the_affected_directory(
     encoding, tmp_path, monkeypatch, capsys,
 ):
@@ -604,11 +604,17 @@ def test_road_sky_rejects_repeated_pixels_only_in_the_affected_directory(
             Image.new("RGB", (1920, 360), (level,) * 3).save(directory / f"{camera}.png")
     original = overcast / "route-a.png"
     duplicate = overcast / "route-b.png"
-    if encoding == "copy":
-        duplicate.write_bytes(original.read_bytes())
-    else:
+    if encoding == "jpeg":
+        original.unlink()
+        duplicate.unlink()
+        original = original.with_suffix(".jpg")
+        duplicate = duplicate.with_suffix(".jpeg")
+        Image.new("RGB", (1920, 360), (80,) * 3).save(original)
+    if encoding == "rgba":
         with Image.open(original) as image:
             image.convert("RGBA").save(duplicate)
+    else:
+        duplicate.write_bytes(original.read_bytes())
 
     script = SCRIPTS / "road-sky-metrics.py"
     monkeypatch.setattr(sys, "argv", [
@@ -626,6 +632,67 @@ def test_road_sky_rejects_repeated_pixels_only_in_the_affected_directory(
     )
     assert f"{clear}: n=3\n  median road RGB 100/100/100 (mean 100, B-R +0, n=3)" in result.out
     assert f"{overcast}: n=3\n  median road RGB 140/140/140 (mean 140, B-R +0, n=1)" in result.out
+
+
+@pytest.mark.parametrize("variant, duplicate", [
+    ("low-bit", False),
+    ("byte-copy", True),
+    ("reencoded", True),
+    ("expanded-rgb8", True),
+    ("different-from-rgb8", False),
+])
+def test_road_sky_compares_native_rgb16(variant, duplicate, tmp_path, monkeypatch, capsys):
+    import warnings
+
+    import numpy as np
+    import rasterio
+    from rasterio.errors import NotGeoreferencedWarning
+
+    first, second = (tmp_path / f"route-{camera}.png" for camera in ("a", "b"))
+    color = (80, 84, 88)
+    samples = np.empty((3, 64, 64), dtype=np.uint16)
+    samples[:] = np.asarray(color, dtype=np.uint16)[:, None, None] * 257
+
+    def write_rgb16(path, compression):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", NotGeoreferencedWarning)
+            with rasterio.open(path, "w", driver="PNG", width=64, height=64,
+                               count=3, dtype="uint16", zlevel=compression) as image:
+                image.write(samples)
+
+    if variant in ("expanded-rgb8", "different-from-rgb8"):
+        Image.new("RGB", (64, 64), color).save(first)
+    else:
+        samples[0, 0, 0] += 1
+        write_rgb16(first, 1)
+
+    if variant == "byte-copy":
+        second.write_bytes(first.read_bytes())
+    else:
+        if variant in ("low-bit", "different-from-rgb8"):
+            samples[0, 0, 0] += 1
+        write_rgb16(second, 9)
+        assert first.read_bytes() != second.read_bytes()
+
+    with Image.open(first) as a, Image.open(second) as b:
+        assert a.convert("RGB").tobytes() == b.convert("RGB").tobytes()
+
+    script = SCRIPTS / "road-sky-metrics.py"
+    monkeypatch.setattr(sys, "argv", [
+        str(script), "frames", str(tmp_path), "--only", "route-a,route-b", "--require-road",
+    ])
+    if duplicate:
+        with pytest.raises(SystemExit) as exc:
+            runpy.run_path(str(script), run_name="__main__")
+        assert exc.value.code == 2
+        result = capsys.readouterr()
+        assert f"identical frame pixels for different camera IDs: 'route-a' ({first}), 'route-b' ({second})" in result.err
+        assert "median road RGB - (n=0)" in result.out
+    else:
+        runpy.run_path(str(script), run_name="__main__")
+        result = capsys.readouterr()
+        assert not result.err
+        assert "median road RGB 80/84/88 (mean 84, B-R +8, n=2)" in result.out
 
 
 def test_road_sky_accepts_native_differences_lost_in_scaling(tmp_path, monkeypatch, capsys):
