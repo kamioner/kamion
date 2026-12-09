@@ -6070,3 +6070,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio: 756 zaliczonych, 1 istniejące ostrzeżenie Welch. Budżety GIS: 77 zaliczonych. Perf: 288 zaliczonych. Obejrzano widma przed i po oraz archiwalne kadry High clear i overcast. Skorygowano porównanie klipu kontrolnego w sondzie o dodatkową, pustą dla niego kolumnę CSV.
 - Następny krok: `Get-Content artifacts/codex-b885-s25/dowody/kody.txt` po ponowieniu sondy, potem publikacja raportu i weryfikacja SHA-256 kopii.
+
+- Krok 5. Końcowa sonda: w trzech wadliwych przypadkach 0/0 → 1/1, obie poprawne kopie 0/0 → 0/0, ponowienie 1/1 z identycznym CSV, JSON i PNG. Bank worktree: 298 WAV, 0 błędów integralności. Opublikowano WYNIKI.md i dowody, sprawdzono 112/112 SHA-256 i 18/18 odnośników. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b885-s25`, potem audyt źródeł paczki i odbiór Win64 High według `artifacts/codex-b885-s25/WYNIKI.md`.
