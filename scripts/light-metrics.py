@@ -55,7 +55,7 @@ def load_rgb(p: Path, *, require_opaque=False, check_png_structure=False):
                 try:
                     validate_png_chunks(stream)
                 except ValueError as exc:
-                    raise OSError(str(exc)) from exc
+                    raise OSError(f"{exc} ({p})") from exc
                 stream.seek(0)
         with Image.open(stream) as source:
             if require_opaque and has_transparent_pixels(source, stream, p):

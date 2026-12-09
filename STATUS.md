@@ -5745,3 +5745,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Wszystkie bramki offline zakończyły się kodem 0: GIS 77, audio 695 (jedno ostrzeżenie istniejącego testu Welcha), tools/perf 288.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b850-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts' artifacts/codex-b850-s25/dowody/cli`.
+
+- Krok 5. Na dwóch archiwalnych kamerach High w obu pogodach 12/12 prób uszkodzenia dało 0 → 2. Kontrole mają identyczny stdout, a poprawna kamera w partii zachowała pomiar. Dopisano do diagnostyki pełną ścieżkę wejścia (76/76 CLI w ponownym przebiegu). Obejrzano obie plansze, a powtórka zachowała ich SHA-256.
+- Następny krok: `Get-Content artifacts/codex-b850-s25/WYNIKI.md`, skopiować raport, sondę i dowody do centralnych artefaktów oraz porównać SHA-256.

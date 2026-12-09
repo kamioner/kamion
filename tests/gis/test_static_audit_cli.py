@@ -474,7 +474,7 @@ def test_road_sky_requires_png_structure(damage, reason, mixed, tmp_path, monkey
         runpy.run_path(str(script), run_name="__main__")
     assert exc.value.code == 2
     result = capsys.readouterr()
-    assert f"{tmp_path}: frame 'route-a': could not read {damaged.name}: {reason}" in result.err
+    assert f"frame 'route-a': could not read {damaged.name}: {reason} ({damaged})" in result.err
     assert "route-a" not in result.out
     if mixed:
         assert "route-b" in result.out
