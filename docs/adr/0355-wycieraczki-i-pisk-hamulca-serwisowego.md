@@ -99,6 +99,11 @@ Audyt B-790 sprawdza fazę 0 dla każdego `start` oraz czas i fazę obecnego
 zaczyna się w połowie cyklu i obejmuje dodatkową próbkę 1 ms. Błędne
 zdarzenie przerywa audyt przed zapisem. Pomiary WAV nadal obejmują pełne cykle.
 
+Audyt B-846 wymaga pojedynczego znacznika `switch_off` w `FastToOff`.
+Znacznik musi wypaść między startem a nawrotem, mieć skończoną fazę
+z przedziału (0, 0,5) i deklarować czas aktywnego cyklu (800 ms).
+Błędny znacznik przerywa audyt przed zapisem CSV i wykresów.
+
 Pełny PlayMode na tej bazie wymagał lokalnej regeneracji brakującej mapy
 `bialystok-krywlany` poleceniem
 `& $python tools/ui/build_nav_map.py --region bialystok-krywlany`.
