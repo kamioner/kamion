@@ -5780,3 +5780,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólny odczyt indeksu zachowuje wszystkie wiersze przypisane do ID. `montage` i `ortho` pomijają powtórzone żądanie z diagnostyką ścieżki i numerów wierszy. Pakiet testów audytu i cztery bramki GIS: 206 zaliczonych.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy `tools/perf` i sonda High clear/overcast.
+
+- Krok 4. Audio przez skrypt rundy 16: 695 zaliczonych, jedno ostrzeżenie Welcha. Perf z `tools/perf`: 288 zaliczonych.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b853-s25/sonda.py artifacts/codex-b853-s25/dowody/proby`.
