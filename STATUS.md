@@ -5538,3 +5538,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy plansz audytu zaliczyły 59 przypadków w 6,99 s.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b826-s25/proba.py`
+
+- Krok 4. Powtórzono 20 prób na archiwalnych PNG z rundy 210 i obejrzano plansze przed/po obu pogód. Każda odrzucona próba ścisła zachowała SHA-256 manifestu i trzech obrazów oraz listę partii.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
