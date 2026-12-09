@@ -5601,3 +5601,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Walidator odrzuca wadliwe statystyki przy materiale i podaje przyczynę w JSON oraz Markdown. Granica błędu średniej to jeden krok eksportu (0,001 teksela/m), a pasmo średniej ma osobny licznik.
 - Następny krok. Dodać regresje CLI w `tests/gate3/test_texel_density.py` i uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
+
+- Krok 3. Dodano regresje CLI. Powtórka pięciu wejść z rundy 213 potwierdziła 9/10 PASS i kod 1 dla obu sprzeczności oraz `1e309`. W obu wersjach wszystkie wejścia i plansze mają zgodne SHA-256.
+- Następny krok. Obejrzeć `artifacts/codex-b831-s25/dowody/{przed,po,archiwum-high}.png` i zebrać logi pytest.
