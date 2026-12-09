@@ -5601,3 +5601,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 1312 raportów, w tym 204/204 rund 10–213, oraz backlog, HANDOVER i historię. Kandydaci dotyczą deklaracji audio, semantyki śladu i nagłówka tabeli D67.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-backlog-r214-s25/proba.py','artifacts/codex-backlog-r214-s25/dowody/cli')`.
+
+- Krok 3. Sondy CLI potwierdziły trzy luki. Audyt przyjął tekstowe `loop`, Gate 1–2 policzył kopię po zmianie zapisu `step_us`, a indeks D67 stracił etap przy kolizji `teryt`.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','-p','no:cacheprovider','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py','tests/scripts/test_gate12_telemetry.py','tools/audio/tests/test_clip_audit.py','tools/licenses/tests/test_stage_sources.py')`.
