@@ -5965,3 +5965,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Testy z katalogu `tools/perf` zaliczone, 288 testów, kod 0.
 - Następny krok: `robocopy artifacts/codex-b873-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b873-s25 /E /XD renders sheets` i sprawdzić linki oraz skróty kopii po uzupełnieniu WYNIKI.md.
+
+- Krok 8. Opublikowano WYNIKI.md, sondę i dowody. Zweryfikowano SHA-256 125 skopiowanych plików i 14 odnośników raportu. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b873-s25` i odbiór świeżego audytu oraz PNG High clear i overcast na istniejącym imporcie według WYNIKI.md.
