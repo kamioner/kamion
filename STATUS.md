@@ -6098,3 +6098,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda CLI odtworzyła 0/PASS przy powtórzeniu licznika 1→0 w Gate 3 i PASS 3/3 przy dwóch znanych oznaczeniach buildu w Gate 1–2. Sprawdzono 1397 centralnych raportów, w tym rundy 3–241, dokumenty właściciela, testy i historię plików.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3 tests/scripts/test_gate12_telemetry.py`.
+
+- Krok 3. Obejrzano planszę kontrola–zmienione wejście oraz archiwalne kadry High clear i overcast. Testy uruchomione osobnymi poleceniami przez wgpy.cmd: GIS 77 zaliczonych, bramki 577 zaliczonych i 6 pominiętych na Windows. Oba kody 0.
+- Następny krok: `Get-Content artifacts/codex-backlog-r242-s25/WYNIKI.md`, następnie skopiować raport, reproduktor i zweryfikowane dowody do centralnych artefaktów rundy.
