@@ -5881,3 +5881,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 230 i ADR 0060. Kod, HANDOVER i raporty potwierdzają otwarte B-867. Oba tryby odbiorowe wywołują wspólny walidator, który przepuszcza chunki APNG.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b867-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą: 18/18 podmian (w tym 8 z rundy 230) przyjętych z kodem 0, pokryciem 2/2 i JSON identycznym z kontrolą. Zapisano oddzielne plansze High clear i overcast dla N-2, maski N-4 i kadru N-4.
+- Następny krok po wdrożeniu kontroli i regresji: `git diff --check`.
