@@ -5942,3 +5942,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Skopiowano raport, reproduktor i dowody do centralnych artefaktów. Sprawdzono skróty 83 plików i 11 odnośników raportu. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b872-s25` i odbiór świeżego audytu oraz High clear i overcast według WYNIKI.md.
+
+## codex-b874-s25 · okno pomiaru Direct3D A/B
+
+- Krok 1. Przeczytano zasady, ADR 0291 i 0266 oraz odbiór rundy 233. W raportach, HANDOVER i historii skryptu brak wdrożenia B-874. Plan sprawdza ekran, scenę i jazdę, ale pomija czas całkowity i efektywną rozgrzewkę.
+- Następny krok po wdrożeniu porównania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
