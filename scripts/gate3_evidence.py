@@ -22,7 +22,6 @@ import math
 import re
 import subprocess
 import sys
-from contextlib import ExitStack
 from pathlib import Path, PureWindowsPath
 
 import numpy as np
@@ -536,7 +535,29 @@ def collect_editor_renders(out: Path, cams, tiers, lights):
     }
 
 
-def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, excluded_paths, read_errors: dict) -> dict:
+def check_unique_editor_frames(cams, renders, signatures, render_root: Path) -> dict:
+    """Group identical required frames separately for each tier and lighting."""
+    groups = {}
+    for camera in cams:
+        for (tier, light), path in renders.get(norm(camera), {}).items():
+            if path in signatures:
+                groups.setdefault((tier, light, signatures[path]), []).append({
+                    "camera": camera, "path": path.relative_to(render_root).as_posix(),
+                })
+    duplicates = [
+        {"tier": tier, "lighting": light, "size": list(size), "frames": frames}
+        for (tier, light, (size, _)), frames in groups.items() if len(frames) > 1
+    ]
+    return {
+        "verdict": "FAIL" if duplicates else "PASS",
+        "rule": "different required cameras must have different frames within each tier and lighting "
+                "(native dimensions and decoded RGB pixels)",
+        "frames_checked": len(signatures),
+        "duplicates": duplicates,
+    }
+
+
+def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, signatures) -> dict:
     """Require matching native dimensions before comparing clear/overcast RGB pixels."""
     pairs_checked = 0
     duplicates = []
@@ -546,7 +567,7 @@ def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, excluded
         for tier in dict.fromkeys(tiers):
             clear = matches.get((tier, "clear"))
             overcast = matches.get((tier, "overcast"))
-            if clear is None or overcast is None or clear in excluded_paths or overcast in excluded_paths:
+            if clear not in signatures or overcast not in signatures:
                 continue
             pair = {
                 "camera": camera,
@@ -554,26 +575,14 @@ def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, excluded
                 "clear": clear.relative_to(render_root).as_posix(),
                 "overcast": overcast.relative_to(render_root).as_posix(),
             }
-            paths = (clear, overcast)
-            try:
-                with ExitStack() as stack:
-                    images = []
-                    for path in paths:
-                        images.append(stack.enter_context(Image.open(path)))
-                    clear_size, overcast_size = (image.size for image in images)
-                    if clear_size != overcast_size:
-                        dimension_mismatches.append(dict(pair, clear_size=list(clear_size),
-                                                         overcast_size=list(overcast_size)))
-                        continue
-                    signatures = []
-                    for path, image in zip(paths, images):
-                        signatures.append(hashlib.sha256(image.convert("RGB").tobytes()).digest())
-            except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
-                # Keep decoding failures in the existing exposure diagnostic.
-                read_errors[path] = f"{type(exc).__name__}: {exc}"
+            clear_size, clear_rgb = signatures[clear]
+            overcast_size, overcast_rgb = signatures[overcast]
+            if clear_size != overcast_size:
+                dimension_mismatches.append(dict(pair, clear_size=list(clear_size),
+                                                 overcast_size=list(overcast_size)))
                 continue
             pairs_checked += 1
-            if signatures[0] == signatures[1]:
+            if clear_rgb == overcast_rgb:
                 duplicates.append(pair)
     return {
         "verdict": "FAIL" if dimension_mismatches or duplicates else "PASS",
@@ -627,7 +636,8 @@ def placeholder(w: int, h: int, text: str) -> Image.Image:
 
 
 def fit(im: Image.Image, w: int, h: int) -> Image.Image:
-    im = im.convert("RGB")
+    if im.mode != "RGB":
+        im = im.convert("RGB")
     s = min(w / im.width, h / im.height)
     r = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
     canvas = Image.new("RGB", (w, h), (12, 12, 12))
@@ -635,7 +645,7 @@ def fit(im: Image.Image, w: int, h: int) -> Image.Image:
     return canvas
 
 
-def editor_panel(path, w, h, title, read_errors, non_opaque, sub=""):
+def editor_panel(path, w, h, title, read_errors, non_opaque, signatures, sub=""):
     if path not in read_errors and path not in non_opaque:
         try:
             with Image.open(path) as im:
@@ -647,15 +657,21 @@ def editor_panel(path, w, h, title, read_errors, non_opaque, sub=""):
                 else:
                     min_alpha = 255
                 if min_alpha == 255:
-                    return caption(fit(im, w, h), title, sub)
+                    rgb = im if im.mode == "RGB" else im.convert("RGB")
+                    panel = caption(fit(rgb, w, h), title, sub)
+                    if path not in signatures:
+                        signatures[path] = rgb.size, hashlib.sha256(rgb.tobytes()).digest()
+                    return panel
+                signatures.pop(path, None)
                 non_opaque[path] = min_alpha
         except (OSError, EOFError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+            signatures.pop(path, None)
             read_errors[path] = f"{type(exc).__name__}: {exc}"
     message = "Non-opaque editor render" if path in non_opaque else "Unreadable editor render"
     return caption(placeholder(w, h, message), title, sub, (230, 120, 100))
 
 
-def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, lights, meta) -> tuple[dict, dict, dict]:
+def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, lights, meta) -> tuple[dict, dict, dict, dict]:
     sdir = out / "sheets"
     sdir.mkdir(exist_ok=True)
     TW, TH = 760, 351
@@ -664,6 +680,7 @@ def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, l
     report = {}
     read_errors = {}
     non_opaque = {}
+    signatures = {}
     for cid in cams:
         n = norm(cid)
         r = renders.get(n, {})
@@ -672,7 +689,7 @@ def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, l
         pkey = primary if primary in r else (next(iter(r.keys())) if r else None)
         if prim:
             row1.append(editor_panel(prim, TW, TH, f"EDITOR render, {pkey[0]} / {pkey[1]}", read_errors,
-                                     non_opaque, meta["editor"]))
+                                     non_opaque, signatures, meta["editor"]))
         else:
             row1.append(caption(placeholder(TW, TH, "EDITOR render missing"), "EDITOR render", "not produced", (230, 120, 100)))
         ph = find_phone(phone_dir, cid)
@@ -696,7 +713,7 @@ def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, l
             for l in lights:
                 f = r.get((t, l))
                 title = f"EDITOR {t} / {l}"
-                row2.append(editor_panel(f, SW, SH, title, read_errors, non_opaque) if f else
+                row2.append(editor_panel(f, SW, SH, title, read_errors, non_opaque, signatures) if f else
                             caption(placeholder(SW, SH, "missing"), title, color=(230, 120, 100)))
         W = max(sum(t.width for t in row1), sum(t.width for t in row2)) + 20
         H = max(t.height for t in row1) + max(t.height for t in row2) + 62
@@ -710,7 +727,7 @@ def make_sheets(cams, renders, phone_dir, refs, photos_root, out: Path, tiers, l
             sheet.paste(t, (x, y)); x += t.width
         sheet.save(sdir / f"{cid}.png")
         report[cid] = {"sheet": f"sheets/{cid}.png", "editor_renders": len(r), "phone": [str(p) for p in ph[:3]], "reference": refstat}
-    return report, read_errors, non_opaque
+    return report, read_errors, non_opaque, signatures
 
 
 def load_audit(path: Path) -> tuple[dict | None, dict | None]:
@@ -780,7 +797,8 @@ def main():
 
     renders, checks["editor_renders_complete"] = collect_editor_renders(out, cams, tiers, lights)
     meta = {"title": f"gate 3, region {a.region}, repo {a.git_sha}", "editor": f"Unity editor batchmode, repo {a.git_sha} (not a phone)"}
-    sheets, read_errors, non_opaque = make_sheets(cams, renders, phone_dir, refs, photos_root, out, tiers, lights, meta)
+    sheets, read_errors, non_opaque, signatures = make_sheets(
+        cams, renders, phone_dir, refs, photos_root, out, tiers, lights, meta)
     render_root = out / "renders"
     opacity_failures = []
     frames = {}
@@ -800,10 +818,10 @@ def main():
         "rule": "every required editor render must be fully opaque",
         "failures": opacity_failures,
     }
+    checks["unique_editor_frames"] = check_unique_editor_frames(cams, renders, signatures, render_root)
     if "clear" in lights and "overcast" in lights:
-        excluded_paths = read_errors.keys() | non_opaque.keys()
         checks["editor_weather_pairs"] = check_editor_weather_pairs(
-            cams, renders, tiers, render_root, excluded_paths, read_errors)
+            cams, renders, tiers, render_root, signatures)
     missing_phone = [c for c, v in sheets.items() if not v["phone"]]
     if phone_dir.exists():   # every phone frame in the folder, also truck-34 / cab-dash ones that are not gate3 cameras
         for f in sorted(phone_dir.rglob("*")):
@@ -956,6 +974,13 @@ def write_md(res: dict, out: Path):
             for pair in c["duplicates"]:
                 L.append(f"- FAIL `{pair['camera']}:{pair['tier']}`: identical RGB pixels in "
                          f"`{pair['clear']}` and `{pair['overcast']}`; no independent weather evidence.")
+        elif k == "unique_editor_frames":
+            L.append(f"{c['frames_checked']} readable, opaque editor renders checked for duplicates.")
+            for group in c["duplicates"]:
+                width, height = group["size"]
+                frames = ", ".join(f"`{frame['camera']}` (`{frame['path']}`)" for frame in group["frames"])
+                L.append(f"- FAIL `{group['tier']}-{group['lighting']}`: identical RGB pixels "
+                         f"({width} × {height}) across cameras {frames}.")
         elif k == "phone_apk_identity":
             for conflict in c["conflicts"]:
                 hashes = ", ".join(f"`{sha256}`" for sha256 in conflict["sha256"])

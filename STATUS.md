@@ -5504,3 +5504,26 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. W `tools/perf` zaliczono 288 testów w 21,26 s. Kod, testy i ADR są gotowe do integracji po #12. Kafle do odświeżenia · 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b822-s25`, potem kontrola High clear i overcast zgodnie z `artifacts/codex-b822-s25/WYNIKI.md`.
+
+## codex-b824-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty i historię. B-824 występuje w raporcie rundy 209. Kod Gate 3 kontroluje kopie między pogodami, a poprawka B-822 dotyczy osobnego narzędzia.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_editor_renders.py`
+
+- Krok 2. Dodano grupowanie kopii RGB w obrębie tieru i pogody, diagnostykę w JSON i Markdown, testy CLI i aktualizację ADR 0103.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`
+
+- Krok 3. Cały zestaw Gate 3: 263 zaliczone, 6 pominiętych, 79,05 s.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b824-s25/porownaj.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r209-s25/dowody/gate3'`
+
+- Krok 4. Powtórzono 5 przypadków CLI na archiwalnych renderach High i obejrzano PNG przed/po. Wynik zmienił się w 3 wariantach z kopią między kamerami. Wszystkie 10 plansz jest identycznych bajtowo z rundą 209.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 5. Cztery bramki budżetowe GIS: 77 zaliczonych, 55,89 s.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
+
+- Krok 6. Wskazany skrypt audio: 644 zaliczone, 139,79 s, jedno istniejące ostrzeżenie Welch w `test_voice_qa.py`.
+- Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
+
+- Krok 7. Testy z katalogu `tools/perf`: 288 zaliczonych, 19,64 s. Zapisano WYNIKI.md, logi i PNG dla lidera. Kafle do odświeżenia · 0.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b824-s25`, potem odbiór High clear i overcast według `artifacts/codex-b824-s25/WYNIKI.md`.
