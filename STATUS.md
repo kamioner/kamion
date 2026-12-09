@@ -5669,3 +5669,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda potwierdziła dwa wyniki: PNG bez IEND i z błędnym CRC IEND nadal daje 2 pomiary i kod 0, a GLB z mesh=-1 daje identyczny JSON jak poprawny mesh=1. Sprawdzono 1326 raportów, w tym 215/215 dostępnych rund 3–217.
 - Następny krok. Uruchomić bramki budżetowe: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- Krok 3. Zakończono rundę: B-843 i B-844 w WYNIKI.md, 77/77 testów GIS i 257/257 testów audytów. Obejrzano obie plansze sond i archiwalną parę High clear/overcast. Skopiowano raport i dowody, zgodne SHA-256 62/62. Unity, importy i regeneracja: 0.
+- Następny krok lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r218-s25/WYNIKI.md' i zlecić B-843 oraz B-844 na osobnych gałęziach. Kafle do odświeżenia: 0.
