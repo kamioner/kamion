@@ -5956,3 +5956,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda porównała 12 wykonań przed i po. Zgodna para zachowała kod 0, obie rozbieżności zmieniły kod 0 na 2, pokrycie 1/1 + 1/1 i wiersze pomiarów pozostały identyczne. Obejrzano obie plansze PNG High clear i overcast.
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item -LiteralPath 'artifacts/codex-b874-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
+
+- Krok 5. Opublikowano WYNIKI.md, reproduktor i dowody. Zweryfikowano SHA-256 47 plików, 13 odnośników raportu i git diff --check. Świeży odbiór playera i Unity pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b874-s25`, potem pomiar A/B oraz odbiór High clear i overcast według WYNIKI.md.
