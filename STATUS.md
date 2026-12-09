@@ -5621,3 +5621,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Skrót porównuje liczby, włącznie z osią czasu, i zachowuje tekst konfiguracji oraz rewizji. Po zmianie oba zapisy alternatywne dają 2/3, a odrębne ślady 3/3. Testy analizatora: 176 zaliczonych.
 - Następny krok. Uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Cztery bramki budżetowe GIS zaliczone: 77 testów.
+- Następny krok. Z katalogu `tools/perf` uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
