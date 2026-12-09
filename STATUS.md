@@ -5635,3 +5635,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Rozszerzono kontrolę B-827 na wartości niedodatnie we wszystkich polach. Siedem nowych wariantów wykazało regresję przed poprawką. Po poprawce testy podsumowania i parserów PC: 1049 zaliczonych.
 - Następny krok. Uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem uruchomić narzędziowe pakiety perf i audio.
+
+- Krok 3. Bramki GIS: 77 zaliczonych. Pakiet z `tools/perf`: 288 zaliczonych. Audio przez `test-audio.ps1`: 680 zaliczonych, jedno ostrzeżenie Welch.
+- Następny krok. Porównać logi i PNG dla `wgpy.cmd -X utf8 -B scripts/d3d-summary.py artifacts/codex-b838-s25/dowody/wejscia/ujemne-p50 --expect 60=1` oraz pozostałych kopii High/60.
