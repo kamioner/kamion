@@ -5504,3 +5504,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. W `tools/perf` zaliczono 288 testów w 21,26 s. Kod, testy i ADR są gotowe do integracji po #12. Kafle do odświeżenia · 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b822-s25`, potem kontrola High clear i overcast zgodnie z `artifacts/codex-b822-s25/WYNIKI.md`.
+
+- Runda 210, krok 1. Przeczytano reguły projektu, HANDOVER i wzorzec rundy 209. Zakres to propozycje offline na odrębnych plikach, z wyłączeniem ścieżki budowy #12.
+- Następny krok. `git ls-files scripts tools tests` i porównanie kandydatów z WYNIKI.md, BACKLOG-S21 i historią Git.
