@@ -5977,3 +5977,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 11. Zestaw audio zaliczony przez skrypt z rundy 16.
 - Następny krok: `Push-Location tools/perf; try { & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q } finally { Pop-Location }`.
+
+- Krok 12. Zestaw tools/perf zaliczony z katalogu pakietu.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b871-s25/WYNIKI.md','artifacts/codex-b871-s25/proba.py','artifacts/codex-b871-s25/dowody' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b871-s25' -Recurse -Force` po uzupełnieniu raportu.
