@@ -5,13 +5,16 @@
         [--session N] [--threshold-ms 33.3] [--max-spikes 12] [--memory-limit-mb 6144] \
         [--required-scene <tile scene>] \
         [--gate | --full-gate [--expect-ready-scene <tile scene> ...] [--expect-first-frame N] [--expect-last-frame N]
-         [--max-memory-gap-s SECONDS] [--expect-memory-start-s SECONDS] [--expect-memory-end-s SECONDS]]
+         [--max-frame-clock-diff-ms MS] [--max-memory-gap-s SECONDS]
+         [--expect-memory-start-s SECONDS] [--expect-memory-end-s SECONDS]]
 
 Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS] ..." (a future region-pack source, ADR 0273 §10 - none in the base game),
 "[SAFETY] reset ..." (WorldSafetyNet), frametimes.csv (DiagnosticsSampler: frame,t_s,frame_ms,...) and a memory CSV
 with columns t_s,working_set_mb[,private_mb] (PowerShell sampler in ADR 0273). Works for a Windows player log and for a
 logcat dump (Android). --full-gate checks ADR 0273 §7 and requires --frames, --memory and --memory-limit-mb.
 Frame timestamps (t_s) must be finite, non-negative and non-decreasing in --full-gate.
+With --max-frame-clock-diff-ms, compare each positive t_s step with the current frame_ms.
+The report includes the largest absolute difference. Equal timestamps can result from F4 rounding.
 It fails if any frame_ms or working_set_mb samples were rejected or if the frame counter is missing
 or discontinuous.
 Each --expect-ready-scene requires a [STREAM] ready with vehicle_m > 0 in the selected session.
@@ -188,13 +191,17 @@ def frame_number(raw: str) -> int | None:
         return None
 
 
-def parse_frames(path: Path, threshold_ms: float, *, check_continuity: bool = False) -> dict:
+def parse_frames(path: Path, threshold_ms: float, *, check_continuity: bool = False,
+                 max_clock_diff_ms: Decimal | None = None) -> dict:
+    check_continuity = check_continuity or max_clock_diff_ms is not None
     ms: list[float] = []
     rejected = 0
     continuity_error = None
     time_error = None
     first_frame = previous_frame = None
     previous_time = None
+    largest_diff = None
+    worst_pair = None
     with read_metric_rows(path, "frame_ms") as (headers, records):
         if check_continuity:
             stripped_headers = [header.strip() for header in headers]
@@ -207,6 +214,7 @@ def parse_frames(path: Path, threshold_ms: float, *, check_continuity: bool = Fa
             elif "t_s" not in headers:
                 time_error = "missing 't_s' column"
         for line, row in records:
+            prior_frame, prior_time = previous_frame, previous_time
             if check_continuity and continuity_error is None:
                 current_frame = frame_number(row["frame"])
                 if current_frame is None:
@@ -226,7 +234,7 @@ def parse_frames(path: Path, threshold_ms: float, *, check_continuity: bool = Fa
             if check_continuity and time_error is None:
                 raw_time = row["t_s"]
                 try:
-                    current_time = Decimal(raw_time)
+                    current_time = decimal_seconds(raw_time) if max_clock_diff_ms is not None else Decimal(raw_time)
                 except InvalidOperation:
                     current_time = None
                 if current_time is None or not current_time.is_finite() or current_time < 0:
@@ -245,6 +253,16 @@ def parse_frames(path: Path, threshold_ms: float, *, check_continuity: bool = Fa
                 rejected += 1
                 continue
             ms.append(value)
+            if (max_clock_diff_ms is not None and continuity_error is None and time_error is None
+                    and prior_time is not None and previous_time > prior_time):
+                gap_ms = elapsed_seconds(prior_time, previous_time, scale=1000)
+                frame_ms = Decimal(row["frame_ms"])
+                diff_ms = elapsed_seconds(*sorted((gap_ms, frame_ms)))
+                if largest_diff is None or diff_ms > largest_diff:
+                    largest_diff = diff_ms
+                    worst_pair = {"path": str(path), "line": line, "previous_frame": prior_frame,
+                                  "frame": previous_frame, "gap_ms": display_seconds(gap_ms),
+                                  "frame_ms": display_seconds(frame_ms), "diff_ms": display_seconds(diff_ms)}
     s = sorted(ms)
     stats = {"frames": len(ms), "rejected_frames": rejected,
              "over_threshold": sum(1 for v in ms if v > threshold_ms), "threshold_ms": threshold_ms,
@@ -257,6 +275,14 @@ def parse_frames(path: Path, threshold_ms: float, *, check_continuity: bool = Fa
         stats["last_frame"] = previous_frame
     if time_error is not None:
         stats["time_error"] = time_error
+    if max_clock_diff_ms is not None:
+        status = "UNVERIFIED"
+        if largest_diff is not None and largest_diff > max_clock_diff_ms:
+            status = "FAIL"
+        elif largest_diff is not None and not (continuity_error or time_error or rejected):
+            status = "VERIFIED"
+        stats["clock"] = {"status": status, "limit_ms": display_seconds(max_clock_diff_ms),
+                          "worst_pair": worst_pair}
     return stats
 
 
@@ -289,12 +315,17 @@ def display_seconds(value: Decimal) -> str:
     return numeric if Decimal(numeric) == value else str(value)
 
 
-def elapsed_seconds(start: Decimal, end: Decimal) -> Decimal:
+def elapsed_seconds(start: Decimal, end: Decimal, *, scale: int = 1) -> Decimal:
     # Keep every decimal place, including digits beyond the default context precision.
     exponent = min(start.as_tuple().exponent, end.as_tuple().exponent)
     with localcontext() as context:
         context.prec = end.adjusted() - exponent + 1
-        return end - start
+        return (end - start) * scale
+
+
+def describe_frame_clock_pair(pair: dict) -> str:
+    return (f"{pair['path']}: line {pair['line']}: frames {pair['previous_frame']} -> {pair['frame']}, "
+            f"t_s gap {pair['gap_ms']} ms, frame_ms {pair['frame_ms']} ms, difference {pair['diff_ms']} ms")
 
 
 def memory_edge(edge: str, expected: Decimal | None, actual: Decimal | None,
@@ -456,6 +487,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="First frame number from independent metadata for the selected run (requires --full-gate).")
     ap.add_argument("--expect-last-frame", type=int, metavar="N",
                     help="Last frame number from independent metadata for the selected run (requires --full-gate).")
+    ap.add_argument("--max-frame-clock-diff-ms", metavar="MS",
+                    help="Maximum absolute difference between positive t_s steps and frame_ms "
+                         "(requires --full-gate).")
     ap.add_argument("--max-memory-gap-s", metavar="SECONDS",
                     help="Maximum allowed gap within the memory trace and at declared edges (requires --full-gate).")
     ap.add_argument("--expect-memory-start-s", metavar="SECONDS",
@@ -470,6 +504,13 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("--expect-first-frame requires --full-gate")
     if a.expect_last_frame is not None and not a.full_gate:
         ap.error("--expect-last-frame requires --full-gate")
+    max_clock_diff_ms = None
+    if a.max_frame_clock_diff_ms is not None:
+        if not a.full_gate:
+            ap.error("--max-frame-clock-diff-ms requires --full-gate")
+        max_clock_diff_ms = decimal_seconds(a.max_frame_clock_diff_ms)
+        if max_clock_diff_ms is None:
+            ap.error("--max-frame-clock-diff-ms must be finite and non-negative in numeric report range")
     max_memory_gap_s = None
     if a.max_memory_gap_s is not None:
         if not a.full_gate:
@@ -499,10 +540,12 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as exc:
         ap.error(str(exc))
     frames = mem = None
+    frame_clock = None
     input_failures = []
     if a.frames is not None:
         try:
-            frames = parse_frames(a.frames, a.threshold_ms, check_continuity=a.full_gate)
+            frames = parse_frames(a.frames, a.threshold_ms, check_continuity=a.full_gate,
+                                  max_clock_diff_ms=max_clock_diff_ms)
             if continuity_error := frames.pop("continuity_error", None):
                 input_failures.append(f"--frames {a.frames}: {continuity_error}")
             if time_error := frames.pop("time_error", None):
@@ -524,6 +567,15 @@ def main(argv: list[str] | None = None) -> int:
     frame_edges = {}
     memory_coverage = memory_edges = None
     if a.full_gate:
+        if max_clock_diff_ms is not None:
+            if frames is None:
+                frame_clock = {"status": "UNVERIFIED", "limit_ms": display_seconds(max_clock_diff_ms),
+                               "worst_pair": None}
+            else:
+                frame_clock = frames.pop("clock")
+            if frame_clock["status"] == "FAIL":
+                details = describe_frame_clock_pair(frame_clock["worst_pair"])
+                input_failures.append(f"--frames {details} > limit {frame_clock['limit_ms']} ms")
         for edge, key, expected in (("start", "first_frame", a.expect_first_frame),
                                     ("end", "last_frame", a.expect_last_frame)):
             actual = frames.pop(key, None) if frames is not None else None
@@ -571,6 +623,8 @@ def main(argv: list[str] | None = None) -> int:
                   "memory": mem, "gate_failures": fails}
         for edge, result in frame_edges.items():
             report[f"frame_{edge}"] = result
+        if frame_clock is not None:
+            report["frame_clock"] = frame_clock
         if memory_coverage is not None:
             report["memory_coverage"] = memory_coverage
             report["memory_edges"] = memory_edges
@@ -605,6 +659,10 @@ def main(argv: list[str] | None = None) -> int:
             expected_display = "not supplied" if expected is None else str(expected)
             actual_display = "unavailable" if actual is None else str(actual)
             print(f"{edge:<8}{result['status']} (expected {expected_display}, actual {actual_display})")
+        if frame_clock is not None:
+            print(f"frame clock {frame_clock['status']} (limit {frame_clock['limit_ms']} ms)")
+            if frame_clock["status"] != "FAIL" and frame_clock["worst_pair"] is not None:
+                print(f"        {describe_frame_clock_pair(frame_clock['worst_pair'])}")
         if mem:
             ws_peak = mem["peak_working_set_mb"]
             priv_peak = mem["peak_private_mb"]

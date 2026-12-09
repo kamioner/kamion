@@ -5527,3 +5527,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Testy z katalogu `tools/perf`: 288 zaliczonych, 19,64 s. Zapisano WYNIKI.md, logi i PNG dla lidera. Kafle do odświeżenia · 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b824-s25`, potem odbiór High clear i overcast według `artifacts/codex-b824-s25/WYNIKI.md`.
+
+## codex-b825-s25 · B-825
+
+- Krok 1. Sprawdzono zasady, ADR 0273, kod, testy, HANDOVER i raporty. W bazie `844a6c74e` jest walidacja monotoniczności, brak kontroli zgodności zegara z czasem klatki. Zapisano punkt odniesienia rundy 210.
+- Następny krok. Wdrożyć opcję w `scripts/stream-report.py`, potem `git diff -- scripts/stream-report.py`.
+
+- Krok 2. Pełna bramka przyjmuje jawny limit rozbieżności, zachowuje statystyki i raportuje największą różnicę wraz z miejscem w CSV.
+- Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_stream_report_0273.py`.
+
+- Krok 3. Regresje B-825 oraz dotychczasowe testy raportu streamingu: 202 zaliczone (2,92 s). Znaleziono archiwalny ślad Windows #10 z aktywnym streamingiem na High.
+- Następny krok. Odtworzyć sondy z rundy 210, skalibrować limit na śladzie #10 i uruchomić cztery testy budżetowe GIS przez wgpy.cmd.
+
+- Krok 4. GIS: 77 zaliczonych (71,72 s). Sondy rundy 210: kody 0/1/1/1. Archiwalny ślad #10 High: 14 038 par, maksimum 42,344 ms, limit próbny 50 ms (WORKING_VALUE).
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`.
+
+- Krok 5. Skrypt audio: 644 zaliczone (168,77 s), jedno istniejące ostrzeżenie Welch. Zweryfikowano oba PNG i opisano opcję w ADR 0273.
+- Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
+
+- Krok 6. Perf: 288 zaliczonych (20,88 s). Raport, pomiar z playera #10, logi testów i obejrzane PNG przekazano w `artifacts/codex-b825-s25/`. Odbiór #12 pozostaje po publikacji, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b825-s25`, potem przejazd C → Knyszyn na High i polecenie odbioru z `artifacts/codex-b825-s25/WYNIKI.md`.

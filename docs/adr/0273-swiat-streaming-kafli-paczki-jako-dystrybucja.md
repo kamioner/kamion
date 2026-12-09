@@ -369,3 +369,20 @@ i tablicy JSON `log.rejected_scenes` z polami `scene`, `reason` i `line` (numer 
 W obu bramkach takie odrzucenie blokuje odbiór również po wcześniejszym `ready` tej sceny.
 Powtarzalne `--required-scene` ogranicza blokujące odrzucenia do wskazanych scen, a raport nadal pokazuje wszystkie
 odrzucenia wybranej sesji. Bez filtra każde odrzucenie blokuje odbiór.
+
+## Spójność czasu klatek w pełnej bramce (B-825)
+
+Opcjonalne `--max-frame-clock-diff-ms MS` w `--full-gate` porównuje dodatni przyrost `t_s` z `frame_ms` bieżącego
+rekordu. Różnica bezwzględna większa od jawnego limitu blokuje odbiór.
+Raport tekstowy i JSON (`frame_clock.worst_pair`) wskazują największą różnicę wraz z plikiem, fizyczną linią bieżącego
+rekordu, obiema klatkami, odstępem i czasem klatki. JSON przechowuje wartości w milisekundach jako napisy dziesiętne.
+Pojedynczy rekord oraz równe znaczniki po zaokrągleniu F4 nie dają dodatniego odstępu. Bez porównywalnej pary kontrola
+ma stan `UNVERIFIED`. Cofnięcie czasu blokuje odbiór według dotychczasowej walidacji. Pauza widoczna w obu odczytach
+wchodzi do dotychczasowego limitu długich klatek.
+
+Zaokrąglenie dwóch znaczników F4 i jednego pomiaru F3 wnosi do porównania do 0,1005 ms (0,05 + 0,05 + 0,0005 ms).
+Zegary samplera są osobnymi pomiarami (`Time.realtimeSinceStartup` w `Update` i `Time.unscaledDeltaTime`).
+Archiwalny ślad Windows #10 na High ze streamingiem (`full-build-10-s24/evidence/run-stream-on/frametimes.csv`)
+miał 14 038 porównań, p99 0,868 ms i maksimum 42,344 ms przy starcie (klatki 2 → 3).
+Do przejazdu próbnego #12 użyć 50 ms jako `WORKING_VALUE`. Zmierzyć rozkład na pełnym śladzie C → Knyszyn,
+włącznie ze startem sesji, i porównać go z kopią, w której od jednej klatki zwiększono `t_s` o 2,5000 s.
