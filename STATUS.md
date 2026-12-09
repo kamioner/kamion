@@ -5481,3 +5481,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. `tools/perf` zaliczył 288 testów w 22,17 s. WYNIKI.md zawiera macierz przed/po, dowody, propozycje wpisów i procedurę kontroli świeżych kadrów. Kafle do odświeżenia · 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b821-s25`, potem odbiór High clear i overcast na istniejącym imporcie według `artifacts/codex-b821-s25/WYNIKI.md`.
+
+### codex-backlog-r209-s25 · rozpoznanie
+Przeczytano zasady, standard grafiki i raport rundy 208. Zakres to deduplikacja oraz reprodukcja offline, bez zmian produktu i bez Unity.
+Następny krok: `rg --files scripts tools tests` i porównanie kandydatów z centralnymi WYNIKI.md.
