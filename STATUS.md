@@ -5463,3 +5463,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard grafiki, ADR 0080 i raport rundy 207. Punkt wyjścia `cbe0226f8`, gałąź `codex-backlog-r208-s25`, zakres wyłącznie offline.
 - Następny krok. `rg --files scripts tools tests | rg 'qa|audit|metrics|check'`
+
+- Krok 2. Porównano ADR 0049 i 0195, implementacje, testy i indeks raportów. Do odtworzenia wybrano powielenie samego renderu farby oraz błędną oś czasu łuku.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r208-s25/proba.py artifacts/codex-backlog-r208-s25/dowody`
