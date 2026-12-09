@@ -6090,3 +6090,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 722 zaliczone, jedno istniejące ostrzeżenie Welch. Perf 288 zaliczone. Ponowiono sondę z jawnym katalogiem wyników. Opublikowano WYNIKI.md i dowody, potwierdzono 177/177 SHA-256 oraz 15/15 odnośników do plików. Unity, importy i generatory świata 0, kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b886-s25`, a potem odbiór High clear i overcast na istniejącym imporcie według `artifacts/codex-b886-s25/WYNIKI.md`.
+
+## codex-b888-s25 · zerowy krok zegara klatek
+
+- Krok 1. Raporty rund 241 i 210, HANDOVER, ADR 0273 oraz kod potwierdzają otwarte B-888. Próba bazowa przy limicie 1 ms daje 0 / VERIFIED dla jednego zatrzymania oraz 0 / UNVERIFIED dla całego zamrożonego śladu.
+- Następny krok po wdrożeniu porównania zerowych kroków: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_stream_report_0273.py`.
+
+- Krok 2. Dodano porównanie zerowych odstępów powyżej granicy zaokrąglenia F4/F3 (0,1005 ms), regresje CLI oraz aktualizację ADR 0273. Dwa testy zatrzymania potwierdziły defekt przed poprawką. Raport streamingu i zestawy budżetowe GIS po poprawce: 282 zaliczone.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, potem pytest z `tools/perf` i powtórzenie prób rundy 241.
+
+- Krok 3. Odbiór offline zakończony. Kopie rundy 241 z zatrzymaniem dają 1 / FAIL (16,7 ms i 40 ms), kontrola i zaokrąglenie F4 dają 0 / VERIFIED. Statystyki klatek zgodne przed/po w 4/4 prób. Audio 722 zaliczone (istniejące ostrzeżenie Welch), perf 288. Obejrzano planszę z wynikami i archiwalnym High clear/overcast. WYNIKI.md i dowody opublikowane w głównym katalogu artifacts, sprawdzono 32 skróty SHA-256 i 12 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b888-s25`, potem przejazd High ze streamingiem i kontrola Maczki w dwóch pogodach zgodnie z `artifacts/codex-b888-s25/WYNIKI.md`.

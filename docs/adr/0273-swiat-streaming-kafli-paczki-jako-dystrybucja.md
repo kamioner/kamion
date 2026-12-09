@@ -370,14 +370,16 @@ W obu bramkach takie odrzucenie blokuje odbiór również po wcześniejszym `rea
 Powtarzalne `--required-scene` ogranicza blokujące odrzucenia do wskazanych scen, a raport nadal pokazuje wszystkie
 odrzucenia wybranej sesji. Bez filtra każde odrzucenie blokuje odbiór.
 
-## Spójność czasu klatek w pełnej bramce (B-825)
+## Spójność czasu klatek w pełnej bramce (B-825, B-888)
 
-Opcjonalne `--max-frame-clock-diff-ms MS` w `--full-gate` porównuje dodatni przyrost `t_s` z `frame_ms` bieżącego
-rekordu. Różnica bezwzględna większa od jawnego limitu blokuje odbiór.
+Opcjonalne `--max-frame-clock-diff-ms MS` w `--full-gate` porównuje przyrost `t_s` z `frame_ms` bieżącego
+rekordu. Różnica bezwzględna większa od jawnego limitu blokuje odbiór. Przy zerowym przyroście pomija
+parę, jeśli `frame_ms` mieści się w granicy 0,1005 ms dla zaokrąglenia F4/F3. Powyżej tej granicy
+różnicą dla zerowego przyrostu jest całe `frame_ms`.
 Raport tekstowy i JSON (`frame_clock.worst_pair`) wskazują największą różnicę wraz z plikiem, fizyczną linią bieżącego
 rekordu, obiema klatkami, odstępem i czasem klatki. JSON przechowuje wartości w milisekundach jako napisy dziesiętne.
-Pojedynczy rekord oraz równe znaczniki po zaokrągleniu F4 nie dają dodatniego odstępu. Bez porównywalnej pary kontrola
-ma stan `UNVERIFIED`. Cofnięcie czasu blokuje odbiór według dotychczasowej walidacji. Pauza widoczna w obu odczytach
+Przy pojedynczym rekordzie lub gdy wszystkie pary spełniają warunek pominięcia, kontrola ma stan `UNVERIFIED`.
+Cofnięcie czasu blokuje odbiór według dotychczasowej walidacji. Pauza widoczna w obu odczytach
 wchodzi do dotychczasowego limitu długich klatek.
 
 Zaokrąglenie dwóch znaczników F4 i jednego pomiaru F3 wnosi do porównania do 0,1005 ms (0,05 + 0,05 + 0,0005 ms).

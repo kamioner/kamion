@@ -13,8 +13,9 @@ Reads only what the game already prints: "[STREAM] ..." (WorldStreamer), "[PACKS
 with columns t_s,working_set_mb[,private_mb] (PowerShell sampler in ADR 0273). Works for a Windows player log and for a
 logcat dump (Android). --full-gate checks ADR 0273 §7 and requires --frames, --memory and --memory-limit-mb.
 Frame timestamps (t_s) must be finite, non-negative and non-decreasing in --full-gate.
-With --max-frame-clock-diff-ms, compare each positive t_s step with the current frame_ms.
-The report includes the largest absolute difference. Equal timestamps can result from F4 rounding.
+With --max-frame-clock-diff-ms, compare consecutive t_s steps with the current frame_ms.
+Skip equal timestamps only when frame_ms fits the F4/F3 rounding allowance.
+The report includes the largest absolute difference.
 It fails if any frame_ms or working_set_mb samples were rejected or if the frame counter is missing
 or discontinuous.
 Each --expect-ready-scene requires a [STREAM] ready with vehicle_m > 0 in the selected session.
@@ -51,6 +52,9 @@ import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
+
+# Two F4 timestamps (in seconds) and one F3 frame duration (in milliseconds).
+FRAME_CLOCK_ROUNDING_MS = Decimal("0.1005")
 
 RE_READY = re.compile(r"\[STREAM\] ready (\S+): load (\d+) ms, activation (\d+) ms \((\d+) chunks\), vehicle (-?\d+) m from the tile, "
                       r"resident (\d+) tiles / (\d+) MB")
@@ -254,9 +258,11 @@ def parse_frames(path: Path, threshold_ms: float, *, check_continuity: bool = Fa
                 continue
             ms.append(value)
             if (max_clock_diff_ms is not None and continuity_error is None and time_error is None
-                    and prior_time is not None and previous_time > prior_time):
-                gap_ms = elapsed_seconds(prior_time, previous_time, scale=1000)
+                    and prior_time is not None):
                 frame_ms = Decimal(row["frame_ms"])
+                if previous_time == prior_time and frame_ms <= FRAME_CLOCK_ROUNDING_MS:
+                    continue
+                gap_ms = elapsed_seconds(prior_time, previous_time, scale=1000)
                 diff_ms = elapsed_seconds(*sorted((gap_ms, frame_ms)))
                 if largest_diff is None or diff_ms > largest_diff:
                     largest_diff = diff_ms
@@ -488,7 +494,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--expect-last-frame", type=int, metavar="N",
                     help="Last frame number from independent metadata for the selected run (requires --full-gate).")
     ap.add_argument("--max-frame-clock-diff-ms", metavar="MS",
-                    help="Maximum absolute difference between positive t_s steps and frame_ms "
+                    help="Maximum absolute difference between consecutive t_s steps and frame_ms, "
+                         "excluding equal timestamps explained by F4/F3 rounding "
                          "(requires --full-gate).")
     ap.add_argument("--max-memory-gap-s", metavar="SECONDS",
                     help="Maximum allowed gap within the memory trace and at declared edges (requires --full-gate).")

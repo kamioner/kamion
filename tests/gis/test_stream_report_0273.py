@@ -370,12 +370,53 @@ def test_full_gate_frame_clock_jump(timely_log, tmp_path, capsys, measured_pause
                 "frame_ms 16.7 ms, difference 2500.0 ms") in capsys.readouterr().out
 
 
+@pytest.mark.parametrize(("frozen", "frame", "diff_ms"), [(False, 60, "16.7"), (True, 2, "40.0")])
+def test_full_gate_frame_clock_stop(timely_log, tmp_path, capsys, frozen, frame, diff_ms):
+    frames = tmp_path / "frametimes.csv"
+    memory = tmp_path / "memory.csv"
+    memory.write_text("t_s,working_set_mb\n0,5000\n", encoding="utf-8")
+    clock = 0
+    with frames.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["frame", "t_s", "frame_ms"])
+        for number in range(1, 120):
+            duration = 400 if number <= 12 else 167  # Tenths of a millisecond
+            if number == 1 or (not frozen and number != frame):
+                clock += duration
+            writer.writerow([number, f"{clock / 10000:.4f}", f"{duration / 10:.3f}"])
+
+    args = ["--log", str(timely_log), "--frames", str(frames), "--memory", str(memory),
+            "--memory-limit-mb", "6144", "--full-gate"]
+    assert sr.main(args + ["--json"]) == 0
+    baseline = json.loads(capsys.readouterr().out)
+    assert "frame_clock" not in baseline
+
+    checked = args + ["--max-frame-clock-diff-ms", "1"]
+    assert sr.main(checked + ["--json"]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["frames"] == baseline["frames"]
+    stats = report["frames"]
+    assert (stats["frames"], stats["over_threshold"], stats["p99"]) == (119, 12, 40)
+    assert report["frame_clock"] == {
+        "status": "FAIL", "limit_ms": "1.0", "worst_pair": {
+            "path": str(frames), "line": frame + 1, "previous_frame": frame - 1, "frame": frame,
+            "gap_ms": "0.0", "frame_ms": diff_ms, "diff_ms": diff_ms,
+        },
+    }
+    assert sr.main(checked) == 1
+    assert (f"{frames}: line {frame + 1}: frames {frame - 1} -> {frame}, t_s gap 0.0 ms, "
+            f"frame_ms {diff_ms} ms, difference {diff_ms} ms") in capsys.readouterr().out
+    assert sr.main(args + ["--max-frame-clock-diff-ms", diff_ms, "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["frame_clock"]["status"] == "VERIFIED"
+
+
 @pytest.mark.parametrize(("rows", "limit", "code", "status", "line"), [
     ("10,0.1000,9\n11,0.1167,16.600\n", "0.100", 0, "VERIFIED", 3),
     ("10,0.1000,9\n11,0.1167,16.600\n", "0.09999999999999999999", 1, "FAIL", 3),
     ("10,0.1000,9\n11,0.1167,16.800\n", "0.100", 0, "VERIFIED", 3),
     ("10,0.1000,9\n11,0.1167,16.800\n", "0.099", 1, "FAIL", 3),
     ("10,0.1000,9\n11,0.1000,0.040\n", "0", 0, "UNVERIFIED", None),
+    ("10,0.1000,9\n11,0.1000,0.1005\n", "0", 0, "UNVERIFIED", None),
     ("10,0.1000,9\n11,0.0999,16.600\n", "0", 1, "UNVERIFIED", None),
     ("10,0.1000,9\n", "0", 0, "UNVERIFIED", None),
     ("10,0.1000,9\n\n11,0.1167,16.600\n", "0", 1, "FAIL", 4),
