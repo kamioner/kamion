@@ -6120,3 +6120,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 243, HANDOVER i historia kodu potwierdzają otwarte B-893. N-2 odciska piksele po konwersji do RGB8. Wspólna funkcja B-870 jest dostępna.
 - Następny krok to odtworzenie CLI na źródłach rundy 243 oraz regresja `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py -k native_rgb_precision`.
+
+- Krok 2. Próby archiwalne w obu pogodach potwierdzają fałszywy duplikat RGB16 przy pokryciu 2/2 → 2/2. Na niezmienionym kodzie trzy regresje dolnego bitu padają, trzy kontrole kopii przechodzą.
+- Następny krok po wdrożeniu wspólnego odcisku to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/scripts/test_png_structure.py`.
