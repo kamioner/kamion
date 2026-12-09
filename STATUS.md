@@ -5627,3 +5627,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Obejrzano plansze przed i po oraz archiwalne kadry High clear i overcast. Przygotowano roboczy raport i polecenie ponowienia sondy dla lidera.
 - Następny krok. Sprawdzić `Get-Content -Tail 6 artifacts/codex-b835-s25/dowody/pytest-*.log` po zakończeniu bieżących testów.
+
+- Krok 6. Pakiety `tools/licenses/tests` i `tests/dist`: 732 zaliczone (225,70 s), kod 0.
+- Następny krok. Sprawdzić `Get-Content -Tail 6 artifacts/codex-b835-s25/dowody/pytest-gis.log` po zakończeniu czterech bramek GIS.
