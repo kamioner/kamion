@@ -5584,3 +5584,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Przebiegi `wgpy.cmd` dały kody 0/0/0. GIS 77 zaliczonych, Gate 3 263 zaliczone i 6 pominiętych, D83 125 zaliczonych. Obejrzano dwie plansze z sond i archiwalną parę High clear/overcast.
 - Następny krok. Sprawdzić `git diff --check`, zapisać `artifacts/codex-backlog-r213-s25/WYNIKI.md` i skopiować dowody do centralnych artefaktów.
+
+- Krok 5. Zapisano i sprawdzono WYNIKI.md, reproduktor, logi i PNG w worktree oraz w centralnych artefaktach. Do backlogu przekazano B-831 i B-832. Kafle do odświeżenia: 0. Unity, import i generatory świata: 0 uruchomień.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r213-s25/WYNIKI.md'` i zlecić obie pozycje osobno.
