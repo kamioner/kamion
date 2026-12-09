@@ -6025,3 +6025,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zestaw `tools/perf`: 288/288, kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b880-s25/porownaj.py` po przygotowaniu porównania raportów i PNG.
+
+- Krok 6. Porównano 8/8 par JSON. Różnice ograniczają się do dwóch oczekiwanych korekt licznika w ujęciu 4. Obejrzano wykres pomiarów i archiwalną planszę Unity High clear/overcast.
+- Następny krok: opublikować raport i dowody przez `Copy-Item -LiteralPath $pliki -Destination $cel` oraz porównać SHA-256 kopii.
