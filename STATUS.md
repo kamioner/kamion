@@ -5590,3 +5590,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. `tools/perf`: 288 zaliczonych (27,42 s), testy uruchomiono z katalogu narzędzia.
 - Następny krok. Porównać SHA-256 poprawnych raportów poleceniem `Get-FileHash -Path artifacts/codex-b829-s25/dowody/*/maks-*/pc-report.*` i przygotować PNG oraz WYNIKI.md.
+
+- Krok 7. Obejrzano PNG przed/po i archiwalne High clear/overcast. Poprawne raporty są identyczne bajtowo. WYNIKI.md i dowody przekazano w centralnym katalogu `artifacts/codex-b829-s25/`. Unity, player i kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b829-s25`, potem uruchomić `proba.ps1 -RunDir <zapis Win64 High/60 z #12> -OutDir artifacts/b829-odbior-12` według WYNIKI.md.
