@@ -5976,3 +5976,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Odtworzono cztery próby rundy 234, wszystkie z PASS 3/3 dla obu czasów i kodem 0. Dodano trzy przypadki regresji CLI (dwie mutacje prostej, jedna łuku). Przed poprawką wszystkie trzy oblewają asercję odrzucenia wadliwego przejazdu.
 - Następny krok: wdrożyć tryb strict i ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_gate12_telemetry.py -k csv_syntax`.
+
+- Krok 3. Wspólny czytnik odrzuca błędy składni. Cztery próby rundy 234 zapisują oba raporty z kodem 0. Obie kontrole mają PASS 3/3, mutacje INCOMPLETE 2/3 z liniami 2002 i 2901. Zaliczone 14 regresji składni, nagłówków i szerokości.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

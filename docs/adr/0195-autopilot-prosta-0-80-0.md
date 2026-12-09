@@ -70,6 +70,8 @@ Od B-823 łuki C50 i C25 korzystają ze wspólnej walidacji osi `t` przed wybore
 
 Od B-834 skrót śladu powtarzalności porównuje wartości liczbowe próbek, w tym znaczniki `t`. Zapisy `10`, `10.0` i `1e1` są równoważne. Pola `config_id` i `commit` zachowują dokładną treść. Komórki liczbowe, których parser nie może odczytać, zachowują zapis źródłowy w skrócie.
 
+Od B-876 analizator odczytuje CSV w trybie `strict=True`. Błąd składni odczytu oznacza FAIL (`csv_syntax`) danego przejazdu. JSON i Markdown wskazują ścieżkę, fizyczną linię pliku od 1 oraz komunikat czytnika. Pozostałe przebiegi nadal wchodzą do analizy, a CLI zwraca 0 po zapisaniu raportów.
+
 ## Otwarte
 - **Pomiar na telefonie** (lider): APK z tej gałęzi + `pwsh scripts/gate12-phone.ps1 -Apk <apk> -UseExistingLock -Only s080_solo_1,s080_solo_2,s080_solo_3,s080_empty,s080_40t`,
   potem `uv run --project tools/perf python scripts/gate12_telemetry.py <OutDir>`; liczby z telefonu do GATE-1/GATE-2 (zastąpić PROXY).
