@@ -5495,3 +5495,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Cztery bramki budżetowe GIS zaliczyły 77 testów. Na tych samych CSV r208 porównano raporty przed i po, obejrzano planszę wyników oraz archiwalne kadry DrivingLab High clear i overcast.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
+
+- Krok 5. Skrypt test-audio.ps1 zaliczył 644 testy. Zgłosił jedno ostrzeżenie Welch przy krótkiej próbce w test_voice_qa.py.
+- Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
