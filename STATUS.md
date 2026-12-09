@@ -5635,3 +5635,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sondy CLI potwierdziły dwie luki. Gate 3 przy przesunięciu punktu o 8 m poza granicę zapisuje 35,624 m NMT zamiast poziomu 125,625 m na brzegu i nadal daje kod 0. Cofnięcie t_s o 10 ms w sekwencji przenosi jedyną wolną klatkę z zakłóconych do czystych, kod 0 w obu formatach CSV.
 - Następny krok. Uruchomić `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_gate3_segment.py tools/pcperf/tests/test_pacing_attribution.py`.
+
+- Krok 3. Zaliczone 334 testy offline (77 GIS, 9 Gate 3, 248 atrybucja PC). Obejrzano dwie plansze porównawcze oraz archiwalną parę High clear i overcast. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono odnośniki.
+- Następny krok lidera po publikacji #12. `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r216-s25/WYNIKI.md` i zlecić B-839 oraz B-840 na osobnych gałęziach. Kafle do odświeżenia: 0.
