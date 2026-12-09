@@ -114,9 +114,25 @@ def load_cycles(path):
                     f"(trace step {TRACE_STEP_MS:g} ms)"
                 )
         if scenario == "FastToOff":
+            if len(switches) != 1 or len(phases) != 3:
+                raise ValueError(f"{scenario} switch_off: expected one marker and one completed cycle")
+            switch, = switches
             start, reverse, _ = complete[0]
-            if len(switches) != 1 or len(phases) != 3 or not start.ms < switches[0].ms < reverse.ms:
-                raise ValueError("Expected one completed cycle after switching off on the outbound stroke")
+            if not start.ms < switch.ms < reverse.ms:
+                raise ValueError(
+                    f"{scenario} switch_off: at {switch.ms:g} ms, expected a time strictly "
+                    f"between start ({start.ms:g} ms) and reverse ({reverse.ms:g} ms)"
+                )
+            if not 0 < switch.phase < 0.5:
+                raise ValueError(
+                    f"{scenario} switch_off: phase {switch.phase:g}, expected 0 < phase < 0.5 "
+                    "on the outbound stroke"
+                )
+            if switch.cycle_ms != start.cycle_ms:
+                raise ValueError(
+                    f"{scenario} switch_off: declared cycle {switch.cycle_ms:g} ms, "
+                    f"expected {start.cycle_ms:g} ms from the active cycle"
+                )
         elif switches:
             raise ValueError(f"{scenario}: unexpected mode change")
         expected_dwell_ms, tolerance_ms = (

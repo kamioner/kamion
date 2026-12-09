@@ -5704,3 +5704,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa ujawniła 12 oczekiwanych porażek. Pięć błędnych wariantów znacznika przechodziło audyt, a czas po nawrocie był odrzucany z komunikatem bez nazwy scenariusza i zdarzenia. Każdy wariant sprawdzono przy pustym i istniejącym raporcie.
 - Następny krok po poprawce. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/audio/tests/test_wiper_timing.py`.
+
+- Krok 3. Audyt sprawdza fazę znacznika `switch_off` w otwartym przedziale i porównuje jego `cycle_ms` z aktywnym cyklem. Diagnostyka wskazuje scenariusz, zdarzenie i naruszony warunek. Opisano kontrakt w ADR 0355.
+- Następny krok. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, cztery bramki budżetowe GIS i pytest z `tools/perf`, potem próba CLI na archiwalnym śladzie .NET.
