@@ -5472,3 +5472,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Cztery bramki budżetowe GIS zaliczyły 77 przypadków w 67,73 s. Przygotowano sondę do odtworzenia macierzy odbioru z archiwalnych kadrów.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b821-s25/proba.py`
+
+- Krok 5. Na dwóch archiwalnych zestawach High alfa 65534 daje teraz kody 1 i 2, zachowuje JSON światła i jedną poprawną próbkę asfaltu. Pozostałe poziomy przeszły zgodnie z kryterium. Obejrzano PNG obu pogód i sprawdzono identyczność RGB piksel po pikselu.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
