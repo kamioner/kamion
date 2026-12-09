@@ -5893,3 +5893,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio przez wskazany skrypt: 695 zaliczonych (174,56 s), jedno ostrzeżenie istniejącego testu Welcha dla krótkiej próbki.
 - Następny krok w `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`.
+
+- Krok 6. tools/perf z własnego katalogu: 288 zaliczonych (21,30 s).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b867-s25/proba.py po`.
