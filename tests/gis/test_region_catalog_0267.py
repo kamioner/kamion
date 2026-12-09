@@ -267,6 +267,31 @@ def catalog_stage(catalog_export, monkeypatch):
 @pytest.mark.parametrize(("first", "second"), [("true", "false"), ("false", "true"), ("true", "true")])
 @pytest.mark.parametrize("args", [[], ["--check"], ["--register-stage", "1"]],
                          ids=["write", "check", "register"])
+def test_duplicate_start_node_preserves_catalog(catalog_stage, first, second, args):
+    mod, route = catalog_stage
+    route.write_text('{"length_m":400,"graph_nodes":[2,1]}', encoding="utf-8")
+    graph = route.with_name("roads.graph.json")
+    graph.write_text('{"nodes":[{"id":1},{"id":2,"boundary":true}]}', encoding="utf-8")
+    assert mod.main(["--register-stage", "1"]) == 0
+    assert mod.main(["--check"]) == 0
+    before = mod.CATALOG.read_bytes()
+
+    graph.write_text(
+        f'{{"nodes":[{{"id":1}},{{"id":2,"boundary":{first}}},'
+        f'{{"id":3}},{{"id":2,"boundary":{second}}}]}}',
+        encoding="utf-8",
+    )
+    for _ in range(2):
+        with pytest.raises(SystemExit) as exc:
+            mod.main(args)
+        assert str(exc.value) == f"{graph}: test-tile: route node 2: duplicate records at nodes[1], nodes[3]"
+        assert mod.CATALOG.read_bytes() == before
+        assert not mod.CATALOG.with_suffix(".tmp").exists()
+
+
+@pytest.mark.parametrize(("first", "second"), [("true", "false"), ("false", "true"), ("true", "true")])
+@pytest.mark.parametrize("args", [[], ["--check"], ["--register-stage", "1"]],
+                         ids=["write", "check", "register"])
 def test_duplicate_start_boundary_preserves_catalog(catalog_stage, first, second, args):
     mod, route = catalog_stage
     route.write_text('{"length_m":400,"graph_nodes":[2,1]}', encoding="utf-8")

@@ -6078,3 +6078,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 240, ADR 0262 i dowody B-836. HANDOVER, centralne raporty i kod wskazują otwarte B-887. Eksporter odczytuje `boundary` z pierwszego pasującego rekordu.
 - Następny krok: `git diff -- tests/gis/test_region_catalog_0267.py` po dodaniu próby regresji trzech trybów eksportera.
+
+- Krok 2. Dodano 9 przypadków regresji dla trzech trybów, obu kolejności sprzecznych rekordów i identycznej pary. Wszystkie 9 prób na kodzie bazowym wykazało brak diagnozy.
+- Następny krok: `git diff -- scripts/export-region-catalog.py docs/adr/0262-start-poza-zaporami.md` po sprawdzeniu unikalności węzła przed odczytem `boundary`.
