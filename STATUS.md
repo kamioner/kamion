@@ -5925,3 +5925,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. tools/perf z własnego katalogu: 288 zaliczonych (18,98 s).
 - Następny krok: `git diff --check 2a0e90a83`, sprawdzić odnośniki i opublikować WYNIKI.md z dowodami.
+
+- Krok 8. Opublikowano WYNIKI.md, sondę i dowody w centralnych artefaktach. Potwierdzono SHA-256 71 plików i sprawdzono 10 odnośników. Odbiór Unity po #12 pozostaje otwarty. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b870-s25` i kontrola High clear oraz overcast według `artifacts/codex-b870-s25/WYNIKI.md`.
