@@ -5956,3 +5956,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Porównano 10 prób przed i 10 po zmianie. Wszystkie trzy etykiety z rundy 233, niepełna etykieta i audyt mieszany zapisują FAIL / 1 z dwoma raportami. Obejrzano obie plansze PNG High clear i overcast na tych samych kadrach archiwalnych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Pełne Gate 3 i cztery bramki budżetowe GIS zaliczone razem, 451 zaliczonych i 6 pominiętych, kod 0. Zgodne SHA-256 dziesięciu par audytów i czterech źródłowych kadrów.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
