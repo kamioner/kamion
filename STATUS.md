@@ -5725,3 +5725,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. CSV publikowany atomowo z pliku tymczasowego w tym samym katalogu. Diagnostyka wskazuje numer próbki ROI, kamerę, komorę, prostokąt i ścieżkę lub wzorzec wejścia. Regresja CLI 7/7.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio, perf, fotometria i porównanie archiwum.
+
+- Krok 4. Testy offline: GIS 77, audio 695 (jedno ostrzeżenie istniejącego testu Welcha), perf 288, fotometria .NET 187. Cztery bramki z kodem 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b847-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r220-s25/dowody/cli/lampy' artifacts/codex-b847-s25/dowody/cli`.
