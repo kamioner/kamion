@@ -5990,3 +5990,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono rundę 235, ADR 0148, historię kodu, HANDOVER i raporty. B-878 jest otwarte. Zapis WAV nadal wyprzedza sprawdzenie okien, a początek coast jest wyszukiwany bez obsługi jego braku.
 - Następny krok: dodać regresje i uruchomić przez test-audio.ps1 test tools/audio/tests/test_idle_mix_report.py.
+
+- Krok 2. Wszystkie 6 regresji odtworzyło błąd przed zmianą. Ślad bez pull generuje raport z NaN, a brak coast i zbyt krótkie coast powodują wyjątki.
+- Następny krok: wdrożyć walidację, następnie uruchomić test-audio.ps1 z argumentami -B -m pytest -q tools/audio/tests/test_idle_mix_report.py.
