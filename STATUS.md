@@ -6027,3 +6027,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0328/0329, HANDOVER, raporty i historię kodu. Kontrola B-758 ogranicza długość bloku `data`. Audyt GPS wciąż pomija rozmiar RIFF/RIFX z nagłówka.
 - Następny krok: uruchomić audyt przed zmianą na parze WAV w `artifacts/codex-b882-s25/wejscie` przez `test-audio.ps1` z rundy 16.
+
+- Krok 2. Próba przed zmianą: para WAV daje kod 0, 2 rekordy i 2 PNG. MP3 daje kod 0, 1 rekord i 1 PNG. Wyniki zapisano w `artifacts/codex-b882-s25/przed`.
+- Następny krok: dodać kontrolę końca RIFF/RIFX w `voice_qa.py` i odtworzyć próbę po zmianie.
