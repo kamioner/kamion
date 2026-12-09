@@ -6044,3 +6044,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0355, HANDOVER, raport rundy 238 i historię audytu. B-884 pozostaje otwarte: `DictReader` nadpisuje wartość powtórzonej kolumny. Zlokalizowano ślad .NET i archiwum DrivingLab High.
 - Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` z argumentami sondy porównawczej oraz zestawu audio.
+
+- Krok 2. Próba bazowa na kopiach śladu .NET potwierdziła obejście: trzy z czterech wariantów z duplikatem dały kod 0 i opublikowały po 52 pomiary. Brak `cycle_ms` wywołał `KeyError`.
+- Następny krok: `git diff -- tools/audio/wiper_timing.py tools/audio/tests/test_wiper_timing.py` po dodaniu walidacji nagłówka i regresji.
