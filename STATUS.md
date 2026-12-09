@@ -5466,3 +5466,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa: 15 testów zaliczonych, 3 oczekiwane porażki. Alfa 65534 przechodzi obie bramki, a trafiony klucz RGB16 `tRNS` przechodzi kontrolę krycia.
 - Następny krok po podłączeniu wspólnego dekodera. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b658.py tests/gis/test_static_audit_cli.py`
+
+- Krok 3. Podłączono `png_opacity.py` przed konwersją w `load_rgb()` i uzupełniono ADR 0080. Sześć zestawów testów światła i asfaltu zaliczyło 127 przypadków.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
