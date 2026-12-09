@@ -259,11 +259,13 @@ def test_mesh_reference_validation_keeps_lod0_and_scope_filters(tmp_path, monkey
         {"name": "car_sample.lod1", "mesh": 2},
         {"name": "car_group", "children": [0]},
     ]
-    source.write_bytes(glb_bytes(layout, binary))
     args = ["audit", "--glb", str(source), "--out", str(report)]
     if check:
         args.append("--check")
     for prefix in ("", "board"):
+        if prefix:
+            layout["nodes"].append({"name": "other", "mesh": 2})
+        source.write_bytes(glb_bytes(layout, binary))
         monkeypatch.setattr(sys, "argv", args + ["--only", prefix])
         assert thin_shadow_audit.main() == 0
         data = json.loads(report.read_text(encoding="utf-8"))

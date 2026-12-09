@@ -5685,3 +5685,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przed poprawką 26/26 nowych prób regresyjnych ujawnia błąd. Pomiar referencyjny z `street_props.glb` gałęzi zwrócił kod 0, dwa wysięgniki i zero niezgodności.
 - Następny krok. Sprawdzić odwołania po filtrach i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py`.
+
+- Krok 3. Audyt waliduje indeks siatki po filtrach LOD0 i zakresu, przed dekodowaniem. Próby CLI dają kod 2 i 0 prototypów dla −1 i 2 w obu trybach. Podpis SHA-256 pomiaru dwóch rzeczywistych wysięgników jest identyczny przed i po. Obejrzano obie plansze i archiwalną parę High.
+- Następny krok. Sprawdzić `Get-Content artifacts/codex-b844-s25/pytest-audyt-gis.log, artifacts/codex-b844-s25/pytest-audio.log, artifacts/codex-b844-s25/pytest-perf.log -Tail 10` i zapisać raport.
