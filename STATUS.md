@@ -5962,3 +5962,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Powtórzono sondę High clear i overcast po scaleniu. Odrzucono 6/6 wadliwych wejść i zaliczono 2/2 kontrole. Obejrzano obie plansze.
 - Następny krok po testach klientów: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 7. Pierwsze uruchomienie klientów dało 753 zaliczone i 1 regresję diagnostyki pomiaru szyby. Przywrócono prefiks komunikatu dekodowania, zachowując przyczynę IDAT.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_windscreen_measure.py`, następnie pełny zestaw klientów i bramki budżetowe.

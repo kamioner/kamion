@@ -43,7 +43,7 @@ def _consume_idat(inflater, payload, remaining):
         try:
             produced = len(inflater.decompress(payload, limit))
         except zlib.error as exc:
-            raise ValueError(f"invalid PNG IDAT zlib stream ({exc})") from exc
+            raise ValueError(f"cannot read PNG (invalid PNG IDAT zlib stream: {exc})") from exc
         remaining -= produced
         if remaining < 0:
             raise ValueError("PNG IDAT zlib output exceeds the IHDR image size")
