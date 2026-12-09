@@ -561,7 +561,26 @@ def test_verify_png_rgba_with_split_idat_and_partial_rows():
     compressed = zlib.compress(rows)
     png_data = (gp.PNG_MAGIC + header + png_chunk(b"IDAT", compressed[:5])
                 + png_chunk(b"IDAT", compressed[5:]) + png_chunk(b"IEND", b""))
-    assert gp.capture_png_signature(png_data) == ((width, height), 4, hashlib.sha256(row * height).digest())
+    assert gp.capture_png_signature(png_data) == ((width, height), hashlib.sha256(row * height).digest())
+
+
+@pytest.mark.parametrize(("color", "samples", "color_key", "rgba"), [
+    (0, (17, 91), None, (17, 17, 17, 255, 91, 91, 91, 255)),
+    (0, (17, 91), (91,), (17, 17, 17, 255, 91, 91, 91, 0)),
+    (2, (17, 91, 88, 17, 90, 88), None, (17, 91, 88, 255, 17, 90, 88, 255)),
+    (2, (17, 91, 88, 17, 90, 88), (17, 91, 88), (17, 91, 88, 0, 17, 90, 88, 255)),
+    (4, (17, 42, 91, 255), None, (17, 17, 17, 42, 91, 91, 91, 255)),
+])
+def test_verify_png_normalizes_channel_layout_and_preserves_alpha(color, samples, color_key, rgba):
+    def frame(color_type, row, transparency=b""):
+        header = png_chunk(b"IHDR", struct.pack(">IIBBBBB", 2, 1, 8, color_type, 0, 0, 0))
+        return (gp.PNG_MAGIC + header + transparency + png_chunk(b"IDAT", zlib.compress(b"\x00" + bytes(row)))
+                + png_chunk(b"IEND", b""))
+
+    trns = png_chunk(b"tRNS", struct.pack(">" + "H" * len(color_key), *color_key)) if color_key else b""
+    signature = gp.capture_png_signature(frame(color, samples, trns))
+    assert signature == gp.capture_png_signature(frame(6, rgba))
+    assert signature != gp.capture_png_signature(frame(6, (*rgba[:-1], rgba[-1] ^ 1)))
 
 
 # ---------------------------------------------------------------- scripts/g3-poses.ps1 -Exe against a stand-in player

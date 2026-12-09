@@ -104,8 +104,10 @@ crash w `Player.log` (`\w*Exception`, `Crash!!!`, `Shader error`) / kod wyjścia
 Kontrola B-372 obejmuje bloki i ich CRC, koniec pliku oraz pełne rozpakowanie i sprawdzenie wierszy pikseli.
 Obsługiwany format zrzutu to 8-bitowy PNG bez przeplotu, z kanałami RGB lub skali szarości, z alfą lub bez.
 Nazwy odrzuconych plików trafiają do `badPng`.
-Kontrola B-851 porównuje w obrębie jednego przebiegu wymiary, układ kanałów i SHA-256 próbek po odwróceniu filtrów PNG.
-Kompresja, podział IDAT i wybór filtrów nie zmieniają wyniku. Obie nazwy duplikatu trafiają do `duplicateFrames`.
+Kontrola B-851 porównuje w obrębie jednego przebiegu wymiary i SHA-256 pikseli po odwróceniu filtrów PNG
+i sprowadzeniu kanałów do RGBA. RGB i RGBA o pełnej nieprzezroczystości mają ten sam podpis. Wartość alfy i klucz
+przezroczystości wpływają na podpis. Kompresja, podział IDAT i wybór filtrów nie zmieniają wyniku.
+Obie nazwy duplikatu trafiają do `duplicateFrames`.
 Kontrola B-424 wymaga, aby `lighting` w manifeście `kamion/g3-poses-capture/1` zawierało rozpoznany preset
 i było identyczne z `--lighting`. Brak, nieznana wartość i rozbieżność mają osobne komunikaty w `problems`.
 Kontrola B-476 porównuje wymiary z IHDR poprawnego PNG z `shots[].width` i `shots[].height` wpisu o tej samej

@@ -348,8 +348,27 @@ def unfilter_png_row(filtered: bytearray, previous: bytes | bytearray, channels:
     return row
 
 
-def capture_png_signature(data: bytes) -> tuple[tuple[int, int], int, bytes] | None:
-    """Validate a player PNG and fingerprint its dimensions, channel layout and unfiltered samples."""
+def png_row_rgba(row: bytearray, width: int, channels: int, transparent: bytes | None) -> bytearray:
+    if channels == 4:
+        return row
+    rgba = bytearray(width * 4)
+    if channels == 3:
+        rgba[0::4] = row[0::3]
+        rgba[1::4] = row[1::3]
+        rgba[2::4] = row[2::3]
+    else:
+        gray = row[::channels]
+        rgba[0::4] = rgba[1::4] = rgba[2::4] = gray
+    rgba[3::4] = row[1::2] if channels == 2 else b"\xff" * width
+    if transparent is not None:
+        for i in range(0, len(rgba), 4):
+            if rgba[i:i + 3] == transparent:
+                rgba[i + 3] = 0
+    return rgba
+
+
+def capture_png_signature(data: bytes) -> tuple[tuple[int, int], bytes] | None:
+    """Validate a player PNG and fingerprint its dimensions and unfiltered RGBA pixels."""
     if not data.startswith(PNG_MAGIC):
         return None
     view = memoryview(data)
@@ -357,6 +376,7 @@ def capture_png_signature(data: bytes) -> tuple[tuple[int, int], int, bytes] | N
     pixels = hashlib.sha256()
     previous = b""
     filtered = bytearray()
+    transparent = None
     offset = len(PNG_MAGIC)
     stride = expected = decoded = 0
     in_idat = after_idat = False
@@ -378,6 +398,13 @@ def capture_png_signature(data: bytes) -> tuple[tuple[int, int], int, bytes] | N
                 return None
             stride = 1 + width * channels
             expected = stride * height
+        elif kind == b"tRNS":
+            if in_idat or transparent is not None or channels not in (1, 3) or length != 2 * channels:
+                return None
+            samples = struct.unpack(">" + "H" * channels, payload)
+            if max(samples) > 255:
+                return None
+            transparent = bytes(samples) * (3 if channels == 1 else 1)
         elif kind == b"IDAT":
             if after_idat:
                 return None
@@ -398,7 +425,7 @@ def capture_png_signature(data: bytes) -> tuple[tuple[int, int], int, bytes] | N
                             row = unfilter_png_row(filtered, previous or bytes(stride - 1), channels)
                             if row is None:
                                 return None
-                            pixels.update(row)
+                            pixels.update(png_row_rgba(row, width, channels, transparent))
                             previous = row
                             filtered.clear()
                     decoded += len(block)
@@ -409,7 +436,7 @@ def capture_png_signature(data: bytes) -> tuple[tuple[int, int], int, bytes] | N
                 return None
         elif kind == b"IEND":
             if length == 0 and end + 4 == len(data) and inflater.eof and decoded == expected:
-                return (width, height), channels, pixels.digest()
+                return (width, height), pixels.digest()
             return None
         else:
             if not kind.isalpha() or not kind[2:3].isupper() or not kind[:1].islower():

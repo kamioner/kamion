@@ -5763,3 +5763,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Próba na wejściach rundy 222 ujawniła zmianę reprezentacji: obie rekompresje zapisano jako RGB, a 10 pozostałych PNG jako RGBA z alfą 255. Porównanie układu kanałów pomijałoby przypadek z rundy 222.
 - Następny krok po ujednoliceniu do RGBA: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py`.
+
+- Krok 5. Weryfikator sprowadza piksele do RGBA i uwzględnia alfę oraz klucze przezroczystości. Na wejściach rundy 222 próba izolowanego CLI daje clear i overcast: osobny kadr 0→0, kopia bajtowa 6→6, rekompresja 0→6. Obejrzano cztery plansze.
+- Następny krok: `Get-Content artifacts/codex-b851-s25/dowody/pytest-*.log -Tail 10`, potem raport i kopia dowodów do centralnych artefaktów.
