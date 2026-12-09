@@ -5887,3 +5887,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone 273 testy GIS i CLI, w tym wszystkie cztery bramki budżetowe, oraz 288 testów perf. Sonda na archiwalnych PNG High clear i overcast dała dla różnych dolnych bitów kod 2 → 0 i 0/2 → 2/2 próbek. Kontrole RGB16 zachowały mediany 122/120/114 i 81/80/77. Obejrzano PNG przed/po.
 - Następny krok — po zakończeniu audio odczytać wynik przez `Get-Content artifacts/codex-b868-s25/dowody/audio.log -Tail 10` i zweryfikować kopię centralną poleceniem `Get-FileHash`.
+
+- Krok 4. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki. Opublikowano WYNIKI.md, sondę i dowody. Zweryfikowano SHA-256 ośmiu plików. Świeże rendery Unity pozostają do odbioru lidera, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 — odtworzyć kontrolę High clear i overcast według WYNIKI.md i scalić przez `git merge --no-ff codex-b868-s25`.
