@@ -248,3 +248,8 @@ Brak opcjonalnego pola pomija je w porównaniu. Każde obecne pole musi być poj
 skończoną liczbą JSON. Sprzeczność wskazuje raport oraz oba pola i ich wartości.
 Sprzeczny raport wypada z pokrycia. Poprawne powtórzenie może uzupełnić plan,
 a tryb bez planu zachowuje odczyt archiwów.
+
+Od B-838 w trybie `--expect` każda podana wartość p50, p95, p99 i max musi być
+większa od zera. Niedodatnia wartość pozostaje widoczna w tabeli, a ostrzeżenie
+wskazuje ścieżkę raportu, pole i wartość. Pomiar wypada z pokrycia. p99 pozostaje
+wymagane, a p50, p95 i max można pominąć w raportach historycznych.

@@ -61,10 +61,9 @@ def frame_statistics_error(frame):
             continue
         value = frame.get(field)
         finite_number = type(value) is int or (type(value) is float and math.isfinite(value))
-        if not finite_number or (field == "p99" and value <= 0):
+        if not finite_number or value <= 0:
             shown = json.dumps(value) if field in frame else "(brak pola)"
-            requirement = "dodatnia, skończona liczba" if field == "p99" else "skończona liczba"
-            return f"metrics.frame_ms.{field} = {shown}. Wymagana {requirement}."
+            return f"metrics.frame_ms.{field} = {shown}. Wymagana dodatnia, skończona liczba."
         if previous_field is not None and previous_value > value:
             return (f"metrics.frame_ms.{previous_field} = {previous_value} > "
                     f"metrics.frame_ms.{field} = {value}. Wymagana kolejność niemalejąca.")
@@ -353,8 +352,9 @@ def main():
                         help="katalog zestawu A/B zawierający podkatalogi przebiegów")
     parser.add_argument("--expect", action="append", type=parse_expected_mode, default=[],
                         metavar="FPS=POWTÓRZENIA",
-                        help="minimum odrębnych pomiarów ze spójnymi statystykami czasu klatki, "
-                             "poprawnym p99 i dodatnią całkowitą liczbą klatek w oknie na API i cel FPS")
+                        help="minimum odrębnych pomiarów na API i cel FPS z wymaganym p99, "
+                             "dodatnimi, spójnymi statystykami czasu klatki i dodatnią całkowitą "
+                             "liczbą klatek w oknie")
     args = parser.parse_args()
     plan = dict(args.expect)
     if len(plan) != len(args.expect):

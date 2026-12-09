@@ -5632,3 +5632,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 215 i ADR 0291. Git, HANDOVER i raporty potwierdzają B-827 oraz otwarte B-838. Na kopiach High/60 wszystkie trzy wadliwe próby dają 1/1 + 1/1 i kod 0.
 - Następny krok. Zmienić walidację w `scripts/d3d-summary.py`, rozszerzyć regresję B-827 i uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+
+- Krok 2. Rozszerzono kontrolę B-827 na wartości niedodatnie we wszystkich polach. Siedem nowych wariantów wykazało regresję przed poprawką. Po poprawce testy podsumowania i parserów PC: 1049 zaliczonych.
+- Następny krok. Uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem uruchomić narzędziowe pakiety perf i audio.
