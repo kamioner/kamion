@@ -5910,3 +5910,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Pierwsza sonda potwierdziła oba mechanizmy na High clear i overcast. Sprawdzono deduplikację w 1368 raportach, w tym 229 rundach 3–231, oraz historię i HANDOVER. B-372 zabezpiecza osobny parser, B-364 obsługuje równość licznika prób i chybień.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r232-s25/proba.py` z drugim wariantem niepełnej sumy IDAT.
+
+- Krok 3. Sonda końcowa wykonała 12 wywołań CLI. Odtworzono 4/4 przyjęcia niepełnego IDAT i 3/3 błędne PASS licznika terenu. Obejrzano dwie plansze z archiwalnych High clear i overcast.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py tests/gate3/test_ground_coverage.py tests/gate3/test_g3_poses.py`.
