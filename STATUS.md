@@ -6064,3 +6064,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Odtworzono 6/6 fałszywie kompletnych prób z powtórzoną paletą PNG oraz eksport startS 90 → 12 m przez zmianę kolejności powtórzonego węzła. Obejrzano obie plansze. Wszystkie 81 par tras i grafów mają pojedynczy rekord startowy w bieżącym worktree.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_region_catalog_0267.py tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
+
+- Krok 3. Zaliczone 284 testy, w tym cztery bramki budżetowe GIS. Zapisano WYNIKI.md z B-886 i B-887, kryteriami odbioru i dwiema planszami. Zgodność lokalnych i centralnych artefaktów sprawdzono SHA-256. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r240-s25/WYNIKI.md'` i zlecić B-886 oraz B-887 według kryteriów.
