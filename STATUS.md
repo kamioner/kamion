@@ -5498,3 +5498,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Cztery bramki budżetowe GIS zaliczyły 77 testów w 76,49 s.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
+
+- Krok 6. Wskazany `test-audio.ps1` zaliczył 644 testy w 176,42 s i zgłosił istniejące ostrzeżenie Welch w `test_voice_qa.py`.
+- Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
