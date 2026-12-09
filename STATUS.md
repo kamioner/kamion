@@ -5802,3 +5802,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 225 i ADR 0246. HANDOVER i raporty potwierdzają zgłoszenie bez odbioru poprawki. Weryfikator nadal konwertuje `manifest.timeout` bez porównania go ze statusem ujęć i licznikiem DONE.
 - Następny krok: `git diff -- scripts/g3_poses.py tests/gate3/test_g3_poses.py docs/adr/0246-zrzuty-a16-poz-par-zdjeciowych-g3.md` po dodaniu kontroli i regresji.
+
+- Krok 2. Dodano walidację limitu stabilizacji dla bieżącego schematu oraz diagnostykę obu rozbieżności. Regresje obejmują clear i overcast, kontrolę sesji DONE oraz niepoprawne typy. Zaktualizowano ADR 0246.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

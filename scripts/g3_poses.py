@@ -518,6 +518,18 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
         if ok_files != sorted(png_sizes):
             problems.append(f"manifest lists {len(ok_files)} frame(s), folder holds {len(png_sizes)} PNG")
         if current_schema:
+            settle_timeouts = sum(shot["status"] == "TIMEOUT" for shot in ok_shots)
+            manifest_timeout = manifest.get("timeout")
+            if "timeout" not in manifest:
+                problems.append(f"{MANIFEST_NAME}: missing timeout (expected {settle_timeouts} TIMEOUT shot(s))")
+            elif type(manifest_timeout) is not int or manifest_timeout < 0:
+                problems.append(f"{MANIFEST_NAME}: invalid timeout {manifest_timeout!r}, expected a non-negative JSON integer")
+            elif manifest_timeout != settle_timeouts:
+                problems.append(f"{MANIFEST_NAME}: timeout={manifest_timeout}, but shots list {settle_timeouts} TIMEOUT frame(s)")
+            done = log["done"]
+            if done is not None and done["timeout"] != settle_timeouts:
+                problems.append(f"player log: DONE run={run_id} timeout={done['timeout']}, "
+                                f"but {MANIFEST_NAME} shots list {settle_timeouts} TIMEOUT frame(s)")
             for shot in ok_shots:
                 name = shot["file"]
                 width, height = shot.get("width"), shot.get("height")
@@ -532,7 +544,6 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
                                     f"read {actual_width}x{actual_height}")
         if int(manifest.get("failed") or 0) > 0:
             problems.append(f"manifest failed={manifest.get('failed')}: {'; '.join(manifest.get('errors') or [])[:300]}")
-        settle_timeouts = int(manifest.get("timeout") or 0)
     if timed_out:
         problems.append("TIMEOUT: the player was killed before the DONE marker")
     if log["refused"]:
