@@ -5672,3 +5672,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólny walidator RIFF sprawdza długość kontenera, dane i ramki PCM przed pomiarami. Symulator kieruje błędy do istniejącej ścieżki raportu częściowego. Audyt zachowuje tę samą funkcję.
 - Następny krok. Uruchomić `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, bramki GIS i pytest z `tools/perf`.
+
+- Krok 4. Testy po poprawce: audio 683/683, cztery bramki GIS 77/77, tools/perf 288/288, wszystkie kody 0. Audio zgłosiło jedno ostrzeżenie Welch w teście GPS.
+- Następny krok. Uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-b842-s25/proba.py','artifacts/codex-b842-s25/dowody','454f7a014')` i obejrzeć PNG.
