@@ -5443,3 +5443,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba na High clear i overcast: 6144 próbek alfy 65534 daje ten sam JSON światła i po dwa pomiary asfaltu co 65535. Poziomy 65279 i 0 dają odmowę światła i jeden pomiar asfaltu. Obejrzano planszę PNG.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Zaliczone 194 testy w 99,24 s, w tym cztery wymagane pliki GIS. Deduplikacja objęła 197 rund i centralne WYNIKI.md. B-821 opisuje jedno wejście współdzielone przez dwie bramki.
+- Następny krok po zapisaniu raportu. `Get-Content artifacts/codex-backlog-r207-s25/WYNIKI.md` i skopiowanie dowodów do centralnych artefaktów.
