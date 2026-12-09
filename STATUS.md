@@ -6050,3 +6050,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Audyt wymaga jednego wystąpienia każdej z pięciu wymaganych kolumn przed odczytem zdarzeń. Dodano 10 przypadków regresji i aktualizację ADR 0355.
 - Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie sonda `proba.py po` i testy GIS oraz perf przez `wgpy.cmd`.
+
+- Krok 4. Sonda po poprawce daje kod 1 dla obu kolejności `t_ms`, duplikatów identycznych oraz braku kolumny. Poprawny ślad daje 52 pomiary i 4/4 zgodne SHA-256. Sześć odrzuconych wariantów zachowuje po 4/4 pliki. Obejrzano wykresy i archiwum High w obu pogodach.
+- Następny krok: `Get-Content artifacts/codex-b884-s25/dowody/pytest-*.log -Tail 10` po zakończeniu testów oraz zapis WYNIKI.md.
