@@ -6154,3 +6154,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 245, HANDOVER i historia kodu potwierdzają otwarte B-897. Kontrola wymiarów waliduje strukturę wyłącznie po rozszerzeniu `.png`.
 - Następny krok po rozszerzeniu regresji to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py`.
+
+- Krok 2. Próba bazowa przed poprawką: 8 przypadków końcówek `.jpg` i `.jpeg` ominęło walidację, 38 testów zaliczonych.
+- Następny krok po wdrożeniu kontroli sygnatury to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py`.
