@@ -6067,3 +6067,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Walidator skanuje nagłówki i granice danych do końca RIFF. Dodano regresje obu raportów, WAVEX z legalnym blokiem za PCM i przypadek bajtu wyrównania poza RIFF. Kontrakt zapisano w ADR 0286.
 - Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` z argumentami sondy po poprawce, potem testy audio, GIS i perf.
+
+- Krok 4. Audio: 756 zaliczonych, 1 istniejące ostrzeżenie Welch. Budżety GIS: 77 zaliczonych. Perf: 288 zaliczonych. Obejrzano widma przed i po oraz archiwalne kadry High clear i overcast. Skorygowano porównanie klipu kontrolnego w sondzie o dodatkową, pustą dla niego kolumnę CSV.
+- Następny krok: `Get-Content artifacts/codex-b885-s25/dowody/kody.txt` po ponowieniu sondy, potem publikacja raportu i weryfikacja SHA-256 kopii.
