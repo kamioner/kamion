@@ -5555,3 +5555,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby offline potwierdziły dwie osobne luki. Limit PC max=1e309 odwraca FAIL/1 w PASS/0, a ścisły audyt zwraca 0 dla obu niepełnych ramek PCM16. Sprawdzono duplikaty w raportach oraz kodzie i powiązania z ADR 0266, B-791 i B-667.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','-p','no:cacheprovider','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py','tools/pcperf/tests/test_pc_metrics.py','tools/audio/tests/test_clip_audit.py')`.
+
+- Krok 3. Cztery bramki GIS dały 77 wyników PASS, testy PC 215, a testy audytu WAV 96. Osobne przebiegi usunęły konflikt conftest z połączonego wywołania. Obejrzano archiwalne kadry High i wykryto brak polskich znaków w domyślnej czcionce plansz.
+- Następny krok. Ponowić sondę z poprawioną czcionką: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-backlog-r212-s25/proba.py','artifacts/codex-backlog-r212-s25/dowody/przed-po','C:/Users/matma/Documents/Claude/kamion/artifacts')`.
