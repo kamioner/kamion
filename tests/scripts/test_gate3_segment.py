@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 
 REPO = Path(__file__).resolve().parents[2]
@@ -99,6 +100,74 @@ def export_hashes(region):
         for name in EXPORTS
         if (region / name).exists()
     }
+
+
+def move_route_sample(region, station, location):
+    config = yaml.safe_load((region / "region.yaml").read_text(encoding="utf-8"))
+    bounds = config["bbox"]
+    ox, oy = config["origin"]["x"], config["origin"]["y"]
+    route_path = region / "route_start.json"
+    route = json.loads(route_path.read_text(encoding="utf-8"))
+    index = round(station / route["step_m"])
+    assert index * route["step_m"] == station
+    point = route["points_en"][index]
+    for boundary, offset in location.items():
+        axis, origin = (0, ox) if boundary.startswith("x") else (1, oy)
+        point[axis] = bounds[boundary] + offset - origin
+    route_path.write_text(json.dumps(route), encoding="utf-8")
+    return (point[0] + ox, point[1] + oy), bounds
+
+
+@pytest.mark.parametrize("existing", [False, True], ids=["fresh", "existing"])
+@pytest.mark.parametrize(
+    ("station", "boundary", "offset"),
+    [
+        (30, "xmin", -8),  # Driver-eye position, shifted forward from spawn.
+        (30, "xmax", 8),
+        (30, "ymin", -8),
+        (30, "ymax", 8),
+        (12, "xmin", -8),  # First route height.
+        (70, "xmax", 8),  # First driver-eye look target.
+    ],
+)
+def test_outside_r16_preserves_exports(gate3, station, boundary, offset, existing):
+    script, region, heightmap = gate3
+    write_heightmap(heightmap)
+    if existing:
+        result = export(script, heightmap)
+        assert result.returncode == 0, result.stderr
+    before = export_hashes(region)
+    (easting, northing), bounds = move_route_sample(region, station, {boundary: offset})
+
+    result = export(script, heightmap)
+
+    assert result.returncode == 2, result.stderr
+    assert export_hashes(region) == before
+    assert str(heightmap) in result.stderr
+    assert f"E={easting}, N={northing}" in result.stderr
+    assert f"E=[{bounds['xmin']}, {bounds['xmax']}]" in result.stderr
+    assert f"N=[{bounds['ymin']}, {bounds['ymax']}]" in result.stderr
+
+
+@pytest.mark.parametrize(
+    "edges",
+    [
+        ("xmin",), ("xmax",), ("ymin",), ("ymax",),
+        ("xmin", "ymin"), ("xmin", "ymax"), ("xmax", "ymin"), ("xmax", "ymax"),
+    ],
+)
+def test_r16_edges_and_corners_are_inclusive(gate3, edges):
+    script, region, heightmap = gate3
+    write_heightmap(heightmap)
+    move_route_sample(region, 30, dict.fromkeys(edges, 0))
+
+    result = export(script, heightmap)
+
+    assert result.returncode == 0, result.stderr
+    cameras = json.loads((region / EXPORTS[1]).read_text(encoding="utf-8"))["cameras"]
+    assert len(cameras) == 30
+    camera = next(camera for camera in cameras if camera["id"] == "g3a_eye_s0012")
+    assert camera["pos"][2] == 145.0
 
 
 def test_gate3_rejects_nonfinite_json_before_writing_either_export(gate3):

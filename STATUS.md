@@ -5649,3 +5649,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 216, ADR 0103 i raport B-453. HANDOVER i raporty nie wykazują wdrożenia B-839. `Height.z` ogranicza indeks komórki, a wagi poza siatką nadal ekstrapolują.
 - Następny krok. Dodać regresje i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py`.
+
+- Krok 2. Baseline pytest: 12 prób z punktem poza siatką wróciło z kodem 0; pozostałe 17 testów, w tym 4 krawędzie i 4 narożniki, zaliczone.
+- Następny krok. Dodać kontrolę w `ground` i powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py`.
