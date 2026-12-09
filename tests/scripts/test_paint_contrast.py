@@ -258,8 +258,48 @@ def test_shared_frame_is_allowed_outside_required_ratio_set(
         monkeypatch, tmp_path / "metrics.json", tmp_path, expected=expected, require_ratios=require_ratios,
     )[str(tmp_path)]
 
-    assert report["_summary"]["valid_ratio_frames"] == 2
+    assert {"first", "second"} <= report.keys()
+    assert report["_summary"]["valid_ratio_frames"] == (1 if require_ratios else 2)
     assert capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("extra_count", [0, 1, 3])
+def test_required_ratio_summary_uses_only_expected_cameras(tmp_path, monkeypatch, capsys, extra_count):
+    clear, overcast = tmp_path / "clear", tmp_path / "overcast"
+    expected = "g3a_eye_s0262, g3b-eye-s1582"
+    output = tmp_path / "metrics.json"
+    for weather, asphalt in ((clear, 90), (overcast, 120)):
+        write_frame(weather, "g3a-eye-s0262", asphalt)
+        write_frame(weather, "g3b_eye_s1582", asphalt + 10)
+    control = run_report(monkeypatch, output, clear, overcast, expected=expected, require_ratios=True)
+    for weather in (clear, overcast):
+        for index in range(extra_count):
+            write_frame(weather, f"extra-{index}", 40, paint=240)
+
+    report = run_report(monkeypatch, output, clear, overcast, expected=expected, require_ratios=True)
+    for weather, measurements in report.items():
+        assert measurements["_summary"] == control[weather]["_summary"]
+        assert measurements["_summary"]["frames"] == 2
+        assert len(measurements) == 3 + extra_count
+    for camera_list in (None, expected):
+        diagnostic = run_report(monkeypatch, output, clear, overcast, expected=camera_list)
+        for measurements in diagnostic.values():
+            assert measurements["_summary"]["frames"] == 2 + extra_count
+            assert measurements["_summary"]["paint_maxch_p99_max"] == (240 if extra_count else 180)
+    assert capsys.readouterr().err == ""
+
+
+def test_strict_report_still_diagnoses_unreadable_extra_camera(tmp_path, monkeypatch, capsys):
+    write_frame(tmp_path, "required", 90)
+    write_frame(tmp_path, "extra-camera", 40)
+    (tmp_path / "extra-camera.png").write_bytes(b"corrupt")
+
+    report = run_report(
+        monkeypatch, tmp_path / "metrics.json", tmp_path, expected="required", require_ratios=True, exit_code=1,
+    )[str(tmp_path)]
+
+    assert report["_summary"]["frames"] == 1
+    assert "camera extra_camera: cannot read frame extra-camera.png" in capsys.readouterr().err
 
 
 def test_zero_asphalt_keeps_valid_frame_and_next_weather(tmp_path, monkeypatch, capsys):
@@ -377,12 +417,17 @@ def test_require_ratios_checks_each_expected_camera_in_each_weather(
         monkeypatch, output, clear, overcast, expected=expected, require_ratios=True, exit_code=int(valid < 2),
     )
 
-    assert report == diagnostic_report
-    clear_summary = report[str(clear)]["_summary"]
-    assert (clear_summary["frames"], clear_summary["valid_ratio_frames"], clear_summary["invalid_ratio_frames"]) == (
-        2, valid, 2 - valid,
-    )
-    assert clear_summary["ratio_display_median"] == median
+    for weather, measurements in report.items():
+        for camera in cameras:
+            assert measurements[camera] == diagnostic_report[weather][camera]
+    clear_summary = report[str(clear)].get("_summary")
+    if valid:
+        assert (clear_summary["frames"], clear_summary["valid_ratio_frames"], clear_summary["invalid_ratio_frames"]) == (
+            valid, valid, 0,
+        )
+        assert clear_summary["ratio_display_median"] == median
+    else:
+        assert clear_summary is None
     assert report[str(overcast)]["_summary"]["valid_ratio_frames"] == 2
     assert report[str(overcast)]["_summary"]["ratio_display_median"] == 1.75
     assert capsys.readouterr().err.splitlines() == [
@@ -405,6 +450,7 @@ def test_expected_alias_with_ratio_can_replace_zero_asphalt(tmp_path, monkeypatc
     assert set(report) == {selected, "extra", "_summary"}
     assert report[selected]["ratio_display"] == (2.0 if require_ratios else None)
     assert report["extra"]["status"] == "zero_asphalt_median"
+    assert report["_summary"]["frames"] == (1 if require_ratios else 2)
     assert report["_summary"]["valid_ratio_frames"] == int(require_ratios)
     assert capsys.readouterr().err == ""
 

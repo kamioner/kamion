@@ -5791,3 +5791,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, raport rundy 224, ADR 0049, HANDOVER i historię skryptu. B-855 pozostaje otwarte: `_summary` agreguje wszystkie pomiary także w trybie wymagającym obu ilorazów.
 - Następny krok: `git diff -- scripts/paint-contrast.py tests/scripts/test_paint_contrast.py` po ograniczeniu agregacji i dopisaniu regresji.
+
+- Krok 2. W trybie odbiorowym `_summary` korzysta z wymaganych, poprawnie zmierzonych kamer po normalizacji aliasów i odrzuceniu konfliktów. Dodano regresje dla 0/1/3 par spoza listy i uszkodzonej pary dodatkowej. Sonda przed zmianą potwierdziła 5 par i mediany 1,913/2,779 dla 3 dodatkowych par.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

@@ -14,6 +14,8 @@ Add --require-ratios to require both contrast ratios for each expected camera.
 In this mode, frames and masks must be fully opaque at native precision before RGB conversion.
 A non-opaque image causes exit code 1 and its pair is skipped.
 In this mode, an expected camera's measured alias with both ratios takes precedence over one without them.
+In this mode, the summary includes only expected cameras with both ratios that pass the alias and frame checks.
+Other available measurements remain in the per-camera report.
 If multiple aliases have both ratios, their decoded RGB frames and masks must match pixel for pixel.
 Conflicting aliases are reported and that camera is excluded from all summary statistics.
 Within each directory, required cameras yielding both ratios must have distinct frames.
@@ -115,7 +117,7 @@ def main():
     )
     parser.add_argument(
         "--require-ratios", action="store_true",
-        help="require fully opaque frames and masks, distinct required frames and both ratios",
+        help="require opaque images, distinct required frames and both ratios; summarize only valid required cameras",
     )
     args = parser.parse_intermixed_args()
     expected = set()
@@ -203,9 +205,11 @@ def main():
                     details = [f"missing frame {key}.png and mask {key}_mask.png"]
                 for detail in details:
                     print(f"{d}: camera {key}: {detail}", file=sys.stderr)
-        per = dict(value for key, value in measurements.items() if key not in excluded)
-        if per:
-            frames = per.values()
+        available = {key: value for key, value in measurements.items() if key not in excluded}
+        per = dict(available.values())
+        summary_keys = required_ratios & seen if args.require_ratios else available.keys()
+        frames = [result for key, (_, result) in available.items() if key in summary_keys]
+        if frames:
             ratios = [v["ratio_display"] for v in frames if v["ratio_display"] is not None]
             per["_summary"] = {
                 "frames": len(frames),
