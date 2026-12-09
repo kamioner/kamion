@@ -6056,3 +6056,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Końcowy odbiór Gate 3 i czterech budżetów GIS: 216 zaliczonych, 6 pominiętych na Windows. Pełny zestaw Gate 3 z budżetami: 475 zaliczonych, 6 pominiętych. Audio: 738 zaliczonych. Perf: 288 zaliczonych. Raport i dowody skopiowano do centralnych artefaktów, sprawdzono 10/10 SHA-256 kopii. Świeże kadry Win64 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b883-s25`, potem próba Development Win64 według `artifacts/codex-b883-s25/WYNIKI.md`.
+
+## codex-b885-s25 · granice RIFF za PCM
+
+- Krok 1. Przeczytano zasady, raport rundy 239 i ADR 0286. HANDOVER, centralne raporty i kod potwierdzają otwarte B-885. Walidator kończy skan na pierwszym `data`.
+- Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` z argumentami lokalnej sondy przed poprawką.
+
+- Krok 2. Próba bazowa na kopiach turbo i wiatru dała 0/0 dla trzech wad za PCM: deklaracji 64/4 B, nagłówka 5/8 B i braku wyrównania. Wszystkie raporty zawierały pomiary obu klipów, także po ponowieniu.
+- Następny krok: `git diff -- tools/audio/wav_integrity.py tools/audio/tests docs/adr/0286-audio-pc-pcm-wyjscie.md` po walidacji i dodaniu regresji.
+
+- Krok 3. Walidator skanuje nagłówki i granice danych do końca RIFF. Dodano regresje obu raportów, WAVEX z legalnym blokiem za PCM i przypadek bajtu wyrównania poza RIFF. Kontrakt zapisano w ADR 0286.
+- Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` z argumentami sondy po poprawce, potem testy audio, GIS i perf.
+
+- Krok 4. Audio: 756 zaliczonych, 1 istniejące ostrzeżenie Welch. Budżety GIS: 77 zaliczonych. Perf: 288 zaliczonych. Obejrzano widma przed i po oraz archiwalne kadry High clear i overcast. Skorygowano porównanie klipu kontrolnego w sondzie o dodatkową, pustą dla niego kolumnę CSV.
+- Następny krok: `Get-Content artifacts/codex-b885-s25/dowody/kody.txt` po ponowieniu sondy, potem publikacja raportu i weryfikacja SHA-256 kopii.
+
+- Krok 5. Końcowa sonda: w trzech wadliwych przypadkach 0/0 → 1/1, obie poprawne kopie 0/0 → 0/0, ponowienie 1/1 z identycznym CSV, JSON i PNG. Bank worktree: 298 WAV, 0 błędów integralności. Opublikowano WYNIKI.md i dowody, sprawdzono 112/112 SHA-256 i 18/18 odnośników. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b885-s25`, potem audyt źródeł paczki i odbiór Win64 High według `artifacts/codex-b885-s25/WYNIKI.md`.

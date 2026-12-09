@@ -93,6 +93,9 @@ postój na jałowym 52–70 s (przebieg 32 głosów przesunięty o −1,7 s wg j
 - B-842. Symulacja używa walidatora RIFF/WAVE z audytu klipów przed odczytem próbek. Sprawdza deklarowane
   długości RIFF i chunka `data` oraz kompletność ramek PCM. Ucięty klip otrzymuje wpis `invalid`
   z diagnozą rozmiaru, a aktualne JSON i PNG zachowują pomiary dostępnych poprawnych klipów.
+- B-885. Wspólny walidator sprawdza granice bloków do końca RIFF również po pierwszym `data`.
+  Wykrywa ucięte nagłówki, ucięte dane bloków i brak bajtu wyrównania dla nieparzystej długości.
+  Ścisły audyt i symulacja zapisują aktualne raporty z pomiarami poprawnych klipów i zwracają kod 1.
 
 ## Otwarte
 - **Docelowa głośność miksu PC** — decyzja właściciela (docs/08 §2: „−16 LUFS dla mobile, do ustalenia”). Propozycja
