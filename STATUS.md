@@ -5567,3 +5567,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Testy z katalogu `tools/perf`: 288 zaliczonych (21,45 s).
 - Następny krok. Sporządzić i obejrzeć plansze z logów, zapisać `artifacts/codex-b827-s25/WYNIKI.md`, potem `git diff --check`.
+
+- Krok 7. Obejrzano PNG przed/po i skopiowano raport z dowodami do centralnego katalogu `artifacts/codex-b827-s25/`. Unity i przebudowy kafli: 0. W raporcie są proponowane wpisy backlogu i odbioru #12.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b827-s25`, potem `pwsh scripts/d3d-ab.ps1 -Exe <player-12> -Repo <checkout-integracyjny> -Out <nowy-katalog> -Reps 1 -QuitCycles 0`.
