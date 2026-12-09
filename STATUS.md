@@ -5953,3 +5953,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Bramki budżetowe GIS: 77 zaliczonych. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha. Zestaw tools/perf z własnego katalogu: 288 zaliczonych.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b874-s25/proba.py`.
+
+- Krok 4. Sonda porównała 12 wykonań przed i po. Zgodna para zachowała kod 0, obie rozbieżności zmieniły kod 0 na 2, pokrycie 1/1 + 1/1 i wiersze pomiarów pozostały identyczne. Obejrzano obie plansze PNG High clear i overcast.
+- Następny krok po zapisaniu WYNIKI.md: `Copy-Item -LiteralPath 'artifacts/codex-b874-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
