@@ -6149,3 +6149,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audyt i walidator PNG z czterema zestawami budżetów GIS: 214 zaliczonych. Audio: 722 zaliczone i jedno ostrzeżenie Welch. Próba CLI: kod 1, pusty katalog. Raport i dowody opublikowano centralnie, sprawdzono 14 odnośników i zgodność SHA-256 233 plików. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b894-s25`, następnie odbiór High clear i overcast według centralnego `artifacts/codex-b894-s25/WYNIKI.md`.
+
+## codex-b897-s25 · walidacja sygnatury w pomiarze światła
+
+- Krok 1. Raport rundy 245, HANDOVER i historia kodu potwierdzają otwarte B-897. Kontrola wymiarów waliduje strukturę wyłącznie po rozszerzeniu `.png`.
+- Następny krok po rozszerzeniu regresji to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py`.
