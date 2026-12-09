@@ -5686,3 +5686,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 1329 raportów, w tym 216 rund od 3 do 218, oraz BACKLOG-S21, ODBIOR-12, HANDOVER i historię kodu. Przygotowano izolowane sondy duplikatu referencji Gate 3 oraz pól switch_off w śladzie wycieraczek.
 - Następny krok. Uruchomić `& "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -X utf8 -B artifacts/codex-backlog-r219-s25/proba.py artifacts/codex-backlog-r219-s25/dowody/cli`.
+
+- Krok 3. Sondy CLI: Gate 3 akceptuje 43 referencje przy 46 pozach; zamiana kolejności sprzecznej referencji zmienia format 1280 × 960 na 1280 × 540. Trzy mutacje switch_off dają po 52 wiersze i 4/4 zgodne SHA-256. Próba czasu po nawrocie daje kod 1.
+- Następny krok. Uruchomić `& "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3/test_g3_poses.py tools/audio/tests/test_wiper_timing.py` i obejrzeć PNG.
