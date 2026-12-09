@@ -5907,3 +5907,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 231 i HANDOVER potwierdzają otwarte B-870. B-868 wprowadził już normalizację opt-in dla asfaltu. Pozostali trzej klienci używają ustawienia, które rozdziela równoważne głębie.
 - Następny krok: `rg -n 'native_rgb_signature|match_rgb8' scripts tests`. Ujednolicić kontrakt i sprawdzić regresję na danych High clear i overcast.
+
+- Krok 2. Sonda przed zmianą na kadrach High clear i overcast: kopie RGB16 i RGBA16 przeszły z kodem 0 i pokryciem 2/2 w obu pogodach. Ponownie zapisany RGB8 dał kod 2 i 0/2.
+- Następny krok: `git diff -- scripts/png_opacity.py scripts/road-sky-metrics.py` po wprowadzeniu wspólnej normalizacji.
