@@ -5649,3 +5649,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 216 i ADR 0333. Raporty i HANDOVER nie potwierdzają wdrożenia B-840. Czytnik po przeliczeniu `t_s` od razu wybiera okno, bez sprawdzania kolejności.
 - Następny krok. Dodać regresję CLI i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py -k backwards`.
+
+- Krok 2. Osiem regresji potwierdziło kod 0 dla cofnięcia czasu w oknie i przed oknem, dla obu CSV z identyfikatorem `frame` i bez niego.
+- Następny krok. Dodać sprawdzenie po przeliczeniu zegara i przed filtrem, potem powtórzyć `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pacing_attribution.py`.
