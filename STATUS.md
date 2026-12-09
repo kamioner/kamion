@@ -5547,3 +5547,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Perf: 288 zaliczonych (20,88 s). Raport, pomiar z playera #10, logi testów i obejrzane PNG przekazano w `artifacts/codex-b825-s25/`. Odbiór #12 pozostaje po publikacji, kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b825-s25`, potem przejazd C → Knyszyn na High i polecenie odbioru z `artifacts/codex-b825-s25/WYNIKI.md`.
+
+## codex-b827-s25 · B-827
+
+- Krok 1. Przeczytano zasady, ADR 0291, HANDOVER i raport rundy 211. Kod sprawdza p99 i liczność okna, ale nie porównuje statystyk. Obie sprzeczne próby z archiwum odtworzyły komplet i kod 0.
+- Następny krok. Wdrożyć walidację dostępnych statystyk w trybie planu, potem `git diff -- scripts/d3d-summary.py`.
