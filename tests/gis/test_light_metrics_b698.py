@@ -79,13 +79,46 @@ def test_distinct_frames_rejects_cross_camera_copies(tmp_path, monkeypatch, caps
     assert report.read_bytes() != before
 
 
-def test_distinct_frames_ignores_same_directory_and_different_native_shapes(tmp_path, monkeypatch):
+@pytest.mark.parametrize("layout", ["single", "clear-first", "clear-last", "overcast-first", "overcast-last"])
+@pytest.mark.parametrize("reencode", [False, True])
+def test_distinct_frames_rejects_copies_in_one_directory(tmp_path, monkeypatch, capsys, layout, reencode):
+    clear, overcast = (tmp_path / name for name in ("clear", "overcast"))
+    clear.mkdir()
+    overcast.mkdir()
+    for directory, values in ((clear, (180, 190)), (overcast, (210, 220))):
+        for camera, value in zip(("route-a", "route-b"), values):
+            Image.new("RGB", (800, 100), (value,) * 3).save(directory / f"{camera}.png")
+    affected = overcast if layout.startswith("overcast") else clear
+    dirs = (affected, overcast if affected == clear else clear)
+    if layout == "single":
+        dirs = (affected,)
+    elif layout.endswith("last"):
+        dirs = dirs[::-1]
+    source, copy = affected / "route-a.png", affected / "route-b.png"
+    if reencode:
+        with Image.open(source) as image:
+            image.save(copy, compress_level=0)
+        assert source.read_bytes() != copy.read_bytes()
+    else:
+        copy.write_bytes(source.read_bytes())
+    report = tmp_path / "metrics.json"
+    before = b'[{"previous": true}]'
+    report.write_bytes(before)
+
+    with pytest.raises(SystemExit) as exc:
+        run_frames(monkeypatch, report, *dirs)
+
+    assert str(exc.value.code) == f"identical frames: camera 'route-a' ({source}) and camera 'route-b' ({copy})"
+    assert report.read_bytes() == before
+    assert capsys.readouterr().out == ""
+
+
+def test_distinct_frames_accepts_same_rgb_bytes_with_different_native_shapes(tmp_path, monkeypatch):
     clear, overcast = (tmp_path / name for name in ("clear", "overcast"))
     clear.mkdir()
     overcast.mkdir()
     image = Image.new("RGB", (80, 100), (180, 180, 180))
     image.save(clear / "route-a.png")
-    image.save(clear / "route-b.png")
     reshaped = Image.new("RGB", (100, 80), (180, 180, 180))
     assert reshaped.tobytes() == image.tobytes()
     reshaped.save(overcast / "route-c.png")

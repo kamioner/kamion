@@ -23,7 +23,7 @@ With --require-opaque, any transparent or translucent pixel in a frame exits wit
 before reporting or writing the JSON. Opacity is checked at the native sample depth.
 With --require-distinct-frames, frames must be opaque and each camera's native dimensions
 must match across directories. A frame matching both native dimensions and decoded RGB
-pixels in another directory is rejected regardless of camera ID. A mismatch or duplicate
+pixels of another frame is rejected regardless of directory or camera ID. A mismatch or duplicate
 exits with code 1 before reporting or writing the JSON.
 """
 import hashlib
@@ -214,14 +214,16 @@ def frames(dirs, out_json, require_same_cameras=False, require_sky=False, *,
     missing_sky = []
     duplicates = []
     seen = {}
-    for directory_index, (d, paths) in enumerate(inputs):
+    for d, paths in inputs:
         fr = {}
         for name, path in paths.items():
             rgb = load_rgb(path, require_opaque=require_opaque or require_distinct_frames)
             if require_distinct_frames:
                 fingerprint = (rgb.size, hashlib.sha256(rgb.tobytes()).digest())
-                first_directory, first_path = seen.setdefault(fingerprint, (directory_index, path))
-                if first_directory != directory_index:
+                first_path = seen.get(fingerprint)
+                if first_path is None:
+                    seen[fingerprint] = path
+                else:
                     duplicates.append(f"identical frames: camera {first_path.stem!r} ({first_path}) "
                                       f"and camera {name!r} ({path})")
             fr[name] = stats(scaled_pixels(rgb))

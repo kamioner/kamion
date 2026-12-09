@@ -60,6 +60,9 @@ Do ogólnego A/B, w którym identyczne kadry są dopuszczalne, pomiń tę opcję
 pikseli RGB niezależnie od ID kamery. Identyczna para, także po bezstratnym ponownym zapisie PNG,
 daje kod 1, oba ID i obie ścieżki oraz zachowuje poprzedni JSON.
 
+**B-859.** Ta sama kontrola wykrywa kopie pod różnymi ID w jednym katalogu, także gdy
+`frames --require-distinct-frames` dostaje tylko ten katalog.
+
 **B-722.** Opcja `--require-distinct-frames` wymaga również zgodnych natywnych wymiarów dla każdego ID
 kamery między katalogami. Kontrola odbywa się przed skalowaniem. Rozbieżność daje kod 1, podaje ID,
 obie ścieżki i wymiary oraz zachowuje poprzedni JSON.

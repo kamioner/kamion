@@ -5816,3 +5816,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 226 i ADR 0080. Raporty, HANDOVER i kod potwierdzają otwarte B-859: obecny warunek pomija powtórzenia RGB w jednym katalogu.
 - Następny krok: `git diff -- scripts/light-metrics.py tests/gis/test_light_metrics_b698.py docs/adr/0080-lighting-atmosphere-r10.md` po zmianie kontroli i dodaniu regresji.
+
+- Krok 2. Kontrola odrzuca zbieżny rozmiar i RGB bez względu na katalog. Testy obejmują kopię bajtową i ponowny zapis po każdej stronie, odwróconą kolejność i pojedynczy katalog. Zaktualizowano ADR 0080.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
