@@ -5922,3 +5922,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Zestaw `tools/perf` zaliczony z własnego katalogu (288 testów).
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b869-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` i porównać skróty kopii.
+
+- Krok 7. Opublikowano WYNIKI.md, reproduktor i dowody. Porównano SHA-256 86 artefaktów, sprawdzono 13 odnośników i `git diff --check`. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b869-s25` i odbiór High clear oraz overcast na istniejącym imporcie według `artifacts/codex-b869-s25/WYNIKI.md`.
