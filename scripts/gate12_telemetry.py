@@ -621,10 +621,19 @@ def main(root):
             elif csvs:
                 straight = name.lower().startswith('s080')
                 r['telemetry_csv'] = csvs[0]
-                with open(r['telemetry_csv'], newline='', encoding='utf-8') as f:
-                    rows = list(csv.reader(f))
                 try:
+                    with open(r['telemetry_csv'], newline='', encoding='utf-8') as f:
+                        reader = csv.reader(f, strict=True)
+                        rows = list(reader)
                     d = decode_csv(rows)
+                except csv.Error as error:
+                    r['physics'] = {
+                        'pass': False,
+                        'csv_syntax_error': {
+                            'file': r['telemetry_csv'], 'line': reader.line_num, 'reason': str(error),
+                        },
+                        'checks': [{'metric': 'csv_syntax', 'value': None, 'limit': 'valid CSV', 'pass': False}],
+                    }
                 except DuplicateCsvHeaders as error:
                     r['physics'] = {
                         'samples': error.samples, 'pass': False, 'header_errors': error.duplicates,
@@ -691,6 +700,9 @@ def main(root):
                 note = (f"Wrong CSV record width, sample {width_error['sample']}: "
                         f"expected {width_error['expected_fields']} fields, read {width_error['actual_fields']}, "
                         f"{width_error['file']}").replace('|', r'\|')
+            if syntax_error := ph.get('csv_syntax_error'):
+                note = (f"CSV syntax error at line {syntax_error['line']}: {syntax_error['reason']}, "
+                        f"{syntax_error['file']}").replace('|', r'\|')
             if time_error := (ph.get('straight_time_error') or ph.get('parking_time_error')
                               or ph.get('circle_time_error')):
                 reason = time_error['reason'].replace('_', ' ')

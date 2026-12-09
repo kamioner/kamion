@@ -434,6 +434,51 @@ def test_wrong_csv_record_width_excludes_only_affected_run(tmp_path, prefix, sec
             assert '2/3 valid runs' in line and line.endswith('-> INCOMPLETE')
 
 
+@pytest.mark.parametrize(('prefix', 'section', 'sample', 'replacement', 'reason'), [
+    ('s080_solo', '_repeatability_0_80', 2001, b'"1"3', 'expected after'),
+    ('s080_solo', '_repeatability_0_80', -1, b'"straight_0_80_0', 'unexpected end of data'),
+    ('c50_solo', '_repeatability_proxy', 1001, b'"1"3', 'expected after'),
+])
+def test_csv_syntax_excludes_only_affected_run(tmp_path, prefix, section, sample, replacement, reason):
+    names = [f'{prefix}_{index}' for index in range(1, 4)]
+    for variation, name in enumerate(names):
+        write_drive(tmp_path, name, proxy=prefix == 'c50_solo', variation=variation, step_us=13)
+    control = read_synthetic_device(tmp_path)
+
+    path = tmp_path / 'synthetic' / names[-1] / 'telemetry/drive-test.csv'
+    rows = path.read_bytes().splitlines(keepends=True)
+    rows[1] = rows[1].replace(b',13,', b',"13",', 1)
+    path.write_bytes(b''.join(rows))
+    assert read_synthetic_device(tmp_path) == control
+
+    if sample == -1:
+        rows[sample] = rows[sample].rstrip(b'\r\n').replace(b',straight_0_80_0', b',' + replacement)
+        line = len(rows)
+    else:
+        rows[sample] = rows[sample].replace(b',13,', b',' + replacement + b',', 1)
+        line = sample + 1
+    path.write_bytes(b''.join(rows))
+    device = read_synthetic_device(tmp_path)
+    for name in names[:-1]:
+        assert device[name] == control[name]
+    physics = device[names[-1]]['physics']
+    assert physics['pass'] is False
+    error = physics['csv_syntax_error']
+    assert error['file'] == str(path)
+    assert error['line'] == line
+    assert reason in error['reason']
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    run_line = next(row for row in report.splitlines() if row.startswith(f'| {names[-1]} |'))
+    assert 'FAIL csv_syntax' in run_line
+    assert f'line {line}' in run_line and str(path) in run_line and reason in run_line
+    for metric, result in device[section].items():
+        assert result['status'] == 'INCOMPLETE'
+        assert result['values'] == control[section][metric]['values'][:2]
+        assert result['excluded_runs'] == {names[-1]: 'physics FAIL (csv_syntax)'}
+        metric_line = next(row for row in report.splitlines() if row.startswith(f'- {metric}:'))
+        assert '2/3 valid runs' in metric_line and metric_line.endswith('-> INCOMPLETE')
+
+
 def test_repeatability_scopes_shared_trace_digests_to_each_series():
     device = {}
     trace_digests = {}
