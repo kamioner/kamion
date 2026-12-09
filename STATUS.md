@@ -5696,3 +5696,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 5. Na dwóch trójkach z rundy 218 pełny zestaw daje kod 0 i dwa identyczne pomiary. Brak IEND i błędne CRC dają 1 zamiast 0. Ucięty IDAT nadal daje 1. Wszystkie cztery uszkodzenia zachowują wyłącznie wynik zdrowej kamery.
 - Obejrzano plansze przed i po oraz archiwalną parę High clear/overcast. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b843-s25`, potem WorldC High clear i overcast na istniejącym imporcie według `artifacts/codex-b843-s25/WYNIKI.md`.
+
+## codex-backlog-r220-s25 · nowe luki offline
+
+- Krok 1. Przeczytano reguły i raport rundy 219. Kolejny wolny identyfikator to B-847.
+- Następny krok: `rg --files scripts tools tests/scripts` i porównanie kandydatów z raportami wcześniejszych rund.
