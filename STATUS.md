@@ -5910,3 +5910,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Tryb ścisły porównuje natywne RGB przez wspólną funkcję z `match_rgb8=True`. Dodano osiem przypadków regresyjnych i opis do ADR 0080.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py tests/gis/test_light_metrics_b658.py tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Wszystkie testy `test_light_metrics*.py`, regresje CLI audytu i cztery bramki budżetowe GIS zaliczone (249 testów).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b869-s25/proba.py artifacts/codex-b869-s25/dowody`.
