@@ -98,15 +98,7 @@ def test_renderer_counts_fail_independently_of_examples(audit, kind, example_ret
     ("sunk", 1, ["tree_oak"], 0, 0),
     ("floating", 0, None, 0, 0),
 ])
-def test_instance_defect_totals_in_cli(tmp_path, valid_audit, kind, total, names, code, difference):
-    region = tmp_path / "Data/Regions/test"
-    region.mkdir(parents=True)
-    (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "eye"}]}', encoding="utf-8")
-    for light, colour in (("clear", "gray"), ("overcast", "silver")):
-        render = tmp_path / "renders" / f"High-{light}" / "eye.png"
-        render.parent.mkdir(parents=True)
-        Image.new("RGB", (4, 4), colour).save(render)
-
+def test_instance_defect_totals_in_cli(run_ground_cli, valid_audit, kind, total, names, code, difference):
     audit = json.loads(valid_audit.read_text(encoding="utf-8"))
     counter = f"instances_{kind}"
     audit["ground_check"].update(instances_probed=2 if total or names else 0)
@@ -118,20 +110,7 @@ def test_instance_defect_totals_in_cli(tmp_path, valid_audit, kind, total, names
              "max_sunk_depth_m": 0.8 if kind == "sunk" else 0.0}
             for name in names
         ]
-    valid_audit.write_text(json.dumps(audit), encoding="utf-8")
-
-    cli = subprocess.run(
-        [sys.executable, "-B", str(REPO / "scripts/gate3_evidence.py"), "--repo", str(tmp_path),
-         "--out", str(tmp_path), "--phone-dir", str(tmp_path / "phone"), "--region", "test",
-         "--tiers", "High", "--lightings", "clear,overcast"],
-        capture_output=True, text=True, check=False,
-    )
-    assert cli.returncode == code, cli.stderr
-    result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
-    markdown = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
-    ground = result["checks"]["objects_vs_terrain"]
-    assert result["overall"] == ground["verdict"] == ("FAIL" if code else "PASS")
-    assert all(verdict == "PASS" for key, verdict in result["verdicts"].items() if key != "objects_vs_terrain")
+    ground, markdown = run_ground_cli(audit, code)
     assert ground["instances_ground_hits"] == audit["ground_check"]["instances_probed"]
     if difference:
         assert ground["instance_count_mismatches"] == {
@@ -143,6 +122,76 @@ def test_instance_defect_totals_in_cli(tmp_path, valid_audit, kind, total, names
     else:
         assert ground["instance_count_mismatches"] == {}
         assert "FAIL instance count mismatch" not in markdown
+
+
+@pytest.fixture
+def run_ground_cli(tmp_path, valid_audit):
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "eye"}]}', encoding="utf-8")
+    for light, colour in (("clear", "gray"), ("overcast", "silver")):
+        render = tmp_path / "renders" / f"High-{light}" / "eye.png"
+        render.parent.mkdir(parents=True)
+        Image.new("RGB", (4, 4), colour).save(render)
+
+    def run(audit, code):
+        valid_audit.write_text(json.dumps(audit), encoding="utf-8")
+        cli = subprocess.run(
+            [sys.executable, "-B", str(REPO / "scripts/gate3_evidence.py"), "--repo", str(tmp_path),
+             "--out", str(tmp_path), "--phone-dir", str(tmp_path / "phone"), "--region", "test",
+             "--tiers", "High", "--lightings", "clear,overcast"],
+            capture_output=True, text=True, check=False,
+        )
+        assert cli.returncode == code, cli.stderr
+        result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
+        markdown = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
+        ground = result["checks"]["objects_vs_terrain"]
+        assert result["overall"] == ground["verdict"] == ("FAIL" if code else "PASS")
+        assert all(verdict == "PASS" for key, verdict in result["verdicts"].items() if key != "objects_vs_terrain")
+        return ground, markdown
+
+    return run
+
+
+MISSING = object()
+
+
+@pytest.mark.parametrize(("group", "attempts_field", "misses_field"), [
+    ("renderers", "renderers_checked", "renderers_no_ground"),
+    ("instances", "instances_probed", "instances_no_ground"),
+])
+@pytest.mark.parametrize(("counter", "value"), [
+    ("misses", 3), ("misses", -1), ("misses", False), ("misses", "1"),
+    ("misses", MISSING), ("attempts", MISSING), ("attempts", -1),
+    ("attempts", True), ("attempts", 2.0), ("attempts", None),
+])
+def test_invalid_probe_counts_in_cli(run_ground_cli, valid_audit, group, attempts_field, misses_field, counter, value):
+    audit = json.loads(valid_audit.read_text(encoding="utf-8"))
+    counts = audit["ground_check"]
+    counts.update(renderers_checked=2, renderers_no_ground=1, instances_probed=2, instances_no_ground=1)
+    field = attempts_field if counter == "attempts" else misses_field
+    if value is MISSING:
+        del counts[field]
+    else:
+        counts[field] = value
+    expected_counts = {key: counts[key] for key in (attempts_field, misses_field) if key in counts}
+    ground, markdown = run_ground_cli(audit, 1)
+
+    assert set(ground["probe_count_errors"]) == {group}
+    error = ground["probe_count_errors"][group]
+    assert json.dumps(error["counts"]) == json.dumps(expected_counts)
+    assert field in error["reason"]
+    assert f"- FAIL {group} probe counts:" in markdown
+    assert f"Raw counts: `{json.dumps(expected_counts)}`" in markdown
+    assert ground["uncovered_groups"] == []
+    if group == "instances":
+        assert ground["instances_ground_hits"] is None
+        assert "Instances: coverage unavailable" in markdown
+        assert "Renderers: 2 checked, 1 without ground" in markdown
+    else:
+        assert ground["instances_ground_hits"] == 1
+        assert "Renderers: coverage unavailable" in markdown
+        assert "Instances: 1/2 ground hits" in markdown
 
 
 def test_instance_defect_totals_use_rows_beyond_report_cap(audit):

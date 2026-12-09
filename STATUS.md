@@ -5926,6 +5926,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 7. Opublikowano WYNIKI.md, reproduktor i dowody. Porównano SHA-256 86 artefaktów, sprawdzono 13 odnośników i `git diff --check`. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b869-s25` i odbiór High clear oraz overcast na istniejącym imporcie według `artifacts/codex-b869-s25/WYNIKI.md`.
 
+## codex-b872-s25 · walidacja liczników sond Gate 3
+
+- Krok 1. Przeczytano reguły, ADR 0033 i odbiór z rundy 232. W raportach i HANDOVER brak wdrożenia B-872. Kod nadal odejmuje niezwalidowane chybienia, a bilans usterek prototypów z B-811 dotyczy osobnych liczników.
+- Następny krok po zmianie walidatora: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_ground_coverage.py`.
+
+- Krok 2. Walidator obu grup raportuje surowe liczniki i nie wylicza trafień z wadliwej pary. Zestaw pokrycia Gate 3 zaliczony, 45 testów, w tym 20 nowych prób CLI.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3` oraz uruchomić oddzielnie cztery testy budżetowe GIS.
+
+- Krok 3. Sonda przed/po wykonała 14 wywołań CLI na identycznych archiwalnych kadrach High clear i overcast. Trzy wadliwe przypadki zmieniły kod 0 na 1. Cztery kontrole zachowały wyniki. Obejrzano planszę PNG.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`.
+
+- Krok 4. Testy offline: Gate 3 359 zaliczonych, 6 pominiętych na Windows; bramki budżetowe GIS 77 zaliczonych; audio 695 zaliczonych, jedno ostrzeżenie Welcha; tools/perf 288 zaliczonych. Wszystkie cztery polecenia zwróciły 0.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b872-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` po zapisaniu WYNIKI.md.
+
+- Krok 5. Skopiowano raport, reproduktor i dowody do centralnych artefaktów. Sprawdzono skróty 83 plików i 11 odnośników raportu. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b872-s25` i odbiór świeżego audytu oraz High clear i overcast według WYNIKI.md.
+
 ## B-871 · codex-b871-s25
 
 - Krok 1. Raport rundy 232 odtwarza błąd. Historia `scripts/png_structure.py`, HANDOVER i raporty potwierdzają, że wspólny walidator nadal przyjmuje niedomknięty IDAT.
@@ -5939,3 +5956,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda po zmianie odrzuca 4/4 ucięcia i 2/2 błędne sumy, z zachowaniem zdrowej kamery. Obejrzano obie plansze. W tagowanej kontroli oświetlenia usunięto argument `match_rgb8` pozostawiony przez konflikt interfejsów B-869 i B-870. Aktualna funkcja zawsze stosuje tę regułę.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py`, następnie pełny zestaw klientów i GIS.
+
+- Krok 5. Scalono main cc3d3655f do gałęzi zadania. Zachowano oba wpisy STATUS.md, a klient oświetlenia jest zgodny z poprawką 8a0da95ed.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b871-s25/proba.py po`.
