@@ -6019,3 +6019,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pokrycie liczy SHA-256 z lokalnych bajtów per źródło i ujęcie. Osiem prób CLI dało 1/1/2 dla głównych wariantów. `tests/refs` i cztery bramki GIS przeszły razem 150/150.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 4. Audio przez skrypt rundy 16: 701/701, jedno ostrzeżenie Welcha o krótkiej próbce.
+- Następny krok z `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
