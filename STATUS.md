@@ -5692,3 +5692,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77. Gate 3 i wycieraczki: 115 zaliczonych, 6 pominiętych. Obejrzano plansze dowodowe i archiwalne kadry High clear i overcast.
 - Następny krok. Sprawdzić raport przez `Get-Content artifacts/codex-backlog-r219-s25/WYNIKI.md` i skopiować dowody do centralnych artefaktów.
+
+- Krok 5. WYNIKI.md zawiera B-845 i B-846, TOP-20 oraz kryteria odbioru. Raport, sonda i dowody skopiowane do centralnych artefaktów. SHA-256 i odnośniki sprawdzone. Unity i generowanie kafli: 0 uruchomień.
+- Następny krok lidera po publikacji #12. `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r219-s25/WYNIKI.md`, potem dopisać B-845 i B-846 i zlecić je na oddzielnych gałęziach.
