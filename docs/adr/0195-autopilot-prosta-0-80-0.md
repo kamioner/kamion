@@ -55,6 +55,8 @@ nurkowanie kabiny ~3° przy hamowaniu, odbicie przy zatrzymaniu. `tools/telemetr
 
 Od B-572 wspólny eksport sprawdza wszystkie ścieżki PNG przed zapisem. Przy kolizji CLI podaje oba źródła i ścieżkę wyjściową, zwraca kod 2 i zachowuje dotychczasowe pliki.
 
+Od B-879 wykres fizyki wymaga ścisłego wzrostu znaczników `t` w kolejności CSV. Przy powtórzeniu lub cofnięciu czasu CLI zwraca kod 2 i podaje ścieżkę CSV, pole `t`, fizyczne linie obu próbek oraz ich wartości. Walidacja odbywa się przed rysowaniem i zachowuje istniejący PNG dla tego wejścia.
+
 Od B-636 analizator straight080 wymaga kompletnej, skończonej i ściśle rosnącej osi `t`. Błędny ślad dostaje FAIL z polem, numerem wiersza danych (od 1, bez nagłówka) lub lokalizacją względem nagłówka i ścieżką CSV. Pozostałe przebiegi są nadal analizowane.
 Czas blokady to suma `t[i] − t[i−1]` dla próbek okna hamowania z prędkością powyżej 1 m/s, w których co najmniej jedno koło ma poślizg poniżej −0,5. Próbka opisuje odstęp kończący się w jej znaczniku czasu, więc pierwsza próbka hamowania może wykorzystać znacznik poprzedzający to okno. Jednoczesna blokada kilku kół liczy dany odstęp raz. Kontrola kompletności B-558 nadal obowiązuje.
 

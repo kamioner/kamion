@@ -135,9 +135,34 @@ def test_optional_metadata_preserves_constant_literal_values(tmp_path, csv_text,
     assert meta == metadata
 
 
+@pytest.mark.parametrize("timestamp", ["45.00", "79.990"])
+def test_nonincreasing_time_reports_both_physical_lines_and_skips_png(tmp_path, capsys, timestamp):
+    source = tmp_path / "trace.csv"
+    source.write_text(
+        f't,config_id\n79.99,"tractor\ntrailer"\n{timestamp},"tractor\ntrailer"\n80.01,"tractor\ntrailer"\n',
+        encoding="utf-8",
+    )
+    out = source.with_suffix(".png")
+    diagnostic = (
+        f"{source}: line 4: field 't' must strictly increase "
+        f"(got {timestamp!r}, previous value '79.99' at line 2)"
+    )
+
+    assert plot.main([str(source)]) == 2
+    captured = capsys.readouterr()
+    assert not captured.out
+    assert captured.err.strip() == diagnostic
+    assert not out.exists()
+
+    out.write_bytes(b"existing plot")
+    assert plot.main([str(source)]) == 2
+    assert out.read_bytes() == b"existing plot"
+
+
 @pytest.mark.parametrize(
     ("name", "value"),
     [
+        ("t", "NaN"),
         ("retarder_lever", ""),
         ("speed_kmh", ""),
         ("speed_kmh", "bad"),
@@ -155,9 +180,10 @@ def test_invalid_plot_sample_reports_physical_line_and_skips_png(tmp_path, capsy
     if name == "speed_kmh":
         existing.write_bytes(b"existing plot")
 
-    fields = ["speed_kmh", "retarder_lever", "air_park_bar", "T_L_fz", "T_L_slip", "T_L_fy"]
+    fields = ["t", "speed_kmh", "retarder_lever", "air_park_bar", "T_L_fz", "T_L_slip", "T_L_fy"]
     row = ["0"] * len(fields)
     bad_row = row.copy()
+    bad_row[fields.index("t")] = "1"
     bad_row[fields.index(name)] = value
     with source.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)

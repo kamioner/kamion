@@ -6013,3 +6013,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0195, HANDOVER, raport rundy 236 i historię `plot.py`. Wykres fizyki nie sprawdza jeszcze kolejności `t`. Zlokalizowano pełne ślady 40 t z runnera .NET i Unity Win64.
 - Następny krok: `git diff -- tools/telemetry/plot.py tests/scripts/test_telemetry_plot.py docs/adr/0195-autopilot-prosta-0-80-0.md` po dodaniu walidacji i testu.
+
+- Krok 2. Dodano walidację ścisłego wzrostu `t` przed rysowaniem i testy cofnięcia, powtórzenia oraz wartości niefinitywnej. ADR 0195 opisuje kod wyjścia i zachowanie PNG.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/scripts/test_telemetry_plot.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
