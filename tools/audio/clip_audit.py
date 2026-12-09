@@ -10,6 +10,7 @@ file is missing. Conflicts omit declaration-dependent results. Missing entries
 have no audio measurements. Clips that cannot be opened or decoded have a
 decode_error flag and audio_decode_error instead of measurements. A WAV with an
 integrity error has an invalid_wav flag and wav_integrity_error instead of measurements.
+Strict RIFF/WAVE validation checks chunk lengths and complete integer PCM frames.
 --strict writes the report and exits 1 for any of these errors, including missing
 or repeated EL manifest paths and ambiguous GPS import metadata.
 Repeated checked GPS fields are reported in import_check and import_meta_error
@@ -42,6 +43,8 @@ ROOT = Path(__file__).resolve().parents[2]
 AUDIO = ROOT / "game/Assets/_Project/Audio"
 SURFACES = ("tyre_wet", "tyre_concrete", "tyre_gravel", "tyre_cobbles", "tyre_grass")
 PCM_BITS = {"PCM_U8": 8, "PCM_S8": 8, "PCM_16": 16, "PCM_24": 24, "PCM_32": 32}
+# Little-endian KSDATAFORMAT_SUBTYPE_PCM for WAVE_FORMAT_EXTENSIBLE.
+WAV_PCM_SUBFORMAT = bytes.fromhex("01000000 0000 1000 8000 00aa00389b71")
 LEVEL_TOLERANCE = 2.0  # WORKING_VALUE, LU or dB from the applicable clip reference
 RMS_WINDOW_S = 0.05  # same window as el_analyze.seam
 
@@ -176,10 +179,11 @@ def wav_integrity_error(path: Path) -> str | None:
         if riff_end > file_size:
             errors.append(f"RIFF declares {riff_end} bytes including its header, file has {file_size} bytes")
 
-        # Walk chunk headers without decoding PCM or reading metadata bodies.
+        # Walk chunk headers and read only the fixed portion of the format chunk.
         # Odd-sized chunks are followed by a pad byte outside their declared size.
         chunk_offset = 12
         riff_available = min(riff_end, file_size)
+        pcm_frame_size = None
         while chunk_offset + 8 <= riff_available:
             stream.seek(chunk_offset)
             chunk_id, size = struct.unpack("<4sI", stream.read(8))
@@ -189,7 +193,24 @@ def wav_integrity_error(path: Path) -> str | None:
                 label = chunk_id.decode("ascii", errors="backslashreplace")
                 errors.append(f"{label} chunk declares {size} bytes, {available} bytes available in RIFF")
                 break
-            if chunk_id == b"data":
+            if chunk_id == b"fmt " and size >= 16:
+                fmt = stream.read(min(size, 40))
+                format_tag, channels, _, _, block_align, bits = struct.unpack_from("<HHIIHH", fmt)
+                if format_tag == 1 or (format_tag == 0xFFFE and fmt[24:40] == WAV_PCM_SUBFORMAT):
+                    # In extensible PCM, wBitsPerSample is the container width.
+                    expected_size = channels * ((bits + 7) // 8)
+                    if not expected_size or block_align != expected_size:
+                        errors.append(
+                            f"fmt chunk declares a PCM frame size of {block_align} bytes, "
+                            f"expected {expected_size} bytes for {channels} channels at {bits} bits"
+                        )
+                    else:
+                        pcm_frame_size = expected_size
+            elif chunk_id == b"data":
+                if pcm_frame_size and size % pcm_frame_size:
+                    errors.append(
+                        f"data chunk declares {size} bytes, not a multiple of PCM frame size {pcm_frame_size} bytes"
+                    )
                 break
             chunk_offset = payload + size + size % 2
         else:
