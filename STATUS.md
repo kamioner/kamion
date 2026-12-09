@@ -6095,3 +6095,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raporty rund 241 i 210, HANDOVER, ADR 0273 oraz kod potwierdzają otwarte B-888. Próba bazowa przy limicie 1 ms daje 0 / VERIFIED dla jednego zatrzymania oraz 0 / UNVERIFIED dla całego zamrożonego śladu.
 - Następny krok po wdrożeniu porównania zerowych kroków: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_stream_report_0273.py`.
+
+- Krok 2. Dodano porównanie zerowych odstępów powyżej granicy zaokrąglenia F4/F3 (0,1005 ms), regresje CLI oraz aktualizację ADR 0273. Dwa testy zatrzymania potwierdziły defekt przed poprawką. Raport streamingu i zestawy budżetowe GIS po poprawce: 282 zaliczone.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, potem pytest z `tools/perf` i powtórzenie prób rundy 241.
