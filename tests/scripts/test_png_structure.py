@@ -152,3 +152,32 @@ def test_rejects_duplicate_palette(palette, after_idat):
     duplicate = png[:offset] + _chunk(b"PLTE", palette) + png[offset:]
     with pytest.raises(ValueError, match="duplicate PNG PLTE chunk"):
         validate_png_chunks(io.BytesIO(duplicate))
+
+
+def test_rejects_indexed_png_without_palette():
+    palette = _chunk(b"PLTE", b"\0\0\0")
+    png = _png([compress(bytes(8))], color=3).getvalue()
+    without_palette = png.replace(palette, b"", 1)
+    with pytest.raises(ValueError, match="missing PNG PLTE chunk for indexed image"):
+        validate_png_chunks(io.BytesIO(without_palette))
+
+
+@pytest.mark.parametrize(("color", "size"), [(2, 20), (3, 8), (6, 26)], ids=["RGB", "indexed", "RGBA"])
+@pytest.mark.parametrize("bad_crc", [False, True], ids=["valid-CRC", "bad-CRC"])
+def test_rejects_palette_after_image_data(color, size, bad_crc):
+    palette = _chunk(b"PLTE", b"\0\0\0")
+    png = _png([compress(bytes(size))], color=color).getvalue().replace(palette, b"", 1)
+    offset = len(png) - len(_chunk(b"IEND", b""))
+    if bad_crc:
+        palette = palette[:-1] + bytes([palette[-1] ^ 1])
+    reason = "PNG PLTE chunk CRC mismatch" if bad_crc else "PNG PLTE chunk must precede IDAT"
+    with pytest.raises(ValueError, match=reason):
+        validate_png_chunks(io.BytesIO(png[:offset] + palette + png[offset:]))
+
+
+@pytest.mark.parametrize(("color", "size"), [(2, 20), (6, 26)], ids=["RGB", "RGBA"])
+def test_accepts_optional_palette_before_image_data(color, size):
+    png = _png([b"", compress(bytes(size))], color=color).getvalue()
+    offset = len(PNG_SIGNATURE) + 12 + 13
+    palette = _chunk(b"PLTE", b"\0\0\0")
+    validate_png_chunks(io.BytesIO(png[:offset] + palette + png[offset:]))

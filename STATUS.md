@@ -6120,3 +6120,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 243, HANDOVER i historia walidatora potwierdzają otwarte B-892. B-886 odrzuca drugi PLTE, a brak jedynej palety i jej późna pozycja nadal przechodzą.
 - Następny krok po dodaniu regresji to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py`.
+
+- Krok 2. Na bazie 4 regresje odtworzyły wadę, 45 kontroli przeszło, w tym CRC spóźnionego PLTE i duplikaty z B-886.
+- Następny krok po poprawce to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
