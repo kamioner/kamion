@@ -6033,3 +6033,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano sprawdzenie tekstu pod blokadą i sześć regresji. Sonda po poprawce daje 1 i 102/102 niezmienione SHA dla siedmiu odrzuconych wariantów. Dwie próby naprawy przywracają 100/100 zgodnych tekstów i WAV.
 - Następny krok: `Get-Content artifacts/codex-b881-s25/dowody/pytest-audio.log, artifacts/codex-b881-s25/dowody/pytest-gis.log` i przygotowanie plansz PNG z pomiarów.
+
+- Krok 4. GIS 77/77, tools/perf 288/288. Porównano i obejrzano dwie plansze 960 px. Skopiowano pomiary, plansze, próbki i zakończone logi do centralnych artefaktów po sprawdzeniu SHA.
+- Następny krok: `Get-Content artifacts/codex-b881-s25/dowody/pytest-audio.log -Tail 12` po zakończeniu pełnego zestawu audio i zapis WYNIKI.md.
