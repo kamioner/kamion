@@ -5527,3 +5527,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Testy z katalogu `tools/perf`: 288 zaliczonych, 19,64 s. Zapisano WYNIKI.md, logi i PNG dla lidera. Kafle do odświeżenia · 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b824-s25`, potem odbiór High clear i overcast według `artifacts/codex-b824-s25/WYNIKI.md`.
+
+## codex-b826-s25
+
+- Krok 1. Sprawdzono HANDOVER, raporty i kod. B-826 występuje jako propozycja rundy 210. `sheets` wybiera dowolny niepusty zestaw pasujący do prefiksu.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`
