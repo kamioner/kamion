@@ -5635,3 +5635,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dziewięć regresji potwierdziło brak odrzucenia przed poprawką (dwa porządki sprzecznych wartości i powtórzenie true w trzech trybach).
 - Następny krok. Poprawić odczyt wybranego węzła w scripts/export-region-catalog.py, powtórzyć regresje.
+
+- Krok 3. Eksporter zachowuje informację o powtórzeniu pola do momentu wyboru węzła. 348 testów GIS (łącznie z czterema bramkami budżetowymi) zaliczonych, kontrola śledzonego katalogu zwróciła 0.
+- Następny krok. Uruchomić skrypt artifacts/codex-backlog-r16-s25/test-audio.ps1 oraz pytest z tools/perf, potem zebrać pomiary CLI na kopii katalogu.
