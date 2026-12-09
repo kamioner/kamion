@@ -90,6 +90,9 @@ postój na jałowym 52–70 s (przebieg 32 głosów przesunięty o −1,7 s wg j
   i wykrytą liczbą kanałów. Pozostałe klipy są mierzone w tej samej parze raportów, a narzędzie zwraca kod 1.
 - B-770. Przed odczytem próbek jako int16 symulacja sprawdza kontener WAV lub WAVEX i kodowanie PCM16.
   Raport częściowy wskazuje plik oraz wykryty format i kodowanie odrzuconych źródeł, w tym WAV PCM24 i FLOAT.
+- B-842. Symulacja używa walidatora RIFF/WAVE z audytu klipów przed odczytem próbek. Sprawdza deklarowane
+  długości RIFF i chunka `data` oraz kompletność ramek PCM. Ucięty klip otrzymuje wpis `invalid`
+  z diagnozą rozmiaru, a aktualne JSON i PNG zachowują pomiary dostępnych poprawnych klipów.
 
 ## Otwarte
 - **Docelowa głośność miksu PC** — decyzja właściciela (docs/08 §2: „−16 LUFS dla mobile, do ustalenia”). Propozycja

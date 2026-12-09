@@ -2,6 +2,7 @@
 
 import json
 import math
+import struct
 import sys
 import wave
 
@@ -24,6 +25,10 @@ def test_silence_and_tones_in_full_report(tmp_path, monkeypatch, capsys):
     sf.write(silence, np.zeros(rate), rate, subtype="PCM_16")
     sf.write(tone, 0.25 * np.sin(2 * np.pi * 6000 * np.arange(rate) / rate), rate,
              format="WAVEX", subtype="PCM_16")
+    wavex = bytearray(tone.read_bytes())
+    wavex[12:12] = b"JUNK" + struct.pack("<I", 3) + b"abc\0"
+    struct.pack_into("<I", wavex, 4, len(wavex) - 8)
+    tone.write_bytes(wavex)
     low_rate = 8000
     sf.write(low_rate_tone, 0.25 * np.sin(2 * np.pi * 1000 * np.arange(low_rate) / low_rate),
              low_rate, subtype="PCM_16")
@@ -59,6 +64,7 @@ def test_silence_and_tones_in_full_report(tmp_path, monkeypatch, capsys):
 @pytest.mark.parametrize("invalid", [
     "zero-frames", "decoder-error", "stereo-left", "stereo-right", "dual-mono",
     "PCM_24", "FLOAT", "AIFF",
+    "truncated-riff", "truncated-data", "truncated-one-byte",
 ])
 def test_invalid_wav_replaces_previous_report(tmp_path, monkeypatch, capsys, invalid):
     replaced = tmp_path / "replaced.wav"
@@ -91,6 +97,19 @@ def test_invalid_wav_replaces_previous_report(tmp_path, monkeypatch, capsys, inv
     elif invalid == "AIFF":
         sf.write(replaced, tone, rate, format="AIFF", subtype="PCM_16")
         expected_error = "AIFF / PCM_16"
+    elif invalid.startswith("truncated-"):
+        full = replaced.read_bytes()
+        assert full[36:40] == b"data"
+        removed = 1 if invalid == "truncated-one-byte" else 4096
+        prefix = bytearray(full[:-removed])
+        if invalid == "truncated-data":
+            struct.pack_into("<I", prefix, 4, len(prefix) - 8)
+        replaced.write_bytes(prefix)
+        declared_data = len(full) - 44
+        actual_data = len(prefix) - 44
+        expected_error = f"data chunk declares {declared_data} bytes, {actual_data} bytes available"
+        if invalid != "truncated-data":
+            expected_riff_error = f"RIFF declares {len(full)} bytes including its header, file has {len(prefix)} bytes"
     else:
         silence = np.zeros_like(tone)
         stereo = {
@@ -113,6 +132,8 @@ def test_invalid_wav_replaces_previous_report(tmp_path, monkeypatch, capsys, inv
     assert "snr_db" not in failed
     if expected_error is not None:
         assert expected_error in failed["error"]
+    if invalid in {"truncated-riff", "truncated-one-byte"}:
+        assert expected_riff_error in failed["error"]
     assert "podmieniony klip" in captured.err
     assert str(replaced) in captured.err
     assert failed["error"] in captured.err
