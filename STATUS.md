@@ -5861,3 +5861,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sprawdzono użycia walidatora PNG i odcisku RGB, raporty i historię oraz ADR 0060 i 0080. Wybrano do odtworzenia animowany PNG i odcisk asfaltu po redukcji RGB16 do 8 bitów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r230-s25/proba.py`.
+
+- Krok 3. Sonda odtworzyła 8/8 akceptacji APNG z identycznym JSON i dwie błędne odmowy pomiaru dla różnych natywnych RGB16. Dokładne kopie RGB16 nadal są odrzucane.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tests/scripts/test_dark_accents.py tests/scripts/test_hedge_metrics.py tests/scripts/test_wire_gaps.py tests/scripts/test_runoff_ab.py tests/scripts/test_windscreen_measure.py` i obejrzenie PNG.
