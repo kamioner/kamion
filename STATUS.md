@@ -6053,3 +6053,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzono próbę CLI po zawężeniu mapowania do tekstowej nazwy. Werdykty i SHA są zgodne z krokiem 3. Sprawdzono składnię komend odbiorowych i działanie zamiany pól w PowerShell.
 - Następny krok: `Get-Content artifacts/codex-b883-s25/pytest*.log -Tail 12`, potem opublikować WYNIKI.md wraz z dowodami.
+
+- Krok 5. Końcowy odbiór Gate 3 i czterech budżetów GIS: 216 zaliczonych, 6 pominiętych na Windows. Pełny zestaw Gate 3 z budżetami: 475 zaliczonych, 6 pominiętych. Audio: 738 zaliczonych. Perf: 288 zaliczonych. Raport i dowody skopiowano do centralnych artefaktów, sprawdzono 10/10 SHA-256 kopii. Świeże kadry Win64 UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b883-s25`, potem próba Development Win64 według `artifacts/codex-b883-s25/WYNIKI.md`.
