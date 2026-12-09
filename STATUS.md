@@ -5754,3 +5754,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0246, rundę 222 i raport B-372. Raporty, HANDOVER i kod wskazują otwarte B-851. Weryfikator oblicza MD5 pliku po walidacji PNG.
 - Następny krok po dodaniu przypadków regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py -k identical_pixels`.
+
+- Krok 2. Próba wykazała 6 fałszywych akceptacji dla zmiany kompresji, podziału IDAT i filtrów w clear oraz overcast. Kontrole kopii bajtowej i zmienionego piksela zaliczyły 4/4. Log w `artifacts/codex-b851-s25/dowody/pytest-przed.log`.
+- Następny krok po wdrożeniu dekodowania filtrów: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py`.

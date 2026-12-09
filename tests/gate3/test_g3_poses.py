@@ -307,6 +307,64 @@ def test_verify_duplicates_bad_png_manifest_refused(tmp_path):
     assert not v["ok"] and v["log"]["suspiciousLines"] == [] and len(v["log"]["failLines"]) == 1
 
 
+def encode_test_rgb_png(pixels, *, level=6, split_idat=False, filters=(0,)):
+    width = len(pixels[0]) // 3
+    header = png_chunk(b"IHDR", struct.pack(">IIBBBBB", width, len(pixels), 8, 2, 0, 0, 0))
+    encoded = bytearray()
+    above = bytes(width * 3)
+    for y, row in enumerate(pixels):
+        filter_type = filters[y % len(filters)]
+        encoded.append(filter_type)
+        for i, sample in enumerate(row):
+            left = row[i - 3] if i >= 3 else 0
+            upper_left = above[i - 3] if i >= 3 else 0
+            up = above[i]
+            estimate = left + up - upper_left
+            paeth = min((left, up, upper_left), key=lambda candidate: abs(estimate - candidate))
+            prediction = (0, left, up, (left + up) // 2, paeth)[filter_type]
+            encoded.append((sample - prediction) % 256)
+        above = row
+    compressed = zlib.compress(encoded, level)
+    parts = (compressed[:5], compressed[5:]) if split_idat else (compressed,)
+    return (gp.PNG_MAGIC + header + b"".join(png_chunk(b"IDAT", part) for part in parts)
+            + png_chunk(b"IEND", b""))
+
+
+@pytest.mark.parametrize("lighting", ["clear", "overcast"])
+@pytest.mark.parametrize("variant", ["byte_copy", "compression", "split_idat", "filters", "changed_pixel"])
+def test_cli_verify_identical_pixels(tmp_path, capsys, monkeypatch, lighting, variant):
+    folder, poses, log = make_run(tmp_path, n=2, lighting=lighting)
+    pose_file = tmp_path / "poses.json"
+    pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
+    monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
+    log_path = tmp_path / "Player.log"
+    log_path.write_text(log, encoding="utf-8")
+    first, second = [gp.frame_name(pose, lighting) for pose in poses]
+
+    pixels = [bytes((x * 53 + y * 71 + x * y * 11) % 256 for x in range(24)) for y in range(8)]
+    original = encode_test_rgb_png(pixels)
+    if variant == "changed_pixel":
+        pixels[-1] = pixels[-1][:-1] + bytes([pixels[-1][-1] ^ 1])
+    replacement = encode_test_rgb_png(
+        pixels,
+        level=0 if variant == "compression" else 6,
+        split_idat=variant == "split_idat",
+        filters=(4, 1, 2, 3, 0) if variant in ("filters", "changed_pixel") else (0,),
+    )
+    assert (original == replacement) is (variant == "byte_copy")
+    (folder / first).write_bytes(original)
+    (folder / second).write_bytes(replacement)
+
+    code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path),
+                    "--run", RUN, "--lighting", lighting])
+    verdict = json.loads(capsys.readouterr().out)
+    distinct = variant == "changed_pixel"
+    assert verdict["pngs"] == verdict["planned"] == 2
+    assert verdict["badPng"] == []
+    assert code == (0 if distinct else 6)
+    assert verdict["duplicateFrames"] == ([] if distinct else [f"{second} == {first}"])
+
+
 def test_cli_winargs_and_verify(tmp_path, capsys):
     assert gp.main(["winargs", "--run", "r-overcast", "--lighting", "overcast", "--out-dir", "/o/overcast", "--log", "/o/p.log"]) == 0
     out = json.loads(capsys.readouterr().out)
