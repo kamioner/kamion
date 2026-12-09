@@ -6008,3 +6008,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md, skrypt próby i dowody. Zweryfikowano 10/10 SHA-256 kopii i 10/10 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b877-s25`, potem próba odbiorowa według WYNIKI.md.
+
+## codex-backlog-r237-s25
+
+- Krok 1. Przeczytano reguły, raport r236 i ADR 0066, 0195 oraz 0328. Zawężono przegląd do narzędzi offline. B-305 i B-758 są już opisane we wcześniejszych rundach.
+- Następny krok: `git log -8 --oneline -- tools/audio/gps/process_pack.py tools/audio/gps/voice_qa.py` i odtworzenie pozostałych kandydatów na kopiach wejść.
