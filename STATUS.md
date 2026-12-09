@@ -5742,3 +5742,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Bramki offline: GIS 77/77, celowane 341 zaliczonych i 6 pominiętych. Obejrzano obie plansze z archiwalnym High clear/overcast.
 - Następny krok po opracowaniu raportu: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r222-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
+
+- Krok 4. Opublikowano WYNIKI.md z B-851 i B-852 oraz kryteriami odbioru po #12. Zweryfikowano SHA-256 81 plików i cele odsyłaczy. Unity i generatory świata: 0 uruchomień. Do odświeżenia w tej rundzie: 0 kafli.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r222-s25/WYNIKI.md'` i zlecić obie pozycje na osobnych gałęziach według sekcji TOP-20.
