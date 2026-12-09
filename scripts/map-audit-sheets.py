@@ -13,8 +13,9 @@ artifacts/map-audit-r9/High-overcast. For sheets, latest.json lists the last suc
 in the output dir (default: artifacts/map-audit-r9). Each run also has its own manifest.json.
 Paths to runs, sheets and thumbnails in both manifests are relative to the output dir.
 Repeat --expect-camera for each requested camera ID (PNG stem). The expected set must
-match all frames selected by --prefix, excluding *_mask.png. A mismatch returns 1
-before publishing any output.
+match all frames selected by --prefix, excluding *_mask.png. Each expected camera
+must have distinct native RGB samples or dimensions. A mismatch or duplicate
+returns 1 before publishing any output.
 Game frames must be fully opaque. A frame with transparency aborts sheets without
 publishing a new run, or is skipped in montage while the other cameras are processed.
 Montage writes JPEGs directly to the output dir (default: artifacts/map-audit-r9/montage)
@@ -44,9 +45,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 try:
-    from png_opacity import has_transparent_pixels
+    from png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
 except ModuleNotFoundError:
-    from scripts.png_opacity import has_transparent_pixels
+    from scripts.png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
 
 REPO = Path(__file__).resolve().parents[1]
 MAIN = Path(r"C:\Users\matma\Documents\Claude\kamion")
@@ -114,11 +115,19 @@ class NonOpaqueFrameError(ValueError):
         self.path = path
 
 
-def _load_game_frame(path: Path) -> Image.Image:
+def _load_game_frame(path: Path, *, identify_frame=False):
     with path.open("rb") as stream, Image.open(stream) as source:
         if has_transparent_pixels(source, stream, path):
             raise NonOpaqueFrameError(path)
-        return source.convert("RGB")
+        rgb = source.convert("RGB")
+        signature = native_rgb_signature(rgb, path, is_16bit_png(stream)) if identify_frame else None
+        return rgb, signature
+
+
+class DuplicateFrameError(ValueError):
+    def __init__(self, path: Path, first: Path):
+        super().__init__(f'identical native RGB and dimensions as camera "{first.stem}": "{first}"')
+        self.path = path
 
 
 def sheets(
@@ -151,7 +160,7 @@ def sheets(
 
     root = AUD if output_dir is None else output_dir
     runs = root / "runs"
-    runs.mkdir(parents=True, exist_ok=True)
+    root.mkdir(parents=True, exist_ok=True)
     run = runs / uuid4().hex
 
     # Publish finished images before replacing the pointer used by shared-directory readers.
@@ -159,8 +168,8 @@ def sheets(
         staging = Path(temp_dir)
         staged_run = staging / "run"
         try:
-            pages = _write_sheets(files, staged_run, cols, rows, tw)
-        except NonOpaqueFrameError as error:
+            pages = _write_sheets(files, staged_run, cols, rows, tw, require_distinct=expected_cameras is not None)
+        except (NonOpaqueFrameError, DuplicateFrameError) as error:
             print(f'sheets: camera "{error.path.stem}": "{error.path}": {error}; no new sheets created',
                   file=sys.stderr)
             return 1
@@ -175,13 +184,14 @@ def sheets(
         (staged_run / "manifest.json").write_text(data, encoding="utf-8")
         latest = staging / "latest.json"
         latest.write_text(data, encoding="utf-8")
+        runs.mkdir(exist_ok=True)
         staged_run.rename(run)
         latest.replace(root / "latest.json")
     print(f"{len(files)} frames -> {len(pages)} sheets and {len(files)} thumbnails in {run}")
     return 0
 
 
-def _write_sheets(files, run_dir, cols, rows, tw):
+def _write_sheets(files, run_dir, cols, rows, tw, *, require_distinct):
     out = run_dir / "sheets"
     out.mkdir(parents=True)
     small = run_dir / "renders_960"
@@ -191,11 +201,16 @@ def _write_sheets(files, run_dir, cols, rows, tw):
     caption_size = 20
     caption_height = caption_size + 8
     made = []
+    seen_frames = {}
     for k in range(0, len(files), per):
         chunk = files[k:k + per]
         ims = []
         for p in chunk:
-            thumbnail = _load_game_frame(p)
+            thumbnail, signature = _load_game_frame(p, identify_frame=require_distinct)
+            if signature is not None:
+                first = seen_frames.setdefault(signature, p)
+                if first != p:
+                    raise DuplicateFrameError(p, first)
             thumbnail.thumbnail((960, 960))
             # Use this run's JPEG for the sheet and export it for standalone review.
             with BytesIO() as jpeg:
@@ -371,7 +386,7 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
             continue
         frame = rd / f"{cid}.png"
         try:
-            game = _load_game_frame(frame)
+            game, _ = _load_game_frame(frame)
         except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
             print(
                 f'montage: camera "{cid}": game frame "{frame}" unavailable '
@@ -452,7 +467,7 @@ def main():
     ap.add_argument("--prefix", default="au_")
     ap.add_argument(
         "--expect-camera", action="append", metavar="ID",
-        help="exact camera ID required by sheets (repeat for each ID matching --prefix)",
+        help="require an exact set of cameras with distinct frames (repeat for each ID matching --prefix)",
     )
     ap.add_argument("--output-dir", type=Path, help="output directory for sheets or montage")
     ap.add_argument("--tag")

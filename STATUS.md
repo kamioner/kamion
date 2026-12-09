@@ -5839,3 +5839,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki. WYNIKI.md i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 8 plików. Świeże rendery pozostają do odbioru przez lidera. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b861-s25`, potem kontrola Unity na istniejącym imporcie Dojlid według `artifacts/codex-b861-s25/WYNIKI.md`.
+
+## codex-b863-s25 · B-863
+
+- Krok 1. Przeczytano zasady, raport rundy 228 i ADR 0074. Raporty, HANDOVER i historia potwierdzają otwarte B-863. `sheets --expect-camera` sprawdza nazwy, ale publikuje powtórzone RGB pod dwoma podpisami.
+- Następny krok: wdrożyć kontrolę z użyciem `native_rgb_signature` i sprawdzić zmiany przez `git diff -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py docs/adr/0074-road-surface-consistency.md`.
+
+- Krok 2. Kontrola zestawu kamer porównuje przed skalowaniem natywne sygnatury RGB. Błąd zatrzymuje publikację. Dodano regresje kopii bajtowej, RGBA, różnicy w niskich bitach RGB16 i przezroczystości oraz zapisano kontrakt w ADR 0074.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Audyt i cztery bramki budżetowe GIS: 210 zaliczonych. Perf: 288 zaliczonych. Audio: 695 zaliczonych i jedno ostrzeżenie Welcha dla krótkiej próbki.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b863-s25/proba.py`.
+
+- Krok 4. Sonda High clear i overcast: 4 odrzucone podmiany i 4 puste cele, zachowane SHA-256 poprzednich publikacji. Obejrzano PNG przed/po. WYNIKI.md, sondę i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 7 plików.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b863-s25`, potem kontrola Unity High clear i overcast według `artifacts/codex-b863-s25/WYNIKI.md`. Kafle do odświeżenia: 0.

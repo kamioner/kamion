@@ -51,6 +51,9 @@ słupy) się zgadzają; każda była poprawna „sama w sobie”.
 - `markings.strip` przyjmuje boczne położenie zależne od stacji: P-7b i linie pasów jednokierunkowych idą za krawędzią;
   strzałka nie jest malowana, gdy nie mieści się w jezdni w miejscu malowania (licznik w `roads_qa`).
 - Ręczne poprawki tylko jako `authored_overrides` z uzasadnieniem i referencją (bez zmian w tej rundzie).
+- `map-audit-sheets.py sheets --expect-camera` wymaga zgodnego zestawu nazw i osobnego kadru dla każdej kamery.
+  Sygnatura obejmuje wymiary i zdekodowane RGB w natywnej precyzji, przed skalowaniem. Podwójny kadr
+  kończy przebieg kodem 1, wskazuje oba wejścia i zachowuje poprzednią publikację.
 
 ## Konsekwencje
 - Kafel: przed 222 przypadki (na G3: 26), wynik po zmianach i ratchet — `artifacts/roadgeo-r9/STATUS.md` i test.
