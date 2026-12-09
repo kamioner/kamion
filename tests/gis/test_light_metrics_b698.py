@@ -24,7 +24,6 @@ def test_duplicate_checks_all_sets_by_camera_after_lossless_reencoding(tmp_path,
     image = Image.new("RGB", (800, 100), (180, 180, 180))
     source = overcast / "route-a.png"
     image.save(source)
-    image.save(clear / "route-b.png")
     Image.new("RGB", image.size, (210, 210, 210)).save(clear / source.name)
     copy = replay / source.name
     image.convert("RGBA").save(copy, compress_level=0)
@@ -36,9 +35,65 @@ def test_duplicate_checks_all_sets_by_camera_after_lossless_reencoding(tmp_path,
     with pytest.raises(SystemExit) as exc:
         run_frames(monkeypatch, report, clear, overcast, replay)
 
-    assert str(exc.value.code) == f"camera 'route-a': identical frames: {source} and {copy}"
+    assert str(exc.value.code) == f"identical frames: camera 'route-a' ({source}) and camera 'route-a' ({copy})"
     assert report.read_bytes() == before
     assert capsys.readouterr().out == ""
+
+
+@pytest.mark.parametrize("swapped", [False, True])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_distinct_frames_rejects_cross_camera_copies(tmp_path, monkeypatch, capsys, swapped, reverse):
+    clear, overcast = (tmp_path / name for name in ("clear", "overcast"))
+    clear.mkdir()
+    overcast.mkdir()
+    first = Image.new("RGB", (800, 100), (180, 180, 180))
+    second = Image.new("RGB", first.size, (210, 210, 210))
+    first.save(clear / "route-a.png")
+    second.save(clear / "route-b.png")
+    second.save(overcast / "route-a.png", compress_level=0)
+    if swapped:
+        first.save(overcast / "route-b.png")
+    else:
+        Image.new("RGB", first.size, (230, 230, 230)).save(overcast / "route-b.png")
+    assert (clear / "route-b.png").read_bytes() != (overcast / "route-a.png").read_bytes()
+    report = tmp_path / "metrics.json"
+    before = b'[{"previous": true}]'
+    report.write_bytes(before)
+    dirs = (overcast, clear) if reverse else (clear, overcast)
+
+    with pytest.raises(SystemExit) as exc:
+        run_frames(monkeypatch, report, *dirs)
+
+    pairs = [(clear / "route-b.png", overcast / "route-a.png")]
+    if swapped:
+        pairs.append((clear / "route-a.png", overcast / "route-b.png"))
+    messages = []
+    for source, copy in pairs:
+        if reverse:
+            source, copy = copy, source
+        messages.append(f"identical frames: camera {source.stem!r} ({source}) and camera {copy.stem!r} ({copy})")
+    assert str(exc.value.code).splitlines() == sorted(messages)
+    assert report.read_bytes() == before
+    assert capsys.readouterr().out == ""
+    run_frames(monkeypatch, report, *dirs, strict=False)
+    assert report.read_bytes() != before
+
+
+def test_distinct_frames_ignores_same_directory_and_different_native_shapes(tmp_path, monkeypatch):
+    clear, overcast = (tmp_path / name for name in ("clear", "overcast"))
+    clear.mkdir()
+    overcast.mkdir()
+    image = Image.new("RGB", (80, 100), (180, 180, 180))
+    image.save(clear / "route-a.png")
+    image.save(clear / "route-b.png")
+    reshaped = Image.new("RGB", (100, 80), (180, 180, 180))
+    assert reshaped.tobytes() == image.tobytes()
+    reshaped.save(overcast / "route-c.png")
+    report = tmp_path / "metrics.json"
+
+    run_frames(monkeypatch, report, clear, overcast)
+
+    assert report.exists()
 
 
 @pytest.mark.parametrize("size", [(320, 100), (1280, 25), (320, 25)])
