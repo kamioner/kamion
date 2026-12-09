@@ -6047,3 +6047,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Po porównaniu wcześniejszych zgłoszeń pozostawiono do próby kontrolę granicy bloku WAV leżącego za PCM. ADR 0286 i B-842 opisują ścieżkę symulacji. Kandydat ze streamingu odpadł, ponieważ runtime celowo zalicza usunięcie regionu startowego do licznika wyładowań.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r239-s25/proba.py artifacts/codex-backlog-r239-s25/dowody`.
+
+- Krok 3. Sonda potwierdziła B-885: JUNK 64/4 B za PCM daje 0/0 w ścisłym audycie i symulacji, przy 144 000 niezmienionych ramkach. Próba wadliwego bloku przed PCM daje 1/1. Użyto środowiska wgpy z zależnościami z cache według rundy 16.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','tools/audio/tests/test_clip_audit.py','tools/audio/tests/test_pc_adpcm_sim.py','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py')` i przegląd PNG.
