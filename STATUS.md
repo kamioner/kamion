@@ -5999,3 +5999,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zestaw audio z rundy 16: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki.
 - Następny krok z katalogu tools/perf: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
+
+- Krok 5. Zestaw tools/perf: 288 zaliczonych, kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b877-s25/proba.py` po przygotowaniu odtwarzalnej próby z nagraniami rundy 172.
