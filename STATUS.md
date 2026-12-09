@@ -5993,3 +5993,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Wszystkie 6 regresji odtworzyło błąd przed zmianą. Ślad bez pull generuje raport z NaN, a brak coast i zbyt krótkie coast powodują wyjątki.
 - Następny krok: wdrożyć walidację, następnie uruchomić test-audio.ps1 z argumentami -B -m pytest -q tools/audio/tests/test_idle_mix_report.py.
+
+- Krok 3. Raport odrzuca brak coast lub puste okno przed renderowaniem. Zaliczone 10 testów raportu, w tym 6 nowych regresji oraz dotychczasowe próby ciszy i downmiksu.
+- Następny krok: uruchomić test-audio.ps1 oraz wgpy.cmd -B -m pytest -q dla czterech bramek GIS i z katalogu tools/perf.
