@@ -5449,3 +5449,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Cztery bramki budżetowe GIS zaliczone, 77 testów w 79,41 s. Zapisano lokalny reproduktor używający archiwalnych wejść High z rundy 206.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`
+
+- Krok 5. Zestaw audio przez test-audio.ps1 zaliczył 644 testy w 166,64 s, z ostrzeżeniem istniejącego przypadku voice_qa.
+- Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
