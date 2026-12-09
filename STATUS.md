@@ -5627,3 +5627,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sondy przed i po potwierdziły 2/2 wiersze po każdym błędzie deklaracji i zgodność pomiarów WAV. Bank repo: 398 wierszy, 89/89 wpisów, kod 0 i identyczny CSV. Obejrzano trzy PNG. Raport i dowody skopiowano do centralnych artefaktów.
 - Następny krok lidera po publikacji #12. `git diff 1851f6518..codex-b833-s25 -- tools/audio`, potem audyt i odsłuch według `artifacts/codex-b833-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b837-s25
+
+- Krok 1. Sprawdzono instrukcje, ADR 0266, raport rundy 215, HANDOVER, raporty i historię kodu. Sonda przed zmianą potwierdza lukę B-837: trzy niepełne pliki dają kod 0.
+- Następny krok. Poprawić warunek wyboru pary w `tools/pcperf/startup_trace.py` i uruchomić `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q tools/pcperf/tests/test_startup_trace.py`.
