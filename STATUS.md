@@ -5919,3 +5919,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Rozdzielone wywołania pytest zakończyły się kodem 0. GIS 77/77, regresje QA 201 zaliczonych i 6 pominiętych na Windows przez warunek POSIX.
 - Następny krok: `Get-Content artifacts/codex-backlog-r232-s25/dowody/pomiary.json -Raw | ConvertFrom-Json` i publikacja WYNIKI.md wraz z wybranymi dowodami.
+
+- Krok 6. Opublikowano WYNIKI.md z B-871 i B-872 i dowodami. Porównano SHA-256 63 plików i sprawdzono 29 odnośników. Odbiór Unity po #12, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r232-s25/WYNIKI.md'` i zlecenie obu poprawek według tabeli TOP-20.
