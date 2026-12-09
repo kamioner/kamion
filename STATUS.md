@@ -5731,3 +5731,21 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Na dwóch kadrach High B-063 poprawne CSV przed i po jest identyczne bajtowo (4 wiersze). Trzy błędy: kod 1, brak nowego CSV, 3/3 powtórki zachowały SHA-256 i mtime. Obejrzano źródłowe PNG oraz plansze przed i po. Raport i dowody skopiowane do centralnych artefaktów i sprawdzone SHA-256. Unity i generatory świata: 0 uruchomień. Do odświeżenia: 0 kafli.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b847-s25` z kontrolą High clear i overcast według `artifacts/codex-b847-s25/WYNIKI.md`.
+
+## codex-b849-s25 · nieznane ID kamery audytu
+
+- Krok 1. Przeczytano reguły, rundę 221 i ADR 0074. Raporty, HANDOVER i kod potwierdzają otwarte B-849. `montage` i `ortho` pobierają `idx[cid]` bez obsługi nieznanego ID.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py -k unknown_camera`.
+
+- Krok 2. Baza odtwarza `KeyError` w 6/6 regresjach `montage` i `ortho`; komplet dwóch poprawnych ID przechodzi przed każdą próbą. Log w `artifacts/codex-b849-s25/dowody/pytest-przed.log`.
+- Następny krok po wdrożeniu diagnostyki: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 3. Wspólny odczyt wpisu kamery podaje polecenie, nieznane ID i ścieżkę indeksu, po czym partia idzie dalej z kodem końcowym 1. Testy mapy: 65 zaliczonych, w tym wadliwe PNG i ochrona istniejących montaży.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio, perf oraz porównanie archiwum High.
+
+- Krok 4. GIS 77, audio 695 (jedno ostrzeżenie istniejącego testu Welcha), perf 288. Wszystkie trzy zestawy zwróciły kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b849-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r221-s25/dowody/proby' artifacts/codex-b849-s25/dowody/proba`.
+
+- Krok 5. Na archiwalnym High clear/overcast po zmianie oba polecenia dają komplet 0/2 JPEG, obie partie mieszane 1/1 i dwa obce ID 1/0. Zdrowe JPEG mają SHA-256 zgodny z kontrolą, pełne montaże są bajtowo zgodne z bazą. Obejrzano PNG przed/po.
+- Raport, sonda i dowody skopiowane do centralnych artefaktów; zgodność SHA-256 wszystkich 73 plików. Unity, import i przebudowy kafli: 0. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b849-s25` z kontrolą High clear i overcast według `artifacts/codex-b849-s25/WYNIKI.md`.

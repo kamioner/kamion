@@ -458,6 +458,60 @@ def test_montage_keeps_both_weathers_and_rejects_collisions(tag, tmp_path, monke
     assert hashlib.sha256(default.read_bytes()).hexdigest() == first_digest
 
 
+@pytest.mark.parametrize("command", ["montage", "ortho"])
+@pytest.mark.parametrize("ids", [
+    ("au_unknown", "au_next"),
+    ("au_next", "au_unknown"),
+    ("au_unknown", "au_other"),
+])
+def test_unknown_camera_is_reported_without_aborting_batch(command, ids, tmp_path, monkeypatch, capsys):
+    for camera in ("au_first", "au_next"):
+        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+
+    main = runpy.run_path(str(SCRIPT))["main"]
+
+    def crop(*_):
+        return Image.new("RGB", (300, 210)), 1.0
+
+    monkeypatch.setitem(main.__globals__, "ortho_top", crop)
+    monkeypatch.setitem(main.__globals__, "ortho_crop", crop)
+
+    def invoke(requested, folder):
+        audit = folder / "audit"
+        monkeypatch.setitem(main.__globals__, "AUD", audit)
+        index_path = audit / "cameras/audit_cameras.index.csv"
+        index_path.parent.mkdir(parents=True)
+        index_path.write_text(
+            "id,E,N,heading_deg,kind\n"
+            "au_first,0,0,0,rondo_above\n"
+            "au_next,20,20,0,rondo_above\n",
+            encoding="utf-8",
+        )
+        argv = [str(SCRIPT), command, *requested, "--render-dir", str(tmp_path)]
+        monkeypatch.setattr(sys, "argv", argv)
+        status = main()
+        messages = capsys.readouterr()
+        outputs = {
+            path.name: hashlib.sha256(path.read_bytes()).digest()
+            for path in (audit / command).glob("*.jpg")
+        }
+        return status, messages, outputs, index_path
+
+    status, messages, control, _ = invoke(("au_first", "au_next"), tmp_path / "control")
+    assert status == 0 and messages.err == ""
+    assert set(control) == {"au_first.jpg", "au_next.jpg"}
+
+    status, messages, outputs, index_path = invoke(ids, tmp_path / "partial")
+    assert status == 1
+    unknown_ids = [cid for cid in ids if cid != "au_next"]
+    diagnostics = messages.err.splitlines()
+    assert len(diagnostics) == len(unknown_ids)
+    for diagnostic, cid in zip(diagnostics, unknown_ids, strict=True):
+        assert diagnostic.startswith(f'{command}: unknown camera "{cid}"')
+        assert str(index_path) in diagnostic
+    assert outputs == ({"au_next.jpg": control["au_next.jpg"]} if "au_next" in ids else {})
+
+
 @pytest.mark.parametrize("damage", ["missing", "header", "pixels"])
 @pytest.mark.parametrize("ids", [("au_first", "au_next"), ("au_next", "au_first")])
 def test_montage_skips_unavailable_game_frame(damage, ids, tmp_path, monkeypatch, capsys):
