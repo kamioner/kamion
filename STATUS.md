@@ -5839,3 +5839,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki. WYNIKI.md i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 8 plików. Świeże rendery pozostają do odbioru przez lidera. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b861-s25`, potem kontrola Unity na istniejącym imporcie Dojlid według `artifacts/codex-b861-s25/WYNIKI.md`.
+
+## codex-backlog-r229-s25 · nowe luki offline
+
+- Krok 1. Przeczytano reguły, rundę 228, HANDOVER i ADR 0080/0049. Na bazie `9b2488460` wytypowano dwa wejścia ścisłego odbioru obrazu. B-850 włącza walidację po stronie asfaltu. Odbiór pogód i odczyt par W-H6 wymagają osobnych prób.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r229-s25/proba.py`.
