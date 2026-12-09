@@ -5701,3 +5701,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły projektu, raport rundy 219 i ADR 0246. W raportach, HANDOVER i historii skryptu nie ma wdrożenia B-845. Mapa w `build()` nadpisuje wcześniejszy wpis przy powtórzeniu `references[].camera`.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py -k 'duplicate_sbs_reference or colliding_p1b_reference'`.
+
+- Krok 2. Próba bazowa ujawniła 8/8 oczekiwanych porażek w regresji duplikatów. `export` oddał 0 dla każdego, a kontrola kolizji P1B przeszła. Log w `artifacts/codex-b845-s25/dowody/pytest-przed.log`.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`.

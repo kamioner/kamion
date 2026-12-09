@@ -30,6 +30,7 @@ gp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gp)
 
 REGION = "bialystok-industrial-c"
+SBS_CAMERA = "sbs-g3-a-2818555625124739"
 
 
 def load(p: Path) -> dict:
@@ -40,6 +41,79 @@ def test_both_copies_are_current_and_identical():
     assert gp.main(["check", "--region", REGION]) == 0
     paths = gp.data_paths(REGION)
     assert paths["data_out"].read_bytes() == paths["resource_out"].read_bytes()
+
+
+@pytest.fixture
+def pose_cli(tmp_path):
+    script = tmp_path / "scripts/g3_poses.py"
+    script.parent.mkdir()
+    shutil.copyfile(REPO / "scripts/g3_poses.py", script)
+    paths = {key: tmp_path / gp.rel(path) for key, path in gp.data_paths(REGION).items()}
+    for key in ("cameras", "references", "p1b"):
+        paths[key].parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(gp.data_paths(REGION)[key], paths[key])
+
+    def run(command):
+        return subprocess.run(
+            [sys.executable, "-B", str(script), command, "--region", REGION],
+            cwd=tmp_path, capture_output=True, text=True, encoding="utf-8",
+        )
+
+    return run, paths
+
+
+@pytest.mark.parametrize("conflicting", [False, True], ids=["identical", "conflicting"])
+@pytest.mark.parametrize("prepend", [False, True], ids=["last", "first"])
+@pytest.mark.parametrize("existing", [False, True], ids=["empty", "existing"])
+def test_duplicate_sbs_reference_is_rejected(pose_cli, conflicting, prepend, existing):
+    run, paths = pose_cli
+    outputs = [paths["data_out"], paths["resource_out"]]
+    if existing:
+        for command in ("export", "check"):
+            result = run(command)
+            assert result.returncode == 0, result.stderr
+        assert outputs[0].read_bytes() == outputs[1].read_bytes()
+        doc = load(outputs[0])
+        assert doc["count"] == len(doc["poses"]) == 46
+        pose, = gp.select(doc, SBS_CAMERA)
+        assert (pose["out_width"], pose["out_height"]) == (1280, 960)
+        before = [(gp.sha256(path), path.stat().st_mtime_ns) for path in outputs]
+
+    reference_file = paths["references"]
+    doc = load(reference_file)
+    references = doc["references"]
+    original = next(row for row in references if row["camera"] == SBS_CAMERA)
+    duplicate = dict(original)
+    if conflicting:
+        duplicate["height"] = 864
+    references.insert(0 if prepend else len(references), duplicate)
+    first, second = [i for i, row in enumerate(references, 1) if row["camera"] == SBS_CAMERA]
+    reference_file.write_text(json.dumps(doc), encoding="utf-8")
+
+    for command in ("export", "check"):
+        result = run(command)
+        assert result.returncode == 1, (command, result.stdout, result.stderr)
+        assert f"Data/Regions/{REGION}/sbs_references.json" in result.stderr
+        assert SBS_CAMERA in result.stderr
+        assert f"entries {first} and {second}" in result.stderr
+        if existing:
+            assert [(gp.sha256(path), path.stat().st_mtime_ns) for path in outputs] == before
+        else:
+            assert all(not path.exists() for path in outputs)
+
+
+def test_colliding_p1b_reference_is_rejected(pose_cli):
+    run, paths = pose_cli
+    p1b = load(paths["p1b"])
+    pair = p1b["pairs"][0]
+    pair["camera"]["id"] = pair["reference"]["camera"] = SBS_CAMERA
+    paths["p1b"].write_text(json.dumps(p1b), encoding="utf-8")
+
+    for command in ("export", "check"):
+        result = run(command)
+        assert result.returncode == 1, (command, result.stdout, result.stderr)
+        assert f"{pair['id']}: unmatched or duplicate P1B reference" in result.stderr
+        assert all(not paths[key].exists() for key in ("data_out", "resource_out"))
 
 
 def test_every_pose_equals_its_photo_pair_camera():
