@@ -5552,3 +5552,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź i czysty punkt startowy f49e47434, zasady repozytorium i raport rundy 211. Zakres to nowe luki w narzędziach offline.
 - Następny krok. `rg --files scripts tools | rg 'report|audit|measure|metrics'`, następnie porównanie kandydatów z raportami i testami.
+
+- Krok 2. Próby offline potwierdziły dwie osobne luki. Limit PC max=1e309 odwraca FAIL/1 w PASS/0, a ścisły audyt zwraca 0 dla obu niepełnych ramek PCM16. Sprawdzono duplikaty w raportach oraz kodzie i powiązania z ADR 0266, B-791 i B-667.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','-m','pytest','-q','-p','no:cacheprovider','tests/gis/test_budget_0221.py','tests/gis/test_typology_0238.py','tests/gis/test_world_v31.py','tests/gis/test_hero_bridge.py','tools/pcperf/tests/test_pc_metrics.py','tools/audio/tests/test_clip_audit.py')`.
