@@ -5689,3 +5689,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wydzielono walidator B-782 do `scripts/png_structure.py`. Audyt przewodów sprawdza każdą rolę przed dekodowaniem i zachowuje obsługę błędu na poziomie kamery. Zaktualizowano ADR 0022.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/scripts/test_windscreen_measure.py tests/scripts/test_runoff_ab.py`, następnie bramki GIS, audio i perf.
+
+- Krok 4. Wszystkie bramki zakończyły się kodem 0: PNG 255, GIS 77, audio 683, perf 288. Audio zgłosiło jedno ostrzeżenie istniejącego testu `voice_qa`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b843-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r218-s25/dowody/cli/przewody' artifacts/codex-b843-s25/dowody`.
