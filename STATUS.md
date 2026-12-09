@@ -5570,3 +5570,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Obejrzano PNG przed/po i skopiowano raport z dowodami do centralnego katalogu `artifacts/codex-b827-s25/`. Unity i przebudowy kafli: 0. W raporcie są proponowane wpisy backlogu i odbioru #12.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b827-s25`, potem `pwsh scripts/d3d-ab.ps1 -Exe <player-12> -Repo <checkout-integracyjny> -Out <nowy-katalog> -Reps 1 -QuitCycles 0`.
+
+## codex-b830-s25 · B-830
+
+- Krok 1. Przeczytano zasady, ADR 0138, HANDOVER i raporty rundy 212 oraz B-667. Kontrola B-667 sprawdza fizyczną długość chunków, a nie podzielność `data` przez rozmiar ramki. B-830 nie jest wdrożone na gałęzi.
+- Następny krok. Odtworzyć sondy z rundy 212 przez `pwsh -File artifacts/codex-b830-s25/proba.ps1 przed`, potem uzupełnić ścisłą kontrolę PCM.
