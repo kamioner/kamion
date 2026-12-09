@@ -5959,3 +5959,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Pełne Gate 3 i cztery bramki budżetowe GIS zaliczone razem, 451 zaliczonych i 6 pominiętych, kod 0. Zgodne SHA-256 dziesięciu par audytów i czterech źródłowych kadrów.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 6. Wskazany zestaw audio zaliczony, 695 testów, jedno ostrzeżenie istniejącego przypadku Welcha dla krótkiej próbki.
+- Następny krok z katalogu `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
