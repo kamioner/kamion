@@ -5956,3 +5956,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pytest przez wgpy.cmd zaliczył 77 testów GIS i 237 testów PNG, N-2 oraz telemetrii. Pierwszy podgląd planszy CSV wykazał brak znaków diakrytycznych w foncie.
 - Następny krok `& "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -X utf8 -B artifacts/codex-backlog-r234-s25/proba.py` z poprawionym fontem i ponownie obejrzeć dwie plansze.
+
+- Krok 5. Obejrzano obie finalne plansze. Opublikowano WYNIKI.md z B-875 i B-876 oraz dowodami. Potwierdzono SHA-256 wszystkich 97 skopiowanych plików i cele 28 linków. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12 `Get-Content "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r234-s25/WYNIKI.md"` i zlecić obie pozycje według tabeli odbioru.
