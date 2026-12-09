@@ -5839,3 +5839,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki. WYNIKI.md i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 8 plików. Świeże rendery pozostają do odbioru przez lidera. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b861-s25`, potem kontrola Unity na istniejącym imporcie Dojlid według `artifacts/codex-b861-s25/WYNIKI.md`.
+
+## codex-b864-s25 · B-864
+
+- Krok 1. Sprawdzono zasady, raport rundy 228, ADR 0111, HANDOVER i historię kodu. B-864 pozostaje otwarte: kwalifikacja sprawdza wartość logiczną `review_note`.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b864-s25/proba.py przed`.
