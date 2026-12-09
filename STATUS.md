@@ -5686,3 +5686,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa z 24 wariantami dała 24 oczekiwane porażki. Brak IEND i błędne CRC IEND/IDAT przepuszczały kamerę. Ucięty IDAT odrzucano z komunikatem dekodera. Log: `artifacts/codex-b843-s25/dowody/pytest-przed.log`.
 - Następny krok po wydzieleniu walidatora: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/scripts/test_windscreen_measure.py`.
+
+- Krok 3. Wydzielono walidator B-782 do `scripts/png_structure.py`. Audyt przewodów sprawdza każdą rolę przed dekodowaniem i zachowuje obsługę błędu na poziomie kamery. Zaktualizowano ADR 0022.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/scripts/test_windscreen_measure.py tests/scripts/test_runoff_ab.py`, następnie bramki GIS, audio i perf.

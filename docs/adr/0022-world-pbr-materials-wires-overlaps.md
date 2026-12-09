@@ -106,6 +106,8 @@ either. What was wrong and what is in place now (evidence `artifacts/world-fixes
   Steps without bright samples end a bright-background gap. With no bright steps the gap count is null.
   Each PNG must be a complete frame with fully opaque pixels at the native PNG bit depth. The audit checks alpha
   samples and uses native samples to match color keys before converting to 8-bit RGB for measurement.
+  Before decoding, the audit checks PNG chunk boundaries and CRCs through the terminal IEND. Invalid PNGs
+  invalidate the affected camera and yield batch status 1. The diagnostic includes the camera ID, role, path and cause.
   A pixel with any transparency in any of the three roles invalidates the camera and makes the batch exit with
   status 1 while retaining measurements from valid cameras.
   With `--require-wire`, pixel-identical decoded RGB in `on` and `solid` also invalidates the camera before

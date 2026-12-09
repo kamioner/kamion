@@ -15,7 +15,7 @@ A step with no bright pixels ends a bright-background gap. Only bright pixels ca
 The sample_status is measured or no_wire_sample. A zero wire_px means the continuity,
 coverage and contrast metrics are null. A zero bright_bg_wire_px means gaps_bright_bg is null.
 With explicit camera IDs, only those cameras are checked. Otherwise, cameras are discovered in all three directories.
-Each camera needs all three readable PNGs with matching pixel dimensions and fully opaque native pixels.
+Each camera needs all three complete PNGs with valid chunk CRCs, matching pixel dimensions and fully opaque native pixels.
 Missing, unreadable, transparent or mismatched frames are reported to stderr and the affected camera is skipped.
 The command exits with status 1 if any camera fails validation or no cameras are discovered.
 --require-wire also returns status 1 if any checked camera has no measurable wire sample.
@@ -36,8 +36,10 @@ from scipy import ndimage as ndi
 
 try:
     from png_opacity import has_transparent_pixels
+    from png_structure import validate_png_chunks
 except ModuleNotFoundError:
     from scripts.png_opacity import has_transparent_pixels
+    from scripts.png_structure import validate_png_chunks
 
 LUMA_SCALE = 10_000
 DRAWN_MIN = 3 * LUMA_SCALE
@@ -65,14 +67,17 @@ def _read_frames(on, off, solid, *, require_wire):
     frames = {}
     for role, path in {"on": on, "off": off, "solid": solid}.items():
         try:
-            with path.open("rb") as stream, Image.open(stream) as frame:
-                frame.load()
-                transparent = has_transparent_pixels(frame, stream, path)
-                if not transparent:
-                    if frame.mode == "P" and "transparency" in frame.info:
-                        # Pillow expects palette transparency to go through RGBA.
-                        frame = frame.convert("RGBA")
-                    frames[role] = frame.convert("RGB")
+            with path.open("rb") as stream:
+                validate_png_chunks(stream)
+                stream.seek(0)
+                with Image.open(stream, formats=("PNG",)) as frame:
+                    frame.load()
+                    transparent = has_transparent_pixels(frame, stream, path)
+                    if not transparent:
+                        if frame.mode == "P" and "transparency" in frame.info:
+                            # Pillow expects palette transparency to go through RGBA.
+                            frame = frame.convert("RGBA")
+                        frames[role] = frame.convert("RGB")
         except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
             raise FrameReadError(f"cannot read {role} PNG: {path}: {error}") from error
         if transparent:

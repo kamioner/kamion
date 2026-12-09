@@ -310,10 +310,10 @@ def test_cli_reports_unreadable_frame_and_keeps_other_camera(camera_folders, rol
             assert frame.size == (96, 48)
             with pytest.raises(OSError, match="truncated"):
                 frame.load()
-        reason = "truncated"
+        reason = "incomplete PNG IDAT chunk payload"
     else:
         path.write_bytes(b"not an image")
-        reason = "cannot identify image file"
+        reason = "invalid signature"
 
     result = run_cli(camera_folders.values(), "--require-wire", *cameras)
 

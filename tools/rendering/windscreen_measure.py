@@ -29,9 +29,7 @@ All selected inputs must be decodable PNGs with valid chunk CRCs and a complete 
 import argparse
 from hashlib import sha256
 from pathlib import Path
-import struct
 import sys
-from zlib import crc32
 
 import numpy as np
 from PIL import Image
@@ -40,6 +38,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from scripts.png_opacity import has_transparent_pixels, is_16bit_png, read_native_rgb16
+from scripts.png_structure import validate_png_chunks
 
 REFERENCE_WIDTH, REFERENCE_HEIGHT = 2340, 1080
 
@@ -91,53 +90,6 @@ def reg(img, f):
     h, w = img.shape[:2]
     x0, y0, x1, y1 = f
     return img[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
-
-
-def validate_png_chunks(stream):
-    """Check chunk framing and CRCs, including the terminal IEND."""
-    if stream.read(8) != b"\x89PNG\r\n\x1a\n":
-        raise ValueError("expected a PNG image (invalid signature)")
-
-    previous = None
-    has_idat = False
-    while True:
-        header = stream.read(8)
-        if not header:
-            raise ValueError("missing PNG IEND chunk")
-        if len(header) != 8:
-            raise ValueError("incomplete PNG chunk header (expected complete IEND)")
-        length, kind = struct.unpack(">I4s", header)
-        if not kind.isalpha() or not kind[2:3].isupper() or length >= 2**31:
-            raise ValueError(f"invalid PNG chunk header ({kind!r}, length {length})")
-        name = kind.decode("ascii")
-        if previous is None and (kind != b"IHDR" or length != 13):
-            raise ValueError("PNG must start with a 13-byte IHDR chunk")
-        if previous is not None and kind == b"IHDR":
-            raise ValueError("duplicate PNG IHDR chunk")
-        if kind == b"IDAT" and has_idat and previous != b"IDAT":
-            raise ValueError("PNG IDAT chunks must be consecutive")
-        if kind == b"IEND" and (length != 0 or not has_idat):
-            raise ValueError("PNG IEND must be empty and follow image data")
-
-        checksum = crc32(kind)
-        remaining = length
-        while remaining:
-            block = stream.read(min(remaining, 64 * 1024))
-            if not block:
-                raise ValueError(f"incomplete PNG {name} chunk payload")
-            checksum = crc32(block, checksum)
-            remaining -= len(block)
-        stored = stream.read(4)
-        if len(stored) != 4:
-            raise ValueError(f"incomplete PNG {name} chunk CRC")
-        if checksum != int.from_bytes(stored, "big"):
-            raise ValueError(f"PNG {name} chunk CRC mismatch")
-        if kind == b"IEND":
-            if stream.read(1):
-                raise ValueError("unexpected data after PNG IEND chunk")
-            return
-        has_idat |= kind == b"IDAT"
-        previous = kind
 
 
 def png_info(path, *, fingerprint_pixels, require_opaque):
