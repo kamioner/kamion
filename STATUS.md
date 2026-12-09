@@ -5811,3 +5811,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed/po na czterech archiwalnych PNG High potwierdziła 24 odrzucenia z pełnym JSON i 4 zgodne kontrole. Obejrzano planszę clear i overcast. Atrapa launchera Windows dała kody 0/6/6 dla spójnego zapisu, rozbieżności i limitu procesu. Raport i dowody skopiowano do centralnych artefaktów, zgodność 33 SHA-256.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b857-s25`, następnie odbiór playera Development i WorldC High clear/overcast według `artifacts/codex-b857-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b859-s25 · B-859
+
+- Krok 1. Przeczytano zasady, raport rundy 226 i ADR 0080. Raporty, HANDOVER i kod potwierdzają otwarte B-859: obecny warunek pomija powtórzenia RGB w jednym katalogu.
+- Następny krok: `git diff -- scripts/light-metrics.py tests/gis/test_light_metrics_b698.py docs/adr/0080-lighting-atmosphere-r10.md` po zmianie kontroli i dodaniu regresji.
+
+- Krok 2. Kontrola odrzuca zbieżny rozmiar i RGB bez względu na katalog. Testy obejmują kopię bajtową i ponowny zapis po każdej stronie, odwróconą kolejność i pojedynczy katalog. Zaktualizowano ADR 0080.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_light_metrics_b698.py tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy pomiaru oświetlenia i cztery bramki budżetowe GIS: 226 zaliczonych. Perf: 288 zaliczonych. Obejrzano planszę High clear i overcast. Sonda potwierdziła 12 odrzuceń z zachowaniem JSON oraz 6 kontroli zgodnych przed i po.
+- Następny krok po zakończeniu audio: `Get-Content artifacts/codex-b859-s25/dowody/pytest-audio.log -Tail 10`, następnie publikacja raportu i weryfikacja SHA-256 skopiowanych dowodów.
+
+- Krok 4. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha dla krótkiej próbki. WYNIKI.md, planszę, logi i sondę skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 51 plików.
+- Następny krok lidera po publikacji #12: git merge --no-ff codex-b859-s25 i kontrola istniejącego importu High clear i overcast według WYNIKI.md. Kafle do odświeżenia: 0.
