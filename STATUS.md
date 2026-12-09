@@ -5797,3 +5797,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zapis PNG i JSON odbywa się w katalogu tymczasowym. Udana kompozycja aktualizuje plansze i metryki oraz usuwa stare pliki odrzuconych póz. Błąd fotometrii wskazuje kamerę i panel. Testy SBS: 221 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio, perf i próba High clear/overcast.
+
+- Krok 4. Budżety GIS 77/77, audio 695/695 (jedno ostrzeżenie Welcha), perf 288/288.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b856-s25/sonda.py`.
