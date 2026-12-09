@@ -5991,3 +5991,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Testy z katalogu `tools/perf` zaliczyły 288 przypadków, kod 0.
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item -LiteralPath 'artifacts/codex-b875-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
+
+- Krok 8. Opublikowano WYNIKI.md, sondę i dowody. Sprawdzono skróty 59 plików, 11 odnośników raportu oraz zgodność ośmiu wejść przed/po. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b875-s25` i odbiór High clear / overcast na istniejącym imporcie według WYNIKI.md.
