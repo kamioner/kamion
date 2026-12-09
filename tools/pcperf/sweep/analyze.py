@@ -6,7 +6,8 @@ writes <dir>/summary.csv and <dir>/fit.json; prints a markdown table.
 Run directories with reports must be named <point>__<cfg>. Skipping a directory
 with a malformed name yields partial outputs and exit code 2.
 Conflicting player identities or machine names suppress all fits and yield exit code 2.
-Repeated machine fields preserve the run in the CSV, suppress all fits and yield exit code 2.
+Repeated player identity or machine fields preserve the run in the CSV,
+suppress all fits and yield exit code 2.
 Confirmed duplicate measurements remain in the CSV and yield exit code 2.
 Uncapped runs with a resolution mismatch remain in the CSV, are excluded from
 both fits and yield exit code 2. Missing dimensions allow a descriptive fit.
@@ -81,6 +82,7 @@ IDENTITY_PATTERNS = {
 }
 UNVERIFIED = "UNVERIFIED"
 AMBIGUOUS_MACHINE = "ambiguous_machine_identity"
+AMBIGUOUS_PLAYER = "ambiguous_player_identity"
 CONTENTION_EXCLUSIONS = ("contended", "unknown_contention")
 SUMMARY_FIELDS = (
     "point", "cfg", "tier", "start", "contended", "contention_sources", "contention_basis", "frame_p50", "frame_p95", "frame_p99",
@@ -113,7 +115,9 @@ def report_player_identities(rows):
         known_values = {identity[index] for identity in groups} - {UNVERIFIED}
         if len(known_values) > 1:
             conflicts.append(field)
-    if conflicts:
+    if any(row["ambiguous_player"] for row in rows):
+        status = "INVALID"
+    elif conflicts:
         status = "MIXED"
     elif unknown or not rows:
         status = UNVERIFIED
@@ -364,13 +368,19 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
         point, cfg = parts
         meta_file = folder / "pc-metrics-meta.json"
         machine = UNVERIFIED
-        machine_exclusion = None
+        repeated_player_fields = set()
+        identity_exclusion = None
         try:
             meta = json.loads(meta_file.read_text(encoding="utf-8-sig"), object_pairs_hook=JsonObject)
             if not isinstance(meta, JsonObject):
                 raise ValueError("expected a JSON object")
+            repeated_player_fields = meta.duplicate_names.intersection(IDENTITY_PATTERNS)
+            for field in sorted(repeated_player_fields):
+                print(f"Excluded run: {meta_file}: duplicate field {field!r}", file=sys.stderr)
+            if repeated_player_fields:
+                identity_exclusion = AMBIGUOUS_PLAYER
             if "machine" in meta.duplicate_names:
-                machine_exclusion = AMBIGUOUS_MACHINE
+                identity_exclusion = AMBIGUOUS_MACHINE
                 print(f"Excluded run: {meta_file}: duplicate field 'machine'", file=sys.stderr)
             else:
                 machine = machine_name(meta.get("machine"))
@@ -381,17 +391,21 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
         except (OSError, ValueError) as error:
             print(f"Excluded run: {meta_file}: {type(error).__name__}: {error}", file=sys.stderr)
             rows.append(dict(point=point, cfg=cfg, machine=machine,
-                             fit_exclusion=machine_exclusion or "invalid_metadata",
+                             fit_exclusion=identity_exclusion or "invalid_metadata",
+                             ambiguous_player=bool(repeated_player_fields),
                              **player_identity({})))
             continue
 
         identity = player_identity(meta)
+        for field in repeated_player_fields:
+            identity[field] = UNVERIFIED
         try:
             (report, metrics, display, vram), frames_hash = select_report(folder, original, current)
         except (OSError, ValueError, RecursionError) as error:
             print(f"Excluded run: {original}: {type(error).__name__}: {error}", file=sys.stderr)
             rows.append(dict(point=point, cfg=cfg, start=ts.isoformat(sep=" "),
-                             machine=machine, fit_exclusion=machine_exclusion or "invalid_report", **identity))
+                             machine=machine, fit_exclusion=identity_exclusion or "invalid_report",
+                             ambiguous_player=bool(repeated_player_fields), **identity))
             continue
         run, recording = read_run_metadata(folder)
         contended, sources, basis = classify_contention(run, recording, meta, metrics, ts, contention_windows)
@@ -413,14 +427,15 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
             vram_peak=vram.get("peak"),
             verdict=report.get("verdict"), target_fps=display.get("targetFrameRate"),
             vsync=display.get("vSyncCount"), machine=machine,
+            ambiguous_player=bool(repeated_player_fields),
             width=width, height=height, resolution_status=resolution_status(point, cfg, width, height),
             **identity,
         )
-        row["fit_exclusion"] = machine_exclusion or fit_exclusion(row, report.get("invalid_reasons"))
+        row["fit_exclusion"] = identity_exclusion or fit_exclusion(row, report.get("invalid_reasons"))
         if contention_windows is not None and row["fit_exclusion"] is None:
             row["fit_exclusion"] = {1: "contended", 0: None, None: "unknown_contention"}[contended]
         rows.append(row)
-        if machine_exclusion:
+        if identity_exclusion:
             continue
         measurement = measurement_identity(folder, frames_hash, meta, recording)
         if measurement is not None:
@@ -435,6 +450,8 @@ def fit_tier(candidates, rng, identity_status, machine_status):
     blocked_reason = None
     if machine_status == "INVALID":
         blocked_reason = AMBIGUOUS_MACHINE
+    elif identity_status == "INVALID":
+        blocked_reason = AMBIGUOUS_PLAYER
     elif machine_status == "MIXED":
         blocked_reason = "mixed_machine_identity"
     elif identity_status == "MIXED":
@@ -526,7 +543,7 @@ def main(root, contention_windows=None):
     skipped_names = []
     rows = read_rows(root, contention_windows, skipped_names=skipped_names)
     with (root / "summary.csv").open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, SUMMARY_FIELDS)
+        writer = csv.DictWriter(file, SUMMARY_FIELDS, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -557,7 +574,7 @@ def main(root, contention_windows=None):
     print(fit_json)
     duplicates = any(row.get("duplicate_of") for row in rows)
     resolution_mismatch = any(row.get("resolution_status") == "MISMATCH" for row in rows)
-    invalid_identity = identity_status == "MIXED" or machine_status in ("MIXED", "INVALID")
+    invalid_identity = any(status in ("MIXED", "INVALID") for status in (identity_status, machine_status))
     return 2 if skipped_names or duplicates or resolution_mismatch or invalid_identity else 0
 
 

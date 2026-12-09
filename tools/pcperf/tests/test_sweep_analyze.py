@@ -504,6 +504,89 @@ def test_sweep_player_identity_legacy_descriptive_fit(tmp_path, capsys):
     assert (low["status"], low["n"], low["rank"]) == ("fitted", 5, 3)
 
 
+@pytest.mark.parametrize("hashed_report", [False, True], ids=["archive", "matched-inputs"])
+@pytest.mark.parametrize("field", IDENTITY_A)
+@pytest.mark.parametrize("variant", ["other-first", "other-last", "same-value", "escaped-key"])
+def test_sweep_rejects_repeated_player_identity(tmp_path, capsys, hashed_report, field, variant):
+    identity_series(tmp_path, {}, machines=dict.fromkeys("abcd", "host-a"))
+    folder = tmp_path / "runs" / "d__unc-High"
+    meta = folder / "pc-metrics-meta.json"
+    original_field = f'{json.dumps(field)}: {json.dumps(IDENTITY_A[field])}'
+    other_field = f'{json.dumps(field)}: {json.dumps(IDENTITY_B[field])}'
+    escaped_field = r'"\u%04x%s": %s' % (ord(field[0]), field[1:], json.dumps(IDENTITY_B[field]))
+    fields = {
+        "other-first": (other_field, original_field),
+        "other-last": (original_field, other_field),
+        "same-value": (original_field, original_field),
+        "escaped-key": (escaped_field, original_field),
+    }
+    meta.write_text(meta.read_text(encoding="utf-8").replace(original_field, ", ".join(fields[variant])),
+                    encoding="utf-8-sig")
+    current_report = folder / "pc-report-current.json"
+    original_report = folder / "pc-report.json"
+    if hashed_report:
+        report = json.loads(current_report.read_bytes())
+        report["inputs_sha256"] = report_input_hashes(folder)
+        current_report.write_text(json.dumps(report), encoding="utf-8")
+    else:
+        current_report.unlink()
+        report = json.loads(original_report.read_bytes())
+        del report["inputs_sha256"]
+        original_report.write_text(json.dumps(report), encoding="utf-8")
+    source_reports = {path: path.read_bytes() for path in folder.glob("pc-report*.json")}
+
+    assert main(tmp_path, []) == 2
+    result = capsys.readouterr()
+    assert result.err.splitlines() == [f"Excluded run: {meta}: duplicate field {field!r}"]
+    assert "Player identity: INVALID" in result.out
+    with (tmp_path / "summary.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert [row["point"] for row in rows] == list("abcd")
+    assert rows[-1]["fit_exclusion"] == "ambiguous_player_identity"
+    assert rows[-1][field] == "UNVERIFIED"
+    assert all(rows[-1][key] == value for key, value in IDENTITY_A.items() if key != field)
+    assert rows[-1]["verdict"] == ("PASS" if hashed_report else "NO_BUDGET")
+    assert all(path.read_bytes() == data for path, data in source_reports.items())
+    high = read_fit(tmp_path)["High"]
+    for model in (high, high["without_contention_filter"]):
+        assert model["identity_status"] == "INVALID"
+        assert model["machine_status"] == "CONSISTENT"
+        assert (model["status"], model["reason"]) == ("not_fitted", "ambiguous_player_identity")
+        assert (model["candidates"], model["n"], model["rank"]) == (4, 0, 0)
+        assert model["excluded_by_reason"] == {"ambiguous_player_identity": 4}
+        assert all(model[key] is None for key in ("frame_ms", "frame_vs_tris_only", "frame_vs_draws_only"))
+    assert high["coefficient_delta"] is None
+
+
+@pytest.mark.parametrize("repeat_machine", [False, True])
+def test_sweep_repeated_player_identity_in_capped_run(tmp_path, capsys, repeat_machine):
+    identity_series(tmp_path, {}, machines=dict.fromkeys("abcd", "host-a"))
+    make_report(tmp_path, "e", cfg="cap-High", fps=60)
+    meta = tmp_path / "runs" / "e__cap-High" / "pc-metrics-meta.json"
+    raw = json.dumps(dict(timestamp="20261117-062000", machine="host-a", **IDENTITY_A))
+    repeated = f', "exeSha256": {json.dumps(IDENTITY_A["exeSha256"])}'
+    if repeat_machine:
+        repeated += ', "machine": "host-a"'
+    meta.write_text(raw[:-1] + repeated + "}", encoding="utf-8")
+
+    assert main(tmp_path, []) == 2
+    result = capsys.readouterr()
+    assert f"Excluded run: {meta}: duplicate field 'exeSha256'" in result.err
+    if repeat_machine:
+        assert f"Excluded run: {meta}: duplicate field 'machine'" in result.err
+    high = read_fit(tmp_path)["High"]
+    expected_reason = "ambiguous_machine_identity" if repeat_machine else "ambiguous_player_identity"
+    for model in (high, high["without_contention_filter"]):
+        assert model["identity_status"] == "INVALID"
+        assert model["machine_status"] == ("INVALID" if repeat_machine else "CONSISTENT")
+        assert model["reason"] == expected_reason
+        assert (model["candidates"], model["n"], model["rank"]) == (4, 0, 0)
+    with (tmp_path / "summary.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert len(rows) == 5
+    assert (rows[-1]["point"], rows[-1]["cfg"], rows[-1]["fit_exclusion"]) == ("e", "cap-High", expected_reason)
+
+
 @pytest.mark.parametrize(("machines", "delay", "status", "csv_machines"), [
     (dict.fromkeys("abcd", "host-a"), 0, "CONSISTENT", ["host-a"] * 4),
     (dict(a="host-a", b=" Host-A ", c="HOST-A", d="\thost-a "), 0, "CONSISTENT",
