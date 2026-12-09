@@ -6115,3 +6115,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Przed/po potwierdza cztery świeże FAIL/invalid, zachowane kontrole i 2/2 renderów we wszystkich 14 raportach. Obejrzano PNG syntetyczne i archiwalne High clear/overcast. Opublikowano WYNIKI.md i dowody, potwierdzono 156 skrótów SHA-256 i 17 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b890-s25`, potem odbiór kamery `g3b_eye_s1482` i świeżego eksportu zgodnie z centralnym `artifacts/codex-b890-s25/WYNIKI.md`.
+
+## codex-b893-s25 · natywna identyfikacja kadrów N-2
+
+- Krok 1. Raport rundy 243, HANDOVER i historia kodu potwierdzają otwarte B-893. N-2 odciska piksele po konwersji do RGB8. Wspólna funkcja B-870 jest dostępna.
+- Następny krok to odtworzenie CLI na źródłach rundy 243 oraz regresja `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py -k native_rgb_precision`.
