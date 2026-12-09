@@ -6073,3 +6073,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Końcowa sonda: w trzech wadliwych przypadkach 0/0 → 1/1, obie poprawne kopie 0/0 → 0/0, ponowienie 1/1 z identycznym CSV, JSON i PNG. Bank worktree: 298 WAV, 0 błędów integralności. Opublikowano WYNIKI.md i dowody, sprawdzono 112/112 SHA-256 i 18/18 odnośników. Unity i generatory świata: 0 uruchomień. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b885-s25`, potem audyt źródeł paczki i odbiór Win64 High według `artifacts/codex-b885-s25/WYNIKI.md`.
+
+## codex-b886-s25 · powtórzony blok PLTE
+
+- Krok 1. Raport rundy 240, HANDOVER, historia i walidator potwierdzają otwarte B-886. ADR 0060 opisuje istniejącą diagnostykę N-2. W3C PNG §11.2.2 dopuszcza co najwyżej jeden blok PLTE.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b886-s25/proba.py przed` po przygotowaniu sondy na kopiach archiwalnych kadrów.
+
+- Krok 2. Próba bazowa na wejściach High clear i overcast dała 0 / complete / 2→2 w 6/6 wariantów z drugim PLTE i po 6 ponowieniach. Cztery poprawne kontrole dały kod 0.
+- Następny krok: `git diff -- scripts/png_structure.py tests/scripts/test_png_structure.py docs/adr/0060-dark-accents-berberis-band-grass-chroma.md` po wprowadzeniu kontroli drugiego PLTE.
+
+- Krok 3. Wspólny walidator pamięta pierwszy PLTE i po sprawdzeniu CRC odrzuca drugi. Dodano trzy regresje położenia i treści palety oraz aneks ADR 0060.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b886-s25/proba.py po`, następnie pytest PNG, N-2, N-4, GIS, audio i perf.
+
+- Krok 4. Kandydat z dwiema paletami daje 2 / incomplete / 2→1 w 6/6 prób i ich ponowieniach. Cztery poprawne kontrole dają 0. Obejrzano dwie plansze z klatkami High clear i overcast. Testy PNG, N-2 i N-4 zaliczyły 136 przypadków, a budżety GIS 77.
+- Następny krok to `Get-Content artifacts/codex-b886-s25/dowody/kody.txt` po zakończeniu bieżących testów audio i perf, a potem publikacja raportu i weryfikacja dowodów.
+
+- Krok 5. Audio 722 zaliczone, jedno istniejące ostrzeżenie Welch. Perf 288 zaliczone. Ponowiono sondę z jawnym katalogiem wyników. Opublikowano WYNIKI.md i dowody, potwierdzono 177/177 SHA-256 oraz 15/15 odnośników do plików. Unity, importy i generatory świata 0, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b886-s25`, a potem odbiór High clear i overcast na istniejącym imporcie według `artifacts/codex-b886-s25/WYNIKI.md`.
