@@ -5486,3 +5486,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport r208, HANDOVER i historia potwierdzają otwarte B-823. Łuk pobiera `t` bezpośrednio, a straight080 i postój używają `read_time_axis`. ADR 0195 opisuje wspólny kontrakt.
 - Następny krok po dodaniu regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py -k invalid_circle_time`
+
+- Krok 2. Kontrola bazowa zaliczona. Dziewięć regresji potwierdziło wadliwy werdykt lub przerwanie raportu przy uszkodzonym wejściu, także dla C50 z naczepą i C25.
+- Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`

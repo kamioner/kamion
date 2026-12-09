@@ -175,6 +175,72 @@ def test_invalid_straight_time_excludes_only_bad_run(tmp_path, stamp, reason, lo
     assert f"| FAIL | t ({reason.replace('_', ' ')}), {location}, {bad_run['telemetry_csv']} |" in report
 
 
+@pytest.mark.parametrize(('case', 'stamp', 'reason'), [
+    ('control', '14.00', None),
+    ('reversal', '13.95', 'time_reversal'),
+    ('duplicate', '13.99', 'duplicate_time'),
+    ('nan', 'NaN', 'non_finite'),
+    ('empty_cell', '', 'empty_value'),
+    ('missing_column', None, 'missing_column'),
+    ('header_only', None, 'no_samples'),
+    ('empty_file', None, 'missing_column'),
+])
+def test_invalid_circle_time_excludes_only_bad_run(tmp_path, case, stamp, reason):
+    for index in range(1, 4):
+        write_drive(tmp_path, f'c50_solo_{index}', proxy=True, variation=index - 2)
+    name = 'c50_solo_3'
+    path = tmp_path / 'synthetic' / name / 'telemetry' / 'drive-test.csv'
+    with path.open(newline='', encoding='utf-8') as stream:
+        header, *rows = csv.reader(stream)
+    sample = 1401 if stamp is not None else None
+    location = None
+    if sample is not None:
+        rows[sample - 1][0] = stamp
+    elif case == 'missing_column':
+        header = header[1:]
+        rows = [row[1:] for row in rows]
+        location = 'CSV header'
+    elif case == 'header_only':
+        rows = []
+        location = 'after CSV header'
+    else:
+        rows = []
+        location = 'CSV header'
+    with path.open('w', newline='', encoding='utf-8') as stream:
+        if case != 'empty_file':
+            csv.writer(stream).writerows([header, *rows])
+
+    series = read_synthetic_device(tmp_path)
+    assert all(series[f'c50_solo_{index}']['physics']['pass'] for index in (1, 2))
+    run = series[name]
+    physics = run['physics']
+    assert physics['pass'] is (reason is None)
+    assert physics['samples'] == len(rows)
+    for metric, repeat in series['_repeatability_proxy'].items():
+        good_values = [series[f'c50_solo_{index}']['physics'][metric] for index in (1, 2)]
+        if reason is None:
+            assert repeat['status'] == 'PASS'
+            assert repeat['values'] == good_values + [physics[metric]]
+        else:
+            assert metric not in physics
+            assert repeat['status'] == 'INCOMPLETE'
+            assert repeat['values'] == good_values
+            assert repeat['excluded_runs'] == {name: 'physics FAIL (time_axis)'}
+    if reason is None:
+        return
+    assert 'speed_mean_kmh' not in physics
+    expected = {'field': 't', 'reason': reason, 'sample': sample, 'value': stamp,
+                'file': run['telemetry_csv']}
+    if location:
+        expected['location'] = location
+    assert physics['circle_time_error'] == expected
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    run_line = next(line for line in report.splitlines() if line.startswith(f'| {name} |'))
+    detail = f"t ({reason.replace('_', ' ')}), {location or 'sample 1401'}, {run['telemetry_csv']}"
+    assert f'| FAIL time_axis | {detail} |' in run_line
+    assert report.count('2/3 valid runs') == 2
+
+
 @pytest.mark.parametrize(
     ('prefix', 'section', 'metric'),
     [
@@ -599,11 +665,28 @@ def circle_trace(coupled, error):
 
 def write_trace(root, run, trace):
     path = root / 'synthetic' / run / 'telemetry' / 'drive-test.csv'
-    path.parent.mkdir(parents=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('w', newline='', encoding='utf-8') as f:
         writer = csv.writer(f)
         writer.writerow(trace)
         writer.writerows(zip(*trace.values()))
+
+
+@pytest.mark.parametrize(('name', 'target_kmh'), [('c50_empty', 40), ('c25_solo', 25)])
+def test_invalid_circle_time_for_other_runs(tmp_path, name, target_kmh):
+    trace = circle_trace(1, 0)
+    trace['speed_kmh'].fill(target_kmh)
+    write_trace(tmp_path, name, trace)
+    assert read_synthetic_device(tmp_path)[name]['physics']['pass']
+
+    trace['t'][-1] = trace['t'][-2]
+    write_trace(tmp_path, name, trace)
+    run = read_synthetic_device(tmp_path)[name]
+    assert not run['physics']['pass']
+    assert run['physics']['circle_time_error'] == {
+        'field': 't', 'reason': 'duplicate_time', 'sample': len(trace['t']),
+        'value': str(trace['t'][-1]), 'file': run['telemetry_csv'],
+    }
 
 
 def test_parking_rejects_duplicate_csv_header(tmp_path):
