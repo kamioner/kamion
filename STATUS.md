@@ -5558,3 +5558,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Cztery bramki GIS dały 77 wyników PASS, testy PC 215, a testy audytu WAV 96. Osobne przebiegi usunęły konflikt conftest z połączonego wywołania. Obejrzano archiwalne kadry High i wykryto brak polskich znaków w domyślnej czcionce plansz.
 - Następny krok. Ponowić sondę z poprawioną czcionką: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-X','utf8','-B','artifacts/codex-backlog-r212-s25/proba.py','artifacts/codex-backlog-r212-s25/dowody/przed-po','C:/Users/matma/Documents/Claude/kamion/artifacts')`.
+
+- Krok 4. Obejrzano gotowe plansze i kadry archiwalne, zapisano WYNIKI.md z B-829 i B-830 oraz zweryfikowano sumy kopii raportu, reproduktora, PNG i logów w artefaktach centralnych. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r212-s25/WYNIKI.md'`, następnie zlecić B-829 i B-830 na osobnych gałęziach według tabeli TOP-20.
