@@ -5489,3 +5489,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby na dotychczasowym kodzie dały 76 zaliczonych testów i 5 oczekiwanych porażek. Cztery kopie samego kadru przechodzą mimo różnych masek. Dwie klatki różniące się dolnym bitem RGB16 zlewają się po konwersji Pillow.
 - Następny krok po wdrożeniu. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/gis/test_hedge_metrics.py`
+
+- Krok 3. Bramkę oparto na sygnaturze natywnego RGB i wymiarach samej klatki w obrębie pogody. Zachowano komunikat B-720 dla identycznych par. Testy kontrastu i żywopłotu: 116 zaliczonych w 14,62 s.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

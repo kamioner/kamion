@@ -14,8 +14,6 @@ usage: python scripts/hedge-metrics.py <render dir> [ids...] [--json out] [--str
 import argparse
 import json
 import sys
-import warnings
-from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -23,9 +21,9 @@ from PIL import Image
 from scipy import ndimage
 
 try:
-    from png_opacity import has_transparent_pixels, is_16bit_png
+    from png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
 except ModuleNotFoundError:
-    from scripts.png_opacity import has_transparent_pixels, is_16bit_png
+    from scripts.png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
 
 IDS = ["photo-biezenstwa-ground", "hedge_a_close", "hedge_c_along", "g3a_eye_s0362", "g3a_rondo_bie_approach"]
 MIN_PIXELS = 50
@@ -41,22 +39,6 @@ def masked_rgb(frame, source_mask, sample_mask, size):
     rgb = np.asarray(frame)
     channels = [bilinear(rgb[..., band].astype(np.float32) * source_mask) for band in range(3)]
     return np.column_stack(channels) / coverage[:, None] / 255.0
-
-
-def frame_fingerprint(frame, path, native_16bit):
-    if not native_16bit:
-        return frame.size, 8, sha256(frame.tobytes()).digest()
-
-    # Pillow drops the low bytes of RGB16 during decode. Keep them for identity only.
-    import rasterio
-    from rasterio.errors import NotGeoreferencedWarning
-
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", NotGeoreferencedWarning)
-        with rasterio.open(path, driver="PNG") as png:
-            bands = (1, 1, 1) if png.count < 3 else (1, 2, 3)
-            rgb = png.read(bands)
-    return frame.size, 16, sha256(rgb.tobytes()).digest()
 
 
 def measure_pair(d: Path, cid: str, *, strict=False):
@@ -77,7 +59,7 @@ def measure_pair(d: Path, cid: str, *, strict=False):
                 rgb = image.convert("RGB")
                 images.append(rgb)
                 if check_identity:
-                    key = frame_fingerprint(rgb, path, native_16bit)
+                    key = native_rgb_signature(rgb, path, native_16bit)
         except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
             return {"status": "invalid_image", "role": role, "file": path.name, "error": str(error)}, None
     frame, mask_image = images

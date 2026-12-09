@@ -16,7 +16,8 @@ A non-opaque image causes exit code 1 and its pair is skipped.
 In this mode, an expected camera's measured alias with both ratios takes precedence over one without them.
 If multiple aliases have both ratios, their decoded RGB frames and masks must match pixel for pixel.
 Conflicting aliases are reported and that camera is excluded from all summary statistics.
-Within each directory, a decoded RGB pair shared by multiple required cameras excludes all those cameras.
+Within each directory, required cameras yielding both ratios must have distinct frames.
+A shared frame is identified by its native dimensions and decoded RGB samples and excludes all cameras sharing it.
 Incomplete sets still produce available measurements and return exit code 1 with diagnostics on stderr.
 Unreadable images also cause exit code 1, even without --expect-cameras or when an alias supplies a measurement.
 """
@@ -31,9 +32,9 @@ from PIL import Image
 from scipy import ndimage
 
 try:
-    from png_opacity import has_transparent_pixels
+    from png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
 except ModuleNotFoundError:
-    from scripts.png_opacity import has_transparent_pixels
+    from scripts.png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
 
 
 def srgb_to_lin(v):
@@ -53,12 +54,14 @@ class NonOpaqueImageError(Exception):
     pass
 
 
-def read_rgb(path: Path, role: str, *, require_opaque=False):
+def read_rgb(path: Path, role: str, *, require_opaque=False, identify_frame=False):
     try:
         with path.open("rb") as stream, Image.open(stream) as image:
             if require_opaque and has_transparent_pixels(image, stream, path):
                 raise NonOpaqueImageError(f"{role} {path.name} must be fully opaque")
-            return image.convert("RGB")
+            rgb = image.convert("RGB")
+            signature = native_rgb_signature(rgb, path, is_16bit_png(stream)) if identify_frame else None
+            return rgb, signature
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
         raise ImageReadError(f"cannot read {role} {path.name}: {error}") from error
 
@@ -112,7 +115,7 @@ def main():
     )
     parser.add_argument(
         "--require-ratios", action="store_true",
-        help="require fully opaque frames and masks, distinct required pairs and both ratios",
+        help="require fully opaque frames and masks, distinct required frames and both ratios",
     )
     args = parser.parse_intermixed_args()
     expected = set()
@@ -130,7 +133,7 @@ def main():
         seen = set()
         rejected = set()
         ratio_pairs = {}
-        cameras_by_pair = {}
+        cameras_by_frame = {}
         excluded = set()
         problems = {key: [] for key in expected}
         for m in sorted(d.glob("*_mask.png")):
@@ -141,8 +144,10 @@ def main():
                     problems[key].append(f"missing frame {img.name} for {m.name}")
                 continue
             try:
-                frame = read_rgb(img, "frame", require_opaque=args.require_ratios)
-                mask = read_rgb(m, "mask", require_opaque=args.require_ratios)
+                frame, frame_signature = read_rgb(
+                    img, "frame", require_opaque=args.require_ratios, identify_frame=key in required_ratios,
+                )
+                mask, _ = read_rgb(m, "mask", require_opaque=args.require_ratios)
             except (ImageReadError, NonOpaqueImageError) as error:
                 incomplete = True
                 rejected.add(key)
@@ -158,9 +163,10 @@ def main():
                     problem = r["status"]
                 else:
                     if key in required_ratios:
-                        signature = (pixel_signature(frame), pixel_signature(mask))
+                        mask_signature = pixel_signature(mask)
+                        signature = (frame_signature, mask_signature)
                         pair = f"{img.name} + {m.name}"
-                        cameras_by_pair.setdefault(signature, {}).setdefault(key, pair)
+                        cameras_by_frame.setdefault(frame_signature, {}).setdefault(key, (mask_signature, pair))
                         first_signature, first_pair = ratio_pairs.setdefault(key, (signature, pair))
                         if signature != first_signature:
                             incomplete = True
@@ -173,12 +179,14 @@ def main():
                     seen.add(key)
             if problem is not None and key in problems:
                 problems[key].append(f"{img.name} + {m.name}: {problem}")
-        for cameras in cameras_by_pair.values():
+        for cameras in cameras_by_frame.values():
             if len(cameras) > 1:
                 incomplete = True
                 excluded.update(cameras)
-                pairs = "; ".join(f"{key}: {pair}" for key, pair in sorted(cameras.items()))
-                print(f"{d}: duplicate frame-mask pair across required cameras: {pairs}", file=sys.stderr)
+                shared_mask = len({mask_signature for mask_signature, _ in cameras.values()}) == 1
+                duplicate_kind = "frame-mask pair" if shared_mask else "frame"
+                pairs = "; ".join(f"{key}: {pair}" for key, (_, pair) in sorted(cameras.items()))
+                print(f"{d}: duplicate {duplicate_kind} across required cameras: {pairs}", file=sys.stderr)
         missing = expected - seen
         if missing:
             incomplete = True
