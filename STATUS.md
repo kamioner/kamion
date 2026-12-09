@@ -5719,3 +5719,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 220 i ADR 0291. Kod i raporty potwierdzają otwarte B-848. Sonda bazowa na kopiach rundy 220 zwróciła kod 0 i identyczny stdout dla 60/60 Hz, 60/144 Hz i braku Hz na D3D12.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py -k refresh`.
+
+- Krok 2. Próba bazowa regresji dała 26 oczekiwanych porażek w testach Hz, w tym przy odwróceniu API, brakach i duplikatach.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
