@@ -142,6 +142,78 @@ def test_compose_quarantines_rejected_and_unreviewed_poses(tmp_path,monkeypatch)
     assert {r['camera'] for r in report['rejected_poses']}=={'bad','unreviewed'}
 
 
+@pytest.mark.parametrize('excluded_panel', ['photo', 'render'])
+@pytest.mark.parametrize('order', [('first', 'second'), ('second', 'first')])
+def test_fatal_pair_preserves_publication(tmp_path, excluded_panel, order):
+    renders = tmp_path / 'renders'
+    renders.mkdir()
+    photo = tmp_path / 'photo.png'
+    Image.new('RGB', (40, 30), 'gray').save(photo)
+    photo_sha = sha256(photo.read_bytes()).hexdigest()
+    references = tmp_path / 'sbs_references.json'
+    refs = [{'camera': 'rejected', 'pose_confidence': 'C'}]
+    annotations = []
+    render_hashes = {}
+    for camera in order:
+        render = renders / f'{camera}.png'
+        Image.new('RGB', (40, 30), 'white').save(render)
+        render_hashes[camera] = sha256(render.read_bytes()).hexdigest()
+        refs.append({
+            'camera': camera, 'pose_confidence': 'B', 'pose_status': 'Fixture',
+            'photo': str(photo), 'comparison_sha256': photo_sha, 'width': 40, 'height': 30,
+            'horizon_y_fraction': 0.5, 'author': 'Fixture', 'license': 'CC0',
+            'captured_at': 'Fixture', 'page_url': 'Fixture',
+        })
+        annotations.append({
+            'camera': camera, 'comparison_sha256': photo_sha, 'render_sha256': render_hashes[camera],
+            'reference_lighting': 'clear', 'reviewed': True, 'review_note': 'Fixture',
+            'masks': {panel: {
+                'sky': [[[0, 0], [1, 0], [1, 0.3], [0, 0.3]]],
+                'asphalt': [[[0, 0.7], [1, 0.7], [1, 1], [0, 1]]],
+            } for panel in ('photo', 'render')},
+        })
+    sbs.write(references, {'references': refs})
+    sbs.write(renders / 'capture-fixture.json', {
+        'status': 'OK', 'lighting': 'clear', 'cameras_sha256': None,
+        'references_sha256': sha256(references.read_bytes()).hexdigest(),
+        'cameras': list(order), 'render_sha256': render_hashes,
+    })
+    photometry = tmp_path / 'sbs_photometry.json'
+
+    def compose(output):
+        sbs.write(photometry, {'annotations': annotations})
+        sbs.compose(renders, output, historical=True, inputs=tmp_path)
+
+    def hashes(output):
+        return {path.name: sha256(path.read_bytes()).hexdigest() for path in output.iterdir()}
+
+    existing = tmp_path / 'existing'
+    compose(existing)
+    published = hashes(existing)
+    assert set(published) == {'first.png', 'second.png', 'metrics.json'}
+    stale = existing / 'rejected.png'
+    stale.write_bytes((existing / 'first.png').read_bytes())
+    with_stale = hashes(existing)
+
+    annotations[0]['reviewed'] = False
+    annotations[1]['masks'][excluded_panel]['exclude'] = [[[0, 0], [1, 0], [1, 1], [0, 1]]]
+    fresh = tmp_path / 'fresh'
+    for output, expected in ((fresh, {}), (existing, with_stale)):
+        with pytest.raises(ValueError, match='mask excludes every analysis pixel') as error:
+            compose(output)
+        assert hashes(output) == expected
+        assert order[1] in str(error.value)
+        assert excluded_panel in str(error.value)
+
+    annotations[1]['masks'][excluded_panel]['exclude'] = [[[0, 0], [1, 0], [1, 0.9], [0, 0.9]]]
+    compose(existing)
+    updated = hashes(existing)
+    assert updated.keys() == published.keys()
+    assert all(updated[name] != published[name] for name in published)
+    pairs = sbs.read(existing / 'metrics.json')['pairs']
+    assert [pair['photometry']['status'] for pair in pairs] == ['UNREVIEWED', 'INSUFFICIENT_SAMPLE_PIXELS']
+
+
 def test_all_committed_poses_have_explicit_confidence_and_j1_is_quarantined():
     refs=sbs.read(sbs.REGION/'sbs_references.json')['references']
     # ADR 0160: 339463879238809 re-posed onto the trunk_link lane it was taken from (probe r92), released from J1.

@@ -5791,3 +5791,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono ADR 0103 i 0111, HANDOVER, historię kodu i raporty. Jedyny wpis B-856 to zgłoszenie rundy 224. Kod nadal zapisuje planszę i usuwa odrzuconą pozę w pętli przed walidacją dalszych par.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_gate3.py -k fatal_pair`.
+
+- Krok 2. Regresja przed poprawką ujawniła przeciek planszy we wszystkich czterech wariantach: oba panele × obie kolejności kamer.
+- Następny krok po wdrożeniu przygotowania plików: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_gate3.py tests/gis/test_sbs_photometry.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_report.py`.
