@@ -66,7 +66,17 @@ def build(region: str) -> dict:
     cams_doc = json.loads(p["cameras"].read_text(encoding="utf-8"))
     refs_doc = json.loads(p["references"].read_text(encoding="utf-8"))
     cams = [(c, p["cameras"], i) for i, c in enumerate(cams_doc["cameras"])]
-    refs = {r["camera"]: (r, p["references"]) for r in refs_doc["references"]}
+    references = refs_doc["references"]
+    reference_entries = {}
+    for entry, reference in enumerate(references, 1):
+        camera_id = reference["camera"]
+        if camera_id in reference_entries:
+            raise SystemExit(
+                f"g3_poses: {rel(p['references'])}: duplicate reference for camera {camera_id!r} "
+                f"(entries {reference_entries[camera_id]} and {entry}, 1-based)"
+            )
+        reference_entries[camera_id] = entry
+    refs = {r["camera"]: (r, p["references"]) for r in references}
     inputs = [p["cameras"], p["references"]]
     poses = []
     errors = []

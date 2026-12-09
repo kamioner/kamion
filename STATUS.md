@@ -5704,3 +5704,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa ujawniła 8/8 oczekiwanych porażek w regresji duplikatów. `export` oddał 0 dla każdego, a kontrola kolizji P1B przeszła. Log w `artifacts/codex-b845-s25/dowody/pytest-przed.log`.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`.
+
+- Krok 3. `build()` odrzuca zduplikowane ID przed złożeniem mapy SBS. Diagnostyka podaje ścieżkę, ID i dwie pozycje liczone od 1. Uzupełniono ADR 0246.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`, następnie bramki GIS, audio i perf.

@@ -26,6 +26,9 @@ G3-A 22, G3-B 20). Historia pliku jest spłaszczona w scaleniu `cae0c95f`, więc
    plik + indeks + `pose_reason`, sha256 wejść). Gra czyta bajtowo identyczną kopię
    `game/Assets/_Project/Gameplay/Resources/g3_poses.json` (~52 KB w każdym APK). `g3_poses.py check` i pytest
    `tests/gate3/test_g3_poses.py` pilnują aktualności i równości póz z kamerami.
+   Kontrola B-845 wymaga unikalnego `references[].camera` w `sbs_references.json`. Przy powtórzeniu `export`
+   i `check` kończą się kodem 1 i wskazują ścieżkę, ID kamery oraz numery obu wpisów liczone od 1.
+   Walidacja następuje przed zapisem obu kopii, również przy ponownym eksporcie.
 2. **Tryb w grze bez zmian sceny i prefabów.** `Game.Gameplay.G3PoseRunner` zaczepia się przez
    `RuntimeInitializeOnLoadMethod`; działa tylko gdy `-e g3pose 1` **i** `Debug.isDebugBuild` (Development APK);
    wydanie z argumentem loguje `[G3POSE] REFUSED ...` i `DONE captured=0`. Po załadowaniu sceny z `WorldRegionRoot`
