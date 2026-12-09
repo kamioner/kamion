@@ -5805,3 +5805,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda wykonała 12 wywołań CLI. Odtworzono fałszywy sukces wewnątrz jednej pogody i przy sześciu uszkodzonych PNG N-2. Obejrzano obie plansze High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-backlog-r226-s25/dowody/pytest-gis.log,artifacts/codex-backlog-r226-s25/dowody/pytest-celowane.log -Tail 6` i domknięcie WYNIKI.md.
+
+- Krok 3. Bramki GIS: 77 zaliczonych. Testy celowane: 187 zaliczonych. WYNIKI.md zawiera B-859 i B-860, kryteria odbioru i polecenia Unity dla lidera. Potwierdzono SHA-256 85 skopiowanych plików oraz wszystkie odnośniki raportu. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r226-s25/WYNIKI.md'` i zlecenie B-859 oraz B-860 z sekcji TOP-20 na oddzielnych gałęziach.
