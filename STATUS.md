@@ -5598,3 +5598,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 213, HANDOVER i ADR Gate 3. W kodzie jest B-600, ale nadal brak walidacji statystyk B-831. Eksporter używa formatu `0.###`.
 - Następny krok. Zmienić `check_texel` i diagnostykę w `scripts/gate3_evidence.py`, potem `git diff --check`.
+
+- Krok 2. Walidator odrzuca wadliwe statystyki przy materiale i podaje przyczynę w JSON oraz Markdown. Granica błędu średniej to jeden krok eksportu (0,001 teksela/m), a pasmo średniej ma osobny licznik.
+- Następny krok. Dodać regresje CLI w `tests/gate3/test_texel_density.py` i uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
