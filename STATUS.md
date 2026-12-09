@@ -5736,3 +5736,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 221 i ADR 0074. Raporty, HANDOVER i kod potwierdzają otwarte B-849. `montage` i `ortho` pobierają `idx[cid]` bez obsługi nieznanego ID.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py -k unknown_camera`.
+
+- Krok 2. Baza odtwarza `KeyError` w 6/6 regresjach `montage` i `ortho`; komplet dwóch poprawnych ID przechodzi przed każdą próbą. Log w `artifacts/codex-b849-s25/dowody/pytest-przed.log`.
+- Następny krok po wdrożeniu diagnostyki: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
