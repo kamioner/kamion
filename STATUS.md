@@ -5655,3 +5655,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Eksporter sprawdza każdą próbkę wysokości na domkniętej siatce odmierzanej od północno-zachodniej próbki. 106/106 testów, w tym cztery zestawy budżetowe, zaliczone. Kontrakt `Height` bez zmian.
 - Następny krok. Porównać eksporty poleceniem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b839-s25/proba.py` i uruchomić testy audytu mapy.
+
+- Krok 4. Próba na kopii regionu: 18 wywołań CLI, zgodne SHA-256 obu poprawnych eksportów i 30 kamer. Wszystkie 8 prób spoza siatki po poprawce daje kod 2 i zachowuje stan plików. Audyt kamer: 30/30.
+- Następny krok. Uruchomić `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, pytest z `tools/perf` i obejrzeć plansze dowodowe.
