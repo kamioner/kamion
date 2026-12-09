@@ -5769,3 +5769,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Gate 3: 311 zaliczonych, 6 pominiętych przez warunek POSIX. GIS 77/77, audio 695/695 z ostrzeżeniem Welcha, perf 288/288. `git diff --check` czysty. Raport i dowody skopiowano do centralnych artefaktów, zgodność SHA-256 dla 13 plików.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b851-s25`, potem `pwsh scripts/g3-poses.ps1 -Exe <Kamion.exe> -Tier High -Only 1-2 -Lighting clear,overcast` według `artifacts/codex-b851-s25/WYNIKI.md`. Kafle do odświeżenia: lista pusta.
+
+## codex-backlog-r224-s25 · nowe luki
+
+- Krok 1. Przeczytano reguły, rundę 223 oraz powiązane ADR-y. Sprawdzono indeks wcześniejszych raportów, BACKLOG, ODBIOR-12, HANDOVER i historię kodu. Wybrano do odtworzenia skład podsumowania W-H6 i całkowite wykluczenie panelu SBS.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r224-s25/proba.py artifacts/codex-backlog-r224-s25/dowody/proby`.
