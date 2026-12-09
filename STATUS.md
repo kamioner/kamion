@@ -5816,3 +5816,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 226 i ADR 0060. Kod i wcześniejsze raporty potwierdzają otwarte B-860. Odczyt w `--compare` pomija kontrolę struktury PNG.
 - Następny krok: `git diff -- scripts/dark-accents.py tests/scripts/test_dark_accents.py docs/adr/0060-dark-accents-berberis-band-grass-chroma.md` po dodaniu walidacji i regresji.
+
+- Krok 2. Włączono `validate_png_chunks` na tym samym strumieniu przed dekodowaniem tylko w `--compare`. Dodano sześć przypadków regresji obu stron i aneks ADR 0060.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
