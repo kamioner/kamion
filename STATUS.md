@@ -6154,3 +6154,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raport rundy 245, historię i walidator. B-892 wymaga palety i jej kolejności. B-896 pozostaje otwarte: długość PLTE nie jest sprawdzana. Źródła: ADR 0060 i W3C PNG §11.2.2.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b896-s25/proba.py przed`.
+
+- Krok 2. Próba przed zmianą na High clear i overcast: 6/6 wadliwych palet otrzymało kod 0 i stan complete. Zapisano JSON i logi obu pogód.
+- Następny krok: `git diff -- scripts/png_structure.py tests/scripts/test_png_structure.py` po dodaniu kontroli długości i granic PLTE.
