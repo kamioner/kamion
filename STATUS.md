@@ -5902,3 +5902,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Opublikowano WYNIKI.md, reproduktor i dowody w centralnych artefaktach. Zweryfikowano SHA-256 304 plików i 17 odnośników. Odbiór świeżych kadrów Unity pozostaje do wykonania po publikacji #12. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b867-s25` i kontrola istniejącego importu według `artifacts/codex-b867-s25/WYNIKI.md`.
+
+## codex-b869-s25 · B-869
+
+- Krok 1. Raport rundy 231 i stan gałęzi potwierdzają otwarte B-869. `light-metrics.py` nadal haszuje RGB po konwersji Pillow. Skrypt asfaltu ma już wspólną sygnaturę z `match_rgb8=True`, którą można wykorzystać.
+- Następny krok: `git diff -- scripts/light-metrics.py tests/gis/test_light_metrics_b698.py docs/adr/0080-lighting-atmosphere-r10.md` po wdrożeniu i dodaniu regresji.
