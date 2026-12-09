@@ -5786,3 +5786,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Sonda High clear/overcast wykonała 86 prób. W 24 mieszanych próbach po poprawce powstał tylko poprawny JPEG z kontrolnym SHA-256, a w 24 próbach z istniejącym plikiem zachowano jego SHA-256. Obejrzano obie plansze. Raport i dowody skopiowano do centralnych artefaktów, zgodność 246 SHA-256.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b853-s25`, następnie kontrola WorldC High clear i overcast według `artifacts/codex-b853-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b856-s25 · publikacja kompozycji SBS
+
+- Krok 1. Sprawdzono ADR 0103 i 0111, HANDOVER, historię kodu i raporty. Jedyny wpis B-856 to zgłoszenie rundy 224. Kod nadal zapisuje planszę i usuwa odrzuconą pozę w pętli przed walidacją dalszych par.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_gate3.py -k fatal_pair`.
