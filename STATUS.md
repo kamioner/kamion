@@ -6112,3 +6112,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano porównanie pełnych etykiet w seriach danego urządzenia, diagnostykę w JSON i Markdown, regresje CLI i uzupełnienie ADR 0195. `git diff --check` czysty.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b891-s25/proba.py po`, potem pytest GIS, audio i perf.
+
+- Krok 4. W porównaniu A/B 6 serii konfliktowych zmieniło PASS na INCOMPLETE dla obu czasów. Wszystkie 14 serii zachowało 3/3 PASS fizyki, a 11 publikacji na etap zwróciło 0. Obejrzano obie plansze z archiwalnym High clear/overcast. Gate 1–2: 200 zaliczonych. GIS: 77 zaliczonych.
+- Następny krok po zakończeniu audio i perf: `Get-Content artifacts/codex-b891-s25/dowody/kody.txt`, potem weryfikacja odtwarzania i publikacja WYNIKI.md.
