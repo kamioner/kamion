@@ -5570,3 +5570,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Obejrzano PNG przed/po i skopiowano raport z dowodami do centralnego katalogu `artifacts/codex-b827-s25/`. Unity i przebudowy kafli: 0. W raporcie są proponowane wpisy backlogu i odbioru #12.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b827-s25`, potem `pwsh scripts/d3d-ab.ps1 -Exe <player-12> -Repo <checkout-integracyjny> -Out <nowy-katalog> -Reps 1 -QuitCycles 0`.
+
+## codex-b829-s25 · B-829
+
+- Krok 1. Przeczytano zasady, ADR 0266, HANDOVER i raport rundy 212. B-829 nadal otwarte w kodzie. Na próbce 5666 klatek odtworzono `max=1e309` jako PASS/0 i `max=null` jako wyjątek z kodem 1.
+- Następny krok. Współdzielić walidację pól liczbowych w `tools/pcperf/pc_metrics.py`, potem `git diff -- tools/pcperf/pc_metrics.py`.
