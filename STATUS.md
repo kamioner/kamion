@@ -6115,3 +6115,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Przed/po potwierdza cztery świeże FAIL/invalid, zachowane kontrole i 2/2 renderów we wszystkich 14 raportach. Obejrzano PNG syntetyczne i archiwalne High clear/overcast. Opublikowano WYNIKI.md i dowody, potwierdzono 156 skrótów SHA-256 i 17 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b890-s25`, potem odbiór kamery `g3b_eye_s1482` i świeżego eksportu zgodnie z centralnym `artifacts/codex-b890-s25/WYNIKI.md`.
+
+## codex-b892-s25 · kolejność palety PNG w N-2
+
+- Krok 1. Raport rundy 243, HANDOVER i historia walidatora potwierdzają otwarte B-892. B-886 odrzuca drugi PLTE, a brak jedynej palety i jej późna pozycja nadal przechodzą.
+- Następny krok po dodaniu regresji to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py`.
+
+- Krok 2. Na bazie 4 regresje odtworzyły wadę, 45 kontroli przeszło, w tym CRC spóźnionego PLTE i duplikaty z B-886.
+- Następny krok po poprawce to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
+
+- Krok 3. Wspólny walidator wymaga PLTE dla typu indeksowanego i odrzuca blok po IDAT. Diagnostyka CRC i duplikatów jest sprawdzana przed kolejnością palety.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b892-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r243-s25/dowody' artifacts/codex-b892-s25/dowody/ab`.
+
+- Krok 4. Sonda archiwalna High clear i overcast potwierdziła 4/4 odrzuceń i ponowień, 4/4 poprawnych kontroli oraz identyczny pomiar route-s0783. Obejrzano obie plansze PNG. Po poprawce wadliwy zestaw ma 1/2 zmierzonych kadrów.
+- Następny krok to `Get-Content artifacts/codex-b892-s25/dowody/kody-testow.txt`, a po zakończeniu testów publikacja raportu i dowodów w katalogu centralnym.
+
+- Krok 5. Zaliczone testy PNG i pomiarów 598, budżety GIS 77, audio 722 z istniejącym ostrzeżeniem Welch, perf 288. Raport i dowody opublikowano centralnie. Zweryfikowano zgodność skrótów 80 kopii i 14 lokalnych odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b892-s25`, potem odbiór High clear i overcast według centralnego `artifacts/codex-b892-s25/WYNIKI.md`.
