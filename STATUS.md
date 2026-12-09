@@ -6016,3 +6016,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby offline dały 100 → 99 zgodnych tekstów przy 100/100 zgodnych SHA WAV oraz kod 0 w audycie pliku RIFF z zawyżonym rozmiarem. Zebrano inwentarz 1383 raportów, w tym 234 rundy 3–236. Wspólna kolekcja pytest wykazała konflikt modułów conftest, więc uruchomiono GIS i audio osobno.
 - Następny krok: `Get-Content artifacts/codex-backlog-r237-s25/dowody/pytest-gis.log,artifacts/codex-backlog-r237-s25/dowody/pytest-audio.log` oraz porównanie obrazów i spisanie kryteriów odbioru.
+
+- Krok 3. Opublikowano WYNIKI.md z B-881 i B-882, kryteriami odbioru oraz trzema obejrzanymi planszami. GIS 77/77, audio 89/89, kopie zweryfikowane SHA-256 27/27, odnośniki 24/24. Unity i regeneracje 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r237-s25/WYNIKI.md'`, następnie osobno zlecić B-881 i B-882.
