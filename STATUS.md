@@ -6129,3 +6129,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda archiwalna High clear i overcast potwierdziła 4/4 odrzuceń i ponowień, 4/4 poprawnych kontroli oraz identyczny pomiar route-s0783. Obejrzano obie plansze PNG. Po poprawce wadliwy zestaw ma 1/2 zmierzonych kadrów.
 - Następny krok to `Get-Content artifacts/codex-b892-s25/dowody/kody-testow.txt`, a po zakończeniu testów publikacja raportu i dowodów w katalogu centralnym.
+
+- Krok 5. Zaliczone testy PNG i pomiarów 598, budżety GIS 77, audio 722 z istniejącym ostrzeżeniem Welch, perf 288. Raport i dowody opublikowano centralnie. Zweryfikowano zgodność skrótów 80 kopii i 14 lokalnych odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b892-s25`, potem odbiór High clear i overcast według centralnego `artifacts/codex-b892-s25/WYNIKI.md`.
