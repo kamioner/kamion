@@ -5669,3 +5669,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Baseline: 15 testów zaliczonych, 8 nowych prób wykazało problem. Pierwszy uszkodzony zrzut daje traceback, drugi daje FAIL bez jawnego ID kamery.
 - Następny krok. Poprawić ścieżkę podglądu telefonu i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider --basetemp artifacts/codex-b841-s25/po tests/gate3/test_frame_exposure.py`.
+
+- Krok 3. Plansza oznacza nieczytelny użyty zrzut, a JSON i Markdown przypisują błędy odczytu do ID kamer oraz względnych ścieżek. Gate 3: 285 zaliczonych, 6 warunkowo pominiętych, w tym 8 nowych zaliczonych prób.
+- Następny krok. Uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a następnie audio, perf i zebranie plansz.

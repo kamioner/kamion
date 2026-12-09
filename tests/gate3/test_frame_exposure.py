@@ -207,7 +207,7 @@ def test_unreadable_phone_capture_refreshes_report(tmp_path, capture, damage, di
     with PIL.open(sheet_path) as sheet:
         assert sheet.getpixel((190, 550)) == (172,) * 3
         assert sheet.getpixel((560, 550)) == (128,) * 3
-        assert sheet.getpixel((1150, 250)) == ((40,) * 3 if capture == "a" else (145,) * 3)
+        assert sheet.getpixel((1100, 250)) == ((40,) * 3 if capture == "a" else (145,) * 3)
     if retry and capture == "a":
         assert sheet_path.read_bytes() != previous_sheet
 
