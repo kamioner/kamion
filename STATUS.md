@@ -5688,3 +5688,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Audyt waliduje indeks siatki po filtrach LOD0 i zakresu, przed dekodowaniem. Próby CLI dają kod 2 i 0 prototypów dla −1 i 2 w obu trybach. Podpis SHA-256 pomiaru dwóch rzeczywistych wysięgników jest identyczny przed i po. Obejrzano obie plansze i archiwalną parę High.
 - Następny krok. Sprawdzić `Get-Content artifacts/codex-b844-s25/pytest-audyt-gis.log, artifacts/codex-b844-s25/pytest-audio.log, artifacts/codex-b844-s25/pytest-perf.log -Tail 10` i zapisać raport.
+
+- Krok 4. Audyt 182/182, budżety GIS 77/77, audio 683/683 (jedno ostrzeżenie Welch), tools/perf 288/288. WYNIKI.md, PNG i dowody skopiowano do centralnych artefaktów i zweryfikowano SHA-256 wszystkich 61 kopii. Świeże kadry #12 pozostają UNVERIFIED. Unity, import, generatory świata: 0 uruchomień.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b844-s25`, potem audyt kopii `street_props.glb` i odbiór High clear, High overcast oraz Low clear na istniejącym imporcie według `artifacts/codex-b844-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
