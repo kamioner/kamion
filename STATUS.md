@@ -5692,3 +5692,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Wszystkie bramki zakończyły się kodem 0: PNG 255, GIS 77, audio 683, perf 288. Audio zgłosiło jedno ostrzeżenie istniejącego testu `voice_qa`.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b843-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r218-s25/dowody/cli/przewody' artifacts/codex-b843-s25/dowody`.
+
+- Krok 5. Na dwóch trójkach z rundy 218 pełny zestaw daje kod 0 i dwa identyczne pomiary. Brak IEND i błędne CRC dają 1 zamiast 0. Ucięty IDAT nadal daje 1. Wszystkie cztery uszkodzenia zachowują wyłącznie wynik zdrowej kamery.
+- Obejrzano plansze przed i po oraz archiwalną parę High clear/overcast. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b843-s25`, potem WorldC High clear i overcast na istniejącym imporcie według `artifacts/codex-b843-s25/WYNIKI.md`.
