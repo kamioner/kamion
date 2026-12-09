@@ -6056,3 +6056,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Proces CLI potwierdził pięć błędów nagłówka i poprawną kontrolę. Wycieraczki 76/76, budżety GIS 77/77, perf 288/288. Pełny zestaw audio trwa.
 - Następny krok: `Get-Content artifacts/codex-b884-s25/dowody/pytest-audio.log -Tail 10`, uzupełnić WYNIKI.md i skopiować raport wraz z dowodami.
+
+- Krok 6. Audio 714/714 z jednym ostrzeżeniem Welcha. WYNIKI.md oraz dowody zapisano lokalnie i w centralnych artefaktach. Zweryfikowano skróty kopii i wszystkie odnośniki. Unity pominięto zgodnie ze zleceniem. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b884-s25`, potem próba Win64 według `artifacts/codex-b884-s25/WYNIKI.md`.
