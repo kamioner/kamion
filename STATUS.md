@@ -5472,3 +5472,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Cztery bramki budżetowe GIS i testy obu narzędzi zakończyły się wynikiem 306/306 w 109,43 s.
 - Następny krok. `Get-Content artifacts/codex-backlog-r208-s25/dowody/pytest.log -Tail 4`
+
+- Krok 5. Zapisano WYNIKI.md z B-822 i B-823, TOP-20, dowodami i odbiorem. Skopiowano artefakty do katalogu centralnego i porównano SHA-256 sześciu głównych plików. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r208-s25/WYNIKI.md'` i zlecić obie pozycje osobno.
