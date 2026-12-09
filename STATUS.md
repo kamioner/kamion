@@ -5822,3 +5822,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda przed/po potwierdziła 12 odrzuceń, 2 identyczne poprawne kontrole i 6 identycznych pomiarów bez `--compare`. Obejrzano obie plansze High i sprawdzono odciski RGB. Perf: 288 zaliczonych.
 - Następny krok: `Get-Content artifacts/codex-b860-s25/dowody/metryki-gis.log, artifacts/codex-b860-s25/dowody/audio.log` po zakończeniu bieżących procesów, następnie skopiować raport i dowody do centralnych artefaktów.
+
+- Krok 4. Metryki i GIS: 131 zaliczonych, perf: 288, audio: 695 i 1 ostrzeżenie Welcha. Raport i dowody skopiowano do centralnych artefaktów, zgodność SHA-256 89 plików.
+- Następny krok lidera po publikacji #12: git merge --no-ff codex-b860-s25 i odbiór High clear/overcast według WYNIKI.md. Kafle do odświeżenia: 0.
