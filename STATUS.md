@@ -5736,3 +5736,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 221 i kontekst ADR 0246/0262. Spisano 1338 raportów. Do odtworzenia wybrano duplikat pikseli w `g3_poses.py verify` oraz powtórzone `start_s_m` w eksporcie katalogu.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r222-s25/proba.py`.
+
+- Krok 2. Sonda potwierdziła dwa błędy w 18 wywołaniach CLI. Gate 3 zalicza identyczny RGB w obu pogodach po ponownej kompresji PNG. Powtórzone pole startu DK65-06 przesuwa stację w katalogu z 340 na 90 m.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
