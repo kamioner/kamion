@@ -6056,3 +6056,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Końcowy odbiór Gate 3 i czterech budżetów GIS: 216 zaliczonych, 6 pominiętych na Windows. Pełny zestaw Gate 3 z budżetami: 475 zaliczonych, 6 pominiętych. Audio: 738 zaliczonych. Perf: 288 zaliczonych. Raport i dowody skopiowano do centralnych artefaktów, sprawdzono 10/10 SHA-256 kopii. Świeże kadry Win64 UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b883-s25`, potem próba Development Win64 według `artifacts/codex-b883-s25/WYNIKI.md`.
+
+## codex-b885-s25 · granice RIFF za PCM
+
+- Krok 1. Przeczytano zasady, raport rundy 239 i ADR 0286. HANDOVER, centralne raporty i kod potwierdzają otwarte B-885. Walidator kończy skan na pierwszym `data`.
+- Następny krok: `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1` z argumentami lokalnej sondy przed poprawką.
