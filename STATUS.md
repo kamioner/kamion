@@ -5638,3 +5638,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Regresje obejmują trzy niepełne pliki, archiwalną analizę, identyczny JSON i wybór kolejnej poprawnej pary. Test analizatora: 45 zaliczonych.
 - Następny krok. Uruchomić `pwsh -NoProfile -File artifacts/codex-b837-s25/proba.ps1 -Etap po` oraz pełne testy PC, GIS, audio i perfgate.
+
+- Krok 4. Przed/po: trzy niepełne pliki 0 → 2, pozostałe kody bez zmian, SHA-256 JSON identyczne we wszystkich siedmiu parach plików. PC i GIS: 830, audio: 680, perfgate: 288 zaliczonych.
+- Następny krok. Wygenerować i obejrzeć PNG z wyników sondy, zapisać `artifacts/codex-b837-s25/WYNIKI.md` oraz skopiować dowody do centralnych artefaktów.
