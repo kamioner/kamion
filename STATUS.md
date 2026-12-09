@@ -5561,3 +5561,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Skrypt test-audio.ps1: 644 zaliczone (149,25 s) i jedno istniejące ostrzeżenie Welch.
 - Następny krok. Z katalogu tools/perf uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+
+- Krok 5. Perf: 288 zaliczonych (19,43 s). Razem z PNG, GIS i audio: 1191 zaliczonych. WYNIKI.md, logi, SHA-256, plansze i instrukcje sprawdzone w artefaktach lokalnych i centralnych. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b828-s25`, potem z katalogu integracyjnego `pwsh C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b828-s25/odbior-unity.ps1`. Obejrzeć 8 PNG i powtórzyć podmiany zgodnie z WYNIKI.md.
