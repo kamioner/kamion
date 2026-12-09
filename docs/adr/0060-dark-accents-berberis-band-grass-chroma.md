@@ -184,3 +184,12 @@ sprawdza kadr i maskę przed dekodowaniem. Brak końcowego IEND lub błędna sum
 kontrolna bloku PNG oznacza `invalid_image` z rolą, nazwą pliku i przyczyną.
 Skrypt pomija wadliwą parę, zachowuje wyniki poprawnych par i zwraca kod 2.
 Tryb zwykły nadal odczytuje obrazy bez tej kontroli struktury.
+
+## Aneks B-860 · struktura PNG w porównaniu N-2
+
+W `scripts/dark-accents.py --compare` wspólny `validate_png_chunks` sprawdza
+każdy kwalifikujący się plik przed dekodowaniem. Brak końcowego IEND lub
+niezgodne CRC wykluczają kadr z pomiaru. Stderr i `sets[].errors` podają ID
+kamery i przyczynę. Zestaw ma stan `partial`, porównanie `incomplete`, a CLI
+zapisuje pomiary poprawnych kadrów i zwraca kod 2. Tryb bez `--compare`
+zachowuje dotychczasowe zasady odczytu.

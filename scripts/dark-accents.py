@@ -9,7 +9,7 @@ Frames without enough grass pixels report grass_sat as null.
 Sets with rejected frames report status "partial" and a list of errors.
 The CLI still writes the report and exits with code 2 if any set is partial.
 Comparison requires matching, nonempty sets of measured camera IDs, matching
-native dimensions per ID, fully opaque frames, and distinct full-resolution RGB
+native dimensions per ID, structurally valid and fully opaque PNGs, and distinct full-resolution RGB
 frames within each directory. Its JSON report contains
 `comparison` and `sets`, even when the comparison is incomplete.
 """
@@ -24,8 +24,10 @@ from PIL import Image
 
 try:
     from png_opacity import has_transparent_pixels
+    from png_structure import validate_png_chunks
 except ModuleNotFoundError:
     from scripts.png_opacity import has_transparent_pixels
+    from scripts.png_structure import validate_png_chunks
 
 SKIP_PREFIXES = ("cab-", "truck-", "hedge_", "lamp-", "plate-", "trailer-")
 SKIP_CAMERA_IDS = {"chase", "chase-hud"}
@@ -52,7 +54,7 @@ def frame_stats(im: Image.Image, width=1024):
             "lt28": float((y < 28).mean() * 100), "sat50": float(np.median(sat))}
 
 
-def set_stats(d: Path, *, require_opaque=False, check_duplicates=False, native_sizes=None):
+def set_stats(d: Path, *, require_valid_png=False, require_opaque=False, check_duplicates=False, native_sizes=None):
     frames = {}
     errors = []
     ids_by_pixels = {}
@@ -62,10 +64,14 @@ def set_stats(d: Path, *, require_opaque=False, check_duplicates=False, native_s
                 or camera_id.endswith("_mask") or "envcube" in camera_id):
             continue
         try:
-            with p.open("rb") as stream, Image.open(stream) as source:
-                if require_opaque and has_transparent_pixels(source, stream, p):
-                    raise ValueError("frame contains transparent or translucent pixels")
-                im = source.convert("RGB")
+            with p.open("rb") as stream:
+                if require_valid_png:
+                    validate_png_chunks(stream)
+                    stream.seek(0)
+                with Image.open(stream) as source:
+                    if require_opaque and has_transparent_pixels(source, stream, p):
+                        raise ValueError("frame contains transparent or translucent pixels")
+                    im = source.convert("RGB")
             native_size = im.size
             if check_duplicates:
                 pixel_key = (native_size, hashlib.sha256(im.tobytes()).digest())
@@ -139,13 +145,14 @@ if __name__ == "__main__":
     parser.add_argument("dirs", nargs="*", type=Path, metavar="DIR")
     parser.add_argument("--json", type=Path, metavar="OUT")
     parser.add_argument("--compare", action="store_true",
-                        help="compare camera coverage and native dimensions, requiring opaque, distinct frames")
+                        help="compare camera coverage and native dimensions, requiring valid, opaque, distinct PNGs")
     args = parser.parse_intermixed_args()
     if args.compare and len(args.dirs) != 2:
         parser.error("--compare requires exactly two directories: baseline and candidate")
     native_sizes = [{}, {}] if args.compare else [None] * len(args.dirs)
     res = [
-        set_stats(d, require_opaque=args.compare, check_duplicates=args.compare, native_sizes=sizes)
+        set_stats(d, require_valid_png=args.compare, require_opaque=args.compare,
+                  check_duplicates=args.compare, native_sizes=sizes)
         for d, sizes in zip(args.dirs, native_sizes, strict=True)
     ]
     for r in res:

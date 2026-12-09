@@ -252,6 +252,65 @@ def test_compare_measured_camera_ids(
 
 
 @pytest.mark.parametrize("side", ["baseline", "candidate"])
+@pytest.mark.parametrize(
+    "chunk,reason",
+    [(None, "missing PNG IEND chunk"), (b"IEND", "PNG IEND chunk CRC mismatch"),
+     (b"IDAT", "PNG IDAT chunk CRC mismatch")],
+    ids=["missing-IEND", "bad-IEND-CRC", "bad-IDAT-CRC"],
+)
+def test_compare_rejects_decodable_png_with_invalid_structure(tmp_path, side, chunk, reason):
+    baseline, candidate = (tmp_path / name for name in ("baseline", "candidate"))
+    for folder in (baseline, candidate):
+        folder.mkdir()
+        Image.new("RGB", (32, 32), "white").save(folder / "edge-a.png")
+        Image.new("RGB", (32, 32), "black").save(folder / "edge-b.png")
+
+    affected = tmp_path / side
+    broken = affected / "edge-a.png"
+    png = bytearray(broken.read_bytes())
+    if chunk is None:
+        assert png[-8:-4] == b"IEND"
+        del png[-12:]
+    else:
+        offset = 8
+        while offset < len(png):
+            length, kind = struct.unpack_from(">I4s", png, offset)
+            crc_offset = offset + 8 + length
+            if kind == chunk:
+                png[crc_offset] ^= 1
+                break
+            offset = crc_offset + 4
+        else:
+            pytest.fail(f"Missing fixture chunk {chunk!r}")
+    broken.write_bytes(png)
+
+    output = tmp_path / "report.json"
+    command = [sys.executable, "-X", "utf8", "-B", str(SCRIPT), str(baseline), str(candidate),
+               "--json", str(output)]
+    measured = subprocess.run(command, capture_output=True, encoding="utf-8", check=False)
+    assert measured.returncode == 0
+    assert measured.stderr == ""
+    sets = json.loads(output.read_bytes(), parse_constant=reject_nonfinite)
+    assert sets[0]["frames"] == sets[1]["frames"]
+    assert [row["n"] for row in sets] == [2, 2]
+
+    compared = subprocess.run([*command, "--compare"], capture_output=True, encoding="utf-8", check=False)
+    assert compared.returncode == 2
+    assert f"{affected}: edge-a.png: ValueError: {reason}" in compared.stderr
+    assert f"{affected}: n=1/2 (partial)" in compared.stdout
+    report = json.loads(output.read_bytes(), parse_constant=reject_nonfinite)
+    assert report["comparison"]["status"] == "incomplete"
+    affected_index = 0 if side == "baseline" else 1
+    partial = report["sets"][affected_index]
+    assert partial["status"] == "partial"
+    assert partial["n"] == 1
+    assert partial["errors"] == [{"camera_id": "edge-a", "reason": f"ValueError: {reason}"}]
+    assert partial["frames"] == {"edge-b": sets[affected_index]["frames"]["edge-b"]}
+    assert partial["mean"]["p10"] == partial["mean"]["p50"] == 0
+    assert report["sets"][1 - affected_index] == sets[1 - affected_index]
+
+
+@pytest.mark.parametrize("side", ["baseline", "candidate"])
 @pytest.mark.parametrize("copy_kind", ["copy", "recompressed", "rgba"])
 def test_compare_reports_duplicate_rgb_frames_and_keeps_metrics(tmp_path, side, copy_kind):
     baseline, candidate = (tmp_path / name for name in ("baseline", "candidate"))
