@@ -6019,3 +6019,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pytest wykresu i czterech budżetów GIS: 109 zaliczonych, kod 0. Runner .NET wygenerował pełny ślad 40 t, 14/14 kontroli PASS.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b879-s25/proba.py` i przegląd PNG oraz skrótów.
+
+- Krok 4. Porównano pełne ślady 12 000 / 5 643 / 12 000 próbek, trzy identyczne pary PNG. Dwie kopie z wadliwym czasem dają kod 2, 0 nowych PNG i 2/2 zachowane skróty. Obejrzano wykresy i archiwum High w obu pogodach. Raport i dowody skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b879-s25`, potem próba Win64 według `artifacts/codex-b879-s25/WYNIKI.md`.
