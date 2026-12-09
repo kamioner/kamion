@@ -5797,3 +5797,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda High clear/overcast potwierdziła pełną zgodność podsumowań dla 0/1/3 dodatkowych par, po 2 kamery na pogodę. Kontrast i GIS: 162 zaliczone, perf: 288, audio: 695 (1 ostrzeżenie). Obejrzano cztery PNG i sprawdzono SHA-256 36 skopiowanych plików raportu i dowodów.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b855-s25` i odbiór WorldC High clear/overcast według `artifacts/codex-b855-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b857-s25 · B-857
+
+- Krok 1. Przeczytano zasady, raport rundy 225 i ADR 0246. HANDOVER i raporty potwierdzają zgłoszenie bez odbioru poprawki. Weryfikator nadal konwertuje `manifest.timeout` bez porównania go ze statusem ujęć i licznikiem DONE.
+- Następny krok: `git diff -- scripts/g3_poses.py tests/gate3/test_g3_poses.py docs/adr/0246-zrzuty-a16-poz-par-zdjeciowych-g3.md` po dodaniu kontroli i regresji.
