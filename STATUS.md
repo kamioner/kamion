@@ -5817,3 +5817,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. High clear i overcast: 12/12 uszkodzeń uzyskało 0 → 2 oraz 2 → 1 pomiar. Dwie poprawne kontrole zachowały cały JSON. Tryb zwykły zgodny w 14/14 prób. Obejrzano obie plansze PNG.
 - Następny krok: `Get-Content artifacts/codex-b858-s25/dowody/pytest-gis.txt, artifacts/codex-b858-s25/dowody/pytest-perf.txt, artifacts/codex-b858-s25/dowody/pytest-audio.txt -Tail 10` po zakończeniu bieżących testów.
+
+## codex-b858-s25 · przekazanie po testach
+
+- Krok 5. Zielone 41 testów żywopłotu, 77 GIS, 288 perf i 695 audio (jedno istniejące ostrzeżenie `voice_qa`). Raport z komendą odbioru i 10 plików dowodowych skopiowano do centralnych artefaktów, sprawdzając 11 sum SHA-256. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b858-s25`, następnie planowy odbiór High clear/overcast według `artifacts/codex-b858-s25/WYNIKI.md`.
