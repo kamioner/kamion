@@ -5757,3 +5757,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Baza nie odrzuciła duplikatu w 9/9 prób regresji (trzy kombinacje wartości i trzy tryby). Log w `artifacts/codex-b852-s25/dowody/pytest-przed.log`.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_region_catalog_0267.py`.
+
+- Krok 3. Eksporter odrzuca zduplikowane `start_s_m` przed zapisem, z regionem, ścieżką i polem. Przeszło 116 testów katalogu, w tym 9 prób odmowy i kontrola zakresu pola.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem audio, perf i próba CLI na kopii katalogu.

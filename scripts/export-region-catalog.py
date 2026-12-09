@@ -99,14 +99,14 @@ def apply_derived_sets(cat: dict, changes: list[str]) -> list[str]:
 
 
 NO_START_BELOW_M = EDGE_START_S_M + AHEAD_FREE_M + CLOSURE_SETBACK_M   # ADR 0231 §5a: 450 m
-DUPLICATE_BOUNDARY = object()
+DUPLICATE_FIELD = object()
 
 
-def graph_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
-    """Keep duplicate boundary fields visible until the start node is selected."""
+def mark_duplicate_field(pairs: list[tuple[str, object]], field: str) -> dict[str, object]:
+    """Keep duplicates visible until the object containing the relevant field is selected."""
     fields = {}
     for key, value in pairs:
-        fields[key] = DUPLICATE_BOUNDARY if key == "boundary" and key in fields else value
+        fields[key] = DUPLICATE_FIELD if key == field and key in fields else value
     return fields
 
 
@@ -117,10 +117,14 @@ def starts_on_region_edge(region_id: str, route: dict) -> bool:
     if not nodes or not graph.exists():
         raise SystemExit(f"{region_id}: route_start.json graph_nodes or roads.graph.json missing")
     first = nodes[0]
-    for node in json.loads(graph.read_text(encoding="utf-8"), object_pairs_hook=graph_object)["nodes"]:
+    data = json.loads(
+        graph.read_text(encoding="utf-8"),
+        object_pairs_hook=lambda pairs: mark_duplicate_field(pairs, "boundary"),
+    )
+    for node in data["nodes"]:
         if node["id"] == first:
             boundary = node.get("boundary")
-            if boundary is DUPLICATE_BOUNDARY:
+            if boundary is DUPLICATE_FIELD:
                 raise SystemExit(f"{graph}: {region_id}: route node {first}: duplicate key 'boundary'")
             return bool(boundary)
     raise SystemExit(f"{region_id}: route node {first} is not in roads.graph.json (route_start.json stale: scripts/export-route.py)")
@@ -152,7 +156,15 @@ def derived(region_id: str) -> dict:
     # not offer the tile. The marker is accepted only when it is true: an edge route shorter than the rule start + the open
     # route the start needs ahead (AHEAD_FREE_M, StartClearance.AheadFreeM) + the exit closure (CLOSURE_SETBACK_M).
     endpoints_path = REGIONS / region_id / "route_endpoints.json"
-    endpoints = json.loads(endpoints_path.read_text(encoding="utf-8")) if endpoints_path.exists() else {}
+    endpoints = {}
+    if endpoints_path.exists():
+        endpoints = json.loads(
+            endpoints_path.read_text(encoding="utf-8"),
+            object_pairs_hook=lambda pairs: mark_duplicate_field(pairs, "start_s_m"),
+        )
+    authored = endpoints.get("start_s_m")
+    if authored is DUPLICATE_FIELD:
+        raise SystemExit(f"{endpoints_path}: {region_id}: duplicate key 'start_s_m'")
     latest_start = length - MIN_AHEAD_M
     if endpoints.get("no_standalone_start"):
         if not on_edge or length >= NO_START_BELOW_M:
@@ -166,7 +178,6 @@ def derived(region_id: str) -> dict:
     # authored start (owner decision, survives regeneration): Data/Regions/<id>/route_endpoints.json "start_s_m" moves
     # the start further along the route (e.g. dk65-06: past the roundabout the rule start fell on); never closer to
     # the route start than the rule, so the start stays behind the region-edge closure
-    authored = endpoints.get("start_s_m")
     if authored is not None:
         requested = float(authored)
         if not math.isfinite(requested):
