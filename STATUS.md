@@ -5701,3 +5701,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 219, ADR 0355 oraz raporty B-682 i B-790. Historia, HANDOVER i kod potwierdzają otwarte B-846. Znacznik `switch_off` przechodzi kontrolę liczby zdarzeń i czasu, ale jego faza oraz zadeklarowany cykl są pomijane.
 - Następny krok po dodaniu regresji. `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 2. Próba bazowa ujawniła 12 oczekiwanych porażek. Pięć błędnych wariantów znacznika przechodziło audyt, a czas po nawrocie był odrzucany z komunikatem bez nazwy scenariusza i zdarzenia. Każdy wariant sprawdzono przy pustym i istniejącym raporcie.
+- Następny krok po poprawce. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/audio/tests/test_wiper_timing.py`.

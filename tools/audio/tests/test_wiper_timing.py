@@ -352,6 +352,44 @@ def test_duration_validation_includes_final_incomplete_cycle(tmp_path):
         load_cycles(trace)
 
 
+@pytest.mark.parametrize(("marker", "reason"), (
+    ("200,NaN,800", "phase nan, expected 0 < phase < 0.5"),
+    ("200,0.75,800", "phase 0.75, expected 0 < phase < 0.5"),
+    ("200,0,800", "phase 0, expected 0 < phase < 0.5"),
+    ("200,0.5,800", "phase 0.5, expected 0 < phase < 0.5"),
+    ("200,0.25,1200", "declared cycle 1200 ms, expected 800 ms"),
+    ("402,0.25,800", "at 402 ms, expected a time strictly between start"),
+))
+@pytest.mark.parametrize("existing_report", (False, True))
+def test_cli_rejects_invalid_fast_to_off_marker(audit, capsys, marker, reason, existing_report):
+    _, output = audit
+    trace = output.parent / "events.csv"
+    contents = trace.read_text(encoding="utf-8")
+    trace.write_text(contents.replace("switch_off,200,0.25,800", f"switch_off,{marker}"),
+                     encoding="utf-8")
+    previous = {}
+    if existing_report:
+        output.mkdir()
+        for name in ("wav-inputs.csv", "wav-timing.csv", "01-przed-pitch.png", "02-po-pitch.png"):
+            path = output / name
+            path.write_bytes(name.encode())
+            previous[name] = (path.read_bytes(), path.stat().st_mtime_ns)
+
+    with pytest.raises(SystemExit) as exc:
+        wiper_timing.main()
+
+    assert exc.value.code == 1
+    captured = capsys.readouterr()
+    assert captured.err.startswith(f"{trace}: FastToOff switch_off: ")
+    assert reason in captured.err
+    assert not captured.out
+    if existing_report:
+        assert {path.name: (path.read_bytes(), path.stat().st_mtime_ns)
+                for path in output.iterdir()} == previous
+    else:
+        assert not output.exists()
+
+
 def write_cycle_trace(tmp_path, *, fast_duration_ms=800, fast_observed_ms=800,
                       dwell_ms=2400, tail_size=0, fast_to_off_ms=800):
     trace = tmp_path / "events.csv"
