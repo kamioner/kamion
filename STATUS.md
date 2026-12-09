@@ -6112,3 +6112,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Gate 3 403 zaliczone i 6 pominiętych, GIS 77 zaliczonych, audio 722 zaliczone z ostrzeżeniem Welch, perf 288 zaliczonych.
 - Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b890-s25/proba.py artifacts/codex-b890-s25/dowody/ab`.
+
+- Krok 4. Przed/po potwierdza cztery świeże FAIL/invalid, zachowane kontrole i 2/2 renderów we wszystkich 14 raportach. Obejrzano PNG syntetyczne i archiwalne High clear/overcast. Opublikowano WYNIKI.md i dowody, potwierdzono 156 skrótów SHA-256 i 17 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b890-s25`, potem odbiór kamery `g3b_eye_s1482` i świeżego eksportu zgodnie z centralnym `artifacts/codex-b890-s25/WYNIKI.md`.
