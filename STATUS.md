@@ -5950,3 +5950,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Zawężono sondy do krytycznego bloku PNG i nieprawidłowego cytowania bramek 1–2. Sprawdzono ADR 0060 i 0195, raporty i historię kodu.
 - Następny krok `& "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -X utf8 -B artifacts/codex-backlog-r234-s25/proba.py`.
+
+- Krok 3. Sonda wykonała 12 wywołań CLI. Cztery PNG z nieznanym krytycznym blokiem zachowały complete i 2/2 na stronę. Dwa źle cytowane CSV zachowały PASS 3/3.
+- Następny krok `& "C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd" -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
