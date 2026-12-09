@@ -5973,3 +5973,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, anti-slop, rundę 234, ADR 0148 i decyzję o retencji z HANDOVER. Na czystej bazie `3f93ad9e1` wytypowano ochronę WAV w sprzątaniu oraz obsługę przerwanego śladu w raporcie miksu. Wstępnie odróżniono B-485, B-513, B-550, B-567, B-751 i B-755.
 - Następny krok po zapisaniu sondy: `pwsh -NoProfile -File artifacts/codex-backlog-r235-s25/proba.ps1`.
+
+- Krok 2. Próby potwierdziły B-877: 4/5 pozycji w suchym planie pomimo podlinkowania dwóch WAV; B-878: przerwany ślad podmienia WAV na 288 000 próbek i zostawia dwa pliki z wcześniejszego raportu. Inwentarz zawiera 1377 raportów i rundy 3–234. Obejrzano trzy plansze. Testy celowane audio 21/21.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r235-s25/proba.ps1 -Output artifacts/r235-kontrola`, potem zebrać wynik GIS i zapisać WYNIKI.md.
