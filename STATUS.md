@@ -1,3 +1,8 @@
+## codex-b858-s25 · walidacja PNG żywopłotu
+
+- Krok 1. Przeczytano zasady, raport rundy 225 i ADR 0060. W kodzie, historii, HANDOVER i raportach nie ma wdrożenia B-858. Wspólny walidator jest już używany w audycie przewodów i pomiarze asfaltu.
+- Następny krok: dodać regresję obu ról, następnie `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_hedge_metrics.py -k structure`.
+
 ## codex-b800-s25 · zgodność obrazu w planie A/B
 
 - Krok 1. Przeczytano zasady, raport rundy 195 i ADR 0291/0266. HANDOVER, raporty i historia kodu potwierdzają otwarte B-800. Warunek obu API maskuje cztery konflikty metadanych.
