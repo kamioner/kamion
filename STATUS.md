@@ -5916,3 +5916,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Po zmianie 4/4 kopii między głębiami odrzucono z kodem 2, pokryciem 0/2 i kompletem diagnostyki. SHA-256 czterech JSON kontroli i wariantów z dolnym bitem jest zgodne przed i po.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_hedge_metrics.py tests/scripts/test_paint_contrast.py tests/scripts/test_map_audit_sheets.py tests/scripts/test_png_structure.py tests/gis/test_static_audit_cli.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Regresje CLI i cztery bramki budżetowe GIS: 393 zaliczone (83,64 s). Obejrzano obie plansze PNG.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
