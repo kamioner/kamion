@@ -5593,3 +5593,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Obejrzano PNG przed/po i archiwalne High clear/overcast. Poprawne raporty są identyczne bajtowo. WYNIKI.md i dowody przekazano w centralnym katalogu `artifacts/codex-b829-s25/`. Unity, player i kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b829-s25`, potem uruchomić `proba.ps1 -RunDir <zapis Win64 High/60 z #12> -OutDir artifacts/b829-odbior-12` według WYNIKI.md.
+
+## codex-b832-s25 · B-832
+
+- Krok 1. Sprawdzono zasady, ADR 0266, protokół D83, HANDOVER i raporty. W bazie `cf35125b6` parser sprawdza duplikat `machine`, lecz przy polach playera przyjmuje ostatnią wartość. Runda 213 udokumentowała 4/4 w obu modelach i kod 0 dla zgodnego skrótu zapisanego jako drugi.
+- Następny krok. Rozszerzyć walidację metadanych i sprawdzić zmiany poleceniem `git diff -- tools/pcperf/sweep/analyze.py`.
