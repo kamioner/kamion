@@ -307,6 +307,100 @@ def test_straight_missing_80_time_excludes_run(tmp_path):
     assert device['_repeatability_0_80']['t_0_60_s']['status'] == 'INCOMPLETE'
 
 
+def write_build_series(root, prefix, last_labels, common):
+    for index in range(1, 4):
+        name = f'{prefix}_{index}'
+        write_drive(root, name, proxy=prefix == 'c50_solo', step_us=10 + index)
+        metrics, commit = last_labels if index == 3 else (common, common)
+        run = root / 'synthetic' / name
+        if metrics is not None:
+            (run / 'metrics.json').write_text(json.dumps({'gameSummary': {'build': metrics}}), encoding='utf-8')
+        if commit is not None:
+            path = run / 'telemetry/drive-test.csv'
+            with path.open(newline='', encoding='utf-8') as stream:
+                header, *rows = csv.reader(stream)
+            with path.open('w', newline='', encoding='utf-8') as stream:
+                writer = csv.writer(stream)
+                writer.writerow([*header, 'commit'])
+                writer.writerows([*row, commit] for row in rows)
+
+
+BUILD_A = '0.1.0 (123456789a)'
+BUILD_B = '0.1.0 (abcdef1234)'
+
+
+@pytest.mark.parametrize(('prefix', 'section'), [
+    ('c50_solo', '_repeatability_proxy'),
+    ('s080_solo', '_repeatability_0_80'),
+])
+@pytest.mark.parametrize(('last_labels', 'common', 'identity', 'within_run'), [
+    ((BUILD_B, BUILD_A), BUILD_A, 'CONFLICT', True),
+    ((BUILD_A, BUILD_B), BUILD_A, 'CONFLICT', True),
+    ((BUILD_B, BUILD_B), BUILD_A, 'CONFLICT', False),
+    ((BUILD_A, BUILD_B), None, 'CONFLICT', True),
+    (('0.1.0 (123456789a-dirty)', BUILD_A), BUILD_A, 'CONFLICT', True),
+    ((BUILD_A, BUILD_A), BUILD_A, 'VERIFIED', False),
+    ((BUILD_A, None), BUILD_A, 'VERIFIED', False),
+    ((None, BUILD_A), BUILD_A, 'VERIFIED', False),
+    ((None, None), None, 'UNVERIFIED', False),
+    (('0.1.0 (unknown-dirty)', '0.1.0 (editor)'), BUILD_A, 'UNVERIFIED', False),
+])
+def test_repeatability_checks_build_sources(tmp_path, prefix, section, last_labels, common, identity, within_run):
+    write_build_series(tmp_path, prefix, last_labels, common)
+    device = read_synthetic_device(tmp_path)
+    names = [f'{prefix}_{index}' for index in range(1, 4)]
+    assert all(device[name]['physics']['pass'] for name in names)
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    assert f'Build identity: {identity}' in report
+    last_run = names[-1]
+    for result in device[section].values():
+        conflict = identity == 'CONFLICT'
+        assert result['status'] == ('INCOMPLETE' if conflict else 'PASS')
+        assert result['pass'] is not conflict
+        assert (result['mean'] is None) is conflict
+        assert (result['max_dev'] is None) is conflict
+        assert len(result['values']) == 3
+        build = result['build_identity']
+        assert build['status'] == identity
+        assert build['within_run_conflicts'] == ([last_run] if within_run else [])
+        assert build['between_runs_conflict'] is (conflict and common is not None)
+        expected = []
+        for name in names:
+            run = tmp_path / 'synthetic' / name
+            labels = last_labels if name == last_run else (common, common)
+            for label, field, file in zip(labels, ('gameSummary.build', 'commit'),
+                                          ('metrics.json', 'telemetry/drive-test.csv')):
+                if label in (None, '0.1.0 (unknown-dirty)', '0.1.0 (editor)'):
+                    continue
+                expected.append({'run': name, 'label': label, 'source': field, 'file': str(run / file)})
+                assert f'{name}: {field} = {label!r} ({run / file})' in report
+        assert build['observations'] == expected
+        assert build['missing_runs'] == [name for name in names if not any(o['run'] == name for o in expected)]
+
+
+def test_repeatability_checks_all_csv_samples_and_scopes_identity(tmp_path):
+    write_build_series(tmp_path, 's080_solo', (BUILD_A, BUILD_A), BUILD_A)
+    write_build_series(tmp_path, 'c50_solo', (BUILD_B, BUILD_B), BUILD_B)
+    shutil.copytree(tmp_path / 'synthetic', tmp_path / 'another-device')
+    trace = tmp_path / 'synthetic' / 's080_solo_3' / 'telemetry/drive-test.csv'
+    with trace.open(newline='', encoding='utf-8') as stream:
+        rows = list(csv.reader(stream))
+    rows[-1][-1] = BUILD_B
+    with trace.open('w', newline='', encoding='utf-8') as stream:
+        csv.writer(stream).writerows(rows)
+
+    device = read_synthetic_device(tmp_path)
+    assert device['s080_solo_3']['physics']['pass']
+    for result in device['_repeatability_0_80'].values():
+        assert result['status'] == 'INCOMPLETE'
+        observations = result['build_identity']['observations']
+        assert [o['label'] for o in observations if o['file'] == str(trace)] == [BUILD_A, BUILD_B]
+    summary = json.loads((tmp_path / 'gate12-summary.json').read_bytes())
+    for series in (device['_repeatability_proxy'], summary['devices']['another-device']['_repeatability_0_80'],
+                   summary['devices']['another-device']['_repeatability_proxy']):
+        assert all(r['status'] == 'PASS' and r['build_identity']['status'] == 'VERIFIED' for r in series.values())
+
+
 @pytest.mark.parametrize(('prefix', 'section'), [
     ('c50_solo', '_repeatability_proxy'),
     ('s080_solo', '_repeatability_0_80'),

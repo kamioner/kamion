@@ -31,6 +31,7 @@ Frame metrics (p50/p95/p99, PSS, temperature) are copied from metrics.json; phys
 Every CSV header must have unique names. Duplicate diagnostics use 1-based column positions.
 Every CSV sample must have the header's field count. Width diagnostics use 1-based data rows.
 Repeatability compares numeric CSV values and preserves text fields, row order and column order.
+Conflicting build labels block repeatability for the series without changing per-run physics results.
 Driving runs require finite samples in all three velocity columns for the step check.
 Velocity diagnostics identify the first bad sample per axis (1-based, excluding the CSV header).
 
@@ -547,12 +548,41 @@ def analyse_straight(name, d):
     return out
 
 
+def known_build_label(label):
+    # Both producers use BuildInfo.ShortLabel, including the version and optional -dirty suffix.
+    return (isinstance(label, str) and bool(label.strip())
+            and not label.endswith((' (editor)', ' (editor-dirty)', ' (unknown)', ' (unknown-dirty)')))
+
+
+def check_build_identity(device, names):
+    observations = []
+    within_run_conflicts = []
+    missing_runs = []
+    for name in names:
+        sources = device.get(name, {}).get('build_sources', [])
+        observations.extend({'run': name, **source} for source in sources)
+        if not sources:
+            missing_runs.append(name)
+        if len({source['label'] for source in sources}) > 1:
+            within_run_conflicts.append(name)
+
+    between_runs = (len({item['run'] for item in observations}) > 1
+                    and len({item['label'] for item in observations}) > 1)
+    if between_runs or within_run_conflicts:
+        status = 'CONFLICT'
+    else:
+        status = 'UNVERIFIED' if missing_runs else 'VERIFIED'
+    return {'status': status, 'observations': observations, 'missing_runs': missing_runs,
+            'within_run_conflicts': within_run_conflicts, 'between_runs_conflict': between_runs}
+
+
 def analyse_repeatability(device, prefix, metrics, trace_digests):
     qualified = []
     excluded = {}
     first_runs = {}
-    for index in range(1, REPEAT_RUN_COUNT + 1):
-        name = f'{prefix}{index}'
+    names = [f'{prefix}{index}' for index in range(1, REPEAT_RUN_COUNT + 1)]
+    build_identity = check_build_identity(device, names)
+    for name in names:
         if name not in device:
             excluded[name] = 'missing run'
             continue
@@ -584,12 +614,13 @@ def analyse_repeatability(device, prefix, metrics, trace_digests):
         values = [physics[key] for physics in qualified]
         mean = max_dev = None
         status = 'INCOMPLETE'
-        if not excluded:
+        if not excluded and build_identity['status'] != 'CONFLICT':
             mean = sum(values) / REPEAT_RUN_COUNT
             max_dev = max(abs(value - mean) for value in values) / mean
             status = 'PASS' if max_dev <= REPEAT_LIMIT else 'FAIL'
         results[key] = {'values': values, 'mean': mean, 'max_dev': max_dev,
-                        'pass': status == 'PASS', 'status': status, 'excluded_runs': excluded}
+                        'pass': status == 'PASS', 'status': status, 'excluded_runs': excluded,
+                        'build_identity': build_identity}
     return results
 
 
@@ -604,12 +635,16 @@ def main(root):
         for run_dir in sorted(glob.glob(os.path.join(serial_dir, '*', ''))):
             name = os.path.basename(os.path.dirname(run_dir))
             r = {}
+            repeat_run = name.startswith(('c50_solo_', 's080_solo_'))
+            build_sources = []
             mp = os.path.join(run_dir, 'metrics.json')
             if os.path.isfile(mp):
                 m = json.load(open(mp, encoding='utf-8-sig'))
                 r['frame'] = m.get('frameTime'); r['gpuMs'] = m.get('gpuMs'); r['cpuMainMs'] = m.get('cpuMainMs')
                 r['pssMb'] = m.get('pssMb'); r['batteryTempC'] = m.get('batteryTempC'); r['thermalStatus'] = m.get('thermalStatus')
                 r['build'] = (m.get('gameSummary') or {}).get('build')
+                if repeat_run and known_build_label(r['build']):
+                    build_sources.append({'source': 'gameSummary.build', 'file': mp, 'label': r['build']})
             pattern = os.path.join(run_dir, 'telemetry', '**', 'drive-*.csv')
             csvs = sorted(path for path in glob.iglob(pattern, recursive=True) if os.path.isfile(path))
             if len(csvs) > 1:
@@ -651,14 +686,22 @@ def main(root):
                 else:
                     r['physics'] = (analyse_straight(name, d) if straight
                                     else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0)))
-                    if r['physics']['pass'] and name.startswith(('c50_solo_', 's080_solo_')):
-                        trace_digests[name] = trace_digest(rows)
+                    if repeat_run:
+                        if 'commit' in d:
+                            col = rows[0].index('commit')
+                            for label in dict.fromkeys(row[col] for row in rows[1:]):
+                                if known_build_label(label):
+                                    build_sources.append({'source': 'commit', 'file': r['telemetry_csv'], 'label': label})
+                        if r['physics']['pass']:
+                            trace_digests[name] = trace_digest(rows)
                 coverage = r['physics'].get('parking_brake_coverage')
                 if coverage and coverage['first_bad_sample']:
                     coverage['first_bad_sample']['file'] = r['telemetry_csv']
                 if time_error := (r['physics'].get('straight_time_error') or r['physics'].get('parking_time_error')
                                   or r['physics'].get('circle_time_error')):
                     time_error['file'] = r['telemetry_csv']
+            if build_sources:
+                r['build_sources'] = build_sources
             dev[name] = r
         if any(name.startswith('c50_solo_') for name in dev):
             dev['_repeatability_proxy'] = analyse_repeatability(
@@ -747,11 +790,26 @@ def main(root):
             if section not in dev:
                 continue
             lines += ['', heading + f' ({REPEAT_RUN_COUNT} runs; limit {REPEAT_LIMIT:.0%})', '']
-            for key, result in dev[section].items():
+            results = dev[section]
+            identity = next(iter(results.values()))['build_identity']
+            lines.append(f"- Build identity: {identity['status']}")
+            if identity['between_runs_conflict']:
+                lines.append('  - Conflicting build labels across runs')
+            if identity['within_run_conflicts']:
+                lines.append(f"  - Conflicting build labels within: {', '.join(identity['within_run_conflicts'])}")
+            if identity['missing_runs']:
+                lines.append(f"  - No known build label: {', '.join(identity['missing_runs'])}")
+            for item in identity['observations']:
+                lines.append(f"  - {item['run']}: {item['source']} = {item['label']!r} ({item['file']})")
+            for key, result in results.items():
                 values = ', '.join(f'{value:.2f}' for value in result['values']) or 'none'
                 if result['status'] == 'INCOMPLETE':
                     excluded = ', '.join(f'{name}: {reason}' for name, reason in result['excluded_runs'].items())
-                    detail = f"{len(result['values'])}/{REPEAT_RUN_COUNT} valid runs ({excluded})"
+                    detail = f"{len(result['values'])}/{REPEAT_RUN_COUNT} valid runs"
+                    if excluded:
+                        detail += f' ({excluded})'
+                    if identity['status'] == 'CONFLICT':
+                        detail += ' for physics and trace checks; conflicting build labels'
                 else:
                     detail = f"mean {result['mean']:.2f} s, max dev {result['max_dev']:.2%}"
                 lines.append(f"- {key}: [{values}] {detail} -> {result['status']}")
