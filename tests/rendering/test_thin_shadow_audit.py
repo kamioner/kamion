@@ -591,6 +591,83 @@ def test_invalid_triangle_indices_discard_batch_before_measuring(
     assert data["prototypes"] == []
 
 
+@pytest.mark.parametrize(
+    "metadata, quantized, reason",
+    [
+        ({"normalized": True}, False, "normalized=True"),
+        ({"normalized": 0}, False, "normalized=0"),
+        ({"componentType": 5121, "normalized": True}, False, "componentType=5121"),
+        ({"componentType": 5122}, False, "componentType=5122"),
+        ({"componentType": 5125, "normalized": True}, False, "componentType=5125"),
+        ({"componentType": 5121, "normalized": True}, True, "KHR_mesh_quantization is unsupported"),
+        ({"type": "VEC2"}, False, "type='VEC2'"),
+        ({"type": "VEC4"}, False, "type='VEC4'"),
+    ],
+)
+@pytest.mark.parametrize("rerun", [False, True], ids=["fresh", "rerun"])
+def test_invalid_position_format_discards_report_before_decoding(
+    tmp_path, monkeypatch, capsys, metadata, quantized, reason, rerun,
+):
+    source = tmp_path / "props.glb"
+    report = tmp_path / "audit.json"
+    layout, binary = indexed_shadow_probe(5123, "H", 3)
+    layout["buffers"][0]["byteLength"] = len(binary)
+    source.write_bytes(glb_bytes(layout, binary))
+    args = ["audit", "--glb", str(source), "--out", str(report)]
+    if rerun:
+        args.append("--check")
+    monkeypatch.setattr(sys, "argv", args)
+    if rerun:
+        assert thin_shadow_audit.main() == 0
+        assert json.loads(report.read_text(encoding="utf-8"))["measurement_status"] == "measured"
+        capsys.readouterr()
+
+    layout["accessors"][1].update(metadata)
+    if quantized:
+        layout["extensionsUsed"] = layout["extensionsRequired"] = ["KHR_mesh_quantization"]
+    source.write_bytes(glb_bytes(layout, binary))
+
+    def decode_valid_accessor(doc, payload, index):
+        assert index != 1, "invalid POSITION reached the decoder"
+        return accessor(doc, payload, index)
+
+    monkeypatch.setattr(thin_shadow_audit, "accessor", decode_valid_accessor)
+    monkeypatch.setattr(thin_shadow_audit, "measure", lambda *_: pytest.fail("unexpected rasterization"))
+    with pytest.raises(SystemExit) as exc:
+        thin_shadow_audit.main()
+
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert "Traceback" not in output.err
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "no_measurement"
+    assert data["empty_reason"] == "invalid_geometry"
+    assert data["prototypes"] == []
+    for detail in (str(source), "prototype 'indexed_plate', primitive 1", "POSITION accessor 1", reason):
+        assert detail in output.err
+        assert detail in data["error"]
+
+
+@pytest.mark.parametrize("metadata", [{}, {"normalized": False}], ids=["omitted", "false"])
+def test_float_position_formats_preserve_shadow_measurements(tmp_path, monkeypatch, metadata):
+    source = tmp_path / "plate.glb"
+    report = tmp_path / "audit.json"
+    layout, binary = shadow_probe([("test_plate", (4,))])
+    layout["accessors"][0].update(metadata)
+    coordinates = struct.unpack("<18f", binary)
+    source.write_bytes(glb_bytes(layout, struct.pack("<18f", *(value / 2 for value in coordinates))))
+    monkeypatch.setattr(sys, "argv", ["audit", "--glb", str(source), "--out", str(report), "--check"])
+
+    assert thin_shadow_audit.main() == 0
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "measured"
+    row, = data["prototypes"]
+    assert row["bbox_m"] == [0.5, 0.0, 0.5]
+    assert row["tris"] == 2
+    assert row["resolved"] == 0.984
+
+
 def test_sparse_replacement_is_applied_before_checking_vertex_index_range():
     layout, binary = indexed_shadow_probe(5123, "H", 4)
     binary = add_sparse(layout, binary, 2, b"\x05", struct.pack("<H", 3))
