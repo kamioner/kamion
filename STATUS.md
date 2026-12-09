@@ -5942,3 +5942,29 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Skopiowano raport, reproduktor i dowody do centralnych artefaktów. Sprawdzono skróty 83 plików i 11 odnośników raportu. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b872-s25` i odbiór świeżego audytu oraz High clear i overcast według WYNIKI.md.
+
+## codex-b873-s25 · format ASTC w Gate 3
+
+- Krok 1. Sprawdzono rundę 233, HANDOVER, raporty i historię kodu. B-873 pozostaje otwarte na bazie `344181d05`. Eksporter używa nazw `TextureImporterFormat` oraz `GraphicsFormat`, a konsument nadal dzieli przez niezweryfikowany iloczyn boków bloku.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b873-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą: 3 próby przerwane przez dzielenie przez zero, ASTC_999x999 dał PASS / 0. Poprawne HDR i GraphicsFormat były klasyfikowane jako duże nieskompresowane tekstury.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_texture_budget.py`.
+
+- Krok 3. Gate 3 rozpoznaje formaty ASTC i waliduje boki przed obliczeniem bpp. Błędy trafiają do JSON i Markdown, a bilans bajtów i progi wymiarów biegną niezależnie. Zaliczone 53 testy budżetu tekstur, w tym 15 nowych prób CLI.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b873-s25/proba.py po`.
+
+- Krok 4. Porównano 10 prób przed i 10 po zmianie. Wszystkie trzy etykiety z rundy 233, niepełna etykieta i audyt mieszany zapisują FAIL / 1 z dwoma raportami. Obejrzano obie plansze PNG High clear i overcast na tych samych kadrach archiwalnych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Pełne Gate 3 i cztery bramki budżetowe GIS zaliczone razem, 451 zaliczonych i 6 pominiętych, kod 0. Zgodne SHA-256 dziesięciu par audytów i czterech źródłowych kadrów.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 6. Wskazany zestaw audio zaliczony, 695 testów, jedno ostrzeżenie istniejącego przypadku Welcha dla krótkiej próbki.
+- Następny krok z katalogu `tools/perf`: `$env:PYTHONPATH = (Resolve-Path src).Path; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider`.
+
+- Krok 7. Testy z katalogu `tools/perf` zaliczone, 288 testów, kod 0.
+- Następny krok: `robocopy artifacts/codex-b873-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b873-s25 /E /XD renders sheets` i sprawdzić linki oraz skróty kopii po uzupełnieniu WYNIKI.md.
+
+- Krok 8. Opublikowano WYNIKI.md, sondę i dowody. Zweryfikowano SHA-256 125 skopiowanych plików i 14 odnośników raportu. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b873-s25` i odbiór świeżego audytu oraz PNG High clear i overcast na istniejącym imporcie według WYNIKI.md.
