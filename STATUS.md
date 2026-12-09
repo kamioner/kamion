@@ -5516,3 +5516,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 210, krok 4. Obejrzano PNG plansz High clear i overcast oraz wykres śladu. Porównano 1301 raportów centralnych i komplet 200 rund 10–209. Testy GIS razem z raportem streamingu zaliczyły 264 przypadki.
 - Następny krok. `Get-Content artifacts/codex-backlog-r210-s25/dowody/pytest-mapa.log`, zapisać WYNIKI.md i skopiować dowody do katalogu centralnego.
+
+- Runda 210, krok 5. WYNIKI.md z B-825 i B-826, sondą, obejrzanymi PNG i logami skopiowano do artefaktów centralnych. Testy plansz zaliczyły 53 przypadki. Kafle do odświeżenia · 0.
+- Następny krok lidera po publikacji #12. `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r210-s25/WYNIKI.md'`; zlecić B-825 i B-826 osobno.
