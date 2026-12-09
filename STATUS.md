@@ -6140,3 +6140,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Baza odtwarza 6 regresji. Cztery dotyczą odrzucenia różnych klatek, dwie błędnej diagnozy kopii całej trójki.
 - Następny krok po wdrożeniu odcisku to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py`.
+
+- Krok 3. Audyt używa wspólnego `native_rgb_signature` dla pary, grupy `on` i całej trójki. ADR opisuje równoważne rozszerzenia RGB8 oraz odrębne metryki ciągłości w RGB8.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/scripts/test_png_structure.py`, potem budżety GIS, audio i perf.
