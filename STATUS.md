@@ -5632,3 +5632,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 215 i powiązane ADR 0003, 0010, 0266, 0273 oraz 0333. Zindeksowano 1319 centralnych WYNIKI.md, w tym komplet rund 10–215. Wytypowano granice R16 w Gate 3 i kolejność czasu klatek w atrybucji PC.
 - Następny krok. Uruchomić `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r216-s25/proba.py artifacts/codex-backlog-r216-s25/dowody/cli`.
+
+- Krok 2. Sondy CLI potwierdziły dwie luki. Gate 3 przy przesunięciu punktu o 8 m poza granicę zapisuje 35,624 m NMT zamiast poziomu 125,625 m na brzegu i nadal daje kod 0. Cofnięcie t_s o 10 ms w sekwencji przenosi jedyną wolną klatkę z zakłóconych do czystych, kod 0 w obu formatach CSV.
+- Następny krok. Uruchomić `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_gate3_segment.py tools/pcperf/tests/test_pacing_attribution.py`.
