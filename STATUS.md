@@ -5783,3 +5783,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Próby High potwierdziły kody 0 dla oryginałów i trybu bez flagi oraz 1 dla pięciu wariantów kopii. Każde odrzucenie zachowało SHA-256 raportu. Obejrzano obie plansze.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie perf z `tools/perf` i raport.
+
+- Krok 5. GIS budżetowe 77/77, perf 288/288, audio 695/695 z jednym ostrzeżeniem Welcha, wynik scan bajtowo identyczny. Raport i dowody w `artifacts/codex-b854-s25`.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b854-s25`, potem High clear i overcast na `World_dw671-tykocin-03_High` według `WYNIKI.md`. Kafle do odświeżenia: lista pusta.
