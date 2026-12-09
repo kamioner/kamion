@@ -5449,3 +5449,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pytest audytu A/B i czterech bramek GIS: 141 zaliczonych (125,87 s). Zachowano próg Rec.709, wykrywanie kopii oraz obsługę palety, RGBA8 i kluczy `tRNS`.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie `Push-Location tools/perf` i pytest przez `wgpy.cmd`.
+
+- Krok 5. Audio przez skrypt rundy 16: 644 zaliczone (jedno ostrzeżenie istniejącego testu `voice_qa`). Perf z `tools/perf`: 288 zaliczonych.
+- Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b820-s25/proba.py`.
