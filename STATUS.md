@@ -5558,3 +5558,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Budżety GIS: 77 zaliczonych (59,94 s). Archiwalne kopie clear → overcast i overcast → clear przeszły z 0/4/9 na 2/0/0. SHA-256 wszystkich 9 wcześniejszych wyników każdej macierzy zachowane. Obejrzano PNG przed/po.
 - Następny krok. `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1'`, następnie pytest z katalogu `tools/perf`.
+
+- Krok 4. Skrypt test-audio.ps1: 644 zaliczone (149,25 s) i jedno istniejące ostrzeżenie Welch.
+- Następny krok. Z katalogu tools/perf uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
