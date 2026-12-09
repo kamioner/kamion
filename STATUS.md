@@ -5835,4 +5835,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 
 - Krok 3. Audyt przewodów i cztery bramki budżetowe GIS: 207 zaliczonych. Audio: 695 zaliczonych, jedno ostrzeżenie Welcha. Perf z `tools/perf`: 288 zaliczonych.
-- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b862-s25/proba.py (git rev-parse '2c71bebf2^')`.
+- Następny krok: `$central = 'C:/Users/matma/Documents/Claude/kamion'; & "$central/scripts/cli-jobs/wgpy.cmd" -X utf8 -B artifacts/codex-b862-s25/proba.py (git rev-parse '2c71bebf2^') "$central/artifacts/codex-backlog-r227-s25/dowody/proby/przewody"`.
+
+- Krok 4. Sonda przed/po potwierdziła 4 identyczne kontrole i 8 odrzuceń kopii `on` z zachowaniem pojedynczego niezależnego pomiaru. Obejrzano PNG syntetyczny i archiwalny High clear/overcast. Raport i dowody skopiowano do centralnych artefaktów, zgodność 63 SHA-256.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b862-s25`, następnie odbiór istniejącego importu WorldC High clear i overcast według `artifacts/codex-b862-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
