@@ -9,12 +9,11 @@ Frames without enough grass pixels report grass_sat as null.
 Sets with rejected frames report status "partial" and a list of errors.
 The CLI still writes the report and exits with code 2 if any set is partial.
 Comparison requires matching, nonempty sets of measured camera IDs, matching
-native dimensions per ID, structurally valid and fully opaque PNGs, and distinct full-resolution RGB
+native dimensions per ID, structurally valid and fully opaque PNGs, and distinct native RGB
 frames within each directory. Its JSON report contains
 `comparison` and `sets`, even when the comparison is incomplete.
 """
 import argparse
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -23,10 +22,10 @@ import numpy as np
 from PIL import Image
 
 try:
-    from png_opacity import has_transparent_pixels
+    from png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
     from png_structure import validate_png_chunks
 except ModuleNotFoundError:
-    from scripts.png_opacity import has_transparent_pixels
+    from scripts.png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
     from scripts.png_structure import validate_png_chunks
 
 SKIP_PREFIXES = ("cab-", "truck-", "hedge_", "lamp-", "plate-", "trailer-")
@@ -72,9 +71,9 @@ def set_stats(d: Path, *, require_valid_png=False, require_opaque=False, check_d
                     if require_opaque and has_transparent_pixels(source, stream, p):
                         raise ValueError("frame contains transparent or translucent pixels")
                     im = source.convert("RGB")
+                    if check_duplicates:
+                        pixel_key = native_rgb_signature(im, p, is_16bit_png(stream))
             native_size = im.size
-            if check_duplicates:
-                pixel_key = (native_size, hashlib.sha256(im.tobytes()).digest())
             frames[camera_id] = frame_stats(im)
         except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
             errors.append({"camera_id": camera_id, "reason": f"{type(exc).__name__}: {exc}"})

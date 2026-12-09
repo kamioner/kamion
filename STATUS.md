@@ -6123,3 +6123,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby archiwalne w obu pogodach potwierdzają fałszywy duplikat RGB16 przy pokryciu 2/2 → 2/2. Na niezmienionym kodzie trzy regresje dolnego bitu padają, trzy kontrole kopii przechodzą.
 - Następny krok po wdrożeniu wspólnego odcisku to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/scripts/test_png_structure.py`.
+
+- Krok 3. N-2 używa wspólnego native_rgb_signature przed obliczeniem metryk, po kontroli struktury i krycia. ADR 0060 opisuje pełną precyzję odcisku i metryki RGB8.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/scripts/test_png_structure.py`, potem budżety GIS, audio, perf i próba archiwalna po poprawce.

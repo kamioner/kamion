@@ -115,8 +115,8 @@ w `sets`. Samodzielny pomiar bez `--compare` zachowuje dotychczasową listę zes
 ## Aneks B-663 · powielone kadry pod różnymi ID
 
 W trybie `--compare` każdy katalog musi zawierać różne kadry dla różnych ID. Skrypt
-sprawdza wymiary oraz odcisk SHA-256 zdekodowanych pikseli RGB przed skalowaniem do
-pomiaru. Ponowny zapis obrazu z inną kompresją PNG daje ten sam odcisk. Te same
+sprawdza wymiary oraz odcisk natywnych próbek RGB przed skalowaniem do pomiaru.
+Ponowny zapis obrazu z inną kompresją PNG daje ten sam odcisk. Te same
 kadry mogą wystąpić po obu stronach porównania.
 
 Każda grupa powielonych kadrów jest zgłaszana na stderr z katalogiem i listą ID.
@@ -210,8 +210,9 @@ Wspólny odcisk natywnego RGB uznaje RGB8 i RGB16 za ten sam kadr, gdy wymiary
 są zgodne, a każda próbka RGB16 jest dokładnym rozwinięciem próbki RGB8
 przez mnożenie przez 257. Pozostałe kadry RGB16 są porównywane z pełną
 precyzją próbek. Pełna alfa nie wpływa na odcisk. Reguła obowiązuje
-w pomiarach żywopłotu, kontrastu oznakowania i asfaltu oraz w planszach
-audytu mapy. Kontrola krycia poprzedza porównanie w tych trybach.
+w porównaniach N-2 (B-893), w pomiarach żywopłotu, kontrastu oznakowania
+i asfaltu oraz w planszach audytu mapy. Kontrola krycia poprzedza porównanie
+w tych trybach. N-2 nadal przelicza metryki na RGB8.
 
 ## Aneks B-871 · kompletność danych obrazu PNG
 
