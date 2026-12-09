@@ -5478,3 +5478,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. `test-audio.ps1` zaliczył 644 testy w 165,55 s. Zgłoszono istniejące ostrzeżenie Welch w `test_voice_qa.py`.
 - Następny krok. `Push-Location tools/perf`, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests` i `Pop-Location`.
+
+- Krok 7. `tools/perf` zaliczył 288 testów w 22,17 s. WYNIKI.md zawiera macierz przed/po, dowody, propozycje wpisów i procedurę kontroli świeżych kadrów. Kafle do odświeżenia · 0.
+- Następny krok lidera po publikacji #12. `git merge --no-ff codex-b821-s25`, potem odbiór High clear i overcast na istniejącym imporcie według `artifacts/codex-b821-s25/WYNIKI.md`.
