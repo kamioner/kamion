@@ -5777,3 +5777,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby High clear i overcast na kopiach potwierdziły zmianę mediany W-H6 po dodaniu kamer spoza listy oraz zapis 1/2 plansz SBS bez metrics.json mimo błędu drugiej pary. B-418 świadomie rozlicza błąd pełnego wykluczenia w fotometrii. Propozycja dotyczy publikacji w compose.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r224-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts' artifacts/codex-backlog-r224-s25/dowody/proby` po dodaniu próby nadpisania istniejącej planszy SBS.
+
+- Krok 3. Sonda potwierdziła mediany 1,000 → 1,913 i 2,779 oraz nadpisanie 1/3 plików publikacji SBS przy kodzie 1 w obu pogodach. Obejrzano oba PNG przed/po.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_paint_contrast.py tests/gis/test_sbs_gate3.py tests/gis/test_sbs_photometry.py`.
