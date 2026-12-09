@@ -5458,3 +5458,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Na archiwalnych PNG High clear i overcast kontrola zachowała pełne metryki. Obie kopie na każdą pogodę zmieniły kod 0 na 2 i dwa pomiary na dwa statusy duplicate_frame. Obejrzano obie plansze przed/po. Unity, import i przebudowy kafli pominięto zgodnie ze zleceniem.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b819-s25`, potem odbiór High clear i overcast według `artifacts/codex-b819-s25/WYNIKI.md`. Kafle do odświeżenia · 0.
+
+## codex-b821-s25 · natywna alfa bramek światła i asfaltu
+
+- Krok 1. Przeczytano zasady, raport rundy 207 i ADR 0080. Raporty, HANDOVER i historia potwierdzają otwarte B-821. `load_rgb()` nadal sprawdza alfę po konwersji Pillow, mimo że `png_opacity.py` obsługuje natywne próbki.
+- Następny krok po dodaniu regresji. `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b658.py`
