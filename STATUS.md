@@ -5853,3 +5853,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda High clear i overcast: 4 odrzucone podmiany i 4 puste cele, zachowane SHA-256 poprzednich publikacji. Obejrzano PNG przed/po. WYNIKI.md, sondę i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 7 plików.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b863-s25`, potem kontrola Unity High clear i overcast według `artifacts/codex-b863-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-backlog-r230-s25 · nowe luki offline
+
+- Krok 1. Sprawdzono czystą gałąź na bazie `6e524019d`. Przeczytano zasady, standard grafiki i raport rundy 229, który kończy numerację na B-866.
+- Następny krok: `rg --files scripts tools tests | rg 'metrics|audit|contrast|check'` i sprawdzenie kontraktów kandydatów w ADR, backlogu, HANDOVER i raportach.
