@@ -5666,3 +5666,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 217, ADR 0286, przeszukanie HANDOVER i raportów oraz kod potwierdzają, że B-842 pozostaje otwarte. Audyt klipów ma walidator RIFF, a symulator jeszcze go nie wywołuje.
 - Następny krok. Dodać regresje i uruchomić `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 2. Baseline: wszystkie trzy próby ucięcia zwróciły 0 zamiast 1; pozostałe 9 testów zaliczono, w tym WAVEX PCM16 z wyrównanym JUNK.
+- Następny krok. Włączyć walidację z audytu przed dekodowaniem i powtórzyć `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
