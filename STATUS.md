@@ -5610,3 +5610,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio: 654 zaliczone i jedno ostrzeżenie Welch. WYNIKI.md oraz dowody skopiowano do centralnych artefaktów `codex-b831-s25`. Odbiór offline zaliczony. Unity i kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12. `git merge --no-ff codex-b831-s25`, potem kontrola `& ./scripts/gate3-evidence.ps1 -Region bialystok-industrial-c -Tiers High -Lightings clear,overcast -SkipReport -OutDir artifacts/b831-odbior-12` według WYNIKI.md.
+
+## codex-b833-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 214 oraz ADR 0137 i 0142. Sprawdzono HANDOVER, raporty i historię audytu. B-603 i B-721 są w bazie, a B-833 nadal występuje w `clip_audit.py`.
+- Następny krok. Zmienić `tools/audio/clip_audit.py`, uruchomić `git diff --check` i dodać regresje deklaracji manifestu.
+
+- Krok 2. Audyt sprawdza typ i skończoność deklaracji, zachowuje pomiary WAV i zapisuje lokalizację błędu w stderr oraz CSV.
+- Następny krok. Dodać regresje w `tools/audio/tests/test_clip_audit.py`, potem uruchomić `test-audio.ps1`.
+
+- Krok 3. Dodano 26 wariantów regresji CLI. Pełny pakiet audio: 680 zaliczonych, jedno ostrzeżenie Welch w teście GPS.
+- Następny krok. Uruchomić `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a potem testy z `tools/perf`.
+
+- Krok 4. Cztery bramki budżetowe GIS: 77 zaliczonych. Uruchomione z `tools/perf`: 288 zaliczonych.
+- Następny krok. Odtworzyć sondy przed i po przez `test-audio.ps1` i porównać CSV, stderr, kody oraz PNG.
+
+- Krok 5. Sondy przed i po potwierdziły 2/2 wiersze po każdym błędzie deklaracji i zgodność pomiarów WAV. Bank repo: 398 wierszy, 89/89 wpisów, kod 0 i identyczny CSV. Obejrzano trzy PNG. Raport i dowody skopiowano do centralnych artefaktów.
+- Następny krok lidera po publikacji #12. `git diff 1851f6518..codex-b833-s25 -- tools/audio`, potem audyt i odsłuch według `artifacts/codex-b833-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
