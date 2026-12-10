@@ -15,7 +15,7 @@ DENSE_DECK = [(-60, 0), (0, 0), (60, 0)]
 SPARSE_DECK = [(-60, 0), (60, 0)]
 
 
-def export_cameras(main, root, monkeypatch, deck, *, deck_tags=None, route_tags=None):
+def export_cameras(main, root, monkeypatch, deck, *, deck_tags=None, route_tags=None, section=None):
     region = root / "Data" / "Regions" / "probe"
     region.mkdir(parents=True)
     ox, oy = ORIGIN
@@ -23,7 +23,7 @@ def export_cameras(main, root, monkeypatch, deck, *, deck_tags=None, route_tags=
     (region / "gate3_segment.json").write_text('{"ring_fits": {}}', encoding="utf-8")
 
     def edge(edge_id, start, end, points, *, tags, length):
-        attrs = {"oneway": {"v": "no"}, "highway": {"v": "primary"}, "lanes": {"v": 2}}
+        attrs = {"oneway": {"v": "no"}, "highway": {"v": "residential"}, "lanes": {"v": 2}}
         attrs.update({name: {"v": value} for name, value in tags.items()})
         return {
             "id": edge_id, "from": start, "to": end,
@@ -40,8 +40,29 @@ def export_cameras(main, root, monkeypatch, deck, *, deck_tags=None, route_tags=
         edge("deck", "west", "east", deck, tags={"bridge": "yes"} if deck_tags is None else deck_tags, length=120),
         edge("route", "south", "north", lower, tags=route_tags or {}, length=240),
     ]}
+    if section:
+        upper = [(30, -120), (30, 120)]
+        nodes.extend({"id": node_id, "x": ox + x, "y": oy + y}
+                     for node_id, (x, y) in zip(("south-east", "north-east"), upper))
+        # Connect distinct carriageways and encode the return way against travel.
+        graph["edges"].extend([
+            edge("north-link", "north", "north-east", [lower[1], upper[1]], tags={"oneway": "yes"}, length=30),
+            edge("return", "south-east", "north-east", upper, tags={"oneway": "-1"}, length=240),
+            edge("south-link", "south-east", "south", [upper[0], lower[0]], tags={"oneway": "yes"}, length=30),
+        ])
+        # Side roads make the four nodes junctions, keeping the profiled axes straight through their full spans.
+        for node_id, (x, y) in zip(("south", "north", "south-east", "north-east"), [*lower, *upper]):
+            side = x - 30 if x == 0 else x + 30
+            spur = f"{node_id}-spur"
+            nodes.append({"id": spur, "x": ox + side, "y": oy + y})
+            graph["edges"].append(edge(spur, node_id, spur, [(x, y), (side, y)], tags={}, length=30))
+        (region / "overrides.yaml").write_text(json.dumps({"overrides": [
+            {"id": eid, "target": {"edge": eid}, "set": section} for eid in ("route", "return")
+        ]}), encoding="utf-8")
     target = root / "cameras.json"
     with monkeypatch.context() as patch:
+        from roads import pipeline
+        patch.setattr(pipeline, "REGIONS", region.parent)
         patch.setitem(main.__globals__, "REPO", root)
         patch.setitem(main.__globals__, "graph_and_route", lambda *_: (graph, {"graph_nodes": ["south", "north"]}))
         patch.setitem(main.__globals__, "load_height", lambda _: SimpleNamespace(z=lambda *_: 100.0))
@@ -121,6 +142,43 @@ def test_tunnel_and_layer_classification(route_tags, nearby_tags, bridge, seat, 
         assert cameras[camera_id].get("seat") == seat
         assert cameras[camera_id]["pos"] == [side * 1.5, 0.0, height]
         assert cameras[camera_id]["look_at"] == [side * 1.5, side * 30.0, target_height]
+
+
+def test_measured_lane_centres_follow_effective_profile_in_both_directions(tmp_path, monkeypatch):
+    main = runpy.run_path(str(SCRIPT))["main"]
+    from roads import standards
+    # Check the surveyed cross-section before the separate D94 gameplay widening.
+    monkeypatch.setattr(standards, "GAMEPLAY_LANE_WIDEN_M", 0.0)
+    cams, rows = read_cameras(export_cameras(
+        main, tmp_path / "constant", monkeypatch, DENSE_DECK, deck_tags={},
+        route_tags={"oneway": "yes", "lanes": 1},
+        section={"lane_edges": [0.6, 3.95, 7.45, 10.8], "center_offset": -1},
+    ))
+    for direction, edge, axis, sign in (("f", "route", 0, 1), ("r", "return", 30, -1)):
+        for lane, suffix, offset in (("right", "", 4.725), ("left", "l", -2.125)):
+            camera_id = f"au_{direction}{suffix}_s0120"
+            assert cams[camera_id]["pos"][::2] == [axis + sign * offset, 102.5]
+            row = rows[camera_id]
+            assert (row["edge"], row["lane"], row["lanes"], row["width"]) == (edge, lane, "3", "10.8")
+            assert float(row["E"]) == round(cams[camera_id]["pos"][0], 2)
+
+    cams, rows = read_cameras(export_cameras(
+        main, tmp_path / "variable", monkeypatch, DENSE_DECK, deck_tags={},
+        route_tags={"oneway": "yes", "lanes": 1},
+        section={"lane_edges": [0.6, 3.95, 7.45, 10.8, 11.6],
+                 "width": [[0, 11.6], [1, 13.6]], "center_offset": [[0, -0.5], [1, -1.5]]},
+    ))
+    for direction, axis, sign in (("f", 0, 1), ("r", 30, -1)):
+        for s in (80, 120, 160):
+            camera_id = f"au_{direction}_s{s:04d}"
+            row = rows[camera_id]
+            x, y, _ = cams[camera_id]["pos"]
+            t = (120 + sign * y) / 240
+            width = 11.6 + 2 * t
+            offset = 0.5 + t + (7.45 + 10.8) / 2 - width / 2
+            assert row["lanes"] == "3"
+            assert float(row["width"]) == pytest.approx(width, abs=0.002)
+            assert sign * (x - axis) == pytest.approx(offset, abs=0.002)
 
 
 @pytest.mark.parametrize("option", ["--step", "--left-step"])

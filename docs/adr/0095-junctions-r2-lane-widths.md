@@ -88,6 +88,14 @@ jak jechać”. Dowody: `artifacts/junctions-r2/`.
 - Rozwidlenie Andersa → rondo Putry (s 1410–1480): łącznica w606396463 położeniem i szerokością z ortofoto, pasmo P-21
   po lewej stronie łącznicy (obrys z ADR 0093, wtedy niezbudowany).
 
+### Kamery audytu mapy (B-926)
+
+`scripts/map-audit-cameras.py` próbkuje środki pasów z `lane_layout` na osiach i lokalnych szerokościach
+`pipeline.build_network`, po wyrównaniu rozwidleń i zastosowaniu przejść szerokości. Dodatkowe kamery lewego pasa
+powstają na jezdniach jednokierunkowych o co najmniej dwóch efektywnych pasach. Pikietaż biegnie wzdłuż kolejnych
+odcinków pasa w siatce 2 m z pominięciem przerw między odcinkami. Pozycja należy do konkretnej krawędzi. Indeks CSV zawiera jej
+liczbę pasów, szerokość w pozie oraz `chain` i `chain_s_m` do odtworzenia przekroju.
+
 ## Wynik
 Tabela liczb: sekcja „Liczby” niżej (uzupełniana z `roads_qa.json`, `fidelity_qa.json`, `road_consistency_qa.json`,
 `terrain_walls_qa.json`, `swept_*/summary.json`; logi `artifacts/junctions-r2/logs/`).

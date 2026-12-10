@@ -3,17 +3,16 @@
     uv run --project tools/worldgen python scripts/map-audit-cameras.py --region bialystok-industrial-c \
         --out artifacts/map-audit-r9/cameras/audit_cameras.json [--step 20] [--left-step 40]
 
-Read-only inputs: Data/Regions/<id>/region.yaml, roads.graph.json (+ overrides.yaml: effective graph, ADR 0274), route_start.json (graph_nodes), heightmap_2049.r16.
+Read-only inputs: region, effective graph, road overrides, route_start.json (graph_nodes), heightmap_2049.r16.
 Forward = route_start graph path (Kwadrat Park -> DK8/DK19); reverse = shortest drivable path end -> start on the same
-graph (roadgraph.to_digraph, same as export-route.py). Lane: right-most lane centre of the travel direction
-(two-way: lane_w * (lanes/2 - 0.5) right of the centreline; one-way: (lanes-1)/2 * lane_w right), lane_w = width/lanes
-clamped 2.75..3.5 m (export-route.py rule, WORKING_VALUE). Extra "left lane" cameras on multi-lane one-way edges.
+graph (roadgraph.to_digraph, same as export-route.py). Lane centres use the final road axes and widths from
+build_network and the marking layout (ADR 0095). Extra "left lane" cameras on multi-lane one-way sections.
 Format = gate3_cameras.json (Gate3Cameras.cs): driver_eye re-seated 2.5 m above the road collision (task asks ~2.4 m;
 Gate3Cameras.HeightAboveRoad is 2.5, kept), rondo_above re-seated 45 m (task ~40 m). FOV 55 = CameraRig.cabFov.
 Points on or under OSM bridge/positive-layer edges: on a bridge the file U is lifted so the downward raycast starts above the deck;
 within 14 m of another deck's centreline, seat="file" (NMT + 2.5 m) so the camera is not put on the deck.
 Tunnel cameras also use seat="file" at NMT + 2.5 m, and tunnel axes are excluded from the deck search.
-Also writes <out>.index.csv: id, dir, s, E, N, lat, lon, heading, edge, road name, lanes, width.
+Also writes <out>.index.csv, including the effective lane count, local width and station on the associated road chain.
 """
 from __future__ import annotations
 
@@ -84,6 +83,79 @@ def load_height(region):
     raise SystemExit("heightmap_2049.r16 not found")
 
 
+def chain_sections(net):
+    """Index edge spans on the final axes, after the network's realignments and resampling."""
+    spans = {}
+    for chain in net.chains:
+        stations = chain.line.s
+        cuts = np.flatnonzero(np.diff(chain.sec_idx)) + 1
+        boundaries = (stations[cuts - 1] + stations[cuts]) / 2
+        for i, start, end in zip(np.r_[0, cuts], np.r_[0.0, boundaries], np.r_[boundaries, chain.length]):
+            sec = net.sec_list[chain.sec_idx[i]]
+            spans[sec.edge_id] = chain, start, end, bool(chain.meta["rev"][i])
+    return spans
+
+
+def lane_centre(sec, hw, travel, direction, lane):
+    from roads.markings import lane_layout
+
+    centres = lane_layout(sec, hw, travel)[2][direction]
+    return centres[lane] if centres else -travel * hw / 2
+
+
+def lane_samples(path, graph, edges, origin, net, spans, which):
+    """Sample each lane piece on the 2 m route grid, keeping its edge and cross-section together."""
+    from roads.geom import Polyline, cumlen
+    from roads.network import edge_section
+
+    route_s = 0.0
+    next_s = 0
+    samples = []
+    for u, v in zip(path, path[1:]):
+        edge = edges[graph[u][v]["id"]]
+        eid = edge["id"]
+        forward = (edge["from"] == u) != (edge["attrs"]["oneway"]["v"] == "-1")
+        if eid in spans:
+            chain, start, end, reversed_edge = spans[eid]
+            sec = net.sections[eid]
+            line = chain.line
+            stations = np.r_[start, line.s[(line.s > start) & (line.s < end)], end]
+            widths = chain.hw_at(stations)
+            chain_id = chain.id
+        else:
+            # The graph can include short links filtered out of the generated network.
+            sec = net.sections[eid] if eid in net.sections else edge_section(edge)
+            points = np.asarray(edge["geometry"], float) - origin
+            if len(points) < 2:
+                continue
+            reversed_edge = edge["attrs"]["oneway"]["v"] == "-1"
+            line = Polyline(points)
+            stations = line.s
+            widths = np.full(len(stations), sec.width / 2)
+            chain_id = None
+
+        travel = 1 if forward != reversed_edge else -1
+        if travel < 0:
+            stations, widths = stations[::-1], widths[::-1]
+        direction = "fwd" if sec.oneway or travel > 0 else "bwd"
+        multilane = sec.oneway and sec.lanes >= 2
+        lane = 0 if which == "left" and multilane else -1
+        offsets = [lane_centre(sec, hw, travel, direction, lane) for hw in widths]
+        lane_s = cumlen(line.offset_point(stations, offsets))
+        end_s = route_s + lane_s[-1]
+        # A camera at a join belongs to the outgoing piece. Never interpolate a pose across a gap between lanes.
+        while next_s < end_s:
+            local_s = next_s - route_s
+            station = float(np.interp(local_s, lane_s, stations))
+            hw = float(np.interp(local_s, lane_s, widths))
+            lat = lane_centre(sec, hw, travel, direction, lane)
+            p = line.offset_point(station, lat)
+            samples.append((p, eid, multilane, sec.lanes, 2 * hw, chain_id, station))
+            next_s += GRID_STEP_M
+        route_s = end_s
+    return samples
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", default="bialystok-industrial-c")
@@ -97,12 +169,15 @@ def main() -> int:
     import networkx as nx
     import roadgraph
     from pyproj import Transformer
+    from roads import pipeline
     from shapely.geometry import LineString, Point
 
     rdir = REPO / "Data" / "Regions" / a.region
     region = yaml.safe_load((rdir / "region.yaml").read_text(encoding="utf-8"))
     graph, route = graph_and_route(a.region, rdir)
     ox, oy = region["origin"]["x"], region["origin"]["y"]
+    net, _, _, _ = pipeline.build_network(a.region, graph)
+    spans = chain_sections(net)
     H = load_height(region)
     tr = Transformer.from_crs("EPSG:2180", "EPSG:4326", always_xy=True)
     edges = {e["id"]: e for e in graph["edges"]}
@@ -124,38 +199,6 @@ def main() -> int:
     def ground(p):
         return H.z(p[0] + ox, p[1] + oy)
 
-    def lane_geom(path, which):
-        """which = 'right' | 'left'. Returns resampled points (2 m), per-point edge id, per-point flag multilane-oneway."""
-        pts, eid, ml = [], [], []
-        for u, v in zip(path, path[1:]):
-            e = edges[g[u][v]["id"]]
-            geo = e["geometry"] if e["from"] == u else e["geometry"][::-1]
-            P = np.array([(x - ox, y - oy) for x, y in geo], dtype=float)
-            at = e["attrs"]
-            oneway = at["oneway"]["v"] != "no"
-            lanes = max(1, int(at.get("lanes", {}).get("v", 2) or 2))
-            width = at.get("width", {}).get("v")
-            lane_w = min(3.5, max(2.75, (float(width) / lanes) if width else 3.0))
-            if oneway:
-                off = (lanes - 1) / 2.0 * lane_w * (1 if which == "right" else -1)
-            else:
-                per = max(1, lanes // 2)
-                off = lane_w * (per - 0.5) if which == "right" else lane_w * 0.5
-            if off:
-                T = np.gradient(P, axis=0)
-                T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-9)
-                P = P + np.stack([T[:, 1], -T[:, 0]], axis=1) * off
-            for i, p in enumerate(P):
-                if pts and i == 0 and np.hypot(*(np.array(pts[-1]) - p)) < 0.5:
-                    continue
-                pts.append(p.tolist()); eid.append(e["id"]); ml.append(oneway and lanes >= 2)
-        P = np.array(pts)
-        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
-        si = np.arange(0.0, s[-1], GRID_STEP_M)
-        R = np.stack([np.interp(si, s, P[:, 0]), np.interp(si, s, P[:, 1])], axis=1)
-        idx = np.clip(np.searchsorted(s, si, side="right") - 1, 0, len(eid) - 1)
-        return R, [eid[i] for i in idx], [ml[i] for i in idx]
-
     cams, rows = [], []
 
     def add(cid, kind, pos, pos_u, look, look_u, fov, note, seat=None, meta=None):
@@ -166,7 +209,8 @@ def main() -> int:
         cams.append(d)
         lon, lat = tr.transform(pos[0] + ox, pos[1] + oy)
         hd = (math.degrees(math.atan2(look[0] - pos[0], look[1] - pos[1])) + 360) % 360
-        r = {"id": cid, "kind": kind, "E": round(pos[0], 2), "N": round(pos[1], 2), "lat": round(lat, 6), "lon": round(lon, 6),
+        r = {"id": cid, "kind": kind, "E": round(float(d["pos"][0]), 2), "N": round(float(d["pos"][1]), 2),
+             "lat": round(lat, 6), "lon": round(lon, 6),
              "heading_deg": round(hd, 1)}
         r.update(meta or {})
         rows.append(r)
@@ -181,19 +225,19 @@ def main() -> int:
 
     for dtag, path in (("f", fwd_path), ("r", rev_path)):
         for which, step in (("right", a.step), ("left", a.left_step)):
-            R, E, ML = lane_geom(path, which)
-            n = len(R)
-            k = 0
+            samples = lane_samples(path, g, edges, (ox, oy), net, spans, which)
+            n = len(samples)
             for i in range(0, n, step // GRID_STEP_M):
-                if which == "left" and not ML[i]:
+                p, eid, multilane, lanes, width, chain_id, station = samples[i]
+                if which == "left" and not multilane:
                     continue
                 j = min(n - 1, i + int(LOOK_AHEAD / GRID_STEP_M))
                 if j - i < 5:
                     continue
-                p, la = R[i], R[j]
-                e = edges[E[i]]; at = e["attrs"]
-                in_tunnel = E[i] in tunnels
-                bs = None if in_tunnel else bridge_state(p, E[i])
+                la = samples[j][0]
+                at = edges[eid]["attrs"]
+                in_tunnel = eid in tunnels
+                bs = None if in_tunnel else bridge_state(p, eid)
                 pu, lu, seat = ground(p) + EYE, ground(la) + 1.2, None
                 if bs == "on":
                     pu += 12.0; lu += 12.0
@@ -202,9 +246,10 @@ def main() -> int:
                 s = float(i * GRID_STEP_M)
                 cid = f"au_{dtag}{'l' if which == 'left' else ''}_s{int(s):04d}"
                 add(cid, "driver_eye", p, pu, la, lu, FOV_CAB,
-                    f"audit r9 {'forward' if dtag == 'f' else 'reverse'} {which} lane s={s:.0f} m, edge {E[i]}" + (f", bridge:{bs}" if bs else ""),
-                    seat, {"dir": dtag, "lane": which, "s_m": s, "edge": E[i], "name": at.get("name", {}).get("v", ""),
-                           "highway": at["highway"]["v"], "lanes": at.get("lanes", {}).get("v"), "width": at.get("width", {}).get("v"),
+                    f"audit r9 {'forward' if dtag == 'f' else 'reverse'} {which} lane s={s:.0f} m, edge {eid}" + (f", bridge:{bs}" if bs else ""),
+                    seat, {"dir": dtag, "lane": which, "s_m": s, "edge": eid, "name": at.get("name", {}).get("v", ""),
+                           "highway": at["highway"]["v"], "lanes": lanes, "width": round(width, 3),
+                           "chain": chain_id, "chain_s_m": round(station, 3) if chain_id else None,
                            "turn_lanes": at.get("turn:lanes", {}).get("v"), "bridge": bs or ""})
 
     # top-down cameras over junction nodes (degree >= 3) of both paths, merged within 35 m
