@@ -13,6 +13,69 @@ from PIL import Image, ImageDraw
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "runoff_ab.py"
 
 
+def visible_direction(horizontal, vertical, ratio):
+    return {
+        "visible_horizontal_energy": horizontal,
+        "visible_vertical_energy": vertical,
+        "visible_vert_ratio": ratio,
+    }
+
+
+@pytest.mark.parametrize("transpose", [False, True])
+@pytest.mark.parametrize(
+    ("background_delta", "full_ratio", "transposed_full_ratio"),
+    [(0, 10.0, 0.1), (-10, 0.08, 11.85), (2, 0.34, 2.98)],
+    ids=["control", "brightening", "below-threshold"],
+)
+def test_runoff_cli_direction_ignores_subthreshold_background(
+    tmp_path, transpose, background_delta, full_ratio, transposed_full_ratio
+):
+    on, off = tmp_path / "on", tmp_path / "off"
+    on.mkdir()
+    off.mkdir()
+    delta = np.zeros((172, 280), dtype=np.int16)
+    delta[26:146, 22:34] = 20
+    for row in range(14, 154, 8):
+        delta[row:row + 4, 62:266] = background_delta
+    if transpose:
+        delta = delta.T
+    Image.fromarray((150 - delta).astype(np.uint8)).save(on / "probe.png")
+    Image.new("L", delta.shape[::-1], 150).save(off / "probe.png")
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off), "probe"],
+        capture_output=True, text=True, check=True,
+    )
+    assert result.stderr == ""
+    name, payload = result.stdout.strip().split(" ", 1)
+    assert name == "probe"
+    assert json.loads(payload) == {
+        "px_ge3": 1440,
+        "p99_dark": 20.0,
+        "vert_ratio": transposed_full_ratio if transpose else full_ratio,
+        "top_share": 0.5,
+        **(visible_direction(480, 4800, 0.1) if transpose else visible_direction(4800, 480, 10.0)),
+    }
+
+
+def test_runoff_cli_direction_is_undefined_for_uniform_visible_darkening(tmp_path):
+    on, off = tmp_path / "on", tmp_path / "off"
+    on.mkdir()
+    off.mkdir()
+    Image.new("L", (8, 8), 120).save(on / "probe.png")
+    Image.new("L", (8, 8), 140).save(off / "probe.png")
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off), "probe"],
+        capture_output=True, text=True, check=True,
+    )
+    assert result.stderr == ""
+    assert json.loads(result.stdout.split(" ", 1)[1]) == {
+        "px_ge3": 64, "p99_dark": 20.0, "vert_ratio": 0.0, "top_share": 0.5,
+        **visible_direction(0, 0, None),
+    }
+
+
 @pytest.mark.parametrize("background", [153, 154])
 @pytest.mark.parametrize(
     ("delta_rgb", "expected_pixels", "expected_p99"),
@@ -43,25 +106,31 @@ def test_runoff_cli_uses_exact_luminance_threshold(tmp_path, background, delta_r
     name, payload = result.stdout.strip().split(" ", 1)
     assert name == "probe"
     assert result.stderr == ""
+    delta = (2126 * delta_rgb[0] + 7152 * delta_rgb[1] + 722 * delta_rgb[2]) * 257
     assert json.loads(payload) == {
         "px_ge3": expected_pixels,
         "p99_dark": expected_p99,
         "vert_ratio": 6.67,
         "top_share": 0.5 if expected_pixels else 0.0,
+        **(visible_direction(40 * delta / 2_570_000, 6 * delta / 2_570_000, 6.67)
+           if expected_pixels else visible_direction(0, 0, None)),
     }
 
 
 @pytest.mark.parametrize(
-    ("camera", "streak", "ratio", "top_share"),
+    ("camera", "streak", "ratio", "top_share", "horizontal", "vertical"),
     [
-        ("interior_horizontal", (2, 3, 4, 3), 0.33, 1.0),
-        ("interior_vertical", (3, 2, 3, 4), 3.0, 0.67),
-        ("bottom_edge", (2, 7, 4, 7), 0.67, 1.0),
-        ("right_edge", (7, 2, 7, 4), 1.5, 0.67),
-        ("zero_vertical_energy", (7, 0, 7, 7), 160_000_000.0, 0.5),
+        ("interior_horizontal", (2, 3, 4, 3), 0.33, 1.0, 40, 120),
+        ("interior_vertical", (3, 2, 3, 4), 3.0, 0.67, 120, 40),
+        ("bottom_edge", (2, 7, 4, 7), 0.67, 1.0, 40, 60),
+        ("right_edge", (7, 2, 7, 4), 1.5, 0.67, 60, 40),
+        ("zero_vertical_energy", (7, 0, 7, 7), 160_000_000.0, 0.5, 160, 0),
+        ("zero_horizontal_energy", (0, 7, 7, 7), 0.0, 1.0, 0, 160),
     ],
 )
-def test_runoff_cli_measures_all_in_frame_neighbors(tmp_path, camera, streak, ratio, top_share):
+def test_runoff_cli_measures_all_in_frame_neighbors(
+    tmp_path, camera, streak, ratio, top_share, horizontal, vertical
+):
     on, off = tmp_path / "on", tmp_path / "off"
     on.mkdir()
     off.mkdir()
@@ -78,10 +147,11 @@ def test_runoff_cli_measures_all_in_frame_neighbors(tmp_path, camera, streak, ra
     assert name == camera
     assert result.stderr == ""
     assert json.loads(payload) == {
-        "px_ge3": 8 if camera == "zero_vertical_energy" else 3,
+        "px_ge3": 8 if not (horizontal and vertical) else 3,
         "p99_dark": 20.0,
         "vert_ratio": ratio,
         "top_share": top_share,
+        **visible_direction(horizontal, vertical, ratio if vertical else None),
     }
 
 
@@ -103,7 +173,10 @@ def test_runoff_top_share_is_invariant_when_disjoint_streaks_share_columns(tmp_p
         [sys.executable, "-B", str(SCRIPT), str(on), str(off)],
         capture_output=True, text=True, check=True,
     )
-    expected = {"px_ge3": 24, "p99_dark": 20.0, "vert_ratio": 1.33, "top_share": 0.50}
+    expected = {
+        "px_ge3": 24, "p99_dark": 20.0, "vert_ratio": 1.33, "top_share": 0.50,
+        **visible_direction(320, 240, 1.33),
+    }
     assert result.stderr == ""
     assert [line.split(" ", 1)[0] for line in result.stdout.splitlines()] == ["aligned", "offset"]
     for line in result.stdout.splitlines():
@@ -226,6 +299,7 @@ def test_runoff_cli_reports_corrupt_path_and_keeps_valid_metrics(runoff_pair, si
     assert name == camera
     assert json.loads(payload) == {
         "px_ge3": 264, "p99_dark": 25.0, "vert_ratio": 9.78, "top_share": 0.5,
+        **visible_direction(4400, 450, 9.78),
     }
     diagnostic, = result.stderr.splitlines()
     bad_path = on.parent / side / f"{broken}.png"
@@ -298,7 +372,10 @@ def test_runoff_cli_checks_dimensions_and_keeps_valid_metrics(tmp_path):
     Image.new("L", frame.size, 100).save(off / "c_valid.png")
 
     # Darkening rows [2, 3, 4] and [0, -3, 10]: horizontal 1+1+3+13, vertical 2+6+6.
-    expected = {"px_ge3": 3, "p99_dark": 9.9, "vert_ratio": 1.29, "top_share": 0.41}
+    expected = {
+        "px_ge3": 3, "p99_dark": 9.9, "vert_ratio": 1.29, "top_share": 0.41,
+        **visible_direction(14, 9, 1.56),
+    }
     valid = subprocess.run(
         [sys.executable, "-B", str(SCRIPT), str(on), str(off), "c_valid"],
         capture_output=True, text=True, check=True,
@@ -349,6 +426,7 @@ def test_runoff_cli_rejects_non_opaque_frames_and_keeps_valid_pairs(runoff_pair,
     assert name == camera
     assert json.loads(payload) == {
         "px_ge3": 264, "p99_dark": 25.0, "vert_ratio": 9.78, "top_share": 0.5,
+        **visible_direction(4400, 450, 9.78),
     }
     assert result.stderr.splitlines() == [
         f"{case}: non-opaque {side} PNG {on.parent / side / (case + '.png')}: "
@@ -376,6 +454,7 @@ def test_runoff_cli_accepts_opaque_rgba_and_unused_palette_transparency(runoff_p
     assert name == camera
     assert json.loads(payload) == {
         "px_ge3": 264, "p99_dark": 25.0, "vert_ratio": 9.78, "top_share": 0.5,
+        **visible_direction(4400, 450, 9.78),
     }
 
 
@@ -427,10 +506,13 @@ def test_runoff_cli_measures_native_samples(runoff_pair, on_bits, off_bits, delt
         "p99_dark": 3.0 if accepted else 0.0,
         "vert_ratio": 4.0 if delta else 0.0,
         "top_share": 0.5 if accepted else 0.0,
+        **(visible_direction(144 * delta / 257, 36 * delta / 257, 4.0)
+           if accepted else visible_direction(0, 0, None)),
     }
     assert second.split(" ", 1)[0] == independent
     assert json.loads(second.split(" ", 1)[1]) == {
         "px_ge3": 264, "p99_dark": 25.0, "vert_ratio": 9.78, "top_share": 0.5,
+        **visible_direction(4400, 450, 9.78),
     }
 
 
@@ -476,7 +558,10 @@ def test_runoff_cli_measures_native_grayscale_samples(tmp_path):
         capture_output=True, text=True, check=True,
     )
     assert result.stderr == ""
-    assert json.loads(result.stdout.split(" ", 1)[1])["px_ge3"] == 1
+    metrics = json.loads(result.stdout.split(" ", 1)[1])
+    assert metrics["px_ge3"] == 1
+    assert metrics["visible_horizontal_energy"] == metrics["visible_vertical_energy"] == 3.0
+    assert metrics["visible_vert_ratio"] == 1.0
 
 
 @pytest.mark.parametrize("side", ["on", "off"])
@@ -568,6 +653,7 @@ def test_runoff_cli_rejects_all_cameras_sharing_a_frame(runoff_pair, copied_side
     assert name == independent
     assert json.loads(payload) == {
         "px_ge3": 0, "p99_dark": 0.0, "vert_ratio": 0.0, "top_share": 0.0,
+        **visible_direction(0, 0, None),
     }
     diagnostics = result.stderr.splitlines()
     assert len(diagnostics) == len(copied_sides)
@@ -607,6 +693,7 @@ def test_runoff_cli_rejects_cross_role_copies(runoff_pair, target_role, mode, ex
     assert name == independent
     assert json.loads(payload) == {
         "px_ge3": 0, "p99_dark": 0.0, "vert_ratio": 0.0, "top_share": 0.0,
+        **visible_direction(0, 0, None),
     }
 
 

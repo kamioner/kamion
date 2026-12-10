@@ -132,6 +132,13 @@ either. What was wrong and what is in place now (evidence `artifacts/world-fixes
   `on` and `off`. When a match spans different camera IDs, every affected pair is omitted, the diagnostic
   lists the roles, IDs and paths, and the batch returns status 1. Identical frames for one camera remain
   valid and yield zero difference.
+- Run-off A/B (B-966) also measures the direction of visible streaks. It zeroes pixels outside the
+  existing native `px_ge3` mask before differencing in-frame neighbors. The sums of absolute
+  differences along X and Y in 8-bit luminance levels are `visible_horizontal_energy` and
+  `visible_vertical_energy`. Their ratio is `visible_vert_ratio`. If both energies are zero,
+  the ratio is JSON `null` for lack of directional variation. If only the vertical energy is zero,
+  the ratio is also `null` and the positive horizontal energy identifies vertical structures
+  with variation only along X. The original `vert_ratio` continues to describe the full A/B field.
 - **Measured (editor, 2340 x 1080, tile C, gate3 + control cameras; `artifacts/world-fixes/wires-streaks-v2/`):** wire
   gaps > 2 px against sky / light background: 0 on Low and High, overcast and clear (13.4-16.8 k wire px in 10-11
   frames each). Remaining gaps (2-11 per tier/light, < 3 levels) are where the dark conductor crosses dark foliage,
