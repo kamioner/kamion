@@ -6927,3 +6927,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b970-s25
 - Przeczytano zasady, ADR 0240 i rundę 290. W HANDOVER, raportach i historii kodu brak wdrożenia B-970. Lokalny pomiar przed zmianą obejmuje cztery próbki GLB i dwa wysięgniki.
 - Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py`.
+- Audyt zapisuje status i piksele czterech azymutów, liczność mediany i wartości null przy pustym rastrze. Regresje audytu 222/222. Ścisłe kody na sondach 3/4 i 0/4 zmieniły się z 0 na 2. Kontrolna płyta, płyta ustawiona krawędzią i wysięgniki nadal zwracają 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
