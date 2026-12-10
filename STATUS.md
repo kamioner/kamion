@@ -6356,3 +6356,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po obejrzeniu plansz i zapisaniu raportu: `Copy-Item -LiteralPath 'artifacts/codex-b908-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
 - Krok 6. Obejrzano cztery plansze High clear/overcast przed i po. Opublikowano WYNIKI.md w katalogu centralnym, sprawdzono SHA-256 96 plików i 13 linków. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b908-odbior`, następnie kontrola DrivingLab według WYNIKI.md.
+
+## codex-b910-s25 · B-910
+
+- Krok 1. Przeczytano zasady, ADR 0260/0261/0266 i raport rundy 256. HANDOVER, raporty i historia nie pokazują wdrożenia. Parser nadal ocenia `isEditor` po prawdziwości wartości i pomija `platform`.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b910-s25/proba.py przed`.
