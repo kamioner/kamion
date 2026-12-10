@@ -6346,3 +6346,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport rundy 255, HANDOVER i historia potwierdzają otwarte B-909. Eksport Unity liczy braki UV0 w zbiorze `checked`, a raport dotąd odczytuje licznik bez walidacji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gate3/test_editor_renders.py -k missing_uv0_counter`.
+
+- Krok 2. Dziewięć regresji CLI odtworzyło usterkę po wcześniejszym PASS w tym samym katalogu. Osiem wadliwych wartości dało kod 0. Brak pola dał traceback i pozostawił stary raport.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gate3`.
