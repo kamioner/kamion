@@ -6583,3 +6583,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline zaliczony. D3D 394, GIS 77, tools/perf 298, audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono 80 plików SHA-256 oraz 13 odsyłaczy. Świeże Unity High clear/overcast i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b934-s25`, potem uruchomić sondę odbiorczą z `artifacts/codex-b934-s25/WYNIKI.md`.
+
+## codex-b936-s25 — B-936, typ znacznika przejazdu
+
+- Krok 1. Sprawdzono instrukcje, ADR 0074, 0229, 0231 i 0262, HANDOVER oraz raporty. Runda 269 odtworzyła błąd, a eksporter nadal używa prawdziwości wartości w Pythonie.
+- Następny krok po dodaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py -k no_standalone_start`.
