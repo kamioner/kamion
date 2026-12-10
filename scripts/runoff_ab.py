@@ -12,8 +12,9 @@ Without camera IDs, PNGs on either side determine which cameras to check.
 If neither directory contains camera PNGs, the command reports both paths and exits with status 1.
 Missing, unreadable or non-opaque PNGs and pairs with different dimensions are reported on stderr.
 Both roles must pass PNG chunk validation before decoding.
-Both roles must be opaque at the native PNG bit depth before conversion to RGB for measurement.
-Among valid pairs, identical RGB frames under distinct camera IDs on the same side
+Both roles must be opaque at the native PNG bit depth. RGB samples are measured on
+a common 16-bit scale, with 8-bit values expanded exactly.
+Among valid pairs, identical RGB samples under distinct camera IDs on the same side
 are reported on stderr, and all affected pairs are rejected.
 Valid pairs still produce metrics, and the command exits with status 1 if any pair
 was rejected.
@@ -27,14 +28,15 @@ import numpy as np
 from PIL import Image
 
 try:
-    from png_opacity import has_transparent_pixels
+    from png_opacity import has_transparent_pixels, is_16bit_png, read_native_rgb16
     from png_structure import validate_png_chunks
 except ModuleNotFoundError:
-    from scripts.png_opacity import has_transparent_pixels
+    from scripts.png_opacity import has_transparent_pixels, is_16bit_png, read_native_rgb16
     from scripts.png_structure import validate_png_chunks
 
 
-LUMA_SCALE = 10_000
+RGB8_TO_RGB16 = 257
+LUMA_SCALE = 10_000 * RGB8_TO_RGB16  # Integer Rec.709 units per sRGB8 level.
 
 
 def read_rgb(p, role):
@@ -45,18 +47,21 @@ def read_rgb(p, role):
             with Image.open(stream, formats=("PNG",)) as image:
                 image.load()
                 if not has_transparent_pixels(image, stream, p):
+                    if is_16bit_png(stream):
+                        return read_native_rgb16(p)
                     if image.mode == "P" and "transparency" in image.info:
                         # Pillow expects palette transparency to go through RGBA.
                         image = image.convert("RGBA")
-                    return image.convert("RGB")
+                    rgb = np.asarray(image.convert("RGB"), dtype=np.uint16)
+                    return rgb.transpose(2, 0, 1) * RGB8_TO_RGB16
     except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
         raise ValueError(f"cannot read {role} PNG {p}: {exc}") from exc
     raise ValueError(f"non-opaque {role} PNG {p}: expected a fully opaque frame")
 
 
 def luminance_units(rgb):
-    a = np.asarray(rgb, dtype=np.int32)
-    return 2126 * a[..., 0] + 7152 * a[..., 1] + 722 * a[..., 2]
+    r, g, b = rgb.astype(np.int32)
+    return 2126 * r + 7152 * g + 722 * b
 
 
 def measure(on, off):
@@ -99,9 +104,11 @@ def main():
             continue
         try:
             on, off = read_rgb(a, "on"), read_rgb(b, "off")
-            if on.size != off.size:
+            if on.shape != off.shape:
+                _, on_height, on_width = on.shape
+                _, off_height, off_width = off.shape
                 raise ValueError(
-                    f"image dimensions differ (on {on.width}x{on.height}, off {off.width}x{off.height})"
+                    f"image dimensions differ (on {on_width}x{on_height}, off {off_width}x{off_height})"
                 )
         except ValueError as exc:
             print(f"{cam}: {exc}", file=sys.stderr)
@@ -109,7 +116,7 @@ def main():
             continue
         metrics_by_camera[cam] = measure(on, off)
         for side, path, frame in (("on", a, on), ("off", b, off)):
-            key = (frame.size, sha256(frame.tobytes()).digest())
+            key = (frame.shape, sha256(frame.tobytes()).digest())
             frames_by_side[side].setdefault(key, []).append((cam, path))
 
     duplicates = set()
