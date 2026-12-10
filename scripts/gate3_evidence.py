@@ -29,9 +29,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 try:
-    from png_opacity import alpha_minimum, native_rgb_signature
+    from png_opacity import alpha_minimum, frame_rgb8, native_rgb_signature
 except ModuleNotFoundError:
-    from scripts.png_opacity import alpha_minimum, native_rgb_signature
+    from scripts.png_opacity import alpha_minimum, frame_rgb8, native_rgb_signature
 
 # ---------------------------------------------------------------- thresholds (WORKING_VALUE)
 ALBEDO_LO, ALBEDO_HI = 30, 240          # docs/06 section 2: sRGB albedo range (no pure black / pure white)
@@ -609,14 +609,6 @@ def check_ground(audit: dict) -> dict:
 
 
 # ---------------------------------------------------------------- frame exposure (W-N10)
-def frame_rgb8(im: Image.Image) -> Image.Image:
-    if im.format == "PNG" and im.mode == "I;16":
-        samples = np.asarray(im, dtype=np.uint32)
-        gray = ((samples + 128) // 257).astype(np.uint8)
-        return Image.fromarray(gray).convert("RGB")
-    return im if im.mode == "RGB" else im.convert("RGB")
-
-
 def frame_exposure(im, interior: bool = False) -> dict:
     """p50 luma and share of pixels < FRAME_DARK_LUMA of one frame (PIL image or HxWx3/4 array, sRGB 0..255)."""
     a = np.asarray(frame_rgb8(im) if isinstance(im, Image.Image) else im, dtype=np.float64)[..., :3]

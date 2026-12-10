@@ -6750,3 +6750,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Odtworzono biel L16 w pełnym CLI historycznym w obu pogodach: luma 255,000, L1 histogramów 2,000. Oba trafione klucze tRNS zatrzymały publikację kodem 1.
 - Następny krok po wdrożeniu i dopisaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_gate3.py`.
+
+- Krok 3. Wspólna konwersja Gate 3 i SBS zaokrągla próbki w uint32 po kontroli krycia. Regresje sprawdzają oba tryby, obie pogody, progi zaokrąglenia, SHA i tRNS. Zestaw test_sbs_gate3: 100 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r279-s25/proba.py' artifacts/codex-b951-s25/dowody/po 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r228-s25/dowody/proby/sbs' --expect fixed`.

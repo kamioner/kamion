@@ -22,7 +22,7 @@ from shapely.geometry import LineString, Point
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.png_opacity import has_transparent_pixels
+from scripts.png_opacity import frame_rgb8, has_transparent_pixels
 
 REGION = ROOT / 'Data/Regions/bialystok-industrial-c'
 OUTPUT = ROOT / 'artifacts/sbs-gate3'
@@ -544,7 +544,8 @@ def _stage_composition(render_dir, staging, include_rejected, historical, inputs
                 raise ValueError(f"aspect mismatch: {r['camera']}; render at photo aspect ratio")
             if has_transparent_pixels(dst, stream, render):
                 raise ValueError(f"render must be fully opaque: {r['camera']}: {render}")
-            left,right=src.convert('RGB'),dst.convert('RGB')
+            dst.load()
+            left,right=src.convert('RGB'),frame_rgb8(dst)
         render_digest=hashlib.sha256(render.read_bytes()).hexdigest()
         observed_photo_sha=hashlib.sha256((ROOT/r.get('comparison_photo',r['photo'])).read_bytes()).hexdigest()
         lighting=matching[0].get('lighting') if captures else None

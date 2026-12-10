@@ -95,6 +95,8 @@ Kompletna atrybucja z niepełnym powiązaniem SHA pozostaje dostępna jako `UNVE
 
 Kompozytor wymaga pełnego krycia każdego piksela renderu przed konwersją RGB i kwalifikacją adnotacji. Wspólny walidator sprawdza natywną głębię alfa i użycie klucza przezroczystości. Błąd wskazuje kamerę i ścieżkę renderu. Odrzucona para nie otrzymuje nowej planszy ani wpisu w metrykach. Reguła obowiązuje również w trybie historycznym.
 
+B-951. Po kontroli krycia kompozytor zaokrągla próbki szarego PNG L16 do RGB8 przez `(v + 128) // 257` w arytmetyce 32-bitowej. Plansza i fotometria korzystają z tych samych pikseli RGB8. Capture i adnotacje nadal wiążą się z SHA-256 bajtów pliku źródłowego.
+
 ## Publikacja kompozycji SBS (B-856)
 
 `compose` przygotowuje wszystkie plansze PNG i `metrics.json` w katalogu tymczasowym na tym samym woluminie co wynik. Dopiero po przygotowaniu całego zestawu podmienia plansze, usuwa stare plansze odrzuconych póz i podmienia metryki. Błąd pary na etapie przygotowania pozostawia wcześniej opublikowane pliki z tymi samymi SHA-256. Pełne wykluczenie pikseli daje kod 1 i wskazuje kamerę oraz panel `photo` lub `render`.

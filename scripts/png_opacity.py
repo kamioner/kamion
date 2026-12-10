@@ -1,9 +1,18 @@
-"""Inspect native PNG samples for opacity and RGB identity."""
+"""Inspect native PNG samples and convert renders to RGB8 for display and measurement."""
 
 import warnings
 from hashlib import sha256
 
 import numpy as np
+from PIL import Image
+
+
+def frame_rgb8(im: Image.Image) -> Image.Image:
+    if im.format == "PNG" and im.mode == "I;16":
+        samples = np.asarray(im, dtype=np.uint32)
+        gray = ((samples + 128) // 257).astype(np.uint8)
+        return Image.fromarray(gray).convert("RGB")
+    return im if im.mode == "RGB" else im.convert("RGB")
 
 
 def has_transparent_pixels(image, stream, path):
