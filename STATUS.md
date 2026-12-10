@@ -6899,3 +6899,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Metryka zwraca null przy braku par i publikuje licznik par. Regresje obejmują pas 1 px, utratę sąsiedztwa podczas skalowania i jednolitą próbkę. Fotometria SBS: 67 PASS.
 - Następny krok — uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_gate3.py tests/gis/test_sbs_report.py tests/gis/test_sbs_pairs.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i porównać archiwalne PNG.
+
+- Krok 3. Sonda porównała 8 prób na archiwalnych kadrach High. Gradienty 9 px są zgodne z rundą 287. W obu pogodach pas 1 px ma 0 par, a pas 2 px traci 1179 par podczas skalowania. Obejrzano obie plansze.
+- Następny krok — uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_gate3.py tests/gis/test_sbs_report.py tests/gis/test_sbs_pairs.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
