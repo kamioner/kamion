@@ -6243,3 +6243,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Obejrzano obie plansze 764 × 714. Po zmianie panel wadliwy sygnalizuje niepełne krycie, a panel drugiej pogody pozostaje czytelny. Launcher przechodzi parsowanie PowerShell.
 - Następny krok po zakończeniu bieżących testów: `Get-ChildItem artifacts/codex-b900-s25 -Filter '*.exit' | Get-Content` i publikacja WYNIKI.md z logami.
+
+- Krok 6. Pełny zestaw Gate 3: 415 zaliczonych, 6 pominiętych z powodu wymogu hosta POSIX. W tej samej sesji na pierwszym planie trwa kolejny zestaw QA/GIS, następnie perf i audio.
+- Następny krok: `Get-Content artifacts/codex-b900-s25/qa-gis.log,artifacts/codex-b900-s25/perf.log,artifacts/codex-b900-s25/audio.log -Tail 8` po zakończeniu bieżącego procesu.
