@@ -6950,3 +6950,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Audio zaliczyło 726/726 przez skrypt rundy 16 (jedno ostrzeżenie Welcha). Sonda High clear/overcast potwierdziła 0/4/9 i 0/2/5 oraz kod 2 i zachowane 9/9 SHA-256 dla każdego z trzech ponowień. Obcy plik zachował 1/1 SHA-256, para doraźna 0/1/3.
 - Obejrzano cztery PNG. Zweryfikowano centralną kopię 135 plików przez SHA-256 i 16 odsyłaczy raportu. Świeże Unity i player #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b971-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b971-s25` i kontrola High clear/overcast według raportu.
+
+### codex-b973-s25
+- HANDOVER, raport rundy 292 i historia kodu potwierdzają otwarte B-973. ADR 0111 opisuje dotychczasowe bramki publikacji SBS.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py -k duplicate_metric_camera`.
