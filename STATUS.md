@@ -6958,3 +6958,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r293-s25/proba.py --archive 'C:/Users/matma/Documents/Claude/kamion/artifacts' --output artifacts/codex-backlog-r293-s25/dowody/sonda`.
 - Sonda potwierdziła 4 kontrole (po 2 JPEG) i 8 awarii (0 JPEG, kod 1, KeyError) dla obu poleceń, dwóch wadliwych zapisów nagłówka i dwóch archiwalnych pogód High.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Rozszerzono sondę o istniejącą blokadę dwóch kolumn id. Dodanie BOM zmienia kod 1 na 0 i zamienia wycinki ortofoto obu kamer. Obejrzano dwie plansze 930 × 516.
+- Następny krok: `Get-Content artifacts/codex-backlog-r293-s25/dowody/pytest.log -Tail 4`, potem zapis WYNIKI.md i kopia dowodów do centralnych artefaktów.
