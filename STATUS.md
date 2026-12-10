@@ -6481,3 +6481,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Budżety GIS 77/77, .NET 17/17 i perf 288/288. Na obejrzanych archiwalnych kadrach High clear i overcast wyniki 0/0/6 → 0/6/6, 1 PNG na próbę.
 - Następny krok po zakończeniu testów audio: `Get-Content artifacts/codex-b922-s25/pytest-audio.log -Tail 10`, uzupełnić WYNIKI i skopiować artefakty do katalogu centralnego.
+
+- Krok 4. Audio 722/722 z jednym ostrzeżeniem Welch. Raport WYNIKI.md i dowody skopiowane do centralnych artefaktów codex-b922-s25 i sprawdzone przez SHA-256. Kafle do odświeżenia — 0.
+- Następny krok dla lidera po publikacji #12 i zajęciu slotu: `pwsh scripts/g3-poses.ps1 -Exe $developmentExe -Tier High -Only 1 -Lighting clear,overcast`. Weryfikacja oryginału i dwóch kopii logu według WYNIKI.md.
