@@ -6288,3 +6288,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_dark_accents.py -k mirror_dumps`
 - Krok 3. Dodano regresję CLI w obu trybach. Przed poprawką wszystkie 4 warianty odtworzyły błąd (poprawne i uszkodzone PNG, nazwy standardowe i mieszana wielkość liter).
 - Następny krok po wdrożeniu filtra: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py -k mirror_dumps`
+- Krok 4. Wspólny filtr N-2 pomija dwie dokładne nazwy zrzutów przed otwarciem pliku. ADR 0060 opisuje wynik dla pustego zestawu. Regresja zaliczona 4/4.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

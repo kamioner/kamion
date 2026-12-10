@@ -30,6 +30,8 @@ except ModuleNotFoundError:
 
 SKIP_PREFIXES = ("cab-", "truck-", "hedge_", "lamp-", "plate-", "trailer-")
 SKIP_CAMERA_IDS = {"chase", "chase-hud"}
+# MirrorDump filenames excluded by the Visual QA launcher (case-insensitive).
+MIRROR_DUMP_FILENAMES = {"mirror_l.png", "mirror_r.png"}
 
 
 def luma(a):
@@ -59,7 +61,8 @@ def set_stats(d: Path, *, require_valid_png=False, require_opaque=False, check_d
     ids_by_pixels = {}
     for p in sorted(d.glob("*.png")):
         camera_id = p.stem
-        if (camera_id in SKIP_CAMERA_IDS or camera_id.startswith(SKIP_PREFIXES)
+        if (p.name.lower() in MIRROR_DUMP_FILENAMES
+                or camera_id in SKIP_CAMERA_IDS or camera_id.startswith(SKIP_PREFIXES)
                 or camera_id.endswith("_mask") or "envcube" in camera_id):
             continue
         try:
