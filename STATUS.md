@@ -6865,3 +6865,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Skopiowano WYNIKI.md i dowody do centralnych artefaktów. Zweryfikowano SHA-256 kopii i cele linków. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b957-s25`, potem `pwsh -NoProfile -File tests/scripts/test-crash-repro-wait.ps1` i odbiór Win64 oraz High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r286-s25
+- Krok 1. Przeczytano reguły i wzorzec rundy 285, sprawdzono bazę d5d22aeb2 oraz zebrano inwentarz raportów. Zakres: wyłącznie propozycje udokumentowane offline.
+- Następny krok: `Get-Content scripts/map-audit-sheets.py,tools/audio/wav_integrity.py` i deduplikacja potencjalnych luk po nazwach plików oraz zachowaniu.
