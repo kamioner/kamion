@@ -6234,3 +6234,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Baza f904c20ab odtworzyła 12 przypadków rundy 248 na klatkach 1920 × 1080. W obu pogodach trafiony RGB16 i alfa 65534 błędnie dają kod 0, nietrafiony RGB16 kod 1.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_editor_renders.py`.
+
+- Krok 3. Gate 3 korzysta z natywnego minimum alfy ze wspólnego modułu. Raport rozróżnia skalę 16-bit. Dodano przypadki regresji obu pogód i zależność rasterio w launcherze.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -rs tests/gate3`.

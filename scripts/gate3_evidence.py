@@ -28,6 +28,11 @@ from pathlib import Path, PureWindowsPath
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+try:
+    from png_opacity import alpha_minimum
+except ModuleNotFoundError:
+    from scripts.png_opacity import alpha_minimum
+
 # ---------------------------------------------------------------- thresholds (WORKING_VALUE)
 ALBEDO_LO, ALBEDO_HI = 30, 240          # docs/06 section 2: sRGB albedo range (no pure black / pure white)
 ALBEDO_FAIL_FRAC, ALBEDO_WARN_FRAC = 0.05, 0.01   # share of texels outside the range per material
@@ -720,22 +725,17 @@ def fit(im: Image.Image, w: int, h: int) -> Image.Image:
 def editor_panel(path, w, h, title, read_errors, non_opaque, signatures, sub=""):
     if path not in read_errors and path not in non_opaque:
         try:
-            with Image.open(path) as im:
+            with path.open("rb") as stream, Image.open(stream) as im:
+                min_alpha, full_alpha = alpha_minimum(im, stream, path)
                 im.load()
-                if "A" in im.getbands():
-                    min_alpha, _ = im.getchannel("A").getextrema()
-                elif "transparency" in im.info:
-                    min_alpha, _ = im.convert("RGBA").getchannel("A").getextrema()
-                else:
-                    min_alpha = 255
-                if min_alpha == 255:
+                if min_alpha == full_alpha:
                     rgb = im if im.mode == "RGB" else im.convert("RGB")
                     panel = caption(fit(rgb, w, h), title, sub)
                     if path not in signatures:
                         signatures[path] = rgb.size, hashlib.sha256(rgb.tobytes()).digest()
                     return panel
                 signatures.pop(path, None)
-                non_opaque[path] = min_alpha
+                non_opaque[path] = min_alpha, full_alpha
         except (OSError, EOFError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
             signatures.pop(path, None)
             read_errors[path] = f"{type(exc).__name__}: {exc}"
@@ -901,12 +901,16 @@ def main():
     for cid in cams:
         for (tier, light), path in renders.get(norm(cid), {}).items():
             if path in non_opaque:
-                opacity_failures.append({
+                min_alpha, full_alpha = non_opaque[path]
+                failure = {
                     "camera": cid, "tier": tier, "lighting": light,
                     "path": path.relative_to(render_root).as_posix(),
                     "reason": "non-opaque editor render",
-                    "min_alpha": non_opaque[path],
-                })
+                    "min_alpha": min_alpha,
+                }
+                if full_alpha != 255:
+                    failure["max_alpha"] = full_alpha
+                opacity_failures.append(failure)
             else:
                 frames[f"editor {tier}-{light} {cid}"] = path
     checks["editor_renders_opaque"] = {
@@ -1073,8 +1077,9 @@ def write_md(res: dict, out: Path):
         elif k == "editor_renders_opaque":
             L.append(f"{len(c['failures'])} non-opaque editor renders.")
             for frame in c["failures"]:
+                full_alpha = frame.get("max_alpha", 255)
                 L.append(f"- FAIL `{frame['camera']}:{frame['tier']}-{frame['lighting']}`: "
-                         f"{frame['reason']} `{frame['path']}` (minimum alpha {frame['min_alpha']}/255).")
+                         f"{frame['reason']} `{frame['path']}` (minimum alpha {frame['min_alpha']}/{full_alpha}).")
         elif k == "editor_weather_pairs":
             L.append(f"{c['pairs_checked']} readable clear/overcast pairs compared.")
             for pair in c["dimension_mismatches"]:
