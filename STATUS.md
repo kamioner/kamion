@@ -6608,3 +6608,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Raport porównuje UTC do 100 ns, a nieustalona chronologia wstrzymuje trend i zachowuje plansze. Dodano regresje. Testy SBS 276/276.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy budżetowe GIS 77/77, tools/perf 298/298, audio 722/722 z jednym ostrzeżeniem Welch. Wszystkie trzy zestawy zwróciły kod 0.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b938-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r270-s25'`.
