@@ -6541,3 +6541,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77. Dodatkowy przebieg z D94, Putry i kamerami 100/100. Skopiowano raport i dowody do centralnych artefaktów i sprawdzono sumy SHA-256. Kafle do odświeżenia: 0. Unity High clear i overcast: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b926fix-s25`, potem kontrola High clear i overcast na istniejącym imporcie C według `artifacts/codex-b926fix-s25/WYNIKI.md`.
+
+## codex-b926fix2-s25 — weryfikacja dwóch bramek tras
+
+- Krok 1. Przeczytano reguły, ADR 0095, 0289 i 0306, HANDOVER i raport poprzedniej poprawki. Dwie wskazane bramki odczytują zapisane trasy i GLB. Porównanie historii nie wykazało zmian ich kodu, generatora ani śledzonych wejść od rodzica `50efe5d57`.
+- Następny krok: po podmianie dwóch plików testowych na wersje z `50efe5d57^` uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider -rf tests/gis/test_route_links_s23.py`, następnie przywrócić pliki z HEAD.
