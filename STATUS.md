@@ -6954,3 +6954,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b973-s25
 - HANDOVER, raport rundy 292 i historia kodu potwierdzają otwarte B-973. ADR 0111 opisuje dotychczasowe bramki publikacji SBS.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py -k duplicate_metric_camera`.
+- Regresja przed poprawką: 5 przypadków wykazało problem. Diagnostyka przepuszcza cztery duplikaty, a komunikat dla duplikatu w sheets nie zawiera kontekstu.
+- Następny krok po wdrożeniu wspólnej walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py -k duplicate_metric_camera`.
