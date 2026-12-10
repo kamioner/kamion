@@ -6539,3 +6539,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 3. Osobne przebiegi ominęły kolizję importów conftest. Wyniki to 77 GIS, 491 Gate 3 i 256 atrybucji PC, po kodzie 0. Gate 3 pominęło 6 prób POSIX. Obejrzano cztery plansze High clear i overcast, zapisano WYNIKI.md.
 - Następny krok: `Copy-Item 'artifacts/codex-backlog-r266-s25/*' 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r266-s25' -Recurse -Force`.
 
+- Krok 4. Opublikowano WYNIKI.md z dwiema propozycjami i kryteriami odbioru. Sprawdzono SHA-256 101 kopii i 25 odsyłaczy. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r266-s25/WYNIKI.md'`, następnie zlecić B-930 i B-931 na osobnych gałęziach.
+
