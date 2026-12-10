@@ -118,6 +118,35 @@ def test_wheel_context_stays_inside_segment(tmp_path, monkeypatch, capsys):
     assert [line.split()[1] for line in wheel_rows] == ["s=1.0", "s=6.0"]
 
 
+@pytest.mark.parametrize("restart", ["0.0600", "0.0550"])
+def test_non_increasing_timestamps_preserve_ranking_and_split_wheel_context(tmp_path, monkeypatch, capsys, restart):
+    trace = tmp_path / "drive.csv"
+    with trace.open("w", newline="", encoding="ascii") as output:
+        writer = csv.writer(output)
+        writer.writerow((*HEADER.split(","), "config_id"))
+        writer.writerow(("# run metadata",))
+        writer.writerow(())
+        for i in range(15):
+            t = i / 100 if i < 7 else float(restart) + (i - 7) / 100
+            velocity = 0.1 * (i >= 4) + 2 * (i >= 7) + 0.5 * (i >= 9)
+            writer.writerow((f"{t:.4f}", velocity, 0, 0, i, 0, 0, 0, 0, 0, 35000, 0.06, 1, "laden\nmanual"))
+
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(trace), "--wheels", "--top", "2"])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+
+    assert exc.value.code == 1
+    result = capsys.readouterr()
+    assert result.err == ""
+    text = result.out
+    assert (f"{trace}: CSV line 18: non-increasing timestamp "
+            f"(previous t='0.0600', current t={restart!r})") in text
+    assert "partial analysis: 1 non-increasing timestamp pairs excluded" in text
+    assert "13 valid steps, 1 time breaks" in text
+    assert [line.split()[3] for line in text.splitlines() if line.startswith("  |dv|")] == ["s=9.0", "s=4.0"]
+    assert [line.split()[1] for line in text.splitlines() if "front:" in line] == ["s=9.0", "s=14.0"]
+
+
 def test_csv_rounding_and_missing_step(tmp_path, monkeypatch, capsys):
     text = report(tmp_path, monkeypatch, capsys,
                   [(100.0, 0), (100.0099, 0), (100.02, 0), (100.04, 1), (100.05, 1)])

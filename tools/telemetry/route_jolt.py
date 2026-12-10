@@ -19,6 +19,7 @@ Malformed CSV quoting causes exit 2 with the physical line where the record star
 Rows with a different field count than the header split segments and cause exit 1 after reporting valid steps.
 Invalid velocity samples split segments and cause exit 1 after reporting the valid steps.
 Invalid timestamps split segments, mark the report as partial and cause exit 1.
+Repeated or decreasing timestamps also split segments, mark the report as partial and cause exit 1.
 Invalid route stations mark the report as partial and cause exit 1 without excluding steps.
 Invalid numeric context in displayed ranking or wheel rows is shown as n/a and causes exit 1.
 With --wheels, missing wheel context columns, no detected wheel columns, and invalid surface IDs in
@@ -204,16 +205,26 @@ def main() -> int:
               f"{invalid_steps} otherwise continuous steps excluded")
     if invalid_stations:
         print(f"  partial analysis: {invalid_stations} invalid route station samples")
+    non_increasing_steps = 0
     for i in breaks:
-        print(f"  time break dt={times[i] - times[i - 1]:.4f} s  "
+        dt = times[i] - times[i - 1]
+        if dt <= 0:
+            line, row = samples[i]
+            previous_raw_time = rows[i - 1]["t"]
+            print(f"  {a.csv}: CSV line {line}: non-increasing timestamp "
+                  f"(previous t={previous_raw_time!r}, current t={row['t']!r})")
+            non_increasing_steps += 1
+        print(f"  time break dt={dt:.4f} s  "
               f"t={times[i - 1]:.4f} -> {times[i]:.4f} s  "
               f"s={station_label(stations[i - 1])} -> {station_label(stations[i])} m")
+    if non_increasing_steps:
+        print(f"  partial analysis: {non_increasing_steps} non-increasing timestamp pairs excluded")
 
     if not changes:
         print(f"  {a.csv}: no valid per-step |dv| samples (expected dt {a.step_seconds:g} s)")
         return 1
 
-    exit_code = int(bool(invalid_widths or invalid_times or invalid_velocities or invalid_stations
+    exit_code = int(bool(invalid_widths or invalid_times or invalid_velocities or invalid_stations or non_increasing_steps
                          or missing_wheel_columns or no_wheel_data))
     s = sorted(dv for _, dv in changes)
 

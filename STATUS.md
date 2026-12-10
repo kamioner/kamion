@@ -6805,3 +6805,26 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Sprawdzono SHA-256 144 plików oraz 15 celów odnośników. Odbiór Unity pozostaje UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12 i zebraniu ujęć bazowych: `git merge --no-ff codex-b953-s25`, potem `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter StartClearanceTests` i porównanie High clear/overcast według WYNIKI.md, pod slotem heavy.
+
+## codex-b954-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 282 i ADR 0004. Raporty centralne, HANDOVER i historia potwierdzają otwarte B-954. Kod już dzieli segmenty przy niedodatnim dt, ale przerwa nie ma wpływu na kod wyjścia.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r282-s25/proba.py' artifacts/codex-b954-s25/dowody/przed --expect current`.
+
+- Krok 2. Sonda przed zmianą odtworzyła kod 0 dla obu błędów czasu. Każdy zachowuje 2 kroki, 2 przerwy, maksimum 0,040 m/s i pierwszą stację 101 m.
+- Następny krok po wdrożeniu diagnostyki: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_route_jolt.py`.
+
+- Krok 3. Dodano diagnozę z fizyczną linią i obiema wartościami t, oznaczenie raportu częściowego i kod 1. Dwie regresje obejmują wielowierszowy CSV, ranking kroków po obu stronach przerwy i kontekst koła. Pytest route_jolt: 199 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r282-s25/proba.py' artifacts/codex-b954-s25/dowody/po --expect fixed`.
+
+- Krok 4. Sonda po zmianie zaliczyła wszystkie cztery warianty. Powtórzenie i cofnięcie zwracają kod 1 z diagnozą linii 4. Kontrole zwracają kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Bramki offline zaliczone. GIS 77, perf 298, audio 722 z jednym ostrzeżeniem Welcha, wszystkie kody 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b954-s25/plansza.py artifacts/codex-b954-s25/dowody`, potem obejrzeć PNG i zapisać WYNIKI.md.
+
+- Krok 6. Zestawienie PNG wygenerowano z pomiarów i obejrzano razem z archiwalnym High clear/overcast. Porównanie stdout potwierdziło identyczne raporty kontroli i wyłącznie dwie dodane linie w raportach wadliwych. WYNIKI.md zawiera odbiór i propozycję statusu.
+- Następny krok: `Copy-Item -Path 'artifacts/codex-b954-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b954-s25' -Recurse`, potem porównać SHA-256 i cele linków.
+
+- Krok 7. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Zweryfikowano sumy SHA-256 kopii i cele odnośników. Odbiór Unity i Win64 #12 pozostaje UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok dla lidera po publikacji #12 i zebraniu bazy: `git merge --no-ff codex-b954-s25`, potem sonda `--expect fixed` oraz przejazd i High clear/overcast według WYNIKI.md.
