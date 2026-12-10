@@ -6816,3 +6816,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano diagnozę z fizyczną linią i obiema wartościami t, oznaczenie raportu częściowego i kod 1. Dwie regresje obejmują wielowierszowy CSV, ranking kroków po obu stronach przerwy i kontekst koła. Pytest route_jolt: 199 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r282-s25/proba.py' artifacts/codex-b954-s25/dowody/po --expect fixed`.
+
+- Krok 4. Sonda po zmianie zaliczyła wszystkie cztery warianty. Powtórzenie i cofnięcie zwracają kod 1 z diagnozą linii 4. Kontrole zwracają kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
