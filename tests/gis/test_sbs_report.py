@@ -501,6 +501,8 @@ def test_report_republishes_only_sheets_bound_to_their_metrics(tmp_path, diagnos
             metrics['pairs'] = []
             metrics['rejected_poses'] = [{'camera': camera} for camera in cameras]
             metrics_path.write_text(json.dumps(metrics))
+        else:
+            metrics['rejected_poses'] = []
         metric_files[state] = folder / 'metrics.json'
         metric_files[state].write_text(json.dumps(dict(metrics, pairs=rows)))
 
