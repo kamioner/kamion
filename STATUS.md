@@ -6382,3 +6382,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b913-s25/proba.py po`.
 - Krok 4. Sonda po poprawce wykonała 24 wywołania. Osiem poprawnych zachowało kod 0 i wszystkie skróty. Osiem wadliwych zwróciło 1 i zero JPEG. W ośmiu powtórkach zachowano oba istniejące JPEG bajtowo.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 5. Pełny zestaw skryptu i cztery testy budżetowe GIS dały 189 zaliczonych w 71,99 s, kod 0. Obejrzano cztery plansze High clear i overcast z archiwalnym wejściem gry i produktami narzędzia.
+- Następny krok po zapisaniu WYNIKI.md: `Copy-Item -LiteralPath 'artifacts/codex-b913-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
