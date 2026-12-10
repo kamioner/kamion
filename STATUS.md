@@ -6882,3 +6882,13 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. GIS 77/77, perf 298/298, audio 722/722 z jednym ostrzeżeniem Welcha po poprawieniu ścieżki tymczasowej pierwszego przebiegu audio. Dowody i WYNIKI.md skopiowano do centralnych artefaktów i sprawdzono SHA-256 oraz cele linków. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12 — `git merge --no-ff codex-b959-s25`, potem `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b959-s25/WYNIKI.md' -Encoding utf8` i kontrola High clear/overcast według procedury w raporcie.
+
+### codex-b961-s25
+- Sprawdzono HANDOVER, raport rundy 286, B-356 i ADR 0022. CLI bazowe odtworzyło 0/0/0 na pełnym i uszkodzonym skrzyżowaniu oraz 1/1/1 na izolowanej wyrwie.
+- Następny krok po wdrożeniu rozdzielania prostych ramion: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py`.
+- Rozdzielono prostopadłe pasma wzorca i dodano granice obszarów niepewności. Dodano regresje dla wyrwy przy skrzyżowaniu, obrotu oraz wspólnego węzła i zaktualizowano ADR 0022.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- CLI porównano na 5 wzorcach, każdy przed i po obrocie o 90°. Wyrwa 20 px na skrzyżowaniu daje 0/0/0 → 1/1/1. Uściślono asercję testu jasnego tła, w którym ciemna krawędź nadal zakrywa krok w metryce ogólnej.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Końcowo 240 PASS przez wgpy.cmd, w tym cztery bramki GIS. Obejrzano obie plansze, a raport i dowody skopiowano do wspólnego `artifacts/codex-b961-s25` i porównano sumy plików. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b961-s25`, następnie High clear/overcast według WYNIKI.md.

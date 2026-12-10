@@ -5,9 +5,13 @@ Three renders of the same cameras (scripts/visual-qa.ps1 -Wires on|off|solid):
   drawn wire    D = off - on luminance >= 3 levels (8-bit)          (what the player sees)
 Luminance thresholds use the Rec.709 weights on the 8-bit RGB values.
 16-bit grayscale samples are rounded to the nearest 8-bit level for measurement.
-Per 8-connected run of E, ordered along its major axis: a step (column or row) of the run where E exists is covered
-when D has a pixel of that run there; a gap = > 2 consecutive uncovered steps. Runs with fewer than 12 pixels
-are ignored. Touching traces (including crossings) share a run, so this measures projected continuity.
+Per 8-connected component of E, a projected step (column or row) is covered when D has a pixel of that
+trace there; a gap = > 2 consecutive uncovered steps. Components with fewer than 12 pixels are ignored.
+Where the mask is the union of two perpendicular straight strips, measure each strip along its own axis
+outside the overlap. Otherwise use the component's major axis. The overlap and components without a
+reliably assigned path are listed in uncertain_regions as half-open image bounds [x0, y0, x1, y1].
+Counts for an unresolved component are provisional projections. Coverage and contrast include its entire
+mask and the overlaps; wire_px and bright_bg_wire_px count the steps used for gap measurement.
 Reports gaps per 100 px of wire, coverage and contrast (levels darker than the frame without wires). A second count
 (gaps_alpha) uses D = drawn darkening >= 10 % of the solid wire's darkening, i.e. the line is drawn with >= 10 % of
 full opacity: it separates rendering breaks from a continuous wire that is merely < 3 levels over a dark background;
@@ -119,39 +123,96 @@ def _count_gaps(missing):
     return int(np.count_nonzero(edges[1::2] - edges[::2] > 2))
 
 
+def _perpendicular_strips(row_widths, col_heights, pixel_count):
+    """Find a horizontal and vertical strip only when their union explains the entire mask."""
+    height, width = len(row_widths), len(col_heights)
+    rows = np.flatnonzero(row_widths == width)
+    cols = np.flatnonzero(col_heights == height)
+    if not (0 < len(rows) < height and 0 < len(cols) < width):
+        return None
+    if np.ptp(rows) + 1 != len(rows) or np.ptp(cols) + 1 != len(cols):
+        return None
+    if pixel_count != len(rows) * width + len(cols) * (height - len(rows)):
+        return None
+    return slice(int(rows[0]), int(rows[-1]) + 1), slice(int(cols[0]), int(cols[-1]) + 1)
+
+
+def _projected_traces(mask, xs, ys):
+    """Return pairs of axis coordinates and pixel selectors, plus any uncertain region."""
+    height, width = mask.shape
+    row_widths = np.bincount(ys, minlength=height)
+    col_heights = np.bincount(xs, minlength=width)
+    strips = _perpendicular_strips(row_widths, col_heights, len(xs))
+    if strips is not None:
+        rows, cols = strips
+        # Omit the shared pixels from both axes. The resulting hole in present
+        # steps also prevents joining two gaps across the ambiguous overlap.
+        horizontal = (xs < cols.start) | (xs >= cols.stop)
+        vertical = (ys < rows.start) | (ys >= rows.stop)
+        return ((xs, horizontal), (ys, vertical)), ("shared_overlap", rows, cols)
+
+    major_is_x = width >= height
+    widths = col_heights if major_is_x else row_widths
+    scan_axis = 0 if major_is_x else 1
+    starts = mask.argmax(axis=scan_axis)
+    ends = (height if major_is_x else width) - np.flip(mask, axis=scan_axis).argmax(axis=scan_axis)
+    # A consistently wide contiguous strip that moves by at most one pixel per
+    # step is a single projected path. Keep the legacy counts for other shapes
+    # and label their full extent so the caller can review the projection.
+    uncertainty = None
+    if not (np.all(widths == widths[0]) and np.all(ends - starts == widths)
+            and np.all(np.abs(np.diff(starts)) <= 1)):
+        uncertainty = ("unresolved_component", slice(0, height), slice(0, width))
+    return (((xs if major_is_x else ys), slice(None)),), uncertainty
+
+
+def _measure_projection(steps, drawn, alpha_drawn, bright):
+    span = int(steps.max()) + 1
+    present, covered, alpha_covered, bright_present, bright_covered = np.zeros((5, span), bool)
+    present[steps] = True
+    covered[steps[drawn]] = True
+    alpha_covered[steps[alpha_drawn]] = True
+    bright_present[steps[bright]] = True
+    bright_covered[steps[bright & drawn]] = True
+    return (
+        int(present.sum()), int(bright_present.sum()), _count_gaps(present & ~covered),
+        _count_gaps(present & ~alpha_covered), _count_gaps(bright_present & ~bright_covered),
+    )
+
+
 def _wire_metrics(expected, darkening, solid_darkening, background):
     # Keep the original mask topology: dilation lets a parallel wire cover a gap in its neighbour.
     labels, _ = ndi.label(expected, structure=np.ones((3, 3)))
     wire_px = bright_px = gaps = alpha_gaps = bright_gaps = 0
     contrast = []
+    uncertain_regions = []
     for label, bounds in enumerate(ndi.find_objects(labels), start=1):
-        ys, xs = np.nonzero(labels[bounds] == label)
+        mask = labels[bounds] == label
+        ys, xs = np.nonzero(mask)
         if len(xs) < 12:
             continue
-        axis = xs if np.ptp(xs) >= np.ptp(ys) else ys
-        steps = axis - axis.min()
-        span = int(steps.max()) + 1
         dark = darkening[bounds][ys, xs]
         drawn = dark >= DRAWN_MIN
         alpha_drawn = 10 * dark >= solid_darkening[bounds][ys, xs]
         bright = background[bounds][ys, xs] >= 100 * LUMA_SCALE
 
-        present = np.zeros(span, bool)
-        covered = np.zeros_like(present)
-        alpha_covered = np.zeros_like(present)
-        bright_present = np.zeros_like(present)
-        bright_covered = np.zeros_like(present)
-        present[steps] = True
-        covered[steps[drawn]] = True
-        alpha_covered[steps[alpha_drawn]] = True
-        bright_present[steps[bright]] = True
-        bright_covered[steps[bright & drawn]] = True
-
-        wire_px += int(present.sum())
-        bright_px += int(bright_present.sum())
-        gaps += _count_gaps(present & ~covered)
-        alpha_gaps += _count_gaps(present & ~alpha_covered)
-        bright_gaps += _count_gaps(bright_present & ~bright_covered)
+        traces, uncertainty = _projected_traces(mask, xs, ys)
+        if uncertainty is not None:
+            reason, rows, cols = uncertainty
+            y0, x0 = (extent.start for extent in bounds)
+            uncertain_regions.append({
+                "reason": reason,
+                "bounds_px": [x0 + cols.start, y0 + rows.start, x0 + cols.stop, y0 + rows.stop],
+            })
+        for axis, pixels in traces:
+            length, bright_length, missing, alpha_missing, bright_missing = _measure_projection(
+                axis[pixels], drawn[pixels], alpha_drawn[pixels], bright[pixels],
+            )
+            wire_px += length
+            bright_px += bright_length
+            gaps += missing
+            alpha_gaps += alpha_missing
+            bright_gaps += bright_missing
         contrast.append(dark)
 
     if wire_px == 0:
@@ -165,7 +226,8 @@ def _wire_metrics(expected, darkening, solid_darkening, background):
             "contrast_p50": round(float(np.median(samples)) / LUMA_SCALE, 1),
             "contrast_p10": round(float(np.percentile(samples, 10)) / LUMA_SCALE, 1),
             "sample_status": "measured", "gaps_alpha": alpha_gaps,
-            "bright_bg_wire_px": bright_px, "gaps_bright_bg": bright_gaps if bright_px else None}
+            "bright_bg_wire_px": bright_px, "gaps_bright_bg": bright_gaps if bright_px else None,
+            "uncertain_regions": uncertain_regions}
 
 
 def main():

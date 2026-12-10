@@ -38,24 +38,28 @@ def measure_frames(tmp_path, expected, drawn, *, background=180, solid_darkening
         ("parallel", 0, 80, 0),
         ("single", 10, 40, 1),
         ("single", 2, 40, 0),
-        ("crossing", 0, 40, 0),
+        ("crossing", 0, 78, 0),
+        ("crossing", 20, 78, 1),
         ("diagonal", 10, 40, 1),
     ],
 )
-@pytest.mark.parametrize("transpose", [False, True])
-def test_wire_gaps(tmp_path, layout, gap_length, wire_px, gaps, transpose):
+@pytest.mark.parametrize("rotate", [False, True])
+def test_wire_gaps(tmp_path, layout, gap_length, wire_px, gaps, rotate):
     expected = np.zeros((48, 48), dtype=bool)
-    rows = np.arange(4, 44) if layout == "diagonal" else np.full(40, 21)
-    cols = np.arange(4, 44)
+    if layout == "crossing":
+        rows, cols = np.arange(4, 44), np.full(40, 22)
+        expected[21, 4:44] = True
+    else:
+        rows = np.arange(4, 44) if layout == "diagonal" else np.full(40, 21)
+        cols = np.arange(4, 44)
     expected[rows, cols] = True
     if layout == "parallel":
         expected[23, cols] = True
-    elif layout == "crossing":
-        expected[cols, 22] = True
     drawn = expected.astype(np.uint8) * 50
-    drawn[rows[12:12 + gap_length], cols[12:12 + gap_length]] = 0
-    if transpose:
-        expected, drawn = expected.T, drawn.T
+    start = 20 if layout == "crossing" else 12
+    drawn[rows[start:start + gap_length], cols[start:start + gap_length]] = 0
+    if rotate:
+        expected, drawn = np.rot90(expected), np.rot90(drawn)
 
     result = measure_frames(tmp_path, expected, drawn)
 
@@ -63,6 +67,37 @@ def test_wire_gaps(tmp_path, layout, gap_length, wire_px, gaps, transpose):
     assert result["gaps_gt2px"] == result["gaps_alpha"] == result["gaps_bright_bg"] == gaps
     assert result["gaps_per_100px"] == round(100 * gaps / wire_px, 3)
     assert result["coverage_pct"] == round(100 * np.count_nonzero(drawn) / expected.sum(), 1)
+
+
+@pytest.mark.parametrize("rotations", [0, 1])
+def test_wire_gaps_reports_thick_crossing_overlap(tmp_path, rotations):
+    expected = np.zeros((60, 90), dtype=bool)
+    expected[25:28, 4:84] = expected[4:54, 37:40] = True
+    drawn = expected.astype(np.uint8) * 50
+    drawn[31:51, 37:40] = 0
+    drawn[25:28, 37:40] = 0
+
+    result = measure_frames(tmp_path, np.rot90(expected, rotations), np.rot90(drawn, rotations))
+
+    assert result["wire_px"] == result["bright_bg_wire_px"] == 124
+    assert result["gaps_gt2px"] == result["gaps_alpha"] == result["gaps_bright_bg"] == 1
+    overlap = [25, 50, 28, 53] if rotations else [37, 25, 40, 28]
+    assert result["uncertain_regions"] == [{"reason": "shared_overlap", "bounds_px": overlap}]
+
+
+def test_wire_gaps_reports_unresolved_component(tmp_path):
+    expected = np.zeros((50, 90), dtype=bool)
+    expected[10:30, 20] = expected[29, 8:80] = expected[29:45, 50] = True
+    drawn = expected.astype(np.uint8) * 50
+    drawn[11:20, 20] = 0
+
+    result = measure_frames(tmp_path, expected, drawn)
+
+    assert result["sample_status"] == "measured"
+    assert result["coverage_pct"] < 100
+    assert result["uncertain_regions"] == [
+        {"reason": "unresolved_component", "bounds_px": [8, 10, 80, 45]},
+    ]
 
 
 @pytest.mark.parametrize("transpose", [False, True])
@@ -127,9 +162,9 @@ def test_full_trace_axis_and_bright_coverage(tmp_path):
 
     result = measure_frames(tmp_path, expected, drawn, background=background)
 
-    assert result["wire_px"] == 40
-    assert result["gaps_gt2px"] == 0
-    assert (result["bright_bg_wire_px"], result["gaps_bright_bg"]) == (4, 1)
+    assert result["wire_px"] == 51
+    assert result["gaps_gt2px"] == result["gaps_alpha"] == 1
+    assert (result["bright_bg_wire_px"], result["gaps_bright_bg"]) == (15, 2)
 
 
 @pytest.mark.parametrize(
