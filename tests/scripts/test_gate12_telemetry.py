@@ -1027,6 +1027,51 @@ def test_circle_report(tmp_path, run, coupled, error, failed_metric):
     assert (f'FAIL {failed_metric}' if failed_metric else 'PASS') in report
 
 
+@pytest.mark.parametrize(('run', 'healthy_run'), [('c50_empty', 'c50_40t'), ('c50_40t', 'c50_empty')])
+@pytest.mark.parametrize(('angle', 'sample'), [
+    (None, None), ('', 1001), ('NaN', 1004), ('inf', 1199), ('-inf', 1200), ('NaN', 1000),
+])
+def test_circle_requires_finite_articulation_in_steady_window(tmp_path, run, healthy_run, angle, sample):
+    trace = circle_trace(1, 0)
+    trace['articulation_deg'][:] = -4
+    write_trace(tmp_path, healthy_run, trace)
+    if angle is None:
+        del trace['articulation_deg']
+    else:
+        trace['articulation_deg'] = trace['articulation_deg'].astype(object)
+        trace['articulation_deg'][sample - 1] = angle
+        if 1001 <= sample < 1200:
+            trace['articulation_deg'][-1] = 'NaN'
+    write_trace(tmp_path, run, trace)
+
+    device = read_synthetic_device(tmp_path)
+    healthy = device[healthy_run]['physics']
+    assert healthy['pass']
+    assert healthy['articulation_deg'] == {'mean': -4, 'std': 0, 'max_abs': 4}
+    physics = device[run]['physics']
+    if sample == 1000:
+        assert physics == healthy
+        return
+
+    assert not physics['pass']
+    assert 'articulation_deg' not in physics
+    assert physics['fifth_wheel_err_mm_max'] == 0
+    assert [c['metric'] for c in physics['checks'] if not c['pass']] == ['articulation_coverage']
+    source = device[run]['telemetry_csv']
+    error = {'field': 'articulation_deg', 'file': source}
+    if sample is None:
+        error.update(reason='missing_column', location='CSV header')
+        detail = 'articulation_deg (missing column), CSV header'
+    else:
+        time = str(trace['t'][sample - 1])
+        error.update(reason='non_finite', sample=sample, t_s=time)
+        detail = f'articulation_deg (non finite), sample {sample}, t={time} s'
+    assert physics['circle_articulation_error'] == error
+    report = (tmp_path / 'gate12-summary.md').read_text(encoding='utf-8')
+    assert f'FAIL articulation_coverage |' in report
+    assert f'{detail}, {source} |' in report
+
+
 @pytest.mark.parametrize(
     ('coupled', 'confirmed_samples'),
     [

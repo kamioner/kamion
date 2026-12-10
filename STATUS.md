@@ -6341,3 +6341,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b906-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
 - Krok 6. Opublikowano WYNIKI.md i dowody centralnie. SHA-256 zgodny dla 219 plików, wszystkie 11 linki działają. Odbiór offline PASS. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b906-odbior`, następnie kontrola High clear i overcast według WYNIKI.md.
+
+## codex-b908-s25 · B-908
+
+- Krok 1. Sprawdzono instrukcje, ADR 0195, GATE-2, HANDOVER, raport rundy 255, historię skryptu i raporty WYNIKI. Brak wdrożenia. Analizator pomija brak kąta lub filtruje wadliwe próbki, więc nie odrzuca śladu.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b908-s25/proba.py przed`.
+- Krok 2. Sonda przed poprawką wykazała PASS w 14 przejazdach, w tym 10 z ubytkiem w oknie lub bez kolumny. Wszystkie raporty zapisane z kodem 0.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`.
+- Krok 3. Dodano kontrolę kompletności kąta w oknie obu zestawów, diagnostykę w JSON i Markdown, opis w GATE-2 i 12 wariantów testu CLI z drugim zdrowym przejazdem w tym samym raporcie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Powtórzono sondę dla CSV o zgodnych SHA-256. Po poprawce 10 wadliwych przejazdów daje FAIL, 4 kontrolne zachowują PASS i 4,0°. Kod raportowania 0 we wszystkich 14 uruchomieniach przed i po łącznie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 5. Pełny zestaw weryfikacyjny przez wgpy.cmd, w tym cztery pliki budżetowe GIS, zakończył się wynikiem 289 zaliczonych w 125,95 s i kodem 0.
+- Następny krok po obejrzeniu plansz i zapisaniu raportu: `Copy-Item -LiteralPath 'artifacts/codex-b908-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
+- Krok 6. Obejrzano cztery plansze High clear/overcast przed i po. Opublikowano WYNIKI.md w katalogu centralnym, sprawdzono SHA-256 96 plików i 13 linków. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b908-odbior`, następnie kontrola DrivingLab według WYNIKI.md.

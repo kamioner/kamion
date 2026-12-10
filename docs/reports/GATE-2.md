@@ -59,7 +59,8 @@ FPS/PSS/temperatura z lusterkami i kamerą cofania). Skrót dla samego zestawu:
 pwsh scripts/gate12-phone.ps1 -Apk artifacts/apk/kamion-0.1.0-<sha>.apk -UseExistingLock -Only c50_empty,c50_40t
 uv run --project tools/perf python scripts/gate12_telemetry.py artifacts/gate12/<ts>
 ```
-Dla obu przejazdów analiza CSV wymaga `coupled=1` w każdej próbce okna ustalonego (od 10 s po pierwszym osiągnięciu 95% prędkości docelowej, ponad 100 próbek).
+Dla obu przejazdów analiza CSV wymaga `coupled=1` i skończonej wartości `articulation_deg` w każdej próbce okna ustalonego (od 10 s po pierwszym osiągnięciu 95% prędkości docelowej, ponad 100 próbek).
+Przy braku kolumny lub wadliwym kącie (B-908) fizyka przejazdu dostaje FAIL. JSON i Markdown wskazują źródłowy CSV i pole oraz nagłówek lub pierwszą wadliwą próbkę (numer od 1 bez nagłówka i czas z CSV). Kod wyjścia po zapisaniu raportów wynosi 0.
 Po potwierdzeniu sprzęgu limit 5 mm dotyczy maksymalnego bezwzględnego błędu siodła w całym śladzie.
 
 **Feel test właściciela** (bez automatu; lista z `GATE-2-draft.md` „Test w dłoniach”, przy każdym punkcie „Nagraj CSV”): ruszanie pod górę z 40 t
