@@ -6322,3 +6322,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_cameras.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 4. Pytest przez wgpy zaliczył 117 testów w 58,25 s (kod 0), w tym cztery wymagane pliki budżetowe GIS.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/map-audit-cameras.py --region bialystok-industrial-c --out artifacts/codex-b905-s25/dowody/po/region-c.json`
+- Krok 5. Sonda przed/po potwierdziła parametry tunelu, drogi powyżej i mostu w obu kierunkach. C: 403 → 403 kamery, JSON i CSV zgodne bajtowo. Zapisano parę kamer na grafie Kleeberga i obejrzano plansze A/B oraz archiwalne ujęcia High clear/overcast.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b905-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`
