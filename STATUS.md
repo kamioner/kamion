@@ -6845,3 +6845,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 722 zaliczone, jedno ostrzeżenie Welcha. WYNIKI.md z propozycją statusu, sondę i dowody skopiowano do centralnego katalogu. Sprawdzono SHA-256 69 plików oraz odnośniki raportu. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b955-s25/WYNIKI.md' -Encoding utf8`, potem pod slotem heavy `pwsh tools/audio/lufs_runs.ps1 -Exe $exe12 -OutDir $out -Label b955 -Sets el -Tier High` oraz kontrola High clear/overcast według raportu.
+
+## codex-backlog-r285-s25 · nowe luki offline
+
+- Krok 1. Przeczytano reguły, anti-slop, HANDOVER i raport rundy 284. Baza dc56e2bc7. Rundę rozpoczyna B-959.
+- Następny krok: `git ls-files scripts tools tests`, potem zawęzić przegląd i sprawdzić wcześniejsze raporty przed każdą reprodukcją.
