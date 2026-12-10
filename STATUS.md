@@ -6710,3 +6710,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-948, krok 4. Perf 298/298, audio 722/722 z jednym ostrzeżeniem okna Welcha. Opublikowano WYNIKI.md, zweryfikowano 102 kopie po SHA-256 i 11 odnośników. Unity i kafle: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b948-s25`, potem kontrola High clear/overcast według `artifacts/codex-b948-s25/WYNIKI.md`.
+
+- Runda 278, krok 1. Sprawdzono zasady repozytorium, ADR 0010 i 0103, HANDOVER oraz 275 wcześniejszych rund. Do próby wybrano odczyt kryjących renderów L16 w `scripts/gate3_evidence.py`. B-900 dotyczy kontroli natywnego krycia.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r278-s25/proba.py artifacts/codex-backlog-r278-s25/dowody`.
