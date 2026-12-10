@@ -6580,3 +6580,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Powtórzono sondę rundy 268 na tych samych trójkach PNG. L16 w obu wariantach: 0 px/kod 1 → 80 px/87,5%/1 przerwa/p50 10,0/kod 0. L8 i RGB16 dały identyczne pomiary przed i po. Obejrzano cztery PNG z kontekstem archiwalnym High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-b935-s25/pytest-przewody.log,artifacts/codex-b935-s25/pytest-gis.log,artifacts/codex-b935-s25/pytest-audio.log,artifacts/codex-b935-s25/pytest-perf.log -Tail 10`, uzupełnić WYNIKI.md.
+
+- Krok 4. Odbiór offline zaliczony. Przewody/PNG 253, budżety GIS 77, tools/perf 298, audio 722 z jednym ostrzeżeniem Welcha. Skopiowano raport i dowody do centralnych artefaktów, sprawdzono SHA-256 57 plików i 14 odsyłaczy. Świeże Unity High clear/overcast: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b935-s25`, potem kontrola na istniejącym imporcie według `artifacts/codex-b935-s25/WYNIKI.md`.
