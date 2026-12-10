@@ -10,8 +10,9 @@ Sets with rejected frames report status "partial" and a list of errors.
 The CLI still writes the report and exits with code 2 if any set is partial.
 Comparison requires matching, nonempty sets of measured camera IDs, matching
 native dimensions per ID, structurally valid and fully opaque PNGs, and distinct native RGB
-frames within each directory. Its JSON report contains
-`comparison` and `sets`, even when the comparison is incomplete.
+frames within each directory. Its JSON report also includes `grass_comparison`
+with D38 coverage and means over shared grass camera IDs. Grass coverage does
+not affect the luminance verdict or the exit code.
 """
 import argparse
 import json
@@ -55,7 +56,12 @@ def frame_stats(im: Image.Image, width=1024):
             "lt28": float((y < 28).mean() * 100), "sat50": float(np.median(sat))}
 
 
-def set_stats(d: Path, *, require_valid_png=False, require_opaque=False, check_duplicates=False, native_sizes=None):
+def mean_grass_saturation(values):
+    return round(float(np.mean(values)), 2) if values else None
+
+
+def set_stats(d: Path, *, require_valid_png=False, require_opaque=False, check_duplicates=False,
+              native_sizes=None, grass_by_camera=None):
     frames = {}
     errors = []
     ids_by_pixels = {}
@@ -107,9 +113,14 @@ def set_stats(d: Path, *, require_valid_png=False, require_opaque=False, check_d
         }
 
     mean = {k: round(float(np.mean([f[k] for f in frames.values()])), 2) for k in keys}
-    gs = [f["grass_sat"] for f in frames.values() if f["grass_sat"] is not None and f["grass_px"] > 2.0]
-    mean["grass_sat"] = round(float(np.mean(gs)), 2) if gs else None
-    mean["grass_frames"] = len(gs)
+    grass = {
+        camera_id: stats["grass_sat"] for camera_id, stats in frames.items()
+        if stats["grass_sat"] is not None and stats["grass_px"] > 2.0
+    }
+    if grass_by_camera is not None:
+        grass_by_camera.update(grass)
+    mean["grass_sat"] = mean_grass_saturation(list(grass.values()))
+    mean["grass_frames"] = len(grass)
     return {**result, "mean": mean,
             "p50_min": round(min(f["p50"] for f in frames.values()), 1),
             "p50_max": round(max(f["p50"] for f in frames.values()), 1),
@@ -117,6 +128,29 @@ def set_stats(d: Path, *, require_valid_png=False, require_opaque=False, check_d
                 name: {key: round(value, 2) if value is not None else None for key, value in stats.items()}
                 for name, stats in frames.items()
             }}
+
+
+def compare_grass(baseline, candidate):
+    shared = sorted(baseline.keys() & candidate.keys())
+    baseline_only = sorted(baseline.keys() - candidate.keys())
+    candidate_only = sorted(candidate.keys() - baseline.keys())
+    if not baseline and not candidate:
+        status = "empty"
+    elif not shared:
+        status = "no_overlap"
+    elif baseline_only or candidate_only:
+        status = "partial"
+    else:
+        status = "matched"
+    return {
+        "status": status,
+        "shared_ids": shared,
+        "baseline_only_ids": baseline_only,
+        "candidate_only_ids": candidate_only,
+        "shared_count": len(shared),
+        "baseline_mean_sat": mean_grass_saturation([baseline[camera_id] for camera_id in shared]),
+        "candidate_mean_sat": mean_grass_saturation([candidate[camera_id] for camera_id in shared]),
+    }
 
 
 def compare_sets(baseline, candidate, baseline_sizes, candidate_sizes):
@@ -158,10 +192,11 @@ if __name__ == "__main__":
     if args.compare and len(args.dirs) != 2:
         parser.error("--compare requires exactly two directories: baseline and candidate")
     native_sizes = [{}, {}] if args.compare else [None] * len(args.dirs)
+    grass_samples = [{}, {}] if args.compare else [None] * len(args.dirs)
     res = [
         set_stats(d, require_valid_png=args.compare, require_opaque=args.compare,
-                  check_duplicates=args.compare, native_sizes=sizes)
-        for d, sizes in zip(args.dirs, native_sizes, strict=True)
+                  check_duplicates=args.compare, native_sizes=sizes, grass_by_camera=grass)
+        for d, sizes, grass in zip(args.dirs, native_sizes, grass_samples, strict=True)
     ]
     for r in res:
         errors = r.get("errors", [])
@@ -181,8 +216,9 @@ if __name__ == "__main__":
     if args.compare:
         baseline, candidate = res
         comparison = compare_sets(baseline, candidate, *native_sizes)
+        grass_comparison = compare_grass(*grass_samples)
         failed = comparison["status"] == "incomplete"
-        report = {"comparison": comparison, "sets": res}
+        report = {"comparison": comparison, "sets": res, "grass_comparison": grass_comparison}
         message = f"Comparison {comparison['status']}: baseline {baseline['dir']}, candidate {candidate['dir']}"
         if failed:
             missing = ", ".join(comparison["missing_ids"]) or "(none)"
@@ -199,6 +235,16 @@ if __name__ == "__main__":
                       file=sys.stderr)
         else:
             print(f"{message}; {baseline['n']} matching camera IDs")
+        shared = ", ".join(grass_comparison["shared_ids"]) or "(none)"
+        baseline_only = ", ".join(grass_comparison["baseline_only_ids"]) or "(none)"
+        candidate_only = ", ".join(grass_comparison["candidate_only_ids"]) or "(none)"
+        print(f"D38 grass coverage {grass_comparison['status']}: {grass_comparison['shared_count']} shared ({shared});"
+              f" baseline only: {baseline_only}; candidate only: {candidate_only}")
+        if grass_comparison["shared_count"]:
+            print(f"D38 shared mean saturation: {grass_comparison['baseline_mean_sat']:.2f}%"
+                  f" -> {grass_comparison['candidate_mean_sat']:.2f}%")
+        else:
+            print("D38 shared mean saturation: unavailable")
     if args.json:
         args.json.write_text(json.dumps(report, indent=1, allow_nan=False), encoding="utf-8")
     if failed:

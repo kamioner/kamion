@@ -112,6 +112,22 @@ Kod 2 oznacza niekompletną próbę. Diagnostyka wskazuje oba katalogi oraz brak
 `<po>` względem `<przed>`. JSON zawiera stan w `comparison.status` oraz dostępne statystyki obu katalogów
 w `sets`. Samodzielny pomiar bez `--compare` zachowuje dotychczasową listę zestawów w JSON.
 
+### B-967 · pokrycie pomiaru D38
+
+`--compare` podaje osobne `grass_comparison` w JSON oraz pokrycie D38 na stdout.
+Do próbki wchodzi kamera z dostępnym `grass_sat` i udziałem trawy większym niż 2%
+przed zaokrągleniem. Raport podaje `shared_ids`, `baseline_only_ids`,
+`candidate_only_ids` i `shared_count`. Średnie `baseline_mean_sat` i
+`candidate_mean_sat` liczy z niezaokrąglonych pomiarów wspólnych kamer.
+Obie średnie mają wartość `null`, gdy nie ma wspólnych ID.
+
+Stan pokrycia to `matched` dla jednakowych niepustych prób, `partial`
+dla części wspólnej z dodatkowymi ID po co najmniej jednej stronie,
+`no_overlap` dla braku części wspólnej przy co najmniej jednej niepustej
+próbie i `empty` dla dwóch pustych prób. `sets[].mean` nadal obejmuje
+samodzielne próbki. Werdykt luminancji w `comparison` i kod wyjścia
+zachowują reguły B-653 i późniejszych kontroli PNG.
+
 ## Aneks B-663 · powielone kadry pod różnymi ID
 
 W trybie `--compare` każdy katalog musi zawierać różne kadry dla różnych ID. Skrypt

@@ -6917,3 +6917,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.
 - Regresja przed poprawką: 6 oczekiwanych porażek przez brak `grass_comparison`; kontrakt obejmuje też dwa kadry wyświetlane jako 2,00%, z których wyłącznie udział tuż powyżej granicy kwalifikuje się do średniej.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.
+- Dodano `grass_comparison` w JSON oraz podsumowanie D38 na stdout. Skład próbki pochodzi z tych samych niezaokrąglonych danych co dotychczasowe średnie. ADR 0060 dokumentuje cztery stany pokrycia.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
