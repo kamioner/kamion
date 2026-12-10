@@ -6600,3 +6600,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z kryterium offline, propozycjami wierszy i kontrolą lidera. Zweryfikowano SHA-256 13 plików oraz 13 odsyłaczy. Świeże Unity i menu Win64: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b936-s25`, potem powtórzyć sondę i sprawdzić menu według WYNIKI.md.
+
+## codex-b938-s25 — B-938, chronologia raportu SBS
+
+- Krok 1. Sprawdzono instrukcje, ADR 0103 i 0111, HANDOVER, historię i raporty. Runda 270 odtworzyła błąd. Kod nadal porządkuje tekstowo znaczniki czasu.
+- Następny krok po wdrożeniu poprawki: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.
