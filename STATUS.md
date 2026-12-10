@@ -6716,3 +6716,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 278, krok 2. Pełne CLI Gate 3 na dwóch archiwalnych pogodach High przeszło z FAIL/1 na PASS/0 po zmianie głębi L8 → L16, zarówno dla ciemnych klatek, jak i kopii pogody. Obejrzano obie plansze 900 × 302 px.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_editor_renders.py tests/gate3/test_frame_exposure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Runda 278, krok 3. Gate 3 i cztery testy budżetowe GIS: 195 zaliczonych. Zapisano B-950 oraz TOP-20 z jedną pozycją w WYNIKI.md. Zweryfikowano 96 skopiowanych plików po SHA-256 i 21 odnośników. Uruchomienia Unity, import i odświeżanie kafli: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r278-s25/WYNIKI.md'`, następnie zlecić B-950 i wykonać kontrolę High clear/overcast według raportu.
