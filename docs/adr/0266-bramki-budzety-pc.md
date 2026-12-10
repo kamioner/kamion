@@ -273,3 +273,12 @@ w `summary.csv` z hostem `UNVERIFIED` i powodem `ambiguous_machine_identity`.
 Status hosta serii w `fit.json` to `INVALID`. Oba warianty modelu wykluczają całą serię,
 również gdy powtórzenie wystąpiło w próbie z limitem FPS. Jawnie różne hosty nadal dają
 `MIXED`. Archiwa bez nazwy hosta zachowują `UNVERIFIED` i mogą zasilać analizę opisową.
+
+## Uzupełnienie s25 (B-910) — metadane pochodzenia pomiaru PC
+
+Parser wymaga w głównym obiekcie `run.json` dokładnie jednego pola `isEditor`
+z wartością logiczną JSON `false` i dokładnie jednego pola `platform` z wartością
+`"WindowsPlayer"`. Są to pola zapisywane przez `PcFrameMetricsRecorder`.
+Brak, powtórzenie lub inna wartość któregokolwiek pola daje `INVALID`,
+kod 2 i `gate_eligible=false`. Raporty JSON i Markdown podają pole oraz przyczynę,
+zachowują statystyki okna i zastępują wcześniejszy raport po ponownej ocenie.
