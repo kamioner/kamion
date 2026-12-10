@@ -6404,3 +6404,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 259 i ADR 0074. HANDOVER, raporty i historia kodu potwierdzają B-853/B-913, ale B-917 jest otwarte. Oba tryby konwertują współrzędne bez kontroli skończoności.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py -k camera_coordinates`.
+- Krok 2. Dodano regresje obejmujące oba tryby, obie kolejności i pięć pól liczbowych. Na bazie sprzed poprawki wszystkie 24 próby nie spełniają kontraktu (3,47 s).
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.

@@ -615,6 +615,63 @@ def test_unknown_camera_is_reported_without_aborting_batch(command, ids, tmp_pat
     assert outputs == ({"au_next.jpg": control["au_next.jpg"]} if "au_next" in ids else {})
 
 
+@pytest.mark.parametrize(("command", "field", "invalid"), [
+    (command, field, invalid)
+    for command in ("montage", "ortho")
+    for field, invalid in (("E", ""), ("E", "NaN"), ("E", "inf"), ("N", "-inf"), ("heading_deg", "bad"))
+] + [("montage", "lat", "NaN"), ("montage", "lon", "")])
+@pytest.mark.parametrize("ids", [("au_bad", "au_good"), ("au_good", "au_bad")])
+def test_invalid_camera_coordinates_skip_only_that_camera(command, field, invalid, ids, tmp_path, monkeypatch, capsys):
+    for camera in ids:
+        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+
+    main = runpy.run_path(str(SCRIPT))["main"]
+    cropped = []
+
+    def crop(e, n, heading):
+        cropped.append((e, n, heading))
+        return Image.new("RGB", (300, 210)), 1.0
+
+    monkeypatch.setitem(main.__globals__, "ortho_crop", crop)
+    monkeypatch.setitem(main.__globals__, "_read_mapillary_manifest", lambda: [])
+    fields = ("E", "N", "heading_deg", "lat", "lon")
+    good = ["20", "30", "40", "53", "23"]
+
+    def invoke(folder, bad):
+        audit = tmp_path / folder
+        monkeypatch.setitem(main.__globals__, "AUD", audit)
+        index_path = audit / "cameras/audit_cameras.index.csv"
+        index_path.parent.mkdir(parents=True)
+        index_path.write_text(
+            "id,kind," + ",".join(fields) + "\n"
+            "au_bad,road," + ",".join(bad) + "\n"
+            "au_good,road," + ",".join(good) + "\n",
+            encoding="utf-8",
+        )
+        monkeypatch.setattr(sys, "argv", [str(SCRIPT), command, *ids, "--render-dir", str(tmp_path)])
+        status = main()
+        errors = capsys.readouterr().err
+        outputs = {path.name: path.read_bytes() for path in (audit / command).glob("*.jpg")}
+        return status, errors, outputs, index_path
+
+    status, errors, control, _ = invoke("control", good)
+    assert (status, errors) == (0, "")
+    assert set(control) == {"au_bad.jpg", "au_good.jpg"}
+    cropped.clear()
+
+    bad = good.copy()
+    bad[fields.index(field)] = invalid
+    status, errors, outputs, index_path = invoke("partial", bad)
+    assert status == 1
+    assert "Traceback" not in errors
+    assert len(errors.splitlines()) == 1
+    assert f'{command}: camera "au_bad"' in errors
+    assert f'"{index_path}" at line 2' in errors
+    assert f'field "{field}"' in errors
+    assert cropped == [(20.0, 30.0, 40.0)]
+    assert outputs == {"au_good.jpg": control["au_good.jpg"]}
+
+
 @pytest.mark.parametrize(("command", "field", "original", "duplicate"), [
     (command, field, original, duplicate)
     for command in ("montage", "ortho")
