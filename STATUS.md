@@ -6727,3 +6727,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Reguły, ADR 0103, HANDOVER, raporty i historia kodu potwierdzają otwarte B-950. Odcisk i ekspozycja używają konwersji Pillow do RGB.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r278-s25/proba.py' artifacts/codex-b950-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/farba/wejscie'`.
+
+- Krok 2. Sonda bazowa potwierdziła 4 błędne kody 0. Obie ciemne klatki L16 dostały p50 100%, a obie kopie pogód pozostały niewykryte.
+- Następny krok po wdrożeniu i dopisaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_editor_renders.py tests/gate3/test_frame_exposure.py`.
