@@ -6907,3 +6907,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu porównania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`.
 - Wdrożono porównanie wymiarów wybranych poprawnych par między katalogami i uzupełniono ADR 0049. Rozbieżne kamery wypadają z podsumowań, a ich lokalne wyniki pozostają dostępne.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- W-H6 i budżety GIS 201/201, perf 298/298. Sonda przed/po w zapowiedzianych wymiarach potwierdziła pięć prób. Obie pojedynczo zmniejszone pogody dają 0 → 1 i 1/1 → 0/0 w podsumowaniach. Obejrzano cztery PNG i sprawdzono ich SHA-256.
+- Następny krok: `Get-Content artifacts/codex-b965-s25/dowody/pytest-audio.log -Tail 10`, uzupełnić WYNIKI.md i zweryfikować kopię centralną.
