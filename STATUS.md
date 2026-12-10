@@ -6566,3 +6566,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda potwierdziła 4 warianty błędnego licznika w zaakceptowanej parze D3D oraz 2 utracone pomiary L16 przy zgodnych pikselach w trzech rolach. Zapisano surowe wyniki i plansze.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py tests/scripts/test_wire_gaps.py`.
+
+- Krok 4. Pytest przez wgpy.cmd: GIS 77/77, D3D i przewody 504/504. Obejrzano cztery plansze High clear/overcast. Powiązano dowody z kryteriami B-934 i B-935 w WYNIKI.md.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r268-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`, potem porównanie kopii SHA-256.
