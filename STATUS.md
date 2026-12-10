@@ -6337,3 +6337,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pytest przez wgpy.cmd, kod 0. Zaliczone 692, pominięte 6 integracji wymagających hosta POSIX, czas 223,42 s. Cztery wymagane pliki budżetowe GIS zielone.
 - Następny krok: `Get-Content artifacts/codex-backlog-r255-s25/dowody/sonda/pomiary.json`
+
+- Krok 4. Opublikowano WYNIKI.md z B-908 i B-909, kryteriami offline, kontrolą dla lidera i listą odświeżenia obejmującą 0 kafli. Zweryfikowano 117 sum SHA-256 i 18 linków raportu. Uruchomienia Unity, importu i generatorów świata: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r255-s25/WYNIKI.md'`
