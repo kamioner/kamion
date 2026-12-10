@@ -6492,3 +6492,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba na kadrach archiwalnych potwierdziła 6/6 wadliwych wejść z kodem 0, stanem complete i 2+2 kadrami. Osiem kontroli dało ten sam stan.
 - Następny krok po wdrożeniu kontroli tRNS: `pwsh -NoProfile -File artifacts/codex-b924-s25/proba.ps1 po`.
+
+- Krok 3. Wspólny walidator sprawdza długość tRNS dla szarości, RGB i palety oraz odrzuca blok przy własnym kanale alfa. Dodano regresje struktury i pełnego krycia.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b924-s25/proba.ps1 po` i pytest przez wgpy.cmd.

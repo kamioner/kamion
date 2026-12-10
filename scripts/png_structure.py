@@ -141,7 +141,7 @@ def _consume_idat(inflater, payload, remaining, indexed_rows):
 
 
 def validate_png_chunks(stream):
-    """Check static PNG framing, CRCs, critical chunks, zlib data and palette indices."""
+    """Check static PNG framing, CRCs, transparency, zlib data and palette indices."""
     if stream.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE:
         raise ValueError("expected a PNG image (invalid signature)")
 
@@ -222,8 +222,19 @@ def validate_png_chunks(stream):
                 raise ValueError("duplicate PNG tRNS chunk")
             if has_idat:
                 raise ValueError("PNG tRNS chunk must precede IDAT")
-            if color_type == INDEXED_COLOR and not palette_entries:
-                raise ValueError("PNG tRNS chunk must follow PLTE")
+            if color_type == INDEXED_COLOR:
+                if not palette_entries:
+                    raise ValueError("PNG tRNS chunk must follow PLTE")
+                if length > palette_entries:
+                    raise ValueError(
+                        f"PNG tRNS has {length} alpha values but PLTE has {palette_entries} entries"
+                    )
+            elif color_type in (4, 6):
+                raise ValueError("PNG tRNS is not allowed in an image with an alpha channel")
+            else:
+                expected_length = 2 if color_type == 0 else 6
+                if length != expected_length:
+                    raise ValueError(f"PNG tRNS expects {expected_length} bytes (got {length})")
             has_trns = True
         if kind in (b"acTL", b"fcTL", b"fdAT"):
             raise ValueError(f"APNG {name} chunk is not allowed in a static PNG")

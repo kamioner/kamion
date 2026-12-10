@@ -484,8 +484,11 @@ def test_compare_uses_native_rgb_precision(tmp_path, first, second, duplicate):
         ("LA", (64, 254), None, True),
         ("P", 1, bytes([255, 254]), True),
         ("P", 1, bytes([0, 255]), False),
+        ("P", 1, bytes([255]), False),
         ("RGB", (64, 64, 64), (64, 64, 64), True),
         ("RGB", (64, 64, 64), (65, 65, 65), False),
+        ("L", 64, 64, True),
+        ("L", 64, 65, False),
         ("I;16", 1024, 1024, True),
         ("I;16", 1024, 1025, False),
     ],
@@ -506,7 +509,7 @@ def test_compare_requires_effective_opacity_at_native_size(
         image.putpalette([0, 0, 0, 64, 64, 64, 32, 32, 32])
     opaque = {
         "RGBA": (64, 64, 64, 255), "LA": (64, 255), "P": 2,
-        "RGB": (32, 32, 32), "I;16": 1030,
+        "RGB": (32, 32, 32), "L": 32, "I;16": 1030,
     }
     image.paste(opaque[mode], (0, 0, *size))
     image.putpixel((0, 0), color)
