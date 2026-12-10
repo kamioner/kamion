@@ -6258,3 +6258,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_light_metrics_b901.py`
 - Krok 3. Dodano regresję sprawdzającą wszystkie 65 536 próbek L16 i równość po skalowaniu. Przed poprawką test wykazał 65 406 błędnych próbek w pierwszym kanale RGB (kod 1).
 - Następny krok: poprawić `load_rgb`, potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_light_metrics_b901.py`.
+- Krok 4. `load_rgb` zaokrągla próbki PNG L16 w `uint32` przed powieleniem szarości do RGB i skalowaniem. ADR 0080 opisuje konwersję. Regresja wyczerpująca przechodzi (1/1).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q (Get-ChildItem tests/gis/test_light_metrics_*.py).FullName tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`

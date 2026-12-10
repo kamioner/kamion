@@ -78,6 +78,10 @@ Poprawnie zapisany blok nadal podlega kontroli krycia pikseli.
 RGB8 do RGB16 (`v × 257`) zachowuje odcisk. Różnice w dolnych bitach rozróżniają kadry nawet wtedy,
 gdy konwersja do RGB8 daje te same wartości. Metryki nadal korzystają z odczytu sRGB 8-bit.
 
+**B-901.** Odczyt PNG L16 zaokrągla natywne próbki do sRGB8 przez `(v + 128) // 257`
+przed skalowaniem. Dodawanie odbywa się w `uint32`, a szarość trafia do wszystkich trzech
+kanałów RGB. Rozwinięcie L8 do L16 przez `v × 257` daje identyczne metryki i pokrycie nieba.
+
 **B-722.** Opcja `--require-distinct-frames` wymaga również zgodnych natywnych wymiarów dla każdego ID
 kamery między katalogami. Kontrola odbywa się przed skalowaniem. Rozbieżność daje kod 1, podaje ID,
 obie ścieżki i wymiary oraz zachowuje poprzedni JSON.
