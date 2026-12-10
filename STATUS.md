@@ -6399,3 +6399,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b915-s25/proba.ps1`.
 - Krok 5. Sonda CLI przed i po potwierdziła zmianę kodu 0 → 2 dla solo/40t przy identycznych wierszach i pokryciu 1/1 + 1/1. Obejrzano cztery plansze High clear/overcast z archiwalnych kadrów B-077.
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b915-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b915-s25' -Recurse -Force`.
+- Krok 6. Opublikowano WYNIKI.md z reproduktorem i dowodami. Zweryfikowano SHA-256 48 plików oraz 15 odnośników. Odbiór offline zaliczony. Player #12 i świeże kadry UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `git log --oneline f683575af..codex-b915-s25`, następnie integracja oraz pomiar i Visual QA według WYNIKI.md.
