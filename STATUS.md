@@ -6471,3 +6471,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Raport WYNIKI.md, sonda, logi i PNG skopiowano do centralnych artefaktów. Sprawdzono skróty kopii i wszystkie odsyłacze. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b920-s25`, potem próba kopii pomiaru PC oraz kontrola High clear/overcast według WYNIKI.md.
+
+## codex-b923-s25 · natywna zgodność masek W-H6
+
+- Krok 1. Sprawdzono instrukcje, ADR 0049, HANDOVER, raporty i historię skryptu. B-923 jest otwarte. Kadry mają już sygnaturę natywną, a maski są porównywane po konwersji do RGB8.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py -k alias_mask_identity`.
