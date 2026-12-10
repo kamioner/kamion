@@ -6950,3 +6950,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Audio zaliczyło 726/726 przez skrypt rundy 16 (jedno ostrzeżenie Welcha). Sonda High clear/overcast potwierdziła 0/4/9 i 0/2/5 oraz kod 2 i zachowane 9/9 SHA-256 dla każdego z trzech ponowień. Obcy plik zachował 1/1 SHA-256, para doraźna 0/1/3.
 - Obejrzano cztery PNG. Zweryfikowano centralną kopię 135 plików przez SHA-256 i 16 odsyłaczy raportu. Świeże Unity i player #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b971-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b971-s25` i kontrola High clear/overcast według raportu.
+
+### codex-backlog-r293-s25
+- Przeczytano zasady, standard 06, HANDOVER i raport rundy 292. Baza audytu 12fcac235.
+- Następny krok: g --files tools/refs tools/telemetry tools/perf scripts oraz deduplikacja względem centralnych raportów.
