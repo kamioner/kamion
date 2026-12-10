@@ -6211,3 +6211,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed zmianą zakończyła się kodem 0 i zapisała wyniki obu pogód w `artifacts/codex-b899-s25/przed`.
 - Następny krok po wdrożeniu `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
+
+- Krok 3. Wspólny walidator sprawdza próbki z krótszej palety w trakcie rozpakowywania IDAT. Gate 3 i walidator korzystają z tego samego odwracania filtrów. Testy celowane dały 283 zaliczenia i 6 pominięć środowiskowych.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r247-s25/proba.py' artifacts/codex-b899-s25/po`.

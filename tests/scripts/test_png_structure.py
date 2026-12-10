@@ -13,9 +13,9 @@ def _chunk(kind, payload):
     return struct.pack(">I", len(payload)) + kind + payload + struct.pack(">I", crc32(kind + payload))
 
 
-def _png(parts, *, width=3, height=2, color=2, depth=8, interlace=0):
+def _png(parts, *, width=3, height=2, color=2, depth=8, interlace=0, entries=1):
     header = struct.pack(">IIBBBBB", width, height, depth, color, 0, 0, interlace)
-    palette = _chunk(b"PLTE", b"\0\0\0") if color == 3 else b""
+    palette = _chunk(b"PLTE", bytes(3 * entries)) if color == 3 else b""
     return io.BytesIO(
         PNG_SIGNATURE + _chunk(b"IHDR", header) + palette
         + b"".join(_chunk(b"IDAT", part) for part in parts) + _chunk(b"IEND", b"")
@@ -256,3 +256,62 @@ def test_rejects_transparency_after_first_idat(after):
     idat = _chunk(b"IDAT", after)
     with pytest.raises(ValueError, match="PNG tRNS chunk must precede IDAT"):
         validate_png_chunks(io.BytesIO(png.replace(idat, idat + _chunk(b"tRNS", bytes(6)), 1)))
+
+
+@pytest.mark.parametrize(("depth", "entries"), [(1, 1), (2, 2), (4, 12), (8, 63)])
+def test_indexed_png_checks_last_sample_and_ignores_row_padding(depth, entries):
+    width = 8 // depth + 1
+    padding = (1 << (8 - depth)) - 1
+    for index in (entries - 1, entries):
+        last = (index << (8 - depth)) | padding
+        payload = compress(bytes([0, 0, last]))
+        png = _png([payload], width=width, height=1, color=3, depth=depth, entries=entries)
+        if index < entries:
+            validate_png_chunks(png)
+        else:
+            with pytest.raises(ValueError, match=f"palette index {entries} .* PLTE with {entries} entries"):
+                validate_png_chunks(png)
+
+
+@pytest.mark.parametrize(("filter_type", "filtered"), [
+    (0, (3, 3, 3)), (1, (3, 0, 0)), (2, (1, 1, 1)), (3, (2, 1, 1)), (4, (1, 0, 0)),
+])
+def test_indexed_png_validates_unfiltered_rows_across_split_idat(filter_type, filtered):
+    first_row = bytes([0, 2, 2, 2])
+    for increment in (0, 1):
+        first, second, third = filtered
+        data = first_row + bytes([filter_type, first, second, third + increment])
+        parts = [bytes([byte]) for byte in compress(data)]
+        png = _png(parts, color=3, entries=4)
+        if increment:
+            with pytest.raises(ValueError, match="palette index 4"):
+                validate_png_chunks(png)
+        else:
+            validate_png_chunks(png)
+
+
+def test_indexed_png_carries_filtered_padding_into_next_row():
+    # One 4-bit pixel per row. Subtracting the previous byte borrows from its high nibble.
+    data = bytes([0, 0x1F, 2, 0x01])
+    with pytest.raises(ValueError, match="palette index 2"):
+        validate_png_chunks(_png([compress(data)], width=1, color=3, depth=4, entries=2))
+
+
+def test_indexed_adam7_resets_previous_row_at_every_nonempty_pass():
+    # A 3x2 image uses passes 1, 4, 6, 7. Up sees zero on the first row of each.
+    for last, should_pass in [(0x1F, True), (0x2F, False)]:
+        data = bytes([2, 0x1F, 2, 0x1F, 2, 0x1F, 2, 0x11, last])
+        png = _png([compress(data)], color=3, depth=4, interlace=1, entries=2)
+        if should_pass:
+            validate_png_chunks(png)
+        else:
+            with pytest.raises(ValueError, match="palette index 2"):
+                validate_png_chunks(png)
+
+
+def test_indexed_png_keeps_a_partial_scanline_between_inflate_blocks():
+    width = 70_000
+    row = bytes([0]) + bytes(width - 1)
+    validate_png_chunks(_png([compress(row + b"\x01")], width=width, height=1, color=3, entries=2))
+    with pytest.raises(ValueError, match="palette index 2"):
+        validate_png_chunks(_png([compress(row + b"\x02")], width=width, height=1, color=3, entries=2))

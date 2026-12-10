@@ -28,6 +28,11 @@ import sys
 import zlib
 from pathlib import Path
 
+try:
+    from png_structure import unfilter_png_row
+except ModuleNotFoundError:
+    from scripts.png_structure import unfilter_png_row
+
 REPO = Path(__file__).resolve().parents[1]
 SCHEMA = "kamion/g3-poses/1"
 DEFAULT_REGION = "bialystok-industrial-c"
@@ -315,37 +320,6 @@ def parse_player_log(text: str, run_id: str) -> dict:
         # A [G3POSE] FAIL line may quote an exception type: it is already counted as a failed frame, not twice.
         "suspiciousLines": [ln.strip() for ln in lines if LOG_BAD.search(ln) and "[G3POSE] FAIL" not in ln][:40],
     }
-
-
-def unfilter_png_row(filtered: bytearray, previous: bytes | bytearray, channels: int) -> bytearray | None:
-    filter_type = filtered[0]
-    if filter_type > 4:
-        return None
-    row = filtered[1:]
-    if filter_type == 0:
-        return row
-    if filter_type == 2:
-        return bytearray((sample + up) & 255 for sample, up in zip(row, previous))
-    for i, sample in enumerate(row):
-        left = row[i - channels] if i >= channels else 0
-        if filter_type == 1:
-            predictor = left
-        elif filter_type == 3:
-            predictor = (left + previous[i]) // 2
-        else:
-            up = previous[i]
-            upper_left = previous[i - channels] if i >= channels else 0
-            left_distance = abs(up - upper_left)
-            up_distance = abs(left - upper_left)
-            diagonal_distance = abs(left + up - 2 * upper_left)
-            if left_distance <= up_distance and left_distance <= diagonal_distance:
-                predictor = left
-            elif up_distance <= diagonal_distance:
-                predictor = up
-            else:
-                predictor = upper_left
-        row[i] = (sample + predictor) & 255
-    return row
 
 
 def png_row_rgba(row: bytearray, width: int, channels: int, transparent: bytes | None) -> bytearray:
