@@ -6208,3 +6208,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź `81da3c8e1`, zasady repozytorium, ADR 0060, 0080 i 0103, HANDOVER oraz raport rundy 247. Inwentarz obejmuje 1414 raportów, w tym 245 wcześniejszych rund. Do próby wybrano natywną przezroczystość Gate 3 i maskowanie nieużywanych bitów klucza PNG w bramce światła.
 - Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r248-s25/proba.py`.
+
+- Krok 2. Próba wstępna potwierdziła pominięcie pojedynczej próbki RGBA16 o alfa 65534 w Gate 3. Pomiar światła odrzucił trafiony klucz RGB8 ze starszymi bitami w obu pogodach, więc ten kandydat odpada. Sonda końcowa sprawdza jeszcze trafiony i nietrafiony klucz RGB16 konstruowany z kontrolą obu bajtów.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r248-s25/proba.py artifacts/codex-backlog-r248-s25/dowody/gate3-koncowa`.
