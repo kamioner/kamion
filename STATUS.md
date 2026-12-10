@@ -6674,3 +6674,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-945, krok 3. Zestawy offline zwróciły kod 0: PC 830/830, GIS 77/77, tools/perf 298/298, audio 722/722. Welch skrócił okno do długości próbki w jednym teście.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B tools/pcperf/startup_trace.py artifacts/codex-b945-s25/przed/skrot-wczesniejszy/startup.csv --require-cold-and-restart --process-evidence artifacts/codex-b945-s25/przed/skrot-wczesniejszy/processes.csv`. Zapisać porównanie i obejrzeć plansze.
+
+- B-945, krok 4. Powtórzono próby CLI, obejrzano obie plansze PNG i skopiowano raport z dowodami. Sprawdzono 62 kopii po SHA-256 oraz 14 linków. PASS offline, kafle 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b945-s25`, potem odbiór Win64 zgodnie z WYNIKI.md.
