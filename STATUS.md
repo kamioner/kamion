@@ -6638,3 +6638,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-940, krok 7. Testy uruchomione z katalogu tools/perf: 298/298, kod 0.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- B-940, krok 8. Testy audio: 722/722, kod 0. Welch zgłosił jedno ostrzeżenie o dopasowaniu rozmiaru okna do długości próbki.
+- Następny krok po zapisaniu raportu: `Get-Content artifacts/codex-b940-s25/WYNIKI.md`, następnie kopia dowodów i porównanie SHA-256.
