@@ -6284,3 +6284,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 4. Pytest przez wgpy.cmd: 137 zaliczonych w 106,84 s, kod 0. Zestaw obejmuje ciemne tony N-2 i wszystkie cztery testy budżetowe GIS.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r251-s25/proba.py artifacts/codex-backlog-r251-s25/dowody/sonda-powtorka 'C:/Users/matma/Documents/Claude/kamion/artifacts'` i obejrzenie PNG przed publikacją raportu.
 
+
+- Krok 5. Powtórzenie zwróciło identyczne pomiary. Obejrzano obie końcowe plansze 944 × 615 px, High clear i overcast, z tymi samymi kadrami świata i pomocniczymi zrzutami lusterek.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r251-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r251-s25/'` po zapisaniu raportu i skopiowaniu dowodów.
+
