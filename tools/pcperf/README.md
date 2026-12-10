@@ -137,6 +137,17 @@ znanego konfliktu dopasowanie pozostaje opisowe i ma `machine_status: UNVERIFIED
 Przy jednoczesnym konflikcie maszyny i playera oba statusy mają wartość `MIXED`, a powód
 dopasowania wskazuje konflikt maszyny. Diagnostyka wypisuje obie grupy konfliktów.
 
+B-929 sprawdza rodzinę API grafiki z `system.graphicsApi` w wybranym raporcie i źródłowym
+`run.json`. `summary.csv` pokazuje wartość z raportu (lub z `run.json`, gdy raport jej nie podaje)
+w kolumnie `graphics_api`, a w `graphics_api_run` pokazuje wartość ze źródła. Stdout wymienia grupy
+API i odpowiadające im przebiegi. Wersja i poziom funkcji Direct3D w zapisie Unity należą do
+tej samej rodziny, np. `Direct3D 11.0 [level 11.1]` i `Direct3D 11` to D3D11.
+Różne rodziny w serii dają `graphics_api_status: MIXED` i `reason: mixed_graphics_api`.
+Sprzeczne rodziny w raporcie i `run.json` danego przebiegu dają status `MISMATCH` i powód
+`graphics_api_metadata_mismatch`. W obu przypadkach analizator zachowuje wiersze CSV, blokuje
+oba dopasowania i zwraca kod 2. Jeśli co najmniej jednego przebiegu nie można przypisać do rodziny,
+a pozostałe są zgodne, status to `UNVERIFIED`, a dopasowanie pozostaje opisowe.
+
 B-552 rozpoznaje kopie na podstawie SHA-256 źródłowego `frames.csv` i tego samego czasu startu
 okna `run.json → recording.windowStartUtc` albo, przy jego braku, czasu startu procesu
 `pc-metrics-meta.json → playerLaunchUtc`. Znaczniki czasu z offsetem są porównywane w UTC,

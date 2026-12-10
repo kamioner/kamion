@@ -6,6 +6,8 @@ writes <dir>/summary.csv and <dir>/fit.json; prints a markdown table.
 Run directories with reports must be named <point>__<cfg>. Skipping a directory
 with a malformed name yields partial outputs and exit code 2.
 Conflicting player identities or machine names suppress all fits and yield exit code 2.
+Mixed graphics API families or a disagreement between the report and run.json
+suppress all fits and yield exit code 2. Missing API data allows a descriptive fit.
 Repeated player identity or machine fields preserve the run in the CSV,
 suppress all fits and yield exit code 2.
 Confirmed duplicate measurements remain in the CSV and yield exit code 2.
@@ -83,12 +85,14 @@ IDENTITY_PATTERNS = {
 UNVERIFIED = "UNVERIFIED"
 AMBIGUOUS_MACHINE = "ambiguous_machine_identity"
 AMBIGUOUS_PLAYER = "ambiguous_player_identity"
+GRAPHICS_API_BLOCKS = {"MIXED": "mixed_graphics_api", "MISMATCH": "graphics_api_metadata_mismatch"}
 CONTENTION_EXCLUSIONS = ("contended", "unknown_contention")
 SUMMARY_FIELDS = (
     "point", "cfg", "tier", "start", "contended", "contention_sources", "contention_basis", "frame_p50", "frame_p95", "frame_p99",
     "cpu_p50", "gpu_p50", "gpu_samples", "frames", "draws_p50", "draws_p95", "setpass_p50",
     "tris_p50", "tris_p95", "vram_peak", "verdict", "target_fps", "vsync", "fit_exclusion",
     *IDENTITY_PATTERNS, "duplicate_of", "machine", "width", "height", "resolution_status",
+    "graphics_api", "graphics_api_run",
 )
 
 
@@ -166,6 +170,60 @@ def report_machines(rows):
         print(f"Machine group ({name}): {', '.join(runs)}")
     if unknown:
         print(f"UNVERIFIED machine runs: {', '.join(unknown)}")
+    return status
+
+
+def graphics_api(data):
+    system = data.get("system")
+    value = system.get("graphicsApi") if isinstance(system, dict) else None
+    value = value.strip() if isinstance(value, str) else ""
+    return value if value and value.isprintable() and value.casefold() != UNVERIFIED.casefold() else UNVERIFIED
+
+
+def graphics_api_family(value):
+    # Unity's graphicsDeviceVersion may include both a version and a feature level.
+    d3d = re.fullmatch(r"(?:direct3d|d3d)\s*(11|12)(?:\.\d+)*(?:\s*\[[^]]+\])?", value, re.IGNORECASE)
+    if d3d:
+        return f"D3D{d3d[1]}"
+    for family in ("Vulkan", "OpenGL ES", "OpenGL", "Metal"):
+        if re.match(rf"{family}(?:\b|$)", value, re.IGNORECASE):
+            return family
+    return UNVERIFIED
+
+
+def report_graphics_apis(rows):
+    groups = {}
+    unknown = []
+    mismatches = []
+    for row in rows:
+        run = f"{row['point']}__{row['cfg']}"
+        report_api = graphics_api_family(row["graphics_api"])
+        source_api = graphics_api_family(row["graphics_api_run"])
+        known = {report_api, source_api} - {UNVERIFIED}
+        for family in known:
+            groups.setdefault(family, []).append(run)
+        if not known:
+            unknown.append(run)
+        if len(known) > 1:
+            mismatches.append(f"{run}: pc-report*.json={row['graphics_api']!r}, "
+                              f"run.json={row['graphics_api_run']!r}")
+
+    if mismatches:
+        status = "MISMATCH"
+    elif len(groups) > 1:
+        status = "MIXED"
+    elif unknown or not rows:
+        status = UNVERIFIED
+    else:
+        status = "CONSISTENT"
+
+    print(f"Graphics API: {status}")
+    for family, runs in sorted(groups.items()):
+        print(f"Graphics API group ({family}): {', '.join(runs)}")
+    for mismatch in mismatches:
+        print(f"Graphics API metadata mismatch: {mismatch}")
+    if unknown:
+        print(f"UNVERIFIED graphics API runs: {', '.join(unknown)}")
     return status
 
 
@@ -375,6 +433,9 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
                 skipped_names.append(folder)
             continue
         point, cfg = parts
+        run, recording = read_run_metadata(folder)
+        source_api = graphics_api(run)
+        api_fields = dict(graphics_api=source_api, graphics_api_run=source_api)
         meta_file = folder / "pc-metrics-meta.json"
         machine = UNVERIFIED
         repeated_player_fields = set()
@@ -402,6 +463,7 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
             rows.append(dict(point=point, cfg=cfg, machine=machine,
                              fit_exclusion=identity_exclusion or "invalid_metadata",
                              ambiguous_player=bool(repeated_player_fields),
+                             **api_fields,
                              **player_identity({})))
             continue
 
@@ -414,9 +476,11 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
             print(f"Excluded run: {original}: {type(error).__name__}: {error}", file=sys.stderr)
             rows.append(dict(point=point, cfg=cfg, start=ts.isoformat(sep=" "),
                              machine=machine, fit_exclusion=identity_exclusion or "invalid_report",
-                             ambiguous_player=bool(repeated_player_fields), **identity))
+                             ambiguous_player=bool(repeated_player_fields), **api_fields, **identity))
             continue
-        run, recording = read_run_metadata(folder)
+        report_api = graphics_api(report)
+        if report_api != UNVERIFIED:
+            api_fields["graphics_api"] = report_api
         contended, sources, basis = classify_contention(run, recording, meta, metrics, ts, contention_windows)
 
         def metric(name, key="p50"):
@@ -438,6 +502,7 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
             vsync=display.get("vSyncCount"), machine=machine,
             ambiguous_player=bool(repeated_player_fields),
             width=width, height=height, resolution_status=resolution_status(point, cfg, width, height),
+            **api_fields,
             **identity,
         )
         row["fit_exclusion"] = identity_exclusion or fit_exclusion(row, report.get("invalid_reasons"))
@@ -453,10 +518,10 @@ def read_rows(root, contention_windows=None, *, skipped_names=None):
     return rows
 
 
-def fit_tier(candidates, rng, identity_status, machine_status):
+def fit_tier(candidates, rng, identity_status, machine_status, graphics_api_status):
     excluded = Counter(row["fit_exclusion"] for row in candidates if row["fit_exclusion"])
     sample = [row for row in candidates if row["fit_exclusion"] is None]
-    blocked_reason = None
+    blocked_reason = GRAPHICS_API_BLOCKS.get(graphics_api_status)
     if machine_status == "INVALID":
         blocked_reason = AMBIGUOUS_MACHINE
     elif identity_status == "INVALID":
@@ -471,6 +536,7 @@ def fit_tier(candidates, rng, identity_status, machine_status):
     n, k = len(sample), len(COEFFICIENTS)
     result = dict(
         status="not_fitted", reason=None, identity_status=identity_status, machine_status=machine_status,
+        graphics_api_status=graphics_api_status,
         candidates=len(candidates), n=n, rank=0, parameters=k,
         unverified_resolution=sum(row["resolution_status"] == UNVERIFIED for row in sample),
         excluded=sum(excluded.values()), excluded_by_reason=dict(sorted(excluded.items())),
@@ -559,6 +625,7 @@ def main(root, contention_windows=None):
     print_summary(rows)
     identity_status = report_player_identities(rows)
     machine_status = report_machines(rows)
+    graphics_api_status = report_graphics_apis(rows)
     fit = {}
     rng = np.random.default_rng(83)
     for tier in TIERS:
@@ -567,8 +634,8 @@ def main(root, contention_windows=None):
             dict(row, fit_exclusion=None) if row["fit_exclusion"] in CONTENTION_EXCLUSIONS else row
             for row in candidates
         ]
-        baseline = fit_tier(comparison, rng, identity_status, machine_status)
-        result = (fit_tier(candidates, np.random.default_rng(83), identity_status, machine_status)
+        baseline = fit_tier(comparison, rng, identity_status, machine_status, graphics_api_status)
+        result = (fit_tier(candidates, np.random.default_rng(83), identity_status, machine_status, graphics_api_status)
                   if candidates != comparison else baseline.copy())
         if contention_windows is not None:
             after, before = result["frame_ms"], baseline["frame_ms"]
@@ -584,7 +651,8 @@ def main(root, contention_windows=None):
     duplicates = any(row.get("duplicate_of") for row in rows)
     resolution_mismatch = any(row.get("resolution_status") == "MISMATCH" for row in rows)
     invalid_identity = any(status in ("MIXED", "INVALID") for status in (identity_status, machine_status))
-    return 2 if skipped_names or duplicates or resolution_mismatch or invalid_identity else 0
+    invalid_api = graphics_api_status in GRAPHICS_API_BLOCKS
+    return 2 if skipped_names or duplicates or resolution_mismatch or invalid_identity or invalid_api else 0
 
 
 if __name__ == "__main__":
