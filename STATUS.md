@@ -6680,3 +6680,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-946, krok 2. Tryb ścisły ogranicza pokrycie wspólną maską natywnego nasycenia i czerni. Regresje progu 50% oraz 50% plus jeden piksel i wcześniejsze kontrole przeszły: 117/117.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio oraz archiwalna kontrola High.
+
+- B-946, krok 3. GIS 77/77. Sonda porównała 24 przebiegi przed/po na archiwalnym High i potwierdziła poprawne mediany oraz odrzucenie obu rozmiarów wzoru. Obejrzano obie plansze PNG.
+- Następny krok: `Get-Content artifacts/codex-b946-s25/testy-perf.log,artifacts/codex-b946-s25/testy-audio.log -Tail 4`, następnie publikacja i weryfikacja WYNIKI.md.
