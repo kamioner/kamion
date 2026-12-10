@@ -6569,3 +6569,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline zaliczony. Sprzątanie 23 + 1 pominięty, GIS 77, tools/perf 288, audio 722 z jednym ostrzeżeniem Welch. Raport i 12 plików dowodowych skopiowano do centralnych artefaktów i sprawdzono SHA-256. Świeże Unity High clear i overcast: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b932-s25`, potem powtórzyć sondę Windows komendą z `artifacts/codex-b932-s25/WYNIKI.md`.
+
+## codex-backlog-r269-s25 · nowe luki offline
+
+- Krok 1. Przeczytano reguły, standard grafiki, HANDOVER i raport rundy 268. Zakres obejmuje propozycje od B-936 i dowody offline.
+- Następny krok: `git ls-files 'scripts/*.py' 'tools/perf/*' 'tools/pcperf/*' 'tests/scripts/*'`.
