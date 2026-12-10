@@ -6856,3 +6856,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sondy CLI potwierdziły B-959: kopia bajtowa daje FAIL, bezstratnie przepisany PNG o tym samym RGB daje PASS. B-960: dodatkowe pole przed poślizgiem daje pisk 1,00 → 0,00 przy kodzie 0. Obejrzano plansze Gate 3 i osiem archiwalnych kadrów High.
 - Następny krok: `Get-Content artifacts/codex-backlog-r285-s25/dowody/pytest-gis.log,artifacts/codex-backlog-r285-s25/dowody/pytest-narzedzia.log -Tail 10`, potem zweryfikować kopię WYNIKI.md.
+
+- Krok 4. GIS 77/77. Gate 3 i skan opon 630 zaliczonych, 6 warunkowo pominiętych w Windows. WYNIKI.md z B-959, B-960 i TOP-20 oraz dowody opublikowano centralnie. Zweryfikowano 55 kopii SHA-256 i 25 odnośników. Odbiór Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r285-s25/WYNIKI.md' -Encoding utf8` i zlecić B-960 oraz B-959 oddzielnie.
