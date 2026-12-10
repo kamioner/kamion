@@ -83,17 +83,19 @@ foreach ($set in $Sets) {
             Push-Location -LiteralPath $pending
             try {
                 $segment = "all:0:$CaptureSeconds"
+                $pcText = Join-Path $pending 'pc_capture.txt'
+                $calibText = Join-Path $pending 'calib.txt'
                 uv run --project $audio python (Join-Path $audio 'pc_capture.py') capture.wav . --label $name --seg $segment 2>&1 |
-                    Out-File -LiteralPath 'pc_capture.txt' -Encoding utf8
+                    Out-File -LiteralPath $pcText -Encoding utf8
                 $code = $LASTEXITCODE
                 if ($code -ne 0) {
-                    throw "pc_capture.py exited with code ${code}: $(Get-Content -LiteralPath 'pc_capture.txt' -Tail 1)"
+                    throw "pc_capture.py exited with code ${code}: $(Get-Content -LiteralPath $pcText -Tail 1)"
                 }
                 foreach ($file in "${name}_report.json", "${name}_spectrogram.png") {
                     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "pc_capture.py produced no $file" }
                 }
                 uv run --project $audio python (Join-Path $audio 'lufs_calibrate.py') capture.wav --seg $segment --current-db $CurrentDb --out . --label $name 2>&1 |
-                    Tee-Object -LiteralPath 'calib.txt'
+                    Tee-Object -LiteralPath $calibText
                 $code = $LASTEXITCODE
                 if ($code -notin 0, 1) { throw "lufs_calibrate.py exited with code $code" }
                 $reportPath = "${name}_calib.json"

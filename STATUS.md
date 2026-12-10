@@ -6836,3 +6836,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby dostają izolowany katalog roboczy. Publikacja następuje po walidacji wyników, a udane powtórzenie zachowuje osobną ścieżkę.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b955-s25/proba.ps1` po przygotowaniu sondy z atrapą playera i prawdziwymi analizatorami.
+
+- Krok 3. Pierwsza sonda potwierdziła poprawne kody i zachowanie SHA-256. Wykryła zapis `calib.txt` przez `Tee-Object` poza próbą. Oba zapisy tekstowe dostały jawne ścieżki bezwzględne.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b955-s25/proba.ps1 -Output artifacts/codex-b955-s25/dowody/wynik`.
