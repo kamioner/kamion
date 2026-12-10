@@ -6397,3 +6397,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zweryfikowano deduplikację w 1440 raportach i obejrzano cztery plansze High. Testy przez wgpy.cmd: 354 zaliczone, 6 pominiętych, kod 0. Zestaw objął oba narzędzia i cztery wymagane pliki budżetowe GIS.
 - Następny krok: `Copy-Item -Path 'artifacts/codex-backlog-r259-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r259-s25' -Recurse -Force`.
+
+- Krok 4. Opublikowano WYNIKI.md, reproduktor i dowody. Zgodne SHA-256: 122 plików. Zweryfikowane odnośniki: 23. Unity i kafle: 0 uruchomień i 0 odświeżeń.
+- Następny krok lidera po publikacji #12: Get-Content -Encoding UTF8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r259-s25/WYNIKI.md'. zlecić B-916 i B-917 według tabeli i odebrać na istniejącym imporcie.
