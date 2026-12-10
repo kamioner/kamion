@@ -6535,3 +6535,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Analizator raportuje rodziny API, porównuje raport ze źródłowym run.json i blokuje oba modele przy konflikcie. Dodano regresje CLI i opis kontraktu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Porównano pięć serii offline przed i po. Mieszane i sprzeczne zachowują 4 wiersze i zwracają kod 2, a kontrola i archiwum kod 0. Obejrzano dwie plansze PNG. Perf 288/288.
+- Następny krok: `Get-Content artifacts/codex-b929-s25/pytest-pcperf-gis.log,artifacts/codex-b929-s25/pytest-audio.log -Tail 10`.
