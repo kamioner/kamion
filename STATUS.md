@@ -6853,3 +6853,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Zindeksowano 1511 raportów centralnych i wszystkie 275 rund 10–284. Po porównaniu B-422, B-548 i B-769 oraz ADR 0010, 0246 i 0145 wybrano dwie próby z odrębnymi mechanizmami.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r285-s25/proba.py`, następnie testy GIS i regresje badanych CLI.
+
+- Krok 3. Sondy CLI potwierdziły B-959: kopia bajtowa daje FAIL, bezstratnie przepisany PNG o tym samym RGB daje PASS. B-960: dodatkowe pole przed poślizgiem daje pisk 1,00 → 0,00 przy kodzie 0. Obejrzano plansze Gate 3 i osiem archiwalnych kadrów High.
+- Następny krok: `Get-Content artifacts/codex-backlog-r285-s25/dowody/pytest-gis.log,artifacts/codex-backlog-r285-s25/dowody/pytest-narzedzia.log -Tail 10`, potem zweryfikować kopię WYNIKI.md.
