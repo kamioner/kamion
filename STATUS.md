@@ -6566,3 +6566,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy sprzątania 23 zaliczone, 1 pominięty. Sonda Windows pod blokadą wykazała 2 zgłoszone pliki i kod 0 przed zmianą oraz 1 usunięty (7 B), 1 błąd i kod 1 po zmianie. Obejrzano cztery PNG z kontekstem archiwalnym.
 - Następny krok: `Get-Content artifacts/codex-b932-s25/pytest-gis.log,artifacts/codex-b932-s25/pytest-audio.log,artifacts/codex-b932-s25/pytest-perf.log -Tail 10` i zakończyć raport.
+
+- Krok 4. Odbiór offline zaliczony. Sprzątanie 23 + 1 pominięty, GIS 77, tools/perf 288, audio 722 z jednym ostrzeżeniem Welch. Raport i 12 plików dowodowych skopiowano do centralnych artefaktów i sprawdzono SHA-256. Świeże Unity High clear i overcast: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b932-s25`, potem powtórzyć sondę Windows komendą z `artifacts/codex-b932-s25/WYNIKI.md`.
