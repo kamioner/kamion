@@ -6608,3 +6608,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda 24 wywołań potwierdziła B-940 (4 wadliwe PNG zaliczone przez N-2) i B-941 (8 błędnych manifestów z kodem 0, 2 bez werdyktu JSON). GIS 77 zaliczonych, narzędzia 358 zaliczonych i 6 pominiętych. Obejrzano cztery plansze High clear/overcast z kadrów archiwalnych.
 - Następny krok: `Copy-Item -LiteralPath artifacts/codex-backlog-r271-s25 -Destination C:/Users/matma/Documents/Claude/kamion/artifacts -Recurse` i sprawdzić SHA-256 oraz odsyłacze WYNIKI.md.
+
+- Krok 3. Opublikowano WYNIKI.md z propozycjami B-940 i B-941, kryteriami odbioru i listą kontroli po #12. Sprawdzono SHA-256 118 plików, 17 odsyłaczy i cztery źródłowe kadry. Świeże Unity i Win64 mają status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r271-s25/WYNIKI.md' -Encoding utf8`, potem zlecić B-940 i B-941 na odrębnych gałęziach.
