@@ -6549,3 +6549,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Gate 3 grupuje identyczne ścieżki, raportuje pełną ścieżkę i indeksy od zera oraz wyłącza wszystkie wiersze z grupy z szacunku. Dodano regresje CLI z wcześniejszym PASS w obu plikach oraz kontrolę 65 unikalnych ścieżek.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
+
+- Krok 3. Pięć prób CLI przed i po potwierdziło zgodność JSON z Markdown. Częściowe sumy po wyłączeniu spornej ścieżki wynoszą 59 MB (poniżej limitu oraz konflikt) i 63 MB (na limicie). Budżety GIS 77/77. Obejrzano cztery archiwalne PNG High clear/overcast przed i po, SHA-256 oryginałów zgodne parami.
+- Następny krok: `Get-Content artifacts/codex-b931-s25/pytest-gate3.log -Tail 4` po zakończeniu pytest, potem zapisać `WYNIKI.md`.
