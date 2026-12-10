@@ -6767,3 +6767,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 280 i ADR 0229/0262/0267. Porównano walidację eksportera z odczytem zamknięć w importerze. Do próby wybrano pojedynczą wartość `boundary` o błędnym typie, osobno od duplikatów B-836 i B-887.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r281-s25/proba.py artifacts/codex-backlog-r281-s25/dowody/sonda`.
+
+- Krok 2. Sonda na kopii katalogu z 81 regionami potwierdziła 12 → 90 m dla tekstu `false` i liczby `1` w regionie C. Eksport i następująca po nim kontrola zwróciły 0. Test wartości `true` w cudzysłowie pokazał niespójny odczyt bez zmiany wpisu Knyszyna-W.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_start_clear_0262.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
