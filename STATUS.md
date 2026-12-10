@@ -6296,3 +6296,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b903-s25/WYNIKI.md','artifacts/codex-b903-s25/dowody' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b903-s25' -Recurse`
 - Krok 7. Opublikowano WYNIKI.md i dowody w katalogu centralnym. SHA-256 zgodny dla 128 plików. Odbiór offline PASS. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b903-odbior, następnie High clear/overcast według WYNIKI.md.
+
+## codex-b904-s25 · B-904
+
+- Krok 1. Przeczytano reguły, ADR 0103 i 0111, HANDOVER i raport rundy 252. Kod i historia nie zawierają wdrożenia. Raport publikuje PNG po samej nazwie kamery.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r252-s25/proba.py' artifacts/codex-b904-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b806-s25/wejscia/kontrola/sbs-r200'`
