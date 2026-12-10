@@ -6356,3 +6356,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po obejrzeniu plansz i zapisaniu raportu: `Copy-Item -LiteralPath 'artifacts/codex-b908-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
 - Krok 6. Obejrzano cztery plansze High clear/overcast przed i po. Opublikowano WYNIKI.md w katalogu centralnym, sprawdzono SHA-256 96 plików i 13 linków. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b908-odbior`, następnie kontrola DrivingLab według WYNIKI.md.
+
+## codex-backlog-r257-s25 · runda 257
+
+- Krok 1. Przeczytano reguły, anti-slop, ADR 0266, HANDOVER i raport rundy 256. Baza audytu: `66e09ce5b`. Zakres: wyłącznie propozycje poparte sondami offline.
+- Następny krok: `rg -n 'def |gate_failures' scripts/stream-report.py scripts/gate3_evidence.py tools/pcperf/startup_trace.py`.
