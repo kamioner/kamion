@@ -220,7 +220,7 @@ def test_rejects_invalid_palette_size(color, depth, length, reason):
     (2, bytes(6)),
     (3, bytes(1)),
 ], ids=["RGB-optional-palette", "indexed"])
-def test_transparency_requires_palette_first_when_present(color, key, size):
+def test_transparency_requires_palette_first_when_present(color, key):
     png = _png_with_palette(color, 8, 3).getvalue()
     palette = _chunk(b"PLTE", bytes(3))
     transparency = _chunk(b"tRNS", key)
