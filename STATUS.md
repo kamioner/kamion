@@ -6828,3 +6828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Zweryfikowano sumy SHA-256 kopii i cele odnośników. Odbiór Unity i Win64 #12 pozostaje UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12 i zebraniu bazy: `git merge --no-ff codex-b954-s25`, potem sonda `--expect fixed` oraz przejazd i High clear/overcast według WYNIKI.md.
+
+## codex-b956-s25 · B-956
+
+- Krok 1. Przeczytano reguły, ADR 0341 i raport rundy 283. W kodzie i wcześniejszych raportach brak wdrożenia. Runner ignoruje kod zajęcia slotu, bezwarunkowo sprząta i nie zwraca kodu zapisanego w znaczniku.
+- Następny krok: `pwsh -NoProfile -File tests/scripts/test-windscreen-s24.ps1 -ExpectBaseline`. Sonda uruchomi kopię runnera z atrapami wszystkich faz i operacji sprzątania.
