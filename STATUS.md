@@ -6450,3 +6450,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 261 i ADR 0266. HANDOVER, archiwum raportów oraz kod potwierdzają otwarte B-920. W parserze zwykły odczyt JSON zachowuje ostatnią wartość powtórzonego pola.
 - Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b920-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą potwierdziła 7/9 powielonych deklaracji z kodem 0 i kwalifikacją do bramki, przy 5666 klatkach po rozgrzewce i p99 15,0 ms we wszystkich próbach.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`.
