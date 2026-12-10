@@ -29,7 +29,42 @@ def test_uniform_frame_has_no_contrast_or_gradient():
     result=photometry.image_measurements(Image.new('RGB',(100,100),(128,128,128)),0.5)
     assert result['luma_mean_srgb']==128 and result['rms_contrast_srgb']==0
     assert result['robust_michelson_srgb']==0 and result['mean_gradient_srgb_640']==0
+    assert result['gradient_pair_count'] == 2 * 100 * 99
     assert sum(result['histogram_32'])==10000
+
+
+@pytest.mark.parametrize(('size', 'band_width', 'native_pairs', 'sample_counts'), [
+    ((640, 40), 1, 0, (10, 11)),
+    ((1280, 80), 2, 159, (40, 42)),
+])
+def test_missing_gradient_pairs_preserve_sky_and_asphalt(size, band_width, native_pairs, sample_counts):
+    width, height = size
+    left = 200
+    right = left + band_width
+
+    def normalized(points):
+        return [(min(x + 0.125, width - 1) / (width - 1),
+                 min(y + 0.125, height - 1) / (height - 1)) for x, y in points]
+
+    masks = {
+        'exclude': [
+            normalized([(0, 0), (left - 1, 0), (left + height - 2, height - 1), (0, height - 1)]),
+            normalized([(right, 0), (width - 1, 0), (width - 1, height - 1), (right + height - 1, height - 1)]),
+        ],
+        'sky': [[(0, 0), (1, 0), (1, 0.25), (0, 0.25)]],
+        'asphalt': [[(0, 0.75), (1, 0.75), (1, 1), (0, 1)]],
+    }
+    valid = ~photometry.polygon_mask(masks['exclude'], size)
+    assert (valid[:-1] & valid[1:]).sum() + (valid[:, :-1] & valid[:, 1:]).sum() == native_pairs
+
+    image = Image.new('RGB', size, (100, 100, 100))
+    result = photometry.image_measurements(image, 0.5, masks)
+    assert result['analysis_size_px'] == list(size)
+    assert result['gradient_width_px'] == 640
+    assert result['gradient_pair_count'] == 0
+    assert result['mean_gradient_srgb_640'] is None
+    assert result['analyzed_pixels'] == height * band_width
+    assert (result['sky_samples']['pixels'], result['asphalt_samples']['pixels']) == sample_counts
 
 
 def test_two_level_frame_has_measurable_contrast():

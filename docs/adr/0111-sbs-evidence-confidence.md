@@ -85,6 +85,8 @@ Metryka `srgb-luma-v3-width1280-gradient640-mask-aware` rasteruje `exclude` w ob
 
 Próg 32 pikseli dla każdej próbki nadal obowiązuje w rozdzielczości analizy. Trend v2 → v3 otrzymuje `METRIC_DEFINITION_CHANGED`. Wspólną kohortę można odtworzyć, przeliczając źródłowe PNG oraz zapisane maski obu przebiegów metodą v3.
 
+B-964 zapisuje w `gradient_pair_count` liczbę par sąsiednich ważnych pikseli po przeskalowaniu do rozdzielczości gradientu. Przy braku par `mean_gradient_srgb_640` ma wartość `null`. Gradient jednolitej próbki z co najmniej jedną parą nadal wynosi 0. Próbki nieba i asfaltu są mierzone w rozdzielczości analizy. Definicja v3 pozostaje zgodna dla trendu, który wykorzystuje histogram, kontrast RMS i luminancję asfaltu.
+
 ## Powiązanie atrybucji z planszą (B-806)
 
 Raport porównuje SHA bajtów migawki referencji z zapisem capture dla kamery. Porównuje też osobno SHA oryginalnego i porównawczego zdjęcia w metrykach pary z rekordem referencji. Rozbieżność wstrzymuje planszę dla danej kamery i stanu, usuwa jej wcześniejszą kopię przy ponownym eksporcie oraz ukrywa podpis i odnośnik w raporcie. Reguła obowiązuje również w diagnostyce C.
