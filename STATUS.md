@@ -6879,3 +6879,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Gate 3 dał 575 zaliczonych i 6 pominiętych. Ukierunkowany przebieg po dodaniu próby natywnego PNG16 dał 51/51. Sonda potwierdziła 10 kodów i werdyktów przed/po. Obejrzano 6 plansz z raportu i archiwum High clear/overcast.
 - Następny krok — po zakończeniu testów sprawdzić `Get-Content artifacts/codex-b959-s25/dowody/pytest-gis.log,artifacts/codex-b959-s25/dowody/pytest-perf.log,artifacts/codex-b959-s25/dowody/pytest-audio.log -Tail 10`, uzupełnić WYNIKI.md i skopiować dowody.
+
+- Krok 5. GIS 77/77, perf 298/298, audio 722/722 z jednym ostrzeżeniem Welcha po poprawieniu ścieżki tymczasowej pierwszego przebiegu audio. Dowody i WYNIKI.md skopiowano do centralnych artefaktów i sprawdzono SHA-256 oraz cele linków. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok dla lidera po publikacji #12 — `git merge --no-ff codex-b959-s25`, potem `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b959-s25/WYNIKI.md' -Encoding utf8` i kontrola High clear/overcast według procedury w raporcie.
