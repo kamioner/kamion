@@ -6546,3 +6546,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0333, HANDOVER i raporty. Runda 266 dokumentuje reprodukcję, a bieżący kod nadal odejmuje przesunięcie w float.
 - Następny krok: `git diff -- tools/pcperf/pacing_attribution.py tools/pcperf/tests/test_pacing_attribution.py` po wdrożeniu wspólnej arytmetyki zegara.
+
+- Krok 2. Dekodowanie zegarów i porównania atrybucji używają tych samych dokładnych wartości dziesiętnych. Dodano regresje obu CSV, krańców okna, granicy 2,5 s i kolejności poniżej rozdzielczości float. Testy atrybucji: 273 zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

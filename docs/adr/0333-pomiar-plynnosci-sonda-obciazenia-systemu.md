@@ -167,6 +167,11 @@ Wnioski:
   wchodzi do raportu, jeśli pokrywa jeszcze górną granicę okna. Liczniki zachowują jednostkę nominalnej próbki sondy
   (domyślnie jedna na sekundę). Przedział z częściowym pokryciem liczy się w całości.
 
+- B-930. Znaczniki czasu z CSV, początek zapisu z `run.json`, przesunięcie sondy i granice okna
+  zachowują zapis dziesiętny w obliczeniach. Klatka równa końcowi próbki należy do tej próbki.
+  Obie granice okna i maksymalna odległość 2,5 s są włączne również przy liczeniu próbek pokrywających
+  część okna. Raport JSON nadal zapisuje czasy jako liczby.
+
 - B-527. Przed korektą zegara odczyt sondy sprawdza powtórzenia znacznika `t_game_s`. Zgodne dane odczytywane
   przez atrybucję liczą się raz. Sprzeczne próbki w dowolnym miejscu pliku dają kod 2 oraz
   `conflicting_sysload_samples`. Diagnostyka wskazuje plik, czas na zegarze sondy i linie CSV obu wpisów.
