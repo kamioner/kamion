@@ -5,6 +5,7 @@ import sys
 import zlib
 from pathlib import Path
 
+import numpy as np
 import pytest
 from PIL import Image, ImageDraw
 
@@ -605,6 +606,76 @@ def write_rgba16(path, frame, alpha, low_bit=0):
             samples.extend(struct.pack(">4H", *rgb, alpha if (x, y) == (0, 0) else 65535))
     path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
                      + chunk(b"IDAT", zlib.compress(samples)) + chunk(b"IEND", b""))
+
+
+def test_l16_frame_rounds_to_nearest_rgb8_sample(tmp_path):
+    native = np.array([[0, 128, 129, 385, 386, 65406, 65407, 65535]], dtype=np.uint16)
+    path = tmp_path / "gray.png"
+    Image.fromarray(native).save(path)
+
+    read_rgb = runpy.run_path(str(SCRIPT))["read_rgb"]
+    frame, _ = read_rgb(path, "frame")
+
+    assert np.asarray(frame).tolist() == [[[value] * 3 for value in (0, 0, 1, 1, 2, 254, 255, 255)]]
+
+
+@pytest.mark.parametrize("require_ratios", [False, True])
+def test_l16_frame_matches_rgb8_contrast_in_both_weathers(tmp_path, monkeypatch, capsys, require_ratios):
+    clear, overcast = tmp_path / "clear", tmp_path / "overcast"
+    output = tmp_path / "metrics.json"
+    for directory, asphalt in ((clear, 90), (overcast, 80)):
+        write_frame(directory, "primary", asphalt, paint=2 * asphalt)
+        write_frame(directory, "control", asphalt, paint=2 * asphalt - 20)
+
+    options = dict(expected="primary,control", require_ratios=require_ratios)
+    baseline = run_report(monkeypatch, output, clear, overcast, **options)
+    for directory in (clear, overcast):
+        path = directory / "primary.png"
+        with Image.open(path) as frame:
+            native = np.asarray(frame.convert("L"), dtype=np.uint16) * 257
+        Image.fromarray(native).save(path)
+
+    assert run_report(monkeypatch, output, clear, overcast, **options) == baseline
+    assert all(rows["primary"]["ratio_display"] == 2 for rows in baseline.values())
+    assert all(rows["_summary"]["valid_ratio_frames"] == 2 for rows in baseline.values())
+    assert capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("case", ["matching-alias", "conflict", "duplicate", "transparency"])
+def test_l16_frame_keeps_native_checks(tmp_path, monkeypatch, capsys, case):
+    first = "road-eye"
+    second = "road_eye"
+    expected = "road_eye,control"
+    if case == "duplicate":
+        second = "another"
+        expected = "road_eye,another,control"
+    write_frame(tmp_path, "control", 80)
+    write_frame(tmp_path, first, 90)
+    write_frame(tmp_path, second, 90)
+    path = tmp_path / f"{second}.png"
+    with Image.open(path) as frame:
+        native = np.asarray(frame.convert("L"), dtype=np.uint16) * 257
+    if case in ("conflict", "transparency"):
+        native[0, 0] += 1
+    # The key targets only the sample that shares an RGB8 value with the rest of the asphalt.
+    options = {"transparency": int(native[0, 0])} if case == "transparency" else {}
+    Image.fromarray(native).save(path, **options)
+
+    report = run_report(
+        monkeypatch, tmp_path / "metrics.json", tmp_path, expected=expected, require_ratios=True,
+        exit_code=int(case != "matching-alias"),
+    )[str(tmp_path)]
+    stderr = capsys.readouterr().err
+    if case == "matching-alias":
+        assert stderr == ""
+    elif case == "conflict":
+        assert "conflicting alias pairs" in stderr
+    elif case == "duplicate":
+        assert "duplicate frame-mask pair across required cameras" in stderr
+    else:
+        assert f"frame {second}.png must be fully opaque" in stderr
+    assert report["control"]["ratio_display"] == 2.25
+    assert report["_summary"]["valid_ratio_frames"] == (1 if case in ("conflict", "duplicate") else 2)
 
 
 @pytest.mark.parametrize("low_bit", [0, 1])

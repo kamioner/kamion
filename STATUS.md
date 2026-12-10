@@ -6698,3 +6698,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-947, krok 4. Audyt i GIS 222/222, perf 298/298, audio 722/722 z jednym ostrzeżeniem okna Welcha. Opublikowano WYNIKI.md i dowody, zweryfikowano 153 kopie po SHA-256 i 8 odnośników. Unity i kafle: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b947-s25`, potem kontrola High clear/overcast według `artifacts/codex-b947-s25/WYNIKI.md`.
+
+- B-948, krok 1. Raport rundy 276, HANDOVER i kod potwierdzają brak poprawki. Sonda na archiwalnym High odtworzyła Y′ 1,000 zamiast 2,000 dla L16 w obu pogodach, przy dwóch ważnych pomiarach i kodzie 0.
+- Następny krok po poprawce dekodowania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_paint_contrast.py`.
+
+- B-948, krok 2. Dekoder mierzy szary kadr PNG16 po zaokrągleniu na uint32, po sprawdzeniu krycia i natywnej sygnatury. Dodano regresje progów, pomiaru, aliasów, kopii i klucza przezroczystości. Zbiorczy pytest trwa.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b948-s25/porownaj.py artifacts/codex-b948-s25` i oględziny dwóch PNG.
+
+- B-948, krok 3. Kontrast i GIS 191/191. Sonda potwierdziła zgodność wyników L8, RGB8, L16 i RGB16 w High clear/overcast. Obejrzano oba PNG, L16 ma Y′ 2,000 w obu pogodach.
+- Następny krok: `Push-Location tools/perf`, `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`, `Pop-Location`, następnie `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- B-948, krok 4. Perf 298/298, audio 722/722 z jednym ostrzeżeniem okna Welcha. Opublikowano WYNIKI.md, zweryfikowano 102 kopie po SHA-256 i 11 odnośników. Unity i kafle: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b948-s25`, potem kontrola High clear/overcast według `artifacts/codex-b948-s25/WYNIKI.md`.
