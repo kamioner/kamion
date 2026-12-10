@@ -6622,3 +6622,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, raport rundy 271, ADR 0060 i 0246, HANDOVER i historię kodu. B-941 pozostaje otwarte: filtrowanie pomija wadliwe wiersze, a liczba w polu `file` może trafić do sortowania.
 - Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b941-s25/proba.py przed`.
+
+- Krok 2. Sonda bazowa na archiwalnych PNG High clear i overcast: 8 wadliwych manifestów dostało kod 0, 2 przerwały z kodem 1 bez JSON-u. Sześć poprawnych kontroli dało kod 0, rzeczywiste awarie dały kod 6 w obu pogodach.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`.
