@@ -5,6 +5,7 @@ import runpy
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 from PIL import Image
 
@@ -316,11 +317,48 @@ def test_road_sky_caps_filtered_coverage_at_native_roi(nonblack, tmp_path, monke
         assert "median road RGB - (n=0)" in result.out
         assert f"{tmp_path}: frame 'route-a': road: {native_share:.0%} qualifying pixels" in result.err
         assert f"RGB 0/0/0 excluded ({1 - native_share:.6%} of road box)" in result.err
+        assert f"{native_share:.6%} native nonblack pixels with saturation < 14%" in result.err
     else:
         runpy.run_path(str(script), run_name="__main__")
         result = capsys.readouterr()
         assert "median road RGB 5/5/5 (mean 5, B-R +0, n=1)" in result.out
         assert not result.err
+
+
+@pytest.mark.parametrize("extra_pixel", [False, True], ids=["half", "one-pixel-majority"])
+def test_road_sky_requires_native_low_saturation_majority(extra_pixel, tmp_path, monkeypatch, capsys):
+    # Both colors have exactly 14% saturation. After downsampling, the entire
+    # box passes the RGB tests and is dark enough to stay outside the sky mask.
+    gray = (47, 47, 47)
+    tile = np.array([[gray, gray, (50, 43, 43), (43, 50, 50)]], dtype=np.uint8)
+    pixels = np.tile(tile, (360, 480, 1))
+    if extra_pixel:
+        pixels[0, 2] = gray
+    Image.fromarray(pixels).save(tmp_path / "route-a.png")
+    script = SCRIPTS / "road-sky-metrics.py"
+    args = [str(script), "frames", str(tmp_path), "--only", "route-a", "--box", "0,0,1,1"]
+    monkeypatch.setattr(sys, "argv", args)
+    runpy.run_path(str(script), run_name="__main__")
+    control = capsys.readouterr()
+    assert "median road RGB 47/47/47" in control.out
+    assert not control.err
+
+    monkeypatch.setattr(sys, "argv", [*args, "--require-road"])
+    if extra_pixel:
+        runpy.run_path(str(script), run_name="__main__")
+        result = capsys.readouterr()
+        assert result.out == control.out
+        assert not result.err
+    else:
+        with pytest.raises(SystemExit) as exc:
+            runpy.run_path(str(script), run_name="__main__")
+        assert exc.value.code == 2
+        result = capsys.readouterr()
+        assert "median road RGB - (n=0)" in result.out
+        assert result.err.strip() == (
+            f"{tmp_path}: frame 'route-a': road: 50% qualifying pixels (requires > 50%); "
+            "50.000000% native nonblack pixels with saturation < 14%"
+        )
 
 
 @pytest.mark.parametrize("kind", ["zero", "half", "palette", "one-pixel"])
@@ -747,7 +785,10 @@ def test_road_sky_requires_a_road_sample_for_every_requested_frame(tmp_path, mon
     assert exc.value.code == 2
     strict = capsys.readouterr()
     assert strict.out == regular.out
-    assert strict.err.strip() == f"{mixed}: frame 'route-b': road: 0% qualifying pixels (requires > 50%)"
+    assert strict.err.strip() == (
+        f"{mixed}: frame 'route-b': road: 0% qualifying pixels (requires > 50%); "
+        "0.000000% native nonblack pixels with saturation < 14%"
+    )
 
 
 @pytest.mark.filterwarnings("error::RuntimeWarning")
@@ -759,7 +800,8 @@ def test_road_sky_reports_zero_road_samples_in_strict_mode(empty_roi, tmp_path, 
     else:
         image = Image.new("RGB", (640, 360), (140, 80, 60))
         image.paste((80,) * 3, (0, 0, 320, 360))
-        reason = "50% qualifying pixels (requires > 50%)"
+        reason = ("50% qualifying pixels (requires > 50%); "
+                  "50.000000% native nonblack pixels with saturation < 14%")
     image.save(tmp_path / "route-b.png")
 
     script = SCRIPTS / "road-sky-metrics.py"

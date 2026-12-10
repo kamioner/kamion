@@ -18,7 +18,8 @@ usage:
   With --require-road, every requested frame must be fully opaque before resizing and yield a road sample,
   or the exit code is 2. PNG chunk framing and CRCs are also checked in that mode.
   Exactly black pixels count toward the road box area and never qualify as asphalt.
-  The qualifying share is capped by the nonblack share of the native road box before resizing.
+  The qualifying share is capped by the share of nonblack pixels with saturation below 14%
+  in the native road box before resizing.
   In that mode, different requested IDs in one directory with identical native dimensions and RGB
   samples are all excluded from road metrics and produce exit code 2. Exact RGB8 expansions to RGB16
   count as identical.
@@ -44,6 +45,7 @@ spec.loader.exec_module(lm)
 
 BOX = (0.30, 0.62, 0.70, 0.92)
 MIN_ROAD_SHARE = 0.5
+ROAD_SATURATION_PERCENT = 14
 
 
 def measure(p: Path, *, require_opaque=False):
@@ -55,7 +57,18 @@ def road_bounds(width, height):
     return int(x0 * width), int(y0 * height), int(x1 * width), int(y1 * height)
 
 
-def measure_pixels(a, *, native_rgb=None):
+def native_road_coverage(rgb):
+    box = np.asarray(rgb.crop(road_bounds(*rgb.size)))
+    if box.size == 0:
+        return None, 0.0
+    mx = box.max(-1).astype(np.uint16)
+    mn = box.min(-1)
+    nonblack = mx != 0
+    low_saturation = (mx - mn) * 100 < mx * ROAD_SATURATION_PERCENT
+    return (nonblack & low_saturation).mean(), (~nonblack).mean()
+
+
+def measure_pixels(a, *, native_coverage=None):
     h, w, _ = a.shape
     y = lm.luma(a) * 2.55
     mx, mn = a.max(-1), a.min(-1)
@@ -81,19 +94,18 @@ def measure_pixels(a, *, native_rgb=None):
         return out
     bs = sat[roi]
     by = y[roi]
-    k = ~m[roi] & (bs < 0.14) & (by < 200)
-    if native_rgb is not None:
+    k = ~m[roi] & (bs < ROAD_SATURATION_PERCENT / 100) & (by < 200)
+    if native_coverage is not None:
         k &= mx[roi] != 0
     road_share = k.mean()
-    if native_rgb is not None:
-        native_box = np.asarray(native_rgb.crop(road_bounds(*native_rgb.size)))
-        if native_box.size == 0:
+    if native_coverage is not None:
+        native_share, black_share = native_coverage
+        if native_share is None:
             out["road_status"] = "empty native ROI after rounding"
             return out
-        native_nonblack = np.any(native_box != 0, axis=-1).mean()
-        # Bilinear mixing must not recover coverage lost to source pixels with RGB 0/0/0.
-        road_share = min(road_share, native_nonblack)
-        out["road_black_share"] = float(1 - native_nonblack)
+        road_share = min(road_share, native_share)
+        out["road_native_share"] = float(native_share)
+        out["road_black_share"] = float(black_share)
     out["road_px"] = float(road_share * 100)
     if road_share > MIN_ROAD_SHARE:
         out["road"] = np.median(box[k], 0) * 255
@@ -208,7 +220,8 @@ if __name__ == "__main__":
                     rgb = lm.load_rgb(p, require_opaque=True, check_png_structure=True)
                     with p.open("rb") as stream:
                         fingerprint = native_rgb_signature(rgb, p, is_16bit_png(stream))
-                    s = measure_pixels(lm.scaled_pixels(rgb), native_rgb=rgb)
+                    native_coverage = native_road_coverage(rgb)
+                    s = measure_pixels(lm.scaled_pixels(rgb), native_coverage=native_coverage)
                     by_pixels.setdefault(fingerprint, []).append(p)
                 else:
                     s = measure(p)
@@ -243,6 +256,9 @@ if __name__ == "__main__":
                     reason = f"{s['road_px']:.6g}% qualifying pixels (requires > {MIN_ROAD_SHARE:.0%})"
                     if s.get("road_black_share"):
                         reason += f"; RGB 0/0/0 excluded ({s['road_black_share']:.6%} of road box)"
+                    if s["road_native_share"] <= MIN_ROAD_SHARE:
+                        reason += (f"; {s['road_native_share']:.6%} native nonblack pixels with "
+                                   f"saturation < {ROAD_SATURATION_PERCENT}%")
                 print(f"{d}: frame {p.stem!r}: road: {reason}", file=sys.stderr)
                 incomplete = True
             elif "road_status" in s:
