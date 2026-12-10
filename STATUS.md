@@ -6246,3 +6246,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Pełny zestaw Gate 3: 415 zaliczonych, 6 pominiętych z powodu wymogu hosta POSIX. W tej samej sesji na pierwszym planie trwa kolejny zestaw QA/GIS, następnie perf i audio.
 - Następny krok: `Get-Content artifacts/codex-b900-s25/qa-gis.log,artifacts/codex-b900-s25/perf.log,artifacts/codex-b900-s25/audio.log -Tail 8` po zakończeniu bieżącego procesu.
+
+- Krok 7. QA/GIS 910, perf 288 i audio 722 z jednym ostrzeżeniem Welch. Wszystkie cztery budżety zielone. WYNIKI.md i dowody skopiowano centralnie. Zweryfikowano 194 plików SHA-256 i 16 linków. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: zebrać świeże High clear i overcast, następnie `git merge --no-ff codex-b900-s25` i powtórzyć kontrolę według `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b900-s25/WYNIKI.md`.
