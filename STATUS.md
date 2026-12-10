@@ -6288,3 +6288,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 5. Powtórzenie zwróciło identyczne pomiary. Obejrzano obie końcowe plansze 944 × 615 px, High clear i overcast, z tymi samymi kadrami świata i pomocniczymi zrzutami lusterek.
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r251-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r251-s25/'` po zapisaniu raportu i skopiowaniu dowodów.
 
+- Krok 6. Opublikowano WYNIKI.md z B-903 i TOP-20 rundy 251. Zweryfikowano SHA-256 72 opublikowanych plików i cele 22 linków. Nie uruchamiano Unity ani generatorów. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r251-s25/WYNIKI.md'` i zlecenie B-903 według kryteriów odbioru.
