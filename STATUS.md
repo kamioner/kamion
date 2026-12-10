@@ -6309,3 +6309,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b904-s25/proba.py artifacts/codex-b904-s25/dowody/po 'C:/Users/matma/Documents/Claude/kamion/artifacts' artifacts/codex-b904-s25/dowody/przed`
 - Krok 5. Pełny pytest zaliczył 334 testy, w tym cztery pliki budżetowe. Sonda A/B i C uzyskała 8, 6, 4, 4 i 8 publikacji. Obejrzano dwa PNG High. Zawijanie SHA dodano w HTML, po nim testy raportu 82/82 i Chrome 4/4.
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b904-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b904-s25'`
+- Krok 6. Opublikowano WYNIKI.md i dowody w katalogu centralnym. Zgodne SHA-256 dla 256 plików, wszystkie 15 linki działają. Odbiór offline PASS. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b904-odbior, następnie odbiór High clear i High overcast według WYNIKI.md.
