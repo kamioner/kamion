@@ -6887,3 +6887,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono czystą gałąź, zasady repozytorium i próg zgłoszeń z rundy 286. Baza audytu `cc46ce79e`.
 - Następny krok: `rg --files scripts tools tests | rg 'gate3|perf|rendering|telemetry'`.
+
+- Krok 2. Przejrzano 1517 raportów, w tym 277 rund od 10 do 286. Odtworzono próbkę asfaltu przy 10,03% pikseli spełniających natywny warunek barwy i luminancji oraz zerowy gradient SBS przy braku par. Wyniki w obu pogodach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tests/gis/test_sbs_photometry.py`.
