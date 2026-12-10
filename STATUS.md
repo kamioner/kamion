@@ -6491,3 +6491,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Plan liczy parę SHA-256 plików wejściowych raz, zachowuje regułę B-547 dla archiwów oraz porównuje konfigurację każdego ważnego katalogu. Zaktualizowano ADR 0291. Pytest d3d-summary: 368 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda przed/po potwierdziła pięć wariantów. Dwie kolejności ponownej analizy: D3D12 2/2 i kod 0 → 1/2 i kod 2. Niezależna próba: 2/2 i kod 0 z widocznym FAIL. Obejrzano oba PNG z CLI.
+- Krok 3, testy. D3D i analizator PC 626/626, GIS 77/77, perf 288/288, audio 722/722 z ostrzeżeniem Welch.
+- Następny krok po zapisie raportu: Copy-Item -Path 'artifacts/codex-b925-s25/*.txt','artifacts/codex-b925-s25/*.png','artifacts/codex-b925-s25/*.log','artifacts/codex-b925-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b925-s25' -Force.
