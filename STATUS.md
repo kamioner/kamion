@@ -6445,3 +6445,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item 'artifacts/codex-b918-s25/*' 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b918-s25' -Recurse -Force`.
 - Krok 5. Opublikowano WYNIKI.md z dowodami i instrukcją odbioru. W kopii centralnej zweryfikowano SHA-256 114 plików i cele 13 odnośników. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b918-s25/WYNIKI.md'` i uruchomienie kontroli na przypiętej bibliotece oraz istniejącym imporcie.
+
+## codex-backlog-r262-s25
+- Krok 1. Przeczytano zasady, standard grafiki oraz WYNIKI rundy 261. Punkt wyjścia 55ffaa099, kolejna propozycja B-922. Audyt ma zakres offline, bez zmian kodu gry i ścieżki budowy #12.
+- Następny krok: `git ls-files scripts tools tests` i porównanie kandydatów z archiwum raportów oraz HANDOVER.md.
