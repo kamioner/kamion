@@ -6316,3 +6316,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0069 i 0246, HANDOVER i rundę 253. Porównano historię i raporty dla dwóch kandydatów: licznika awarii Gate 3 i manifestu referencji montaży audytu mapy.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r254-s25/proba.py`
+
+- Krok 2. Sonda potwierdziła dwa wyniki w clear i overcast. Gate 3 akceptuje brak, -1 i 0,9 w polu failed. Brak lub błąd JSONL w audycie urywa partię przed zapisem, mimo poprawnych wejść gra i orto.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_g3_poses.py tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
