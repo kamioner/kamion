@@ -6367,3 +6367,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 4. Pełny zestaw `tools/pcperf/tests` i cztery wymagane pliki GIS przez wgpy.cmd: 851 zaliczonych, 129,24 s, kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b910-s25/proba.py po`.
+- Krok 5. Sonda przed/po wykonała 34 oceny. Po poprawce 3 PASS i 14 INVALID. Wcześniejszy PASS zastępują świeże JSON i Markdown, a wszystkie oceny zachowują 5666 klatek i p99 15 ms. Obejrzano cztery plansze High clear/overcast z archiwalnym kadrem i aktualnymi wynikami CLI.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b910-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
