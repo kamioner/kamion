@@ -6200,3 +6200,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzenie po scaleniu potwierdziło te same wyniki we wszystkich 6 wariantach i identyczne skróty 2 plansz. Obejrzano High clear i overcast. Sprawdzono 1413 raportów, w tym 244 dostępne poprzednie rundy, oraz kod i historię. B-899 pozostaje otwarte po zamknięciu B-898.
 - Następny krok to `Get-Content artifacts/codex-backlog-r247-s25/dowody/pytest-po-scaleniu.log -Tail 16`, następnie publikacja WYNIKI.md z dowodami.
+
+- Krok 5. Zaliczone 209 testów offline, w tym cztery wymagane pliki budżetowe GIS, walidator PNG i N-2. Opublikowano WYNIKI.md i dowody centralnie. Zweryfikowano SHA-256 48 plików i 18 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 to `Get-Content "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r247-s25/WYNIKI.md"` i zlecenie B-899 według tabeli odbioru.
