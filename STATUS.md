@@ -6819,3 +6819,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda po zmianie zaliczyła wszystkie cztery warianty. Powtórzenie i cofnięcie zwracają kod 1 z diagnozą linii 4. Kontrole zwracają kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Bramki offline zaliczone. GIS 77, perf 298, audio 722 z jednym ostrzeżeniem Welcha, wszystkie kody 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b954-s25/plansza.py artifacts/codex-b954-s25/dowody`, potem obejrzeć PNG i zapisać WYNIKI.md.
