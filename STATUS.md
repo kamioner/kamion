@@ -6722,3 +6722,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-949, krok 4. N-2 i GIS 155/155, perf 298/298, audio 722/722 z jednym ostrzeżeniem okna Welcha. Raport i dowody opublikowano, 75 kopii zweryfikowano po SHA-256 i sprawdzono 10 odnośników. Unity i kafle: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b949-s25`, potem kontrola High clear/overcast według `artifacts/codex-b949-s25/WYNIKI.md`.
+
+- Runda 279, krok 1. Sprawdzono gałąź codex-backlog-r279-s25, bazę 9bf4be42b, reguły i raport rundy 278 z ostatnią propozycją B-950.
+- Następny krok: `rg -n 'Image.open|convert\(|percentile|isfinite' scripts tools/refs tools/pcperf`.
