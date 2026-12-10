@@ -6631,3 +6631,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Obejrzano cztery plansze High clear/overcast i zapisano WYNIKI.md z kryteriami odbioru B-942 i B-943, odtworzeniem i statusem Unity UNVERIFIED.
 - Następny krok: `Get-Content artifacts/codex-backlog-r272-s25/WYNIKI.md`, skopiować artefakty do katalogu centralnego i porównać SHA-256.
+
+- Krok 5. Powtórka 11 wywołań dała identyczne pomiary. Sprawdzono 19 odsyłaczy i SHA-256 98 kopii artefaktów w katalogu centralnym. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r272-s25/WYNIKI.md'` i zlecić B-942 oraz B-943 osobno według tabeli odbioru.
