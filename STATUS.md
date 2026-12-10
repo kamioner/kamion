@@ -6272,3 +6272,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 1. Przeczytano reguły, anti-slop, ADR 0080, 0103 i 0341, HANDOVER i raport rundy 250. Baza df369faaf, indeks 1420 raportów centralnych, w tym 248 wcześniejszych rund.
 - Następny krok: `rg -n 'def |function |ArgumentParser' scripts/paint-contrast.py scripts/dark-accents.py scripts/road-sky-metrics.py scripts/hedge-metrics.py scripts/map-audit-near.py`.
 
+
+- Krok 2. Kandydat B-903 dotyczy pomocniczych mirror_L/R.png poza listą wyjątków N-2. Sprawdzono ADR 0060 i 0340, aktualny filtr, zapis MirrorDump i centralne raporty. B-575 dotyczy nazw głównych kamer pojazdu, B-653 porównuje filtrowane zbiory ID.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r251-s25/proba.py artifacts/codex-backlog-r251-s25/dowody/sonda 'C:/Users/matma/Documents/Claude/kamion/artifacts'`.
+
