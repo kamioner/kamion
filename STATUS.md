@@ -6527,3 +6527,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 9. Rozszerzony przebieg uruchomiony przed korektą próbki dał 1312 zaliczonych, 6 pominiętych i 3 niepowodzenia. Obie próby palety przeszły po korekcie, a przypadek zacieków zakończony kodem Windows przeszedł w komplecie i pojedynczo. Raport zawiera wyniki i polecenia odbioru na istniejącym imporcie. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b924-s25`, potem kontrola High clear i overcast według `artifacts/codex-b924-s25/WYNIKI.md`.
+
+### codex-b928-s25 · B-928
+
+- Krok 1. Przeczytano zasady, ADR 0074, HANDOVER i raporty. Runda 265 odtworzyła B-928. Kod nadal wybiera okno według typu tylko w `montage`.
+- Następny krok: `Get-Content scripts/map-audit-sheets.py | Select-Object -Skip 374 -First 42`, następnie współdzielenie wyboru wycinka i regresja obu poleceń.
