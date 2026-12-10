@@ -6614,3 +6614,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda CLI zaliczyła 12 wywołań, w tym odwrócone wejścia, różnicę 100 ns oraz brak czasu, błędny czas i remis. Obejrzano cztery PNG High clear/overcast przed i po.
 - Następny krok: `Get-Content artifacts/codex-b938-s25/WYNIKI.md` po zapisaniu raportu, potem skopiować artefakty i sprawdzić SHA-256.
+
+- Krok 5. Opublikowano WYNIKI.md, propozycje wpisów i instrukcję odbioru. Sprawdzono JS w dwóch raportach, 15 odsyłaczy i SHA-256 30 plików. Świeże Unity High clear/overcast na #12 pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b938-s25`, potem kontrola według WYNIKI.md.
