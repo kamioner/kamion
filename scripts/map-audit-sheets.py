@@ -19,6 +19,7 @@ must have distinct native RGB samples or dimensions. A mismatch or duplicate
 returns 1 before publishing any output.
 Game frames must be structurally valid, fully opaque PNGs. An invalid frame aborts sheets
 without publishing a new run, or is skipped in montage while the other cameras are processed.
+Grayscale PNG16 samples are rounded to 8 bits for the published JPEGs.
 Montage writes JPEGs directly to the output dir (default: artifacts/map-audit-r9/montage)
 and returns 1 if a target already exists, preserving the existing file.
 Montage and ortho reject repeated camera index headers used by the command,
@@ -178,7 +179,13 @@ def _load_game_frame(path: Path, *, identify_frame=False):
             with Image.open(stream, formats=("PNG",)) as source:
                 if has_transparent_pixels(source, stream, path):
                     raise GameFrameError(path, "game frame must be fully opaque (contains transparent pixels)")
-                rgb = source.convert("RGB")
+                if source.mode == "I;16":
+                    # Pillow clips grayscale PNG16 samples during direct RGB conversion.
+                    native = np.asarray(source, dtype=np.uint32)
+                    gray = ((native + 128) // 257).astype(np.uint8)
+                    rgb = Image.fromarray(gray).convert("RGB")
+                else:
+                    rgb = source.convert("RGB")
                 signature = native_rgb_signature(rgb, path, is_16bit_png(stream)) if identify_frame else None
                 return rgb, signature
     except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
