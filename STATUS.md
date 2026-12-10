@@ -6287,3 +6287,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. B-904 odtworzono przez CLI report. Podmiana samych PNG zmniejsza zgodność plansz z 8/8 do 6/8 i 4/8. Wszystkie próby publikują 8/8 ze statusem VERIFIED, kodem 0 i zerem blokad.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_report.py tests/gis/test_sbs_gate3.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Powtórzenie sondy dało identyczny SHA-256 pomiarów. Obejrzano obie plansze 946 × 407 px i potwierdzono rozbieżność podpisów. Pytest SBS i czterech budżetów GIS zaliczył 233 testy w 76,89 s.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r252-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
