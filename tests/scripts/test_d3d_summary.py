@@ -472,6 +472,10 @@ def test_plan_excludes_invalid_window_but_keeps_report_visible(
 
 
 @pytest.mark.parametrize(("frame_metrics", "field"), [
+    ('"metrics":{"frames_over":{"100":{"count":4,"count":4}}}', "metrics.frames_over.100.count"),
+    ('"metrics":{"frames_over":{"100":{"count":4,"pct":4,"pct":4}}}', "metrics.frames_over.100.pct"),
+    ('"metrics":{"frames_over":{"100":{},"100":{"count":4}}}', "metrics.frames_over.100"),
+    ('"metrics":{"frames_over":{},"frames_over":{"100":{"count":4}}}', "metrics.frames_over"),
     (r'"metrics":{"frame_ms":{"p50":16,"p\u00350":16,"p99":26.08}}', "metrics.frame_ms.p50"),
     ('"metrics":{"frame_ms":{"p95":16,"p95":16,"p99":26.08}}', "metrics.frame_ms.p95"),
     ('"metrics":{"frame_ms":{"p99":26.08,"max":30,"max":30}}', "metrics.frame_ms.max"),
@@ -512,6 +516,56 @@ def test_plan_excludes_ambiguous_frame_statistics_with_a_report_error(
     assert code == 0
     assert "| d3d12 | Direct3D12 | PASS |" in output
     assert "powielone pole" not in output
+
+
+@pytest.mark.parametrize(("maximum", "extra_metrics", "cell", "diagnostic"), [
+    (155.971, {"frames_over": {"100": {"count": 4, "pct": 100 * 4 / 4983}}}, "4", None),
+    (100, {"frames_over": {"100": {"count": 0, "pct": 0}}}, "0", None),
+    (100.000001, {"frames_over": {"100": {"count": 4983, "pct": 100}}}, "4983", None),
+    (155.971, {"frames_over": {"100": {"count": 4}}}, "4", None),
+    (None, {"frames_over": {"100": {"count": 4, "pct": 100 * 4 / 4983}}}, "4", None),
+    (155.971, {}, "UNVERIFIED", None),
+    (155.971, {"frames_over": {"33.3": {"count": 38}}}, "UNVERIFIED", None),
+    (155.971, {"frames_over": {"100": {"count": -1}}}, None, "Wymagany zakres 0…4983"),
+    (155.971, {"frames_over": {"100": {"count": 4984}}}, None, "Wymagany zakres 0…4983"),
+    (155.971, {"frames_over": {"100": {"count": 0}}}, None, "sprzeczny z metrics.frame_ms.max"),
+    (100, {"frames_over": {"100": {"count": 1}}}, None, "sprzeczny z metrics.frame_ms.max"),
+    (155.971, {"frames_over": {"100": {"count": True}}}, None, "Wymagana liczba całkowita"),
+    (155.971, {"frames_over": {"100": {"count": 4.0}}}, None, "Wymagana liczba całkowita"),
+    (155.971, {"frames_over": {"100": {"pct": 100 * 4 / 4983}}}, None, "brak pola"),
+    (155.971, {"frames_over": {"100": {"count": 4, "pct": 1}}}, None, "pct = 1. Oczekiwano"),
+    (155.971, {"frames_over": {"100": {"count": 4, "pct": True}}}, None, "pct = true. Oczekiwano"),
+    (155.971, {"frames_over": {"100": None}}, None, "musi być obiektem JSON"),
+    (155.971, {"frames_over": None}, None, "musi być obiektem JSON"),
+])
+def test_plan_checks_frames_over_100(tmp_path, monkeypatch, capsys, maximum, extra_metrics, cell, diagnostic):
+    write_report(tmp_path, "d3d11", "Direct3D11", 17)
+    write_report(tmp_path, "d3d12", "Direct3D12", 26.08, "FAIL", frames=4983)
+    for api in ("d3d11", "d3d12"):
+        write_meta(tmp_path, api, SCENE)
+    path = tmp_path / "d3d12" / "pc-report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    report["metrics"].update(extra_metrics)
+    if maximum is not None:
+        report["metrics"]["frame_ms"]["max"] = maximum
+    path.write_text(json.dumps(report), encoding="utf-8")
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    row, = [line for line in output.splitlines() if line.startswith("| d3d12 |")]
+    if diagnostic:
+        assert code == 2
+        assert f"BŁĄD: {path}" in row
+        assert "metrics.frames_over" in row
+        assert diagnostic in row
+        assert "Direct3D11=1/1, Direct3D12=0/1" in output
+    else:
+        assert code == 0
+        assert row.split("|")[3].strip() == "FAIL"
+        assert row.split("|")[9].strip() == cell
+        assert "Direct3D11=1/1, Direct3D12=1/1" in output
+
+    assert run_summary(tmp_path, monkeypatch, capsys)[0] == 0
 
 
 @pytest.mark.parametrize(("frame", "diagnostic"), [

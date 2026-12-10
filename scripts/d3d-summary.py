@@ -40,6 +40,7 @@ def read_plan_report(payload):
     for path in (
         *(("metrics", "frame_ms", field) for field in FRAME_FIELDS),
         ("metrics", "frames_window"),
+        *(("metrics", "frames_over", "100", field) for field in ("count", "pct")),
         ("verdict",),
         ("system", "graphicsApi"),
         ("run", "buildLabel"),
@@ -114,7 +115,48 @@ def report_object(parent, field, *, optional=False):
     return value
 
 
-def read_measurement(report):
+def read_frames_over_100(metrics):
+    if "frames_over" not in metrics:
+        return "UNVERIFIED"
+    over = metrics["frames_over"]
+    if not isinstance(over, dict):
+        raise ValueError("pole 'metrics.frames_over' musi być obiektem JSON")
+    if "100" not in over:
+        return "UNVERIFIED"
+    entry = over["100"]
+    field = "metrics.frames_over.100"
+    if not isinstance(entry, dict):
+        raise ValueError(f"pole {field!r} musi być obiektem JSON")
+
+    if "count" not in entry:
+        raise ValueError(f"brak pola {field + '.count'!r}")
+    count = entry["count"]
+    if type(count) is not int:
+        raise ValueError(f"{field}.count = {json.dumps(count)}. Wymagana liczba całkowita")
+
+    frames = metrics.get("frames_window")
+    if type(frames) is not int or frames <= 0:
+        return count  # Diagnostykę nieprawidłowego okna wypisuje kontrola pokrycia.
+    if not 0 <= count <= frames:
+        raise ValueError(f"{field}.count = {count}. Wymagany zakres 0…{frames} (metrics.frames_window)")
+
+    maximum = (metrics.get("frame_ms") or {}).get("max")
+    if is_positive_finite_number(maximum) and (count > 0) != (maximum > 100):
+        raise ValueError(f"{field}.count = {count} jest sprzeczny z metrics.frame_ms.max = {maximum} "
+                         "(liczone są wyłącznie klatki >100 ms)")
+
+    if "pct" in entry:
+        pct = entry["pct"]
+        expected = (count / frames) * 100
+        # Tolerancja na różnice zaokrąglenia w arytmetyce float między parserami.
+        if not (is_finite_number(pct) and 0 <= pct <= 100
+                and math.isclose(pct, expected, rel_tol=1e-12)):
+            raise ValueError(f"{field}.pct = {json.dumps(pct)}. Oczekiwano {expected:g}% "
+                             f"dla {field}.count = {count} i metrics.frames_window = {frames}")
+    return count
+
+
+def read_measurement(report, *, plan=False):
     if not isinstance(report, dict):
         raise ValueError("raport musi zawierać obiekt JSON")
     verdict = report.get("verdict")
@@ -132,12 +174,16 @@ def read_measurement(report):
         target_fps = None
     metrics = report_object(report, "metrics")
     frame = report_object(metrics, "frame_ms", optional=True)
-    over = report_object(metrics, "frames_over", optional=True)
+    if plan:
+        over_100 = read_frames_over_100(metrics)
+    else:
+        over = report_object(metrics, "frames_over", optional=True)
+        over_100 = report_object(over, "100", optional=True).get("count")
     process = report_object(metrics, "process", optional=True)
     return (
         api, verdict, build_label, target_fps, metrics.get("frames_window"),
         *(frame.get(field) for field in FRAME_FIELDS),
-        report_object(over, "100", optional=True).get("count"),
+        over_100,
         report_object(process, "private_mb", optional=True).get("peak"),
         report_object(process, "gpu_dedicated_mb", optional=True).get("peak"),
         report_object(metrics, "cpu_main_ms", optional=True).get("p50"),
@@ -415,7 +461,7 @@ def main():
                         metavar="FPS=POWTÓRZENIA",
                         help="minimum odrębnych pomiarów na API i cel FPS z wymaganym p99, "
                              "dodatnimi, spójnymi statystykami czasu klatki i dodatnią całkowitą "
-                             "liczbą klatek w oknie")
+                             "liczbą klatek w oknie oraz kontrolą zapisanej metryki >100 ms")
     args = parser.parse_args()
     plan = dict(args.expect)
     if len(plan) != len(args.expect):
@@ -449,7 +495,7 @@ def main():
         try:
             payload = report_path.read_text(encoding="utf-8")
             report = read_plan_report(payload) if plan else json.loads(payload)
-            api, verdict, build_label, target_fps, *metrics = read_measurement(report)
+            api, verdict, build_label, target_fps, *metrics = read_measurement(report, plan=bool(plan))
             if plan:
                 identity = report_identity(report)
         except (OSError, ValueError, RecursionError) as error:

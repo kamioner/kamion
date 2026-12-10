@@ -6569,3 +6569,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline zaliczony. Sprzątanie 23 + 1 pominięty, GIS 77, tools/perf 288, audio 722 z jednym ostrzeżeniem Welch. Raport i 12 plików dowodowych skopiowano do centralnych artefaktów i sprawdzono SHA-256. Świeże Unity High clear i overcast: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b932-s25`, potem powtórzyć sondę Windows komendą z `artifacts/codex-b932-s25/WYNIKI.md`.
+
+## codex-b934-s25 — B-934, licznik klatek ponad 100 ms
+
+- Krok 1. Sprawdzono instrukcje, ADR 0291, HANDOVER i raporty. Jedyny wpis w raportach to sonda rundy 268. Bieżący kod nadal czyta licznik bez walidacji.
+- Następny krok: `git diff -- scripts/d3d-summary.py tests/scripts/test_d3d_summary.py docs/adr/0291-d3d11-domyslne-windows.md` po wdrożeniu kontroli.
+
+- Krok 2. Plan A/B sprawdza typ i zakres licznika, zgodność z maksimum i udziałem oraz powielenia kluczy. Brak metryki daje UNVERIFIED. Testy zestawienia 394/394.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda 11 par przed i po potwierdziła 7 odrzuceń i 4 zachowane pary. Obejrzano cztery plansze High clear i overcast z kadrami archiwalnymi.
+- Następny krok: `Get-Content artifacts/codex-b934-s25/pytest-gis.log,artifacts/codex-b934-s25/pytest-audio.log,artifacts/codex-b934-s25/pytest-perf.log -Tail 6`, potem opublikować WYNIKI.md.
+
+- Krok 4. Odbiór offline zaliczony. D3D 394, GIS 77, tools/perf 298, audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono 80 plików SHA-256 oraz 13 odsyłaczy. Świeże Unity High clear/overcast i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b934-s25`, potem uruchomić sondę odbiorczą z `artifacts/codex-b934-s25/WYNIKI.md`.
