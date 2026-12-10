@@ -6223,3 +6223,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. QA/GIS przeszło 908 testów bez pominięć, wraz z czterema zestawami budżetowymi. Trwa sekwencja perf i audio.
 - Następny krok `Get-Content artifacts/codex-b899-s25/kody-testow.txt`, następnie osobny pytest Gate 3.
+
+- Krok 7. Odbiór offline zakończony. QA/GIS 908, Gate 3 139 (6 pominięć POSIX), perf 288, audio 722 (1 ostrzeżenie Welch). Skopiowano WYNIKI.md i dowody centralnie. Zweryfikowano 86 plików SHA-256 i 16 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 `git merge --no-ff codex-b899-s25`, potem kontrola świeżych High clear i overcast według `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b899-s25/WYNIKI.md`.
