@@ -73,7 +73,13 @@ def set_stats(d: Path, *, require_valid_png=False, require_opaque=False, check_d
                 with Image.open(stream) as source:
                     if require_opaque and has_transparent_pixels(source, stream, p):
                         raise ValueError("frame contains transparent or translucent pixels")
-                    im = source.convert("RGB")
+                    if source.mode == "I;16":
+                        # Pillow clips grayscale samples above 255 on direct RGB conversion.
+                        native = np.asarray(source, dtype=np.uint32)
+                        gray = ((native + 128) // 257).astype(np.uint8)
+                        im = Image.fromarray(gray).convert("RGB")
+                    else:
+                        im = source.convert("RGB")
                     if check_duplicates:
                         pixel_key = native_rgb_signature(im, p, is_16bit_png(stream))
             native_size = im.size

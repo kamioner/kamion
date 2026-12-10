@@ -18,6 +18,23 @@ def reject_nonfinite(value):
     pytest.fail(f"Invalid JSON constant: {value}")
 
 
+@pytest.mark.parametrize(
+    "native,gray", [(0, 0), (128, 0), (129, 1), (65406, 254), (65407, 255), (65535, 255)]
+)
+def test_gray16_samples_round_to_rgb8(tmp_path, native, gray):
+    baseline, candidate = (tmp_path / name for name in ("baseline", "candidate"))
+    baseline.mkdir()
+    candidate.mkdir()
+    Image.new("RGB", (1100, 2), (gray,) * 3).save(baseline / "edge.png")
+    Image.new("I;16", (1100, 2), native).save(candidate / "edge.png")
+
+    set_stats = runpy.run_path(str(SCRIPT))["set_stats"]
+    expected = set_stats(baseline)
+    assert expected["n"] == 1
+    expected["dir"] = str(candidate)
+    assert set_stats(candidate) == expected
+
+
 def test_report_includes_empty_sets_and_preserves_world_metrics(tmp_path, monkeypatch, capsys):
     empty, cab_only, mixed = (tmp_path / name for name in ("empty", "cab_only", "mixed"))
     for folder in (empty, cab_only, mixed):
@@ -419,6 +436,8 @@ def test_compare_reports_duplicate_rgb_frames_and_keeps_metrics(tmp_path, side, 
         pytest.param("rgb8", "rgb16-low-bit", False, id="mixed-depth-distinct"),
         pytest.param("rgb16-low-bit", "rgba16-low-bit", True, id="opaque-rgba16-copy"),
         pytest.param("rgb16", "rgba16-low-bit", False, id="opaque-rgba16-distinct"),
+        pytest.param("l8", "l16", True, id="mixed-gray-depth-copy"),
+        pytest.param("l8", "l16-low-bit", False, id="mixed-gray-depth-distinct"),
     ],
 )
 def test_compare_uses_native_rgb_precision(tmp_path, first, second, duplicate):
@@ -436,6 +455,16 @@ def test_compare_uses_native_rgb_precision(tmp_path, first, second, duplicate):
         path = candidate / f"{camera}.png"
         if kind == "rgb8":
             Image.new("RGB", (2, 1), rgb8).save(path)
+            continue
+        if kind == "l8":
+            Image.new("L", (2, 1), 64).save(path)
+            continue
+        if kind.startswith("l16"):
+            gray = 64 * 257
+            image = Image.new("I;16", (2, 1), gray)
+            if kind.endswith("low-bit"):
+                image.putpixel((0, 0), gray + 1)
+            image.save(path)
             continue
         rgb16 = tuple(value * 257 for value in rgb8)
         first_pixel = rgb16
