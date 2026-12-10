@@ -6923,3 +6923,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider; Pop-Location`; następnie uruchomić skrypt audio rundy 16.
 - Zakończono weryfikację: perf 298/298, audio 726/726 z jednym ostrzeżeniem Welcha. Raport i dowody skopiowano do centralnych artefaktów. Sprawdzono SHA-256 12 plików i 10 odsyłaczy raportu. Unity i player #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b967-s25/WYNIKI.md' -Encoding utf8`, wykonać kontrolę High clear/overcast według raportu, potem `git merge --no-ff codex-b967-s25`.
+
+### codex-b970-s25
+- Przeczytano zasady, ADR 0240 i rundę 290. W HANDOVER, raportach i historii kodu brak wdrożenia B-970. Lokalny pomiar przed zmianą obejmuje cztery próbki GLB i dwa wysięgniki.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py`.
