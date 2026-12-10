@@ -6644,3 +6644,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-940, krok 9. Opublikowano WYNIKI.md z czterema obejrzanymi planszami i instrukcją odbioru Unity. Sprawdzono 17 linków oraz SHA-256 158 plików po skopiowaniu dowodów. Odbiór offline PASS. Kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b940-s25`, potem kontrola Unity według WYNIKI.md.
+
+- B-942, krok 1. Sprawdzono instrukcje, ADR 0266/0276/0291, HANDOVER i raporty. Na bieżącej gałęzi odtworzono wszystkie sześć prób rundy 272. Przesunięcie VRAM daje PASS/0, trzy inne wadliwe wejścia FAIL/1.
+- Następny krok: `rg -n 'def _read_csv|except AmbiguousPlayerMetadata' tools/pcperf/pc_metrics.py`, następnie walidacja szerokości i regresje CLI.
