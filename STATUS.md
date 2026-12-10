@@ -6728,3 +6728,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 279, krok 2. Sprawdzono historię SBS, ADR 0103/0111, HANDOVER i wcześniejsze propozycje. Kandydat dotyczy konwersji kryjącego L16 w tools/refs/sbs_gate3.py, poza plikiem z B-950.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r279-s25/proba.py artifacts/codex-backlog-r279-s25/dowody/sonda C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r228-s25/dowody/proby/sbs`.
+
+- Runda 279, krok 3. Sonda SBS potwierdziła wzrost średniej jasności L16 z 126,026 do 255 w High clear i z 139,463 do 255 w High overcast. Każdy wariant L16 zachował kwalifikację REVIEWED_SAMPLES; użyty klucz tRNS dał kod 1.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_gate3.py tests/gis/test_sbs_photometry.py tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
