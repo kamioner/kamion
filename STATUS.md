@@ -6842,3 +6842,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed/po PASS. Player 17: analizatory 2 → 0, kod partii 0 → 1, wszystkie 7 SHA-256 po poprawce zachowane. Świeże WAV: −18,06 i −24,01 LUFS, kod korekty 1 zachowuje plan +6,01 dB. GIS 77 i perf 298 zaliczonych. Obejrzano cztery spektrogramy oraz archiwalne ujęcia High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-b955-s25/dowody/pytest-audio.log -Tail 12`, potem sporządzić i skopiować raport.
+
+- Krok 5. Audio 722 zaliczone, jedno ostrzeżenie Welcha. WYNIKI.md z propozycją statusu, sondę i dowody skopiowano do centralnego katalogu. Sprawdzono SHA-256 69 plików oraz odnośniki raportu. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b955-s25/WYNIKI.md' -Encoding utf8`, potem pod slotem heavy `pwsh tools/audio/lufs_runs.ps1 -Exe $exe12 -OutDir $out -Label b955 -Sets el -Tier High` oraz kontrola High clear/overcast według raportu.
