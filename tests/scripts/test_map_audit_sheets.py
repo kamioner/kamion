@@ -608,7 +608,7 @@ def test_montage_keeps_both_weathers_and_rejects_collisions(tag, tmp_path, monke
     cameras.mkdir(parents=True)
     camera = "au_probe"
     (cameras / "audit_cameras.index.csv").write_text(
-        f"id,E,N,heading_deg,kind,lat,lon\n{camera},0,0,0,road,{LAT},{LON}\n",
+        f"id,E,N,heading_deg,kind,lat,lon\n{camera},0,0,0,driver_eye,{LAT},{LON}\n",
         encoding="utf-8",
     )
     clear = tmp_path / "High-clear"
@@ -767,8 +767,8 @@ def test_invalid_camera_coordinates_skip_only_that_camera(command, field, invali
         index_path.parent.mkdir(parents=True)
         index_path.write_text(
             "id,kind," + ",".join(fields) + "\n"
-            "au_bad,road," + ",".join(bad) + "\n"
-            "au_good,road," + ",".join(good) + "\n",
+            "au_bad,driver_eye," + ",".join(bad) + "\n"
+            "au_good,driver_eye," + ",".join(good) + "\n",
             encoding="utf-8",
         )
         monkeypatch.setattr(sys, "argv", [str(SCRIPT), command, *ids, "--render-dir", str(tmp_path)])
@@ -853,7 +853,7 @@ def test_invalid_camera_kind_skips_only_that_camera(command, ids, kind, tmp_path
         ("id", "au_first", "au_other"),
         ("N", "0", "20"),
         ("heading_deg", "0", "90"),
-        ("kind", "rondo_above", "road"),
+        ("kind", "rondo_above", "driver_eye"),
     )
 ] + [
     ("montage", "lat", "53", "54"),
@@ -1034,8 +1034,8 @@ def test_montage_keeps_processing_after_unavailable_photo(damage, ids, tmp_path,
     cameras.mkdir()
     (cameras / "audit_cameras.index.csv").write_text(
         "id,E,N,heading_deg,kind,lat,lon\n"
-        f"au_first,0,0,0,road,{LAT},{LON}\n"
-        f"au_next,20,20,0,road,{LAT + 0.01},{LON}\n",
+        f"au_first,0,0,0,driver_eye,{LAT},{LON}\n"
+        f"au_next,20,20,0,driver_eye,{LAT + 0.01},{LON}\n",
         encoding="utf-8",
     )
     records = []
@@ -1125,7 +1125,7 @@ def test_montage_keeps_road_and_top_when_reference_index_fails(
     cameras.mkdir()
     (cameras / "audit_cameras.index.csv").write_text(
         "id,E,N,heading_deg,kind,lat,lon\n"
-        f"au_road,0,0,0,road,{LAT},{LON}\n"
+        f"au_road,0,0,0,driver_eye,{LAT},{LON}\n"
         f"au_top,0,0,0,rondo_above,{LAT},{LON}\n",
         encoding="utf-8",
     )
@@ -1222,7 +1222,7 @@ def test_montage_keeps_road_and_top_when_reference_index_fails(
     assert sheets[0] != (empty / "au_road.jpg").read_bytes()
 
 
-@pytest.mark.parametrize(("kind", "heading"), [("rondo_above", 0), ("road", 45)])
+@pytest.mark.parametrize(("kind", "heading"), [("rondo_above", 0), ("driver_eye", 45)])
 @pytest.mark.parametrize("case", ["full", "outside", "edge", "nodata", "all-nodata", "mask"])
 def test_ortho_commands_share_camera_window_and_coverage(kind, heading, case, tmp_path, monkeypatch, capsys):
     main = runpy.run_path(str(SCRIPT))["main"]
@@ -1310,7 +1310,7 @@ def test_ortho_commands_share_camera_window_and_coverage(kind, heading, case, tm
         assert bool(hatch.any()) == (case != "full")
         if case == "mask":
             assert (panel.max(axis=2) < 12).any()
-        if kind == "road":
+        if kind == "driver_eye":
             marker = (panel[:, :, 0] > 180) & (panel[:, :, 1] < 65) & (panel[:, :, 2] < 65)
             assert marker.any()
     finally:
@@ -1370,7 +1370,7 @@ def test_ortho_commands_reject_invalid_rasters_and_keep_published_jpegs(
     cameras.mkdir()
     (cameras / "audit_cameras.index.csv").write_text(
         "id,E,N,heading_deg,kind,lat,lon\n"
-        "au_road,0,0,45,road,53,23\n"
+        "au_road,0,0,45,driver_eye,53,23\n"
         "au_top,0,0,0,rondo_above,53,23\n",
         encoding="utf-8",
     )

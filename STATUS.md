@@ -6915,3 +6915,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b968-s25
 - Raport rundy 289, HANDOVER, ADR 0074 i historia skryptu potwierdzają otwarte B-968. Na bazie `5c29dbde7` każda z 16 prób regresyjnych zwraca 0 zamiast 1.
 - Następny krok po wdrożeniu walidacji `kind` w `_camera_row`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
+- Walidacja `kind` przed wyborem kadru dopuszcza `driver_eye` i `rondo_above`, a wadliwy wiersz pomija z diagnostyką. Uaktualniono ADR 0074 i wartości testowe. Suite audytu mapy: 164 PASS.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz sonda na archiwalnym ortofoto i kadrach High.

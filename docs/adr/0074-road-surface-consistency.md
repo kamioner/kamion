@@ -76,8 +76,11 @@ słupy) się zgadzają; każda była poprawna „sama w sobie”.
   pozostałe kamery i zwraca kod 1. Diagnostyka wskazuje plik, a przy błędzie wpisu także numer wiersza.
   Widoki pionowe działają bez indeksu. Poprawny pusty indeks oznacza brak dopasowań.
 - `montage` i `ortho` wybierają to samo okno ortofoto według `kind`. Dla `rondo_above` okno ma północ u góry
-  i środek na E/N kamery. Widok drogowy zachowuje obrót i znaczniki kierunku jazdy. Historyczny indeks
-  bez kolumny `kind` nadal daje wycinek drogowy w `ortho`. Oba polecenia odrzucają powtórzony nagłówek `kind`.
+  i środek na E/N kamery. Dla `driver_eye` zachowuje obrót i znaczniki kierunku jazdy. Historyczny indeks
+  bez kolumny `kind` daje wycinek drogowy w obu poleceniach. Jeśli kolumna istnieje, każda inna wartość,
+  w tym puste pole lub jego brak w skróconym wierszu, powoduje pominięcie tej kamery i kod 1 (B-968).
+  Diagnostyka podaje ścieżkę indeksu, linię, ID kamery, pole i odczytaną wartość. Pozostałe kamery są
+  nadal przetwarzane. Oba polecenia odrzucają powtórzony nagłówek `kind`.
 
 ## Konsekwencje
 - Kafel: przed 222 przypadki (na G3: 26), wynik po zmianach i ratchet — `artifacts/roadgeo-r9/STATUS.md` i test.
