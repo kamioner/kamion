@@ -6747,3 +6747,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0022/0196 i raport r279. Zindeksowano dostępne raporty. B-716 sprawdza duplikaty w ramach tej samej roli; do odtworzenia pozostała podmiana między różnymi rolami i różnymi kamerami w A/B zacieków.
 - Następny krok po zapisie reproduktora: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r280-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r155-s25/dowody/zacieki' artifacts/codex-backlog-r280-s25/dowody/sonda`.
+
+- Krok 2. CLI w High clear i overcast przyjęło kopię między rolami i kamerami przy wyborze automatycznym i jawnym, także po zapisie do RGBA. P11-063: 912 → 168 328 px i 869 → 308 611 px, oba kody 0. Obejrzano obie plansze.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_runoff_ab.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
