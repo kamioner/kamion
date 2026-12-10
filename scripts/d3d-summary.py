@@ -115,7 +115,7 @@ def report_object(parent, field, *, optional=False):
     return value
 
 
-def read_frames_over_100(metrics):
+def read_frames_over_100(metrics, frame):
     if "frames_over" not in metrics:
         return "UNVERIFIED"
     over = metrics["frames_over"]
@@ -140,7 +140,7 @@ def read_frames_over_100(metrics):
     if not 0 <= count <= frames:
         raise ValueError(f"{field}.count = {count}. Wymagany zakres 0…{frames} (metrics.frames_window)")
 
-    maximum = (metrics.get("frame_ms") or {}).get("max")
+    maximum = frame.get("max")
     if is_positive_finite_number(maximum) and (count > 0) != (maximum > 100):
         raise ValueError(f"{field}.count = {count} jest sprzeczny z metrics.frame_ms.max = {maximum} "
                          "(liczone są wyłącznie klatki >100 ms)")
@@ -153,6 +153,18 @@ def read_frames_over_100(metrics):
                 and math.isclose(pct, expected, rel_tol=1e-12)):
             raise ValueError(f"{field}.pct = {json.dumps(pct)}. Oczekiwano {expected:g}% "
                              f"dla {field}.count = {count} i metrics.frames_window = {frames}")
+
+    frames_at_or_below_100 = frames - count
+    for percentile in (50, 95, 99):
+        name = f"p{percentile}"
+        value = frame.get(name)
+        if not is_positive_finite_number(value):
+            continue  # Dziedzinę percentyli sprawdza kontrola pokrycia.
+        rank = (percentile * frames + 99) // 100
+        if (value > 100) != (rank > frames_at_or_below_100):
+            raise ValueError(f"{field}.count = {count} z {frames} klatek jest sprzeczny z "
+                             f"metrics.frame_ms.{name} = {value} ms "
+                             f"(ranga {rank}, klatki ≤100 ms: {frames_at_or_below_100})")
     return count
 
 
@@ -175,7 +187,7 @@ def read_measurement(report, *, plan=False):
     metrics = report_object(report, "metrics")
     frame = report_object(metrics, "frame_ms", optional=True)
     if plan:
-        over_100 = read_frames_over_100(metrics)
+        over_100 = read_frames_over_100(metrics, frame)
     else:
         over = report_object(metrics, "frames_over", optional=True)
         over_100 = report_object(over, "100", optional=True).get("count")

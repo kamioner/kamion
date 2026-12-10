@@ -546,6 +546,8 @@ def test_plan_checks_frames_over_100(tmp_path, monkeypatch, capsys, maximum, ext
     path = tmp_path / "d3d12" / "pc-report.json"
     report = json.loads(path.read_text(encoding="utf-8"))
     report["metrics"].update(extra_metrics)
+    if cell == "4983":
+        report["metrics"]["frame_ms"]["p99"] = 100.000001
     if maximum is not None:
         report["metrics"]["frame_ms"]["max"] = maximum
     path.write_text(json.dumps(report), encoding="utf-8")
@@ -566,6 +568,57 @@ def test_plan_checks_frames_over_100(tmp_path, monkeypatch, capsys, maximum, ext
         assert "Direct3D11=1/1, Direct3D12=1/1" in output
 
     assert run_summary(tmp_path, monkeypatch, capsys)[0] == 0
+
+
+@pytest.mark.parametrize(("frame", "frames", "count", "conflict"), [
+    ({"p99": 26.08}, 4983, 4, None),
+    ({"p99": 101}, 4983, 4, "p99"),
+    ({"p99": 26.08}, 4983, 50, "p99"),
+    ({"p99": 26.08}, 4983, 49, None),
+    ({"p99": 100}, 4983, 4, None),
+    ({"p50": 101, "p95": 101, "p99": 101}, 100, 50, "p50"),
+    ({"p50": 100, "p95": 101, "p99": 101}, 100, 51, "p50"),
+    ({"p50": 100, "p95": 101, "p99": 101}, 100, 50, None),
+    ({"p95": 101, "p99": 101}, 100, 5, "p95"),
+    ({"p95": 100, "p99": 101}, 100, 6, "p95"),
+    ({"p95": 100, "p99": 101}, 100, 5, None),
+])
+def test_plan_checks_percentile_ranks_against_frames_over_100(
+    tmp_path, monkeypatch, capsys, frame, frames, count, conflict,
+):
+    write_pair(tmp_path)
+    for api in ("d3d11", "d3d12"):
+        write_meta(tmp_path, api, SCENE)
+    path = tmp_path / "d3d12" / "pc-report.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    report["metrics"].update(
+        frames_window=frames,
+        frame_ms={**frame, "max": 155.971},
+        frames_over={"100": {"count": count, "pct": 100 * count / frames}},
+    )
+    path.write_text(json.dumps(report), encoding="utf-8")
+
+    plan = ("--expect", "60=1")
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *plan)
+    if conflict is None:
+        assert code == 0
+        assert "Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+        return
+
+    assert code == 2
+    assert "Direct3D11=1/1, Direct3D12=0/1." in output
+    row, = [line for line in output.splitlines() if line.startswith("| d3d12 |")]
+    assert f"BŁĄD: {path}" in row
+    assert f"metrics.frame_ms.{conflict} = {frame[conflict]} ms" in row
+    assert f"metrics.frames_over.100.count = {count} z {frames} klatek" in row
+    assert run_summary(tmp_path, monkeypatch, capsys)[0] == 0
+
+    write_report(tmp_path, "d3d12-valid", "Direct3D12", 27, build_label="abc")
+    write_meta(tmp_path, "d3d12-valid", SCENE)
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *plan)
+    assert code == 0
+    assert "Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    assert row in output
 
 
 @pytest.mark.parametrize(("frame", "diagnostic"), [
