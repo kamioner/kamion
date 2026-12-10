@@ -6386,3 +6386,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b912-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b912-s25' -Recurse -Force`.
 - Krok 6. Opublikowano WYNIKI.md z planszami i dowodami. Zweryfikowano SHA-256 174 plików oraz 16 odnośników. Odbiór offline PASS. Świeże kadry i audyt na imporcie #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b912-odbior`, następnie audyt i visual-QA według WYNIKI.md.
+
+## codex-b914-s25 · B-914
+
+- Krok 1. Przeczytano reguły, rundę 258 i ADR 0195. HANDOVER, raporty i historia kodu potwierdzają B-823/B-908. B-914 jest otwarte. Dopasowanie promienia dostaje `x` i `z` bez kontroli skończoności.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py -k circle_position`.
