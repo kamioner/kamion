@@ -15,6 +15,9 @@
 - Krok 5. Perf 288/288, audio 722/722 z jednym ostrzeżeniem Welch z istniejącego testu. SHA-256 potwierdził identyczne wejścia we wszystkich 32 parach prób.
 - Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-b916-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
 
+- Krok 6. WYNIKI.md, reproduktor, logi i obrazy skopiowano do centralnych artefaktów. Sprawdzono SHA-256 kopii i wszystkie odsyłacze w raporcie. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b916-s25`, potem próba Win64 według `artifacts/codex-b916-s25/WYNIKI.md`.
+
 ## codex-b800-s25 · zgodność obrazu w planie A/B
 
 - Krok 1. Przeczytano zasady, raport rundy 195 i ADR 0291/0266. HANDOVER, raporty i historia kodu potwierdzają otwarte B-800. Warunek obu API maskuje cztery konflikty metadanych.
