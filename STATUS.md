@@ -6962,3 +6962,14 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py tests/gis/test_sbs_gate3.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_photometry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Walidacja zakończona: SBS/GIS 383/383 na slocie heavy (zwolniony), perf 298/298, audio 726/726 z jednym ostrzeżeniem Welcha. Obejrzano po dwa PNG przed i po dla High clear i overcast. Unity #12: UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b973-s25/WYNIKI.md' -Encoding utf8`, scalenie `git merge --no-ff codex-b973-s25` i kontrola High clear/overcast według raportu.
+
+### codex-b974-s25
+- Raport rundy 293, HANDOVER i kod potwierdzają otwarte B-974. Sonda przed zmianą odtworzyła 20/20 oczekiwań na archiwalnym High clear/overcast.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
+- Wspólny czytnik indeksu obsługuje opcjonalny BOM i odrzuca brak nagłówka id przed odczytem wierszy. Dodano regresję dla obu poleceń, także dla pustego indeksu i zachowania istniejących JPEG. ADR 0074 opisuje kontrakt.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Testy audytu mapy i cztery bramki budżetowe GIS 248/248, perf z tools/perf 298/298, audio przez skrypt rundy 16 726/726 z jednym ostrzeżeniem Welcha. Wszystkie kody 0. Obejrzano PNG przed zmianą w obu pogodach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r293-s25/proba.py' --archive 'C:/Users/matma/Documents/Claude/kamion/artifacts' --output artifacts/codex-b974-s25/dowody/po --expect corrected`.
+- Sondy CLI High clear i overcast spełniły oczekiwania 20/20 przed i 20/20 po. W poprawnym przypadku BOM zgodne 8/8 SHA-256 z kontrolą. Po 12 odrzuconych ponowieniach zachowano 24/24 skróty opublikowanych JPEG.
+- Obejrzano cztery PNG przed i po. Centralna kopia ma potwierdzone 219/219 SHA-256 i 13/13 odsyłaczy raportu. Świeże Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b974-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b974-s25` i visual-qa High clear/overcast według raportu.

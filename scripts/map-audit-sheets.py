@@ -88,7 +88,7 @@ def index(command):
         fields += ("lat", "lon")
 
     by_id = {}
-    with path.open(encoding="utf-8", newline="") as f:
+    with path.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         positions = {}
         for column, field in enumerate(reader.fieldnames or (), start=1):
@@ -103,6 +103,10 @@ def index(command):
                     f'at columns {locations}',
                     file=sys.stderr,
                 )
+            return None
+
+        if "id" not in positions:
+            print(f'{command}: missing header "id" in camera index "{path}"', file=sys.stderr)
             return None
 
         for row in reader:

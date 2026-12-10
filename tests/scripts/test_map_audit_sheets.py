@@ -904,6 +904,59 @@ def test_duplicate_required_camera_header(command, field, original, duplicate, t
 
 
 @pytest.mark.parametrize("command", ["montage", "ortho"])
+def test_camera_index_utf8_bom_and_required_id(command, tmp_path, monkeypatch, capsys):
+    main = runpy.run_path(str(SCRIPT))["main"]
+    monkeypatch.setitem(main.__globals__, "_read_mapillary_manifest", lambda: ([], [], []))
+    monkeypatch.setitem(
+        main.__globals__, "ortho_crop",
+        lambda east, *_: (Image.new("RGB", (279, 339), (int(east), 80, 120)), 1.0),
+    )
+    camera_ids = ("au_first", "au_next")
+    for camera in camera_ids:
+        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+    monkeypatch.setattr(
+        sys, "argv", [str(SCRIPT), command, *camera_ids, "--render-dir", str(tmp_path)],
+    )
+
+    header = "id,E,N,heading_deg,kind,lat,lon"
+    first = "au_first,0,0,0,driver_eye,53,23"
+    second = "au_next,20,20,0,driver_eye,53,23"
+
+    def invoke(folder, rows, encoding):
+        audit = tmp_path / folder
+        monkeypatch.setitem(main.__globals__, "AUD", audit)
+        path = audit / "cameras/audit_cameras.index.csv"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join((*rows, "")), encoding=encoding)
+        status = main()
+        errors = capsys.readouterr().err
+        outputs = {jpeg.name: jpeg.read_bytes() for jpeg in (audit / command).glob("*.jpg")}
+        return status, errors, outputs, path
+
+    valid = (header, first, second)
+    status, errors, control, _ = invoke("control", valid, "utf-8")
+    assert (status, errors) == (0, "")
+    assert set(control) == {f"{camera}.jpg" for camera in camera_ids}
+    assert control["au_first.jpg"] != control["au_next.jpg"]
+    assert invoke("bom", valid, "utf-8-sig")[:3] == (0, "", control)
+
+    invalid_indexes = (
+        ("duplicate", (header + ",id", first + ",au_next", second + ",au_first")),
+        ("missing", ("camera_" + header, first, second)),
+        ("empty", ()),
+    )
+    for encoding in ("utf-8", "utf-8-sig"):
+        for variant, rows in invalid_indexes:
+            for folder, expected in ((f"{variant}-{encoding}", {}), ("control", control)):
+                status, errors, outputs, path = invoke(folder, rows, encoding)
+                if variant == "duplicate":
+                    diagnostic = f'duplicate header "id" in camera index "{path}" at columns 1, 8'
+                else:
+                    diagnostic = f'missing header "id" in camera index "{path}"'
+                assert (status, errors, outputs) == (1, f"{command}: {diagnostic}\n", expected)
+
+
+@pytest.mark.parametrize("command", ["montage", "ortho"])
 @pytest.mark.parametrize("ids", [("au_first", "au_next"), ("au_next", "au_first")])
 @pytest.mark.parametrize(("records", "lines"), [
     (("first", "next", "conflict"), "2, 4"),

@@ -65,9 +65,10 @@ słupy) się zgadzają; każda była poprawna „sama w sobie”.
 - Przed kadrowaniem oba tryby wymagają trzech pasm `uint8` w kolejności czerwone, zielone, niebieskie
   (RGB8, B-962). Przy innym formacie podają ścieżkę, rzeczywiste typy i interpretacje pasm, zwracają kod 1
   i zachowują poprzednie JPEG-i. Wartości poprawnych próbek trafiają do obrazu bez zmiany typu.
-- Przed użyciem indeksu kamer `montage` i `ortho` sprawdzają, czy nagłówki odczytywane przez dany
-  tryb są unikatowe. Powtórzenie nagłówka kończy całe polecenie kodem 1 przed zapisem JPEG.
-  Komunikat wskazuje plik, nagłówek i pozycje kolumn liczone od 1.
+- `montage` i `ortho` czytają indeks kamer jako UTF-8 z opcjonalnym BOM (B-974). Przed odczytem wierszy
+  wymagają nagłówka `id` i sprawdzają, czy nagłówki odczytywane przez dany tryb są unikatowe.
+  Brak `id` lub powtórzenie nagłówka kończą polecenie kodem 1 przed zapisem JPEG. Komunikat wskazuje
+  plik i nagłówek, a przy powtórzeniu także pozycje kolumn liczone od 1.
 - `montage` i `ortho` sprawdzają, czy `E`, `N` i `heading_deg` wybranej kamery są skończonymi liczbami.
   `montage` sprawdza też `lat` i `lon` dla kamer dopasowywanych do zdjęć Mapillary. Przy błędzie polecenie
   podaje ID kamery, ścieżkę indeksu, numer wiersza i pole, przetwarza pozostałe kamery i zwraca kod 1.
