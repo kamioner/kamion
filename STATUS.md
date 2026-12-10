@@ -6813,3 +6813,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 1506 centralnych raportów, w tym 280 rund od 3 do 282. Sonda LUFS odtworzyła ponowną analizę tego samego WAV przy kodzie playera 17 i kodzie skryptu 0. Cztery bramki GIS zaliczyły 77 przypadków.
 - Następny krok: `Get-Content artifacts/codex-backlog-r283-s25/dowody/wynik/pomiary.json`, potem wygenerowanie i obejrzenie PNG dla obu sond i pogód.
+
+- Krok 3. Potwierdzono B-955 i B-956 w ośmiu próbach offline. Po odmowie slotu doszło do dwóch poleceń renderowania. Testy audio: 92 zaliczone. Obejrzano trzy plansze PNG, w tym 8 archiwalnych kadrów High clear/overcast.
+- Krok 4. Opublikowano WYNIKI.md z TOP-20 oraz dowody. Zweryfikowano SHA-256 70 plików i cele 23 odnośników. Odbiór Unity i wydania #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r283-s25/WYNIKI.md'` i zlecić B-955 oraz B-956 osobno według kryteriów.
