@@ -6659,3 +6659,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-942, krok 5. Zestaw uruchomiony z tools/perf: 298/298, kod 0.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- B-942, krok 6. Testy audio: 722/722, kod 0. Welch zgłosił jedno ostrzeżenie o dopasowaniu rozmiaru okna do długości próbki.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b942-s25/plansze.py C:/Users/matma/Documents/Claude/kamion/artifacts`, następnie oględziny czterech PNG.
