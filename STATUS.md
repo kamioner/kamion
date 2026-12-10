@@ -6770,3 +6770,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda rundy 280 odtworzyła kod 0 i dwa wiersze przy kopii RGB oraz kryjącym RGBA. `px_ge3` po podmianie wyniósł 168328 (clear) i 308611 (overcast).
 - Następny krok po wdrożeniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
+
+- Krok 3. Wdrożono odrzucanie kopii między rolami dla różnych ID. Regresje obejmują oba kierunki, RGB/RGBA, wykrywanie automatyczne i jawne, trzecią parę z zerową różnicą oraz natywną precyzję. Pytest A/B: 100 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r280-s25/proba.py' 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r155-s25/dowody/zacieki' artifacts/codex-b952-s25/po --expect fixed`.

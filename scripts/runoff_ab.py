@@ -14,8 +14,8 @@ Missing, unreadable or non-opaque PNGs and pairs with different dimensions are r
 Both roles must pass PNG chunk validation before decoding.
 Both roles must be opaque at the native PNG bit depth. RGB samples are measured on
 a common 16-bit scale, with 8-bit values expanded exactly.
-Among valid pairs, identical RGB samples under distinct camera IDs on the same side
-are reported on stderr, and all affected pairs are rejected.
+Among valid pairs, matching dimensions and RGB samples under distinct camera IDs
+are reported on stderr within or across roles, and all affected pairs are rejected.
 Valid pairs still produce metrics, and the command exits with status 1 if any pair
 was rejected.
 """
@@ -127,6 +127,21 @@ def main():
                 details = ", ".join(f"{cam} ({path})" for cam, path in members)
                 print(f"duplicate {side} RGB frames: {details}", file=sys.stderr)
                 status = 1
+
+    for key, on_members in frames_by_side["on"].items():
+        off_members = frames_by_side["off"].get(key)
+        if not off_members:
+            continue
+        cameras = {cam for cam, _ in on_members + off_members}
+        if len(cameras) > 1:
+            duplicates.update(cameras)
+            details = ", ".join(
+                f"{side} {cam} ({path})"
+                for side, members in (("on", on_members), ("off", off_members))
+                for cam, path in members
+            )
+            print(f"duplicate RGB frames across roles: {details}", file=sys.stderr)
+            status = 1
 
     for cam in cams:
         if cam in metrics_by_camera and cam not in duplicates:

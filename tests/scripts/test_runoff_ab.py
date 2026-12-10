@@ -435,14 +435,16 @@ def test_runoff_cli_measures_native_samples(runoff_pair, on_bits, off_bits, delt
 
 
 @pytest.mark.parametrize("low_byte_difference", [0, 1])
-def test_runoff_cli_checks_duplicates_on_common_sample_scale(runoff_pair, low_byte_difference):
+@pytest.mark.parametrize("cross_role", [False, True], ids=["same-role", "cross-role"])
+def test_runoff_cli_checks_duplicates_on_common_sample_scale(runoff_pair, low_byte_difference, cross_role):
     on, off, independent = runoff_pair
     Image.new("RGB", (4, 8), (117, 118, 119)).save(on / "rgb8.png")
     expanded = np.broadcast_to(np.array([117, 118, 119], dtype=np.uint16) * 257, (8, 4, 3)).copy()
     expanded[0, 0, 0] += low_byte_difference
-    save_png16(on / "rgb16.png", expanded)
-    for level, camera in [(130, "rgb8"), (140, "rgb16")]:
-        Image.new("L", (4, 8), level).save(off / f"{camera}.png")
+    native_folder, counterpart_folder = (off, on) if cross_role else (on, off)
+    save_png16(native_folder / "rgb16.png", expanded)
+    Image.new("L", (4, 8), 130).save(off / "rgb8.png")
+    Image.new("L", (4, 8), 140).save(counterpart_folder / "rgb16.png")
 
     result = subprocess.run(
         [sys.executable, "-B", str(SCRIPT), str(on), str(off), "rgb8", "rgb16", independent],
@@ -455,7 +457,8 @@ def test_runoff_cli_checks_duplicates_on_common_sample_scale(runoff_pair, low_by
         assert cameras == ["rgb8", "rgb16", independent]
     else:
         assert result.returncode == 1
-        assert result.stderr.startswith("duplicate on RGB frames:")
+        prefix = "duplicate RGB frames across roles:" if cross_role else "duplicate on RGB frames:"
+        assert result.stderr.startswith(prefix)
         assert cameras == [independent]
 
 
@@ -574,14 +577,47 @@ def test_runoff_cli_rejects_all_cameras_sharing_a_frame(runoff_pair, copied_side
             assert f"{cam} ({on.parent / side / (cam + '.png')})" in diagnostic
 
 
-def test_runoff_cli_scopes_duplicates_by_side_and_native_dimensions(tmp_path):
+@pytest.mark.parametrize("target_role", ["on", "off"])
+@pytest.mark.parametrize("mode", ["RGB", "RGBA"])
+@pytest.mark.parametrize("explicit", [False, True], ids=["auto", "explicit"])
+def test_runoff_cli_rejects_cross_role_copies(runoff_pair, target_role, mode, explicit):
+    on, off, camera = runoff_pair
+    copied_camera = "photo_P11-063"
+    independent = "independent"
+    source_folder, target_folder = (off, on) if target_role == "on" else (on, off)
+    source = source_folder / f"{camera}.png"
+    target = target_folder / f"{copied_camera}.png"
+    with Image.open(source) as frame:
+        frame.convert(mode).save(target)
+    Image.new("RGB", (100, 60), (135, 120, 115)).save(source_folder / target.name)
+    for folder in (on, off):
+        Image.new("RGB", (100, 60), (50, 60, 70)).save(folder / f"{independent}.png")
+
+    selection = [camera, independent, copied_camera] if explicit else []
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off), *selection],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 1
+    [line] = result.stderr.splitlines()
+    assert f"{source_folder.name} {camera} ({source})" in line
+    assert f"{target_role} {copied_camera} ({target})" in line
+    [row] = result.stdout.splitlines()
+    name, payload = row.split(" ", 1)
+    assert name == independent
+    assert json.loads(payload) == {
+        "px_ge3": 0, "p99_dark": 0.0, "vert_ratio": 0.0, "top_share": 0.0,
+    }
+
+
+def test_runoff_cli_scopes_duplicates_by_native_dimensions(tmp_path):
     on, off = tmp_path / "on", tmp_path / "off"
     on.mkdir()
     off.mkdir()
     for camera, size, gray_on, gray_off in [
         ("a", (4, 8), 60, 120),
-        ("b", (4, 8), 120, 180),
-        ("c", (8, 4), 60, 120),
+        ("b", (4, 8), 121, 180),
+        ("c", (8, 4), 120, 60),
     ]:
         Image.new("L", size, gray_on).save(on / f"{camera}.png")
         Image.new("L", size, gray_off).save(off / f"{camera}.png")
