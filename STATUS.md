@@ -6330,3 +6330,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b907-s25
 - Krok 1. Przeczytano zasady, ADR 0074, HANDOVER i raport rundy 254. B-609 chroni przed brakiem obrazu, a odczyt indeksu wciąż może przerwać montaż. Nie znaleziono wdrożenia B-907.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b907-s25/proba.py przed`
+- Krok 2. W High clear i overcast sonda odtworzyła kod 1, traceback oraz 0 albo 1 JPEG dla braku, nieczytelności i wadliwego JSONL w obu kolejnościach. Zapisano logi, plansze i SHA-256.
+- Następny krok: `git diff -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py docs/adr/0074-road-surface-consistency.md` po wdrożeniu obsługi indeksu.
