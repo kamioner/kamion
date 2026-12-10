@@ -6410,3 +6410,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda potwierdziła dwa przypadki. Ujemny indeks i true dają raport poprawnego drugiego akcesora. Próba RGB16 o 1 jednostkę poniżej progu daje 1296 pikseli zamiast 0 w obu pogodach.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Pytest przez wgpy.cmd zaliczył 349 testów w 91,65 s, kod 0. Obejrzano cztery plansze PNG. Pozycje B-918 i B-919 mają dowody offline oraz odrębne ścieżki.
+- Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-backlog-r260-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r260-s25' -Recurse`.
