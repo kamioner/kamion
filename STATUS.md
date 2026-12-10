@@ -6453,3 +6453,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda przed zmianą potwierdziła 7/9 powielonych deklaracji z kodem 0 i kwalifikacją do bramki, przy 5666 klatkach po rozgrzewce i p99 15,0 ms we wszystkich próbach.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`.
+
+- Krok 3. Wykryto powtórzenia nazw na głównym poziomie metadanych. Raporty JSON i Markdown publikują bieżący INVALID ze skrótami wejść. Zaktualizowano ADR 0266. Pytest tools/pcperf/tests: 792 zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b920-s25/proba.py po`.

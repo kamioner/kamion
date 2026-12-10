@@ -802,6 +802,8 @@ def test_cli_checks_player_exit(tmp_path, meta, verdict, gate, code, reason):
     assert report["verdict"] == verdict
     assert report["gate_eligible"] is gate
     assert report["cross_check"]["ok"] is True
+    assert report["metrics"]["frames_window"] == 5666
+    assert report["metrics"]["frame_ms"]["p99"] == 15.0
     if reason:
         reasons = report["invalid_reasons"] if code else report["measurement"]["reasons"]
         assert any(reason in item for item in reasons)
@@ -866,6 +868,60 @@ def test_cli_rejects_bad_player_metadata(tmp_path, capsys, metadata):
     assert pm.main([str(d), "--class", "zalecany"]) == 2
     assert pm.PROCESS_META_NAME in capsys.readouterr().err
     assert not (d / "pc-report.json").exists()
+
+
+@pytest.mark.parametrize("fields, repeated", [
+    ('"playerExitCode": 3, "playerExitCode": 0', ("playerExitCode",)),
+    ('"playerExitCode": 0, "playerExitCode": 3', ("playerExitCode",)),
+    ('"playerExitCode": 0, "playerExitCode": 0', ("playerExitCode",)),
+    (r'"playerExitCode": 3, "playerExit\u0043ode": 0', ("playerExitCode",)),
+    ('"playerExitCode": 0, "playerTimedOut": true, "playerTimedOut": false', ("playerTimedOut",)),
+    ('"playerExitCode": 0, "playerTimedOut": false, "playerTimedOut": true', ("playerTimedOut",)),
+    ('"playerExitCode": 0, "playerTimedOut": false, "playerTimedOut": false', ("playerTimedOut",)),
+    (r'"playerExitCode": 0, "playerTimedOut": true, "playerTimed\u004fut": false', ("playerTimedOut",)),
+    ('"playerExitCode": 3, "playerExitCode": 0, "playerTimedOut": true, "playerTimedOut": false',
+     ("playerExitCode", "playerTimedOut")),
+])
+def test_cli_rejects_duplicate_player_metadata_and_replaces_pass(tmp_path, capsys, fields, repeated):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU, **REC_EMU)
+    prefix = d / "custom" / "assessment"
+    command = [str(d), "--class", "zalecany", "--out", str(prefix)]
+    json_report = prefix.with_suffix(".json")
+    md_report = prefix.with_suffix(".md")
+    assert pm.main(command) == 0
+    before = json.loads(json_report.read_bytes())
+    assert before["gate_eligible"] is True
+    capsys.readouterr()
+
+    meta = d / pm.PROCESS_META_NAME
+    meta.write_text("{" + fields + "}", encoding="utf-8-sig")
+    assert pm.main(command) == 2
+    after = json.loads(json_report.read_bytes())
+    markdown = md_report.read_text(encoding="utf-8")
+    diagnostic, = after["invalid_reasons"]
+    assert pm.PROCESS_META_NAME in diagnostic
+    assert all(field in diagnostic for field in repeated)
+    assert diagnostic in capsys.readouterr().err
+    assert diagnostic in markdown
+    assert "**Werdykt budżetu: INVALID**" in markdown
+    assert "Zalicza bramkę: **NIE**" in markdown
+    assert after["verdict"] == "INVALID"
+    assert after["gate_eligible"] is False
+    assert after["metrics"] is None
+    assert after["inputs_sha256"] == pm.report_input_hashes(d)
+    assert after["inputs_sha256"][meta.name] != before["inputs_sha256"][meta.name]
+
+
+def test_cli_ignores_nested_duplicates_in_player_metadata(tmp_path):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU, **REC_EMU)
+    (d / pm.PROCESS_META_NAME).write_text(
+        '{"playerExitCode": 0, "playerTimedOut": false, "extension": '
+        '{"playerExitCode": 3, "playerExitCode": 0, "playerTimedOut": true, "playerTimedOut": false}}',
+        encoding="utf-8",
+    )
+    assert pm.main([str(d), "--class", "zalecany"]) == 0
+    report = json.loads((d / "pc-report.json").read_bytes())
+    assert report["gate_eligible"] is True
 
 
 @pytest.mark.parametrize(
