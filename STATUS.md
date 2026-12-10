@@ -6583,3 +6583,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77, katalog i plansze 262/262. Obejrzano cztery PNG 920 × 505 z archiwalnymi kadrami High clear i overcast oraz oczekiwanym odbiorem.
 - Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r269-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
+
+- Krok 5. Zapisano WYNIKI.md z B-936 i B-937, kryteriami odbioru i listą kafli (0). W centralnych artefaktach porównano SHA-256 112 plików i sprawdzono 16 odsyłaczy.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r269-s25/WYNIKI.md'` i zlecenie obu pozycji osobno.
