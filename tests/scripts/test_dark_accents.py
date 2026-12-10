@@ -484,7 +484,7 @@ def test_compare_uses_native_rgb_precision(tmp_path, first, second, duplicate):
         ("LA", (64, 254), None, True),
         ("P", 1, bytes([255, 254]), True),
         ("P", 1, bytes([0, 255]), False),
-        ("P", 1, bytes([255]), False),
+        ("P", 1, bytes([0]), False),  # Only an unused palette entry is explicit.
         ("RGB", (64, 64, 64), (64, 64, 64), True),
         ("RGB", (64, 64, 64), (65, 65, 65), False),
         ("L", 64, 64, True),
