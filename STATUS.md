@@ -6371,3 +6371,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b910-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
 - Krok 6. Opublikowano WYNIKI.md z dowodami w centralnym katalogu zadania. Zweryfikowano SHA-256 282 plików i 14 odnośników. Odbiór offline PASS. Świeże kadry i pomiar #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12: `pwsh scripts/pc-metrics.ps1 -Exe $exe12 -Scene knyszyn-w -Tier High -Fps 60 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 90 -Class zalecany -OutDir $oryginal`, następnie ocena kopii i visual-QA według WYNIKI.md.
+
+## codex-b913-s25 · B-913
+
+- Krok 1. Sprawdzono instrukcje, ADR 0074, HANDOVER, raporty i historię. B-913 jest opisane w rundzie 257. W bieżącej gałęzi DictReader nadal bierze ostatnią wartość powtórzonej kolumny. B-853 działa na poziomie wierszy.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b913-s25/proba.py przed`.
