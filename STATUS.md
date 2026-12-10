@@ -6608,3 +6608,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano 48 prób typu i obecności pola oraz trzy regresje CLI z rundy 270. Na wersji wyjściowej wszystkie 51 prób kończy się niepowodzeniem.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
+
+- Krok 3. Raport sprawdza cztery liczniki podsumowania i dwa w każdym prototypie przed obliczeniami. Publikuje ścieżkę, surową wartość lub brak pola i nazwę prototypu. Sonda 12 raportów przed/po potwierdziła 3 odrzucenia i zachowanie wszystkich 12 par pogodowych. Obejrzano cztery plansze High clear i overcast z archiwalnym kadrem.
+- Następny krok: `Get-Content artifacts/codex-b939-s25/pytest-gate3.log,artifacts/codex-b939-s25/pytest-gis.log,artifacts/codex-b939-s25/pytest-perf.log,artifacts/codex-b939-s25/pytest-audio.log -Tail 6`, potem opublikować WYNIKI.md.

@@ -512,18 +512,38 @@ def check_meshes(audit: dict) -> dict:
             "failing": hard[:25], "note_flat_colour_without_uv0": [m["name"] for m in soft][:25], "note_flat_colour_without_uv0_count": len(soft)}
 
 
+def ground_defect_count_errors(record, fields, path) -> dict:
+    errors = {}
+    for field in fields:
+        value = record.get(field)
+        if type(value) is not int or value < 0:
+            errors[f"{path}.{field}"] = {"value": value} if field in record else {}
+    return errors
+
+
 def check_ground(audit: dict) -> dict:
     g = audit["ground_check"]
     rows = audit.get("prototype_ground", [])
+    renderer_errors = ground_defect_count_errors(g, ("renderers_floating", "renderers_sunk"), "ground_check")
+    instance_errors = ground_defect_count_errors(g, ("instances_floating", "instances_sunk"), "ground_check")
+    for index, row in enumerate(rows):
+        errors = ground_defect_count_errors(row, ("floating", "sunk"), f"prototype_ground[{index}]")
+        for error in errors.values():
+            if isinstance(row.get("name"), str) and row["name"]:
+                error["prototype"] = row["name"]
+        instance_errors.update(errors)
+
+    defect_count_errors = {**renderer_errors, **instance_errors}
     instance_count_mismatches = {}
-    for kind in ("floating", "sunk"):
-        counter = f"instances_{kind}"
-        prototype_sum = sum(row[kind] for row in rows)
-        if prototype_sum != g[counter]:
-            instance_count_mismatches[counter] = {
-                "audit_total": g[counter], "prototype_sum": prototype_sum,
-                "difference": prototype_sum - g[counter],
-            }
+    if not instance_errors:
+        for kind in ("floating", "sunk"):
+            counter = f"instances_{kind}"
+            prototype_sum = sum(row[kind] for row in rows)
+            if prototype_sum != g[counter]:
+                instance_count_mismatches[counter] = {
+                    "audit_total": g[counter], "prototype_sum": prototype_sum,
+                    "difference": prototype_sum - g[counter],
+                }
     probe_count_errors, ground_hits = {}, {}
     uncovered_groups = []
     for group, attempts_field, misses_field in (
@@ -546,14 +566,15 @@ def check_ground(audit: dict) -> dict:
     instance_hits = ground_hits.get("instances")
     instance_defect_count_error = None
     # Gate3Audit classifies each instance at most once, after a ground hit.
-    if instance_hits is not None and g["instances_floating"] + g["instances_sunk"] > instance_hits:
+    if (instance_hits is not None and not instance_errors
+            and g["instances_floating"] + g["instances_sunk"] > instance_hits):
         instance_defect_count_error = {
             "instances_floating": g["instances_floating"], "instances_sunk": g["instances_sunk"],
             "instances_probed": g["instances_probed"], "instances_no_ground": g["instances_no_ground"],
             "instances_ground_hits": instance_hits,
         }
     bad_protos, exempt = [], []
-    if instance_hits is not None and not instance_count_mismatches and not instance_defect_count_error:
+    if instance_hits is not None and not (instance_errors or instance_count_mismatches or instance_defect_count_error):
         for r in rows:
             if r["floating"] + r["sunk"] == 0:
                 continue
@@ -564,11 +585,12 @@ def check_ground(audit: dict) -> dict:
     exempt_names = {r["name"] for r in exempt}
     inst_bad = [o for o in audit["offenders"] if o["kind"].startswith("instance_") and o["name"] not in exempt_names]
     # The audit shares a capped example list between renderers and instances.
-    renderer_placement_failed = g["renderers_floating"] > 0 or g["renderers_sunk"] > 0
-    fail = bool(instance_count_mismatches or instance_defect_count_error or bad_protos
+    renderer_placement_failed = not renderer_errors and (g["renderers_floating"] > 0 or g["renderers_sunk"] > 0)
+    fail = bool(defect_count_errors or instance_count_mismatches or instance_defect_count_error or bad_protos
                 or renderer_placement_failed or probe_count_errors or uncovered_groups)
     return {"verdict": "FAIL" if fail else "PASS",
             "rule": "ground = terrain + road-surface colliders (cooked like the player does); floating = lowest point > 0.30 m above the surface below it (renderers: no probe of 5 touches); sunk = ground above the lowest point by > 0.60 m with nothing below. "
+                    "All placement counts in ground_check and prototype_ground must be nonnegative JSON integers. "
                     "Before exemptions, instance defect totals must match the full prototype list, "
                     "and the sum of floating and sunk instances must not exceed the number of instance ground hits. "
                     "Exempt: prototypes mounted by design (" + ELEVATED_BY_DESIGN.pattern + f") from 'floating'; planted vegetation sunk <= {VEGETATION_SUNK_OK_M} m. Chunk-wide merged meshes (> 60 m) cannot be tested per building and are skipped. "
@@ -576,11 +598,11 @@ def check_ground(audit: dict) -> dict:
                     "Probe attempts and misses must be nonnegative JSON integers, with misses no greater than attempts. "
                     "Coverage fails if any sampled group (renderers or instances) has zero ground hits.",
             "renderers_merged_skipped": g.get("renderers_merged_skipped", 0),
-            "probe": g.get("probe"), "renderers_checked": g.get("renderers_checked"), "renderers_floating": g["renderers_floating"], "renderers_sunk": g["renderers_sunk"],
-            "renderers_no_ground": g.get("renderers_no_ground"), "instances_probed": g.get("instances_probed"), "instances_floating": g["instances_floating"],
-            "instances_sunk": g["instances_sunk"], "instances_no_ground": g.get("instances_no_ground"),
+            "probe": g.get("probe"), "renderers_checked": g.get("renderers_checked"), "renderers_floating": g.get("renderers_floating"), "renderers_sunk": g.get("renderers_sunk"),
+            "renderers_no_ground": g.get("renderers_no_ground"), "instances_probed": g.get("instances_probed"), "instances_floating": g.get("instances_floating"),
+            "instances_sunk": g.get("instances_sunk"), "instances_no_ground": g.get("instances_no_ground"),
             "instances_ground_hits": instance_hits, "probe_count_errors": probe_count_errors,
-            "instance_defect_count_error": instance_defect_count_error,
+            "defect_count_errors": defect_count_errors, "instance_defect_count_error": instance_defect_count_error,
             "uncovered_groups": uncovered_groups, "instance_count_mismatches": instance_count_mismatches,
             "failing_prototypes": bad_protos[:25], "exempt_prototypes": [{"name": r["name"], "floating": r["floating"], "sunk": r["sunk"], "max_above_m": r["max_bottom_above_ground_m"], "max_sunk_m": r.get("max_sunk_depth_m", 0)} for r in exempt][:40],
             "failing_renderers": ren_bad[:25], "failing_instance_examples": inst_bad[:15]}
@@ -1113,6 +1135,10 @@ def write_md(res: dict, out: Path):
             for group, error in c["probe_count_errors"].items():
                 counts = json.dumps(error["counts"], ensure_ascii=True)
                 L.append(f"- FAIL {group} probe counts: {error['reason']}. Raw counts: `{counts}`.")
+            for field, error in c["defect_count_errors"].items():
+                prototype = f" (prototype `{error['prototype']}`)" if "prototype" in error else ""
+                detail = f"raw value `{json.dumps(error['value'])}`" if "value" in error else "missing field"
+                L.append(f"- FAIL placement count `{field}`{prototype}: {detail}. Expected a nonnegative JSON integer.")
             for group in c["uncovered_groups"]:
                 L.append(f"- FAIL {group} coverage: no ground hit in any probe.")
             if c["instance_defect_count_error"]:
