@@ -6701,3 +6701,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 277, krok 1. Przeczytano zasady repozytorium i raport rundy 276. Baza audytu: a3101d762.
 - Następny krok: `rg -n 'convert|native_rgb_signature|frame_stats' scripts/dark-accents.py`, potem deduplikacja i sonda offline.
+
+- Runda 277, krok 2. Sprawdzono centralne raporty, HANDOVER, backlog i ADR 0060. Sonda N-2 potwierdziła p10 100% po równoważnym zapisie L16 w obu pogodach; porównanie nadal ma kod 0 i status complete. Obejrzano obie plansze.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
