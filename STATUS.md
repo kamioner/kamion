@@ -6407,3 +6407,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Zindeksowano raporty centralne oraz powiązania w backlogu i HANDOVER. Wybrano do odtworzenia nieprawidłowe odwołanie do akcesora w audycie cieni i utratę precyzji PNG16 w metryce zacieków.
 - Następny krok po zapisaniu reproduktora: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r260-s25/proba.py artifacts/codex-backlog-r260-s25/dowody/sonda`.
+
+- Krok 3. Sonda potwierdziła dwa przypadki. Ujemny indeks i true dają raport poprawnego drugiego akcesora. Próba RGB16 o 1 jednostkę poniżej progu daje 1296 pikseli zamiast 0 w obu pogodach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
