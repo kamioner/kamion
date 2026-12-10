@@ -6796,3 +6796,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Obejrzano wykres pomiarów oraz archiwalne plansze High clear i overcast, łącznie 8 kadrów regionu C. Zapisano źródłowe SHA-256 i wskazanie polecenia z `-Tier High`.
 - Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r282-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` i porównanie kopii.
+
+- Krok 5. Opublikowano WYNIKI.md z B-954 i jednym zleceniem TOP-20. Sprawdzono SHA-256 27 plików i 22 odsyłacze. Kafle do odświeżenia: 0. Odbiór playera i Unity pozostaje po publikacji #12.
+- Następny krok dla lidera: `Get-Content -Raw 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r282-s25/WYNIKI.md'` i zlecić B-954 według kryteriów w raporcie.
