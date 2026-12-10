@@ -6498,3 +6498,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Raport WYNIKI.md, logi oraz PNG opublikowano w centralnym katalogu `artifacts/codex-b925-s25`. Skróty 18 kopii i wszystkie odsyłacze sprawdzono. Kafle do odświeżenia — 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b925-s25`, potem `& $wg -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=2` dla zestawu niezależnego i ponownej analizy według WYNIKI.md.
+
+## 2026-12-10 — B-927 (codex-b927-s25)
+- Krok 1. Audyt ADR 0266, HANDOVER, raportów i kodu wykazał otwartą lukę. Sonda przed zmianą potwierdziła 4/4 wywołania z samym załącznikiem z kodem 0, po dwa rekordy COMPLETE i pusty stderr.
+- Następny krok po wdrożeniu walidacji flag: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b927-s25/proba.py po`.
