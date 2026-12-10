@@ -6790,3 +6790,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI na czterech kopiach śladu potwierdził B-954. Powtórzenie i cofnięcie czasu dają po 2 ważne kroki zamiast 4, maksimum 0,040 zamiast 0,800 m/s i kod 0. Zapisano deduplikację i logi.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_route_jolt.py`.
+
+- Krok 3. Cztery bramki GIS i testy `route_jolt.py` uruchomiono na pierwszym planie przez `wgpy.cmd`. 274 zaliczone, kod 0, 72,45 s.
+- Następny krok po przygotowaniu plansz: `Get-ChildItem artifacts/codex-backlog-r282-s25/dowody -Filter *.png` i oględziny obrazów przed publikacją raportu.
