@@ -662,6 +662,53 @@ def test_cli_verify_settle_timeout_counts(tmp_path, capsys, monkeypatch, lightin
         assert expected in problem
 
 
+@pytest.mark.parametrize("lighting", ["clear", "overcast"])
+@pytest.mark.parametrize(("failed", "done_failed", "problem_fragments"), [
+    (0, 0, []),
+    ("missing", 0, ["manifest.json: missing failed"]),
+    (None, 0, ["manifest.json: invalid failed None"]),
+    (-1, 0, ["manifest.json: invalid failed -1"]),
+    (0.9, 0, ["manifest.json: invalid failed 0.9"]),
+    (0.0, 0, ["manifest.json: invalid failed 0.0"]),
+    (False, 0, ["manifest.json: invalid failed False"]),
+    (True, 0, ["manifest.json: invalid failed True"]),
+    ("brak", 0, ["manifest.json: invalid failed 'brak'"]),
+    ("0", 0, ["manifest.json: invalid failed '0'"]),
+    (1, 1, ["manifest.json: failed=1: render error", "DONE failed=1"]),
+    (1, 0, ["manifest.json: failed=1: render error", f"failed=1, but player log DONE run={RUN} failed=0"]),
+    (0, 1, [f"failed=0, but player log DONE run={RUN} failed=1", "DONE failed=1"]),
+])
+def test_cli_verify_failed_counts(tmp_path, capsys, monkeypatch, lighting, failed, done_failed, problem_fragments):
+    folder, poses, log = make_run(tmp_path, n=2, lighting=lighting, failed=done_failed)
+    pose_file = tmp_path / "poses.json"
+    pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
+    monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
+    manifest_path = folder / gp.MANIFEST_NAME
+    manifest = load(manifest_path)
+    manifest["errors"] = ["render error"]
+    if failed == "missing":
+        del manifest["failed"]
+    else:
+        manifest["failed"] = failed
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    log_path = tmp_path / "Player.log"
+    log_path.write_text(log + "\n[G3POSE] DONE run=other captured=2 failed=9 timeout=0 dir=x", encoding="utf-8")
+
+    exit_code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path), "--run", RUN, "--lighting", lighting])
+    output = capsys.readouterr()
+    verdict = json.loads(output.out)
+    assert output.err == ""
+    assert verdict["planned"] == verdict["pngs"] == 2
+    assert verdict["manifest"] and verdict["badPng"] == [] and verdict["duplicateFrames"] == []
+    assert verdict["log"]["done"]["failed"] == done_failed
+    assert verdict["settleTimeouts"] == 0
+    assert verdict["ok"] is (not problem_fragments)
+    assert exit_code == (6 if problem_fragments else 0)
+    assert len(verdict["problems"]) == len(problem_fragments)
+    for problem, expected in zip(verdict["problems"], problem_fragments):
+        assert expected in problem
+
+
 def test_verify_png_rgba_with_split_idat_and_partial_rows():
     width, height = 257, 129
     header = png_chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))

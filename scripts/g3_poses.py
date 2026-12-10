@@ -504,6 +504,21 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
             if done is not None and done["timeout"] != settle_timeouts:
                 problems.append(f"player log: DONE run={run_id} timeout={done['timeout']}, "
                                 f"but {MANIFEST_NAME} shots list {settle_timeouts} TIMEOUT frame(s)")
+            manifest_failed = manifest.get("failed")
+            if "failed" not in manifest:
+                problems.append(f"{MANIFEST_NAME}: missing failed (expected a non-negative JSON integer)")
+            elif type(manifest_failed) is not int or manifest_failed < 0:
+                problems.append(f"{MANIFEST_NAME}: invalid failed {manifest_failed!r}, expected a non-negative JSON integer")
+            else:
+                if manifest_failed > 0:
+                    errors = manifest.get("errors")
+                    details = ""
+                    if isinstance(errors, list):
+                        details = "; ".join(error for error in errors if isinstance(error, str))[:300]
+                    problems.append(f"{MANIFEST_NAME}: failed={manifest_failed}" + (f": {details}" if details else ""))
+                if done is not None and manifest_failed != done["failed"]:
+                    problems.append(f"{MANIFEST_NAME}: failed={manifest_failed}, "
+                                    f"but player log DONE run={run_id} failed={done['failed']}")
             for shot in ok_shots:
                 name = shot["file"]
                 if isinstance(name, str) and name in expected:
@@ -528,8 +543,6 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
                     actual_width, actual_height = png_sizes[name]
                     problems.append(f"{name}: PNG dimensions mismatch: expected {width}x{height}, "
                                     f"read {actual_width}x{actual_height}")
-        if int(manifest.get("failed") or 0) > 0:
-            problems.append(f"manifest failed={manifest.get('failed')}: {'; '.join(manifest.get('errors') or [])[:300]}")
     if timed_out:
         problems.append("TIMEOUT: the player was killed before the DONE marker")
     if log["refused"]:
