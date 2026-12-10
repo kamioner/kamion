@@ -6762,3 +6762,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. WYNIKI.md, PNG i logi opublikowano centralnie. Zweryfikowano SHA-256 137 plików i cele 13 odnośników. Odbiór świeżych klatek Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12 i zebraniu klatek bazowych: `git merge --no-ff codex-b951-s25`. Powtórzyć High clear i overcast według WYNIKI.md.
+
+## codex-b952-s25 · kopie kadrów między rolami A/B zacieków
+
+- Krok 1. Przeczytano zasady, raport rundy 280 oraz ADR 0022 i 0196. HANDOVER, centralne WYNIKI.md, historia i kod potwierdzają otwarte B-952. Aktualny indeks RGB obejmuje każdą rolę osobno.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r280-s25/proba.py' 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r155-s25/dowody/zacieki' artifacts/codex-b952-s25/przed`.
+
+- Krok 2. Sonda rundy 280 odtworzyła kod 0 i dwa wiersze przy kopii RGB oraz kryjącym RGBA. `px_ge3` po podmianie wyniósł 168328 (clear) i 308611 (overcast).
+- Następny krok po wdrożeniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
+
+- Krok 3. Wdrożono odrzucanie kopii między rolami dla różnych ID. Regresje obejmują oba kierunki, RGB/RGBA, wykrywanie automatyczne i jawne, trzecią parę z zerową różnicą oraz natywną precyzję. Pytest A/B: 100 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r280-s25/proba.py' 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r155-s25/dowody/zacieki' artifacts/codex-b952-s25/po --expect fixed`.
+
+- Krok 4. Powtórzono sondę High clear/overcast po poprawce. Kopie RGB/RGBA zwracają kod 1 i 0 wierszy. Pliki stdout kontroli przed i po mają zgodne SHA-256. Obejrzano cztery PNG.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf i audio.
+
+- Krok 5. Wszystkie bramki offline zielone. A/B 100, GIS 77, perf 298, audio 722 z jednym ostrzeżeniem Welcha, wszystkie kody 0. Uzupełniono WYNIKI.md o logi i procedurę świeżego odbioru.
+- Następny krok: `Copy-Item -Path 'artifacts/codex-b952-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b952-s25' -Recurse -Force`.
+
+- Krok 6. WYNIKI.md i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 143 plików i cele 15 odnośników. Odbiór świeżych klatek Unity pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12 i zebraniu bazy: `git merge --no-ff codex-b952-s25`, następnie sonda High clear/overcast według WYNIKI.md.

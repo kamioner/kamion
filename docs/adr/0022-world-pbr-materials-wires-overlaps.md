@@ -124,6 +124,10 @@ either. What was wrong and what is in place now (evidence `artifacts/world-fixes
 - Run-off A/B (B-861) checks PNG chunk framing, CRCs and the terminal IEND before decoding either role,
   using the shared `validate_png_chunks` validator. The decoder accepts only PNG. A read failure reports
   the camera ID, role, path and cause, preserves measurements for valid independent pairs and returns status 1.
+- Run-off A/B (B-952) checks dimensions and native RGB on a common sample scale for duplicate frames across
+  `on` and `off`. When a match spans different camera IDs, every affected pair is omitted, the diagnostic
+  lists the roles, IDs and paths, and the batch returns status 1. Identical frames for one camera remain
+  valid and yield zero difference.
 - **Measured (editor, 2340 x 1080, tile C, gate3 + control cameras; `artifacts/world-fixes/wires-streaks-v2/`):** wire
   gaps > 2 px against sky / light background: 0 on Low and High, overcast and clear (13.4-16.8 k wire px in 10-11
   frames each). Remaining gaps (2-11 per tier/light, < 3 levels) are where the dark conductor crosses dark foliage,
