@@ -6279,3 +6279,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: złożyć plansze przed/po i obejrzeć `Get-ChildItem artifacts/codex-b902-s25/dowody/*.png`, potem opublikować WYNIKI.md.
 - Krok 5. Obejrzano trzy PNG przed/po (High clear, High overcast, pion). Opublikowano WYNIKI.md z kryterium odbioru, propozycją wiersza i dowodami. Kopię 91 plików sprawdzono SHA-256. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b902-odbior`, następnie kontrola przed i po integracji według WYNIKI.md.
+
+## codex-b903-s25 · B-903
+
+- Krok 1. Przeczytano reguły, ADR 0060 i 0340, HANDOVER i raport rundy 251. W historii skryptu i raportach brak wdrożenia. Filtr N-2 przepuszcza oba zrzuty, choć Visual QA pomija je przy liczeniu klatek głównych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r251-s25/proba.py' artifacts/codex-b903-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts'`
+- Krok 2. Sonda przed poprawką odtworzyła 4/4 kamery dla mieszanych katalogów, kod 2 przy lusterkach po jednej stronie oraz kod 0 dla samych lusterek po obu stronach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_dark_accents.py -k mirror_dumps`
+- Krok 3. Dodano regresję CLI w obu trybach. Przed poprawką wszystkie 4 warianty odtworzyły błąd (poprawne i uszkodzone PNG, nazwy standardowe i mieszana wielkość liter).
+- Następny krok po wdrożeniu filtra: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py -k mirror_dumps`
+- Krok 4. Wspólny filtr N-2 pomija dwie dokładne nazwy zrzutów przed otwarciem pliku. ADR 0060 opisuje wynik dla pustego zestawu. Regresja zaliczona 4/4.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 5. Sonda przed i po użyła 16 kopii o identycznych SHA-256. Pełne metryki obu zestawów i pomiaru pojedynczego są zgodne z kontrolą w obu pogodach. Obejrzano cztery plansze High clear/overcast przed i po.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 6. Pełny zestaw offline przez wgpy.cmd zaliczył 225 testów w 104,42 s (kod 0), w tym cztery wymagane pliki GIS i walidację PNG. `git diff --check d01d81d09` przeszedł.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b903-s25/WYNIKI.md','artifacts/codex-b903-s25/dowody' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b903-s25' -Recurse`
+- Krok 7. Opublikowano WYNIKI.md i dowody w katalogu centralnym. SHA-256 zgodny dla 128 plików. Odbiór offline PASS. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b903-odbior, następnie High clear/overcast według WYNIKI.md.

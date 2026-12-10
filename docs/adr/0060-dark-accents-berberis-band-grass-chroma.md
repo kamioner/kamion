@@ -257,3 +257,11 @@ i pomija bity dopełnienia podczas porównywania próbek z liczbą wpisów
 W N-2 identyfikator kamery, indeks i rozmiar palety trafiają do JSON i na
 stderr. Porównanie ma stan `incomplete` i kod 2 oraz zachowuje metryki
 pozostałych kadrów. [Specyfikacja PNG §11.2.2](https://www.w3.org/TR/png-3/#11PLTE)
+
+## Aneks B-903 · zrzuty lusterek w N-2
+
+Pomiar pojedynczy i `--compare` pomijają przed otwarciem pliku dokładne
+nazwy `mirror_L.png` oraz `mirror_R.png` bez względu na wielkość liter,
+zgodnie z licznikiem głównych kadrów Visual QA. Katalog z samymi zrzutami
+ma `n=0`. Zestaw pusty po filtracji oznacza w porównaniu `incomplete`
+i kod 2.
