@@ -6555,3 +6555,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline zaliczony: PCPerf 820, bramki budżetowe GIS 77, tools/perf 288, audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów (124 pliki zweryfikowane SHA-256, 17 odsyłaczy). Świeże High clear/overcast i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b930-s25`, potem przeliczyć zapisane CSV jednego przejazdu High według `artifacts/codex-b930-s25/WYNIKI.md`.
+
+## codex-b932-s25 — B-932, wyniki sprzątania artefaktów
+
+- Krok 1. Sprawdzono instrukcje, HANDOVER, kod i raporty. Runda 267 dokumentuje reprodukcję, a bieżący skrypt nadal liczy nieudane usunięcia. Pozycja B-932 nie wskazuje ADR.
+- Następny krok: `git diff -- scripts/cleanup-artifacts.py tests/scripts/test_cleanup_artifacts.py` po oddzieleniu planu od wykonania.
