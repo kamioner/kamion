@@ -6842,3 +6842,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77, pomiar szyby 66, perf 298, audio 722. Wszystkie kody 0. Audio zgłosiło jedno ostrzeżenie Welcha o skróceniu okna dla krótkiej próbki.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b956-s25/plansza.py`, potem obejrzeć planszę i archiwum High w obu pogodach.
+
+- Krok 5. Zapisano WYNIKI.md z kryterium odbioru i propozycją wiersza B-956. Obejrzano planszę sondy i 8 archiwalnych kadrów High clear/overcast z fali 19.
+- Następny krok: `Copy-Item -Path 'artifacts/codex-b956-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b956-s25' -Recurse`, potem porównać SHA-256 i cele linków raportu.
