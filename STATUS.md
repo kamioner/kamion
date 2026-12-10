@@ -6449,3 +6449,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r262-s25
 - Krok 1. Przeczytano zasady, standard grafiki oraz WYNIKI rundy 261. Punkt wyjścia 55ffaa099, kolejna propozycja B-922. Audyt ma zakres offline, bez zmian kodu gry i ścieżki budowy #12.
 - Następny krok: `git ls-files scripts tools tests` i porównanie kandydatów z archiwum raportów oraz HANDOVER.md.
+- Krok 2. Przesiano 1449 raportów (w tym 259 rund 3–261), BACKLOG, HANDOVER i historię kodu. Do sondy wybrano powtórzony DONE bieżącego run w g3_poses (ADR 0246) oraz tożsamość dwóch masek RGB16 aliasów W-H6 (ADR 0049).
+- Następny krok: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B artifacts/codex-backlog-r262-s25/proba.py artifacts/codex-backlog-r262-s25/dowody/odtworzenie` po zapisaniu sondy.
