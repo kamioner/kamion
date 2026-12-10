@@ -6341,3 +6341,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b906-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
 - Krok 6. Opublikowano WYNIKI.md i dowody centralnie. SHA-256 zgodny dla 219 plików, wszystkie 11 linki działają. Odbiór offline PASS. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b906-odbior`, następnie kontrola High clear i overcast według WYNIKI.md.
+
+## codex-backlog-r256-s25 · runda 256
+
+- Krok 1. Przeczytano reguły, anti-slop, ADR 0266, HANDOVER i raport rundy 255. Wybrano do sprawdzenia pochodzenie pomiaru PC i jednoznaczność p50 w serii D83. Bazowy commit 7e86769fd.
+- Następny krok: `Get-Content tools/pcperf/tests/test_pc_metrics.py -TotalCount 140; Get-Content tools/pcperf/tests/test_sweep_analyze.py -TotalCount 155`
