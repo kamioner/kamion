@@ -408,6 +408,39 @@ def test_expect_camera_applies_only_to_sheets(command, monkeypatch, capsys):
     assert "--expect-camera applies only to sheets" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize(
+    ("camera", "with_expected"),
+    [("au_missing", False), ("au_first", False), ("au_missing", True)],
+    ids=["unknown", "known", "with-expect-camera"],
+)
+def test_sheets_rejects_positional_camera_ids(camera, with_expected, tmp_path, monkeypatch, capsys):
+    renders = tmp_path / "renders"
+    renders.mkdir()
+    output = tmp_path / "audit"
+    Image.new("RGB", (32, 16), "blue").save(renders / "au_first.png")
+    Image.new("RGB", (32, 16), "orange").save(renders / "au_second.png")
+    options = ["--render-dir", str(renders), "--output-dir", str(output)]
+    expected = ["--expect-camera", "au_first", "--expect-camera", "au_second"]
+    main = runpy.run_path(str(SCRIPT))["main"]
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), "sheets", *options, *expected])
+    assert main() == 0
+    latest = latest_manifest(output)
+    paths = [output / part for part in ["latest.json", *latest["sheets"], *latest["thumbnails"]]]
+    previous = {path: hashlib.sha256(path.read_bytes()).digest() for path in paths}
+    capsys.readouterr()
+
+    flags = expected if with_expected else []
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), "sheets", camera, *options, *flags])
+    with pytest.raises(SystemExit) as error:
+        main()
+    assert error.value.code == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "use --expect-camera" in captured.err
+    assert list((output / "runs").iterdir()) == [output / latest["run"]]
+    assert {path: hashlib.sha256(path.read_bytes()).digest() for path in paths} == previous
+
+
 @pytest.mark.parametrize("variant", ["alpha-0", "alpha-128", "single-pixel", "palette-key", "rgb-key"])
 def test_transparent_game_frame_is_not_published(variant, tmp_path, monkeypatch, capsys):
     renders = tmp_path / "renders"
