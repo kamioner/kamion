@@ -216,6 +216,10 @@ są jednocześnie nieczarne i mają nasycenie poniżej 14%. Przy udziale najwyż
 `frames --require-road` wyklucza próbkę asfaltu, zwraca kod 2 i podaje katalog, ID kamery
 oraz udział natywny. Pokrycie i mediana z pomniejszonego kadru nadal uwzględniają maskę nieba.
 
+**B-963.** W natywnym oknie sRGB8 te same piksele muszą mieć również luminancję poniżej 200
+(wagi jak w `light-metrics.luma`). Jasny neutralny pas nie podnosi już udziału, którym
+`frames --require-road` ogranicza wynik kadru po zmniejszeniu.
+
 **B-868.** W `frames --require-road` odcisk do wykrywania kopii uwzględnia wymiary oraz próbki RGB
 w natywnej głębi. Dokładne rozwinięcie RGB8 do RGB16 (`v × 257`) ma ten sam odcisk co RGB8.
 Mediany i pokrycie asfaltu nadal korzystają z odczytu sRGB 8-bit.

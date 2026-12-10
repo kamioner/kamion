@@ -206,7 +206,10 @@ def test_road_sky_excludes_masked_sky_from_full_road_box(sky_level, tmp_path, mo
         runpy.run_path(str(script), run_name="__main__")
     assert exc.value.code == 2
     horizon = capsys.readouterr()
-    assert horizon.err.strip() == f"{tmp_path}: frame 'route-a': road: 36% qualifying pixels (requires > 50%)"
+    expected_error = f"{tmp_path}: frame 'route-a': road: 36% qualifying pixels (requires > 50%)"
+    if sky_level == 210:
+        expected_error += "; 36.000000% native nonblack pixels with saturation < 14% and luma < 200"
+    assert horizon.err.strip() == expected_error
     assert "median road RGB - (n=0)" in horizon.out
     assert f"median sky RGB {sky_level}/{sky_level}/{sky_level}" in horizon.out
 
@@ -317,7 +320,7 @@ def test_road_sky_caps_filtered_coverage_at_native_roi(nonblack, tmp_path, monke
         assert "median road RGB - (n=0)" in result.out
         assert f"{tmp_path}: frame 'route-a': road: {native_share:.0%} qualifying pixels" in result.err
         assert f"RGB 0/0/0 excluded ({1 - native_share:.6%} of road box)" in result.err
-        assert f"{native_share:.6%} native nonblack pixels with saturation < 14%" in result.err
+        assert f"{native_share:.6%} native nonblack pixels with saturation < 14% and luma < 200" in result.err
     else:
         runpy.run_path(str(script), run_name="__main__")
         result = capsys.readouterr()
@@ -357,8 +360,58 @@ def test_road_sky_requires_native_low_saturation_majority(extra_pixel, tmp_path,
         assert "median road RGB - (n=0)" in result.out
         assert result.err.strip() == (
             f"{tmp_path}: frame 'route-a': road: 50% qualifying pixels (requires > 50%); "
-            "50.000000% native nonblack pixels with saturation < 14%"
+            "50.000000% native nonblack pixels with saturation < 14% and luma < 200"
         )
+
+
+@pytest.mark.parametrize("extra_pixel", [False, True], ids=["half", "one-pixel-majority"])
+def test_road_sky_requires_native_luma_below_200(extra_pixel, tmp_path, monkeypatch, capsys):
+    # Exactly half of the native road pixels qualify. Resizing blends 200 and
+    # the saturated pixels into the neighboring grayscale pixels below 200.
+    tile = np.array([[(199,) * 3, (199,) * 3, (200,) * 3, (40, 0, 0)]], dtype=np.uint8)
+    road = np.tile(tile, (100, 320, 1))
+    if extra_pixel:
+        road[0, 2] = (199,) * 3
+    image = Image.new("RGB", (1280, 200), (30,) * 3)
+    image.paste(Image.fromarray(road), (0, 100))
+    image.save(tmp_path / "route-a.png")
+    script = SCRIPTS / "road-sky-metrics.py"
+    args = [str(script), "frames", str(tmp_path), "--box", "0,0.5,1,1", "--only", "route-a"]
+
+    monkeypatch.setattr(sys, "argv", args)
+    runpy.run_path(str(script), run_name="__main__")
+    control = capsys.readouterr()
+    assert "median road RGB " in control.out
+    assert "median road RGB -" not in control.out
+    assert not control.err
+
+    monkeypatch.setattr(sys, "argv", [*args, "--require-road"])
+    if extra_pixel:
+        runpy.run_path(str(script), run_name="__main__")
+        result = capsys.readouterr()
+        assert result.out == control.out
+        assert not result.err
+        return
+
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert "median road RGB - (n=0)" in result.out
+    diagnostic = (
+        f"{tmp_path}: frame 'route-a': road: 50% qualifying pixels (requires > 50%); "
+        "50.000000% native nonblack pixels with saturation < 14% and luma < 200"
+    )
+    assert result.err.strip() == diagnostic
+
+    _write_road_sky_frame(tmp_path / "route-b.png", (180,) * 3, horizon=60)
+    monkeypatch.setattr(sys, "argv", [*args[:-1], "route-a,route-b", "--require-road"])
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(script), run_name="__main__")
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert "median road RGB 80/80/80 (mean 80, B-R +0, n=1)" in result.out
+    assert result.err.strip() == diagnostic
 
 
 @pytest.mark.parametrize("kind", ["zero", "half", "palette", "one-pixel"])
@@ -787,7 +840,7 @@ def test_road_sky_requires_a_road_sample_for_every_requested_frame(tmp_path, mon
     assert strict.out == regular.out
     assert strict.err.strip() == (
         f"{mixed}: frame 'route-b': road: 0% qualifying pixels (requires > 50%); "
-        "0.000000% native nonblack pixels with saturation < 14%"
+        "0.000000% native nonblack pixels with saturation < 14% and luma < 200"
     )
 
 
@@ -801,7 +854,7 @@ def test_road_sky_reports_zero_road_samples_in_strict_mode(empty_roi, tmp_path, 
         image = Image.new("RGB", (640, 360), (140, 80, 60))
         image.paste((80,) * 3, (0, 0, 320, 360))
         reason = ("50% qualifying pixels (requires > 50%); "
-                  "50.000000% native nonblack pixels with saturation < 14%")
+                  "50.000000% native nonblack pixels with saturation < 14% and luma < 200")
     image.save(tmp_path / "route-b.png")
 
     script = SCRIPTS / "road-sky-metrics.py"
