@@ -6266,3 +6266,9 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu `WYNIKI.md`: `Copy-Item -LiteralPath 'artifacts/codex-b901-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
 - Krok 7. Opublikowano `artifacts/codex-b901-s25/WYNIKI.md` z planszami i instrukcją odbioru. Zweryfikowano SHA-256 wszystkich 81 skopiowanych plików. Odbiór offline PASS. Kafle do odświeżenia: 0. Świeże klatki z #12 pozostają UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b901-odbior`, następnie High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r251-s25
+
+- Krok 1. Przeczytano reguły, anti-slop, ADR 0080, 0103 i 0341, HANDOVER i raport rundy 250. Baza df369faaf, indeks 1420 raportów centralnych, w tym 248 wcześniejszych rund.
+- Następny krok: `rg -n 'def |function |ArgumentParser' scripts/paint-contrast.py scripts/dark-accents.py scripts/road-sky-metrics.py scripts/hedge-metrics.py scripts/map-audit-near.py`.
+
