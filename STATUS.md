@@ -6892,3 +6892,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Końcowo 240 PASS przez wgpy.cmd, w tym cztery bramki GIS. Obejrzano obie plansze, a raport i dowody skopiowano do wspólnego `artifacts/codex-b961-s25` i porównano sumy plików. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b961-s25`, następnie High clear/overcast według WYNIKI.md.
+
+### codex-backlog-r288-s25
+- Krok 1. Sprawdzono gałąź, zasady repozytorium i format rundy 287. Zakres obejmuje propozycje poparte próbami offline.
+- Następny krok: `git log -8 --oneline` i porównanie kandydatów z raportami oraz backlogiem.
