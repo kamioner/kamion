@@ -6859,3 +6859,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Wygenerowano i obejrzano plansze sondy przed/po oraz archiwalne plansze High clear/overcast. Zweryfikowano SHA-256 ośmiu źródłowych kadrów i kopii plansz. Perf: 298 zaliczonych.
 - Następny krok: `Get-Content artifacts/codex-b957-s25/dowody/pytest-gis.log,artifacts/codex-b957-s25/dowody/pytest-audio.log -Tail 12`, po zakończeniu testów uzupełnić WYNIKI.md.
+
+- Krok 5. GIS 77/77, perf 298/298, audio 722/722 z jednym ostrzeżeniem Welcha. Parser PowerShell i `git diff --check` zaliczone. Zapisano WYNIKI.md z kryteriami odbioru.
+- Następny krok: `Copy-Item -Path 'artifacts/codex-b957-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b957-s25' -Recurse`, potem porównać SHA-256 i cele odnośników.
