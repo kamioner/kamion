@@ -6669,3 +6669,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r274-s25
 - Krok 1. Przeczytano reguły, standard grafiki i raport rundy 273. Gałąź startowa f5cd4bfa2, czysty worktree.
 - Następny krok: `rg --files scripts tools/pcperf -g '*.py'` i porównanie kandydatów z WYNIKI.md oraz BACKLOG-S21.
+
+- Krok 2. Zebrano inwentarz i trafienia do deduplikacji. Sonda asfaltu sprawdzi kandydatów przy tym samym progu nasycenia przed i po skalowaniu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r274-s25/proba.py artifacts/codex-backlog-r274-s25 C:/Users/matma/Documents/Claude/kamion/artifacts`.
