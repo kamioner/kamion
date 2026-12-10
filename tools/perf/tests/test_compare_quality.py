@@ -162,13 +162,14 @@ def test_quality_screen_off_or_locked(tmp_path):
         ([(0, 30)] + [(t, 0.5) for t in range(4, 35, 5)] + [(36, 0.8), (38, 30)],
          "t=4..36s fps max=0.80"),
         ([(t, 30 if t == 15 else 0.5) for t in range(0, 31, 5)], None),
+        ([(t, 1.0 if t == 15 else 0.5) for t in range(0, 31, 5)], None),
         ([(t, 0.5) for t in (0, 5, 10, 15, 20, 15, 20, 25, 30, 35)], None),
         ([(t, 0.5) for t in (0, 5, 10, 15, 15, 20, 25, 30)], None),
-        ([(0, 0.5), (16, 0.5), (18, "-"), (20, 0.5), (36, 0.5)], None),
-        ([(0, 0.5), (16, 0.5), (float("inf"), 0.5)], None),
+        ([(t, "-" if t == 15 else 0.5) for t in range(0, 31, 5)], None),
+        ([(t, 0.5) for t in range(0, 26, 5)] + [(float("inf"), 0.5)], None),
     ],
     ids=["without-recovery", "recovered", "zero-fps", "exactly-one-fps",
-         "29-seconds", "middle", "split-at-30-fps",
+         "29-seconds", "middle", "split-at-30-fps", "split-at-one-fps",
          "time-reset", "repeated-time", "missing-fps", "infinite-time"],
 )
 def test_cli_check_contiguous_low_fps(tmp_path, capsys, samples, evidence):

@@ -6566,3 +6566,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Bramki GIS: 77 zaliczonych. Audio: 722 zaliczone, jedno ostrzeżenie Welch związane z długością próbki.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b933-s25/proba.py` i przegląd plansz PNG.
+
+- Krok 4. Porównano 11 logów (22 wywołania CLI). Luki 20 i 30 s zmieniają kod 1 → 0, alarm SEVERE+ zachowuje kod 1, a pełny odcinek po luce wynosi 20–50 s. Po doprecyzowaniu regresji `tools/perf`: 298 zaliczonych.
+- Obejrzano cztery plansze High z kadrami archiwalnymi. Skopiowano i zweryfikowano 45 plików oraz 13 odsyłaczy w raporcie. Świeże Unity High clear/overcast: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b933-s25`, potem kontrola pełnego i skróconego logu Unity według `artifacts/codex-b933-s25/WYNIKI.md`.
