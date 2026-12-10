@@ -6981,3 +6981,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_editor_renders.py -k cross_lighting`.
 - Walidacja wykrywa wspólne natywne RGB i wymiary dla różnych kamer i warunków oświetlenia w jednym tierze. Regresja CLI 9/9 obejmuje kryjące RGBA, RGB16 i kontrolę paneli. ADR 0103 opisuje pole JSON.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Zestaw Gate 3 i cztery bramki budżetowe GIS zakończyły się kodem 0: 662 zaliczone, 6 pominiętych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`.
