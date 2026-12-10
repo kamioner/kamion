@@ -615,6 +615,65 @@ def test_unknown_camera_is_reported_without_aborting_batch(command, ids, tmp_pat
     assert outputs == ({"au_next.jpg": control["au_next.jpg"]} if "au_next" in ids else {})
 
 
+@pytest.mark.parametrize(("command", "field", "original", "duplicate"), [
+    (command, field, original, duplicate)
+    for command in ("montage", "ortho")
+    for field, original, duplicate in (
+        ("E", "-60", "60"),
+        ("E", "60", "-60"),
+        ("id", "au_first", "au_other"),
+        ("N", "0", "20"),
+        ("heading_deg", "0", "90"),
+    )
+] + [
+    ("montage", "kind", "rondo_above", "road"),
+    ("montage", "lat", "53", "54"),
+    ("montage", "lon", "23", "24"),
+])
+def test_duplicate_required_camera_header(command, field, original, duplicate, tmp_path, monkeypatch, capsys):
+    main = runpy.run_path(str(SCRIPT))["main"]
+    monkeypatch.setitem(main.__globals__, "AUD", tmp_path)
+    index_path = tmp_path / "cameras/audit_cameras.index.csv"
+    index_path.parent.mkdir()
+    fields = ["id", "E", "N", "heading_deg", "kind", "lat", "lon"]
+    first = ["au_first", "-60", "0", "0", "rondo_above", "53", "23"]
+    second = ["au_next", "20", "20", "0", "rondo_above", "53", "23"]
+    position = fields.index(field)
+    first[position] = original
+    index_path.write_text(
+        "\n".join(",".join(row) for row in (
+            fields + [field], first + [duplicate], second + [second[position]],
+        )) + "\n",
+        encoding="utf-8",
+    )
+
+    def unexpected_crop(*_):
+        pytest.fail("an ambiguous index must fail before reading ortho data")
+
+    monkeypatch.setitem(main.__globals__, "ortho_top", unexpected_crop)
+    monkeypatch.setitem(main.__globals__, "ortho_crop", unexpected_crop)
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), command, "au_first", "au_next", "--render-dir", str(tmp_path)])
+    for camera in ("au_first", "au_next"):
+        Image.new("RGB", (4, 4), "blue").save(tmp_path / f"{camera}.png")
+
+    output = tmp_path / command
+    diagnostic = (
+        f'{command}: duplicate header "{field}" in camera index "{index_path}" '
+        f"at columns {position + 1}, {len(fields) + 1}\n"
+    )
+    assert main() == 1
+    assert capsys.readouterr().err == diagnostic
+    assert not list(output.glob("*.jpg"))
+
+    output.mkdir(exist_ok=True)
+    existing = output / "au_first.jpg"
+    Image.new("RGB", (4, 4), "red").save(existing)
+    before = existing.read_bytes()
+    assert main() == 1
+    assert capsys.readouterr().err == diagnostic
+    assert {path.name: path.read_bytes() for path in output.glob("*.jpg")} == {existing.name: before}
+
+
 @pytest.mark.parametrize("command", ["montage", "ortho"])
 @pytest.mark.parametrize("ids", [("au_first", "au_next"), ("au_next", "au_first")])
 @pytest.mark.parametrize(("records", "lines"), [

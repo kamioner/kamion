@@ -20,6 +20,8 @@ Game frames must be structurally valid, fully opaque PNGs. An invalid frame abor
 without publishing a new run, or is skipped in montage while the other cameras are processed.
 Montage writes JPEGs directly to the output dir (default: artifacts/map-audit-r9/montage)
 and returns 1 if a target already exists, preserving the existing file.
+Montage and ortho reject repeated camera index headers used by the command,
+reporting the index path and 1-based column positions before writing any JPEGs.
 Montage and ortho skip requested camera IDs missing from the index or listed more
 than once. They report the index path and duplicate line numbers, process the
 remaining cameras and return 1. Montage also skips unavailable game frames.
@@ -69,10 +71,30 @@ def raw(rel):
     return MAIN / rel
 
 
-def index():
+def index(command):
+    path = AUD / INDEX_FILE
+    fields = ("id", "E", "N", "heading_deg")
+    if command == "montage":
+        fields += ("kind", "lat", "lon")
+
     by_id = {}
-    with open(AUD / INDEX_FILE, encoding="utf-8", newline="") as f:
+    with path.open(encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
+        positions = {}
+        for column, field in enumerate(reader.fieldnames or (), start=1):
+            if field in fields:
+                positions.setdefault(field, []).append(column)
+        duplicates = {field: columns for field, columns in positions.items() if len(columns) > 1}
+        if duplicates:
+            for field, columns in duplicates.items():
+                locations = ", ".join(map(str, columns))
+                print(
+                    f'{command}: duplicate header "{field}" in camera index "{path}" '
+                    f'at columns {locations}',
+                    file=sys.stderr,
+                )
+            return None
+
         for row in reader:
             by_id.setdefault(row["id"], []).append((reader.line_num, row))
     return by_id
@@ -430,7 +452,9 @@ def mapillary_near(records, lat, lon, heading, max_d=40.0, tol=50.0):
 
 
 def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -> int:
-    idx = index()
+    idx = index("montage")
+    if idx is None:
+        return 1
     out = (AUD / "montage" if output_dir is None else output_dir).resolve()
     out.mkdir(parents=True, exist_ok=True)
     rd = render_dir or (AUD / "renders/High-overcast")
@@ -553,7 +577,9 @@ def main():
     elif a.cmd == "montage":
         return montage(a.ids, a.tag, rd, output_dir=a.output_dir)
     else:
-        idx = index()
+        idx = index("ortho")
+        if idx is None:
+            return 1
         status = 0
         for cid in a.ids:
             r = _camera_row("ortho", idx, cid)

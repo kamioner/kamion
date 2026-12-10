@@ -6378,3 +6378,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b913-s25/proba.py przed`.
 - Krok 2. Sonda przed poprawką wykonała 16 wywołań. Wszystkie zwróciły 0 i dwa JPEG. Oba warianty duplikatu dają skróty kontroli z ostatnią wartością E.
 - Następny krok po wdrożeniu i dodaniu testu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py -k duplicate_required_camera_header`.
+- Krok 3. Dodano sprawdzanie nagłówków używanych przez każdy tryb przed odczytem wierszy i zapisem JPEG. ADR 0074 opisuje kod 1 i diagnostykę. Regresja celowana: 13 zaliczonych, w tym obie kolejności E i ochrona istniejącego pliku.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b913-s25/proba.py po`.
