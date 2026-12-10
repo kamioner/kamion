@@ -6856,3 +6856,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano przerwanie partii z numerem próby i PID, oczekiwanie do terminu oraz kontrolę po odczycie GPU. Regresja 8/8, B-410 4/4. Zajęty slot jest zwalniany raz, także gdy odtworzenie ustawień zgłosi błąd.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
+
+- Krok 4. Wygenerowano i obejrzano plansze sondy przed/po oraz archiwalne plansze High clear/overcast. Zweryfikowano SHA-256 ośmiu źródłowych kadrów i kopii plansz. Perf: 298 zaliczonych.
+- Następny krok: `Get-Content artifacts/codex-b957-s25/dowody/pytest-gis.log,artifacts/codex-b957-s25/dowody/pytest-audio.log -Tail 12`, po zakończeniu testów uzupełnić WYNIKI.md.
