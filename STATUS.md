@@ -6886,3 +6886,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b961-s25
 - Sprawdzono HANDOVER, raport rundy 286, B-356 i ADR 0022. CLI bazowe odtworzyło 0/0/0 na pełnym i uszkodzonym skrzyżowaniu oraz 1/1/1 na izolowanej wyrwie.
 - Następny krok po wdrożeniu rozdzielania prostych ramion: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py`.
+- Rozdzielono prostopadłe pasma wzorca i dodano granice obszarów niepewności. Dodano regresje dla wyrwy przy skrzyżowaniu, obrotu oraz wspólnego węzła i zaktualizowano ADR 0022.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
