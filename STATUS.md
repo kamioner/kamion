@@ -6759,3 +6759,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. SBS, Gate 3 i cztery wymagane pliki GIS: 942 zaliczone, 6 pominiętych. Perf z tools/perf: 298 zaliczonych. Audio przez skrypt rundy 16: 722 zaliczone, jedno ostrzeżenie Welcha. Wszystkie kody 0.
 - Następny krok po zapisie raportu: `Copy-Item -Path 'artifacts/codex-b951-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b951-s25' -Recurse -Force`.
+
+- Krok 6. WYNIKI.md, PNG i logi opublikowano centralnie. Zweryfikowano SHA-256 137 plików i cele 13 odnośników. Odbiór świeżych klatek Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12 i zebraniu klatek bazowych: `git merge --no-ff codex-b951-s25`. Powtórzyć High clear i overcast według WYNIKI.md.
