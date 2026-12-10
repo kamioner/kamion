@@ -6856,3 +6856,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zestawy SBS i cztery bramki budżetowe GIS zaliczone przez `wgpy.cmd` (376 testów). Regresje obejmują starsze archiwum, rozbieżne grupy, duplikat kamery i zmianę PNG po obu stronach `-Before`.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-b958-s25/proba.py artifacts/codex-b958-s25/dowody/przebieg`.
+
+- Krok 4. Sonda przed/po w Low clear i overcast dała po poprawce identyczne JPG dla obu symulowanych HEAD. `-Before` pokazuje osobny SHA. Kopia archiwum B-904 dała 4 identyczne JPG i 4 zachowane SHA-256 PNG. Obejrzano obrazy sondy, porównania `-Before` i archiwum High w obu pogodach.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie pytest z `tools/perf` i publikacja WYNIKI.md.
