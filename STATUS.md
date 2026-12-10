@@ -6437,3 +6437,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Reguły, ADR 0022, 0196 i 0240 oraz deduplikacja kodu, historii, HANDOVER i raportów potwierdzają otwarte B-919. Ścieżka A/B nadal sprowadza RGB16 do RGB8 przed pomiarem.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py -k native_samples` po dodaniu przypadków regresji.
+
+- Krok 2. Próby regresyjne RGB16 i obu kierunków RGB8/RGB16 odtworzyły 6 fałszywych zaliczeń na 15 przypadków. Log: `artifacts/codex-b919-s25/dowody/regresja-przed.log`.
+- Następny krok: wdrożyć wspólną skalę całkowitą i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.

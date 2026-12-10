@@ -393,6 +393,47 @@ def save_png16(path, samples, *, color_key=None):
     )
 
 
+@pytest.mark.parametrize(("on_bits", "off_bits"), [(16, 16), (16, 8), (8, 16)])
+@pytest.mark.parametrize("delta", [0, 770, 771, 772, (774, 770, 772)])
+def test_runoff_cli_measures_native_samples(runoff_pair, on_bits, off_bits, delta):
+    on, off, independent = runoff_pair
+    rgb_on = np.full((96, 96, 3), 117 * 257, dtype=np.uint16)
+    rgb_off = rgb_on.copy()
+    if on_bits == 8:
+        rgb_off[12:84, 39:57] += np.asarray(delta, dtype=np.uint16)
+    else:
+        rgb_on[:] = rgb_off[:] = 120 * 257
+        rgb_on[12:84, 39:57] -= np.asarray(delta, dtype=np.uint16)
+
+    for folder, bits, rgb in ((on, on_bits, rgb_on), (off, off_bits, rgb_off)):
+        path = folder / "panel.png"
+        if bits == 16:
+            save_png16(path, rgb)
+        else:
+            Image.fromarray((rgb // 257).astype(np.uint8)).save(path)
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off), "panel", independent],
+        capture_output=True, text=True, check=True,
+    )
+    assert result.stderr == ""
+    panel, second = result.stdout.splitlines()
+    name, payload = panel.split(" ", 1)
+    assert name == "panel"
+    # The unequal-channel case has a Rec.709 numerator of 7_709_948.
+    accepted = delta in (771, 772)
+    assert json.loads(payload) == {
+        "px_ge3": 1296 if accepted else 0,
+        "p99_dark": 3.0 if accepted else 0.0,
+        "vert_ratio": 4.0 if delta else 0.0,
+        "top_share": 0.5 if accepted else 0.0,
+    }
+    assert second.split(" ", 1)[0] == independent
+    assert json.loads(second.split(" ", 1)[1]) == {
+        "px_ge3": 264, "p99_dark": 25.0, "vert_ratio": 9.78, "top_share": 0.5,
+    }
+
+
 @pytest.mark.parametrize("side", ["on", "off"])
 @pytest.mark.parametrize("alpha", [65535, 65534, 65279, 0])
 def test_runoff_cli_checks_native_alpha_in_each_role(runoff_pair, side, alpha):
