@@ -6594,3 +6594,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone testy offline: plansze 140, budżety GIS 77, tools/perf 298, audio 722 z jednym ostrzeżeniem Welch. Wszystkie cztery zestawy zwróciły kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b937-s25/proba.py artifacts/codex-b937-s25/dowody C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r269-s25`.
+
+- Krok 4. Sonda na archiwalnym High clear i overcast dała 0 → 2 we wszystkich trzech próbach, a liczba partii po próbach zmieniła się z 4 przed poprawką na 1 po niej. Poprzednia publikacja zachowała SHA-256. Obejrzano cztery PNG. Skopiowano raport i dowody do centralnych artefaktów, sprawdzając 132 pliki SHA-256 i 13 odsyłaczy. Świeże Unity High clear/overcast: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b937-s25`, potem kontrola na istniejącym imporcie WorldC według `artifacts/codex-b937-s25/WYNIKI.md`.
