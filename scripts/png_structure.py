@@ -60,6 +60,7 @@ def validate_png_chunks(stream):
 
     previous = None
     has_plte = False
+    has_trns = False
     has_idat = False
     inflater = zlib.decompressobj()
     idat_error = None
@@ -117,12 +118,22 @@ def validate_png_chunks(stream):
                 raise ValueError("duplicate PNG PLTE chunk")
             if has_idat:
                 raise ValueError("PNG PLTE chunk must precede IDAT")
+            if has_trns:
+                raise ValueError("PNG tRNS chunk must follow PLTE")
             entries, remainder = divmod(length, 3)
             if remainder or not 1 <= entries <= 256:
                 raise ValueError(f"PNG PLTE must contain 1 to 256 complete RGB entries (got {length} bytes)")
             if color_type == INDEXED_COLOR and entries > (1 << bit_depth):
                 raise ValueError(f"PNG PLTE has {entries} entries, exceeding the {bit_depth}-bit depth limit")
             has_plte = True
+        if kind == b"tRNS":
+            if has_trns:
+                raise ValueError("duplicate PNG tRNS chunk")
+            if has_idat:
+                raise ValueError("PNG tRNS chunk must precede IDAT")
+            if color_type == INDEXED_COLOR and not has_plte:
+                raise ValueError("PNG tRNS chunk must follow PLTE")
+            has_trns = True
         if kind in (b"acTL", b"fcTL", b"fdAT"):
             raise ValueError(f"APNG {name} chunk is not allowed in a static PNG")
         # PNG marks critical chunks with an uppercase first letter.

@@ -6174,3 +6174,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba na bazie gałęzi odtworzyła 4/6 fałszywych zaliczeń w High clear i overcast. Każdy wariant wykonano ze znacznikiem JSON oraz ze świeżą ścieżką. Zapisano pomiary, diagnostykę i plansze.
 - Następny krok: `git diff -- scripts/png_structure.py tests/scripts/test_png_structure.py docs/adr/0080-lighting-atmosphere-r10.md` po wprowadzeniu kontroli tRNS.
+
+- Krok 3. Wspólny walidator sprawdza duplikaty oraz położenie tRNS po CRC. Uwzględnia opcjonalne PLTE w RGB i wymagane PLTE w PNG indeksowanym. Dodano regresje i opis do ADR 0080.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b898-s25/proba.py artifacts/codex-b898-s25/po`.

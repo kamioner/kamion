@@ -214,3 +214,45 @@ def test_accepts_valid_palette_size(color, depth, entries):
 def test_rejects_invalid_palette_size(color, depth, length, reason):
     with pytest.raises(ValueError, match=f"PNG PLTE .*{reason}"):
         validate_png_chunks(_png_with_palette(color, depth, length))
+
+
+@pytest.mark.parametrize(("color", "key"), [
+    (2, bytes(6)),
+    (3, bytes(1)),
+], ids=["RGB-optional-palette", "indexed"])
+def test_transparency_requires_palette_first_when_present(color, key, size):
+    png = _png_with_palette(color, 8, 3).getvalue()
+    palette = _chunk(b"PLTE", bytes(3))
+    transparency = _chunk(b"tRNS", key)
+
+    validate_png_chunks(io.BytesIO(png.replace(palette, palette + transparency, 1)))
+    with pytest.raises(ValueError, match="PNG tRNS chunk must follow PLTE"):
+        validate_png_chunks(io.BytesIO(png.replace(palette, transparency + palette, 1)))
+
+    without_palette = io.BytesIO(png.replace(palette, transparency, 1))
+    if color == 3:
+        with pytest.raises(ValueError, match="PNG tRNS chunk must follow PLTE"):
+            validate_png_chunks(without_palette)
+    else:
+        validate_png_chunks(without_palette)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_rejects_duplicate_transparency_in_either_order(reverse):
+    idat = _chunk(b"IDAT", compress(bytes(20)))
+    png = _png([compress(bytes(20))]).getvalue()
+    keys = [_chunk(b"tRNS", bytes(6)), _chunk(b"tRNS", bytes([0, 1]) * 3)]
+    if reverse:
+        keys.reverse()
+    with pytest.raises(ValueError, match="duplicate PNG tRNS chunk"):
+        validate_png_chunks(io.BytesIO(png.replace(idat, b"".join(keys) + idat, 1)))
+
+
+@pytest.mark.parametrize("after", [b"", compress(bytes(20))], ids=["empty-IDAT", "nonempty-IDAT"])
+def test_rejects_transparency_after_first_idat(after):
+    payload = compress(bytes(20))
+    parts = [after] if after else [after, payload]
+    png = _png(parts).getvalue()
+    idat = _chunk(b"IDAT", after)
+    with pytest.raises(ValueError, match="PNG tRNS chunk must precede IDAT"):
+        validate_png_chunks(io.BytesIO(png.replace(idat, idat + _chunk(b"tRNS", bytes(6)), 1)))
