@@ -31,9 +31,13 @@ def _graph():
 
 
 @pytest.fixture(scope="session")
-def measured_session_allowance():
+def measured_session_allowance(measured_cross_sections):
     from roads import standards as S
-    return S.GAMEPLAY_LANE_WIDEN_M
+    assert S.GAMEPLAY_LANE_WIDEN_M == S.GAMEPLAY_LANE_WIDEN_DEFAULT_M
+    with measured_cross_sections():
+        allowance = S.GAMEPLAY_LANE_WIDEN_M
+    assert S.GAMEPLAY_LANE_WIDEN_M == S.GAMEPLAY_LANE_WIDEN_DEFAULT_M
+    return allowance
 
 
 def test_links_use_generator_cross_sections(measured_session_allowance):
