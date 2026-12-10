@@ -6541,3 +6541,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77. Dodatkowy przebieg z D94, Putry i kamerami 100/100. Skopiowano raport i dowody do centralnych artefaktów i sprawdzono sumy SHA-256. Kafle do odświeżenia: 0. Unity High clear i overcast: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b926fix-s25`, potem kontrola High clear i overcast na istniejącym imporcie C według `artifacts/codex-b926fix-s25/WYNIKI.md`.
+
+## codex-backlog-r267-s25
+
+- Krok 1. Przeczytano zasady, raport r266 i kontekst przekazania. Punkt wyjścia 2839e5f7d, wolne identyfikatory od B-932.
+- Następny krok: `rg -n 'interval|duration|overlap|coverage' tools/pcperf/startup_trace.py tools/pcperf/boot_memory.py tools/pcperf/sweep/analyze.py scripts/stream-report.py`.
