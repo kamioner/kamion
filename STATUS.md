@@ -6369,3 +6369,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b910-s25/proba.py po`.
 - Krok 5. Sonda przed/po wykonała 34 oceny. Po poprawce 3 PASS i 14 INVALID. Wcześniejszy PASS zastępują świeże JSON i Markdown, a wszystkie oceny zachowują 5666 klatek i p99 15 ms. Obejrzano cztery plansze High clear/overcast z archiwalnym kadrem i aktualnymi wynikami CLI.
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b910-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
+- Krok 6. Opublikowano WYNIKI.md z dowodami w centralnym katalogu zadania. Zweryfikowano SHA-256 282 plików i 14 odnośników. Odbiór offline PASS. Świeże kadry i pomiar #12 UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `pwsh scripts/pc-metrics.ps1 -Exe $exe12 -Scene knyszyn-w -Tier High -Fps 60 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 90 -Class zalecany -OutDir $oryginal`, następnie ocena kopii i visual-QA według WYNIKI.md.
