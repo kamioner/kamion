@@ -12,6 +12,9 @@
 - Krok 4. Po poprawce 22 wadliwe próby dały kod 6, 6 poprawnych dało 0, a 4 próby archiwalne dały 0 z UNVERIFIED. Obejrzano cztery plansze High clear/overcast.
 - Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q; Pop-Location`.
 
+- Krok 5. Perf 288/288, audio 722/722 z jednym ostrzeżeniem Welch z istniejącego testu. SHA-256 potwierdził identyczne wejścia we wszystkich 32 parach prób.
+- Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-b916-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
+
 ## codex-b800-s25 · zgodność obrazu w planie A/B
 
 - Krok 1. Przeczytano zasady, raport rundy 195 i ADR 0291/0266. HANDOVER, raporty i historia kodu potwierdzają otwarte B-800. Warunek obu API maskuje cztery konflikty metadanych.
