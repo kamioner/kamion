@@ -6943,3 +6943,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Pełny test montażu i cztery bramki budżetowe GIS: 246 zaliczonych w 74,33 s, kod 0. Log w `artifacts/codex-b972-s25/pytest.log`.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b972-s25/proba.py`.
+- Sonda na archiwalnych kadrach High clear i overcast: 32 przebiegi, 64 JPEG. Obejrzano obie plansze. Sprzeczne kolejności dają kod 1 i ten sam montaż z adnotacją, druga kamera zachowuje SHA-256 kontroli. Zweryfikowano 170 kopii plików w artefaktach centralnych.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b972-s25/WYNIKI.md'` i kontrola Unity na istniejącym imporcie według raportu. Kafle do odświeżenia: brak.
