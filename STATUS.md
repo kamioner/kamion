@@ -6872,3 +6872,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Zawężono audyt do ciągłości przecinających się przewodów i formatu wejściowego ortofotomapy. Sprawdzono historię, ADR 0010/0022/0049, BACKLOG, ODBIOR-12, HANDOVER i raporty. B-356 dotyczy rozłącznych równoległych śladów, B-713/B-902 walidują CRS i siatkę.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r286-s25/proba.py` z katalogu worktree.
+
+- Krok 3. Sondy CLI potwierdziły utratę przerwy 20 px po przecięciu śladów oraz całkowicie czarny JPG przy odczycie testowego GeoTIFF RGB16. Oba warianty dały kod 0. Lokalny raster C ma trzy pasma uint8.
+- Następny krok: uruchomić przez wgpy.cmd: -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py, potem zestawy obu narzędzi i przegląd PNG.
