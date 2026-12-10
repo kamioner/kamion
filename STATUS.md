@@ -6316,3 +6316,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0211 i 0274, HANDOVER i raport rundy 253. W kodzie wciąż każda niezerowa warstwa trafia do osi pomostów. Nie znaleziono wcześniejszego wdrożenia B-905.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b905-s25/proba.py`
+- Krok 2. Sonda przed zmianą odtworzyła 114,5/113,2 m na dolnej jezdni oraz `under/file` powyżej. Standardowy eksport C dał 403 kamery. Zapisano JSON, CSV i logi.
+- Następny krok: `git diff -- scripts/map-audit-cameras.py tests/scripts/test_map_audit_cameras.py docs/adr/0211-tunel-plyta-nad-wykopem-dk8.md`
