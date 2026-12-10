@@ -6722,3 +6722,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-949, krok 4. N-2 i GIS 155/155, perf 298/298, audio 722/722 z jednym ostrzeżeniem okna Welcha. Raport i dowody opublikowano, 75 kopii zweryfikowano po SHA-256 i sprawdzono 10 odnośników. Unity i kafle: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b949-s25`, potem kontrola High clear/overcast według `artifacts/codex-b949-s25/WYNIKI.md`.
+
+## codex-b950-s25 · szare PNG L16 w Gate 3
+
+- Krok 1. Reguły, ADR 0103, HANDOVER, raporty i historia kodu potwierdzają otwarte B-950. Odcisk i ekspozycja używają konwersji Pillow do RGB.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r278-s25/proba.py' artifacts/codex-b950-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/farba/wejscie'`.
+
+- Krok 2. Sonda bazowa potwierdziła 4 błędne kody 0. Obie ciemne klatki L16 dostały p50 100%, a obie kopie pogód pozostały niewykryte.
+- Następny krok po wdrożeniu i dopisaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_editor_renders.py tests/gate3/test_frame_exposure.py`.
+
+- Krok 3. Wdrożono konwersję L16 do RGB8 po kontroli krycia oraz natywny odcisk do obu kontroli kopii. Uaktualniono ADR 0103. Regresje CLI i ekspozycja: 130 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r278-s25/proba.py' artifacts/codex-b950-s25/dowody/po 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/farba/wejscie' --expect fixed`.
+
+- Krok 4. Sonda potwierdziła zgodność wejść we wszystkich 9 parach. Dwa ciemne L16 i dwie kopie pogód wróciły z PASS/0 do FAIL/1. Obejrzano obie plansze High clear/overcast przed i po.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Potem perf i audio.
+
+- Krok 5. Pełne zestawy przez wgpy.cmd: Gate 3 i cztery pliki GIS 650 zaliczonych, 6 pominiętych, perf 298 zaliczonych, audio 722 zaliczone z jednym ostrzeżeniem Welch. Wszystkie kody 0.
+- Następny krok po zapisie WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b950-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b950-s25' -Recurse -Force`.
+
+- Krok 6. WYNIKI.md, plansze przed i po oraz logi są w centralnych artefaktach. Zweryfikowano SHA-256 181 plików i 17 odsyłaczy. Odbiór Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12 i zebraniu klatek bazowych: `git merge --no-ff codex-b950-s25`. Powtórzyć High clear/overcast według WYNIKI.md.

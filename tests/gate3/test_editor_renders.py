@@ -7,6 +7,7 @@ import subprocess
 import sys
 import zlib
 
+import numpy as np
 from PIL import Image, PngImagePlugin
 import pytest
 
@@ -80,7 +81,8 @@ def test_required_editor_renders(tmp_path, overcast, reused, code, covered, miss
 
 @pytest.mark.parametrize(
     "case, code, pairs_checked",
-    [("different", 0, 1), ("copy", 1, 1), ("reencoded", 1, 1),
+    [("different", 0, 1), ("copy", 1, 1), ("reencoded", 1, 1), ("l8-l16-copy", 1, 1),
+     ("l16-native-difference", 0, 1), ("dark-l16", 1, 1),
      ("dimensions-copy", 1, 0), ("dimensions-different", 1, 0), ("dimensions-different-reversed", 1, 0),
      ("missing", 1, 0), ("unreadable", 1, 0), ("clear_only", 0, None), ("overcast_only", 0, None)],
 )
@@ -102,6 +104,12 @@ def test_editor_weather_evidence(tmp_path, case, code, pairs_checked):
         with Image.open(clear) as image:
             image.convert("RGBA").save(overcast, compress_level=0, pnginfo=metadata)
         assert clear.read_bytes() != overcast.read_bytes()
+    elif case in ("l8-l16-copy", "l16-native-difference"):
+        Image.new("L", (4, 4), 128).save(clear)
+        offset = int(case == "l16-native-difference")
+        Image.new("I;16", (4, 4), 128 * 257 + offset).save(overcast)
+    elif case == "dark-l16":
+        Image.new("I;16", (4, 4), 10 * 257).save(overcast)
     elif case.startswith("dimensions"):
         Image.new("RGB", (2, 8), "gray" if case == "dimensions-copy" else "silver").save(overcast)
     elif case == "unreadable":
@@ -127,7 +135,7 @@ def test_editor_weather_evidence(tmp_path, case, code, pairs_checked):
     assert result["overall"] == ("FAIL" if code else "PASS")
     checks = result["checks"]
     assert checks["editor_renders_complete"]["verdict"] == ("FAIL" if case == "missing" else "PASS")
-    assert checks["frame_exposure"]["verdict"] == ("FAIL" if case == "unreadable" else "PASS")
+    assert checks["frame_exposure"]["verdict"] == ("FAIL" if case in ("unreadable", "dark-l16") else "PASS")
     assert (tmp_path / result["sheets"]["Route_A"]["sheet"]).is_file()
     if pairs_checked is None:
         assert "editor_weather_pairs" not in checks
@@ -138,7 +146,7 @@ def test_editor_weather_evidence(tmp_path, case, code, pairs_checked):
         "camera": "Route_A", "tier": "High",
         "clear": "High-clear/route-a.png", "overcast": "High-overcast/route-a.png",
     }
-    if case in ("copy", "reencoded"):
+    if case in ("copy", "reencoded", "l8-l16-copy"):
         assert check["verdict"] == "FAIL"
         assert check["duplicates"] == [pair]
         assert check["dimension_mismatches"] == []
@@ -157,25 +165,74 @@ def test_editor_weather_evidence(tmp_path, case, code, pairs_checked):
         assert check["verdict"] == "PASS"
         assert check["duplicates"] == []
         assert check["dimension_mismatches"] == []
+    if case in ("l8-l16-copy", "l16-native-difference"):
+        assert {row["p50"] for row in checks["frame_exposure"]["worst_p50"]} == {0.502}
+    elif case == "dark-l16":
+        failure, = checks["frame_exposure"]["failing"]
+        assert failure["p50"] == 0.0392
+        assert Path(failure["path"]) == overcast
+        assert f"FAIL editor High-overcast Route_A: p50 0.0392, dark 0.0 (`{overcast}`)" in report
+
+
+@pytest.mark.usefixtures("valid_audit")
+def test_gray_png16_plan_and_exposure_match_rgb8(tmp_path):
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "Route_A"}]}', encoding="utf-8")
+    # Straddle a rounding boundary and include both endpoints of the sample range.
+    rgb8 = {
+        "clear": np.tile(np.array([0, 128, 128, 129, 128, 255], dtype=np.uint8), (6, 1)),
+        "overcast": np.full((6, 6), 192, dtype=np.uint8),
+    }
+    native = {light: samples.astype(np.uint32) * 257 for light, samples in rgb8.items()}
+    native["clear"][:, 2] += 128
+    native["clear"][:, 3] -= 128
+    outcomes = []
+    for mode in ("RGB", "L", "I;16"):
+        out = tmp_path / mode.replace(";", "")
+        for light, samples in rgb8.items():
+            path = out / f"renders/High-{light}/route-a.png"
+            path.parent.mkdir(parents=True)
+            image = Image.fromarray(native[light].astype(np.uint16) if mode == "I;16" else samples)
+            if mode == "RGB":
+                image = image.convert("RGB")
+            image.save(path)
+        shutil.copyfile(tmp_path / "audit_raw.json", out / "audit_raw.json")
+        cli = subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), "--repo", str(tmp_path), "--out", str(out),
+             "--phone-dir", str(tmp_path / "phone"), "--region", "test",
+             "--tiers", "High", "--lightings", "clear,overcast"],
+            capture_output=True, text=True, check=False,
+        )
+        assert cli.returncode == 0, cli.stdout + cli.stderr
+        result = json.loads((out / "gate3-evidence.json").read_text(encoding="utf-8"))
+        assert result["overall"] == "PASS"
+        checks = result["checks"]
+        rows = [{key: value for key, value in row.items() if key != "path"}
+                for row in checks["frame_exposure"]["worst_p50"]]
+        outcomes.append((rows, (out / "sheets/Route_A.png").read_bytes()))
+    assert outcomes[0] == outcomes[1] == outcomes[2]
 
 
 @pytest.mark.parametrize(
-    "tiers, lights, copied_lights, third_render",
+    "tiers, lights, copied_lights, third_render, copy_mode",
     [
-        ("High", "clear,overcast", (), None),
-        ("High", "clear,overcast", ("clear",), None),
-        ("High", "clear,overcast", ("overcast",), None),
-        ("High", "clear,overcast", ("clear", "overcast"), None),
-        ("High", "overcast", ("overcast",), "different"),
-        ("High", "overcast", ("overcast",), "copy"),
-        ("High", "clear", (), "dimensions"),
-        ("High", "clear", (), "transparent"),
-        ("High", "clear", (), "unreadable"),
-        ("Low,High", "clear", (), None),
+        ("High", "clear,overcast", (), None, None),
+        ("High", "clear,overcast", ("clear",), None, "RGBA"),
+        ("High", "clear,overcast", ("overcast",), None, "RGBA"),
+        ("High", "clear,overcast", ("clear", "overcast"), None, "RGBA"),
+        ("High", "overcast", ("overcast",), "different", "RGBA"),
+        ("High", "overcast", ("overcast",), "copy", "RGBA"),
+        ("High", "clear,overcast", ("clear", "overcast"), None, "I;16"),
+        ("High", "overcast", ("overcast",), None, "I;16"),
+        ("High", "clear", (), "dimensions", None),
+        ("High", "clear", (), "transparent", None),
+        ("High", "clear", (), "unreadable", None),
+        ("Low,High", "clear", (), None, None),
     ],
 )
 @pytest.mark.usefixtures("valid_audit")
-def test_unique_editor_frames(tmp_path, tiers, lights, copied_lights, third_render):
+def test_unique_editor_frames(tmp_path, tiers, lights, copied_lights, third_render, copy_mode):
     cameras = ["Route_A", "Route_B"] + (["Route_C"] if third_render else [])
     region = tmp_path / "Data/Regions/test"
     region.mkdir(parents=True)
@@ -190,7 +247,9 @@ def test_unique_editor_frames(tmp_path, tiers, lights, copied_lights, third_rend
             original = Image.new("RGB", (4, 4), (shade,) * 3)
             original.save(folder / "route-a.png")
             if light in copied_lights:
-                original.convert("RGBA").save(folder / "route-b.png", compress_level=0)
+                copy = (Image.new("I;16", (4, 4), shade * 257) if copy_mode == "I;16"
+                        else original.convert(copy_mode))
+                copy.save(folder / "route-b.png", compress_level=0)
             else:
                 Image.new("RGB", (4, 4), (shade + 15,) * 3).save(folder / "route-b.png")
             third = folder / "route-c.png"
@@ -549,6 +608,7 @@ def save_opacity_png16(path, color, variant):
     ("rgb", 255), ("rgba", 255), ("rgba-zero", 0), ("rgba-half", 128),
     ("rgba-one-pixel", 254), ("rgb-trns", 0), ("palette-trns", 128), ("unused-trns", 255),
     ("rgb16-trns-hit", 0), ("rgb16-trns-miss", 65535),
+    ("l16-trns-hit", 0), ("l16-trns-miss", 65535),
     ("rgba16-full", 65535), ("rgba16-one-pixel", 65534),
 ])
 @pytest.mark.usefixtures("valid_audit")
@@ -562,6 +622,11 @@ def test_required_editor_render_opacity(tmp_path, lighting, lights, variant, min
         color = (128, 128, 128) if light == "clear" else (192, 192, 192)
         if light == lighting and variant.startswith(("rgb16", "rgba16")):
             save_opacity_png16(path, color, variant)
+            continue
+        if light == lighting and variant.startswith("l16"):
+            sample = color[0] * 257
+            key = sample + int(variant == "l16-trns-miss")
+            Image.new("I;16", (4, 4), sample).save(path, transparency=key)
             continue
         image = Image.new("RGB", (4, 4), color)
         options = {}
@@ -586,7 +651,7 @@ def test_required_editor_render_opacity(tmp_path, lighting, lights, variant, min
          "--tiers", "High", "--lightings", lights],
         capture_output=True, text=True, check=False,
     )
-    max_alpha = 65535 if variant.startswith(("rgb16", "rgba16")) else 255
+    max_alpha = 65535 if variant.startswith(("rgb16", "rgba16", "l16")) else 255
     rejected = min_alpha < max_alpha
     assert cli.returncode == int(rejected), cli.stderr
     result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))

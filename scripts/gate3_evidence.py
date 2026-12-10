@@ -29,9 +29,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 try:
-    from png_opacity import alpha_minimum
+    from png_opacity import alpha_minimum, native_rgb_signature
 except ModuleNotFoundError:
-    from scripts.png_opacity import alpha_minimum
+    from scripts.png_opacity import alpha_minimum, native_rgb_signature
 
 # ---------------------------------------------------------------- thresholds (WORKING_VALUE)
 ALBEDO_LO, ALBEDO_HI = 30, 240          # docs/06 section 2: sRGB albedo range (no pure black / pure white)
@@ -609,9 +609,17 @@ def check_ground(audit: dict) -> dict:
 
 
 # ---------------------------------------------------------------- frame exposure (W-N10)
+def frame_rgb8(im: Image.Image) -> Image.Image:
+    if im.format == "PNG" and im.mode == "I;16":
+        samples = np.asarray(im, dtype=np.uint32)
+        gray = ((samples + 128) // 257).astype(np.uint8)
+        return Image.fromarray(gray).convert("RGB")
+    return im if im.mode == "RGB" else im.convert("RGB")
+
+
 def frame_exposure(im, interior: bool = False) -> dict:
     """p50 luma and share of pixels < FRAME_DARK_LUMA of one frame (PIL image or HxWx3/4 array, sRGB 0..255)."""
-    a = np.asarray(im.convert("RGB") if hasattr(im, "convert") else im, dtype=np.float64)[..., :3]
+    a = np.asarray(frame_rgb8(im) if isinstance(im, Image.Image) else im, dtype=np.float64)[..., :3]
     y = srgb_luma(a) / 255.0
     p50 = float(np.median(y))
     dark = float(np.mean(y < FRAME_DARK_LUMA))
@@ -703,12 +711,12 @@ def check_unique_editor_frames(cams, renders, signatures, render_root: Path) -> 
                 })
     duplicates = [
         {"tier": tier, "lighting": light, "size": list(size), "frames": frames}
-        for (tier, light, (size, _)), frames in groups.items() if len(frames) > 1
+        for (tier, light, (size, _, _)), frames in groups.items() if len(frames) > 1
     ]
     return {
         "verdict": "FAIL" if duplicates else "PASS",
         "rule": "different required cameras must have different frames within each tier and lighting "
-                "(native dimensions and decoded RGB pixels)",
+                "(native dimensions and RGB samples)",
         "frames_checked": len(signatures),
         "duplicates": duplicates,
     }
@@ -732,18 +740,20 @@ def check_editor_weather_pairs(cams, renders, tiers, render_root: Path, signatur
                 "clear": clear.relative_to(render_root).as_posix(),
                 "overcast": overcast.relative_to(render_root).as_posix(),
             }
-            clear_size, clear_rgb = signatures[clear]
-            overcast_size, overcast_rgb = signatures[overcast]
+            clear_signature = signatures[clear]
+            overcast_signature = signatures[overcast]
+            clear_size = clear_signature[0]
+            overcast_size = overcast_signature[0]
             if clear_size != overcast_size:
                 dimension_mismatches.append(dict(pair, clear_size=list(clear_size),
                                                  overcast_size=list(overcast_size)))
                 continue
             pairs_checked += 1
-            if clear_rgb == overcast_rgb:
+            if clear_signature == overcast_signature:
                 duplicates.append(pair)
     return {
         "verdict": "FAIL" if dimension_mismatches or duplicates else "PASS",
-        "rule": "clear and overcast must have matching native dimensions and different decoded RGB pixels "
+        "rule": "clear and overcast must have matching native dimensions and different RGB samples "
                 "for the same camera and tier",
         "pairs_checked": pairs_checked,
         "duplicates": duplicates,
@@ -809,10 +819,10 @@ def editor_panel(path, w, h, title, read_errors, non_opaque, signatures, sub="")
                 min_alpha, full_alpha = alpha_minimum(im, stream, path)
                 im.load()
                 if min_alpha == full_alpha:
-                    rgb = im if im.mode == "RGB" else im.convert("RGB")
+                    rgb = frame_rgb8(im)
                     panel = caption(fit(rgb, w, h), title, sub)
                     if path not in signatures:
-                        signatures[path] = rgb.size, hashlib.sha256(rgb.tobytes()).digest()
+                        signatures[path] = native_rgb_signature(rgb, path, full_alpha == 65535)
                     return panel
                 signatures.pop(path, None)
                 non_opaque[path] = min_alpha, full_alpha
@@ -1163,7 +1173,7 @@ def write_md(res: dict, out: Path):
                     path = r.get("relative_path", r["path"])
                     L.append(f"- FAIL {r['frame']}{camera_note}: unreadable frame `{path}` ({r['error']})")
                 else:
-                    L.append(f"- FAIL {r['frame']}: p50 {r['p50']}, dark {r['dark_frac']}")
+                    L.append(f"- FAIL {r['frame']}: p50 {r['p50']}, dark {r['dark_frac']} (`{r['path']}`)")
             L += ["", "Lowest p50: " + ", ".join(f"{r['frame']} ({r['p50']})" for r in c["worst_p50"])]
         elif k == "editor_renders_complete":
             L += [f"{c['rendered']}/{c['expected']} required renders."]
