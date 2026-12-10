@@ -6617,3 +6617,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md, propozycje wpisów i instrukcję odbioru. Sprawdzono JS w dwóch raportach, 15 odsyłaczy i SHA-256 30 plików. Świeże Unity High clear/overcast na #12 pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b938-s25`, potem kontrola według WYNIKI.md.
+
+## codex-backlog-r272-s25
+
+- Krok 1. Przeczytano reguły, raport r271, wpisy HANDOVER i kontrakt pomiarów PC z ADR 0266. Do odtworzenia wybrano szerokość rekordów pomiaru PC oraz zgodność percentyli A/B z liczbą klatek ponad próg.
+- Następny krok: `git log -8 --oneline -- tools/pcperf/pc_metrics.py scripts/d3d-summary.py`.
