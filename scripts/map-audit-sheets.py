@@ -12,6 +12,7 @@ Use separate output dirs for each weather, such as artifacts/map-audit-r9/High-c
 artifacts/map-audit-r9/High-overcast. For sheets, latest.json lists the last successful run
 in the output dir (default: artifacts/map-audit-r9). Each run also has its own manifest.json.
 Paths to runs, sheets and thumbnails in both manifests are relative to the output dir.
+Positional camera IDs apply only to montage and ortho. Sheets rejects them with code 2.
 Repeat --expect-camera for each requested camera ID (PNG stem). The expected set must
 match all frames selected by --prefix, excluding *_mask.png. Each expected camera
 must have distinct native RGB samples or dimensions. A mismatch or duplicate
@@ -591,7 +592,7 @@ def main():
         "Montage preserves existing JPEGs and reports collisions."
     )
     ap.add_argument("cmd", choices=["sheets", "montage", "ortho"])
-    ap.add_argument("ids", nargs="*")
+    ap.add_argument("ids", nargs="*", help="camera IDs for montage and ortho")
     ap.add_argument("--render-dir")
     ap.add_argument("--prefix", default="au_")
     ap.add_argument(
@@ -601,6 +602,8 @@ def main():
     ap.add_argument("--output-dir", type=Path, help="output directory for sheets or montage")
     ap.add_argument("--tag")
     a = ap.parse_args()
+    if a.cmd == "sheets" and a.ids:
+        ap.error("sheets does not accept positional camera IDs; use --expect-camera ID for each camera")
     if a.output_dir is not None and a.cmd == "ortho":
         ap.error("--output-dir applies only to sheets and montage")
     if a.expect_camera is not None and a.cmd != "sheets":
