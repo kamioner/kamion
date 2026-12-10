@@ -6552,3 +6552,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Bieżące GIS → kamery i kamery → GIS po 60/60. Próba dwóch rzeczywistych bramek przy `GAMEPLAY_LANE_WIDEN_M` 0,00 i 0,25 m dała identyczne pełne raporty: boczny skok −0,213 m, wysokość +0,039 m, 5 z 21 248 próbek opon poza twardą nawierzchnią. Brak podstaw do dopinania `measured_cross_sections` do odczytu GLB i gotowych tras.
 - Następny krok: `Get-Content artifacts/codex-b926fix2-s25/kody-pytest.txt` po zakończeniu bieżącego kompletu tras, D94 i bramek budżetowych. Wygenerować i obejrzeć dwa PNG z logów pytest.
+
+- Krok 4. Bieżący pełny plik tras dał 16 zaliczeń i te same 2 błędy w 526,18 s. Nazwy, rozmiary i czasy modyfikacji 325 sprawdzonych manifestów/GLB były identyczne w obu spisach. Wygenerowano i obejrzano PNG przed/po z logów pytest.
+- Następny krok: `Get-Content artifacts/codex-b926fix2-s25/po-d94.log,artifacts/codex-b926fix2-s25/po-budzety.log -Tail 4`, uzupełnić WYNIKI.md i skopiować dowody do centralnych artifacts.
