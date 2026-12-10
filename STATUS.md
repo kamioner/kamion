@@ -6231,3 +6231,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 248 i ADR 0103. W kodzie Gate 3 i historii gałęzi brak wdrożenia B-900. Raporty centralne opisują odtworzenie i kryterium odbioru.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r248-s25/proba.py' 'artifacts/codex-b900-s25/przed'`.
+
+- Krok 2. Baza f904c20ab odtworzyła 12 przypadków rundy 248 na klatkach 1920 × 1080. W obu pogodach trafiony RGB16 i alfa 65534 błędnie dają kod 0, nietrafiony RGB16 kod 1.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_editor_renders.py`.
