@@ -6631,3 +6631,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Gate 3: 561 zaliczonych, 6 pominiętych. GIS: 77 zaliczonych. Perf: 298 zaliczonych. Audio: 722 zaliczone, jedno ostrzeżenie o rozmiarze okna sygnału. Wszystkie cztery polecenia zwróciły 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b941-s25/proba.py po`.
+
+- Krok 5. Wszystkie 10 mutacji daje kod 6 i JSON z dwoma PNG, sześć poprawnych kontroli daje kod 0, obie symulowane awarie zachowują kod 6 i wpis FAIL. Obejrzano cztery plansze High clear/overcast i porównano SHA-256 kadrów.
+- Raport WYNIKI.md i dowody skopiowano do centralnych artefaktów. Następny krok lidera po publikacji #12 i zajęciu slotu: `& ./scripts/g3-poses.ps1 -Exe $exe -Tier High -Only '1-2' -Lighting @('clear','overcast')`. Brak kafli do odświeżenia.
