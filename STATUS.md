@@ -6810,3 +6810,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 282 i ADR 0004. Raporty centralne, HANDOVER i historia potwierdzają otwarte B-954. Kod już dzieli segmenty przy niedodatnim dt, ale przerwa nie ma wpływu na kod wyjścia.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r282-s25/proba.py' artifacts/codex-b954-s25/dowody/przed --expect current`.
+
+- Krok 2. Sonda przed zmianą odtworzyła kod 0 dla obu błędów czasu. Każdy zachowuje 2 kroki, 2 przerwy, maksimum 0,040 m/s i pierwszą stację 101 m.
+- Następny krok po wdrożeniu diagnostyki: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_route_jolt.py`.
