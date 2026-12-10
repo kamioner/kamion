@@ -6750,3 +6750,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI w High clear i overcast przyjęło kopię między rolami i kamerami przy wyborze automatycznym i jawnym, także po zapisie do RGBA. P11-063: 912 → 168 328 px i 869 → 308 611 px, oba kody 0. Obejrzano obie plansze.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_runoff_ab.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy A/B zacieków i cztery wymagane pliki GIS przeszły przez wgpy.cmd: 167 zaliczonych, kod 0, 118,49 s. Inwentarz obejmuje 1500 raportów, w tym 277 rund 3–279.
+- Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r280-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
