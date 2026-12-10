@@ -6214,3 +6214,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda końcowa Gate 3 potwierdziła 4/4 błędne zaliczenia z przezroczystością natywną i 2/2 błędne odrzucenia kryjących RGB16 z nietrafionym kluczem. Sprawdzono historię pliku oraz dopasowania w raportach. B-726 zabezpiecza wcześniejsze przypadki dostępne po odczycie alfa 8-bit.
 - Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i obejrzenie PNG High w obu pogodach.
+
+- Krok 4. Obejrzano obie plansze High, potwierdzono zgodność wszystkich odcisków RGB w obrębie pogody i zielone zestawy budżetowe. Pytest zakończył się kodem 0, 480 zaliczonych i 6 pominiętych.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r248-s25/proba.py artifacts/codex-backlog-r248-s25/dowody/powtorzenie 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/farba/wejscie'` i publikacja zweryfikowanego raportu.
