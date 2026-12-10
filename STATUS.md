@@ -6845,3 +6845,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 722 zaliczone, jedno ostrzeżenie Welcha. WYNIKI.md z propozycją statusu, sondę i dowody skopiowano do centralnego katalogu. Sprawdzono SHA-256 69 plików oraz odnośniki raportu. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b955-s25/WYNIKI.md' -Encoding utf8`, potem pod slotem heavy `pwsh tools/audio/lufs_runs.ps1 -Exe $exe12 -OutDir $out -Label b955 -Sets el -Tier High` oraz kontrola High clear/overcast według raportu.
+
+## codex-b957-s25 · B-957
+
+- Krok 1. Sprawdzono kontrakt rundy 284, ADR 0291, HANDOVER i centralne raporty. Na bazie `dc56e2bc7` skrypt nadal wywołuje Start po limicie, a odmowa slotu z B-410 jest już obsłużona.
+- Następny krok: `Get-Content tests/scripts/test-crash-repro-slot.ps1`, następnie rozszerzyć sondę o scenariusze oczekiwania i uruchomić ją przed zmianą.
