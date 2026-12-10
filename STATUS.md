@@ -6665,3 +6665,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-942, krok 7. Obejrzano cztery PNG High clear/overcast. Poprawne raporty JSON przed i po mają identyczne SHA-256. Opublikowano WYNIKI.md i dowody. Sprawdzono 101 skopiowanych plików po SHA-256 oraz 12 linków. Kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b942-s25`, następnie powtórzenie pomiaru High/60 według WYNIKI.md.
+
+- B-944, krok 1. Brak wdrożenia w kodzie, HANDOVER i raportach; na archiwach oba L16 dają p50 100%, sigma 0, kod 0.
+- Następny krok po wdrożeniu i dopisaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_hedge_metrics.py`.
