@@ -397,6 +397,10 @@ def _read_mapillary_manifest():
                     for field in ("captured_at", "author"):
                         if field not in record or not isinstance(record[field], (str, type(None))):
                             raise ValueError(f"{field} must be a string or null")
+                except json.JSONDecodeError as error:
+                    raise MapillaryManifestError(
+                        f'"{path}" at line {line_number}, column {error.colno}: {error.msg}'
+                    ) from error
                 except (ValueError, OverflowError, RecursionError) as error:
                     raise MapillaryManifestError(f'"{path}" at line {line_number}: {error}') from error
                 records.append(record)

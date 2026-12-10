@@ -824,7 +824,7 @@ def test_montage_keeps_processing_after_unavailable_photo(damage, ids, tmp_path,
     [
         ("missing", ""),
         ("directory", ""),
-        (b"{\n", "expected property name"),
+        (b"{\n", "expecting property name"),
         (b"\xff\n", "utf-8"),
         (b"[]\n", "expected a JSON object"),
         (b'{"id":"photo","compass_angle":0}\n', "lat must be a finite number"),
@@ -917,7 +917,7 @@ def test_montage_keeps_road_and_top_when_reference_index_fails(
         assert "Mapillary manifest unavailable" in messages.err and str(manifest) in messages.err
         assert "Traceback" not in messages.err
         if reason:
-            assert "line 2" in messages.err and reason in messages.err.lower()
+            assert "line 2" in messages.err and reason.lower() in messages.err.lower()
         assert reads == [manifest]
         assert {file.name for file in partial.glob("*.jpg")} == {"au_road.jpg", "au_top.jpg"}
         assert (partial / "au_top.jpg").read_bytes() == control_top
