@@ -6384,3 +6384,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b912-s25/proba.py artifacts/codex-b912-s25/dowody/sonda`.
 - Krok 5. Sonda przed i po wykonała 16 ocen CLI. Cztery sprzeczne zestawy zmieniły PASS/0 na FAIL/1. Uzasadnione wyjątki 2/2, pusta grupa, słupek i suma prototypów dały oczekiwane wyniki. Obejrzano cztery plansze High clear/overcast. Oba wejściowe PNG są zgodne bajtowo we wszystkich ocenach.
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b912-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b912-s25' -Recurse -Force`.
+- Krok 6. Opublikowano WYNIKI.md z planszami i dowodami. Zweryfikowano SHA-256 174 plików oraz 16 odnośników. Odbiór offline PASS. Świeże kadry i audyt na imporcie #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b912-odbior`, następnie audyt i visual-QA według WYNIKI.md.
