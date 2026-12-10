@@ -4,6 +4,7 @@ Three renders of the same cameras (scripts/visual-qa.ps1 -Wires on|off|solid):
   expected path E = off - solid luminance > max(12, 0.2 * off)      (where a wire is in the frame)
   drawn wire    D = off - on luminance >= 3 levels (8-bit)          (what the player sees)
 Luminance thresholds use the Rec.709 weights on the 8-bit RGB values.
+16-bit grayscale samples are rounded to the nearest 8-bit level for measurement.
 Per 8-connected run of E, ordered along its major axis: a step (column or row) of the run where E exists is covered
 when D has a pixel of that run there; a gap = > 2 consecutive uncovered steps. Runs with fewer than 12 pixels
 are ignored. Touching traces (including crossings) share a run, so this measures projected continuity.
@@ -76,7 +77,12 @@ def _read_frames(on, off, solid, *, require_wire):
                     transparent = has_transparent_pixels(frame, stream, path)
                     if not transparent:
                         native_16bit = require_wire and is_16bit_png(stream)
-                        if frame.mode == "P" and "transparency" in frame.info:
+                        if frame.mode == "I;16":
+                            # Pillow clips grayscale samples when converting directly to RGB.
+                            native = np.asarray(frame, dtype=np.uint32)
+                            gray = ((native + 128) // 257).astype(np.uint8)
+                            frame = Image.fromarray(gray)
+                        elif frame.mode == "P" and "transparency" in frame.info:
                             # Pillow expects palette transparency to go through RGBA.
                             frame = frame.convert("RGBA")
                         rgb = frame.convert("RGB")
