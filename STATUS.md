@@ -6549,3 +6549,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 1465 raportów, w tym 264 rundy. Potwierdzono B-932 na dwóch plikach z rzeczywistą blokadą Windows i B-933 na sześciu logach DIAG. Zapisano surowe wyniki i cztery plansze offline.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy offline przez wgpy.cmd: GIS 77/77, sprzątanie 20 zaliczonych i 1 pominięty, perfgate 288/288 po ustawieniu ścieżki importu. Obejrzano cztery plansze 920 × 660 w High clear i overcast.
+- Następny krok: `Get-Content artifacts/codex-backlog-r267-s25/dowody/pomiary.json`, zapisać WYNIKI.md i zweryfikować kopie centralne.
