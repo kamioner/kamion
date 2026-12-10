@@ -6580,3 +6580,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda 11 par przed i po potwierdziła 7 odrzuceń i 4 zachowane pary. Obejrzano cztery plansze High clear i overcast z kadrami archiwalnymi.
 - Następny krok: `Get-Content artifacts/codex-b934-s25/pytest-gis.log,artifacts/codex-b934-s25/pytest-audio.log,artifacts/codex-b934-s25/pytest-perf.log -Tail 6`, potem opublikować WYNIKI.md.
+
+- Krok 4. Odbiór offline zaliczony. D3D 394, GIS 77, tools/perf 298, audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono 80 plików SHA-256 oraz 13 odsyłaczy. Świeże Unity High clear/overcast i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b934-s25`, potem uruchomić sondę odbiorczą z `artifacts/codex-b934-s25/WYNIKI.md`.
