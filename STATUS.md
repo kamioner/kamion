@@ -6839,3 +6839,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Runner sprawdza kod zajęcia przed wejściem w fazę, zapisuje diagnozę odmowy i kończy kodem znacznika. Sprzątanie po fazie odbywa się pod slotem. Sonda po zmianie zaliczyła 9/9 przypadków.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_windscreen_measure.py`.
+
+- Krok 4. GIS 77, pomiar szyby 66, perf 298, audio 722. Wszystkie kody 0. Audio zgłosiło jedno ostrzeżenie Welcha o skróceniu okna dla krótkiej próbki.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b956-s25/plansza.py`, potem obejrzeć planszę i archiwum High w obu pogodach.
