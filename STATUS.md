@@ -6254,3 +6254,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przejrzano reguły, ADR 0080 i 0341, HANDOVER, raport rundy 249, historię oraz kod na `dfbb64177`. Wdrożenie jest otwarte. `load_rgb` nadal konwertuje `I;16` bezpośrednio do RGB, a odcisk duplikatów już używa próbek natywnych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r249-s25/proba.py' artifacts/codex-b901-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/swiatlo/wejscie'`
+- Krok 2. Sonda przed zmianą na klatkach High 1920 × 1080 odtworzyła `clip` 100,00%, p50 100,00% i maskę nieba 75,00% w obu pogodach. Kontrolne L8 zwróciło `clip` 0,00%, a obie kopie L8/L16 zostały odrzucone kodem 1.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_light_metrics_b901.py`
