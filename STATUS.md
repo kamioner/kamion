@@ -6805,3 +6805,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Sprawdzono SHA-256 144 plików oraz 15 celów odnośników. Odbiór Unity pozostaje UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12 i zebraniu ujęć bazowych: `git merge --no-ff codex-b953-s25`, potem `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter StartClearanceTests` i porównanie High clear/overcast według WYNIKI.md, pod slotem heavy.
+
+## codex-backlog-r283-s25
+
+- Krok 1. Przeczytano reguły, rundę 282 i ADR 0286, 0313 oraz 0341. Wybrano do sondy dwa niezależne skrypty odbiorowe: pomiar LUFS kabiny i runner kontroli szyby.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r283-s25/proba.ps1`.
