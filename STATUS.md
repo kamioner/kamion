@@ -6391,3 +6391,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 258 i ADR 0195. HANDOVER, raporty i historia kodu potwierdzają B-823/B-908. B-914 jest otwarte. Dopasowanie promienia dostaje `x` i `z` bez kontroli skończoności.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py -k circle_position`.
+- Krok 2. Dodano regresje CLI. Na bazie sprzed poprawki wszystkie 8 przypadków kończy się błędem procesu w 5,05 s, w tym ponowna publikacja i przejazd 40 t.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`.
