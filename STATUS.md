@@ -6527,3 +6527,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 9. Rozszerzony przebieg uruchomiony przed korektą próbki dał 1312 zaliczonych, 6 pominiętych i 3 niepowodzenia. Obie próby palety przeszły po korekcie, a przypadek zacieków zakończony kodem Windows przeszedł w komplecie i pojedynczo. Raport zawiera wyniki i polecenia odbioru na istniejącym imporcie. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b924-s25`, potem kontrola High clear i overcast według `artifacts/codex-b924-s25/WYNIKI.md`.
+
+## codex-b929-s25
+
+- Krok 1. Sprawdzono HANDOVER, kod i centralne raporty. Na kopii czterech punktów D83 mieszana seria nadal daje kod 0 i pełne dopasowanie. Zapisano próby przed zmianą.
+- Następny krok po wdrożeniu kontroli API: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests/test_sweep_analyze.py`.
