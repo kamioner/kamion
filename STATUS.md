@@ -6879,3 +6879,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed/po potwierdziła kody osobnych prób i zawartość partii mieszanej: 5 → 3 wiersze przejazdów, 1 → 3 diagnostyki, poprawny pisk 1,00. GIS 77/77, perf 298/298. Obejrzano dwie plansze CLI i cztery archiwalne plansze High; zgadza się SHA-256 ośmiu kadrów źródłowych.
 - Następny krok: `Get-Content artifacts/codex-b960-s25/dowody/pytest-audio.log -Tail 10`, potem uzupełnić i skopiować raport.
+
+- Krok 5. Pełne audio: 726 zaliczonych, jedno znane ostrzeżenie Welcha. Raport i dowody skopiowano do centralnych artefaktów; potwierdzono SHA-256 26 plików i cele 19 linków. Świeże VQA i odsłuch Win64 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b960-s25`; potem odsłuch Win64 i VQA według `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b960-s25/WYNIKI.md' -Encoding utf8`.
