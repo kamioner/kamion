@@ -6363,3 +6363,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b911-s25/proba.py przed`.
 - Krok 2. Sonda przed zmianą odtworzyła 8 cichych akceptacji. W 6 wariantach p50 punktu d spadło do 8 ms, a oba modele zmieniły się z (2, 3, 4) na (12, −1, 0). Każda próba dała 4 punkty, rząd 3 i kod 0.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_sweep_analyze.py`.
+- Krok 3. Analizator odrzuca zduplikowane metrics, metrics.frame_ms i metrics.frame_ms.p50. Testy regresji objęły oba porządki p50, zapis escape i zduplikowany frame_ms w obu typach raportów. Zestaw analizatora: 121 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
