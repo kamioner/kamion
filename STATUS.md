@@ -6404,3 +6404,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard grafiki, HANDOVER i raport rundy 259. Zakres obejmuje propozycje poparte sondami offline na odrębnych plikach.
 - Następny krok: `rg --files scripts tools/pcperf tests/scripts` i porównanie ścieżek z centralnym archiwum.
+
+- Krok 2. Zindeksowano raporty centralne oraz powiązania w backlogu i HANDOVER. Wybrano do odtworzenia nieprawidłowe odwołanie do akcesora w audycie cieni i utratę precyzji PNG16 w metryce zacieków.
+- Następny krok po zapisaniu reproduktora: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r260-s25/proba.py artifacts/codex-backlog-r260-s25/dowody/sonda`.
