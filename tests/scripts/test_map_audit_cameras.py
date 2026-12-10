@@ -15,17 +15,16 @@ DENSE_DECK = [(-60, 0), (0, 0), (60, 0)]
 SPARSE_DECK = [(-60, 0), (60, 0)]
 
 
-def export_cameras(main, root, monkeypatch, deck, *, on_deck=False):
+def export_cameras(main, root, monkeypatch, deck, *, deck_tags=None, route_tags=None):
     region = root / "Data" / "Regions" / "probe"
     region.mkdir(parents=True)
     ox, oy = ORIGIN
     (region / "region.yaml").write_text(json.dumps({"origin": {"x": ox, "y": oy}}), encoding="utf-8")
     (region / "gate3_segment.json").write_text('{"ring_fits": {}}', encoding="utf-8")
 
-    def edge(edge_id, start, end, points, *, bridge, length):
+    def edge(edge_id, start, end, points, *, tags, length):
         attrs = {"oneway": {"v": "no"}, "highway": {"v": "primary"}, "lanes": {"v": 2}}
-        if bridge:
-            attrs["bridge"] = {"v": "yes"}
+        attrs.update({name: {"v": value} for name, value in tags.items()})
         return {
             "id": edge_id, "from": start, "to": end,
             "geometry": [(ox + x, oy + y) for x, y in points],
@@ -38,8 +37,8 @@ def export_cameras(main, root, monkeypatch, deck, *, on_deck=False):
         for node_id, (x, y) in zip(("south", "north", "west", "east"), [*lower, deck[0], deck[-1]])
     ]
     graph = {"nodes": nodes, "edges": [
-        edge("deck", "west", "east", deck, bridge=True, length=120),
-        edge("route", "south", "north", lower, bridge=on_deck, length=240),
+        edge("deck", "west", "east", deck, tags={"bridge": "yes"} if deck_tags is None else deck_tags, length=120),
+        edge("route", "south", "north", lower, tags=route_tags or {}, length=240),
     ]}
     target = root / "cameras.json"
     with monkeypatch.context() as patch:
@@ -85,11 +84,43 @@ def test_removing_collinear_vertex_keeps_bridge_cameras(tmp_path, monkeypatch):
 )
 def test_bridge_classification(deck, on_deck, bridge, seat, height, tmp_path, monkeypatch):
     main = runpy.run_path(str(SCRIPT))["main"]
-    cameras, rows = read_cameras(export_cameras(main, tmp_path, monkeypatch, deck, on_deck=on_deck))
+    route_tags = {"bridge": "yes"} if on_deck else {}
+    cameras, rows = read_cameras(export_cameras(main, tmp_path, monkeypatch, deck, route_tags=route_tags))
     assert rows[CAMERA_ID]["bridge"] == bridge
     assert cameras[CAMERA_ID].get("seat") == seat
     assert cameras[CAMERA_ID]["pos"] == [1.5, 0.0, height]
     assert cameras[CAMERA_ID]["look_at"] == [1.5, 30.0, height - 1.3]
+
+
+@pytest.mark.parametrize(
+    "route_tags, nearby_tags, bridge, seat, height, target_height",
+    [
+        ({"tunnel": "yes"}, {}, "", "file", 102.5, 101.2),
+        ({"tunnel": "yes", "layer": -1}, {}, "", "file", 102.5, 101.2),
+        ({"tunnel": "yes", "layer": 1}, {"bridge": "yes"}, "", "file", 102.5, 101.2),
+        ({}, {"tunnel": "yes"}, "", None, 102.5, 101.2),
+        ({}, {"tunnel": "yes", "layer": -1}, "", None, 102.5, 101.2),
+        ({"layer": -1}, {}, "", None, 102.5, 101.2),
+        ({}, {"layer": -1}, "", None, 102.5, 101.2),
+        ({"layer": 1}, {}, "on", None, 114.5, 113.2),
+        ({}, {"bridge": "yes", "layer": 1}, "under", "file", 102.5, 101.2),
+        ({"tunnel": "building_passage"}, {}, "", None, 102.5, 101.2),
+    ],
+    ids=["tunnel", "negative-tunnel", "tunnel-under-deck", "above-tunnel", "above-negative-tunnel",
+         "negative-layer", "near-negative-layer", "positive-layer", "under-bridge", "building-passage"],
+)
+def test_tunnel_and_layer_classification(route_tags, nearby_tags, bridge, seat, height, target_height,
+                                         tmp_path, monkeypatch):
+    main = runpy.run_path(str(SCRIPT))["main"]
+    cameras, rows = read_cameras(export_cameras(main, tmp_path, monkeypatch, DENSE_DECK,
+                                               deck_tags=nearby_tags, route_tags=route_tags))
+    assert len(cameras) == len(rows) == 24
+    for direction, side in (("f", 1), ("r", -1)):
+        camera_id = f"au_{direction}_s0120"
+        assert rows[camera_id]["bridge"] == bridge
+        assert cameras[camera_id].get("seat") == seat
+        assert cameras[camera_id]["pos"] == [side * 1.5, 0.0, height]
+        assert cameras[camera_id]["look_at"] == [side * 1.5, side * 30.0, target_height]
 
 
 @pytest.mark.parametrize("option", ["--step", "--left-step"])
