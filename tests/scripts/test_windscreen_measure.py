@@ -187,6 +187,71 @@ def test_acceptance_requires_full_matrix(tmp_path, monkeypatch, capsys, omitted)
     assert not out.exists()
 
 
+def test_acceptance_output_directory_rejects_reuse(tmp_path, monkeypatch, capsys):
+    before, after, out, empty, foreign = (
+        tmp_path / name for name in ("before", "after", "out", "empty", "foreign")
+    )
+    cameras = ("cab-driver", "cab-dash")
+    lighting = ("clear", "overcast")
+    for light_index, light in enumerate(lighting):
+        for camera_index, camera in enumerate(cameras):
+            for root in (before, after):
+                write_frame(root, f"High-{light}", camera, (192, 108),
+                            gray=96 + 2 * light_index + camera_index)
+
+    def run(destination, lights, selected_cameras):
+        monkeypatch.setattr(sys, "argv", [
+            "windscreen_measure", str(before), str(after), str(destination),
+            "--tier", "High", "--lighting", *lights, "--cameras", *selected_cameras,
+        ])
+        windscreen_measure.main()
+
+    run(out, lighting, cameras)
+    original = {path.name: sha256(path.read_bytes()).digest() for path in out.iterdir()}
+    assert len(original) == 9
+    assert len(capsys.readouterr().out.splitlines()[1:]) == 4
+
+    empty.mkdir()
+    run(empty, lighting, cameras[:1])
+    assert len(list(empty.iterdir())) == 5
+    assert len(capsys.readouterr().out.splitlines()[1:]) == 2
+
+    for lights, selected_cameras in ((lighting, cameras[:1]), (lighting[:1], cameras), (lighting, cameras)):
+        with pytest.raises(SystemExit) as error:
+            run(out, lights, selected_cameras)
+        assert error.value.code == 2
+        captured = capsys.readouterr()
+        assert not captured.out
+        assert "empty" in captured.err and str(out) in captured.err
+        assert {path.name: sha256(path.read_bytes()).digest() for path in out.iterdir()} == original
+
+    foreign.mkdir()
+    note = foreign / "note.txt"
+    note.write_bytes(b"foreign file")
+    with pytest.raises(SystemExit) as error:
+        run(foreign, lighting, cameras)
+    assert error.value.code == 2
+    assert str(foreign) in capsys.readouterr().err
+    assert set(foreign.iterdir()) == {note}
+    assert note.read_bytes() == b"foreign file"
+
+
+def test_ad_hoc_output_directory_can_be_reused(tmp_path, monkeypatch):
+    before, after, out = (tmp_path / name for name in ("before", "after", "out"))
+    for root in (before, after):
+        write_frame(root, "High-clear", "cab-driver", (192, 108))
+    monkeypatch.setattr(sys, "argv", ["windscreen_measure", str(before), str(after), str(out)])
+    windscreen_measure.main()
+
+    report = out / "measure.txt"
+    original = report.read_bytes()
+    write_frame(after, "High-clear", "cab-driver", (192, 108), gray=128)
+    windscreen_measure.main()
+
+    assert len(list(out.iterdir())) == 3
+    assert report.read_bytes() != original
+
+
 @pytest.mark.parametrize("lighting, resized_weather, resized_camera", [
     (("clear", "overcast"), "overcast", None),
     (("clear",), "clear", "cab-dash"),
