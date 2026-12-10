@@ -4,7 +4,8 @@ uv run --no-project --with numpy --with pillow python tools/rendering/windscreen
 For acceptance, append --tier High --lighting clear overcast --cameras cab-driver cab-dash.
 With these options every selected weather must have both PNGs for every selected
 camera, and all selected frames must be fully opaque and have the same
-dimensions. For 16-bit PNGs other than plain grayscale, add --with rasterio
+dimensions. Acceptance requires a new or empty output directory.
+For 16-bit PNGs other than plain grayscale, add --with rasterio
 before python in the uv command. Native 16-bit color samples are rounded to the
 nearest 8-bit value using (v + 128) // 257 for fingerprints, metrics and previews.
 Grayscale is expanded to three identical channels. Identical normalized RGB
@@ -207,7 +208,30 @@ def main():
     except (OSError, ValueError) as error:
         parser.error(str(error))
 
-    args.out.mkdir(parents=True, exist_ok=True)
+    out = args.out
+    report = out / "measure.txt"
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+        if expected_cases is not None:
+            if any(out.iterdir()):
+                parser.error(f"acceptance requires an empty output directory: {out}")
+            # Exclusive creation also guards against two runs observing an empty directory.
+            try:
+                stream = report.open("x", encoding="utf-8")
+            except FileExistsError:
+                parser.error(f"acceptance requires an empty output directory: {out}")
+            with stream:
+                txt = measure(pairs, out)
+                stream.write(txt + "\n")
+        else:
+            txt = measure(pairs, out)
+            report.write_text(txt + "\n", encoding="utf-8")
+    except OSError as error:
+        parser.error(str(error))
+    print(txt)
+
+
+def measure(pairs, out):
     lines = ["ADR 0341 windscreen layer - before vs after (luma sRGB %, added = linear after - before, x100)"]
     for case, cam, pb, pa in pairs:
         regions = REGIONS[cam]
@@ -230,17 +254,15 @@ def main():
         tag = f"{case}_{cam}"
         diff = np.clip(np.abs(a - b) * 8.0, 0, 1)
         preview = Image.fromarray((diff * 255).astype(np.uint8))
-        preview.resize((960, round(960 * height / width))).save(args.out / f"diff_{tag}.jpg", quality=88)
+        preview.resize((960, round(960 * height / width))).save(out / f"diff_{tag}.jpg", quality=88)
         x0, y0, x1, y1 = regions["crop"]
         xs = slice(x0 * width // REFERENCE_WIDTH, x1 * width // REFERENCE_WIDTH)
         ys = slice(y0 * height // REFERENCE_HEIGHT, y1 * height // REFERENCE_HEIGHT)
         crop_before, crop_after = b[ys, xs], a[ys, xs]
         separator = np.ones((crop_before.shape[0], 6, 3), np.float32)
         pair = np.concatenate([crop_before, separator, crop_after], axis=1)
-        Image.fromarray((pair * 255).astype(np.uint8)).save(args.out / f"pair_{tag}.jpg", quality=90)
-    txt = "\n".join(lines)
-    (args.out / "measure.txt").write_text(txt + "\n", encoding="utf-8")
-    print(txt)
+        Image.fromarray((pair * 255).astype(np.uint8)).save(out / f"pair_{tag}.jpg", quality=90)
+    return "\n".join(lines)
 
 
 if __name__ == "__main__":

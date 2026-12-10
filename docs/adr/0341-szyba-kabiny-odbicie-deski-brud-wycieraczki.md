@@ -74,6 +74,8 @@ i `High-overcast`, a jako `out` wskaż świeży katalog wyników. Uruchom:
 `$wg` wskazuje na `scripts/cli-jobs/wgpy.cmd`. Podaj wszystkie trzy opcje razem. Każda kombinacja
 pogody i kamery wymaga PNG po obu stronach. Brak plików daje kod 2 i listę brakujących ścieżek
 przed zapisem. Pełny przebieg dla powyższego zestawu daje cztery wiersze pomiarów.
+W trybie odbioru `out` może wskazywać nieistniejącą ścieżkę lub istniejący pusty katalog (B-971).
+Zajęty katalog daje kod 2 i komunikat z jego ścieżką. Dotychczasowe pliki zachowują zawartość.
 Wszystkie wybrane kadry odbiorowe muszą mieć ten sam wymiar w pikselach (B-655).
 Po sprawdzeniu zgodności A/B w danej parze skrypt porównuje jej wymiar z pierwszą parą serii.
 Różnica daje kod 2 przed zapisem, z pogodą, kamerą, wymiarami i ścieżkami obu porównywanych PNG.
