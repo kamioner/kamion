@@ -68,6 +68,12 @@ wspólnym walidatorem przed dekodowaniem pikseli, gdy plik ma sygnaturę PNG lub
 Brak sygnatury w pliku `.png`, brak IEND lub błędne CRC dają kod 1, ID kamery, ścieżkę i przyczynę.
 Zapis JSON odbywa się dopiero po pomyślnej walidacji. Ścisłe `frames` obsługuje także JPEG.
 
+**B-898.** Wspólny walidator dopuszcza najwyżej jeden blok `tRNS` przed pierwszym `IDAT`
+i po `PLTE`, jeśli paleta występuje. PNG indeksowany wymaga palety przed `tRNS`.
+Wadliwa kolejność lub powtórzenie blokuje zapis JSON w ścisłym pomiarze światła.
+Poprawnie zapisany blok nadal podlega kontroli krycia pikseli.
+[Specyfikacja PNG, tabela kolejności bloków](https://www.w3.org/TR/PNG/#table53).
+
 **B-869.** W pomiarze oświetlenia odcisk wykorzystuje natywne próbki RGB PNG. Dokładne rozwinięcie
 RGB8 do RGB16 (`v × 257`) zachowuje odcisk. Różnice w dolnych bitach rozróżniają kadry nawet wtedy,
 gdy konwersja do RGB8 daje te same wartości. Metryki nadal korzystają z odczytu sRGB 8-bit.
