@@ -6580,3 +6580,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda na kopii katalogu 81 regionów potwierdziła `noStart: true` dla DK65-09 przy tekście `false` i liczbie `1`. W obu pogodach pozycyjne ID w `sheets` utworzyły po trzy niezamówione publikacje.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_region_catalog_0267.py tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 4. Budżety GIS 77/77, katalog i plansze 262/262. Obejrzano cztery PNG 920 × 505 z archiwalnymi kadrami High clear i overcast oraz oczekiwanym odbiorem.
+- Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r269-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
