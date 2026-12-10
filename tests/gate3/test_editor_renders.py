@@ -289,6 +289,7 @@ def test_unique_editor_frames(tmp_path, tiers, lights, copied_lights, third_rend
     check = checks["unique_editor_frames"]
     assert check["frames_checked"] == expected_count - int(skipped)
     assert check["verdict"] == ("FAIL" if copied_lights else "PASS")
+    assert check["cross_lighting_duplicates"] == []
     duplicate_ids = cameras if third_render == "copy" else cameras[:2]
     assert check["duplicates"] == [
         {"tier": "High", "lighting": light, "size": [4, 4], "frames": [
@@ -579,11 +580,14 @@ def test_truncated_editor_render_produces_fresh_evidence(tmp_path, lights, reuse
         assert primary == clear_color
 
 
-def save_opacity_png16(path, color, variant):
+def save_rgb_png16(path, color, variant):
     def chunk(name, data):
         return struct.pack(">I", len(data)) + name + data + struct.pack(">I", zlib.crc32(name + data))
 
-    rgb = tuple(value * 256 + 17 for value in color)
+    if variant in ("rgb16-exact", "rgb16-near"):
+        rgb = tuple(value * 257 + int(variant == "rgb16-near") for value in color)
+    else:
+        rgb = tuple(value * 256 + 17 for value in color)
     has_alpha = variant.startswith("rgba16")
     header = struct.pack(">IIBBBBB", 4, 4, 16, 6 if has_alpha else 2, 0, 0, 0)
     if has_alpha:
@@ -591,14 +595,102 @@ def save_opacity_png16(path, color, variant):
         key = b""
     else:
         pixel = struct.pack(">3H", *rgb)
-        key_samples = rgb if variant == "rgb16-trns-hit" else tuple(value * 257 for value in color)
-        key = chunk(b"tRNS", struct.pack(">3H", *key_samples))
+        key = b""
+        if variant.startswith("rgb16-trns"):
+            key_samples = rgb if variant == "rgb16-trns-hit" else tuple(value * 257 for value in color)
+            key = chunk(b"tRNS", struct.pack(">3H", *key_samples))
     scanline = b"\0" + pixel * 4
     data = scanline * 4
     if variant == "rgba16-one-pixel":
         data = data[:-2] + struct.pack(">H", 65534)
     path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + key
                      + chunk(b"IDAT", zlib.compress(data)) + chunk(b"IEND", b""))
+
+
+@pytest.mark.parametrize(
+    "mode, copied_lights, requested_lights, group_count",
+    [("RGB", (), ("clear", "overcast"), 0),
+     ("RGBA", ("clear",), ("clear", "overcast"), 1),
+     ("RGBA", ("overcast",), ("clear", "overcast"), 1),
+     ("RGBA", ("clear", "overcast"), ("clear", "overcast"), 2),
+     ("rgb16-exact", ("clear",), ("clear", "overcast"), 1),
+     ("rgb16-exact", ("overcast",), ("clear", "overcast"), 1),
+     ("rgb16-exact", ("clear", "overcast"), ("clear", "overcast"), 2),
+     ("rgb16-near", ("clear", "overcast"), ("clear", "overcast"), 0),
+     ("RGBA", ("clear",), ("clear",), 0)],
+)
+@pytest.mark.usefixtures("valid_audit")
+def test_unique_editor_frames_across_cameras_and_cross_lighting(
+        tmp_path, mode, copied_lights, requested_lights, group_count):
+    cameras = ("route-a", "route-b")
+    lights = ("clear", "overcast")
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text(json.dumps({
+        "cameras": [{"id": camera} for camera in cameras],
+    }), encoding="utf-8")
+    colors = {"clear": (104, 120, 136), "overcast": (152, 168, 184)}
+    preview_colors = {}
+    for light, opposite in zip(lights, reversed(lights)):
+        folder = tmp_path / "renders" / f"High-{light}"
+        folder.mkdir(parents=True)
+        Image.new("RGB", (4, 4), colors[light]).save(folder / "route-a.png")
+        copy = light in copied_lights
+        color = colors[opposite] if copy else tuple(value + 8 for value in colors[light])
+        target = folder / "route-b.png"
+        if copy and mode.startswith("rgb16"):
+            save_rgb_png16(target, color, mode)
+        else:
+            Image.new("RGBA" if mode == "RGBA" else "RGB", (4, 4), color).save(target)
+        preview_colors["route-a", light] = colors[light]
+        preview_colors["route-b", light] = color
+
+    cli = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), "--repo", str(tmp_path), "--out", str(tmp_path),
+         "--phone-dir", str(tmp_path / "phone"), "--region", "test",
+         "--tiers", "High", "--lightings", ",".join(requested_lights)],
+        capture_output=True, text=True, check=False,
+    )
+    assert cli.returncode == int(bool(group_count)), cli.stdout + cli.stderr
+    result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
+    report = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
+    assert result["overall"] == ("FAIL" if group_count else "PASS")
+    checks = result["checks"]
+    expected_count = len(cameras) * len(requested_lights)
+    assert checks["editor_renders_complete"]["rendered"] == expected_count
+    assert checks["frame_exposure"]["frames_checked"] == expected_count
+    if requested_lights == lights:
+        assert checks["editor_weather_pairs"]["pairs_checked"] == len(cameras)
+        assert checks["editor_weather_pairs"]["verdict"] == "PASS"
+    else:
+        assert "editor_weather_pairs" not in checks
+    check = checks["unique_editor_frames"]
+    assert check["frames_checked"] == expected_count
+    assert check["duplicates"] == []
+    assert len(check["cross_lighting_duplicates"]) == group_count
+    diagnostic_lines = [line for line in report.splitlines() if "across cameras and lightings" in line]
+    assert len(diagnostic_lines) == group_count
+    if group_count:
+        expected_pairs = {
+            ((cameras[0], opposite), (cameras[1], light))
+            for light, opposite in zip(lights, reversed(lights)) if light in copied_lights
+        }
+        actual_pairs = set()
+        for group, line in zip(check["cross_lighting_duplicates"], diagnostic_lines):
+            assert group["tier"] == "High"
+            assert group["size"] == [4, 4]
+            assert "`High`" in line
+            actual_pairs.add(tuple((frame["camera"], frame["lighting"]) for frame in group["frames"]))
+            for frame in group["frames"]:
+                camera, light = frame["camera"], frame["lighting"]
+                assert frame["path"] == f"High-{light}/{camera}.png"
+                assert f"`{camera}` / `{light}` (`{frame['path']}`)" in line
+        assert actual_pairs == expected_pairs
+    for camera in cameras:
+        assert result["sheets"][camera]["editor_renders"] == len(requested_lights)
+        with Image.open(tmp_path / result["sheets"][camera]["sheet"]) as sheet:
+            for index, light in enumerate(requested_lights):
+                assert sheet.getpixel((196 + index * 372, 530)) == preview_colors[camera, light]
 
 
 @pytest.mark.parametrize("lighting, lights", [
@@ -621,7 +713,7 @@ def test_required_editor_render_opacity(tmp_path, lighting, lights, variant, min
         path.parent.mkdir(parents=True)
         color = (128, 128, 128) if light == "clear" else (192, 192, 192)
         if light == lighting and variant.startswith(("rgb16", "rgba16")):
-            save_opacity_png16(path, color, variant)
+            save_rgb_png16(path, color, variant)
             continue
         if light == lighting and variant.startswith("l16"):
             sample = color[0] * 257
