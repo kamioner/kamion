@@ -6337,3 +6337,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_g3_poses.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 4. Pytest przez wgpy.cmd zaliczył 242 testy (kod 0), w tym cztery wymagane pliki GIS. Pominięto 6 integracji launchera wymagających hosta POSIX.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b906-s25/proba.py po`.
+- Krok 5. Sonda przed/po wykonała 52 weryfikacje CLI. Po poprawce oba poprawne zera dają kod 0, pozostałe 24 przypadki kod 6 z pełnym JSON i po 2 PNG. Zgodne SHA-256 czterech źródłowych kadrów. Obejrzano cztery plansze High clear/overcast przed i po.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b906-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
