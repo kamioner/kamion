@@ -6237,3 +6237,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Gate 3 korzysta z natywnego minimum alfy ze wspólnego modułu. Raport rozróżnia skalę 16-bit. Dodano przypadki regresji obu pogód i zależność rasterio w launcherze.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -rs tests/gate3`.
+
+- Krok 4. 85 testów renderów Gate 3 zaliczonych. Sondy przed i po potwierdzają wszystkie 12 zmian lub zachowań werdyktów, par i p50. Diagnostyka 16-bit osiąga 0/65535 lub 65534/65535 przy pokryciu 2/2.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b900-s25/testy.ps1` i obejrzenie obu plansz High.
