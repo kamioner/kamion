@@ -243,3 +243,54 @@ def test_cli_reports_all_used_duplicates_before_samples_and_preserves_valid_runs
     assert control == "| control | 32.4 | 0.0 | 7.00 / 0.00 | 1.22 / 3.00 | 1.00 | 0.00 | 1.00 |"
     assert legacy == control.replace("| control |", "| legacy |", 1)
     assert output.read_text(encoding="utf-8") == captured.out
+
+
+@pytest.mark.parametrize(
+    ("field_index", "field_count", "sample"),
+    [
+        pytest.param(5, 8, 7, id="extra-before-slip"),
+        pytest.param(7, 8, 7, id="extra-at-end"),
+        pytest.param(6, 6, 7, id="missing-contact"),
+        pytest.param(7, 8, 6, id="extra-before-analysis-window"),
+    ],
+)
+def test_cli_validates_record_field_count(tmp_path, monkeypatch, capsys, field_index, field_count, sample):
+    row = {
+        "v_fwd": 9, "articulation_deg": 0, "coupled": 1,
+        "T_ax1_L_alpha_deg": 2, "T_ax1_L_fz": 1000, "T_ax1_L_slip": 0.36, "T_ax1_L_contact": 1,
+    }
+    # Six complete records with zero slip must have no effect on the calculated gains.
+    lead = dict(row, T_ax1_L_slip=0)
+    write_trace(tmp_path / "control.csv", *([lead] * 6 + [row] * 4))
+
+    legacy = {key: value for key, value in row.items() if key not in {"coupled", "T_ax1_L_contact"}}
+    write_trace(tmp_path / "legacy.csv", *([legacy] * 10))
+    with (tmp_path / "with_note.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow([*row, "note"])
+        writer.writerows([[*row.values(), "quoted, multiline\nnote"]] * 10)
+
+    bad = tmp_path / "bad.csv"
+    records = [list(lead.values()) for _ in range(6)] + [list(row.values()) for _ in range(4)]
+    if field_count > len(row):
+        records[sample - 1].insert(field_index, 0)
+    else:
+        del records[sample - 1][field_index]
+    with bad.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(row)
+        writer.writerows(records[:6])
+        writer.writerow([])  # A blank physical line is not a data record.
+        writer.writerows(records[6:])
+
+    output = tmp_path / "table.md"
+    monkeypatch.setattr(sys, "argv", ["tyre_slip_scan.py", str(tmp_path), "--out", str(output)])
+
+    assert main() == 1
+    captured = capsys.readouterr()
+    assert captured.err.splitlines() == [f"{bad}: data row {sample}: expected 7 fields, found {field_count}"]
+    assert captured.out.splitlines()[2::2] == [
+        f"| {name} | 32.4 | 0.0 | 0.00 / 2.00 | 0.00 / 3.02 | 1.00 | 0.05 | 1.00 |"
+        for name in ("control", "legacy", "with_note")
+    ]
+    assert output.read_text(encoding="utf-8") == captured.out

@@ -6870,3 +6870,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono kontrakt rundy 285, ADR 0145, HANDOVER, raporty i historię skanera. Na bazie `d5d22aeb2` B-769 chroni nagłówek, a `DictReader` nadal przypisuje pola rekordów o błędnej szerokości.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/audio/tests/test_tyre_slip_scan.py -k field_count`.
+
+- Krok 2. Regresja CLI odtworzyła 4 błędy: nadmiar przed poślizgiem, nadmiar na końcu, ubytek w oknie i nadmiar przed oknem. Zdrowe przebiegi dały `1,00` dla pisku.
+- Następny krok: zastąpić `DictReader` odczytem i walidacją rekordów CSV, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/audio/tests/test_tyre_slip_scan.py`.
