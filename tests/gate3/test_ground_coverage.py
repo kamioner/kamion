@@ -124,18 +124,71 @@ def test_instance_defect_totals_in_cli(run_ground_cli, valid_audit, kind, total,
         assert "FAIL instance count mismatch" not in markdown
 
 
+@pytest.mark.parametrize(("probed", "missed", "floating", "sunk", "code", "exempt"), [
+    (3, 1, 1, 1, 0, ["signal_head", "tree_oak"]),
+    (3, 2, 1, 1, 1, []),
+    (0, 0, 1, 1, 1, []),
+    (3, 2, 2, 0, 1, []),
+    (3, 2, 0, 2, 1, []),
+    (0, 0, 0, 0, 0, []),
+])
+def test_instance_defects_fit_ground_hits(
+    run_ground_cli, valid_audit, probed, missed, floating, sunk, code, exempt,
+):
+    audit = json.loads(valid_audit.read_text(encoding="utf-8"))
+    audit["ground_check"].update(
+        instances_probed=probed, instances_no_ground=missed,
+        instances_floating=floating, instances_sunk=sunk,
+    )
+    audit["prototype_ground"] = []
+    if floating:
+        audit["prototype_ground"].append({
+            "name": "signal_head", "floating": floating, "sunk": 0,
+            "max_bottom_above_ground_m": 0.4,
+        })
+    if sunk:
+        audit["prototype_ground"].append({
+            "name": "tree_oak", "floating": 0, "sunk": sunk,
+            "max_bottom_above_ground_m": 0, "max_sunk_depth_m": 0.8,
+        })
+
+    ground, markdown = run_ground_cli(audit, code)
+    hits = probed - missed
+    assert ground["instances_ground_hits"] == hits
+    assert ground["probe_count_errors"] == ground["instance_count_mismatches"] == {}
+    assert ground["uncovered_groups"] == []
+    assert [row["name"] for row in ground["exempt_prototypes"]] == exempt
+    if code:
+        assert ground["instance_defect_count_error"] == {
+            "instances_floating": floating, "instances_sunk": sunk,
+            "instances_probed": probed, "instances_no_ground": missed,
+            "instances_ground_hits": hits,
+        }
+        assert (f"FAIL instance defect counts: {floating} floating + {sunk} sunk "
+                f"exceed {hits} ground hits ({probed} attempts, {missed} misses).") in markdown
+    else:
+        assert ground.get("instance_defect_count_error") is None
+        assert "FAIL instance defect counts" not in markdown
+
+
 @pytest.fixture
 def run_ground_cli(tmp_path, valid_audit):
     region = tmp_path / "Data/Regions/test"
     region.mkdir(parents=True)
     (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "eye"}]}', encoding="utf-8")
+    frames = {}
     for light, colour in (("clear", "gray"), ("overcast", "silver")):
         render = tmp_path / "renders" / f"High-{light}" / "eye.png"
         render.parent.mkdir(parents=True)
         Image.new("RGB", (4, 4), colour).save(render)
+        frames[render] = render.read_bytes()
 
     def run(audit, code):
         valid_audit.write_text(json.dumps(audit), encoding="utf-8")
+        report_path = tmp_path / "gate3-evidence.json"
+        markdown_path = tmp_path / "gate3-evidence.md"
+        report_path.write_text('{"overall": "PASS"}', encoding="utf-8")
+        markdown_path.write_text("stale PASS", encoding="utf-8")
         cli = subprocess.run(
             [sys.executable, "-B", str(REPO / "scripts/gate3_evidence.py"), "--repo", str(tmp_path),
              "--out", str(tmp_path), "--phone-dir", str(tmp_path / "phone"), "--region", "test",
@@ -143,8 +196,11 @@ def run_ground_cli(tmp_path, valid_audit):
             capture_output=True, text=True, check=False,
         )
         assert cli.returncode == code, cli.stderr
-        result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
-        markdown = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
+        result = json.loads(report_path.read_text(encoding="utf-8"))
+        markdown = markdown_path.read_text(encoding="utf-8")
+        assert "stale PASS" not in markdown
+        assert result["checks"]["editor_renders_complete"]["rendered"] == len(frames)
+        assert {path: path.read_bytes() for path in frames} == frames
         ground = result["checks"]["objects_vs_terrain"]
         assert result["overall"] == ground["verdict"] == ("FAIL" if code else "PASS")
         assert all(verdict == "PASS" for key, verdict in result["verdicts"].items() if key != "objects_vs_terrain")
