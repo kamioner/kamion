@@ -6742,3 +6742,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. WYNIKI.md, plansze przed i po oraz logi są w centralnych artefaktach. Zweryfikowano SHA-256 181 plików i 17 odsyłaczy. Odbiór Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12 i zebraniu klatek bazowych: `git merge --no-ff codex-b950-s25`. Powtórzyć High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r280-s25 · nowe luki offline
+
+- Krok 1. Przeczytano reguły, ADR 0022/0196 i raport r279. Zindeksowano dostępne raporty. B-716 sprawdza duplikaty w ramach tej samej roli; do odtworzenia pozostała podmiana między różnymi rolami i różnymi kamerami w A/B zacieków.
+- Następny krok po zapisie reproduktora: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r280-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r155-s25/dowody/zacieki' artifacts/codex-backlog-r280-s25/dowody/sonda`.
