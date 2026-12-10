@@ -6956,3 +6956,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py -k duplicate_metric_camera`.
 - Regresja przed poprawką: 5 przypadków wykazało problem. Diagnostyka przepuszcza cztery duplikaty, a komunikat dla duplikatu w sheets nie zawiera kontekstu.
 - Następny krok po wdrożeniu wspólnej walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py -k duplicate_metric_camera`.
+- Walidacja działa osobno dla obu list pairs i wskazuje pozycje od 1. Regresja po poprawce 5/5, kod 0. Kontrakt zapisano w ADR 0111.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py tests/gis/test_sbs_gate3.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_photometry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

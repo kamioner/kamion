@@ -177,6 +177,18 @@ def verify_render_state(run, state, metric_file, metrics):
     return verified
 
 
+def verify_unique_metric_cameras(run, state, metric_file, metrics):
+    positions = {}
+    for index, pair in enumerate(metrics.get('pairs', []), 1):
+        camera = pair['camera']
+        if camera in positions:
+            raise ValueError(
+                f"duplicate metric camera {camera!r} in SBS run {run!r}, {state}, "
+                f"{metric_file}, pairs#{positions[camera]} and pairs#{index}"
+            )
+        positions[camera] = index
+
+
 def collect_run(path, frame_updates, staging):
     path=Path(path);name=run_id(path);states={};times=[];revisions=[]
     time_issues = []
@@ -193,13 +205,14 @@ def collect_run(path, frame_updates, staging):
         captures=metrics.get('render_captures',[])
         state_verified=verify_render_state(name,state,metric_file,metrics)
         if metrics.get('missing_renders'):raise ValueError(f'incomplete SBS run: {path} {state}')
-        if len({p['camera'] for p in metrics.get('pairs',[])})!=len(metrics.get('pairs',[])):raise ValueError('duplicate metric camera')
+        verify_unique_metric_cameras(name, state, metric_file, metrics)
         rejected={r['camera']:r.get('reason','') for r in metrics.get('rejected_poses',[])}
         records={p['camera']:{**p,'sheet_root':path/'sheets'/state} for p in metrics.get('pairs',[])}
         if set(records)&set(rejected):raise ValueError('qualified metrics overlap excluded roster')
         diagnostic_file=path/'diagnostics'/state/'metrics.json'
         if diagnostic_file.exists():
             diagnostic=read(diagnostic_file)
+            verify_unique_metric_cameras(name, state, diagnostic_file, diagnostic)
             diagnostic_verified=verify_render_state(name,state,diagnostic_file,diagnostic)
             state_verified=state_verified and diagnostic_verified
             for key in ('render_captures','cameras_sha256','metric_definition'):
