@@ -6896,3 +6896,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77, perf 298/298, audio 726/726 z jednym ostrzeżeniem Welcha.
 - Następny krok — uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b962-s25/proba.py` i obejrzeć plansze.
+
+- Krok 5. Sonda potwierdziła kody 0 → 1 dla RGB16 w obu poleceniach, zerową liczbę nowych JPEG-ów na pustym wyjściu, zachowanie 4 poprzednich plików i identyczność 12 par JPEG RGB8. Obejrzano planszę sondy i 4 archiwalne plansze High clear/overcast. Zweryfikowano 8 haszy oryginałów i 14 kopii artefaktów. Świeże Unity i build #12 pozostają UNVERIFIED. Kafle do odświeżenia — brak.
+- Następny krok dla lidera po publikacji #12 — `git merge --no-ff codex-b962-s25`, potem `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b962-s25/WYNIKI.md' -Encoding utf8` i kontrola według raportu.
