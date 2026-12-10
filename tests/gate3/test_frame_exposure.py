@@ -14,6 +14,7 @@ import numpy as np
 import pytest
 
 PIL = pytest.importorskip("PIL.Image")
+PngInfo = pytest.importorskip("PIL.PngImagePlugin").PngInfo
 REPO = Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location("gate3_evidence", REPO / "scripts" / "gate3_evidence.py")
 ge = importlib.util.module_from_spec(_spec)
@@ -90,10 +91,12 @@ def test_phone_subfolders_do_not_change_interior_classification(tmp_path):
     assert ge.check_frame_exposure({"phone cab-dash-run/road.png": dim})["verdict"] == "FAIL"
 
 
-@pytest.mark.parametrize("first, second", [(0, 140), (140, 0), (140, 140), (140, 180)],
-                         ids=["black-first", "black-last", "duplicate", "distinct"])
+@pytest.mark.parametrize("first, second, encoding", [
+    (0, 140, None), (140, 0, None), (140, 140, None), (140, 180, None),
+    (140, 140, "text"), (140, 140, "compression"),
+], ids=["black-first", "black-last", "duplicate", "distinct", "png-text", "png-compression"])
 @pytest.mark.usefixtures("valid_audit")
-def test_phone_frames_with_same_basename(tmp_path, first, second):
+def test_phone_frames_with_same_basename(tmp_path, first, second, encoding):
     region = tmp_path / "Data/Regions/test"
     region.mkdir(parents=True)
     (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "road"}]}', encoding="utf-8")
@@ -107,6 +110,15 @@ def test_phone_frames_with_same_basename(tmp_path, first, second):
     for path, value in zip(phone_paths, (first, second)):
         path.parent.mkdir(parents=True)
         frame(path, value)
+    if encoding:
+        with PIL.open(phone_paths[0]) as source:
+            if encoding == "text":
+                metadata = PngInfo()
+                metadata.add_text("Description", "Lossless copy")
+                source.save(phone_paths[1], pnginfo=metadata)
+            else:
+                source.save(phone_paths[1], compress_level=0)
+        assert phone_paths[0].read_bytes() != phone_paths[1].read_bytes()
 
     cli = subprocess.run(
         [sys.executable, "-B", ge.__file__, "--repo", str(tmp_path), "--out", str(tmp_path),
@@ -121,7 +133,10 @@ def test_phone_frames_with_same_basename(tmp_path, first, second):
     duplicate = first == second
     assert result["sheets"]["road"]["phone"] == [str(path) for path in phone_paths]
     assert checks["editor_renders_complete"]["rendered"] == 2
+    assert checks["unique_editor_frames"]["verdict"] == "PASS"
+    assert checks["editor_weather_pairs"]["verdict"] == "PASS"
     assert exposure["frames_checked"] == 4
+    assert exposure["verdict"] == ("FAIL" if failures else "PASS")
     assert exposure["failing_count"] == len(failures)
     assert [row["frame"] for row in exposure["failing"]] == failures
     assert unique["frames_checked"] == 2
@@ -200,6 +215,11 @@ def test_unreadable_phone_capture_refreshes_report(tmp_path, capture, damage, di
     assert failure["relative_path"] == relative
     assert failure["frame"] == f"phone {relative}"
     assert diagnosis in failure["error"]
+    unique = checks["unique_phone_frames"]
+    assert unique["verdict"] == "FAIL"
+    assert unique["frames_checked"] == 1
+    assert unique["duplicate_groups"] == 0
+    assert unique["read_errors"] == [{"path": relative, "error": failure["error"]}]
     assert sum(row["ok"] for row in exposure["worst_p50"]) == 3
     report = md_path.read_text(encoding="utf-8")
     assert "Overall: **FAIL**" in report

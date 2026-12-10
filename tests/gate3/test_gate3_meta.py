@@ -124,11 +124,16 @@ def test_no_duplicates(tmp_path):
 
 
 def test_evidence_check_unique_frames(tmp_path):
+    from PIL import Image
+
     ge = load("gate3_evidence")
     a, b, c = tmp_path / "a.png", tmp_path / "b.png", tmp_path / "c.png"
-    a.write_bytes(b"1"); b.write_bytes(b"1"); c.write_bytes(b"2")
+    Image.new("RGB", (6, 4), "gray").save(a)
+    b.write_bytes(a.read_bytes())
+    Image.new("RGB", (4, 6), "gray").save(c)
     r = ge.check_unique_frames({"phone a": a, "phone b": b, "phone c": c})
     assert r["verdict"] == "FAIL" and r["duplicate_groups"] == 1
+    assert r["duplicates"][0]["frames"] == ["phone a", "phone b"]
     assert ge.check_unique_frames({"phone a": a, "phone c": c})["verdict"] == "PASS"
 
 
