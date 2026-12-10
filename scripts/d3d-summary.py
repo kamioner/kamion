@@ -56,6 +56,22 @@ def read_plan_report(payload):
     return report
 
 
+def report_identity(report):
+    inputs = report.get("inputs_sha256")
+    if "inputs_sha256" not in report.duplicate_keys and isinstance(inputs, JsonObject):
+        source_files = ("run.json", "frames.csv")
+        digests = tuple(inputs.get(name) for name in source_files)
+        if inputs.duplicate_keys.isdisjoint(source_files) and all(
+            isinstance(digest, str) and re.fullmatch(r"[0-9a-fA-F]{64}", digest)
+            for digest in digests
+        ):
+            return ("trace", *(digest.lower() for digest in digests))
+
+    # B-547: archiwalne raporty porównujemy po treści niezależnie od formatowania.
+    body = json.dumps(report, sort_keys=True, separators=(",", ":"))
+    return ("report", hashlib.sha256(body.encode("ascii")).hexdigest())
+
+
 def is_finite_number(value):
     return type(value) is int or (type(value) is float and math.isfinite(value))
 
@@ -435,9 +451,7 @@ def main():
             report = read_plan_report(payload) if plan else json.loads(payload)
             api, verdict, build_label, target_fps, *metrics = read_measurement(report)
             if plan:
-                # Pełna treść raportu, niezależnie od nazwy katalogu i formatowania JSON.
-                body = json.dumps(report, sort_keys=True, separators=(",", ":"))
-                report_digest = hashlib.sha256(body.encode("ascii")).hexdigest()
+                identity = report_identity(report)
         except (OSError, ValueError, RecursionError) as error:
             detail = f"BŁĄD: {report_path} ({type(error).__name__}: {error})"
             detail = " ".join(detail.splitlines()).replace("|", "&#124;")
@@ -486,13 +500,13 @@ def main():
                             window_errors.append(f"BŁĄD: {report_path} ({run}, {target_fps} FPS): {error}.")
                         else:
                             mode_windows.setdefault(target_fps, []).append((run, api_key, window_settings))
-                runs = report_groups.setdefault(report_digest, []) if plan else []
+                if target_fps in plan:
+                    mode_displays.setdefault(target_fps, []).append((run, api_key, display_settings))
+                runs = report_groups.setdefault(identity, []) if plan else []
                 if not runs:
                     counts[api_key] += 1
                     mode = mode_counts.setdefault(target_fps, {})
                     mode[api_key] = mode.get(api_key, 0) + 1
-                    if target_fps in plan:
-                        mode_displays.setdefault(target_fps, []).append((run, api_key, display_settings))
                 runs.append(run)
                 if build_label is None:
                     unlabeled_count += 1
@@ -558,9 +572,13 @@ def main():
         print(f"Ostrzeżenie: liczba błędnych raportów pc-report.json pominiętych w pokryciu A/B: {report_errors}.")
     for error in sample_errors:
         print(error)
-    for runs in report_groups.values():
+    for (kind, *_), runs in report_groups.items():
         if len(runs) > 1:
-            print("Ostrzeżenie: identyczne raporty pc-report.json liczone raz w pokryciu A/B: " + ", ".join(runs))
+            description = (
+                "raporty z tego samego śladu (SHA-256 run.json i frames.csv)"
+                if kind == "trace" else "identyczne raporty pc-report.json"
+            )
+            print(f"Ostrzeżenie: {description} liczone raz w pokryciu A/B: " + ", ".join(runs))
     print("Pokrycie A/B: " + format_coverage(counts))
     incomplete_modes = report_mode_coverage(mode_counts, plan)
     display_statuses = report_settings_agreement(

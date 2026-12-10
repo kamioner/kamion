@@ -6484,3 +6484,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 722/722 z jednym ostrzeżeniem Welch. Raport WYNIKI.md i dowody skopiowane do centralnych artefaktów codex-b922-s25 i sprawdzone przez SHA-256. Kafle do odświeżenia — 0.
 - Następny krok dla lidera po publikacji #12 i zajęciu slotu: `pwsh scripts/g3-poses.ps1 -Exe $developmentExe -Tier High -Only 1 -Lighting clear,overcast`. Weryfikacja oryginału i dwóch kopii logu według WYNIKI.md.
+
+## 2026-12-10 — B-925 (codex-b925-s25)
+- Krok 1. Audyt ADR 0291, HANDOVER i raportu rundy 263 oraz próba CLI potwierdziły lukę. Ponowna analiza dała D3D12 2/2, kod 0. Z jednym śladem i z kopią JSON było 1/2, kod 2.
+- Następny krok po wdrożeniu deduplikacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
+
+- Krok 2. Plan liczy parę SHA-256 plików wejściowych raz, zachowuje regułę B-547 dla archiwów oraz porównuje konfigurację każdego ważnego katalogu. Zaktualizowano ADR 0291. Pytest d3d-summary: 368 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Sonda przed/po potwierdziła pięć wariantów. Dwie kolejności ponownej analizy: D3D12 2/2 i kod 0 → 1/2 i kod 2. Niezależna próba: 2/2 i kod 0 z widocznym FAIL. Obejrzano oba PNG z CLI.
+- Krok 3, testy. D3D i analizator PC 626/626, GIS 77/77, perf 288/288, audio 722/722 z ostrzeżeniem Welch.
+- Następny krok po zapisie raportu: Copy-Item -Path 'artifacts/codex-b925-s25/*.txt','artifacts/codex-b925-s25/*.png','artifacts/codex-b925-s25/*.log','artifacts/codex-b925-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b925-s25' -Force.
+
+- Krok 4. Raport WYNIKI.md, logi oraz PNG opublikowano w centralnym katalogu `artifacts/codex-b925-s25`. Skróty 18 kopii i wszystkie odsyłacze sprawdzono. Kafle do odświeżenia — 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b925-s25`, potem `& $wg -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=2` dla zestawu niezależnego i ponownej analizy według WYNIKI.md.
