@@ -6465,3 +6465,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Pytest z katalogu `tools/perf`: 288 zaliczonych, kod 0.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 7. Audio przez test-audio.ps1: 722 zaliczone, jedno ostrzeżenie Welch z istniejącego testu. Osobna próba CLI przez wgpy.cmd, z powtórzeniem obu pól i ponowieniem na tym samym --out, zastąpiła PASS werdyktem INVALID i dała kod 2.
+- Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-b920-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
