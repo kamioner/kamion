@@ -6307,3 +6307,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Obejrzano cztery PNG: kontrolę, wariant layer=-1 i archiwum High clear/overcast. Sonda powtarzalna po SHA-256. Pytest 107 zaliczonych w 63,62 s, kod 0, cztery bramki budżetowe w zestawie.
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r253-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`
+
+- Krok 4. Opublikowano WYNIKI.md z B-905, TOP-20 oraz dowodami. Kopia centralna zweryfikowana SHA-256 dla 39 plików. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b905-odbior, po wdrożeniu i zgodnie z WYNIKI.md.
