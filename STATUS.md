@@ -6234,3 +6234,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda CLI na archiwalnych High clear i overcast: L16 zmienia clipping 0,00% → 100,00% w obu pogodach przy kodzie 0. RGB16 i kryjący RGBA16 zachowują metryki L8, a duplikaty L8/L16 są poprawnie odrzucane.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b423.py tests/gis/test_light_metrics_b525.py tests/gis/test_light_metrics_b592.py tests/gis/test_light_metrics_b658.py tests/gis/test_light_metrics_b698.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz oględziny plansz.
+
+- Krok 3. Obejrzano obie plansze High. Zaliczone 175 testów offline, w tym cztery zestawy budżetowe GIS. Przeszukano 1416 centralnych raportów, w tym 246 poprzednich rund. Porównano komplet metryk kontroli i zdrowej pogody.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r249-s25/proba.py artifacts/codex-backlog-r249-s25/powtorzenie 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/swiatlo/wejscie'`, następnie publikacja i kontrola skrótów.
