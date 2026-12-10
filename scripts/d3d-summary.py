@@ -164,7 +164,7 @@ def read_frames_over_100(metrics, frame):
         if (value > 100) != (rank > frames_at_or_below_100):
             raise ValueError(f"{field}.count = {count} z {frames} klatek jest sprzeczny z "
                              f"metrics.frame_ms.{name} = {value} ms "
-                             f"(ranga {rank}, klatki ≤100 ms: {frames_at_or_below_100})")
+                             f"(ranga {rank}, klatki do 100 ms włącznie: {frames_at_or_below_100})")
     return count
 
 

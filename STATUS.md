@@ -6650,3 +6650,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg -n 'read_frames_over_100|test_plan_checks_frames_over_100' scripts/d3d-summary.py tests/scripts/test_d3d_summary.py`.
 - Dodano całkowitą rangę nearest-rank i testy granic dla p50/p95/p99. Obie próby z ADR 0291 dają kod 2 i 1/1 + 0/1, trzy kontrole zachowują kod 0. D3D 405 passed, budżety GIS 77 passed, tools/perf 298 passed.
 - Następny krok: `Get-Content artifacts/codex-b943-s25/dowody/test-audio.txt -Tail 10`, przygotować plansze z wyników CLI i WYNIKI.md.
+- Pierwsze wywołanie CLI po zmianie ujawniło błąd kodowania cp1250 dla znaku ≤ w diagnozie. Zastąpiono go polskim opisem. Powtórka przy domyślnym kodowaniu Windows potwierdziła właściwe kody i pokrycie wszystkich 5 prób.
+- Następny krok: `Get-Content artifacts/codex-b943-s25/dowody/po-count-50.txt` i przygotowanie plansz oraz raportu.
