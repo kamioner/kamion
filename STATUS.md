@@ -6591,3 +6591,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dodano regresję dziewięciu typów wejścia w trzech trybach oraz trzy poprawne kontrole na stacji 90 m. Przed poprawką 27 oczekiwanych niepowodzeń i 3 poprawne kontrole.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py`.
+
+- Krok 3. Eksporter sprawdza typ JSON znacznika przed wyborem startu i zapisem. Dopisano kontrakt do ADR 0231. Katalog i kontrola startu: 320 testów zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b936-s25/proba.py`, po zapisaniu sondy na kopiach danych.
