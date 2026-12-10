@@ -6707,3 +6707,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-948, krok 3. Kontrast i GIS 191/191. Sonda potwierdziła zgodność wyników L8, RGB8, L16 i RGB16 w High clear/overcast. Obejrzano oba PNG, L16 ma Y′ 2,000 w obu pogodach.
 - Następny krok: `Push-Location tools/perf`, `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`, `Pop-Location`, następnie `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- B-948, krok 4. Perf 298/298, audio 722/722 z jednym ostrzeżeniem okna Welcha. Opublikowano WYNIKI.md, zweryfikowano 102 kopie po SHA-256 i 11 odnośników. Unity i kafle: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b948-s25`, potem kontrola High clear/overcast według `artifacts/codex-b948-s25/WYNIKI.md`.
