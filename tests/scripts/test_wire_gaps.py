@@ -829,3 +829,72 @@ def test_require_wire_accepts_measurable_dark_wire(camera_folders):
     assert measured["gaps_gt2px"] == measured["gaps_alpha"] == 1
     assert measured["bright_bg_wire_px"] == 0
     assert measured["gaps_bright_bg"] is None
+
+
+@pytest.mark.parametrize("background", [150, 193], ids=["clear", "overcast"])
+@pytest.mark.parametrize("comparison", ["on-on", "on-solid"])
+def test_require_wire_uses_native_identity_for_camera_selection(camera_folders, background, comparison):
+    folders = camera_folders.values()
+    first = camera_folders["on"] / "a-gap.png"
+    second = (
+        camera_folders["on"] / "b-good.png" if comparison == "on-on"
+        else camera_folders["solid"] / "a-gap.png"
+    )
+    with Image.open(first) as frame:
+        rgb = frame.convert("RGB")
+    rgb.putpixel((0, 0), (background, 180, 180))
+    rgb.save(first)
+    samples = np.asarray(rgb, dtype=np.uint16) * 257
+    save_png16(second, samples)
+
+    # Exact expansion of the RGB8 frame is still a copy.
+    mixed = run_cli(folders, "--require-wire")
+    assert mixed.returncode == 1
+    assert str(first) in mixed.stderr and str(second) in mixed.stderr
+
+    # An exact RGB16 copy is also rejected when neither frame is an RGB8 expansion.
+    samples[0, 0, 0] ^= 1
+    save_png16(first, samples)
+    save_png16(second, samples)
+    exact = run_cli(folders, "--require-wire")
+    assert exact.returncode == 1
+    assert exact.stderr == mixed.stderr
+    assert exact.stdout == mixed.stdout
+
+    samples[0, 0, 0] ^= 1
+    save_png16(second, samples)
+    plain = run_cli(folders)
+    distinct = run_cli(folders, "--require-wire")
+    assert plain.returncode == distinct.returncode == 0
+    assert plain.stderr == distinct.stderr == ""
+    assert len(distinct.stdout.splitlines()) == 2
+    assert distinct.stdout == plain.stdout
+
+
+@pytest.mark.parametrize("distinct_role", ["off", "solid"])
+def test_require_wire_uses_native_identity_for_full_triple(camera_folders, distinct_role):
+    for folder in camera_folders.values():
+        source = folder / "a-gap.png"
+        (folder / "b-good.png").write_bytes(source.read_bytes())
+    folder = camera_folders[distinct_role]
+    with Image.open(folder / "a-gap.png") as frame:
+        samples = np.asarray(frame.convert("RGB"), dtype=np.uint16) * 257
+    save_png16(folder / "b-good.png", samples)
+
+    exact = run_cli(camera_folders.values(), "--require-wire")
+    assert exact.returncode == 1
+    assert "duplicate decoded RGB on/off/solid triple across cameras" in exact.stderr
+    for role, role_folder in camera_folders.items():
+        for camera in ("a-gap", "b-good"):
+            assert f"{role} PNG: {role_folder / (camera + '.png')}" in exact.stderr
+
+    samples[0, 0, 0] ^= 1
+    save_png16(folder / "b-good.png", samples)
+    distinct = run_cli(camera_folders.values(), "--require-wire")
+    assert distinct.returncode == 1
+    assert distinct.stdout == exact.stdout == ""
+    assert distinct.stderr.strip() == (
+        "duplicate decoded RGB on frame across cameras: "
+        f"a-gap: on PNG: {camera_folders['on'] / 'a-gap.png'}; "
+        f"b-good: on PNG: {camera_folders['on'] / 'b-good.png'}"
+    )

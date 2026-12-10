@@ -19,27 +19,26 @@ Each camera needs all three complete PNGs with valid chunk CRCs, matching pixel 
 Missing, unreadable, transparent or mismatched frames are reported to stderr and the affected camera is skipped.
 The command exits with status 1 if any camera fails validation or no cameras are discovered.
 --require-wire also returns status 1 if any checked camera has no measurable wire sample.
-In that mode, identical decoded RGB in on and solid invalidates the camera before measurement.
-Identical on dimensions and decoded RGB across camera IDs invalidate every camera in the group,
-including copies of complete triples.
+In that mode, identity uses native RGB samples, with exact RGB8 expansions treated as RGB8.
+Identical on and solid frames invalidate the camera before measurement. Identical on frames across
+camera IDs invalidate every camera in the group, including copies of complete triples.
 Valid triples are reported even when their sample is empty.
 Usage: uv run --project tools/worldgen --with scipy python scripts/wire_gaps.py [--require-wire] <dir_on> <dir_off> <dir_solid> [cam ...]
 """
 import argparse
-import hashlib
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageChops
+from PIL import Image
 from scipy import ndimage as ndi
 
 try:
-    from png_opacity import has_transparent_pixels
+    from png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
     from png_structure import validate_png_chunks
 except ModuleNotFoundError:
-    from scripts.png_opacity import has_transparent_pixels
+    from scripts.png_opacity import has_transparent_pixels, is_16bit_png, native_rgb_signature
     from scripts.png_structure import validate_png_chunks
 
 LUMA_SCALE = 10_000
@@ -66,6 +65,7 @@ def luminance_units(image):
 
 def _read_frames(on, off, solid, *, require_wire):
     frames = {}
+    signatures = {}
     for role, path in {"on": on, "off": off, "solid": solid}.items():
         try:
             with path.open("rb") as stream:
@@ -75,10 +75,14 @@ def _read_frames(on, off, solid, *, require_wire):
                     frame.load()
                     transparent = has_transparent_pixels(frame, stream, path)
                     if not transparent:
+                        native_16bit = require_wire and is_16bit_png(stream)
                         if frame.mode == "P" and "transparency" in frame.info:
                             # Pillow expects palette transparency to go through RGBA.
                             frame = frame.convert("RGBA")
-                        frames[role] = frame.convert("RGB")
+                        rgb = frame.convert("RGB")
+                        if require_wire:
+                            signatures[role] = native_rgb_signature(rgb, path, native_16bit)
+                        frames[role] = rgb
         except (OSError, EOFError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
             raise FrameReadError(f"cannot read {role} PNG: {path}: {error}") from error
         if transparent:
@@ -86,13 +90,14 @@ def _read_frames(on, off, solid, *, require_wire):
     if not (frames["on"].size == frames["off"].size == frames["solid"].size):
         sizes = ", ".join(f"{role}={frame.width}x{frame.height}" for role, frame in frames.items())
         raise FrameSizeMismatch(f"frame dimensions differ: {sizes}")
-    if require_wire and ImageChops.difference(frames["on"], frames["solid"]).getbbox() is None:
+    if require_wire and signatures["on"] == signatures["solid"]:
         raise DuplicateWireFrames(f"identical decoded RGB in on PNG: {on} and solid PNG: {solid}")
-    return frames
+    return frames, signatures
 
 
 def measure(on, off, solid, *, require_wire=False):
-    return _measure_frames(_read_frames(on, off, solid, require_wire=require_wire))
+    frames, _ = _read_frames(on, off, solid, require_wire=require_wire)
+    return _measure_frames(frames)
 
 
 def _measure_frames(frames):
@@ -191,15 +196,14 @@ def main():
             status = 1
             continue
         try:
-            images = _read_frames(*frames.values(), require_wire=args.require_wire)
+            images, signatures = _read_frames(*frames.values(), require_wire=args.require_wire)
         except (FrameReadError, FrameSizeMismatch, DuplicateWireFrames) as error:
             print(f"{cam}: {error}", file=sys.stderr)
             status = 1
             continue
         if args.require_wire:
-            # Keep compact fingerprints in role order and compare decoded content, including dimensions.
-            signature = tuple((image.size, hashlib.sha256(image.tobytes()).digest()) for image in images.values())
-            on_groups.setdefault(signature[0], {})[cam] = (signature, frames)
+            triple = tuple(signatures[role] for role in directories)
+            on_groups.setdefault(signatures["on"], {})[cam] = (triple, frames)
         results.append((cam, _measure_frames(images)))
 
     duplicates = set()
