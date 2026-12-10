@@ -6449,3 +6449,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone 167 testów pomiaru A/B i wymaganych czterech bramek GIS oraz 288 testów perf. Zestaw audio przez zlecony skrypt jest w toku.
 - Następny krok: `Get-Content artifacts/codex-b919-s25/dowody/pytest-audio.log -Tail 10`, uzupełnić WYNIKI.md i opublikować kopię dowodów w katalogu zadania.
+
+- Krok 6. Audio: 722 testy zaliczone, jedno ostrzeżenie o rozmiarze okna Welcha. Raport, pomiary, logi i cztery PNG skopiowano do centralnego `artifacts/codex-b919-s25/` i porównano SHA-256 kopii.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b919-s25/WYNIKI.md'` i wykonać opisany odbiór High clear/overcast na istniejącym imporcie Dojlid. Kafle do odświeżenia: lista pusta.
