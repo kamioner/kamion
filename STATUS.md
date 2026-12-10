@@ -6521,3 +6521,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Format i N-2 165/165, osobny przebieg zacieków 90/90, audio 722/722 z ostrzeżeniem Welch. Powtórzono próby po przygotowaniu wejść z czterech oryginałów o potwierdzonym SHA-256. Porównania oryginałów dały 0 i `complete / 2+2` w obu pogodach.
 - Następny krok: `Get-Content artifacts/codex-b924-s25/pytest-png.log -Tail 10`, uzupełnić raport o wynik kontroli pozostałych odbiorców walidatora i skopiować dowody.
+
+- Krok 8. Raport, źródła, sonda i plansze trafiły do centralnych artefaktów `codex-b924-s25`. Zweryfikowano 140 kopii przez SHA-256 i 18 odsyłaczy. Części obrazowe plansz przed i po mają identyczne piksele.
+- Następny krok: `Get-Content artifacts/codex-b924-s25/pytest-png.log -Tail 10` po zakończeniu rozszerzonego przebiegu, następnie zaktualizować raport.
