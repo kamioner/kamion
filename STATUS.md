@@ -6954,3 +6954,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r293-s25
 - Przeczytano zasady, standard 06, HANDOVER i raport rundy 292. Baza audytu 12fcac235.
 - Następny krok: g --files tools/refs tools/telemetry tools/perf scripts oraz deduplikacja względem centralnych raportów.
+- Wytypowano odczyt indeksu audytu mapy. ADR 0074, historia i centralne raporty rozróżniają B-849, B-853 i B-913. Sonda sprawdzi BOM i brak nagłówka id.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r293-s25/proba.py --archive 'C:/Users/matma/Documents/Claude/kamion/artifacts' --output artifacts/codex-backlog-r293-s25/dowody/sonda`.
