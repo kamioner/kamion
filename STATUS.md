@@ -6875,3 +6875,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sondy CLI potwierdziły utratę przerwy 20 px po przecięciu śladów oraz całkowicie czarny JPG przy odczycie testowego GeoTIFF RGB16. Oba warianty dały kod 0. Lokalny raster C ma trzy pasma uint8.
 - Następny krok: uruchomić przez wgpy.cmd: -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py, potem zestawy obu narzędzi i przegląd PNG.
+
+- Krok 4. GIS 77/77, przewody i audyt mapy 303/303. Obejrzano dwie plansze sond i cztery plansze archiwalne High clear/overcast. Przygotowano WYNIKI.md i kryteria odbioru B-961/B-962.
+- Następny krok: Copy-Item -Path artifacts/codex-backlog-r286-s25/WYNIKI.md,artifacts/codex-backlog-r286-s25/proba.py -Destination C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r286-s25, następnie skopiować dowody sond, logi i inwentarz oraz porównać SHA-256.
