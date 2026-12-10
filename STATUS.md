@@ -6498,3 +6498,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Raport WYNIKI.md, logi oraz PNG opublikowano w centralnym katalogu `artifacts/codex-b925-s25`. Skróty 18 kopii i wszystkie odsyłacze sprawdzono. Kafle do odświeżenia — 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b925-s25`, potem `& $wg -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=2` dla zestawu niezależnego i ponownej analizy według WYNIKI.md.
+
+## 2026-12-10 — backlog offline, runda 265
+- Krok 1. Sprawdzono czystą gałąź codex-backlog-r265-s25, instrukcje repozytorium i raport rundy 264. B-928 jest pierwszym numerem tej rundy.
+- Następny krok: `rg -n 'def |add_argument' scripts/road-sky-metrics.py scripts/map-audit-near.py tools/pcperf/sweep/analyze.py`.
