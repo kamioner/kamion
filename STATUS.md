@@ -6915,3 +6915,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b967-s25
 - Przeczytano zasady, ADR 0060 i rundę 289. HANDOVER, raporty i historia kodu potwierdzają, że B-967 nadal jest otwarte. D38 agreguje kamery na pełnej precyzji, ale porównanie korzysta tylko z ogólnego zbioru zmierzonych kadrów.
 - Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.
+- Regresja przed poprawką: 6 oczekiwanych porażek przez brak `grass_comparison`; kontrakt obejmuje też dwa kadry wyświetlane jako 2,00%, z których wyłącznie udział tuż powyżej granicy kwalifikuje się do średniej.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.
