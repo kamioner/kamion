@@ -6488,3 +6488,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-10 — B-925 (codex-b925-s25)
 - Krok 1. Audyt ADR 0291, HANDOVER i raportu rundy 263 oraz próba CLI potwierdziły lukę. Ponowna analiza dała D3D12 2/2, kod 0. Z jednym śladem i z kopią JSON było 1/2, kod 2.
 - Następny krok po wdrożeniu deduplikacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
+
+- Krok 2. Plan liczy parę SHA-256 plików wejściowych raz, zachowuje regułę B-547 dla archiwów oraz porównuje konfigurację każdego ważnego katalogu. Zaktualizowano ADR 0291. Pytest d3d-summary: 368 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
