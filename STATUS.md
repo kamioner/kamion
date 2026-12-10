@@ -6753,3 +6753,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy A/B zacieków i cztery wymagane pliki GIS przeszły przez wgpy.cmd: 167 zaliczonych, kod 0, 118,49 s. Inwentarz obejmuje 1500 raportów, w tym 277 rund 3–279.
 - Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r280-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
+
+- Krok 4. Opublikowano WYNIKI.md z B-952 i TOP-20 rundy 280 oraz reproduktor, PNG i logi. Zweryfikowano SHA-256 75 kopii i 14 odnośników. Odbiór Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r280-s25/WYNIKI.md'`, zlecić B-952 i wykonać opisany odbiór High clear/overcast po poprawce.
