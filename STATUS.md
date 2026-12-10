@@ -6186,3 +6186,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Ponowienie QA/GIS zaliczyło 247 testów, w tym obie konfiguracje palety, ścisłe światło i wszystkie cztery budżety. Perf 288 oraz audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano centralnie. Zweryfikowano SHA-256 i odnośniki.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b898-s25`, potem kontrola Unity według `artifacts/codex-b898-s25/WYNIKI.md`. Żaden kafel nie wymaga odświeżenia.
+
+## codex-backlog-r247-s25 · nowe luki offline
+
+- Krok 1. Zweryfikowano gałąź i reguły oraz przeczytano rundę 246. ADR 0060 i historia walidatora opisują kolejność i rozmiar PLTE. Sprawdzam osobno powiązanie indeksów obrazu z liczbą rzeczywistych wpisów palety.
+- Następny krok po przygotowaniu sondy to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r247-s25/proba.py`.
+
+- Krok 2. Sonda B-899 na kopiach archiwalnych High potwierdziła 2/2 błędne zaliczenia N-2. Usunięcie jednego używanego wpisu PLTE przy stałym IDAT poczerniło 68 015 pikseli clear i 61 730 overcast.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, deduplikacja oraz oględziny plansz.
+
+- Krok 3. Scalono main do gałęzi zadania. Zachowano oba wpisy STATUS, w tym odbiór B-898 i wyniki WIP rundy 247.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r247-s25/proba.py artifacts/codex-backlog-r247-s25/dowody/sonda-po-scaleniu`.
+
+- Krok 4. Powtórzenie po scaleniu potwierdziło te same wyniki we wszystkich 6 wariantach i identyczne skróty 2 plansz. Obejrzano High clear i overcast. Sprawdzono 1413 raportów, w tym 244 dostępne poprzednie rundy, oraz kod i historię. B-899 pozostaje otwarte po zamknięciu B-898.
+- Następny krok to `Get-Content artifacts/codex-backlog-r247-s25/dowody/pytest-po-scaleniu.log -Tail 16`, następnie publikacja WYNIKI.md z dowodami.
+
+- Krok 5. Zaliczone 209 testów offline, w tym cztery wymagane pliki budżetowe GIS, walidator PNG i N-2. Opublikowano WYNIKI.md i dowody centralnie. Zweryfikowano SHA-256 48 plików i 18 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 to `Get-Content "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r247-s25/WYNIKI.md"` i zlecenie B-899 według tabeli odbioru.
