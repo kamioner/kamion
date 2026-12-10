@@ -6605,3 +6605,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0103 i 0111, HANDOVER, raporty i historię kodu. Runda 270 odtworzyła B-939. Bieżący kod nadal sumuje liczniki usterek przed walidacją.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_ground_coverage.py -k invalid_defect`.
+
+- Krok 2. Dodano 48 prób typu i obecności pola oraz trzy regresje CLI z rundy 270. Na wersji wyjściowej wszystkie 51 prób kończy się niepowodzeniem.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
