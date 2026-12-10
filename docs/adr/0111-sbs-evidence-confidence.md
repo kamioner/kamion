@@ -100,3 +100,9 @@ Kompozytor wymaga pełnego krycia każdego piksela renderu przed konwersją RGB 
 `compose` przygotowuje wszystkie plansze PNG i `metrics.json` w katalogu tymczasowym na tym samym woluminie co wynik. Dopiero po przygotowaniu całego zestawu podmienia plansze, usuwa stare plansze odrzuconych póz i podmienia metryki. Błąd pary na etapie przygotowania pozostawia wcześniej opublikowane pliki z tymi samymi SHA-256. Pełne wykluczenie pikseli daje kod 1 i wskazuje kamerę oraz panel `photo` lub `render`.
 
 Próbki o zbyt małym pokryciu nadal mogą otrzymać status `INSUFFICIENT_SAMPLE_PIXELS`. Brak pliku renderu zachowuje dotychczasową publikację diagnostyczną i kod 2 w trybie ścisłym.
+
+## Integralność gotowej planszy SBS (B-904)
+
+Kompozytor zapisuje `sheet_sha256` w rekordzie pary po zakodowaniu planszy PNG w katalogu tymczasowym. Eksporter sprawdza SHA-256 kopii przygotowanej do publikacji. Niezgodny lub niepoprawny zapis blokuje planszę standardową lub diagnostyczną C. Raport wskazuje przebieg, stan, kamerę i przyczynę, a przy rozbieżności podaje oba skróty. Ponowny eksport usuwa wcześniejszą publiczną kopię zablokowanego PNG.
+
+Archiwalne metryki bez pola `sheet_sha256` zachowują dostęp do planszy z `sheet_binding_status: UNVERIFIED`, jeśli przejdą kontrolę źródeł z B-806. Raport zachowuje zapisany werdykt D51 i treść recenzji. Potwierdzenie dopasowania recenzji do pikseli wymaga opublikowanej planszy ze zweryfikowanym SHA-256 oraz zgodności zdjęcia i renderu z recenzją.

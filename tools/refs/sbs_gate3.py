@@ -563,7 +563,6 @@ def _stage_composition(render_dir, staging, include_rejected, historical, inputs
         rh=np.array(m['render']['histogram_32'],dtype=float); rh/=rh.sum()
         m['landmarks']=landmark_report(annotations,{**r,'comparison_sha256':hashlib.sha256((ROOT/r.get('comparison_photo',r['photo'])).read_bytes()).hexdigest()},m['render_sha256'],right.size)
         m['histogram_l1_distance']=round(float(np.abs(ph-rh).sum()),5)
-        metrics.append(m)
         height=round(470*r['height']/r['width'])
         sheet=Image.new('RGB',(960,height+210),'#202020')
         d=ImageDraw.Draw(sheet)
@@ -597,7 +596,10 @@ def _stage_composition(render_dir, staging, include_rejected, historical, inputs
             points=[(24+i*28,height+198-float(value)/peak*65) for i,value in enumerate(hist)]
             d.line(points,fill=color,width=2)
         d.text((24,height+119),'sRGB luma histogram: blue PHOTO / orange RENDER (32 bins, normalized)',fill='white')
-        save_png(sheet,staging/(r['camera']+'.png'))
+        sheet_path = staging / (r['camera'] + '.png')
+        save_png(sheet, sheet_path)
+        m['sheet_sha256'] = hashlib.sha256(sheet_path.read_bytes()).hexdigest()
+        metrics.append(m)
     write(staging/'metrics.json',{'schema':'kamion/sbs-metrics/2','metric_definition':DEFINITION,'photometry_sha256':photometry_hash,'pairs':metrics,'missing_renders':missing,'rejected_poses':rejected,'render_captures':captures,'provenance_status':provenance,'provenance_warnings':warnings,'landmarks_sha256':landmark_hash,'gate_status':'UNVERIFIED',
           'cameras_sha256':camera_hash})
     return metrics, missing, rejected

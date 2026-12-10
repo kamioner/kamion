@@ -212,6 +212,9 @@ def test_fatal_pair_preserves_publication(tmp_path, excluded_panel, order):
     assert all(updated[name] != published[name] for name in published)
     pairs = sbs.read(existing / 'metrics.json')['pairs']
     assert [pair['photometry']['status'] for pair in pairs] == ['UNREVIEWED', 'INSUFFICIENT_SAMPLE_PIXELS']
+    assert {pair['camera'] + '.png': pair['sheet_sha256'] for pair in pairs} == {
+        name: digest for name, digest in updated.items() if name.endswith('.png')
+    }
 
 
 def test_all_committed_poses_have_explicit_confidence_and_j1_is_quarantined():
