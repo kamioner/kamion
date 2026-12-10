@@ -6617,3 +6617,30 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md, propozycje wpisów i instrukcję odbioru. Sprawdzono JS w dwóch raportach, 15 odsyłaczy i SHA-256 30 plików. Świeże Unity High clear/overcast na #12 pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b938-s25`, potem kontrola według WYNIKI.md.
+
+- B-940, krok 1. Sprawdzono gałąź, HANDOVER, raporty i walidator. Jedyny raport z B-940 to runda 271. PLTE dla typów 0 i 4 nie jest sprawdzane.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b940-s25/proba.py przed` po zapisaniu sondy.
+
+- B-940, krok 2. Próba bazowa zakończona: 18 wywołań CLI. Wszystkie 4 podmiany L/LA z paletą miały kod 0 i pokrycie 2/2. Wadliwe CRC wykryto w obu pogodach.
+- Następny krok po dopisaniu testów: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_png_structure.py -k grayscale`.
+
+- B-940, krok 3. Regresja odtworzona w pytest dla wszystkich 7 par typu i głębi. Poprawne szare PNG i diagnostyka uszkodzonego CRC przeszły przed ostatnią asercją.
+- Następny krok po poprawce: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
+
+- B-940, krok 4. Walidator odrzuca PLTE dla typów 0 i 4 po sprawdzeniu CRC. Dodano aneks ADR 0060. Pakiet testów walidatora i jego klientów: 709/709.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b940-s25/proba.py po`.
+
+- B-940, krok 5. Po zmianie 18/18 prób CLI, w tym 4/4 wadliwych podmian odrzuconych z kodem 2. Obejrzano cztery plansze High clear/overcast przed i po.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- B-940, krok 6. Cztery wskazane zestawy budżetowe GIS: 77/77, kod 0.
+- Następny krok: `Push-Location tools/perf; try { & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider } finally { Pop-Location }`.
+
+- B-940, krok 7. Testy uruchomione z katalogu tools/perf: 298/298, kod 0.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- B-940, krok 8. Testy audio: 722/722, kod 0. Welch zgłosił jedno ostrzeżenie o dopasowaniu rozmiaru okna do długości próbki.
+- Następny krok po zapisaniu raportu: `Get-Content artifacts/codex-b940-s25/WYNIKI.md`, następnie kopia dowodów i porównanie SHA-256.
+
+- B-940, krok 9. Opublikowano WYNIKI.md z czterema obejrzanymi planszami i instrukcją odbioru Unity. Sprawdzono 17 linków oraz SHA-256 158 plików po skopiowaniu dowodów. Odbiór offline PASS. Kafle 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b940-s25`, potem kontrola Unity według WYNIKI.md.
