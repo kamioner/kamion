@@ -6532,3 +6532,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, kod i centralne raporty. Na kopii czterech punktów D83 mieszana seria nadal daje kod 0 i pełne dopasowanie. Zapisano próby przed zmianą.
 - Następny krok po wdrożeniu kontroli API: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests/test_sweep_analyze.py`.
+
+- Krok 2. Analizator raportuje rodziny API, porównuje raport ze źródłowym run.json i blokuje oba modele przy konflikcie. Dodano regresje CLI i opis kontraktu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

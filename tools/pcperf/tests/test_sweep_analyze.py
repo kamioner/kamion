@@ -68,6 +68,77 @@ def read_fit(path):
                       parse_constant=invalid_constant)
 
 
+@pytest.mark.parametrize(("scenario", "api_status", "reason"), [
+    ("same_family", "CONSISTENT", None),
+    ("mixed_last", "MIXED", "mixed_graphics_api"),
+    ("mixed_first", "MIXED", "mixed_graphics_api"),
+    ("missing", "UNVERIFIED", None),
+    ("report_only", "CONSISTENT", None),
+    ("run_only", "CONSISTENT", None),
+    ("disagreement", "MISMATCH", "graphics_api_metadata_mismatch"),
+])
+def test_sweep_graphics_api(tmp_path, scenario, api_status, reason):
+    root = tmp_path / "series"
+    d3d11 = "Direct3D 11.0 [level 11.1]"
+    d3d12 = "Direct3D 12 [level 12.1]"
+    expected_apis = []
+    for point, tris, draws in [("a", 1, 1), ("b", 2, 1), ("c", 1, 2), ("d", 3, 2)]:
+        mixed = (scenario, point) in {("mixed_last", "d"), ("mixed_first", "a")}
+        frame = 2 + 3 * tris + 4 * draws
+        make_report(root, point, tris=tris, draws=draws, frame=frame + 12 if mixed else frame)
+        folder = root / "runs" / f"{point}__unc-High"
+        report_path = folder / "pc-report.json"
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        report_api, run_api = (d3d12, d3d12) if mixed else (d3d11, " direct3d 11 ")
+        if point == "d":
+            if scenario == "missing":
+                report_api = run_api = None
+            elif scenario == "report_only":
+                run_api = None
+            elif scenario == "run_only":
+                report_api = None
+            elif scenario == "disagreement":
+                run_api = d3d12
+        if report_api is not None:
+            report["system"] = {"graphicsApi": report_api}
+        report_path.write_text(json.dumps(report), encoding="utf-8")
+        if run_api is not None:
+            (folder / "run.json").write_text(json.dumps({"system": {"graphicsApi": run_api}}), encoding="utf-8")
+        expected_apis.append((report_api or (run_api or "UNVERIFIED").strip(),
+                              (run_api or "UNVERIFIED").strip()))
+    (root / "contention.json").write_text('{"windows": []}', encoding="utf-8")
+
+    analyzer = Path(__file__).resolve().parents[1] / "sweep" / "analyze.py"
+    result = subprocess.run([sys.executable, "-X", "utf8", "-B", str(analyzer), str(root)],
+                            capture_output=True, encoding="utf-8", check=False)
+    assert result.returncode == (2 if reason else 0), result.stderr
+    with (root / "summary.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert [row["point"] for row in rows] == list("abcd")
+    assert [(row["graphics_api"], row["graphics_api_run"]) for row in rows] == expected_apis
+    assert f"Graphics API: {api_status}" in result.stdout
+    if reason:
+        d3d12_point = "a" if scenario == "mixed_first" else "d"
+        assert f"Graphics API group (D3D12): {d3d12_point}__unc-High" in result.stdout
+        assert "Graphics API group (D3D11):" in result.stdout
+    if scenario == "missing":
+        assert "UNVERIFIED graphics API runs: d__unc-High" in result.stdout
+    if scenario == "disagreement":
+        assert f"d__unc-High: pc-report*.json={d3d11!r}, run.json={d3d12!r}" in result.stdout
+
+    fit = read_fit(root)["High"]
+    for model in (fit, fit["without_contention_filter"]):
+        assert model["graphics_api_status"] == api_status
+        assert model["reason"] == reason
+        assert model["candidates"] == 4
+        if reason:
+            assert (model["n"], model["rank"], model["frame_ms"]) == (0, 0, None)
+            assert model["excluded_by_reason"] == {reason: 4}
+        else:
+            assert (model["n"], model["rank"]) == (4, 3)
+            assert [model["frame_ms"][key] for key in ("a", "b_per_Mtris", "c_per_kdraws")] == pytest.approx([2, 3, 4])
+
+
 @pytest.mark.parametrize(("width", "height", "frame", "status"), [
     (1920, 1080, 16, "VERIFIED"),
     (1280, 720, 16, "MISMATCH"),
