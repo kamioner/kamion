@@ -6782,3 +6782,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. WYNIKI.md i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 143 plików i cele 15 odnośników. Odbiór świeżych klatek Unity pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12 i zebraniu bazy: `git merge --no-ff codex-b952-s25`, następnie sonda High clear/overcast według WYNIKI.md.
+
+## codex-b953-s25
+
+- Krok 1. Sprawdzono zasady, raport rundy 281, ADR 0169/0229/0231/0262/0267, HANDOVER, centralne raporty i historię eksportera. B-953 jest otwarte. Eksporter wciąż konwertuje wartość przez `bool(boundary)`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r281-s25/proba.py' artifacts/codex-b953-s25/dowody/przed --expect current`.
