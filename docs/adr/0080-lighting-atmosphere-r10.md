@@ -211,6 +211,11 @@ pomniejszonym do 640 px ma górną granicę równą udziałowi pikseli innych ni
 Oba udziały odnoszą się do całej powierzchni odpowiedniego okna. Obowiązuje próg ściśle powyżej 50%.
 Medianę liczymy na pomniejszonym RGB, a diagnostyka podaje udział czerni sprzed skalowania.
 
+**B-946.** Granicę pokrycia z B-816 wyznacza teraz udział pikseli, które w natywnym oknie sRGB8
+są jednocześnie nieczarne i mają nasycenie poniżej 14%. Przy udziale najwyżej 50% tryb
+`frames --require-road` wyklucza próbkę asfaltu, zwraca kod 2 i podaje katalog, ID kamery
+oraz udział natywny. Pokrycie i mediana z pomniejszonego kadru nadal uwzględniają maskę nieba.
+
 **B-868.** W `frames --require-road` odcisk do wykrywania kopii uwzględnia wymiary oraz próbki RGB
 w natywnej głębi. Dokładne rozwinięcie RGB8 do RGB16 (`v × 257`) ma ten sam odcisk co RGB8.
 Mediany i pokrycie asfaltu nadal korzystają z odczytu sRGB 8-bit.
