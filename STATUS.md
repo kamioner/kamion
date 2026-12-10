@@ -6653,3 +6653,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 273, krok 3. Zaliczone testy GIS 77/77 i celowane 91/91. Obejrzano cztery plansze High clear i overcast. WYNIKI.md zawiera dwa wiersze backlogu, TOP-20 oraz kontrolę lidera bez odświeżania kafli.
 - Następny krok: Get-Content artifacts/codex-backlog-r273-s25/WYNIKI.md, następnie skopiować artefakty do katalogu centralnego i porównać SHA-256.
+
+- Runda 273, krok 4. Opublikowano WYNIKI.md i dowody w katalogu centralnym. Zgodne SHA-256 dla 86 plików i 19 działających odsyłaczy. Unity i generatory 0, kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r273-s25/WYNIKI.md' i zlecić B-944 oraz B-945 na osobnych gałęziach.
