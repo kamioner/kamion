@@ -6734,3 +6734,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 279, krok 4. Obejrzano obie plansze 960 px. Testy SBS i cztery wymagane pliki budżetowe GIS zakończyły się 327/327 w 89,95 s.
 - Następny krok: `Get-Content artifacts/codex-backlog-r279-s25/dowody/pytest.log -Tail 5`, publikacja WYNIKI.md i porównanie kopii dowodów po SHA-256.
+
+- Runda 279, krok 5. Opublikowano WYNIKI.md z jednym zleceniem B-951 i kryteriami odbioru. Porównano 72 pliki po SHA-256 i sprawdzono 17 linków. Unity i generowanie kafli: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r279-s25/WYNIKI.md'`; zlecić B-951 według sekcji TOP-20.
