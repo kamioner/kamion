@@ -6683,3 +6683,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-946, krok 3. GIS 77/77. Sonda porównała 24 przebiegi przed/po na archiwalnym High i potwierdziła poprawne mediany oraz odrzucenie obu rozmiarów wzoru. Obejrzano obie plansze PNG.
 - Następny krok: `Get-Content artifacts/codex-b946-s25/testy-perf.log,artifacts/codex-b946-s25/testy-audio.log -Tail 4`, następnie publikacja i weryfikacja WYNIKI.md.
+
+- B-946, krok 4. Perf 298/298, audio 722/722 z jednym ostrzeżeniem okna Welch. Raport i dowody opublikowano, 102 pliki sprawdzono po SHA-256, 11 odnośników prowadzi do dowodów. Kafle 0, Unity 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b946-s25` i kontrola High clear/overcast według `artifacts/codex-b946-s25/WYNIKI.md`.
