@@ -6399,3 +6399,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zakończeniu pytest: `Get-Content artifacts/codex-b914-s25/dowody/pytest.log -Tail 10` i publikacja WYNIKI.md.
 - Krok 5. Pytest: 297 zaliczonych w 123,09 s, kod 0. Zestaw objął Gate 1–2 (B-823/B-908) i cztery wymagane pliki GIS. Opublikowano WYNIKI.md z planszami i dowodami. Zweryfikowano SHA-256 130 plików i 15 odnośników. Odbiór offline PASS. Player #12 i świeże kadry UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `& $exe12 -scene DrivingLab -autopilot circle50 -speed 40 -trailer solo -telemetry 1`, następnie ocena oryginałów i kopii oraz visual-QA według WYNIKI.md.
+
+## codex-backlog-r260-s25 · runda 260
+
+- Krok 1. Przeczytano zasady, standard grafiki, HANDOVER i raport rundy 259. Zakres obejmuje propozycje poparte sondami offline na odrębnych plikach.
+- Następny krok: `rg --files scripts tools/pcperf tests/scripts` i porównanie ścieżek z centralnym archiwum.
