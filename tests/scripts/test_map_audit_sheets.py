@@ -325,7 +325,9 @@ def test_sheets_requires_exact_expected_camera_set(removed, extra, tmp_path, mon
     assert snapshot() == before
 
 
-@pytest.mark.parametrize("variant", ["bytes", "opaque-rgba", "rgb16", "mixed-depth", "transparent"])
+@pytest.mark.parametrize(
+    "variant", ["bytes", "opaque-rgba", "rgb16", "mixed-depth", "gray16", "gray-mixed-depth", "transparent"],
+)
 def test_sheets_requires_distinct_native_frames(variant, tmp_path, monkeypatch, capsys):
     renders = tmp_path / "input frames"
     renders.mkdir()
@@ -352,6 +354,14 @@ def test_sheets_requires_distinct_native_frames(variant, tmp_path, monkeypatch, 
             Image.new("RGB", (8, 8), (64, 64, 64)).save(first)
         with Image.open(first) as a, Image.open(second) as b:
             assert a.tobytes() == b.tobytes()
+    elif variant in ("gray16", "gray-mixed-depth"):
+        samples = np.full((8, 8), 0x4040, dtype=np.uint16)
+        if variant == "gray16":
+            Image.fromarray(samples).save(first)
+        else:
+            Image.new("L", (8, 8), 64).save(first)
+        samples[0, 0] += 1
+        Image.fromarray(samples).save(second)
     else:
         image = Image.new("RGB", (1024, 512), (20, 40, 60))
         image.save(first)
@@ -369,7 +379,9 @@ def test_sheets_requires_distinct_native_frames(variant, tmp_path, monkeypatch, 
         with rasterio.open(second, "w", driver="PNG", dtype="uint16", count=3,
                            width=8, height=8, transform=from_origin(1, 1, 1, 1)) as png:
             png.write(np.full((3, 8, 8), 0x4040, dtype=np.uint16))
-    elif variant in ("bytes", "rgb16"):
+    elif variant == "gray-mixed-depth":
+        Image.fromarray(np.full((8, 8), 0x4040, dtype=np.uint16)).save(second)
+    elif variant in ("bytes", "rgb16", "gray16"):
         second.write_bytes(first.read_bytes())
     else:
         with Image.open(first) as source:
@@ -441,7 +453,7 @@ def test_sheets_rejects_positional_camera_ids(camera, with_expected, tmp_path, m
     assert {path: hashlib.sha256(path.read_bytes()).digest() for path in paths} == previous
 
 
-@pytest.mark.parametrize("variant", ["alpha-0", "alpha-128", "single-pixel", "palette-key", "rgb-key"])
+@pytest.mark.parametrize("variant", ["alpha-0", "alpha-128", "single-pixel", "palette-key", "rgb-key", "gray16-key"])
 def test_transparent_game_frame_is_not_published(variant, tmp_path, monkeypatch, capsys):
     renders = tmp_path / "renders"
     renders.mkdir()
@@ -490,6 +502,10 @@ def test_transparent_game_frame_is_not_published(variant, tmp_path, monkeypatch,
         rgb.quantize().save(frame, transparency=0)
     elif variant == "rgb-key":
         rgb.save(frame, transparency=rgb.getpixel((0, 0)))
+    elif variant == "gray16-key":
+        gray = np.full((160, 320), 0x4040, dtype=np.uint16)
+        gray[0, 0] = 0x4041
+        Image.fromarray(gray).save(frame, transparency=0x4041)
     else:
         if variant == "single-pixel":
             rgba.putpixel((0, 0), (*rgb.getpixel((0, 0)), 0))
@@ -508,6 +524,80 @@ def test_transparent_game_frame_is_not_published(variant, tmp_path, monkeypatch,
 
     assert {p: p.read_bytes() for p in sheets_out.rglob("*") if p.is_file()} == previous_files
     assert jpeg_bytes(partial) == {"au_keep.jpg": (control / "au_keep.jpg").read_bytes()}
+
+
+def test_gray16_game_frame_rounds_native_samples(tmp_path):
+    load = runpy.run_path(str(SCRIPT))["_load_game_frame"]
+    path = tmp_path / "gray16.png"
+    samples = np.array([[0, 128, 129, 256, 385, 386, 65406, 65407, 65535]], dtype=np.uint16)
+    Image.fromarray(samples).save(path, transparency=1)
+    frame, _ = load(path)
+    expected = [0, 0, 1, 1, 1, 2, 254, 255, 255]
+    assert frame.mode == "RGB"
+    np.testing.assert_array_equal(np.asarray(frame), [[(value, value, value) for value in expected]])
+
+
+def test_gray16_matches_l8_and_rgb8_in_sheets_and_montage(tmp_path, monkeypatch):
+    module = runpy.run_path(str(SCRIPT))
+    main = module["main"]
+    context = main.__globals__
+    cameras = tmp_path / "cameras"
+    cameras.mkdir()
+    ids = ("au_first", "au_next")
+    (cameras / "audit_cameras.index.csv").write_text(
+        "id,E,N,heading_deg,kind\n"
+        + "".join(f"{camera},0,0,0,rondo_above\n" for camera in ids),
+        encoding="utf-8",
+    )
+    ortho = tmp_path / "ortho.tif"
+    with rasterio.open(
+        ortho, "w", driver="GTiff", width=256, height=128, count=3, dtype="uint8",
+        crs="EPSG:2180", transform=from_origin(module["OX"] - 128, module["OY"] + 64, 1, 1),
+    ) as raster:
+        raster.write(np.full((3, 128, 256), 160, dtype=np.uint8))
+    monkeypatch.setitem(context, "AUD", tmp_path)
+    monkeypatch.setitem(context, "raw", lambda _: ortho)
+    monkeypatch.setitem(context, "_ORTHO", None)
+
+    def invoke(command, inputs, output, *args):
+        monkeypatch.setattr(sys, "argv", [
+            str(SCRIPT), command, *args, "--render-dir", str(inputs), "--output-dir", str(output),
+        ])
+        assert main() == 0
+
+    levels = (64, 192)
+    products = {}
+    try:
+        for variant in ("rgb8", "l8", "l16"):
+            inputs = tmp_path / variant
+            inputs.mkdir()
+            sheets_out = inputs / "sheets"
+            montage_out = inputs / "montage"
+            for camera, level in zip(ids, levels):
+                path = inputs / f"{camera}.png"
+                if variant == "l16":
+                    Image.fromarray(np.full((128, 256), level * 257, dtype=np.uint16)).save(path)
+                else:
+                    gray = Image.new("L", (256, 128), level)
+                    (gray.convert("RGB") if variant == "rgb8" else gray).save(path)
+            invoke("sheets", inputs, sheets_out, "--expect-camera", ids[0], "--expect-camera", ids[1])
+            invoke("montage", inputs, montage_out, *ids)
+            manifest = latest_manifest(sheets_out)
+            assert len(manifest["sheets"]) == 1
+            assert len(manifest["thumbnails"]) == 2
+            paths = [sheets_out / name for name in manifest["thumbnails"] + manifest["sheets"]]
+            paths += [montage_out / f"{camera}.jpg" for camera in ids]
+            data = [path.read_bytes() for path in paths]
+            assert data[0] != data[1]
+            products[variant] = data
+            for path, level in zip(paths[-2:], levels):
+                with Image.open(path) as montage:
+                    assert montage.getpixel((128, 96)) == (level, level, level)
+                    assert montage.getpixel((montage.width - 30, 96)) == (160, 160, 160)
+    finally:
+        if context["_ORTHO"] is not None:
+            context["_ORTHO"].close()
+    assert products["l16"] == products["l8"] == products["rgb8"]
 
 
 @pytest.mark.parametrize("tag", ["B-523", None], ids=["tagged", "untagged"])

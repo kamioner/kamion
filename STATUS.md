@@ -6689,3 +6689,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-947, krok 1. Kod, HANDOVER i raporty potwierdzają brak wdrożenia. Sonda przed zmianą odtworzyła po 0 niebiałych pikseli z 518 400 w miniaturze L16 dla High clear i overcast. Dowody w `artifacts/codex-b947-s25/przed/`.
 - Następny krok po poprawce dekodera: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
+
+- B-947, krok 2. Dekoder zaokrągla PNG16 przed publikacją JPEG. Przebieg audytu i czterech zestawów budżetowych zaliczył 222 testy, w tym montaż z lokalnym GeoTIFF i kontrolę natywnej tożsamości. Usunięto przestarzałe wywołanie Pillow z asercji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b947-s25/porownaj.py artifacts/codex-b947-s25`, potem oględziny obrazów i końcowe testy.
