@@ -6365,3 +6365,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pc_metrics.py -k win64_provenance`.
 - Krok 3. Wdrożono ścisłą kontrolę pojedynczych pól `isEditor` i `platform` w głównym obiekcie. Regresja CLI sprawdza diagnostykę i zastępowanie poprzedniego PASS w obu formatach. Zaktualizowano ADR 0266. Test celowany: 13 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Pełny zestaw `tools/pcperf/tests` i cztery wymagane pliki GIS przez wgpy.cmd: 851 zaliczonych, 129,24 s, kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b910-s25/proba.py po`.
