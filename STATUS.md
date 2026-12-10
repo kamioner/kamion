@@ -6498,3 +6498,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Raport WYNIKI.md, logi oraz PNG opublikowano w centralnym katalogu `artifacts/codex-b925-s25`. Skróty 18 kopii i wszystkie odsyłacze sprawdzono. Kafle do odświeżenia — 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b925-s25`, potem `& $wg -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=2` dla zestawu niezależnego i ponownej analizy według WYNIKI.md.
+
+## codex-b926-s25 · pasy kamer audytu mapy
+
+- Krok 1. Przeczytano reguły, rundę 264 oraz ADR 0095 i 0274. W kodzie, HANDOVER i raportach brak realizacji B-926. Eksport bazowy C dał 403 kamery (w tym 23 pionowe).
+- Następny krok po wdrożeniu wspólnego przekroju: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_cameras.py tests/gis/test_effective_graph_readers.py tests/gis/test_lane_edges.py`.
