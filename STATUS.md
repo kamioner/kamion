@@ -6873,3 +6873,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Regresja CLI odtworzyła 4 błędy: nadmiar przed poślizgiem, nadmiar na końcu, ubytek w oknie i nadmiar przed oknem. Zdrowe przebiegi dały `1,00` dla pisku.
 - Następny krok: zastąpić `DictReader` odczytem i walidacją rekordów CSV, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/audio/tests/test_tyre_slip_scan.py`.
+
+- Krok 3. Skaner sprawdza szerokość każdego niepustego rekordu przed mapowaniem. ADR 0145 opisuje diagnostykę. Testy skanera: 61 zaliczonych.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy GIS i perf oraz sonda CLI przed i po.

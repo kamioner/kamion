@@ -95,8 +95,8 @@ def squeal_gain_v2(s: float, v: float) -> float:
 
 def scan(path: Path) -> dict:
     with path.open(newline="", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        fieldnames = reader.fieldnames or []
+        reader = csv.reader(f)
+        fieldnames = next(reader, [])
         columns = Counter(fieldnames)
         missing = [field for field in REQUIRED_TRACE_FIELDS if field not in columns]
         if missing:
@@ -107,7 +107,12 @@ def scan(path: Path) -> dict:
         duplicates = [field for field, count in columns.items() if count > 1 and field in used_columns]
         if duplicates:
             raise TelemetryError("duplicate telemetry columns: " + ", ".join(duplicates))
-        rows = list(reader)
+        rows = []
+        field_count = len(fieldnames)
+        for sample, values in enumerate((record for record in reader if record), start=1):
+            if len(values) != field_count:
+                raise TelemetryError(f"data row {sample}: expected {field_count} fields, found {len(values)}")
+            rows.append(dict(zip(fieldnames, values)))
     if not rows:
         raise TelemetryError("missing wheel telemetry samples")
     # Older traces identify the combination by its trailer wheel columns.
