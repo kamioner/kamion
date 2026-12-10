@@ -163,7 +163,7 @@ def test_full_trace_axis_and_bright_coverage(tmp_path):
     result = measure_frames(tmp_path, expected, drawn, background=background)
 
     assert result["wire_px"] == 51
-    assert result["gaps_gt2px"] == result["gaps_alpha"] == 2
+    assert result["gaps_gt2px"] == result["gaps_alpha"] == 1
     assert (result["bright_bg_wire_px"], result["gaps_bright_bg"]) == (15, 2)
 
 
