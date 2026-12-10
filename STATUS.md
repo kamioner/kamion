@@ -6583,3 +6583,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline zaliczony. D3D 394, GIS 77, tools/perf 298, audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono 80 plików SHA-256 oraz 13 odsyłaczy. Świeże Unity High clear/overcast i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b934-s25`, potem uruchomić sondę odbiorczą z `artifacts/codex-b934-s25/WYNIKI.md`.
+
+## codex-backlog-r270-s25 — nowe luki offline
+
+- Krok 1. Przeczytano instrukcje, backlog, HANDOVER, raport rundy 269 oraz ADR 0103 i 0111. Wybrano do weryfikacji kolejność trendu SBS i typy liczników osadzenia w Gate 3.
+- Następny krok: `rg -n 'captured_at_utc|renderers_floating|instances_sunk' tools/refs/sbs_report.py scripts/gate3_evidence.py` i uruchomić sondę obu CLI.
