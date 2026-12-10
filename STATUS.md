@@ -6352,3 +6352,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r256-s25/plansze.py`
 - Krok 4. Obejrzano cztery plansze PNG High clear/overcast z archiwalnym kadrem i danymi sondy. Zapisano WYNIKI.md z B-910 i B-911, TOP-20 oraz kryteriami odbioru.
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r256-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`
+- Krok 5. Skopiowano raport i dowody do katalogu centralnego. Zweryfikowano SHA-256 169 plików i 19 linków. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r256-s25/WYNIKI.md'`, następnie zlecić B-910 i B-911 na osobnych plikach.
