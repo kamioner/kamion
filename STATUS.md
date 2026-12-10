@@ -6367,3 +6367,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-backlog-r257-s25/dowody/pytest.log -Tail 8`.
 - Krok 4. Pytest przez wgpy.cmd zaliczył 221 testów, w tym cztery wymagane pliki budżetowe GIS. Kod 0. Uzupełniono WYNIKI.md.
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r257-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
+- Krok 5. Opublikowano WYNIKI.md i dowody centralnie. Zweryfikowano SHA-256 154 plików i 21 linków. Zgłoszono B-912 i B-913. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner backlog-r257-odbior`, następnie odbiór obu zleceń zgodnie z WYNIKI.md.
