@@ -6563,3 +6563,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Bieżące wykonanie rozlicza oba rodzaje plików po `unlink()`. Dodano regresje blokady Windows dla pliku ogólnego i APK oraz zniknięcia po planie.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy sprzątania 23 zaliczone, 1 pominięty. Sonda Windows pod blokadą wykazała 2 zgłoszone pliki i kod 0 przed zmianą oraz 1 usunięty (7 B), 1 błąd i kod 1 po zmianie. Obejrzano cztery PNG z kontekstem archiwalnym.
+- Następny krok: `Get-Content artifacts/codex-b932-s25/pytest-gis.log,artifacts/codex-b932-s25/pytest-audio.log,artifacts/codex-b932-s25/pytest-perf.log -Tail 10` i zakończyć raport.
