@@ -6620,3 +6620,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-940, krok 1. Sprawdzono gałąź, HANDOVER, raporty i walidator. Jedyny raport z B-940 to runda 271. PLTE dla typów 0 i 4 nie jest sprawdzane.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b940-s25/proba.py przed` po zapisaniu sondy.
+
+- B-940, krok 2. Próba bazowa zakończona: 18 wywołań CLI. Wszystkie 4 podmiany L/LA z paletą miały kod 0 i pokrycie 2/2. Wadliwe CRC wykryto w obu pogodach.
+- Następny krok po dopisaniu testów: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_png_structure.py -k grayscale`.
