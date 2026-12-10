@@ -6334,3 +6334,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 1428 raportów, w tym 245 kolejnych rund 10–254, oraz HANDOVER, backlog, kod i historię. Sonda CLI wykonała 12 analiz przejazdów po łuku i 7 weryfikacji audytu siatek. Potwierdzono dwa odrębne przypadki B-908 i B-909. Obejrzano cztery plansze PNG z archiwalnym kontekstem High clear/overcast.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 3. Pytest przez wgpy.cmd, kod 0. Zaliczone 692, pominięte 6 integracji wymagających hosta POSIX, czas 223,42 s. Cztery wymagane pliki budżetowe GIS zielone.
+- Następny krok: `Get-Content artifacts/codex-backlog-r255-s25/dowody/sonda/pomiary.json`
