@@ -6257,3 +6257,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. B-902 odtworzono w `montage` i `ortho`. Przy tym samym obszarze EPSG:2180 odstęp znaczników w widoku pionowym spada z 160 do 40 px, a pokrycie nadal wynosi 100%. Obejrzano trzy plansze. Sprawdzono 1418 raportów, w tym 247 wcześniejszych rund.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -rs tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Zakończono rundę z jedną propozycją B-902. Pytest 165/165, w tym cztery budżety GIS. Powtórzenie zachowało SHA-256 pomiarów i trzech obejrzanych plansz. WYNIKI.md z dowodami skopiowano centralnie, sprawdzono 61 plików i 22 linki. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r250-s25/WYNIKI.md'`, następnie dopisanie i zlecenie B-902 według kryterium offline oraz kontroli High clear i overcast.
