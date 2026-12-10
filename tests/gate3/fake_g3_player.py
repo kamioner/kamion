@@ -78,6 +78,7 @@ def main(argv):
     if mode == "exception":
         lines.append("NullReferenceException: Object reference not set to an instance of an object")
     (out / gp.MANIFEST_NAME).write_text(json.dumps({"schema": gp.CAPTURE_SCHEMA, "run": run, "lighting": light, "selected": len(poses),
+                                                    "tier": arg(argv, "tier"),
                                                     "total": doc["count"], "captured": captured, "failed": failed, "timeout": 0,
                                                     "errors": [], "shots": shots}), encoding="utf-8")
     lines.append(f"[G3POSE] DONE run={run} captured={captured} failed={failed} timeout=0 dir={out}")

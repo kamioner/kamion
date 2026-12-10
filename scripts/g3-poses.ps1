@@ -276,6 +276,7 @@ if ($winMode) {
             $run.settleTimeouts = $v.settleTimeouts; $run.problems = @($v.problems)
             $run.bootLine = $v.log.bootLine; $run.captureLine = $v.log.captureLine; $run.refused = $v.log.refused
             $run.failLines = @($v.log.failLines); $run.suspiciousLines = @($v.log.suspiciousLines)
+            $result.warnings += @($v.warnings)
             if ($v.log.done) { $run.captured = $v.log.done.captured; $run.failed = $v.log.done.failed }
             if ($v.log.unknownLighting) { $result.warnings += "lighting preset '$light' unknown to the game" }
             $run.status = if ($timedOut) { 'TIMEOUT' } elseif ($v.log.refused) { 'REFUSED_BY_GAME' } elseif (-not $v.log.done) { 'APP_DIED' } elseif ($v.ok) { 'DONE' } else { 'INCOMPLETE' }

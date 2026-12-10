@@ -234,7 +234,7 @@ def make_run(tmp_path: Path, n: int = 3, *, skip: set[int] = frozenset(), same: 
     poses = [{"index": i, "id": f"sbs-g3-a-{i}00"} for i in range(1, n + 1)]
     d = tmp_path / lighting
     d.mkdir()
-    shots, log = [], ["[BOOT] Kamion 0.1.0 dev"]
+    shots, log = [], ["[BOOT] Kamion 0.1.0 dev", f"[G3POSE] BEGIN run={RUN} poses={n} tier=High lighting={lighting} dir={d}"]
     for p in poses:
         if p["index"] in skip:
             continue
@@ -244,7 +244,7 @@ def make_run(tmp_path: Path, n: int = 3, *, skip: set[int] = frozenset(), same: 
         log.append(f"[G3POSE] SHOT {p['index']}/{n} id={p['id']} file={name}")
     if manifest:
         (d / "manifest.json").write_text(json.dumps({"schema": gp.CAPTURE_SCHEMA, "run": RUN, "lighting": lighting,
-                                                     "failed": failed, "timeout": 0, "errors": [], "shots": shots}),
+                                                     "tier": "High", "failed": failed, "timeout": 0, "errors": [], "shots": shots}),
                                           encoding="utf-8")
     if extra_log:
         log.append(extra_log)
@@ -259,6 +259,65 @@ def test_verify_clean_run(tmp_path):
     assert v["ok"], v["problems"]
     assert (v["planned"], v["pngs"], v["log"]["shots"]) == (3, 3, 3)
     assert v["log"]["done"] == {"captured": 3, "failed": 0, "timeout": 0, "dir": "C:\\Users\\Jan Kowalski\\out"}
+
+
+@pytest.mark.parametrize(("manifest_tier", "begin_fields", "foreign", "diagnostic"), [
+    ("High", "tier=High", True, None),
+    ("Low", "tier=Low", False, None),
+    ("Low", "tier=High", False, "tier mismatch"),
+    ("High", "tier=Low", True, "tier mismatch"),
+    (..., "tier=High", False, "invalid or missing manifest tier"),
+    ("", "tier=High", False, "invalid or missing manifest tier"),
+    ("  ", "tier=High", False, "invalid or missing manifest tier"),
+    (None, "tier=High", False, "invalid or missing manifest tier"),
+    (42, "tier=High", False, "invalid or missing manifest tier"),
+    ([], "tier=High", False, "invalid or missing manifest tier"),
+    ("Other", "tier=Other", False, "invalid or missing manifest tier"),
+    ("High", "tier=", False, "invalid or missing BEGIN tier"),
+    ("High", "width=1280", False, "invalid or missing BEGIN tier"),
+    ("High", None, True, "UNVERIFIED"),
+    ("High", None, False, "UNVERIFIED"),
+])
+def test_cli_verify_manifest_tier(tmp_path, capsys, monkeypatch, manifest_tier, begin_fields, foreign, diagnostic):
+    folder, poses, log = make_run(tmp_path, n=2)
+    pose_file = tmp_path / "poses.json"
+    pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
+    monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
+    manifest_path = folder / gp.MANIFEST_NAME
+    manifest = load(manifest_path)
+    if manifest_tier is ...:
+        del manifest["tier"]
+    else:
+        manifest["tier"] = manifest_tier
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    lines = [line for line in log.splitlines() if "[G3POSE] BEGIN" not in line]
+    if begin_fields is not None:
+        lines.insert(0, f"[G3POSE] BEGIN run={RUN} poses=2 {begin_fields} dir=/capture tier=High")
+    if foreign:
+        foreign_tier = "Low" if diagnostic is None else "High"
+        lines.insert(0, f"[G3POSE] BEGIN run={RUN}-old poses=2 tier={foreign_tier} dir=/previous")
+    log_path = tmp_path / "Player.log"
+    log_path.write_text("\n".join(lines), encoding="utf-8")
+
+    code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path),
+                    "--run", RUN, "--lighting", "overcast"])
+    output = capsys.readouterr()
+    verdict = json.loads(output.out)
+    archive = diagnostic == "UNVERIFIED"
+    assert code == (0 if diagnostic is None or archive else 6)
+    assert verdict["ok"] is (code == 0)
+    assert not output.err and verdict["pngs"] == 2 and not verdict["badPng"]
+    problems, warnings = verdict["problems"], verdict["warnings"]
+    assert len(problems) == (code == 6) and len(warnings) == archive
+    assert (verdict["log"]["begin"] is None) is (begin_fields is None)
+    if diagnostic:
+        message = (warnings or problems)[0]
+        assert diagnostic in message and f"run={RUN}:" in message
+        manifest_value = "<missing>" if manifest_tier is ... else repr(manifest_tier)
+        assert f"manifest.json tier={manifest_value}" in message
+        logged_tier = verdict["log"]["beginTier"]
+        log_value = "<missing>" if logged_tier is None else repr(logged_tier)
+        assert f"player log BEGIN tier={log_value}" in message
 
 
 def test_verify_missing_png(tmp_path):

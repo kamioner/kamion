@@ -6,6 +6,9 @@
 - Krok 2. Sonda bazowa na dwóch PNG dla każdej pogody potwierdziła 22 błędne kody 0. Wszystkie 32 próby zwróciły JSON z dwoma PNG.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py`.
 
+- Krok 3. Porównano tier bieżącej sesji, dodano ostrzeżenie archiwalne i regresję CLI. Gate 3 i GIS: 257 zaliczonych, 6 pominiętych. Parser PowerShell zgłosił 0 błędów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b916-s25/proba.py po`. Potem perf i audio.
+
 ## codex-b800-s25 · zgodność obrazu w planie A/B
 
 - Krok 1. Przeczytano zasady, raport rundy 195 i ADR 0291/0266. HANDOVER, raporty i historia kodu potwierdzają otwarte B-800. Warunek obu API maskuje cztery konflikty metadanych.
