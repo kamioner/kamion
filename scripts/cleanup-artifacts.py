@@ -9,6 +9,7 @@
   'REPORT'.  Paths used by active worktrees are not under artifacts/.
 
 Usage: uv run --project tools/worldgen python scripts/cleanup-artifacts.py [--days 3] [--dry-run]
+Exit 1 if any planned removal fails. Files already gone at execution time are reported separately.
 """
 import argparse
 import json
@@ -16,6 +17,7 @@ import os
 import re
 import stat
 import subprocess
+import sys
 import time
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -143,37 +145,42 @@ def apk_retention_plan(tr: set[str], evidence: set[Path]) -> tuple[set[str], lis
     return keep, [(path, size) for path, stem, size in artifacts if stem not in keep]
 
 
-def main() -> None:
+def clean_group(label: str, candidates: list[tuple[Path, int]], dry_run: bool) -> int:
+    removed = removed_bytes = missing = errors = 0
+    if not dry_run:
+        for path, size in candidates:
+            try:
+                path.unlink()
+            except FileNotFoundError:
+                missing += 1
+            except OSError as exc:
+                errors += 1
+                print(f"Cannot delete {path.relative_to(ROOT)}: {exc.strerror or exc}", file=sys.stderr)
+            else:
+                removed += 1
+                removed_bytes += size
+
+    planned_bytes = sum(size for _, size in candidates)
+    print(f"{label}: {len(candidates)} files ({planned_bytes} bytes) planned; "
+          f"{removed} files ({removed_bytes} bytes) deleted; {missing} already absent; {errors} errors")
+    return errors
+
+
+def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=float, default=3.0)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     tr = tracked()
     evidence, candidates = retention_plan(time.time() - a.days * 86400, tr)
-
-    # APK
     keep, apk_candidates = apk_retention_plan(tr, evidence)
-    if not a.dry_run:
-        for path, _ in apk_candidates:
-            path.unlink(missing_ok=True)
-    apk_n = len(apk_candidates)
-    apk_b = sum(size for _, size in apk_candidates)
+    other_candidates = [(path, size) for path, size in candidates if path not in evidence]
 
-    # other artifacts
-    n = b = 0
-    for p, size in candidates:
-        if p in evidence:
-            continue
-        b += size
-        n += 1
-        if not a.dry_run:
-            try:
-                p.unlink()
-            except OSError:
-                pass
-    print(f"apk: {apk_n} files {apk_b / 1e9:.2f} GB; other: {n} files {b / 1e9:.2f} GB; kept apk builds {len(keep)};"
-          f" {'DRY RUN' if a.dry_run else 'deleted'}")
+    errors = clean_group("apk", apk_candidates, a.dry_run)
+    errors += clean_group("other", other_candidates, a.dry_run)
+    print(f"kept apk builds {len(keep)}; {'DRY RUN' if a.dry_run else 'EXECUTED'}")
+    return int(errors > 0)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

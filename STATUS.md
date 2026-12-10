@@ -6555,3 +6555,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline zaliczony: PCPerf 820, bramki budżetowe GIS 77, tools/perf 288, audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów (124 pliki zweryfikowane SHA-256, 17 odsyłaczy). Świeże High clear/overcast i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b930-s25`, potem przeliczyć zapisane CSV jednego przejazdu High według `artifacts/codex-b930-s25/WYNIKI.md`.
+
+## codex-b932-s25 — B-932, wyniki sprzątania artefaktów
+
+- Krok 1. Sprawdzono instrukcje, HANDOVER, kod i raporty. Runda 267 dokumentuje reprodukcję, a bieżący skrypt nadal liczy nieudane usunięcia. Pozycja B-932 nie wskazuje ADR.
+- Następny krok: `git diff -- scripts/cleanup-artifacts.py tests/scripts/test_cleanup_artifacts.py` po oddzieleniu planu od wykonania.
+
+- Krok 2. Bieżące wykonanie rozlicza oba rodzaje plików po `unlink()`. Dodano regresje blokady Windows dla pliku ogólnego i APK oraz zniknięcia po planie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_cleanup_artifacts.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy sprzątania 23 zaliczone, 1 pominięty. Sonda Windows pod blokadą wykazała 2 zgłoszone pliki i kod 0 przed zmianą oraz 1 usunięty (7 B), 1 błąd i kod 1 po zmianie. Obejrzano cztery PNG z kontekstem archiwalnym.
+- Następny krok: `Get-Content artifacts/codex-b932-s25/pytest-gis.log,artifacts/codex-b932-s25/pytest-audio.log,artifacts/codex-b932-s25/pytest-perf.log -Tail 10` i zakończyć raport.
+
+- Krok 4. Odbiór offline zaliczony. Sprzątanie 23 + 1 pominięty, GIS 77, tools/perf 288, audio 722 z jednym ostrzeżeniem Welch. Raport i 12 plików dowodowych skopiowano do centralnych artefaktów i sprawdzono SHA-256. Świeże Unity High clear i overcast: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b932-s25`, potem powtórzyć sondę Windows komendą z `artifacts/codex-b932-s25/WYNIKI.md`.
