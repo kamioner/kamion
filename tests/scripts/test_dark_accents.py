@@ -107,6 +107,55 @@ def test_report_preserves_luminance_and_grass_sampling_in_mixed_set(tmp_path, mo
     assert report["mean"]["grass_frames"] == 1
 
 
+@pytest.mark.parametrize(
+    "baseline_ids,candidate_ids,status,shared,baseline_only,candidate_only",
+    [
+        ("abc", "abc", "matched", ["a", "b", "c"], [], []),
+        ("ab", "bc", "partial", ["b"], ["a"], ["c"]),
+        ("bc", "ab", "partial", ["b"], ["c"], ["a"]),
+        ("a", "bc", "no_overlap", [], ["a"], ["b", "c"]),
+        ("", "bc", "no_overlap", [], [], ["b", "c"]),
+        ("", "", "empty", [], [], []),
+    ],
+)
+def test_compare_grass_uses_actual_aggregate_members(
+    tmp_path, baseline_ids, candidate_ids, status, shared, baseline_only, candidate_only,
+):
+    baseline, candidate = tmp_path / "baseline", tmp_path / "candidate"
+    # 440 pixels are exactly 2%; 441 are above 2% but also display as 2.00.
+    for folder, eligible, green in (
+        (baseline, baseline_ids, (40, 160, 40)),
+        (candidate, candidate_ids, (60, 160, 60)),
+    ):
+        folder.mkdir()
+        for camera_id, gray in zip("abcd", (64, 80, 96, 112), strict=True):
+            image = Image.new("RGB", (200, 110), (gray,) * 3)
+            for i in range(441 if camera_id in eligible else 440):
+                image.putpixel((i % 200, 60 + i // 200), green)
+            image.save(folder / f"{camera_id}.png")
+
+    output = tmp_path / "report.json"
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--compare", str(baseline), str(candidate), "--json", str(output)],
+        capture_output=True, text=True, check=True,
+    )
+    report = json.loads(output.read_text(encoding="utf-8"), parse_constant=reject_nonfinite)
+    assert result.stderr == ""
+    assert report["comparison"]["status"] == "complete"
+    assert report["grass_comparison"] == {
+        "status": status, "shared_ids": shared, "baseline_only_ids": baseline_only,
+        "candidate_only_ids": candidate_only, "shared_count": len(shared),
+        "baseline_mean_sat": 75.0 if shared else None,
+        "candidate_mean_sat": 62.5 if shared else None,
+    }
+    assert f"D38 grass coverage {status}: {len(shared)} shared" in result.stdout
+    for row, eligible, saturation in zip(report["sets"], (baseline_ids, candidate_ids), (75.0, 62.5), strict=True):
+        assert row["n"] == 4
+        assert row["mean"]["grass_frames"] == len(eligible)
+        assert row["mean"]["grass_sat"] == (saturation if eligible else None)
+        assert all(frame["grass_px"] == 2.0 and frame["grass_sat"] == saturation for frame in row["frames"].values())
+
+
 def test_report_excludes_vehicle_cameras_from_world_aggregates(tmp_path):
     set_stats = runpy.run_path(str(SCRIPT))["set_stats"]
     world, mixed, vehicles = (tmp_path / name for name in ("world", "mixed", "vehicles"))
