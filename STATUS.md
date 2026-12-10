@@ -6478,3 +6478,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Weryfikator porównuje trzy liczniki DONE bieżącego runu i podaje numery linii. Po zmianie wszystkie 8 sprzecznych prób odrzucono przy 1 PNG na próbę. Pytest Gate 3 — 193 zaliczone, 6 pominiętych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Budżety GIS 77/77, .NET 17/17 i perf 288/288. Na obejrzanych archiwalnych kadrach High clear i overcast wyniki 0/0/6 → 0/6/6, 1 PNG na próbę.
+- Następny krok po zakończeniu testów audio: `Get-Content artifacts/codex-b922-s25/pytest-audio.log -Tail 10`, uzupełnić WYNIKI i skopiować artefakty do katalogu centralnego.
