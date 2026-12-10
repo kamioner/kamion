@@ -6468,3 +6468,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Audio przez test-audio.ps1: 722 zaliczone, jedno ostrzeżenie Welch z istniejącego testu. Osobna próba CLI przez wgpy.cmd, z powtórzeniem obu pól i ponowieniem na tym samym --out, zastąpiła PASS werdyktem INVALID i dała kod 2.
 - Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-b920-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
+
+- Krok 8. Raport WYNIKI.md, sonda, logi i PNG skopiowano do centralnych artefaktów. Sprawdzono skróty kopii i wszystkie odsyłacze. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b920-s25`, potem próba kopii pomiaru PC oraz kontrola High clear/overcast według WYNIKI.md.
