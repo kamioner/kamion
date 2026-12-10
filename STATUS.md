@@ -6386,3 +6386,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b912-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b912-s25' -Recurse -Force`.
 - Krok 6. Opublikowano WYNIKI.md z planszami i dowodami. Zweryfikowano SHA-256 174 plików oraz 16 odnośników. Odbiór offline PASS. Świeże kadry i audyt na imporcie #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b912-odbior`, następnie audyt i visual-QA według WYNIKI.md.
+
+## codex-backlog-r259-s25 · nowe luki offline
+
+- Krok 1. Przeczytano zasady, standard 06, raport rundy 258 i ADR dotyczące narzędzi odbiorowych. Stan bazowy f683575af, czysta gałąź zadania.
+- Następny krok: `rg -n '^(def |class )' scripts/g3_poses.py scripts/map-audit-near.py tools/pcperf/startup_trace.py`.
