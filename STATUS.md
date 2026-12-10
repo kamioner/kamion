@@ -6583,3 +6583,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline zaliczony. D3D 394, GIS 77, tools/perf 298, audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono 80 plików SHA-256 oraz 13 odsyłaczy. Świeże Unity High clear/overcast i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b934-s25`, potem uruchomić sondę odbiorczą z `artifacts/codex-b934-s25/WYNIKI.md`.
+
+## codex-b937-s25 — B-937, pozycyjne ID w `sheets`
+
+- Krok 1. Sprawdzono instrukcje, ADR 0010 i 0074, ADR-y przywołane w rundzie 269, HANDOVER i raporty. B-937 jest odtworzone w rundzie 269, a bieżący parser nadal ignoruje `ids` w `sheets`.
+- Następny krok: `git diff -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py docs/adr/0074-road-surface-consistency.md` po dodaniu walidacji CLI i testów regresji.
