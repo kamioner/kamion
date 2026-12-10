@@ -6905,3 +6905,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b966-s25
 - Sprawdzono HANDOVER, raporty i historię `runoff_ab.py`. Wpis B-966 występuje w raporcie rundy 288. Skrypt mierzy kierunek wyłącznie na pełnym polu A/B.
 - Następny krok po wdrożeniu metryki widocznej smugi: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
+
+- Dodano `visible_vert_ratio` i energie obu osi, z dokładnym natywnym progiem. Przy zerowym mianowniku JSON zwraca `null`, a licznik rozróżnia przypadki. Pierwszy przebieg zestawu runoff: 108/108.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

@@ -7,6 +7,13 @@ diff = luminance(off) - luminance(on) (> 0 where the streak layer darkens the wa
                 (vertical energy floored at 1e-6; > 1 indicates vertical structures)
   top_share     share of thresholded darkening in the upper half of each contiguous vertical run,
                 including the middle pixel of odd-length runs
+  visible_horizontal_energy, visible_vertical_energy
+                sums of absolute differences along X and Y in 8-bit levels after zeroing
+                pixels outside px_ge3, over all adjacent pairs within the frame
+  visible_vert_ratio
+                horizontal / vertical energy in that masked field (> 1 indicates vertical
+                structures). A zero vertical energy yields null. The horizontal energy
+                distinguishes no directional variation (0) from exclusively vertical structures (> 0).
 Usage: uv run --project tools/worldgen python scripts/runoff_ab.py <dir_on> <dir_off> [cam ...]
 Without camera IDs, PNGs on either side determine which cameras to check.
 If neither directory contains camera PNGs, the command reports both paths and exits with status 1.
@@ -68,9 +75,12 @@ def measure(on, off):
     darkening_units = luminance_units(off) - luminance_units(on)
     m = darkening_units >= 3 * LUMA_SCALE
     d = darkening_units / LUMA_SCALE
-    gx = np.abs(np.diff(d, axis=1))
-    gy = np.abs(np.diff(d, axis=0))
-    vr = float(gx.sum() / max(gy.sum(), 1e-6))
+    gx = np.abs(np.diff(d, axis=1)).sum()
+    gy = np.abs(np.diff(d, axis=0)).sum()
+    vr = float(gx / max(gy, 1e-6))
+    visible = np.where(m, darkening_units, 0)
+    visible_horizontal = int(np.abs(np.diff(visible, axis=1)).sum(dtype=np.int64))
+    visible_vertical = int(np.abs(np.diff(visible, axis=0)).sum(dtype=np.int64))
     top, tot = 0.0, 0.0
     for x in np.nonzero(m.any(0))[0]:
         ys = np.nonzero(m[:, x])[0]
@@ -79,8 +89,15 @@ def measure(on, off):
         for run in np.split(weights, breaks):
             top += float(run[: (len(run) + 1) // 2].sum())
         tot += float(weights.sum())
-    return {"px_ge3": int(m.sum()), "p99_dark": round(float(np.percentile(d[m], 99)), 1) if m.any() else 0.0,
-            "vert_ratio": round(vr, 2), "top_share": round(top / max(tot, 1e-6), 2)}
+    return {
+        "px_ge3": int(m.sum()),
+        "p99_dark": round(float(np.percentile(d[m], 99)), 1) if m.any() else 0.0,
+        "vert_ratio": round(vr, 2),
+        "top_share": round(top / max(tot, 1e-6), 2),
+        "visible_horizontal_energy": visible_horizontal / LUMA_SCALE,
+        "visible_vertical_energy": visible_vertical / LUMA_SCALE,
+        "visible_vert_ratio": round(visible_horizontal / visible_vertical, 2) if visible_vertical else None,
+    }
 
 
 def main():
