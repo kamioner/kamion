@@ -6311,3 +6311,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b904-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b904-s25'`
 - Krok 6. Opublikowano WYNIKI.md i dowody w katalogu centralnym. Zgodne SHA-256 dla 256 plików, wszystkie 15 linki działają. Odbiór offline PASS. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b904-odbior, następnie odbiór High clear i High overcast według WYNIKI.md.
+
+## codex-b905-s25 · B-905
+
+- Krok 1. Przeczytano reguły, ADR 0211 i 0274, HANDOVER i raport rundy 253. W kodzie wciąż każda niezerowa warstwa trafia do osi pomostów. Nie znaleziono wcześniejszego wdrożenia B-905.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b905-s25/proba.py`
