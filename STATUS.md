@@ -6341,3 +6341,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b906-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
 - Krok 6. Opublikowano WYNIKI.md i dowody centralnie. SHA-256 zgodny dla 219 plików, wszystkie 11 linki działają. Odbiór offline PASS. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b906-odbior`, następnie kontrola High clear i overcast według WYNIKI.md.
+
+## codex-b909-s25 · walidacja licznika UV Gate 3
+
+- Krok 1. Raport rundy 255, HANDOVER i historia potwierdzają otwarte B-909. Eksport Unity liczy braki UV0 w zbiorze `checked`, a raport dotąd odczytuje licznik bez walidacji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gate3/test_editor_renders.py -k missing_uv0_counter`.
