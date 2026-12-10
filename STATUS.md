@@ -6301,3 +6301,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0103 i 0111, HANDOVER i raport rundy 252. Kod i historia nie zawierają wdrożenia. Raport publikuje PNG po samej nazwie kamery.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r252-s25/proba.py' artifacts/codex-b904-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b806-s25/wejscia/kontrola/sbs-r200'`
+- Krok 2. Sonda przed zmianą opublikowała 8/8 PNG także po podmianach. Po zamianie obu plansz w każdej pogodzie High tylko 4/8 zgadzały się z rekordami. Blokady 0.
+- Następny krok: `git diff -- tools/refs/sbs_gate3.py tools/refs/sbs_report.py tools/refs/sbs_report_template.html`
