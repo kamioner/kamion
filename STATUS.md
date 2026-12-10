@@ -6698,3 +6698,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-947, krok 4. Audyt i GIS 222/222, perf 298/298, audio 722/722 z jednym ostrzeżeniem okna Welcha. Opublikowano WYNIKI.md i dowody, zweryfikowano 153 kopie po SHA-256 i 8 odnośników. Unity i kafle: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b947-s25`, potem kontrola High clear/overcast według `artifacts/codex-b947-s25/WYNIKI.md`.
+
+- Runda 277, krok 1. Przeczytano zasady repozytorium i raport rundy 276. Baza audytu: a3101d762.
+- Następny krok: `rg -n 'convert|native_rgb_signature|frame_stats' scripts/dark-accents.py`, potem deduplikacja i sonda offline.
