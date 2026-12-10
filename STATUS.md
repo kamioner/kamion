@@ -6962,3 +6962,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py tests/gis/test_sbs_gate3.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_photometry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Walidacja zakończona: SBS/GIS 383/383 na slocie heavy (zwolniony), perf 298/298, audio 726/726 z jednym ostrzeżeniem Welcha. Obejrzano po dwa PNG przed i po dla High clear i overcast. Unity #12: UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b973-s25/WYNIKI.md' -Encoding utf8`, scalenie `git merge --no-ff codex-b973-s25` i kontrola High clear/overcast według raportu.
+
+### codex-b974-s25
+- Raport rundy 293, HANDOVER i kod potwierdzają otwarte B-974. Sonda przed zmianą odtworzyła 20/20 oczekiwań na archiwalnym High clear/overcast.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
