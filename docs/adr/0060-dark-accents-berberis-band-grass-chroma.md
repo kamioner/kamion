@@ -193,6 +193,21 @@ tożsamość kadru. Każda poprawna para w grupie kopii dostaje status
 i ścieżki całej grupy, a CLI zwraca kod 2. Pozostałe pary zachowują
 dotychczasowe metryki lub statusy błędów. Tryb zwykły działa jak dotychczas.
 
+## Aneks B-969 · powielone obszary masek żywopłotu
+
+`scripts/hedge-metrics.py --strict` porównuje natywne wymiary i odciski
+binarnych obszarów kwalifikacji magenty w parach z pomiarem. Odcisk powstaje
+z tej samej maski źródłowej, której używa pomiar, przed skalowaniem i erozją.
+Metadane, pełna alfa i zmiany RGB bez zmiany kwalifikacji pikseli zachowują
+tożsamość obszaru. Maski o równej liczbie pikseli mogą mieć różne obszary.
+
+Każda kamera w grupie dostaje `duplicate_mask` z własną ścieżką `file`
+i wspólną listą `camera_ids`. Gdy powiela się także kadr, główny status
+`duplicate_frame` zostaje, a obiekt maski trafia do pola `duplicate_mask`.
+Stderr podaje ID i ścieżki każdej grupy, a CLI zwraca kod 2. Kolizja oznacza
+niejednoznaczność obu masek. Poprawne niezależne pomiary, statusy wadliwych
+wejść i tryb zwykły zachowują dotychczasowe działanie.
+
 ## Aneks B-858 · struktura PNG żywopłotu
 
 W `scripts/hedge-metrics.py --strict` wspólny walidator `validate_png_chunks`

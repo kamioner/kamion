@@ -7,7 +7,7 @@ Frame and mask must have identical source dimensions. A mismatched pair is repor
 An unreadable frame or mask is reported as invalid_image and does not stop the remaining pairs.
 
 With --strict, every selected camera must have a measurement and both its frame and mask must be valid, fully opaque PNGs.
-Valid pairs for distinct camera IDs must have different native RGB frames.
+Measured pairs for distinct camera IDs must have different native RGB frames and hedge mask regions.
 Incomplete runs still emit all results and exit with code 2.
 
 usage: python scripts/hedge-metrics.py <render dir> [ids...] [--json out] [--strict]
@@ -15,6 +15,7 @@ usage: python scripts/hedge-metrics.py <render dir> [ids...] [--json out] [--str
 import argparse
 import json
 import sys
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -78,13 +79,18 @@ def measure_pair(d: Path, cid: str, *, strict=False):
     if frame.size != mask_image.size:
         return {"status": "dimension_mismatch", "frame_size": list(frame.size),
                 "mask_size": list(mask_image.size)}, None
-    return stats(frame, mask_image), key
-
-
-def stats(frame, mask_image):
-    size = (1024, round(mask_image.height * 1024 / mask_image.width))
     red, green, blue = np.moveaxis(np.asarray(mask_image), -1, 0)
     source_mask = (red > 0.9 * 255) & (green < 0.15 * 255) & (blue > 0.9 * 255)
+    result = stats(frame, source_mask)
+    if not strict or "p50" not in result:
+        return result, None
+    mask_key = (mask_image.size, sha256(np.packbits(source_mask)).digest())
+    return result, (key, mask_key)
+
+
+def stats(frame, source_mask):
+    height, width = source_mask.shape
+    size = (1024, round(height * 1024 / width))
     mask = np.asarray(Image.fromarray(source_mask).resize(size, Image.NEAREST))
     mask = ndimage.binary_erosion(mask, iterations=2)
     count = int(mask.sum())
@@ -105,11 +111,12 @@ if __name__ == "__main__":
     parser.add_argument("ids", nargs="*", help="camera IDs (defaults to the standard review cameras)")
     parser.add_argument("--json", type=Path, help="write the per-camera report to this file")
     parser.add_argument("--strict", action="store_true",
-                        help="require valid opaque PNGs, distinct frames and a measurement per camera (exit 2 on failure)")
+                        help="require valid opaque PNGs, distinct frames and mask regions, and a measurement per camera (exit 2 on failure)")
     args = parser.parse_intermixed_args()
 
     results = {}
     frames = {}
+    masks = {}
     incomplete = False
     for cid in dict.fromkeys(args.ids or IDS):
         result, key = measure_pair(args.directory, cid, strict=args.strict)
@@ -123,17 +130,28 @@ if __name__ == "__main__":
         elif result.get("status") == "missing_files":
             result = None
         elif key is not None:
-            frames.setdefault(key, []).append(cid)
+            frame_key, mask_key = key
+            frames.setdefault(frame_key, []).append(cid)
+            masks.setdefault(mask_key, []).append(cid)
         results[cid] = result
 
-    for cameras in frames.values():
-        if len(cameras) > 1:
+    for groups, status, suffix, label in (
+        (frames, "duplicate_frame", ".png", "duplicate RGB frames"),
+        (masks, "duplicate_mask", "_mask.png", "duplicate hedge masks"),
+    ):
+        for cameras in groups.values():
+            if len(cameras) < 2:
+                continue
             incomplete = True
-            paths = [str(args.directory / f"{cid}.png") for cid in cameras]
+            paths = [str(args.directory / f"{cid}{suffix}") for cid in cameras]
             details = ", ".join(f"{cid} ({path})" for cid, path in zip(cameras, paths))
-            print(f"duplicate RGB frames: {details}", file=sys.stderr)
+            print(f"{label}: {details}", file=sys.stderr)
             for cid, path in zip(cameras, paths):
-                results[cid] = {"status": "duplicate_frame", "file": path, "camera_ids": cameras}
+                collision = {"status": status, "file": path, "camera_ids": cameras}
+                if results[cid].get("status") == "duplicate_frame":
+                    results[cid]["duplicate_mask"] = collision
+                else:
+                    results[cid] = collision
 
     for cid, result in results.items():
         print(f"{args.directory.name:16s} {cid:26s} {result}")
