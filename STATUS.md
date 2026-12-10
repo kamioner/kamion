@@ -6828,3 +6828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Zweryfikowano sumy SHA-256 kopii i cele odnośników. Odbiór Unity i Win64 #12 pozostaje UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12 i zebraniu bazy: `git merge --no-ff codex-b954-s25`, potem sonda `--expect fixed` oraz przejazd i High clear/overcast według WYNIKI.md.
+
+## codex-b955-s25 · B-955
+
+- Krok 1. Sprawdzono kontrakt rundy 283, ADR 0286 i 0313, HANDOVER i raporty. Na bazie `2ac98bab3` launcher nadal analizuje odziedziczony WAV i ignoruje kody narzędzi.
+- Następny krok: `Get-Content tools/audio/lufs_runs.ps1`, następnie wdrożyć odizolowanie próby i sprawdzenie wyników przed publikacją.
