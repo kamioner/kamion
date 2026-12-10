@@ -6668,3 +6668,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-945, krok 1. Sprawdzono instrukcje, ADR 0266, HANDOVER i raporty. Na gałęzi odtworzono wadliwy kod 0 dla skrótu o 1000 ms przed gotowością. Próba B-795 nadal daje 2.
 - Następny krok: `rg -n 'earliest_ready_ticks' tools/pcperf/startup_trace.py`, potem kontrola skrótu i regresje CLI.
+
+- B-945, krok 2. Kontrola odejmuje od odstępu FILETIME czas skrót → proces restartu. Zachowano priorytet diagnozy B-795 i dodano regresje CLI dla granicy 2 ms, alternatywnej pary i odczytu archiwalnego. Testy celowane 55/55.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests`.

@@ -174,6 +174,12 @@ restartu (B-754). B-795 porównuje także odstęp między utworzeniem procesów 
 `process_start` do `driving_ready`. Para odpada, gdy odstęp FILETIME w taktach jest mniejszy
 lub równy `(driving_ready_ms - process_start_ms - 1) × 10 000`. Przy spójnej kwantyzacji obu
 zdarzeń do pełnych milisekund różnica czasów CSV może zawyżać odstęp o mniej niż 1 ms.
+Po tej kontroli B-945 odejmuje od odstępu FILETIME `restart process_start_ms × 10 000`,
+ponieważ `restart shortcut_start` wyznacza zero próby. Wynik to nominalny moment zatwierdzenia
+skrótu restartu względem utworzenia procesu cold. Para odpada, gdy wynik jest mniejszy lub
+równy `(cold driving_ready_ms - cold process_start_ms - 2) × 10 000`. Dwa odcinki CSV mogą
+łącznie przesunąć porównanie o mniej niż 2 ms. Obliczenie w całkowitych taktach FILETIME zachowuje
+rozróżnienie na granicy. Diagnoza podaje oba `run_id`, odstęp FILETIME i oba odcinki CSV.
 Reguły obowiązują dla równych i różnych wektorów zdarzeń. Weryfikacja pochodzenia dowodów
 i zakończenia procesu cold przed uruchomieniem restartu należy do odbioru B-223.
 
