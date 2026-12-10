@@ -6489,3 +6489,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0060, raport rundy 263 i HANDOVER. B-898 sprawdza kolejność i liczbę bloków tRNS. Wspólny walidator nadal pomija długości danych i obecność kanału alfa.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b924-s25/proba.ps1 przed`.
+
+- Krok 2. Próba na kadrach archiwalnych potwierdziła 6/6 wadliwych wejść z kodem 0, stanem complete i 2+2 kadrami. Osiem kontroli dało ten sam stan.
+- Następny krok po wdrożeniu kontroli tRNS: `pwsh -NoProfile -File artifacts/codex-b924-s25/proba.ps1 po`.
