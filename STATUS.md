@@ -6254,3 +6254,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, raport r249 i ADR 0074. Baza `dfbb64177`. Wstępny kandydat dotyczy skali ortofotomapy w audycie `montage` i `ortho`.
 - Następny krok `rg -ni -g WYNIKI.md 'anizotrop|nieskwadrat|pixel aspect|ortho_crop|ortho_top' C:/Users/matma/Documents/Claude/kamion/artifacts` i sonda obu trybów na rastrach kontrolnych.
+
+- Krok 2. B-902 odtworzono w `montage` i `ortho`. Przy tym samym obszarze EPSG:2180 odstęp znaczników w widoku pionowym spada z 160 do 40 px, a pokrycie nadal wynosi 100%. Obejrzano trzy plansze. Sprawdzono 1418 raportów, w tym 247 wcześniejszych rund.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -rs tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
