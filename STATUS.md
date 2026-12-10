@@ -6532,3 +6532,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0074, HANDOVER i raporty. Runda 265 odtworzyła B-928. Kod nadal wybiera okno według typu tylko w `montage`.
 - Następny krok: `Get-Content scripts/map-audit-sheets.py | Select-Object -Skip 374 -First 42`, następnie współdzielenie wyboru wycinka i regresja obu poleceń.
+
+- Krok 2. Próba na archiwalnym indeksie i rastrze GUGiK potwierdziła 279 × 339 px w `ortho` wobec 781 × 360 px w `montage` dla kamery pionowej. Partia mieszana przechodzi w obu pogodach, a kamera drogowa jest zgodna pikselowo.
+- Następny krok po wdrożeniu zmiany: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b928-s25/proba.py artifacts/codex-b928-s25/po po`.
