@@ -6799,3 +6799,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Obie odizolowane sondy zwróciły kod 0. Po poprawce wszystkie cztery wadliwe warianty dały kody 1 i zachowały SHA-256, a poprawne stacje wyniosły 12 m i 90 m. Obejrzano PNG sondy oraz archiwalne ujęcia High clear i overcast.
 - Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider; Pop-Location`, następnie `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 6. Perf zaliczył 298 testów, audio 722 z jednym ostrzeżeniem Welcha, oba kody 0. Uzupełniono WYNIKI.md o logi i procedurę odbioru.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b953-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b953-s25'`, następnie weryfikacja kopii dowodów i linków.
