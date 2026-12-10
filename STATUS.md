@@ -6290,3 +6290,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Powtórzenie sondy dało identyczny SHA-256 pomiarów. Obejrzano obie plansze 946 × 407 px i potwierdzono rozbieżność podpisów. Pytest SBS i czterech budżetów GIS zaliczył 233 testy w 76,89 s.
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r252-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
+
+- Krok 4. Opublikowano WYNIKI.md z B-904 i TOP-20 oraz dowody w centralnych artefaktach. Porównano SHA-256 137 plików i sprawdzono 21 odnośników. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12: wpisać i zlecić B-904 według WYNIKI.md, a przed świeżym renderem wykonać `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b904-odbior`.
