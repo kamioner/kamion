@@ -6518,3 +6518,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. GIS 77/77 i perf 288/288. Nowy test krótkiej tablicy alfa ujawnił istniejące ostrzeżenie Pillow dla samych jawnych alf 255. Próbka podaje teraz przezroczystość jedynego nieużywanego wpisu, a użyte indeksy korzystają z domyślnej alfy 255.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
+
+- Krok 7. Format i N-2 165/165, osobny przebieg zacieków 90/90, audio 722/722 z ostrzeżeniem Welch. Powtórzono próby po przygotowaniu wejść z czterech oryginałów o potwierdzonym SHA-256. Porównania oryginałów dały 0 i `complete / 2+2` w obu pogodach.
+- Następny krok: `Get-Content artifacts/codex-b924-s25/pytest-png.log -Tail 10`, uzupełnić raport o wynik kontroli pozostałych odbiorców walidatora i skopiować dowody.
