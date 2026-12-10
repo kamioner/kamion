@@ -819,6 +819,121 @@ def test_montage_keeps_processing_after_unavailable_photo(damage, ids, tmp_path,
     assert (unmatched / "au_first.jpg").read_bytes() != (partial / "au_first.jpg").read_bytes()
 
 
+@pytest.mark.parametrize(
+    ("damage", "reason"),
+    [
+        ("missing", ""),
+        ("directory", ""),
+        (b"{\n", "expecting property name"),
+        (b"\xff\n", "utf-8"),
+        (b"[]\n", "expected a JSON object"),
+        (b'{"id":"photo","compass_angle":0}\n', "lat must be a finite number"),
+    ],
+)
+def test_montage_keeps_road_and_top_when_reference_index_fails(
+    damage, reason, tmp_path, monkeypatch, capsys,
+):
+    cameras = tmp_path / "cameras"
+    cameras.mkdir()
+    (cameras / "audit_cameras.index.csv").write_text(
+        "id,E,N,heading_deg,kind,lat,lon\n"
+        f"au_road,0,0,0,road,{LAT},{LON}\n"
+        f"au_top,0,0,0,rondo_above,{LAT},{LON}\n",
+        encoding="utf-8",
+    )
+    for camera in ("au_road", "au_top"):
+        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+    Image.new("RGB", (480, 210), "green").save(tmp_path / "photo.jpg")
+    manifest = tmp_path / "manifest.jsonl"
+    record = (json.dumps({
+        "id": "photo", "file": "photo.jpg", "lat": LAT, "lon": LON,
+        "compass_angle": 0, "captured_at": "2026-01-01", "author": "Autor testowy",
+    }) + "\n").encode()
+    manifest.write_bytes(record)
+
+    main = runpy.run_path(str(SCRIPT))["main"]
+    globals_ = main.__globals__
+    reads = []
+    labels = []
+    label = globals_["label"]
+
+    def raw(path):
+        target = tmp_path / Path(path).name
+        reads.append(target)
+        return target
+
+    def record_label(image, caption, size, **kwargs):
+        labels.append(caption)
+        return label(image, caption, size, **kwargs)
+
+    def ortho(*_):
+        return Image.new("RGB", (300, 210), "gray"), 1.0
+
+    monkeypatch.setitem(globals_, "AUD", tmp_path)
+    monkeypatch.setitem(globals_, "raw", raw)
+    monkeypatch.setitem(globals_, "ortho_crop", ortho)
+    monkeypatch.setitem(globals_, "ortho_top", ortho)
+    monkeypatch.setitem(globals_, "label", record_label)
+
+    def invoke(output, *ids):
+        labels.clear()
+        reads.clear()
+        monkeypatch.setattr(sys, "argv", [
+            str(SCRIPT), "montage", *ids, "--render-dir", str(tmp_path), "--output-dir", str(output),
+        ])
+        return main(), capsys.readouterr()
+
+    ids = ("au_road", "au_top")
+    control = tmp_path / "control"
+    assert invoke(control, *ids)[0] == 0
+    assert "Mapillary photo 2026-01-01 d=0m dh=0 CC BY-SA Autor testowy" in labels
+    control_top = (control / "au_top.jpg").read_bytes()
+
+    manifest.write_bytes(b"")
+    empty = tmp_path / "empty"
+    code, messages = invoke(empty, *ids)
+    assert code == 0 and not messages.err
+    assert {path.name for path in empty.glob("*.jpg")} == {"au_road.jpg", "au_top.jpg"}
+    assert "Indeks Mapillary niedostępny" not in labels
+
+    if damage == "missing":
+        manifest.unlink()
+    elif damage == "directory":
+        manifest.unlink()
+        manifest.mkdir()
+    else:
+        manifest.write_bytes(record + damage)
+
+    top_only = tmp_path / "top-only"
+    code, messages = invoke(top_only, ids[1])
+    assert code == 0 and not messages.err and not reads
+    assert (top_only / "au_top.jpg").read_bytes() == control_top
+
+    sheets = []
+    for order, cameras in enumerate((ids, ids[::-1])):
+        partial = tmp_path / f"partial-{order}"
+        code, messages = invoke(partial, *cameras)
+        assert code == 1
+        assert "Mapillary manifest unavailable" in messages.err and str(manifest) in messages.err
+        assert "Traceback" not in messages.err
+        if reason:
+            assert "line 2" in messages.err and reason.lower() in messages.err.lower()
+        assert reads == [manifest]
+        assert {file.name for file in partial.glob("*.jpg")} == {"au_road.jpg", "au_top.jpg"}
+        assert (partial / "au_top.jpg").read_bytes() == control_top
+        assert labels.count("Indeks Mapillary niedostępny") == 1
+        road = partial / "au_road.jpg"
+        sheets.append(road.read_bytes())
+        with Image.open(road) as sheet:
+            assert sheet.size == (784, 210)
+
+        assert invoke(partial, *cameras)[0] == 1
+        assert road.read_bytes() == sheets[-1]
+        assert (partial / "au_top.jpg").read_bytes() == control_top
+    assert sheets[0] == sheets[1]
+    assert sheets[0] != (empty / "au_road.jpg").read_bytes()
+
+
 @pytest.mark.parametrize(("kind", "heading"), [("rondo_above", 0), ("road", 45)])
 @pytest.mark.parametrize("case", ["full", "outside", "edge", "nodata", "all-nodata", "mask"])
 def test_montage_uses_ortho_coverage_in_camera_window(kind, heading, case, tmp_path, monkeypatch, capsys):
@@ -1048,10 +1163,13 @@ def match(tmp_path, monkeypatch):
 
     def search(records, heading, **options):
         manifest.write_text(
-            "\n".join(json.dumps({"lat": LAT, "lon": LON, **record}) for record in records),
+            "\n".join(json.dumps({
+                "lat": LAT, "lon": LON, "file": "photo.jpg",
+                "captured_at": None, "author": None, **record,
+            }) for record in records),
             encoding="utf-8",
         )
-        return find(LAT, LON, heading, **options)
+        return find(find.__globals__["_read_mapillary_manifest"](), LAT, LON, heading, **options)
 
     return search
 

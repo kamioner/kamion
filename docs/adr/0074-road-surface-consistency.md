@@ -60,6 +60,10 @@ słupy) się zgadzają; każda była poprawna „sama w sobie”.
 - Tryby `montage` i `ortho` sprawdzają przed odczytem okna, czy GeoTIFF EPSG:2180 ma kwadratowe
   piksele w siatce skierowanej na północ, bez obrotu i ścinania. W razie błędu podają ścieżkę i
   współczynniki transformacji, zwracają kod 1 i zachowują poprzednią publikację.
+- `montage` odczytuje indeks Mapillary przy pierwszej przetwarzanej kamerze drogowej. Jeśli indeks jest
+  niedostępny lub wadliwy, zapisuje ujęcia drogowe z panelami gry i ortofoto oraz adnotacją, przetwarza
+  pozostałe kamery i zwraca kod 1. Diagnostyka wskazuje plik, a przy błędzie wpisu także numer wiersza.
+  Widoki pionowe działają bez indeksu. Poprawny pusty indeks oznacza brak dopasowań.
 
 ## Konsekwencje
 - Kafel: przed 222 przypadki (na G3: 26), wynik po zmianach i ratchet — `artifacts/roadgeo-r9/STATUS.md` i test.
