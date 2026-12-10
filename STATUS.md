@@ -6569,3 +6569,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pytest przez wgpy.cmd: GIS 77/77, D3D i przewody 504/504. Obejrzano cztery plansze High clear/overcast. Powiązano dowody z kryteriami B-934 i B-935 w WYNIKI.md.
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r268-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`, potem porównanie kopii SHA-256.
+
+- Krok 5. Skopiowano raport i dowody do centralnych artefaktów. Zweryfikowano SHA-256 wszystkich 75 plików. Propozycje dotyczą wyłącznie dwóch narzędzi offline. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r268-s25/WYNIKI.md', następnie zlecić B-934 i B-935 osobno.
