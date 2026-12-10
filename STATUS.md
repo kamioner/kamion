@@ -6901,3 +6901,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Zakończono weryfikację offline: 196 PASS, w tym cztery bramki GIS. Podmiana w High clear i overcast: 55,08% → 10,03%, mediana 99/99/99 → brak, kod 0 → 2. Kontrolki zachowały mediany 120/118/114 i 81/80/79.
 - Obejrzano cztery PNG i zweryfikowano kopię raportu oraz dowodów w głównym katalogu artifacts. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: sprawdzić High clear i overcast według WYNIKI.md, a potem `git merge --no-ff codex-b963-s25`.
+
+### codex-backlog-r289-s25
+- Krok 1. Sprawdzono gałąź, reguły repozytorium, HANDOVER i kontrakt rundy 288. Baza audytu `4dc274025`. Wstępne tropy dotyczą porównywalności próbki trawy N-2 i wyboru geometrii ortofoto z indeksu kamer.
+- Następny krok — sprawdzić kontrakty i deduplikację poleceniem `rg -n 'grass_sat|rondo_above|kind' scripts/dark-accents.py scripts/map-audit-sheets.py scripts/map-audit-cameras.py docs/adr`.
