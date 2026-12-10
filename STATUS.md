@@ -6541,4 +6541,3 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano WYNIKI.md z dwiema propozycjami i kryteriami odbioru. Sprawdzono SHA-256 101 kopii i 25 odsyłaczy. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r266-s25/WYNIKI.md'`, następnie zlecić B-930 i B-931 na osobnych gałęziach.
-
