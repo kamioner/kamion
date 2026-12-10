@@ -6279,3 +6279,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: złożyć plansze przed/po i obejrzeć `Get-ChildItem artifacts/codex-b902-s25/dowody/*.png`, potem opublikować WYNIKI.md.
 - Krok 5. Obejrzano trzy PNG przed/po (High clear, High overcast, pion). Opublikowano WYNIKI.md z kryterium odbioru, propozycją wiersza i dowodami. Kopię 91 plików sprawdzono SHA-256. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b902-odbior`, następnie kontrola przed i po integracji według WYNIKI.md.
+
+## codex-b903-s25 · B-903
+
+- Krok 1. Przeczytano reguły, ADR 0060 i 0340, HANDOVER i raport rundy 251. W historii skryptu i raportach brak wdrożenia. Filtr N-2 przepuszcza oba zrzuty, choć Visual QA pomija je przy liczeniu klatek głównych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r251-s25/proba.py' artifacts/codex-b903-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts'`
