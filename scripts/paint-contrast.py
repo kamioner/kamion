@@ -16,7 +16,7 @@ An invalid image causes exit code 1 and its pair is skipped.
 In this mode, an expected camera's measured alias with both ratios takes precedence over one without them.
 In this mode, the summary includes only expected cameras with both ratios that pass the alias and frame checks.
 Other available measurements remain in the per-camera report.
-If multiple aliases have both ratios, their decoded RGB frames and masks must match pixel for pixel.
+If multiple aliases have both ratios, their decoded RGB frames and masks must match at native precision.
 Conflicting aliases are reported and that camera is excluded from all summary statistics.
 Within each directory, required cameras yielding both ratios must have distinct frames.
 A shared frame is identified by its native dimensions and decoded RGB samples and excludes all cameras sharing it.
@@ -24,7 +24,6 @@ Incomplete sets still produce available measurements and return exit code 1 with
 Unreadable images also cause exit code 1, even without --expect-cameras or when an alias supplies a measurement.
 """
 import argparse
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -58,7 +57,7 @@ class NonOpaqueImageError(Exception):
     pass
 
 
-def read_rgb(path: Path, role: str, *, strict=False, identify_frame=False):
+def read_rgb(path: Path, role: str, *, strict=False, identify=False):
     try:
         with path.open("rb") as stream:
             if strict:
@@ -68,14 +67,10 @@ def read_rgb(path: Path, role: str, *, strict=False, identify_frame=False):
                 if strict and has_transparent_pixels(image, stream, path):
                     raise NonOpaqueImageError(f"{role} {path.name} must be fully opaque")
                 rgb = image.convert("RGB")
-                signature = native_rgb_signature(rgb, path, is_16bit_png(stream)) if identify_frame else None
+                signature = native_rgb_signature(rgb, path, is_16bit_png(stream)) if identify else None
                 return rgb, signature
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
         raise ImageReadError(f"cannot read {role} {path.name}: {error}") from error
-
-
-def pixel_signature(image):
-    return image.size, hashlib.sha256(image.tobytes()).digest()
 
 
 def measure(frame, mask):
@@ -153,10 +148,13 @@ def main():
                     problems[key].append(f"missing frame {img.name} for {m.name}")
                 continue
             try:
+                identify = key in required_ratios
                 frame, frame_signature = read_rgb(
-                    img, "frame", strict=args.require_ratios, identify_frame=key in required_ratios,
+                    img, "frame", strict=args.require_ratios, identify=identify,
                 )
-                mask, _ = read_rgb(m, "mask", strict=args.require_ratios)
+                mask, mask_signature = read_rgb(
+                    m, "mask", strict=args.require_ratios, identify=identify,
+                )
             except (ImageReadError, NonOpaqueImageError) as error:
                 incomplete = True
                 rejected.add(key)
@@ -172,7 +170,6 @@ def main():
                     problem = r["status"]
                 else:
                     if key in required_ratios:
-                        mask_signature = pixel_signature(mask)
                         signature = (frame_signature, mask_signature)
                         pair = f"{img.name} + {m.name}"
                         cameras_by_frame.setdefault(frame_signature, {}).setdefault(key, (mask_signature, pair))
