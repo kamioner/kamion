@@ -6665,3 +6665,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-942, krok 7. Obejrzano cztery PNG High clear/overcast. Poprawne raporty JSON przed i po mają identyczne SHA-256. Opublikowano WYNIKI.md i dowody. Sprawdzono 101 skopiowanych plików po SHA-256 oraz 12 linków. Kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b942-s25`, następnie powtórzenie pomiaru High/60 według WYNIKI.md.
+
+## codex-backlog-r274-s25
+- Krok 1. Przeczytano reguły, standard grafiki i raport rundy 273. Gałąź startowa f5cd4bfa2, czysty worktree.
+- Następny krok: `rg --files scripts tools/pcperf -g '*.py'` i porównanie kandydatów z WYNIKI.md oraz BACKLOG-S21.
