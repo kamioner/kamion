@@ -8,7 +8,7 @@ param(
 )
 <#
 windscreen-s24 (ADR 0341): windscreen layer in the cab view (dash reflection, dirt mask, wiper streaks).
-Run detached from the worktree root; one exit file per step in artifacts/windscreen-s24/run/<phase>-<Tag>.exit.
+Run from the worktree root. The process code is also written to artifacts/windscreen-s24/run/<phase>-<Tag>.exit.
   pwsh -NoProfile -File tools/qa/windscreen_s24.ps1 -Phase lab
   pwsh -NoProfile -File tools/qa/windscreen_s24.ps1 -Phase vqa -Tag before
   pwsh -NoProfile -File tools/qa/windscreen_s24.ps1 -Phase editmode
@@ -20,10 +20,21 @@ New-Item -ItemType Directory -Force $run | Out-Null
 $owner = "windscreen-s24-$Phase-$Tag"
 $log = Join-Path $run "$Phase-$Tag.log"
 $exit = Join-Path $run "$Phase-$Tag.exit"
+$slotLog = Join-Path $run "$Phase-$Tag.slot.log"
 Remove-Item $exit -ErrorAction SilentlyContinue
+
+pwsh -NoProfile -File scripts/unity-slot.ps1 -Acquire -Pool unity -Owner $owner *> $slotLog
+$code = $LASTEXITCODE
+if ($code -ne 0) {
+    $diagnosis = "Cannot acquire Unity slot for $owner (exit $code). See $slotLog."
+    $diagnosis | Set-Content $log
+    "exit=$code" | Set-Content $exit
+    [Console]::Error.WriteLine($diagnosis)
+    exit $code
+}
+
 $code = 1
 try {
-    pwsh -NoProfile -File scripts/unity-slot.ps1 -Acquire -Pool unity -Owner $owner *> (Join-Path $run "$Phase-$Tag.slot.log")
     "start $(Get-Date -Format s)" | Set-Content $log
     if ($Phase -eq 'lab') {
         pwsh -NoProfile -File scripts/build-lab.ps1 -SkipAudio -BuildTarget Win64 *>> $log
@@ -56,7 +67,11 @@ try {
     }
     "end $(Get-Date -Format s) code=$code" | Add-Content $log
 } finally {
-    pwsh -NoProfile -File scripts/unity-slot.ps1 -Release -Pool unity -Owner $owner *>> (Join-Path $run "$Phase-$Tag.slot.log")
-    git checkout -- game/Assets/_Project/Rendering/Settings/Lighting/M_Sky.mat game/ProjectSettings/QualitySettings.asset game/ProjectSettings/ProjectSettings.asset 2>$null
-    "exit=$code" | Set-Content $exit
+    try {
+        git checkout -- game/Assets/_Project/Rendering/Settings/Lighting/M_Sky.mat game/ProjectSettings/QualitySettings.asset game/ProjectSettings/ProjectSettings.asset 2>$null
+    } finally {
+        pwsh -NoProfile -File scripts/unity-slot.ps1 -Release -Pool unity -Owner $owner *>> $slotLog
+        "exit=$code" | Set-Content $exit
+    }
 }
+exit $code
