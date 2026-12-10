@@ -6395,3 +6395,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
 - Krok 3. Wdrożono odczyt i porównanie `-trailer` dla każdego znanego celu FPS, zachowując pokrycie. Pierwszy pełny przebieg D3D wykazał osiem asercji opartych na starym kontrakcie. Uzupełniono deklaracje w kontrolach pełnej zgodności i dopasowano test pól metadanych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Pełny zestaw D3D i cztery wymagane pliki budżetowe GIS zaliczone: 436 testów, 74,81 s, kod 0.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b915-s25/proba.ps1`.
