@@ -6355,3 +6355,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda CLI przed i po potwierdziła 10/10 świeżych raportów FAIL dla wadliwego licznika, w tym brak pola w nowym katalogu. Zgodne 0/1 i 1/1 dały PASS. Potwierdzono SHA-256 obu wejść i obejrzano cztery plansze High clear oraz overcast.
 - Następny krok po zakończeniu pytest: `Get-Content artifacts/codex-b909-s25/dowody/pytest-*.log -Tail 10`, zapisać wyniki w WYNIKI.md i opublikować dowody.
+
+- Krok 5. Gate 3 i GIS 528 zaliczonych, 6 pominiętych integracji POSIX, w tym GIS 77/77. Audio 722/722 z jednym ostrzeżeniem istniejącego testu voice_qa, perf 288/288. WYNIKI.md, sonda i dowody skopiowane do centralnych artefaktów i sprawdzone przez SHA-256. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b909-s25`, potem odbiór audytu WorldC i kadrów Gate 3 High clear oraz overcast według `artifacts/codex-b909-s25/WYNIKI.md`.
