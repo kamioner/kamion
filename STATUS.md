@@ -6890,3 +6890,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przejrzano 1517 raportów, w tym 277 rund od 10 do 286. Odtworzono próbkę asfaltu przy 10,03% pikseli spełniających natywny warunek barwy i luminancji oraz zerowy gradient SBS przy braku par. Wyniki w obu pogodach.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tests/gis/test_sbs_photometry.py`.
+
+- Krok 3. Zaliczone testy GIS 77/77 oraz celowane 149/149. Obejrzano osiem plansz. Opublikowano WYNIKI.md z B-963 i B-964 oraz zweryfikowano SHA-256 31 artefaktów w katalogu centralnym. Kafle do odświeżenia: brak.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r287-s25/WYNIKI.md'` i zlecić oba pliki osobno według tabeli odbioru.
