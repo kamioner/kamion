@@ -6502,3 +6502,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-10 — B-927 (codex-b927-s25)
 - Krok 1. Audyt ADR 0266, HANDOVER, raportów i kodu wykazał otwartą lukę. Sonda przed zmianą potwierdziła 4/4 wywołania z samym załącznikiem z kodem 0, po dwa rekordy COMPLETE i pusty stderr.
 - Następny krok po wdrożeniu walidacji flag: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b927-s25/proba.py po`.
+
+- Krok 2. CLI kontroluje zależność flag przed odczytem CSV. ADR opisuje nowy kontrakt. Sonda po zmianie potwierdziła 4/4 odrzucenia z kodem 2 i 0 B stdout, pozostałe wywołania zachowały kody oraz czasy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
