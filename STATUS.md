@@ -6782,3 +6782,26 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. WYNIKI.md i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 143 plików i cele 15 odnośników. Odbiór świeżych klatek Unity pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12 i zebraniu bazy: `git merge --no-ff codex-b952-s25`, następnie sonda High clear/overcast według WYNIKI.md.
+
+## codex-b953-s25
+
+- Krok 1. Sprawdzono zasady, raport rundy 281, ADR 0169/0229/0231/0262/0267, HANDOVER, centralne raporty i historię eksportera. B-953 jest otwarte. Eksporter wciąż konwertuje wartość przez `bool(boundary)`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r281-s25/proba.py' artifacts/codex-b953-s25/dowody/przed --expect current`.
+
+- Krok 2. Sonda na kopii katalogu 81 regionów odtworzyła 12 → 90 m dla tekstu `"false"` i liczby `1`. Eksport zapisał oba wyniki z kodem 0.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py tests/gis/test_start_clear_0262.py`.
+
+- Krok 3. Dodano walidację typu na pierwszym węźle, regresje wszystkich trybów i zapis w ADR 0262. Zestaw GIS zaliczył 430 przypadków, w tym cztery testy budżetowe. Po starcie zestawu rozszerzono istniejący przypadek z polami zagnieżdżonymi.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py -k boundary`, następnie sonda rundy 281 z `--expect fixed`.
+
+- Krok 4. Przypadki związane z `boundary` zaliczyły 48 testów. Pierwszy przebieg sondy po zmianie ujawnił, że sonda rundy 281 zostawia wadliwy graf regionu C w kopii przed próbą Knyszyna. Kopia sondy w artefaktach odtwarza graf po każdej próbie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b953-s25/proba.py artifacts/codex-b953-s25/dowody/po-izolowane --expect fixed`.
+
+- Krok 5. Obie odizolowane sondy zwróciły kod 0. Po poprawce wszystkie cztery wadliwe warianty dały kody 1 i zachowały SHA-256, a poprawne stacje wyniosły 12 m i 90 m. Obejrzano PNG sondy oraz archiwalne ujęcia High clear i overcast.
+- Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider; Pop-Location`, następnie `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 6. Perf zaliczył 298 testów, audio 722 z jednym ostrzeżeniem Welcha, oba kody 0. Uzupełniono WYNIKI.md o logi i procedurę odbioru.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b953-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b953-s25'`, następnie weryfikacja kopii dowodów i linków.
+
+- Krok 7. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Sprawdzono SHA-256 144 plików oraz 15 celów odnośników. Odbiór Unity pozostaje UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok dla lidera po publikacji #12 i zebraniu ujęć bazowych: `git merge --no-ff codex-b953-s25`, potem `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter StartClearanceTests` i porównanie High clear/overcast według WYNIKI.md, pod slotem heavy.
