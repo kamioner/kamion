@@ -6476,3 +6476,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano CLAUDE.md, zasady agentów, standard grafiki oraz WYNIKI rundy 262. Audyt dotyczy osobnych narzędzi offline poza wstrzymaną ścieżką #12.
 - Następny krok: `rg --files scripts tools -g '*.py' -g '*.ps1'` i porównanie kandydatów z wcześniejszymi raportami oraz backlogiem.
+- Krok 2. Przeszukano 1452 raporty, w tym 260 dostępnych rund 3–262, backlog, HANDOVER i historię kodu. Do sondy wybrano zawartość `tRNS` z ADR 0060 i tożsamość śladu dla planu D3D z ADR 0291. B-898 i B-547 obejmują odpowiednio kolejność bloków i identyczną treść raportów. Rundy 1–2 są niedostępne w archiwum.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r263-s25/proba.py artifacts/codex-backlog-r263-s25/dowody/odtworzenie`.
