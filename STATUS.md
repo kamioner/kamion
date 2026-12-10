@@ -6445,3 +6445,29 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item 'artifacts/codex-b918-s25/*' 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b918-s25' -Recurse -Force`.
 - Krok 5. Opublikowano WYNIKI.md z dowodami i instrukcją odbioru. W kopii centralnej zweryfikowano SHA-256 114 plików i cele 13 odnośników. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b918-s25/WYNIKI.md'` i uruchomienie kontroli na przypiętej bibliotece oraz istniejącym imporcie.
+
+## codex-b920-s25 · jednoznaczność zakończenia procesu PC
+
+- Krok 1. Przeczytano zasady, raport rundy 261 i ADR 0266. HANDOVER, archiwum raportów oraz kod potwierdzają otwarte B-920. W parserze zwykły odczyt JSON zachowuje ostatnią wartość powtórzonego pola.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b920-s25/proba.py przed`.
+
+- Krok 2. Sonda przed zmianą potwierdziła 7/9 powielonych deklaracji z kodem 0 i kwalifikacją do bramki, przy 5666 klatkach po rozgrzewce i p99 15,0 ms we wszystkich próbach.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`.
+
+- Krok 3. Wykryto powtórzenia nazw na głównym poziomie metadanych. Raporty JSON i Markdown publikują bieżący INVALID ze skrótami wejść. Zaktualizowano ADR 0266. Pytest tools/pcperf/tests: 792 zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b920-s25/proba.py po`.
+
+- Krok 4. Po poprawce 9/9 powtórzeń dało świeży INVALID i kod 2. Wszystkie 6 kontroli zachowało identyczny JSON. Obejrzano cztery plansze High clear/overcast i porównano piksele tła w obu parach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Cztery wymagane pliki testów GIS: 77 zaliczonych, kod 0.
+- Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`.
+
+- Krok 6. Pytest z katalogu `tools/perf`: 288 zaliczonych, kod 0.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 7. Audio przez test-audio.ps1: 722 zaliczone, jedno ostrzeżenie Welch z istniejącego testu. Osobna próba CLI przez wgpy.cmd, z powtórzeniem obu pól i ponowieniem na tym samym --out, zastąpiła PASS werdyktem INVALID i dała kod 2.
+- Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-b920-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
+
+- Krok 8. Raport WYNIKI.md, sonda, logi i PNG skopiowano do centralnych artefaktów. Sprawdzono skróty kopii i wszystkie odsyłacze. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b920-s25`, potem próba kopii pomiaru PC oraz kontrola High clear/overcast według WYNIKI.md.

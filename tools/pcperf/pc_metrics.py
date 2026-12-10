@@ -56,15 +56,19 @@ class FormatError(ValueError):
     """Nieprawidłowy format lub dane wejściowe."""
 
 
-class _RunJsonObject(dict):
-    """Zachowuje informację o powtórzeniu pól pochodzenia playera."""
+class AmbiguousPlayerMetadata(FormatError):
+    """Wrapper powtórzył pole wyniku procesu."""
+
+
+class _JsonObject(dict):
+    """Zachowuje informację o powtórzonych nazwach bez mieszania poziomów JSON."""
 
     def __init__(self, pairs: list[tuple[str, Any]]):
         super().__init__()
-        self.duplicate_provenance_fields: set[str] = set()
+        self.duplicate_fields: set[str] = set()
         for field, value in pairs:
-            if field in ("isEditor", "platform") and field in self:
-                self.duplicate_provenance_fields.add(field)
+            if field in self:
+                self.duplicate_fields.add(field)
             self[field] = value
 
 
@@ -166,12 +170,17 @@ def load_run(directory: Path, expected_scene: str | None = None,
     declared_process_samples = None
     meta_path = directory / PROCESS_META_NAME
     try:
-        meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
+        meta = json.loads(meta_path.read_text(encoding="utf-8-sig"), object_pairs_hook=_JsonObject)
     except FileNotFoundError:
         pass
     except ValueError as exc:
         raise FormatError(f"{meta_path.name}: {exc}") from exc
     else:
+        if isinstance(meta, _JsonObject):
+            duplicates = meta.duplicate_fields.intersection(("playerExitCode", "playerTimedOut"))
+            if duplicates:
+                fields = ", ".join(sorted(duplicates))
+                raise AmbiguousPlayerMetadata(f"{meta_path.name}: powtórzone pola wyniku procesu: {fields}")
         if not isinstance(meta, dict) or type(meta.get("playerExitCode")) is not int:
             raise FormatError(f"{meta_path.name}: playerExitCode musi być liczbą całkowitą")
         player_exit_code = meta["playerExitCode"]
@@ -199,7 +208,7 @@ def load_run(directory: Path, expected_scene: str | None = None,
     run_path = directory / "run.json"
     if not run_path.exists():
         raise FileNotFoundError(f"brak {run_path}")
-    run = json.loads(run_path.read_text(encoding="utf-8-sig"), object_pairs_hook=_RunJsonObject)
+    run = json.loads(run_path.read_text(encoding="utf-8-sig"), object_pairs_hook=_JsonObject)
     if run.get("format") != RUN_FORMAT:
         raise FormatError(f"run.json: format {run.get('format')!r} != {RUN_FORMAT!r}")
     if transition_scenes is not None and (
@@ -627,7 +636,7 @@ def validity(r: Run, a: dict[str, Any], budget: dict[str, Any] | None) -> list[s
         reasons.append(f"process.csv zawiera {observed} wierszy danych, "
                        f"a {PROCESS_META_NAME} deklaruje processSamples={declared}")
     run = r.run
-    duplicates = run.duplicate_provenance_fields if isinstance(run, _RunJsonObject) else ()
+    duplicates = run.duplicate_fields if isinstance(run, _JsonObject) else ()
     for field, expected in (("isEditor", False), ("platform", "WindowsPlayer")):
         location = f"run.json: {field}"
         if field in duplicates:
@@ -887,6 +896,13 @@ def _f(v: Any, nd: int = 2) -> str:
 
 def render_md(rep: dict[str, Any]) -> str:
     m = rep["metrics"]
+    if m is None:
+        return (
+            "# Raport pomiaru PC (ADR 0266)\n\n"
+            f"**Werdykt budżetu: {rep['verdict']}**\n\n"
+            "Zalicza bramkę: **NIE**.\n\n"
+            + "".join(f"- POMIAR NIEWAŻNY: {reason}\n" for reason in rep["invalid_reasons"])
+        )
     s = rep.get("system") or {}
     d = rep.get("display") or {}
     L = []
@@ -1033,6 +1049,16 @@ def main(argv: list[str] | None = None) -> int:
         if inputs != report_input_hashes(args.run_dir):
             raise FormatError("pliki pomiaru zmieniły się podczas przygotowania raportu")
         rep["inputs_sha256"] = inputs
+    except AmbiguousPlayerMetadata as e:
+        print(f"pc_metrics: {e}", file=sys.stderr)
+        rep = {
+            "verdict": "INVALID",
+            "gate_eligible": False,
+            "measurement_kind": "informational",
+            "invalid_reasons": [str(e)],
+            "metrics": None,
+            "inputs_sha256": inputs,
+        }
     except (OSError, FormatError, KeyError, ValueError) as e:
         print(f"pc_metrics: {e}", file=sys.stderr)
         return EXIT_INVALID
@@ -1040,9 +1066,10 @@ def main(argv: list[str] | None = None) -> int:
     prefix.parent.mkdir(parents=True, exist_ok=True)
     Path(str(prefix) + ".json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
     Path(str(prefix) + ".md").write_text(render_md(rep), encoding="utf-8")
-    ft = rep["metrics"].get("frame_ms") or {}
-    print(f"verdict={rep['verdict']} frames={rep['metrics']['frames_window']} p50={ft.get('p50')} p95={ft.get('p95')} "
-          f"p99={ft.get('p99')} -> {prefix}.md kind={rep['measurement_kind']} gate_eligible={str(rep['gate_eligible']).lower()}")
+    if rep["metrics"] is not None:
+        ft = rep["metrics"].get("frame_ms") or {}
+        print(f"verdict={rep['verdict']} frames={rep['metrics']['frames_window']} p50={ft.get('p50')} p95={ft.get('p95')} "
+              f"p99={ft.get('p99')} -> {prefix}.md kind={rep['measurement_kind']} gate_eligible={str(rep['gate_eligible']).lower()}")
     return exit_code(rep)
 
 

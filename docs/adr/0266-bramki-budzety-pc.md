@@ -206,6 +206,11 @@ bez jawnej flagi oznacza timeout wrappera. Archiwum bez pliku metadanych zachowu
 wymaga dodatkowo udokumentowanego kodu 0. Istniejący plik z wadliwymi metadanymi jest błędem formatu (exit 2).
 Wrapper w trybie `-NoParse` stosuje tę samą regułę procesu i wymaga `run.json`, jak przy tworzeniu raportu.
 
+B-920. W głównym obiekcie `pc-metrics-meta.json` każde pole wyniku procesu może wystąpić najwyżej raz.
+Parser porównuje zdekodowane nazwy `playerExitCode` i `playerTimedOut`. Powtórzenie pola daje kod 2 także
+przy identycznych wartościach. CLI podaje plik i pole na stderr i zastępuje raporty JSON oraz Markdown
+werdyktem `INVALID` i `gate_eligible=false`. Raport błędu zapisuje skróty danych wejściowych i nie oblicza metryk.
+
 ## Uzupełnienie s25 (B-251) — potwierdzenie sceny w oknie pomiaru
 
 `pc-metrics-meta.json.arguments` przechowuje zadeklarowany cel jako pojedynczą parę `-scene <cel>`.
