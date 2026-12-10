@@ -6689,3 +6689,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 276, krok 1. Sprawdzono gałąź, reguły i raport rundy 275. Baza audytu: cdd03b3ee. Zakres obejmuje narzędzia offline.
 - Następny krok: g --files scripts tools tests i porównanie kandydatów z raportami, HANDOVER oraz backlogiem.
+
+- Runda 276, krok 2. B-948 odtworzone w W-H6 na High clear i overcast. Równoważny zapis L16 obniża kontrast 2,00 → 1,00 mimo kodu 0; RGB8 i RGB16 zgadzają się z L8. Obejrzano obie plansze.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_paint_contrast.py`.
