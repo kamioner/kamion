@@ -6647,3 +6647,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-942, krok 1. Sprawdzono instrukcje, ADR 0266/0276/0291, HANDOVER i raporty. Na bieżącej gałęzi odtworzono wszystkie sześć prób rundy 272. Przesunięcie VRAM daje PASS/0, trzy inne wadliwe wejścia FAIL/1.
 - Następny krok: `rg -n 'def _read_csv|except AmbiguousPlayerMetadata' tools/pcperf/pc_metrics.py`, następnie walidacja szerokości i regresje CLI.
+
+- B-942, krok 2. Wspólny czytnik trzech CSV odrzuca złą szerokość przed odczytem metryk. CLI publikuje INVALID i zastępuje ewentualny stary PASS. 17/17 prób ukierunkowanych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/dist/test_pc_metrics_outdir.py tests/dist/test_pc_metrics_resume.py`.

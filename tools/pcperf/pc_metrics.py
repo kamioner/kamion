@@ -60,6 +60,10 @@ class AmbiguousPlayerMetadata(FormatError):
     """Wrapper powtórzył pole wyniku procesu."""
 
 
+class InvalidCsvWidth(FormatError):
+    """Rekord pomiaru ma inną liczbę pól niż nagłówek."""
+
+
 class _JsonObject(dict):
     """Zachowuje informację o powtórzonych nazwach bez mieszania poziomów JSON."""
 
@@ -132,11 +136,22 @@ def report_input_hashes(directory: Path) -> dict[str, str | None]:
 
 def _read_csv(path: Path, header: list[str]) -> list[dict[str, str]]:
     with path.open(newline="", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        got = reader.fieldnames or []
+        reader = csv.reader(f)
+        got = next(reader, [])
         if got != header:
             raise FormatError(f"{path.name}: nagłówek {got} != oczekiwany {header}")
-        return list(reader)
+        rows = []
+        expected_width = len(header)
+        line = reader.line_num + 1
+        for row in reader:
+            if row:
+                if len(row) != expected_width:
+                    raise InvalidCsvWidth(
+                        f"{path.name}: wiersz {line}: oczekiwano {expected_width} pól, otrzymano {len(row)}"
+                    )
+                rows.append(dict(zip(header, row)))
+            line = reader.line_num + 1
+        return rows
 
 
 def _num(s: str | None) -> float | None:
@@ -1049,7 +1064,7 @@ def main(argv: list[str] | None = None) -> int:
         if inputs != report_input_hashes(args.run_dir):
             raise FormatError("pliki pomiaru zmieniły się podczas przygotowania raportu")
         rep["inputs_sha256"] = inputs
-    except AmbiguousPlayerMetadata as e:
+    except (AmbiguousPlayerMetadata, InvalidCsvWidth) as e:
         print(f"pc_metrics: {e}", file=sys.stderr)
         rep = {
             "verdict": "INVALID",
