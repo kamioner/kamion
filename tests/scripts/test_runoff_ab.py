@@ -434,6 +434,48 @@ def test_runoff_cli_measures_native_samples(runoff_pair, on_bits, off_bits, delt
     }
 
 
+@pytest.mark.parametrize("low_byte_difference", [0, 1])
+def test_runoff_cli_checks_duplicates_on_common_sample_scale(runoff_pair, low_byte_difference):
+    on, off, independent = runoff_pair
+    Image.new("RGB", (4, 8), (117, 118, 119)).save(on / "rgb8.png")
+    expanded = np.broadcast_to(np.array([117, 118, 119], dtype=np.uint16) * 257, (8, 4, 3)).copy()
+    expanded[0, 0, 0] += low_byte_difference
+    save_png16(on / "rgb16.png", expanded)
+    for level, camera in [(130, "rgb8"), (140, "rgb16")]:
+        Image.new("L", (4, 8), level).save(off / f"{camera}.png")
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off), "rgb8", "rgb16", independent],
+        capture_output=True, text=True,
+    )
+    cameras = [line.split(" ", 1)[0] for line in result.stdout.splitlines()]
+    if low_byte_difference:
+        assert result.returncode == 0
+        assert result.stderr == ""
+        assert cameras == ["rgb8", "rgb16", independent]
+    else:
+        assert result.returncode == 1
+        assert result.stderr.startswith("duplicate on RGB frames:")
+        assert cameras == [independent]
+
+
+def test_runoff_cli_measures_native_grayscale_samples(tmp_path):
+    on, off = tmp_path / "on", tmp_path / "off"
+    on.mkdir()
+    off.mkdir()
+    baseline = np.full((2, 2), 50001, dtype=np.uint16)
+    Image.fromarray(baseline).save(off / "gray.png")
+    baseline[0] -= np.array([770, 771], dtype=np.uint16)
+    Image.fromarray(baseline).save(on / "gray.png")
+
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT), str(on), str(off)],
+        capture_output=True, text=True, check=True,
+    )
+    assert result.stderr == ""
+    assert json.loads(result.stdout.split(" ", 1)[1])["px_ge3"] == 1
+
+
 @pytest.mark.parametrize("side", ["on", "off"])
 @pytest.mark.parametrize("alpha", [65535, 65534, 65279, 0])
 def test_runoff_cli_checks_native_alpha_in_each_role(runoff_pair, side, alpha):

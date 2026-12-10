@@ -6440,3 +6440,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby regresyjne RGB16 i obu kierunków RGB8/RGB16 odtworzyły 6 fałszywych zaliczeń na 15 przypadków. Log: `artifacts/codex-b919-s25/dowody/regresja-przed.log`.
 - Następny krok: wdrożyć wspólną skalę całkowitą i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
+
+- Krok 3. Pomiar progowy i identyfikacja kadrów korzystają ze wspólnej skali RGB16. Testy objęły także rozróżnianie dolnego bajtu i szarość PNG16. Pierwszy pełny przebieg pomiaru miał 89 zaliczonych i błąd typu w danych testu szarości, poprawiony w tym kroku.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
