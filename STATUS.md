@@ -6163,3 +6163,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS, ścisły pomiar światła i walidator PNG: 224 zaliczone. Próba CLI High: 8/8 wcześniej zaliczanych uszkodzonych PNG pod końcówkami JPEG teraz odrzuconych. Obejrzano obie plansze przed/po.
 - Następny krok to `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy z `tools/perf` i publikacja raportu.
+
+- Krok 5. Perf: 288 zaliczeń. Audio: 722 zaliczenia i jedno ostrzeżenie Welch. WYNIKI.md i dowody skopiowane centralnie, 10 zgodnych SHA-256 i 11 działających odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b897-s25`, potem odbiór High clear i overcast według centralnego `artifacts/codex-b897-s25/WYNIKI.md`.
