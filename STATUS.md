@@ -6237,3 +6237,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Obejrzano obie plansze High. Zaliczone 175 testów offline, w tym cztery zestawy budżetowe GIS. Przeszukano 1416 centralnych raportów, w tym 246 poprzednich rund. Porównano komplet metryk kontroli i zdrowej pogody.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r249-s25/proba.py artifacts/codex-backlog-r249-s25/powtorzenie 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/swiatlo/wejscie'`, następnie publikacja i kontrola skrótów.
+
+- Krok 4. Opublikowano WYNIKI.md z B-901, tabelą TOP-20 oraz kryteriami lidera. Powtórzenie zachowało SHA-256 pomiarów i obu plansz. Zweryfikowano 54 pliki kopii centralnej i 20 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r249-s25/WYNIKI.md'`, potem zlecenie B-901 i odbiór według tabel.
