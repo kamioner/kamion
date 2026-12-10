@@ -6850,3 +6850,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, anti-slop, HANDOVER i raport rundy 284. Baza dc56e2bc7. Rundę rozpoczyna B-959.
 - Następny krok: `git ls-files scripts tools tests`, potem zawęzić przegląd i sprawdzić wcześniejsze raporty przed każdą reprodukcją.
+
+- Krok 2. Zindeksowano 1511 raportów centralnych i wszystkie 275 rund 10–284. Po porównaniu B-422, B-548 i B-769 oraz ADR 0010, 0246 i 0145 wybrano dwie próby z odrębnymi mechanizmami.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r285-s25/proba.py`, następnie testy GIS i regresje badanych CLI.
