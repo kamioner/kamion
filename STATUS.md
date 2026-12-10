@@ -6628,3 +6628,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy budżetowe GIS 77/77, testy pomiaru PC i podsumowania D3D 652/652. Oba zestawy zakończyły się kodem 0.
 - Następny krok: `Get-ChildItem artifacts/codex-backlog-r272-s25/dowody/*.png` i przegląd plansz High clear oraz overcast przed publikacją raportu.
+
+- Krok 4. Obejrzano cztery plansze High clear/overcast i zapisano WYNIKI.md z kryteriami odbioru B-942 i B-943, odtworzeniem i statusem Unity UNVERIFIED.
+- Następny krok: `Get-Content artifacts/codex-backlog-r272-s25/WYNIKI.md`, skopiować artefakty do katalogu centralnego i porównać SHA-256.
