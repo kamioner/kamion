@@ -2,6 +2,7 @@
 magenta), eroded 2 px; Rec.709 luma p50 and sigma (% of sRGB), mean R-B (%), median HSV saturation (%), mask share.
 Frames are measured at 1024 px width like the review. RGB is resized using only source pixels
 inside the mask, with bilinear weights normalized by the local mask coverage.
+Grayscale PNG16 frames are rounded to RGB8 for measurement, not for native identity checks.
 Frame and mask must have identical source dimensions. A mismatched pair is reported and skipped.
 An unreadable frame or mask is reported as invalid_image and does not stop the remaining pairs.
 
@@ -62,7 +63,12 @@ def measure_pair(d: Path, cid: str, *, strict=False):
                     check_identity = strict and role == "frame"
                     native_16bit = check_identity and is_16bit_png(stream)
                     # convert() decodes the full image and returns a copy independent of the file.
-                    rgb = image.convert("RGB")
+                    if role == "frame" and image.format == "PNG" and image.mode == "I;16":
+                        native = np.asarray(image, dtype=np.uint32)
+                        gray = ((native + 128) // 257).astype(np.uint8)
+                        rgb = Image.fromarray(gray).convert("RGB")
+                    else:
+                        rgb = image.convert("RGB")
                     images.append(rgb)
                     if check_identity:
                         key = native_rgb_signature(rgb, path, native_16bit)
