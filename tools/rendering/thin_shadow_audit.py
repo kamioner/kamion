@@ -196,8 +196,20 @@ def select_prototypes(js, prefix):
     return selected, excluded
 
 
+def referenced_accessor(js, idx, field):
+    ref = f"{field}={idx!r}"
+    if type(idx) is not int:
+        raise ValueError(f"{ref}: expected an integer accessor index")
+    accessors = js.get("accessors")
+    if not isinstance(accessors, list):
+        raise ValueError(f"{ref}: expected an accessors array")
+    if not 0 <= idx < len(accessors):
+        raise ValueError(f"{ref}: accessor index is outside [0, {len(accessors)})")
+    return accessors[idx]
+
+
 def triangle_indices(js, bin0, idx, position_count):
-    a = js["accessors"][idx]
+    a = referenced_accessor(js, idx, "indices")
     component_type = a.get("componentType")
     if a.get("type") != "SCALAR" or a.get("normalized", False) or component_type not in UNSIGNED_COMPONENT_TYPES:
         raise ValueError(f"index accessor {idx}: expected a non-normalized SCALAR with unsigned integer "
@@ -214,7 +226,7 @@ def triangle_indices(js, bin0, idx, position_count):
 
 
 def vertex_positions(js, bin0, idx):
-    a = js["accessors"][idx]
+    a = referenced_accessor(js, idx, "attributes.POSITION")
     component_type = a.get("componentType")
     if a.get("type") != "VEC3" or type(component_type) is not int or component_type != 5126:
         raise ValueError(f"POSITION accessor {idx}: expected FLOAT/VEC3; got type={a.get('type')!r}, "
@@ -230,7 +242,12 @@ def triangle_positions(js, bin0, primitives):
     tris = []
     for index, prim in enumerate(primitives):
         try:
-            pos = vertex_positions(js, bin0, prim["attributes"]["POSITION"])
+            attributes = prim.get("attributes", {})
+            if not isinstance(attributes, dict):
+                raise ValueError(f"attributes.POSITION=<missing>: expected an attributes object, got {attributes!r}")
+            if "POSITION" not in attributes:
+                raise ValueError("attributes.POSITION=<missing>: expected an integer accessor index")
+            pos = vertex_positions(js, bin0, attributes["POSITION"])
             indices = triangle_indices(js, bin0, prim["indices"], len(pos)) if "indices" in prim else np.arange(len(pos))
             if not len(indices) or len(indices) % 3:
                 raise ValueError(f"TRIANGLES requires a nonzero multiple of 3 vertex indices; got {len(indices)}")
