@@ -6552,3 +6552,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pięć prób CLI przed i po potwierdziło zgodność JSON z Markdown. Częściowe sumy po wyłączeniu spornej ścieżki wynoszą 59 MB (poniżej limitu oraz konflikt) i 63 MB (na limicie). Budżety GIS 77/77. Obejrzano cztery archiwalne PNG High clear/overcast przed i po, SHA-256 oryginałów zgodne parami.
 - Następny krok: `Get-Content artifacts/codex-b931-s25/pytest-gate3.log -Tail 4` po zakończeniu pytest, potem zapisać `WYNIKI.md`.
+
+- Krok 4. Gate 3: 494 zaliczone, 6 pominiętych, kod 0. Zapisano WYNIKI.md i dowody offline. Odbiór Unity na #12 pozostaje UNVERIFIED, kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b931-s25`, potem kontrola na kopiach audytu i PNG z istniejącego importu według `artifacts/codex-b931-s25/WYNIKI.md`.
