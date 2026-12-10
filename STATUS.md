@@ -6588,3 +6588,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0074, 0229, 0231 i 0262, HANDOVER oraz raporty. Runda 269 odtworzyła błąd, a eksporter nadal używa prawdziwości wartości w Pythonie.
 - Następny krok po dodaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py -k no_standalone_start`.
+
+- Krok 2. Dodano regresję dziewięciu typów wejścia w trzech trybach oraz trzy poprawne kontrole na stacji 90 m. Przed poprawką 27 oczekiwanych niepowodzeń i 3 poprawne kontrole.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py`.
