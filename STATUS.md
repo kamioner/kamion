@@ -6680,3 +6680,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - R275, krok 2. B-947 odtworzono przez CLI w obu pogodach. Plansze publikują biały kadr L16, a dwa różne kadry L16 dają identyczne JPEG mimo trybu ścisłego.
 - Następny krok: Get-Content artifacts/codex-backlog-r275-s25/pytest.log i oględziny dowody-pelne/przed-po-*.png.
+
+- R275, krok 3. GIS i audyt mapy 217/217, kod 0. Obejrzano oba PNG, opublikowano WYNIKI.md z B-947 i potwierdzono zgodność kopii dowodów po SHA-256. Kafle 0.
+- Następny krok lidera po #12: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r275-s25/WYNIKI.md, następnie zlecenie B-947 i kontrola według raportu.
