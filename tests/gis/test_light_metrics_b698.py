@@ -189,14 +189,18 @@ def test_distinct_frames_uses_native_colors_after_opacity(tmp_path, monkeypatch,
 
 
 @pytest.mark.parametrize("weather", ["clear", "overcast"])
-@pytest.mark.parametrize(("damage", "reason"), [
-    ("missing IEND", "missing PNG IEND chunk"),
-    ("IEND", "PNG IEND chunk CRC mismatch"),
-    ("IDAT", "PNG IDAT chunk CRC mismatch"),
-    ("BMP", "expected a PNG image (invalid signature)"),
+@pytest.mark.parametrize(("damage", "extension", "reason"), [
+    ("missing IEND", ".PNG", "missing PNG IEND chunk"),
+    ("missing IEND", ".jpg", "missing PNG IEND chunk"),
+    ("missing IEND", ".jpeg", "missing PNG IEND chunk"),
+    ("IEND", ".PNG", "PNG IEND chunk CRC mismatch"),
+    ("IEND", ".jpg", "PNG IEND chunk CRC mismatch"),
+    ("IEND", ".jpeg", "PNG IEND chunk CRC mismatch"),
+    ("IDAT", ".PNG", "PNG IDAT chunk CRC mismatch"),
+    ("BMP", ".PNG", "expected a PNG image (invalid signature)"),
 ])
 def test_distinct_frames_rejects_bad_png_before_measurement(
-        tmp_path, monkeypatch, capsys, weather, damage, reason):
+        tmp_path, monkeypatch, capsys, weather, damage, extension, reason):
     clear, overcast = (tmp_path / name for name in ("clear", "overcast"))
     for directory, value in ((clear, 180), (overcast, 210)):
         directory.mkdir()
@@ -213,6 +217,8 @@ def test_distinct_frames_rejects_bad_png_before_measurement(
             length = int.from_bytes(data[kind - 4:kind], "big")
             data[kind + 4 + length] ^= 1
         frame.write_bytes(data)
+    if frame.suffix != extension:
+        frame = frame.rename(frame.with_suffix(extension))
     previous = tmp_path / "previous.json"
     previous.write_bytes(b'[{"previous": true}]')
     digest = hashlib.sha256(previous.read_bytes()).digest()

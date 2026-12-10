@@ -63,10 +63,10 @@ daje kod 1, oba ID i obie ścieżki oraz zachowuje poprzedni JSON.
 **B-859.** Ta sama kontrola wykrywa kopie pod różnymi ID w jednym katalogu, także gdy
 `frames --require-distinct-frames` dostaje tylko ten katalog.
 
-**B-865.** W pomiarze oświetlenia `frames --require-distinct-frames` sprawdza strukturę plików
-`.png` wspólnym walidatorem przed dekodowaniem pikseli. Błędna sygnatura, brak IEND lub
-błędne CRC dają kod 1, ID kamery, ścieżkę i przyczynę. Zapis JSON odbywa się dopiero po
-pomyślnej walidacji. Ścisłe `frames` obsługuje także JPEG.
+**B-865 i B-897.** W pomiarze oświetlenia `frames --require-distinct-frames` sprawdza strukturę
+wspólnym walidatorem przed dekodowaniem pikseli, gdy plik ma sygnaturę PNG lub rozszerzenie `.png`.
+Brak sygnatury w pliku `.png`, brak IEND lub błędne CRC dają kod 1, ID kamery, ścieżkę i przyczynę.
+Zapis JSON odbywa się dopiero po pomyślnej walidacji. Ścisłe `frames` obsługuje także JPEG.
 
 **B-869.** W pomiarze oświetlenia odcisk wykorzystuje natywne próbki RGB PNG. Dokładne rozwinięcie
 RGB8 do RGB16 (`v × 257`) zachowuje odcisk. Różnice w dolnych bitach rozróżniają kadry nawet wtedy,
