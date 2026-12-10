@@ -145,13 +145,15 @@ def cmd_check(args) -> int:
     q = check_run_quality(run, warmup_s=resolve_warmup(run, args.warmup_s))
     if q.valid:
         print(f"VALID: {args.run_dir}")
-        return 0
-    print(f"DO ODRZUCENIA: {args.run_dir}")
-    for r in q.reasons:
-        print(f"- {r}")
-    for e in q.evidence:
-        print(f"  dowód: {e}")
-    return 1
+    else:
+        print(f"DO ODRZUCENIA: {args.run_dir}")
+        for r in q.reasons:
+            print(f"- {r}")
+        for e in q.evidence:
+            print(f"  dowód: {e}")
+    for warning in q.warnings:
+        print(warning)
+    return int(not q.valid)
 
 
 def cmd_formats(args) -> int:

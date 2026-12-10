@@ -6560,3 +6560,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0260, HANDOVER i raporty. Runda 267 dokumentuje lukę, a bieżący kod nadal łączy próbki przez dowolny dodatni odstęp.
 - Następny krok: `git diff -- tools/perf` po dodaniu granicy odstępu i testów diagnostyki.
+
+- Krok 2. Limit odstępu w [DIAG] to 6 s. Dłuższy odstęp przerywa odcinek. `check` i `report` pokazują zakres `UNVERIFIED`, a termika zachowuje własny werdykt. Zestaw `tools/perf`: 297 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

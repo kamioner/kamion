@@ -5,7 +5,7 @@ Progi (źródła: zadanie M38 + HANDOVER.md „telefon własiciela: >= 40 %, < 3
 - temperatura startowa > 36.0 °C -> odrzucić (pierwsza próbka temp= z [DIAG],
   awaryjnie battery.txt `temperature:`/10);
 - telefon zablokowany / ekran wyłączony -> odrzucić: wykrywane jako
-  utrzymane 0 <= fps < 1.0 przy rosnącym t w seriach [DIAG] (>= 30 s) albo
+  utrzymane 0 <= fps < 1.0 w ciągłym odcinku [DIAG] (>= 30 s) albo
   brak klatek w CSV po warm-up;
 - ujemny FPS w [DIAG] -> odrzucić (wadliwy odczyt, przerywa odcinek niskiego FPS);
 - thermal status >= 3 (SEVERE) w którejkolwiek próbce -> odrzucić (pomiar
@@ -19,6 +19,7 @@ Każdy powód ma dowód (konkretny wiersz/liczba). Brak danych = brak werdyktu
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from itertools import pairwise
 from math import isfinite
 
 from .formats import DiagSample
@@ -28,6 +29,8 @@ START_TEMP_MAX_C = 36.0
 THERMAL_SEVERE = 3
 SCREEN_OFF_FPS_MAX = 1.0
 SCREEN_OFF_MIN_SPAN_S = 30.0
+# DiagnosticsSampler.SummaryInterval (5 s) + jeden krok zapisu t={0:F0}s.
+DIAG_MAX_GAP_S = 6.0
 
 
 @dataclass
@@ -35,6 +38,7 @@ class QualityVerdict:
     valid: bool
     reasons: list[str] = field(default_factory=list)
     evidence: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
 
 
 def _screen_off_interval(diags: list[DiagSample]) -> tuple[float, float, float] | None:
@@ -46,7 +50,7 @@ def _screen_off_interval(diags: list[DiagSample]) -> tuple[float, float, float] 
         below_threshold = (
             isfinite(t_s) and fps is not None and 0 <= fps < SCREEN_OFF_FPS_MAX
         )
-        if not below_threshold or (interval and t_s <= interval[-1][0]):
+        if not below_threshold or (interval and not 0 < t_s - interval[-1][0] <= DIAG_MAX_GAP_S):
             if interval and interval[-1][0] - interval[0][0] >= SCREEN_OFF_MIN_SPAN_S:
                 break
             interval.clear()
@@ -92,6 +96,15 @@ def check_run_quality(run: dict, warmup_s: float = 5.0) -> QualityVerdict:
         )
 
     if diags:
+        for previous, current in pairwise(diags):
+            gap_s = current.t_s - previous.t_s
+            if isfinite(gap_s) and gap_s > DIAG_MAX_GAP_S:
+                verdict.warnings.append(
+                    "UNVERIFIED: ciągłość niskiego FPS w [DIAG] "
+                    f"t={previous.t_s:g}..{current.t_s:g}s "
+                    f"(odstęp {gap_s:g} s > {DIAG_MAX_GAP_S:g} s)"
+                )
+
         severe_found = False
         for diag in diags:
             fps = diag.get_float("fps")

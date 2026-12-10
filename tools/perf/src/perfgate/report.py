@@ -157,6 +157,9 @@ def build_report_md(run: dict, fm, windows: WindowAnalysis, therm, quality,
             lines.append(f"- {r}")
     for e in quality.evidence:
         lines.append(f"  - dowód: `{e}`")
+    if quality.warnings:
+        lines.append("")
+        lines.extend(f"- {warning}" for warning in quality.warnings)
     lines.append("")
     lines.append("## Metryki klatek (po warm-up, nearest-rank jak device-metrics.ps1)")
     lines.append("")

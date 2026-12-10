@@ -158,16 +158,17 @@ def test_quality_screen_off_or_locked(tmp_path):
         ([(t, 0.5) for t in range(0, 31, 2)] + [(32, 30)], "t=0..30s fps max=0.50"),
         ([(t, 0) for t in range(0, 31, 2)], "t=0..30s fps max=0.00"),
         ([(t, 1.0) for t in range(0, 31, 2)], None),
-        ([(0, 0.5), (29, 0.5), (32, 30)], None),
-        ([(0, 30), (4, 0.5), (34, 0.5), (36, 0.8), (38, 30)], "t=4..36s fps max=0.80"),
-        ([(0, 0.5), (16, 0.5), (18, 1.0), (20, 0.5), (36, 0.5)], None),
-        ([(0, 0.5), (20, 0.5), (10, 0.5), (35, 0.5)], None),
-        ([(0, 0.5), (15, 0.5), (15, 0.5), (30, 0.5)], None),
+        ([(t, 0.5) for t in (0, 5, 10, 15, 20, 25, 29)], None),
+        ([(0, 30)] + [(t, 0.5) for t in range(4, 35, 5)] + [(36, 0.8), (38, 30)],
+         "t=4..36s fps max=0.80"),
+        ([(t, 30 if t == 15 else 0.5) for t in range(0, 31, 5)], None),
+        ([(t, 0.5) for t in (0, 5, 10, 15, 20, 15, 20, 25, 30, 35)], None),
+        ([(t, 0.5) for t in (0, 5, 10, 15, 15, 20, 25, 30)], None),
         ([(0, 0.5), (16, 0.5), (18, "-"), (20, 0.5), (36, 0.5)], None),
         ([(0, 0.5), (16, 0.5), (float("inf"), 0.5)], None),
     ],
     ids=["without-recovery", "recovered", "zero-fps", "exactly-one-fps",
-         "29-seconds", "middle", "split-at-one-fps",
+         "29-seconds", "middle", "split-at-30-fps",
          "time-reset", "repeated-time", "missing-fps", "infinite-time"],
 )
 def test_cli_check_contiguous_low_fps(tmp_path, capsys, samples, evidence):
@@ -184,6 +185,43 @@ def test_cli_check_contiguous_low_fps(tmp_path, capsys, samples, evidence):
     else:
         assert output.startswith("DO ODRZUCENIA:")
         assert f"[DIAG] {evidence}" in output
+
+
+@pytest.mark.parametrize(
+    ("times", "thermal", "gap", "interval"),
+    [
+        ([0, 5, 10, 15, 20, 25, 30], 0, None, "0..30"),
+        ([0, 5, 10, 16, 21, 26, 31], 0, None, "0..31"),
+        ([0, 5, 10, 17, 22, 27, 32], 0, "10..17", None),
+        ([0, 5, 25, 30], 0, "5..25", None),
+        ([0, 30], 0, "0..30", None),
+        ([0, 30], 3, "0..30", None),
+        ([0, *range(20, 51, 5)], 0, "0..20", "20..50"),
+        ([*range(0, 31, 5), 50], 0, "30..50", "0..30"),
+    ],
+    ids=["nominal", "six-seconds", "seven-seconds", "twenty-seconds", "thirty-seconds",
+         "thermal-in-gap", "interval-after-gap", "interval-before-gap"],
+)
+def test_cli_check_low_fps_gap(tmp_path, capsys, times, thermal, gap, interval):
+    log = tmp_path / "diag-logcat.txt"
+    log.write_text(
+        "\n".join(diag_line(t, temp=34, fps=0.5, thermal=thermal if t == times[-1] else 0)
+                  for t in times),
+        encoding="utf-8",
+    )
+
+    assert main(["check", str(tmp_path)]) == int(bool(thermal or interval))
+    result = capsys.readouterr()
+    assert result.err == ""
+    reasons = [line for line in result.out.splitlines() if line.startswith("- ")]
+    assert len(reasons) == int(bool(thermal)) + int(interval is not None)
+    assert ("SEVERE+" in result.out) == bool(thermal)
+    assert ("ekran wyłączony" in result.out) == (interval is not None)
+    if interval:
+        assert f"t={interval}s fps max=0.50" in result.out
+    assert ("UNVERIFIED" in result.out) == (gap is not None)
+    if gap:
+        assert f"UNVERIFIED: ciągłość niskiego FPS w [DIAG] t={gap}s" in result.out
 
 
 @pytest.mark.parametrize(
