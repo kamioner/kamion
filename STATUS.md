@@ -6541,3 +6541,17 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77. Dodatkowy przebieg z D94, Putry i kamerami 100/100. Skopiowano raport i dowody do centralnych artefaktów i sprawdzono sumy SHA-256. Kafle do odświeżenia: 0. Unity High clear i overcast: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b926fix-s25`, potem kontrola High clear i overcast na istniejącym imporcie C według `artifacts/codex-b926fix-s25/WYNIKI.md`.
+
+## codex-b930-s25 — B-930, granice zegarów atrybucji D69
+
+- Krok 1. Sprawdzono instrukcje, ADR 0333, HANDOVER i raporty. Runda 266 dokumentuje reprodukcję, a bieżący kod nadal odejmuje przesunięcie w float.
+- Następny krok: `git diff -- tools/pcperf/pacing_attribution.py tools/pcperf/tests/test_pacing_attribution.py` po wdrożeniu wspólnej arytmetyki zegara.
+
+- Krok 2. Dekodowanie zegarów i porównania atrybucji używają tych samych dokładnych wartości dziesiętnych. Dodano regresje obu CSV, krańców okna, granicy 2,5 s i kolejności poniżej rozdzielczości float. Testy atrybucji: 273 zaliczone.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Uruchomiono analizator z 2839e5f7d i po zmianie na tych samych CSV. Oba formaty zmieniają 12/1 → 13/0 na końcu próbki. Równa luka 2,5 s zmienia liczniki pokrycia z 1/0 na 2/1. Obejrzano cztery PNG z dołączonymi archiwalnymi kadrami High.
+- Następny krok: `Get-Content artifacts/codex-b930-s25/pytest-audio.log -Tail 10`, uzupełnić WYNIKI.md i opublikować dowody lokalnie.
+
+- Krok 4. Odbiór offline zaliczony: PCPerf 820, bramki budżetowe GIS 77, tools/perf 288, audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów (124 pliki zweryfikowane SHA-256, 17 odsyłaczy). Świeże High clear/overcast i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b930-s25`, potem przeliczyć zapisane CSV jednego przejazdu High według `artifacts/codex-b930-s25/WYNIKI.md`.

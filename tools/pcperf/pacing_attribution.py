@@ -33,6 +33,8 @@ import sys
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass, field
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from pathlib import Path
 from typing import TextIO
 
@@ -45,7 +47,7 @@ SYSLOAD_FIELDS = ("t_game_s", "cpu_other_pct", "cpu_game_pct", "game_fg", "fg_na
 
 @dataclass
 class Sample:
-    t: float            # t_game_s (process clock) shifted by -offset -> player clock
+    t: Fraction         # t_game_s (process clock) shifted by -offset -> player clock
     cpu_other: float | None
     cpu_game: float | None
     game_fg: bool | None
@@ -197,15 +199,40 @@ def read_csv_records(
             yield line, dict(zip(header, fields))
 
 
-def window_start_s(run: Path) -> float:
+def clock_time(value) -> Fraction | float:
+    """Keep written decimal seconds exact, within the report's numeric range."""
+    if isinstance(value, Fraction):
+        return value
+    # Validate the numeric syntax and range accepted by the float-based reports.
+    numeric = float(value)
+    if not math.isfinite(numeric):
+        return numeric
+    try:
+        decimal = Decimal(str(value))
+    except InvalidOperation:
+        return math.nan
+    if numeric == 0:
+        # Avoid constructing a huge denominator for an unrepresentable nonzero time.
+        return Fraction(0) if decimal.is_zero() else math.nan
+    return Fraction(decimal)
+
+
+def is_reportable_time(value: Fraction | float) -> bool:
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
+def window_start_s(run: Path) -> Fraction:
     """Return the -metrics recording start on the Unity realtimeSinceStartup clock."""
     p = run / "run.json"
     clock_field = "windowStartRealtime_s"
     clock_path = f"recording.{clock_field}"
     error = f"{p}: frames.csv requires a finite, non-negative {clock_path}"
     try:
-        metadata = json.loads(p.read_text(encoding="utf-8"), object_pairs_hook=JsonObject)
-    except (OSError, ValueError) as exc:
+        metadata = json.loads(p.read_text(encoding="utf-8"), parse_float=Decimal, object_pairs_hook=JsonObject)
+    except (OSError, ValueError, InvalidOperation) as exc:
         raise FrameClockError(error) from exc
     if not isinstance(metadata, JsonObject):
         raise FrameClockError(error)
@@ -220,7 +247,7 @@ def window_start_s(run: Path) -> float:
     try:
         if isinstance(value, bool):
             raise TypeError("boolean recording start")
-        start = float(value)
+        start = clock_time(value)
     except (ValueError, TypeError, OverflowError) as exc:
         raise FrameClockError(error) from exc
     if not math.isfinite(start) or start < 0:
@@ -228,8 +255,11 @@ def window_start_s(run: Path) -> float:
     return start
 
 
-def read_frames(run: Path, t_min: float = 0.0, t_max: float = math.inf) -> list[tuple[float, float]]:
+def read_frames(
+    run: Path, t_min: Fraction | float = 0.0, t_max: Fraction | float = math.inf,
+) -> list[tuple[Fraction, float]]:
     """Read frames in the inclusive window on the player clock."""
+    t_min, t_max = clock_time(t_min), clock_time(t_max)
     for name in FRAME_FILES:
         p = run / name
         if p.exists():
@@ -239,7 +269,7 @@ def read_frames(run: Path, t_min: float = 0.0, t_max: float = math.inf) -> list[
                 _, header = next(rows, (0, []))
                 validate_csv_columns(header, p, FRAME_FIELDS)
                 # Boot diagnostics already use the player clock.
-                shift = window_start_s(run) if name == "frames.csv" else 0.0
+                shift = window_start_s(run) if name == "frames.csv" else Fraction(0)
                 first_lines: dict[int, int] = {}
                 previous_t = None
                 for index, (line, row) in enumerate(read_csv_records(rows, p, header)):
@@ -253,16 +283,16 @@ def read_frames(run: Path, t_min: float = 0.0, t_max: float = math.inf) -> list[
                         if first_line != line:
                             raise DuplicateFrameError(p, frame, first_line, line)
                     timestamp = row.get("t_s")
-                    t = _f(timestamp)
+                    t = read_timestamp(timestamp)
                     # Older recorders could sample the first frame just before BeginWindow.
                     first_relative_frame = name == "frames.csv" and index == 0
                     if t is None or (t < 0 and not first_relative_frame):
                         raise FrameTimestampError(p, line, timestamp)
                     t += shift
-                    if not math.isfinite(t) or t < 0:
+                    if not is_reportable_time(t) or t < 0:
                         raise FrameTimestampError(p, line, timestamp)
                     if previous_t is not None and t < previous_t:
-                        raise FrameTimestampOrderError(p, line, previous_t, t)
+                        raise FrameTimestampOrderError(p, line, float(previous_t), float(t))
                     previous_t = t
                     if not t_min <= t <= t_max:
                         continue
@@ -283,8 +313,17 @@ def _f(x: str | None) -> float | None:
     return value if math.isfinite(value) else None
 
 
-def read_sysload(path: Path, offset_s: float) -> list[Sample]:
-    seen: dict[float, tuple[int, Sample]] = {}
+def read_timestamp(value: str | None) -> Fraction | None:
+    try:
+        t = clock_time(value)
+    except (TypeError, ValueError):
+        return None
+    return t if math.isfinite(t) else None
+
+
+def read_sysload(path: Path, offset_s: Fraction | float) -> list[Sample]:
+    offset_s = clock_time(offset_s)
+    seen: dict[Fraction, tuple[int, Sample]] = {}
     foreground_values = {"0": False, "1": True}
     with path.open(newline="", encoding="utf-8-sig") as f:
         rows = read_csv_rows(f, path)
@@ -292,8 +331,8 @@ def read_sysload(path: Path, offset_s: float) -> list[Sample]:
         validate_csv_columns(header, path, SYSLOAD_FIELDS)
         for line, row in read_csv_records(rows, path, header):
             timestamp = row.get("t_game_s")
-            t = _f(timestamp)
-            if t is None or not math.isfinite(player_time := t - offset_s):
+            t = read_timestamp(timestamp)
+            if t is None or not is_reportable_time(player_time := t - offset_s):
                 raise SysloadTimestampError(path, line, timestamp)
             cpu_other = _f(row.get("cpu_other_pct"))
             if cpu_other is not None and cpu_other < 0:
@@ -312,7 +351,7 @@ def read_sysload(path: Path, offset_s: float) -> list[Sample]:
             if previous is not None:
                 first_line, first_sample = previous
                 if sample != first_sample:
-                    raise SysloadConflictError(path, t, first_line, line)
+                    raise SysloadConflictError(path, float(t), first_line, line)
                 continue
             seen[t] = (line, sample)
     return sorted((sample for _, sample in seen.values()), key=lambda s: s.t)
@@ -332,19 +371,22 @@ def contention_reasons(s: Sample, other_cpu: float, require_fg: bool) -> list[st
 def attribute(frames, samples, threshold_ms=40.0, other_cpu=10.0, t_min=10.0, t_max=float("inf"),
               require_fg=False, max_gap_s=2.5) -> Result:
     res = Result()
-    ts = [s.t for s in samples]
+    t_min, t_max, max_gap_s = clock_time(t_min), clock_time(t_max), clock_time(max_gap_s)
+    ts = [clock_time(s.t) for s in samples]
     # Like frame matching below, coverage belongs to the first sample ending at or after a time,
     # up to max_gap_s before its end. The sample covering t_max can end outside the window.
     first_sample = bisect.bisect_left(ts, t_min)
     stop_sample = min(len(ts), bisect.bisect_left(ts, t_max) + 1)
+    latest_covering_end = t_max + max_gap_s
     for i in range(first_sample, stop_sample):
         s = samples[i]
-        if (i > first_sample and s.t == ts[i - 1]) or s.t - t_max > max_gap_s:
+        if (i > first_sample and ts[i] == ts[i - 1]) or ts[i] > latest_covering_end:
             continue
         res.seconds_sampled += 1
         if contention_reasons(s, other_cpu, require_fg):
             res.seconds_contended += 1
     for t, ms in frames:
+        t = clock_time(t)
         if t < t_min or t > t_max:
             continue
         res.frames += 1
@@ -353,7 +395,7 @@ def attribute(frames, samples, threshold_ms=40.0, other_cpu=10.0, t_min=10.0, t_
         res.slow += 1
         # The sample at time T covers the interval (T - interval, T]: first sample with t >= frame time.
         i = bisect.bisect_left(ts, t)
-        if i >= len(samples) or samples[i].t - t > max_gap_s:
+        if i >= len(samples) or ts[i] > t + max_gap_s:
             res.slow_unsampled += 1
             res.unsampled_reasons["no_covering_sample"] += 1
             continue
@@ -374,7 +416,7 @@ def attribute(frames, samples, threshold_ms=40.0, other_cpu=10.0, t_min=10.0, t_
                 res.unsampled_reasons["game_fg_unavailable"] += 1
         else:
             res.slow_clean += 1
-            res.clean_slow_list.append((round(t, 2), round(ms, 1), round(s.cpu_other, 1)))
+            res.clean_slow_list.append((round(float(t), 2), round(ms, 1), round(s.cpu_other, 1)))
     return res
 
 
@@ -392,10 +434,10 @@ def main(argv=None) -> int:
     ap.add_argument("--threshold-ms", type=float, default=40.0)
     ap.add_argument("--other-cpu", type=float, default=10.0,
                     help="finite threshold from 0 to 100%% of the whole machine (WORKING_VALUE)")
-    ap.add_argument("--offset-s", type=float, default=0.5,
+    ap.add_argument("--offset-s", type=clock_time, default=Fraction("0.5"),
                     help="finite shift from process start to Unity realtimeSinceStartup (UNVERIFIED, ~0.3-1 s)")
-    ap.add_argument("--t-min", type=float, default=10.0)
-    ap.add_argument("--t-max", type=float, default=float("inf"))
+    ap.add_argument("--t-min", type=clock_time, default=Fraction(10))
+    ap.add_argument("--t-max", type=clock_time, default=math.inf)
     ap.add_argument("--require-foreground", action="store_true",
                     help="require game_fg=1 for clean frames and count game_fg=0 as contention (off by default)")
     ap.add_argument("--json", type=Path, default=None)
@@ -403,7 +445,7 @@ def main(argv=None) -> int:
     options_end = argv.index("--") if "--" in argv else len(argv)
     # argparse treats a separate "-inf" token as an option, so bind it to its flag.
     for i in range(options_end - 2, -1, -1):
-        if argv[i] in ("--threshold-ms", "--other-cpu", "--offset-s") and argv[i + 1].lower() in (
+        if argv[i] in ("--threshold-ms", "--other-cpu", "--offset-s", "--t-min", "--t-max") and argv[i + 1].lower() in (
                 "-inf", "-infinity", "-nan"):
             argv[i:i + 2] = [f"{argv[i]}={argv[i + 1]}"]
     a = ap.parse_args(argv)
@@ -415,11 +457,11 @@ def main(argv=None) -> int:
                             f"--other-cpu {a.other_cpu!r}: expected a finite value from 0 to 100%")
     if not math.isfinite(a.offset_s):
         return report_error(a.json, "invalid_offset",
-                            f"--offset-s {a.offset_s!r}: expected a finite value in s")
-    window = f"--t-min {a.t_min!r} s, --t-max {a.t_max!r} s"
+                            f"--offset-s {float(a.offset_s)!r}: expected a finite value in s")
+    window = f"--t-min {float(a.t_min)!r} s, --t-max {float(a.t_max)!r} s"
     bounds = {
-        "t_min_s": a.t_min if math.isfinite(a.t_min) else None,
-        "t_max_s": a.t_max if math.isfinite(a.t_max) else None,
+        "t_min_s": float(a.t_min) if math.isfinite(a.t_min) else None,
+        "t_max_s": float(a.t_max) if math.isfinite(a.t_max) else None,
     }
     if not math.isfinite(a.t_min) or math.isnan(a.t_max) or a.t_min > a.t_max:
         return report_error(a.json, "invalid_time_window",
@@ -485,7 +527,7 @@ def main(argv=None) -> int:
             "seconds_sampled": r.seconds_sampled, "seconds_contended": r.seconds_contended,
             "reasons": dict(r.reasons), "contenders": dict(r.contenders.most_common(20)),
             "unsampled_reasons": dict(r.unsampled_reasons),
-            "clean_slow": r.clean_slow_list, "other_cpu_pct": a.other_cpu, "offset_s": a.offset_s,
+            "clean_slow": r.clean_slow_list, "other_cpu_pct": a.other_cpu, "offset_s": float(a.offset_s),
         }, indent=2), encoding="utf-8")
     return 0
 

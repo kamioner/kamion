@@ -2,6 +2,7 @@
 import csv
 import json
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
@@ -165,7 +166,7 @@ def test_equal_timestamps_remain_distinct_frames(tmp_path, name, shift, has_fram
         + "".join(f"{str(frame) + ',' if has_frame else ''}{10.1-shift:.4f},50\n" for frame in (97, 98)),
         encoding="utf-8",
     )
-    assert pa.read_frames(tmp_path) == [(10.1, 50), (10.1, 50)]
+    assert pa.read_frames(tmp_path) == [(Fraction("10.1"), 50)] * 2
 
 
 @pytest.mark.parametrize("frame", ["", "97.5"])
@@ -339,6 +340,65 @@ def test_sysload_window(tmp_path, name, shift, samples, last_frame, expected):
     )) == expected
 
 
+@pytest.mark.parametrize("name, origin_ms", [("frametimes.csv", 0), ("frames.csv", 9000)])
+@pytest.mark.parametrize("offset, sample_end, frame_end_ms, expected", [
+    ("0", "10.05", 10050, (13, 0)),
+    ("0.30", "10.35", 10049, (13, 0)),
+    ("0.30", "10.35", 10050, (13, 0)),
+    ("0.30", "10.35", 10051, (12, 1)),
+])
+def test_decimal_sample_end(tmp_path, name, origin_ms, offset, sample_end, frame_end_ms, expected):
+    times = [9400 + i * 50 for i in range(12)] + [frame_end_ms]
+    (tmp_path / name).write_text(
+        "t_s,frame_ms\n" + "".join(f"{(t - origin_ms) / 1000:.3f},50\n" for t in times), encoding="utf-8",
+    )
+    (tmp_path / "run.json").write_text('{"recording":{"windowStartRealtime_s":9}}', encoding="utf-8")
+    (tmp_path / "sysload.csv").write_text(f"t_game_s,cpu_other_pct\n{sample_end},0\n12,35\n", encoding="utf-8")
+    output = tmp_path / "pacing.json"
+    assert pa.main([str(tmp_path), "--offset-s", offset, "--t-min", "9", "--json", str(output)]) == 0
+    result = json.loads(output.read_text(encoding="utf-8"))
+    assert (result["slow_clean"], result["slow_contended"]) == expected
+    assert (result["frames"], result["slow"], result["slow_unsampled"]) == (13, 13, 0)
+    assert (result["seconds_sampled"], result["seconds_contended"]) == (2, 1)
+
+
+@pytest.mark.parametrize("name, times", [("frametimes.csv", ("0.299", "0.3", "0.4", "0.401")),
+                                         ("frames.csv", ("0.199", "0.2", "0.3", "0.301"))])
+@pytest.mark.parametrize("end, covered", [
+    ("3.199", 1), ("3.200", 1), ("3.201", 0), ("3.20000000000000000000000000001", 0),
+])
+def test_decimal_window_edges_and_coverage_gap(tmp_path, name, times, end, covered):
+    before, first, last, after = times
+    (tmp_path / name).write_text(
+        f"t_s,frame_ms\n{before},bad\n{first},50\n{last},50\n{after},bad\n", encoding="utf-8",
+    )
+    (tmp_path / "run.json").write_text('{"recording":{"windowStartRealtime_s":0.1}}', encoding="utf-8")
+    # The clean sample ends at the lower window bound. The contended sample starts
+    # covering the window only if its end is at most 2.5 s after the upper bound.
+    (tmp_path / "sysload.csv").write_text(f"t_game_s,cpu_other_pct\n0.6,0\n{end},35\n", encoding="utf-8")
+    output = tmp_path / "pacing.json"
+    assert pa.main([str(tmp_path), "--offset-s", "0.3", "--t-min", "0.3", "--t-max", "0.4",
+                    "--json", str(output)]) == 0
+    result = json.loads(output.read_text(encoding="utf-8"))
+    assert (result["frames"], result["slow"], result["slow_clean"]) == (2, 2, 1)
+    assert (result["slow_contended"], result["slow_unsampled"]) == (covered, 1 - covered)
+    assert (result["seconds_sampled"], result["seconds_contended"]) == (1 + covered, covered)
+
+
+def test_decimal_clocks_distinguish_timestamps_beyond_float_precision(tmp_path):
+    (tmp_path / "frames.csv").write_text("t_s,frame_ms\n0.0000000000000001,50\n0,50\n", encoding="utf-8")
+    (tmp_path / "run.json").write_text('{"recording":{"windowStartRealtime_s":10}}', encoding="utf-8")
+    with pytest.raises(pa.FrameTimestampOrderError):
+        pa.read_frames(tmp_path)
+
+    sysload = tmp_path / "sysload.csv"
+    sysload.write_text("t_game_s,cpu_other_pct\n10,0\n10.0000000000000001,35\n", encoding="utf-8")
+    assert [sample.cpu_other for sample in pa.read_sysload(sysload, 0)] == [0, 35]
+    sysload.write_text("t_game_s,cpu_other_pct\n10,0\n10.0,35\n", encoding="utf-8")
+    with pytest.raises(pa.SysloadConflictError):
+        pa.read_sysload(sysload, 0)
+
+
 @pytest.mark.parametrize("name, metadata, expected_time, expected_contended", [
     ("frames.csv", '{"recording":{"windowStartRealtime_s":20}}', 21, 1),
     ("frames.csv", '{"recording":{"windowStartRealtime_s":0}}', 1, 0),
@@ -458,7 +518,7 @@ def test_archived_first_relative_frame_is_selected_on_player_clock(tmp_path):
     (tmp_path / "run.json").write_text(json.dumps({
         "recording": {"windowStartRealtime_s": start},
     }), encoding="utf-8")
-    assert pa.read_frames(tmp_path, 5.7398, 5.74) == [(start - 0.0002, 1551.208)]
+    assert pa.read_frames(tmp_path, 5.7398, 5.74) == [(Fraction("5.73982640589569"), 1551.208)]
     assert pa.read_frames(tmp_path, 0, 3) == []
 
 
