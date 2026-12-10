@@ -6304,3 +6304,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda B-905 odtworzyła +12,0 m dla kamery w tunelu i wymuszenie seat=file nad tunelem po dodaniu layer=-1. Dwie krawędzie na Kleeberga mają te tagi. Próba pełnego eksportu Kleeberga zatrzymała się na braku drogi powrotnej.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_cameras.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+
+- Krok 3. Obejrzano cztery PNG: kontrolę, wariant layer=-1 i archiwum High clear/overcast. Sonda powtarzalna po SHA-256. Pytest 107 zaliczonych w 63,62 s, kod 0, cztery bramki budżetowe w zestawie.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r253-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`
