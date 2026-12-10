@@ -6902,3 +6902,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Sonda porównała 8 prób na archiwalnych kadrach High. Gradienty 9 px są zgodne z rundą 287. W obu pogodach pas 1 px ma 0 par, a pas 2 px traci 1179 par podczas skalowania. Obejrzano obie plansze.
 - Następny krok — uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_gate3.py tests/gis/test_sbs_report.py tests/gis/test_sbs_pairs.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Zaliczone 314 testów SBS, 77 budżetów GIS, 298 perf i 726 audio (jedno ostrzeżenie Welcha). WYNIKI.md i dowody skopiowano do centralnych artefaktów. Sprawdzono sumy 11 plików i cele 10 linków.
+- Następny krok dla lidera po publikacji #12 — `git merge --no-ff codex-b964-s25`, potem `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b964-s25/WYNIKI.md'` i kontrola High clear/overcast z raportu. Kafle do odświeżenia: 0.
