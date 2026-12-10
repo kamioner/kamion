@@ -6704,3 +6704,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-948, krok 2. Dekoder mierzy szary kadr PNG16 po zaokrągleniu na uint32, po sprawdzeniu krycia i natywnej sygnatury. Dodano regresje progów, pomiaru, aliasów, kopii i klucza przezroczystości. Zbiorczy pytest trwa.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b948-s25/porownaj.py artifacts/codex-b948-s25` i oględziny dwóch PNG.
+
+- B-948, krok 3. Kontrast i GIS 191/191. Sonda potwierdziła zgodność wyników L8, RGB8, L16 i RGB16 w High clear/overcast. Obejrzano oba PNG, L16 ma Y′ 2,000 w obu pogodach.
+- Następny krok: `Push-Location tools/perf`, `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`, `Pop-Location`, następnie `pwsh -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
