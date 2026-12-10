@@ -280,3 +280,10 @@ flagi lub brak wartości po niej daje kod 2 ze wskazaniem pliku metadanych. Brak
 deklaracji w całej parze daje `UNVERIFIED`. Tabela i pokrycie nadal pokazują ważne
 próby. Bez planu ta kontrola jest pomijana. Faktycznie uruchomiony zestaw potwierdza
 się w logu playera.
+
+Od B-925 plan `--expect` liczy raz raporty z tą samą parą skrótów SHA-256
+`run.json` i `frames.csv` z `inputs_sha256`, także po ponownej analizie z innym
+budżetem. Skrypt porównuje skróty bez rozróżniania wielkości liter. Gdy para jest
+niepełna, niepoprawna lub niejednoznaczna, stosuje porównanie treści raportu
+według B-547. Ostrzeżenie wymienia katalogi grupy, a tabela i kontrole zgodności
+konfiguracji oraz metadanych obejmują każdy ważny katalog.

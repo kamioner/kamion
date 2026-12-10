@@ -772,6 +772,72 @@ def test_duplicate_report_preserves_rows_and_metadata_checks(
         assert "brak flagi -scene" in output
 
 
+@pytest.mark.parametrize(("scenario", "expected_count", "expected_code"), [
+    ("same_trace", 1, 2),
+    ("reverse_order", 1, 2),
+    ("independent_trace", 2, 0),
+    ("different_run", 2, 0),
+    ("missing_hash", 2, 0),
+    ("invalid_hash", 2, 0),
+    ("ambiguous_hash", 2, 0),
+    ("conflicting_settings", 2, 2),
+    ("no_plan", 2, 0),
+])
+def test_plan_counts_source_trace_once(tmp_path, monkeypatch, capsys, scenario, expected_count, expected_code):
+    meta = {"arguments": SCENE["arguments"] + DRIVE_ARGS, "exeSha256": EXE_SHA}
+    original, reanalysis = ("c", "b") if scenario == "reverse_order" else ("b", "c")
+    trace = {"run.json": "a1" * 32, "frames.csv": "b2" * 32}
+    reanalyzed_trace = {name: digest.upper() for name, digest in trace.items()}
+    if scenario == "different_run":
+        reanalyzed_trace["run.json"] = "c3" * 32
+    elif scenario == "missing_hash":
+        del reanalyzed_trace["frames.csv"]
+    elif scenario == "invalid_hash":
+        reanalyzed_trace["frames.csv"] = "z" * 64
+
+    def write_measurement(name, api, p99, verdict, hashes, *, width=1920, metadata=meta):
+        write_report(tmp_path, name, api, p99, verdict, display_settings={**DISPLAY, "width": width})
+        write_meta(tmp_path, name, metadata)
+        path = tmp_path / name / "pc-report.json"
+        report = json.loads(path.read_text(encoding="utf-8"))
+        report["inputs_sha256"] = hashes
+        payload = json.dumps(report)
+        if scenario == "ambiguous_hash" and name == reanalysis:
+            other_digest = "9" * 64
+            payload = payload.replace('"frames.csv":', f'"frames.csv": "{other_digest}", "frames.csv":')
+        path.write_text(payload, encoding="utf-8")
+
+    write_measurement("d3d11-a", "Direct3D11", 15, "PASS", {**trace, "run.json": "11" * 32})
+    write_measurement("d3d11-b", "Direct3D11", 16, "PASS", {**trace, "run.json": "22" * 32})
+    write_measurement(original, "Direct3D12", 15, "PASS", trace)
+    conflict = scenario == "conflicting_settings"
+    write_measurement(
+        reanalysis, "Direct3D12", 15, "NO_BUDGET", {**reanalyzed_trace, "memory.csv": "f0" * 32},
+        width=1280 if conflict else 1920, metadata={**meta, "exeSha256": OTHER_EXE_SHA} if conflict else meta,
+    )
+    if scenario in ("independent_trace", "conflicting_settings"):
+        write_measurement("d3d12-independent", "Direct3D12", 29, "FAIL", {**trace, "frames.csv": "d4" * 32})
+
+    args = () if scenario == "no_plan" else ("--expect", "60=2")
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *args)
+
+    assert code == expected_code
+    coverage = f"Direct3D11=2/2, Direct3D12={expected_count}/2" if args else "Direct3D11=2, Direct3D12=2"
+    assert f"Pokrycie trybu 60 FPS: {coverage}." in output
+    assert f"| {original} | Direct3D12 | PASS |" in output
+    assert f"| {reanalysis} | Direct3D12 | NO_BUDGET |" in output
+    warning = "raporty z tego samego śladu (SHA-256 run.json i frames.csv) liczone raz w pokryciu A/B: "
+    if scenario in ("same_trace", "reverse_order", "independent_trace", "conflicting_settings"):
+        assert warning + "b, c" in output
+    else:
+        assert warning not in output
+    if scenario in ("independent_trace", "conflicting_settings"):
+        assert "| d3d12-independent | Direct3D12 | FAIL |" in output
+    if conflict:
+        assert "display.width: NIEZGODNE." in output
+        assert "Zgodność EXE A/B: NIEZGODNE." in output
+
+
 @pytest.mark.parametrize("plan", [("60",), ("0=2",), ("60=0",), ("60=1", "60=2")])
 def test_invalid_plan_is_rejected(tmp_path, monkeypatch, capsys, plan):
     args = [argument for entry in plan for argument in ("--expect", entry)]
