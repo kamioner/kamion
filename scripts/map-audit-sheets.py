@@ -33,8 +33,9 @@ If a selected Mapillary photo is unavailable, the montage includes the game and 
 panels with a note, continues with the remaining cameras and returns 1.
 An unavailable or invalid Mapillary manifest has the same effect on road cameras.
 Top-down cameras do not need the manifest, and an empty manifest is valid.
-Both commands use a centered north-up ortho for kind=rondo_above and a
-heading-up ortho for road cameras. Ortho accepts legacy indices without kind.
+Both commands accept kind=rondo_above for a centered north-up ortho and
+kind=driver_eye for a heading-up ortho. Invalid kinds are reported and skipped
+with exit 1. Legacy indices without kind use the road view.
 Ortho panels with partial coverage show a hatched NoData area and its coverage.
 Frames with zero ortho coverage are skipped and cause exit 1.
 Montage and ortho require RGB8, EPSG:2180 and a north-up grid with square pixels before cropping.
@@ -124,6 +125,15 @@ def _camera_row(command, idx, cid):
         )
         return None
     line, row = matches[0]
+    kind = row.get("kind")
+    if "kind" in row and kind not in ("driver_eye", "rondo_above"):
+        print(
+            f'{command}: camera "{cid}" in index "{AUD / INDEX_FILE}" at line {line}: '
+            f'field "kind" must be driver_eye or rondo_above (got {kind!r}); camera skipped',
+            file=sys.stderr,
+        )
+        return None
+
     fields = ("E", "N", "heading_deg")
     if command == "montage" and not _is_top_down(row):
         fields += ("lat", "lon")
