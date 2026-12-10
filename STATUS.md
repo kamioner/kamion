@@ -6506,3 +6506,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Eksporter korzysta z efektywnych osi i przekrojów potoku drogowego. Przeszedł test stałego i zmiennego przekroju, opaski i obu kierunków. Sonda C sprawdziła 376 pozycji kierowcy (maks. 1,119 mm) i identyczny zestaw 23 kamer pionowych. Eksport 403 → 399.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_cameras.py tests/scripts/test_map_audit_sheets.py tests/gis/test_effective_graph_readers.py tests/gis/test_lane_edges.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Odbiór offline PASS. Audyt i GIS 283/283 (cztery bramki budżetowe), perf 288/288, audio 722/722 z jednym ostrzeżeniem Welch. Próba 22/42 m: 349 pozy kierowcy, 0 poza siatką. Obejrzano PNG obu eksportów. WYNIKI.md i dowody skopiowano do centralnych artefaktów (16 zgodnych SHA-256).
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b926-s25`, potem kontrola High clear i overcast na istniejącym imporcie C według `artifacts/codex-b926-s25/WYNIKI.md`. Kafle do odświeżenia: 0.

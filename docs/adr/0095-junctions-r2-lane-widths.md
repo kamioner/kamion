@@ -90,10 +90,10 @@ jak jechać”. Dowody: `artifacts/junctions-r2/`.
 
 ### Kamery audytu mapy (B-926)
 
-`scripts/map-audit-cameras.py` próbuje środki pasów z `lane_layout` na osiach i lokalnych szerokościach
+`scripts/map-audit-cameras.py` próbkuje środki pasów z `lane_layout` na osiach i lokalnych szerokościach
 `pipeline.build_network`, po wyrównaniu rozwidleń i zastosowaniu przejść szerokości. Dodatkowe kamery lewego pasa
 powstają na jezdniach jednokierunkowych o co najmniej dwóch efektywnych pasach. Pikietaż biegnie wzdłuż kolejnych
-odcinków pasa w siatce 2 m. Na styku odcinków pozycja należy do konkretnej krawędzi. Indeks CSV zawiera jej
+odcinków pasa w siatce 2 m z pominięciem przerw między odcinkami. Pozycja należy do konkretnej krawędzi. Indeks CSV zawiera jej
 liczbę pasów, szerokość w pozie oraz `chain` i `chain_s_m` do odtworzenia przekroju.
 
 ## Wynik
