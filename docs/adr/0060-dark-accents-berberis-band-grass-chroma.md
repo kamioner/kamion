@@ -278,3 +278,12 @@ W N-2 z `--compare` błąd formatu trafia do `sets[].errors` i na stderr
 z ID kamery i przyczyną. Porównanie ma stan `incomplete` i zwraca kod 2.
 Raport zawiera pomiary poprawnych kadrów, a poprawne strukturalnie pliki
 podlegają kontroli krycia według B-715.
+
+## Aneks B-940 · paleta w obrazach w skali szarości
+
+Wspólny walidator odrzuca blok `PLTE` dla typów koloru 0 i 4
+we wszystkich głębiach dopuszczonych przez `IHDR`. CRC bloku jest
+sprawdzane przed regułą typu koloru. W porównaniu N-2 odrzucony kadr
+trafia do `sets[].errors` i na stderr z ID kamery oraz przyczyną.
+Raport zawiera metryki zdrowych kadrów i stan `incomplete`, a CLI
+zwraca kod 2. [Specyfikacja PNG §11.2.2](https://www.w3.org/TR/png-3/#11PLTE)

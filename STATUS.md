@@ -6626,3 +6626,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-940, krok 3. Regresja odtworzona w pytest dla wszystkich 7 par typu i głębi. Poprawne szare PNG i diagnostyka uszkodzonego CRC przeszły przed ostatnią asercją.
 - Następny krok po poprawce: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
+
+- B-940, krok 4. Walidator odrzuca PLTE dla typów 0 i 4 po sprawdzeniu CRC. Dodano aneks ADR 0060. Pakiet testów walidatora i jego klientów: 709/709.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b940-s25/proba.py po`.

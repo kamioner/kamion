@@ -208,6 +208,8 @@ def validate_png_chunks(stream):
                 raise ValueError("PNG PLTE chunk must precede IDAT")
             if has_trns:
                 raise ValueError("PNG tRNS chunk must follow PLTE")
+            if color_type in (0, 4):
+                raise ValueError(f"PNG PLTE chunk is forbidden for grayscale color type {color_type}")
             entries, remainder = divmod(length, 3)
             if remainder or not 1 <= entries <= 256:
                 raise ValueError(f"PNG PLTE must contain 1 to 256 complete RGB entries (got {length} bytes)")
