@@ -6560,3 +6560,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard grafiki, ADR 0260 i raport rundy 267. Ustalono bazę audytu `1ac0db16d` na gałęzi zadania oraz zakres archiwum.
 - Następny krok: `rg --files scripts tools -g '*.py' -g '!**/worldgen/**'` i sprawdzenie nowych tropów w kodzie oraz raportach.
+
+- Krok 2. Przeszukano archiwum, BACKLOG, ODBIOR-12, HANDOVER i historię kodu. Wybrano do sondy licznik klatek A/B oraz pomiar luminancji PNG przewodów.
+- Następny krok po zapisie sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r268-s25/proba.py artifacts/codex-backlog-r268-s25 'C:/Users/matma/Documents/Claude/kamion/artifacts'`.
