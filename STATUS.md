@@ -6908,3 +6908,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano 1523 centralne raporty, z kompletem 279 rund 10–288. Sonda potwierdziła zmianę próby D38 przy trzech zgodnych ID oraz publikację wycinka drogowego dla literówki `kind` w obu poleceniach i pogodach.
 - Następny krok — obejrzeć plansze z `artifacts/codex-backlog-r289-s25/dowody/sonda`, uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Obejrzano cztery plansze High clear i overcast. Testy obu narzędzi i cztery zestawy budżetowe GIS dały 303 PASS. Raport B-967/B-968 i dowody skopiowano do centralnych artefaktów. Potwierdzono sumy 20 plików i istnienie celów 21 linków. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12 — `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r289-s25/WYNIKI.md' -Encoding utf8`, potem zlecić B-968 i B-967 osobno i wykonać opisany odbiór High clear/overcast.
