@@ -6419,3 +6419,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zakończeniu pytest: `Get-Content artifacts/codex-b914-s25/dowody/pytest.log -Tail 10` i publikacja WYNIKI.md.
 - Krok 5. Pytest: 297 zaliczonych w 123,09 s, kod 0. Zestaw objął Gate 1–2 (B-823/B-908) i cztery wymagane pliki GIS. Opublikowano WYNIKI.md z planszami i dowodami. Zweryfikowano SHA-256 130 plików i 15 odnośników. Odbiór offline PASS. Player #12 i świeże kadry UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `& $exe12 -scene DrivingLab -autopilot circle50 -speed 40 -trailer solo -telemetry 1`, następnie ocena oryginałów i kopii oraz visual-QA według WYNIKI.md.
+
+## codex-b917-s25 · B-917
+
+- Krok 1. Przeczytano reguły, rundę 259 i ADR 0074. HANDOVER, raporty i historia kodu potwierdzają B-853/B-913, ale B-917 jest otwarte. Oba tryby konwertują współrzędne bez kontroli skończoności.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py -k camera_coordinates`.
+- Krok 2. Dodano regresje obejmujące oba tryby, obie kolejności i pięć pól liczbowych. Na bazie sprzed poprawki wszystkie 24 próby nie spełniają kontraktu (3,47 s).
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
+- Krok 3. Wspólna walidacja wiersza pomija wadliwą kamerę przed obliczeniami. Sprawdza E/N/heading_deg w obu trybach, a lat/lon w montażu drogowym. Uzupełniono ADR 0074.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Pytest: 213 zaliczonych w 70,79 s, kod 0. Sonda przed/po: 4 pary kontrolne i 24 pary mutacji, zgodność bajtowa poprawnych JPEG. Obejrzano cztery PNG High clear/overcast z archiwalnym kadrem i syntetycznym ortofoto.
+- Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b917-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b917-s25' -Recurse -Force`.
+- Krok 5. Opublikowano WYNIKI.md z obrazami, pomiarami i proponowanym wierszem backlogu. W kopii centralnej sprawdzono SHA-256 210 plików i cele 13 odnośników. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b917-odbior`, następnie visual-QA i kontrola partii według WYNIKI.md.
