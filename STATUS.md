@@ -6923,3 +6923,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider; Pop-Location`; następnie uruchomić skrypt audio rundy 16.
 - Zakończono weryfikację: perf 298/298, audio 726/726 z jednym ostrzeżeniem Welcha. Raport i dowody skopiowano do centralnych artefaktów. Sprawdzono SHA-256 12 plików i 10 odsyłaczy raportu. Unity i player #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b967-s25/WYNIKI.md' -Encoding utf8`, wykonać kontrolę High clear/overcast według raportu, potem `git merge --no-ff codex-b967-s25`.
+### codex-backlog-r291-s25
+- Przeczytano reguły repozytorium i raport rundy 290. Zakres to deduplikacja i dowody offline dla nowych propozycji.
+- Następny krok: `git ls-files scripts tools tests | Select-String 'rendering|gate3|map-audit'` oraz porównanie kandydatów z raportami.
