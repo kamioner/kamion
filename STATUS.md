@@ -6452,3 +6452,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_texel_density.py -k material_area`.
 - Krok 2. Dodano pięć regresji CLI z poprawnym przebiegiem i ponowieniem na tej samej ścieżce raportu. Przed poprawką wszystkie pięć prób nie spełnia kontraktu.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_texel_density.py tests/gate3/test_albedo.py`.
+- Krok 3. Wspólna walidacja powierzchni zasila diagnostykę obu kontroli. Wadliwy materiał jest pomijany w pomiarze, a zero i wyjątki gęstości zachowują dotychczasową ścieżkę. Dodano kontrolę sumowania bardzo dużych skończonych wag.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

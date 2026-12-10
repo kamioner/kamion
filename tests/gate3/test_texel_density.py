@@ -15,6 +15,7 @@ BASE_MAP = "Assets/qa_concrete.png"
     "materials, measured, range_failures, coverage, exempt",
     [
         ([("wall", "Lit", 1, 512)], 1, 0, [], []),
+        ([("wall", "Lit", 1.7e308, 512), ("roof", "Lit", 1.7e308, 512)], 2, 0, [], []),
         ([("wall", "Lit", 1, 50)], 1, 1, [], []),
         ([("wall", "Lit", 0, 0)], 0, 0, [("wall", None)], []),
         ([("wall", "Lit", 1, 512), ("roof", "Lit", 0, 0)], 1, 0, [("roof", None)], []),

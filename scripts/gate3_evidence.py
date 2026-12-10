@@ -187,14 +187,36 @@ def valid_albedo_color(color: object) -> bool:
         return False  # An integer outside the float range cannot be measured.
 
 
+def material_area_error(material: dict) -> dict | None:
+    field = "area_m2"
+    area = material.get(field)
+    if field not in material:
+        reason = "missing required field"
+    elif type(area) not in (int, float):
+        reason = "expected a JSON number"
+    else:
+        try:
+            if math.isfinite(area):
+                return None
+        except OverflowError:
+            pass
+        reason = "expected a finite number"
+    return {"name": material["name"], "path": material.get("path", ""), "field": field, "reason": reason}
+
+
 # ---------------------------------------------------------------- checks
 def check_albedo(audit: dict, repo: Path, out: Path) -> dict:
     mats = audit["materials"]
     rows, glob_hist, glob_w = [], np.zeros(256), 0.0
-    texture_errors, color_errors = [], []
+    texture_errors, color_errors, area_errors = [], [], []
+    # A common scale preserves relative weights and keeps their sum finite.
+    weight_scale = 2 ** len(mats).bit_length()
     def enc(x):
         return np.where(x <= 0.0031308, x * 12.92, 1.055 * np.power(np.maximum(x, 1e-9), 1 / 2.4) - 0.055) * 255
     for m in mats:
+        if error := material_area_error(m):
+            area_errors.append(error)
+            continue
         if m["name"] in PROCEDURAL_LINEAR:                     # evaluate the shader's own colours, not the white _BaseColor
             e = enc(np.array(PROCEDURAL_LINEAR[m["name"]]))
             lum = srgb_luma(e)
@@ -210,7 +232,7 @@ def check_albedo(audit: dict, repo: Path, out: Path) -> dict:
         base = np.array(color, dtype=np.float64)
         if m["shader"] in LINEAR_BASECOLOR_SHADERS:            # stored value is linear: encode (0.11 linear = sRGB 92)
             base = enc(base / 255)
-        weight = max(float(m["area_m2"]), 1.0)
+        weight = max(float(m["area_m2"]), 1.0) / weight_scale
         exempt = bool(ALBEDO_EXEMPT.search(m["name"]))
         if m["base_map"]:
             p = repo / "game" / m["base_map"]
@@ -251,10 +273,12 @@ def check_albedo(audit: dict, repo: Path, out: Path) -> dict:
     draw_histogram(glob_hist / max(glob_w, 1e-9), out / "albedo_histogram.png")
     fails = [r for r in rows if r["status"] == "FAIL"]
     warns = [r for r in rows if r["status"] == "WARN"]
-    return {"verdict": "FAIL" if fails or texture_errors or color_errors else "PASS", "exempt": [r["name"] for r in rows if r["status"] == "EXEMPT"],
+    return {"verdict": "FAIL" if fails or texture_errors or color_errors or area_errors else "PASS",
+            "exempt": [r["name"] for r in rows if r["status"] == "EXEMPT"],
             "exempt_rule": ALBEDO_EXEMPT.pattern,
             "texture_errors": texture_errors,
             "color_errors": color_errors,
+            "area_errors": area_errors,
             "rule": f"material albedo (source texel x base colour, sRGB luma) mean inside [{ALBEDO_LO},{ALBEDO_HI}] and <= {ALBEDO_FAIL_FRAC:.0%} of texels outside it (WARN above {ALBEDO_WARN_FRAC:.0%}); source alpha below 128 of 255 ignored",
             "materials_checked": len([r for r in rows if r["status"] not in ("SKIP", "EXEMPT")]), "fail": len(fails), "warn": len(warns),
             "failing": sorted(fails, key=lambda r: -r["outside_frac"])[:25], "warning": sorted(warns, key=lambda r: -r["outside_frac"])[:15],
@@ -276,12 +300,15 @@ def draw_histogram(h: np.ndarray, path: Path):
 
 
 def check_texel(audit: dict) -> dict:
-    rows, exempt, coverage_errors, statistic_errors = [], [], [], []
+    rows, exempt, coverage_errors, statistic_errors, area_errors = [], [], [], [], []
     for m in audit["materials"]:
         if not m["base_map"]:
             continue
         if TEXEL_EXEMPT.search(m["name"]):
             exempt.append(m["name"])
+            continue
+        if error := material_area_error(m):
+            area_errors.append(error)
             continue
         material = {"name": m["name"], "path": m.get("path", ""), "base_map": m["base_map"]}
         if m["area_m2"] <= 0:
@@ -313,11 +340,11 @@ def check_texel(audit: dict) -> dict:
         rows.append({"name": m["name"], "mean": round(mean, 1), "min": round(minimum, 1), "max": round(maximum, 1),
                      "area_m2": round(m["area_m2"], 1), "status": "PASS" if TEXEL_BAND[0] <= mean <= TEXEL_BAND[1] else "FAIL"})
     fails = [r for r in rows if r["status"] == "FAIL"]
-    fail_count = len(fails) + len(coverage_errors) + len(statistic_errors)
+    fail_count = len(fails) + len(coverage_errors) + len(statistic_errors) + len(area_errors)
     return {"verdict": "FAIL" if fail_count else "PASS",
             "rule": f"each non-exempt corridor material with a base map requires a measurement area, finite nonnegative min/mean/max in order (mean tolerance: {TEXEL_EXPORT_STEP} texels/m), and an area-weighted mean inside {TEXEL_BAND} texels/m (WORKING_VALUE; mesh UV area, material tiling and base map size)",
             "materials_measured": len(rows), "fail": fail_count, "range_failures": len(fails),
-            "coverage_errors": coverage_errors, "statistic_errors": statistic_errors,
+            "coverage_errors": coverage_errors, "statistic_errors": statistic_errors, "area_errors": area_errors,
             "exempt": exempt, "exempt_rule": TEXEL_EXEMPT.pattern,
             "failing": sorted(fails, key=lambda r: r["mean"])[:25],
             "all": sorted(rows, key=lambda r: -r["area_m2"])[:40],
@@ -1134,6 +1161,8 @@ def write_md(res: dict, out: Path):
             for conflict in c["conflicts"]:
                 hashes = ", ".join(f"`{sha256}`" for sha256 in conflict["sha256"])
                 L.append(f"- conflicting SHA-256 for `{conflict['apkFile']}` ({hashes})")
+        for r in c.get("area_errors", []):
+            L.append(f"- FAIL {r['name']} (`{r['path'] or '(no asset path)'}`), field `{r['field']}`: {r['reason']}.")
         L.append("")
     (out / "gate3-evidence.md").write_text("\n".join(L), encoding="utf-8")
 
