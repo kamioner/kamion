@@ -6569,3 +6569,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline zaliczony. Sprzątanie 23 + 1 pominięty, GIS 77, tools/perf 288, audio 722 z jednym ostrzeżeniem Welch. Raport i 12 plików dowodowych skopiowano do centralnych artefaktów i sprawdzono SHA-256. Świeże Unity High clear i overcast: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b932-s25`, potem powtórzyć sondę Windows komendą z `artifacts/codex-b932-s25/WYNIKI.md`.
+
+## codex-b934-s25 — B-934, licznik klatek ponad 100 ms
+
+- Krok 1. Sprawdzono instrukcje, ADR 0291, HANDOVER i raporty. Jedyny wpis w raportach to sonda rundy 268. Bieżący kod nadal czyta licznik bez walidacji.
+- Następny krok: `git diff -- scripts/d3d-summary.py tests/scripts/test_d3d_summary.py docs/adr/0291-d3d11-domyslne-windows.md` po wdrożeniu kontroli.
