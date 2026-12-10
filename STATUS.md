@@ -6756,3 +6756,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda na tych samych wejściach potwierdziła po poprawce zgodność SHA plansz RGB8/L8/L16, L1 0,000 w obu pogodach i odrzucenie tRNS przed publikacją. Obejrzano PNG przed/po High clear i overcast.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3 tests/gis/test_sbs_gate3.py tests/gis/test_sbs_photometry.py tests/gis/test_sbs_report.py tests/gis/test_sbs_pairs.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Potem perf i audio.
+
+- Krok 5. SBS, Gate 3 i cztery wymagane pliki GIS: 942 zaliczone, 6 pominiętych. Perf z tools/perf: 298 zaliczonych. Audio przez skrypt rundy 16: 722 zaliczone, jedno ostrzeżenie Welcha. Wszystkie kody 0.
+- Następny krok po zapisie raportu: `Copy-Item -Path 'artifacts/codex-b951-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b951-s25' -Recurse -Force`.
