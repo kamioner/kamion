@@ -6672,3 +6672,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Zebrano inwentarz i trafienia do deduplikacji. Sonda asfaltu sprawdzi kandydatów przy tym samym progu nasycenia przed i po skalowaniu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r274-s25/proba.py artifacts/codex-backlog-r274-s25 C:/Users/matma/Documents/Claude/kamion/artifacts`.
+
+- Krok 3. B-946 odtworzono na kopiach High clear i overcast. Udział kandydatów 0% → 100% po pomniejszeniu, kod 0 i RGB 100/100/100 w obu pogodach. Kontrola 640 px zwraca 2.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_static_audit_cli.py tests/gis/test_light_metrics_b592.py tests/gis/test_light_metrics_b658.py`.
