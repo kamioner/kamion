@@ -6674,3 +6674,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-944, krok 3. Wszystkie raporty równoważnych kadrów zgodne po zmianie; RGB bez regresji. GIS 77/77, perf 298/298, audio 722/722. Obejrzano cztery plansze High; opis i dowody w `artifacts/codex-b944-s25/WYNIKI.md`. Kafle: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b944-s25`, potem kontrola Unity według WYNIKI.md.
+
+- R275, krok 1. Zweryfikowano zakres, archiwum rund i dotychczasowe poprawki. Do próby wybrano wejście PNG16 plansz audytu mapy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r275-s25/proba.py`.
