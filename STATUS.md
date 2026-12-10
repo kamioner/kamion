@@ -6591,3 +6591,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Trzy regresje przed poprawką publikowały nową partię. Parser `sheets` odrzuca teraz pozycyjne ID z podpowiedzią `--expect-camera` przed przekazaniem sterowania do generatora. Zaktualizowano ADR 0074.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Zaliczone testy offline: plansze 140, budżety GIS 77, tools/perf 298, audio 722 z jednym ostrzeżeniem Welch. Wszystkie cztery zestawy zwróciły kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b937-s25/proba.py artifacts/codex-b937-s25/dowody C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r269-s25`.
