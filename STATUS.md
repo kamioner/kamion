@@ -6779,3 +6779,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Wszystkie bramki offline zielone. A/B 100, GIS 77, perf 298, audio 722 z jednym ostrzeżeniem Welcha, wszystkie kody 0. Uzupełniono WYNIKI.md o logi i procedurę świeżego odbioru.
 - Następny krok: `Copy-Item -Path 'artifacts/codex-b952-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b952-s25' -Recurse -Force`.
+
+- Krok 6. WYNIKI.md i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 143 plików i cele 15 odnośników. Odbiór świeżych klatek Unity pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12 i zebraniu bazy: `git merge --no-ff codex-b952-s25`, następnie sonda High clear/overcast według WYNIKI.md.
