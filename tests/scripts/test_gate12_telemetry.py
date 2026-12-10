@@ -1096,7 +1096,8 @@ def test_invalid_circle_position_excludes_only_bad_run(tmp_path, field, value, s
             assert repeat['status'] == 'INCOMPLETE'
             assert repeat['values'] == [good[metric] for good in good_runs]
             assert list(repeat['excluded_runs']) == [run]
-            assert f'{metric}: INCOMPLETE (2/3 valid runs' in report
+            line = next(line for line in report.splitlines() if line.startswith(f'- {metric}:'))
+            assert '2/3 valid runs' in line and line.endswith('-> INCOMPLETE')
 
 
 @pytest.mark.parametrize(('run', 'healthy_run'), [('c50_empty', 'c50_40t'), ('c50_40t', 'c50_empty')])
