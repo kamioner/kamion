@@ -6733,3 +6733,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wdrożono konwersję L16 do RGB8 po kontroli krycia oraz natywny odcisk do obu kontroli kopii. Uaktualniono ADR 0103. Regresje CLI i ekspozycja: 130 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r278-s25/proba.py' artifacts/codex-b950-s25/dowody/po 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/farba/wejscie' --expect fixed`.
+
+- Krok 4. Sonda potwierdziła zgodność wejść we wszystkich 9 parach. Dwa ciemne L16 i dwie kopie pogód wróciły z PASS/0 do FAIL/1. Obejrzano obie plansze High clear/overcast przed i po.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Potem perf i audio.
