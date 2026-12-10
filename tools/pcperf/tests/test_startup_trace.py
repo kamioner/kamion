@@ -165,7 +165,7 @@ def test_cli_process_evidence_requires_pair_mode(tmp_path, monkeypatch, capsys, 
 @pytest.mark.parametrize(
     ("evidence_rows", "expected", "error"),
     [
-        ("restart-equal,boot-a,42,61000100\n", 0, ""),
+        ("restart-equal,boot-a,42,62300100\n", 0, ""),
         ("restart-equal,boot-a,00042,0100\n", 2, "wspólna tożsamość"),
         ("", 2, "brak dowodu procesu dla run_id: 'restart-equal'"),
         ("restart-equal,boot-a,42,0\n", 2, "process_start_filetime"),
@@ -206,9 +206,9 @@ def test_cli_acceptance_checks_process_evidence(tmp_path, monkeypatch, capsys, e
         ("boot-a", 43, 50_900_000, False, False, "odstęp FILETIME 50900000 taktów"),
         ("boot-a", 43, 50_900_000, True, False, "cold process_start → driving_ready 6090 ms"),
         ("boot-a", 43, 60_890_000, False, False, "restart przed cold driving_ready"),
-        ("boot-a", 43, 60_890_001, False, False, ""),
-        ("boot-a", 43, 60_899_999, False, False, ""),
-        ("boot-a", 43, 60_900_000, False, False, ""),
+        ("boot-a", 43, 60_890_001, False, False, "restart shortcut_start przed cold driving_ready"),
+        ("boot-a", 43, 60_899_999, False, False, "restart shortcut_start przed cold driving_ready"),
+        ("boot-a", 43, 60_900_000, False, False, "restart shortcut_start przed cold driving_ready"),
         ("boot-b", 43, 300_000_000, False, False, "różne sesje Windows"),
         ("boot-a", 43, -300_000_000, False, False, "restart ma wcześniejszy FILETIME"),
         ("boot-a", 43, 0, False, False, "identyczny FILETIME"),
@@ -305,3 +305,61 @@ def test_cli_acceptance_rejects_missing_process_evidence(tmp_path, monkeypatch, 
     assert acceptance.out == historical.out
     assert acceptance.err.startswith("INCOMPLETE:")
     assert f"brak dowodu procesu dla run_id: {missing_ids})" in acceptance.err
+
+
+@pytest.mark.parametrize(
+    ("restart_process_ms", "shortcut_delta_ticks", "alternative", "expected_code"),
+    [
+        (85, 4_150_000, False, 0),
+        (1500, -10_000_000, False, 2),
+        (85, -20_001, False, 2),
+        (85, -20_000, False, 2),
+        (85, -19_999, False, 0),
+        (1500, -10_000_000, True, 0),
+    ],
+)
+def test_cli_acceptance_checks_restart_shortcut(
+    tmp_path, monkeypatch, capsys, restart_process_ms, shortcut_delta_ticks, alternative, expected_code
+):
+    header, *rows = TRACE.read_text(encoding="utf-8").splitlines()
+    cold = [row for row in rows if row.startswith("cold-01,")]
+    restart = [row for row in rows if row.startswith("restart-01,")]
+    restart = [row.replace(",process_start,85", f",process_start,{restart_process_ms}") for row in restart]
+    trace = tmp_path / "startup.csv"
+    evidence = tmp_path / "processes.csv"
+    created = 134_411_040_000_000_000
+    process_offset = (6090 + restart_process_ms) * 10_000 + shortcut_delta_ticks
+    identities = [("cold-01", "boot-a", 42, created), ("restart-01", "boot-a", 43, created + process_offset)]
+    expected_ids = ["cold-01", "restart-01"]
+    extra = []
+    if alternative:
+        extra = [row.replace("restart-01", "restart-alt", 1) for row in restart]
+        identities.append(("restart-alt", "boot-a", 44, created + 80_000_000))
+        expected_ids.append("restart-alt")
+    trace.write_text("\n".join([header, *cold, *restart, *extra, ""]), encoding="utf-8")
+    with evidence.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(startup_trace.PROCESS_HEADER)
+        writer.writerows(identities)
+
+    argv = ["startup_trace.py", str(trace), "--require-cold-and-restart"]
+    monkeypatch.setattr(sys, "argv", argv)
+    assert startup_trace.main() == 0
+    historical = capsys.readouterr()
+    assert not historical.err
+    assert [(run["run_id"], run["status"]) for run in json.loads(historical.out)] == [
+        (run_id, "COMPLETE") for run_id in expected_ids
+    ]
+
+    monkeypatch.setattr(sys, "argv", [*argv, "--process-evidence", str(evidence)])
+    assert startup_trace.main() == expected_code
+    acceptance = capsys.readouterr()
+    assert acceptance.out == historical.out
+    if expected_code == 2:
+        assert "cold 'cold-01', restart 'restart-01'" in acceptance.err
+        assert f"odstęp FILETIME {process_offset} taktów" in acceptance.err
+        assert "cold process_start → driving_ready 6090 ms" in acceptance.err
+        assert f"restart shortcut_start → process_start {restart_process_ms} ms" in acceptance.err
+        assert f"wyliczony skrót {60_900_000 + shortcut_delta_ticks} taktów" in acceptance.err
+    else:
+        assert not acceptance.err

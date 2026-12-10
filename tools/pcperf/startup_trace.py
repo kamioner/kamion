@@ -135,13 +135,26 @@ def acceptance_error(
                     reason = f"identyczny FILETIME ({cold_created})"
                 else:
                     restart_offset_ticks = restart_created - cold_created
-                    if restart_offset_ticks > earliest_ready_ticks:
+                    restart_process_ms = restart_times["process_start"]
+                    restart_shortcut_ticks = restart_offset_ticks - restart_process_ms * FILETIME_TICKS_PER_MS
+                    # Drugi odcinek CSV (skrót → proces restartu) może zaniżać czas o mniej niż 1 ms.
+                    earliest_shortcut_ticks = earliest_ready_ticks - FILETIME_TICKS_PER_MS
+                    if restart_offset_ticks <= earliest_ready_ticks:
+                        reason = (
+                            f"restart przed cold driving_ready: odstęp FILETIME {restart_offset_ticks} taktów, "
+                            f"cold process_start → driving_ready {cold_ready_ms} ms w CSV "
+                            f"(wymagany odstęp > {earliest_ready_ticks} taktów przy rozdzielczości 1 ms)"
+                        )
+                    elif restart_shortcut_ticks <= earliest_shortcut_ticks:
+                        reason = (
+                            f"restart shortcut_start przed cold driving_ready: odstęp FILETIME "
+                            f"{restart_offset_ticks} taktów, cold process_start → driving_ready {cold_ready_ms} ms, "
+                            f"restart shortcut_start → process_start {restart_process_ms} ms w CSV "
+                            f"(wyliczony skrót {restart_shortcut_ticks} taktów od cold process_start, "
+                            f"wymagane > {earliest_shortcut_ticks} taktów przy rozdzielczości 1 ms)"
+                        )
+                    else:
                         return None
-                    reason = (
-                        f"restart przed cold driving_ready: odstęp FILETIME {restart_offset_ticks} taktów, "
-                        f"cold process_start → driving_ready {cold_ready_ms} ms w CSV "
-                        f"(wymagany odstęp > {earliest_ready_ticks} taktów przy rozdzielczości 1 ms)"
-                    )
             if first_rejection is None:
                 first_rejection = f"cold {cold_id!r}, restart {restart_id!r}: {reason}"
 
