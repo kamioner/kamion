@@ -177,7 +177,7 @@ def graphics_api(data):
     system = data.get("system")
     value = system.get("graphicsApi") if isinstance(system, dict) else None
     value = value.strip() if isinstance(value, str) else ""
-    return value if value.isprintable() and value.casefold() != UNVERIFIED.casefold() else UNVERIFIED
+    return value if value and value.isprintable() and value.casefold() != UNVERIFIED.casefold() else UNVERIFIED
 
 
 def graphics_api_family(value):

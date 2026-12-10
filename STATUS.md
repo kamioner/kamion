@@ -6538,3 +6538,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Porównano pięć serii offline przed i po. Mieszane i sprzeczne zachowują 4 wiersze i zwracają kod 2, a kontrola i archiwum kod 0. Obejrzano dwie plansze PNG. Perf 288/288.
 - Następny krok: `Get-Content artifacts/codex-b929-s25/pytest-pcperf-gis.log,artifacts/codex-b929-s25/pytest-audio.log -Tail 10`.
+
+- Krok 4. Próby archiwalne wykryły, że pusty tekst przechodził `isprintable()`. Brak API ma teraz jawne UNVERIFIED w CSV, a przy braku pola w raporcie pozostaje dostępna wartość z run.json.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
