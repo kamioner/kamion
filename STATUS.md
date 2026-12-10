@@ -6935,3 +6935,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b969-s25/proba.py`, następnie obejrzeć plansze dowodowe i zapisać WYNIKI.md.
 - Sonda na archiwalnym PC High potwierdziła 2/2 pomiary dla oryginałów i kod 2 dla wszystkich czterech podmian w obu pogodach. Obejrzano cztery PNG. Zweryfikowano kopię centralną przez SHA-256 (80 plików) i sprawdzono 12 odsyłaczy raportu. Świeże Unity i player #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b969-s25/WYNIKI.md' -Encoding utf8, wykonać kontrolę High clear/overcast według raportu, potem git merge --no-ff codex-b969-s25.
+
+## codex-backlog-r292-s25
+- Odczytano zasady, HANDOVER i raport rundy 291. Baza audytu 601cd6940, przygotowano inwentarz raportów.
+- Następny krok: `rg -n 'thin_shadow_audit|sbs_report|stream-report' docs HANDOVER.md` i porównanie z wcześniejszymi rundami.
