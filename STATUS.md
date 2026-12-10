@@ -6873,3 +6873,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba przed zmianą dała 40 zaliczonych i 10 spodziewanych porażek. Oba bezstratne zapisy omijają unikalność, a 8 przypadków uszkodzenia jest rozpoznawanych przez ekspozycję, lecz zalicza unikalność.
 - Następny krok — użyć sygnatury natywnych próbek RGB i przekazać diagnostykę odczytu do ekspozycji, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
+
+- Krok 3. Kontrola grupuje zrzuty według wymiarów i natywnych próbek RGB, zachowuje względne ścieżki i raportuje błędy dekodowania. Ekspozycja korzysta z tych samych diagnoz odczytu, a rendery edytora mają własne kontrole.
+- Następny krok — sprawdzić `Get-Content artifacts/codex-b959-s25/dowody/pytest-gate3.log -Tail 18`, wykonać próbę na archiwalnym materiale rundy 285 i uruchomić cztery testy budżetowe GIS.
