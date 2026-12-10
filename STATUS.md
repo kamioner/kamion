@@ -9,6 +9,9 @@
 - Krok 3. Porównano tier bieżącej sesji, dodano ostrzeżenie archiwalne i regresję CLI. Gate 3 i GIS: 257 zaliczonych, 6 pominiętych. Parser PowerShell zgłosił 0 błędów.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b916-s25/proba.py po`. Potem perf i audio.
 
+- Krok 4. Po poprawce 22 wadliwe próby dały kod 6, 6 poprawnych dało 0, a 4 próby archiwalne dały 0 z UNVERIFIED. Obejrzano cztery plansze High clear/overcast.
+- Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q; Pop-Location`.
+
 ## codex-b800-s25 · zgodność obrazu w planie A/B
 
 - Krok 1. Przeczytano zasady, raport rundy 195 i ADR 0291/0266. HANDOVER, raporty i historia kodu potwierdzają otwarte B-800. Warunek obu API maskuje cztery konflikty metadanych.
