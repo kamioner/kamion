@@ -6495,3 +6495,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 3. Sonda przed/po potwierdziła pięć wariantów. Dwie kolejności ponownej analizy: D3D12 2/2 i kod 0 → 1/2 i kod 2. Niezależna próba: 2/2 i kod 0 z widocznym FAIL. Obejrzano oba PNG z CLI.
 - Krok 3, testy. D3D i analizator PC 626/626, GIS 77/77, perf 288/288, audio 722/722 z ostrzeżeniem Welch.
 - Następny krok po zapisie raportu: Copy-Item -Path 'artifacts/codex-b925-s25/*.txt','artifacts/codex-b925-s25/*.png','artifacts/codex-b925-s25/*.log','artifacts/codex-b925-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b925-s25' -Force.
+
+- Krok 4. Raport WYNIKI.md, logi oraz PNG opublikowano w centralnym katalogu `artifacts/codex-b925-s25`. Skróty 18 kopii i wszystkie odsyłacze sprawdzono. Kafle do odświeżenia — 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b925-s25`, potem `& $wg -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=2` dla zestawu niezależnego i ponownej analizy według WYNIKI.md.
