@@ -302,10 +302,24 @@ def parse_player_log(text: str, run_id: str) -> dict:
     """[G3POSE] lines and suspicious lines of a Player.log (or logcat). Nothing here decides pass/fail alone."""
     lines = (text or "").splitlines()
     done = None
-    for ln in lines:
-        m = re.search(r"\[G3POSE\] DONE run=" + re.escape(run_id) + r" captured=(\d+) failed=(\d+) timeout=(\d+) dir=(.*)$", ln)
-        if m:
-            done = {"captured": int(m.group(1)), "failed": int(m.group(2)), "timeout": int(m.group(3)), "dir": m.group(4).strip()}
+    first_done = None
+    done_conflicts = []
+    done_pattern = re.compile(r"\[G3POSE\] DONE run=" + re.escape(run_id)
+                              + r" captured=(\d+) failed=(\d+) timeout=(\d+) dir=(.*)$")
+    for line_no, ln in enumerate(lines, start=1):
+        m = done_pattern.search(ln)
+        if not m:
+            continue
+        done = {"captured": int(m.group(1)), "failed": int(m.group(2)), "timeout": int(m.group(3)),
+                "dir": m.group(4).strip()}
+        if first_done is None:
+            first_done = done
+            first_done_line = line_no
+            continue
+        for field in ("captured", "failed", "timeout"):
+            if first_done[field] != done[field]:
+                done_conflicts.append(f"player log: conflicting DONE run={run_id} {field}: "
+                                      f"line {first_done_line} has {first_done[field]}, line {line_no} has {done[field]}")
     pick = lambda pat: [ln.strip() for ln in lines if re.search(pat, ln)]
     first = lambda pat: next(iter(pick(pat)), None)
     fails = pick(r"\[G3POSE\] FAIL ")
@@ -314,6 +328,7 @@ def parse_player_log(text: str, run_id: str) -> dict:
     tier = re.search(r"\stier=(\S*)", begin.partition(" dir=")[0]) if begin else None
     return {
         "done": done,
+        "doneConflicts": done_conflicts,
         "refused": first(r"\[G3POSE\] REFUSED"),
         "begin": begin,
         "beginTier": tier.group(1) if tier else None,
@@ -566,6 +581,7 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
         problems.append("TIMEOUT: the player was killed before the DONE marker")
     if log["refused"]:
         problems.append(log["refused"])
+    problems.extend(log["doneConflicts"])
     if log["done"] is None:
         problems.append("no [G3POSE] DONE line for this run in the player log")
     else:

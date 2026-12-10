@@ -6475,3 +6475,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-10 — B-922 (codex-b922-s25)
 - Krok 1. Audyt kodu i raportów potwierdził otwartą lukę. Sonda przed zmianą dała po 3 fałszywe zaliczenia na pogodę, przy 1 PNG na próbę.
 - Następny krok po wdrożeniu porównania liczników: `pwsh -NoProfile -File artifacts/codex-b922-s25/proba.ps1 po`.
+
+- Krok 2. Weryfikator porównuje trzy liczniki DONE bieżącego runu i podaje numery linii. Po zmianie wszystkie 8 sprzecznych prób odrzucono przy 1 PNG na próbę. Pytest Gate 3 — 193 zaliczone, 6 pominiętych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

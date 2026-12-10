@@ -261,6 +261,51 @@ def test_verify_clean_run(tmp_path):
     assert v["log"]["done"] == {"captured": 3, "failed": 0, "timeout": 0, "dir": "C:\\Users\\Jan Kowalski\\out"}
 
 
+@pytest.mark.parametrize("lighting", ["clear", "overcast"])
+@pytest.mark.parametrize(("counter", "clean_value", "bad_value"), [
+    ("captured", 1, 0), ("failed", 0, 1), ("timeout", 0, 1),
+])
+@pytest.mark.parametrize("bad_first", [True, False])
+def test_cli_verify_conflicting_done(tmp_path, capsys, monkeypatch, lighting, counter, clean_value, bad_value, bad_first):
+    folder, poses, log = make_run(tmp_path, n=1, lighting=lighting)
+    pose_file = tmp_path / "poses.json"
+    pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
+    monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
+    lines = log.splitlines()
+    clean = lines[-1]
+    bad = clean.replace(f" {counter}={clean_value} ", f" {counter}={bad_value} ")
+    lines[-1:] = [bad, clean] if bad_first else [clean, bad]
+    log_path = tmp_path / "Player.log"
+    log_path.write_text("\n".join(lines), encoding="utf-8")
+
+    code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path), "--run", RUN, "--lighting", lighting])
+    output = capsys.readouterr()
+    verdict = json.loads(output.out)
+    first, second = (bad_value, clean_value) if bad_first else (clean_value, bad_value)
+    assert code == 6 and not verdict["ok"] and not output.err
+    assert verdict["planned"] == verdict["pngs"] == 1
+    assert verdict["manifest"] and verdict["badPng"] == []
+    assert (f"player log: conflicting DONE run={RUN} {counter}: "
+            f"line 4 has {first}, line 5 has {second}") in verdict["problems"]
+
+
+def test_verify_repeated_done_for_current_run(tmp_path):
+    folder, poses, log = make_run(tmp_path, n=1)
+    clean = log.splitlines()[-1]
+    foreign = clean.replace(f"run={RUN} ", f"run={RUN}-other ").replace(" failed=0 ", " failed=9 ")
+    verdict = gp.verify_capture(folder, poses, "overcast", f"{log}\n{foreign}\n{clean}", RUN)
+    assert verdict["ok"], verdict["problems"]
+
+    bad = clean.replace("captured=1 failed=0 timeout=0", "captured=0 failed=1 timeout=1")
+    verdict = gp.verify_capture(folder, poses, "overcast", f"{log}\n{clean}\n{bad}\n{clean}", RUN)
+    assert not verdict["ok"] and verdict["pngs"] == 1
+    assert verdict["problems"] == [
+        f"player log: conflicting DONE run={RUN} captured: line 4 has 1, line 6 has 0",
+        f"player log: conflicting DONE run={RUN} failed: line 4 has 0, line 6 has 1",
+        f"player log: conflicting DONE run={RUN} timeout: line 4 has 0, line 6 has 1",
+    ]
+
+
 @pytest.mark.parametrize(("manifest_tier", "begin_fields", "foreign", "diagnostic"), [
     ("High", "tier=High", True, None),
     ("Low", "tier=Low", False, None),
