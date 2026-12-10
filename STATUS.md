@@ -6747,3 +6747,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0103 i 0111 oraz dowody rundy 279. HANDOVER, centralne raporty, historia pliku i aktualna konwersja Pillow potwierdzają otwarte B-951.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r279-s25/proba.py' artifacts/codex-b951-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r228-s25/dowody/proby/sbs'`.
+
+- Krok 2. Odtworzono biel L16 w pełnym CLI historycznym w obu pogodach: luma 255,000, L1 histogramów 2,000. Oba trafione klucze tRNS zatrzymały publikację kodem 1.
+- Następny krok po wdrożeniu i dopisaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_gate3.py`.
