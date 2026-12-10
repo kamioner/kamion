@@ -6692,3 +6692,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 276, krok 2. B-948 odtworzone w W-H6 na High clear i overcast. Równoważny zapis L16 obniża kontrast 2,00 → 1,00 mimo kodu 0; RGB8 i RGB16 zgadzają się z L8. Obejrzano obie plansze.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_paint_contrast.py`.
+
+- Runda 276, krok 3. Zestawy budżetowe GIS i testy W-H6: 184/184. Opublikowano propozycję B-948 w WYNIKI.md; potwierdzono SHA-256 55 artefaktów i 12 odnośników. Kafle 0, Unity 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r276-s25/WYNIKI.md'`; zlecić B-948 według kryterium offline i wykonać zapisaną kontrolę High.
