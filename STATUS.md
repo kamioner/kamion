@@ -6832,4 +6832,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b956-s25 · B-956
 
 - Krok 1. Przeczytano reguły, ADR 0341 i raport rundy 283. W kodzie i wcześniejszych raportach brak wdrożenia. Runner ignoruje kod zajęcia slotu, bezwarunkowo sprząta i nie zwraca kodu zapisanego w znaczniku.
-- Następny krok: `pwsh -NoProfile -File tests/scripts/test-windscreen-s24.ps1 -ExpectBaseline`. Sonda uruchomi kopię runnera z atrapami wszystkich faz i operacji sprzątania.
+- Następny krok: `pwsh -NoProfile -File tests/scripts/test-windscreen-s24.ps1`. Sonda uruchomi kopię runnera z atrapami wszystkich faz i operacji sprzątania.
+
+- Krok 2. Sonda przed zmianą dała 4/9 zaliczonych. Wszystkie cztery odmowy uruchomiły fazę, zwolnienie i checkout. Overcast z kodem 23 zapisał znacznik 23, a runner zwrócił 0.
+- Następny krok po wdrożeniu bramki: `pwsh -NoProfile -File tests/scripts/test-windscreen-s24.ps1`.
