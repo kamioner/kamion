@@ -6459,3 +6459,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Po poprawce 9/9 powtórzeń dało świeży INVALID i kod 2. Wszystkie 6 kontroli zachowało identyczny JSON. Obejrzano cztery plansze High clear/overcast i porównano piksele tła w obu parach.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Cztery wymagane pliki testów GIS: 77 zaliczonych, kod 0.
+- Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q`.
