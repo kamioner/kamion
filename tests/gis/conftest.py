@@ -96,12 +96,26 @@ def buildings_fc():
 
 
 @pytest.fixture(scope="session")
-def piers_check(reuse_nominal_seams):
+def measured_cross_sections():
+    """Provide measured geometry during explicit session fixture setup."""
+    from roads import standards as S
+
+    @contextmanager
+    def measured():
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setattr(S, "GAMEPLAY_LANE_WIDEN_M", 0.0)
+            yield
+
+    return measured
+
+
+@pytest.fixture(scope="session")
+def piers_check(reuse_nominal_seams, measured_cross_sections):
     """(report, world) of tools/worldgen/qa/check_piers_vs_roads.py for the default region: the road stage of the
     generator on a flat ground model. No Data/raw, no Unity; about 100 s, once per session (ADR 0198 / 0226)."""
     sys.path.insert(0, str(REPO / "tools" / "worldgen" / "qa"))
     import check_piers_vs_roads as K
-    with reuse_nominal_seams():
+    with measured_cross_sections(), reuse_nominal_seams():
         return K.check(REGION_ID)
 
 
@@ -179,19 +193,6 @@ def measured_widths(monkeypatch):
     from roads import standards as _S
     monkeypatch.setattr(_S, "GAMEPLAY_LANE_WIDEN_M", 0.0)
 
-
-
-@pytest.fixture(scope="session", autouse=True)
-def gis_session_cross_sections():
-    """Keep session network fixtures (piers/world) in their measured baseline.
-
-    Pytest builds session fixtures before module fixtures. Generated-world modules
-    override this baseline below, after their session dependencies are ready.
-    """
-    from roads import standards as S
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(S, "GAMEPLAY_LANE_WIDEN_M", 0.0)
-        yield
 
 
 @pytest.fixture(scope="module", autouse=True)

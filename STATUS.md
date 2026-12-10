@@ -6532,3 +6532,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport B-926 potwierdza wdrożenie eksportera, bez poprawki izolacji. Reprodukcja GIS → kamery: 42 zaliczone, 18 błędów. Przyczyna: sesyjny autouse GIS utrzymuje `GAMEPLAY_LANE_WIDEN_M=0` w współdzielonym module `roads.standards` poza testami GIS.
 - Następny krok: `git diff -- tests/gis/conftest.py tests/gis/test_route_links_s23.py` po ograniczeniu sesyjnego trybu pomiarowego do jawnych operacji.
+
+- Krok 2. Zastąpiono sesyjny autouse jawnym kontekstem dla geometrii bez poszerzenia. Fixture pomostów używa go tylko podczas obliczeń, a kontrola `generated_world` sprawdza też przywrócenie ustawienia D94.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_effective_graph_readers.py tests/scripts/test_map_audit_cameras.py`.
