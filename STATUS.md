@@ -6391,3 +6391,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, raport rundy 258, ADR 0010/0291, HANDOVER, raporty i kod. B-915 występuje jako zgłoszenie. Plan porównuje trzy flagi jazdy, a player rozpoznaje cztery konfiguracje naczepy i ich aliasy.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py -k trailer`.
+- Krok 2. Dopisano 13 przypadków regresji. Przed poprawką wszystkie 13 odtwarza brak walidacji lub diagnostyki naczepy.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
