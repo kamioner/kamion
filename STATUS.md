@@ -6850,3 +6850,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono kontrakt rundy 284, ADR 0291, HANDOVER i centralne raporty. Na bazie `dc56e2bc7` skrypt nadal wywołuje Start po limicie, a odmowa slotu z B-410 jest już obsłużona.
 - Następny krok: `Get-Content tests/scripts/test-crash-repro-slot.ps1`, następnie rozszerzyć sondę o scenariusze oczekiwania i uruchomić ją przed zmianą.
+
+- Krok 2. Regresja przed poprawką odtworzyła 5 błędów w 8 scenariuszach. Przy limicie 15 s pierwszy Start z obcym playerem nastąpił w 20 s, także z `-NoSlot`. Sonda potwierdziła również start po pojawieniu się obcego playera podczas odczytu GPU.
+- Następny krok: wdrożyć kontrolę limitu w `scripts/crash-repro.ps1`, następnie `pwsh -NoProfile -File tests/scripts/test-crash-repro-wait.ps1`.
