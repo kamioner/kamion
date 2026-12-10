@@ -6214,3 +6214,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólny walidator sprawdza próbki z krótszej palety w trakcie rozpakowywania IDAT. Gate 3 i walidator korzystają z tego samego odwracania filtrów. Testy celowane dały 283 zaliczenia i 6 pominięć środowiskowych.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r247-s25/proba.py' artifacts/codex-b899-s25/po`.
+
+- Krok 4. Powtórzono sondę i obejrzano cztery plansze High. W obu pogodach wariant 63 przeszedł z kodu 0 do 2 i z 2/2 do 1/2. Po pominięciu ścieżek katalogów pełne raporty obu kontroli są identyczne. JSON i stderr wskazują `route-s0470` i granicę indeksu 63.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` wraz z testami użytkowników walidatora oraz audio i perf.
