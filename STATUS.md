@@ -6166,3 +6166,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone 794 testy QA/GIS, w tym cztery zestawy budżetowe, 288 perf i 722 audio. Audio zgłosiło jedno ostrzeżenie Welch. Raport i dowody skopiowano centralnie, sprawdzono SHA-256 i odnośniki.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b896-s25`, następnie kontrola Unity według `artifacts/codex-b896-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-backlog-r247-s25 · nowe luki offline
+
+- Krok 1. Zweryfikowano gałąź i reguły oraz przeczytano rundę 246. ADR 0060 i historia walidatora opisują kolejność i rozmiar PLTE. Sprawdzam osobno powiązanie indeksów obrazu z liczbą rzeczywistych wpisów palety.
+- Następny krok po przygotowaniu sondy to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r247-s25/proba.py`.
