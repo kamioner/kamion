@@ -6594,3 +6594,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy offline przez wgpy.cmd: GIS 77/77, raport SBS i osadzenie Gate 3 133/133. Markdown z ujemnym licznikiem renderera potwierdził sprzeczność: `Overall: PASS` i `FAIL renderer`.
 - Następny krok: `Get-Content -Encoding utf8 artifacts/codex-backlog-r270-s25/WYNIKI.md` po zapisaniu raportu, potem skopiować artefakty i sprawdzić ich SHA-256.
+
+- Krok 4. Opublikowano WYNIKI.md z B-938, B-939, TOP-20 oraz kryteriami odbioru. Zweryfikowano 115 plików po SHA-256 i 19 odsyłaczy raportu. Świeże Unity High i wystąpienie usterek w #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r270-s25/WYNIKI.md'` i zlecić oba zadania oddzielnie.
