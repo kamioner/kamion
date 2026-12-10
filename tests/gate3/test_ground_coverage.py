@@ -212,6 +212,62 @@ def run_ground_cli(tmp_path, valid_audit):
 MISSING = object()
 
 
+@pytest.mark.parametrize(("section", "field"), [
+    ("ground_check", "renderers_floating"),
+    ("ground_check", "renderers_sunk"),
+    ("ground_check", "instances_floating"),
+    ("ground_check", "instances_sunk"),
+    ("prototype_ground[0]", "floating"),
+    ("prototype_ground[0]", "sunk"),
+])
+@pytest.mark.parametrize("value", [-1, False, True, "1", 0.5, 1.0, None, MISSING])
+def test_invalid_defect_counts(audit, section, field, value):
+    row = {"name": "signal_head", "floating": 0, "sunk": 0, "max_bottom_above_ground_m": 0.4}
+    audit["prototype_ground"] = [row]
+    counts = audit["ground_check"] if section == "ground_check" else row
+    expected = {"prototype": row["name"]} if counts is row else {}
+    if value is MISSING:
+        del counts[field]
+    else:
+        counts[field] = value
+        expected["value"] = value
+
+    ground = ge.check_ground(audit)
+
+    assert ground["verdict"] == "FAIL"
+    assert json.dumps(ground["defect_count_errors"], sort_keys=True) == json.dumps(
+        {f"{section}.{field}": expected}, sort_keys=True,
+    )
+    assert ground["exempt_prototypes"] == []
+
+
+@pytest.mark.parametrize("case", ["negative_renderer", "boolean_renderer", "cancelled_instance"])
+def test_invalid_defect_counts_replace_cli_reports(run_ground_cli, valid_audit, case):
+    audit = json.loads(valid_audit.read_text(encoding="utf-8"))
+    counts = audit["ground_check"]
+    counts.update(renderers_checked=2, renderers_no_ground=1, instances_probed=2, instances_no_ground=1)
+    if case == "cancelled_instance":
+        counts.update(instances_floating=1, instances_sunk=-1)
+        audit["prototype_ground"] = [{"name": "bollard", "floating": 1, "sunk": -1,
+                                      "max_bottom_above_ground_m": 0.4}]
+        diagnostics = [("ground_check.instances_sunk", "", -1),
+                       ("prototype_ground[0].sunk", " (prototype `bollard`)", -1)]
+    else:
+        value = -1 if case == "negative_renderer" else False
+        counts["renderers_floating"] = value
+        if case == "negative_renderer":
+            audit["offenders"] = [{"kind": "renderer_floating", "name": "fixture/renderer", "detail": "0.4 m"}]
+        diagnostics = [("ground_check.renderers_floating", "", value)]
+
+    ground, markdown = run_ground_cli(audit, 1)
+
+    assert ground["instances_ground_hits"] == 1
+    assert ground["instance_count_mismatches"] == {}
+    assert ground["instance_defect_count_error"] is None
+    for field, prototype, value in diagnostics:
+        assert f"- FAIL placement count `{field}`{prototype}: raw value `{json.dumps(value)}`" in markdown
+
+
 @pytest.mark.parametrize(("group", "attempts_field", "misses_field"), [
     ("renderers", "renderers_checked", "renderers_no_ground"),
     ("instances", "instances_probed", "instances_no_ground"),
