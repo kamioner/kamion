@@ -6512,3 +6512,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Włączono main do codex-b924-s25. W STATUS.md zachowano wpisy B-925 i B-924.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b924-s25/proba.ps1 po`.
+
+- Krok 5. Na tych samych wejściach offline 6/6 wadliwych wariantów po zmianie zwraca `2 / incomplete / 2+1`, a 8/8 kontroli `0 / complete / 2+2`. Obejrzano cztery plansze High clear i overcast. Uzupełniono ADR 0060.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
