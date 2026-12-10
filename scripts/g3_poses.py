@@ -236,6 +236,7 @@ PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 LOG_BAD = re.compile(r"\b\w*Exception\b|Crash!!!|Shader error|\bFatal error\b", re.IGNORECASE)
 LIGHTING_REFUSED = ("dusk",)   # review P2-4: lamps follow the player camera, not the pose camera (ADR 0246 Konsekwencje)
 LIGHTING_PRESETS = ("clear", "overcast", "lowsun", "dusk", "night")  # DrivingLabSceneBuilder.k_Presets
+QUALITY_TIERS = ("Low", "Medium", "High", "Ultra")  # QualityProfile.asset
 
 
 def sanitize_token(s: str, max_len: int) -> str:
@@ -308,10 +309,14 @@ def parse_player_log(text: str, run_id: str) -> dict:
     pick = lambda pat: [ln.strip() for ln in lines if re.search(pat, ln)]
     first = lambda pat: next(iter(pick(pat)), None)
     fails = pick(r"\[G3POSE\] FAIL ")
+    begin = first(r"\[G3POSE\] BEGIN run=" + re.escape(run_id) + r"(?=\s|$)")
+    # The output path is free text and can contain strings that look like fields.
+    tier = re.search(r"\stier=(\S*)", begin.partition(" dir=")[0]) if begin else None
     return {
         "done": done,
         "refused": first(r"\[G3POSE\] REFUSED"),
-        "begin": first(r"\[G3POSE\] BEGIN "),
+        "begin": begin,
+        "beginTier": tier.group(1) if tier else None,
         "captureLine": first(r"\[G3POSE\] build="),
         "bootLine": first(r"\[BOOT\] Kamion "),
         "shots": len(pick(r"\[G3POSE\] SHOT ")),
@@ -428,6 +433,7 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
     expected = {frame_name(p, lighting): p for p in poses}
     found = sorted(f.name for f in out_dir.glob("*.png")) if out_dir.is_dir() else []
     problems: list[str] = []
+    warnings: list[str] = []
     missing = [n for n in expected if n not in found]
     unexpected = [n for n in found if n not in expected]
     bad_png, dups, seen = [], [], {}
@@ -468,6 +474,19 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
         if not current_schema:
             problems.append(f"manifest schema {manifest.get('schema')!r} != {CAPTURE_SCHEMA}")
         else:
+            manifest_tier = manifest.get("tier")
+            begin_tier = log["beginTier"]
+            manifest_value = repr(manifest_tier) if "tier" in manifest else "<missing>"
+            begin_value = repr(begin_tier) if begin_tier is not None else "<missing>"
+            tiers = f"run={run_id}: {MANIFEST_NAME} tier={manifest_value}, player log BEGIN tier={begin_value}"
+            if manifest_tier not in QUALITY_TIERS:
+                problems.append(f"{tiers} (invalid or missing manifest tier)")
+            elif log["begin"] is None:
+                warnings.append(f"UNVERIFIED {tiers} (no BEGIN marker for this run)")
+            elif begin_tier not in QUALITY_TIERS:
+                problems.append(f"{tiers} (invalid or missing BEGIN tier)")
+            elif manifest_tier != begin_tier:
+                problems.append(f"{tiers} (tier mismatch)")
             manifest_lighting = manifest.get("lighting")
             if manifest_lighting is None or manifest_lighting == "":
                 problems.append(f"manifest lighting missing (expected {lighting!r})")
@@ -570,7 +589,7 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
     if exit_code not in (None, 0) and not timed_out:
         problems.append(f"player exit code {exit_code}")
     return {
-        "ok": not problems, "problems": problems, "planned": len(expected), "pngs": len(found),
+        "ok": not problems, "problems": problems, "warnings": warnings, "planned": len(expected), "pngs": len(found),
         "missing": missing, "unexpected": unexpected, "badPng": bad_png, "duplicateFrames": dups,
         "settleTimeouts": settle_timeouts, "manifest": manifest is not None, "log": log,
     }

@@ -1,3 +1,23 @@
+## codex-b916-s25 · profil jakości Gate 3
+
+- Krok 1. Przeczytano reguły, rundę 259 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-916. Parser wybiera pierwszy BEGIN z logu, a weryfikator pomija tier manifestu.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b916-s25/proba.py przed`.
+
+- Krok 2. Sonda bazowa na dwóch PNG dla każdej pogody potwierdziła 22 błędne kody 0. Wszystkie 32 próby zwróciły JSON z dwoma PNG.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_g3_poses.py`.
+
+- Krok 3. Porównano tier bieżącej sesji, dodano ostrzeżenie archiwalne i regresję CLI. Gate 3 i GIS: 257 zaliczonych, 6 pominiętych. Parser PowerShell zgłosił 0 błędów.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b916-s25/proba.py po`. Potem perf i audio.
+
+- Krok 4. Po poprawce 22 wadliwe próby dały kod 6, 6 poprawnych dało 0, a 4 próby archiwalne dały 0 z UNVERIFIED. Obejrzano cztery plansze High clear/overcast.
+- Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q; Pop-Location`.
+
+- Krok 5. Perf 288/288, audio 722/722 z jednym ostrzeżeniem Welch z istniejącego testu. SHA-256 potwierdził identyczne wejścia we wszystkich 32 parach prób.
+- Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-b916-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
+
+- Krok 6. WYNIKI.md, reproduktor, logi i obrazy skopiowano do centralnych artefaktów. Sprawdzono SHA-256 kopii i wszystkie odsyłacze w raporcie. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b916-s25`, potem próba Win64 według `artifacts/codex-b916-s25/WYNIKI.md`.
+
 ## codex-b800-s25 · zgodność obrazu w planie A/B
 
 - Krok 1. Przeczytano zasady, raport rundy 195 i ADR 0291/0266. HANDOVER, raporty i historia kodu potwierdzają otwarte B-800. Warunek obu API maskuje cztery konflikty metadanych.
