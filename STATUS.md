@@ -6905,3 +6905,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b965-s25
 - Sprawdzono HANDOVER, raport rundy 288, ADR 0049 i historię skryptu. W kodzie działały kontrole wewnątrz katalogów. Regresja przed zmianą dała 8 oczekiwanych porażek i 2 zaliczone pary zgodnych rozmiarów.
 - Następny krok po wdrożeniu porównania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`.
+- Wdrożono porównanie wymiarów wybranych poprawnych par między katalogami i uzupełniono ADR 0049. Rozbieżne kamery wypadają z podsumowań, a ich lokalne wyniki pozostają dostępne.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
