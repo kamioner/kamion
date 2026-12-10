@@ -12,6 +12,12 @@ SCRIPT = Path(__file__).resolve().parents[2] / "scripts/gate3_evidence.py"
 ALL_TIERS = ("Low", "Medium", "High", "Ultra")
 BASE_MAP = "Assets/qa_wall.png"
 BYTE_FIELD = "est_android_bytes"
+DUPLICATE_PATH = "Assets/World/Materials/qa_roof.png"
+DUPLICATE_TEXTURES = {
+    "same-path-below-budget": (1_000_000,),
+    "same-path-at-budget": (1_000_000,),
+    "conflicting-path-below-budget": (2_000_000, 3_000_000),
+}
 INVALID_BYTE_COUNTS = {
     "missing-bytes": None,
     "negative-bytes": -2_000_000,
@@ -59,7 +65,10 @@ INVALID_ASTC_FORMATS = {
     ("invalid", 64, ("tiers[2] (High): budgetTextureMB must be a positive finite number",), (), ()),
     ("over-budget", 258, (), ALL_TIERS[:-1], ()),
     ("within-budget", 64, (), (), ()),
-    ("low-over-budget", 66, (), ("Low",), ()),
+    ("low-over-budget", 65, (), ("Low",), ()),
+    ("same-path-below-budget", 59, (), ALL_TIERS, ()),
+    ("same-path-at-budget", 63, (), ALL_TIERS, ()),
+    ("conflicting-path-below-budget", 59, (), ALL_TIERS, ()),
     ("zero-bytes", 64, (), (), ()),
     *((case, 65, (), ("Low",), ()) for case in INVALID_BYTE_COUNTS if case != "invalid-within-budget"),
     ("invalid-within-budget", 64, (), (), ()),
@@ -99,6 +108,13 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
          "eff_w": 1024, "eff_h": 1024, "format": "ASTC_4x4"}
         for i in range(mb)
     ]
+    duplicate_sizes = DUPLICATE_TEXTURES.get(case, ())
+    if duplicate_sizes:
+        texture = dict(audit["textures"][0], path=DUPLICATE_PATH)
+        audit["textures"].append(texture)
+        audit["textures"].extend(dict(texture, est_android_bytes=size) for size in duplicate_sizes)
+        (tmp_path / "gate3-evidence.json").write_text('{"overall": "PASS"}', encoding="utf-8")
+        (tmp_path / "gate3-evidence.md").write_text("Overall: **PASS**\n", encoding="utf-8")
     invalid_bytes = case in INVALID_BYTE_COUNTS
     if invalid_bytes or case == "zero-bytes":
         extra_texture = dict(audit["textures"][0], path="Assets/extra.png")
@@ -160,6 +176,16 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
     assert budget["verdict"] == expected
     assert budget["estimated_mb"] == mb
     assert budget["textures"] == len(audit["textures"])
+    assert budget["estimated_mb_complete"] is not bool(duplicate_sizes or invalid_bytes or missing_materials)
+    if duplicate_sizes:
+        indices = list(range(mb, mb + 1 + len(duplicate_sizes)))
+        assert budget["duplicate_texture_paths"] == [{"path": DUPLICATE_PATH, "indices": indices}]
+        assert all(row["path"] != DUPLICATE_PATH for row in budget["largest"])
+        entries = ", ".join(f"textures[{index}]" for index in indices)
+        assert f"- FAIL duplicate texture path `{DUPLICATE_PATH}`: {entries}." in markdown
+        assert f"incomplete estimate: {float(mb)} MB" in markdown
+    else:
+        assert budget["duplicate_texture_paths"] == []
     assert budget["texture_byte_errors"] == ([
         {"index": mb, "path": "Assets/extra.png", "field": BYTE_FIELD, "reason": "expected a nonnegative Int64"},
     ] if invalid_bytes else [])
@@ -203,4 +229,8 @@ def test_texture_budget_cli(tmp_path, valid_audit, case, mb, errors, over_budget
     for error in errors:
         assert f"- FAIL {error}" in markdown
     for row in budget["per_tier"]:
-        assert f"- {row['tier']}: {float(mb)} MB vs budget {row['budget_mb']} MB: {row['status']}" in markdown
+        if duplicate_sizes:
+            assert row["corridor_textures_mb"] == mb
+            assert f"- {row['tier']}: FAIL due to duplicate texture paths" in markdown
+        else:
+            assert f"- {row['tier']}: {float(mb)} MB vs budget {row['budget_mb']} MB: {row['status']}" in markdown

@@ -6546,3 +6546,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono HANDOVER, raport rundy 266, ADR 0103 i kod eksportera. Na 2839e5f7d odtworzono 64 MB/PASS/0 dla kontroli, 61 MB/PASS/0 poniżej limitu z duplikatem i 65 MB/FAIL/1 na limicie z duplikatem oraz dla 65 unikalnych ścieżek.
 - Następny krok: `git diff -- scripts/gate3_evidence.py tests/gate3/test_texture_budget.py` po dodaniu walidacji ścieżek i regresji CLI.
+
+- Krok 2. Gate 3 grupuje identyczne ścieżki, raportuje pełną ścieżkę i indeksy od zera oraz wyłącza wszystkie wiersze z grupy z szacunku. Dodano regresje CLI z wcześniejszym PASS w obu plikach oraz kontrolę 65 unikalnych ścieżek.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
