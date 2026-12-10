@@ -6793,3 +6793,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano walidację typu na pierwszym węźle, regresje wszystkich trybów i zapis w ADR 0262. Zestaw GIS zaliczył 430 przypadków, w tym cztery testy budżetowe. Po starcie zestawu rozszerzono istniejący przypadek z polami zagnieżdżonymi.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py -k boundary`, następnie sonda rundy 281 z `--expect fixed`.
+
+- Krok 4. Przypadki związane z `boundary` zaliczyły 48 testów. Pierwszy przebieg sondy po zmianie ujawnił, że sonda rundy 281 zostawia wadliwy graf regionu C w kopii przed próbą Knyszyna. Kopia sondy w artefaktach odtwarza graf po każdej próbie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b953-s25/proba.py artifacts/codex-b953-s25/dowody/po-izolowane --expect fixed`.
