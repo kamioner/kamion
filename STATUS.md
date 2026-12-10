@@ -6862,3 +6862,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. GIS 77/77, perf 298/298, audio 722/722 z jednym ostrzeżeniem Welcha. Parser PowerShell i `git diff --check` zaliczone. Zapisano WYNIKI.md z kryteriami odbioru.
 - Następny krok: `Copy-Item -Path 'artifacts/codex-b957-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b957-s25' -Recurse`, potem porównać SHA-256 i cele odnośników.
+
+- Krok 6. Skopiowano WYNIKI.md i dowody do centralnych artefaktów. Zweryfikowano SHA-256 kopii i cele linków. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b957-s25`, potem `pwsh -NoProfile -File tests/scripts/test-crash-repro-wait.ps1` i odbiór Win64 oraz High clear/overcast według WYNIKI.md.
