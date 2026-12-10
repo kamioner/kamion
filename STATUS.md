@@ -6773,3 +6773,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wdrożono odrzucanie kopii między rolami dla różnych ID. Regresje obejmują oba kierunki, RGB/RGBA, wykrywanie automatyczne i jawne, trzecią parę z zerową różnicą oraz natywną precyzję. Pytest A/B: 100 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r280-s25/proba.py' 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r155-s25/dowody/zacieki' artifacts/codex-b952-s25/po --expect fixed`.
+
+- Krok 4. Powtórzono sondę High clear/overcast po poprawce. Kopie RGB/RGBA zwracają kod 1 i 0 wierszy. Pliki stdout kontroli przed i po mają zgodne SHA-256. Obejrzano cztery PNG.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf i audio.
