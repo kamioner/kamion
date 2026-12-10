@@ -6397,3 +6397,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 4. Pełny zestaw D3D i cztery wymagane pliki budżetowe GIS zaliczone: 436 testów, 74,81 s, kod 0.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b915-s25/proba.ps1`.
+- Krok 5. Sonda CLI przed i po potwierdziła zmianę kodu 0 → 2 dla solo/40t przy identycznych wierszach i pokryciu 1/1 + 1/1. Obejrzano cztery plansze High clear/overcast z archiwalnych kadrów B-077.
+- Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b915-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b915-s25' -Recurse -Force`.
