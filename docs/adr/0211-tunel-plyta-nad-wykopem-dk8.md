@@ -101,6 +101,14 @@ na tej granicy już w A (378–395). Region C: brak dróg `tunnel` → `plan` = 
   balustradą, portal z balustradą nad jezdniami, brak roślinności pod płytą, opaska przy ścianie (r5: bruk zamiast
   trawy/żwiru pod płytą i od strony ścian). Różnice — patrz „Otwarte”.
 
+## Kamery audytu mapy (B-905)
+
+`scripts/map-audit-cameras.py` zapisuje dla pozy na jezdni tunelowej `seat=file` oraz wysokości z NMT
+(kamera +2,5 m, cel +1,2 m). Pominięcie korekty kolizją chroni przed przeniesieniem kamery na jezdnię nad płytą.
+Osie tuneli są wyłączone z wyszukiwania pomostów, a sam `layer<0` nie oznacza pomostu. Dodatnia warstwa lub
+jawny tag mostu nadal kwalifikują krawędź do wyszukiwania pomostów. `tunnel=building_passage` zachowuje obsługę
+zwykłej jezdni. Położenie kamery względem importowanej jezdni DK8 pozostaje do sprawdzenia w Unity.
+
 ## Otwarte
 - visual-critic nie uruchomiony (subagent nie tworzy subagentów) — do zlecenia przez lidera na `artifacts/tunnel-0211/vqa-*/`.
 - Wg zdjęć (wyżej): ściany to gładki beton kremowy z pionowymi dylatacjami i pilastrami oraz zielonym pasem oczepu —

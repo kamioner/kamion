@@ -10,8 +10,9 @@ graph (roadgraph.to_digraph, same as export-route.py). Lane: right-most lane cen
 clamped 2.75..3.5 m (export-route.py rule, WORKING_VALUE). Extra "left lane" cameras on multi-lane one-way edges.
 Format = gate3_cameras.json (Gate3Cameras.cs): driver_eye re-seated 2.5 m above the road collision (task asks ~2.4 m;
 Gate3Cameras.HeightAboveRoad is 2.5, kept), rondo_above re-seated 45 m (task ~40 m). FOV 55 = CameraRig.cabFov.
-Points on or under OSM bridge/layer edges: on a bridge the file U is lifted so the downward raycast starts above the deck;
+Points on or under OSM bridge/positive-layer edges: on a bridge the file U is lifted so the downward raycast starts above the deck;
 within 14 m of another deck's centreline, seat="file" (NMT + 2.5 m) so the camera is not put on the deck.
+Tunnel cameras also use seat="file" at NMT + 2.5 m, and tunnel axes are excluded from the deck search.
 Also writes <out>.index.csv: id, dir, s, E, N, lat, lon, heading, edge, road name, lanes, width.
 """
 from __future__ import annotations
@@ -110,10 +111,13 @@ def main() -> int:
     fwd_path = route["graph_nodes"]
     rev_path = nx.shortest_path(g, fwd_path[-1], fwd_path[0], weight="length")
 
+    tunnels = set()
     bridges = {}
     for e in graph["edges"]:
         at = e["attrs"]
-        if at.get("bridge", {}).get("v") not in (None, "no") or str(at.get("layer", {}).get("v", "0")) not in ("0", "None"):
+        if at.get("tunnel", {}).get("v") not in (None, "no", "building_passage"):
+            tunnels.add(e["id"])
+        elif at.get("bridge", {}).get("v") not in (None, "no") or int(at.get("layer", {}).get("v") or 0) > 0:
             axis = [(x - ox, y - oy) for x, y in e["geometry"]]
             bridges[e["id"]] = Point(axis[0]) if len(axis) == 1 else LineString(axis)
 
@@ -188,11 +192,12 @@ def main() -> int:
                     continue
                 p, la = R[i], R[j]
                 e = edges[E[i]]; at = e["attrs"]
-                bs = bridge_state(p, E[i])
+                in_tunnel = E[i] in tunnels
+                bs = None if in_tunnel else bridge_state(p, E[i])
                 pu, lu, seat = ground(p) + EYE, ground(la) + 1.2, None
                 if bs == "on":
                     pu += 12.0; lu += 12.0
-                elif bs == "under":
+                elif in_tunnel or bs == "under":
                     seat = "file"
                 s = float(i * GRID_STEP_M)
                 cid = f"au_{dtag}{'l' if which == 'left' else ''}_s{int(s):04d}"

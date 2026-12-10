@@ -6318,3 +6318,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b905-s25/proba.py`
 - Krok 2. Sonda przed zmianą odtworzyła 114,5/113,2 m na dolnej jezdni oraz `under/file` powyżej. Standardowy eksport C dał 403 kamery. Zapisano JSON, CSV i logi.
 - Następny krok: `git diff -- scripts/map-audit-cameras.py tests/scripts/test_map_audit_cameras.py docs/adr/0211-tunel-plyta-nad-wykopem-dk8.md`
+- Krok 3. Oddzielono tunele od osi pomostów, ustawiono jawne `seat=file` dla kamer w tunelu i zachowano regułę B-511 dla prawdziwego pomostu. Dodano regresje eksportu w obu kierunkach i zapis w ADR 0211.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_cameras.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
