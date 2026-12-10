@@ -6805,3 +6805,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Sprawdzono SHA-256 144 plików oraz 15 celów odnośników. Odbiór Unity pozostaje UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12 i zebraniu ujęć bazowych: `git merge --no-ff codex-b953-s25`, potem `pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64 -Filter StartClearanceTests` i porównanie High clear/overcast według WYNIKI.md, pod slotem heavy.
+
+## codex-b954-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 282 i ADR 0004. Raporty centralne, HANDOVER i historia potwierdzają otwarte B-954. Kod już dzieli segmenty przy niedodatnim dt, ale przerwa nie ma wpływu na kod wyjścia.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r282-s25/proba.py' artifacts/codex-b954-s25/dowody/przed --expect current`.
