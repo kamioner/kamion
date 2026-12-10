@@ -632,6 +632,51 @@ def test_required_frame_identity_uses_native_rgb16(tmp_path, monkeypatch, capsys
         assert "duplicate frame-mask pair across required cameras" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("variant", ["low-bit-first", "low-bit-second", "matching-16", "mixed-depth"])
+def test_required_alias_mask_identity_uses_native_rgb16(tmp_path, monkeypatch, capsys, variant):
+    first, second, control = "g3a-eye-s0262", "g3a_eye_s0262", "g3b_eye_s1582"
+    clear, overcast = tmp_path / "clear", tmp_path / "overcast"
+    expected = f"{second},{control}"
+    output = tmp_path / "metrics.json"
+    for directory, asphalt in ((clear, 90), (overcast, 120)):
+        for camera in (first, second, control):
+            write_frame(directory, camera, asphalt, paint=210 if camera == control else 180)
+
+    baseline = run_report(monkeypatch, output, clear, overcast, expected=expected, require_ratios=True)
+    capsys.readouterr()
+
+    for directory in (clear, overcast):
+        for camera, position in ((first, "first"), (second, "second")):
+            if variant == "mixed-depth" and camera == first:
+                continue
+            path = directory / f"{camera}_mask.png"
+            with Image.open(path) as source:
+                mask = source.copy()
+            write_rgba16(path, mask, 65535, low_bit=int(variant == f"low-bit-{position}"))
+
+    conflict = variant.startswith("low-bit")
+    report = run_report(
+        monkeypatch, output, clear, overcast, expected=expected, require_ratios=True, exit_code=int(conflict),
+    )
+    stderr = capsys.readouterr().err
+    if not conflict:
+        assert stderr == ""
+        assert report == baseline
+        assert all(measured["_summary"]["valid_ratio_frames"] == 2 for measured in report.values())
+        return
+
+    assert stderr.splitlines() == [
+        f"{directory}: camera {second}: conflicting alias pairs: "
+        f"{first}.png + {first}_mask.png vs {second}.png + {second}_mask.png"
+        for directory in (clear, overcast)
+    ]
+    for directory, measured in report.items():
+        assert set(measured) == {control, "_summary"}
+        assert measured[control] == baseline[directory][control]
+        assert measured["_summary"]["valid_ratio_frames"] == 1
+        assert measured["_summary"]["ratio_display_median"] == measured[control]["ratio_display"]
+
+
 @pytest.mark.parametrize(
     ("encoding", "rejected"),
     [("RGB", False), ("RGBA", False), (0, True), (128, True), ("single-pixel", True),

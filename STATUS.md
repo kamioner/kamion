@@ -6476,3 +6476,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0049, HANDOVER, raporty i historię skryptu. B-923 jest otwarte. Kadry mają już sygnaturę natywną, a maski są porównywane po konwersji do RGB8.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py -k alias_mask_identity`.
+- Krok 2. Dodano regresje dla obu kolejności różnicy jednego bitu oraz dwóch zgodnych kodowań. Przed poprawką oba konflikty dają kod 0 i dwa ilorazy zamiast kodu 1. Obie kontrole zgodności przechodzą.
+- Następny krok po wdrożeniu sygnatury maski: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/scripts/test_png_structure.py`.
