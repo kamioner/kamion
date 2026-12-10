@@ -287,3 +287,11 @@ budżetem. Skrypt porównuje skróty bez rozróżniania wielkości liter. Gdy pa
 niepełna, niepoprawna lub niejednoznaczna, stosuje porównanie treści raportu
 według B-547. Ostrzeżenie wymienia katalogi grupy, a tabela i kontrole zgodności
 konfiguracji oraz metadanych obejmują każdy ważny katalog.
+
+Od B-934 plan `--expect` sprawdza metrykę `metrics.frames_over["100"]`.
+Licznik musi być liczbą całkowitą JSON z zakresu od zera do `metrics.frames_window`.
+Gdy raport zawiera maksimum, dodatni licznik wymaga maksimum powyżej 100 ms,
+a zerowy maksimum najwyżej 100 ms. Podany udział procentowy musi odpowiadać
+licznikowi i liczbie klatek w oknie. Wadliwy wpis lub powielony klucz na jego
+ścieżce wyklucza próbę z pokrycia. Diagnostyka wskazuje plik raportu i przyczynę.
+Brak metryki w archiwalnym raporcie daje `UNVERIFIED` w kolumnie `>100ms`.

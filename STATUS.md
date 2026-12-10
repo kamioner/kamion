@@ -6574,3 +6574,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0291, HANDOVER i raporty. Jedyny wpis w raportach to sonda rundy 268. Bieżący kod nadal czyta licznik bez walidacji.
 - Następny krok: `git diff -- scripts/d3d-summary.py tests/scripts/test_d3d_summary.py docs/adr/0291-d3d11-domyslne-windows.md` po wdrożeniu kontroli.
+
+- Krok 2. Plan A/B sprawdza typ i zakres licznika, zgodność z maksimum i udziałem oraz powielenia kluczy. Brak metryki daje UNVERIFIED. Testy zestawienia 394/394.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
