@@ -6217,3 +6217,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Obejrzano obie plansze High, potwierdzono zgodność wszystkich odcisków RGB w obrębie pogody i zielone zestawy budżetowe. Pytest zakończył się kodem 0, 480 zaliczonych i 6 pominiętych.
 - Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r248-s25/proba.py artifacts/codex-backlog-r248-s25/dowody/powtorzenie 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/farba/wejscie'` i publikacja zweryfikowanego raportu.
+
+- Krok 5. Powtórzenie z samodzielnymi danymi audytu zachowało SHA-256 pomiarów i obu PNG. Opublikowano WYNIKI.md, sondę i dowody centralnie. Zweryfikowano 102 kopie plików i 21 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 to `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r248-s25/WYNIKI.md'` i zlecenie B-900 według tabeli odbioru.
