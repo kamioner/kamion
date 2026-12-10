@@ -6878,3 +6878,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. GIS 77/77, przewody i audyt mapy 303/303. Obejrzano dwie plansze sond i cztery plansze archiwalne High clear/overcast. Przygotowano WYNIKI.md i kryteria odbioru B-961/B-962.
 - Następny krok: Copy-Item -Path artifacts/codex-backlog-r286-s25/WYNIKI.md,artifacts/codex-backlog-r286-s25/proba.py -Destination C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r286-s25, następnie skopiować dowody sond, logi i inwentarz oraz porównać SHA-256.
+
+- Krok 5. Opublikowano WYNIKI.md, sondę i dowody w centralnych artefaktach. Porównano SHA-256 kopii, sprawdzono odnośniki oraz składnię poleceń odbiorowych. Stan #12 pozostaje UNVERIFIED. Bez kafli do odświeżenia.
+- Następny krok dla lidera po publikacji #12: Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r286-s25/WYNIKI.md, potem zlecić B-961 i B-962 osobno.
