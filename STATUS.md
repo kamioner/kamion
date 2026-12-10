@@ -6456,3 +6456,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wykryto powtórzenia nazw na głównym poziomie metadanych. Raporty JSON i Markdown publikują bieżący INVALID ze skrótami wejść. Zaktualizowano ADR 0266. Pytest tools/pcperf/tests: 792 zaliczone.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b920-s25/proba.py po`.
+
+- Krok 4. Po poprawce 9/9 powtórzeń dało świeży INVALID i kod 2. Wszystkie 6 kontroli zachowało identyczny JSON. Obejrzano cztery plansze High clear/overcast i porównano piksele tła w obu parach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
