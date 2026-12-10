@@ -6488,3 +6488,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r264-s25 · 2026-12-10 · etap 1
 - Sprawdzono gałąź i czysty punkt startowy bc3c67683, reguły repozytorium i format raportu rundy 263. Zakres to propozycje offline bez zmian produkcyjnych.
 - Następny krok: `rg --files scripts tools tests | rg 'pcperf|refs|qa|check|audit'`
+
+## codex-backlog-r264-s25 · 2026-12-10 · etap 2
+- Sprawdzono kontrakty eksportu kamer (ADR 0095 i 0274) i pomiaru uruchomienia (ADR 0266). Wytypowano po jednej luce na plik i zebrano trafienia z raportów oraz historii.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-backlog-r264-s25/proba.py artifacts/codex-backlog-r264-s25/dowody/sonda`
