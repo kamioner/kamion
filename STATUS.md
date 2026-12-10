@@ -6876,3 +6876,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Kontrola grupuje zrzuty według wymiarów i natywnych próbek RGB, zachowuje względne ścieżki i raportuje błędy dekodowania. Ekspozycja korzysta z tych samych diagnoz odczytu, a rendery edytora mają własne kontrole.
 - Następny krok — sprawdzić `Get-Content artifacts/codex-b959-s25/dowody/pytest-gate3.log -Tail 18`, wykonać próbę na archiwalnym materiale rundy 285 i uruchomić cztery testy budżetowe GIS.
+
+- Krok 4. Gate 3 dał 575 zaliczonych i 6 pominiętych. Ukierunkowany przebieg po dodaniu próby natywnego PNG16 dał 51/51. Sonda potwierdziła 10 kodów i werdyktów przed/po. Obejrzano 6 plansz z raportu i archiwum High clear/overcast.
+- Następny krok — po zakończeniu testów sprawdzić `Get-Content artifacts/codex-b959-s25/dowody/pytest-gis.log,artifacts/codex-b959-s25/dowody/pytest-perf.log,artifacts/codex-b959-s25/dowody/pytest-audio.log -Tail 10`, uzupełnić WYNIKI.md i skopiować dowody.

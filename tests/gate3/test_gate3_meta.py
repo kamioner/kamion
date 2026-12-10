@@ -137,6 +137,20 @@ def test_evidence_check_unique_frames(tmp_path):
     assert ge.check_unique_frames({"phone a": a, "phone c": c})["verdict"] == "PASS"
 
 
+def test_evidence_unique_frames_preserves_native_png16_samples(tmp_path):
+    from PIL import Image
+
+    ge = load("gate3_evidence")
+    a, b = tmp_path / "a.png", tmp_path / "b.png"
+    Image.new("L", (4, 4), 128).save(a)
+    Image.new("I;16", (4, 4), 128 * 257).save(b)
+    files = {"phone a": a, "phone b": b}
+    assert ge.check_unique_frames(files)["duplicate_groups"] == 1
+    Image.new("I;16", (4, 4), 128 * 257 + 1).save(b)
+    result = ge.check_unique_frames(files)
+    assert result["verdict"] == "PASS" and result["duplicate_groups"] == 0
+
+
 def test_evidence_apk_info_from_results(tmp_path):
     ge = load("gate3_evidence")
     d = tmp_path / "run"
