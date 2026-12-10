@@ -6629,3 +6629,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-940, krok 4. Walidator odrzuca PLTE dla typów 0 i 4 po sprawdzeniu CRC. Dodano aneks ADR 0060. Pakiet testów walidatora i jego klientów: 709/709.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b940-s25/proba.py po`.
+
+- B-940, krok 5. Po zmianie 18/18 prób CLI, w tym 4/4 wadliwych podmian odrzuconych z kodem 2. Obejrzano cztery plansze High clear/overcast przed i po.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
