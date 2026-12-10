@@ -6825,3 +6825,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Zestawienie PNG wygenerowano z pomiarów i obejrzano razem z archiwalnym High clear/overcast. Porównanie stdout potwierdziło identyczne raporty kontroli i wyłącznie dwie dodane linie w raportach wadliwych. WYNIKI.md zawiera odbiór i propozycję statusu.
 - Następny krok: `Copy-Item -Path 'artifacts/codex-b954-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b954-s25' -Recurse`, potem porównać SHA-256 i cele linków.
+
+- Krok 7. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Zweryfikowano sumy SHA-256 kopii i cele odnośników. Odbiór Unity i Win64 #12 pozostaje UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok dla lidera po publikacji #12 i zebraniu bazy: `git merge --no-ff codex-b954-s25`, potem sonda `--expect fixed` oraz przejazd i High clear/overcast według WYNIKI.md.
