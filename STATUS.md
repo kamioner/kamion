@@ -6644,3 +6644,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-940, krok 9. Opublikowano WYNIKI.md z czterema obejrzanymi planszami i instrukcją odbioru Unity. Sprawdzono 17 linków oraz SHA-256 158 plików po skopiowaniu dowodów. Odbiór offline PASS. Kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b940-s25`, potem kontrola Unity według WYNIKI.md.
+
+## codex-b943-s25 — B-943, zgodność percentyli D3D z licznikiem
+- Sprawdzono gałąź, HANDOVER i raporty. Jest B-934, a przypadki B-943 odtworzono na kopiach pomiaru ADR 0291. Wszystkie 5 prób zwraca kod 0 i pokrycie 1/1 + 1/1.
+- Następny krok: `rg -n 'read_frames_over_100|test_plan_checks_frames_over_100' scripts/d3d-summary.py tests/scripts/test_d3d_summary.py`.
