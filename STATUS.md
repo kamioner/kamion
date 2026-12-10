@@ -6887,3 +6887,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono kontrakt rundy 286, ADR 0010, 0011 i 0074, HANDOVER, centralne raporty oraz historię pliku. B-962 jest otwarte. Wspólny czytnik po kontroli CRS i siatki nadal obcina próbki do uint8.
 - Następny krok — rozszerzyć regresję rastrów i odtworzyć problem poleceniem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py -k rgb16`.
+
+- Krok 2. Próba przed zmianą dała trzy spodziewane porażki walidacji przed kadrowaniem. Lokalny produkt C odczytano jako GTiff, trzy pasma uint8 w kolejności red, green, blue, EPSG:2180, 0,25 m.
+- Następny krok — wdrożyć kontrolę RGB8 i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
