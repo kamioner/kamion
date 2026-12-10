@@ -652,7 +652,8 @@ def test_required_alias_mask_identity_uses_native_rgb16(tmp_path, monkeypatch, c
             path = directory / f"{camera}_mask.png"
             with Image.open(path) as source:
                 mask = source.copy()
-            write_rgba16(path, mask, 65535, low_bit=int(variant == f"low-bit-{position}"))
+            low_bit = int(variant in ("matching-16", f"low-bit-{position}"))
+            write_rgba16(path, mask, 65535, low_bit=low_bit)
 
     conflict = variant.startswith("low-bit")
     report = run_report(
