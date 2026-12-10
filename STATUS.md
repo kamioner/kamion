@@ -6524,3 +6524,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Raport, źródła, sonda i plansze trafiły do centralnych artefaktów `codex-b924-s25`. Zweryfikowano 140 kopii przez SHA-256 i 18 odsyłaczy. Części obrazowe plansz przed i po mają identyczne piksele.
 - Następny krok: `Get-Content artifacts/codex-b924-s25/pytest-png.log -Tail 10` po zakończeniu rozszerzonego przebiegu, następnie zaktualizować raport.
+
+- Krok 9. Rozszerzony przebieg uruchomiony przed korektą próbki dał 1312 zaliczonych, 6 pominiętych i 3 niepowodzenia. Obie próby palety przeszły po korekcie, a przypadek zacieków zakończony kodem Windows przeszedł w komplecie i pojedynczo. Raport zawiera wyniki i polecenia odbioru na istniejącym imporcie. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b924-s25`, potem kontrola High clear i overcast według `artifacts/codex-b924-s25/WYNIKI.md`.
