@@ -6577,3 +6577,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przejrzano ADR 0074, 0229, 0231 i 0262, historię obu narzędzi i 1472 lokalne raporty. Wytypowano typ znacznika przejazdowego oraz ignorowane pozycyjne ID w `sheets`.
 - Następny krok po zapisie reproduktora: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r269-s25/proba.py artifacts/codex-backlog-r269-s25 'C:/Users/matma/Documents/Claude/kamion/artifacts'`.
+
+- Krok 3. Sonda na kopii katalogu 81 regionów potwierdziła `noStart: true` dla DK65-09 przy tekście `false` i liczbie `1`. W obu pogodach pozycyjne ID w `sheets` utworzyły po trzy niezamówione publikacje.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_region_catalog_0267.py tests/scripts/test_map_audit_sheets.py`.
