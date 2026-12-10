@@ -6211,3 +6211,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba wstępna potwierdziła pominięcie pojedynczej próbki RGBA16 o alfa 65534 w Gate 3. Pomiar światła odrzucił trafiony klucz RGB8 ze starszymi bitami w obu pogodach, więc ten kandydat odpada. Sonda końcowa sprawdza jeszcze trafiony i nietrafiony klucz RGB16 konstruowany z kontrolą obu bajtów.
 - Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r248-s25/proba.py artifacts/codex-backlog-r248-s25/dowody/gate3-koncowa`.
+
+- Krok 3. Sonda końcowa Gate 3 potwierdziła 4/4 błędne zaliczenia z przezroczystością natywną i 2/2 błędne odrzucenia kryjących RGB16 z nietrafionym kluczem. Sprawdzono historię pliku oraz dopasowania w raportach. B-726 zabezpiecza wcześniejsze przypadki dostępne po odczycie alfa 8-bit.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i obejrzenie PNG High w obu pogodach.
