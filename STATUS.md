@@ -6614,3 +6614,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Asercja regresji porównuje wartości JSON niezależnie od kolejności kluczy i nadal rozróżnia liczby od wartości logicznych. Po korekcie 51/51. GIS 77/77, tools/perf 298/298, audio 722/722 z jednym ostrzeżeniem Welch.
 - Następny krok: `Get-Content artifacts/codex-b939-s25/pytest-gate3-final.log -Tail 6`, potem skopiować gotowe WYNIKI.md i dowody do centralnych artefaktów.
+
+- Krok 5. Pełne Gate 3: 545 zaliczonych, 6 pominiętych. Opublikowano WYNIKI.md z planem kontroli lidera i propozycjami wierszy. Sprawdzono SHA-256 112 plików i 13 odsyłaczy w centralnym pakiecie. Świeże Unity High clear/overcast: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b939-s25`, potem wykonać kontrolę na istniejącym imporcie według `artifacts/codex-b939-s25/WYNIKI.md`.
