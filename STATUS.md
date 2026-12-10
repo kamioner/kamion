@@ -6985,3 +6985,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`.
 - Audio przez skrypt rundy 16 zaliczyło 726/726 z jednym ostrzeżeniem Welcha, kod 0.
 - Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+- Perf z katalogu tools/perf zaliczyło 298/298, kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r294-s25/proba.py' --archive 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r209-s25/dowody/gate3/kontrola' --output artifacts/codex-b975-s25/dowody/po --expect corrected`.
