@@ -117,6 +117,108 @@ def test_report_exports_offline_frames_and_escapes_embedded_json(tmp_path):
     assert data['runs'][0]['state_coverage']=={'status':'INCOMPLETE','missing_states':['Low-overcast','High-overcast','High-clear']}
 
 
+HIGH_STATES = ('High-clear', 'High-overcast')
+WHOLE_SECOND = '2026-11-11T22:00:00'
+
+
+@pytest.mark.parametrize('before_suffix,after_suffix', [
+    ('.0000000Z', '.5000000Z'),
+    ('Z', '.5000000Z'),
+    ('+00:00', '.5Z'),
+    ('.4999999Z', '.5000000Z'),
+])
+@pytest.mark.parametrize('reverse', [False, True])
+def test_report_orders_advancing_capture_times(tmp_path, before_suffix, after_suffix, reverse):
+    before = fixture_run(tmp_path, name='sbs-z-before', states=HIGH_STATES,
+                         captured_at=WHOLE_SECOND + before_suffix, bound=True)
+    after_time = WHOLE_SECOND + after_suffix
+    after = fixture_run(tmp_path, name='sbs-a-after', states=HIGH_STATES,
+                        captured_at=after_time, bound=True)
+    for state in HIGH_STATES:
+        path = after / 'sheets' / state / 'metrics.json'
+        metrics = report.read(path)
+        metrics['pairs'][0]['histogram_l1_distance'] = 0.3
+        metrics['pairs'][0]['render']['asphalt_luma_mean_srgb_estimate'] = 75
+        # A text max would select the earlier whole second.
+        metrics['render_captures'].append({
+            **metrics['render_captures'][0], 'captured_at_utc': WHOLE_SECOND + 'Z',
+        })
+        path.write_text(json.dumps(metrics), encoding='utf-8')
+    paths = [after, before] if reverse else [before, after]
+    data = report.build_report(paths, tmp_path / 'out')
+
+    assert data['chronology']['status'] == 'ORDERED'
+    assert [run['id'] for run in data['runs']] == ['sbs-z-before', 'sbs-a-after']
+    assert data['runs'][-1]['captured_at_utc'] == after_time
+    assert {trend['state'] for trend in data['trends']} == set(HIGH_STATES)
+    for trend in data['trends']:
+        assert trend['status'] == 'COMPARABLE_SAMPLES'
+        assert trend['pairs'] == 1
+        assert trend['median_changes']['asphalt_luma_error_change'] == -15
+        assert trend['median_changes']['histogram_l1_change'] == -0.2
+
+
+@pytest.mark.parametrize('case,value,issue', [
+    ('absent', None, 'MISSING_TIMESTAMP'),
+    ('null', None, 'MISSING_TIMESTAMP'),
+    ('invalid-date', '2026-02-30T22:00:00Z', 'INVALID_TIMESTAMP'),
+    ('missing-zone', WHOLE_SECOND, 'INVALID_TIMESTAMP'),
+    ('non-utc', WHOLE_SECOND + '+01:00', 'INVALID_TIMESTAMP'),
+    ('too-precise', WHOLE_SECOND + '.00000001Z', 'INVALID_TIMESTAMP'),
+    ('number', 123, 'INVALID_TIMESTAMP'),
+    ('boolean', True, 'INVALID_TIMESTAMP'),
+    ('empty', '', 'INVALID_TIMESTAMP'),
+    ('no-captures', None, 'NO_CAPTURES'),
+    ('tie', WHOLE_SECOND + '.0000000+00:00', None),
+])
+def test_undetermined_chronology_keeps_sheets_and_reviews(tmp_path, case, value, issue):
+    before = fixture_run(tmp_path, states=HIGH_STATES, bound=True)
+    other = fixture_run(tmp_path, name='sbs-other', states=HIGH_STATES, bound=True)
+    path = other / 'sheets/High-clear/metrics.json'
+    metrics = report.read(path)
+    if case == 'absent':
+        del metrics['render_captures'][0]['captured_at_utc']
+    elif case == 'no-captures':
+        metrics['render_captures'].clear()
+    else:
+        metrics['render_captures'][0]['captured_at_utc'] = value
+    path.write_text(json.dumps(metrics), encoding='utf-8')
+    review_file = tmp_path / 'review.json'
+    review = {'gate_result': 'FAIL', 'assessments': [
+        {'camera': 'sbs-test', 'result': 'PARTIAL', 'render_sha256': 'b'*64, 'comparison_sha256': 'a'*64},
+    ]}
+    review_file.write_text(json.dumps(review), encoding='utf-8')
+    out = tmp_path / 'out'
+
+    data = report.build_report([other, before], out, review_file)
+
+    assert data['chronology'] == {
+        'status': 'UNDETERMINED',
+        'unknown_time_runs': ['sbs-other'] if issue else [],
+        'tied_time_runs': [] if issue else ['sbs-other', 'sbs-r2'],
+    }
+    assert not data['trends']
+    assert 'Brak podstaw do trendu kierunkowego' in (out / 'index.html').read_text(encoding='utf-8')
+    assert data['recognition'] == review
+    for run in data['runs']:
+        expected = 'UNVERIFIED' if run['id'] == 'sbs-other' and case == 'no-captures' else 'CONSISTENT'
+        assert run['revision_status'] == expected
+        for state in run['states'].values():
+            row = state['pairs'][0]
+            assert row['photometric_use'] is True
+            assert row['review_matches_current_pixels'] is True
+            assert (out / row['image']).read_bytes() == b'image-fixture'
+    flagged = next(run for run in data['runs'] if run['id'] == 'sbs-other')
+    if issue:
+        details = {'state': 'High-clear', 'status': issue}
+        if case != 'no-captures':
+            details['capture_index'] = 1
+        assert flagged['captured_at_utc'] is None
+        assert flagged['capture_time_issues'] == [details]
+    else:
+        assert flagged['capture_time_issues'] == []
+
+
 @pytest.mark.parametrize('missing',['High-clear','High-overcast'])
 def test_report_marks_missing_state_and_keeps_partial_preview_and_d51(tmp_path,missing):
     states=tuple(state for state in report.STATES if state!=missing)

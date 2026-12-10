@@ -16,6 +16,21 @@ from sbs_photometry import valid_sha
 ROOT=Path(__file__).resolve().parents[2]
 STATES=('Low-overcast','Low-clear','High-overcast','High-clear')
 REVISION_FIELDS=('git_sha','main_sha')
+CAPTURE_TIME = re.compile(r'([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2})(?:\.([0-9]{1,7}))?(?:Z|\+00:00)')
+
+
+def capture_time_key(value):
+    match = CAPTURE_TIME.fullmatch(value) if isinstance(value, str) else None
+    if match is None:
+        return None
+    seconds, fraction = match.groups()
+    try:
+        instant = datetime.fromisoformat(seconds).replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    # Unity's PowerShell wrapper uses .NET round-trip format with 100 ns ticks.
+    # datetime alone would truncate the seventh fractional digit.
+    return instant, int((fraction or '').ljust(7, '0'))
 
 
 def read(path):return json.loads(Path(path).read_text(encoding='utf-8-sig'))
@@ -164,6 +179,7 @@ def verify_render_state(run, state, metric_file, metrics):
 
 def collect_run(path, frame_updates, staging):
     path=Path(path);name=run_id(path);states={};times=[];revisions=[]
+    time_issues = []
     ref_path=path/'inputs/sbs_references.json'
     snapshot = ref_path.read_bytes() if ref_path.exists() else None
     snapshot_sha = sha256(snapshot).hexdigest() if snapshot is not None else None
@@ -239,8 +255,16 @@ def collect_run(path, frame_updates, staging):
             if pair.get('pose_confidence') not in ('A','B','C'):raise ValueError('invalid report pose confidence')
             pairs.append(pair)
         state_revisions=[]
+        if not captures:
+            time_issues.append({'state': state, 'status': 'NO_CAPTURES'})
         for index,capture in enumerate(captures,1):
-            if capture.get('captured_at_utc'):times.append(capture['captured_at_utc'])
+            value = capture.get('captured_at_utc')
+            key = capture_time_key(value)
+            if key is None:
+                status = 'MISSING_TIMESTAMP' if value is None else 'INVALID_TIMESTAMP'
+                time_issues.append({'state': state, 'capture_index': index, 'status': status})
+            else:
+                times.append((key, value))
             revision={key:git_revision(capture.get(key)) for key in REVISION_FIELDS}
             state_revisions.append({'state':state,'capture_index':index,'cameras':capture.get('cameras',[]),**revision})
         revisions.extend(state_revisions)
@@ -260,7 +284,8 @@ def collect_run(path, frame_updates, staging):
         revision_status='MIXED_REVISIONS'
     elif all(state['render_git_sha'] and state['main_base_sha'] for state in states.values()):
         revision_status='CONSISTENT'
-    return {'id':name,'captured_at_utc':max(times) if times else None,'render_git_shas':sorted(known['git_sha']),
+    return {'id':name,'captured_at_utc':None if time_issues else max(times)[1],
+            'capture_time_issues':time_issues,'render_git_shas':sorted(known['git_sha']),
             'revision_status':revision_status,'revision_conflicts':conflicts,'states':states,
             'state_coverage':{'status':'INCOMPLETE' if missing_states else 'COMPLETE','missing_states':missing_states},
             'reference_snapshot':'CAPTURED_INPUTS' if references else 'MISSING_REFERENCE_SNAPSHOT'}
@@ -313,7 +338,13 @@ def build_report(run_paths,outdir,recognition_file=None):
 def _build_report(paths, outdir, recognition_file, staging):
     frame_updates=[]
     runs=[collect_run(path, frame_updates, staging) for path in paths]
-    runs.sort(key=lambda r:r.get('captured_at_utc') or '')
+    time_keys = {run['id']: capture_time_key(run['captured_at_utc']) for run in runs}
+    runs.sort(key=lambda run: (time_keys[run['id']] is not None, time_keys[run['id']], run['id']))
+    unknown = [run['id'] for run in runs if time_keys[run['id']] is None]
+    counts = Counter(key for key in time_keys.values() if key is not None)
+    tied = [run['id'] for run in runs if counts[time_keys[run['id']]] > 1]
+    chronology = {'status': 'UNDETERMINED' if unknown or tied else 'ORDERED',
+                  'unknown_time_runs': unknown, 'tied_time_runs': tied}
     recognition_path=Path(recognition_file) if recognition_file is not None else ROOT/'Data/Regions/bialystok-industrial-c/sbs_recognition.json'
     if not recognition_path.is_file():raise ValueError('recognition review file required; refusing to hide existing D51 verdict')
     recognition=read(recognition_path)
@@ -329,7 +360,8 @@ def _build_report(paths, outdir, recognition_file, staging):
                     and pixel_match(pair, review)
                 )
     trends=[]
-    for first,last in zip(runs,runs[1:]):
+    adjacent_runs = zip(runs, runs[1:]) if chronology['status'] == 'ORDERED' else ()
+    for first,last in adjacent_runs:
         unqualified=[run['id'] for run in (first,last) if run['revision_status']!='CONSISTENT']
         for state in STATES:
             if state in first['states'] and state in last['states']:
@@ -341,7 +373,7 @@ def _build_report(paths, outdir, recognition_file, staging):
                 trends.append(trend)
     data={'schema':'kamion/sbs-report/2','generated_at_utc':datetime.now(timezone.utc).isoformat(),'timezone':'Europe/Warsaw',
         'gate_note':'D51 recognisability is independent of image contrast, sky, grass tone and textures. Metrics never grant gate PASS.',
-        'recognition':recognition,'runs':runs,'trends':trends}
+        'recognition':recognition,'runs':runs,'chronology':chronology,'trends':trends}
     serialized=json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)
     template=Path(__file__).with_name('sbs_report_template.html').read_text(encoding='utf-8-sig')
     page=template.replace('__SBS_DATA_JSON__',serialized.replace('<',r'\u003c'))

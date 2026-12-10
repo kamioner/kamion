@@ -6600,3 +6600,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z kryterium offline, propozycjami wierszy i kontrolą lidera. Zweryfikowano SHA-256 13 plików oraz 13 odsyłaczy. Świeże Unity i menu Win64: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b936-s25`, potem powtórzyć sondę i sprawdzić menu według WYNIKI.md.
+
+## codex-b938-s25 — B-938, chronologia raportu SBS
+
+- Krok 1. Sprawdzono instrukcje, ADR 0103 i 0111, HANDOVER, historię i raporty. Runda 270 odtworzyła błąd. Kod nadal porządkuje tekstowo znaczniki czasu.
+- Następny krok po wdrożeniu poprawki: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.
+
+- Krok 2. Raport porównuje UTC do 100 ns, a nieustalona chronologia wstrzymuje trend i zachowuje plansze. Dodano regresje. Testy SBS 276/276.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy budżetowe GIS 77/77, tools/perf 298/298, audio 722/722 z jednym ostrzeżeniem Welch. Wszystkie trzy zestawy zwróciły kod 0.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b938-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r270-s25'`.
+
+- Krok 4. Sonda CLI zaliczyła 12 wywołań, w tym odwrócone wejścia, różnicę 100 ns oraz brak czasu, błędny czas i remis. Obejrzano cztery PNG High clear/overcast przed i po.
+- Następny krok: `Get-Content artifacts/codex-b938-s25/WYNIKI.md` po zapisaniu raportu, potem skopiować artefakty i sprawdzić SHA-256.
+
+- Krok 5. Opublikowano WYNIKI.md, propozycje wpisów i instrukcję odbioru. Sprawdzono JS w dwóch raportach, 15 odsyłaczy i SHA-256 30 plików. Świeże Unity High clear/overcast na #12 pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b938-s25`, potem kontrola według WYNIKI.md.

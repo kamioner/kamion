@@ -129,7 +129,14 @@ for(const t of data.trends){
     if(t.skipped)box.append(el('p','Pominięte pary: '+JSON.stringify(t.skipped),'muted'));
     $('trends').append(box);
 }
-if(!data.trends.length)$('trends').append(el('p','Trend wymaga co najmniej dwóch rund ze zgodnymi próbkami.','empty'));
+if(data.runs.length > 1 && data.chronology.status === 'UNDETERMINED'){
+    $('trends').append(el('p','Brak podstaw do trendu kierunkowego. Nie można jednoznacznie ustalić kolejności rund.','empty'));
+    const {unknown_time_runs, tied_time_runs} = data.chronology;
+    if(unknown_time_runs.length)$('trends').append(el('p','Brak pełnego lub poprawnego czasu przechwyceń w rundach '+unknown_time_runs.join(', ')+'.'));
+    if(tied_time_runs.length)$('trends').append(el('p','Remis czasu ostatniego przechwycenia w rundach '+tied_time_runs.join(', ')+'.'));
+}else if(!data.trends.length){
+    $('trends').append(el('p','Trend wymaga co najmniej dwóch rund ze zgodnymi próbkami.','empty'));
+}
 $('generated').textContent='Raport lokalny, bez zasobów sieciowych. Wygenerowano '+date(data.generated_at_utc);$('run').onchange=chooseState;$('state').onchange=draw;$('rejected').onchange=draw;chooseState();
 </script></html>
 
