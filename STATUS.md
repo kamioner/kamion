@@ -6574,3 +6574,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, standard grafiki, HANDOVER i raport rundy 268. Zakres obejmuje propozycje od B-936 i dowody offline.
 - Następny krok: `git ls-files 'scripts/*.py' 'tools/perf/*' 'tools/pcperf/*' 'tests/scripts/*'`.
+
+- Krok 2. Przejrzano ADR 0074, 0229, 0231 i 0262, historię obu narzędzi i 1472 lokalne raporty. Wytypowano typ znacznika przejazdowego oraz ignorowane pozycyjne ID w `sheets`.
+- Następny krok po zapisie reproduktora: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r269-s25/proba.py artifacts/codex-backlog-r269-s25 'C:/Users/matma/Documents/Claude/kamion/artifacts'`.
