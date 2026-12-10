@@ -6905,3 +6905,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r289-s25
 - Krok 1. Sprawdzono gałąź, reguły repozytorium, HANDOVER i kontrakt rundy 288. Baza audytu `4dc274025`. Wstępne tropy dotyczą porównywalności próbki trawy N-2 i wyboru geometrii ortofoto z indeksu kamer.
 - Następny krok — sprawdzić kontrakty i deduplikację poleceniem `rg -n 'grass_sat|rondo_above|kind' scripts/dark-accents.py scripts/map-audit-sheets.py scripts/map-audit-cameras.py docs/adr`.
+
+- Krok 2. Przeszukano 1523 centralne raporty, z kompletem 279 rund 10–288. Sonda potwierdziła zmianę próby D38 przy trzech zgodnych ID oraz publikację wycinka drogowego dla literówki `kind` w obu poleceniach i pogodach.
+- Następny krok — obejrzeć plansze z `artifacts/codex-backlog-r289-s25/dowody/sonda`, uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
