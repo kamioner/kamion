@@ -409,8 +409,13 @@ def test_verify_duplicates_bad_png_manifest_refused(tmp_path):
     assert not v["ok"] and v["log"]["refused"] and v["pngs"] == 0
     # A failed frame reported by the game: FAIL line + failed=1, counted once (its exception text is not "suspicious").
     d, poses, log = make_run(tmp_path / "e", skip={3}, failed=1, extra_log="[G3POSE] FAIL 3/3 id=sbs-g3-a-300 reason=IOException: disk full")
+    manifest_path = d / gp.MANIFEST_NAME
+    manifest = load(manifest_path)
+    manifest["shots"].append({"index": 3, "id": poses[2]["id"], "status": "FAIL", "reason": "IOException: disk full"})
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
     v = gp.verify_capture(d, poses, "overcast", log, RUN)
     assert not v["ok"] and v["log"]["suspiciousLines"] == [] and len(v["log"]["failLines"]) == 1
+    assert not any("shots list" in problem for problem in v["problems"])
 
 
 def encode_test_rgb_png(pixels, *, level=6, split_idat=False, filters=(0,)):
@@ -779,8 +784,11 @@ def test_cli_verify_settle_timeout_counts(tmp_path, capsys, monkeypatch, lightin
     ("brak", 0, ["manifest.json: invalid failed 'brak'"]),
     ("0", 0, ["manifest.json: invalid failed '0'"]),
     (1, 1, ["manifest.json: failed=1: render error", "DONE failed=1"]),
-    (1, 0, ["manifest.json: failed=1: render error", f"failed=1, but player log DONE run={RUN} failed=0"]),
-    (0, 1, [f"failed=0, but player log DONE run={RUN} failed=1", "DONE failed=1"]),
+    (1, 0, ["manifest.json: failed=1: render error", f"failed=1, but player log DONE run={RUN} failed=0",
+            f"player log: DONE run={RUN} failed=0, but manifest.json shots list 0 FAIL frame(s) and errors list 1"]),
+    (0, 1, [f"failed=0, but player log DONE run={RUN} failed=1",
+            f"player log: DONE run={RUN} failed=1, but manifest.json shots list 0 FAIL frame(s) and errors list 0",
+            "DONE failed=1"]),
 ])
 def test_cli_verify_failed_counts(tmp_path, capsys, monkeypatch, lighting, failed, done_failed, problem_fragments):
     folder, poses, log = make_run(tmp_path, n=2, lighting=lighting, failed=done_failed)
@@ -789,7 +797,8 @@ def test_cli_verify_failed_counts(tmp_path, capsys, monkeypatch, lighting, faile
     monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
     manifest_path = folder / gp.MANIFEST_NAME
     manifest = load(manifest_path)
-    manifest["errors"] = ["render error"]
+    if type(failed) is int and failed == 1:
+        manifest["errors"] = ["render error"]
     if failed == "missing":
         del manifest["failed"]
     else:
@@ -811,6 +820,39 @@ def test_cli_verify_failed_counts(tmp_path, capsys, monkeypatch, lighting, faile
     assert len(verdict["problems"]) == len(problem_fragments)
     for problem, expected in zip(verdict["problems"], problem_fragments):
         assert expected in problem
+
+
+@pytest.mark.parametrize("lighting", ["clear", "overcast"])
+@pytest.mark.parametrize(("shot", "expected_problems"), [
+    ({"status": "FAIL"}, ["manifest.json: failed=0, but shots list 1 FAIL frame(s)",
+                          f"player log: DONE run={RUN} failed=0, but manifest.json shots list 1 FAIL frame(s)"]),
+    ({}, ["shots[2].status=<missing>"]),
+    ({"status": "SKIPPED"}, ["shots[2].status='SKIPPED'"]),
+    ({"status": ["OK"]}, ["shots[2].status=['OK']"]),
+    ({"status": "OK", "file": ""}, ["shots[2].file=''"]),
+    ({"status": "OK", "file": 7}, ["shots[2].file=7"]),
+    ({"status": "TIMEOUT"}, ["shots[2].file=<missing>"]),
+    ({"status": "TIMEOUT", "file": "frame.jpg"}, ["shots[2].file='frame.jpg'"]),
+])
+def test_cli_verify_rejects_malformed_manifest_shot(tmp_path, capsys, monkeypatch, lighting, shot, expected_problems):
+    folder, poses, log = make_run(tmp_path, n=2, lighting=lighting)
+    pose_file = tmp_path / "poses.json"
+    pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
+    monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
+    manifest_path = folder / gp.MANIFEST_NAME
+    manifest = load(manifest_path)
+    manifest["shots"].append(shot)
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    log_path = tmp_path / "Player.log"
+    log_path.write_text(log, encoding="utf-8")
+
+    assert gp.main(["verify", "--dir", str(folder), "--log", str(log_path), "--run", RUN, "--lighting", lighting]) == 6
+    output = capsys.readouterr()
+    verdict = json.loads(output.out)
+    assert output.err == "" and not verdict["ok"]
+    assert verdict["planned"] == verdict["pngs"] == 2
+    for problem in expected_problems:
+        assert any(problem in actual for actual in verdict["problems"]), verdict["problems"]
 
 
 def test_verify_png_rgba_with_split_idat_and_partial_rows():

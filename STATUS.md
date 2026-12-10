@@ -6625,3 +6625,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda bazowa na archiwalnych PNG High clear i overcast: 8 wadliwych manifestów dostało kod 0, 2 przerwały z kodem 1 bez JSON-u. Sześć poprawnych kontroli dało kod 0, rzeczywiste awarie dały kod 6 w obu pogodach.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`.
+
+- Krok 3. Weryfikator waliduje status i nazwę PNG przed sortowaniem oraz porównuje sumę FAIL i błędów przebiegu z oboma licznikami. Dodano regresje CLI i uzupełniono ADR 0246.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`.
