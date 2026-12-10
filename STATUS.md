@@ -6977,3 +6977,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b975-s25
 - Raport rundy 294, HANDOVER, raporty centralne, kod i ADR 0103 potwierdzają otwarte B-975. Obecne kontrole porównują kamery w jednej pogodzie albo obie pogody jednej kamery.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r294-s25/proba.py' --archive 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r209-s25/dowody/gate3/kontrola' --output artifacts/codex-b975-s25/dowody/przed`.
+- Sonda na archiwalnym High odtworzyła 3/3 błędne PASS przy 4/4 dostarczonych plikach i 2/2 parach. Obie wcześniej obsługiwane kopie dały FAIL.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_editor_renders.py -k cross_lighting`.
