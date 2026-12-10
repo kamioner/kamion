@@ -6850,3 +6850,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Zweryfikowano raport rundy 284, ADR 0140, HANDOVER i historię skryptu. Wrapper przekazuje bieżący HEAD w `--label`. Producent `sbs-gate3.ps1` zapisuje SHA commita i SHA-256 PNG dla każdej grupy kamer.
 - Następny krok: `Get-Content tools/refs/sbs_pairs.py`, następnie powiązać podpisy obu stron z metadanymi archiwum i bajtami wejściowymi.
+
+- Krok 2. Wrapper przekazuje tryb podpisów z przechwycenia. Kompozytor rozwiązuje metadane aktualnego i wcześniejszego katalogu niezależnie, sprawdza SHA-256 bajtów użytych do renderowania planszy i odrzuca sprzeczne dane.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_sbs_pairs.py` po dodaniu przypadków regresyjnych.
