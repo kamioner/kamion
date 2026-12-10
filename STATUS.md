@@ -6742,3 +6742,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. WYNIKI.md, plansze przed i po oraz logi są w centralnych artefaktach. Zweryfikowano SHA-256 181 plików i 17 odsyłaczy. Odbiór Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12 i zebraniu klatek bazowych: `git merge --no-ff codex-b950-s25`. Powtórzyć High clear/overcast według WYNIKI.md.
+
+## codex-b951-s25 · szare PNG L16 w kompozycji SBS
+
+- Krok 1. Przeczytano zasady, ADR 0103 i 0111 oraz dowody rundy 279. HANDOVER, centralne raporty, historia pliku i aktualna konwersja Pillow potwierdzają otwarte B-951.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r279-s25/proba.py' artifacts/codex-b951-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r228-s25/dowody/proby/sbs'`.
