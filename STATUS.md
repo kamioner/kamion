@@ -6787,3 +6787,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono zasady, raport rundy 281, ADR 0169/0229/0231/0262/0267, HANDOVER, centralne raporty i historię eksportera. B-953 jest otwarte. Eksporter wciąż konwertuje wartość przez `bool(boundary)`.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r281-s25/proba.py' artifacts/codex-b953-s25/dowody/przed --expect current`.
+
+- Krok 2. Sonda na kopii katalogu 81 regionów odtworzyła 12 → 90 m dla tekstu `"false"` i liczby `1`. Eksport zapisał oba wyniki z kodem 0.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py tests/gis/test_start_clear_0262.py`.
