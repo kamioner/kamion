@@ -27,7 +27,7 @@ If a selected Mapillary photo is unavailable, the montage includes the game and 
 panels with a note, continues with the remaining cameras and returns 1.
 Ortho panels with partial coverage show a hatched NoData area and its coverage.
 Frames with zero ortho coverage are skipped and cause exit 1.
-Montage and ortho reject rasters with a missing or incompatible CRS before cropping.
+Montage and ortho require EPSG:2180 and a north-up grid with square pixels before cropping.
 """
 from __future__ import annotations
 
@@ -253,7 +253,7 @@ def _write_sheets(files, run_dir, cols, rows, tw, *, require_distinct):
 _ORTHO = None
 
 
-class OrthoCRSError(ValueError):
+class OrthoValidationError(ValueError):
     pass
 
 
@@ -270,7 +270,16 @@ def _read_ortho(bounds):
         actual = dataset.crs
         if actual != expected:
             dataset.close()
-            raise OrthoCRSError(f'GeoTIFF "{path}" has CRS {actual or "missing"}; expected {expected}')
+            raise OrthoValidationError(f'GeoTIFF "{path}" has CRS {actual or "missing"}; expected {expected}')
+        a, b, c, d, e, f = tuple(dataset.transform)[:6]
+        if not (all(math.isfinite(value) for value in (a, b, c, d, e, f))
+                and a > 0 and a == -e and b == d == 0):
+            dataset.close()
+            raise OrthoValidationError(
+                f'GeoTIFF "{path}" has affine transform (a, b, c, d, e, f) = {(a, b, c, d, e, f)}; '
+                'expected a north-up grid with square pixels and no rotation or shear '
+                '(a > 0, e = -a, b = d = 0, finite coefficients)'
+            )
         _ORTHO = dataset
     win = from_bounds(*bounds, _ORTHO.transform)
     bands = [1, 2, 3]
@@ -408,7 +417,7 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
         top = r["kind"] == "rondo_above"
         try:
             orth, coverage = ortho_top(e, n) if top else ortho_crop(e, n, hd)
-        except OrthoCRSError as error:
+        except OrthoValidationError as error:
             print(f"montage: {error}", file=sys.stderr)
             return 1
         coverage_text = _coverage_caption("montage", cid, coverage)
@@ -499,7 +508,7 @@ def main():
                 continue
             try:
                 im, coverage = ortho_crop(float(r["E"]), float(r["N"]), float(r["heading_deg"]))
-            except OrthoCRSError as error:
+            except OrthoValidationError as error:
                 print(f"ortho: {error}", file=sys.stderr)
                 return 1
             coverage_text = _coverage_caption("ortho", cid, coverage)

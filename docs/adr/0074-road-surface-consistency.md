@@ -57,6 +57,9 @@ słupy) się zgadzają; każda była poprawna „sama w sobie”.
 - Przed dekodowaniem kadru gry `map-audit-sheets.py` waliduje strukturę statycznego PNG, w tym obecność
   i CRC `IEND`. Przy wadliwym kadrze `sheets` zachowuje poprzednią publikację, a `montage` pomija tę kamerę
   i przetwarza pozostałe. Oba tryby zgłaszają kamerę, plik i przyczynę oraz zwracają kod 1.
+- Tryby `montage` i `ortho` sprawdzają przed odczytem okna, czy GeoTIFF EPSG:2180 ma kwadratowe
+  piksele w siatce skierowanej na północ, bez obrotu i ścinania. W razie błędu podają ścieżkę i
+  współczynniki transformacji, zwracają kod 1 i zachowują poprzednią publikację.
 
 ## Konsekwencje
 - Kafel: przed 222 przypadki (na G3: 26), wynik po zmianach i ratchet — `artifacts/roadgeo-r9/STATUS.md` i test.
