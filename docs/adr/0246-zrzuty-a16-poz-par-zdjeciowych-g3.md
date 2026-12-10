@@ -132,6 +132,9 @@ Obie deklaracje muszą mieć tę samą wartość z zestawu Low, Medium, High, Ul
 lub brakująca deklaracja w manifeście albo w istniejącym znaczniku daje kod 6. `problems` zawiera ID i obie
 wartości. Jeżeli log archiwalny nie zawiera `BEGIN` tej sesji, werdykt zapisuje `UNVERIFIED` w `warnings`,
 a kod wyjścia wynika z pozostałych kontroli. Skrypt PowerShell przenosi ostrzeżenie do raportu zbiorczego.
+Kontrola B-922 wymaga zgodności liczników `captured`, `failed` i `timeout` we wszystkich wpisach `DONE`
+bieżącego przebiegu. Sprzeczność daje kod 6. W `problems` znajduje się ID przebiegu, pole, wartości oraz numery
+linii logu liczone od 1. Powtórzenie tych samych liczników zachowuje dotychczasowy werdykt.
 `-DryRun` drukuje plan i linie poleceń bez exe i bez Windows.
 
 P2 z recenzji s22 (`REVIEW-2026-11-15-s22-code-116.md`):

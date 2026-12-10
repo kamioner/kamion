@@ -6471,3 +6471,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Raport WYNIKI.md, sonda, logi i PNG skopiowano do centralnych artefaktów. Sprawdzono skróty kopii i wszystkie odsyłacze. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b920-s25`, potem próba kopii pomiaru PC oraz kontrola High clear/overcast według WYNIKI.md.
+
+## 2026-12-10 — B-922 (codex-b922-s25)
+- Krok 1. Audyt kodu i raportów potwierdził otwartą lukę. Sonda przed zmianą dała po 3 fałszywe zaliczenia na pogodę, przy 1 PNG na próbę.
+- Następny krok po wdrożeniu porównania liczników: `pwsh -NoProfile -File artifacts/codex-b922-s25/proba.ps1 po`.
+
+- Krok 2. Weryfikator porównuje trzy liczniki DONE bieżącego runu i podaje numery linii. Po zmianie wszystkie 8 sprzecznych prób odrzucono przy 1 PNG na próbę. Pytest Gate 3 — 193 zaliczone, 6 pominiętych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Budżety GIS 77/77, .NET 17/17 i perf 288/288. Na obejrzanych archiwalnych kadrach High clear i overcast wyniki 0/0/6 → 0/6/6, 1 PNG na próbę.
+- Następny krok po zakończeniu testów audio: `Get-Content artifacts/codex-b922-s25/pytest-audio.log -Tail 10`, uzupełnić WYNIKI i skopiować artefakty do katalogu centralnego.
+
+- Krok 4. Audio 722/722 z jednym ostrzeżeniem Welch. Raport WYNIKI.md i dowody skopiowane do centralnych artefaktów codex-b922-s25 i sprawdzone przez SHA-256. Kafle do odświeżenia — 0.
+- Następny krok dla lidera po publikacji #12 i zajęciu slotu: `pwsh scripts/g3-poses.ps1 -Exe $developmentExe -Tier High -Only 1 -Lighting clear,overcast`. Weryfikacja oryginału i dwóch kopii logu według WYNIKI.md.
