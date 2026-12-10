@@ -6348,3 +6348,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b908-s25/proba.py przed`.
 - Krok 2. Sonda przed poprawką wykazała PASS w 14 przejazdach, w tym 10 z ubytkiem w oknie lub bez kolumny. Wszystkie raporty zapisane z kodem 0.
 - Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`.
+- Krok 3. Dodano kontrolę kompletności kąta w oknie obu zestawów, diagnostykę w JSON i Markdown, opis w GATE-2 i 12 wariantów testu CLI z drugim zdrowym przejazdem w tym samym raporcie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

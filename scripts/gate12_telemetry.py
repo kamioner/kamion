@@ -12,7 +12,7 @@ Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKIN
   c50_solo_N  repeatability of time 0->30 km/h and 0->38 km/h over the three runs: max deviation from the mean <= 3 %
               (circle50 is a PROXY for the straight 0->80 km/h gate)
   c50_empty, c50_40t
-              coupled throughout the steady window, max |articulation| there,
+              coupled and finite articulation throughout the steady window, max |articulation| there,
               fifth wheel error max across the trace <= 5 mm (runner limit)
   s080_*      autopilot straight080 (ADR 0195): time 0->60 / 0->80 km/h from the throttle step, distance to 80, hold speed,
               stop distance 80->0 from the brake onset (first rising edge of brake_in), MFDD (UN R13 Annex 4, 0.8 v0..0.1 v0),
@@ -242,6 +242,27 @@ def read_time_axis(d, *, strictly_increasing=False):
     return t, None
 
 
+def check_circle_articulation(d, out, window, steady_samples):
+    field = 'articulation_deg'
+    angles = d.get(field)
+    confirmed = 0
+    if angles is None:
+        out['circle_articulation_error'] = {
+            'field': field, 'reason': 'missing_column', 'location': 'CSV header',
+        }
+    else:
+        finite = np.isfinite(angles[window])
+        confirmed = int(np.count_nonzero(finite))
+        if confirmed != steady_samples:
+            index = np.flatnonzero(window)[np.flatnonzero(~finite)[0]]
+            out['circle_articulation_error'] = {
+                'field': field, 'reason': 'non_finite', 'sample': int(index) + 1,
+                't_s': str(d['t'][index]),
+            }
+    return ('articulation_coverage', confirmed, f'== {steady_samples} finite steady samples',
+            confirmed == steady_samples)
+
+
 def analyse_run(name, d, target_kmh):
     parking = name.startswith('park')
     t, time_error = read_time_axis(d, strictly_increasing=not parking)
@@ -302,10 +323,11 @@ def analyse_run(name, d, target_kmh):
                     check_fifth_wheel = confirmed == steady_samples
                     checks.append(('coupling_confirmed', confirmed, f'== {steady_samples} steady samples (coupled=1)',
                                    check_fifth_wheel))
+                    checks.append(check_circle_articulation(d, out, m, steady_samples))
                 else:
                     check_fifth_wheel = 'articulation_deg' in d and coupled is not None and np.any(coupled > 0.5)
                 if check_fifth_wheel:
-                    if 'articulation_deg' in d:
+                    if 'articulation_deg' in d and 'circle_articulation_error' not in out:
                         a = d['articulation_deg'][m]
                         a = a[np.isfinite(a)]
                         if a.size:
@@ -700,6 +722,8 @@ def main(root):
                 if time_error := (r['physics'].get('straight_time_error') or r['physics'].get('parking_time_error')
                                   or r['physics'].get('circle_time_error')):
                     time_error['file'] = r['telemetry_csv']
+                if articulation_error := r['physics'].get('circle_articulation_error'):
+                    articulation_error['file'] = r['telemetry_csv']
             if build_sources:
                 r['build_sources'] = build_sources
             dev[name] = r
@@ -751,6 +775,13 @@ def main(root):
                 reason = time_error['reason'].replace('_', ' ')
                 location = time_error.get('location') or f"sample {time_error['sample']}"
                 note = f"{time_error['field']} ({reason}), {location}, {time_error['file']}".replace('|', r'\|')
+            if articulation_error := ph.get('circle_articulation_error'):
+                reason = articulation_error['reason'].replace('_', ' ')
+                location = articulation_error.get('location')
+                if location is None:
+                    location = f"sample {articulation_error['sample']}, t={articulation_error['t_s']} s"
+                detail = f"{articulation_error['field']} ({reason}), {location}, {articulation_error['file']}"
+                note = ', '.join(filter(None, (note, detail.replace('|', r'\|'))))
             if coverage := ph.get('parking_brake_coverage'):
                 details = [f"parking brake {coverage['confirmed_samples']}/{coverage['window_samples']} confirmed"]
                 if bad := coverage['first_bad_sample']:
