@@ -6413,3 +6413,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pytest przez wgpy.cmd zaliczył 349 testów w 91,65 s, kod 0. Obejrzano cztery plansze PNG. Pozycje B-918 i B-919 mają dowody offline oraz odrębne ścieżki.
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-backlog-r260-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r260-s25' -Recurse`.
+
+- Krok 5. Opublikowano WYNIKI.md z B-918 i B-919 oraz TOP-20 obejmującym dwie pozycje. Sprawdzono SHA-256 111 plików i 21 odnośników. Odbiór Unity w wydaniu #12 pozostaje UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: Get-Content -Encoding utf8 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r260-s25/WYNIKI.md' i zlecenie obu pozycji oddzielnie.
