@@ -1027,6 +1027,79 @@ def test_circle_report(tmp_path, run, coupled, error, failed_metric):
     assert (f'FAIL {failed_metric}' if failed_metric else 'PASS') in report
 
 
+@pytest.mark.parametrize(('field', 'value', 'seeded', 'run'), [
+    ('x', '', False, 'c50_solo_3'),
+    ('x', '', True, 'c50_solo_3'),
+    ('z', 'NaN', False, 'c50_solo_3'),
+    ('x', '+inf', True, 'c50_solo_3'),
+    ('z', '-inf', False, 'c50_solo_3'),
+    ('z', None, True, 'c50_solo_3'),
+    ('x', None, False, 'c50_solo_3'),
+    ('z', '', True, 'c50_40t'),
+])
+def test_invalid_circle_position_excludes_only_bad_run(tmp_path, field, value, seeded, run):
+    for index in range(1, 4):
+        write_drive(tmp_path, f'c50_solo_{index}', proxy=True, variation=index - 2)
+    if run == 'c50_40t':
+        write_trace(tmp_path, run, circle_trace(1, 0))
+    path = tmp_path / 'synthetic' / run / 'telemetry' / 'drive-test.csv'
+    md_path = tmp_path / 'gate12-summary.md'
+    json_path = tmp_path / 'gate12-summary.json'
+    if seeded:
+        control = read_synthetic_device(tmp_path)
+        assert control[run]['physics']['pass']
+        assert all(metric['status'] == 'PASS' for metric in control['_repeatability_proxy'].values())
+        assert control['c50_solo_3']['physics']['path_radius_m']['fit'] == pytest.approx(50)
+        old_reports = (md_path.read_bytes(), json_path.read_bytes())
+
+    with path.open(newline='', encoding='utf-8') as stream:
+        header, *rows = csv.reader(stream)
+    column = header.index(field)
+    sample = 1101 if run == 'c50_40t' else 1401
+    stamp = rows[sample - 1][0]
+    if value is None:
+        header.pop(column)
+        for row in rows:
+            row.pop(column)
+    else:
+        rows[sample - 1][column] = value
+    with path.open('w', newline='', encoding='utf-8') as stream:
+        csv.writer(stream).writerows([header, *rows])
+
+    device = read_synthetic_device(tmp_path)
+    if seeded:
+        assert md_path.read_bytes() != old_reports[0]
+        assert json_path.read_bytes() != old_reports[1]
+    good_runs = [device[f'c50_solo_{i}']['physics'] for i in (1, 2)]
+    for physics in good_runs:
+        assert physics['pass']
+        assert physics['path_radius_m']['fit'] == pytest.approx(50)
+    physics = device[run]['physics']
+    assert not physics['pass']
+    assert 'path_radius_m' not in physics
+    assert 'position_coverage' in [check['metric'] for check in physics['checks'] if not check['pass']]
+    error = {'field': field, 'file': device[run]['telemetry_csv'], 'value': value}
+    if value is None:
+        error.update(reason='missing_column', location='CSV header', sample=None)
+        detail = f'{field} (missing column), CSV header'
+    else:
+        error.update(reason='non_finite', sample=sample, t_s=stamp)
+        detail = f'{field} = {value!r} (non finite), sample {sample}, t={stamp} s'
+    assert physics['circle_position_errors'] == [error]
+    report = md_path.read_text(encoding='utf-8')
+    assert f'{detail}, {error["file"]} |' in report
+    for metric, repeat in device['_repeatability_proxy'].items():
+        if run == 'c50_40t':
+            assert repeat['status'] == 'PASS'
+            assert physics['articulation_deg']['max_abs'] == 0
+        else:
+            assert repeat['status'] == 'INCOMPLETE'
+            assert repeat['values'] == [good[metric] for good in good_runs]
+            assert list(repeat['excluded_runs']) == [run]
+            line = next(line for line in report.splitlines() if line.startswith(f'- {metric}:'))
+            assert '2/3 valid runs' in line and line.endswith('-> INCOMPLETE')
+
+
 @pytest.mark.parametrize(('run', 'healthy_run'), [('c50_empty', 'c50_40t'), ('c50_40t', 'c50_empty')])
 @pytest.mark.parametrize(('angle', 'sample'), [
     (None, None), ('', 1001), ('NaN', 1004), ('inf', 1199), ('-inf', 1200), ('NaN', 1000),

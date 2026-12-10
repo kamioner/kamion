@@ -76,6 +76,8 @@ Od B-876 analizator odczytuje CSV w trybie `strict=True`. Błąd składni odczyt
 
 Od B-891 analizator porównuje pełne etykiety `BuildInfo.ShortLabel` z `gameSummary.build` w `metrics.json` i ze wszystkich próbek kolumny `commit`. Robi to osobno dla prób 1–3 każdej serii straight080 i C50 PROXY na danym urządzeniu. Różne znane etykiety wewnątrz przejazdu lub między przejazdami dają `INCOMPLETE` dla obu czasów. JSON i Markdown zachowują czasy poszczególnych prób i wskazują etykiety, źródła oraz zakres konfliktu. Gdy brakuje znanej etykiety choć jednej próby, zgodność oznaczeń ma status `UNVERIFIED`, o ile dostępne dane są zgodne. Fizykę i powtarzalność czasów dla takich archiwów ocenia się według dotychczasowych reguł. CLI zwraca 0 po zapisaniu raportów. Weryfikacja dotyczy etykiet z telemetrii. Skrót zawartości Win64 można sprawdzić w `build-id.json` według ADR 0276.
 
+Od B-914 dopasowanie promienia łuku wymaga obu kolumn pozycji (`x` i `z`) oraz skończonych wartości w oknie ustalonym. Wadliwy przejazd dostaje FAIL (`position_coverage`). JSON i Markdown podają plik CSV, pole, źródłową wartość i pozycję pierwszej wadliwej próbki dla każdej osi lub brak kolumny w nagłówku. Wadliwa próba C50 solo wypada z obu miar powtarzalności. Po zapisaniu obu raportów CLI zwraca 0.
+
 ## Otwarte
 - **Pomiar na telefonie** (lider): APK z tej gałęzi + `pwsh scripts/gate12-phone.ps1 -Apk <apk> -UseExistingLock -Only s080_solo_1,s080_solo_2,s080_solo_3,s080_empty,s080_40t`,
   potem `uv run --project tools/perf python scripts/gate12_telemetry.py <OutDir>`; liczby z telefonu do GATE-1/GATE-2 (zastąpić PROXY).

@@ -9,6 +9,7 @@ Checks (limits mirror the .NET runner scenarios, tests/physics/scenarios; WORKIN
   c*_*        max |dv| per physics step <= 0.35 m/s (no teleport / solver explosion, docs/04 s6.11), no NaN,
               speed hold after reaching the target: std <= 1.5 km/h, mean within +/-1.5 km/h of the target
               The complete time axis must be finite and strictly increasing before any circle metrics.
+              Both x and z must be finite throughout the steady window before fitting the path radius.
   c50_solo_N  repeatability of time 0->30 km/h and 0->38 km/h over the three runs: max deviation from the mean <= 3 %
               (circle50 is a PROXY for the straight 0->80 km/h gate)
   c50_empty, c50_40t
@@ -242,6 +243,22 @@ def read_time_axis(d, *, strictly_increasing=False):
     return t, None
 
 
+def circle_position_errors(d, window):
+    errors = []
+    for field in ('x', 'z'):
+        values = d.get(field)
+        if values is None:
+            errors.append({'field': field, 'reason': 'missing_column', 'sample': None,
+                           'location': 'CSV header', 'value': None})
+            continue
+        bad = np.flatnonzero(window & ~np.isfinite(values))
+        if bad.size:
+            index = int(bad[0])
+            errors.append({'field': field, 'reason': 'non_finite', 'sample': index + 1,
+                           't_s': str(d['t'][index]), 'value': str(values[index])})
+    return errors
+
+
 def check_circle_articulation(d, out, window, steady_samples):
     field = 'articulation_deg'
     angles = d.get(field)
@@ -310,9 +327,16 @@ def analyse_run(name, d, target_kmh):
             if m.sum() > 100:
                 out['speed_mean_kmh'] = float(np.nanmean(sp[m]))
                 out['speed_std_kmh'] = float(np.nanstd(sp[m]))
-                cx, cz, r = fit_circle(d['x'][m], d['z'][m])
-                rr = np.hypot(d['x'][m] - cx, d['z'][m] - cz)
-                out['path_radius_m'] = {'fit': r, 'std': float(np.std(rr)), 'min': float(rr.min()), 'max': float(rr.max())}
+                position_errors = circle_position_errors(d, m)
+                checks.append(('position_coverage', 2 - len(position_errors),
+                               '== 2 finite coordinate columns in steady window', not position_errors))
+                if position_errors:
+                    out['circle_position_errors'] = position_errors
+                else:
+                    x, z = d['x'][m], d['z'][m]
+                    cx, cz, r = fit_circle(x, z)
+                    rr = np.hypot(x - cx, z - cz)
+                    out['path_radius_m'] = {'fit': r, 'std': float(np.std(rr)), 'min': float(rr.min()), 'max': float(rr.max())}
                 checks.append(('speed_std_kmh', out['speed_std_kmh'], f'<= {SPEED_STD_LIMIT}', out['speed_std_kmh'] <= SPEED_STD_LIMIT))
                 checks.append(('speed_mean_kmh', out['speed_mean_kmh'], f'{target_kmh} +/- 1.5', abs(out['speed_mean_kmh'] - target_kmh) <= 1.5))
                 coupled = d.get('coupled')
@@ -708,6 +732,11 @@ def main(root):
                 else:
                     r['physics'] = (analyse_straight(name, d) if straight
                                     else analyse_run(name, d, TARGETS.get(name.split('_')[0], 40.0)))
+                    for error in r['physics'].get('circle_position_errors', []):
+                        error['file'] = r['telemetry_csv']
+                        if error['sample'] is not None:
+                            column = rows[0].index(error['field'])
+                            error['value'] = rows[error['sample']][column]
                     if repeat_run:
                         if 'commit' in d:
                             col = rows[0].index('commit')
@@ -775,6 +804,12 @@ def main(root):
                 reason = time_error['reason'].replace('_', ' ')
                 location = time_error.get('location') or f"sample {time_error['sample']}"
                 note = f"{time_error['field']} ({reason}), {location}, {time_error['file']}".replace('|', r'\|')
+            for error in ph.get('circle_position_errors', []):
+                detail = (f"{error['field']} (missing column), {error['location']}"
+                          if error['sample'] is None else
+                          f"{error['field']} = {error['value']!r} (non finite), "
+                          f"sample {error['sample']}, t={error['t_s']} s")
+                note = ', '.join(filter(None, (note, f"{detail}, {error['file']}".replace('|', r'\|'))))
             if articulation_error := ph.get('circle_articulation_error'):
                 reason = articulation_error['reason'].replace('_', ' ')
                 location = articulation_error.get('location')

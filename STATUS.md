@@ -6386,3 +6386,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b912-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b912-s25' -Recurse -Force`.
 - Krok 6. Opublikowano WYNIKI.md z planszami i dowodami. Zweryfikowano SHA-256 174 plików oraz 16 odnośników. Odbiór offline PASS. Świeże kadry i audyt na imporcie #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b912-odbior`, następnie audyt i visual-QA według WYNIKI.md.
+
+## codex-b914-s25 · B-914
+
+- Krok 1. Przeczytano reguły, rundę 258 i ADR 0195. HANDOVER, raporty i historia kodu potwierdzają B-823/B-908. B-914 jest otwarte. Dopasowanie promienia dostaje `x` i `z` bez kontroli skończoności.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py -k circle_position`.
+- Krok 2. Dodano regresje CLI. Na bazie sprzed poprawki wszystkie 8 przypadków kończy się błędem procesu w 5,05 s, w tym ponowna publikacja i przejazd 40 t.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`.
+- Krok 3. Dodano walidację pozycji przed dopasowaniem promienia oraz opis w ADR 0195. Diagnostyka korzysta z oryginalnej treści CSV. Pozostałe kontrole, w tym przegub, są nadal oceniane. Dopasowano asercję testu do istniejącego zapisu Markdown.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Sonda przed i po porównała SHA-256 dla 7 par wejść. Przy 6 usterkach kod zmienił się z 1 na 0, liczba świeżych raportów z 0 na 2. Kontrola zachowała 50,00 m. Obejrzano cztery plansze High clear/overcast z archiwalnym tłem DrivingLab.
+- Następny krok po zakończeniu pytest: `Get-Content artifacts/codex-b914-s25/dowody/pytest.log -Tail 10` i publikacja WYNIKI.md.
+- Krok 5. Pytest: 297 zaliczonych w 123,09 s, kod 0. Zestaw objął Gate 1–2 (B-823/B-908) i cztery wymagane pliki GIS. Opublikowano WYNIKI.md z planszami i dowodami. Zweryfikowano SHA-256 130 plików i 15 odnośników. Odbiór offline PASS. Player #12 i świeże kadry UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `& $exe12 -scene DrivingLab -autopilot circle50 -speed 40 -trailer solo -telemetry 1`, następnie ocena oryginałów i kopii oraz visual-QA według WYNIKI.md.
