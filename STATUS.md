@@ -6865,3 +6865,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Skopiowano WYNIKI.md i dowody do centralnych artefaktów. Zweryfikowano SHA-256 kopii i cele linków. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b957-s25`, potem `pwsh -NoProfile -File tests/scripts/test-crash-repro-wait.ps1` i odbiór Win64 oraz High clear/overcast według WYNIKI.md.
+
+## codex-b959-s25 · B-959
+
+- Krok 1. Sprawdzono kontrakt rundy 285, ADR 0010 i 0246, HANDOVER, centralne raporty i historię Gate 3. Na bazie `d5d22aeb2` kontrola zrzutów nadal liczy MD5 pliku. B-422 zachowuje względne ścieżki, a B-548 dotyczy renderów edytora.
+- Następny krok — dopisać regresję dekodowania, następnie uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_frame_exposure.py tests/gate3/test_gate3_meta.py`.
