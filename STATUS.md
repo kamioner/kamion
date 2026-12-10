@@ -6929,3 +6929,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po dodaniu próby regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py`.
 - Regresja przed poprawką: 6 oczekiwanych porażek i 44 zaliczone próby. Przypadki obejmują kopię, RGBA, metadane, zmianę tła i równoczesne powielenie kadru oraz maski.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py`.
+- Wdrożono odciski natywnego obszaru kwalifikacji magenty. JSON i stderr wskazują obie strony. Przy powielonym kadrze dotychczasowy status pozostaje główny, a kolizja maski ma własny obiekt. Kontrakt opisano w ADR 0060.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
