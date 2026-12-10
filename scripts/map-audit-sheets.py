@@ -25,6 +25,8 @@ than once. They report the index path and duplicate line numbers, process the
 remaining cameras and return 1. Montage also skips unavailable game frames.
 If a selected Mapillary photo is unavailable, the montage includes the game and ortho
 panels with a note, continues with the remaining cameras and returns 1.
+An unavailable or invalid Mapillary manifest has the same effect on road cameras.
+Top-down cameras do not need the manifest, and an empty manifest is valid.
 Ortho panels with partial coverage show a hatched NoData area and its coverage.
 Frames with zero ortho coverage are skipped and cause exit 1.
 Montage and ortho require EPSG:2180 and a north-up grid with square pixels before cropping.
@@ -366,19 +368,52 @@ def _coverage_caption(cmd, cid, coverage):
     return f"{percent:.1f}%"
 
 
-def mapillary_near(lat, lon, heading, max_d=40.0, tol=50.0):
+class MapillaryManifestError(ValueError):
+    pass
+
+
+def _read_mapillary_manifest():
+    path = raw(f"Data/raw/mapillary/{REGION}/manifest.jsonl")
+    records = []
+    try:
+        with path.open("rb") as source:
+            for line_number, line in enumerate(source, 1):
+                if not line.strip():
+                    continue
+                try:
+                    record = json.loads(line.decode("utf-8"))
+                    if not isinstance(record, dict):
+                        raise ValueError("expected a JSON object")
+                    if record.get("compass_angle") is None or record.get("is_pano"):
+                        continue
+                    if type(record.get("id")) not in (str, int):
+                        raise ValueError("invalid or missing id")
+                    for field in ("lat", "lon", "compass_angle"):
+                        value = record.get(field)
+                        if type(value) not in (int, float) or not math.isfinite(value):
+                            raise ValueError(f"{field} must be a finite number")
+                    if not isinstance(record.get("file"), str) or not record["file"]:
+                        raise ValueError("invalid or missing file")
+                    for field in ("captured_at", "author"):
+                        if field not in record or not isinstance(record[field], (str, type(None))):
+                            raise ValueError(f"{field} must be a string or null")
+                except (ValueError, OverflowError, RecursionError) as error:
+                    raise MapillaryManifestError(f'"{path}" at line {line_number}: {error}') from error
+                records.append(record)
+    except OSError as error:
+        raise MapillaryManifestError(f'"{path}": {error.strerror or error}') from error
+    return records
+
+
+def mapillary_near(records, lat, lon, heading, max_d=40.0, tol=50.0):
     """Return the best directional match, excluding photos with unknown headings."""
     best = None
-    man = raw(f"Data/raw/mapillary/{REGION}/manifest.jsonl")
     seen = set()
-    for line in man.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        m = json.loads(line)
-        angle = m.get("compass_angle")
-        if angle is None or m["id"] in seen or m.get("is_pano"):
+    for m in records:
+        if m["id"] in seen:
             continue
         seen.add(m["id"])
+        angle = m["compass_angle"]
         dy = (m["lat"] - lat) * 111320.0
         dx = (m["lon"] - lon) * 111320.0 * math.cos(math.radians(lat))
         d = math.hypot(dx, dy)
@@ -396,6 +431,8 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
     out.mkdir(parents=True, exist_ok=True)
     rd = render_dir or (AUD / "renders/High-overcast")
     status = 0
+    references = None
+    manifest_unavailable = False
     for cid in ids:
         r = _camera_row("montage", idx, cid)
         if r is None:
@@ -433,7 +470,20 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
         parts = [label(game, f"GRA {cid}", 16), orth]
         cap = ""
         if not top:
-            b = mapillary_near(float(r["lat"]), float(r["lon"]), hd)
+            if references is None:
+                try:
+                    references = _read_mapillary_manifest()
+                except MapillaryManifestError as error:
+                    print(
+                        f"montage: Mapillary manifest unavailable: {error}; writing game and ortho panels",
+                        file=sys.stderr,
+                    )
+                    references = []
+                    manifest_unavailable = True
+                    status = 1
+            if manifest_unavailable:
+                label(game, "Indeks Mapillary niedostępny", 14, y=24, fit=True)
+            b = mapillary_near(references, float(r["lat"]), float(r["lon"]), hd)
             if b:
                 _, m, d, dh = b
                 photo = raw(f"Data/raw/mapillary/{REGION}/{m['file']}")
