@@ -6484,3 +6484,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 722/722 z jednym ostrzeżeniem Welch. Raport WYNIKI.md i dowody skopiowane do centralnych artefaktów codex-b922-s25 i sprawdzone przez SHA-256. Kafle do odświeżenia — 0.
 - Następny krok dla lidera po publikacji #12 i zajęciu slotu: `pwsh scripts/g3-poses.ps1 -Exe $developmentExe -Tier High -Only 1 -Lighting clear,overcast`. Weryfikacja oryginału i dwóch kopii logu według WYNIKI.md.
+
+## codex-backlog-r264-s25 · 2026-12-10 · etap 1
+- Sprawdzono gałąź i czysty punkt startowy bc3c67683, reguły repozytorium i format raportu rundy 263. Zakres to propozycje offline bez zmian produkcyjnych.
+- Następny krok: `rg --files scripts tools tests | rg 'pcperf|refs|qa|check|audit'`
