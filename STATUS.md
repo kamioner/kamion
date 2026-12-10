@@ -6650,3 +6650,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-942, krok 2. Wspólny czytnik trzech CSV odrzuca złą szerokość przed odczytem metryk. CLI publikuje INVALID i zastępuje ewentualny stary PASS. 17/17 prób ukierunkowanych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/dist/test_pc_metrics_outdir.py tests/dist/test_pc_metrics_resume.py`.
+
+- B-942, krok 3. Sonda przed/po: cztery wadliwe wejścia dają INVALID/2 i bramkę false, poprawne zachowują FAIL/1 dla 6000 MB oraz PASS/0 dla 3000 MB. Testy PC i integracji CLI: 835/835.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
