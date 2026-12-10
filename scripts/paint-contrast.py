@@ -66,6 +66,12 @@ def read_rgb(path: Path, role: str, *, strict=False, identify=False):
             with Image.open(stream) as image:
                 if strict and has_transparent_pixels(image, stream, path):
                     raise NonOpaqueImageError(f"{role} {path.name} must be fully opaque")
+                if role == "frame" and image.mode == "I;16":
+                    signature = native_rgb_signature(image, path, True) if identify else None
+                    # Pillow clips grayscale samples above 255 on direct RGB conversion.
+                    native = np.asarray(image, dtype=np.uint32)
+                    gray = ((native + 128) // 257).astype(np.uint8)
+                    return Image.fromarray(gray).convert("RGB"), signature
                 rgb = image.convert("RGB")
                 signature = native_rgb_signature(rgb, path, is_16bit_png(stream)) if identify else None
                 return rgb, signature

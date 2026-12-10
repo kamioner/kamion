@@ -6701,3 +6701,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-948, krok 1. Raport rundy 276, HANDOVER i kod potwierdzają brak poprawki. Sonda na archiwalnym High odtworzyła Y′ 1,000 zamiast 2,000 dla L16 w obu pogodach, przy dwóch ważnych pomiarach i kodzie 0.
 - Następny krok po poprawce dekodowania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_paint_contrast.py`.
+
+- B-948, krok 2. Dekoder mierzy szary kadr PNG16 po zaokrągleniu na uint32, po sprawdzeniu krycia i natywnej sygnatury. Dodano regresje progów, pomiaru, aliasów, kopii i klucza przezroczystości. Zbiorczy pytest trwa.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b948-s25/porownaj.py artifacts/codex-b948-s25` i oględziny dwóch PNG.
