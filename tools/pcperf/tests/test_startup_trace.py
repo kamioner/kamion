@@ -135,6 +135,33 @@ def test_cli_acceptance_uses_full_event_times(
         assert not acceptance.err
 
 
+@pytest.mark.parametrize("kind", ["valid", "other-session", "bad-header", "missing"])
+def test_cli_process_evidence_requires_pair_mode(tmp_path, monkeypatch, capsys, kind):
+    evidence = tmp_path / "processes.csv"
+    if kind == "bad-header":
+        evidence.write_text("invalid_header\n", encoding="utf-8")
+    elif kind != "missing":
+        restart_session = "boot-b" if kind == "other-session" else "boot-a"
+        evidence.write_text(
+            ",".join(startup_trace.PROCESS_HEADER)
+            + f"\ncold-01,boot-a,42,100\nrestart-01,{restart_session},43,100000100\n",
+            encoding="utf-8",
+        )
+
+    def fail_on_open(path, *args, **kwargs):
+        pytest.fail(f"Nieoczekiwany odczyt pliku: {path}")
+
+    monkeypatch.setattr(Path, "open", fail_on_open)
+    monkeypatch.setattr(sys, "argv", ["startup_trace.py", str(TRACE), "--process-evidence", str(evidence)])
+    with pytest.raises(SystemExit) as error:
+        startup_trace.main()
+
+    assert error.value.code == 2
+    output = capsys.readouterr()
+    assert not output.out
+    assert "--process-evidence wymaga --require-cold-and-restart" in output.err
+
+
 @pytest.mark.parametrize(
     ("evidence_rows", "expected", "error"),
     [
@@ -157,12 +184,12 @@ def test_cli_acceptance_checks_process_evidence(tmp_path, monkeypatch, capsys, e
         ",".join(startup_trace.PROCESS_HEADER) + "\ncold-01,boot-a,42,100\n" + evidence_rows,
         encoding="utf-8",
     )
-    argv = ["startup_trace.py", str(trace), "--process-evidence", str(evidence)]
+    argv = ["startup_trace.py", str(trace)]
     monkeypatch.setattr(sys, "argv", argv)
     assert startup_trace.main() == 0
     descriptive = capsys.readouterr()
 
-    monkeypatch.setattr(sys, "argv", [*argv, "--require-cold-and-restart"])
+    monkeypatch.setattr(sys, "argv", [*argv, "--require-cold-and-restart", "--process-evidence", str(evidence)])
     assert startup_trace.main() == expected
     acceptance = capsys.readouterr()
     assert acceptance.out == descriptive.out
@@ -211,7 +238,7 @@ def test_cli_acceptance_checks_process_session_and_order(
         if alternative:
             writer.writerows(["restart-alt", *row[1:]] for row in restart)
 
-    argv = ["startup_trace.py", str(trace)]
+    pair_args = ["--require-cold-and-restart"]
     if session is not None:
         created = 134_411_040_000_000_000
         evidence = tmp_path / "processes.csv"
@@ -224,8 +251,9 @@ def test_cli_acceptance_checks_process_session_and_order(
             if alternative:
                 # PID może zostać ponownie użyty w prawidłowej parze.
                 writer.writerow(("restart-alt", "boot-a", 42, created + 110_900_000))
-        argv.extend(["--process-evidence", str(evidence)])
+        pair_args.extend(["--process-evidence", str(evidence)])
 
+    argv = ["startup_trace.py", str(trace)]
     monkeypatch.setattr(sys, "argv", argv)
     assert startup_trace.main() == 0
     analysis = capsys.readouterr()
@@ -235,7 +263,7 @@ def test_cli_acceptance_checks_process_session_and_order(
     assert [run["run_id"] for run in runs] == expected_ids
     assert all(run["status"] == "COMPLETE" for run in runs)
 
-    monkeypatch.setattr(sys, "argv", [*argv, "--require-cold-and-restart"])
+    monkeypatch.setattr(sys, "argv", [*argv, *pair_args])
     code = startup_trace.main()
     acceptance = capsys.readouterr()
     assert acceptance.out == analysis.out

@@ -159,7 +159,9 @@ wymaga co najmniej jednej niezależnej pary kompletnych prób `cold` i `restart`
 wszystkich pięciu zdarzeń w kolejności z tabeli. W historycznym odczycie pary bez flagi
 `--process-evidence` parser wymaga różnych wektorów zdarzeń.
 
-Opcjonalny argument `--process-evidence processes.csv` w trybie pary wczytuje UTF-8 CSV o nagłówku
+Opcjonalny argument `--process-evidence processes.csv` wymaga flagi `--require-cold-and-restart`.
+Bez niej CLI zwraca kod 2, wskazuje obie flagi na stderr i kończy przed odczytem plików oraz wypisaniem JSON (B-927).
+W trybie pary argument wczytuje UTF-8 CSV o nagłówku
 `run_id,session_id,pid,process_start_filetime`. Przypisz najwyżej jeden wiersz do znanego `run_id`.
 `session_id` pochodzi z zapisu sesji systemowej, `pid` jest dodatnią liczbą dziesiętną, a
 `process_start_filetime` to dodatni dziesiętny znacznik utworzenia procesu w Windows FILETIME (UTC,

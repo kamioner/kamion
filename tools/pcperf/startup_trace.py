@@ -164,9 +164,15 @@ def main() -> int:
     parser.add_argument(
         "--process-evidence",
         type=Path,
-        help=f"CSV z dowodami utworzenia obu procesów wybranej pary ({','.join(PROCESS_HEADER)}).",
+        help=(
+            f"CSV z dowodami utworzenia obu procesów wybranej pary ({','.join(PROCESS_HEADER)}). "
+            "Wymaga --require-cold-and-restart."
+        ),
     )
     args = parser.parse_args()
+    if args.process_evidence is not None and not args.require_cold_and_restart:
+        parser.error("--process-evidence wymaga --require-cold-and-restart")
+
     try:
         runs = read_runs(args.trace)
     except (OSError, ValueError, csv.Error) as error:
