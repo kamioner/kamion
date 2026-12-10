@@ -6939,3 +6939,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r292-s25
 - Odczytano zasady, HANDOVER i raport rundy 291. Baza audytu 601cd6940, przygotowano inwentarz raportów.
 - Następny krok: `rg -n 'thin_shadow_audit|sbs_report|stream-report' docs HANDOVER.md` i porównanie z wcześniejszymi rundami.
+- B-973 odtworzone w eksporcie SBS na bazie 601cd6940. Kolejność sprzecznych rekordów C daje 8 albo 6 PNG przy kodzie 0. Obejrzano 2 plansze High clear/overcast z archiwalnych kadrów.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_sbs_report.py tests/gis/test_sbs_gate3.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
