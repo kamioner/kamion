@@ -6183,3 +6183,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Pierwszy przebieg QA/GIS zaliczył 746 testów. Dwie nowe konfiguracje palety nie ruszyły przez pozostawiony argument size w sygnaturze testu. Usunięto argument. Zestaw perf zaliczył 288 testów.
 - Następny krok po zakończeniu audio: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 6. Ponowienie QA/GIS zaliczyło 247 testów, w tym obie konfiguracje palety, ścisłe światło i wszystkie cztery budżety. Perf 288 oraz audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano centralnie. Zweryfikowano SHA-256 i odnośniki.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b898-s25`, potem kontrola Unity według `artifacts/codex-b898-s25/WYNIKI.md`. Żaden kafel nie wymaga odświeżenia.
