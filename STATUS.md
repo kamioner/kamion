@@ -6197,3 +6197,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Scalono main do gałęzi zadania. Zachowano oba wpisy STATUS, w tym odbiór B-898 i wyniki WIP rundy 247.
 - Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r247-s25/proba.py artifacts/codex-backlog-r247-s25/dowody/sonda-po-scaleniu`.
+
+- Krok 4. Powtórzenie po scaleniu potwierdziło te same wyniki we wszystkich 6 wariantach i identyczne skróty 2 plansz. Obejrzano High clear i overcast. Sprawdzono 1413 raportów, w tym 244 dostępne poprzednie rundy, oraz kod i historię. B-899 pozostaje otwarte po zamknięciu B-898.
+- Następny krok to `Get-Content artifacts/codex-backlog-r247-s25/dowody/pytest-po-scaleniu.log -Tail 16`, następnie publikacja WYNIKI.md z dowodami.
