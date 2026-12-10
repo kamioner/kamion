@@ -6322,3 +6322,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Obejrzano osiem plansz High clear i overcast. Pytest dał 309 zaliczonych i 6 pominiętych integracji POSIX (kod 0). Raport zawiera B-906 i B-907 oraz odbiór po #12 bez odświeżania kafli.
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r254-s25/WYNIKI.md','artifacts/codex-backlog-r254-s25/proba.py','artifacts/codex-backlog-r254-s25/dowody' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r254-s25' -Recurse`
+
+- Krok 4. Opublikowano WYNIKI.md, sondę i dowody w katalogu centralnym. Zgodne SHA-256 dla 142 plików i 21 działających linków. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Invoke-Item 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r254-s25/WYNIKI.md'`
