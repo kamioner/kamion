@@ -6865,3 +6865,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Skopiowano WYNIKI.md i dowody do centralnych artefaktów. Zweryfikowano SHA-256 kopii i cele linków. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b957-s25`, potem `pwsh -NoProfile -File tests/scripts/test-crash-repro-wait.ps1` i odbiór Win64 oraz High clear/overcast według WYNIKI.md.
+
+## codex-b960-s25 · B-960
+
+- Krok 1. Sprawdzono kontrakt rundy 285, ADR 0145, HANDOVER, raporty i historię skanera. Na bazie `d5d22aeb2` B-769 chroni nagłówek, a `DictReader` nadal przypisuje pola rekordów o błędnej szerokości.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/audio/tests/test_tyre_slip_scan.py -k field_count`.
