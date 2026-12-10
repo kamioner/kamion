@@ -19,7 +19,7 @@ usage:
   or the exit code is 2. PNG chunk framing and CRCs are also checked in that mode.
   Exactly black pixels count toward the road box area and never qualify as asphalt.
   The qualifying share is capped by the share of nonblack pixels with saturation below 14%
-  in the native road box before resizing.
+  and luma below 200 in the native sRGB8 road box before resizing.
   In that mode, different requested IDs in one directory with identical native dimensions and RGB
   samples are all excluded from road metrics and produce exit code 2. Exact RGB8 expansions to RGB16
   count as identical.
@@ -46,6 +46,7 @@ spec.loader.exec_module(lm)
 BOX = (0.30, 0.62, 0.70, 0.92)
 MIN_ROAD_SHARE = 0.5
 ROAD_SATURATION_PERCENT = 14
+ROAD_LUMA_LIMIT = 200
 
 
 def measure(p: Path, *, require_opaque=False):
@@ -65,7 +66,10 @@ def native_road_coverage(rgb):
     mn = box.min(-1)
     nonblack = mx != 0
     low_saturation = (mx - mn) * 100 < mx * ROAD_SATURATION_PERCENT
-    return (nonblack & low_saturation).mean(), (~nonblack).mean()
+    # Use the weights from lm.luma with integer arithmetic at the strict cutoff.
+    r, g, b = np.moveaxis(box.astype(np.uint32), -1, 0)
+    low_luma = 2126 * r + 7152 * g + 722 * b < ROAD_LUMA_LIMIT * 10000
+    return (nonblack & low_saturation & low_luma).mean(), (~nonblack).mean()
 
 
 def measure_pixels(a, *, native_coverage=None):
@@ -94,7 +98,7 @@ def measure_pixels(a, *, native_coverage=None):
         return out
     bs = sat[roi]
     by = y[roi]
-    k = ~m[roi] & (bs < ROAD_SATURATION_PERCENT / 100) & (by < 200)
+    k = ~m[roi] & (bs < ROAD_SATURATION_PERCENT / 100) & (by < ROAD_LUMA_LIMIT)
     if native_coverage is not None:
         k &= mx[roi] != 0
     road_share = k.mean()
@@ -258,7 +262,7 @@ if __name__ == "__main__":
                         reason += f"; RGB 0/0/0 excluded ({s['road_black_share']:.6%} of road box)"
                     if s["road_native_share"] <= MIN_ROAD_SHARE:
                         reason += (f"; {s['road_native_share']:.6%} native nonblack pixels with "
-                                   f"saturation < {ROAD_SATURATION_PERCENT}%")
+                                   f"saturation < {ROAD_SATURATION_PERCENT}% and luma < {ROAD_LUMA_LIMIT}")
                 print(f"{d}: frame {p.stem!r}: road: {reason}", file=sys.stderr)
                 incomplete = True
             elif "road_status" in s:
