@@ -6498,3 +6498,32 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Raport WYNIKI.md, logi oraz PNG opublikowano w centralnym katalogu `artifacts/codex-b925-s25`. Skróty 18 kopii i wszystkie odsyłacze sprawdzono. Kafle do odświeżenia — 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b925-s25`, potem `& $wg -X utf8 -B scripts/d3d-summary.py $paraAB --expect 60=2` dla zestawu niezależnego i ponownej analizy według WYNIKI.md.
+
+### codex-b924-s25 · B-924
+
+- Krok 1. Przeczytano zasady, ADR 0060, raport rundy 263 i HANDOVER. B-898 sprawdza kolejność i liczbę bloków tRNS. Wspólny walidator nadal pomija długości danych i obecność kanału alfa.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b924-s25/proba.ps1 przed`.
+
+- Krok 2. Próba na kadrach archiwalnych potwierdziła 6/6 wadliwych wejść z kodem 0, stanem complete i 2+2 kadrami. Osiem kontroli dało ten sam stan.
+- Następny krok po wdrożeniu kontroli tRNS: `pwsh -NoProfile -File artifacts/codex-b924-s25/proba.ps1 po`.
+
+- Krok 3. Wspólny walidator sprawdza długość tRNS dla szarości, RGB i palety oraz odrzuca blok przy własnym kanale alfa. Dodano regresje struktury i pełnego krycia.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b924-s25/proba.ps1 po` i pytest przez wgpy.cmd.
+
+- Krok 4. Włączono main do codex-b924-s25. W STATUS.md zachowano wpisy B-925 i B-924.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b924-s25/proba.ps1 po`.
+
+- Krok 5. Na tych samych wejściach offline 6/6 wadliwych wariantów po zmianie zwraca `2 / incomplete / 2+1`, a 8/8 kontroli `0 / complete / 2+2`. Obejrzano cztery plansze High clear i overcast. Uzupełniono ADR 0060.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 6. GIS 77/77 i perf 288/288. Nowy test krótkiej tablicy alfa ujawnił istniejące ostrzeżenie Pillow dla samych jawnych alf 255. Próbka podaje teraz przezroczystość jedynego nieużywanego wpisu, a użyte indeksy korzystają z domyślnej alfy 255.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
+
+- Krok 7. Format i N-2 165/165, osobny przebieg zacieków 90/90, audio 722/722 z ostrzeżeniem Welch. Powtórzono próby po przygotowaniu wejść z czterech oryginałów o potwierdzonym SHA-256. Porównania oryginałów dały 0 i `complete / 2+2` w obu pogodach.
+- Następny krok: `Get-Content artifacts/codex-b924-s25/pytest-png.log -Tail 10`, uzupełnić raport o wynik kontroli pozostałych odbiorców walidatora i skopiować dowody.
+
+- Krok 8. Raport, źródła, sonda i plansze trafiły do centralnych artefaktów `codex-b924-s25`. Zweryfikowano 140 kopii przez SHA-256 i 18 odsyłaczy. Części obrazowe plansz przed i po mają identyczne piksele.
+- Następny krok: `Get-Content artifacts/codex-b924-s25/pytest-png.log -Tail 10` po zakończeniu rozszerzonego przebiegu, następnie zaktualizować raport.
+
+- Krok 9. Rozszerzony przebieg uruchomiony przed korektą próbki dał 1312 zaliczonych, 6 pominiętych i 3 niepowodzenia. Obie próby palety przeszły po korekcie, a przypadek zacieków zakończony kodem Windows przeszedł w komplecie i pojedynczo. Raport zawiera wyniki i polecenia odbioru na istniejącym imporcie. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b924-s25`, potem kontrola High clear i overcast według `artifacts/codex-b924-s25/WYNIKI.md`.

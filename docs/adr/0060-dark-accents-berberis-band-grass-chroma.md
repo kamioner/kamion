@@ -265,3 +265,16 @@ nazwy `mirror_L.png` oraz `mirror_R.png` bez względu na wielkość liter,
 zgodnie z licznikiem głównych kadrów Visual QA. Katalog z samymi zrzutami
 ma `n=0`. Zestaw pusty po filtracji oznacza w porównaniu `incomplete`
 i kod 2.
+
+## Aneks B-924 · dane przezroczystości PNG
+
+Wspólny walidator wymaga bloku `tRNS` o długości 2 bajtów dla skali szarości
+i 6 bajtów dla RGB. Dla obrazu indeksowanego ogranicza liczbę wartości alfa
+do liczby wpisów `PLTE`. Brakujące wartości oznaczają pełne krycie zgodnie
+ze specyfikacją. Obrazy z własnym kanałem alfa wykluczają `tRNS`.
+[Specyfikacja PNG §11.3.1.1](https://www.w3.org/TR/png-3/#11tRNS)
+
+W N-2 z `--compare` błąd formatu trafia do `sets[].errors` i na stderr
+z ID kamery i przyczyną. Porównanie ma stan `incomplete` i zwraca kod 2.
+Raport zawiera pomiary poprawnych kadrów, a poprawne strukturalnie pliki
+podlegają kontroli krycia według B-715.

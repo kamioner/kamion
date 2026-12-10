@@ -258,6 +258,33 @@ def test_rejects_transparency_after_first_idat(after):
         validate_png_chunks(io.BytesIO(png.replace(idat, idat + _chunk(b"tRNS", bytes(6)), 1)))
 
 
+@pytest.mark.parametrize(("color", "row_bytes", "length", "reason"), [
+    (0, 4, 1, "expects 2 bytes"),
+    (0, 4, 2, None),
+    (0, 4, 3, "expects 2 bytes"),
+    (2, 10, 5, "expects 6 bytes"),
+    (2, 10, 6, None),
+    (2, 10, 7, "expects 6 bytes"),
+    (3, 4, 1, None),
+    (3, 4, 2, None),
+    (3, 4, 3, "3 alpha values but PLTE has 2 entries"),
+    (4, 7, 2, "alpha channel"),
+    (6, 13, 6, "alpha channel"),
+])
+def test_transparency_payload_matches_color_type(color, row_bytes, length, reason):
+    payload = compress(bytes(2 * row_bytes))
+    png = _png([payload], color=color, entries=2).getvalue()
+    idat = _chunk(b"IDAT", payload)
+    trns = _chunk(b"tRNS", bytes([255]) * length)
+    image = io.BytesIO(png.replace(idat, trns + idat, 1))
+
+    if reason is None:
+        validate_png_chunks(image)
+    else:
+        with pytest.raises(ValueError, match=f"PNG tRNS .*{reason}"):
+            validate_png_chunks(image)
+
+
 @pytest.mark.parametrize(("depth", "entries"), [(1, 1), (2, 2), (4, 12), (8, 63)])
 def test_indexed_png_checks_last_sample_and_ignores_row_padding(depth, entries):
     width = 8 // depth + 1
