@@ -248,6 +248,66 @@ def test_unique_editor_frames(tmp_path, tiers, lights, copied_lights, third_rend
 
 
 @pytest.mark.parametrize(
+    "counter_json, reason",
+    [
+        (None, "required field is missing"),
+        ("null", "must be a JSON integer"),
+        ("true", "must be a JSON integer"),
+        ("false", "must be a JSON integer"),
+        ('"0"', "must be a JSON integer"),
+        ("0.5", "must be a JSON integer"),
+        ("0.0", "must be a JSON integer"),
+        ("-1", "must be between 0 and mesh_summary.checked (1)"),
+        ("2", "must be between 0 and mesh_summary.checked (1)"),
+    ],
+)
+def test_missing_uv0_counter_replaces_pass(tmp_path, valid_audit, counter_json, reason):
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "eye"}]}', encoding="utf-8")
+    for light, colour in (("clear", "gray"), ("overcast", "silver")):
+        render = tmp_path / "renders" / f"High-{light}" / "eye.png"
+        render.parent.mkdir(parents=True)
+        Image.new("RGB", (4, 4), colour).save(render)
+
+    args = [sys.executable, "-B", str(SCRIPT), "--repo", str(tmp_path), "--out", str(tmp_path),
+            "--phone-dir", str(tmp_path / "phone"), "--region", "test",
+            "--tiers", "High", "--lightings", "clear,overcast"]
+    json_report = tmp_path / "gate3-evidence.json"
+    md_report = tmp_path / "gate3-evidence.md"
+    baseline = subprocess.run(args, capture_output=True, text=True, check=False)
+    assert baseline.returncode == 0, baseline.stderr
+    assert json.loads(json_report.read_text(encoding="utf-8"))["overall"] == "PASS"
+    assert "Overall: **PASS**" in md_report.read_text(encoding="utf-8")
+
+    audit = json.loads(valid_audit.read_text(encoding="utf-8"))
+    summary = audit["mesh_summary"]
+    if counter_json is None:
+        del summary["missing_uv0"]
+    else:
+        summary["missing_uv0"] = json.loads(counter_json)
+    valid_audit.write_text(json.dumps(audit), encoding="utf-8")
+
+    cli = subprocess.run(args, capture_output=True, text=True, check=False)
+    assert cli.returncode == 1, cli.stdout + cli.stderr
+    assert "Traceback" not in cli.stderr
+    result = json.loads(json_report.read_text(encoding="utf-8"))
+    report = md_report.read_text(encoding="utf-8")
+    assert result["overall"] == "FAIL"
+    assert "Overall: **FAIL**" in report
+    meshes = result["checks"]["meshes_normals_uv"]
+    assert meshes["verdict"] == "FAIL"
+    assert meshes["missing_uv0_total"] is None
+    diagnostic = f"mesh_summary.missing_uv0: {reason}"
+    assert meshes["missing_uv0_error"] == diagnostic
+    assert diagnostic in report
+    renders = result["checks"]["editor_renders_complete"]
+    assert (renders["verdict"], renders["rendered"], renders["expected"]) == ("PASS", 2, 2)
+    assert result["sheets"]["eye"]["editor_renders"] == 2
+    assert "2/2 required renders." in report
+
+
+@pytest.mark.parametrize(
     "case, audit_status, code",
     [
         ("valid", None, 0),
@@ -264,6 +324,7 @@ def test_unique_editor_frames(tmp_path, tiers, lights, copied_lights, third_rend
         ("duplicate_normals_1_0", "invalid", 1),
         ("duplicate_normals_0_1", "invalid", 1),
         ("duplicate_normals_0_0", "invalid", 1),
+        ("duplicate_uv0", "invalid", 1),
         ("duplicate_section", "invalid", 1),
         ("missing", "missing", 1),
         ("bad_json", "invalid", 1),
@@ -319,6 +380,9 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
             duplicate_key = "mesh_summary"
             summary = json.dumps(json.loads(raw)[duplicate_key])
             raw = raw[:-1] + f', "mesh_summary": {summary}}}'
+        elif case == "duplicate_uv0":
+            duplicate_key = "missing_uv0"
+            raw = raw.replace('"missing_uv0": 0', '"missing_uv0": 0, "missing_uv0": 0', 1)
         else:
             duplicate_key = "missing_normals"
             first, second = case.rsplit("_", 2)[-2:]
@@ -379,6 +443,8 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
         assert len(checks) == 10
         assert mesh_check["meshes_checked"] == summary["checked"]
         assert mesh_check["missing_normals"] == summary["missing_normals"]
+        assert mesh_check["missing_uv0_total"] == summary["missing_uv0"]
+        assert mesh_check["missing_uv0_error"] is None
         assert mesh_check["nan"] == summary["nan"]
         assert mesh_check.get("missing_detail_rows", {}) == expected_gaps
         assert report.count("without matching detail rows") == len(expected_gaps)
