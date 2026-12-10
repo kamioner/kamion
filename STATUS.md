@@ -6445,3 +6445,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item 'artifacts/codex-b918-s25/*' 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b918-s25' -Recurse -Force`.
 - Krok 5. Opublikowano WYNIKI.md z dowodami i instrukcją odbioru. W kopii centralnej zweryfikowano SHA-256 114 plików i cele 13 odnośników. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b918-s25/WYNIKI.md'` i uruchomienie kontroli na przypiętej bibliotece oraz istniejącym imporcie.
+
+## codex-b921-s25 · B-921
+
+- Krok 1. Przeczytano zasady, raport rundy 261, ADR 0010 i dowody B-600. HANDOVER, raporty i kod potwierdzają obsługę zera po B-600. B-921 pozostaje otwarte: oba pomiary czytają `area_m2` bez walidacji.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_texel_density.py -k material_area`.
