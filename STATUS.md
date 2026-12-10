@@ -6677,3 +6677,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - R275, krok 1. Zweryfikowano zakres, archiwum rund i dotychczasowe poprawki. Do próby wybrano wejście PNG16 plansz audytu mapy.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r275-s25/proba.py`.
+
+- R275, krok 2. B-947 odtworzono przez CLI w obu pogodach. Plansze publikują biały kadr L16, a dwa różne kadry L16 dają identyczne JPEG mimo trybu ścisłego.
+- Następny krok: Get-Content artifacts/codex-backlog-r275-s25/pytest.log i oględziny dowody-pelne/przed-po-*.png.
