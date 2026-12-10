@@ -6432,3 +6432,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b917-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b917-s25' -Recurse -Force`.
 - Krok 5. Opublikowano WYNIKI.md z obrazami, pomiarami i proponowanym wierszem backlogu. W kopii centralnej sprawdzono SHA-256 210 plików i cele 13 odnośników. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b917-odbior`, następnie visual-QA i kontrola partii według WYNIKI.md.
+
+## codex-b918-s25 · B-918
+
+- Krok 1. Przeczytano reguły, rundę 260 i ADR 0240. HANDOVER, raporty i historia kodu potwierdzają B-701/B-844/B-889. B-918 pozostaje otwarte: POSITION i indices są używane jako indeksy listy przed walidacją.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py -k accessor_reference`.
