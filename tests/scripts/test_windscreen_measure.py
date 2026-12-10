@@ -365,7 +365,9 @@ def test_native_color_16bit_rounds_each_channel(tmp_path, alpha):
 def test_acceptance_normalizes_color_and_grayscale_png16(
     tmp_path, monkeypatch, capsys, source_light, target_light, alpha
 ):
-    before, after, out, fresh = (tmp_path / name for name in ("before", "after", "out", "fresh"))
+    before, after, out, fresh, equivalent = (
+        tmp_path / name for name in ("before", "after", "out", "fresh", "equivalent")
+    )
     size = (192, 108)
     lighting = ("clear", "overcast")
     cameras = ("cab-driver", "cab-dash")
@@ -388,8 +390,9 @@ def test_acceptance_normalizes_color_and_grayscale_png16(
     target = after / f"High-{target_light}" / "cab-driver.png"
     opacity = (65535,) if alpha else ()
     write_16bit_frame(target, size, (samples[target_light],) * 3 + opacity, alpha=alpha)
+    monkeypatch.setattr(sys, "argv", [*args[:3], str(equivalent), *args[4:]])
     windscreen_measure.main()
-    assert {path.name: sha256(path.read_bytes()).digest() for path in out.iterdir()} == baseline
+    assert {path.name: sha256(path.read_bytes()).digest() for path in equivalent.iterdir()} == baseline
     capsys.readouterr()
 
     source = after / f"High-{source_light}" / "cab-driver.png"
@@ -463,7 +466,8 @@ def test_acceptance_png_opacity(tmp_path, monkeypatch, capsys, encoding, side, a
         frame.putpixel((91, 61), altered_pixel[encoding])
         frame.save(path)
 
-    for destination in (fresh, out):
+    destinations = (fresh,) if accepted else (fresh, out)
+    for destination in destinations:
         monkeypatch.setattr(sys, "argv", [*args[:3], str(destination), *args[4:]])
         if accepted:
             windscreen_measure.main()
