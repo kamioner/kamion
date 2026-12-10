@@ -6266,3 +6266,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu `WYNIKI.md`: `Copy-Item -LiteralPath 'artifacts/codex-b901-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
 - Krok 7. Opublikowano `artifacts/codex-b901-s25/WYNIKI.md` z planszami i instrukcją odbioru. Zweryfikowano SHA-256 wszystkich 81 skopiowanych plików. Odbiór offline PASS. Kafle do odświeżenia: 0. Świeże klatki z #12 pozostają UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b901-odbior`, następnie High clear/overcast według WYNIKI.md.
+
+## codex-b902-s25 · B-902
+
+- Krok 1. Raport r250, HANDOVER, historia skryptu i ADR 0074 potwierdzają otwarte wdrożenie. Oba tryby sprawdzają CRS przed odczytem, a geometria siatki pozostaje niesprawdzona.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r250-s25/proba.py' artifacts/codex-b902-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/swiatlo/wejscie'`
