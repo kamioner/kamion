@@ -6926,3 +6926,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r291-s25
 - Przeczytano reguły repozytorium i raport rundy 290. Zakres to deduplikacja i dowody offline dla nowych propozycji.
 - Następny krok: `git ls-files scripts tools tests | Select-String 'rendering|gate3|map-audit'` oraz porównanie kandydatów z raportami.
+- Przeszukano archiwum i historię kodu. Do sond wytypowano spójność produktów ponownego pomiaru szyby oraz konflikt ID w manifeście zdjęć używanym przez montaż mapy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r291-s25/proba.py --archive 'C:/Users/matma/Documents/Claude/kamion/artifacts' --output artifacts/codex-backlog-r291-s25/dowody/sonda`.
