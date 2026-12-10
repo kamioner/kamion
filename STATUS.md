@@ -6541,3 +6541,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77. Dodatkowy przebieg z D94, Putry i kamerami 100/100. Skopiowano raport i dowody do centralnych artefaktów i sprawdzono sumy SHA-256. Kafle do odświeżenia: 0. Unity High clear i overcast: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b926fix-s25`, potem kontrola High clear i overcast na istniejącym imporcie C według `artifacts/codex-b926fix-s25/WYNIKI.md`.
+
+## codex-b931-s25 — powtórzone ścieżki tekstur Gate 3
+
+- Krok 1. Sprawdzono HANDOVER, raport rundy 266, ADR 0103 i kod eksportera. Na 2839e5f7d odtworzono 64 MB/PASS/0 dla kontroli, 61 MB/PASS/0 poniżej limitu z duplikatem i 65 MB/FAIL/1 na limicie z duplikatem oraz dla 65 unikalnych ścieżek.
+- Następny krok: `git diff -- scripts/gate3_evidence.py tests/gate3/test_texture_budget.py` po dodaniu walidacji ścieżek i regresji CLI.
