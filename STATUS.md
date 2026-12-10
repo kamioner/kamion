@@ -6563,3 +6563,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Limit odstępu w [DIAG] to 6 s. Dłuższy odstęp przerywa odcinek. `check` i `report` pokazują zakres `UNVERIFIED`, a termika zachowuje własny werdykt. Zestaw `tools/perf`: 297 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Bramki GIS: 77 zaliczonych. Audio: 722 zaliczone, jedno ostrzeżenie Welch związane z długością próbki.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b933-s25/proba.py` i przegląd plansz PNG.
