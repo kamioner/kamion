@@ -6617,3 +6617,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md, propozycje wpisów i instrukcję odbioru. Sprawdzono JS w dwóch raportach, 15 odsyłaczy i SHA-256 30 plików. Świeże Unity High clear/overcast na #12 pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b938-s25`, potem kontrola według WYNIKI.md.
+
+- B-940, krok 1. Sprawdzono gałąź, HANDOVER, raporty i walidator. Jedyny raport z B-940 to runda 271. PLTE dla typów 0 i 4 nie jest sprawdzane.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b940-s25/proba.py przed` po zapisaniu sondy.
