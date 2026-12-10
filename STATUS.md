@@ -6220,3 +6220,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Skopiowano `png_structure.py` do izolowanej fikstury Gate 3, aby jej CLI mogło korzystać ze wspólnej funkcji bez ścieżek worktree. Rozdzielono pytest Gate 3 i GIS po kolizji importów `conftest` przy wspólnym zbieraniu.
 - Następny krok po testach GIS, perf i audio `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -rs tests/gate3/test_g3_poses.py`.
+
+- Krok 6. QA/GIS przeszło 908 testów bez pominięć, wraz z czterema zestawami budżetowymi. Trwa sekwencja perf i audio.
+- Następny krok `Get-Content artifacts/codex-b899-s25/kody-testow.txt`, następnie osobny pytest Gate 3.
