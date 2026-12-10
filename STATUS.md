@@ -6927,3 +6927,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b969-s25
 - Przeczytano zasady, raport rundy 290 i ADR 0060. HANDOVER, centralne WYNIKI.md i historia skryptu potwierdzają otwarte B-969. Obecny strict sprawdza duplikaty kadrów i nie porównuje masek.
 - Następny krok po dodaniu próby regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py`.
+- Regresja przed poprawką: 6 oczekiwanych porażek i 44 zaliczone próby. Przypadki obejmują kopię, RGBA, metadane, zmianę tła i równoczesne powielenie kadru oraz maski.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py`.

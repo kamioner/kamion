@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 from PIL import Image, ImageDraw
+from PIL.PngImagePlugin import PngInfo
 
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "hedge-metrics.py"
@@ -91,12 +92,67 @@ def test_unreadable_png_keeps_later_camera_measurements(tmp_path, monkeypatch, c
 def test_strict_complete_pairs_keep_review_medians(tmp_path, monkeypatch, capsys):
     area = (20, 12, 107, 51)
     write_pair(tmp_path, "hedge-a", (128, 64), area)
-    write_pair(tmp_path, "hedge-b", (128, 64), area, color=(70, 47, 42))
+    write_pair(tmp_path, "hedge-b", (128, 64), (21, 12, 108, 51), color=(70, 47, 42))
 
     report = run_cli(tmp_path, monkeypatch, "--strict", "hedge-a", "hedge-b")
 
     assert list(report) == ["hedge-a", "hedge-b"]
     assert [(result["px"], result["p50"]) for result in report.values()] == [(221200, 25.7), (221200, 20.2)]
+    assert capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("copy_kind", ["bytes", "rgba", "metadata", "background"])
+def test_strict_rejects_identical_mask_regions_and_keeps_independent_camera(
+        tmp_path, monkeypatch, capsys, copy_kind):
+    size = (128, 64)
+    write_pair(tmp_path, "side", size, (20, 12, 107, 51))
+    write_pair(tmp_path, "approach", size, (21, 12, 108, 51), color=(70, 47, 42))
+    write_pair(tmp_path, "independent", size, (22, 12, 109, 51), color=(30, 50, 70))
+    cameras = ("side", "approach", "independent")
+    control = run_cli(tmp_path, monkeypatch, "--strict", *cameras)
+    assert capsys.readouterr().err == ""
+    source = tmp_path / "approach_mask.png"
+    target = tmp_path / "side_mask.png"
+    if copy_kind == "bytes":
+        shutil.copyfile(source, target)
+    else:
+        with Image.open(source) as image:
+            mask = image.convert("RGBA" if copy_kind == "rgba" else "RGB")
+        metadata = PngInfo()
+        if copy_kind == "metadata":
+            metadata.add_text("camera", "side")
+        elif copy_kind == "background":
+            mask.putpixel((0, 0), (255, 38, 229))
+        mask.save(target, pnginfo=metadata)
+        assert target.read_bytes() != source.read_bytes()
+
+    assert run_cli(tmp_path, monkeypatch, *cameras) == control
+    assert capsys.readouterr().err == ""
+    report = run_cli(tmp_path, monkeypatch, "--strict", *cameras, exit_code=2)
+    for camera in cameras[:2]:
+        assert report[camera] == {
+            "status": "duplicate_mask", "file": str(tmp_path / f"{camera}_mask.png"),
+            "camera_ids": ["side", "approach"],
+        }
+    assert report["independent"] == control["independent"]
+    stderr = capsys.readouterr().err
+    assert "duplicate hedge masks" in stderr
+    assert f"side ({target})" in stderr and f"approach ({source})" in stderr
+    assert "independent" not in stderr
+
+
+def test_strict_distinguishes_masks_before_resizing(tmp_path, monkeypatch, capsys):
+    size = (2048, 128)
+    area = (128, 32, 511, 95)
+    write_pair(tmp_path, "side", size, area, frame_size=size)
+    write_pair(tmp_path, "approach", size, area, frame_size=size, color=(70, 47, 42))
+    path = tmp_path / "approach_mask.png"
+    with Image.open(path) as image:
+        mask = image.copy()
+    mask.putpixel((0, 0), (255, 0, 255))
+    mask.save(path)
+    report = run_cli(tmp_path, monkeypatch, "--strict", "side", "approach")
+    assert report["side"]["px"] == report["approach"]["px"]
     assert capsys.readouterr().err == ""
 
 
@@ -107,7 +163,7 @@ def test_strict_png_structure_preserves_only_valid_pair(tmp_path, monkeypatch, c
     size = (128, 64)
     area = (20, 12, 107, 51)
     write_pair(tmp_path, "side", size, area)
-    write_pair(tmp_path, "approach", size, area, color=(70, 47, 42))
+    write_pair(tmp_path, "approach", size, (21, 12, 108, 51), color=(70, 47, 42))
     control = run_cli(tmp_path, monkeypatch, "--strict", "side", "approach")
     assert capsys.readouterr().err == ""
 
@@ -140,7 +196,7 @@ def test_strict_rejects_non_opaque_mask_and_keeps_other_camera(tmp_path, monkeyp
     size = (128, 64)
     area = (20, 12, 107, 51)
     write_pair(tmp_path, "side", size, area)
-    write_pair(tmp_path, "approach", size, area, color=(70, 47, 42))
+    write_pair(tmp_path, "approach", size, (21, 12, 108, 51), color=(70, 47, 42))
     control = run_cli(tmp_path, monkeypatch, "--strict", "side", "approach")
     capsys.readouterr()
 
@@ -196,7 +252,7 @@ def test_strict_frame_opacity_preserves_other_camera_and_regular_mode(tmp_path, 
     size = (128, 64)
     area = (20, 12, 107, 51)
     write_pair(tmp_path, "side", size, area)
-    write_pair(tmp_path, "approach", size, area, color=(70, 47, 42))
+    write_pair(tmp_path, "approach", size, (21, 12, 108, 51), color=(70, 47, 42))
     control = run_cli(tmp_path, monkeypatch, "--strict", "side", "approach")
     capsys.readouterr()
 
@@ -304,7 +360,7 @@ def test_rgb_resampling_ignores_background_and_thin_gaps(tmp_path, monkeypatch, 
     write_pair(tmp_path, "full", size, (0, 0, width - 1, height - 1),
                frame_size=size, color=(25, 55, 30))
 
-    report = run_cli(tmp_path, monkeypatch, "--strict", *backgrounds, "changed", "full")
+    report = run_cli(tmp_path, monkeypatch, *backgrounds, "changed", "full")
     assert report["black"] == report["white"] == report["red"]
     assert report["changed"]["px"] == report["black"]["px"]
     assert report["changed"]["p50"] == 12.4
@@ -322,8 +378,8 @@ def test_strict_rejects_all_duplicate_frames_keeps_independent_camera(
         tmp_path, monkeypatch, capsys, copy_kind):
     size = (128, 64)
     duplicates = ["side", "approach", "third"]
-    for camera in duplicates:
-        write_pair(tmp_path, camera, size, (20, 12, 107, 51))
+    write_pair(tmp_path, "side", size, (20, 12, 107, 51))
+    write_pair(tmp_path, "third", size, (21, 12, 108, 51))
     write_pair(tmp_path, "approach", size, (10, 10, 50, 50))
     if copy_kind != "frame_only":
         shutil.copyfile(tmp_path / "side_mask.png", tmp_path / "approach_mask.png")
@@ -331,7 +387,7 @@ def test_strict_rejects_all_duplicate_frames_keeps_independent_camera(
         with Image.open(tmp_path / "side.png") as original:
             original.convert("RGBA").save(tmp_path / "approach.png", compress_level=0)
 
-    write_pair(tmp_path, "independent", size, (20, 12, 107, 51))
+    write_pair(tmp_path, "independent", size, (22, 12, 109, 51))
     # This pixel is outside the hedge. The image differs, the statistics do not.
     with Image.open(tmp_path / "independent.png") as original:
         independent = original.copy()
@@ -353,8 +409,13 @@ def test_strict_rejects_all_duplicate_frames_keeps_independent_camera(
     }
     stderr = capsys.readouterr().err
     for camera in duplicates:
-        assert report[camera] == {"status": "duplicate_frame", "file": str(tmp_path / f"{camera}.png"),
-                                  "camera_ids": duplicates}
+        expected = {"status": "duplicate_frame", "file": str(tmp_path / f"{camera}.png"),
+                    "camera_ids": duplicates}
+        if copy_kind != "frame_only" and camera != "third":
+            expected["duplicate_mask"] = {"status": "duplicate_mask", "file": str(tmp_path / f"{camera}_mask.png"),
+                                          "camera_ids": ["side", "approach"]}
+            assert expected["duplicate_mask"]["file"] in stderr
+        assert report[camera] == expected
         assert camera in stderr
         assert str(tmp_path / f"{camera}.png") in stderr
     assert "independent" not in stderr
@@ -372,7 +433,7 @@ def test_gray16_measurement_rounds_to_equivalent_gray8_and_rgb8(tmp_path, monkey
     size = (128, 64)
     area = (20, 12, 107, 51)
     write_pair(tmp_path, "side", size, area)
-    write_pair(tmp_path, "approach", size, area, color=(30, 50, 70))
+    write_pair(tmp_path, "approach", size, (21, 12, 108, 51), color=(30, 50, 70))
     frame = tmp_path / "side.png"
     flags = ["--strict"] if strict else []
     for sample, rounded in [(128, 0), (129, 1), (64 * 257, 64), (65406, 254), (65407, 255), (65535, 255)]:
@@ -388,8 +449,8 @@ def test_gray16_measurement_rounds_to_equivalent_gray8_and_rgb8(tmp_path, monkey
 def test_strict_gray16_uses_native_identity_not_rounded_measurement(tmp_path, monkeypatch):
     size = (128, 64)
     cameras = ("rgb8", "expanded", "different_low_bit")
-    for camera in cameras:
-        write_pair(tmp_path, camera, size, (20, 12, 107, 51), color=(64, 64, 64))
+    for offset, camera in enumerate(cameras):
+        write_pair(tmp_path, camera, size, (20 + offset, 12, 107 + offset, 51), color=(64, 64, 64))
     for camera, sample in [("expanded", 64 * 257), ("different_low_bit", 64 * 257 + 1)]:
         Image.fromarray(np.full(size[::-1], sample, dtype=np.uint16)).save(tmp_path / f"{camera}.png")
 
@@ -410,8 +471,8 @@ def test_strict_compares_full_precision_of_16bit_rgb(tmp_path, monkeypatch, mixe
     names = ("rgb", "rgba", "different_low_bit")
     if mixed_depth:
         names = ("rgb8", *names)
-    for name in names:
-        write_pair(tmp_path, name, size, (20, 12, 107, 51))
+    for offset, name in enumerate(names):
+        write_pair(tmp_path, name, size, (20 + offset, 12, 107 + offset, 51))
         if name == "rgb8":
             continue
         scale = 257 if mixed_depth else 256
