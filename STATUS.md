@@ -6286,3 +6286,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r251-s25/proba.py' artifacts/codex-b903-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts'`
 - Krok 2. Sonda przed poprawką odtworzyła 4/4 kamery dla mieszanych katalogów, kod 2 przy lusterkach po jednej stronie oraz kod 0 dla samych lusterek po obu stronach.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_dark_accents.py -k mirror_dumps`
+- Krok 3. Dodano regresję CLI w obu trybach. Przed poprawką wszystkie 4 warianty odtworzyły błąd (poprawne i uszkodzone PNG, nazwy standardowe i mieszana wielkość liter).
+- Następny krok po wdrożeniu filtra: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py -k mirror_dumps`

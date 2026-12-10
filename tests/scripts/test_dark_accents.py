@@ -119,6 +119,63 @@ def test_report_excludes_vehicle_cameras_from_world_aggregates(tmp_path):
     }
 
 
+@pytest.mark.parametrize("names", [
+    ("mirror_L.png", "mirror_R.png"),
+    ("MiRrOr_l.png", "MIRROR_r.PNG" if sys.platform == "win32" else "MIRROR_r.png"),
+], ids=["canonical", "mixed-case"])
+@pytest.mark.parametrize("corrupt", [False, True], ids=["valid", "corrupt"])
+def test_mirror_dumps_are_excluded_from_all_measurements(tmp_path, monkeypatch, capsys, names, corrupt):
+    clean, mixed, mirrors = (tmp_path / name for name in ("clean", "mixed", "mirrors"))
+    for folder in (clean, mixed, mirrors):
+        folder.mkdir()
+    for folder in (clean, mixed):
+        Image.new("RGB", (32, 32), "gray").save(folder / "road.png")
+        Image.new("RGB", (32, 32), "green").save(folder / "mirror_L-detail.png")
+    for folder in (mixed, mirrors):
+        for name, color in zip(names, ("black", "white"), strict=True):
+            if corrupt:
+                (folder / name).write_bytes(b"invalid")
+            else:
+                Image.new("RGB", (12, 24), color).save(folder / name)
+
+    output = tmp_path / "report.json"
+
+    def measure(*args, expected_code=0):
+        monkeypatch.setattr(sys, "argv", list(map(str, [SCRIPT, *args, "--json", output])))
+        if expected_code:
+            with pytest.raises(SystemExit) as exc:
+                runpy.run_path(str(SCRIPT), run_name="__main__")
+            assert exc.value.code == expected_code
+        else:
+            runpy.run_path(str(SCRIPT), run_name="__main__")
+        stderr = capsys.readouterr().err
+        assert all(name not in stderr for name in names)
+        if expected_code == 0:
+            assert stderr == ""
+        return json.loads(output.read_text(encoding="utf-8"), parse_constant=reject_nonfinite)
+
+    control, mixed_result, empty = measure(clean, mixed, mirrors)
+    assert control["n"] == 2
+    assert set(control["frames"]) == {"road", "mirror_L-detail"}
+    assert mixed_result == control | {"dir": str(mixed)}
+    assert empty["n"] == 0 and empty["frames"] == {}
+    assert "errors" not in empty
+
+    control_comparison = measure("--compare", clean, clean)
+    assert control_comparison["comparison"]["status"] == "complete"
+    for baseline, candidate in ((mixed, mixed), (clean, mixed), (mixed, clean)):
+        report = measure("--compare", baseline, candidate)
+        assert report["comparison"] == control_comparison["comparison"]
+        assert report["sets"] == [control | {"dir": str(folder)} for folder in (baseline, candidate)]
+
+    report = measure("--compare", mirrors, mirrors, expected_code=2)
+    assert report["comparison"] == {
+        "status": "incomplete", "missing_ids": [], "extra_ids": [],
+        "empty_dirs": [str(mirrors), str(mirrors)], "dimension_mismatches": [],
+    }
+    assert report["sets"] == [empty, empty]
+
+
 def test_cli_measures_both_sets_with_an_unreadable_png(tmp_path):
     clear, overcast = (tmp_path / name for name in ("clear", "overcast"))
     clear.mkdir()
