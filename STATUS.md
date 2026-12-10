@@ -6790,3 +6790,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda na kopii katalogu 81 regionów odtworzyła 12 → 90 m dla tekstu `"false"` i liczby `1`. Eksport zapisał oba wyniki z kodem 0.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py tests/gis/test_start_clear_0262.py`.
+
+- Krok 3. Dodano walidację typu na pierwszym węźle, regresje wszystkich trybów i zapis w ADR 0262. Zestaw GIS zaliczył 430 przypadków, w tym cztery testy budżetowe. Po starcie zestawu rozszerzono istniejący przypadek z polami zagnieżdżonymi.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py -k boundary`, następnie sonda rundy 281 z `--expect fixed`.

@@ -38,7 +38,9 @@ trasy nie używają dróg wyciętych z grafu — test). Przed ADR 0229 w APK by�
    B-887. Przed odczytem `boundary` wszystkie trzy tryby wymagają dokładnie jednego rekordu z tym ID.
    Przy duplikatach, także identycznych, diagnoza podaje ścieżkę grafu, region, ID i indeksy rekordów od zera.
    Katalog jest zapisywany po walidacji wszystkich regionów.
-   Brak pola na pierwszym węźle nadal oznacza start wewnątrz regionu.
+   B-953. Pole `boundary` na pierwszym węźle jest opcjonalne. Brak pola lub logiczne `false` oznacza start
+   wewnątrz regionu, a logiczne `true` oznacza start przy krawędzi. Każdy inny typ JSON jest błędem.
+   We wszystkich trzech trybach eksporter podaje ścieżkę grafu, region, ID węzła i nazwę pola przed zapisem katalogu.
    W dk65-05 start 90 m wypada za skrzyżowaniem z wysepką (zamknięcie 14 m, skrzyżowanie tuż za nim).
 3. **Importer** (`WorldSceneBuilder`): zapieczony spawn sceny = `startS` z katalogu, a potem `SafeStartS` na
    zamknięciach zbudowanych w tym samym imporcie (ostrzeżenie w logu, gdy katalog jest nieaktualny). Kamery kontrolne

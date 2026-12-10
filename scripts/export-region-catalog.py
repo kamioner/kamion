@@ -127,10 +127,12 @@ def starts_on_region_edge(region_id: str, route: dict) -> bool:
     if len(matches) > 1:
         records = ", ".join(f"nodes[{index}]" for index in matches)
         raise SystemExit(f"{graph}: {region_id}: route node {first}: duplicate records at {records}")
-    boundary = data["nodes"][matches[0]].get("boundary")
+    boundary = data["nodes"][matches[0]].get("boundary", False)
     if boundary is DUPLICATE_FIELD:
         raise SystemExit(f"{graph}: {region_id}: route node {first}: duplicate key 'boundary'")
-    return bool(boundary)
+    if not isinstance(boundary, bool):
+        raise SystemExit(f"{graph}: {region_id}: route node {first}: 'boundary' must be a JSON boolean (true or false)")
+    return boundary
 
 
 def derived(region_id: str) -> dict:

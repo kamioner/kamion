@@ -354,13 +354,43 @@ def test_boundary_validation_uses_only_direct_fields_of_first_route_node(catalog
     mod, route = catalog_export
     route.write_text('{"length_m":400,"graph_nodes":[2,1]}', encoding="utf-8")
     route.with_name("roads.graph.json").write_text(
-        '{"nodes":[{"id":1,"boundary":true,"boundary":false},'
-        '{"id":2,"metadata":{"boundary":true,"boundary":false}}]}',
+        '{"nodes":[{"id":1,"boundary":true,"boundary":false},{"id":3,"boundary":null},'
+        '{"id":2,"metadata":{"boundary":true,"boundary":false},"tags":{"boundary":"true"}}]}',
         encoding="utf-8",
     )
     assert mod.main([]) == 0
     assert mod.main(["--check"]) == 0
     assert json.loads(mod.CATALOG.read_bytes())["regions"][0]["startS"] == 12
+
+
+@pytest.mark.parametrize("value", ['"false"', '"true"', '0', '1', '1.0', 'null', '[]', '[true]', '{}', '{"flag":true}'])
+@pytest.mark.parametrize("args", [[], ["--check"], ["--register-stage", "1"]],
+                         ids=["write", "check", "register"])
+def test_invalid_start_boundary_preserves_catalog(catalog_stage, value, args):
+    mod, route = catalog_stage
+    route.write_text('{"length_m":400,"graph_nodes":[2,1]}', encoding="utf-8")
+    graph = route.with_name("roads.graph.json")
+    graph.write_text(f'{{"nodes":[{{"id":1}},{{"id":2,"boundary":{value}}}]}}', encoding="utf-8")
+    before = hashlib.sha256(mod.CATALOG.read_bytes()).digest()
+
+    with pytest.raises(SystemExit) as exc:
+        mod.main(args)
+
+    assert str(exc.value) == f"{graph}: test-tile: route node 2: 'boundary' must be a JSON boolean (true or false)"
+    assert hashlib.sha256(mod.CATALOG.read_bytes()).digest() == before
+    assert not mod.CATALOG.with_suffix(".tmp").exists()
+
+
+@pytest.mark.parametrize(("field", "expected"), [("", 12), (',"boundary":false', 12), (',"boundary":true', 90)])
+def test_optional_boolean_start_boundary(catalog_stage, field, expected):
+    mod, route = catalog_stage
+    route.write_text('{"length_m":400,"graph_nodes":[2,1]}', encoding="utf-8")
+    graph = route.with_name("roads.graph.json")
+    graph.write_text(f'{{"nodes":[{{"id":1}},{{"id":2{field}}}]}}', encoding="utf-8")
+
+    assert mod.main(["--register-stage", "1"]) == 0
+    assert json.loads(mod.CATALOG.read_bytes())["regions"][0]["startS"] == expected
+    assert mod.main(["--check"]) == 0
 
 
 @pytest.mark.parametrize("value", ['"false"', '"true"', '1', '0', 'null', '[]', '[true]', '{}', '{"flag":true}'])
