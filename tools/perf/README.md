@@ -100,6 +100,13 @@ może wskazać pierwszy poprawny odczyt SEVERE. Każdy werdykt ma dowód
 (konkretny wiersz). `perfgate report` podaje źródło i wartość temperatury użytej
 do decyzji także przy `VALID`. Brak danych = brak werdyktu dla danego kryterium.
 
+W odcinku niskiego FPS sąsiednie czasy muszą rosnąć, a odstęp może wynosić
+najwyżej 6 s (nominalne 5 s z `DiagnosticsSampler.SummaryInterval` plus jeden
+krok zapisu `t={0:F0}s`, czyli 1 s na kwantyzację czasu i opóźnienie klatki).
+Dłuższy odstęp przerywa odcinek. `perfgate check` i `perfgate report`
+podają granice luki i oznaczają w niej ciągłość FPS jako `UNVERIFIED`.
+Ostrzeżenie pozostawia kod 0, jeśli pozostałe kryteria nie odrzucają pomiaru.
+
 Ujemny FPS przerywa odcinek niskiego FPS i odrzuca pomiar z kodem 1.
 Dowód zawiera czas i odczyt każdej ujemnej próbki. Wcześniejszy odcinek
 spełniający próg 30 s pozostaje podstawą do zgłoszenia blokady telefonu.

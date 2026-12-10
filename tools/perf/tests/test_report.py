@@ -36,6 +36,19 @@ def test_report_end_to_end(tmp_path):
         assert (out / png).exists() and (out / png).stat().st_size > 1000
 
 
+def test_report_shows_unverified_low_fps_gap_on_valid_run(tmp_path):
+    run = write_run_dir(
+        tmp_path / "run",
+        make_rows([33.333] * 100, start_t=5.0),
+        diag_lines=[diag_line(t, fps=0.5) for t in (0, 30)],
+    )
+    report = generate_report(run, out_dir=tmp_path / "out", warmup_s=5.0, target_fps=30)
+    markdown = report.read_text(encoding="utf-8")
+    assert "**VALID**" in markdown
+    assert "UNVERIFIED: ciągłość niskiego FPS w [DIAG] t=0..30s" in markdown
+    assert "ekran wyłączony" not in markdown
+
+
 @pytest.mark.parametrize("options,width,count", [
     ([], "10", 16),
     (["--window-s", "4"], "4", 22),
