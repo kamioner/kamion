@@ -6652,3 +6652,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b943-s25/dowody/test-audio.txt -Tail 10`, przygotować plansze z wyników CLI i WYNIKI.md.
 - Pierwsze wywołanie CLI po zmianie ujawniło błąd kodowania cp1250 dla znaku ≤ w diagnozie. Zastąpiono go polskim opisem. Powtórka przy domyślnym kodowaniu Windows potwierdziła właściwe kody i pokrycie wszystkich 5 prób.
 - Następny krok: `Get-Content artifacts/codex-b943-s25/dowody/po-count-50.txt` i przygotowanie plansz oraz raportu.
+- Domknięto odbiór offline. D3D po korekcie tekstu 405 passed, audio 722 passed z jednym ostrzeżeniem SciPy. Obejrzano cztery plansze High clear/overcast przed i po, używając archiwalnych kadrów. Raport i dowody skopiowano do wspólnych artifacts.
+- Następny krok dla lidera po publikacji #12: `cmd /c C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -X utf8 -B scripts/d3d-summary.py <katalog-pary> --expect 60=1`. Kafle do odświeżenia: 0.

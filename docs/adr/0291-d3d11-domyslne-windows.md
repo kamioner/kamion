@@ -295,3 +295,9 @@ a zerowy maksimum najwyżej 100 ms. Podany udział procentowy musi odpowiadać
 licznikowi i liczbie klatek w oknie. Wadliwy wpis lub powielony klucz na jego
 ścieżce wyklucza próbę z pokrycia. Diagnostyka wskazuje plik raportu i przyczynę.
 Brak metryki w archiwalnym raporcie daje `UNVERIFIED` w kolumnie `>100ms`.
+
+Od B-943 przy dostępnym liczniku plan `--expect` sprawdza także zgodność z każdym
+obecnym percentylem p50, p95 i p99. Dla `n` klatek i `k` klatek powyżej 100 ms
+wartość percentyla przekracza 100 ms dokładnie wtedy, gdy jego całkowita ranga
+nearest-rank przekracza `n - k`. Sprzeczność wyklucza próbę z pokrycia i wskazuje
+plik, percentyl, jego wartość oraz licznik. Odczyt bez planu pomija tę kontrolę.
