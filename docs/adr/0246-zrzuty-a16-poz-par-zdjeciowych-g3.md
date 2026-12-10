@@ -135,6 +135,10 @@ a kod wyjścia wynika z pozostałych kontroli. Skrypt PowerShell przenosi ostrze
 Kontrola B-922 wymaga zgodności liczników `captured`, `failed` i `timeout` we wszystkich wpisach `DONE`
 bieżącego przebiegu. Sprzeczność daje kod 6. W `problems` znajduje się ID przebiegu, pole, wartości oraz numery
 linii logu liczone od 1. Powtórzenie tych samych liczników zachowuje dotychczasowy werdykt.
+Kontrola B-941 sprawdza status każdego wiersza `shots` przed porównaniem plików. Statusy `OK` i `TIMEOUT`
+wymagają tekstowej nazwy PNG. Wiersze `FAIL` wraz z tekstowymi wpisami w `errors` składają się na licznik
+`failed` w manifeście i w `DONE`. Wadliwe pole lub rozbieżność daje kod 6 i werdykt JSON, w którym
+`problems` wskazuje indeks i pole albo porównywane liczniki, a `pngs` podaje liczbę znalezionych plików.
 `-DryRun` drukuje plan i linie poleceń bez exe i bez Windows.
 
 P2 z recenzji s22 (`REVIEW-2026-11-15-s22-code-116.md`):

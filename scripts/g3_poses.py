@@ -517,11 +517,26 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
             problems.append(f"{MANIFEST_NAME}: shots must be a JSON array")
             shots = []
         ok_shots = []
+        failed_shots = 0
         for index, shot in enumerate(shots):
             if not isinstance(shot, dict):
                 problems.append(f"{MANIFEST_NAME}: shots[{index}] must be a JSON object")
-            elif shot.get("status") in ("OK", "TIMEOUT") and shot.get("file"):
-                ok_shots.append(shot)
+                continue
+            status = shot.get("status")
+            if status == "FAIL":
+                failed_shots += 1
+                continue
+            row = f"{MANIFEST_NAME}: shots[{index}]"
+            if status not in ("OK", "TIMEOUT"):
+                value = repr(status) if "status" in shot else "<missing>"
+                problems.append(f"{row}.status={value}, expected 'OK', 'TIMEOUT' or 'FAIL'")
+                continue
+            name = shot.get("file")
+            if not isinstance(name, str) or not name.lower().endswith(".png"):
+                value = repr(name) if "file" in shot else "<missing>"
+                problems.append(f"{row}.file={value}, expected a PNG filename")
+                continue
+            ok_shots.append(shot)
         ok_files = sorted(s["file"] for s in ok_shots)
         if ok_files != sorted(png_sizes):
             problems.append(f"manifest lists {len(ok_files)} frame(s), folder holds {len(png_sizes)} PNG")
@@ -538,6 +553,11 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
             if done is not None and done["timeout"] != settle_timeouts:
                 problems.append(f"player log: DONE run={run_id} timeout={done['timeout']}, "
                                 f"but {MANIFEST_NAME} shots list {settle_timeouts} TIMEOUT frame(s)")
+            errors = manifest.get("errors")
+            run_errors = [error for error in errors if isinstance(error, str)] if isinstance(errors, list) else []
+            # The runner includes both per-shot failures and run-level errors in the failed counter.
+            expected_failed = failed_shots + len(run_errors)
+            failure_counts = f"shots list {failed_shots} FAIL frame(s) and errors list {len(run_errors)} run error(s)"
             manifest_failed = manifest.get("failed")
             if "failed" not in manifest:
                 problems.append(f"{MANIFEST_NAME}: missing failed (expected a non-negative JSON integer)")
@@ -545,17 +565,19 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
                 problems.append(f"{MANIFEST_NAME}: invalid failed {manifest_failed!r}, expected a non-negative JSON integer")
             else:
                 if manifest_failed > 0:
-                    errors = manifest.get("errors")
-                    details = ""
-                    if isinstance(errors, list):
-                        details = "; ".join(error for error in errors if isinstance(error, str))[:300]
+                    details = "; ".join(run_errors)[:300]
                     problems.append(f"{MANIFEST_NAME}: failed={manifest_failed}" + (f": {details}" if details else ""))
+                if manifest_failed != expected_failed:
+                    problems.append(f"{MANIFEST_NAME}: failed={manifest_failed}, but {failure_counts}")
                 if done is not None and manifest_failed != done["failed"]:
                     problems.append(f"{MANIFEST_NAME}: failed={manifest_failed}, "
                                     f"but player log DONE run={run_id} failed={done['failed']}")
+            if done is not None and done["failed"] != expected_failed:
+                problems.append(f"player log: DONE run={run_id} failed={done['failed']}, "
+                                f"but {MANIFEST_NAME} {failure_counts}")
             for shot in ok_shots:
                 name = shot["file"]
-                if isinstance(name, str) and name in expected:
+                if name in expected:
                     pose = expected[name]
                     for field, value_type, json_type in (("id", str, "string"), ("index", int, "integer")):
                         planned = pose[field]
