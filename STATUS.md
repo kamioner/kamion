@@ -6166,3 +6166,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone 794 testy QA/GIS, w tym cztery zestawy budżetowe, 288 perf i 722 audio. Audio zgłosiło jedno ostrzeżenie Welch. Raport i dowody skopiowano centralnie, sprawdzono SHA-256 i odnośniki.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b896-s25`, następnie kontrola Unity według `artifacts/codex-b896-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b898-s25 · B-898
+
+- Krok 1. Raport rundy 246, HANDOVER i kod potwierdzają otwarte B-898. Walidator nie kontroluje powtórzeń tRNS ani jego położenia wobec PLTE i IDAT. Baza f9d2a0e61, źródło techniczne W3C PNG §4.8.2 i ADR 0080.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b898-s25/proba.py artifacts/codex-b898-s25/przed`.
+
+- Krok 2. Próba na bazie gałęzi odtworzyła 4/6 fałszywych zaliczeń w High clear i overcast. Każdy wariant wykonano ze znacznikiem JSON oraz ze świeżą ścieżką. Zapisano pomiary, diagnostykę i plansze.
+- Następny krok: `git diff -- scripts/png_structure.py tests/scripts/test_png_structure.py docs/adr/0080-lighting-atmosphere-r10.md` po wprowadzeniu kontroli tRNS.
+
+- Krok 3. Wspólny walidator sprawdza duplikaty oraz położenie tRNS po CRC. Uwzględnia opcjonalne PLTE w RGB i wymagane PLTE w PNG indeksowanym. Dodano regresje i opis do ADR 0080.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b898-s25/proba.py artifacts/codex-b898-s25/po`.
+
+- Krok 4. Próby High potwierdziły 6/6 odrzuceń strukturalnych z kodem 1 i ścieżką kamery. Każde zachowało znacznik i nie utworzyło świeżego JSON. Kontrole mają identyczne metryki i pokrycie 2/2 + 2/2. Obejrzano cztery plansze.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` wraz z testami konsumentów walidatora, perf i audio.
+
+- Krok 5. Pierwszy przebieg QA/GIS zaliczył 746 testów. Dwie nowe konfiguracje palety nie ruszyły przez pozostawiony argument size w sygnaturze testu. Usunięto argument. Zestaw perf zaliczył 288 testów.
+- Następny krok po zakończeniu audio: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 6. Ponowienie QA/GIS zaliczyło 247 testów, w tym obie konfiguracje palety, ścisłe światło i wszystkie cztery budżety. Perf 288 oraz audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano centralnie. Zweryfikowano SHA-256 i odnośniki.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b898-s25`, potem kontrola Unity według `artifacts/codex-b898-s25/WYNIKI.md`. Żaden kafel nie wymaga odświeżenia.
