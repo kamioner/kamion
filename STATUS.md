@@ -6628,3 +6628,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Weryfikator waliduje status i nazwę PNG przed sortowaniem oraz porównuje sumę FAIL i błędów przebiegu z oboma licznikami. Dodano regresje CLI i uzupełniono ADR 0246.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3`.
+
+- Krok 4. Gate 3: 561 zaliczonych, 6 pominiętych. GIS: 77 zaliczonych. Perf: 298 zaliczonych. Audio: 722 zaliczone, jedno ostrzeżenie o rozmiarze okna sygnału. Wszystkie cztery polecenia zwróciły 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b941-s25/proba.py po`.
