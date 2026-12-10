@@ -6352,3 +6352,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Kontrola siatek wymaga całkowitego licznika UV0 w zakresie 0…checked. Wadliwy licznik ma wartość null w raporcie i osobną diagnostykę w JSON oraz Markdown. Dotychczasowy dekoder nadal odrzuca zduplikowane klucze.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Sonda CLI przed i po potwierdziła 10/10 świeżych raportów FAIL dla wadliwego licznika, w tym brak pola w nowym katalogu. Zgodne 0/1 i 1/1 dały PASS. Potwierdzono SHA-256 obu wejść i obejrzano cztery plansze High clear oraz overcast.
+- Następny krok po zakończeniu pytest: `Get-Content artifacts/codex-b909-s25/dowody/pytest-*.log -Tail 10`, zapisać wyniki w WYNIKI.md i opublikować dowody.
