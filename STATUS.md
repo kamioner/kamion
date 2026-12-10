@@ -6901,3 +6901,13 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Zakończono weryfikację offline: 196 PASS, w tym cztery bramki GIS. Podmiana w High clear i overcast: 55,08% → 10,03%, mediana 99/99/99 → brak, kod 0 → 2. Kontrolki zachowały mediany 120/118/114 i 81/80/79.
 - Obejrzano cztery PNG i zweryfikowano kopię raportu oraz dowodów w głównym katalogu artifacts. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: sprawdzić High clear i overcast według WYNIKI.md, a potem `git merge --no-ff codex-b963-s25`.
+
+### codex-b965-s25
+- Sprawdzono HANDOVER, raport rundy 288, ADR 0049 i historię skryptu. W kodzie działały kontrole wewnątrz katalogów. Regresja przed zmianą dała 8 oczekiwanych porażek i 2 zaliczone pary zgodnych rozmiarów.
+- Następny krok po wdrożeniu porównania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`.
+- Wdrożono porównanie wymiarów wybranych poprawnych par między katalogami i uzupełniono ADR 0049. Rozbieżne kamery wypadają z podsumowań, a ich lokalne wyniki pozostają dostępne.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- W-H6 i budżety GIS 201/201, perf 298/298. Sonda przed/po w zapowiedzianych wymiarach potwierdziła pięć prób. Obie pojedynczo zmniejszone pogody dają 0 → 1 i 1/1 → 0/0 w podsumowaniach. Obejrzano cztery PNG i sprawdzono ich SHA-256.
+- Następny krok: `Get-Content artifacts/codex-b965-s25/dowody/pytest-audio.log -Tail 10`, uzupełnić WYNIKI.md i zweryfikować kopię centralną.
+- Testy audio 726/726 z jednym ostrzeżeniem Welcha, wszystkie zestawy zakończyły się kodem 0. Centralny WYNIKI.md i dowody zweryfikowano przez SHA-256 dla 52 plików oraz kontrolę 16 odsyłaczy. Unity i player #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b965-s25/WYNIKI.md' -Encoding utf8`, wykonać kontrolę High clear/overcast według raportu i włączyć gałąź przez `git merge --no-ff codex-b965-s25`.

@@ -170,6 +170,10 @@ at the same precision has the same identity. Different frames may share a mask.
 The diagnostic names the directory, IDs and filenames. All cameras sharing the frame are excluded from the
 JSON report and summary, while independent measurements remain available. Copies of the entire pair retain
 the B-720 diagnostic.
+Across weather directories in strict mode, the selected valid pairs for each normalized required camera must
+have the same native width and height (B-965). A mismatch reports the camera ID, directory paths and dimensions,
+returns exit code 1 and excludes that camera from all weather summaries. Its per-camera measurements remain
+available for diagnosis. The script accepts any common resolution, including 540p.
 
 | tier / light | ratio before | ratio after | paint median before -> after | paint p99 max ch. before -> after | asphalt before -> after |
 |---|---|---|---|---|---|

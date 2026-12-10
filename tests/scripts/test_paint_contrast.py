@@ -13,10 +13,10 @@ from PIL import Image, ImageDraw
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "paint-contrast.py"
 
 
-def write_frame(directory, name, asphalt, paint=180):
+def write_frame(directory, name, asphalt, paint=180, *, size=(100, 100)):
     directory.mkdir(exist_ok=True)
     area = (35, 54, 64, 82)
-    frame = Image.new("RGB", (100, 100), (asphalt,) * 3)
+    frame = Image.new("RGB", size, (asphalt,) * 3)
     ImageDraw.Draw(frame).rectangle(area, fill=(paint,) * 3)
     frame.save(directory / f"{name}.png")
     mask = Image.new("RGB", frame.size)
@@ -69,6 +69,52 @@ def test_first_measured_alias_wins_in_sorted_order(tmp_path, monkeypatch):
     assert set(report) == {"g3a-eye-s0262", "_summary"}
     assert report["_summary"]["frames"] == 1
     assert report["_summary"]["ratio_display_median"] == 3.0
+
+
+@pytest.mark.parametrize(("clear_size", "overcast_size"), [
+    ((100, 100), (90, 90)),
+    ((90, 90), (100, 100)),
+    ((100, 100), (90, 100)),
+    ((100, 100), (100, 90)),
+    ((90, 90), (90, 90)),
+])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_required_camera_size_matches_across_weather(
+    tmp_path, monkeypatch, capsys, clear_size, overcast_size, reverse,
+):
+    clear, overcast = tmp_path / "clear", tmp_path / "overcast"
+    weather = {clear: ("g3a-eye-s0262", clear_size), overcast: ("g3a_eye_s0262", overcast_size)}
+    for directory, (alias, size) in weather.items():
+        write_frame(directory, alias, 90, size=size)
+        write_frame(directory, "independent", 60)
+    directories = (overcast, clear) if reverse else (clear, overcast)
+    output = tmp_path / "metrics.json"
+    expected = "g3a-eye-s0262,independent"
+    matches = clear_size == overcast_size
+
+    report = run_report(
+        monkeypatch, output, *directories, expected=expected, require_ratios=True,
+        exit_code=0 if matches else 1,
+    )
+    for directory, (alias, _) in weather.items():
+        per = report[str(directory)]
+        assert per[alias]["ratio_display"] == 2.0
+        assert per["independent"]["ratio_display"] == 3.0
+        assert per["_summary"]["frames"] == (2 if matches else 1)
+        assert per["_summary"]["ratio_display_median"] == (2.5 if matches else 3.0)
+
+    errors = capsys.readouterr().err.splitlines()
+    if matches:
+        assert errors == []
+    else:
+        assert len(errors) == 1
+        assert "camera g3a_eye_s0262" in errors[0]
+        for directory, (_, (width, height)) in weather.items():
+            assert f"{directory} ({width}x{height})" in errors[0]
+
+    report = run_report(monkeypatch, output, *directories, expected=expected)
+    assert all(per["_summary"]["ratio_display_median"] == 2.5 for per in report.values())
+    assert capsys.readouterr().err == ""
 
 
 @pytest.mark.parametrize("role", ["frame", "mask"])
