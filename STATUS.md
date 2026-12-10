@@ -6686,3 +6686,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-946, krok 4. Perf 298/298, audio 722/722 z jednym ostrzeżeniem okna Welch. Raport i dowody opublikowano, 102 pliki sprawdzono po SHA-256, 11 odnośników prowadzi do dowodów. Kafle 0, Unity 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b946-s25` i kontrola High clear/overcast według `artifacts/codex-b946-s25/WYNIKI.md`.
+
+- Runda 276, krok 1. Sprawdzono gałąź, reguły i raport rundy 275. Baza audytu: cdd03b3ee. Zakres obejmuje narzędzia offline.
+- Następny krok: g --files scripts tools tests i porównanie kandydatów z raportami, HANDOVER oraz backlogiem.
