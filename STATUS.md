@@ -6166,3 +6166,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone 794 testy QA/GIS, w tym cztery zestawy budżetowe, 288 perf i 722 audio. Audio zgłosiło jedno ostrzeżenie Welch. Raport i dowody skopiowano centralnie, sprawdzono SHA-256 i odnośniki.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b896-s25`, następnie kontrola Unity według `artifacts/codex-b896-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
+
+## codex-b898-s25 · B-898
+
+- Krok 1. Raport rundy 246, HANDOVER i kod potwierdzają otwarte B-898. Walidator nie kontroluje powtórzeń tRNS ani jego położenia wobec PLTE i IDAT. Baza f9d2a0e61, źródło techniczne W3C PNG §4.8.2 i ADR 0080.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b898-s25/proba.py artifacts/codex-b898-s25/przed`.
