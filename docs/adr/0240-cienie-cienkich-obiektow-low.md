@@ -100,3 +100,7 @@ sparse. Rozszerzenie `KHR_mesh_quantization` wymaga dekwantyzacji pozycji, któr
 Nieobsługiwany format pozycji kończy przebieg kodem 2 i zapisuje `no_measurement` z kontekstem GLB, prototypu,
 prymitywu i akcesora. [Specyfikacja glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#meshes-primitives-attributes)
 · [KHR_mesh_quantization](https://raw.githubusercontent.com/KhronosGroup/glTF/main/extensions/2.0/Khronos/KHR_mesh_quantization/README.md)
+
+W B-918 audyt sprawdza także, czy wymagane `attributes.POSITION` i opcjonalne `indices` wskazują całkowity
+indeks z zakresu tablicy `accessors`. Wadliwe odwołanie kończy przebieg kodem 2 i zastępuje raport
+wynikiem `no_measurement` z pustą listą prototypów. Diagnostyka podaje pole i jego wartość albo brak pola.

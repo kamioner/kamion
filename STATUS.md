@@ -6432,3 +6432,16 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b917-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b917-s25' -Recurse -Force`.
 - Krok 5. Opublikowano WYNIKI.md z obrazami, pomiarami i proponowanym wierszem backlogu. W kopii centralnej sprawdzono SHA-256 210 plików i cele 13 odnośników. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b917-odbior`, następnie visual-QA i kontrola partii według WYNIKI.md.
+
+## codex-b918-s25 · B-918
+
+- Krok 1. Przeczytano reguły, rundę 260 i ADR 0240. HANDOVER, raporty i historia kodu potwierdzają B-701/B-844/B-889. B-918 pozostaje otwarte: POSITION i indices są używane jako indeksy listy przed walidacją.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py -k accessor_reference`.
+- Krok 2. Dodano 11 regresji z poprawnym przebiegiem i ponowieniem na tej samej ścieżce raportu. Przed poprawką 11 prób nie spełnia kontraktu (2,57 s).
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py`.
+- Krok 3. Wspólna kontrola typu i zakresu odwołań działa przed odczytem akcesora; brak POSITION trafia do istniejącej ścieżki invalid_geometry. Zaktualizowano ADR 0240.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Pytest: 288 zaliczonych w 79,35 s, kod 0, w tym wszystkie cztery wymagane pliki GIS. Sonda CLI przed i po: 11 błędnych odwołań daje kod 2 i 0 prototypów. Trzy poprawne próbki i lokalne street_props.glb zachowały raporty bajtowo. Obejrzano cztery plansze PNG High clear/overcast z archiwalnym tłem.
+- Następny krok po zapisaniu WYNIKI.md: `Copy-Item 'artifacts/codex-b918-s25/*' 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b918-s25' -Recurse -Force`.
+- Krok 5. Opublikowano WYNIKI.md z dowodami i instrukcją odbioru. W kopii centralnej zweryfikowano SHA-256 114 plików i cele 13 odnośników. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b918-s25/WYNIKI.md'` i uruchomienie kontroli na przypiętej bibliotece oraz istniejącym imporcie.
