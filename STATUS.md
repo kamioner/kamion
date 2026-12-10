@@ -6641,3 +6641,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-940, krok 8. Testy audio: 722/722, kod 0. Welch zgłosił jedno ostrzeżenie o dopasowaniu rozmiaru okna do długości próbki.
 - Następny krok po zapisaniu raportu: `Get-Content artifacts/codex-b940-s25/WYNIKI.md`, następnie kopia dowodów i porównanie SHA-256.
+
+- B-940, krok 9. Opublikowano WYNIKI.md z czterema obejrzanymi planszami i instrukcją odbioru Unity. Sprawdzono 17 linków oraz SHA-256 158 plików po skopiowaniu dowodów. Odbiór offline PASS. Kafle 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b940-s25`, potem kontrola Unity według WYNIKI.md.
