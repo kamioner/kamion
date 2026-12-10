@@ -6563,3 +6563,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Przeszukano archiwum, BACKLOG, ODBIOR-12, HANDOVER i historię kodu. Wybrano do sondy licznik klatek A/B oraz pomiar luminancji PNG przewodów.
 - Następny krok po zapisie sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r268-s25/proba.py artifacts/codex-backlog-r268-s25 'C:/Users/matma/Documents/Claude/kamion/artifacts'`.
+
+- Krok 3. Sonda potwierdziła 4 warianty błędnego licznika w zaakceptowanej parze D3D oraz 2 utracone pomiary L16 przy zgodnych pikselach w trzech rolach. Zapisano surowe wyniki i plansze.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_d3d_summary.py tests/scripts/test_wire_gaps.py`.
