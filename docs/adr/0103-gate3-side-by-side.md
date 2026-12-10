@@ -126,8 +126,8 @@ Composition fails on a missing render, incorrect aspect or altered source image.
 Synthetic composer test images never count toward the real evidence target.
 
 When the Gate 3 evidence report requests both clear and overcast, it requires
-matching native dimensions for each editor camera and tier before comparing decoded
-RGB pixels. A mismatch fails the report and lists both relative paths and sizes in
+matching native dimensions for each editor camera and tier before comparing native
+RGB samples. A mismatch fails the report and lists both relative paths and sizes in
 JSON and Markdown. Both panels and their exposure diagnostics remain available.
 
 Every required editor render must be fully opaque, including in single-weather
@@ -140,8 +140,13 @@ relative path and minimum alpha. For a 16-bit rejection, the JSON also records
 the rejected panel and the report omits that render from exposure and weather-pair
 measurements.
 
+For grayscale PNG16, sheets and exposure use RGB8 with each sample rounded as
+`(v + 128) // 257` in 32-bit arithmetic. Frame identity uses native samples.
+An RGB8 sample is equivalent to its exact 16-bit expansion `v × 257`.
+Distinct native samples can produce the same RGB8 preview and exposure values.
+
 For each requested tier and lighting, the report also groups readable, opaque
-required editor renders by native dimensions and decoded RGB pixels before
+required editor renders by native dimensions and native RGB samples before
 resizing. A group shared by multiple camera IDs fails Gate 3, including in
 single-weather reports. JSON and Markdown list each group with its tier,
 lighting, dimensions, camera IDs and relative paths. Matching frames across

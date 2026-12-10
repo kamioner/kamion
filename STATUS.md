@@ -6730,3 +6730,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda bazowa potwierdziła 4 błędne kody 0. Obie ciemne klatki L16 dostały p50 100%, a obie kopie pogód pozostały niewykryte.
 - Następny krok po wdrożeniu i dopisaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_editor_renders.py tests/gate3/test_frame_exposure.py`.
+
+- Krok 3. Wdrożono konwersję L16 do RGB8 po kontroli krycia oraz natywny odcisk do obu kontroli kopii. Uaktualniono ADR 0103. Regresje CLI i ekspozycja: 130 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r278-s25/proba.py' artifacts/codex-b950-s25/dowody/po 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/farba/wejscie' --expect fixed`.
