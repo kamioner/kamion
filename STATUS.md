@@ -6901,3 +6901,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Zakończono weryfikację offline: 196 PASS, w tym cztery bramki GIS. Podmiana w High clear i overcast: 55,08% → 10,03%, mediana 99/99/99 → brak, kod 0 → 2. Kontrolki zachowały mediany 120/118/114 i 81/80/79.
 - Obejrzano cztery PNG i zweryfikowano kopię raportu oraz dowodów w głównym katalogu artifacts. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: sprawdzić High clear i overcast według WYNIKI.md, a potem `git merge --no-ff codex-b963-s25`.
+
+### codex-b966-s25
+- Sprawdzono HANDOVER, raporty i historię `runoff_ab.py`. Wpis B-966 występuje w raporcie rundy 288. Skrypt mierzy kierunek wyłącznie na pełnym polu A/B.
+- Następny krok po wdrożeniu metryki widocznej smugi: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py`.
