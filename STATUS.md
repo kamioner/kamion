@@ -6437,3 +6437,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 260 oraz ADR 0103 i 0266. Zindeksowano raporty centralne. Do odtworzenia wybrano sprzeczne pola zakończenia procesu PC oraz wadliwe `area_m2` w audycie Gate 3, z osobnymi kontrolami B-284 i B-600.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r261-s25/proba.py artifacts/codex-backlog-r261-s25/dowody/sonda`.
+- Krok 2. CLI PC potwierdził zmianę `INVALID / 2` na `PASS / 0` po zmianie kolejności deklaracji. Gate 3 zaliczył wartość `true` jako 1 m². Cztery inne wadliwe wejścia przerwały audyt, zachowując poprzedni raport PASS. Poprawiono wybór wariantu do planszy sondy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, a potem osobno testy Gate 3 i parsera PC.
