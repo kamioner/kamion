@@ -6541,3 +6541,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Budżety GIS 77/77. Dodatkowy przebieg z D94, Putry i kamerami 100/100. Skopiowano raport i dowody do centralnych artefaktów i sprawdzono sumy SHA-256. Kafle do odświeżenia: 0. Unity High clear i overcast: UNVERIFIED.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b926fix-s25`, potem kontrola High clear i overcast na istniejącym imporcie C według `artifacts/codex-b926fix-s25/WYNIKI.md`.
+
+## codex-b930-s25 — B-930, granice zegarów atrybucji D69
+
+- Krok 1. Sprawdzono instrukcje, ADR 0333, HANDOVER i raporty. Runda 266 dokumentuje reprodukcję, a bieżący kod nadal odejmuje przesunięcie w float.
+- Następny krok: `git diff -- tools/pcperf/pacing_attribution.py tools/pcperf/tests/test_pacing_attribution.py` po wdrożeniu wspólnej arytmetyki zegara.
