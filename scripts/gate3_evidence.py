@@ -372,11 +372,14 @@ def texture_bpp(fmt: object) -> tuple[float | None, str | None]:
 
 def check_texture_budget(audit: dict) -> dict:
     tex = audit["textures"]
-    texture_paths = {t["path"] for t in tex}
+    path_indices = {}
+    for index, texture in enumerate(tex):
+        path_indices.setdefault(texture["path"], []).append(index)
+    duplicate_paths = {path: indices for path, indices in path_indices.items() if len(indices) > 1}
     missing_base_maps = [
         {"name": m["name"], "path": m["base_map"]}
         for m in audit["materials"]
-        if m["base_map"] and m["base_map"] not in texture_paths
+        if m["base_map"] and m["base_map"] not in path_indices
     ]
     valid_sizes = []
     big = []
@@ -409,7 +412,8 @@ def check_texture_budget(audit: dict) -> dict:
         size = texture.get("est_android_bytes")
         # Gate3Audit exports a C# long. JSON booleans are not byte counts.
         if type(size) is int and 0 <= size < 2**63:
-            valid_sizes.append((texture, size_label))
+            if texture["path"] not in duplicate_paths:
+                valid_sizes.append((texture, size_label))
         else:
             texture_byte_errors.append({"index": index, "path": texture["path"],
                                         "field": "est_android_bytes", "reason": "expected a nonnegative Int64"})
@@ -443,19 +447,22 @@ def check_texture_budget(audit: dict) -> dict:
         elif name in budgets:
             limit = budgets[name]
             per_tier.append({"tier": name, "budget_mb": limit, "corridor_textures_mb": round(total, 1),
-                             "status": "PASS" if total <= limit else "FAIL"})
+                             "status": "FAIL" if duplicate_paths or total > limit else "PASS"})
     top = sorted(valid_sizes, key=lambda entry: -entry[0]["est_android_bytes"])[:12]
-    bad = (missing_base_maps or texture_byte_errors or texture_dimension_errors or texture_format_errors or tier_errors or
+    bad = (duplicate_paths or missing_base_maps or texture_byte_errors or texture_dimension_errors or texture_format_errors or tier_errors or
            any(r["status"] == "FAIL" for r in per_tier) or big or raw)
     return {"verdict": "FAIL" if bad else "PASS",
             "rule": "one positive finite budgetTextureMB per QualityProfile.asset tier (Low, Medium, High, Ultra); "
                     "every nonempty material base-map path must be present in the texture inventory; "
+                    "each texture inventory path must occur once; "
                     "every est_android_bytes value must be a nonnegative Int64; "
                     "eff_w and eff_h must be positive JSON integers; "
                     "ASTC formats must name a block size supported by Unity; "
                     "unique textures of corridor materials, estimated Android memory (importer max size and format, mips) vs each tier's budget (the same world texture set serves every tier); no texture above "
                     f"{TEX_MAX_DIM} px; no uncompressed texture above {UNCOMPRESSED_MIN_DIM} px. Scope: corridor only, not the whole region and not the truck",
             "textures": len(tex), "estimated_mb": round(total, 1), "per_tier": per_tier, "tier_errors": tier_errors,
+            "estimated_mb_complete": not (duplicate_paths or missing_base_maps or texture_byte_errors),
+            "duplicate_texture_paths": [{"path": path, "indices": indices} for path, indices in duplicate_paths.items()],
             "missing_base_maps": missing_base_maps, "texture_byte_errors": texture_byte_errors,
             "texture_dimension_errors": texture_dimension_errors,
             "texture_format_errors": texture_format_errors,
@@ -1058,7 +1065,11 @@ def write_md(res: dict, out: Path):
                 L.append(f"- FAIL {r['name']}: {r['mean']} texel/m (min {r['min']}, max {r['max']}, {r['area_m2']} m2)")
             L += ["", "Largest by area:"] + [f"- {r['name']}: {r['mean']} texel/m, {r['area_m2']} m2" for r in c["all"][:8]]
         elif k == "textures_within_budget":
-            L += [f"{c['textures']} textures, estimated {c['estimated_mb']} MB on Android.", ""]
+            estimate = "estimated" if c["estimated_mb_complete"] else "incomplete estimate:"
+            L += [f"{c['textures']} textures, {estimate} {c['estimated_mb']} MB on Android.", ""]
+            for r in c["duplicate_texture_paths"]:
+                entries = ", ".join(f"textures[{index}]" for index in r["indices"])
+                L.append(f"- FAIL duplicate texture path `{r['path']}`: {entries}. All rows excluded from the byte estimate.")
             for r in c["missing_base_maps"]:
                 L.append(f"- FAIL {r['name']}: base map `{r['path']}` missing from texture inventory.")
             for r in c["texture_byte_errors"]:
@@ -1069,7 +1080,11 @@ def write_md(res: dict, out: Path):
             for r in c["texture_format_errors"]:
                 L.append(f"- FAIL textures[{r['index']}] (`{r['path']}`): `format` `{r['format']!r}`: {r['reason']}.")
             L += [f"- FAIL {error}" for error in c["tier_errors"]]
-            L += [f"- {t['tier']}: {t['corridor_textures_mb']} MB vs budget {t['budget_mb']} MB: {t['status']}" for t in c["per_tier"]]
+            if c["duplicate_texture_paths"]:
+                L += [f"- {t['tier']}: {t['status']} due to duplicate texture paths "
+                      f"(budget {t['budget_mb']} MB)." for t in c["per_tier"]]
+            else:
+                L += [f"- {t['tier']}: {t['corridor_textures_mb']} MB vs budget {t['budget_mb']} MB: {t['status']}" for t in c["per_tier"]]
             L.append(f"- over {TEX_MAX_DIM} px: {len(c['over_max_dim'])}; uncompressed large: {c['uncompressed_large_count']}")
             L += [f"- FAIL `{t['path']}`: {t['size']} exceeds {TEX_MAX_DIM} px." for t in c["over_max_dim"]]
             L += [f"- FAIL `{t['path']}`: uncompressed {t['size']} {t['format']} exceeds {UNCOMPRESSED_MIN_DIM} px."
