@@ -6845,3 +6845,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zapisano WYNIKI.md z kryterium odbioru i propozycją wiersza B-956. Obejrzano planszę sondy i 8 archiwalnych kadrów High clear/overcast z fali 19.
 - Następny krok: `Copy-Item -Path 'artifacts/codex-b956-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b956-s25' -Recurse`, potem porównać SHA-256 i cele linków raportu.
+
+- Krok 6. Skopiowano raport i dowody do centralnych artefaktów. Potwierdzono SHA-256 15 plików, 13 odnośników, zwolnienie slotu heavy i zakres trzech plików w Git.
+- Następny krok dla lidera po publikacji #12 i zebraniu bazy PNG: `git merge --no-ff codex-b956-s25`, potem `pwsh -NoProfile -File tests/scripts/test-windscreen-s24.ps1` i VQA High clear/overcast według WYNIKI.md.
