@@ -203,6 +203,92 @@ def glb_bytes(layout, binary, *, bin_length=None, tail=b""):
     return struct.pack("<4sII", b"glTF", 2, 12 + len(chunks)) + chunks
 
 
+def write_panel_library(path, panels):
+    layout, _ = shadow_probe([(name, (4,)) for name, *_ in panels])
+    layout["accessors"].clear()
+    layout["bufferViews"].clear()
+    binary = bytearray()
+    for index, (_, width, height, depth) in enumerate(panels):
+        layout["bufferViews"].append({"buffer": 0, "byteOffset": len(binary), "byteLength": 72})
+        layout["accessors"].append({"bufferView": index, "componentType": 5126, "type": "VEC3", "count": 6})
+        layout["meshes"][index]["primitives"][0]["attributes"]["POSITION"] = index
+        binary.extend(struct.pack("<18f", 0, 0, 0, width, 0, 0, width, height, depth,
+                                  0, 0, 0, width, height, depth, 0, height, depth))
+    layout["buffers"][0]["byteLength"] = len(binary)
+    path.write_bytes(glb_bytes(layout, binary))
+
+
+@pytest.mark.parametrize(
+    "dimensions, status, samples, first, resolved, code",
+    [
+        ((0.202, 0.6, 0.025), "measured", 4, "measured", 0.723, 0),
+        ((0.202, 0.6, 0.002), "incomplete", 3, "raster_empty", 0.899, 2),
+        ((0.202, 0.6, 0), "measured", 3, "no_projection", 0.899, 0),
+        ((0.002, 0.002, 0.001), "no_measurement", 0, "raster_empty", None, 2),
+        ((1e-8, 1e-8, 1e-8), "no_measurement", 0, "raster_empty", None, 2),
+    ],
+    ids=["control", "partial", "edge-on", "subcell", "below-raster-cutoff"],
+)
+@pytest.mark.parametrize("check", [False, True])
+def test_azimuth_coverage(tmp_path, monkeypatch, capsys, dimensions, status, samples, first, resolved, code, check):
+    source = tmp_path / "panel.glb"
+    report = tmp_path / "audit.json"
+    write_panel_library(source, [("plate_probe", *dimensions)])
+    report.write_text('{"prototypes": [{"name": "stale"}]}', encoding="utf-8")
+    args = ["audit", "--out", str(report), "--glb", str(source)]
+    monkeypatch.setattr(sys, "argv", args + (["--check"] if check else []))
+
+    if code == 2 and (check or not samples):
+        with pytest.raises(SystemExit) as exc:
+            thin_shadow_audit.main()
+        assert exc.value.code == 2
+        stderr = capsys.readouterr().err
+        assert str(source) in stderr
+        assert "prototype 'plate_probe'" in stderr
+        assert "0 deg raster_empty" in stderr
+    else:
+        assert thin_shadow_audit.main() == 0
+        if first != "measured":
+            assert f"0 deg {first}" in capsys.readouterr().out
+
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == status
+    row, = data["prototypes"]
+    assert row["name"] == "plate_probe"
+    assert row["measurement_status"] == status
+    assert row["median_sample_count"] == samples
+    assert row["resolved"] == resolved
+    assert [entry["azimuth_deg"] for entry in row["azimuths"]] == [0, 45, 90, 135]
+    assert row["azimuths"][0]["status"] == first
+    assert sum(entry["raster_pixels"] > 0 for entry in row["azimuths"]) == samples
+    if not samples:
+        assert row["shadow_width_m"] is None
+        assert row["survive_bias"] is None
+
+
+def test_check_preserves_mixed_library_results(tmp_path, monkeypatch):
+    source = tmp_path / "mixed.glb"
+    report = tmp_path / "audit.json"
+    write_panel_library(source, [
+        ("partial_plate", 0.202, 0.6, 0.002),
+        ("complete_plate", 0.202, 0.6, 0.025),
+        ("subcell_plate", 0.002, 0.002, 0.001),
+    ])
+    monkeypatch.setattr(sys, "argv", ["audit", "--out", str(report), "--glb", str(source), "--check"])
+
+    with pytest.raises(SystemExit) as exc:
+        thin_shadow_audit.main()
+
+    assert exc.value.code == 2
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "incomplete"
+    assert [(row["name"], row["measurement_status"], row["resolved"]) for row in data["prototypes"]] == [
+        ("partial_plate", "incomplete", 0.899),
+        ("complete_plate", "measured", 0.723),
+        ("subcell_plate", "no_measurement", None),
+    ]
+
+
 @pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
 @pytest.mark.parametrize("prior_report", [False, True], ids=["fresh", "rerun"])
 @pytest.mark.parametrize(
@@ -848,6 +934,9 @@ def test_check_uses_unrounded_measurements(
     monkeypatch.setattr(thin_shadow_audit, "load_glb", lambda path: probe)
     monkeypatch.setattr(thin_shadow_audit, "measure", lambda *_: {
         "width": width, "survive_bias": 0.5, "resolved": resolved,
+        "median_sample_count": 4,
+        "azimuths": [{"azimuth_deg": az, "status": "measured", "raster_pixels": 1}
+                     for az in thin_shadow_audit.AZIMUTHS],
     })
     monkeypatch.setattr(sys, "argv", ["audit", "--out", str(report), "--check"])
 

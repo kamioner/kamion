@@ -260,11 +260,18 @@ def triangle_positions(js, bin0, primitives):
     return np.concatenate(tris)
 
 
-def silhouette(tris, az_deg):
-    """Ground-plane shadow mask (bool raster, CELL) of triangles (n, 3, 3), y up."""
+def _rasterize_silhouette(tris, az_deg):
     el, az = math.radians(SUN_ELEV_DEG), math.radians(az_deg)
     k = 1.0 / math.tan(el)
-    dx, dz = math.cos(az) * k, math.sin(az) * k
+    dx = 0.0 if az_deg % 180 == 90 else math.cos(az) * k
+    dz = 0.0 if az_deg % 180 == 0 else math.sin(az) * k
+    # The projected determinant comes from the triangle normal and projection direction.
+    # Test cancellation at float precision independently of the raster's cell cutoff.
+    first, second, third = tris.transpose(1, 0, 2)
+    normal = np.cross(second - first, third - first)
+    terms = normal * (dx, -1.0, dz)
+    tolerance = 4 * np.finfo(terms.dtype).eps * np.abs(terms).sum(axis=1)
+    has_projection = bool(np.any(np.abs(terms.sum(axis=1)) > tolerance))
     p = np.stack([tris[..., 0] + tris[..., 1] * dx, tris[..., 2] + tris[..., 1] * dz], axis=-1)   # (n, 3, 2)
     lo = p.reshape(-1, 2).min(0) - 4 * CELL
     hi = p.reshape(-1, 2).max(0) + 4 * CELL
@@ -282,16 +289,25 @@ def silhouette(tris, az_deg):
         l2 = ((c[1] - a[1]) * (xs - c[0]) + (a[0] - c[0]) * (ys - c[1])) / den
         inside = (l1 >= -1e-6) & (l2 >= -1e-6) & (l1 + l2 <= 1 + 1e-6)
         mask[y0:y1, x0:x1] |= inside
+    return mask, has_projection
+
+
+def silhouette(tris, az_deg):
+    """Ground-plane shadow mask (bool raster, CELL) of triangles (n, 3, 3), y up."""
+    mask, _ = _rasterize_silhouette(tris, az_deg)
     return mask
 
 
 def measure(tris, texel_m, normal_bias):
     out = {"width": [], "survive_bias": [], "resolved": []}
+    azimuths = []
     r_bias = normal_bias * texel_m / CELL
     r_open = texel_m / CELL          # opening radius 1 texel = features >= 2 texels wide survive
     for az in AZIMUTHS:
-        m = silhouette(tris, az)
-        area = m.sum()
+        m, has_projection = _rasterize_silhouette(tris, az)
+        area = int(m.sum())
+        status = "measured" if area else "raster_empty" if has_projection else "no_projection"
+        azimuths.append({"azimuth_deg": az, "status": status, "raster_pixels": area})
         if area == 0:
             continue
         dt = ndimage.distance_transform_edt(m)
@@ -304,7 +320,8 @@ def measure(tris, texel_m, normal_bias):
             opened = ndimage.distance_transform_edt(~eroded) <= r_open
             resolved = float((opened & m).sum()) / area
         out["resolved"].append(resolved)
-    return {k: float(np.median(v)) if v else 0.0 for k, v in out.items()}
+    return {**{k: float(np.median(v)) if v else None for k, v in out.items()},
+            "median_sample_count": len(out["resolved"]), "azimuths": azimuths}
 
 
 def join_negative_float_options(argv):
@@ -335,7 +352,8 @@ def main():
     ap.add_argument("--texel", type=float, default=0.078, help="Low main-light shadow texel [m] (ESTIMATED, ADR 0240)")
     ap.add_argument("--normal-bias", type=float, default=1.0, help="tier shadowNormalBias [texels]")
     ap.add_argument("--only", default="")
-    ap.add_argument("--check", action="store_true", help="exit 1 on disagreements or 2 if no prototypes were measured")
+    ap.add_argument("--check", action="store_true",
+                    help="exit 1 on disagreements or 2 if measurements are missing or incomplete")
     a = ap.parse_args(join_negative_float_options(sys.argv[1:]))
     if not math.isfinite(a.texel) or a.texel <= 0:
         ap.error("--texel: expected a finite number > 0")
@@ -384,23 +402,48 @@ def main():
 
     missing_thin = []
     unexpected_thin = []
+    coverage_errors = []
     for name, tris in geometry:
         size = (tris.reshape(-1, 3).max(0) - tris.reshape(-1, 3).min(0)).tolist()
         m = measure(tris, a.texel, a.normal_bias)
         thin = bool(is_thin(name, size))
-        if a.check:
+        samples = m["median_sample_count"]
+        missing = [az for az in m["azimuths"] if az["status"] != "measured"]
+        raster_missing = [az for az in missing if az["status"] == "raster_empty"]
+        status = "measured"
+        if not samples:
+            status = "no_measurement"
+        elif raster_missing:
+            status = "incomplete"
+        if a.check and status == "measured":
             # Unresolvable shadows must be thin. Clearly resolvable, wide shadows must cast.
             if m["resolved"] < 0.70 and not thin:
                 missing_thin.append(name)
             if m["resolved"] >= 0.90 and m["width"] >= 0.20 and thin and name not in FAMILY_EXCEPTIONS:
                 unexpected_thin.append(name)
-        rows.append({"name": name, "tris": int(len(tris)), "bbox_m": [round(s, 3) for s in size], "rod_width_m": round(rod_width(size), 3),
-                     "shadow_width_m": round(m["width"], 3), "survive_bias": round(m["survive_bias"], 3),
-                     "resolved": round(m["resolved"], 3), "thin": thin})
-        r = rows[-1]
+        r = {"name": name, "tris": int(len(tris)), "bbox_m": [round(s, 3) for s in size],
+             "rod_width_m": round(rod_width(size), 3), "thin": thin, "measurement_status": status,
+             "median_sample_count": samples, "azimuths": m["azimuths"]}
+        for field, metric in (("shadow_width_m", "width"), ("survive_bias", "survive_bias"), ("resolved", "resolved")):
+            r[field] = round(m[metric], 3) if samples else None
+        rows.append(r)
+        summary = (f"w {r['shadow_width_m']:5.3f} bias {r['survive_bias']:4.2f} res {r['resolved']:4.2f}"
+                   if samples else "w n/a bias n/a res n/a")
+        coverage = f"{samples}/{len(m['azimuths'])} rasterized ({status})"
+        if missing:
+            coverage += ": " + ", ".join(f"{az['azimuth_deg']} deg {az['status']}" for az in missing)
+        if not samples or (a.check and raster_missing):
+            coverage_errors.append(f'GLB "{a.glb}", prototype {name!r}: {coverage}')
         print(f"{r['name']:28s} tris {r['tris']:5d} bbox {r['bbox_m'][0]:6.2f} {r['bbox_m'][1]:6.2f} {r['bbox_m'][2]:6.2f} rod {r['rod_width_m']:5.2f} "
-              f"w {r['shadow_width_m']:5.3f} bias {r['survive_bias']:4.2f} res {r['resolved']:4.2f} {'THIN' if r['thin'] else ''}", flush=True)
-    report["measurement_status"] = "measured" if rows else "no_measurement"
+              f"{summary} {'THIN ' if thin else ''}{coverage}", flush=True)
+    if not any(r["median_sample_count"] for r in rows):
+        report["measurement_status"] = "no_measurement"
+    elif all(r["measurement_status"] == "measured" for r in rows):
+        report["measurement_status"] = "measured"
+    else:
+        report["measurement_status"] = "incomplete"
+    if rows and report["measurement_status"] != "measured":
+        report.update(glb=a.glb, only=a.only)
     if not rows:
         report["glb"] = a.glb
         report["only"] = a.only
@@ -408,6 +451,8 @@ def main():
         report["excluded_prototypes"] = excluded
     write_report(out, report)
 
+    if coverage_errors:
+        ap.error("\n".join(coverage_errors))
     if a.check:
         if not rows:
             reason = (f"all {excluded} matching LOD0 prototypes excluded by audit scope"

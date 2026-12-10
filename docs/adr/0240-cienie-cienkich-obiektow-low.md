@@ -104,3 +104,15 @@ prymitywu i akcesora. [Specyfikacja glTF 2.0](https://registry.khronos.org/glTF/
 W B-918 audyt sprawdza także, czy wymagane `attributes.POSITION` i opcjonalne `indices` wskazują całkowity
 indeks z zakresu tablicy `accessors`. Wadliwe odwołanie kończy przebieg kodem 2 i zastępuje raport
 wynikiem `no_measurement` z pustą listą prototypów. Diagnostyka podaje pole i jego wartość albo brak pola.
+
+## Pokrycie azymutów w audycie offline (B-970)
+
+`azimuths` podaje status i liczbę pikseli dla każdego azymutu prototypu. `no_projection` oznacza zerowe pole
+geometryczne rzutu, a `raster_empty` dodatnie pole bez próbek w rastrze. `median_sample_count` podaje liczbę
+azymutów użytych do mediany. Zmierzona sylwetka z pustą erozją wnosi do mediany `resolved` równe 0.
+
+Przy co najmniej jednej próbce i statusie `raster_empty` prototyp ma status `incomplete`. Mediany pozostają
+w JSON, a `--check` zwraca kod 2. Geometryczny brak rzutu dla pojedynczych azymutów pozwala ocenić
+pozostałe kierunki. Przy zerowej liczbie próbek prototyp ma status `no_measurement`, metryki `null`
+i audyt zwraca kod 2 także w trybie zwykłym. W bibliotece mieszanej raport zachowuje metryki wszystkich
+prototypów z próbkami. Kod 1 oznacza niezgodność z regułą cienkich casterów przy wystarczających danych.
