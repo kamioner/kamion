@@ -6647,3 +6647,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 273, krok 1. Zweryfikowano gałąź codex-backlog-r273-s25, instrukcje, raport 272 oraz kontrakty ADR 0060 i 0266. Do sondy wybrano pomiar szarego PNG żywopłotu i kontrolę czasu skrótu restartu.
 - Następny krok po zapisaniu sondy: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r273-s25/proba.py
+
+- Runda 273, krok 2. Sonda 12 wywołań potwierdziła B-944 w High clear i overcast oraz B-945 na parze syntetycznej z ADR 0266. Utworzono cztery PNG 946 × 334 px.
+- Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
