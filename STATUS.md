@@ -6371,3 +6371,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b911-s25/plansze.py`.
 - Krok 6. Zweryfikowano 94 zgodne SHA-256 wejść przed/po i diagnostykę wszystkich ośmiu powtórzeń. Obejrzano cztery plansze High clear/overcast z archiwalnym tłem i wynikami syntetycznymi.
 - Następny krok po zapisaniu raportu: `Copy-Item -Path 'artifacts/codex-b911-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b911-s25' -Recurse -Force`.
+- Krok 7. Opublikowano WYNIKI.md i dowody centralnie. Zweryfikowano SHA-256 272 plików i 17 linków raportu. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `git show de78c71c3 -- tools/pcperf`, powtórzenie analizy zapisanej serii D83 i pętla High clear/overcast po sprawdzeniu PHONE_RUN i zajęciu slotu według WYNIKI.md.
