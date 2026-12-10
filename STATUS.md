@@ -6715,7 +6715,10 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zmianie pomiaru: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py`.
 
 - B-949, krok 2. N-2 zaokrągla próbki w uint32 i konwertuje je do RGB8 przed resamplingiem. Dodano regresje czerni, bieli, granic zaokrąglenia oraz kopii i różnicy L8/L16. Uruchomiono zestawy N-2/GIS, perf i audio.
-- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b949-s25/porownaj.py artifacts/codex-b949-s25` i oględziny High clear oraz overcast.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b949-s25/porownaj.py artifacts/codex-b949-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r277-s25/proba.py` i oględziny High clear oraz overcast.
 
 - B-949, krok 3. Sonda na tych samych wejściach potwierdziła równość pełnych statystyk RGB8/L8/L16 oraz kod 2 dla kopii L8/L16. Obejrzano oba PNG. p10 L16 po poprawce 38,43% clear i 28,63% overcast, zamiast 100%. Perf 298/298.
 - Następny krok: `Get-Content artifacts/codex-b949-s25/testy-n2-gis.log,artifacts/codex-b949-s25/testy-audio.log -Tail 10`, potem zweryfikować kopie centralnych artefaktów.
+
+- B-949, krok 4. N-2 i GIS 155/155, perf 298/298, audio 722/722 z jednym ostrzeżeniem okna Welcha. Raport i dowody opublikowano, 75 kopii zweryfikowano po SHA-256 i sprawdzono 10 odnośników. Unity i kafle: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b949-s25`, potem kontrola High clear/overcast według `artifacts/codex-b949-s25/WYNIKI.md`.
