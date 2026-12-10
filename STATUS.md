@@ -6326,3 +6326,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b905-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`
 - Krok 6. Opublikowano WYNIKI.md i dowody. Zgodne SHA-256 dla 84 plików, wszystkie 16 linków działają. Odbiór offline PASS. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b905-odbior`, następnie pętla High clear/overcast z WYNIKI.md.
+
+## codex-b907-s25
+- Krok 1. Przeczytano zasady, ADR 0074, HANDOVER i raport rundy 254. B-609 chroni przed brakiem obrazu, a odczyt indeksu wciąż może przerwać montaż. Nie znaleziono wdrożenia B-907.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b907-s25/proba.py przed`
