@@ -6391,3 +6391,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, standard 06, raport rundy 258 i ADR dotyczące narzędzi odbiorowych. Stan bazowy f683575af, czysta gałąź zadania.
 - Następny krok: `rg -n '^(def |class )' scripts/g3_poses.py scripts/map-audit-near.py tools/pcperf/startup_trace.py`.
+
+- Krok 2. Odtworzono dwie luki. Gate 3 zalicza sześć niespójnych lub niepełnych deklaracji tieru. Oba polecenia audytu przerywają partię przy pustym E i NaN, zostawiając 0 albo 1 JPEG zależnie od kolejności.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_g3_poses.py tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
