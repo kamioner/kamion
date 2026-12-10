@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 import rasterio
 from PIL import Image, ImageDraw
-from rasterio.transform import from_origin
+from rasterio.transform import Affine, from_origin
 
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/map-audit-sheets.py"
@@ -925,8 +925,19 @@ def test_ortho_rotation_preserves_bicubic_for_full_coverage():
     np.testing.assert_array_equal(panel, expected)
 
 
-@pytest.mark.parametrize("crs", ["EPSG:3857", None])
-def test_ortho_commands_reject_wrong_crs_and_keep_published_jpegs(crs, tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize(
+    ("crs", "grid"),
+    [
+        pytest.param("EPSG:3857", Affine.scale(0.5, -0.5), id="wrong-crs"),
+        pytest.param(None, Affine.scale(0.5, -0.5), id="missing-crs"),
+        pytest.param("EPSG:2180", Affine.scale(0.25, -1), id="rectangular"),
+        pytest.param("EPSG:2180", Affine.rotation(10) @ Affine.scale(0.5, -0.5), id="rotated"),
+        pytest.param("EPSG:2180", Affine(0.5, 0.1, 0, 0, -0.5, 0), id="sheared"),
+        pytest.param("EPSG:2180", Affine.scale(0.5, 0.5), id="south-up"),
+        pytest.param("EPSG:2180", Affine.scale(-0.5, -0.5), id="west-up"),
+    ],
+)
+def test_ortho_commands_reject_invalid_rasters_and_keep_published_jpegs(crs, grid, tmp_path, monkeypatch, capsys):
     cameras = tmp_path / "cameras"
     cameras.mkdir()
     (cameras / "audit_cameras.index.csv").write_text(
@@ -940,17 +951,20 @@ def test_ortho_commands_reject_wrong_crs_and_keep_published_jpegs(crs, tmp_path,
     for camera in ("au_road", "au_top"):
         Image.new("RGB", (480, 270), (83, 97, 112)).save(tmp_path / f"{camera}.png")
 
-    def write_raster(name, raster_crs):
+    origin = Affine.translation(777995 - 128, 596223 + 128)
+
+    def write_raster(name, raster_crs, transform):
         path = tmp_path / name
         with rasterio.open(
             path, "w", driver="GTiff", width=512, height=512, count=3, dtype="uint8",
-            crs=raster_crs, transform=from_origin(777995 - 128, 596223 + 128, 0.5, 0.5),
+            crs=raster_crs, transform=transform,
         ) as dataset:
             dataset.write(np.full((3, 512, 512), 110, dtype=np.uint8))
         return path
 
-    valid = write_raster("valid.tif", "EPSG:2180")
-    invalid = write_raster("invalid.tif", crs)
+    valid = write_raster("valid.tif", "EPSG:2180", origin @ Affine.scale(0.5, -0.5))
+    invalid_transform = origin @ grid
+    invalid = write_raster("invalid.tif", crs, invalid_transform)
 
     def invoke(command, raster):
         main = runpy.run_path(str(SCRIPT))["main"]
@@ -970,12 +984,18 @@ def test_ortho_commands_reject_wrong_crs_and_keep_published_jpegs(crs, tmp_path,
                 for p in tmp_path.glob("*/*.jpg")}
 
     def check_rejection(command):
-        code, messages = invoke(command, invalid)
+        with monkeypatch.context() as patch:
+            patch.setattr(rasterio.windows, "from_bounds", lambda *_: pytest.fail("invalid raster reached cropping"))
+            code, messages = invoke(command, invalid)
         assert code == 1
         assert not messages.out
         assert messages.err.startswith(f"{command}: ")
         assert str(invalid) in messages.err
-        assert f"has CRS {crs or 'missing'}; expected EPSG:2180" in messages.err
+        if crs == "EPSG:2180":
+            assert str(tuple(invalid_transform)[:6]) in messages.err
+            assert "expected a north-up grid with square pixels and no rotation or shear" in messages.err
+        else:
+            assert f"has CRS {crs or 'missing'}; expected EPSG:2180" in messages.err
 
     for command in ("montage", "ortho"):
         check_rejection(command)
