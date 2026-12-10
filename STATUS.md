@@ -6987,3 +6987,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
 - Perf z katalogu tools/perf zaliczyło 298/298, kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r294-s25/proba.py' --archive 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r209-s25/dowody/gate3/kontrola' --output artifacts/codex-b975-s25/dowody/po --expect corrected`.
+- Sonda High clear/overcast po zmianie zwróciła FAIL dla 3/3 błędnych wariantów. JSON i Markdown wykazały 1/1/2 grupy. Wszystkie 12/12 plansz zachowały SHA-256, 4/4 ekspozycje i 2/2 pary w każdej próbie.
+- Następny krok: `Get-Content artifacts/codex-b975-s25/dowody/porownanie.log`, obejrzenie PNG i publikacja WYNIKI.md w katalogu artefaktów.
