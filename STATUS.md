@@ -6920,3 +6920,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odtworzono dwie luki. B-969 przy podmianie samej maski zachowuje kod 0 i dwa pomiary. B-970 zwraca kod 0 z pomiarem 3/4 i 0/4 azymutów, oba oznaczone jako measured. Indeks deduplikacji obejmuje wszystkie rundy 10–289.
 - Następny krok: $('')& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py$('').
 
+
+- Obejrzano cztery PNG High clear/overcast z archiwum i sondy. Testy: 333 PASS/73,44 s, w tym cztery bramki GIS. WYNIKI.md i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 73 plików i cele 22 linków. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r290-s25/WYNIKI.md' -Encoding utf8`, zlecić B-969 i B-970 na oddzielne gałęzie i wykonać kontrolę na istniejącym imporcie według raportu.
+
