@@ -6386,3 +6386,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b912-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b912-s25' -Recurse -Force`.
 - Krok 6. Opublikowano WYNIKI.md z planszami i dowodami. Zweryfikowano SHA-256 174 plików oraz 16 odnośników. Odbiór offline PASS. Świeże kadry i audyt na imporcie #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b912-odbior`, następnie audyt i visual-QA według WYNIKI.md.
+
+## codex-b915-s25 · B-915
+
+- Krok 1. Sprawdzono zasady, raport rundy 258, ADR 0010/0291, HANDOVER, raporty i kod. B-915 występuje jako zgłoszenie. Plan porównuje trzy flagi jazdy, a player rozpoznaje cztery konfiguracje naczepy i ich aliasy.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py -k trailer`.
