@@ -6600,3 +6600,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md z kryterium offline, propozycjami wierszy i kontrolą lidera. Zweryfikowano SHA-256 13 plików oraz 13 odsyłaczy. Świeże Unity i menu Win64: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b936-s25`, potem powtórzyć sondę i sprawdzić menu według WYNIKI.md.
+
+## codex-b939-s25 — B-939, liczniki usterek osadzenia Gate 3
+
+- Krok 1. Sprawdzono instrukcje, ADR 0103 i 0111, HANDOVER, raporty i historię kodu. Runda 270 odtworzyła B-939. Bieżący kod nadal sumuje liczniki usterek przed walidacją.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_ground_coverage.py -k invalid_defect`.
