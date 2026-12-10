@@ -6876,3 +6876,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Skaner sprawdza szerokość każdego niepustego rekordu przed mapowaniem. ADR 0145 opisuje diagnostykę. Testy skanera: 61 zaliczonych.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie testy GIS i perf oraz sonda CLI przed i po.
+
+- Krok 4. Sonda przed/po potwierdziła kody osobnych prób i zawartość partii mieszanej: 5 → 3 wiersze przejazdów, 1 → 3 diagnostyki, poprawny pisk 1,00. GIS 77/77, perf 298/298. Obejrzano dwie plansze CLI i cztery archiwalne plansze High; zgadza się SHA-256 ośmiu kadrów źródłowych.
+- Następny krok: `Get-Content artifacts/codex-b960-s25/dowody/pytest-audio.log -Tail 10`, potem uzupełnić i skopiować raport.
