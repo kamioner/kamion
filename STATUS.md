@@ -6623,3 +6623,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-940, krok 2. Próba bazowa zakończona: 18 wywołań CLI. Wszystkie 4 podmiany L/LA z paletą miały kod 0 i pokrycie 2/2. Wadliwe CRC wykryto w obu pogodach.
 - Następny krok po dopisaniu testów: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_png_structure.py -k grayscale`.
+
+- B-940, krok 3. Regresja odtworzona w pytest dla wszystkich 7 par typu i głębi. Poprawne szare PNG i diagnostyka uszkodzonego CRC przeszły przed ostatnią asercją.
+- Następny krok po poprawce: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.

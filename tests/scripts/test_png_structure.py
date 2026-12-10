@@ -183,6 +183,24 @@ def test_accepts_optional_palette_before_image_data(color, size):
     validate_png_chunks(io.BytesIO(png[:offset] + palette + png[offset:]))
 
 
+@pytest.mark.parametrize(("color", "depth"), [
+    (0, 1), (0, 2), (0, 4), (0, 8), (0, 16), (4, 8), (4, 16),
+])
+def test_grayscale_rejects_palette_after_checking_crc(color, depth):
+    channels = 1 if color == 0 else 2
+    row_size = 1 + (3 * channels * depth + 7) // 8
+    png = _png([compress(bytes(2 * row_size))], color=color, depth=depth).getvalue()
+    validate_png_chunks(io.BytesIO(png))
+
+    offset = len(PNG_SIGNATURE) + 12 + 13
+    palette = _chunk(b"PLTE", bytes(6))
+    bad_crc = palette[:-1] + bytes([palette[-1] ^ 1])
+    with pytest.raises(ValueError, match="PNG PLTE chunk CRC mismatch"):
+        validate_png_chunks(io.BytesIO(png[:offset] + bad_crc + png[offset:]))
+    with pytest.raises(ValueError, match=rf"PNG PLTE chunk is forbidden for grayscale color type {color}\b"):
+        validate_png_chunks(io.BytesIO(png[:offset] + palette + png[offset:]))
+
+
 def _png_with_palette(color, depth, length):
     channels = {2: 3, 3: 1, 6: 4}[color]
     row_size = 1 + (3 * channels * depth + 7) // 8
