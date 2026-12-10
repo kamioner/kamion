@@ -6859,3 +6859,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda przed/po w Low clear i overcast dała po poprawce identyczne JPG dla obu symulowanych HEAD. `-Before` pokazuje osobny SHA. Kopia archiwum B-904 dała 4 identyczne JPG i 4 zachowane SHA-256 PNG. Obejrzano obrazy sondy, porównania `-Before` i archiwum High w obu pogodach.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie pytest z `tools/perf` i publikacja WYNIKI.md.
+
+- Krok 5. Perf 298 i audio 722 zaliczone. Audio zwróciło jedno ostrzeżenie o długości okna Welcha. WYNIKI.md i dowody opublikowano centralnie. Zweryfikowano SHA-256 59 plików i cele 16 odnośników. Odbiór Unity #12 pozostaje UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b958-s25/WYNIKI.md' -Encoding utf8`, potem zebrać bazę przed integracją i wykonać kontrolę Low SBS oraz High clear/overcast według raportu.
