@@ -6446,3 +6446,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda na archiwalnych High clear i overcast zaliczyła 20 uruchomień CLI. Przy różnicy 770 próbek wynik wyniósł 1296 → 0 px w obu pogodach. Obejrzano cztery plansze PNG. Druga kamera zachowała 2334 px clear i 1988 px overcast oraz pozostałe metryki.
 - Następny krok: odczytać `Get-Content artifacts/codex-b919-s25/dowody/pytest*.log -Tail 4`, zapisać WYNIKI.md i skopiować dowody do centralnych artifacts.
+
+- Krok 5. Zaliczone 167 testów pomiaru A/B i wymaganych czterech bramek GIS oraz 288 testów perf. Zestaw audio przez zlecony skrypt jest w toku.
+- Następny krok: `Get-Content artifacts/codex-b919-s25/dowody/pytest-audio.log -Tail 10`, uzupełnić WYNIKI.md i opublikować kopię dowodów w katalogu zadania.
