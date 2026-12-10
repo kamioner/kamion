@@ -355,7 +355,7 @@ def test_plan_compares_refresh_rate_as_hz(tmp_path, monkeypatch, capsys, left, r
         run = f"d3d{api}"
         write_report(tmp_path, run, f"Direct3D{api}", p99, verdict, build_label="abc",
                      display_settings={**DISPLAY, "refreshRateHz": hz})
-        write_meta(tmp_path, run, {"arguments": SCENE["arguments"] + DRIVE_ARGS,
+        write_meta(tmp_path, run, {"arguments": [*SCENE["arguments"], *DRIVE_ARGS, "-trailer", "solo"],
                                    "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
@@ -667,13 +667,14 @@ def test_plan_ignores_duplicate_metadata_keys_outside_checked_fields(tmp_path, m
     write_report(tmp_path, "d3d11-30", "Direct3D11", 33, target_fps=30, build_label="abc")
     write_report(tmp_path, "d3d12-30", "Direct3D12", 33, target_fps=30, build_label="abc")
     for run in ("d3d11-30", "d3d12-30"):
-        write_meta(tmp_path, run, b'{"arguments":[],"arguments":null}')
+        write_meta(tmp_path, run, b'{"extra":0,"extra":1}')
 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
 
     assert code == 0
     assert "powielone pole" not in output
     assert "Pokrycie trybu 30 FPS: Direct3D11=1, Direct3D12=1. komplet." in output
+    assert "dla 30 FPS, -trailer: UNVERIFIED." in output
     assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
 
 
@@ -914,6 +915,66 @@ def test_plan_compares_drive_declarations_within_each_fps_mode(tmp_path, monkeyp
     assert code == 2
     assert "(d3d12-1000, 1000 FPS): powtórzona flaga -speed" in output
     assert "dla 60 FPS, -speed: ZGODNE. 50.0." in output
+
+
+@pytest.mark.parametrize(("left", "right", "code", "diagnostic"), [
+    (["-trailer", "solo"], ["-trailer", "40t"], 2, "NIEZGODNE"),
+    (["-trailer", "solo"], [], 2, "NIEZGODNE"),
+    ([], [], 0, "UNVERIFIED"),
+    (["-trailer", "solo"], ["-trailer", " SOLO "], 0, 'ZGODNE. "solo"'),
+    (["-trailer", "40"], ["-Trailer", "40t"], 0, 'ZGODNE. "40t"'),
+    (["-trailer", "empty"], ["-trailer", "pusta"], 0, 'ZGODNE. "empty"'),
+    (["-trailer", "24"], ["-trailer", "24t"], 0, 'ZGODNE. "24t"'),
+    (["-trailer", "solo"], ["-trailer", "solo", "-Trailer", "solo"], 2, "powtórzona flaga"),
+    (["-trailer", "solo"], ["-trailer"], 2, "brak wartości"),
+    (["-trailer", "solo"], ["-trailer", None], 2, "brak wartości"),
+    (["-trailer", "solo"], ["-trailer", "-force-d3d12", None], 2, "brak wartości"),
+])
+def test_plan_compares_trailer_declarations(tmp_path, monkeypatch, capsys, left, right, code, diagnostic):
+    for api, p99, trailer in ((11, 16.67, left), (12, 26.08, right)):
+        run = f"d3d{api}"
+        write_report(tmp_path, run, f"Direct3D{api}", p99, build_label="abc")
+        write_meta(tmp_path, run, {"arguments": ["-scene", "DrivingLab", *DRIVE_ARGS, *trailer],
+                                  "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
+
+    actual, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
+
+    assert actual == code
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    assert "| 16.67 |" in output and "| 26.08 |" in output
+    if diagnostic.startswith(("powtórzona", "brak wartości")):
+        assert f"{tmp_path / 'd3d12' / 'pc-metrics-meta.json'} (d3d12, 60 FPS): {diagnostic}" in output
+        assert any(diagnostic in line and "-trailer" in line for line in output.splitlines())
+    else:
+        assert f"dla 60 FPS, -trailer: {diagnostic}" in output
+    if diagnostic == "NIEZGODNE":
+        assert 'd3d11 (Direct3D11): -trailer = "solo"' in output
+        detail = '"40t"' if right else "(brak flagi)"
+        assert f"d3d12 (Direct3D12): -trailer = {detail}" in output
+    archive_code, archive_output = run_summary(tmp_path, monkeypatch, capsys)
+    assert archive_code == 0
+    assert "-trailer" not in archive_output
+
+
+@pytest.mark.parametrize("plan", [("--expect", "60=1"), ("--expect", "60=1", "--expect", "1000=1")])
+def test_plan_compares_trailer_in_additional_fps_and_repetitions(tmp_path, monkeypatch, capsys, plan):
+    for run, api, fps, p99, trailer in (
+        ("d3d11-60", 11, 60, 16.67, "solo"),
+        ("d3d12-60", 12, 60, 17.50, "solo"),
+        ("d3d11-1000", 11, 1000, 9.40, "40"),
+        ("d3d12-1000", 12, 1000, 8.20, "40t"),
+        ("d3d12-1000-repeat", 12, 1000, 8.40, "pusta"),
+    ):
+        write_report(tmp_path, run, f"Direct3D{api}", p99, build_label="abc", target_fps=fps)
+        write_meta(tmp_path, run, {"arguments": [*SCENE["arguments"], "-trailer", trailer]})
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, *plan)
+
+    assert code == 2
+    assert 'dla 60 FPS, -trailer: ZGODNE. "solo".' in output
+    assert 'dla 1000 FPS, -trailer: NIEZGODNE.' in output
+    assert 'd3d12-1000 (Direct3D12): -trailer = "40t"' in output
+    assert 'd3d12-1000-repeat (Direct3D12): -trailer = "empty"' in output
 
 
 @pytest.mark.parametrize(("api", "counts", "missing"), [
@@ -1267,7 +1328,7 @@ def test_plan_compares_window_within_each_fps(tmp_path, monkeypatch, capsys, fie
                 run = f"{api}-{fps}-r{rep}"
                 write_report(tmp_path, run, f"Direct3D{api[-2:]}", 17.5, "FAIL" if api == "d3d12" else "PASS",
                              frames=100 + rep, build_label="abc", target_fps=fps)
-                write_meta(tmp_path, run, {**SCENE, "arguments": SCENE["arguments"] + DRIVE_ARGS,
+                write_meta(tmp_path, run, {"arguments": [*SCENE["arguments"], *DRIVE_ARGS, "-trailer", "solo"],
                                            "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
                 path = tmp_path / run / "pc-report.json"
                 report = json.loads(path.read_text(encoding="utf-8"))
