@@ -6276,3 +6276,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 2. Kandydat B-903 dotyczy pomocniczych mirror_L/R.png poza listą wyjątków N-2. Sprawdzono ADR 0060 i 0340, aktualny filtr, zapis MirrorDump i centralne raporty. B-575 dotyczy nazw głównych kamer pojazdu, B-653 porównuje filtrowane zbiory ID.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r251-s25/proba.py artifacts/codex-backlog-r251-s25/dowody/sonda 'C:/Users/matma/Documents/Claude/kamion/artifacts'`.
 
+
+- Krok 3. Odtworzono B-903. Dodanie dwóch zrzutów lusterek do obu zestawów daje 2/2 → 4/4 mierzonych ID i zachowuje kod 0. Overcast p10 przechodzi 28,52% → 27,30% przy niezmienionych kadrach świata. Dodanie tylko po jednej stronie powoduje kod 2.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
