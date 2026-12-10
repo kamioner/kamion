@@ -6508,3 +6508,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Obie luki odtworzono. Wycinek pionowy ma 279 × 339 px zamiast 781 × 360 px. Przy mieszanym API oba modele D83 nadal przyjmują 4/4 punkty. Obejrzano cztery PNG High clear/overcast z ortofoto i kadrami archiwalnymi.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r265-s25/proba.py artifacts/codex-backlog-r265-s25/dowody/potwierdzenie`.
+
+- Krok 4. Powtórzenie zachowało pomiary i skróty czterech obejrzanych plansz. Pytest z czterema zestawami budżetów GIS i dwoma zestawami narzędzi dał 334 zaliczone. WYNIKI.md i dowody skopiowano do centralnych artefaktów i sprawdzono SHA-256 oraz odsyłacze. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content -Encoding UTF8 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r265-s25/WYNIKI.md`, potem przepisać B-928 i B-929 do backlogu i zlecić na osobnych gałęziach.
