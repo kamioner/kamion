@@ -6376,3 +6376,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 257 i ADR 0010/0245. HANDOVER, raporty i historia nie pokazują wdrożenia. Gate3Audit klasyfikuje każdą instancję najwyżej raz po trafieniu. Raport sprawdza sumy prototypów i zakres chybień, lecz przyznaje wyjątki bez sprawdzenia sumy usterek względem trafień.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_ground_coverage.py -k instance_defects_fit_ground_hits`.
+- Krok 2. Regresja CLI przed poprawką: cztery sprzeczne zestawy nadal dają kod 0, obie poprawne kontrole przechodzą. Testy podstawiają starszy PASS w obu formatach i sprawdzają oba kadry High.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_ground_coverage.py`.
