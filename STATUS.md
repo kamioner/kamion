@@ -6713,3 +6713,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 278, krok 1. Sprawdzono zasady repozytorium, ADR 0010 i 0103, HANDOVER oraz 275 wcześniejszych rund. Do próby wybrano odczyt kryjących renderów L16 w `scripts/gate3_evidence.py`. B-900 dotyczy kontroli natywnego krycia.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r278-s25/proba.py artifacts/codex-backlog-r278-s25/dowody`.
+
+- Runda 278, krok 2. Pełne CLI Gate 3 na dwóch archiwalnych pogodach High przeszło z FAIL/1 na PASS/0 po zmianie głębi L8 → L16, zarówno dla ciemnych klatek, jak i kopii pogody. Obejrzano obie plansze 900 × 302 px.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_editor_renders.py tests/gate3/test_frame_exposure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
