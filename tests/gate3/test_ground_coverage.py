@@ -235,7 +235,9 @@ def test_invalid_defect_counts(audit, section, field, value):
     ground = ge.check_ground(audit)
 
     assert ground["verdict"] == "FAIL"
-    assert json.dumps(ground["defect_count_errors"]) == json.dumps({f"{section}.{field}": expected})
+    assert json.dumps(ground["defect_count_errors"], sort_keys=True) == json.dumps(
+        {f"{section}.{field}": expected}, sort_keys=True,
+    )
     assert ground["exempt_prototypes"] == []
 
 

@@ -6611,3 +6611,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Raport sprawdza cztery liczniki podsumowania i dwa w każdym prototypie przed obliczeniami. Publikuje ścieżkę, surową wartość lub brak pola i nazwę prototypu. Sonda 12 raportów przed/po potwierdziła 3 odrzucenia i zachowanie wszystkich 12 par pogodowych. Obejrzano cztery plansze High clear i overcast z archiwalnym kadrem.
 - Następny krok: `Get-Content artifacts/codex-b939-s25/pytest-gate3.log,artifacts/codex-b939-s25/pytest-gis.log,artifacts/codex-b939-s25/pytest-perf.log,artifacts/codex-b939-s25/pytest-audio.log -Tail 6`, potem opublikować WYNIKI.md.
+
+- Krok 4. Asercja regresji porównuje wartości JSON niezależnie od kolejności kluczy i nadal rozróżnia liczby od wartości logicznych. Po korekcie 51/51. GIS 77/77, tools/perf 298/298, audio 722/722 z jednym ostrzeżeniem Welch.
+- Następny krok: `Get-Content artifacts/codex-b939-s25/pytest-gate3-final.log -Tail 6`, potem skopiować gotowe WYNIKI.md i dowody do centralnych artefaktów.
