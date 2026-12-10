@@ -6294,3 +6294,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Krok 6. Pełny zestaw offline przez wgpy.cmd zaliczył 225 testów w 104,42 s (kod 0), w tym cztery wymagane pliki GIS i walidację PNG. `git diff --check d01d81d09` przeszedł.
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b903-s25/WYNIKI.md','artifacts/codex-b903-s25/dowody' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b903-s25' -Recurse`
+- Krok 7. Opublikowano WYNIKI.md i dowody w katalogu centralnym. SHA-256 zgodny dla 128 plików. Odbiór offline PASS. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b903-odbior, następnie High clear/overcast według WYNIKI.md.
