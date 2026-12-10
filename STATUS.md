@@ -6671,3 +6671,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-944, krok 2. PNG L16 zaokrąglany w pomiarze, odcisk pozostaje natywny; 45 testów żywopłotu zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie porównanie archiwalnych raportów przed/po.
+
+- B-944, krok 3. Wszystkie raporty równoważnych kadrów zgodne po zmianie; RGB bez regresji. GIS 77/77, perf 298/298, audio 722/722. Obejrzano cztery plansze High; opis i dowody w `artifacts/codex-b944-s25/WYNIKI.md`. Kafle: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b944-s25`, potem kontrola Unity według WYNIKI.md.
