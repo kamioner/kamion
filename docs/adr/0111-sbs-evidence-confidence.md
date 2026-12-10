@@ -106,3 +106,9 @@ Próbki o zbyt małym pokryciu nadal mogą otrzymać status `INSUFFICIENT_SAMPLE
 Kompozytor zapisuje `sheet_sha256` w rekordzie pary po zakodowaniu planszy PNG w katalogu tymczasowym. Eksporter sprawdza SHA-256 kopii przygotowanej do publikacji. Niezgodny lub niepoprawny zapis blokuje planszę standardową lub diagnostyczną C. Raport wskazuje przebieg, stan, kamerę i przyczynę, a przy rozbieżności podaje oba skróty. Ponowny eksport usuwa wcześniejszą publiczną kopię zablokowanego PNG.
 
 Archiwalne metryki bez pola `sheet_sha256` zachowują dostęp do planszy z `sheet_binding_status: UNVERIFIED`, jeśli przejdą kontrolę źródeł z B-806. Raport zachowuje zapisany werdykt D51 i treść recenzji. Potwierdzenie dopasowania recenzji do pikseli wymaga opublikowanej planszy ze zweryfikowanym SHA-256 oraz zgodności zdjęcia i renderu z recenzją.
+
+## Chronologia trendu SBS (B-938)
+
+Datą rundy jest najpóźniejsze przechwycenie z dostępnych stanów. Raport porównuje chwile UTC z dokładnością do siedmiu cyfr ułamka sekundy, zgodnie z zapisem producenta. Obsługuje pełne sekundy i ułamki oraz zapisy UTC `Z` i `+00:00`.
+
+Trend sąsiednich rund wymaga jednoznacznej kolejności całego zestawu. Brak przechwycenia w dostępnym stanie, brak lub błąd jego czasu albo remis dat rund daje status `chronology.status: UNDETERMINED` i wstrzymuje mediany zmian. Raport wskazuje rundy objęte problemem oraz stan i indeks przechwycenia, gdy są dostępne. Plansze, metryki, kwalifikacja rewizji i oceny D51 pozostają dostępne według swoich reguł.
