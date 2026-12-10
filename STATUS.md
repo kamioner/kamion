@@ -6324,3 +6324,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/map-audit-cameras.py --region bialystok-industrial-c --out artifacts/codex-b905-s25/dowody/po/region-c.json`
 - Krok 5. Sonda przed/po potwierdziła parametry tunelu, drogi powyżej i mostu w obu kierunkach. C: 403 → 403 kamery, JSON i CSV zgodne bajtowo. Zapisano parę kamer na grafie Kleeberga i obejrzano plansze A/B oraz archiwalne ujęcia High clear/overcast.
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b905-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`
+- Krok 6. Opublikowano WYNIKI.md i dowody. Zgodne SHA-256 dla 84 plików, wszystkie 16 linków działają. Odbiór offline PASS. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b905-odbior`, następnie pętla High clear/overcast z WYNIKI.md.
