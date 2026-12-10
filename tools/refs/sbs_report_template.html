@@ -82,7 +82,7 @@ function draw(){const r=data.runs.find(x=>x.id===$('run').value),s=r.states[$('s
 const blocked = Object.entries(s.publication_blockers);
 $('publication').replaceChildren();
 if(blocked.length){
-  const list = el('ul');
+  const list = el('ul', undefined, 'muted');
   for(const [camera, issues] of blocked){
     const pair = s.pairs.find(p => p.camera === camera);
     const digests = pair.observed_sheet_sha256
