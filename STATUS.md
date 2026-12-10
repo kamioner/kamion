@@ -6331,3 +6331,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0246, HANDOVER i raport rundy 254. W raportach oraz historii skryptu brak wdrożenia. Weryfikator nadal konwertuje `failed` przez `int(... or 0)`.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b906-s25/proba.py przed`.
+- Krok 2. Sonda przed zmianą wykonała 26 weryfikacji. Brak, null, liczba ujemna, ułamek, 0.0, false i tekst "0" zaliczały przebieg w obu pogodach. Tekst "brak" kończył się kodem 1 i tracebackiem.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_g3_poses.py`.
