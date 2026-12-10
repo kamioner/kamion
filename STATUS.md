@@ -6326,3 +6326,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b905-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`
 - Krok 6. Opublikowano WYNIKI.md i dowody. Zgodne SHA-256 dla 84 plików, wszystkie 16 linków działają. Odbiór offline PASS. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b905-odbior`, następnie pętla High clear/overcast z WYNIKI.md.
+
+## codex-b906-s25 · B-906
+
+- Krok 1. Przeczytano reguły, ADR 0246, HANDOVER i raport rundy 254. W raportach oraz historii skryptu brak wdrożenia. Weryfikator nadal konwertuje `failed` przez `int(... or 0)`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b906-s25/proba.py przed`.
+- Krok 2. Sonda przed zmianą wykonała 26 weryfikacji. Brak, null, liczba ujemna, ułamek, 0.0, false i tekst "0" zaliczały przebieg w obu pogodach. Tekst "brak" kończył się kodem 1 i tracebackiem.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_g3_poses.py`.
+- Krok 3. Walidacja wymaga nieujemnej liczby całkowitej JSON i zgodności z DONE bieżącego przebiegu. Dodatni licznik nadal dyskwalifikuje. Dodano 26 wariantów regresji CLI i opis w ADR 0246.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_g3_poses.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Pytest przez wgpy.cmd zaliczył 242 testy (kod 0), w tym cztery wymagane pliki GIS. Pominięto 6 integracji launchera wymagających hosta POSIX.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b906-s25/proba.py po`.
+- Krok 5. Sonda przed/po wykonała 52 weryfikacje CLI. Po poprawce oba poprawne zera dają kod 0, pozostałe 24 przypadki kod 6 z pełnym JSON i po 2 PNG. Zgodne SHA-256 czterech źródłowych kadrów. Obejrzano cztery plansze High clear/overcast przed i po.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b906-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
+- Krok 6. Opublikowano WYNIKI.md i dowody centralnie. SHA-256 zgodny dla 219 plików, wszystkie 11 linki działają. Odbiór offline PASS. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b906-odbior`, następnie kontrola High clear i overcast według WYNIKI.md.

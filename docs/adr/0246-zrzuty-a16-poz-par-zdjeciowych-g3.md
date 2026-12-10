@@ -124,6 +124,9 @@ Kontrola B-883 kojarzy wpis `OK` lub `TIMEOUT` bieżącego schematu z wybraną p
 Wpis wymaga oryginalnego tekstowego `id` i całkowitego `index` zgodnych z planem. Kolejność wpisów jest dowolna.
 Brak pola, nieprawidłowy typ lub rozbieżność daje kod 6. Werdykt JSON zachowuje liczbę znalezionych PNG,
 a `problems` podaje nazwę pliku, pole oraz wartość zapisaną (jeśli jest dostępna) i oczekiwaną.
+Kontrola B-906 wymaga nieujemnej liczby całkowitej JSON w polu `manifest.json: failed` i porównuje ją
+z `DONE failed` bieżącej sesji. Brak, nieprawidłowa wartość, rozbieżność lub dodatni licznik daje kod 6.
+Werdykt JSON zachowuje liczbę znalezionych PNG i podaje przyczynę w `problems`.
 `-DryRun` drukuje plan i linie poleceń bez exe i bez Windows.
 
 P2 z recenzji s22 (`REVIEW-2026-11-15-s22-code-116.md`):
