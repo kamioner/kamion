@@ -6208,3 +6208,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź, HANDOVER, raport rundy 247, ADR 0060 i walidator. B-899 otwarte: długość PLTE jest sprawdzana, próbki obrazu nie są odczytywane.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r247-s25/proba.py' artifacts/codex-b899-s25/przed`.
+
+- Krok 2. Sonda przed zmianą zakończyła się kodem 0 i zapisała wyniki obu pogód w `artifacts/codex-b899-s25/przed`.
+- Następny krok po wdrożeniu `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
