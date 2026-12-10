@@ -6762,3 +6762,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. WYNIKI.md, PNG i logi opublikowano centralnie. Zweryfikowano SHA-256 137 plików i cele 13 odnośników. Odbiór świeżych klatek Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12 i zebraniu klatek bazowych: `git merge --no-ff codex-b951-s25`. Powtórzyć High clear i overcast według WYNIKI.md.
+
+## codex-b952-s25 · kopie kadrów między rolami A/B zacieków
+
+- Krok 1. Przeczytano zasady, raport rundy 280 oraz ADR 0022 i 0196. HANDOVER, centralne WYNIKI.md, historia i kod potwierdzają otwarte B-952. Aktualny indeks RGB obejmuje każdą rolę osobno.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r280-s25/proba.py' 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r155-s25/dowody/zacieki' artifacts/codex-b952-s25/przed`.
