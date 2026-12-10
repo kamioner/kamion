@@ -6361,3 +6361,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0266, procedurę D83, HANDOVER, raport rundy 256 i historię analizatora. Brak wdrożenia B-911. Odczyt raportu nadal nadpisuje powtórzone pola.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b911-s25/proba.py przed`.
+- Krok 2. Sonda przed zmianą odtworzyła 8 cichych akceptacji. W 6 wariantach p50 punktu d spadło do 8 ms, a oba modele zmieniły się z (2, 3, 4) na (12, −1, 0). Każda próba dała 4 punkty, rząd 3 i kod 0.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_sweep_analyze.py`.
