@@ -6549,3 +6549,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dekodowanie zegarów i porównania atrybucji używają tych samych dokładnych wartości dziesiętnych. Dodano regresje obu CSV, krańców okna, granicy 2,5 s i kolejności poniżej rozdzielczości float. Testy atrybucji: 273 zaliczone.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Uruchomiono analizator z 2839e5f7d i po zmianie na tych samych CSV. Oba formaty zmieniają 12/1 → 13/0 na końcu próbki. Równa luka 2,5 s zmienia liczniki pokrycia z 1/0 na 2/1. Obejrzano cztery PNG z dołączonymi archiwalnymi kadrami High.
+- Następny krok: `Get-Content artifacts/codex-b930-s25/pytest-audio.log -Tail 10`, uzupełnić WYNIKI.md i opublikować dowody lokalnie.
