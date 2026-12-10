@@ -6408,3 +6408,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
 - Krok 3. Wspólna walidacja wiersza pomija wadliwą kamerę przed obliczeniami. Sprawdza E/N/heading_deg w obu trybach, a lat/lon w montażu drogowym. Uzupełniono ADR 0074.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Pytest: 213 zaliczonych w 70,79 s, kod 0. Sonda przed/po: 4 pary kontrolne i 24 pary mutacji, zgodność bajtowa poprawnych JPEG. Obejrzano cztery PNG High clear/overcast z archiwalnym kadrem i syntetycznym ortofoto.
+- Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b917-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b917-s25' -Recurse -Force`.
