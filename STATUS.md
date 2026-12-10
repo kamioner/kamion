@@ -6301,3 +6301,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0274, raport rundy 252 i wpisy HANDOVER. Indeks 1424 raportów obejmuje wszystkie rundy 10–252. Eksport kontrolny regionu C dał 403 kamery.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r253-s25/proba.py`
+
+- Krok 2. Sonda B-905 odtworzyła +12,0 m dla kamery w tunelu i wymuszenie seat=file nad tunelem po dodaniu layer=-1. Dwie krawędzie na Kleeberga mają te tagi. Próba pełnego eksportu Kleeberga zatrzymała się na braku drogi powrotnej.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_cameras.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
