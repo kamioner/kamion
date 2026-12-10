@@ -6450,3 +6450,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 261, ADR 0010 i dowody B-600. HANDOVER, raporty i kod potwierdzają obsługę zera po B-600. B-921 pozostaje otwarte: oba pomiary czytają `area_m2` bez walidacji.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_texel_density.py -k material_area`.
+- Krok 2. Dodano pięć regresji CLI z poprawnym przebiegiem i ponowieniem na tej samej ścieżce raportu. Przed poprawką wszystkie pięć prób nie spełnia kontraktu.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_texel_density.py tests/gate3/test_albedo.py`.

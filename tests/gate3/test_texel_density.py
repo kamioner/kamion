@@ -87,6 +87,35 @@ def test_texel_statistics_cli(run_texel_audit, values, invalid_fields):
         assert check["statistic_errors"] == []
 
 
+@pytest.mark.parametrize(
+    "area, reason",
+    [
+        ({"area_m2": True}, "expected a JSON number"),
+        ({"area_m2": "1e309"}, "expected a finite number"),
+        ({"area_m2": None}, "expected a JSON number"),
+        ({"area_m2": "1"}, "expected a JSON number"),
+        ({}, "missing required field"),
+    ],
+    ids=["boolean", "overflow", "null", "string", "missing"],
+)
+def test_invalid_material_area_replaces_pass(run_texel_audit, area, reason):
+    wall = dict(name="wall", path="Assets/wall.mat", area_m2=1,
+                texel_per_m_mean=512, texel_per_m_min=512, texel_per_m_max=512)
+    roof = {**wall, "name": "roof", "path": "Assets/roof.mat"}
+    del roof["area_m2"]
+    roof.update(area)
+    error = {"name": "roof", "path": "Assets/roof.mat", "field": "area_m2", "reason": reason}
+
+    before, _ = run_texel_audit([wall], 0)
+    assert before["materials_measured"] == 1
+    after, report = run_texel_audit([wall, roof], 1, area_errors=[error])
+    assert after["area_errors"] == [error]
+    assert [row["name"] for row in after["all"]] == ["wall"]
+    assert after["materials_measured"] == 1
+    assert after["coverage_errors"] == after["statistic_errors"] == []
+    assert f"FAIL roof (`Assets/roof.mat`), field `area_m2`: {reason}." in report
+
+
 @pytest.fixture
 def run_texel_audit(tmp_path, valid_audit):
     region = tmp_path / "Data/Regions/test"
@@ -97,11 +126,12 @@ def run_texel_audit(tmp_path, valid_audit):
         render.parent.mkdir(parents=True)
         Image.new("RGB", (4, 4), colour).save(render)
 
-    audit = json.loads(valid_audit.read_text(encoding="utf-8"))
-    flat = audit["materials"][0]
+    base_audit = json.loads(valid_audit.read_text(encoding="utf-8"))
+    flat = base_audit["materials"][0]
     flat["area_m2"] = 0
 
-    def run(materials, failures):
+    def run(materials, failures, *, area_errors=()):
+        audit = {**base_audit, "materials": [flat]}
         for material in materials:
             audit["materials"].append({"shader": "Lit", "base_map": BASE_MAP,
                                        "base_color_srgb": flat["base_color_srgb"], **material})
@@ -109,7 +139,7 @@ def run_texel_audit(tmp_path, valid_audit):
             audit["textures"] = [{"path": BASE_MAP, "est_android_bytes": 16,
                                   "eff_w": 4, "eff_h": 4, "format": "ASTC_4x4"}]
             texture = tmp_path / "game" / BASE_MAP
-            texture.parent.mkdir(parents=True)
+            texture.parent.mkdir(parents=True, exist_ok=True)
             Image.new("RGB", (4, 4), "gray").save(texture)
         raw = json.dumps(audit).replace('"1e309"', '1e309')
         valid_audit.write_text(raw, encoding="utf-8")
@@ -121,6 +151,7 @@ def run_texel_audit(tmp_path, valid_audit):
             capture_output=True, text=True, check=False,
         )
         assert cli.returncode == int(failures > 0), cli.stderr
+        assert "Traceback" not in cli.stderr
 
         def reject_non_json_constant(value):
             pytest.fail(f"Invalid JSON constant: {value}")
@@ -130,7 +161,14 @@ def run_texel_audit(tmp_path, valid_audit):
         report = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
         check = result["checks"]["texel_density"]
         assert result["overall"] == check["verdict"] == ("FAIL" if failures else "PASS")
-        assert all(verdict == "PASS" for key, verdict in result["verdicts"].items() if key != "texel_density")
+        albedo = result["checks"]["albedo_histogram"]
+        assert albedo["verdict"] == ("FAIL" if area_errors else "PASS")
+        if area_errors:
+            assert albedo["area_errors"] == area_errors
+            assert albedo["materials_checked"] == 1 + len(materials) - len(area_errors)
+        assert all(verdict == "PASS" for key, verdict in result["verdicts"].items()
+                   if key not in ("texel_density", "albedo_histogram"))
+        assert f"Overall: **{result['overall']}**" in report
         assert check["untextured_materials"] == 1
         assert check["fail"] == failures
         assert (tmp_path / "sheets/eye.png").is_file()
