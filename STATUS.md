@@ -6505,3 +6505,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Analiza kodu i ADR 0074/0266/0291 wskazała rozbieżne okno ortofoto oraz brak kontroli API w modelu D83. Sonda wykorzystuje archiwalne dane i oddzielny katalog wyjściowy.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r265-s25/proba.py artifacts/codex-backlog-r265-s25/dowody/wynik`.
+
+- Krok 3. Obie luki odtworzono. Wycinek pionowy ma 279 × 339 px zamiast 781 × 360 px. Przy mieszanym API oba modele D83 nadal przyjmują 4/4 punkty. Obejrzano cztery PNG High clear/overcast z ortofoto i kadrami archiwalnymi.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r265-s25/proba.py artifacts/codex-backlog-r265-s25/dowody/potwierdzenie`.
