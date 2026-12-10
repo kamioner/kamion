@@ -795,6 +795,55 @@ def test_invalid_camera_coordinates_skip_only_that_camera(command, field, invali
     assert outputs == {"au_good.jpg": control["au_good.jpg"]}
 
 
+@pytest.mark.parametrize("command", ["ortho", "montage"])
+@pytest.mark.parametrize("ids", [("au_top", "au_road"), ("au_road", "au_top")])
+@pytest.mark.parametrize("kind", ["rondo_abvoe", "", " \t", None])
+def test_invalid_camera_kind_skips_only_that_camera(command, ids, kind, tmp_path, monkeypatch, capsys):
+    main = runpy.run_path(str(SCRIPT))["main"]
+    monkeypatch.setitem(main.__globals__, "_read_mapillary_manifest", list)
+    monkeypatch.setitem(main.__globals__, "ortho_top", lambda *_: (Image.new("RGB", (360, 360)), 1.0))
+    monkeypatch.setitem(main.__globals__, "ortho_crop", lambda *_: (Image.new("RGB", (279, 339)), 1.0))
+    for camera in ids:
+        Image.new("RGB", (480, 210)).save(tmp_path / f"{camera}.png")
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), command, *ids, "--render-dir", str(tmp_path)])
+
+    def invoke(folder, header_suffix, top_suffix, road_suffix):
+        audit = tmp_path / folder
+        monkeypatch.setitem(main.__globals__, "AUD", audit)
+        index_path = audit / "cameras/audit_cameras.index.csv"
+        index_path.parent.mkdir(parents=True)
+        index_path.write_text(
+            f"id,E,N,heading_deg,lat,lon{header_suffix}\n"
+            f"au_top,0,0,0,53,23{top_suffix}\n"
+            f"au_road,20,30,40,53,23{road_suffix}\n",
+            encoding="utf-8",
+        )
+        status = main()
+        errors = capsys.readouterr().err
+        outputs = {path.name: path.read_bytes() for path in (audit / command).glob("*.jpg")}
+        return status, errors, outputs, index_path
+
+    status, errors, control, _ = invoke("control", ",kind", ",rondo_above", ",driver_eye")
+    assert (status, errors) == (0, "")
+    assert set(control) == {"au_top.jpg", "au_road.jpg"}
+
+    status, errors, legacy, _ = invoke("legacy", "", "", "")
+    assert (status, errors) == (0, "")
+    assert set(legacy) == set(control)
+    assert legacy["au_road.jpg"] == control["au_road.jpg"]
+    assert legacy["au_top.jpg"] != control["au_top.jpg"]
+
+    status, errors, outputs, index_path = invoke(
+        "partial", ",kind", "" if kind is None else f",{kind}", ",driver_eye",
+    )
+    assert status == 1
+    assert len(errors.splitlines()) == 1
+    assert f'{command}: camera "au_top" in index "{index_path}" at line 2' in errors
+    assert 'field "kind"' in errors
+    assert f"got {kind!r}" in errors
+    assert outputs == {"au_road.jpg": control["au_road.jpg"]}
+
+
 @pytest.mark.parametrize(("command", "field", "original", "duplicate"), [
     (command, field, original, duplicate)
     for command in ("montage", "ortho")
