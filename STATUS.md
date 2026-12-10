@@ -6731,3 +6731,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 279, krok 3. Sonda SBS potwierdziła wzrost średniej jasności L16 z 126,026 do 255 w High clear i z 139,463 do 255 w High overcast. Każdy wariant L16 zachował kwalifikację REVIEWED_SAMPLES; użyty klucz tRNS dał kod 1.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_gate3.py tests/gis/test_sbs_photometry.py tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Runda 279, krok 4. Obejrzano obie plansze 960 px. Testy SBS i cztery wymagane pliki budżetowe GIS zakończyły się 327/327 w 89,95 s.
+- Następny krok: `Get-Content artifacts/codex-backlog-r279-s25/dowody/pytest.log -Tail 5`, publikacja WYNIKI.md i porównanie kopii dowodów po SHA-256.
