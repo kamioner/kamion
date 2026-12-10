@@ -6569,3 +6569,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline zaliczony. Sprzątanie 23 + 1 pominięty, GIS 77, tools/perf 288, audio 722 z jednym ostrzeżeniem Welch. Raport i 12 plików dowodowych skopiowano do centralnych artefaktów i sprawdzono SHA-256. Świeże Unity High clear i overcast: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b932-s25`, potem powtórzyć sondę Windows komendą z `artifacts/codex-b932-s25/WYNIKI.md`.
+
+## codex-b935-s25 — B-935, pomiar ciągłości przewodów z PNG L16
+
+- Krok 1. Sprawdzono instrukcje, ADR 0022, HANDOVER, kod i centralne raporty. Tylko runda 268 opisuje B-935. B-895 obejmuje natywną tożsamość RGB, a pomiar nadal bezpośrednio konwertuje L16 na RGB.
+- Następny krok: `git diff -- scripts/wire_gaps.py tests/scripts/test_wire_gaps.py` po dodaniu normalizacji i regresji.
