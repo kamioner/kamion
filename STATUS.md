@@ -6828,3 +6828,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Zweryfikowano sumy SHA-256 kopii i cele odnośników. Odbiór Unity i Win64 #12 pozostaje UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12 i zebraniu bazy: `git merge --no-ff codex-b954-s25`, potem sonda `--expect fixed` oraz przejazd i High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r284-s25
+
+- Krok 1. Przeczytano zasady, raport rundy 283, ADR 0140/0291 i ustalenia w HANDOVER. Wytypowano dwa pliki do prób offline. Zebrano inwentarz, trafienia z raportów i historię zmian.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r284-s25/proba.ps1 -Output "artifacts/r284-sonda-$(Get-Date -Format yyyyMMdd-HHmmss)"`.
