@@ -756,7 +756,7 @@ def test_invalid_camera_coordinates_skip_only_that_camera(command, field, invali
         return Image.new("RGB", (300, 210)), 1.0
 
     monkeypatch.setitem(main.__globals__, "ortho_crop", crop)
-    monkeypatch.setitem(main.__globals__, "_read_mapillary_manifest", lambda: [])
+    monkeypatch.setitem(main.__globals__, "_read_mapillary_manifest", lambda: ([], [], []))
     fields = ("E", "N", "heading_deg", "lat", "lon")
     good = ["20", "30", "40", "53", "23"]
 
@@ -800,7 +800,7 @@ def test_invalid_camera_coordinates_skip_only_that_camera(command, field, invali
 @pytest.mark.parametrize("kind", ["rondo_abvoe", "", " \t", None])
 def test_invalid_camera_kind_skips_only_that_camera(command, ids, kind, tmp_path, monkeypatch, capsys):
     main = runpy.run_path(str(SCRIPT))["main"]
-    monkeypatch.setitem(main.__globals__, "_read_mapillary_manifest", list)
+    monkeypatch.setitem(main.__globals__, "_read_mapillary_manifest", lambda: ([], [], []))
     monkeypatch.setitem(main.__globals__, "ortho_top", lambda *_: (Image.new("RGB", (360, 360)), 1.0))
     monkeypatch.setitem(main.__globals__, "ortho_crop", lambda *_: (Image.new("RGB", (279, 339)), 1.0))
     for camera in ids:
@@ -1105,6 +1105,93 @@ def test_montage_keeps_processing_after_unavailable_photo(damage, ids, tmp_path,
     assert status == 0 and messages.err == ""
     assert "Referencja Mapillary niedostępna" not in labels
     assert (unmatched / "au_first.jpg").read_bytes() != (partial / "au_first.jpg").read_bytes()
+
+
+@pytest.mark.parametrize("changes", [
+    {"file": "B.jpg", "author": "B", "captured_at": "2024-02-01"},
+    {"author": "B"},
+    {"id": "972001", "author": "B"},
+    {"lat": LAT + 0.02},
+    {"compass_angle": None},
+])
+def test_montage_excludes_conflicting_mapillary_id(changes, tmp_path, monkeypatch, capsys):
+    cameras = tmp_path / "cameras"
+    cameras.mkdir()
+    (cameras / "audit_cameras.index.csv").write_text(
+        "id,E,N,heading_deg,kind,lat,lon\n"
+        f"au_first,0,0,0,driver_eye,{LAT},{LON}\n"
+        f"au_next,20,20,0,driver_eye,{LAT + 0.01},{LON}\n",
+        encoding="utf-8",
+    )
+    for camera in ("au_first", "au_next"):
+        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+    for name in ("A.jpg", "B.jpg", "next.jpg", "fallback.jpg"):
+        Image.new("RGB", (480, 210), "green").save(tmp_path / name)
+
+    first = dict(id=972001, lat=LAT, lon=LON, compass_angle=0,
+                 file="A.jpg", captured_at="2024-01-01", author="A")
+    second = dict(first, **changes)
+    next_photo = dict(first, id="next", lat=LAT + 0.01, file="next.jpg")
+    fallback = dict(first, id="fallback", lat=LAT + 0.0001, file="fallback.jpg")
+    manifest = tmp_path / "manifest.jsonl"
+
+    main = runpy.run_path(str(SCRIPT))["main"]
+    globals_ = main.__globals__
+    monkeypatch.setitem(globals_, "AUD", tmp_path)
+    monkeypatch.setitem(globals_, "raw", lambda path: tmp_path / Path(path).name)
+    monkeypatch.setitem(globals_, "ortho_crop", lambda *_: (Image.new("RGB", (300, 210), "gray"), 1.0))
+    labels = []
+    label = globals_["label"]
+
+    def record_label(image, caption, size, **kwargs):
+        labels.append(caption)
+        return label(image, caption, size, **kwargs)
+
+    monkeypatch.setitem(globals_, "label", record_label)
+
+    def invoke(case, *records):
+        labels.clear()
+        manifest.write_text("\n\n".join(json.dumps(record) for record in records), encoding="utf-8")
+        out = tmp_path / case
+        monkeypatch.setattr(sys, "argv", [
+            str(SCRIPT), "montage", "au_first", "au_next",
+            "--render-dir", str(tmp_path), "--output-dir", str(out),
+        ])
+        status = main()
+        return status, capsys.readouterr(), out
+
+    status, messages, control = invoke("single", first, next_photo)
+    assert status == 0 and not messages.err and "mapillary=972001 (A.jpg" in messages.out
+    expected = {path.name: path.read_bytes() for path in control.glob("*.jpg")}
+    assert set(expected) == {"au_first.jpg", "au_next.jpg"}
+    for case, duplicate in (("identical", first), ("text-id", dict(first, id="972001"))):
+        status, messages, out = invoke(case, first, duplicate, next_photo)
+        assert status == 0 and not messages.err
+        assert {path.name: path.read_bytes() for path in out.glob("*.jpg")} == expected
+
+    conflict_jpegs = []
+    for case, pair in (("AB", (first, second)), ("BA", (second, first))):
+        status, messages, out = invoke(case, *pair, next_photo)
+        assert status == 1
+        assert str(manifest) in messages.err and 'ID "972001" at lines 1, 3' in messages.err
+        assert messages.err.count("conflicting Mapillary ID") == 1
+        assert "mapillary=972001" not in messages.out and "mapillary=next" in messages.out
+        assert "Sprzeczna referencja Mapillary pominięta" in labels
+        assert {path.name for path in out.glob("*.jpg")} == set(expected)
+        conflict_jpegs.append((out / "au_first.jpg").read_bytes())
+        assert (out / "au_next.jpg").read_bytes() == expected["au_next.jpg"]
+        with Image.open(out / "au_first.jpg") as sheet:
+            assert sheet.size == (784, 210)
+
+        status, messages, _ = invoke(case, *pair, next_photo)
+        assert status == 1 and "output already exists" in messages.err
+        assert (out / "au_first.jpg").read_bytes() == conflict_jpegs[-1]
+        assert (out / "au_next.jpg").read_bytes() == expected["au_next.jpg"]
+
+    assert conflict_jpegs[0] == conflict_jpegs[1]
+    status, messages, _ = invoke("fallback", first, second, next_photo, fallback)
+    assert status == 1 and "mapillary=fallback" in messages.out
+    assert "Sprzeczna referencja Mapillary pominięta" in labels
 
 
 @pytest.mark.parametrize(
@@ -1492,7 +1579,8 @@ def match(tmp_path, monkeypatch):
             }) for record in records),
             encoding="utf-8",
         )
-        return find(find.__globals__["_read_mapillary_manifest"](), LAT, LON, heading, **options)
+        references, _, _ = find.__globals__["_read_mapillary_manifest"]()
+        return find(references, LAT, LON, heading, **options)
 
     return search
 

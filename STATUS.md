@@ -6939,3 +6939,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b972-s25
 - Runda 291 odtwarza B-972 w obu pogodach. W HANDOVER i centralnych WYNIKI brak wcześniejszej poprawki. Czytnik zwraca oba rekordy, a ranking przyjmuje pierwszy zapis danego ID.
 - Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py -k conflicting_mapillary`.
+- Wdrożono odrzucanie całych grup sprzecznych ID przed doborem zdjęć. Dwa warianty kolejności dają taki sam montaż, a poprawne ID pozostają dostępne. Regresje konfliktu: 5 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
