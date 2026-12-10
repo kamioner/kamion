@@ -6443,3 +6443,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pomiar progowy i identyfikacja kadrów korzystają ze wspólnej skali RGB16. Testy objęły także rozróżnianie dolnego bajtu i szarość PNG16. Pierwszy pełny przebieg pomiaru miał 89 zaliczonych i błąd typu w danych testu szarości, poprawiony w tym kroku.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Sonda na archiwalnych High clear i overcast zaliczyła 20 uruchomień CLI. Przy różnicy 770 próbek wynik wyniósł 1296 → 0 px w obu pogodach. Obejrzano cztery plansze PNG. Druga kamera zachowała 2334 px clear i 1988 px overcast oraz pozostałe metryki.
+- Następny krok: odczytać `Get-Content artifacts/codex-b919-s25/dowody/pytest*.log -Tail 4`, zapisać WYNIKI.md i skopiować dowody do centralnych artifacts.
