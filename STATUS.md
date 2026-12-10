@@ -6674,3 +6674,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-944, krok 3. Wszystkie raporty równoważnych kadrów zgodne po zmianie; RGB bez regresji. GIS 77/77, perf 298/298, audio 722/722. Obejrzano cztery plansze High; opis i dowody w `artifacts/codex-b944-s25/WYNIKI.md`. Kafle: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b944-s25`, potem kontrola Unity według WYNIKI.md.
+
+- B-946, krok 1. Kod, HANDOVER i raporty potwierdzają brak wdrożenia. Sonda na archiwalnym High clear/overcast odtworzyła 0% natywnie i 100% po skalowaniu dla wzoru 1920 px, z błędnym kodem 0.
+- Następny krok po wdrożeniu i dopisaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py tests/gis/test_light_metrics_b592.py tests/gis/test_light_metrics_b658.py`.
