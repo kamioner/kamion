@@ -6249,3 +6249,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. QA/GIS 910, perf 288 i audio 722 z jednym ostrzeżeniem Welch. Wszystkie cztery budżety zielone. WYNIKI.md i dowody skopiowano centralnie. Zweryfikowano 194 plików SHA-256 i 16 linków. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: zebrać świeże High clear i overcast, następnie `git merge --no-ff codex-b900-s25` i powtórzyć kontrolę według `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b900-s25/WYNIKI.md`.
+
+## codex-backlog-r250-s25 · nowe luki offline
+
+- Krok 1. Przeczytano reguły, raport r249 i ADR 0074. Baza `dfbb64177`. Wstępny kandydat dotyczy skali ortofotomapy w audycie `montage` i `ortho`.
+- Następny krok `rg -ni -g WYNIKI.md 'anizotrop|nieskwadrat|pixel aspect|ortho_crop|ortho_top' C:/Users/matma/Documents/Claude/kamion/artifacts` i sonda obu trybów na rastrach kontrolnych.
