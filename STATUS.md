@@ -6966,3 +6966,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r294-s25
 - Przeczytano reguły repo, raport r293 i ADR 0103. Wytypowano lukę pomiędzy kontrolą duplikatów kamer w jednej pogodzie a kontrolą dwóch pogód tej samej kamery w Gate 3. Zapisano lokalny inwentarz raportów i trafienia do deduplikacji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r294-s25/proba.py` po przygotowaniu sondy na archiwalnym High clear/overcast.
+- Sonda Gate 3 na dwóch kamerach High potwierdziła 3/3 błędne PASS po przeniesieniu kopii jednocześnie pod inną kamerę i pogodę. W skrajnym wariancie liczba unikalnych RGB spada 4 → 2. Kontrole B-824 i B-548 nadal mają FAIL. Obejrzano PNG obu pogód.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem `tests/gate3/test_editor_renders.py` osobno.
