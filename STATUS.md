@@ -6502,3 +6502,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## 2026-12-10 — backlog offline, runda 265
 - Krok 1. Sprawdzono czystą gałąź codex-backlog-r265-s25, instrukcje repozytorium i raport rundy 264. B-928 jest pierwszym numerem tej rundy.
 - Następny krok: `rg -n 'def |add_argument' scripts/road-sky-metrics.py scripts/map-audit-near.py tools/pcperf/sweep/analyze.py`.
+
+- Krok 2. Analiza kodu i ADR 0074/0266/0291 wskazała rozbieżne okno ortofoto oraz brak kontroli API w modelu D83. Sonda wykorzystuje archiwalne dane i oddzielny katalog wyjściowy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r265-s25/proba.py artifacts/codex-backlog-r265-s25/dowody/wynik`.
