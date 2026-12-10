@@ -31,6 +31,8 @@ If a selected Mapillary photo is unavailable, the montage includes the game and 
 panels with a note, continues with the remaining cameras and returns 1.
 An unavailable or invalid Mapillary manifest has the same effect on road cameras.
 Top-down cameras do not need the manifest, and an empty manifest is valid.
+Both commands use a centered north-up ortho for kind=rondo_above and a
+heading-up ortho for road cameras. Ortho accepts legacy indices without kind.
 Ortho panels with partial coverage show a hatched NoData area and its coverage.
 Frames with zero ortho coverage are skipped and cause exit 1.
 Montage and ortho require EPSG:2180 and a north-up grid with square pixels before cropping.
@@ -75,9 +77,9 @@ def raw(rel):
 
 def index(command):
     path = AUD / INDEX_FILE
-    fields = ("id", "E", "N", "heading_deg")
+    fields = ("id", "E", "N", "heading_deg", "kind")
     if command == "montage":
-        fields += ("kind", "lat", "lon")
+        fields += ("lat", "lon")
 
     by_id = {}
     with path.open(encoding="utf-8", newline="") as f:
@@ -102,6 +104,10 @@ def index(command):
     return by_id
 
 
+def _is_top_down(camera):
+    return camera.get("kind") == "rondo_above"
+
+
 def _camera_row(command, idx, cid):
     matches = idx.get(cid)
     if matches is None:
@@ -117,7 +123,7 @@ def _camera_row(command, idx, cid):
         return None
     line, row = matches[0]
     fields = ("E", "N", "heading_deg")
-    if command == "montage" and row["kind"] != "rondo_above":
+    if command == "montage" and not _is_top_down(row):
         fields += ("lat", "lon")
 
     camera = row.copy()
@@ -398,6 +404,13 @@ def ortho_top(e, n, half=45.0):
     return im, _mark_nodata(im, valid)
 
 
+def _ortho_for_camera(camera):
+    e, n = camera["E"], camera["N"]
+    if _is_top_down(camera):
+        return ortho_top(e, n)
+    return ortho_crop(e, n, camera["heading_deg"])
+
+
 def _coverage_caption(cmd, cid, coverage):
     if coverage == 0:
         print(f'{cmd}: camera "{cid}" has 0% ortho coverage in "{_ORTHO.name}"; frame skipped', file=sys.stderr)
@@ -500,10 +513,9 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
             status = 1
             continue
         game.thumbnail((960, 960))
-        e, n, hd = r["E"], r["N"], r["heading_deg"]
-        top = r["kind"] == "rondo_above"
+        top = _is_top_down(r)
         try:
-            orth, coverage = ortho_top(e, n) if top else ortho_crop(e, n, hd)
+            orth, coverage = _ortho_for_camera(r)
         except OrthoValidationError as error:
             print(f"montage: {error}", file=sys.stderr)
             return 1
@@ -533,7 +545,7 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
                     status = 1
             if manifest_unavailable:
                 label(game, "Indeks Mapillary niedostępny", 14, y=24, fit=True)
-            b = mapillary_near(references, r["lat"], r["lon"], hd)
+            b = mapillary_near(references, r["lat"], r["lon"], r["heading_deg"])
             if b:
                 _, m, d, dh = b
                 photo = raw(f"Data/raw/mapillary/{REGION}/{m['file']}")
@@ -609,7 +621,7 @@ def main():
                 status = 1
                 continue
             try:
-                im, coverage = ortho_crop(r["E"], r["N"], r["heading_deg"])
+                im, coverage = _ortho_for_camera(r)
             except OrthoValidationError as error:
                 print(f"ortho: {error}", file=sys.stderr)
                 return 1
