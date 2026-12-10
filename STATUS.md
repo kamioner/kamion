@@ -6692,3 +6692,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-947, krok 2. Dekoder zaokrągla PNG16 przed publikacją JPEG. Przebieg audytu i czterech zestawów budżetowych zaliczył 222 testy, w tym montaż z lokalnym GeoTIFF i kontrolę natywnej tożsamości. Usunięto przestarzałe wywołanie Pillow z asercji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b947-s25/porownaj.py artifacts/codex-b947-s25`, potem oględziny obrazów i końcowe testy.
+
+- B-947, krok 3. Obejrzano oba PNG przed/po. Dla pary L16 High clear liczby niebiałych pikseli po zmianie to 518 399 / 518 396, a dla overcast 518 376 / 518 373. Skróty JPEG RGB8 przed i po są identyczne.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
