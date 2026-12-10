@@ -6950,3 +6950,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Audio zaliczyło 726/726 przez skrypt rundy 16 (jedno ostrzeżenie Welcha). Sonda High clear/overcast potwierdziła 0/4/9 i 0/2/5 oraz kod 2 i zachowane 9/9 SHA-256 dla każdego z trzech ponowień. Obcy plik zachował 1/1 SHA-256, para doraźna 0/1/3.
 - Obejrzano cztery PNG. Zweryfikowano centralną kopię 135 plików przez SHA-256 i 16 odsyłaczy raportu. Świeże Unity i player #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b971-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b971-s25` i kontrola High clear/overcast według raportu.
+
+### codex-b973-s25
+- HANDOVER, raport rundy 292 i historia kodu potwierdzają otwarte B-973. ADR 0111 opisuje dotychczasowe bramki publikacji SBS.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py -k duplicate_metric_camera`.
+- Regresja przed poprawką: 5 przypadków wykazało problem. Diagnostyka przepuszcza cztery duplikaty, a komunikat dla duplikatu w sheets nie zawiera kontekstu.
+- Następny krok po wdrożeniu wspólnej walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py -k duplicate_metric_camera`.
+- Walidacja działa osobno dla obu list pairs i wskazuje pozycje od 1. Regresja po poprawce 5/5, kod 0. Kontrakt zapisano w ADR 0111.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py tests/gis/test_sbs_gate3.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_photometry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Sonda CLI na archiwalnym High clear/overcast: kontrola 0/8/0, 16 błędnych eksportów kod 1, wszystkie ponowienia zachowały 10/10 SHA-256, pojedynczy rozbieżny wpis kod 0 i 1 blokada w każdej pogodzie.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py tests/gis/test_sbs_gate3.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_photometry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Walidacja zakończona: SBS/GIS 383/383 na slocie heavy (zwolniony), perf 298/298, audio 726/726 z jednym ostrzeżeniem Welcha. Obejrzano po dwa PNG przed i po dla High clear i overcast. Unity #12: UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b973-s25/WYNIKI.md' -Encoding utf8`, scalenie `git merge --no-ff codex-b973-s25` i kontrola High clear/overcast według raportu.

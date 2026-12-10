@@ -835,3 +835,54 @@ def test_missing_snapshot_or_camera_does_not_attach_future_review(snapshot):
     future={'assessments':[{'camera':'sbs-test','reason':'future scene',
                            'render_sha256':'f'*64,'comparison_sha256':'a'*64}]}
     assert report.review_for_pair(p,[future],snapshot) is None
+
+@pytest.mark.parametrize(('folder', 'camera', 'conflict', 'reverse'), [
+    ('diagnostics', 'sbs-rejected', True, False),
+    ('diagnostics', 'sbs-rejected', True, True),
+    ('diagnostics', 'sbs-rejected', False, False),
+    ('diagnostics', 'sbs-test', False, False),
+    ('sheets', 'sbs-test', False, False),
+])
+def test_duplicate_metric_camera_preserves_existing_report(tmp_path, folder, camera, conflict, reverse):
+    state = 'Low-clear'
+    run = fixture_run(tmp_path, bound=True)
+    diagnostic = run / 'diagnostics' / state
+    diagnostic.mkdir(parents=True)
+    snapshot = run / 'inputs/sbs_references.json'
+    refs = report.read(snapshot)['references']
+    refs.append(dict(refs[0], camera='sbs-rejected'))
+    snapshot.write_text(json.dumps({'references': refs}), encoding='utf-8')
+    metrics = report.read(run / 'sheets' / state / 'metrics.json')
+    payload = b'diagnostic-image'
+    (diagnostic / 'sbs-rejected.png').write_bytes(payload)
+    metrics['pairs'].append(dict(metrics['pairs'][0], camera='sbs-rejected', pose_confidence='C',
+                                 sheet_sha256=sha256(payload).hexdigest()))
+    (diagnostic / 'metrics.json').write_text(json.dumps(metrics), encoding='utf-8')
+
+    out = tmp_path / 'out'
+    section = report.build_report([run], out)['runs'][0]['states'][state]
+    assert section['publication_blockers'] == {}
+    assert [row['pose_confidence'] for row in section['pairs']] == ['B', 'C']
+    assert len(list(out.rglob('*.png'))) == 2
+
+    def hashes():
+        return {path: sha256(path.read_bytes()).hexdigest() for path in out.rglob('*') if path.is_file()}
+
+    before = hashes()
+    metric_file = run / folder / state / 'metrics.json'
+    metrics = report.read(metric_file)
+    index = next(index for index, row in enumerate(metrics['pairs']) if row['camera'] == camera)
+    duplicate = dict(metrics['pairs'][index])
+    if conflict:
+        duplicate['sheet_sha256'] = '0' * 64
+    metrics['pairs'].insert(index if reverse else index + 1, duplicate)
+    metric_file.write_text(json.dumps(metrics), encoding='utf-8')
+
+    fresh = tmp_path / 'fresh'
+    for target in (fresh, out):
+        with pytest.raises(ValueError, match='duplicate metric camera') as error:
+            report.build_report([run], target)
+        for expected in ('sbs-r2', state, str(metric_file), camera, f'pairs#{index + 1}', f'pairs#{index + 2}'):
+            assert expected in str(error.value)
+    assert not fresh.exists()
+    assert hashes() == before

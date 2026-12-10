@@ -116,3 +116,7 @@ Archiwalne metryki bez pola `sheet_sha256` zachowują dostęp do planszy z `shee
 Datą rundy jest najpóźniejsze przechwycenie z dostępnych stanów. Raport porównuje chwile UTC z dokładnością do siedmiu cyfr ułamka sekundy, zgodnie z zapisem producenta. Obsługuje pełne sekundy i ułamki oraz zapisy UTC `Z` i `+00:00`.
 
 Trend sąsiednich rund wymaga jednoznacznej kolejności całego zestawu. Brak przechwycenia w dostępnym stanie, brak lub błąd jego czasu albo remis dat rund daje status `chronology.status: UNDETERMINED` i wstrzymuje mediany zmian. Raport wskazuje rundy objęte problemem oraz stan i indeks przechwycenia, gdy są dostępne. Plansze, metryki, kwalifikacja rewizji i oceny D51 pozostają dostępne według swoich reguł.
+
+## Unikalność metryk kamery w raporcie SBS (B-973)
+
+Raport wymaga unikalnych ID kamer osobno w liście `pairs` pliku metryk kwalifikowanych i w liście `pairs` pliku diagnostycznego tego samego stanu. Jeden wpis A/B w każdej liście jest dozwolony. Powtórzenie ID w dowolnej liście, również przy identycznych rekordach, przerywa eksport przed publikacją i zachowuje wcześniejszy raport. Komunikat wskazuje przebieg, stan, ścieżkę, ID kamery i obie pozycje liczone od 1.
