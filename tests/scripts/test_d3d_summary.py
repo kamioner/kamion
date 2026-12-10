@@ -355,7 +355,7 @@ def test_plan_compares_refresh_rate_as_hz(tmp_path, monkeypatch, capsys, left, r
         run = f"d3d{api}"
         write_report(tmp_path, run, f"Direct3D{api}", p99, verdict, build_label="abc",
                      display_settings={**DISPLAY, "refreshRateHz": hz})
-        write_meta(tmp_path, run, {"arguments": SCENE["arguments"] + DRIVE_ARGS,
+        write_meta(tmp_path, run, {"arguments": [*SCENE["arguments"], *DRIVE_ARGS, "-trailer", "solo"],
                                    "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
@@ -667,13 +667,14 @@ def test_plan_ignores_duplicate_metadata_keys_outside_checked_fields(tmp_path, m
     write_report(tmp_path, "d3d11-30", "Direct3D11", 33, target_fps=30, build_label="abc")
     write_report(tmp_path, "d3d12-30", "Direct3D12", 33, target_fps=30, build_label="abc")
     for run in ("d3d11-30", "d3d12-30"):
-        write_meta(tmp_path, run, b'{"arguments":[],"arguments":null}')
+        write_meta(tmp_path, run, b'{"extra":0,"extra":1}')
 
     code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1")
 
     assert code == 0
     assert "powielone pole" not in output
     assert "Pokrycie trybu 30 FPS: Direct3D11=1, Direct3D12=1. komplet." in output
+    assert "dla 30 FPS, -trailer: UNVERIFIED." in output
     assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
 
 
@@ -1327,7 +1328,7 @@ def test_plan_compares_window_within_each_fps(tmp_path, monkeypatch, capsys, fie
                 run = f"{api}-{fps}-r{rep}"
                 write_report(tmp_path, run, f"Direct3D{api[-2:]}", 17.5, "FAIL" if api == "d3d12" else "PASS",
                              frames=100 + rep, build_label="abc", target_fps=fps)
-                write_meta(tmp_path, run, {**SCENE, "arguments": SCENE["arguments"] + DRIVE_ARGS,
+                write_meta(tmp_path, run, {"arguments": [*SCENE["arguments"], *DRIVE_ARGS, "-trailer", "solo"],
                                            "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
                 path = tmp_path / run / "pc-report.json"
                 report = json.loads(path.read_text(encoding="utf-8"))

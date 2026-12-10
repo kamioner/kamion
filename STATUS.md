@@ -6393,3 +6393,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py -k trailer`.
 - Krok 2. Dopisano 13 przypadków regresji. Przed poprawką wszystkie 13 odtwarza brak walidacji lub diagnostyki naczepy.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py`.
+- Krok 3. Wdrożono odczyt i porównanie `-trailer` dla każdego znanego celu FPS, zachowując pokrycie. Pierwszy pełny przebieg D3D wykazał osiem asercji opartych na starym kontrakcie. Uzupełniono deklaracje w kontrolach pełnej zgodności i dopasowano test pól metadanych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_d3d_summary.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

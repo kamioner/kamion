@@ -271,3 +271,12 @@ nieujemna i krótsza od czasu całkowitego. Obie wartości muszą być skończon
 JSON. Brak deklaracji w archiwum daje `UNVERIFIED`. Rozbieżne lub wadliwe wartości
 i powielone klucze deklaracji dają kod 2 z diagnostyką przebiegu, zachowując pokrycie
 ważnych prób i ich werdykty. Odczyt bez planu pomija tę kontrolę.
+
+Od B-915 plan `--expect` porównuje także deklarację `-trailer` dla każdego znanego celu
+FPS, również dla dodatkowych celów, powtórzeń i kopii. Porównanie uwzględnia aliasy
+playera `empty`/`pusta`, `24`/`24t` oraz `40`/`40t`. Różne deklaracje lub brak
+flagi obok jawnej wartości dają kod 2 ze wskazaniem przebiegów i wartości. Powtórzenie
+flagi lub brak wartości po niej daje kod 2 ze wskazaniem pliku metadanych. Brak
+deklaracji w całej parze daje `UNVERIFIED`. Tabela i pokrycie nadal pokazują ważne
+próby. Bez planu ta kontrola jest pomijana. Faktycznie uruchomiony zestaw potwierdza
+się w logu playera.

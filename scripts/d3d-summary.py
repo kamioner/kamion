@@ -14,7 +14,9 @@ KNOWN_VERDICTS = ("PASS", "FAIL", "INCOMPLETE", "NO_BUDGET", "INVALID")
 FRAME_FIELDS = ("p50", "p95", "p99", "max")
 DISPLAY_FIELDS = ("width", "height", "qualityName", "vSyncCount", "fullScreenMode", "refreshRateHz")
 WINDOW_FIELDS = ("options.seconds", "metrics.warmup_s")
-DRIVE_FLAGS = ("-stream", "-autopilot", "-speed")
+DRIVE_FLAGS = ("-stream", "-autopilot", "-speed", "-trailer")
+# Aliasy konfiguracji z DrivingLabBootstrap.ParseSpawn.
+TRAILER_ALIASES = {"pusta": "empty", "24": "24t", "40": "40t"}
 KNOWN_FULLSCREEN_MODES = ("ExclusiveFullScreen", "FullScreenWindow", "MaximizedWindow", "Windowed")
 HASH_FIELDS = (
     # ADR 0276: pierwsze 12 znaków SHA-256 manifestu Kamion_Data.
@@ -137,11 +139,13 @@ def read_metadata(path):
     return meta
 
 
-def read_declared_arguments(meta):
+def read_declared_arguments(meta, *, required=True):
     if "arguments" in meta.duplicate_keys:
         raise ValueError("powielone pole 'arguments'")
     if "arguments" not in meta:
-        raise ValueError("brak pola 'arguments' z flagą -scene")
+        if required:
+            raise ValueError("brak pola 'arguments' z flagą -scene")
+        return []
     arguments = meta["arguments"]
     if not isinstance(arguments, list):
         raise ValueError("pole 'arguments' musi być tablicą")
@@ -179,15 +183,25 @@ def read_drive_settings(arguments):
         speed = float(speed)
         if speed <= 0 or not math.isfinite(speed):
             raise ValueError("wartość po fladze -speed musi być dodatnią, skończoną liczbą w km/h")
-    return stream, autopilot, speed
+    settings = {"-stream": stream, "-autopilot": autopilot}
+    if autopilot is not None:
+        settings["-speed"] = speed
+    return settings
+
+
+def read_trailer_declaration(arguments):
+    value = read_flag(arguments, "-trailer")
+    if value is None:
+        return None
+    value = value.strip().lower()
+    return TRAILER_ALIASES.get(value, value)
 
 
 def report_drive_agreement(mode_drives):
     statuses = set()
     for fps, runs in sorted(mode_drives.items()):
-        for index, flag in enumerate(DRIVE_FLAGS):
-            applicable = [(run, api, settings[index]) for run, api, settings in runs
-                          if flag != "-speed" or settings[1] is not None]
+        for flag in DRIVE_FLAGS:
+            applicable = [(run, api, settings[flag]) for run, api, settings in runs if flag in settings]
             if not applicable:
                 continue
             values = {value for _, _, value in applicable}
@@ -372,6 +386,7 @@ def main():
         epilog="Kod 0: pokrycie obu API, komplet znanych trybów FPS oraz zgodne znane etykiety i skróty danych oraz EXE. "
                "Plan sprawdza także zgodność rozdzielczości, tieru, VSync, trybu okna, odświeżania (Hz) i wymaganej deklaracji "
                "-scene i warunków jazdy (-stream, -autopilot, -speed) dla zadeklarowanych celów FPS, "
+               "deklarację -trailer dla każdego znanego celu FPS, "
                "czas całkowity i efektywną rozgrzewkę dla każdego znanego celu FPS "
                "oraz CPU i GPU całego zestawu. "
                "Brak danych opcjonalnych: UNVERIFIED. "
@@ -489,22 +504,32 @@ def main():
                 except (OSError, ValueError, RecursionError) as error:
                     meta_errors.append(f"BŁĄD: {meta_path} ({type(error).__name__}: {error})")
                     continue
-                if target_fps in plan:
+                if plan and target_fps is not None:
+                    planned_mode = target_fps in plan
+                    location = f"BŁĄD: {meta_path} ({run}, {target_fps} FPS)"
                     try:
-                        arguments = read_declared_arguments(meta)
-                        scene = read_flag(arguments, "-scene", required=True)
+                        arguments = read_declared_arguments(meta, required=planned_mode)
                     except ValueError as error:
-                        scene_errors.setdefault(target_fps, []).append(
-                            f"BŁĄD: {meta_path} ({run}, {target_fps} FPS): {error}."
-                        )
+                        errors = scene_errors.setdefault(target_fps, []) if planned_mode else meta_errors
+                        errors.append(f"{location}: {error}.")
                     else:
-                        mode_scenes.setdefault(target_fps, []).append((run, api_key, scene))
+                        drive = {}
+                        if planned_mode:
+                            try:
+                                scene = read_flag(arguments, "-scene", required=True)
+                            except ValueError as error:
+                                scene_errors.setdefault(target_fps, []).append(f"{location}: {error}.")
+                            else:
+                                mode_scenes.setdefault(target_fps, []).append((run, api_key, scene))
+                                try:
+                                    drive.update(read_drive_settings(arguments))
+                                except ValueError as error:
+                                    meta_errors.append(f"{location}: {error}.")
                         try:
-                            drive = read_drive_settings(arguments)
+                            drive["-trailer"] = read_trailer_declaration(arguments)
                         except ValueError as error:
-                            meta_errors.append(f"BŁĄD: {meta_path} ({run}, {target_fps} FPS): {error}.")
-                        else:
-                            mode_drives.setdefault(target_fps, []).append((run, api_key, drive))
+                            meta_errors.append(f"{location}: {error}.")
+                        mode_drives.setdefault(target_fps, []).append((run, api_key, drive))
                 for field, _, pattern, requirement in HASH_FIELDS:
                     if plan and field in meta.duplicate_keys:
                         meta_errors.append(f"BŁĄD: {meta_path} ({run}): powielone pole {field!r}.")
