@@ -6845,3 +6845,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audio 722 zaliczone, jedno ostrzeżenie Welcha. WYNIKI.md z propozycją statusu, sondę i dowody skopiowano do centralnego katalogu. Sprawdzono SHA-256 69 plików oraz odnośniki raportu. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b955-s25/WYNIKI.md' -Encoding utf8`, potem pod slotem heavy `pwsh tools/audio/lufs_runs.ps1 -Exe $exe12 -OutDir $out -Label b955 -Sets el -Tier High` oraz kontrola High clear/overcast według raportu.
+
+## codex-b957-s25 · B-957
+
+- Krok 1. Sprawdzono kontrakt rundy 284, ADR 0291, HANDOVER i centralne raporty. Na bazie `dc56e2bc7` skrypt nadal wywołuje Start po limicie, a odmowa slotu z B-410 jest już obsłużona.
+- Następny krok: `Get-Content tests/scripts/test-crash-repro-slot.ps1`, następnie rozszerzyć sondę o scenariusze oczekiwania i uruchomić ją przed zmianą.
+
+- Krok 2. Regresja przed poprawką odtworzyła 5 błędów w 8 scenariuszach. Przy limicie 15 s pierwszy Start z obcym playerem nastąpił w 20 s, także z `-NoSlot`. Sonda potwierdziła również start po pojawieniu się obcego playera podczas odczytu GPU.
+- Następny krok: wdrożyć kontrolę limitu w `scripts/crash-repro.ps1`, następnie `pwsh -NoProfile -File tests/scripts/test-crash-repro-wait.ps1`.
+
+- Krok 3. Dodano przerwanie partii z numerem próby i PID, oczekiwanie do terminu oraz kontrolę po odczycie GPU. Regresja 8/8, B-410 4/4. Zajęty slot jest zwalniany raz, także gdy odtworzenie ustawień zgłosi błąd.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.
+
+- Krok 4. Wygenerowano i obejrzano plansze sondy przed/po oraz archiwalne plansze High clear/overcast. Zweryfikowano SHA-256 ośmiu źródłowych kadrów i kopii plansz. Perf: 298 zaliczonych.
+- Następny krok: `Get-Content artifacts/codex-b957-s25/dowody/pytest-gis.log,artifacts/codex-b957-s25/dowody/pytest-audio.log -Tail 12`, po zakończeniu testów uzupełnić WYNIKI.md.
+
+- Krok 5. GIS 77/77, perf 298/298, audio 722/722 z jednym ostrzeżeniem Welcha. Parser PowerShell i `git diff --check` zaliczone. Zapisano WYNIKI.md z kryteriami odbioru.
+- Następny krok: `Copy-Item -Path 'artifacts/codex-b957-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b957-s25' -Recurse`, potem porównać SHA-256 i cele odnośników.
+
+- Krok 6. Skopiowano WYNIKI.md i dowody do centralnych artefaktów. Zweryfikowano SHA-256 kopii i cele linków. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b957-s25`, potem `pwsh -NoProfile -File tests/scripts/test-crash-repro-wait.ps1` i odbiór Win64 oraz High clear/overcast według WYNIKI.md.
