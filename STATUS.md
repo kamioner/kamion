@@ -6665,3 +6665,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-942, krok 7. Obejrzano cztery PNG High clear/overcast. Poprawne raporty JSON przed i po mają identyczne SHA-256. Opublikowano WYNIKI.md i dowody. Sprawdzono 101 skopiowanych plików po SHA-256 oraz 12 linków. Kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b942-s25`, następnie powtórzenie pomiaru High/60 według WYNIKI.md.
+
+- B-945, krok 1. Sprawdzono instrukcje, ADR 0266, HANDOVER i raporty. Na gałęzi odtworzono wadliwy kod 0 dla skrótu o 1000 ms przed gotowością. Próba B-795 nadal daje 2.
+- Następny krok: `rg -n 'earliest_ready_ticks' tools/pcperf/startup_trace.py`, potem kontrola skrótu i regresje CLI.
