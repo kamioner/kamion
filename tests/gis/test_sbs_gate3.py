@@ -306,15 +306,23 @@ def save_render_variant(path, variant, size, color):
 @pytest.mark.parametrize('lighting', ['clear', 'overcast'])
 @pytest.mark.parametrize('variant', [
     'rgba', 'unused-key', 'alpha0', 'alpha128', 'one-pixel', 'rgba16', 'used-key',
+    'l8', 'l16', 'l16-used-key', 'l16-unused-key',
 ])
-def test_compose_render_opacity(tmp_path, monkeypatch, historical, lighting, variant):
+def test_compose_render_opacity_and_rgb8_conversion(tmp_path, monkeypatch, historical, lighting, variant):
     monkeypatch.setattr(sbs, 'ROOT', tmp_path)
     monkeypatch.setattr(sbs, 'REGION', tmp_path)
     camera = 'sbs-test'
     size = (40, 30)
     color = (80, 120, 160)
     photo = tmp_path / 'photo.png'
-    Image.new('RGB', size, color).save(photo)
+    grayscale = variant.startswith(('l8', 'l16'))
+    if grayscale:
+        # Include endpoints, both sides of the first rounding boundary, and midtones.
+        native = np.tile(np.array([0, 128, 129, 128 * 257, 65535], dtype=np.uint16), (30, 8))
+        expected = np.tile(np.array([0, 0, 1, 128, 255], dtype=np.uint8), (30, 8))
+        Image.fromarray(expected).convert('RGB').save(photo)
+    else:
+        Image.new('RGB', size, color).save(photo)
     photo_hash = sha256(photo.read_bytes()).hexdigest()
     references = tmp_path / 'sbs_references.json'
     sbs.write(references, {'references': [{
@@ -336,7 +344,19 @@ def test_compose_render_opacity(tmp_path, monkeypatch, historical, lighting, var
         run = tmp_path / encoding
         render = run / 'renders' / f'{camera}.png'
         render.parent.mkdir(parents=True)
-        save_render_variant(render, encoding, size, color)
+        if encoding.startswith('l16'):
+            options = {}
+            if encoding == 'l16-used-key':
+                options['transparency'] = 129
+            elif encoding == 'l16-unused-key':
+                options['transparency'] = 130
+            Image.fromarray(native).save(render, **options)
+        elif encoding == 'l8':
+            Image.fromarray(expected).save(render)
+        elif grayscale:
+            Image.fromarray(expected).convert('RGB').save(render)
+        else:
+            save_render_variant(render, encoding, size, color)
         render_hash = sha256(render.read_bytes()).hexdigest()
         sbs.write(render.parent / 'capture-test.json', {
             'status': 'OK', 'cameras': [camera], 'git_sha': 'a' * 40, 'main_sha': 'b' * 40,
@@ -359,7 +379,7 @@ def test_compose_render_opacity(tmp_path, monkeypatch, historical, lighting, var
                     photometry_file=annotations)
 
     render, out, annotations = prepare(variant)
-    if variant not in ('rgba', 'unused-key'):
+    if variant not in ('rgba', 'unused-key', 'l8', 'l16', 'l16-unused-key'):
         with pytest.raises(ValueError, match='fully opaque') as error:
             compose(render, out, annotations)
         assert camera in str(error.value)
@@ -376,9 +396,19 @@ def test_compose_render_opacity(tmp_path, monkeypatch, historical, lighting, var
     baseline, = sbs.read(control_out / 'metrics.json')['pairs']
     assert pair['photometry']['status'] == 'REVIEWED_SAMPLES'
     assert pair['photometric_use'] is True
+    assert pair['render_sha256'] == sha256(render.read_bytes()).hexdigest()
+    assert pair['render_sha256'] != baseline['render_sha256']
+    assert pair['sheet_sha256'] == baseline['sheet_sha256']
     assert pair['render'] == baseline['render']
     assert pair['histogram_l1_distance'] == baseline['histogram_l1_distance']
     assert (out / f'{camera}.png').read_bytes() == (control_out / f'{camera}.png').read_bytes()
+    if grayscale:
+        assert pair['histogram_l1_distance'] == 0
+        stale_out = tmp_path / 'stale'
+        compose(render, stale_out, control_annotations)
+        stale, = sbs.read(stale_out / 'metrics.json')['pairs']
+        assert stale['photometry']['status'] == 'STALE'
+        assert stale['photometric_use'] is False
 
     control.write_bytes(render.read_bytes())
     with pytest.raises(ValueError, match='render hash/provenance mismatch'):

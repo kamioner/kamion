@@ -6742,3 +6742,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. WYNIKI.md, plansze przed i po oraz logi są w centralnych artefaktach. Zweryfikowano SHA-256 181 plików i 17 odsyłaczy. Odbiór Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12 i zebraniu klatek bazowych: `git merge --no-ff codex-b950-s25`. Powtórzyć High clear/overcast według WYNIKI.md.
+
+## codex-b951-s25 · szare PNG L16 w kompozycji SBS
+
+- Krok 1. Przeczytano zasady, ADR 0103 i 0111 oraz dowody rundy 279. HANDOVER, centralne raporty, historia pliku i aktualna konwersja Pillow potwierdzają otwarte B-951.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r279-s25/proba.py' artifacts/codex-b951-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r228-s25/dowody/proby/sbs'`.
+
+- Krok 2. Odtworzono biel L16 w pełnym CLI historycznym w obu pogodach: luma 255,000, L1 histogramów 2,000. Oba trafione klucze tRNS zatrzymały publikację kodem 1.
+- Następny krok po wdrożeniu i dopisaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_sbs_gate3.py`.
+
+- Krok 3. Wspólna konwersja Gate 3 i SBS zaokrągla próbki w uint32 po kontroli krycia. Regresje sprawdzają oba tryby, obie pogody, progi zaokrąglenia, SHA i tRNS. Zestaw test_sbs_gate3: 100 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r279-s25/proba.py' artifacts/codex-b951-s25/dowody/po 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r228-s25/dowody/proby/sbs' --expect fixed`.
+
+- Krok 4. Sonda na tych samych wejściach potwierdziła po poprawce zgodność SHA plansz RGB8/L8/L16, L1 0,000 w obu pogodach i odrzucenie tRNS przed publikacją. Obejrzano PNG przed/po High clear i overcast.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3 tests/gis/test_sbs_gate3.py tests/gis/test_sbs_photometry.py tests/gis/test_sbs_report.py tests/gis/test_sbs_pairs.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Potem perf i audio.
+
+- Krok 5. SBS, Gate 3 i cztery wymagane pliki GIS: 942 zaliczone, 6 pominiętych. Perf z tools/perf: 298 zaliczonych. Audio przez skrypt rundy 16: 722 zaliczone, jedno ostrzeżenie Welcha. Wszystkie kody 0.
+- Następny krok po zapisie raportu: `Copy-Item -Path 'artifacts/codex-b951-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b951-s25' -Recurse -Force`.
+
+- Krok 6. WYNIKI.md, PNG i logi opublikowano centralnie. Zweryfikowano SHA-256 137 plików i cele 13 odnośników. Odbiór świeżych klatek Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12 i zebraniu klatek bazowych: `git merge --no-ff codex-b951-s25`. Powtórzyć High clear i overcast według WYNIKI.md.
