@@ -6367,3 +6367,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 4. Powtórzono sondę CLI. Cztery wadliwe raporty aktualne wracają do 16 ms i 4 punktów. Cztery wadliwe raporty pierwotne dają invalid_report i 3 punkty. Wszystkie próby zachowują 4 wiersze CSV, rząd 3 i kod 0. Po poprawce oba modele dają (2, 3, 4) we wszystkich wariantach.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 5. Pełny zestaw PC i cztery wymagane pliki budżetowe GIS: 846 zaliczonych w 124,74 s, kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b911-s25/plansze.py`.
