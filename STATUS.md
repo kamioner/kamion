@@ -6736,3 +6736,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Sonda potwierdziła zgodność wejść we wszystkich 9 parach. Dwa ciemne L16 i dwie kopie pogód wróciły z PASS/0 do FAIL/1. Obejrzano obie plansze High clear/overcast przed i po.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Potem perf i audio.
+
+- Krok 5. Pełne zestawy przez wgpy.cmd: Gate 3 i cztery pliki GIS 650 zaliczonych, 6 pominiętych, perf 298 zaliczonych, audio 722 zaliczone z jednym ostrzeżeniem Welch. Wszystkie kody 0.
+- Następny krok po zapisie WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b950-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b950-s25' -Recurse -Force`.
