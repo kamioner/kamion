@@ -6625,3 +6625,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda CLI odtworzyła `FAIL → PASS` i szczyt VRAM `6000 → 1000 MB` po przesunięciu dwóch pól CSV oraz pokrycie D3D `1/1 + 1/1` mimo sprzeczności p99 z liczbą klatek >100 ms. Zapisano wyniki i inwentarz archiwum.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests/test_pc_metrics.py tests/scripts/test_d3d_summary.py`.
+
+- Krok 3. Testy budżetowe GIS 77/77, testy pomiaru PC i podsumowania D3D 652/652. Oba zestawy zakończyły się kodem 0.
+- Następny krok: `Get-ChildItem artifacts/codex-backlog-r272-s25/dowody/*.png` i przegląd plansz High clear oraz overcast przed publikacją raportu.
