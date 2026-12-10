@@ -37,7 +37,7 @@ Both commands use a centered north-up ortho for kind=rondo_above and a
 heading-up ortho for road cameras. Ortho accepts legacy indices without kind.
 Ortho panels with partial coverage show a hatched NoData area and its coverage.
 Frames with zero ortho coverage are skipped and cause exit 1.
-Montage and ortho require EPSG:2180 and a north-up grid with square pixels before cropping.
+Montage and ortho require RGB8, EPSG:2180 and a north-up grid with square pixels before cropping.
 """
 from __future__ import annotations
 
@@ -321,6 +321,7 @@ def _read_ortho(bounds):
     global _ORTHO
     import rasterio
     from rasterio.crs import CRS
+    from rasterio.enums import ColorInterp
     from rasterio.windows import from_bounds
 
     if _ORTHO is None:
@@ -340,12 +341,20 @@ def _read_ortho(bounds):
                 'expected a north-up grid with square pixels and no rotation or shear '
                 '(a > 0, e = -a, b = d = 0, finite coefficients)'
             )
+        dtypes = dataset.dtypes
+        colors = dataset.colorinterp
+        if dtypes != ("uint8",) * 3 or colors != (ColorInterp.red, ColorInterp.green, ColorInterp.blue):
+            dataset.close()
+            raise OrthoValidationError(
+                f'GeoTIFF "{path}" has band dtypes {dtypes} and color interpretation '
+                f'{tuple(color.name for color in colors)}; expected RGB8 (three uint8 bands in RGB order)'
+            )
         _ORTHO = dataset
     win = from_bounds(*bounds, _ORTHO.transform)
     bands = [1, 2, 3]
     rgb = _ORTHO.read(bands, window=win, boundless=True, fill_value=0)
     valid = np.all(_ORTHO.read_masks(bands, window=win, boundless=True) != 0, axis=0)
-    return Image.fromarray(np.moveaxis(rgb, 0, -1).astype(np.uint8)), Image.fromarray(valid)
+    return Image.fromarray(np.moveaxis(rgb, 0, -1)), Image.fromarray(valid)
 
 
 def _mark_nodata(im, valid):

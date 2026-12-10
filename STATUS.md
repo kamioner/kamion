@@ -6890,3 +6890,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba przed zmianą dała trzy spodziewane porażki walidacji przed kadrowaniem. Lokalny produkt C odczytano jako GTiff, trzy pasma uint8 w kolejności red, green, blue, EPSG:2180, 0,25 m.
 - Następny krok — wdrożyć kontrolę RGB8 i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
+
+- Krok 3. Wspólna ścieżka czytnika odrzuca format poza RGB8 przed odczytem okna i zapisaniem JPEG. Audyt arkuszy, kamer i dopasowania referencji zaliczył 211 testów.
+- Następny krok — uruchomić cztery testy GIS przez `wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie perf i audio oraz sondę artefaktów przed/po.
