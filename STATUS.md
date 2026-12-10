@@ -6908,3 +6908,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano `visible_vert_ratio` i energie obu osi, z dokładnym natywnym progiem. Przy zerowym mianowniku JSON zwraca `null`, a licznik rozróżnia przypadki. Pierwszy przebieg zestawu runoff: 108/108.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_runoff_ab.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Odbiór offline zakończony. Runoff i GIS 185 PASS (108 + 77), perf 298 PASS, audio 726 PASS z ostrzeżeniem Welcha. Powtórzenie użyło poprawionej ścieżki tymczasowej pytest.
+- Sonda potwierdziła 6 wariantów po 10,00 i energie 4800 / 480. Obejrzano cztery PNG High clear/overcast i porównano sumy kopii raportu oraz dowodów. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b966-s25`, potem kontrola Unity według `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b966-s25/WYNIKI.md' -Encoding utf8`.
