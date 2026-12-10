@@ -1300,18 +1300,23 @@ def test_ortho_rotation_preserves_bicubic_for_full_coverage():
 
 
 @pytest.mark.parametrize(
-    ("crs", "grid"),
+    ("crs", "grid", "dtype", "count", "photometric"),
     [
-        pytest.param("EPSG:3857", Affine.scale(0.5, -0.5), id="wrong-crs"),
-        pytest.param(None, Affine.scale(0.5, -0.5), id="missing-crs"),
-        pytest.param("EPSG:2180", Affine.scale(0.25, -1), id="rectangular"),
-        pytest.param("EPSG:2180", Affine.rotation(10) @ Affine.scale(0.5, -0.5), id="rotated"),
-        pytest.param("EPSG:2180", Affine(0.5, 0.1, 0, 0, -0.5, 0), id="sheared"),
-        pytest.param("EPSG:2180", Affine.scale(0.5, 0.5), id="south-up"),
-        pytest.param("EPSG:2180", Affine.scale(-0.5, -0.5), id="west-up"),
+        pytest.param("EPSG:3857", Affine.scale(0.5, -0.5), "uint8", 3, "RGB", id="wrong-crs"),
+        pytest.param(None, Affine.scale(0.5, -0.5), "uint8", 3, "RGB", id="missing-crs"),
+        pytest.param("EPSG:2180", Affine.scale(0.25, -1), "uint8", 3, "RGB", id="rectangular"),
+        pytest.param("EPSG:2180", Affine.rotation(10) @ Affine.scale(0.5, -0.5), "uint8", 3, "RGB", id="rotated"),
+        pytest.param("EPSG:2180", Affine(0.5, 0.1, 0, 0, -0.5, 0), "uint8", 3, "RGB", id="sheared"),
+        pytest.param("EPSG:2180", Affine.scale(0.5, 0.5), "uint8", 3, "RGB", id="south-up"),
+        pytest.param("EPSG:2180", Affine.scale(-0.5, -0.5), "uint8", 3, "RGB", id="west-up"),
+        pytest.param("EPSG:2180", Affine.scale(0.5, -0.5), "uint16", 3, "RGB", id="rgb16"),
+        pytest.param("EPSG:2180", Affine.scale(0.5, -0.5), "uint8", 1, "MINISBLACK", id="gray8"),
+        pytest.param("EPSG:2180", Affine.scale(0.5, -0.5), "uint8", 3, "MINISBLACK", id="gray-with-extra-bands"),
     ],
 )
-def test_ortho_commands_reject_invalid_rasters_and_keep_published_jpegs(crs, grid, tmp_path, monkeypatch, capsys):
+def test_ortho_commands_reject_invalid_rasters_and_keep_published_jpegs(
+    crs, grid, dtype, count, photometric, tmp_path, monkeypatch, capsys,
+):
     cameras = tmp_path / "cameras"
     cameras.mkdir()
     (cameras / "audit_cameras.index.csv").write_text(
@@ -1327,25 +1332,30 @@ def test_ortho_commands_reject_invalid_rasters_and_keep_published_jpegs(crs, gri
 
     origin = Affine.translation(777995 - 128, 596223 + 128)
 
-    def write_raster(name, raster_crs, transform):
+    def write_raster(name, raster_crs, transform, dtype="uint8", count=3, photometric="RGB"):
         path = tmp_path / name
         with rasterio.open(
-            path, "w", driver="GTiff", width=512, height=512, count=3, dtype="uint8",
-            crs=raster_crs, transform=transform,
+            path, "w", driver="GTiff", width=512, height=512, count=count, dtype=dtype,
+            crs=raster_crs, transform=transform, photometric=photometric,
         ) as dataset:
-            dataset.write(np.full((3, 512, 512), 110, dtype=np.uint8))
+            samples = (160, 96, 48)
+            for band, sample in enumerate(samples[:count], start=1):
+                value = sample * 256 if dtype == "uint16" else sample
+                dataset.write(np.full((512, 512), value, dtype=dtype), band)
         return path
 
     valid = write_raster("valid.tif", "EPSG:2180", origin @ Affine.scale(0.5, -0.5))
     invalid_transform = origin @ grid
-    invalid = write_raster("invalid.tif", crs, invalid_transform)
+    invalid = write_raster("invalid.tif", crs, invalid_transform, dtype, count, photometric)
 
     def invoke(command, raster):
         main = runpy.run_path(str(SCRIPT))["main"]
         globals_ = main.__globals__
         monkeypatch.setitem(globals_, "AUD", tmp_path)
         monkeypatch.setitem(globals_, "raw", lambda path: raster if path.endswith(".tif") else manifest)
-        args = ["au_road", "au_top", "--render-dir", str(tmp_path)] if command == "montage" else ["au_road"]
+        args = ["au_road", "au_top"]
+        if command == "montage":
+            args += ["--render-dir", str(tmp_path)]
         monkeypatch.setattr(sys, "argv", [str(SCRIPT), command, *args])
         try:
             return main(), capsys.readouterr()
@@ -1365,7 +1375,10 @@ def test_ortho_commands_reject_invalid_rasters_and_keep_published_jpegs(crs, gri
         assert not messages.out
         assert messages.err.startswith(f"{command}: ")
         assert str(invalid) in messages.err
-        if crs == "EPSG:2180":
+        if dtype != "uint8" or photometric != "RGB":
+            assert f"band dtypes {(dtype,) * count}" in messages.err
+            assert "expected RGB8" in messages.err
+        elif crs == "EPSG:2180":
             assert str(tuple(invalid_transform)[:6]) in messages.err
             assert "expected a north-up grid with square pixels and no rotation or shear" in messages.err
         else:
@@ -1380,7 +1393,9 @@ def test_ortho_commands_reject_invalid_rasters_and_keep_published_jpegs(crs, gri
     assert messages.out.count("coverage=100%") == 2
     assert invoke("ortho", valid)[0] == 0
     published = jpeg_hashes()
-    assert published.keys() == {"montage/au_road.jpg", "montage/au_top.jpg", "ortho/au_road.jpg"}
+    assert published.keys() == {
+        f"{command}/{camera}.jpg" for command in ("montage", "ortho") for camera in ("au_road", "au_top")
+    }
 
     for command in ("montage", "ortho"):
         check_rejection(command)

@@ -62,6 +62,9 @@ słupy) się zgadzają; każda była poprawna „sama w sobie”.
 - Tryby `montage` i `ortho` sprawdzają przed odczytem okna, czy GeoTIFF EPSG:2180 ma kwadratowe
   piksele w siatce skierowanej na północ, bez obrotu i ścinania. W razie błędu podają ścieżkę i
   współczynniki transformacji, zwracają kod 1 i zachowują poprzednią publikację.
+- Przed kadrowaniem oba tryby wymagają trzech pasm `uint8` w kolejności czerwone, zielone, niebieskie
+  (RGB8, B-962). Przy innym formacie podają ścieżkę, rzeczywiste typy i interpretacje pasm, zwracają kod 1
+  i zachowują poprzednie JPEG-i. Wartości poprawnych próbek trafiają do obrazu bez zmiany typu.
 - Przed użyciem indeksu kamer `montage` i `ortho` sprawdzają, czy nagłówki odczytywane przez dany
   tryb są unikatowe. Powtórzenie nagłówka kończy całe polecenie kodem 1 przed zapisem JPEG.
   Komunikat wskazuje plik, nagłówek i pozycje kolumn liczone od 1.
