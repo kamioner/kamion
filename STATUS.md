@@ -6552,3 +6552,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy offline przez wgpy.cmd: GIS 77/77, sprzątanie 20 zaliczonych i 1 pominięty, perfgate 288/288 po ustawieniu ścieżki importu. Obejrzano cztery plansze 920 × 660 w High clear i overcast.
 - Następny krok: `Get-Content artifacts/codex-backlog-r267-s25/dowody/pomiary.json`, zapisać WYNIKI.md i zweryfikować kopie centralne.
+
+- Krok 4. Opublikowano WYNIKI.md z B-932 i B-933, kryteriami odbioru oraz dwoma profilami High. Zweryfikowano 44 kopie przez SHA-256 i 26 odsyłaczy. Testów Unity i regeneracji nie wykonywano. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r267-s25/WYNIKI.md'`, następnie zlecić B-932 i B-933 osobno.
