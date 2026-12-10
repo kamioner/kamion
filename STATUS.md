@@ -6369,3 +6369,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 5. Pełny zestaw PC i cztery wymagane pliki budżetowe GIS: 846 zaliczonych w 124,74 s, kod 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b911-s25/plansze.py`.
+- Krok 6. Zweryfikowano 94 zgodne SHA-256 wejść przed/po i diagnostykę wszystkich ośmiu powtórzeń. Obejrzano cztery plansze High clear/overcast z archiwalnym tłem i wynikami syntetycznymi.
+- Następny krok po zapisaniu raportu: `Copy-Item -Path 'artifacts/codex-b911-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b911-s25' -Recurse -Force`.
