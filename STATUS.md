@@ -6836,3 +6836,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próby offline potwierdziły dwie luki. Po limicie 15 s atrapa dostała polecenie Start w 20 s przy jednym obcym procesie. Ponowna kompozycja tego samego PNG zastąpiła etykietę aaaaaaaaaa etykietą bbbbbbbbbb. Obejrzano planszę SBS i osiem archiwalnych ujęć High.
 - Następny krok: `Get-Content artifacts/codex-backlog-r284-s25/dowody/pytest-gis.log -Tail 6`, następnie zapis WYNIKI.md i publikacja dowodów.
+
+- Krok 3. Bramki GIS wraz z testami kompozytora zaliczyły 103 testy. Regresja slotu PowerShell zaliczyła 4 przypadki. Opublikowano WYNIKI.md z kryteriami odbioru B-957 i B-958. Sprawdzono SHA-256 38 kopii oraz 24 cele linków raportu. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r284-s25/WYNIKI.md'`; zlecić oba pliki osobno i odebrać według TOP-20 oraz sekcji ODBIOR-12.
