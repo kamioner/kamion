@@ -6256,3 +6256,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r249-s25/proba.py' artifacts/codex-b901-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/swiatlo/wejscie'`
 - Krok 2. Sonda przed zmianą na klatkach High 1920 × 1080 odtworzyła `clip` 100,00%, p50 100,00% i maskę nieba 75,00% w obu pogodach. Kontrolne L8 zwróciło `clip` 0,00%, a obie kopie L8/L16 zostały odrzucone kodem 1.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_light_metrics_b901.py`
+- Krok 3. Dodano regresję sprawdzającą wszystkie 65 536 próbek L16 i równość po skalowaniu. Przed poprawką test wykazał 65 406 błędnych próbek w pierwszym kanale RGB (kod 1).
+- Następny krok: poprawić `load_rgb`, potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_light_metrics_b901.py`.
