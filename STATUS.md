@@ -6171,3 +6171,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Zweryfikowano gałąź i reguły oraz przeczytano rundę 246. ADR 0060 i historia walidatora opisują kolejność i rozmiar PLTE. Sprawdzam osobno powiązanie indeksów obrazu z liczbą rzeczywistych wpisów palety.
 - Następny krok po przygotowaniu sondy to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r247-s25/proba.py`.
+
+- Krok 2. Sonda B-899 na kopiach archiwalnych High potwierdziła 2/2 błędne zaliczenia N-2. Usunięcie jednego używanego wpisu PLTE przy stałym IDAT poczerniło 68 015 pikseli clear i 61 730 overcast.
+- Następny krok to `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, deduplikacja oraz oględziny plansz.
