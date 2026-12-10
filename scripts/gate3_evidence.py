@@ -444,6 +444,14 @@ def check_meshes(audit: dict) -> dict:
     coverage_error = None
     if type(checked) is not int or checked <= 0:
         coverage_error = "No mesh audit coverage: mesh_summary.checked must be a positive integer."
+    missing_uv0 = s.get("missing_uv0")
+    missing_uv0_error = None
+    if "missing_uv0" not in s:
+        missing_uv0_error = "mesh_summary.missing_uv0: required field is missing"
+    elif type(missing_uv0) is not int:
+        missing_uv0_error = "mesh_summary.missing_uv0: must be a JSON integer"
+    elif coverage_error is None and not 0 <= missing_uv0 <= checked:
+        missing_uv0_error = f"mesh_summary.missing_uv0: must be between 0 and mesh_summary.checked ({checked})"
     probs = audit["meshes"]
     hard = [m for m in probs if (not m["has_normals"]) or m["nan_vertices"] > 0 or m.get("textured_without_uv0")]
     soft = [m for m in probs if not m["has_uv0"] and not m.get("textured_without_uv0")]
@@ -455,13 +463,17 @@ def check_meshes(audit: dict) -> dict:
     missing_detail_rows = {
         field: s[field] - count for field, count in detail_counts.items() if s[field] > count
     }
-    bad = coverage_error or hard or s["unreadable_by_api"] or s["missing_normals"] > 0 or s["nan"] > 0
+    bad = (coverage_error or missing_uv0_error or hard or s["unreadable_by_api"]
+           or s["missing_normals"] > 0 or s["nan"] > 0)
     return {"verdict": "FAIL" if bad else "PASS",
             "rule": "Meshes used in the corridor (scene renderers, prop/tree LODs, HLOD) require normals and no NaN vertices. "
                     "Positive summary counts for either defect fail the check. UV0 is required wherever a material with a "
-                    "base map uses the mesh. Meshes without UV0 that only carry flat-colour materials are listed as notes.",
+                    "base map uses the mesh. Meshes without UV0 that only carry flat-colour materials are listed as notes. "
+                    "mesh_summary.missing_uv0 must be a JSON integer between zero and mesh_summary.checked.",
             "meshes_checked": checked, "coverage_error": coverage_error,
-            "missing_normals": s["missing_normals"], "missing_uv0_total": s["missing_uv0"], "nan": s["nan"],
+            "missing_normals": s["missing_normals"], "nan": s["nan"],
+            "missing_uv0_total": missing_uv0 if missing_uv0_error is None else None,
+            "missing_uv0_error": missing_uv0_error,
             "missing_detail_rows": missing_detail_rows,
             "failing": hard[:25], "note_flat_colour_without_uv0": [m["name"] for m in soft][:25], "note_flat_colour_without_uv0_count": len(soft)}
 
@@ -1026,9 +1038,12 @@ def write_md(res: dict, out: Path):
             L += ["", "Largest:"]
             L += [f"- {t['path'].split('/')[-1]}: {t['size']} {t['format']} {t['mb']} MB" for t in c["largest"][:6]]
         elif k == "meshes_normals_uv":
-            L += [f"{c['meshes_checked']} meshes: missing normals {c['missing_normals']}, NaN {c['nan']}, missing UV0 {c['missing_uv0_total']} (flat-colour only: {c['note_flat_colour_without_uv0_count']}).", ""]
+            uv0_total = "unavailable" if c["missing_uv0_error"] else c["missing_uv0_total"]
+            L += [f"{c['meshes_checked']} meshes: missing normals {c['missing_normals']}, NaN {c['nan']}, missing UV0 {uv0_total} (flat-colour only: {c['note_flat_colour_without_uv0_count']}).", ""]
             if c["coverage_error"]:
                 L.append(f"- FAIL {c['coverage_error']}")
+            if c["missing_uv0_error"]:
+                L.append(f"- FAIL {c['missing_uv0_error']}.")
             for field, count in c["missing_detail_rows"].items():
                 L.append(f"- FAIL `mesh_summary.{field}` reports {count} affected mesh(es) without matching detail rows.")
             L += [f"- FAIL {m['name']} ({m['path'].split('/')[-1]})" for m in c["failing"][:12]]

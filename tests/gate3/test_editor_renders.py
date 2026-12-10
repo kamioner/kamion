@@ -324,6 +324,7 @@ def test_missing_uv0_counter_replaces_pass(tmp_path, valid_audit, counter_json, 
         ("duplicate_normals_1_0", "invalid", 1),
         ("duplicate_normals_0_1", "invalid", 1),
         ("duplicate_normals_0_0", "invalid", 1),
+        ("duplicate_uv0", "invalid", 1),
         ("duplicate_section", "invalid", 1),
         ("missing", "missing", 1),
         ("bad_json", "invalid", 1),
@@ -379,6 +380,9 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
             duplicate_key = "mesh_summary"
             summary = json.dumps(json.loads(raw)[duplicate_key])
             raw = raw[:-1] + f', "mesh_summary": {summary}}}'
+        elif case == "duplicate_uv0":
+            duplicate_key = "missing_uv0"
+            raw = raw.replace('"missing_uv0": 0', '"missing_uv0": 0, "missing_uv0": 0', 1)
         else:
             duplicate_key = "missing_normals"
             first, second = case.rsplit("_", 2)[-2:]
@@ -439,6 +443,8 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
         assert len(checks) == 10
         assert mesh_check["meshes_checked"] == summary["checked"]
         assert mesh_check["missing_normals"] == summary["missing_normals"]
+        assert mesh_check["missing_uv0_total"] == summary["missing_uv0"]
+        assert mesh_check["missing_uv0_error"] is None
         assert mesh_check["nan"] == summary["nan"]
         assert mesh_check.get("missing_detail_rows", {}) == expected_gaps
         assert report.count("without matching detail rows") == len(expected_gaps)

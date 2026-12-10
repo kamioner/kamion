@@ -6349,3 +6349,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Dziewięć regresji CLI odtworzyło usterkę po wcześniejszym PASS w tym samym katalogu. Osiem wadliwych wartości dało kod 0. Brak pola dał traceback i pozostawił stary raport.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gate3`.
+
+- Krok 3. Kontrola siatek wymaga całkowitego licznika UV0 w zakresie 0…checked. Wadliwy licznik ma wartość null w raporcie i osobną diagnostykę w JSON oraz Markdown. Dotychczasowy dekoder nadal odrzuca zduplikowane klucze.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
