@@ -6793,3 +6793,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Cztery bramki GIS i testy `route_jolt.py` uruchomiono na pierwszym planie przez `wgpy.cmd`. 274 zaliczone, kod 0, 72,45 s.
 - Następny krok po przygotowaniu plansz: `Get-ChildItem artifacts/codex-backlog-r282-s25/dowody -Filter *.png` i oględziny obrazów przed publikacją raportu.
+
+- Krok 4. Obejrzano wykres pomiarów oraz archiwalne plansze High clear i overcast, łącznie 8 kadrów regionu C. Zapisano źródłowe SHA-256 i wskazanie polecenia z `-Tier High`.
+- Następny krok po zapisie raportu: `Copy-Item -LiteralPath 'artifacts/codex-backlog-r282-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force` i porównanie kopii.
