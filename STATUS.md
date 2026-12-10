@@ -6535,3 +6535,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Zastąpiono sesyjny autouse jawnym kontekstem dla geometrii bez poszerzenia. Fixture pomostów używa go tylko podczas obliczeń, a kontrola `generated_world` sprawdza też przywrócenie ustawienia D94.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_effective_graph_readers.py tests/scripts/test_map_audit_cameras.py`.
+
+- Krok 3. Obie kolejności GIS i kamer: po 60 zaliczonych. Osobno: kamery 41, GIS 19, arkusze 136. Obejrzano PNG z pomiarem syntetycznym 1,375 → 1,500 m.
+- Następny krok: `Get-Content artifacts/codex-b926fix-s25/po-budzety.log,artifacts/codex-b926fix-s25/po-gis-d94.log -Tail 4`, potem zapisać `WYNIKI.md`.
