@@ -6555,3 +6555,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline zaliczony: PCPerf 820, bramki budżetowe GIS 77, tools/perf 288, audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów (124 pliki zweryfikowane SHA-256, 17 odsyłaczy). Świeże High clear/overcast i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b930-s25`, potem przeliczyć zapisane CSV jednego przejazdu High według `artifacts/codex-b930-s25/WYNIKI.md`.
+
+## codex-backlog-r268-s25 · audyt offline
+
+- Krok 1. Przeczytano zasady, standard grafiki, ADR 0260 i raport rundy 267. Ustalono bazę audytu `1ac0db16d` na gałęzi zadania oraz zakres archiwum.
+- Następny krok: `rg --files scripts tools -g '*.py' -g '!**/worldgen/**'` i sprawdzenie nowych tropów w kodzie oraz raportach.
