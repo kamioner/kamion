@@ -6782,3 +6782,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. WYNIKI.md i dowody skopiowano do centralnych artefaktów. Zweryfikowano SHA-256 143 plików i cele 15 odnośników. Odbiór świeżych klatek Unity pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12 i zebraniu bazy: `git merge --no-ff codex-b952-s25`, następnie sonda High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r282-s25 · nowe luki offline
+
+- Krok 1. Przeczytano zasady, raport rundy 281 i ADR 0004. Wstępny przegląd wskazuje, że raport szarpnięć rozpoznaje brak ciągłości, lecz nie odróżnia cofnięcia lub powtórzenia czasu od pominiętego kroku. Wcześniejsze B-358, B-591 i B-687 dotyczą innych przypadków.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r282-s25/proba.py artifacts/codex-backlog-r282-s25/dowody/sonda`.
