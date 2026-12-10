@@ -6896,3 +6896,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r288-s25
 - Krok 1. Sprawdzono gałąź, zasady repozytorium i format rundy 287. Zakres obejmuje propozycje poparte próbami offline.
 - Następny krok: `git log -8 --oneline` i porównanie kandydatów z raportami oraz backlogiem.
+
+- Krok 2. Porównano kandydatów z historią obu mierników, BACKLOG, ODBIOR-12, HANDOVER i raportami. Przeczytano ADR 0049 i 0196.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-backlog-r288-s25/proba.py
