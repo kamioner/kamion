@@ -6277,3 +6277,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 4. Pytest przez wgpy.cmd zaliczył 170 testów w 77,42 s, w tym cztery pliki budżetowe. Sonda po poprawce daje 0 nowych JPEG przy kodzie 1 dla wszystkich trzech wywołań z prostokątnym rastrem, a wszystkie 8 JPEG kontroli ma identyczne SHA-256.
 - Następny krok: złożyć plansze przed/po i obejrzeć `Get-ChildItem artifacts/codex-b902-s25/dowody/*.png`, potem opublikować WYNIKI.md.
+- Krok 5. Obejrzano trzy PNG przed/po (High clear, High overcast, pion). Opublikowano WYNIKI.md z kryterium odbioru, propozycją wiersza i dowodami. Kopię 91 plików sprawdzono SHA-256. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
+- Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b902-odbior`, następnie kontrola przed i po integracji według WYNIKI.md.
