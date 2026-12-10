@@ -6163,3 +6163,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. High clear i overcast: 6/6 odrzuceń i 6/6 identycznych ponowień. Kontrole poprawnej palety i pełne metryki zdrowej kamery zgodne przed/po. Obejrzano oba PNG 960 px.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Zaliczone 794 testy QA/GIS, w tym cztery zestawy budżetowe, 288 perf i 722 audio. Audio zgłosiło jedno ostrzeżenie Welch. Raport i dowody skopiowano centralnie, sprawdzono SHA-256 i odnośniki.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b896-s25`, następnie kontrola Unity według `artifacts/codex-b896-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
