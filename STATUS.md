@@ -6762,3 +6762,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. WYNIKI.md, PNG i logi opublikowano centralnie. Zweryfikowano SHA-256 137 plików i cele 13 odnośników. Odbiór świeżych klatek Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12 i zebraniu klatek bazowych: `git merge --no-ff codex-b951-s25`. Powtórzyć High clear i overcast według WYNIKI.md.
+
+## codex-backlog-r281-s25
+
+- Krok 1. Przeczytano reguły, rundę 280 i ADR 0229/0262/0267. Porównano walidację eksportera z odczytem zamknięć w importerze. Do próby wybrano pojedynczą wartość `boundary` o błędnym typie, osobno od duplikatów B-836 i B-887.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r281-s25/proba.py artifacts/codex-backlog-r281-s25/dowody/sonda`.
