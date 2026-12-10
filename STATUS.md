@@ -6536,3 +6536,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 2. D69 przypisuje 12/1 zamiast 13/0 czystych i zakłóconych przy równej granicy w obu formatach klatek. Gate 3 liczy 65 MB przy 64 unikalnych teksturach i nie wskazuje duplikatu.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3 tools/pcperf/tests/test_pacing_attribution.py`.
 
+- Krok 3. Osobne przebiegi ominęły kolizję importów conftest. Wyniki to 77 GIS, 491 Gate 3 i 256 atrybucji PC, po kodzie 0. Gate 3 pominęło 6 prób POSIX. Obejrzano cztery plansze High clear i overcast, zapisano WYNIKI.md.
+- Następny krok: `Copy-Item 'artifacts/codex-backlog-r266-s25/*' 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r266-s25' -Recurse -Force`.
+
