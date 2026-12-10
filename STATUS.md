@@ -6331,3 +6331,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Zweryfikowano czystą gałąź i bazę 832b85788. Przeczytano reguły, anti-slop i wyniki rundy 254 (ostatnie ID B-907). Zakres obejmuje wyłącznie propozycje, z pominięciem generatorów świata, C# gry i wstrzymanej ścieżki #12. W zleceniu brak numerów ADR do obowiązkowego odczytu.
 - Następny krok: `rg --files scripts tools | rg 'metrics|audit|report|plot'`
+
+- Krok 2. Przeszukano 1428 raportów, w tym 245 kolejnych rund 10–254, oraz HANDOVER, backlog, kod i historię. Sonda CLI wykonała 12 analiz przejazdów po łuku i 7 weryfikacji audytu siatek. Potwierdzono dwa odrębne przypadki B-908 i B-909. Obejrzano cztery plansze PNG z archiwalnym kontekstem High clear/overcast.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
