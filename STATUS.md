@@ -6496,3 +6496,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r264-s25 · 2026-12-10 · etap 3
 - Sonda potwierdziła dwa przypadki. Eksport C zwrócił 403 kamery, a próbki prawego pasa obu kierunków wypadły na środkowym pasie przekroju ADR 0095. Parser ignoruje 3 wadliwe dowody procesu bez flagi trybu pary.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_map_audit_cameras.py tools/pcperf/tests/test_startup_trace.py`
+
+## codex-backlog-r264-s25 · 2026-12-10 · etap 4
+- Gotowe B-926 i B-927. Pytest przez wgpy.cmd: 162 zaliczone (w tym cztery wymagane zestawy GIS). Obejrzano cztery PNG High clear/overcast z archiwalnym tłem i schematem. Powtórzenie dało zgodne wyniki po normalizacji ścieżek. Unity i generowanie świata: 0 uruchomień.
+- Następny krok lidera po publikacji #12: `Get-Content C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r264-s25/WYNIKI.md` i zlecić B-926 i B-927 osobno zgodnie z TOP-20.
