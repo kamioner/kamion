@@ -6378,3 +6378,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_ground_coverage.py -k instance_defects_fit_ground_hits`.
 - Krok 2. Regresja CLI przed poprawką: cztery sprzeczne zestawy nadal dają kod 0, obie poprawne kontrole przechodzą. Testy podstawiają starszy PASS w obu formatach i sprawdzają oba kadry High.
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_ground_coverage.py`.
+- Krok 3. Dodano sprawdzenie sumy uniesionych i zagłębionych instancji przed rozpatrzeniem wyjątków. JSON i Markdown zawierają liczniki. Testy osadzenia: 51 zaliczonych, 17,83 s.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
