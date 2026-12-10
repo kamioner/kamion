@@ -6787,3 +6787,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 281 i ADR 0004. Wstępny przegląd wskazuje, że raport szarpnięć rozpoznaje brak ciągłości, lecz nie odróżnia cofnięcia lub powtórzenia czasu od pominiętego kroku. Wcześniejsze B-358, B-591 i B-687 dotyczą innych przypadków.
 - Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r282-s25/proba.py artifacts/codex-backlog-r282-s25/dowody/sonda`.
+
+- Krok 2. CLI na czterech kopiach śladu potwierdził B-954. Powtórzenie i cofnięcie czasu dają po 2 ważne kroki zamiast 4, maksimum 0,040 zamiast 0,800 m/s i kod 0. Zapisano deduplikację i logi.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_route_jolt.py`.
