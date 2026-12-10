@@ -6311,3 +6311,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b904-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b904-s25'`
 - Krok 6. Opublikowano WYNIKI.md i dowody w katalogu centralnym. Zgodne SHA-256 dla 256 plików, wszystkie 15 linki działają. Odbiór offline PASS. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b904-odbior, następnie odbiór High clear i High overcast według WYNIKI.md.
+
+## codex-backlog-r254-s25 · propozycje B-906+
+
+- Krok 1. Przeczytano reguły, ADR 0069 i 0246, HANDOVER i rundę 253. Porównano historię i raporty dla dwóch kandydatów: licznika awarii Gate 3 i manifestu referencji montaży audytu mapy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r254-s25/proba.py`
