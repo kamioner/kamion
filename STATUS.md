@@ -6833,3 +6833,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono kontrakt rundy 283, ADR 0286 i 0313, HANDOVER i raporty. Na bazie `2ac98bab3` launcher nadal analizuje odziedziczony WAV i ignoruje kody narzędzi.
 - Następny krok: `Get-Content tools/audio/lufs_runs.ps1`, następnie wdrożyć odizolowanie próby i sprawdzenie wyników przed publikacją.
+
+- Krok 2. Próby dostają izolowany katalog roboczy. Publikacja następuje po walidacji wyników, a udane powtórzenie zachowuje osobną ścieżkę.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b955-s25/proba.ps1` po przygotowaniu sondy z atrapą playera i prawdziwymi analizatorami.
