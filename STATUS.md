@@ -6901,3 +6901,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Zakończono weryfikację offline: 196 PASS, w tym cztery bramki GIS. Podmiana w High clear i overcast: 55,08% → 10,03%, mediana 99/99/99 → brak, kod 0 → 2. Kontrolki zachowały mediany 120/118/114 i 81/80/79.
 - Obejrzano cztery PNG i zweryfikowano kopię raportu oraz dowodów w głównym katalogu artifacts. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: sprawdzić High clear i overcast według WYNIKI.md, a potem `git merge --no-ff codex-b963-s25`.
+
+### codex-b965-s25
+- Sprawdzono HANDOVER, raport rundy 288, ADR 0049 i historię skryptu. W kodzie działały kontrole wewnątrz katalogów. Regresja przed zmianą dała 8 oczekiwanych porażek i 2 zaliczone pary zgodnych rozmiarów.
+- Następny krok po wdrożeniu porównania: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`.
