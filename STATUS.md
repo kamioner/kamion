@@ -6505,3 +6505,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. CLI kontroluje zależność flag przed odczytem CSV. ADR opisuje nowy kontrakt. Sonda po zmianie potwierdziła 4/4 odrzucenia z kodem 2 i 0 B stdout, pozostałe wywołania zachowały kody oraz czasy.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Pytest przez wgpy.cmd: pcperf 796/796, GIS 77/77, tools/perf 288/288, audio 722/722 z jednym ostrzeżeniem Welch. Obejrzano PNG przed/po i sprawdzono SHA-256 kopii dowodów. Raport centralny: artifacts/codex-b927-s25/WYNIKI.md. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b927-s25`, potem `& $wg -X utf8 -B tools/pcperf/startup_trace.py $trace --require-cold-and-restart --process-evidence $evidence` i dwie próby odrzucenia z WYNIKI.md.
