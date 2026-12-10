@@ -6361,3 +6361,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, ADR 0260/0261/0266 i raport rundy 256. HANDOVER, raporty i historia nie pokazują wdrożenia. Parser nadal ocenia `isEditor` po prawdziwości wartości i pomija `platform`.
 - Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b910-s25/proba.py przed`.
+- Krok 2. Sonda przed poprawką wykonała 17 ocen CLI. Uzyskano 14 PASS i 3 INVALID. W katalogu z wcześniejszym PASS usunięcie `isEditor` nadal daje PASS. Wszystkie oceny zachowują 5666 klatek i p99 15 ms.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pc_metrics.py -k win64_provenance`.
