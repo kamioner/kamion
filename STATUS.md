@@ -6574,3 +6574,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0022, HANDOVER, kod i centralne raporty. Tylko runda 268 opisuje B-935. B-895 obejmuje natywną tożsamość RGB, a pomiar nadal bezpośrednio konwertuje L16 na RGB.
 - Następny krok: `git diff -- scripts/wire_gaps.py tests/scripts/test_wire_gaps.py` po dodaniu normalizacji i regresji.
+
+- Krok 2. Próby przed zmianą dały 14 błędów i 8 zaliczeń. Dodano zaokrąglanie L16 do najbliższego poziomu 8-bitowego przed konwersją na RGB oraz regresje formatów, zaokrąglenia, braku przewodu, kopii i klucza przezroczystości.
+- Następny krok: `Get-Content artifacts/codex-b935-s25/pytest-przewody.log,artifacts/codex-b935-s25/pytest-gis.log,artifacts/codex-b935-s25/pytest-audio.log,artifacts/codex-b935-s25/pytest-perf.log -Tail 10`.

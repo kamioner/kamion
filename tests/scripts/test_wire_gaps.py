@@ -898,3 +898,115 @@ def test_require_wire_uses_native_identity_for_full_triple(camera_folders, disti
         f"a-gap: on PNG: {camera_folders['on'] / 'a-gap.png'}; "
         f"b-good: on PNG: {camera_folders['on'] / 'b-good.png'}"
     )
+
+
+@pytest.mark.parametrize("background", [180, 150], ids=["clear", "overcast"])
+@pytest.mark.parametrize("formats", [
+    ("L8", "L8", "L8"),
+    ("RGB16", "RGB16", "RGB16"),
+    ("L16", "L16", "L16"),
+    ("L16", "L8", "L8"),
+    ("L8", "L16", "L8"),
+    ("L8", "L8", "L16"),
+    ("L16", "L8", "RGB16"),
+])
+def test_wire_gaps_measures_equivalent_png_samples(camera_folders, background, formats):
+    off = np.full((48, 96), background, dtype=np.uint8)
+    on, solid = off.copy(), off.copy()
+    on[24, 8:88] -= 10
+    on[24, 40:50] = background
+    solid[24, 8:88] -= 65
+    paths = []
+    for folder, samples, encoding in zip(camera_folders.values(), (on, off, solid), formats):
+        path = folder / "a-gap.png"
+        paths.append(path)
+        if encoding == "L8":
+            Image.fromarray(samples).save(path)
+        else:
+            native = samples.astype(np.uint16) * 257
+            if encoding == "L16":
+                Image.fromarray(native).save(path)
+            else:
+                save_png16(path, np.repeat(native[..., None], 3, axis=2))
+
+    result = run_cli(camera_folders.values(), "--require-wire", "a-gap")
+    assert result.returncode == 0, result.stderr
+    assert result.stderr == ""
+    metrics = json.loads(result.stdout.split(maxsplit=1)[1])
+    assert metrics == measure(*paths)
+    assert (metrics["wire_px"], metrics["coverage_pct"], metrics["gaps_gt2px"], metrics["contrast_p50"]) == (
+        80, 87.5, 1, 10.0,
+    )
+
+
+@pytest.mark.parametrize(("offset", "contrast", "coverage", "gaps"), [(128, 3.0, 100.0, 0), (129, 2.0, 0.0, 1)])
+def test_l16_rounds_to_nearest_level_at_drawn_threshold(camera_folders, offset, contrast, coverage, gaps):
+    on = camera_folders["on"] / "a-gap.png"
+    samples = np.full((48, 96), 180 * 257, dtype=np.uint16)
+    samples[24, 8:88] = 177 * 257 + offset
+    Image.fromarray(samples).save(on)
+
+    result = run_cli(camera_folders.values(), "--require-wire", "a-gap")
+    assert result.returncode == 0, result.stderr
+    metrics = json.loads(result.stdout.split(maxsplit=1)[1])
+    assert (metrics["wire_px"], metrics["contrast_p50"], metrics["coverage_pct"], metrics["gaps_gt2px"]) == (
+        80, contrast, coverage, gaps,
+    )
+
+
+def test_require_wire_reports_l16_without_a_wire_sample(camera_folders):
+    for role, value in (("on", 179), ("off", 180), ("solid", 180)):
+        samples = np.full((48, 96), value * 257, dtype=np.uint16)
+        Image.fromarray(samples).save(camera_folders[role] / "a-gap.png")
+
+    result = run_cli(camera_folders.values(), "--require-wire", "a-gap")
+    assert result.returncode == 1
+    assert result.stderr.strip() == "a-gap: no measurable wire sample (wire_px=0)"
+    metrics = json.loads(result.stdout.split(maxsplit=1)[1])
+    assert (metrics["wire_px"], metrics["sample_status"]) == (0, "no_wire_sample")
+
+
+@pytest.mark.parametrize("comparison", ["on-on", "on-solid"])
+def test_require_wire_keeps_native_l16_identity(camera_folders, comparison):
+    first = camera_folders["on"] / "a-gap.png"
+    if comparison == "on-on":
+        second = camera_folders["on"] / "b-good.png"
+    else:
+        second = camera_folders["solid"] / "a-gap.png"
+    with Image.open(first) as frame:
+        native = np.asarray(frame, dtype=np.uint16) * 257
+    Image.fromarray(native).save(second)
+    exact_expansion = run_cli(camera_folders.values(), "--require-wire")
+    assert exact_expansion.returncode == 1
+    assert str(first) in exact_expansion.stderr and str(second) in exact_expansion.stderr
+
+    native[0, 0] += 1
+    Image.fromarray(native).save(first)
+    distinct = run_cli(camera_folders.values(), "--require-wire")
+    assert distinct.returncode == 0, distinct.stderr
+    assert distinct.stderr == ""
+    assert len(distinct.stdout.splitlines()) == 2
+
+    Image.fromarray(native).save(second)
+    exact_native = run_cli(camera_folders.values(), "--require-wire")
+    assert exact_native.returncode == 1
+    assert exact_native.stderr == exact_expansion.stderr
+    assert exact_native.stdout == exact_expansion.stdout
+
+
+@pytest.mark.parametrize("role", ["on", "off", "solid"])
+def test_cli_checks_native_l16_color_key(camera_folders, role):
+    path = camera_folders[role] / "a-gap.png"
+    with Image.open(path) as frame:
+        native = np.asarray(frame, dtype=np.uint16) * 257
+    color_key = 180 * 257 + 1
+    Image.fromarray(native).save(path, transparency=color_key)
+    allowed = run_cli(camera_folders.values(), "--require-wire", "a-gap")
+    assert allowed.returncode == 0, allowed.stderr
+
+    native[0, 0] = color_key
+    Image.fromarray(native).save(path, transparency=color_key)
+    rejected = run_cli(camera_folders.values(), "--require-wire", "a-gap")
+    assert rejected.returncode == 1
+    assert rejected.stdout == ""
+    assert rejected.stderr.strip() == f"a-gap: non-opaque {role} PNG: {path} (expected a fully opaque frame)"
