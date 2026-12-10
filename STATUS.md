@@ -6552,3 +6552,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Uruchomiono analizator z 2839e5f7d i po zmianie na tych samych CSV. Oba formaty zmieniają 12/1 → 13/0 na końcu próbki. Równa luka 2,5 s zmienia liczniki pokrycia z 1/0 na 2/1. Obejrzano cztery PNG z dołączonymi archiwalnymi kadrami High.
 - Następny krok: `Get-Content artifacts/codex-b930-s25/pytest-audio.log -Tail 10`, uzupełnić WYNIKI.md i opublikować dowody lokalnie.
+
+- Krok 4. Odbiór offline zaliczony: PCPerf 820, bramki budżetowe GIS 77, tools/perf 288, audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów (124 pliki zweryfikowane SHA-256, 17 odsyłaczy). Świeże High clear/overcast i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b930-s25`, potem przeliczyć zapisane CSV jednego przejazdu High według `artifacts/codex-b930-s25/WYNIKI.md`.
