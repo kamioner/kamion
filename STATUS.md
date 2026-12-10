@@ -6471,3 +6471,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Raport WYNIKI.md, sonda, logi i PNG skopiowano do centralnych artefaktów. Sprawdzono skróty kopii i wszystkie odsyłacze. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b920-s25`, potem próba kopii pomiaru PC oraz kontrola High clear/overcast według WYNIKI.md.
+
+## 2026-12-10 — B-922 (codex-b922-s25)
+- Krok 1. Audyt kodu i raportów potwierdził otwartą lukę. Sonda przed zmianą dała po 3 fałszywe zaliczenia na pogodę, przy 1 PNG na próbę.
+- Następny krok po wdrożeniu porównania liczników: `pwsh -NoProfile -File artifacts/codex-b922-s25/proba.ps1 po`.
