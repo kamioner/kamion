@@ -6432,3 +6432,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item -Path 'artifacts/codex-b917-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b917-s25' -Recurse -Force`.
 - Krok 5. Opublikowano WYNIKI.md z obrazami, pomiarami i proponowanym wierszem backlogu. W kopii centralnej sprawdzono SHA-256 210 plików i cele 13 odnośników. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b917-odbior`, następnie visual-QA i kontrola partii według WYNIKI.md.
+
+## codex-backlog-r261-s25
+
+- Krok 1. Przeczytano reguły, rundę 260 oraz ADR 0103 i 0266. Zindeksowano raporty centralne. Do odtworzenia wybrano sprzeczne pola zakończenia procesu PC oraz wadliwe `area_m2` w audycie Gate 3, z osobnymi kontrolami B-284 i B-600.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r261-s25/proba.py artifacts/codex-backlog-r261-s25/dowody/sonda`.
