@@ -6882,3 +6882,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. GIS 77/77, perf 298/298, audio 722/722 z jednym ostrzeżeniem Welcha po poprawieniu ścieżki tymczasowej pierwszego przebiegu audio. Dowody i WYNIKI.md skopiowano do centralnych artefaktów i sprawdzono SHA-256 oraz cele linków. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12 — `git merge --no-ff codex-b959-s25`, potem `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b959-s25/WYNIKI.md' -Encoding utf8` i kontrola High clear/overcast według procedury w raporcie.
+
+## codex-backlog-r287-s25 · nowe luki offline
+
+- Krok 1. Sprawdzono czystą gałąź, zasady repozytorium i próg zgłoszeń z rundy 286. Baza audytu `cc46ce79e`.
+- Następny krok: `rg --files scripts tools tests | rg 'gate3|perf|rendering|telemetry'`.
