@@ -6249,3 +6249,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. QA/GIS 910, perf 288 i audio 722 z jednym ostrzeżeniem Welch. Wszystkie cztery budżety zielone. WYNIKI.md i dowody skopiowano centralnie. Zweryfikowano 194 plików SHA-256 i 16 linków. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: zebrać świeże High clear i overcast, następnie `git merge --no-ff codex-b900-s25` i powtórzyć kontrolę według `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b900-s25/WYNIKI.md`.
+
+## codex-b901-s25 · B-901
+
+- Krok 1. Przejrzano reguły, ADR 0080 i 0341, HANDOVER, raport rundy 249, historię oraz kod na `dfbb64177`. Wdrożenie jest otwarte. `load_rgb` nadal konwertuje `I;16` bezpośrednio do RGB, a odcisk duplikatów już używa próbek natywnych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r249-s25/proba.py' artifacts/codex-b901-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/swiatlo/wejscie'`
+- Krok 2. Sonda przed zmianą na klatkach High 1920 × 1080 odtworzyła `clip` 100,00%, p50 100,00% i maskę nieba 75,00% w obu pogodach. Kontrolne L8 zwróciło `clip` 0,00%, a obie kopie L8/L16 zostały odrzucone kodem 1.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_light_metrics_b901.py`
+- Krok 3. Dodano regresję sprawdzającą wszystkie 65 536 próbek L16 i równość po skalowaniu. Przed poprawką test wykazał 65 406 błędnych próbek w pierwszym kanale RGB (kod 1).
+- Następny krok: poprawić `load_rgb`, potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_light_metrics_b901.py`.
+- Krok 4. `load_rgb` zaokrągla próbki PNG L16 w `uint32` przed powieleniem szarości do RGB i skalowaniem. ADR 0080 opisuje konwersję. Regresja wyczerpująca przechodzi (1/1).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q (Get-ChildItem tests/gis/test_light_metrics_*.py).FullName tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 5. Porównano 10 wywołań CLI na identycznych plikach wejściowych. Osiem poprawnych pełnych JSON odpowiada L8 poza ścieżkami. Obie kopie nadal dają kod 1, obie ścieżki i zachowany raport. Obejrzano PNG przed/po w High clear i overcast, a natywne piksele obu kadrów po zmianie są zgodne z L8.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q (Get-ChildItem tests/gis/test_light_metrics_*.py).FullName tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 6. Pytest przez `wgpy.cmd` zakończył się kodem 0 (342 zaliczone w 98,49 s), w tym cztery wymagane pliki budżetowe, testy natywnego krycia i walidacji PNG. `git diff --check dfbb64177` przechodzi.
+- Następny krok po zapisaniu `WYNIKI.md`: `Copy-Item -LiteralPath 'artifacts/codex-b901-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse -Force`.
+- Krok 7. Opublikowano `artifacts/codex-b901-s25/WYNIKI.md` z planszami i instrukcją odbioru. Zweryfikowano SHA-256 wszystkich 81 skopiowanych plików. Odbiór offline PASS. Kafle do odświeżenia: 0. Świeże klatki z #12 pozostają UNVERIFIED.
+- Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b901-odbior`, następnie High clear/overcast według WYNIKI.md.

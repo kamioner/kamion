@@ -63,6 +63,11 @@ def load_rgb(p: Path, *, require_opaque=False, check_png_structure=False):
             if require_opaque and has_transparent_pixels(source, stream, p):
                 raise SystemExit(f"{p.parent}: camera {p.stem!r}: "
                                  f"frame contains transparent or translucent pixels ({p.name})")
+            if source.format == "PNG" and source.mode == "I;16":
+                # Pillow clips grayscale samples when converting directly to RGB.
+                native = np.asarray(source, dtype=np.uint32)
+                gray = ((native + 128) // 257).astype(np.uint8)
+                return Image.fromarray(gray).convert("RGB")
             return source.convert("RGB")
 
 
