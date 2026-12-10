@@ -6527,3 +6527,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 9. Rozszerzony przebieg uruchomiony przed korektą próbki dał 1312 zaliczonych, 6 pominiętych i 3 niepowodzenia. Obie próby palety przeszły po korekcie, a przypadek zacieków zakończony kodem Windows przeszedł w komplecie i pojedynczo. Raport zawiera wyniki i polecenia odbioru na istniejącym imporcie. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b924-s25`, potem kontrola High clear i overcast według `artifacts/codex-b924-s25/WYNIKI.md`.
+
+## codex-b926fix-s25 — izolacja testów kamer B-926
+
+- Krok 1. Raport B-926 potwierdza wdrożenie eksportera, bez poprawki izolacji. Reprodukcja GIS → kamery: 42 zaliczone, 18 błędów. Przyczyna: sesyjny autouse GIS utrzymuje `GAMEPLAY_LANE_WIDEN_M=0` w współdzielonym module `roads.standards` poza testami GIS.
+- Następny krok: `git diff -- tests/gis/conftest.py tests/gis/test_route_links_s23.py` po ograniczeniu sesyjnego trybu pomiarowego do jawnych operacji.
