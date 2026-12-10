@@ -6869,3 +6869,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r286-s25
 - Krok 1. Przeczytano reguły i wzorzec rundy 285, sprawdzono bazę d5d22aeb2 oraz zebrano inwentarz raportów. Zakres: wyłącznie propozycje udokumentowane offline.
 - Następny krok: `Get-Content scripts/map-audit-sheets.py,tools/audio/wav_integrity.py` i deduplikacja potencjalnych luk po nazwach plików oraz zachowaniu.
+
+- Krok 2. Zawężono audyt do ciągłości przecinających się przewodów i formatu wejściowego ortofotomapy. Sprawdzono historię, ADR 0010/0022/0049, BACKLOG, ODBIOR-12, HANDOVER i raporty. B-356 dotyczy rozłącznych równoległych śladów, B-713/B-902 walidują CRS i siatkę.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r286-s25/proba.py` z katalogu worktree.
