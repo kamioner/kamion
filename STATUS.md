@@ -6668,3 +6668,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-944, krok 1. Brak wdrożenia w kodzie, HANDOVER i raportach; na archiwach oba L16 dają p50 100%, sigma 0, kod 0.
 - Następny krok po wdrożeniu i dopisaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_hedge_metrics.py`.
+
+- B-944, krok 2. PNG L16 zaokrąglany w pomiarze, odcisk pozostaje natywny; 45 testów żywopłotu zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, następnie porównanie archiwalnych raportów przed/po.

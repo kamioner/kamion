@@ -367,6 +367,40 @@ def test_strict_includes_native_dimensions_in_frame_identity(tmp_path, monkeypat
     assert run_cli(tmp_path, monkeypatch, "--strict", *sizes) == run_cli(tmp_path, monkeypatch, *sizes)
 
 
+@pytest.mark.parametrize("strict", [False, True])
+def test_gray16_measurement_rounds_to_equivalent_gray8_and_rgb8(tmp_path, monkeypatch, strict):
+    size = (128, 64)
+    area = (20, 12, 107, 51)
+    write_pair(tmp_path, "side", size, area)
+    write_pair(tmp_path, "approach", size, area, color=(30, 50, 70))
+    frame = tmp_path / "side.png"
+    flags = ["--strict"] if strict else []
+    for sample, rounded in [(128, 0), (129, 1), (64 * 257, 64), (65406, 254), (65407, 255), (65535, 255)]:
+        gray8 = Image.new("L", size, rounded)
+        gray8.save(frame)
+        expected = run_cli(tmp_path, monkeypatch, *flags, "side", "approach")
+        gray8.convert("RGB").save(frame)
+        assert run_cli(tmp_path, monkeypatch, *flags, "side", "approach") == expected
+        Image.fromarray(np.full(size[::-1], sample, dtype=np.uint16)).save(frame)
+        assert run_cli(tmp_path, monkeypatch, *flags, "side", "approach") == expected
+
+
+def test_strict_gray16_uses_native_identity_not_rounded_measurement(tmp_path, monkeypatch):
+    size = (128, 64)
+    cameras = ("rgb8", "expanded", "different_low_bit")
+    for camera in cameras:
+        write_pair(tmp_path, camera, size, (20, 12, 107, 51), color=(64, 64, 64))
+    for camera, sample in [("expanded", 64 * 257), ("different_low_bit", 64 * 257 + 1)]:
+        Image.fromarray(np.full(size[::-1], sample, dtype=np.uint16)).save(tmp_path / f"{camera}.png")
+
+    expected = run_cli(tmp_path, monkeypatch, "--strict", "rgb8")
+    report = run_cli(tmp_path, monkeypatch, "--strict", *cameras, exit_code=2)
+    for camera in cameras[:-1]:
+        assert report[camera]["status"] == "duplicate_frame"
+        assert report[camera]["camera_ids"] == list(cameras[:-1])
+    assert report["different_low_bit"] == expected["rgb8"]
+
+
 @pytest.mark.filterwarnings("ignore::rasterio.errors.NotGeoreferencedWarning")
 @pytest.mark.parametrize("mixed_depth", [False, True])
 def test_strict_compares_full_precision_of_16bit_rgb(tmp_path, monkeypatch, mixed_depth):
