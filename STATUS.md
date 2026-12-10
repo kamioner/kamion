@@ -6644,3 +6644,24 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-940, krok 9. Opublikowano WYNIKI.md z czterema obejrzanymi planszami i instrukcją odbioru Unity. Sprawdzono 17 linków oraz SHA-256 158 plików po skopiowaniu dowodów. Odbiór offline PASS. Kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b940-s25`, potem kontrola Unity według WYNIKI.md.
+
+- B-942, krok 1. Sprawdzono instrukcje, ADR 0266/0276/0291, HANDOVER i raporty. Na bieżącej gałęzi odtworzono wszystkie sześć prób rundy 272. Przesunięcie VRAM daje PASS/0, trzy inne wadliwe wejścia FAIL/1.
+- Następny krok: `rg -n 'def _read_csv|except AmbiguousPlayerMetadata' tools/pcperf/pc_metrics.py`, następnie walidacja szerokości i regresje CLI.
+
+- B-942, krok 2. Wspólny czytnik trzech CSV odrzuca złą szerokość przed odczytem metryk. CLI publikuje INVALID i zastępuje ewentualny stary PASS. 17/17 prób ukierunkowanych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/dist/test_pc_metrics_outdir.py tests/dist/test_pc_metrics_resume.py`.
+
+- B-942, krok 3. Sonda przed/po: cztery wadliwe wejścia dają INVALID/2 i bramkę false, poprawne zachowują FAIL/1 dla 6000 MB oraz PASS/0 dla 3000 MB. Testy PC i integracji CLI: 835/835.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- B-942, krok 4. Cztery wskazane zestawy budżetowe GIS: 77/77, kod 0.
+- Następny krok: `Push-Location tools/perf; try { & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider } finally { Pop-Location }`.
+
+- B-942, krok 5. Zestaw uruchomiony z tools/perf: 298/298, kod 0.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- B-942, krok 6. Testy audio: 722/722, kod 0. Welch zgłosił jedno ostrzeżenie o dopasowaniu rozmiaru okna do długości próbki.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b942-s25/plansze.py C:/Users/matma/Documents/Claude/kamion/artifacts`, następnie oględziny czterech PNG.
+
+- B-942, krok 7. Obejrzano cztery PNG High clear/overcast. Poprawne raporty JSON przed i po mają identyczne SHA-256. Opublikowano WYNIKI.md i dowody. Sprawdzono 101 skopiowanych plików po SHA-256 oraz 12 linków. Kafle 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b942-s25`, następnie powtórzenie pomiaru High/60 według WYNIKI.md.

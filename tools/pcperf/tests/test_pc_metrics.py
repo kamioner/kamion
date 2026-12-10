@@ -521,6 +521,60 @@ def test_cli_writes_reports_and_exit_codes(tmp_path, capsys):
     assert pm.main([str(tmp_path / "nope"), "--class", "zalecany"]) == 2
 
 
+@pytest.mark.parametrize(("filename", "row_count", "delta", "line", "width"), [
+    ("process.csv", 2, 1, 6, 7),
+    ("process.csv", 1, -1, 3, 7),
+    ("frames.csv", 1, 1, 3, 11),
+    ("memory.csv", 1, 1, 3, 7),
+])
+def test_cli_rejects_csv_width_and_replaces_previous_pass(
+    tmp_path, capsys, filename, row_count, delta, line, width,
+):
+    run = make_run(tmp_path, steady(1000, 16.667), tris=750_000,
+                   gpu="NVIDIA GeForce RTX 5070", gpu_vendor="NVIDIA")
+    (run / pm.PROCESS_META_NAME).write_text(
+        '{"playerExitCode": 0, "processSamples": 3}', encoding="utf-8"
+    )
+    args = [str(run), "--class", "zalecany"]
+    path = run / filename
+    records = path.read_text(encoding="utf-8").splitlines()
+    if row_count == 2:
+        # A quoted numeric field can span physical lines without adding a sample.
+        records[1] = '"0.0\n",' + records[1].split(",", 1)[1]
+        records.insert(2, "")
+    records.insert(1, "")
+    path.write_text("\n".join(records) + "\n", encoding="utf-8-sig")
+    assert pm.main(args) == 0
+    report_path = run / "pc-report.json"
+    before = json.loads(report_path.read_text(encoding="utf-8"))
+    assert before["verdict"] == "PASS"
+    assert before["gate_eligible"] is True
+    capsys.readouterr()
+
+    start = 4 if row_count == 2 else 2
+    for index in range(start, start + row_count):
+        if delta > 0:
+            fields = records[index].split(",")
+            fields.insert(3, '"1000.0,\n123"')
+            records[index] = ",".join(fields)
+        else:
+            records[index] = records[index].rsplit(",", 1)[0]
+    path.write_text("\n".join(records) + "\n", encoding="utf-8-sig")
+
+    assert pm.main(args) == pm.EXIT_INVALID
+    diagnostic = f"{filename}: wiersz {line}: oczekiwano {width} pól, otrzymano {width + delta}"
+    output = capsys.readouterr()
+    assert diagnostic in output.err
+    assert output.out == ""
+    after = json.loads(report_path.read_text(encoding="utf-8"))
+    assert after["verdict"] == "INVALID"
+    assert after["gate_eligible"] is False
+    assert after["metrics"] is None
+    assert after["invalid_reasons"] == [diagnostic]
+    assert after["inputs_sha256"][filename] == pm.file_sha256(path)
+    assert diagnostic in (run / "pc-report.md").read_text(encoding="utf-8")
+
+
 def test_cli_refuses_to_publish_if_report_input_changes(tmp_path, monkeypatch, capsys):
     d = make_run(tmp_path, steady(1601, 15.0))
     load_run = pm.load_run
