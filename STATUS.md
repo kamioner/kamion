@@ -6371,3 +6371,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b910-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
 - Krok 6. Opublikowano WYNIKI.md z dowodami w centralnym katalogu zadania. Zweryfikowano SHA-256 282 plików i 14 odnośników. Odbiór offline PASS. Świeże kadry i pomiar #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12: `pwsh scripts/pc-metrics.ps1 -Exe $exe12 -Scene knyszyn-w -Tier High -Fps 60 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 90 -Class zalecany -OutDir $oryginal`, następnie ocena kopii i visual-QA według WYNIKI.md.
+
+## codex-backlog-r258-s25
+- Krok 1. Przeczytano reguły, rundę 257 i ADR 0004/0291. Wybrano do sondy awarię raportu łuku po ubytku pozycji oraz porównanie D3D z różną konfiguracją naczepy. Baza 0e3b6639e.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r258-s25/proba.py artifacts/codex-backlog-r258-s25/dowody/sonda`.
