@@ -6865,3 +6865,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Skopiowano WYNIKI.md i dowody do centralnych artefaktów. Zweryfikowano SHA-256 kopii i cele linków. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b957-s25`, potem `pwsh -NoProfile -File tests/scripts/test-crash-repro-wait.ps1` i odbiór Win64 oraz High clear/overcast według WYNIKI.md.
+
+## codex-b959-s25 · B-959
+
+- Krok 1. Sprawdzono kontrakt rundy 285, ADR 0010 i 0246, HANDOVER, centralne raporty i historię Gate 3. Na bazie `d5d22aeb2` kontrola zrzutów nadal liczy MD5 pliku. B-422 zachowuje względne ścieżki, a B-548 dotyczy renderów edytora.
+- Następny krok — dopisać regresję dekodowania, następnie uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_frame_exposure.py tests/gate3/test_gate3_meta.py`.
+
+- Krok 2. Próba przed zmianą dała 40 zaliczonych i 10 spodziewanych porażek. Oba bezstratne zapisy omijają unikalność, a 8 przypadków uszkodzenia jest rozpoznawanych przez ekspozycję, lecz zalicza unikalność.
+- Następny krok — użyć sygnatury natywnych próbek RGB i przekazać diagnostykę odczytu do ekspozycji, potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3`.
+
+- Krok 3. Kontrola grupuje zrzuty według wymiarów i natywnych próbek RGB, zachowuje względne ścieżki i raportuje błędy dekodowania. Ekspozycja korzysta z tych samych diagnoz odczytu, a rendery edytora mają własne kontrole.
+- Następny krok — sprawdzić `Get-Content artifacts/codex-b959-s25/dowody/pytest-gate3.log -Tail 18`, wykonać próbę na archiwalnym materiale rundy 285 i uruchomić cztery testy budżetowe GIS.
+
+- Krok 4. Gate 3 dał 575 zaliczonych i 6 pominiętych. Ukierunkowany przebieg po dodaniu próby natywnego PNG16 dał 51/51. Sonda potwierdziła 10 kodów i werdyktów przed/po. Obejrzano 6 plansz z raportu i archiwum High clear/overcast.
+- Następny krok — po zakończeniu testów sprawdzić `Get-Content artifacts/codex-b959-s25/dowody/pytest-gis.log,artifacts/codex-b959-s25/dowody/pytest-perf.log,artifacts/codex-b959-s25/dowody/pytest-audio.log -Tail 10`, uzupełnić WYNIKI.md i skopiować dowody.
+
+- Krok 5. GIS 77/77, perf 298/298, audio 722/722 z jednym ostrzeżeniem Welcha po poprawieniu ścieżki tymczasowej pierwszego przebiegu audio. Dowody i WYNIKI.md skopiowano do centralnych artefaktów i sprawdzono SHA-256 oraz cele linków. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
+- Następny krok dla lidera po publikacji #12 — `git merge --no-ff codex-b959-s25`, potem `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b959-s25/WYNIKI.md' -Encoding utf8` i kontrola High clear/overcast według procedury w raporcie.

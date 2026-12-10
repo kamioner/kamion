@@ -124,12 +124,31 @@ def test_no_duplicates(tmp_path):
 
 
 def test_evidence_check_unique_frames(tmp_path):
+    from PIL import Image
+
     ge = load("gate3_evidence")
     a, b, c = tmp_path / "a.png", tmp_path / "b.png", tmp_path / "c.png"
-    a.write_bytes(b"1"); b.write_bytes(b"1"); c.write_bytes(b"2")
+    Image.new("RGB", (6, 4), "gray").save(a)
+    b.write_bytes(a.read_bytes())
+    Image.new("RGB", (4, 6), "gray").save(c)
     r = ge.check_unique_frames({"phone a": a, "phone b": b, "phone c": c})
     assert r["verdict"] == "FAIL" and r["duplicate_groups"] == 1
+    assert r["duplicates"][0]["frames"] == ["phone a", "phone b"]
     assert ge.check_unique_frames({"phone a": a, "phone c": c})["verdict"] == "PASS"
+
+
+def test_evidence_unique_frames_preserves_native_png16_samples(tmp_path):
+    from PIL import Image
+
+    ge = load("gate3_evidence")
+    a, b = tmp_path / "a.png", tmp_path / "b.png"
+    Image.new("L", (4, 4), 128).save(a)
+    Image.new("I;16", (4, 4), 128 * 257).save(b)
+    files = {"phone a": a, "phone b": b}
+    assert ge.check_unique_frames(files)["duplicate_groups"] == 1
+    Image.new("I;16", (4, 4), 128 * 257 + 1).save(b)
+    result = ge.check_unique_frames(files)
+    assert result["verdict"] == "PASS" and result["duplicate_groups"] == 0
 
 
 def test_evidence_apk_info_from_results(tmp_path):

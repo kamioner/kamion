@@ -16,7 +16,6 @@ so a change is a visible diff.  Verdicts are tooling output; the owner decides t
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import re
@@ -29,9 +28,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 try:
-    from png_opacity import alpha_minimum, frame_rgb8, native_rgb_signature
+    from png_opacity import alpha_minimum, frame_rgb8, is_16bit_png, native_rgb_signature
 except ModuleNotFoundError:
-    from scripts.png_opacity import alpha_minimum, frame_rgb8, native_rgb_signature
+    from scripts.png_opacity import alpha_minimum, frame_rgb8, is_16bit_png, native_rgb_signature
 
 # ---------------------------------------------------------------- thresholds (WORKING_VALUE)
 ALBEDO_LO, ALBEDO_HI = 30, 240          # docs/06 section 2: sRGB albedo range (no pure black / pure white)
@@ -147,18 +146,31 @@ def discover_apk_info(phone_dir: Path, apk_arg: str | None, repo: Path) -> dict:
             "warnings": warnings, "conflicts": conflicts}
 
 
-def check_unique_frames(files: dict) -> dict:
-    """Report byte-identical phone frames by their paths relative to the phone directory."""
-    groups: dict[str, list[str]] = {}
-    for label, f in sorted(files.items()):
-        try:
-            groups.setdefault(hashlib.md5(Path(f).read_bytes()).hexdigest(), []).append(label)
-        except OSError:
-            pass
-    dups = [{"md5": k, "frames": v} for k, v in groups.items() if len(v) > 1]
-    return {"verdict": "FAIL" if dups else "PASS",
-            "rule": "no two frames in the phone dir may be byte-identical (identical md5 = at least one is not a frame of its own camera)",
-            "frames_checked": sum(len(v) for v in groups.values()), "duplicate_groups": len(dups), "duplicates": dups[:40]}
+def check_unique_frames(files: dict[str, Path], read_errors: dict[Path, str] | None = None) -> dict:
+    """Group phone frames by native dimensions and decoded RGB samples."""
+    if read_errors is None:
+        read_errors = {}
+    groups: dict[tuple[tuple[int, int], int, bytes], list[str]] = {}
+    errors = []
+    for label, path in sorted(files.items()):
+        if path not in read_errors:
+            try:
+                with path.open("rb") as stream, Image.open(stream) as im:
+                    im.load()
+                    signature = native_rgb_signature(frame_rgb8(im), path, is_16bit_png(stream))
+                groups.setdefault(signature, []).append(label)
+            except (OSError, EOFError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+                read_errors[path] = f"{type(exc).__name__}: {exc}"
+        if path in read_errors:
+            errors.append({"path": label.removeprefix("phone "), "error": read_errors[path]})
+    duplicates = [
+        {"size": list(size), "rgb_sha256": digest.hex(), "frames": labels}
+        for (size, _, digest), labels in groups.items() if len(labels) > 1
+    ]
+    return {"verdict": "FAIL" if duplicates or errors else "PASS",
+            "rule": "all phone frames must be readable and differ in native dimensions or decoded RGB samples",
+            "frames_checked": sum(len(labels) for labels in groups.values()),
+            "duplicate_groups": len(duplicates), "duplicates": duplicates[:40], "read_errors": errors}
 
 
 def font(size: int):
@@ -1009,10 +1021,10 @@ def main():
         for f in sorted(phone_dir.rglob("*")):
             if f.suffix.lower() in (".png", ".jpg", ".jpeg") and "small" not in f.parts:
                 frames[f"phone {f.relative_to(phone_dir).as_posix()}"] = f
-    checks["frame_exposure"] = check_frame_exposure(frames, read_errors, phone_cameras=phone_cameras)
     phone_frames = {k: v for k, v in frames.items() if k.startswith("phone ")}
     if phone_frames:
-        checks["unique_phone_frames"] = check_unique_frames(phone_frames)
+        checks["unique_phone_frames"] = check_unique_frames(phone_frames, read_errors)
+    checks["frame_exposure"] = check_frame_exposure(frames, read_errors, phone_cameras=phone_cameras)
     apk_info = discover_apk_info(phone_dir, a.apk, repo)
     for w in apk_info["warnings"]:
         print(f"WARNING: {w}", file=sys.stderr)
@@ -1058,7 +1070,13 @@ def write_md(res: dict, out: Path):
     for k, c in res["checks"].items():
         L += [f"## {k}: {c['verdict']}", "", c.get("rule", ""), ""]
         if k == "unique_phone_frames":
-            L += [f"{c['frames_checked']} phone frames, {c['duplicate_groups']} duplicate group(s)."] + [f"- {d['md5'][:10]}: {', '.join(d['frames'])}" for d in c["duplicates"]]
+            L.append(f"{c['frames_checked']} readable phone frames, {c['duplicate_groups']} duplicate group(s), "
+                     f"{len(c['read_errors'])} unreadable.")
+            for group in c["duplicates"]:
+                width, height = group["size"]
+                L.append(f"- FAIL identical RGB pixels ({width} × {height}): {', '.join(group['frames'])}")
+            for error in c["read_errors"]:
+                L.append(f"- FAIL unreadable phone frame `{error['path']}` ({error['error']})")
         if k == "audit_input":
             L += [f"- `{c['path']}`: **{c['status']}** ({c['detail']}).",
                   "- Geometry and material checks were not run.", ""]
