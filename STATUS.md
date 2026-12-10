@@ -6644,3 +6644,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-940, krok 9. Opublikowano WYNIKI.md z czterema obejrzanymi planszami i instrukcją odbioru Unity. Sprawdzono 17 linków oraz SHA-256 158 plików po skopiowaniu dowodów. Odbiór offline PASS. Kafle 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b940-s25`, potem kontrola Unity według WYNIKI.md.
+
+- Runda 273, krok 1. Zweryfikowano gałąź codex-backlog-r273-s25, instrukcje, raport 272 oraz kontrakty ADR 0060 i 0266. Do sondy wybrano pomiar szarego PNG żywopłotu i kontrolę czasu skrótu restartu.
+- Następny krok po zapisaniu sondy: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r273-s25/proba.py
