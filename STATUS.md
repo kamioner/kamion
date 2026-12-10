@@ -6538,3 +6538,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Obie kolejności GIS i kamer: po 60 zaliczonych. Osobno: kamery 41, GIS 19, arkusze 136. Obejrzano PNG z pomiarem syntetycznym 1,375 → 1,500 m.
 - Następny krok: `Get-Content artifacts/codex-b926fix-s25/po-budzety.log,artifacts/codex-b926fix-s25/po-gis-d94.log -Tail 4`, potem zapisać `WYNIKI.md`.
+
+- Krok 4. Budżety GIS 77/77. Dodatkowy przebieg z D94, Putry i kamerami 100/100. Skopiowano raport i dowody do centralnych artefaktów i sprawdzono sumy SHA-256. Kafle do odświeżenia: 0. Unity High clear i overcast: UNVERIFIED.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b926fix-s25`, potem kontrola High clear i overcast na istniejącym imporcie C według `artifacts/codex-b926fix-s25/WYNIKI.md`.
