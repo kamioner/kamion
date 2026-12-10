@@ -6853,3 +6853,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Wrapper przekazuje tryb podpisów z przechwycenia. Kompozytor rozwiązuje metadane aktualnego i wcześniejszego katalogu niezależnie, sprawdza SHA-256 bajtów użytych do renderowania planszy i odrzuca sprzeczne dane.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_sbs_pairs.py` po dodaniu przypadków regresyjnych.
+
+- Krok 3. Zestawy SBS i cztery bramki budżetowe GIS zaliczone przez `wgpy.cmd` (376 testów). Regresje obejmują starsze archiwum, rozbieżne grupy, duplikat kamery i zmianę PNG po obu stronach `-Before`.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-b958-s25/proba.py artifacts/codex-b958-s25/dowody/przebieg`.

@@ -162,3 +162,62 @@ def test_pairs_require_all_rejects_empty_selection(tmp_path, monkeypatch):
     assert S.main(['pairs', '--renders', str(tmp_path / 'after'), '--output', str(empty),
                    '--segment', 'no-such-segment', '--require-all']) == 1
     assert list(empty.glob('*.jpg')) == []
+
+
+@pytest.fixture
+def capture_pairs(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, 'ROOT', tmp_path)
+    region = tmp_path / 'Data' / 'Regions' / S.REGION
+    region.mkdir(parents=True)
+    refs = [{'camera': 'cam-a', 'photo': 'photo.png', 'width': 16, 'height': 9}]
+    (region / 'sbs_references.json').write_text(json.dumps({'references': refs}), encoding='utf-8')
+    Image.new('RGB', (16, 9), 'grey').save(tmp_path / 'photo.png')
+    for folder, color in [('after', 'blue'), ('before', 'green')]:
+        directory = tmp_path / folder
+        directory.mkdir()
+        Image.new('RGB', (16, 9), color).save(directory / 'cam-a.png')
+    return ['pairs', '--renders', str(tmp_path / 'after'), '--before', str(tmp_path / 'before'),
+            '--output', str(tmp_path / 'out'), '--label', 'Low-clear', '--capture-labels', '--require-all']
+
+
+def _capture(directory, name, sha, camera='cam-a', include_digest=True):
+    capture = {'status': 'OK', 'git_sha': sha, 'cameras': [camera]}
+    if include_digest:
+        capture['render_sha256'] = {camera: S._sha(directory / f'{camera}.png')}
+    (directory / f'capture-{name}.json').write_text(json.dumps(capture), encoding='utf-8-sig')
+
+
+@pytest.mark.parametrize(('legacy', 'expected_before'), [
+    (None, 'bbbbbbbbbb'), ('no-metadata', 'UNVERIFIED'), ('no-digest', 'UNVERIFIED'),
+])
+def test_pairs_render_capture_labels(capture_pairs, tmp_path, monkeypatch, legacy, expected_before):
+    _capture(tmp_path / 'after', 'a', 'a' * 40)
+    if legacy != 'no-metadata':
+        _capture(tmp_path / 'before', 'b', 'b' * 40, include_digest=legacy != 'no-digest')
+    labels = []
+    monkeypatch.setattr(S, '_label', lambda image, label, font: labels.append(label))
+    assert S.main(capture_pairs) == 0
+    assert labels[1:] == ['Low-clear aaaaaaaaaa cam-a', f'before {expected_before} cam-a']
+
+
+@pytest.mark.parametrize(('case', 'diagnostic'), [
+    ('mixed', 'mixed render captures: git_sha'),
+    ('duplicate', 'duplicate camera capture: cam-a'),
+    ('changed-after', 'PNG SHA-256 mismatch'),
+    ('changed-before', 'PNG SHA-256 mismatch'),
+])
+def test_pairs_reject_inconsistent_captures(capture_pairs, tmp_path, capsys, case, diagnostic):
+    after, before = tmp_path / 'after', tmp_path / 'before'
+    _capture(after, 'a', 'a' * 40)
+    _capture(before, 'b', 'b' * 40)
+    if case == 'mixed':
+        Image.new('RGB', (16, 9)).save(after / 'cam-b.png')
+        _capture(after, 'other-group', 'c' * 40, 'cam-b')
+    elif case == 'duplicate':
+        _capture(after, 'other-group', 'a' * 40)
+    else:
+        directory = after if case == 'changed-after' else before
+        Image.new('RGB', (16, 9), 'red').save(directory / 'cam-a.png')
+    assert S.main(capture_pairs) == 1
+    assert diagnostic in capsys.readouterr().err
+    assert list((tmp_path / 'out').glob('*.jpg')) == []
