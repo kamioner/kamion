@@ -308,13 +308,22 @@ def report_object(parent, key, path):
     return value
 
 
+def reject_duplicate_report_field(parent, key, path):
+    if isinstance(parent, JsonObject) and key in parent.duplicate_names:
+        raise ValueError(f"duplicate field {path!r}")
+
+
 def read_report(path):
-    report = json.loads(path.read_text(encoding="utf-8-sig"))
-    if not isinstance(report, dict):
+    report = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=JsonObject)
+    if not isinstance(report, JsonObject):
         raise ValueError("expected a JSON object")
+    reject_duplicate_report_field(report, "metrics", "metrics")
     metrics = report_object(report, "metrics", "metrics")
+    reject_duplicate_report_field(metrics, "frame_ms", "metrics.frame_ms")
+    frame_ms = report_object(metrics, "frame_ms", "metrics.frame_ms")
+    reject_duplicate_report_field(frame_ms, "p50", "metrics.frame_ms.p50")
     display = report_object(report, "display", "display")
-    for name in ("frame_ms", "cpu_main_ms", "gpu_ms", "draw_calls", "setpass", "tris"):
+    for name in ("cpu_main_ms", "gpu_ms", "draw_calls", "setpass", "tris"):
         report_object(metrics, name, f"metrics.{name}")
     process = report_object(metrics, "process", "metrics.process")
     vram = report_object(process, "gpu_dedicated_mb", "metrics.process.gpu_dedicated_mb")

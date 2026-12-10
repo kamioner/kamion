@@ -309,6 +309,66 @@ def test_sweep_binds_assessment_to_run(tmp_path, capsys, scenario, expected_p50,
     assert [fit["frame_ms"][key] for key in ("a", "b_per_Mtris", "c_per_kdraws")] == pytest.approx([2, 3, 4])
 
 
+@pytest.mark.parametrize(("field", "original_value", "repeated_member"), [
+    ("metrics.frame_ms.p50", "16", '"p50": 16, "p50": 8'),
+    ("metrics.frame_ms.p50", "16", '"p50": 8, "p50": 16'),
+    ("metrics.frame_ms.p50", "16", r'"p50": 16, "p\u00350": 16'),
+    ("metrics.frame_ms", '{"p50": 16, "p95": 16, "p99": 16}',
+     '"frame_ms": null, "frame_ms": {"p50": 16, "p95": 16, "p99": 16}'),
+])
+@pytest.mark.parametrize("current", [False, True], ids=["original-only", "current-with-fallback"])
+def test_sweep_rejects_duplicate_frame_median(tmp_path, capsys, field, original_value,
+                                             repeated_member, current):
+    for point, tris, draws in [("a", 1, 1), ("b", 2, 1), ("c", 1, 2), ("d", 2, 2)]:
+        make_report(tmp_path, point, tris=tris, draws=draws, frame=2 + 3 * tris + 4 * draws,
+                    verdict="PASS")
+    folder = tmp_path / "runs" / "d__unc-High"
+    original = folder / "pc-report.json"
+    (folder / "frames.csv").write_text("frame_ms\n16\n", encoding="utf-8")
+    report = json.loads(original.read_bytes())
+    report["inputs_sha256"] = report_input_hashes(folder)
+    original.write_text(json.dumps(report), encoding="utf-8")
+
+    assert main(tmp_path, []) == 0
+    summary = tmp_path / "summary.csv"
+    with summary.open(newline="", encoding="utf-8") as file:
+        control = list(csv.DictReader(file))
+    control_fit = read_fit(tmp_path)["High"]
+    assert (control_fit["n"], control_fit["rank"]) == (4, 3)
+    assert capsys.readouterr().err == ""
+    for product in (summary, tmp_path / "fit.json"):
+        product.write_text("stale output", encoding="utf-8")
+
+    path = folder / "pc-report-current.json" if current else original
+    if current:
+        report["verdict"] = "FAIL"
+    key = field.split(".")[-1]
+    needle = f'"{key}": {original_value}'
+    raw = json.dumps(report)
+    assert raw.count(needle) == 1
+    path.write_text(raw.replace(needle, repeated_member), encoding="utf-8")
+
+    assert main(tmp_path, []) == 0
+    errors = capsys.readouterr().err
+    assert str(path) in errors
+    assert f"duplicate field {field!r}" in errors
+    with summary.open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert [row["point"] for row in rows] == ["a", "b", "c", "d"]
+    if current:
+        assert rows == control
+    else:
+        assert rows[:3] == control[:3]
+        assert rows[-1]["fit_exclusion"] == "invalid_report"
+        assert rows[-1]["frame_p50"] == ""
+
+    high = read_fit(tmp_path)["High"]
+    for fit in (high, high["without_contention_filter"]):
+        assert (fit["candidates"], fit["n"], fit["rank"]) == (4, 4 if current else 3, 3)
+        assert fit["excluded_by_reason"] == ({} if current else {"invalid_report": 1})
+        assert [fit["frame_ms"][key] for key in ("a", "b_per_Mtris", "c_per_kdraws")] == pytest.approx([2, 3, 4])
+
+
 def test_sweep_full_rank_short_collinear_and_missing(tmp_path):
     populate(tmp_path)
     main(tmp_path)
