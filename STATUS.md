@@ -6594,3 +6594,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Eksporter sprawdza typ JSON znacznika przed wyborem startu i zapisem. Dopisano kontrakt do ADR 0231. Katalog i kontrola startu: 320 testów zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b936-s25/proba.py`, po zapisaniu sondy na kopiach danych.
+
+- Krok 4. Sonda 90 wywołań przed/po potwierdziła 27 odrzuceń złego typu po poprawce. Wszystkie odrzucenia zachowały SHA-256. GIS 77, tools/perf 298, audio 722 z jednym ostrzeżeniem Welch. Obejrzano cztery plansze High clear i overcast na kadrach archiwalnych.
+- Następny krok: `Get-Content artifacts/codex-b936-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować dowody do centralnych artefaktów i sprawdzić SHA-256.
