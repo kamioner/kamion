@@ -159,7 +159,9 @@ before RGB measurement.
 Strict acceptance also checks the PNG signature, chunk framing and CRCs through the terminal IEND before decoding
 either role (B-866). A bad container skips the pair and reports the directory, camera ID, role, filename and reason.
 An opaque alias can still supply the camera's measurement. The rejected input still causes exit code 1.
-When aliases of a required camera each yield both ratios, the decoded RGB pixels of their frames and masks must match.
+When aliases of a required camera each yield both ratios, their frames and masks must match in dimensions and decoded RGB
+samples at native precision (B-923). RGB8 and its exact 16-bit expansion (sample × 257) have the same identity.
+Contrast measurement continues to use the decoded 8-bit RGB values.
 Matching pairs count once. Conflicting pairs are named in the diagnostic, exclude that camera from the weather
 summary and cause exit code 1 (B-665).
 Within each weather directory, required cameras with both ratios must have distinct frames (B-822).
