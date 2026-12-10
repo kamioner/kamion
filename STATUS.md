@@ -6226,3 +6226,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Odbiór offline zakończony. QA/GIS 908, Gate 3 139 (6 pominięć POSIX), perf 288, audio 722 (1 ostrzeżenie Welch). Skopiowano WYNIKI.md i dowody centralnie. Zweryfikowano 86 plików SHA-256 i 16 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 `git merge --no-ff codex-b899-s25`, potem kontrola świeżych High clear i overcast według `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b899-s25/WYNIKI.md`.
+
+## codex-b900-s25 · B-900
+
+- Krok 1. Przeczytano zasady, raport rundy 248 i ADR 0103. W kodzie Gate 3 i historii gałęzi brak wdrożenia B-900. Raporty centralne opisują odtworzenie i kryterium odbioru.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r248-s25/proba.py' 'artifacts/codex-b900-s25/przed'`.
