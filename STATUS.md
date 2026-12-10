@@ -6650,3 +6650,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 273, krok 2. Sonda 12 wywołań potwierdziła B-944 w High clear i overcast oraz B-945 na parze syntetycznej z ADR 0266. Utworzono cztery PNG 946 × 334 px.
 - Następny krok: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+- Runda 273, krok 3. Zaliczone testy GIS 77/77 i celowane 91/91. Obejrzano cztery plansze High clear i overcast. WYNIKI.md zawiera dwa wiersze backlogu, TOP-20 oraz kontrolę lidera bez odświeżania kafli.
+- Następny krok: Get-Content artifacts/codex-backlog-r273-s25/WYNIKI.md, następnie skopiować artefakty do katalogu centralnego i porównać SHA-256.
