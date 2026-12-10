@@ -6753,3 +6753,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wspólna konwersja Gate 3 i SBS zaokrągla próbki w uint32 po kontroli krycia. Regresje sprawdzają oba tryby, obie pogody, progi zaokrąglenia, SHA i tRNS. Zestaw test_sbs_gate3: 100 zaliczonych.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r279-s25/proba.py' artifacts/codex-b951-s25/dowody/po 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r228-s25/dowody/proby/sbs' --expect fixed`.
+
+- Krok 4. Sonda na tych samych wejściach potwierdziła po poprawce zgodność SHA plansz RGB8/L8/L16, L1 0,000 w obu pogodach i odrzucenie tRNS przed publikacją. Obejrzano PNG przed/po High clear i overcast.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3 tests/gis/test_sbs_gate3.py tests/gis/test_sbs_photometry.py tests/gis/test_sbs_report.py tests/gis/test_sbs_pairs.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Potem perf i audio.
