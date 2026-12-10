@@ -6555,3 +6555,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline zaliczony: PCPerf 820, bramki budżetowe GIS 77, tools/perf 288, audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów (124 pliki zweryfikowane SHA-256, 17 odsyłaczy). Świeże High clear/overcast i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b930-s25`, potem przeliczyć zapisane CSV jednego przejazdu High według `artifacts/codex-b930-s25/WYNIKI.md`.
+
+## codex-b933-s25 — B-933, ciągłość niskiego FPS w perfgate
+
+- Krok 1. Przeczytano reguły, ADR 0260, HANDOVER i raporty. Runda 267 dokumentuje lukę, a bieżący kod nadal łączy próbki przez dowolny dodatni odstęp.
+- Następny krok: `git diff -- tools/perf` po dodaniu granicy odstępu i testów diagnostyki.
