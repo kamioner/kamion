@@ -6776,3 +6776,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzono sondę High clear/overcast po poprawce. Kopie RGB/RGBA zwracają kod 1 i 0 wierszy. Pliki stdout kontroli przed i po mają zgodne SHA-256. Obejrzano cztery PNG.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem perf i audio.
+
+- Krok 5. Wszystkie bramki offline zielone. A/B 100, GIS 77, perf 298, audio 722 z jednym ostrzeżeniem Welcha, wszystkie kody 0. Uzupełniono WYNIKI.md o logi i procedurę świeżego odbioru.
+- Następny krok: `Copy-Item -Path 'artifacts/codex-b952-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b952-s25' -Recurse -Force`.
