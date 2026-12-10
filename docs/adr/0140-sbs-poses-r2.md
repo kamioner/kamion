@@ -83,6 +83,12 @@ digest mismatch and prints the chunk name, disk digest and manifest digest. Olde
 and manifests with a malformed digest also fail with a per-chunk diagnostic. Use a matching manifest that declares
 SHA-256 for each chunk to verify a historical world.
 
+B-958 binds each render caption to the Git SHA recorded for that camera in a completed
+`capture-*.json` group, after checking the PNG against its recorded SHA-256. `-Before` resolves
+the two archives independently. Legacy frames without complete provenance show `UNVERIFIED`.
+Mixed commits within a render directory, duplicate camera claims and PNG hash mismatches fail
+with a diagnostic. When `-OutputRoot` is omitted, HEAD still selects the default directory.
+
 ## Validation
 
 - Full Low set rendered with the tool on this branch before the merge (e3a25c28 data, world = main a6cfe38):

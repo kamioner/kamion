@@ -10,7 +10,8 @@
   Rendering goes through scripts/sbs-gate3.ps1 -RenderOnly (Unity slot per aspect group, PHONE_RUN wait inside the
   slot script, capture json with input hashes, Unity side effects restored). The preflight refuses a stale world
   (derived GLB sizes vs the committed world_manifest, overrides.yaml hash, Unity import older than the GLBs);
-  -SkipPreflight only for a deliberate historical render. Pair composition is light PIL work (no heavy slot).
+  -SkipPreflight only for a deliberate historical render. Pair labels use capture metadata and verified PNG hashes.
+  Pair composition is light PIL work (no heavy slot).
 #>
 param(
     [string[]]$Lighting = @('overcast', 'clear'),
@@ -25,11 +26,13 @@ $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 Push-Location $root
 try {
-    $sha = (& git rev-parse --short=10 HEAD).Trim()
-    if (!$OutputRoot) { $OutputRoot = "artifacts/sbs-low/$sha" }
-    if (!$SlotOwner) { $SlotOwner = 'sbs-low-' + ((& git branch --show-current).Trim() -replace '[^A-Za-z0-9._-]', '_') }
+    if (!$OutputRoot) {
+        $sha = (& git rev-parse --short=10 HEAD).Trim()
+        $OutputRoot = "artifacts/sbs-low/$sha"
+    }
     $out = [IO.Path]::GetFullPath($OutputRoot, $root)
     if (!$SkipRender) {
+        if (!$SlotOwner) { $SlotOwner = 'sbs-low-' + ((& git branch --show-current).Trim() -replace '[^A-Za-z0-9._-]', '_') }
         if (!$SkipPreflight) {
             & uv run --project tools/refs python tools/refs/sbs_pairs.py preflight
             if ($LASTEXITCODE -ne 0) { throw 'World on disk is stale against the committed manifest (see STALE lines).' }
@@ -43,7 +46,7 @@ try {
     foreach ($light in $Lighting) {
         $renders = Join-Path $out "renders/Low-$light"
         if (!(Test-Path -LiteralPath $renders)) { throw "No renders: $renders" }
-        $pairArgs = @('pairs', '--renders', $renders, '--output', (Join-Path $out "pairs/Low-$light"), '--label', "Low-$light $sha")
+        $pairArgs = @('pairs', '--renders', $renders, '--output', (Join-Path $out "pairs/Low-$light"), '--label', "Low-$light", '--capture-labels')
         if ($Before) {
             $beforeDir = Join-Path ([IO.Path]::GetFullPath($Before, $root)) "renders/Low-$light"
             $pairArgs += @('--before', $beforeDir)

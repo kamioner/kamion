@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import re
 import sys
@@ -83,8 +84,60 @@ def _label(im: Image.Image, text: str, font) -> None:
     d.text((4, 3), text, fill=(255, 255, 255, 255), font=font)
 
 
-def _fit(path: Path, w: int, h: int) -> Image.Image:
-    return Image.open(path).convert('RGB').resize((w, h), Image.LANCZOS)
+def _fit(source: Path | io.BytesIO, w: int, h: int) -> Image.Image:
+    with Image.open(source) as image:
+        return image.convert('RGB').resize((w, h), Image.LANCZOS)
+
+
+def _capture_index(directory: Path) -> dict[str, tuple[str | None, str | None]]:
+    cameras = {}
+    commits = set()
+    for path in sorted(directory.glob('capture-*.json')):
+        try:
+            capture = json.loads(path.read_text(encoding='utf-8-sig'))
+            if not isinstance(capture, dict):
+                raise ValueError('expected a JSON object')
+            ids = capture.get('cameras', [])
+            hashes = capture.get('render_sha256', {})
+            if not isinstance(ids, list) or not all(isinstance(cam, str) for cam in ids):
+                raise ValueError('invalid cameras')
+            if not isinstance(hashes, dict):
+                raise ValueError('invalid render_sha256')
+            sha = capture.get('git_sha')
+            if capture.get('status') == 'OK' and isinstance(sha, str) and re.fullmatch(r'[0-9a-f]{40}', sha, re.I):
+                sha = sha.lower()
+                commits.add(sha)
+            else:
+                sha = None
+            for cam in ids:
+                if cam in cameras:
+                    raise ValueError(f'duplicate camera capture: {cam}')
+                digest = hashes.get(cam)
+                if digest is not None and (not isinstance(digest, str) or not re.fullmatch(r'[0-9a-f]{64}', digest, re.I)):
+                    raise ValueError(f'invalid PNG SHA-256: {cam}')
+                cameras[cam] = (sha, digest)
+        except ValueError as exc:
+            raise ValueError(f'{path}: {exc}') from exc
+    if len(commits) > 1:
+        raise ValueError(f'{directory}: mixed render captures: git_sha ({", ".join(sorted(commits))})')
+    return cameras
+
+
+def _render_panel(path: Path, w: int, h: int, label: str, font,
+                  captures: dict[str, tuple[str | None, str | None]] | None) -> Image.Image:
+    if captures is None:
+        panel = _fit(path, w, h)
+    else:
+        sha, digest = captures.get(path.stem, (None, None))
+        png = path.read_bytes()
+        if digest is not None:
+            actual = hashlib.sha256(png).hexdigest()
+            if actual != digest.lower():
+                raise ValueError(f'{path}: PNG SHA-256 mismatch (capture {digest}, disk {actual})')
+        label += ' ' + (sha[:10] if sha and digest else 'UNVERIFIED')
+        panel = _fit(io.BytesIO(png), w, h)
+    _label(panel, f'{label} {path.stem}', font)
+    return panel
 
 
 def compose_pairs(renders: Path, out: Path, before: Path | None = None, segment: str | None = None,
@@ -96,10 +149,12 @@ def compose_pairs(renders: Path, out: Path, before: Path | None = None, segment:
 
 def _compose_pairs(renders: Path, out: Path, before: Path | None, segment: str | None,
                    cameras: list[str] | None, label: str, before_label: str,
-                   width: int, root: Path, region: str) -> tuple[list[Path], list[str]]:
+                   width: int, root: Path, region: str, capture_labels: bool = False) -> tuple[list[Path], list[str]]:
     if width > MAX_W:
         raise ValueError(f'pair width {width} > {MAX_W}')
     refs = json.loads((root / f'Data/Regions/{region}/sbs_references.json').read_text(encoding='utf-8'))['references']
+    captures = _capture_index(renders) if capture_labels else None
+    before_captures = _capture_index(before) if capture_labels and before is not None else None
     font = _font(13)
     out.mkdir(parents=True, exist_ok=True)
     half = width // 2
@@ -119,10 +174,10 @@ def _compose_pairs(renders: Path, out: Path, before: Path | None, segment: str |
         h = round(half * r['height'] / r['width'])
         credit = f"{r.get('author', '?')} {r.get('captured_at', '')} {r.get('license', '')} ({r.get('source_id', '')})"
         p = _fit(photo, half, h); _label(p, 'photo ' + credit, font)
-        a = _fit(after, half, h); _label(a, f'{label} {cam}', font)
+        a = _render_panel(after, half, h, label, font, captures)
         rows = [(p, a)]
         if prior is not None:
-            b = _fit(prior, half, h); _label(b, f'{before_label} {cam}', font)
+            b = _render_panel(prior, half, h, before_label, font, before_captures)
             p2 = _fit(photo, half, h)
             rows = [(p, b), (p2, a)]
         sheet = Image.new('RGB', (width, h * len(rows)))
@@ -148,6 +203,7 @@ def main(argv=None) -> int:
     p.add_argument('--cameras', help='comma-separated id substrings')
     p.add_argument('--label', default='render')
     p.add_argument('--before-label', default='before')
+    p.add_argument('--capture-labels', action='store_true', help='append the verified capture SHA or UNVERIFIED')
     p.add_argument('--require-all', action='store_true', help='exit 1 unless all selected references have a pair')
     a = ap.parse_args(argv)
     if a.cmd == 'preflight':
@@ -157,8 +213,12 @@ def main(argv=None) -> int:
         print('preflight', 'FAIL' if problems else 'OK')
         return 1 if problems else 0
     cams = a.cameras.split(',') if a.cameras else None
-    written, missing = _compose_pairs(a.renders, a.output, a.before, a.segment, cams, a.label, a.before_label,
-                                      MAX_W, ROOT, REGION)
+    try:
+        written, missing = _compose_pairs(a.renders, a.output, a.before, a.segment, cams, a.label, a.before_label,
+                                          MAX_W, ROOT, REGION, a.capture_labels)
+    except (OSError, ValueError) as exc:
+        print(f'pairs: {exc}', file=sys.stderr)
+        return 1
     print(f'{len(written)} pairs -> {a.output}')
     if not written or (a.require_all and missing):
         return 1
