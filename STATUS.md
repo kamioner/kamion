@@ -6810,3 +6810,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 282 i ADR 0286, 0313 oraz 0341. Wybrano do sondy dwa niezależne skrypty odbiorowe: pomiar LUFS kabiny i runner kontroli szyby.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r283-s25/proba.ps1`.
+
+- Krok 2. Przeszukano 1506 centralnych raportów, w tym 280 rund od 3 do 282. Sonda LUFS odtworzyła ponowną analizę tego samego WAV przy kodzie playera 17 i kodzie skryptu 0. Cztery bramki GIS zaliczyły 77 przypadków.
+- Następny krok: `Get-Content artifacts/codex-backlog-r283-s25/dowody/wynik/pomiary.json`, potem wygenerowanie i obejrzenie PNG dla obu sond i pogód.
