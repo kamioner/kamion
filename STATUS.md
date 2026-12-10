@@ -6839,3 +6839,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Pierwsza sonda potwierdziła poprawne kody i zachowanie SHA-256. Wykryła zapis `calib.txt` przez `Tee-Object` poza próbą. Oba zapisy tekstowe dostały jawne ścieżki bezwzględne.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b955-s25/proba.ps1 -Output artifacts/codex-b955-s25/dowody/wynik`.
+
+- Krok 4. Sonda przed/po PASS. Player 17: analizatory 2 → 0, kod partii 0 → 1, wszystkie 7 SHA-256 po poprawce zachowane. Świeże WAV: −18,06 i −24,01 LUFS, kod korekty 1 zachowuje plan +6,01 dB. GIS 77 i perf 298 zaliczonych. Obejrzano cztery spektrogramy oraz archiwalne ujęcia High clear/overcast.
+- Następny krok: `Get-Content artifacts/codex-b955-s25/dowody/pytest-audio.log -Tail 12`, potem sporządzić i skopiować raport.
