@@ -6346,3 +6346,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0195, GATE-2, HANDOVER, raport rundy 255, historię skryptu i raporty WYNIKI. Brak wdrożenia. Analizator pomija brak kąta lub filtruje wadliwe próbki, więc nie odrzuca śladu.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b908-s25/proba.py przed`.
+- Krok 2. Sonda przed poprawką wykazała PASS w 14 przejazdach, w tym 10 z ubytkiem w oknie lub bez kolumny. Wszystkie raporty zapisane z kodem 0.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate12_telemetry.py`.
