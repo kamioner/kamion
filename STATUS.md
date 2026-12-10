@@ -6770,3 +6770,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda na kopii katalogu z 81 regionami potwierdziła 12 → 90 m dla tekstu `false` i liczby `1` w regionie C. Eksport i następująca po nim kontrola zwróciły 0. Test wartości `true` w cudzysłowie pokazał niespójny odczyt bez zmiany wpisu Knyszyna-W.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_start_clear_0262.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Zestaw katalogu, bezpieczeństwa startu i czterech bramek GIS dał 397 zaliczonych, kod 0, 96,36 s. Sprawdzono centralne raporty, 81 węzłów startowych i obejrzano plansze High clear/overcast z archiwum. Zapisano WYNIKI.md.
+- Następny krok: `Copy-Item -Path 'artifacts/codex-backlog-r281-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r281-s25' -Recurse -Force`.
