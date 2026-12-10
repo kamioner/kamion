@@ -6722,3 +6722,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-949, krok 4. N-2 i GIS 155/155, perf 298/298, audio 722/722 z jednym ostrzeżeniem okna Welcha. Raport i dowody opublikowano, 75 kopii zweryfikowano po SHA-256 i sprawdzono 10 odnośników. Unity i kafle: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b949-s25`, potem kontrola High clear/overcast według `artifacts/codex-b949-s25/WYNIKI.md`.
+
+## codex-b950-s25 · szare PNG L16 w Gate 3
+
+- Krok 1. Reguły, ADR 0103, HANDOVER, raporty i historia kodu potwierdzają otwarte B-950. Odcisk i ekspozycja używają konwersji Pillow do RGB.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r278-s25/proba.py' artifacts/codex-b950-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/farba/wejscie'`.
