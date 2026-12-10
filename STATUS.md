@@ -6445,3 +6445,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zapisaniu WYNIKI.md: `Copy-Item 'artifacts/codex-b918-s25/*' 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b918-s25' -Recurse -Force`.
 - Krok 5. Opublikowano WYNIKI.md z dowodami i instrukcją odbioru. W kopii centralnej zweryfikowano SHA-256 114 plików i cele 13 odnośników. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b918-s25/WYNIKI.md'` i uruchomienie kontroli na przypiętej bibliotece oraz istniejącym imporcie.
+
+## codex-b920-s25 · jednoznaczność zakończenia procesu PC
+
+- Krok 1. Przeczytano zasady, raport rundy 261 i ADR 0266. HANDOVER, archiwum raportów oraz kod potwierdzają otwarte B-920. W parserze zwykły odczyt JSON zachowuje ostatnią wartość powtórzonego pola.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b920-s25/proba.py przed`.
