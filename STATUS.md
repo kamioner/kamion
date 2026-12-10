@@ -6833,3 +6833,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 283, ADR 0140/0291 i ustalenia w HANDOVER. Wytypowano dwa pliki do prób offline. Zebrano inwentarz, trafienia z raportów i historię zmian.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-backlog-r284-s25/proba.ps1 -Output "artifacts/r284-sonda-$(Get-Date -Format yyyyMMdd-HHmmss)"`.
+
+- Krok 2. Próby offline potwierdziły dwie luki. Po limicie 15 s atrapa dostała polecenie Start w 20 s przy jednym obcym procesie. Ponowna kompozycja tego samego PNG zastąpiła etykietę aaaaaaaaaa etykietą bbbbbbbbbb. Obejrzano planszę SBS i osiem archiwalnych ujęć High.
+- Następny krok: `Get-Content artifacts/codex-backlog-r284-s25/dowody/pytest-gis.log -Tail 6`, następnie zapis WYNIKI.md i publikacja dowodów.
