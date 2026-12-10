@@ -6916,3 +6916,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Przeczytano zasady, raport rundy 289, HANDOVER i ADR 0060/0240. Baza 5c29dbde7. Wytypowano próbę zamiany wyłącznie maski żywopłotu oraz pomiar pokrycia czterech azymutów audytu cieni.
 - Następny krok: uruchomić $('')& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r290-s25/proba.py$('') po zapisaniu sondy.
 
+
+- Odtworzono dwie luki. B-969 przy podmianie samej maski zachowuje kod 0 i dwa pomiary. B-970 zwraca kod 0 z pomiarem 3/4 i 0/4 azymutów, oba oznaczone jako measured. Indeks deduplikacji obejmuje wszystkie rundy 10–289.
+- Następny krok: $('')& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_hedge_metrics.py tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py$('').
+
