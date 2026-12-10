@@ -6533,3 +6533,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Krok 1. Przeczytano zasady, raport rundy 265 i sprawdzono czystą gałąź. Zakres obejmuje propozycje, z dowodami offline.
 - Następny krok: `rg -n '^(class |def )' scripts/stream-report.py tools/pcperf/boot_memory.py tools/pcperf/startup_trace.py tools/audio/gps/voice_qa.py scripts/gate3_evidence.py`.
 
+- Krok 2. D69 przypisuje 12/1 zamiast 13/0 czystych i zakłóconych przy równej granicy w obu formatach klatek. Gate 3 liczy 65 MB przy 64 unikalnych teksturach i nie wskazuje duplikatu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gate3 tools/pcperf/tests/test_pacing_attribution.py`.
+
