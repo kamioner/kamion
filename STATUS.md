@@ -6588,3 +6588,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano instrukcje, backlog, HANDOVER, raport rundy 269 oraz ADR 0103 i 0111. Wybrano do weryfikacji kolejność trendu SBS i typy liczników osadzenia w Gate 3.
 - Następny krok: `rg -n 'captured_at_utc|renderers_floating|instances_sunk' tools/refs/sbs_report.py scripts/gate3_evidence.py` i uruchomić sondę obu CLI.
+
+- Krok 2. Sonda obu CLI odtworzyła B-938 (w obu pogodach delta −15 → +15) i B-939 (dodatni defekt FAIL/1, ujemna kompensacja PASS/0). Obejrzano cztery PNG z kadrami archiwalnymi. Zindeksowano 1475 raportów i 267 rund (3–269).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
