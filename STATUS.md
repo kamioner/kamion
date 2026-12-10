@@ -6538,3 +6538,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Oba polecenia korzystają z jednego wyboru okna; `ortho` obsługuje historyczne indeksy i odrzuca zduplikowane `kind`. Rozszerzono regresje pokrycia i ADR 0074.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/scripts/test_map_audit_near.py tests/scripts/test_map_audit_cameras.py`.
+
+- Krok 4. Próba po zmianie potwierdziła 781 × 360 px, zgodność pikseli i pełne pokrycie w clear i overcast. Skrót pikseli drogowych jest identyczny przed i po. Obejrzano cztery plansze i panel drogowy, perf 288/288.
+- Następny krok: `Get-Content artifacts/codex-b928-s25/pytest-map-gis.log,artifacts/codex-b928-s25/pytest-audio.log -Tail 6`, po zakończeniu opublikować WYNIKI.md z dowodami.
