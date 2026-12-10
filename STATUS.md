@@ -6535,3 +6535,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba na archiwalnym indeksie i rastrze GUGiK potwierdziła 279 × 339 px w `ortho` wobec 781 × 360 px w `montage` dla kamery pionowej. Partia mieszana przechodzi w obu pogodach, a kamera drogowa jest zgodna pikselowo.
 - Następny krok po wdrożeniu zmiany: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b928-s25/proba.py artifacts/codex-b928-s25/po po`.
+
+- Krok 3. Oba polecenia korzystają z jednego wyboru okna; `ortho` obsługuje historyczne indeksy i odrzuca zduplikowane `kind`. Rozszerzono regresje pokrycia i ADR 0074.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/scripts/test_map_audit_near.py tests/scripts/test_map_audit_cameras.py`.

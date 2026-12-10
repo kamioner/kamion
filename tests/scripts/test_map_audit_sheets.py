@@ -681,9 +681,9 @@ def test_invalid_camera_coordinates_skip_only_that_camera(command, field, invali
         ("id", "au_first", "au_other"),
         ("N", "0", "20"),
         ("heading_deg", "0", "90"),
+        ("kind", "rondo_above", "road"),
     )
 ] + [
-    ("montage", "kind", "rondo_above", "road"),
     ("montage", "lat", "53", "54"),
     ("montage", "lon", "23", "24"),
 ])
@@ -1052,7 +1052,7 @@ def test_montage_keeps_road_and_top_when_reference_index_fails(
 
 @pytest.mark.parametrize(("kind", "heading"), [("rondo_above", 0), ("road", 45)])
 @pytest.mark.parametrize("case", ["full", "outside", "edge", "nodata", "all-nodata", "mask"])
-def test_montage_uses_ortho_coverage_in_camera_window(kind, heading, case, tmp_path, monkeypatch, capsys):
+def test_ortho_commands_share_camera_window_and_coverage(kind, heading, case, tmp_path, monkeypatch, capsys):
     main = runpy.run_path(str(SCRIPT))["main"]
     globals_ = main.__globals__
     audit = tmp_path / "audit"
@@ -1088,6 +1088,16 @@ def test_montage_uses_ortho_coverage_in_camera_window(kind, heading, case, tmp_p
     output = tmp_path / "montage"
     monkeypatch.setitem(globals_, "AUD", audit)
     monkeypatch.setitem(globals_, "raw", lambda path: tmp_path / Path(path).name)
+    crop_name = "ortho_top" if kind == "rondo_above" else "ortho_crop"
+    crop = globals_[crop_name]
+    samples = []
+
+    def capture_crop(*args):
+        image, coverage = crop(*args)
+        samples.append((image.size, image.tobytes(), coverage))
+        return image, coverage
+
+    monkeypatch.setitem(globals_, crop_name, capture_crop)
     if case == "edge":
         mark = globals_["_mark_nodata"]
 
@@ -1098,19 +1108,29 @@ def test_montage_uses_ortho_coverage_in_camera_window(kind, heading, case, tmp_p
             return mark(image, mask)
 
         monkeypatch.setitem(globals_, "_mark_nodata", check_edge_rgb)
-    monkeypatch.setattr(sys, "argv", [
-        str(SCRIPT), "montage", camera, "--render-dir", str(tmp_path), "--output-dir", str(output),
-    ])
     target = output / f"{camera}.jpg"
+    standalone = audit / "ortho" / f"{camera}.jpg"
     empty = case in ("outside", "all-nodata")
     try:
+        monkeypatch.setattr(sys, "argv", [str(SCRIPT), "ortho", camera])
+        assert main() == (1 if empty else 0)
+        ortho_messages = capsys.readouterr()
+
+        monkeypatch.setattr(sys, "argv", [
+            str(SCRIPT), "montage", camera, "--render-dir", str(tmp_path), "--output-dir", str(output),
+        ])
         assert main() == (1 if empty else 0)
         messages = capsys.readouterr()
+        assert len(samples) == 2
+        assert samples[0] == samples[1]
         if empty:
-            assert camera in messages.err and str(raster) in messages.err and "0%" in messages.err
-            assert not target.exists()
+            for diagnostic in (ortho_messages.err, messages.err):
+                assert camera in diagnostic and str(raster) in diagnostic and "0%" in diagnostic
+            assert not standalone.exists() and not target.exists()
             return
 
+        with Image.open(standalone) as image:
+            assert image.size == samples[0][0]
         assert ("coverage=100%" in messages.out) == (case == "full")
         with Image.open(target) as montage:
             panel = np.asarray(montage.crop((484, 44, montage.width, montage.height)), dtype=int)
