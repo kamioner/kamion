@@ -6541,3 +6541,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Próba po zmianie potwierdziła 781 × 360 px, zgodność pikseli i pełne pokrycie w clear i overcast. Skrót pikseli drogowych jest identyczny przed i po. Obejrzano cztery plansze i panel drogowy, perf 288/288.
 - Następny krok: `Get-Content artifacts/codex-b928-s25/pytest-map-gis.log,artifacts/codex-b928-s25/pytest-audio.log -Tail 6`, po zakończeniu opublikować WYNIKI.md z dowodami.
+
+- Krok 5. Audyt mapy i cztery zestawy GIS zaliczyły 277 testów, perf 288, audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów; sprawdzono 46 skrótów i 11 odsyłaczy.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b928-s25`, potem kontrola Unity High clear i overcast na istniejącym imporcie C według WYNIKI.md. Kafle do odświeżenia: 0.
