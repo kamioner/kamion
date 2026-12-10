@@ -49,6 +49,7 @@ def pose_cli(tmp_path):
     script = tmp_path / "scripts/g3_poses.py"
     script.parent.mkdir()
     shutil.copyfile(REPO / "scripts/g3_poses.py", script)
+    shutil.copyfile(REPO / "scripts/png_structure.py", script.with_name("png_structure.py"))
     paths = {key: tmp_path / gp.rel(path) for key, path in gp.data_paths(REGION).items()}
     for key in ("cameras", "references", "p1b"):
         paths[key].parent.mkdir(parents=True, exist_ok=True)

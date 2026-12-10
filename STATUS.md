@@ -6203,3 +6203,26 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Zaliczone 209 testów offline, w tym cztery wymagane pliki budżetowe GIS, walidator PNG i N-2. Opublikowano WYNIKI.md i dowody centralnie. Zweryfikowano SHA-256 48 plików i 18 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 to `Get-Content "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r247-s25/WYNIKI.md"` i zlecenie B-899 według tabeli odbioru.
+
+## codex-b899-s25 · B-899
+
+- Krok 1. Sprawdzono gałąź, HANDOVER, raport rundy 247, ADR 0060 i walidator. B-899 otwarte: długość PLTE jest sprawdzana, próbki obrazu nie są odczytywane.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r247-s25/proba.py' artifacts/codex-b899-s25/przed`.
+
+- Krok 2. Sonda przed zmianą zakończyła się kodem 0 i zapisała wyniki obu pogód w `artifacts/codex-b899-s25/przed`.
+- Następny krok po wdrożeniu `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py`.
+
+- Krok 3. Wspólny walidator sprawdza próbki z krótszej palety w trakcie rozpakowywania IDAT. Gate 3 i walidator korzystają z tego samego odwracania filtrów. Testy celowane dały 283 zaliczenia i 6 pominięć środowiskowych.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r247-s25/proba.py' artifacts/codex-b899-s25/po`.
+
+- Krok 4. Powtórzono sondę i obejrzano cztery plansze High. W obu pogodach wariant 63 przeszedł z kodu 0 do 2 i z 2/2 do 1/2. Po pominięciu ścieżek katalogów pełne raporty obu kontroli są identyczne. JSON i stderr wskazują `route-s0470` i granicę indeksu 63.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` wraz z testami użytkowników walidatora oraz audio i perf.
+
+- Krok 5. Skopiowano `png_structure.py` do izolowanej fikstury Gate 3, aby jej CLI mogło korzystać ze wspólnej funkcji bez ścieżek worktree. Rozdzielono pytest Gate 3 i GIS po kolizji importów `conftest` przy wspólnym zbieraniu.
+- Następny krok po testach GIS, perf i audio `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -rs tests/gate3/test_g3_poses.py`.
+
+- Krok 6. QA/GIS przeszło 908 testów bez pominięć, wraz z czterema zestawami budżetowymi. Trwa sekwencja perf i audio.
+- Następny krok `Get-Content artifacts/codex-b899-s25/kody-testow.txt`, następnie osobny pytest Gate 3.
+
+- Krok 7. Odbiór offline zakończony. QA/GIS 908, Gate 3 139 (6 pominięć POSIX), perf 288, audio 722 (1 ostrzeżenie Welch). Skopiowano WYNIKI.md i dowody centralnie. Zweryfikowano 86 plików SHA-256 i 16 odnośników. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12 `git merge --no-ff codex-b899-s25`, potem kontrola świeżych High clear i overcast według `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b899-s25/WYNIKI.md`.

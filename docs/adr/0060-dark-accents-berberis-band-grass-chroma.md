@@ -247,3 +247,13 @@ w bloku `PLTE`. Dla obrazów indeksowanych limit wynika też z głębi bitowej
 trafia do `sets[].errors` z ID kamery i przyczyną. CLI zgłasza błąd na
 stderr, zapisuje świeży raport `incomplete` z metrykami zdrowych kadrów
 i zwraca kod 2. [Specyfikacja PNG §11.2.2](https://www.w3.org/TR/png-3/#11PLTE)
+
+## Aneks B-899 · indeksy obrazu PNG
+
+Wspólny walidator sprawdza próbki obrazu indeksowanego, gdy paleta ma mniej
+wpisów, niż dopuszcza głębia bitowa. Odwraca filtry w każdym przebiegu Adam7
+i pomija bity dopełnienia podczas porównywania próbek z liczbą wpisów
+`PLTE`. Indeks równy liczbie wpisów lub większy powoduje odrzucenie kadru.
+W N-2 identyfikator kamery, indeks i rozmiar palety trafiają do JSON i na
+stderr. Porównanie ma stan `incomplete` i kod 2 oraz zachowuje metryki
+pozostałych kadrów. [Specyfikacja PNG §11.2.2](https://www.w3.org/TR/png-3/#11PLTE)
