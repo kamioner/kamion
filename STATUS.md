@@ -6725,3 +6725,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 279, krok 1. Sprawdzono gałąź codex-backlog-r279-s25, bazę 9bf4be42b, reguły i raport rundy 278 z ostatnią propozycją B-950.
 - Następny krok: `rg -n 'Image.open|convert\(|percentile|isfinite' scripts tools/refs tools/pcperf`.
+
+- Runda 279, krok 2. Sprawdzono historię SBS, ADR 0103/0111, HANDOVER i wcześniejsze propozycje. Kandydat dotyczy konwersji kryjącego L16 w tools/refs/sbs_gate3.py, poza plikiem z B-950.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r279-s25/proba.py artifacts/codex-backlog-r279-s25/dowody/sonda C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r228-s25/dowody/proby/sbs`.
