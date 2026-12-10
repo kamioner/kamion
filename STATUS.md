@@ -6471,3 +6471,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Raport WYNIKI.md, sonda, logi i PNG skopiowano do centralnych artefaktów. Sprawdzono skróty kopii i wszystkie odsyłacze. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b920-s25`, potem próba kopii pomiaru PC oraz kontrola High clear/overcast według WYNIKI.md.
+
+## codex-backlog-r263-s25 · nowe luki offline
+
+- Krok 1. Przeczytano CLAUDE.md, zasady agentów, standard grafiki oraz WYNIKI rundy 262. Audyt dotyczy osobnych narzędzi offline poza wstrzymaną ścieżką #12.
+- Następny krok: `rg --files scripts tools -g '*.py' -g '*.ps1'` i porównanie kandydatów z wcześniejszymi raportami oraz backlogiem.
