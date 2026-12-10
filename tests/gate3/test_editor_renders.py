@@ -2,8 +2,10 @@
 import json
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import sys
+import zlib
 
 from PIL import Image, PngImagePlugin
 import pytest
@@ -452,12 +454,36 @@ def test_truncated_editor_render_produces_fresh_evidence(tmp_path, lights, reuse
         assert primary == clear_color
 
 
+def save_opacity_png16(path, color, variant):
+    def chunk(name, data):
+        return struct.pack(">I", len(data)) + name + data + struct.pack(">I", zlib.crc32(name + data))
+
+    rgb = tuple(value * 256 + 17 for value in color)
+    has_alpha = variant.startswith("rgba16")
+    header = struct.pack(">IIBBBBB", 4, 4, 16, 6 if has_alpha else 2, 0, 0, 0)
+    if has_alpha:
+        pixel = struct.pack(">4H", *rgb, 65535)
+        key = b""
+    else:
+        pixel = struct.pack(">3H", *rgb)
+        key_samples = rgb if variant == "rgb16-trns-hit" else tuple(value * 257 for value in color)
+        key = chunk(b"tRNS", struct.pack(">3H", *key_samples))
+    scanline = b"\0" + pixel * 4
+    data = scanline * 4
+    if variant == "rgba16-one-pixel":
+        data = data[:-2] + struct.pack(">H", 65534)
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + key
+                     + chunk(b"IDAT", zlib.compress(data)) + chunk(b"IEND", b""))
+
+
 @pytest.mark.parametrize("lighting, lights", [
     ("clear", "clear,overcast"), ("overcast", "clear,overcast"), ("overcast", "overcast"),
 ])
 @pytest.mark.parametrize("variant, min_alpha", [
     ("rgb", 255), ("rgba", 255), ("rgba-zero", 0), ("rgba-half", 128),
     ("rgba-one-pixel", 254), ("rgb-trns", 0), ("palette-trns", 128), ("unused-trns", 255),
+    ("rgb16-trns-hit", 0), ("rgb16-trns-miss", 65535),
+    ("rgba16-full", 65535), ("rgba16-one-pixel", 65534),
 ])
 @pytest.mark.usefixtures("valid_audit")
 def test_required_editor_render_opacity(tmp_path, lighting, lights, variant, min_alpha):
@@ -468,6 +494,9 @@ def test_required_editor_render_opacity(tmp_path, lighting, lights, variant, min
         path = tmp_path / "renders" / f"High-{light}" / "route-a.png"
         path.parent.mkdir(parents=True)
         color = (128, 128, 128) if light == "clear" else (192, 192, 192)
+        if light == lighting and variant.startswith(("rgb16", "rgba16")):
+            save_opacity_png16(path, color, variant)
+            continue
         image = Image.new("RGB", (4, 4), color)
         options = {}
         if light == lighting:
@@ -491,17 +520,26 @@ def test_required_editor_render_opacity(tmp_path, lighting, lights, variant, min
          "--tiers", "High", "--lightings", lights],
         capture_output=True, text=True, check=False,
     )
-    rejected = min_alpha < 255
+    max_alpha = 65535 if variant.startswith(("rgb16", "rgba16")) else 255
+    rejected = min_alpha < max_alpha
     assert cli.returncode == int(rejected), cli.stderr
     result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
     report = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
     verdict = "FAIL" if rejected else "PASS"
     checks = result["checks"]
     assert result["overall"] == checks["editor_renders_opaque"]["verdict"] == verdict
+    assert checks["editor_renders_complete"]["verdict"] == "PASS"
     assert checks["editor_renders_complete"]["rendered"] == len(lights.split(","))
-    assert checks["frame_exposure"]["frames_checked"] == len(lights.split(",")) - int(rejected)
+    exposure = checks["frame_exposure"]
+    assert exposure["frames_checked"] == len(lights.split(",")) - int(rejected)
     if "," in lights:
         assert checks["editor_weather_pairs"]["pairs_checked"] == int(not rejected)
+        assert checks["editor_weather_pairs"]["verdict"] == "PASS"
+        if rejected:
+            other_light = "overcast" if lighting == "clear" else "clear"
+            measured, = exposure["worst_p50"]
+            assert measured["frame"] == f"editor High-{other_light} Route_A"
+            assert measured["p50"] is not None
     else:
         assert "editor_weather_pairs" not in checks
 
@@ -509,8 +547,11 @@ def test_required_editor_render_opacity(tmp_path, lighting, lights, variant, min
     if rejected:
         relative_path = f"High-{lighting}/route-a.png"
         reason = "non-opaque editor render"
-        assert failures == [{"camera": "Route_A", "tier": "High", "lighting": lighting,
-                             "path": relative_path, "reason": reason, "min_alpha": min_alpha}]
-        assert f"FAIL `Route_A:High-{lighting}`: {reason} `{relative_path}` (minimum alpha {min_alpha}/255)" in report
+        expected = {"camera": "Route_A", "tier": "High", "lighting": lighting,
+                    "path": relative_path, "reason": reason, "min_alpha": min_alpha}
+        if max_alpha != 255:
+            expected["max_alpha"] = max_alpha
+        assert failures == [expected]
+        assert f"FAIL `Route_A:High-{lighting}`: {reason} `{relative_path}` (minimum alpha {min_alpha}/{max_alpha})" in report
     else:
         assert failures == []

@@ -7,18 +7,25 @@ import numpy as np
 
 
 def has_transparent_pixels(image, stream, path):
+    minimum, full = alpha_minimum(image, stream, path)
+    return minimum < full
+
+
+def alpha_minimum(image, stream, path):
+    """Return the minimum effective alpha and the value for full opacity."""
     has_alpha = "A" in image.getbands()
     color_key = image.info.get("transparency")
+    full = 65535 if is_16bit_png(stream) else 255
     if color_key is None and not has_alpha:
-        return False
+        return full, full
     if image.mode == "I;16":
-        return np.any(np.asarray(image) == color_key)
+        return (0 if np.any(np.asarray(image) == color_key) else full), full
 
-    if is_16bit_png(stream):
-        return _has_transparent_pixels_16bit(path, color_key)
+    if full == 65535:
+        return _alpha_minimum_16bit(path, color_key), full
     if has_alpha:
-        return image.getchannel("A").getextrema()[0] < 255
-    return image.convert("RGBA").getchannel("A").getextrema()[0] < 255
+        return image.getchannel("A").getextrema()[0], full
+    return image.convert("RGBA").getchannel("A").getextrema()[0], full
 
 
 def is_16bit_png(stream):
@@ -56,7 +63,7 @@ def read_native_rgb16(path):
             return png.read(bands)
 
 
-def _has_transparent_pixels_16bit(path, color_key):
+def _alpha_minimum_16bit(path, color_key):
     # Pillow reduces 16-bit RGB and alpha samples to 8 bits on load.
     # Use the worldgen PNG driver for this uncommon input.
     import rasterio
@@ -66,7 +73,6 @@ def _has_transparent_pixels_16bit(path, color_key):
         warnings.simplefilter("ignore", NotGeoreferencedWarning)
         with rasterio.open(path, driver="PNG") as png:
             if color_key is None:
-                alpha = png.read(png.count)
-                return np.any(alpha != np.iinfo(alpha.dtype).max)
+                return int(png.read(png.count).min())
             rgb = png.read((1, 2, 3))
-            return np.any(np.all(rgb == np.asarray(color_key)[:, None, None], axis=0))
+            return 0 if np.any(np.all(rgb == np.asarray(color_key)[:, None, None], axis=0)) else 65535

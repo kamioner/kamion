@@ -93,6 +93,6 @@ $pyArgs = @("$PSScriptRoot/gate3_evidence.py", '--region', $Region, '--repo', $R
     '--tiers', ($Tiers -join ','), '--lightings', ($Lightings -join ','), '--git-sha', $gitSha)
 if ($PhotosRoot) { $pyArgs += @('--photos-root', $PhotosRoot) }
 if ($Apk) { $pyArgs += @('--apk', $Apk) }
-& python -c "import PIL, numpy" 2>$null
-if ($LASTEXITCODE -eq 0) { & python @pyArgs } else { & uv run --no-project --with pillow --with numpy python @pyArgs }
+& python -c "import PIL, numpy, rasterio" 2>$null
+if ($LASTEXITCODE -eq 0) { & python @pyArgs } else { & uv run --no-project --with pillow --with numpy --with rasterio python @pyArgs }
 exit $LASTEXITCODE

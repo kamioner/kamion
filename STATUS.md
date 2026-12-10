@@ -6226,3 +6226,26 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Odbiór offline zakończony. QA/GIS 908, Gate 3 139 (6 pominięć POSIX), perf 288, audio 722 (1 ostrzeżenie Welch). Skopiowano WYNIKI.md i dowody centralnie. Zweryfikowano 86 plików SHA-256 i 16 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 `git merge --no-ff codex-b899-s25`, potem kontrola świeżych High clear i overcast według `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b899-s25/WYNIKI.md`.
+
+## codex-b900-s25 · B-900
+
+- Krok 1. Przeczytano zasady, raport rundy 248 i ADR 0103. W kodzie Gate 3 i historii gałęzi brak wdrożenia B-900. Raporty centralne opisują odtworzenie i kryterium odbioru.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r248-s25/proba.py' 'artifacts/codex-b900-s25/przed'`.
+
+- Krok 2. Baza f904c20ab odtworzyła 12 przypadków rundy 248 na klatkach 1920 × 1080. W obu pogodach trafiony RGB16 i alfa 65534 błędnie dają kod 0, nietrafiony RGB16 kod 1.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gate3/test_editor_renders.py`.
+
+- Krok 3. Gate 3 korzysta z natywnego minimum alfy ze wspólnego modułu. Raport rozróżnia skalę 16-bit. Dodano przypadki regresji obu pogód i zależność rasterio w launcherze.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -rs tests/gate3`.
+
+- Krok 4. 85 testów renderów Gate 3 zaliczonych. Sondy przed i po potwierdzają wszystkie 12 zmian lub zachowań werdyktów, par i p50. Diagnostyka 16-bit osiąga 0/65535 lub 65534/65535 przy pokryciu 2/2.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b900-s25/testy.ps1` i obejrzenie obu plansz High.
+
+- Krok 5. Obejrzano obie plansze 764 × 714. Po zmianie panel wadliwy sygnalizuje niepełne krycie, a panel drugiej pogody pozostaje czytelny. Launcher przechodzi parsowanie PowerShell.
+- Następny krok po zakończeniu bieżących testów: `Get-ChildItem artifacts/codex-b900-s25 -Filter '*.exit' | Get-Content` i publikacja WYNIKI.md z logami.
+
+- Krok 6. Pełny zestaw Gate 3: 415 zaliczonych, 6 pominiętych z powodu wymogu hosta POSIX. W tej samej sesji na pierwszym planie trwa kolejny zestaw QA/GIS, następnie perf i audio.
+- Następny krok: `Get-Content artifacts/codex-b900-s25/qa-gis.log,artifacts/codex-b900-s25/perf.log,artifacts/codex-b900-s25/audio.log -Tail 8` po zakończeniu bieżącego procesu.
+
+- Krok 7. QA/GIS 910, perf 288 i audio 722 z jednym ostrzeżeniem Welch. Wszystkie cztery budżety zielone. WYNIKI.md i dowody skopiowano centralnie. Zweryfikowano 194 plików SHA-256 i 16 linków. Lista kafli do odświeżenia jest pusta.
+- Następny krok lidera po publikacji #12: zebrać świeże High clear i overcast, następnie `git merge --no-ff codex-b900-s25` i powtórzyć kontrolę według `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b900-s25/WYNIKI.md`.

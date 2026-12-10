@@ -131,11 +131,14 @@ RGB pixels. A mismatch fails the report and lists both relative paths and sizes 
 JSON and Markdown. Both panels and their exposure diagnostics remain available.
 
 Every required editor render must be fully opaque, including in single-weather
-reports. The report checks alpha at the original resolution before RGB conversion
-and resolves PNG transparency keys and palette alpha against the pixels in use.
+reports. The report checks alpha at the original resolution and sample depth
+before RGB conversion and resolves PNG transparency keys and palette alpha
+against the pixels in use.
 A non-opaque render fails Gate 3. Both reports identify the camera, tier, lighting,
-relative path and minimum alpha. The sheet marks the rejected panel and the report
-omits that render from exposure and weather-pair measurements.
+relative path and minimum alpha. For a 16-bit rejection, the JSON also records
+`max_alpha` (65535). For other rejections the alpha scale is 0–255. The sheet marks
+the rejected panel and the report omits that render from exposure and weather-pair
+measurements.
 
 For each requested tier and lighting, the report also groups readable, opaque
 required editor renders by native dimensions and decoded RGB pixels before
