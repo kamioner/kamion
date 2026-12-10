@@ -6973,3 +6973,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Sondy CLI High clear i overcast spełniły oczekiwania 20/20 przed i 20/20 po. W poprawnym przypadku BOM zgodne 8/8 SHA-256 z kontrolą. Po 12 odrzuconych ponowieniach zachowano 24/24 skróty opublikowanych JPEG.
 - Obejrzano cztery PNG przed i po. Centralna kopia ma potwierdzone 219/219 SHA-256 i 13/13 odsyłaczy raportu. Świeże Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b974-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b974-s25` i visual-qa High clear/overcast według raportu.
+
+## codex-backlog-r295-s25
+- Baza `858f455a6`. Przeczytano reguły, ADR 0010/0074/0103, HANDOVER i raport rundy 294. Wybrano do odtworzenia strukturę PNG w raporcie Gate 3 i powtórzony klucz w wierszu JSONL referencji audytu mapy. B-841, B-894, B-959 i B-972 obejmują sąsiednie ścieżki.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r295-s25/proba.py --archive 'C:/Users/matma/Documents/Claude/kamion/artifacts' --output artifacts/codex-backlog-r295-s25/dowody/sonda`.
