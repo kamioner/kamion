@@ -6406,3 +6406,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py -k camera_coordinates`.
 - Krok 2. Dodano regresje obejmujące oba tryby, obie kolejności i pięć pól liczbowych. Na bazie sprzed poprawki wszystkie 24 próby nie spełniają kontraktu (3,47 s).
 - Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py`.
+- Krok 3. Wspólna walidacja wiersza pomija wadliwą kamerę przed obliczeniami. Sprawdza E/N/heading_deg w obu trybach, a lat/lon w montażu drogowym. Uzupełniono ADR 0074.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

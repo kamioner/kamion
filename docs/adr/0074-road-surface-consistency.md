@@ -63,6 +63,9 @@ słupy) się zgadzają; każda była poprawna „sama w sobie”.
 - Przed użyciem indeksu kamer `montage` i `ortho` sprawdzają, czy nagłówki odczytywane przez dany
   tryb są unikatowe. Powtórzenie nagłówka kończy całe polecenie kodem 1 przed zapisem JPEG.
   Komunikat wskazuje plik, nagłówek i pozycje kolumn liczone od 1.
+- `montage` i `ortho` sprawdzają, czy `E`, `N` i `heading_deg` wybranej kamery są skończonymi liczbami.
+  `montage` sprawdza też `lat` i `lon` dla kamer dopasowywanych do zdjęć Mapillary. Przy błędzie polecenie
+  podaje ID kamery, ścieżkę indeksu, numer wiersza i pole, przetwarza pozostałe kamery i zwraca kod 1.
 - `montage` odczytuje indeks Mapillary przy pierwszej przetwarzanej kamerze drogowej. Jeśli indeks jest
   niedostępny lub wadliwy, zapisuje ujęcia drogowe z panelami gry i ortofoto oraz adnotacją, przetwarza
   pozostałe kamery i zwraca kod 1. Diagnostyka wskazuje plik, a przy błędzie wpisu także numer wiersza.

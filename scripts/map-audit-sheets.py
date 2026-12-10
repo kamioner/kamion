@@ -25,6 +25,8 @@ reporting the index path and 1-based column positions before writing any JPEGs.
 Montage and ortho skip requested camera IDs missing from the index or listed more
 than once. They report the index path and duplicate line numbers, process the
 remaining cameras and return 1. Montage also skips unavailable game frames.
+Both commands skip cameras with missing, invalid or non-finite numeric fields,
+reporting the index path, line and field. Only road montages use lat and lon.
 If a selected Mapillary photo is unavailable, the montage includes the game and ortho
 panels with a note, continues with the remaining cameras and returns 1.
 An unavailable or invalid Mapillary manifest has the same effect on road cameras.
@@ -113,7 +115,27 @@ def _camera_row(command, idx, cid):
             file=sys.stderr,
         )
         return None
-    return matches[0][1]
+    line, row = matches[0]
+    fields = ("E", "N", "heading_deg")
+    if command == "montage" and row["kind"] != "rondo_above":
+        fields += ("lat", "lon")
+
+    camera = row.copy()
+    for field in fields:
+        raw_value = row.get(field)
+        try:
+            value = float(raw_value)
+        except (TypeError, ValueError):
+            value = math.nan
+        if not math.isfinite(value):
+            print(
+                f'{command}: camera "{cid}" in index "{AUD / INDEX_FILE}" at line {line}: '
+                f'field "{field}" must be a finite number (got {raw_value!r}); camera skipped',
+                file=sys.stderr,
+            )
+            return None
+        camera[field] = value
+    return camera
 
 
 def font(sz):
@@ -478,7 +500,7 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
             status = 1
             continue
         game.thumbnail((960, 960))
-        e, n, hd = float(r["E"]), float(r["N"]), float(r["heading_deg"])
+        e, n, hd = r["E"], r["N"], r["heading_deg"]
         top = r["kind"] == "rondo_above"
         try:
             orth, coverage = ortho_top(e, n) if top else ortho_crop(e, n, hd)
@@ -511,7 +533,7 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
                     status = 1
             if manifest_unavailable:
                 label(game, "Indeks Mapillary niedostępny", 14, y=24, fit=True)
-            b = mapillary_near(references, float(r["lat"]), float(r["lon"]), hd)
+            b = mapillary_near(references, r["lat"], r["lon"], hd)
             if b:
                 _, m, d, dh = b
                 photo = raw(f"Data/raw/mapillary/{REGION}/{m['file']}")
@@ -587,7 +609,7 @@ def main():
                 status = 1
                 continue
             try:
-                im, coverage = ortho_crop(float(r["E"]), float(r["N"]), float(r["heading_deg"]))
+                im, coverage = ortho_crop(r["E"], r["N"], r["heading_deg"])
             except OrthoValidationError as error:
                 print(f"ortho: {error}", file=sys.stderr)
                 return 1
