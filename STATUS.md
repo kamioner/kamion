@@ -6853,3 +6853,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Regresja przed poprawką odtworzyła 5 błędów w 8 scenariuszach. Przy limicie 15 s pierwszy Start z obcym playerem nastąpił w 20 s, także z `-NoSlot`. Sonda potwierdziła również start po pojawieniu się obcego playera podczas odczytu GPU.
 - Następny krok: wdrożyć kontrolę limitu w `scripts/crash-repro.ps1`, następnie `pwsh -NoProfile -File tests/scripts/test-crash-repro-wait.ps1`.
+
+- Krok 3. Dodano przerwanie partii z numerem próby i PID, oczekiwanie do terminu oraz kontrolę po odczycie GPU. Regresja 8/8, B-410 4/4. Zajęty slot jest zwalniany raz, także gdy odtworzenie ustawień zgłosi błąd.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`, potem zestawy perf i audio.

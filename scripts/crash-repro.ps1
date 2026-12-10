@@ -5,7 +5,8 @@
 .DESCRIPTION
   Does not build anything and does not touch ProjectSettings. Takes a 'heavy' slot (scripts/unity-slot.ps1) for the
   whole batch unless -NoSlot is specified. If acquisition fails, the batch stops before launching the player.
-  Refuses to start while another Kamion.exe runs (the owner's game is never closed), backs up and restores
+  Waits up to -WaitMinutes per run for other Kamion.exe processes to exit. If any remain at the deadline,
+  the batch fails without launching that run. It backs up and restores
   %USERPROFILE%\AppData\LocalLow\woogitsugames\Kamion\settings_pc.json, and passes -logFile so the owner's Player.log
   is not rotated. Launch arguments -screen-* / -window-mode make the player ignore the saved display mode
   (StartupDisplayPolicy).
@@ -77,12 +78,25 @@ try {
         if ($Width -and $Mode -ne 'windowed') { $a += @('-screen-width', "$Width", '-screen-height', "$Height") }
         $total = $LiveSeconds + $FocusSeconds
         if ($Exit -eq 'quit') { $a += @('-shot', (Join-Path $OutDir ("run{0:D2}.png" -f $i)), '-shot_t', "$([math]::Max(1, $total - 3))", '-quit_t', "$total") }
-        # a clean run: no other player on the GPU (other agents / the owner); never close them - wait up to -WaitMinutes
+        # Wait for the GPU to be free of other players. Only the player started below is controlled by this script.
         $waitEnd = (Get-Date).AddMinutes($WaitMinutes)
-        while ((Get-Process Kamion -ErrorAction SilentlyContinue) -and (Get-Date) -lt $waitEnd) { Start-Sleep -Seconds 10 }
-        $otherKamionStart = @(Get-Process Kamion -ErrorAction SilentlyContinue).Count
-        $unityCount = @(Get-Process Unity -ErrorAction SilentlyContinue).Count
-        $vram = (& nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader 2>$null) -join ' '
+        while ($true) {
+            $otherKamion = @(Get-Process Kamion -ErrorAction SilentlyContinue)
+            if ($otherKamion.Count -eq 0) {
+                $unityCount = @(Get-Process Unity -ErrorAction SilentlyContinue).Count
+                $vram = (& nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader 2>$null) -join ' '
+                # Another player can start while GPU telemetry is being collected.
+                $otherKamion = @(Get-Process Kamion -ErrorAction SilentlyContinue)
+                if ($otherKamion.Count -eq 0) { break }
+            }
+            $secondsLeft = ($waitEnd - (Get-Date)).TotalSeconds
+            if ($secondsLeft -le 0) {
+                $otherPids = $otherKamion.Id -join ', '
+                throw "run $i/${Runs}: timeout (-WaitMinutes $WaitMinutes) waiting for other Kamion.exe processes (PID: $otherPids)."
+            }
+            Start-Sleep -Seconds ([math]::Min(10, $secondsLeft))
+        }
+        $otherKamionStart = $otherKamion.Count
         $t0 = Get-Date
         $p = Start-Process -FilePath $Exe -ArgumentList $a -PassThru
         for ($w = 0; $w -lt 40 -and -not $p.HasExited; $w++) { Start-Sleep -Milliseconds 250; $p.Refresh(); if ($p.MainWindowHandle -ne [IntPtr]::Zero) { [CrashRepro.W]::ShowWindow($p.MainWindowHandle, 9) | Out-Null; [CrashRepro.W]::SetForegroundWindow($p.MainWindowHandle) | Out-Null; break } }
@@ -135,8 +149,11 @@ try {
     }
 }
 finally {
-    if (Test-Path $backup) { Copy-Item $backup $settings -Force }
-    if (-not $NoSlot) { pwsh -NoProfile -File $slotScript -Release -Pool heavy -Owner $owner | Out-Null }
+    try {
+        if (Test-Path $backup) { Copy-Item $backup $settings -Force }
+    } finally {
+        if (-not $NoSlot) { pwsh -NoProfile -File $slotScript -Release -Pool heavy -Owner $owner | Out-Null }
+    }
 }
 $v = @($rows | Where-Object valid); $k = @($v | Where-Object crash).Count
 "RESULT label=$Label valid=$($v.Count)/$($rows.Count) crashes(valid)=$k atExit(valid)=$(@($v | Where-Object crashAtExit).Count) crashes(all)=$(@($rows | Where-Object crash).Count) out=$OutDir"
