@@ -6892,3 +6892,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_wire_gaps.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Końcowo 240 PASS przez wgpy.cmd, w tym cztery bramki GIS. Obejrzano obie plansze, a raport i dowody skopiowano do wspólnego `artifacts/codex-b961-s25` i porównano sumy plików. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b961-s25`, następnie High clear/overcast według WYNIKI.md.
+
+### codex-b963-s25
+- Sprawdzono HANDOVER, raport rundy 287, ADR 0080 i historię skryptu. B-946 sprawdza czerń i nasycenie w natywnym oknie. B-963 pozostaje otwarte: na bazie `6173ad2ae` podmiana daje kod 0 i medianę 99/99/99 w obu pogodach.
+- Następny krok po wdrożeniu progu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py -k road_sky`.
