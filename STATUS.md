@@ -6484,3 +6484,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content 'artifacts/codex-backlog-r263-s25/WYNIKI.md'`, następnie publikacja zweryfikowanych artefaktów w katalogu centralnym.
 - Krok 5. WYNIKI.md, reproduktor i zweryfikowane dowody skopiowano do centralnych artefaktów. Sprawdzono skróty kopii i wszystkie odsyłacze raportu. Świeże kadry #12 mają status UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r263-s25/WYNIKI.md'`, następnie osobne zlecenia B-924 i B-925 oraz odbiór według tabeli.
+- Krok 6. Polecenia odbioru zawierają pełną ścieżkę wgpy.cmd. Końcowa kopia raportu ma zgodny SHA-256.
+- Następny krok lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r263-s25/WYNIKI.md'`.
