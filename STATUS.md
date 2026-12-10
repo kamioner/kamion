@@ -6279,3 +6279,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: złożyć plansze przed/po i obejrzeć `Get-ChildItem artifacts/codex-b902-s25/dowody/*.png`, potem opublikować WYNIKI.md.
 - Krok 5. Obejrzano trzy PNG przed/po (High clear, High overcast, pion). Opublikowano WYNIKI.md z kryterium odbioru, propozycją wiersza i dowodami. Kopię 91 plików sprawdzono SHA-256. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b902-odbior`, następnie kontrola przed i po integracji według WYNIKI.md.
+
+## codex-backlog-r252-s25 · nowe luki
+
+- Krok 1. Przeczytano reguły, ADR 0111, HANDOVER i raport r251. Zindeksowano wcześniejsze raporty. Kandydat B-904 dotyczy podmiany pliku planszy SBS bez zmiany metryk lub migawki źródła. B-806 sprawdza zamianę rekordów migawki.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r252-s25/proba.py artifacts/codex-backlog-r252-s25/dowody/sonda 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b806-s25/wejscia/kontrola/sbs-r200'`.
