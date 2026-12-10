@@ -6635,3 +6635,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-940, krok 6. Cztery wskazane zestawy budżetowe GIS: 77/77, kod 0.
 - Następny krok: `Push-Location tools/perf; try { & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider } finally { Pop-Location }`.
+
+- B-940, krok 7. Testy uruchomione z katalogu tools/perf: 298/298, kod 0.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
