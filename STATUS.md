@@ -6704,3 +6704,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Runda 277, krok 2. Sprawdzono centralne raporty, HANDOVER, backlog i ADR 0060. Sonda N-2 potwierdziła p10 100% po równoważnym zapisie L16 w obu pogodach; porównanie nadal ma kod 0 i status complete. Obejrzano obie plansze.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Runda 277, krok 3. Testy N-2 i cztery zestawy budżetowe GIS: 147/147. Opublikowano propozycję B-949, TOP-20 oraz dowody w `artifacts/codex-backlog-r277-s25/WYNIKI.md`. Zweryfikowano 53 kopie po SHA-256 i 13 ścieżek do dowodów. Unity i kafle: 0.
+- Następny krok lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r277-s25/WYNIKI.md' -Encoding utf8`, następnie zlecić B-949 według kryteriów raportu.
