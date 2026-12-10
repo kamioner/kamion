@@ -363,6 +363,45 @@ def test_boundary_validation_uses_only_direct_fields_of_first_route_node(catalog
     assert json.loads(mod.CATALOG.read_bytes())["regions"][0]["startS"] == 12
 
 
+@pytest.mark.parametrize("value", ['"false"', '"true"', '1', '0', 'null', '[]', '[true]', '{}', '{"flag":true}'])
+@pytest.mark.parametrize("args", [[], ["--check"], ["--register-stage", "1"]],
+                         ids=["write", "check", "register"])
+def test_invalid_no_standalone_start_preserves_catalog(catalog_stage, value, args):
+    mod, route = catalog_stage
+    route.write_text('{"length_m":352.36,"graph_nodes":[1]}', encoding="utf-8")
+    route.with_name("roads.graph.json").write_text(
+        '{"nodes":[{"id":1,"boundary":true}]}', encoding="utf-8"
+    )
+    endpoints = route.with_name("route_endpoints.json")
+    endpoints.write_text(f'{{"no_standalone_start":{value}}}', encoding="utf-8")
+    before = hashlib.sha256(mod.CATALOG.read_bytes()).digest()
+
+    with pytest.raises(SystemExit) as exc:
+        mod.main(args)
+    assert str(exc.value) == f"{endpoints}: test-tile: no_standalone_start must be a JSON boolean (true or false)"
+    assert hashlib.sha256(mod.CATALOG.read_bytes()).digest() == before
+    assert not mod.CATALOG.with_suffix(".tmp").exists()
+
+
+@pytest.mark.parametrize(("endpoints", "expected"), [({}, {}), ({"no_standalone_start": False}, {}),
+                                                    ({"no_standalone_start": True}, {"noStart": True})],
+                         ids=["missing", "false", "true"])
+def test_valid_no_standalone_start_keeps_edge_station(catalog_stage, endpoints, expected):
+    mod, route = catalog_stage
+    route.write_text('{"length_m":352.36,"graph_nodes":[1]}', encoding="utf-8")
+    route.with_name("roads.graph.json").write_text(
+        '{"nodes":[{"id":1,"boundary":true}]}', encoding="utf-8"
+    )
+    route.with_name("route_endpoints.json").write_text(json.dumps(endpoints), encoding="utf-8")
+
+    for args in ([], ["--register-stage", "1"]):
+        assert mod.main(args) == 0
+        entry, = json.loads(mod.CATALOG.read_bytes())["regions"]
+        assert (entry["routeLengthM"], entry["startS"]) == (352.36, 90)
+        assert {key: entry[key] for key in ("noStart",) if key in entry} == expected
+        assert mod.main(["--check"]) == 0
+
+
 @pytest.mark.parametrize("endpoints", [{}, {"no_standalone_start": False}], ids=["missing", "false"])
 @pytest.mark.parametrize("args", [[], ["--check"], ["--register-stage", "1"]],
                          ids=["write", "check", "register"])

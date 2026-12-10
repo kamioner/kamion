@@ -6583,3 +6583,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Odbiór offline zaliczony. D3D 394, GIS 77, tools/perf 298, audio 722 z jednym ostrzeżeniem Welch. Raport i dowody skopiowano do centralnych artefaktów i sprawdzono 80 plików SHA-256 oraz 13 odsyłaczy. Świeże Unity High clear/overcast i przejazd #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b934-s25`, potem uruchomić sondę odbiorczą z `artifacts/codex-b934-s25/WYNIKI.md`.
+
+## codex-b936-s25 — B-936, typ znacznika przejazdu
+
+- Krok 1. Sprawdzono instrukcje, ADR 0074, 0229, 0231 i 0262, HANDOVER oraz raporty. Runda 269 odtworzyła błąd, a eksporter nadal używa prawdziwości wartości w Pythonie.
+- Następny krok po dodaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py -k no_standalone_start`.
+
+- Krok 2. Dodano regresję dziewięciu typów wejścia w trzech trybach oraz trzy poprawne kontrole na stacji 90 m. Przed poprawką 27 oczekiwanych niepowodzeń i 3 poprawne kontrole.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_region_catalog_0267.py`.
+
+- Krok 3. Eksporter sprawdza typ JSON znacznika przed wyborem startu i zapisem. Dopisano kontrakt do ADR 0231. Katalog i kontrola startu: 320 testów zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b936-s25/proba.py`, po zapisaniu sondy na kopiach danych.
+
+- Krok 4. Sonda 90 wywołań przed/po potwierdziła 27 odrzuceń złego typu po poprawce. Wszystkie odrzucenia zachowały SHA-256. GIS 77, tools/perf 298, audio 722 z jednym ostrzeżeniem Welch. Obejrzano cztery plansze High clear i overcast na kadrach archiwalnych.
+- Następny krok: `Get-Content artifacts/codex-b936-s25/WYNIKI.md` po zapisaniu raportu, następnie skopiować dowody do centralnych artefaktów i sprawdzić SHA-256.
+
+- Krok 5. Opublikowano WYNIKI.md z kryterium offline, propozycjami wierszy i kontrolą lidera. Zweryfikowano SHA-256 13 plików oraz 13 odsyłaczy. Świeże Unity i menu Win64: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b936-s25`, potem powtórzyć sondę i sprawdzić menu według WYNIKI.md.

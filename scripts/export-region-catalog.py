@@ -156,8 +156,8 @@ def derived(region_id: str) -> dict:
     wanted = EDGE_START_S_M if on_edge else SPAWN_S_M
     # ADR 0231 §5a: a corner tile whose corridor stretch is too short for any start behind the entry closure carries the
     # authored marker no_standalone_start (route_endpoints.json); the catalog gets noStart = true and the start menu does
-    # not offer the tile. The marker is accepted only when it is true: an edge route shorter than the rule start + the open
-    # route the start needs ahead (AHEAD_FREE_M, StartClearance.AheadFreeM) + the exit closure (CLOSURE_SETBACK_M).
+    # not offer the tile. A true marker requires an edge route shorter than the rule start + the open route the start
+    # needs ahead (AHEAD_FREE_M, StartClearance.AheadFreeM) + the exit closure (CLOSURE_SETBACK_M).
     endpoints_path = REGIONS / region_id / "route_endpoints.json"
     endpoints = {}
     if endpoints_path.exists():
@@ -168,8 +168,11 @@ def derived(region_id: str) -> dict:
     authored = endpoints.get("start_s_m")
     if authored is DUPLICATE_FIELD:
         raise SystemExit(f"{endpoints_path}: {region_id}: duplicate key 'start_s_m'")
+    no_standalone_start = endpoints.get("no_standalone_start", False)
+    if not isinstance(no_standalone_start, bool):
+        raise SystemExit(f"{endpoints_path}: {region_id}: no_standalone_start must be a JSON boolean (true or false)")
     latest_start = length - MIN_AHEAD_M
-    if endpoints.get("no_standalone_start"):
+    if no_standalone_start:
         if not on_edge or length >= NO_START_BELOW_M:
             raise SystemExit(f"{region_id}: no_standalone_start on a route of {length} m that has a valid start "
                              f"(edge route: {on_edge}, needs < {NO_START_BELOW_M} m) - remove the marker")
