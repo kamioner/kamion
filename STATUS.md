@@ -6611,3 +6611,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy budżetowe GIS 77/77, tools/perf 298/298, audio 722/722 z jednym ostrzeżeniem Welch. Wszystkie trzy zestawy zwróciły kod 0.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b938-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r270-s25'`.
+
+- Krok 4. Sonda CLI zaliczyła 12 wywołań, w tym odwrócone wejścia, różnicę 100 ns oraz brak czasu, błędny czas i remis. Obejrzano cztery PNG High clear/overcast przed i po.
+- Następny krok: `Get-Content artifacts/codex-b938-s25/WYNIKI.md` po zapisaniu raportu, potem skopiować artefakty i sprawdzić SHA-256.
