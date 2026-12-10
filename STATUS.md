@@ -6437,3 +6437,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 260 i ADR 0240. HANDOVER, raporty i historia kodu potwierdzają B-701/B-844/B-889. B-918 pozostaje otwarte: POSITION i indices są używane jako indeksy listy przed walidacją.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py -k accessor_reference`.
+- Krok 2. Dodano 11 regresji z poprawnym przebiegiem i ponowieniem na tej samej ścieżce raportu. Przed poprawką 11 prób nie spełnia kontraktu (2,57 s).
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py`.

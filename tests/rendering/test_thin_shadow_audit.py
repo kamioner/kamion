@@ -592,6 +592,48 @@ def test_invalid_triangle_indices_discard_batch_before_measuring(
 
 
 @pytest.mark.parametrize(
+    "field, value",
+    [("attributes.POSITION", value) for value in (-1, 3, True, 1.0, None, "<missing>")]
+    + [("indices", value) for value in (-1, 3, True, 2.0, None)],
+)
+def test_invalid_accessor_reference_replaces_report(tmp_path, monkeypatch, capsys, field, value):
+    source = tmp_path / "props.glb"
+    report = tmp_path / "audit.json"
+    layout, binary = indexed_shadow_probe(5123, "H", 3)
+    layout["buffers"][0]["byteLength"] = len(binary)
+    source.write_bytes(glb_bytes(layout, binary))
+    monkeypatch.setattr(sys, "argv", ["audit", "--glb", str(source), "--out", str(report), "--check"])
+    assert thin_shadow_audit.main() == 0
+    assert json.loads(report.read_text(encoding="utf-8"))["measurement_status"] == "measured"
+    capsys.readouterr()
+
+    primitive = layout["meshes"][1]["primitives"][1]
+    parent, key = (primitive["attributes"], "POSITION") if field == "attributes.POSITION" else (primitive, field)
+    if value == "<missing>":
+        del parent[key]
+    else:
+        parent[key] = value
+    source.write_bytes(glb_bytes(layout, binary))
+    monkeypatch.setattr(thin_shadow_audit, "measure", lambda *_: pytest.fail("unexpected rasterization"))
+
+    with pytest.raises(SystemExit) as exc:
+        thin_shadow_audit.main()
+
+    assert exc.value.code == 2
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert "Traceback" not in output.err
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["measurement_status"] == "no_measurement"
+    assert data["empty_reason"] == "invalid_geometry"
+    assert data["prototypes"] == []
+    reference = value if value == "<missing>" else repr(value)
+    for detail in (str(source), "prototype 'indexed_plate', primitive 1", f"{field}={reference}"):
+        assert detail in output.err
+        assert detail in data["error"]
+
+
+@pytest.mark.parametrize(
     "metadata, quantized, reason",
     [
         ({"normalized": True}, False, "normalized=True"),
