@@ -978,6 +978,58 @@ def _eval(d, cls, machines=None, **kw):
                        machines=pm.load_machines(MACHINES) if machines is None else machines, **kw)
 
 
+@pytest.mark.parametrize("field, replacement, reason", [
+    ("isEditor", "", "brak wymaganego pola"),
+    ("isEditor", '"isEditor": null, ', "otrzymano null"),
+    ("isEditor", '"isEditor": 0, ', "otrzymano 0"),
+    ("isEditor", '"isEditor": "false", ', 'otrzymano "false"'),
+    ("isEditor", '"isEditor": true, ', "pomiar w edytorze"),
+    ("isEditor", '"isEditor": true, "isEditor": false, ', "powtórzenie"),
+    ("isEditor", '"isEditor": false, "isEditor": true, ', "powtórzenie"),
+    ("isEditor", r'"isEditor": false, "is\u0045ditor": false, ', "powtórzenie"),
+    ("platform", "", "brak wymaganego pola"),
+    ("platform", '"platform": null, ', "otrzymano null"),
+    ("platform", '"platform": "WindowsEditor", ', 'otrzymano "WindowsEditor"'),
+    ("platform", '"platform": "WindowsEditor", "platform": "WindowsPlayer", ', "powtórzenie"),
+    ("platform", '"platform": "WindowsPlayer", "platform": "WindowsEditor", ', "powtórzenie"),
+])
+def test_cli_win64_provenance_replaces_previous_pass(tmp_path, field, replacement, reason):
+    d = make_run(tmp_path, steady(6000, 15.0), **DEV_GPU, **REC_EMU)
+    command = [str(d), "--class", "zalecany"]
+    json_report = d / "pc-report.json"
+    md_report = d / "pc-report.md"
+    assert pm.main(command) == 0
+    before = json.loads(json_report.read_text(encoding="utf-8"))
+    assert before["verdict"] == "PASS"
+    assert before["gate_eligible"] is True
+    assert before["measurement_kind"] == "emulation"
+    assert before["measurement"]["decision"] == "D76"
+    assert "**Werdykt budżetu: PASS**" in md_report.read_text(encoding="utf-8")
+
+    metadata = d / "run.json"
+    original_field = {"isEditor": '"isEditor": false, ', "platform": '"platform": "WindowsPlayer", '}
+    raw = metadata.read_text(encoding="utf-8")
+    assert raw.count(original_field[field]) == 1
+    metadata.write_text(raw.replace(original_field[field], replacement), encoding="utf-8")
+
+    assert pm.main(command) == 2
+    after = json.loads(json_report.read_text(encoding="utf-8"))
+    markdown = md_report.read_text(encoding="utf-8")
+    assert after["verdict"] == "INVALID"
+    assert after["gate_eligible"] is False
+    assert after["inputs_sha256"] == pm.report_input_hashes(d)
+    assert after["inputs_sha256"]["run.json"] != before["inputs_sha256"]["run.json"]
+    assert "**Werdykt budżetu: INVALID**" in markdown
+    assert "Zalicza bramkę: **NIE**" in markdown
+    assert len(after["invalid_reasons"]) == 1
+    diagnostic, = after["invalid_reasons"]
+    assert diagnostic.startswith(f"run.json: {field}:")
+    assert reason in diagnostic
+    assert diagnostic in markdown
+    assert before["metrics"]["frames_window"] == after["metrics"]["frames_window"] == 5666
+    assert before["metrics"]["frame_ms"]["p99"] == after["metrics"]["frame_ms"]["p99"] == 15.0
+
+
 @pytest.mark.parametrize("cls,cond,ms", [("min", MIN_EMU, 30.0), ("zalecany", REC_EMU, 15.0)])
 def test_emulation_matching_config_is_gate_eligible(tmp_path, cls, cond, ms):
     d = make_run(tmp_path, steady(6000, ms), **DEV_GPU, **cond)

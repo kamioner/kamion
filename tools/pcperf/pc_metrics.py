@@ -56,6 +56,18 @@ class FormatError(ValueError):
     """Nieprawidłowy format lub dane wejściowe."""
 
 
+class _RunJsonObject(dict):
+    """Zachowuje informację o powtórzeniu pól pochodzenia playera."""
+
+    def __init__(self, pairs: list[tuple[str, Any]]):
+        super().__init__()
+        self.duplicate_provenance_fields: set[str] = set()
+        for field, value in pairs:
+            if field in ("isEditor", "platform") and field in self:
+                self.duplicate_provenance_fields.add(field)
+            self[field] = value
+
+
 # ---------------------------------------------------------------- statystyka
 
 
@@ -187,7 +199,7 @@ def load_run(directory: Path, expected_scene: str | None = None,
     run_path = directory / "run.json"
     if not run_path.exists():
         raise FileNotFoundError(f"brak {run_path}")
-    run = json.loads(run_path.read_text(encoding="utf-8-sig"))
+    run = json.loads(run_path.read_text(encoding="utf-8-sig"), object_pairs_hook=_RunJsonObject)
     if run.get("format") != RUN_FORMAT:
         raise FormatError(f"run.json: format {run.get('format')!r} != {RUN_FORMAT!r}")
     if transition_scenes is not None and (
@@ -615,8 +627,18 @@ def validity(r: Run, a: dict[str, Any], budget: dict[str, Any] | None) -> list[s
         reasons.append(f"process.csv zawiera {observed} wierszy danych, "
                        f"a {PROCESS_META_NAME} deklaruje processSamples={declared}")
     run = r.run
-    if run.get("isEditor"):
-        reasons.append("pomiar w edytorze (build jest prawdą — wymagany player Windows)")
+    duplicates = run.duplicate_provenance_fields if isinstance(run, _RunJsonObject) else ()
+    for field, expected in (("isEditor", False), ("platform", "WindowsPlayer")):
+        location = f"run.json: {field}"
+        if field in duplicates:
+            reasons.append(f"{location}: pole musi wystąpić dokładnie raz (powtórzenie)")
+        elif field not in run:
+            reasons.append(f"{location}: brak wymaganego pola")
+        elif field == "isEditor" and run[field] is True:
+            reasons.append(f"{location}: pomiar w edytorze (wymagany player Windows)")
+        elif type(run[field]) is not type(expected) or run[field] != expected:
+            reasons.append(f"{location}: wymagana wartość JSON {json.dumps(expected)}, "
+                           f"otrzymano {json.dumps(run[field], ensure_ascii=False)}")
     min_frames = int((budget or {}).get("minFramesAfterWarmup", 600))
     if a["frames_window"] < min_frames:
         reasons.append(f"za mało klatek po rozgrzewce: {a['frames_window']} < {min_frames}")

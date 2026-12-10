@@ -6356,3 +6356,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po obejrzeniu plansz i zapisaniu raportu: `Copy-Item -LiteralPath 'artifacts/codex-b908-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
 - Krok 6. Obejrzano cztery plansze High clear/overcast przed i po. Opublikowano WYNIKI.md w katalogu centralnym, sprawdzono SHA-256 96 plików i 13 linków. Odbiór offline PASS. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b908-odbior`, następnie kontrola DrivingLab według WYNIKI.md.
+
+## codex-b910-s25 · B-910
+
+- Krok 1. Przeczytano zasady, ADR 0260/0261/0266 i raport rundy 256. HANDOVER, raporty i historia nie pokazują wdrożenia. Parser nadal ocenia `isEditor` po prawdziwości wartości i pomija `platform`.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b910-s25/proba.py przed`.
+- Krok 2. Sonda przed poprawką wykonała 17 ocen CLI. Uzyskano 14 PASS i 3 INVALID. W katalogu z wcześniejszym PASS usunięcie `isEditor` nadal daje PASS. Wszystkie oceny zachowują 5666 klatek i p99 15 ms.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests/test_pc_metrics.py -k win64_provenance`.
+- Krok 3. Wdrożono ścisłą kontrolę pojedynczych pól `isEditor` i `platform` w głównym obiekcie. Regresja CLI sprawdza diagnostykę i zastępowanie poprzedniego PASS w obu formatach. Zaktualizowano ADR 0266. Test celowany: 13 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Krok 4. Pełny zestaw `tools/pcperf/tests` i cztery wymagane pliki GIS przez wgpy.cmd: 851 zaliczonych, 129,24 s, kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b910-s25/proba.py po`.
+- Krok 5. Sonda przed/po wykonała 34 oceny. Po poprawce 3 PASS i 14 INVALID. Wcześniejszy PASS zastępują świeże JSON i Markdown, a wszystkie oceny zachowują 5666 klatek i p99 15 ms. Obejrzano cztery plansze High clear/overcast z archiwalnym kadrem i aktualnymi wynikami CLI.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b910-s25' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts' -Recurse`.
+- Krok 6. Opublikowano WYNIKI.md z dowodami w centralnym katalogu zadania. Zweryfikowano SHA-256 282 plików i 14 odnośników. Odbiór offline PASS. Świeże kadry i pomiar #12 UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok lidera po publikacji #12: `pwsh scripts/pc-metrics.ps1 -Exe $exe12 -Scene knyszyn-w -Tier High -Fps 60 -VSync 0 -Width 1920 -Height 1080 -DurationSeconds 90 -Class zalecany -OutDir $oryginal`, następnie ocena kopii i visual-QA według WYNIKI.md.
