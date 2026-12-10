@@ -238,3 +238,12 @@ Wspólny walidator statycznych PNG odrzuca drugi blok `PLTE` również przy
 identycznej zawartości lub po danych `IDAT`. Porównanie N-2 podaje ID kamery
 i przyczynę w JSON oraz na stderr. Raport zachowuje pomiary poprawnych kadrów,
 oznacza porównanie jako `incomplete` i polecenie zwraca kod 2.
+
+## Aneks B-896 · rozmiar palety PNG
+
+Wspólny walidator po sprawdzeniu CRC wymaga od 1 do 256 pełnych wpisów RGB
+w bloku `PLTE`. Dla obrazów indeksowanych limit wynika też z głębi bitowej
+`IHDR`. Krótsza paleta jest dozwolona. W porównaniu N-2 odrzucony kadr
+trafia do `sets[].errors` z ID kamery i przyczyną. CLI zgłasza błąd na
+stderr, zapisuje świeży raport `incomplete` z metrykami zdrowych kadrów
+i zwraca kod 2. [Specyfikacja PNG §11.2.2](https://www.w3.org/TR/png-3/#11PLTE)

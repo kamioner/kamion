@@ -181,3 +181,36 @@ def test_accepts_optional_palette_before_image_data(color, size):
     offset = len(PNG_SIGNATURE) + 12 + 13
     palette = _chunk(b"PLTE", b"\0\0\0")
     validate_png_chunks(io.BytesIO(png[:offset] + palette + png[offset:]))
+
+
+def _png_with_palette(color, depth, length):
+    channels = {2: 3, 3: 1, 6: 4}[color]
+    row_size = 1 + (3 * channels * depth + 7) // 8
+    header = struct.pack(">IIBBBBB", 3, 2, depth, color, 0, 0, 0)
+    return io.BytesIO(
+        PNG_SIGNATURE + _chunk(b"IHDR", header) + _chunk(b"PLTE", bytes(length))
+        + _chunk(b"IDAT", compress(bytes(2 * row_size))) + _chunk(b"IEND", b"")
+    )
+
+
+@pytest.mark.parametrize(("color", "depth", "entries"), [
+    (3, 1, 1), (3, 1, 2), (3, 2, 4), (3, 4, 12), (3, 4, 16), (3, 8, 256),
+    (2, 8, 1), (2, 8, 256), (6, 8, 256),
+])
+def test_accepts_valid_palette_size(color, depth, entries):
+    validate_png_chunks(_png_with_palette(color, depth, 3 * entries))
+
+
+@pytest.mark.parametrize(("color", "depth", "length", "reason"), [
+    (3, 4, 0, "complete RGB entries"),
+    (3, 4, 49, "complete RGB entries"),
+    (3, 4, 51, "bit depth limit"),
+    (3, 1, 9, "bit depth limit"),
+    (3, 2, 15, "bit depth limit"),
+    (3, 8, 771, "complete RGB entries"),
+    (2, 8, 771, "complete RGB entries"),
+    (6, 8, 2, "complete RGB entries"),
+])
+def test_rejects_invalid_palette_size(color, depth, length, reason):
+    with pytest.raises(ValueError, match=f"PNG PLTE .*{reason}"):
+        validate_png_chunks(_png_with_palette(color, depth, length))

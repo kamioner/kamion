@@ -6149,3 +6149,20 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audyt i walidator PNG z czterema zestawami budżetów GIS: 214 zaliczonych. Audio: 722 zaliczone i jedno ostrzeżenie Welch. Próba CLI: kod 1, pusty katalog. Raport i dowody opublikowano centralnie, sprawdzono 14 odnośników i zgodność SHA-256 233 plików. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 to `git merge --no-ff codex-b894-s25`, następnie odbiór High clear i overcast według centralnego `artifacts/codex-b894-s25/WYNIKI.md`.
+
+## codex-b896-s25 · B-896
+
+- Krok 1. Sprawdzono HANDOVER, raport rundy 245, historię i walidator. B-892 wymaga palety i jej kolejności. B-896 pozostaje otwarte: długość PLTE nie jest sprawdzana. Źródła: ADR 0060 i W3C PNG §11.2.2.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b896-s25/proba.py przed`.
+
+- Krok 2. Próba przed zmianą na High clear i overcast: 6/6 wadliwych palet otrzymało kod 0 i stan complete. Zapisano JSON i logi obu pogód.
+- Następny krok: `git diff -- scripts/png_structure.py tests/scripts/test_png_structure.py` po dodaniu kontroli długości i granic PLTE.
+
+- Krok 3. Dodano walidację pełnych wpisów RGB oraz limitu głębi indeksów po CRC, z testami granic i aneksem ADR 0060.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b896-s25/proba.py po` i pytest.
+
+- Krok 4. High clear i overcast: 6/6 odrzuceń i 6/6 identycznych ponowień. Kontrole poprawnej palety i pełne metryki zdrowej kamery zgodne przed/po. Obejrzano oba PNG 960 px.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_png_structure.py tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Zaliczone 794 testy QA/GIS, w tym cztery zestawy budżetowe, 288 perf i 722 audio. Audio zgłosiło jedno ostrzeżenie Welch. Raport i dowody skopiowano centralnie, sprawdzono SHA-256 i odnośniki.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b896-s25`, następnie kontrola Unity według `artifacts/codex-b896-s25/WYNIKI.md`. Kafle do odświeżenia: 0.
