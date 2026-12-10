@@ -6773,3 +6773,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zestaw katalogu, bezpieczeństwa startu i czterech bramek GIS dał 397 zaliczonych, kod 0, 96,36 s. Sprawdzono centralne raporty, 81 węzłów startowych i obejrzano plansze High clear/overcast z archiwum. Zapisano WYNIKI.md.
 - Następny krok: `Copy-Item -Path 'artifacts/codex-backlog-r281-s25/*' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r281-s25' -Recurse -Force`.
+
+- Krok 4. Opublikowano WYNIKI.md i dowody w centralnych artefaktach. Zweryfikowano SHA-256 78 plików i cele 21 odnośników. Odbiór Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r281-s25/WYNIKI.md'`. Zlecić B-953 i powtórzyć opisaną kontrolę High clear/overcast.
