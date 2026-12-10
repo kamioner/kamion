@@ -6617,3 +6617,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Opublikowano WYNIKI.md, propozycje wpisów i instrukcję odbioru. Sprawdzono JS w dwóch raportach, 15 odsyłaczy i SHA-256 30 plików. Świeże Unity High clear/overcast na #12 pozostaje UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12: `git merge --no-ff codex-b938-s25`, potem kontrola według WYNIKI.md.
+
+## codex-b941-s25 · walidacja wierszy manifestu Gate 3
+
+- Krok 1. Sprawdzono zasady, raport rundy 271, ADR 0060 i 0246, HANDOVER i historię kodu. B-941 pozostaje otwarte: filtrowanie pomija wadliwe wiersze, a liczba w polu `file` może trafić do sortowania.
+- Następny krok po przygotowaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b941-s25/proba.py przed`.
