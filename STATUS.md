@@ -6911,3 +6911,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b965-s25/dowody/pytest-audio.log -Tail 10`, uzupełnić WYNIKI.md i zweryfikować kopię centralną.
 - Testy audio 726/726 z jednym ostrzeżeniem Welcha, wszystkie zestawy zakończyły się kodem 0. Centralny WYNIKI.md i dowody zweryfikowano przez SHA-256 dla 52 plików oraz kontrolę 16 odsyłaczy. Unity i player #12 pozostają UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b965-s25/WYNIKI.md' -Encoding utf8`, wykonać kontrolę High clear/overcast według raportu i włączyć gałąź przez `git merge --no-ff codex-b965-s25`.
+
+### codex-b967-s25
+- Przeczytano zasady, ADR 0060 i rundę 289. HANDOVER, raporty i historia kodu potwierdzają, że B-967 nadal jest otwarte. D38 agreguje kamery na pełnej precyzji, ale porównanie korzysta tylko z ogólnego zbioru zmierzonych kadrów.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.
