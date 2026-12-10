@@ -30,6 +30,10 @@ Przed odczytem próbek skaner odrzuca powtórzone nazwy używanych kolumn: `v_fw
 oraz pól kół `_alpha_deg`, `_fz`, `_slip` i `_contact`. Dotyczy to również duplikatów o identycznych wartościach.
 Na stderr podaje ścieżkę i nazwy powtórzonych kolumn, pomija przebieg i zwraca kod 1 po zapisaniu poprawnych przebiegów.
 
+Przed przypisaniem wartości do kolumn skaner sprawdza liczbę pól w każdym rekordzie CSV. Przy niezgodności podaje
+na stderr ścieżkę, numer rekordu danych (od 1, bez nagłówka i pustych linii) oraz oczekiwaną i rzeczywistą liczbę pól.
+Pomija wadliwy przebieg i zwraca kod 1 po zapisaniu poprawnych przebiegów. Obliczenia obejmują ostatnie 40% próbek.
+
 | przejazd (40 t) | maks. kąt znoszenia ciągnik / naczepa | poślizg kombinowany (norm.) ciągnik / naczepa | pisk przed | szuranie po | pisk po |
 |---|---|---|---|---|---|
 | R 9 m, 5 km/h | 0,8° / 21,7° | 0,18 / 3,78 | 0,00 (bramka 1,5 m/s) | 1,00 | 0 |
