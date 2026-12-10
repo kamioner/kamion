@@ -6899,3 +6899,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Porównano kandydatów z historią obu mierników, BACKLOG, ODBIOR-12, HANDOVER i raportami. Przeczytano ADR 0049 i 0196.
 - Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B artifacts/codex-backlog-r288-s25/proba.py
+
+- Krok 3. Sonda potwierdziła B-965 i B-966 w High clear i overcast. Obie kopie zmniejszone zmieniają kontrast Y′ z 2,000 do 1,250. W próbie zacieków maska 1440 pikseli pozostaje identyczna przy zmianie wskaźnika kierunku.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/scripts/test_paint_contrast.py tests/scripts/test_runoff_ab.py
