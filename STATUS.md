@@ -6546,3 +6546,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, ADR 0095, 0289 i 0306, HANDOVER i raport poprzedniej poprawki. Dwie wskazane bramki odczytują zapisane trasy i GLB. Porównanie historii nie wykazało zmian ich kodu, generatora ani śledzonych wejść od rodzica `50efe5d57`.
 - Następny krok: po podmianie dwóch plików testowych na wersje z `50efe5d57^` uruchomić `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider -rf tests/gis/test_route_links_s23.py`, następnie przywrócić pliki z HEAD.
+
+- Krok 2. Pełny `test_route_links_s23.py` na `5ed7e5ffe` dał 16 zaliczeń i 2 błędy w 514,99 s. Pierwsze przekroczenia to |−0,213| m przesunięcia poprzecznego na `dw678-01 → dw669-wiadukt` przy limicie 0,100 m i 5 próbek poza twardą nawierzchnią dla `dw678-06-to-krywlany` przy limicie 0. Te same wyniki zapisano przed B-926 w raporcie B-590. Przywrócono oba pliki testowe z HEAD.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider -rf tests/gis/test_route_links_s23.py` na HEAD, potem GIS ↔ kamery, D94 i cztery pliki budżetowe.
