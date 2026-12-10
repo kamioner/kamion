@@ -6231,3 +6231,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono gałąź `codex-backlog-r249-s25`, reguły, rundę 248, HANDOVER, backlog i ADR 0080. Pierwsza sonda obejmie pomiar tonalny po równoważnym zapisie szarości w 8 i 16 bitach. B-815 dotyczy osobnego narzędzia pomiaru szyby.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r249-s25/proba.py artifacts/codex-backlog-r249-s25/dowody/sonda`.
+
+- Krok 2. Sonda CLI na archiwalnych High clear i overcast: L16 zmienia clipping 0,00% → 100,00% w obu pogodach przy kodzie 0. RGB16 i kryjący RGBA16 zachowują metryki L8, a duplikaty L8/L16 są poprawnie odrzucane.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_light_metrics_b423.py tests/gis/test_light_metrics_b525.py tests/gis/test_light_metrics_b592.py tests/gis/test_light_metrics_b658.py tests/gis/test_light_metrics_b698.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz oględziny plansz.
