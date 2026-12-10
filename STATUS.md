@@ -6549,3 +6549,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Pełny `test_route_links_s23.py` na `5ed7e5ffe` dał 16 zaliczeń i 2 błędy w 514,99 s. Pierwsze przekroczenia to |−0,213| m przesunięcia poprzecznego na `dw678-01 → dw669-wiadukt` przy limicie 0,100 m i 5 próbek poza twardą nawierzchnią dla `dw678-06-to-krywlany` przy limicie 0. Te same wyniki zapisano przed B-926 w raporcie B-590. Przywrócono oba pliki testowe z HEAD.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -X utf8 -B -m pytest -q -p no:cacheprovider -rf tests/gis/test_route_links_s23.py` na HEAD, potem GIS ↔ kamery, D94 i cztery pliki budżetowe.
+
+- Krok 3. Bieżące GIS → kamery i kamery → GIS po 60/60. Próba dwóch rzeczywistych bramek przy `GAMEPLAY_LANE_WIDEN_M` 0,00 i 0,25 m dała identyczne pełne raporty: boczny skok −0,213 m, wysokość +0,039 m, 5 z 21 248 próbek opon poza twardą nawierzchnią. Brak podstaw do dopinania `measured_cross_sections` do odczytu GLB i gotowych tras.
+- Następny krok: `Get-Content artifacts/codex-b926fix2-s25/kody-pytest.txt` po zakończeniu bieżącego kompletu tras, D94 i bramek budżetowych. Wygenerować i obejrzeć dwa PNG z logów pytest.
