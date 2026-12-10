@@ -6271,3 +6271,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Raport r250, HANDOVER, historia skryptu i ADR 0074 potwierdzają otwarte wdrożenie. Oba tryby sprawdzają CRS przed odczytem, a geometria siatki pozostaje niesprawdzona.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r250-s25/proba.py' artifacts/codex-b902-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r229-s25/dowody/proby/swiatlo/wejscie'`
+- Krok 2. Sonda przed poprawką zwróciła kod 0 i 8 JPEG dla rastra prostokątnego. Odstęp w pionie zmalał ze 160 do 40 px, a pokrycie drogi do 41,3% (N) i 23,8% (E).
+- Następny krok: wdrożyć sprawdzenie transformacji przed odczytem i uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/scripts/test_map_audit_sheets.py`.
