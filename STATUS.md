@@ -6376,3 +6376,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, ADR 0074, HANDOVER, raporty i historię. B-913 jest opisane w rundzie 257. W bieżącej gałęzi DictReader nadal bierze ostatnią wartość powtórzonej kolumny. B-853 działa na poziomie wierszy.
 - Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b913-s25/proba.py przed`.
+- Krok 2. Sonda przed poprawką wykonała 16 wywołań. Wszystkie zwróciły 0 i dwa JPEG. Oba warianty duplikatu dają skróty kontroli z ostatnią wartością E.
+- Następny krok po wdrożeniu i dodaniu testu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py -k duplicate_required_camera_header`.
