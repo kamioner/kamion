@@ -6605,3 +6605,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Sprawdzono instrukcje, HANDOVER i format rundy 270. Zinwentaryzowano 268 wcześniejszych rund z kompletem 3–270. Wspólna maska W-H6 jest objęta wcześniejszymi kryteriami B-720 i B-822, więc pominięto ją w selekcji.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` i odtworzyć kandydatów na kopiach wejść.
+
+- Krok 2. Sonda 24 wywołań potwierdziła B-940 (4 wadliwe PNG zaliczone przez N-2) i B-941 (8 błędnych manifestów z kodem 0, 2 bez werdyktu JSON). GIS 77 zaliczonych, narzędzia 358 zaliczonych i 6 pominiętych. Obejrzano cztery plansze High clear/overcast z kadrów archiwalnych.
+- Następny krok: `Copy-Item -LiteralPath artifacts/codex-backlog-r271-s25 -Destination C:/Users/matma/Documents/Claude/kamion/artifacts -Recurse` i sprawdzić SHA-256 oraz odsyłacze WYNIKI.md.
