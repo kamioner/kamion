@@ -6882,3 +6882,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. GIS 77/77, perf 298/298, audio 722/722 z jednym ostrzeżeniem Welcha po poprawieniu ścieżki tymczasowej pierwszego przebiegu audio. Dowody i WYNIKI.md skopiowano do centralnych artefaktów i sprawdzono SHA-256 oraz cele linków. Unity i player #12 pozostają UNVERIFIED. Lista kafli do odświeżenia jest pusta.
 - Następny krok dla lidera po publikacji #12 — `git merge --no-ff codex-b959-s25`, potem `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b959-s25/WYNIKI.md' -Encoding utf8` i kontrola High clear/overcast według procedury w raporcie.
+
+## codex-b962-s25 · B-962
+
+- Krok 1. Sprawdzono kontrakt rundy 286, ADR 0010, 0011 i 0074, HANDOVER, centralne raporty oraz historię pliku. B-962 jest otwarte. Wspólny czytnik po kontroli CRS i siatki nadal obcina próbki do uint8.
+- Następny krok — rozszerzyć regresję rastrów i odtworzyć problem poleceniem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py -k rgb16`.
