@@ -6541,3 +6541,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Próby archiwalne wykryły, że pusty tekst przechodził `isprintable()`. Brak API ma teraz jawne UNVERIFIED w CSV, a przy braku pola w raporcie pozostaje dostępna wartość z run.json.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 5. Po poprawce PCPerf i GIS 880/880, w tym 77/77 GIS. Perf 288/288, audio 722/722 z jednym ostrzeżeniem Welch. Raport i obejrzane plansze skopiowano do centralnych artefaktów. Kafle do odświeżenia: 0.
+- Następny krok lidera po publikacji #12: `git merge --no-ff codex-b929-s25`, potem próba odbiorowa na zapisanej serii playera według `artifacts/codex-b929-s25/WYNIKI.md`.
