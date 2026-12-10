@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import shutil
 import statistics
+from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 from sbs_photometry import valid_sha
 
@@ -161,7 +162,7 @@ def verify_render_state(run, state, metric_file, metrics):
     return verified
 
 
-def collect_run(path,frame_updates):
+def collect_run(path, frame_updates, staging):
     path=Path(path);name=run_id(path);states={};times=[];revisions=[]
     ref_path=path/'inputs/sbs_references.json'
     snapshot = ref_path.read_bytes() if ref_path.exists() else None
@@ -208,6 +209,22 @@ def collect_run(path,frame_updates):
                 if reference_counts[camera] == 1:
                     binding_issues, verified = attribution_binding(ref, pair, captures, snapshot_sha)
                     issues.extend(binding_issues)
+                staged = staging / relative
+                pair['sheet_binding_status'] = 'UNVERIFIED'
+                if 'sheet_sha256' in pair and not valid_sha(pair['sheet_sha256']):
+                    issues.append('INVALID_SHEET_SHA256')
+                    pair['sheet_binding_status'] = 'BLOCKED'
+                if not issues:
+                    staged.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(source, staged)
+                    if 'sheet_sha256' in pair:
+                        observed = sha256(staged.read_bytes()).hexdigest()
+                        if observed == pair['sheet_sha256'].lower():
+                            pair['sheet_binding_status'] = 'VERIFIED'
+                        else:
+                            pair['sheet_binding_status'] = 'BLOCKED'
+                            pair['observed_sheet_sha256'] = observed
+                            issues.append('SHEET_SHA256_MISMATCH')
                 if issues:
                     pair['attribution_status'] = 'BLOCKED'
                     publication_blockers[camera] = issues
@@ -217,7 +234,7 @@ def collect_run(path,frame_updates):
                     frame_updates.append((relative,None))
                 else:
                     pair['attribution_status'] = 'VERIFIED' if verified else 'UNVERIFIED'
-                    frame_updates.append((relative,source))
+                    frame_updates.append((relative,staged))
                     pair['image']=relative.as_posix()
             if pair.get('pose_confidence') not in ('A','B','C'):raise ValueError('invalid report pose confidence')
             pairs.append(pair)
@@ -286,8 +303,16 @@ def build_report(run_paths,outdir,recognition_file=None):
             raise ValueError(f'duplicate report run IDs for {name!r}: {seen[key]} and {path}')
         seen[key] = path
 
+    outdir = Path(outdir).resolve()
+    # Keep verified copies on the destination volume until every run passes validation.
+    staging_parent = next(parent for parent in (outdir, *outdir.parents) if parent.is_dir())
+    with TemporaryDirectory(prefix='.sbs-report-', dir=staging_parent) as directory:
+        return _build_report(paths, outdir, recognition_file, Path(directory))
+
+
+def _build_report(paths, outdir, recognition_file, staging):
     frame_updates=[]
-    runs=[collect_run(path,frame_updates) for path in paths]
+    runs=[collect_run(path, frame_updates, staging) for path in paths]
     runs.sort(key=lambda r:r.get('captured_at_utc') or '')
     recognition_path=Path(recognition_file) if recognition_file is not None else ROOT/'Data/Regions/bialystok-industrial-c/sbs_recognition.json'
     if not recognition_path.is_file():raise ValueError('recognition review file required; refusing to hide existing D51 verdict')
@@ -299,7 +324,10 @@ def build_report(run_paths,outdir,recognition_file=None):
             for pair in state['pairs']:
                 review=review_for_pair(pair,versions,snapshots.get(run['id']))
                 pair['last_recognition_review']=review
-                pair['review_matches_current_pixels']=pixel_match(pair,review)
+                pair['review_matches_current_pixels'] = (
+                    bool(pair['image']) and pair.get('sheet_binding_status') == 'VERIFIED'
+                    and pixel_match(pair, review)
+                )
     trends=[]
     for first,last in zip(runs,runs[1:]):
         unqualified=[run['id'] for run in (first,last) if run['revision_status']!='CONSISTENT']
@@ -318,14 +346,14 @@ def build_report(run_paths,outdir,recognition_file=None):
     template=Path(__file__).with_name('sbs_report_template.html').read_text(encoding='utf-8-sig')
     page=template.replace('__SBS_DATA_JSON__',serialized.replace('<',r'\u003c'))
     # All runs must pass validation before replacing or removing any published frame.
-    outdir=Path(outdir);outdir.mkdir(parents=True,exist_ok=True)
+    outdir.mkdir(parents=True, exist_ok=True)
     for relative,source in frame_updates:
         target=outdir/relative
         if source is None:
             target.unlink(missing_ok=True)
-        elif source.resolve()!=target.resolve():
+        else:
             target.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copy2(source,target)
+            source.replace(target)
     (outdir/'data.json').write_text(serialized+'\n',encoding='utf-8')
     (outdir/'index.html').write_text(page,encoding='utf-8')
     blocked = sum(len(state['publication_blockers']) for run in runs for state in run['states'].values())

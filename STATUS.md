@@ -6296,3 +6296,18 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b903-s25/WYNIKI.md','artifacts/codex-b903-s25/dowody' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b903-s25' -Recurse`
 - Krok 7. Opublikowano WYNIKI.md i dowody w katalogu centralnym. SHA-256 zgodny dla 128 plików. Odbiór offline PASS. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
 - Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b903-odbior, następnie High clear/overcast według WYNIKI.md.
+
+## codex-b904-s25 · B-904
+
+- Krok 1. Przeczytano reguły, ADR 0103 i 0111, HANDOVER i raport rundy 252. Kod i historia nie zawierają wdrożenia. Raport publikuje PNG po samej nazwie kamery.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r252-s25/proba.py' artifacts/codex-b904-s25/dowody/przed 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b806-s25/wejscia/kontrola/sbs-r200'`
+- Krok 2. Sonda przed zmianą opublikowała 8/8 PNG także po podmianach. Po zamianie obu plansz w każdej pogodzie High tylko 4/8 zgadzały się z rekordami. Blokady 0.
+- Następny krok: `git diff -- tools/refs/sbs_gate3.py tools/refs/sbs_report.py tools/refs/sbs_report_template.html`
+- Krok 3. Zapis SHA-256 przy kompozycji, weryfikacja kopii przed publikacją, blokady w raporcie i status pakietów historycznych. Dodano regresje dla par podstawowych, C i zamiany między pogodami oraz opis w ADR 0111.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py tests/gis/test_sbs_gate3.py tests/gis/test_sbs_pairs.py tests/gis/test_sbs_photometry.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
+- Krok 4. Pierwszy pytest zaliczył 329 testów, 5 nowych wariantów A/B próbowało odczytać recenzję pustego wpisu C odziedziczonego z fixture. Usunięto ten wpis z zestawu A/B.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b904-s25/proba.py artifacts/codex-b904-s25/dowody/po 'C:/Users/matma/Documents/Claude/kamion/artifacts' artifacts/codex-b904-s25/dowody/przed`
+- Krok 5. Pełny pytest zaliczył 334 testy, w tym cztery pliki budżetowe. Sonda A/B i C uzyskała 8, 6, 4, 4 i 8 publikacji. Obejrzano dwa PNG High. Zawijanie SHA dodano w HTML, po nim testy raportu 82/82 i Chrome 4/4.
+- Następny krok: `Copy-Item -LiteralPath 'artifacts/codex-b904-s25/WYNIKI.md' -Destination 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b904-s25'`
+- Krok 6. Opublikowano WYNIKI.md i dowody w katalogu centralnym. Zgodne SHA-256 dla 256 plików, wszystkie 15 linki działają. Odbiór offline PASS. Kafle do odświeżenia 0. Świeże kadry #12 UNVERIFIED.
+- Następny krok lidera po publikacji #12 i sprawdzeniu PHONE_RUN: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner b904-odbior, następnie odbiór High clear i High overcast według WYNIKI.md.

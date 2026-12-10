@@ -82,14 +82,17 @@ def test_missing_luma_is_counted_without_excluding_pairs(missing_luma_count):
         assert 'asphalt_luma_error_change' not in result['median_changes']
 
 
-def fixture_run(tmp_path,*,name='sbs-r2',states=('Low-clear',),captured_at='2026-11-11T22:00:00Z'):
+def fixture_run(tmp_path,*,name='sbs-r2',states=('Low-clear',),captured_at='2026-11-11T22:00:00Z',bound=False):
     run=tmp_path/name/'evidence'
     for state in states:
         sheets=run/'sheets'/state
         sheets.mkdir(parents=True)
         tier,lighting=state.split('-')
         (sheets/'sbs-test.png').write_bytes(b'image-fixture')
-        (sheets/'metrics.json').write_text(json.dumps({'pairs':[dict(pair(),tier=tier,lighting=lighting)],'missing_renders':[],
+        row = dict(pair(), tier=tier, lighting=lighting)
+        if bound:
+            row['sheet_sha256'] = sha256(b'image-fixture').hexdigest()
+        (sheets/'metrics.json').write_text(json.dumps({'pairs':[row],'missing_renders':[],
             'rejected_poses':[{'camera':'sbs-rejected','reason':'Uncalibrated'}],
             'render_captures':[{'captured_at_utc':captured_at,'git_sha':'e'*40,'main_sha':'f'*40,
                                 'tier':tier,'lighting':lighting}]}),encoding='utf-8')
@@ -99,7 +102,7 @@ def fixture_run(tmp_path,*,name='sbs-r2',states=('Low-clear',),captured_at='2026
 
 
 def test_report_exports_offline_frames_and_escapes_embedded_json(tmp_path):
-    run=fixture_run(tmp_path);out=tmp_path/'latest'
+    run=fixture_run(tmp_path,bound=True);out=tmp_path/'latest'
     review=tmp_path/'recognition.json';review.write_text(json.dumps({'gate_result':'FAIL','assessments':[{'camera':'sbs-test','result':'PARTIAL','render_sha256':'b'*64,'comparison_sha256':'a'*64}]}))
     data=report.build_report([run],out,review)
     assert (out/'frames/sbs-r2/Low-clear/sbs-test.png').read_bytes()==b'image-fixture'
@@ -139,7 +142,7 @@ def test_report_marks_missing_state_and_keeps_partial_preview_and_d51(tmp_path,m
 @pytest.mark.parametrize('field', ['git_sha', 'main_sha'])
 @pytest.mark.parametrize('within_state', [False, True])
 def test_report_qualifies_only_consistent_run_revisions(tmp_path, field, within_state):
-    baseline = fixture_run(tmp_path)
+    baseline = fixture_run(tmp_path, bound=True)
     low = baseline / 'sheets/Low-clear'
     metrics = report.read(low / 'metrics.json')
     metrics['render_captures'][0]['cameras'] = ['sbs-test']
@@ -462,6 +465,105 @@ def test_diagnostic_sheet_uses_same_attribution_binding(tmp_path):
     assert {path.name for path in out.rglob('*.png')} == {'sbs-test.png'}
 
 
+@pytest.mark.parametrize('diagnostic', [False, True])
+@pytest.mark.parametrize('change', ['one_each', 'swap_each', 'swap_weather', 'legacy', 'invalid'])
+def test_report_republishes_only_sheets_bound_to_their_metrics(tmp_path, diagnostic, change):
+    run = fixture_run(tmp_path, states=report.STATES)
+    cameras = ('sbs-test', 'sbs-other')
+    high = ('High-clear', 'High-overcast')
+    snapshot = run / 'inputs/sbs_references.json'
+    ref = report.read(snapshot)['references'][0]
+    original_hash = 'e' * 64
+    snapshot.write_text(json.dumps({'references': [
+        dict(ref, camera=camera, sha256=original_hash, comparison_sha256='a' * 64)
+        for camera in cameras
+    ]}))
+    expected = {}
+    metric_files = {}
+    for state in report.STATES:
+        metrics_path = run / 'sheets' / state / 'metrics.json'
+        metrics = report.read(metrics_path)
+        metrics['render_captures'][0].update(cameras=list(cameras),
+                                             references_sha256=sha256(snapshot.read_bytes()).hexdigest())
+        rows = []
+        folder = run / ('diagnostics' if diagnostic else 'sheets') / state
+        folder.mkdir(parents=True, exist_ok=True)
+        for camera in cameras:
+            payload = f'{state}/{camera}'.encode()
+            png = folder / f'{camera}.png'
+            png.write_bytes(payload)
+            expected[state, camera] = payload
+            rows.append(dict(metrics['pairs'][0], camera=camera, photo_sha256=original_hash,
+                             pose_confidence='C' if diagnostic else 'B',
+                             sheet_sha256=sha256(payload).hexdigest().upper()))
+        if diagnostic:
+            (metrics_path.parent / 'sbs-test.png').unlink()
+            metrics['pairs'] = []
+            metrics['rejected_poses'] = [{'camera': camera} for camera in cameras]
+            metrics_path.write_text(json.dumps(metrics))
+        else:
+            metrics['rejected_poses'] = []
+        metric_files[state] = folder / 'metrics.json'
+        metric_files[state].write_text(json.dumps(dict(metrics, pairs=rows)))
+
+    review = tmp_path / 'review.json'
+    verdict = {'gate_result': 'FAIL', 'assessments': [
+        dict(pair(), camera=camera, result='PARTIAL') for camera in cameras
+    ]}
+    review.write_text(json.dumps(verdict))
+    out = tmp_path / 'out'
+    report.build_report([run], out, review)
+    assert len(list(out.rglob('*.png'))) == 8
+    blocked = {}
+    legacy = None
+    if change in ('legacy', 'invalid'):
+        metrics = report.read(metric_files[high[0]])
+        key = (high[0], cameras[0])
+        if change == 'legacy':
+            metrics['pairs'][0].pop('sheet_sha256')
+            legacy = key
+        else:
+            metrics['pairs'][0]['sheet_sha256'] = None
+            blocked[key] = 'INVALID_SHEET_SHA256'
+        metric_files[high[0]].write_text(json.dumps(metrics))
+    else:
+        for state, other_weather in zip(high, reversed(high)):
+            for camera, other_camera in zip(cameras, reversed(cameras)):
+                if change == 'one_each' and camera == cameras[1]:
+                    continue
+                donor = (other_weather, camera) if change == 'swap_weather' else (state, other_camera)
+                (metric_files[state].parent / f'{camera}.png').write_bytes(expected[donor])
+                blocked[state, camera] = 'SHEET_SHA256_MISMATCH'
+
+    before_export = {path: path.read_bytes() for path in metric_files.values()}
+    data = report.build_report([run], out, review)
+    assert all(path.read_bytes() == contents for path, contents in before_export.items())
+    assert data['recognition'] == verdict
+    assert len(list(out.rglob('*.png'))) == 8 - len(blocked)
+    for state, section in data['runs'][0]['states'].items():
+        assert section['publication_blockers'] == {
+            camera: [reason] for (blocked_state, camera), reason in blocked.items() if blocked_state == state
+        }
+        for row in section['pairs']:
+            camera = row['camera']
+            key = (state, camera)
+            target = out / 'frames' / 'sbs-r2' / state / f'{camera}.png'
+            assert row['last_recognition_review']['result'] == 'PARTIAL'
+            if key in blocked:
+                assert row['image'] is None and not target.exists()
+                assert row['sheet_binding_status'] == row['attribution_status'] == 'BLOCKED'
+                assert not row['review_matches_current_pixels']
+                assert [row[field] for field in ('author', 'license', 'source_url')] == ['', '', '']
+                if blocked[key] == 'SHEET_SHA256_MISMATCH':
+                    png = metric_files[state].parent / target.name
+                    assert row['observed_sheet_sha256'] == sha256(png.read_bytes()).hexdigest()
+            else:
+                assert target.read_bytes() == expected[key]
+                assert row['attribution_status'] == 'VERIFIED'
+                assert row['sheet_binding_status'] == ('UNVERIFIED' if key == legacy else 'VERIFIED')
+                assert row['review_matches_current_pixels'] is (key != legacy)
+
+
 @pytest.mark.parametrize(('first_name', 'second_name'), [
     ('sbs-proba', 'sbs-proba'),
     ('sbs-proba a', 'sbs-proba-a'),
@@ -581,7 +683,7 @@ def test_gradient_resolution_must_be_known():
 
 
 def test_history_keeps_old_pixels_attached_to_old_verdict(tmp_path):
-    run=fixture_run(tmp_path);review=tmp_path/'review.json'
+    run=fixture_run(tmp_path,bound=True);review=tmp_path/'review.json'
     old={'reviewed_run':'sbs-r1','assessments':[{'camera':'sbs-test','result':'PARTIAL',
          'render_sha256':'b'*64,'comparison_sha256':'a'*64}]}
     latest={'reviewed_run':'sbs-r3','assessments':[{'camera':'sbs-test','result':'RECOGNISABLE',

@@ -65,7 +65,7 @@ function drawRevision(run){
     details.append(list);
     revision.append(details);
 }
-const attributionLabels = {
+const publicationLabels = {
   MISSING_REFERENCE_RECORD: 'brak rekordu zdjęcia w migawce',
   DUPLICATE_REFERENCE_RECORD: 'powielony rekord zdjęcia w migawce',
   MISSING_AUTHOR: 'brak autora',
@@ -74,20 +74,28 @@ const attributionLabels = {
   INVALID_SOURCE_URL: 'niepoprawny adres źródła',
   REFERENCE_SNAPSHOT_SHA_MISMATCH: 'SHA migawki różni się od zapisu capture',
   ORIGINAL_PHOTO_SHA_MISMATCH: 'SHA oryginalnego zdjęcia różni się od metryk pary',
-  COMPARISON_PHOTO_SHA_MISMATCH: 'SHA zdjęcia porównawczego różni się od metryk pary'
+  COMPARISON_PHOTO_SHA_MISMATCH: 'SHA zdjęcia porównawczego różni się od metryk pary',
+  INVALID_SHEET_SHA256: 'niepoprawny zapis SHA-256 planszy w metrykach',
+  SHEET_SHA256_MISMATCH: 'SHA-256 pliku PNG różni się od zapisu w metrykach'
 };
 function draw(){const r=data.runs.find(x=>x.id===$('run').value),s=r.states[$('state').value];$('epoch').textContent=`${date(r.captured_at_utc)} · A/B: ${s.eligible} · C: ${s.excluded} · sprawdzone próbki: ${s.photometric_samples} · pochodzenie: ${s.provenance_status} · commit renderu: ${s.render_git_sha||'nieustalony'} · baza main: ${s.main_base_sha||'nieustalona'}`;drawRevision(r);$('pairs').replaceChildren();
 const blocked = Object.entries(s.publication_blockers);
 $('publication').replaceChildren();
 if(blocked.length){
-  const list = el('ul');
-  for(const [camera, issues] of blocked) list.append(el('li', camera + ' — ' + issues.map(issue => attributionLabels[issue]).join(', ')));
+  const list = el('ul', undefined, 'muted');
+  for(const [camera, issues] of blocked){
+    const pair = s.pairs.find(p => p.camera === camera);
+    const digests = pair.observed_sheet_sha256
+      ? ' (oczekiwano ' + pair.sheet_sha256 + ', odczytano ' + pair.observed_sheet_sha256 + ')' : '';
+    list.append(el('li', [r.id, $('state').value, camera].join(' / ') + ' · ' +
+      issues.map(issue => publicationLabels[issue]).join(', ') + digests));
+  }
   $('publication').append(el('h2', 'Plansze wstrzymane przed publikacją (' + blocked.length + ')'), list);
 }
 for(const p of s.pairs){if(p.pose_confidence==='C'&&!$('rejected').checked)continue;const card=el('article');card.append(el('h3',p.camera),el('span','Poza '+p.pose_confidence,'badge'),el('span',photometryLabel(p.photometry?.status),'badge'));
-const v=p.last_recognition_review;card.append(el('p',v?`D51: ${v.result} — ${p.review_matches_current_pixels?'ocena tych pikseli':'ocena innej pary; ten render bez tej oceny'}. Źródło oceny: ${v.reviewed_run||'niepodane'} / ${v.reviewed_state||'niepodany stan'}. ${v.reason}`:'D51: brak oceny tego kadru.'));
+const v=p.last_recognition_review;card.append(el('p',v?`D51: ${v.result} · ${p.review_matches_current_pixels?'ocena tych pikseli':'zapisana ocena bez potwierdzonego dopasowania do planszy'}. Źródło oceny: ${v.reviewed_run||'niepodane'} / ${v.reviewed_state||'niepodany stan'}. ${v.reason}`:'D51: brak oceny tego kadru.'));
 if(v?.pose_warning)card.append(el('p','Do sprawdzenia poza: '+v.pose_warning));if(p.image){const a=el('a');a.href=p.image;const im=el('img');im.src=p.image;im.loading='lazy';im.width=960;im.alt='Zdjęcie po lewej i render po prawej: '+p.camera;a.append(im);card.append(a)}
-else if(s.publication_blockers[p.camera])card.append(el('p','Plansza wstrzymana z powodu metadanych zdjęcia.','empty'));
+else if(s.publication_blockers[p.camera])card.append(el('p','Plansza wstrzymana. Szczegóły w liście blokad.','empty'));
 else card.append(el('p','Klasa C — wyłączona z oceny; brak arkusza diagnostycznego.','empty'));
 card.append(el('p',`Histogram L1: ${fmt(p.histogram_l1_distance)} · Kontrast RMS zdjęcie/render: ${fmt(p.photo?.rms_contrast_srgb)} / ${fmt(p.render?.rms_contrast_srgb)} · Asfalt luma zdjęcie/render: ${fmt(p.photo?.asphalt_luma_mean_srgb_estimate)} / ${fmt(p.render?.asphalt_luma_mean_srgb_estimate)}`,'muted'));
 if(p.image){
@@ -95,6 +103,7 @@ if(p.image){
   if(link)card.append(link);
   card.append(el('small',' '+p.author+' / '+p.license));
   if(p.attribution_status==='UNVERIFIED')card.append(el('p','Atrybucja UNVERIFIED. Brak pełnego powiązania SHA z migawką capture i parą zdjęć.','muted'));
+  if(p.sheet_binding_status==='UNVERIFIED')card.append(el('p','Powiązanie PNG z metrykami UNVERIFIED. Pakiet nie zawiera SHA-256 planszy.','muted'));
 }$('pairs').append(card)}}
 const trendMetrics=[
     ['histogram_l1_change','Histogram L1'],
