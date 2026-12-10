@@ -6226,3 +6226,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Odbiór offline zakończony. QA/GIS 908, Gate 3 139 (6 pominięć POSIX), perf 288, audio 722 (1 ostrzeżenie Welch). Skopiowano WYNIKI.md i dowody centralnie. Zweryfikowano 86 plików SHA-256 i 16 odnośników. Kafle do odświeżenia: 0.
 - Następny krok lidera po publikacji #12 `git merge --no-ff codex-b899-s25`, potem kontrola świeżych High clear i overcast według `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b899-s25/WYNIKI.md`.
+
+## codex-backlog-r249-s25 · nowe luki offline
+
+- Krok 1. Sprawdzono gałąź `codex-backlog-r249-s25`, reguły, rundę 248, HANDOVER, backlog i ADR 0080. Pierwsza sonda obejmie pomiar tonalny po równoważnym zapisie szarości w 8 i 16 bitach. B-815 dotyczy osobnego narzędzia pomiaru szyby.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r249-s25/proba.py artifacts/codex-backlog-r249-s25/dowody/sonda`.
