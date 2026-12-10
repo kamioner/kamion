@@ -6484,3 +6484,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Audio 722/722 z jednym ostrzeżeniem Welch. Raport WYNIKI.md i dowody skopiowane do centralnych artefaktów codex-b922-s25 i sprawdzone przez SHA-256. Kafle do odświeżenia — 0.
 - Następny krok dla lidera po publikacji #12 i zajęciu slotu: `pwsh scripts/g3-poses.ps1 -Exe $developmentExe -Tier High -Only 1 -Lighting clear,overcast`. Weryfikacja oryginału i dwóch kopii logu według WYNIKI.md.
+
+### codex-b924-s25 · B-924
+
+- Krok 1. Przeczytano zasady, ADR 0060, raport rundy 263 i HANDOVER. B-898 sprawdza kolejność i liczbę bloków tRNS. Wspólny walidator nadal pomija długości danych i obecność kanału alfa.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b924-s25/proba.ps1 przed`.
