@@ -7164,3 +7164,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/build_region.py --region bialystok-pieczurki-grabowka --offline-index`.
 - Build regionu offline zakończony (175,34 s). Graf 394 węzły / 453 krawędzie, 1874 obrysy. Trasa Ciołkowskiego → Przemysłowa: 2754,63 m na grafie źródłowym, wyłącznie tertiary. Pominięto wariant do południowego szwu przez Wiśniową z limitem OSM 8 t.
 - Następny krok `pwsh -NoProfile -File artifacts/bialystok-pieczurki-grabowka/build-offline.ps1`.
+- Obejrzano 7 zestawień ortofoto–graf i sprawdzono aktualne tagi 21 wayów w API OSM. 32 węzły cięcia, w tym 7 residential na wschodzie. Wstępny kandydat placu 764576064; przejazd, promień i uprawnienie do wjazdu UNVERIFIED. Generacja czeka w kolejce heavy.
+- Następny krok po zakończeniu bieżącego procesu `Get-Content artifacts/bialystok-pieczurki-grabowka/world-commands.csv`.
