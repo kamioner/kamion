@@ -7248,3 +7248,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 
 DW676-02 WIP. Scalono main i zachowano oba wpisy. Dalej: pwsh -File artifacts/dw676-suprasl-02/run-offline.ps1 -Step world
+
+DW676-02 WIP. Build 2691,13 s, eksport 1378 punktów. Dalej: pwsh -File artifacts/dw676-suprasl-02/run-offline.ps1 -Step review

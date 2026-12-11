@@ -80,6 +80,7 @@ try {
             Invoke-RegionQa
             Invoke-BudgetTests
             Measure-Wg 'pytest-etap4' @('-m', 'pytest', '-q', 'tests/gis/test_d67_etap4.py', 'tests/gis/test_crs.py')
+            Measure-Wg 'pytest-gis' @('-m', 'pytest', '-q', 'tests/gis', '--tb=line')
         }
         'gis' { Measure-Wg 'pytest-gis' @('-m', 'pytest', '-q', 'tests/gis') }
     }
@@ -88,3 +89,4 @@ try {
     pwsh -NoProfile -File $slot -Release -Pool heavy -Owner $owner
 }
 if ($failed.Count) { exit 1 }
+
