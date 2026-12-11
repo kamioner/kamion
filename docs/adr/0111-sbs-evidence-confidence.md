@@ -120,3 +120,9 @@ Trend sąsiednich rund wymaga jednoznacznej kolejności całego zestawu. Brak pr
 ## Unikalność metryk kamery w raporcie SBS (B-973)
 
 Raport wymaga unikalnych ID kamer osobno w liście `pairs` pliku metryk kwalifikowanych i w liście `pairs` pliku diagnostycznego tego samego stanu. Jeden wpis A/B w każdej liście jest dozwolony. Powtórzenie ID w dowolnej liście, również przy identycznych rekordach, przerywa eksport przed publikacją i zachowuje wcześniejszy raport. Komunikat wskazuje przebieg, stan, ścieżkę, ID kamery i obie pozycje liczone od 1.
+
+## Unikalność ocen D51 w raporcie SBS (B-980)
+
+Każda lista `assessments` może zawierać tylko jeden wpis na kamerę. Walidacja obejmuje bieżącą recenzję, każdą wersję w `history` oraz recenzję i historię w każdej migawce `inputs/sbs_recognition.json`. Ta sama kamera może mieć osobne oceny w różnych wersjach.
+
+Powtórzenie ID, także w identycznym rekordzie, przerywa eksport kodem 1 przed zmianą publikacji. Komunikat wskazuje plik, bieżącą wersję lub indeks `history` od 0, ID kamery oraz obie pozycje w `assessments` od 1. Dobór oceny według SHA, użycie migawki jako oceny zastępczej i zapisany werdykt D51 zachowują dotychczasowe reguły.
