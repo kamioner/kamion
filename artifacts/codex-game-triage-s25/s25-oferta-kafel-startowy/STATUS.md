@@ -1,0 +1,5 @@
+# B-154 · stan prac
+
+- Baza robocza gałęzi przydzielonej w fali gry: `fc8c85a75`. Triage: `1fae0ade2`. Kod kwalifikacji jest identyczny w obu SHA. `398f11edd` (#12) znajduje się w historii gałęzi. W zleceniu brak osobnego SHA do przełączenia.
+- Ustalenie z kodu: `CanStartJob` wymaga globalnej sceny `_Tile` również dla startu. `WorldStreamer.Init` oznacza start jako Ready, a pozostałe regiony sprawdza za pośrednictwem źródła sesji.
+- Następna komenda pod slotem heavy po przygotowaniu fixture: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter Game.Tests.NavTripTests.CargoMapUsesTheStartTileAndRechecksPickupOnSelection`.
