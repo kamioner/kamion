@@ -51,6 +51,10 @@ namespace Game.Tests
             var host = streamer.gameObject;
             int sceneCount = SceneManager.sceneCount;
             int bootScenesBefore = LoadedScenesNamed(BootScene);
+            var lease = new CountingTileSource { Held = 1 };
+            streamer.source = lease;
+            var neighbour = GetTile(streamer, 1);
+            neighbour.GetType().GetField("leased").SetValue(neighbour, true);
             var oldLoad = StartBootTileLoad(streamer);
             float initialProgress = oldLoad.progress;
             Debug.Log($"[STREAM-RETURN-TEST] enqueue progress={initialProgress:F2}, scene entries added={SceneManager.sceneCount - sceneCount}");
@@ -78,14 +82,17 @@ namespace Game.Tests
                 gateOpened = oldLoad.allowSceneActivation;
                 float exitProgress = oldLoad.progress;
                 var probe = Resources.UnloadUnusedAssets();
-                deadline = Time.realtimeSinceStartup + 5f; // WORKING_VALUE, bounded observation of the stalled queue.
-                while ((!probe.isDone || LoadedScenesNamed(BootScene) != bootScenesBefore)
+                float probeStart = Time.realtimeSinceStartup;
+                deadline = probeStart + 20f; // WORKING_VALUE, bounded observation of the stalled queue.
+                while ((!probe.isDone || lease.Held != 0 || LoadedScenesNamed(BootScene) != bootScenesBefore)
                        && Time.realtimeSinceStartup < deadline) yield return null;
                 queueAdvanced = probe.isDone;
                 int remainingScenes = LoadedScenesNamed(BootScene) - bootScenesBefore;
                 Debug.Log($"[STREAM-RETURN-TEST] destroyed at progress={exitProgress:F2}, gate opened={gateOpened}, " +
-                    $"queue advanced={queueAdvanced}, leftover scenes={remainingScenes}, late callbacks={lateCallbacks}");
-                if (queueAdvanced) Assert.AreEqual(0, remainingScenes);
+                    $"queue advanced={queueAdvanced}, elapsed={Time.realtimeSinceStartup - probeStart:F2}s, leases={lease.Held}, leftover scenes={remainingScenes}, late callbacks={lateCallbacks}");
+                Assert.AreEqual(0, remainingScenes);
+                Assert.AreEqual(0, lease.Held);
+                Assert.AreEqual(1, lease.Released);
             }
             finally
             {
@@ -162,6 +169,9 @@ namespace Game.Tests
                 oldLoad = StartBootTileLoad(old);
                 Object.DestroyImmediate(old.gameObject);
                 next = MakeBootTileStreamer();
+                // Simulate a region first loaded with the vehicle, then streamed back additively.
+                var returning = GetTile(next, 1);
+                returning.GetType().GetField("fromStartScene").SetValue(returning, true);
                 nextLoad = StartBootTileLoad(next);
                 float deadline = Time.realtimeSinceStartup + 15f; // WORKING_VALUE, failure bound for the fixture.
                 while ((next.StateOf("fixture-neighbour") != TileState.Ready || oldTile.isLoaded) &&

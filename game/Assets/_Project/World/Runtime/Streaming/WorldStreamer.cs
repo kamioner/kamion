@@ -840,6 +840,8 @@ namespace Game.World.Streaming
                 ReleaseAfterUnload(scene, null, TakeLease(t));
                 return;
             }
+            // A reloaded start region now owns an additive scene, too.
+            t.fromStartScene = false;
             t.scene = scene;
             WorldRegionRoot root = null;
             Transform route = null;
