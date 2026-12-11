@@ -6995,3 +6995,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b977-s25
 - Raport rundy 295, HANDOVER, raporty centralne, historia kodu i ADR 0074 potwierdzają otwarte B-977. Parser nadpisuje klucze w obrębie rekordu przed kwalifikacją. B-972 działa na osobnych rekordach.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b977-s25/proba.py przed`.
+- Sonda CLI przed zmianą spełniła 12/12 asercji. W 6/6 wariantów powtórzony klucz daje kod 0 i dwa JPEG. Obejrzano PNG High clear i overcast.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py -k reference_index_fails` po dodaniu przypadków B-977.
