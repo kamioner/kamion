@@ -7123,3 +7123,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b987-s25/pytest.log -Tail 30`, zakończyć raport i skopiować dowody do wspólnego katalogu.
 - Krok 4. Odbiór offline zakończony. 281 testów zaliczonych w 138,37 s, w tym wszystkie cztery pliki budżetowe. Raport i dowody w artifacts/codex-b987-s25. Kontrola Unity czeka na lidera po publikacji #12. Kafle do odświeżenia: 0.
 - Następny krok dla lidera: po publikacji #12 `git merge --no-ff codex-b987-s25`, potem wykonać kontrolę Unity opisaną w WYNIKI.md.
+
+## codex-backlog-r304-s25
+- Krok 1. Przeczytano zasady, raport rundy 303, HANDOVER i ADR 0074/0240. Do reprodukcji wybrano montaż kadrów per kamera oraz niejednoznaczne nazwy prototypów w audycie cieni.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r304-s25/proba.py`.
