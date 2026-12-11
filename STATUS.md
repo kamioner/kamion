@@ -7159,3 +7159,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Odtworzono B-994: w 4 próbach podmiany (obie pogody, obie kolejności) montaż przypisał błędny obraz przy kodzie 0. Obejrzano plansze. Kandydat tRNS odpadł, wszystkie 8 prób z trafionym kluczem RGB8/G8 prawidłowo odrzuciło kadr. Sprawdzono 296/296 rund 10–305.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Testy montażu, N-2 i cztery wymagane pliki GIS: 356 zaliczonych w 227,72 s. Zapisano WYNIKI.md z kryteriami B-994, porównaniami High i krokiem lidera.
+- Następny krok: `Get-Content artifacts/codex-backlog-r306-s25/WYNIKI.md`, następnie opublikować raport i porównać SHA-256 lokalnej i centralnej kopii.
