@@ -7007,3 +7007,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie pytest w `tools/perf` przez wgpy.cmd.
 - Audio przez skrypt rundy 16 zaliczone 726/726 z jednym ostrzeżeniem Welcha.
 - Następny krok: `Push-Location tools/perf`, `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`, `Pop-Location`.
+- Perf z `tools/perf` zaliczony 298/298. Raport i dowody skopiowane centralnie, potwierdzono 228/228 SHA-256 i 13/13 odsyłaczy. Skontrolowano `git diff --check`.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b977-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b977-s25` i visual-qa High clear/overcast według raportu. Kafle do odświeżenia: brak.
