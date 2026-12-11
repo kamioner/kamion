@@ -7175,3 +7175,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### tile-bialystok-pieczurki-s25 | ograniczenia
 - Przypięty PBF: 13 relacji skrętów. Trzy dotykają wayów trasy, ale ich sekwencje nie występują w przebiegu kontrolnym. Odczyt aktualnego API OSM potwierdził m.in. tag nacisku osi 11,5 t na Sulika. Audyt znaków drogowych nadal UNVERIFIED.
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-pieczurki/build-world-local.ps1`
+
+### tile-bialystok-pieczurki-s25 | zapory i ortofoto
+- Model zapór wykazał 3 pary podejrzane, w tym 1 konflikt typu NOT CUT na Matejki. Authored setback 8 m usuwa ten konflikt. Dwie pozostałe pary model oznacza jako rozcinane przez ResolveClosures.
+- Obejrzano trzy PNG porównujące aktualne obrysy OSM, graf i ORTO 2024. Wszystkie place pozostają kandydatami UNVERIFIED.
+- Następny krok po zwolnieniu slotu: `pwsh -NoProfile -File artifacts/bialystok-pieczurki/build-world-local.ps1`

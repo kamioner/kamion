@@ -1,0 +1,13 @@
+{
+  "schema": "truck-sim-pl/world-edge-authored/1",
+  "closures": [
+    {
+      "id": "matejki-north-542953703",
+      "near_en": [-542.816, 1024.0],
+      "radius_m": 1.0,
+      "setback_m": 8.0,
+      "reason": "ADR 0367. WORKING_VALUE dla zapory tymczasowej na odnodze Matejki. Domyślne cofnięcie daje konflikt z zaporą way 542953702 w modelu ADR 0292.",
+      "verify": "Powtórzyć edge_closures_check i sprawdzić WorldEdgeBuilder w imporcie Win64."
+    }
+  ]
+}
