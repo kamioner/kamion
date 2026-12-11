@@ -124,3 +124,10 @@ Każde pole `translation`, `rotation`, `scale` lub `matrix` o wartości innej ni
 przebieg kodem 2. Dotyczy to również transformacji tożsamościowych, rodziców bez siatki i węzłów
 spoza `--only`. Diagnostyka wskazuje plik, indeks i nazwę węzła oraz pole. Raport otrzymuje status
 `no_measurement` i pustą listę prototypów, również przy ponownym użyciu ścieżki poprzedniego pomiaru.
+
+## Jednoznaczność nazw LOD0 w audycie offline (B-992)
+
+Każda nazwa węzła z siatką w wybranym zakresie LOD0 musi być unikalna. Audyt stosuje dotychczasowe
+wyłączenia i prefiks `--only`. Powtórzenie nazwy kończy oba tryby kodem 2 przed odczytem geometrii,
+także gdy oba węzły wskazują tę samą siatkę. Diagnostyka podaje plik GLB, nazwę i oba indeksy węzłów.
+Raport zastępuje wcześniejszy wynik statusem `no_measurement` i pustą listą `prototypes`.
