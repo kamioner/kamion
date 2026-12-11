@@ -7241,3 +7241,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 - Skorupy po merge main, NMT 2025. Następnie `pwsh -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-skorupy -Root (Get-Location).Path -CheckOnly`.
+- Skorupy. CheckOnly 15/15, build_region 702 węzły, 784 krawędzie, 3638 budynków, Z 146.7 m, 0 braków. Dalej po zajęciu heavy `wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-skorupy --check-route`.
