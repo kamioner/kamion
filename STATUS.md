@@ -7160,3 +7160,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Preflight `CheckOnly` potwierdził SHA i rozmiary 15 wejść, razem 592 062 413 B. ADR 0385 jest przydzielony i jeszcze nie istnieje w bazie.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region dw676-suprasl-03 -Root E:/kamion-wt/tile-dw676-suprasl-03-s25`.
+
+- Prywatny staging i `wave_inputs --write` zakończone. Zapisano pin NMT 2025 i trzy lokalne manifesty. Rejestr wskazuje 2002 jako podstawowy. Lokalny adapter stosuje 2061 zgodnie z kartą.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/dw676-suprasl-03/build-region.py`.
