@@ -7003,3 +7003,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b976-s25/porownaj.py artifacts/codex-b976-s25/dowody`.
 - Powtórzenie sondy High clear i overcast dało 8/8 FAIL / 1 dla uszkodzonych PNG i 4/4 PASS / 0 dla kontroli. Pomiary poprawnych klatek, 4/4 plansze kontrolne i 12/12 plansz drugiej kamery są identyczne. Obejrzano cztery porównania.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`.
+- Audio przez skrypt rundy 16 zaliczyło 726/726, kod 0. Zgłoszono jedno ostrzeżenie Welcha przy krótkiej próbce testowej.
+- Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
