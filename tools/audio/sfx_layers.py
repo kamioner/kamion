@@ -233,7 +233,7 @@ def compressor_loop(seconds: float = 2.0, seed: int = 63, rate_hz: float = 14.0)
     spectrum[np.fft.rfftfreq(n, 1 / FS) < 3.0] = 0
     # WORKING_VALUE: circular cut measured for the default B-144 render.
     # Balance both 50 ms windows outside and in the cab without fading strokes.
-    return np.roll(np.fft.irfft(spectrum, n=n), -11740)
+    return np.roll(np.fft.irfft(spectrum, n=n), -11744)
 
 
 # =========================================================================== PNEUMATIC ONE-SHOTS
