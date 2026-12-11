@@ -2,3 +2,4 @@ Sprawdzono bbox, kartę, licencje i dostępność czterech arkuszy. ADR 0373 nie
 OSM, ortofoto i kontrola miejska gotowe. Dalej: wgpy.cmd research/refs-bialystok-pieczurki-grabowka/kadry.py
 Pobrano 14 zdjęć, lokalnie poza Git. Dalej: wgpy.cmd -B research/refs-bialystok-pieczurki-grabowka/plansze.py
 Analiza sieci, oględziny 14 zdjęć i 20 okien ORTO. Testy 77/77. Dalej: wgpy.cmd -B research/refs-bialystok-pieczurki-grabowka/manifest.py
+Manifest i odciski SHA-256 gotowe. Dalej: Import-Csv research/refs-bialystok-pieczurki-grabowka/manifest.csv | Group-Object źródło
