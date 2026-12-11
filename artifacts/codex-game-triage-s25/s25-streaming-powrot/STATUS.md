@@ -20,3 +20,4 @@
 - EditMode 18/18 PASS. Dalej pwsh scripts/visual-qa.ps1 -Scene Boot -Pc -BuildTarget Win64 -Tier High -Lighting clear -OutputDir $d/final-clear oraz overcast
 - VQA Boot High przed i po identyczne, widać planszę kontrolną bez UI. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 - Bramki 77 PASS w 110,24 s po scaleniu. Dalej git diff --check 837fc0bbc HEAD -- game i zapis WYNIKI.md
+- Raport gotowy. Lider po imporcie dk65-03 i dk65-04 pod slotem heavy uruchamia pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter Game.Tests.WorldStreamingPlayModeTests.
