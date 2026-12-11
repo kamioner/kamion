@@ -7234,3 +7234,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 ADR 0379 bialystok-bacieczki-dobrzyniewo — CheckOnly OK, 15 plików, zapis na C odrzucony. Następnie pomiar PBF.
 & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/bialystok-bacieczki-dobrzyniewo/audit.py
+0379 — PBF i ORTO sprawdzone, trasa QA S–N 2139,66 m w PBF. Indeks offline bez zmian. Następny krok
+pwsh -File artifacts/bialystok-bacieczki-dobrzyniewo/private.ps1
