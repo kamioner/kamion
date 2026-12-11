@@ -7149,3 +7149,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Powtórzenie na tych samych GLB dało 6/6 odrzuceń kodem 2 i świeże JSON-y bez prototypów. Kontrole obu trybów zachowały wyniki identyczne z bazą. Obejrzano obie plansze z archiwalnymi kadrami High.
 - Następny krok: `Get-Content artifacts/codex-b992-s25/dowody/kody.json` po zakończeniu audytu cieni, GIS, perf i audio. Następnie opublikować raport i dowody.
+
+- Krok 5. Audyt cieni i cztery bramki GIS zaliczone 325/325. Perf zaliczony 298/298. Bezpośrednie wywołanie CLI potwierdziło kod 2 i zastąpienie raportu dla odwróconych węzłów.
+- Następny krok: `Get-Content artifacts/codex-b992-s25/dowody/pytest-audio.log -Tail 10` po zakończeniu audio, potem publikacja raportu.
