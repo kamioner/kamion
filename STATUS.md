@@ -7242,3 +7242,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 - Starosielce Zachód: scalono main, CheckOnly OK. Dalej: pwsh -File artifacts/bialystok-starosielce-zachod/build-offline.ps1
+- Starosielce Zachód: build_world OK, 805 m, 403 punkty. Dalej: pwsh -File artifacts/bialystok-starosielce-zachod/checks.ps1
