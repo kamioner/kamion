@@ -18,3 +18,5 @@
 - Następna komenda próby panelu na testowym podwoziu to `pwsh -NoProfile -File "$env:TEMP/kamion-B142-smoke-foreground.ps1"` po zakończeniu Visual QA.
 - Oba przebiegi Visual QA po zmianie zakończyły się przed renderem z tym samym brakującym prefabem. Cztery próby bez PNG z kabiny. Slot zwolniono, próbę panelu zakolejkowano.
 - Następna komenda pod slotem heavy to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter LimiterCabScreenSmoke` z tymczasową próbą panelu i telemetrii.
+- Bazowa próba panelu na testowym podwoziu przeszła. 500 próbek co 0,01 s i 113 próbek pełnego odcięcia. W zmierzonym oknie 1,12 s przyrost 0,000746667 l (2,4 l/h). Obejrzany PNG w dziennym trybie pokazuje 91 km/h, M12 i średnią 0,1 l/100 km.
+- Następna komenda odbiorowa to `Import-Csv artifacts/codex-game-triage-s25/s25-paliwo-na-limiterze/smoke-after/limiter-telemetry.log` po zakończeniu bieżącego testu.
