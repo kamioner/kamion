@@ -350,6 +350,59 @@ def test_required_cameras_cannot_share_a_frame(
     ]
 
 
+@pytest.mark.parametrize("substitution", ["same-camera", "swapped", "opaque-rgba", "one-camera"])
+def test_weather_frame_collision(tmp_path, monkeypatch, capsys, substitution):
+    clear, overcast = tmp_path / "clear", tmp_path / "overcast"
+    first, second = "route-s0470", "route-s0783"
+    for directory, asphalt_levels in ((clear, (90, 60)), (overcast, (120, 100))):
+        for camera, asphalt in zip((first, second), asphalt_levels):
+            write_frame(directory, camera, asphalt)
+
+    output = tmp_path / "metrics.json"
+    strict = {"expected": f"{first},{second}", "require_ratios": True}
+    control = run_report(monkeypatch, output, clear, overcast, **strict)
+    assert all(per["_summary"]["valid_ratio_frames"] == 2 for per in control.values())
+    assert capsys.readouterr().err == ""
+
+    copies = [(clear, first, overcast, first), (clear, second, overcast, second)]
+    if substitution == "swapped":
+        copies = [(overcast, first, clear, second), (overcast, second, clear, first)]
+    if substitution == "one-camera":
+        copies = copies[:1]
+    for source_dir, source_id, target_dir, target_id in copies:
+        source = source_dir / f"{source_id}.png"
+        target = target_dir / f"{target_id}.png"
+        if substitution == "opaque-rgba":
+            with Image.open(source) as image:
+                image.convert("RGBA").save(target)
+            assert source.read_bytes() != target.read_bytes()
+        else:
+            target.write_bytes(source.read_bytes())
+
+    report = run_report(monkeypatch, output, overcast, clear, exit_code=1, **strict)
+    errors = capsys.readouterr().err.splitlines()
+    assert len(errors) == len(copies)
+    for source_dir, source_id, target_dir, target_id in copies:
+        source_label = f"{source_dir}: camera {source_id.replace('-', '_')}: {source_id}.png"
+        target_label = f"{target_dir}: camera {target_id.replace('-', '_')}: {target_id}.png"
+        assert any(source_label in line and target_label in line for line in errors)
+        assert report[str(source_dir)][source_id] == report[str(target_dir)][target_id]
+    for directory in (clear, overcast):
+        per = report[str(directory)]
+        assert {first, second} <= per.keys()
+        if substitution == "one-camera":
+            assert per[second] == control[str(directory)][second]
+            assert per["_summary"]["valid_ratio_frames"] == 1
+            assert per["_summary"]["ratio_display_median"] == per[second]["ratio_display"]
+        else:
+            assert "_summary" not in per
+        independent = run_report(monkeypatch, output, directory, **strict)
+        assert independent[str(directory)]["_summary"]["valid_ratio_frames"] == 2
+    loose = run_report(monkeypatch, output, clear, overcast, expected=strict["expected"])
+    assert all(per["_summary"]["valid_ratio_frames"] == 2 for per in loose.values())
+    assert capsys.readouterr().err == ""
+
+
 @pytest.mark.parametrize(("expected", "require_ratios"), [("first,second", False), ("first", True)])
 @pytest.mark.parametrize("shared_mask", [False, True])
 def test_shared_frame_is_allowed_outside_required_ratio_set(

@@ -7097,3 +7097,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b986-s25
 - Raport rundy 301, HANDOVER, ADR 0049 i historia skryptu potwierdzają otwarte B-986. B-822 działa wewnątrz katalogu, a B-965 porównuje wymiary między katalogami.
 - Następny krok: odtworzyć podmiany testem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py -k weather_frame_collision`.
+- Regresja odtworzyła 4/4 akceptacje podmienionych renderów, w tym kryjące RGBA i podmianę jednej kamery.
+- Następny krok: po dodaniu indeksu między katalogami uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py`.
