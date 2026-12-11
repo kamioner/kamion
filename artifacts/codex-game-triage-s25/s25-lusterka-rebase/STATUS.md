@@ -9,3 +9,7 @@
 
 - Pierwszy import dla próby bazowej przerwany po powtarzającym się Windows error 112 i stanie 0 B wolnego na D:. Cache Unity przenoszony do katalogu tymczasowego na C:. Skorygowano kontrolną klatkę postoju przed skrętem na 79, po pełnych 32 krokach bez ruchu.
 - Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter MirrorRefreshScheduleTests` pod heavy po przeniesieniu cache.
+
+- Baza e78096767 (algorytm fc8c85a75) potwierdzona w Win64 EditMode. 8/9, regresja wykryta: 28 różnic Standing, 101 różnic maski odświeżeń w 144 klatkach. Pomiar GC przeszedł dla obu śladów.
+- High DrivingLab 1920×1080, lab-cab-eye, clear i overcast: oba przebiegi zatrzymane w PlaceVehiclesForPreview (brak danych pojazdu). Brak PNG i RT. Szew wymaga importu lidera.
+- Następna czynność: subskrypcja FloatingOrigin.Moved w cyklu życia lustra, potem `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter MirrorRefreshScheduleTests` pod heavy.

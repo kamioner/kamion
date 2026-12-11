@@ -1,0 +1,10 @@
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-lusterka-rebase-s25\game -logFile C:\Users\matma\AppData\Local\Temp\b177-baseline-4c8f8c3f-66a6-45be-b517-83f02ac3add0\logs\visual-qa-DrivingLab-20261211-100817.log -buildTarget Win64 -quit -executeMethod Game.Editor.VisualQA.VisualQaRunner.RenderControlCameras -qaScene DrivingLab -qaWidth 1920 -qaHeight 1080 -qaTier High -qaOutput C:\Users\matma\AppData\Local\Temp\b177-baseline-4c8f8c3f-66a6-45be-b517-83f02ac3add0\clear -qaLighting clear -qaCameras lab-cab-eye -qaWideGlass on -qaPcTiers 1
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 29468)
+visual-qa: missing requested camera IDs in 'C:\Users\matma\AppData\Local\Temp\b177-baseline-4c8f8c3f-66a6-45be-b517-83f02ac3add0\clear': 'lab-cab-eye'
+visual-qa FAILED (Unity exit 1), log: C:\Users\matma\AppData\Local\Temp\b177-baseline-4c8f8c3f-66a6-45be-b517-83f02ac3add0\logs\visual-qa-DrivingLab-20261211-100817.log
+  NullReferenceException: Object reference not set to an instance of an object
+  VISUALQA_RESULT: FAILED
+VQA DrivingLab clear exit=1
+[VISUALQA] PC tier High: pipeline URP_PC_High
+  at Game.Editor.Setup.DrivingLabSceneBuilder.PlaceVehiclesForPreview (Game.Vehicle.Runtime.VehicleDataAsset data, UnityEngine.Transform truck, UnityEngine.Transform trailer) [0x00010] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-lusterka-rebase-s25\game\Assets\_Project\Editor\Setup\DrivingLabSceneBuilder.cs:300
+VISUALQA_RESULT: FAILED
