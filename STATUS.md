@@ -7232,3 +7232,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
+
+## codex-bialystok-integ-s25 — audyt
+Plan PRG: 16 tras bazowych + 3 DW676 + 22 nowe. Brak lokalnych scen World.
+Dalej po zajęciu heavy: pwsh scripts/visual-qa.ps1 -Scene Boot -Tier High -Lighting clear -BuildTarget Win64
