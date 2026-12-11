@@ -1,4 +1,7 @@
 using Game.Gameplay;
+using Game.Rendering;
+using Game.Vehicle.Physics;
+using Game.Vehicle.Runtime;
 using Game.World;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
@@ -88,6 +91,49 @@ namespace Game.Tests
         // the route continuation appended this 101-point route).
         [TearDown]
         public void LeaveEmptyScene() => EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+        [TestCase(SurfaceKind.DryAsphalt, new double[] { 1, 0.625, 0.8125, 1 })]
+        [TestCase(SurfaceKind.WetAsphalt, new double[] { 0.625, 0.625, 0.625, 0.625 })]
+        [TestCase(SurfaceKind.Gravel, new double[] { 0.70, 0.70, 0.70, 0.70 })]
+        [TestCase(null, new double[] { 1, 1, 1, 1 })]
+        public void GroundQuery_UsesCurrentWetnessOnTaggedDryAsphalt(SurfaceKind? kind, double[] expected)
+        {
+            var road = new GameObject("B-183 pavement");
+            road.AddComponent<BoxCollider>();
+            if (kind.HasValue) road.AddComponent<GroundSurface>().kind = kind.Value;
+            Physics.SyncTransforms();
+
+            var environment = new GameObject("B-183 weather").AddComponent<EnvironmentLighting>();
+            var preset = LightingPreset.CreateOvercast();
+            environment.presets = new[] { preset };
+            var previousOverride = WorldAtmosphere.WetOverride;
+            var previousShader = Shader.GetGlobalVector("_KamionWet");
+            var query = new UnityGroundQuery(UnityGroundQuery.ResolveVehicleLayer());
+            var baseline = SurfaceTable.Get(kind ?? SurfaceKind.DryAsphalt);
+            var inputs = new[] { 0f, 1f, 0.5f, 0f };
+            var scales = new double[inputs.Length];
+            try
+            {
+                for (int i = 0; i < inputs.Length; i++)
+                {
+                    WorldAtmosphere.WetOverride = inputs[i];
+                    environment.Apply();
+                    Assert.That(Shader.GetGlobalVector("_KamionWet").x, Is.EqualTo(inputs[i]));
+                    Assert.That(query.Raycast(new Vec3(0, 2, 0), new Vec3(0, -1, 0), 4, out var hit), Is.True);
+                    scales[i] = hit.FrictionScale;
+                    Assert.That(hit.SurfaceId, Is.EqualTo(baseline.Id));
+                    Assert.That(hit.RollingResistanceScale, Is.EqualTo(baseline.RollingResistance));
+                }
+                TestContext.WriteLine($"surface={kind?.ToString() ?? "untagged"} wetness=[{string.Join(", ", inputs)}] friction=[{string.Join(", ", scales)}]");
+                Assert.That(scales, Is.EqualTo(expected));
+            }
+            finally
+            {
+                WorldAtmosphere.WetOverride = previousOverride;
+                Shader.SetGlobalVector("_KamionWet", previousShader);
+                Object.DestroyImmediate(preset);
+            }
+        }
 
         static void Quad(string name, float y, float halfWidth, float length)
         {
