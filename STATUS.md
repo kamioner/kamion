@@ -7167,3 +7167,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Staging zapisany i zweryfikowany w katalogu artefaktów. wave_inputs zakończony pomyślnie. Pierwszy build_region odczytał PBF, zapisał prywatny cache i zatrzymał się na braku lokalnej kopii Data/Overrides.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/bialystok-dojlidy-gorne/staging/tools/worldgen/build_region.py --region bialystok-dojlidy-gorne --offline-index` po włączeniu KAMION_OFFLINE=1 i skopiowaniu Data/Overrides do stagingu.
+
+- build_region offline OK (46,22 s po utworzeniu cache OSM): 376 węzłów, 395 krawędzi, 1581 budynków, 8192² orto i 2049² NMT bez braków. Wybrano ścieżkę kontrolną Mickiewicza → way 47999634 → Białostocka (1476,22 m w grafie). Opublikowano pliki authored i punkty QA.
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-gorne-s25`, pod slotem `wgpy.cmd -B artifacts/bialystok-dojlidy-gorne/staging/tools/worldgen/roads/build_world.py --region bialystok-dojlidy-gorne --check-route`, następnie `--context --refresh-restrictions`.

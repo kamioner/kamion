@@ -1,0 +1,14 @@
+{
+  "schema": "truck-sim-pl/junction-checks/1",
+  "provenance": "authored_override (ADR 0370), środki kadrów wg węzłów przypiętego grafu OSM",
+  "junctions": [
+    {"id": "mickiewicza-brzoskwiniowa", "center_2180": [781112.138, 588244.025], "size_m": 180, "note": "Połączenie Adama Mickiewicza z Brzoskwiniową i wjazd na way 47999634."},
+    {"id": "olmoncka-polaczenie", "center_2180": [781205.051, 588061.397], "size_m": 160, "note": "Skrzyżowanie Olmonckiej z way 47999634."},
+    {"id": "brzoskwiniowa-dojlidy-gorne", "center_2180": [781825.680, 588431.408], "size_m": 160, "note": "Połączenie osi Dojlidy Górne i Brzoskwiniowej."},
+    {"id": "szew-n-dojlidy-gorne", "center_2180": [781854.476, 589055.0], "size_m": 160, "note": "Dojlidy Górne, styk z Dojlidami-Kolonią."},
+    {"id": "szew-e-wiejska", "center_2180": [783115.0, 587045.272], "size_m": 150, "note": "Wiejska i drugi, niemal współrzędny wlot drogi osiedlowej."},
+    {"id": "szew-s-bialostocka", "center_2180": [781711.546, 587007.0], "size_m": 230, "note": "Południowy wylot na Solniczki i łuk przed szwem."},
+    {"id": "szew-w-olmoncka", "center_2180": [781067.0, 588000.101], "size_m": 180, "note": "Styk Olmonckiej i okolicznych dojazdów na zachodzie."},
+    {"id": "szew-w-mickiewicza", "center_2180": [781067.0, 588332.8], "size_m": 180, "note": "Zachodni wlot Adama Mickiewicza, początek trasy kontrolnej."}
+  ]
+}
