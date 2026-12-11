@@ -10,3 +10,6 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 ## 4. Weryfikacja
 77 testów GIS zielonych, 32 różne pliki zgodne z SHA. Obejrzano powiększenia węzłów i potwierdzono ciągłość osi w obu kierunkach.
 Następnie: Get-Content artifacts/research-bialystok-dojlidy-zabludowska-s25/graph.txt
+## 5. Przekazanie
+README i WYNIKI gotowe, 10 kamer i dwa warianty dostawy. Lider: kontrola obwiedni przy wschodnim szwie.
+Następnie: Get-Content artifacts/research-bialystok-dojlidy-zabludowska-s25/WYNIKI.md
