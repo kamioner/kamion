@@ -18,3 +18,6 @@
 
 - EditMode Win64: 4/4 PASS. Policy odrzuca utracony kafel także wtedy, gdy źródło sesji wcześniej zgłosiło jego dostępność.
 - Następna komenda po trwającym PlayMode: `Get-Content artifacts/codex-game-triage-s25/s25-oferta-kafel-startowy/unity-po-play.log -Tail 30`.
+
+- PlayMode Win64: 27/27 PASS. Syntetyczne oferty 0 → 1, legalna trasa 97 m. Dwie odmowy po zmianie warunków, preferencja zwykłej trasy `wasilkow` zachowana. Slot heavy zwolniony.
+- Integracja UNVERIFIED z powodu braku zaimportowanej sceny High. Następna komenda lidera na obu fazach pod slotem heavy: `pwsh scripts/visual-qa.ps1 -Scene World_tykocin_High -Pc -BuildTarget Win64 -Tier High -Lighting clear -Cameras limit_b16_bridge_n_025m -Width 1920 -Height 1080 -OutputDir <katalog-fazy>/clear`. Powtórzyć dla `overcast`.
