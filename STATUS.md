@@ -7163,3 +7163,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### tile-bialystok-pieczurki-s25 | staging
 - CheckOnly i kopia prywatna: 15/15 plików, 607566935 B, zgodność rozmiarów i SHA. Wprowadzono pin NMT 2025.
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-pieczurki/build-region-local.ps1`
+
+### tile-bialystok-pieczurki-s25 | build_region
+- Offline-index: 434 węzły, 514 krawędzi, 2210 budynków, 0 braków w NMT 2049². Zapisano lokalne produkty i trzy manifesty kafla.
+- Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/bialystok-pieczurki/inspect-route.py`
