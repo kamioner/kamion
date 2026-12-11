@@ -67,12 +67,15 @@ namespace Game.World
             QualityProfileApplier.Applied += OnTierApplied;
             m_TierRead = false;
             m_TreeCull = -1f;
+            SyncLampSet();
         }
 
         void OnDisable()
         {
             RenderPipelineManager.beginCameraRendering -= OnBeginCamera;
             QualityProfileApplier.Applied -= OnTierApplied;
+            StreetLamps.RemoveHeads(this);
+            m_LampSet = null;
             ReleaseMaterials();
         }
 
@@ -409,9 +412,9 @@ namespace Game.World
             }
             if (m_CellBounds == null || m_CellBounds.Length != set.cells.Length) m_CellBounds = new Bounds[set.cells.Length];
             for (int i = 0; i < set.cells.Length; i++) { var b = set.cells[i].bounds; b.center += o; m_CellBounds[i] = b; }
-            SendLampHeads();
         }
 
+        WorldInstanceSet m_LampSet;
         Vector3[] m_LampHeads;
         Vector4[] m_LampAxes;
         readonly Vector3[] m_LumPos = new Vector3[2];
@@ -442,9 +445,16 @@ namespace Game.World
             return 1;
         }
 
-        /// <summary>Luminaire positions + axes in world space for StreetLamps' point lights and analytic pools.</summary>
-        void SendLampHeads()
+        /// <summary>Publish region-local luminaires when this tile becomes active or its asset changes.</summary>
+        void SyncLampSet()
         {
+            if (m_LampSet == set) return;
+            m_LampSet = set;
+            if (set == null)
+            {
+                StreetLamps.RemoveHeads(this);
+                return;
+            }
             int n = 0;
             foreach (var r in set.runs) if (r.prototype >= 0 && set.prototypes[r.prototype].name.StartsWith("lamp_")) n += 2 * r.count;
             if (m_LampHeads == null || m_LampHeads.Length != n) { m_LampHeads = new Vector3[n]; m_LampAxes = new Vector4[n]; }
@@ -457,7 +467,7 @@ namespace Game.World
                 int lum = PrototypeLuminaires(pr, out bool sodium);
                 for (int i = 0; i < r.count; i++)
                 {
-                    var m = m_World[r.start + i];
+                    var m = set.LocalMatrix(r.start + i);
                     for (int j = 0; j < lum && k < n; j++)
                     {
                         m_LampHeads[k] = m.MultiplyPoint3x4(m_LumPos[j]);
@@ -469,7 +479,7 @@ namespace Game.World
                     }
                 }
             }
-            StreetLamps.SetHeads(m_LampHeads, m_LampAxes, k);
+            StreetLamps.SetHeads(this, m_LampHeads, m_LampAxes, k);
         }
 
         /// <summary>The tier LOD bias (not the temporary extra-view bias while a mirror renders; ADR 0068).</summary>
@@ -477,6 +487,7 @@ namespace Game.World
 
         void OnBeginCamera(ScriptableRenderContext ctx, Camera cam)
         {
+            SyncLampSet();
             if (set == null || set.cells == null || set.cells.Length == 0) return;
             if (cam.cameraType == CameraType.Preview || cam.cameraType == CameraType.Reflection) return;
             if (cam.cameraType == CameraType.SceneView && !includeSceneViewCamera) return;
