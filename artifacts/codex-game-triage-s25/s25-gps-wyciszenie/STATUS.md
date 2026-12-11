@@ -20,3 +20,6 @@
 
 - Krok 7. Powtórzono próbę .NET na `39927be34`. Po 400 ms od wyciszenia w trakcie, `VoiceDuck01` spadło z bazowego 1 do 0, `DuckGain` wzrosło z 0,5 do 1. Przy UI 0 od startu tło ma pełny mnożnik przez całą ciszę. Obejrzano wykres `obwiednia-ui.png`.
 - Następne komendy pod slotem heavy to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter NavVoicePlayer0328Tests` oraz `& $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 8. EditMode Win64 14/14, 0 pominiętych. Cztery bramki budżetowe GIS 77/77 w 96,09 s. Wszystkie cztery próby kadru High przerwał brak prefabrykatu TRAKT. `game/Assets/_Generated/World` nie jest zaimportowany. Odsłuch Win64 i porównanie obrazów pozostają `UNVERIFIED`. Slot zwolniono.
+- Następna komenda przy przekazaniu to `git diff --name-only fc8c85a75..HEAD` oraz weryfikacja SHA-256 kopii dowodów.
