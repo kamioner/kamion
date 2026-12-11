@@ -7093,3 +7093,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: po zakończeniu audytu audio uzupełnić WYNIKI.md i opublikować `robocopy artifacts/codex-b983-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b983-s25 /E`.
 - Audio zaliczyło 726/726 w 222,76 s. Welch zgłosił skrócenie okna próbki testowej. Opublikowano WYNIKI.md, reproduktor i plansze przed/po. Centralna kopia ma zgodne SHA-256 18/18 plików i 13/13 działających odsyłaczy. Świeże kadry #12 UNVERIFIED. Kafle 0.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-b983-s25, potem odbiór High clear/overcast według WYNIKI.md w centralnych artefaktach zadania.
+
+### codex-b986-s25
+- Raport rundy 301, HANDOVER, ADR 0049 i historia skryptu potwierdzają otwarte B-986. B-822 działa wewnątrz katalogu, a B-965 porównuje wymiary między katalogami.
+- Następny krok: odtworzyć podmiany testem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py -k weather_frame_collision`.
