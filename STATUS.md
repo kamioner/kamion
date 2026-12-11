@@ -7244,3 +7244,6 @@ Get-Content Data/Regions/bialystok-bacieczki-lence/roads.graph.json -Raw | Conve
 
 bialystok-bacieczki-lence | Wybrano 208195563 od S, obejrzano axis.png. Legalność HGV UNVERIFIED.
 pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki-lence-s25
+
+bialystok-bacieczki-lence | S 2049/2049 próbek względem NMT, max 0.000374 m. Sąsiad bez produktów. W kolejce heavy.
+Get-Content artifacts/bialystok-bacieczki-lence/time.txt

@@ -18,3 +18,7 @@ foreach ($dirName in 'tools/worldgen','Data/SourceManifests',"Data/Regions/$rid"
 }
 Copy-Item Data/Admin "$box/Data/" -Recurse -Force
 Copy-Item Data/Overrides,Data/Streaming,Data/*.json "$box/Data/" -Recurse -Force
+foreach ($folder in 'art-source/world','game/Assets/_Project/World/Runtime/Streaming/Resources/WorldStreaming','docs/reports/map','scripts') {
+ robocopy $folder "$box/$folder" /E /XJ /NFL /NDL /NJH /NJS | Out-Null
+ if ($LASTEXITCODE -ge 8) {throw $folder}
+}
