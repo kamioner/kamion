@@ -5,3 +5,6 @@
 
 - Krok 2. Dopisano regresje EditMode z próbkami `VoiceDuck01` i `DuckGain` dla UI 0, UI 50%, głośności komponentu, Muted, mastera i wyłącznika GPS. Kod odtwarzacza nadal bazowy.
 - Następna komenda pod slotem heavy to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter NavVoicePlayer0328Tests`.
+
+- Krok 3. Na kodzie `fc8c85a75` próba .NET z atrapami audio i banku odtworzyła błąd. Przy UI 0 w 150 ms oraz 400 ms po wyciszeniu w trakcie, `VoiceDuck01=1` i `DuckGain=0,5`. Przebieg w `slad-przed.txt`. Pierwszy proces Unity przerwano przy 0 B wolnego na D:, przed zakończeniem pierwszego importu. Slot zwolniono.
+- Następna komenda po przeniesieniu tymczasowej pamięci Library na C: to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter NavVoicePlayer0328Tests` pod slotem heavy.
