@@ -7159,3 +7159,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-bialystok-ingest-s25
 - Odczytano kontrakt planu, cache i stagingu, ADR 0002/0203/0209/0212/0219. Cache GUGiK w worktree jest junctionem do głównego cache.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest index`
+- Zapisano wybór arkuszy dla wszystkich 21 nowych kafli, paczki rdzenia i pierścienia oraz podplan NMT 2022 dla dwóch zachodnich kafli.
+- Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.

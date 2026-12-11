@@ -1,3 +1,7 @@
 # Wejścia 21 kafli Białegostoku
 
 Punkt startowy to cztery odebrane zestawy z przygotowania. Kolejka z planu miejskiego zawiera 21 pozycji do uzupełnienia. Artefakty wejściowe będą dopisywane do istniejącego planu Bagnówki.
+
+Skorowidze GUGiK pokrywają nominalnie 22 pola ortofotą RGB 0,25 m z 2024 r. Dla pary Starosielce Zachód–Klepacze przyjęto NMT 2022 w podplanie `nmt-2022`. Klepacze mają tylko 80,84537% nominalnego pokrycia przez NMT 2025 z marginesem 32 m. Zachodni sąsiad Starosielc, Porosły, ma pin 2022. Pozostałe nowe kafle mają w planie NMT 2025. Rzędne na styku z dotychczasowymi światami wymagają osobnego sprawdzenia.
+
+## Odbiory
