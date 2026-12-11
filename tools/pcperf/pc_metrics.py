@@ -60,19 +60,23 @@ class AmbiguousPlayerMetadata(FormatError):
     """Wrapper powtórzył pole wyniku procesu."""
 
 
+class AmbiguousWarmup(FormatError):
+    """Run zawiera niejednoznaczną deklarację rozgrzewki."""
+
+
 class InvalidCsvWidth(FormatError):
     """Rekord pomiaru ma inną liczbę pól niż nagłówek."""
 
 
 class _JsonObject(dict):
-    """Zachowuje informację o powtórzonych nazwach bez mieszania poziomów JSON."""
+    """Zachowuje poprzednie wartości powtórzonych pól na każdym poziomie JSON."""
 
     def __init__(self, pairs: list[tuple[str, Any]]):
         super().__init__()
-        self.duplicate_fields: set[str] = set()
+        self.duplicate_fields: dict[str, list[Any]] = {}
         for field, value in pairs:
             if field in self:
-                self.duplicate_fields.add(field)
+                self.duplicate_fields.setdefault(field, []).append(self[field])
             self[field] = value
 
 
@@ -192,7 +196,7 @@ def load_run(directory: Path, expected_scene: str | None = None,
         raise FormatError(f"{meta_path.name}: {exc}") from exc
     else:
         if isinstance(meta, _JsonObject):
-            duplicates = meta.duplicate_fields.intersection(("playerExitCode", "playerTimedOut"))
+            duplicates = meta.duplicate_fields.keys() & {"playerExitCode", "playerTimedOut"}
             if duplicates:
                 fields = ", ".join(sorted(duplicates))
                 raise AmbiguousPlayerMetadata(f"{meta_path.name}: powtórzone pola wyniku procesu: {fields}")
@@ -226,6 +230,15 @@ def load_run(directory: Path, expected_scene: str | None = None,
     run = json.loads(run_path.read_text(encoding="utf-8-sig"), object_pairs_hook=_JsonObject)
     if run.get("format") != RUN_FORMAT:
         raise FormatError(f"run.json: format {run.get('format')!r} != {RUN_FORMAT!r}")
+    options = run.get("options")
+    previous_options = run.duplicate_fields.get("options")
+    if previous_options and any(
+        isinstance(entry, dict) and "warmupSeconds" in entry
+        for entry in [*previous_options, options]
+    ):
+        raise AmbiguousWarmup(f"{run_path}: powtórzone pole options zawierające options.warmupSeconds")
+    if isinstance(options, _JsonObject) and "warmupSeconds" in options.duplicate_fields:
+        raise AmbiguousWarmup(f"{run_path}: powtórzone pole options.warmupSeconds")
     if transition_scenes is not None and (
         not isinstance(transition_scenes, list)
         or not all(isinstance(name, str) and name.strip() for name in transition_scenes)
@@ -1064,7 +1077,7 @@ def main(argv: list[str] | None = None) -> int:
         if inputs != report_input_hashes(args.run_dir):
             raise FormatError("pliki pomiaru zmieniły się podczas przygotowania raportu")
         rep["inputs_sha256"] = inputs
-    except (AmbiguousPlayerMetadata, InvalidCsvWidth) as e:
+    except (AmbiguousPlayerMetadata, AmbiguousWarmup, InvalidCsvWidth) as e:
         print(f"pc_metrics: {e}", file=sys.stderr)
         rep = {
             "verdict": "INVALID",

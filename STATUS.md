@@ -7093,3 +7093,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: po zakończeniu audytu audio uzupełnić WYNIKI.md i opublikować `robocopy artifacts/codex-b983-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b983-s25 /E`.
 - Audio zaliczyło 726/726 w 222,76 s. Welch zgłosił skrócenie okna próbki testowej. Opublikowano WYNIKI.md, reproduktor i plansze przed/po. Centralna kopia ma zgodne SHA-256 18/18 plików i 13/13 działających odsyłaczy. Świeże kadry #12 UNVERIFIED. Kafle 0.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-b983-s25, potem odbiór High clear/overcast według WYNIKI.md w centralnych artefaktach zadania.
+
+## codex-b985-s25 · jednoznaczne okno pomiaru PC
+
+- Krok 1. Przeczytano zasady, raport rundy 301 i ADR 0266. HANDOVER, raporty i kod potwierdzają otwarte B-985. Parser zachowuje nazwy powtórzeń, lecz wybór okna bierze ostatnią wartość.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b985-s25/proba.py przed`.
+
+- Krok 2. Sonda bazowa na tym samym śladzie potwierdziła 4 przypadki PASS i 2 FAIL z powieloną deklaracją. Dane i planszę zapisano w artefaktach.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`.
+
+- Krok 3. Kontrola odczytu odrzuca powtórzenia pola i obiektu także przy --warmup. Dodano regresje publikacji JSON/MD oraz zachowania kontroli i opis wartości domyślnej. Testy rozgrzewki 33 zaliczone. Sonda po zmianie zwróciła INVALID/2 w 6 wariantach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Pełne testy PC i cztery testy GIS zakończyły się kodem 0, 929 zaliczonych.
+- Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q; Pop-Location`. Następnie audio przez test-audio.ps1.
+
+- Krok 5. Perf 298 zaliczonych, audio 726 zaliczonych. Audio zgłosiło jedno ostrzeżenie Welch w teście voice_qa. Oba zestawy zakończyły się kodem 0.
+- Następny krok: `Get-Content artifacts/codex-b985-s25/dowody/{przed,po}/pomiary.json` (oba etapy), obejrzeć PNG i zapisać WYNIKI.md.
+
+- Krok 6. Obejrzano obie plansze B-985 oraz archiwalne High clear i overcast. Sprawdzono zgodność 3/3 kompletów metryk kontrolnych oraz 6/6 diagnoz w stderr, JSON i Markdown. Raport i dowody skopiowano do centralnych artefaktów i zweryfikowano skróty kopii oraz odsyłacze.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b985-s25`, potem próba na zachowanym śladzie High/60 według WYNIKI.md. Kafle do odświeżenia: 0.
