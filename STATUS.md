@@ -7159,3 +7159,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## tile-bialystok-bacieczki-polnoc-s25 — 2026-12-11
 - Punkt startu `e5e740097`. Plan z commita ingestu `0f320154d` przeszedł CheckOnly: 15 plików, 590374930 B. Domyślna kolejka w bazie worktree pomija ten kafel.
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/stage-private.ps1` (prywatna kopia w `artifacts/bialystok-bacieczki-polnoc/offline`).
+- Staging zapisany i zweryfikowany ponownie: 15 plików, 590374930 B. Zapis izolowany w artifacts/bialystok-bacieczki-polnoc/offline. Przypięto NMT 2025 i trzy manifesty per kafel.
+- Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/build-region-private.ps1`.
