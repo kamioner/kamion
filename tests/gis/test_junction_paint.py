@@ -76,7 +76,7 @@ def test_no_stacked_crossings(qa):
 
 
 @pytest.mark.parametrize("reverse", [False, True])
-@pytest.mark.parametrize("control", ["mixed", "signal", "roundabout", "ambiguous", "outbound"])
+@pytest.mark.parametrize("control", ["mixed", "signal", "roundabout", "ambiguous", "outbound", "graph_only"])
 def test_stop_sign_and_line_on_the_same_inbound_arm(reverse, control):
     from roads import junctions, markings, network
     from roads.meshing import MeshBuf
@@ -99,6 +99,9 @@ def test_stop_sign_and_line_on_the_same_inbound_arm(reverse, control):
               {"kind": "highway=give_way", "osm_node": 41, "e": 0.0, "n": 15.0}]
     if control == "signal":
         points.append({"kind": "highway=traffic_signals", "osm_node": 51, "e": 0.0, "n": 0.0})
+    if control == "graph_only":
+        nodes[0]["feature"] = "highway=stop"
+        points = []
 
     net = network.load({"nodes": nodes, "edges": edges}, (0, 0))
     for c in net.chains:
@@ -129,6 +132,7 @@ def test_stop_sign_and_line_on_the_same_inbound_arm(reverse, control):
         "roundabout": (None, None, {"P-13"}, {"P-13"}),
         "ambiguous": ("B-20", "B-20", {"P-12"}, {"P-12"}),
         "outbound": (None, "A-7", None, {"P-13"}),
+        "graph_only": ("A-7", "A-7", {"P-12"}, {"P-12"}),
     }[control]
     if control == "roundabout":
         assert rep["junction_signs"] == {"A-7": 3, "C-12": 3}

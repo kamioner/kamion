@@ -1153,7 +1153,8 @@ def approach_line_kind(j, rank, maxrank, arm):
         return "P-14"
     if j.roundabout:
         return "P-13"
-    if stop_on_approach(j, arm, maxrank < rank < RANK["D"]):
+    minor = maxrank < rank < RANK["D"]
+    if stop_on_approach(j, arm, minor) or (j.stop_at_node and minor):
         return "P-12"
     if j.give_way or (rank > maxrank and maxrank <= RANK["G"]):
         return "P-13"

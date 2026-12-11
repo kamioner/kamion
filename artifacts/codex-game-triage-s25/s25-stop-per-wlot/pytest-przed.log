@@ -10,7 +10,7 @@ reverse = False, control = 'mixed'
         from roads import junctions, markings, network
         from roads.meshing import MeshBuf
         from streetscape import furniture
-    
+
         xy = [(0, 0), (-100, 0), (100, 0), (0, -100), (0, 100)]
         nodes = [{"id": f"n{i}", "x": x, "y": y} for i, (x, y) in enumerate(xy)]
         edges = []
@@ -25,7 +25,7 @@ reverse = False, control = 'mixed'
                   {"kind": "highway=give_way", "osm_node": 41, "e": 0.0, "n": 15.0}]
         if control == "signal":
             points.append({"kind": "highway=traffic_signals", "osm_node": 51, "e": 0.0, "n": 0.0})
-    
+
         net = network.load({"nodes": nodes, "edges": edges}, (0, 0))
         for c in net.chains:
             c.z, c.e = np.zeros_like(c.line.s), np.zeros_like(c.line.s)
@@ -34,12 +34,12 @@ reverse = False, control = 'mixed'
             next(c for c in net.chains if c.id == "c:e1").roundabout = True
         (j,) = junctions.build_junctions(net, points)
         network.assign_sides(net, [], built_up=True, trims=True)
-    
+
         pl = furniture.Placer(lambda e, n: np.zeros(np.shape(e)))
         rep = {}
         furniture.junction_signs(pl, net, [j], points, rep, set())
         signs = {j.arms[i].chain.id: code for i, code in getattr(j, "minor_signs", [])}
-    
+
         buf = MeshBuf()
         markings._build_markings(buf, net, [j], points, {})
         lines = {}
@@ -47,7 +47,7 @@ reverse = False, control = 'mixed'
             kind, _, chain = part.src.partition("@")
             if kind in {"P-12", "P-13", "P-14"}:
                 lines.setdefault(chain, set()).add(kind)
-    
+
 >       assert (signs.get("c:e3"), signs.get("c:e4"),
                 lines.get("c:e3"), lines.get("c:e4")) == {
             "mixed": ("B-20", "A-7", {"P-12"}, {"P-13"}),
@@ -56,7 +56,7 @@ reverse = False, control = 'mixed'
             "ambiguous": ("B-20", "B-20", {"P-12"}, {"P-12"}),
         }[control]
 E       AssertionError: assert ('B-20', 'B-2...2'}, {'P-12'}) == ('B-20', 'A-7...2'}, {'P-13'})
-E         
+E
 E         At index 1 diff: 'B-20' != 'A-7'
 E         Use -v to get more diff
 
@@ -71,7 +71,7 @@ reverse = True, control = 'mixed'
         from roads import junctions, markings, network
         from roads.meshing import MeshBuf
         from streetscape import furniture
-    
+
         xy = [(0, 0), (-100, 0), (100, 0), (0, -100), (0, 100)]
         nodes = [{"id": f"n{i}", "x": x, "y": y} for i, (x, y) in enumerate(xy)]
         edges = []
@@ -86,7 +86,7 @@ reverse = True, control = 'mixed'
                   {"kind": "highway=give_way", "osm_node": 41, "e": 0.0, "n": 15.0}]
         if control == "signal":
             points.append({"kind": "highway=traffic_signals", "osm_node": 51, "e": 0.0, "n": 0.0})
-    
+
         net = network.load({"nodes": nodes, "edges": edges}, (0, 0))
         for c in net.chains:
             c.z, c.e = np.zeros_like(c.line.s), np.zeros_like(c.line.s)
@@ -95,12 +95,12 @@ reverse = True, control = 'mixed'
             next(c for c in net.chains if c.id == "c:e1").roundabout = True
         (j,) = junctions.build_junctions(net, points)
         network.assign_sides(net, [], built_up=True, trims=True)
-    
+
         pl = furniture.Placer(lambda e, n: np.zeros(np.shape(e)))
         rep = {}
         furniture.junction_signs(pl, net, [j], points, rep, set())
         signs = {j.arms[i].chain.id: code for i, code in getattr(j, "minor_signs", [])}
-    
+
         buf = MeshBuf()
         markings._build_markings(buf, net, [j], points, {})
         lines = {}
@@ -108,7 +108,7 @@ reverse = True, control = 'mixed'
             kind, _, chain = part.src.partition("@")
             if kind in {"P-12", "P-13", "P-14"}:
                 lines.setdefault(chain, set()).add(kind)
-    
+
 >       assert (signs.get("c:e3"), signs.get("c:e4"),
                 lines.get("c:e3"), lines.get("c:e4")) == {
             "mixed": ("B-20", "A-7", {"P-12"}, {"P-13"}),
@@ -117,7 +117,7 @@ reverse = True, control = 'mixed'
             "ambiguous": ("B-20", "B-20", {"P-12"}, {"P-12"}),
         }[control]
 E       AssertionError: assert ('B-20', 'B-2...2'}, {'P-12'}) == ('B-20', 'A-7...2'}, {'P-13'})
-E         
+E
 E         At index 1 diff: 'B-20' != 'A-7'
 E         Use -v to get more diff
 

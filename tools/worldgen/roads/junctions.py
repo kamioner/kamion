@@ -115,15 +115,16 @@ class Junction:
     internal: list = field(default_factory=list)    # absorbed chains inside the cluster (their surface shapes the patch)
     compact: object = None                          # compact_roundabout.Spec when the junction is a whole roundabout
     stop_arms: set[tuple[str, str]] = field(default_factory=set)
+    stop_at_node: bool = False           # graph-only junction STOP historically affects markings
 
     @property
     def stop(self):
         """Summary for callers that inspect whether a junction has a STOP."""
-        return bool(self.stop_arms) or self.stop_fallback
+        return bool(self.stop_arms) or self.stop_fallback or self.stop_at_node
 
 
 STOP_SIGN_NEAR_M = 25.0     # existing ADR 0279 junction search radius
-STOP_AXIS_EPS_M = 0.02     # context coordinates rounded to cm, road graph to mm
+STOP_AXIS_EPS_M = 0.02     # WORKING_VALUE, allows for cm context and mm graph coordinate rounding
 
 
 def _assign_stops(net, juncs, points):
@@ -131,7 +132,7 @@ def _assign_stops(net, juncs, points):
     for j in juncs:
         for node in j.nodes:
             if net.nodes[node]["feature"] == "highway=stop":
-                j.stop_fallback = True
+                j.stop_at_node = True
                 j.notes.append(f"STOP {node}: UNVERIFIED approach at junction node")
 
     for p in points:
