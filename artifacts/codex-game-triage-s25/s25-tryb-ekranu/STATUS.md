@@ -23,3 +23,8 @@
 
 - Poprawka w EditMode Win64 `PcSettingsTests`: 36/36, w tym 6 nowych przypadków, kod 0. Dowód `po-editmode.log`.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting overcast -Width 1920 -Height 1080` i próba buildu gracza w tym samym slocie heavy.
+
+- DrivingLab High clear i overcast po zmianie zwróciły kod 1. Stosy mają tę samą pustą referencję danych pojazdu co na bazie. Liczba PNG z czterech wywołań: 
+0
+.
+- Następny krok: dokończyć `Unity.exe -batchmode -buildTarget Win64 -buildWindows64Player <tymczasowy>/Kamion.exe` pod trwającym slotem heavy.
