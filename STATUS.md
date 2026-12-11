@@ -7240,3 +7240,7 @@ Następnie po rozstrzygnięciu zakresu zapisu: pwsh -NoProfile -File artifacts/c
 ### bialystok-krywlany-olmonty — budżety bazowe
 77 passed w 120,32 s. Fizyczny worktree na C: wykluczony przez stage-tile.ps1 dla zapisu.
 Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/bialystok-krywlany-olmonty/inspect_inputs.py
+
+### bialystok-krywlany-olmonty — kontrola źródeł
+NMT 2049² bez luk, kotwica 145,66 m. PBF N–E 1615,77 m między węzłami wewnętrznymi. Kandydat trasy i kamery do sprawdzenia.
+Następnie: git worktree list | Select-String 'tile-bialystok-krywlany-olmonty'
