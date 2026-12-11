@@ -7162,3 +7162,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Testy montażu, N-2 i cztery wymagane pliki GIS: 356 zaliczonych w 227,72 s. Zapisano WYNIKI.md z kryteriami B-994, porównaniami High i krokiem lidera.
 - Następny krok: `Get-Content artifacts/codex-backlog-r306-s25/WYNIKI.md`, następnie opublikować raport i porównać SHA-256 lokalnej i centralnej kopii.
+
+- Krok 5. Opublikowano WYNIKI.md, sondę i dowody. SHA-256 zgodny dla 107/107 plików, sprawdzono 18 odsyłaczy raportu. Unity, import i generowanie świata po 0 uruchomień. Kafle do odświeżenia 0.
+- Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r306-s25/WYNIKI.md'`; po publikacji #12 zlecić B-994.
