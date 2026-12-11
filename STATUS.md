@@ -7235,3 +7235,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - codex-g-odbior-s25 — Fast-forward do 837fc0bbc, LOD0 OK
 - Następny krok pod heavy pwsh artifacts/build11-s25/measure.ps1 -Steps TruckBuild -SlotOwner codex-g-odbior-s25
+
+- codex-g-odbior-s25 — TRAKT i Curtainsider z meta 2/2
+- Następny krok pod heavy pwsh scripts/test.ps1 -Platform EditMode -BuildTarget Win64
