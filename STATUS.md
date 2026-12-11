@@ -7073,3 +7073,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Sonda na R16 regionu C potwierdziła 5 odrzuceń świeżego eksportu, 5 odrzuceń ponowienia i 10/10 zachowanych skrótów. Przy 1718 m CLI działa, a pełna trasa daje te same bajty i 30 kamer. Obejrzano PNG High clear i overcast z archiwalnymi kadrami i pomiarami przed/po.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Gate 3 i cztery wymagane pliki GIS zaliczyły razem 113/113 w 103,02 s.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
