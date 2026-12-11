@@ -7160,3 +7160,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Domyślna kolejka nie zawierała Skorup. Wyodrębniono plan i zaakceptowane rekordy z gałęzi ingest. CheckOnly zweryfikował 15 plików (605046035 B).
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-skorupy -Root (git rev-parse --show-toplevel) -Plan artifacts/bialystok-skorupy/wejscia`.
+
+- Krok 2. Staging skopiował i ponownie zweryfikował 15 plików (605046035 B). Katalogi derived, gugik i osm w worktree są fizyczne. Przypięto NMT 2025.
+- Następny krok: `$env:KAMION_OFFLINE='1'; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/wave_inputs.py artifacts/bialystok-skorupy/wejscia --tiles bialystok-skorupy --write; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/build_region.py --region bialystok-skorupy --offline-index`.
