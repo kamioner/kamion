@@ -4,3 +4,4 @@ Pobrano 14 zdjęć, lokalnie poza Git. Dalej: wgpy.cmd -B research/refs-bialysto
 Analiza sieci, oględziny 14 zdjęć i 20 okien ORTO. Testy 77/77. Dalej: wgpy.cmd -B research/refs-bialystok-pieczurki-grabowka/manifest.py
 Manifest i odciski SHA-256 gotowe. Dalej: Import-Csv research/refs-bialystok-pieczurki-grabowka/manifest.csv | Group-Object źródło
 README i drogi.csv gotowe. Dalej: git diff --check
+Raport częściowy i kontrola SHA 34/34. Dalej: Get-Content artifacts/research-bialystok-pieczurki-grabowka-s25/WYNIKI.md -Encoding utf8
