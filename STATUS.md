@@ -7232,3 +7232,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
+
+## codex-game-triage2-s25 · selekcja
+Baza 6de225885. Po wykluczeniu fali 1, decyzji i kafli wybrano B-163/190/155/156/157/188/189/191/146/167/168/144/185/193/141.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
