@@ -1,0 +1,11 @@
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-streaming-powrot-s25\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-streaming-powrot-s25\artifacts\codex-game-triage-s25\s25-streaming-powrot\baseline\logs\test-playmode-20261211-102326.log -buildTarget Win64 -runTests -testPlatform PlayMode -testResults C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-streaming-powrot-s25\artifacts\codex-game-triage-s25\s25-streaming-powrot\baseline\tests\playmode-20261211-102326.xml -testFilter Game.Tests.WorldStreamingPlayModeTests.DestroyWhileNeighbourWaits_ReleasesQueue
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 32420)
+PlayMode: 2 total, 0 passed, 2 failed, 0 inconclusive, 0 skipped (Failed(Child)), unity exit 2 -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-streaming-powrot-s25\artifacts\codex-game-triage-s25\s25-streaming-powrot\baseline\tests\playmode-20261211-102326.xml
+  FAILED Game.Tests.WorldStreamingPlayModeTests.DestroyWhileNeighbourWaits_ReleasesQueue(False):   destroying the owner must open the activation gate without a synchronous scene load
+  Expected: True
+  But was:  False
+
+  FAILED Game.Tests.WorldStreamingPlayModeTests.DestroyWhileNeighbourWaits_ReleasesQueue(True):   destroying the owner must open the activation gate without a synchronous scene load
+  Expected: True
+  But was:  False
+
