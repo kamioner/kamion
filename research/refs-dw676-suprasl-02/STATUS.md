@@ -1,2 +1,3 @@
 1. Bbox zgodny. Rejestr odwraca kolejność powiatów względem karty. Brak pliku ADR 0384 w tej rewizji. Następnie & $py research/refs-dw676-suprasl-02/osm.py
 2. Graf kierunkowy W–E i E–W znaleziony. Dalej & $py research/refs-dw676-suprasl-02/photos.py
+3. Commons 47 pozycji CC0 w bbox. Dalej & $py Data/raw/refs/refs-dw676-suprasl-02/dl.py 38 46
