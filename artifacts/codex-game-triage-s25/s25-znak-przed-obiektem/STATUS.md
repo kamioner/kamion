@@ -5,3 +5,6 @@
 
 - Poprawka `limit_signs.py` weryfikuje przyciętą stację względem granicy z grafu w kierunku jazdy. `pytest-po.log` potwierdza 87 zaliczonych testów z czterema bramkami. `delta.log` potwierdza identyczne instancje dla zwykłego dojazdu i próby z grafem Tykocina.
 - Następna komenda pod slotem heavy `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter NavRestriction0307Tests`.
+
+- W 81 istniejących raportach QA znaleziono 6 ograniczonych obiektów. Odtworzenie przycięcia ze stacji zapisanych wcześniej w QA potwierdziło 3 błędne kierunki na `bialystok-mickiewicza` i `dw669-wiadukt`. Korekta pomija wszystkie trzy (`audyt-kafli.log`, `delta-kafli.log`). Obejrzałem archiwalne ujęcia High clear/overcast z obu stron mostu w Tykocinie.
+- Następna komenda po EditMode `git status --short` i rozliczenie wyników Unity w `WYNIKI.md`.
