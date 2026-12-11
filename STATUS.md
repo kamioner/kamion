@@ -7169,3 +7169,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano ortofoto z grafem terenu 197347294 i pasma trzech portali. Są trzy dojazdy serwisowe. Wjazd zestawu i promień UNVERIFIED. Aktualny OSM rozdziela zachodni way DK19 i opisuje trzy pasy (1 na kierunek), przy dwóch ciągłych wstęgach ruchu widocznych w ortofoto 2024.
 - Następny krok: oczekujące pwsh -NoProfile -File artifacts/bialystok-dojlidy-stoczni/world-qa.ps1 przejmie slot heavy w kolejce FIFO.
+
+- Zweryfikowano trzy regionalne indeksy przez wave_inputs w prywatnym katalogu roboczym. Każdy z sąsiadów ma po dwa wspólne arkusze NMT o identycznym SHA. Statyczny preflight zapór wykazał jedną parę na way 700408617, którą model ResolveClosures przecina. Potwierdzenie Unity otwarte.
+- Następny krok: po przejęciu slotu przez pwsh -NoProfile -File artifacts/bialystok-dojlidy-stoczni/world-qa.ps1 sprawdzić check-route.log i build_world.log.

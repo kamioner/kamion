@@ -65,7 +65,10 @@ def main():
     r16 = ROOT / terrain["encoding"]["file"]
     assert terrain["samples"] == [2049, 2049] and terrain["missing_samples"] == 0
     assert sha256_of(r16) == terrain["sha256_r16"] and r16.stat().st_size == 2049**2 * 2
-    with rasterio.open(ROOT / ortho["file"]) as dataset:
+    ortho_path = ROOT / ortho["file"]
+    ortho_sha = sha256_of(ortho_path)
+    assert ortho_sha == ortho["sha256"]
+    with rasterio.open(ortho_path) as dataset:
         assert (dataset.width, dataset.height, dataset.count) == (8192, 8192, 3)
         assert tuple(dataset.bounds) == BOUNDS and dataset.crs.to_epsg() == 2180
         missing_ortho = int((dataset.dataset_mask() == 0).sum())
@@ -86,11 +89,11 @@ def main():
     world = DERIVED / "world"
     tiers = {"high": [], "low": []}
     for path in world.glob("chunk_*.glb"):
-        tiers["low" if "_low" in path.stem else "high"].append(path)
+        tiers["low" if path.name.endswith(".low.glb") else "high"].append(path)
     report = {
         "bbox": BOUNDS, "origin": region["origin"], "manifest_sha256": hashes,
-        "ortho": {"size": [8192, 8192], "bytes": (ROOT / ortho["file"]).stat().st_size,
-                  "missing_pixels": missing_ortho, "sha256": sha256_of(ROOT / ortho["file"])},
+        "ortho": {"size": [8192, 8192], "bytes": ortho_path.stat().st_size,
+                  "missing_pixels": missing_ortho, "sha256": ortho_sha},
         "terrain": terrain,
         "graph": {"nodes": len(nodes), "edges": len(edges), "length_m": round(sum(e["length_m"] for e in edges), 2)},
         "buildings": {"count": len(buildings), "height_sources": Counter(b["properties"]["height_source"] for b in buildings)},
@@ -100,6 +103,16 @@ def main():
                                  "edges_up_to_35_m": sorted(nearby, key=lambda e: e["distance_m"])},
         "glb": {k: {"chunks": len(v), "bytes": sum(p.stat().st_size for p in v)} for k, v in tiers.items()},
     }
+    world_manifest_path = REGION / "generated/world_manifest.json"
+    if world_manifest_path.exists():
+        manifest = read(world_manifest_path)
+        assert len(manifest["chunks"]) == len(tiers["high"]) == len(tiers["low"]) == 64
+        for chunk in manifest["chunks"]:
+            for entry in (chunk, chunk["low"], chunk["instances"]):
+                path = ROOT / entry["file"]
+                assert sha256_of(path) == entry["sha256"], path
+                if "bytes" in entry:
+                    assert path.stat().st_size == entry["bytes"], path
     route_path = REGION / "route_start.json"
     if route_path.exists():
         route = read(route_path)
@@ -110,3 +123,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
