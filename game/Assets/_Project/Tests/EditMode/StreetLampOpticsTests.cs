@@ -1,6 +1,9 @@
 using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using Game.Rendering;
+using Game.World;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -155,6 +158,173 @@ namespace Game.Tests
             Assert.IsTrue(qp.TryGet("Low", out var low)); Assert.IsFalse(low.lampPoolSpecular, "asset Low");
             Assert.AreEqual(4, low.lampPools, "asset Low: pool count unchanged");
             Assert.IsTrue(qp.TryGet("High", out var high)); Assert.IsTrue(high.lampPoolSpecular, "asset High");
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void BothTilesContributeInEitherPublicationOrder(bool reverse)
+        {
+            var a = new GameObject("Tile A");
+            var b = new GameObject("Tile B");
+            var lighting = new GameObject("Street lamp light pool");
+            var set = ScriptableObject.CreateInstance<WorldInstanceSet>();
+            var mesh = new Mesh();
+            try
+            {
+                var lamps = lighting.AddComponent<StreetLamps>();
+                mesh.bounds = new Bounds(Vector3.up * 4f, Vector3.up * 8f);
+                set.prototypes = new[] { new WorldInstanceSet.Prototype { name = "lamp_test", lods = new[] { mesh } } };
+                set.runs = new[] { new WorldInstanceSet.Run { count = 2 } };
+                set.matrices = new[] { Matrix4x4.identity, Matrix4x4.Translate(Vector3.forward * 20f) };
+                a.transform.position = Vector3.left * 10f;
+                b.transform.position = Vector3.right * 10f;
+                var first = reverse ? b : a;
+                var second = reverse ? a : b;
+                var firstSource = Publish(first, set);
+                lamps.RefreshLights(null);
+                TestContext.WriteLine("After first publication: " + StreetLamps.Diagnostics);
+                var secondSource = Publish(second, set);
+                lamps.RefreshLights(null);
+                TestContext.WriteLine("After second publication: " + StreetLamps.Diagnostics);
+                Assert.That(StreetLamps.Diagnostics, Does.Contain("heads 4,"));
+                secondSource.enabled = false;
+                lamps.RefreshLights(null);
+                Assert.That(StreetLamps.Diagnostics, Does.Contain("heads 2,"));
+                secondSource.enabled = true;
+                lamps.RefreshLights(null);
+                Assert.That(StreetLamps.Diagnostics, Does.Contain("heads 4,"));
+                firstSource.enabled = false;
+                secondSource.enabled = false;
+                lamps.RefreshLights(null);
+                Assert.That(StreetLamps.Diagnostics, Does.Contain("heads 0,"));
+            }
+            finally
+            {
+                Object.DestroyImmediate(a);
+                Object.DestroyImmediate(b);
+                Object.DestroyImmediate(lighting);
+                Object.DestroyImmediate(set);
+                Object.DestroyImmediate(mesh);
+            }
+        }
+
+        static WorldInstances Publish(GameObject tile, WorldInstanceSet set)
+        {
+            tile.SetActive(false);
+            var instances = tile.AddComponent<WorldInstances>();
+            instances.set = set;
+            tile.SetActive(true);
+            return instances;
+        }
+
+        [Test]
+        public void SharedNightPools_ApplyPcLimitsAndPreserveOpticsAcrossOffsets()
+        {
+            var originalTier = QualityProfileApplier.Current;
+            bool hadTier = QualityProfileApplier.HasCurrent;
+            float previousElevation = Mathf.Lerp(StreetLamps.SwitchOnStartDeg, StreetLamps.SwitchOnFullDeg, StreetLamps.On);
+            float previousOvercast = Mathf.InverseLerp(StreetLamps.NightFloorFarClearLux, StreetLamps.NightFloorFarOvercastLux,
+                StreetLamps.FarFloorShare * StreetLamps.NightFloorLux);
+            var a = new GameObject("Tile A");
+            var b = new GameObject("Tile B");
+            var lighting = new GameObject("Street lamp light pool and camera");
+            try
+            {
+                var camera = lighting.AddComponent<Camera>();
+                camera.enabled = false;
+                var lamps = lighting.AddComponent<StreetLamps>();
+                var sourceA = a.AddComponent<WorldInstances>();
+                var sourceB = b.AddComponent<WorldInstances>();
+                a.transform.position = Vector3.left * 10f;
+                b.transform.position = Vector3.right * 10f;
+                var eastSodium = new Vector4(1f, 0f, 1f, 1f);
+                var westLed = new Vector4(-1f, 0f, 0f, 1f);
+                var localHeads = Enumerable.Range(0, 10).Select(i => new Vector3(0f, 8f, i * 10f)).ToArray();
+                var aAxes = Enumerable.Repeat(eastSodium, localHeads.Length).ToArray();
+                var bAxes = Enumerable.Repeat(westLed, localHeads.Length).ToArray();
+                StreetLamps.SetHeads(sourceA, localHeads, aAxes, localHeads.Length);
+                StreetLamps.SetHeads(sourceB, localHeads, bAxes, localHeads.Length);
+                StreetLamps.SetSunElevation(-8f);
+                var profile = QualityProfile.Load();
+                Assert.IsTrue(profile.TryGet("High", out var high));
+                Assert.IsTrue(profile.TryGet("Low", out var low));
+                SetCurrentTier(PcGraphicsTiers.Overlay(high), true);
+
+                void CheckHigh(float x, float expectedA, float expectedB)
+                {
+                    camera.transform.position = new Vector3(x, 2f, 0f);
+                    lamps.RefreshLights(camera);
+                    TestContext.WriteLine($"Camera x={x}: {StreetLamps.Diagnostics}");
+                    Assert.That(StreetLamps.Diagnostics, Does.Contain("heads 20, pools 16, spots 6"));
+                    for (int i = 0; i < StreetLamps.PoolCount; i++)
+                    {
+                        var pos = StreetLamps.PoolPositions[i];
+                        Assert.That(pos.x, Is.EqualTo(expectedA).Or.EqualTo(expectedB));
+                        Assert.AreEqual(pos.x == expectedA ? eastSodium : westLed, StreetLamps.PoolAxes[i]);
+                    }
+                    var pools = StreetLamps.PoolPositions.Take(StreetLamps.PoolCount);
+                    Assert.That(pools.Any(pool => pool.x == expectedA && pool.w > 0f));
+                    Assert.That(pools.Any(pool => pool.x == expectedB && pool.w > 0f));
+                    var spots = lighting.GetComponentsInChildren<Light>().Where(light => light.enabled).ToArray();
+                    Assert.AreEqual(6, spots.Length);
+                    Assert.That(spots.Any(light => light.transform.position.x == expectedA));
+                    Assert.That(spots.Any(light => light.transform.position.x == expectedB));
+                    foreach (var spot in spots)
+                    {
+                        bool sodium = spot.transform.position.x == expectedA;
+                        var axis = Quaternion.AngleAxis(sodium ? StreetLamps.SpotTiltDeg : -StreetLamps.SpotTiltDeg, Vector3.forward) * Vector3.down;
+                        Assert.That(Vector3.Angle(spot.transform.forward, axis), Is.LessThan(0.1f));
+                        Assert.AreEqual(sodium ? StreetLamps.SodiumLightColor : StreetLamps.LedColour, spot.color);
+                        Assert.AreEqual(StreetLamps.SpotOuterDeg, spot.spotAngle);
+                    }
+                }
+
+                foreach (float x in new[] { -2f, 2f, -2f }) CheckHigh(x, -10f, 10f);
+                var offset = new Vector3(-256f, 0f, 0f);
+                a.transform.position += offset;
+                b.transform.position += offset;
+                CheckHigh(-254f, -266f, -246f);
+                // Republishing one tile updates its entries; the other source remains registered.
+                a.transform.position += Vector3.right * 2f;
+                StreetLamps.SetHeads(sourceA, localHeads, aAxes, localHeads.Length);
+                CheckHigh(-258f, -264f, -246f);
+
+                SetCurrentTier(PcGraphicsTiers.Overlay(low), true);
+                lamps.RefreshLights(camera);
+                TestContext.WriteLine("Low: " + StreetLamps.Diagnostics);
+                Assert.That(StreetLamps.Diagnostics, Does.Contain("heads 20, pools 8, spots 0"));
+                Assert.That(lighting.GetComponentsInChildren<Light>(), Is.Empty);
+
+                SetCurrentTier(PcGraphicsTiers.Overlay(high), true);
+                sourceA.enabled = false;
+                lamps.RefreshLights(camera);
+                TestContext.WriteLine("After disabling tile A: " + StreetLamps.Diagnostics);
+                Assert.That(StreetLamps.Diagnostics, Does.Contain("heads 10, pools 10, spots 6"));
+                for (int i = 0; i < StreetLamps.PoolCount; i++)
+                {
+                    Assert.AreEqual(-246f, StreetLamps.PoolPositions[i].x);
+                    Assert.AreEqual(westLed, StreetLamps.PoolAxes[i]);
+                }
+                sourceB.enabled = false;
+                lamps.RefreshLights(camera);
+                TestContext.WriteLine("After disabling tile B: " + StreetLamps.Diagnostics);
+                Assert.That(StreetLamps.Diagnostics, Does.Contain("heads 0, pools 0, spots 0"));
+                Assert.That(lighting.GetComponentsInChildren<Light>().All(light => !light.enabled));
+            }
+            finally
+            {
+                Object.DestroyImmediate(a);
+                Object.DestroyImmediate(b);
+                Object.DestroyImmediate(lighting);
+                SetCurrentTier(originalTier, hadTier);
+                StreetLamps.SetSunElevation(previousElevation, previousOvercast);
+            }
+        }
+
+        static void SetCurrentTier(QualityProfile.Tier tier, bool hasCurrent)
+        {
+            typeof(QualityProfileApplier).GetProperty(nameof(QualityProfileApplier.Current)).GetSetMethod(true).Invoke(null, new object[] { tier });
+            typeof(QualityProfileApplier).GetProperty(nameof(QualityProfileApplier.HasCurrent)).GetSetMethod(true).Invoke(null, new object[] { hasCurrent });
         }
     }
 }
