@@ -7238,3 +7238,4 @@ bialystok-starosielce-klepacze WIP 77/77 bazowo. Dalej: & 'C:\Users\matma\Docume
 bialystok-starosielce-klepacze WIP PBF: Niewodnicka maxweight=15. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/bialystok-starosielce-klepacze/offline.py --region bialystok-starosielce-klepacze --offline-index
 bialystok-starosielce-klepacze WIP 12 luk w pasie drogowym, dodany klucz główny dla build_region. Dalej: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/bialystok-starosielce-klepacze/offline.py --region bialystok-starosielce-klepacze --offline-index
 bialystok-starosielce-klepacze WIP build_region 166/169, 767 budynków. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-starosielce-klepacze-s25
+bialystok-starosielce-klepacze WIP 16 SHA, prywatna kopia w artifacts. Dalej po Acquire heavy: pwsh artifacts/bialystok-starosielce-klepacze/heavy.ps1
