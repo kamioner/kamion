@@ -18,3 +18,10 @@ for i,z,l in rows:
   print(i,[(j,u.get('highway'),u.get('access')) for j,u,r in rows if 'highway' in u and j!=i and set(l.coords)&set(r.coords)])
 print([(i,z.get('name')) for i,z,l in rows if z.get('oneway')=='yes' and z.get('highway')!='tertiary'])
 print([(i,z.get('bus_bay')) for i,z,l in rows if 'bus_bay' in z])
+with (p/'drogi.csv').open('w',encoding='utf8',newline='') as h:
+ w=csv.writer(h)
+ keys='highway name surface lanes turn:lanes oneway maxspeed maxspeed:forward maxspeed:backward maxweight maxheight hgv access'.split()
+ w.writerow(['id',*keys,'E1','N1','E2','N2','szew'])
+ for i,z,l in rows:
+  if l.geom_type=='LineString' and z.get('highway') in ('primary','secondary','tertiary','unclassified','residential','service','living_street'):
+   w.writerow([i,*[z.get(k,'') for k in keys],*l.coords[0],*l.coords[-1],l.intersection(b.boundary).wkt])
