@@ -7264,3 +7264,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### tile-bialystok-pieczurki-s25
 - Świat w stagingu, trasa 3272 m, 1636 punktów.
 - Następny krok: pwsh artifacts/bialystok-pieczurki/qa-local.ps1
+
+### tile-bialystok-pieczurki-s25
+- ADR 0367 i SHA produktów. Przekroczenia szacunku High 4/25, Low 7/25.
+- Następny krok: Get-Content artifacts/bialystok-pieczurki/results.txt
