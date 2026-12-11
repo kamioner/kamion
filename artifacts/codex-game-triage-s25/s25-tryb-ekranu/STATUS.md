@@ -41,3 +41,6 @@
 
 - Win64 Boot, PID 27136 przerwany w dialogu przy 15 s. 1280×720 → 1176×664 → restart 1280×720. Limit 60 → 75 → 75. Obejrzano boot.png i restart.png.
 - Następny krok na kopii `Kamion.exe -scene DrivingLab -tier High -shot_t 5 -quit_t 12`.
+
+- DrivingLab Win64 High przerwał inicjalizację pojazdu, obejrzano lab.png. Raport końcowy w WYNIKI.md. Pauza i pogoda UNVERIFIED.
+- Następny krok dla lidera na kompletnym projekcie pod slotem heavy `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting clear -Width 1920 -Height 1080`, potem overcast.
