@@ -7237,3 +7237,5 @@ R307 WIP — fast-forward do 6de225885, brak wcześniejszego raportu r307. Spraw
 Dalej: rg -n 'def ' scripts/map-audit-near.py
 R307 WIP — potwierdzono spadek 2 → 1 referencji w obu pogodach, obejrzano PNG.
 Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_map_audit_sheets.py
+R307 gotowe — B-995 po B-994, 254 testy zielone, brak kafli do odświeżenia.
+Dalej: Get-Content artifacts/codex-backlog-r307-s25/WYNIKI.md
