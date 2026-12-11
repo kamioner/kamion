@@ -7041,3 +7041,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b980-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r292-s25/dowody/sonda/kontrola/sbs-r292' artifacts/codex-b980-s25/dowody/sonda`.
 - Obejrzano cztery PNG High clear/overcast przed i po. CLI dał 18/18 odrzuceń świeżego eksportu oraz 18/18 odrzuceń przy ponowieniu bez zmiany SHA opublikowanych plików. Kontrola 6/6, wszystkie 48 porównań SHA plansz przed i po zgodne.
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+- Audio przez skrypt rundy 16 zaliczyło 726/726, kod 0 w 211,37 s. Welch zgłosił skrócenie okna dla krótkiej próbki testowej.
+- Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
