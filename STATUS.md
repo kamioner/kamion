@@ -7143,3 +7143,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Wznowiono pracę po restarcie i scalono main do codex-b990-s25 (`1b1d3023c`). Odnaleziono lokalne logi GIS, perf i audio oraz plansze obu pogód.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b990-s25/proba.ps1 -Etap po`, następnie powtórzyć testy GIS na scalonej gałęzi.
+
+- Krok 7. Po scaleniu powtórzono sondę High. Wynik 24/24, oba raporty oryginałów zachowały SHA-256 z pomiaru bazowego. Ponownie obejrzano plansze clear i overcast.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py tests/gis/test_light_metrics_*.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` (w PowerShell najpierw rozwinąć wzorzec z `Get-ChildItem`).
