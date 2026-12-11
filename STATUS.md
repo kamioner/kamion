@@ -7259,3 +7259,5 @@ Olmonty wznowienie, CheckOnly 15 OK.
 Dalej: pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-krywlany-olmonty -Root (Get-Location).Path
 Olmonty offline 146/154/755, Z 145.66 m, ORTO 8192².
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-krywlany-olmonty-s25
+Olmonty kontrola grafu, dodany kadr ronda, QA w tym samym slocie.
+Dalej po przydziale: & ./artifacts/bialystok-krywlany-olmonty/worker.ps1
