@@ -1,0 +1,1 @@
+- Potwierdzono bbox i 4 arkusze ORTO, brak pliku ADR 0365. Dalej: Get-Content Data/SourceManifests/wave-offline-orto-bialystok-bema.json
