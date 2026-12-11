@@ -7240,3 +7240,5 @@ Bramki GIS na bazie bez zmian gry: 77 PASS w 116,45 s.
 Następnie: rg -n 'CycleTrip|OfferPoseIsCurrent|SetCurrent|GameClock' game/Assets/_Project
 15 zleceń, 40 ścieżek źródeł, testów i metadanych. Sprawdzone 105 par bez kolizji, brak ID z pierwszej fali.
 Następnie: Get-ChildItem artifacts/codex-game-triage2-s25/zadania/*.md | Get-FileHash
+Raport i komplet 17 plików przekazane do artifacts/codex-game-triage2-s25, kopie zgodne SHA-256. Bez implementacji.
+Lider: Get-ChildItem C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage2-s25/zadania/*.md
