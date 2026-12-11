@@ -1,3 +1,4 @@
+using Game.Core;
 using Game.Gameplay;
 using Game.Rendering;
 using Game.Vehicle.Physics;
@@ -126,6 +127,33 @@ namespace Game.Tests
                 }
                 TestContext.WriteLine($"surface={kind?.ToString() ?? "untagged"} wetness=[{string.Join(", ", inputs)}] friction=[{string.Join(", ", scales)}]");
                 Assert.That(scales, Is.EqualTo(expected));
+            }
+            finally
+            {
+                WorldAtmosphere.WetOverride = previousOverride;
+                Shader.SetGlobalVector("_KamionWet", previousShader);
+                Object.DestroyImmediate(preset);
+            }
+        }
+
+        [Test]
+        public void RoadWetness_ResetsWhenTheWeatherSceneCloses()
+        {
+            Assert.That(RoadWetness.Value, Is.Zero);
+            var previousOverride = WorldAtmosphere.WetOverride;
+            var previousShader = Shader.GetGlobalVector("_KamionWet");
+            var preset = LightingPreset.CreateOvercast();
+            try
+            {
+                WorldAtmosphere.WetOverride = null;
+                preset.wetness = 1f;
+                var environment = new GameObject("B-183 wet scene").AddComponent<EnvironmentLighting>();
+                environment.presets = new[] { preset };
+                environment.Apply();
+                Assert.That(RoadWetness.Value, Is.EqualTo(1f));
+
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                Assert.That(RoadWetness.Value, Is.Zero);
             }
             finally
             {

@@ -23,3 +23,6 @@
 
 - Bazowe hamowanie po poprawieniu testu: 1 próba zaliczona i oczekiwany błąd mokrego asfaltu. Obie drogi i odczyty poszczególnych kół zapisano w baseline-brake.log.
 - Następnie: po połączeniu sygnału pogody z kontaktem uruchomić `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RouteGroundTests` pod slotem heavy.
+
+- Game.Core przechowuje bieżącą wilgotność drogi. Kontakt interpoluje skalę oznaczonego suchego asfaltu po odczycie właściwości z cache. Dodano sprawdzenie resetu przy zamknięciu sceny.
+- Następnie: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RouteGroundTests` pod slotem heavy.
