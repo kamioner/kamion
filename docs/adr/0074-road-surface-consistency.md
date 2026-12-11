@@ -76,6 +76,9 @@ słupy) się zgadzają; każda była poprawna „sama w sobie”.
   niedostępny lub wadliwy, zapisuje ujęcia drogowe z panelami gry i ortofoto oraz adnotacją, przetwarza
   pozostałe kamery i zwraca kod 1. Diagnostyka wskazuje plik, a przy błędzie wpisu także numer wiersza.
   Widoki pionowe działają bez indeksu. Poprawny pusty indeks oznacza brak dopasowań.
+- `montage` odrzuca indeks Mapillary z powtórzonym kluczem w obiekcie JSONL (B-977), także przy
+  identycznych wartościach. Sprawdza klucze podczas dekodowania, przed kwalifikacją rekordu.
+  Stosuje obsługę wadliwego indeksu i wskazuje ścieżkę, numer wiersza oraz klucz.
 - `montage` usuwa sprzeczne wpisy jednego ID Mapillary przed wyborem zdjęć (B-972). Liczbowe ID i jego
   zapis tekstowy oznaczają to samo zdjęcie. Identyczne rekordy są scalane. Konflikt daje kod 1,
   ścieżkę indeksu, ID i numery wierszy. Ujęcie drogowe w zasięgu odrzuconej referencji zachowuje

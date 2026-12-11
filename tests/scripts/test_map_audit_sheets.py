@@ -1256,6 +1256,10 @@ def test_montage_excludes_conflicting_mapillary_id(changes, tmp_path, monkeypatc
         (b"\xff\n", "utf-8"),
         (b"[]\n", "expected a JSON object"),
         (b'{"id":"photo","compass_angle":0}\n', "lat must be a finite number"),
+        (b'{"id":"other","compass_angle":180,"compass_angle":0}\n', "duplicate key 'compass_angle'"),
+        (b'{"id":"other","compass_angle":0,"compass_angle":180}\n', "duplicate key 'compass_angle'"),
+        (b'{"id":"other","compass_angle":0,"compass_angle":0}\n', "duplicate key 'compass_angle'"),
+        (b'{"is_pano":true,"author":"A","author":"A"}\n', "duplicate key 'author'"),
     ],
 )
 def test_montage_keeps_road_and_top_when_reference_index_fails(
