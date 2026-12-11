@@ -7139,4 +7139,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 ## codex-b992-s25 · B-992
 - Krok 1. Przeczytano zasady, raport rundy 304 i ADR 0240. HANDOVER, raporty i historia kodu potwierdzają otwarte B-992. Selekcja audytu nadal dopuszcza dwa węzły LOD0 o tej samej nazwie.
-- Następny krok: `pwsh -NoProfile -File artifacts/codex-b992-s25/proba.ps1 -Etap przed` na GLB z rundy 304 i bibliotece repozytorium.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b992-s25/proba.py przed` na GLB z rundy 304 i bibliotece repozytorium.
+
+- Krok 2. Próba bazowa potwierdziła sześć zaliczonych przebiegów z kolizją (3 warianty, oba tryby). Każdy opublikował dwa wiersze z jednym ID. Kontrole dały kod 0 i dwa wiersze. Zapisano JSON w artefaktach zadania.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py`.
