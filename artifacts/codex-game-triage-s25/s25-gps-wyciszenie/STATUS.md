@@ -11,3 +11,6 @@
 
 - Krok 4. Przeniesiono tymczasową pamięć Library na C: i ponowiono próbę. NUnit projektu nie udostępnia `Assert.Multiple` (CS0117). Zastąpiono go zwykłymi asercjami po zapisie wszystkich próbek.
 - Następna komenda pod slotem heavy to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter NavVoicePlayer0328Tests`, następnie VQA High clear i overcast na nadal bazowym odtwarzaczu.
+
+- Krok 5. Bazowy EditMode Win64 na `1e33899e6` (kod odtwarzacza jak w `fc8c85a75`): 9/14 zielonych, 5 oczekiwanych czerwonych, 0 pominiętych. VQA High w obu pogodach przerwał brak prefabrykatu TRAKT (GUID `4cd4c98f4f348194ea87e419fbf570d6`), bez PNG. Logi zapisane.
+- Następna komenda po poprawce warunku w `NavVoicePlayer.Step` to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter NavVoicePlayer0328Tests` pod slotem heavy.
