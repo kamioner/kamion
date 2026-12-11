@@ -1,0 +1,53 @@
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\artifacts\codex-game-triage-s25\s25-faza-wycieraczek\logs\test-playmode-20261211-101942.log -buildTarget Win64 -runTests -testPlatform PlayMode -testResults C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\artifacts\codex-game-triage-s25\s25-faza-wycieraczek\tests\playmode-20261211-101942.xml -testFilter CabMechanismsPlayModeTests
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 24968)
+PlayMode: 3 total, 0 passed, 3 failed, 0 inconclusive, 0 skipped (Failed(Child)), unity exit 2 -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\artifacts\codex-game-triage-s25\s25-faza-wycieraczek\tests\playmode-20261211-101942.xml
+  FAILED Game.Tests.CabMechanismsPlayModeTests.DrivingLab_ServiceBrakePlaysSporadicallyInBothPerspectives: Unhandled log message: '[Exception] NullReferenceException: Object reference not set to an instance of an object'. Use UnityEngine.TestTools.LogAssert.Expect
+  FAILED Game.Tests.CabMechanismsPlayModeTests.DrivingLab_WindscreenUsesBladePhaseOnEveryLod_WithoutGc: Unhandled log message: '[Exception] NullReferenceException: Object reference not set to an instance of an object'. Use UnityEngine.TestTools.LogAssert.Expect
+  FAILED Game.Tests.CabMechanismsPlayModeTests.DrivingLab_WiperEventsShareTheVisualClock_AndAllocateNothing: Unhandled log message: '[Exception] NullReferenceException: Object reference not set to an instance of an object'. Use UnityEngine.TestTools.LogAssert.Expect
+script exit=1
+Game.Tests.CabMechanismsPlayModeTests.DrivingLab_ServiceBrakePlaysSporadicallyInBothPerspectives Failed
+Unhandled log message: '[Exception] NullReferenceException: Object reference not set to an instance of an object'. Use UnityEngine.TestTools.LogAssert.Expect
+Game.Vehicle.Runtime.VehicleBody.Initialize (Game.Vehicle.Runtime.VehicleDataAsset d) (at Assets/_Project/Vehicle/Runtime/VehicleBody.cs:92)
+Game.Gameplay.DrivingLabBootstrap.Awake () (at Assets/_Project/Gameplay/DrivingLabBootstrap.cs:124)
+Creating missing Rigidbody component for VehicleBody in Placeholder for referenced MonoBehaviour in Prefab instance (54).
+[RQ_PIPELINE] scale=1 fsrSharpness=0,75 fsrOverride=True cascades=3 shadowResolution=2048 shadowDistance=100 bias=0,4/0,3 splits=(0.20, 0.55)
+[QUALITY_STATE] tier=High cameraDither=False skyDitherOff=1 glassShadowBias=0,08
+NullReferenceException: Object reference not set to an instance of an object
+Game.Vehicle.Runtime.VehicleBody.Initialize (Game.Vehicle.Runtime.VehicleDataAsset d) (at Assets/_Project/Vehicle/Runtime/VehicleBody.cs:92)
+Game.Gameplay.DrivingLabBootstrap.Awake () (at Assets/_Project/Gameplay/DrivingLabBootstrap.cs:124)
+
+Problem detected while opening the Scene file: 'Assets/_Project/World/Scenes/DrivingLab.unity'.
+Check the following logs for more details.
+Prefab instance problem. Missing Prefab Asset: 'Tractor4x2_TRAKT (Missing Prefab with guid: 4cd4c98f4f348194ea87e419fbf570d6)'
+[CONTROLS] pc-input installed schema=1 overrides=no
+Game.Tests.CabMechanismsPlayModeTests.DrivingLab_WindscreenUsesBladePhaseOnEveryLod_WithoutGc Failed
+Unhandled log message: '[Exception] NullReferenceException: Object reference not set to an instance of an object'. Use UnityEngine.TestTools.LogAssert.Expect
+Game.Vehicle.Runtime.VehicleBody.Initialize (Game.Vehicle.Runtime.VehicleDataAsset d) (at Assets/_Project/Vehicle/Runtime/VehicleBody.cs:92)
+Game.Gameplay.DrivingLabBootstrap.Awake () (at Assets/_Project/Gameplay/DrivingLabBootstrap.cs:124)
+Creating missing Rigidbody component for VehicleBody in Placeholder for referenced MonoBehaviour in Prefab instance (54).
+[RQ_PIPELINE] scale=1 fsrSharpness=0,75 fsrOverride=True cascades=3 shadowResolution=2048 shadowDistance=100 bias=0,4/0,3 splits=(0.20, 0.55)
+[QUALITY_STATE] tier=High cameraDither=False skyDitherOff=1 glassShadowBias=0,08
+NullReferenceException: Object reference not set to an instance of an object
+Game.Vehicle.Runtime.VehicleBody.Initialize (Game.Vehicle.Runtime.VehicleDataAsset d) (at Assets/_Project/Vehicle/Runtime/VehicleBody.cs:92)
+Game.Gameplay.DrivingLabBootstrap.Awake () (at Assets/_Project/Gameplay/DrivingLabBootstrap.cs:124)
+
+Problem detected while opening the Scene file: 'Assets/_Project/World/Scenes/DrivingLab.unity'.
+Check the following logs for more details.
+Prefab instance problem. Missing Prefab Asset: 'Tractor4x2_TRAKT (Missing Prefab with guid: 4cd4c98f4f348194ea87e419fbf570d6)'
+[CONTROLS] pc-input installed schema=1 overrides=no
+Game.Tests.CabMechanismsPlayModeTests.DrivingLab_WiperEventsShareTheVisualClock_AndAllocateNothing Failed
+Unhandled log message: '[Exception] NullReferenceException: Object reference not set to an instance of an object'. Use UnityEngine.TestTools.LogAssert.Expect
+Game.Vehicle.Runtime.VehicleBody.Initialize (Game.Vehicle.Runtime.VehicleDataAsset d) (at Assets/_Project/Vehicle/Runtime/VehicleBody.cs:92)
+Game.Gameplay.DrivingLabBootstrap.Awake () (at Assets/_Project/Gameplay/DrivingLabBootstrap.cs:124)
+Creating missing Rigidbody component for VehicleBody in Placeholder for referenced MonoBehaviour in Prefab instance (54).
+[RQ_PIPELINE] scale=1 fsrSharpness=0,75 fsrOverride=True cascades=3 shadowResolution=2048 shadowDistance=100 bias=0,4/0,3 splits=(0.20, 0.55)
+[QUALITY_STATE] tier=High cameraDither=False skyDitherOff=1 glassShadowBias=0,08
+NullReferenceException: Object reference not set to an instance of an object
+Game.Vehicle.Runtime.VehicleBody.Initialize (Game.Vehicle.Runtime.VehicleDataAsset d) (at Assets/_Project/Vehicle/Runtime/VehicleBody.cs:92)
+Game.Gameplay.DrivingLabBootstrap.Awake () (at Assets/_Project/Gameplay/DrivingLabBootstrap.cs:124)
+
+Problem detected while opening the Scene file: 'Assets/_Project/World/Scenes/DrivingLab.unity'.
+Check the following logs for more details.
+Prefab instance problem. Missing Prefab Asset: 'Tractor4x2_TRAKT (Missing Prefab with guid: 4cd4c98f4f348194ea87e419fbf570d6)'
+[CONTROLS] pc-input installed schema=1 overrides=no
+Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml

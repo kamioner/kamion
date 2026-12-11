@@ -24,3 +24,6 @@
 
 - Wykonano próby VQA po zmianie dla obu oświetleń. Kod i ścieżka w visual-after.log.
 - Następny krok. pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter CabMechanismsPlayModeTests.
+
+- Próba DrivingLab. PlayMode: 3 total, 0 passed, 3 failed, 0 inconclusive, 0 skipped (Failed(Child)), unity exit 2 -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\artifacts\codex-game-triage-s25\s25-faza-wycieraczek\tests\playmode-20261211-101942.xml. Szczegóły w playmode.log.
+- Następny krok. & $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py.
