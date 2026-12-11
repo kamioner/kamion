@@ -271,7 +271,7 @@ namespace Game.Tests
                 float released = AudioMixLevels.VoiceDuck01;
                 float silentGain = AudioMixLevels.DuckGain;
                 float silentVolume = p.Source.volume;
-                int queuedWhileSilent = p.Queue.Count;
+                bool activeWhileSilent = p.Speaking || p.Pending != null || p.Queue.Count > 0;
 
                 AudioMixLevels.Set(1f, engine, ambient, audibleUi);
                 AudioMixLevels.SetGpsVoice(true);
@@ -286,25 +286,18 @@ namespace Game.Tests
 
                 TestContext.WriteLine(System.FormattableString.Invariant(
                     $"B-232 control={control} silentAtStart={silenceBeforeAnnouncement} duck=[{started:F4}, {halfRelease:F4}, {released:F4}, {halfAttack:F4}, {restored:F4}] gain=[{silentGain:F4}, {audibleGain:F4}]"));
-                Assert.Multiple(() =>
+                Assert.AreEqual(silenceBeforeAnnouncement ? 0f : 1f, started, "end of initial attack");
+                Assert.AreEqual(silenceBeforeAnnouncement ? 0f : 0.5f, halfRelease, 1e-5f, "middle of release");
+                Assert.AreEqual(0f, released, "end of release");
+                Assert.AreEqual(1f, silentGain, "full engine / ambient gain at zero duck");
+                Assert.AreEqual(control != "GPS off", activeWhileSilent, "only the GPS switch clears the announcement");
+                if (control != "Master" && control != "GPS off")
                 {
-                    Assert.AreEqual(silenceBeforeAnnouncement ? 0f : 1f, started, "end of initial attack");
-                    Assert.AreEqual(silenceBeforeAnnouncement ? 0f : 0.5f, halfRelease, 1e-5f, "middle of release");
-                    Assert.AreEqual(0f, released, "end of release");
-                    Assert.AreEqual(1f, silentGain, "full engine / ambient gain at zero duck");
-                    if (control == "GPS off")
-                    {
-                        Assert.AreEqual(0, queuedWhileSilent, "GPS switch clears the announcement");
-                    }
-                    else
-                    {
-                        if (control != "Master") Assert.AreEqual(0f, silentVolume, "voice source is silent");
-                        Assert.Greater(queuedWhileSilent, 0, "volume changes leave the announcement in progress");
-                    }
-                    Assert.AreEqual(0.5f, halfAttack, 1e-5f, "middle of attack after restoration");
-                    Assert.AreEqual(1f, restored, "end of attack after restoration");
-                    Assert.AreEqual(1f - AudioMixLevels.DuckDepth, audibleGain);
-                });
+                    Assert.AreEqual(0f, silentVolume, "voice source is silent");
+                }
+                Assert.AreEqual(0.5f, halfAttack, 1e-5f, "middle of attack after restoration");
+                Assert.AreEqual(1f, restored, "end of attack after restoration");
+                Assert.AreEqual(1f - AudioMixLevels.DuckDepth, audibleGain);
             }
             finally
             {

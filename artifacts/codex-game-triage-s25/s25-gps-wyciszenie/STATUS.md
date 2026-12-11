@@ -8,3 +8,6 @@
 
 - Krok 3. Na kodzie `fc8c85a75` próba .NET z atrapami audio i banku odtworzyła błąd. Przy UI 0 w 150 ms oraz 400 ms po wyciszeniu w trakcie, `VoiceDuck01=1` i `DuckGain=0,5`. Przebieg w `slad-przed.txt`. Pierwszy proces Unity przerwano przy 0 B wolnego na D:, przed zakończeniem pierwszego importu. Slot zwolniono.
 - Następna komenda po przeniesieniu tymczasowej pamięci Library na C: to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter NavVoicePlayer0328Tests` pod slotem heavy.
+
+- Krok 4. Przeniesiono tymczasową pamięć Library na C: i ponowiono próbę. NUnit projektu nie udostępnia `Assert.Multiple` (CS0117). Zastąpiono go zwykłymi asercjami po zapisie wszystkich próbek.
+- Następna komenda pod slotem heavy to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter NavVoicePlayer0328Tests`, następnie VQA High clear i overcast na nadal bazowym odtwarzaczu.
