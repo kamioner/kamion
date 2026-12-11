@@ -19,3 +19,4 @@
 - PlayMode Win64 3 PASS, 4 pominięte bez DK65. Dalej pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter Game.Tests.StreamingWorkSchedulingTests
 - EditMode 18/18 PASS. Dalej pwsh scripts/visual-qa.ps1 -Scene Boot -Pc -BuildTarget Win64 -Tier High -Lighting clear -OutputDir $d/final-clear oraz overcast
 - VQA Boot High przed i po identyczne, widać planszę kontrolną bez UI. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+- Bramki 77 PASS w 110,24 s po scaleniu. Dalej git diff --check 837fc0bbc HEAD -- game i zapis WYNIKI.md
