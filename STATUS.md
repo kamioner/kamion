@@ -7134,3 +7134,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wdrożono jawne tryby i walidację składni przed pomiarem. Dodano regresje dla kodu 2, błędów na stderr, stanu raportu i działania `scan --top`.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-b990-s25/proba.ps1 -Etap po`. Potem testy CLI, GIS, perf i audio.
+
+- Krok 4. Po poprawce potwierdzono 24/24 spodziewane wyniki, w tym 18 błędów użycia z kodem 2 i zachowaniem raportu. SHA-256 obu raportów oryginałów są identyczne przed i po.
+- Następny krok po testach: `Get-Content artifacts/codex-b990-s25/dowody/pytest-*-kod.txt`.
