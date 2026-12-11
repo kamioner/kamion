@@ -6,3 +6,5 @@ PBF 261108. Wyciąg obejmuje 371 linii oraz 165 punktów. Kopia miejska bez prze
 Dalej: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/research-bialystok-starosielce-zachod-s25/get.py` (WMS).
 Obejrzano 32 kadry Mapillary i 16 wycinków GUGiK, zapisano manifest i SHA-256.
 Dalej: `Import-Csv research/refs-bialystok-starosielce-zachod/drogi.csv | Where-Object junction` oraz analiza BDOT.
+BDOT10k obejmuje 1740 środków obwiedni. Dodano 17 relacji ograniczeń i 4 wycinki, razem 52 kadry.
+Dalej: `Import-Csv research/refs-bialystok-starosielce-zachod/relacje.csv | Group-Object restriction` i kontrola wjazdów.
