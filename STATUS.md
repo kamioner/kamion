@@ -7241,3 +7241,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Antoniuk: Kontrola trasy S–E OK, 38 węzłów
 - Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-antoniuk-s25`
+
+- Antoniuk: Wygenerowano świat z kontekstem i ograniczeniami
+- Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region bialystok-antoniuk`
