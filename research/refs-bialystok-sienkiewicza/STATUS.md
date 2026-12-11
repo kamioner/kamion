@@ -2,3 +2,5 @@
 Następnie: Get-Content research/refs-bialystok-sienkiewicza/osie.csv -First 3
 38 kadrów CC0 oraz 9 par ortofoto i OSM
 Następnie: Import-Csv research/refs-bialystok-sienkiewicza/manifest.csv | Group-Object najbliższa_oś
+Trasa 32 waye, role 50 relacji, porównanie UM i bramy
+Następnie: Import-Csv research/refs-bialystok-sienkiewicza/przejazd.csv
