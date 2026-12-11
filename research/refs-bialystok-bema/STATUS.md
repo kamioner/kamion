@@ -1,0 +1,5 @@
+- Potwierdzono bbox i 4 arkusze ORTO, brak pliku ADR 0365. Dalej: Get-Content Data/SourceManifests/wave-offline-orto-bialystok-bema.json
+- PBF 1764 ways i 782 punkty, odczyt 105 miejskich osi. Dalej: Import-Csv research/refs-bialystok-bema/drogi.csv | Group-Object highway
+- Zweryfikowano 55 kadrów i ich SHA256. Dalej: Import-Csv research/refs-bialystok-bema/manifest.csv | Group-Object licencja
+- Porównanie 24 pól ORTO, trzy dojazdy, osiem kamer i 77 zielonych testów. Dalej: Get-Content artifacts/research-bialystok-bema-s25/testy.txt -Tail 1
+- Raport końcowy i kontrola różnic. Dalej dla lidera: Get-Content artifacts/research-bialystok-bema-s25/WYNIKI.md -Encoding utf8
