@@ -7055,3 +7055,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-982 odtworzono na kopii danych regionu C. Pięć skróconych tras daje kod 0 w pierwszym eksporcie i przy ponowieniu. W każdym ponowieniu podmieniono oba kontrolne JSON-y. Obejrzano obie plansze PNG.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Eksport Gate 3 i cztery wymagane bramki budżetowe GIS zaliczyły 106/106 testów w 90,37 s, kod 0. Zapisano log i kod wyjścia.
+- Następny krok: `Get-Content artifacts/codex-backlog-r299-s25/WYNIKI.md -Encoding utf8`, następnie publikacja i kontrola kopii centralnej.
