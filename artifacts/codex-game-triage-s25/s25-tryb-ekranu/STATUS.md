@@ -2,3 +2,6 @@
 
 - Baza bieżącego main przypięta do `48a16e20fd73b1d8ef07158a6e3c6cee156b8a2c`. Na bazie `Apply` podaje pełne `Pending` do `Commit` przed `OpenConfirm`; `KeepDisplay` nie wykonuje zapisu.
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-tryb-ekranu`, a pod slotem `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting clear`.
+
+- Próba dwuprocesowa na kodzie bazowym i pliku tymczasowym odtworzyła B-162. W trakcie odliczania plik zawierał `windowed 1280×720` i limit 75, a kolejny proces uruchomił ten tryb. Adaptery ekranu i JSON zastąpiono atrapami .NET. Dowód `bazowy-repro.log`.
+- Następny krok: dokończyć `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter PcSettingsTests` i Visual QA przed zmianą pod trwającym slotem heavy.
