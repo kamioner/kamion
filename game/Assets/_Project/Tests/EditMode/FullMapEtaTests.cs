@@ -1,6 +1,8 @@
 using System;
+using System.IO;
 using System.Reflection;
 using Game.Core.Navigation;
+using Game.World.Streaming;
 using NUnit.Framework;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -20,7 +22,6 @@ namespace Game.Tests
         {
             // Game.UI is not a direct dependency of the EditMode assembly.
             Type navType = Type.GetType("Game.UI.Navigation.NavigationService, Game.UI", true);
-            Type mapType = Type.GetType("Game.UI.Navigation.FullMapView, Game.UI", true);
             Type tripType = Type.GetType("Game.UI.Navigation.NavTrip, Game.UI", true);
             Type dataType = Type.GetType("Game.UI.Navigation.NavTripData, Game.UI", true);
             Type eventType = Type.GetType("UnityEngine.EventSystems.EventSystem, UnityEngine.UI", true);
@@ -39,10 +40,9 @@ namespace Game.Tests
             SetPin("HasPin", true);
             SetPin("Pin", m_Path.Points[1]);
             SetPin("PinOnRoad", m_Path.Points[1]);
-            m_Map = (Component)mapType.GetMethod("Create").Invoke(null, new object[] { m_Nav, null });
+            CreateMap();
             if (existingEvents == null) m_AddedEvents = (Component)Object.FindAnyObjectByType(eventType);
-            m_Sub = (Component)mapType.GetField("m_Sub", Instance).GetValue(m_Map);
-            SetField(m_Map, "m_Visible", true);
+            Invoke(m_Map, "SetVisible", true);
         }
 
         [TearDown]
@@ -113,6 +113,96 @@ namespace Game.Tests
             Assert.That(Subtitle, Is.Empty);
         }
 
+        [Test, Explicit("Corridor map PNGs from navigation resources, run on demand with graphics")]
+        public void CaptureCorridorAtFixedZoom()
+        {
+            const string region = "bialystok-kleeberga";
+            var graph = TileGraph.LoadDefault();
+            var origin = graph.Tiles[graph.IndexOf(region)];
+            var catalogType = Type.GetType("Game.UI.Navigation.NavTripsData, Game.UI", true);
+            var catalog = catalogType.GetMethod("LoadDefault").Invoke(null, null);
+            var data = Invoke(catalog, "Find", "tykocin");
+            Type tripType = Type.GetType("Game.UI.Navigation.NavTrip, Game.UI", true);
+            Func<string, (bool, double, double)> anchor = id =>
+            {
+                int i = graph.IndexOf(id);
+                return i < 0 ? (false, 0d, 0d) : (true, graph.Tiles[i].anchorX, graph.Tiles[i].anchorY);
+            };
+            object trip = Activator.CreateInstance(tripType, data, anchor, false);
+            var tiles = (string[])data.GetType().GetField("tiles").GetValue(data);
+            var joins = (Array)data.GetType().GetField("joins").GetValue(data);
+            object entry = joins.GetValue(Array.IndexOf(tiles, region) - 1);
+            Type entryType = entry.GetType();
+            var start = new Vector2((float)((double)entryType.GetField("x").GetValue(entry) - origin.anchorX),
+                (float)((double)entryType.GetField("y").GetValue(entry) - origin.anchorY));
+            start += 10f * (Vector2)tripType.GetMethod("SideDir").Invoke(null, new[] { entryType.GetField("side").GetValue(entry) });
+            SetField(m_Nav, "regionId", region);
+            Invoke(m_Nav, "Init");
+            Invoke(m_Nav, "StepForTest", start, 270f, 0f, 0f);
+            Invoke(m_Nav, "StartTrip", trip, origin.anchorX, origin.anchorY, false);
+            Invoke(m_Nav, "StepTripForTest", 1000);
+            var path = (RoutePath)m_Nav.GetType().GetProperty("Path").GetValue(m_Nav);
+            Assert.That(path.Length, Is.GreaterThan(1000f));
+
+            var cameraObject = new GameObject("CorridorMapCapture");
+            var camera = cameraObject.AddComponent<Camera>();
+            var target = new RenderTexture(960, 540, 24);
+            camera.targetTexture = target;
+            try
+            {
+                Object.DestroyImmediate(m_Map.gameObject);
+                CreateMap(camera);
+                StepAlong(path, 100f);
+                Invoke(m_Map, "Open");
+                Invoke(m_Map, "OverrideScreen", new Vector2(960, 540), new Rect(0, 0, 960, 540), 96f);
+                Invoke(m_Map, "ZoomBy", 1f / (1.6f * 1.6f));
+                float zoom = (float)m_Map.GetType().GetProperty("Zoom").GetValue(m_Map);
+                string first = CaptureProgress(camera, path, 100f);
+                string second = CaptureProgress(camera, path, 1000f);
+                Assert.That(second, Is.Not.EqualTo(first));
+                Assert.That(m_Map.GetType().GetProperty("Zoom").GetValue(m_Map), Is.EqualTo(zoom));
+                TestContext.WriteLine($"EditMode scene '{cameraObject.scene.name}'; {region} -> tykocin; zoom={zoom}; {DateTimeOffset.Now:O}");
+            }
+            finally
+            {
+                Object.DestroyImmediate(cameraObject);
+                Object.DestroyImmediate(target);
+            }
+        }
+
+        string CaptureProgress(Camera camera, RoutePath path, float routeS)
+        {
+            StepAlong(path, routeS);
+            Invoke(m_Map, "LateUpdate");
+            Invoke(m_Map, "DrawNow");
+            string directory = Environment.GetEnvironmentVariable("KAMION_ARTIFACTS_DIR") ?? throw new InvalidOperationException("Set KAMION_ARTIFACTS_DIR for PNG capture.");
+            Canvas.ForceUpdateCanvases();
+            camera.Render();
+            var target = camera.targetTexture;
+            var pixels = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+            var previous = RenderTexture.active;
+            try
+            {
+                RenderTexture.active = target;
+                pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                File.WriteAllBytes(Path.Combine(directory, $"map-{routeS:F0}m.png"), pixels.EncodeToPNG());
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                Object.DestroyImmediate(pixels);
+            }
+            TestContext.WriteLine($"s={routeS:F0} m; {Subtitle}");
+            return Subtitle;
+        }
+
+        void StepAlong(RoutePath path, float routeS)
+        {
+            int i = Array.FindIndex(path.S, 0, path.Count, s => s >= routeS);
+            Vector2 point = Vector2.Lerp(path.Points[i - 1], path.Points[i], Mathf.InverseLerp(path.S[i - 1], path.S[i], routeS));
+            Invoke(m_Nav, "StepForTest", point, 270f, 0f, 1f);
+        }
+
         void SetGuidance(float distance, float seconds)
         {
             SetField(m_Nav, "m_Guide", new NavGuidance { HasRoute = true, RemainingM = distance, RemainingSeconds = seconds });
@@ -136,7 +226,14 @@ namespace Game.Tests
         static void SetField(object target, string name, object value) =>
             target.GetType().GetField(name, Instance).SetValue(target, value);
 
-        static void Invoke(object target, string name, params object[] args) =>
+        void CreateMap(Camera camera = null)
+        {
+            Type mapType = Type.GetType("Game.UI.Navigation.FullMapView, Game.UI", true);
+            m_Map = (Component)mapType.GetMethod("Create").Invoke(null, new object[] { m_Nav, camera });
+            m_Sub = (Component)mapType.GetField("m_Sub", Instance).GetValue(m_Map);
+        }
+
+        static object Invoke(object target, string name, params object[] args) =>
             target.GetType().GetMethod(name, Instance).Invoke(target, args);
     }
 }
