@@ -17,3 +17,6 @@
 
 - Poprawka jest w `3166b9aaa`. BootMenu.cs w plikach roboczych ma chwilowo zawartość `48a16e20f` na czas próby bazowej Boot. Proces czeka w kolejce slotu heavy.
 - Następny krok po zwolnieniu slotu przez próbę bazową. `git restore --source 3166b9aaa --worktree -- game/Assets/_Project/UI/BootMenu.cs`.
+
+- Bazowa kamera Boot `boot-eye-level` dała dwie czytelne klatki 1920×1080 High. Obejrzano obie. Widoczne szachownica, bryły wzorcowe i cienie. Scena kontrolna Boot nie pokazuje menu ani miejsca startu jazdy. Przywrócono poprawiony BootMenu oraz bazowe QualitySettings.
+- Następny krok. `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter StartMenuFlowTests`.
