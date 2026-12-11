@@ -897,7 +897,8 @@ def make_sheets(cams, renders, phone_dir, phone_matches, refs, photos_root, out:
                 row1.append(caption(placeholder(TW, TH, "Unreadable phone screencap"),
                                     "PHONE screencap", sub, (230, 120, 100)))
         else:
-            row1.append(caption(placeholder(TW, TH, "no phone screencap yet"), "PHONE screencap", f"none matching '{cid}' under {phone_dir.name}/", (230, 120, 100)))
+            row1.append(caption(placeholder(TW, TH, "no phone screencap yet"), "PHONE screencap",
+                                f"no unambiguous match for '{cid}' under {phone_dir.name}/", (230, 120, 100)))
         ref = refs.get(n)
         refstat = "none mapped"
         if ref and photos_root and CC_OK.match(ref.get("license", "")) and (photos_root / ref["file"]).exists():
@@ -1012,6 +1013,9 @@ def main():
     for cid, captures in phone_matches.items():
         for path in captures:
             phone_cameras.setdefault(path, []).append(cid)
+    ambiguous_paths = {path for path, cameras in phone_cameras.items() if len(cameras) > 1}
+    for cid, captures in phone_matches.items():
+        phone_matches[cid] = [path for path in captures if path not in ambiguous_paths]
     sheets, read_errors, non_opaque, signatures = make_sheets(
         cams, renders, phone_dir, phone_matches, refs, photos_root, out, tiers, lights, meta)
     render_root = out / "renders"
@@ -1048,6 +1052,14 @@ def main():
                 frames[f"phone {f.relative_to(phone_dir).as_posix()}"] = f
     phone_frames = {k: v for k, v in frames.items() if k.startswith("phone ")}
     if phone_frames:
+        checks["unambiguous_phone_assignments"] = {
+            "verdict": "FAIL" if ambiguous_paths else "PASS",
+            "rule": "each phone capture path may match at most one required camera",
+            "conflicts": [
+                {"path": path.relative_to(phone_dir).as_posix(), "cameras": sorted(phone_cameras[path])}
+                for path in sorted(ambiguous_paths)
+            ],
+        }
         checks["unique_phone_frames"] = check_unique_frames(phone_frames, read_errors)
     checks["frame_exposure"] = check_frame_exposure(frames, read_errors, phone_cameras=phone_cameras)
     apk_info = discover_apk_info(phone_dir, a.apk, repo)
@@ -1094,7 +1106,11 @@ def write_md(res: dict, out: Path):
     L += [f"- WARNING: {w}" for w in res.get("warnings", [])] + [""]
     for k, c in res["checks"].items():
         L += [f"## {k}: {c['verdict']}", "", c.get("rule", ""), ""]
-        if k == "unique_phone_frames":
+        if k == "unambiguous_phone_assignments":
+            for conflict in c["conflicts"]:
+                cameras = ", ".join(f"`{cid}`" for cid in conflict["cameras"])
+                L.append(f"- FAIL phone frame `{conflict['path']}` matches cameras {cameras}.")
+        elif k == "unique_phone_frames":
             L.append(f"{c['frames_checked']} readable phone frames, {c['duplicate_groups']} duplicate group(s), "
                      f"{len(c['read_errors'])} unreadable.")
             for group in c["duplicates"]:

@@ -1,5 +1,7 @@
 # bialystok-dojlidy-gorne — nowy kafel Białegostoku
 
+ADR: 0370
+
 Nowy kafel nr 10 na mapie. Fala miejska 2. Odbierz Dojlidy Górne, Brzoskwiniową, Olmoncką i połączenie z Mickiewicza. Sprawdź przejezdny wylot na południe.
 
 - Pole `(2,-4)` na siatce 2048 m. EPSG:2180 bbox `[781067, 587007, 783115, 589055]`. Kotwica `[782091, 588031]`, Z z NMT w PL-EVRF2007-NH.

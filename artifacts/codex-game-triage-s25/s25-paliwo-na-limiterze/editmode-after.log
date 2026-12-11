@@ -1,0 +1,10 @@
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-paliwo-na-limiterze-s25\game -logFile C:\Users\matma\AppData\Local\Temp\kamion-B142-unity\logs\test-editmode-20261211-105040.log -buildTarget Win64 -runTests -testPlatform EditMode -testResults C:\Users\matma\AppData\Local\Temp\kamion-B142-unity\tests\editmode-20261211-105040.xml -testFilter TurnSignalAndInstrumentTests
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 12620)
+EditMode: 26 total, 26 passed, 0 failed, 0 inconclusive, 0 skipped (Passed), unity exit 0 -> C:\Users\matma\AppData\Local\Temp\kamion-B142-unity\tests\editmode-20261211-105040.xml
+Passed full cut: speed=90.0 km/h, factor=0, gear=12, clutch=1, load=0, fuel=0.000000000 l/h, trip +0.000000000 l/60 s
+Passed partial intervention: speed=89.0 km/h, factor=0.5, gear=12, clutch=1, load=0.465273737326411, fuel=34.294155201 l/h, trip +0.571569253 l/60 s
+Passed stationary idle: speed=0.0 km/h, factor=1, gear=0, clutch=0, load=0.082798641225656, fuel=2.400000000 l/h, trip +0.040000000 l/60 s
+Passed engine off: speed=0.0 km/h, factor=1, gear=0, clutch=0, load=0.082798641225656, fuel=0.000000000 l/h, trip +0.000000000 l/60 s
+Passed rolling in neutral: speed=90.0 km/h, factor=0, gear=0, clutch=0, load=0.082798641225656, fuel=2.400000000 l/h, trip +0.040000000 l/60 s
+Passed rolling with open clutch: speed=90.0 km/h, factor=0, gear=12, clutch=0, load=0.082798641225656, fuel=2.400000000 l/h, trip +0.040000000 l/60 s
+Passed off throttle below limiter: speed=88.0 km/h, factor=1, gear=12, clutch=1, load=0, fuel=2.400000000 l/h, trip +0.040000000 l/60 s

@@ -1,5 +1,7 @@
 # bialystok-dojlidy-zabludowska — nowy kafel Białegostoku
 
+ADR: 0372
+
 Nowy kafel nr 12 na mapie. Fala miejska 2. Odbierz ciąg Szosa Zabłudowska–Zabłudowska i dojazdy serwisowe. Sprawdź oba kierunki.
 
 - Pole `(3,-4)` na siatce 2048 m. EPSG:2180 bbox `[783115, 587007, 785163, 589055]`. Kotwica `[784139, 588031]`, Z z NMT w PL-EVRF2007-NH.

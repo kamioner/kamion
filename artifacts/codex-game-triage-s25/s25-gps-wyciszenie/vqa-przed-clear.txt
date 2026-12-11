@@ -1,0 +1,15 @@
+HEAD=1e33899e66333968b028c0cac95af6d54172c153
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-gps-wyciszenie-s25\game -logFile C:\Users\matma\AppData\Local\Temp\kamion-b232-przed-25228\logs\visual-qa-DrivingLab-20261211-101445.log -buildTarget Win64 -quit -executeMethod Game.Editor.VisualQA.VisualQaRunner.RenderControlCameras -qaScene DrivingLab -qaWidth 960 -qaHeight 540 -qaTier High -qaOutput C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-gps-wyciszenie-s25\artifacts\codex-game-triage-s25\s25-gps-wyciszenie\przed\clear -qaLighting clear -qaCameras cab-view-0-fov55-hud -qaPcTiers 1
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 23904)
+visual-qa: missing requested camera IDs in 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-gps-wyciszenie-s25\artifacts\codex-game-triage-s25\s25-gps-wyciszenie\przed\clear': 'cab-view-0-fov55-hud'
+visual-qa FAILED (Unity exit 1), log: C:\Users\matma\AppData\Local\Temp\kamion-b232-przed-25228\logs\visual-qa-DrivingLab-20261211-101445.log
+  [Licensing::Module] LicensingClient has failed validation; ignoring
+  [Licensing::Module] Error: Access token is unavailable; failed to update
+  NullReferenceException: Object reference not set to an instance of an object
+  VISUALQA_RESULT: FAILED
+  abort_threads: Failed aborting id: 0000000000006F1C, mono_thread_manage will ignore it
+  abort_threads: Failed aborting id: 0000000000005D5C, mono_thread_manage will ignore it
+  abort_threads: Failed aborting id: 0000000000006F1C, mono_thread_manage will ignore it
+  abort_threads: Failed aborting id: 0000000000005D5C, mono_thread_manage will ignore it
+ExitCode=1
+Prefab instance problem. Missing Prefab Asset: 'Tractor4x2_TRAKT (Missing Prefab with guid: 4cd4c98f4f348194ea87e419fbf570d6)'

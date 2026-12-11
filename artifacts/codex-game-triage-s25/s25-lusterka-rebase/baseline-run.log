@@ -1,0 +1,9 @@
+baseline SHA=e780967678eb41b565f8f6f13c862104128c0000
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-lusterka-rebase-s25\game -logFile C:\Users\matma\AppData\Local\Temp\b177-baseline-4c8f8c3f-66a6-45be-b517-83f02ac3add0\logs\test-editmode-20261211-095722.log -buildTarget Win64 -runTests -testPlatform EditMode -testResults C:\Users\matma\AppData\Local\Temp\b177-baseline-4c8f8c3f-66a6-45be-b517-83f02ac3add0\tests\editmode-20261211-095722.xml -testFilter MirrorRefreshScheduleTests
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 18876)
+EditMode: 9 total, 8 passed, 1 failed, 0 inconclusive, 0 skipped (Failed(Child)), unity exit 2 -> C:\Users\matma\AppData\Local\Temp\b177-baseline-4c8f8c3f-66a6-45be-b517-83f02ac3add0\tests\editmode-20261211-095722.xml
+  FAILED Game.Tests.EditMode.MirrorRefreshScheduleTests.OriginShift_PreservesStandingAndHighRefreshFrameByFrame:   Standing must be independent of rebase
+  Expected: 0
+  But was:  28
+
+EditMode exit=1

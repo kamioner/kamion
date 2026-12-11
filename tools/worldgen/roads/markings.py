@@ -22,6 +22,7 @@ from shapely.geometry import Polygon, box
 from . import standards as S
 from .network import lane_w_of
 from .geom import ear_clip, polygon_area
+from .junctions import stop_on_approach
 from .meshing import MeshBuf
 
 MARKED = {"motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary",
@@ -815,7 +816,7 @@ def _build_markings(buf: MeshBuf, net, juncs, ctx_points, report: dict):
             if sec.highway == "service" and not j.signalized:
                 continue
             rank = RANK[sec.cls]
-            kind = approach_line_kind(j, rank, maxrank, sec.cls)
+            kind = approach_line_kind(j, rank, maxrank, a)
             if kind is None or inb == -1:
                 continue
             if id(j) in cr_juncs:
@@ -1146,16 +1147,14 @@ def strip_cross(buf, c, s_mid, depth, lat0, lat1, kind="P-14"):
             UV1=uv1)
 
 
-def approach_line_kind(j, rank, maxrank, cls):
-    """Transverse line of one inbound junction approach (None = no line):
-    P-14 signalised; P-13 roundabout entry; P-12 where streetscape.furniture.junction_signs puts B-20 (j.stop and the
-    approach ranks below the best arm - same test) - ADR 0279 P1, zał. 1 pkt 3.2.21 / zał. 2 pkt 4.2.3: P-12 with
-    B-20 (was P-13); P-13 at give-way junctions and on minor approaches to G / GP / S / A roads."""
+def approach_line_kind(j, rank, maxrank, arm):
+    """Transverse line of one inbound approach. ADR 0279 pairs P-12 with B-20."""
     if j.signalized:
         return "P-14"
     if j.roundabout:
         return "P-13"
-    if getattr(j, "stop", False) and rank > maxrank and (cls in ("Z", "L", "G") or rank < RANK["D"]):
+    minor = maxrank < rank < RANK["D"]
+    if stop_on_approach(j, arm, minor) or (j.stop_at_node and minor):
         return "P-12"
     if j.give_way or (rank > maxrank and maxrank <= RANK["G"]):
         return "P-13"
