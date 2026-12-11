@@ -7143,3 +7143,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sporządzono tabelę 253 pozycji i sprawdzono 146 odsyłaczy do commitów. Build #12 ma 81 kafli, odbiór właściciela nadal otwarty. Cztery bramki GIS: 77/77. Obejrzano dwie archiwalne plansze High clear/overcast.
 - Następny krok: `Get-ChildItem artifacts/codex-game-triage-s25/zadania -Filter *.md`, następnie sprawdzić rozłączność list zapisu.
+
+- Krok 3. Zapisano 15 zleceń (9 S i 6 M). Audyt 44 ścieżek źródeł i testów oraz 105 par zleceń wykazał 0 wspólnych ścieżek zapisu. Sprawdzono 302 odsyłacze lokalne raportu. Decyzje właściciela wydzielono do osobnej tabeli.
+- Następny krok: `git diff --name-status 1fae0ade2..HEAD; Get-ChildItem artifacts/codex-game-triage-s25 -Recurse -File`, następnie publikacja kopii i porównanie SHA-256.
