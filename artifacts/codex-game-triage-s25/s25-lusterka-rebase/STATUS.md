@@ -16,3 +16,6 @@
 
 - Lustro subskrybuje FloatingOrigin.Moved po wyzerowaniu próbki w OnEnable i wypisuje się w OnDisable. Dodaje offset do ważnej ostatniej pozycji. Progi i budżet renderów II/IV pozostały bez zmian.
 - Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter MirrorRefreshScheduleTests` pod heavy.
+
+- Win64 EditMode po zmianie e260c625b: 9/9. W 144 klatkach 0 różnic Standing i 0 różnic maski harmonogramu. GC.Alloc: 0 próbek z rebase i bez rebase w pomiarze po rozgrzewce.
+- Następna komenda: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q -rs tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` pod heavy.
