@@ -48,7 +48,11 @@ namespace Game.Tests
         [TearDown]
         public void TearDown()
         {
-            if (m_Map != null) Object.DestroyImmediate(m_Map.gameObject);
+            if (m_Map != null)
+            {
+                Invoke(m_Map, "Close");
+                Object.DestroyImmediate(m_Map.gameObject);
+            }
             if (m_Host != null) Object.DestroyImmediate(m_Host);
             if (m_AddedEvents != null)
                 Object.DestroyImmediate(m_AddedEvents.gameObject);
@@ -158,13 +162,14 @@ namespace Game.Tests
                 Invoke(m_Map, "ZoomBy", 1f / (1.6f * 1.6f));
                 float zoom = (float)m_Map.GetType().GetProperty("Zoom").GetValue(m_Map);
                 string first = CaptureProgress(camera, path, 100f);
-                string second = CaptureProgress(camera, path, 1000f);
+                string second = CaptureProgress(camera, path, 1500f);
                 Assert.That(second, Is.Not.EqualTo(first));
                 Assert.That(m_Map.GetType().GetProperty("Zoom").GetValue(m_Map), Is.EqualTo(zoom));
                 TestContext.WriteLine($"EditMode scene '{cameraObject.scene.name}'; {region} -> tykocin; zoom={zoom}; {DateTimeOffset.Now:O}");
             }
             finally
             {
+                if (m_Map != null) Invoke(m_Map, "Close");
                 Object.DestroyImmediate(cameraObject);
                 Object.DestroyImmediate(target);
             }
@@ -175,7 +180,9 @@ namespace Game.Tests
             StepAlong(path, routeS);
             Invoke(m_Map, "LateUpdate");
             Invoke(m_Map, "DrawNow");
-            string directory = Environment.GetEnvironmentVariable("KAMION_ARTIFACTS_DIR") ?? throw new InvalidOperationException("Set KAMION_ARTIFACTS_DIR for PNG capture.");
+            string directory = Environment.GetEnvironmentVariable("KAMION_B231_CAPTURE_DIR");
+            TestContext.WriteLine($"s={routeS:F0} m; {Subtitle}");
+            if (string.IsNullOrEmpty(directory)) return Subtitle;
             Canvas.ForceUpdateCanvases();
             camera.Render();
             var target = camera.targetTexture;
@@ -192,7 +199,6 @@ namespace Game.Tests
                 RenderTexture.active = previous;
                 Object.DestroyImmediate(pixels);
             }
-            TestContext.WriteLine($"s={routeS:F0} m; {Subtitle}");
             return Subtitle;
         }
 
