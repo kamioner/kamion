@@ -174,6 +174,10 @@ Across weather directories in strict mode, the selected valid pairs for each nor
 have the same native width and height (B-965). A mismatch reports the camera ID, directory paths and dimensions,
 returns exit code 1 and excludes that camera from all weather summaries. Its per-camera measurements remain
 available for diagnosis. The script accepts any common resolution, including 540p.
+Strict comparisons also require distinct native frame identities across weather directories (B-986),
+regardless of camera ID. Identity includes the frame dimensions and native RGB samples. Masks may be
+shared. A collision reports all affected directories, camera IDs and frame filenames and returns exit
+code 1. The affected measurements remain available per camera and are omitted from the weather summaries.
 
 | tier / light | ratio before | ratio after | paint median before -> after | paint p99 max ch. before -> after | asphalt before -> after |
 |---|---|---|---|---|---|
