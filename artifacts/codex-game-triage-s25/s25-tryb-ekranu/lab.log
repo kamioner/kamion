@@ -1,0 +1,10 @@
+[SETTINGS] pc load source=File fileSchema=1 migrated=False newer=False corrupt=False fixed=[] path=C:/Users/matma/AppData/LocalLow/b162test93133/Kamion\settings_pc.json
+[SETTINGS] display 1280x720 windowed refresh=0
+[SETTINGS] pc apply startup desktop=True mode=windowed size=1280x720 vsync=False cap=75 tier=auto hud=1 units=metric vol=1/1/1/1 gps=True
+[AUTOSHOT] shot='C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-tryb-ekranu-s25/artifacts/codex-game-triage-s25/s25-tryb-ekranu/lab.png' shot_t=5.0 quit_t=18.0
+[BOOT] launch argument scene=DrivingLab
+NullReferenceException: Object reference not set to an instance of an object
+  at Game.Gameplay.DrivingLabBootstrap.Awake () [0x00076] in <008099415aef48fead00a3a6c1b64ea4>:0 
+[AUTOSHOT] screenshot C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-tryb-ekranu-s25/artifacts/codex-game-triage-s25/s25-tryb-ekranu/lab.png 1280x720 scene=DrivingLab
+[AUTOSHOT] quit
+  at Game.Vehicle.Runtime.VehicleBody.Initialize (Game.Vehicle.Runtime.VehicleDataAsset d) [0x0001f] in <fb8c0482aae74116a72a5d1e96dd1f74>:0 
