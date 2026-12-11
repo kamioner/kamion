@@ -7234,4 +7234,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 
 R307 WIP — fast-forward do 6de225885, brak wcześniejszego raportu r307. Sprawdzono wzorzec B-994.
-Dalej: g -n 'def ' scripts/map-audit-near.py
+Dalej: rg -n 'def ' scripts/map-audit-near.py
+R307 WIP — potwierdzono spadek 2 → 1 referencji w obu pogodach, obejrzano PNG.
+Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_map_audit_sheets.py
