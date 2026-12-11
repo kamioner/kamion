@@ -1,0 +1,17 @@
+Unity 6000.3.28f1, Win64 EditMode, StreetLampOpticsTests
+Kod bazowy fc8c85a757771d099a3506e8f98b567c0b68f4c3; próba na 21a528b87.
+total=12, passed=10, failed=2, skipped=0
+BothTilesContributeInEitherPublicationOrder(False)
+After first publication: lamps on 0,00, glass materials 0, heads 2, pools 0
+After second publication: lamps on 0,00, glass materials 0, heads 2, pools 0
+
+  Expected: String containing "heads 4,"
+  But was:  "lamps on 0,00, glass materials 0, heads 2, pools 0"
+
+BothTilesContributeInEitherPublicationOrder(True)
+After first publication: lamps on 0,00, glass materials 0, heads 2, pools 0
+After second publication: lamps on 0,00, glass materials 0, heads 2, pools 0
+
+  Expected: String containing "heads 4,"
+  But was:  "lamps on 0,00, glass materials 0, heads 2, pools 0"
+

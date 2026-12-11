@@ -5,3 +5,4 @@
 - Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StreetLampOpticsTests` pod slotem heavy, po dodaniu próby regresji.
 - Próba bazowa: dwa aktywne komponenty z po 2 oprawami, publikacja A→B i B→A. Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StreetLampOpticsTests` pod slotem heavy.
 - Pierwszy start Unity przerwany na LMDB error 112 (D: 0 B wolnego). Odtworzono pustą pamięć podręczną Library przez junction na C:. Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StreetLampOpticsTests` pod heavy.
+- Baza EditMode dała 10 PASS i 2 oczekiwane FAIL. Przy A→B i B→A druga publikacja zostawia 2 głowice zamiast 4. Dowód w baseline.log. Następna komenda: `git diff --check` po wprowadzeniu rejestru źródeł.
