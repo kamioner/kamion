@@ -8,3 +8,6 @@
 
 - Pierwsze uruchomienia bazowe EditMode i VQA: Package Manager zakończył Unity kodem 1 (ENOSPC na D:). Dodano próbę hamowania zestawu ze stałymi wejściami.
 - Ponowienie po odzyskaniu miejsca: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RouteGroundTests` pod slotem heavy.
+
+- W logach bazowych wykryto ENOSPC podczas rozwiązywania pakietów, na rzeczywistej ścieżce worktree na D:. W zapisanym wyciągu jest przyczyna zakończenia obu procesów Unity.
+- Następnie: po zakończeniu bramek GIS `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RouteGroundTests` pod slotem heavy.
