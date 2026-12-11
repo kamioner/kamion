@@ -7235,3 +7235,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Antoniuk: Staging 15 plików, 614182637 B i indeks offline
 - Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd tools/worldgen/build_region.py --region bialystok-antoniuk --offline-index`
+
+- Antoniuk: Graf 1307 węzłów, 1558 krawędzi, 2464 budynki
+- Dalej `Get-Content Data/Regions/bialystok-antoniuk/region.yaml`
