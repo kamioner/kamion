@@ -7244,3 +7244,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B a
 
 bialystok-dojlidy-solniczki — 220 węzłów, 222 krawędzie, 639 budynków, NMT bez luk, orto 8192².
 Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-solniczki-s25
+
+bialystok-dojlidy-solniczki — końce trasy N/S i 3 kadry QA z grafu.
+Dalej: pwsh -File artifacts/bialystok-dojlidy-solniczki/world.ps1
