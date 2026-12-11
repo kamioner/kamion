@@ -7023,3 +7023,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`.
 - Audio przez skrypt rundy 16 zaliczyło 726/726 w 185,60 s, kod 0. Welch zgłosił jedno ostrzeżenie o długości próbki testowej.
 - Następny krok z katalogu tools/perf: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+- Perf z katalogu tools/perf zaliczyło 298/298 w 26,26 s, kod 0.
+- Następny krok: `Get-Content artifacts/codex-b979-s25/dowody/porownanie.log` i publikacja WYNIKI.md z dowodami.
