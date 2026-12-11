@@ -7013,3 +7013,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b979-s25
 - Runda 296, HANDOVER, raporty centralne, historia narzędzia i ADR 0140 potwierdzają otwarte B-979. Kompozytor zapisuje JPG wewnątrz pętli przed weryfikacją późniejszych kamer.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b979-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r296-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r209-s25/dowody/gate3/kontrola/renders artifacts/codex-b979-s25/dowody/przed`.
+- Sonda przed zmianą potwierdziła dla High clear i overcast kod 1, zmianę 1/2 istniejących JPG i zapis 1 JPG w świeżym katalogu w każdej pogodzie.
+- Następny krok po wdrożeniu i dopisaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_pairs.py`.
