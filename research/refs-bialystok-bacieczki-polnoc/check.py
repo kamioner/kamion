@@ -23,4 +23,3 @@ for x in p.with_filter(o.filter.KeyFilter('highway','barrier','traffic_sign','la
  if not (23.06<a.lon<23.14 and 53.15<a.lat<53.21):continue
  if x.is_node():add('n'+str(x.id),s.Point(*t(a.lon,a.lat)),dict(x.tags))
  else:add('w'+str(x.id),s.LineString([t(n.lon,n.lat) for n in x.nodes]),dict(x.tags))
-
