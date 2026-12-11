@@ -140,8 +140,9 @@ namespace Game.Tests
                 var view = new ViewCommands();
                 actions.Keyboard.ReadCommands(ref intent, ref view);
                 Assert.IsFalse(intent.ToggleParkingBrake);
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F8));
-                InputSystem.Update();
+                // EditMode has no player event loop. Apply the state in the current input update.
+                InputState.Change(keyboard, new KeyboardState(Key.F8));
+                Assert.IsTrue(keyboard.f8Key.isPressed);
                 actions.Keyboard.ReadCommands(ref intent, ref view);
                 Assert.IsTrue(intent.ToggleParkingBrake);
             }

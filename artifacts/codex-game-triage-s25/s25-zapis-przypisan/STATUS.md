@@ -17,3 +17,6 @@
 
 - High przed clear i overcast przerwane w PlaceVehiclesForPreview:300. Przywrócono poprawkę z WIP po porównaniu pliku z bazą.
 - Następna komenda pod slotem heavy: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StartupPersistenceTests
+
+- EditMode 17/20. Poprawna migracja i effectivePath, brak impulsu po QueueStateEvent. Próba InputState.Change w bieżącej klatce.
+- Następna komenda pod slotem heavy: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StartupPersistenceTests
