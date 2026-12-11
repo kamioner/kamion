@@ -7085,3 +7085,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r301-s25
 - Odczytano zasady, HANDOVER i raport rundy 300. Zakres obejmuje propozycje poparte próbami offline.
 - Następny krok: `rg --files scripts tools tests docs/adr` i porównanie kandydatów z WYNIKI.md wcześniejszych rund.
+- Zinwentaryzowano 1553 centralne raporty, w tym 291/291 rund 10–300. Wybrano do prób rozgrzewkę PC oraz powtórzenie klatek między pogodami W-H6.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r301-s25/proba.py --archive C:/Users/matma/Documents/Claude/kamion/artifacts --out artifacts/codex-backlog-r301-s25/dowody/sonda`.
