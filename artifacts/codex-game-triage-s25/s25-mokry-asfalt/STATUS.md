@@ -26,3 +26,6 @@
 
 - Game.Core przechowuje bieżącą wilgotność drogi. Kontakt interpoluje skalę oznaczonego suchego asfaltu po odczycie właściwości z cache. Dodano sprawdzenie resetu przy zamknięciu sceny.
 - Następnie: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RouteGroundTests` pod slotem heavy.
+
+- W zapisanych wyciągach z logów usunięto końcowe białe znaki. Końcowy EditMode czeka w kolejce slotu heavy.
+- Następnie: odczytać wynik `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RouteGroundTests` i zapisać porównanie w WYNIKI.md.
