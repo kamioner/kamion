@@ -30,3 +30,6 @@
 
 - Testy czterech bramek GIS. Kod 0 i podsumowanie w budzety-gis.log.
 - Następny krok. git diff --check fc8c85a75 i porównanie dostępnych PNG przed zapisaniem WYNIKI.md.
+
+- Końcowa kontrola. EditMode 27/27, GIS 77/77. VQA High przed i po oraz PlayMode mają status UNVERIFIED z powodu brakującego prefabu TRAKT. Ani VQA clear, ani overcast nie zapisały PNG. Potwierdzono brak zmian poza zakresem w git.
+- Następny krok lidera po przygotowaniu prefabu. pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter CabMechanismsPlayModeTests. Parametry powtórki VQA i uwagi do audytu audio w WYNIKI.md.
