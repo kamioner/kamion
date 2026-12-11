@@ -7163,3 +7163,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Staging z zaakceptowanego planu na gałęzi ingest przeszedł kontrolę bajtów i SHA. W prywatnym katalogu zweryfikowano 14 plików, 551 169 748 B. Zapisano przypięcie NMT 2025 i trzy indeksy źródeł tego ID.
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u -B artifacts/bialystok-zawady-zachod/.local/tools/worldgen/build_region.py --region bialystok-zawady-zachod --offline-index`.
+
+- Krok 3. Zbudowano prostokąt offline: 113 węzłów, 110 krawędzi, 502 budynki, NMT 2049² bez braków i ORTO 8192² bez braków. Lodowa tworzy oddzielną składową o 12 węzłach. Wyznaczono trasę kontrolną zachód–wschód po tertiary oraz osobne punkty QA dla Lodowej i łącznic.
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-zawady-zachod-s25`, potem `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u -B artifacts/bialystok-zawady-zachod/.local/tools/worldgen/roads/build_world.py --region bialystok-zawady-zachod --check-route`.
