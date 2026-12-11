@@ -15,3 +15,6 @@
 
 - Pomiar A/B na danych OSM/BDOT10k oraz NMT potwierdził zmianę profili i 3 końców szwu między `knyszyn` a `knyszyn-w`. Na `knyszyn-s` brak zmian profilu w tej próbie. W `knyszyn-w` para D‑42/D‑43 wypada na s=327,5 m, a obie maski zaczynają się przy pierwszej stacji wewnątrz (s=327,722 m).
 - Następny krok w przebiegu lidera po zwolnieniu #12 i zajęciu slotu heavy `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region knyszyn-w`. Następnie przebudować też `knyszyn`, zaimportować oba kafle i przeprowadzić odbiór A/B zgodnie z WYNIKI.md.
+
+- Raport `WYNIKI.md` oraz logi przekazane w obu wskazanych katalogach dowodów. Odbiór Unity High pozostaje `UNVERIFIED` po stronie integracji.
+- Następna komenda odbioru po imporcie `pwsh scripts/visual-qa.ps1 -Scene World_knyszyn-w_High -Pc -BuildTarget Win64 -Tier High -Lighting clear -OutputDir $out`. Powtórzyć w overcast na tych samych kadrach.
