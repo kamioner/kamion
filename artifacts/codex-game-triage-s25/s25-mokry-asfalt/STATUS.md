@@ -29,3 +29,6 @@
 
 - W zapisanych wyciągach z logów usunięto końcowe białe znaki. Końcowy EditMode czeka w kolejce slotu heavy.
 - Następnie: odczytać wynik `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RouteGroundTests` i zapisać porównanie w WYNIKI.md.
+
+- Końcowy EditMode Win64: 15 zaliczonych, 0 błędów, 1 pominięty (brak importu dk65-07). Hamowanie przy rq_wet=1: 40,95 m przed i 56,58 m po. Slot heavy zwolniony. Raport i dowody skopiowane do artifacts/s25-mokry-asfalt.
+- Następnie dla lidera na kompletnym imporcie pod slotem heavy: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting clear -Cameras lab-surfaces,lab-straight,cab-driver -OutputDir <katalog-fazy>`. Macierz pogód i region w WYNIKI.md.
