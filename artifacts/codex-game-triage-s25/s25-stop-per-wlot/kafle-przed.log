@@ -1,0 +1,31 @@
+bialystok-industrial-c junctions 222 {'junction_signs': {'C-12': 8, 'A-7': 13, 'D-1': 3}}
+STOP {'kind': 'highway=stop', 'osm_node': 3509934907, 'x': 777790.11, 'y': 595320.41, 'e': -204.89000000001397, 'n': -902.5899999999674} source tags {'direction': 'backward', 'highway': 'stop'}
+STOP {'kind': 'highway=stop', 'osm_node': 4332889394, 'x': 777665.48, 'y': 595469.46, 'e': -329.5200000000186, 'n': -753.5400000000373} source tags {'direction': 'forward', 'highway': 'stop'}
+ junction j:n2229796436 ['n2229796436'] near [(3509934907, 5.096)] signal False ring False ambiguous None
+   ('c:w344253268:2229796476-2229796436', 'a') node n2229796436 way 344253268 D inbound 0 sign None line None raw(d,lat) [(3509934907, 2.329, 4.533)]
+   ('c:w1570938472:2229796287-2229796480', 'b') node n2229796436 way 213244847 D inbound 0 sign None line None raw(d,lat) [(3509934907, 5.096, -0.002)]
+   ('c:w344253268:2229796436-2229796286', 'b') node n2229796436 way 344253268 D inbound 0 sign None line None raw(d,lat) [(3509934907, 0.0, 5.096)]
+ junction j:n2229796476 ['n2229796476'] near [(3509934907, 12.244)] signal False ring False ambiguous None
+   ('c:w344253268:2229796291-2229796476', 'b') node n2229796476 way 344253268 D inbound 0 sign None line None raw(d,lat) [(3509934907, 0.0, 12.244)]
+   ('c:w280271120:2229796476-3097797967', 'b') node n2229796476 way 280271120 D inbound -1 sign None line None raw(d,lat) [(3509934907, 0.0, -12.244)]
+   ('c:w344253268:2229796476-2229796436', 'b') node n2229796476 way 344253268 D inbound 0 sign None line None raw(d,lat) [(3509934907, 11.375, 4.533)]
+ junction j:n9224961524 ['n9224961524', 'n9224961526'] near [(4332889394, 23.14)] signal False ring False ambiguous None
+   ('c:w946729184:9224916310-2677012128', 'b') node n9224961526 way 999223603 G inbound -1 sign None line None raw(d,lat) [(4332889394, 0.0, -25.174)]
+   ('c:w536419697:2641555454-9224961524', 'b') node n9224961524 way 536419697 G inbound 1 sign None line None raw(d,lat) [(4332889394, 0.0, -22.923)]
+   ('c:w536419697:9224961524-8763628083', 'b') node n9224961524 way 536419697 G inbound -1 sign None line None raw(d,lat) [(4332889394, 22.637, 3.43)]
+   ('c:w913217371:9224961527-8483208359', 'a') node n9224961526 way 999223607 G inbound 1 sign None line None raw(d,lat) [(4332889394, 19.208, -16.272)]
+ pairs 0
+bialystok-dojlidy junctions 159 {'junction_signs': {'D-1': 17, 'B-20': 2, 'A-7': 17}}
+STOP {'kind': 'highway=stop', 'osm_node': 2814000935, 'x': 780462.28, 'y': 590971.32, 'e': 419.28000000002794, 'n': 892.3199999999488} source tags {'direction': 'forward', 'highway': 'stop'}
+STOP {'kind': 'highway=stop', 'osm_node': 2999732822, 'x': 780172.72, 'y': 591004.9, 'e': 129.71999999997206, 'n': 925.9000000000233} source tags {'direction': 'forward', 'highway': 'stop'}
+ junction j:n1237904208 ['n1237904208'] near [(2999732822, 1.699)] signal False ring False ambiguous None
+   ('c:w552379026:2583904754-1237904208', 'a') node n1237904208 way 552379026 Z inbound 0 sign None line None raw(d,lat) [(2999732822, 0.0, 1.699)]
+   ('c:w107759706:1237904212-1237904208', 'a') node n1237904208 way 107759706 L inbound 0 sign B-20 line P-12 raw(d,lat) [(2999732822, 1.699, -0.003)]
+   ('c:w552379026:1237904208-5569034711', 'a') node n1237904208 way 552379026 Z inbound 0 sign None line None raw(d,lat) [(2999732822, 0.0, -1.699)]
+ junction j:n1237908759 ['n1237908759', 'n2814000924'] near [(2814000935, 8.753)] signal False ring False ambiguous None
+   ('c:w276821993:2814000924-2814000911', 'b') node n2814000924 way 276821993 D inbound 0 sign None line None raw(d,lat) [(2814000935, 0.0, 20.964)]
+   ('c:w276821995:2814000929-2814000924', 'a') node n2814000924 way 276821995 D inbound 0 sign None line None raw(d,lat) [(2814000935, 0.54, 20.957)]
+   ('c:w364553871:2814000929-1237908759', 'a') node n1237908759 way 364553871 Z inbound 0 sign None line None raw(d,lat) [(2814000935, 0.0, -3.459)]
+   ('c:w107760405:1237908759-1237908770', 'a') node n1237908759 way 107760405 L inbound 0 sign B-20 line P-12 raw(d,lat) [(2814000935, 0.0, -3.459)]
+   ('c:w364553871:1237908759-874174756', 'a') node n1237908759 way 364553871 Z inbound 0 sign None line None raw(d,lat) [(2814000935, 0.068, 3.458)]
+ pairs 2

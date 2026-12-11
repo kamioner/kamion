@@ -76,20 +76,23 @@ def test_no_stacked_crossings(qa):
 
 
 @pytest.mark.parametrize("reverse", [False, True])
-@pytest.mark.parametrize("control", ["mixed", "signal", "roundabout", "ambiguous"])
+@pytest.mark.parametrize("control", ["mixed", "signal", "roundabout", "ambiguous", "outbound"])
 def test_stop_sign_and_line_on_the_same_inbound_arm(reverse, control):
     from roads import junctions, markings, network
     from roads.meshing import MeshBuf
     from streetscape import furniture
 
     xy = [(0, 0), (-100, 0), (100, 0), (0, -100), (0, 100)]
-    nodes = [{"id": f"n{i}", "x": x, "y": y} for i, (x, y) in enumerate(xy)]
+    ids = ["n5" if reverse else "n0", "n1", "n2", "n3", "n4"]
+    nodes = [{"id": node, "x": x, "y": y} for node, (x, y) in zip(ids, xy)]
     edges = []
     for i in range(1, len(xy)):
         a, b = (i, 0) if reverse else (0, i)
         attrs = {"highway": {"v": "primary" if i <= 2 else "tertiary"},
                  "oneway": {"v": "no"}, "lanes": {"v": 2}}
-        edges.append({"id": f"e{i}", "from": f"n{a}", "to": f"n{b}",
+        if i == 3 and control == "outbound":
+            attrs["oneway"]["v"] = "-1" if reverse else "yes"
+        edges.append({"id": f"e{i}", "from": ids[a], "to": ids[b],
                       "geometry": [xy[a], xy[b]], "attrs": attrs})
     points = [{"kind": "highway=stop", "osm_node": 31,
                "e": 0.0, "n": 0.0 if control == "ambiguous" else -15.0},
@@ -125,9 +128,12 @@ def test_stop_sign_and_line_on_the_same_inbound_arm(reverse, control):
         "signal": (None, None, {"P-14"}, {"P-14"}),
         "roundabout": (None, None, {"P-13"}, {"P-13"}),
         "ambiguous": ("B-20", "B-20", {"P-12"}, {"P-12"}),
+        "outbound": (None, "A-7", None, {"P-13"}),
     }[control]
     if control == "roundabout":
         assert rep["junction_signs"] == {"A-7": 3, "C-12": 3}
+    if control == "ambiguous":
+        assert any("STOP 31: UNVERIFIED" in note for note in j.notes)
     if control == "mixed":
         (stop_line,) = [p for p in buf.parts if p.src == "P-12@c:e3"]
         assert np.all(stop_line.V[:, 0] > 0)  # right-hand side for northbound traffic
