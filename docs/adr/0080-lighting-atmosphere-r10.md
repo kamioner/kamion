@@ -36,6 +36,10 @@ Pierwsza opcja sprawdza zgodność ID. Druga wymaga pełnego pokrycia w każdym 
 brakuje dla tej samej kamery w obu zestawach. Przy braku pełnego pokrycia skrypt zwraca kod 1, wypisuje katalog,
 pokrycie, ID i udział maski kamer bez pełnego pomiaru oraz zachowuje poprzedni JSON.
 
+**B-990.** CLI wymaga jawnego trybu `frames` lub `scan` i co najmniej jednego argumentu katalogu.
+Błędny tryb, opcja spoza wybranego trybu, skrót nazwy opcji lub brak jej wartości dają kod 2
+i komunikat na stderr. Parser kończy pracę przed analizą obrazów i zapisem JSON.
+
 **B-658.** Opcja `--require-opaque` włącza kontrolę nieprzezroczystości renderów.
 `--require-opaque` sprawdza piksele przed skalowaniem i konwersją do RGB, uwzględniając przezroczystość PNG
 zapisaną w palecie. Wykrycie przezroczystego lub półprzezroczystego piksela daje kod 1, wskazuje katalog i ID
