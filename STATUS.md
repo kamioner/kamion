@@ -6991,3 +6991,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b975-s25/dowody/porownanie.log`, obejrzenie PNG i publikacja WYNIKI.md w katalogu artefaktów.
 - Obejrzano cztery porównania High clear/overcast i oba wycinki paneli. Raport oraz dowody opublikowano centralnie. Zweryfikowano 171/171 SHA-256 i 17/17 odsyłaczy. Świeże Unity i player #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b975-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b975-s25` i kontrola High clear/overcast według raportu.
+
+### codex-b977-s25
+- Raport rundy 295, HANDOVER, raporty centralne, historia kodu i ADR 0074 potwierdzają otwarte B-977. Parser nadpisuje klucze w obrębie rekordu przed kwalifikacją. B-972 działa na osobnych rekordach.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b977-s25/proba.py przed`.
