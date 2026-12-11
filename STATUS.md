@@ -7021,3 +7021,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b979-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r296-s25/proba.py C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r209-s25/dowody/gate3/kontrola/renders artifacts/codex-b979-s25/dowody/po`.
 - Powtórzenie sondy High clear i overcast dało 2/2 zachowane SHA-256 i 0 nowych JPG w każdej pogodzie. Kod 1 i diagnoza drugiej kamery zostały zachowane. Poprawne kontrole dały kod 0 i 2/2 identyczne JPG w każdej pogodzie. Obejrzano cztery porównania PNG.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`.
+- Audio przez skrypt rundy 16 zaliczyło 726/726 w 185,60 s, kod 0. Welch zgłosił jedno ostrzeżenie o długości próbki testowej.
+- Następny krok z katalogu tools/perf: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
