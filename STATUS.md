@@ -7105,3 +7105,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
 - Testy audio ze skryptu rundy 16 zaliczyły 726/726 w 209,70 s. Welch skrócił okno dla jednej próbki testowej.
 - Następny krok z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+- Z katalogu tools/perf zaliczono 298/298 w 26,26 s.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b986-s25/proba.py` po przygotowaniu sondy CLI na materiałach z rundy 301.
