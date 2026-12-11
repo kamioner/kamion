@@ -1,0 +1,137 @@
+{
+  "region": "bialystok-dojlidy-stoczni",
+  "datasets": {
+    "NMT": "wave-offline-nmt-bialystok-dojlidy-stoczni",
+    "ORTO": "wave-offline-orto-bialystok-dojlidy-stoczni"
+  },
+  "products": {
+    "NMT": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83271/83271_1746312_N-34-107-C-b-4-2.asc",
+        "godlo": "N-34-107-C-b-4-2",
+        "akt_data": "2025-04-18",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.09",
+        "blad_sr_syt": "0.15",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-11-19",
+        "size_bytes": 37418812,
+        "sha256": "d464b8e1ee85d94360574d4851d00567ec8eabe0798c1812783f2543718e7552",
+        "downloaded_utc": "2026-12-11T09:50:07+00:00",
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-bialystok-ingest-s25/83271_1746312_N-34-107-C-b-4-2.asc"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83271/83271_1746314_N-34-107-C-b-4-4.asc",
+        "godlo": "N-34-107-C-b-4-4",
+        "akt_data": "2025-04-18",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.09",
+        "blad_sr_syt": "0.15",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-11-19",
+        "size_bytes": 37435331,
+        "sha256": "55e12244fbf043a937b29a1ec3ff3c9788c6205228fdb8ba96117c80e51934ed",
+        "downloaded_utc": "2026-12-11T09:53:05+00:00",
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-bialystok-ingest-s25/83271_1746314_N-34-107-C-b-4-4.asc"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83184/83184_1736417_N-34-107-D-a-3-1.asc",
+        "godlo": "N-34-107-D-a-3-1",
+        "akt_data": "2025-05-21",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.07",
+        "blad_sr_syt": "0.14",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-11-12",
+        "size_bytes": 37488328,
+        "sha256": "b1030c0a7d87f1c1e00d092d61e6e3242caedcdb6fc14b1eae10df1fb9df91f3",
+        "downloaded_utc": "2026-12-11T10:04:36+00:00",
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-bialystok-ingest-s25/83184_1736417_N-34-107-D-a-3-1.asc"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83184/83184_1736419_N-34-107-D-a-3-3.asc",
+        "godlo": "N-34-107-D-a-3-3",
+        "akt_data": "2025-05-21",
+        "akt_rok": "2025",
+        "char_przestrz": "1.00 m",
+        "uklad_xy": "PL-1992",
+        "uklad_h": "PL-EVRF2007-NH",
+        "blad_sr_wys": "0.07",
+        "blad_sr_syt": "0.14",
+        "format": "ARC/INFO ASCII GRID",
+        "dt_pzgik": "2025-11-12",
+        "size_bytes": 37519498,
+        "sha256": "2ad175c78a7e5519e4c8335d2733e3fe8a3af871583f45c4cdb79d69b3359a10",
+        "downloaded_utc": "2026-12-11T10:05:03+00:00",
+        "local_path": "Data/raw/gugik/gugik-nmt-2025-bialystok-ingest-s25/83184_1736419_N-34-107-D-a-3-3.asc"
+      }
+    ],
+    "ORTO": [
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393458_N-34-107-C-b-4-2.tif",
+        "godlo": "N-34-107-C-b-4-2",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "size_bytes": 40419860,
+        "sha256": "32d15bd3843eaaf98c7c7862dfe3a67808f4a12547e008b259426b2b3146e30e",
+        "downloaded_utc": "2026-12-11T09:51:12+00:00",
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-bialystok-ingest-s25/81427_1393458_N-34-107-C-b-4-2.tif"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81421/81421_1363522_N-34-107-C-b-4-4.tif",
+        "godlo": "N-34-107-C-b-4-4",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "size_bytes": 43140000,
+        "sha256": "efe20e462103ff592ef24162019bd566337e49f907103689ee5f782fbda09a5d",
+        "downloaded_utc": "2026-12-11T09:53:41+00:00",
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-bialystok-ingest-s25/81421_1363522_N-34-107-C-b-4-4.tif"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393490_N-34-107-D-a-3-1.tif",
+        "godlo": "N-34-107-D-a-3-1",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "size_bytes": 43081596,
+        "sha256": "3ead9ec51445d4815916f3c9c230d64f43d109d02215c07521c1e8f6f12ab2e2",
+        "downloaded_utc": "2026-12-11T10:05:38+00:00",
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-bialystok-ingest-s25/81427_1393490_N-34-107-D-a-3-1.tif"
+      },
+      {
+        "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81421/81421_1363532_N-34-107-D-a-3-3.tif",
+        "godlo": "N-34-107-D-a-3-3",
+        "akt_data": "2024-05-27",
+        "akt_rok": "2024",
+        "piksel": "0.25",
+        "kolor": "RGB",
+        "uklad_xy": "PL-1992",
+        "dt_pzgik": "2025-04-09",
+        "size_bytes": 41471952,
+        "sha256": "ed9e0fc5edef62916ad406e4e441ba9e0a3c7fb0c5a625179e20799b9e64861b",
+        "downloaded_utc": "2026-12-11T10:06:11+00:00",
+        "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-bialystok-ingest-s25/81421_1363532_N-34-107-D-a-3-3.tif"
+      }
+    ]
+  }
+}

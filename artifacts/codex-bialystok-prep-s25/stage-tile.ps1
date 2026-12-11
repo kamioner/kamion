@@ -27,7 +27,12 @@ if (!$Plan) {
     $Plan = if ($Region -in 'dw676-suprasl-01','dw676-suprasl-02','dw676-suprasl-03') {
         Join-Path $rootPath 'Data/Plans/d67-etap4'
     } else {
-        Join-Path $PSScriptRoot 'wejscia'
+        $cityPlan = Join-Path $PSScriptRoot 'wejscia'
+        $westPlan = Join-Path $cityPlan 'nmt-2022'
+        if ((Test-Path -LiteralPath (Join-Path $westPlan 'queue.csv')) -and
+            (Import-Csv -LiteralPath (Join-Path $westPlan 'queue.csv') | Where-Object tile -eq $Region)) {
+            $westPlan
+        } else { $cityPlan }
     }
 }
 if (!(Test-Path -LiteralPath $Plan -PathType Container)) {
@@ -85,6 +90,17 @@ $records = @(
         $files = (Read-Manifest "gugik-$($package.paczka)-$($package.teryt)").files
         if (!$files) { throw "Pusta paczka $($package.paczka) $($package.teryt)." }
         $files
+    }
+    $authored = Join-Path $rootPath "Data/Regions/$Region/sources.authored.json"
+    if (Test-Path -LiteralPath $authored -PathType Leaf) {
+        $pin = (Get-Content -LiteralPath $authored -Raw | ConvertFrom-Json -AsHashtable)['pins']
+        if ($pin -and $pin['nmt_fallback_manifest']) {
+            $fallback = Read-Manifest $pin['nmt_fallback_manifest']
+            if ($fallback.product -ne 'NMT' -or !$fallback.files) {
+                throw "$($Region): nieprawidłowy manifest zapasowy NMT."
+            }
+            $fallback.files
+        }
     }
     Read-Manifest 'osm-geofabrik-podlaskie'
 )

@@ -16,17 +16,17 @@ REPO = Path(__file__).resolve().parents[2]
 ORIGIN = (750000.0, 600000.0)
 
 
-def _net(bridge_attrs, oneway="no"):
-    """Straight east-west road 0..600 m in three edges; the middle one (200..400 m) is the bridge."""
+def _net(bridge_attrs, oneway="no", stations=(0.0, 200.0, 400.0, 600.0), bridge_index=1):
+    """Straight east-west road in three edges, with a bridge on the selected edge."""
     from roads import network
     ox, oy = ORIGIN
-    nodes = [{"id": f"n{i}", "x": ox + 200.0 * i, "y": oy} for i in range(4)]
+    nodes = [{"id": f"n{i}", "x": ox + s, "y": oy} for i, s in enumerate(stations)]
 
     def edge(i, extra):
         return {"id": f"e{i}", "from": f"n{i}", "to": f"n{i + 1}",
-                "geometry": [[ox + 200.0 * i, oy], [ox + 200.0 * (i + 1), oy]],
+                "geometry": [[ox + stations[i], oy], [ox + stations[i + 1], oy]],
                 "attrs": {"highway": {"v": "secondary"}, "oneway": {"v": oneway}, "lanes": {"v": 2}, **extra}}
-    g = {"nodes": nodes, "edges": [edge(0, {}), edge(1, bridge_attrs), edge(2, {})]}
+    g = {"nodes": nodes, "edges": [edge(i, bridge_attrs if i == bridge_index else {}) for i in range(3)]}
     net = network.load(g, ORIGIN)
     for c in net.chains:
         n = len(c.line.s)
@@ -72,8 +72,6 @@ def test_both_entries_signed_right_side_facing_traffic():
     assert st["edge"] == "e1" and st["maxheight_m"] == 3.7 and st["maxweight_t"] == 12.0
     ents = {e["dir"]: e for e in st["entries"]}
     assert set(ents) == {"forward", "backward"} and all(e["placed"] for e in ents.values())
-    for e in ents.values():
-        assert e["before_m"] == pytest.approx(LS.BEFORE_M, abs=1.5)
     c = net.chains[0]
     tang, _ = c.line.frame(ents["forward"]["s"])
     east = float(tang[0]) > 0                      # chain may run either way
@@ -81,10 +79,61 @@ def test_both_entries_signed_right_side_facing_traffic():
     e_entry = ents["backward"] if east else ents["forward"]
     assert w_entry["e"] == pytest.approx(200.0 - LS.BEFORE_M, abs=1.5) and w_entry["n"] < -3.0   # right of eastbound
     assert e_entry["e"] == pytest.approx(400.0 + LS.BEFORE_M, abs=1.5) and e_entry["n"] > 3.0    # right of westbound
+    _assert_approach_plates(pl, w_entry, 200.0, 1)
+    _assert_approach_plates(pl, e_entry, 400.0, -1)
     plates = [it for it in pl.items if it["p"].startswith("plate_B-1")]
     assert len(plates) == 4
     west = sorted((it for it in plates if it["e"] < 300.0), key=lambda it: -it["z"])
     assert [it["p"] for it in west] == ["plate_B-16_3.7", "plate_B-18_12"]                      # B-16 on top
+
+
+def _assert_approach_plates(pl, entry, boundary_e, eastbound):
+    suffix = ":fwd" if entry["dir"] == "forward" else ":bwd"
+    plates = [it for it in pl.items if it["p"].startswith("plate_") and it["src"].endswith(suffix)]
+    assert {it["p"] for it in plates} == {"plate_B-16_3.7", "plate_B-18_12"}
+    for plate in plates:
+        assert (plate["e"], plate["n"]) == pytest.approx((entry["e"], entry["n"]), abs=0.05)
+        assert plate["n"] * eastbound < 0.0
+        assert -np.sin(plate["yaw"]) == pytest.approx(-eastbound, abs=0.001)
+        signed_distance = eastbound * (boundary_e - plate["e"])
+        assert signed_distance > 0.0
+        assert entry["before_m"] == pytest.approx(signed_distance, abs=0.05)
+
+
+@pytest.mark.parametrize("trim", [1.0, 3.0, 3.5, 15.0])
+def test_short_chain_in_both_directions(trim):
+    net, attrs = _net(TYKOCIN, stations=(0.0, 4.0, 24.0, 28.0))
+    (chain,) = net.chains
+    chain.t_a = chain.t_b = trim
+    pl, codes = _placer(), set()
+    (structure,) = LS.limit_signs(pl, net, attrs, {}, codes)["structures"]
+    assert len(structure["entries"]) == 2
+    forward_is_eastbound = chain.line.p[0, 0] < chain.line.p[-1, 0]
+    for entry in structure["entries"]:
+        eastbound = (entry["dir"] == "forward") == forward_is_eastbound
+        if trim < 3.0:
+            assert entry["placed"] and entry["e"] == pytest.approx(2.0 if eastbound else 26.0)
+            _assert_approach_plates(pl, entry, 4.0 if eastbound else 24.0, 1 if eastbound else -1)
+        else:
+            assert not entry["placed"], entry
+            assert entry["before_m"] is None and entry["reason"] == "no_approach_space"
+    if trim >= 3.0:
+        assert not pl.items and not codes
+
+
+def test_structure_extends_past_start_of_usable_chain():
+    net, attrs = _net(TYKOCIN, stations=(0.0, 20.0, 40.0, 60.0), bridge_index=0)
+    (chain,) = net.chains
+    chain.t_a = chain.t_b = 2.0
+    pl = _placer()
+    (structure,) = LS.limit_signs(pl, net, attrs, {}, set())["structures"]
+    eastbound = "forward" if chain.line.p[0, 0] < chain.line.p[-1, 0] else "backward"
+    blocked, = (entry for entry in structure["entries"] if entry["dir"] == eastbound)
+    placed, = (entry for entry in structure["entries"] if entry["dir"] != eastbound)
+    assert not blocked["placed"], blocked
+    assert blocked["reason"] == "no_approach_space"
+    assert placed["placed"]
+    _assert_approach_plates(pl, placed, 20.0, -1)
 
 
 def test_oneway_bridge_gets_one_entry_and_no_limit_no_sign():

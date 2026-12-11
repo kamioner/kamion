@@ -1,0 +1,189 @@
+e1d6727bf5c7a0696c1910961d8c3e46c8db4da7
+..FFFFFF..                                                               [100%]
+================================== FAILURES ===================================
+_____________ test_both_entries_signed_right_side_facing_traffic ______________
+
+    def test_both_entries_signed_right_side_facing_traffic():
+        net, attrs = _net(TYKOCIN)
+        pl, rep, codes = _placer(), {}, set()
+        LS.limit_signs(pl, net, attrs, rep, codes)
+        r = rep["limit_signs"]
+        assert codes == {"B-16_3.7", "B-18_12"} and r["placed"] == {"B-16_3.7": 2, "B-18_12": 2}
+        (st,) = r["structures"]
+        assert st["edge"] == "e1" and st["maxheight_m"] == 3.7 and st["maxweight_t"] == 12.0
+        ents = {e["dir"]: e for e in st["entries"]}
+        assert set(ents) == {"forward", "backward"} and all(e["placed"] for e in ents.values())
+        c = net.chains[0]
+        tang, _ = c.line.frame(ents["forward"]["s"])
+        east = float(tang[0]) > 0                      # chain may run either way
+        w_entry = ents["forward"] if east else ents["backward"]     # the post met by eastbound traffic
+        e_entry = ents["backward"] if east else ents["forward"]
+        assert w_entry["e"] == pytest.approx(200.0 - LS.BEFORE_M, abs=1.5) and w_entry["n"] < -3.0   # right of eastbound
+        assert e_entry["e"] == pytest.approx(400.0 + LS.BEFORE_M, abs=1.5) and e_entry["n"] > 3.0    # right of westbound
+>       _assert_approach_plates(pl, w_entry, 200.0, 1)
+
+tests\gis\test_limit_signs_0307.py:82:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+pl = <streetscape.furniture.Placer object at 0x000001E8F6E28CE0>
+entry = {'dir': 'forward', 's': 185.5, 'e': 185.5, 'n': -6.2, ...}
+boundary_e = 200.0, eastbound = 1
+
+    def _assert_approach_plates(pl, entry, boundary_e, eastbound):
+        suffix = ":fwd" if entry["dir"] == "forward" else ":bwd"
+        plates = [it for it in pl.items if it["p"].startswith("plate_") and it["src"].endswith(suffix)]
+        assert {it["p"] for it in plates} == {"plate_B-16_3.7", "plate_B-18_12"}
+        for plate in plates:
+            assert (plate["e"], plate["n"]) == pytest.approx((entry["e"], entry["n"]), abs=0.05)
+            assert plate["n"] * eastbound < 0.0
+            assert -np.sin(plate["yaw"]) == pytest.approx(-eastbound, abs=0.001)
+            signed_distance = eastbound * (boundary_e - plate["e"])
+            assert signed_distance > 0.0
+>           assert entry["before_m"] == pytest.approx(signed_distance, abs=0.05)
+E           assert 15.0 == 14.5 � 0.05
+E
+E             comparison failed
+E             Obtained: 15.0
+E             Expected: 14.5 � 0.05
+
+tests\gis\test_limit_signs_0307.py:100: AssertionError
+__________________ test_short_chain_in_both_directions[1.0] ___________________
+
+trim = 1.0
+
+    @pytest.mark.parametrize("trim", [1.0, 3.0, 3.5, 15.0])
+    def test_short_chain_in_both_directions(trim):
+        net, attrs = _net(TYKOCIN, stations=(0.0, 4.0, 24.0, 28.0))
+        (chain,) = net.chains
+        chain.t_a = chain.t_b = trim
+        pl, codes = _placer(), set()
+        (structure,) = LS.limit_signs(pl, net, attrs, {}, codes)["structures"]
+        assert len(structure["entries"]) == 2
+        forward_is_eastbound = chain.line.p[0, 0] < chain.line.p[-1, 0]
+        for entry in structure["entries"]:
+            eastbound = (entry["dir"] == "forward") == forward_is_eastbound
+            if trim < 3.0:
+                assert entry["placed"] and entry["e"] == pytest.approx(2.0 if eastbound else 26.0)
+>               _assert_approach_plates(pl, entry, 4.0 if eastbound else 24.0, 1 if eastbound else -1)
+
+tests\gis\test_limit_signs_0307.py:116:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+pl = <streetscape.furniture.Placer object at 0x000001E8DF30DC70>
+entry = {'dir': 'forward', 's': 2.0, 'e': 2.0, 'n': -6.2, ...}, boundary_e = 4.0
+eastbound = 1
+
+    def _assert_approach_plates(pl, entry, boundary_e, eastbound):
+        suffix = ":fwd" if entry["dir"] == "forward" else ":bwd"
+        plates = [it for it in pl.items if it["p"].startswith("plate_") and it["src"].endswith(suffix)]
+        assert {it["p"] for it in plates} == {"plate_B-16_3.7", "plate_B-18_12"}
+        for plate in plates:
+            assert (plate["e"], plate["n"]) == pytest.approx((entry["e"], entry["n"]), abs=0.05)
+            assert plate["n"] * eastbound < 0.0
+            assert -np.sin(plate["yaw"]) == pytest.approx(-eastbound, abs=0.001)
+            signed_distance = eastbound * (boundary_e - plate["e"])
+            assert signed_distance > 0.0
+>           assert entry["before_m"] == pytest.approx(signed_distance, abs=0.05)
+E           assert 2.5 == 2.0 � 0.05
+E
+E             comparison failed
+E             Obtained: 2.5
+E             Expected: 2.0 � 0.05
+
+tests\gis\test_limit_signs_0307.py:100: AssertionError
+__________________ test_short_chain_in_both_directions[3.0] ___________________
+
+trim = 3.0
+
+    @pytest.mark.parametrize("trim", [1.0, 3.0, 3.5, 15.0])
+    def test_short_chain_in_both_directions(trim):
+        net, attrs = _net(TYKOCIN, stations=(0.0, 4.0, 24.0, 28.0))
+        (chain,) = net.chains
+        chain.t_a = chain.t_b = trim
+        pl, codes = _placer(), set()
+        (structure,) = LS.limit_signs(pl, net, attrs, {}, codes)["structures"]
+        assert len(structure["entries"]) == 2
+        forward_is_eastbound = chain.line.p[0, 0] < chain.line.p[-1, 0]
+        for entry in structure["entries"]:
+            eastbound = (entry["dir"] == "forward") == forward_is_eastbound
+            if trim < 3.0:
+                assert entry["placed"] and entry["e"] == pytest.approx(2.0 if eastbound else 26.0)
+                _assert_approach_plates(pl, entry, 4.0 if eastbound else 24.0, 1 if eastbound else -1)
+            else:
+>               assert not entry["placed"], entry
+E               AssertionError: {'dir': 'forward', 's': 4.0, 'e': 4.0, 'n': -6.3, ...}
+E               assert not True
+
+tests\gis\test_limit_signs_0307.py:118: AssertionError
+__________________ test_short_chain_in_both_directions[3.5] ___________________
+
+trim = 3.5
+
+    @pytest.mark.parametrize("trim", [1.0, 3.0, 3.5, 15.0])
+    def test_short_chain_in_both_directions(trim):
+        net, attrs = _net(TYKOCIN, stations=(0.0, 4.0, 24.0, 28.0))
+        (chain,) = net.chains
+        chain.t_a = chain.t_b = trim
+        pl, codes = _placer(), set()
+        (structure,) = LS.limit_signs(pl, net, attrs, {}, codes)["structures"]
+        assert len(structure["entries"]) == 2
+        forward_is_eastbound = chain.line.p[0, 0] < chain.line.p[-1, 0]
+        for entry in structure["entries"]:
+            eastbound = (entry["dir"] == "forward") == forward_is_eastbound
+            if trim < 3.0:
+                assert entry["placed"] and entry["e"] == pytest.approx(2.0 if eastbound else 26.0)
+                _assert_approach_plates(pl, entry, 4.0 if eastbound else 24.0, 1 if eastbound else -1)
+            else:
+>               assert not entry["placed"], entry
+E               AssertionError: {'dir': 'forward', 's': 4.5, 'e': 4.5, 'n': -4.7, ...}
+E               assert not True
+
+tests\gis\test_limit_signs_0307.py:118: AssertionError
+__________________ test_short_chain_in_both_directions[15.0] __________________
+
+trim = 15.0
+
+    @pytest.mark.parametrize("trim", [1.0, 3.0, 3.5, 15.0])
+    def test_short_chain_in_both_directions(trim):
+        net, attrs = _net(TYKOCIN, stations=(0.0, 4.0, 24.0, 28.0))
+        (chain,) = net.chains
+        chain.t_a = chain.t_b = trim
+        pl, codes = _placer(), set()
+        (structure,) = LS.limit_signs(pl, net, attrs, {}, codes)["structures"]
+        assert len(structure["entries"]) == 2
+        forward_is_eastbound = chain.line.p[0, 0] < chain.line.p[-1, 0]
+        for entry in structure["entries"]:
+            eastbound = (entry["dir"] == "forward") == forward_is_eastbound
+            if trim < 3.0:
+                assert entry["placed"] and entry["e"] == pytest.approx(2.0 if eastbound else 26.0)
+                _assert_approach_plates(pl, entry, 4.0 if eastbound else 24.0, 1 if eastbound else -1)
+            else:
+>               assert not entry["placed"], entry
+E               AssertionError: {'dir': 'forward', 's': 12.0, 'e': 12.0, 'n': -4.7, ...}
+E               assert not True
+
+tests\gis\test_limit_signs_0307.py:118: AssertionError
+______________ test_structure_extends_past_start_of_usable_chain ______________
+
+    def test_structure_extends_past_start_of_usable_chain():
+        net, attrs = _net(TYKOCIN, stations=(0.0, 20.0, 40.0, 60.0), bridge_index=0)
+        (chain,) = net.chains
+        chain.t_a = chain.t_b = 2.0
+        pl = _placer()
+        (structure,) = LS.limit_signs(pl, net, attrs, {}, set())["structures"]
+        eastbound = "forward" if chain.line.p[0, 0] < chain.line.p[-1, 0] else "backward"
+        blocked, = (entry for entry in structure["entries"] if entry["dir"] == eastbound)
+        placed, = (entry for entry in structure["entries"] if entry["dir"] != eastbound)
+>       assert not blocked["placed"], blocked
+E       AssertionError: {'dir': 'forward', 's': 3.0, 'e': 3.0, 'n': -4.7, ...}
+E       assert not True
+
+tests\gis\test_limit_signs_0307.py:133: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/gis/test_limit_signs_0307.py::test_both_entries_signed_right_side_facing_traffic
+FAILED tests/gis/test_limit_signs_0307.py::test_short_chain_in_both_directions[1.0]
+FAILED tests/gis/test_limit_signs_0307.py::test_short_chain_in_both_directions[3.0]
+FAILED tests/gis/test_limit_signs_0307.py::test_short_chain_in_both_directions[3.5]
+FAILED tests/gis/test_limit_signs_0307.py::test_short_chain_in_both_directions[15.0]
+FAILED tests/gis/test_limit_signs_0307.py::test_structure_extends_past_start_of_usable_chain
+6 failed, 4 passed in 3.83s
