@@ -7047,3 +7047,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `robocopy artifacts/codex-b980-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b980-s25 /E`, następnie sprawdzenie SHA plików i odsyłaczy raportu.
 - Opublikowano WYNIKI.md, sondę CLI, obejrzane PNG przed i po oraz logi. Po skopiowaniu zgodne SHA-256 157/157 plików zadania i cele 15/15 odsyłaczy. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b980-s25/WYNIKI.md' -Encoding utf8`, następnie `git merge --no-ff codex-b980-s25` i kontrola High clear/overcast według raportu.
+
+### codex-b981-s25
+- Przegląd kodu, HANDOVER i raportu rundy 298 potwierdził otwarte B-981. Regresja odtworzyła 20/20 błędów w obu trybach CLI.
+- Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py -k node_transform_replaces_measurement`.

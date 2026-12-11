@@ -203,6 +203,66 @@ def glb_bytes(layout, binary, *, bin_length=None, tail=b""):
     return struct.pack("<4sII", b"glTF", 2, 12 + len(chunks)) + chunks
 
 
+@pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
+@pytest.mark.parametrize(
+    "index, name, field, value",
+    [
+        (0, "plate_probe", "scale", [0.25] * 3),
+        (0, "plate_probe", "matrix", [0.25, 0, 0, 0, 0, 0.25, 0, 0, 0, 0, 0.25, 0, 0, 0, 0, 1]),
+        (1, "parent", "scale", [0.25] * 3),
+        (2, "outside_prefix", "scale", [0.25] * 3),
+        (0, "plate_probe", "translation", [0, 0, 0]),
+        (0, "plate_probe", "rotation", [0, 0, 0, 1]),
+        (0, "plate_probe", "scale", [1, 1, 1]),
+        (0, "plate_probe", "matrix", [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]),
+        (0, "plate_probe", "scale", False),
+        (0, "plate_probe", "matrix", []),
+    ],
+    ids=["scale", "matrix", "parent", "filtered-mesh", "identity-translation",
+         "identity-rotation", "identity-scale", "identity-matrix", "false", "empty-array"],
+)
+def test_node_transform_replaces_measurement(tmp_path, monkeypatch, capsys, check, index, name, field, value):
+    source = tmp_path / "props.glb"
+    previous = tmp_path / "previous.json"
+    fresh = tmp_path / "fresh" / "report.json"
+    layout, binary = shadow_probe([("plate_probe", (4,))])
+    layout["nodes"].extend([{"name": "parent", "children": [0]}, {"name": "outside_prefix", "mesh": 0}])
+    args = ["audit", "--glb", str(source), "--only", "plate_"] + (["--check"] if check else [])
+
+    source.write_bytes(glb_bytes(layout, binary))
+    monkeypatch.setattr(sys, "argv", args + ["--out", str(previous)])
+    assert thin_shadow_audit.main() == 0
+    control = previous.read_bytes()
+    assert json.loads(control)["measurement_status"] == "measured"
+
+    for node in layout["nodes"]:
+        node.update(dict.fromkeys(("translation", "rotation", "scale", "matrix")))
+    source.write_bytes(glb_bytes(layout, binary))
+    assert thin_shadow_audit.main() == 0
+    assert previous.read_bytes() == control
+    capsys.readouterr()
+
+    layout["nodes"][index][field] = value
+    source.write_bytes(glb_bytes(layout, binary))
+    for output in (fresh, previous):
+        monkeypatch.setattr(sys, "argv", args + ["--out", str(output)])
+        with pytest.raises(SystemExit) as exc:
+            thin_shadow_audit.main()
+        assert exc.value.code == 2
+        captured = capsys.readouterr()
+        assert captured.out == ""
+        diagnostic = f"node {index} {name!r}: unsupported transform field {field!r}"
+        assert str(source) in captured.err
+        assert diagnostic in captured.err
+        report = json.loads(output.read_bytes())
+        assert report["measurement_status"] == "no_measurement"
+        assert report["empty_reason"] == "invalid_glb"
+        assert report["prototypes"] == []
+        assert report["glb"] == str(source)
+        assert report["only"] == "plate_"
+        assert report["error"] == diagnostic
+
+
 def write_panel_library(path, panels):
     layout, _ = shadow_probe([(name, (4,)) for name, *_ in panels])
     layout["accessors"].clear()
