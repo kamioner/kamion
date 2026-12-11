@@ -1,0 +1,44 @@
+{
+  "id": "gugik-orto-2024-rgb-0p25-bialystok-ingest-s25",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "ORTO",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WFS/Skorowidze",
+  "crs": "EPSG:2180 (PL-1992)",
+  "format": "GeoTIFF",
+  "resolution_m": 0.25,
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393453_N-34-107-C-b-2-4.tif",
+      "godlo": "N-34-107-C-b-2-4",
+      "akt_data": "2024-05-26",
+      "akt_rok": "2024",
+      "piksel": "0.25",
+      "kolor": "RGB",
+      "uklad_xy": "PL-1992",
+      "dt_pzgik": "2025-04-09",
+      "size_bytes": 44212750,
+      "sha256": "7b7892f6b64e62b4c3796bb60c4523f6228aa2866709f00a7aada5c83262d42e",
+      "downloaded_utc": "2026-12-11T09:50:37+00:00",
+      "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-bialystok-ingest-s25/81427_1393453_N-34-107-C-b-2-4.tif"
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/ortofotomapa/81427/81427_1393458_N-34-107-C-b-4-2.tif",
+      "godlo": "N-34-107-C-b-4-2",
+      "akt_data": "2024-05-27",
+      "akt_rok": "2024",
+      "piksel": "0.25",
+      "kolor": "RGB",
+      "uklad_xy": "PL-1992",
+      "dt_pzgik": "2025-04-09",
+      "size_bytes": 40419860,
+      "sha256": "32d15bd3843eaaf98c7c7862dfe3a67808f4a12547e008b259426b2b3146e30e",
+      "downloaded_utc": "2026-12-11T09:51:12+00:00",
+      "local_path": "Data/raw/gugik/gugik-orto-2024-rgb-0p25-bialystok-ingest-s25/81427_1393458_N-34-107-C-b-4-2.tif"
+    }
+  ],
+  "usage_restriction": "visual reference + alignment QA only"
+}

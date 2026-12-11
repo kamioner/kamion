@@ -402,8 +402,9 @@ def receive():
                 if path.name == "STATUS.md":
                     stream.write("  Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/"
                                  "wgpy.cmd -u -m tools.worldgen.city_ingest receive`.\n")
-        run("git", "add", "--", "STATUS.md", "Data/SourceManifests", str(folder), f"Data/Regions/{tile}")
-        run("git", "add", "-f", "--", *(str(path) for path in (EVIDENCE / "WYNIKI.md", reports, staged)))
+        run("git", "add", "--", "STATUS.md", "Data/SourceManifests", f"Data/Regions/{tile}")
+        run("git", "add", "-f", "--", *(str((folder / name).relative_to(REPO_ROOT)) for name in TABLES))
+        run("git", "add", "-f", "--", *(str(path.relative_to(REPO_ROOT)) for path in (EVIDENCE / "WYNIKI.md", reports, staged)))
         run("git", "commit", "-m", f"wip(bialystok): GOTOWE {tile}")
         publish()
         print(f"GOTOWE: {tile}", flush=True)
