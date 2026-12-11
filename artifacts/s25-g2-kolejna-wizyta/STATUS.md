@@ -2,3 +2,4 @@
 2. Dodano 6 przypadków PlayMode. Dalej: git diff --check po edycji NavTrip.cs.
 3. Zmieniono SetCurrent. Pomiar po zmianie w after.txt. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g2-kolejna-wizyta
 4. GIS 77/77. Dalej: pwsh scripts/test.ps1 -Platform PlayMode -BuildTarget Win64 -Filter Game.Tests.NavTripTests po uzyskaniu slotu.
+5. Raport offline gotowy. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-g2-kolejna-wizyta
