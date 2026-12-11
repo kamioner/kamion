@@ -7160,3 +7160,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 Plan z codex-bialystok-ingest-s25. CheckOnly w prywatnym katalogu zweryfikował SHA wejść. Data/raw w worktree ma współdzielone junctiony.
 Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/stage-private.ps1
 
+
+Prywatny staging 15 plików, 624799452 B, z ponowną kontrolą kopii. Ścieżka robocza artifacts/bialystok-piaski/offline.
+Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/build-region.ps1
+
