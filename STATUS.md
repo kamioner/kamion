@@ -7025,3 +7025,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok z katalogu tools/perf: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
 - Perf z katalogu tools/perf zaliczyło 298/298 w 26,26 s, kod 0.
 - Następny krok: `Get-Content artifacts/codex-b979-s25/dowody/porownanie.log` i publikacja WYNIKI.md z dowodami.
+
+- Opublikowano WYNIKI.md i dowody centralnie. Zweryfikowano 82/82 SHA-256, 13/13 odsyłaczy i 4/4 diagnozy drugiej kamery. Unity i player #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b979-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b979-s25` i kontrola High clear/overcast według raportu.
