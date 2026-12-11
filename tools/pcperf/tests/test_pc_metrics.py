@@ -978,6 +978,84 @@ def test_cli_ignores_nested_duplicates_in_player_metadata(tmp_path):
     assert report["gate_eligible"] is True
 
 
+@pytest.fixture
+def warmup_run(tmp_path):
+    frames = steady(2000, 15.0)
+    frames[470] = 125.0
+    return make_run(tmp_path, frames, warmup=10, **DEV_GPU)
+
+
+@pytest.mark.parametrize("override", [[], ["--warmup", "10"]])
+@pytest.mark.parametrize("options, field", [
+    ('"warmupSeconds": 5, "warmupSeconds": 10', "options.warmupSeconds"),
+    ('"warmupSeconds": 10, "warmupSeconds": 5', "options.warmupSeconds"),
+    ('"warmupSeconds": 10, "warmupSeconds": 10', "options.warmupSeconds"),
+    ('"warmupSeconds": 5}, "options": {"warmupSeconds": 10', "options"),
+    ('"warmupSeconds": 10}, "options": {"warmupSeconds": 5', "options"),
+    ('"warmupSeconds": 10}, "options": {"warmupSeconds": 10', "options"),
+    ('"warmupSeconds": 10}, "options": {', "options"),
+    ('}, "options": {"warmupSeconds": 10', "options"),
+    ('}, "options": {"warmupSeconds": 10}, "options": {', "options"),
+])
+def test_cli_rejects_duplicate_warmup_and_replaces_pass(warmup_run, capsys, override, options, field):
+    d = warmup_run
+    prefix = d / "custom" / "assessment"
+    command = [str(d), "--class", "zalecany", "--out", str(prefix), *override]
+    assert pm.main(command) == 0
+    json_report = prefix.with_suffix(".json")
+    before = json.loads(json_report.read_bytes())
+    assert before["gate_eligible"] is True
+    capsys.readouterr()
+
+    run_path = d / "run.json"
+    run = json.loads(run_path.read_bytes())
+    run_options = run.pop("options")
+    del run_options["warmupSeconds"]
+    # Ostatnie options otrzymuje pozostałe poprawne pola, również gdy nie ma rozgrzewki.
+    separator = ", " if not options.endswith("{") else ""
+    run_path.write_text(json.dumps(run)[:-1] + ', "options": {' + options + separator +
+                        json.dumps(run_options)[1:] + "}", encoding="utf-8")
+
+    assert pm.main(command) == 2
+    after = json.loads(json_report.read_bytes())
+    diagnostic, = after["invalid_reasons"]
+    assert f"{run_path}: powtórzone pole {field}" in diagnostic
+    assert diagnostic in capsys.readouterr().err
+    markdown = prefix.with_suffix(".md").read_text(encoding="utf-8")
+    assert diagnostic in markdown
+    assert "**Werdykt budżetu: INVALID**" in markdown
+    assert "Zalicza bramkę: **NIE**" in markdown
+    assert after["verdict"] == "INVALID"
+    assert after["gate_eligible"] is False
+    assert after["metrics"] is None
+    assert after["inputs_sha256"] == pm.report_input_hashes(d)
+    assert after["inputs_sha256"]["frames.csv"] == before["inputs_sha256"]["frames.csv"]
+    assert after["inputs_sha256"]["run.json"] != before["inputs_sha256"]["run.json"]
+
+
+@pytest.mark.parametrize("declared, override, expected, frames, over, verdict, code", [
+    (5, [], 5, 1666, 1, "FAIL", 1),
+    (10, [], 10, 1340, 0, "PASS", 0),
+    (None, [], 5, 1666, 1, "FAIL", 1),
+    (5, ["--warmup", "10"], 10, 1340, 0, "PASS", 0),
+])
+def test_cli_keeps_unambiguous_warmup(warmup_run, declared, override, expected, frames, over, verdict, code):
+    run_path = warmup_run / "run.json"
+    run = json.loads(run_path.read_bytes())
+    if declared is None:
+        del run["options"]["warmupSeconds"]
+    else:
+        run["options"]["warmupSeconds"] = declared
+    run_path.write_text(json.dumps(run), encoding="utf-8")
+    assert pm.main([str(warmup_run), "--class", "zalecany", *override]) == code
+    report = json.loads((warmup_run / "pc-report.json").read_bytes())
+    assert report["verdict"] == verdict
+    assert report["gate_eligible"] is (verdict == "PASS")
+    assert report["metrics"]["warmup_s"] == expected
+    assert report["metrics"]["frames_window"] == frames
+    assert report["metrics"]["frames_over"]["100"]["count"] == over
+
+
 @pytest.mark.parametrize(
     "samples, declared, peak, verdict, code, gate",
     [

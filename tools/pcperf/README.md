@@ -44,6 +44,11 @@ Argumenty playera (czyta `PcMetricsOptions.Parse`): `-metrics <dir>` (wymagany),
 
 Nieznane kolumny → błąd (exit 2), bez cichego pomijania. Kody wyjścia parsera: 0 PASS/INCOMPLETE/NO_BUDGET, 1 FAIL, 2 INVALID.
 
+Powtórzone pole `options.warmupSeconds` lub powtórzone `options` z deklaracją rozgrzewki w dowolnym wystąpieniu
+daje `INVALID`, kod 2 i `gate_eligible=false` także z `--warmup`. Raporty JSON i Markdown wskazują pole oraz
+ścieżkę `run.json`. Dla poprawnego wejścia `--warmup` nadpisuje deklarację. Historyczny plik bez pola rozgrzewki
+korzysta z `warmupSeconds` wybranego budżetu (5 s w bieżącym budżecie) lub domyślnych 5 s.
+
 Pomiar jest **nieważny** (INVALID): edytor, < `minFramesAfterWarmup` klatek, utrata fokusu, przepełniony bufor, koniec
 inny niż `duration`, warunki inne niż w klasie (rozdzielczość / tier / limit FPS; `--allow-context-mismatch` = tylko informacyjnie).
 Rodzaj pomiaru (`measurement_kind`, ADR 0266 „Uzupełnienie s23 (D76)”): `reference` (prawdziwy sprzęt klasy — `reference`
