@@ -7144,3 +7144,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-bialystok-plan-s25 — krok 2
 - Zinwentaryzowano 196 definicji, 81 ortofoto o zgodnych granicach. Miasto przecina 41 pól, w tym 16 z produktami, 3 szkielety DW676 i 22 puste.
 - Następny krok: `wgpy.cmd -B artifacts/codex-bialystok-plan-s25/rysuj_mape.py` i przegląd PNG.
+
+## codex-bialystok-plan-s25 — krok 3
+- Ustalono 22 nowe pola, rozdzielono 3 szkielety DW676, przypięto inwentaryzację osi OSM i priorytety.
+- Następny krok: `Get-Content tools/worldgen/ingest.py, scripts/import-region.ps1` i zapis recepty dla wykonawców.
