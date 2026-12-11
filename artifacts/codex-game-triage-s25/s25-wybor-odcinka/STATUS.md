@@ -5,3 +5,6 @@
 
 - Oba zakresy #12 rozwiązane z aktualnego katalogu (68/81). Starty Starosielce i S8-07 są w obu zakresach, DW678-01 jest tylko w zakresie 81. Trwa bazowy przebieg Unity po pierwszym odtworzeniu Library.
 - Następny krok. `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting overcast -Cameras cab-driver -Width 1920 -Height 1080 -OutputDir artifacts/codex-game-triage-s25/s25-wybor-odcinka/przed-overcast`.
+
+- VQA DrivingLab High, `cab-driver` 1920×1080, clear i overcast. Obie próby zakończyły się wyjątkiem w `PlaceVehiclesForPreview` po zgłoszeniu brakującego prefabu `Tractor4x2_TRAKT`. Zestaw jazdy `UNVERIFIED`. Przygotowuję kontrolę High na dostępnej scenie Boot.
+- Następny krok. `pwsh scripts/visual-qa.ps1 -Scene Boot -Pc -BuildTarget Win64 -Tier High -Lighting clear -Cameras boot-eye-level -Width 1920 -Height 1080`.
