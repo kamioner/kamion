@@ -6,3 +6,6 @@
 
 - Regresja na starym generatorze `4 failed, 1 passed`. Przy znaku D‑42 z kierunkiem wschodnim i granicą między stacjami brakło 278 aktywnych stacji po lewej dla każdej orientacji łańcucha. Zapisano również profil z NMT oraz geometrię P-10 na obu kaflach.
 - Następny krok po podłączeniu `Zone.at` `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_pavements_0237.py tests/gis/test_knyszyn_sidewalks_d38.py`.
+
+- Reguła domyślna używa `Zone.at` po filtrze większościowym i interpolacji. Zachowano priorytet tagów OSM i zachowanie bez pliku źródłowego. Pięć nowych przypadków zielonych (`pytest-po-regresja.log`).
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_pavements_0237.py tests/gis/test_knyszyn_sidewalks_d38.py tests/gis/test_signs_a7_0279.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
