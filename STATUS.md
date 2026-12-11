@@ -7232,3 +7232,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
+
+- codex-g-odbior-s25 — Fast-forward do 837fc0bbc, LOD0 OK
+- Następny krok pod heavy pwsh artifacts/build11-s25/measure.ps1 -Steps TruckBuild -SlotOwner codex-g-odbior-s25
