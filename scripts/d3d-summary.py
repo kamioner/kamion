@@ -442,6 +442,68 @@ def report_settings_agreement(mode_settings, fields, label):
     return statuses
 
 
+def read_budget_settings(report, verdict):
+    for field in ("class", "checks"):
+        if field in report.duplicate_keys:
+            raise ValueError(f"powielone pole {field!r}")
+    budget_class = report_object(report, "class", optional=True)
+    if "name" in getattr(budget_class, "duplicate_keys", ()):
+        raise ValueError("powielone pole 'class.name'")
+    name = budget_class.get("name")
+    if "name" in budget_class and (not isinstance(name, str) or not name.strip()):
+        raise ValueError("pole 'class.name' musi być niepustym tekstem")
+
+    checks = None
+    if "checks" in report:
+        if not isinstance(report["checks"], list):
+            raise ValueError("pole 'checks' musi być tablicą")
+        checks = {}
+        for index, check in enumerate(report["checks"]):
+            if not isinstance(check, JsonObject):
+                raise ValueError(f"checks[{index}] musi być obiektem JSON")
+            for field in ("metric", "max_effective", "max"):
+                if field in check.duplicate_keys:
+                    raise ValueError(f"powielone pole 'checks[{index}].{field}'")
+            metric = check.get("metric")
+            if not isinstance(metric, str) or not metric.strip():
+                raise ValueError(f"checks[{index}].metric musi być niepustym tekstem")
+            if metric in checks:
+                raise ValueError(f"powtórzona metryka w 'checks': {metric!r}")
+            field = "max_effective" if "max_effective" in check else "max"
+            limit = check.get(field)
+            if not is_finite_number(limit):
+                raise ValueError(f"checks[{index}].{field} dla {metric!r} musi być skończoną liczbą")
+            checks[metric] = limit
+
+    if verdict == "NO_BUDGET":
+        if name is not None or checks:
+            raise ValueError("werdykt NO_BUDGET jest sprzeczny z deklaracją budżetu")
+        return "NO_BUDGET", None, None
+    mode = "budżetowy" if name is not None or checks is not None else None
+    return mode, name, checks
+
+
+def report_budget_agreement(mode_budgets):
+    statuses = set()
+    for fps, runs in sorted(mode_budgets.items()):
+        modes = [(run, api, (mode,)) for run, api, (mode, _, _) in runs]
+        statuses.update(report_settings_agreement({fps: modes}, ("tryb werdyktu",), "budżetu"))
+        budget_runs = [(run, api, name, checks) for run, api, (mode, name, checks) in runs
+                       if mode != "NO_BUDGET"]
+        if not budget_runs:
+            continue
+        metrics = sorted({metric for _, _, _, checks in budget_runs for metric in (checks or {})})
+        settings = [
+            (run, api, (name, None if checks is None else "zadeklarowane",
+                        *(None if checks is None else checks.get(metric, "(brak metryki)")
+                          for metric in metrics)))
+            for run, api, name, checks in budget_runs
+        ]
+        fields = ("class.name", "checks", *(f"checks.{metric}" for metric in metrics))
+        statuses.update(report_settings_agreement({fps: settings}, fields, "budżetu"))
+    return statuses
+
+
 def parse_expected_mode(value):
     try:
         fps, repetitions = map(int, value.split("="))
@@ -461,11 +523,11 @@ def main():
                "Plan sprawdza także zgodność rozdzielczości, tieru, VSync, trybu okna, odświeżania (Hz) i wymaganej deklaracji "
                "-scene i warunków jazdy (-stream, -autopilot, -speed) dla zadeklarowanych celów FPS, "
                "deklarację -trailer dla każdego znanego celu FPS, "
-               "czas całkowity i efektywną rozgrzewkę dla każdego znanego celu FPS "
+               "czas całkowity, efektywną rozgrzewkę i podstawę werdyktu budżetu dla każdego znanego celu FPS "
                "oraz CPU i GPU całego zestawu. "
                "Brak danych opcjonalnych: UNVERIFIED. "
                "Kod 2: brak wymaganego pomiaru, różne ustawienia obrazu, sceny lub jazdy, etykiety, skróty lub sprzęt "
-               "albo rozbieżne lub błędne deklaracje okna lub metadane.",
+               "albo rozbieżne lub błędne deklaracje okna, budżetu lub metadane.",
     )
     parser.add_argument("root", nargs="?", type=Path, default=DEFAULT_ROOT,
                         help="katalog zestawu A/B zawierający podkatalogi przebiegów")
@@ -491,6 +553,8 @@ def main():
     mode_drives = {}
     mode_windows = {}
     window_errors = []
+    mode_budgets = {}
+    budget_errors = []
     scene_errors = {}
     report_groups = {}
     rows = []
@@ -558,6 +622,12 @@ def main():
                             window_errors.append(f"BŁĄD: {report_path} ({run}, {target_fps} FPS): {error}.")
                         else:
                             mode_windows.setdefault(target_fps, []).append((run, api_key, window_settings))
+                        try:
+                            budget_settings = read_budget_settings(report, verdict)
+                        except ValueError as error:
+                            budget_errors.append(f"BŁĄD: {report_path} ({run}, {target_fps} FPS): {error}.")
+                        else:
+                            mode_budgets.setdefault(target_fps, []).append((run, api_key, budget_settings))
                 if target_fps in plan:
                     mode_displays.setdefault(target_fps, []).append((run, api_key, display_settings))
                 runs = report_groups.setdefault(identity, []) if plan else []
@@ -645,6 +715,9 @@ def main():
     for error in window_errors:
         print(error)
     window_statuses = report_settings_agreement(mode_windows, WINDOW_FIELDS, "okna pomiarowego")
+    for error in budget_errors:
+        print(error)
+    budget_statuses = report_budget_agreement(mode_budgets)
     missing = [api for api, count in counts.items() if count == 0]
     mixed = len(build_labels) > 1
     if mixed:
@@ -679,9 +752,13 @@ def main():
         print("Zestaw A/B niekompletny. Rozbieżne lub błędne deklaracje okna pomiarowego w planie.")
     if hardware_statuses & {"NIEZGODNE", "BŁĄD"}:
         print("Zestaw A/B niekompletny. Rozbieżne lub błędne dane sprzętu w planie.")
-    agreement_statuses = hash_statuses | display_statuses | hardware_statuses | drive_statuses | window_statuses
+    if "NIEZGODNE" in budget_statuses or budget_errors:
+        print("Zestaw A/B niekompletny. Rozbieżne lub błędne deklaracje budżetu w planie.")
+    agreement_statuses = (
+        hash_statuses | display_statuses | hardware_statuses | drive_statuses | window_statuses | budget_statuses
+    )
     if (mixed or mixed_scenes or agreement_statuses & {"NIEZGODNE", "BŁĄD"} or meta_errors or scene_errors
-            or window_errors or missing or incomplete_modes):
+            or window_errors or budget_errors or missing or incomplete_modes):
         return 2
     if unlabeled_count or "UNVERIFIED" in agreement_statuses or None in mode_counts:
         print("Pokrycie obu API kompletne.")

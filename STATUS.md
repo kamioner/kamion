@@ -7128,3 +7128,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 303 i ADR 0266/0291. HANDOVER, raporty i historia nie wykazały wcześniejszej poprawki. Sonda bazowa na raportach rundy 303 daje 0 także dla progów 25/10 ms, przy pełnym pokryciu obu API.
 - Następny krok po wdrożeniu kontroli i regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
+
+- Krok 2. Plan porównuje tryb, nazwę klasy i mapę efektywnych limitów per FPS. ADR 0291 opisuje zachowanie archiwów i trybu bez limitu. Regresje obejmują kopię śladu oraz komplet pokrycia przy rozbieżności. Testy D3D: 418 zaliczonych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tools/pcperf/tests`, później perf i audio.

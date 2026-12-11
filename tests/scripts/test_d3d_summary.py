@@ -16,10 +16,11 @@ DRIVE_ARGS = ["-stream", "1", "-autopilot", "route", "-speed", "50"]
 HARDWARE = {"cpu": "Test CPU", "gpu": "Test GPU"}
 DISPLAY = {"width": 1920, "height": 1080, "qualityName": "High", "vSyncCount": 0,
            "fullScreenMode": "FullScreenWindow", "refreshRateHz": 60}
+BUDGET = {"class": {"name": "zalecany"}, "checks": [{"metric": "frame_ms.p99", "max": 25}]}
 
 
 def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label=None,
-                 target_fps=60, display_settings=None):
+                 target_fps=60, display_settings=None, budget=None):
     directory = root / run
     directory.mkdir()
     report = {
@@ -27,6 +28,7 @@ def write_report(root, run, api, p99, verdict="PASS", *, frames=100, build_label
         "metrics": {"frames_window": frames, "frame_ms": {"p99": p99}, "warmup_s": 5},
         "options": {"seconds": 90},
         "verdict": verdict,
+        **(budget or {}),
     }
     if build_label is not None:
         report["run"] = {"buildLabel": build_label}
@@ -354,7 +356,7 @@ def test_plan_compares_refresh_rate_as_hz(tmp_path, monkeypatch, capsys, left, r
     for api, hz, verdict, p99 in (("11", left, "PASS", 16.67), ("12", right, "FAIL", 26.08)):
         run = f"d3d{api}"
         write_report(tmp_path, run, f"Direct3D{api}", p99, verdict, build_label="abc",
-                     display_settings={**DISPLAY, "refreshRateHz": hz})
+                     display_settings={**DISPLAY, "refreshRateHz": hz}, budget=BUDGET)
         write_meta(tmp_path, run, {"arguments": [*SCENE["arguments"], *DRIVE_ARGS, "-trailer", "solo"],
                                    "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
 
@@ -785,6 +787,74 @@ def test_plan_ignores_duplicate_metadata_keys_outside_checked_fields(tmp_path, m
     assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
 
 
+@pytest.mark.parametrize(("scenario", "expected", "diagnostics"), [
+    ("25/25", 0, ("checks.frame_ms.p99: ZGODNE. 25.",)),
+    ("25/10", 2, ("checks.frame_ms.p99: NIEZGODNE.",
+                   "d3d11 (Direct3D11): checks.frame_ms.p99 = 25",
+                   "d3d12 (Direct3D12): checks.frame_ms.p99 = 10")),
+    ("10/10", 0, ("checks.frame_ms.p99: ZGODNE. 10.",)),
+    ("effective_equal", 0, ("checks.frame_ms.p99: ZGODNE. 25.",)),
+    ("effective_conflict", 2, ("checks.frame_ms.p99: NIEZGODNE.",)),
+    ("class", 2, ("class.name: NIEZGODNE.",)),
+    ("missing_metric", 2, ("checks.draw_calls.p95: NIEZGODNE.", "(brak metryki)")),
+    ("mixed", 2, ("tryb werdyktu: NIEZGODNE.", "NO_BUDGET")),
+    ("historical", 0, ("class.name: UNVERIFIED.", "checks: UNVERIFIED.")),
+    ("partial", 2, ("class.name: UNVERIFIED.", "checks.frame_ms.p99: NIEZGODNE.")),
+    ("duplicate_metric", 2, ("powtórzona metryka",)),
+    ("bad_limit", 2, ("max_effective dla 'frame_ms.p99' musi być skończoną liczbą",)),
+])
+def test_plan_compares_budget_basis(tmp_path, monkeypatch, capsys, scenario, expected, diagnostics):
+    p99 = {"metric": "frame_ms.p99", "max": 10 if scenario == "10/10" else 25}
+    draws = {"metric": "draw_calls.p95", "max": 2000}
+    left = {**BUDGET, "checks": [p99, draws]}
+    right_p99 = dict(p99)
+    if scenario in ("25/10", "partial"):
+        right_p99["max"] = 10
+    elif scenario == "effective_equal":
+        right_p99.update(max=20, max_effective=25)
+    elif scenario == "effective_conflict":
+        right_p99["max_effective"] = 10
+    elif scenario == "bad_limit":
+        right_p99["max_effective"] = None
+    right = {"class": {"name": "wysoki" if scenario == "class" else "zalecany"},
+             "checks": [draws, right_p99]}
+    if scenario == "missing_metric":
+        right["checks"].remove(draws)
+    elif scenario == "duplicate_metric":
+        right["checks"].append(right_p99)
+    elif scenario == "historical":
+        right = {}
+    elif scenario == "partial":
+        del right["class"]
+    elif scenario == "mixed":
+        right = {"checks": []}
+
+    left_verdict = "FAIL" if scenario == "10/10" else "PASS"
+    right_verdict = ("NO_BUDGET" if scenario == "mixed" else
+                     "FAIL" if scenario in ("25/10", "10/10", "partial", "effective_conflict") else "PASS")
+    for api, budget, verdict in (("11", left, left_verdict), ("12", right, right_verdict)):
+        run = f"d3d{api}"
+        write_report(tmp_path, run, f"Direct3D{api}", 15, verdict, budget=budget)
+        write_meta(tmp_path, run, SCENE)
+        write_report(tmp_path, f"{run}-uncapped", f"Direct3D{api}", 15, "NO_BUDGET",
+                     target_fps=-1, budget={"checks": []})
+        write_meta(tmp_path, f"{run}-uncapped", SCENE)
+
+    code, output = run_summary(tmp_path, monkeypatch, capsys, "--expect", "60=1", "--expect=-1=1")
+
+    assert code == expected
+    assert f"| d3d11 | Direct3D11 | {left_verdict} |" in output
+    assert f"| d3d12 | Direct3D12 | {right_verdict} |" in output
+    assert "Pokrycie trybu 60 FPS: Direct3D11=1/1, Direct3D12=1/1. komplet." in output
+    assert "Zgodność budżetu A/B dla -1 FPS, tryb werdyktu: ZGODNE. \"NO_BUDGET\"." in output
+    assert "Zgodność budżetu A/B dla -1 FPS, class.name" not in output
+    for diagnostic in diagnostics:
+        assert diagnostic in output
+    code, output = run_summary(tmp_path, monkeypatch, capsys)
+    assert code == 0
+    assert "Zgodność budżetu" not in output
+
+
 @pytest.mark.parametrize("verdict", ["FAIL", "INCOMPLETE", "NO_BUDGET"])
 def test_plan_counts_valid_p99_for_nonpassing_verdicts(tmp_path, monkeypatch, capsys, verdict):
     write_report(tmp_path, "d3d11", "Direct3D11", 17)
@@ -888,6 +958,7 @@ def test_duplicate_report_preserves_rows_and_metadata_checks(
     ("invalid_hash", 2, 0),
     ("ambiguous_hash", 2, 0),
     ("conflicting_settings", 2, 2),
+    ("conflicting_budget", 2, 2),
     ("no_plan", 2, 0),
 ])
 def test_plan_counts_source_trace_once(tmp_path, monkeypatch, capsys, scenario, expected_count, expected_code):
@@ -908,6 +979,10 @@ def test_plan_counts_source_trace_once(tmp_path, monkeypatch, capsys, scenario, 
         path = tmp_path / name / "pc-report.json"
         report = json.loads(path.read_text(encoding="utf-8"))
         report["inputs_sha256"] = hashes
+        if scenario == "conflicting_budget":
+            report["verdict"] = "FAIL" if name == reanalysis else "PASS"
+            report["class"] = BUDGET["class"]
+            report["checks"] = [{"metric": "frame_ms.p99", "max": 10 if name == reanalysis else 25}]
         payload = json.dumps(report)
         if scenario == "ambiguous_hash" and name == reanalysis:
             other_digest = "9" * 64
@@ -922,7 +997,7 @@ def test_plan_counts_source_trace_once(tmp_path, monkeypatch, capsys, scenario, 
         reanalysis, "Direct3D12", 15, "NO_BUDGET", {**reanalyzed_trace, "memory.csv": "f0" * 32},
         width=1280 if conflict else 1920, metadata={**meta, "exeSha256": OTHER_EXE_SHA} if conflict else meta,
     )
-    if scenario in ("independent_trace", "conflicting_settings"):
+    if scenario in ("independent_trace", "conflicting_settings", "conflicting_budget"):
         write_measurement("d3d12-independent", "Direct3D12", 29, "FAIL", {**trace, "frames.csv": "d4" * 32})
 
     args = () if scenario == "no_plan" else ("--expect", "60=2")
@@ -932,14 +1007,17 @@ def test_plan_counts_source_trace_once(tmp_path, monkeypatch, capsys, scenario, 
     coverage = f"Direct3D11=2/2, Direct3D12={expected_count}/2" if args else "Direct3D11=2, Direct3D12=2"
     assert f"Pokrycie trybu 60 FPS: {coverage}." in output
     assert f"| {original} | Direct3D12 | PASS |" in output
-    assert f"| {reanalysis} | Direct3D12 | NO_BUDGET |" in output
+    reanalysis_verdict = "FAIL" if scenario == "conflicting_budget" else "NO_BUDGET"
+    assert f"| {reanalysis} | Direct3D12 | {reanalysis_verdict} |" in output
     warning = "raporty z tego samego śladu (SHA-256 run.json i frames.csv) liczone raz w pokryciu A/B: "
-    if scenario in ("same_trace", "reverse_order", "independent_trace", "conflicting_settings"):
+    if scenario in ("same_trace", "reverse_order", "independent_trace", "conflicting_settings", "conflicting_budget"):
         assert warning + "b, c" in output
     else:
         assert warning not in output
     if scenario in ("independent_trace", "conflicting_settings"):
         assert "| d3d12-independent | Direct3D12 | FAIL |" in output
+    if scenario == "conflicting_budget":
+        assert "dla 60 FPS, checks.frame_ms.p99: NIEZGODNE." in output
     if conflict:
         assert "display.width: NIEZGODNE." in output
         assert "Zgodność EXE A/B: NIEZGODNE." in output
@@ -1500,7 +1578,7 @@ def test_plan_compares_window_within_each_fps(tmp_path, monkeypatch, capsys, fie
             for rep in range(1, repetitions + 1):
                 run = f"{api}-{fps}-r{rep}"
                 write_report(tmp_path, run, f"Direct3D{api[-2:]}", 17.5, "FAIL" if api == "d3d12" else "PASS",
-                             frames=100 + rep, build_label="abc", target_fps=fps)
+                             frames=100 + rep, build_label="abc", target_fps=fps, budget=BUDGET)
                 write_meta(tmp_path, run, {"arguments": [*SCENE["arguments"], *DRIVE_ARGS, "-trailer", "solo"],
                                            "contentHash": CONTENT_HASH, "exeSha256": EXE_SHA})
                 path = tmp_path / run / "pc-report.json"

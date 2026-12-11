@@ -301,3 +301,14 @@ obecnym percentylem p50, p95 i p99. Dla `n` klatek i `k` klatek powyżej 100 ms
 wartość percentyla przekracza 100 ms dokładnie wtedy, gdy jego całkowita ranga
 nearest-rank przekracza `n - k`. Sprzeczność wyklucza próbę z pokrycia i wskazuje
 plik, percentyl, jego wartość oraz licznik. Odczyt bez planu pomija tę kontrolę.
+
+Od B-989 plan `--expect` porównuje podstawę werdyktu dla każdego znanego celu FPS,
+także w powtórzeniach i ponownych analizach tego samego śladu. Porównanie obejmuje
+`class.name` oraz zbiór identyfikatorów `checks[].metric` z efektywnymi limitami
+`max_effective` (gdy pole występuje) lub `max`. Kolejność metryk i ich werdykty
+nie wpływają na zgodność. Różne deklaracje, mieszanie jawnego trybu budżetowego
+z `NO_BUDGET` oraz wadliwe deklaracje dają kod 2. Diagnostyka wskazuje cel FPS,
+przebiegi i rozbieżne pola, a tabela i liczniki nadal pokazują ważne pomiary.
+Brak deklaracji w archiwalnym raporcie daje `UNVERIFIED`, przy zachowaniu kodu 0
+gdy reszta warunków planu jest spełniona. Para `NO_BUDGET` jest zgodna także
+w osobnym trybie bez limitu FPS. Odczyt bez planu pomija tę kontrolę.
