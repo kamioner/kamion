@@ -7107,3 +7107,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Pełne testy PC i cztery testy GIS zakończyły się kodem 0, 929 zaliczonych.
 - Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q; Pop-Location`. Następnie audio przez test-audio.ps1.
+
+- Krok 5. Perf 298 zaliczonych, audio 726 zaliczonych. Audio zgłosiło jedno ostrzeżenie Welch w teście voice_qa. Oba zestawy zakończyły się kodem 0.
+- Następny krok: `Get-Content artifacts/codex-b985-s25/dowody/{przed,po}/pomiary.json` (oba etapy), obejrzeć PNG i zapisać WYNIKI.md.
