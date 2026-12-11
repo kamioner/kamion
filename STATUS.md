@@ -7167,3 +7167,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/check-route-private.ps1` (w kolejce heavy).
 - Powtórzono build_region po skopiowaniu bajtów manifestów z Gita w LF (32,6019703 s). SHA rastrów i grafu identyczne; zaktualizowano SHA manifestów w region.yaml do wersji przenośnej między checkoutami.
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/build-world-private.ps1` po zakończeniu preflightu zapór i trasy.
+
+- Porównanie nominalne szwu z Kleeberga: 10 dróg, 0 FAIL, 1 przejście profilu 0,25 m. Model zapór oznacza jedną parę na południu jako przycinaną przez ResolveClosures. Udokumentowano źródła i decyzje w ADR 0374.
+- Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/build-world-private.ps1` pod slotem heavy.
