@@ -5,3 +5,6 @@
 
 - Próba dwuprocesowa na kodzie bazowym i pliku tymczasowym odtworzyła B-162. W trakcie odliczania plik zawierał `windowed 1280×720` i limit 75, a kolejny proces uruchomił ten tryb. Adaptery ekranu i JSON zastąpiono atrapami .NET. Dowód `bazowy-repro.log`.
 - Następny krok: dokończyć `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter PcSettingsTests` i Visual QA przed zmianą pod trwającym slotem heavy.
+
+- Sprawdzono zależności sceny i zapisano `drivinglab-zaleznosci.log`. Prefab ciągnika z GUID-u zapisanego w DrivingLab nie istnieje w tym worktree.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting overcast -Width 1920 -Height 1080` pod slotem heavy. Bazowy przebieg jest w toku.
