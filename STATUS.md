@@ -7235,3 +7235,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 bialystok-dojlidy-solniczki — CheckOnly OK, 15 plików, 594199436 B. Staging odrzucił C: (stage-tile.ps1:19).
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+
+bialystok-dojlidy-solniczki — baza 77/77 w 120,99 s przed generowaniem.
+Dalej: Import-Csv artifacts/codex-bialystok-prep-s25/wejscia/arkusze.csv | Where-Object region -eq 'bialystok-dojlidy-solniczki'
