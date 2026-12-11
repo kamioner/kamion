@@ -1,4 +1,8 @@
+using System;
+using System.Linq;
 using Game.Controls;
+using Game.Vehicle.Physics;
+using Game.Vehicle.Runtime;
 using NUnit.Framework;
 
 namespace Game.Tests
@@ -143,6 +147,82 @@ namespace Game.Tests
         public void FuelFlow_MoreWorkMoreFuel()
         {
             Assert.Greater(FuelFlowModel.LitresPerHour(200, 0.6), FuelFlowModel.LitresPerHour(100, 0.3));
+        }
+
+        [TestCase("full cut", 0.0, true, true, false, 1.0)]
+        [TestCase("partial intervention", 0.5, true, true, false, 1.0)]
+        [TestCase("stationary idle", 1.0, false, false, false, 0.0)]
+        [TestCase("engine off", 1.0, false, false, true, 0.0)]
+        [TestCase("rolling in neutral", 0.0, false, false, false, 0.0)]
+        [TestCase("rolling with open clutch", 0.0, true, false, false, 1.0)]
+        [TestCase("off throttle below limiter", 1.0, true, true, false, 0.0)]
+        public void CabFuel_LimiterAndDrivelineStates(string scenario, double limiterFactor,
+            bool inGear, bool clutchClosed, bool stalled, double throttle)
+        {
+            const int sampleSeconds = 60;
+            var model = VehicleDataAsset.LoadDefault().CreateModel();
+            var driveline = model.Def.driveline;
+            double speedKmh = limiterFactor == 1 && !inGear ? 0
+                : driveline.speedLimiterKmh - limiterFactor * driveline.speedLimiterBand;
+            double speed = speedKmh / 3.6;
+            int gear = inGear ? model.Amt.Def.ForwardGearCount : 0;
+            model.InitializeMoving(speed, gear);
+            model.Amt.ForceState(gear, clutchClosed);
+            if (!clutchClosed) model.Engine.Omega = model.Engine.IdleOmega;
+
+            var chassis = new ChassisState { Rotation = Quat.Identity, LinearVelocity = Vec3.Forward * speed };
+            var input = new DriverInput
+            {
+                Throttle = throttle,
+                Selector = inGear ? GearSelector.Drive : GearSelector.Neutral,
+                ManualMode = true,
+                Brake = clutchClosed ? 0 : 0.1
+            };
+            model.Step(0.02, chassis, input, new NoGround());
+            model.Engine.Stalled = stalled;
+            Assert.AreEqual(limiterFactor, model.SpeedLimiterFactor, 1e-9);
+            Assert.AreEqual(gear, model.Amt.Gear);
+            Assert.AreEqual(clutchClosed ? 1.0 : 0.0, model.Amt.ClutchCommand, 1e-9);
+            if (limiterFactor == 0 && clutchClosed) Assert.AreEqual(0, model.Engine.LastLoad);
+
+            // Game.UI is outside the EditMode assembly's references. Sample the live trip-computer entry point.
+            var sourceType = Type.GetType("Game.UI.CabDisplays.CabDisplaySource, Game.UI", true);
+            var stateType = Type.GetType("Game.UI.CabDisplays.CabDisplayState, Game.UI", true);
+            var source = Activator.CreateInstance(sourceType);
+            sourceType.GetField("ClockOverride").SetValue(source, (Func<int>)(() => 720));
+            var sample = sourceType.GetMethod("Sample");
+            object[] args = { model, null, false, null, null, null, 0.0, Activator.CreateInstance(stateType) };
+            for (int seconds = 0; seconds <= sampleSeconds; seconds++)
+            {
+                args[6] = (double)seconds;
+                sample.Invoke(source, args);
+            }
+
+            double tripLitres = (double)sourceType.GetField("TripFuelLitres").GetValue(source);
+            double litresPerHour = tripLitres * 3600 / sampleSeconds;
+            TestContext.WriteLine(FormattableString.Invariant(
+                $"{scenario}: speed={speedKmh:F1} km/h, factor={model.SpeedLimiterFactor:G}, gear={gear}, clutch={model.Amt.ClutchCommand:G}, load={model.Engine.LastLoad:G}, fuel={litresPerHour:F9} l/h, trip +{tripLitres:F9} l/{sampleSeconds} s"));
+
+            double expectedFlow = FuelFlowModel.IdleLitresPerHour;
+            if (stalled || (limiterFactor == 0 && clutchClosed)) expectedFlow = 0;
+            else if (limiterFactor == 0.5)
+            {
+                double powerKw = model.EngineTorque * model.Engine.Omega / 1000.0;
+                double load = model.EngineTorque / Math.Max(1.0, model.Engine.Def.torqueCurveNm.Max());
+                expectedFlow = FuelFlowModel.LitresPerHour(powerKw, load);
+                Assert.Greater(expectedFlow, FuelFlowModel.IdleLitresPerHour);
+            }
+            Assert.AreEqual(expectedFlow, litresPerHour, 1e-9);
+            Assert.AreEqual(expectedFlow * sampleSeconds / 3600, tripLitres, 1e-9);
+        }
+
+        sealed class NoGround : IGroundQuery
+        {
+            public bool Raycast(Vec3 origin, Vec3 direction, double maxDistance, out GroundHit hit)
+            {
+                hit = default;
+                return false;
+            }
         }
 
         [Test]
