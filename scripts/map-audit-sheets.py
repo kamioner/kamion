@@ -22,6 +22,9 @@ without publishing a new run, or is skipped in montage while the other cameras a
 Grayscale PNG16 samples are rounded to 8 bits for the published JPEGs.
 Montage writes JPEGs directly to the output dir (default: artifacts/map-audit-r9/montage)
 and returns 1 if a target already exists, preserving the existing file.
+Before writing JPEGs, montage checks the native RGB samples and dimensions of valid
+game frames for the selected cameras. It reports every camera in a duplicate group,
+skips their montages, and returns 1 after processing the remaining cameras.
 Montage and ortho reject repeated camera index headers used by the command,
 reporting the index path and 1-based column positions before writing any JPEGs.
 Montage and ortho skip requested camera IDs missing from the index or listed more
@@ -553,9 +556,8 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
     out.mkdir(parents=True, exist_ok=True)
     rd = render_dir or (AUD / "renders/High-overcast")
     status = 0
-    references = None
-    excluded = []
-    manifest_unavailable = False
+    prepared = []
+    frames_by_signature = {}
     for cid in ids:
         r = _camera_row("montage", idx, cid)
         if r is None:
@@ -563,7 +565,7 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
             continue
         frame = rd / f"{cid}.png"
         try:
-            game, _ = _load_game_frame(frame)
+            game, signature = _load_game_frame(frame, identify_frame=True)
         except GameFrameError as error:
             print(
                 f'montage: camera "{cid}": game frame "{frame}" unavailable '
@@ -573,6 +575,23 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
             status = 1
             continue
         game.thumbnail((960, 960))
+        prepared.append((cid, r, game))
+        frames_by_signature.setdefault(signature, {})[cid] = frame
+
+    conflicts = sorted(sorted(group.items()) for group in frames_by_signature.values() if len(group) > 1)
+    skipped = set()
+    for group in conflicts:
+        cameras = ", ".join(f'camera "{cid}": "{frame}"' for cid, frame in group)
+        print(f"montage: identical native RGB and dimensions for {cameras}; montages skipped", file=sys.stderr)
+        skipped.update(cid for cid, _ in group)
+        status = 1
+
+    references = None
+    excluded = []
+    manifest_unavailable = False
+    for cid, r, game in prepared:
+        if cid in skipped:
+            continue
         top = _is_top_down(r)
         try:
             orth, coverage = _ortho_for_camera(r)

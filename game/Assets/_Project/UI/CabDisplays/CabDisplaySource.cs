@@ -102,7 +102,13 @@ namespace Game.UI.CabDisplays
                 {
                     double powerKw = Math.Max(0, model.EngineTorque * model.Engine.Omega) / 1000.0;
                     load = model.EngineTorque / Math.Max(1.0, PeakTorque(model.Engine.Def));
-                    litres = FuelFlowModel.LitresPerHour(powerKw, load) * dt / 3600.0;
+                    // The limiter cuts pedal demand. Confirm zero engine demand too, since the idle
+                    // governor and AMT rev matching can still request fuel independently of the pedal.
+                    bool limiterFuelCut = model.SpeedLimiterFactor == 0 && model.SpeedForward != 0
+                        && model.Amt.TotalRatio != 0 && model.Amt.ClutchCommand * model.Amt.Def.clutchMaxTorque > 0
+                        && model.Engine.Omega > model.Engine.IdleOmega && model.Engine.LastLoad == 0;
+                    if (!limiterFuelCut)
+                        litres = FuelFlowModel.LitresPerHour(powerKw, load) * dt / 3600.0;
                 }
                 CoolantC = CoolantModel.Step(CoolantC, dt, !model.Engine.Stalled, load, OutsideTempC);
                 FuelLitres = Math.Max(0, FuelLitres - litres);

@@ -410,6 +410,79 @@ def test_sheets_requires_distinct_native_frames(variant, tmp_path, monkeypatch, 
     assert not list(empty.iterdir())
 
 
+@pytest.mark.parametrize("copy_format", ["bytes", "opaque-rgba"])
+def test_montage_skips_all_cameras_with_duplicate_native_frames(copy_format, tmp_path, monkeypatch, capsys):
+    cameras = tmp_path / "cameras"
+    cameras.mkdir()
+    (cameras / "audit_cameras.index.csv").write_text(
+        "id,E,N,heading_deg,kind\n"
+        "au_first,0,0,0,rondo_above\n"
+        "au_next,20,20,0,rondo_above\n"
+        "au_independent,40,40,0,rondo_above\n"
+        "au_bad,60,60,0,rondo_above\n",
+        encoding="utf-8",
+    )
+    first, second, independent, bad = (
+        tmp_path / f"au_{name}.png" for name in ("first", "next", "independent", "bad")
+    )
+    image = Image.new("RGB", (80, 80), (64, 64, 64))
+    image.save(first)
+    image.resize((81, 80)).save(independent)
+    samples = np.full((3, 80, 80), 0x4040, dtype=np.uint16)
+    samples[0, 0, 0] += 1
+    with rasterio.open(second, "w", driver="PNG", dtype="uint16", count=3,
+                       width=80, height=80, transform=from_origin(1, 1, 1, 1)) as png:
+        png.write(samples)
+    with Image.open(second) as decoded:
+        assert decoded.tobytes() == image.tobytes()
+    bad.write_bytes(first.read_bytes())
+    damage_iend(bad, "missing-iend")
+
+    main = runpy.run_path(str(SCRIPT))["main"]
+    monkeypatch.setitem(main.__globals__, "AUD", tmp_path)
+    monkeypatch.setitem(main.__globals__, "ortho_top", lambda *_: (Image.new("RGB", (80, 80)), 1.0))
+
+    def invoke(case, *frames):
+        output = tmp_path / case
+        monkeypatch.setattr(sys, "argv", [
+            str(SCRIPT), "montage", *(frame.stem for frame in frames),
+            "--render-dir", str(tmp_path), "--output-dir", str(output),
+        ])
+        status = main()
+        hashes = {path.stem: hashlib.sha256(path.read_bytes()).digest() for path in output.glob("*.jpg")}
+        return status, capsys.readouterr().err, hashes
+
+    status, diagnostic, control = invoke("control", first, second, independent)
+    assert status == 0 and not diagnostic
+    assert control.keys() == {first.stem, second.stem, independent.stem}
+    status, diagnostic, partial = invoke("invalid", bad, first, second)
+    assert status == 1 and "missing PNG IEND chunk" in diagnostic
+    assert partial == {frame.stem: control[frame.stem] for frame in (first, second)}
+
+    if copy_format == "bytes":
+        second.write_bytes(first.read_bytes())
+    else:
+        image.convert("RGBA").save(second, compress_level=1)
+        assert first.read_bytes() != second.read_bytes()
+
+    frames = (first, second, independent)
+    expected = {independent.stem: control[independent.stem]}
+    status, diagnostic, partial = invoke("collision", *frames)
+    assert status == 1 and partial == expected
+    assert "identical native RGB and dimensions" in diagnostic
+    for frame in (first, second):
+        assert f'camera "{frame.stem}": "{frame}"' in diagnostic
+    assert invoke("reversed", *reversed(frames)) == (1, diagnostic, expected)
+    status, errors, partial = invoke("collision-and-invalid", *frames, bad)
+    assert status == 1 and partial == expected
+    assert diagnostic in errors and str(bad) in errors and "missing PNG IEND chunk" in errors
+    assert invoke("single", first) == (0, "", {first.stem: control[first.stem]})
+
+    status, errors, existing = invoke("control", *frames)
+    assert status == 1 and diagnostic in errors and "output already exists" in errors
+    assert existing == control
+
+
 @pytest.mark.parametrize("command", ["montage", "ortho"])
 def test_expect_camera_applies_only_to_sheets(command, monkeypatch, capsys):
     main = runpy.run_path(str(SCRIPT))["main"]
@@ -468,7 +541,7 @@ def test_transparent_game_frame_is_not_published(variant, tmp_path, monkeypatch,
     frame = renders / "au_probe.png"
     rgb = Image.new("RGB", (320, 160), (10, 30, 60))
     rgb.save(frame)
-    rgb.save(renders / "au_keep.png")
+    Image.new("RGB", rgb.size, (25, 45, 70)).save(renders / "au_keep.png")
     main = runpy.run_path(str(SCRIPT))["main"]
     monkeypatch.setitem(main.__globals__, "AUD", tmp_path)
     monkeypatch.setitem(main.__globals__, "ortho_top", lambda *_: (Image.new("RGB", (300, 160)), 1.0))
@@ -691,8 +764,8 @@ def test_montage_keeps_both_weathers_and_rejects_collisions(tag, tmp_path, monke
     ("au_unknown", "au_other"),
 ])
 def test_unknown_camera_is_reported_without_aborting_batch(command, ids, tmp_path, monkeypatch, capsys):
-    for camera in ("au_first", "au_next"):
-        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+    for camera, color in zip(("au_first", "au_next"), ("blue", "orange")):
+        Image.new("RGB", (480, 210), color).save(tmp_path / f"{camera}.png")
 
     main = runpy.run_path(str(SCRIPT))["main"]
 
@@ -745,8 +818,8 @@ def test_unknown_camera_is_reported_without_aborting_batch(command, ids, tmp_pat
 ] + [("montage", "lat", "NaN"), ("montage", "lon", "")])
 @pytest.mark.parametrize("ids", [("au_bad", "au_good"), ("au_good", "au_bad")])
 def test_invalid_camera_coordinates_skip_only_that_camera(command, field, invalid, ids, tmp_path, monkeypatch, capsys):
-    for camera in ids:
-        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+    for camera, color in zip(ids, ("blue", "orange")):
+        Image.new("RGB", (480, 210), color).save(tmp_path / f"{camera}.png")
 
     main = runpy.run_path(str(SCRIPT))["main"]
     cropped = []
@@ -803,8 +876,8 @@ def test_invalid_camera_kind_skips_only_that_camera(command, ids, kind, tmp_path
     monkeypatch.setitem(main.__globals__, "_read_mapillary_manifest", lambda: ([], [], []))
     monkeypatch.setitem(main.__globals__, "ortho_top", lambda *_: (Image.new("RGB", (360, 360)), 1.0))
     monkeypatch.setitem(main.__globals__, "ortho_crop", lambda *_: (Image.new("RGB", (279, 339)), 1.0))
-    for camera in ids:
-        Image.new("RGB", (480, 210)).save(tmp_path / f"{camera}.png")
+    for camera, color in zip(ids, ("blue", "orange")):
+        Image.new("RGB", (480, 210), color).save(tmp_path / f"{camera}.png")
     monkeypatch.setattr(sys, "argv", [str(SCRIPT), command, *ids, "--render-dir", str(tmp_path)])
 
     def invoke(folder, header_suffix, top_suffix, road_suffix):
@@ -912,8 +985,8 @@ def test_camera_index_utf8_bom_and_required_id(command, tmp_path, monkeypatch, c
         lambda east, *_: (Image.new("RGB", (279, 339), (int(east), 80, 120)), 1.0),
     )
     camera_ids = ("au_first", "au_next")
-    for camera in camera_ids:
-        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+    for camera, color in zip(camera_ids, ("blue", "orange")):
+        Image.new("RGB", (480, 210), color).save(tmp_path / f"{camera}.png")
     monkeypatch.setattr(
         sys, "argv", [str(SCRIPT), command, *camera_ids, "--render-dir", str(tmp_path)],
     )
@@ -971,8 +1044,8 @@ def test_duplicate_camera_is_skipped_without_aborting_batch(
         "next": "au_next,20,20,0,rondo_above",
         "conflict": "au_first,20,20,0,rondo_above",
     }
-    for camera in ("au_first", "au_next"):
-        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+    for camera, color in zip(("au_first", "au_next"), ("blue", "orange")):
+        Image.new("RGB", (480, 210), color).save(tmp_path / f"{camera}.png")
 
     main = runpy.run_path(str(SCRIPT))["main"]
 
@@ -1032,8 +1105,8 @@ def test_montage_skips_unavailable_game_frame(damage, ids, tmp_path, monkeypatch
         "au_next,20,20,0,rondo_above\n",
         encoding="utf-8",
     )
-    for camera in ids:
-        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+    for camera, color in zip(ids, ("blue", "orange")):
+        Image.new("RGB", (480, 210), color).save(tmp_path / f"{camera}.png")
 
     main = runpy.run_path(str(SCRIPT))["main"]
     monkeypatch.setitem(main.__globals__, "AUD", tmp_path)
@@ -1092,8 +1165,8 @@ def test_montage_keeps_processing_after_unavailable_photo(damage, ids, tmp_path,
         encoding="utf-8",
     )
     records = []
-    for i, camera in enumerate(("au_first", "au_next")):
-        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+    for i, (camera, color) in enumerate(zip(("au_first", "au_next"), ("blue", "orange"))):
+        Image.new("RGB", (480, 210), color).save(tmp_path / f"{camera}.png")
         photo = f"photo-{camera}.jpg"
         Image.new("RGB", (480, 210), "green").save(tmp_path / photo)
         records.append(json.dumps({
@@ -1176,8 +1249,8 @@ def test_montage_excludes_conflicting_mapillary_id(changes, tmp_path, monkeypatc
         f"au_next,20,20,0,driver_eye,{LAT + 0.01},{LON}\n",
         encoding="utf-8",
     )
-    for camera in ("au_first", "au_next"):
-        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+    for camera, color in zip(("au_first", "au_next"), ("blue", "orange")):
+        Image.new("RGB", (480, 210), color).save(tmp_path / f"{camera}.png")
     for name in ("A.jpg", "B.jpg", "next.jpg", "fallback.jpg"):
         Image.new("RGB", (480, 210), "green").save(tmp_path / name)
 
@@ -1273,8 +1346,8 @@ def test_montage_keeps_road_and_top_when_reference_index_fails(
         f"au_top,0,0,0,rondo_above,{LAT},{LON}\n",
         encoding="utf-8",
     )
-    for camera in ("au_road", "au_top"):
-        Image.new("RGB", (480, 210), "blue").save(tmp_path / f"{camera}.png")
+    for camera, color in zip(("au_road", "au_top"), ("blue", "orange")):
+        Image.new("RGB", (480, 210), color).save(tmp_path / f"{camera}.png")
     Image.new("RGB", (480, 210), "green").save(tmp_path / "photo.jpg")
     manifest = tmp_path / "manifest.jsonl"
     record = (json.dumps({
@@ -1520,8 +1593,8 @@ def test_ortho_commands_reject_invalid_rasters_and_keep_published_jpegs(
     )
     manifest = tmp_path / "manifest.jsonl"
     manifest.write_text("", encoding="utf-8")
-    for camera in ("au_road", "au_top"):
-        Image.new("RGB", (480, 270), (83, 97, 112)).save(tmp_path / f"{camera}.png")
+    for camera, color in zip(("au_road", "au_top"), ((83, 97, 112), (112, 97, 83))):
+        Image.new("RGB", (480, 270), color).save(tmp_path / f"{camera}.png")
 
     origin = Affine.translation(777995 - 128, 596223 + 128)
 

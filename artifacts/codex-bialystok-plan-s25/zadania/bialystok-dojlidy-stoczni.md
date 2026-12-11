@@ -1,5 +1,7 @@
 # bialystok-dojlidy-stoczni — nowy kafel Białegostoku
 
+ADR: 0371
+
 Nowy kafel nr 11 na mapie. Fala miejska 2. Przedłuż Stoczni Gdańskiej oraz Zabłudowską. Sprawdź szew przy terenie przemysłowym.
 
 - Pole `(3,-3)` na siatce 2048 m. EPSG:2180 bbox `[783115, 589055, 785163, 591103]`. Kotwica `[784139, 590079]`, Z z NMT w PL-EVRF2007-NH.

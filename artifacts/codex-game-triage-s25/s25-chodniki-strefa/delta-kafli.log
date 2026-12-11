@@ -1,0 +1,21 @@
+baseline fc8c85a757771d099a3506e8f98b567c0b68f4c3 after 1dd86dd97764da53691913ffaa7e27f086e0fbc1
+knyszyn start
+before implied side-m 21790.5
+after implied side-m 22017.0
+changed profile chains 4 ['c:w1478765548:13432353453-3047667183', 'c:w300806058:3048977089-3106090909', 'c:w300806059:1134809304-1134813637', 'c:w98072226:3047498889-1134836218']
+changed nominal seam sides 1
+('c:w1478765548:13432353453-3047667183', 0) before {'L': SideVal(cat='sidewalk', kind=0, h=0.13, w=2.0, depth=0.5, mat=1, walk=True, verge=0.0), 'R': SideVal(cat='sidewalk', kind=0, h=0.13, w=2.0, depth=0.5, mat=1, walk=True, verge=0.0)} after {'L': SideVal(cat='kerb', kind=0, h=0.13, w=0.0, depth=0.5, mat=0, walk=False, verge=1.0), 'R': SideVal(cat='kerb', kind=0, h=0.13, w=0.0, depth=0.5, mat=0, walk=False, verge=1.0)}
+matched neighbor knyszyn-w [('c:w1478765548:13432353453-3047667183', 0, 'c:w1478765548:13432353453-3047667183', 0)]
+knyszyn-w start
+before implied side-m 5942.5
+after implied side-m 6586.0
+changed profile chains 7 ['c:w1473558108:1134816414-3048959105', 'c:w98071065:1134822517-13518969997', 'c:w98072226:1134816414-1134836218', 'c:w98072226:1134821394-13518969984', 'c:w98072226:13518969984-1134816414', 'c:w98072526:1134839334-1134842485', 'c:w98072701:4870406345-1134840119']
+changed nominal seam sides 2
+('c:w98072226:1134816414-1134836218', 0) before {'L': SideVal(cat='kerb', kind=0, h=0.13, w=0.0, depth=0.5, mat=0, walk=False, verge=1.0), 'R': SideVal(cat='kerb', kind=0, h=0.13, w=0.0, depth=0.5, mat=0, walk=False, verge=1.0)} after {'L': SideVal(cat='sidewalk', kind=0, h=0.13, w=2.0, depth=0.5, mat=1, walk=True, verge=0.0), 'R': SideVal(cat='sidewalk', kind=0, h=0.13, w=2.0, depth=0.5, mat=1, walk=True, verge=0.0)}
+('c:w98072526:1134839334-1134842485', 0) before {'L': SideVal(cat='sidewalk', kind=0, h=0.13, w=2.0, depth=0.5, mat=1, walk=True, verge=0.0), 'R': SideVal(cat='sidewalk', kind=0, h=0.13, w=2.0, depth=0.5, mat=1, walk=True, verge=0.0)} after {'L': SideVal(cat='kerb', kind=0, h=0.13, w=0.0, depth=0.5, mat=0, walk=False, verge=1.0), 'R': SideVal(cat='kerb', kind=0, h=0.13, w=0.0, depth=0.5, mat=0, walk=False, verge=1.0)}
+matched neighbor knyszyn [('c:w98072226:1134816414-1134836218', 0, 'c:w98072226:1134816414-3047498889', 0), ('c:w98072526:1134839334-1134842485', 0, 'c:w98072526:1134839334-1134842485', 0)]
+knyszyn-s start
+before implied side-m 0.0
+after implied side-m 0.0
+changed profile chains 0 []
+changed nominal seam sides 0

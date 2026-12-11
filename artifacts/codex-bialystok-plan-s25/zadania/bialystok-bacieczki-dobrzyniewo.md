@@ -1,5 +1,7 @@
 # bialystok-bacieczki-dobrzyniewo — nowy kafel Białegostoku
 
+ADR: 0379
+
 Nowy kafel nr 19 na mapie. Fala miejska 3. Odbierz skraj miasta przy Królewskiej i Dobrzyniewskiej oraz styki z Knyszyńską i Bacieczkami Północ.
 
 - Pole `(-3,1)` na siatce 2048 m. EPSG:2180 bbox `[770827, 597247, 772875, 599295]`. Kotwica `[771851, 598271]`, Z z NMT w PL-EVRF2007-NH.

@@ -16,11 +16,13 @@ from shapely.geometry import LineString, Polygon, box
 from roads import meshing as M
 from roads import network as NW
 from roads import standards as S
+from streetscape import built_up as BU
 from streetscape import cycleways as CY
 from streetscape import materials as MT
 from streetscape import paved as PV
 from streetscape import pavements as PVM
 from streetscape import plots as PL
+from streetscape import sources as SRC
 
 REPO = Path(__file__).resolve().parents[2]
 REGIONS = ("bialystok-industrial-c", "bialystok-dojlidy")
@@ -36,6 +38,54 @@ def _region(rid):
 
 def _json(p):
     return json.loads(p.read_text(encoding="utf-8"))
+
+
+def _implied_street(reverse=False, sidewalk=None):
+    origin = (761611.0, 612607.0)  # Knyszyn, outside the Białystok polygon
+    west, east = [origin[0], origin[1]], [origin[0] + 240.0, origin[1]]
+    a, b = (east, west) if reverse else (west, east)
+    attrs = {"highway": {"v": "residential"}, "lanes": {"v": 2}, "surface": {"v": "asphalt"}, "oneway": {"v": "no"}}
+    if sidewalk:
+        attrs["sidewalk:right"] = {"v": sidewalk}
+    graph = {"nodes": [{"id": name, "x": p[0], "y": p[1]} for name, p in (("a", a), ("b", b))],
+             "edges": [{"id": "w1:a-b", "from": "a", "to": "b", "geometry": [a, b], "attrs": attrs}]}
+    net = NW.load(graph, origin)
+    net.region_id = "pavements-test"
+    net.authored = [dict(RULES[0], implied_sidewalks=True)]
+    return net, net.chains[0]
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("sidewalk", [None, "yes"])
+def test_implied_sidewalk_stops_at_mapped_boundary_between_stations(monkeypatch, reverse, sidewalk):
+    net, chain = _implied_street(reverse, sidewalk)
+    boundary_x = 101.25
+    src = {"osm": {"nodes": [{"geometry": {"type": "Point", "coordinates": [net.origin[0] + boundary_x, net.origin[1]]},
+                              "tags": {"traffic_sign": "PL:D-42", "direction": "90"}}]}}
+    monkeypatch.setattr(SRC, "load", lambda region_id: src)
+
+    NW.assign_sides(net, [])
+
+    assert bool(chain.line.p[0, 0] > chain.line.p[-1, 0]) == reverse
+    zone = BU.zone_for(net, src, net.origin)
+    inside = chain.line.p[:, 0] > boundary_x
+    np.testing.assert_array_equal([zone.at(chain, s) for s in chain.line.s], inside)
+    boundary_s, = zone.osm_at[chain.id]
+    i = np.searchsorted(chain.line.s, boundary_s)
+    assert chain.line.s[i - 1] < boundary_s < chain.line.s[i]
+    np.testing.assert_array_equal(chain.side["L"]["walk"], inside)
+    np.testing.assert_array_equal(chain.side["R"]["walk"], inside | (sidewalk == "yes"))
+
+
+def test_implied_sidewalk_without_zone_data_preserves_explicit_sidewalk(monkeypatch):
+    def missing(region_id):
+        raise FileNotFoundError(region_id)
+
+    monkeypatch.setattr(SRC, "load", missing)
+    net, chain = _implied_street(sidewalk="yes")
+    NW.assign_sides(net, [])
+    assert not chain.side["L"]["walk"].any()
+    assert chain.side["R"]["walk"].all()
 
 
 # ------------------------------------------------------------------------------------------------ rule

@@ -1,5 +1,7 @@
 # bialystok-pieczurki-grabowka — nowy kafel Białegostoku
 
+ADR: 0373
+
 Nowy kafel nr 13 na mapie. Fala miejska 2. Obsłuż krótki wąs PRG i połączenia Ciołkowskiego oraz Przemysłowej poza jego obrysem.
 
 - Pole `(3,-1)` na siatce 2048 m. EPSG:2180 bbox `[783115, 593151, 785163, 595199]`. Kotwica `[784139, 594175]`, Z z NMT w PL-EVRF2007-NH.

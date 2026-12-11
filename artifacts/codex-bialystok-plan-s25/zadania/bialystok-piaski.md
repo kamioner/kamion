@@ -1,5 +1,7 @@
 # bialystok-piaski — nowy kafel Białegostoku
 
+ADR: 0366
+
 Nowy kafel nr 6 na mapie. Fala miejska 1. Domknij Kopernika–Zwierzyniecką oraz 11 Listopada. Odbierz węzły i ograniczenia ruchu ciężkiego.
 
 - Pole `(0,-2)` na siatce 2048 m. EPSG:2180 bbox `[776971, 591103, 779019, 593151]`. Kotwica `[777995, 592127]`, Z z NMT w PL-EVRF2007-NH.

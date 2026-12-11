@@ -1,5 +1,7 @@
 # bialystok-krywlany-olmonty — nowy kafel Białegostoku
 
+ADR: 0376
+
 Nowy kafel nr 16 na mapie. Fala miejska 2. Odbierz Wiosenną, Ordynacką i drogę przez Olmonty. Sprawdź ciągłość otwartego terenu przy lotnisku.
 
 - Pole `(0,-4)` na siatce 2048 m. EPSG:2180 bbox `[776971, 587007, 779019, 589055]`. Kotwica `[777995, 588031]`, Z z NMT w PL-EVRF2007-NH.

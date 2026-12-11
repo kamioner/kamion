@@ -46,6 +46,9 @@ import shapely.affinity
 import shapely.geometry
 from shapely.geometry import LineString, Polygon
 
+from . import built_up as BU
+from . import sources as SRC
+
 # ------------------------------------------------------------------------------------------------ kerbs: sources
 # Research R6 (research/cloud2/pavements-kerbs/manifest.csv on origin/research/cloud2-pavements-kerbs, PR #65;
 # review docs/reports/REVIEW-2026-11-15-s21-cloudD-65-pavements-kerbs.md: 5 of 5 quotes checked in the PDFs).
@@ -179,7 +182,7 @@ def classify(*, override=None, osm_surface=None, bdot_material=None, highway=Non
 #   1. OSM `sidewalk:left|right` > `sidewalk:both` > `sidewalk` of the way: no / none / separate -> no implied
 #      sidewalk on that side (separate: the mapped footway is the sidewalk); left / right / both / yes -> yes;
 #   2. untagged: a sidewalk where the section is a street (IMPLIED_HIGHWAYS), paved (not IMPLIED_UNPAVED), inside the
-#      built-up area (`built_up_area`), not a fast open road (rural edge, ADR 0272), not a median and no mapped
+#      built-up zone (`built_up.Zone`, ADR 0279), not a fast open road (rural edge, ADR 0272), not a median and no mapped
 #      footway / paved path within IMPLIED_CLEAR_M of the kerb (a set-back path is the sidewalk there).
 # living_street is left out: a strefa zamieszkania (Prawo o ruchu drogowym art. 2 pkt 16) is one shared surface,
 # usually without a raised sidewalk (WORKING_VALUE). track / service / path are never in the list.
@@ -187,11 +190,7 @@ IMPLIED_HIGHWAYS = ("residential", "tertiary", "secondary", "unclassified")
 IMPLIED_UNPAVED = ("unpaved", "ground", "gravel", "dirt", "compacted", "fine_gravel", "sand", "grass", "mud")
 IMPLIED_CLEAR_M = 6.0        # WORKING_VALUE: a mapped footway this near the kerb is the sidewalk of that side
 IMPLIED_WIN_M = 20.0         # majority window along the chain (= the footway rule of assign_sides)
-# Built-up area: TODO(#158) replace with the built-up zone of streetscape/built_up.py once it is on main (ADR 0279,
-# branch signs-a7-s23). Until then this thin adapter reads the same BDOT10k source: OT_PTZB_A "tereny zabudowy" of a
-# residential RODZAJ, buffered by BUILT_UP_ROADSIDE_M (the values ADR 0279 uses, Z1 pkt 5.2.48.2).
-BUILT_UP_RODZAJ = ("jednorodzinna", "wielorodzinna", "zagrodowa")
-BUILT_UP_ROADSIDE_M = 60.0   # WORKING_VALUE (ADR 0279)
+BUILT_UP_ROADSIDE_M = BU.ROADSIDE_M  # used with built_up_area by the orthophoto QA tool
 SIDEWALK_YES = ("yes", "both", "left", "right")
 SIDEWALK_NO = ("no", "none", "separate")
 
@@ -231,44 +230,34 @@ def eligible(highway: str, surface: str | None, rules: dict) -> bool:
 
 
 def built_up_area(src, origin):
-    """Built-up land (region-local metres, prepared) or an empty polygon; see BUILT_UP_* (adapter until #158)."""
-    polys = []
-    for f in ((src or {}).get("bdot10k") or {}).get("OT_PTZB_A", []) or []:
-        if str((f.get("props") or {}).get("rodzaj", "")).strip() not in BUILT_UP_RODZAJ:
-            continue
-        try:
-            g = shapely.geometry.shape(f["geometry"])
-        except Exception:                 # malformed geometry: skipped, never fatal
-            continue
-        if not g.is_empty:
-            polys.append(shapely.affinity.translate(shapely.make_valid(g), -float(origin[0]), -float(origin[1])))
-    if not polys:
-        return Polygon()
-    a = shapely.union_all(polys).buffer(BUILT_UP_ROADSIDE_M)
-    shapely.prepare(a)
-    return a
+    """Residential land mask for the orthophoto QA tool."""
+    return BU.area(src or {}, origin)
 
 
 def implied_plan(net):
-    """(rules, built-up area) of the network's region, or None when the rule is off. Reads net.authored (the
-    overrides) and Data/Regions/<net.region_id>/generated/streetscape_sources.json, both set by roads.pipeline.build
-    before assign_sides; a network without them (unit tests, other callers) gets no implied sidewalk."""
+    """(rules, built-up zone) of the network's region, or None when the rule is off."""
     rules = implied_rules(getattr(net, "authored", None))
     if rules is None:
         return None
+    zone = getattr(net, "_built_up_zone", None)
+    if zone is not None:
+        return rules, zone
+    rid = getattr(net, "region_id", None)
+    if rid:
+        try:
+            src = SRC.load(rid)
+        except FileNotFoundError:
+            pass
+        else:
+            return rules, BU.zone_for(net, src, net.origin)
+    # Standalone networks can supply a residential mask in local coordinates.
     area = getattr(net, "built_up_area", None)
     if area is None:
-        import json
-        from pathlib import Path
-        rid = getattr(net, "region_id", None)
-        f = Path(__file__).resolve().parents[3] / "Data" / "Regions" / str(rid) / "generated" / "streetscape_sources.json"
-        src = json.loads(f.read_text(encoding="utf-8")) if rid and f.exists() else None
-        area = built_up_area(src, net.origin)
-        net.built_up_area = area
-    return rules, area
+        return rules, None
+    return rules, BU.Zone(net, area, area)
 
 
-def implied_mask(c, sgn, idx, sec_of, rules, area, walk_tree, blocked):
+def implied_mask(c, sgn, idx, sec_of, rules, zone, walk_tree, blocked):
     """Per dense station of chain `c`, side sign `sgn` (+1 left, -1 right of the chain): implied sidewalk.
     sec_of(i) -> (EdgeSection, OSM side 'left' / 'right' of that station); blocked: stations that must stay
     without one (median, rural open-road edge, roundabout). Returns (mask, forced_yes, forced_no) bool arrays."""
@@ -283,14 +272,15 @@ def implied_mask(c, sgn, idx, sec_of, rules, area, walk_tree, blocked):
             no[i] = True
         elif eligible(sec.highway, getattr(sec, "surface_osm", None), rules):
             cand[i] = True
+    forced = yes & ~blocked
+    if zone is None:
+        return forced, forced, no
     hit = np.zeros(len(idx))
     for j, i in enumerate(idx):
         if not cand[i]:
             continue
-        p = c.line.p[i] + c.line.n[i] * sgn * (c.hw[i] + 0.15)
-        if not area.contains(shapely.Point(*p)):
-            continue
         if walk_tree is not None:
+            p = c.line.p[i] + c.line.n[i] * sgn * (c.hw[i] + 0.15)
             q = shapely.Point(*(p + c.line.n[i] * sgn * rules["clear_m"] / 2))
             if len(walk_tree.query(q.buffer(rules["clear_m"] / 2 + 0.5))):
                 continue
@@ -298,7 +288,10 @@ def implied_mask(c, sgn, idx, sec_of, rules, area, walk_tree, blocked):
     win = max(1, int(round(IMPLIED_WIN_M / 4.0)))
     sm = np.array([hit[max(0, j - win):j + win + 1].mean() for j in range(len(idx))]) > 0.45
     m = (np.interp(np.arange(n), idx, sm.astype(float)) > 0.5) & cand
-    return (m | yes) & ~no & ~blocked, yes & ~blocked, no
+    # Apply the boundary at dense stations after the majority filter so it cannot move the sign boundary.
+    stations = np.flatnonzero(m)
+    m[stations] = [zone.at(c, c.line.s[i]) for i in stations]
+    return (m | yes) & ~no & ~blocked, forced, no
 
 
 # ------------------------------------------------------------------------------------------------ kerb drops

@@ -1,5 +1,7 @@
 # bialystok-pieczurki — nowy kafel Białegostoku
 
+ADR: 0367
+
 Nowy kafel nr 7 na mapie. Fala miejska 1. Odbierz Ciołkowskiego/Sulika i dojazd ul. 42 Pułku Piechoty, z placem jako kandydatem do zadania.
 
 - Pole `(2,-1)` na siatce 2048 m. EPSG:2180 bbox `[781067, 593151, 783115, 595199]`. Kotwica `[782091, 594175]`, Z z NMT w PL-EVRF2007-NH.

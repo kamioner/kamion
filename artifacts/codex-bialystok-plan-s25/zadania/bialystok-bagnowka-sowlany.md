@@ -1,5 +1,7 @@
 # bialystok-bagnowka-sowlany — nowy kafel Białegostoku
 
+ADR: 0378
+
 Nowy kafel nr 18 na mapie. Fala miejska 2. Odbierz Świętego Marka i dojazdy w kierunku Sowlan i Karakul. Sprawdź legalny wjazd na plac.
 
 - Pole `(3,0)` na siatce 2048 m. EPSG:2180 bbox `[783115, 595199, 785163, 597247]`. Kotwica `[784139, 596223]`, Z z NMT w PL-EVRF2007-NH.

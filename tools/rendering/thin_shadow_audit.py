@@ -179,14 +179,18 @@ def select_prototypes(js, prefix):
 
     meshes = js.get("meshes", [])
     selected = []
+    seen_names = {}
     excluded = 0
-    for node in nodes:
+    for index, node in enumerate(nodes):
         name = node.get("name", "")
         if "mesh" not in node or "." in name or not name.startswith(prefix):
             continue   # .lod1 / .lod2 / .col / .contact
         if name.startswith(SKIP):
             excluded += 1
             continue
+        if name in seen_names:
+            raise ValueError(f"duplicate LOD0 node name {name!r}: nodes {seen_names[name]} and {index}")
+        seen_names[name] = index
         mesh_index = node["mesh"]
         ref = f"node {name!r}, mesh index {mesh_index!r}"
         if type(mesh_index) is not int:

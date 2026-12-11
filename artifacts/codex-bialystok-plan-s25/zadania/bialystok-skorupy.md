@@ -1,5 +1,7 @@
 # bialystok-skorupy — nowy kafel Białegostoku
 
+ADR: 0361
+
 Nowy kafel nr 1 na mapie. Fala miejska 1. Domknij przejazd Ciołkowskiego–Sulika i Baranowicką. Sprawdź dojazd do fikcyjnego placu przy Przemysłowej.
 
 - Pole `(2,-2)` na siatce 2048 m. EPSG:2180 bbox `[781067, 591103, 783115, 593151]`. Kotwica `[782091, 592127]`, Z z NMT w PL-EVRF2007-NH.

@@ -168,6 +168,13 @@ unreadable-frame panel when they would otherwise show that frame. Presence
 counts still include the delivered files, and unreadable frames have no exposure
 measurements or RGB signatures. JPEG captures continue through the decoder.
 
+A phone capture path that matches multiple required camera IDs fails Gate 3.
+JSON and Markdown list the relative path and all matching IDs. The capture is
+excluded from each camera's comparison sheet and coverage, while any
+unambiguous captures for those cameras remain eligible. The shared capture
+still undergoes the file-level readability, exposure and duplicate-frame
+checks. Reports made with only editor renders remain supported.
+
 ## Licences, coverage and consequences
 
 Every photo is recorded in `docs/refs/sbs-gate3-attribution.md`, linked by LICENSES
