@@ -15,3 +15,6 @@
 
 - Sprawdzono kontrakt dźwięku. Odbiornik porównuje migawki liczników i może zagrać najwyżej jeden start i jeden stuk na aktualizację. Dotychczasowy runner próbuje zapisać fazę końca próbki jako fazę zdarzenia. W próbie 1 ms audyt odrzuca pierwszy start (0,000833333 zamiast 0).
 - Następny krok po bazowym VQA. `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter CabMechanismsTests` i próba PlayMode kabiny pod slotem heavy.
+
+- Bazowe PC High clear i overcast przerwały VQA przed renderem. DrivingLab wskazuje brak prefabu Tractor4x2_TRAKT (GUID 4cd4c98f4f348194ea87e419fbf570d6). Ślad stack trace w visual-before.log. Ten sam audyt audio zalicza bazowy ślad.
+- Następny krok. pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter CabMechanismsTests, potem VQA po zmianie oraz testy PlayMode i GIS pod slotem heavy.
