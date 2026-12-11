@@ -1,0 +1,24 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 0384); pozycje w lokalnym E/N z grafu OSM; kadrowanie WORKING_VALUE",
+  "cameras": [
+    {
+      "id": "dw676_w_rondo_kochana",
+      "pos_en": [-1011.85, -964.06],
+      "heading_deg": 52.3,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": -3.0,
+      "note": "Wlot Raginisa za szwem W, w stronę ronda."
+    },
+    {
+      "id": "dw676_e_wylot",
+      "pos_en": [997.0, 585.02],
+      "heading_deg": 48.05,
+      "eye_m": 2.5,
+      "fov_deg": 60.0,
+      "pitch_deg": -3.0,
+      "note": "Wylot jezdni DW676 w stronę szwu E."
+    }
+  ]
+}

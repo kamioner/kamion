@@ -7160,3 +7160,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Weryfikacja etapu 4 potwierdziła 15 przypiętych plików (609 259 243 B). W worktree na C: wejścia i derived są junctionami. Oficjalny zapis stagingu wymaga fizycznego worktree poza C: i D:.
 - Następny krok: `Get-Content tools/worldgen/wave_inputs.py` i przygotowanie izolowanej kopii roboczej pod `artifacts/dw676-suprasl-02`.
+
+- Zbudowano offline teren i dane kafla w prywatnym stagingu pod artefaktami. NMT 2025, Z kotwicy 152,28 m, ORTO 8192², 424 węzły, 455 krawędzi i 1268 budynków. W kopii generatora zastosowano 2061 jako powiat główny zgodnie z kartą.
+- Stare via dawały pętlę 5 912,504 m. Po przypięciu właściwego węzła wyjazdowego trasa W→E ma 2 755,001 m w całości drogą 676, bez powtórzenia odcinka. Kierunek E→W ma 2 779,183 m w grafie.
+- Następny krok: `pwsh -NoProfile -File artifacts/dw676-suprasl-02/run-offline.ps1 -Step world`.
