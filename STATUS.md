@@ -7160,3 +7160,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Preflight domyślnego planu: brak wpisu w queue.csv w bieżącej bazie. Ingest opublikował indeks kafla w 0241143ec (NMT 2025, 15 plików). Data/raw/{derived,gugik,osm} prowadzą do cache głównego.
 - Następny krok `pwsh -NoProfile -File artifacts/bialystok-pieczurki-grabowka/stage-private.ps1` po zapisaniu recepty stagingu opartej na odebranych indeksach.
+- Prywatny staging: 15/15 SHA zgodnych, 598 999 160 B, indeksy z 0241143ec. Nie zapisano do współdzielonych katalogów danych.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/build_region.py --region bialystok-pieczurki-grabowka --offline-index`.
