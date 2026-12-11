@@ -1,0 +1,43 @@
+{
+  "bbox_epsg2180": [
+    783115,
+    593151,
+    785163,
+    595199
+  ],
+  "origin": {
+    "x": 784139.0,
+    "y": 594175.0,
+    "z": 172.71,
+    "note": "floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)"
+  },
+  "nodes": 394,
+  "edges": 453,
+  "buildings": 1874,
+  "nmt": {
+    "size": [
+      2049,
+      2049
+    ],
+    "missing": 0,
+    "anchor_decoded_m": 172.70977340352482,
+    "bytes": 8396802,
+    "sha256": "0bed905df5ab59a3391856fdc869732d0e6574f0cfb36c4800c01e71c9b0fd3b"
+  },
+  "ortho": {
+    "size": [
+      8192,
+      8192
+    ],
+    "pixel_m": 0.25,
+    "missing_source_pixels": 0,
+    "bytes": 16604170,
+    "sha256": "4f9516e2595f2fc92d0b62b358e881782724368b0cb5a387d9dbfd36731c74d4"
+  },
+  "boundary_counts": {
+    "N": 5,
+    "E": 7,
+    "S": 15,
+    "W": 5
+  }
+}

@@ -7168,3 +7168,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok po zakończeniu bieżącego procesu `Get-Content artifacts/bialystok-pieczurki-grabowka/world-commands.csv`.
 - Skierowano raport GIS do katalogu dowodów. Pierwszą próbę przerwano w kolejce, przed zajęciem slotu, ponieważ domyślne qa_report.py zapisuje w docs/reports/map.
 - Następny krok `pwsh -NoProfile -File artifacts/bialystok-pieczurki-grabowka/build-offline.ps1`.
+- Audyt plików regionu potwierdził SHA wszystkich produktów i manifestów, bbox zgodny z kartą, 0 braków NMT i ORTO oraz kotwicę Z 172,71 m. Zapisano lokalne rzędne i przekroje 32 węzłów cięcia.
+- Następny krok po generacji `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/bialystok-pieczurki-grabowka/audit-tile.py`.
