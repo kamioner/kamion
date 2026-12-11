@@ -7234,3 +7234,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 
 - bialystok-dojlidy-kolonia — Scalono main, CheckOnly 15 plików 599417755 B. Dalej: pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-dojlidy-kolonia -Root .
+
+- bialystok-dojlidy-kolonia — Staging i indeks SHA offline gotowe. Dalej: wgpy.cmd tools/worldgen/build_region.py --region bialystok-dojlidy-kolonia --offline-index
