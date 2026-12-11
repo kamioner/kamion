@@ -7153,3 +7153,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r306-s25 · 11.12.2026
 - Krok 1. Przeczytano reguły, ADR 0103 przywołany w rundzie 305 i początek HANDOVER. Zakres obejmuje propozycje poparte próbami offline.
 - Następny krok: `rg --files scripts tools tests | rg 'map-audit|gate3|pc_metrics|voice_qa|clip_audit'`.
+
+- Krok 2. Wybrano do odtworzenia weryfikację SHA-256 w montażu i interpretację kluczy tRNS w PNG 8-bit. Sprawdzono kontrakty ADR 0010/0103, historię plików i granice wcześniejszych B-900, B-972, B-978 i B-991.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r306-s25/proba.py artifacts/codex-backlog-r306-s25/dowody/sonda`.
