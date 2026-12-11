@@ -7169,3 +7169,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Zmierzono 24 wyjścia, oba pola PRG i dojazdy do placów na ortofoto. Bieżące OSM podaje 11,5 t nacisku osi na 10 kontrolowanych wayach trunk. `edge_closures_check` wykazał 0 par podejrzanych przed ResolveClosures. Oba zdjęcia kontrolne obejrzano.
 - Następny krok `pwsh -NoProfile -File artifacts/bialystok-dojlidy-zabludowska/build-world-offline.ps1`. Pierwszy przebieg jest już w kolejce heavy.
+
+- Krok 5. Na N i W uzgodniono z manifestami ingestu NMT 2025 i cztery zgodne wpisy wspólnych arkuszy. Zapisano ADR 0372 oraz procedurę porównania obu pasów, SHA chunków, GIS i budżetów.
+- Następny krok po zwolnieniu heavy przez budowę świata `pwsh -NoProfile -File artifacts/bialystok-dojlidy-zabludowska/qa-world-offline.ps1`.
