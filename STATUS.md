@@ -6997,3 +6997,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b977-s25/proba.py przed`.
 - Sonda CLI przed zmianą spełniła 12/12 asercji. W 6/6 wariantów powtórzony klucz daje kod 0 i dwa JPEG. Obejrzano PNG High clear i overcast.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py -k reference_index_fails` po dodaniu przypadków B-977.
+- Regresje na bazowym parserze zgodnie z oczekiwaniem dały 4 błędy i 6 zaliczonych kontroli, w tym przypadek klucza `author` w rekordzie panoramicznym.
+- Następny krok: wdrożyć walidację, a potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b977-s25/proba.py po`.
