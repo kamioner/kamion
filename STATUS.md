@@ -7127,3 +7127,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Obejrzano plansze PNG High clear i overcast. SHA-256 PNG i logu zgadza się w 16/16 parach. Perf: 298 zaliczonych.
 - Następny krok po zakończeniu GIS i audio: `Get-ChildItem artifacts/codex-b988-s25/dowody -Filter 'pytest*' | ForEach-Object { Get-Content -LiteralPath $_.FullName -Tail 8 }`. Uzupełnić wyniki i skopiować raport centralnie.
+
+- Krok 5. GIS 77/77, perf 298/298, audio 726/726 z jednym ostrzeżeniem Welch. Raport, obrazy, logi i sondę skopiowano centralnie. Zweryfikowano sumy kopii i odsyłacze. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b988-s25`, potem próba Win64 według `artifacts/codex-b988-s25/WYNIKI.md`.
