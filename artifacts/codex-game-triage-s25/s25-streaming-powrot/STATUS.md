@@ -4,3 +4,4 @@
 - Przeczytano zasady, triage i ADR 0235/0273. Worktree ma Boot i DrivingLab, bez zaimportowanych scen DK65. Wykonam próbę kolejki na Boot, a test pary DK65 będzie warunkowy.
 - Następna komenda pod slotem heavy `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter Game.Tests.WorldStreamingPlayModeTests`.
 - Dodano próbę bazową rzeczywistej kolejki na scenie Boot, z wyjściem przed 90% i przy 90%. Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter Game.Tests.WorldStreamingPlayModeTests.DestroyWhileNeighbourWaits_ReleasesQueue`.
+- Cztery bramki budżetowe: 77 PASS w 197,80 s (wgpy.cmd, budgets.log). Następna czynna komenda: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-streaming-powrot` z próbą bazową po przydziale.
