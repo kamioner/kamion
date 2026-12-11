@@ -7166,3 +7166,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - `build_region --offline-index` zakończony w 153,27 s. Graf 163 węzły / 169 krawędzi, 728 budynków. Zapisano punkty i kamery QA. Skompletowana definicja używa powiatów 2061 i 2002.
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dw676-suprasl-03-s25`, potem `wgpy.cmd -B tools/worldgen/roads/build_world.py --region dw676-suprasl-03 --check-route`.
+
+- Zweryfikowano rozmiary rastrów, zerowe braki oraz wszystkie SHA z manifestu budowy i SHA rastra ORTO. Spisano 23 przejścia grafu na brzegach, w tym 4 drogi lokalne na wschodzie. Zapisano ADR 0385.
+- Następny krok po otrzymaniu slotu: `wgpy.cmd -B tools/worldgen/roads/build_world.py --region dw676-suprasl-03 --check-route`, następnie `--context --refresh-restrictions`.
