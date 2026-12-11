@@ -7155,3 +7155,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Zweryfikowano 22 karty rejestru (197 → 218 rekordów) i trzy istniejące DW676. Rozwiązano kolizję ID Dojlid, przypisano ADR 0361–0385 i potwierdzono 0 km² luki w geometrii PRG.
 - Dodano staging SHA i sprawdzono 57 wejść dla Bagnówki oraz trzech DW676. Dla 21 pól lider uzupełnia przypięte źródła. Testy rejestru 227/227, bramki budżetowe 77/77.
 - Następny krok lidera `pwsh -NoProfile -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-bagnowka -Root (Get-Location).Path -CheckOnly`, a potem pilot na E: według WYNIKI.md.
+
+## tile-bialystok-starosielce-zachod-s25
+- Krok 1. Przeczytano reguły, receptę i ADR 0206/0208/0219/0314. Odtworzono podplan NMT 2022 z gałęzi ingest dla Starosielc Zachód. CheckOnly potwierdził 15 plików i 610 239 379 B.
+- Następny krok: `pwsh -NoProfile -File artifacts/bialystok-starosielce-zachod/stage-private.ps1`, następnie `wgpy.cmd -B tools/worldgen/build_region.py --region bialystok-starosielce-zachod --offline-index`.
