@@ -7162,3 +7162,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Staging prywatny przeszedł dla 15 plików. Indeks offline zweryfikowany. build_region ukończony w 165,60 s. 442 węzły, 492 krawędzie, 1876 budynków, Z 127,61 m. Orto 8192² i NMT 2049² bez braków.
 - Następny krok: `wgpy.cmd -B tools/worldgen/roads/build_world.py --region bialystok-starosielce-zachod --check-route` pod slotem heavy, po zapisaniu autorskich końców trasy i punktów QA.
+
+- Krok 3. Zapisano trasę kontrolną Popiełuszki → Elewatorska, 11 punktów orto/GLB i trzy kamery place. Rzeczywiste ograniczenia ciężarowe i wjazdy kandydatów pozostają UNVERIFIED.
+- Następny krok: `pwsh -NoProfile -File artifacts/bialystok-starosielce-zachod/build-offline.ps1`.

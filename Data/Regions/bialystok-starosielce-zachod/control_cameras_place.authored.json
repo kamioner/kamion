@@ -1,0 +1,9 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 0369), lokalne E/N. Parametry kadru WORKING_VALUE.",
+  "cameras": [
+    {"id": "seam_e_popieluszki", "pos_en": [985, 517], "heading_deg": 65, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Popiełuszki w kierunku szwu E z DW669."},
+    {"id": "seam_n_elewatorska", "pos_en": [669, 982], "heading_deg": 350, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Elewatorska w kierunku szwu N z Porosłami."},
+    {"id": "elewatorska_techniczna", "pos_en": [755, 718], "heading_deg": 342, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Podejście do skrzyżowania Elewatorska–Techniczna."}
+  ]
+}
