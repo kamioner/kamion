@@ -7155,3 +7155,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Zweryfikowano 22 karty rejestru (197 → 218 rekordów) i trzy istniejące DW676. Rozwiązano kolizję ID Dojlid, przypisano ADR 0361–0385 i potwierdzono 0 km² luki w geometrii PRG.
 - Dodano staging SHA i sprawdzono 57 wejść dla Bagnówki oraz trzech DW676. Dla 21 pól lider uzupełnia przypięte źródła. Testy rejestru 227/227, bramki budżetowe 77/77.
 - Następny krok lidera `pwsh -NoProfile -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-bagnowka -Root (Get-Location).Path -CheckOnly`, a potem pilot na E: według WYNIKI.md.
+
+## codex-bialystok-ingest-s25
+- Odczytano kontrakt planu, cache i stagingu, ADR 0002/0203/0209/0212/0219. Cache GUGiK w worktree jest junctionem do głównego cache.
+- Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest index`
