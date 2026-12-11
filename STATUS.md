@@ -7246,3 +7246,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - bialystok-dojlidy-kolonia — Trasa 2776 m przez Suchowolca, 30 węzłów. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles bialystok-dojlidy-kolonia
 
 - bialystok-dojlidy-kolonia — QA szwu 0 FAIL, testy 326 zaliczonych, 5 pominiętych. Dalej: Get-Content artifacts/bialystok-dojlidy-kolonia/seam.md
+- bialystok-dojlidy-kolonia — ADR 0362, raport offline, Unity oczekuje. Lider: Get-Content artifacts/bialystok-dojlidy-kolonia/WYNIKI.md
