@@ -5,3 +5,6 @@
 
 - Odtworzenie ścieżki kodu na SHA bazowym: dla wilgotności 0 / 1 / 0,5 / 0 skala oznaczonego suchego asfaltu ma stale 1,00. Fixture B-183: 11 zaliczonych prób offline.
 - W toku pod slotem heavy: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RouteGroundTests`, następnie VQA High DrivingLab.
+
+- Pierwsze uruchomienia bazowe EditMode i VQA: Package Manager zakończył Unity kodem 1 (ENOSPC na D:). Dodano próbę hamowania zestawu ze stałymi wejściami.
+- Ponowienie po odzyskaniu miejsca: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RouteGroundTests` pod slotem heavy.

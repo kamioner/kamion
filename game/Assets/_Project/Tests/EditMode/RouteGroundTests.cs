@@ -135,6 +135,88 @@ namespace Game.Tests
             }
         }
 
+        [TestCase(0f, 1.0)]
+        [TestCase(1f, 0.625)]
+        public void BrakeOnTaggedAsphalt_RecordsCombinationContacts(float wetness, double expectedScale)
+        {
+            const float dt = 0.01f;
+            var road = new GameObject("B-183 straight test slab");
+            road.transform.position = new Vector3(0, -0.5f, 100);
+            road.AddComponent<BoxCollider>().size = new Vector3(30, 1, 400);
+            road.AddComponent<GroundSurface>().kind = SurfaceKind.DryAsphalt;
+
+            var previousMode = Physics.simulationMode;
+            var previousOverride = WorldAtmosphere.WetOverride;
+            var previousShader = Shader.GetGlobalVector("_KamionWet");
+            var environment = new GameObject("B-183 braking weather").AddComponent<EnvironmentLighting>();
+            var preset = LightingPreset.CreateOvercast();
+            environment.presets = new[] { preset };
+            try
+            {
+                Physics.simulationMode = SimulationMode.Script;
+                WorldAtmosphere.WetOverride = wetness;
+                environment.Apply();
+                var data = VehicleDataAsset.LoadDefault();
+                var materials = GrayboxMaterials.CreateRuntime();
+                var tractor = GrayboxTractorBuilder.Build(data, null, materials);
+                var trailer = GrayboxTrailerBuilder.Build(data, null, materials);
+                trailer.Initialize(data, CargoPreset.Gross40t, tractor.Model.MassProps.Mass);
+                tractor.ConnectTrailer(trailer, true);
+                CombinationPlacement.Tractor(tractor.Model, Vector3.zero, Quaternion.identity, out var tractorPosition, out var tractorRotation);
+                tractor.SetPose(tractorPosition, tractorRotation);
+                CombinationPlacement.Coupled(tractor.Model, tractorPosition, tractorRotation, trailer.Model, 0, out var trailerPosition, out var trailerRotation);
+                trailer.SetPose(trailerPosition, trailerRotation);
+                tractor.Model.Air.AbsEnabled = true;
+                trailer.Model.Brakes.AbsEnabled = true;
+                tractor.SetMoving(80f / 3.6f, 11);
+                tractor.Input = new DriverInput { Selector = GearSelector.Drive };
+                Physics.SyncTransforms();
+
+                void Step()
+                {
+                    tractor.Tick(dt);
+                    Physics.Simulate(dt);
+                }
+
+                void RecordContacts(string phase, string body, WheelState[] wheels)
+                {
+                    foreach (var wheel in wheels)
+                        TestContext.WriteLine(System.FormattableString.Invariant(
+                            $"{phase} {body} {wheel.Name}: contact={wheel.Contact} id={wheel.SurfaceId} scale={wheel.FrictionScale:R} load_N={wheel.Fz:R}"));
+                }
+
+                for (int i = 0; i < 50; i++) Step();
+                var start = tractor.Body.position;
+                var entryKmh = tractor.Model.SpeedForward * 3.6;
+                RecordContacts("entry", "tractor", tractor.Model.Wheels);
+                RecordContacts("entry", "trailer", trailer.Model.Wheels);
+                tractor.Input = new DriverInput { Selector = GearSelector.Drive, Brake = 1 };
+                int steps = 0;
+                do { Step(); steps++; }
+                while (steps < 2000 && System.Math.Abs(tractor.Model.SpeedForward) >= 0.05);
+
+                TestContext.WriteLine(System.FormattableString.Invariant(
+                    $"rq_wet={wetness:R} entry_kmh={entryKmh:R} distance_m={Vector3.Distance(start, tractor.Body.position):R} brake_s={steps * dt:R}"));
+                RecordContacts("stop", "tractor", tractor.Model.Wheels);
+                RecordContacts("stop", "trailer", trailer.Model.Wheels);
+                Assert.That(System.Math.Abs(tractor.Model.SpeedForward), Is.LessThan(0.05), "combination reached the stop threshold");
+                foreach (var wheels in new[] { tractor.Model.Wheels, trailer.Model.Wheels })
+                foreach (var wheel in wheels)
+                {
+                    Assert.That(wheel.Contact, Is.True, wheel.Name);
+                    Assert.That(wheel.SurfaceId, Is.EqualTo((int)SurfaceKind.DryAsphalt), wheel.Name);
+                    Assert.That(wheel.FrictionScale, Is.EqualTo(expectedScale), wheel.Name);
+                }
+            }
+            finally
+            {
+                Physics.simulationMode = previousMode;
+                WorldAtmosphere.WetOverride = previousOverride;
+                Shader.SetGlobalVector("_KamionWet", previousShader);
+                Object.DestroyImmediate(preset);
+            }
+        }
+
         static void Quad(string name, float y, float halfWidth, float length)
         {
             var mesh = new Mesh
