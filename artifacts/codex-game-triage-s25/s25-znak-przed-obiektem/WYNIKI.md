@@ -1,0 +1,17 @@
+# B-240 · Znak skrajni przed przeszkodą
+
+- Gałąź `codex-g-znak-przed-obiektem-s25`, baza `e1d6727bf5c7a0696c1910961d8c3e46c8db4da7`, poprawka `c4c110a8f`. Kod w `tools/worldgen/streetscape/limit_signs.py`, regresja w `tests/gis/test_limit_signs_0307.py`, dowody w tym katalogu.
+- Pomiar `before_m` jest dodatni przed wjazdem dla danego kierunku. Granica to początek lub koniec odcinka z grafu przeniesiony na stację osi łańcucha. Znak pomija się z `no_approach_space`, gdy przycięty zakres się odwraca lub kończy na obiekcie albo za wjazdem. Zachowano nominalne 15 m, odstęp 1 m od końca, ponowienia co 4 m, progi skrajni i prawą stronę montażu.
+- Próba 28 m, obiekt E = 4–24 m. Przy 2 m wolnego miejsca nadal 2 słupki i 4 tarcze. Gdy stacje wypadały na granicy lub za nią, 2 słupki i 4 tarcze → 0. Obiekt wchodzący poza początek użytecznego łańcucha dał 2 → 1 słupek, a dojazd bez ograniczenia miejsca zachował identyczne instancje. [Próba bazowa](pytest-przed.log) · [Delta](delta.log)
+- W 81 raportach QA znaleziono 6 obiektów z ograniczeniami. Odtworzenie przycięcia z zapisanych stacji potwierdziło błędne kierunki na `bialystok-mickiewicza` (−0,97 m wstecz) oraz `dw669-wiadukt` (−1,00 m i −3,27 m wprzód). Delta do integracji na tych dwóch kaflach to pominięcie 3 słupków i 4 tarcz. [Audyt](audyt-kafli.log) · [Odtworzenie na grafach](delta-kafli.log)
+- Kontrolny `tykocin`, `w96942026:1123400724-1123401506`, nadal 2 słupki i 4 tarcze o identycznej geometrii w próbie z grafu. Raportowane 15,0 m w obu kierunkach zmienia się na 14,86 i 14,91 m od granicy grafu. Istniejący wygenerowany raport również ma 2 słupki i 4 tarcze. [Delta](delta.log)
+- Pytest **87 zaliczonych**, w tym 10 w pliku regresji i wszystkie cztery bramki budżetowe. [Log](pytest-po.log)
+- Po scaleniu main 9eadcb402 w e389b5c37 ponownie [87/87 pytest](pytest-wznowienie.log). Unity Win64 EditMode NavRestriction0307Tests pod slotem heavy przed scaleniem [14/14 zaliczonych](editmode-wynik.log). Po scaleniu nie powtarzano EditMode. [Stan sceny](vqa-preflight.log).
+- Obejrzałem archiwalne ujęcia Tykocina High clear i overcast, oryginały 1920×1080. Północ (`banks-verges-s24/r3`, FOV 60°) pokazuje słupek po prawej przed kratownicą. Tarcze są zbyt małe do odczytu w tym kadrze. Archiwalny kadr playera ADR 0307 pokazuje B-16 3,7 m nad B-18 12 t. Południe (`regen-wave-14-s24`, FOV 55°) pokazuje portal z miejsca już za stacją słupka. [Północ clear](kontrola-polnoc-high-clear.png) · [Północ overcast](kontrola-polnoc-high-overcast.png) · [Południe clear](kontrola-poludnie-high-clear.png) · [Południe overcast](kontrola-poludnie-high-overcast.png) · [Player ADR 0307](kontrola-adr0307-player.png)
+- Odbiór po imporcie **UNVERIFIED**. Worktree nie ma zaimportowanego `World_tykocin_High`. Regenerację i import kafli objętych deltą pozostawiono do przebiegu lidera zgodnie z zakresem zapisu. Brak nowych PNG przed/po.
+- Lider po #12 pod slotem heavy regeneruje `bialystok-mickiewicza` i `dw669-wiadukt` przez `& $wg tools/worldgen/roads/build_world.py --region $tile`, importuje High przez `pwsh scripts/import-region.ps1 -Region $tile -Tiers High -BuildTarget Win64` i weryfikuje deltę 3 słupków. Porównuje kontrolny Tykocin w obu fazach i pogodzie. Dla kontroli tarcz od południa potrzebny jest dodatkowy kadr sprzed słupka.
+
+```powershell
+pwsh scripts/visual-qa.ps1 -Scene World_tykocin_High -Pc -BuildTarget Win64 -Tier High -Width 1920 -Height 1080 -Lighting $pogoda -Cameras 'limit-b16-bridge-n-060m,look-narew-portal-s' -OutputDir $katalogFazyIPogody
+```
+
