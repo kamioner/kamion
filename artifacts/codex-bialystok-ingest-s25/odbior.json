@@ -135,7 +135,13 @@
   "bialystok-starosielce-klepacze": {
     "nmt_missing": 720,
     "nmt_total": 4464769,
-    "nmt_singleton_fills": [],
+    "nmt_fallback_fills": 719,
+    "nmt_singleton_fills": [
+      [
+        772713,
+        589855
+      ]
+    ],
     "orto_missing": 0,
     "orto_total": 67108864
   },

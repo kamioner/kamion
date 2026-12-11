@@ -7227,3 +7227,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
 - Leńce przeszły staging. Dla Klepacz dodano pin NMT 2022 z arkuszem zastępczym 2025 tylko w lukach. Lokalny pomiar wykazał 719 próbek z zapasu i jedną pozostałą lukę do odbioru regułą IDW.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
+
+- GOTOWE: bialystok-starosielce-klepacze. NMT 2022, 16 plików, 647212112 B, CheckOnly OK.
+  Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
