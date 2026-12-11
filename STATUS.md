@@ -7181,3 +7181,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GOTOWE: bialystok-piaski. NMT 2025, 15 plików, 624799452 B, CheckOnly OK.
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
+
+- GOTOWE: bialystok-pieczurki. NMT 2025, 15 plików, 607566935 B, CheckOnly OK.
+  Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
