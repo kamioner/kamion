@@ -7027,3 +7027,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
 - Perf z katalogu `tools/perf` zakończyło się kodem 0: 298 zaliczonych (31,13 s).
 - Następny krok: `robocopy artifacts/codex-b978-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b978-s25 /E` oraz sprawdzenie skrótów i odsyłaczy raportu.
+- WYNIKI.md, sonda, obejrzane plansze High clear/overcast i pełne dowody są w katalogu centralnym. Zgodne SHA-256 207/207 plików i cele 14/14 lokalnych odsyłaczy. Odbiór Unity #12 UNVERIFIED, kafle do odświeżenia 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b978-s25/WYNIKI.md' -Encoding utf8`, integracja `git merge --no-ff codex-b978-s25` i kontrola High clear/overcast zgodnie z raportem.
