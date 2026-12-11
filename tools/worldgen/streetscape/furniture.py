@@ -42,6 +42,7 @@ from shapely.ops import substring
 from roads import standards as S
 from roads.network import BRIDGE, MAT_FLUSH_ROAD, MEDIAN_RURAL, RURAL, URBAN, side_params, side_extent
 from roads.geom import dp_keep
+from roads.junctions import stop_on_approach
 from roads.meshing import box, bridge_cap_w, bridge_style, grid_tris
 
 from . import facade_atlas as FA
@@ -1055,11 +1056,12 @@ def junction_signs(pl, net, juncs, ctx_points, report, codes):
         ranks = [RANK[a.cls(net.sec_list)] for a in j.arms]
         best = min(ranks)
         ctr = j.center if j.center is not None else np.mean([net.nodes[n]["xy"] for n in j.nodes], axis=0)
-        stop = any(np.hypot(*(q - ctr)) < 25 for q in pts.get("highway=stop", []))
         give = any(np.hypot(*(q - ctr)) < 25 for q in pts.get("highway=give_way", []))
         for a in inb:
-            r = RANK[a.cls(net.sec_list)]
-            if r > best and a.cls(net.sec_list) in ("Z", "L", "G") or (r > best and (stop or give) and r < 6):
+            cls = a.cls(net.sec_list)
+            r = RANK[cls]
+            stop = stop_on_approach(j, a, best < r < RANK["D"])
+            if stop or (r > best and (cls in ("Z", "L", "G") or (give and r < RANK["D"]))):
                 code = "B-20" if stop else "A-7"
                 if put(a, [code], f"rule:minor:{j.id}"):
                     # ADR 0279 P1: built_up.advance_signs adds A-7 + T-1 / "Stop" 150-300 m before (v > 60 km/h)

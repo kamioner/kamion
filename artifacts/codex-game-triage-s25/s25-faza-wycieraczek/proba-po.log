@@ -1,0 +1,19 @@
+head=3ee6775111dbd5b43279a76dc97cd600645bd492; sourceBlob=34a31dc1ba964495fb72cbd840fe5224c24c1106
+dt=0,125/0,125,warmup=True,t=12.009999999776483,mode=Slow,phase=0.008332935,starts=11,parks=10,cycle=1.2,previous=1.2,sincePark=0.009999523
+dt=0,0625/0,1875,warmup=True,t=12.009999999776483,mode=Slow,phase=0.008332935,starts=11,parks=10,cycle=1.2,previous=1.2,sincePark=0.009999523
+dt=0,125/0,125,warmup=False,t=12,mode=Slow,phase=0,starts=11,parks=10,cycle=1.2,previous=1.2,sincePark=0
+dt=0,0625/0,1875,warmup=False,t=12,mode=Slow,phase=0,starts=11,parks=10,cycle=1.2,previous=1.2,sincePark=0
+single,t=12,mode=Slow,phase=0,starts=11,parks=10,cycle=1.2,previous=1.2,sincePark=0
+hz=50,t=11.999999731779099,mode=Slow,phase=0,starts=11,parks=10,cycle=1.2,previous=1.2,sincePark=0
+hz=60,t=12.00000062584877,mode=Slow,phase=1.2417634E-07,starts=11,parks=10,cycle=1.2,previous=1.2,sincePark=1.4901161E-07
+dt=0,125/0,125,warmup=True,t=12.009999999776483,mode=Fast,phase=0.012499776,starts=16,parks=15,cycle=0.8,previous=0.8,sincePark=0.009999821
+dt=0,0625/0,1875,warmup=True,t=12.009999999776483,mode=Fast,phase=0.012499776,starts=16,parks=15,cycle=0.8,previous=0.8,sincePark=0.009999821
+dt=0,125/0,125,warmup=False,t=12,mode=Fast,phase=0,starts=16,parks=15,cycle=0.8,previous=0.8,sincePark=0
+dt=0,0625/0,1875,warmup=False,t=12,mode=Fast,phase=0,starts=16,parks=15,cycle=0.8,previous=0.8,sincePark=0
+single,t=12,mode=Fast,phase=0,starts=16,parks=15,cycle=0.8,previous=0.8,sincePark=0
+hz=50,t=11.999999731779099,mode=Fast,phase=0,starts=16,parks=15,cycle=0.8,previous=0.8,sincePark=0
+hz=60,t=12.00000062584877,mode=Fast,phase=5.5879354E-07,starts=16,parks=15,cycle=0.8,previous=0.8,sincePark=4.4703484E-07
+boundary,t=0.800000011920929,mode=Fast,phase=0,starts=2,parks=1,cycle=0.8,previous=0.8,sincePark=0
+long-dwell,t=8,mode=Intermittent,phase=0.6666664,starts=3,parks=2,cycle=1.2,previous=1.2,sincePark=3.1999998
+switch,t=0.4000000059604645,mode=Fast,phase=0.5,starts=1,parks=0,cycle=0.8,previous=0,sincePark=Infinity
+off,t=1.4000000059604645,mode=Off,phase=0,starts=1,parks=1,cycle=0.8,previous=0.8,sincePark=0.6
