@@ -7140,3 +7140,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-game-triage-s25 · 11.12.2026
 - Krok 1. Przeczytano reguły repozytorium i źródła odbioru #12. Ustalono rozdział między kodem, regeneracją i odbiorem playera. Baza audytu: 1fae0ade2.
 - Następny krok: `git log -1 -- docs/owner/BACKLOG-S21.md; rg -n 'CanStartJob|OfferPoseIsCurrent|SetHeads|SampleMotion' game/Assets/_Project`.
+
+- Krok 2. Sporządzono tabelę 253 pozycji i sprawdzono 146 odsyłaczy do commitów. Build #12 ma 81 kafli, odbiór właściciela nadal otwarty. Cztery bramki GIS: 77/77. Obejrzano dwie archiwalne plansze High clear/overcast.
+- Następny krok: `Get-ChildItem artifacts/codex-game-triage-s25/zadania -Filter *.md`, następnie sprawdzić rozłączność list zapisu.
