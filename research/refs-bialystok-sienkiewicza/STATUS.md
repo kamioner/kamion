@@ -4,3 +4,5 @@ Następnie: Get-Content research/refs-bialystok-sienkiewicza/osie.csv -First 3
 Następnie: Import-Csv research/refs-bialystok-sienkiewicza/manifest.csv | Group-Object najbliższa_oś
 Trasa 32 waye, role 50 relacji, porównanie UM i bramy
 Następnie: Import-Csv research/refs-bialystok-sienkiewicza/przejazd.csv
+README, 9 kamer i raport. 77 testów zaliczonych
+Następnie: Get-Content artifacts/research-bialystok-sienkiewicza-s25/WYNIKI.md -Encoding utf8
