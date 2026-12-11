@@ -7069,3 +7069,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg -n 'def |argparse' scripts/map-audit-cameras.py scripts/map-audit-near.py tools/refs/sbs_report.py scripts/gate3-segment.py`.
 - Zindeksowano wszystkie dostępne raporty WYNIKI.md i historię dwóch kandydatów. Wstępny zakres to wysokość celu na przejściu pomostowym i wycofywanie plansz SBS.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r300-s25/proba.py --archive C:/Users/matma/Documents/Claude/kamion/artifacts --out artifacts/codex-backlog-r300-s25/dowody/sonda`.
+- Sonda C potwierdziła 6 przejść na 399 kamer. Na każdej różnica względem heurystyki zależnej od krawędzi celu wynosi 12 m. Eksport SBS zachował 2 albo 4 wycofane PNG po ponownym użyciu katalogu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_cameras.py tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
