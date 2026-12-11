@@ -7043,3 +7043,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
 - Audio przez skrypt rundy 16 zaliczyło 726/726, kod 0 w 211,37 s. Welch zgłosił skrócenie okna dla krótkiej próbki testowej.
 - Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+- Z katalogu tools/perf zaliczono 298/298 testów, kod 0 w 26,23 s.
+- Następny krok: `robocopy artifacts/codex-b980-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b980-s25 /E`, następnie sprawdzenie SHA plików i odsyłaczy raportu.
