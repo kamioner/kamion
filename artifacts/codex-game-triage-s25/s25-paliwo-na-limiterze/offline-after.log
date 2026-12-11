@@ -1,0 +1,7 @@
+base=after | step=0.02 s, sample=1 s, window=60 s, fixed snapshot, no surface input
+full: speed_kmh=90 factor=0 gear=12 clutch=1 rpm=1190.913135 load=0 torque_nm=-153.0473823 stalled=False lph=0 trip_l=0
+partial: speed_kmh=89 factor=0.5 gear=12 clutch=1 rpm=1191.469298 load=0.4652737373 torque_nm=996.9613018 stalled=False lph=34.2941552006 trip_l=0.571569253343
+idle: speed_kmh=0 factor=1 gear=0 clutch=0 rpm=599.2102583 load=0.08279864123 torque_nm=-14.4727733 stalled=False lph=2.4 trip_l=0.04
+off: speed_kmh=0 factor=1 gear=0 clutch=0 rpm=599.2102583 load=0.08279864123 torque_nm=-14.4727733 stalled=True lph=0 trip_l=0
+neutral: speed_kmh=90 factor=0 gear=0 clutch=0 rpm=599.2102583 load=0.08279864123 torque_nm=-14.4727733 stalled=False lph=2.4 trip_l=0.04
+clutch_open: speed_kmh=90 factor=0 gear=12 clutch=0 rpm=599.2102583 load=0.08279864123 torque_nm=-14.4727733 stalled=False lph=2.4 trip_l=0.04
