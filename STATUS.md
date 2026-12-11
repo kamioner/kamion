@@ -7033,3 +7033,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b980-s25
 - Przegląd centralnych WYNIKI.md, HANDOVER, historii kodu i ADR 0111 potwierdził otwarte B-980. Selektor bierze pierwszy wpis kamery w wersji recenzji.
 - Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py -k duplicate_recognition`.
+- Regresja przed poprawką odtworzyła 12/12 niepożądanych eksportów, w tym historię w migawce. Każda próba dotarła do zapisu świeżego HTML.
+- Następny krok po walidacji źródeł: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.

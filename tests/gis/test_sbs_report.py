@@ -817,6 +817,53 @@ def test_unreviewed_pixels_use_run_snapshot_not_future_reason(tmp_path):
     assert row['last_recognition_review']['reviewed_run']=='sbs-r1'
 
 
+@pytest.mark.parametrize(('location', 'version_label'), [
+    ('current', 'current review'),
+    ('history', 'history[1]'),
+    ('snapshot', 'current review'),
+    ('snapshot-history', 'history[1]'),
+])
+@pytest.mark.parametrize('variant', ['partial-first', 'recognisable-first', 'identical'])
+def test_duplicate_recognition_preserves_publication(tmp_path, location, version_label, variant):
+    run = fixture_run(tmp_path, bound=True)
+    review_file = tmp_path / 'recognition.json'
+    snapshot_file = run / 'inputs/sbs_recognition.json'
+    current = {'gate_result': 'FAIL', 'reviewed_run': 'sbs-r2', 'assessments': [
+        {'camera': 'sbs-test', 'result': 'PARTIAL', 'render_sha256': 'b' * 64, 'comparison_sha256': 'a' * 64},
+    ]}
+    review_file.write_text(json.dumps(current), encoding='utf-8')
+    published = tmp_path / 'published'
+    data = report.build_report([run], published, review_file)
+    assert data['recognition']['gate_result'] == 'FAIL'
+    assert data['runs'][0]['states']['Low-clear']['pairs'][0]['review_matches_current_pixels']
+
+    def published_hashes():
+        return {path: sha256(path.read_bytes()).hexdigest() for path in published.rglob('*') if path.is_file()}
+
+    before = published_hashes()
+    partial = current['assessments'][0]
+    recognisable = dict(partial, result='RECOGNISABLE')
+    duplicates = {
+        'partial-first': [partial, recognisable],
+        'recognisable-first': [recognisable, partial],
+        'identical': [partial, partial],
+    }[variant]
+    version = dict(current, assessments=[duplicates[0], {'camera': 'no-sheet'}, duplicates[1]])
+    source = snapshot_file if location.startswith('snapshot') else review_file
+    if location.endswith('history'):
+        version = dict(current, history=[current, version])
+    source.write_text(json.dumps(version), encoding='utf-8')
+
+    fresh = tmp_path / 'fresh'
+    for output in (fresh, published):
+        with pytest.raises(ValueError, match='duplicate recognition camera') as error:
+            report.build_report([run], output, review_file)
+        for expected in (str(source), version_label, 'sbs-test', 'assessments#1', 'assessments#3'):
+            assert expected in str(error.value)
+    assert not fresh.exists()
+    assert published_hashes() == before
+
+
 @pytest.mark.parametrize('history',[None,{},[None],['bad']])
 def test_malformed_recognition_history_is_rejected(history):
     with pytest.raises(ValueError,match='recognition history'):
