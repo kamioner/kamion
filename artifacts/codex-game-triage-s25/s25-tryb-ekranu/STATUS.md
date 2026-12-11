@@ -38,3 +38,6 @@
 
 - Build Win64 z -nographics zakończony kodem 0, przywrócono ProjectSettings.asset. Slot zwolniony.
 - Następny krok na kopii z izolowanym profilem `Kamion.exe -ui_settings_tab 0 -screen-fullscreen 0`.
+
+- Win64 Boot, PID 27136 przerwany w dialogu przy 15 s. 1280×720 → 1176×664 → restart 1280×720. Limit 60 → 75 → 75. Obejrzano boot.png i restart.png.
+- Następny krok na kopii `Kamion.exe -scene DrivingLab -tier High -shot_t 5 -quit_t 12`.
