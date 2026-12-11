@@ -17,3 +17,6 @@
 
 - Krok 6. Cel obwiedni wymaga dodatniej głośności źródła i dodatniego mastera. UI 0, Volume 0 i Muted inicjują zwykłe zwalnianie. Po przywróceniu podczas zapowiedzi działa zwykłe narastanie. Próba kandydata z atrapą audio pokazuje `DuckGain=1` po wyciszeniu i `0,5` przy dodatniej głośności.
 - Następne komendy pod slotem heavy to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter NavVoicePlayer0328Tests` oraz `& $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 7. Powtórzono próbę .NET na `39927be34`. Po 400 ms od wyciszenia w trakcie, `VoiceDuck01` spadło z bazowego 1 do 0, `DuckGain` wzrosło z 0,5 do 1. Przy UI 0 od startu tło ma pełny mnożnik przez całą ciszę. Obejrzano wykres `obwiednia-ui.png`.
+- Następne komendy pod slotem heavy to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter NavVoicePlayer0328Tests` oraz `& $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
