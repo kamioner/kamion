@@ -7167,3 +7167,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### tile-bialystok-pieczurki-s25 | build_region
 - Offline-index: 434 węzły, 514 krawędzi, 2210 budynków, 0 braków w NMT 2049². Zapisano lokalne produkty i trzy manifesty kafla.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B artifacts/bialystok-pieczurki/inspect-route.py`
+
+### tile-bialystok-pieczurki-s25 | trasa i punkty QA
+- Wybrano kierunkowy przebieg E → Ciołkowskiego → Sulika → Komunalna → 42 Pułku Piechoty → W według grafu. Zapisano 13 punktów porównania i 7 kamer. Potwierdzenie oznakowania i fizycznego przejazdu UNVERIFIED.
+- Następny krok: `pwsh -NoProfile -File artifacts/bialystok-pieczurki/build-world-local.ps1`
