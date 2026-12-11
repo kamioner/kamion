@@ -7153,4 +7153,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - B-993 otwarte na gałęzi zadania. Jedyny raport z tym ID (runda 305) dokumentuje reprodukcję. `HANDOVER.md` odsyła do rundy, a kod nadal przekazuje wielokrotne dopasowanie do plansz.
 - Następny krok: `rg -n -e phone_matches -e phone_cameras -e unique_phone_frames scripts/gate3_evidence.py tests/gate3`
+- Gate 3 odrzuca z paneli zrzuty pasujące do kilku kamer, raportuje ścieżkę i identyfikatory oraz zachowuje kontrolę plików. Dopisano testy CLI i kontrakt w ADR 0103.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 
