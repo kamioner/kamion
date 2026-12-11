@@ -7047,3 +7047,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `robocopy artifacts/codex-b980-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b980-s25 /E`, następnie sprawdzenie SHA plików i odsyłaczy raportu.
 - Opublikowano WYNIKI.md, sondę CLI, obejrzane PNG przed i po oraz logi. Po skopiowaniu zgodne SHA-256 157/157 plików zadania i cele 15/15 odsyłaczy. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b980-s25/WYNIKI.md' -Encoding utf8`, następnie `git merge --no-ff codex-b980-s25` i kontrola High clear/overcast według raportu.
+
+## codex-backlog-r299-s25 — runda 299
+
+- Zinwentaryzowano 1549 centralnych raportów, w tym 289/289 rund 10–298. Sprawdzono kontrakt Gate 3, ADR-y i historię poprawek B-453 oraz B-839. Do sprawdzenia pozostał zakres stacji na trasie, niezależny od granic R16.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r299-s25/proba.py --archive 'C:/Users/matma/Documents/Claude/kamion/artifacts' --out artifacts/codex-backlog-r299-s25/dowody/sonda`.
