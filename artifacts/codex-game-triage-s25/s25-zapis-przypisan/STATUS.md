@@ -11,3 +11,6 @@
 
 - Cztery bramki budżetowe uruchomione przez wgpy.cmd: 77 zaliczonych, 0 nieudanych, 188,51 s. Próba bazowa Unity zajęła slot heavy i jest w pierwszym imporcie Win64.
 - Następna komenda (pod slotem heavy, po próbie bazowej): pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StartupPersistenceTests
+
+- Wznowienie po merge 9eadcb402 do gałęzi (5cf121ebe). Kod bazowy zgodny z adaa15fb6. XML przed zmianą 14/20, sześć porażek.
+- Następna komenda pod slotem heavy jak w pierwszym wpisie, następnie -Lighting overcast.
