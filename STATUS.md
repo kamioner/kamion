@@ -6998,3 +6998,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Sonda SBS odtworzyła 2/2 podmiany pogody z kodem 0 i planszą pod błędną etykietą. Kontrola tRNS RGB8 prawidłowo wykryła 6/6 wariantów przezroczystości.
 - Następny krok: `rg -n 'tRNS|alpha_minimum|capture_labels' scripts/png_opacity.py tests/gis/test_sbs_pairs.py tests/scripts/test_png_structure.py` i próba krycia pozostałych głębi.
+
+- Do raportu wybrano 4/4 zaliczone próby PNG G2/G4 z trafionym tRNS oraz częściową publikację SBS po błędzie SHA-256 w 4/4 próbach. Zapisano kopie plansz, pomiary i deduplikację.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_sbs_pairs.py tests/scripts/test_dark_accents.py tests/scripts/test_png_structure.py`.
