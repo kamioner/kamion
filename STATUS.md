@@ -7013,3 +7013,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b978-s25
 - Przegląd HANDOVER, raportów centralnych i historii png_opacity potwierdził otwarte B-978. ADR 0060 opisuje istniejącą bramkę N-2, a runda 296 dokumentuje 4 błędnie przyjęte kadry G2/G4.
 - Następny krok: `git diff -- tests/scripts/test_dark_accents.py` po dodaniu prób z kluczem trafionym, nieużywanym i zamaskowanym.
+- Regresja CLI przed poprawką: 5 niezaliczonych, 9 zaliczonych. Błędy obejmują trafione niezerowe klucze G2/G4 oraz maskowanie nadmiarowych bitów w G1.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py -k grayscale_packed_transparency` po zmianie png_opacity.
