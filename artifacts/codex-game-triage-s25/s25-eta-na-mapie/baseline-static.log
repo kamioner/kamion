@@ -1,0 +1,39 @@
+Data: 2026-12-11 09:47:49 +01:00
+SHA: fc8c85a757771d099a3506e8f98b567c0b68f4c3
+Metoda: analiza statyczna wersji z Git; bez Unity.
+b76e4d888 wip(nav): zweryfikuj trasę przewozu i planuj oferty przyrostowo
+
+>         void LateUpdate()
+          {
+              if (!m_Visible) return;
+              if (m_View.Refresh()) { EnsureCanvas(); Relayout(); }
+              int key = StateKey();
+              if (key != m_StateKey) { m_StateKey = key; Relayout(); }
+              m_RedrawT += Time.unscaledDeltaTime;
+              if (m_Dirty || m_RedrawT > 0.5f) DrawNow();
+          }
+
+>         int StateKey()
+          {
+              int k = m_Nav.HasPin ? 1 : 0;
+              k |= m_Nav.Trip != null ? 1 << 30 : 0;
+              k |= m_Nav.TripPlanning ? 1 << 29 : 0;
+              k |= m_Nav.TripChoicesPlanning ? 1 << 28 : 0;
+              k |= m_Nav.Path != null && m_Nav.Path.HasRoute ? 2 : 0;
+              k |= (int)m_Nav.LastStatus << 2;
+              return k ^ (m_Nav.Path != null ? m_Nav.Path.Version << 8 : 0) ^ (m_Nav.Pin.GetHashCode() << 3) ^
+                  (m_Nav.TripNotice?.GetHashCode() ?? 0);
+          }
+
+>                     var g = m_Nav.Guidance;
+                      m_B.Clear(); NavDraw.AppendDistance(m_B, g.RemainingM);
+                      int tm = Mathf.Max(1, Mathf.RoundToInt(g.RemainingSeconds / 60f));
+                      sub = NavText.Remaining + " " + m_B.ToString() + " · " + NavText.About + " " + tm + " " + NavText.Minutes;
+                      if (m_Nav.TripPlanning) sub += " · " + NavText.TripPlanning;
+                      else if (m_Nav.Path.RestrCount > 0)   // ADR 0307: say which limit, not only that there is one
+                          sub += " · " + NavText.Restriction.ToLowerInvariant() + ": " + NavText.Describe(m_Nav.Path.Restr[0]);
+                      else if (m_Nav.Trip.RelaxedCount > 0) sub += " · " + NavText.TripRelaxed;
+                  }
+                  else
+                  {
+                      m_B.Clear(); NavDraw.AppendDistance(m_B, m_Nav.Path.Length);

@@ -1,0 +1,7 @@
+# B-231 — aktualny dystans i ETA na mapie
+
+- **Wynik: wstrzymane przed wykonaniem.** Gałąź `codex-g-eta-na-mapie-s25` została utworzona na `fc8c85a757771d099a3506e8f98b567c0b68f4c3`. Ostatni dostępny wpis o stanie #12 w `HANDOVER.md` wskazuje oczekiwanie na odbiór właściciela. Potrzebne jest potwierdzenie zwolnienia zamrożenia oraz SHA bazy od lidera.
+- **Analiza statyczna.** Przy tej samej trasie, wersji ścieżki, pinezce, statusie i rozmiarze widoku sama zmiana `Guidance.RemainingM` i `Guidance.RemainingSeconds` pozostawia `StateKey()` bez zmian. `LateUpdate()` pomija wtedy `Relayout()`, gdzie składana jest etykieta. Dowód w `baseline-static.log`.
+- **Wejścia proponowane do próby bazowej.** Dwie próbki na tej samej trasie, 1260 m / 120 s i 920 m / 60 s. Oczekiwany tekst według formatu z kodu to kolejno „1,3 km · ok. 2 min” i „920 m · ok. 1 min”. Obserwacja przed i po w Unity oraz wszystkie pomiary mają status `UNVERIFIED`.
+- **Pliki zmienione.** `STATUS.md`, `WYNIKI.md`, `baseline-static.log`. Kod i testy czekają na bazę. EditMode, cztery bramki budżetowe, smoke mapy i High clear/overcast są do wykonania. W worktree obecnie brak zaimportowanej sceny korytarza.
+- **Następny krok lidera.** Wskazać SHA po zwolnieniu zamrożenia #12 i udostępnić zaimportowaną scenę korytarza do porównania. Po sprawdzeniu `PHONE_RUN` wykonać `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-eta-na-mapie` i odtworzyć usterkę na przypiętej bazie.
