@@ -7159,3 +7159,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### tile-bialystok-bagnowka-s25 — preflight
 - CheckOnly: 12 wejść, 478873866 B, zgodne SHA i rozmiary. Alias C: prowadzi do fizycznego worktree na E:. Zastane junctiony danych prowadzą do wspólnego cache.
 - Następny krok: pwsh -NoProfile -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-bagnowka -Root E:/kamion-wt/tile-bialystok-bagnowka-s25
+
+- Prywatny staging i trzy indeksy offline gotowe. SHA kopii sprawdziły staging i wave_inputs. Wspólne junctiony gugik, osm i derived zastąpiono lokalnymi katalogami wyłącznie w tym worktree.
+- Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B tools/worldgen/build_region.py --region bialystok-bagnowka --offline-index
