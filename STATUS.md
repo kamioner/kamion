@@ -7089,3 +7089,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r301-s25/proba.py --archive C:/Users/matma/Documents/Claude/kamion/artifacts --out artifacts/codex-backlog-r301-s25/dowody/sonda`.
 - CLI odtworzyło zmianę FAIL/1 → PASS/0 przy tym samym śladzie PC oraz kod 0 przy 2 zamiast 4 unikalnych renderów W-H6.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tools/pcperf/tests/test_pc_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- PC, W-H6 i cztery wymagane pliki GIS zaliczyły 463/463 w 135,89 s, kod 0. Obejrzano trzy PNG. Ponowna sonda dała zgodne SHA-256 pomiarów i plansz 4/4.
+- Opublikowano WYNIKI.md z B-985/B-986 i TOP-20 rundy 301. Kopia centralna ma zgodne SHA-256 75/75 plików oraz 29/29 działających odsyłaczy. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r301-s25/WYNIKI.md' -Encoding utf8`, potem zlecić dwie pozycje według tabeli i wykonać opisany odbiór.
