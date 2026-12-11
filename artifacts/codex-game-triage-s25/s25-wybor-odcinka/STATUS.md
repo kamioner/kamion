@@ -26,3 +26,5 @@
 - Po utracie fokusu w batchmode fixture przekazuje stan urządzeń do zdarzeń uGUI. Dalej: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RegionSelectTests
 
 - PlayMode 8/9, wyjątek DrivingLab. Boot High identyczny SHA256 przed/po. Odczyt ścieżki po przeładowaniu domeny. Dalej: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RegionSelectTests
+
+- Obejrzano 8 PNG menu i oba kadry po zmianie. EditMode 24/25, PlayMode 8/9, GIS 77/77. Raport WYNIKI.md. Dalej na pełnym imporcie pod slotem heavy: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter StartMenuFlowTests
