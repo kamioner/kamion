@@ -7176,3 +7176,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GOTOWE: bialystok-bema. NMT 2025, 15 plików, 621843119 B, CheckOnly OK.
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
+- Pierwszych 5 kafli przeszło staging. Piaski mają 1 próbkę NoData w NMT. Preflight sprawdzi, czy jest to pojedyncza luka, którą domyka istniejąca reguła IDW.
+- Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.

@@ -22,7 +22,7 @@ from . import gugik_index as gi
 from .powiaty import powiaty_for_bbox, ring_bbox
 from .sources import (CHUNK, MANIFEST_DIR, REPO_ROOT, Downloader, atomic_output,
                       load_manifest, now_utc, sha256_of)
-from .terrain import mosaic_nodes
+from .terrain import mosaic_nodes, repair_nmt
 from .regions import REGIONS
 from .wave_inputs import regional_inputs, rows
 
@@ -314,7 +314,8 @@ def receive_packages(dl, packages):
 
 
 def audit_masks(region, records):
-    z = mosaic_nodes([REPO_ROOT / r["local_path"] for r in records["NMT"]], padded(region).bounds)
+    nmt_bounds = padded(region).bounds
+    z = mosaic_nodes([REPO_ROOT / r["local_path"] for r in records["NMT"]], nmt_bounds)
     nmt_missing = int(z.size - np.count_nonzero(np.isfinite(z)))
     with ExitStack() as stack:
         sources = [stack.enter_context(rasterio.open(REPO_ROOT / r["local_path"])) for r in records["ORTO"]]
@@ -324,7 +325,21 @@ def audit_masks(region, records):
         finally:
             for vrt in vrts:
                 vrt.close()
-    return dict(nmt_missing=nmt_missing, nmt_total=int(z.size),
+    singleton_fills = []
+    if nmt_missing:
+        from scipy import ndimage
+
+        _, count = ndimage.label(~np.isfinite(z), structure=np.ones((3, 3), dtype=bool))
+        if count == nmt_missing:
+            # The production repair accepts enclosed singletons even inside road footprints.
+            try:
+                repairs = repair_nmt(z, nmt_bounds, {r["godlo"] for r in records["NMT"]},
+                                     lambda: shapely.STRtree([]))
+            except ValueError as error:
+                print(f"[maska NMT] {error}", flush=True)
+            else:
+                singleton_fills = [r["bbox_epsg2180"][:2] for r in repairs]
+    return dict(nmt_missing=nmt_missing, nmt_total=int(z.size), nmt_singleton_fills=singleton_fills,
                 orto_missing=orto_missing, orto_total=orto_total)
 
 
@@ -351,6 +366,7 @@ def receive():
     staged = EVIDENCE / "stage.csv"
     checks = rows(staged) if staged.exists() else []
     dl = Downloader()
+    blocked = []
     for region in city_tiles():
         tile = region.id
         if tile not in selection or any(check["Region"] == tile for check in checks):
@@ -372,8 +388,10 @@ def receive():
         audit = audit_masks(region, records)
         audits[tile] = audit
         write_json(reports, audits)
-        if audit["nmt_missing"] or audit["orto_missing"]:
-            raise ValueError(f"{tile}: luki maski {audit}")
+        if audit["nmt_missing"] != len(audit["nmt_singleton_fills"]) or audit["orto_missing"]:
+            print(f"[wstrzymano] {tile}: luki maski {audit}", flush=True)
+            blocked.append(tile)
+            continue
         write_csv(folder / "cache.csv", TABLES["cache.csv"], pins)
         for name, data in (("paczki-powiatowe.csv", packages), ("arkusze.csv", rows(folder / "arkusze.csv"))):
             for entry in data:
@@ -408,6 +426,8 @@ def receive():
         run("git", "commit", "-m", f"wip(bialystok): GOTOWE {tile}")
         publish()
         print(f"GOTOWE: {tile}", flush=True)
+    if blocked:
+        raise ValueError(f"Nieodebrane maski: {blocked}")
 
 
 if __name__ == "__main__":
