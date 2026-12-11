@@ -7146,3 +7146,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 7. Po scaleniu powtórzono sondę High. Wynik 24/24, oba raporty oryginałów zachowały SHA-256 z pomiaru bazowego. Ponownie obejrzano plansze clear i overcast.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_static_audit_cli.py tests/gis/test_light_metrics_*.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` (w PowerShell najpierw rozwinąć wzorzec z `Get-ChildItem`).
+
+- Krok 8. Na scalonej gałęzi zaliczono 291 testów metryk i GIS, w tym B-505, B-592, B-658 i cztery bramki budżetowe. Log `artifacts/codex-b990-s25/dowody/pytest-gis-po-scaleniu.log`.
+- Następny krok: `git diff --name-status HEAD...main` i dołączyć nowszy wpis STATUS z main, następnie zapisać i opublikować WYNIKI.md w katalogu artefaktów zadania.
