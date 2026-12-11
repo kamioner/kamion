@@ -1,0 +1,1 @@
+- Wyciąg OSM i kontrola osi miejskich. Dalej Import-Csv research/refs-bialystok-bacieczki-polnoc/osm.csv | Group-Object id
