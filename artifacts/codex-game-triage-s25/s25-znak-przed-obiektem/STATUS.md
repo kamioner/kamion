@@ -8,4 +8,6 @@
 
 - W 81 istniejących raportach QA znaleziono 6 ograniczonych obiektów. Odtworzenie przycięcia ze stacji zapisanych wcześniej w QA potwierdziło 3 błędne kierunki na `bialystok-mickiewicza` i `dw669-wiadukt`. Korekta pomija wszystkie trzy (`audyt-kafli.log`, `delta-kafli.log`). Obejrzałem archiwalne ujęcia High clear/overcast z obu stron mostu w Tykocinie.
 - Następna komenda po EditMode `git status --short` i rozliczenie wyników Unity w `WYNIKI.md`.
-\n- Wznowienie po scaleniu main 9eadcb402 w e389b5c37. Kolejna komenda `& $wg -m pytest -q tests/gis/test_limit_signs_0307.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Wznowienie po scaleniu main 9eadcb402 w e389b5c37. Kolejna komenda `& $wg -m pytest -q tests/gis/test_limit_signs_0307.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Po scaleniu 87/87 pytest. Potwierdzono 14/14 EditMode z poprzedniego przebiegu. Brak importu High. Kolejna komenda kontrolna `git diff --stat 9eadcb402 HEAD`.
