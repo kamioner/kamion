@@ -1,0 +1,1 @@
+1. Pomiar .NET przed zmianą, 4 sekwencje po 30 min, kroki 60 s, ETA dla 601 s (WORKING_VALUE). Brak usterki. Dalej: git diff -- game/Assets/_Project/Tests/EditMode/TurnSignalAndInstrumentTests.cs po dodaniu regresji.
