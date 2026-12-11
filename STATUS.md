@@ -7118,3 +7118,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 302 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-988. Runner zapisuje `captured`, a `verify` sprawdza dotąd licznik DONE i listę plików.
 - Następny krok po przygotowaniu sondy: `pwsh -NoProfile -File artifacts/codex-b988-s25/proba.ps1 -Etap przed`.
+
+- Krok 2. Sonda bazowa na archiwalnych PNG High clear i overcast dała 16 kodów 0, w tym 12 błędnych akceptacji. Zapisano JSON obu kontroli i obu prób TIMEOUT.
+- Następny krok po wdrożeniu walidacji: `pwsh -NoProfile -File artifacts/codex-b988-s25/proba.ps1 -Etap po`.
