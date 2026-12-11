@@ -7118,3 +7118,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Zweryfikowano worktree i gałąź na bazie `951143c5c`. Przeczytano reguły, standard grafiki oraz raport rundy 302. Zakres obejmuje wyłącznie propozycje poparte próbami offline.
 - Następny krok: `git ls-files scripts tools tests` i przeszukanie centralnych raportów dla wybranych kandydatów.
+- Krok 2. Przeszukano 293 raporty rund 10–302 i zebrano wzmianki z centralnego archiwum. Po sprawdzeniu ADR 0080, 0266 i 0291 wybrano rozbieżne progi planu D3D oraz błędną dyspozycję CLI pomiaru oświetlenia. B-925 i B-683 mają osobne zakresy.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r303-s25/proba.py --out artifacts/codex-backlog-r303-s25/dowody/proba`.
