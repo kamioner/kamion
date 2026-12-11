@@ -7244,3 +7244,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - bialystok-dojlidy-kolonia — QA wykryło skrót przez Zalesie, dodano via na Suchowolca. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-kolonia-s25
 
 - bialystok-dojlidy-kolonia — Trasa 2776 m przez Suchowolca, 30 węzłów. Dalej: wgpy.cmd tools/worldgen/qa/route_obstacles.py --tiles bialystok-dojlidy-kolonia
+
+- bialystok-dojlidy-kolonia — QA szwu 0 FAIL, testy 326 zaliczonych, 5 pominiętych. Dalej: Get-Content artifacts/bialystok-dojlidy-kolonia/seam.md
