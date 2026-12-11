@@ -7136,3 +7136,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Końcowa sonda potwierdziła 18 przebiegów. Obejrzano cztery plansze High clear i overcast. Skopiowano raport z dowodami i potwierdzono SHA-256 112 plików. Unity, import i generowanie świata: 0. Kafle do odświeżenia: 0.
 - Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r304-s25/WYNIKI.md'`; po publikacji #12 zlecić B-991 i B-992 według kryteriów w raporcie.
+
+## codex-bialystok-plan-s25 — krok 1
+- Pobrano granicę PRG gminy 2061011 z oficjalnego API GUGiK.
+- Następny krok: `Get-ChildItem Data/regions/*/region.yaml` i przecięcie siatki EPSG:2180 z PRG.
