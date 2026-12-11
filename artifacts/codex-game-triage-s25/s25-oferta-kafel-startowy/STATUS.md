@@ -12,3 +12,6 @@
 
 - PlayMode przed zmianą odtworzył B-154. Tykocin: start Ready, globalna scena kafla niedostępna, widoczne oferty syntetyczne 0 zamiast 1. Wejścia i asercja w `regresja-przed.log`.
 - Następna komenda po poprawce pod slotem heavy: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter Game.Tests.CargoOfferAvailabilityTests`.
+
+- Wspólny warunek kwalifikacji opiera się na `Graph.IndexOf` i bieżącej fladze `Policy.IsUnavailable`. Cztery przypadki EditMode obejmują start, odległy kafel, region spoza grafu i źródło sesji wraz z utratą dostępności.
+- Następne komendy pod slotem heavy: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter Game.Tests.CargoOfferAvailabilityTests`, potem `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter Game.Tests.NavTripTests`.
