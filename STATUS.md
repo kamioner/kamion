@@ -7051,3 +7051,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b981-s25
 - Przegląd kodu, HANDOVER i raportu rundy 298 potwierdził otwarte B-981. Regresja odtworzyła 20/20 błędów w obu trybach CLI.
 - Następny krok po wdrożeniu walidacji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py -k node_transform_replaces_measurement`.
+- Walidacja wszystkich węzłów przed selekcją i aktualizacja ADR 0240. Regresja 20/20 po zmianie, obejmuje świeży raport i nadpisanie poprawnego wyniku.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
