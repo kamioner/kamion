@@ -8,3 +8,5 @@
 - Następna komenda pod slotem heavy: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter TurnSignalAndInstrumentTests`.
 - Cztery bramki GIS przez `wgpy.cmd` i slot heavy: 77 passed w 197,09 s (exit 0). Unity rozpoczął próbę bazową w Win64.
 - Następna komenda pod slotem heavy: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting clear -Cameras cab-dash -Width 960 -Height 540 -OutputDir artifacts/codex-game-triage-s25/s25-paliwo-na-limiterze/vqa-before-clear`.
+- Wstępny raport zawiera wyniki pomiaru offline i komplet bramek GIS. Unity importuje zależności dla pierwszego przebiegu Win64.
+- Po imporcie skrypt wykona `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter TurnSignalAndInstrumentTests` na obu wersjach.
