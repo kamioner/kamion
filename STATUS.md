@@ -7143,3 +7143,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Osiem przebiegów potwierdziło lukę w Gate 3. W obu pogodach dwa pliki dają trzy przypisania i PASS. Kontrola identycznego zrzutu w dwóch plikach daje FAIL. Sprawdzono indeks rund 10–304, bieżące testy i historię pliku.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Obejrzano PNG High clear i overcast. Testy Gate 3 i czterech bramek GIS: 714 zaliczonych, 6 pominiętych (wrapper na POSIX), kod 0.
+- Następny krok: `Get-Content artifacts/codex-backlog-r305-s25/WYNIKI.md`, skopiować raport i dowody do centralnych artefaktów i sprawdzić SHA-256.
