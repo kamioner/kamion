@@ -2,3 +2,6 @@
 
 - Baza worktree `48a16e20fd73b1d8ef07158a6e3c6cee156b8a2c`. Aktualny przy rozpoczęciu `main` miał identyczne trzy pliki zakresu. Próba .NET uruchomiła fragmenty BootMenu na danych A1–A3 i B1–B3. Powroty prowadzą na A1/B1 i wymagają łącznie 2 dodatkowych zmian odcinka przy zawijaniu.
 - Następny krok. `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-wybor-odcinka`.
+
+- Oba zakresy #12 rozwiązane z aktualnego katalogu (68/81). Starty Starosielce i S8-07 są w obu zakresach, DW678-01 jest tylko w zakresie 81. Trwa bazowy przebieg Unity po pierwszym odtworzeniu Library.
+- Następny krok. `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting overcast -Cameras cab-driver -Width 1920 -Height 1080 -OutputDir artifacts/codex-game-triage-s25/s25-wybor-odcinka/przed-overcast`.
