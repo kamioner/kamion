@@ -7156,3 +7156,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Wybrano do odtworzenia weryfikację SHA-256 w montażu i interpretację kluczy tRNS w PNG 8-bit. Sprawdzono kontrakty ADR 0010/0103, historię plików i granice wcześniejszych B-900, B-972, B-978 i B-991.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r306-s25/proba.py artifacts/codex-backlog-r306-s25/dowody/sonda`.
+
+- Krok 3. Odtworzono B-994: w 4 próbach podmiany (obie pogody, obie kolejności) montaż przypisał błędny obraz przy kodzie 0. Obejrzano plansze. Kandydat tRNS odpadł, wszystkie 8 prób z trafionym kluczem RGB8/G8 prawidłowo odrzuciło kadr. Sprawdzono 296/296 rund 10–305.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_map_audit_sheets.py tests/scripts/test_dark_accents.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
