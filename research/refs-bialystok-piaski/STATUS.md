@@ -8,3 +8,5 @@ Porównano 9 wycinków i 4 zbliżenia, opisano osie, ograniczenia i zatokę. Bud
 Następnie: Import-Csv research/refs-bialystok-piaski/punkty.csv | Where-Object node -eq 3923391801
 Dodano 2 miejsca, pomiary łuków, 11 kamer i raport. Odbiór ciężkiego zestawu pozostaje otwarty.
 Następnie lider: Get-Content research/refs-bialystok-piaski/README.md
+Kontrola wektorów wjazdu od wschodu dała zmianę kursu 88,66°. Poprawiono zaokrąglenie i format.
+Następnie: git diff --check HEAD~6 HEAD
