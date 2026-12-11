@@ -3,3 +3,6 @@
 - Próba bazowa na SHA `fc8c85a757771d099a3506e8f98b567c0b68f4c3` z przekazanego worktree. Triage `1fae0ade2` ma tę samą wersję `pavements.py` i `built_up.py`. W HANDOVER wydanie #12 czekało na odbiór. Odrębny SHA po zwolnieniu zamrożenia jest `UNVERIFIED`.
 - Skan tylko do odczytu wykazał rozbieżność na rzeczywistym łańcuchu `c:w1426780851:13115765885-13115765892` w Knyszynie. Strefa zaczyna się na `s=112,5 m`, podczas gdy w oknie ±30 m stary generator nie emituje żadnego chodnika. Log zawiera wejściowe identyfikatory i sumy dla trzech regionów.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_pavements_0237.py -k implied` po dopisaniu prób regresji na granicy.
+
+- Regresja na starym generatorze `4 failed, 1 passed`. Przy znaku D‑42 z kierunkiem wschodnim i granicą między stacjami brakło 278 aktywnych stacji po lewej dla każdej orientacji łańcucha. Zapisano również profil z NMT oraz geometrię P-10 na obu kaflach.
+- Następny krok po podłączeniu `Zone.at` `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_pavements_0237.py tests/gis/test_knyszyn_sidewalks_d38.py`.

@@ -1,0 +1,84 @@
+FFFF.                                                                    [100%]
+================================== FAILURES ===================================
+_ test_implied_sidewalk_stops_at_mapped_boundary_between_stations[None-False] _
+tests\gis\test_pavements_0237.py:76: in test_implied_sidewalk_stops_at_mapped_boundary_between_stations
+    np.testing.assert_array_equal(chain.side["L"]["walk"], inside)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 278 / 481 (57.8%)
+E   First 5 mismatches are at indices:
+E    [203]: False (ACTUAL), True (DESIRED)
+E    [204]: False (ACTUAL), True (DESIRED)
+E    [205]: False (ACTUAL), True (DESIRED)
+E    [206]: False (ACTUAL), True (DESIRED)
+E    [207]: False (ACTUAL), True (DESIRED)
+E    ACTUAL: array([False, False, False, False, False, False, False, False, False,
+E          False, False, False, False, False, False, False, False, False,
+E          False, False, False, False, False, False, False, False, False,...
+E    DESIRED: array([False, False, False, False, False, False, False, False, False,
+E          False, False, False, False, False, False, False, False, False,
+E          False, False, False, False, False, False, False, False, False,...
+_ test_implied_sidewalk_stops_at_mapped_boundary_between_stations[None-True] __
+tests\gis\test_pavements_0237.py:76: in test_implied_sidewalk_stops_at_mapped_boundary_between_stations
+    np.testing.assert_array_equal(chain.side["L"]["walk"], inside)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 278 / 481 (57.8%)
+E   First 5 mismatches are at indices:
+E    [0]: False (ACTUAL), True (DESIRED)
+E    [1]: False (ACTUAL), True (DESIRED)
+E    [2]: False (ACTUAL), True (DESIRED)
+E    [3]: False (ACTUAL), True (DESIRED)
+E    [4]: False (ACTUAL), True (DESIRED)
+E    ACTUAL: array([False, False, False, False, False, False, False, False, False,
+E          False, False, False, False, False, False, False, False, False,
+E          False, False, False, False, False, False, False, False, False,...
+E    DESIRED: array([ True,  True,  True,  True,  True,  True,  True,  True,  True,
+E           True,  True,  True,  True,  True,  True,  True,  True,  True,
+E           True,  True,  True,  True,  True,  True,  True,  True,  True,...
+_ test_implied_sidewalk_stops_at_mapped_boundary_between_stations[yes-False] __
+tests\gis\test_pavements_0237.py:76: in test_implied_sidewalk_stops_at_mapped_boundary_between_stations
+    np.testing.assert_array_equal(chain.side["L"]["walk"], inside)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 278 / 481 (57.8%)
+E   First 5 mismatches are at indices:
+E    [203]: False (ACTUAL), True (DESIRED)
+E    [204]: False (ACTUAL), True (DESIRED)
+E    [205]: False (ACTUAL), True (DESIRED)
+E    [206]: False (ACTUAL), True (DESIRED)
+E    [207]: False (ACTUAL), True (DESIRED)
+E    ACTUAL: array([False, False, False, False, False, False, False, False, False,
+E          False, False, False, False, False, False, False, False, False,
+E          False, False, False, False, False, False, False, False, False,...
+E    DESIRED: array([False, False, False, False, False, False, False, False, False,
+E          False, False, False, False, False, False, False, False, False,
+E          False, False, False, False, False, False, False, False, False,...
+__ test_implied_sidewalk_stops_at_mapped_boundary_between_stations[yes-True] __
+tests\gis\test_pavements_0237.py:76: in test_implied_sidewalk_stops_at_mapped_boundary_between_stations
+    np.testing.assert_array_equal(chain.side["L"]["walk"], inside)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   Mismatched elements: 278 / 481 (57.8%)
+E   First 5 mismatches are at indices:
+E    [0]: False (ACTUAL), True (DESIRED)
+E    [1]: False (ACTUAL), True (DESIRED)
+E    [2]: False (ACTUAL), True (DESIRED)
+E    [3]: False (ACTUAL), True (DESIRED)
+E    [4]: False (ACTUAL), True (DESIRED)
+E    ACTUAL: array([False, False, False, False, False, False, False, False, False,
+E          False, False, False, False, False, False, False, False, False,
+E          False, False, False, False, False, False, False, False, False,...
+E    DESIRED: array([ True,  True,  True,  True,  True,  True,  True,  True,  True,
+E           True,  True,  True,  True,  True,  True,  True,  True,  True,
+E           True,  True,  True,  True,  True,  True,  True,  True,  True,...
+=========================== short test summary info ===========================
+FAILED tests/gis/test_pavements_0237.py::test_implied_sidewalk_stops_at_mapped_boundary_between_stations[None-False]
+FAILED tests/gis/test_pavements_0237.py::test_implied_sidewalk_stops_at_mapped_boundary_between_stations[None-True]
+FAILED tests/gis/test_pavements_0237.py::test_implied_sidewalk_stops_at_mapped_boundary_between_stations[yes-False]
+FAILED tests/gis/test_pavements_0237.py::test_implied_sidewalk_stops_at_mapped_boundary_between_stations[yes-True]
+4 failed, 1 passed, 47 deselected in 5.13s
