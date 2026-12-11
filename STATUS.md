@@ -7236,3 +7236,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - bialystok-dojlidy-kolonia — Scalono main, CheckOnly 15 plików 599417755 B. Dalej: pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-dojlidy-kolonia -Root .
 
 - bialystok-dojlidy-kolonia — Staging i indeks SHA offline gotowe. Dalej: wgpy.cmd tools/worldgen/build_region.py --region bialystok-dojlidy-kolonia --offline-index
+
+- bialystok-dojlidy-kolonia — NMT 2025, graf i 8 punktów szwu. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-kolonia-s25
