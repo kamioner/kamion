@@ -6991,3 +6991,21 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b975-s25/dowody/porownanie.log`, obejrzenie PNG i publikacja WYNIKI.md w katalogu artefaktów.
 - Obejrzano cztery porównania High clear/overcast i oba wycinki paneli. Raport oraz dowody opublikowano centralnie. Zweryfikowano 171/171 SHA-256 i 17/17 odsyłaczy. Świeże Unity i player #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b975-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b975-s25` i kontrola High clear/overcast według raportu.
+
+### codex-b976-s25
+- Raport rundy 295, HANDOVER, raporty centralne, historia kodu i ADR 0103 potwierdzają otwarte B-976. Walidator struktury PNG działa w innych narzędziach, a Gate 3 opierał się na dekoderze klatek.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b976-s25/proba.py --archive C:/Users/matma/Documents/Claude/kamion/artifacts --output artifacts/codex-b976-s25/dowody/przed --expect current`.
+- Sonda przed zmianą dała PASS / 0 dla 8/8 uszkodzonych PNG i 4/4 poprawnych kontroli High clear i overcast. Testy regresji obejmują podstawowy panel, dodatkowe ujęcie oraz plik bez dopasowania.
+- Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_editor_renders.py tests/gate3/test_frame_exposure.py -k 'unreadable_editor_render or unreadable_phone_capture'`.
+- Gate 3 używa wspólnego walidatora struktury po odczycie PNG, przed utworzeniem panelu, pomiarem ekspozycji i porównaniem RGB. ADR 0103 opisuje zachowanie raportu.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Gate 3, wspólny walidator PNG i cztery bramki GIS zakończyły się kodem 0: 788 zaliczonych, 6 pominiętych. Obejrzano zachowane plansze przed zmianą dla High clear i overcast.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b976-s25/porownaj.py artifacts/codex-b976-s25/dowody`.
+- Powtórzenie sondy High clear i overcast dało 8/8 FAIL / 1 dla uszkodzonych PNG i 4/4 PASS / 0 dla kontroli. Pomiary poprawnych klatek, 4/4 plansze kontrolne i 12/12 plansz drugiej kamery są identyczne. Obejrzano cztery porównania.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`.
+- Audio przez skrypt rundy 16 zaliczyło 726/726, kod 0. Zgłoszono jedno ostrzeżenie Welcha przy krótkiej próbce testowej.
+- Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+- Perf z katalogu `tools/perf` zaliczyło 298/298, kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -v -p no:cacheprovider tests/gate3/test_frame_exposure.py -k 'unmatched and (missing-iend or iend-crc)'` i publikacja reprezentatywnych raportów.
+- Regresja zrzutu bez dopasowania zaliczyła 4/4 prób, w tym oba ponowienia po PASS. WYNIKI.md z planszami przed i po oraz raporty zapisano centralnie. Zweryfikowano 191/191 SHA-256 i 18/18 odsyłaczy. Świeże Unity i player #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b976-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b976-s25` i kontrola High clear/overcast według raportu.

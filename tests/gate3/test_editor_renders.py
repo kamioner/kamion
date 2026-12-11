@@ -521,8 +521,13 @@ def test_audit_input_with_complete_editor_renders(tmp_path, valid_audit, case, a
 
 @pytest.mark.parametrize("lights", ["clear,overcast", "overcast,clear"], ids=["tile", "primary"])
 @pytest.mark.parametrize("reuse_output", [False, True], ids=["fresh", "after-pass"])
+@pytest.mark.parametrize("damage, diagnosis", [
+    ("truncated", "truncated"),
+    ("missing-iend", "missing PNG IEND chunk"),
+    ("iend-crc", "PNG IEND chunk CRC mismatch"),
+])
 @pytest.mark.usefixtures("valid_audit")
-def test_truncated_editor_render_produces_fresh_evidence(tmp_path, lights, reuse_output):
+def test_unreadable_editor_render_produces_fresh_evidence(tmp_path, lights, reuse_output, damage, diagnosis):
     region = tmp_path / "Data/Regions/test"
     region.mkdir(parents=True)
     (region / "gate3_cameras.json").write_text('{"cameras": [{"id": "Route_A"}]}', encoding="utf-8")
@@ -549,13 +554,23 @@ def test_truncated_editor_render_produces_fresh_evidence(tmp_path, lights, reuse
         assert "Overall: **PASS**" in report_md.read_text(encoding="utf-8")
         (tmp_path / "sheet-pass.png").write_bytes(sheet.read_bytes())
 
-    overcast.write_bytes(overcast.read_bytes()[:45])
+    data = overcast.read_bytes()
+    if damage == "truncated":
+        overcast.write_bytes(data[:45])
+    else:
+        damaged = data[:-12] if damage == "missing-iend" else data[:-1] + bytes([data[-1] ^ 1])
+        overcast.write_bytes(damaged)
+        with Image.open(overcast) as image:
+            assert image.getpixel((0, 0)) == overcast_color
     cli = subprocess.run(cmd, capture_output=True, text=True, check=False)
     assert cli.returncode == 1, cli.stderr
     assert "Traceback" not in cli.stderr
     result = json.loads(report_json.read_text(encoding="utf-8"))
     assert result["overall"] == "FAIL"
     assert result["checks"]["editor_renders_complete"]["verdict"] == "PASS"
+    assert result["checks"]["editor_renders_complete"]["rendered"] == 2
+    assert result["checks"]["editor_weather_pairs"]["pairs_checked"] == 0
+    assert result["sheets"]["Route_A"]["editor_renders"] == 2
     exposure = result["checks"]["frame_exposure"]
     assert exposure["verdict"] == "FAIL"
     assert exposure["frames_checked"] == 2
@@ -563,7 +578,8 @@ def test_truncated_editor_render_produces_fresh_evidence(tmp_path, lights, reuse
     failure, = exposure["failing"]
     assert failure["frame"] == "editor High-overcast Route_A"
     assert failure["path"] == str(overcast)
-    assert "truncated" in failure["error"]
+    assert diagnosis in failure["error"]
+    assert failure["p50"] is None and failure["dark_frac"] is None
     report = report_md.read_text(encoding="utf-8")
     assert "Overall: **FAIL**" in report
     assert failure["frame"] in report and failure["path"] in report and failure["error"] in report

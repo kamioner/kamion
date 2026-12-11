@@ -152,10 +152,12 @@ def test_phone_frames_with_same_basename(tmp_path, first, second, encoding):
         assert "phone a/road.png, phone b/road.png" in report
 
 
-@pytest.mark.parametrize("capture", ["a", "b"], ids=["first", "second"])
+@pytest.mark.parametrize("capture", ["a", "b", "extra"], ids=["first", "second", "unmatched"])
 @pytest.mark.parametrize("damage, diagnosis", [
     ("truncated", "image file is truncated"),
     ("unrecognized", "cannot identify image file"),
+    ("missing-iend", "missing PNG IEND chunk"),
+    ("iend-crc", "PNG IEND chunk CRC mismatch"),
 ])
 @pytest.mark.parametrize("retry", [False, True], ids=["fresh", "after-pass"])
 @pytest.mark.usefixtures("valid_audit")
@@ -170,7 +172,7 @@ def test_unreadable_phone_capture_refreshes_report(tmp_path, capture, damage, di
         frame(render, value)
     phone = tmp_path / "phone"
     for folder, value in [("a", 145), ("b", 190)]:
-        path = phone / folder / "route-a.png"
+        path = phone / folder / ("dashboard.png" if capture == "extra" and folder == "b" else "route-a.png")
         path.parent.mkdir(parents=True)
         frame(path, value)
 
@@ -188,7 +190,7 @@ def test_unreadable_phone_capture_refreshes_report(tmp_path, capture, damage, di
     else:
         assert not any(path.exists() for path in (json_path, md_path, sheet_path))
 
-    relative = f"{capture}/route-a.png"
+    relative = "b/dashboard.png" if capture == "extra" else f"{capture}/route-a.png"
     damaged = phone / relative
     data = damaged.read_bytes()
     if damage == "truncated":
@@ -196,8 +198,13 @@ def test_unreadable_phone_capture_refreshes_report(tmp_path, capture, damage, di
         damaged.write_bytes(data[:data.index(b"IDAT") + 6])
         with PIL.open(damaged) as image, pytest.raises(OSError, match=diagnosis):
             image.load()
-    else:
+    elif damage == "unrecognized":
         damaged.write_bytes(b"not an image")
+    else:
+        payload = data[:-12] if damage == "missing-iend" else data[:-1] + bytes([data[-1] ^ 1])
+        damaged.write_bytes(payload)
+        with PIL.open(damaged) as image:
+            assert image.getpixel((0, 0)) == ((145,) * 3 if capture == "a" else (190,) * 3)
 
     cli = subprocess.run(args, capture_output=True, text=True, check=False)
     assert cli.returncode == 1, cli.stdout + cli.stderr
@@ -211,15 +218,17 @@ def test_unreadable_phone_capture_refreshes_report(tmp_path, capture, damage, di
     assert exposure["frames_checked"] == 4
     assert exposure["failing_count"] == 1
     failure, = exposure["failing"]
-    assert failure["cameras"] == [camera]
+    assert failure["cameras"] == ([] if capture == "extra" else [camera])
     assert failure["relative_path"] == relative
     assert failure["frame"] == f"phone {relative}"
     assert diagnosis in failure["error"]
+    assert failure["p50"] is None and failure["dark_frac"] is None
     unique = checks["unique_phone_frames"]
     assert unique["verdict"] == "FAIL"
     assert unique["frames_checked"] == 1
     assert unique["duplicate_groups"] == 0
     assert unique["read_errors"] == [{"path": relative, "error": failure["error"]}]
+    assert len(result["sheets"][camera]["phone"]) == (1 if capture == "extra" else 2)
     assert sum(row["ok"] for row in exposure["worst_p50"]) == 3
     report = md_path.read_text(encoding="utf-8")
     assert "Overall: **FAIL**" in report

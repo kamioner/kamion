@@ -160,6 +160,14 @@ JSON and Markdown list each group's tier, dimensions, and each frame's camera,
 lighting, and relative path. The frames retain their panels and remain in the
 presence, exposure, and weather-pair measurements.
 
+Before using a required editor render or a phone capture as evidence, Gate 3
+checks the structure of PNG frames with the shared chunk validator. This applies
+to captures without a matching camera ID as well. A structural error marks the
+frame unreadable in JSON and Markdown, with its path and cause. Sheets use the
+unreadable-frame panel when they would otherwise show that frame. Presence
+counts still include the delivered files, and unreadable frames have no exposure
+measurements or RGB signatures. JPEG captures continue through the decoder.
+
 ## Licences, coverage and consequences
 
 Every photo is recorded in `docs/refs/sbs-gate3-attribution.md`, linked by LICENSES
