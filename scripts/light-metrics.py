@@ -303,6 +303,12 @@ def scan(dirs, top):
             print(f"  median grass_sat = {np.median(gs):.1f} (n={len(gs)}), grass_sigma = {np.median(gg) if gg else float('nan'):.1f} (n={len(gg)})")
 
 
+def nonempty_path(value):
+    if not value:
+        raise argparse.ArgumentTypeError("expected a non-empty path")
+    return value
+
+
 def main(argv):
     parser = argparse.ArgumentParser(
         description="Measure world lighting in rendered frames or scan photos for overcast candidates.",
@@ -312,9 +318,9 @@ def main(argv):
     mode = parser.parse_args(argv[:1]).mode
 
     mode_parser = argparse.ArgumentParser(prog=f"{parser.prog} {mode}", allow_abbrev=False)
-    mode_parser.add_argument("dirs", metavar="directory", nargs="+")
+    mode_parser.add_argument("dirs", metavar="directory", nargs="+", type=nonempty_path)
     if mode == "frames":
-        mode_parser.add_argument("--json", metavar="PATH")
+        mode_parser.add_argument("--json", metavar="PATH", type=nonempty_path)
         mode_parser.add_argument("--require-same-cameras", action="store_true")
         mode_parser.add_argument("--require-sky", action="store_true")
         mode_parser.add_argument("--require-opaque", action="store_true")

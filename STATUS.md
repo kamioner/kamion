@@ -7137,3 +7137,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Po poprawce potwierdzono 24/24 spodziewane wyniki, w tym 18 błędów użycia z kodem 2 i zachowaniem raportu. SHA-256 obu raportów oryginałów są identyczne przed i po.
 - Następny krok po testach: `Get-Content artifacts/codex-b990-s25/dowody/pytest-*-kod.txt`.
+
+- Krok 5. Kontrola parsera objęła również puste ścieżki przekazane jawnie, np. `--json=`. Mają dawać kod 2 jak przy braku wartości.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py`.
