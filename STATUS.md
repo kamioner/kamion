@@ -7166,3 +7166,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zapisano kontrolny ciąg trunk Zabłudowska–Szosa Zabłudowska, dwa punkty via, cztery kamery i pięć kadrów ortofoto. Północ i wschód mają dokładne końce z grafu, a dojazdy i aktualne ograniczenia wymagają odbioru.
 - Następny krok `pwsh -NoProfile -File artifacts/bialystok-dojlidy-zabludowska/build-world-offline.ps1`.
+
+- Krok 4. Zmierzono 24 wyjścia, oba pola PRG i dojazdy do placów na ortofoto. Bieżące OSM podaje 11,5 t nacisku osi na 10 kontrolowanych wayach trunk. `edge_closures_check` wykazał 0 par podejrzanych przed ResolveClosures. Oba zdjęcia kontrolne obejrzano.
+- Następny krok `pwsh -NoProfile -File artifacts/bialystok-dojlidy-zabludowska/build-world-offline.ps1`. Pierwszy przebieg jest już w kolejce heavy.
