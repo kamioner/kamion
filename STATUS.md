@@ -7159,3 +7159,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## tile-bialystok-starosielce-zachod-s25
 - Krok 1. Przeczytano reguły, receptę i ADR 0206/0208/0219/0314. Odtworzono podplan NMT 2022 z gałęzi ingest dla Starosielc Zachód. CheckOnly potwierdził 15 plików i 610 239 379 B.
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-starosielce-zachod/stage-private.ps1`, następnie `wgpy.cmd -B tools/worldgen/build_region.py --region bialystok-starosielce-zachod --offline-index`.
+
+- Krok 2. Staging prywatny przeszedł dla 15 plików. Indeks offline zweryfikowany. build_region ukończony w 165,60 s. 442 węzły, 492 krawędzie, 1876 budynków, Z 127,61 m. Orto 8192² i NMT 2049² bez braków.
+- Następny krok: `wgpy.cmd -B tools/worldgen/roads/build_world.py --region bialystok-starosielce-zachod --check-route` pod slotem heavy, po zapisaniu autorskich końców trasy i punktów QA.
