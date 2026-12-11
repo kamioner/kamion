@@ -17,3 +17,4 @@
 - Wznowienie, merge main 837fc0bbc w d8b5ee34e. W poprzednim PlayMode bramka otwarta, lecz probe przy 0% przekroczył 5 s. Dalej git diff -- game i korekta przejęcia sceny startowej.
 - Reset fromStartScene po odbiorze sceny addytywnej. Test symuluje powrót kafla, liczy dzierżawę i czas kolejki do 20 s WORKING_VALUE. Dalej pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter Game.Tests.WorldStreamingPlayModeTests pod slotem heavy.
 - PlayMode Win64 3 PASS, 4 pominięte bez DK65. Dalej pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter Game.Tests.StreamingWorkSchedulingTests
+- EditMode 18/18 PASS. Dalej pwsh scripts/visual-qa.ps1 -Scene Boot -Pc -BuildTarget Win64 -Tier High -Lighting clear -OutputDir $d/final-clear oraz overcast
