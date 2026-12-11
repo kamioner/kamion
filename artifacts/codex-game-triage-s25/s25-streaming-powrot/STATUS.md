@@ -18,3 +18,4 @@
 - Reset fromStartScene po odbiorze sceny addytywnej. Test symuluje powrót kafla, liczy dzierżawę i czas kolejki do 20 s WORKING_VALUE. Dalej pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter Game.Tests.WorldStreamingPlayModeTests pod slotem heavy.
 - PlayMode Win64 3 PASS, 4 pominięte bez DK65. Dalej pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter Game.Tests.StreamingWorkSchedulingTests
 - EditMode 18/18 PASS. Dalej pwsh scripts/visual-qa.ps1 -Scene Boot -Pc -BuildTarget Win64 -Tier High -Lighting clear -OutputDir $d/final-clear oraz overcast
+- VQA Boot High przed i po identyczne, widać planszę kontrolną bez UI. Dalej wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
