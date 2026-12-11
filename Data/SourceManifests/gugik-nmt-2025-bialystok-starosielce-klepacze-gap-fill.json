@@ -1,0 +1,38 @@
+{
+  "id": "gugik-nmt-2025-bialystok-starosielce-klepacze-gap-fill",
+  "name": "NMT 2025 tylko w lukach podstawowego NMT 2022 Klepacz",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "NMT",
+  "region": "bialystok-starosielce-klepacze",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelTerenuEVRF2007/WFS/Skorowidze",
+  "format": "ARC/INFO ASCII GRID",
+  "crs": "EPSG:2180 (PL-1992)",
+  "vertical_crs": "PL-EVRF2007-NH (EPSG:9651 EVRF2007-PL height); compound EPSG:2180+9651",
+  "resolution_m": 1.0,
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "used_by": [
+    "tools/worldgen/build_region.py --region bialystok-starosielce-klepacze --offline-index"
+  ],
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/83271/83271_1746296_N-34-107-C-a-4-1.asc",
+      "godlo": "N-34-107-C-a-4-1",
+      "akt_data": "2025-04-18",
+      "akt_rok": "2025",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.09",
+      "blad_sr_syt": "0.15",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2025-11-19",
+      "size_bytes": 37306272,
+      "local_path": "Data/raw/gugik/gugik-nmt-2025-d67-etap1/83271_1746296_N-34-107-C-a-4-1.asc",
+      "sha256": "310355605df760ed6e206f94a0f63eb46a272e307e95964e678d0878b459202e",
+      "downloaded_utc": "2026-11-30T15:32:56+01:00"
+    }
+  ]
+}

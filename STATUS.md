@@ -7225,3 +7225,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GOTOWE: bialystok-bacieczki-lence. NMT 2025, 12 plików, 471395725 B, CheckOnly OK.
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
+- Leńce przeszły staging. Dla Klepacz dodano pin NMT 2022 z arkuszem zastępczym 2025 tylko w lukach. Lokalny pomiar wykazał 719 próbek z zapasu i jedną pozostałą lukę do odbioru regułą IDW.
+- Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.

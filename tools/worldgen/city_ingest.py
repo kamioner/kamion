@@ -23,8 +23,8 @@ from . import gugik_index as gi
 from .powiaty import powiaty_for_bbox, ring_bbox
 from .sources import (CHUNK, MANIFEST_DIR, REPO_ROOT, Downloader, atomic_output,
                       load_manifest, now_utc, sha256_of)
-from .terrain import mosaic_nodes, repair_nmt
-from .regions import REGIONS
+from .terrain import fill_nmt_from_sheets, mosaic_nodes, repair_nmt
+from .regions import REGIONS, source_pins
 from .wave_inputs import regional_inputs, rows
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -318,6 +318,12 @@ def audit_masks(region, records):
     nmt_bounds = padded(region).bounds
     z = mosaic_nodes([REPO_ROOT / r["local_path"] for r in records["NMT"]], nmt_bounds)
     nmt_missing = int(z.size - np.count_nonzero(np.isfinite(z)))
+    fallback_id = source_pins(region.id).get("nmt_fallback_manifest")
+    fallback_fills = 0
+    if fallback_id:
+        paths = [cache_record(record) for record in load_manifest(fallback_id)["files"]]
+        fallback_fills = fill_nmt_from_sheets(z, nmt_bounds, paths)
+    remaining = nmt_missing - fallback_fills
     with ExitStack() as stack:
         sources = [stack.enter_context(rasterio.open(REPO_ROOT / r["local_path"])) for r in records["ORTO"]]
         vrts = []
@@ -327,11 +333,11 @@ def audit_masks(region, records):
             for vrt in vrts:
                 vrt.close()
     singleton_fills = []
-    if nmt_missing:
+    if remaining:
         from scipy import ndimage
 
         _, count = ndimage.label(~np.isfinite(z), structure=np.ones((3, 3), dtype=bool))
-        if count == nmt_missing:
+        if count == remaining:
             # The production repair accepts enclosed singletons even inside road footprints.
             try:
                 repairs = repair_nmt(z, nmt_bounds, {r["godlo"] for r in records["NMT"]},
@@ -340,7 +346,8 @@ def audit_masks(region, records):
                 print(f"[maska NMT] {error}", flush=True)
             else:
                 singleton_fills = [r["bbox_epsg2180"][:2] for r in repairs]
-    return dict(nmt_missing=nmt_missing, nmt_total=int(z.size), nmt_singleton_fills=singleton_fills,
+    return dict(nmt_missing=nmt_missing, nmt_total=int(z.size), nmt_fallback_fills=fallback_fills,
+                nmt_singleton_fills=singleton_fills,
                 orto_missing=orto_missing, orto_total=orto_total)
 
 
@@ -389,7 +396,8 @@ def receive():
         audit = audit_masks(region, records)
         audits[tile] = audit
         write_json(reports, audits)
-        if audit["nmt_missing"] != len(audit["nmt_singleton_fills"]) or audit["orto_missing"]:
+        if (audit["nmt_missing"] != audit["nmt_fallback_fills"] + len(audit["nmt_singleton_fills"])
+                or audit["orto_missing"]):
             print(f"[wstrzymano] {tile}: luki maski {audit}", flush=True)
             blocked.append(tile)
             continue

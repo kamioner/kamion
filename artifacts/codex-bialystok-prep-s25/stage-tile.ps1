@@ -91,6 +91,17 @@ $records = @(
         if (!$files) { throw "Pusta paczka $($package.paczka) $($package.teryt)." }
         $files
     }
+    $authored = Join-Path $rootPath "Data/Regions/$Region/sources.authored.json"
+    if (Test-Path -LiteralPath $authored -PathType Leaf) {
+        $pin = (Get-Content -LiteralPath $authored -Raw | ConvertFrom-Json -AsHashtable)['pins']
+        if ($pin -and $pin['nmt_fallback_manifest']) {
+            $fallback = Read-Manifest $pin['nmt_fallback_manifest']
+            if ($fallback.product -ne 'NMT' -or !$fallback.files) {
+                throw "$($Region): nieprawidłowy manifest zapasowy NMT."
+            }
+            $fallback.files
+        }
+    }
     Read-Manifest 'osm-geofabrik-podlaskie'
 )
 
