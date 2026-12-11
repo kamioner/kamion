@@ -278,6 +278,57 @@ def write_panel_library(path, panels):
     path.write_bytes(glb_bytes(layout, binary))
 
 
+@pytest.mark.parametrize("check", [False, True], ids=["normal", "check"])
+@pytest.mark.parametrize("mesh_indices", [(0, 1), (1, 0), (0, 0)],
+                         ids=["different", "reversed", "shared"])
+def test_duplicate_lod0_name_replaces_measurement(tmp_path, monkeypatch, capsys, check, mesh_indices):
+    source = tmp_path / "props.glb"
+    output = tmp_path / "report.json"
+    write_panel_library(source, [("plate_probe", 1, 0, 1), ("plate_other", 1, 0, 2),
+                                 ("plate_anchor", 1, 0, 1)])
+    layout, binary = thin_shadow_audit.load_glb(source)
+    args = ["audit", "--glb", str(source), "--out", str(output)] + (["--check"] if check else [])
+    monkeypatch.setattr(sys, "argv", args + ["--only", "plate_"])
+    assert thin_shadow_audit.main() == 0
+    before = json.loads(output.read_bytes())
+    assert [row["name"] for row in before["prototypes"]] == ["plate_probe", "plate_other", "plate_anchor"]
+    capsys.readouterr()
+
+    layout["nodes"] = [
+        {"name": "plate_anchor", "mesh": 2},
+        {"name": "plate_probe", "mesh": mesh_indices[0]},
+        {"name": "plate_probe"},  # A meshless node does not participate.
+        {"name": "plate_probe", "mesh": mesh_indices[1]},
+        {"name": "plate_anchor.lod1", "mesh": 2},
+        {"name": "plate_anchor.lod1", "mesh": 2},
+    ]
+    source.write_bytes(glb_bytes(layout, binary))
+    with monkeypatch.context() as guards:
+        def unexpected_decode(*args):
+            pytest.fail("duplicate name must fail before decoding geometry")
+
+        guards.setattr(thin_shadow_audit, "triangle_positions", unexpected_decode)
+        with pytest.raises(SystemExit) as exc:
+            thin_shadow_audit.main()
+    assert exc.value.code == 2
+    captured = capsys.readouterr()
+    diagnostic = "duplicate LOD0 node name 'plate_probe': nodes 1 and 3"
+    assert captured.out == ""
+    assert str(source) in captured.err
+    assert diagnostic in captured.err
+    report = json.loads(output.read_bytes())
+    assert report["measurement_status"] == "no_measurement"
+    assert report["empty_reason"] == "invalid_glb"
+    assert report["prototypes"] == []
+    assert report["error"] == diagnostic
+    assert report["glb"] == str(source)
+    assert report["only"] == "plate_"
+
+    monkeypatch.setattr(sys, "argv", args + ["--only", "plate_anchor"])
+    assert thin_shadow_audit.main() == 0
+    assert json.loads(output.read_bytes())["prototypes"] == before["prototypes"][-1:]
+
+
 @pytest.mark.parametrize(
     "dimensions, status, samples, first, resolved, code",
     [

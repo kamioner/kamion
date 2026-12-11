@@ -7143,3 +7143,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa potwierdziła sześć zaliczonych przebiegów z kolizją (3 warianty, oba tryby). Każdy opublikował dwa wiersze z jednym ID. Kontrole dały kod 0 i dwa wiersze. Zapisano JSON w artefaktach zadania.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py`.
+
+- Krok 3. Dodano sprawdzanie nazw wybranych węzłów przed dekodowaniem, sześć regresji zastępowania raportu oraz opis w ADR 0240.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
