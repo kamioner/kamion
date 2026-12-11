@@ -1,0 +1,563 @@
+{
+  "bbox": [
+    783115,
+    589055,
+    785163,
+    591103
+  ],
+  "origin": {
+    "x": 784139.0,
+    "y": 590079.0,
+    "z": 138.97,
+    "note": "floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)"
+  },
+  "manifest_sha256": {
+    "osm-geofabrik-podlaskie": "dc6d5828b063d6b395b7b071e0a4674d61ce74649bcc739ed5ef375374684a90",
+    "wave-offline-nmt-bialystok-dojlidy-stoczni": "c7e5c1d8d5a4c187453ccc55f0f748c408cbcc5390f1d9c39a0e7b3fc01a29db",
+    "wave-offline-orto-bialystok-dojlidy-stoczni": "2e65f6ba3a14013fe9cd622348a38aa81209ad7bea174012b76979b5bfc61cf7",
+    "gugik-bdot10k-2061": "a8f0f31b701953f8718d55592c817a8d737d74ed9ef42ad9136d190e0d9fe303",
+    "gugik-lod1-2024-2061": "da3a0e254a8e4076d29469a92a167e18b8b769d80560eafe99f50ef3a8aebb7b",
+    "gugik-lod2-2017-2061": "e33f858b3afcd65150b12b7eaf990c8da4fd02e5891210f53f0bed24ad3ad2d5",
+    "gugik-bdot10k-2002": "550a4ca928a47b0cdd25282a46ee71f8973fcb1f3fedca850a48508253edf143",
+    "gugik-lod1-2024-2002": "f1e73b0d1556eba660c75c3fe6340b8674b78b7d9f22d7495a9f3d12d441098d",
+    "gugik-lod2-2017-2002": "e6805b9986e80e66df4a55d0173e1cf65f002614bb49daece804d913421a9842"
+  },
+  "ortho": {
+    "size": [
+      8192,
+      8192
+    ],
+    "bytes": 15815948,
+    "missing_pixels": 0,
+    "sha256": "8b2005b3c372f9eff12fcd20aa055fbd2e289e903ffa58f14b68a796dbc4ae49"
+  },
+  "terrain": {
+    "bbox": [
+      783115.0,
+      589055.0,
+      785163.0,
+      591103.0
+    ],
+    "encoding": {
+      "decode": "z_m = offset_m + value * scale_m_per_unit",
+      "dtype": "uint16 little-endian",
+      "file": "Data/raw/derived/bialystok-dojlidy-stoczni/heightmap_2049.r16",
+      "offset_m": 132.0,
+      "quantisation_step_mm": 0.3662,
+      "scale_m_per_unit": 0.0003662165255207141,
+      "span_m": 24.0
+    },
+    "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+    "missing_samples": 0,
+    "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+    "samples": [
+      2049,
+      2049
+    ],
+    "sampling": "exact: tile nodes coincide with NMT cell centres (xllcenter at integer metres); no interpolation",
+    "sha256_r16": "b13bb69810eb5485a98522c0b75458ba472b01e80b97eb77a368d2b64192f0dd",
+    "source_crs": "EPSG:2180",
+    "source_manifest": "wave-offline-nmt-bialystok-dojlidy-stoczni",
+    "spacing_m": 1.0,
+    "stats_m": {
+      "max": 154.65,
+      "mean": 144.103,
+      "min": 133.1
+    },
+    "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+  },
+  "graph": {
+    "nodes": 174,
+    "edges": 190,
+    "length_m": 20120.33
+  },
+  "buildings": {
+    "count": 690,
+    "height_sources": {
+      "bdot10k_storeys": 136,
+      "gugik_lod1_2024": 494,
+      "osm_levels": 19,
+      "default": 41
+    }
+  },
+  "boundary": {
+    "W": [
+      {
+        "en": [
+          783115.0,
+          590290.898
+        ],
+        "z_nmt_m": 140.66,
+        "node": "Bw1302100395:2203723212-12059913866:0e",
+        "edge": "w1302100395:2203723212-12059913866",
+        "end": "to",
+        "way": 1302100395,
+        "name": "Ordynacka",
+        "class": "residential",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2,
+          "width": 5.0
+        }
+      },
+      {
+        "en": [
+          783115.0,
+          589987.614
+        ],
+        "z_nmt_m": 142.76,
+        "node": "Bw210283797:2203723211-2075991253:0s",
+        "edge": "w210283797:2203723211-2075991253",
+        "end": "from",
+        "way": 210283797,
+        "name": "Jachtowa",
+        "class": "residential",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2,
+          "width": 3.0
+        }
+      },
+      {
+        "en": [
+          783115.0,
+          589778.492
+        ],
+        "z_nmt_m": 144.4,
+        "node": "Bw210488456:2203723208-8875849720:0s",
+        "edge": "w210488456:2203723208-8875849720",
+        "end": "from",
+        "way": 210488456,
+        "name": "Zabłudowska",
+        "class": "trunk",
+        "attributes": {
+          "maxaxleload": "11.5",
+          "oneway": "no",
+          "lanes": 2,
+          "width": 10.0
+        }
+      },
+      {
+        "en": [
+          783115.0,
+          589527.51
+        ],
+        "z_nmt_m": 151.44,
+        "node": "Bw347897304:5906196936-2076000643:0s",
+        "edge": "w347897304:5906196936-2076000643",
+        "end": "from",
+        "way": 347897304,
+        "name": "Stoczni Gdańskiej",
+        "class": "tertiary",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2,
+          "width": 6.0
+        }
+      },
+      {
+        "en": [
+          783115.0,
+          589204.182
+        ],
+        "z_nmt_m": 153.77,
+        "node": "Bw625537065:5673249263-5520313293:0s",
+        "edge": "w625537065:5673249263-5520313293",
+        "end": "from",
+        "way": 625537065,
+        "name": null,
+        "class": "service",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2,
+          "width": 4.0
+        }
+      },
+      {
+        "en": [
+          783115.0,
+          589733.621
+        ],
+        "z_nmt_m": 144.79,
+        "node": "Bw700408617:2849565830-6577503929:0s",
+        "edge": "w700408617:2849565830-6577503929",
+        "end": "from",
+        "way": 700408617,
+        "name": null,
+        "class": "service",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2
+        }
+      },
+      {
+        "en": [
+          783115.0,
+          589720.651
+        ],
+        "z_nmt_m": 144.89,
+        "node": "Bw700408617:6577503929-6577503927:0e",
+        "edge": "w700408617:6577503929-6577503927",
+        "end": "to",
+        "way": 700408617,
+        "name": null,
+        "class": "service",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2
+        }
+      },
+      {
+        "en": [
+          783115.0,
+          589753.612
+        ],
+        "z_nmt_m": 144.7,
+        "node": "Bw959224361:8875849721-8875849722:0e",
+        "edge": "w959224361:8875849721-8875849722",
+        "end": "to",
+        "way": 959224361,
+        "name": null,
+        "class": "service",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2
+        }
+      }
+    ],
+    "E": [
+      {
+        "en": [
+          785163.0,
+          590285.996
+        ],
+        "z_nmt_m": 150.88,
+        "node": "Bw197348480:2078389945-6592057500:0s",
+        "edge": "w197348480:2078389945-6592057500",
+        "end": "from",
+        "way": 197348480,
+        "name": "Kuriany",
+        "class": "residential",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2,
+          "width": 5.0
+        }
+      },
+      {
+        "en": [
+          785163.0,
+          589327.041
+        ],
+        "z_nmt_m": 152.01,
+        "node": "Bw234077328:2076000606-2076000607:0s",
+        "edge": "w234077328:2076000606-2076000607",
+        "end": "from",
+        "way": 234077328,
+        "name": "Wierzbowa",
+        "class": "residential",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2,
+          "width": 5.0
+        }
+      },
+      {
+        "en": [
+          785163.0,
+          590934.166
+        ],
+        "z_nmt_m": 146.23,
+        "node": "Bw347168580:2187116503-1040777711:0e",
+        "edge": "w347168580:2187116503-1040777711",
+        "end": "to",
+        "way": 347168580,
+        "name": "Stawowa",
+        "class": "unclassified",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2
+        }
+      },
+      {
+        "en": [
+          785163.0,
+          589807.361
+        ],
+        "z_nmt_m": 148.34,
+        "node": "Bw533621222:5176709100-5176709099:0e",
+        "edge": "w533621222:5176709100-5176709099",
+        "end": "to",
+        "way": 533621222,
+        "name": "Wesoła",
+        "class": "residential",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2
+        }
+      },
+      {
+        "en": [
+          785163.0,
+          590369.587
+        ],
+        "z_nmt_m": 150.34,
+        "node": "Bw701951787:6592057500-6592057499:0e",
+        "edge": "w701951787:6592057500-6592057499",
+        "end": "to",
+        "way": 701951787,
+        "name": "Atlantycka",
+        "class": "living_street",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2
+        }
+      },
+      {
+        "en": [
+          785163.0,
+          589730.293
+        ],
+        "z_nmt_m": 149.74,
+        "node": "Bw701951790:6592057512-6592057505:0e",
+        "edge": "w701951790:6592057512-6592057505",
+        "end": "to",
+        "way": 701951790,
+        "name": "Nastrojowa",
+        "class": "residential",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2
+        }
+      }
+    ],
+    "S": [
+      {
+        "en": [
+          783980.969,
+          589055.0
+        ],
+        "z_nmt_m": 154.32,
+        "node": "Bw1279979837:11881883870-2076000613:0e",
+        "edge": "w1279979837:11881883870-2076000613",
+        "end": "to",
+        "way": 1279979837,
+        "name": "Zabłudowska",
+        "class": "trunk",
+        "attributes": {
+          "maxaxleload": "11.5",
+          "oneway": "no",
+          "lanes": 3,
+          "width": 10.0
+        }
+      },
+      {
+        "en": [
+          783842.314,
+          589055.0
+        ],
+        "z_nmt_m": 152.59,
+        "node": "Bw210218193:7775253106-6655715088:0s",
+        "edge": "w210218193:7775253106-6655715088",
+        "end": "from",
+        "way": 210218193,
+        "name": "Liniowa",
+        "class": "residential",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2,
+          "width": 5.0
+        }
+      },
+      {
+        "en": [
+          783535.434,
+          589055.0
+        ],
+        "z_nmt_m": 151.83,
+        "node": "Bw210286205:2203778402-2205723894:0s",
+        "edge": "w210286205:2203778402-2205723894",
+        "end": "from",
+        "way": 210286205,
+        "name": "Kolonia Dojlidy",
+        "class": "residential",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2,
+          "width": 4.0
+        }
+      },
+      {
+        "en": [
+          784769.573,
+          589055.0
+        ],
+        "z_nmt_m": 146.88,
+        "node": "Bw348512126:2076000510-1040783698:0e",
+        "edge": "w348512126:2076000510-1040783698",
+        "end": "to",
+        "way": 348512126,
+        "name": "Kuriany",
+        "class": "residential",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2,
+          "width": 5.0
+        }
+      }
+    ],
+    "N": []
+  },
+  "industrial_candidate": {
+    "status": "UNVERIFIED",
+    "way": 197347294,
+    "area_tile_m2": 22085.07,
+    "edges_up_to_35_m": [
+      {
+        "way": 210283799,
+        "edge": "w210283799:2075991159-2203723189",
+        "distance_m": 0.0,
+        "name": "Wolińska",
+        "class": "residential",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2,
+          "width": 3.0
+        }
+      },
+      {
+        "way": 280926061,
+        "edge": "w280926061:2849565614-2849565368",
+        "distance_m": 0.0,
+        "name": null,
+        "class": "service",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2
+        }
+      },
+      {
+        "way": 280926062,
+        "edge": "w280926062:2849565667-2849565620",
+        "distance_m": 0.0,
+        "name": null,
+        "class": "service",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2
+        }
+      },
+      {
+        "way": 280926068,
+        "edge": "w280926068:2849565382-2849565341",
+        "distance_m": 0.0,
+        "name": null,
+        "class": "service",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2
+        }
+      },
+      {
+        "way": 349660708,
+        "edge": "w349660708:2203723189-2203757233",
+        "distance_m": 13.81,
+        "name": "Zabłudowska",
+        "class": "trunk",
+        "attributes": {
+          "maxaxleload": "11.5",
+          "oneway": "no",
+          "lanes": 2,
+          "width": 10.0
+        }
+      },
+      {
+        "way": 349660708,
+        "edge": "w349660708:2849565341-2203723189",
+        "distance_m": 13.82,
+        "name": "Zabłudowska",
+        "class": "trunk",
+        "attributes": {
+          "maxaxleload": "11.5",
+          "oneway": "no",
+          "lanes": 2,
+          "width": 10.0
+        }
+      },
+      {
+        "way": 349660708,
+        "edge": "w349660708:2075991238-2849565341",
+        "distance_m": 16.68,
+        "name": "Zabłudowska",
+        "class": "trunk",
+        "attributes": {
+          "maxaxleload": "11.5",
+          "oneway": "no",
+          "lanes": 2,
+          "width": 10.0
+        }
+      },
+      {
+        "way": 210488456,
+        "edge": "w210488456:2849565368-2075991238",
+        "distance_m": 16.84,
+        "name": "Zabłudowska",
+        "class": "trunk",
+        "attributes": {
+          "maxaxleload": "11.5",
+          "oneway": "no",
+          "lanes": 2,
+          "width": 10.0
+        }
+      },
+      {
+        "way": 347897304,
+        "edge": "w347897304:2076000643-2075991238",
+        "distance_m": 16.84,
+        "name": "Stoczni Gdańskiej",
+        "class": "tertiary",
+        "attributes": {
+          "oneway": "no",
+          "lanes": 2,
+          "width": 5.0
+        }
+      },
+      {
+        "way": 210488456,
+        "edge": "w210488456:2849565620-2849565368",
+        "distance_m": 17.18,
+        "name": "Zabłudowska",
+        "class": "trunk",
+        "attributes": {
+          "maxaxleload": "11.5",
+          "oneway": "no",
+          "lanes": 2,
+          "width": 10.0
+        }
+      },
+      {
+        "way": 210488456,
+        "edge": "w210488456:4075373700-2849565620",
+        "distance_m": 18.64,
+        "name": "Zabłudowska",
+        "class": "trunk",
+        "attributes": {
+          "maxaxleload": "11.5",
+          "oneway": "no",
+          "lanes": 2,
+          "width": 10.0
+        }
+      }
+    ]
+  },
+  "glb": {
+    "high": {
+      "chunks": 0,
+      "bytes": 0
+    },
+    "low": {
+      "chunks": 0,
+      "bytes": 0
+    }
+  }
+}
