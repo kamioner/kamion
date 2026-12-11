@@ -7067,3 +7067,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r300-s25
 - Baza 2e277378a, przeczytano zasady, standard grafiki i raport rundy 299. Zakres to audyt narzędzi offline poza wstrzymaną ścieżką #12.
 - Następny krok: `rg -n 'def |argparse' scripts/map-audit-cameras.py scripts/map-audit-near.py tools/refs/sbs_report.py scripts/gate3-segment.py`.
+- Zindeksowano wszystkie dostępne raporty WYNIKI.md i historię dwóch kandydatów. Wstępny zakres to wysokość celu na przejściu pomostowym i wycofywanie plansz SBS.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r300-s25/proba.py --archive C:/Users/matma/Documents/Claude/kamion/artifacts --out artifacts/codex-backlog-r300-s25/dowody/sonda`.
