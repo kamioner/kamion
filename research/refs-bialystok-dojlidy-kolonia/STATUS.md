@@ -4,3 +4,5 @@ OSM 888 rekordów, mozaika GUGiK 8192² lokalnie.
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' research/refs-bialystok-dojlidy-kolonia/photos.py
 Obejrzano 34 zdjęcia i 9 wycinków ORTO. KartaView i Panoramax bez trafień w trzech próbach.
 Następnie: Import-Csv research/refs-bialystok-dojlidy-kolonia/manifest.csv | Group-Object okolica
+Porównano 7 osi, 3 bramy, 77 testów zielonych.
+Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B research/refs-bialystok-dojlidy-kolonia/check.py

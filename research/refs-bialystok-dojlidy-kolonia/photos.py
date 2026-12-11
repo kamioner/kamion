@@ -20,22 +20,10 @@ if __name__=='__main__':
  try:r=c.images_in_bbox(box)
  except Exception as e:print(type(e));quit()
  print(len(r))
- pts=[]
- for x in r:
-  if m.record_lonlat(x) and x.get('thumb_2048_url'):
-   pt=g.Point(T(*m.record_lonlat(x)))
-   if b.contains(pt):pts.append((pt,x))
- out=[]
- for k,line in zip(names,lines):
-  pool=[(p,x) for p,x in pts if p.distance(line)<19]
-  print(k,round(line.length),len(pool))
-  for j in range(5):
-   if not pool:break
-   p,x=max(pool,key=lambda a:min([a[0].distance(o) for o in out]+[3000])+a[1]['captured_at']/1e10-2*a[0].distance(line))
-   if out and min(p.distance(o) for o in out)<48:break
-   out.append(p)
-   f=raw/(x['id']+'.jpg')
-   try:
-    if not f.exists():c.download(x['thumb_2048_url'],f);time.sleep(.35)
-   except Exception:continue
-   with open(raw/'list','a') as h:h.write(json.dumps([k,round(p.x),round(p.y),m.make_entry(x,m.hashlib.sha256(f.read_bytes()).hexdigest(),[])])+'\n')
+ records={str(x['id']):x for x in r}
+ for row in csv.DictReader(open(d/'manifest.csv',encoding='utf8')):
+  f=raw/row['plik']
+  if not f.exists():
+   c.download(records[f.stem]['thumb_2048_url'],f)
+   time.sleep(.5)
+  assert m.hashlib.sha256(f.read_bytes()).hexdigest()==row['sha256'],f.name
