@@ -7093,3 +7093,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: po zakończeniu audytu audio uzupełnić WYNIKI.md i opublikować `robocopy artifacts/codex-b983-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b983-s25 /E`.
 - Audio zaliczyło 726/726 w 222,76 s. Welch zgłosił skrócenie okna próbki testowej. Opublikowano WYNIKI.md, reproduktor i plansze przed/po. Centralna kopia ma zgodne SHA-256 18/18 plików i 13/13 działających odsyłaczy. Świeże kadry #12 UNVERIFIED. Kafle 0.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-b983-s25, potem odbiór High clear/overcast według WYNIKI.md w centralnych artefaktach zadania.
+
+## codex-b985-s25 · jednoznaczne okno pomiaru PC
+
+- Krok 1. Przeczytano zasady, raport rundy 301 i ADR 0266. HANDOVER, raporty i kod potwierdzają otwarte B-985. Parser zachowuje nazwy powtórzeń, lecz wybór okna bierze ostatnią wartość.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b985-s25/proba.py przed`.
