@@ -7009,3 +7009,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -v -p no:cacheprovider tests/gate3/test_frame_exposure.py -k 'unmatched and (missing-iend or iend-crc)'` i publikacja reprezentatywnych raportów.
 - Regresja zrzutu bez dopasowania zaliczyła 4/4 prób, w tym oba ponowienia po PASS. WYNIKI.md z planszami przed i po oraz raporty zapisano centralnie. Zweryfikowano 191/191 SHA-256 i 18/18 odsyłaczy. Świeże Unity i player #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b976-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b976-s25` i kontrola High clear/overcast według raportu.
+
+## codex-backlog-r297-s25
+- Baza 02d807afc. Po przejrzeniu reguł i rundy 296 sprawdzono raport SBS oraz zakres wcześniejszych B-904 i B-973. Do odtworzenia pozostał wybór sprzecznych ocen D51 w jednej wersji recenzji.
+- Następny krok: `rg -n 'recognition_versions|review_for_pair|pixel_match' tools/refs/sbs_report.py tests/gis/test_sbs_report.py` i próba eksportu archiwalnych plansz z dwiema kolejnościami wpisów.
