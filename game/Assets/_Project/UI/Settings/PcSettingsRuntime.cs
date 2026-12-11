@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Game.Core;
 using Game.Core.Settings;
@@ -64,15 +65,13 @@ namespace Game.UI.Settings
             Debug.Log("[SETTINGS] pc apply startup desktop=" + desktop + " " + Describe(s));
         }
 
-        /// <summary>Saves and applies a new set (menu "Zastosuj"). Display is applied by the caller (it needs the countdown).</summary>
-        public static void Commit(PcSettingsData s, bool applyDisplay)
+        /// <summary>Saves the settings and applies options other than the display mode.</summary>
+        public static void Commit(PcSettingsData s)
         {
             s = s.Clone().Sanitize();
-            try { Store.Save(s); }
-            catch (System.Exception e) { Debug.LogWarning("[SETTINGS] pc save failed: " + e.Message); }
+            SaveOnly(s);
             s_Current = s;
             bool desktop = IsDesktopPlayer;
-            if (applyDisplay && desktop) ApplyDisplay(s.display);
             if (desktop) { ApplyFramePacing(s); ApplyTier(s.graphicsTier, startup: false); }
             else if (Application.isEditor)
             {
@@ -105,10 +104,54 @@ namespace Game.UI.Settings
             SaveOnly(s);
         }
 
-        static void SaveOnly(PcSettingsData s)
+        static bool SaveOnly(PcSettingsData s)
         {
-            try { Store.Save(s); s_Current = s.Sanitize(); }
-            catch (System.Exception e) { Debug.LogWarning("[SETTINGS] pc save failed: " + e.Message); }
+            try
+            {
+                Store.Save(s);
+                s_Current = s.Sanitize();
+                return true;
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[SETTINGS] pc save failed: " + e.Message);
+                return false;
+            }
+        }
+
+        internal static DisplayPreview BeginDisplayPreview(PcSettingsData pending) =>
+            DisplayPreview.Begin(pending, Current.display, Commit, PreviewWindow);
+
+        internal sealed class DisplayPreview
+        {
+            readonly PcDisplaySettings m_Requested;
+            readonly Action m_RestoreWindow;
+
+            DisplayPreview(PcDisplaySettings requested, Action restoreWindow)
+            {
+                m_Requested = requested;
+                m_RestoreWindow = restoreWindow;
+            }
+
+            internal static DisplayPreview Begin(PcSettingsData pending, PcDisplaySettings confirmed,
+                Action<PcSettingsData> commit, Func<PcDisplaySettings, Action> previewWindow)
+            {
+                var accepted = pending.Clone();
+                accepted.display = confirmed.Clone();
+                commit(accepted);
+                var requested = pending.display.Clone();
+                return new DisplayPreview(requested, previewWindow(requested));
+            }
+
+            internal bool TryKeep()
+            {
+                // Other menu actions may have updated the settings during the preview.
+                var settings = Current.Clone();
+                settings.display = m_Requested.Clone();
+                return SaveOnly(settings);
+            }
+
+            internal void Revert() => m_RestoreWindow();
         }
 
         // ------------------------------------------------------------------ apply
@@ -116,10 +159,6 @@ namespace Game.UI.Settings
         public static FullScreenMode ToUnity(string mode) =>
             mode == WindowModes.Windowed ? FullScreenMode.Windowed :
             mode == WindowModes.Exclusive ? FullScreenMode.ExclusiveFullScreen : FullScreenMode.FullScreenWindow;
-
-        public static string FromUnity(FullScreenMode m) =>
-            m == FullScreenMode.Windowed ? WindowModes.Windowed :
-            m == FullScreenMode.ExclusiveFullScreen ? WindowModes.Exclusive : WindowModes.Borderless;
 
         /// <summary>Monitor modes for the menu, de-duplicated and sorted (<see cref="ResolutionList"/>).</summary>
         public static List<DisplayMode> AvailableModes()
@@ -136,16 +175,14 @@ namespace Game.UI.Settings
             return list;
         }
 
-        /// <summary>What the window shows now (for the countdown's "go back" and for "native").</summary>
-        public static PcDisplaySettings ReadCurrentDisplay()
+        static Action PreviewWindow(PcDisplaySettings requested)
         {
-            var rr = Screen.currentResolution.refreshRateRatio;
-            return new PcDisplaySettings
-            {
-                width = Screen.width, height = Screen.height,
-                refreshNumerator = (int)rr.numerator, refreshDenominator = (int)rr.denominator,
-                mode = FromUnity(Screen.fullScreenMode),
-            };
+            int width = Screen.width, height = Screen.height;
+            var mode = Screen.fullScreenMode;
+            var refresh = Screen.currentResolution.refreshRateRatio;
+            ApplyDisplay(requested);
+            // Restore the running window exactly, including modes and sizes imposed by the command line.
+            return () => SetResolution(width, height, mode, refresh);
         }
 
         public static void ApplyDisplay(PcDisplaySettings d)
@@ -165,11 +202,19 @@ namespace Game.UI.Settings
                 h = main.height > 0 ? main.height : Screen.currentResolution.height;
             }
             if (w <= 0 || h <= 0) return;
-            if (d.refreshDenominator > 0 && d.refreshNumerator > 0 && mode == FullScreenMode.ExclusiveFullScreen)
-                Screen.SetResolution(w, h, mode, new RefreshRate { numerator = (uint)d.refreshNumerator, denominator = (uint)d.refreshDenominator });
-            else
-                Screen.SetResolution(w, h, mode);
+            var refresh = d.refreshNumerator > 0 && d.refreshDenominator > 0
+                ? new RefreshRate { numerator = (uint)d.refreshNumerator, denominator = (uint)d.refreshDenominator }
+                : default;
+            SetResolution(w, h, mode, refresh);
             Debug.Log("[SETTINGS] display " + w + "x" + h + " " + effective + " refresh=" + d.RefreshHz.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture));
+        }
+
+        static void SetResolution(int width, int height, FullScreenMode mode, RefreshRate refresh)
+        {
+            if (mode == FullScreenMode.ExclusiveFullScreen && refresh.numerator > 0 && refresh.denominator > 0)
+                Screen.SetResolution(width, height, mode, refresh);
+            else
+                Screen.SetResolution(width, height, mode);
         }
 
         public static void ApplyFramePacing(PcSettingsData s)

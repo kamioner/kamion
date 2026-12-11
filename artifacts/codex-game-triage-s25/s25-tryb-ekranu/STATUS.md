@@ -14,3 +14,6 @@
 
 - DrivingLab High clear i overcast na bazie przerwały render przed PNG. `PlaceVehiclesForPreview` otrzymał pustą referencję `VehicleDataAsset`. Stosy w `przed-vqa-stos.log`.
 - Następny krok: zastosować poprawkę i uruchomić `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter PcSettingsTests` pod slotem heavy.
+
+- Zapis trybu dopiero w `KeepDisplay`. Cofnięcie, timeout i zamknięcie przywracają rzeczywiste wymiary, tryb i odświeżanie sprzed podglądu. Sześć przypadków regresji. `po-repro.log` potwierdza odczyt starego trybu po przerwaniu oraz zachowanie 75 FPS.
+- Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter PcSettingsTests` oraz High clear/overcast po zmianie pod slotem heavy.

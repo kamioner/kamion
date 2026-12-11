@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using Game.Core;
 using Game.Core.Settings;
 using NUnit.Framework;
@@ -8,7 +9,7 @@ using NUnit.Framework;
 namespace Game.Tests
 {
     /// <summary>ADR 0270 PC settings: JSON round trip, atomic save, migrations, out-of-range values, resolution list,
-    /// frame pacing mapping, keep / revert countdown. Pure logic (Game.Core), no Unity objects.</summary>
+    /// frame pacing mapping and display confirmation with a temporary settings file.</summary>
     public class PcSettingsTests
     {
         sealed class DictLegacy : ILegacySettingsSource
@@ -132,6 +133,108 @@ namespace Game.Tests
             Assert.AreEqual(1f, loaded.volumes.master);
             Assert.AreEqual(PcSettingsData.DefaultFpsCap, loaded.fpsCap);
             Assert.IsEmpty(report.FixedFields, "the file on disk is already clean");
+        }
+
+        [TestCase("keep")]
+        [TestCase("revert")]
+        [TestCase("timeout")]
+        [TestCase("cancel")]
+        [TestCase("disable")]
+        [TestCase("save-fails")]
+        public void DisplayPreview_SavesDisplayOnlyOnKeep(string decision)
+        {
+            // ADR 0270: the EditMode assembly has no Game.UI reference. Exercise the real preview and panel actions
+            // through reflection, substituting only the screen transition and applying options to a test state.
+            const BindingFlags staticPrivate = BindingFlags.Static | BindingFlags.NonPublic;
+            const BindingFlags instancePrivate = BindingFlags.Instance | BindingFlags.NonPublic;
+            var runtime = Type.GetType("Game.UI.Settings.PcSettingsRuntime, Game.UI", throwOnError: true);
+            var panelType = Type.GetType("Game.UI.Settings.PcSettingsPanel, Game.UI", throwOnError: true);
+            var storeField = runtime.GetField("s_Store", staticPrivate);
+            var currentField = runtime.GetField("s_Current", staticPrivate);
+            var save = (Func<PcSettingsData, bool>)runtime.GetMethod("SaveOnly", staticPrivate)
+                .CreateDelegate(typeof(Func<PcSettingsData, bool>));
+            var beforeStore = storeField.GetValue(null);
+            var beforeCurrent = currentField.GetValue(null);
+            var panelObject = new UnityEngine.GameObject("Display preview test");
+            try
+            {
+                var store = new PcSettingsStore(m_Dir);
+                var confirmed = PcSettingsData.Defaults();
+                store.Save(confirmed);
+                storeField.SetValue(null, store);
+                currentField.SetValue(null, confirmed);
+
+                // Simulate a CLI window override distinct from both the chosen mode and the confirmed settings.
+                var beforeWindow = new PcDisplaySettings { mode = WindowModes.Windowed, width = 1600, height = 900 };
+                var activeWindow = beforeWindow;
+                int activeCap = confirmed.fpsCap;
+                var draft = confirmed.Clone();
+                draft.display = new PcDisplaySettings { mode = WindowModes.Windowed, width = 1280, height = 720 };
+                draft.fpsCap = 75;
+                Action<PcSettingsData> commit = settings =>
+                {
+                    Assert.IsTrue(save(settings));
+                    activeCap = settings.fpsCap;
+                };
+                Func<PcDisplaySettings, Action> previewWindow = requested =>
+                {
+                    activeWindow = requested;
+                    return () => activeWindow = beforeWindow;
+                };
+                var preview = runtime.GetNestedType("DisplayPreview", BindingFlags.NonPublic)
+                    .GetMethod("Begin", staticPrivate)
+                    .Invoke(null, new object[] { draft, confirmed.display, commit, previewWindow });
+                var panel = panelObject.AddComponent(panelType);
+                panelType.GetField("m_DisplayPreview", instancePrivate).SetValue(panel, preview);
+                var timer = (DisplayConfirmTimer)panelType.GetProperty("Confirm").GetValue(panel);
+                timer.Start();
+
+                var during = new PcSettingsStore(m_Dir).Load(out var report);
+                Assert.AreEqual(PcSettingsLoadReport.Origin.File, report.Source);
+                Assert.IsTrue(confirmed.display.SameAs(during.display), "restart during the countdown");
+                Assert.IsTrue(draft.display.SameAs(activeWindow));
+                Assert.AreEqual(draft.fpsCap, during.fpsCap);
+                Assert.AreEqual(draft.fpsCap, activeCap);
+                string beforeDecision = File.ReadAllText(store.FilePath);
+
+                switch (decision)
+                {
+                    case "keep":
+                    case "save-fails":
+                        if (decision == "save-fails") Directory.CreateDirectory(store.TempPath);
+                        panelType.GetMethod("KeepDisplay").Invoke(panel, null);
+                        break;
+                    case "cancel":
+                        panelType.GetMethod("Cancel").Invoke(panel, null);
+                        break;
+                    case "disable":
+                        panelType.GetMethod("OnDisable", instancePrivate).Invoke(panel, null);
+                        break;
+                    default:
+                        if (decision == "timeout") Assert.IsTrue(timer.Tick(DisplayConfirmTimer.DefaultSeconds));
+                        panelType.GetMethod("RevertDisplay").Invoke(panel, null);
+                        break;
+                }
+
+                var after = new PcSettingsStore(m_Dir).Load(out _);
+                bool kept = decision == "keep";
+                Assert.AreEqual(kept ? DisplayConfirmTimer.State.Kept : DisplayConfirmTimer.State.Reverted, timer.Current);
+                Assert.IsTrue((kept ? draft.display : confirmed.display).SameAs(after.display));
+                Assert.IsTrue((kept ? draft.display : beforeWindow).SameAs(activeWindow));
+                Assert.AreEqual(draft.fpsCap, after.fpsCap);
+                Assert.AreEqual(draft.fpsCap, activeCap);
+                var applied = (PcSettingsData)panelType.GetProperty("Applied").GetValue(panel);
+                var pending = (PcSettingsData)panelType.GetProperty("Pending").GetValue(panel);
+                Assert.IsTrue(after.SameAs(applied));
+                Assert.IsTrue(applied.SameAs(pending));
+                if (!kept) Assert.AreEqual(beforeDecision, File.ReadAllText(store.FilePath));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(panelObject);
+                currentField.SetValue(null, beforeCurrent);
+                storeField.SetValue(null, beforeStore);
+            }
         }
 
         // ------------------------------------------------------------------ migration

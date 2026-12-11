@@ -65,8 +65,7 @@ namespace Game.UI.Settings
         Text m_Hint;
         GameObject m_Dialog;
         Text m_DialogCountdown;
-        PcDisplaySettings m_RevertWindow;     // window as it was before "Zastosuj" (runtime state)
-        PcDisplaySettings m_RevertSettings;   // display part of the file before "Zastosuj"
+        PcSettingsRuntime.DisplayPreview m_DisplayPreview;
         HudPrefsData m_HudPending, m_HudApplied;
         TouchControlsMode m_TouchPending, m_TouchApplied;
         bool m_MirrorsPending, m_MirrorsApplied;
@@ -126,11 +125,14 @@ namespace Game.UI.Settings
 
         public void Apply()
         {
+            if (m_DisplayPreview != null) return;
             Pending.Sanitize();
-            bool displayChanged = !Pending.display.SameAs(Applied.display);
-            m_RevertWindow = PcSettingsRuntime.ReadCurrentDisplay();
-            m_RevertSettings = Applied.display.Clone();
-            PcSettingsRuntime.Commit(Pending, applyDisplay: displayChanged);
+            if (PcSettingsRuntime.IsDesktopPlayer && !Pending.display.SameAs(Applied.display))
+            {
+                m_DisplayPreview = PcSettingsRuntime.BeginDisplayPreview(Pending);
+                Confirm.Start();
+            }
+            else PcSettingsRuntime.Commit(Pending);
             Applied = PcSettingsRuntime.Current.Clone();
             Pending = Applied.Clone();
             HudPreferences.Set(m_HudPending);
@@ -144,30 +146,41 @@ namespace Game.UI.Settings
                 c.Save();
                 m_MirrorsApplied = m_MirrorsPending;
             }
-            if (displayChanged && PcSettingsRuntime.IsDesktopPlayer) OpenConfirm();
+            if (Confirm.Pending) OpenConfirm();
             RefreshAll();
         }
 
         public void KeepDisplay()
         {
-            Confirm.Keep();
-            Debug.Log("[SETTINGS] display kept");
-            CloseConfirm();
+            FinishDisplayPreview(keep: true, restoreFocus: true);
         }
 
-        /// <summary>Countdown ran out or "Przywróć": the window goes back and the file gets the old display part again.</summary>
+        /// <summary>Countdown ran out or "Przywróć": restore the window captured before the preview.</summary>
         public void RevertDisplay()
         {
-            Confirm.Revert();
-            var s = Applied.Clone();
-            s.display = m_RevertSettings ?? s.display;
-            PcSettingsRuntime.Commit(s, applyDisplay: false);
-            if (m_RevertWindow != null && PcSettingsRuntime.IsDesktopPlayer) PcSettingsRuntime.ApplyDisplay(m_RevertWindow);
+            FinishDisplayPreview(keep: false, restoreFocus: true);
+        }
+
+        void FinishDisplayPreview(bool keep, bool restoreFocus)
+        {
+            var preview = m_DisplayPreview;
+            if (preview == null) return;
+            m_DisplayPreview = null;
+            if (keep && Confirm.Pending && preview.TryKeep())
+            {
+                Confirm.Keep();
+                Debug.Log("[SETTINGS] display kept");
+            }
+            else
+            {
+                Confirm.Revert();
+                preview.Revert();
+                Debug.Log("[SETTINGS] display reverted");
+            }
             Applied = PcSettingsRuntime.Current.Clone();
             Pending = Applied.Clone();
-            Debug.Log("[SETTINGS] display reverted");
-            CloseConfirm();
-            RefreshAll();
+            CloseConfirm(restoreFocus);
+            if (restoreFocus) RefreshAll();
         }
 
         /// <summary>Opens tab <paramref name="index"/> (pending edits of every tab are kept).</summary>
@@ -513,6 +526,8 @@ namespace Game.UI.Settings
             if (rt.gameObject.activeSelf != on) rt.gameObject.SetActive(on);
         }
 
+        void OnDisable() => FinishDisplayPreview(keep: false, restoreFocus: false);
+
         void OnDestroy() => UiFocus.Pop(this, true);   // the pad selection goes back to the start menu below
 
         void RefreshAll() { foreach (var r in m_Refresh) r(); }
@@ -696,7 +711,6 @@ namespace Game.UI.Settings
 
         void OpenConfirm()
         {
-            if (!Confirm.Pending) Confirm.Start();
             if (m_Dialog != null) Destroy(m_Dialog);
             var root = Rect("ConfirmDisplay", m_Safe);
             Stretch(root);
@@ -718,12 +732,17 @@ namespace Game.UI.Settings
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(revert.gameObject);
         }
 
-        void CloseConfirm()
+        void CloseConfirm(bool restoreFocus)
         {
-            if (m_Dialog != null) Destroy(m_Dialog);
+            if (m_Dialog != null)
+            {
+                if (m_Dialog.activeInHierarchy) m_Dialog.SetActive(false);
+                Destroy(m_Dialog);
+            }
             m_Dialog = null;
             m_DialogCountdown = null;
-            if (EventSystem.current != null && m_ApplyButton != null) EventSystem.current.SetSelectedGameObject(FirstItem);
+            if (restoreFocus && EventSystem.current != null && m_ApplyButton != null)
+                EventSystem.current.SetSelectedGameObject(FirstItem);
         }
 
         // ------------------------------------------------------------------ helpers
