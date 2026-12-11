@@ -7238,3 +7238,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Antoniuk: Graf 1307 węzłów, 1558 krawędzi, 2464 budynki
 - Dalej `Get-Content Data/Regions/bialystok-antoniuk/region.yaml`
+
+- Antoniuk: Kontrola trasy S–E OK, 38 węzłów
+- Dalej `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-antoniuk-s25`
