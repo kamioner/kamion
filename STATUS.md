@@ -7109,3 +7109,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b986-s25/proba.py` po przygotowaniu sondy CLI na materiałach z rundy 301.
 - Na archiwalnym High pięć scenariuszy spełniło kryteria. Kontrola zachowała 4 różne rendery i 2/2 w obu pogodach. Cztery podmiany dały kod 1, pełne podmiany wyłączyły wszystkie klatki z podsumowań, a częściowa pozostawiła po jednej. Pomiary per kamera pozostały identyczne dla tych samych wejść.
 - Następny krok: ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b986-s25/proba.py` z krótszymi podpisami PNG i opublikować WYNIKI.md.
+- Opublikowano WYNIKI.md, sondę i dwie obejrzane plansze High. Kopia centralna ma zgodne SHA-256 58/58 plików i cele 14/14 odsyłaczy. Świeże kadry #12 UNVERIFIED. Kafle 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b986-s25`, potem kontrola High clear/overcast według `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b986-s25/WYNIKI.md' -Encoding utf8`.
