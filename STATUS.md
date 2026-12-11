@@ -7107,3 +7107,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
 - Z katalogu tools/perf zaliczono 298/298 w 26,26 s.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b986-s25/proba.py` po przygotowaniu sondy CLI na materiałach z rundy 301.
+- Na archiwalnym High pięć scenariuszy spełniło kryteria. Kontrola zachowała 4 różne rendery i 2/2 w obu pogodach. Cztery podmiany dały kod 1, pełne podmiany wyłączyły wszystkie klatki z podsumowań, a częściowa pozostawiła po jednej. Pomiary per kamera pozostały identyczne dla tych samych wejść.
+- Następny krok: ponowić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b986-s25/proba.py` z krótszymi podpisami PNG i opublikować WYNIKI.md.
