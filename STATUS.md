@@ -7144,3 +7144,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Montaż grupuje kadry według istniejącej sygnatury przed zapisem. Dodano regresje dla kopii bajtowej i RGBA, różnicy próbki RGB16, wymiarów, kolejności, wyboru jednej kamery, uszkodzonego PNG oraz istniejącego wyjścia. W pierwszej próbie 79 starszych wariantów kontrolnych korzystało z tych samych obrazów dla różnych kamer. Zmieniono dane tych prób na różne kadry.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Zaliczone testy audytu, struktury PNG i budżetów GIS: 356. Audio: 726 i jedno ostrzeżenie Welch przy krótkim sygnale. Perf: 298. Wszystkie trzy polecenia zwróciły 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b991-s25/proba.py` i obejrzeć obie plansze PNG.
