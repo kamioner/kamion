@@ -14,3 +14,6 @@
 
 - Wznowienie po merge 9eadcb402 do gałęzi (5cf121ebe). Kod bazowy zgodny z adaa15fb6. XML przed zmianą 14/20, sześć porażek.
 - Następna komenda pod slotem heavy jak w pierwszym wpisie, następnie -Lighting overcast.
+
+- High przed clear i overcast przerwane w PlaceVehiclesForPreview:300. Przywrócono poprawkę z WIP po porównaniu pliku z bazą.
+- Następna komenda pod slotem heavy: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StartupPersistenceTests
