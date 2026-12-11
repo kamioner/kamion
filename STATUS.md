@@ -7133,3 +7133,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Testy montażu, audytu cieni i czterech bramek GIS dały 494 zaliczone w 126,68 s. Raport zawiera kryteria odbioru B-991 i B-992.
 - Następny krok: `Get-Content artifacts/codex-backlog-r304-s25/dowody/sonda.log`, obejrzeć końcowe plansze High i zweryfikować kopię raportu oraz dowodów.
+
+- Krok 4. Końcowa sonda potwierdziła 18 przebiegów. Obejrzano cztery plansze High clear i overcast. Skopiowano raport z dowodami i potwierdzono SHA-256 112 plików. Unity, import i generowanie świata: 0. Kafle do odświeżenia: 0.
+- Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r304-s25/WYNIKI.md'`; po publikacji #12 zlecić B-991 i B-992 według kryteriów w raporcie.
