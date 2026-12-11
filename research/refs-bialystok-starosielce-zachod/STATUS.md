@@ -10,3 +10,5 @@ BDOT10k obejmuje 1740 środków obwiedni. Dodano 17 relacji ograniczeń i 4 wyci
 Dalej: `Import-Csv research/refs-bialystok-starosielce-zachod/relacje.csv | Group-Object restriction` i kontrola wjazdów.
 Opisano 7 osi, 3 place, 14 kamer. Testy budżetowe 77/77.
 Dalej: `git diff --check HEAD~4 HEAD` i walidacja SHA-256 manifestu.
+Odbiór lokalny 52/52 SHA-256, 6 poprawnych strukturalnie CSV. Raport w artifacts/research-bialystok-starosielce-zachod-s25/WYNIKI.md.
+Dalej dla lidera: `Import-Csv research/refs-bialystok-starosielce-zachod/kamery.csv | Where-Object id -eq P1`
