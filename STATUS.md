@@ -7117,3 +7117,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-b987-s25 · B-987
 - Krok 1. Sprawdzono HANDOVER, raport rundy 302 i ADR 0060. Kontrola odcisków działa tylko wewnątrz katalogów, a zamiana obu ID przechodzi w archiwalnym High clear i overcast.
 - Następny krok: wdrożyć kontrolę między zestawami, a potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.
+- Krok 2. Wdrożono porównanie odcisków między katalogami, diagnostykę obu ścieżek i filtr D38. Dodano regresje zamiany RGB/RGBA, jednej kolizji z niezależną parą, zgodnych ID i diagnostyki natywnej precyzji. Zapisano sześć przebiegów archiwalnych przed zmianą.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

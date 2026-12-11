@@ -133,12 +133,21 @@ zachowują reguły B-653 i późniejszych kontroli PNG.
 W trybie `--compare` każdy katalog musi zawierać różne kadry dla różnych ID. Skrypt
 sprawdza wymiary oraz odcisk natywnych próbek RGB przed skalowaniem do pomiaru.
 Ponowny zapis obrazu z inną kompresją PNG daje ten sam odcisk. Te same
-kadry mogą wystąpić po obu stronach porównania.
+kadry mogą wystąpić po obu stronach porównania pod tym samym ID.
 
 Każda grupa powielonych kadrów jest zgłaszana na stderr z katalogiem i listą ID.
 JSON zapisuje grupy w `sets[].duplicate_camera_ids` w dotkniętym katalogu
 i oznacza `comparison.status` jako `incomplete`. Skrypt nadal zapisuje wszystkie
 zmierzone statystyki i zwraca kod 2. Samodzielny pomiar działa jak dotychczas.
+
+### B-987 · powielone kadry między katalogami
+
+Porównanie korzysta z tych samych odcisków natywnych próbek RGB i wymiarów
+w obu katalogach. Każda para o identycznym odcisku i różnych ID trafia do
+`comparison.cross_directory_pixel_collisions` oraz na stderr. Oba miejsca
+podają ID i ścieżkę każdego PNG. Porównanie ma stan `incomplete` i kod 2.
+Wszystkie statystyki zestawów i poszczególnych plików pozostają dostępne.
+Oba ID każdej kolizji są wyłączane z próbek po obu stronach porównania D38.
 
 ## Aneks B-711 · natywne wymiary par kadrów
 
