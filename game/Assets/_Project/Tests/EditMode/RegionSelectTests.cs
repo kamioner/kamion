@@ -37,6 +37,7 @@ namespace Game.Tests
             string output = Environment.GetEnvironmentVariable("KAMION_B216_CAPTURE");
             if (string.IsNullOrEmpty(output)) yield break;
             yield return new EnterPlayMode();
+            output = Environment.GetEnvironmentVariable("KAMION_B216_CAPTURE");
             Directory.CreateDirectory(output);
 
             var catalog = RegionCatalog.Load();

@@ -24,3 +24,5 @@
 - Wznowienie po scaleniu main w 32d204004. Bramki GIS w budzety.log. Dalej: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter StartMenuFlowTests
 
 - Po utracie fokusu w batchmode fixture przekazuje stan urządzeń do zdarzeń uGUI. Dalej: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RegionSelectTests
+
+- PlayMode 8/9, wyjątek DrivingLab. Boot High identyczny SHA256 przed/po. Odczyt ścieżki po przeładowaniu domeny. Dalej: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RegionSelectTests
