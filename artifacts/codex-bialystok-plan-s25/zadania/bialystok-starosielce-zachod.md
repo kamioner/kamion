@@ -1,5 +1,7 @@
 # bialystok-starosielce-zachod — nowy kafel Białegostoku
 
+ADR: 0369
+
 Nowy kafel nr 9 na mapie. Fala miejska 1. Przedłuż Elewatorską z DW669 i sprawdź dojazd do strefy przemysłowej w rejonie Krupnik.
 
 - Pole `(-3,-2)` na siatce 2048 m. EPSG:2180 bbox `[770827, 591103, 772875, 593151]`. Kotwica `[771851, 592127]`, Z z NMT w PL-EVRF2007-NH.

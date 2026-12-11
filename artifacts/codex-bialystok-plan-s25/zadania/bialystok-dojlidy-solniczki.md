@@ -1,5 +1,7 @@
 # bialystok-dojlidy-solniczki — nowy kafel Białegostoku
 
+ADR: 0380
+
 Nowy kafel nr 20 na mapie. Fala miejska 3. Odbierz południowy skraj PRG i ciąg Białostockiej. Sprawdź powiązanie z Dojlidami Górnymi.
 
 - Pole `(2,-5)` na siatce 2048 m. EPSG:2180 bbox `[781067, 584959, 783115, 587007]`. Kotwica `[782091, 585983]`, Z z NMT w PL-EVRF2007-NH.

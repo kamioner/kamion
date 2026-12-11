@@ -1,5 +1,7 @@
 # bialystok-antoniuk — nowy kafel Białegostoku
 
+ADR: 0363
+
 Nowy kafel nr 3 na mapie. Fala miejska 1. Połącz Hetmańską z Solidarności i Zwycięstwa. Sprawdź styk sąsiednich tras oraz dojazd serwisowy przy kolei.
 
 - Pole `(-1,-1)` na siatce 2048 m. EPSG:2180 bbox `[774923, 593151, 776971, 595199]`. Kotwica `[775947, 594175]`, Z z NMT w PL-EVRF2007-NH.

@@ -1,5 +1,7 @@
 # bialystok-bagnowka — nowy kafel Białegostoku
 
+ADR: 0368
+
 Nowy kafel nr 8 na mapie. Fala miejska 1. Sprawdź ciąg Brzechwy i rondo Pasławskiego między Wygodą a wschodnią krawędzią.
 
 - Pole `(2,0)` na siatce 2048 m. EPSG:2180 bbox `[781067, 595199, 783115, 597247]`. Kotwica `[782091, 596223]`, Z z NMT w PL-EVRF2007-NH.

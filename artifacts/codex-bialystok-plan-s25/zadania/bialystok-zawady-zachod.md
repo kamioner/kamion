@@ -1,5 +1,7 @@
 # bialystok-zawady-zachod — nowy kafel Białegostoku
 
+ADR: 0375
+
 Nowy kafel nr 15 na mapie. Fala miejska 2. Odbierz Lodową i przejście od Maczka do istniejącego kafla dk8-wasilkow-01 po weryfikacji grafu.
 
 - Pole `(-1,1)` na siatce 2048 m. EPSG:2180 bbox `[774923, 597247, 776971, 599295]`. Kotwica `[775947, 598271]`, Z z NMT w PL-EVRF2007-NH.

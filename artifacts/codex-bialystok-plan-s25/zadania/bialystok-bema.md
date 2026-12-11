@@ -1,5 +1,7 @@
 # bialystok-bema — nowy kafel Białegostoku
 
+ADR: 0365
+
 Nowy kafel nr 5 na mapie. Fala miejska 1. Połącz Hetmańską, Kopernika i Pogodną. Zweryfikuj dojazdy do hal i place manewrowe.
 
 - Pole `(-1,-2)` na siatce 2048 m. EPSG:2180 bbox `[774923, 591103, 776971, 593151]`. Kotwica `[775947, 592127]`, Z z NMT w PL-EVRF2007-NH.

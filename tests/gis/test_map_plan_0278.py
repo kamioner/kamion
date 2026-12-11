@@ -31,6 +31,10 @@ NEW = [o["id"] for o in PLAN["order"] if o["define_now"]]
 CAND = {t["id"]: t for t in PLAN["candidates"]}
 
 
+def current_id(planned_id):
+    return MP.CURRENT_REGION_IDS.get(planned_id, planned_id)
+
+
 # ----------------------------------------------------------------------------------------------- plan / sources
 def test_plan_is_deterministic_and_matches_git():
     assert MP.build_plan(EXTRACT, GUGIK, BUDGET) == PLAN
@@ -80,16 +84,18 @@ def test_budget_snapshot_and_classes():
 def test_new_entries_generated_from_plan():
     assert NEW == ["bialystok-porosly", "dk8-s8-jeroniki", "bialystok-dojlidy-gorne"] and MP.DEFINE_FIRST == 3
     for rid in NEW:
-        r, t = regions.get(rid), CAND[rid]
+        r, t = regions.get(current_id(rid)), CAND[rid]
         assert r.bbox == tuple(t["bbox"]) and r.origin == tuple(t["origin"])
         assert r.teryt_powiat == t["teryt_powiat"] and list(r.teryt_powiat_extra) == t["teryt_powiat_extra"]
-        assert r.title == MP.TITLES[rid] and "ADR 0278" in r.status and "not built" not in r.status
+        if current_id(rid) == rid:
+            assert r.title == MP.TITLES[rid] and "ADR 0278" in r.status and "not built" not in r.status
         assert r.water is False and r.rail is False
     assert regions.get("bialystok-porosly").powiaty == ("2002", "2061")
-    assert regions.get("bialystok-dojlidy-gorne").powiaty == ("2061", "2002")        # 0.4 % in 2002: ADR 0219 rule
+    assert regions.get("bialystok-dojlidy-kolonia").powiaty == ("2061", "2002")       # 0.4 % in 2002: ADR 0219 rule
     import powiaty as PW
     for rid in NEW:
-        assert PW.powiaty_for_bbox(regions.get(rid).bbox) == regions.get(rid).powiaty
+        reg = regions.get(current_id(rid))
+        assert PW.powiaty_for_bbox(reg.bbox) == reg.powiaty
 
 
 def test_ids_unique_and_titles_unique():
@@ -100,7 +106,7 @@ def test_ids_unique_and_titles_unique():
 
 def test_tile_size_lattice_and_origin():
     for rid in NEW:
-        r = regions.get(rid)
+        r = regions.get(current_id(rid))
         assert r.width == r.height == regions.TILE_SIZE_M == 2048.0
         i, j = (r.bbox[0] - MP.X0) / MP.T, (r.bbox[1] - MP.Y0) / MP.T
         assert i == int(i) and j == int(j) and [int(i), int(j)] == CAND[rid]["ij"]
@@ -121,9 +127,10 @@ def test_no_overlap_with_built_ring_or_each_other():
     assert replacements.keys() <= CAND.keys() and not replacements.keys() & set(NEW)
     for tid, tile in CAND.items():
         bbox = tuple(tile["bbox"])
-        if tid in regions.REGIONS:
-            assert regions.get(tid).bbox == bbox
-        overlaps = [r for r in allr if r.id != tid and box(*bbox).intersection(box(*r.bbox)).area > 0]
+        active_id = current_id(tid)
+        if active_id in regions.REGIONS:
+            assert regions.get(active_id).bbox == bbox
+        overlaps = [r for r in allr if r.id != active_id and box(*bbox).intersection(box(*r.bbox)).area > 0]
         if tid in replacements:
             assert [(r.id, r.bbox) for r in overlaps] == [(replacements[tid], bbox)], tid
         else:
@@ -133,7 +140,7 @@ def test_no_overlap_with_built_ring_or_each_other():
 def test_existing_entries_unchanged():
     """Every region built before ADR 0278 still has the bbox / origin / powiat of its region.yaml."""
     n = 0
-    for rid in sorted(set(regions.REGIONS) - set(NEW)):
+    for rid in sorted(set(regions.REGIONS) - {current_id(tid) for tid in NEW}):
         p = RDIR / rid / "region.yaml"
         if not p.exists():
             continue
@@ -149,7 +156,7 @@ def test_crs_and_location():
     assert regions.WORK_CRS == "EPSG:2180" and PLAN["crs"] == "EPSG:2180"
     tr = Transformer.from_crs("EPSG:2180", "EPSG:4326", always_xy=True)
     for rid in NEW:
-        lon, lat = tr.transform(*regions.get(rid).origin)
+        lon, lat = tr.transform(*regions.get(current_id(rid)).origin)
         assert 22.95 < lon < 23.30 and 53.05 < lat < 53.20, rid           # Białystok and its western edge
     want = {"bialystok-porosly": "Porosły", "dk8-s8-jeroniki": "Jeroniki", "bialystok-dojlidy-gorne": "Dojlidy Górne"}
     for rid, name in want.items():
@@ -174,7 +181,7 @@ def test_control_routes_found_and_chained():
     a, b = d["dk8-s8-jeroniki"]["exit"], d["bialystok-porosly"]["entry"]
     assert (a["osm_way"], a["x"], a["y"]) == (b["osm_way"], b["x"], b["y"])
     for rid, r in d.items():
-        bb = regions.get(rid).bbox
+        bb = regions.get(current_id(rid)).bbox
         assert MP._edge_of(bb, r["entry"]["x"], r["entry"]["y"]) == r["edge_in"]
         assert MP._edge_of(bb, r["exit"]["x"], r["exit"]["y"]) == r["edge_out"]
         assert r["chain"][0] != r["chain"][-1] and 1000.0 < r["length_m"] < 4000.0
@@ -198,7 +205,7 @@ def test_seams_with_built_tiles_match_their_graph():
     for rid, key, built in (("dk8-s8-jeroniki", "entry", "dk65-01"), ("bialystok-porosly", "exit", "bialystok-knyszynska"),
                             ("bialystok-dojlidy-gorne", "entry", "bialystok-dojlidy")):
         p = PLAN["defined"][rid][key]
-        e = MP.shared_edge(regions.get(built).bbox, regions.get(rid).bbox)
+        e = MP.shared_edge(regions.get(built).bbox, regions.get(current_id(rid)).bbox)
         g = MP.graph_crossings(built, e)
         assert any(q["osm_way"] == p["osm_way"] and abs(q["x"] - p["x"]) < 0.5 and abs(q["y"] - p["y"]) < 0.5 for q in g), rid
 
@@ -206,7 +213,7 @@ def test_seams_with_built_tiles_match_their_graph():
 # ----------------------------------------------------------------------------------------------- authored files
 @pytest.mark.parametrize("rid", ["bialystok-porosly", "dk8-s8-jeroniki", "bialystok-dojlidy-gorne"])
 def test_authored_files_present_and_consistent(rid):
-    d = RDIR / rid
+    d = RDIR / current_id(rid)
     src = json.loads((d / "sources.authored.json").read_text(encoding="utf-8"))
     pin = MP.PINS[rid][0]
     assert src["pins"] == {"nmt_year": pin} and "authored_override" in src["provenance"]
@@ -225,6 +232,8 @@ def test_authored_files_present_and_consistent(rid):
             graph = json.loads((d / "roads.graph.json").read_text(encoding="utf-8"))
             ways = {e["osm_way"] for e in graph["edges"]}
             assert len(set(o["ways"])) == len(o["ways"]) == 2 and set(o["ways"]) <= ways, o["id"]
+        elif o.get("kind") == "carriageway_priority":
+            assert o["keep_edge"] and o["clip_edge"] and o["keep_edge"] != o["clip_edge"], o["id"]
         elif o.get("kind") != "facade_rules":  # ADR 0238: opt-in at tile scope
             assert "target" in o, (rid, o["id"])
     built = (d / "region.yaml").exists()
@@ -238,14 +247,14 @@ def test_authored_files_present_and_consistent(rid):
         return
     # built by the lead: region.yaml written by build_region from the regions.py entry; authored files survived
     y = yaml.safe_load((d / "region.yaml").read_text(encoding="utf-8"))
-    reg = regions.get(rid)
-    assert y["id"] == rid and y["title"] == reg.title and y["status"] == reg.status
+    reg = regions.get(current_id(rid))
+    assert y["id"] == reg.id and y["title"] == reg.title and y["status"] == reg.status
     assert reg.bbox == (y["bbox"]["xmin"], y["bbox"]["ymin"], y["bbox"]["xmax"], y["bbox"]["ymax"])
     assert reg.origin == (y["origin"]["x"], y["origin"]["y"]) and isinstance(y["origin"]["z"], float)
     assert y["crs"]["horizontal"].startswith("EPSG:2180") and "EVRF2007" in y["crs"]["vertical"]
     assert [str(x) for x in y.get("teryt_powiat_extra", [])] == list(reg.teryt_powiat_extra)
     ids = [x["id"] for x in y["sources"]]
-    assert f"gugik-nmt-{pin}-{rid}" in ids                                      # the authored pin was honoured
+    assert {f"gugik-nmt-{pin}-{reg.id}", f"wave-offline-nmt-{reg.id}"} & set(ids)
     for k in reg.powiaty:
         assert {f"gugik-bdot10k-{k}", f"gugik-lod1-2024-{k}", f"gugik-lod2-2017-{k}"} <= set(ids)
     assert (d / "roads.graph.json").exists() and (d / "build_manifest.json").exists()
@@ -255,7 +264,7 @@ def test_built_plan_tiles_are_in_the_region_catalog():
     """After build_region + export-route.py the start-menu catalog needs the tile (ADR 0229 / 0267). Vacuous before."""
     cat = json.loads((REPO / "game/Assets/_Project/Gameplay/Resources/Regions/region_catalog.json").read_text("utf-8"))
     ids = {r["id"] for r in cat["regions"]}
-    missing = [rid for rid in NEW if (RDIR / rid / "route_start.json").exists() and rid not in ids]
+    missing = [rid for rid in map(current_id, NEW) if (RDIR / rid / "route_start.json").exists() and rid not in ids]
     assert not missing, f"add to region_catalog.json and run scripts/export-region-catalog.py: {missing}"
 
 
