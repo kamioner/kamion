@@ -218,6 +218,99 @@ namespace Game.Tests
         }
 
         [Test]
+        public void Zero_Ui_Before_Announcement_Leaves_The_Mix_At_Full_Gain()
+        {
+            CheckSilentDuck("UI", silenceBeforeAnnouncement: true);
+        }
+
+        [TestCase("UI")]
+        [TestCase("Volume")]
+        [TestCase("Muted")]
+        [TestCase("Master")]
+        [TestCase("GPS off")]
+        public void Silencing_An_Announcement_Releases_Duck_And_Restoring_Resumes_Normally(string control)
+        {
+            CheckSilentDuck(control, silenceBeforeAnnouncement: false);
+        }
+
+        static void CheckSilentDuck(string control, bool silenceBeforeAnnouncement)
+        {
+            float master = AudioMixLevels.Master, engine = AudioMixLevels.Engine;
+            float ambient = AudioMixLevels.Ambient, ui = AudioMixLevels.Ui, originalDuck = AudioMixLevels.VoiceDuck01;
+            bool gpsVoice = AudioMixLevels.GpsVoice;
+            var bank = ScriptableObject.CreateInstance<NavVoiceBank>();
+            var clip = AudioClip.Create("duck-test", 44100, 1, 44100, false);
+            bank.blocks = new byte[] { 4 }; bank.indices = new byte[] { 1 }; bank.clips = new[] { clip };
+            var go = new GameObject("navvoice-silent-duck");
+            try
+            {
+                var p = NavVoicePlayer.Install(go, new NavVoiceAnnouncer(), bank);
+                var key = new VoiceClip(4, 1);
+                // Keep one multi-clip announcement active even when EditMode audio does not run in real time.
+                var announcement = new[] { key, key, key, key, key };
+                const float audibleUi = 0.5f;
+                float volume = p.Volume;
+                AudioMixLevels.Set(1f, engine, ambient, silenceBeforeAnnouncement ? 0f : audibleUi);
+                AudioMixLevels.SetGpsVoice(true);
+                p.Enqueue(announcement, announcement.Length);
+                p.Step(NavVoicePlayer.DuckAttackS);
+                Assert.AreEqual(1, p.Played);
+                float started = AudioMixLevels.VoiceDuck01;
+
+                switch (control)
+                {
+                    case "UI": AudioMixLevels.Set(1f, engine, ambient, 0f); break;
+                    case "Volume": p.Volume = 0f; break;
+                    case "Muted": p.Muted = true; break;
+                    case "Master": AudioMixLevels.Set(0f, engine, ambient, audibleUi); break;
+                    case "GPS off": AudioMixLevels.SetGpsVoice(false); break;
+                }
+                p.Step(NavVoicePlayer.DuckReleaseS * 0.5f);
+                float halfRelease = AudioMixLevels.VoiceDuck01;
+                p.Step(NavVoicePlayer.DuckReleaseS * 0.5f);
+                float released = AudioMixLevels.VoiceDuck01;
+                float silentGain = AudioMixLevels.DuckGain;
+                float silentVolume = p.Source.volume;
+                bool activeWhileSilent = p.Speaking || p.Pending != null || p.Queue.Count > 0;
+
+                AudioMixLevels.Set(1f, engine, ambient, audibleUi);
+                AudioMixLevels.SetGpsVoice(true);
+                p.Volume = volume;
+                p.Muted = false;
+                if (control == "GPS off") p.Enqueue(announcement, announcement.Length);
+                p.Step(NavVoicePlayer.DuckAttackS * 0.5f);
+                float halfAttack = AudioMixLevels.VoiceDuck01;
+                p.Step(NavVoicePlayer.DuckAttackS * 0.5f);
+                float restored = AudioMixLevels.VoiceDuck01;
+                float audibleGain = AudioMixLevels.DuckGain;
+
+                TestContext.WriteLine(System.FormattableString.Invariant(
+                    $"B-232 control={control} silentAtStart={silenceBeforeAnnouncement} duck=[{started:F4}, {halfRelease:F4}, {released:F4}, {halfAttack:F4}, {restored:F4}] gain=[{silentGain:F4}, {audibleGain:F4}]"));
+                Assert.AreEqual(silenceBeforeAnnouncement ? 0f : 1f, started, "end of initial attack");
+                Assert.AreEqual(silenceBeforeAnnouncement ? 0f : 0.5f, halfRelease, 1e-5f, "middle of release");
+                Assert.AreEqual(0f, released, "end of release");
+                Assert.AreEqual(1f, silentGain, "full engine / ambient gain at zero duck");
+                Assert.AreEqual(control != "GPS off", activeWhileSilent, "only the GPS switch clears the announcement");
+                if (control != "Master" && control != "GPS off")
+                {
+                    Assert.AreEqual(0f, silentVolume, "voice source is silent");
+                }
+                Assert.AreEqual(0.5f, halfAttack, 1e-5f, "middle of attack after restoration");
+                Assert.AreEqual(1f, restored, "end of attack after restoration");
+                Assert.AreEqual(1f - AudioMixLevels.DuckDepth, audibleGain);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                Object.DestroyImmediate(bank);
+                Object.DestroyImmediate(clip);
+                AudioMixLevels.Set(master, engine, ambient, ui);
+                AudioMixLevels.SetGpsVoice(gpsVoice);
+                AudioMixLevels.SetVoiceDuck(originalDuck);
+            }
+        }
+
+        [Test]
         public void GpsVoice_Switch_Silences_Player_And_Is_Saved_With_The_Settings()
         {
             var bank = ScriptableObject.CreateInstance<NavVoiceBank>();
