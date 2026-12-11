@@ -7161,3 +7161,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Preflight bazy: brak wpisu w queue.csv. Gałąź ingest zawiera plan i manifesty kafla. Katalog derived w worktree wskazuje junctionem na główny katalog repo.
 - Następny krok `git show codex-bialystok-ingest-s25:artifacts/codex-bialystok-prep-s25/wejscia/queue.csv` i weryfikacja przypiętego planu.
 
+
+- SHA i rozmiar 15 przypiętych plików wejścia zgodne z planem z 9fe5a40fd (596 839 333 B). Plan, pin 2025 i indeksy per kafel odebrane.
+- Następny krok: `pwsh -NoProfile -File artifacts/bialystok-dojlidy-gorne/stage-private.ps1 -Region bialystok-dojlidy-gorne -Root (Resolve-Path artifacts/bialystok-dojlidy-gorne/staging).Path -Plan (Resolve-Path artifacts/bialystok-dojlidy-gorne/wejscia).Path`, następnie `wgpy.cmd -B tools/worldgen/build_region.py --region bialystok-dojlidy-gorne --offline-index` z prywatnego katalogu.
