@@ -7238,3 +7238,6 @@ Get-Item Data/raw/derived,Data/raw/gugik,Data/raw/osm | Select-Object Name,LinkT
 
 bialystok-bacieczki-lence | Prywatna kopia w artifacts/bialystok-bacieczki-lence/offline, SHA 12 wejść potwierdzone, wave_inputs OK.
 & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/bialystok-bacieczki-lence/offline/tools/worldgen/build_region.py --region bialystok-bacieczki-lence --offline-index
+
+bialystok-bacieczki-lence | build_region OK, Z 129.77, 62 węzły, 64 krawędzie, 227 budynków, 0 braków NMT.
+Get-Content Data/Regions/bialystok-bacieczki-lence/roads.graph.json -Raw | ConvertFrom-Json

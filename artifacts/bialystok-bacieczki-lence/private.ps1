@@ -16,3 +16,5 @@ foreach ($dirName in 'tools/worldgen','Data/SourceManifests',"Data/Regions/$rid"
   robocopy $dirName "$box/$dirName" /E /XJ /XD .venv __pycache__ /NFL /NDL /NJH /NJS | Out-Null
   if ($LASTEXITCODE -ge 8) {throw $dirName}
 }
+Copy-Item Data/Admin "$box/Data/" -Recurse -Force
+Copy-Item Data/Overrides,Data/Streaming,Data/*.json "$box/Data/" -Recurse -Force
