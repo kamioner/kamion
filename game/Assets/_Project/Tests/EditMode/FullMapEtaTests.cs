@@ -109,6 +109,13 @@ namespace Game.Tests
             Assert.That(Subtitle, Is.EqualTo("pozostało 0 m · Wyznaczanie trasy…"));
 
             SetField(m_Nav, "m_TripPlanning", false);
+            object trip = m_Nav.GetType().GetProperty("Trip").GetValue(m_Nav);
+            PropertyInfo failed = trip.GetType().GetProperty("Failed");
+            failed.SetValue(trip, true);
+            Invoke(m_Map, "LateUpdate");
+            Assert.That(Subtitle, Is.EqualTo("pozostało 0 m"), "A partial route does not reach the destination");
+
+            failed.SetValue(trip, false);
             Invoke(m_Map, "LateUpdate");
             Assert.That(Subtitle, Is.EqualTo("Cel osiągnięty"));
 

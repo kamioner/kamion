@@ -423,7 +423,7 @@ namespace Game.UI.Navigation
         {
             // ADR 0302: compare display precision using the same distance formatter as the other navigation views.
             var g = m_Nav.Guidance;
-            bool arrived = g.HasRoute && g.Arrived && !m_Nav.TripPlanning;
+            bool arrived = g.HasRoute && g.Arrived && !m_Nav.TripPlanning && !m_Nav.Trip.Failed;
             m_B.Clear();
             if (g.HasRoute && !arrived && float.IsFinite(g.RemainingM))
                 NavDraw.AppendDistance(m_B, g.RemainingM);
