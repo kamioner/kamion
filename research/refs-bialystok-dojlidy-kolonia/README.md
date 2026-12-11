@@ -35,3 +35,32 @@ SOURCED [O,M,G]. ESTIMATED R to promień okręgu przez trzy kolejne punkty osi O
 1. **Skład Północny** w318838827 [G1]. Od Kuronia 781593/590659 na zachód w482308218 między wodą a parkingiem. Brama n4751530085 781417/590685, dalej prywatna w210868225. M droga wewnętrzna 1,3 m od bramy. Ciężarówki przy jezdni, zbiorniki i stosy po stronie hali. Nie kierować na szlaban parkingu 781446/590712. Łuk dojazdu przy 781495/590689 R≈136 m, w samej bramie brak próbek skrętu. Pierwszy wybór do próby.
 2. **Hala Południe** w234838470 [G2]. Z Kuronia na południe Kalicińskiego w614216215, w prawo w984030316 przy 781351/590221 (M 0,2 m). Brama 781339/590221 i szlaban 781331/590221. Za nimi plac po zachodniej stronie, przy 781300/590223 R≈10 m z ostrego załamania polilinii. Oś M kończy pokrycie dojazdu na ulicy, przy bramie dystans 12,1 m. Nie mylić z prywatnym wjazdem 781198/590339.
 3. **Magazyn Pod Łąką** w884075752 [G3]. Z Eliasza 781724/590334 (M 0,4 m) w1383342216 przez 781692/590330, dalej jednokierunkowa w1080552983 na zachód i północ, wyjazd 781672/590421 → w1383342215. Prywatne 10 km/h. M od bram 31,8 i 35,2 m. G3 widać korytarz między halami, nie rozstrzyga kierunku. R≈6,2 m przy 781581/590325 i 8,5 m przy 781563/590406. Wstrzymać zlecenie do testu naczepy.
+
+## Scenografia i kamery
+
+SOURCED [F1,4,20,25,G1–3] niskie hale o dużym rzucie, jasnoszare i białe płaskie dachy, rytm świetlików i ciemnych paneli, miejscami czerwony pas, lekkie ogrodzenia. Na medianie pary wygiętych ramion. Składowiska z F3,21,24 są z 2017 r., nie utrwalać jako współczesnych. [G4–5,F14,32,34] wolnostojące domy, małe budynki w głębi parcel, dachy dwu- i wielospadowe czerwone, grafitowe i szare, zieleń przy płotach. Liczba kondygnacji UNVERIFIED. [F7–9,27,29,G7] przy cmentarzu zostawić ogrodzenie i szeroki chodnik, pojedyncze łukowe oprawy, czerwone wiaty. [F11,16–19,31–32] białe pnie i luźne korony przy DK19, na Grabowej gęsty las mieszany. Brzozy i sosny ESTIMATED, gatunki UNVERIFIED. Nie powtarzać jednego modelu drzewa w równym rytmie.
+
+Kamery ESTIMATED dla QA, azymut od północy siatki zgodnie z ruchem wskazówek zegara. Punkty G są środkami wycinków, do jazdy przesunąć na właściwy pas.
+
+|E|N|°|cel|
+|---:|---:|---:|---|
+|781067|590360|95|W Kuronia wjazd|
+|781067|590372|275|W powrót|
+|781720|590890|130|G0 światła|
+|781434|590699|235|G1 brama|
+|781335|590283|170|G2 dojazd|
+|781677|590424|270|G3 wyjazd|
+|782798|589305|65|G4 rondo|
+|781854|589150|270|G5 Grabowa|
+|782460|590300|130|G6 zmiana nazwy|
+|782140|590555|130|G7 cmentarz|
+|781627|590663|260|G8 wlot|
+|782270|590449|130|F10 pasy|
+|781459|591103|130|N Suchowolca|
+|781917|591103|220|N Plażowa|
+|783115|589528|240|E Stoczni|
+|783115|589778|310|E Zabłudowska|
+|781854|589055|0|S Dojlidy Górne|
+|781067|589101|90|W Grabowa|
+
+KartaView i Panoramax zwróciły po 0 wyników przy 781768/589564, 782552/589284 i 782798/589305 (promień lub półbok 250 m). Stoczni i Dojlidy Górne tylko z góry. Eliasza wymaga osobnego przejazdu fotograficznego.
