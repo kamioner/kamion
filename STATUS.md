@@ -7222,3 +7222,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GOTOWE: bialystok-dojlidy-solniczki. NMT 2025, 15 plików, 594199436 B, CheckOnly OK.
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
+
+- GOTOWE: bialystok-bacieczki-lence. NMT 2025, 12 plików, 471395725 B, CheckOnly OK.
+  Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.

@@ -43,3 +43,5 @@ Skorowidze GUGiK pokrywają nominalnie 22 pola ortofotą RGB 0,25 m z 2024 r. Dl
 - GOTOWE: bialystok-bacieczki-dobrzyniewo. NMT 2025, 15 plików, 588213720 B, CheckOnly OK.
 
 - GOTOWE: bialystok-dojlidy-solniczki. NMT 2025, 15 plików, 594199436 B, CheckOnly OK.
+
+- GOTOWE: bialystok-bacieczki-lence. NMT 2025, 12 plików, 471395725 B, CheckOnly OK.
