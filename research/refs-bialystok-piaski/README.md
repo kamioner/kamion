@@ -46,3 +46,37 @@ Rozbieżności dotyczą szczegółów przekroju i brakujących tagów. W sprawdz
 SOURCED [O]. Maxweight=8 na Zwierzynieckiej 192240485, 236769918, 261469444, 268172018, 355159744, 599065732, 1322713309. Także na Branickiego 572651593 i 1123136546. Maxweight=10 na dojazdach 259475770, 1385591260, 1385591262. Hgv=no na 225781704 i Grunwaldzkiej 226923584. Maxheight=4.2 na 248543491 (motor_vehicle=private) i 822325203 (access=no). Dziewięć highway=stop, m.in. 316700290 i 2998203332 w rejonie węzła Nowakowskiego. Zachować direction i side. Relacja 3185863 wyklucza lewy skręt z 274888427 przez 260019498 na 268172018.
 
 UNVERIFIED — fizyczne B-16, B-18 i B-20, wyjątki oraz aktualność znaków. Tagi wysokości, masy i STOP są wskazówkami do kontroli, nie dowodem wyglądu znaku. Nie przenosić STOP na sąsiednią jezdnię.
+
+## Zlecenia fikcyjne
+
+1. **Piec nad Stawem — odbiór pieczywa.** SOURCED [O,G g0/z0,M,F509–511]. Obrys 389182333 po przecięciu z polem ma 12 477,36 m² (WKT zaokrąglone do cm), część zachodnia leży za szwem. Z Pogodnej 55805648 na 777075,73/591556,24 w stronę NW po kostce 42993684. Węzeł leży 0,27 m od miejskiej osi 130534 (odległość punkt–linia). Przecięcie ciągu rowerowego 3884486199, potem poprzeczny ruch parkingu i brama 3923391801 na 777056,17/591586,37. Dalej prywatne 389107264 i 389107253. Na z0 widać samochody przy zjeździe i zwężenie między halami. F510 pokazuje otwartą bramę przy pawilonie, ale przypisanie zdjęcia konkretnie do tego węzła jest UNVERIFIED.
+   
+   ESTIMATED [O] — kąt między osią Pogodnej od wschodu i pierwszym odcinkiem wjazdu około 92° (zmiana kursu). Okręgi przez trzy kolejne punkty osi 389107264 przy 777023,40/591639,32 i 777009,95/591639,77 mają promienie 27,7 i 21,2 m. Na pętli 389107253 przy 776990,76/591698,97 tylko 4,0 m. Liczone jako abc/(4 × pole trójkąta). Są to miary załamań polilinii. Przy samym skręcie z Pogodnej graf ma wspólny punkt, bez łuku. Rzeczywisty promień wjazdu, światło bramy i obwiednia naczepy UNVERIFIED. Sprawdzić cofanie na placu przed pętlą. Nie wyznaczać automatycznego zawracania.
+2. **Kort i Siatka — dostawa sprzętu.** SOURCED [O,G z2/g4]. Od Wiejskiej naprzeciw Pogodnej do parkingu obok kortów. Szlaban 6491498336 (777412,35/591632,65) na 691705364, drugi 6491498335 (777394,88/591675,21) na prywatnym 692954663. Wspólny węzeł 2422801973 i prywatny 233973548, tagi 30 km/h. Nie trasować przez sąsiednie furtki na footway. ESTIMATED — rozważyć mały samochód dostawczy. Zgoda, wolna powierzchnia między autami i przejazd ciężarówki UNVERIFIED.
+
+## Wskazówki wizualne
+
+- SOURCED [F23,27,28,36,315,336,509–511] — zestawić niskie hale o długich okapach i dwukondygnacyjne usługi z wysokimi płytami. Przy blokach garaże, żywopłoty, żółte i kremowe szczyty. Na zakładzie biały tynk, ciemny cokół, komin. ESTIMATED [F526] około pięciu kondygnacji w widocznym szeregu. Nie rozciągać tej wartości na całą ulicę.
+- SOURCED [F70,72,77,259,432,494] — zachować różnicę między drewnianym domem ze stromym czerwonym dachem, ozdobnym murem ceglanym i nową fasadą z zaokrąglonymi balkonami. Wieża kościelna jako punkt orientacyjny. F462 przedstawia stan przejściowy.
+- SOURCED [F66,402,411,420,471,477,489,538] — przy lesie zwarty podszyt i białe pnie, w parku prześwity i ławki, na ulicy młode drzewa między kostką a asfaltem. ESTIMATED brzozy w F471, świerk w F23. Dokładne gatunki UNVERIFIED.
+- SOURCED [F72,429,480,516,615,619,621] — dwuramienne słupy, żółte podstawy znaków na wysepkach, czerwone wygrodzenia i wiaty, włazy w kostce. Odtwarzać geometrię bez logotypów.
+
+## Kamery kontrolne
+
+ESTIMATED [O,G], E/N w metrach, azymut od północy siatki zgodnie z ruchem wskazówek zegara. Punkty do ustawienia po próbkowaniu NMT. Kierunki jazdy na szwach według kolejności współrzędnych OSM.
+
+|E|N|°|Kontrola|
+|---:|---:|---:|---|
+|776971|592255.31|128|Kopernika 249649182 do miasta|
+|777320|591935|0|wyspa Nowakowskiego i pasy BUS|
+|777400|592345|90|Wyszyńskiego, przejazdy rowerowe|
+|777901|592916|270|Legionowa, przystanki|
+|778412|592520|315|Skłodowskiej-Curie, pierzeja|
+|778240|591850|20|11 Listopada, rozdział wlotu|
+|777926.88|591103|22|11 Listopada, skraj lasu|
+|777451.30|591103|334|Wiejska 86040772 na północ|
+|777218|591540|0|zatoka i buspas|
+|777075.73|591556.24|329|zjazd do zakładu|
+|778900|591687|109|Zwierzyniecka, szew i limit masy|
+
+Na przeciwnych jezdniach skontrolować wyjazdy 1447105901 na zachód i 303977282 na południe. Brak odbioru Unity.

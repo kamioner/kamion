@@ -6,3 +6,5 @@ Obejrzano 61 zdjęć. W manifeście 56 różnych SHA-256 z autorstwem i licencj�
 Następnie: Import-Csv research/refs-bialystok-piaski/manifest.csv | Group-Object licencja
 Porównano 9 wycinków i 4 zbliżenia, opisano osie, ograniczenia i zatokę. Budżety 77/77.
 Następnie: Import-Csv research/refs-bialystok-piaski/punkty.csv | Where-Object node -eq 3923391801
+Dodano 2 miejsca, pomiary łuków, 11 kamer i raport. Odbiór ciężkiego zestawu pozostaje otwarty.
+Następnie lider: Get-Content research/refs-bialystok-piaski/README.md
