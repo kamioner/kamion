@@ -10,3 +10,5 @@
 - Następna komenda pod slotem heavy: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting clear -Cameras cab-dash -Width 960 -Height 540 -OutputDir artifacts/codex-game-triage-s25/s25-paliwo-na-limiterze/vqa-before-clear`.
 - Wstępny raport zawiera wyniki pomiaru offline i komplet bramek GIS. Unity importuje zależności dla pierwszego przebiegu Win64.
 - Po imporcie skrypt wykona `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter TurnSignalAndInstrumentTests` na obu wersjach.
+- Bazowy Unity EditMode potwierdził reprodukcję. 25/26 przeszło, jedyna porażka to pełne odcięcie z naliczaniem 2,4 l/h. Poprawiono odczyt wyjścia NUnit w tymczasowej otoczce.
+- Następna komenda pod slotem heavy to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter TurnSignalAndInstrumentTests` na zmianie, po dwóch kadrach bazowych.
