@@ -7134,3 +7134,21 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Powtórzono trzy próby rundy 303. Kody 0/0/0 → 0/2/0 dla 25/25, 25/10 i 10/10 ms. Tabela i liczniki identyczne we wszystkich trzech próbach. Obejrzano planszę CLI i archiwalne PNG High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-b989-s25/dowody/pytest-exit.txt` po zakończeniu testów, następnie zapisać i skopiować raport.
+
+## codex-backlog-r304-s25
+- Krok 1. Przeczytano zasady, raport rundy 303, HANDOVER i ADR 0074/0240. Do reprodukcji wybrano montaż kadrów per kamera oraz niejednoznaczne nazwy prototypów w audycie cieni.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r304-s25/proba.py`.
+
+- Krok 2. Sonda potwierdziła 6 przebiegów montażu, 4 kontroli sheets i 8 audytów GLB. Deduplikacja objęła 294/294 wcześniejsze rundy 10–303. Dowody zapisano w artefaktach worktree.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 3. Testy montażu, audytu cieni i czterech bramek GIS dały 494 zaliczone w 126,68 s. Raport zawiera kryteria odbioru B-991 i B-992.
+- Następny krok: `Get-Content artifacts/codex-backlog-r304-s25/dowody/sonda.log`, obejrzeć końcowe plansze High i zweryfikować kopię raportu oraz dowodów.
+
+- Krok 4. Końcowa sonda potwierdziła 18 przebiegów. Obejrzano cztery plansze High clear i overcast. Skopiowano raport z dowodami i potwierdzono SHA-256 112 plików. Unity, import i generowanie świata: 0. Kafle do odświeżenia: 0.
+- Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r304-s25/WYNIKI.md'`; po publikacji #12 zlecić B-991 i B-992 według kryteriów w raporcie.
+
+## Wznowienie codex-b989-s25
+
+- Scalono main do gałęzi zadania i zachowano oba wpisy STATUS.md. Logi D3D, GIS, pcperf i perf mają pełne podsumowania. Przerwany przebieg audio wymaga powtórki.
+- Następny krok dla B-989: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
