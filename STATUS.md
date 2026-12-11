@@ -7166,3 +7166,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zapisano trzy manifesty offline oraz sześć punktów topview i pięć kamer kontrolnych. Rondo 513377576 jest po stronie 02 zgodnie z planem etapu 4.
 - Następny krok: po zakończeniu bieżącego `wgpy.cmd -B tools/worldgen/build_region.py --region dw676-suprasl-01 --offline-index` sprawdzić graf i bbox, następnie zająć slot heavy.
+
+- Krok 4. Build regionu offline zakończył się kodem 0. Kotwica NMT 143,09 m, graf 217 węzłów i 220 krawędzi, 584 budynki. Zapisano rzeczywiste węzły kontroli jezdni S → E, osobno zinwentaryzowano powrót E → S.
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dw676-suprasl-01-s25`, potem `wgpy.cmd -u -B tools/worldgen/roads/build_world.py --region dw676-suprasl-01 --check-route`.
