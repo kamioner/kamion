@@ -7124,3 +7124,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Wdrożono B-988 w `verify` i dodano regresję CLI w obu pogodach. Gate 3: 237 zaliczonych, 6 pominiętych. Sonda po zmianie: 12 odrzuceń kodem 6 i 4 poprawne kody 0, w tym 2 próby TIMEOUT.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Następnie testy perf i audio oraz kontrola plansz.
+
+- Krok 4. Obejrzano plansze PNG High clear i overcast. SHA-256 PNG i logu zgadza się w 16/16 parach. Perf: 298 zaliczonych.
+- Następny krok po zakończeniu GIS i audio: `Get-ChildItem artifacts/codex-b988-s25/dowody -Filter 'pytest*' | ForEach-Object { Get-Content -LiteralPath $_.FullName -Tail 8 }`. Uzupełnić wyniki i skopiować raport centralnie.
