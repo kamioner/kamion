@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 
+import numpy as np
 import pytest
 import yaml
 from shapely.geometry import Polygon
@@ -72,3 +73,64 @@ def test_lines_run_through_junction_patches(qa):
 
 def test_no_stacked_crossings(qa):
     assert "crossings_merged" in qa["summary"]
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("control", ["mixed", "signal", "roundabout", "ambiguous"])
+def test_stop_sign_and_line_on_the_same_inbound_arm(reverse, control):
+    from roads import junctions, markings, network
+    from roads.meshing import MeshBuf
+    from streetscape import furniture
+
+    xy = [(0, 0), (-100, 0), (100, 0), (0, -100), (0, 100)]
+    nodes = [{"id": f"n{i}", "x": x, "y": y} for i, (x, y) in enumerate(xy)]
+    edges = []
+    for i in range(1, len(xy)):
+        a, b = (i, 0) if reverse else (0, i)
+        attrs = {"highway": {"v": "primary" if i <= 2 else "tertiary"},
+                 "oneway": {"v": "no"}, "lanes": {"v": 2}}
+        edges.append({"id": f"e{i}", "from": f"n{a}", "to": f"n{b}",
+                      "geometry": [xy[a], xy[b]], "attrs": attrs})
+    points = [{"kind": "highway=stop", "osm_node": 31,
+               "e": 0.0, "n": 0.0 if control == "ambiguous" else -15.0},
+              {"kind": "highway=give_way", "osm_node": 41, "e": 0.0, "n": 15.0}]
+    if control == "signal":
+        points.append({"kind": "highway=traffic_signals", "osm_node": 51, "e": 0.0, "n": 0.0})
+
+    net = network.load({"nodes": nodes, "edges": edges}, (0, 0))
+    for c in net.chains:
+        c.z, c.e = np.zeros_like(c.line.s), np.zeros_like(c.line.s)
+    network.assign_sides(net, [], built_up=True)
+    if control == "roundabout":
+        next(c for c in net.chains if c.id == "c:e1").roundabout = True
+    (j,) = junctions.build_junctions(net, points)
+    network.assign_sides(net, [], built_up=True, trims=True)
+
+    pl = furniture.Placer(lambda e, n: np.zeros(np.shape(e)))
+    rep = {}
+    furniture.junction_signs(pl, net, [j], points, rep, set())
+    signs = {j.arms[i].chain.id: code for i, code in getattr(j, "minor_signs", [])}
+
+    buf = MeshBuf()
+    markings._build_markings(buf, net, [j], points, {})
+    lines = {}
+    for part in buf.parts:
+        kind, _, chain = part.src.partition("@")
+        if kind in {"P-12", "P-13", "P-14"}:
+            lines.setdefault(chain, set()).add(kind)
+
+    assert (signs.get("c:e3"), signs.get("c:e4"),
+            lines.get("c:e3"), lines.get("c:e4")) == {
+        "mixed": ("B-20", "A-7", {"P-12"}, {"P-13"}),
+        "signal": (None, None, {"P-14"}, {"P-14"}),
+        "roundabout": (None, None, {"P-13"}, {"P-13"}),
+        "ambiguous": ("B-20", "B-20", {"P-12"}, {"P-12"}),
+    }[control]
+    if control == "roundabout":
+        assert rep["junction_signs"] == {"A-7": 3, "C-12": 3}
+    if control == "mixed":
+        (stop_line,) = [p for p in buf.parts if p.src == "P-12@c:e3"]
+        assert np.all(stop_line.V[:, 0] > 0)  # right-hand side for northbound traffic
+        assert np.all(stop_line.V[:, 1] < 0)
+        (stop_post,) = [post for post, _ in pl.sign_assemblies if post["n"] < 0 and post["e"] > 0]
+        assert stop_post["e"] > stop_line.V[:, 0].max()
