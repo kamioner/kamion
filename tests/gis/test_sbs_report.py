@@ -118,6 +118,82 @@ def test_report_exports_offline_frames_and_escapes_embedded_json(tmp_path):
 
 
 HIGH_STATES = ('High-clear', 'High-overcast')
+
+
+@pytest.mark.parametrize(('change', 'count', 'coverage'), [
+    ('excluded', 6, 'COMPLETE'),
+    ('omitted_states', 4, 'INCOMPLETE'),
+    ('omitted_run', 8, 'COMPLETE'),
+    ('diagnostic', 8, 'COMPLETE'),
+])
+def test_repeated_publication_matches_fresh_report(tmp_path, change, count, coverage):
+    run = fixture_run(tmp_path, states=report.STATES, bound=True)
+    review = tmp_path / 'recognition.json'
+    verdict = {'gate_result': 'FAIL', 'assessments': []}
+    review.write_text(json.dumps(verdict))
+    snapshot = run / 'inputs/sbs_references.json'
+    refs = report.read(snapshot)['references']
+    refs.append(dict(refs[0], camera='sbs-other'))
+    snapshot.write_text(json.dumps({'references': refs}))
+    for state in report.STATES:
+        folder = run / 'sheets' / state
+        metric_file = folder / 'metrics.json'
+        metrics = report.read(metric_file)
+        metrics['pairs'].append(dict(metrics['pairs'][0], camera='sbs-other'))
+        metric_file.write_text(json.dumps(metrics))
+        (folder / 'sbs-other.png').write_bytes(b'image-fixture')
+
+    def png_hashes(directory):
+        return {file.relative_to(directory).as_posix(): sha256(file.read_bytes()).hexdigest()
+                for file in directory.rglob('*.png')}
+
+    out = tmp_path / 'reused'
+    runs = [run]
+    if change == 'omitted_run':
+        runs.append(fixture_run(tmp_path, name='sbs-r3', bound=True))
+    report.build_report(runs, out, review)
+    before = png_hashes(out)
+    foreign = out / 'frames/sbs-r2/High-clear/sbs-unrelated.png'
+    foreign.write_bytes(b'foreign PNG')
+
+    for state in HIGH_STATES:
+        metric_file = run / 'sheets' / state / 'metrics.json'
+        if change == 'omitted_states':
+            metric_file.unlink()
+        if change in ('excluded', 'diagnostic'):
+            metrics = report.read(metric_file)
+            excluded = metrics['pairs'].pop(0)
+            metrics['rejected_poses'].append({'camera': excluded['camera']})
+            metric_file.write_text(json.dumps(metrics))
+            if change == 'diagnostic':
+                diagnostic = run / 'diagnostics' / state
+                diagnostic.mkdir(parents=True)
+                payload = b'diagnostic'
+                row = dict(excluded, pose_confidence='C', sheet_sha256=sha256(payload).hexdigest())
+                (diagnostic / 'metrics.json').write_text(json.dumps(dict(metrics, pairs=[row])))
+                (diagnostic / 'sbs-test.png').write_bytes(payload)
+
+    fresh = tmp_path / 'fresh'
+    report.build_report([run], fresh, review)
+    report.build_report([run], out, review)
+    data = report.read(out / 'data.json')
+    links = {row['image'] for item in data['runs'] for state in item['states'].values()
+             for row in state['pairs'] if row['image']}
+    actual = png_hashes(out)
+    assert actual.pop(foreign.relative_to(out).as_posix()) == sha256(b'foreign PNG').hexdigest()
+    assert len(links) == count
+    assert actual.keys() == links
+    assert actual == png_hashes(fresh)
+    assert all(not (out / path).exists() for path in before.keys() - links)
+    for path in links:
+        if change == 'diagnostic' and '/High-' in path and path.endswith('/sbs-test.png'):
+            assert actual[path] == sha256(b'diagnostic').hexdigest()
+        else:
+            assert actual[path] == before[path]
+    assert data['runs'][0]['state_coverage']['status'] == coverage
+    assert data['recognition'] == verdict
+
+
 WHOLE_SECOND = '2026-11-11T22:00:00'
 
 
