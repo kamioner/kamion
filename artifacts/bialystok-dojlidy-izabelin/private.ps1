@@ -12,5 +12,5 @@ foreach($rel in $copies.Keys){
  if(!(Test-Record $entry.Record $dest)){throw $rel}
  "$($entry.Record.sha256)  $rel" | Add-Content "$a/input.sha256"
 }
-git archive HEAD tools/worldgen scripts Data/SourceManifests Data/Plans Data/Regions/$rid Data/Streaming | tar -xf - -C $x
+git archive HEAD Data/Overrides Data/Admin tools/worldgen scripts Data/SourceManifests Data/Plans Data/Regions/$rid Data/Streaming | tar -xf - -C $x
 if($LASTEXITCODE){throw 'git archive'}

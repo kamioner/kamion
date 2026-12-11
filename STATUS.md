@@ -7239,3 +7239,6 @@ Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/private.ps1
 
 bialystok-dojlidy-izabelin — kopia offline 15/15 SHA w artifacts, junctiony bez zmian.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/bialystok-dojlidy-izabelin/offline/tools/worldgen/build_region.py --region bialystok-dojlidy-izabelin --offline-index
+
+bialystok-dojlidy-izabelin — region 126/132, 596 budynków, 11 portali, QA Mickiewicza 810,103 m.
+Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/world.ps1
