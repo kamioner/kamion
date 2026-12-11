@@ -1,5 +1,8 @@
 {
-  "provenance": "authored_override, ADR 0375",
-  "pins": {"nmt_year": "2025"},
-  "reason": "Plan zaakceptowany przez kolejkę codex-bialystok-ingest-s25. NMT 2025 jest zgodny z rocznikiem kafli bialystok-maczka i dk8-wasilkow-01."
+  "provenance": "authored_override (ADR 0209/0212), ingest Białegostoku",
+  "pins": {
+    "nmt_year": "2025"
+  },
+  "reason": "Wspólny rocznik w planie wejść. Zestaw arkuszy wskazuje cache.csv.",
+  "verify": "Szwy z istniejącymi światami według raportu ingestu."
 }
