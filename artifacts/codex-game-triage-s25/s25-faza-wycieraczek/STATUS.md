@@ -18,3 +18,6 @@
 
 - Bazowe PC High clear i overcast przerwały VQA przed renderem. DrivingLab wskazuje brak prefabu Tractor4x2_TRAKT (GUID 4cd4c98f4f348194ea87e419fbf570d6). Ślad stack trace w visual-before.log. Ten sam audyt audio zalicza bazowy ślad.
 - Następny krok. pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter CabMechanismsTests, potem VQA po zmianie oraz testy PlayMode i GIS pod slotem heavy.
+
+- Odbiór EditMode Win64. EditMode: 27 total, 27 passed, 0 failed, 0 inconclusive, 0 skipped (Passed), unity exit 0 -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\artifacts\codex-game-triage-s25\s25-faza-wycieraczek\tests\editmode-20261211-101525.xml. Szczegóły w editmode.log.
+- Następny krok. pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting clear|overcast.
