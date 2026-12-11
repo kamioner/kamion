@@ -7029,3 +7029,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `robocopy artifacts/codex-b978-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b978-s25 /E` oraz sprawdzenie skrótów i odsyłaczy raportu.
 - WYNIKI.md, sonda, obejrzane plansze High clear/overcast i pełne dowody są w katalogu centralnym. Zgodne SHA-256 207/207 plików i cele 14/14 lokalnych odsyłaczy. Odbiór Unity #12 UNVERIFIED, kafle do odświeżenia 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b978-s25/WYNIKI.md' -Encoding utf8`, integracja `git merge --no-ff codex-b978-s25` i kontrola High clear/overcast zgodnie z raportem.
+
+### codex-b980-s25
+- Przegląd centralnych WYNIKI.md, HANDOVER, historii kodu i ADR 0111 potwierdził otwarte B-980. Selektor bierze pierwszy wpis kamery w wersji recenzji.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py -k duplicate_recognition`.
