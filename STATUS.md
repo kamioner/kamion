@@ -7247,3 +7247,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Antoniuk: Eksport 989 punktów, 0 kolizji, 75 testów OK i 2 pominięte
 - Dalej `Get-Content artifacts/bialystok-antoniuk/route_obstacles.json`
+
+- Antoniuk: Pięć punktów QA, 38 dróg na dwóch szwach bez FAIL
+- Dalej `Get-Content artifacts/bialystok-antoniuk/seam-*.md`
