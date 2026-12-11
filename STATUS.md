@@ -6994,7 +6994,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 ### codex-b976-s25
 - Raport rundy 295, HANDOVER, raporty centralne, historia kodu i ADR 0103 potwierdzają otwarte B-976. Walidator struktury PNG działa w innych narzędziach, a Gate 3 opierał się na dekoderze klatek.
-- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b976-s25/proba.py --expect current`.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b976-s25/proba.py --archive C:/Users/matma/Documents/Claude/kamion/artifacts --output artifacts/codex-b976-s25/dowody/przed --expect current`.
 - Sonda przed zmianą dała PASS / 0 dla 8/8 uszkodzonych PNG i 4/4 poprawnych kontroli High clear i overcast. Testy regresji obejmują podstawowy panel, dodatkowe ujęcie oraz plik bez dopasowania.
 - Następny krok po wdrożeniu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_editor_renders.py tests/gate3/test_frame_exposure.py -k 'unreadable_editor_render or unreadable_phone_capture'`.
 - Gate 3 używa wspólnego walidatora struktury po odczycie PNG, przed utworzeniem panelu, pomiarem ekspozycji i porównaniem RGB. ADR 0103 opisuje zachowanie raportu.
