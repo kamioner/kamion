@@ -7162,3 +7162,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `pwsh -NoProfile -File artifacts/bialystok-pieczurki-grabowka/stage-private.ps1` po zapisaniu recepty stagingu opartej na odebranych indeksach.
 - Prywatny staging: 15/15 SHA zgodnych, 598 999 160 B, indeksy z 0241143ec. Nie zapisano do współdzielonych katalogów danych.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B tools/worldgen/build_region.py --region bialystok-pieczurki-grabowka --offline-index`.
+- Build regionu offline zakończony (175,34 s). Graf 394 węzły / 453 krawędzie, 1874 obrysy. Trasa Ciołkowskiego → Przemysłowa: 2754,63 m na grafie źródłowym, wyłącznie tertiary. Pominięto wariant do południowego szwu przez Wiśniową z limitem OSM 8 t.
+- Następny krok `pwsh -NoProfile -File artifacts/bialystok-pieczurki-grabowka/build-offline.ps1`.
