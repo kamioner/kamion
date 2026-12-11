@@ -35,3 +35,6 @@
 
 - Po scaleniu EditMode 36/36 i GIS 77/77 w 97,77 s (GIS). Slot zwolniony.
 - Następny krok pod slotem heavy `Unity.exe -batchmode -nographics -buildTarget Win64 -buildWindows64Player <temp>/Kamion.exe`.
+
+- Build Win64 z -nographics zakończony kodem 0, przywrócono ProjectSettings.asset. Slot zwolniony.
+- Następny krok na kopii z izolowanym profilem `Kamion.exe -ui_settings_tab 0 -screen-fullscreen 0`.
