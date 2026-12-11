@@ -7146,3 +7146,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zapisano 15 zleceń (9 S i 6 M). Audyt 44 ścieżek źródeł i testów oraz 105 par zleceń wykazał 0 wspólnych ścieżek zapisu. Sprawdzono 302 odsyłacze lokalne raportu. Decyzje właściciela wydzielono do osobnej tabeli.
 - Następny krok: `git diff --name-status 1fae0ade2..HEAD; Get-ChildItem artifacts/codex-game-triage-s25 -Recurse -File`, następnie publikacja kopii i porównanie SHA-256.
+
+- Krok 4. Opublikowano raport, 15 zleceń i dowody w głównym katalogu artefaktów. SHA-256 kopii zgodne w 20/20 plikach. Zmiany obejmują wyłącznie dokumentację zadania i dowody. Świeże VQA i wyniki playera są bramkami wykonawców oraz lidera.
+- Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage-s25/WYNIKI.md'`; po zamknięciu odbioru #12 rozdzielić 15 zleceń na osobne worktree.

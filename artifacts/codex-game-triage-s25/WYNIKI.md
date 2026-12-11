@@ -52,6 +52,10 @@ B-002, B-026, dach B-066, B-069, B-070, B-076, B-112 i wybór Low dla A16 w B-11
 - Świeże pary VQA przed/po są kryterium wykonania poszczególnych zleceń. Triage ma 0 nowych renderów, buildów, importów i uruchomień Unity. Liczby poprawy w grze będą wynikiem pomiarów wykonawców.
 - Lider sprawdza zamrożenie i SHA, następnie rozdziela pliki z `zadania/` na 15 osobnych worktree. Po regresjach offline odbiera pod slotem heavy sceny kontrolne i wspólną regenerację kafli wskazanych przez wykonawców trzech zmian generatora. Listę można odczytać poleceniem `Get-ChildItem 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage-s25/zadania' -Filter *.md`.
 
+## Zmienione pliki i publikacja
+
+W gałęzi zadania zmieniono `STATUS.md` oraz dodano `WYNIKI.md`, 15 plików `zadania/*.md`, log budżetów i trzy pliki dowodowe w tym katalogu. Zmiany w kodzie gry, generatorach, danych i BACKLOG-S21.md: 0. Kopia 20 plików raportu, zleceń i dowodów znajduje się w `C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage-s25/`. Porównanie SHA-256 obejmuje cały komplet.
+
 ## Tabela statusów
 
 **Zamknięte** oznacza wykonaną poprawkę lub uzgodnioną decyzję w zakresie wiersza. **Integracja** oznacza istniejącą zmianę kodu/danych z otwartym dowodem z odpowiadającego eksportu albo playera. **Częściowe** oznacza wdrożony podzakres lub udokumentowaną diagnozę przy otwartej kwestii. **Otwarte** wskazuje pozostałą pracę. **Odbiór** dotyczy próby gry lub danych, **Odroczone** respektuje decyzję o etapie, **Właściciel** wskazuje bramkę decyzji. **Narzędzia** to wpis utrzymany w spisie jako kontekst bez udziału w fali. Dowód historyczny uzupełnia bieżący kod lub późniejsze scalenie, gdy zmienia werdykt. Zestawienie obejmuje 146 przypiętych commitów i ich przynależność do bazy audytu i buildu. [Sprawdzone commity](dowody/commity.tsv) Skrót R/A w wierszach odsyła do legendy BACKLOG-S21. Numery w kolumnie ID prowadzą do źródłowych wierszy w repozytorium.
