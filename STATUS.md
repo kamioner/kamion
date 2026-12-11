@@ -7232,3 +7232,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
+
+- tile-bialystok-sienkiewicza-s25 Staging SHA. Dalej wgpy.cmd tools/worldgen/wave_inputs.py artifacts/codex-bialystok-prep-s25/wejscia --tiles bialystok-sienkiewicza --write
