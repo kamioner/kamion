@@ -1,0 +1,5 @@
+# B-177 · Status
+
+- Start na `fc8c85a757771d099a3506e8f98b567c0b68f4c3`, HEAD czystej gałęzi przygotowanej i uruchomionej dla B-177. Triage `1fae0ade2`. ADR 0003 i 0235 potwierdzają `pNowe = pStare + offset`.
+- W tym worktree są sceny `Boot` i `DrivingLab`. W `_Generated` są Truck i Trailer, brak scen regionów Win64 potrzebnych na szew. VQA szwu `UNVERIFIED`.
+- Następna komenda po przygotowaniu testu regresji: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter MirrorRefreshScheduleTests` pod slotem heavy.
