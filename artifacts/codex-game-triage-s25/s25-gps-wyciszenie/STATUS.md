@@ -14,3 +14,6 @@
 
 - Krok 5. Bazowy EditMode Win64 na `1e33899e6` (kod odtwarzacza jak w `fc8c85a75`): 9/14 zielonych, 5 oczekiwanych czerwonych, 0 pominiętych. VQA High w obu pogodach przerwał brak prefabrykatu TRAKT (GUID `4cd4c98f4f348194ea87e419fbf570d6`), bez PNG. Logi zapisane.
 - Następna komenda po poprawce warunku w `NavVoicePlayer.Step` to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter NavVoicePlayer0328Tests` pod slotem heavy.
+
+- Krok 6. Cel obwiedni wymaga dodatniej głośności źródła i dodatniego mastera. UI 0, Volume 0 i Muted inicjują zwykłe zwalnianie. Po przywróceniu podczas zapowiedzi działa zwykłe narastanie. Próba kandydata z atrapą audio pokazuje `DuckGain=1` po wyciszeniu i `0,5` przy dodatniej głośności.
+- Następne komendy pod slotem heavy to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter NavVoicePlayer0328Tests` oraz `& $wg -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.

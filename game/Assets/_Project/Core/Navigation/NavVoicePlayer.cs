@@ -70,7 +70,7 @@ namespace Game.Core.Navigation
     /// 2D AudioSource in the cab (no mixer in the project, ADR 0270: level = <see cref="Volume"/> x the UI channel of the
     /// player settings, <see cref="AudioMixLevels.Ui"/>). Clips of an announcement follow each other with
     /// <see cref="ClipGapS"/>, announcements with at least <see cref="AnnouncementGapS"/>; nothing overlaps
-    /// (<see cref="NavVoiceClipQueue"/>). <see cref="Duck01"/> rises while speaking and is published to <see cref="AudioMixLevels.VoiceDuck01"/>: TruckAudioController
+    /// (<see cref="NavVoiceClipQueue"/>). <see cref="Duck01"/> rises for an audible announcement and is published to <see cref="AudioMixLevels.VoiceDuck01"/>: TruckAudioController
     /// ducks the engine and ambient loops by it (ADR 0329). The voice can be switched off in the settings (<see cref="AudioMixLevels.GpsVoice"/>).
     /// No allocation per frame.
     /// </summary>
@@ -96,7 +96,7 @@ namespace Game.Core.Navigation
         public AudioSource Source => m_Src;
         /// <summary>Clip taken from the queue, waiting for its gap; null = none.</summary>
         public AudioClip Pending => m_Pending;
-        /// <summary>0..1, follows "speaking or about to speak" with <see cref="DuckAttackS"/> / <see cref="DuckReleaseS"/>.</summary>
+        /// <summary>0..1, follows audible playback and queued speech with <see cref="DuckAttackS"/> / <see cref="DuckReleaseS"/>.</summary>
         public float Duck01 { get; private set; }
 
         AudioSource m_Src;
@@ -169,9 +169,11 @@ namespace Game.Core.Navigation
         {
             if (m_Src == null) return;
             if (!AudioMixLevels.GpsVoice && (m_Src.isPlaying || m_Pending != null || Queue.Count > 0)) Stop();   // switched off while speaking
-            m_Src.volume = Muted ? 0f : Volume * AudioMixLevels.Ui;
+            float voiceVolume = Muted ? 0f : Volume * AudioMixLevels.Ui;
+            m_Src.volume = voiceVolume;
             bool busy = m_Src.isPlaying;
-            float duckTarget = busy || m_Pending != null || Queue.Count > 0 ? 1f : 0f;
+            bool voiceAudible = voiceVolume > 0f && AudioMixLevels.Master > 0f;
+            float duckTarget = voiceAudible && (busy || m_Pending != null || Queue.Count > 0) ? 1f : 0f;
             Duck01 = Mathf.MoveTowards(Duck01, duckTarget, dt / (duckTarget > Duck01 ? DuckAttackS : DuckReleaseS));
             AudioMixLevels.SetVoiceDuck(Duck01);
             if (busy) { m_Idle = 0f; return; }
