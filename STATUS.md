@@ -7244,3 +7244,7 @@ Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd'
 ### bialystok-krywlany-olmonty — kontrola źródeł
 NMT 2049² bez luk, kotwica 145,66 m. PBF N–E 1615,77 m między węzłami wewnętrznymi. Kandydat trasy i kamery do sprawdzenia.
 Następnie: git worktree list | Select-String 'tile-bialystok-krywlany-olmonty'
+
+### bialystok-krywlany-olmonty — przekazanie częściowe
+Raport artifacts/bialystok-krywlany-olmonty/WYNIKI.md. Oczekuje na prywatny staging poza C: i D: oraz rozstrzygnięcie zapisu produktów.
+Następnie na E: pwsh -NoProfile -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-krywlany-olmonty -Root (Get-Location).Path -CheckOnly
