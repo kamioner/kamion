@@ -21,6 +21,7 @@ import math
 import re
 import subprocess
 import sys
+from contextlib import contextmanager
 from decimal import Decimal
 from pathlib import Path, PureWindowsPath
 
@@ -29,8 +30,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 try:
     from png_opacity import alpha_minimum, frame_rgb8, is_16bit_png, native_rgb_signature
+    from png_structure import validate_png_chunks
 except ModuleNotFoundError:
     from scripts.png_opacity import alpha_minimum, frame_rgb8, is_16bit_png, native_rgb_signature
+    from scripts.png_structure import validate_png_chunks
 
 # ---------------------------------------------------------------- thresholds (WORKING_VALUE)
 ALBEDO_LO, ALBEDO_HI = 30, 240          # docs/06 section 2: sRGB albedo range (no pure black / pure white)
@@ -146,6 +149,17 @@ def discover_apk_info(phone_dir: Path, apk_arg: str | None, repo: Path) -> dict:
             "warnings": warnings, "conflicts": conflicts}
 
 
+@contextmanager
+def open_evidence_frame(path: Path):
+    with path.open("rb") as stream, Image.open(stream) as im:
+        # Preserve decoder errors, then check PNG chunks Pillow can skip during load.
+        im.load()
+        if im.format == "PNG":
+            stream.seek(0)
+            validate_png_chunks(stream)
+        yield stream, im
+
+
 def check_unique_frames(files: dict[str, Path], read_errors: dict[Path, str] | None = None) -> dict:
     """Group phone frames by native dimensions and decoded RGB samples."""
     if read_errors is None:
@@ -155,8 +169,7 @@ def check_unique_frames(files: dict[str, Path], read_errors: dict[Path, str] | N
     for label, path in sorted(files.items()):
         if path not in read_errors:
             try:
-                with path.open("rb") as stream, Image.open(stream) as im:
-                    im.load()
+                with open_evidence_frame(path) as (stream, im):
                     signature = native_rgb_signature(frame_rgb8(im), path, is_16bit_png(stream))
                 groups.setdefault(signature, []).append(label)
             except (OSError, EOFError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
@@ -644,7 +657,7 @@ def check_frame_exposure(files: dict, read_errors: dict | None = None, *, phone_
             r = {"p50": None, "dark_frac": None, "ok": False, "error": read_errors[f]}
         else:
             try:
-                with Image.open(f) as im:
+                with open_evidence_frame(f) as (_, im):
                     # Phone subdirectories identify captures but do not describe the camera.
                     camera_label = label.rsplit("/", 1)[-1] if label.startswith("phone ") else norm(label)
                     r = frame_exposure(im, interior=bool(FRAME_INTERIOR.search(camera_label)))
@@ -832,9 +845,8 @@ def fit(im: Image.Image, w: int, h: int) -> Image.Image:
 def editor_panel(path, w, h, title, read_errors, non_opaque, signatures, sub=""):
     if path not in read_errors and path not in non_opaque:
         try:
-            with path.open("rb") as stream, Image.open(stream) as im:
+            with open_evidence_frame(path) as (stream, im):
                 min_alpha, full_alpha = alpha_minimum(im, stream, path)
-                im.load()
                 if min_alpha == full_alpha:
                     rgb = frame_rgb8(im)
                     panel = caption(fit(rgb, w, h), title, sub)
@@ -877,7 +889,7 @@ def make_sheets(cams, renders, phone_dir, phone_matches, refs, photos_root, out:
             rel = path.relative_to(phone_dir).as_posix()
             sub = rel + (f"  (+{len(ph) - 1} more)" if len(ph) > 1 else "")
             try:
-                with Image.open(path) as im:
+                with open_evidence_frame(path) as (_, im):
                     preview = fit(im, TW, TH)
                 row1.append(caption(preview, "PHONE screencap", sub))
             except (OSError, EOFError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:

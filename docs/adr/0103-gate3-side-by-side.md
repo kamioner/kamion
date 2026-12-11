@@ -153,6 +153,14 @@ lighting, dimensions, camera IDs and relative paths. Matching frames across
 tiers are allowed. The presence counts and comparison sheets still include
 the duplicate renders.
 
+Before using a required editor render or a phone capture as evidence, Gate 3
+checks the structure of PNG frames with the shared chunk validator. This applies
+to captures without a matching camera ID as well. A structural error marks the
+frame unreadable in JSON and Markdown, with its path and cause. Sheets use the
+unreadable-frame panel when they would otherwise show that frame. Presence
+counts still include the delivered files, and unreadable frames have no exposure
+measurements or RGB signatures. JPEG captures continue through the decoder.
+
 The report also fails when a group with the same native dimensions and RGB
 samples spans multiple camera IDs and multiple lightings in one tier. JSON
 records these groups in `unique_editor_frames.cross_lighting_duplicates`.
