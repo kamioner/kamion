@@ -7160,3 +7160,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Domyślna kolejka ma tylko Bagnówkę. Z gałęzi ingestu `cb192d9f0` wybrano plan tego pola i zweryfikowano 15 wejść, 595 252 689 B, z pinem NMT 2025.
 - Następny krok `pwsh -NoProfile -File artifacts/bialystok-dojlidy-zabludowska/stage-private.ps1`, potem `wave_inputs.py --write` i `build_region.py --offline-index` przez wgpy.
+
+- Krok 2. Prywatny staging i indeks offline zweryfikowane. `build_region` ukończony w 144,06 s. Graf 238 węzłów i 241 krawędzi, 759 budynków, NMT 2049² i ORTO 8192² mają 0 braków w polu. Z kotwicy 157,45 m PL-EVRF2007-NH, oba SHA produktów zgodne z metadanymi.
+- Następny krok `Get-Content Data/Regions/bialystok-dojlidy-zabludowska/roads.graph.json -Raw | ConvertFrom-Json`, dobrać końce i sprawdzić `build_world.py --region bialystok-dojlidy-zabludowska --check-route` pod heavy.
