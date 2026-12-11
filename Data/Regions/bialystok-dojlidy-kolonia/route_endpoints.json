@@ -1,6 +1,6 @@
 {
   "provenance": "authored_override (ADR 0278): control route for cameras/QA = the through road of this tile",
-  "description": "Kuronia (236885860, Dojlidy) → Zabłudowska (210488456, Dojlidy-Stoczni), ADR 0362",
+  "description": "Kuronia → Suchowolca → Zabłudowska, przez węzeł OSM 279864420 (ADR 0362)",
   "start_epsg2180": [
     781067.0,
     590359.682
@@ -9,5 +9,11 @@
     783115.0,
     589778.492
   ],
-  "confidence": "Końce z grafu OSM 2026-11-08. Przejazd zestawu UNVERIFIED."
+  "confidence": "Końce z grafu OSM 2026-11-08. Przejazd zestawu UNVERIFIED.",
+  "via_epsg2180": [
+    [
+      781819.632,
+      590813.277
+    ]
+  ]
 }
