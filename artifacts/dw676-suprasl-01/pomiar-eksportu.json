@@ -1,0 +1,37 @@
+{
+  "chunks_per_tier": 64,
+  "bytes_per_kind": {
+    "High": 557471552,
+    "Low": 239464164,
+    "instances": 33424691
+  },
+  "outbound_graph_nodes": [
+    "Bw1225165147:11361595592-12254822599:0s",
+    "n12254822599",
+    "Bw1328547583:12254822599-11361595598:0e"
+  ],
+  "inbound_graph_edge": "w249686131:11361595611-11880926658",
+  "inbound_lane_length_m": 102.167,
+  "turn_restrictions": 3,
+  "dw676_turn_restrictions": [],
+  "route_obstacles": {
+    "tile": "dw676-suprasl-01",
+    "built": true,
+    "routes": [
+      {
+        "route": "route_start",
+        "length_m": 78.0,
+        "no_surface_samples": 3,
+        "colliders": [],
+        "visual": []
+      },
+      {
+        "route": "link:qa_dw676_powrot_do_wygody",
+        "length_m": 102.2,
+        "no_surface_samples": 0,
+        "colliders": [],
+        "visual": []
+      }
+    ]
+  }
+}

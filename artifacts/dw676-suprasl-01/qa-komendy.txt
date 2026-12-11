@@ -1,0 +1,29 @@
+QA offline, uruchomione z katalogu worktree
+wgpy.cmd -u -B tools/worldgen/roads/build_world.py --region dw676-suprasl-01 --check-route
+exit=0 seconds=41.1036632 log=check-route.log
+wgpy.cmd -u -B scripts/export-route.py --region dw676-suprasl-01
+exit=0 seconds=64.5685968 log=export-route.log
+wgpy.cmd -u -B artifacts/dw676-suprasl-01/qa-report.py --region dw676-suprasl-01
+exit=0 seconds=54.7656844 log=qa-report.log
+wgpy.cmd -u -B tools/worldgen/qa/junction_topview.py --region dw676-suprasl-01 --out artifacts/dw676-suprasl-01/junctions --px 480
+exit=0 seconds=28.7901052 log=junction-topview.log
+wgpy.cmd -u -B tools/worldgen/qa/edge_closures_check.py dw676-suprasl-01
+exit=1 seconds=0.9411181 log=edge-closures.log
+wgpy.cmd -u -B tools/worldgen/qa/route_obstacles.py --tiles dw676-suprasl-01 --out artifacts/dw676-suprasl-01/route_obstacles.json
+exit=0 seconds=25.2613266 log=route-obstacles.log
+wgpy.cmd -u -B artifacts/dw676-suprasl-01/pomiar-eksportu.py
+exit=1 seconds=47.0715921 log=pomiar-eksportu.log
+wgpy.cmd -u -B tools/worldgen/qa/seams.py --tiles dw676-suprasl-01,bialystok-wygoda --json artifacts/dw676-suprasl-01/seam-bialystok-wygoda.json --md artifacts/dw676-suprasl-01/seam-bialystok-wygoda.md --all-rows
+exit=0 seconds=97.8981427 log=seam-bialystok-wygoda.log
+wgpy.cmd -u -B tools/worldgen/qa/seams.py --tiles dw676-suprasl-01,dk8-wasilkow-01 --json artifacts/dw676-suprasl-01/seam-dk8-wasilkow-01.json --md artifacts/dw676-suprasl-01/seam-dk8-wasilkow-01.md --all-rows
+exit=0 seconds=35.1140677 log=seam-dk8-wasilkow-01.log
+wgpy.cmd -u -B tools/worldgen/qa/seam_z.py dw676-suprasl-01:bialystok-wygoda --ways 672184936,634965587,264218019,1174569458,249686131,1225165147,319619514 --world bialystok-wygoda=Data/raw/derived/bialystok-wygoda/world --json artifacts/dw676-suprasl-01/seam-z-wygoda.json
+exit=1 seconds=7.1573719 log=seam-z-wygoda.log
+wgpy.cmd -u -B tools/worldgen/qa/seam_z.py dw676-suprasl-01:dk8-wasilkow-01 --ways 207984398 --world dk8-wasilkow-01=Data/raw/derived/dk8-wasilkow-01/world --json artifacts/dw676-suprasl-01/seam-z-wasilkow.json
+exit=1 seconds=2.242151 log=seam-z-wasilkow.log
+wgpy.cmd -u -B tools/worldgen/streaming/tile_graph.py --out artifacts/dw676-suprasl-01/tile-graph-preview.json
+exit=0 seconds=41.0311092 log=tile-graph-preview.log
+wgpy.cmd -u -B -m pytest -q -rs -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+exit=0 seconds=137.9556743 log=pytest-budzety.log
+wgpy.cmd -u -B -m pytest -q -rs -p no:cacheprovider tests/gis/test_d67_etap4.py tests/gis/test_crs.py tests/gis/test_stage_turn_restrictions.py tests/gis/test_region_catalog_0267.py tests/gis/test_tile_graph_0235.py
+exit=1 seconds=70.3683781 log=pytest-gis.log

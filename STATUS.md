@@ -7256,3 +7256,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 `n- DW676 01. Wznowienie, scalono main 9eadcb402. Dalej: pwsh -NoProfile -File artifacts/dw676-suprasl-01/qa-offline.ps1
 - DW676 01. Eksport 39 punktów, 0 kolizji, budżety 75 PASS i 2 SKIP. Dalej: Get-Content artifacts/dw676-suprasl-01/pytest-gis.log
+- DW676 01. Raport warunkowy, 3 próbki poza bbox, GIS 411/415, S dwa FAIL na Krzywoustego. Lider po integracji katalogu i grafu: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_region_catalog_0267.py tests/gis/test_tile_graph_0235.py
