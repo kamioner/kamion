@@ -37,7 +37,7 @@ namespace Game.Tests.EditMode
             TestContext.WriteLine($"Frames={reference.Length}, Standing differences={standingDifferences}, refresh mask differences={refreshDifferences}");
             Assert.IsTrue(reference[33].standing, "Stationary before the first active shift");
             Assert.IsFalse(reference[44].standing, "Real translation in the shift frame breaks standing");
-            Assert.IsTrue(reference[76].standing, "Standing again before the turn");
+            Assert.IsTrue(reference[79].standing, "Standing again before the turn");
             Assert.IsFalse(reference[80].standing, "Yaw in the shift frame breaks standing");
             Assert.IsTrue(reference[120].standing, "First sample after re-enable ignores movement while disabled");
             Assert.IsTrue(reference[125].standing, "Standing after re-enabling");

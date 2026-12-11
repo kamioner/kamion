@@ -6,3 +6,6 @@
 
 - Przygotowano deterministyczny ślad 144 klatek i pomiar GC. Kod bazowy dostaje jawne dt i numer klatki z LateUpdate, z zachowaniem rachunku próbki.
 - Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter MirrorRefreshScheduleTests` pod heavy.
+
+- Pierwszy import dla próby bazowej przerwany po powtarzającym się Windows error 112 i stanie 0 B wolnego na D:. Cache Unity przenoszony do katalogu tymczasowego na C:. Skorygowano kontrolną klatkę postoju przed skrętem na 79, po pełnych 32 krokach bez ruchu.
+- Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter MirrorRefreshScheduleTests` pod heavy po przeniesieniu cache.
