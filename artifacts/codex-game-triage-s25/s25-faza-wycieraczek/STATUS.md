@@ -12,3 +12,6 @@
 - Zegar rozlicza cały krok, a przejścia rozpoznaje z tolerancją 1 µs. Sonda .NET po 12,01 s dała fazę 0,012499776 i 15 parkowań dla obu rozkładów Fast. Po nominalnych 12 s Fast osiągnął 15 parkowań także przy 50 Hz, 60 Hz i jednym kroku.
 - Druga próba bazowych renderów zakończyła się błędem dysku D: (Win32 IO 112). Skopiowano wyłącznie lokalny cache Library do katalogu tymczasowego na C: i podłączono go w tym worktree. Oryginał zachowano w ignorowanym `game/obj/B181LibraryBackup`.
 - Następny krok. Odtworzyć na czas VQA sam plik `git restore --source fc8c85a75 --worktree -- game/Assets/_Project/Vehicle/Runtime/WiperDrive.cs`, uruchomić VQA High w obu pogodach i przywrócić plik z HEAD.
+
+- Sprawdzono kontrakt dźwięku. Odbiornik porównuje migawki liczników i może zagrać najwyżej jeden start i jeden stuk na aktualizację. Dotychczasowy runner próbuje zapisać fazę końca próbki jako fazę zdarzenia. W próbie 1 ms audyt odrzuca pierwszy start (0,000833333 zamiast 0).
+- Następny krok po bazowym VQA. `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter CabMechanismsTests` i próba PlayMode kabiny pod slotem heavy.

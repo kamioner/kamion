@@ -1,0 +1,18 @@
+dotnet runner exit=0
+scenario,event,t_ms,phase,cycle_ms
+Intermittent,start,0,0.00083333335,1200
+Intermittent,reverse,599,0.5,1200
+Intermittent,park,1199,0,1200
+Intermittent,start,3599,2.3283063E-08,1200
+Intermittent,reverse,4199,0.5,1200
+Intermittent,park,4799,0,1200
+Slow,start,0,0.00083333335,1200
+Slow,reverse,599,0.5,1200
+Slow,park,1199,7.761021E-09,1200
+Slow,start,1199,7.761021E-09,1200
+Slow,reverse,1799,0.5,1200
+Slow,park,2399,1.5522042E-08,1200
+Slow,start,2399,1.5522042E-08,1200
+Slow,reverse,2999,0.5,1200
+C:\Users\matma\AppData\Local\Temp\kamion-s25-b181-audio-probe\events.csv: Intermittent cycle 1: start at 0 ms (phase 0.000833333), expected phase 0
+audit exit=1
