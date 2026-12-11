@@ -3,3 +3,6 @@
 - Sprawdzono reguły, ADR 0302 i bieżący SHA `fc8c85a757771d099a3506e8f98b567c0b68f4c3`. HANDOVER nadal odnotowuje oczekiwanie na odbiór #12. Oczekuję na potwierdzenie zwolnienia zamrożenia i wskazanie bazy.
 - Analiza statyczna potwierdza, że postęp jazdy może zmienić dane `Guidance` bez zmiany klucza pełnej mapy. Baza wykonawcza, odtworzenie w Unity i odbiór mają status `UNVERIFIED`.
 - Po potwierdzeniu bazy najpierw sprawdzić `git rev-parse HEAD`. Po sprawdzeniu `PHONE_RUN` wykonać `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-eta-na-mapie` i zacząć od próby bazowej przed zmianą kodu.
+
+- Wznowiono od `122bf804d` po decyzji lidera. Dodano regresję z próbkami z rzeczywistego trackera na syntetycznej trasie 2 km, ze stałą pinezką. Lokalny projekt ma sceny Boot i DrivingLab, bez importu korytarza.
+- Następny krok po zwolnieniu slotu: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter FullMapEtaTests` na kodzie bazowym.
