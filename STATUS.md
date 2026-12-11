@@ -7238,3 +7238,6 @@ Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -
 
 bialystok-dojlidy-solniczki — baza 77/77 w 120,99 s przed generowaniem.
 Dalej: Import-Csv artifacts/codex-bialystok-prep-s25/wejscia/arkusze.csv | Where-Object region -eq 'bialystok-dojlidy-solniczki'
+
+bialystok-dojlidy-solniczki — prywatna kopia w artifacts/bialystok-dojlidy-solniczki/lab, SHA/rozmiary wejść sprawdzone.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/bialystok-dojlidy-solniczki/offline.py tools/worldgen/build_region.py --region bialystok-dojlidy-solniczki --offline-index
