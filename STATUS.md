@@ -7236,3 +7236,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### bialystok-krywlany-olmonty — preflight
 CheckOnly potwierdził 15 plików, 601339221 B. ADR 0376 i cztery punkty QA z karty. NMT 2025.
 Następnie po rozstrzygnięciu zakresu zapisu: pwsh -NoProfile -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-krywlany-olmonty -Root (Get-Location).Path
+
+### bialystok-krywlany-olmonty — budżety bazowe
+77 passed w 120,32 s. Fizyczny worktree na C: wykluczony przez stage-tile.ps1 dla zapisu.
+Następnie: & 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/bialystok-krywlany-olmonty/inspect_inputs.py
