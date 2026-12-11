@@ -7152,3 +7152,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Scalono main do gałęzi zadania i zachowano oba wpisy STATUS.md. Logi D3D, GIS, pcperf i perf mają pełne podsumowania. Przerwany przebieg audio wymaga powtórki.
 - Następny krok dla B-989: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+
+- Krok 4. Zachowana para High/60 Win64 z EXE o tym samym SHA-256 daje zmianę 0 → 2 dla 25/10 ms, a kontrola 25/25 ms nadal daje 0. Oba API po 5101 klatek, p99 16,675 i 16,674 ms. Użyto parsera 4f5e98a16f, który odczytuje historyczny format bez zmian wejść.
+- Następny krok: `Get-Content artifacts/codex-b989-s25/dowody/pytest-audio.log -Tail 16`, uzupełnić WYNIKI.md i opublikować dowody w katalogu zadania.
