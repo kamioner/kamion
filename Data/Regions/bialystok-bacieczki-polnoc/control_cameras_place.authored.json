@@ -1,0 +1,12 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 0374). Pozycje E/N względem kotwicy, ustawienia kamer WORKING_VALUE.",
+  "cameras": [
+    {"id": "lodowa-east-seam", "pos_en": [1004.26, -948.56], "heading_deg": 147, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Lodowa od strony Bacieczek w kierunku wschodniego szwu."},
+    {"id": "lodowa-osowicze", "pos_en": [909.32, -792.91], "heading_deg": 333, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Dojazd od Lodowej w kierunku odgałęzienia do Osowicz."},
+    {"id": "osowicze-east-seam", "pos_en": [959.55, -85.07], "heading_deg": 43, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Drugi wschodni wylot, way 1363868385."},
+    {"id": "kleeberga-szyszkowa", "pos_en": [330.22, -894.67], "heading_deg": 178, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Lokalny szew Szyszkowej od północy."},
+    {"id": "spacerowa-west-seam", "pos_en": [-818.73, 761.19], "heading_deg": 251, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Zachodni wylot Spacerowej."},
+    {"id": "lence-north-seam", "pos_en": [-525.82, 928.51], "heading_deg": 17, "eye_m": 2.5, "fov_deg": 60, "pitch_deg": 0, "note": "Lokalny dojazd do północnego szwu."}
+  ]
+}

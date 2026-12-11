@@ -7163,3 +7163,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/build-region-private.ps1`.
 - build_region offline w 108,7521777 s: 103 węzły, 106 krawędzi, 336 budynków. Wysokości 112,05–145,90 m; NMT 2049 × 2049, zero braków. ORTO 8192 × 8192.
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/check-route-private.ps1` po zapisaniu autorskich końców i punktów QA.
+- Audyt bbox, osi, rastra i SHA OK. Szew surowego NMT z Kleeberga: 2049 próbek, maks. 0,0004 m. Wyjścia grafu E/N/S/W: 4/5/10/1. Ustawiono trasę kontrolną oraz kamery i kadry QA. Droga 222579337 ma w aktualnym OSM access=private, więc plac pozostaje UNVERIFIED.
+- Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/check-route-private.ps1` (w kolejce heavy).

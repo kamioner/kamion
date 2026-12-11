@@ -1,0 +1,349 @@
+{
+  "bbox": [
+    772875,
+    597247,
+    774923,
+    599295
+  ],
+  "origin": {
+    "x": 773899.0,
+    "y": 598271.0,
+    "z": 113.97,
+    "note": "floating-origin anchor: Unity (0,0,0) = this point; z = NMT height at the point (EVRF2007)"
+  },
+  "nodes": 103,
+  "edges": 106,
+  "buildings": 336,
+  "tile_sha256": {
+    "heightmap_2049.png": "3225aebda5266bdcead47e9d9effc500dbdc08b50c149b01bf3d219ec62c4162",
+    "heightmap_2049.r16": "ab7b4bd20d647c3193c7023840a5433355580e0009d19952e513fb224a69abbf",
+    "ortho_0p25m.src": "b943e6c33a8ee12096948119af359ac294216bfc70db5e20ca2ab2e29e20d6b5",
+    "ortho_0p25m.tif": "731f30425276cbfce53e3dcfd9a8c91e2fc96fd4807ce592694faa49821ebb56"
+  },
+  "source_sha256_verified": [
+    "osm-geofabrik-podlaskie",
+    "wave-offline-nmt-bialystok-bacieczki-polnoc",
+    "wave-offline-orto-bialystok-bacieczki-polnoc",
+    "gugik-bdot10k-2061",
+    "gugik-lod1-2024-2061",
+    "gugik-lod2-2017-2061",
+    "gugik-bdot10k-2002",
+    "gugik-lod1-2024-2002",
+    "gugik-lod2-2017-2002"
+  ],
+  "crossings": [
+    {
+      "side": "E",
+      "node": "Bw145631564:2178985542-1399730990:0e",
+      "en": [
+        774923.0,
+        597289.587
+      ],
+      "osm_way": 145631564,
+      "z_terrain_m": 129.11,
+      "highway": "tertiary",
+      "lanes": 2,
+      "name": "Lodowa",
+      "oneway": "no",
+      "surface": "asphalt",
+      "width": 7.0
+    },
+    {
+      "side": "E",
+      "node": "Bw562324299:5421180740-5421180738:0e",
+      "en": [
+        774923.0,
+        597329.339
+      ],
+      "osm_way": 562324299,
+      "z_terrain_m": 128.98,
+      "highway": "living_street",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "grass_paver"
+    },
+    {
+      "side": "E",
+      "node": "Bw272709645:2776405624-2776405611:0s",
+      "en": [
+        774923.0,
+        597500.624
+      ],
+      "osm_way": 272709645,
+      "z_terrain_m": 127.79,
+      "highway": "living_street",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "compacted",
+      "width": 4.0
+    },
+    {
+      "side": "E",
+      "node": "Bw1363868385:2256099545-5421208882:0e",
+      "en": [
+        774923.0,
+        598256.136
+      ],
+      "osm_way": 1363868385,
+      "z_terrain_m": 130.02,
+      "highway": "tertiary",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "asphalt",
+      "width": 5.0
+    },
+    {
+      "side": "N",
+      "node": "Bw208704164:5497476848-2189742388:0s",
+      "en": [
+        773159.348,
+        599295.0
+      ],
+      "osm_way": 208704164,
+      "z_terrain_m": 129.65,
+      "highway": "unclassified",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "gravel"
+    },
+    {
+      "side": "N",
+      "node": "Bw1450213836:2185996810-2315344651:0s",
+      "en": [
+        773402.4,
+        599295.0
+      ],
+      "osm_way": 1450213836,
+      "z_terrain_m": 126.43,
+      "highway": "residential",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "compacted",
+      "width": 4.0
+    },
+    {
+      "side": "N",
+      "node": "Bw881764145:8200220672-8200220674:0s",
+      "en": [
+        773574.681,
+        599295.0
+      ],
+      "osm_way": 881764145,
+      "z_terrain_m": 123.85,
+      "highway": "service",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "paving_stones",
+      "width": 4.0
+    },
+    {
+      "side": "N",
+      "node": "Bw208195563:8200220674-5414910478:0e",
+      "en": [
+        773657.289,
+        599295.0
+      ],
+      "osm_way": 208195563,
+      "z_terrain_m": 123.59,
+      "highway": "unclassified",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "asphalt",
+      "width": 6.0
+    },
+    {
+      "side": "N",
+      "node": "Bw561597626:5414910480-5414910478:0e",
+      "en": [
+        773884.579,
+        599295.0
+      ],
+      "osm_way": 561597626,
+      "z_terrain_m": 119.42,
+      "highway": "service",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "compacted",
+      "width": 4.0
+    },
+    {
+      "side": "S",
+      "node": "Bw222579337:2315344465-2315344591:0s",
+      "en": [
+        773131.399,
+        597247.0
+      ],
+      "osm_way": 222579337,
+      "z_terrain_m": 121.7,
+      "access": "private",
+      "highway": "service",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "asphalt",
+      "width": 6.0
+    },
+    {
+      "side": "S",
+      "node": "Bw222579337:2315344563-2315344515:0e",
+      "en": [
+        773354.922,
+        597247.0
+      ],
+      "osm_way": 222579337,
+      "z_terrain_m": 120.99,
+      "access": "private",
+      "highway": "service",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "asphalt",
+      "width": 6.0
+    },
+    {
+      "side": "S",
+      "node": "Bw1328387309:12290151990-2178985549:0s",
+      "en": [
+        774233.461,
+        597247.0
+      ],
+      "osm_way": 1328387309,
+      "z_terrain_m": 118.91,
+      "highway": "residential",
+      "lanes": 2,
+      "name": "Szyszkowa",
+      "oneway": "no",
+      "surface": "paving_stones",
+      "width": 4.5
+    },
+    {
+      "side": "S",
+      "node": "Bw1431543734:5421180782-12105151142:0e",
+      "en": [
+        774301.327,
+        597247.0
+      ],
+      "osm_way": 1431543734,
+      "z_terrain_m": 119.84,
+      "highway": "service",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "ground"
+    },
+    {
+      "side": "S",
+      "node": "Bw926255476:12105151143-2178985547:0s",
+      "en": [
+        774423.419,
+        597247.0
+      ],
+      "osm_way": 926255476,
+      "z_terrain_m": 122.13,
+      "highway": "residential",
+      "lanes": 2,
+      "name": "Trzcinowa",
+      "oneway": "no",
+      "surface": "unpaved"
+    },
+    {
+      "side": "S",
+      "node": "Bw1328394164:12290251461-12117009471:0e",
+      "en": [
+        774535.278,
+        597247.0
+      ],
+      "osm_way": 1328394164,
+      "z_terrain_m": 123.47,
+      "highway": "service",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "ground"
+    },
+    {
+      "side": "S",
+      "node": "Bw707108023:12117009471-2178985539:0s",
+      "en": [
+        774590.906,
+        597247.0
+      ],
+      "osm_way": 707108023,
+      "z_terrain_m": 123.95,
+      "highway": "residential",
+      "lanes": 2,
+      "name": "Świętego Łukasza",
+      "oneway": "no",
+      "surface": "asphalt",
+      "width": 4.0
+    },
+    {
+      "side": "S",
+      "node": "Bw552414357:2178985524-2178985539:0s",
+      "en": [
+        774610.689,
+        597247.0
+      ],
+      "osm_way": 552414357,
+      "z_terrain_m": 124.11,
+      "highway": "residential",
+      "lanes": 2,
+      "name": "Zawady",
+      "oneway": "no",
+      "surface": "asphalt",
+      "width": 5.0
+    },
+    {
+      "side": "S",
+      "node": "Bw562324322:8595899494-5421180796:0s",
+      "en": [
+        774685.426,
+        597247.0
+      ],
+      "osm_way": 562324322,
+      "z_terrain_m": 125.11,
+      "highway": "service",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "asphalt"
+    },
+    {
+      "side": "S",
+      "node": "Bw1445753753:7360309981-13264898323:0e",
+      "en": [
+        774877.23,
+        597247.0
+      ],
+      "osm_way": 1445753753,
+      "z_terrain_m": 127.82,
+      "highway": "service",
+      "lanes": 2,
+      "oneway": "no",
+      "surface": "ground"
+    },
+    {
+      "side": "W",
+      "node": "Bw260806576:1154990286-2189742388:0s",
+      "en": [
+        772875.0,
+        598963.815
+      ],
+      "osm_way": 260806576,
+      "z_terrain_m": 121.55,
+      "highway": "unclassified",
+      "lanes": 2,
+      "name": "Spacerowa",
+      "oneway": "no",
+      "surface": "asphalt",
+      "width": 5.5
+    }
+  ],
+  "south_raw_height_seam": {
+    "samples": 2049,
+    "max_m": 0.00044251163500064195,
+    "p95_m": 0.0003662165255207128,
+    "mean_m": 0.00015723718317557577,
+    "south_manifest": "gugik-nmt-2025-bialystok-kleeberga",
+    "north_manifest": "wave-offline-nmt-bialystok-bacieczki-polnoc"
+  },
+  "industrial_207645613": {
+    "area_inside_bbox_m2": 269927.18,
+    "roads_within_16m_of_boundary": []
+  }
+}
