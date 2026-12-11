@@ -102,6 +102,89 @@ def export_hashes(region):
     }
 
 
+def truncate_route(region, end):
+    route_path = region / "route_start.json"
+    route = json.loads(route_path.read_text(encoding="utf-8"))
+    count = int(end / route["step_m"]) + 1
+    for field in ("points_en", "edge", "maxspeed_kmh"):
+        route[field] = route[field][:count]
+    route["length_m"] = end
+    route_path.write_text(json.dumps(route), encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("end", "subject", "sample", "required"),
+    [
+        (1694, "G3-B", "end", 1714),
+        (1700, "G3-B", "end", 1714),
+        (1712, "G3-B", "end", 1714),
+        (1714, "g3b_eye_s1678", "look target", 1718),
+        (1716, "g3b_eye_s1678", "look target", 1718),
+    ],
+)
+def test_missing_route_station_preserves_exports(gate3, end, subject, sample, required):
+    script, region, heightmap = gate3
+    write_heightmap(heightmap)
+    route_path = region / "route_start.json"
+    full_route = route_path.read_bytes()
+    truncate_route(region, end)
+
+    fresh = export(script, heightmap)
+    fresh_hashes = export_hashes(region)
+    route_path.write_bytes(full_route)
+    control = export(script, heightmap)
+    assert control.returncode == 0, control.stderr
+    before = export_hashes(region)
+    assert len(before) == len(EXPORTS)
+    truncate_route(region, end)
+
+    retry = export(script, heightmap)
+
+    for result in (fresh, retry):
+        assert result.returncode == 2, result.stderr
+        assert str(route_path) in result.stderr
+        assert f"{subject} {sample} requires station {required} m" in result.stderr
+        assert f"[0, {end}] m" in result.stderr
+    assert fresh_hashes == {}
+    assert export_hashes(region) == before
+
+
+def test_last_required_route_station_is_inclusive(gate3):
+    script, region, heightmap = gate3
+    write_heightmap(heightmap)
+    control = export(script, heightmap)
+    assert control.returncode == 0, control.stderr
+    full_cameras = (region / EXPORTS[1]).read_bytes()
+    truncate_route(region, 1718)
+
+    result = export(script, heightmap)
+
+    assert result.returncode == 0, result.stderr
+    assert (region / EXPORTS[1]).read_bytes() == full_cameras
+
+
+def test_tangent_requires_route_station_before_camera_anchor(gate3):
+    script, region, heightmap = gate3
+    write_heightmap(heightmap)
+    route_path = region / "route_start.json"
+    route = json.loads(route_path.read_text(encoding="utf-8"))
+    # A 100 m step snaps the first exterior camera's 40 m truck anchor to 0.
+    stride = int(100 / route["step_m"])
+    for field in ("points_en", "edge", "maxspeed_kmh"):
+        route[field] = route[field][::stride]
+    route["step_m"] = 100
+    route["length_m"] = (len(route["points_en"]) - 1) * route["step_m"]
+    route_path.write_text(json.dumps(route), encoding="utf-8")
+
+    result = export(script, heightmap)
+
+    assert result.returncode == 2, result.stderr
+    assert str(route_path) in result.stderr
+    assert "g3a_ext34_s0000 tangent backward requires station -2 m" in result.stderr
+    assert f"[0, {route['length_m']}] m" in result.stderr
+    assert export_hashes(region) == {}
+
+
 def move_route_sample(region, station, location):
     config = yaml.safe_load((region / "region.yaml").read_text(encoding="utf-8"))
     bounds = config["bbox"]

@@ -104,7 +104,8 @@ def main() -> int:
     if not H.ok:
         ap.error(f"R16 heightmap not found: {hm_path}")
 
-    route_raw = (rdir / "route_start.json").read_bytes()
+    route_path = rdir / "route_start.json"
+    route_raw = route_path.read_bytes()
     route = json.loads(route_raw)
     graph = json.loads((rdir / "roads.graph.json").read_text(encoding="utf-8"))
     P = np.array(route["points_en"], dtype=float)
@@ -118,12 +119,16 @@ def main() -> int:
         d = np.hypot(P[:, 0] - (x - ox), P[:, 1] - (y - oy))
         return float(S[int(d.argmin())]), float(d.min())
 
-    def at(s):
-        s = min(max(s, 0.0), S[-1])
+    def at(s, subject, sample):
+        if not (S[0] <= s <= S[-1]):
+            ap.error(
+                f"{route_path}: {subject} {sample} requires station {s:g} m "
+                f"outside available route range [{S[0]:g}, {S[-1]:g}] m"
+            )
         return np.array([np.interp(s, S, P[:, 0]), np.interp(s, S, P[:, 1])])
 
-    def tangent(s):
-        d = at(s + 2) - at(s - 2)
+    def tangent(s, cid):
+        d = at(s + 2, cid, "tangent forward") - at(s - 2, cid, "tangent backward")
         return d / max(np.linalg.norm(d), 1e-9)
 
     # Height.z anchors the 1 m raster at the northwest sample.
@@ -168,7 +173,7 @@ def main() -> int:
     for sid, title, _, _ in SEGMENTS:
         s0, s1 = bounds[sid]
         idx = [i for i, s in enumerate(S) if s0 < s < s1]
-        pts = [at(s0)] + [P[i] for i in idx] + [at(s1)]
+        pts = [at(s0, sid, "start")] + [P[i] for i in idx] + [at(s1, sid, "end")]
         pts = np.array(pts)
         length = float(np.hypot(*np.diff(pts, axis=0).T).sum())
         sv = [s0] + [S[i] for i in idx] + [s1]
@@ -225,9 +230,11 @@ def main() -> int:
         while s <= s1 - 10:
             # id keeps the nominal s (comparable with earlier evidence); the camera itself is moved out of the truck if it sits at the spawn.
             sc = s + TRUCK_CLEAR_M if abs(s - SPAWN_S_M) < 1.0 else s
-            p, la = at(sc), at(sc + LOOK_AHEAD_M)
+            cid = f"{tag}_eye_s{int(round(s)):04d}"
+            p = at(sc, cid, "position")
+            la = at(sc + LOOK_AHEAD_M, cid, "look target")
             moved = f" (moved +{TRUCK_CLEAR_M:.0f} m ahead of the spawn so it is not inside the truck, W-N10)" if sc != s else ""
-            cam(f"{tag}_eye_s{int(round(s)):04d}", "driver_eye", sid, p, ground(p) + EYE_M, la, ground(la) + 2.0, 60.0,
+            cam(cid, "driver_eye", sid, p, ground(p) + EYE_M, la, ground(la) + 2.0, 60.0,
                 f"driver eye {EYE_M} m on the autopilot line, {LOOK_AHEAD_M:.0f} m ahead, s={sc:.0f} m (+{sc - s0:.0f} m){moved}", s_m=r3(sc), truck_s_m=None)
             s += EYE_STEP_M
         # 3/4 exterior: truck centre at s_t, camera front-left
@@ -235,11 +242,13 @@ def main() -> int:
                  "G3-B": [(s0 + 40, "Andersa, 3 lanes, noise screens"), (s0 + 250, "Andersa, ramp to Tysiąclecia"), (s1 - 60, "approach to Rondo Putry")]}[sid]
         for st, what in marks:
             st = round(st / step) * step
-            t = tangent(st)
+            cid = f"{tag}_ext34_s{int(st):04d}"
+            anchor = at(st, cid, "truck centre")
+            t = tangent(st, cid)
             left = np.array([-t[1], t[0]])
-            c = at(st) + t * 14.0 + left * 9.0
-            tgt = at(st) - t * 4.0
-            cam(f"{tag}_ext34_s{int(st):04d}", "exterior_3q", sid, c, ground(c) + 2.2, tgt, ground(tgt) + 1.8, 50.0,
+            c = anchor + t * 14.0 + left * 9.0
+            tgt = anchor - t * 4.0
+            cam(cid, "exterior_3q", sid, c, ground(c) + 2.2, tgt, ground(tgt) + 1.8, 50.0,
                 f"3/4 front-left exterior of the combination, truck centre at s={st:.0f} m ({what}); camera 14 m ahead, 9 m left, 2.2 m up",
                 s_m=r3(st), truck_s_m=r3(st))
         # rondo
@@ -248,19 +257,22 @@ def main() -> int:
         c0 = np.array([cx, cy])
         entry_node = "n1882953898" if sid == "G3-A" else G3B_END_NODE
         se = node_s[entry_node][0]
-        t = tangent(se - 5)
-        a_ = at(se - 30)
-        cam(f"{tag}_rondo_{key[:3]}_approach", "rondo_eye", sid, a_, ground(a_) + EYE_M, c0, ground(c0) + 2.5, 65.0,
+        approach_id = f"{tag}_rondo_{key[:3]}_approach"
+        above_id = f"{tag}_rondo_{key[:3]}_above"
+        a_ = at(se - 30, approach_id, "position")
+        cam(approach_id, "rondo_eye", sid, a_, ground(a_) + EYE_M, c0, ground(c0) + 2.5, 65.0,
             f"driver eye 30 m before the ring entry (s={se - 30:.0f} m), looking at the ring centre (circle fit r={ring_fit[key]['radius_m']} m)", s_m=r3(se - 30))
+        t = tangent(se - 5, above_id)
         ab = c0 - t * 55.0
-        cam(f"{tag}_rondo_{key[:3]}_above", "rondo_above", sid, ab, ground(c0) + 45.0, c0, ground(c0) + 2.0, 55.0,
+        cam(above_id, "rondo_above", sid, ab, ground(c0) + 45.0, c0, ground(c0) + 2.0, 55.0,
             "oblique from ~45 m up, 55 m back along the approach (same idea as control_cameras putry_above / biezenstwa_above)")
         if sid == "G3-B":
             # viaduct/gantry view matching CC0 7204_May_2021: from the Andersa lane, left-front, low
-            tt = tangent(se - 120)
-            pa = at(se - 120) + np.array([tt[1], -tt[0]]) * 6.0  # 6 m right of the autopilot line (verge)
-            lk = at(se - 50)
-            cam("g3b_rondo_putry_approach", "photo_match", sid, pa, ground(pa) + 1.6, lk, ground(lk) + 4.0, 60.0,
+            cid = "g3b_rondo_putry_approach"
+            tt = tangent(se - 120, cid)
+            pa = at(se - 120, cid, "position") + np.array([tt[1], -tt[0]]) * 6.0  # 6 m right of the autopilot line (verge)
+            lk = at(se - 50, cid, "look target")
+            cam(cid, "photo_match", sid, pa, ground(pa) + 1.6, lk, ground(lk) + 4.0, 60.0,
                 "WORKING_VALUE viewpoint for the CC0 7204_May_2021 comparison (eye ~1.6 m from the verge looking up the road to the gantry); owner/lead may move it", s_m=r3(se - 120))
     reuse = ["photo_biezenstwa_ground", "biezenstwa_above", "stretch_03", "stretch_04", "kwadrat_park_gate", "driver_andersa_to_putry", "putry_above"]
     spec_cams = {

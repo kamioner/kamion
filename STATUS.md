@@ -7063,3 +7063,21 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `robocopy artifacts/codex-b981-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b981-s25 /E`, następnie weryfikacja SHA-256 i odsyłaczy raportu.
 - Opublikowano WYNIKI.md, sondę i PNG przed/po. Po skopiowaniu zgodne skróty SHA-256 170/170 plików zadania i cele 15/15 odsyłaczy. Świeży visual-qa #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b981-s25/WYNIKI.md' -Encoding utf8`, następnie `git merge --no-ff codex-b981-s25` i kontrola WorldC według raportu.
+
+### codex-b982-s25
+- Raport rundy 299, HANDOVER i historia eksporterów potwierdzają otwarte B-982. `at(s)` przycina stacje do zakresu próbek. B-453 i B-839 obejmują kontrakt R16 i ścisły JSON.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py -k route_station` po dodaniu przypadków regresji.
+- Regresja CLI odtworzyła 5/5 nieprawidłowych akceptacji. Punkt graniczny 1718 m przeszedł także przed poprawką.
+- Następny krok po wdrożeniu kontroli zakresu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py`.
+- Eksporter sprawdza każdą stację interpolacji z kontekstem odcinka lub kamery. Testy Gate 3 zaliczyły 36/36 w 29,35 s, w tym styczna wymagająca stacji −2 m, B-453 i B-839.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Sonda na R16 regionu C potwierdziła 5 odrzuceń świeżego eksportu, 5 odrzuceń ponowienia i 10/10 zachowanych skrótów. Przy 1718 m CLI działa, a pełna trasa daje te same bajty i 30 kamer. Obejrzano PNG High clear i overcast z archiwalnymi kadrami i pomiarami przed/po.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Gate 3 i cztery wymagane pliki GIS zaliczyły razem 113/113 w 103,02 s.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+- Skrypt audio rundy 16 dał 726/726 w 168,18 s. Welch zgłosił skrócenie okna dla próbki testowej.
+- Następny krok z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+- Testy z `tools/perf` zaliczyły 298/298 w 22,78 s.
+- Następny krok: `robocopy artifacts/codex-b982-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b982-s25 /E` po zapisaniu WYNIKI.md, następnie porównanie skrótów dowodów.
+- Opublikowano `WYNIKI.md`, reproduktor, PNG przed/po i logi. Kopia centralna ma zgodne SHA-256 13/13 plików zadania i 12/12 działających odsyłaczy. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b982-s25`, potem kontrola High clear/overcast według `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b982-s25/WYNIKI.md' -Encoding utf8`.
