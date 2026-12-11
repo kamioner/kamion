@@ -194,6 +194,48 @@ def test_repeated_publication_matches_fresh_report(tmp_path, change, count, cove
     assert data['recognition'] == verdict
 
 
+@pytest.mark.parametrize(('failure', 'message'), [
+    ('foreign_target', 'unowned file'),
+    ('foreign_link', 'invalid image link'),
+    ('write_error', 'simulated index write failure'),
+    ('concurrent', '.sbs-report.lock'),
+])
+def test_publication_conflict_preserves_reports(tmp_path, monkeypatch, failure, message):
+    run = fixture_run(tmp_path, states=report.STATES, bound=True)
+    out = tmp_path / 'out'
+    data = report.build_report([run], out)
+    (run / 'sheets/High-clear/metrics.json').unlink()
+    extra = fixture_run(tmp_path, name='sbs-extra', bound=True)
+    if failure == 'foreign_target':
+        foreign = out / 'frames/sbs-extra/Low-clear/sbs-test.png'
+        foreign.parent.mkdir(parents=True)
+        foreign.write_bytes(b'foreign PNG at prospective report path')
+    if failure == 'foreign_link':
+        data['runs'][0]['states']['High-clear']['pairs'][0]['image'] = '../other.png'
+        (out / 'data.json').write_text(json.dumps(data))
+        (tmp_path / 'other.png').write_bytes(b'foreign PNG outside report')
+    if failure == 'write_error':
+        replace = Path.replace
+
+        def fail_index(source, target):
+            if source.name == 'index.html':
+                raise OSError('simulated index write failure')
+            return replace(source, target)
+
+        monkeypatch.setattr(Path, 'replace', fail_index)
+    if failure == 'concurrent':
+        (out / '.sbs-report.lock').touch()
+
+    def hashes():
+        return {file: sha256(file.read_bytes()).hexdigest()
+                for file in tmp_path.rglob('*') if file.is_file()}
+
+    before = hashes()
+    with pytest.raises((ValueError, OSError), match=message):
+        report.build_report([run, extra], out)
+    assert hashes() == before
+
+
 WHOLE_SECOND = '2026-11-11T22:00:00'
 
 

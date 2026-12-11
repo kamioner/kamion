@@ -16,6 +16,7 @@ from sbs_photometry import valid_sha
 ROOT=Path(__file__).resolve().parents[2]
 STATES=('Low-overcast','Low-clear','High-overcast','High-clear')
 REVISION_FIELDS=('git_sha','main_sha')
+REPORT_SCHEMA = 'kamion/sbs-report/2'
 CAPTURE_TIME = re.compile(r'([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2})(?:\.([0-9]{1,7}))?(?:Z|\+00:00)')
 
 
@@ -189,7 +190,7 @@ def verify_unique_metric_cameras(run, state, metric_file, metrics):
         positions[camera] = index
 
 
-def collect_run(path, frame_updates, staging):
+def collect_run(path, staged_frames, staging):
     path=Path(path);name=run_id(path);states={};times=[];revisions=[]
     time_issues = []
     ref_path=path/'inputs/sbs_references.json'
@@ -233,6 +234,8 @@ def collect_run(path, frame_updates, staging):
                 source=sheet_root/(camera+'.png')
                 if not source.is_file():raise ValueError(f'missing report sheet: {source}')
                 relative=Path('frames')/name/state/(camera+'.png')
+                if relative in staged_frames:
+                    raise ValueError(f'duplicate SBS publication path: {relative}')
                 issues = attribution_issues(ref, reference_counts[camera])
                 verified = False
                 if reference_counts[camera] == 1:
@@ -259,11 +262,9 @@ def collect_run(path, frame_updates, staging):
                     publication_blockers[camera] = issues
                     for field in ('author', 'license', 'source_url'):
                         pair[field] = ''
-                    # A repeated export can have a copy from an earlier, complete snapshot.
-                    frame_updates.append((relative,None))
                 else:
                     pair['attribution_status'] = 'VERIFIED' if verified else 'UNVERIFIED'
-                    frame_updates.append((relative,staged))
+                    staged_frames[relative] = staged
                     pair['image']=relative.as_posix()
             if pair.get('pose_confidence') not in ('A','B','C'):raise ValueError('invalid report pose confidence')
             pairs.append(pair)
@@ -364,6 +365,86 @@ def build_report(run_paths,outdir,recognition_file=None):
         return _build_report(paths, outdir, recognition_file, Path(directory))
 
 
+def published_frames(manifest):
+    if not manifest.exists():
+        return set()
+    data = read(manifest)
+    if data.get('schema') != REPORT_SCHEMA:
+        return set()
+    frames = set()
+    for run in data['runs']:
+        name = run['id']
+        if not re.fullmatch(r'[A-Za-z0-9_-]+', name):
+            raise ValueError(f'invalid run ID in previous SBS report: {name!r}')
+        for state, section in run['states'].items():
+            if state not in STATES:
+                raise ValueError(f'invalid state in previous SBS report: {state!r}')
+            for pair in section['pairs']:
+                image = pair['image']
+                if image is None:
+                    continue
+                relative = Path('frames') / name / state / (safe_camera(pair['camera']) + '.png')
+                if image != relative.as_posix():
+                    raise ValueError(f'invalid image link in previous SBS report: {image!r}')
+                frames.add(relative)
+    return frames
+
+
+def publish_report(outdir, staging, frames, metadata):
+    outdir.mkdir(parents=True, exist_ok=True)
+    lock = outdir / '.sbs-report.lock'
+    with lock.open('x'):
+        pass
+    try:
+        manifest = outdir / 'data.json'
+        if manifest.resolve() != manifest:
+            raise ValueError(f'linked SBS publication path: {manifest}')
+        previous = published_frames(manifest)
+        obsolete = sorted(previous - frames.keys())
+        updates = dict.fromkeys(obsolete)
+        updates.update(frames)
+        updates.update(metadata)
+
+        # Check the whole write set before replacing anything. Keep backups on the destination volume.
+        backups = {}
+        for index, (relative, source) in enumerate(updates.items()):
+            target = outdir / relative
+            if target.resolve() != target or (target.exists() and not target.is_file()):
+                raise ValueError(f'invalid SBS publication path: {target}')
+            if target.exists():
+                if relative in frames and relative not in previous:
+                    raise ValueError(f'SBS sheet path occupied by an unowned file: {target}')
+                if source is not None:
+                    backup = staging / f'backup-{index}'
+                    shutil.copy2(target, backup)
+                    backups[relative] = backup
+
+        applied = []
+        try:
+            for index, (relative, source) in enumerate(updates.items()):
+                target = outdir / relative
+                if source is None:
+                    if not target.exists():
+                        continue
+                    backup = staging / f'retired-{index}'
+                    target.replace(backup)
+                    backups[relative] = backup
+                else:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    source.replace(target)
+                applied.append(relative)
+        except OSError:
+            for relative in reversed(applied):
+                target = outdir / relative
+                if relative in backups:
+                    backups[relative].replace(target)
+                else:
+                    target.unlink()
+            raise
+    finally:
+        lock.unlink()
+
+
 def _build_report(paths, outdir, recognition_file, staging):
     recognition_path = (Path(recognition_file) if recognition_file is not None
                         else ROOT / 'Data/Regions/bialystok-industrial-c/sbs_recognition.json')
@@ -377,8 +458,8 @@ def _build_report(paths, outdir, recognition_file, staging):
         if snapshot_path.is_file():
             snapshots[run_id(path)] = load_recognition_versions(snapshot_path)[0]
 
-    frame_updates=[]
-    runs=[collect_run(path, frame_updates, staging) for path in paths]
+    staged_frames = {}
+    runs=[collect_run(path, staged_frames, staging) for path in paths]
     time_keys = {run['id']: capture_time_key(run['captured_at_utc']) for run in runs}
     runs.sort(key=lambda run: (time_keys[run['id']] is not None, time_keys[run['id']], run['id']))
     unknown = [run['id'] for run in runs if time_keys[run['id']] is None]
@@ -407,23 +488,16 @@ def _build_report(paths, outdir, recognition_file, staging):
                 else:
                     trend.update(trend_between(first['states'][state]['pairs'],last['states'][state]['pairs']))
                 trends.append(trend)
-    data={'schema':'kamion/sbs-report/2','generated_at_utc':datetime.now(timezone.utc).isoformat(),'timezone':'Europe/Warsaw',
+    data={'schema':REPORT_SCHEMA,'generated_at_utc':datetime.now(timezone.utc).isoformat(),'timezone':'Europe/Warsaw',
         'gate_note':'D51 recognisability is independent of image contrast, sky, grass tone and textures. Metrics never grant gate PASS.',
         'recognition':recognition,'runs':runs,'chronology':chronology,'trends':trends}
     serialized=json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)
     template=Path(__file__).with_name('sbs_report_template.html').read_text(encoding='utf-8-sig')
     page=template.replace('__SBS_DATA_JSON__',serialized.replace('<',r'\u003c'))
-    # All runs must pass validation before replacing or removing any published frame.
-    outdir.mkdir(parents=True, exist_ok=True)
-    for relative,source in frame_updates:
-        target=outdir/relative
-        if source is None:
-            target.unlink(missing_ok=True)
-        else:
-            target.parent.mkdir(parents=True,exist_ok=True)
-            source.replace(target)
-    (outdir/'data.json').write_text(serialized+'\n',encoding='utf-8')
-    (outdir/'index.html').write_text(page,encoding='utf-8')
+    (staging / 'data.json').write_text(serialized+'\n',encoding='utf-8')
+    (staging / 'index.html').write_text(page,encoding='utf-8')
+    metadata = {Path(name): staging / name for name in ('data.json', 'index.html')}
+    publish_report(outdir, staging, staged_frames, metadata)
     blocked = sum(len(state['publication_blockers']) for run in runs for state in run['states'].values())
     print(f'Report: {len(runs)} runs, {len(trends)} state comparisons, {blocked} blocked sheets; {outdir / "index.html"}')
     return data
