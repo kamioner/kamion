@@ -7113,3 +7113,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Obejrzano obie plansze B-985 oraz archiwalne High clear i overcast. Sprawdzono zgodność 3/3 kompletów metryk kontrolnych oraz 6/6 diagnoz w stderr, JSON i Markdown. Raport i dowody skopiowano do centralnych artefaktów i zweryfikowano skróty kopii oraz odsyłacze.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b985-s25`, potem próba na zachowanym śladzie High/60 według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-b987-s25 · B-987
+- Krok 1. Sprawdzono HANDOVER, raport rundy 302 i ADR 0060. Kontrola odcisków działa tylko wewnątrz katalogów, a zamiana obu ID przechodzi w archiwalnym High clear i overcast.
+- Następny krok: wdrożyć kontrolę między zestawami, a potem uruchomić `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py`.
