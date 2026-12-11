@@ -7061,3 +7061,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
 - Z katalogu tools/perf zaliczono 298/298 testów w 22,63 s, kod 0.
 - Następny krok: `robocopy artifacts/codex-b981-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b981-s25 /E`, następnie weryfikacja SHA-256 i odsyłaczy raportu.
+- Opublikowano WYNIKI.md, sondę i PNG przed/po. Po skopiowaniu zgodne skróty SHA-256 170/170 plików zadania i cele 15/15 odsyłaczy. Świeży visual-qa #12 UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b981-s25/WYNIKI.md' -Encoding utf8`, następnie `git merge --no-ff codex-b981-s25` i kontrola WorldC według raportu.
