@@ -7172,3 +7172,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Obejrzano pięć plansz PNG ortofoto–graf. Na zachodzie widać obie jezdnie DW676. Na północnym szwie Karakul oś wypada przy zachodniej stronie widocznej nawierzchni.
 - Następny krok po generacji GLB: `wgpy.cmd -B tools/worldgen/qa/junction_topview.py --region dw676-suprasl-03 --out artifacts/dw676-suprasl-03/junctions`.
+
+- Dodano punkt i kamerę ronda DW676 przy węźle n5693610410. Obejrzano szóstą planszę ortofoto, na której widać wyspę i wloty. Przygotowano pomiary GLB i izolację testów.
+- Następny krok po eksporcie trasy: `pwsh -NoProfile -File artifacts/dw676-suprasl-03/qa.ps1`.
