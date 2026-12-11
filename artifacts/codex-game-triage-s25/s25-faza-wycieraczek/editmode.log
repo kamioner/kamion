@@ -1,0 +1,56 @@
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\artifacts\codex-game-triage-s25\s25-faza-wycieraczek\logs\test-editmode-20261211-101525.log -buildTarget Win64 -runTests -testPlatform EditMode -testResults C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\artifacts\codex-game-triage-s25\s25-faza-wycieraczek\tests\editmode-20261211-101525.xml -testFilter CabMechanismsTests
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 4336)
+EditMode: 27 total, 27 passed, 0 failed, 0 inconclusive, 0 skipped (Passed), unity exit 0 -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\artifacts\codex-game-triage-s25\s25-faza-wycieraczek\tests\editmode-20261211-101525.xml
+script exit=0
+Game.Tests.CabMechanismsTests.BrakeSqueal_InvalidConditionsDoNotDraw(0.0f,0.4f,0.45f,False) Passed
+Game.Tests.CabMechanismsTests.BrakeSqueal_InvalidConditionsDoNotDraw(15.0f,0.4f,0.45f,False) Passed
+Game.Tests.CabMechanismsTests.BrakeSqueal_InvalidConditionsDoNotDraw(24.0f,0.4f,0.45f,False) Passed
+Game.Tests.CabMechanismsTests.BrakeSqueal_InvalidConditionsDoNotDraw(8.0f,0.1f,0.45f,False) Passed
+Game.Tests.CabMechanismsTests.BrakeSqueal_InvalidConditionsDoNotDraw(8.0f,0.9f,0.45f,False) Passed
+Game.Tests.CabMechanismsTests.BrakeSqueal_InvalidConditionsDoNotDraw(8.0f,0.4f,0.0f,False) Passed
+Game.Tests.CabMechanismsTests.BrakeSqueal_InvalidConditionsDoNotDraw(8.0f,0.4f,1.0f,False) Passed
+Game.Tests.CabMechanismsTests.BrakeSqueal_InvalidConditionsDoNotDraw(8.0f,0.4f,0.45f,True) Passed
+Game.Tests.CabMechanismsTests.BrakeSqueal_RequiresDwell_RollsOncePerApplication_AndHasCooldown Passed
+Game.Tests.CabMechanismsTests.WindscreenRetainsLastStrokeAcrossParkAndSpeedChange Passed
+Game.Tests.CabMechanismsTests.WindscreenSweepFractionMatchesBothBladeAngles(0.0f,0.0f) Passed
+Game.Tests.CabMechanismsTests.WindscreenSweepFractionMatchesBothBladeAngles(0.25f,0.5f) Passed
+Game.Tests.CabMechanismsTests.WindscreenSweepFractionMatchesBothBladeAngles(0.5f,1.0f) Passed
+Game.Tests.CabMechanismsTests.WindscreenSweepFractionMatchesBothBladeAngles(0.75f,0.5f) Passed
+Game.Tests.CabMechanismsTests.WindscreenSweepFractionMatchesBothBladeAngles(1.0f,0.0f) Passed
+Game.Tests.CabMechanismsTests.Wipers_ExactParkStartsNextFastCycleAtRest Passed
+mode=Fast, starts=2, parks=1, phase=0, sincePark=0
+Game.Tests.CabMechanismsTests.Wipers_FastB181PartitionsAgreeAfterSharedStart(0.125f,0.125f) Passed
+mode=Fast, starts=16, parks=15, phase=0.0124997757, sincePark=0.009999821
+Game.Tests.CabMechanismsTests.Wipers_FastB181PartitionsAgreeAfterSharedStart(0.0625f,0.1875f) Passed
+mode=Fast, starts=16, parks=15, phase=0.0124997757, sincePark=0.009999821
+Game.Tests.CabMechanismsTests.Wipers_IntermittentLongStepCrossesMultipleDwellsAndKeepsRemainder Passed
+mode=Intermittent, starts=3, parks=2, phase=0.6666664, sincePark=3.19999981
+mode=Intermittent, starts=3, parks=3, phase=0, sincePark=0
+mode=Intermittent, starts=4, parks=3, phase=0, sincePark=2.39999986
+Game.Tests.CabMechanismsTests.Wipers_NominalFrameRatesReachSameParkBoundary(Slow,50,10) Passed
+mode=Slow, starts=11, parks=10, phase=0, sincePark=0
+mode=Slow, starts=11, parks=10, phase=0, sincePark=0
+mode=Slow, starts=11, parks=10, phase=0.249999374, sincePark=0.299999267
+mode=Slow, starts=11, parks=10, phase=0.2499996, sincePark=0.299999535
+Game.Tests.CabMechanismsTests.Wipers_NominalFrameRatesReachSameParkBoundary(Slow,60,10) Passed
+mode=Slow, starts=11, parks=10, phase=1.24176339E-07, sincePark=1.49011612E-07
+mode=Slow, starts=11, parks=10, phase=0, sincePark=0
+mode=Slow, starts=11, parks=10, phase=0.250000119, sincePark=0.300000161
+mode=Slow, starts=11, parks=10, phase=0.2499996, sincePark=0.299999535
+Game.Tests.CabMechanismsTests.Wipers_NominalFrameRatesReachSameParkBoundary(Fast,50,15) Passed
+mode=Fast, starts=16, parks=15, phase=0, sincePark=0
+mode=Fast, starts=16, parks=15, phase=0, sincePark=0
+mode=Fast, starts=16, parks=15, phase=0.249999449, sincePark=0.199999556
+mode=Fast, starts=16, parks=15, phase=0.249999776, sincePark=0.199999824
+Game.Tests.CabMechanismsTests.Wipers_NominalFrameRatesReachSameParkBoundary(Fast,60,15) Passed
+mode=Fast, starts=16, parks=15, phase=5.58793545E-07, sincePark=4.47034836E-07
+mode=Fast, starts=16, parks=15, phase=0, sincePark=0
+mode=Fast, starts=16, parks=15, phase=0.250000566, sincePark=0.20000045
+mode=Fast, starts=16, parks=15, phase=0.249999776, sincePark=0.199999824
+Game.Tests.CabMechanismsTests.Wipers_OffFinishesTheActiveCycleAndKeepsParkAge(1) Passed
+mode=Off, starts=1, parks=1, phase=0, sincePark=0.6
+Game.Tests.CabMechanismsTests.Wipers_OffFinishesTheActiveCycleAndKeepsParkAge(8) Passed
+mode=Off, starts=1, parks=1, phase=0, sincePark=0.6
+Game.Tests.CabMechanismsTests.Wipers_StableBindingIsExposedInBothMaps Passed
+Game.Tests.CabMechanismsTests.Wipers_WaitInIntermittent_KeepStrokeSpeed_ParkWhenSwitchedOff Passed
+Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml

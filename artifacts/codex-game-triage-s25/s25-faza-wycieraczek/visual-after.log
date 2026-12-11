@@ -1,0 +1,15 @@
+sourceBlob=34a31dc1ba964495fb72cbd840fe5224c24c1106
+clear phase=0.012499776 exit=1
+overcast phase=0.012499776 exit=1
+
+visual-qa-DrivingLab-20261211-101757.log
+Prefab instance problem. Missing Prefab Asset: 'Tractor4x2_TRAKT (Missing Prefab with guid: 4cd4c98f4f348194ea87e419fbf570d6)'
+NullReferenceException: Object reference not set to an instance of an object
+  at Game.Editor.Setup.DrivingLabSceneBuilder.PlaceVehiclesForPreview (Game.Vehicle.Runtime.VehicleDataAsset data, UnityEngine.Transform truck, UnityEngine.Transform trailer) [0x00010] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\game\Assets\_Project\Editor\Setup\DrivingLabSceneBuilder.cs:300
+VISUALQA_RESULT: FAILED
+
+visual-qa-DrivingLab-20261211-101858.log
+Prefab instance problem. Missing Prefab Asset: 'Tractor4x2_TRAKT (Missing Prefab with guid: 4cd4c98f4f348194ea87e419fbf570d6)'
+NullReferenceException: Object reference not set to an instance of an object
+  at Game.Editor.Setup.DrivingLabSceneBuilder.PlaceVehiclesForPreview (Game.Vehicle.Runtime.VehicleDataAsset data, UnityEngine.Transform truck, UnityEngine.Transform trailer) [0x00010] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\game\Assets\_Project\Editor\Setup\DrivingLabSceneBuilder.cs:300
+VISUALQA_RESULT: FAILED

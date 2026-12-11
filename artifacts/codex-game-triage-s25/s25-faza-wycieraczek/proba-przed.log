@@ -1,0 +1,19 @@
+head=fc8c85a757771d099a3506e8f98b567c0b68f4c3; sourceBlob=91cf356e6cd4f969406051f1b2276569783e5469
+dt=0,125/0,125,warmup=True,t=12.009999999776483,mode=Slow,phase=0.625,starts=10,parks=9,cycle=1.2,previous=1.2,sincePark=0.79999995
+dt=0,0625/0,1875,warmup=True,t=12.009999999776483,mode=Slow,phase=0.625,starts=10,parks=9,cycle=1.2,previous=1.2,sincePark=0.79999995
+dt=0,125/0,125,warmup=False,t=12,mode=Slow,phase=0.5208333,starts=10,parks=9,cycle=1.2,previous=1.2,sincePark=0.67499995
+dt=0,0625/0,1875,warmup=False,t=12,mode=Slow,phase=0.5729166,starts=10,parks=9,cycle=1.2,previous=1.2,sincePark=0.73749995
+single,t=12,mode=Slow,phase=0,starts=1,parks=0,cycle=1.2,previous=0,sincePark=Infinity
+hz=50,t=11.999999731779099,mode=Slow,phase=0.83333296,starts=10,parks=9,cycle=1.2,previous=1.2,sincePark=1.019999
+hz=60,t=12.00000062584877,mode=Slow,phase=0.86111087,starts=10,parks=9,cycle=1.2,previous=1.2,sincePark=1.0499992
+dt=0,125/0,125,warmup=True,t=12.009999999776483,mode=Fast,phase=0.78125,starts=14,parks=13,cycle=0.8,previous=0.8,sincePark=0.7
+dt=0,0625/0,1875,warmup=True,t=12.009999999776483,mode=Fast,phase=0.859375,starts=14,parks=13,cycle=0.8,previous=0.8,sincePark=0.7
+dt=0,125/0,125,warmup=False,t=12,mode=Fast,phase=0.625,starts=14,parks=13,cycle=0.8,previous=0.8,sincePark=0.575
+dt=0,0625/0,1875,warmup=False,t=12,mode=Fast,phase=0.625,starts=14,parks=13,cycle=0.8,previous=0.8,sincePark=0.6375
+single,t=12,mode=Fast,phase=0,starts=1,parks=0,cycle=0.8,previous=0,sincePark=Infinity
+hz=50,t=11.999999731779099,mode=Fast,phase=0.62500006,starts=15,parks=14,cycle=0.8,previous=0.8,sincePark=0.51999986
+hz=60,t=12.00000062584877,mode=Fast,phase=0.6875002,starts=15,parks=14,cycle=0.8,previous=0.8,sincePark=0.56666666
+boundary,t=0.800000011920929,mode=Fast,phase=0,starts=1,parks=0,cycle=0.8,previous=0,sincePark=Infinity
+long-dwell,t=8,mode=Intermittent,phase=0,starts=1,parks=0,cycle=1.2,previous=0,sincePark=Infinity
+switch,t=0.4000000059604645,mode=Fast,phase=0,starts=1,parks=0,cycle=0.8,previous=0,sincePark=Infinity
+off,t=1.4000000059604645,mode=Off,phase=0,starts=1,parks=1,cycle=0.8,previous=0.8,sincePark=0.19999999
