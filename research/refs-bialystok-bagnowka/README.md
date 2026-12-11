@@ -21,7 +21,7 @@
 
 - SOURCED [249688956, O0] Od W 781067 / 595262,24 asfalt, oświetlenie, dwa pasy łącznie, ruch dwukierunkowy. Oznakowane przejścia na osi m.in. E 781154,09, 781283,75 i 781443,40. Na zachodnim rozdzieleniu wjazd 542953701 i wyjazd 542953700 po jednym pasie. Bez potwierdzonego dodatkowego lewoskrętu. Na O0 poszerzenia przy krawędzi, bez jednoznacznego rozgraniczenia pełnych zatok. Nie wydłużać ich w trzeci pas. Przystanki 086, 071, 072 z wiatami, 088 bez wiaty, wszystkie z ławką i koszem [n3025153713, n3024617734, n3024617733, n5320136310].
 - SOURCED [O1, G1, 532791883, 623065485, 558751009, 623065486] Jeden pas wokół trawiastej wyspy z jasnym pierścieniem. Oś biegnie przeciwnie do wskazówek zegara. ESTIMATED środek 781558,33 / 595211,24 i R osi 12,87 m z dopasowania okręgu metodą najmniejszych kwadratów do 21 różnych punktów. Promień toru naczepy UNVERIFIED. Na S według karty pierścień przecina N 595199 przy E 781554,50 i 781562,25, wlot Brzechwy 542953705 przy 781569,96 (asfalt, oświetlenie, jeden pas ku rondu, 40 km/h). Drugi południowy wylot ocenić z Pieczurkami.
-- SOURCED [542953706/707, 302577587, O1] Wschodni wyjazd 706 i wjazd 707 rozdzielone wyspą. ESTIMATED po jednym pasie, dalej 1+1. Asfalt, 40 km/h i oświetlenie na 302577587. Parking na północy ma własne alejki. Na O1 zebry przecinają rozdzielone jezdnie parami [n5249037604/607 i n5249037616/619, skrót końcówek]. Tworzyć po jednej przeprawie z azylem na ramię. Węzły na wschodzie nie opisują pełnego malowania. Na zachodzie n5249037604 ma signals=no. Sygnalizacja, B-16, B-18 i B-20 na głównej osi UNVERIFIED. Nie wstawiać znaków z samej klasy drogi.
+- SOURCED [542953706/707, 302577587, O1] Wschodni wyjazd 542953706 i wjazd 542953707 rozdzielone wyspą. ESTIMATED po jednym pasie, dalej 1+1. Asfalt, 40 km/h i oświetlenie na 302577587. Parking na północy ma własne alejki. Na O1 zebry przecinają rozdzielone jezdnie parami [n5249037604, n5249037607 oraz n5249037616, n5249037619]. Tworzyć po jednej przeprawie z azylem na ramię. Węzły na wschodzie nie opisują pełnego malowania. Na zachodzie n5249037604 ma signals=no. Sygnalizacja, B-16, B-18 i B-20 na głównej osi UNVERIFIED. Nie wstawiać znaków z samej klasy drogi.
 - **Różnice** [G1] przebieg ronda zgodny wizualnie, lecz wąskie trójkąty między osiami obejmują też bruk i pasy. Nie wypełniać całego trójkąta zielenią. [G2] Na zachód od Ustronnej między N 596290 i 596350 graf prowadzi alejkami przez widoczny na zdjęciu plac budowy. Zachować graf do aktualizacji podkładu. Po przeciwnej stronie rząd pojazdów bez odpowiadającej siatki alejek. Nie generować tam publicznego skrótu. Daty warstw różne, brak podstaw do przesuwania osi ronda.
 - SOURCED [G3, drogi.csv] Kontrola N na Wiślanej (29315421, asfalt, E 781560,24) i Niemeńskiej (29315420, E 782139,67). E na Bagnówce-Kolonii (199912542, N 596955,75, zagęszczona). Łucji Prus 200036583 również zagęszczona, 200036591 piasek. Kluka zmienia nawierzchnię od asfaltu 208050459 (40 km/h), przez kostkę 208050460 (20), po zagęszczoną 208276000 i grunt 207654837. Nie rozszerzać asfaltu na otwarte pola.
 
@@ -36,7 +36,7 @@
 ## Zlecenia i kamery
 
 - „Łąkowy Skład” — fikcyjny plac po wschodniej stronie Ustronnej. ESTIMATED [O2/G2] styk placu i jezdni około 781184 / 596207 naprzeciw Bagiennej, dojazd od W po kostce 207654823 → 758896245. Pojazdy widoczne na placu, brak potwierdzonej krawędzi wjazdowej w grafie. Brama, prześwit, skręt i prawo wjazdu UNVERIFIED. Tylko tło.
-- „Zacisze” — potencjalna obsługa budowy po zachodniej stronie, odrzucić dla ciężkiego zestawu. SOURCED [1499334369, 1421636148/149] wjazd 781226,47 / 596290,67 z Ustronnej 390640201, maxweight 3,5 t ze znaku, dalej private. Treść tarczy i wyjątki UNVERIFIED. Nie przenosić limitu na całą Ustronną.
+- „Zacisze” — potencjalna obsługa budowy po zachodniej stronie, odrzucić dla ciężkiego zestawu. SOURCED [1499334369, 1421636148, 1421636149] wjazd 781226,47 / 596290,67 z Ustronnej 390640201, maxweight 3,5 t ze znaku, dalej private. Treść tarczy i wyjątki UNVERIFIED. Nie przenosić limitu na całą Ustronną.
 
 Kamery ESTIMATED, azymut od północy siatki zgodnie z ruchem wskazówek, punkty osi do podglądu, bez walidacji kolizji.
 
@@ -49,3 +49,4 @@ Kamery ESTIMATED, azymut od północy siatki zgodnie z ruchem wskazówek, punkty
 |781587,95|595217,07|270|Azyl i pierścień|
 |781183,51|596206,65|110|Krawędź placu|
 |783115|596955,75|255|Bagnówka-Kolonia ku zachodowi|
+
