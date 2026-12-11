@@ -7063,3 +7063,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `robocopy artifacts/codex-b981-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b981-s25 /E`, następnie weryfikacja SHA-256 i odsyłaczy raportu.
 - Opublikowano WYNIKI.md, sondę i PNG przed/po. Po skopiowaniu zgodne skróty SHA-256 170/170 plików zadania i cele 15/15 odsyłaczy. Świeży visual-qa #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b981-s25/WYNIKI.md' -Encoding utf8`, następnie `git merge --no-ff codex-b981-s25` i kontrola WorldC według raportu.
+
+## codex-backlog-r300-s25
+- Baza 2e277378a, przeczytano zasady, standard grafiki i raport rundy 299. Zakres to audyt narzędzi offline poza wstrzymaną ścieżką #12.
+- Następny krok: `rg -n 'def |argparse' scripts/map-audit-cameras.py scripts/map-audit-near.py tools/refs/sbs_report.py scripts/gate3-segment.py`.
