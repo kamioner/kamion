@@ -7232,3 +7232,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
+
+## tile-bialystok-bema-s25
+Prywatny staging 15 plików, pin 2025 i indeks offline.
+Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/build_region.py --region bialystok-bema --offline-index
