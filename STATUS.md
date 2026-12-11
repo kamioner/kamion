@@ -7159,3 +7159,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### tile-bialystok-pieczurki-s25 | preflight
 - Przeczytano reguły i receptę. Wbudowany plan stagingu nie zawiera Pieczurek. Pobrano plan z gałęzi ingest do prywatnych artefaktów. Katalog derived worktree wskazuje junctionem na katalog współdzielony.
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-pieczurki/stage-local.ps1` po przygotowaniu odizolowanego katalogu roboczego.
+
+### tile-bialystok-pieczurki-s25 | staging
+- CheckOnly i kopia prywatna: 15/15 plików, 607566935 B, zgodność rozmiarów i SHA. Wprowadzono pin NMT 2025.
+- Następny krok: `pwsh -NoProfile -File artifacts/bialystok-pieczurki/build-region-local.ps1`
