@@ -7201,3 +7201,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - GOTOWE: bialystok-pieczurki-grabowka. NMT 2025, 15 plików, 598999160 B, CheckOnly OK.
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
+
+- GOTOWE: bialystok-bacieczki-polnoc. NMT 2025, 15 plików, 590374930 B, CheckOnly OK.
+  Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
