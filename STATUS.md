@@ -7160,3 +7160,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Odczytano instrukcje i karty. Sprawdzenie `-CheckOnly` na bazie gałęzi zatrzymuje się na braku wpisu kafla w `queue.csv`. Gałąź ingest ma zaakceptowany plan i indeksy per kafel. `derived`, `gugik` i `osm` w worktree są junctionami do głównego cache.
 - Następny krok: `git show codex-bialystok-ingest-s25:artifacts/codex-bialystok-prep-s25/wejscia/queue.csv`, następnie weryfikacja SHA w prywatnym katalogu wejść.
+
+- Krok 2. Staging z zaakceptowanego planu na gałęzi ingest przeszedł kontrolę bajtów i SHA. W prywatnym katalogu zweryfikowano 14 plików, 551 169 748 B. Zapisano przypięcie NMT 2025 i trzy indeksy źródeł tego ID.
+- Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -u -B artifacts/bialystok-zawady-zachod/.local/tools/worldgen/build_region.py --region bialystok-zawady-zachod --offline-index`.
