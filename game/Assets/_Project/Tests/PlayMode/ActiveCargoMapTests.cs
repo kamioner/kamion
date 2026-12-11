@@ -31,6 +31,28 @@ namespace Game.Tests
             return graph;
         }
 
+        static void Capture(FullMapView map, Camera camera, string file)
+        {
+            if (camera == null) return;
+            map.DrawNow();
+            Canvas.ForceUpdateCanvases();
+            var old = RenderTexture.active;
+            var target = camera.targetTexture;
+            var image = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+            try
+            {
+                camera.Render();
+                RenderTexture.active = target;
+                image.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                System.IO.File.WriteAllBytes(file, image.EncodeToPNG());
+            }
+            finally
+            {
+                RenderTexture.active = old;
+                Object.DestroyImmediate(image);
+            }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void ReopenOutsidePickup(bool ordinary)
@@ -39,6 +61,9 @@ namespace Game.Tests
             var host = new GameObject("ActiveCargoMap");
             var saved = PlayerPrefs.HasKey(SavedPin) ? PlayerPrefs.GetString(SavedPin) : null;
             FullMapView map = null;
+            Camera camera = null;
+            RenderTexture target = null;
+            string dir = System.Environment.GetEnvironmentVariable("KAMION_B155_SHOTS");
             try
             {
                 var nav = NavigationService.Install(host, host.transform, null, host.transform, Region);
@@ -56,7 +81,15 @@ namespace Game.Tests
                 nav.RequestTrip = id => request = id;
                 nav.RefreshTripChoices = () => nav.TripIds = nav.Position.x <= 75
                     ? new[] { "cargo" } : ordinary ? new[] { "ordinary" } : System.Array.Empty<string>();
-                map = FullMapView.Create(nav);
+                if (!string.IsNullOrEmpty(dir))
+                {
+                    camera = host.AddComponent<Camera>();
+                    camera.enabled = false;
+                    camera.clearFlags = CameraClearFlags.SolidColor;
+                    target = RenderTexture.GetTemporary(1920, 1080, 24);
+                    camera.targetTexture = target;
+                }
+                map = FullMapView.Create(nav, camera);
                 map.Open();
                 CollectionAssert.Contains(nav.TripIds, cargo.Id);
                 map.Close();
@@ -66,7 +99,9 @@ namespace Game.Tests
                 CollectionAssert.DoesNotContain(nav.TripIds, cargo.Id);
                 var trip = map.GetComponentsInChildren<Button>(true).Single(b => b.name == "Trip");
                 var sub = map.GetComponentsInChildren<Text>().Single(t => t.name == "Sub");
+                Capture(map, camera, dir + (ordinary ? "/ordinary.png" : "/empty.png"));
                 Assert.IsTrue(trip.gameObject.activeInHierarchy);
+                Assert.IsFalse(trip.interactable);
                 StringAssert.Contains(data.label, trip.GetComponentInChildren<Text>().text);
                 trip.onClick.Invoke();
                 Assert.AreEqual("none", request);
@@ -97,6 +132,7 @@ namespace Game.Tests
             {
                 if (map != null) { map.Close(); Object.DestroyImmediate(map.gameObject); }
                 Object.DestroyImmediate(host);
+                if (target != null) RenderTexture.ReleaseTemporary(target);
                 if (events == null && Object.FindAnyObjectByType<EventSystem>() is EventSystem added)
                     Object.DestroyImmediate(added.gameObject);
                 if (saved != null) PlayerPrefs.SetString(SavedPin, saved);
