@@ -7155,3 +7155,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Zweryfikowano 22 karty rejestru (197 → 218 rekordów) i trzy istniejące DW676. Rozwiązano kolizję ID Dojlid, przypisano ADR 0361–0385 i potwierdzono 0 km² luki w geometrii PRG.
 - Dodano staging SHA i sprawdzono 57 wejść dla Bagnówki oraz trzech DW676. Dla 21 pól lider uzupełnia przypięte źródła. Testy rejestru 227/227, bramki budżetowe 77/77.
 - Następny krok lidera `pwsh -NoProfile -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-bagnowka -Root (Get-Location).Path -CheckOnly`, a potem pilot na E: według WYNIKI.md.
+
+## tile-bialystok-dojlidy-stoczni-s25
+
+- Domyślne CheckOnly nie zawierało kafla. Sprawdzono zatwierdzony plan z kolejki ingest. 15 plików, 596 008 238 B, wszystkie zgodne rozmiarem i SHA. Włączono trzy manifesty per kafel i pin NMT 2025.
+- Następny krok: pwsh -NoProfile -File artifacts/bialystok-dojlidy-stoczni/stage-private.ps1, następnie wgpy.cmd -B tools/worldgen/build_region.py --region bialystok-dojlidy-stoczni --offline-index.
