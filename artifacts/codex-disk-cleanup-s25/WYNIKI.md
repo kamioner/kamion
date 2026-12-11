@@ -19,3 +19,20 @@ Pomiar katalogów sumuje długości plików bez punktów ponownej analizy. Dane 
 - Usunięta pozostałość E:\kamion-wt\redo-build12-seamfix-1 (0 B, pliki 0, dowiązania 7).
 - Usunięta pozostałość E:\kamion-wt\redo-build12-seamfix-2 (0 B, pliki 0, dowiązania 7).
 - Usunięta pozostałość E:\kamion-wt\w18-c4ba86cd-A-40990A3B7DD7 (0 B, pliki 0, dowiązania 162).
+- Usunięto martwe dowiązanie redo-build12-redo2-1 (0 B danych).
+- Usunięto martwe dowiązanie redo-build12-redo2-2 (0 B danych).
+- Usunięto martwe dowiązanie redo-build12-redo2-3 (0 B danych).
+- Usunięto martwe dowiązanie redo-build12-redo2-4 (0 B danych).
+
+### Usunięte cache w zakończonych zleceniach (B)
+
+- codex-post12-integ3-s25 .pytest_cache 436012
+- codex-post12-integ3-s25 tools/audio/.pytest_cache 9958
+- codex-post12-integ3-s25 tools/perf/.pytest_cache 2140
+- codex-post12-integ3-s25 tools/worldgen/.pytest_cache 3878
+- codex-post12-integ3-s25 tools/blender/truck/exterior/__pycache__ 679131
+- codex-post12-integ4-s25 .pytest_cache 446856
+- codex-post12-integ4-s25 tools/audio/.pytest_cache 10743
+- codex-post12-integ4-s25 tools/perf/.pytest_cache 2140
+- codex-post12-integ4-s25 tools/worldgen/.pytest_cache 4431
+- codex-post12-integ4-s25 tools/blender/truck/exterior/__pycache__ 29064
