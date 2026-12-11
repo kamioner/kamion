@@ -11,3 +11,6 @@
 
 - Dodano regresje EditMode i PlayMode oraz próbę 68/81 z wirtualną klawiaturą i padem. Kompilację roboczych zmian sprawdzono na referencjach Unity z worktree.
 - Następny krok po bazowej VQA Boot. `git diff -- game/Assets/_Project/UI/BootMenu.cs` po wprowadzeniu pamięci ID i przed kolejnym commitem.
+
+- Boot zapamiętuje ostatni oglądany ID w każdej grupie. Po zniknięciu ID wybiera pierwszy dostępny start w grupie lub pierwszy wpis, jeśli żaden start nie jest dostępny. Próba .NET z kodem przed i po dała 58/58 asercji. Powroty A1/B1 → A3/B3, dodatkowe ruchy z zawijaniem 2 → 0.
+- Następny krok. `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RegionSelectTests`.
