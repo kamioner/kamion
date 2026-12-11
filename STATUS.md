@@ -7069,3 +7069,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py -k route_station` po dodaniu przypadków regresji.
 - Regresja CLI odtworzyła 5/5 nieprawidłowych akceptacji. Punkt graniczny 1718 m przeszedł także przed poprawką.
 - Następny krok po wdrożeniu kontroli zakresu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py`.
+- Eksporter sprawdza każdą stację interpolacji z kontekstem odcinka lub kamery. Testy Gate 3 zaliczyły 36/36 w 29,35 s, w tym styczna wymagająca stacji −2 m, B-453 i B-839.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
