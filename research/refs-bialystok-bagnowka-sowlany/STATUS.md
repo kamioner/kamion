@@ -2,3 +2,5 @@ Etap 1. Sprawdzono rejestr i kartę. Brak pliku ADR 0378. Wyciąg 236 rekordów 
 Następnie sprawdź źródła obrazów poleceniem Get-Content artifacts/research-bialystok-bagnowka-sowlany-s25/wiki
 Etap 2. Obejrzano 20 zdjęć Commons (16 wewnątrz) i 16 wycinków GUGiK. SHA-256 w manifeście.
 Następnie sprawdź bramy i szwy przez cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -B artifacts/research-bialystok-bagnowka-sowlany-s25/check.py
+Etap 3. Opracowano 11 odcinków, 12 kamer i 3 miejsca. 77 testów przeszło. Żaden wjazd nie ma potwierdzenia dla HGV.
+Następnie sprawdź raport przez Get-Content -Encoding utf8 artifacts/research-bialystok-bagnowka-sowlany-s25/WYNIKI.md
