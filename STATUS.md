@@ -7164,3 +7164,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Zbudowano offline teren i dane kafla w prywatnym stagingu pod artefaktami. NMT 2025, Z kotwicy 152,28 m, ORTO 8192², 424 węzły, 455 krawędzi i 1268 budynków. W kopii generatora zastosowano 2061 jako powiat główny zgodnie z kartą.
 - Stare via dawały pętlę 5 912,504 m. Po przypięciu właściwego węzła wyjazdowego trasa W→E ma 2 755,001 m w całości drogą 676, bez powtórzenia odcinka. Kierunek E→W ma 2 779,183 m w grafie.
 - Następny krok: `pwsh -NoProfile -File artifacts/dw676-suprasl-02/run-offline.ps1 -Step world`.
+
+- Przed budową porównano grafy PBF na granicach: W 12/12, E 7/7 i S 14/14 identycznych portali oraz kierunków, N cztery przecięcia niższych klas. Zachowano oryginalne współrzędne łączenia z szwy.csv dla zgodności z sąsiadami. Wymiar osi ronda z OSM 15,722 m.
+- Następny krok: oczekujący `pwsh -NoProfile -File artifacts/dw676-suprasl-02/run-offline.ps1 -Step world`, potem `pwsh -NoProfile -File artifacts/dw676-suprasl-02/run-offline.ps1 -Step qa`.
