@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Reflection;
 using System.Text;
 using Game.Core;
 using Game.Gameplay;
@@ -28,6 +29,8 @@ namespace Game.Tests
     public class WorldStreamingPlayModeTests
     {
         const string StartScene = "World_dk65-03";
+        const string BootScene = "Boot";
+        const BindingFlags PrivateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
         const double SeamY = 599295.0;
         /// <summary>Max jump of the rendered vehicle pose in the rebase frame beyond the origin offset and its own motion
         /// [m] (review s22 #114 P2-6: Rigidbody interpolation across the rebase was only logged). WORKING_VALUE.</summary>
@@ -36,6 +39,69 @@ namespace Game.Tests
         // Streaming is opt-in (ADR 0273 §7, launch argument stream=1); the test switches it on for its scene only.
         [SetUp] public void EnableStreaming() => WorldStreamer.EnabledOverride = true;
         [TearDown] public void ResetStreaming() => WorldStreamer.EnabledOverride = null;
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator DestroyWhileNeighbourWaits_ReleasesQueue(
+            [Values(false, true)] bool atActivationGate)
+        {
+            if (!Application.CanStreamedLevelBeLoaded(BootScene))
+                Assert.Ignore("Boot is required for the queue regression");
+
+            var host = new GameObject("Streaming queue fixture");
+            var root = host.AddComponent<WorldRegionRoot>();
+            root.regionId = "fixture-start";
+            var streamer = host.AddComponent<WorldStreamer>();
+            streamer.Init(new TileGraph(new TileGraphData
+            {
+                schema = TileGraph.Schema,
+                tiles = new[]
+                {
+                    new TileData { id = root.regionId, xmin = 0, xmax = 2048, ymin = 0, ymax = 2048 },
+                    new TileData { id = "fixture-neighbour", xmin = 2048, xmax = 4096, ymin = 0, ymax = 2048 },
+                },
+            }), 0, root);
+
+            // Use a scene present in a clean checkout to exercise Unity's real async queue.
+            var tiles = (System.Array)typeof(WorldStreamer).GetField("m_Tiles", PrivateInstance).GetValue(streamer);
+            object tile = tiles.GetValue(1);
+            tile.GetType().GetField("sceneName").SetValue(tile, BootScene);
+            streamer.Policy.SetState(1, TileState.Loading);
+            int sceneCount = SceneManager.sceneCount;
+            typeof(WorldStreamer).GetMethod("StartLoad", PrivateInstance).Invoke(streamer, new[] { tile });
+            var oldLoad = (AsyncOperation)tile.GetType().GetField("op").GetValue(tile);
+            float initialProgress = oldLoad.progress;
+            Debug.Log($"[STREAM-RETURN-TEST] enqueue progress={initialProgress:F2}, scene entries added={SceneManager.sceneCount - sceneCount}");
+
+            float deadline = Time.realtimeSinceStartup + 15f; // WORKING_VALUE, failure bound for the fixture.
+            bool gateOpened = false;
+            try
+            {
+                if (atActivationGate)
+                {
+                    while (oldLoad.progress < 0.9f && Time.realtimeSinceStartup < deadline) yield return null;
+                    Assert.That(oldLoad.progress, Is.GreaterThanOrEqualTo(0.9f));
+                }
+                else Assert.That(initialProgress, Is.LessThan(0.9f));
+                Assert.IsFalse(oldLoad.allowSceneActivation);
+
+                Object.DestroyImmediate(host);
+                gateOpened = oldLoad.allowSceneActivation;
+                Debug.Log($"[STREAM-RETURN-TEST] destroyed at progress={oldLoad.progress:F2}, gate opened={gateOpened}");
+            }
+            finally
+            {
+                // Drain the fixture even when running against the old implementation.
+                if (host != null) Object.DestroyImmediate(host);
+                if (!oldLoad.isDone) oldLoad.allowSceneActivation = true;
+            }
+            yield return oldLoad;
+            var bootLoad = SceneManager.LoadSceneAsync(BootScene, LoadSceneMode.Single);
+            deadline = Time.realtimeSinceStartup + 15f;
+            while (!bootLoad.isDone && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.IsTrue(bootLoad.isDone, "Boot load completed");
+            Assert.AreEqual(BootScene, SceneManager.GetActiveScene().name);
+            Assert.IsTrue(gateOpened, "destroying the owner must open the activation gate without a synchronous scene load");
+        }
 
         [UnityTest, Timeout(300000)]
         public IEnumerator Dk65_03_To_04_RouteAutopilot_LoadsTheNeighbourAdditively()
