@@ -9,3 +9,6 @@
 
 - Reguła domyślna używa `Zone.at` po filtrze większościowym i interpolacji. Zachowano priorytet tagów OSM i zachowanie bez pliku źródłowego. Pięć nowych przypadków zielonych (`pytest-po-regresja.log`).
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_pavements_0237.py tests/gis/test_knyszyn_sidewalks_d38.py tests/gis/test_signs_a7_0279.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Pełny zestaw `178 passed in 492.61s`. Przeszły `test_budget_0221.py`, `test_typology_0238.py`, `test_world_v31.py` i `test_hero_bridge.py`, a także próby chodników, zebr i znaków. Po braku miejsca na D: log pełnego przebiegu zapisano na C: i skopiowano do worktree po zwolnieniu miejsca.
+- Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -` z sondą porównującą profile 3 kafli i NMT oraz P-10 w `knyszyn-w`.
