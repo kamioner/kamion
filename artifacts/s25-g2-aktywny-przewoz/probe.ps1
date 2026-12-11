@@ -1,3 +1,5 @@
+$ErrorActionPreference='Stop'
+$m='game/Assets/_Project/UI/Navigation/FullMapView.cs'
 $src=Get-Content $m -Raw
 $cycle=[regex]::Match($src,'(?s)public void CycleTrip\(\).*?\n        }').Value
 $show=[regex]::Match($src,'(?s)bool trips = .*?;').Value
