@@ -439,8 +439,91 @@ def receive():
         raise ValueError(f"Nieodebrane maski: {blocked}")
 
 
+def seam_sources(tile):
+    manifest = load_manifest(f"wave-offline-nmt-{tile}")
+    terrain_path = REPO_ROOT / "Data/Regions" / tile / "terrain.json"
+    if terrain_path.exists():
+        manifest = load_manifest(read_json(terrain_path)["source_manifest"])
+    return manifest["files"] if manifest else []
+
+
+def audit_seams():
+    audits = read_json(EVIDENCE / "odbior.json")
+    city = {region.id for region in city_tiles()}
+    pairs = []
+    borders = defaultdict(dict)
+    for tile in sorted(city):
+        for other, region in REGIONS.items():
+            if other == tile or other in city and other < tile:
+                continue
+            edge = shapely.box(*REGIONS[tile].bbox).intersection(shapely.box(*region.bbox))
+            if edge.geom_type != "LineString" or edge.is_empty:
+                continue
+            pairs.append((tile, other, edge.bounds))
+            for side in (tile, other):
+                borders[side][edge.bounds] = None
+    years = {}
+    verified = {}
+    for tile, edges in borders.items():
+        records = seam_sources(tile)
+        if not records:
+            continue
+        region = REGIONS[tile]
+        bounds = padded(region).bounds if tile in audits else region.bbox
+
+        def verify(record):
+            path = record["local_path"]
+            key = path, record["sha256"]
+            if key not in verified:
+                try:
+                    verified[key] = cache_record(record)
+                except ValueError:
+                    verified[key] = None
+            return verified[key]
+
+        paths = [verify(record) for record in records]
+        if None in paths:
+            print(f"[szwy] {tile}: źródło niezweryfikowane", flush=True)
+            continue
+        print(f"[szwy] {tile}", flush=True)
+        heights = mosaic_nodes(paths, bounds)
+        fallback_id = source_pins(tile).get("nmt_fallback_manifest")
+        if fallback_id:
+            fallback = [verify(record) for record in load_manifest(fallback_id)["files"]]
+            if None in fallback:
+                continue
+            fill_nmt_from_sheets(heights, bounds, fallback)
+        if audits.get(tile, {}).get("nmt_singleton_fills"):
+            repair_nmt(heights, bounds, {r["godlo"] for r in records}, lambda: shapely.STRtree([]))
+        years[tile] = "+".join(sorted({str(r.get("akt_rok", "UNVERIFIED")) for r in records}))
+        for x0, y0, x1, y1 in edges:
+            x_start, x_stop = int(x0 - bounds[0]), int(x1 - bounds[0]) + 1
+            y_start, y_stop = int(bounds[3] - y1), int(bounds[3] - y0) + 1
+            edges[(x0, y0, x1, y1)] = heights[y_start:y_stop, x_start:x_stop].ravel().copy()
+    output = []
+    for tile, other, edge in pairs:
+        left, right = borders[tile][edge], borders[other][edge]
+        total = int(max(edge[2] - edge[0], edge[3] - edge[1])) + 1
+        row = dict(region=tile, sasiad=other, wewnetrzny=other in city,
+                   bbox_epsg2180=" ".join(str(int(v)) for v in edge),
+                   nmt_region=years.get(tile, ""), nmt_sasiad=years.get(other, ""),
+                   proby=total, porownane=0, rozne="", mediana_m="", p95_m="", maks_m="",
+                   status="UNVERIFIED")
+        if left is not None and right is not None:
+            diff = np.abs(left - right)
+            diff = diff[np.isfinite(diff)]
+            if diff.size:
+                different = int(np.count_nonzero(diff))
+                row.update(porownane=int(diff.size), rozne=different,
+                           mediana_m=round(float(np.median(diff)), 4),
+                           p95_m=round(float(np.percentile(diff, 95)), 4),
+                           maks_m=round(float(diff.max()), 4),
+                           status="ROZNICA" if different else "ZGODNE" if diff.size == total else "UNVERIFIED")
+        output.append(row)
+    write_csv(EVIDENCE / "szwy-nmt.csv", tuple(output[0]), output)
+
 if __name__ == "__main__":
-    steps = {"index": index, "plan": plan, "receive": receive}
+    steps = {"index": index, "plan": plan, "receive": receive, "seams": audit_seams}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", choices=steps)
     args = parser.parse_args()
