@@ -238,6 +238,7 @@ def test_mirror_dumps_are_excluded_from_all_measurements(tmp_path, monkeypatch, 
     assert report["comparison"] == {
         "status": "incomplete", "missing_ids": [], "extra_ids": [],
         "empty_dirs": [str(mirrors), str(mirrors)], "dimension_mismatches": [],
+        "cross_directory_pixel_collisions": [],
     }
     assert report["sets"] == [empty, empty]
 
@@ -351,7 +352,7 @@ def test_compare_measured_camera_ids(
     assert report["comparison"] == {
         "status": status, "missing_ids": missing, "extra_ids": extra,
         "empty_dirs": [str(tmp_path / name) for name in empty_dirs],
-        "dimension_mismatches": [],
+        "dimension_mismatches": [], "cross_directory_pixel_collisions": [],
     }
     summary = result.stderr if incomplete else result.stdout
     assert f"Comparison {status}: baseline {baseline}, candidate {candidate}" in summary
@@ -469,11 +470,73 @@ def test_compare_reports_duplicate_rgb_frames_and_keeps_metrics(tmp_path, side, 
     assert report["comparison"] == {
         "status": "incomplete", "missing_ids": [], "extra_ids": [], "empty_dirs": [],
         "dimension_mismatches": [],
+        "cross_directory_pixel_collisions": [
+            {
+                "baseline_camera_id": "edge-b" if side == "baseline" else "edge-a",
+                "baseline_path": str(baseline / ("edge-b.png" if side == "baseline" else "edge-a.png")),
+                "candidate_camera_id": "edge-a" if side == "baseline" else "edge-b",
+                "candidate_path": str(candidate / ("edge-a.png" if side == "baseline" else "edge-b.png")),
+            },
+        ],
     }
     for row in report["sets"]:
         assert row.pop("duplicate_camera_ids", None) == ([["edge-a", "edge-b"]] if row["dir"] == str(folder) else None)
         assert row["n"] == 2
     assert report["sets"] == measured_sets
+
+
+@pytest.mark.parametrize(
+    "mode,sources,expected_pairs,shared",
+    [
+        ("RGB", "abc", [], ["a", "b", "c"]),
+        ("RGB", "bac", [("a", "b"), ("b", "a")], ["c"]),
+        ("RGBA", "bac", [("a", "b"), ("b", "a")], ["c"]),
+        ("RGBA", "dac", [("a", "b")], ["c"]),
+    ],
+)
+def test_compare_detects_cross_directory_pixel_collisions(tmp_path, mode, sources, expected_pairs, shared):
+    baseline, candidate = (tmp_path / name for name in ("baseline", "candidate"))
+    baseline.mkdir()
+    candidate.mkdir()
+    images = {
+        camera_id: Image.new("RGB", (64, 64), (value, 160, value))
+        for camera_id, value in zip("abcd", (24, 40, 56, 72), strict=True)
+    }
+    for camera_id, source in zip("abc", sources, strict=True):
+        images[camera_id].save(baseline / f"{camera_id}.png")
+        images[source].convert(mode).save(candidate / f"{camera_id}.png")
+
+    output = tmp_path / "report.json"
+    command = [sys.executable, "-X", "utf8", "-B", str(SCRIPT), str(baseline), str(candidate),
+               "--json", str(output)]
+    measured = subprocess.run(command, capture_output=True, encoding="utf-8", check=True)
+    assert measured.stderr == ""
+    measured_sets = json.loads(output.read_bytes())
+
+    result = subprocess.run([*command, "--compare"], capture_output=True, encoding="utf-8", check=False)
+    report = json.loads(output.read_bytes())
+    assert result.returncode == (2 if expected_pairs else 0)
+    assert report["comparison"]["status"] == ("incomplete" if expected_pairs else "complete")
+    assert report["comparison"]["cross_directory_pixel_collisions"] == [
+        {
+            "baseline_camera_id": before,
+            "baseline_path": str(baseline / f"{before}.png"),
+            "candidate_camera_id": after,
+            "candidate_path": str(candidate / f"{after}.png"),
+        }
+        for before, after in expected_pairs
+    ]
+    assert result.stderr.count("Identical native RGB under different camera IDs") == len(expected_pairs)
+    for before, after in expected_pairs:
+        assert f"baseline {before} ({baseline / f'{before}.png'})" in result.stderr
+        assert f"candidate {after} ({candidate / f'{after}.png'})" in result.stderr
+    assert report["sets"] == measured_sets
+    assert report["grass_comparison"] == {
+        "status": "matched", "shared_ids": shared, "baseline_only_ids": [], "candidate_only_ids": [],
+        "shared_count": len(shared),
+        "baseline_mean_sat": 65.0 if expected_pairs else 75.0,
+        "candidate_mean_sat": 65.0 if expected_pairs else 75.0,
+    }
 
 
 @pytest.mark.parametrize(
@@ -543,6 +606,14 @@ def test_compare_uses_native_rgb_precision(tmp_path, first, second, duplicate):
     assert report["comparison"] == {
         "status": "incomplete" if duplicate else "complete",
         "missing_ids": [], "extra_ids": [], "empty_dirs": [], "dimension_mismatches": [],
+        "cross_directory_pixel_collisions": [
+            {
+                "baseline_camera_id": "edge-a",
+                "baseline_path": str(baseline / "edge-a.png"),
+                "candidate_camera_id": "edge-b",
+                "candidate_path": str(candidate / "edge-b.png"),
+            },
+        ] if second == "rgb16" else [],
     }
     if duplicate:
         assert report["sets"][1].pop("duplicate_camera_ids") == [["edge-a", "edge-b"]]
@@ -609,7 +680,7 @@ def test_compare_requires_effective_opacity_at_native_size(
     assert report["comparison"] == {
         "status": status, "missing_ids": ["edge-a"] if rejected and side == "candidate" else [],
         "extra_ids": ["edge-a"] if rejected and side == "baseline" else [],
-        "empty_dirs": [], "dimension_mismatches": [],
+        "empty_dirs": [], "dimension_mismatches": [], "cross_directory_pixel_collisions": [],
     }
     if rejected:
         assert f"{folder}: edge-a.png: ValueError: frame contains transparent or translucent pixels" in result.stderr

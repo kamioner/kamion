@@ -10,8 +10,9 @@ Sets with rejected frames report status "partial" and a list of errors.
 The CLI still writes the report and exits with code 2 if any set is partial.
 Comparison requires matching, nonempty sets of measured camera IDs, matching
 native dimensions per ID, structurally valid and fully opaque PNGs, and distinct native RGB
-frames within each directory. Its JSON report also includes `grass_comparison`
-with D38 coverage and means over shared grass camera IDs. Grass coverage does
+frames for different camera IDs within and across directories. Its JSON report also includes
+`grass_comparison` with D38 coverage and means over shared grass camera IDs, excluding IDs
+involved in cross-directory pixel collisions. Grass coverage does
 not affect the luminance verdict or the exit code.
 """
 import argparse
@@ -61,10 +62,10 @@ def mean_grass_saturation(values):
 
 
 def set_stats(d: Path, *, require_valid_png=False, require_opaque=False, check_duplicates=False,
-              native_sizes=None, grass_by_camera=None):
+              native_sizes=None, grass_by_camera=None, pixel_index=None):
     frames = {}
     errors = []
-    ids_by_pixels = {}
+    frames_by_pixels = pixel_index if pixel_index is not None else {}
     for p in sorted(d.glob("*.png")):
         camera_id = p.stem
         if (p.name.lower() in MIRROR_DUMP_FILENAMES
@@ -94,14 +95,14 @@ def set_stats(d: Path, *, require_valid_png=False, require_opaque=False, check_d
             errors.append({"camera_id": camera_id, "reason": f"{type(exc).__name__}: {exc}"})
             continue
         if check_duplicates:
-            ids_by_pixels.setdefault(pixel_key, []).append(camera_id)
+            frames_by_pixels.setdefault(pixel_key, {})[camera_id] = p
         if native_sizes is not None:
             native_sizes[camera_id] = native_size
 
     result = {"dir": str(d), "n": len(frames)}
     if errors:
         result.update(status="partial", errors=errors)
-    duplicates = [ids for ids in ids_by_pixels.values() if len(ids) > 1]
+    duplicates = [list(matches) for matches in frames_by_pixels.values() if len(matches) > 1]
     if duplicates:
         result["duplicate_camera_ids"] = duplicates
     keys = ["p05", "p10", "p50", "lt28", "sat50"]
@@ -153,7 +154,22 @@ def compare_grass(baseline, candidate):
     }
 
 
-def compare_sets(baseline, candidate, baseline_sizes, candidate_sizes):
+def cross_directory_pixel_collisions(baseline_pixels, candidate_pixels):
+    return [
+        {
+            "baseline_camera_id": baseline_id,
+            "baseline_path": str(baseline_path),
+            "candidate_camera_id": candidate_id,
+            "candidate_path": str(candidate_path),
+        }
+        for signature, baseline_frames in baseline_pixels.items()
+        for baseline_id, baseline_path in baseline_frames.items()
+        for candidate_id, candidate_path in candidate_pixels.get(signature, {}).items()
+        if baseline_id != candidate_id
+    ]
+
+
+def compare_sets(baseline, candidate, baseline_sizes, candidate_sizes, pixel_collisions):
     baseline_ids = baseline["frames"].keys()
     candidate_ids = candidate["frames"].keys()
     missing_ids = sorted(baseline_ids - candidate_ids)
@@ -173,12 +189,13 @@ def compare_sets(baseline, candidate, baseline_sizes, candidate_sizes):
     ]
     return {
         "status": "incomplete" if (
-            missing_ids or extra_ids or empty_dirs or invalid_frames or dimension_mismatches
+            missing_ids or extra_ids or empty_dirs or invalid_frames or dimension_mismatches or pixel_collisions
         ) else "complete",
         "missing_ids": missing_ids,
         "extra_ids": extra_ids,
         "empty_dirs": empty_dirs,
         "dimension_mismatches": dimension_mismatches,
+        "cross_directory_pixel_collisions": pixel_collisions,
     }
 
 
@@ -187,16 +204,18 @@ if __name__ == "__main__":
     parser.add_argument("dirs", nargs="*", type=Path, metavar="DIR")
     parser.add_argument("--json", type=Path, metavar="OUT")
     parser.add_argument("--compare", action="store_true",
-                        help="compare camera coverage and native dimensions, requiring valid, opaque, distinct PNGs")
+                        help="compare camera coverage, native dimensions and RGB identity across camera IDs")
     args = parser.parse_intermixed_args()
     if args.compare and len(args.dirs) != 2:
         parser.error("--compare requires exactly two directories: baseline and candidate")
     native_sizes = [{}, {}] if args.compare else [None] * len(args.dirs)
     grass_samples = [{}, {}] if args.compare else [None] * len(args.dirs)
+    pixel_indexes = [{}, {}] if args.compare else [None] * len(args.dirs)
     res = [
         set_stats(d, require_valid_png=args.compare, require_opaque=args.compare,
-                  check_duplicates=args.compare, native_sizes=sizes, grass_by_camera=grass)
-        for d, sizes, grass in zip(args.dirs, native_sizes, grass_samples, strict=True)
+                  check_duplicates=args.compare, native_sizes=sizes, grass_by_camera=grass,
+                  pixel_index=pixels)
+        for d, sizes, grass, pixels in zip(args.dirs, native_sizes, grass_samples, pixel_indexes, strict=True)
     ]
     for r in res:
         errors = r.get("errors", [])
@@ -215,7 +234,16 @@ if __name__ == "__main__":
     failed = any(r.get("errors") for r in res)
     if args.compare:
         baseline, candidate = res
-        comparison = compare_sets(baseline, candidate, *native_sizes)
+        pixel_collisions = cross_directory_pixel_collisions(*pixel_indexes)
+        comparison = compare_sets(baseline, candidate, *native_sizes, pixel_collisions)
+        for collision in pixel_collisions:
+            baseline_id, candidate_id = collision["baseline_camera_id"], collision["candidate_camera_id"]
+            for samples in grass_samples:
+                samples.pop(baseline_id, None)
+                samples.pop(candidate_id, None)
+            print(f"Identical native RGB under different camera IDs: "
+                  f"baseline {baseline_id} ({collision['baseline_path']}) vs "
+                  f"candidate {candidate_id} ({collision['candidate_path']})", file=sys.stderr)
         grass_comparison = compare_grass(*grass_samples)
         failed = comparison["status"] == "incomplete"
         report = {"comparison": comparison, "sets": res, "grass_comparison": grass_comparison}
