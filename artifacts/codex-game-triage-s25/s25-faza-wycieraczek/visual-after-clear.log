@@ -1,0 +1,12 @@
+unity: C:\Program Files\Unity\Hub\Editor\6000.3.28f1\Editor\Unity.exe -batchmode -projectPath C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\game -logFile C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\artifacts\codex-game-triage-s25\s25-faza-wycieraczek\logs\visual-qa-DrivingLab-20261211-101757.log -buildTarget Win64 -quit -executeMethod Game.Editor.VisualQA.VisualQaRunner.RenderControlCameras -qaScene DrivingLab -qaWidth 960 -qaHeight 540 -qaTier High -qaOutput C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\artifacts\codex-game-triage-s25\s25-faza-wycieraczek\after-High-clear -qaLighting clear -qaCameras cab-driver,truck-front -qaRq rq_wet=1 -qaPcTiers 1 -qaWiperPhase 0.012499776
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 23672)
+visual-qa: missing requested camera IDs in 'C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\artifacts\codex-game-triage-s25\s25-faza-wycieraczek\after-High-clear': 'cab-driver', 'truck-front'
+visual-qa FAILED (Unity exit 1), log: C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\artifacts\codex-game-triage-s25\s25-faza-wycieraczek\logs\visual-qa-DrivingLab-20261211-101757.log
+  [Licensing::Module] LicensingClient has failed validation; ignoring
+  [Licensing::Module] Error: Access token is unavailable; failed to update
+  NullReferenceException: Object reference not set to an instance of an object
+  VISUALQA_RESULT: FAILED
+  abort_threads: Failed aborting id: 0000000000003398, mono_thread_manage will ignore it
+  abort_threads: Failed aborting id: 00000000000061A0, mono_thread_manage will ignore it
+  abort_threads: Failed aborting id: 0000000000003398, mono_thread_manage will ignore it
+  abort_threads: Failed aborting id: 00000000000061A0, mono_thread_manage will ignore it

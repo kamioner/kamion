@@ -1,5 +1,7 @@
 # bialystok-starosielce-klepacze — nowy kafel Białegostoku
 
+ADR: 0381
+
 Nowy kafel nr 21 na mapie. Fala miejska 3. Odbierz mały narożnik PRG i ewentualne przejazdy po całym polu na grafie Niewodnicka–Kolejowa.
 
 - Pole `(-3,-3)` na siatce 2048 m. EPSG:2180 bbox `[770827, 589055, 772875, 591103]`. Kotwica `[771851, 590079]`, Z z NMT w PL-EVRF2007-NH.

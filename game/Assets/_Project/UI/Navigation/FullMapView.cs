@@ -1,9 +1,11 @@
+using System;
 using Game.Core.Navigation;
 using Game.UI.CabDisplays;
 using Game.UI.Layout;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Object = UnityEngine.Object;
 using P = Game.UI.CabDisplays.DisplayPalette;
 
 namespace Game.UI.Navigation
@@ -60,7 +62,10 @@ namespace Game.UI.Navigation
         Button m_Trip;                 // ADR 0302: destination of the multi-tile trip
         Text m_TripLabel;
         Text m_PrimaryLabel, m_SecondaryLabel;
-        System.Action m_PrimaryAction, m_SecondaryAction;
+        Action m_PrimaryAction, m_SecondaryAction;
+        bool m_ShowTripProgress, m_TripArrived;
+        string m_TripDistance = "", m_TripDetail;
+        int m_TripMinutes;
 
         readonly TextBuffer m_B = new TextBuffer(48);
         int[] m_RoadOrder;
@@ -320,9 +325,11 @@ namespace Game.UI.Navigation
         void LateUpdate()
         {
             if (!m_Visible) return;
-            if (m_View.Refresh()) { EnsureCanvas(); Relayout(); }
             int key = StateKey();
-            if (key != m_StateKey) { m_StateKey = key; Relayout(); }
+            bool resized = m_View.Refresh();
+            if (resized) EnsureCanvas();
+            if (resized || key != m_StateKey) { m_StateKey = key; Relayout(); }
+            else if (m_ShowTripProgress) RefreshTripProgress();
             m_RedrawT += Time.unscaledDeltaTime;
             if (m_Dirty || m_RedrawT > 0.5f) DrawNow();
         }
@@ -351,6 +358,7 @@ namespace Game.UI.Navigation
             string dest = m_Nav.HasPin ? m_Nav.NameOf(m_Nav.PinName) : "";
             if (dest.Length == 0) dest = NavText.Unnamed;
             string title, sub = "";
+            m_ShowTripProgress = false;
             m_PrimaryAction = null; m_SecondaryAction = null;
             string pl = null, sl = null;
             var st = m_Nav.LastStatus;
@@ -362,15 +370,12 @@ namespace Game.UI.Navigation
                 title = NavText.Destination + ": " + NavLayout.Abbreviate(dest);
                 if (m_Nav.Trip != null)
                 {
-                    // ADR 0302: remaining along the multi-tile route (tracker), ETA from the speed limits (NavEta)
-                    var g = m_Nav.Guidance;
-                    m_B.Clear(); NavDraw.AppendDistance(m_B, g.RemainingM);
-                    int tm = Mathf.Max(1, Mathf.RoundToInt(g.RemainingSeconds / 60f));
-                    sub = NavText.Remaining + " " + m_B.ToString() + " · " + NavText.About + " " + tm + " " + NavText.Minutes;
-                    if (m_Nav.TripPlanning) sub += " · " + NavText.TripPlanning;
+                    m_ShowTripProgress = true;
+                    m_TripDetail = "";
+                    if (m_Nav.TripPlanning) m_TripDetail = NavText.TripPlanning;
                     else if (m_Nav.Path.RestrCount > 0)   // ADR 0307: say which limit, not only that there is one
-                        sub += " · " + NavText.Restriction.ToLowerInvariant() + ": " + NavText.Describe(m_Nav.Path.Restr[0]);
-                    else if (m_Nav.Trip.RelaxedCount > 0) sub += " · " + NavText.TripRelaxed;
+                        m_TripDetail = NavText.Restriction.ToLowerInvariant() + ": " + NavText.Describe(m_Nav.Path.Restr[0]);
+                    else if (m_Nav.Trip.RelaxedCount > 0) m_TripDetail = NavText.TripRelaxed;
                 }
                 else
                 {
@@ -394,7 +399,9 @@ namespace Game.UI.Navigation
                 pl = NavText.PlanRoute; m_PrimaryAction = PlanRoute;
                 sl = NavText.ClearPin; m_SecondaryAction = ClearRoute;
             }
-            m_Title.text = title; m_Sub.text = sub;
+            m_Title.text = title;
+            if (m_ShowTripProgress) RefreshTripProgress(force: true);
+            else m_Sub.text = sub;
             bool trips = m_Nav.TripIds != null && m_Nav.TripIds.Length > 0 && m_Nav.RequestTrip != null;
             m_Trip.gameObject.SetActive(trips);
             if (trips) m_TripLabel.text = m_Nav.TripChoicesPlanning ? NavText.CargoOfferSearch :
@@ -410,6 +417,30 @@ namespace Game.UI.Navigation
             srt.anchorMin = srt.anchorMax = new Vector2(0f, 1f); srt.pivot = new Vector2(0f, 1f);
             srt.anchoredPosition = new Vector2(Margin, -64f); srt.sizeDelta = new Vector2(textW, 36f);
             m_Dirty = true;
+        }
+
+        void RefreshTripProgress(bool force = false)
+        {
+            // ADR 0302: compare display precision using the same distance formatter as the other navigation views.
+            var g = m_Nav.Guidance;
+            bool arrived = g.HasRoute && g.Arrived && !m_Nav.TripPlanning && !m_Nav.Trip.Failed;
+            m_B.Clear();
+            if (g.HasRoute && !arrived && float.IsFinite(g.RemainingM))
+                NavDraw.AppendDistance(m_B, g.RemainingM);
+            int minutes = m_B.Length > 0 && float.IsFinite(g.RemainingSeconds) && g.RemainingSeconds > 0f
+                ? Mathf.Max(1, Mathf.RoundToInt(g.RemainingSeconds / 60f)) : 0;
+            bool distanceChanged = !m_B.Chars.AsSpan(0, m_B.Length).SequenceEqual(m_TripDistance.AsSpan());
+            if (!force && !distanceChanged && minutes == m_TripMinutes && arrived == m_TripArrived) return;
+
+            if (distanceChanged) m_TripDistance = m_B.ToString();
+            m_TripMinutes = minutes;
+            m_TripArrived = arrived;
+
+            string sub = arrived ? NavText.Arrived : "";
+            if (m_TripDistance.Length > 0) sub = NavText.Remaining + " " + m_TripDistance;
+            if (minutes > 0) sub += " · " + NavText.About + " " + minutes + " " + NavText.Minutes;
+            if (m_TripDetail.Length > 0) sub = sub.Length > 0 ? sub + " · " + m_TripDetail : m_TripDetail;
+            m_Sub.text = sub;
         }
 
         static void SetBtn(Button b, Text label, string text, Vector2 pos)

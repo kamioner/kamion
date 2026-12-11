@@ -1,5 +1,7 @@
 # dw676-suprasl-02 — uzupełnienie definicji DW676
 
+ADR: 0384
+
 Zlecenie etapu 4. Lider powinien przypisać jednego wykonawcę także w kolejce DW676. Kontynuuj DW676 między Jaroszówką a Ogrodniczkami. Potwierdź przejezdność pary szwów W/E, w tym przecięcia łącznic.
 
 - Pole `(2,1)` na siatce 2048 m. EPSG:2180 bbox `[781067, 597247, 783115, 599295]`. Kotwica `[782091, 598271]`, Z z NMT w PL-EVRF2007-NH.

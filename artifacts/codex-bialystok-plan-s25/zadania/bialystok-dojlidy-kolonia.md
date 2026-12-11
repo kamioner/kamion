@@ -1,5 +1,7 @@
 # bialystok-dojlidy-kolonia — nowy kafel Białegostoku
 
+ADR: 0362
+
 Nowy kafel nr 2 na mapie. Fala miejska 1. Przedłuż Kuronia od bazy Dojlidy i połącz z Zabłudowską. Sprawdź bramy i place przemysłowe.
 
 - Pole `(2,-3)` na siatce 2048 m. EPSG:2180 bbox `[781067, 589055, 783115, 591103]`. Kotwica `[782091, 590079]`, Z z NMT w PL-EVRF2007-NH.

@@ -1,0 +1,19 @@
+Unity 6000.3.28f1, Win64 EditMode, StreetLampOpticsTests, e2efe99e1
+total=13, passed=13, failed=0, skipped=0
+BothTilesContributeInEitherPublicationOrder(False)
+After first publication: lamps on 0,00, glass materials 0, heads 2, pools 0, spots 0
+After second publication: lamps on 0,00, glass materials 0, heads 4, pools 0, spots 0
+
+BothTilesContributeInEitherPublicationOrder(True)
+After first publication: lamps on 0,00, glass materials 0, heads 2, pools 0, spots 0
+After second publication: lamps on 0,00, glass materials 0, heads 4, pools 0, spots 0
+
+SharedNightPools_ApplyPcLimitsAndPreserveOpticsAcrossOffsets
+Camera x=-2: lamps on 1,00, glass materials 0, heads 20, pools 16, spots 6
+Camera x=2: lamps on 1,00, glass materials 0, heads 20, pools 16, spots 6
+Camera x=-2: lamps on 1,00, glass materials 0, heads 20, pools 16, spots 6
+Camera x=-254: lamps on 1,00, glass materials 0, heads 20, pools 16, spots 6
+Camera x=-258: lamps on 1,00, glass materials 0, heads 20, pools 16, spots 6
+Low: lamps on 1,00, glass materials 0, heads 20, pools 8, spots 0
+After disabling tile A: lamps on 1,00, glass materials 0, heads 10, pools 10, spots 6
+After disabling tile B: lamps on 1,00, glass materials 0, heads 0, pools 0, spots 0

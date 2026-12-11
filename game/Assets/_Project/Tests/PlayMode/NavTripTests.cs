@@ -1,13 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Game.Core.Navigation;
 using Game.Gameplay;
 using Game.UI.Navigation;
+using Game.Vehicle.Runtime;
+using Game.World;
 using Game.World.Streaming;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace Game.Tests
 {
@@ -22,13 +26,23 @@ namespace Game.Tests
     {
         const string A = "bialystok-kleeberga", B = "bialystok-knyszynska", C = "dk65-01";
         readonly List<GameObject> m_Go = new List<GameObject>();
+        string m_PreviousTrip;
+
+        [SetUp]
+        public void SaveTripPreference()
+        {
+            m_PreviousTrip = PlayerPrefs.HasKey(NavigationService.TripPref)
+                ? PlayerPrefs.GetString(NavigationService.TripPref) : null;
+        }
 
         [TearDown]
         public void TearDown()
         {
             foreach (var go in m_Go) if (go != null) Object.DestroyImmediate(go);
             m_Go.Clear();
-            PlayerPrefs.DeleteKey(NavigationService.TripPref);
+            if (m_PreviousTrip == null) PlayerPrefs.DeleteKey(NavigationService.TripPref);
+            else PlayerPrefs.SetString(NavigationService.TripPref, m_PreviousTrip);
+            PlayerPrefs.Save();
         }
 
         GameObject New(string n) { var g = new GameObject(n); m_Go.Add(g); return g; }
@@ -165,6 +179,96 @@ namespace Game.Tests
             trip.Truck.WeightCt++;
             Assert.IsFalse(trip.PlanLeg(0, start, float.NaN));
             Assert.IsFalse(trip.Legs[0].Relaxed);
+        }
+
+        [UnityTest]
+        public IEnumerator CargoMapUsesTheStartTileAndRechecksPickupOnSelection()
+        {
+            const string region = "tykocin", offerId = "test-cargo-at-spawn";
+            var graph = Graph();
+            int current = graph.IndexOf(region);
+            var tile = graph.Tiles[current];
+            var root = New("Start region").AddComponent<WorldRegionRoot>();
+            root.regionId = region;
+            root.anchorX = tile.anchorX;
+            root.anchorY = tile.anchorY;
+            var streamer = New("Streamer").AddComponent<WorldStreamer>();
+            streamer.source = new BuildTileSource(_ => false);
+            streamer.Init(graph, current, root);
+
+            var truck = New("Tractor").AddComponent<VehicleBody>();
+            var vehicleData = VehicleDataAsset.LoadDefault();
+            truck.Initialize(vehicleData);
+            var trailer = New("Trailer").AddComponent<TrailerBody>();
+            trailer.Initialize(vehicleData, CargoPreset.Empty, truck.Model.MassProps.Mass);
+            truck.ConnectTrailer(trailer, true);
+            truck.enabled = trailer.enabled = false;
+            truck.Body.isKinematic = trailer.Body.isKinematic = true;
+            Assert.IsTrue(truck.Coupled);
+
+            var host = New("Navigation");
+            var nav = NavigationService.Install(host, truck.transform, null, root.transform, region);
+            Assert.IsTrue(nav.Ready);
+            nav.enabled = false;
+            var road = nav.Graph;
+            int bridge = System.Array.IndexOf(road.EdgeMaxHeightCm, (ushort)370);
+            Assert.GreaterOrEqual(bridge, 0);
+            var from = road.NodePos[road.EdgeFrom[bridge]];
+            var to = road.NodePos[road.EdgeTo[bridge]];
+            var pickup = Vector2.Lerp(from, to, 0.25f);
+            var goal = Vector2.Lerp(from, to, 0.75f);
+            nav.Truck.HeightCm = 370;
+            nav.Truck.WeightCt = 1200;
+            nav.SetPoseForTest(pickup, float.NaN, 0f);
+
+            PlayerPrefs.SetString(NavigationService.TripPref, "-");
+            var follower = NavStreamFollower.Install(host, nav, null, truck.transform);
+            follower.Step(streamer);
+            var job = new NavTripData
+            {
+                id = offerId, label = "Przewóz testowy", surveyAccepted = true, cargoPreset = CargoPreset.Empty.ToString(),
+                tiles = new[] { region }, goalTile = region, pickupRadiusM = 5,
+                pickupX = tile.anchorX + pickup.x, pickupY = tile.anchorY + pickup.y,
+                goalX = tile.anchorX + goal.x, goalY = tile.anchorY + goal.y,
+            };
+            // Replace the catalog for this session after installing the normal map callbacks.
+            typeof(NavStreamFollower).GetField("m_Jobs", BindingFlags.Instance | BindingFlags.NonPublic)
+                .SetValue(follower, new NavTripsData { requiredTiles = new[] { region }, trips = new[] { job } });
+
+            var full = FullMapView.Create(nav);
+            m_Go.Add(full.gameObject);
+            full.Open();
+            for (int i = 0; i < 10 && nav.TripChoicesPlanning; i++) yield return null;
+            Assert.IsFalse(nav.TripChoicesPlanning);
+            int offers = nav.TripIds.Count(id => id == offerId);
+            bool globalTile = Application.CanStreamedLevelBeLoaded(RegionScenes.TileSceneNameFor(region, streamer.contentTier));
+            Debug.Log($"[B-154] pickup={pickup} goal={goal} radius={job.pickupRadiusM} m " +
+                $"start={streamer.Policy.StateOf(current)} globalTile={globalTile} syntheticOffers={offers}");
+            Assert.AreEqual(1, offers, "the current start scene provides the pickup tile");
+
+            var tripButton = full.GetComponentsInChildren<Button>().Single(button => button.name == "Trip");
+            var ordinaryId = nav.TripIds[nav.TripIds.Length - 2];
+            nav.RequestTrip(ordinaryId);
+            Assert.AreEqual(ordinaryId, nav.Trip.Id);
+            Assert.AreEqual(ordinaryId, PlayerPrefs.GetString(NavigationService.TripPref));
+
+            truck.ConnectTrailer(trailer, false);
+            Assert.IsFalse(truck.Coupled);
+            tripButton.onClick.Invoke();
+            Assert.AreEqual(ordinaryId, nav.Trip.Id, "stale offer is rejected after uncoupling");
+            truck.ConnectTrailer(trailer, true);
+            nav.SetPoseForTest(pickup + Vector2.right * 6f, float.NaN, 0f);
+            tripButton.onClick.Invoke();
+            Assert.AreEqual(ordinaryId, nav.Trip.Id, "stale offer is rejected outside the pickup radius");
+
+            nav.SetPoseForTest(pickup, float.NaN, 0f);
+            tripButton.onClick.Invoke();
+            Assert.AreEqual(offerId, nav.Trip.Id);
+            nav.StepTripForTest();
+            Assert.IsTrue(nav.Path.HasRoute);
+            Assert.AreEqual(ordinaryId, PlayerPrefs.GetString(NavigationService.TripPref));
+            Debug.Log($"[B-154] map accepted={offerId} ordinarySaved={ordinaryId} legalRoute={nav.Path.HasRoute}; uncoupled and outside pickup rejected");
+            full.Close();
         }
 
         static RouteGraph Road(Vector2 start, Vector2 junction, Vector2 end, byte first = 0, byte second = 0)

@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from . import standards as S
-from .geom import cumlen, polyline_intersections, polygon_area
+from .geom import Polyline, cumlen, polyline_intersections, polygon_area
 
 LOOK = 70.0     # m of arm used for corner construction
 STEP = 0.5
@@ -109,14 +109,60 @@ class Junction:
     emergency_signals: bool = False     # traffic_signals=emergency only (fire-station exit, ADR 0074)
     roundabout: bool = False
     give_way: bool = False
-    stop: bool = False                  # ADR 0279: B-20 on the minor approaches (highway=stop near the centre)
+    stop_fallback: bool = False         # ADR 0279 fallback if the STOP cannot be tied to a single arm
     boundary: list = field(default_factory=list)    # [(xy, tag)] CCW
     notes: list = field(default_factory=list)
     internal: list = field(default_factory=list)    # absorbed chains inside the cluster (their surface shapes the patch)
     compact: object = None                          # compact_roundabout.Spec when the junction is a whole roundabout
+    stop_arms: set[tuple[str, str]] = field(default_factory=set)
+    stop_at_node: bool = False           # graph-only junction STOP historically affects markings
+
+    @property
+    def stop(self):
+        """Summary for callers that inspect whether a junction has a STOP."""
+        return bool(self.stop_arms) or self.stop_fallback or self.stop_at_node
 
 
-STOP_SIGN_NEAR_M = 25.0     # as streetscape.furniture.junction_signs: highway=stop this near the centre -> B-20
+STOP_SIGN_NEAR_M = 25.0     # existing ADR 0279 junction search radius
+STOP_AXIS_EPS_M = 0.02     # WORKING_VALUE, allows for cm context and mm graph coordinate rounding
+
+
+def _assign_stops(net, juncs, points):
+    """Resolve OSM STOP nodes on the raw graph axis, before smoothing or lane alignment shifts it."""
+    for j in juncs:
+        for node in j.nodes:
+            if net.nodes[node]["feature"] == "highway=stop":
+                j.stop_at_node = True
+                j.notes.append(f"STOP {node}: UNVERIFIED approach at junction node")
+
+    for p in points:
+        if p["kind"] != "highway=stop":
+            continue
+        q = np.array([p["e"], p["n"]])
+        near = [j for j in juncs if np.linalg.norm(q - j.center) < STOP_SIGN_NEAR_M]
+        matches = []
+        for j in near:
+            for arm in j.arms:
+                axis = Polyline(arm.chain.raw)
+                s, lat = axis.project(q)
+                d = s if arm.end == "a" else axis.length - s
+                if abs(lat) <= STOP_AXIS_EPS_M and STOP_AXIS_EPS_M < d < min(
+                        STOP_SIGN_NEAR_M, axis.length - STOP_AXIS_EPS_M):
+                    matches.append((j, arm))
+        inbound = [(j, arm) for j, arm in matches if arm.inbound_dirn() >= 0 and not arm.is_ring()
+                   and arm.chain.section(arm.s(1.0), net.sec_list).highway != "service"]
+        if len(inbound) == 1:
+            j, arm = inbound[0]
+            j.stop_arms.add(arm.key)
+        elif not matches or len(inbound) > 1:
+            for j in near:
+                j.stop_fallback = True
+                j.notes.append(f"STOP {p.get('osm_node')}: UNVERIFIED approach ({len(inbound)} inbound matches)")
+
+
+def stop_on_approach(j, arm, minor_eligible):
+    """ADR 0279: both B-20 and P-12 use the same resolved arm or legacy minor-road fallback."""
+    return arm.key in j.stop_arms or (j.stop_fallback and minor_eligible)
 
 def _ang(v):
     return math.atan2(v[1], v[0])
@@ -474,12 +520,6 @@ def build_junctions(net, ctx_points=None) -> list[Junction]:
             return any(math.hypot(p["e"] - nd["xy"][0], p["n"] - nd["xy"][1]) <= 16.0 for p in real)
         j.signalized = any(node_sig(n) for n in j.nodes)
         j.give_way = any(net.nodes[n]["feature"] in ("highway=give_way", "highway=stop") for n in j.nodes)
-        # ADR 0279 P1 (D25): B-20 on the minor approaches - the same test as streetscape.furniture.junction_signs (an
-        # OSM highway=stop within STOP_SIGN_NEAR_M of the junction centre) or a stop node of the junction itself;
-        # roads.markings paints P-12 (not P-13) on those approaches (zał. 2 pkt 4.2.3, zał. 1 pkt 3.2.21)
-        j.stop = any(net.nodes[n]["feature"] == "highway=stop" for n in j.nodes) or any(
-            math.hypot(p["e"] - j.center[0], p["n"] - j.center[1]) < STOP_SIGN_NEAR_M
-            for p in (ctx_points or []) if p["kind"] == "highway=stop")
         if ctx_points:
             r = 25.0 + max((float(np.hypot(*(net.nodes[n]["xy"] - j.center))) for n in j.nodes), default=0)
             for p in real:
@@ -494,6 +534,7 @@ def build_junctions(net, ctx_points=None) -> list[Junction]:
             if "signalized" in ov:
                 j.signalized = bool(ov["signalized"])
                 j.emergency_signals = False
+    _assign_stops(net, juncs, ctx_points or [])
     for j in juncs:
         for i, a in enumerate(j.arms):
             if a.end == "a":

@@ -1,0 +1,111 @@
+Kod gry: 314f877e7. Uruchomienie EditMode: fb4cd6d80.
+Unity: 15 zaliczonych, 0 niezaliczonych, 1 pominięty.
+Płyta testowa z oznaczeniem DryAsphalt, Gross40t, 80 km/h, bieg 11, 0,50 s wybiegu, pełny hamulec z ABS, dt = 0,01 s.
+Game.Tests.RouteGroundTests.BrakeOnTaggedAsphalt_RecordsCombinationContacts(0.0f,1.0d) Passed
+entry tractor front_L: contact=True id=0 scale=1 load_N=34014.434443141057
+entry tractor front_R: contact=True id=0 scale=1 load_N=34014.434443141057
+entry tractor rear_L: contact=True id=0 scale=1 load_N=47195.752746625563
+entry tractor rear_R: contact=True id=0 scale=1 load_N=47195.752746625563
+entry trailer T_axle1_L: contact=True id=0 scale=1 load_N=37365.795576433367
+entry trailer T_axle1_R: contact=True id=0 scale=1 load_N=37365.795576433367
+entry trailer T_axle2_L: contact=True id=0 scale=1 load_N=37953.061394900549
+entry trailer T_axle2_R: contact=True id=0 scale=1 load_N=37953.061394900549
+entry trailer T_axle3_L: contact=True id=0 scale=1 load_N=38540.4956331149
+entry trailer T_axle3_R: contact=True id=0 scale=1 load_N=38540.4956331149
+rq_wet=0 entry_kmh=79.7903161872925 distance_m=40.95244 brake_s=3.49
+stop tractor front_L: contact=True id=0 scale=1 load_N=62590.147140523637
+stop tractor front_R: contact=True id=0 scale=1 load_N=62590.147140523637
+stop tractor rear_L: contact=True id=0 scale=1 load_N=46236.826871401514
+stop tractor rear_R: contact=True id=0 scale=1 load_N=46236.826871401514
+stop trailer T_axle1_L: contact=True id=0 scale=1 load_N=30099.184217074886
+stop trailer T_axle1_R: contact=True id=0 scale=1 load_N=30099.184217074886
+stop trailer T_axle2_L: contact=True id=0 scale=1 load_N=28485.950187648144
+stop trailer T_axle2_R: contact=True id=0 scale=1 load_N=28485.950187648144
+stop trailer T_axle3_L: contact=True id=0 scale=1 load_N=26871.23962348482
+stop trailer T_axle3_R: contact=True id=0 scale=1 load_N=26871.23962348482
+
+
+
+Game.Tests.RouteGroundTests.BrakeOnTaggedAsphalt_RecordsCombinationContacts(1.0f,0.625d) Passed
+entry tractor front_L: contact=True id=0 scale=0.625 load_N=34014.813727742068
+entry tractor front_R: contact=True id=0 scale=0.625 load_N=34014.813727742068
+entry tractor rear_L: contact=True id=0 scale=0.625 load_N=47195.956249588075
+entry tractor rear_R: contact=True id=0 scale=0.625 load_N=47195.956249588075
+entry trailer T_axle1_L: contact=True id=0 scale=0.625 load_N=37365.630869506764
+entry trailer T_axle1_R: contact=True id=0 scale=0.625 load_N=37365.630869506764
+entry trailer T_axle2_L: contact=True id=0 scale=0.625 load_N=37952.896701013866
+entry trailer T_axle2_R: contact=True id=0 scale=0.625 load_N=37952.896701013866
+entry trailer T_axle3_L: contact=True id=0 scale=0.625 load_N=38540.361323720332
+entry trailer T_axle3_R: contact=True id=0 scale=0.625 load_N=38540.361323720332
+rq_wet=1 entry_kmh=79.7903231093769 distance_m=56.5752335 brake_s=4.98
+stop tractor front_L: contact=True id=0 scale=0.625 load_N=46958.465207648471
+stop tractor front_R: contact=True id=0 scale=0.625 load_N=46958.465207648471
+stop tractor rear_L: contact=True id=0 scale=0.625 load_N=47710.661631744159
+stop tractor rear_R: contact=True id=0 scale=0.625 load_N=47710.661631744159
+stop trailer T_axle1_L: contact=True id=0 scale=0.625 load_N=33397.760361274552
+stop trailer T_axle1_R: contact=True id=0 scale=0.625 load_N=33397.760361274552
+stop trailer T_axle2_L: contact=True id=0 scale=0.625 load_N=32622.6681154954
+stop trailer T_axle2_R: contact=True id=0 scale=0.625 load_N=32622.6681154954
+stop trailer T_axle3_L: contact=True id=0 scale=0.625 load_N=31847.209979549167
+stop trailer T_axle3_R: contact=True id=0 scale=0.625 load_N=31847.340393746326
+
+
+
+Game.Tests.RouteGroundTests.Dk65_07_ImporterRouteHeights_LieOnTheCarriageway Skipped
+
+
+dk65-07 not imported
+Game.Tests.RouteGroundTests.FillMissing_InterpolatesAndExtends Passed
+
+
+
+Game.Tests.RouteGroundTests.GroundQuery_UsesCurrentWetnessOnTaggedDryAsphalt(DryAsphalt,System.Double[]) Passed
+surface=DryAsphalt wetness=[0, 1, 0,5, 0] friction=[1, 0,625, 0,8125, 1]
+
+
+
+Game.Tests.RouteGroundTests.GroundQuery_UsesCurrentWetnessOnTaggedDryAsphalt(WetAsphalt,System.Double[]) Passed
+surface=WetAsphalt wetness=[0, 1, 0,5, 0] friction=[0,625, 0,625, 0,625, 0,625]
+
+
+
+Game.Tests.RouteGroundTests.GroundQuery_UsesCurrentWetnessOnTaggedDryAsphalt(Gravel,System.Double[]) Passed
+surface=Gravel wetness=[0, 1, 0,5, 0] friction=[0,7, 0,7, 0,7, 0,7]
+
+
+
+Game.Tests.RouteGroundTests.GroundQuery_UsesCurrentWetnessOnTaggedDryAsphalt(null,System.Double[]) Passed
+surface=untagged wetness=[0, 1, 0,5, 0] friction=[1, 1, 1, 1]
+
+
+
+Game.Tests.RouteGroundTests.ImportSequence_RouteStartingOutsideTheTile_FollowsTheRoad Passed
+
+
+
+Game.Tests.RouteGroundTests.Pick_KeepsViaductLevelsApart Passed
+
+
+
+Game.Tests.RouteGroundTests.Pick_NoHit_IsUnknownNotZero Passed
+
+
+
+Game.Tests.RouteGroundTests.Pick_ReferenceOnTheTerrain_StillTakesTheRoadOverIt Passed
+
+
+
+Game.Tests.RouteGroundTests.Pick_WithoutReference_TakesTheTopSurface Passed
+
+
+
+Game.Tests.RouteGroundTests.RoadWetness_ResetsWhenTheWeatherSceneCloses Passed
+
+
+
+Game.Tests.RouteGroundTests.StartCheck_ObstacleOnTheRoad_IsStillFound Passed
+
+
+
+Game.Tests.RouteGroundTests.StartCheck_RouteStoredOnTheTerrainUnderTheRoad_IsFree Passed
+Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml

@@ -1,5 +1,7 @@
 # bialystok-sienkiewicza — nowy kafel Białegostoku
 
+ADR: 0364
+
 Nowy kafel nr 4 na mapie. Fala miejska 1. Połącz Bitwy Białostockiej, al. Piłsudskiego i al. Tysiąclecia PP. Sprawdź przejazd od C do obwodnicy centrum.
 
 - Pole `(0,-1)` na siatce 2048 m. EPSG:2180 bbox `[776971, 593151, 779019, 595199]`. Kotwica `[777995, 594175]`, Z z NMT w PL-EVRF2007-NH.

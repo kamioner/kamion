@@ -1,3 +1,4 @@
+using Game.Core;
 using UnityEngine;
 
 namespace Game.Rendering
@@ -115,12 +116,16 @@ namespace Game.Rendering
         // Zero is reserved for legacy serialized assets that predate this optional field.
         static float SkyDisplayGain(LightingPreset p) => p.skyDisplayGain > 0f ? Mathf.Clamp(p.skyDisplayGain, 0.001f, 1f) : 1f;
 
-        internal static void ClearLook() => Shader.SetGlobalVector(k_Tone, Vector4.zero);
+        internal static void ClearLook(bool clearRoadWetness = true)
+        {
+            Shader.SetGlobalVector(k_Tone, Vector4.zero);
+            if (clearRoadWetness) RoadWetness.Set(0f);
+        }
 
         public static void Push(EnvironmentLighting env, Color fogExposed)
         {
             var p = env.Active;
-            if (p == null) { KamionHeadlamps.Reset(); ClearLook(); return; }
+            if (p == null) { KamionHeadlamps.Reset(); ClearLook(env == EnvironmentLighting.Instance); return; }
             Shader.SetGlobalFloat(k_DimColourDesat,Mathf.Clamp01(p.dimColourDesaturation));   // ADR 0244: cached id
             bool hasTier = QualityProfileApplier.HasCurrent;
             var t = hasTier ? QualityProfileApplier.Current : default;
@@ -154,7 +159,10 @@ namespace Game.Rendering
                 : toe <= 0f ? Vector4.zero : new Vector4(toe, toeP, LookGrading.ToeGain(toe, toeP, pivot) - 1f, 0f));
 
             // ---- wet surfaces, lawn variation
-            Shader.SetGlobalVector(k_Wet, new Vector4(Mathf.Clamp01(WetOverride ?? p.wetness), p.puddles, Mathf.Clamp01(GrassOverride ?? p.grassVariation), 0f));
+            float wetness = Mathf.Clamp01(WetOverride ?? p.wetness);
+            // Only the current environment owns the contact wetness during scene transitions.
+            if (env == EnvironmentLighting.Instance) RoadWetness.Set(wetness);
+            Shader.SetGlobalVector(k_Wet, new Vector4(wetness, p.puddles, Mathf.Clamp01(GrassOverride ?? p.grassVariation), 0f));
 
             // ---- cloud deck
             int q = CloudOverride ?? (hasTier ? (t.cloudsOff ? -1 : t.cloudQuality) : 1);

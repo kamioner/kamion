@@ -1,5 +1,7 @@
 # bialystok-bacieczki-polnoc — nowy kafel Białegostoku
 
+ADR: 0374
+
 Nowy kafel nr 14 na mapie. Fala miejska 2. Odbierz Lodową i dojazdy Bacieczki–Osowicze. Sprawdź styk z Kleeberga i zewnętrzne zamknięcia.
 
 - Pole `(-2,1)` na siatce 2048 m. EPSG:2180 bbox `[772875, 597247, 774923, 599295]`. Kotwica `[773899, 598271]`, Z z NMT w PL-EVRF2007-NH.
