@@ -5,6 +5,46 @@
  },
  "cases": [
   {
+   "chain": "c:w280926059:2849565830-2849565869",
+   "dist_from_stop_m": 10.0,
+   "e": 999.67,
+   "junction": "j:n2849565830",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.0979099,
+   "lon": 23.2301965,
+   "n": -319.0,
+   "on_route": true,
+   "osm_ways": [
+    280926059
+   ],
+   "to_chain": "c:w700408617:2849565830-6577503929",
+   "turn_lanes": null,
+   "what": "kerb"
+  },
+  {
+   "chain": "c:w210488456:2849565866-2075991238",
+   "dist_from_stop_m": 0.0,
+   "e": 1025.42,
+   "junction": "j:n2849565866",
+   "kind": "lane_blind_end",
+   "lane": 0,
+   "lanes_in": 1,
+   "lanes_out": 1,
+   "lat": 53.0980851,
+   "lon": 23.2305988,
+   "n": -297.94,
+   "on_route": true,
+   "osm_ways": [
+    210488456
+   ],
+   "to_chain": "c:w210488456:2203757206-2849565866",
+   "turn_lanes": null,
+   "what": "none"
+  },
+  {
    "chain": "c:w1238053122:11500099484-11500099472",
    "dist_from_stop_m": 4.6,
    "e": -981.96,
@@ -306,46 +346,6 @@
    "what": "none"
   },
   {
-   "chain": "c:w280926059:2849565830-2849565869",
-   "dist_from_stop_m": 10.0,
-   "e": 999.67,
-   "junction": "j:n2849565830",
-   "kind": "lane_blind_end",
-   "lane": 0,
-   "lanes_in": 1,
-   "lanes_out": 1,
-   "lat": 53.0979099,
-   "lon": 23.2301965,
-   "n": -319.0,
-   "on_route": false,
-   "osm_ways": [
-    280926059
-   ],
-   "to_chain": "c:w700408617:2849565830-6577503929",
-   "turn_lanes": null,
-   "what": "kerb"
-  },
-  {
-   "chain": "c:w210488456:2849565866-2075991238",
-   "dist_from_stop_m": 0.0,
-   "e": 1025.42,
-   "junction": "j:n2849565866",
-   "kind": "lane_blind_end",
-   "lane": 0,
-   "lanes_in": 1,
-   "lanes_out": 1,
-   "lat": 53.0980851,
-   "lon": 23.2305988,
-   "n": -297.94,
-   "on_route": false,
-   "osm_ways": [
-    210488456
-   ],
-   "to_chain": "c:w210488456:2203757206-2849565866",
-   "turn_lanes": null,
-   "what": "none"
-  },
-  {
    "chain": "c:w279864415:2840497090-14072696206",
    "e": -422.74,
    "junction": null,
@@ -364,7 +364,9 @@
  ],
  "count": 18,
  "frame": "e, n = local metres (EPSG:2180 minus region origin); lat, lon = WGS84",
- "on_route": {},
+ "on_route": {
+  "lane_blind_end": 2
+ },
  "params": {
   "dz_m": 0.8,
   "kerb_ring_m": 0.3,
@@ -377,7 +379,12 @@
  },
  "region": "bialystok-dojlidy-kolonia",
  "route_band_m": 30.0,
- "route_segments_s_m": null,
+ "route_segments_s_m": [
+  [
+   0.0,
+   2360.0
+  ]
+ ],
  "schema": "truck-sim-pl/road-consistency-qa/1",
  "stats": {
   "approach_lanes": 580,
