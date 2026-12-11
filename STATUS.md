@@ -7121,3 +7121,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Krok 3. Obejrzano obie plansze High. Na tych samych wejściach cztery zamiany zmieniły kod 0 → 2 i D38 2 → 0, przy zachowaniu 2+2 pomiarów. Dwie kontrole zachowały kod 0 i statystyki.
 - Następny krok: `Get-Content artifacts/codex-b987-s25/pytest.log -Tail 30`, zakończyć raport i skopiować dowody do wspólnego katalogu.
+- Krok 4. Odbiór offline zakończony. 281 testów zaliczonych w 138,37 s, w tym wszystkie cztery pliki budżetowe. Raport i dowody w artifacts/codex-b987-s25. Kontrola Unity czeka na lidera po publikacji #12. Kafle do odświeżenia: 0.
+- Następny krok dla lidera: po publikacji #12 `git merge --no-ff codex-b987-s25`, potem wykonać kontrolę Unity opisaną w WYNIKI.md.
