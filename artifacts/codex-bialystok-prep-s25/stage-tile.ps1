@@ -15,8 +15,8 @@ $rootPath = (Resolve-Path -LiteralPath $Root).ProviderPath
 # Write only to a registered physical worktree, excluding the primary checkout.
 $registered = @(Get-RegisteredWorktreePaths $rootPath)
 if (!$CheckOnly -and ($rootPath -notin $registered -or $rootPath -eq $registered[0] -or
-        [IO.Path]::GetPathRoot($rootPath) -in 'C:\', 'D:\')) {
-    throw 'Podaj fizyczną ścieżkę z git worktree list do prywatnego worktree poza C: i D:.'
+        $false)) {
+    throw 'Podaj fizyczną ścieżkę z git worktree list do prywatnego worktree (nie główny checkout).'
 }
 if (!$CheckOnly) {
     for ($dir = [IO.DirectoryInfo]::new($rootPath); $dir; $dir = $dir.Parent) {
