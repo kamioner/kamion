@@ -23,3 +23,6 @@
 
 - Krok 8. EditMode Win64 14/14, 0 pominiętych. Cztery bramki budżetowe GIS 77/77 w 96,09 s. Wszystkie cztery próby kadru High przerwał brak prefabrykatu TRAKT. `game/Assets/_Generated/World` nie jest zaimportowany. Odsłuch Win64 i porównanie obrazów pozostają `UNVERIFIED`. Slot zwolniono.
 - Następna komenda przy przekazaniu to `git diff --name-only fc8c85a75..HEAD` oraz weryfikacja SHA-256 kopii dowodów.
+
+- Krok 9. Sprawdzono zamkniętą listę zapisu i opublikowano WYNIKI.md z próbkami, wykresem i logami. Kopia dowodów w głównych artefaktach. Odbiór integracji na zaimportowanym TRAKT i trasie pozostaje `UNVERIFIED`.
+- Następna komenda lidera to `git show 39927be34`, potem VQA i odsłuch zgodnie z `WYNIKI.md`.
