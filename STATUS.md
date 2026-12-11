@@ -7136,3 +7136,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Końcowa sonda potwierdziła 18 przebiegów. Obejrzano cztery plansze High clear i overcast. Skopiowano raport z dowodami i potwierdzono SHA-256 112 plików. Unity, import i generowanie świata: 0. Kafle do odświeżenia: 0.
 - Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r304-s25/WYNIKI.md'`; po publikacji #12 zlecić B-991 i B-992 według kryteriów w raporcie.
+
+## codex-b991-s25 · B-991
+
+- Krok 1. Sprawdzono HANDOVER, raporty i kod na `1fae0ade2`. B-863 kontroluje ścisłe `sheets`, B-894 sprawdza strukturę PNG. `montage` nadal odczytuje kadry bez odcisku i zapisuje je w tej samej pętli. Runda 304 odtworzyła 0 / 3 JPEG przy 2 różnych kadrach w obu pogodach High.
+- Następny krok: `git diff -- scripts/map-audit-sheets.py tests/scripts/test_map_audit_sheets.py` po dodaniu kontroli montażu i regresji.
