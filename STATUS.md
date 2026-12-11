@@ -7015,3 +7015,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `git diff -- tests/scripts/test_dark_accents.py` po dodaniu prób z kluczem trafionym, nieużywanym i zamaskowanym.
 - Regresja CLI przed poprawką: 5 niezaliczonych, 9 zaliczonych. Błędy obejmują trafione niezerowe klucze G2/G4 oraz maskowanie nadmiarowych bitów w G1.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py -k grayscale_packed_transparency` po zmianie png_opacity.
+- Sonda na archiwalnym High clear/overcast odtworzyła 4/4 fałszywe zaliczenia z rundy 296 i 4/4 z nadmiarowymi bitami klucza. Łącznie 24/24 przebiegi zgodne z oczekiwanym stanem przed zmianą.
+- Następny krok: `git diff -- scripts/png_opacity.py` po dopasowaniu klucza do próbek odczytanych przez Pillow.
