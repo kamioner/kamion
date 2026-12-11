@@ -7095,3 +7095,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok z tools/perf: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
 - Zestaw tools/perf zaliczył 298/298 w 23,97 s.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b984-s25/proba.py --archive C:/Users/matma/Documents/Claude/kamion/artifacts --out artifacts/codex-b984-s25/dowody`.
+- Próba CLI na archiwalnym komplecie SBS potwierdziła 6/6 i 4/4 PNG w ponownym i świeżym eksporcie, wycofanie 2 i 4 ścieżek oraz zgodność SHA-256 pozostałych plansz. D51 pozostał FAIL. Obejrzano PNG High clear i overcast.
+- WYNIKI.md i dowody skopiowano do centralnych artefaktów. SHA-256 zgodne dla 97/97 plików zadania, działające odsyłacze 13/13. Świeże kadry #12 UNVERIFIED, kafle do odświeżenia 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b984-s25`, potem kontrola według `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b984-s25/WYNIKI.md' -Encoding utf8`.
