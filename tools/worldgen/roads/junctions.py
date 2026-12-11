@@ -109,12 +109,17 @@ class Junction:
     emergency_signals: bool = False     # traffic_signals=emergency only (fire-station exit, ADR 0074)
     roundabout: bool = False
     give_way: bool = False
-    stop: bool = False                  # ADR 0279 fallback if the STOP cannot be tied to a single arm
+    stop_fallback: bool = False         # ADR 0279 fallback if the STOP cannot be tied to a single arm
     boundary: list = field(default_factory=list)    # [(xy, tag)] CCW
     notes: list = field(default_factory=list)
     internal: list = field(default_factory=list)    # absorbed chains inside the cluster (their surface shapes the patch)
     compact: object = None                          # compact_roundabout.Spec when the junction is a whole roundabout
-    stop_arms: set = field(default_factory=set)       # resolved inbound (chain id, end) keys
+    stop_arms: set[tuple[str, str]] = field(default_factory=set)
+
+    @property
+    def stop(self):
+        """Summary for callers that inspect whether a junction has a STOP."""
+        return bool(self.stop_arms) or self.stop_fallback
 
 
 STOP_SIGN_NEAR_M = 25.0     # existing ADR 0279 junction search radius
@@ -126,7 +131,7 @@ def _assign_stops(net, juncs, points):
     for j in juncs:
         for node in j.nodes:
             if net.nodes[node]["feature"] == "highway=stop":
-                j.stop = True
+                j.stop_fallback = True
                 j.notes.append(f"STOP {node}: UNVERIFIED approach at junction node")
 
     for p in points:
@@ -150,13 +155,13 @@ def _assign_stops(net, juncs, points):
             j.stop_arms.add(arm.key)
         elif not matches or len(inbound) > 1:
             for j in near:
-                j.stop = True
+                j.stop_fallback = True
                 j.notes.append(f"STOP {p.get('osm_node')}: UNVERIFIED approach ({len(inbound)} inbound matches)")
 
 
 def stop_on_approach(j, arm, minor_eligible):
     """ADR 0279: both B-20 and P-12 use the same resolved arm or legacy minor-road fallback."""
-    return arm.key in j.stop_arms or (j.stop and minor_eligible)
+    return arm.key in j.stop_arms or (j.stop_fallback and minor_eligible)
 
 def _ang(v):
     return math.atan2(v[1], v[0])
