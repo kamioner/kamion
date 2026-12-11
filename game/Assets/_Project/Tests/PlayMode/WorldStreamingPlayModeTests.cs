@@ -100,6 +100,7 @@ namespace Game.Tests
             while (!bootLoad.isDone && Time.realtimeSinceStartup < deadline) yield return null;
             Assert.IsTrue(bootLoad.isDone, "Boot load completed");
             Assert.AreEqual(BootScene, SceneManager.GetActiveScene().name);
+            Assert.IsNotNull(Object.FindAnyObjectByType<Game.UI.BootMenu>());
             Assert.IsTrue(gateOpened, "destroying the owner must open the activation gate without a synchronous scene load");
             Assert.IsTrue(queueAdvanced, "the next Unity operation completed");
             Assert.AreEqual(1, lateCallbacks, "the retired request handled exactly one scene callback");
@@ -168,7 +169,7 @@ namespace Game.Tests
                 {
                     yield return null;
                     CallStreamer(next, "ProgressLoads");
-                    CallStreamer(next, "ProgressActivation");
+                    ProgressFixtureActivation(next, next.transform);
                 }
                 Assert.IsTrue(oldLoad.isDone);
                 Assert.IsTrue(nextLoad.isDone);
@@ -241,6 +242,14 @@ namespace Game.Tests
         static void CallStreamer(WorldStreamer streamer, string method, params object[] args) =>
             typeof(WorldStreamer).GetMethod(method, PrivateInstance).Invoke(streamer, args);
 
+        static void ProgressFixtureActivation(WorldStreamer streamer, Transform position)
+        {
+            // Supply a position for activation telemetry only. Keep automatic streaming decisions off in Update.
+            streamer.vehicle = position;
+            try { CallStreamer(streamer, "ProgressActivation"); }
+            finally { streamer.vehicle = null; }
+        }
+
         [UnityTest, Timeout(120000)]
         public IEnumerator ReturnToBoot_RestartingSameRegionLoadsNeighbour(
             [Values(ExitPhase.BeforeGate, ExitPhase.AtGate, ExitPhase.Activated)] ExitPhase phase)
@@ -267,6 +276,8 @@ namespace Game.Tests
                 yield return null;
                 var boot = Object.FindAnyObjectByType<DrivingLabBootstrap>();
                 Assert.IsNotNull(boot);
+                var vehicle = Object.FindAnyObjectByType<VehicleBody>();
+                Assert.IsNotNull(vehicle);
                 var root = Object.FindAnyObjectByType<WorldRegionRoot>();
                 var streamer = WorldStreamer.TryInstall(boot.gameObject, root, null, null, RegionScenes.LowTier, StreamingSettings.BudgetForTier(RegionScenes.LowTier, true), oldSource);
                 Assert.IsNotNull(streamer);
@@ -290,7 +301,7 @@ namespace Game.Tests
                         while (streamer.StateOf("dk65-04") != TileState.Ready && Time.realtimeSinceStartup < deadline)
                         {
                             yield return null;
-                            CallStreamer(streamer, "ProgressActivation");
+                            ProgressFixtureActivation(streamer, vehicle.transform);
                         }
                         Assert.AreEqual(TileState.Ready, streamer.StateOf("dk65-04"));
                     }
@@ -316,6 +327,8 @@ namespace Game.Tests
                 yield return null;
                 boot = Object.FindAnyObjectByType<DrivingLabBootstrap>();
                 Assert.IsNotNull(boot);
+                vehicle = Object.FindAnyObjectByType<VehicleBody>();
+                Assert.IsNotNull(vehicle);
                 var next = WorldStreamer.TryInstall(boot.gameObject, Object.FindAnyObjectByType<WorldRegionRoot>(),
                     null, null, RegionScenes.LowTier, StreamingSettings.BudgetForTier(RegionScenes.LowTier, true), newSource);
                 Assert.IsNotNull(next);
@@ -326,7 +339,7 @@ namespace Game.Tests
                 {
                     yield return null;
                     CallStreamer(next, "ProgressLoads");
-                    CallStreamer(next, "ProgressActivation");
+                    ProgressFixtureActivation(next, vehicle.transform);
                 }
                 Assert.AreEqual(TileState.Ready, next.StateOf("dk65-04"));
                 Assert.AreEqual(1, LoadedScenesNamed(tileScene));
