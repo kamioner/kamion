@@ -7009,3 +7009,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -v -p no:cacheprovider tests/gate3/test_frame_exposure.py -k 'unmatched and (missing-iend or iend-crc)'` i publikacja reprezentatywnych raportów.
 - Regresja zrzutu bez dopasowania zaliczyła 4/4 prób, w tym oba ponowienia po PASS. WYNIKI.md z planszami przed i po oraz raporty zapisano centralnie. Zweryfikowano 191/191 SHA-256 i 18/18 odsyłaczy. Świeże Unity i player #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b976-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b976-s25` i kontrola High clear/overcast według raportu.
+
+### codex-b978-s25
+- Przegląd HANDOVER, raportów centralnych i historii png_opacity potwierdził otwarte B-978. ADR 0060 opisuje istniejącą bramkę N-2, a runda 296 dokumentuje 4 błędnie przyjęte kadry G2/G4.
+- Następny krok: `git diff -- tests/scripts/test_dark_accents.py` po dodaniu prób z kluczem trafionym, nieużywanym i zamaskowanym.
