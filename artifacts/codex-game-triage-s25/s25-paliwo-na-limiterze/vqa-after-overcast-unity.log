@@ -1,0 +1,4 @@
+Prefab instance problem. Missing Prefab Asset: 'Tractor4x2_TRAKT (Missing Prefab with guid: 4cd4c98f4f348194ea87e419fbf570d6)'
+NullReferenceException: Object reference not set to an instance of an object
+  at Game.Editor.Setup.DrivingLabSceneBuilder.PlaceVehiclesForPreview (Game.Vehicle.Runtime.VehicleDataAsset data, UnityEngine.Transform truck, UnityEngine.Transform trailer) [0x00010] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-paliwo-na-limiterze-s25\game\Assets\_Project\Editor\Setup\DrivingLabSceneBuilder.cs:300 
+VISUALQA_RESULT: FAILED

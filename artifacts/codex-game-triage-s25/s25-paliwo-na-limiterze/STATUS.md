@@ -16,3 +16,5 @@
 - Następna komenda pod slotem heavy to powtórzenie `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting overcast -Cameras cab-dash -Width 960 -Height 540 -OutputDir artifacts/codex-game-triage-s25/s25-paliwo-na-limiterze/vqa-after-overcast` po EditMode zmiany.
 - Unity EditMode po zmianie przeszedł 26/26. Pełne odcięcie 0 l/h i 0 l/60 s. Sześć pozostałych scenariuszy ma takie same wartości jak baza. W szczególności odjęcie gazu przy factor=1 daje 2,4 l/h.
 - Następna komenda próby panelu na testowym podwoziu to `pwsh -NoProfile -File "$env:TEMP/kamion-B142-smoke-foreground.ps1"` po zakończeniu Visual QA.
+- Oba przebiegi Visual QA po zmianie zakończyły się przed renderem z tym samym brakującym prefabem. Cztery próby bez PNG z kabiny. Slot zwolniono, próbę panelu zakolejkowano.
+- Następna komenda pod slotem heavy to `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter LimiterCabScreenSmoke` z tymczasową próbą panelu i telemetrii.
