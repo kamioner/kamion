@@ -7232,3 +7232,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
+
+## bialystok-dojlidy-izabelin — preflight
+15 plików 595224913 B, pin 2025. C: odrzucone, junctiony wspólne. Prywatna kopia w artifacts.
+Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/private.ps1
