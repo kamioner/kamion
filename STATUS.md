@@ -7236,3 +7236,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## bialystok-dojlidy-izabelin — preflight
 15 plików 595224913 B, pin 2025. C: odrzucone, junctiony wspólne. Prywatna kopia w artifacts.
 Dalej: pwsh -File artifacts/bialystok-dojlidy-izabelin/private.ps1
+
+bialystok-dojlidy-izabelin — kopia offline 15/15 SHA w artifacts, junctiony bez zmian.
+Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' artifacts/bialystok-dojlidy-izabelin/offline/tools/worldgen/build_region.py --region bialystok-dojlidy-izabelin --offline-index
