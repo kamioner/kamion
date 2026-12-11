@@ -221,3 +221,44 @@ def test_pairs_reject_inconsistent_captures(capture_pairs, tmp_path, capsys, cas
     assert S.main(capture_pairs) == 1
     assert diagnostic in capsys.readouterr().err
     assert list((tmp_path / 'out').glob('*.jpg')) == []
+
+
+@pytest.mark.parametrize('order', [('cam-a', 'cam-b'), ('cam-b', 'cam-a')])
+@pytest.mark.parametrize('bad_archive', ['after', 'before'])
+@pytest.mark.parametrize('bad_index', [0, 1])
+def test_pairs_reject_entire_batch_on_digest_mismatch(
+    capture_pairs, tmp_path, capsys, order, bad_archive, bad_index,
+):
+    refs = [{'camera': cam, 'photo': 'photo.png', 'width': 16, 'height': 9} for cam in order]
+    ref_file = tmp_path / 'Data' / 'Regions' / S.REGION / 'sbs_references.json'
+    ref_file.write_text(json.dumps({'references': refs}), encoding='utf-8')
+    for folder, sha in [('after', 'a' * 40), ('before', 'b' * 40)]:
+        directory = tmp_path / folder
+        Image.new('RGB', (16, 9), 'orange').save(directory / 'cam-b.png')
+        for cam in order:
+            _capture(directory, cam, sha, cam)
+
+    def published(directory):
+        return {p.name: S._sha(p) for p in directory.glob('*.jpg')}
+
+    existing = tmp_path / 'out'
+    assert S.main(capture_pairs) == 0
+    expected = published(existing)
+    assert set(expected) == {'cam-a.jpg', 'cam-b.jpg'}
+    capsys.readouterr()
+
+    bad, good = order[bad_index], order[1 - bad_index]
+    changed = tmp_path / bad_archive / f'{good}.png'
+    Image.new('RGB', (16, 9), 'white').save(changed)
+    _capture(changed.parent, good, ('a' if bad_archive == 'after' else 'b') * 40, good)
+    corrupt = changed.parent / f'{bad}.png'
+    Image.new('RGB', (16, 9), 'black').save(corrupt)
+
+    fresh = tmp_path / 'fresh'
+    for args in (capture_pairs, [*capture_pairs, '--output', str(fresh)]):
+        assert S.main(args) == 1
+        report = capsys.readouterr()
+        assert report.out == ''
+        assert f'{corrupt}: PNG SHA-256 mismatch' in report.err
+    assert published(existing) == expected
+    assert list(fresh.iterdir()) == []
