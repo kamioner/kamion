@@ -4,3 +4,5 @@ PBF → 3624 obiekty liniowe (w tym działka), 1413 punktów, 61 relacji. Miasto
 Następnie: Import-Csv research/refs-bialystok-piaski/drogi.csv | Where-Object way -eq 389107264
 Obejrzano 61 zdjęć. W manifeście 56 różnych SHA-256 z autorstwem i licencją. Pliki w Data/raw/refs/refs-bialystok-piaski.
 Następnie: Import-Csv research/refs-bialystok-piaski/manifest.csv | Group-Object licencja
+Porównano 9 wycinków i 4 zbliżenia, opisano osie, ograniczenia i zatokę. Budżety 77/77.
+Następnie: Import-Csv research/refs-bialystok-piaski/punkty.csv | Where-Object node -eq 3923391801
