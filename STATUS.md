@@ -7081,3 +7081,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `robocopy artifacts/codex-b982-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b982-s25 /E` po zapisaniu WYNIKI.md, następnie porównanie skrótów dowodów.
 - Opublikowano `WYNIKI.md`, reproduktor, PNG przed/po i logi. Kopia centralna ma zgodne SHA-256 13/13 plików zadania i 12/12 działających odsyłaczy. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b982-s25`, potem kontrola High clear/overcast według `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b982-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b983-s25
+- Raport rundy 300, HANDOVER, historia i eksporter potwierdzają otwarte B-983. Położenie celu bierze drugą próbkę, wysokość celu dziedziczy korektę pomostową z pierwszej.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/map-audit-cameras.py --out artifacts/codex-b983-s25/dowody/przed.json`.
