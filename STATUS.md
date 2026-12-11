@@ -7166,3 +7166,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - build_region --offline-index zakończony po 145,28 s. Kafel ma 174 węzły, 190 krawędzi, 690 budynków, raster 8192² i heightmapę 2049² bez luk. Kotwica NMT 138,97 m. Trasa ma łączyć szwy W i S DK19. Zapisano cztery kamery i pięć punktów GIS.
 - Następny krok: pwsh -NoProfile -File artifacts/bialystok-dojlidy-stoczni/world-qa.ps1.
+
+- Obejrzano ortofoto z grafem terenu 197347294 i pasma trzech portali. Są trzy dojazdy serwisowe. Wjazd zestawu i promień UNVERIFIED. Aktualny OSM rozdziela zachodni way DK19 i opisuje trzy pasy (1 na kierunek), przy dwóch ciągłych wstęgach ruchu widocznych w ortofoto 2024.
+- Następny krok: oczekujące pwsh -NoProfile -File artifacts/bialystok-dojlidy-stoczni/world-qa.ps1 przejmie slot heavy w kolejce FIFO.
