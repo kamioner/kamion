@@ -29,3 +29,6 @@
 
 - Build Win64 z grafiką zatrzymany po 607 s bez wpisu po otwarciu Boot. Skrypty playera zdążyły się skompilować. Przywrócono ustawienia po efektach ubocznych Unity, a wygenerowane pliki z metadanymi przeniesiono do katalogu tymczasowego próby.
 - Następny krok: `Unity.exe -batchmode -nographics -buildTarget Win64 -buildWindows64Player <tymczasowy>/Kamion.exe` pod slotem heavy.
+
+- Wznowienie. Scalono main 9eadcb402 do d97c402d4. Brak zmian w PcSettings i DrivingLab względem WIP.
+- Następny krok pod slotem heavy `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter PcSettingsTests`.
