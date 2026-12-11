@@ -7052,3 +7052,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zinwentaryzowano 1549 centralnych raportów, w tym 289/289 rund 10–298. Sprawdzono kontrakt Gate 3, ADR-y i historię poprawek B-453 oraz B-839. Do sprawdzenia pozostał zakres stacji na trasie, niezależny od granic R16.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r299-s25/proba.py --archive 'C:/Users/matma/Documents/Claude/kamion/artifacts' --out artifacts/codex-backlog-r299-s25/dowody/sonda`.
+
+- B-982 odtworzono na kopii danych regionu C. Pięć skróconych tras daje kod 0 w pierwszym eksporcie i przy ponowieniu. W każdym ponowieniu podmieniono oba kontrolne JSON-y. Obejrzano obie plansze PNG.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
