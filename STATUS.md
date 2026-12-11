@@ -7268,3 +7268,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### tile-bialystok-pieczurki-s25
 - ADR 0367 i SHA produktów. Przekroczenia szacunku High 4/25, Low 7/25.
 - Następny krok: Get-Content artifacts/bialystok-pieczurki/results.txt
+
+### tile-bialystok-pieczurki-s25
+- 77 testów OK, brak przeszkód na trasie, szew Bojary 5 → 1 FAIL. Pakiet generated w artifacts zgodnie z zakazem zapisu bezpośredniego.
+- Następny krok: Get-Content artifacts/bialystok-pieczurki/gis.log -Tail 10
