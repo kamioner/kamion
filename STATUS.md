@@ -7162,3 +7162,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 8. Na scalonej gałęzi zaliczono 291 testów metryk i GIS, w tym B-505, B-592, B-658 i cztery bramki budżetowe. Log `artifacts/codex-b990-s25/dowody/pytest-gis-po-scaleniu.log`.
 - Następny krok: `git diff --name-status HEAD...main` i dołączyć nowszy wpis STATUS z main, następnie zapisać i opublikować WYNIKI.md w katalogu artefaktów zadania.
+
+- Krok 9. Odbiór offline B-990 zakończony. Zachowano oba wpisy STATUS po drugim scaleniu main. W centralnych artefaktach zweryfikowano SHA-256 115 plików i cele 12 odsyłaczy raportu, w tym plansze obu pogód. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b990-s25`, następnie kontrola High clear i overcast według `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b990-s25/WYNIKI.md'`.
