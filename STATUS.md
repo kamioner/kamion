@@ -7123,3 +7123,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b987-s25/pytest.log -Tail 30`, zakończyć raport i skopiować dowody do wspólnego katalogu.
 - Krok 4. Odbiór offline zakończony. 281 testów zaliczonych w 138,37 s, w tym wszystkie cztery pliki budżetowe. Raport i dowody w artifacts/codex-b987-s25. Kontrola Unity czeka na lidera po publikacji #12. Kafle do odświeżenia: 0.
 - Następny krok dla lidera: po publikacji #12 `git merge --no-ff codex-b987-s25`, potem wykonać kontrolę Unity opisaną w WYNIKI.md.
+
+## codex-b989-s25 · zgodność budżetów D3D
+
+- Krok 1. Przeczytano reguły, rundę 303 i ADR 0266/0291. HANDOVER, raporty i historia nie wykazały wcześniejszej poprawki. Sonda bazowa na raportach rundy 303 daje 0 także dla progów 25/10 ms, przy pełnym pokryciu obu API.
+- Następny krok po wdrożeniu kontroli i regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/scripts/test_d3d_summary.py`.
