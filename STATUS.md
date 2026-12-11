@@ -7147,3 +7147,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Zaliczone testy audytu, struktury PNG i budżetów GIS: 356. Audio: 726 i jedno ostrzeżenie Welch przy krótkim sygnale. Perf: 298. Wszystkie trzy polecenia zwróciły 0.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b991-s25/proba.py` i obejrzeć obie plansze PNG.
+
+- Krok 4. Sonda potwierdziła 16 montaży i 4 przebiegi ścisłego sheets. W obu pogodach High kolizja zmieniła wynik z 0 / 3 JPEG na 1 / 1 JPEG. Obejrzano obie plansze, niezależne montaże zachowały SHA-256 kontroli. Potwierdzono sumy 54 przeniesionych plików. Kafle do odświeżenia: 0.
+- Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b991-s25/WYNIKI.md'` i po publikacji #12 wykonać opisany odbiór High clear i overcast.
