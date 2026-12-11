@@ -7155,3 +7155,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Zweryfikowano 22 karty rejestru (197 → 218 rekordów) i trzy istniejące DW676. Rozwiązano kolizję ID Dojlid, przypisano ADR 0361–0385 i potwierdzono 0 km² luki w geometrii PRG.
 - Dodano staging SHA i sprawdzono 57 wejść dla Bagnówki oraz trzech DW676. Dla 21 pól lider uzupełnia przypięte źródła. Testy rejestru 227/227, bramki budżetowe 77/77.
 - Następny krok lidera `pwsh -NoProfile -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-bagnowka -Root (Get-Location).Path -CheckOnly`, a potem pilot na E: według WYNIKI.md.
+
+## tile-bialystok-pieczurki-grabowka-s25
+
+- Preflight domyślnego planu: brak wpisu w queue.csv w bieżącej bazie. Ingest opublikował indeks kafla w 0241143ec (NMT 2025, 15 plików). Data/raw/{derived,gugik,osm} prowadzą do cache głównego.
+- Następny krok `pwsh -NoProfile -File artifacts/bialystok-pieczurki-grabowka/stage-private.ps1` po zapisaniu recepty stagingu opartej na odebranych indeksach.
