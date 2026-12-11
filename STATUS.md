@@ -7131,3 +7131,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Próba bazowa potwierdziła 24/24 oczekiwane kody, w tym 12 nieprawidłowych sukcesów. Obejrzano plansze High clear i overcast.
 - Następny krok po wdrożeniu parsera: `pwsh -NoProfile -File artifacts/codex-b990-s25/proba.ps1 -Etap po`.
+
+- Krok 3. Wdrożono jawne tryby i walidację składni przed pomiarem. Dodano regresje dla kodu 2, błędów na stderr, stanu raportu i działania `scan --top`.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b990-s25/proba.ps1 -Etap po`. Potem testy CLI, GIS, perf i audio.

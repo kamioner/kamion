@@ -108,6 +108,62 @@ def test_light_metrics_distinguishes_sky_bands_from_a_gradient_after_resizing(tm
     assert "median sky_band_sigma =" in scan
 
 
+@pytest.mark.parametrize("args, diagnostic", [
+    ([], "mode"),
+    (["frame", "{dir}", "--require-sky", "--json", "{report}"], "invalid choice"),
+    (["frames", "--json", "{report}"], "directory"),
+    (["scan", "--top", "1"], "directory"),
+    (["frames", "{dir}", "--require-sk", "--json", "{report}"], "--require-sk"),
+    (["frames", "{dir}", "--top", "1", "--json", "{report}"], "--top"),
+    (["scan", "{dir}", "--json", "{report}"], "--json"),
+    (["scan", "{dir}", "--require-sky"], "--require-sky"),
+    (["frames", "{dir}", "--json"], "--json"),
+    (["frames", "{dir}", "--json", "--require-sky"], "--json"),
+    (["scan", "{dir}", "--top"], "--top"),
+    (["scan", "{dir}", "--top", "many"], "--top"),
+])
+@pytest.mark.parametrize("existing", [False, True])
+def test_light_metrics_rejects_usage_errors_before_processing(args, diagnostic, existing, tmp_path, monkeypatch, capsys):
+    directory = tmp_path / "frames"
+    directory.mkdir()
+    Image.new("RGB", (64, 64), (192,) * 3).save(directory / "route-a.png")
+    report = tmp_path / "metrics.json"
+    previous = b'[{"previous": true}]\n'
+    if existing:
+        report.write_bytes(previous)
+    argv = [arg.format(dir=directory, report=report) for arg in args]
+    monkeypatch.setattr(sys, "argv", [str(SCRIPTS / "light-metrics.py"), *argv])
+
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPTS / "light-metrics.py"), run_name="__main__")
+
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert not result.out
+    assert diagnostic in result.err.split("error: ", 1)[1]
+    if existing:
+        assert report.read_bytes() == previous
+    else:
+        assert not report.exists()
+
+
+def test_light_metrics_scan_top_accepts_options_between_directories(tmp_path, monkeypatch, capsys):
+    first, second = tmp_path / "first", tmp_path / "second"
+    for directory in (first, second):
+        directory.mkdir()
+        Image.new("RGB", (64, 64), (192,) * 3).save(directory / "reference.png")
+    script = SCRIPTS / "light-metrics.py"
+    monkeypatch.setattr(sys, "argv", [str(script), "scan", str(first), "--top", "1", str(second)])
+
+    runpy.run_path(str(script), run_name="__main__")
+
+    result = capsys.readouterr()
+    assert not result.err
+    assert "overcast candidates: 2" in result.out
+    assert str(first / "reference.png") in result.out
+    assert str(second / "reference.png") not in result.out
+
+
 @pytest.mark.parametrize("script_name, mode", [("light-metrics.py", "scan"), ("road-sky-metrics.py", "photos")])
 def test_photo_scan_reports_unreadable_image_and_keeps_good_photo(script_name, mode, tmp_path, monkeypatch, capsys):
     Image.new("RGB", (64, 64), (192, 192, 192)).save(tmp_path / "valid.png")

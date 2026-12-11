@@ -15,6 +15,7 @@ usage:
       [--require-same-cameras] [--require-sky] [--require-opaque] [--require-distinct-frames] [--json out.json]
   uv run --project tools/worldgen python scripts/light-metrics.py scan <photo dir> [...] [--top 12]   # overcast candidates
 
+Both modes require at least one directory argument. Usage errors exit with code 2 before processing inputs.
 With --require-same-cameras, every directory must have the same qualifying camera IDs
 (filename stems) as the first directory. A mismatch stops the comparison before reporting.
 Frames reports sky coverage as the count of cameras with all sky metrics finite over all qualifying cameras.
@@ -28,6 +29,7 @@ expansion to RGB16 counts as the same samples. A mismatch or duplicate
 exits with code 1 before reporting or writing the JSON.
 Files named .png must also pass PNG chunk validation before measurement.
 """
+import argparse
 import json
 import math
 import sys
@@ -301,20 +303,31 @@ def scan(dirs, top):
             print(f"  median grass_sat = {np.median(gs):.1f} (n={len(gs)}), grass_sigma = {np.median(gg) if gg else float('nan'):.1f} (n={len(gg)})")
 
 
-if __name__ == "__main__":
-    args = sys.argv[1:]
-    mode, args = args[0], args[1:]
-    opt = {}
-    for flag in ("--json", "--top"):
-        if flag in args:
-            i = args.index(flag)
-            opt[flag] = args[i + 1]
-            args = args[:i] + args[i + 2:]
+def main(argv):
+    parser = argparse.ArgumentParser(
+        description="Measure world lighting in rendered frames or scan photos for overcast candidates.",
+        allow_abbrev=False,
+    )
+    parser.add_argument("mode", choices=("frames", "scan"))
+    mode = parser.parse_args(argv[:1]).mode
+
+    mode_parser = argparse.ArgumentParser(prog=f"{parser.prog} {mode}", allow_abbrev=False)
+    mode_parser.add_argument("dirs", metavar="directory", nargs="+")
     if mode == "frames":
-        frame_flags = ("--require-same-cameras", "--require-sky", "--require-opaque", "--require-distinct-frames")
-        frames([arg for arg in args if arg not in frame_flags], opt.get("--json"),
-               require_same_cameras="--require-same-cameras" in args, require_sky="--require-sky" in args,
-               require_opaque="--require-opaque" in args,
-               require_distinct_frames="--require-distinct-frames" in args)
+        mode_parser.add_argument("--json", metavar="PATH")
+        mode_parser.add_argument("--require-same-cameras", action="store_true")
+        mode_parser.add_argument("--require-sky", action="store_true")
+        mode_parser.add_argument("--require-opaque", action="store_true")
+        mode_parser.add_argument("--require-distinct-frames", action="store_true")
+        args = mode_parser.parse_intermixed_args(argv[1:])
+        frames(args.dirs, args.json, require_same_cameras=args.require_same_cameras,
+               require_sky=args.require_sky, require_opaque=args.require_opaque,
+               require_distinct_frames=args.require_distinct_frames)
     else:
-        scan(args, int(opt.get("--top", 12)))
+        mode_parser.add_argument("--top", type=int, default=12)
+        args = mode_parser.parse_intermixed_args(argv[1:])
+        scan(args.dirs, args.top)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
