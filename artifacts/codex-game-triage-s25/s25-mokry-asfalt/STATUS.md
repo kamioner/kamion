@@ -17,3 +17,6 @@
 
 - W Unity odtworzono bazę: zmiany wilgotności 0 / 1 / 0,5 / 0 dały stale 1,00 na oznaczonym suchym asfalcie. Mokry asfalt, żwir i brak znacznika zaliczone. Próba hamowania wymagała jawnego Initialize ciągnika w EditMode i została poprawiona.
 - Następnie: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter BrakeOnTaggedAsphalt_RecordsCombinationContacts` pod slotem heavy, po bazowym VQA.
+
+- VQA bazowe High clear zakończyło się przed renderem. DrivingLab ma brakujący prefab Traktor4x2_TRAKT oraz puste dane w zastępczym obiekcie. Region nie jest zaimportowany. VQA pozostaje UNVERIFIED.
+- Następnie: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter BrakeOnTaggedAsphalt_RecordsCombinationContacts` pod slotem heavy.
