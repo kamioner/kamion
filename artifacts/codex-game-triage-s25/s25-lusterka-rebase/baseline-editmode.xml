@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Failed(Child)" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-11 09:08:03Z" end-time="2026-12-11 09:08:04Z" duration="0,4313902">
+  <test-suite type="TestSuite" id="1000" name="Kamion" fullname="Kamion" runstate="Runnable" testcasecount="1913" result="Failed" site="Child" start-time="2026-12-11 09:08:03Z" end-time="2026-12-11 09:08:04Z" duration="0.431390" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="3211" name="Game.Tests.EditMode.dll" fullname="C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-g-lusterka-rebase-s25/game/Library/ScriptAssemblies/Game.Tests.EditMode.dll" runstate="Runnable" testcasecount="1913" result="Failed" site="Child" start-time="2026-12-11 09:08:03Z" end-time="2026-12-11 09:08:04Z" duration="0.408872" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="23644" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3212" name="Game" fullname="Game" runstate="Runnable" testcasecount="1913" result="Failed" site="Child" start-time="2026-12-11 09:08:03Z" end-time="2026-12-11 09:08:04Z" duration="0.402266" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3213" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="1913" result="Failed" site="Child" start-time="2026-12-11 09:08:03Z" end-time="2026-12-11 09:08:04Z" duration="0.392417" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="3214" name="EditMode" fullname="Game.Tests.EditMode" runstate="Runnable" testcasecount="275" result="Failed" site="Child" start-time="2026-12-11 09:08:04Z" end-time="2026-12-11 09:08:04Z" duration="0.193918" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="3049" name="MirrorRefreshScheduleTests" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-12-11 09:08:04Z" end-time="2026-12-11 09:08:04Z" duration="0.147899" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="3057" name="Budget_PerTier_MatchesAdr0046" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.Budget_PerTier_MatchesAdr0046" methodname="Budget_PerTier_MatchesAdr0046" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="225877187" result="Passed" start-time="2026-12-11 09:08:04Z" end-time="2026-12-11 09:08:04Z" duration="0.026146" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3052" name="High_AllSix_ClassII_Every2ndFrameSteady_Convex_Every4th_CapTwo" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.High_AllSix_ClassII_Every2ndFrameSteady_Convex_Every4th_CapTwo" methodname="High_AllSix_ClassII_Every2ndFrameSteady_Convex_Every4th_CapTwo" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="1276823972" result="Passed" start-time="2026-12-11 09:08:04Z" end-time="2026-12-11 09:08:04Z" duration="0.009519" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3054" name="High_NoConvexOnScreen_SecondSlotGoesToMain" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.High_NoConvexOnScreen_SecondSlotGoesToMain" methodname="High_NoConvexOnScreen_SecondSlotGoesToMain" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="1263152141" result="Passed" start-time="2026-12-11 09:08:04Z" end-time="2026-12-11 09:08:04Z" duration="0.002645" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3053" name="High_OneSideOnScreen_MainAndWide_EveryFrame" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.High_OneSideOnScreen_MainAndWide_EveryFrame" methodname="High_OneSideOnScreen_MainAndWide_EveryFrame" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="820308112" result="Passed" start-time="2026-12-11 09:08:04Z" end-time="2026-12-11 09:08:04Z" duration="0.004518" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3055" name="Low_Unchanged_OneRenderPerFrame_Main4th_Convex8th" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.Low_Unchanged_OneRenderPerFrame_Main4th_Convex8th" methodname="Low_Unchanged_OneRenderPerFrame_Main4th_Convex8th" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="1028741203" result="Passed" start-time="2026-12-11 09:08:04Z" end-time="2026-12-11 09:08:04Z" duration="0.002149" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3056" name="Medium_Unchanged_Main2nd_Convex4th" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.Medium_Unchanged_Main2nd_Convex4th" methodname="Medium_Unchanged_Main2nd_Convex4th" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="578238988" result="Passed" start-time="2026-12-11 09:08:04Z" end-time="2026-12-11 09:08:04Z" duration="0.002549" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3051" name="OriginShift_MotionAndHighRefreshAllocateNothing" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.OriginShift_MotionAndHighRefreshAllocateNothing" methodname="OriginShift_MotionAndHighRefreshAllocateNothing" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="856056997" result="Passed" start-time="2026-12-11 09:08:04Z" end-time="2026-12-11 09:08:04Z" duration="0.030110" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3050" name="OriginShift_PreservesStandingAndHighRefreshFrameByFrame" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.OriginShift_PreservesStandingAndHighRefreshFrameByFrame" methodname="OriginShift_PreservesStandingAndHighRefreshFrameByFrame" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="690152885" result="Failed" start-time="2026-12-11 09:08:04Z" end-time="2026-12-11 09:08:04Z" duration="0.032145" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Standing must be independent of rebase
+  Expected: 0
+  But was:  28
+]]></message>
+                  <stack-trace><![CDATA[at Game.Tests.EditMode.MirrorRefreshScheduleTests.OriginShift_PreservesStandingAndHighRefreshFrameByFrame () [0x00131] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-lusterka-rebase-s25\game\Assets\_Project\Tests\EditMode\MirrorRefreshScheduleTests.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[Frames=144, Standing differences=28, refresh mask differences=101
+]]></output>
+              </test-case>
+              <test-case id="3058" name="Step_DoesNotAllocate" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.Step_DoesNotAllocate" methodname="Step_DoesNotAllocate" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="436900623" result="Passed" start-time="2026-12-11 09:08:04Z" end-time="2026-12-11 09:08:04Z" duration="0.000921" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
