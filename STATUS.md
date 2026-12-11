@@ -7163,3 +7163,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Staging na fizycznym E: ponownie zweryfikował 15 kopii. Trzy katalogi robocze są prywatne. Zapisano pin NMT 2025, zgodny z Wygodą i planem kafla 02.
 - Następny krok: `wgpy.cmd -B tools/worldgen/wave_inputs.py Data/Plans/d67-etap4 --tiles dw676-suprasl-01 --write` oraz `wgpy.cmd -B tools/worldgen/build_region.py --region dw676-suprasl-01 --offline-index` przy KAMION_OFFLINE=1.
+
+- Krok 3. Zapisano trzy manifesty offline oraz sześć punktów topview i pięć kamer kontrolnych. Rondo 513377576 jest po stronie 02 zgodnie z planem etapu 4.
+- Następny krok: po zakończeniu bieżącego `wgpy.cmd -B tools/worldgen/build_region.py --region dw676-suprasl-01 --offline-index` sprawdzić graf i bbox, następnie zająć slot heavy.

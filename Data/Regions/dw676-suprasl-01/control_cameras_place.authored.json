@@ -1,0 +1,11 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override, ADR 0383; współrzędne region-local względem 780043/598271. Pozycje kamer WORKING_VALUE, odbiór z sąsiadami.",
+  "cameras": [
+    {"id":"dw676_do_suprasla", "pos_en":[984,-1008], "heading_deg":50, "eye_m":2.5, "fov_deg":60, "pitch_deg":0, "note":"Jezdnia w kierunku Supraśla. Kadr przez szew E na rondo w kaflu 02."},
+    {"id":"dw676_do_wygody", "pos_en":[1003,-974], "heading_deg":230, "eye_m":2.5, "fov_deg":60, "pitch_deg":0, "note":"Jezdnia powrotna. Kadr przez szew S do Wygody."},
+    {"id":"dw676_naroznik_z_gory", "pos_en":[984,-979], "heading_deg":50, "eye_m":40, "fov_deg":65, "pitch_deg":52, "note":"Dwie jezdnie i dwa szwy w narożniku."},
+    {"id":"wysockiego_do_wygody", "pos_en":[-323,-1005], "heading_deg":180, "eye_m":2.5, "fov_deg":60, "pitch_deg":0, "note":"Południowy szew obu jezdni Wysockiego."},
+    {"id":"kapturka_szwem_do_wygody", "pos_en":[304,-1008], "heading_deg":180, "eye_m":18, "fov_deg":60, "pitch_deg":40, "note":"Skośny szew Czerwonego Kapturka z Wygodą."}
+  ]
+}
