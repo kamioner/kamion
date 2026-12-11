@@ -7172,3 +7172,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Check-route przeszedł dla 3 węzłów. Potwierdzono sumy produktów i źródeł. Przywrócono dokładne punkty planu dla testu kontraktu szwów (te same węzły po dopasowaniu). Obejrzano ortofoto trzech miejsc. Way 513377576 leży 403,192 m za szwem w 02. Nadawki przecinają W, wjazdy placu wymagają odbioru HGV.
 - Następny krok: po bieżącym `wgpy.cmd -u -B tools/worldgen/roads/build_world.py --region dw676-suprasl-01 --context --refresh-restrictions` uruchomić `wgpy.cmd -B scripts/export-route.py --region dw676-suprasl-01`.
+
+- Krok 6. Porównano 2049 próbek NMT na każdym dostępnym szwie. Maksimum |ΔZ| 0,70 mm na S i 0,85 mm na W. Na E potwierdzono dwa wspólne arkusze NMT o identycznych SHA. Bieżące API OSM potwierdziło cztery prywatne ways placu.
+- Następny krok: po zakończeniu bieżącego eksportu świata uruchomić `pwsh -NoProfile -File artifacts/dw676-suprasl-01/qa-offline.ps1` (eksport trasy, pomiary, testy i szwy).
