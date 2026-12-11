@@ -205,9 +205,11 @@ namespace Game.UI.Navigation
             }
         }
 
-        public int IndexOf(string regionId)
+        public int IndexOf(string regionId) => IndexOf(regionId, 0);
+
+        int IndexOf(string regionId, int start)
         {
-            for (int i = 0; i < Legs.Length; i++) if (Legs[i].RegionId == regionId) return i;
+            for (int i = start; i < Legs.Length; i++) if (Legs[i].RegionId == regionId) return i;
             return -1;
         }
 
@@ -215,8 +217,15 @@ namespace Game.UI.Navigation
         public void SetCurrent(string regionId)
         {
             if (Current >= 0 && Legs[Current].RegionId == regionId) return;
-            Current = m_From + 1 < Legs.Length && Legs[m_From + 1].RegionId == regionId
-                ? m_From + 1 : IndexOf(regionId);
+            // Ordinary trips resume at the last known visit or the first match ahead.
+            // Fall back to the original lookup for backtracking and strict cargo trips.
+            if (m_From + 1 < Legs.Length && Legs[m_From + 1].RegionId == regionId)
+                Current = m_From + 1;
+            else
+            {
+                Current = Strict ? -1 : IndexOf(regionId, m_From);
+                if (Current < 0) Current = IndexOf(regionId);
+            }
             if (Current >= 0) m_From = Current;
         }
 
