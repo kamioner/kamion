@@ -20,6 +20,8 @@ If multiple aliases have both ratios, their decoded RGB frames and masks must ma
 Conflicting aliases are reported and that camera is excluded from all summary statistics.
 Within each directory, required cameras yielding both ratios must have distinct frames.
 A shared frame is identified by its native dimensions and decoded RGB samples and excludes all cameras sharing it.
+Across directories, required frames must also have distinct identities, even for different camera IDs.
+Colliding frames are excluded from their directory summaries and retain their per-camera measurements.
 Across directories, a required camera's selected pairs must have matching native dimensions.
 A mismatch excludes that camera from every summary and preserves its per-camera measurements.
 Incomplete sets still produce available measurements and return exit code 1 with diagnostics on stderr.
@@ -127,7 +129,8 @@ def main():
     parser.add_argument(
         "--require-ratios", action="store_true",
         help="require complete opaque PNGs, distinct required frames and both ratios; "
-             "require matching dimensions per camera across directories; summarize only valid required cameras",
+             "require distinct frames and matching dimensions per camera across directories; "
+             "summarize only valid required cameras",
     )
     args = parser.parse_intermixed_args()
     expected = set()
@@ -140,6 +143,7 @@ def main():
     required_ratios = expected if args.require_ratios else set()
     directory_reports = []
     sizes_by_camera = {}
+    frames_by_signature = {}
     incomplete = False
     for d in args.directories:
         measurements = {}
@@ -220,10 +224,22 @@ def main():
                     print(f"{d}: camera {key}: {detail}", file=sys.stderr)
         available = {key: value for key, value in measurements.items() if key not in excluded}
         summary_keys = required_ratios & seen if args.require_ratios else available.keys()
-        for key in ratio_pairs.keys() & available.keys():
+        for key in sorted(ratio_pairs.keys() & available.keys()):
             (frame_signature, _), _ = ratio_pairs[key]
             sizes_by_camera.setdefault(key, {})[d] = frame_signature[0]
+            stem, _ = available[key]
+            frames_by_signature.setdefault(frame_signature, {})[d] = (key, f"{stem}.png")
         directory_reports.append((d, available, summary_keys))
+
+    collisions_by_directory = {}
+    for copies in frames_by_signature.values():
+        if len(copies) > 1:
+            incomplete = True
+            details = []
+            for d, (key, filename) in sorted(copies.items()):
+                collisions_by_directory.setdefault(d, set()).add(key)
+                details.append(f"{d}: camera {key}: {filename}")
+            print(f"duplicate frame across directories: {'; '.join(details)}", file=sys.stderr)
 
     mismatched_cameras = set()
     for key, sizes in sorted(sizes_by_camera.items()):
@@ -236,7 +252,7 @@ def main():
     res = {}
     for d, available, summary_keys in directory_reports:
         per = dict(available.values())
-        summary_keys = summary_keys - mismatched_cameras
+        summary_keys = summary_keys - mismatched_cameras - collisions_by_directory.get(d, set())
         frames = [result for key, (_, result) in available.items() if key in summary_keys]
         if frames:
             ratios = [v["ratio_display"] for v in frames if v["ratio_display"] is not None]

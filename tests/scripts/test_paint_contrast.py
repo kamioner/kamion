@@ -13,11 +13,14 @@ from PIL import Image, ImageDraw
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "paint-contrast.py"
 
 
-def write_frame(directory, name, asphalt, paint=180, *, size=(100, 100)):
+def write_frame(directory, name, asphalt, paint=180, *, size=(100, 100), weather_marker=False):
     directory.mkdir(exist_ok=True)
     area = (35, 54, 64, 82)
     frame = Image.new("RGB", size, (asphalt,) * 3)
     ImageDraw.Draw(frame).rectangle(area, fill=(paint,) * 3)
+    if weather_marker:
+        # Distinguish two weather renders with identical samples in the measured region.
+        frame.putpixel((0, 0), (0, 0, 255))
     frame.save(directory / f"{name}.png")
     mask = Image.new("RGB", frame.size)
     ImageDraw.Draw(mask).rectangle(area, fill=(255, 0, 255))
@@ -85,8 +88,8 @@ def test_required_camera_size_matches_across_weather(
     clear, overcast = tmp_path / "clear", tmp_path / "overcast"
     weather = {clear: ("g3a-eye-s0262", clear_size), overcast: ("g3a_eye_s0262", overcast_size)}
     for directory, (alias, size) in weather.items():
-        write_frame(directory, alias, 90, size=size)
-        write_frame(directory, "independent", 60)
+        write_frame(directory, alias, 90, size=size, weather_marker=directory == overcast)
+        write_frame(directory, "independent", 60, weather_marker=directory == overcast)
     directories = (overcast, clear) if reverse else (clear, overcast)
     output = tmp_path / "metrics.json"
     expected = "g3a-eye-s0262,independent"
@@ -134,7 +137,7 @@ def test_strict_png_integrity_keeps_healthy_pairs(tmp_path, monkeypatch, capsys,
     write_frame(clear, first, 90)
     write_frame(clear, second, 60)
     write_frame(overcast, first, 120)
-    write_frame(overcast, second, 90)
+    write_frame(overcast, second, 90, weather_marker=True)
     output = tmp_path / "metrics.json"
     expected = f"{first},{second}"
     control = run_report(monkeypatch, output, clear, overcast, expected=expected, require_ratios=True)
@@ -303,7 +306,7 @@ def test_required_cameras_cannot_share_a_frame(
     cameras = [first, second]
     for weather, asphalt_levels in ((clear, (90, 60)), (overcast, (120, 90))):
         for camera, asphalt in zip(cameras, asphalt_levels):
-            write_frame(weather, camera, asphalt)
+            write_frame(weather, camera, asphalt, weather_marker=weather == overcast)
         if not shared_mask:
             path = weather / f"{second}_mask.png"
             with Image.open(path) as source:
@@ -350,7 +353,7 @@ def test_required_cameras_cannot_share_a_frame(
     ]
 
 
-@pytest.mark.parametrize("substitution", ["same-camera", "swapped", "opaque-rgba", "one-camera"])
+@pytest.mark.parametrize("substitution", ["same-camera", "swapped", "opaque-rgba", "opaque-rgba16", "one-camera"])
 def test_weather_frame_collision(tmp_path, monkeypatch, capsys, substitution):
     clear, overcast = tmp_path / "clear", tmp_path / "overcast"
     first, second = "route-s0470", "route-s0783"
@@ -376,6 +379,9 @@ def test_weather_frame_collision(tmp_path, monkeypatch, capsys, substitution):
             with Image.open(source) as image:
                 image.convert("RGBA").save(target)
             assert source.read_bytes() != target.read_bytes()
+        elif substitution == "opaque-rgba16":
+            with Image.open(source) as image:
+                write_rgba16(target, image, 65535)
         else:
             target.write_bytes(source.read_bytes())
 
@@ -522,8 +528,8 @@ def test_expected_camera_is_checked_in_each_directory(
     clear, overcast = tmp_path / "clear", tmp_path / "overcast"
     camera = "g3a_eye_s0262"
     for directory in (clear, overcast):
-        write_frame(directory, camera, 90)
-        write_frame(directory, "g3b_eye_s1582", 60)
+        write_frame(directory, camera, 90, weather_marker=directory == overcast)
+        write_frame(directory, "g3b_eye_s1582", 60, weather_marker=directory == overcast)
     frame = clear / f"{camera}.png"
     mask = clear / f"{camera}_mask.png"
     if failure in ("missing_mask", "no_files"):
@@ -571,7 +577,7 @@ def test_require_ratios_checks_each_expected_camera_in_each_weather(
     cameras = ("g3a_eye_s0262", "g3b_eye_s1582")
     for camera, clear_level, overcast_level in zip(cameras, clear_asphalt, (120, 90)):
         write_frame(clear, camera, clear_level)
-        write_frame(overcast, camera, overcast_level)
+        write_frame(overcast, camera, overcast_level, weather_marker=True)
     output = tmp_path / "metrics.json"
     expected = ",".join(cameras)
     diagnostic_report = run_report(monkeypatch, output, clear, overcast, expected=expected)
@@ -651,7 +657,7 @@ def test_require_ratios_rejects_transparent_masks(tmp_path, monkeypatch, capsys,
     diagnostics = []
     for index, (weather, asphalt, control_asphalt) in enumerate(zip(weathers, (90, 120), (60, 90))):
         write_frame(weather, camera, asphalt)
-        write_frame(weather, control, control_asphalt)
+        write_frame(weather, control, control_asphalt, weather_marker=index == 1)
         if index not in changed_weathers:
             continue
         path = weather / f"{camera}_mask.png"
@@ -860,7 +866,7 @@ def test_require_ratios_checks_native_frame_opacity(tmp_path, monkeypatch, capsy
     output = tmp_path / "metrics.json"
     for directory, asphalt in ((clear, 90), (overcast, 120)):
         write_frame(directory, camera, asphalt)
-        write_frame(directory, control, asphalt - 30)
+        write_frame(directory, control, asphalt - 30, weather_marker=directory == overcast)
 
     baseline = run_report(monkeypatch, output, clear, overcast, expected=expected, require_ratios=True)
     assert capsys.readouterr().err == ""
