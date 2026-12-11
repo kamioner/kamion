@@ -7165,3 +7165,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/check-route-private.ps1` po zapisaniu autorskich końców i punktów QA.
 - Audyt bbox, osi, rastra i SHA OK. Szew surowego NMT z Kleeberga: 2049 próbek, maks. 0,0004 m. Wyjścia grafu E/N/S/W: 4/5/10/1. Ustawiono trasę kontrolną oraz kamery i kadry QA. Droga 222579337 ma w aktualnym OSM access=private, więc plac pozostaje UNVERIFIED.
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/check-route-private.ps1` (w kolejce heavy).
+- Powtórzono build_region po skopiowaniu bajtów manifestów z Gita w LF (32,6019703 s). SHA rastrów i grafu identyczne; zaktualizowano SHA manifestów w region.yaml do wersji przenośnej między checkoutami.
+- Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/build-world-private.ps1` po zakończeniu preflightu zapór i trasy.
