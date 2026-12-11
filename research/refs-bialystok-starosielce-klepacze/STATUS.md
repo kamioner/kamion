@@ -6,3 +6,5 @@ Obejrzano 30 okien z 3 arkuszy GUGiK. Brak zdjęć ulicznych w wynikach wewnątr
 Następnie: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Uzupełniono 3 fragmenty zachodnie, opisano minirondo, 2 kandydatury i 8 kamer. Testy 77/77.
 Następnie: Import-Csv research/refs-bialystok-starosielce-klepacze/manifest.csv | Measure-Object
+Zweryfikowano 30 SHA-256, przekazano WYNIKI.md i dowody.
+Następnie: Get-Content artifacts/research-bialystok-starosielce-klepacze-s25/WYNIKI.md
