@@ -6,3 +6,6 @@
 
 - Dodano syntetyczną próbę PlayMode na bazowej regule. Fixture używa mapy Tykocina, sztucznego odbioru o promieniu 5 m, odcinka grafu drogowego i naczepy Empty.
 - Następna komenda pod slotem heavy: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter Game.Tests.NavTripTests.CargoMapUsesTheStartTileAndRechecksPickupOnSelection`.
+
+- Cztery bramki GIS przez `wgpy.cmd`: 77 PASS. Katalog bazowy: 13 definicji, 0 odebranych placów. Zaimportowane sceny Tykocina: 0. Visual QA podejścia wymaga sceny i kamery od lidera.
+- Następna komenda: `Get-Content artifacts/codex-game-triage-s25/s25-oferta-kafel-startowy/unity-przed.log -Tail 30`.
