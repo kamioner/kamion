@@ -7146,3 +7146,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Dodano sprawdzanie nazw wybranych węzłów przed dekodowaniem, sześć regresji zastępowania raportu oraz opis w ADR 0240.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Powtórzenie na tych samych GLB dało 6/6 odrzuceń kodem 2 i świeże JSON-y bez prototypów. Kontrole obu trybów zachowały wyniki identyczne z bazą. Obejrzano obie plansze z archiwalnymi kadrami High.
+- Następny krok: `Get-Content artifacts/codex-b992-s25/dowody/kody.json` po zakończeniu audytu cieni, GIS, perf i audio. Następnie opublikować raport i dowody.
