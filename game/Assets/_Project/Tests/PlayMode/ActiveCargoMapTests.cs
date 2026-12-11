@@ -23,7 +23,7 @@ namespace Game.Tests
                 EdgeFrom = new[] { 0, 1 }, EdgeTo = new[] { 1, 2 },
                 EdgeLength = new[] { 1000f, 1000f }, EdgeClass = new byte[2],
                 EdgeFlags = new byte[2], EdgeName = new ushort[2],
-                EdgeMaxSpeed = new byte[] { 40, 40 }, EdgeMaxSpeedOsm = new bool[2],
+                EdgeMaxSpeed = new byte[] { 40, 40 }, EdgeMaxSpeedOsm = new[] { true, true },
                 EdgeStart = new[] { 0, 2, 4 }, Names = new[] { "" },
                 Points = new[] { nodes[0], nodes[1], nodes[1], nodes[2] }
             };
@@ -61,7 +61,7 @@ namespace Game.Tests
                 CollectionAssert.Contains(nav.TripIds, cargo.Id);
                 map.Close();
 
-                nav.SetPoseForTest(Vector2.right * 740, 90, 0);
+                nav.StepForTest(Vector2.right * 740, 90, 0, RouteTracker.EtaPeriodS);
                 map.Open();
                 CollectionAssert.DoesNotContain(nav.TripIds, cargo.Id);
                 var trip = map.GetComponentsInChildren<Button>(true).Single(b => b.name == "Trip");
@@ -72,7 +72,7 @@ namespace Game.Tests
                 Assert.AreEqual("none", request);
                 Assert.AreSame(cargo, nav.Trip);
                 var first = sub.text;
-                nav.SetPoseForTest(Vector2.right * 1250, 90, 0);
+                nav.StepForTest(Vector2.right * 1250, 90, 0, RouteTracker.EtaPeriodS);
                 map.SendMessage("LateUpdate");
                 TestContext.WriteLine($"cargo -> [{string.Join(",", nav.TripIds)}] -> {nav.Trip.Id}: {first} -> {sub.text}");
                 StringAssert.Contains("2 min", first);
