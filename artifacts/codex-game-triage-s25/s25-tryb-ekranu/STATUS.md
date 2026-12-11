@@ -11,3 +11,6 @@
 
 - Bazowy EditMode Win64 `PcSettingsTests`: 30/30, kod 0. Dowód `przed-editmode.log`.
 - Następny krok: dokończyć High clear/overcast przed zmianą, następnie `git diff --check` i uruchomić `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter PcSettingsTests` na poprawce.
+
+- DrivingLab High clear i overcast na bazie przerwały render przed PNG. `PlaceVehiclesForPreview` otrzymał pustą referencję `VehicleDataAsset`. Stosy w `przed-vqa-stos.log`.
+- Następny krok: zastosować poprawkę i uruchomić `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter PcSettingsTests` pod slotem heavy.
