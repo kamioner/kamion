@@ -7240,3 +7240,7 @@ Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B too
 ## tile-bialystok-bema-s25
 Graf 936 węzłów, 1044 krawędzie, 1822 budynki, NMT bez luk.
 Dalej: Get-Content Data/Regions/bialystok-bema/roads.graph.json -Raw | ConvertFrom-Json
+
+## tile-bialystok-bema-s25
+Trasa W–E, 5 kamer i 8 punktów QA.
+Dalej: pwsh artifacts/bialystok-bema/build.ps1

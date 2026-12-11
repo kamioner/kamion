@@ -1,0 +1,66 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "cameras": [
+    {
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "id": "bema_hetmanska_w",
+      "note": "Szew hetmanska_w",
+      "heading_deg": 44,
+      "pos_en": [
+        -964.73199999996,
+        -215.62699999997858
+      ]
+    },
+    {
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "id": "bema_hetmanska_n",
+      "note": "Szew hetmanska_n",
+      "heading_deg": 190,
+      "pos_en": [
+        -500.6380000000354,
+        984.716999999946
+      ]
+    },
+    {
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "id": "bema_kopernika_e",
+      "note": "Szew kopernika_e",
+      "heading_deg": 128,
+      "pos_en": [
+        873.015999999945,
+        244.86600000003818
+      ]
+    },
+    {
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "id": "bema_pogodna_e",
+      "note": "Szew pogodna_e",
+      "heading_deg": 241,
+      "pos_en": [
+        1009.109000000055,
+        -636.3479999999981
+      ]
+    },
+    {
+      "eye_m": 2.5,
+      "fov_deg": 60,
+      "pitch_deg": 0,
+      "id": "bema_transportowa_s",
+      "note": "Szew transportowa_s",
+      "heading_deg": 240,
+      "pos_en": [
+        322.25800000003073,
+        -1006.6550000000279
+      ]
+    }
+  ],
+  "provenance": "authored_override ADR 0365, węzły OSM, parametry kamer WORKING_VALUE"
+}
