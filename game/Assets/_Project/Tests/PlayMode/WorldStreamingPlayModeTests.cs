@@ -47,29 +47,11 @@ namespace Game.Tests
             if (!Application.CanStreamedLevelBeLoaded(BootScene))
                 Assert.Ignore("Boot is required for the queue regression");
 
-            var host = new GameObject("Streaming queue fixture");
-            var root = host.AddComponent<WorldRegionRoot>();
-            root.regionId = "fixture-start";
-            var streamer = host.AddComponent<WorldStreamer>();
-            streamer.Init(new TileGraph(new TileGraphData
-            {
-                schema = TileGraph.Schema,
-                tiles = new[]
-                {
-                    new TileData { id = root.regionId, xmin = 0, xmax = 2048, ymin = 0, ymax = 2048 },
-                    new TileData { id = "fixture-neighbour", xmin = 2048, xmax = 4096, ymin = 0, ymax = 2048 },
-                },
-            }), 0, root);
-
-            // Use a scene present in a clean checkout to exercise Unity's real async queue.
-            var tiles = (System.Array)typeof(WorldStreamer).GetField("m_Tiles", PrivateInstance).GetValue(streamer);
-            object tile = tiles.GetValue(1);
-            tile.GetType().GetField("sceneName").SetValue(tile, BootScene);
-            streamer.Policy.SetState(1, TileState.Loading);
+            var streamer = MakeBootTileStreamer();
+            var host = streamer.gameObject;
             int sceneCount = SceneManager.sceneCount;
             int bootScenesBefore = LoadedScenesNamed(BootScene);
-            typeof(WorldStreamer).GetMethod("StartLoad", PrivateInstance).Invoke(streamer, new[] { tile });
-            var oldLoad = (AsyncOperation)tile.GetType().GetField("op").GetValue(tile);
+            var oldLoad = StartBootTileLoad(streamer);
             float initialProgress = oldLoad.progress;
             Debug.Log($"[STREAM-RETURN-TEST] enqueue progress={initialProgress:F2}, scene entries added={SceneManager.sceneCount - sceneCount}");
 
@@ -120,6 +102,101 @@ namespace Game.Tests
             Assert.AreEqual(BootScene, SceneManager.GetActiveScene().name);
             Assert.IsTrue(gateOpened, "destroying the owner must open the activation gate without a synchronous scene load");
             Assert.IsTrue(queueAdvanced, "the next Unity operation completed");
+            Assert.AreEqual(1, lateCallbacks, "the retired request handled exactly one scene callback");
+        }
+
+        static WorldStreamer MakeBootTileStreamer()
+        {
+            var host = new GameObject("Streaming queue fixture");
+            var root = host.AddComponent<WorldRegionRoot>();
+            root.regionId = "fixture-start";
+            var streamer = host.AddComponent<WorldStreamer>();
+            streamer.Init(new TileGraph(new TileGraphData
+            {
+                schema = TileGraph.Schema,
+                tiles = new[]
+                {
+                    new TileData { id = root.regionId, xmin = 0, xmax = 2048, ymin = 0, ymax = 2048 },
+                    new TileData { id = "fixture-neighbour", xmin = 2048, xmax = 4096, ymin = 0, ymax = 2048 },
+                },
+            }), 0, root);
+            return streamer;
+        }
+
+        static AsyncOperation StartBootTileLoad(WorldStreamer streamer)
+        {
+            // Use a scene present in a clean checkout to exercise Unity's real async queue.
+            object tile = GetTile(streamer, 1);
+            tile.GetType().GetField("sceneName").SetValue(tile, BootScene);
+            streamer.Policy.SetState(1, TileState.Loading);
+            CallStreamer(streamer, "StartLoad", tile);
+            return GetTileOperation(tile);
+        }
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator LateNeighbourCompletion_LeavesRestartedSessionTileLoaded()
+        {
+            if (!Application.CanStreamedLevelBeLoaded(BootScene))
+                Assert.Ignore("Boot is required for the queue regression");
+
+            yield return SceneManager.LoadSceneAsync(BootScene, LoadSceneMode.Single);
+            Scene menu = SceneManager.GetActiveScene();
+            var old = MakeBootTileStreamer();
+            WorldStreamer next = null;
+            AsyncOperation oldLoad = null, nextLoad = null;
+            Scene oldTile = default, nextTile = default;
+            void ObserveTile(Scene scene, LoadSceneMode mode)
+            {
+                if (mode != LoadSceneMode.Additive || scene.name != BootScene) return;
+                if (oldTile == default) { oldTile = scene; return; }
+                nextTile = scene;
+                var root = new GameObject("Synthetic tile root").AddComponent<WorldRegionRoot>();
+                root.regionId = "fixture-neighbour";
+                SceneManager.MoveGameObjectToScene(root.gameObject, scene);
+            }
+
+            SceneManager.sceneLoaded += ObserveTile;
+            try
+            {
+                oldLoad = StartBootTileLoad(old);
+                Object.DestroyImmediate(old.gameObject);
+                next = MakeBootTileStreamer();
+                nextLoad = StartBootTileLoad(next);
+                float deadline = Time.realtimeSinceStartup + 15f; // WORKING_VALUE, failure bound for the fixture.
+                while ((next.StateOf("fixture-neighbour") != TileState.Ready || oldTile.isLoaded) &&
+                       Time.realtimeSinceStartup < deadline)
+                {
+                    yield return null;
+                    CallStreamer(next, "ProgressLoads");
+                    CallStreamer(next, "ProgressActivation");
+                }
+                Assert.IsTrue(oldLoad.isDone);
+                Assert.IsTrue(nextLoad.isDone);
+                Assert.AreNotEqual(default(Scene), oldTile, "retired request reached sceneLoaded");
+                Assert.IsFalse(oldTile.isLoaded);
+                Assert.IsTrue(nextTile.isLoaded);
+                Assert.AreNotEqual(oldTile, nextTile);
+                Assert.AreEqual(TileState.Ready, next.StateOf("fixture-neighbour"));
+                Assert.AreEqual(menu, SceneManager.GetActiveScene());
+                Assert.IsTrue(menu.isLoaded, "same-name Boot scene already open");
+
+                Object.DestroyImmediate(next.gameObject);
+                deadline = Time.realtimeSinceStartup + 15f;
+                while (nextTile.isLoaded && Time.realtimeSinceStartup < deadline) yield return null;
+                Assert.IsFalse(nextTile.isLoaded, "owner destruction unloads a fully activated tile as well");
+                Assert.IsTrue(menu.isLoaded);
+                Assert.AreEqual(1, LoadedScenesNamed(BootScene));
+                Debug.Log($"[STREAM-RETURN-TEST] old tile={oldTile.handle}, new tile={nextTile.handle}, " +
+                    $"menu={menu.handle}: one delayed scene callback, zero leftover tiles");
+            }
+            finally
+            {
+                SceneManager.sceneLoaded -= ObserveTile;
+                if (old != null) Object.DestroyImmediate(old.gameObject);
+                if (next != null) Object.DestroyImmediate(next.gameObject);
+                if (oldLoad != null && !oldLoad.isDone) oldLoad.allowSceneActivation = true;
+                if (nextLoad != null && !nextLoad.isDone) nextLoad.allowSceneActivation = true;
+            }
         }
 
         static int LoadedScenesNamed(string name)
@@ -131,6 +208,143 @@ namespace Game.Tests
                 if (scene.isLoaded && scene.name == name) count++;
             }
             return count;
+        }
+
+
+        public enum ExitPhase { BeforeGate, AtGate, Activated }
+
+        sealed class CountingTileSource : ITileSceneSource
+        {
+            public int Held;
+            public int Released;
+            public bool IsAvailable(string region, string tier) => region == "dk65-04";
+            public bool FromPack(string region, string tier) => IsAvailable(region, tier);
+            public IEnumerator Acquire(string region, string tier, System.Action<bool> done)
+            {
+                Held++;
+                done(true);
+                yield break;
+            }
+            public void Release(string region, string tier)
+            {
+                Held--;
+                Released++;
+            }
+        }
+
+        static object GetTile(WorldStreamer streamer, int index) =>
+            ((System.Array)typeof(WorldStreamer).GetField("m_Tiles", PrivateInstance).GetValue(streamer)).GetValue(index);
+
+        static AsyncOperation GetTileOperation(object tile) =>
+            (AsyncOperation)tile.GetType().GetField("op").GetValue(tile);
+
+        static void CallStreamer(WorldStreamer streamer, string method, params object[] args) =>
+            typeof(WorldStreamer).GetMethod(method, PrivateInstance).Invoke(streamer, args);
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator ReturnToBoot_RestartingSameRegionLoadsNeighbour(
+            [Values(ExitPhase.BeforeGate, ExitPhase.AtGate, ExitPhase.Activated)] ExitPhase phase)
+        {
+            string tileScene = RegionScenes.TileSceneNameFor("dk65-04");
+            if (!Application.CanStreamedLevelBeLoaded(StartScene) || !Application.CanStreamedLevelBeLoaded(tileScene))
+                Assert.Ignore($"{StartScene} / {tileScene} not in the build");
+
+            WorldStreamer.EnabledOverride = false;
+            var oldSource = new CountingTileSource();
+            var newSource = new CountingTileSource();
+            int lateCallbacks = 0;
+            void LogRetiredLoad(string message, string stack, LogType type)
+            {
+                if (message.StartsWith($"[STREAM] retired load completed: {tileScene} "))
+                    lateCallbacks++;
+            }
+            Application.logMessageReceived += LogRetiredLoad;
+            AsyncOperation operation = null;
+            const float waitSeconds = 25f; // WORKING_VALUE, failure bound for the imported fixture.
+            try
+            {
+                yield return SceneManager.LoadSceneAsync(StartScene, LoadSceneMode.Single);
+                yield return null;
+                var boot = Object.FindAnyObjectByType<DrivingLabBootstrap>();
+                Assert.IsNotNull(boot);
+                var root = Object.FindAnyObjectByType<WorldRegionRoot>();
+                var streamer = WorldStreamer.TryInstall(boot.gameObject, root, null, null, RegionScenes.LowTier, StreamingSettings.BudgetForTier(RegionScenes.LowTier, true), oldSource);
+                Assert.IsNotNull(streamer);
+                int index = streamer.Graph.IndexOf("dk65-04");
+                object tile = GetTile(streamer, index);
+                streamer.Policy.SetState(index, TileState.Loading);
+                CallStreamer(streamer, "BeginLoad", tile);
+                float deadline = Time.realtimeSinceStartup + waitSeconds;
+                while ((operation = GetTileOperation(tile)) == null && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+                Assert.IsNotNull(operation);
+
+                if (phase == ExitPhase.BeforeGate) Assert.Less(operation.progress, 0.9f);
+                else
+                {
+                    while (operation.progress < 0.9f && Time.realtimeSinceStartup < deadline) yield return null;
+                    Assert.GreaterOrEqual(operation.progress, 0.9f);
+                    if (phase == ExitPhase.Activated)
+                    {
+                        CallStreamer(streamer, "ProgressLoads");
+                        while (streamer.StateOf("dk65-04") != TileState.Ready && Time.realtimeSinceStartup < deadline)
+                        {
+                            yield return null;
+                            CallStreamer(streamer, "ProgressActivation");
+                        }
+                        Assert.AreEqual(TileState.Ready, streamer.StateOf("dk65-04"));
+                    }
+                    else Assert.IsFalse(operation.allowSceneActivation);
+                }
+
+                float exitProgress = operation.progress;
+                boot.ReturnToMenu();
+                deadline = Time.realtimeSinceStartup + waitSeconds;
+                while (SceneManager.GetActiveScene().name != BootScene && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+                Assert.AreEqual(BootScene, SceneManager.GetActiveScene().name);
+                Assert.IsNotNull(Object.FindAnyObjectByType<Game.UI.BootMenu>());
+                while ((LoadedScenesNamed(tileScene) != 0 || oldSource.Held != 0) && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+                Debug.Log($"[STREAM-RETURN-TEST] {phase}, progress={exitProgress:F2}: Boot active, " +
+                    $"tiles={LoadedScenesNamed(tileScene)}, leases={oldSource.Held}, late callbacks={lateCallbacks}");
+                Assert.AreEqual(0, LoadedScenesNamed(tileScene));
+                Assert.AreEqual(0, oldSource.Held);
+                Assert.AreEqual(1, oldSource.Released);
+
+                yield return SceneManager.LoadSceneAsync(StartScene, LoadSceneMode.Single);
+                yield return null;
+                boot = Object.FindAnyObjectByType<DrivingLabBootstrap>();
+                Assert.IsNotNull(boot);
+                var next = WorldStreamer.TryInstall(boot.gameObject, Object.FindAnyObjectByType<WorldRegionRoot>(),
+                    null, null, RegionScenes.LowTier, StreamingSettings.BudgetForTier(RegionScenes.LowTier, true), newSource);
+                Assert.IsNotNull(next);
+                next.Policy.SetState(index, TileState.Loading);
+                CallStreamer(next, "BeginLoad", GetTile(next, index));
+                deadline = Time.realtimeSinceStartup + waitSeconds;
+                while (next.StateOf("dk65-04") != TileState.Ready && Time.realtimeSinceStartup < deadline)
+                {
+                    yield return null;
+                    CallStreamer(next, "ProgressLoads");
+                    CallStreamer(next, "ProgressActivation");
+                }
+                Assert.AreEqual(TileState.Ready, next.StateOf("dk65-04"));
+                Assert.AreEqual(1, LoadedScenesNamed(tileScene));
+                Assert.AreEqual(1, newSource.Held);
+                boot.ReturnToMenu();
+                deadline = Time.realtimeSinceStartup + waitSeconds;
+                while ((SceneManager.GetActiveScene().name != BootScene || newSource.Held != 0) &&
+                       Time.realtimeSinceStartup < deadline) yield return null;
+                Assert.AreEqual(BootScene, SceneManager.GetActiveScene().name);
+                Assert.AreEqual(0, LoadedScenesNamed(tileScene));
+                Assert.AreEqual(0, newSource.Held);
+                Assert.AreEqual(1, newSource.Released);
+            }
+            finally
+            {
+                Application.logMessageReceived -= LogRetiredLoad;
+                if (operation != null && !operation.isDone) operation.allowSceneActivation = true;
+            }
         }
 
         [UnityTest, Timeout(300000)]
