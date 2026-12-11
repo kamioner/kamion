@@ -6991,3 +6991,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b975-s25/dowody/porownanie.log`, obejrzenie PNG i publikacja WYNIKI.md w katalogu artefaktów.
 - Obejrzano cztery porównania High clear/overcast i oba wycinki paneli. Raport oraz dowody opublikowano centralnie. Zweryfikowano 171/171 SHA-256 i 17/17 odsyłaczy. Świeże Unity i player #12: UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b975-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b975-s25` i kontrola High clear/overcast według raportu.
+
+## codex-backlog-r296-s25
+- Start z b9dee8758 na gałęzi zadania. Przeczytano reguły, standard grafiki i raport rundy 295. B-976 i B-977 pozostają przypisane rundzie 295.
+- Następny krok: `rg -n 'PNG|manifest|coverage' scripts/png_structure.py scripts/map-audit-near.py scripts/stream-report.py` i sprawdzenie trafień w raportach oraz ADR.
