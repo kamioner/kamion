@@ -4,3 +4,5 @@
 - Następna komenda odbiorowa: `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`.
 - Próba offline na rzeczywistym solverze i CabDisplaySource z bazy: 90 km/h, factor=0, bieg 12, sprzęgło=1, LastLoad=0 → 2,4 l/h i 0,040000 l/60 s. Szczegóły w `offline-before.log`.
 - Następna komenda pomiarowa po zmianie: `dotnet run --project "$env:TEMP/kamion-B142-offline/B142.csproj" -- game/Assets/_Project/Vehicle/Physics/Definitions/Data after`.
+- Zmiana i regresja w wejściu licznika. Próba offline po zmianie: pełne odcięcie 0 l/h i 0 l/60 s. Pozostałe wartości i stan solvera w sześciu próbach zgodne z bazą. Formuła BSFC pozostaje wspólna dla zasilanych stanów.
+- Następna komenda pod slotem heavy: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter TurnSignalAndInstrumentTests`.
