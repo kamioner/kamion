@@ -14,3 +14,6 @@
 
 - Boot zapamiętuje ostatni oglądany ID w każdej grupie. Po zniknięciu ID wybiera pierwszy dostępny start w grupie lub pierwszy wpis, jeśli żaden start nie jest dostępny. Próba .NET z kodem przed i po dała 58/58 asercji. Powroty A1/B1 → A3/B3, dodatkowe ruchy z zawijaniem 2 → 0.
 - Następny krok. `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RegionSelectTests`.
+
+- Poprawka jest w `3166b9aaa`. BootMenu.cs w plikach roboczych ma chwilowo zawartość `48a16e20f` na czas próby bazowej Boot. Proces czeka w kolejce slotu heavy.
+- Następny krok po zwolnieniu slotu przez próbę bazową. `git restore --source 3166b9aaa --worktree -- game/Assets/_Project/UI/BootMenu.cs`.
