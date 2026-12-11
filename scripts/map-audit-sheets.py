@@ -463,6 +463,15 @@ class MapillaryManifestError(ValueError):
     pass
 
 
+def _unique_mapillary_object(pairs):
+    record = {}
+    for key, value in pairs:
+        if key in record:
+            raise ValueError(f"duplicate key {key!r}")
+        record[key] = value
+    return record
+
+
 def _read_mapillary_manifest():
     path = raw(f"Data/raw/mapillary/{REGION}/manifest.jsonl")
     by_id = {}
@@ -472,7 +481,7 @@ def _read_mapillary_manifest():
                 if not line.strip():
                     continue
                 try:
-                    record = json.loads(line.decode("utf-8"))
+                    record = json.loads(line.decode("utf-8"), object_pairs_hook=_unique_mapillary_object)
                     if not isinstance(record, dict):
                         raise ValueError("expected a JSON object")
                     directional = _mapillary_directional(record)

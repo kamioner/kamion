@@ -6999,3 +6999,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py -k reference_index_fails` po dodaniu przypadków B-977.
 - Regresje na bazowym parserze zgodnie z oczekiwaniem dały 4 błędy i 6 zaliczonych kontroli, w tym przypadek klucza `author` w rekordzie panoramicznym.
 - Następny krok: wdrożyć walidację, a potem `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b977-s25/proba.py po`.
+- Parser sprawdza unikatowość kluczy podczas dekodowania każdego obiektu JSONL i kieruje błąd do istniejącej obsługi wadliwego indeksu. Zaktualizowano ADR 0074.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b977-s25/proba.py po`, potem pytest audytu, budżetów GIS, audio i perf.
