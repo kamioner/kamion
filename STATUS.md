@@ -7169,3 +7169,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Build regionu offline zakończył się kodem 0. Kotwica NMT 143,09 m, graf 217 węzłów i 220 krawędzi, 584 budynki. Zapisano rzeczywiste węzły kontroli jezdni S → E, osobno zinwentaryzowano powrót E → S.
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dw676-suprasl-01-s25`, potem `wgpy.cmd -u -B tools/worldgen/roads/build_world.py --region dw676-suprasl-01 --check-route`.
+
+- Krok 5. Check-route przeszedł dla 3 węzłów. Potwierdzono sumy produktów i źródeł. Przywrócono dokładne punkty planu dla testu kontraktu szwów (te same węzły po dopasowaniu). Obejrzano ortofoto trzech miejsc. Way 513377576 leży 403,192 m za szwem w 02. Nadawki przecinają W, wjazdy placu wymagają odbioru HGV.
+- Następny krok: po bieżącym `wgpy.cmd -u -B tools/worldgen/roads/build_world.py --region dw676-suprasl-01 --context --refresh-restrictions` uruchomić `wgpy.cmd -B scripts/export-route.py --region dw676-suprasl-01`.
