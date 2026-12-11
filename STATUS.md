@@ -7149,3 +7149,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano raport, 15 zleceń i dowody w głównym katalogu artefaktów. SHA-256 kopii zgodne w 20/20 plikach. Zmiany obejmują wyłącznie dokumentację zadania i dowody. Świeże VQA i wyniki playera są bramkami wykonawców oraz lidera.
 - Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage-s25/WYNIKI.md'`; po zamknięciu odbioru #12 rozdzielić 15 zleceń na osobne worktree.
+
+## codex-backlog-r306-s25 · 11.12.2026
+- Krok 1. Przeczytano reguły, ADR 0103 przywołany w rundzie 305 i początek HANDOVER. Zakres obejmuje propozycje poparte próbami offline.
+- Następny krok: `rg --files scripts tools tests | rg 'map-audit|gate3|pc_metrics|voice_qa|clip_audit'`.
