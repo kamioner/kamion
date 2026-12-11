@@ -7003,3 +7003,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b977-s25/proba.py po`, potem pytest audytu, budżetów GIS, audio i perf.
 - Sonda po zmianie spełniła 12/12 asercji. Wszystkie 6 duplikatów zwracają kod 1 i dwa JPEG. Drogowy JPEG odpowiada wadliwemu JSON, a pionowy zachowuje SHA-256. Obejrzano PNG obu pogód.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Testy audytu i cztery bramki budżetowe GIS zaliczone 252/252.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie pytest w `tools/perf` przez wgpy.cmd.
