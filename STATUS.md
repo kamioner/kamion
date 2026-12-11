@@ -7244,3 +7244,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Antoniuk: Wygenerowano świat z kontekstem i ograniczeniami
 - Dalej `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd scripts/export-route.py --region bialystok-antoniuk`
+
+- Antoniuk: Eksport 989 punktów, 0 kolizji, 75 testów OK i 2 pominięte
+- Dalej `Get-Content artifacts/bialystok-antoniuk/route_obstacles.json`
