@@ -1,5 +1,5 @@
 # Runs the production selector and optics in a synthetic street, without Unity.
-param([string]$OutputDir = 'artifacts/codex-b185-s25')
+param([string]$OutputDir = 'artifacts/s25-g2-nocna-pula-low/probe')
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path "$PSScriptRoot/../..").Path
 $output = (New-Item -ItemType Directory -Force $OutputDir).FullName
@@ -30,6 +30,7 @@ if (!$shader.Contains('near2 = min(near2, dot(hz, hz));') -or !$shader.Contains(
 }
 $floor = $floor.Replace('1.0','1f').Replace('saturate','Mathf.Clamp01').Replace('max(','Mathf.Max(').Replace('_KamionLampFloor.w','Selection.NightFloorReachM')
 $source = (Get-Content "$PSScriptRoot/b185-probe.cs.txt" -Raw).
+    Replace('s_Axes = [];', 's_Axes = new Vector4[heads.Length];').
     Replace('/* CONSTANTS */', ($constants -join "`n")).
     Replace('/* FOCUS */', $focus).
     Replace('/* INTERVAL */', $interval).
