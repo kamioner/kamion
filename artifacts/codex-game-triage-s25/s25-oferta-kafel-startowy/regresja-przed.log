@@ -1,0 +1,8 @@
+Kod bazowy: fc8c85a757771d099a3506e8f98b567c0b68f4c3
+Commit fixture: 999c3a179efdd6358734d814d91379be8e8f9bc4
+[B-154] pickup=(503.16, 140.95) goal=(509.13, 43.75) radius=5 m start=Ready globalTile=False syntheticOffers=0
+PlayMode: 1 total, 0 passed, 1 failed, 0 inconclusive, 0 skipped (Failed(Child)), unity exit 2 -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-oferta-kafel-startowy-s25\artifacts\codex-game-triage-s25\s25-oferta-kafel-startowy\przed\tests\playmode-20261211-095652.xml
+  FAILED Game.Tests.NavTripTests.CargoMapUsesTheStartTileAndRechecksPickupOnSelection:   the current start scene provides the pickup tile
+  Expected: 1
+  But was:  0
+

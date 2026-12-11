@@ -9,3 +9,6 @@
 
 - Cztery bramki GIS przez `wgpy.cmd`: 77 PASS. Katalog bazowy: 13 definicji, 0 odebranych placów. Zaimportowane sceny Tykocina: 0. Visual QA podejścia wymaga sceny i kamery od lidera.
 - Następna komenda: `Get-Content artifacts/codex-game-triage-s25/s25-oferta-kafel-startowy/unity-przed.log -Tail 30`.
+
+- PlayMode przed zmianą odtworzył B-154. Tykocin: start Ready, globalna scena kafla niedostępna, widoczne oferty syntetyczne 0 zamiast 1. Wejścia i asercja w `regresja-przed.log`.
+- Następna komenda po poprawce pod slotem heavy: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter Game.Tests.CargoOfferAvailabilityTests`.
