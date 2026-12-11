@@ -7238,3 +7238,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - bialystok-dojlidy-kolonia — Staging i indeks SHA offline gotowe. Dalej: wgpy.cmd tools/worldgen/build_region.py --region bialystok-dojlidy-kolonia --offline-index
 
 - bialystok-dojlidy-kolonia — NMT 2025, graf i 8 punktów szwu. Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-kolonia-s25
+
+- bialystok-dojlidy-kolonia — Świat wygenerowany, eksport 1181 punktów. Dalej: wgpy.cmd tools/worldgen/qa_report.py --region bialystok-dojlidy-kolonia
