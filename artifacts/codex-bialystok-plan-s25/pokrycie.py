@@ -54,6 +54,7 @@ def audit():
 
     rows = []
     active = {}
+    all_tiles = []
     for name, paths in sorted(data.items()):
         bounds = None
         definition_only = False
@@ -69,6 +70,7 @@ def audit():
             bounds = ortho_bounds
         tile = box(*bounds)
         assert tile.area > 0
+        all_tiles.append(tile)
         city_part = tile.intersection(city)
         if city_part.area:
             active[name] = tile
@@ -108,7 +110,7 @@ def audit():
         "non_definition_km2": area(built), "non_definition_gap_km2": area(city.difference(built)),
         "definition_only_city": sorted(authored_only),
         "sum_of_individual_intersections_km2": round(sum(city.intersection(t).area for t in active.values()) / 1e6, 9),
-        "new_tiles_overlap_km2": area(proposed.intersection(union_all(list(active.values())))),
+        "new_tiles_overlap_km2": area(proposed.intersection(union_all(all_tiles))),
         "remaining_km2": area(gap.difference(proposed)), "cells": cells,
     }
     assert abs(sum(tile.area for tile in proposed_shapes) - proposed.area) < 1e-6

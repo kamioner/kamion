@@ -7152,3 +7152,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-bialystok-plan-s25 — krok 4
 - Przepis rozróżnia ingest, ścieżkę offline DW676, eksport, szwy i opcjonalny import Win64. Regresje budżetowe 77/77.
 - Następny krok: `wgpy.cmd -B artifacts/codex-bialystok-plan-s25/zlecenia.py`.
+
+## codex-bialystok-plan-s25 — krok 5
+- Wygenerowano 25 rozłącznych zleceń, z tabelami szwów, powiatami, kandydatami na place i kryteriami odbioru.
+- Następny krok: `Get-PSDrive C,D,E` i zapis ryzyk oraz przekazania do WYNIKI.md.
