@@ -7168,3 +7168,7 @@ Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/build-region.ps
 Build regionu w trybie offline zakończony. Graf, teren, budynki, ortofoto i piny w regionie oraz manifestach Piasków.
 Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/check-route.ps1
 
+
+Punkty autorskie ADR 0366. Przebieg QA W–S, z pominięciem odcinka Zwierzynieckiej z OSM maxweight=8 t. Oznakowanie zestawu UNVERIFIED.
+Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/check-route.ps1
+
