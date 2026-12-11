@@ -7067,3 +7067,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b982-s25
 - Raport rundy 299, HANDOVER i historia eksporterów potwierdzają otwarte B-982. `at(s)` przycina stacje do zakresu próbek. B-453 i B-839 obejmują kontrakt R16 i ścisły JSON.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py -k route_station` po dodaniu przypadków regresji.
+- Regresja CLI odtworzyła 5/5 nieprawidłowych akceptacji. Punkt graniczny 1718 m przeszedł także przed poprawką.
+- Następny krok po wdrożeniu kontroli zakresu: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_gate3_segment.py`.
