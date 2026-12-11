@@ -398,6 +398,7 @@ namespace Game.Vehicle.Runtime
             if (s_Entries.Length < s_All.Count) System.Array.Resize(ref s_Entries, s_All.Count * 2);   // on enable only, never per frame
             if (r46Class <= 0) r46Class = Class;   // name lookup once, not per frame
             m_Started = false; m_HasLast = false;
+            FloatingOrigin.Moved += OffsetLastSample;
             if (s_Scheduler == null && Application.isPlaying)
             {
                 var go = new GameObject("MirrorScheduler") { hideFlags = HideFlags.HideAndDontSave };
@@ -408,6 +409,7 @@ namespace Game.Vehicle.Runtime
 
         void OnDisable()
         {
+            FloatingOrigin.Moved -= OffsetLastSample;
             if (s_Hiding == this) SetHidden(false);
             s_All.Remove(this);
             if (m_Cam != null) m_Cam.enabled = false;
@@ -483,6 +485,12 @@ namespace Game.Vehicle.Runtime
                 && (main && ForceRender || !main && ForceWide && Class == 4 || glass.isVisible || m_Rt == null);
             if (m_Candidate) EnsureTarget();
             else Cam.enabled = false;
+        }
+
+        // The camera has already moved. Put its previous world-space sample in the new frame of reference.
+        void OffsetLastSample(Vector3 offset)
+        {
+            if (m_HasLast) m_LastPos += offset;
         }
 
         /// <summary>Standing detection from the mirror camera's own motion (no vehicle reference; once per frame).</summary>

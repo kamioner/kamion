@@ -13,3 +13,6 @@
 - Baza e78096767 (algorytm fc8c85a75) potwierdzona w Win64 EditMode. 8/9, regresja wykryta: 28 różnic Standing, 101 różnic maski odświeżeń w 144 klatkach. Pomiar GC przeszedł dla obu śladów.
 - High DrivingLab 1920×1080, lab-cab-eye, clear i overcast: oba przebiegi zatrzymane w PlaceVehiclesForPreview (brak danych pojazdu). Brak PNG i RT. Szew wymaga importu lidera.
 - Następna czynność: subskrypcja FloatingOrigin.Moved w cyklu życia lustra, potem `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter MirrorRefreshScheduleTests` pod heavy.
+
+- Lustro subskrybuje FloatingOrigin.Moved po wyzerowaniu próbki w OnEnable i wypisuje się w OnDisable. Dodaje offset do ważnej ostatniej pozycji. Progi i budżet renderów II/IV pozostały bez zmian.
+- Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter MirrorRefreshScheduleTests` pod heavy.
