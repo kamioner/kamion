@@ -705,24 +705,37 @@ def collect_editor_renders(out: Path, cams, tiers, lights):
 
 
 def check_unique_editor_frames(cams, renders, signatures, render_root: Path) -> dict:
-    """Group identical required frames separately for each tier and lighting."""
+    """Find frame reuse across cameras within a tier, including across lightings."""
     groups = {}
+    tier_groups = {}
     for camera in cams:
         for (tier, light), path in renders.get(norm(camera), {}).items():
             if path in signatures:
-                groups.setdefault((tier, light, signatures[path]), []).append({
+                signature = signatures[path]
+                frame = {
                     "camera": camera, "path": path.relative_to(render_root).as_posix(),
-                })
+                }
+                groups.setdefault((tier, light, signature), []).append(frame)
+                tier_groups.setdefault((tier, signature), []).append(dict(frame, lighting=light))
     duplicates = [
         {"tier": tier, "lighting": light, "size": list(size), "frames": frames}
         for (tier, light, (size, _, _)), frames in groups.items() if len(frames) > 1
     ]
+    # A group spanning multiple cameras and lightings contains at least one pair
+    # differing on both axes. Single-camera weather copies are reported separately.
+    cross_lighting_duplicates = [
+        {"tier": tier, "size": list(size), "frames": frames}
+        for (tier, (size, _, _)), frames in tier_groups.items()
+        if len({frame["camera"] for frame in frames}) > 1
+        and len({frame["lighting"] for frame in frames}) > 1
+    ]
     return {
-        "verdict": "FAIL" if duplicates else "PASS",
-        "rule": "different required cameras must have different frames within each tier and lighting "
+        "verdict": "FAIL" if duplicates or cross_lighting_duplicates else "PASS",
+        "rule": "different required cameras must have different frames within each tier "
                 "(native dimensions and RGB samples)",
         "frames_checked": len(signatures),
         "duplicates": duplicates,
+        "cross_lighting_duplicates": cross_lighting_duplicates,
     }
 
 
@@ -1218,6 +1231,14 @@ def write_md(res: dict, out: Path):
                 frames = ", ".join(f"`{frame['camera']}` (`{frame['path']}`)" for frame in group["frames"])
                 L.append(f"- FAIL `{group['tier']}-{group['lighting']}`: identical RGB pixels "
                          f"({width} × {height}) across cameras {frames}.")
+            for group in c["cross_lighting_duplicates"]:
+                width, height = group["size"]
+                frames = ", ".join(
+                    f"`{frame['camera']}` / `{frame['lighting']}` (`{frame['path']}`)"
+                    for frame in group["frames"]
+                )
+                L.append(f"- FAIL `{group['tier']}`: identical RGB pixels "
+                         f"({width} × {height}) across cameras and lightings {frames}.")
         elif k == "phone_apk_identity":
             for conflict in c["conflicts"]:
                 hashes = ", ".join(f"`{sha256}`" for sha256 in conflict["sha256"])

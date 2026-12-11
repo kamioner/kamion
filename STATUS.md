@@ -6973,3 +6973,21 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Sondy CLI High clear i overcast spełniły oczekiwania 20/20 przed i 20/20 po. W poprawnym przypadku BOM zgodne 8/8 SHA-256 z kontrolą. Po 12 odrzuconych ponowieniach zachowano 24/24 skróty opublikowanych JPEG.
 - Obejrzano cztery PNG przed i po. Centralna kopia ma potwierdzone 219/219 SHA-256 i 13/13 odsyłaczy raportu. Świeże Unity #12 pozostaje UNVERIFIED. Kafle do odświeżenia: brak.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b974-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b974-s25` i visual-qa High clear/overcast według raportu.
+
+### codex-b975-s25
+- Raport rundy 294, HANDOVER, raporty centralne, kod i ADR 0103 potwierdzają otwarte B-975. Obecne kontrole porównują kamery w jednej pogodzie albo obie pogody jednej kamery.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r294-s25/proba.py' --archive 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r209-s25/dowody/gate3/kontrola' --output artifacts/codex-b975-s25/dowody/przed`.
+- Sonda na archiwalnym High odtworzyła 3/3 błędne PASS przy 4/4 dostarczonych plikach i 2/2 parach. Obie wcześniej obsługiwane kopie dały FAIL.
+- Następny krok po wdrożeniu i dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3/test_editor_renders.py -k cross_lighting`.
+- Walidacja wykrywa wspólne natywne RGB i wymiary dla różnych kamer i warunków oświetlenia w jednym tierze. Regresja CLI 9/9 obejmuje kryjące RGBA, RGB16 i kontrolę paneli. ADR 0103 opisuje pole JSON.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Zestaw Gate 3 i cztery bramki budżetowe GIS zakończyły się kodem 0: 662 zaliczone, 6 pominiętych.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`.
+- Audio przez skrypt rundy 16 zaliczyło 726/726 z jednym ostrzeżeniem Welcha, kod 0.
+- Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+- Perf z katalogu tools/perf zaliczyło 298/298, kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r294-s25/proba.py' --archive 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r209-s25/dowody/gate3/kontrola' --output artifacts/codex-b975-s25/dowody/po --expect corrected`.
+- Sonda High clear/overcast po zmianie zwróciła FAIL dla 3/3 błędnych wariantów. JSON i Markdown wykazały 1/1/2 grupy. Wszystkie 12/12 plansz zachowały SHA-256, 4/4 ekspozycje i 2/2 pary w każdej próbie.
+- Następny krok: `Get-Content artifacts/codex-b975-s25/dowody/porownanie.log`, obejrzenie PNG i publikacja WYNIKI.md w katalogu artefaktów.
+- Obejrzano cztery porównania High clear/overcast i oba wycinki paneli. Raport oraz dowody opublikowano centralnie. Zweryfikowano 171/171 SHA-256 i 17/17 odsyłaczy. Świeże Unity i player #12: UNVERIFIED. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b975-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b975-s25` i kontrola High clear/overcast według raportu.

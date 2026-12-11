@@ -153,6 +153,13 @@ lighting, dimensions, camera IDs and relative paths. Matching frames across
 tiers are allowed. The presence counts and comparison sheets still include
 the duplicate renders.
 
+The report also fails when a group with the same native dimensions and RGB
+samples spans multiple camera IDs and multiple lightings in one tier. JSON
+records these groups in `unique_editor_frames.cross_lighting_duplicates`.
+JSON and Markdown list each group's tier, dimensions, and each frame's camera,
+lighting, and relative path. The frames retain their panels and remain in the
+presence, exposure, and weather-pair measurements.
+
 ## Licences, coverage and consequences
 
 Every photo is recorded in `docs/refs/sbs-gate3-attribution.md`, linked by LICENSES
