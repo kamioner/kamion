@@ -20,3 +20,5 @@
 
 - Bazowa kamera Boot `boot-eye-level` dała dwie czytelne klatki 1920×1080 High. Obejrzano obie. Widoczne szachownica, bryły wzorcowe i cienie. Scena kontrolna Boot nie pokazuje menu ani miejsca startu jazdy. Przywrócono poprawiony BootMenu oraz bazowe QualitySettings.
 - Następny krok. `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter StartMenuFlowTests`.
+
+- Wznowienie po scaleniu main w 32d204004. Bramki GIS w budzety.log. Dalej: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter StartMenuFlowTests
