@@ -10,6 +10,7 @@ from shapely.geometry import LineString, box
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/worldgen"))
 import osm_extract
+import roadgraph
 from sources import sha256_of
 
 RID = "bialystok-dojlidy-stoczni"
@@ -74,7 +75,22 @@ def main():
         missing_ortho = int((dataset.dataset_mask() == 0).sum())
         assert missing_ortho == 0
 
-    landuse = osm_extract.load_layers()["landuse"]
+    osm = osm_extract.load_layers()
+    layer = osm["roads"]
+    local_roads = layer[layer.geometry.intersects(TILE)]
+    west, south, east, north = BOUNDS
+    sides = {"W": [(west, south), (west, north)], "E": [(east, south), (east, north)],
+             "S": [(west, south), (east, south)], "N": [(west, north), (east, north)]}
+    osm_crossings = {}
+    for side, ends in sides.items():
+        border = LineString(ends)
+        osm_crossings[side] = [
+            {"way": row.osm_id, "class": row.highway, "name": row.name,
+             "geometry": row.geometry.intersection(border).wkt,
+             "drivable_class": row.highway in roadgraph.DRIVABLE}
+            for row in local_roads[local_roads.geometry.intersects(border)].itertuples()
+        ]
+    landuse = osm["landuse"]
     site = landuse[(landuse.osm_type == "way") & (landuse.osm_id == 197347294)].geometry.iloc[0].intersection(TILE)
     nearby = []
     for edge in edges:
@@ -98,6 +114,7 @@ def main():
         "graph": {"nodes": len(nodes), "edges": len(edges), "length_m": round(sum(e["length_m"] for e in edges), 2)},
         "buildings": {"count": len(buildings), "height_sources": Counter(b["properties"]["height_source"] for b in buildings)},
         "boundary": boundary_edges(nodes, edges),
+        "osm_boundary": osm_crossings,
         "industrial_candidate": {"status": "UNVERIFIED", "way": 197347294,
                                  "area_tile_m2": round(site.area, 2),
                                  "edges_up_to_35_m": sorted(nearby, key=lambda e: e["distance_m"])},
@@ -123,5 +140,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
