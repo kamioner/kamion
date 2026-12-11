@@ -1,0 +1,5 @@
+# B-175 · STATUS
+
+- Baza worktree d7658c7eb99fa26de52856312e213201273e027a. Bieżący przy sprawdzeniu main d4cd9185c8afcb26e613f6ff9dd264ded44d02ee nie zawierał nowszych zmian w trzech plikach zadania. Ostatnia zmiana WorldStreamer to 2bdb2ef41.
+- Przeczytano zasady, triage i ADR 0235/0273. Worktree ma Boot i DrivingLab, bez zaimportowanych scen DK65. Wykonam próbę kolejki na Boot, a test pary DK65 będzie warunkowy.
+- Następna komenda pod slotem heavy `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter Game.Tests.WorldStreamingPlayModeTests`.
