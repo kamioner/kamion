@@ -7167,3 +7167,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Przed budową porównano grafy PBF na granicach: W 12/12, E 7/7 i S 14/14 identycznych portali oraz kierunków, N cztery przecięcia niższych klas. Zachowano oryginalne współrzędne łączenia z szwy.csv dla zgodności z sąsiadami. Wymiar osi ronda z OSM 15,722 m.
 - Następny krok: oczekujący `pwsh -NoProfile -File artifacts/dw676-suprasl-02/run-offline.ps1 -Step world`, potem `pwsh -NoProfile -File artifacts/dw676-suprasl-02/run-offline.ps1 -Step qa`.
+
+- Obejrzano cztery PNG GIS. DW676 przebiega spójnie od W do E. Automatyczna maska jezdni na odcinku 674080046 dała 14,1 m i przesunięcie -4,62 m dla dwóch pasów. Kadr pod kontrolę z GLB bez przesuwania osi na podstawie maski. Dodano kadry dwóch dalszych rond.
+- Slot heavy przydzielony, `--check-route` OK (20 węzłów). Następny krok po zakończeniu bieżącego procesu: `pwsh -NoProfile -File artifacts/dw676-suprasl-02/run-offline.ps1 -Step review`.
