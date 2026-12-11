@@ -22,3 +22,5 @@
 - Następna komenda odbiorowa to `Import-Csv artifacts/codex-game-triage-s25/s25-paliwo-na-limiterze/smoke-after/limiter-telemetry.log` po zakończeniu bieżącego testu.
 - Oba przebiegi testowego panelu przeszły. Telemetria ma 500 zgodnych próbek stanu, przyrost przy odcięciu 0,000746667 → 0 l w 1,12 s. Obejrzano oba PNG, niezależna ocena panelu PASS. Slot heavy zwolniony, tymczasowa próba usunięta z pliku testów.
 - Następna komenda dla lidera po zapewnieniu prefabu i zajęciu slotu to `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting clear -Cameras cab-dash -Width 960 -Height 540 -OutputDir artifacts/codex-game-triage-s25/s25-paliwo-na-limiterze/vqa-integration-clear`. Następnie analogicznie dla overcast oraz przejazd playera z telemetrią.
+- Dowody zweryfikowano sumami plików w obu katalogach odbiorczych. Zakres zmian ogranicza się do dwóch plików C# oraz dowodów zadania.
+- Następna komenda odbiorowa po udostępnieniu prefabu to `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-paliwo-na-limiterze` przed powtórzeniem Visual QA.
