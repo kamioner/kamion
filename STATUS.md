@@ -7149,7 +7149,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Opublikowano raport, 15 zleceń i dowody w głównym katalogu artefaktów. SHA-256 kopii zgodne w 20/20 plikach. Zmiany obejmują wyłącznie dokumentację zadania i dowody. Świeże VQA i wyniki playera są bramkami wykonawców oraz lidera.
 - Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-game-triage-s25/WYNIKI.md'`; po zamknięciu odbioru #12 rozdzielić 15 zleceń na osobne worktree.
-# codex-b993-s25
+
+## codex-b993-s25
 
 - B-993 otwarte na gałęzi zadania. Jedyny raport z tym ID (runda 305) dokumentuje reprodukcję. `HANDOVER.md` odsyła do rundy, a kod nadal przekazuje wielokrotne dopasowanie do plansz.
 - Następny krok: `rg -n -e phone_matches -e phone_cameras -e unique_phone_frames scripts/gate3_evidence.py tests/gate3`
@@ -7157,4 +7158,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`
 - Sonda zakończyła 14 prób poprawnym wynikiem. Obejrzano PNG High clear i overcast. Wspólny kadr daje 1/3 i kod 1, osobne kadry dają 3/3 i kod 0.
 - Następny krok: `Get-Content artifacts/codex-b993-s25/pytest.log -Tail 10`
-
+- Gate 3 i cztery bramki GIS zakończone kodem 0. 720 zaliczonych, 6 pominiętych (host POSIX), 830,60 s. Unity i generatory świata nieuruchamiane. Kafle do odświeżenia: 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b993-s25/WYNIKI.md'`
