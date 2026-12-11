@@ -8,3 +8,6 @@
 
 - Zmiana ogranicza translację do wartości action w obiektach tablicy bindings. Próba .NET: 7/7, w tym literały, zagnieżdżenie i walidacja w całości; migracja-po.log.
 - Następna komenda (pod slotem heavy, po próbie bazowej): pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StartupPersistenceTests
+
+- Cztery bramki budżetowe uruchomione przez wgpy.cmd: 77 zaliczonych, 0 nieudanych, 188,51 s. Próba bazowa Unity zajęła slot heavy i jest w pierwszym imporcie Win64.
+- Następna komenda (pod slotem heavy, po próbie bazowej): pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StartupPersistenceTests
