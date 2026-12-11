@@ -7163,3 +7163,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Staging skopiował i ponownie zweryfikował 15 plików (605046035 B). Katalogi derived, gugik i osm w worktree są fizyczne. Przypięto NMT 2025.
 - Następny krok: `$env:KAMION_OFFLINE='1'; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/wave_inputs.py artifacts/bialystok-skorupy/wejscia --tiles bialystok-skorupy --write; & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -B tools/worldgen/build_region.py --region bialystok-skorupy --offline-index`.
+- Wznowienie. Lokalne indeksy różnią się zapisem strefy czasu. Następnie `git merge main`.
