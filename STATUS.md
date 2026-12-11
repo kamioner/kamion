@@ -7128,3 +7128,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły, rundę 303 i ADR 0080. Raporty, HANDOVER i historia nie wykazały wdrożenia B-990. Kod kieruje każdy tryb poza `frames` do skanu.
 - Następny krok po przygotowaniu sondy: `pwsh -NoProfile -File artifacts/codex-b990-s25/proba.ps1 -Etap przed`.
+
+- Krok 2. Próba bazowa potwierdziła 24/24 oczekiwane kody, w tym 12 nieprawidłowych sukcesów. Obejrzano plansze High clear i overcast.
+- Następny krok po wdrożeniu parsera: `pwsh -NoProfile -File artifacts/codex-b990-s25/proba.ps1 -Etap po`.
