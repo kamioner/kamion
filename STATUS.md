@@ -7113,3 +7113,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Obejrzano obie plansze B-985 oraz archiwalne High clear i overcast. Sprawdzono zgodność 3/3 kompletów metryk kontrolnych oraz 6/6 diagnoz w stderr, JSON i Markdown. Raport i dowody skopiowano do centralnych artefaktów i zweryfikowano skróty kopii oraz odsyłacze.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b985-s25`, potem próba na zachowanym śladzie High/60 według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-b988-s25 · licznik zapisanych ujęć Gate 3
+
+- Krok 1. Przeczytano zasady, raport rundy 302 i ADR 0246. Kod, historia, HANDOVER i raporty potwierdzają otwarte B-988. Runner zapisuje `captured`, a `verify` sprawdza dotąd licznik DONE i listę plików.
+- Następny krok po przygotowaniu sondy: `pwsh -NoProfile -File artifacts/codex-b988-s25/proba.ps1 -Etap przed`.
