@@ -1,8 +1,17 @@
 """B-141. Modern loft body.py, geom.py, a6_export.frames, cab-driver."""
 from math import *
 import numpy as np
+import sys
+import re
 from pathlib import Path
 out = Path(__file__).parent
+before = '--before' in sys.argv
+if not before:
+    shader = Path('game/Assets/_Project/Rendering/Shaders/TruckGlass.shader').read_text(encoding='utf8')
+    assert '_WetWiperLeftBlade, refill, true)' in shader
+    assert '_WetWiperRightBlade, refill, false)' in shader
+    linear, quadratic = map(float, re.search(r'outer \+= u \* \(([\d.]+) \+ ([\d.]+) \* u\)', shader).groups())
+    corner, width = map(float, re.search(r'end \+= ([\d.]+) \* blade.w \* smoothstep\(blade.z, blade.z \+ ([\d.]+), r2\)', shader).groups())
 eye = np.array([-.55,.45,2.50])
 def front(x,z,h=0):
     r=np.interp(z,[1.84,1.925,3.14],[.38,.36,.34])
@@ -74,16 +83,37 @@ for side,x,sweep in [('L',-1,72),('R',-.08,95)]:
             z=np.clip(x,0,1)
             return z*z*(3-2*z)
         limit=B@B
+        end=sweep
+        if side=='L' and not before:
+            u=np.clip(angle/sweep,0,1)
+            limit=limit+u*(linear+quadratic*u)
+            end=end+corner*smooth((r2-B@B)/width)
         phase=acos(1-2*f)/(2*pi)
         crossing=np.arccos(1-2*np.clip(angle/sweep,0,1))/(2*pi)
         # Park immediately after return, otherwise outbound in Fast, full rain.
         clear=1-.55*.8*crossing if f==0 else smooth(1+(sweep*f-np.clip(angle,0,sweep))/2)*(1-.55*.8*np.maximum(0,phase-crossing))
-        mask=smooth(.5+(limit-r2)/.036)*smooth(.5+angle/4)*smooth(.5+(sweep-angle)/4)*clear
+        mask=smooth(.5+(limit-r2)/.036)*smooth(.5+angle/4)*smooth(.5+(end-angle)/4)*clear
         inside=mask>=.5
         dist=np.hypot(i,j)[inside!=inside[160,160]].min()
         print('signed px',-dist if inside[160,160] else dist)
         rgb=np.stack([mask*150,60+mask*155,90+mask*150],axis=-1)
+        # Show both edges of the last rubber span (body.wiper_blade, foot).
+        edges=[]
+        for d in [.675,.88]:
+            centre,normal=front(x+d,2.031+.016*d/.86)
+            tangent=frame.T@(blade(min(.88,d+.205))-blade(d-.205))
+            g=np.cross(normal,tangent)
+            g*=copysign(.012/np.linalg.norm(g),g[2])
+            edges.append([pixel(pivot+frame.T@rot@frame@(centre+.004*normal+sign*g-pivot))-pixel(pt)
+                          for sign in (-1,1)])
+        for p0,p1 in [*zip(*edges),edges[1]]:
+            delta=p1-p0
+            frac=np.clip(((i-p0[0])*delta[0]+(j-p0[1])*delta[1])/(delta@delta),0,1)
+            rgb[np.hypot(i-p0[0]-frac*delta[0],j-p0[1]-frac*delta[1])<.55]=[255,218,87]
+        col,row=np.rint(160+2*np.linspace(*edges[1],101)).astype(int).T
+        print('foot min',mask[row,col].min(), 'edge angles',angle[row,col][::100])
+        if side=='L' and f==1 and not before:
+            assert mask[row,col].min() >= .5, 'left reversal outside 50% contour'
         rgb[abs(np.hypot(i,j)-3)<.5]=[255,90,30]
         with (out/f'{side}{int(2*f)}.ppm').open('wb') as file:
             file.write(b'P6\n320 320\n255\n'+rgb.astype('uint8').tobytes())
-
