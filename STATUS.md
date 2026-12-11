@@ -7009,3 +7009,23 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -v -p no:cacheprovider tests/gate3/test_frame_exposure.py -k 'unmatched and (missing-iend or iend-crc)'` i publikacja reprezentatywnych raportów.
 - Regresja zrzutu bez dopasowania zaliczyła 4/4 prób, w tym oba ponowienia po PASS. WYNIKI.md z planszami przed i po oraz raporty zapisano centralnie. Zweryfikowano 191/191 SHA-256 i 18/18 odsyłaczy. Świeże Unity i player #12 pozostają UNVERIFIED. Kafle do odświeżenia: 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b976-s25/WYNIKI.md' -Encoding utf8`, `git merge --no-ff codex-b976-s25` i kontrola High clear/overcast według raportu.
+
+### codex-b978-s25
+- Przegląd HANDOVER, raportów centralnych i historii png_opacity potwierdził otwarte B-978. ADR 0060 opisuje istniejącą bramkę N-2, a runda 296 dokumentuje 4 błędnie przyjęte kadry G2/G4.
+- Następny krok: `git diff -- tests/scripts/test_dark_accents.py` po dodaniu prób z kluczem trafionym, nieużywanym i zamaskowanym.
+- Regresja CLI przed poprawką: 5 niezaliczonych, 9 zaliczonych. Błędy obejmują trafione niezerowe klucze G2/G4 oraz maskowanie nadmiarowych bitów w G1.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py -k grayscale_packed_transparency` po zmianie png_opacity.
+- Sonda na archiwalnym High clear/overcast odtworzyła 4/4 fałszywe zaliczenia z rundy 296 i 4/4 z nadmiarowymi bitami klucza. Łącznie 24/24 przebiegi zgodne z oczekiwanym stanem przed zmianą.
+- Następny krok: `git diff -- scripts/png_opacity.py` po dopasowaniu klucza do próbek odczytanych przez Pillow.
+- Wspólny odczyt krycia maskuje surowy klucz tRNS przed porównaniem z G1 lub przeskalowanymi próbkami G2/G4. Odczyt surowego pola zachowuje najmłodszy bit w G1, gdzie Pillow sprowadza każdy niezerowy klucz do 255. Regresja CLI 14/14, ADR 0060 uzupełniony.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b978-s25/proba.py --central C:/Users/matma/Documents/Claude/kamion --output artifacts/codex-b978-s25/dowody/po --phase po`.
+- Obejrzano plansze PNG High clear i overcast. W obu pogodach 4/4 pierwotnych wadliwych prób oraz 4/4 wariantów ze starszymi bitami zmieniło wynik z 0 / complete / 2+2 na 2 / incomplete / 2+1. RGB identyczne przed/po w 24/24 parach, pomiary drugiej kamery zgodne.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py tests/scripts/test_png_structure.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` wraz z pozostałymi testami konsumentów png_opacity.
+- Rozszerzone testy PNG, Gate 3, konsumentów png_opacity oraz cztery bramki GIS zakończyły się kodem 0: 1892 zaliczone, 6 pominiętych (635,70 s).
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`.
+- Audio przez skrypt rundy 16 zakończyło się kodem 0: 726 zaliczonych (197,27 s). Welch zgłosił jedno ostrzeżenie o skróceniu okna dla krótkiej próbki testowej.
+- Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+- Perf z katalogu `tools/perf` zakończyło się kodem 0: 298 zaliczonych (31,13 s).
+- Następny krok: `robocopy artifacts/codex-b978-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b978-s25 /E` oraz sprawdzenie skrótów i odsyłaczy raportu.
+- WYNIKI.md, sonda, obejrzane plansze High clear/overcast i pełne dowody są w katalogu centralnym. Zgodne SHA-256 207/207 plików i cele 14/14 lokalnych odsyłaczy. Odbiór Unity #12 UNVERIFIED, kafle do odświeżenia 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b978-s25/WYNIKI.md' -Encoding utf8`, integracja `git merge --no-ff codex-b978-s25` i kontrola High clear/overcast zgodnie z raportem.

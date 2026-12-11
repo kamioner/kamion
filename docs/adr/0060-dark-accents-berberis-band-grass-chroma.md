@@ -318,3 +318,12 @@ sprawdzane przed regułą typu koloru. W porównaniu N-2 odrzucony kadr
 trafia do `sets[].errors` i na stderr z ID kamery oraz przyczyną.
 Raport zawiera metryki zdrowych kadrów i stan `incomplete`, a CLI
 zwraca kod 2. [Specyfikacja PNG §11.2.2](https://www.w3.org/TR/png-3/#11PLTE)
+
+## Aneks B-978 · klucz przezroczystości w skali szarości
+
+Dla 1-, 2- i 4-bitowego PNG w skali szarości wspólny odczyt krycia
+zachowuje w kluczu `tRNS` tyle najmłodszych bitów, ile wskazuje `IHDR`.
+Dla próbek G2 i G4 klucz jest następnie skalowany do tej samej wartości L8,
+którą Pillow zwraca dla odpowiadającej próbki. G1 porównuje wartości 0 i 1.
+Trafienie odrzuca kadr w N-2 zgodnie z B-715. Przy kluczu bez trafień
+N-2 mierzy kadr w zwykłym trybie. [Specyfikacja PNG §11.3.1.1](https://www.w3.org/TR/png-3/#11tRNS)

@@ -627,6 +627,57 @@ def test_compare_requires_effective_opacity_at_native_size(
 
 
 @pytest.mark.parametrize(
+    "depth,sample,key,rejected",
+    [
+        (1, 0, 0, True),
+        (1, 1, 1, True),
+        (1, 1, 0, False),
+        (1, 0, 0xFFFE, True),
+        (2, 1, None, False),
+        (2, 1, 1, True),
+        (2, 1, 0xFEA1, True),
+        (2, 1, 0xFEA2, False),
+        (2, 0, 0, True),
+        (4, 7, None, False),
+        (4, 7, 7, True),
+        (4, 7, 0xFEA7, True),
+        (4, 7, 0xFEA8, False),
+        (4, 0, 0, True),
+    ],
+)
+def test_compare_grayscale_packed_transparency(tmp_path, depth, sample, key, rejected):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    baseline, candidate = (tmp_path / name for name in ("baseline", "candidate"))
+    header = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, depth, 0, 0, 0, 0))
+    data = chunk(b"IDAT", zlib.compress(bytes([0, sample << (8 - depth)]))) + chunk(b"IEND", b"")
+    for folder, color_key in ((baseline, None), (candidate, key)):
+        folder.mkdir()
+        trns = b"" if color_key is None else chunk(b"tRNS", struct.pack(">H", color_key))
+        (folder / "edge-a.png").write_bytes(header + trns + data)
+        Image.new("RGB", (1, 1), (64, 128, 32)).save(folder / "edge-b.png")
+
+    output = tmp_path / "report.json"
+    command = [sys.executable, "-X", "utf8", "-B", str(SCRIPT), "--compare",
+               str(baseline), str(candidate), "--json", str(output)]
+    result = subprocess.run(command, capture_output=True, encoding="utf-8", check=False)
+    assert result.returncode == (2 if rejected else 0)
+    report = json.loads(output.read_bytes(), parse_constant=reject_nonfinite)
+    assert report["comparison"]["status"] == ("incomplete" if rejected else "complete")
+    before, after = report["sets"]
+    assert before["n"] == 2
+    assert after["n"] == (1 if rejected else 2)
+    assert before["frames"]["edge-b"] == after["frames"]["edge-b"]
+    if rejected:
+        assert [error["camera_id"] for error in after["errors"]] == ["edge-a"]
+        assert "edge-a.png: ValueError: frame contains transparent or translucent pixels" in result.stderr
+    else:
+        assert result.stderr == ""
+        assert before["frames"] == after["frames"]
+
+
+@pytest.mark.parametrize(
     "color_type,samples,color_key,rejected",
     [
         (6, (100, 200, 300, 65534), None, True),
