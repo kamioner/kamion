@@ -1,2 +1,9 @@
-# ADR 0366. Geometria i ograniczenia z przypiętych źródeł.
-overrides: []
+# ADR 0366
+overrides:
+  - id: piaski-sand-679731791
+    kind: cycleway
+    target: {osm_way: [679731791]}
+    build: false
+    reason: "OSM footway:surface=sand, cycleway:surface=asphalt. Generator emituje pusty materiał dla pieszych. Pomiń parę do czasu rozdzielenia powierzchni."
+    confidence: high
+    verify: none

@@ -1,0 +1,26 @@
+[world  360.4s] pass 1: deck nodes 174, NMT nodes replaced under decks 251
+[world 2399.7s] plots planned: 331, kerb drops 185
+[world 2635.6s] house-street kerbs 0.1 m: 36 chains, 9204 m of kerb
+[world 2635.7s] cycle track kerb drops: 148
+[world 2989.0s] kerb drops applied: 333
+[world 2989.0s] network: 1115 chains, 462 junctions
+[world 3022.0s] markings {'P-1 centre line': 63, 'P-10 crossing': 244, 'P-10 crossing in junction': 152, 'P-11 cycle crossing': 53, 'P-11 cycle crossing in junction': 39, 'P-1 lane line': 398, 'P-8 skipped (off carriageway)': 162, 'P-8 arrow': 130, 'P-4 double centre line': 5, 'P-8 skipped (lane too narrow)': 20, 'P-8 skipped (lanes continue)': 23, 'P-13': 27, 'P-14': 96, 'P-12': 2}
+[world 3029.3s] decals {'patches': 1185, 'oil': 926, 'gullies': 1687, 'seal_cracks': {'transverse': 1240, 'longitudinal': 573, 'tris': 25076}}
+[world 3029.6s] markings clipped to the tile box {'clipped': 11, 'dropped': 12}
+[world 3029.8s] seam-end chains clipped to the tile box {'clipped': 216, 'dropped': 258}
+[world 3136.8s] streetscape: road footprint polygon 495183 m2
+[world 3330.9s] buildings {'shed': 310, 'office': 389, 'house': 445, 'block': 272, 'hall': 26, 'roof': 41} docks 0
+[world 3556.3s] paved 1498 areas {'cycle_asphalt': 19646, 'sidewalk_paving': 53793, 'cycle_red': 974, 'path_asphalt': 41335, None: 16, 'yard_paving': 90058, 'yard_asphalt': 105222, 'yard_gravel': 30380, 'yard_behaton': 13220, 'yard_slabs': 4103, 'yard_concrete': 8328, 'sidewalk_slabs': 4398}
+[world 3747.3s] cycleways {'ways': 91, 'built': 73, 'skipped': {'shared': 18, 'unpaved': 0, 'override': 0}, 'planned_m2': 29284, 'by_kind': {'ddr': 36, 'segregated': 37}, 'length_m': 8992.5, 'overrides_stale': [], 'overrides_applied': [], 'divider_m': 2908.2, 'centre_line_m': 1873.4, 'edge_line_m': 3018.8, 'p23': 104, 'p23_off_surface': 1}
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-piaski-s25\artifacts\bialystok-piaski\offline/tools/worldgen/roads/build_world.py", line 1939, in <module>
+    main()
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-piaski-s25\artifacts\bialystok-piaski\offline/tools/worldgen/roads/build_world.py", line 1935, in main
+    build(a.region, route_graph=not a.no_route_graph, refresh_restrictions=a.refresh_restrictions)
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-piaski-s25\artifacts\bialystok-piaski\offline/tools/worldgen/roads/build_world.py", line 1136, in build
+    st = SS.run(w, road_z, rmask, deck, deck_mask, thick, log)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-piaski-s25\artifacts\bialystok-piaski\offline\tools\worldgen\streetscape\stage.py", line 425, in run
+    p for p in w.buf.parts if p.mat.startswith("sidewalk_")
+                              ^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'startswith'

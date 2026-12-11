@@ -7257,3 +7257,4 @@ Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/build-world.ps1
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 Piaski 0366 — scalono main, zachowano oba dzienniki. Dalej: pwsh -File artifacts/bialystok-piaski/build-world.ps1
 Piaski 0366 — check-route OK, 25 węzłów. Obejrzano orto-graf, odrzucono prywatny wjazd. Budowa w kolejce. Dalej: Get-Content artifacts/bialystok-piaski/run.log -Tail 10
+Piaski 0366 — eksport 1099 punktów, 77/77. Awaria None na piasku, lokalny wyjątek 679731791. Dalej: pwsh -File artifacts/bialystok-piaski/build-world.ps1

@@ -11,3 +11,7 @@ Trasa kontrolna S → W prowadzi od 11 Listopada przez Zwierzyniecką i rondo No
 Odrzucamy automatyczne zlecenie na poligonie 389182333. Na ortofoto widać zabudowę i wąski dojazd. Z drogi serwisowej 42993684 dojazd prowadzi do 389107264 i 389107253 z access=private według OSM API z 11.12.2026. Lokalny promień okręgu przez trzy punkty osi 389107253 spada do 4,00 m. Obwiednia zestawu i zgoda na wjazd UNVERIFIED. Bez ręcznego otwierania dostępu.
 
 Dowody w artifacts/bialystok-piaski/ (osm-api-tags.json, route-audit.json, seams-raw.log, orto-graf). Szwy N i W wymagają ponownego pomiaru z sąsiadami. Integrację katalogu i przejazdy Win64 prowadzi lider.
+
+## Wyjątek nawierzchni
+
+OSM 679731791 od [778257.15, 591861.16] do [778255.77, 591870.04]. Wyłączono parę pasów, bo piasek pieszych daje None w paved.collect. Po poprawce generatora pozostawiającej sam asfalt DDR usunąć wyjątek i odbudować kafel.
