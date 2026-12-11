@@ -14,3 +14,6 @@
 
 - Cztery bramki budżetowe GIS: 77 zaliczonych, 0 błędów. Na D: zwolniło się miejsce, trwa ponowienie prób bazowych.
 - Następnie: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting overcast -Cameras lab-surfaces,lab-straight,cab-driver` pod slotem heavy.
+
+- W Unity odtworzono bazę: zmiany wilgotności 0 / 1 / 0,5 / 0 dały stale 1,00 na oznaczonym suchym asfalcie. Mokry asfalt, żwir i brak znacznika zaliczone. Próba hamowania wymagała jawnego Initialize ciągnika w EditMode i została poprawiona.
+- Następnie: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter BrakeOnTaggedAsphalt_RecordsCombinationContacts` pod slotem heavy, po bazowym VQA.

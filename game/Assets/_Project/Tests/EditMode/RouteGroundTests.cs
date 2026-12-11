@@ -160,6 +160,7 @@ namespace Game.Tests
                 var materials = GrayboxMaterials.CreateRuntime();
                 var tractor = GrayboxTractorBuilder.Build(data, null, materials);
                 var trailer = GrayboxTrailerBuilder.Build(data, null, materials);
+                tractor.Initialize(data);
                 trailer.Initialize(data, CargoPreset.Gross40t, tractor.Model.MassProps.Mass);
                 tractor.ConnectTrailer(trailer, true);
                 CombinationPlacement.Tractor(tractor.Model, Vector3.zero, Quaternion.identity, out var tractorPosition, out var tractorRotation);
