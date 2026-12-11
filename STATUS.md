@@ -7123,3 +7123,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `Get-Content artifacts/codex-b987-s25/pytest.log -Tail 30`, zakończyć raport i skopiować dowody do wspólnego katalogu.
 - Krok 4. Odbiór offline zakończony. 281 testów zaliczonych w 138,37 s, w tym wszystkie cztery pliki budżetowe. Raport i dowody w artifacts/codex-b987-s25. Kontrola Unity czeka na lidera po publikacji #12. Kafle do odświeżenia: 0.
 - Następny krok dla lidera: po publikacji #12 `git merge --no-ff codex-b987-s25`, potem wykonać kontrolę Unity opisaną w WYNIKI.md.
+
+## codex-b990-s25 · walidacja CLI metryk oświetlenia
+
+- Krok 1. Przeczytano reguły, rundę 303 i ADR 0080. Raporty, HANDOVER i historia nie wykazały wdrożenia B-990. Kod kieruje każdy tryb poza `frames` do skanu.
+- Następny krok po przygotowaniu sondy: `pwsh -NoProfile -File artifacts/codex-b990-s25/proba.ps1 -Etap przed`.
