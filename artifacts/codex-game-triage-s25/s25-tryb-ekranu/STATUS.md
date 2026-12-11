@@ -20,3 +20,6 @@
 
 - Cztery bramki budżetowe z `wgpy.cmd` są zielone. `77 passed in 241.09s` w `pytest.log`.
 - Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter PcSettingsTests` na poprawce. Slot heavy w kolejce.
+
+- Poprawka w EditMode Win64 `PcSettingsTests`: 36/36, w tym 6 nowych przypadków, kod 0. Dowód `po-editmode.log`.
+- Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting overcast -Width 1920 -Height 1080` i próba buildu gracza w tym samym slocie heavy.
