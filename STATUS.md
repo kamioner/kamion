@@ -7029,3 +7029,21 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `robocopy artifacts/codex-b978-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b978-s25 /E` oraz sprawdzenie skrótów i odsyłaczy raportu.
 - WYNIKI.md, sonda, obejrzane plansze High clear/overcast i pełne dowody są w katalogu centralnym. Zgodne SHA-256 207/207 plików i cele 14/14 lokalnych odsyłaczy. Odbiór Unity #12 UNVERIFIED, kafle do odświeżenia 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b978-s25/WYNIKI.md' -Encoding utf8`, integracja `git merge --no-ff codex-b978-s25` i kontrola High clear/overcast zgodnie z raportem.
+
+### codex-b980-s25
+- Przegląd centralnych WYNIKI.md, HANDOVER, historii kodu i ADR 0111 potwierdził otwarte B-980. Selektor bierze pierwszy wpis kamery w wersji recenzji.
+- Następny krok po dodaniu regresji: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py -k duplicate_recognition`.
+- Regresja przed poprawką odtworzyła 12/12 niepożądanych eksportów, w tym historię w migawce. Każda próba dotarła do zapisu świeżego HTML.
+- Następny krok po walidacji źródeł: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py`.
+- Walidacja wszystkich wersji D51 działa przed przygotowaniem plansz. ADR 0111 opisuje indeksy i zachowanie dotychczasowej publikacji.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Raport SBS i cztery wymagane bramki budżetowe GIS zaliczyły 195/195, kod 0 w 89,16 s. Slot heavy zwolniony.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b980-s25/proba.py 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r292-s25/dowody/sonda/kontrola/sbs-r292' artifacts/codex-b980-s25/dowody/sonda`.
+- Obejrzano cztery PNG High clear/overcast przed i po. CLI dał 18/18 odrzuceń świeżego eksportu oraz 18/18 odrzuceń przy ponowieniu bez zmiany SHA opublikowanych plików. Kontrola 6/6, wszystkie 48 porównań SHA plansz przed i po zgodne.
+- Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
+- Audio przez skrypt rundy 16 zaliczyło 726/726, kod 0 w 211,37 s. Welch zgłosił skrócenie okna dla krótkiej próbki testowej.
+- Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+- Z katalogu tools/perf zaliczono 298/298 testów, kod 0 w 26,23 s.
+- Następny krok: `robocopy artifacts/codex-b980-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b980-s25 /E`, następnie sprawdzenie SHA plików i odsyłaczy raportu.
+- Opublikowano WYNIKI.md, sondę CLI, obejrzane PNG przed i po oraz logi. Po skopiowaniu zgodne SHA-256 157/157 plików zadania i cele 15/15 odsyłaczy. Świeży odbiór #12 UNVERIFIED. Kafle do odświeżenia 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b980-s25/WYNIKI.md' -Encoding utf8`, następnie `git merge --no-ff codex-b980-s25` i kontrola High clear/overcast według raportu.

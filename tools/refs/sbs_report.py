@@ -311,6 +311,22 @@ def recognition_versions(recognition):
     return [recognition,*history]
 
 
+def load_recognition_versions(path):
+    versions = recognition_versions(read(path))
+    for history_index, version in enumerate(versions, start=-1):
+        label = 'current review' if history_index == -1 else f'history[{history_index}]'
+        positions = {}
+        for position, row in enumerate(version.get('assessments', []), start=1):
+            camera = row['camera']
+            if camera in positions:
+                raise ValueError(
+                    f"duplicate recognition camera {camera!r} in {path}, {label}, "
+                    f"assessments#{positions[camera]} and assessments#{position}"
+                )
+            positions[camera] = position
+    return versions
+
+
 def pixel_match(pair,review):
     return bool(review and all(valid_sha(pair.get(key)) and valid_sha(review.get(key)) and review[key]==pair[key]
                                for key in ('render_sha256','comparison_sha256')))
@@ -349,6 +365,18 @@ def build_report(run_paths,outdir,recognition_file=None):
 
 
 def _build_report(paths, outdir, recognition_file, staging):
+    recognition_path = (Path(recognition_file) if recognition_file is not None
+                        else ROOT / 'Data/Regions/bialystok-industrial-c/sbs_recognition.json')
+    if not recognition_path.is_file():
+        raise ValueError('recognition review file required; refusing to hide existing D51 verdict')
+    versions = load_recognition_versions(recognition_path)
+    recognition = versions[0]
+    snapshots = {}
+    for path in paths:
+        snapshot_path = path / 'inputs/sbs_recognition.json'
+        if snapshot_path.is_file():
+            snapshots[run_id(path)] = load_recognition_versions(snapshot_path)[0]
+
     frame_updates=[]
     runs=[collect_run(path, frame_updates, staging) for path in paths]
     time_keys = {run['id']: capture_time_key(run['captured_at_utc']) for run in runs}
@@ -358,11 +386,6 @@ def _build_report(paths, outdir, recognition_file, staging):
     tied = [run['id'] for run in runs if counts[time_keys[run['id']]] > 1]
     chronology = {'status': 'UNDETERMINED' if unknown or tied else 'ORDERED',
                   'unknown_time_runs': unknown, 'tied_time_runs': tied}
-    recognition_path=Path(recognition_file) if recognition_file is not None else ROOT/'Data/Regions/bialystok-industrial-c/sbs_recognition.json'
-    if not recognition_path.is_file():raise ValueError('recognition review file required; refusing to hide existing D51 verdict')
-    recognition=read(recognition_path)
-    versions=recognition_versions(recognition)
-    snapshots={run_id(path):read(path/'inputs/sbs_recognition.json') for path in paths if (path/'inputs/sbs_recognition.json').is_file()}
     for run in runs:
         for state in run['states'].values():
             for pair in state['pairs']:
