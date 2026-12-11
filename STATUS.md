@@ -7104,3 +7104,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Kontrola odczytu odrzuca powtórzenia pola i obiektu także przy --warmup. Dodano regresje publikacji JSON/MD oraz zachowania kontroli i opis wartości domyślnej. Testy rozgrzewki 33 zaliczone. Sonda po zmianie zwróciła INVALID/2 w 6 wariantach.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+
+- Krok 4. Pełne testy PC i cztery testy GIS zakończyły się kodem 0, 929 zaliczonych.
+- Następny krok: `Push-Location tools/perf; & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q; Pop-Location`. Następnie audio przez test-audio.ps1.
