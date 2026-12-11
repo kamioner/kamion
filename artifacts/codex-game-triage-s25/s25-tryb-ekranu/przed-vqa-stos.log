@@ -1,10 +1,10 @@
 --- visual-qa-DrivingLab-20261211-110004.log
 NullReferenceException: Object reference not set to an instance of an object
-  at Game.Editor.Setup.DrivingLabSceneBuilder.PlaceVehiclesForPreview (Game.Vehicle.Runtime.VehicleDataAsset data, UnityEngine.Transform truck, UnityEngine.Transform trailer) [0x00010] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-tryb-ekranu-s25\game\Assets\_Project\Editor\Setup\DrivingLabSceneBuilder.cs:300 
-  at Game.Editor.VisualQA.VisualQaRunner.PrepareDrivingLabPreview () [0x0008b] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-tryb-ekranu-s25\game\Assets\_Project\Editor\VisualQA\VisualQaRunner.cs:42 
+  at Game.Editor.Setup.DrivingLabSceneBuilder.PlaceVehiclesForPreview (Game.Vehicle.Runtime.VehicleDataAsset data, UnityEngine.Transform truck, UnityEngine.Transform trailer) [0x00010] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-tryb-ekranu-s25\game\Assets\_Project\Editor\Setup\DrivingLabSceneBuilder.cs:300
+  at Game.Editor.VisualQA.VisualQaRunner.PrepareDrivingLabPreview () [0x0008b] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-tryb-ekranu-s25\game\Assets\_Project\Editor\VisualQA\VisualQaRunner.cs:42
 VISUALQA_RESULT: FAILED
 --- visual-qa-DrivingLab-20261211-110054.log
 NullReferenceException: Object reference not set to an instance of an object
-  at Game.Editor.Setup.DrivingLabSceneBuilder.PlaceVehiclesForPreview (Game.Vehicle.Runtime.VehicleDataAsset data, UnityEngine.Transform truck, UnityEngine.Transform trailer) [0x00010] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-tryb-ekranu-s25\game\Assets\_Project\Editor\Setup\DrivingLabSceneBuilder.cs:300 
-  at Game.Editor.VisualQA.VisualQaRunner.PrepareDrivingLabPreview () [0x0008b] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-tryb-ekranu-s25\game\Assets\_Project\Editor\VisualQA\VisualQaRunner.cs:42 
+  at Game.Editor.Setup.DrivingLabSceneBuilder.PlaceVehiclesForPreview (Game.Vehicle.Runtime.VehicleDataAsset data, UnityEngine.Transform truck, UnityEngine.Transform trailer) [0x00010] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-tryb-ekranu-s25\game\Assets\_Project\Editor\Setup\DrivingLabSceneBuilder.cs:300
+  at Game.Editor.VisualQA.VisualQaRunner.PrepareDrivingLabPreview () [0x0008b] in C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-tryb-ekranu-s25\game\Assets\_Project\Editor\VisualQA\VisualQaRunner.cs:42
 VISUALQA_RESULT: FAILED
