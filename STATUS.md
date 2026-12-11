@@ -7110,3 +7110,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Perf 298 zaliczonych, audio 726 zaliczonych. Audio zgłosiło jedno ostrzeżenie Welch w teście voice_qa. Oba zestawy zakończyły się kodem 0.
 - Następny krok: `Get-Content artifacts/codex-b985-s25/dowody/{przed,po}/pomiary.json` (oba etapy), obejrzeć PNG i zapisać WYNIKI.md.
+
+- Krok 6. Obejrzano obie plansze B-985 oraz archiwalne High clear i overcast. Sprawdzono zgodność 3/3 kompletów metryk kontrolnych oraz 6/6 diagnoz w stderr, JSON i Markdown. Raport i dowody skopiowano do centralnych artefaktów i zweryfikowano skróty kopii oraz odsyłacze.
+- Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b985-s25`, potem próba na zachowanym śladzie High/60 według WYNIKI.md. Kafle do odświeżenia: 0.
