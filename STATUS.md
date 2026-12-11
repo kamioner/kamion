@@ -7073,3 +7073,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_cameras.py tests/gis/test_sbs_report.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Testy kamer, raportu SBS i cztery bramki budżetowe GIS dały 236/236 w 79,64 s, kod 0. Obejrzano cztery PNG offline High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-backlog-r300-s25/WYNIKI.md -Encoding utf8`, następnie publikacja raportu i weryfikacja skrótów kopii.
+- Opublikowano WYNIKI.md z B-983, B-984, reproduktorem i planszami. Zgodne SHA-256 103/103 opublikowanych plików dowodowych i cele 26/26 odsyłaczy. Unity i generatory świata 0 uruchomień, kafle do odświeżenia 0.
+- Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r300-s25/WYNIKI.md' -Encoding utf8`, potem zlecić B-983 i B-984 według kryteriów raportu.
