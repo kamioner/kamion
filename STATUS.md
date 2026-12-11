@@ -7136,3 +7136,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Końcowa sonda potwierdziła 18 przebiegów. Obejrzano cztery plansze High clear i overcast. Skopiowano raport z dowodami i potwierdzono SHA-256 112 plików. Unity, import i generowanie świata: 0. Kafle do odświeżenia: 0.
 - Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r304-s25/WYNIKI.md'`; po publikacji #12 zlecić B-991 i B-992 według kryteriów w raporcie.
+
+## codex-b992-s25 · B-992
+- Krok 1. Przeczytano zasady, raport rundy 304 i ADR 0240. HANDOVER, raporty i historia kodu potwierdzają otwarte B-992. Selekcja audytu nadal dopuszcza dwa węzły LOD0 o tej samej nazwie.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b992-s25/proba.ps1 -Etap przed` na GLB z rundy 304 i bibliotece repozytorium.
