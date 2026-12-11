@@ -7169,3 +7169,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zweryfikowano rozmiary rastrów, zerowe braki oraz wszystkie SHA z manifestu budowy i SHA rastra ORTO. Spisano 23 przejścia grafu na brzegach, w tym 4 drogi lokalne na wschodzie. Zapisano ADR 0385.
 - Następny krok po otrzymaniu slotu: `wgpy.cmd -B tools/worldgen/roads/build_world.py --region dw676-suprasl-03 --check-route`, następnie `--context --refresh-restrictions`.
+
+- Obejrzano pięć plansz PNG ortofoto–graf. Na zachodzie widać obie jezdnie DW676. Na północnym szwie Karakul oś wypada przy zachodniej stronie widocznej nawierzchni.
+- Następny krok po generacji GLB: `wgpy.cmd -B tools/worldgen/qa/junction_topview.py --region dw676-suprasl-03 --out artifacts/dw676-suprasl-03/junctions`.
