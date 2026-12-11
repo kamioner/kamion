@@ -20,3 +20,6 @@
 
 - VQA bazowe High clear zakończyło się przed renderem. DrivingLab ma brakujący prefab Traktor4x2_TRAKT oraz puste dane w zastępczym obiekcie. Region nie jest zaimportowany. VQA pozostaje UNVERIFIED.
 - Następnie: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter BrakeOnTaggedAsphalt_RecordsCombinationContacts` pod slotem heavy.
+
+- Bazowe hamowanie po poprawieniu testu: 1 próba zaliczona i oczekiwany błąd mokrego asfaltu. Obie drogi i odczyty poszczególnych kół zapisano w baseline-brake.log.
+- Następnie: po połączeniu sygnału pogody z kontaktem uruchomić `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RouteGroundTests` pod slotem heavy.
