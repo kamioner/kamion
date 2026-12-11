@@ -126,3 +126,11 @@ Raport wymaga unikalnych ID kamer osobno w liście `pairs` pliku metryk kwalifik
 Każda lista `assessments` może zawierać tylko jeden wpis na kamerę. Walidacja obejmuje bieżącą recenzję, każdą wersję w `history` oraz recenzję i historię w każdej migawce `inputs/sbs_recognition.json`. Ta sama kamera może mieć osobne oceny w różnych wersjach.
 
 Powtórzenie ID, także w identycznym rekordzie, przerywa eksport kodem 1 przed zmianą publikacji. Komunikat wskazuje plik, bieżącą wersję lub indeks `history` od 0, ID kamery oraz obie pozycje w `assessments` od 1. Dobór oceny według SHA, użycie migawki jako oceny zastępczej i zapisany werdykt D51 zachowują dotychczasowe reguły.
+
+## Wycofywanie plansz przy ponownym eksporcie SBS (B-984)
+
+Odsyłacze PNG z poprzedniego `data.json` w schemacie `kamion/sbs-report/2` określają plansze należące do publikacji. Po walidacji wszystkich przebiegów raport wycofuje plansze bez odsyłacza w nowym eksporcie. Dotyczy to pominiętych przebiegów i stanów, C bez planszy oraz blokad B-806 i B-904. Poprawna plansza diagnostyczna C korzysta ze ścieżki tej samej kamery i stanu.
+
+Eksport zachowuje pliki bez wpisu w poprzednim raporcie. Gdy taki plik zajmuje ścieżkę nowej planszy, eksport zgłasza kolizję. Stary PNG osierocony już przed poprawką ma nieustalone pochodzenie. Dla wcześniejszych publikacji z takim przypadkiem można użyć świeżego katalogu albo ponowić eksport na kopii ostatniej publikacji, która jeszcze zawierała odsyłacz.
+
+Blokada katalogu wyjściowego chroni etap odczytu poprzedniej publikacji i podmiany plików przed równoległym eksportem. Błąd zapisu obsłużony przez proces uruchamia przywracanie plików z katalogu tymczasowego. Po wymuszonym zakończeniu procesu należy sprawdzić zawartość publikacji i stan eksportera przed usunięciem osieroconego pliku `.sbs-report.lock`.
