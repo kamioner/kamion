@@ -12,3 +12,6 @@
 
 - Pełny zestaw `178 passed in 492.61s`. Przeszły `test_budget_0221.py`, `test_typology_0238.py`, `test_world_v31.py` i `test_hero_bridge.py`, a także próby chodników, zebr i znaków. Po braku miejsca na D: log pełnego przebiegu zapisano na C: i skopiowano do worktree po zwolnieniu miejsca.
 - Następny krok `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -` z sondą porównującą profile 3 kafli i NMT oraz P-10 w `knyszyn-w`.
+
+- Pomiar A/B na danych OSM/BDOT10k oraz NMT potwierdził zmianę profili i 3 końców szwu między `knyszyn` a `knyszyn-w`. Na `knyszyn-s` brak zmian profilu w tej próbie. W `knyszyn-w` para D‑42/D‑43 wypada na s=327,5 m, a obie maski zaczynają się przy pierwszej stacji wewnątrz (s=327,722 m).
+- Następny krok w przebiegu lidera po zwolnieniu #12 i zajęciu slotu heavy `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' tools/worldgen/roads/build_world.py --region knyszyn-w`. Następnie przebudować też `knyszyn`, zaimportować oba kafle i przeprowadzić odbiór A/B zgodnie z WYNIKI.md.
