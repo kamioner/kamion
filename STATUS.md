@@ -7146,3 +7146,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 3. Obejrzano PNG High clear i overcast. Testy Gate 3 i czterech bramek GIS: 714 zaliczonych, 6 pominiętych (wrapper na POSIX), kod 0.
 - Następny krok: `Get-Content artifacts/codex-backlog-r305-s25/WYNIKI.md`, skopiować raport i dowody do centralnych artefaktów i sprawdzić SHA-256.
+
+- Krok 4. Przekazano raport WYNIKI.md, sondę i dowody do centralnych artefaktów. Potwierdzono SHA-256 135 plików. Unity, import i generatory świata: 0. Kafle do odświeżenia: 0.
+- Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r305-s25/WYNIKI.md'`. Po publikacji #12 zlecić B-993 według kryteriów w raporcie.
