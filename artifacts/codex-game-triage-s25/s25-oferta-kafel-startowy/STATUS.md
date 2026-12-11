@@ -15,3 +15,6 @@
 
 - Wspólny warunek kwalifikacji opiera się na `Graph.IndexOf` i bieżącej fladze `Policy.IsUnavailable`. Cztery przypadki EditMode obejmują start, odległy kafel, region spoza grafu i źródło sesji wraz z utratą dostępności.
 - Następne komendy pod slotem heavy: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter Game.Tests.CargoOfferAvailabilityTests`, potem `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter Game.Tests.NavTripTests`.
+
+- EditMode Win64: 4/4 PASS. Policy odrzuca utracony kafel także wtedy, gdy źródło sesji wcześniej zgłosiło jego dostępność.
+- Następna komenda po trwającym PlayMode: `Get-Content artifacts/codex-game-triage-s25/s25-oferta-kafel-startowy/unity-po-play.log -Tail 30`.
