@@ -6,3 +6,4 @@
 
 - Wznowiono od `122bf804d` po decyzji lidera. Dodano regresję z próbkami z rzeczywistego trackera na syntetycznej trasie 2 km, ze stałą pinezką. Lokalny projekt ma sceny Boot i DrivingLab, bez importu korytarza.
 - Następny krok po zwolnieniu slotu: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter FullMapEtaTests` na kodzie bazowym.
+- Próba EditMode używa refleksji również do sprzątania EventSystem, zgodnie z zależnościami asmdef. Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter FullMapEtaTests`.

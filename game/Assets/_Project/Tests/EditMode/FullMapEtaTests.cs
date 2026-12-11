@@ -3,7 +3,6 @@ using System.Reflection;
 using Game.Core.Navigation;
 using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using Object = UnityEngine.Object;
 
 namespace Game.Tests
@@ -12,7 +11,7 @@ namespace Game.Tests
     {
         const BindingFlags Instance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         GameObject m_Host;
-        EventSystem m_ExistingEvents;
+        Component m_AddedEvents;
         Component m_Nav, m_Map, m_Sub;
         RoutePath m_Path;
 
@@ -24,7 +23,8 @@ namespace Game.Tests
             Type mapType = Type.GetType("Game.UI.Navigation.FullMapView, Game.UI", true);
             Type tripType = Type.GetType("Game.UI.Navigation.NavTrip, Game.UI", true);
             Type dataType = Type.GetType("Game.UI.Navigation.NavTripData, Game.UI", true);
-            m_ExistingEvents = Object.FindAnyObjectByType<EventSystem>();
+            Type eventType = Type.GetType("UnityEngine.EventSystems.EventSystem, Unity.ugui", true);
+            var existingEvents = Object.FindAnyObjectByType(eventType);
             m_Host = new GameObject("FullMapEtaTest");
             m_Nav = m_Host.AddComponent(navType);
             object data = Activator.CreateInstance(dataType);
@@ -40,6 +40,7 @@ namespace Game.Tests
             SetPin("Pin", m_Path.Points[1]);
             SetPin("PinOnRoad", m_Path.Points[1]);
             m_Map = (Component)mapType.GetMethod("Create").Invoke(null, new object[] { m_Nav, null });
+            if (existingEvents == null) m_AddedEvents = (Component)Object.FindAnyObjectByType(eventType);
             m_Sub = (Component)mapType.GetField("m_Sub", Instance).GetValue(m_Map);
             SetField(m_Map, "m_Visible", true);
         }
@@ -49,8 +50,8 @@ namespace Game.Tests
         {
             if (m_Map != null) Object.DestroyImmediate(m_Map.gameObject);
             if (m_Host != null) Object.DestroyImmediate(m_Host);
-            if (m_ExistingEvents == null && Object.FindAnyObjectByType<EventSystem>() is EventSystem added)
-                Object.DestroyImmediate(added.gameObject);
+            if (m_AddedEvents != null)
+                Object.DestroyImmediate(m_AddedEvents.gameObject);
         }
 
         [Test]
