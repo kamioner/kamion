@@ -58,11 +58,14 @@ def plates_for(h, w):
 
 
 def runs(net, graph_attrs):
-    """[(chain, s0, s1, (h, w), edge_id)]: maximal stretches of a chain with one constant limit."""
+    """Maximal stretches with one constant limit, with sampled and graph boundary stations."""
     res = []
     for c in net.chains:
         if c.roundabout or c.sec_idx is None:
             continue
+        spans = {eid: (a, b) for a, b, eid, _ in c.raw_spans}
+        # Map graph boundaries to the chain's station scale as roads.network does for sec_idx.
+        scale = c.length / c.raw_spans[-1][1]
         lims = []
         for i in c.sec_idx:
             sec = net.sec_list[int(i)]
@@ -74,7 +77,9 @@ def runs(net, graph_attrs):
             while j + 1 < n and lims[j + 1][0] == lim:
                 j += 1
             if lim != (None, None):
-                res.append((c, float(c.line.s[k]), float(c.line.s[j]), lim, eid))
+                sampled = (float(c.line.s[k]), float(c.line.s[j]))
+                bounds = (spans[eid][0] * scale, spans[lims[j][1]][1] * scale)
+                res.append((c, sampled, bounds, lim, eid))
             k = j + 1
     return res
 
@@ -83,28 +88,38 @@ def limit_signs(pl, net, graph_attrs, report, codes):
     """Place the posts; report["limit_signs"] = what was built and what was not."""
     rep = {"placed": {}, "structures": [], "rule": f"ADR 0307: B-16 / B-18 {BEFORE_M:.0f} m before a bridge / tunnel "
                                                     "with maxheight / maxweight in roads.graph.json"}
-    for c, s0, s1, (h, w), eid in runs(net, graph_attrs):
+    for c, (sample0, sample1), (s0, s1), (h, w), eid in runs(net, graph_attrs):
         plates = plates_for(h, w)
         rec = {"edge": eid, "chain": str(c.id), "s0": round(s0, 1), "s1": round(s1, 1), "maxheight_m": h,
                "maxweight_t": w, "plates": plates, "entries": []}
         lo, hi = c.t_a + END_CLEAR_M, c.length - c.t_b - END_CLEAR_M
-        for dn, s_edge in ((1, s0), (-1, s1)):
-            sgn = int(np.sign(c.dirn[c.idx(s_edge)]))
+        for dn, sample, s_edge, farthest in ((1, sample0, s0, lo), (-1, sample1, s1, hi)):
+            sgn = int(np.sign(c.dirn[c.idx(sample)]))
             if sgn not in (0, dn):
                 continue                                      # one-way against this entry
-            p, s_used = None, None
-            for k in range(RETRIES):
-                s = float(np.clip(s_edge - dn * (BEFORE_M + k * RETRY_STEP_M), lo, hi))
-                p = BU._place(pl, c, s, dn, plates, f"rule:limit:{eid}:{'fwd' if dn > 0 else 'bwd'}", codes, rep, net=net)
-                if p is not None:
-                    s_used = s
-                    break
+            p, s_used, before_m = None, None, None
+            reason = "no_approach_space"
+            if lo <= hi and dn * (s_edge - farthest) > 0:
+                src = f"rule:limit:{eid}:{'fwd' if dn > 0 else 'bwd'}"
+                for k in range(RETRIES):
+                    # Preserve the nominal placement on existing approaches, but validate against the graph entry.
+                    offset = BEFORE_M + k * RETRY_STEP_M
+                    s = float(np.clip(sample - dn * offset, lo, hi))
+                    if dn * (s_edge - s) <= 0:
+                        s = float(np.clip(s_edge - dn * offset, lo, hi))
+                    reason = "near_sign"
+                    p = BU._place(pl, c, s, dn, plates, src, codes, rep, net=net)
+                    if p is not None:
+                        s_used = s
+                        before_m = dn * (s_edge - s)
+                        reason = None
+                        break
             rec["entries"].append({"dir": "forward" if dn > 0 else "backward",
                                    "s": None if s_used is None else round(s_used, 1),
                                    "e": None if p is None else round(float(p[0]), 1),
                                    "n": None if p is None else round(float(p[1]), 1),
-                                   "before_m": None if s_used is None else round(abs(s_edge - s_used), 1),
-                                   "placed": p is not None})
+                                   "before_m": before_m, "placed": p is not None,
+                                   **({"reason": reason} if reason else {})})
         rep["structures"].append(rec)
     report["limit_signs"] = rep
     return rep
