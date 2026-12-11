@@ -7232,3 +7232,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
+ADR 0379 bialystok-bacieczki-dobrzyniewo — CheckOnly OK, 15 plików, zapis na C odrzucony. Następnie pomiar PBF.
+& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/bialystok-bacieczki-dobrzyniewo/audit.py
