@@ -1,3 +1,6 @@
 # Stan prac
 Potwierdzono bbox 2048 × 2048 m i PBF 261108. Brak pliku ADR 0369 w git ls-files. Zakres badawczy.
 Dalej: git ls-files '*starosielce*' i pomiary PBF.
+© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright
+PBF 261108. Wyciąg obejmuje 371 linii oraz 165 punktów. Kopia miejska bez przecięć w 11 warstwach.
+Dalej: `& C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd artifacts/research-bialystok-starosielce-zachod-s25/get.py` (WMS).
