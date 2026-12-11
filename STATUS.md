@@ -7173,3 +7173,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zgodne SHA-256 rastrów i dziewięciu manifestów wejść, Z kotwicy 152,6600 m. Obejrzano cztery PNG GIS sprzed siatki GLB. Estymator kontrastu zacienia i obejmuje pobocza w kilku kadrach. Pomiar szerokości z tych przekrojów pozostaje UNVERIFIED.
 - Następny krok: `Get-Content artifacts/bialystok-dojlidy-gorne/heavy.log -Tail 10`, po zajęciu slotu `wgpy.cmd -B .../roads/build_world.py --region bialystok-dojlidy-gorne --context --refresh-restrictions`.
+
+- Zapisano 30 wlotów brzegowych oraz dwa potencjalne konflikty zapór rozdzielane przez ResolveClosures według modelu offline. Cztery kafle sąsiednie w tej rewizji bez grafów. PBF zwrócił 0 relacji zakazu skrętu dla kafla.
+- Następny krok: `Get-Content artifacts/bialystok-dojlidy-gorne/heavy.log -Tail 10`; aktywna kolejka heavy wykona check-route i eksport świata po uzyskaniu slotu.

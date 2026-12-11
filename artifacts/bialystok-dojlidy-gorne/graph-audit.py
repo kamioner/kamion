@@ -23,7 +23,8 @@ def main():
     edges = {edge["id"]: edge for edge in graph["edges"]}
     directed = to_digraph(graph)
     limits = ("access", "hgv", "goods", "maxweight", "maxheight", "maxwidth",
-              "maxlength", "maxaxleload", "motor_vehicle", "vehicle")
+              "maxlength", "maxaxleload", "maxweight:hgv", "hgv:conditional",
+              "maxgvweightrating:hgv", "motor_vehicle", "vehicle")
     sides = {"N": ("y", 589055), "E": ("x", 783115),
              "S": ("y", 587007), "W": ("x", 781067)}
     targets = {"349660706": "N", "256316807": "S", "208415200": "W", "977514049": "W"}
