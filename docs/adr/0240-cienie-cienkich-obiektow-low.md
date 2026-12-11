@@ -116,3 +116,11 @@ w JSON, a `--check` zwraca kod 2. Geometryczny brak rzutu dla pojedynczych azymu
 pozostałe kierunki. Przy zerowej liczbie próbek prototyp ma status `no_measurement`, metryki `null`
 i audyt zwraca kod 2 także w trybie zwykłym. W bibliotece mieszanej raport zachowuje metryki wszystkich
 prototypów z próbkami. Kod 1 oznacza niezgodność z regułą cienkich casterów przy wystarczających danych.
+
+## Transformacje węzłów w audycie offline (B-981)
+
+Przed wyborem prototypów audyt sprawdza wszystkie węzły GLB zgodnie z kontraktem `GlbReader`.
+Każde pole `translation`, `rotation`, `scale` lub `matrix` o wartości innej niż `null` kończy
+przebieg kodem 2. Dotyczy to również transformacji tożsamościowych, rodziców bez siatki i węzłów
+spoza `--only`. Diagnostyka wskazuje plik, indeks i nazwę węzła oraz pole. Raport otrzymuje status
+`no_measurement` i pustą listę prototypów, również przy ponownym użyciu ścieżki poprzedniego pomiaru.

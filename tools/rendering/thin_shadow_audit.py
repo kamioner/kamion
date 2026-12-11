@@ -169,10 +169,18 @@ def accessor(js, bin0, idx):
 
 
 def select_prototypes(js, prefix):
+    nodes = js.get("nodes", [])
+    # GlbReader rejects non-null transforms even on nodes without a mesh.
+    for index, node in enumerate(nodes):
+        for field in ("translation", "rotation", "scale", "matrix"):
+            if node.get(field) is not None:
+                name = node.get("name", "")
+                raise ValueError(f"node {index} {name!r}: unsupported transform field {field!r}")
+
     meshes = js.get("meshes", [])
     selected = []
     excluded = 0
-    for node in js.get("nodes", []):
+    for node in nodes:
         name = node.get("name", "")
         if "mesh" not in node or "." in name or not name.startswith(prefix):
             continue   # .lod1 / .lod2 / .col / .contact
