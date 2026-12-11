@@ -146,7 +146,8 @@ namespace Game.Tests
             Invoke(m_Nav, "StartTrip", trip, origin.anchorX, origin.anchorY, false);
             Invoke(m_Nav, "StepTripForTest", 1000);
             var path = (RoutePath)m_Nav.GetType().GetProperty("Path").GetValue(m_Nav);
-            Assert.That(path.Length, Is.GreaterThan(1000f));
+            const float firstPosition = 100f, secondPosition = 1500f;
+            Assert.That(path.Length, Is.GreaterThan(secondPosition));
 
             var cameraObject = new GameObject("CorridorMapCapture");
             var camera = cameraObject.AddComponent<Camera>();
@@ -156,13 +157,13 @@ namespace Game.Tests
             {
                 Object.DestroyImmediate(m_Map.gameObject);
                 CreateMap(camera);
-                StepAlong(path, 100f);
+                StepAlong(path, firstPosition);
                 Invoke(m_Map, "Open");
                 Invoke(m_Map, "OverrideScreen", new Vector2(960, 540), new Rect(0, 0, 960, 540), 96f);
                 Invoke(m_Map, "ZoomBy", 1f / (1.6f * 1.6f));
                 float zoom = (float)m_Map.GetType().GetProperty("Zoom").GetValue(m_Map);
-                string first = CaptureProgress(camera, path, 100f);
-                string second = CaptureProgress(camera, path, 1500f);
+                string first = CaptureProgress(camera, path, firstPosition);
+                string second = CaptureProgress(camera, path, secondPosition);
                 Assert.That(second, Is.Not.EqualTo(first));
                 Assert.That(m_Map.GetType().GetProperty("Zoom").GetValue(m_Map), Is.EqualTo(zoom));
                 TestContext.WriteLine($"EditMode scene '{cameraObject.scene.name}'; {region} -> tykocin; zoom={zoom}; {DateTimeOffset.Now:O}");
