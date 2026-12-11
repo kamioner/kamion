@@ -7148,3 +7148,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-bialystok-plan-s25 — krok 3
 - Ustalono 22 nowe pola, rozdzielono 3 szkielety DW676, przypięto inwentaryzację osi OSM i priorytety.
 - Następny krok: `Get-Content tools/worldgen/ingest.py, scripts/import-region.ps1` i zapis recepty dla wykonawców.
+
+## codex-bialystok-plan-s25 — krok 4
+- Przepis rozróżnia ingest, ścieżkę offline DW676, eksport, szwy i opcjonalny import Win64. Regresje budżetowe 77/77.
+- Następny krok: `wgpy.cmd -B artifacts/codex-bialystok-plan-s25/zlecenia.py`.
