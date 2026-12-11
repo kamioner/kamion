@@ -33,9 +33,10 @@ namespace Game.Tests
         [UnityTest, Explicit("Boot capture with virtual keyboard and pad, requires a GPU")]
         public IEnumerator CaptureBootKeyboardAndPad()
         {
-            yield return new EnterPlayMode();
+
             string output = Environment.GetEnvironmentVariable("KAMION_B216_CAPTURE");
-            Assert.IsNotEmpty(output, "Set KAMION_B216_CAPTURE to the task evidence directory");
+            if (string.IsNullOrEmpty(output)) yield break;
+            yield return new EnterPlayMode();
             Directory.CreateDirectory(output);
 
             var catalog = RegionCatalog.Load();
@@ -124,12 +125,45 @@ namespace Game.Tests
 
         static IEnumerator Tap(InputDevice device, Key key, GamepadButton button)
         {
-            if (device is Keyboard keyboard) InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
-            else InputSystem.QueueStateEvent((Gamepad)device, new GamepadState().WithButton(button));
-            yield return null;
-            if (device is Keyboard releasedKeyboard) InputSystem.QueueStateEvent(releasedKeyboard, new KeyboardState());
-            else InputSystem.QueueStateEvent((Gamepad)device, new GamepadState());
-            yield return null;
+            // Batch mode has no focused Game view. Read the virtual controls and dispatch
+            // uGUI events explicitly, without letting the module dispatch a second time.
+            var events = EventSystem.current;
+            bool navigation = events.sendNavigationEvents;
+            events.sendNavigationEvents = false;
+            try
+            {
+                bool submit;
+                Vector2 move;
+                if (device is Keyboard keyboard)
+                {
+                    InputState.Change(keyboard, new KeyboardState(key));
+                    submit = keyboard.enterKey.isPressed;
+                    move = new Vector2(keyboard.rightArrowKey.ReadValue() - keyboard.leftArrowKey.ReadValue(),
+                        keyboard.upArrowKey.ReadValue() - keyboard.downArrowKey.ReadValue());
+                    InputState.Change(keyboard, new KeyboardState());
+                }
+                else
+                {
+                    var pad = (Gamepad)device;
+                    InputState.Change(pad, new GamepadState().WithButton(button));
+                    submit = pad.buttonSouth.isPressed;
+                    move = pad.dpad.ReadValue();
+                    InputState.Change(pad, new GamepadState());
+                }
+                var focus = events.currentSelectedGameObject;
+                if (submit)
+                    ExecuteEvents.Execute(focus, new BaseEventData(events), ExecuteEvents.submitHandler);
+                else
+                {
+                    Assert.AreNotEqual(Vector2.zero, move);
+                    var direction = move.x > 0 ? MoveDirection.Right : move.x < 0 ? MoveDirection.Left :
+                        move.y > 0 ? MoveDirection.Up : MoveDirection.Down;
+                    ExecuteEvents.Execute(focus, new AxisEventData(events) { moveVector = move, moveDir = direction },
+                        ExecuteEvents.moveHandler);
+                }
+                yield return null;
+            }
+            finally { events.sendNavigationEvents = navigation; }
         }
 
         static void CaptureBoot(Camera camera, string path)

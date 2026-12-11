@@ -22,3 +22,5 @@
 - Następny krok. `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter StartMenuFlowTests`.
 
 - Wznowienie po scaleniu main w 32d204004. Bramki GIS w budzety.log. Dalej: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter StartMenuFlowTests
+
+- Po utracie fokusu w batchmode fixture przekazuje stan urządzeń do zdarzeń uGUI. Dalej: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RegionSelectTests
