@@ -4,7 +4,7 @@ ev=Path(__file__).resolve().parent
 rid=ev.name
 lab=ev/'lab'
 if sys.argv[1]=='stage':
-    paths=subprocess.check_output(['git','ls-files','tools/worldgen','Data/Admin','Data/SourceManifests','Data/Regions/'+rid,'scripts/export-route.py','Data/Config','tools/__init__.py']).decode().splitlines()
+    paths=subprocess.check_output(['git','-c','core.quotepath=false','ls-files','tools/worldgen','Data/Admin','Data/SourceManifests','Data/Regions/'+rid,'scripts/export-route.py','Data/Overrides','Data/Streaming','art-source/world','docs/reports/map/candidates.json','tools/__init__.py']).decode().splitlines()
     for p in paths:
         (lab/p).parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(p,lab/p)
@@ -25,3 +25,4 @@ else:
     sys.argv=sys.argv[1:]
     sys.path[:0]=[str(Path(sys.argv[0]).resolve().parent),str(lab)]
     runpy.run_path(sys.argv[0],run_name='__main__')
+

@@ -7241,3 +7241,6 @@ Dalej: Import-Csv artifacts/codex-bialystok-prep-s25/wejscia/arkusze.csv | Where
 
 bialystok-dojlidy-solniczki — prywatna kopia w artifacts/bialystok-dojlidy-solniczki/lab, SHA/rozmiary wejść sprawdzone.
 Dalej: & 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/bialystok-dojlidy-solniczki/offline.py tools/worldgen/build_region.py --region bialystok-dojlidy-solniczki --offline-index
+
+bialystok-dojlidy-solniczki — 220 węzłów, 222 krawędzie, 639 budynków, NMT bez luk, orto 8192².
+Dalej: pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-solniczki-s25
