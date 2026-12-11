@@ -1,6 +1,6 @@
 # bialystok-dojlidy-stoczni — nowy kafel Białegostoku
 
-Nowy kafel nr 11 na mapie. Fala miejska 2. Przedłuż Stoczni Gdańskiej oraz Zabłudowską; sprawdź szew przy terenie przemysłowym.
+Nowy kafel nr 11 na mapie. Fala miejska 2. Przedłuż Stoczni Gdańskiej oraz Zabłudowską. Sprawdź szew przy terenie przemysłowym.
 
 - Pole `(3,-3)` na siatce 2048 m. EPSG:2180 bbox `[783115, 589055, 785163, 591103]`. Kotwica `[784139, 590079]`, Z z NMT w PL-EVRF2007-NH.
 - Powiat podstawowy `2061`, dodatkowe `2002`. Przecięcie z PRG 1.345031 km². Generuj cały prostokąt, zachowując połączenia dróg poza granicą miasta.

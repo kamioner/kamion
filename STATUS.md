@@ -7156,3 +7156,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-bialystok-plan-s25 — krok 5
 - Wygenerowano 25 rozłącznych zleceń, z tabelami szwów, powiatami, kandydatami na place i kryteriami odbioru.
 - Następny krok: `Get-PSDrive C,D,E` i zapis ryzyk oraz przekazania do WYNIKI.md.
+
+## codex-bialystok-plan-s25 — krok 6
+- Zapisano ryzyka, wyniki pomiarów, wariant odbioru oraz integrację lidera. Zweryfikowano komplety 64+64 GLB dla 16 bazowych regionów.
+- Następny krok lidera po przejęciu commita: `Get-Content artifacts/codex-bialystok-plan-s25/zadania/bialystok-skorupy.md, artifacts/codex-bialystok-plan-s25/zadania/bialystok-antoniuk.md` i przypisanie obu pilotów po rejestracji.
