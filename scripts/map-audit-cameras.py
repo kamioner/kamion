@@ -12,6 +12,7 @@ Gate3Cameras.HeightAboveRoad is 2.5, kept), rondo_above re-seated 45 m (task ~40
 Points on or under OSM bridge/positive-layer edges: on a bridge the file U is lifted so the downward raycast starts above the deck;
 within 14 m of another deck's centreline, seat="file" (NMT + 2.5 m) so the camera is not put on the deck.
 Tunnel cameras also use seat="file" at NMT + 2.5 m, and tunnel axes are excluded from the deck search.
+Driver pitch uses the difference between the generated lane-surface heights at the eye and target stations.
 Also writes <out>.index.csv, including the effective lane count, local width and station on the associated road chain.
 """
 from __future__ import annotations
@@ -33,6 +34,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 MAIN = Path(r"C:\Users\matma\Documents\Claude\kamion")
 
 EYE = 2.5
+TARGET = 1.2
 LOOK_AHEAD = 30.0
 FOV_CAB = 55.0
 GRID_STEP_M = 2
@@ -96,6 +98,32 @@ def chain_sections(net):
     return spans
 
 
+def load_lane_profiles(rdir, net, origin):
+    """Solve the world generator's road alignment in memory, using its R16 metadata and authored ties."""
+    from roads import profile
+
+    terrain_file = rdir / "terrain.json"
+    if not terrain_file.is_file():
+        return set()
+    terrain = json.loads(terrain_file.read_text(encoding="utf-8"))
+    height_file = terrain["encoding"]["file"]
+    base = next((base for base in (REPO, MAIN) if (base / height_file).is_file()), None)
+    if base is None:
+        return set()
+    hf = profile.load_heightfield(terrain, base, origin)
+    ties_file = rdir / "profile_ties.json"
+    ties = json.loads(ties_file.read_text(encoding="utf-8")).get("ties", []) if ties_file.is_file() else []
+    stats = profile.build_profiles(net, hf, ties)["chains"]
+    anchors = profile.node_heights(net, hf)
+    # A fully elevated chain with no ground or authored anchor can be fitted to bare earth.
+    # Treat that solution as unverified unless the solver has another surface constraint.
+    return {c.id for c in net.chains if np.isfinite(c.z).all() and (
+        not profile.elevated(net, c).all()
+        or any(anchors[node] is not None for node in (c.node_a, c.node_b))
+        or any(key in stats[c.id] for key in ("clearance", "adjacent_edge", "profile_tie"))
+    )}
+
+
 def lane_centre(sec, hw, travel, direction, lane):
     from roads.markings import lane_layout
 
@@ -150,10 +178,17 @@ def lane_samples(path, graph, edges, origin, net, spans, which):
             hw = float(np.interp(local_s, lane_s, widths))
             lat = lane_centre(sec, hw, travel, direction, lane)
             p = line.offset_point(station, lat)
-            samples.append((p, eid, multilane, sec.lanes, 2 * hw, chain_id, station))
+            samples.append((p, eid, multilane, sec.lanes, 2 * hw, chain_id, station, lat))
             next_s += GRID_STEP_M
         route_s = end_s
     return samples
+
+
+def lane_elevation(sample, spans, profiled, tunnels):
+    _, eid, _, _, _, chain_id, station, lateral = sample
+    if chain_id in profiled and eid not in tunnels:
+        return float(spans[eid][0].crossfall_z(station, lateral))
+    return None
 
 
 def main() -> int:
@@ -179,6 +214,7 @@ def main() -> int:
     net, _, _, _ = pipeline.build_network(a.region, graph)
     spans = chain_sections(net)
     H = load_height(region)
+    profiled = load_lane_profiles(rdir, net, (ox, oy))
     tr = Transformer.from_crs("EPSG:2180", "EPSG:4326", always_xy=True)
     edges = {e["id"]: e for e in graph["edges"]}
     nodes = {n["id"]: n for n in graph["nodes"]}
@@ -228,25 +264,39 @@ def main() -> int:
             samples = lane_samples(path, g, edges, (ox, oy), net, spans, which)
             n = len(samples)
             for i in range(0, n, step // GRID_STEP_M):
-                p, eid, multilane, lanes, width, chain_id, station = samples[i]
+                p, eid, multilane, lanes, width, chain_id, station, _ = samples[i]
                 if which == "left" and not multilane:
                     continue
                 j = min(n - 1, i + int(LOOK_AHEAD / GRID_STEP_M))
                 if j - i < 5:
                     continue
-                la = samples[j][0]
+                la, target_edge = samples[j][:2]
                 at = edges[eid]["attrs"]
                 in_tunnel = eid in tunnels
                 bs = None if in_tunnel else bridge_state(p, eid)
-                pu, lu, seat = ground(p) + EYE, ground(la) + 1.2, None
+                pu, seat = ground(p) + EYE, None
                 if bs == "on":
-                    pu += 12.0; lu += 12.0
+                    pu += 12.0   # WORKING_VALUE: raycast seed above the deck, independent of pitch.
                 elif in_tunnel or bs == "under":
                     seat = "file"
+                eye_z = lane_elevation(samples[i], spans, profiled, tunnels)
+                target_z = lane_elevation(samples[j], spans, profiled, tunnels)
+                pitch_note = ""
+                if eye_z is not None and target_z is not None:
+                    rise = target_z - eye_z
+                elif eid in bridges or target_edge in bridges or (in_tunnel != (target_edge in tunnels)):
+                    rise = 0.0
+                    pitch_note = ", pitch:UNVERIFIED(level fallback)"
+                else:
+                    rise = ground(la) - ground(p)
+                    pitch_note = ", pitch:UNVERIFIED(NMT fallback)"
+                # Unity re-seating translates both points equally. Encode the relative height at millimetre precision.
+                lu = round(pu, 3) + round(rise + TARGET - EYE, 3)
                 s = float(i * GRID_STEP_M)
                 cid = f"au_{dtag}{'l' if which == 'left' else ''}_s{int(s):04d}"
                 add(cid, "driver_eye", p, pu, la, lu, FOV_CAB,
-                    f"audit r9 {'forward' if dtag == 'f' else 'reverse'} {which} lane s={s:.0f} m, edge {eid}" + (f", bridge:{bs}" if bs else ""),
+                    f"audit r9 {'forward' if dtag == 'f' else 'reverse'} {which} lane s={s:.0f} m, edge {eid}"
+                    + (f", bridge:{bs}" if bs else "") + pitch_note,
                     seat, {"dir": dtag, "lane": which, "s_m": s, "edge": eid, "name": at.get("name", {}).get("v", ""),
                            "highway": at["highway"]["v"], "lanes": lanes, "width": round(width, 3),
                            "chain": chain_id, "chain_s_m": round(station, 3) if chain_id else None,

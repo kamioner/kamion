@@ -7081,3 +7081,15 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `robocopy artifacts/codex-b982-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b982-s25 /E` po zapisaniu WYNIKI.md, następnie porównanie skrótów dowodów.
 - Opublikowano `WYNIKI.md`, reproduktor, PNG przed/po i logi. Kopia centralna ma zgodne SHA-256 13/13 plików zadania i 12/12 działających odsyłaczy. Świeże kadry #12 UNVERIFIED. Kafle do odświeżenia 0.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b982-s25`, potem kontrola High clear/overcast według `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b982-s25/WYNIKI.md' -Encoding utf8`.
+
+### codex-b983-s25
+- Raport rundy 300, HANDOVER, historia i eksporter potwierdzają otwarte B-983. Położenie celu bierze drugą próbkę, wysokość celu dziedziczy korektę pomostową z pierwszej.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/map-audit-cameras.py --out artifacts/codex-b983-s25/dowody/przed.json`.
+- Bazowy CLI wyeksportował 399 kamer. Po zmianie drugi eksport zachował kolejność i identyczny SHA-256 indeksu CSV. Kontrole eksportera z kontrolowanymi profilami przeszły 47/47.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_cameras.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz pomiar nawierzchni w GLB.
+- Testy kamer i cztery wymagane pliki GIS zaliczone 124/124 w 86,62 s. Sonda potwierdziła zgodność względnego U z profilem do 0,001 m dla 376 kamer kierowcy i zachowanie wszystkich 23 pionowych. Na sześciu przejściach model i kolizja High różnią się o maksymalnie 0,137°, obejrzano plansze clear i overcast.
+- Następny krok: dokończyć `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`, następnie z `tools/perf` `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+- Z katalogu tools/perf zaliczono 298/298 w 33,63 s. Sonda potwierdziła zgodność SHA bazowego eksportu i R16 z rundą 300 oraz jeden poziom nawierzchni GLB na każdej z 12 stacji.
+- Następny krok: po zakończeniu audytu audio uzupełnić WYNIKI.md i opublikować `robocopy artifacts/codex-b983-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b983-s25 /E`.
+- Audio zaliczyło 726/726 w 222,76 s. Welch zgłosił skrócenie okna próbki testowej. Opublikowano WYNIKI.md, reproduktor i plansze przed/po. Centralna kopia ma zgodne SHA-256 18/18 plików i 13/13 działających odsyłaczy. Świeże kadry #12 UNVERIFIED. Kafle 0.
+- Następny krok dla lidera po publikacji #12: git merge --no-ff codex-b983-s25, potem odbiór High clear/overcast według WYNIKI.md w centralnych artefaktach zadania.

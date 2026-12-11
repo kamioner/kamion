@@ -15,7 +15,8 @@ DENSE_DECK = [(-60, 0), (0, 0), (60, 0)]
 SPARSE_DECK = [(-60, 0), (60, 0)]
 
 
-def export_cameras(main, root, monkeypatch, deck, *, deck_tags=None, route_tags=None, section=None):
+def export_cameras(main, root, monkeypatch, deck, *, deck_tags=None, route_tags=None, section=None,
+                   split_route=False, profile_grade=None, nmt_grade=0.0):
     region = root / "Data" / "Regions" / "probe"
     region.mkdir(parents=True)
     ox, oy = ORIGIN
@@ -40,6 +41,14 @@ def export_cameras(main, root, monkeypatch, deck, *, deck_tags=None, route_tags=
         edge("deck", "west", "east", deck, tags={"bridge": "yes"} if deck_tags is None else deck_tags, length=120),
         edge("route", "south", "north", lower, tags=route_tags or {}, length=240),
     ]}
+    path = ["south", "north"]
+    if split_route:
+        nodes.append({"id": "boundary", "x": ox, "y": oy})
+        graph["edges"][1:] = [
+            edge("approach", "south", "boundary", [lower[0], (0, 0)], tags={}, length=120),
+            edge("route", "boundary", "north", [(0, 0), lower[1]], tags=route_tags or {}, length=120),
+        ]
+        path.insert(1, "boundary")
     if section:
         upper = [(30, -120), (30, 120)]
         nodes.extend({"id": node_id, "x": ox + x, "y": oy + y}
@@ -60,15 +69,78 @@ def export_cameras(main, root, monkeypatch, deck, *, deck_tags=None, route_tags=
             {"id": eid, "target": {"edge": eid}, "set": section} for eid in ("route", "return")
         ]}), encoding="utf-8")
     target = root / "cameras.json"
+
+    def build_test_profiles(_, net, __):
+        import numpy as np
+
+        for chain in net.chains:
+            # A separate deck is deliberately higher and must never be sampled for the lower road.
+            base = 125.0 if any(eid == "deck" for eid, _ in chain.edges) else 100.0
+            chain.z = base + profile_grade * chain.line.p[:, 1]
+            chain.e = np.zeros_like(chain.z)
+        return {chain.id for chain in net.chains}
+
     with monkeypatch.context() as patch:
         from roads import pipeline
         patch.setattr(pipeline, "REGIONS", region.parent)
         patch.setitem(main.__globals__, "REPO", root)
-        patch.setitem(main.__globals__, "graph_and_route", lambda *_: (graph, {"graph_nodes": ["south", "north"]}))
-        patch.setitem(main.__globals__, "load_height", lambda _: SimpleNamespace(z=lambda *_: 100.0))
+        patch.setitem(main.__globals__, "graph_and_route", lambda *_: (graph, {"graph_nodes": path}))
+        patch.setitem(main.__globals__, "load_height",
+                      lambda _: SimpleNamespace(z=lambda x, y: 100.0 + nmt_grade * (y - oy)))
+        if profile_grade is not None:
+            patch.setitem(main.__globals__, "load_lane_profiles", build_test_profiles)
         patch.setattr(sys, "argv", [str(SCRIPT), "--region", "probe", "--out", str(target)])
         assert main() == 0
     return target
+
+
+@pytest.mark.parametrize("grade", [0.0, 0.06], ids=["flat", "graded"])
+@pytest.mark.parametrize("bridge", [False, True], ids=["plain-road", "bridge-boundary"])
+def test_pitch_follows_both_lane_stations(tmp_path, monkeypatch, grade, bridge):
+    main = runpy.run_path(str(SCRIPT))["main"]
+    cameras, rows = read_cameras(export_cameras(
+        main, tmp_path, monkeypatch, [(-60, 80), (60, 80)], deck_tags={},
+        route_tags={"bridge": "yes"} if bridge else {}, split_route=True, profile_grade=grade,
+        nmt_grade=-0.2,
+    ))
+    for direction, source_edge in (("f", "approach"), ("r", "route")):
+        cid = f"au_{direction}_s0100"
+        camera = cameras[cid]
+        assert rows[cid]["edge"] == source_edge
+        assert rows[cid]["bridge"] == ("on" if bridge and direction == "r" else "")
+        assert camera.get("seat") is None
+        pos, target = camera["pos"], camera["look_at"]
+        assert pos[1] * target[1] < 0
+        assert target[2] - pos[2] == pytest.approx(grade * (target[1] - pos[1]) - 1.3, abs=0.001)
+        assert "UNVERIFIED" not in camera["note"]
+
+
+def test_pitch_follows_lower_road_beneath_another_deck(tmp_path, monkeypatch):
+    main = runpy.run_path(str(SCRIPT))["main"]
+    cameras, rows = read_cameras(export_cameras(
+        main, tmp_path, monkeypatch, DENSE_DECK, profile_grade=0.06,
+    ))
+    # From outside the bridge envelope into it, and from below the deck toward open road.
+    for station in (100, 120):
+        cid = f"au_f_s{station:04d}"
+        camera = cameras[cid]
+        assert rows[cid]["bridge"] == ("under" if station == 120 else "")
+        assert camera.get("seat") == ("file" if station == 120 else None)
+        pos, target = camera["pos"], camera["look_at"]
+        assert target[2] - pos[2] == pytest.approx(0.06 * (target[1] - pos[1]) - 1.3, abs=0.001)
+
+
+def test_pitch_marks_missing_profile_at_bridge_boundary(tmp_path, monkeypatch):
+    main = runpy.run_path(str(SCRIPT))["main"]
+    cameras, _ = read_cameras(export_cameras(
+        main, tmp_path, monkeypatch, DENSE_DECK, deck_tags={},
+        route_tags={"bridge": "yes"}, split_route=True, nmt_grade=-0.2,
+    ))
+    for direction in ("f", "r"):
+        cid = f"au_{direction}_s0100"
+        camera = cameras[cid]
+        assert camera["look_at"][2] - camera["pos"][2] == pytest.approx(-1.3, abs=0.001)
+        assert "pitch:UNVERIFIED(level fallback)" in camera["note"]
 
 
 def read_cameras(path):
