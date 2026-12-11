@@ -9,3 +9,6 @@ Dalej: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -
 
 77 testów GIS przeszło w 77,07 s
 Dalej: Import-Csv research/refs-bialystok-pieczurki/manifest.csv | Measure-Object
+
+Zamknięto README i WYNIKI, 9 kamer oraz 3 wjazdy do kontroli
+Dalej: Get-Content artifacts/research-bialystok-pieczurki-s25/WYNIKI.md -Encoding utf8
