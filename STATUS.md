@@ -7260,3 +7260,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### tile-bialystok-pieczurki-s25
 - Scalono main, zachowano pin 2025 i oba dzienniki. CheckOnly OK, 15 plików.
 - Następny krok: pwsh artifacts/bialystok-pieczurki/build-world-local.ps1
+
+### tile-bialystok-pieczurki-s25
+- Świat w stagingu, trasa 3272 m, 1636 punktów.
+- Następny krok: pwsh artifacts/bialystok-pieczurki/qa-local.ps1
