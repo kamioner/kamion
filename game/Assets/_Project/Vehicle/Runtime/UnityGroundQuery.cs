@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Game.Core;
 using Game.Vehicle.Physics;
 using UnityEngine;
 
@@ -14,8 +15,9 @@ namespace Game.Vehicle.Runtime
     {
         public const string VehicleLayerName = "Vehicle";
 
+        static readonly double k_WetAsphaltFriction = SurfaceTable.Get(SurfaceKind.WetAsphalt).Friction;
         readonly int m_Mask;
-        readonly Dictionary<Collider, SurfaceProps> m_Cache = new Dictionary<Collider, SurfaceProps>(64);
+        readonly Dictionary<Collider, (SurfaceProps Props, bool TaggedDryAsphalt)> m_Cache = new(64);
 
         /// <summary>Number of raycasts issued since construction (telemetry / profiling).</summary>
         public long RaycastCount { get; private set; }
@@ -42,20 +44,25 @@ namespace Game.Vehicle.Runtime
                 hit = default;
                 return false;
             }
-            var s = Lookup(rh.collider);
+            var (s, taggedDryAsphalt) = Lookup(rh.collider);
             hit.Point = rh.point.ToCore();
             hit.Normal = rh.normal.ToCore();
             hit.Distance = rh.distance;
-            hit.FrictionScale = s.Friction;
+            // Weather can change between hits on the same cached collider.
+            hit.FrictionScale = taggedDryAsphalt
+                ? s.Friction + (k_WetAsphaltFriction - s.Friction) * RoadWetness.Value
+                : s.Friction;
             hit.RollingResistanceScale = s.RollingResistance;
             hit.SurfaceId = s.Id;
             return true;
         }
 
-        SurfaceProps Lookup(Collider c)
+        (SurfaceProps Props, bool TaggedDryAsphalt) Lookup(Collider c)
         {
             if (m_Cache.TryGetValue(c, out var s)) return s;
-            s = c.TryGetComponent(out GroundSurface gs) ? SurfaceTable.Get(gs.kind) : SurfaceTable.Get(SurfaceKind.DryAsphalt);
+            bool tagged = c.TryGetComponent(out GroundSurface gs);
+            var kind = tagged ? gs.kind : SurfaceKind.DryAsphalt;
+            s = (SurfaceTable.Get(kind), tagged && kind == SurfaceKind.DryAsphalt);
             m_Cache[c] = s;
             return s;
         }

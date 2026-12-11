@@ -1,0 +1,52 @@
+Kod gry: fc8c85a75. Próba EditMode: dfc4df46b.
+Płyta testowa z oznaczeniem DryAsphalt, Gross40t, 80 km/h, bieg 11, 0,50 s wybiegu, pełny hamulec z ABS, dt = 0,01 s.
+Game.Tests.RouteGroundTests.BrakeOnTaggedAsphalt_RecordsCombinationContacts(0.0f,1.0d) Passed
+entry tractor front_L: contact=True id=0 scale=1 load_N=34014.434443141057
+entry tractor front_R: contact=True id=0 scale=1 load_N=34014.434443141057
+entry tractor rear_L: contact=True id=0 scale=1 load_N=47195.752746625563
+entry tractor rear_R: contact=True id=0 scale=1 load_N=47195.752746625563
+entry trailer T_axle1_L: contact=True id=0 scale=1 load_N=37365.795576433367
+entry trailer T_axle1_R: contact=True id=0 scale=1 load_N=37365.795576433367
+entry trailer T_axle2_L: contact=True id=0 scale=1 load_N=37953.061394900549
+entry trailer T_axle2_R: contact=True id=0 scale=1 load_N=37953.061394900549
+entry trailer T_axle3_L: contact=True id=0 scale=1 load_N=38540.4956331149
+entry trailer T_axle3_R: contact=True id=0 scale=1 load_N=38540.4956331149
+rq_wet=0 entry_kmh=79.7903161872925 distance_m=40.95244 brake_s=3.49
+stop tractor front_L: contact=True id=0 scale=1 load_N=62590.147140523637
+stop tractor front_R: contact=True id=0 scale=1 load_N=62590.147140523637
+stop tractor rear_L: contact=True id=0 scale=1 load_N=46236.826871401514
+stop tractor rear_R: contact=True id=0 scale=1 load_N=46236.826871401514
+stop trailer T_axle1_L: contact=True id=0 scale=1 load_N=30099.184217074886
+stop trailer T_axle1_R: contact=True id=0 scale=1 load_N=30099.184217074886
+stop trailer T_axle2_L: contact=True id=0 scale=1 load_N=28485.950187648144
+stop trailer T_axle2_R: contact=True id=0 scale=1 load_N=28485.950187648144
+stop trailer T_axle3_L: contact=True id=0 scale=1 load_N=26871.23962348482
+stop trailer T_axle3_R: contact=True id=0 scale=1 load_N=26871.23962348482
+
+Game.Tests.RouteGroundTests.BrakeOnTaggedAsphalt_RecordsCombinationContacts(1.0f,0.625d) Failed
+entry tractor front_L: contact=True id=0 scale=1 load_N=34014.434443141057
+entry tractor front_R: contact=True id=0 scale=1 load_N=34014.434443141057
+entry tractor rear_L: contact=True id=0 scale=1 load_N=47195.752746625563
+entry tractor rear_R: contact=True id=0 scale=1 load_N=47195.752746625563
+entry trailer T_axle1_L: contact=True id=0 scale=1 load_N=37365.795576433367
+entry trailer T_axle1_R: contact=True id=0 scale=1 load_N=37365.795576433367
+entry trailer T_axle2_L: contact=True id=0 scale=1 load_N=37953.061394900549
+entry trailer T_axle2_R: contact=True id=0 scale=1 load_N=37953.061394900549
+entry trailer T_axle3_L: contact=True id=0 scale=1 load_N=38540.4956331149
+entry trailer T_axle3_R: contact=True id=0 scale=1 load_N=38540.4956331149
+rq_wet=1 entry_kmh=79.7903161872925 distance_m=40.95244 brake_s=3.49
+stop tractor front_L: contact=True id=0 scale=1 load_N=62590.147140523637
+stop tractor front_R: contact=True id=0 scale=1 load_N=62590.147140523637
+stop tractor rear_L: contact=True id=0 scale=1 load_N=46236.826871401514
+stop tractor rear_R: contact=True id=0 scale=1 load_N=46236.826871401514
+stop trailer T_axle1_L: contact=True id=0 scale=1 load_N=30099.184217074886
+stop trailer T_axle1_R: contact=True id=0 scale=1 load_N=30099.184217074886
+stop trailer T_axle2_L: contact=True id=0 scale=1 load_N=28485.950187648144
+stop trailer T_axle2_R: contact=True id=0 scale=1 load_N=28485.950187648144
+stop trailer T_axle3_L: contact=True id=0 scale=1 load_N=26871.23962348482
+stop trailer T_axle3_R: contact=True id=0 scale=1 load_N=26871.23962348482
+Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+
+  front_L
+  Expected: 0.625d
+  But was:  1.0d

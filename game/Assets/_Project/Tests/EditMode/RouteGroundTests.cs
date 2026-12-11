@@ -1,4 +1,8 @@
+using Game.Core;
 using Game.Gameplay;
+using Game.Rendering;
+using Game.Vehicle.Physics;
+using Game.Vehicle.Runtime;
 using Game.World;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
@@ -88,6 +92,159 @@ namespace Game.Tests
         // the route continuation appended this 101-point route).
         [TearDown]
         public void LeaveEmptyScene() => EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+        [TestCase(SurfaceKind.DryAsphalt, new double[] { 1, 0.625, 0.8125, 1 })]
+        [TestCase(SurfaceKind.WetAsphalt, new double[] { 0.625, 0.625, 0.625, 0.625 })]
+        [TestCase(SurfaceKind.Gravel, new double[] { 0.70, 0.70, 0.70, 0.70 })]
+        [TestCase(null, new double[] { 1, 1, 1, 1 })]
+        public void GroundQuery_UsesCurrentWetnessOnTaggedDryAsphalt(SurfaceKind? kind, double[] expected)
+        {
+            var road = new GameObject("B-183 pavement");
+            road.AddComponent<BoxCollider>();
+            if (kind.HasValue) road.AddComponent<GroundSurface>().kind = kind.Value;
+            Physics.SyncTransforms();
+
+            var environment = new GameObject("B-183 weather").AddComponent<EnvironmentLighting>();
+            var preset = LightingPreset.CreateOvercast();
+            environment.presets = new[] { preset };
+            var previousOverride = WorldAtmosphere.WetOverride;
+            var previousShader = Shader.GetGlobalVector("_KamionWet");
+            var query = new UnityGroundQuery(UnityGroundQuery.ResolveVehicleLayer());
+            var baseline = SurfaceTable.Get(kind ?? SurfaceKind.DryAsphalt);
+            var inputs = new[] { 0f, 1f, 0.5f, 0f };
+            var scales = new double[inputs.Length];
+            try
+            {
+                for (int i = 0; i < inputs.Length; i++)
+                {
+                    WorldAtmosphere.WetOverride = inputs[i];
+                    environment.Apply();
+                    Assert.That(Shader.GetGlobalVector("_KamionWet").x, Is.EqualTo(inputs[i]));
+                    Assert.That(query.Raycast(new Vec3(0, 2, 0), new Vec3(0, -1, 0), 4, out var hit), Is.True);
+                    scales[i] = hit.FrictionScale;
+                    Assert.That(hit.SurfaceId, Is.EqualTo(baseline.Id));
+                    Assert.That(hit.RollingResistanceScale, Is.EqualTo(baseline.RollingResistance));
+                }
+                TestContext.WriteLine($"surface={kind?.ToString() ?? "untagged"} wetness=[{string.Join(", ", inputs)}] friction=[{string.Join(", ", scales)}]");
+                Assert.That(scales, Is.EqualTo(expected));
+            }
+            finally
+            {
+                WorldAtmosphere.WetOverride = previousOverride;
+                Shader.SetGlobalVector("_KamionWet", previousShader);
+                Object.DestroyImmediate(preset);
+            }
+        }
+
+        [Test]
+        public void RoadWetness_ResetsWhenTheWeatherSceneCloses()
+        {
+            Assert.That(RoadWetness.Value, Is.Zero);
+            var previousOverride = WorldAtmosphere.WetOverride;
+            var previousShader = Shader.GetGlobalVector("_KamionWet");
+            var preset = LightingPreset.CreateOvercast();
+            try
+            {
+                WorldAtmosphere.WetOverride = null;
+                preset.wetness = 1f;
+                var environment = new GameObject("B-183 wet scene").AddComponent<EnvironmentLighting>();
+                environment.presets = new[] { preset };
+                environment.Apply();
+                Assert.That(RoadWetness.Value, Is.EqualTo(1f));
+
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                Assert.That(RoadWetness.Value, Is.Zero);
+            }
+            finally
+            {
+                WorldAtmosphere.WetOverride = previousOverride;
+                Shader.SetGlobalVector("_KamionWet", previousShader);
+                Object.DestroyImmediate(preset);
+            }
+        }
+
+        [TestCase(0f, 1.0)]
+        [TestCase(1f, 0.625)]
+        public void BrakeOnTaggedAsphalt_RecordsCombinationContacts(float wetness, double expectedScale)
+        {
+            const float dt = 0.01f;
+            var road = new GameObject("B-183 straight test slab");
+            road.transform.position = new Vector3(0, -0.5f, 100);
+            road.AddComponent<BoxCollider>().size = new Vector3(30, 1, 400);
+            road.AddComponent<GroundSurface>().kind = SurfaceKind.DryAsphalt;
+
+            var previousMode = Physics.simulationMode;
+            var previousOverride = WorldAtmosphere.WetOverride;
+            var previousShader = Shader.GetGlobalVector("_KamionWet");
+            var environment = new GameObject("B-183 braking weather").AddComponent<EnvironmentLighting>();
+            var preset = LightingPreset.CreateOvercast();
+            environment.presets = new[] { preset };
+            try
+            {
+                Physics.simulationMode = SimulationMode.Script;
+                WorldAtmosphere.WetOverride = wetness;
+                environment.Apply();
+                var data = VehicleDataAsset.LoadDefault();
+                var materials = GrayboxMaterials.CreateRuntime();
+                var tractor = GrayboxTractorBuilder.Build(data, null, materials);
+                var trailer = GrayboxTrailerBuilder.Build(data, null, materials);
+                tractor.Initialize(data);
+                trailer.Initialize(data, CargoPreset.Gross40t, tractor.Model.MassProps.Mass);
+                tractor.ConnectTrailer(trailer, true);
+                CombinationPlacement.Tractor(tractor.Model, Vector3.zero, Quaternion.identity, out var tractorPosition, out var tractorRotation);
+                tractor.SetPose(tractorPosition, tractorRotation);
+                CombinationPlacement.Coupled(tractor.Model, tractorPosition, tractorRotation, trailer.Model, 0, out var trailerPosition, out var trailerRotation);
+                trailer.SetPose(trailerPosition, trailerRotation);
+                tractor.Model.Air.AbsEnabled = true;
+                trailer.Model.Brakes.AbsEnabled = true;
+                tractor.SetMoving(80f / 3.6f, 11);
+                tractor.Input = new DriverInput { Selector = GearSelector.Drive };
+                Physics.SyncTransforms();
+
+                void Step()
+                {
+                    tractor.Tick(dt);
+                    Physics.Simulate(dt);
+                }
+
+                void RecordContacts(string phase, string body, WheelState[] wheels)
+                {
+                    foreach (var wheel in wheels)
+                        TestContext.WriteLine(System.FormattableString.Invariant(
+                            $"{phase} {body} {wheel.Name}: contact={wheel.Contact} id={wheel.SurfaceId} scale={wheel.FrictionScale:R} load_N={wheel.Fz:R}"));
+                }
+
+                for (int i = 0; i < 50; i++) Step();
+                var start = tractor.Body.position;
+                var entryKmh = tractor.Model.SpeedForward * 3.6;
+                RecordContacts("entry", "tractor", tractor.Model.Wheels);
+                RecordContacts("entry", "trailer", trailer.Model.Wheels);
+                tractor.Input = new DriverInput { Selector = GearSelector.Drive, Brake = 1 };
+                int steps = 0;
+                do { Step(); steps++; }
+                while (steps < 2000 && System.Math.Abs(tractor.Model.SpeedForward) >= 0.05);
+
+                TestContext.WriteLine(System.FormattableString.Invariant(
+                    $"rq_wet={wetness:R} entry_kmh={entryKmh:R} distance_m={Vector3.Distance(start, tractor.Body.position):R} brake_s={steps * dt:R}"));
+                RecordContacts("stop", "tractor", tractor.Model.Wheels);
+                RecordContacts("stop", "trailer", trailer.Model.Wheels);
+                Assert.That(System.Math.Abs(tractor.Model.SpeedForward), Is.LessThan(0.05), "combination reached the stop threshold");
+                foreach (var wheels in new[] { tractor.Model.Wheels, trailer.Model.Wheels })
+                foreach (var wheel in wheels)
+                {
+                    Assert.That(wheel.Contact, Is.True, wheel.Name);
+                    Assert.That(wheel.SurfaceId, Is.EqualTo((int)SurfaceKind.DryAsphalt), wheel.Name);
+                    Assert.That(wheel.FrictionScale, Is.EqualTo(expectedScale), wheel.Name);
+                }
+            }
+            finally
+            {
+                Physics.simulationMode = previousMode;
+                WorldAtmosphere.WetOverride = previousOverride;
+                Shader.SetGlobalVector("_KamionWet", previousShader);
+                Object.DestroyImmediate(preset);
+            }
+        }
 
         static void Quad(string name, float y, float halfWidth, float length)
         {

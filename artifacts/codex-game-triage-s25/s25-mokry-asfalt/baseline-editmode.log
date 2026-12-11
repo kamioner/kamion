@@ -1,0 +1,27 @@
+Kod gry: fc8c85a75. Próba EditMode: 5fbaec622.
+Unity: 11 zaliczonych, 3 niezaliczone, 1 pominięty.
+Game.Tests.RouteGroundTests.BrakeOnTaggedAsphalt_RecordsCombinationContacts(0.0f,1.0d)
+System.NullReferenceException : Object reference not set to an instance of an object.
+Game.Tests.RouteGroundTests.BrakeOnTaggedAsphalt_RecordsCombinationContacts(1.0f,0.625d)
+System.NullReferenceException : Object reference not set to an instance of an object.
+Game.Tests.RouteGroundTests.Dk65_07_ImporterRouteHeights_LieOnTheCarriageway
+dk65-07 not imported
+Game.Tests.RouteGroundTests.GroundQuery_UsesCurrentWetnessOnTaggedDryAsphalt(DryAsphalt,System.Double[])
+surface=DryAsphalt wetness=[0, 1, 0,5, 0] friction=[1, 1, 1, 1]
+
+  Expected and actual are both <System.Double[4]>
+  Values differ at index [1]
+  Expected: 0.625d
+  But was:  1.0d
+
+Game.Tests.RouteGroundTests.GroundQuery_UsesCurrentWetnessOnTaggedDryAsphalt(WetAsphalt,System.Double[])
+surface=WetAsphalt wetness=[0, 1, 0,5, 0] friction=[0,625, 0,625, 0,625, 0,625]
+
+Game.Tests.RouteGroundTests.GroundQuery_UsesCurrentWetnessOnTaggedDryAsphalt(Gravel,System.Double[])
+surface=Gravel wetness=[0, 1, 0,5, 0] friction=[0,7, 0,7, 0,7, 0,7]
+
+Game.Tests.RouteGroundTests.GroundQuery_UsesCurrentWetnessOnTaggedDryAsphalt(null,System.Double[])
+surface=untagged wetness=[0, 1, 0,5, 0] friction=[1, 1, 1, 1]
+
+Game.Tests.RouteGroundTests.StartCheck_RouteStoredOnTheTerrainUnderTheRoad_IsFree
+Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
