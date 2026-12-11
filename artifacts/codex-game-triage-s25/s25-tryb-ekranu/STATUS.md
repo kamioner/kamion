@@ -32,3 +32,6 @@
 
 - Wznowienie. Scalono main 9eadcb402 do d97c402d4. Brak zmian w PcSettings i DrivingLab względem WIP.
 - Następny krok pod slotem heavy `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter PcSettingsTests`.
+
+- Po scaleniu EditMode 36/36 i GIS 77/77 w 97,77 s (GIS). Slot zwolniony.
+- Następny krok pod slotem heavy `Unity.exe -batchmode -nographics -buildTarget Win64 -buildWindows64Player <temp>/Kamion.exe`.
