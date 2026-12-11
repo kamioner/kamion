@@ -7140,3 +7140,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-bialystok-plan-s25 — krok 1
 - Pobrano granicę PRG gminy 2061011 z oficjalnego API GUGiK.
 - Następny krok: `Get-ChildItem Data/regions/*/region.yaml` i przecięcie siatki EPSG:2180 z PRG.
+
+## codex-bialystok-plan-s25 — krok 2
+- Zinwentaryzowano 196 definicji, 81 ortofoto o zgodnych granicach. Miasto przecina 41 pól, w tym 16 z produktami, 3 szkielety DW676 i 22 puste.
+- Następny krok: `wgpy.cmd -B artifacts/codex-bialystok-plan-s25/rysuj_mape.py` i przegląd PNG.
