@@ -6995,3 +6995,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r296-s25
 - Start z b9dee8758 na gałęzi zadania. Przeczytano reguły, standard grafiki i raport rundy 295. B-976 i B-977 pozostają przypisane rundzie 295.
 - Następny krok: `rg -n 'PNG|manifest|coverage' scripts/png_structure.py scripts/map-audit-near.py scripts/stream-report.py` i sprawdzenie trafień w raportach oraz ADR.
+
+- Sonda SBS odtworzyła 2/2 podmiany pogody z kodem 0 i planszą pod błędną etykietą. Kontrola tRNS RGB8 prawidłowo wykryła 6/6 wariantów przezroczystości.
+- Następny krok: `rg -n 'tRNS|alpha_minimum|capture_labels' scripts/png_opacity.py tests/gis/test_sbs_pairs.py tests/scripts/test_png_structure.py` i próba krycia pozostałych głębi.
