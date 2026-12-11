@@ -7160,3 +7160,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano reguły i receptę. CheckOnly potwierdził SHA i rozmiar 15 plików (617 165 705 B). Zastane Data/raw/derived, gugik i osm wskazują na wspólne dane.
 - Następny krok: `pwsh -NoProfile -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region dw676-suprasl-01 -Root E:/kamion-wt/tile-dw676-suprasl-01-s25`.
+
+- Krok 2. Staging na fizycznym E: ponownie zweryfikował 15 kopii. Trzy katalogi robocze są prywatne. Zapisano pin NMT 2025, zgodny z Wygodą i planem kafla 02.
+- Następny krok: `wgpy.cmd -B tools/worldgen/wave_inputs.py Data/Plans/d67-etap4 --tiles dw676-suprasl-01 --write` oraz `wgpy.cmd -B tools/worldgen/build_region.py --region dw676-suprasl-01 --offline-index` przy KAMION_OFFLINE=1.
