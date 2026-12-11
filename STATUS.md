@@ -7093,3 +7093,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: po zakończeniu audytu audio uzupełnić WYNIKI.md i opublikować `robocopy artifacts/codex-b983-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b983-s25 /E`.
 - Audio zaliczyło 726/726 w 222,76 s. Welch zgłosił skrócenie okna próbki testowej. Opublikowano WYNIKI.md, reproduktor i plansze przed/po. Centralna kopia ma zgodne SHA-256 18/18 plików i 13/13 działających odsyłaczy. Świeże kadry #12 UNVERIFIED. Kafle 0.
 - Następny krok dla lidera po publikacji #12: git merge --no-ff codex-b983-s25, potem odbiór High clear/overcast według WYNIKI.md w centralnych artefaktach zadania.
+
+### codex-backlog-r302-s25
+- Przeczytano zasady, raport rundy 301, HANDOVER oraz ADR 0060 i 0246. Do reprodukcji wybrano zamianę ID kadrów N-2 i niespójny licznik `captured` manifestu Gate 3. Odrzucono sam wpis `ready` bez `load`, już rozpatrzony w rundach 216 i 238.
+- Następny krok po zapisaniu sondy: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r302-s25/proba.py --archive 'C:/Users/matma/Documents/Claude/kamion/artifacts' --out artifacts/codex-backlog-r302-s25/dowody/reprodukcja`.
