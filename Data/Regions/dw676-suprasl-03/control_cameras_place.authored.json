@@ -1,0 +1,10 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 0385); lokalne E/N względem (784139, 598271), kadrowanie WORKING_VALUE",
+  "cameras": [
+    {"id":"dw676_zachod","pos_en":[-968,655],"heading_deg":230,"eye_m":2.5,"fov_deg":62,"pitch_deg":-4,"note":"Obie jezdnie przy zachodnim szwie"},
+    {"id":"dw676_polnoc","pos_en":[-451,999],"heading_deg":58,"eye_m":2.5,"fov_deg":62,"pitch_deg":-4,"note":"DW676 w kierunku Supraśla"},
+    {"id":"karakule_polnoc","pos_en":[566,991],"heading_deg":20,"eye_m":2.5,"fov_deg":62,"pitch_deg":-4,"note":"Karakule przy północnym szwie"},
+    {"id":"karakule_poludnie","pos_en":[120,-987],"heading_deg":190,"eye_m":2.5,"fov_deg":62,"pitch_deg":-4,"note":"Karakule w stronę Bagnówki–Sowlan"}
+  ]
+}

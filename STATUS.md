@@ -7163,3 +7163,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Prywatny staging i `wave_inputs --write` zakończone. Zapisano pin NMT 2025 i trzy lokalne manifesty. Rejestr wskazuje 2002 jako podstawowy. Lokalny adapter stosuje 2061 zgodnie z kartą.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B artifacts/dw676-suprasl-03/build-region.py`.
+
+- `build_region --offline-index` zakończony w 153,27 s. Graf 163 węzły / 169 krawędzi, 728 budynków. Zapisano punkty i kamery QA. Skompletowana definicja używa powiatów 2061 i 2002.
+- Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-dw676-suprasl-03-s25`, potem `wgpy.cmd -B tools/worldgen/roads/build_world.py --region dw676-suprasl-03 --check-route`.
