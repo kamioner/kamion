@@ -7098,3 +7098,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 1. Przeczytano zasady, raport rundy 301 i ADR 0266. HANDOVER, raporty i kod potwierdzają otwarte B-985. Parser zachowuje nazwy powtórzeń, lecz wybór okna bierze ostatnią wartość.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b985-s25/proba.py przed`.
+
+- Krok 2. Sonda bazowa na tym samym śladzie potwierdziła 4 przypadki PASS i 2 FAIL z powieloną deklaracją. Dane i planszę zapisano w artefaktach.
+- Następny krok po wdrożeniu kontroli: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tools/pcperf/tests/test_pc_metrics.py`.
