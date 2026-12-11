@@ -14,6 +14,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -159,33 +160,38 @@ def _compose_pairs(renders: Path, out: Path, before: Path | None, segment: str |
     out.mkdir(parents=True, exist_ok=True)
     half = width // 2
     written, missing = [], []
-    for r in refs:
-        cam = r['camera']
-        if segment and r.get('segment') != segment:
-            continue
-        if cameras and not any(c in cam for c in cameras):
-            continue
-        photo = root / (r.get('comparison_photo') or r['photo'])
-        after = renders / f'{cam}.png'
-        prior = before / f'{cam}.png' if before else None
-        if not photo.exists() or not after.exists() or (prior is not None and not prior.exists()):
-            missing.append(cam)
-            continue
-        h = round(half * r['height'] / r['width'])
-        credit = f"{r.get('author', '?')} {r.get('captured_at', '')} {r.get('license', '')} ({r.get('source_id', '')})"
-        p = _fit(photo, half, h); _label(p, 'photo ' + credit, font)
-        a = _render_panel(after, half, h, label, font, captures)
-        rows = [(p, a)]
-        if prior is not None:
-            b = _render_panel(prior, half, h, before_label, font, before_captures)
-            p2 = _fit(photo, half, h)
-            rows = [(p, b), (p2, a)]
-        sheet = Image.new('RGB', (width, h * len(rows)))
-        for i, (left, right) in enumerate(rows):
-            sheet.paste(left, (0, i * h)); sheet.paste(right, (half, i * h))
-        dest = out / f'{cam}.jpg'
-        sheet.save(dest, quality=88)
-        written.append(dest)
+    # Encode all selected pairs before replacing any published sheet.
+    with TemporaryDirectory(prefix='.compose-', dir=out) as directory:
+        staging = Path(directory)
+        for r in refs:
+            cam = r['camera']
+            if segment and r.get('segment') != segment:
+                continue
+            if cameras and not any(c in cam for c in cameras):
+                continue
+            photo = root / (r.get('comparison_photo') or r['photo'])
+            after = renders / f'{cam}.png'
+            prior = before / f'{cam}.png' if before else None
+            if not photo.exists() or not after.exists() or (prior is not None and not prior.exists()):
+                missing.append(cam)
+                continue
+            h = round(half * r['height'] / r['width'])
+            credit = f"{r.get('author', '?')} {r.get('captured_at', '')} {r.get('license', '')} ({r.get('source_id', '')})"
+            p = _fit(photo, half, h); _label(p, 'photo ' + credit, font)
+            a = _render_panel(after, half, h, label, font, captures)
+            rows = [(p, a)]
+            if prior is not None:
+                b = _render_panel(prior, half, h, before_label, font, before_captures)
+                p2 = _fit(photo, half, h)
+                rows = [(p, b), (p2, a)]
+            sheet = Image.new('RGB', (width, h * len(rows)))
+            for i, (left, right) in enumerate(rows):
+                sheet.paste(left, (0, i * h)); sheet.paste(right, (half, i * h))
+            dest = out / f'{cam}.jpg'
+            sheet.save(staging / dest.name, quality=88)
+            written.append(dest)
+        for sheet in staging.iterdir():
+            sheet.replace(out / sheet.name)
     if missing:
         print(f'pairs: {len(missing)} cameras without photo/render: {", ".join(missing)}', file=sys.stderr)
     return written, missing

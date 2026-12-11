@@ -89,6 +89,12 @@ the two archives independently. Legacy frames without complete provenance show `
 Mixed commits within a render directory, duplicate camera claims and PNG hash mismatches fail
 with a diagnostic. When `-OutputRoot` is omitted, HEAD still selects the default directory.
 
+B-979 stages the JPEGs for each `pairs` invocation before publication. If any
+selected pair fails capture integrity validation or cannot be composed, existing
+JPEGs remain intact and a fresh output directory receives zero JPEGs. Missing
+inputs still count toward the `--require-all` exit status and complete pairs
+are published when those are the only omissions.
+
 ## Validation
 
 - Full Low set rendered with the tool on this branch before the merge (e3a25c28 data, world = main a6cfe38):
