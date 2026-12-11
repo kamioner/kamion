@@ -15,3 +15,4 @@ Invoke-LenceStep junction "$box/tools/worldgen/qa/junction_topview.py" --region 
 Invoke-LenceStep seam "$box/tools/worldgen/qa/seams.py" --tiles "$rid,bialystok-bacieczki-polnoc" --json "$a/pair.json" --md "$a/pair.md"
 Invoke-LenceStep budget -m pytest -p no:cacheprovider -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Invoke-LenceStep gis -m pytest -p no:cacheprovider -q tests/gis/test_seam_z.py tests/gis/test_seams_0224.py tests/gis/test_route_connectivity.py
+Invoke-LenceStep combo "$a/combo.py"

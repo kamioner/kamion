@@ -7247,3 +7247,6 @@ pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki
 
 bialystok-bacieczki-lence | S 2049/2049 próbek względem NMT, max 0.000374 m. Sąsiad bez produktów. W kolejce heavy.
 Get-Content artifacts/bialystok-bacieczki-lence/time.txt
+
+bialystok-bacieczki-lence | Potwierdzono 9646,03 m² na PRG z planu. ADR 0382, pomiar toru kół w bloku heavy.
+Get-Content artifacts/bialystok-bacieczki-lence/world.log -Tail 10
