@@ -7242,3 +7242,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 - Skorupy po merge main, NMT 2025. Następnie `pwsh -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-skorupy -Root (Get-Location).Path -CheckOnly`.
 - Skorupy. CheckOnly 15/15, build_region 702 węzły, 784 krawędzie, 3638 budynków, Z 146.7 m, 0 braków. Dalej po zajęciu heavy `wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-skorupy --check-route`.
+- Skorupy. Check-route 51 węzłów, świat 02:08:24, eksport 2616 m. Następnie `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-skorupy-s25` i QA GIS.
