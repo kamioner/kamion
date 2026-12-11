@@ -7004,3 +7004,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Pytest zakończył się kodem 0, 296/296 w 140,21 s, łącznie z czterema wymaganymi plikami budżetowymi. Obejrzano cztery PNG High clear/overcast.
 - Następny krok: `Get-Content artifacts/codex-backlog-r296-s25/WYNIKI.md -Encoding utf8`, następnie publikacja raportu i weryfikacja odsyłaczy oraz SHA-256 w katalogu centralnym.
+
+- Opublikowano WYNIKI.md i dowody centralnie. Weryfikacja SHA-256 109/109; odsyłacze 17/17. Kafle do odświeżenia 0. Świeży odbiór Unity ma status UNVERIFIED.
+- Następny krok dla lidera po publikacji #12: `Get-Content "C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r296-s25/WYNIKI.md" -Encoding utf8`, następnie osobno zlecić B-978 i B-979 według kryteriów w raporcie.
