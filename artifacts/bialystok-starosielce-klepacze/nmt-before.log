@@ -1,0 +1,16 @@
+[build] OSM layers
+[osm_extract] parsing podlaskie-261108.osm.pbf (one-off, cached afterwards)
+[build] road graph
+[build] terrain
+Traceback (most recent call last):
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-starosielce-klepacze-s25\artifacts\bialystok-starosielce-klepacze\offline.py", line 13, in <module>
+    b.main()
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-starosielce-klepacze-s25\tools\worldgen\build_region.py", line 320, in main
+    tmeta, z = build_terrain(region, out_dir, raw_dir, nmt_id, margin=32 if a.offline_index else 0,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-starosielce-klepacze-s25\tools\worldgen\build_region.py", line 108, in build_terrain
+    fills = terrain.repair_nmt(z, bounds, {f["godlo"] for f in files}, road_footprints)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\tile-bialystok-starosielce-klepacze-s25\tools\worldgen\terrain.py", line 171, in repair_nmt
+    raise ValueError(f"NMT gap in road footprint: {len(points)} samples at {points[0]}")
+ValueError: NMT gap in road footprint: 12 samples at (772491, 589843)
