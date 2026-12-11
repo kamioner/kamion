@@ -47,3 +47,5 @@ Odchylenie położenia czterech głównych punktów względem karty wynosi maks.
 Model przedimportowy zapór wskazuje dwie pary ze stykiem wierszy. Obie są oznaczone jako rozdzielane przez ResolveClosures. S to 1066411550 × 700400166, E to 461131659 × 538815014. Żadna para nie dotyczy głównego wylotu Białostockiej.
 
 Wyjątki bazowe repozytorium pozostają poza tym pomiarem. Odbiór geometrii sąsiada, niwelety, pasów i kierunków w GLB oraz jazda przez granicę pozostają UNVERIFIED.
+
+Indeksy ingest sąsiadów mają ten sam pin NMT 2025. Na każdy bok przypadają dwa wspólne arkusze NMT i dwa ORTO z identycznym SHA-256 po obu stronach w planie. [Porównanie indeksów](szwy-indeksy.json)

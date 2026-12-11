@@ -24,3 +24,5 @@ Wykaz przystanków powiatowych potwierdza ciąg 1484B przez Stanisławowo i Soln
 | W | bialystok-dojlidy-izabelin | Olmoncka 208415200, Adama Mickiewicza 977514049 | 5 |
 
 Współrzędne, kierunki i wysokości węzłów zawiera `graph-audit.json`. Odbiór geometrii po stronie obu kafli i przejazd w playerze pozostają otwarte. Menu, katalog, zestawy buildów, linki tras i graf streamingu integruje lider.
+
+W planie ingest czterech sąsiadów pin NMT to 2025. Na każdym boku zgadza się SHA dwóch wspólnych arkuszy NMT i dwóch ORTO. Różnice przetworzonej niwelety i wpływ klipowania jezdni pozostają do pomiaru na produktach sąsiadów.

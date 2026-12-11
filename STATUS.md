@@ -7176,3 +7176,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Zapisano 30 wlotów brzegowych oraz dwa potencjalne konflikty zapór rozdzielane przez ResolveClosures według modelu offline. Cztery kafle sąsiednie w tej rewizji bez grafów. PBF zwrócił 0 relacji zakazu skrętu dla kafla.
 - Następny krok: `Get-Content artifacts/bialystok-dojlidy-gorne/heavy.log -Tail 10`; aktywna kolejka heavy wykona check-route i eksport świata po uzyskaniu slotu.
+
+- Potwierdzono NMT 2025 po obu stronach każdego szwu. Zgodne wszystkie 16 porównań SHA wspólnych arkuszy NMT i ORTO. Zapisano receptę odtworzenia izolowanego stagingu.
+- Następny krok: `Get-Content artifacts/bialystok-dojlidy-gorne/heavy.log -Tail 6`, a po rozpoczęciu procesu odczyt `build_world.log`.
