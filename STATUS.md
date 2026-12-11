@@ -7093,3 +7093,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
 - Skrypt test-audio.ps1 rundy 16 zakończył się wynikiem 726/726 w 220,07 s. Welch skrócił okno dla krótkiej próbki testowej i zgłosił jedno ostrzeżenie.
 - Następny krok z tools/perf: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+- Zestaw tools/perf zaliczył 298/298 w 23,97 s.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b984-s25/proba.py --archive C:/Users/matma/Documents/Claude/kamion/artifacts --out artifacts/codex-b984-s25/dowody`.
