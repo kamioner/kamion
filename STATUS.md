@@ -7241,3 +7241,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 Bagnówka — scalenie main, build_region 232,35 s, NMT bez luk. Następnie pwsh artifacts/bialystok-bagnowka/run-offline.ps1 World
 Bagnówka — zgadzają się SHA orto i NMT, kotwica Z 153,1 m. Następnie pwsh artifacts/bialystok-bagnowka/run-offline.ps1 World
 Bagnówka ADR 0368 — 55 węzłów granicznych, R osi 12,85 m. Po World uruchomić pwsh artifacts/bialystok-bagnowka/run-offline.ps1 QA
+Bagnówka — build_world 2822,95 s, eksport 528 m, 33 uwagi poza trasą. Następnie pwsh artifacts/bialystok-bagnowka/run-offline.ps1 QA
