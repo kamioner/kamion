@@ -251,6 +251,72 @@ def test_find_phone_matches_prefixed_and_suffixed_names(tmp_path):
     assert [f.name for f in ge.find_phone(tmp_path, "g3a_eye_s001")] == []   # no partial id match
 
 
+@pytest.mark.parametrize("case", [
+    "shared", "reversed-name", "reversed-spec", "shared-with-alternative", "distinct", "editor-only",
+])
+@pytest.mark.usefixtures("valid_audit")
+def test_phone_path_assigns_to_at_most_one_camera(tmp_path, case):
+    a, b, independent = "route-a", "route-b", "junction"
+    cameras = [a, b, independent]
+    region = tmp_path / "Data/Regions/test"
+    region.mkdir(parents=True)
+    spec_order = cameras[::-1] if case == "reversed-spec" else cameras
+    (region / "gate3_cameras.json").write_text(
+        json.dumps({"cameras": [{"id": cam} for cam in spec_order]}), encoding="utf-8"
+    )
+    renders = tmp_path / "renders/High-clear"
+    renders.mkdir(parents=True)
+    for cam, value in zip(cameras, (120, 130, 140)):
+        frame(renders / f"{cam}.png", value)
+
+    phone = tmp_path / "phone"
+    expected = {}
+    if case != "editor-only":
+        (phone / "run").mkdir(parents=True)
+        expected[independent] = ("run/junction.png", 170)
+    if case in ("distinct", "shared-with-alternative"):
+        expected[a] = ("run/route-a.png", 180)
+    if case == "distinct":
+        expected[b] = ("run/route-b.png", 190)
+    for relative, value in expected.values():
+        frame(phone / relative, value)
+    shared = case in ("shared", "reversed-name", "reversed-spec", "shared-with-alternative")
+    if shared:
+        relative = f"run/{b}_{a}.png" if case == "reversed-name" else f"run/{a}_{b}.png"
+        frame(phone / relative, 110)
+
+    cli = subprocess.run(
+        [sys.executable, "-B", ge.__file__, "--repo", str(tmp_path), "--out", str(tmp_path),
+         "--phone-dir", str(phone), "--region", "test", "--tiers", "High", "--lightings", "clear"],
+        capture_output=True, text=True, check=False,
+    )
+    assert cli.returncode == int(shared), cli.stdout + cli.stderr
+    result = json.loads((tmp_path / "gate3-evidence.json").read_text(encoding="utf-8"))
+    checks = result["checks"]
+    assert result["overall"] == ("FAIL" if shared else "PASS")
+    assert set(result["phone_screencaps_missing_for"]) == set(cameras) - expected.keys()
+    md = (tmp_path / "gate3-evidence.md").read_text(encoding="utf-8")
+    assert f"Phone screencaps: {len(expected)}/3" in md
+    for cam in cameras:
+        assert result["sheets"][cam]["phone"] == ([str(phone / expected[cam][0])] if cam in expected else [])
+        with PIL.open(tmp_path / "sheets" / f"{cam}.png") as sheet:
+            assert sheet.getpixel((1100, 250)) == (expected[cam][1] if cam in expected else 40,) * 3
+
+    exposure = checks["frame_exposure"]
+    assert exposure["verdict"] == "PASS"
+    assert exposure["frames_checked"] == 3 + len(expected) + int(shared)
+    if case != "editor-only":
+        assert checks["unique_phone_frames"]["verdict"] == "PASS"
+        assignment = checks["unambiguous_phone_assignments"]
+        assert assignment["verdict"] == ("FAIL" if shared else "PASS")
+        assert assignment["conflicts"] == ([{"path": relative, "cameras": [a, b]}] if shared else [])
+    else:
+        assert "unambiguous_phone_assignments" not in checks
+    if shared:
+        assert f"phone frame `{relative}` matches cameras `{a}`, `{b}`" in md
+        assert any(row["frame"] == f"phone {relative}" and row["ok"] for row in exposure["worst_p50"])
+
+
 def test_spawn_camera_is_out_of_the_truck():
     d = json.loads((REPO / "Data/Regions/bialystok-industrial-c/gate3_cameras.json").read_text(encoding="utf-8"))
     c = next(c for c in d["cameras"] if c["id"] == "g3a_eye_s0012")
