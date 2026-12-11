@@ -7256,3 +7256,4 @@ Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/build-world.ps1
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 Piaski 0366 — scalono main, zachowano oba dzienniki. Dalej: pwsh -File artifacts/bialystok-piaski/build-world.ps1
+Piaski 0366 — check-route OK, 25 węzłów. Obejrzano orto-graf, odrzucono prywatny wjazd. Budowa w kolejce. Dalej: Get-Content artifacts/bialystok-piaski/run.log -Tail 10
