@@ -7136,3 +7136,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 4. Końcowa sonda potwierdziła 18 przebiegów. Obejrzano cztery plansze High clear i overcast. Skopiowano raport z dowodami i potwierdzono SHA-256 112 plików. Unity, import i generowanie świata: 0. Kafle do odświeżenia: 0.
 - Następny krok dla lidera: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r304-s25/WYNIKI.md'`; po publikacji #12 zlecić B-991 i B-992 według kryteriów w raporcie.
+
+## codex-game-triage-s25 · 11.12.2026
+- Krok 1. Przeczytano reguły repozytorium i źródła odbioru #12. Ustalono rozdział między kodem, regeneracją i odbiorem playera. Baza audytu: 1fae0ade2.
+- Następny krok: `git log -1 -- docs/owner/BACKLOG-S21.md; rg -n 'CanStartJob|OfferPoseIsCurrent|SetHeads|SampleMotion' game/Assets/_Project`.
