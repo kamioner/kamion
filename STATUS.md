@@ -7175,3 +7175,7 @@ Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/check-route.ps1
 
 Wyciąg relacji skrętu OSM z przypiętego PBF zapisany jako turn_restrictions.json. Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/build-world.ps1
 
+
+Wybrano S–W (2196,32 m osi) po wykryciu aktywnego tagu pasa autobusowego 561605180 w kierunku W–S. S–W nie przecina relacji zabraniających skrętu z PBF, ślad po rondzie i oznakowanie wymagają odbioru.
+Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/build-world.ps1
+
