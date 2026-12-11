@@ -5,3 +5,6 @@
 
 - Dodano próby EditMode dla obu rozkładów B-181, nominalnych 50/60 Hz, dokładnej granicy, długiego kroku przez kolejne przerwy oraz Off. Asercje dla przełączenia biegu i historii maski używają czasu od włączenia. Tolerancja porównania próbek to 2 × 10⁻⁶.
 - Następny krok po zakończeniu bazowych ujęć. Zmienić `WiperDrive.Step` i wykonać `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter CabMechanismsTests`.
+
+- Pierwsze uruchomienie Unity zgłosiło CS0103 w nowej telemetrii testowej. Zakwalifikowano `System.FormattableString`. Zegar produkcyjny nadal odpowiada bazie.
+- Następny krok. Ponowić `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting clear|overcast` z fazami bazowymi zmierzonymi po 12,01 s.

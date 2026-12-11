@@ -146,7 +146,7 @@ namespace Game.Tests
         static void AssertWipers(WiperDrive drive, WiperMode mode, int starts, int parks, float phase,
             float sincePark, float cycle)
         {
-            TestContext.WriteLine(FormattableString.Invariant(
+            TestContext.WriteLine(System.FormattableString.Invariant(
                 $"mode={drive.Mode}, starts={drive.Starts}, parks={drive.Parks}, phase={drive.Phase:R}, sincePark={drive.SecondsSincePark:R}"));
             Assert.That(drive.Mode, Is.EqualTo(mode));
             Assert.That(drive.Starts, Is.EqualTo(starts));
