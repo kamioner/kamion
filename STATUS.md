@@ -7170,3 +7170,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Porównanie nominalne szwu z Kleeberga: 10 dróg, 0 FAIL, 1 przejście profilu 0,25 m. Model zapór oznacza jedną parę na południu jako przycinaną przez ResolveClosures. Udokumentowano źródła i decyzje w ADR 0374.
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/build-world-private.ps1` pod slotem heavy.
+- Przygotowano pomiar wysokości kolizji GLB przy szwie, audyt 128 chunków na podstawie SHA oraz publikację dowodów. Prywatne dane referencyjne Kleeberga obejmują 8 chunków High przy szwie i heightmapę.
+- Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/build-world-private.ps1` (kolejka heavy po preflighcie).

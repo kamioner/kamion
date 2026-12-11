@@ -56,6 +56,7 @@ try {
             'tests/gis/test_wave_offline.py','tests/gis/test_qa_tools_0219.py','tests/gis/test_seam_taper_0275.py',
             'tests/gis/test_seams_p3_0304.py','tests/gis/test_seam_service_road_s25.py')
     }
+    $qa['pytest-gis'] = @('-m','pytest','-q','-p','no:cacheprovider','tests/gis')
     foreach ($item in $qa.GetEnumerator()) { [void](Run-Wg $item.Key $item.Value) }
     Get-ChildItem 'docs/reports/map' -Filter "${id}_*" -File | Copy-Item -Destination $ev
 } finally {
