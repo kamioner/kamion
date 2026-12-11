@@ -7033,3 +7033,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-backlog-r298-s25
 - Przeczytano reguły, ADR 0240 oraz wzorzec rundy 297. B-822 jawnie dopuszcza wspólną maskę w W-H6, więc ten kandydat odpada. Do sprawdzenia pozostała zgodność audytu cieni z kontraktem importera dla transformacji węzła GLB.
 - Następny krok: `git log --oneline -- tools/rendering/thin_shadow_audit.py game/Assets/_Project/World/Import/GlbReader.cs` i sonda GLB przez `wgpy.cmd`.
+- Sonda B-981 potwierdziła 7/7 nieobsługiwanych wejść przyjętych przez `--check`: raporty identyczne z kontrolą. Skala 0,25 zmienia bok odniesienia z 0,500 na 0,125 m i raster z 2500 do 169 px na azymut. B-528 zamyka preflight reimportu, a sonda dotyczy samodzielnego audytu ADR 0240.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
