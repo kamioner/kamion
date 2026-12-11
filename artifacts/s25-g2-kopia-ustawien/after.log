@@ -1,0 +1,7 @@
+save=False trace= flush restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= flush refuseReplace restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= flush refuseReplace delete.bad restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= flush refuseReplace delete.bad move.bad restart=Backup fps=75 schema=9 future=True bad=True
+save=False trace= flush refuseReplace delete.bad move.bad move.json restart=File fps=120 schema=9 future=True bad=True
+save=True trace= flush refuseReplace delete.bad move.bad move.json restart=File fps=120 schema=9 future=True bad=True
+fail=0

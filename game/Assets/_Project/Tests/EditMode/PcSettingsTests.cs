@@ -98,6 +98,28 @@ namespace Game.Tests
         }
 
         [Test]
+        public void Store_SaveWithCorruptMain_PreservesBackupAndDiagnosticsAcrossRestart()
+        {
+            var store = new PcSettingsStore(m_Dir);
+            const string future = "{\"schemaVersion\":9,\"fpsCap\":75,\"extra\":[9007199254740993]}";
+            File.WriteAllText(store.BackupPath, future);
+            File.WriteAllText(store.CorruptPath, "older failure");
+            File.WriteAllText(store.FilePath, "{broken");
+            // Load normally quarantines the main file. Simulate it still being present at save.
+            var data = PcSettingsJson.TryParse(future, null);
+            data.fpsCap = 120;
+            store.Save(data);
+
+            var saved = new PcSettingsStore(m_Dir).Load(out var report);
+            Assert.AreEqual(PcSettingsLoadReport.Origin.File, report.Source);
+            Assert.AreEqual(120, saved.fpsCap);
+            Assert.AreEqual(9, report.FileSchemaVersion);
+            StringAssert.Contains("9007199254740993", File.ReadAllText(store.FilePath));
+            Assert.AreEqual(future, File.ReadAllText(store.BackupPath));
+            Assert.AreEqual("{broken", File.ReadAllText(store.CorruptPath));
+        }
+
+        [Test]
         public void Store_CorruptFile_FallsBackToBackup_AndKeepsBadCopy()
         {
             var store = new PcSettingsStore(m_Dir);
