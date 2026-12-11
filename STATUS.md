@@ -7239,3 +7239,4 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
 Bagnówka — scalenie main, build_region 232,35 s, NMT bez luk. Następnie pwsh artifacts/bialystok-bagnowka/run-offline.ps1 World
+Bagnówka — zgadzają się SHA orto i NMT, kotwica Z 153,1 m. Następnie pwsh artifacts/bialystok-bagnowka/run-offline.ps1 World
