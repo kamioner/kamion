@@ -2,3 +2,6 @@
 
 - Baza uruchomionego przez lidera worktree to `fc8c85a75`. Sonda .NET z plikiem produkcyjnym odtworzyła po wspólnym starcie fazy Fast 0,78125 oraz 0,859375 i po 13 parkowań. Zapis wejść i pozostałych prób w `proba-przed.log`.
 - Następny krok. Dokończyć `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting clear|overcast` pod slotem heavy, następnie zmienić zegar w `game/Assets/_Project/Vehicle/Runtime/WiperDrive.cs`.
+
+- Dodano próby EditMode dla obu rozkładów B-181, nominalnych 50/60 Hz, dokładnej granicy, długiego kroku przez kolejne przerwy oraz Off. Asercje dla przełączenia biegu i historii maski używają czasu od włączenia. Tolerancja porównania próbek to 2 × 10⁻⁶.
+- Następny krok po zakończeniu bazowych ujęć. Zmienić `WiperDrive.Step` i wykonać `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter CabMechanismsTests`.
