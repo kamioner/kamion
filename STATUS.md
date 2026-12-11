@@ -7166,3 +7166,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok `pwsh -NoProfile -File artifacts/bialystok-pieczurki-grabowka/build-offline.ps1`.
 - Obejrzano 7 zestawień ortofoto–graf i sprawdzono aktualne tagi 21 wayów w API OSM. 32 węzły cięcia, w tym 7 residential na wschodzie. Wstępny kandydat placu 764576064; przejazd, promień i uprawnienie do wjazdu UNVERIFIED. Generacja czeka w kolejce heavy.
 - Następny krok po zakończeniu bieżącego procesu `Get-Content artifacts/bialystok-pieczurki-grabowka/world-commands.csv`.
+- Skierowano raport GIS do katalogu dowodów. Pierwszą próbę przerwano w kolejce, przed zajęciem slotu, ponieważ domyślne qa_report.py zapisuje w docs/reports/map.
+- Następny krok `pwsh -NoProfile -File artifacts/bialystok-pieczurki-grabowka/build-offline.ps1`.
