@@ -7172,3 +7172,6 @@ Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/check-route.ps1
 Punkty autorskie ADR 0366. Przebieg QA W–S, z pominięciem odcinka Zwierzynieckiej z OSM maxweight=8 t. Oznakowanie zestawu UNVERIFIED.
 Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/check-route.ps1
 
+
+Wyciąg relacji skrętu OSM z przypiętego PBF zapisany jako turn_restrictions.json. Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/build-world.ps1
+
