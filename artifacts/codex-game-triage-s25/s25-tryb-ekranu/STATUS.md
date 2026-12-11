@@ -17,3 +17,6 @@
 
 - Zapis trybu dopiero w `KeepDisplay`. Cofnięcie, timeout i zamknięcie przywracają rzeczywiste wymiary, tryb i odświeżanie sprzed podglądu. Sześć przypadków regresji. `po-repro.log` potwierdza odczyt starego trybu po przerwaniu oraz zachowanie 75 FPS.
 - Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter PcSettingsTests` oraz High clear/overcast po zmianie pod slotem heavy.
+
+- Cztery bramki budżetowe z `wgpy.cmd` są zielone. `77 passed in 241.09s` w `pytest.log`.
+- Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter PcSettingsTests` na poprawce. Slot heavy w kolejce.
