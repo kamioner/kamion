@@ -541,6 +541,21 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
         if ok_files != sorted(png_sizes):
             problems.append(f"manifest lists {len(ok_files)} frame(s), folder holds {len(png_sizes)} PNG")
         if current_schema:
+            done = log["done"]
+            done_captured = done["captured"] if done is not None else None
+            recorded_shots = len(ok_files)
+            verified_pngs = len(png_sizes)
+            manifest_captured = manifest.get("captured")
+            captured_value = repr(manifest_captured) if "captured" in manifest else "<missing>"
+            done_value = str(done_captured) if done is not None else "<missing>"
+            capture_counts = (f"run={run_id}: {MANIFEST_NAME}: captured={captured_value}, "
+                              f"OK/TIMEOUT shots={recorded_shots}, verified PNGs={verified_pngs}, "
+                              f"DONE captured={done_value}")
+            if type(manifest_captured) is not int or manifest_captured < 0:
+                problems.append(f"{capture_counts} (expected a non-negative JSON integer in the manifest)")
+            elif (manifest_captured != recorded_shots or manifest_captured != verified_pngs
+                  or (done is not None and manifest_captured != done_captured)):
+                problems.append(f"{capture_counts} (capture counts disagree)")
             settle_timeouts = sum(shot["status"] == "TIMEOUT" for shot in ok_shots)
             manifest_timeout = manifest.get("timeout")
             if "timeout" not in manifest:
@@ -549,7 +564,6 @@ def verify_capture(out_dir: Path, poses: list[dict], lighting: str, log_text: st
                 problems.append(f"{MANIFEST_NAME}: invalid timeout {manifest_timeout!r}, expected a non-negative JSON integer")
             elif manifest_timeout != settle_timeouts:
                 problems.append(f"{MANIFEST_NAME}: timeout={manifest_timeout}, but shots list {settle_timeouts} TIMEOUT frame(s)")
-            done = log["done"]
             if done is not None and done["timeout"] != settle_timeouts:
                 problems.append(f"player log: DONE run={run_id} timeout={done['timeout']}, "
                                 f"but {MANIFEST_NAME} shots list {settle_timeouts} TIMEOUT frame(s)")

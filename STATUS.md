@@ -7121,3 +7121,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Sonda bazowa na archiwalnych PNG High clear i overcast dała 16 kodów 0, w tym 12 błędnych akceptacji. Zapisano JSON obu kontroli i obu prób TIMEOUT.
 - Następny krok po wdrożeniu walidacji: `pwsh -NoProfile -File artifacts/codex-b988-s25/proba.ps1 -Etap po`.
+
+- Krok 3. Wdrożono B-988 w `verify` i dodano regresję CLI w obu pogodach. Gate 3: 237 zaliczonych, 6 pominiętych. Sonda po zmianie: 12 odrzuceń kodem 6 i 4 poprawne kody 0, w tym 2 próby TIMEOUT.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -B -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`. Następnie testy perf i audio oraz kontrola plansz.
