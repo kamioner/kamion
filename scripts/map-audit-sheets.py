@@ -50,8 +50,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
+import re
 import sys
 from io import BytesIO
 from pathlib import Path
@@ -636,12 +638,26 @@ def montage(ids, tag=None, render_dir=None, *, output_dir: Path | None = None) -
                 _, m, d, dh = b
                 photo = raw(f"Data/raw/mapillary/{REGION}/{m['file']}")
                 try:
-                    with Image.open(photo) as source:
+                    payload = photo.read_bytes()
+                    with Image.open(BytesIO(payload)) as source:
                         mi = source.convert("RGB")
                 except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
+                    reason = f"unavailable ({type(error).__name__})"
+                else:
+                    expected = m.get("sha256")
+                    reason = None
+                    if "sha256" not in m:
+                        reason = "missing SHA-256"
+                    elif not isinstance(expected, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected):
+                        reason = "invalid SHA-256"
+                    else:
+                        actual = hashlib.sha256(payload).hexdigest()
+                        if actual != expected.lower():
+                            reason = f"SHA-256 mismatch: expected {expected}, actual {actual}"
+                if reason:
                     print(
-                        f'montage: camera "{cid}": Mapillary photo "{m["id"]}" ({m["file"]}) '
-                        f'unavailable ({type(error).__name__}); writing game and ortho panels',
+                        f'montage: camera "{cid}": Mapillary photo "{m["id"]}" ({photo}) '
+                        f'{reason}; writing game and ortho panels',
                         file=sys.stderr,
                     )
                     label(game, "Referencja Mapillary niedostępna", 14,
