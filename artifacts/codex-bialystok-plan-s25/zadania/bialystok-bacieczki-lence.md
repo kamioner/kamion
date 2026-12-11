@@ -1,5 +1,7 @@
 # bialystok-bacieczki-lence — nowy kafel Białegostoku
 
+ADR: 0382
+
 Nowy kafel nr 22 na mapie. Fala miejska 3. Odbierz wąs PRG i ciągłość terenu na szwie południowym. Jeżeli graf ma przejazd dla ciężarówki, zweryfikuj go. W razie braku użyj procedury kafla kontekstowego.
 
 - Pole `(-2,2)` na siatce 2048 m. EPSG:2180 bbox `[772875, 599295, 774923, 601343]`. Kotwica `[773899, 600319]`, Z z NMT w PL-EVRF2007-NH.

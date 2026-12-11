@@ -129,6 +129,9 @@ THROUGH = {
                                 "entry_ways": (236885860, 275244659)},
 }
 DRIVING_ORDER = ("dk8-s8-jeroniki", "bialystok-porosly", "bialystok-dojlidy-gorne")
+# Historical plan IDs stay in the source snapshot. The city plan reuses the
+# original Dojlidy Górne ID for the tile one row south.
+CURRENT_REGION_IDS = {"bialystok-dojlidy-gorne": "bialystok-dojlidy-kolonia"}
 TITLES = {
     "bialystok-porosly": "Białystok — DK8 Kleeberga na południe od ronda Kresowian w stronę S8, strefa przemysłowa (Porosły)",
     "dk8-s8-jeroniki": "DK8 → S8 — węzeł na południe od dk65-01, łącznik ekspresówki z Kleeberga (Jeroniki, Sienkiewicze)",
@@ -686,7 +689,7 @@ def build_plan(extract: dict, gugik: dict, budget: dict) -> dict:
     superseded_by = {}
     for tile in tiles:
         replacement = registered_by_bbox.get(tuple(tile["bbox"]))
-        if replacement is not None and replacement != tile["id"]:
+        if replacement is not None and replacement != CURRENT_REGION_IDS.get(tile["id"], tile["id"]):
             superseded_by[tile["id"]] = replacement
     return {
         "adr": ADR, "crs": regions.WORK_CRS, "tile_size_m": T,
@@ -904,14 +907,15 @@ def route_endpoints(tid: str, r: dict) -> str:
 def init_regions(plan: dict, gugik: dict) -> list[str]:
     written = []
     for tid, r in sorted(plan["defined"].items()):
-        d = REG / tid
+        region_id = CURRENT_REGION_IDS.get(tid, tid)
+        d = REG / region_id
         d.mkdir(parents=True, exist_ok=True)
         files = {"overrides.yaml": overrides_yaml(tid), "sources.authored.json": sources_authored(tid, gugik),
                  "route_endpoints.json": route_endpoints(tid, r) if r["found"] else None}
         for name, text in files.items():
             if text is not None and not (d / name).exists():     # authored files: never overwritten
                 (d / name).write_text(text, encoding="utf-8", newline="\n")
-                written.append(f"{tid}/{name}")
+                written.append(f"{region_id}/{name}")
     return written
 
 

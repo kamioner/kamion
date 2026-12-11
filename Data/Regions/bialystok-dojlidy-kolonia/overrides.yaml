@@ -1,11 +1,11 @@
-# Authored overrides of region bialystok-dojlidy-gorne (ADR 0278, rough definition: the tile is NOT ingested or built yet).
+# Authored overrides of region bialystok-dojlidy-kolonia (ADR 0278, rough definition: the tile is NOT ingested or built yet).
 # Every entry survives a re-import; coordinates are region-local E/N (origin EPSG:2180 782091, 590079)
 # or EPSG:2180 where the key says so. Nothing was checked on the orthophoto of this tile, and the built
 # neighbours carry no cross-section override on the ways crossing the shared edges, so the generator rules
 # apply (D63: drivable first). Open (ADR 0278): lamp policy (LED like bialystok-knyszynska?) - lead / owner.
 overrides:
   # agy-facades-p2-s25 (CRITIC wave-14 P2.5): weathering-s24 (COLOR_0 na dachach, +0 tris / +0 DC)
-  - id: bialystok-dojlidy-gorne-weathering-s24
+  - id: bialystok-dojlidy-kolonia-weathering-s24
     kind: facade_rules
     roof_weathering: true
     reason: >-

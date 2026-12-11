@@ -1,5 +1,7 @@
 # bialystok-dojlidy-izabelin — nowy kafel Białegostoku
 
+ADR: 0377
+
 Nowy kafel nr 17 na mapie. Fala miejska 2. Odbierz Mickiewicza, Olmoncką i przejazdy przy Olmontach. Uzgodnij styki z Dojlidami i Dojlidami Górnymi.
 
 - Pole `(1,-4)` na siatce 2048 m. EPSG:2180 bbox `[779019, 587007, 781067, 589055]`. Kotwica `[780043, 588031]`, Z z NMT w PL-EVRF2007-NH.

@@ -1,5 +1,7 @@
 # dw676-suprasl-03 — uzupełnienie definicji DW676
 
+ADR: 0385
+
 Zlecenie etapu 4. Lider powinien przypisać jednego wykonawcę także w kolejce DW676. Kontynuuj DW676 w okolicach Karakul. Szew wschodni należy też do etapu 4 poza miastem.
 
 - Pole `(3,1)` na siatce 2048 m. EPSG:2180 bbox `[783115, 597247, 785163, 599295]`. Kotwica `[784139, 598271]`, Z z NMT w PL-EVRF2007-NH.

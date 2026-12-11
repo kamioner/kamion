@@ -11,6 +11,8 @@ Sprawdzono kontrakt komend i plików w rewizji `8166da8af` oraz precedensy ADR 0
 
 ## Przygotowanie źródeł i grafu
 
+Aktualne uruchomienie dla tej partii jest w [raporcie przygotowawczym](../codex-bialystok-prep-s25/WYNIKI.md). Wykonawca korzysta z zaakceptowanego planu i prywatnego stagingu. Wspólną kolejkę brakujących arkuszy obsługuje lider.
+
 Z katalogu własnego worktree wykonaj blok po ustawieniu `$rid` ze zlecenia. `Run-Wg` zatrzymuje przebieg na pierwszym błędzie.
 
 ```powershell
@@ -24,12 +26,10 @@ New-Item -ItemType Directory -Force $ev | Out-Null
 $b = "Data/regions/$rid"
 ```
 
-Dla nowego pola, gdy trzeba pobrać arkusze, uruchom w oknie ingest z dostępem do sieci. Ingest wymaga gotowego wpisu `Region`. Jego `--dry-run` może odpytać indeks oraz wywołać pobranie OSM, więc sprawdź PBF przed użyciem tej flagi. Po potwierdzeniu cache wykonaj build grafu w oknie offline.
+Dla nowego pola, gdy trzeba pobrać arkusze, lider uruchamia ingest z dostępem do sieci we własnym katalogu wejść. Ingest wymaga gotowego wpisu `Region`. Jego `--dry-run` może odpytać indeks oraz wywołać pobranie OSM, więc sprawdź PBF przed użyciem tej flagi. Wykonawca zaczyna od stagingu i trybu offline poniżej.
 
 ```powershell
 Run-Wg tools/worldgen/ingest.py --region $rid
-$env:KAMION_OFFLINE = '1'
-Run-Wg tools/worldgen/build_region.py --region $rid
 ```
 
 Dla wejść zaakceptowanych na wzór fali (trzy pola DW676 mają plany w `Data/Plans/d67-etap4`) użyj alternatywnej ścieżki. `wave_inputs.py` weryfikuje bajty i SHA i zapisuje indeksy tego kafla. `--offline-index` sprawdza dodatkowo margines NMT i raster. Kolejny przebieg z tym indeksem zaczyna się od build_region.
