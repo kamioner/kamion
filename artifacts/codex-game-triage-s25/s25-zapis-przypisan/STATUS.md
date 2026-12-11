@@ -20,3 +20,6 @@
 
 - EditMode 17/20. Poprawna migracja i effectivePath, brak impulsu po QueueStateEvent. Próba InputState.Change w bieżącej klatce.
 - Następna komenda pod slotem heavy: pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StartupPersistenceTests
+
+- Przed startem testu w kolejce dodano inicjalizację kroku Input System wymaganego przez WasPressedThisFrame.
+- Następna komenda: Get-Content artifacts/codex-game-triage-s25/s25-zapis-przypisan/po-editmode.log

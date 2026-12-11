@@ -136,6 +136,7 @@ namespace Game.Tests
             {
                 actions.Asset.devices = new InputDevice[] { keyboard };
                 actions.Enable();
+                InputSystem.Update(); // WasPressedThisFrame requires a nonzero update step.
                 var intent = new DriverIntent();
                 var view = new ViewCommands();
                 actions.Keyboard.ReadCommands(ref intent, ref view);
