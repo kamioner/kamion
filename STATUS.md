@@ -7164,3 +7164,7 @@ Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/stage-private.p
 Prywatny staging 15 plików, 624799452 B, z ponowną kontrolą kopii. Ścieżka robocza artifacts/bialystok-piaski/offline.
 Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/build-region.ps1
 
+
+Build regionu w trybie offline zakończony. Graf, teren, budynki, ortofoto i piny w regionie oraz manifestach Piasków.
+Następny krok: pwsh -NoProfile -File artifacts/bialystok-piaski/check-route.ps1
+

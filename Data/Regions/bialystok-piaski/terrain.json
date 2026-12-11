@@ -1,0 +1,53 @@
+{
+ "bbox": [
+  776971.0,
+  591103.0,
+  779019.0,
+  593151.0
+ ],
+ "encoding": {
+  "decode": "z_m = offset_m + value * scale_m_per_unit",
+  "dtype": "uint16 little-endian",
+  "file": "Data/raw/derived/bialystok-piaski/heightmap_2049.r16",
+  "offset_m": 126.0,
+  "quantisation_step_mm": 0.5646,
+  "scale_m_per_unit": 0.0005645838101777677,
+  "span_m": 37.0
+ },
+ "height_datum": "PL-EVRF2007-NH (EPSG:9651)",
+ "missing_samples": 0,
+ "nmt_gap_fill": {
+  "areas": [
+   {
+    "bbox_epsg2180": [
+     777651,
+     592462,
+     777651,
+     592462
+    ],
+    "in_road": false,
+    "method": "IDW",
+    "samples": 1
+   }
+  ],
+  "margin_m": 32,
+  "method": "IDW, original 8-connected perimeter",
+  "samples": 1
+ },
+ "node_ij_to_xy": "x = bbox.xmin + i, y = bbox.ymax - j  (row 0 = north edge)",
+ "samples": [
+  2049,
+  2049
+ ],
+ "sampling": "Exact NMT nodes except recorded NMT gap fills (including margin).",
+ "sha256_r16": "15cd178be9cfda92b5ce995fbbeb0711c63ed2db63f167f89957a58f3ab44143",
+ "source_crs": "EPSG:2180",
+ "source_manifest": "wave-offline-nmt-bialystok-piaski",
+ "spacing_m": 1.0,
+ "stats_m": {
+  "max": 161.48,
+  "mean": 146.237,
+  "min": 127.53
+ },
+ "unity_hint": "Unity Terrain RAW import: 16-bit, Windows byte order, flip vertically (Unity row 0 = south); terrain size x/z = bbox width/height, y = span_m, position y = offset_m - origin_z"
+}
