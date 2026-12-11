@@ -7175,3 +7175,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Dodano punkt i kamerę ronda DW676 przy węźle n5693610410. Obejrzano szóstą planszę ortofoto, na której widać wyspę i wloty. Przygotowano pomiary GLB i izolację testów.
 - Następny krok po eksporcie trasy: `pwsh -NoProfile -File artifacts/dw676-suprasl-03/qa.ps1`.
+
+- Zestawiono wszystkie cztery krawędzie. Sześć punktów kontrolnych mieści się w 0,01 m względem współrzędnych z karty. Zweryfikowano bieżącą tabelę PZDW, a ograniczenia lokalne i przejazd na szwach pozostają UNVERIFIED.
+- Kolejka heavy, następna oczekująca pozycja: `pwsh scripts/unity-slot.ps1 -Status -Pool heavy`. Po wejściu uruchomiony blok wykona kontrolę trasy, budowę i eksport.
