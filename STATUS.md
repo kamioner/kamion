@@ -7236,3 +7236,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - tile-bialystok-sienkiewicza-s25 Staging SHA. Dalej wgpy.cmd tools/worldgen/wave_inputs.py artifacts/codex-bialystok-prep-s25/wejscia --tiles bialystok-sienkiewicza --write
 
 - tile-bialystok-sienkiewicza-s25 Graf 1808, NMT 2025. Dalej Get-Content Data/Regions/bialystok-sienkiewicza/roads.graph.json
+
+- tile-bialystok-sienkiewicza-s25 Trasa C. Dalej wgpy.cmd tools/worldgen/roads/build_world.py --region bialystok-sienkiewicza --context --refresh-restrictions
