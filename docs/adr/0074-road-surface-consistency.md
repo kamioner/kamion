@@ -54,6 +54,9 @@ słupy) się zgadzają; każda była poprawna „sama w sobie”.
 - `map-audit-sheets.py sheets --expect-camera` wymaga zgodnego zestawu nazw i osobnego kadru dla każdej kamery.
   Sygnatura obejmuje wymiary i zdekodowane RGB w natywnej precyzji, przed skalowaniem. Podwójny kadr
   kończy przebieg kodem 1, wskazuje oba wejścia i zachowuje poprzednią publikację.
+- `montage` porównuje te same sygnatury wśród poprawnych kadrów wybranych kamer przed zapisem JPEG (B-991).
+  Wskazuje ID i ścieżki wszystkich kamer z takim samym kadrem, pomija ich montaże, zapisuje pozostałe
+  i zwraca kod 1. Istniejące JPEG-i pozostają bez zmian.
 - `sheets` odrzuca pozycyjne ID kamer kodem 2 przed odczytem wejść. Komunikat wskazuje powtarzalną
   opcję `--expect-camera ID`. Argumenty pozycyjne służą do wybierania kamer w `montage` i `ortho`.
 - Przed dekodowaniem kadru gry `map-audit-sheets.py` waliduje strukturę statycznego PNG, w tym obecność
