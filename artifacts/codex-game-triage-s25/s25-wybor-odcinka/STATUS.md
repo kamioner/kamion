@@ -8,3 +8,6 @@
 
 - VQA DrivingLab High, `cab-driver` 1920×1080, clear i overcast. Obie próby zakończyły się wyjątkiem w `PlaceVehiclesForPreview` po zgłoszeniu brakującego prefabu `Tractor4x2_TRAKT`. Zestaw jazdy `UNVERIFIED`. Przygotowuję kontrolę High na dostępnej scenie Boot.
 - Następny krok. `pwsh scripts/visual-qa.ps1 -Scene Boot -Pc -BuildTarget Win64 -Tier High -Lighting clear -Cameras boot-eye-level -Width 1920 -Height 1080`.
+
+- Dodano regresje EditMode i PlayMode oraz próbę 68/81 z wirtualną klawiaturą i padem. Kompilację roboczych zmian sprawdzono na referencjach Unity z worktree.
+- Następny krok po bazowej VQA Boot. `git diff -- game/Assets/_Project/UI/BootMenu.cs` po wprowadzeniu pamięci ID i przed kolejnym commitem.

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using Game.Controls;
 using Game.Gameplay;
@@ -8,6 +9,7 @@ using Game.Rendering;
 using Game.UI;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
@@ -18,10 +20,12 @@ namespace Game.Tests
     public class StartMenuFlowTests
     {
         string m_Tier; int m_Fps;
+        string m_PreviousRegionPref;
 
         [SetUp]
         public void SetUp()
         {
+            m_PreviousRegionPref = PlayerPrefs.HasKey(BootMenu.PrefRegion) ? PlayerPrefs.GetString(BootMenu.PrefRegion) : null;
             PlayerPrefs.DeleteKey(ControlSettings.PrefKey);
             PlayerPrefs.DeleteKey(StartMenuOptions.PrefLighting);
             m_Tier = QualityTiers.Current; m_Fps = Application.targetFrameRate;
@@ -31,6 +35,9 @@ namespace Game.Tests
         [TearDown]
         public void TearDown()
         {
+            if (m_PreviousRegionPref == null) PlayerPrefs.DeleteKey(BootMenu.PrefRegion);
+            else PlayerPrefs.SetString(BootMenu.PrefRegion, m_PreviousRegionPref);
+            PlayerPrefs.Save();
             PlayerPrefs.DeleteKey(ControlSettings.PrefKey);
             PlayerPrefs.DeleteKey(StartMenuOptions.PrefLighting);
             QualityTiers.Apply(m_Tier); Application.targetFrameRate = m_Fps;
@@ -220,12 +227,18 @@ namespace Game.Tests
             Assert.AreEqual(2, BootMenu.InitialRegionIndex(regions, "ok-c"), "stored pick comes back");
             Assert.AreEqual(1, BootMenu.InitialRegionIndex(regions, "missing-a"), "stored pick missing from the APK: first available");
             Assert.AreEqual(-1, BootMenu.InitialRegionIndex(new List<BootRegionChoice> { regions[0] }, ""), "nothing in the APK: no picker");
-            PlayerPrefs.DeleteKey(BootMenu.PrefRegion);
+            Click(menu.gameObject, BootMenu.RegionPrevName);
+            Assert.AreEqual("ok-b", menu.CurrentRegion.Id);
             UnityEngine.Object.Destroy(menu.gameObject);
+            yield return null;
+
+            var reopened = BootMenu.Create(null, StartMenuOptions.Load(), new List<(string, Action)> { ("A", () => { }) }, null, null, regions);
+            try { Assert.AreEqual("ok-c", reopened.CurrentRegion.Id, "new Boot opens the last launched region"); }
+            finally { UnityEngine.Object.Destroy(reopened.gameObject); }
         }
 
         [UnityTest]
-        public IEnumerator Menu_RegionPicker_StepsWithinCorridor_ThenSwitchesCorridor()
+        public IEnumerator Menu_RegionPicker_RemembersBothCorridors_AcrossWrapAndSingleEntryGroup()
         {
             PlayerPrefs.DeleteKey(BootMenu.PrefRegion);
             const string dw669 = "Etap 1 · DW669", dk65 = "Etap 3 · DK65";
@@ -235,7 +248,9 @@ namespace Game.Tests
                 new BootRegionChoice("b", "Starosielce", "Al. Niepodległości", true, null, dw669),
                 new BootRegionChoice("c", "Za Downarami", "Przed zjazdem na DW670", true,
                     () => Assert.Fail("Odcinek przejazdowy uruchomił start"), dk65, noStart: true),
-                new BootRegionChoice("d", "Grajewo", "Ul. Ełcka", false, null, dk65),
+                new BootRegionChoice("d", "Grajewo", "Ul. Ełcka", false,
+                    () => Assert.Fail("Niedostępny odcinek uruchomił start"), dk65),
+                new BootRegionChoice("e", "Łapy", "", true, null, "DW678"),
             };
             var menu = BootMenu.Create(null, StartMenuOptions.Load(), new List<(string, Action)> { ("A", () => { }) }, null, null, regions);
             try
@@ -245,6 +260,8 @@ namespace Game.Tests
                 Assert.AreEqual("b", menu.CurrentRegion.Id);
                 Click(menu.gameObject, BootMenu.RegionNextName);
                 Assert.AreEqual("a", menu.CurrentRegion.Id);
+                Click(menu.gameObject, BootMenu.RegionPrevName);
+                Assert.AreEqual("b", menu.CurrentRegion.Id);
                 Click(menu.gameObject, "RegionGroupNext");
                 Assert.AreEqual("c", menu.CurrentRegion.Id);
                 Assert.AreEqual(dk65, menu.CurrentRegion.Group);
@@ -257,14 +274,81 @@ namespace Game.Tests
                 start.onClick.Invoke();
                 Click(menu.gameObject, BootMenu.RegionNextName);
                 Assert.AreEqual("d", menu.CurrentRegion.Id);
+                Assert.IsFalse(start.interactable);
                 Assert.AreEqual(BootMenu.RegionMissingLabel, start.GetComponentInChildren<Text>().text);
+                start.onClick.Invoke();
                 Click(menu.gameObject, "RegionGroupNext");
-                Assert.AreEqual("a", menu.CurrentRegion.Id);
+                Assert.AreEqual("e", menu.CurrentRegion.Id);
+                Click(menu.gameObject, BootMenu.RegionNextName);
+                Click(menu.gameObject, BootMenu.RegionPrevName);
+                Assert.AreEqual("e", menu.CurrentRegion.Id, "both directions wrap in the singleton");
+
+                Click(menu.gameObject, "RegionGroupNext");
+                Assert.AreEqual("b", menu.CurrentRegion.Id, "group wrap restores DW669 without any region steps");
+                Click(menu.gameObject, "RegionGroupNext");
+                Assert.AreEqual("d", menu.CurrentRegion.Id, "return to DK65 needs no region steps");
+                Assert.IsFalse(start.interactable);
+                Assert.AreEqual(BootMenu.RegionMissingLabel, start.GetComponentInChildren<Text>().text);
+                Click(menu.gameObject, BootMenu.RegionPrevName);
+                Click(menu.gameObject, "RegionGroupPrev");
+                Click(menu.gameObject, "RegionGroupNext");
+                Assert.AreEqual("c", menu.CurrentRegion.Id, "the remembered entry can also be a transit tile");
+                Assert.IsFalse(start.interactable);
+                Assert.AreEqual("Odcinek tylko do przejazdu", start.GetComponentInChildren<Text>().text);
+                start.onClick.Invoke();
+                Assert.IsFalse(PlayerPrefs.HasKey(BootMenu.PrefRegion), "browsing never saves a launch");
             }
             finally
             {
                 UnityEngine.Object.Destroy(menu.gameObject);
             }
+        }
+
+        // The EditMode assembly references these fixtures through Game.Tests.PlayMode.
+        public static string RegionAfterCatalogChange(bool removeViewed, bool siblingAvailable)
+        {
+            var oldEventSystem = UnityEngine.Object.FindAnyObjectByType<EventSystem>();
+            string previous = PlayerPrefs.HasKey(BootMenu.PrefRegion) ? PlayerPrefs.GetString(BootMenu.PrefRegion) : null;
+            var first = new BootRegionChoice("a1", "A1", "", true, null, "A", noStart: true);
+            var sibling = new BootRegionChoice("a2", "A2", "", siblingAvailable, null, "A");
+            var viewed = new BootRegionChoice("a3", "A3", "", true, null, "A");
+            var regions = new[] { first, sibling, viewed, new BootRegionChoice("b1", "B1", "", true, null, "B") };
+            BootMenu menu = null;
+            try
+            {
+                PlayerPrefs.SetString(BootMenu.PrefRegion, viewed.Id);
+                menu = BootMenu.Create(null, StartMenuOptions.Load(), new[] { ("A", (Action)(() => { })) }, null, regions: regions);
+                Click(menu.gameObject, "RegionGroupNext");
+                regions[1] = removeViewed ? sibling : viewed;
+                regions[2] = removeViewed ? new BootRegionChoice("a4", "A4", "", false, null, "A") : sibling;
+                Click(menu.gameObject, "RegionGroupPrev");
+                return menu.CurrentRegion.Id;
+            }
+            finally
+            {
+                if (menu != null) UnityEngine.Object.DestroyImmediate(menu.gameObject);
+                var testEventSystem = UnityEngine.Object.FindAnyObjectByType<EventSystem>();
+                if (oldEventSystem == null && testEventSystem != null)
+                    UnityEngine.Object.DestroyImmediate(testEventSystem.gameObject);
+                if (previous == null) PlayerPrefs.DeleteKey(BootMenu.PrefRegion);
+                else PlayerPrefs.SetString(BootMenu.PrefRegion, previous);
+            }
+        }
+
+        public static GameObject CreateRegionCaptureMenu(Camera camera, RegionCatalog catalog, HashSet<string> installed,
+            out Func<string> selected, out Func<bool> canStart)
+        {
+            var regions = catalog.regions.OrderBy(r => r.stage).GroupBy(r => r.MenuGroup).SelectMany(g => g)
+                .Select(r => new BootRegionChoice(r.id, r.label, r.description, installed.Contains(r.id),
+                    () => { }, r.MenuGroup, noStart: installed.Contains(r.id) && r.noStart)).ToArray();
+            var menu = BootMenu.Create(camera, StartMenuOptions.Load(),
+                new[] { ("Plac testowy", (Action)(() => { })) }, null, regions: regions, openPcSettings: () => { });
+            menu.OverrideScreen(new Vector2(960, 540), new Rect(0, 0, 960, 540), 96, true);
+            EventSystem.current.SetSelectedGameObject(menu.FirstItem);
+            var startButton = menu.GetComponentsInChildren<UnityEngine.UI.Button>().Single(b => b.name == BootMenu.RegionStartName);
+            selected = () => menu.CurrentRegion.Id;
+            canStart = () => startButton.interactable;
+            return menu.gameObject;
         }
     }
 }

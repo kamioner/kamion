@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -8,13 +10,148 @@ using Game.Gameplay;
 using Game.World;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
 
 namespace Game.Tests
 {
     /// <summary>ADR 0229: regions in the build (-regions / -regionsFile), region -> scene -> route mapping, start point.</summary>
     public class RegionSelectTests
     {
+        [TestCase(false, true, "a3")]
+        [TestCase(true, true, "a2")]
+        [TestCase(true, false, "a1")]
+        public void BootGroupReturn_FindsViewedIdAfterReorder_OrFallsBackWhenRemoved(
+            bool removeViewed, bool siblingAvailable, string expected)
+        {
+            Assert.AreEqual(expected, StartMenuFlowTests.RegionAfterCatalogChange(removeViewed, siblingAvailable));
+        }
+
+        [UnityTest, Explicit("Boot capture with virtual keyboard and pad, requires a GPU")]
+        public IEnumerator CaptureBootKeyboardAndPad()
+        {
+            yield return new EnterPlayMode();
+            string output = Environment.GetEnvironmentVariable("KAMION_B216_CAPTURE");
+            Assert.IsNotEmpty(output, "Set KAMION_B216_CAPTURE to the task evidence directory");
+            Directory.CreateDirectory(output);
+
+            var catalog = RegionCatalog.Load();
+            var errors = new List<string>();
+            string stage1 = RegionBuildList.SpecFromArgs(null, "Data/build_regions.d67-etap1.json", EditorTools.RepoRoot, errors);
+            var scope68 = catalog.Resolve(stage1, errors);
+            var scope81 = RegionBuildList.ResolveRegions(stage1, "Data/build_regions.d67-etap2.json", EditorTools.RepoRoot, catalog, errors);
+            Assert.IsEmpty(errors);
+            Assert.AreEqual(68, scope68.Count);
+            Assert.AreEqual(81, scope81.Count);
+
+            var camera = new GameObject("BootFixtureCamera").AddComponent<Camera>();
+            camera.enabled = false;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            var target = new RenderTexture(960, 540, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            camera.targetTexture = target;
+            const string regionPref = "menu.region";
+            string previous = PlayerPrefs.HasKey(regionPref) ? PlayerPrefs.GetString(regionPref) : null;
+            var previousBackground = InputSystem.settings.backgroundBehavior;
+            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            var priorEventSystem = EventSystem.current;
+            GameObject menu = null;
+            InputDevice device = null;
+            try
+            {
+                foreach (var scope in new[] { scope68, scope81 })
+                foreach (bool keyboard in new[] { true, false })
+                {
+                    device = keyboard ? (InputDevice)InputSystem.AddDevice<Keyboard>() : InputSystem.AddDevice<Gamepad>();
+                    PlayerPrefs.SetString(regionPref, "dw669-bacieczki");
+                    menu = StartMenuFlowTests.CreateRegionCaptureMenu(camera, catalog, new HashSet<string>(scope),
+                        out var selected, out var canStart);
+                    yield return null;
+                    yield return null;
+
+                    Assert.AreEqual("dw669-bacieczki", selected());
+                    yield return Tap(device, Key.DownArrow, GamepadButton.DpadDown);
+                    yield return Tap(device, Key.DownArrow, GamepadButton.DpadDown);
+                    yield return Tap(device, Key.RightArrow, GamepadButton.DpadRight);
+                    Assert.AreEqual("RegionNext", EventSystem.current.currentSelectedGameObject.name);
+                    yield return Tap(device, Key.Enter, GamepadButton.South);
+                    Assert.AreEqual("dw669-starosielce", selected());
+                    yield return Tap(device, Key.UpArrow, GamepadButton.DpadUp);
+                    yield return Tap(device, Key.Enter, GamepadButton.South);
+                    Assert.AreEqual("s8-06", selected());
+                    yield return Tap(device, Key.DownArrow, GamepadButton.DpadDown);
+                    yield return Tap(device, Key.Enter, GamepadButton.South);
+                    Assert.AreEqual("s8-07", selected());
+                    yield return Tap(device, Key.UpArrow, GamepadButton.DpadUp);
+                    yield return Tap(device, Key.LeftArrow, GamepadButton.DpadLeft);
+                    yield return Tap(device, Key.Enter, GamepadButton.South);
+                    Assert.AreEqual("dw669-starosielce", selected());
+                    yield return Tap(device, Key.RightArrow, GamepadButton.DpadRight);
+                    yield return Tap(device, Key.Enter, GamepadButton.South);
+                    Assert.AreEqual("s8-07", selected());
+                    Assert.IsTrue(canStart());
+                    string prefix = $"boot-{scope.Count}-{(keyboard ? "klawiatura" : "pad")}";
+                    CaptureBoot(camera, Path.Combine(output, prefix + "-powrot.png"));
+
+                    yield return Tap(device, Key.Enter, GamepadButton.South);
+                    Assert.AreEqual("dw678-01", selected());
+                    Assert.AreEqual(scope.Count == 81, canStart());
+                    Assert.AreEqual("dw669-bacieczki", PlayerPrefs.GetString(regionPref));
+                    CaptureBoot(camera, Path.Combine(output, prefix + "-dw678.png"));
+                    Debug.Log($"[B-216] {prefix} DW669/S8: 0 dodatkowych zmian odcinka po powrotach; DW678 start={canStart()}");
+
+                    Object.Destroy(menu);
+                    InputSystem.RemoveDevice(device);
+                    device = null;
+                    yield return null;
+                }
+            }
+            finally
+            {
+                if (menu != null) Object.Destroy(menu);
+                if (device != null) InputSystem.RemoveDevice(device);
+                if (priorEventSystem == null && EventSystem.current != null) Object.Destroy(EventSystem.current.gameObject);
+                if (previous == null) PlayerPrefs.DeleteKey(regionPref);
+                else PlayerPrefs.SetString(regionPref, previous);
+                InputSystem.settings.backgroundBehavior = previousBackground;
+                Object.Destroy(camera.gameObject);
+                Object.Destroy(target);
+            }
+            yield return new ExitPlayMode();
+        }
+
+        static IEnumerator Tap(InputDevice device, Key key, GamepadButton button)
+        {
+            if (device is Keyboard keyboard) InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
+            else InputSystem.QueueStateEvent((Gamepad)device, new GamepadState().WithButton(button));
+            yield return null;
+            if (device is Keyboard releasedKeyboard) InputSystem.QueueStateEvent(releasedKeyboard, new KeyboardState());
+            else InputSystem.QueueStateEvent((Gamepad)device, new GamepadState());
+            yield return null;
+        }
+
+        static void CaptureBoot(Camera camera, string path)
+        {
+            var previous = RenderTexture.active;
+            var image = new Texture2D(960, 540, TextureFormat.RGB24, false);
+            try
+            {
+                Canvas.ForceUpdateCanvases();
+                camera.Render();
+                RenderTexture.active = camera.targetTexture;
+                image.ReadPixels(new Rect(0, 0, image.width, image.height), 0, 0);
+                image.Apply();
+                File.WriteAllBytes(path, image.EncodeToPNG());
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                Object.Destroy(image);
+            }
+        }
+
         const string TestCatalog = @"{
   ""schema"": ""truck-sim-pl/region-catalog/1"",
   ""regions"": [
