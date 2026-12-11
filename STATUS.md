@@ -7160,3 +7160,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Domyślne CheckOnly nie zawierało kafla. Sprawdzono zatwierdzony plan z kolejki ingest. 15 plików, 596 008 238 B, wszystkie zgodne rozmiarem i SHA. Włączono trzy manifesty per kafel i pin NMT 2025.
 - Następny krok: pwsh -NoProfile -File artifacts/bialystok-dojlidy-stoczni/stage-private.ps1, następnie wgpy.cmd -B tools/worldgen/build_region.py --region bialystok-dojlidy-stoczni --offline-index.
+
+- Staging zapisany w fizycznym worktree na C:. Katalogi derived, gugik i osm są zwykłymi katalogami, a kopie wejść mają udokumentowane SHA.
+- Następny krok: wgpy.cmd -B tools/worldgen/build_region.py --region bialystok-dojlidy-stoczni --offline-index.
