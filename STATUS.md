@@ -7087,3 +7087,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `rg --files scripts tools tests docs/adr` i porównanie kandydatów z WYNIKI.md wcześniejszych rund.
 - Zinwentaryzowano 1553 centralne raporty, w tym 291/291 rund 10–300. Wybrano do prób rozgrzewkę PC oraz powtórzenie klatek między pogodami W-H6.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r301-s25/proba.py --archive C:/Users/matma/Documents/Claude/kamion/artifacts --out artifacts/codex-backlog-r301-s25/dowody/sonda`.
+- CLI odtworzyło zmianę FAIL/1 → PASS/0 przy tym samym śladzie PC oraz kod 0 przy 2 zamiast 4 unikalnych renderów W-H6.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_paint_contrast.py tools/pcperf/tests/test_pc_metrics.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
