@@ -10,3 +10,5 @@
 - Następna komenda: `& $wg -m pytest -v tests/gis/test_junction_paint.py tests/gis/test_furniture_signs_0120.py tests/gis/test_signs_p1_0279.py tests/gis/test_signs_a7_0279.py tests/gis/test_unit_junctions.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
 - Rozróżniłem niejednoznaczny STOP z kontekstu od STOP zapisanego wyłącznie w węźle grafu. Drugi zachowuje wcześniejszy wynik P-12 z pionowym A-7. Dodałem dwie próby regresyjne dla obu orientacji way.
 - Następna komenda: `& $wg -m pytest -v tests/gis/test_junction_paint.py tests/gis/test_furniture_signs_0120.py tests/gis/test_signs_p1_0279.py tests/gis/test_signs_a7_0279.py tests/gis/test_unit_junctions.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
+- Końcowy pytest 149/149, w tym cztery bramki budżetowe i oba końce łańcucha. Zapisany preflight VQA. Trwa pierwszy import EditMode.
+- Następna komenda: `Get-Content artifacts/codex-game-triage-s25/s25-stop-per-wlot/editmode.log -Tail 10`.
