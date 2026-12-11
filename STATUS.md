@@ -7238,3 +7238,5 @@ ADR 0379 bialystok-bacieczki-dobrzyniewo — CheckOnly OK, 15 plików, zapis na 
 pwsh -File artifacts/bialystok-bacieczki-dobrzyniewo/private.ps1
 0379 — build_region w artifacts, graf 93/91, 446 budynków, 35,21 s z cache OSM. Następnie
 pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki-dobrzyniewo-s25
+0379 — porównano grafy, 6 par S i 1 W, ADR. Po uzyskaniu slotu
+& 'C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd' -B artifacts/bialystok-bacieczki-dobrzyniewo/offline/tools/worldgen/roads/build_world.py --region bialystok-bacieczki-dobrzyniewo --check-route
