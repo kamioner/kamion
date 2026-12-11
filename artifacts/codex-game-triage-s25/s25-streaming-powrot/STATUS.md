@@ -5,3 +5,4 @@
 - Następna komenda pod slotem heavy `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter Game.Tests.WorldStreamingPlayModeTests`.
 - Dodano próbę bazową rzeczywistej kolejki na scenie Boot, z wyjściem przed 90% i przy 90%. Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter Game.Tests.WorldStreamingPlayModeTests.DestroyWhileNeighbourWaits_ReleasesQueue`.
 - Cztery bramki budżetowe: 77 PASS w 197,80 s (wgpy.cmd, budgets.log). Następna czynna komenda: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner s25-streaming-powrot` z próbą bazową po przydziale.
+- Próba bazowa mierzy postęp następnej operacji Unity i liczbę scen przed przejściem Single do Boot. Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter Game.Tests.WorldStreamingPlayModeTests.DestroyWhileNeighbourWaits_ReleasesQueue` (w kolejce heavy).

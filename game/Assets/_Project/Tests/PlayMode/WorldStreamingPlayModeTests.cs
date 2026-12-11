@@ -67,6 +67,7 @@ namespace Game.Tests
             tile.GetType().GetField("sceneName").SetValue(tile, BootScene);
             streamer.Policy.SetState(1, TileState.Loading);
             int sceneCount = SceneManager.sceneCount;
+            int bootScenesBefore = LoadedScenesNamed(BootScene);
             typeof(WorldStreamer).GetMethod("StartLoad", PrivateInstance).Invoke(streamer, new[] { tile });
             var oldLoad = (AsyncOperation)tile.GetType().GetField("op").GetValue(tile);
             float initialProgress = oldLoad.progress;
@@ -74,6 +75,13 @@ namespace Game.Tests
 
             float deadline = Time.realtimeSinceStartup + 15f; // WORKING_VALUE, failure bound for the fixture.
             bool gateOpened = false;
+            bool queueAdvanced = false;
+            int lateCallbacks = 0;
+            void LogRetiredLoad(string message, string stack, LogType type)
+            {
+                if (message.StartsWith("[STREAM] retired load completed: Boot ")) lateCallbacks++;
+            }
+            Application.logMessageReceived += LogRetiredLoad;
             try
             {
                 if (atActivationGate)
@@ -86,10 +94,20 @@ namespace Game.Tests
 
                 Object.DestroyImmediate(host);
                 gateOpened = oldLoad.allowSceneActivation;
-                Debug.Log($"[STREAM-RETURN-TEST] destroyed at progress={oldLoad.progress:F2}, gate opened={gateOpened}");
+                float exitProgress = oldLoad.progress;
+                var probe = Resources.UnloadUnusedAssets();
+                deadline = Time.realtimeSinceStartup + 5f; // WORKING_VALUE, bounded observation of the stalled queue.
+                while ((!probe.isDone || LoadedScenesNamed(BootScene) != bootScenesBefore)
+                       && Time.realtimeSinceStartup < deadline) yield return null;
+                queueAdvanced = probe.isDone;
+                int remainingScenes = LoadedScenesNamed(BootScene) - bootScenesBefore;
+                Debug.Log($"[STREAM-RETURN-TEST] destroyed at progress={exitProgress:F2}, gate opened={gateOpened}, " +
+                    $"queue advanced={queueAdvanced}, leftover scenes={remainingScenes}, late callbacks={lateCallbacks}");
+                if (queueAdvanced) Assert.AreEqual(0, remainingScenes);
             }
             finally
             {
+                Application.logMessageReceived -= LogRetiredLoad;
                 // Drain the fixture even when running against the old implementation.
                 if (host != null) Object.DestroyImmediate(host);
                 if (!oldLoad.isDone) oldLoad.allowSceneActivation = true;
@@ -101,6 +119,18 @@ namespace Game.Tests
             Assert.IsTrue(bootLoad.isDone, "Boot load completed");
             Assert.AreEqual(BootScene, SceneManager.GetActiveScene().name);
             Assert.IsTrue(gateOpened, "destroying the owner must open the activation gate without a synchronous scene load");
+            Assert.IsTrue(queueAdvanced, "the next Unity operation completed");
+        }
+
+        static int LoadedScenesNamed(string name)
+        {
+            int count = 0;
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                var scene = SceneManager.GetSceneAt(i);
+                if (scene.isLoaded && scene.name == name) count++;
+            }
+            return count;
         }
 
         [UnityTest, Timeout(300000)]
