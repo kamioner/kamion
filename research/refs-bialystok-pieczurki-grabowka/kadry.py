@@ -17,4 +17,3 @@ for x,y in [(60,570),(270,435),(460,302),(552,265),(612,454),(620,690),(400,50),
  print(x,len(r),len(allpic))
 (raw/'kv.json').write_text(json.dumps(allpic))
 print(list(allpic.values())[:1])
-

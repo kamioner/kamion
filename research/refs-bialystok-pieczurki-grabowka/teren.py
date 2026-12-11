@@ -39,4 +39,3 @@ def main():
   if f.stem=='drogi_osie':(p/'miasto.wkt').write_text(''.join(v.wkt+'\n' for v in g))
  im.resize((800,800)).save(a/'plan.png')
 if __name__=='__main__':main()
-

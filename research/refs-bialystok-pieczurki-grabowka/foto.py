@@ -53,6 +53,6 @@ for v in json.loads((a/'wiki.json').read_bytes())['query']['geosearch']:
  meta=lambda k:re.sub('<[^>]*>','',z['extmetadata'].get(k,{}).get('value',''))
  print(i,meta('LicenseShortName'),meta('Artist')[:35])
  if 'by' in meta('LicenseShortName').lower() or 'cc0' in meta('LicenseShortName').lower():
-  save(i,z['thumburl'],'Commons',meta('Artist'),meta('LicenseShortName'),meta('DateTimeOriginal')[:10],e,n,meta('GPSImgDirection'),'https://commons.wikimedia.org/?curid='+str(i))
+  save(i,z['thumburl'],'Commons',meta('Artist'),meta('LicenseShortName'),('2008-05-22' if i==5343774 else meta('DateTimeOriginal')[:10]),e,n,meta('GPSImgDirection'),'https://commons.wikimedia.org/?curid='+str(i))
 (a/'foto.json').write_text(json.dumps(out))
 print(len(out))
