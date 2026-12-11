@@ -7241,3 +7241,6 @@ bialystok-bacieczki-lence | Prywatna kopia w artifacts/bialystok-bacieczki-lence
 
 bialystok-bacieczki-lence | build_region OK, Z 129.77, 62 węzły, 64 krawędzie, 227 budynków, 0 braków NMT.
 Get-Content Data/Regions/bialystok-bacieczki-lence/roads.graph.json -Raw | ConvertFrom-Json
+
+bialystok-bacieczki-lence | Wybrano 208195563 od S, obejrzano axis.png. Legalność HGV UNVERIFIED.
+pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-bacieczki-lence-s25
