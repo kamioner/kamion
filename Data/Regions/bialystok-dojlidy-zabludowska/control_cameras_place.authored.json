@@ -1,0 +1,10 @@
+{
+  "schema": "truck-sim-pl/place-cameras/1",
+  "provenance": "authored_override (ADR 0372), local E/N from graph coordinates, framing WORKING_VALUE",
+  "cameras": [
+    {"id":"zabludowska_n_seam","pos_en":[-145.165,1012.665],"heading_deg":311.4,"eye_m":2.7,"fov_deg":58.0,"pitch_deg":-2.0,"note":"Towards Dojlidy-Stoczni seam."},
+    {"id":"zabludowska_e_seam","pos_en":[947.193,2.924],"heading_deg":142.7,"eye_m":2.7,"fov_deg":58.0,"pitch_deg":-2.0,"note":"Towards Szosa Zabłudowska east edge."},
+    {"id":"zabludowska_approach_nw","pos_en":[327.147,592.453],"heading_deg":311.7,"eye_m":2.7,"fov_deg":58.0,"pitch_deg":-2.0,"note":"Reverse direction on the trunk."},
+    {"id":"zabludowska_approach_se","pos_en":[753.679,214.138],"heading_deg":131.8,"eye_m":2.7,"fov_deg":58.0,"pitch_deg":-2.0,"note":"Forward direction near candidate service accesses."}
+  ]
+}

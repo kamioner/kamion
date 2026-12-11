@@ -7163,3 +7163,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 2. Prywatny staging i indeks offline zweryfikowane. `build_region` ukończony w 144,06 s. Graf 238 węzłów i 241 krawędzi, 759 budynków, NMT 2049² i ORTO 8192² mają 0 braków w polu. Z kotwicy 157,45 m PL-EVRF2007-NH, oba SHA produktów zgodne z metadanymi.
 - Następny krok `Get-Content Data/Regions/bialystok-dojlidy-zabludowska/roads.graph.json -Raw | ConvertFrom-Json`, dobrać końce i sprawdzić `build_world.py --region bialystok-dojlidy-zabludowska --check-route` pod heavy.
+
+- Krok 3. Zapisano kontrolny ciąg trunk Zabłudowska–Szosa Zabłudowska, dwa punkty via, cztery kamery i pięć kadrów ortofoto. Północ i wschód mają dokładne końce z grafu, a dojazdy i aktualne ograniczenia wymagają odbioru.
+- Następny krok `pwsh -NoProfile -File artifacts/bialystok-dojlidy-zabludowska/build-world-offline.ps1`.
