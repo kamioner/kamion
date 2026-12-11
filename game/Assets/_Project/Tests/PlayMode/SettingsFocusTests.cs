@@ -90,6 +90,28 @@ namespace Game.Tests
             CheckPanel("clean");
         }
 
+        [UnityEngine.TestTools.UnityTest]
+        public System.Collections.IEnumerator CancelReturnsToUnderlyingMenu()
+        {
+            var menu = new GameObject("Menu", typeof(RectTransform), typeof(Button));
+            var button = menu.GetComponent<Button>();
+            try
+            {
+                Game.UI.Layout.UiFocus.Push(button, menu, false);
+                Game.UI.Layout.UiFocus.Push(panel, panel.FirstItem, true);
+                panel.Pending.vsync = !panel.Applied.vsync;
+                InvokePanel("RefreshAll");
+                panel.Cancel();
+                yield return null;
+                Assert.AreEqual(menu, EventSystem.current.currentSelectedGameObject);
+            }
+            finally
+            {
+                Game.UI.Layout.UiFocus.Pop(button, false);
+                Object.DestroyImmediate(menu);
+            }
+        }
+
         [Test]
         public void VolumeLimitsAndDialogKeepFocusInScope()
         {
@@ -97,6 +119,11 @@ namespace Game.Tests
             {
                 panel.ShowTab(tab);
                 CheckPanel("tab=" + tab);
+            }
+            foreach (var option in Rows[1])
+            {
+                option.GetComponent<Button>().onClick.Invoke();
+                CheckPanel("mirrors=" + option.name);
             }
             panel.ShowTab(2);
             foreach (int side in new[] { 0, 1 })
