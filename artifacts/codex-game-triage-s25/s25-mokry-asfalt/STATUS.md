@@ -11,3 +11,6 @@
 
 - W logach bazowych wykryto ENOSPC podczas rozwiązywania pakietów, na rzeczywistej ścieżce worktree na D:. W zapisanym wyciągu jest przyczyna zakończenia obu procesów Unity.
 - Następnie: po zakończeniu bramek GIS `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter RouteGroundTests` pod slotem heavy.
+
+- Cztery bramki budżetowe GIS: 77 zaliczonych, 0 błędów. Na D: zwolniło się miejsce, trwa ponowienie prób bazowych.
+- Następnie: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting overcast -Cameras lab-surfaces,lab-straight,cab-driver` pod slotem heavy.
