@@ -696,6 +696,7 @@ def test_montage_keeps_both_weathers_and_rejects_collisions(tag, tmp_path, monke
     manifest = photo.with_name("manifest.jsonl")
     manifest.write_text(json.dumps({
         "id": "fixture", "file": photo.name, "lat": LAT, "lon": LON,
+        "sha256": hashlib.sha256(photo.read_bytes()).hexdigest(),
         "compass_angle": 0, "captured_at": "2026-01-01", "author": "Autor testowy",
     }), encoding="utf-8")
     main = runpy.run_path(str(SCRIPT))["main"]
@@ -1153,7 +1154,7 @@ def test_montage_skips_unavailable_game_frame(damage, ids, tmp_path, monkeypatch
     assert hashlib.sha256((partial / "au_next.jpg").read_bytes()).digest() == expected_next
 
 
-@pytest.mark.parametrize("damage", ["missing", "header", "pixels"])
+@pytest.mark.parametrize("damage", ["missing", "header", "pixels", "swap", "legacy", "invalid"])
 @pytest.mark.parametrize("ids", [("au_first", "au_next"), ("au_next", "au_first")])
 def test_montage_keeps_processing_after_unavailable_photo(damage, ids, tmp_path, monkeypatch, capsys):
     cameras = tmp_path / "cameras"
@@ -1171,6 +1172,7 @@ def test_montage_keeps_processing_after_unavailable_photo(damage, ids, tmp_path,
         Image.new("RGB", (480, 210), "green").save(tmp_path / photo)
         records.append(json.dumps({
             "id": f"ref-{camera}", "file": photo, "lat": LAT + i * 0.01, "lon": LON,
+            "sha256": hashlib.sha256((tmp_path / photo).read_bytes()).hexdigest(),
             "compass_angle": 0, "captured_at": "2026-01-01", "author": "Autor testowy",
         }))
     manifest = tmp_path / "manifest.jsonl"
@@ -1201,7 +1203,15 @@ def test_montage_keeps_processing_after_unavailable_photo(damage, ids, tmp_path,
     expected_next = hashlib.sha256((control / "au_next.jpg").read_bytes()).digest()
 
     photo = tmp_path / "photo-au_first.jpg"
-    if damage == "missing":
+    if damage == "swap":
+        Image.new("RGB", (480, 210), "red").save(photo)
+    elif damage in ("legacy", "invalid"):
+        record = json.loads(records[0])
+        del record["sha256"]
+        if damage == "invalid":
+            record["sha256"] = "g" * 64
+        manifest.write_text(json.dumps(record) + "\n" + records[1], encoding="utf-8")
+    elif damage == "missing":
         photo.unlink()
     elif damage == "header":
         photo.write_bytes(photo.read_bytes()[:24])
@@ -1216,6 +1226,12 @@ def test_montage_keeps_processing_after_unavailable_photo(damage, ids, tmp_path,
     assert status == 1
     assert 'camera "au_first"' in messages.err and 'photo "ref-au_first"' in messages.err
     assert "photo-au_first.jpg" in messages.err
+    if damage == "swap":
+        assert str(photo) in messages.err and "SHA-256 mismatch" in messages.err
+        assert json.loads(records[0])["sha256"] in messages.err
+        assert hashlib.sha256(photo.read_bytes()).hexdigest() in messages.err
+    elif damage in ("legacy", "invalid"):
+        assert ("missing SHA-256" if damage == "legacy" else "invalid SHA-256") in messages.err
     assert "Traceback" not in messages.err
     assert {file.name for file in partial.glob("*.jpg")} == {"au_first.jpg", "au_next.jpg"}
     assert hashlib.sha256((partial / "au_next.jpg").read_bytes()).digest() == expected_next
@@ -1255,6 +1271,7 @@ def test_montage_excludes_conflicting_mapillary_id(changes, tmp_path, monkeypatc
         Image.new("RGB", (480, 210), "green").save(tmp_path / name)
 
     first = dict(id=972001, lat=LAT, lon=LON, compass_angle=0,
+                 sha256=hashlib.sha256((tmp_path / "A.jpg").read_bytes()).hexdigest(),
                  file="A.jpg", captured_at="2024-01-01", author="A")
     second = dict(first, **changes)
     next_photo = dict(first, id="next", lat=LAT + 0.01, file="next.jpg")
@@ -1352,6 +1369,7 @@ def test_montage_keeps_road_and_top_when_reference_index_fails(
     manifest = tmp_path / "manifest.jsonl"
     record = (json.dumps({
         "id": "photo", "file": "photo.jpg", "lat": LAT, "lon": LON,
+        "sha256": hashlib.sha256((tmp_path / "photo.jpg").read_bytes()).hexdigest(),
         "compass_angle": 0, "captured_at": "2026-01-01", "author": "Autor testowy",
     }) + "\n").encode()
     manifest.write_bytes(record)

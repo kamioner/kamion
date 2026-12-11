@@ -7248,3 +7248,12 @@ Następnie: git worktree list | Select-String 'tile-bialystok-krywlany-olmonty'
 ### bialystok-krywlany-olmonty — przekazanie częściowe
 Raport artifacts/bialystok-krywlany-olmonty/WYNIKI.md. Oczekuje na prywatny staging poza C: i D: oraz rozstrzygnięcie zapisu produktów.
 Następnie na E: pwsh -NoProfile -File artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-krywlany-olmonty -Root (Get-Location).Path -CheckOnly
+B-994 po git merge main (fast-forward). Odtworzono kod 0 po podmianie w obu pogodach.
+Następnie po poprawce: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/scripts/test_map_audit_sheets.py
+B-994 kontrola SHA-256 i regresje, 183 testy zaliczone. Sonda po zmianie OK.
+Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
+B-994 PASS offline, 183 + 77 testów, obejrzane PNG High clear i overcast. Raport artifacts/codex-b994-s25/WYNIKI.md.
+Lider po #12: git merge codex-b994-s25
+
+Olmonty wznowienie, CheckOnly 15 OK.
+Dalej: pwsh artifacts/codex-bialystok-prep-s25/stage-tile.ps1 -Region bialystok-krywlany-olmonty -Root (Get-Location).Path
