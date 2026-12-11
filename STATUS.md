@@ -7113,3 +7113,8 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Obejrzano obie plansze B-985 oraz archiwalne High clear i overcast. Sprawdzono zgodność 3/3 kompletów metryk kontrolnych oraz 6/6 diagnoz w stderr, JSON i Markdown. Raport i dowody skopiowano do centralnych artefaktów i zweryfikowano skróty kopii oraz odsyłacze.
 - Następny krok dla lidera po publikacji #12: `git merge --no-ff codex-b985-s25`, potem próba na zachowanym śladzie High/60 według WYNIKI.md. Kafle do odświeżenia: 0.
+
+## codex-backlog-r303-s25
+
+- Krok 1. Zweryfikowano worktree i gałąź na bazie `951143c5c`. Przeczytano reguły, standard grafiki oraz raport rundy 302. Zakres obejmuje wyłącznie propozycje poparte próbami offline.
+- Następny krok: `git ls-files scripts tools tests` i przeszukanie centralnych raportów dla wybranych kandydatów.
