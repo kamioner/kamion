@@ -7140,3 +7140,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r305-s25
 - Krok 1. Przeczytano zasady, raport rundy 304, HANDOVER i ADR 0103. Wybrano do odtworzenia przypisanie jednej ścieżki zrzutu telefonu do dwóch kamer w Gate 3.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r305-s25/proba.py`.
+
+- Krok 2. Osiem przebiegów potwierdziło lukę w Gate 3. W obu pogodach dwa pliki dają trzy przypisania i PASS. Kontrola identycznego zrzutu w dwóch plikach daje FAIL. Sprawdzono indeks rund 10–304, bieżące testy i historię pliku.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gate3 tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
