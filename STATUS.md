@@ -7140,3 +7140,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Kontrola parsera objęła również puste ścieżki przekazane jawnie, np. `--json=`. Mają dawać kod 2 jak przy braku wartości.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q tests/gis/test_static_audit_cli.py`.
+
+- Krok 6. Wznowiono pracę po restarcie i scalono main do codex-b990-s25 (`1b1d3023c`). Odnaleziono lokalne logi GIS, perf i audio oraz plansze obu pogód.
+- Następny krok: `pwsh -NoProfile -File artifacts/codex-b990-s25/proba.ps1 -Etap po`, następnie powtórzyć testy GIS na scalonej gałęzi.
