@@ -7005,3 +7005,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1' -PythonArgs @('-B','-m','pytest','-q','-p','no:cacheprovider','tools/audio/tests')`.
 - Audio przez skrypt rundy 16 zaliczyło 726/726, kod 0. Zgłoszono jedno ostrzeżenie Welcha przy krótkiej próbce testowej.
 - Następny krok z katalogu `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+- Perf z katalogu `tools/perf` zaliczyło 298/298, kod 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -v -p no:cacheprovider tests/gate3/test_frame_exposure.py -k 'unmatched and (missing-iend or iend-crc)'` i publikacja reprezentatywnych raportów.
