@@ -1,6 +1,8 @@
 using System.IO;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using Game.Rendering;
+using Game.World;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -155,6 +157,49 @@ namespace Game.Tests
             Assert.IsTrue(qp.TryGet("Low", out var low)); Assert.IsFalse(low.lampPoolSpecular, "asset Low");
             Assert.AreEqual(4, low.lampPools, "asset Low: pool count unchanged");
             Assert.IsTrue(qp.TryGet("High", out var high)); Assert.IsTrue(high.lampPoolSpecular, "asset High");
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void BothTilesContributeInEitherPublicationOrder(bool reverse)
+        {
+            var a = new GameObject("Tile A");
+            var b = new GameObject("Tile B");
+            var set = ScriptableObject.CreateInstance<WorldInstanceSet>();
+            var mesh = new Mesh();
+            try
+            {
+                mesh.bounds = new Bounds(Vector3.up * 4f, Vector3.up * 8f);
+                set.prototypes = new[] { new WorldInstanceSet.Prototype { name = "lamp_test", lods = new[] { mesh } } };
+                set.runs = new[] { new WorldInstanceSet.Run { count = 2 } };
+                set.matrices = new[] { Matrix4x4.identity, Matrix4x4.Translate(Vector3.forward * 20f) };
+                a.transform.position = Vector3.left * 10f;
+                b.transform.position = Vector3.right * 10f;
+                var first = reverse ? b : a;
+                var second = reverse ? a : b;
+                Publish(first, set);
+                TestContext.WriteLine("After first publication: " + StreetLamps.Diagnostics);
+                Publish(second, set);
+                TestContext.WriteLine("After second publication: " + StreetLamps.Diagnostics);
+                Assert.That(StreetLamps.Diagnostics, Does.Contain("heads 4,"));
+            }
+            finally
+            {
+                Object.DestroyImmediate(a);
+                Object.DestroyImmediate(b);
+                Object.DestroyImmediate(set);
+                Object.DestroyImmediate(mesh);
+            }
+        }
+
+        static WorldInstances Publish(GameObject tile, WorldInstanceSet set)
+        {
+            var instances = tile.AddComponent<WorldInstances>();
+            instances.set = set;
+            // Same origin synchronization used by WorldInstances.Render, without submitting GPU draws.
+            typeof(WorldInstances).GetMethod("SyncOrigin", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(instances, null);
+            return instances;
         }
     }
 }

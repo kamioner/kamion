@@ -3,3 +3,4 @@
 - Punkt startu dostarczonej gałęzi: `fc8c85a757771d099a3506e8f98b567c0b68f4c3`. Baza triage’u `1fae0ade2` ma identyczny kod gry. Praca na dostarczonym SHA według uruchomienia fali gry z 11.12. Brak osobnego SHA w zleceniu.
 - Analiza bazowa: każda publikacja zastępuje globalne pozycje i osie; OnDisable zwalnia materiały, ale zostawia głowice. W lokalnym projekcie są tylko sceny Boot i DrivingLab, bez zaimportowanych scen sąsiadów.
 - Następny krok: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StreetLampOpticsTests` pod slotem heavy, po dodaniu próby regresji.
+- Próba bazowa: dwa aktywne komponenty z po 2 oprawami, publikacja A→B i B→A. Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StreetLampOpticsTests` pod slotem heavy.
