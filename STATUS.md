@@ -7127,3 +7127,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r304-s25
 - Krok 1. Przeczytano zasady, raport rundy 303, HANDOVER i ADR 0074/0240. Do reprodukcji wybrano montaż kadrów per kamera oraz niejednoznaczne nazwy prototypów w audycie cieni.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-backlog-r304-s25/proba.py`.
+
+- Krok 2. Sonda potwierdziła 6 przebiegów montażu, 4 kontroli sheets i 8 audytów GLB. Deduplikacja objęła 294/294 wcześniejsze rundy 10–303. Dowody zapisano w artefaktach worktree.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_sheets.py tests/rendering/test_thin_shadow_audit.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py`.
