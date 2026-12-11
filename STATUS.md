@@ -7085,3 +7085,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### codex-b983-s25
 - Raport rundy 300, HANDOVER, historia i eksporter potwierdzają otwarte B-983. Położenie celu bierze drugą próbkę, wysokość celu dziedziczy korektę pomostową z pierwszej.
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B scripts/map-audit-cameras.py --out artifacts/codex-b983-s25/dowody/przed.json`.
+- Bazowy CLI wyeksportował 399 kamer. Po zmianie drugi eksport zachował kolejność i identyczny SHA-256 indeksu CSV. Kontrole eksportera z kontrolowanymi profilami przeszły 47/47.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_map_audit_cameras.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py` oraz pomiar nawierzchni w GLB.
