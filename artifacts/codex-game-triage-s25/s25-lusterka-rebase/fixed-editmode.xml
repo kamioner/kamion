@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Passed" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-11 09:22:24Z" end-time="2026-12-11 09:22:25Z" duration="0,1903167">
+  <test-suite type="TestSuite" id="1000" name="Kamion" fullname="Kamion" runstate="Runnable" testcasecount="1913" result="Passed" start-time="2026-12-11 09:22:24Z" end-time="2026-12-11 09:22:25Z" duration="0.190317" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="3211" name="Game.Tests.EditMode.dll" fullname="C:/Users/matma/Documents/Claude/kamion/.claude/worktrees/codex-g-lusterka-rebase-s25/game/Library/ScriptAssemblies/Game.Tests.EditMode.dll" runstate="Runnable" testcasecount="1913" result="Passed" start-time="2026-12-11 09:22:24Z" end-time="2026-12-11 09:22:25Z" duration="0.167507" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="27388" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="3212" name="Game" fullname="Game" runstate="Runnable" testcasecount="1913" result="Passed" start-time="2026-12-11 09:22:24Z" end-time="2026-12-11 09:22:25Z" duration="0.160095" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3213" name="Tests" fullname="Game.Tests" runstate="Runnable" testcasecount="1913" result="Passed" start-time="2026-12-11 09:22:24Z" end-time="2026-12-11 09:22:25Z" duration="0.153052" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="3214" name="EditMode" fullname="Game.Tests.EditMode" runstate="Runnable" testcasecount="275" result="Passed" start-time="2026-12-11 09:22:24Z" end-time="2026-12-11 09:22:25Z" duration="0.116648" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="3049" name="MirrorRefreshScheduleTests" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-11 09:22:24Z" end-time="2026-12-11 09:22:25Z" duration="0.107634" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="3057" name="Budget_PerTier_MatchesAdr0046" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.Budget_PerTier_MatchesAdr0046" methodname="Budget_PerTier_MatchesAdr0046" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="875442677" result="Passed" start-time="2026-12-11 09:22:24Z" end-time="2026-12-11 09:22:24Z" duration="0.032171" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3052" name="High_AllSix_ClassII_Every2ndFrameSteady_Convex_Every4th_CapTwo" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.High_AllSix_ClassII_Every2ndFrameSteady_Convex_Every4th_CapTwo" methodname="High_AllSix_ClassII_Every2ndFrameSteady_Convex_Every4th_CapTwo" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="731216708" result="Passed" start-time="2026-12-11 09:22:24Z" end-time="2026-12-11 09:22:25Z" duration="0.009375" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3054" name="High_NoConvexOnScreen_SecondSlotGoesToMain" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.High_NoConvexOnScreen_SecondSlotGoesToMain" methodname="High_NoConvexOnScreen_SecondSlotGoesToMain" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="848999058" result="Passed" start-time="2026-12-11 09:22:25Z" end-time="2026-12-11 09:22:25Z" duration="0.001213" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3053" name="High_OneSideOnScreen_MainAndWide_EveryFrame" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.High_OneSideOnScreen_MainAndWide_EveryFrame" methodname="High_OneSideOnScreen_MainAndWide_EveryFrame" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="262818616" result="Passed" start-time="2026-12-11 09:22:25Z" end-time="2026-12-11 09:22:25Z" duration="0.002088" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3055" name="Low_Unchanged_OneRenderPerFrame_Main4th_Convex8th" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.Low_Unchanged_OneRenderPerFrame_Main4th_Convex8th" methodname="Low_Unchanged_OneRenderPerFrame_Main4th_Convex8th" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="1493768807" result="Passed" start-time="2026-12-11 09:22:25Z" end-time="2026-12-11 09:22:25Z" duration="0.001114" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3056" name="Medium_Unchanged_Main2nd_Convex4th" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.Medium_Unchanged_Main2nd_Convex4th" methodname="Medium_Unchanged_Main2nd_Convex4th" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="69030361" result="Passed" start-time="2026-12-11 09:22:25Z" end-time="2026-12-11 09:22:25Z" duration="0.001110" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3051" name="OriginShift_MotionAndHighRefreshAllocateNothing" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.OriginShift_MotionAndHighRefreshAllocateNothing" methodname="OriginShift_MotionAndHighRefreshAllocateNothing" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="2043982650" result="Passed" start-time="2026-12-11 09:22:25Z" end-time="2026-12-11 09:22:25Z" duration="0.024659" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3050" name="OriginShift_PreservesStandingAndHighRefreshFrameByFrame" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.OriginShift_PreservesStandingAndHighRefreshFrameByFrame" methodname="OriginShift_PreservesStandingAndHighRefreshFrameByFrame" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="50306808" result="Passed" start-time="2026-12-11 09:22:25Z" end-time="2026-12-11 09:22:25Z" duration="0.005004" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Frames=144, Standing differences=0, refresh mask differences=0
+]]></output>
+              </test-case>
+              <test-case id="3058" name="Step_DoesNotAllocate" fullname="Game.Tests.EditMode.MirrorRefreshScheduleTests.Step_DoesNotAllocate" methodname="Step_DoesNotAllocate" classname="Game.Tests.EditMode.MirrorRefreshScheduleTests" runstate="Runnable" seed="929101338" result="Passed" start-time="2026-12-11 09:22:25Z" end-time="2026-12-11 09:22:25Z" duration="0.000813" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/matma/AppData/LocalLow/woogitsugames/Kamion\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

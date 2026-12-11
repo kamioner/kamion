@@ -1,0 +1,10 @@
+SHA: fc8c85a757771d099a3506e8f98b567c0b68f4c3. Odtworzenie przez inspekcje sciezki kodu.
+            Shader.SetGlobalVector(k_Wet, new Vector4(Mathf.Clamp01(WetOverride ?? p.wetness), p.puddles, Mathf.Clamp01(GrassOverride ?? p.grassVariation), 0f));
+            var s = Lookup(rh.collider);
+            hit.FrictionScale = s.Friction;
+            m_Cache[c] = s;
+            new SurfaceProps { Friction = 1.00,  RollingResistance = 1.00, Id = (int)SurfaceKind.DryAsphalt },
+rq_wet=0; friction=1; fixture=1
+rq_wet=1; friction=1; fixture=0.625
+rq_wet=0.5; friction=1; fixture=0.8125
+rq_wet=0; friction=1; fixture=1
