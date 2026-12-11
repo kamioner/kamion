@@ -7175,3 +7175,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 6. Porównano 2049 próbek NMT na każdym dostępnym szwie. Maksimum |ΔZ| 0,70 mm na S i 0,85 mm na W. Na E potwierdzono dwa wspólne arkusze NMT o identycznych SHA. Bieżące API OSM potwierdziło cztery prywatne ways placu.
 - Następny krok: po zakończeniu bieżącego eksportu świata uruchomić `pwsh -NoProfile -File artifacts/dw676-suprasl-01/qa-offline.ps1` (eksport trasy, pomiary, testy i szwy).
+
+- Krok 7. Build świata z kontekstem i odświeżeniem restrykcji zakończył się kodem 0. Zapisano 64 chunki na tier, KRTG v2 i raporty generatora. Spójność grafu: 0 uwag na trasie, zwolniono slot heavy.
+- Następny krok: `pwsh -NoProfile -File artifacts/dw676-suprasl-01/qa-offline.ps1`.
