@@ -1,0 +1,3 @@
+check 3.4574088 s exit=0 tools/worldgen/roads/build_world.py --region bialystok-bema --check-route
+build_world 4693.5713293 s exit=0 tools/worldgen/roads/build_world.py --region bialystok-bema --context --refresh-restrictions
+export 12.1394917 s exit=0 scripts/export-route.py --region bialystok-bema

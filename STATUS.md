@@ -7244,3 +7244,7 @@ Dalej: Get-Content Data/Regions/bialystok-bema/roads.graph.json -Raw | ConvertFr
 ## tile-bialystok-bema-s25
 Trasa W–E, 5 kamer i 8 punktów QA.
 Dalej: pwsh artifacts/bialystok-bema/build.ps1
+
+## tile-bialystok-bema-s25
+Świat i eksport 2364 m, 1182 punkty.
+Dalej: pwsh artifacts/bialystok-bema/qa.ps1
