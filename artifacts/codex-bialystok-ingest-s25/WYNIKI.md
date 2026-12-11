@@ -23,3 +23,5 @@ Skorowidze GUGiK pokrywają nominalnie 22 pola ortofotą RGB 0,25 m z 2024 r. Dl
 - GOTOWE: bialystok-starosielce-zachod. NMT 2022, 15 plików, 610239379 B, CheckOnly OK.
 
 - GOTOWE: bialystok-dojlidy-gorne. NMT 2025, 15 plików, 596839333 B, CheckOnly OK.
+
+- GOTOWE: bialystok-dojlidy-stoczni. NMT 2025, 15 plików, 596008238 B, CheckOnly OK.
