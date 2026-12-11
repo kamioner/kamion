@@ -244,7 +244,8 @@ def make_run(tmp_path: Path, n: int = 3, *, skip: set[int] = frozenset(), same: 
         log.append(f"[G3POSE] SHOT {p['index']}/{n} id={p['id']} file={name}")
     if manifest:
         (d / "manifest.json").write_text(json.dumps({"schema": gp.CAPTURE_SCHEMA, "run": RUN, "lighting": lighting,
-                                                     "tier": "High", "failed": failed, "timeout": 0, "errors": [], "shots": shots}),
+                                                     "tier": "High", "captured": len(shots), "failed": failed,
+                                                     "timeout": 0, "errors": [], "shots": shots}),
                                           encoding="utf-8")
     if extra_log:
         log.append(extra_log)
@@ -717,6 +718,66 @@ def test_cli_verify_manifest_shot_identity(tmp_path, capsys, monkeypatch, lighti
     assert verdict["pngs"] == verdict["planned"] == verdict["log"]["done"]["captured"] == 2
     assert verdict["manifest"] and verdict["settleTimeouts"] == 1
     assert verdict["problems"] == problems
+
+
+@pytest.mark.parametrize("lighting", ["clear", "overcast"])
+@pytest.mark.parametrize(("case", "captured", "shots", "pngs", "done_captured"), [
+    ("clean", 2, 2, 2, 2),
+    ("timeout", 2, 2, 2, 2),
+    ("missing", None, 2, 2, 2),
+    ("zero", 0, 2, 2, 2),
+    ("low", 1, 2, 2, 2),
+    ("high", 3, 2, 2, 2),
+    ("bool", True, 2, 2, 2),
+    ("text", "2", 2, 2, 2),
+    ("negative", -1, 2, 2, 2),
+    ("float", 2.0, 2, 2, 2),
+    ("null", None, 2, 2, 2),
+    ("missing-shot", 2, 1, 2, 2),
+    ("bad-png", 2, 2, 1, 2),
+    ("wrong-done", 2, 2, 2, 1),
+])
+def test_cli_verify_capture_counts(tmp_path, capsys, monkeypatch, lighting, case, captured, shots, pngs, done_captured):
+    folder, poses, log = make_run(tmp_path, n=2, lighting=lighting)
+    pose_file = tmp_path / "poses.json"
+    pose_file.write_text(json.dumps({"poses": poses}), encoding="utf-8")
+    monkeypatch.setattr(gp, "data_paths", lambda region: {"data_out": pose_file})
+    manifest_path = folder / gp.MANIFEST_NAME
+    manifest = load(manifest_path)
+    manifest["captured"] = captured
+    if case == "missing":
+        del manifest["captured"]
+    if case == "timeout":
+        manifest["shots"][1]["status"] = "TIMEOUT"
+        manifest["timeout"] = 1
+        log = log.replace(" timeout=0 ", " timeout=1 ")
+    if case == "missing-shot":
+        manifest["shots"].pop()
+    if case == "bad-png":
+        (folder / manifest["shots"][1]["file"]).write_bytes(gp.PNG_MAGIC)
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    log_path = tmp_path / "Player.log"
+    log_path.write_text(log.replace(" captured=2 ", f" captured={done_captured} ") +
+                        "\n[G3POSE] DONE run=other captured=9 failed=0 timeout=0 dir=x", encoding="utf-8")
+
+    exit_code = gp.main(["verify", "--dir", str(folder), "--log", str(log_path), "--run", RUN,
+                         "--lighting", lighting, "--only", "1-2"])
+    output = capsys.readouterr()
+    verdict = json.loads(output.out)
+    valid = case in ("clean", "timeout")
+    assert output.err == ""
+    assert exit_code == (0 if valid else 6)
+    assert verdict["ok"] is valid
+    assert verdict["planned"] == verdict["pngs"] == 2
+    assert verdict["settleTimeouts"] == manifest["timeout"]
+    assert verdict["log"]["done"]["captured"] == done_captured
+    if valid:
+        assert verdict["problems"] == []
+    else:
+        value = "<missing>" if case == "missing" else repr(captured)
+        details = (f"run={RUN}: manifest.json: captured={value}, OK/TIMEOUT shots={shots}, "
+                   f"verified PNGs={pngs}, DONE captured={done_captured}")
+        assert any(problem.startswith(details) for problem in verdict["problems"])
 
 
 @pytest.mark.parametrize("lighting", ["clear", "overcast"])
