@@ -67,13 +67,69 @@ namespace Game.Tests
             Assert.That(second, Is.EqualTo("pozostało 920 m · ok. 1 min"));
         }
 
+        [Test]
+        public void DenseSamplesWithSameVisibleValuesLeaveSubtitleUntouched()
+        {
+            Sample(740f);
+            Assert.That(Subtitle, Is.EqualTo("pozostało 1,3 km · ok. 2 min"));
+            const string marker = "Check for subtitle writes";
+            Subtitle = marker;
+
+            for (int i = 1; i <= 20; i++) Sample(740f + i * 0.1f);
+            Assert.That(Subtitle, Is.EqualTo(marker));
+
+            // ETA can change on its own (e.g. after the tracker finishes recalculating it).
+            SetGuidance(1258f, 60f);
+            Assert.That(Subtitle, Is.EqualTo("pozostało 1,3 km · ok. 1 min"));
+        }
+
+        [Test]
+        public void LosingEtaClearsPreviousMinutesWithPathAndPinIntact()
+        {
+            Sample(740f);
+            Assert.That(Subtitle, Does.EndWith("ok. 2 min"));
+
+            SetGuidance(1260f, 0f);
+            Assert.That(Subtitle, Is.EqualTo("pozostało 1,3 km"));
+
+            SetField(m_Nav, "m_Guide", default(NavGuidance));
+            Invoke(m_Map, "LateUpdate");
+            Assert.That(Subtitle, Is.Empty);
+        }
+
+        [Test]
+        public void ArrivalWaitsForPlanningAndCancellingClearsSubtitle()
+        {
+            SetField(m_Nav, "m_TripPlanning", true);
+            Sample(2000f);
+            Assert.That(Subtitle, Is.EqualTo("pozostało 0 m · Wyznaczanie trasy…"));
+
+            SetField(m_Nav, "m_TripPlanning", false);
+            Invoke(m_Map, "LateUpdate");
+            Assert.That(Subtitle, Is.EqualTo("Cel osiągnięty"));
+
+            Invoke(m_Nav, "EndTrip", false);
+            Invoke(m_Map, "LateUpdate");
+            Assert.That(Subtitle, Is.Empty);
+        }
+
+        void SetGuidance(float distance, float seconds)
+        {
+            SetField(m_Nav, "m_Guide", new NavGuidance { HasRoute = true, RemainingM = distance, RemainingSeconds = seconds });
+            Invoke(m_Map, "LateUpdate");
+        }
+
         void Sample(float metresFromStart)
         {
             Invoke(m_Nav, "StepForTest", new Vector2(0, metresFromStart), 0f, 0f, 1f);
             Invoke(m_Map, "LateUpdate");
         }
 
-        string Subtitle => (string)m_Sub.GetType().GetProperty("text").GetValue(m_Sub);
+        string Subtitle
+        {
+            get => (string)m_Sub.GetType().GetProperty("text").GetValue(m_Sub);
+            set => m_Sub.GetType().GetProperty("text").SetValue(m_Sub, value);
+        }
 
         void SetPin(string name, object value) => m_Nav.GetType().GetProperty(name).SetValue(m_Nav, value);
 
