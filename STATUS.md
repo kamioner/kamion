@@ -7238,3 +7238,5 @@ Baza 6de225885. Po wykluczeniu fali 1, decyzji i kafli wybrano B-163/190/155/156
 Następnie: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
 Bramki GIS na bazie bez zmian gry: 77 PASS w 116,45 s.
 Następnie: rg -n 'CycleTrip|OfferPoseIsCurrent|SetCurrent|GameClock' game/Assets/_Project
+15 zleceń, 40 ścieżek źródeł, testów i metadanych. Sprawdzone 105 par bez kolizji, brak ID z pierwszej fali.
+Następnie: Get-ChildItem artifacts/codex-game-triage2-s25/zadania/*.md | Get-FileHash
