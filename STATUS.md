@@ -7013,3 +7013,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ## codex-backlog-r297-s25
 - Baza 02d807afc. Po przejrzeniu reguł i rundy 296 sprawdzono raport SBS oraz zakres wcześniejszych B-904 i B-973. Do odtworzenia pozostał wybór sprzecznych ocen D51 w jednej wersji recenzji.
 - Następny krok: `rg -n 'recognition_versions|review_for_pair|pixel_match' tools/refs/sbs_report.py tests/gis/test_sbs_report.py` i próba eksportu archiwalnych plansz z dwiema kolejnościami wpisów.
+- Sonda normalnego CLI SBS potwierdziła B-980. W High clear i overcast, w trzech źródłach ocen, zamiana kolejności zmienia ocenę D51 przy tym samym SHA planszy. Łącznie 18 prób, wszystkie z kodem 0.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py tests/gis/test_sbs_report.py` (pula heavy).
