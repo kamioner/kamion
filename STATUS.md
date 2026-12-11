@@ -7232,3 +7232,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
   Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest receive`.
 - Odbiór wejść 21/21, w tym Klepacze z weryfikacją zapasu NMT. Dodano porównanie dostępnych próbek NMT na krawędziach.
 - Następny krok: `C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -u -m tools.worldgen.city_ingest seams`.
+
+bialystok-bacieczki-lence | CheckOnly OK 12 plików 471395725 B. C: ma junctiony do main, staging odrzucony. Następnie sprawdź izolację wejść.
+Get-Item Data/raw/derived,Data/raw/gugik,Data/raw/osm | Select-Object Name,LinkType,Target
