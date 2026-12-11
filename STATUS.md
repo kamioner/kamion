@@ -7152,3 +7152,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Krok 5. Audyt cieni i cztery bramki GIS zaliczone 325/325. Perf zaliczony 298/298. Bezpośrednie wywołanie CLI potwierdziło kod 2 i zastąpienie raportu dla odwróconych węzłów.
 - Następny krok: `Get-Content artifacts/codex-b992-s25/dowody/pytest-audio.log -Tail 10` po zakończeniu audio, potem publikacja raportu.
+
+- Krok 6. Audio zaliczyło 726/726 z jednym ostrzeżeniem Welch. Raport i dowody opublikowano centralnie. Zweryfikowano SHA-256 38 plików i 14 odsyłaczy. Świeże kadry #12 UNVERIFIED. Kafle 0.
+- Następny krok dla lidera po publikacji #12: git merge --no-ff codex-b992-s25, następnie odbiór według WYNIKI.md.
