@@ -7171,3 +7171,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 ### tile-bialystok-pieczurki-s25 | trasa i punkty QA
 - Wybrano kierunkowy przebieg E → Ciołkowskiego → Sulika → Komunalna → 42 Pułku Piechoty → W według grafu. Zapisano 13 punktów porównania i 7 kamer. Potwierdzenie oznakowania i fizycznego przejazdu UNVERIFIED.
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-pieczurki/build-world-local.ps1`
+
+### tile-bialystok-pieczurki-s25 | ograniczenia
+- Przypięty PBF: 13 relacji skrętów. Trzy dotykają wayów trasy, ale ich sekwencje nie występują w przebiegu kontrolnym. Odczyt aktualnego API OSM potwierdził m.in. tag nacisku osi 11,5 t na Sulika. Audyt znaków drogowych nadal UNVERIFIED.
+- Następny krok: `pwsh -NoProfile -File artifacts/bialystok-pieczurki/build-world-local.ps1`
