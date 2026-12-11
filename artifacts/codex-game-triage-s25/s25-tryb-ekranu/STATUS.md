@@ -8,3 +8,6 @@
 
 - Sprawdzono zależności sceny i zapisano `drivinglab-zaleznosci.log`. Prefab ciągnika z GUID-u zapisanego w DrivingLab nie istnieje w tym worktree.
 - Następny krok: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting overcast -Width 1920 -Height 1080` pod slotem heavy. Bazowy przebieg jest w toku.
+
+- Bazowy EditMode Win64 `PcSettingsTests`: 30/30, kod 0. Dowód `przed-editmode.log`.
+- Następny krok: dokończyć High clear/overcast przed zmianą, następnie `git diff --check` i uruchomić `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter PcSettingsTests` na poprawce.
