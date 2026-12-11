@@ -1,0 +1,50 @@
+{
+  "id": "gugik-nmt-2022-bialystok-ingest-s25",
+  "provider": "Główny Urząd Geodezji i Kartografii",
+  "product": "NMT",
+  "index_service": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelTerenuEVRF2007/WFS/Skorowidze",
+  "crs": "EPSG:2180 (PL-1992)",
+  "format": "ARC/INFO ASCII GRID",
+  "resolution_m": 1,
+  "license": "GUGiK open data: free of charge, download without application (ustawa Prawo geodezyjne i kartograficzne art. 40a ust. 2 pkt 1, as amended by Dz.U. 2020 poz. 782, in force since 2020-07-31)",
+  "license_status": "LEGAL_REVIEW_REQUIRED (statutory basis cited from secondary sources, not from ISAP text)",
+  "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii (www.geoportal.gov.pl)",
+  "in_git": false,
+  "files": [
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/76753/76753_1291929_N-34-107-C-a-3-2.asc",
+      "godlo": "N-34-107-C-a-3-2",
+      "akt_data": "2022-07-29",
+      "akt_rok": "2022",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.60",
+      "blad_sr_syt": "0.60",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2023-02-08",
+      "size_bytes": 37293990,
+      "sha256": "91804dd1f2d178231bdb78814da323cab4373740ea144bd2cf0740b5d56d22ce",
+      "downloaded_utc": "2026-12-11T09:58:50+00:00",
+      "local_path": "Data/raw/gugik/gugik-nmt-2022-bialystok-ingest-s25/76753_1291929_N-34-107-C-a-3-2.asc"
+    },
+    {
+      "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/76753/76753_1291795_N-34-107-C-a-4-1.asc",
+      "godlo": "N-34-107-C-a-4-1",
+      "akt_data": "2022-07-29",
+      "akt_rok": "2022",
+      "char_przestrz": "1.00 m",
+      "uklad_xy": "PL-1992",
+      "uklad_h": "PL-EVRF2007-NH",
+      "blad_sr_wys": "0.60",
+      "blad_sr_syt": "0.60",
+      "format": "ARC/INFO ASCII GRID",
+      "dt_pzgik": "2023-02-08",
+      "size_bytes": 37307418,
+      "sha256": "16c7e90a448669b26652167520d9c6920994e731ec1ebd358d1d52d2f143d966",
+      "downloaded_utc": "2026-12-11T09:59:24+00:00",
+      "local_path": "Data/raw/gugik/gugik-nmt-2022-bialystok-ingest-s25/76753_1291795_N-34-107-C-a-4-1.asc"
+    }
+  ],
+  "vertical_crs": "PL-EVRF2007-NH"
+}
