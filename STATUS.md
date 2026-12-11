@@ -7161,3 +7161,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/stage-private.ps1` (prywatna kopia w `artifacts/bialystok-bacieczki-polnoc/offline`).
 - Staging zapisany i zweryfikowany ponownie: 15 plików, 590374930 B. Zapis izolowany w artifacts/bialystok-bacieczki-polnoc/offline. Przypięto NMT 2025 i trzy manifesty per kafel.
 - Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/build-region-private.ps1`.
+- build_region offline w 108,7521777 s: 103 węzły, 106 krawędzi, 336 budynków. Wysokości 112,05–145,90 m; NMT 2049 × 2049, zero braków. ORTO 8192 × 8192.
+- Następny krok: `pwsh -NoProfile -File artifacts/bialystok-bacieczki-polnoc/check-route-private.ps1` po zapisaniu autorskich końców i punktów QA.
