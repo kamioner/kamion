@@ -13,6 +13,7 @@ from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from urllib.parse import urlsplit
 import json
+import math
 
 import numpy as np
 import rasterio
@@ -247,7 +248,7 @@ def download(dl, url, path, expected=None, validate=None):
 def check_raster(path, product):
     with rasterio.open(path) as src:
         resolution, bands = (1, 1) if product == "NMT" else (0.25, 3)
-        if src.res != (resolution, resolution) or src.count < bands:
+        if not all(math.isclose(value, resolution, rel_tol=0, abs_tol=1e-8) for value in src.res) or src.count < bands:
             raise ValueError(f"Nieoczekiwany raster {path}: {src.res}, {src.count} kanałów")
         src.read(1, window=rasterio.windows.Window(0, 0, 1, 1))
 
