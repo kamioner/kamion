@@ -7077,3 +7077,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `pwsh -NoProfile -File C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r16-s25/test-audio.ps1`.
 - Skrypt audio rundy 16 dał 726/726 w 168,18 s. Welch zgłosił skrócenie okna dla próbki testowej.
 - Następny krok z `tools/perf`: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests`.
+- Testy z `tools/perf` zaliczyły 298/298 w 22,78 s.
+- Następny krok: `robocopy artifacts/codex-b982-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b982-s25 /E` po zapisaniu WYNIKI.md, następnie porównanie skrótów dowodów.
