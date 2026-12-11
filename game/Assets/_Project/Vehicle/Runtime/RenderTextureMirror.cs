@@ -477,7 +477,7 @@ namespace Game.Vehicle.Runtime
 
         void LateUpdate()
         {
-            SampleMotion();
+            SampleMotion(Time.deltaTime, Time.frameCount);
             // Candidate this frame: mirrors on, glass on screen (or the main pair shown as HUD insets), or no image yet.
             m_Candidate = m_CaptureEnabled && GlobalEnabled && !MirrorOverrides.Suspended && glass != null
                 && (main && ForceRender || !main && ForceWide && Class == 4 || glass.isVisible || m_Rt == null);
@@ -486,13 +486,12 @@ namespace Game.Vehicle.Runtime
         }
 
         /// <summary>Standing detection from the mirror camera's own motion (no vehicle reference; once per frame).</summary>
-        void SampleMotion()
+        void SampleMotion(float dt, int frame)
         {
             Vector3 p = transform.position, f = transform.forward;
-            float dt = Time.deltaTime;
-            if (m_HasLast && dt > 1e-4f && s_MotionFrame != Time.frameCount)
+            if (m_HasLast && dt > 1e-4f && s_MotionFrame != frame)
             {
-                s_MotionFrame = Time.frameCount;
+                s_MotionFrame = frame;
                 float speed = (p - m_LastPos).magnitude / dt;
                 float yawRate = Vector3.Angle(m_LastFwd, f) / dt;
                 s_StandingFor = speed < 0.5f && yawRate < 3f ? s_StandingFor + dt : 0f;
