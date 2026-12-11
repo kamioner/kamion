@@ -7029,3 +7029,7 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `robocopy artifacts/codex-b978-s25 C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b978-s25 /E` oraz sprawdzenie skrótów i odsyłaczy raportu.
 - WYNIKI.md, sonda, obejrzane plansze High clear/overcast i pełne dowody są w katalogu centralnym. Zgodne SHA-256 207/207 plików i cele 14/14 lokalnych odsyłaczy. Odbiór Unity #12 UNVERIFIED, kafle do odświeżenia 0.
 - Następny krok dla lidera po publikacji #12: `Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-b978-s25/WYNIKI.md' -Encoding utf8`, integracja `git merge --no-ff codex-b978-s25` i kontrola High clear/overcast zgodnie z raportem.
+
+### codex-backlog-r298-s25
+- Przeczytano reguły, ADR 0240 oraz wzorzec rundy 297. B-822 jawnie dopuszcza wspólną maskę w W-H6, więc ten kandydat odpada. Do sprawdzenia pozostała zgodność audytu cieni z kontraktem importera dla transformacji węzła GLB.
+- Następny krok: `git log --oneline -- tools/rendering/thin_shadow_audit.py game/Assets/_Project/World/Import/GlbReader.cs` i sonda GLB przez `wgpy.cmd`.
