@@ -9,3 +9,4 @@
 - Próba EditMode używa refleksji również do sprzątania EventSystem, zgodnie z zależnościami asmdef. Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter FullMapEtaTests`.
 - Rozdzielono odświeżanie tekstu korytarza od przeliczania panelu. Pokryto wyświetlany dystans i minuty, 20 gęstych próbek, utratę ETA, planowanie, dojazd i anulowanie.
 - Następne komendy pod slotem heavy: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter FullMapEtaTests.OpenMapShowsProgressWithSamePathAndPin` z bazowym FullMapView, potem `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter FullMapEtaTests` z poprawką.
+- Sprawdzono nazwę assembly EventSystem w zainstalowanym pakiecie UGUI i poprawiono odwołanie testu. Następna komenda: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter FullMapEtaTests` w kolejce heavy.

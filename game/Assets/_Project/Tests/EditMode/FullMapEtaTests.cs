@@ -23,7 +23,7 @@ namespace Game.Tests
             Type mapType = Type.GetType("Game.UI.Navigation.FullMapView, Game.UI", true);
             Type tripType = Type.GetType("Game.UI.Navigation.NavTrip, Game.UI", true);
             Type dataType = Type.GetType("Game.UI.Navigation.NavTripData, Game.UI", true);
-            Type eventType = Type.GetType("UnityEngine.EventSystems.EventSystem, Unity.ugui", true);
+            Type eventType = Type.GetType("UnityEngine.EventSystems.EventSystem, UnityEngine.UI", true);
             var existingEvents = Object.FindAnyObjectByType(eventType);
             m_Host = new GameObject("FullMapEtaTest");
             m_Nav = m_Host.AddComponent(navType);
