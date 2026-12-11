@@ -7058,3 +7058,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - Eksport Gate 3 i cztery wymagane bramki budżetowe GIS zaliczyły 106/106 testów w 90,37 s, kod 0. Zapisano log i kod wyjścia.
 - Następny krok: `Get-Content artifacts/codex-backlog-r299-s25/WYNIKI.md -Encoding utf8`, następnie publikacja i kontrola kopii centralnej.
+
+- Opublikowano propozycję B-982 i TOP-20 rundy 299. SHA-256 zgodne dla 46/46 plików, cele 19/19 odsyłaczy są dostępne. Kafle do odświeżenia: 0. Świeże kadry #12: UNVERIFIED.
+- Następny krok dla lidera po publikacji #12: Get-Content 'C:/Users/matma/Documents/Claude/kamion/artifacts/codex-backlog-r299-s25/WYNIKI.md' -Encoding utf8, następnie dopisać B-982 i zlecić odbiór według tabeli.
