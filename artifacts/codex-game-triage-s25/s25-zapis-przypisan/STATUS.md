@@ -5,3 +5,6 @@
 
 - Dodano trzy kopie profili, przypadek ucieczek JSON, dwa uszkodzone dokumenty i próbę F8 przez DrivingActionSet. Testy są gotowe do uruchomienia z bieżącym kodem.
 - Następna komenda (pod slotem heavy): pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StartupPersistenceTests
+
+- Zmiana ogranicza translację do wartości action w obiektach tablicy bindings. Próba .NET: 7/7, w tym literały, zagnieżdżenie i walidacja w całości; migracja-po.log.
+- Następna komenda (pod slotem heavy, po próbie bazowej): pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter StartupPersistenceTests

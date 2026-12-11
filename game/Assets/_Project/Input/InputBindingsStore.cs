@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using System.Text.RegularExpressions;
 using Game.Core.Settings;
 
 namespace Game.Controls
@@ -117,19 +118,69 @@ namespace Game.Controls
         static float ReadFloat(Dictionary<string, object> fields, string key, float fallback) =>
             fields.TryGetValue(key, out var value) && value is double number ? (float)number : fallback;
 
-        /// <summary>Replaces <c>"action":"Old"</c> paths in an overrides document by new names (exact, quoted match).</summary>
+        // After UserJson validates the document, locate string tokens and container boundaries without
+        // reserializing unknown fields or converting their numeric literals.
+        static readonly Regex BindingJsonToken = new Regex(
+            @"(?<text>""(?:[^""\\]|\\.)*"")(?<colon>[ \t\r\n]*:)?|[{}\[\]]|[^ \t\r\n,:{}\[\]""]+",
+            RegexOptions.CultureInvariant);
+
+        /// <summary>Renames the action path in each top-level binding, preserving the rest of the document.</summary>
         public static string RenameActions(string overridesJson, string[,] renames)
         {
-            if (string.IsNullOrEmpty(overridesJson) || renames == null) return overridesJson ?? "";
-            for (int i = 0; i < renames.GetLength(0); i++)
+            if (string.IsNullOrEmpty(overridesJson) || renames == null || renames.GetLength(0) == 0)
+                return overridesJson ?? "";
+            if (!HasBindingList(overridesJson)) return overridesJson;
+
+            StringBuilder output = null;
+            int depth = 0, copied = 0;
+            bool inBindings = false, inBindingObject = false;
+            for (var token = BindingJsonToken.Match(overridesJson); token.Success; token = token.NextMatch())
             {
-                string from = renames[i, 0], to = renames[i, 1];
-                if (string.IsNullOrEmpty(from) || to == null) continue;
-                overridesJson = overridesJson.Replace("\"action\":\"" + from + "\"", "\"action\":\"" + to + "\"")
-                                             .Replace("\"action\": \"" + from + "\"", "\"action\": \"" + to + "\"");
+                string text = token.Value;
+                if (text == "{" || text == "[")
+                {
+                    if (depth == 2 && inBindings) inBindingObject = text == "{";
+                    depth++;
+                }
+                else if (text == "}" || text == "]")
+                {
+                    depth--;
+                    if (depth == 1) inBindings = false;
+                    if (depth == 2) inBindingObject = false;
+                }
+                else if (token.Groups["colon"].Success)
+                {
+                    if (depth == 1 && DecodeStringToken(token.Groups["text"].Value) == "bindings")
+                        inBindings = token.NextMatch().Value == "[";
+                    else if (depth == 3 && inBindingObject && DecodeStringToken(token.Groups["text"].Value) == "action")
+                    {
+                        var value = token.NextMatch();
+                        if (!value.Groups["text"].Success) continue;
+
+                        string original = DecodeStringToken(value.Value);
+                        string renamed = original;
+                        for (int i = 0; i < renames.GetLength(0); i++)
+                        {
+                            if (renamed.Length > 0 && renamed == renames[i, 0] && renames[i, 1] != null)
+                                renamed = renames[i, 1];
+                        }
+                        if (original == renamed) continue;
+
+                        output = output ?? new StringBuilder(overridesJson.Length);
+                        output.Append(overridesJson, copied, value.Index - copied);
+                        AppendString(output, renamed);
+                        copied = value.Index + value.Length;
+                    }
+                }
             }
-            return overridesJson;
+
+            return output == null ? overridesJson
+                : output.Append(overridesJson, copied, overridesJson.Length - copied).ToString();
         }
+
+        static string DecodeStringToken(string quoted) => quoted.IndexOf('\\') < 0
+            ? quoted.Substring(1, quoted.Length - 2)
+            : (string)UserJson.ReadObjectOrNull("{\"value\":" + quoted + "}")["value"];
 
         // ------------------------------------------------------------------ files
 
