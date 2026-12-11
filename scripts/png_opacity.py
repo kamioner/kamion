@@ -24,9 +24,18 @@ def alpha_minimum(image, stream, path):
     """Return the minimum effective alpha and the value for full opacity."""
     has_alpha = "A" in image.getbands()
     color_key = image.info.get("transparency")
-    full = 65535 if is_16bit_png(stream) else 255
+    depth = _png_bit_depth(stream)
+    full = 65535 if depth == 16 else 255
     if color_key is None and not has_alpha:
         return full, full
+    if color_key is not None and depth in (1, 2, 4) and image.mode in ("1", "L"):
+        # PNG tRNS uses only the low bits matching the sample depth.
+        sample_max = (1 << depth) - 1
+        gray_key = _packed_gray_key(stream) & sample_max
+        # Pillow exposes mode 1 as booleans and expands 2/4-bit grayscale to L8.
+        if image.mode == "L":
+            gray_key *= 255 // sample_max
+        return (0 if np.any(np.asarray(image) == gray_key) else full), full
     if image.mode == "I;16":
         return (0 if np.any(np.asarray(image) == color_key) else full), full
 
@@ -38,12 +47,40 @@ def alpha_minimum(image, stream, path):
 
 
 def is_16bit_png(stream):
+    return _png_bit_depth(stream) == 16
+
+
+def _png_bit_depth(stream):
     # The IHDR bit depth is the first byte after the PNG dimensions.
     position = stream.tell()
     stream.seek(0)
     header = stream.read(25)
     stream.seek(position)
-    return header[:8] == b"\x89PNG\r\n\x1a\n" and header[24:25] == b"\x10"
+    if len(header) == 25 and header[:8] == b"\x89PNG\r\n\x1a\n":
+        return header[24]
+    return None
+
+
+def _packed_gray_key(stream):
+    # Pillow's mode 1 turns any nonzero tRNS value into 255 on open.
+    # Read the stored key before that conversion loses the low bit.
+    position = stream.tell()
+    try:
+        stream.seek(8)  # Skip the PNG signature.
+        while len(header := stream.read(8)) == 8:
+            length = int.from_bytes(header[:4], "big")
+            kind = header[4:]
+            if kind == b"tRNS":
+                key = stream.read(2) if length == 2 else b""
+                if len(key) == 2:
+                    return int.from_bytes(key, "big")
+                break
+            if kind in (b"IDAT", b"IEND"):
+                break
+            stream.seek(length + 4, 1)  # Skip payload and CRC.
+    finally:
+        stream.seek(position)
+    raise ValueError("invalid or missing PNG grayscale tRNS key")
 
 
 def native_rgb_signature(frame, path, native_16bit):

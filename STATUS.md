@@ -7017,3 +7017,5 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 - Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B -m pytest -q -p no:cacheprovider tests/scripts/test_dark_accents.py -k grayscale_packed_transparency` po zmianie png_opacity.
 - Sonda na archiwalnym High clear/overcast odtworzyła 4/4 fałszywe zaliczenia z rundy 296 i 4/4 z nadmiarowymi bitami klucza. Łącznie 24/24 przebiegi zgodne z oczekiwanym stanem przed zmianą.
 - Następny krok: `git diff -- scripts/png_opacity.py` po dopasowaniu klucza do próbek odczytanych przez Pillow.
+- Wspólny odczyt krycia maskuje surowy klucz tRNS przed porównaniem z G1 lub przeskalowanymi próbkami G2/G4. Odczyt surowego pola zachowuje najmłodszy bit w G1, gdzie Pillow sprowadza każdy niezerowy klucz do 255. Regresja CLI 14/14, ADR 0060 uzupełniony.
+- Następny krok: `& 'C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd' -X utf8 -B artifacts/codex-b978-s25/proba.py --central C:/Users/matma/Documents/Claude/kamion --output artifacts/codex-b978-s25/dowody/po --phase po`.
