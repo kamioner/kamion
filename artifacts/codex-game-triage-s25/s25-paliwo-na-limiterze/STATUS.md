@@ -6,3 +6,5 @@
 - Następna komenda pomiarowa po zmianie: `dotnet run --project "$env:TEMP/kamion-B142-offline/B142.csproj" -- game/Assets/_Project/Vehicle/Physics/Definitions/Data after`.
 - Zmiana i regresja w wejściu licznika. Próba offline po zmianie: pełne odcięcie 0 l/h i 0 l/60 s. Pozostałe wartości i stan solvera w sześciu próbach zgodne z bazą. Formuła BSFC pozostaje wspólna dla zasilanych stanów.
 - Następna komenda pod slotem heavy: `pwsh scripts/test.ps1 -BuildTarget Win64 -Platform EditMode -Filter TurnSignalAndInstrumentTests`.
+- Cztery bramki GIS przez `wgpy.cmd` i slot heavy: 77 passed w 197,09 s (exit 0). Unity rozpoczął próbę bazową w Win64.
+- Następna komenda pod slotem heavy: `pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting clear -Cameras cab-dash -Width 960 -Height 540 -OutputDir artifacts/codex-game-triage-s25/s25-paliwo-na-limiterze/vqa-before-clear`.
