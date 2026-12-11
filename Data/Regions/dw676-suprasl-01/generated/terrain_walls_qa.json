@@ -1,0 +1,49 @@
+{
+ "by_source": {
+  "skirt:j:road_asphalt": 1
+ },
+ "count": 1,
+ "cycle_retaining": {
+  "faces": 233,
+  "max_face_dz_m": 0.707
+ },
+ "max_m": 0.164,
+ "p99_m": 0.164,
+ "skirt_area": [
+  {
+   "e": -345.5,
+   "exposed_m2": 0.214,
+   "mat": "road_asphalt",
+   "max_h": 0.164,
+   "n": -95.8,
+   "points": 1,
+   "run_m": 9.062,
+   "src": "j:n2716922266",
+   "visible": true
+  }
+ ],
+ "sliver_m2": 0.02,
+ "thin_steep_faces_skipped": 11,
+ "thresh_m": 0.15,
+ "verge_strips": {
+  "max_m": 1.531,
+  "skirt": 1,
+  "steep_grass": 26,
+  "worst": [
+   "steep_grass",
+   "j:n2716922266:corner0:vg",
+   -345.8,
+   -95.6
+  ]
+ },
+ "worst": [
+  {
+   "e": -345.5,
+   "h": 0.164,
+   "kind": "skirt",
+   "mat": "road_asphalt",
+   "n": -95.8,
+   "src": "j:n2716922266"
+  }
+ ]
+}
