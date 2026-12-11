@@ -7170,3 +7170,6 @@ Następny krok: `Get-Content tools/worldgen/streetscape/frontage.py -TotalCount 
 
 - build_region offline OK (46,22 s po utworzeniu cache OSM): 376 węzłów, 395 krawędzi, 1581 budynków, 8192² orto i 2049² NMT bez braków. Wybrano ścieżkę kontrolną Mickiewicza → way 47999634 → Białostocka (1476,22 m w grafie). Opublikowano pliki authored i punkty QA.
 - Następny krok: `pwsh scripts/unity-slot.ps1 -Acquire -Pool heavy -Owner tile-bialystok-dojlidy-gorne-s25`, pod slotem `wgpy.cmd -B artifacts/bialystok-dojlidy-gorne/staging/tools/worldgen/roads/build_world.py --region bialystok-dojlidy-gorne --check-route`, następnie `--context --refresh-restrictions`.
+
+- Zgodne SHA-256 rastrów i dziewięciu manifestów wejść, Z kotwicy 152,6600 m. Obejrzano cztery PNG GIS sprzed siatki GLB. Estymator kontrastu zacienia i obejmuje pobocza w kilku kadrach. Pomiar szerokości z tych przekrojów pozostaje UNVERIFIED.
+- Następny krok: `Get-Content artifacts/bialystok-dojlidy-gorne/heavy.log -Tail 10`, po zajęciu slotu `wgpy.cmd -B .../roads/build_world.py --region bialystok-dojlidy-gorne --context --refresh-restrictions`.
