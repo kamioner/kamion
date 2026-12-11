@@ -1,3 +1,4 @@
 8aaec5444 B-155 potwierdzony w wycinku C# (before.txt). Dalej: Get-Content game/Assets/_Project/Tests/PlayMode/NavTripTests.cs
 Pierwsze wywołanie nie miało ścieżki. Powtórzono: pwsh artifacts/s25-g2-aktywny-przewoz/probe.ps1
 Test dwóch list po odjeździe. Dalej: pwsh artifacts/s25-g2-aktywny-przewoz/probe.ps1 po poprawce
+Po zmianie brak żądania przy nieobecnym ID, widoczny cel. Dalej: & C:/Users/matma/Documents/Claude/kamion/scripts/cli-jobs/wgpy.cmd -m pytest -q tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
