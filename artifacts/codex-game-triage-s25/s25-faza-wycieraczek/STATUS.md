@@ -21,3 +21,6 @@
 
 - Odbiór EditMode Win64. EditMode: 27 total, 27 passed, 0 failed, 0 inconclusive, 0 skipped (Passed), unity exit 0 -> C:\Users\matma\Documents\Claude\kamion\.claude\worktrees\codex-g-faza-wycieraczek-s25\artifacts\codex-game-triage-s25\s25-faza-wycieraczek\tests\editmode-20261211-101525.xml. Szczegóły w editmode.log.
 - Następny krok. pwsh scripts/visual-qa.ps1 -Scene DrivingLab -Pc -BuildTarget Win64 -Tier High -Lighting clear|overcast.
+
+- Wykonano próby VQA po zmianie dla obu oświetleń. Kod i ścieżka w visual-after.log.
+- Następny krok. pwsh scripts/test.ps1 -BuildTarget Win64 -Platform PlayMode -Filter CabMechanismsPlayModeTests.
