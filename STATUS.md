@@ -7333,3 +7333,6 @@ Dalej: git diff --stat 85a82251a codex-game-triage7-s25
 
 B-226 codex-g7-powroty-s25 — brak playera, prefabu i process.csv w worktree. Pomiar gry UNVERIFIED.
 Następny krok: rg -n 'ReturnToMenu|OnDestroy|PcWheel' game/Assets/_Project/Gameplay/DrivingLabBootstrap.cs
+
+B-226 — kontrola syntetyczna Boot 0–3: cache WARMUP_PLATEAU, wzrost PERSISTENT_GROWTH dla obu liczników. Brak potwierdzenia wycieku w kodzie wyjścia.
+Następny krok: cmd /c C:\Users\matma\Documents\Claude\kamion\scripts\cli-jobs\wgpy.cmd -m pytest -q tools/pcperf/tests/test_boot_memory.py tests/gis/test_budget_0221.py tests/gis/test_typology_0238.py tests/gis/test_world_v31.py tests/gis/test_hero_bridge.py
